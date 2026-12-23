@@ -76,11 +76,11 @@
     <string name="menu_delete">Видалити</string>
     <string name="menu_delete_confirm">Видалити <xliff:g id="name" example="AI">%1$s</xliff:g> і все, що в ньому?</string>
     <string name="menu_moved">Переміщено до <xliff:g id="place" example="AI">%1$s</xliff:g></string>
-    <string name="menu_reset">Скинути до стандартних</string>
-    <string name="menu_reset_confirm">Скинути меню SandFly до стандартних елементів і порядку?</string>
+    <string name="menu_reset">Відновити типові значення</string>
+    <string name="menu_reset_confirm">Відновити типові пункти й порядок меню SandFly?</string>
     <string name="menu_assign">Жести та комбінація клавіш</string>
     <string name="shortcut_app_gestures_for_app">Жести для цього додатка</string>
-    <string name="title_pref_shizuku_root_screen">Shizuku і root</string>
+    <string name="title_pref_shizuku_root_screen">Shizuku й root</string>
     <string name="title_pref_use_root">Використовувати root замість Shizuku</string>
     <string name="command_perform_gesture">Виконати жест</string>
     <string name="command_perform_gesture_message">Зробіть жест.</string>
@@ -101,4 +101,15 @@
     <string name="command_choose_quick_task">Виберіть жест швидких завдань</string>
     <string name="command_no_quick_tasks">Немає жестів швидких завдань</string>
     <string name="command_remove_quick_task">Видалити зі швидких завдань</string>
+    <string name="commands_category_item_swipes">Проведення по елементу</string>
+    <string name="shortcut_add_macro_for_app">Додати макрос для цього додатка</string>
+    <string name="title_pref_item_gestures">Жести на елементах</string>
+    <string name="title_pref_gesture_order">Порядок жестів</string>
+    <string name="shortcut_item_gestures_for_item">Жести для цього елемента</string>
+    <string name="item_gestures_add_rule">Додати правило</string>
+    <string name="item_gestures_applies_when">Застосовується, коли</string>
+    <string name="item_gestures_delete_rule">Видалити правило</string>
+    <string name="item_gestures_new_name">Правило <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">Показувати як</string>
+    <string name="list_grid_columns_automatic">Автоматично</string>
 </resources>

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="title_pref_individual_feedback">Окремі звуки й вібрації</string>
-  <string name="summary_pref_individual_feedback">Вимикайте окремі звуки й вібрації. Щоб почути або відчути один із них, скористайтеся дією \"Попередній перегляд\" на його перемикачі.</string>
+  <string name="summary_pref_individual_feedback">Вимикайте окремі звуки й вібрації. Щоб почути або відчути один із них, скористайтеся дією «Відтворити» на його перемикачі.</string>
   <string name="individual_feedback_sounds_category">Звуки</string>
   <string name="individual_feedback_vibrations_category">Вібрації</string>
-  <string name="individual_feedback_action_preview">Попередній перегляд</string>
+  <string name="individual_feedback_action_preview">Відтворити</string>
   <string name="individual_sound_focus">Фокус на елементі</string>
   <string name="individual_sound_focus_actionable">Фокус на активному елементі</string>
   <string name="individual_sound_actions_available">Доступні дії</string>
@@ -44,7 +44,7 @@
     <string name="individual_sound_edge_gesture_top">Жест від краю: верх</string>
     <string name="individual_sound_insertion_point_moved">Точку вставлення переміщено</string>
     <string name="individual_sound_column_wrap">Перехід на наступний рядок</string>
-    <string name="individual_sound_column_wrap_back">Повернутися до попереднього рядка</string>
+  <string name="individual_sound_column_wrap_back">Перехід на попередній рядок</string>
     <string name="individual_sound_screen_on">Екран увімкнено</string>
     <string name="individual_vibration_edge_gesture_back">Жест від краю: ковзання назад</string>
     <string name="individual_vibration_braille_character">Брайлівська клавіатура: введення символу</string>
@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Екран показано</string>
     <string name="individual_sound_full_charge">Повний заряд</string>
     <string name="individual_sound_emoji">Емодзі</string>
+  <string name="individual_sound_unlock">Розблокування</string>
+  <string name="individual_vibration_braille_space_or_cursor">Брайлівська клавіатура: пробіл або переміщення курсора</string>
+  <string name="individual_vibration_braille_delete">Брайлівська клавіатура: видалення символу</string>
 </resources>

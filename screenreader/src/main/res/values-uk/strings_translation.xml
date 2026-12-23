@@ -75,4 +75,5 @@
     <string name="translation_swapped">З мови: <xliff:g id="source" example="German">%1$s</xliff:g>, на мову: <xliff:g id="target" example="English">%2$s</xliff:g></string>
     <string name="translation_title">Переклад</string>
     <string name="translation_untranslated_none">Немає</string>
+    <string name="translation_service_ml_kit">ML Kit (на пристрої)</string>
 </resources>

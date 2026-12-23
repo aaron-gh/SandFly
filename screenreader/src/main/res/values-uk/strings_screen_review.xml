@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="keycombo_menu_navigate_next_focusable">Перейти до наступного пункту, який може отримати фокус</string>
-    <string name="keycombo_menu_navigate_previous_focusable">Перейти до попереднього пункту, який може отримати фокус</string>
+    <string name="keycombo_menu_navigate_next_focusable">Перейти до наступного елемента, який може отримати фокус</string>
+    <string name="keycombo_menu_navigate_previous_focusable">Перейти до попереднього елемента, який може отримати фокус</string>
     <string name="keycombo_menu_object_parent">Перейти до батьківського об’єкта</string>
     <string name="keycombo_menu_object_first_child">Перейти до першого дочірнього об’єкта</string>
     <string name="keycombo_menu_object_next">Перейти до наступного об’єкта</string>
@@ -21,7 +21,7 @@
     <string name="keycombo_menu_review_line_end">Переглянути кінець рядка</string>
     <string name="keycombo_menu_review_click">Натиснути в позиції переглядового курсора</string>
     <string name="keycombo_menu_review_long_click">Утримати в позиції переглядового курсора</string>
-    <string name="keycombo_menu_review_move_to_focus">Перемістити переглядовий курсор до фокуса SandFly</string>
+    <string name="keycombo_menu_review_move_to_focus">Перемістити переглядовий курсор до фокусу SandFly</string>
     <string name="keycombo_menu_focus_review_cursor">Перемістити фокус SandFly до переглядового курсора</string>
     <string name="keycombo_menu_review_cursor_on">Увімкнути переглядовий курсор</string>
     <string name="keycombo_menu_review_cursor_off">Вимкнути переглядовий курсор</string>
@@ -44,7 +44,7 @@
     <string name="object_navigation_no_child">Немає дочірнього об’єкта</string>
     <string name="object_navigation_no_next">Немає наступного об’єкта</string>
     <string name="object_navigation_no_previous">Немає попереднього об’єкта</string>
-    <string name="no_focusable_item">Немає пункту, який може отримати фокус</string>
+    <string name="no_focusable_item">Немає елемента, який може отримати фокус</string>
     <string name="keycombo_menu_toggle_pass_keys_to_app">Передавати цьому додатку клавіші без клавіші SandFly</string>
     <string name="pass_keys_to_app_on">Клавіші передаються в %1$s</string>
     <string name="pass_keys_to_app_off">Клавіші не передаються в %1$s</string>

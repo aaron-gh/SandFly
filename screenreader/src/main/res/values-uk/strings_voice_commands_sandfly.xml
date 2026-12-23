@@ -39,13 +39,6 @@
     </string-array>
     <string-array name="voice_commands_fillers_start">
         <item>будь ласка</item>
-        <item>чи можеш</item>
-        <item>чи можете</item>
-        <item>можеш</item>
-        <item>можете</item>
-        <item>я хочу</item>
-        <item>я хотів би</item>
-        <item>я хотіла б</item>
         <item>зараз</item>
     </string-array>
     <string-array name="voice_commands_fillers_end">
@@ -86,50 +79,74 @@
         <item>повідомлення</item>
     </string-array>
     <string-array name="voice_commands_send_image_description">
-        <item>надішли опис зображення {who}</item>
-        <item>надішли {who} опис зображення</item>
-        <item>надішли опис [цього] зображення для {who}</item>
-        <item>надішли опис картинки {who}</item>
-        <item>надішли опис фото {who}</item>
-        <item>надішліть опис зображення {who}</item>
+        <item>надішли опис [цього] зображення для [контакту] {who}</item>
+        <item>надішли опис зображення [контакту] {who}</item>
+        <item>надішли [контакту] {who} опис зображення</item>
+        <item>надішли опис картинки [контакту] {who}</item>
+        <item>надішли опис фото [контакту] {who}</item>
+        <item>надішліть опис зображення [контакту] {who}</item>
     </string-array>
     <string-array name="voice_commands_send_screen_description">
-        <item>надішли опис екрана {who}</item>
-        <item>надішли {who} опис екрана</item>
-        <item>надішліть опис екрана {who}</item>
+        <item>надішли опис екрана [контакту] {who}</item>
+        <item>надішли [контакту] {who} опис екрана</item>
+        <item>надішліть опис екрана [контакту] {who}</item>
     </string-array>
     <string-array name="voice_commands_send_previous">
-        <item>надішли це {who} у {app}</item>
-        <item>надішли це {who}</item>
-        <item>надішли {who}</item>
-        <item>надішли опис {who}</item>
+        <item>надішли це [контакту] {who} у [додатку] {app}</item>
+        <item>надішли це [контакту] {who} в [додатку] {app}</item>
+        <item>надішли це [контакту] {who} через {app}</item>
+        <item>надішли це [контакту] {who}</item>
+        <item>надішли опис [контакту] {who}</item>
         <item>поділись цим із {who}</item>
-        <item>надішліть це {who}</item>
+        <item>надішліть це [контакту] {who}</item>
     </string-array>
     <string-array name="voice_commands_message">
-        <item>надішли повідомлення {who} у {app} з текстом {text}</item>
-        <item>надішли повідомлення {who} у {app}: {text}</item>
-        <item>надішли повідомлення {who} з текстом {text}</item>
-        <item>надішли повідомлення {who}: {text}</item>
-        <item>надішли повідомлення {whoandtext}</item>
-        <item>надішли {who} повідомлення в {app} з текстом {text}</item>
-        <item>надішли {who} повідомлення з текстом {text}</item>
-        <item>напиши {who} у {app} {text}</item>
-        <item>напиши {who} {text}</item>
-        <item>напиши повідомлення {who} {text}</item>
-        <item>повідом {who} у {app} {text}</item>
-        <item>повідом {who} {text}</item>
-        <item>напиши {whoandtext}</item>
-        <item>надішліть повідомлення {who} з текстом {text}</item>
+        <item>надішли повідомлення [контакту] {who} у [додатку] {app} з текстом {text}</item>
+        <item>надішли повідомлення [контакту] {who} в [додатку] {app} з текстом {text}</item>
+        <item>надішли повідомлення [контакту] {who} через {app} з текстом {text}</item>
+        <item>надішли повідомлення [контакту] {who} у [додатку] {app} зі словами {text}</item>
+        <item>надішли повідомлення [контакту] {who} в [додатку] {app} зі словами {text}</item>
+        <item>надішли повідомлення [контакту] {who} через {app} зі словами {text}</item>
+        <item>надішли повідомлення [контакту] {who} з текстом {text}</item>
+        <item>надішли повідомлення [контакту] {who} зі словами {text}</item>
+        <item>надішли повідомлення [контакту] {who} у додатку {app} {text}</item>
+        <item>надішли повідомлення [контакту] {who} в додатку {app} {text}</item>
+        <item>надішли повідомлення [контакту] {who} у додатку {app}</item>
+        <item>надішли повідомлення [контакту] {who} в додатку {app}</item>
+        <item>надішли повідомлення через {app} [контакту] {whoandtext}</item>
+        <item>надішли повідомлення [контакту] {whoandtext}</item>
+        <item>надішли [контакту] {who} повідомлення у [додатку] {app} з текстом {text}</item>
+        <item>надішли [контакту] {who} повідомлення в [додатку] {app} з текстом {text}</item>
+        <item>надішли [контакту] {who} повідомлення через {app} з текстом {text}</item>
+        <item>надішли [контакту] {who} повідомлення з текстом {text}</item>
+        <item>напиши повідомлення [контакту] {who} у додатку {app} {text}</item>
+        <item>напиши повідомлення [контакту] {who} в додатку {app} {text}</item>
+        <item>напиши повідомлення [контакту] {who} у додатку {app}</item>
+        <item>напиши повідомлення [контакту] {who} в додатку {app}</item>
+        <item>напиши повідомлення через {app} [контакту] {whoandtext}</item>
+        <item>напиши повідомлення [контакту] {whoandtext}</item>
+        <item>напиши [контакту] {who} у додатку {app} {text}</item>
+        <item>напиши [контакту] {who} в додатку {app} {text}</item>
+        <item>напиши [контакту] {who} у додатку {app}</item>
+        <item>напиши [контакту] {who} в додатку {app}</item>
+        <item>напиши через {app} [контакту] {whoandtext}</item>
+        <item>повідом [контакт] {who} у додатку {app} {text}</item>
+        <item>повідом [контакт] {who} в додатку {app} {text}</item>
+        <item>повідом [контакт] {who} у додатку {app}</item>
+        <item>повідом [контакт] {who} в додатку {app}</item>
+        <item>повідом через {app} [контакт] {whoandtext}</item>
+        <item>повідом [контакт] {whoandtext}</item>
+        <item>напиши [контакту] {whoandtext}</item>
+        <item>надішліть повідомлення [контакту] {who} з текстом {text}</item>
     </string-array>
     <string-array name="voice_commands_call">
-        <item>зателефонуй {who}</item>
-        <item>зателефонуйте {who}</item>
-        <item>телефонуй {who}</item>
-        <item>подзвони {who}</item>
-        <item>подзвоніть {who}</item>
-        <item>набери {who}</item>
-        <item>зроби дзвінок {who}</item>
+        <item>зателефонуй [контакту] {who}</item>
+        <item>зателефонуйте [контакту] {who}</item>
+        <item>телефонуй [контакту] {who}</item>
+        <item>подзвони [контакту] {who}</item>
+        <item>подзвоніть [контакту] {who}</item>
+        <item>набери [контакт] {who}</item>
+        <item>зроби дзвінок [контакту] {who}</item>
     </string-array>
     <string-array name="voice_commands_describe_screen">
         <item>опиши екран</item>
@@ -166,8 +183,7 @@
     </string-array>
     <string-array name="voice_commands_type_text">
         <item>введи {text}</item>
-        <item>напиши {text}</item>
-        <item>набери {text}</item>
+        <item>надрукуй {text}</item>
         <item>введіть {text}</item>
     </string-array>
     <string-array name="voice_commands_run">
@@ -238,38 +254,55 @@
     </string-array>
     <string-array name="voice_commands_text_delete">
         <item>видали {target}</item>
-        <item>стеріть {target}</item>
+        <item>зітри {target}</item>
         <item>прибери {target}</item>
     </string-array>
     <string-array name="voice_commands_text_next">
         <item>[до] наступного {units}</item>
         <item>[до] наступних {units}</item>
+        <item>[на] наступний {units}</item>
+        <item>[на] наступне {units}</item>
+        <item>[на] наступну {units}</item>
+        <item>[на] наступні {units}</item>
         <item>вправо на {units}</item>
         <item>вперед на {units}</item>
     </string-array>
     <string-array name="voice_commands_text_previous">
         <item>[до] попереднього {units}</item>
         <item>[до] попередніх {units}</item>
+        <item>[на] попередній {units}</item>
+        <item>[на] попереднє {units}</item>
+        <item>[на] попередню {units}</item>
+        <item>[на] попередні {units}</item>
         <item>останні {units}</item>
+        <item>останній {units}</item>
+        <item>останнє {units}</item>
+        <item>останню {units}</item>
         <item>вліво на {units}</item>
         <item>назад на {units}</item>
     </string-array>
     <string-array name="voice_commands_text_start">
         <item>[на] початок {unit}</item>
+        <item>до початку {unit}</item>
         <item>[на] початок</item>
+        <item>до початку</item>
     </string-array>
     <string-array name="voice_commands_text_end">
-        <item>[в] кінець {unit}</item>
-        <item>[в] кінець</item>
+        <item>[в|у] кінець {unit}</item>
+        <item>[в|у] кінець</item>
         <item>[на] кінець {unit}</item>
         <item>[на] кінець</item>
+        <item>до кінця {unit}</item>
+        <item>до кінця</item>
     </string-array>
     <string-array name="voice_commands_text_characters">
         <item>символ</item>
         <item>символи</item>
         <item>символів</item>
         <item>символа</item>
+        <item>символу</item>
         <item>літера</item>
+        <item>літеру</item>
         <item>літери</item>
         <item>літер</item>
     </string-array>
@@ -282,7 +315,6 @@
     <string-array name="voice_commands_text_sentences">
         <item>речення</item>
         <item>речень</item>
-        <item>речення</item>
     </string-array>
     <string-array name="voice_commands_text_lines">
         <item>рядок</item>
@@ -298,9 +330,13 @@
     </string-array>
     <string-array name="voice_commands_text_whole">
         <item>текст</item>
+        <item>тексту</item>
         <item>поле</item>
+        <item>поля</item>
         <item>текстове поле</item>
+        <item>текстового поля</item>
         <item>документ</item>
+        <item>документа</item>
     </string-array>
     <string-array name="voice_commands_text_numbers">
         <item>один|одне|одну|одна|одного</item>
@@ -333,7 +369,7 @@
     <string name="voice_commands_help_text_start_description">Переміщує курсор на початок одиниці або тексту</string>
     <string name="voice_commands_help_text_end_description">Переміщує курсор у кінець одиниці або тексту</string>
     <string name="voice_commands_help_text_move_description">ЦІЛЬ — одна з фраз вище, наприклад «перемісти курсор вліво на п’ять слів» або «перейди в кінець рядка»</string>
-    <string name="voice_commands_help_text_select_description">Виділяє текст від курсора, наприклад «виділи наступних 2 слова», або текст у полі</string>
+    <string name="voice_commands_help_text_select_description">Виділяє текст від курсора, наприклад «виділи наступні 2 слова», або текст у полі</string>
     <string name="voice_commands_help_text_copy_description">Копіює текст від курсора, наприклад «скопіюй попереднє речення», або текст у полі</string>
     <string name="voice_commands_help_text_cut_description">Вирізає текст від курсора, наприклад «виріж до кінця абзацу»</string>
     <string name="voice_commands_help_text_delete_description">Видаляє текст від курсора, наприклад «видали останні 5 слів»</string>
@@ -353,7 +389,7 @@
     <string name="voice_commands_help_send_previous_description">Надсилає результат попередньої команди, наприклад опис</string>
     <string name="voice_commands_help_copy_result_description">Копіює результат попередньої команди або останню озвучену фразу</string>
     <string name="voice_commands_help_wait_description">Чекає перед наступною командою</string>
-    <string name="voice_commands_help_chain">Скажіть кілька команд одну за одною, поєднавши їх одним зі слів: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Наприклад: «на головний екран потім відкрий Messages».</string>
+    <string name="voice_commands_help_chain">Скажіть кілька команд одну за одною, поєднавши їх одним зі слів: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Наприклад: «головний екран потім відкрий Messages».</string>
     <string name="voice_commands_help_placeholder_target">ЦІЛЬ</string>
     <string name="voice_commands_help_placeholder_units">ОДИНИЦІ</string>
     <string name="voice_commands_help_placeholder_unit">ОДИНИЦЯ</string>

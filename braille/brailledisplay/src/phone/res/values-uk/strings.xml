@@ -25,7 +25,7 @@
   <string name="overlay_pan_left_button">Панорамувати вліво</string>
   <string name="overlay_pan_right_button">Панорамувати вправо</string>
   <string name="bd_preferences_title">Брайлівський дисплей</string>
-  <string name="bd_preferences_banner_sandfly_off_subtitle">Щоб використовувати брайлівський дисплей, спершу ввімкніть функцію SandFly</string>
+  <string name="bd_preferences_banner_sandfly_off_subtitle">Щоб використовувати брайлівський дисплей, спершу ввімкніть SandFly</string>
   <string name="bd_preferences_banner_sandfly_off_button">Перейти до SandFly</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Щоб використовувати брайлівський дисплей, спершу ввімкніть Bluetooth</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Увімкнути Bluetooth</string>
@@ -41,7 +41,7 @@
   <string name="bd_preference_scan_activated_title">Пошук пристроїв…</string>
   <string name="bd_preference_languages_and_commands_category_title">Мови й команди</string>
   <string name="pref_codes_title">Мови</string>
-  <string name="pref_preferred_output_codes_title">Вибрана мова читання</string>
+  <string name="pref_preferred_output_codes_title">Бажана мова читання</string>
   <string name="pref_preferred_input_codes_title">Бажана мова введення</string>
   <string name="pref_preferred_braille_grade_title">Бажаний рівень шрифту Брайля</string>
   <string name="bd_switch_input_code_gesture_tip_dialog_title">Швидко змінювати мову введення</string>
@@ -59,8 +59,8 @@
   <string name="bd_enhanced_keymap_dialog_positive_button">Налаштування</string>
   <string name="bd_command_change_dialog_title">Деякі команди оновлено</string>
   <string name="bd_command_change_dialog_message">У цій версії SandFly оновлено вказані нижче команди брайлівського дисплея.\n\n• Попередній об’єкт: натисніть крапки 1, 7\n\n• Наступний об’єкт: натисніть крапки 4, 8\n\n• Попередній елемент керування читанням: натисніть крапки 2, 3, 7, 8\n\n• Наступний елемент керування читанням: натисніть крапки 5, 6, 7, 8</string>
-  <string name="bd_preference_braille_contracted">Скорочена брайлівська розкладка</string>
-  <string name="bd_preference_braille_uncontracted">Розширена брайлівська розкладка</string>
+  <string name="bd_preference_braille_contracted">Шрифт Брайля зі скороченнями</string>
+  <string name="bd_preference_braille_uncontracted">Шрифт Брайля без скорочень</string>
   <string name="bd_braille_grade_tips">Щоб швидко перемикатися між скороченою і розширеною розкладкою за допомогою брайлівського дисплея, натисніть пробіл і крапки 1, 2, 4 й 5.\n\nЦя команда працює, якщо ви використовуєте мову з обома рівнями шрифту Брайля.</string>
   <string name="bd_preference_key_bindings_title">Команди для брайлівського дисплея</string>
   <string name="bd_preference_key_bindings_summary">Переглянути команди клавіш для брайлівського дисплея</string>
@@ -78,7 +78,7 @@
   <string name="bd_commands_bindings_category_text_editing_title">Редагування тексту</string>
   <string name="bd_commands_bindings_category_text_editing_summary">Переміщення курсора й видалення тексту</string>
   <string name="bd_commands_bindings_category_web_navigation_title">Навігація в мережі</string>
-  <string name="bd_commands_bindings_category_web_navigation_summary">Комбінації клавіш для переходу між елементами вебконтенту, наприклад заголовками</string>
+  <string name="bd_commands_bindings_category_web_navigation_summary">Комбінації клавіш для переходу між елементами вебвмісту, наприклад заголовками</string>
   <string name="bd_key_bindings_sandfly_commands">Команди SandFly</string>
   <string name="bd_key_bindings_reset_all">Скинути всі клавіші</string>
   <string name="bd_key_bindings_no_keys">Немає клавіш</string>
@@ -101,12 +101,12 @@
   <string name="bd_braille_elements_longClickable">• ⠿⠤ позначає об’єкт, який можна натиснути й утримувати</string>
   <string name="bd_braille_elements_edt">• edt позначає текстове поле, яке можна редагувати</string>
   <string name="bd_braille_elements_mln">• mln позначає текстове поле з кількома рядками</string>
-  <string name="bd_braille_elements_checked">• () або (x) позначає прапорець або перемикач</string>
-  <string name="bd_braille_elements_checked_content_description">Дужки чи символ x у дужках позначають прапорець або перемикач</string>
+  <string name="bd_braille_elements_checked">• () або (x) позначає прапорець або радіокнопку</string>
+  <string name="bd_braille_elements_checked_content_description">Дужки чи символ x у дужках позначають прапорець або радіокнопку</string>
   <string name="bd_braille_elements_sel">• sel позначає виділений об’єкт</string>
   <string name="bd_braille_elements_gra">• gra позначає графічний об’єкт</string>
   <string name="bd_braille_elements_hdg">• hdg позначає заголовок</string>
-  <string name="bd_braille_elements_h1_to_h6">• \"h%1$s – h%2$s\" позначає діапазон заголовків від %1$s до %2$s</string>
+  <string name="bd_braille_elements_h1_to_h6">• від h%1$s до h%2$s позначає заголовки від %1$s до %2$s</string>
   <string name="bd_braille_elements_expanded">• \"-\" позначає розгорнутий об’єкт</string>
   <string name="bd_braille_elements_expanded_content_description">Мінус позначає розгорнутий об’єкт</string>
   <string name="bd_braille_elements_collapsed">• \"+\" позначає згорнутий об’єкт</string>
@@ -114,8 +114,8 @@
   <string name="bd_braille_elements_in_progress">• ⠣⠿⠜ позначає завантаження</string>
   <string name="bd_braille_elements_lst">• lst позначає список</string>
   <string name="bd_braille_elements_chk">• chk позначає прапорець</string>
-  <string name="bd_braille_elements_rbtn">• rbtn позначає перемикач</string>
-  <string name="bd_braille_elements_vlnk">• vlnk позначає натиснуте посилання</string>
+  <string name="bd_braille_elements_rbtn">• rbtn позначає радіокнопку</string>
+  <string name="bd_braille_elements_vlnk">• vlnk позначає відвідане посилання</string>
   <string name="bd_braille_elements_tbl">• tbl позначає таблицю</string>
   <string name="bd_braille_elements_grd">• grd позначає сітку</string>
   <string name="bd_braille_elements_row">• [r1] позначає рядок 1</string>
@@ -128,7 +128,7 @@
   <string name="bd_auto_scroll_tips">Щоб збільшити тривалість відображення, натисніть крапку 4. Щоб зменшити тривалість відображення, натисніть крапку 1.\n\nЦі команди працюють, лише коли ввімкнено автопрокручування.</string>
   <string name="bd_auto_adjust_duration_title">Автоматично коригувати час відображення</string>
   <string name="bd_auto_adjust_duration_summary">Тривалість відображення змінюється залежно від довжини тексту</string>
-  <string name="bd_auto_scroll_duration_title">Тривалість відображення за умовчанням</string>
+  <string name="bd_auto_scroll_duration_title">Типова тривалість відображення</string>
   <string name="bd_auto_scroll_duration_value_text">%s с</string>
   <string name="bd_auto_scroll_duration_unit">Секунди</string>
   <string name="bd_auto_scroll_duration_minimum">мінімальна</string>
@@ -240,7 +240,7 @@
   <string name="bd_cmd_sandfly_settings">Відкрити налаштування SandFly</string>
   <string name="bd_cmd_switch_to_next_input_language">Вибрати наступну мову введення</string>
   <string name="bd_cmd_switch_to_next_output_language">Вибрати наступну мову читання</string>
-  <string name="bd_cmd_toggle_contracted_mode">Переключатися між шрифтами зі скороченнями і без</string>
+  <string name="bd_cmd_toggle_contracted_mode">Перемикатися між шрифтом Брайля зі скороченнями й без скорочень</string>
   <string name="bd_cmd_help">Відкрити команди брайлівського дисплея</string>
   <string name="bd_cmd_braille_display_settings">Відкрити налаштування брайлівського дисплея</string>
   <string name="bd_cmd_turn_off_braille_display">Вимкнути брайлівський дисплей</string>
@@ -278,16 +278,16 @@
   <string name="bd_cmd_previous_button">Попередня кнопка</string>
   <string name="bd_cmd_next_checkbox">Наступний прапорець</string>
   <string name="bd_cmd_previous_checkbox">Попередній прапорець</string>
-  <string name="bd_cmd_next_radio_button">Наступний перемикач</string>
-  <string name="bd_cmd_previous_radio_button">Попередній перемикач</string>
+  <string name="bd_cmd_next_radio_button">Наступна радіокнопка</string>
+  <string name="bd_cmd_previous_radio_button">Попередня радіокнопка</string>
   <string name="bd_cmd_next_combo_box">Наступне поле зі списком</string>
   <string name="bd_cmd_previous_combo_box">Попереднє поле зі списком</string>
   <string name="bd_cmd_next_edit_field">Наступне поле редагування</string>
   <string name="bd_cmd_previous_edit_field">Попереднє поле редагування</string>
-  <string name="bd_cmd_next_visited_link">Наступне натиснуте посилання</string>
-  <string name="bd_cmd_previous_visited_link">Попереднє натиснуте посилання</string>
-  <string name="bd_cmd_next_unvisited_link">Наступне ненатиснуте посилання</string>
-  <string name="bd_cmd_previous_unvisited_link">Попереднє ненатиснуте посилання</string>
+  <string name="bd_cmd_next_visited_link">Наступне відвідане посилання</string>
+  <string name="bd_cmd_previous_visited_link">Попереднє відвідане посилання</string>
+  <string name="bd_cmd_next_unvisited_link">Наступне невідвідане посилання</string>
+  <string name="bd_cmd_previous_unvisited_link">Попереднє невідвідане посилання</string>
   <string name="bd_cmd_previous_row">Попередній рядок</string>
   <string name="bd_cmd_next_row">Наступний рядок</string>
   <string name="bd_cmd_previous_column">Попередній стовпець</string>
@@ -295,7 +295,7 @@
   <string name="bd_cmd_subcategory_title_basic">Основні</string>
   <string name="bd_cmd_subcategory_title_window">Вікно</string>
   <string name="bd_cmd_subcategory_title_place_on_page">Місце на сторінці</string>
-  <string name="bd_cmd_subcategory_title_web_content">Веб-контент</string>
+  <string name="bd_cmd_subcategory_title_web_content">Вебвміст</string>
   <string name="bd_cmd_subcategory_title_reading_controls">Елементи керування читанням</string>
   <string name="bd_cmd_subcategory_title_auto_scroll">Автопрокручування</string>
   <string name="bd_cmd_subcategory_title_move_cursor">Переміщення курсора</string>
@@ -307,7 +307,7 @@
   <string name="bd_cmd_subcategory_title_content">Контент</string>
   <string name="bd_cmd_subcategory_title_headings">Заголовки</string>
   <string name="bd_cmd_subcategory_title_controls">Елементи керування</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Ви можете швидко переміщатися вебсторінками, використавши команду для переходу в режим перегляду, а потім – наведені нижче комбінації клавіш на клавіатурі.\n\nЇх також можна використовувати без переходу в режим перегляду, але до команд \"Далі\" потрібно додавати крапку 8.</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Ви можете швидко переміщатися вебсторінками, використавши команду для переходу в режим перегляду, а потім — наведені нижче комбінації клавіш на клавіатурі.\n\nЇх також можна використовувати без переходу в режим перегляду, але до команд «Далі» потрібно додавати крапку 8.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Навігація в таблиці</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Вимкнути налаштування брайлівського дисплея?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Ви можете будь-коли ввімкнути їх знову в налаштуваннях SandFly</string>
@@ -318,13 +318,13 @@
   <string name="bd_caption_tutorial_dialog_message">Щоб показати чи сховати субтитри для цього відео, натисніть пробіл і крапки 1, 4, 7 і 8.\n\nЩоб субтитри відображались автоматично, увімкніть опцію \"Показувати субтитри на брайлівському дисплеї\".</string>
   <string name="bd_caption_tutorial_dialog_checkbox">Завжди показувати це повідомлення, коли доступні субтитри</string>
   <string name="bd_usb_connect_dialog_title">Брайлівський дисплей під’єднано до USB</string>
-  <string name="bd_usb_connect_dialog_message">Акумулятор вашого пристрою \"%s\" заряджає брайлівський дисплей.\n\nЩоб перемкнутися на Bluetooth-з’єднання, від’єднайте USB або USB-концентратор і виберіть \"Налаштування SandFly\" &gt; \"Брайлівський дисплей\".</string>
-  <string name="bd_device">телефона</string>
+  <string name="bd_usb_connect_dialog_message">Ваш %s заряджає брайлівський дисплей від свого акумулятора.\n\nЩоб перемкнутися на Bluetooth, від’єднайте USB або USB-концентратор і виберіть «Налаштування SandFly» &gt; «Брайлівський дисплей».</string>
+  <string name="bd_device">телефон</string>
   <string name="bd_battery_low_dialog_title">%s: низький заряд акумулятора</string>
-  <string name="bd_battery_low_dialog_message">Акумулятор вашого пристрою \"%s\" заряджає брайлівський дисплей.\n\nЩоб економити заряд акумулятора:\n\n
+  <string name="bd_battery_low_dialog_message">Ваш %s заряджає брайлівський дисплей від свого акумулятора.\n\nЩоб економити заряд акумулятора:\n\n
     1. Перейдіть у налаштування брайлівського дисплея.\n
     2. Від’єднайте брайлівський дисплей від USB-порту.\n
-    3. Підключіть брайлівський дисплей через Bluetooth.</string>
+  3. Підключіть брайлівський дисплей через Bluetooth.</string>
   <string name="bd_battery_low_dialog_button">Налаштування брайлівського дисплея</string>
   <string name="popup_message_history_title">Історія повідомлень і сповіщень</string>
   <string name="popup_message_history_clear">Очистити все</string>
@@ -333,20 +333,37 @@
   <string name="popup_message_history_consent_dialog_msg">Деякі повідомлення, зокрема сповіщення й сигнали будильника, зберігатимуться в SandFly. Це налаштування можна будь-коли змінити.</string>
   <string name="popup_message_history_consent_dialog_positive_btn">Увімкнути</string>
   <string name="popup_message_history_consent_dialog_negative_btn">Ні, дякую</string>
-    <string name="external_display_channel">Брайлівські дисплеї з інших програм</string>
+  <string name="external_display_channel">Брайлівські дисплеї з інших додатків</string>
     <string name="external_display_ask_title">Дозволити <xliff:g id="app" example="Notetaker">%1$s</xliff:g> бути брайлівським дисплеєм для SandFly?</string>
     <string name="external_display_ask_text">SandFly не використовуватиме його, доки ви не дозволите.</string>
-    <string name="external_display_warning"><xliff:g id="app" example="Notetaker">%1$s</xliff:g> зможе читати все, що SandFly показує шрифтом Брайля, а це може бути будь-що на екрані, зокрема повідомлення й те, що ви вводите. Програма також зможе керувати пристроєм так само, як ви за допомогою брайлівського дисплея: вводити текст, відкривати програми й виконувати будь-які команди SandFly. Дозволяйте це лише програмам, яким довіряєте.</string>
+  <string name="external_display_warning"><xliff:g id="app" example="Notetaker">%1$s</xliff:g> зможе читати все, що SandFly показує шрифтом Брайля, а це може бути будь-що на екрані, зокрема повідомлення й те, що ви вводите. Додаток також зможе керувати пристроєм так само, як ви за допомогою брайлівського дисплея: вводити текст, відкривати додатки й виконувати будь-які команди SandFly. Дозволяйте це лише додаткам, яким довіряєте.</string>
     <string name="external_display_allow">Дозволити</string>
     <string name="external_display_deny">Не дозволяти</string>
-    <string name="external_display_in_use_title"><xliff:g id="app" example="Notetaker">%1$s</xliff:g> – ваш брайлівський дисплей</string>
+  <string name="external_display_in_use_title"><xliff:g id="app" example="Notetaker">%1$s</xliff:g> — ваш брайлівський дисплей</string>
     <string name="external_display_in_use_text">Поки SandFly використовує його, <xliff:g id="app" example="Notetaker">%1$s</xliff:g> може читати екран і керувати пристроєм.</string>
-    <string name="external_displays_title">Дисплеї з інших програм</string>
-    <string name="external_displays_summary">Програми, які ви дозволите, можуть бути брайлівськими дисплеями для SandFly. Програма, яка є брайлівським дисплеєм, може читати екран і керувати пристроєм.</string>
-    <string name="external_displays_none">Жодна програма не може бути брайлівським дисплеєм.</string>
+  <string name="external_displays_title">Дисплеї з інших додатків</string>
+  <string name="external_displays_summary">Додатки, яким ви це дозволите, можуть бути брайлівськими дисплеями для SandFly. Додаток, який є брайлівським дисплеєм, може читати екран і керувати пристроєм.</string>
+  <string name="external_displays_none">Жоден додаток не може бути брайлівським дисплеєм.</string>
     <string name="bd_preference_hide_screen_keyboard_title">Приховувати екранну клавіатуру</string>
     <string name="bd_turn_braille_on_screen_overlay_on">Брайлівський вивід на екрані ввімкнено</string>
     <string name="bd_turn_braille_on_screen_overlay_off">Брайлівський вивід на екрані вимкнено</string>
     <string name="pref_secondary_output_code_title">Додаткова таблиця Брайля</string>
     <string name="pref_secondary_output_code_none">Немає</string>
+  <string name="display_access_channel">Додатки, які використовують брайлівський дисплей</string>
+  <string name="display_access_ask_title">Дозволити <xliff:g id="app" example="LinDeck">%1$s</xliff:g> використовувати ваш брайлівський дисплей?</string>
+  <string name="display_access_ask_text">SandFly використовуватиме дисплей, доки ви не дозволите.</string>
+  <string name="display_access_warning">Поки брайлівським дисплеєм користується <xliff:g id="app" example="LinDeck">%1$s</xliff:g>, цей додаток отримує кожне натискання клавіші на дисплеї, зокрема те, що ви вводите, і показує на клітинках те, що сам вибирає. SandFly тоді не використовує дисплей. Дозволяйте це лише додаткам, яким довіряєте.</string>
+  <string name="display_access_allow">Дозволити</string>
+  <string name="display_access_deny">Не дозволяти</string>
+  <string name="display_access_apps_title">Додатки, які використовують брайлівський дисплей</string>
+  <string name="display_access_apps_summary">Додатки, яким ви це дозволите, можуть використовувати брайлівський дисплей через власний BRLTTY. Поки один із них це робить, SandFly не використовує дисплей, а додаток отримує кожне натискання клавіші на ньому.</string>
+  <string name="display_access_apps_none">Жоден додаток не може використовувати брайлівський дисплей.</string>
+  <string name="pref_bd_math_code_title">Математичний код Брайля</string>
+  <string name="pref_bd_latex_as_math_title">Показувати LaTeX як математичні формули</string>
+  <string name="pref_bd_math_code_nemeth_title">Код Немета</string>
+  <string name="pref_bd_math_code_ueb_title">Технічна нотація UEB</string>
+  <string name="pref_bd_following_items_title">Показувати наступні елементи на багаторядкових дисплеях</string>
+  <string name="pref_bd_graphic_area_title">Графічна область Dot Pad</string>
+  <string name="pref_bd_graphic_area_text_title">Текст</string>
+  <string name="pref_bd_graphic_area_focused_image_title">Зображення елемента у фокусі</string>
 </resources>

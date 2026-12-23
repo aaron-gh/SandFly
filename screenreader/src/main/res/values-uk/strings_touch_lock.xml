@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Нічого</string>
     <string name="value_locked_touch_sound">Звук</string>
     <string name="value_locked_touch_vibration">Вібрація</string>
+    <string name="value_lock_touch_proximity_in_call">Коли датчик наближення закрито під час виклику</string>
 </resources>

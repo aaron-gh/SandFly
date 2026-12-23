@@ -20,7 +20,7 @@
   <string name="notification_category_sys">Статус системи</string>
   <string name="notification_category_service">Сервіс</string>
   <string name="template_drawer_opened">Меню \"%1$s\"</string>
-  <string name="template_text_replaced">\"%1$s\" вставлено замість \"%2$s\"</string>
+  <string name="template_text_replaced">«<xliff:g id="new_text">%1$s</xliff:g>» вставлено замість «<xliff:g id="old_text">%2$s</xliff:g>»</string>
   <string name="template_text_removed">%1$s видалено</string>
   <string name="template_text_cut">вирізано: %1$s</string>
   <string name="template_text_pasted">вставлено: %1$s</string>
@@ -44,7 +44,7 @@
   <string name="value_tabwidget">Панель вкладок</string>
   <string name="value_spinner">Спадний список</string>
   <string name="value_checkbox">Прапорець</string>
-  <string name="value_radio_button">Перемикач</string>
+  <string name="value_radio_button">Радіокнопка</string>
   <string name="value_button">Кнопка</string>
   <string name="value_seek_bar">Повзунок</string>
   <string name="value_switch">Перемикач</string>
@@ -183,8 +183,8 @@
   <string name="template_partial_magnification_scale_changed">Часткове збільшення на %1$d%%</string>
   <string name="magnification_off">Збільшення вимкнено</string>
   <string name="template_speech_rate_change">Темп мовлення: %1$d%%</string>
-  <string name="template_accessibility_volume_change_increase">Збільшити гучність функцій доступності до %1$d%%.</string>
-  <string name="template_accessibility_volume_change_decrease">Зменшити гучність функції доступності до %1$d%%.</string>
+  <string name="template_accessibility_volume_change_increase">Збільшити гучність функцій доступності до <xliff:g id="percent">%1$d</xliff:g>%%.</string>
+  <string name="template_accessibility_volume_change_decrease">Зменшити гучність функцій доступності до <xliff:g id="percent">%1$d</xliff:g>%%.</string>
   <string name="template_touch_latency_reach_maximum">Максимум</string>
   <string name="template_touch_latency_reach_minimum">Мінімум</string>
   <string name="template_volume_change_maximum">Максимум</string>
@@ -204,7 +204,7 @@
   <string name="drag_started">Перетягування розпочато</string>
   <string name="drag_dropped">Перетягнутий елемент відпущено</string>
   <string name="drag_cancelled">Перетягування скасовано</string>
-    <string name="template_brightness_changed">Яскравість <xliff:g id="percent">%1$d</xliff:g> відсотків.</string>
+  <string name="template_brightness_changed">Яскравість: <xliff:g id="percent">%1$d</xliff:g>%%.</string>
     <string name="brightness_needs_permission">Щоб змінювати яскравість, дозвольте змінювати налаштування системи.</string>
     <string name="brightness_adaptive_on">Вимкніть адаптивну яскравість, щоб змінити яскравість.</string>
     <string name="telegram_replying_to">у відповідь на <xliff:g id="name" example="Ronan">%1$s</xliff:g>: <xliff:g id="text" example="What other features do you like?">%2$s</xliff:g></string>

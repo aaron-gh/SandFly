@@ -138,7 +138,7 @@
     <string name="script_builder_setting_button">Кнопка</string>
     <string name="script_builder_setting_value">%1$s, у кроках як %2$s</string>
     <string name="script_builder_setting_summary">Зведення</string>
-    <string name="script_builder_setting_default">Значення за умовчанням</string>
+    <string name="script_builder_setting_default">Типове значення</string>
     <string name="script_builder_setting_options">Опції</string>
     <string name="script_builder_setting_options_help">Одна опція в рядку.</string>
     <string name="script_builder_option_one">Опція 1</string>
@@ -166,7 +166,7 @@
     <string name="script_builder_speech_find">Текст для заміни</string>
     <string name="script_builder_speech_replace_with">Замінити на</string>
     <string name="script_builder_speech_text">Текст</string>
-    <string name="script_builder_speech_text_help">{text} – те, що промовив би SandFly.</string>
+    <string name="script_builder_speech_text_help">{text} — те, що промовив би SandFly.</string>
     <string name="script_builder_when_app_leave">Коли додаток закривається</string>
     <string name="script_builder_when_text_change">Коли текст змінюється</string>
     <string name="script_builder_when_content_change">Коли екран змінюється</string>
@@ -296,4 +296,10 @@
     <string name="script_builder_rule_for_row">Кожен рядок, схожий на той, у якому він є</string>
     <string name="script_builder_rule_for_item_choice">Кожен елемент, схожий на досліджений елемент</string>
     <string name="script_builder_setting_command">Команда</string>
+    <string name="script_builder_recording_item_not_pressed">Елемент, указаний у правилі, не натиснуто. Натискання до нього не записано.</string>
+    <string name="script_builder_when_audio_connect">Коли аудіопристрій підключається</string>
+    <string name="script_builder_when_audio_disconnect">Коли аудіопристрій відключається</string>
+    <string name="script_builder_when_audio_connect_value">Коли аудіопристрій підключається: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Коли аудіопристрій відключається: %1$s</string>
+    <string name="script_builder_device_name">Назва пристрою</string>
 </resources>
