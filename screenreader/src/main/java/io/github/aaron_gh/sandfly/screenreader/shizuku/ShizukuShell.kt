@@ -101,11 +101,16 @@ object ShizukuShell {
    */
   fun addConnectListener(listener: (IShizukuGrants) -> Unit) {
     connectListeners += listener
-    service?.let { connected -> executor.execute { tell(listener, connected) } }
+    tellConnected(listener)
   }
 
   fun removeConnectListener(listener: (IShizukuGrants) -> Unit) {
     connectListeners -= listener
+  }
+
+  /** Calls [call] once with the service on the commands thread, if it is connected. */
+  fun tellConnected(call: (IShizukuGrants) -> Unit) {
+    service?.let { connected -> executor.execute { tell(call, connected) } }
   }
 
   private fun tell(listener: (IShizukuGrants) -> Unit, connected: IShizukuGrants) {
