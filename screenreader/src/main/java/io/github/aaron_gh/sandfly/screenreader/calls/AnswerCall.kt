@@ -51,7 +51,9 @@ object AnswerCall {
    * listener has connected. [callState] is the TelephonyManager call state SandFly follows, which stays
    * idle without READ_PHONE_STATE. A ringing phone call is answered through Telecom; else an app's
    * ringing call through its notification; else, when the audio mode is the ringtone's, through
-   * Telecom. The result is logged.
+   * Telecom. The self-managed calls of apps such as WhatsApp and Signal also set the call state,
+   * but Telecom ignores them: with no managed call, the notification comes first. The result is
+   * logged.
    */
   @JvmStatic
   @MainThread
@@ -76,7 +78,7 @@ object AnswerCall {
       log(context, command, callState, it)
       result.accept(it)
     }
-    if (callState == TelephonyManager.CALL_STATE_RINGING) {
+    if (answersByTelecom(callState) { inManagedCall(context) }) {
       done.accept(answerByTelecom(context))
       return
     }
@@ -90,6 +92,34 @@ object AnswerCall {
             else Result.NO_CALL
         }
       )
+    }
+  }
+
+  /**
+   * Whether Answer call goes to Telecom before the call notifications: the [callState] is ringing
+   * and [inManagedCall] isn't false.
+   */
+  internal fun answersByTelecom(callState: Int, inManagedCall: () -> Boolean?): Boolean =
+    callState == TelephonyManager.CALL_STATE_RINGING && inManagedCall() != false
+
+  /**
+   * Whether Telecom has a managed call, such as a phone call, ringing or in progress; null without
+   * READ_PHONE_STATE or Telecom. Telecom doesn't answer or end self-managed calls for other apps.
+   */
+  @MainThread
+  internal fun inManagedCall(context: Context): Boolean? {
+    if (
+      context.checkSelfPermission(Manifest.permission.READ_PHONE_STATE) !=
+        PackageManager.PERMISSION_GRANTED
+    ) {
+      return null
+    }
+    val telecom = context.getSystemService(TelecomManager::class.java) ?: return null
+    return try {
+      telecom.isInManagedCall
+    } catch (e: SecurityException) {
+      Log.w(TAG, "Telecom refused the call check", e)
+      null
     }
   }
 
@@ -118,7 +148,8 @@ object AnswerCall {
   internal fun log(context: Context, command: String, callState: Int, result: Result) {
     Log.i(
       TAG,
-      "$command: $result; call state $callState, audio mode ${audioMode(context)}, " +
+      "$command: $result; call state $callState, managed call ${inManagedCall(context)}, " +
+        "audio mode ${audioMode(context)}, " +
         CallNotifications.describeForLog(context),
     )
   }

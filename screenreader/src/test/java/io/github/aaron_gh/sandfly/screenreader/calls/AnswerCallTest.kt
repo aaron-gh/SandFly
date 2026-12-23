@@ -58,4 +58,47 @@ class AnswerCallTest {
     assertFalse(EndCall.isPhoneCallAudio(AudioManager.MODE_IN_COMMUNICATION))
     assertFalse(EndCall.isPhoneCallAudio(AudioManager.MODE_NORMAL))
   }
+  @Test
+  fun answer_ringingManagedCall_goesToTelecom() {
+    assertTrue(AnswerCall.answersByTelecom(TelephonyManager.CALL_STATE_RINGING) { true })
+  }
+
+  @Test
+  fun answer_ringingSelfManagedCallOnly_goesToTheNotification() {
+    // WhatsApp and Signal calls set the call state; Telecom ignores acceptRingingCall for them.
+    assertFalse(AnswerCall.answersByTelecom(TelephonyManager.CALL_STATE_RINGING) { false })
+  }
+
+  @Test
+  fun answer_managedCallUnknown_goesToTelecom() {
+    assertTrue(AnswerCall.answersByTelecom(TelephonyManager.CALL_STATE_RINGING) { null })
+  }
+
+  @Test
+  fun answer_idle_goesToTheNotification_withoutTheTelecomCheck() {
+    assertFalse(
+      AnswerCall.answersByTelecom(TelephonyManager.CALL_STATE_IDLE) { error("not checked") }
+    )
+    assertFalse(
+      AnswerCall.answersByTelecom(TelephonyManager.CALL_STATE_OFFHOOK) { error("not checked") }
+    )
+  }
+
+  @Test
+  fun endCall_ringingOrInProgressManagedCall_goesToTelecom() {
+    assertTrue(EndCall.endsByTelecom(TelephonyManager.CALL_STATE_RINGING) { true })
+    assertTrue(EndCall.endsByTelecom(TelephonyManager.CALL_STATE_OFFHOOK) { true })
+    assertTrue(EndCall.endsByTelecom(TelephonyManager.CALL_STATE_OFFHOOK) { null })
+  }
+
+  @Test
+  fun endCall_selfManagedCallOnly_goesToTheNotification() {
+    assertFalse(EndCall.endsByTelecom(TelephonyManager.CALL_STATE_RINGING) { false })
+    assertFalse(EndCall.endsByTelecom(TelephonyManager.CALL_STATE_OFFHOOK) { false })
+  }
+
+  @Test
+  fun endCall_idle_goesToTheNotification_withoutTheTelecomCheck() {
+    assertFalse(EndCall.endsByTelecom(TelephonyManager.CALL_STATE_IDLE) { error("not checked") })
+  }
 }
