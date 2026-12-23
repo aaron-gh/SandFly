@@ -3673,21 +3673,47 @@ public class SelectorController implements UserInputEventListener {
       return false;
     }
 
-    Optional<ContextMenuItem> item =
-        menuItems.stream()
-            .filter(i -> i.getContextMenuItemId().equals(currentActionId))
-            .findFirst();
-    if (item.isPresent()) {
-      analytics.onSelectorActionEvent(getCurrentSetting(context, prefs));
-      // Telegram-based apps run some actions, such as Message options, and still return false, so
-      // an offered action counts as supported whatever the app returns.
-      if (!item.get().onClickPerformed()) {
-        LogUtils.w(TAG, "The app returned false for action %s", currentActionId);
-      }
-      return true;
-    } else {
+    int index = indexOfChosenAction(actionIds(menuItems), currentActionId);
+    if (index < 0) {
       return false;
     }
+    analytics.onSelectorActionEvent(getCurrentSetting(context, prefs));
+    // Telegram-based apps run some actions, such as Message options, and still return false, so
+    // an offered action counts as supported whatever the app returns.
+    if (!menuItems.get(index).onClickPerformed()) {
+      LogUtils.w(TAG, "The app returned false for action %s", currentActionId);
+    }
+    return true;
+  }
+
+  /**
+   * Returns the index in {@code ids} of the action {@code chosen} in Actions, or -1. An action
+   * whose ID changed since it was chosen is found by its name, where no other action has that
+   * name: React Native before 0.82 gives a custom action a new ID each time the item is read again.
+   */
+  @VisibleForTesting
+  static int indexOfChosenAction(List<ContextMenuItemId> ids, ContextMenuItemId chosen) {
+    int sameName = -1;
+    int sameNameCount = 0;
+    for (int i = 0; i < ids.size(); i++) {
+      ContextMenuItemId id = ids.get(i);
+      if (id.equals(chosen)) {
+        return i;
+      }
+      if (!chosen.title().isEmpty() && id.title().equals(chosen.title())) {
+        sameName = i;
+        sameNameCount++;
+      }
+    }
+    return sameNameCount == 1 ? sameName : -1;
+  }
+
+  private static List<ContextMenuItemId> actionIds(List<ContextMenuItem> items) {
+    List<ContextMenuItemId> ids = new ArrayList<>(items.size());
+    for (ContextMenuItem item : items) {
+      ids.add(item.getContextMenuItemId());
+    }
+    return ids;
   }
 
   private void resetActionMenuToDefault() {
@@ -4666,14 +4692,10 @@ public class SelectorController implements UserInputEventListener {
             Menu.NONE,
             context.getString(R.string.shortcut_perform_click_action)));
 
-    int currentActionIndex = 0; // Point to the default action "Click".
-    for (ContextMenuItem action : actions) {
-      if (action.getContextMenuItemId().equals(currentActionId)) {
-        currentActionIndex = menuItems.size();
-      }
-      menuItems.add(action);
-    }
-    return currentActionIndex;
+    menuItems.addAll(actions);
+    int currentActionIndex = indexOfChosenAction(actionIds(menuItems), currentActionId);
+    // Without the chosen action, point to the default action "Click".
+    return Math.max(currentActionIndex, 0);
   }
 
   private boolean isContextualSetting(Setting setting) {
