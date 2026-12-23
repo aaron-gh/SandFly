@@ -130,6 +130,26 @@ class GuideMarkdownTest {
   }
 
   @Test
+  fun chineseNotesAreNotes() {
+    val html =
+      render(
+        "01-a.md" to
+          """
+          ## 入门 {#getting-started}
+
+          注意：这是注释。
+
+          **注意：** 这也是注释。
+
+          普通段落。
+          """
+      )
+    assertTrue(html.contains("<p class=\"note\">注意：这是注释。</p>"))
+    assertTrue(html.contains("<p class=\"note\"><strong>注意：</strong> 这也是注释。</p>"))
+    assertTrue(html.contains("<p>普通段落。</p>"))
+  }
+
+  @Test
   fun includedDocumentsMoveDownALevelAndKeepTheirLinks() {
     val scripting =
       """
