@@ -230,6 +230,8 @@ public class AccessibilityNodeInfoUtils {
   }
 
   private static final int SYSTEM_ACTION_MAX = 0x01FFFFFF;
+  // IDs of Android's own resources start with package 0x01.
+  private static final int FRAMEWORK_RESOURCE_ID_MIN = 0x01000000;
 
   public static final int WINDOW_TYPE_PICTURE_IN_PICTURE = 1000;
 
@@ -1070,38 +1072,57 @@ public class AccessibilityNodeInfoUtils {
     return customActions;
   }
 
+  /**
+   * Whether {@code action} is one an app made up, as opposed to one of Android's own. Android's
+   * newer actions have IDs from Android's resource range, up to {@link #SYSTEM_ACTION_MAX}. Some
+   * apps give their own actions IDs from that range too: such an action is the app's own when it
+   * has a label and neither this version of Android nor AndroidX has a standard action with its ID.
+   */
   public static boolean isCustomAction(AccessibilityActionCompat action) {
     int id = action.getId();
     if (id > SYSTEM_ACTION_MAX) {
       return true;
     }
-    // Some apps give their own actions IDs from android.R.id. Allow named actions there when
-    // they don't use an ID already assigned to a standard accessibility action.
-    if ((id >>> 16) != (android.R.id.background >>> 16) || TextUtils.isEmpty(action.getLabel())) {
-      return false;
-    }
-    ImmutableSet<Integer> standardIds = StandardActionIds.IDS;
-    return standardIds != null && !standardIds.contains(id);
+    return id >= FRAMEWORK_RESOURCE_ID_MIN
+        && !TextUtils.isEmpty(action.getLabel())
+        && !StandardActionIds.IDS.contains(id);
   }
 
-  /** Loads the public action constants of the running Android version on first use. */
+  /** The IDs of the standard actions of this version of Android and of AndroidX, read once. */
   private static final class StandardActionIds {
-    private static final @Nullable ImmutableSet<Integer> IDS = load();
+    private static final ImmutableSet<Integer> IDS = load();
 
-    private static @Nullable ImmutableSet<Integer> load() {
+    private static ImmutableSet<Integer> load() {
       ImmutableSet.Builder<Integer> ids = ImmutableSet.builder();
-      try {
-        for (Field field : AccessibilityAction.class.getFields()) {
-          if (field.getType() == AccessibilityAction.class && Modifier.isStatic(field.getModifiers())) {
-            AccessibilityAction action = (AccessibilityAction) field.get(null);
-            if (action != null) {
-              ids.add(action.getId());
-            }
-          }
+      for (Field field : AccessibilityAction.class.getFields()) {
+        if (field.getType() != AccessibilityAction.class
+            || !Modifier.isStatic(field.getModifiers())) {
+          continue;
         }
-      } catch (IllegalAccessException | SecurityException e) {
-        LogUtils.w(TAG, "Could not read Android's standard accessibility actions: %s", e);
-        return null;
+        try {
+          AccessibilityAction action = (AccessibilityAction) field.get(null);
+          if (action != null) {
+            ids.add(action.getId());
+          }
+        } catch (IllegalAccessException | RuntimeException e) {
+          LogUtils.w(TAG, "Could not read the standard action %s: %s", field.getName(), e);
+        }
+      }
+      // AndroidX knows actions of newer versions of Android than the one running, and an app can
+      // offer those on an older version.
+      for (Field field : AccessibilityActionCompat.class.getFields()) {
+        if (field.getType() != AccessibilityActionCompat.class
+            || !Modifier.isStatic(field.getModifiers())) {
+          continue;
+        }
+        try {
+          AccessibilityActionCompat action = (AccessibilityActionCompat) field.get(null);
+          if (action != null) {
+            ids.add(action.getId());
+          }
+        } catch (IllegalAccessException | RuntimeException e) {
+          LogUtils.w(TAG, "Could not read the standard action %s: %s", field.getName(), e);
+        }
       }
       return ids.build();
     }
