@@ -118,6 +118,22 @@ class HiddenTextOfFocusedItemTest {
     assertEquals("", said(row, AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED))
   }
 
+  /** A collapsed Samsung notification with a hidden dismiss button, report #1182. */
+  @Test
+  fun hiddenButtonsOfARowAreLeftOut() {
+    fun dismiss() =
+      node(className = "android.widget.ImageButton", visible = false).apply {
+        contentDescription = "veto"
+        isClickable = true
+        addAction(AccessibilityNodeInfo.ACTION_CLICK)
+      }
+    fun button() = node(className = "android.widget.Button", text = "Reply", visible = false)
+    val focused = AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED
+
+    assertEquals("", said(row(dismiss(), button()), focused))
+    assertEquals("Messages", said(row(node(text = "Messages", visible = false), dismiss(), button()), focused))
+  }
+
   @Test
   fun hiddenRowAndListsKeepTheirHiddenTextOut() {
     val focused = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED)
