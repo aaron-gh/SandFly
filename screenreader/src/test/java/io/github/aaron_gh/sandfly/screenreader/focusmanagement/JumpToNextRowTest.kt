@@ -518,6 +518,81 @@ class JumpToNextRowTest {
   }
 
   @Test
+  fun legacyRowsMustPassTheSameAdjacencyChecks() {
+    val list = node().apply {
+      className = "android.support.v7.widget.RecyclerView"
+      unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(20, 1, false)
+    }
+    val a = node(list).apply { setBoundsInScreen(Rect(0, 0, 100, 40)) }
+    val b = node(list).apply { setBoundsInScreen(Rect(0, 40, 100, 90)) }
+    val rows = listOf(a, b)
+    assertTrue(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, a, b, true))
+    assertTrue(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, b, a, false))
+    assertFalse(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, b, a, true))
+    b.setBoundsInScreen(Rect(0, 41, 100, 90))
+    assertFalse(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, a, b, true))
+    b.setBoundsInScreen(Rect(0, 40, 100, 90))
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(20, 2, false)
+    assertFalse(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, a, b, true))
+    list.unwrap().collectionInfo = null
+    assertFalse(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, a, b, true))
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(20, 1, false)
+    list.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_LEFT)
+    assertFalse(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, a, b, true))
+    list.unwrap().removeAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_LEFT)
+    node(list)
+    assertFalse(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, a, b, true))
+  }
+
+  @Test
+  @Config(sdk = [32])
+  fun legacyRowsStayOnTheUsualPathWithoutBatchPrefetch() {
+    val list = node().apply {
+      className = "android.support.v7.widget.RecyclerView"
+      unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(20, 1, false)
+    }
+    val a = node(list).apply { setBoundsInScreen(Rect(0, 0, 100, 40)) }
+    val b = node(list).apply {
+      setBoundsInScreen(Rect(0, 40, 100, 43))
+      setBoundsInParent(Rect(0, 0, 100, 3))
+    }
+    assertFalse(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, listOf(a, b), a, b, true))
+    assertFalse(FocusProcessorForLogicalNavigation.legacyDividerNeedsSettledOrder(
+      list, b, Rect(0, 0, 100, 100), false))
+  }
+
+  @Test
+  fun onlyTheBackwardEmptyLegacyDividerNeedsTheOrdinarySettledOrder() {
+    val list = node().apply {
+      className = "android.support.v7.widget.RecyclerView"
+      unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(20, 1, false)
+    }
+    val viewport = Rect(0, 0, 100, 100)
+    val divider = node(list).apply {
+      setBoundsInScreen(Rect(0, 40, 100, 43))
+      setBoundsInParent(Rect(0, 0, 100, 3))
+    }
+    fun waits(below: Boolean = false) =
+      FocusProcessorForLogicalNavigation.legacyDividerNeedsSettledOrder(list, divider, viewport, below)
+    assertTrue(waits())
+    assertFalse(waits(true))
+    divider.text = "Action"
+    assertFalse(waits())
+    divider.text = null
+    divider.setBoundsInParent(Rect(0, 0, 100, 40))
+    assertFalse(waits())
+    divider.setBoundsInParent(Rect(0, 0, 100, 3))
+    divider.isVisibleToUser = false
+    assertFalse(waits())
+    divider.isVisibleToUser = true
+    list.className = "androidx.recyclerview.widget.RecyclerView"
+    assertFalse(waits())
+    list.className = "android.support.v7.widget.RecyclerView"
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(20, 2, false)
+    assertFalse(waits())
+  }
+
+  @Test
   fun rejectsAnInvisibleRowAGridAndInconsistentBounds() {
     val list = node()
     list.unwrap().className = "androidx.recyclerview.widget.RecyclerView"

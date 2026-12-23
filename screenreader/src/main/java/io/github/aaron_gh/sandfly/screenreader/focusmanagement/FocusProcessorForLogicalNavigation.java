@@ -7488,6 +7488,9 @@ public class FocusProcessorForLogicalNavigation {
     /** Whether the list's items are watched for the next item. */
     boolean watchItems;
 
+    /** The ordinary settled order is needed after a backward move towards an empty divider. */
+    boolean waitingForLegacyDivider;
+
     /** Only the follow-up page of a swipe recovered by positioning waits on events alone. */
     boolean finishRecoveredPage;
 
@@ -7649,6 +7652,22 @@ public class FocusProcessorForLogicalNavigation {
     }
   }
 
+  private static boolean isLegacyRecyclerView(AccessibilityNodeInfoCompat list) {
+    return TextUtils.equals(list.getClassName(), "android.support.v7.widget.RecyclerView");
+  }
+
+  /** A legacy one-column RecyclerView can supply the same verified row order as AndroidX. */
+  private static boolean isRecyclerViewForReadingRows(AccessibilityNodeInfoCompat list) {
+    if (TextUtils.equals(list.getClassName(), RecyclerView.class.getName())) {
+      return true;
+    }
+    if (!BuildVersionUtils.isAtLeastT() || !isLegacyRecyclerView(list)) {
+      return false;
+    }
+    CollectionInfoCompat collection = list.getCollectionInfo();
+    return collection != null && collection.getColumnCount() == 1 && !scrollsSideways(list);
+  }
+
   /**
    * Retry a batch when the first row could not be read from a RecyclerView. A row inside the
    * list's visible range is less likely to be detached by the current scroll.
@@ -7660,7 +7679,7 @@ public class FocusProcessorForLogicalNavigation {
       return true;
     }
     return parent.equals(list)
-        && TextUtils.equals(parent.getClassName(), RecyclerView.class.getName())
+        && isRecyclerViewForReadingRows(parent)
         && SystemClock.uptimeMillis() < deadline
         && parent.refresh()
         && parent.getChildCount() >= 3
@@ -8081,6 +8100,9 @@ public class FocusProcessorForLogicalNavigation {
       }
       track.rejectedTwoRows = twoRows.decision() == TwoRowDecision.SKIP_FOR_SCROLL;
       next = twoRows.target();
+      if (next != null && isLegacyRecyclerView(list)) {
+        LogUtils.d(TAG, "LegacyRecyclerRows: verified neighboring item.");
+      }
       if (unindexed && !twoRows.prefetched() && next == null) {
         // Declining the shortcut must leave this list on its usual per-row read.
         // A non-null result below is for the RecyclerView or an actual two-row read.
@@ -8157,6 +8179,9 @@ public class FocusProcessorForLogicalNavigation {
     AccessibilityNodeInfoCompat target =
         keepRowOrder(track.scrollable, next, sourceAction.searchDirection, "While scrolling");
     if (target == null) {
+      return false;
+    }
+    if (waitsForLegacyDivider(track, children, target)) {
       return false;
     }
     if (waitsForRowsUnderHeader(target, track.headerToPass, track.itemParent, headerPinned)) {
@@ -8699,7 +8724,7 @@ public class FocusProcessorForLogicalNavigation {
         && action.inputMode == INPUT_MODE_TOUCH && isMoveToNextOrPreviousItem(action)
         && track.pivotItem != null && track.headerToPass == null && !track.pivotFillsList
         && list.equals(track.itemParent)
-        && TextUtils.equals(list.getClassName(), RecyclerView.class.getName())
+        && isRecyclerViewForReadingRows(list)
         && (action.searchDirection == SEARCH_FOCUS_FORWARD
             || action.searchDirection == SEARCH_FOCUS_BACKWARD)
         && track.itemsComeBelow == (action.searchDirection == SEARCH_FOCUS_FORWARD)
@@ -8727,6 +8752,9 @@ public class FocusProcessorForLogicalNavigation {
     }
     AccessibilityNodeInfoCompat row = children.get(position);
     AccessibilityNodeInfoCompat adjacent = children.get(to);
+    if (waitsForLegacyDivider(track, children, adjacent)) {
+      return new TwoRowResult(TwoRowDecision.WAIT_FOR_ROW, null);
+    }
     TwoRowDecision decision = twoRowDecision(
         list, children, row, adjacent, track.listBounds, childTextsAtScrollStart, track.itemsComeBelow);
     if (decision == TwoRowDecision.SKIP_FOR_SCROLL) {
@@ -8805,6 +8833,46 @@ public class FocusProcessorForLogicalNavigation {
       LogUtils.d(TAG, "While scrolling: Found the next stop in unindexed rows.");
     }
     return new TwoRowResult(TwoRowDecision.SEARCH, fresh, prefetched);
+  }
+
+  /**
+   * In a legacy list, a backward scroll can expose an empty divider before the previous
+   * row's controls are laid out. Wait for the ordinary settled order to preserve these stops.
+   */
+  private boolean waitsForLegacyDivider(
+      ScrollTrack track,
+      List<AccessibilityNodeInfoCompat> children,
+      AccessibilityNodeInfoCompat candidate) {
+    if (track.itemsComeBelow || !isLegacyRecyclerView(track.scrollable)
+        || !canLookInTwoRows(track, track.callback.sourceAction)
+        || !children.contains(candidate)
+        || !legacyDividerNeedsSettledOrder(track.scrollable, candidate, track.listBounds, false)) {
+      return false;
+    }
+    track.waitingForLegacyDivider = true;
+    LogUtils.d(TAG, "LegacyRecyclerRows: waiting for the row before a divider.");
+    return true;
+  }
+
+  @VisibleForTesting
+  @SuppressWarnings("deprecation") // Bounds in parent provide the unclipped leaf height.
+  static boolean legacyDividerNeedsSettledOrder(
+      AccessibilityNodeInfoCompat list,
+      AccessibilityNodeInfoCompat node,
+      Rect viewport,
+      boolean below) {
+    if (below || !isLegacyRecyclerView(list) || !isRecyclerViewForReadingRows(list)
+        || !node.isVisibleToUser() || node.getChildCount() != 0
+        || !TextUtils.isEmpty(labelOf(node))) {
+      return false;
+    }
+    Rect shown = new Rect();
+    Rect size = new Rect();
+    node.getBoundsInScreen(shown);
+    node.getBoundsInParent(size);
+    return !viewport.isEmpty() && !shown.isEmpty()
+        && size.height() > 0 && size.height() <= meetSlack(viewport.height())
+        && (long) shown.width() * 10 >= (long) viewport.width() * 9;
   }
 
   /** Which row shapes and texts let the usual reading order be searched within these two rows. */
@@ -8938,7 +9006,7 @@ public class FocusProcessorForLogicalNavigation {
     int pos = children.indexOf(pivot);
     int dest = pos + (below ? 1 : -1);
     return pos >= 0 && dest >= 0 && dest < children.size()
-        && TextUtils.equals(list.getClassName(), RecyclerView.class.getName())
+        && isRecyclerViewForReadingRows(list)
         && Math.abs(children.size() - list.getChildCount()) <= 1
         && pivot.getCollectionItemInfo() == null
         && nearest.getCollectionItemInfo() == null
@@ -9011,7 +9079,7 @@ public class FocusProcessorForLogicalNavigation {
     int missing = list.getChildCount() - children.size();
     int index = children.indexOf(pivot);
     int target = index + (below ? 1 : -1);
-    if (!TextUtils.equals(list.getClassName(), RecyclerView.class.getName())
+    if (!isRecyclerViewForReadingRows(list)
         || (collection != null && collection.getColumnCount() > 1)
         || missing < 0 || missing > 1
         || index < 0 || target < 0 || target >= children.size()
@@ -9376,7 +9444,8 @@ public class FocusProcessorForLogicalNavigation {
     long uptime = SystemClock.uptimeMillis();
     long elapsed = uptime - lastAutoScrollUptime;
     if (track.watchItems || track.finishRecoveredPage) {
-      if (track.watchItems && focusNextItemIfShown(track, elapsed)) {
+      if (track.watchItems && !track.waitingForLegacyDivider
+          && focusNextItemIfShown(track, elapsed)) {
         if (scrollViewEnd != null) {
           scrollViewEnd.stopWatching();
         }
