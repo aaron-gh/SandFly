@@ -366,4 +366,10 @@
   <string name="pref_bd_graphic_area_title">Графічна область Dot Pad</string>
   <string name="pref_bd_graphic_area_text_title">Текст</string>
   <string name="pref_bd_graphic_area_focused_image_title">Зображення елемента у фокусі</string>
+  <string name="bd_preference_key_learning_mode_title">Тренування команд брайлівського дисплея</string>
+  <string name="bd_preference_key_learning_mode_summary_active">Вивчайте команди, доступні на вашому брайлівському дисплеї</string>
+  <string name="bd_preference_key_learning_mode_summary_inactive">Щоб вивчати команди, під’єднайте брайлівський дисплей</string>
+  <string name="bd_learning_mode_instructions">Натисніть клавішу брайлівського дисплея, щоб дізнатися, яку команду вона виконує. Щоб вийти, натисніть Ctrl + W або Escape.</string>
+  <string name="bd_learning_mode_outro_message">Вихід із режиму тренування</string>
+  <string name="bd_learning_mode_no_display_found">Дисплей не знайдено, вихід із режиму тренування. Під’єднайте брайлівський дисплей і знову відкрийте тренування.</string>
 </resources>
