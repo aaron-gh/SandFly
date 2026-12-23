@@ -6071,6 +6071,17 @@ public class FocusProcessorForLogicalNavigation {
       return false;
     }
 
+    // WhatsApp's chat list accepts a scroll from its last message without moving or a scroll
+    // event, and focuses an earlier message meanwhile.
+    if (logicalDirection == SEARCH_FOCUS_FORWARD
+        && !ignoreDescendantsOfPivot
+        && WhatsAppChatEnd.isAtChatEnd(
+            scrollableNode, pivot, Math.round(WhatsAppChatEnd.END_SLACK_DP * density()))) {
+      edgeScrollNote = kind + ":whatsAppChatEnd";
+      LogUtils.d(TAG, "autoScrollAtEdge: at the end of a WhatsApp chat; not scrolling.");
+      return false;
+    }
+
     if (edgeSearch != null) {
       // A scroll, even one that reports failure, can move what the edge check found.
       edgeSearch.clear();
