@@ -358,9 +358,13 @@ object MacroRunner {
         Macros.DoKind.SHARE_TEXT -> {
           val send =
             android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, text)
-          service.startActivity(
-            android.content.Intent.createChooser(send, null).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-          )
+          try {
+            service.startActivity(
+              android.content.Intent.createChooser(send, null).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+          } catch (e: android.content.ActivityNotFoundException) {
+            return fail(index, step, "no app shares text")
+          }
           next()
         }
         Macros.DoKind.ASK_AI -> askAi(index, step, text)

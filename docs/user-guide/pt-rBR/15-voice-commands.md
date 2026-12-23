@@ -1,6 +1,6 @@
 ## Comandos de voz {#voice-commands}
 
-Os comandos de voz executam comandos do SandFly a partir da fala: mover o foco, ler, editar texto, abrir apps, ativar itens na tela, ligar para um contato, enviar uma mensagem ou descrever a tela. Um comando de voz pode conter vários comandos em sequência. **Comandos de voz**, nos ajustes do SandFly, ativa a IA para os comandos que o SandFly não entende, define o limite de tempo da edição por voz, guarda os comandos de voz que você cria e lista as frases que o SandFly não entende. A tela **Comandos de voz** não é exibida em relógios.
+Os comandos de voz executam comandos do SandFly a partir da fala: mover o foco, ler, editar texto, abrir apps, ativar itens na tela, ligar para um contato, enviar uma mensagem ou descrever a tela. Um comando de voz pode conter vários comandos em sequência. **Comandos de voz**, nos ajustes do SandFly, ativa a IA para os comandos que o SandFly não entende, define o limite de tempo da edição por voz, guarda os comandos de voz que você cria e lista as frases que o SandFly não entende.
 
 Para ver a lista completa de frases, consulte [](#appendix-voice-commands).
 

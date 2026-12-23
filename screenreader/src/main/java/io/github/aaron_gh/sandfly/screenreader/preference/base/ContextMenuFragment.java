@@ -24,14 +24,17 @@ import androidx.preference.PreferenceScreen;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.actor.ImageCaptioner;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiConfiguration;
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands;
 import io.github.aaron_gh.sandfly.screenreader.commands.MenuCommands;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.preference.ItemOrder;
 import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAiFeatures;
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import java.util.List;
+import java.util.Set;
 
 /** SandFly menu: the items in the menu, in order, and those that aren't. */
 public class ContextMenuFragment extends ItemListFragment {
@@ -114,6 +117,19 @@ public class ContextMenuFragment extends ItemListFragment {
         R.string.pref_show_context_menu_remote_control_setting_key,
         SandflyAi.COMMAND_REMOTE_CONTROL_SETTINGS);
     updateNavigationOptions(screen);
+    if (FormFactorUtils.isAndroidWear()) {
+      hideCommandsNotOffered(screen, context);
+    }
+  }
+
+  /** Hides the items whose command this device doesn't offer, which the menu leaves out. */
+  private void hideCommandsNotOffered(PreferenceScreen screen, Context context) {
+    Set<String> offered = Commands.offeredValues(context);
+    for (MenuCommands.Row row : MenuCommands.rows(context)) {
+      if (row.getShowKey() != 0 && !row.getMenuOnly() && !offered.contains(row.getValue())) {
+        hide(screen, row.getShowKey(), false);
+      }
+    }
   }
 
   /** Gives a SandFly Pro item the name of its command, or hides it in builds without SandFly Pro. */

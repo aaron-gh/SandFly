@@ -2,7 +2,7 @@
 
 Macro là một danh sách các bước có tên mà SandFly chạy lần lượt: lệnh, thao tác nhấn vào mục, văn bản cần nhập, thời gian chờ, và các bước kiểm tra màn hình rồi lặp lại hoặc bỏ qua các bước khác. Mỗi macro là một lệnh, nên một cử chỉ, phím tắt, mục trình đơn, lệnh thoại hoặc lối tắt trên màn hình chính có thể chạy macro đó.
 
-Bạn tạo macro trong **Macro** trong phần cài đặt SandFly, bằng cách thêm các bước hoặc ghi lại những gì bạn làm. Không dùng được macro trên đồng hồ. Về tập lệnh, có thể làm nhiều việc hơn macro, xem [](#scripts).
+Bạn tạo macro trong **Macro** trong phần cài đặt SandFly, bằng cách thêm các bước hoặc ghi lại những gì bạn làm. Trên đồng hồ, macro không có các bước cần bản dựng cho điện thoại; xem [](#devices-watch-settings). Về tập lệnh, có thể làm nhiều việc hơn macro, xem [](#scripts).
 
 ### Tạo macro {#macros-add}
 

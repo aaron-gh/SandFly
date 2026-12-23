@@ -2,7 +2,7 @@
 
 Makro to nazwana lista kroków, które SandFly wykonuje po kolei. Kroki mogą uruchamiać polecenia, stukać w elementy, wpisywać tekst, czekać, sprawdzać ekran oraz powtarzać lub pomijać inne kroki. Każde makro jest poleceniem. Możesz je uruchomić gestem, skrótem klawiszowym, pozycją menu, poleceniem głosowym lub skrótem na ekranie głównym.
 
-Makra tworzysz na ekranie **Makra** w ustawieniach SandFly. Możesz dodawać kroki albo nagrywać swoje czynności. Na zegarkach makra są niedostępne. Więcej możliwości dają skrypty, opisane w [](#scripts).
+Makra tworzysz na ekranie **Makra** w ustawieniach SandFly. Możesz dodawać kroki albo nagrywać swoje czynności. Na zegarkach w makrach nie ma kroków, które wymagają kompilacji na telefon. Zobacz [](#devices-watch-settings). Więcej możliwości dają skrypty, opisane w [](#scripts).
 
 ### Utwórz makro {#macros-add}
 

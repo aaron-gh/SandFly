@@ -32,13 +32,15 @@ jobs:
           - name: wear-full
             tasks: ":assembleWearFullDebug"
             apks: true
-          # Only the phone build, and in the app and :screenreader only the full one: the watch's
-          # braille keyboard is a stub, so the braille keyboard's tests don't compile for it, and
-          # the rest of the code is shared. testPhoneFullDebugUnitTest exists only in the modules
-          # with the full/play flavors, and testPhoneDebugUnitTest runs utils and braille.
+          # In the app and :screenreader only the full build. testPhoneFullDebugUnitTest exists only
+          # in the modules with the full/play flavors, and testPhoneDebugUnitTest runs utils and
+          # braille. Tests of phone-only code are in src/testPhone.
           # -PsandflyAiPlain: the SandFly AI tests need unobfuscated class names.
           - name: unit-tests
             tasks: "testPhoneFullDebugUnitTest testPhoneDebugUnitTest :shizukuapi:testDebugUnitTest :shizukuservice:testDebugUnitTest :addon:testDebugUnitTest -PsandflyAiPlain"
+          # The same tests with the watch build's code and resources.
+          - name: wear-unit-tests
+            tasks: "testWearFullDebugUnitTest testWearDebugUnitTest -PsandflyAiPlain"
           # The app's lint also checks the library modules. Issues already in lint-baseline.xml
           # are allowed, so this fails only on new errors, such as a call that needs a newer
           # Android than minSdk without a version check.
@@ -90,7 +92,7 @@ jobs:
       # Robolectric downloads an Android jar for each SDK level the tests use. Maven Central
       # rate-limits runners (HTTP 429), which fails the tests.
       - uses: actions/cache@v6
-        if: matrix.name == 'unit-tests'
+        if: matrix.name == 'unit-tests' || matrix.name == 'wear-unit-tests'
         with:
           path: ~/.m2/repository/org/robolectric
           key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}

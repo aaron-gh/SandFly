@@ -51,8 +51,9 @@ Op horloges:
 - Staat **Gebaren oefenen** niet in **Hulp en feedback**. Gebruik **Gebaren oefenen** boven aan **Gebaren**, dat de gebaaroefening van de tutorial voor horloges opent.
 - Staan **Gebarentrainer** en **Toetsenbordoefening** niet in **Hulp en feedback**.
 - Tonen **Versiegeschiedenis** en **Privacybeleid** het adres van de pagina wanneer het horloge geen browser heeft.
+- Bieden macro's de stappen **Instellingenpagina openen**, **Volume instellen**, **Belmodus instellen**, **Toetsen indrukken**, **Bericht tonen**, **Link ophalen**, **Tekst vertalen** en **Tekst delen** niet aan. Zie [](#macros).
 
-Deze functies zijn niet beschikbaar op horloges, en hun instellingen worden niet getoond: scripts, macro's, aangepaste menu's, aangepaste leesinstellingen, spraakopdrachten, directe aanraking, tikken op de achterkant, schudden, instellingen voor rand- en hoekgebaren, het brailletoetsenbord, het handschrifttoetsenbord, het SandFly-toetsenbord, AI op het apparaat, **SandFly als achtergrond gebruiken**, **Luidspreker wanneer de telefoon niet bij je oor is**, **Toegankelijkheidsaudio resetten na gesprekken**, **Sneltoetsen voor volumetoetsen met het scherm uit**, en **Instructies tonen om SandFly uit te zetten**.
+Deze functies zijn niet beschikbaar op horloges, en hun instellingen worden niet getoond: scripts, directe aanraking, tikken op de achterkant, schudden, instellingen voor rand- en hoekgebaren, het brailletoetsenbord, het handschrifttoetsenbord, het SandFly-toetsenbord, AI op het apparaat, **SandFly als achtergrond gebruiken**, **Luidspreker wanneer de telefoon niet bij je oor is**, **Toegankelijkheidsaudio resetten na gesprekken**, **Sneltoetsen voor volumetoetsen met het scherm uit**, en **Instructies tonen om SandFly uit te zetten**.
 
 Voor meldingen op Samsung-horloges, zie [](#notifications).
 

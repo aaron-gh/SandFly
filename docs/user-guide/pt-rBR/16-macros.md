@@ -2,7 +2,7 @@
 
 Uma macro é uma lista de etapas com nome que o SandFly executa uma após a outra: comandos, toques em itens, texto digitado, esperas e etapas que verificam a tela e repetem ou ignoram outras etapas. Cada macro é um comando, de modo que um gesto, um atalho de teclado, um item de menu, um comando de voz ou um atalho na tela inicial pode executá-la.
 
-Você cria macros em **Macros**, nos ajustes do SandFly, adicionando etapas ou gravando o que você faz. As macros não estão disponíveis em relógios. Para scripts, que podem fazer mais do que as macros, consulte [](#scripts).
+Você cria macros em **Macros**, nos ajustes do SandFly, adicionando etapas ou gravando o que você faz. Nos relógios, as macros não oferecem as etapas que precisam da compilação para telefones; consulte [](#devices-watch-settings). Para scripts, que podem fazer mais do que as macros, consulte [](#scripts).
 
 ### Criar uma macro {#macros-add}
 

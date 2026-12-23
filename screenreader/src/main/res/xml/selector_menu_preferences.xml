@@ -537,6 +537,13 @@
             android:key="@string/pref_selector_change_brightness_key"
             android:title="@string/title_pref_brightness"
             android:summary="@string/summary_support_change_brightness"/>
+        <!-- On watches only. -->
+        <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteCheckBoxPreference
+            android:layout="@layout/listitem_2texts"
+            android:defaultValue="@bool/pref_selector_control_telling_time_default"
+            android:key="@string/pref_selector_control_telling_time"
+            android:title="@string/title_control_speak_time"
+            android:summary="@string/summary_control_speak_time"/>
         <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteCheckBoxPreference
             android:layout="@layout/listitem_2texts"
             android:defaultValue="@bool/pref_selector_tablet_held_up_faces_away_default"
