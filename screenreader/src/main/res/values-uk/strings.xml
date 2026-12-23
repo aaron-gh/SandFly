@@ -4434,4 +4434,5 @@
   <string name="math_format_latex_dollars">LaTeX між знаками $</string>
   <string name="math_format_latex_display">LaTeX між знаками $$</string>
   <string name="math_format_latex_parens">LaTeX між \\( і \\)</string>
+  <string name="speech_dictionary_entry_exists">Для цього тексту вже є запис</string>
 </resources>
