@@ -130,6 +130,26 @@ class GuideMarkdownTest {
   }
 
   @Test
+  fun chineseNotesAreNotes() {
+    val html =
+      render(
+        "01-a.md" to
+          """
+          ## 入门 {#getting-started}
+
+          注意：这是注释。
+
+          **注意：** 这也是注释。
+
+          普通段落。
+          """
+      )
+    assertTrue(html.contains("<p class=\"note\">注意：这是注释。</p>"))
+    assertTrue(html.contains("<p class=\"note\"><strong>注意：</strong> 这也是注释。</p>"))
+    assertTrue(html.contains("<p>普通段落。</p>"))
+  }
+
+  @Test
   fun includedDocumentsMoveDownALevelAndKeepTheirLinks() {
     val scripting =
       """
@@ -249,7 +269,10 @@ class GuideMarkdownTest {
     assertTrue(html.contains("<h3 id=\"a-b\">"))
   }
 
-  /** Every section that the Help action of a settings screen opens is in each guide. */
+  /**
+   * Every section that the Help action of a settings screen opens is in the English guide. A
+   * translated guide without it shows the English chapter.
+   */
   @Test
   fun settingsHelpSectionsExistInTheGuides() {
     val root = File("../docs").takeIf { it.isDirectory } ?: File("docs")
@@ -258,7 +281,7 @@ class GuideMarkdownTest {
         SettingsGuideSections.PRO_SETTINGS +
         SettingsGuideSections.PRO_SYNC +
         SettingsGuideSections.APP_KEYBOARD_SHORTCUTS
-    for (language in listOf("en", "id", "nl", "pl")) {
+    for (language in listOf("en", "ru")) {
       val ids =
         File(root, "user-guide/$language").listFiles { file -> file.name.endsWith(".md") }.orEmpty().flatMap {
           Regex("""\{#([A-Za-z0-9_-]+)\}""").findAll(it.readText()).map { match -> match.groupValues[1] }.toList()
@@ -266,6 +289,21 @@ class GuideMarkdownTest {
       assertTrue(ids.isNotEmpty())
       assertEquals("$language guide", emptyList<String>(), sections.filter { it !in ids }.sorted())
     }
+  }
+
+  @Test
+  fun aSectionMissingInATranslationShowsTheEnglishChapter() {
+    val chapters =
+      listOf(
+        GuideMarkdown.Chapter("01-a.md", "## A {#a}", "nl"),
+        GuideMarkdown.Chapter("02-b.md", "## B {#b}", "nl"),
+      )
+    val english = mapOf("01-a.md" to "## A {#a}", "02-b.md" to "## B {#b}\n### New {#b-new}")
+    val shown = GuideMarkdown.withSection(chapters, "b-new") { english[it] }
+    assertEquals(listOf("nl", "en"), shown.map { it.lang })
+    assertTrue(shown[1].text.contains("{#b-new}"))
+    assertEquals(chapters, GuideMarkdown.withSection(chapters, "b") { english[it] })
+    assertEquals(chapters, GuideMarkdown.withSection(chapters, null) { english[it] })
   }
 
   @Test
@@ -294,7 +332,7 @@ class GuideMarkdownTest {
       }
     assertTrue(chapters.isNotEmpty())
     val included =
-      listOf("scripting.md", "speech-api.md", "braille-display-api.md", "direct-touch-api.md", "reference/item-files.md")
+      listOf("scripting.md", "speech-api.md", "braille-display-api.md", "direct-touch-api.md", "keyboard-input-api.md", "reference/item-files.md")
         .associate { it.substringAfterLast('/') to File(root, it).readText() }
     // Generated lists come from the device; any text stands in for them.
     val sources =
@@ -313,7 +351,7 @@ class GuideMarkdownTest {
       }
     assertTrue(chapters.isNotEmpty())
     val included =
-      listOf("scripting.md", "speech-api.md", "braille-display-api.md", "direct-touch-api.md", "reference/item-files.md")
+      listOf("scripting.md", "speech-api.md", "braille-display-api.md", "direct-touch-api.md", "keyboard-input-api.md", "reference/item-files.md")
         .associate { it.substringAfterLast('/') to File(root, it).readText() }
     val sources =
       Files(included, mapOf("gestures" to "Gestur.", "keyboard-shortcuts" to "Pintasan."))
@@ -331,10 +369,34 @@ class GuideMarkdownTest {
       }
     assertTrue(chapters.isNotEmpty())
     val included =
-      listOf("scripting.md", "speech-api.md", "braille-display-api.md", "direct-touch-api.md", "reference/item-files.md")
+      listOf("scripting.md", "speech-api.md", "braille-display-api.md", "direct-touch-api.md", "keyboard-input-api.md", "reference/item-files.md")
         .associate { it.substringAfterLast('/') to File(root, it).readText() }
     val sources =
       Files(included, mapOf("gestures" to "Gebaren.", "keyboard-shortcuts" to "Sneltoetsen."))
+    assertEquals(emptyList<String>(), GuideMarkdown.problems(chapters, sources))
+  }
+
+  /** The guide in docs/user-guide/es has no broken links, missing IDs or misplaced headings. */
+  @Test
+  fun spanishGuideHasNoProblems() {
+    val root = File("../docs").takeIf { it.isDirectory } ?: File("docs")
+    val spanish = File(root, "user-guide/es")
+    val english = File(root, "user-guide/en")
+    // As in the app, the chapters are the files of en/, and a translation of an included document
+    // in es/ takes the place of the English one.
+    val chapters =
+      english.listFiles { file -> file.name.endsWith(".md") }.orEmpty().sortedBy { it.name }.map {
+        GuideMarkdown.Chapter(it.name, File(spanish, it.name).readText(), "es")
+      }
+    assertTrue(chapters.isNotEmpty())
+    val included =
+      listOf("scripting.md", "speech-api.md", "braille-display-api.md", "direct-touch-api.md", "keyboard-input-api.md", "reference/item-files.md")
+        .associate { path ->
+          val name = path.substringAfterLast('/')
+          name to (File(spanish, name).takeIf { it.isFile } ?: File(root, path)).readText()
+        }
+    val sources =
+      Files(included, mapOf("gestures" to "Gestos.", "keyboard-shortcuts" to "Combinaciones de teclas."))
     assertEquals(emptyList<String>(), GuideMarkdown.problems(chapters, sources))
   }
 
@@ -350,10 +412,47 @@ class GuideMarkdownTest {
       }
     assertTrue(chapters.isNotEmpty())
     val included =
-      listOf("scripting.md", "speech-api.md", "braille-display-api.md", "direct-touch-api.md", "item-files.md")
+      listOf("scripting.md", "speech-api.md", "braille-display-api.md", "direct-touch-api.md", "keyboard-input-api.md", "item-files.md")
         .associateWith { File(polish, it).readText() }
     val sources =
       Files(included, mapOf("gestures" to "Gesty.", "keyboard-shortcuts" to "Skróty klawiszowe."))
+    assertEquals(emptyList<String>(), GuideMarkdown.problems(chapters, sources))
+  }
+
+  /** The Russian guide ships the same chapters as English, with the API references in English. */
+  @Test
+  fun russianGuideHasNoProblems() {
+    val root = File("../docs").takeIf { it.isDirectory } ?: File("docs")
+    val russian = File(root, "user-guide/ru")
+    val english = File(root, "user-guide/en")
+    val chapters =
+      english.listFiles { file -> file.name.endsWith(".md") }.orEmpty().sortedBy { it.name }.map {
+        GuideMarkdown.Chapter(it.name, File(russian, it.name).readText(), "ru")
+      }
+    assertTrue(chapters.isNotEmpty())
+    val included =
+      listOf("scripting.md", "speech-api.md", "braille-display-api.md", "direct-touch-api.md", "keyboard-input-api.md", "reference/item-files.md")
+        .associate { it.substringAfterLast('/') to File(root, it).readText() }
+    val sources =
+      Files(included, mapOf("gestures" to "Жесты.", "keyboard-shortcuts" to "Быстрые клавиши."))
+    assertEquals(emptyList<String>(), GuideMarkdown.problems(chapters, sources))
+  }
+  /** The Ukrainian guide ships the same chapters as English, with translated API references. */
+  @Test
+  fun ukrainianGuideHasNoProblems() {
+    val root = File("../docs").takeIf { it.isDirectory } ?: File("docs")
+    val ukrainian = File(root, "user-guide/uk")
+    val english = File(root, "user-guide/en")
+    val chapters =
+      english.listFiles { file -> file.name.endsWith(".md") }.orEmpty().sortedBy { it.name }.map {
+        GuideMarkdown.Chapter(it.name, File(ukrainian, it.name).readText(), "uk")
+      }
+    assertTrue(chapters.isNotEmpty())
+    val included =
+      listOf("scripting.md", "speech-api.md", "braille-display-api.md", "direct-touch-api.md", "keyboard-input-api.md", "item-files.md")
+        .associateWith { File(ukrainian, it).readText() }
+    val sources =
+      Files(included, mapOf("gestures" to "Жести.", "keyboard-shortcuts" to "Комбінації клавіш."))
     assertEquals(emptyList<String>(), GuideMarkdown.problems(chapters, sources))
   }
 }
