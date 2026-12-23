@@ -17,8 +17,10 @@ package io.github.aaron_gh.sandfly.screenreader.keyboard
 
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.annotation.VisibleForTesting
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordLanguage
+import io.github.aaron_gh.sandfly.utils.monitor.InputDeviceMonitor
 import java.util.Locale
 
 /** The word list and spell checker settings of the SandFly keyboard. */
@@ -53,16 +55,28 @@ object SpellingSettings {
   /**
    * The language chosen for spell checking: the Spell checker language, else the Word list
    * language, where one is set rather than following the system's; null where neither is or Spell
-   * checker is Off. Proofreading checks in it in place of the keyboard's language.
+   * checker is Off. Proofreading checks in it in place of the keyboard's language. The Word list
+   * language counts only while a physical keyboard is connected, as the setting is shown only then;
+   * keyboard language switching can set it.
    */
   @JvmStatic
-  fun chosenLanguage(context: Context, prefs: SharedPreferences): WordLanguage? {
+  fun chosenLanguage(context: Context, prefs: SharedPreferences): WordLanguage? =
+    chosenLanguage(context, prefs) { InputDeviceMonitor(context).hasPhysicalKeyboard() }
+
+  /** As [chosenLanguage], with [wordListShown] telling whether the Word list language is shown. */
+  @VisibleForTesting
+  internal fun chosenLanguage(
+    context: Context,
+    prefs: SharedPreferences,
+    wordListShown: () -> Boolean,
+  ): WordLanguage? {
     if (checker(context, prefs) == Checker.OFF) return null
     val spell =
       prefs.getString(context.getString(R.string.pref_sandfly_keyboard_spell_language_key), null)
+    WordLanguage.fromCode(spell)?.let { return it }
     val list =
       prefs.getString(context.getString(R.string.pref_sandfly_keyboard_word_language_key), null)
-    return WordLanguage.fromCode(spell) ?: WordLanguage.fromCode(list)
+    return WordLanguage.fromCode(list)?.takeIf { wordListShown() }
   }
 
   /** The Spell checker language: the setting's, else the [wordListLanguage]. */

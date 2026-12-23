@@ -23,6 +23,7 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordLanguage
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.util.Locale
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
@@ -72,7 +73,35 @@ class SpellCheckLanguageTest {
   fun wordListLanguage_isChosenWhereSpellCheckerLanguageFollowsIt() {
     set(R.string.pref_sandfly_keyboard_spell_language_key, "word_list")
     set(R.string.pref_sandfly_keyboard_word_language_key, "de")
-    assertEquals(WordLanguage.DE, chosen())
+    assertEquals(WordLanguage.DE, SpellingSettings.chosenLanguage(context, prefs) { true })
+  }
+
+  /**
+   * Without a physical keyboard the Word list language isn't shown, but keyboard language switching
+   * can have set it: checks are in the keyboard's or Android's spell checker settings' language.
+   */
+  @Test
+  fun wordListLanguage_isNotChosenWhereNotShown() {
+    set(R.string.pref_sandfly_keyboard_spell_language_key, "word_list")
+    set(R.string.pref_sandfly_keyboard_word_language_key, "en_us")
+    assertNull(SpellingSettings.chosenLanguage(context, prefs) { false })
+    // Robolectric has no physical keyboard.
+    assertNull(chosen())
+    assertNull(SandFlySpelling.Proofreading(context).language())
+  }
+
+  @Test
+  fun spellCheckerLanguage_isChosenWithoutPhysicalKeyboard() {
+    set(R.string.pref_sandfly_keyboard_word_language_key, "en_us")
+    set(R.string.pref_sandfly_keyboard_spell_language_key, "en_gb")
+    var asked = false
+    val chosen =
+      SpellingSettings.chosenLanguage(context, prefs) {
+        asked = true
+        false
+      }
+    assertEquals(WordLanguage.EN_GB, chosen)
+    assertFalse(asked)
   }
 
   @Test
