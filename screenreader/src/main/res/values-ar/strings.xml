@@ -3511,4 +3511,86 @@
 <string name="nvda_remote_privacy">يمكن لخادم الترحيل قراءة النطق والمفاتيح ونص الحافظة التي يمرّرها.</string>
 <string name="shortcut_nvda_remote_connect">الاتصال أو قطع الاتصال بـ NVDA Remote</string>
 <string name="shortcut_nvda_remote_switch">تبديل إدخال NVDA Remote بين الهاتف والحاسوب</string>
+    <!-- Math & Science explorer (27 strings) -->
+    <string name="math_menu">الرياضيات والعلوم</string>
+    <string name="math_explore">استكشاف المعادلة</string>
+    <string name="math_explore_sequence">استكشاف التسلسل</string>
+    <string name="math_copy_latex">نسخ بصيغة LaTeX</string>
+    <string name="math_copy_nemeth">نسخ ببرايل Nemeth</string>
+    <string name="math_copy_text">نسخ كنص عادي</string>
+    <string name="math_none">لا توجد معادلات رياضية</string>
+    <string name="math_explorer_started">مستكشف الرياضيات. %1$s</string>
+    <string name="math_explorer_stopped">إيقاف مستكشف الرياضيات</string>
+    <string name="math_editor_title">إدراج معادلة رياضية</string>
+    <string name="math_editor_input">معادلة</string>
+    <string name="math_editor_input_hint">x تربيع على 2 أو x^2/2 أو LaTeX</string>
+    <string name="math_editor_nemeth_input">كتابة ببرايل Nemeth</string>
+    <string name="math_editor_write_as">الكتابة بصيغة: %1$s</string>
+    <string name="math_editor_spoken">منطوق</string>
+    <string name="math_editor_written">النص المراد إدراجه</string>
+    <string name="math_editor_insert">إدراج</string>
+    <string name="math_editor_close">إغلاق</string>
+    <string name="math_not_inserted">لم تُدرج المعادلة، ونُسخت إلى الحافظة.</string>
+    <string name="math_format_latex_dollars">LaTeX بين علامتَي $</string>
+    <string name="math_format_latex_display">LaTeX بين علامتَي $$</string>
+    <string name="math_format_latex_parens">LaTeX بين \\( و \\)</string>
+    <string name="math_format_latex_plain">LaTeX بدون محددات</string>
+    <string name="math_format_plain_text">نص عادي</string>
+    <string name="math_format_nemeth">برايل Nemeth</string>
+    <string name="math_format_ueb">برايل UEB</string>
+    <string name="math_explore_chart">استكشاف الرسم البياني</string>
+
+    <!-- Missing shortcuts (24 translatable strings) -->
+    <string name="shortcut_toggle_item_monitoring">تشغيل أو إيقاف مراقبة العنصر المركَّز عليه</string>
+    <string name="shortcut_toggle_tap_to_move_focus">تشغيل أو إيقاف النقر لنقل التركيز</string>
+    <string name="shortcut_toggle_speech_earpiece">النطق عبر سماعة الأذن</string>
+    <string name="shortcut_keyboard_app_name">كتابة اسم تطبيق على لوحة المفاتيح لفتحه</string>
+    <string name="shortcut_swipe_up_on_item">التمرير للأعلى على العنصر</string>
+    <string name="shortcut_swipe_down_on_item">التمرير للأسفل على العنصر</string>
+    <string name="shortcut_swipe_left_on_item">التمرير لليسار على العنصر</string>
+    <string name="shortcut_swipe_right_on_item">التمرير لليمين على العنصر</string>
+    <string name="shortcut_swipe_up_on_screen">التمرير للأعلى على الشاشة</string>
+    <string name="shortcut_swipe_down_on_screen">التمرير للأسفل على الشاشة</string>
+    <string name="shortcut_swipe_left_on_screen">التمرير لليسار على الشاشة</string>
+    <string name="shortcut_swipe_right_on_screen">التمرير لليمين على الشاشة</string>
+    <string name="shortcut_hold_swipe_up_on_item">الضغط المطوّل ثم التمرير للأعلى على العنصر</string>
+    <string name="shortcut_hold_swipe_down_on_item">الضغط المطوّل ثم التمرير للأسفل على العنصر</string>
+    <string name="shortcut_hold_swipe_left_on_item">الضغط المطوّل ثم التمرير لليسار على العنصر</string>
+    <string name="shortcut_hold_swipe_right_on_item">الضغط المطوّل ثم التمرير لليمين على العنصر</string>
+    <string name="shortcut_activate_confirm_button">الإجراء الأساسي</string>
+    <string name="shortcut_activate_cancel_button">الإجراء الثانوي</string>
+    <string name="shortcut_toggle_do_not_disturb">تشغيل أو إيقاف وضع عدم الإزعاج</string>
+    <string name="shortcut_speak_current_time">نطق الوقت الحالي</string>
+    <string name="shortcut_speak_bluetooth_battery">نطق نسبة بطارية البلوتوث</string>
+    <string name="shortcut_next_keyboard_language">لغة لوحة المفاتيح التالية</string>
+    <string name="shortcut_previous_keyboard_language">لغة لوحة المفاتيح السابقة</string>
+    <string name="shortcut_toggle_ctrl_to_app">مفتاح Ctrl في هذا التطبيق</string>
+
+    <!-- Missing values (26 strings) -->
+    <string name="value_same_as_setting">مثل <xliff:g id="setting" example="Speech rate">%1$s</xliff:g></string>
+    <string name="value_insertion_point_at_start">نقطة الإدراج في البداية</string>
+    <string name="value_insertion_point_at_end">نقطة الإدراج في النهاية</string>
+    <string name="value_time_sound_none">بدون</string>
+    <string name="value_actions_available_sound_on_focus">تشغيل صوت عند التركيز</string>
+    <string name="value_actions_available_sound_after_item">تشغيل صوت بعد النطق</string>
+    <string name="value_sound_or_speech_sound">تشغيل صوت</string>
+    <string name="value_sound_or_speech_speech">نطق</string>
+    <string name="value_sound_or_speech_off">إيقاف</string>
+    <string name="value_pin_pad_typing_same_as_keyboard">مثل لوحة المفاتيح</string>
+    <string name="value_pin_pad_typing_lift_to_type">الرفع للكتابة</string>
+    <string name="value_double_tap_and_hold_long_press_and_drag">الضغط المطوّل والسحب</string>
+    <string name="value_double_tap_and_hold_command">الأمر المعيَّن</string>
+    <string name="value_distance_2mm">0.2 سم</string>
+    <string name="value_distance_3mm">0.3 سم</string>
+    <string name="value_bluetooth_keep_awake_off">إيقاف</string>
+    <string name="value_bluetooth_keep_awake_30_seconds">30 ثانية</string>
+    <string name="value_bluetooth_keep_awake_1_minute">دقيقة واحدة</string>
+    <string name="value_bluetooth_keep_awake_always">دائماً أثناء الاتصال</string>
+    <string name="value_bluetooth_keep_awake_noise_silent">صامت</string>
+    <string name="value_text_recognition_script_automatic">تلقائي</string>
+    <string name="value_text_recognition_script_latin">اللاتينية</string>
+    <string name="value_text_recognition_script_devanagari">الديفاناغارية</string>
+    <string name="value_text_recognition_script_chinese">الصينية</string>
+    <string name="value_text_recognition_script_japanese">اليابانية</string>
+    <string name="value_text_recognition_script_korean">الكورية</string>
 </resources>
