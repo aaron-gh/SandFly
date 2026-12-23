@@ -593,7 +593,7 @@ public class SelectorController implements UserInputEventListener {
         R.bool.pref_selector_ai_service_default);
 
     /** The preference key of the filter in the selector settings page. */
-    final int prefKeyResId;
+    public final int prefKeyResId;
 
     /**
      * When the user select the setting, the value will be saved in the current setting preference.
@@ -1028,9 +1028,32 @@ public class SelectorController implements UserInputEventListener {
     this.selectorEventNotifier = selectorEventNotifier;
     this.volumeMonitor = volumeMonitor;
 
-    // Initialize hidden Setting List. (no Setting should be hidden by v13.1).
+    hiddenSettings = hiddenSettings(context);
+
+    // Initialize contextual Setting List by priority. The earlier the setting is added, the higher
+    // the priority is.
+    ImmutableList.Builder<ContextualSetting> contextualSettingsBuilder = ImmutableList.builder();
+    rowColumnGranularity = new RowColumnGranularity(collectionState, actorState);
+    contextualSettingsBuilder.add(rowColumnGranularity);
+    contextualSettingsBuilder.add(new AdjustableWidgetSetting());
+    contextualSettingsBuilder.add(new ActionsSetting(nodeMenuCreator, accessibilityFocusMonitor));
+    contextualSettingsBuilder.add(new TypoGranularity(accessibilityFocusMonitor));
+    clipboardHistorySetting = new ClipboardHistorySetting(accessibilityFocusMonitor);
+    contextualSettingsBuilder.add(clipboardHistorySetting);
+    contextualSettings = contextualSettingsBuilder.build();
+
+    resetActionMenuToDefault();
+    textEntityMenu = new TextEntityMenu(pipeline);
+
+    prefs = SharedPreferencesUtils.getSharedPreferences(context);
+    prefs.registerOnSharedPreferenceChangeListener(sharedPreferenceChangeListener);
+  }
+
+  /** The reading controls this device leaves out of the list, the settings and the commands. */
+  public static ImmutableList<Setting> hiddenSettings(Context context) {
     ImmutableList.Builder<Setting> hiddenSettingsBuilder = ImmutableList.builder();
     if (FormFactorUtils.isAndroidWear()) {
+      // Proofreading needs the phone build.
       hiddenSettingsBuilder.add(GRANULARITY_TYPO);
       hiddenSettingsBuilder.add(TABLET_HELD_UP_FACES_AWAY);
       hiddenSettingsBuilder.add(Setting.KEYBOARD_ECHO_PHYSICAL);
@@ -1040,15 +1063,13 @@ public class SelectorController implements UserInputEventListener {
       // Watches have no low-latency audio, which the equalizer needs.
       hiddenSettingsBuilder.add(Setting.EQUALIZER);
       hiddenSettingsBuilder.addAll(EQUALIZER_BANDS);
-      // Watches have no Audio output settings.
-      hiddenSettingsBuilder.add(Setting.AUDIO_OUTPUT);
-      // Nor Speak only focus moved by the user.
-      hiddenSettingsBuilder.add(Setting.SPEAK_USER_FOCUS);
-      // Nor image and screen descriptions.
-      hiddenSettingsBuilder.add(Setting.AI_SERVICE);
       // Nor place markers: watches don't know which activity is shown.
       hiddenSettingsBuilder.add(Setting.PLACE_MARKERS);
-    } else if (!FeatureSupport.doesServiceHandleDoubleTap()) {
+    } else {
+      // Telling time on or off is a watch command.
+      hiddenSettingsBuilder.add(Setting.CONTROL_TELLING_TIME);
+    }
+    if (!FeatureSupport.doesServiceHandleDoubleTap()) {
       hiddenSettingsBuilder.add(ACTIONS);
       hiddenSettingsBuilder.add(Setting.LIVE_RECOGNITION);
       hiddenSettingsBuilder.add(Setting.AI_ACTIONS);
@@ -1070,25 +1091,7 @@ public class SelectorController implements UserInputEventListener {
     if (!FeatureFlagReader.typingFocusTimeout(context)) {
       hiddenSettingsBuilder.add(CHANGE_TYPING_FOCUS_LATENCY);
     }
-    hiddenSettings = hiddenSettingsBuilder.build();
-
-    // Initialize contextual Setting List by priority. The earlier the setting is added, the higher
-    // the priority is.
-    ImmutableList.Builder<ContextualSetting> contextualSettingsBuilder = ImmutableList.builder();
-    rowColumnGranularity = new RowColumnGranularity(collectionState, actorState);
-    contextualSettingsBuilder.add(rowColumnGranularity);
-    contextualSettingsBuilder.add(new AdjustableWidgetSetting());
-    contextualSettingsBuilder.add(new ActionsSetting(nodeMenuCreator, accessibilityFocusMonitor));
-    contextualSettingsBuilder.add(new TypoGranularity(accessibilityFocusMonitor));
-    clipboardHistorySetting = new ClipboardHistorySetting(accessibilityFocusMonitor);
-    contextualSettingsBuilder.add(clipboardHistorySetting);
-    contextualSettings = contextualSettingsBuilder.build();
-
-    resetActionMenuToDefault();
-    textEntityMenu = new TextEntityMenu(pipeline);
-
-    prefs = SharedPreferencesUtils.getSharedPreferences(context);
-    prefs.registerOnSharedPreferenceChangeListener(sharedPreferenceChangeListener);
+    return hiddenSettingsBuilder.build();
   }
 
   /** Gets the Setting for by granularity resources ID. */

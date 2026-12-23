@@ -28,6 +28,7 @@ import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands
 import io.github.aaron_gh.sandfly.screenreader.commands.ListGrid
 import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import java.util.UUID
 import java.util.regex.Pattern
 import kotlin.math.roundToLong
@@ -219,8 +220,15 @@ object Macros {
     val setsValue: Boolean
       get() = this == SET_VALUE || this == FETCH || this == TRANSLATE || this == ASK_AI
 
+    /** Whether [DeviceSteps] runs the step, which builds without it can't. */
+    val usesDeviceSteps: Boolean
+      get() = this in DEVICE_KINDS
+
     companion object {
       fun of(key: String?): DoKind? = entries.firstOrNull { it.key == key }
+
+      private val DEVICE_KINDS =
+        setOf(OPEN_SETTINGS, SET_VOLUME, SET_RINGER, PRESS_KEYS, SHOW_MESSAGE, FETCH, TRANSLATE)
     }
   }
 
@@ -345,6 +353,13 @@ object Macros {
   }
 
   private const val DEVICE_STEPS_CLASS = "io.github.aaron_gh.sandfly.screenreader.scripting.MacroDeviceSteps"
+
+  /** The kinds of [Do] step this build can run: watches have no device steps and no share sheet. */
+  fun offeredDoKinds(): List<DoKind> =
+    DoKind.entries.filter { kind ->
+      (!kind.usesDeviceSteps || deviceSteps() != null) &&
+        !(kind == DoKind.SHARE_TEXT && FormFactorUtils.isAndroidWear())
+    }
 
   /** Waits until [condition] is met, up to [timeoutMillis]; the macro stops after that. */
   data class WaitUntil(val condition: Condition, val timeoutMillis: Long = DEFAULT_WAIT_UNTIL_MS) :

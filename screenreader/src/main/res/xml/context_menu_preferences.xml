@@ -381,6 +381,15 @@
             android:title="@string/title_show_voice_commands"
             app:singleLineTitle="false"
             android:summary="@string/summary_voice_commands"/>
+        <!-- On watches only. -->
+        <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteCheckBoxPreference
+            android:layout="@layout/listitem_2texts"
+            android:defaultValue="@bool/pref_show_context_menu_control_telling_time_default"
+            android:key="@string/pref_show_context_menu_control_telling_time_setting_key"
+            android:order="27"
+            android:title="@string/title_control_speak_time"
+            app:singleLineTitle="false"
+            android:summary="@string/summary_control_speak_time"/>
     </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
         android:key="@string/pref_show_context_menu_others_category_key"

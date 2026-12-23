@@ -1,6 +1,6 @@
 ## Perintah suara {#voice-commands}
 
-Perintah suara menjalankan perintah SandFly dari ucapan: memindahkan fokus, membaca, mengedit teks, membuka aplikasi, mengaktifkan item di layar, menelepon kontak, mengirim pesan, atau mendeskripsikan layar. Satu perintah suara dapat berisi beberapa perintah secara berurutan. Di setelan SandFly, layar **Perintah suara** mengaktifkan AI untuk perintah yang tidak dipahami SandFly, mengatur batas waktu pengeditan suara, menyimpan perintah suara buatan Anda, dan mencantumkan frasa yang tidak dipahami SandFly. Layar **Perintah suara** tidak ditampilkan di jam tangan.
+Perintah suara menjalankan perintah SandFly dari ucapan: memindahkan fokus, membaca, mengedit teks, membuka aplikasi, mengaktifkan item di layar, menelepon kontak, mengirim pesan, atau mendeskripsikan layar. Satu perintah suara dapat berisi beberapa perintah secara berurutan. Di setelan SandFly, layar **Perintah suara** mengaktifkan AI untuk perintah yang tidak dipahami SandFly, mengatur batas waktu pengeditan suara, menyimpan perintah suara buatan Anda, dan mencantumkan frasa yang tidak dipahami SandFly.
 
 Untuk daftar lengkap frasa, lihat [](#appendix-voice-commands).
 

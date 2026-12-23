@@ -2,7 +2,7 @@
 
 Een macro is een benoemde lijst met stappen die SandFly na elkaar uitvoert: commando's, tikken op items, getypte tekst, wachttijden, en stappen die het scherm controleren en andere stappen herhalen of overslaan. Elke macro is een opdracht, dus een gebaar, een sneltoets, een menu-item, een spraakopdracht of een startscherm-snelkoppeling kan hem uitvoeren.
 
-Je maakt macro's in **Macro's**, in Instellingen voor SandFly, door stappen toe te voegen of door op te nemen wat je doet. Macro's zijn niet beschikbaar op horloges. Voor scripts, die meer kunnen dan macro's, zie [](#scripts).
+Je maakt macro's in **Macro's**, in Instellingen voor SandFly, door stappen toe te voegen of door op te nemen wat je doet. Op horloges bieden macro's geen stappen die de build voor telefoons nodig hebben; zie [](#devices-watch-settings). Voor scripts, die meer kunnen dan macro's, zie [](#scripts).
 
 ### Maak een macro {#macros-add}
 

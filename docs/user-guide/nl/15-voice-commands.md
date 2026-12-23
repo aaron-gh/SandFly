@@ -1,6 +1,6 @@
 ## Spraakopdrachten {#voice-commands}
 
-Spraakopdrachten voeren SandFly-opdrachten uit via spraak: de focus bewegen, voorlezen, tekst bewerken, apps openen, items op het scherm activeren, een contact bellen, een bericht versturen, of het scherm beschrijven. Een spraakopdracht kan meerdere opdrachten achter elkaar bevatten. **Spraakopdrachten** in Instellingen voor SandFly zet AI aan voor opdrachten die SandFly niet begrijpt, stelt de tijdslimiet van spraakbewerking in, en bevat de spraakopdrachten die je zelf maakt. Het scherm **Spraakopdrachten** wordt niet getoond op horloges.
+Spraakopdrachten voeren SandFly-opdrachten uit via spraak: de focus bewegen, voorlezen, tekst bewerken, apps openen, items op het scherm activeren, een contact bellen, een bericht versturen, of het scherm beschrijven. Een spraakopdracht kan meerdere opdrachten achter elkaar bevatten. **Spraakopdrachten** in Instellingen voor SandFly zet AI aan voor opdrachten die SandFly niet begrijpt, stelt de tijdslimiet van spraakbewerking in, en bevat de spraakopdrachten die je zelf maakt.
 
 Zie [](#appendix-voice-commands) voor de volledige lijst met zinnen.
 

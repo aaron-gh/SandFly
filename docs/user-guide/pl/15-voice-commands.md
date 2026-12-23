@@ -1,6 +1,6 @@
 ## Polecenia głosowe {#voice-commands}
 
-Poleceniami głosowymi możesz przenosić fokus, czytać i edytować tekst, otwierać aplikacje, aktywować elementy ekranu, dzwonić, wysyłać wiadomości i opisywać ekran. Możesz też w jednej wypowiedzi podać kilka poleceń do wykonania po kolei. Na ekranie **Polecenia głosowe** dodasz własne zwroty i wybierzesz, czy niezrozumiałe polecenia ma obsługiwać AI. Tego ekranu nie ma na zegarku.
+Poleceniami głosowymi możesz przenosić fokus, czytać i edytować tekst, otwierać aplikacje, aktywować elementy ekranu, dzwonić, wysyłać wiadomości i opisywać ekran. Możesz też w jednej wypowiedzi podać kilka poleceń do wykonania po kolei. Na ekranie **Polecenia głosowe** dodasz własne zwroty i wybierzesz, czy niezrozumiałe polecenia ma obsługiwać AI.
 
 Pełny wykaz zwrotów znajdziesz w [](#appendix-voice-commands).
 

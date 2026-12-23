@@ -51,11 +51,12 @@ Na zegarku zwróć uwagę na te różnice.
 - Ćwiczenie gestów otworzysz po wybraniu **Ćwiczenie gestów** na początku ekranu **Gesty**. Otwiera się lekcja ćwiczeń z samouczka dla zegarka. Na zegarku tej pozycji nie ma w menu **Pomoc i opinie**.
 - Pozycji **Trener gestów** i **Ćwiczenie klawiatury** nie ma w menu **Pomoc i opinie**.
 - Jeśli na zegarku brakuje przeglądarki, opcje **Historia wersji** i **Polityka prywatności** wyświetlają adres odpowiedniej strony.
+- W makrach nie ma kroków **Otwórz ekran ustawień Androida**, **Ustaw głośność**, **Ustaw tryb dzwonka**, **Naciśnij klawisze**, **Pokaż komunikat**, **Pobierz tekst z adresu**, **Przetłumacz tekst** i **Udostępnij tekst**. Zobacz [](#macros).
 
 Na zegarkach nie ma poniższych funkcji ani odpowiadających im ustawień.
 
-- Skrypty, makra, własne menu i własne elementy sterowania czytaniem.
-- Polecenia głosowe, dotyk bezpośredni, stukanie w tył telefonu, potrząsanie oraz ustawienia gestów przy krawędziach i w rogach.
+- Skrypty.
+- Dotyk bezpośredni, stukanie w tył telefonu, potrząsanie oraz ustawienia gestów przy krawędziach i w rogach.
 - Klawiatura brajlowska, klawiatura do pisania odręcznego i klawiatura SandFly.
 - AI na urządzeniu i ustawienie **Użyj SandFly jako tapety**.
 - **Włączaj tryb głośnomówiący po odsunięciu telefonu od ucha**, **Przywracaj prawidłowe wyjście dźwięku dostępności po rozmowach**, **Skróty klawiszy głośności przy wygaszonym ekranie** i **Pokazuj instrukcje wyłączania funkcji SandFly**.

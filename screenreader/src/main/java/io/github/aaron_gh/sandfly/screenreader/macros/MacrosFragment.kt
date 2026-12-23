@@ -54,7 +54,6 @@ import io.github.aaron_gh.sandfly.screenreader.preference.base.setMoveActions
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 import io.github.aaron_gh.sandfly.screenreader.preference.SettingsScreenLauncher
 import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryKind
-import io.github.aaron_gh.sandfly.utils.FeatureSupport
 import io.github.aaron_gh.sandfly.utils.SettingsUtils
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor
@@ -332,7 +331,7 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
     /** Whether Add macro for this app can open the macros of [packageName], the app in front. */
     @JvmStatic
     fun canAddForApp(context: Context, packageName: String): Boolean =
-      packageName.isNotEmpty() && packageName != context.packageName && !FeatureSupport.isWatch(context)
+      packageName.isNotEmpty() && packageName != context.packageName
 
     /**
      * Opens the list of the macros of [packageName], the app in front, and asks for the name of a
@@ -961,8 +960,10 @@ class MacroFragment : MacroEditorFragment() {
         R.string.macro_step_type -> askTypeText(null, add)
         R.string.shortcut_title_open_app -> chooseOpenApp(add)
         R.string.macro_step_more ->
-          choose(getString(R.string.macro_step_more), Macros.DoKind.entries.map { getString(it.title) }) {
-            askDo(Macros.DoKind.entries[it], null, add)
+          Macros.offeredDoKinds().let { kinds ->
+            choose(getString(R.string.macro_step_more), kinds.map { getString(it.title) }) {
+              askDo(kinds[it], null, add)
+            }
           }
         R.string.macro_step_wait -> askWait(null, add)
         R.string.macro_step_wait_until -> askTest(null) { add(Macros.WaitUntil(condition(it))) }
