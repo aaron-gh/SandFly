@@ -38,7 +38,7 @@ jobs:
           # with the full/play flavors, and testPhoneDebugUnitTest runs utils and braille.
           # -PsandflyAiPlain: the SandFly AI tests need unobfuscated class names.
           - name: unit-tests
-            tasks: "testPhoneFullDebugUnitTest testPhoneDebugUnitTest :shizukuapi:testDebugUnitTest :addon:testDebugUnitTest -PsandflyAiPlain"
+            tasks: "testPhoneFullDebugUnitTest testPhoneDebugUnitTest :shizukuapi:testDebugUnitTest :shizukuservice:testDebugUnitTest :addon:testDebugUnitTest -PsandflyAiPlain"
           # The app's lint also checks the library modules. Issues already in lint-baseline.xml
           # are allowed, so this fails only on new errors, such as a call that needs a newer
           # Android than minSdk without a version check.
