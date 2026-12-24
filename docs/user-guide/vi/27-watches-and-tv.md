@@ -51,8 +51,9 @@ Trên đồng hồ:
 - **Thực hành cử chỉ** không có trong **Trợ giúp và phản hồi**. Hãy dùng **Thực hành cử chỉ** ở đầu màn hình **Cử chỉ**; mục này mở phần thực hành cử chỉ trong phần hướng dẫn cho đồng hồ.
 - **Luyện cử chỉ** và **Thực hành bàn phím** không có trong **Trợ giúp và phản hồi**.
 - **Lịch sử phiên bản** và **Chính sách quyền riêng tư** hiển thị địa chỉ của trang khi đồng hồ không có trình duyệt.
+- Macro không có các bước **Mở trang cài đặt**, **Đặt âm lượng**, **Đặt chế độ chuông**, **Nhấn phím**, **Hiện thông điệp**, **Tải đường liên kết**, **Dịch văn bản** và **Chia sẻ văn bản**. Xem [](#macros).
 
-Các tính năng sau không có trên đồng hồ, và chế độ cài đặt của chúng không hiển thị: tập lệnh, macro, trình đơn tuỳ chỉnh, chế độ điều khiển chức năng đọc tuỳ chỉnh, lệnh thoại, chạm trực tiếp, nhấn mặt sau, lắc, chế độ cài đặt cử chỉ ở cạnh và góc, bàn phím chữ nổi, bàn phím viết tay, bàn phím SandFly, AI trên thiết bị, **Dùng SandFly làm hình nền**, **Dùng loa ngoài khi đưa điện thoại ra xa tai**, **Đặt lại âm thanh hỗ trợ tiếp cận sau cuộc gọi**, **Phím tắt phím âm lượng khi màn hình tắt** và **Hiện hướng dẫn tắt SandFly**.
+Các tính năng sau không có trên đồng hồ, và chế độ cài đặt của chúng không hiển thị: tập lệnh, chạm trực tiếp, nhấn mặt sau, lắc, chế độ cài đặt cử chỉ ở cạnh và góc, bàn phím chữ nổi, bàn phím viết tay, bàn phím SandFly, AI trên thiết bị, **Dùng SandFly làm hình nền**, **Dùng loa ngoài khi đưa điện thoại ra xa tai**, **Đặt lại âm thanh hỗ trợ tiếp cận sau cuộc gọi**, **Phím tắt phím âm lượng khi màn hình tắt** và **Hiện hướng dẫn tắt SandFly**.
 
 Về thông báo trên đồng hồ Samsung, hãy xem [](#notifications).
 

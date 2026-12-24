@@ -1723,7 +1723,7 @@ A voice command can hold several commands, joined by "then", "and then", "after 
 
 ## Macros
 
-For macros, see the user guide chapter [Macros](docs/user-guide/en/16-macros.md). Macros aren't on watches.
+For macros, see the user guide chapter [Macros](docs/user-guide/en/16-macros.md). On watches, macros don't offer the steps that need the phone build.
 
 ### Lists of steps
 
@@ -2130,7 +2130,7 @@ For watches, see the user guide chapter [Watches and TVs](docs/user-guide/en/27-
 
 ### Same settings as phones
 
-Watches have a build of their own, `sandfly-wear.apk`, with the same SandFly settings as phones, including **Speech**, all of **Verbosity**, **Individual sounds and vibrations**, **Lift to activate**, **Turn off animations**, **Status readout**, the rotor, the reading controls, the delay settings, update checks, and the circle menu, which is scaled to fit the screen. Settings for features that watches don't support are hidden: scripts, macros, custom menus, custom reading controls, voice commands, direct touch, back tap, edge and corner gesture settings, the braille keyboard, the handwriting keyboard, the SandFly keyboard, on-device AI, **Use SandFly as the wallpaper**, **Speaker when away from your ear**, **Reset accessibility audio after calls**, **Volume key shortcuts with the screen off**, **Resume SandFly** and **Show instructions for turning off SandFly**. On watches, the reading controls include **Scroll** and **Accessibility volume** by default, and **Audio output** > **Low-latency audio** is off by default.
+Watches have a build of their own, `sandfly-wear.apk`, with the same SandFly settings as phones, including **Speech**, all of **Verbosity**, **Individual sounds and vibrations**, **Lift to activate**, **Turn off animations**, **Status readout**, the rotor, the reading controls, the delay settings, update checks, and the circle menu, which is scaled to fit the screen. Settings for features that watches don't support are hidden: scripts, place markers, the screen grid, direct touch, back tap, edge and corner gesture settings, the braille keyboard, the handwriting keyboard, the SandFly keyboard, on-device AI, **Use SandFly as the wallpaper**, **Speaker when away from your ear**, **Reset accessibility audio after calls**, **Volume key shortcuts with the screen off**, **Resume SandFly** and **Show instructions for turning off SandFly**. On watches, the reading controls include **Scroll** and **Accessibility volume** by default, and **Audio output** > **Low-latency audio** is off by default.
 
 ### Gestures on watches
 

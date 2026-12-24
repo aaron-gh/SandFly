@@ -51,8 +51,9 @@ Nos relógios:
 - **Praticar gestos** não aparece em **Ajuda e feedback** nem em **Gestos**.
 - **Guia do usuário**, **Treinador de gestos**, **Prática de teclado** e **Compartilhar registro** não estão em **Ajuda e feedback**, e as telas de configurações não têm botão **Ajuda**.
 - **Histórico de versões** e **Política de Privacidade** mostram o endereço da página quando o relógio não tem navegador.
+- As macros não oferecem as etapas **Abrir página de configurações**, **Definir volume**, **Definir modo de campainha**, **Pressionar teclas**, **Mostrar mensagem**, **Buscar link**, **Traduzir texto** e **Compartilhar texto**. Veja [](#macros).
 
-Estes recursos não estão disponíveis nos relógios, e as configurações deles não aparecem: scripts, macros, menus personalizados, controles de leitura personalizados, comandos de voz, Marcas, a grade da tela, NVDA Remote, toque direto, **Tocar duas vezes toca na tela**, toque na parte de trás, sacudir, configurações de gestos de borda e de canto, os gestos **Segurar e depois fazer um gesto** e **Tocar e depois deslizar**, o teclado em braille, o teclado de escrita à mão, o teclado do SandFly, a IA no dispositivo, **Usar o SandFly como plano de fundo**, **Alto-falante quando longe do ouvido**, **Redefinir o áudio de acessibilidade após chamadas**, **Atalhos das teclas de volume com a tela desligada** e **Mostrar instruções para desativar o SandFly**.
+Estes recursos não estão disponíveis nos relógios, e as configurações deles não aparecem: scripts, Marcas, a grade da tela, NVDA Remote, toque direto, **Tocar duas vezes toca na tela**, toque na parte de trás, sacudir, configurações de gestos de borda e de canto, os gestos **Segurar e depois fazer um gesto** e **Tocar e depois deslizar**, o teclado em braille, o teclado de escrita à mão, o teclado do SandFly, a IA no dispositivo, **Usar o SandFly como plano de fundo**, **Alto-falante quando longe do ouvido**, **Redefinir o áudio de acessibilidade após chamadas**, **Atalhos das teclas de volume com a tela desligada** e **Mostrar instruções para desativar o SandFly**.
 
 Para as notificações em relógios Samsung, veja [](#notifications).
 

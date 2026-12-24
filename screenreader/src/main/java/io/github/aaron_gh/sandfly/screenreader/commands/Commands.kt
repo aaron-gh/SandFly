@@ -45,6 +45,7 @@ import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptCommands
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptHostFactory
 import io.github.aaron_gh.sandfly.screenreader.selector.ReadingControlCommands
 import io.github.aaron_gh.sandfly.screenreader.selector.ReadingControlLists
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController
 import io.github.aaron_gh.sandfly.screenreader.speech.VoiceProfileNames
 import io.github.aaron_gh.sandfly.screenreader.utils.SandFlyFeatureSupport
 import io.github.aaron_gh.sandfly.utils.FeatureSupport
@@ -212,6 +213,11 @@ object Commands {
    */
   private fun categoriesWithoutApps(context: Context): List<Category> =
     Builder(context, withApps = false).build()
+
+  /** The values of the commands this device offers, without those of [categories] that follow apps. */
+  @JvmStatic
+  fun offeredValues(context: Context): Set<String> =
+    categoriesWithoutApps(context).flatMapTo(HashSet()) { category -> category.commands.map { it.value } }
 
   /** Returns the command saved as [value], or null when it isn't one. */
   @JvmStatic
@@ -1555,8 +1561,9 @@ object Commands {
 
     private fun settingValues() =
       category(R.string.commands_category_setting_values) {
-        if (wear) return@category
+        val hidden = SelectorController.hiddenSettings(context).toSet()
         for (entry in ReadingControlCommands.ENTRIES) {
+          if (entry.setting in hidden) continue
           val title = context.getString(entry.title)
           if (entry.toggle) {
             commands.add(Command(ReadingControlCommands.valueOf(entry.setting, true), title, null))

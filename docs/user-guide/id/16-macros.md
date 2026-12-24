@@ -2,7 +2,7 @@
 
 Makro adalah daftar langkah bernama yang dijalankan SandFly secara berurutan. Langkahnya dapat berupa perintah, ketukan pada item, teks yang diketik, jeda tunggu, atau langkah yang memeriksa layar lalu mengulangi atau melewati langkah lain. Setiap makro adalah sebuah perintah, sehingga gerakan, pintasan keyboard, item menu, perintah suara, atau pintasan layar utama dapat menjalankannya.
 
-Anda membuat makro di **Makro** pada setelan SandFly, dengan menambahkan langkah atau dengan merekam tindakan Anda. Makro tidak tersedia di jam tangan. Skrip dapat melakukan lebih banyak hal daripada makro. Lihat [](#scripts).
+Anda membuat makro di **Makro** pada setelan SandFly, dengan menambahkan langkah atau dengan merekam tindakan Anda. Di jam tangan, makro tidak menyediakan langkah yang memerlukan build ponsel. Lihat [](#devices-watch-settings). Skrip dapat melakukan lebih banyak hal daripada makro. Lihat [](#scripts).
 
 ### Membuat makro {#macros-add}
 

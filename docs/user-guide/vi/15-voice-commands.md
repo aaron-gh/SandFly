@@ -1,6 +1,6 @@
 ## Lệnh thoại {#voice-commands}
 
-Lệnh thoại chạy các lệnh của SandFly bằng lời nói: di chuyển tiêu điểm, đọc, chỉnh sửa văn bản, mở ứng dụng, kích hoạt mục trên màn hình, gọi cho một người liên hệ, gửi tin nhắn hoặc mô tả màn hình. Một lệnh thoại có thể chứa nhiều lệnh nối tiếp nhau. **Lệnh thoại** trong phần cài đặt SandFly bật AI cho các lệnh mà SandFly không hiểu, đặt giới hạn thời gian chỉnh sửa bằng giọng nói, chứa các lệnh thoại bạn tạo và liệt kê các cụm từ mà SandFly không hiểu. Màn hình **Lệnh thoại** không hiện trên đồng hồ.
+Lệnh thoại chạy các lệnh của SandFly bằng lời nói: di chuyển tiêu điểm, đọc, chỉnh sửa văn bản, mở ứng dụng, kích hoạt mục trên màn hình, gọi cho một người liên hệ, gửi tin nhắn hoặc mô tả màn hình. Một lệnh thoại có thể chứa nhiều lệnh nối tiếp nhau. **Lệnh thoại** trong phần cài đặt SandFly bật AI cho các lệnh mà SandFly không hiểu, đặt giới hạn thời gian chỉnh sửa bằng giọng nói, chứa các lệnh thoại bạn tạo và liệt kê các cụm từ mà SandFly không hiểu.
 
 Để xem danh sách đầy đủ các cụm từ, xem [](#appendix-voice-commands).
 

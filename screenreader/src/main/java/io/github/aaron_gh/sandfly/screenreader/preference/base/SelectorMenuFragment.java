@@ -136,6 +136,13 @@ public class SelectorMenuFragment extends ItemListFragment {
         setUpIncludedAiActions(included, aiActions);
       }
     }
+    // The controls the reading controls leave out on this device.
+    for (SelectorController.Setting setting : SelectorController.hiddenSettings(requireContext())) {
+      Preference control = screen.findPreference(getString(setting.prefKeyResId));
+      if (control != null) {
+        control.setVisible(false);
+      }
+    }
   }
 
   /**

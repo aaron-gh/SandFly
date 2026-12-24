@@ -51,8 +51,9 @@ Di jam tangan:
 - **Berlatih gerakan** tidak ditampilkan di **Bantuan & masukan** maupun **Gerakan**.
 - **Panduan pengguna**, **Uji ketepatan gerakan**, **Latihan keyboard**, dan **Bagikan log** tidak ada di **Bantuan & masukan**, dan layar setelan tidak memiliki tombol **Bantuan**.
 - **Riwayat versi** dan **Kebijakan privasi** menampilkan alamat halaman jika jam tangan tidak memiliki browser.
+- Makro tidak menyediakan langkah **Buka halaman setelan**, **Setel volume**, **Setel mode pendering**, **Tekan tombol**, **Tampilkan pesan**, **Ambil isi tautan**, **Terjemahkan teks**, dan **Bagikan teks**. Lihat [](#macros).
 
-Fitur berikut tidak tersedia di jam tangan, dan setelannya tidak ditampilkan: skrip, makro, menu kustom, kontrol pembacaan kustom, perintah suara, penanda tempat, kisi layar, NVDA Remote, sentuhan langsung, **Ketuk dua kali mengetuk layar**, ketuk belakang, goyang, setelan gerakan tepi dan sudut, gerakan **Tahan, lalu lakukan gerakan** dan **Ketuk, lalu geser**, keyboard braille, keyboard tulisan tangan, keyboard SandFly, AI di perangkat, **Gunakan SandFly sebagai wallpaper**, **Speaker saat jauh dari telinga**, **Reset audio aksesibilitas setelah panggilan**, **Pintasan tombol volume saat layar mati**, dan **Tampilkan petunjuk untuk menonaktifkan SandFly**.
+Fitur berikut tidak tersedia di jam tangan, dan setelannya tidak ditampilkan: skrip, penanda tempat, kisi layar, NVDA Remote, sentuhan langsung, **Ketuk dua kali mengetuk layar**, ketuk belakang, goyang, setelan gerakan tepi dan sudut, gerakan **Tahan, lalu lakukan gerakan** dan **Ketuk, lalu geser**, keyboard braille, keyboard tulisan tangan, keyboard SandFly, AI di perangkat, **Gunakan SandFly sebagai wallpaper**, **Speaker saat jauh dari telinga**, **Reset audio aksesibilitas setelah panggilan**, **Pintasan tombol volume saat layar mati**, dan **Tampilkan petunjuk untuk menonaktifkan SandFly**.
 
 Untuk notifikasi di jam tangan Samsung, lihat [](#notifications).
 
