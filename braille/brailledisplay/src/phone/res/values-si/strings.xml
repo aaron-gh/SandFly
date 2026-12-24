@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">සිරස්තල ඇති විට මෙම පණිවිඩය සැම විට ම පෙන්වන්න</string>
   <string name="bd_usb_connect_dialog_title">බ්‍රේල් සංදර්ශකය USB වෙත සම්බන්ධයි</string>
   <string name="bd_usb_connect_dialog_message">ඔබේ %sගේ බැටරිය ඔබේ බ්‍රේල් සංදර්ශකය ආරෝපණය කරයි.\n\nඔබට බ්ලූටූත් වෙත මාරු වීමට අවශ්‍ය නම්, ඔබේ USB හෝ USB හබ් විසන්ධි කර SandFly සැකසීම් &gt; බ්‍රේල් සංදර්ශකය වෙත යන්න.</string>
-  <string name="bd_device">දුරකථනය</string>
+  <string name="bd_device_phone">දුරකථනය</string>
+  <string name="bd_device_tablet">ටැබ්ලට්</string>
   <string name="bd_battery_low_dialog_title">%s බැටරිය අඩුයි</string>
   <string name="bd_battery_low_dialog_message">ඔබේ %sගේ බැටරිය ඔබේ බ්‍රේල් සංදර්ශකය ආරෝපණය කරයි.\n\nබැටරිය සුරැකීමට:\n\n
     1. බ්‍රේල් සංදර්ශක සැකසීම් වෙත යන්න\n

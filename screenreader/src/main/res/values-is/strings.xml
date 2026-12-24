@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">Þegar kveikt er á SandFly býður það upp á raddsvörun til að þú getir notað tækið án þess að líta á skjáinn. Þetta getur verið gagnlegt fyrir blinda og sjónskerta einstaklinga.\n\nTil að nota SandFly:\n• Strjúktu til hægri eða vinstri til að fara á milli atriða\n• Ýttu tvisvar til að virkja atriði\n• Dragðu með tveimur fingrum til að fletta\n\nTil að slökkva á SandFly:\n• Ýttu á rofann. Þú munt sjá útlínu. Ýttu tvisvar á rofann.\n• Í staðfestingarskilaboðunum skaltu ýta á „Í lagi“. Ýttu síðan tvisvar á „Í lagi“.</string>
-  <string name="sandfly_service_html_description"><![CDATA[Þegar kveikt er á SandFly færðu raddsvörun til að þú getir notað tækið án þess að horfa á skjáinn. SandFly er gert fyrir aðstæður þegar erfitt er að sjá á skjáinn og fyrir fólk sem á erfitt með það.<br><br><b>Notkun SandFly</b><br>• Strjúktu til hægri eða vinstri til að fara á milli atriða<br>• Ýttu tvisvar til að virkja atriði<br>• Dragðu 2 fingur til að fletta<br><b>Slökkt á SandFly</b><br>1. Í stillingunum skaltu ýta á <b>Nota SandFly</b>. Útlína mun birtast. Ýttu tvisvar á hana.<br>2. Þegar staðfestingarskilaboðin birtast skaltu ýta á <b>Stöðva</b>. Útlína mun birtast. Ýttu tvisvar á hana.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[Þegar kveikt er á SandFly færðu raddsvörun til að þú getir notað tækið án þess að horfa á skjáinn. SandFly er gert fyrir aðstæður þegar erfitt er að sjá á skjáinn og fyrir fólk sem á erfitt með það.<br><br><b>Notkun SandFly</b><br>• Strjúktu til hægri eða vinstri til að fara á milli atriða<br>• Ýttu tvisvar til að virkja atriði<br>• Dragðu 2 fingur til að fletta<br><b>Slökkt á SandFly</b><br>1. Í stillingunum skaltu ýta á <b>Nota SandFly</b>. Útlína mun birtast. Ýttu tvisvar á hana.<br>2. Þegar staðfestingarskilaboðin birtast skaltu ýta á <b>Stöðva</b>. Útlína mun birtast. Ýttu tvisvar á hana.]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>Notkun SandFly</b><br>• Strjúktu til hægri eða vinstri til að fara á milli atriða<br>• Ýttu tvisvar til að virkja atriði<br>• Dragðu 2 fingur til að fletta<br><br><b>Slökkt á SandFly</b><br>1. Í stillingunum skaltu ýta á <b>Nota SandFly</b>. Útlína mun birtast. Ýttu tvisvar á hana.<br>2. Þegar staðfestingarskilaboðin birtast skaltu ýta á <b>Stöðva</b>. Útlína mun birtast. Ýttu tvisvar á hana.]]></string>
   <string name="sandfly_service_summary">Notaðu skjálesara til að hlusta á atriði lesin upphátt</string>
   <string name="sandfly_preferences_title">SandFly-stillingar</string>
   <string name="tts_preferences_title">Upplestur</string>
@@ -899,7 +900,7 @@
   <string name="announcing_text_formatting_tail">Ef þú vilt breyta því hvernig sniðinn texti er lesinn upp geturðu farið í %1$s.</string>
   <string name="text_formatting_options_settings_path">SandFly-stillingar &gt; Nákvæmni &gt; Valkostir textasniðs</string>
   <string name="text_formatting_options_settings_path_tts">SandFly-stillingar, „Nákvæmni“ og síðan „Valkostir textasniðs“</string>
-  <string name="announcing_text_formatiing_sample">Þessi texti er &lt;b&gt;feitletraður&lt;/b&gt;, sagður hátt og snjallt,
+  <string name="announcing_text_formatiing_sample_light">Þessi texti er &lt;b&gt;feitletraður&lt;/b&gt;, sagður hátt og snjallt,
 &lt;br&gt;En þessi &lt;u&gt;undirstrikaður&lt;/u&gt; og röddin lækkar tvöfalt.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Rósir eru rauðar&lt;/span&gt;, litur ástkær,
 &lt;br&gt;&lt;span style=\"background-color:#c9daf8;\"&gt;Fjólur eru bláar&lt;/span&gt;, hlýr og mjúkur blær.
@@ -909,6 +910,16 @@
 &lt;br&gt;
 &lt;br&gt;Litadýrðin ríkir hér,
 &lt;br&gt;Úr &lt;font color=\"#ff0000\"&gt;eldrauðum&lt;/font&gt; í &lt;font color=\"#6aa84f\"&gt;grænan&lt;/font&gt; fer.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[Þessi texti er með <b>feitletrun</b>, öruggt hróp,
+<br>Þó að þetta sé <u>undirstrikað</u>, hvísla, eflaust.<br>
+<br><span style="background-color:#b22222;">Rósir eru rauðar</span>, klassík, það er satt,
+<br><span style="background-color:#0000cd;">Fjólurnar eru bláar</span>, yndislegur mjúkur litur.
+<br>
+<br>Sum eru <small>lítil</small>, eins og leyndarmál sem varla eru til staðar,
+<br>Og sumir eru <big> risastórir</big>, krefjast alls loftsins.
+<br>
+<br>Litir geta skvettist, líflegur skjár,
+<br>Frá <font color="#f08080"> eldrauður</font> til <font color="#80da88"> léttgrænt </font> blíður sveiflu.]]></string>
   <string name="update_welcome_sandfly_16.2">Þessi SandFly-uppfærsla kynnir til sögunnar nýtt og endurbætt flýtilyklakort fyrir vélbúnaðarlyklaborð, stuðning við tilkynningar um textasnið og endurhannaða uppsetningu á stillingum, ásamt öðrum endurbótum sem auðvelda notkun SandFly.\n\nÞú fræðist betur um þessar breytingar á næstu síðum.\n\nÞú getur farið yfir þessar upplýsingar síðar með því að fara í „SandFly-stillingar &gt; Nýir eiginleikar í SandFly“.</string>
   <string name="update_welcome_sandfly_16.2_tts">Þessi SandFly-uppfærsla kynnir til sögunnar nýtt og endurbætt flýtilyklakort fyrir vélbúnaðarlyklaborð, stuðning við tilkynningar um textasnið og endurhannaða uppsetningu á stillingum, ásamt öðrum endurbótum sem auðvelda notkun SandFly.\n\nÞú fræðist betur um þessar breytingar á næstu síðum.\n\nÞú getur farið yfir þessar upplýsingar síðar með því að fara í SandFly-stillingar og síðan „Nýir eiginleikar í SandFly“.</string>
   <string name="new_settings_layout_title">Ný uppsetning stillinga</string>
@@ -3374,4 +3385,5 @@
     <string name="shortcut_return_from_marker">Fara til baka frá staðarmerki</string>
     <string name="place_marker_no_return_position">Engin staða til að fara aftur í á þessum skjá</string>
     <string name="place_marker_return_position_not_found">Staða til að fara aftur í fannst ekki</string>
+  <string name="sandfly_service_intro">SandFly býður upp á raddsvörun svo þú getir notað tækið þitt án þess að horfa á skjáinn. SandFly getur gagnast fólki sem á erfitt með að sjá á skjáinn.</string>
 </resources>

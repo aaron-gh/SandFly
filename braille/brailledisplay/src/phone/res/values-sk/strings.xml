@@ -319,7 +319,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Vždy zobrazovať túto správu, keď sú k dispozícii titulky</string>
   <string name="bd_usb_connect_dialog_title">Braillovský displej je pripojený k rozhraniu USB</string>
   <string name="bd_usb_connect_dialog_message">Braillovský displej nabíjate batériou zariadenia %s.\n\nAk potrebujete prepnúť na Bluetooth, odpojte USB či hub USB a prejdite do sekcie Nastavenia aplikácie SandFly &gt; Braillovský displej.</string>
-  <string name="bd_device">telefón</string>
+  <string name="bd_device_phone">telefón</string>
+  <string name="bd_device_tablet">tabletu</string>
   <string name="bd_battery_low_dialog_title">Nízky stav batérie zariadenia %s</string>
   <string name="bd_battery_low_dialog_message">Braillovský displej nabíjate batériou zariadenia %s.\n\nAk chcete ušetriť batériu:\n\n
     1. Prejdite do nastavení braillovského displeja.\n

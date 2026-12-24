@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Shfaqe gjithmonë këtë mesazh kur ofrohen titra</string>
   <string name="bd_usb_connect_dialog_title">Ekrani breil është lidhur me USB</string>
   <string name="bd_usb_connect_dialog_message">Bateria e %s po karikon ekranin breil.\n\nNëse duhet të kalosh në Bluetooth, shkëput USB-në ose lidhjen USB dhe shko te \"Cilësimet e SandFly &gt; Ekrani breil\".</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">Bateria e %s në nivel të ulët</string>
   <string name="bd_battery_low_dialog_message">Bateria e %s po karikon ekranin breil.\n\nPër të kursyer baterinë:\n\n
     1. Shko te cilësimet e ekranit breil\n

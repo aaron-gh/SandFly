@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">መግለጫ ጽሑፎች በሚገኙበት ጊዜ ይህን መልዕክት ሁልጊዜ ያሳዩ</string>
   <string name="bd_usb_connect_dialog_title">የብሬይል ማሳያ ከዩኤስቢ ጋር ተገናኝቷል</string>
   <string name="bd_usb_connect_dialog_message">የእርስዎ የ%s ባትሪ የብሬይል ማሳያዎን ኃይል በመሙላት ላይ ነው።\n\nወደ ብሉቱዝ መቀየር ካስፈለገዎ የእርስዎን ዩኤስቢ ወይም የዩኤስቢ መገናኛ ግንኙነት ያቋርጡ እና ወደ SandFly ቅንብሮች &gt; የብሬይል ማሳያ ይሂዱ።</string>
-  <string name="bd_device">ስልክ</string>
+  <string name="bd_device_phone">ስልክ</string>
+  <string name="bd_device_tablet">ጡባዊ</string>
   <string name="bd_battery_low_dialog_title">%s ባትሪ ዝቅተኛ ነው</string>
   <string name="bd_battery_low_dialog_message">የእርስዎ %s ባትሪ የብሬይል ማሳያዎን ኃይል እየሞላ ነው።\n\nባትሪን ለመቆጠብ፦\n\n
     1. ወደ የብሬይል ማሳያ ቅንብሮች ይሂዱ\n

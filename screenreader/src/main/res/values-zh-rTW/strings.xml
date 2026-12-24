@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">開啟 SandFly 後，當中的「互動朗讀」功能可讓您在使用裝置時不必看著螢幕。對視障和低視能人士而言，這項功能相當實用。\n\n如何使用 SandFly 瀏覽畫面：\n• 向右或向左滑動即可在項目之間移動\n• 輕觸兩下即可開啟項目\n• 用兩指拖曳即可捲動畫面\n\n如何停用 SandFly：\n• 輕觸切換鈕，按鈕會隨即顯示外框。接著輕觸兩下切換鈕。\n• 輕觸確認訊息上的「確定」，然後再輕觸兩下「確定」。</string>
-  <string name="sandfly_service_html_description"><![CDATA[開啟 SandFly 後，系統會提供互動朗讀內容，讓你不用看螢幕也能操作裝置。如果使用者無法正常查看或難以看清螢幕，就非常適合使用 SandFly。<br><br><b>如何使用 SandFly</b><br>• 向右或向左滑動可在項目之間移動<br>• 輕觸兩下可啟動項目<br>• 用 2 指拖曳可捲動畫面<br><b>如何關閉 SandFly</b><br>1. 在「設定」中輕觸「使用 SandFly」<b></b>，畫面上會出現外框，這時請輕觸兩下。<br>2. 輕觸確認訊息上的「停止」<b></b>，畫面上會出現外框，這時請輕觸兩下。]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[開啟 SandFly 後，系統會提供互動朗讀內容，讓你不用看螢幕也能操作裝置。如果使用者無法正常查看或難以看清螢幕，就非常適合使用 SandFly。<br><br><b>如何使用 SandFly</b><br>• 向右或向左滑動可在項目之間移動<br>• 輕觸兩下可啟動項目<br>• 用 2 指拖曳可捲動畫面<br><b>如何關閉 SandFly</b><br>1. 在「設定」中輕觸「使用 SandFly」<b></b>，畫面上會出現外框，這時請輕觸兩下。<br>2. 輕觸確認訊息上的「停止」<b></b>，畫面上會出現外框，這時請輕觸兩下。]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>如何使用 SandFly</b><br>• 向右或向左滑動可在項目之間移動<br>• 輕觸兩下可啟動項目<br>• 用 2 指拖曳可捲動畫面<br><br><b>如何關閉 SandFly</b><br>1. 在「設定」中輕觸「使用 SandFly」<b></b>，畫面上會出現外框，這時請輕觸兩下。<br>2. 輕觸確認訊息上的「停止」<b></b>，畫面上會出現外框，這時請輕觸兩下。]]></string>
   <string name="sandfly_service_summary">使用螢幕閱讀器朗讀內容</string>
   <string name="sandfly_preferences_title">SandFly 設定</string>
   <string name="tts_preferences_title">文字轉語音</string>
@@ -899,7 +900,7 @@
   <string name="announcing_text_formatting_tail">如要變更文字格式朗讀方式，請前往「%1$s」。</string>
   <string name="text_formatting_options_settings_path">「SandFly 設定」&gt;「詳細程度」&gt;「文字格式設定選項」</string>
   <string name="text_formatting_options_settings_path_tts">「SandFly 設定」、「詳細程度」和「文字格式設定選項」</string>
-  <string name="announcing_text_formatiing_sample">&lt;b&gt;粗體&lt;/b&gt;是充滿自信的呼喊，
+  <string name="announcing_text_formatiing_sample_light">&lt;b&gt;粗體&lt;/b&gt;是充滿自信的呼喊，
 &lt;br&gt;&lt;u&gt;底線&lt;/u&gt;無疑是細語呢喃。&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;玫瑰花紅&lt;/span&gt;，古今皆然；
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;紫羅蘭花藍&lt;/span&gt;，柔婉可愛。
@@ -909,6 +910,16 @@
 &lt;br&gt;
 &lt;br&gt;色彩紛呈，活力四射
 &lt;br&gt;From &lt;font color=\"#db372d\"&gt;火紅&lt;/font&gt;&lt;font color=\"#128937\"&gt;翠綠&lt;/font&gt;，輕柔流轉。</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[這段文字是<b>粗體</b>，自信的吶喊，
+<br>雖然這是<u>下劃線</u>，但毫無疑問，這是一個耳語。<br>
+<br><span style="background-color:#b22222;">玫瑰是紅的</span>，經典，沒錯，
+<br><span style="background-color:#0000cd;">紫羅蘭是藍色的</span>，一種可愛柔和的色調。
+<br>
+<br>有些是<small>小</small>，就像幾乎不存在的秘密，
+<br>有些是<big>巨大</big>，需要所有的空氣。
+<br>
+<br>顏色可以飛濺，充滿活力的顯示，
+<br>從<font color="#f08080">火紅</font>到<font color="#80da88">翠綠</font>溫柔的搖曳。 ]]></string>
   <string name="update_welcome_sandfly_16.2">本次 SandFly 更新加入實體鍵盤的全新「強化版按鍵對應配置」、支援文字格式朗讀功能、重新設計設定版面配置，以及其他改進項目，讓 SandFly 更容易使用。\n\n在接下來的幾個畫面中，我們將進一步說明更新內容。\n\n你之後可以依序前往「SandFly 設定」&gt;「SandFly 的新功能」查看這項資訊。</string>
   <string name="update_welcome_sandfly_16.2_tts">本次 SandFly 更新加入實體鍵盤的全新「強化版按鍵對應配置」、支援文字格式朗讀功能、重新設計設定版面配置，以及其他改進項目，讓 SandFly 更容易使用。\n\n在接下來的幾個畫面中，我們將進一步說明更新內容。\n\n你之後可以依序前往「SandFly 設定」和「SandFly 的新功能」查看這項資訊。</string>
   <string name="new_settings_layout_title">全新設定版面配置</string>
@@ -3357,4 +3368,5 @@
     <string name="shortcut_return_from_marker">從標記返回</string>
     <string name="place_marker_no_return_position">這個畫面上沒有可返回的位置</string>
     <string name="place_marker_return_position_not_found">找不到要返回的位置</string>
+  <string name="sandfly_service_intro">SandFly 的互動朗讀功能讓你不用看螢幕也能操作 Android 裝置。如果使用者無法查看螢幕，SandFly 就能派上用場。</string>
 </resources>

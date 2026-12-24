@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Använd inte</string>
   <string name="next_keyboard">Nästa tangentbord</string>
   <string name="braille_tutorial_title">Självstudier för punktskriftstangentbord</string>
-  <string name="tutorial_intro_description">Med punktskriftstangentbordet kan du skriva med sexpunkters punktskrift genom att trycka på skärmen.\n\nDu använder Unified English Braille. Om du vill ändra skrivspråk öppnar du inställningarna för SandFly.\n\nDu måste hålla och använda telefonen på ett annat sätt när du skriver med punktskrift.</string>
+  <string name="tutorial_intro_description_phone">Med punktskriftstangentbordet kan du skriva med sexpunkters punktskrift genom att trycka på skärmen.\n\nDu använder Unified English Braille. Om du vill ändra skrivspråk öppnar du inställningarna för SandFly.\n\nDu måste hålla och använda telefonen på ett annat sätt när du skriver med punktskrift.</string>
+  <string name="tutorial_intro_description_tablet">Med punktskriftstangentbordet kan du trycka på skärmen för att skriva 6-punkts punktskrift.\n\nDu använder Unified English Braille. Om du vill byta inmatningsspråk går du till Inställningar för SandFly.</string>
   <string name="next_step">Nästa</string>
   <string name="leave_keyboard">Lämna punktskriftstangentbordet</string>
   <string name="hold_six_fingers_description">Du kan inte använda vanliga SandFly-rörelser med punktskriftstangentbordet.\n\nKom igång genom att konfigurera positionen för de sex punkterna du använder för att skriva.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Från och med nu kan du inte längre använda de vanliga SandFly-rörelserna. SandFly är inte tillgängligt när punktskriftstangentbordet används.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Först vänder du på telefonen så att skärmen är vänd bort från dig.\n\nSedan roterar du telefonen från stående till liggande läge. Du ska hålla händerna på telefonens kortändar. Håll änden där USB-porten sitter i höger hand. Ha de tre mellersta fingrarna på skärmen och använd lillfingret och tummen som stöd för telefonen.\n\nNär du är redo dubbeltrycker du på skärmen för att fortsätta.\n\nOm du vill stänga punktskriftstangentbordet sveper du ned mot marken med tre fingrar. På så sätt får du tillbaka det ursprungliga tangentbordet.</string>
   <string name="rotate_orientation_continue_announcement">Telefonen är i stående läge. Om du vill fortsätta roterar du telefonen till liggande läge, så att den långa sidan är vänd nedåt. Vänd sedan skärmen bort från dig. När du är redo dubbeltrycker du på skärmen för att fortsätta.</string>
-  <string name="type_letter_a_announcement">Håll skärmen bortvänd. Håll i telefonen med båda händerna på kortsidorna, så att de mellersta tre fingrarna på varje hand kan trycka på skärmen.\n\nVänster pekfinger ska vara på punkt 1. Nu trycker du på punkt 1 för att skriva bokstaven A.</string>
+  <string name="type_letter_a_announcement_phone">Håll skärmen bortvänd. Håll i telefonen med båda händerna på kortsidorna, så att de mellersta tre fingrarna på varje hand kan trycka på skärmen.\n\nVänster pekfinger ska vara på punkt 1. Nu trycker du på punkt 1 för att skriva bokstaven A.</string>
+  <string name="type_letter_a_announcement_tablet">Ditt vänstra pekfinger ska vara på punkt 1. Tryck nu på punkt 1 för att skriva bokstaven \"A\".</string>
   <string name="type_letter_a_inactive_announcement">Tryck på punkt 1 med vänster pekfinger för att skriva A</string>
   <string name="type_letter_inactive_announcement">Tryck på %1$s för att skriva bokstaven %2$s</string>
   <string name="swipe_left_announcement">Svep åt vänster om du vill radera en bokstav. Testa nu.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Dölj tangentbordet. Detta döljer vanligtvis tangentbordet. Punktskriftstangentbordet fortsätter dock att vara öppet eftersom självstudiematerialet används.</string>
   <string name="swipe_down_3_fingers_announcement">Svep nedåt med tre fingrar om du vill byta till ditt andra tangentbord Testa nu.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Nästa tangentbord. Detta byter vanligtvis till nästa tangentbord. Den här gången har du kvar punktskriftstangentbordet eftersom självstudiematerialet används.</string>
-  <string name="swipe_up_3_fingers_announcement">Du kan även skriva i bordsläget genom att lägga telefonen på ett bord. Om du vill avsluta självstudierna sveper du uppåt med tre fingrar och hittar alternativet</string>
-  <string name="open_context_menu_announcement">Alternativmenyn är öppen. Vänd på telefonen igen så att du har skärmen mot dig och håll telefonen som vanligt. Du kan nu använda vanliga SandFly-rörelser för att navigera. Om du sveper åt höger visas fler alternativ.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Du kan även skriva i bordsläget genom att lägga telefonen på ett bord. Om du vill avsluta självstudierna sveper du uppåt med tre fingrar och hittar alternativet</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">För att avsluta handledningen, svep uppåt med tre fingrar och hitta alternativet för att avsluta handledningen</string>
+  <string name="open_context_menu_announcement_phone">Alternativmenyn är öppen. Vänd på telefonen igen så att du har skärmen mot dig och håll telefonen som vanligt. Du kan nu använda vanliga SandFly-rörelser för att navigera. Om du sveper åt höger visas fler alternativ.</string>
+  <string name="open_context_menu_announcement_tablet">Alternativmenyn är öppen. Du kan nu använda vanliga SandFly-gester för att navigera. Svep åt höger för att se fler alternativ.</string>
   <string name="hold_six_fingers_announcement">%s\nLägg enheten på ett bord. Sedan trycker du länge på skärmen med de mellersta tre fingrarna på varje hand i en behaglig skrivposition.</string>
   <string name="hold_six_fingers_inactive_announcement">Lägg enheten på ett bord. Sedan trycker du länge på skärmen med de mellersta tre fingrarna på varje hand i en behaglig skrivposition.</string>
-  <string name="finish_tutorial_announcement">Visa punktskriftstangentbordet. Vänd på telefonen så att du har skärmen vänd bort från dig. Rotera telefonen från stående till liggande läge. Börja sedan skriva.</string>
+  <string name="finish_tutorial_announcement_phone">Visa punktskriftstangentbordet. Vänd på telefonen så att du har skärmen vänd bort från dig. Rotera telefonen från stående till liggande läge. Börja sedan skriva.</string>
+  <string name="finish_tutorial_announcement_tablet">Visar punktskrifttangentbord.</string>
   <string name="perform_hide_keyboard_announcement">Dölj tangentbordet</string>
   <string name="perform_switch_keyboard_announcement">Byt tangentbord</string>
   <string name="perform_submit_text_announcement">Skicka text</string>

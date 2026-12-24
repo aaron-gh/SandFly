@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">Apabila SandFly dihidupkan, ciri ini memberikan maklum balas yang dituturkan supaya anda dapat menggunakan peranti anda tanpa melihat skrin. Ciri ini berguna untuk orang yang buta atau rabun.\n\nUntuk menavigasi penggunaan SandFly:\n•  Leret ke kanan atau kiri untuk bergerak antara item\n•  Ketik dua kali untuk mengaktifkan item\n•  Seret dua jari untuk menatal\n\nUntuk mematikan SandFly:\n•  Ketik suis. Anda akan melihat garis bentuk. Ketik suis dua kali.\n•  Pada mesej pengesahan, ketik OK. Kemudian, ketik OK dua kali.</string>
-  <string name="sandfly_service_html_description"><![CDATA[Apabila SandFly dihidupkan, SandFly menyediakan maklum balas yang dituturkan supaya anda boleh menggunakan peranti anda tanpa melihat skrin. SandFly adalah khusus untuk situasi atau orang yang menghadapi kesukaran melihat skrin.<br><br><b>Cara menggunakan SandFly</b><br>• Leret ke kanan atau ke kiri untuk beralih antara item<br>• Ketik dua kali untuk mengaktifkan item<br>• Seret 2 jari untuk menatal skrin<br><b>Cara mematikan SandFly</b><br>1. Dalam Tetapan, ketik <b>Gunakan SandFly</b>. Garis bentuk akan dipaparkan. Ketik dua kali pada garis bentuk.<br>2. Pada mesej pengesahan, ketik <b>Berhenti</b>. Garis bentuk akan dipaparkan. Ketik dua kali pada garis bentuk.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[Apabila SandFly dihidupkan, SandFly menyediakan maklum balas yang dituturkan supaya anda boleh menggunakan peranti anda tanpa melihat skrin. SandFly adalah khusus untuk situasi atau orang yang menghadapi kesukaran melihat skrin.<br><br><b>Cara menggunakan SandFly</b><br>• Leret ke kanan atau ke kiri untuk beralih antara item<br>• Ketik dua kali untuk mengaktifkan item<br>• Seret 2 jari untuk menatal skrin<br><b>Cara mematikan SandFly</b><br>1. Dalam Tetapan, ketik <b>Gunakan SandFly</b>. Garis bentuk akan dipaparkan. Ketik dua kali pada garis bentuk.<br>2. Pada mesej pengesahan, ketik <b>Berhenti</b>. Garis bentuk akan dipaparkan. Ketik dua kali pada garis bentuk.]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>Cara menggunakan SandFly</b><br>• Leret ke kanan atau ke kiri untuk beralih antara item<br>• Ketik dua kali untuk mengaktifkan item<br>• Seret 2 jari untuk menatal skrin<br><br><b>Cara mematikan SandFly</b><br>1. Dalam Tetapan, ketik <b>Gunakan SandFly</b>. Garis bentuk akan dipaparkan. Ketik dua kali pada garis bentuk.<br>2. Pada mesej pengesahan, ketik <b>Berhenti</b>. Garis bentuk akan dipaparkan. Ketik dua kali pada garis bentuk.]]></string>
   <string name="sandfly_service_summary">Gunakan pembaca skrin untuk mendengar item dituturkan dengan kuat</string>
   <string name="sandfly_preferences_title">Tetapan SandFly</string>
   <string name="tts_preferences_title">Teks kepada pertuturan</string>
@@ -899,7 +900,7 @@
   <string name="announcing_text_formatting_tail">Jika anda mahu menukar cara teks yang diformatkan diumumkan, anda boleh mengakses %1$s.</string>
   <string name="text_formatting_options_settings_path">Tetapan SandFly &gt; Maklumat Berjela &gt; Pilihan pemformatan teks</string>
   <string name="text_formatting_options_settings_path_tts">Tetapan SandFly, kemudian Maklumat Berjela, kemudian Pilihan pemformatan teks</string>
-  <string name="announcing_text_formatiing_sample">Teks ini dalam &lt;b&gt;huruf tebal&lt;/b&gt;, satu teriakan yakin,
+  <string name="announcing_text_formatiing_sample_light">Teks ini dalam &lt;b&gt;huruf tebal&lt;/b&gt;, satu teriakan yakin,
 &lt;br&gt;Sementara ini pula &lt;u&gt;bergaris bawah&lt;/u&gt;, satu bisikan, tidak diragui.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Bunga ros berwarna merah&lt;/span&gt;, klasik, memang betul,
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;Violet berwarna biru&lt;/span&gt;, satu rona lembut yang cantik.
@@ -909,6 +910,16 @@
 &lt;br&gt;
 &lt;br&gt;Warna boleh menyerlahkan, paparan yang ceria,
 &lt;br&gt;Daripada &lt;font color=\"#db372d\"&gt;merah&lt;/font&gt; kepada &lt;font color=\"#128937\"&gt;hijau&lt;/font&gt; dengan begitu sahaja.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[<![CDATA[Teks ini <b>tebal</b>, seperti jeritan yang penuh yakin,
+<br>manakala ini <u>bergaris bawah</u>, seperti bisikan, tanpa ragu.<br>
+<br><span style="background-color:#b22222;">Mawar berwarna merah</span>, pepatah klasik yang benar,
+<br><span style="background-color:#0000cd;">Bunga violet berwarna biru</span>, rona lembut yang indah.
+<br>
+<br>Ada yang <small>kecil</small>, seperti rahsia yang hampir tidak kelihatan,
+<br>dan ada yang <big>besar</big>, memenuhi seluruh ruang.
+<br>
+<br>Warna bertebaran dalam paparan yang meriah,
+<br>daripada <font color="#f08080">merah menyala</font> hingga <font color="#80da88">hijau subur</font>, berayun lembut.]]></string>
   <string name="update_welcome_sandfly_16.2">Kemaskinian SandFly ini memperkenalkan \"Peta kekunci dipertingkatkan\" baharu untuk papan kekunci fizikal, sokongan untuk pengumuman pemformatan teks dan reka letak tetapan yang direka bentuk semula, bersama dengan peningkatan lain untuk menjadikan SandFly lebih mudah digunakan.\n\nAnda akan mengetahui perihal perubahan ini dengan lebih lanjut dalam beberapa skrin seterusnya.\n\nAnda boleh menyemak maklumat ini kemudian dalam tetapan SandFly &gt; Ciri baharu dalam SandFly.</string>
   <string name="update_welcome_sandfly_16.2_tts">Kemaskinian SandFly ini memperkenalkan \"Peta kekunci dipertingkatkan\" baharu untuk papan kekunci fizikal, sokongan untuk pengumuman pemformatan teks dan reka letak tetapan yang direka bentuk semula, bersama dengan peningkatan lain untuk menjadikan SandFly lebih mudah digunakan.\n\nAnda akan mengetahui perihal perubahan ini dengan lebih lanjut dalam beberapa skrin seterusnya.\n\nAnda boleh menyemak maklumat ini kemudian dalam tetapan SandFly, kemudian Ciri baharu dalam SandFly.</string>
   <string name="new_settings_layout_title">Reka letak tetapan baharu</string>
@@ -3356,4 +3367,5 @@
     <string name="shortcut_return_from_marker">Kembali dari penanda</string>
     <string name="place_marker_no_return_position">Tiada kedudukan untuk kembali pada skrin ini</string>
     <string name="place_marker_return_position_not_found">Kedudukan untuk kembali tidak ditemui</string>
+  <string name="sandfly_service_intro">SandFly menyediakan maklum balas yang dituturkan supaya anda boleh menggunakan peranti anda tanpa melihat skrin. SandFly dapat membantu orang yang mengalami kesukaran melihat skrin.</string>
 </resources>

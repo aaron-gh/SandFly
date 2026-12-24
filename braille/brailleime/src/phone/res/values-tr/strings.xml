@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Kullanma</string>
   <string name="next_keyboard">Sonraki klavye</string>
   <string name="braille_tutorial_title">Braille klavye eğitimi</string>
-  <string name="tutorial_intro_description">Braille klavye ile ekranınıza dokunarak 6 noktalı braille sembolleri girebilirsiniz\n\nBirleşik İngilizce Braille\'i kullanıyorsunuz. Kendi dilinize geçmek için SandFly ayarlarına dönün.\n\nBraille dilinde yazmak için telefonu farklı bir şekilde tutup kullanmanız gerekiyor.</string>
+  <string name="tutorial_intro_description_phone">Braille klavye ile ekranınıza dokunarak 6 noktalı braille sembolleri girebilirsiniz\n\nBirleşik İngilizce Braille\'i kullanıyorsunuz. Kendi dilinize geçmek için SandFly ayarlarına dönün.\n\nBraille dilinde yazmak için telefonu farklı bir şekilde tutup kullanmanız gerekiyor.</string>
+  <string name="tutorial_intro_description_tablet">Braille klavyeyle, 6 noktalı braille girmek için ekrana dokunabilirsiniz.\n\nBirleşik İngilizce Braille kullanıyorsunuz. Giriş dilini değiştirmek için SandFly ayarlarına gidin.</string>
   <string name="next_step">Sonraki</string>
   <string name="leave_keyboard">Braille klavyeden çık</string>
   <string name="hold_six_fingers_description">Braille klavyesinde normal SandFly hareketlerini kullanamazsınız.\n\nBaşlamak için yazarken kullanacağınız 6 Braille noktasının konumunu ayarlayalım.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Şu andan itibaren normal SandFly hareketlerini kullanamayacaksınız. Braille klavye kullanılırken SandFly kullanılamaz.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Önce telefonunuzu ekranı size dönük olmayacak şekilde çevirin.\n\nSonra telefonu döndürerek yatay konuma getirin. Ellerinizle telefonu kısa kenarlarından tutuyor olmanız gerekir. Sağ eliniz USB bağlan noktasının olduğu ucu tutuyor olmalıdır. Küçük parmağınız ve başparmağınızla telefonu tutarken ortadaki üç parmağınızı ekrana koyun.\n\nHazır olduğunuzda devam etmek için ekrana iki kez dokunun.\n\nBraille klavyeden çıkmak için 3 parmağınızla ekranı yere doğru, aşağı yönde kaydırın. Bu hareket sizi orijinal klavyenize döndürür.</string>
   <string name="rotate_orientation_continue_announcement">Telefonunuz dikey konumda. Devam etmek için telefonunuzu uzun kenarı aşağı gelecek şekilde yatay yönde döndürün. Ardından ekranı size dönük olmayacak şekilde çevirin. Hazır olduğunuzda devam etmek için ekrana iki kez dokunun.</string>
-  <string name="type_letter_a_announcement">Ekranı size dönük olmayacak şekilde tutun. İki elinizle telefonunuzun kısa kenarlarından tutun. Her iki elinizin ortadaki üç parmağı da ekrana dokunabilecek konumda olsun.\n\nSol işaret parmağınız 1 noktanın üzerinde olmalıdır. Şimdi \"A\" harfini yazmak için 1 noktaya dokunun.</string>
+  <string name="type_letter_a_announcement_phone">Ekranı size dönük olmayacak şekilde tutun. İki elinizle telefonunuzun kısa kenarlarından tutun. Her iki elinizin ortadaki üç parmağı da ekrana dokunabilecek konumda olsun.\n\nSol işaret parmağınız 1 noktanın üzerinde olmalıdır. Şimdi \"A\" harfini yazmak için 1 noktaya dokunun.</string>
+  <string name="type_letter_a_announcement_tablet">Sol işaret parmağınız 1. noktanın üzerinde olmalıdır. Şimdi “A” harfini yazmak için 1. noktaya dokunun.</string>
   <string name="type_letter_a_inactive_announcement">\"A\" yazmak için sol işaret parmağınızla 1 noktaya dokunun</string>
   <string name="type_letter_inactive_announcement">%2$s harfini yazmak için %1$s noktaya dokunun</string>
   <string name="swipe_left_announcement">Bir harfi silmek için ekranı sola kaydırın. Şimdi deneyin.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Klavyeyi gizle. Genellikle bu işlem, klavyenin gizlenmesini sağlar. Hâlâ eğitimde olduğunuz için braille klavye açık kalmaya devam ediyor.</string>
   <string name="swipe_down_3_fingers_announcement">Diğer klavyenize geçmek için 3 parmağınızla ekranı aşağı kaydırın. Şimdi deneyin.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Sonraki klavye. Genellikle bu işlem, sonraki klavyeye geçilmesini sağlar. Hâlâ eğitimde olduğunuz için şu anda braille klavyede kalmaya devam ediyorsunuz.</string>
-  <string name="swipe_up_3_fingers_announcement">Telefonunuzu masanın üzerine düz bir şekilde koyarak masa üstünde modunda da yazabilirsiniz. Eğitimi bitirmek için 3 parmağınızla ekranı sağa kaydırıp eğitimi bitir seçeneğini bulun</string>
-  <string name="open_context_menu_announcement">Seçenekler menüsü açıldı. Telefonunuzu kendinize doğru çevirip normal bir şekilde tutun. Artık gezinmek için normal SandFly hareketlerini kullanabilirsiniz. Diğer seçenekleri görmek için sağa kaydırın.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Telefonunuzu masanın üzerine düz bir şekilde koyarak masa üstünde modunda da yazabilirsiniz. Eğitimi bitirmek için 3 parmağınızla ekranı sağa kaydırıp eğitimi bitir seçeneğini bulun</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Eğiticiyi bitirmek için 3 parmağınızla yukarı kaydırın ve eğiticiyi bitirme seçeneğini bulun</string>
+  <string name="open_context_menu_announcement_phone">Seçenekler menüsü açıldı. Telefonunuzu kendinize doğru çevirip normal bir şekilde tutun. Artık gezinmek için normal SandFly hareketlerini kullanabilirsiniz. Diğer seçenekleri görmek için sağa kaydırın.</string>
+  <string name="open_context_menu_announcement_tablet">Seçenekler menüsü açık. Artık gezinmek için normal SandFly hareketlerini kullanabilirsiniz. Daha fazla seçenek görmek için sağa kaydırın.</string>
   <string name="hold_six_fingers_announcement">%s\nCihazınızı düz bir şekilde masanın üzerine koyun. Ardından yazmak için rahat bir pozisyonda her iki elinizin ortadaki 3 parmağıyla ekrana dokunup basılı tutun.</string>
   <string name="hold_six_fingers_inactive_announcement">Cihazınızı düz bir şekilde masanın üzerine koyun. Ardından yazmak için rahat bir pozisyonda her iki elinizin ortadaki 3 parmağıyla ekrana dokunup basılı tutun.</string>
-  <string name="finish_tutorial_announcement">Braille klavye gösteriliyor. Telefonunuzu ekranı size dönük olmayacak şekilde çevirin. Telefonu döndürerek yatay konuma getirin. Ardından yazmaya başlayın.</string>
+  <string name="finish_tutorial_announcement_phone">Braille klavye gösteriliyor. Telefonunuzu ekranı size dönük olmayacak şekilde çevirin. Telefonu döndürerek yatay konuma getirin. Ardından yazmaya başlayın.</string>
+  <string name="finish_tutorial_announcement_tablet">Braille klavye gösteriliyor.</string>
   <string name="perform_hide_keyboard_announcement">Klavyeyi gizle</string>
   <string name="perform_switch_keyboard_announcement">Klavye değiştir</string>
   <string name="perform_submit_text_announcement">Metin gönder</string>

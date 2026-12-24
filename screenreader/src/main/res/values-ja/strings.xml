@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">SandFly が ON の場合は、画面を見ずにデバイスを使用できるよう音声フィードバックが提供されます。SandFly は、目の不自由な方や視力の弱い方におすすめの機能です。\n\nSandFly の使い方:\n•  左右にスワイプして、項目間を移動します\n•  項目をダブルタップして、有効にします\n•  2 本の指でドラッグしてスクロールします\n\nSandFly を OFF にする方法:\n•  このスイッチをタップして、枠線が表示されたら、このスイッチをダブルタップします。\n•  確認メッセージで [OK] をタップしてから、[OK] をダブルタップします。</string>
-  <string name="sandfly_service_html_description"><![CDATA[SandFly が ON の場合は、画面を見ずにデバイスを使用できるよう音声フィードバックが提供されます。SandFly は、画面を見ることが難しい状況や目の不自由な方におすすめの機能です。<br><br><b>SandFly の使い方</b><br>• 左右にスワイプして項目間を移動します<br>• ダブルタップで項目を有効にします<br>• 2 本の指でドラッグしてスクロールします<br><b>SandFly を OFF にする方法</b><br>1. 設定で [<b>SandFly を使用</b>] をタップします。枠線が表示されます。ダブルタップします。<br>2. 確認メッセージが表示されたら、[<b>停止</b>] をタップします。枠線が表示されます。ダブルタップします。]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[SandFly が ON の場合は、画面を見ずにデバイスを使用できるよう音声フィードバックが提供されます。SandFly は、画面を見ることが難しい状況や目の不自由な方におすすめの機能です。<br><br><b>SandFly の使い方</b><br>• 左右にスワイプして項目間を移動します<br>• ダブルタップで項目を有効にします<br>• 2 本の指でドラッグしてスクロールします<br><b>SandFly を OFF にする方法</b><br>1. 設定で [<b>SandFly を使用</b>] をタップします。枠線が表示されます。ダブルタップします。<br>2. 確認メッセージが表示されたら、[<b>停止</b>] をタップします。枠線が表示されます。ダブルタップします。]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>SandFly の使い方</b><br>• 左右にスワイプして項目間を移動します<br>• ダブルタップで項目を有効にします<br>• 2 本の指でドラッグしてスクロールします<br><br><b>SandFly を OFF にする方法</b><br>1. 設定で [<b>SandFly を使用</b>] をタップします。枠線が表示されます。ダブルタップします。<br>2. 確認メッセージが表示されたら、[<b>停止</b>] をタップします。枠線が表示されます。ダブルタップします。]]></string>
   <string name="sandfly_service_summary">スクリーン リーダーを使用して、画面上の項目を読み上げます</string>
   <string name="sandfly_preferences_title">SandFly の設定</string>
   <string name="tts_preferences_title">テキスト読み上げ</string>
@@ -898,7 +899,7 @@
   <string name="announcing_text_formatting_tail">書式設定されたテキストを読み上げる方法を変更するには、%1$s に移動してください。</string>
   <string name="text_formatting_options_settings_path">[SandFly の設定] &gt; [読み上げの詳細設定] &gt; [テキストの書式設定オプション]</string>
   <string name="text_formatting_options_settings_path_tts">[SandFly の設定]、[読み上げの詳細設定] の順に選択し、[テキストの書式設定オプション]</string>
-  <string name="announcing_text_formatiing_sample">このテキストは &lt;b&gt;太字&lt;/b&gt;、自信に満ちた大きな声です。
+  <string name="announcing_text_formatiing_sample_light">このテキストは &lt;b&gt;太字&lt;/b&gt;、自信に満ちた大きな声です。
 &lt;br&gt;これは &lt;u&gt;下線付き&lt;/u&gt;、疑いのないささやき声です。&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;バラは赤&lt;/span&gt;、変わらぬ真実。
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;スミレは青&lt;/span&gt;、淡く愛らしい色合い。
@@ -908,6 +909,16 @@
 &lt;br&gt;
 &lt;br&gt;鮮やかな画面にさまざまな色が散りばめられています。
 &lt;br&gt;&lt;font color=\"#db372d\"&gt;燃えるような赤&lt;/font&gt;から、優しく揺らぐ&lt;font color=\"#128937\"&gt;青々とした緑&lt;/font&gt;まで。</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[このテキストは<b>太字</b>で、自信に満ちた叫びのよう。
+<br>こちらは<u>下線</u>で、疑いようもなくささやき声。<br>
+<br><span style="background-color:#b22222;">バラは赤い</span>、まさに定番、
+<br><span style="background-color:#0000cd;">スミレは青い</span>、やさしく美しい色。
+<br>
+<br>かすかな秘密のように<small>小さな</small>ものもあれば、
+<br>空気をすべて占めるほど<big>大きな</big>ものもあります。
+<br>
+<br>色彩がはじける、鮮やかな光景、
+<br><font color="#f08080">燃えるような赤</font>から<font color="#80da88">青々とした緑</font>まで、穏やかに揺らめく。]]></string>
   <string name="update_welcome_sandfly_16.2">SandFly の今回のアップデートでは、物理キーボード用の新しい「拡張キーマップ」の追加、テキストの書式設定の読み上げのサポート、設定レイアウトの刷新など、SandFly をより使いやすくするための改善が行われています。\n\n以降の画面では、これらの変更点について説明します。\n\nこの情報は、後から [SandFly の設定] &gt; [SandFly の新機能] で確認できます。</string>
   <string name="update_welcome_sandfly_16.2_tts">SandFly の今回のアップデートでは、物理キーボード用の新しい「拡張キーマップ」の追加、テキストの書式設定の読み上げのサポート、設定レイアウトの刷新など、SandFly をより使いやすくするための改善が行われています。\n\n以降の画面では、これらの変更点について説明します。\n\nこの情報は、後から [SandFly の設定] &gt; [SandFly の新機能] で確認できます。</string>
   <string name="new_settings_layout_title">新しい設定レイアウト</string>
@@ -3354,4 +3365,5 @@
     <string name="shortcut_return_from_marker">マーカーから戻る</string>
     <string name="place_marker_no_return_position">この画面には戻る位置がありません</string>
     <string name="place_marker_return_position_not_found">戻る位置が見つかりません</string>
+  <string name="sandfly_service_intro">SandFly から音声フィードバックが提供されるので、画面を見ずにデバイスを使用できます。SandFly は画面を見ることが困難な方に役立つ機能です。</string>
 </resources>

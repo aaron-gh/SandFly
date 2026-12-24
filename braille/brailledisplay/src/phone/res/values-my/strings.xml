@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">စာတန်းများ ရနိုင်သည့်အခါ ဤမက်ဆေ့ဂျ်ကို အမြဲပြပါ</string>
   <string name="bd_usb_connect_dialog_title">မျက်မမြင်စာဖတ်ကိရိယာကို USB နှင့် ချိတ်ဆက်ထားသည်</string>
   <string name="bd_usb_connect_dialog_message">သင့် %s ၏ ဘက်ထရီက မျက်မမြင်စာဖတ်ကိရိယာကို အားသွင်းနေသည်။\n\nဘလူးတုသ်သို့ ပြောင်းရန်လိုအပ်ပါက USB (သို့) USB ပလတ်ခုံကို ချိတ်ဆက်မှုဖြုတ်ပြီး SandFly ဆက်တင်များ &gt; မျက်မမြင်စာဖတ်ကိရိယာသို့ သွားပါ။</string>
-  <string name="bd_device">ဖုန်း</string>
+  <string name="bd_device_phone">ဖုန်း</string>
+  <string name="bd_device_tablet">တက်ဘလက်</string>
   <string name="bd_battery_low_dialog_title">%s ဘက်ထရီအားနည်းနေသည်</string>
   <string name="bd_battery_low_dialog_message">သင့် %s ၏ ဘက်ထရီက မျက်မမြင်စာဖတ်ကိရိယာကို အားသွင်းနေသည်။\n\nဘက်ထရီချွေတာရန်-\n\n
     ၁။ မျက်မမြင်စာဖတ်ကိရိယာ ဆက်တင်များသို့ သွားပါ\n

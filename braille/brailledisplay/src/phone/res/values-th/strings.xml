@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">แสดงข้อความนี้เสมอเมื่อมีคําบรรยาย</string>
   <string name="bd_usb_connect_dialog_title">จอแสดงผลอักษรเบรลล์เชื่อมต่อกับ USB แล้ว</string>
   <string name="bd_usb_connect_dialog_message">แบตเตอรี่ของ %s กำลังชาร์จจอแสดงผลอักษรเบรลล์\n\nหากคุณต้องการเปลี่ยนไปใช้บลูทูธ ให้ยกเลิกการเชื่อมต่อ USB หรือฮับ USB แล้วไปที่การตั้งค่า SandFly &gt; จอแสดงผลอักษรเบรลล์</string>
-  <string name="bd_device">โทรศัพท์</string>
+  <string name="bd_device_phone">โทรศัพท์</string>
+  <string name="bd_device_tablet">แท็บเล็ต</string>
   <string name="bd_battery_low_dialog_title">%s แบตเตอรี่ต่ำ</string>
   <string name="bd_battery_low_dialog_message">แบตเตอรี่ของ %s กำลังชาร์จจอแสดงผลอักษรเบรลล์\n\nหากต้องการประหยัดแบตเตอรี่ ให้ดำเนินการดังนี้\n\n
     1. ไปที่การตั้งค่าจอแสดงผลอักษรเบรลล์\n

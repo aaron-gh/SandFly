@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">开启 SandFly 后，它会为您提供语音反馈，以便您在使用设备时不用看着屏幕。对于盲人和低视力人士而言，这项功能非常实用。\n\n若要使用 SandFly 进行导航，请执行以下操作：\n• 左右滑动以在各项内容之间进行移动\n• 双击以激活某项内容\n• 拖动双指以进行滚动\n\n若要关闭 SandFly，请执行以下操作：\n• 单击开关，您会看到一个外框，双击开关。\n• 在出现确认消息时，单击“确定”，然后再双击“确定”。</string>
-  <string name="sandfly_service_html_description"><![CDATA[处于开启状态时，SandFly 会提供语音反馈，这样您无需看屏幕即可使用设备。SandFly 适用于不便查看屏幕的情况或难以看清屏幕的用户。<br><br><b>如何使用 SandFly</b><br>• 左右滑动可在各项内容之间移动<br>• 双击可激活某项内容<br>• 用双指拖动可滚动页面<br><b>如何关闭 SandFly</b><br>1. 在“设置”中，单击<b>使用 SandFly</b>。您会看到一个外框。双击。<br>2. 当确认消息出现时，单击<b>停止</b>。您会看到一个外框。双击。]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[处于开启状态时，SandFly 会提供语音反馈，这样您无需看屏幕即可使用设备。SandFly 适用于不便查看屏幕的情况或难以看清屏幕的用户。<br><br><b>如何使用 SandFly</b><br>• 左右滑动可在各项内容之间移动<br>• 双击可激活某项内容<br>• 用双指拖动可滚动页面<br><b>如何关闭 SandFly</b><br>1. 在“设置”中，单击<b>使用 SandFly</b>。您会看到一个外框。双击。<br>2. 当确认消息出现时，单击<b>停止</b>。您会看到一个外框。双击。]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>如何使用 SandFly</b><br>• 左右滑动可在各项内容之间移动<br>• 点按两次可激活某项内容<br>• 用两根手指拖动可滚动页面<br><br><b>如何关闭 SandFly</b><br>1. 在“设置”中，点按<b>使用 SandFly</b>。您会看到一个外框。点按两次。<br>2. 当确认消息出现时，点按<b>停止</b>。您会看到一个外框。点按两次。]]></string>
   <string name="sandfly_service_summary">通过屏幕阅读器让系统大声朗读内容</string>
   <string name="sandfly_preferences_title">SandFly 设置</string>
   <string name="tts_preferences_title">文字转语音</string>
@@ -898,7 +899,7 @@
   <string name="announcing_text_formatting_tail">如果您想更改带格式文字的播报方式，可以前往“%1$s”。</string>
   <string name="text_formatting_options_settings_path">“SandFly 设置”&gt;“详细程度”&gt;“文字格式选项”</string>
   <string name="text_formatting_options_settings_path_tts">“SandFly 设置”“详细程度”和“文字格式选项”</string>
-  <string name="announcing_text_formatiing_sample">&lt;b&gt;粗体&lt;/b&gt;文字是自信的呐喊；
+  <string name="announcing_text_formatiing_sample_light">&lt;b&gt;粗体&lt;/b&gt;文字是自信的呐喊；
 &lt;br&gt;带有&lt;u&gt;下划线&lt;/u&gt;的文字无疑是轻声细语。&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;玫瑰是红色的&lt;/span&gt;，经典永恒；
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;紫罗兰是蓝色的&lt;/span&gt;，柔美动人。
@@ -908,6 +909,7 @@
 &lt;br&gt;
 &lt;br&gt;颜色可以缤纷多彩，呈现生动活泼的画面；
 &lt;br&gt;从&lt;font color=\"#db372d\"&gt;火红&lt;/font&gt;到&lt;font color=\"#128937\"&gt;翠绿&lt;/font&gt;，色彩变化万千。</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[这段文字采用<b>粗体</b>，像自信的呼喊，<br>这段则带有<u>下划线</u>，像轻柔的低语。<br> <br><span style="background-color:#b22222;">玫瑰是红色的</span>，这是经典的诗句，<br><span style="background-color:#0000cd;">紫罗兰是蓝色的</span>，色调柔和美丽。<br> <br>有些文字<small>很小</small>，像藏在心底的秘密，<br>有些文字<big>巨大</big>，占满整个空间。<br> <br>缤纷的色彩构成生动的画面，<br>从<font color="#f08080">火红色</font>到<font color="#80da88">翠绿色</font>，轻轻摇曳。]]></string>
   <string name="update_welcome_sandfly_16.2">本次 SandFly 更新带来了以下改进：为实体键盘新增了“增强型按键映射”；支持播报文字格式；重新设计了设置界面布局；还有其他多项改进，让 SandFly 更易于使用。\n\n接下来的几个画面将详细介绍这些变化。\n\n此后如需查看这些信息，可以依次前往“SandFly 设置”&gt;“SandFly 中的新功能”。</string>
   <string name="update_welcome_sandfly_16.2_tts">本次 SandFly 更新带来了以下改进：为实体键盘新增了“增强型按键映射”；支持播报文字格式；重新设计了设置界面布局；还有其他多项改进，让 SandFly 更易于使用。\n\n接下来的几个画面将详细介绍这些变化。\n\n此后如需查看这些信息，可以依次前往“SandFly 设置”和“SandFly 中的新功能”。</string>
   <string name="new_settings_layout_title">新的设置界面布局</string>
@@ -3917,4 +3919,5 @@
     <string name="shortcut_return_from_marker">从标记返回</string>
     <string name="place_marker_no_return_position">此屏幕上没有可返回的位置</string>
     <string name="place_marker_return_position_not_found">未找到要返回的位置</string>
+  <string name="sandfly_service_intro">SandFly 可提供语音反馈，让您无需查看屏幕即可使用设备。SandFly 对于难以看清屏幕的用户而言非常实用。</string>
 </resources>

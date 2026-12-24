@@ -319,7 +319,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Заўсёды паказваць гэта паведамленне, калі субцітры даступныя</string>
   <string name="bd_usb_connect_dialog_title">Праз USB падключаны брайлеўскі дысплэй</string>
   <string name="bd_usb_connect_dialog_message">Акумулятар вашай прылады \"%s\" зараджае брайлеўскі дысплэй.\n\nКалі вам трэба падключыць гэты дысплэй праз Bluetooth, адключыце яго ад USB ці ад USB-канцэнтратара і перайдзіце ў \"Налады SandFly &gt; Брайлеўскі дысплэй\".</string>
-  <string name="bd_device">тэлефон</string>
+  <string name="bd_device_phone">тэлефон</string>
+  <string name="bd_device_tablet">тэлефон</string>
   <string name="bd_battery_low_dialog_title">Нізкі зарад акумулятара прылады \"%s\"</string>
   <string name="bd_battery_low_dialog_message">Акумулятар вашай прылады \"%s\" зараджае брайлеўскі дысплэй.\n\nКаб захаваць зарад, выканайце наступныя дзеянні:\n\n
     1. Адкрыйце налады брайлеўскага дысплэя.\n

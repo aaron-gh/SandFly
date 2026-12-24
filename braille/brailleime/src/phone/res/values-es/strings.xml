@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">No usar</string>
   <string name="next_keyboard">Siguiente teclado</string>
   <string name="braille_tutorial_title">Tutorial sobre el teclado braille</string>
-  <string name="tutorial_intro_description">Con el teclado braille, puedes tocar la pantalla para escribir con el sistema braille de seis puntos.\n\nSe está usando Braille en inglés unificado. Para cambiar el idioma en el que escribes, ve a los ajustes de SandFly.\n\nPara escribir en braille, tienes que sujetar y usar el teléfono de otra forma.</string>
+  <string name="tutorial_intro_description_phone">Con el teclado braille, puedes tocar la pantalla para escribir con el sistema braille de seis puntos.\n\nSe está usando Braille en inglés unificado. Para cambiar el idioma en el que escribes, ve a los ajustes de SandFly.\n\nPara escribir en braille, tienes que sujetar y usar el teléfono de otra forma.</string>
+  <string name="tutorial_intro_description_tablet">Con el teclado braille, puedes tocar la pantalla para introducir braille de 6 puntos.\n\nEstás usando el braille inglés unificado. Para cambiar el idioma de entrada, ve a los ajustes de SandFly.</string>
   <string name="next_step">Siguiente</string>
   <string name="leave_keyboard">Salir del teclado braille</string>
   <string name="hold_six_fingers_description">No podrás usar los gestos habituales de SandFly en el teclado braille.\n\nPara empezar, configura la posición de los seis puntos braille con los que escribirás.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">A partir de ahora, no podrás usar los gestos habituales de SandFly, ya que esta función no está disponible mientras se usa el teclado braille.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Para empezar, gira el teléfono de modo que la pantalla mire hacia fuera.\n\nA continuación, pon el teléfono en posición horizontal y cógelo por los extremos. Tu mano derecha debería sujetar el extremo donde está el puerto USB. Coloca los tres dedos del medio sobre la pantalla y sujeta el teléfono con el meñique y el pulgar.\n\nCuando quieras empezar, toca dos veces la pantalla para continuar.\n\nPara salir del teclado braille, desliza tres dedos hacia abajo. Al hacerlo, volverás a tu teclado original.</string>
   <string name="rotate_orientation_continue_announcement">El teléfono está en posición vertical. Para continuar, ponlo en posición horizontal; es decir, con la parte larga abajo. Después, gira la pantalla de modo que mire hacia afuera. Cuando quieras empezar, toca dos veces la pantalla para continuar.</string>
-  <string name="type_letter_a_announcement">Mantén la pantalla mirando hacia fuera. Sujeta el teléfono por los extremos con las dos manos de modo que los tres dedos del medio de cada mano puedan tocar la pantalla.\n\nEl índice de la mano izquierda debería estar en el punto 1. Ahora, toca el punto 1 para escribir la letra A.</string>
+  <string name="type_letter_a_announcement_phone">Mantén la pantalla mirando hacia fuera. Sujeta el teléfono por los extremos con las dos manos de modo que los tres dedos del medio de cada mano puedan tocar la pantalla.\n\nEl índice de la mano izquierda debería estar en el punto 1. Ahora, toca el punto 1 para escribir la letra A.</string>
+  <string name="type_letter_a_announcement_tablet">El dedo índice izquierdo debe estar sobre el punto 1. Ahora toca el punto 1 para escribir la letra «A».</string>
   <string name="type_letter_a_inactive_announcement">Toca el punto 1 con el índice de la mano izquierda para escribir A</string>
   <string name="type_letter_inactive_announcement">Toca el %1$s para escribir la letra %2$s</string>
   <string name="swipe_left_announcement">Para eliminar una letra, desliza el dedo hacia la izquierda. Pruébalo ahora.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Oculta el teclado. Normalmente, con esta acción se oculta el teclado. Sin embargo, como todavía estás en el tutorial, el teclado braille no se ha cerrado.</string>
   <string name="swipe_down_3_fingers_announcement">Para pasar a tu otro teclado, desliza tres dedos hacia abajo. Pruébalo ahora.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Siguiente teclado. Normalmente, con esta acción se pasa al siguiente teclado. Sin embargo, como todavía estás en el tutorial, sigues en el teclado braille.</string>
-  <string name="swipe_up_3_fingers_announcement">También puedes escribir en modo Mesa con el teléfono sobre la mesa en horizontal. Para terminar el tutorial, desliza tres dedos hacia arriba y selecciona la opción Finalizar tutorial.</string>
-  <string name="open_context_menu_announcement">El menú de opciones está abierto. Gira el teléfono de modo que la pantalla mire hacia a ti y sujétalo con normalidad. Ahora puedes desplazarte con los gestos habituales de SandFly. Desliza el dedo hacia la derecha para ver más opciones.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">También puedes escribir en modo Mesa con el teléfono sobre la mesa en horizontal. Para terminar el tutorial, desliza tres dedos hacia arriba y selecciona la opción Finalizar tutorial.</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Para terminar el tutorial, desliza hacia arriba con 3 dedos y busca la opción para terminar el tutorial</string>
+  <string name="open_context_menu_announcement_phone">El menú de opciones está abierto. Gira el teléfono de modo que la pantalla mire hacia a ti y sujétalo con normalidad. Ahora puedes desplazarte con los gestos habituales de SandFly. Desliza el dedo hacia la derecha para ver más opciones.</string>
+  <string name="open_context_menu_announcement_tablet">El menú de opciones está abierto. Ahora puedes usar los gestos habituales de SandFly para navegar. Desliza hacia la derecha para ver más opciones.</string>
   <string name="hold_six_fingers_announcement">%s\nColoca el dispositivo en horizontal sobre una mesa. A continuación, mantén pulsada la pantalla con los dedos índice, corazón y anular de cada mano en una posición que te resulte cómoda para escribir.</string>
   <string name="hold_six_fingers_inactive_announcement">Coloca el dispositivo en horizontal sobre una mesa. A continuación, mantén pulsada la pantalla con los dedos índice, corazón y anular de cada mano en una posición que te resulte cómoda para escribir.</string>
-  <string name="finish_tutorial_announcement">Se está mostrando el teclado braille. Gira el teléfono de modo que la pantalla mire hacia fuera y coloca el teléfono en posición horizontal. A continuación, empieza a escribir.</string>
+  <string name="finish_tutorial_announcement_phone">Se está mostrando el teclado braille. Gira el teléfono de modo que la pantalla mire hacia fuera y coloca el teléfono en posición horizontal. A continuación, empieza a escribir.</string>
+  <string name="finish_tutorial_announcement_tablet">Se muestra el teclado braille.</string>
   <string name="perform_hide_keyboard_announcement">Ocultar teclado</string>
   <string name="perform_switch_keyboard_announcement">Cambiar teclado</string>
   <string name="perform_submit_text_announcement">Enviar texto</string>

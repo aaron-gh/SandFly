@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Näytä tämä viesti aina, kun tekstitykset ovat saatavilla</string>
   <string name="bd_usb_connect_dialog_title">Pistekirjoitusnäyttö yhdistetty USB:hen</string>
   <string name="bd_usb_connect_dialog_message">Akku (%s) lataa pistekirjoitusnäyttöä.\n\nJos sinun täytyy vaihtaa käyttöön Bluetooth, katkaise yhteys USB- tai USB-hubiin ja avaa SandFly-asetukset &gt; Pistekirjoitusnäyttö.</string>
-  <string name="bd_device">puhelin</string>
+  <string name="bd_device_phone">puhelin</string>
+  <string name="bd_device_tablet">tabletti</string>
   <string name="bd_battery_low_dialog_title">%s: akku vähissä</string>
   <string name="bd_battery_low_dialog_message">Akku (%s) lataa pistekirjoitusnäyttöä.\n\nNäin voit säästää akkua:\n\n
     1. Siirry pistekirjoitusnäytön asetuksiin\n

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">Uma kuvulwe i-SandFly, inikeza impendulo ekhulunyiwe ukuze usebenzise idivayisi yakho ngaphandle kokubheka isikrini. Lokhu kungaba usizo kubantu abangaboni noma ababona kancane.\n\nUkuze uzulazule usebenzisa i-SandFly:\n• Swayiphela kwesokudla noma kwesokunxele ukuze uhambe phakathi kwezinto\n• Thepha kabili ukuze wenze kusebenze into\n• Hudula iminwe emibili ukuze uskrole\n\nUkuze uvale i-SandFly:\n• Thepha iswishi. Uzobona okuveziwe. Thepha kabili iswishi.\n• Kumlayezo wokuqinisekisa, thepha okuthi KULUNGILE. Bese uthepha kabili okuthi KULUNGILE.</string>
-  <string name="sandfly_service_html_description"><![CDATA[Uma i-SandFly ivuliwe, inikeza impendulo ekhulunywayo ukuze usebenzise idivayisi yakho ngaphandle kokubheka isikrini. I-SandFly ihloselwe izimo noma abantu abanobunzima bokubona isikrini.<br><br><b>Ungayisebenzisa kanjani i-SandFly</b><br>• Swayipha ngakwesokudla noma kwesobunxele ukuze uhambe phakathi kwezinto<br>• Thepha kabili ukuze usebenzise into<br>• Hudula iminwe emibili ukuze uskrole<br><b>Ungayivala kanjani i-SandFly</b><br>1. KumaSethingi, thepha okuthi <b>Sebenzisa i-SandFly</b>. Kuzoba nohlaka. Thepha kabili kulo.<br>2. Kumyalezo wokuqinisekisa, thepha okuthi <b>Misa</b>.Kuzoba khona uhlaka. Thepha kabili kulo.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[Uma i-SandFly ivuliwe, inikeza impendulo ekhulunywayo ukuze usebenzise idivayisi yakho ngaphandle kokubheka isikrini. I-SandFly ihloselwe izimo noma abantu abanobunzima bokubona isikrini.<br><br><b>Ungayisebenzisa kanjani i-SandFly</b><br>• Swayipha ngakwesokudla noma kwesobunxele ukuze uhambe phakathi kwezinto<br>• Thepha kabili ukuze usebenzise into<br>• Hudula iminwe emibili ukuze uskrole<br><b>Ungayivala kanjani i-SandFly</b><br>1. KumaSethingi, thepha okuthi <b>Sebenzisa i-SandFly</b>. Kuzoba nohlaka. Thepha kabili kulo.<br>2. Kumyalezo wokuqinisekisa, thepha okuthi <b>Misa</b>.Kuzoba khona uhlaka. Thepha kabili kulo.]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>Ungayisebenzisa kanjani i-SandFly</b><br>• Swayipha ngakwesokudla noma kwesobunxele ukuze uhambe phakathi kwezinto<br>• Thepha kabili ukuze usebenzise into<br>• Hudula iminwe emi-2 ukuze uskrole<br><br><b>Ungayivala kanjani -i-SandFly</b><br>1. KumaSethingi, thepha okuthi <b>Sebenzisa i-SandFly</b>. Kuzoba nohlaka. Thepha kabili kulo.<br>2. Kumyalezo wokuqinisekisa, thepha okuthi <b>Misa</b>.Kuzoba khona uhlaka. Thepha kabili kulo.]]></string>
   <string name="sandfly_service_summary">Sebenzisa isifundi sesikrini ukuzwa izinto ezikhulunywa ngokuzwakalayo</string>
   <string name="sandfly_preferences_title">Amasethingi weSandFly</string>
   <string name="tts_preferences_title">Ukuguqula-umbhalo-ube-inkulumo</string>
@@ -899,7 +900,7 @@
   <string name="announcing_text_formatting_tail">Uma ufuna ukushintsha indlela umbhalo ofomethwe omemezelwa ngayo, ungaya kokuthi %1$s.</string>
   <string name="text_formatting_options_settings_path">Amasethingi eSandFly &gt; I-Verbosity &gt; Okukhethwa kukho kokufometha umbhalo</string>
   <string name="text_formatting_options_settings_path_tts">Amasethingi eSandFly bese kuba I-Verbosity bese kuba Okukhethwa kukho kokufometha umbhalo</string>
-  <string name="announcing_text_formatiing_sample">Lo mbhalo &lt;b&gt;bold&lt;/b&gt;, ukusimemezelo sokuzethemba,
+  <string name="announcing_text_formatiing_sample_light">Lo mbhalo &lt;b&gt;bold&lt;/b&gt;, ukusimemezelo sokuzethemba,
 &lt;br&gt;Ngenkathi lokhu &lt;u&gt;kudwetshelwe&lt;/u&gt;, ukuhleba, akukho ukungabaza.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Izimbali zibomvu&lt;/span&gt;, okwakudala, kuyiqiniso,
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;Amavayolethi aluhlaza okwesibhakabhaka&lt;/span&gt;, i-hue ethandekayo ethambile.
@@ -909,6 +910,16 @@
 &lt;br&gt;
 &lt;br&gt;Imibala ingachaphazeka, ibonise ngokugqamile,
 &lt;br&gt;Kusuka &lt;font color=\"#db372d\"&gt;kokubomvu okuvuthayo&lt;/font&gt; kuya font color=\"#128937\"&gt;kumbala oluhlaza okotshani&lt;/font&gt; othambile.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[Lo mbhalo ubhalwe <b>bold</b>, ukumemeza okuzethembayo,
+<br>Nakuba lokhu <u>kudwetshelwe</u>, ukuhleba, ngokungangabazeki.<br>
+<br><span style="background-color:#b22222;">Amarose abomvu</span>, akudala, yiqiniso,
+<br><span style="background-color:#0000cd;">Ama-Violets aluhlaza okwesibhakabhaka</span>, umbala othambile othandekayo.
+<br>
+<br>Ezinye <small>zincane</small>, njengezimfihlo ngokuncane lapho,
+<br>Futhi amanye <big>makhulu</big>, afuna wonke umoya.
+<br>
+<br>Imibala ingachaphaza, isibonisi esigqamile,
+<br>Kusuka kokuthi <font color="#f08080">okubomvu okuvuthayo</font> kuye kokuthi <font color="#80da88">okuluhlaza okotshani</font> okuthambile.]]></string>
   <string name="update_welcome_sandfly_16.2">Lesi sibuyekezo seSandFly sethula \"Imephu esemqoka ethuthukisiwe\" entsha yamakhibhodi angokoqobo, ukusekelwa kwezimemezelo zokufometha umbhalo, kanye nokuhlelwa kabusha kwamasethingi, kanye nokunye ukuthuthukiswa okwenza iSandFly ibe lula ukuyisebenzisa.\n\nUzofunda kabanzi ngalezi zinguquko ezikrinini ezimbalwa ezilandelayo.\n\nUngabuyekeza lolu lwazi kamuva kumasethingi eSandFly &gt; Izakhi ezintsha ku-SandFly.</string>
   <string name="update_welcome_sandfly_16.2_tts">Lesi sibuyekezo seSandFly sethula \"Imephu esemqoka ethuthukisiwe\" entsha yamakhibhodi angokoqobo, ukusekelwa kwezimemezelo zokufometha umbhalo, kanye nokuhlelwa kabusha kwamasethingi, kanye nokunye ukuthuthukiswa okwenza iSandFly ibe lula ukuyisebenzisa.\n\nUzofunda kabanzi ngalezi zinguquko ezikrinini ezimbalwa ezilandelayo.\n\nUngabuyekeza lolu lwazi kamuva kumasethingi eSandFly bese Izakhi ezintsha ku-SandFly.</string>
   <string name="new_settings_layout_title">Uhlaka lwamasethingi amasha</string>
@@ -3374,4 +3385,5 @@
     <string name="shortcut_return_from_marker">Buya kumaka</string>
     <string name="place_marker_no_return_position">Ayikho indawo yokubuyela kulesi sikrini</string>
     <string name="place_marker_return_position_not_found">Indawo yokubuyela ayitholakalanga</string>
+  <string name="sandfly_service_intro">I-SandFly inikeza impendulo ekhulunywayo ukuze usebenzise idivayisi yakho ngaphandle kokubheka isikrini. I-SandFly ingaba wusizo kubantu abanobunzima bokubona isikrini.</string>
 </resources>

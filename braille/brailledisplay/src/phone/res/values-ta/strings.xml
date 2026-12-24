@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">வசனங்கள் கிடைக்கும்போதெல்லாம் இந்த மெசேஜைக் காட்டு</string>
   <string name="bd_usb_connect_dialog_title">பிரெய்ல் டிஸ்ப்ளே USB போர்ட்டில் இணைக்கப்பட்டுள்ளது</string>
   <string name="bd_usb_connect_dialog_message">உங்கள் %s இன் பேட்டரி பிரெய்ல் காட்சியைச் சார்ஜ் செய்கிறது.\n\nபுளூடூத்திற்கு மாற்ற விரும்பினால் உங்கள் USB அல்லது USB ஹப்பின் இணைப்பை நீக்கிவிட்டு, SandFly அமைப்புகள் &gt; பிரெய்ல் காட்சி என்பதற்குச் செல்லுங்கள்.</string>
-  <string name="bd_device">மொபைல்</string>
+  <string name="bd_device_phone">மொபைல்</string>
+  <string name="bd_device_tablet">டேப்லெட்</string>
   <string name="bd_battery_low_dialog_title">%s பேட்டரி குறைவு</string>
   <string name="bd_battery_low_dialog_message">உங்கள் %s இன் பேட்டரி பிரெய்ல் காட்சியைச் சார்ஜ் செய்கிறது.\n\nபேட்டரியைச் சேமிக்க:\n\n
     1. பிரெய்ல் காட்சி அமைப்புகளுக்குச் செல்லவும்\n

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">SandFly yoniqligida ekranga qaramasdan qurilmangizdan uni oʻqib eshittirib foydalanish mumkin. Bu koʻr va koʻrish qobiliyati past foydalanuvchilar uchun foydali.\n\nSandFly yordamida harakatlantirish uchun:\n• Elementlar orasida harakatlanish uchun oʻngga yoki chapga suring\n• Elementni faollashtirish uchun ikki marta bosing\n• Aylantirish uchun ikkita barmoq bilan torting\n\nSandFly funksiyasini faolsizlantirish uchun:\n•  Kalit tugmani bosing. Hoshiya chiqadi. Kalit tugmani ikki marta bosing.\n• Tasdiqlash xabarida OK tugmasini bosing. Keyin OK tugmasini ikki marta bosing.</string>
-  <string name="sandfly_service_html_description"><![CDATA[SandFly yoqilganda qurilmani ekranga qaramay boshqarishingiz uchun elementlarni oʻqib eshittiradi. SandFly ekranni xira koʻruvchilar uchun moʻljallangan.<br><br><b>SandFly bilan qanday ishlanadi</b><br>• Elementlarga oʻtish uchun oʻng yoki chapga suring<br>• Elementni faollashtirish uchun ikki marta bosing<br>• Varaqlash uchun 2 ta barmoq bilan suring<br><b>SandFly qanday oʻchiriladi</b><br>1. Sozlamalarida <b>SandFly ishlatish</b> ustiga bosing. Hoshiya paydo boʻladi. Uning ustiga ikki marta bosing.<br>2. Tasdiqlash xabaridagi <b>Toʻxtatish</b> ustiga bosing. Hoshiya paydo boʻladi. Uning ustiga bosing.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[SandFly yoqilganda qurilmani ekranga qaramay boshqarishingiz uchun elementlarni oʻqib eshittiradi. SandFly ekranni xira koʻruvchilar uchun moʻljallangan.<br><br><b>SandFly bilan qanday ishlanadi</b><br>• Elementlarga oʻtish uchun oʻng yoki chapga suring<br>• Elementni faollashtirish uchun ikki marta bosing<br>• Varaqlash uchun 2 ta barmoq bilan suring<br><b>SandFly qanday oʻchiriladi</b><br>1. Sozlamalarida <b>SandFly ishlatish</b> ustiga bosing. Hoshiya paydo boʻladi. Uning ustiga ikki marta bosing.<br>2. Tasdiqlash xabaridagi <b>Toʻxtatish</b> ustiga bosing. Hoshiya paydo boʻladi. Uning ustiga bosing.]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>SandFly bilan qanday ishlanadi</b><br>• Elementlarga oʻtish uchun oʻng yoki chapga suring<br>• Elementni faollashtirish uchun ikki marta bosing<br>• Varaqlash uchun 2 ta barmoq bilan suring<br><br><b>SandFly qanday oʻchiriladi</b><br>1. Sozlamalarida <b>SandFly ishlatish</b> ustiga bosing. Hoshiya paydo boʻladi. Uning ustiga ikki marta bosing.<br>2. Tasdiqlash xabaridagi <b>Toʻxtatish</b> ustiga bosing. Hoshiya paydo boʻladi. Uning ustiga bosing.]]></string>
   <string name="sandfly_service_summary">Elementlarni skrin-rider yordamida ovoz chiqarib eshitish</string>
   <string name="sandfly_preferences_title">SandFly sozlamalari</string>
   <string name="tts_preferences_title">Matndan nutqqa</string>
@@ -899,7 +900,7 @@
   <string name="announcing_text_formatting_tail">Agar formatlangan matn qanday eʼlon qilinishini oʻzgartirmoqchi boʻlsangiz, %1$s sahifasiga kirishingiz mumkin.</string>
   <string name="text_formatting_options_settings_path">SandFly sozlamalari &gt; Tafsilotlar &gt; Matnni formatlash parametrlari</string>
   <string name="text_formatting_options_settings_path_tts">SandFly sozlamalari, Tafsilotlar, Matnni formatlash parametrlari</string>
-  <string name="announcing_text_formatiing_sample">Bu matn &lt;b&gt;qalin&lt;/b&gt;, dadil qichqiriq,
+  <string name="announcing_text_formatiing_sample_light">Bu matn &lt;b&gt;qalin&lt;/b&gt;, dadil qichqiriq,
 &lt;br&gt;Bu esa &lt;u&gt;tagiga chizilgan&lt;/u&gt;, shivirlash, shubhasiz.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Atirgullar qizil&lt;/span&gt;, klassik, toʻgʻri,
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;Binafshalar koʻk&lt;/span&gt;, yoqimli yumshoq tus.
@@ -909,6 +910,16 @@
 &lt;br&gt;
 &lt;br&gt;Ranglar sachrashi mumkin, yorqin displey,
 &lt;br&gt;&lt;font color=\"#db372d\"&gt;Olovrangdan&lt;/font&gt; tortib, to &lt;font color=\"#128937\"&gt;yam-yashil&lt;/font&gt; ranggacha.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[Ushbu matn <b>bold</b>, ishonchli qichqiriq,
+<br>Bu <u>tagi chizilgan</u> bo\'lsa-da, shivirlash, shubhasiz.<br>
+<br><span style="background-color:#b22222;">Atirgullar qizil</span>, klassik, bu haqiqat,
+<br><span style="background-color:#0000cd;">Binafsharanglar koʻk</span>, yoqimli yumshoq rang.
+<br>
+<br>Ba\'zilari <small>kichik</small>, sirlar deyarli mavjud emas,
+<br>Ba\'zilari esa <big>ulkan</big> bo\'lib, hamma havoni talab qiladi.
+<br>
+<br>Ranglar chayqalishi mumkin, jonli displey,
+<br><font color="#f08080">olovli qizil</font> dan <font color="#80da88">yashil rangli</font> mayin tebranish.]]></string>
   <string name="update_welcome_sandfly_16.2">Bu SandFly yangilanishida fizik klaviaturalar uchun yangi “Kengaytirilgan terilma”, matnli formatlash eʼlonlarini dastaklash hamda SandFly ishlatishni osonlashtirish uchun qayta ishlangan sozlamalar maketi va boshqa yaxshilanishlar taqdim etildi.\n\nBu oʻzgarishlar haqida keyingi bir nechta ekranda batafsil bilib olasiz.\n\nBu maʼlumot bilan keyinroq SandFly sozlamalari &gt; SandFlydagi yangi xususiyatlar ruknida tanishishingiz mumkin.</string>
   <string name="update_welcome_sandfly_16.2_tts">Bu SandFly yangilanishida fizik klaviaturalar uchun yangi “Kengaytirilgan terilma”, matnli formatlash eʼlonlarini dastaklash hamda SandFly ishlatishni osonlashtirish uchun qayta ishlangan sozlamalar maketi va boshqa yaxshilanishlar taqdim etildi.\n\nBu oʻzgarishlar haqida keyingi bir nechta ekranda batafsil bilib olasiz.\n\nBu maʼlumot bilan keyinroq SandFly sozlamalari, keyin SandFlydagi yangi xususiyatlar ruknida tanishishingiz mumkin.</string>
   <string name="new_settings_layout_title">Sozlamalar yangi maketi</string>
@@ -3374,4 +3385,5 @@
     <string name="shortcut_return_from_marker">Markerdan qaytish</string>
     <string name="place_marker_no_return_position">Bu ekranda qaytiladigan joy yoʻq</string>
     <string name="place_marker_return_position_not_found">Qaytiladigan joy topilmadi</string>
+  <string name="sandfly_service_intro">SandFly qurilmani ekranga qaramay boshqarishingiz uchun elementlarni oʻqib eshittiradi. SandFly — ekranni xira koʻruvchilar uchun foydali.</string>
 </resources>

@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Tagyozuvlar mavjud boʻlganda doim bu xabar chiqarilsin</string>
   <string name="bd_usb_connect_dialog_title">Brayl ekrani USB orqali ulandi</string>
   <string name="bd_usb_connect_dialog_message">%s batareyasi brayl ekraniga quvvatlamoqda.\n\nBluetoothga oʻtishni istasangiz, USB yoki USB habni uzing va SandFly sozlamalari &gt; Brayl ekrani sahifasini oching.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">planshet</string>
   <string name="bd_battery_low_dialog_title">Batareya quvvati %s</string>
   <string name="bd_battery_low_dialog_message">%s batareyasi brayl ekranini quvvatlamoqda.\n\nQuvvatni tejash uchun:\n\n
     1. Brayl ekrani sozlamalarini oching\n

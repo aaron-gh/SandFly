@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">କେପ୍ସନଗୁଡ଼ିକ ଉପଲବ୍ଧ ହେବା ସମୟରେ ସର୍ବଦା ଏହି ମେସେଜ ଦେଖାନ୍ତୁ</string>
   <string name="bd_usb_connect_dialog_title">ବ୍ରେଲି ଡିସପ୍ଲେକୁ USB ସହ କନେକ୍ଟ କରାଯାଇଛି</string>
   <string name="bd_usb_connect_dialog_message">ଆପଣଙ୍କ %sର ବେଟେରୀ ଆପଣଙ୍କର ବ୍ରେଲି ଡିସପ୍ଲେକୁ ଚାର୍ଜ କରୁଛି।\n\nଯଦି ଆପଣ ବ୍ଲୁଟୁଥକୁ ସ୍ୱିଚ କରିବା ଆବଶ୍ୟକ କରନ୍ତି, ତେବେ ଆପଣଙ୍କ USB କିମ୍ବା USB ହବକୁ ଡିସକନେକ୍ଟ କରି SandFly ସେଟିଂସ &gt; ବ୍ରେଲି ଡିସପ୍ଲେକୁ ଯାଆନ୍ତୁ।</string>
-  <string name="bd_device">ଫୋନ</string>
+  <string name="bd_device_phone">ଫୋନ</string>
+  <string name="bd_device_tablet">ଟାବଲେଟ୍</string>
   <string name="bd_battery_low_dialog_title">%s ବେଟେରୀର ଚାର୍ଜ କମ୍ ଅଛି</string>
   <string name="bd_battery_low_dialog_message">ଆପଣଙ୍କ %sର ବେଟେରୀ ଆପଣଙ୍କର ବ୍ରେଲି ଡିସପ୍ଲେକୁ ଚାର୍ଜ କରୁଛି।\n\nବେଟେରୀର ଚାର୍ଜ ସେଭ କରିବାକୁ:\n\n
     1. ବ୍ରେଲି ଡିସପ୍ଲେ ସେଟିଂସକୁ ଯାଆନ୍ତୁ\n

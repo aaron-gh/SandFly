@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Mostrar siempre este mensaje cuando haya subtítulos disponibles</string>
   <string name="bd_usb_connect_dialog_title">Pantalla braille conectada al puerto USB</string>
   <string name="bd_usb_connect_dialog_message">La batería de tu %s está cargando tu pantalla braille.\n\nSi necesitas cambiar a Bluetooth, desconecta el USB o el hub USB y ve a Ajustes de SandFly &gt; Pantalla braille.</string>
-  <string name="bd_device">teléfono</string>
+  <string name="bd_device_phone">teléfono</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">Batería del %s baja</string>
   <string name="bd_battery_low_dialog_message">La batería de tu %s está cargando la pantalla braille.\n\nPara ahorrar batería, haz lo siguiente:\n\n
     1. Ve a los ajustes de la pantalla braille.\n

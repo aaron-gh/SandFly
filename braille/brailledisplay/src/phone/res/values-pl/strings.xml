@@ -319,7 +319,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Zawsze pokazuj tę wiadomość, gdy są dostępne napisy</string>
   <string name="bd_usb_connect_dialog_title">Monitor brajlowski połączony z USB</string>
   <string name="bd_usb_connect_dialog_message">Monitor brajlowski jest ładowany przez baterię urządzenia %s.\n\nJeśli chcesz przełączyć się na Bluetooth, odłącz USB lub hub USB i otwórz Ustawienia SandFly &gt; Monitor brajlowski.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">Bateria rozładowana: %s</string>
   <string name="bd_battery_low_dialog_message">Monitor brajlowski jest ładowany przez baterię urządzenia %s.\n\nAby oszczędzać baterię:\n\n
     1. Otwórz ustawienia monitora brajlowskiego\n

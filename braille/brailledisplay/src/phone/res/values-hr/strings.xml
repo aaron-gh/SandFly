@@ -317,7 +317,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Uvijek prikaži ovu poruku kad su titlovi dostupni</string>
   <string name="bd_usb_connect_dialog_title">Brajev redak povezan s USB-om</string>
   <string name="bd_usb_connect_dialog_message">Baterija uređaja %s napaja brajev redak.\n\nAko se trebate prebaciti na Bluetooth, iskopčajte USB ili USB razdjelnik i otvorite postavke SandFlya &gt; Brajev redak.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">Baterija slaba: %s</string>
   <string name="bd_battery_low_dialog_message">Baterija uređaja %s napaja brajev redak.\n\nDa biste štedjeli bateriju:\n\n
     1. Otvorite postavke brajevog retka.\n

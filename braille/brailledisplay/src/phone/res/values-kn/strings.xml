@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">ಕ್ಯಾಪ್ಶನ್‌ಗಳು ಲಭ್ಯವಿದ್ದಾಗ ಯಾವಾಗಲೂ ಈ ಸಂದೇಶವನ್ನು ತೋರಿಸಿ</string>
   <string name="bd_usb_connect_dialog_title">ಬ್ರೈಲ್‌ ಡಿಸ್‌ಪ್ಲೇ USB ಗೆ ಕನೆಕ್ಟ್ ಆಗಿದೆ</string>
   <string name="bd_usb_connect_dialog_message">ನಿಮ್ಮ %s ನ ಬ್ಯಾಟರಿಯು ನಿಮ್ಮ ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಅನ್ನು ಚಾರ್ಜ್ ಮಾಡುತ್ತಿದೆ.\n\nನೀವು ಬ್ಲೂಟೂತ್‌ಗೆ ಬದಲಾಯಿಸಬೇಕಾದರೆ, ನಿಮ್ಮ USB ಅಥವಾ USB ಹಬ್ ಸಂಪರ್ಕ ಕಡಿತಗೊಳಿಸಿ ಮತ್ತು SandFly ಸೆಟ್ಟಿಂಗ್‌ಗಳು &gt; ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇಗೆ ಹೋಗಿ.</string>
-  <string name="bd_device">ಫೋನ್</string>
+  <string name="bd_device_phone">ಫೋನ್</string>
+  <string name="bd_device_tablet">ಟ್ಯಾಬ್ಲೆಟ್</string>
   <string name="bd_battery_low_dialog_title">%s ಬ್ಯಾಟರಿ ಕಡಿಮೆಯಾಗಿದೆ</string>
   <string name="bd_battery_low_dialog_message">ನಿಮ್ಮ %s ನ ಬ್ಯಾಟರಿಯು ನಿಮ್ಮ ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಅನ್ನು ಚಾರ್ಜ್ ಮಾಡುತ್ತಿದೆ.\n\nಬ್ಯಾಟರಿಯನ್ನು ಉಳಿಸಲು ಇವುಗಳನ್ನು ಮಾಡಿ:\n\n
     1. ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಗೆ ಹೋಗಿ\n

@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Nie używaj</string>
   <string name="next_keyboard">Następna klawiatura</string>
   <string name="braille_tutorial_title">Samouczek klawiatury brajlowskiej</string>
-  <string name="tutorial_intro_description">Korzystając z klawiatury brajlowskiej, możesz pisać 6-punktowym brajlem, klikając ekran.\n\nUżywasz kodu Unified English Braille. Aby przełączyć język pisania, otwórz ustawienia SandFly.\n\nAby pisać brajlem, musisz inaczej trzymać telefon.</string>
+  <string name="tutorial_intro_description_phone">Korzystając z klawiatury brajlowskiej, możesz pisać 6-punktowym brajlem, klikając ekran.\n\nUżywasz kodu Unified English Braille. Aby przełączyć język pisania, otwórz ustawienia SandFly.\n\nAby pisać brajlem, musisz inaczej trzymać telefon.</string>
+  <string name="tutorial_intro_description_tablet">Za pomocą klawiatury brajlowskiej możesz dotknąć ekranu, aby wprowadzić 6-punktowy alfabet Braille’a.\n\nUżywasz ujednoliconego angielskiego brajla. Aby zmienić język wprowadzania, przejdź do ustawień SandFly.</string>
   <string name="next_step">Dalej</string>
   <string name="leave_keyboard">Zamknij klawiaturę brajlowską</string>
   <string name="hold_six_fingers_description">Nie będzie można używać standardowych gestów SandFly na klawiaturze brajlowskiej.\n\nAby rozpocząć, skonfiguruj pozycję 6 kropek brajlowskich używanych podczas pisania.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Od teraz nie możesz korzystać ze standardowych gestów SandFly. Gdy używasz klawiatury brajlowskiej, usługa SandFly jest niedostępna.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Najpierw odwróć telefon ekranem od siebie.\n\nNastępnie obróć telefon i ustaw go poziomo. Trzymaj telefon za krótsze krawędzie. Prawą ręką trzymaj część, w której znajduje się port USB. Połóż 3 środkowe palce na ekranie, a kciukiem i małym placem podpieraj telefon.\n\nGdy wszystko będzie gotowe, kliknij ekran dwukrotnie, by przejść dalej.\n\nAby zamknąć klawiaturę brajlowską, przesuń 3 palcami w dół. Spowoduje to przełączenie na pierwotną klawiaturę.</string>
   <string name="rotate_orientation_continue_announcement">Telefon jest ustawiony pionowo. Aby przejść dalej, obróć go w poziomie, tak by długa krawędź znalazła się na dole. Następnie odwróć ekran od siebie. Gdy wszystko będzie gotowe, kliknij ekran dwukrotnie, by przejść dalej.</string>
-  <string name="type_letter_a_announcement">Trzymaj telefon tak, by ekran był od Ciebie odwrócony. Przytrzymuj telefon obiema rękami za krótsze krawędzie, pilnując, by 3 środkowe palce każdej dłoni mogły dotknąć ekranu.\n\nLewy palec wskazujący powinien znajdować się na punkcie 1. Kliknij punkt 1, by napisać literę „A”.</string>
+  <string name="type_letter_a_announcement_phone">Trzymaj telefon tak, by ekran był od Ciebie odwrócony. Przytrzymuj telefon obiema rękami za krótsze krawędzie, pilnując, by 3 środkowe palce każdej dłoni mogły dotknąć ekranu.\n\nLewy palec wskazujący powinien znajdować się na punkcie 1. Kliknij punkt 1, by napisać literę „A”.</string>
+  <string name="type_letter_a_announcement_tablet">Twój lewy palec wskazujący powinien znajdować się na punkcie 1. Teraz dotknij punktu 1, aby wpisać literę „A”.</string>
   <string name="type_letter_a_inactive_announcement">Kliknij punkt 1 lewym palcem wskazującym, by napisać „A”</string>
   <string name="type_letter_inactive_announcement">Kliknij %1$s, by napisać literę %2$s</string>
   <string name="swipe_left_announcement">Aby usunąć literę, przesuń palcem w lewo. Spróbuj to zrobić teraz.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Ukryj klawiaturę. Zwykle powoduje to ukrycie klawiatury. Klawiatura brajlowska pozostaje otwarta, ponieważ wciąż masz uruchomiony samouczek.</string>
   <string name="swipe_down_3_fingers_announcement">Aby przełączyć się na inną klawiaturę, przesuń 3 palcami w dół. Spróbuj to zrobić teraz.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Następna klawiatura. Zwykle powoduje to przełączenie na następną klawiaturę. Tym razem klawiatura brajlowska pozostaje otwarta, ponieważ wciąż masz uruchomiony samouczek.</string>
-  <string name="swipe_up_3_fingers_announcement">Możesz też pisać w trybie na płasko, gdy umieścisz telefon płasko na stole. Aby zakończyć samouczek, przesuń 3 palcami i znajdź odpowiednią opcję.</string>
-  <string name="open_context_menu_announcement">Menu opcji jest otwarte. Odwróć telefon do pozycji wyjściowej, by był skierowany w Twoją stronę. Trzymaj go normalnie. Możesz teraz korzystać przy nawigacji ze standardowych gestów SandFly. Przesuń palcem w prawo, by wyświetlić więcej opcji.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Możesz też pisać w trybie na płasko, gdy umieścisz telefon płasko na stole. Aby zakończyć samouczek, przesuń 3 palcami i znajdź odpowiednią opcję.</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Aby ukończyć samouczek, przesuń 3 palcami w górę i znajdź opcję Zakończ samouczek</string>
+  <string name="open_context_menu_announcement_phone">Menu opcji jest otwarte. Odwróć telefon do pozycji wyjściowej, by był skierowany w Twoją stronę. Trzymaj go normalnie. Możesz teraz korzystać przy nawigacji ze standardowych gestów SandFly. Przesuń palcem w prawo, by wyświetlić więcej opcji.</string>
+  <string name="open_context_menu_announcement_tablet">Menu opcji jest otwarte. Do nawigacji możesz teraz używać zwykłych gestów SandFly. Przesuń w prawo, aby zobaczyć więcej opcji.</string>
   <string name="hold_six_fingers_announcement">%s\nPołóż urządzenie płasko na stole. Następnie naciśnij i przytrzymaj ekran 3 środkowymi palcami każdej dłoni w pozycji, która będzie dla Ciebie wygodna do pisania.</string>
   <string name="hold_six_fingers_inactive_announcement">Umieść urządzenie płasko na stole. Następnie naciśnij i przytrzymaj ekran 3 środkowymi palcami każdej dłoni w pozycji, która będzie dla Ciebie wygodna do pisania.</string>
-  <string name="finish_tutorial_announcement">Pokazuję klawiaturę brajlowską. Odwróć telefon ekranem od siebie. Następnie obróć telefon i ustaw go poziomo. Zacznij pisać.</string>
+  <string name="finish_tutorial_announcement_phone">Pokazuję klawiaturę brajlowską. Odwróć telefon ekranem od siebie. Następnie obróć telefon i ustaw go poziomo. Zacznij pisać.</string>
+  <string name="finish_tutorial_announcement_tablet">Wyświetlana jest klawiatura brajlowska.</string>
   <string name="perform_hide_keyboard_announcement">Ukryj klawiaturę</string>
   <string name="perform_switch_keyboard_announcement">Przełącz klawiaturę</string>
   <string name="perform_submit_text_announcement">Prześlij tekst</string>

@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Toujours afficher ce message lorsque les sous-titres sont accessibles</string>
   <string name="bd_usb_connect_dialog_title">Afficheur braille connecté à l\'USB</string>
   <string name="bd_usb_connect_dialog_message">La batterie de votre %s recharge votre afficheur braille.\n\nPour passer au Bluetooth, débranchez votre câble ou concentrateur USB, puis accédez à Paramètres de SandFly &gt; Afficheur braille.</string>
-  <string name="bd_device">téléphone</string>
+  <string name="bd_device_phone">téléphone</string>
+  <string name="bd_device_tablet">tablette</string>
   <string name="bd_battery_low_dialog_title">Pile de %s faible</string>
   <string name="bd_battery_low_dialog_message">La pile de votre %s recharge votre afficheur braille en ce moment.\n\nPour prolonger l\'autonomie de la pile :\n\n
     1. Accédez aux paramètres de l\'afficheur braille.\n

@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Това съобщение да се показва винаги при наличие на надписи</string>
   <string name="bd_usb_connect_dialog_title">Екранът за брайлово писмо е свързан към USB</string>
   <string name="bd_usb_connect_dialog_message">Батерията на %s зарежда екрана за брайлово писмо.\n\nАко трябва да превключите към Bluetooth, прекратете връзката с USB порта или USB концентратора и отворете „Настройки на SandFly &gt; Екран за брайлово писмо“.</string>
-  <string name="bd_device">телефон</string>
+  <string name="bd_device_phone">телефон</string>
+  <string name="bd_device_tablet">таблет</string>
   <string name="bd_battery_low_dialog_title">Батерията е изтощена: %s</string>
   <string name="bd_battery_low_dialog_message">Батерията на %s зарежда екрана за брайлово писмо.\n\nЗа да пестите от заряда ѝ:\n\n
     1. Отворете настройките за екрана за брайлово писмо.\n

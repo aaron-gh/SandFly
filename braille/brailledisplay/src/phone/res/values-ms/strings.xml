@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Sentiasa paparkan mesej ini apabila sari kata tersedia</string>
   <string name="bd_usb_connect_dialog_title">Paparan braille disambungkan kepada port USB</string>
   <string name="bd_usb_connect_dialog_message">Bateri %s anda sedang mengecas paparan braille anda.\n\nJika anda perlu beralih kepada Bluetooth, cabut USB atau hab USB anda dan pergi ke tetapan SandFly &gt; Paparan Braille.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">Bateri %s lemah</string>
   <string name="bd_battery_low_dialog_message">Bateri %s anda sedang mengecas paparan braille anda.\n\nUntuk menjimatkan bateri:\n\n
     1. Pergi ke tetapan paparan braille\n

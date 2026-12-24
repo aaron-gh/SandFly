@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Wys altyd hierdie boodskap wanneer onderskrifte beskikbaar is</string>
   <string name="bd_usb_connect_dialog_title">Brailleskerm is aan USB gekoppel</string>
   <string name="bd_usb_connect_dialog_message">Jou %s se battery laai tans jou brailleskerm.\n\nAs jy na Bluetooth toe moet oorskakel, moet jy jou USB of USB-uitbreider ontkoppel en gaan na SandFly-instellings &gt; Brailleskerm.</string>
-  <string name="bd_device">foon</string>
+  <string name="bd_device_phone">foon</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">%s-battery is amper pap</string>
   <string name="bd_battery_low_dialog_message">Jou %s se battery laai tans jou brailleskerm.\n\nOm battery te bespaar:\n\n
     1. Gaan na brailleskerm-instellings\n

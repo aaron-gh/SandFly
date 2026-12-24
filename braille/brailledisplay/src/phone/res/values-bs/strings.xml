@@ -317,7 +317,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Uvijek prikažite ovu poruku kada su titlovi dostupni</string>
   <string name="bd_usb_connect_dialog_title">Brailleov ekran je povezan s USB-om</string>
   <string name="bd_usb_connect_dialog_message">Baterija uređaja %s se puni za Brailleov ekran.\n\nAko se morate prebaciti na Bluetooth, prekinite povezanost s USB-om ili USB razdjelnikom i idite u postavke SandFlya &gt; Brailleov ekran.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">telefon</string>
   <string name="bd_battery_low_dialog_title">Baterija uređaja %s je slaba</string>
   <string name="bd_battery_low_dialog_message">Baterija uređaja %s puni Brailleov ekran.\n\nDa uštedite bateriju:\n\n
     1. Idite u postavke Brailleovog ekrana\n

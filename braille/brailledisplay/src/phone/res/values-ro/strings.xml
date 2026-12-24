@@ -317,7 +317,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Afișează acest mesaj întotdeauna când sunt disponibile subtitrări</string>
   <string name="bd_usb_connect_dialog_title">Afișajul Braille este conectat la portul USB</string>
   <string name="bd_usb_connect_dialog_message">Bateria %s încarcă afișajul Braille.\n\nDacă trebuie să treci la Bluetooth, deconectează afișajul de la portul USB sau hubul USB și accesează Setările SandFly &gt; Afișaj Braille.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">tableta</string>
   <string name="bd_battery_low_dialog_title">Nivel scăzut al bateriei %s</string>
   <string name="bd_battery_low_dialog_message">Bateria %s încarcă afișajul braille.\n\nCa să economisești baterie:\n\n
     1. accesează setările afișajului Braille;\n

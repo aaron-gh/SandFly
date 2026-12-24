@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Onyesha ujumbe huu kila mara manukuu yanapopatikana</string>
   <string name="bd_usb_connect_dialog_title">Skrini ya nukta nundu imeunganishwa kwenye USB</string>
   <string name="bd_usb_connect_dialog_message">Betri yako ya %s inachaji skrini yako ya nukta nundu.\n\nIkiwa unahitaji kubadilisha ili utumie Bluetooth, tenganisha USB au mlango wa jumla wa USB yako kisha uende katika mipangilio ya SandFly &gt;Skrini ya nukta nundu</string>
-  <string name="bd_device">simu</string>
+  <string name="bd_device_phone">simu</string>
+  <string name="bd_device_tablet">kompyuta kibao</string>
   <string name="bd_battery_low_dialog_title">Chaji ya betri ya %s imepungua</string>
   <string name="bd_battery_low_dialog_message">Betri ya %s yako inachaji skrini yako ya nukta nundu.\n\nIli kuhifadhi betri:\n\n
     1. Nenda kwenye mipangilio ya skrini ya nukta nundu\n

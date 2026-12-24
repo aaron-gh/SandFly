@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Тайлбар боломжтой үед энэ мессежийг үргэлж харуулна уу</string>
   <string name="bd_usb_connect_dialog_title">Брайл дэлгэц USB-д холбогдсон</string>
   <string name="bd_usb_connect_dialog_message">Таны %s-н батарей таны брайл дэлгэцийг цэнэглэж байна.\n\nХэрэв та Bluetooth рүү сэлгэх шаардлагатай бол USB эсвэл USB hub-аа салгаад SandFly-н тохиргоо &gt; Брайл дэлгэц рүү очно уу.</string>
-  <string name="bd_device">утас</string>
+  <string name="bd_device_phone">утас</string>
+  <string name="bd_device_tablet">таблет</string>
   <string name="bd_battery_low_dialog_title">%s батарейн цэнэг бага байна</string>
   <string name="bd_battery_low_dialog_message">Таны %s-н батарей таны брайл дэлгэцийг цэнэглэж байна.\n\nБатарейг хэмнэхийн тулд:\n\n
     1. Брайл дэлгэцийн тохиргоо руу очно уу\n

@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">자막이 있는 경우 항상 이 메시지 표시</string>
   <string name="bd_usb_connect_dialog_title">점자 디스플레이가 USB에 연결됨</string>
   <string name="bd_usb_connect_dialog_message">%s의 배터리로 점자 디스플레이를 충전 중입니다.\n\n블루투스로 전환하려면 USB 또는 USB 허브의 연결을 해제하고 SandFly 설정 &gt; 점자 디스플레이로 이동하세요.</string>
-  <string name="bd_device">휴대전화</string>
+  <string name="bd_device_phone">휴대전화</string>
+  <string name="bd_device_tablet">태블릿</string>
   <string name="bd_battery_low_dialog_title">%s 배터리 부족</string>
   <string name="bd_battery_low_dialog_message">%s의 배터리로 점자 디스플레이를 충전 중입니다.\n\n배터리를 절약하려면 다음 단계를 따르세요.\n\n
     1. 점자 디스플레이 설정으로 이동합니다.\n

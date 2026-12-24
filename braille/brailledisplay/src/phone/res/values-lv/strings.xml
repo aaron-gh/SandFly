@@ -317,7 +317,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Vienmēr attēlot šo ziņojumu, kad ir pieejami subtitri</string>
   <string name="bd_usb_connect_dialog_title">Braila displejs ir savienots ar USB pieslēgvietu</string>
   <string name="bd_usb_connect_dialog_message">Braila displeja uzlādei tiek izmantots jūsu ierīces (%s) akumulators.\n\nJa nepieciešams izveidot Bluetooth savienojumu, atvienojiet USB vai USB centrmezglu un atveriet SandFly iestatījumus &gt; Braila displejs.</string>
-  <string name="bd_device">tālruņa</string>
+  <string name="bd_device_phone">tālruņa</string>
+  <string name="bd_device_tablet">planšetdators</string>
   <string name="bd_battery_low_dialog_title">Zems %s akumulatora uzlādes līmenis</string>
   <string name="bd_battery_low_dialog_message">Braila displeja uzlādei tiek izmantots jūsu ierīces (%s) akumulators.\n\nLai taupītu akumulatora enerģiju, veiciet tālāk norādītās darbības.\n\n
     1. Atveriet Braila displeja iestatījumus.\n

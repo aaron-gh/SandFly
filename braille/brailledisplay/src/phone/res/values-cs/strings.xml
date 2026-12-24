@@ -319,7 +319,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Když jsou k dispozici titulky, vždy zobrazit tuto zprávu</string>
   <string name="bd_usb_connect_dialog_title">Hmatový displej je připojen k USB</string>
   <string name="bd_usb_connect_dialog_message">Baterie zařízení %s nabíjí hmatový displej.\n\nPokud potřebujete přejít na Bluetooth, odpojte USB nebo USB hub a přejděte do Nastavení funkce SandFly &gt; Hmatový displej.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">%s Baterie je téměř vybitá</string>
   <string name="bd_battery_low_dialog_message">Baterie zařízení %s nabíjí hmatový displej.\n\nPokud baterií chcete šetřit, postupujte takto:\n\n
     1. Přejděte na nastavení hmatového displeje.\n

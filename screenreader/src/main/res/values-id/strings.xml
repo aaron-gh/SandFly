@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">Jika diaktifkan, SandFly akan memberikan respons lisan agar Anda dapat menggunakan perangkat tanpa melihat layar. Fitur ini bermanfaat bagi pengguna tunanetra atau yang memiliki gangguan penglihatan.\n\nCara bernavigasi dengan SandFly:\n• Geser ke kanan atau kiri untuk berpindah antaritem\n• Ketuk dua kali untuk mengaktifkan item\n• Tarik dengan dua jari untuk menggulir\n\nUntuk menonaktifkan SandFly:\n• Ketuk tombol beralih. Anda akan melihat garis batas. Ketuk dua kali tombol beralih.\n• Pada pesan konfirmasi, ketuk Oke. Kemudian, ketuk Oke dua kali.</string>
-  <string name="sandfly_service_html_description"><![CDATA[Jika diaktifkan, SandFly akan memberikan respons lisan agar Anda dapat menggunakan perangkat tanpa melihat layar. SandFly ditujukan untuk situasi atau pengguna yang mengalami kesulitan melihat layar.<br><br><b>Cara menggunakan SandFly</b><br>• Geser ke kanan atau kiri untuk berpindah antaritem<br>• Ketuk dua kali untuk mengaktifkan item<br>• Tarik dengan 2 jari untuk menggulir<br><b>Cara menonaktifkan SandFly</b><br>1. Di Setelan, ketuk <b>Gunakan SandFly</b>. Anda akan melihat garis batas. Lalu ketuk dua kali.<br>2. Pada pesan konfirmasi, ketuk <b>Berhenti</b>. Anda akan melihat garis batas. Lalu ketuk dua kali.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[Jika diaktifkan, SandFly akan memberikan respons lisan agar Anda dapat menggunakan perangkat tanpa melihat layar. SandFly ditujukan untuk situasi atau pengguna yang mengalami kesulitan melihat layar.<br><br><b>Cara menggunakan SandFly</b><br>• Geser ke kanan atau kiri untuk berpindah antaritem<br>• Ketuk dua kali untuk mengaktifkan item<br>• Tarik dengan 2 jari untuk menggulir<br><b>Cara menonaktifkan SandFly</b><br>1. Di Setelan, ketuk <b>Gunakan SandFly</b>. Anda akan melihat garis batas. Lalu ketuk dua kali.<br>2. Pada pesan konfirmasi, ketuk <b>Berhenti</b>. Anda akan melihat garis batas. Lalu ketuk dua kali.]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>Cara menggunakan SandFly</b><br>• Geser ke kanan atau kiri untuk berpindah antar-item<br>• Ketuk dua kali untuk mengaktifkan item<br>• Tarik dengan 2 jari untuk menggulir<br><br><b>Cara menonaktifkan SandFly</b><br>1. Di Setelan, ketuk <b>Gunakan SandFly</b>. Anda akan melihat garis batas. Ketuk garis batas dua kali.<br>2. Pada pesan konfirmasi, ketuk <b>Berhenti</b>. Anda akan melihat garis batas. Ketuk garis batas dua kali.]]></string>
   <string name="sandfly_service_summary">Menggunakan pembaca layar untuk mendengar item yang dibacakan secara lisan</string>
   <string name="sandfly_preferences_title">Setelan SandFly</string>
   <string name="tts_preferences_title">Text-to-speech</string>
@@ -900,7 +901,7 @@
   <string name="announcing_text_formatting_tail">Jika Anda ingin mengubah cara teks berformat diumumkan, Anda dapat membuka %1$s.</string>
   <string name="text_formatting_options_settings_path">Setelan SandFly &gt; Panjang respons &gt; Opsi pemformatan teks</string>
   <string name="text_formatting_options_settings_path_tts">Setelan SandFly, lalu Panjang respons, lalu Opsi pemformatan teks</string>
-  <string name="announcing_text_formatiing_sample">Teks ini berhuruf &lt;b&gt;tebal&lt;/b&gt;, melambangkan teriakan,
+  <string name="announcing_text_formatiing_sample_light">Teks ini berhuruf &lt;b&gt;tebal&lt;/b&gt;, melambangkan teriakan,
 &lt;br&gt;Sedangkan yang ini &lt;u&gt;digarisbawahi&lt;/u&gt;, tentu sebuah bisikan.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Mawar itu merah&lt;/span&gt;, panas merekah,
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;Violet itu biru&lt;/span&gt;, lembut dan indah.
@@ -910,6 +911,16 @@
 &lt;br&gt;
 &lt;br&gt;Warna dapat memercik, meriah seperti pesta,
 &lt;br&gt;Dari &lt;font color=\"#db372d\"&gt;merah menyala&lt;/font&gt; hingga &lt;font color=\"#128937\"&gt;hijau daun&lt;/font&gt; yang bersahaja.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[Teks ini dalam huruf <b>tebal</b>, teriakan percaya diri,
+<br>Meskipun ini <u>garis bawah</u>, sebuah bisikan, tidak diragukan lagi.<br>
+<br><span style="background-color:#b22222;">Mawar berwarna merah</span>, klasik, memang benar,
+<br><span style="background-color:#0000cd;">Violet berwarna biru</span>, rona lembut yang indah.
+<br>
+<br>Ada yang <small>kecil</small>, nyaris seperti rahasia di sana,
+<br>Dan ada pula yang <big>besar</big>, menuntut udara.
+<br>
+<br>Warna dapat memercik, tampilan yang cerah,
+<br>Dari <font color="#f08080">berapi-api merah</font> hingga <font color="#80da88">hijau hijau</font> goyangan lembut.]]></string>
   <string name="update_welcome_sandfly_16.2">Pembaruan SandFly ini memperkenalkan \"Peta tombol yang ditingkatkan\" baru untuk keyboard fisik, dukungan pengumuman pemformatan teks, dan tata letak setelan yang didesain ulang, beserta peningkatan lain agar SandFly lebih mudah digunakan.\n\nAnda akan mempelajari lebih lanjut perubahan ini di beberapa layar berikutnya.\n\nAnda dapat meninjau informasi ini nanti di setelan SandFly &gt; Fitur-fitur baru di SandFly.</string>
   <string name="update_welcome_sandfly_16.2_tts">Pembaruan SandFly ini memperkenalkan \"Peta tombol yang ditingkatkan\" baru untuk keyboard fisik, dukungan pengumuman pemformatan teks, dan tata letak setelan yang didesain ulang, beserta peningkatan lain agar SandFly lebih mudah digunakan.\n\nAnda akan mempelajari lebih lanjut perubahan ini di beberapa layar berikutnya.\n\nAnda dapat meninjau informasi ini nanti di setelan SandFly, lalu Fitur-fitur baru di SandFly.</string>
   <string name="new_settings_layout_title">Tata letak setelan baru</string>
@@ -4213,4 +4224,5 @@
       <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> entri</item>
       <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> entri</item>
   </plurals>
+  <string name="sandfly_service_intro">SandFly memberikan respons lisan sehingga Anda dapat menggunakan perangkat tanpa melihat layar. SandFly dapat berguna bagi orang yang kesulitan melihat layar atau orang yang mengalami gangguan penglihatan.</string>
 </resources>

@@ -319,7 +319,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Visada rodyti šį pranešimą, kai subtitrai pasiekiami</string>
   <string name="bd_usb_connect_dialog_title">Brailio rašmenų ekranas prijungtas prie USB prievado</string>
   <string name="bd_usb_connect_dialog_message">Įrenginio „%s“ akumuliatorius naudojamas Brailio rašmenų ekranui įkrauti.\n\nJei reikia perjungti į „Bluetooth“, atjunkite USB ar USB šakotuvą ir eikite į „SandFly“ nustatymus &gt; „Brailio rašmenų ekranas“.</string>
-  <string name="bd_device">telefonas</string>
+  <string name="bd_device_phone">telefonas</string>
+  <string name="bd_device_tablet">planšetinis kompiuteris</string>
   <string name="bd_battery_low_dialog_title">%s senka akumuliatorius</string>
   <string name="bd_battery_low_dialog_message">Įrenginio „%s“ akumuliatorius naudojamas Brailio rašmenų ekranui įkrauti.\n\nSiekdami tausoti energiją, atlikite toliau nurodytus veiksmus.\n\n
     1. Eikite į Brailio rašmenų ekrano nustatymų skiltį.\n

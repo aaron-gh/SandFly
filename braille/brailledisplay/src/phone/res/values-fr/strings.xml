@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Toujours afficher ce message lorsque des sous-titres sont disponibles</string>
   <string name="bd_usb_connect_dialog_title">Plage braille connectée via USB</string>
   <string name="bd_usb_connect_dialog_message">La batterie de votre %s recharge votre plage braille.\n\nPour passer au Bluetooth, débranchez votre câble ou concentrateur USB, puis accédez à Paramètres SandFly &gt; Plage braille.</string>
-  <string name="bd_device">téléphone</string>
+  <string name="bd_device_phone">téléphone</string>
+  <string name="bd_device_tablet">tablette</string>
   <string name="bd_battery_low_dialog_title">%s batterie faible</string>
   <string name="bd_battery_low_dialog_message">La batterie de votre %s est en train de charger votre plage braille.\n\nPour économiser de la batterie :\n\n
     1. Accédez aux paramètres de la plage braille\n

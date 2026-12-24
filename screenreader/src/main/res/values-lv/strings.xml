@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">Kad funkcija SandFly ir ieslēgta, tiek atskaņoti balss komentāri, tādējādi varat izmantot ierīci, neskatoties tās ekrānā. Šī funkcija var noderēt neredzīgiem un vājredzīgiem lietotājiem.\n\nFunkcijas SandFly izmantošana navigācijai\n• Lai pārietu starp vienumiem, velciet pa labi vai pa kreisi.\n• Lai aktivizētu vienumu, veiciet dubultskārienu.\n• Lai ritinātu, velciet ar diviem pirkstiem.\n\nFunkcijas SandFly izslēgšana\n• Pieskarieties slēdzim. Tiks parādīta kontūra. Veiciet dubultskārienu uz slēdža.\n• Apstiprinājuma ziņojumā pieskarieties vienumam Labi. Pēc tam veiciet dubultskārienu uz vienuma Labi.</string>
-  <string name="sandfly_service_html_description"><![CDATA[Kad funkcija SandFly ir ieslēgta, tiek atskaņoti balss komentāri, tādējādi varat izmantot ierīci, neskatoties tās ekrānā. Funkcija SandFly ir paredzēta lietošanai situācijās, kad ir grūti saskatīt ekrāna saturu, un lietotājiem ar redzes traucējumiem.<br><br><b>Funkcijas SandFly izmantošana</b><br>• Lai pārietu starp vienumiem, velciet pa labi vai pa kreisi<br>• Lai aktivizētu vienumu, veiciet dubultskārienu.<br>• Lai ritinātu, velciet ar diviem pirkstiem.<br><b>Funkcijas SandFly izslēgšana</b><br>1. Iestatījumos pieskarieties vienumam <b>Izmantot SandFly</b>. Tiks parādīta kontūra. Veiciet dubultskārienu uz tās.<br>2. Apstiprinājuma ziņojumā pieskarieties vienumam <b>Apturēt</b>. Tiks parādīta kontūra. Veiciet dubultskārienu uz tās.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[Kad funkcija SandFly ir ieslēgta, tiek atskaņoti balss komentāri, tādējādi varat izmantot ierīci, neskatoties tās ekrānā. Funkcija SandFly ir paredzēta lietošanai situācijās, kad ir grūti saskatīt ekrāna saturu, un lietotājiem ar redzes traucējumiem.<br><br><b>Funkcijas SandFly izmantošana</b><br>• Lai pārietu starp vienumiem, velciet pa labi vai pa kreisi<br>• Lai aktivizētu vienumu, veiciet dubultskārienu.<br>• Lai ritinātu, velciet ar diviem pirkstiem.<br><b>Funkcijas SandFly izslēgšana</b><br>1. Iestatījumos pieskarieties vienumam <b>Izmantot SandFly</b>. Tiks parādīta kontūra. Veiciet dubultskārienu uz tās.<br>2. Apstiprinājuma ziņojumā pieskarieties vienumam <b>Apturēt</b>. Tiks parādīta kontūra. Veiciet dubultskārienu uz tās.]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>Funkcijas SandFly izmantošana</b><br>• Lai pārvietotos starp vienumiem, velciet pa labi vai pa kreisi<br>• Lai aktivizētu vienumu, veiciet dubultskārienu<br>• Lai ritinātu, velciet ar diviem pirkstiem<br><br><b>Funkcijas SandFly izslēgšana</b><br>1. Iestatījumos pieskarieties vienumam <b>Izmantot SandFly</b>. Tiks parādīta kontūra. Veiciet dubultskārienu uz tās.<br>2. Apstiprinājuma ziņojumā pieskarieties vienumam <b>Apturēt</b>. Tiks parādīta kontūra. Veiciet dubultskārienu uz tās.]]></string>
   <string name="sandfly_service_summary">Izmantojiet ekrāna lasītāju, lai klausītos skaļi nolasītus vienumus</string>
   <string name="sandfly_preferences_title">SandFly iestatījumi</string>
   <string name="tts_preferences_title">Teksta pārvēršana runā</string>
@@ -899,7 +900,7 @@
   <string name="announcing_text_formatting_tail">Ja vēlaties mainīt veidu, kā tiek paziņots par formatētu tekstu, varat pāriet uz: %1$s.</string>
   <string name="text_formatting_options_settings_path">SandFly iestatījumi &gt; Detalizētība &gt; Teksta formatēšanas iespējas</string>
   <string name="text_formatting_options_settings_path_tts">SandFly iestatījumi, pēc tam — Detalizētība un visbeidzot — Teksta formatēšanas iespējas</string>
-  <string name="announcing_text_formatiing_sample">Šis &lt;b&gt;treknraksta&lt;/b&gt; teksts ir kliedziens skaļš,
+  <string name="announcing_text_formatiing_sample_light">Šis &lt;b&gt;treknraksta&lt;/b&gt; teksts ir kliedziens skaļš,
 &lt;br&gt;Bet šis ir &lt;u&gt;pasvītrots&lt;/u&gt;, kluss čuksts.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Rozes ir sārtas&lt;/span&gt; un klasiskas,
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;Vijolītes — zilas&lt;/span&gt; un sapņainas.
@@ -910,6 +911,16 @@
 &lt;br&gt;
 &lt;br&gt;Krāsas var izplūst košā virpulī,
 &lt;br&gt;No &lt;font color=\"#db372d\"&gt;spilgti sarkanās&lt;/font&gt; degsmes līdz &lt;font color=\"#128937\"&gt;zāles zaļajai&lt;/font&gt; veldzei.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[Šis teksts ir <b>treknrakstā</b> — pārliecināts sauciens,
+<br>Lai gan tas ir <u>pasvītrots</u>, bez šaubām, čuksti.<br>
+<br><span style="background-color:#b22222;">Rozes ir sarkanas</span>, klasika, tā ir taisnība,
+<br><span style="background-color:#0000cd;">Violetas ir zilas</span> — jauks mīksts tonis.
+<br>
+<br>Daži no tiem ir <small>mazi</small>, piemēram, noslēpumi, kas tik tikko pastāv,
+<br>Un daži ir <big>milzīgi</big>, kas prasa visu gaisu.
+<br>
+<br>Krāsas var izšļakstīties, dinamisks displejs,
+<br>No <font color="#f08080">ugunīgi sarkanas</font> līdz <font color="#80da88">zaļai</font> maigai šūpošanai.]]></string>
   <string name="update_welcome_sandfly_16.2">Šajā SandFly atjauninājumā ir ieviesta jauna uzlabota taustiņu piesaiste fiziskām tastatūrām — atbalsts paziņojumiem par teksta formatēšanu un pārveidots iestatījumu izkārtojums, kā arī citi uzlabojumi, kas atvieglo SandFly lietošanu.\n\nNākamajos ekrānos uzzināsiet vairāk par šīm izmaiņām.\n\nVēlāk varēsiet skatīt šo informāciju funkcijas SandFly sadaļā SandFly iestatījumi &gt; Jaunas SandFly funkcijas.</string>
   <string name="update_welcome_sandfly_16.2_tts">Šajā SandFly atjauninājumā ir ieviesta jauna uzlabota taustiņu piesaiste fiziskām tastatūrām — atbalsts paziņojumiem par teksta formatēšanu un pārveidots iestatījumu izkārtojums, kā arī citi uzlabojumi, kas atvieglo SandFly lietošanu.\n\nNākamajos ekrānos uzzināsiet vairāk par šīm izmaiņām.\n\nVēlāk varēsiet skatīt šo informāciju, pārejot uz sadaļu “SandFly iestatījumi” un pēc tam — uz “Jaunas SandFly funkcijas”.</string>
   <string name="new_settings_layout_title">Jauns iestatījumu izkārtojums</string>
@@ -3379,4 +3390,5 @@
     <string name="shortcut_return_from_marker">Atgriezties no atzīmes</string>
     <string name="place_marker_no_return_position">Šajā ekrānā nav pozīcijas, uz kuru atgriezties</string>
     <string name="place_marker_return_position_not_found">Pozīcija, uz kuru atgriezties, nav atrasta</string>
+  <string name="sandfly_service_intro">Funkcija SandFly nodrošina balss komentārus — tādējādi varat izmantot ierīci, neskatoties tās ekrānā. Funkcija SandFly var būt noderīga lietotājiem ar redzes traucējumiem.</string>
 </resources>

@@ -317,7 +317,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">ההודעה הזו מוצגת בכל פעם שיש כתוביות</string>
   <string name="bd_usb_connect_dialog_title">‏צג הברייל מחובר ל-USB</string>
   <string name="bd_usb_connect_dialog_message">‏הסוללה של %s טוענת את צג הברייל.\n\nאם צריך לעבור ל-Bluetooth, יש לנתק את ה-USB או את מפצל ה-USB ולעבור להגדרות של SandFly &gt; \'צג ברייל\'.</string>
-  <string name="bd_device">טלפון</string>
+  <string name="bd_device_phone">טלפון</string>
+  <string name="bd_device_tablet">טאבלט</string>
   <string name="bd_battery_low_dialog_title">%s הסוללה חלשה</string>
   <string name="bd_battery_low_dialog_message">‏הסוללה של %s טוענת את צג הברייל.\n\nכדי לחסוך בצריכת הסוללה:\n\n
     1. עוברים להגדרות צג הברייל\n

@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">在有字幕时始终显示此消息</string>
   <string name="bd_usb_connect_dialog_title">盲文显示屏已连接到 USB</string>
   <string name="bd_usb_connect_dialog_message">%s的电池正在为盲文显示屏充电。\n\n如果您需要切换到蓝牙，请断开 USB 或 USB 集线器，然后依次前往“SandFly 设置”&gt;“盲文显示屏”。</string>
-  <string name="bd_device">手机</string>
+  <string name="bd_device_phone">手机</string>
+  <string name="bd_device_tablet">平板电脑</string>
   <string name="bd_battery_low_dialog_title">%s电池电量低</string>
   <string name="bd_battery_low_dialog_message">%s的电池正在为盲文显示屏充电。\n\n如要节省电量，请按以下步骤操作：\n\n
     1. 前往盲文显示屏设置\n

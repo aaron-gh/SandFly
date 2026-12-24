@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Diese Meldung immer anzeigen, wenn Untertitel verfügbar sind</string>
   <string name="bd_usb_connect_dialog_title">Braillezeile mit USB-Anschluss verbunden</string>
   <string name="bd_usb_connect_dialog_message">Der Akku deines %s lädt die Braillezeile.\n\nWenn du zu Bluetooth wechseln möchtest, trenne die Braillezeile vom USB-Anschluss oder -Hub und rufe „SandFly-Einstellungen“ &gt; „Braillezeile“ auf.</string>
-  <string name="bd_device">Smartphone</string>
+  <string name="bd_device_phone">Smartphone</string>
+  <string name="bd_device_tablet">Tablet</string>
   <string name="bd_battery_low_dialog_title">Akku %s schwach</string>
   <string name="bd_battery_low_dialog_message">Der Akku deines %s lädt die Braillezeile.\n\nSo kannst du die Lebensdauer deines Akkus verlängern:\n\n
     1. Geh zu den Einstellungen der Braillezeile\n

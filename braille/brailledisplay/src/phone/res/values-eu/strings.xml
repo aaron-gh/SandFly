@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Erakutsi mezu hau beti azpitituluak erabilgarri daudenean</string>
   <string name="bd_usb_connect_dialog_title">Braille-pantaila USB atakara konektatuta dago</string>
   <string name="bd_usb_connect_dialog_message">%s gailuaren bateriarekin ari da kargatzen braille-pantaila.\n\nBluetootha erabili behar baduzu, deskonektatu USB kablea edo USB kontzentragailua eta joan SandFly-en ezarpenak &gt; Braille-pantaila atalera.</string>
-  <string name="bd_device">telefonoa</string>
+  <string name="bd_device_phone">telefonoa</string>
+  <string name="bd_device_tablet">tableta</string>
   <string name="bd_battery_low_dialog_title">%s bateria gutxirekin dabil</string>
   <string name="bd_battery_low_dialog_message">%s gailuaren bateriarekin ari da kargatzen braille-pantaila.\n\nBateria aurrezteko:\n\n
     1. Joan braille-pantailaren ezarpenetara.\n

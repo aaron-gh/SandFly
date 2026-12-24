@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The -night versions of the strings in values/strings_qualified.xml. -->
+<resources>
+  <string name="announcing_text_formatiing_sample" translatable="false">@string/announcing_text_formatiing_sample_dark</string>
+</resources>

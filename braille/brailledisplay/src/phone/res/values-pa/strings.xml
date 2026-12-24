@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">ਸੁਰਖੀਆਂ ਉਪਲਬਧ ਹੋਣ \'ਤੇ, ਹਮੇਸ਼ਾਂ ਇਹ ਸੁਨੇਹਾ ਦਿਖਾਇਆ ਜਾਂਦਾ ਹੈ</string>
   <string name="bd_usb_connect_dialog_title">ਬਰੇਲ ਡਿਸਪਲੇ ਨੂੰ USB ਨਾਲ ਕਨੈਕਟ ਕੀਤਾ ਗਿਆ</string>
   <string name="bd_usb_connect_dialog_message">ਤੁਹਾਡੇ %s ਦੀ ਬੈਟਰੀ ਤੁਹਾਡੀ ਬਰੇਲ ਡਿਸਪਲੇ ਨੂੰ ਚਾਰਜ ਕਰ ਰਹੀ ਹੈ।\n\nਜੇ ਤੁਸੀਂ ਬਲੂਟੁੱਥ \'ਤੇ ਸਵਿੱਚ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਆਪਣੀ USB ਜਾਂ USB ਹੱਬ ਨੂੰ ਡਿਸਕਨੈਕਟ ਕਰ ਕੇ SandFly ਸੈਟਿੰਗਾਂ &gt; ਬਰੇਲ ਡਿਸਪਲੇ \'ਤੇ ਜਾਓ।</string>
-  <string name="bd_device">ਫ਼ੋਨ</string>
+  <string name="bd_device_phone">ਫ਼ੋਨ</string>
+  <string name="bd_device_tablet">ਟੈਬਲੇਟ</string>
   <string name="bd_battery_low_dialog_title">%s ਬੈਟਰੀ ਘੱਟ ਹੈ</string>
   <string name="bd_battery_low_dialog_message">ਤੁਹਾਡੇ %s ਦੀ ਬੈਟਰੀ ਤੁਹਾਡੀ ਬਰੇਲ ਡਿਸਪਲੇ ਨੂੰ ਚਾਰਜ ਕਰ ਰਹੀ ਹੈ।\n\nਬੈਟਰੀ ਬਚਾਉਣ ਲਈ:\n\n
     1. ਬਰੇਲ ਡਿਸਪਲੇ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਜਾਓ\n

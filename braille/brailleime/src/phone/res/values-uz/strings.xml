@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Ishlatilmasin</string>
   <string name="next_keyboard">Keyingi klaviatura</string>
   <string name="braille_tutorial_title">Brayl klaviaturasi darsligi</string>
-  <string name="tutorial_intro_description">Brayl klaviaturasi yordamida ekranni bosib, 6 nuqtali brayl kiritish mumkin.\n\nBirlashtirilgan Ingliz brayl yozuvi ishlatilmoqda. Matn kiritish tilini almashtirish uchun SandFly sozlamalarini oching.\n\nBrayl yozuvida kiritish uchun telefonni oʻzgacha ushlab, ishlatish kerak boʻladi.</string>
+  <string name="tutorial_intro_description_phone">Brayl klaviaturasi yordamida ekranni bosib, 6 nuqtali brayl kiritish mumkin.\n\nBirlashtirilgan Ingliz brayl yozuvi ishlatilmoqda. Matn kiritish tilini almashtirish uchun SandFly sozlamalarini oching.\n\nBrayl yozuvida kiritish uchun telefonni oʻzgacha ushlab, ishlatish kerak boʻladi.</string>
+  <string name="tutorial_intro_description_tablet">Brayl klaviaturasi yordamida siz 6 nuqtali brayl yozuvini kiritish uchun ekranni bosishingiz mumkin.\n\nSiz yagona ingliz Brayl shriftidan foydalanmoqdasiz. Kirish tilini almashtirish uchun SandFly sozlamalariga o‘ting.</string>
   <string name="next_step">Keyingisi</string>
   <string name="leave_keyboard">Brayl klaviaturasidan chiqish</string>
   <string name="hold_six_fingers_description">Brayl klaviaturasida oddiy SandFly ishoralardan boshqa foydala olmaysiz.\n\nIshni boshlash uchun matn kiritishda 6 nuqtali brayl holatini sozlash kerak.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Endi odatiy SandFly ishoralarini ishlata olmaysiz. SandFly funksiyasi brayl klaviaturasi yoniqligida ishlamaydi.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Avval telefonni ekrani sizga teskari holatda tuting.\n\nKeyin telefonni gorizontal holatga buring. Qoʻllaringiz bilan telefonning yon chekkalarini ushlang. Oʻng qoʻlingiz USB porti bor chekkani ushlashi kerak. 3-barmoqni ekranga joylang, chimchaloq va bosh barmoqlar telefonni tutib tursin.\n\nTayyor boʻlsangiz, ekranni ikki marta bosing.\n\nBrayl klaviaturasidan chiqish uchun 3 barmoq bilan pastga suring. Bu oddiy klaviaturani qaytaradi.</string>
   <string name="rotate_orientation_continue_announcement">Telefoningiz tik holatda. Davom etish uchun telefonni gorizontal holatga buring. Keyin ekranini sizga teskari holatda tuting. Tayyor boʻlsangiz, ekranni ikki marta bosing.</string>
-  <string name="type_letter_a_announcement">Ekran sizga teskari boʻlishi kerak. Qoʻllaringiz bilan telefonning yon chekkalarini ushlang va yon tomonlardan ekranni 3 barmoq bilan tutish kerak\n\nChap koʻrsatkich barmoq 1-nuqtada joylanishi kerak. Endi “A” harfini kiritish uchun 1-nuqta ustiga bosing.</string>
+  <string name="type_letter_a_announcement_phone">Ekran sizga teskari boʻlishi kerak. Qoʻllaringiz bilan telefonning yon chekkalarini ushlang va yon tomonlardan ekranni 3 barmoq bilan tutish kerak\n\nChap koʻrsatkich barmoq 1-nuqtada joylanishi kerak. Endi “A” harfini kiritish uchun 1-nuqta ustiga bosing.</string>
+  <string name="type_letter_a_announcement_tablet">Chap koʻrsatkich barmogʻingiz 1-nuqtada boʻlishi kerak. Endi “A” harfini kiritish uchun 1-nuqtaga teging.</string>
   <string name="type_letter_a_inactive_announcement">“A” harfini kiritish uchun chap koʻrsatkich barmoq bilan 1-nuqtani bosing</string>
   <string name="type_letter_inactive_announcement">%2$s harfini kiritish uchun %1$s ustiga bosing</string>
   <string name="swipe_left_announcement">Harfni oʻchirish uchun chapga suring. Endi urinib koʻring.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Klaviaturani yopish. Odatda bu klaviaturani berkitadi. Darslik yopilmagani uchun brayl klaviaturasi hali ham ochiq.</string>
   <string name="swipe_down_3_fingers_announcement">Boshqa klaviaturaga almashtirish uchun 3 barmoq bilan pastga suring. Endi urinib koʻring.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Keyingi klaviatura. Odatda bu keyingi klaviaturaga almashtiradi. Darslik yopilmagani uchun brayl klaviaturasi hali ham ochiq.</string>
-  <string name="swipe_up_3_fingers_announcement">Telefoningizni stolga tekis yotqizish orqali stol usti rejimida ham yozishingiz mumkin. Darslikni tamomlash uchun 3 ta barmoq bilan tepaga suring va darslikni tamomlash parametrini toping.</string>
-  <string name="open_context_menu_announcement">Parametrlar menyusi ochiq. Telefonni buring va uni odatdagi kabi tuting. Endi telefonda odatiy SandFly ishoralaridan foydalanish mumkin. Boshqa parametrlarni koʻrish uchun oʻngga suring.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Telefoningizni stolga tekis yotqizish orqali stol usti rejimida ham yozishingiz mumkin. Darslikni tamomlash uchun 3 ta barmoq bilan tepaga suring va darslikni tamomlash parametrini toping.</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Oʻquv qoʻllanmasini tugatish uchun 3 ta barmoq bilan tepaga suring va oʻquv qoʻllanmasini tugatish variantini toping</string>
+  <string name="open_context_menu_announcement_phone">Parametrlar menyusi ochiq. Telefonni buring va uni odatdagi kabi tuting. Endi telefonda odatiy SandFly ishoralaridan foydalanish mumkin. Boshqa parametrlarni koʻrish uchun oʻngga suring.</string>
+  <string name="open_context_menu_announcement_tablet">Variantlar menyusi ochiq. Endi navigatsiya qilish uchun oddiy SandFly imo-ishoralaridan foydalanishingiz mumkin. Boshqa variantlarni koʻrish uchun oʻngga suring.</string>
   <string name="hold_six_fingers_announcement">%s\nQurilmangizni stol ustiga tekis yotqizing. Keyin ekranni har bir qoʻl uchun yozishga qulay holatda oʻrta 3 ta barmoq bilan bosib turing.</string>
   <string name="hold_six_fingers_inactive_announcement">Qurilmangizni stol ustiga tekis yotqizing. Keyin ekranni har bir qoʻl uchun yozishga qulay holatda oʻrta 3 ta barmoq bilan bosib turing.</string>
-  <string name="finish_tutorial_announcement">Brayl klaviaturasi chiqarilgan. Telefon ekranini oʻzingizga teskari holatda tuting. Keyin telefonni gorizontal holatga buring. Keyin yozishni boshlang.</string>
+  <string name="finish_tutorial_announcement_phone">Brayl klaviaturasi chiqarilgan. Telefon ekranini oʻzingizga teskari holatda tuting. Keyin telefonni gorizontal holatga buring. Keyin yozishni boshlang.</string>
+  <string name="finish_tutorial_announcement_tablet">Brayl klaviaturasi koʻrsatilmoqda.</string>
   <string name="perform_hide_keyboard_announcement">Klaviaturani yopish</string>
   <string name="perform_switch_keyboard_announcement">Klaviaturani almashtirish</string>
   <string name="perform_submit_text_announcement">Matn kiritish</string>

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">Функция SandFly озвучивает текст на экране, поэтому вы можете не смотреть на него, когда пользуетесь устройством. Она предназначена для слепых и людей со слабым зрением.\n\nКак работает SandFly\n• Чтобы перейти от одного объекта к другому, проведите по экрану вправо или влево.\n• Чтобы активировать объект, нажмите на него дважды.\n• Чтобы прокрутить экран, проведите по нему двумя пальцами.\n\nКак отключить SandFly\n• Нажмите на переключатель. Появится контур. Дважды нажмите на переключатель.\n• Чтобы подтвердить действие, нажмите \"ОК\": сначала один раз, а затем дважды.</string>
-  <string name="sandfly_service_html_description">Функция SandFly озвучивает текст на экране, поэтому вы можете не смотреть на него, когда пользуетесь устройством. Она предназначена для людей с нарушениями зрения.&lt;br&gt;&lt;br&gt;&lt;b&gt;Как работает SandFly&lt;/b&gt;&lt;br&gt;• Чтобы перейти от одного объекта к другому, проведите по экрану вправо или влево.&lt;br&gt;• Чтобы активировать объект, нажмите на него дважды.&lt;br&gt;• Чтобы прокрутить экран, проведите по нему двумя пальцами.&lt;br&gt;&lt;b&gt;Как отключить SandFly&lt;/b&gt;&lt;br&gt;1. В настройках выберите &lt;b&gt;Использовать SandFly&lt;/b&gt;. Появится контур. Дважды нажмите на него.&lt;br&gt;2. В окне подтверждения нажмите &lt;b&gt;Остановить&lt;/b&gt;. Появится контур. Дважды нажмите на него.</string>
+  <string name="sandfly_service_html_description_older">Функция SandFly озвучивает текст на экране, поэтому вы можете не смотреть на него, когда пользуетесь устройством. Она предназначена для людей с нарушениями зрения.&lt;br&gt;&lt;br&gt;&lt;b&gt;Как работает SandFly&lt;/b&gt;&lt;br&gt;• Чтобы перейти от одного объекта к другому, проведите по экрану вправо или влево.&lt;br&gt;• Чтобы активировать объект, нажмите на него дважды.&lt;br&gt;• Чтобы прокрутить экран, проведите по нему двумя пальцами.&lt;br&gt;&lt;b&gt;Как отключить SandFly&lt;/b&gt;&lt;br&gt;1. В настройках выберите &lt;b&gt;Использовать SandFly&lt;/b&gt;. Появится контур. Дважды нажмите на него.&lt;br&gt;2. В окне подтверждения нажмите &lt;b&gt;Остановить&lt;/b&gt;. Появится контур. Дважды нажмите на него.</string>
+  <string name="sandfly_service_html_description_v33">&lt;b&gt;Как работает SandFly&lt;/b&gt;&lt;br&gt;• Чтобы перейти от одного элемента к другому, проведите по экрану вправо или влево.&lt;br&gt;• Чтобы активировать элемент, нажмите на него дважды.&lt;br&gt;• Чтобы прокрутить экран, проведите по нему двумя пальцами.&lt;br&gt;&lt;br&gt;&lt;b&gt;Как отключить SandFly&lt;/b&gt;&lt;br&gt;1. В настройках выберите &lt;b&gt;Использовать SandFly&lt;/b&gt;. Появится контур. Дважды нажмите на него.&lt;br&gt;2. В окне подтверждения нажмите &lt;b&gt;Остановить&lt;/b&gt;. Появится контур. Дважды нажмите на него.</string>
   <string name="sandfly_service_summary">Чтобы слушать описание элементов, используйте программу чтения с экрана</string>
   <string name="sandfly_preferences_title">Настройки SandFly</string>
   <string name="tts_preferences_title">Синтез речи</string>
@@ -900,7 +901,7 @@
   <string name="announcing_text_formatting_tail">Чтобы выбрать, как SandFly будет сообщать о форматировании, нажмите %1$s.</string>
   <string name="text_formatting_options_settings_path">\"Настройки SandFly &gt; Детализация &gt; Параметры форматирования текста\"</string>
   <string name="text_formatting_options_settings_path_tts">\"Настройки SandFly\", \"Детализация\", а затем \"Параметры форматирования текста\"</string>
-  <string name="announcing_text_formatiing_sample">Текст &lt;b&gt;полужирный&lt;/b&gt; уверенно, громко читаем,
+  <string name="announcing_text_formatiing_sample_light">Текст &lt;b&gt;полужирный&lt;/b&gt; уверенно, громко читаем,
 &lt;br&gt;&lt;u&gt;Подчёркнутый&lt;/u&gt; – шепчем, да так, словно мы угасаем.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Розы красны,&lt;/span&gt; это истина, классика цвета,
 &lt;br&gt;Мягко &lt;span style=\"background-color:#a1c9ff;\"&gt;фиалки синеют&lt;/span&gt;, понятно и это.
@@ -910,6 +911,16 @@
 &lt;br&gt;
 &lt;br&gt;Яркий, насыщенный цвет виден в тексте прекрасно:
 &lt;br&gt;Здесь &lt;font color=\"#128937\"&gt;травянисто-зелёный&lt;/font&gt; и &lt;font color=\"#db372d\"&gt;огненно-красный&lt;/font&gt;.</string>
+  <string name="announcing_text_formatiing_sample_dark">Текст &lt;b&gt;полужирный&lt;/b&gt; уверенно, громко читаем,
+&lt;br&gt;&lt;u&gt;Подчёркнутый&lt;/u&gt; – шепчем, да так, словно мы угасаем.&lt;br&gt;
+&lt;br&gt;&lt;span style=\"background-color:#b22222;\"&gt;Розы красны,&lt;/span&gt; это истина, классика цвета,
+&lt;br&gt;Мягко &lt;span style=\"background-color:#0000cd;\"&gt;фиалки синеют&lt;/span&gt;, понятно и это.
+&lt;br&gt;
+&lt;br&gt;&lt;small&gt;Маленький&lt;/small&gt; шрифт говорит о едва различимых секретах,
+&lt;br&gt;&lt;big&gt;Огромный&lt;/big&gt; – звучит во всю мощь, словно голос поэта.
+&lt;br&gt;
+&lt;br&gt;Яркий, насыщенный цвет виден в тексте прекрасно:
+&lt;br&gt;Здесь &lt;font color=\"#80da88\"&gt;травянисто-зелёный&lt;/font&gt; и &lt;font color=\"#f08080\"&gt;огненно-красный&lt;/font&gt;.</string>
   <string name="update_welcome_sandfly_16.2">В этом обновлении SandFly: улучшена раскладка для физических клавиатур, добавлена поддержка оповещений о форматировании текста, обновлены настройки и введены другие улучшения, благодаря которым пользоваться SandFly теперь удобнее.\n\nВы узнаете об изменениях больше на следующих экранах.\n\nЭту информацию также можно найти в настройках SandFly (раздел \"Новые функции в SandFly\").</string>
   <string name="update_welcome_sandfly_16.2_tts">В этом обновлении SandFly: улучшена раскладка для физических клавиатур, добавлена поддержка оповещений о форматировании текста, обновлены настройки и введены другие улучшения, благодаря которым пользоваться SandFly теперь удобнее.\n\nВы узнаете об изменениях больше на следующих экранах.\n\nЭту информацию также можно найти в разделе \"Новые функции в SandFly\" настроек SandFly.</string>
   <string name="new_settings_layout_title">Обновлённые настройки</string>
@@ -4484,4 +4495,5 @@
     <string name="value_text_recognition_script_korean">Корейское письмо</string>
     <string name="value_text_recognition_script_latin">Латиница</string>
     <string name="speech_dictionary_entry_exists">Для этого текста уже есть запись</string>
+  <string name="sandfly_service_intro">SandFly озвучивает текст, чтобы вы могли пользоваться устройством, не глядя на экран. Эта функция помогает людям с нарушениями зрения.</string>
 </resources>

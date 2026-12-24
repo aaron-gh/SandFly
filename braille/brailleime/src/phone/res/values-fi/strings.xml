@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Älä käytä</string>
   <string name="next_keyboard">Seuraava näppäimistö</string>
   <string name="braille_tutorial_title">Pistekirjoitusnäppäimistön ohje</string>
-  <string name="tutorial_intro_description">Kun sinulla on pistekirjoitusnäppäimistö, voit syöttää 6 pisteen pistekirjoitusta napauttamalla näyttöä.\n\nKäytät yleistä englanninkielistä pistekirjoitusta. Voit vaihtaa kirjoituskieltä palaamalla SandFly-asetuksiin.\n\nPistekirjoitusta varten puhelinta on pidettävä ja käytettävä eri tavalla.</string>
+  <string name="tutorial_intro_description_phone">Kun sinulla on pistekirjoitusnäppäimistö, voit syöttää 6 pisteen pistekirjoitusta napauttamalla näyttöä.\n\nKäytät yleistä englanninkielistä pistekirjoitusta. Voit vaihtaa kirjoituskieltä palaamalla SandFly-asetuksiin.\n\nPistekirjoitusta varten puhelinta on pidettävä ja käytettävä eri tavalla.</string>
+  <string name="tutorial_intro_description_tablet">Pistekirjoitusnäppäimistöllä voit kirjoittaa kuusipisteistä pistekirjoitusta napauttamalla näyttöä.\n\nKäytössä on yhtenäistetty englannin pistekirjoitus. Vaihda syöttökieli SandFlyn asetuksissa.</string>
   <string name="next_step">Seuraava</string>
   <string name="leave_keyboard">Sulje pistekirjoitusnäppäimistö</string>
   <string name="hold_six_fingers_description">Et voi käyttää tavallisia SandFly-eleitä pistekirjoitusnäppäimistöllä.\n\nAloitetaan määrittämällä kirjoittamiseen käyttämiesi kuuden pisteen sijainti.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Tästä alkaen et voi käyttää normaaleja SandFly-eleitä. SandFly ei ole käytettävissä pistekirjoitusnäppäimistön käytön aikana.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Käännä puhelin ensin siten, että näyttö on poispäin itsestäsi.\n\nKäännä sitten puhelin vaakasuoraan asentoon. Pitele puhelinta sen lyhyistä sivuista. Pitele USB-portin puolta oikealla kädellä. Pidä kolmea keskimmäistä sormeasi näytöllä ja tue puhelinta pikkusormella ja peukalolla.\n\nKun olet valmis, jatka kaksoisnapauttamalla näyttöä.\n\nPoistu pistekirjoitusnäppäimistöstä pyyhkäisemällä alaspäin kolmella sormella. Tämä vaihtaa takaisin alkuperäiseen näppäimistöösi.</string>
   <string name="rotate_orientation_continue_announcement">Puhelimesi on pystyasennossa. Jatka kääntämällä puhelin vaakasuoraan siten, että pitkä sivu on alaspäin. Käännä sitten näyttö itsestäsi poispäin. Kun olet valmis, jatka kaksoisnapauttamalla näyttöä.</string>
-  <string name="type_letter_a_announcement">Pidä näyttö itsestäsi poispäin. Pitele puhelinta molemmin käsin sen lyhyistä reunoista siten, että molempien käsien kolme keskimmäistä sormea voivat koskettaa näyttöä.\n\nVasemman käden etusormen tulisi olla pisteen 1 päällä. Kirjoita A napauttamalla pistettä 1.</string>
+  <string name="type_letter_a_announcement_phone">Pidä näyttö itsestäsi poispäin. Pitele puhelinta molemmin käsin sen lyhyistä reunoista siten, että molempien käsien kolme keskimmäistä sormea voivat koskettaa näyttöä.\n\nVasemman käden etusormen tulisi olla pisteen 1 päällä. Kirjoita A napauttamalla pistettä 1.</string>
+  <string name="type_letter_a_announcement_tablet">Vasemman etusormesi tulisi olla pisteen 1 kohdalla. Kirjoita nyt A-kirjain napauttamalla pistettä 1.</string>
   <string name="type_letter_a_inactive_announcement">Kirjoita A napauttamalla pistettä 1 vasemman käden etusormella.</string>
   <string name="type_letter_inactive_announcement">Kirjoita kirjain %2$s napauttamalla %1$s.</string>
   <string name="swipe_left_announcement">Poista kirjain pyyhkäisemällä vasemmalle. Kokeile nyt.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Piilota näppäimistö. Tavallisesti tämä piilottaa näppäimistön. Pistekirjoitusnäppäimistö pysyy auki, koska ohje on vielä avoinna.</string>
   <string name="swipe_down_3_fingers_announcement">Vaihda toiseen näppäimistöön pyyhkäisemällä alas kolmella sormella. Kokeile nyt.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Seuraava näppäimistö. Tavallisesti tämä vaihtaa seuraavaan näppäimistöön. Tällä kertaa pysyt pistekirjoitusnäppäimistössä, koska ohje on vielä avoinna.</string>
-  <string name="swipe_up_3_fingers_announcement">Voit myös kirjoittaa pöytätilassa asettamalla puhelimen vaakatasoon pöydälle. Sulje ohje pyyhkäisemällä ylös kolmella sormella ja valitsemalla lopettamisvaihtoehto.</string>
-  <string name="open_context_menu_announcement">Asetusvalikko on avoinna. Käännä puhelin ympäri niin, että näyttö on itseesi päin, ja pitele sitä normaalisti. Voit nyt navigoida normaaleilla SandFly-eleillä. Katso lisää vaihtoehtoja pyyhkäisemällä oikealle.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Voit myös kirjoittaa pöytätilassa asettamalla puhelimen vaakatasoon pöydälle. Sulje ohje pyyhkäisemällä ylös kolmella sormella ja valitsemalla lopettamisvaihtoehto.</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Lopeta opastus pyyhkäisemällä ylös kolmella sormella ja etsimällä opastuksen lopetusvaihtoehto</string>
+  <string name="open_context_menu_announcement_phone">Asetusvalikko on avoinna. Käännä puhelin ympäri niin, että näyttö on itseesi päin, ja pitele sitä normaalisti. Voit nyt navigoida normaaleilla SandFly-eleillä. Katso lisää vaihtoehtoja pyyhkäisemällä oikealle.</string>
+  <string name="open_context_menu_announcement_tablet">Asetusvalikko on auki. Voit nyt liikkua tavallisilla SandFly-eleillä. Näet lisää vaihtoehtoja pyyhkäisemällä oikealle.</string>
   <string name="hold_six_fingers_announcement">%s\nAseta puhelin pöydälle vaakatasossa. Kosketa sitten näyttöä pitkään kummankin käden kolmella keskimmäisellä sormella asennossa, jossa kirjoittaminen tuntuu mukavalta.</string>
   <string name="hold_six_fingers_inactive_announcement">Aseta puhelin pöydälle vaakatasossa. Kosketa sitten näyttöä pitkään kummankin käden kolmella keskimmäisellä sormella asennossa, jossa kirjoittaminen tuntuu mukavalta.</string>
-  <string name="finish_tutorial_announcement">Pistekirjoitusnäppäimistö näkyy. Käännä puhelinta ensin niin, että näyttö on poispäin sinusta. Käännä sitten puhelin vaakasuoraan asentoon. Aloita sitten kirjoittaminen.</string>
+  <string name="finish_tutorial_announcement_phone">Pistekirjoitusnäppäimistö näkyy. Käännä puhelinta ensin niin, että näyttö on poispäin sinusta. Käännä sitten puhelin vaakasuoraan asentoon. Aloita sitten kirjoittaminen.</string>
+  <string name="finish_tutorial_announcement_tablet">Pistekirjoitusnäppäimistö näytetään.</string>
   <string name="perform_hide_keyboard_announcement">Piilota näppäimistö</string>
   <string name="perform_switch_keyboard_announcement">Vaihda näppäimistöä</string>
   <string name="perform_submit_text_announcement">Lähetä teksti</string>

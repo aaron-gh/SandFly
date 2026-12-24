@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Ne koristi</string>
   <string name="next_keyboard">Sledeća tastatura</string>
   <string name="braille_tutorial_title">Vodič za tastaturu sa Brajevom azbukom</string>
-  <string name="tutorial_intro_description">Uz tastaturu sa Brajevom azbukom možete da dodirnete ekran da biste uneli Brajev znak od 6 tačaka.\n\nKoristite jedinstvenu Brajevu azbuku za engleski. Da biste promenili jezik za unos teksta, idite u podešavanja SandFly-a.\n\nDa biste unosili Brajeve znakove, morate da držite i koristite telefon drugačije.</string>
+  <string name="tutorial_intro_description_phone">Uz tastaturu sa Brajevom azbukom možete da dodirnete ekran da biste uneli Brajev znak od 6 tačaka.\n\nKoristite jedinstvenu Brajevu azbuku za engleski. Da biste promenili jezik za unos teksta, idite u podešavanja SandFly-a.\n\nDa biste unosili Brajeve znakove, morate da držite i koristite telefon drugačije.</string>
+  <string name="tutorial_intro_description_tablet">Sa tastaturom na Brajevom azbuku, možete da dodirnete ekran da biste uneli Brajevu azbuku sa 6 tačaka.\n\nKoristite objedinjenu englesku Brajevu azbuku. Da biste promenili jezik unosa, idite na SandFly podešavanja.</string>
   <string name="next_step">Dalje</string>
   <string name="leave_keyboard">Zatvori tastaturu sa Brajevom azbukom</string>
   <string name="hold_six_fingers_description">Nećete moći da koristite standardne SandFly pokrete na tastaturi sa Brajevom azbukom.\n\nDa biste započeli, podesite položaj 6 tačaka za korišćenje Brajeve azbuke pri unosu teksta.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Od sada više nećete moći da koristite uobičajene SandFly pokrete. SandFly nije dostupan kada koristite tastaturu sa Brajevom azbukom.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Prvo okrenite telefon tako da je ekran okrenut od vas.\n\nZatim rotirajte telefon horizontalno u vodoravan položaj. Ruke bi trebalo da obuhvataju kratke krajeve telefona. Desna ruka bi trebalo da drži kraj sa USB portom. Položite srednja 3 prsta na ekran i pridržavajte telefon pomoću malog prsta i palca.\n\nKada budete spremni, dvaput dodirnite ekran da biste nastavili.\n\nDa biste zatvorili tastaturu sa Brajevom azbukom, prevucite nadole prema tlu pomoću 3 prsta. Time se vraćate na prvobitnu tastaturu.</string>
   <string name="rotate_orientation_continue_announcement">Telefon je u vertikalnom položaju. Da biste nastavili, rotirajte telefon horizontalno tako da duža strana bude na dnu. Zatim okrenite ekran tako da bude okrenut od vas. Kada budete spremni, dvaput dodirnite ekran da biste nastavili.</string>
-  <string name="type_letter_a_announcement">Neka ekran ostane okrenut od vas. Držite telefon obema rukama za kratke ivice telefona tako da srednja 3 prsta svake ruke mogu da dodirnu ekran.\n\nLevi kažiprst bi trebalo da bude na 1. tački. Sada dodirnite 1. tačku da biste uneli slovo A.</string>
+  <string name="type_letter_a_announcement_phone">Neka ekran ostane okrenut od vas. Držite telefon obema rukama za kratke ivice telefona tako da srednja 3 prsta svake ruke mogu da dodirnu ekran.\n\nLevi kažiprst bi trebalo da bude na 1. tački. Sada dodirnite 1. tačku da biste uneli slovo A.</string>
+  <string name="type_letter_a_announcement_tablet">Vaš levi kažiprst bi trebalo da bude na tački 1. Sada dodirnite tačku 1 da biste otkucali slovo „A“.</string>
   <string name="type_letter_a_inactive_announcement">Dodirnite 1. tačku levim kažiprstom da biste uneli slovo A.</string>
   <string name="type_letter_inactive_announcement">Dodirnite %1$s da biste uneli slovo %2$s</string>
   <string name="swipe_left_announcement">Da biste izbrisali slovo, prevucite ulevo. Isprobajte.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Sakrij tastaturu. Ovo će obično sakriti tastaturu. Tastatura sa Brajevom azbukom će ostati otvorena zato što ste još uvek u vodiču.</string>
   <string name="swipe_down_3_fingers_announcement">Da biste prešli na drugu tastaturu, prevucite nadole pomoću 3 prsta. Isprobajte.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Sledeća tastatura. Ovim se obično prelazi na sledeću tastaturu. Ovaj put ostajete na tastaturi sa Brajevom azbukom zato što ste još uvek u vodiču.</string>
-  <string name="swipe_up_3_fingers_announcement">Možete i da unosite tekst u stonom režimu tako što ćete postaviti telefon ravno na sto. Da biste dovršili vodič, prevucite nagore pomoću 3 prsta i pronađite opciju Dovrši vodič</string>
-  <string name="open_context_menu_announcement">Meni sa opcijama je otvoren. Obrnite telefon tako da je okrenut ka vama i držite ga normalno. Sada možete da koristite uobičajene SandFly pokrete za kretanje. Prevucite udesno da biste videli još opcija.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Možete i da unosite tekst u stonom režimu tako što ćete postaviti telefon ravno na sto. Da biste dovršili vodič, prevucite nagore pomoću 3 prsta i pronađite opciju Dovrši vodič</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Da biste završili vodič, prevucite nagore sa 3 prsta i pronađite opciju za završetak vodiča</string>
+  <string name="open_context_menu_announcement_phone">Meni sa opcijama je otvoren. Obrnite telefon tako da je okrenut ka vama i držite ga normalno. Sada možete da koristite uobičajene SandFly pokrete za kretanje. Prevucite udesno da biste videli još opcija.</string>
+  <string name="open_context_menu_announcement_tablet">Meni opcija je otvoren. Sada možete da koristite uobičajene SandFly pokrete za navigaciju. Prevucite udesno da biste videli više opcija.</string>
   <string name="hold_six_fingers_announcement">%s\nPostavite uređaj ravno na sto. Zatim dodirnite i zadržite ekran pomoću srednja 3 prsta obe ruke u položaju za unos teksta koji vam je udoban.</string>
   <string name="hold_six_fingers_inactive_announcement">Postavite uređaj ravno na sto. Zatim dodirnite i zadržite ekran pomoću srednja 3 prsta obe ruke u položaju za unos teksta koji vam je udoban.</string>
-  <string name="finish_tutorial_announcement">Prikazuje se tastatura sa Brajevom azbukom. Okrenite telefon tako da je ekran okrenut od vas. Rotirajte telefon horizontalno u vodoravan položaj. Zatim počnite sa unosom teksta.</string>
+  <string name="finish_tutorial_announcement_phone">Prikazuje se tastatura sa Brajevom azbukom. Okrenite telefon tako da je ekran okrenut od vas. Rotirajte telefon horizontalno u vodoravan položaj. Zatim počnite sa unosom teksta.</string>
+  <string name="finish_tutorial_announcement_tablet">Prikazuje se tastatura sa Brajevom azbukom.</string>
   <string name="perform_hide_keyboard_announcement">Sakrij tastaturu</string>
   <string name="perform_switch_keyboard_announcement">Pređite na drugu tastaturu</string>
   <string name="perform_submit_text_announcement">Pošaljite tekst</string>

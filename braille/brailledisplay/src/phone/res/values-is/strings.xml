@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Sýna alltaf þessi skilaboð þegar skjátextar eru í boði</string>
   <string name="bd_usb_connect_dialog_title">Blindraletursskjár tengdur við USB</string>
   <string name="bd_usb_connect_dialog_message">Rafhlaðan í „%s“ hleður blindraletursskjáinn.\n\nEf þú þarft að skipta yfir í Bluetooth skaltu aftengja USB eða USB-fjöltengi og fara í „SandFly-stillingar &gt; Blindraletursskjár“.</string>
-  <string name="bd_device">sími</string>
+  <string name="bd_device_phone">sími</string>
+  <string name="bd_device_tablet">spjaldtölva</string>
   <string name="bd_battery_low_dialog_title">Lítil rafhleðsla á %s</string>
   <string name="bd_battery_low_dialog_message">Rafhlaðan í „%s“ hleður blindraletursskjáinn.\n\nTil að spara rafhlöðu:\n\n
     1. Opnaðu stillingar blindraletursskjás\n

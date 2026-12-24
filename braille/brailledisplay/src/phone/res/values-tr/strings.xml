@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Altyazılar mevcut olduğunda bu mesajı her zaman göster</string>
   <string name="bd_usb_connect_dialog_title">Braille ekran, USB\'ye bağlandı</string>
   <string name="bd_usb_connect_dialog_message">Braille ekranınız %s cihazınızın pil gücü ile şarj oluyor.\n\nBluetooth\'a geçmeniz gerekiyorsa USB\'nizin veya USB çoğaltıcınızın bağlantısını kesin ve SandFly ayarları &gt; Braille ekran bölümüne gidin.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">%s pil düzeyi düşük</string>
   <string name="bd_battery_low_dialog_message">Braille ekranınız %s cihazınızın pil gücü ile şarj oluyor.\n\nPilden tasarruf etmek için:\n\n
     1. Braille ekran ayarlarına gidin\n

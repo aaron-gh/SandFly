@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">不使用</string>
   <string name="next_keyboard">下一個鍵盤</string>
   <string name="braille_tutorial_title">點字鍵盤教學課程</string>
-  <string name="tutorial_intro_description">有了點字鍵盤，只需輕按螢幕即可輸入 6 個點的點字。\n\n你正在使用統一英文點字。如要切換輸入語言，請前往 SandFly 設定。\n\n輸入點字時，手機的拿法及使用方式會有所不同。</string>
+  <string name="tutorial_intro_description_phone">有了點字鍵盤，只需輕按螢幕即可輸入 6 個點的點字。\n\n你正在使用統一英文點字。如要切換輸入語言，請前往 SandFly 設定。\n\n輸入點字時，手機的拿法及使用方式會有所不同。</string>
+  <string name="tutorial_intro_description_tablet">使用點字鍵盤時，你可以輕按螢幕輸入 6 點點字。\n\n你正在使用統一英文點字。如要切換輸入語言，請前往 SandFly 設定。</string>
   <string name="next_step">下一步</string>
   <string name="leave_keyboard">離開點字鍵盤</string>
   <string name="hold_six_fingers_description">標準嘅 SandFly 手勢唔可以同點字鍵盤一齊用。\n\n如果要開始使用，請設定 6 個輸入點字嘅位置。</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">由宜家開始，你用唔到標準嘅 SandFly 手勢，SandFly 功能唔可以同點字鍵盤一齊用。\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">首先轉一轉手機方向，令到螢幕向外。\n\n然後水平旋轉打橫部手機，你對手應該拎住手機較短嗰兩邊，右手應該拎住有 USB 連接埠嗰邊。將中間 3 隻手指放喺螢幕上面，然後用手指尾同手指公固定手機。\n\n準備好之後，喺螢幕上面㩒兩下就可以去下一個步驟。\n\n用 3 隻手指向下掃就可以離開點字鍵盤，咁樣就會轉返去原本用嘅鍵盤。</string>
   <string name="rotate_orientation_continue_announcement">手機宜家係垂直，如果要繼續操作，請水平旋轉部手機，長嗰邊喺底，然後轉一轉手機方向，令到螢幕向外，準備好之後，喺螢幕上面㩒兩下就可以去下一個步驟。</string>
-  <string name="type_letter_a_announcement">將手機螢幕向外，用雙手拎住手機較短嗰兩邊，令到中間 3 隻手指可以掂到螢幕。\n\n左手食指嘅位置應該喺點 1 上面，現在，㩒一下點 1 就可以輸入字母「A」。</string>
+  <string name="type_letter_a_announcement_phone">將手機螢幕向外，用雙手拎住手機較短嗰兩邊，令到中間 3 隻手指可以掂到螢幕。\n\n左手食指嘅位置應該喺點 1 上面，現在，㩒一下點 1 就可以輸入字母「A」。</string>
+  <string name="type_letter_a_announcement_tablet">你的左手食指應放在點 1 上。現在，輕按點 1 輸入字母「A」。</string>
   <string name="type_letter_a_inactive_announcement">用左手食指㩒一下點 1 就可以輸入「A」。</string>
   <string name="type_letter_inactive_announcement">㩒一下點 %1$s 就可以輸入 %2$s</string>
   <string name="swipe_left_announcement">如果要刪除某個字母，請向左掃，宜家試下啦。</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">隱藏鍵盤，咁樣通常就可以隱藏鍵盤，不過你宜家仲係上緊教學課程，所以點字鍵盤會繼續開住。</string>
   <string name="swipe_down_3_fingers_announcement">如果要轉去其他鍵盤，請用 3 隻手指向下掃，宜家試下啦。</string>
   <string name="swipe_down_3_fingers_completed_announcement">下一個鍵盤，咁樣通常就可以轉去下一個鍵盤，不過你宜家仲係上緊教學課程，所以點字鍵盤會繼續顯示，唔會轉去其他鍵盤。</string>
-  <string name="swipe_up_3_fingers_announcement">你亦可以將手機平放喺枱面，喺桌面模式下輸入點字。如果要結束教學課程，只要 3 隻手指向上掃，就會搵到 [結束教學課程] 選項</string>
-  <string name="open_context_menu_announcement">開咗選項選單。請將手機轉返去向住自己嘅方向，同埋用平常嘅方式拎手機。你宜家可以用標準嘅 SandFly 手勢嚟用部手機，向右掃就可以睇到多啲選項。</string>
+  <string name="swipe_up_3_fingers_announcement_phone">你亦可以將手機平放喺枱面，喺桌面模式下輸入點字。如果要結束教學課程，只要 3 隻手指向上掃，就會搵到 [結束教學課程] 選項</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">如要完成教學，請用 3 隻手指向上滑動，然後找出完成教學的選項</string>
+  <string name="open_context_menu_announcement_phone">開咗選項選單。請將手機轉返去向住自己嘅方向，同埋用平常嘅方式拎手機。你宜家可以用標準嘅 SandFly 手勢嚟用部手機，向右掃就可以睇到多啲選項。</string>
+  <string name="open_context_menu_announcement_tablet">選項選單已開啟。現在您可以使用常規 SandFly 手勢進行導覽。向右滑動可查看更多選項。</string>
   <string name="hold_six_fingers_announcement">%s\n請將裝置平放喺枱面。然後用雙手中間 3 隻手指喺螢幕上面㩒住方便你輸入點字嘅位置。</string>
   <string name="hold_six_fingers_inactive_announcement">請將裝置平放喺枱面。然後用雙手中間 3 隻手指喺螢幕上面㩒住方便你輸入點字嘅位置。</string>
-  <string name="finish_tutorial_announcement">顯示緊點字鍵盤。轉一轉手機方向，令到螢幕向外。水平旋轉打橫部手機，然後開始打字。</string>
+  <string name="finish_tutorial_announcement_phone">顯示緊點字鍵盤。轉一轉手機方向，令到螢幕向外。水平旋轉打橫部手機，然後開始打字。</string>
+  <string name="finish_tutorial_announcement_tablet">顯示點字鍵盤。</string>
   <string name="perform_hide_keyboard_announcement">隱藏鍵盤</string>
   <string name="perform_switch_keyboard_announcement">轉鍵盤</string>
   <string name="perform_submit_text_announcement">提交文字</string>

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">Wanneer SandFly aan is, verskaf dit gesproke terugvoer sodat jy jou toestel kan gebruik sonder om na die skerm te kyk. Dit kan nuttig wees vir mense wat blind of swaksiende is.\n\nNavigeer só met SandFly:\n• Swiep regs of links om tussen items te beweeg\n• Dubbeltik om ’n item te aktiveer\n• Sleep met twee vingers om te rollees\n\nSkakel SandFly só af:\n• Tik op die skakelaar. Jy sal ’n buitelyn sien. Dubbeltik op die skakelaar.\n• Tik op OK in die bevestigingboodskap. Dubbeltik dan op OK.</string>
-  <string name="sandfly_service_html_description"><![CDATA[Wanneer SandFly aan is, gee dit vir jou gesproke terugvoer sodat jy jou toestel kan gebruik sonder om na die skerm te kyk. SandFly is bedoel vir situasies of mense wat sukkel om die skerm te sien.<br><br><b>Gebruik SandFly só</b><br>• Swiep regs of links om tussen items te beweeg<br>• Dubbeltik om ’n item te aktiveer<br>• Sleep 2 vingers om te rollees<br><b>Skakel SandFly só af</b><br>1. Tik op <b>Gebruik SandFly</b> in Instellings. Daar sal ’n buitelyn wees. Dubbeltik daarop.<br>2. Tik op <b>Stop</b> in die bevestigingboodskap. Daar sal ’n buitelyn wees. Dubbeltik daarop.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[Wanneer SandFly aan is, gee dit vir jou gesproke terugvoer sodat jy jou toestel kan gebruik sonder om na die skerm te kyk. SandFly is bedoel vir situasies of mense wat sukkel om die skerm te sien.<br><br><b>Gebruik SandFly só</b><br>• Swiep regs of links om tussen items te beweeg<br>• Dubbeltik om ’n item te aktiveer<br>• Sleep 2 vingers om te rollees<br><b>Skakel SandFly só af</b><br>1. Tik op <b>Gebruik SandFly</b> in Instellings. Daar sal ’n buitelyn wees. Dubbeltik daarop.<br>2. Tik op <b>Stop</b> in die bevestigingboodskap. Daar sal ’n buitelyn wees. Dubbeltik daarop.]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>Gebruik SandFly só</b><br>• Swiep regs of links om tussen items te beweeg<br>• Dubbeltik om ’n item te aktiveer<br>• Sleep 2 vingers om te rollees<br><br><b>Skakel SandFly só af</b><br>1. Tik op <b>Gebruik SandFly</b> in Instellings. Daar sal ’n uiteensetting wees. Dubbeltik daarop.<br>2. Tik op <b>Stop</b> in die bevestigingboodskap. Daar sal ’n uiteensetting wees. Dubbeltik daarop.]]></string>
   <string name="sandfly_service_summary">Gebruik ’n skermleser om items hardop gesê te hoor</string>
   <string name="sandfly_preferences_title">SandFly-instellings</string>
   <string name="tts_preferences_title">Teks-na-spraak</string>
@@ -899,7 +900,7 @@
   <string name="announcing_text_formatting_tail">Jy kan na %1$s gaan as jy wil verander hoe geformateerde teks aangekondig word.</string>
   <string name="text_formatting_options_settings_path">SandFly-instellings &gt; Breedsprakigheid &gt; Teksformateringopsies</string>
   <string name="text_formatting_options_settings_path_tts">SandFly-instellings, dan Breedsprakigheid en dan Teksformateringopsies</string>
-  <string name="announcing_text_formatiing_sample">Hierdie teks is in &lt;b&gt;vetdruk&lt;/b&gt;, ’n kragtige uitroep,
+  <string name="announcing_text_formatiing_sample_light">Hierdie teks is in &lt;b&gt;vetdruk&lt;/b&gt;, ’n kragtige uitroep,
 &lt;br&gt;Die volgende is &lt;u&gt;onderstreep&lt;/u&gt;, ’n gefluister, sonder twyfel.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Rose is rooi&lt;/span&gt;, ’n ou bekende, dis waar,
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;Viooltjies is blou&lt;/span&gt;, maak die versie self klaar.
@@ -909,6 +910,7 @@
 &lt;br&gt;
 &lt;br&gt;Kleure is helder, hulle skiet en hulle spat,
 &lt;br&gt;Van &lt;font color=\"#db372d\"&gt;helderrooi&lt;/font&gt; tot &lt;font color=\"#128937\"&gt;appelgroen&lt;/font&gt;, elke kleur is ’n skat.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[Hierdie teks is <b>vet</b>, ’n selfversekerde kreet, <br>Hierdie is <u>onderstreep</u>, ’n fluistering so sag.<br> <br><span style="background-color:#b22222;">Rose is rooi</span>, ’n bekende gedig, <br><span style="background-color:#0000cd;">Viooltjies is blou</span>, ’n sagte kleur so mooi. <br> <br>Party is <small>klein</small>, soos geheime weggesteek, <br>En party is <big>reusagtig</big> en vul die hele ruimte. <br> <br>Kleure skep ’n lewendige prent, <br>Van <font color="#f08080">vuurrooi</font> tot <font color="#80da88">welige groen</font> wat saggies wieg.]]></string>
   <string name="update_welcome_sandfly_16.2">Hierdie SandFly-opdatering stel ’n nuwe “verbeterde sleutelkaart” vir fisiese sleutelborde, steun vir teksformateringaankondigings, en ’n herontwerpte instellingsuitleg bekend, saam met ander verbeterings om SandFly makliker te maak om te gebruik.\n\nJy sal op die volgende paar skerms meer inligting oor hierdie veranderinge kry.\n\nJy kan hierdie inligting later nagaan in SandFly-instellings &gt; Nuwe kenmerke in SandFly.</string>
   <string name="update_welcome_sandfly_16.2_tts">Hierdie SandFly-opdatering stel ’n nuwe “verbeterde sleutelkaart” vir fisiese sleutelborde, steun vir teksformateringaankondigings, en ’n herontwerpte instellingsuitleg bekend, saam met ander verbeterings om SandFly makliker te maak om te gebruik.\n\nJy sal op die volgende paar skerms meer inligting oor hierdie veranderinge kry.\n\nJy kan hierdie inligting later nagaan in SandFly-instellings en dan Nuwe kenmerke in SandFly.</string>
   <string name="new_settings_layout_title">Nuwe instellingsuitleg</string>
@@ -3374,4 +3376,5 @@
     <string name="shortcut_return_from_marker">Keer terug van merker</string>
     <string name="place_marker_no_return_position">Geen posisie om na terug te keer op hierdie skerm nie</string>
     <string name="place_marker_return_position_not_found">Posisie om na terug te keer nie gevind nie</string>
+  <string name="sandfly_service_intro">SandFly verskaf gesproke terugvoer sodat jy jou toestel kan gebruik sonder om na die skerm te kyk. SandFly kan nuttig wees vir mense wat sukkel om die skerm te sien.</string>
 </resources>

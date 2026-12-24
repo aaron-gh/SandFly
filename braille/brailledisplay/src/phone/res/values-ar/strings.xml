@@ -323,7 +323,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">عرض هذه الرسالة دائمًا عند توفُّر الترجمة والشرح</string>
   <string name="bd_usb_connect_dialog_title">‏جهاز العرض بلغة برايل متصل بمنفذ USB</string>
   <string name="bd_usb_connect_dialog_message">‏تشحن بطارية %s جهاز العرض بلغة برايل.\n\nإذا أردت الانتقال إلى البلوتوث، عليك فصل وحدة USB أو موزّع USB والانتقال إلى إعدادات SandFly &gt; جهاز عرض بلغة برايل.</string>
-  <string name="bd_device">الهاتف</string>
+  <string name="bd_device_phone">الهاتف</string>
+  <string name="bd_device_tablet">جهاز لوحي</string>
   <string name="bd_battery_low_dialog_title">طاقة البطارية منخفضة في %s</string>
   <string name="bd_battery_low_dialog_message">‏تشحن بطارية %s جهاز العرض بلغة برايل.\n\nلتوفير استهلاك البطارية، اتّبِع الخطوات التالية:\n\n
     1- انتقِل إلى إعدادات جهاز العرض بلغة برايل.\n

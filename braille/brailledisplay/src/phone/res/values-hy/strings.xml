@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Միշտ ցույց տալ այս հաղորդագրությունը, երբ ենթագրերը հասանելի են</string>
   <string name="bd_usb_connect_dialog_title">Բրայլյան էկրանը միացված է USB-ի միջոցով</string>
   <string name="bd_usb_connect_dialog_message">Ձեր սարքի (%s) մարտկոցը լիցքավորում է ձեր բրայլյան էկրանը։\n\nԵթե ձեզ անհրաժեշտ է միանալ Bluetooth-ին, անջատեք USB-ն կամ USB հանգույցը և անցեք SandFly-ի կարգավորումներ &gt; Բրայլյան էկրան։</string>
-  <string name="bd_device">հեռախոս</string>
+  <string name="bd_device_phone">հեռախոս</string>
+  <string name="bd_device_tablet">պլանշետ</string>
   <string name="bd_battery_low_dialog_title">Սարքի (%s) մարտկոցի լիցքը քիչ է</string>
   <string name="bd_battery_low_dialog_message">Ձեր սարքի (%s) մարտկոցը լիցքավորում է ձեր բրայլյան էկրանը։\n\nՄարտկոցի լիցքը խնայելու համար՝\n\n
     1. Անցեք բրայլյան էկրանի կարգավորումներ\n
