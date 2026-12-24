@@ -326,4 +326,23 @@ class ScriptBuilderCommandsTest {
       perms(Macros.If(Macros.Condition(listOf(Macros.Clause(Macros.KeyboardShown)))), Macros.EndIf),
     )
   }
+
+  @Test
+  fun macroPermissions_followTheValuesTested() {
+    fun permsOfTest(name: String): List<Set<ScriptPermission>> {
+      val condition = Macros.Condition(listOf(Macros.Clause(Macros.ValueIs(name, "text"))))
+      return listOf(
+          Macros.Macro("m", "", emptyList(), condition),
+          Macros.Macro("m", "", listOf(Macros.If(condition), Macros.EndIf)),
+          Macros.Macro("m", "", listOf(Macros.RepeatWhile(condition), Macros.EndRepeat)),
+          Macros.Macro("m", "", listOf(Macros.WaitUntil(condition))),
+        )
+        .map(ScriptRuntime::macroPermissions)
+        .distinct()
+    }
+    assertEquals(listOf(setOf(ScriptPermission.CLIPBOARD)), permsOfTest("clipboard"))
+    assertEquals(listOf(setOf(ScriptPermission.SCREEN)), permsOfTest("item"))
+    assertEquals(listOf(emptySet<ScriptPermission>()), permsOfTest("battery"))
+    assertEquals(listOf(emptySet<ScriptPermission>()), permsOfTest("kept"))
+  }
 }
