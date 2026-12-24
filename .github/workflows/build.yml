@@ -183,8 +183,9 @@ jobs:
   # shows instead of commits.
   #
   # The APK of each ABI goes to the sandfly-builds R2 bucket through the sandfly.dev Worker, whose
-  # update manifest (sandfly.dev/releases.json) the in-app updater reads first. The universal APKs go
-  # to the GitHub release, for manual installs and the updater of older builds.
+  # update manifest (sandfly.dev/releases.json) the in-app updater reads first. The GitHub release
+  # gets the universal APKs, for manual installs and the updater of older builds, and the APK of
+  # each ABI, for manual installs. The updater downloads APKs of one ABI only from sandfly.dev.
   publish:
     needs: build
     if: github.event_name == 'push'
@@ -277,7 +278,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          assets="sandfly.apk sandfly-wear.apk"
+          assets="sandfly.apk sandfly-wear.apk $(echo r2/*.apk)"
           if [ "$GITHUB_REF_TYPE" = tag ]; then
             tag=$GITHUB_REF_NAME
             gh release create "$tag" $assets --verify-tag --latest \

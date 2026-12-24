@@ -44,10 +44,17 @@ Each item links to the chapter of the user guide that describes it.
 
 ## Install SandFly
 
-SandFly is published on the [releases page](https://github.com/aaron-gh/SandFly/releases/latest). Each release has two APK files:
+SandFly is published on the [releases page](https://github.com/aaron-gh/SandFly/releases/latest). Each release has two APK files that install on any device:
 
 - `sandfly.apk` for phones, tablets and TVs.
 - `sandfly-wear.apk` for Wear OS watches.
+
+Development builds and releases after 0.8.0 also have a smaller APK for each processor type (ABI), with the native libraries of that ABI only:
+
+- `sandfly-arm64-v8a.apk`, `sandfly-armeabi-v7a.apk` and `sandfly-x86_64.apk` for phones, tablets and TVs.
+- `sandfly-wear-arm64-v8a.apk`, `sandfly-wear-armeabi-v7a.apk` and `sandfly-wear-x86_64.apk` for watches.
+
+Most phones use arm64-v8a. `adb shell getprop ro.product.cpu.abi` shows the ABI of a device. An APK for another ABI does not install.
 
 To install SandFly on a phone or tablet:
 
