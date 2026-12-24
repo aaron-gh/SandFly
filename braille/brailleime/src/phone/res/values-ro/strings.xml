@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Nu folosi</string>
   <string name="next_keyboard">Următoarea tastatură</string>
   <string name="braille_tutorial_title">Tutorial pentru tastatura Braille</string>
-  <string name="tutorial_intro_description">Cu tastatura Braille, poți atinge ecranul pentru a introduce caractere Braille cu șase puncte.\n\nFolosești Unified English Braille. Ca să schimbi limba de tastare, accesează setările SandFly.\n\nCa să tastezi în Braille, trebuie să ții și să folosești altfel telefonul.</string>
+  <string name="tutorial_intro_description_phone">Cu tastatura Braille, poți atinge ecranul pentru a introduce caractere Braille cu șase puncte.\n\nFolosești Unified English Braille. Ca să schimbi limba de tastare, accesează setările SandFly.\n\nCa să tastezi în Braille, trebuie să ții și să folosești altfel telefonul.</string>
+  <string name="tutorial_intro_description_tablet">Cu tastatura braille, puteți atinge ecranul pentru a introduce braille cu 6 puncte.\n\nFolosiți Unified English Braille. Pentru a schimba limba de introducere, accesați Setări SandFly.</string>
   <string name="next_step">Înainte</string>
   <string name="leave_keyboard">Părăsește tastatura Braille</string>
   <string name="hold_six_fingers_description">Nu vei putea folosi gesturi SandFly obișnuite cu tastatura Braille.\n\nPentru început, să configurăm poziția celor șase puncte Braille când tastezi.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Începând de acum, nu vei mai putea folosi gesturi SandFly obișnuite. SandFly nu este disponibil în timp ce folosești tastatura Braille.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">În primul rând, ține telefonul cu ecranul în direcția opusă ție.\n\nApoi rotește-l orizontal, în poziția peisaj. Mâinile tale trebuie să țină laturile scurte ale telefonului. Trebuie să ții capătul cu portul USB cu mâna dreaptă. Ține cele trei degete din mijloc pe ecran și folosește degetul mic și cel mare pentru a ține telefonul.\n\nCând ești gata, atinge de două ori ecranul pentru a continua.\n\nCa să ieși din tastatura Braille, glisează în jos spre podea cu trei degete. Astfel, comuți înapoi la tastatura inițială.</string>
   <string name="rotate_orientation_continue_announcement">Telefonul tău este în poziție verticală. Ca să continui, rotește-l orizontal, astfel încât latura lungă să fie în partea de jos. Întoarce ecranul în direcția opusă ție. Când ești gata, atinge de două ori ecranul pentru a continua.</string>
-  <string name="type_letter_a_announcement">Ține ecranul în direcția opusă ție. Ține ecranul cu ambele mâini, de laturile scurte ale telefonului, astfel încât să poți atinge ecranul cu cele trei degete din mijloc.\n\nArătătorul stâng trebuie să fie pe punctul 1. Atinge punctul 1 ca să introduci litera „A”.</string>
+  <string name="type_letter_a_announcement_phone">Ține ecranul în direcția opusă ție. Ține ecranul cu ambele mâini, de laturile scurte ale telefonului, astfel încât să poți atinge ecranul cu cele trei degete din mijloc.\n\nArătătorul stâng trebuie să fie pe punctul 1. Atinge punctul 1 ca să introduci litera „A”.</string>
+  <string name="type_letter_a_announcement_tablet">Degetul arătător stâng ar trebui să fie pe punctul 1. Acum, atingeți punctul 1 pentru a tasta litera „A”.</string>
   <string name="type_letter_a_inactive_announcement">Atinge punctul 1 cu arătătorul stâng ca să introduci „A”</string>
   <string name="type_letter_inactive_announcement">Atinge %1$s ca să introduci litera %2$s</string>
   <string name="swipe_left_announcement">Ca să ștergi o literă, glisează spre stânga. Încearcă acum.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Ascunde tastatura. De obicei, acest lucru va ascunde tastatura. Tastatura Braille va rămâne deschisă, deoarece ești încă în tutorial.</string>
   <string name="swipe_down_3_fingers_announcement">Ca să treci la cealaltă tastatură, glisează în jos cu trei degete. Încearcă acum.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Următoarea tastatură. De obicei, acest lucru va trece la următoarea tastatură. De data aceasta, rămâi în tastatura Braille, deoarece ești încă în tutorial.</string>
-  <string name="swipe_up_3_fingers_announcement">Poți tasta în modul Pe masă și dacă așezi telefonul pe o masă. Ca să termini tutorialul, glisează în sus cu trei degete și găsește opțiunea de terminare a tutorialului</string>
-  <string name="open_context_menu_announcement">Meniul de opțiuni este deschis. Întoarce telefonul cu fața spre tine și ține-l normal. Acum poți folosi gesturi SandFly obișnuite pentru a naviga. Glisează spre dreapta pentru a vedea mai multe opțiuni.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Poți tasta în modul Pe masă și dacă așezi telefonul pe o masă. Ca să termini tutorialul, glisează în sus cu trei degete și găsește opțiunea de terminare a tutorialului</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Pentru a termina tutorialul, glisați în sus cu 3 degete și găsiți opțiunea de terminare a tutorialului</string>
+  <string name="open_context_menu_announcement_phone">Meniul de opțiuni este deschis. Întoarce telefonul cu fața spre tine și ține-l normal. Acum poți folosi gesturi SandFly obișnuite pentru a naviga. Glisează spre dreapta pentru a vedea mai multe opțiuni.</string>
+  <string name="open_context_menu_announcement_tablet">Meniul de opțiuni este deschis. Acum puteți folosi gesturi obișnuite SandFly pentru a naviga. Glisați spre dreapta pentru a vedea mai multe opțiuni.</string>
   <string name="hold_six_fingers_announcement">%s\nAșează dispozitivul pe o masă. Apoi atinge lung ecranul cu cele trei degete din mijloc ale fiecărei mâini, într-o poziție comodă pentru tastat.</string>
   <string name="hold_six_fingers_inactive_announcement">Așează dispozitivul pe o masă. Apoi atinge lung ecranul cu cele trei degete din mijloc ale fiecărei mâini, într-o poziție comodă pentru tastat.</string>
-  <string name="finish_tutorial_announcement">Se afișează tastatura Braille. Întoarce telefonul astfel încât ecranul să fie în direcția opusă ție. Rotește telefonul pe orizontală în poziția peisaj. Apoi începe să tastezi.</string>
+  <string name="finish_tutorial_announcement_phone">Se afișează tastatura Braille. Întoarce telefonul astfel încât ecranul să fie în direcția opusă ție. Rotește telefonul pe orizontală în poziția peisaj. Apoi începe să tastezi.</string>
+  <string name="finish_tutorial_announcement_tablet">Se afișează tastatura braille.</string>
   <string name="perform_hide_keyboard_announcement">Ascunde tastatura</string>
   <string name="perform_switch_keyboard_announcement">Schimbă tastatura</string>
   <string name="perform_submit_text_announcement">Trimite textul</string>

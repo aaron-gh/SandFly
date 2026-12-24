@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Коштомо жазуулар жеткиликтүү болгондо, ар дайым бул билдирүүнү көрсөтүү</string>
   <string name="bd_usb_connect_dialog_title">Брайль дисплейи USB\'ге туташты</string>
   <string name="bd_usb_connect_dialog_message">%s түзмөгүңүздүн батареясы брайль дисплейиңизди кубаттап жатат.\n\nЭгер Bluetooth\'га которулгуңуз келсе, USB же USB түйүнүңүздү ажыратып, SandFly параметрлери &gt; Брайль дисплейине өтүңүз.</string>
-  <string name="bd_device">телефон</string>
+  <string name="bd_device_phone">телефон</string>
+  <string name="bd_device_tablet">планшет</string>
   <string name="bd_battery_low_dialog_title">%s батареясы аз</string>
   <string name="bd_battery_low_dialog_message">%s түзмөгүнүн батареясы брайль дисплейин кубаттайт.\n\nБатареянын кубатын үнөмдөө үчүн:\n\n
     1. Брайль дисплейинин параметрлерине өтүңүз\n

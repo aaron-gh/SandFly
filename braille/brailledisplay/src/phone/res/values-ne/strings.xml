@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">क्याप्सनहरू उपलब्ध हुँदा यो म्यासेज सधैँ देखाउनुहोस्</string>
   <string name="bd_usb_connect_dialog_title">ब्रेल डिस्प्ले USB मा कनेक्ट भएको छ</string>
   <string name="bd_usb_connect_dialog_message">तपाईंको %s को ब्याट्रीबाट तपाईंको ब्रेल डिस्प्ले चार्ज हुँदै छ।\n\nतपाईंले ब्लुटुथ प्रयोग गर्नु परेका खण्डमा आफ्नो USB वा USB हब डिस्कनेक्ट गर्नुहोस् र \"SandFly का सेटिङ &gt; ब्रेल डिस्प्ले\" मा जानुहोस्।</string>
-  <string name="bd_device">फोन</string>
+  <string name="bd_device_phone">फोन</string>
+  <string name="bd_device_tablet">ट्याब्लेट</string>
   <string name="bd_battery_low_dialog_title">%s ब्याट्री कम छ</string>
   <string name="bd_battery_low_dialog_message">तपाईंको %s को ब्याट्रीबाट तपाईंको ब्रेल डिस्प्ले चार्ज हुँदै छ।\n\nब्याट्री जोगाउन:\n\n
     १. ब्रेल डिस्प्लेसम्बन्धी सेटिङमा जानुहोस्\n

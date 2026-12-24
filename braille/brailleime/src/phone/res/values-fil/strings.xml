@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Huwag gamitin</string>
   <string name="next_keyboard">Susunod na keyboard</string>
   <string name="braille_tutorial_title">Tutorial ng braille keyboard</string>
-  <string name="tutorial_intro_description">Gamit ang braille keyboard, puwede mong i-tap ang iyong screen para maglagay ng 6-dot braille.\n\nUnified English Braille ang ginagamit mo. Para lumipat sa iyong wika sa pag-type, pumunta sa mga setting ng SandFly.\n\nPara mag-type ng braille, kailangan mong hawakan at gamitin ang iyong telepono sa ibang paraan.</string>
+  <string name="tutorial_intro_description_phone">Gamit ang braille keyboard, puwede mong i-tap ang iyong screen para maglagay ng 6-dot braille.\n\nUnified English Braille ang ginagamit mo. Para lumipat sa iyong wika sa pag-type, pumunta sa mga setting ng SandFly.\n\nPara mag-type ng braille, kailangan mong hawakan at gamitin ang iyong telepono sa ibang paraan.</string>
+  <string name="tutorial_intro_description_tablet">Gamit ang braille keyboard, maaari kang mag-tap sa screen upang maglagay ng anim-na-tuldok na braille.\n\nGumagamit ka ng Unified English Braille. Upang palitan ang wika ng pag-input, pumunta sa mga setting ng SandFly.</string>
   <string name="next_step">Susunod</string>
   <string name="leave_keyboard">Umalis sa braille keyboard</string>
   <string name="hold_six_fingers_description">Hindi mo magagamit ang mga regular na galaw ng SandFly sa braille keyboard.\n\nPara magsimula, i-set up natin ang posisyon ng 6 na braille dot kapag nagta-type ka.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Simula ngayon, hindi ka na makakagamit ng mga regular na galaw sa SandFly. Hindi available ang SandFly habang ginagamit ang braille keyboard.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Una, i-flip ang iyong telepono nang sa gayon ay nakatalikod sa iyo ang screen mo.\n\nPagkatapos, i-rotate pahalang ang telepono papunta sa landscape na posisyon. Ang maiikling gilid ng telepono dapat ang hawak ng iyong mga kamay. Ang dulong may USB port dapat ang hawak ng iyong kanang kamay. Idikit ang iyong 3 gitnang daliri sa screen, at gamitin ang hinliliit at hinlalaki mo para hindi malaglag ang telepono.\n\nKapag handa ka na, i-double tap ang screen para magpatuloy.\n\nPara lumabas sa braille keyboard, mag-swipe pababa sa lupa gamit ang 3 daliri. Ibabalik nito ang orihinal mong keyboard.</string>
   <string name="rotate_orientation_continue_announcement">Nakapatayo ang iyong telepono. Para magpatuloy, i-rotate pahalang ang iyong telepono nang sa gayon ay nasa ibaba ang mahabang gilid. Pagkatapos ay italikod sa iyo ang screen. Kapag handa ka na, i-double tap ang screen para magpatuloy.</string>
-  <string name="type_letter_a_announcement">Panatilihing nakatalikod sa iyo ang screen. Hawakan ang iyong telepono gamit ang dalawang kamay sa maiikling gilid ng telepono nang sa gayon ay napipindot ng gitnang 3 daliri ng bawat kamay ang screen.\n\nDapat nasa dot 1 ang iyong hintuturo sa kaliwang kamay. I-tap na ang dot 1 para i-type ang titik “A”.</string>
+  <string name="type_letter_a_announcement_phone">Panatilihing nakatalikod sa iyo ang screen. Hawakan ang iyong telepono gamit ang dalawang kamay sa maiikling gilid ng telepono nang sa gayon ay napipindot ng gitnang 3 daliri ng bawat kamay ang screen.\n\nDapat nasa dot 1 ang iyong hintuturo sa kaliwang kamay. I-tap na ang dot 1 para i-type ang titik “A”.</string>
+  <string name="type_letter_a_announcement_tablet">Dapat nasa tuldok 1 ang kaliwang hintuturo mo. Ngayon, i-tap ang tuldok 1 upang isulat ang titik na “A”.</string>
   <string name="type_letter_a_inactive_announcement">I-tap ang dot 1 gamit ang iyong kaliwang hintuturo para i-type ang \"A\"</string>
   <string name="type_letter_inactive_announcement">I-tap ang %1$s para i-type ang titik %2$s</string>
   <string name="swipe_left_announcement">Para mag-delete ng titik, mag-swipe pakaliwa. Subukan ito ngayon.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Itago ang keyboard. Karaniwan nitong itatago ang keyboard. Mananatiling bukas ang braille keyboard dahil nasa tutorial ka pa.</string>
   <string name="swipe_down_3_fingers_announcement">Para lumipat sa isa mo pang keyboard, mag-swipe pababa gamit ang 3 daliri. Subukan ito ngayon.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Susunod na keyboard. Karaniwan nitong ililipat ang keyboard sa susunod na keyboard. Sa ngayon, mananatili ka sa braille keyboard dahil nasa tutorial ka pa.</string>
-  <string name="swipe_up_3_fingers_announcement">Puwede ka ring mag-type sa tabletop mode sa pamamagitan ng paglalapag ng iyong telepono nang naka-flat sa mesa. Para tapusin ang tutorial, mag-swipe pataas gamit ang 3 daliri, at hanapin ang opsyong tapusin ang tutorial</string>
-  <string name="open_context_menu_announcement">Bukas na ang menu ng mga opsyon. Baliktarin ang iyong telepono para nakaharap ito sa iyo at hawakan ito gaya ng nakasanayan. Magagamit mo na ang mga regular na galaw sa SandFly para mag-navigate. Mag-swipe pakanan para makakita ng higit pang opsyon.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Puwede ka ring mag-type sa tabletop mode sa pamamagitan ng paglalapag ng iyong telepono nang naka-flat sa mesa. Para tapusin ang tutorial, mag-swipe pataas gamit ang 3 daliri, at hanapin ang opsyong tapusin ang tutorial</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Upang tapusin ang tutorial, mag-swipe pataas gamit ang tatlong daliri at hanapin ang opsyong tapusin ang tutorial</string>
+  <string name="open_context_menu_announcement_phone">Bukas na ang menu ng mga opsyon. Baliktarin ang iyong telepono para nakaharap ito sa iyo at hawakan ito gaya ng nakasanayan. Magagamit mo na ang mga regular na galaw sa SandFly para mag-navigate. Mag-swipe pakanan para makakita ng higit pang opsyon.</string>
+  <string name="open_context_menu_announcement_tablet">Bukas ang menu ng mga opsyon. Maaari mo nang gamitin ang mga karaniwang galaw ng SandFly upang mag-navigate. Mag-swipe pakanan upang makakita ng higit pang opsyon.</string>
   <string name="hold_six_fingers_announcement">%s\nIlapag ang iyong device nang naka-flat sa mesa. Pagkatapos, pindutin nang matagal ang screen gamit ang gitnang 3 daliri ng bawat kamay sa posisyong kumportable kang makakapag-type.</string>
   <string name="hold_six_fingers_inactive_announcement">Ilapag ang iyong device nang naka-flat sa mesa. Pagkatapos, pindutin nang matagal ang screen gamit ang gitnang 3 daliri ng bawat kamay sa posisyong kumportable kang makakapag-type.</string>
-  <string name="finish_tutorial_announcement">Ipinapakita ang braille keyboard. Hawakan ang telepono mo nang nakatalikod sa iyo ang screen. I-rotate ang telepono nang pahalang papunta sa landscape na posisyon. Pagkatapos ay magsimulang mag-type.</string>
+  <string name="finish_tutorial_announcement_phone">Ipinapakita ang braille keyboard. Hawakan ang telepono mo nang nakatalikod sa iyo ang screen. I-rotate ang telepono nang pahalang papunta sa landscape na posisyon. Pagkatapos ay magsimulang mag-type.</string>
+  <string name="finish_tutorial_announcement_tablet">Ipinapakita ang braille keyboard.</string>
   <string name="perform_hide_keyboard_announcement">Itago ang keyboard</string>
   <string name="perform_switch_keyboard_announcement">Lumipat ng keyboard</string>
   <string name="perform_submit_text_announcement">Magsumite ng text</string>

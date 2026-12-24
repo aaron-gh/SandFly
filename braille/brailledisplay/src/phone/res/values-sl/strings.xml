@@ -319,7 +319,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Vedno pokaži to sporočilo, ko so podnapisi na voljo</string>
   <string name="bd_usb_connect_dialog_title">Zaslon braille je povezan prek kabla USB</string>
   <string name="bd_usb_connect_dialog_message">Baterija naprave %s se uporablja za polnjenje zaslona braille.\n\nČe želite preklopiti na Bluetooth, odklopite kabel ali zvezdišče USB in odprite »Nastavitve funkcije SandFly« &gt; »Zaslon braille«.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">tablični računalnik</string>
   <string name="bd_battery_low_dialog_title">Baterija je skoraj prazna (%s)</string>
   <string name="bd_battery_low_dialog_message">Baterija %s naprave se uporablja za polnjenje zaslona braille.\n\nČe želite varčevati z energijo baterije:\n\n
     1. Odprite nastavitve zaslona braille.\n

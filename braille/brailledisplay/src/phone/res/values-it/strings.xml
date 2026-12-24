@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Mostra sempre questo messaggio quando sono disponibili sottotitoli codificati</string>
   <string name="bd_usb_connect_dialog_title">Display braille collegato alla porta USB</string>
   <string name="bd_usb_connect_dialog_message">La batteria di %s sta ricaricando il display braille.\n\nSe devi passare al Bluetooth, scollega la porta USB o l\'hub USB e vai a Impostazioni di SandFly &gt; Display braille.</string>
-  <string name="bd_device">telefono</string>
+  <string name="bd_device_phone">telefono</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">Batteria di %s in esaurimento</string>
   <string name="bd_battery_low_dialog_message">La batteria di %s sta ricaricando il display braille.\n\nPer risparmiare batteria:\n\n
     1. Apri le impostazioni del display braille.\n

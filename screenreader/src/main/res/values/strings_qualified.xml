@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that differ by configuration. Each points to a translated string with a suffix for the default configuration, and values-<qualifier>/strings_qualified.xml points to the one for that configuration. Only the default locale has these aliases: a locale folder with a qualifier, such as values-fr-night, adds an offset for every string ID to resources.arsc. -->
+<resources>
+  <string name="sandfly_service_html_description" translatable="false">@string/sandfly_service_html_description_older</string>
+  <string name="announcing_text_formatiing_sample" translatable="false">@string/announcing_text_formatiing_sample_light</string>
+</resources>

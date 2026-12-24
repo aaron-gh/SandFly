@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Vis alltid denne meldingen når teksting er tilgjengelig</string>
   <string name="bd_usb_connect_dialog_title">Leselisten er koblet til via USB</string>
   <string name="bd_usb_connect_dialog_message">Leselisten lades av batteriet i %s.\n\nHvis du må bytte til Bluetooth, kobler du fra USB eller USB-huben og går til SandFly-innstillinger &gt; Leselist.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">nettbrett</string>
   <string name="bd_battery_low_dialog_title">%s – lavt batterinivå</string>
   <string name="bd_battery_low_dialog_message">Batteriet til %s lader leselisten.\n\nGjør dette for å spare batteri:\n\n
     1. Gå til innstillingene for leselisten.\n

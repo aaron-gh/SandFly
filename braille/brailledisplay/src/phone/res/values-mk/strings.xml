@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Секогаш прикажувај ја поракава кога се достапни титлови</string>
   <string name="bd_usb_connect_dialog_title">Уред за приказ на брајово писмо е поврзан со USB-портата</string>
   <string name="bd_usb_connect_dialog_message">Батеријата на вашиот %s го полни уредот за приказ на брајово писмо.\n\nАко треба да се префрлите на Bluetooth, исклучете го вашиот USB-уред или USB-центар и одете на „Поставки за SandFly &gt; Уред за приказ на брајово писмо“.</string>
-  <string name="bd_device">телефон</string>
+  <string name="bd_device_phone">телефон</string>
+  <string name="bd_device_tablet">таблет</string>
   <string name="bd_battery_low_dialog_title">%s слаба батерија</string>
   <string name="bd_battery_low_dialog_message">Батеријата на вашиот %s го полни уредот за приказ на брајово писмо.\n\nЗа заштеда на батерија:\n\n
     1. Одете на поставките за уредот за приказ на брајово писмо\n

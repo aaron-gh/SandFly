@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Mostre sempre esta mensagem quando as legendas estiverem disponíveis</string>
   <string name="bd_usb_connect_dialog_title">Ecrã em braille ligado à porta USB</string>
   <string name="bd_usb_connect_dialog_message">A bateria do dispositivo (%s) está a carregar o ecrã em braille.\n\nSe precisar de mudar para o Bluetooth, desligue o USB ou o hub USB e aceda às Definições do SandFly &gt; Ecrã em braille.</string>
-  <string name="bd_device">telemóvel</string>
+  <string name="bd_device_phone">telemóvel</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">Bateria fraca: %s</string>
   <string name="bd_battery_low_dialog_message">A bateria do dispositivo (%s) está a carregar o seu ecrã em braille.\n\nPara poupar bateria:\n\n
     1. Aceda às definições do ecrã em braille\n

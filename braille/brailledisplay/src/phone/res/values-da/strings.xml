@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Vis altid denne meddelelse, når undertekster er tilgængelige</string>
   <string name="bd_usb_connect_dialog_title">Brailleskærmen er sluttet til USB</string>
   <string name="bd_usb_connect_dialog_message">Batteriet på din %s oplader din brailleskærm.\n\nHvis du vil skifte til Bluetooth, skal du frakoble dit USB eller din USB-hub og gå til SandFly-indstillinger &gt; Brailleskærm.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">Lavt batteriniveau på %s</string>
   <string name="bd_battery_low_dialog_message">Batteriet på din %s oplader din brailleskærm.\n\nSådan sparer du på batteriet:\n\n
     1. Gå til indstillingerne for brailleskærmen\n

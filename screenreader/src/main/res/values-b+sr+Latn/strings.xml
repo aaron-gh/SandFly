@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">Kada je uključen, SandFly pruža govorne povratne informacije da biste mogli da koristite uređaj bez gledanja u ekran. To može da bude korisno za slepe i slabovide korisnike.\n\nDa biste se kretali pomoću SandFly-a:\n• Prevlačite ulevo ili udesno da biste se kretali između stavki\n• Dodirnite dvaput da biste aktivirali stavku\n• Prevlačite dva prsta da biste se pomerali\n\nDa biste isključili SandFly:\n• Dodirnite prekidač. Videćete okvir. Dvaput dodirnite prekidač.\n• Na poruci potvrde dodirnite Potvrdi. Zatim dvaput dodirnite Potvrdi.</string>
-  <string name="sandfly_service_html_description"><![CDATA[Kada je SandFly uključen, daje vam govorne povratne informacije da biste mogli da koristite uređaj bez gledanja u ekran. SandFly je predviđen za situacije ili osobe koje imaju problema da vide ekran.<br><br><b>Kako da koristite SandFly</b><br>• Prevucite nadesno ili nalevo da biste se kretali između stavki<br>• Dodirnite dvaput da biste aktivirali stavkum<br>• Prevlačite pomoću 2 prsta da biste skrolovali<br><b>Kako da isključite SandFly</b><br>1. U Podešavanjima dodirnite <b>Koristi SandFly</b>. Pojaviće se okvir. Dvaput ga dodirnite.<br>2. U poruci potvrde dodirnite <b>Zaustavi</b>. Pojaviće se okvir. Dvaput ga dodirnite.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[Kada je SandFly uključen, daje vam govorne povratne informacije da biste mogli da koristite uređaj bez gledanja u ekran. SandFly je predviđen za situacije ili osobe koje imaju problema da vide ekran.<br><br><b>Kako da koristite SandFly</b><br>• Prevucite nadesno ili nalevo da biste se kretali između stavki<br>• Dodirnite dvaput da biste aktivirali stavkum<br>• Prevlačite pomoću 2 prsta da biste skrolovali<br><b>Kako da isključite SandFly</b><br>1. U Podešavanjima dodirnite <b>Koristi SandFly</b>. Pojaviće se okvir. Dvaput ga dodirnite.<br>2. U poruci potvrde dodirnite <b>Zaustavi</b>. Pojaviće se okvir. Dvaput ga dodirnite.]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>Kako da koristite SandFly</b><br>• Prevucite nadesno ili nalevo da biste se kretali između stavki<br>• Dodirnite dvaput da biste aktivirali stavku<br>• Prevlačite pomoću 2 prsta da biste skrolovali<br><br><b>Kako da isključite SandFly</b><br>1. U Podešavanjima dodirnite <b>Koristi SandFly</b>. Pojaviće se okvir. Dvaput ga dodirnite.<br>2. U poruci potvrde dodirnite <b>Zaustavi</b>. Pojaviće se okvir. Dvaput ga dodirnite.]]></string>
   <string name="sandfly_service_summary">Koristite čitač ekrana da biste čuli stavke naglas</string>
   <string name="sandfly_preferences_title">Podešavanja SandFly-a</string>
   <string name="tts_preferences_title">Pretvaranje teksta u govor</string>
@@ -899,7 +900,7 @@
   <string name="announcing_text_formatting_tail">Ako želite da promenite način na koji se najavljuje formatirani tekst, idite na %1$s.</string>
   <string name="text_formatting_options_settings_path">Podešavanja SandFly-a &gt; Obim govora &gt; Opcije formatiranja teksta</string>
   <string name="text_formatting_options_settings_path_tts">Podešavanja SandFly-a, pa Obim govora, pa Opcije formatiranja teksta</string>
-  <string name="announcing_text_formatiing_sample">Ovaj tekst je &lt;b&gt;podebljan&lt;/b&gt;, kao uzvik glasan,
+  <string name="announcing_text_formatiing_sample_light">Ovaj tekst je &lt;b&gt;podebljan&lt;/b&gt;, kao uzvik glasan,
 &lt;br&gt;a ovaj &lt;u&gt;podvučen&lt;/u&gt;, šapat to je krasan.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Ruže su crvene&lt;/span&gt;, lepotice prave,
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;Ljubičice plave&lt;/span&gt;, nežne i blistave.
@@ -909,6 +910,16 @@
 &lt;br&gt;
 &lt;br&gt;Na sve strane boje živopisne stoje,
 &lt;br&gt;od &lt;font color=\"#db372d\"&gt;jarko crvene&lt;/font&gt; do &lt;font color=\"#128937\"&gt;smaragdno zelene&lt;/font&gt;.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[Ovaj tekst je <b>podebljan</b>, kao samouveren uzvik,
+<br>a ovaj je <u>podvučen</u>, kao tih šapat, bez sumnje.<br>
+<br><span style="background-color:#b22222;">Ruže su crvene</span>, klasika, to je istina,
+<br><span style="background-color:#0000cd;">Ljubičice su plave</span>, divna nežna nijansa.
+<br>
+<br>Neki su <small>mali</small>, kao jedva vidljive tajne,
+<br>neki su <big>ogromni</big> i zauzimaju sav prostor.
+<br>
+<br>Boje se prelivaju u živopisan prizor,
+<br>od <font color="#f08080">vatrene crvene</font> do <font color="#80da88">bujne zelene</font>, koja se nežno njiše.]]></string>
   <string name="update_welcome_sandfly_16.2">Ovo ažuriranje SandFly-a uvodi novi poboljšani raspored tastera za fizičke tastature, podršku za obaveštenja o formatiranju teksta i redizajnirani raspored podešavanja, kao i druga poboljšanja koja olakšavaju korišćenje SandFly-a.\n\nViše o ovim promenama možete da saznate na sledećih nekoliko ekrana.\n\nOve informacije možete kasnije da pregledate u delu Podešavanja SandFly-a &gt; Nove funkcije u SandFly-u.</string>
   <string name="update_welcome_sandfly_16.2_tts">Ovo ažuriranje SandFly-a uvodi novi poboljšani raspored tastera za fizičke tastature, podršku za obaveštenja o formatiranju teksta i redizajnirani raspored podešavanja, kao i druga poboljšanja koja olakšavaju korišćenje SandFly-a.\n\nViše o ovim promenama možete da saznate na sledećih nekoliko ekrana.\n\nOve informacije možete kasnije da pregledate u delu Podešavanja SandFly-a, pa Nove funkcije u SandFly-u.</string>
   <string name="new_settings_layout_title">Novi raspored podešavanja</string>
@@ -3396,4 +3407,5 @@
     <string name="shortcut_return_from_marker">Vrati se sa markera</string>
     <string name="place_marker_no_return_position">Nema pozicije za povratak na ovom ekranu</string>
     <string name="place_marker_return_position_not_found">Pozicija za povratak nije pronađena</string>
+  <string name="sandfly_service_intro">SandFly vam daje govorne povratne informacije da biste mogli da koristite uređaj bez gledanja u ekran. SandFly može da bude koristan osobama kojima je teško da vide ekran.</string>
 </resources>

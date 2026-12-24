@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Nicht verwenden</string>
   <string name="next_keyboard">Nächste Tastatur</string>
   <string name="braille_tutorial_title">Anleitung zur Brailletastatur</string>
-  <string name="tutorial_intro_description">Mit der Brailletastatur kannst du durch Tippen auf dein Display Braillezeichen mit sechs Punkten eingeben.\n\nDu verwendest Unified English Braille. Du kannst deine Eingabesprache in den SandFly-Einstellungen ändern.\n\nZur Eingabe von Braille musst du dein Smartphone anders halten und verwenden.</string>
+  <string name="tutorial_intro_description_phone">Mit der Brailletastatur kannst du durch Tippen auf dein Display Braillezeichen mit sechs Punkten eingeben.\n\nDu verwendest Unified English Braille. Du kannst deine Eingabesprache in den SandFly-Einstellungen ändern.\n\nZur Eingabe von Braille musst du dein Smartphone anders halten und verwenden.</string>
+  <string name="tutorial_intro_description_tablet">Mit der Brailletastatur kannst du durch Tippen auf den Bildschirm 6-Punkt-Braille eingeben.\n\nDu verwendest Unified English Braille. Um die Eingabesprache zu ändern, öffne die SandFly-Einstellungen.</string>
   <string name="next_step">Weiter</string>
   <string name="leave_keyboard">Brailletastatur verlassen</string>
   <string name="hold_six_fingers_description">Auf der Brailletastatur kannst du keine normalen SandFly-Touch-Gesten verwenden.\n\nZuerst musst du die Position der sechs Braille-Punkte bei der Eingabe festlegen.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Ab jetzt kannst du keine normalen SandFly-Touch-Gesten mehr verwenden. SandFly ist während der Nutzung der Brailletastatur nicht verfügbar.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Dreh zuerst dein Smartphone so, dass das Display von dir weg zeigt.\n\nDreh es dann so, dass es im Querformat ist. Du solltest also die kurzen Seiten des Smartphones in den Händen halten. Die Seite mit dem USB-Anschluss sollte sich in deiner rechten Hand befinden. Lege deine drei mittleren Finger auf das Display. Mit dem kleinen Finger und dem Daumen kannst du das Smartphone stützen.\n\nTippe dann doppelt auf das Display, um fortzufahren.\n\nWenn du die Brailletastatur verlassen möchtest, wische mit drei Fingern nach unten. Dadurch wechselst du zurück zur ursprünglichen Tastatur.</string>
   <string name="rotate_orientation_continue_announcement">Du hältst dein Smartphone vertikal. Drehe es jetzt horizontal, sodass die lange Seite nach unten zeigt. Dann drehst du es so, dass das Display von dir weg zeigt. Wenn du bereit bist, doppeltippst du auf das Display, um fortzufahren.</string>
-  <string name="type_letter_a_announcement">Halte dein Smartphone so, dass das Display von dir weg zeigt. Halte die kurzen Seiten des Smartphones mit beiden Händen fest, sodass die mittleren drei Finger jeder Hand das Display berühren können.\n\nDein linker Zeigefinger sollte auf Punkt 1 liegen. Tippe jetzt auf Punkt 1, um den Buchstaben A einzugeben.</string>
+  <string name="type_letter_a_announcement_phone">Halte dein Smartphone so, dass das Display von dir weg zeigt. Halte die kurzen Seiten des Smartphones mit beiden Händen fest, sodass die mittleren drei Finger jeder Hand das Display berühren können.\n\nDein linker Zeigefinger sollte auf Punkt 1 liegen. Tippe jetzt auf Punkt 1, um den Buchstaben A einzugeben.</string>
+  <string name="type_letter_a_announcement_tablet">Dein linker Zeigefinger sollte auf Punkt 1 liegen. Tippe jetzt auf Punkt 1, um den Buchstaben „A“ einzugeben.</string>
   <string name="type_letter_a_inactive_announcement">Tippe mit deinem linken Zeigefinger auf Punkt 1, um den Buchstaben A einzugeben</string>
   <string name="type_letter_inactive_announcement">Tippe auf Punkt %1$s, um den Buchstaben %2$s einzugeben</string>
   <string name="swipe_left_announcement">Wenn du einen Buchstaben löschen möchtest, wische nach links. Probiere es jetzt aus.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Tastatur ausblenden. Dadurch wird die Tastatur normalerweise ausgeblendet. Dieses Mal bleibt die Brailletastatur aber geöffnet, weil du noch in der Anleitung bist.</string>
   <string name="swipe_down_3_fingers_announcement">Wenn du zu deiner anderen Tastatur wechseln möchtest, wische mit drei Fingern nach unten. Probiere es jetzt aus.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Nächste Tastatur. Dadurch wird normalerweise zur nächsten Tastatur gewechselt. Dieses Mal bleibst du aber bei der Brailletastatur, weil du noch in der Anleitung bist.</string>
-  <string name="swipe_up_3_fingers_announcement">Du kannst Text auch im Modus \"Auf dem Tisch\" eingeben. Leg dein Smartphone dazu flach auf den Tisch. Wenn du die Anleitung beenden möchtest, wische mit drei Fingern nach oben, um zur Option zum Beenden der Anleitung zu gelangen.</string>
-  <string name="open_context_menu_announcement">Das Optionsmenü ist geöffnet. Dreh dein Smartphone um, sodass das Display zu dir zeigt, und halte es normal. Du kannst jetzt die normalen SandFly-Gesten verwenden, um es zu bedienen. Wische nach rechts, um weitere Optionen einzublenden.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Du kannst Text auch im Modus \"Auf dem Tisch\" eingeben. Leg dein Smartphone dazu flach auf den Tisch. Wenn du die Anleitung beenden möchtest, wische mit drei Fingern nach oben, um zur Option zum Beenden der Anleitung zu gelangen.</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Wische zum Beenden der Anleitung mit drei Fingern nach oben und suche die Option zum Beenden der Anleitung</string>
+  <string name="open_context_menu_announcement_phone">Das Optionsmenü ist geöffnet. Dreh dein Smartphone um, sodass das Display zu dir zeigt, und halte es normal. Du kannst jetzt die normalen SandFly-Gesten verwenden, um es zu bedienen. Wische nach rechts, um weitere Optionen einzublenden.</string>
+  <string name="open_context_menu_announcement_tablet">Das Optionsmenü ist geöffnet. Du kannst jetzt mit den üblichen SandFly-Gesten navigieren. Wische nach rechts, um weitere Optionen zu sehen.</string>
   <string name="hold_six_fingers_announcement">%s\nLeg das Gerät flach auf den Tisch. Halte dann das Display mit den mittleren drei Fingern beider Hände in einer bequemen Position gedrückt.</string>
   <string name="hold_six_fingers_inactive_announcement">Leg das Gerät flach auf den Tisch. Halte dann das Display mit den mittleren drei Fingern beider Hände in einer bequemen Position gedrückt.</string>
-  <string name="finish_tutorial_announcement">Brailletastatur wird angezeigt. Dreh das Smartphone so, dass das Display von dir weg zeigt. Dreh es dann ins Querformat und beginne mit der Eingabe.</string>
+  <string name="finish_tutorial_announcement_phone">Brailletastatur wird angezeigt. Dreh das Smartphone so, dass das Display von dir weg zeigt. Dreh es dann ins Querformat und beginne mit der Eingabe.</string>
+  <string name="finish_tutorial_announcement_tablet">Brailletastatur wird angezeigt.</string>
   <string name="perform_hide_keyboard_announcement">Tastatur ausblenden</string>
   <string name="perform_switch_keyboard_announcement">Tastatur wechseln</string>
   <string name="perform_submit_text_announcement">Text senden</string>

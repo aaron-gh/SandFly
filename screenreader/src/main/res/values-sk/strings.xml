@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">Keď je aplikácia SandFly zapnutá, poskytuje hovorenú spätnú väzbu, aby ste mohli používať zariadenie bez pozerania na obrazovku. Môže to byť užitočné pre nevidiacich alebo slabozrakých.\n\nNavigácia pomocou aplikácie SandFly:\n• potiahnutím doľava alebo doprava prechádzate medzi položkami,\n• dvojitým klepnutím položku aktivujete,\n• zobrazenie posuniete presunutím dvoch prstov.\n\nPostup zapnutia aplikácie SandFly:\n• klepnite na prepínač. Zobrazí sa obrys. Dvakrát klepnite na prepínač.\n• V správe s potvrdením klepnite na OK. Potom dvakrát klepnite na OK.</string>
-  <string name="sandfly_service_html_description"><![CDATA[Keď je funkcia SandFly zapnutá, poskytuje hovorenú spätnú väzbu, aby ste mohli zariadenie ovládať aj bez pozerania na obrazovku. Funkcia SandFly je určená pre ľudí, ktorí majú ťažkosti s pozeraním na obrazovku.<br><br><b>Ako funkciu SandFly používať</b><br>• Potiahnutím doprava alebo doľava prechádzajte medzi položkami.<br>• Dvojitým klepnutím aktivujte položku<br>• Posúvajte obsah ťahaním dvoma prstami.<br><b>Ako funkciu SandFly vypnúť</b><br>1. Klepnite v Nastaveniach na <b>Použiť funkciu SandFly</b>. Zobrazí sa obrys. Dvakrát naň klepnite.<br>2. Prejdite na potvrdzovaciu správu a klepnite na <b>Ukončiť</b>. Zobrazí sa obrys. Dvakrát naň klepnite.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[Keď je funkcia SandFly zapnutá, poskytuje hovorenú spätnú väzbu, aby ste mohli zariadenie ovládať aj bez pozerania na obrazovku. Funkcia SandFly je určená pre ľudí, ktorí majú ťažkosti s pozeraním na obrazovku.<br><br><b>Ako funkciu SandFly používať</b><br>• Potiahnutím doprava alebo doľava prechádzajte medzi položkami.<br>• Dvojitým klepnutím aktivujte položku<br>• Posúvajte obsah ťahaním dvoma prstami.<br><b>Ako funkciu SandFly vypnúť</b><br>1. Klepnite v Nastaveniach na <b>Použiť funkciu SandFly</b>. Zobrazí sa obrys. Dvakrát naň klepnite.<br>2. Prejdite na potvrdzovaciu správu a klepnite na <b>Ukončiť</b>. Zobrazí sa obrys. Dvakrát naň klepnite.]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>Ako používať SandFly</b><br>• Medzi položkami sa pohybujte potiahnutím doprava alebo doľava.<br>• Položku aktivujte dvojitým klepnutím.<br>• Posúvajte sa presunutím dvoma prstami.<br><br><b>Ako vypnúť SandFly</b><br>1. Klepnite v Nastaveniach na <b>Používať aplikáciu SandFly</b>. Zobrazí sa obrys. Dvakrát naň klepnite.<br>2. Prejdite na potvrdzovaciu správu a klepnite na <b>Ukončiť</b>. Zobrazí sa obrys. Dvakrát naň klepnite.]]></string>
   <string name="sandfly_service_summary">Používajte čítačku obrazovky, ktorá prečíta položky nahlas</string>
   <string name="sandfly_preferences_title">Nastavenia aplikácie SandFly</string>
   <string name="tts_preferences_title">Prevod textu na reč</string>
@@ -899,7 +900,7 @@
   <string name="announcing_text_formatting_tail">Ak chcete zmeniť spôsob oznamovania formátu textu, prejdite do sekcie %1$s.</string>
   <string name="text_formatting_options_settings_path">Nastavenia aplikácie SandFly &gt; Podrobnosť &gt; Možnosti formátovania textu</string>
   <string name="text_formatting_options_settings_path_tts">Nastavenia aplikácie SandFly, potom Podrobnosť a nakoniec Možnosti formátovania textu</string>
-  <string name="announcing_text_formatiing_sample">Tento text je &lt;b&gt;tučný&lt;/b&gt;, čo znamená sebavedomie,
+  <string name="announcing_text_formatiing_sample_light">Tento text je &lt;b&gt;tučný&lt;/b&gt;, čo znamená sebavedomie,
 &lt;br&gt;zatiaľ čo tento text je &lt;u&gt;podčiarknutý&lt;/u&gt;, čo je nepochybne šepkanie.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Ruže sú červené&lt;/span&gt;, skutočná klasika.
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;Fialky sú modré&lt;/span&gt;, je to príjemný jemný odtieň.
@@ -909,6 +910,16 @@
 &lt;br&gt;
 &lt;br&gt;Farby dokážu zaplniť a oživiť obrazovku
 &lt;br&gt;v odtieňoch od &lt;font color=\"#db372d\"&gt;ohnivočervenej&lt;/font&gt; až po &lt;font color=\"#128937\"&gt;jemnú sýtozelenú&lt;/font&gt;.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[<![CDATA[Tento text je <b>napísaný tučným písmom</b>, ako sebavedomý výkrik,
+<br>zatiaľ čo tento je <u>podčiarknutý</u> a pripomína tichý šepot.<br>
+<br><span style="background-color:#b22222;">Ruže sú červené</span>, klasika, to je pravda,
+<br><span style="background-color:#0000cd;">Fialky sú modré</span>, krásny jemný odtieň.
+<br>
+<br>Niektoré sú <small>malé</small>, ako sotva viditeľné tajomstvá,
+<br>iné sú <big>obrovské</big> a zaplnia celý priestor.
+<br>
+<br>Farby sa rozžiaria v pestrej, živej scenérii,
+<br>od <font color="#f08080">ohnivej červenej</font> po <font color="#80da88">sviežu zeleň</font>, ktorá sa jemne vlní.]]></string>
   <string name="update_welcome_sandfly_16.2">Po tejto aktualizácii aplikácie SandFly máte k dispozícii novú zlepšenú mapu klávesov pre fyzické klávesnice, podporu oznamovania formátu textu a prepracované rozloženie nastavení spolu s ďalšími zlepšeniami, ktoré uľahčujú používanie aplikácie SandFly.\n\nViac o týchto zmenách sa dozviete na nasledujúcich obrazovkách.\n\nTieto informácie si môžete neskôr pozrieť v sekcii Nastavenia aplikácie SandFly &gt; Nové funkcie v aplikácii SandFly.</string>
   <string name="update_welcome_sandfly_16.2_tts">Po tejto aktualizácii aplikácie SandFly máte k dispozícii novú zlepšenú mapu klávesov pre fyzické klávesnice, podporu oznamovania formátu textu a prepracované rozloženie nastavení spolu s ďalšími zlepšeniami, ktoré uľahčujú používanie aplikácie SandFly.\n\nViac o týchto zmenách sa dozviete na nasledujúcich obrazovkách.\n\nTieto informácie si môžete neskôr pozrieť tak, že prejdete v aplikácii SandFly do nastavení a vyberiete Nové funkcie v aplikácii SandFly.</string>
   <string name="new_settings_layout_title">Nové rozloženie nastavení</string>
@@ -3418,4 +3429,5 @@
     <string name="shortcut_return_from_marker">Vrátiť sa zo značky</string>
     <string name="place_marker_no_return_position">Na tejto obrazovke nie je pozícia na návrat</string>
     <string name="place_marker_return_position_not_found">Pozícia na návrat sa nenašla</string>
+  <string name="sandfly_service_intro">SandFly poskytuje hovorenú spätnú väzbu, pomocou ktorej môžete zariadenie ovládať aj bez pozerania sa na obrazovku. Aplikácia môže byť užitočná pre ľudí, ktorí nevidia dobre obrazovku.</string>
 </resources>

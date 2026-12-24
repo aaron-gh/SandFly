@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">Khi ở trạng thái bật, ứng dụng SandFly sẽ cung cấp phản hồi bằng giọng nói để bạn có thể sử dụng thiết bị của mình mà không cần nhìn vào màn hình. Ứng dụng này có thể hữu ích cho người khiếm thị hoặc người có thị lực kém.\n\nĐể di chuyển bằng SandFly:\n• Vuốt sang phải hoặc sang trái để di chuyển giữa các mục\n• Nhấn đúp để kích hoạt một mục\n• Kéo hai ngón tay để cuộn\n\nCách tắt SandFly:\n• Nhấn vào nút chuyển. Bạn sẽ nhìn thấy một đường viền. Nhấn đúp vào nút này.\n• Trên thông báo xác nhận, hãy nhấn vào OK. Sau đó, nhấn đúp vào OK.</string>
-  <string name="sandfly_service_html_description"><![CDATA[Khi SandFly đang bật, chức năng phản hồi bằng giọng nói sẽ hoạt động để bạn có thể sử dụng thiết bị mà không cần nhìn vào màn hình. SandFly dành cho các tình huống hoặc những người gặp khó khăn khi xem màn hình.<br><br><b>Cách dùng SandFly</b><br>• Vuốt sang phải hoặc sang trái để di chuyển giữa các mục<br>• Nhấn đúp để kích hoạt một mục<br>• Kéo 2 ngón tay để cuộn<br><b>Cách tắt SandFly</b><br>1. Trong phần Cài đặt, hãy nhấn vào <b>Sử dụng SandFly</b>. Một đường viền sẽ xuất hiện. Nhấn đúp vào đó.<br>2. Trên thông báo xác nhận, hãy nhấn vào <b>Dừng</b>. Một đường viền sẽ xuất hiện. Nhấn đúp vào đó.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[Khi SandFly đang bật, chức năng phản hồi bằng giọng nói sẽ hoạt động để bạn có thể sử dụng thiết bị mà không cần nhìn vào màn hình. SandFly dành cho các tình huống hoặc những người gặp khó khăn khi xem màn hình.<br><br><b>Cách dùng SandFly</b><br>• Vuốt sang phải hoặc sang trái để di chuyển giữa các mục<br>• Nhấn đúp để kích hoạt một mục<br>• Kéo 2 ngón tay để cuộn<br><b>Cách tắt SandFly</b><br>1. Trong phần Cài đặt, hãy nhấn vào <b>Sử dụng SandFly</b>. Một đường viền sẽ xuất hiện. Nhấn đúp vào đó.<br>2. Trên thông báo xác nhận, hãy nhấn vào <b>Dừng</b>. Một đường viền sẽ xuất hiện. Nhấn đúp vào đó.]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>Cách dùng SandFly</b><br>• Vuốt sang phải hoặc sang trái để di chuyển giữa các mục<br>• Nhấn đúp để kích hoạt một mục<br>• Kéo 2 ngón tay để cuộn<br><br><b>Cách tắt SandFly</b><br>1. Trong phần Cài đặt, hãy nhấn vào <b>Sử dụng SandFly</b>. Một đường viền sẽ xuất hiện. Nhấn đúp vào đó.<br>2. Trên thông báo xác nhận, hãy nhấn vào <b>Dừng</b>. Một đường viền sẽ xuất hiện. Nhấn đúp vào đó.]]></string>
   <string name="sandfly_service_summary">Sử dụng trình đọc màn hình để nghe các mục được đọc to</string>
   <string name="sandfly_preferences_title">Cài đặt SandFly</string>
   <string name="tts_preferences_title">Chuyển văn bản sang lời nói</string>
@@ -899,7 +900,7 @@
   <string name="announcing_text_formatting_tail">Nếu muốn thay đổi cách hệ thống định dạng thông báo văn bản, bạn có thể chuyển đến %1$s.</string>
   <string name="text_formatting_options_settings_path">Cài đặt SandFly &gt; Độ chi tiết &gt; Lựa chọn định dạng văn bản</string>
   <string name="text_formatting_options_settings_path_tts">Cài đặt SandFly, sau đó vào phần Độ chi tiết rồi đến Lựa chọn định dạng văn bản</string>
-  <string name="announcing_text_formatiing_sample">Văn bản này ở dạng &lt;b&gt;in đậm&lt;/b&gt;, tiếng hét vang, mạnh mẽ, tự tin
+  <string name="announcing_text_formatiing_sample_light">Văn bản này ở dạng &lt;b&gt;in đậm&lt;/b&gt;, tiếng hét vang, mạnh mẽ, tự tin
 &lt;br&gt;Trong khi văn bản này ở dạng &lt;u&gt;gạch chân&lt;/u&gt;, lời thì thầm, chẳng chút nghi ngại.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Hồng đỏ thắm&lt;/span&gt;, xưa nay vẫn vậy,
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;Violet xanh tươi&lt;/span&gt;, sắc màu dịu yêu.
@@ -909,6 +910,7 @@
 &lt;br&gt;
 &lt;br&gt;Sắc màu tung hoành, rực rỡ hiện ra,
 &lt;br&gt;Từ &lt;font color=\"#db372d\"&gt;đỏ lửa cháy&lt;/font&gt; cho đến &lt;font color=\"#128937\"&gt;xanh lá&lt;/font&gt; dịu hoà.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[Văn bản này được <b>in đậm</b>, như tiếng gọi tự tin, <br>Còn đây là <u>gạch chân</u>, như lời thì thầm nhẹ.<br> <br><span style="background-color:#b22222;">Hoa hồng màu đỏ</span>, câu thơ quen thuộc, <br><span style="background-color:#0000cd;">Hoa violet màu xanh</span>, sắc dịu dàng xinh tươi. <br> <br>Có chữ thật <small>nhỏ</small>, như bí mật ẩn mình, <br>Có chữ thật <big>lớn</big>, chiếm trọn không gian. <br> <br>Màu sắc rực rỡ tạo bức tranh sống động, <br>Từ <font color="#f08080">đỏ rực</font> đến <font color="#80da88">xanh lá tươi</font> nhẹ nhàng lay động.]]></string>
   <string name="update_welcome_sandfly_16.2">Bản cập nhật SandFly này ra mắt \"Sơ đồ bàn phím nâng cao\" mới dành cho bàn phím vật lý, bố cục mới cho chế độ cài đặt, hỗ trợ thông báo về định dạng văn bản cùng với những điểm cải tiến khác để bạn dùng SandFly dễ dàng hơn.\n\nBạn sẽ tìm hiểu thêm về những thay đổi này ở một số màn hình tiếp theo.\n\nBạn có thể vào phần Cài đặt SandFly &gt; Tính năng mới trong SandFly để xem lại thông tin này sau.</string>
   <string name="update_welcome_sandfly_16.2_tts">Bản cập nhật SandFly này ra mắt \"Sơ đồ bàn phím nâng cao\" mới dành cho bàn phím vật lý, bố cục mới cho chế độ cài đặt, hỗ trợ thông báo về định dạng văn bản cùng với những điểm cải tiến khác để bạn dùng SandFly dễ dàng hơn.\n\nBạn sẽ tìm hiểu thêm về những thay đổi này ở một số màn hình tiếp theo.\n\nBạn có thể vào phần Cài đặt SandFly rồi vào Tính năng mới trong SandFly để xem lại thông tin này sau.</string>
   <string name="new_settings_layout_title">Bố cục mới cho chế độ cài đặt</string>
@@ -3360,4 +3362,5 @@
     <string name="shortcut_return_from_marker">Quay lại từ điểm đánh dấu</string>
     <string name="place_marker_no_return_position">Không có vị trí để quay lại trên màn hình này</string>
     <string name="place_marker_return_position_not_found">Không tìm thấy vị trí để quay lại</string>
+  <string name="sandfly_service_intro">SandFly cung cấp phản hồi bằng giọng nói để bạn có thể sử dụng thiết bị mà không cần nhìn vào màn hình. SandFly có thể giúp ích cho những người có khả năng đọc thông tin trên màn hình không tốt.</string>
 </resources>

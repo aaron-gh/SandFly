@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Kuvage see teade alati, kui subtiitrid on saadaval</string>
   <string name="bd_usb_connect_dialog_title">Braille ekraan on ühendatud USB-ga</string>
   <string name="bd_usb_connect_dialog_message">Teie seadme %s aku laadib teie Braille ekraani.\n\nKui soovite lülituda Bluetoothile, eemaldage USB-seade või USB-jaotur ja tehke valikud SandFlyi seaded &gt; Braille ekraan.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">tahvelarvuti</string>
   <string name="bd_battery_low_dialog_title">Seadme %s aku on tühjenemas</string>
   <string name="bd_battery_low_dialog_message">Teie seadme %s aku laadib teie Braille ekraani.\n\nAku säästmiseks tehke järgmist.\n\n
     1. Avage Braille ekraani seaded.\n

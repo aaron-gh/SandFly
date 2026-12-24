@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">有字幕時一律顯示此訊息</string>
   <string name="bd_usb_connect_dialog_title">點字顯示器已連接 USB</string>
   <string name="bd_usb_connect_dialog_message">點字顯示器正在使用「%s」的電池充電。\n\n如要改用藍牙，請將顯示器與 USB 或 USB 集線器解除連線，然後前往 SandFly 設定 &gt; [點字顯示器]。</string>
-  <string name="bd_device">手機</string>
+  <string name="bd_device_phone">手機</string>
+  <string name="bd_device_tablet">平板電腦</string>
   <string name="bd_battery_low_dialog_title">「%s」電量不足</string>
   <string name="bd_battery_low_dialog_message">點字顯示器正在使用「%s」的電池充電。\n\n如要節省電力：\n\n
     1. 前往點字顯示器設定\n

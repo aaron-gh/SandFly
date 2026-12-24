@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">‏כשהתכונה SandFly מופעלת, היא מפעילה את קורא המסך הקולי, כך שאפשר להשתמש במכשיר בלי להסתכל במסך. התכונה הזאת שימושית לעיוורים או ללקויי ראייה.\n\n כדי לנווט באמצעות SandFly:‏\n• מחליקים ימינה או שמאלה כדי לעבור בין פריטים\n• לוחצים לחיצה כפולה כדי להפעיל פריט כלשהו\n• גוררים שתי אצבעות כדי לגלול\n\nכדי לכבות את SandFly:‏\n• לוחצים על המתג. יופיע קו מתאר. לוחצים לחיצה כפולה על המתג.\n• בהודעת האישור, לוחצים על \'אישור\'. לאחר מכן, לוחצים לחיצה כפולה על \'אישור\'.</string>
-  <string name="sandfly_service_html_description"><![CDATA[‏כשהתכונה SandFly מופעלת, היא מפעילה את קורא המסך הקולי, כך שאפשר להשתמש במכשיר בלי להסתכל במסך. התכונה SandFly מיועדת למצבים שבהם קשה לראות את המסך או לאנשים שמתקשים לראות אותו.<br><br><b>איך להשתמש ב-SandFly‏</b><br>• מחליקים ימינה או שמאלה כדי לעבור בין פריטים.<br>• לוחצים לחיצה כפולה כדי להפעיל פריט.<br>• גוררים 2 אצבעות כדי לגלול.<br><b>איך להשבית את SandFly‏</b><br>‏1. בהגדרות, לוחצים על <b>שימוש ב-SandFly‏</b>. יוצג קו מתאר. לוחצים לחיצה כפולה על הקו.<br>‏2. בהודעת האישור, לוחצים על <b>עצירה</b>. יוצג קו מתאר. לוחצים לחיצה כפולה על הקו.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[‏כשהתכונה SandFly מופעלת, היא מפעילה את קורא המסך הקולי, כך שאפשר להשתמש במכשיר בלי להסתכל במסך. התכונה SandFly מיועדת למצבים שבהם קשה לראות את המסך או לאנשים שמתקשים לראות אותו.<br><br><b>איך להשתמש ב-SandFly‏</b><br>• מחליקים ימינה או שמאלה כדי לעבור בין פריטים.<br>• לוחצים לחיצה כפולה כדי להפעיל פריט.<br>• גוררים 2 אצבעות כדי לגלול.<br><b>איך להשבית את SandFly‏</b><br>‏1. בהגדרות, לוחצים על <b>שימוש ב-SandFly‏</b>. יוצג קו מתאר. לוחצים לחיצה כפולה על הקו.<br>‏2. בהודעת האישור, לוחצים על <b>עצירה</b>. יוצג קו מתאר. לוחצים לחיצה כפולה על הקו.]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[‏<b>איך להשתמש ב-SandFly‏</b><br>• מחליקים ימינה או שמאלה כדי לעבור בין פריטים.<br>• לוחצים לחיצה כפולה כדי להפעיל פריט.<br>• גוררים 2 אצבעות כדי לגלול.<br><br><b>איך להשבית את SandFly‏</b><br>‏1. בהגדרות, לוחצים על <b>שימוש ב-SandFly‏</b>. יוצג ריבוע ירוק. לוחצים לחיצה כפולה על הפריט שהריבוע הירוק מקיף.<br>‏2. בהודעת האישור, לוחצים על <b>עצירה</b>. יוצג ריבוע ירוק. לוחצים לחיצה כפולה על הפריט שהריבוע הירוק מקיף.]]></string>
   <string name="sandfly_service_summary">שימוש בקורא המסך להקראת פריטים</string>
   <string name="sandfly_preferences_title">‏ההגדרות של SandFly</string>
   <string name="tts_preferences_title">‏המרת טקסט לדיבור (TTS)</string>
@@ -899,7 +900,7 @@
   <string name="announcing_text_formatting_tail">אפשר לשנות את אופן ההודעה על עיצוב טקסט דרך %1$s.</string>
   <string name="text_formatting_options_settings_path">‏ההגדרות של SandFly &gt; דרגת מלל &gt; אפשרויות לעיצוב טקסט</string>
   <string name="text_formatting_options_settings_path_tts">‏ההגדרות של SandFly, לאחר מכן דרגת מלל, ואז אפשרויות לעיצוב טקסט</string>
-  <string name="announcing_text_formatiing_sample">‏הטקסט הזה &lt;b&gt;מודגש&lt;/b&gt;, כמו צעקה רועשת,
+  <string name="announcing_text_formatiing_sample_light">‏הטקסט הזה &lt;b&gt;מודגש&lt;/b&gt;, כמו צעקה רועשת,
 &lt;br&gt;ולעומת זאת הטקסט הזה &lt;u&gt;מודגש בקו תחתון&lt;/u&gt;, כמו לחישה מבוישת.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;רוב הוורדים אדומים&lt;/span&gt;, זאת כולם כבר יודעים,
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;אבל רוב פרחי הזכריני כחולים&lt;/span&gt;, פרט שלא תמיד זוכרים.
@@ -909,6 +910,16 @@
 &lt;br&gt;
 &lt;br&gt;צבעים יכולים להתמזג בתצוגה מדהימה,
 &lt;br&gt;ולעבור מ&lt;font color=\"#db372d\"&gt;אדום לוהט&lt;/font&gt; ל&lt;font color=\"#128937\"&gt;ירוק עז&lt;/font&gt; בהדרגה.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[הטקסט הזה <b>מודגש</b>, כמו קריאה מלאת ביטחון,
+<br>וזה <u>קו תחתון</u>, כמו לחישה, ללא ספק.<br>
+<br><span style="background-color:#b22222;">הוורדים אדומים</span>, קלאסיקה, זה נכון,
+<br><span style="background-color:#0000cd;">הסיגליות כחולות</span>, בגוון רך ונעים.
+<br>
+<br>חלקם <small>קטנים</small>, כמו סודות שכמעט נעלמים,
+<br>ואחרים <big>ענקיים</big>, ודורשים את כל האוויר.
+<br>
+<br>הצבעים מתפרצים במראה מלא חיים,
+<br>מ-<font color="#f08080">אדום לוהט</font> ועד <font color="#80da88">ירוק רענן</font>, בתנועה עדינה.]]></string>
   <string name="update_welcome_sandfly_16.2">‏בעדכון הזה של SandFly הוספנו מפת מקשים משופרת חדשה למקלדות פיזיות, תמיכה בהודעות על עיצוב טקסט ופריסת הגדרות בעיצוב חדש, וגם שיפורים אחרים כדי להקל על השימוש ב-SandFly‏.\n\nבמסכים הבאים יש מידע נוסף על השינויים האלה.\n\nרוצה לקרוא את זה אחר כך? המידע נמצא ב\"ההגדרות של SandFly\" &gt; \"תכונות חדשות ב-SandFly\".</string>
   <string name="update_welcome_sandfly_16.2_tts">‏בעדכון הזה של SandFly הוספנו מפת מקשים משופרת חדשה למקלדות פיזיות, תמיכה בהודעות על עיצוב טקסט ופריסת הגדרות בעיצוב חדש, וגם שיפורים אחרים כדי להקל על השימוש ב-SandFly.‏\n\nבמסכים הבאים יש מידע נוסף על השינויים האלו.\n\nרוצה לקרוא את זה אחר כך? המידע נמצא ב\"ההגדרות של SandFly\", בקטע \"תכונות חדשות ב-SandFly\".</string>
   <string name="new_settings_layout_title">פריסת ההגדרות החדשה</string>
@@ -3396,4 +3407,5 @@
     <string name="shortcut_return_from_marker">חזרה מהסימנייה</string>
     <string name="place_marker_no_return_position">אין מיקום לחזור אליו במסך הזה</string>
     <string name="place_marker_return_position_not_found">המיקום לחזרה לא נמצא</string>
+  <string name="sandfly_service_intro">‏התכונה SandFly נותנת משוב קולי. בעזרתה אפשר להשתמש במכשיר בלי להסתכל במסך. SandFly יכולה להועיל לאנשים שמתקשים לראות את המסך.</string>
 </resources>

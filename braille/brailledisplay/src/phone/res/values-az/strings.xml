@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Subtitrlər mövcud olduqda həmişə bu mesajı göstərin</string>
   <string name="bd_usb_connect_dialog_title">Brayl displeyi USB-yə qoşulub</string>
   <string name="bd_usb_connect_dialog_message">%s batareyası brayl displeyinizi şarj edir.\n\nBluetooth\'a keçmək lazımdırsa, USB və ya USB habını ayırın və SandFly ayarları &gt; Brayl displeyinə keçin.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">telefon</string>
   <string name="bd_battery_low_dialog_title">%s enerjisi azdır</string>
   <string name="bd_battery_low_dialog_message">%s batareyası brayl displeyinizi şarj edir.\n\nEnerjiyə qənaət üçün:\n\n
     1. Brayl displey ayarlarına keçin\n

@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Sempre mostrar esta mensagem quando as legendas estiverem disponíveis</string>
   <string name="bd_usb_connect_dialog_title">Linha Braille conectado via USB</string>
   <string name="bd_usb_connect_dialog_message">A bateria do seu %s está carregando a linha braille.\n\nSe você precisar mudar para a conexão Bluetooth, desconecte o hub ou a entrada USB e acesse as configurações do SandFly &gt; Linha braille.</string>
-  <string name="bd_device">telefone</string>
+  <string name="bd_device_phone">telefone</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">Bateria fraca %s</string>
   <string name="bd_battery_low_dialog_message">A bateria do seu %s está carregando a linha braille.\n\nPara economizar bateria, siga estas etapas:\n\n
     1. Acesse as configurações da linha braille.\n

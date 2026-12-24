@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Ne használja</string>
   <string name="next_keyboard">Következő billentyűzet</string>
   <string name="braille_tutorial_title">Braille-billentyűzet útmutatója</string>
-  <string name="tutorial_intro_description">A Braille-billentyűzettel a képernyőre koppintva írhatja be a hatpontos Braille-szimbólumokat.\n\nÖn egységesített angol Braille-t használ. A gépelés nyelvének módosításához lépjen a SandFly beállításaiba.\n\nA Braille-íráshoz más helyzetben kell tartania és használnia telefonját.</string>
+  <string name="tutorial_intro_description_phone">A Braille-billentyűzettel a képernyőre koppintva írhatja be a hatpontos Braille-szimbólumokat.\n\nÖn egységesített angol Braille-t használ. A gépelés nyelvének módosításához lépjen a SandFly beállításaiba.\n\nA Braille-íráshoz más helyzetben kell tartania és használnia telefonját.</string>
+  <string name="tutorial_intro_description_tablet">A Braille-billentyűzet segítségével a képernyőre koppintva 6 pontos Braille-írást írhat be.\n\nEgységes angol Braille-írást használ. A beviteli nyelv megváltoztatásához lépjen a SandFly beállításokhoz.</string>
   <string name="next_step">Tovább</string>
   <string name="leave_keyboard">Kilépés a Braille-billentyűzetből</string>
   <string name="hold_six_fingers_description">Ön nem tudja majd használni a hagyományos SandFly-kézmozdulatokat a Braille-billentyűzeten.\n\nElső lépésként állítsa be a hatpontos Braille-szimbólumok helyzetét a gépeléshez.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Mostantól nem tudja használni a hagyományos SandFly-kézmozdulatokat. A Braille-billentyűzet használatakor a SandFly funkció nem áll rendelkezésre.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Kezdésként fordítsa úgy a telefonját, hogy a hátlapja nézzen Ön felé.\n\nEzután fordítsa el a telefont fekvő pozícióba. A telefon rövidebb oldalait fogja közben. Jobb keze a telefon USB-csatlakozó felőli végén legyen. A három középső ujját tartsa a képernyőn, kis- és hüvelykujjával pedig tartsa a telefont.\n\nAmikor készen áll, koppintson duplán a képernyőn a folytatáshoz.\n\nA Braille-billentyűzet elhagyásához csúsztasson a talaj felé három ujjal. Ezzel visszavált az eredeti billentyűzetére.</string>
   <string name="rotate_orientation_continue_announcement">Telefonja függőleges pozícióban van. A folytatáshoz fordítsa vízszintes helyzetbe úgy, hogy a hosszabb oldala legyen alul. Ezután fordítsa meg a képernyőt, úgy, hogy a telefon hátlapja nézzen Ön felé. Amikor készen áll, koppintson duplán a képernyőn a folytatáshoz.</string>
-  <string name="type_letter_a_announcement">Továbbra is a képernyő hátlapja nézzen Ön felé. Két kezével tartsa a telefon rövid oldalait úgy, hogy mindkét kezének három középső ujjával meg tudja érinteni a képernyőt.\n\nA bal mutatóujjának az 1. ponton kell lennie. Koppintson az 1. pontra az „A” betű beírásához.</string>
+  <string name="type_letter_a_announcement_phone">Továbbra is a képernyő hátlapja nézzen Ön felé. Két kezével tartsa a telefon rövid oldalait úgy, hogy mindkét kezének három középső ujjával meg tudja érinteni a képernyőt.\n\nA bal mutatóujjának az 1. ponton kell lennie. Koppintson az 1. pontra az „A” betű beírásához.</string>
+  <string name="type_letter_a_announcement_tablet">A bal mutatóujjának az 1. ponton kell lennie. Most érintse meg az 1. pontot az „A” betű beírásához.</string>
   <string name="type_letter_a_inactive_announcement">Koppintson bal mutatóujjával az 1. pontra az „A” betű beírásához.</string>
   <string name="type_letter_inactive_announcement">Koppintson %1$s a következő betű beírásához: %2$s.</string>
   <string name="swipe_left_announcement">Betű törléséhez csúsztasson balra. Próbálja ki most.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Billentyűzet elrejtése. Ez általában elrejti a billentyűzetet. A Braille-billentyűzet továbbra is nyitva marad, mert ez még mindig az útmutató része.</string>
   <string name="swipe_down_3_fingers_announcement">A másik billentyűzetre való váltáshoz csúsztasson lefelé három ujjal. Próbálja ki most.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Következő billentyűzet. Általában ezzel a következő billentyűzetre vált. Most azonban továbbra is a Braille-billentyűzeten marad, mert ez még mindig az útmutató része.</string>
-  <string name="swipe_up_3_fingers_announcement">Úgy is gépelhet „Tabletop” módban, hogy asztalra fekteti a telefont. Az útmutató befejezéséhez csúsztasson felfelé három ujjal, és keresse meg az útmutató befejezése lehetőséget.</string>
-  <string name="open_context_menu_announcement">A beállítások menü megnyílt. Fordítsa vissza a telefont a szokásos helyzetbe, hogy Ön felé nézzen a képernyője, és tartsa a megszokott módon. Mostantól a hagyományos SandFly-kézmozdulatokkal navigálhat. További beállítások megtekintéséhez csúsztasson jobbra.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Úgy is gépelhet „Tabletop” módban, hogy asztalra fekteti a telefont. Az útmutató befejezéséhez csúsztasson felfelé három ujjal, és keresse meg az útmutató befejezése lehetőséget.</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Az oktatóanyag befejezéséhez csúsztassa felfelé három ujját, és keresse meg az oktatóanyag befejezése lehetőséget</string>
+  <string name="open_context_menu_announcement_phone">A beállítások menü megnyílt. Fordítsa vissza a telefont a szokásos helyzetbe, hogy Ön felé nézzen a képernyője, és tartsa a megszokott módon. Mostantól a hagyományos SandFly-kézmozdulatokkal navigálhat. További beállítások megtekintéséhez csúsztasson jobbra.</string>
+  <string name="open_context_menu_announcement_tablet">Az opciók menüje meg van nyitva. Mostantól a szokásos SandFly-kézmozdulatokkal navigálhat. További lehetőségek megtekintéséhez csúsztassa jobbra az ujját.</string>
   <string name="hold_six_fingers_announcement">%s\nFektesse az asztalra az eszközt. Ezután mindkét kezének három középső ujjával tartsa lenyomva a képernyőt olyan helyzetben, hogy kényelmesen tudjon gépelni.</string>
   <string name="hold_six_fingers_inactive_announcement">Fektesse az asztalra az eszközt. Ezután mindkét kezének három középső ujjával tartsa lenyomva a képernyőt olyan helyzetben, hogy kényelmesen tudjon gépelni.</string>
-  <string name="finish_tutorial_announcement">A Braille-billentyűzet látható. Fordítsa úgy a telefonját, hogy a hátlapja nézzen Ön felé. Fordítsa a telefont fekvő pozícióba. Majd kezdjen el gépelni.</string>
+  <string name="finish_tutorial_announcement_phone">A Braille-billentyűzet látható. Fordítsa úgy a telefonját, hogy a hátlapja nézzen Ön felé. Fordítsa a telefont fekvő pozícióba. Majd kezdjen el gépelni.</string>
+  <string name="finish_tutorial_announcement_tablet">Braille-billentyűzet megjelenítése.</string>
   <string name="perform_hide_keyboard_announcement">Billentyűzet elrejtése</string>
   <string name="perform_switch_keyboard_announcement">Billentyűzetváltás</string>
   <string name="perform_submit_text_announcement">Szöveg beküldése</string>

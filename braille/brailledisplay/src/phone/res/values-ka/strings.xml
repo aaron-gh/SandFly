@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">ამ შეტყობინების ჩვენება ყოველთვის, როდესაც ხელმისაწვდომია სუბტიტრები</string>
   <string name="bd_usb_connect_dialog_title">ბრაილის ეკრანი დაკავშირებულია USB-სთან</string>
   <string name="bd_usb_connect_dialog_message">თქვენი %s-ის ბატარეა იტენება თქვენს ბრაილის ეკრანზე.\n\nთუ Bluetooth-ზე გადართვა გჭირდებათ, გათიშეთ USB ან USB ჰაბი და გადადით აქ: SandFly-ის პარამეტრები &gt; ბრაილის ეკრანი</string>
-  <string name="bd_device">ტელეფონი</string>
+  <string name="bd_device_phone">ტელეფონი</string>
+  <string name="bd_device_tablet">ტაბლეტი</string>
   <string name="bd_battery_low_dialog_title">%s ბატარეა იცლება</string>
   <string name="bd_battery_low_dialog_message">თქვენი %s-ის ბატარეა ტენის ბრაილის ეკრანს.\n\nბატარეის დაზოგვისთვის:\n\n
     1. გადადით ბრაილის ეკრანის პარამეტრებზე\n

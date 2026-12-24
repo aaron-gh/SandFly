@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">സബ്‌ടൈറ്റിലുകൾ ലഭ്യമാകുമ്പോഴെല്ലാം ഈ സന്ദേശം കാണിക്കുക</string>
   <string name="bd_usb_connect_dialog_title">ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ, USB-യിലേക്ക് കണക്റ്റ് ചെയ്തു</string>
   <string name="bd_usb_connect_dialog_message">നിങ്ങളുടെ %s എന്നതിന്റെ ബാറ്ററി, ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ ചാർജ് ചെയ്യുന്നുണ്ട്.\n\nനിങ്ങൾക്ക് Bluetooth-ലേക്ക് മാറണമെങ്കിൽ, USB അല്ലെങ്കിൽ USB ഹബ് വിച്ഛേദിച്ച് SandFly ക്രമീകരണം &gt; ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ എന്നതിലേക്ക് പോകുക.</string>
-  <string name="bd_device">ഫോൺ</string>
+  <string name="bd_device_phone">ഫോൺ</string>
+  <string name="bd_device_tablet">ടാബ്ലറ്റ്</string>
   <string name="bd_battery_low_dialog_title">%s ചാർജ് കുറവാണ്</string>
   <string name="bd_battery_low_dialog_message">%s എന്നതിന്റെ ബാറ്ററി ചാർജ് നിങ്ങളുടെ ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ കുറയ്ക്കുന്നു.\n\nബാറ്ററി ലാഭിക്കാൻ:\n\n
     1. ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ ക്രമീകരണത്തിലേക്ക് പോകുക\n

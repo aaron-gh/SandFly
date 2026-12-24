@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">‏عند تفعيل ميزة SandFly، تقدِّم الميزة وصفًا شفهيًا للشاشة حتى تتمكن من استخدام جهازك بدون النظر إلى الشاشة. وهذا يمكن أن يساعد المستخدمين المكفوفين أو الذين يعانون من ضعف في النظر.\n\nللتنقل باستخدام ميزة SandFly‏:\n•  مرّر سريعًا لليسار أو لليمين للتنقل بين العناصر.\n•  انقر مرّتين لتفعيل أحد العناصر.\n•  اسحب بإصبعين للتمرير.\n\nلإيقاف ميزة SandFly‏:\n•  انقر على مفتاح التحكّم، وسيظهر لك مخطط، ثم انقر مرّتين على مفتاح التحكّم.\n•  عند ظهور رسالة التأكيد، انقر على \"حسنًا\"، ثم انقر مرّتين على \"حسنًا\".</string>
-  <string name="sandfly_service_html_description"><![CDATA[‏عندما تكون ميزة SandFly مفعَّلة، يتم وصف الشاشة شفهيًا لتتمكّن من استخدام جهازك بدون النظر إلى الشاشة. تم تصميم ميزة SandFly لاستخدامها في المواقف التي يصعب فيها رؤية الشاشة أو مع الأشخاص الذين يجدون صعوبة في ذلك.<br><br><b>طريقة استخدام SandFly‏</b><br>• مرِّر سريعًا لليسار أو اليمين للتنقل بين العناصر.<br>• انقر مرّتين لتفعيل أحد العناصر.<br>• اسحب بإصبعين على الشاشة للانتقال للأعلى أو للأسفل.<br><b>طريقة إيقاف ميزة SandFly‏</b><br>‏1. في \"الإعدادات\"، انقر على <b>استخدام SandFly‏</b> وسيظهر لك مخطط. انقر مرّتين على المخطط.‏<br>‏2. في رسالة التأكيد، انقر على <b>إيقاف</b> وسيظهر لك مخطط. انقر مرّتين على المخطط.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[‏عندما تكون ميزة SandFly مفعَّلة، يتم وصف الشاشة شفهيًا لتتمكّن من استخدام جهازك بدون النظر إلى الشاشة. تم تصميم ميزة SandFly لاستخدامها في المواقف التي يصعب فيها رؤية الشاشة أو مع الأشخاص الذين يجدون صعوبة في ذلك.<br><br><b>طريقة استخدام SandFly‏</b><br>• مرِّر سريعًا لليسار أو اليمين للتنقل بين العناصر.<br>• انقر مرّتين لتفعيل أحد العناصر.<br>• اسحب بإصبعين على الشاشة للانتقال للأعلى أو للأسفل.<br><b>طريقة إيقاف ميزة SandFly‏</b><br>‏1. في \"الإعدادات\"، انقر على <b>استخدام SandFly‏</b> وسيظهر لك مخطط. انقر مرّتين على المخطط.‏<br>‏2. في رسالة التأكيد، انقر على <b>إيقاف</b> وسيظهر لك مخطط. انقر مرّتين على المخطط.]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[‏<b>طريقة استخدام ميزة SandFly‏</b><br>• مرِّر سريعًا لليمين أو لليسار للتنقل بين العناصر<br>• انقر مرّتين لتفعيل أحد العناصر<br>• اسحب بإصبعين على الشاشة للانتقال للأعلى أو للأسفل<br><br><b>طريقة إيقاف ميزة SandFly‏</b><br>‏1. في \"الإعدادات\"، انقر على <b>استخدام SandFly‏</b> وسيظهر لك مخطط. انقر مرّتين على المخطط.‏<br>‏2. في رسالة التأكيد، انقر على <b>إيقاف</b> وسيظهر لك مخطط. انقر مرّتين على المخطط.]]></string>
   <string name="sandfly_service_summary">استخدام قارئ شاشة لسماع العناصر المعروضة عليها بصوتٍ عالٍ</string>
   <string name="sandfly_preferences_title">‏إعدادات SandFly</string>
   <string name="tts_preferences_title">تحويل النص إلى كلام</string>
@@ -1063,7 +1064,7 @@
   <string name="announcing_text_formatting_tail">إذا أردت تغيير طريقة الإعلان عن النص المنسَّق، يمكنك الانتقال إلى %1$s.</string>
   <string name="text_formatting_options_settings_path">‏إعدادات SandFly &gt; الإسهاب &gt; خيارات تنسيق النص</string>
   <string name="text_formatting_options_settings_path_tts">‏\"إعدادات SandFly\" ثم \"الإسهاب\" ثم \"خيارات تنسيق النص\"</string>
-  <string name="announcing_text_formatiing_sample">‏هذا النصُّ &lt;b&gt;غامقٌ&lt;b&gt;، صوتٌ واثقٌ يلوحُ
+  <string name="announcing_text_formatiing_sample_light">‏هذا النصُّ &lt;b&gt;غامقٌ&lt;b&gt;، صوتٌ واثقٌ يلوحُ
 &lt;br&gt;وهذا &lt;/u&gt;مُسطَّرٌ&lt;/u&gt;، همسٌ خفيٌّ يبوحُ&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;حُمُرُ الورودِ&lt;/span&gt;، تقليدٌ عريقُ
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;وزُرقُ البنفسجِ&lt;/span&gt;، لونٌ رقيقُ
@@ -1073,6 +1074,7 @@
 &lt;br&gt;
 &lt;br&gt;تزهو الألوانُ في عرض بهيج
 &lt;br&gt;من &lt;font color=\"#db372d\"&gt;نار الحُمرِ&lt;/font&gt; &lt;font color=\"#128937\"&gt;لخضرةٍ&lt;/font&gt; تَلِيج.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[هذا النص بخط <b>عريض</b>، كصيحة واثقة، <br>وهذا <u>تحته خط</u>، كهمسة رقيقة.<br> <br><span style="background-color:#b22222;">الورود حمراء</span>، عبارة مألوفة، <br><span style="background-color:#0000cd;">والبنفسج أزرق</span>، بلون ناعم جميل. <br> <br>بعض الكلمات <small>صغيرة</small>، كأسرار خفيّة، <br>وبعضها <big>ضخمة</big>، تملأ المكان. <br> <br>ترسم الألوان لوحة نابضة بالحياة، <br>من <font color="#f08080">الأحمر الناري</font> إلى <font color="#80da88">الأخضر الوارف</font> المتمايل برفق.]]></string>
   <string name="update_welcome_sandfly_16.2">‏يتضمّن تحديث SandFly الأخير \"خريطة مفاتيح محسّنة\" جديدة للوحات المفاتيح الخارجية، وإمكانية قراءة التغييرات في تنسيق النص، وتصميم جديد للإعدادات، بالإضافة إلى تحسينات أخرى لتسهيل استخدام SandFly.\n\nتتوفّر معلومات إضافية حول هذه التغييرات في الصفحات القليلة التالية.\n\nيمكنك مراجعة هذه المعلومات لاحقًا من خلال الانتقال إلى \"إعدادات SandFly\" &gt; \"الميزات الجديدة في SandFly\".</string>
   <string name="update_welcome_sandfly_16.2_tts">‏يتضمّن تحديث SandFly الأخير \"خريطة مفاتيح محسّنة\" جديدة للوحات المفاتيح الخارجية، وإمكانية قراءة التغييرات في تنسيق النص، وتصميم جديد للإعدادات، بالإضافة إلى تحسينات أخرى لتسهيل استخدام SandFly.\n\nتتوفّر معلومات إضافية حول هذه التغييرات في الصفحات القليلة التالية.\n\nيمكن مراجعة هذه المعلومات لاحقًا من خلال الانتقال إلى \"إعدادات SandFly\" ثم \"الميزات الجديدة في SandFly\".</string>
   <string name="new_settings_layout_title">تصميم جديد للإعدادات</string>
@@ -3593,4 +3595,5 @@
     <string name="value_text_recognition_script_chinese">الصينية</string>
     <string name="value_text_recognition_script_japanese">اليابانية</string>
     <string name="value_text_recognition_script_korean">الكورية</string>
+  <string name="sandfly_service_intro">‏توفّر ميزة SandFly وصفًا شفهيًا للشاشة حتى يتسنى لك استخدام جهازك بدون النظر إليها. قد تكون SandFly مفيدةً للأشخاص الذين يجدون صعوبة في رؤية الشاشة.</string>
 </resources>

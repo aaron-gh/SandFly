@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Palaging ipakita ang mensaheng ito kapag available ang mga caption</string>
   <string name="bd_usb_connect_dialog_title">Nakakonekta sa USB ang braille display</string>
   <string name="bd_usb_connect_dialog_message">China-charge ng baterya ng iyong %s ang braille display mo.\n\nKung kailangan mong lumipat sa Bluetooth, idiskonekta ang iyong USB o USB hub at pumunta sa mga setting ng SandFly &gt; Braille bisplay.</string>
-  <string name="bd_device">telepono</string>
+  <string name="bd_device_phone">telepono</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">Kaunti na lang ang baterya ng %s</string>
   <string name="bd_battery_low_dialog_message">China-charge ng baterya ng iyong %s ang braille display mo.\n\nPara makatipid ng baterya:\n\n
     1. Pumunta sa mga setting ng braille display\n

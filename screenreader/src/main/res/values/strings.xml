@@ -30,9 +30,14 @@
       Source: A html description of TalkBack for Android R and above.
       Description: This is presented in html to the user on the accessibility settings view. [CHAR_LIMIT=NONE]
     -->
-    <string name="sandfly_service_html_description">
+    <string name="sandfly_service_html_description_older">
       <![CDATA[When SandFly is on, it provides spoken feedback so that you can use your device without looking at the screen. SandFly is intended for situations or people who have difficulty seeing the screen.<br><br><b>How to use SandFly</b><br>• Swipe right or left to move between items<br>• Double-tap to activate an item<br>• Drag 2 fingers to scroll<br><b>How to turn off SandFly</b><br>1. In Settings, tap <b>Use SandFly</b>. There will be an outline. Double-tap it.<br>2. On the confirmation message, tap <b>Stop</b>. There will be an outline. Double-tap it.]]>
     </string>
+    <!--
+      Source: A html description of SandFly for Android T and above.
+      Description: This is presented in html to the user on the accessibility settings view. [CHAR_LIMIT=NONE]
+    -->
+    <string name="sandfly_service_html_description_v33"><![CDATA[<b>How to use SandFly</b><br>• Swipe right or left to move between items<br>• Double-tap to activate an item<br>• Drag 2 fingers to scroll<br><br><b>How to turn off SandFly</b><br>1. In Settings, tap <b>Use SandFly</b>. There will be an outline. Double-tap it.<br>2. On the confirmation message, tap <b>Stop</b>. There will be an outline. Double-tap it.]]></string>
 
     <!--
       Source: A brief summary of TalkBack.
@@ -7766,7 +7771,7 @@
   <!-- The speech of the path of the text formatting options in TalkBack Settings.  [CHAR_LIMIT=NONE]-->
   <string name="text_formatting_options_settings_path_tts">SandFly settings then Verbosity then Text formatting options</string>
   <!-- An example to test announcing text formatting feature. [CHAR_LIMIT=NONE]-->
-  <string name="announcing_text_formatiing_sample"><![CDATA[This text is in <b>bold</b>, a confident shout,
+  <string name="announcing_text_formatiing_sample_light"><![CDATA[This text is in <b>bold</b>, a confident shout,
 <br>While this is <u>underlined</u>, a whisper, no doubt.<br>
 <br><span style="background-color:#f08080;">Roses are red</span>, a classic, it\'s true,
 <br><span style="background-color:#a1c9ff;">Violets are blue</span>, a lovely soft hue.
@@ -7776,6 +7781,17 @@
 <br>
 <br>Colors can splash, a vibrant display,
 <br>From <font color="#db372d">fiery red</font> to <font color="#128937">verdant green\'s</font> gentle sway.]]></string>
+  <!-- An example to test announcing text formatting feature. [CHAR_LIMIT=NONE]-->
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[This text is in <b>bold</b>, a confident shout,
+<br>While this is <u>underlined</u>, a whisper, no doubt.<br>
+<br><span style="background-color:#b22222;">Roses are red</span>, a classic, it\'s true,
+<br><span style="background-color:#0000cd;">Violets are blue</span>, a lovely soft hue.
+<br>
+<br>Some are <small>small</small>, like secrets barely there,
+<br>And some are <big>huge</big>, demanding all the air.
+<br>
+<br>Colors can splash, a vibrant display,
+<br>From <font color="#f08080">fiery red</font> to <font color="#80da88">verdant green\'s</font> gentle sway.]]></string>
   <!-- The text about what's new in TalkBack 16.2. [CHAR_LIMIT=NONE]-->
   <string name="update_welcome_sandfly_16.2">This SandFly update introduces a new \"Enhanced keymap\" for physical keyboards, support for text formatting announcements, and a redesigned settings layout, along with other improvements to make SandFly easier to use.\n\nYou will learn more about these changes in the next few screens.\n\nYou can review this information later in SandFly settings > New features in SandFly.</string>
   <!-- The sppech about what's new in TalkBack 16.2. [CHAR_LIMIT=NONE]-->
@@ -9282,4 +9298,6 @@
     <string name="shortcut_nvda_remote_connect">Connect or disconnect NVDA Remote</string>
     <!-- Command that sends this phone's keys and gestures to the computer, or keeps them on the phone, during an NVDA Remote session. [CHAR_LIMIT=NONE] -->
     <string name="shortcut_nvda_remote_switch">Switch NVDA Remote input between phone and computer</string>
+  <!-- Talkback service detail intro for Android T and above. [CHAR_LIMIT=NONE] -->
+  <string name="sandfly_service_intro">SandFly provides spoken feedback so that you can use your device without looking at the screen. SandFly can be helpful for people who have difficulty seeing the screen.</string>
 </resources>

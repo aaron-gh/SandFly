@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">Kui SandFly on sees, annab see teile suulist tagasisidet, et seadet saaks kasutada ilma ekraanikuva vaatamata. See on abiks pimedatele ja vaegnägijatele.\n\nSandFlyi abil navigeerimiseks toimige järgmiselt.\n• Üksuste vahel liikumiseks pühkige paremale või vasakule.\n• Üksuse aktiveerimiseks topeltpuudutage.\n• Kerimiseks lohistage kahe sõrmega.\n\nSandFlyi väljalülitamiseks toimige järgmiselt.\n• Puudutage lülitit. Näete kontuuri. Topeltpuudutage lülitit.\n• Puudutage kinnitussõnumis nuppu OK. Seejärel topeltpuudutage nuppu OK.</string>
-  <string name="sandfly_service_html_description"><![CDATA[Kui SandFly on sisse lülitatud, annab see teile suulist tagasisidet, et saaksite seadet kasutada ilma ekraanikuva vaatamata. SandFly on mõeldud olukordadeks, kui ekraanikuva on keeruline vaadata, või inimestele, kelle jaoks ekraani kasutamine on keeruline.<br><br><b>Kuidas SandFlyi kasutada?</b><br>• Üksuste vahel liikumiseks pühkige paremale või vasakule.<br>• Üksuse aktiveerimiseks topeltpuudutage.<br>• Kerimiseks lohistage kahe sõrmega.<br><b>Kuidas SandFly välja lülitada?</b><br>1. Puudutage seadetes valikut <b>Kasuta funktsiooni SandFly</b>. Näete piirjoont. Topeltpuudutage seda.<br>2. Puudutage kinnitussõnumis nuppu <b>Peata</b>. Näete piirjoont. Topeltpuudutage seda.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[Kui SandFly on sisse lülitatud, annab see teile suulist tagasisidet, et saaksite seadet kasutada ilma ekraanikuva vaatamata. SandFly on mõeldud olukordadeks, kui ekraanikuva on keeruline vaadata, või inimestele, kelle jaoks ekraani kasutamine on keeruline.<br><br><b>Kuidas SandFlyi kasutada?</b><br>• Üksuste vahel liikumiseks pühkige paremale või vasakule.<br>• Üksuse aktiveerimiseks topeltpuudutage.<br>• Kerimiseks lohistage kahe sõrmega.<br><b>Kuidas SandFly välja lülitada?</b><br>1. Puudutage seadetes valikut <b>Kasuta funktsiooni SandFly</b>. Näete piirjoont. Topeltpuudutage seda.<br>2. Puudutage kinnitussõnumis nuppu <b>Peata</b>. Näete piirjoont. Topeltpuudutage seda.]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>Kuidas SandFlyi kasutada?</b><br>• Üksuste vahel liikumiseks pühkige paremale või vasakule.<br>• Üksuse aktiveerimiseks topeltpuudutage.<br>• Kerimiseks lohistage kahe sõrmega.<br><br><b>Kuidas SandFly välja lülitada?</b><br>1. Puudutage seadetes valikut <b>Kasuta funktsiooni SandFly</b>. Näete piirjoont. Topeltpuudutage seda.<br>2. Puudutage kinnitussõnumis nuppu <b>Peata</b>. Näete piirjoont. Topeltpuudutage seda.]]></string>
   <string name="sandfly_service_summary">Ekraanilugeja kasutamine valjult etteloetavate üksuste kuulamiseks.</string>
   <string name="sandfly_preferences_title">SandFlyi seaded</string>
   <string name="tts_preferences_title">Kõnesüntees</string>
@@ -899,7 +900,7 @@
   <string name="announcing_text_formatting_tail">Kui soovite muuta vormindatud teksti ettelugemise viisi, avage %1$s.</string>
   <string name="text_formatting_options_settings_path">SandFlyi seaded &gt; Paljusõnalisus &gt; Teksti vorminduse valikud</string>
   <string name="text_formatting_options_settings_path_tts">SandFlyi seaded, seejärel Paljusõnalisus ja siis Teksti vorminduse valikud</string>
-  <string name="announcing_text_formatiing_sample">See tekst on &lt;b&gt;paksus kirjas&lt;/b&gt;, enesekindel hüüatus.
+  <string name="announcing_text_formatiing_sample_light">See tekst on &lt;b&gt;paksus kirjas&lt;/b&gt;, enesekindel hüüatus.
 &lt;br&gt;Samas see on &lt;u&gt;allajoonitud&lt;/u&gt;, sosin, ilma mingi kahtluseta.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Roosid on punased&lt;/span&gt;, klassika, see on tõsi.
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;Kannikesed on sinised&lt;/span&gt;, meeldiv pehme toon.
@@ -909,6 +910,7 @@
 &lt;br&gt;
 &lt;br&gt;Värvid võivad pritsida, ergas kuva.
 &lt;br&gt; &lt;font color=\"#db372d\"&gt;Tulipunasest&lt;/font&gt; &lt;font color=\"#128937\"&gt;haljendava roheluse&lt;/font&gt; kerge õõtsumiseni.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[See tekst on <b>paksus kirjas</b>, kui kindel hüüd, <br>See aga <u>allajoonitud</u>, kui sosin nüüd.<br> <br><span style="background-color:#b22222;">Roosid on punased</span>, tuttav on see, <br><span style="background-color:#0000cd;">Kannikesed sinised</span>, õrn toon nende sees. <br> <br>Mõni on <small>väike</small>, kui saladus peidus, <br>Ja mõni on <big>hiiglaslik</big>, täites kogu ruumi. <br> <br>Värvid võivad särada, elav on pilt, <br><font color="#f08080">Tulipunasest</font> kuni <font color="#80da88">lopsaka rohelise</font> õrna hõnguni.]]></string>
   <string name="update_welcome_sandfly_16.2">See SandFlyi värskendus lisab füüsiliste klaviatuuride jaoks uue täiustatud klahvitabeli, tekstivormingu teadaannete toe ja ümberkujundatud seadete paigutuse ning muid täiustusi, mis muudavad SandFlyi kasutamise lihtsamaks.\n\nJärgmistel kuvadel saate nende muudatuste kohta lisateavet.\n\nKui soovite selle teabe hiljem üle vaadata, tehke valikud SandFlyi seaded &gt; SandFlyi uued funktsioonid.</string>
   <string name="update_welcome_sandfly_16.2_tts">See SandFlyi värskendus lisab füüsiliste klaviatuuride jaoks uue täiustatud klahvitabeli, tekstivormingu teadaannete toe ja ümberkujundatud seadete paigutuse ning muid täiustusi, mis muudavad SandFlyi kasutamise lihtsamaks.\n\nJärgmistel kuvadel saate nende muudatuste kohta lisateavet.\n\nKui soovite selle teabe hiljem üle vaadata, valige SandFlyi seaded ja siis SandFlyi uued funktsioonid.</string>
   <string name="new_settings_layout_title">Uus seadete paigutus</string>
@@ -3374,4 +3376,5 @@
     <string name="shortcut_return_from_marker">Naase märgilt</string>
     <string name="place_marker_no_return_position">Sellel ekraanil pole asukohta, kuhu naasta</string>
     <string name="place_marker_return_position_not_found">Naasmise asukohta ei leitud</string>
+  <string name="sandfly_service_intro">SandFly annab suulist tagasisidet, et saaksite seadet kasutada ilma ekraanikuva vaatamata. SandFly on abiks kehva nägemisvõimega inimestele.</string>
 </resources>

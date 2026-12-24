@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Ära kasuta</string>
   <string name="next_keyboard">Järgmine klaviatuur</string>
   <string name="braille_tutorial_title">Braille klaviatuuri õpetus</string>
-  <string name="tutorial_intro_description">Braille klaviatuuriga võite puudutada ekraani, et sisestada kuue punktiga Braille kirja.\n\nKasutate ühendatud inglise punktkirja. Sisestuskeele muutmiseks avage SandFlyi seaded.\n\nBraille kirja sisestamiseks peate telefoni hoidma ja kasutama teistmoodi.</string>
+  <string name="tutorial_intro_description_phone">Braille klaviatuuriga võite puudutada ekraani, et sisestada kuue punktiga Braille kirja.\n\nKasutate ühendatud inglise punktkirja. Sisestuskeele muutmiseks avage SandFlyi seaded.\n\nBraille kirja sisestamiseks peate telefoni hoidma ja kasutama teistmoodi.</string>
+  <string name="tutorial_intro_description_tablet">Punktkirjaklaviatuuriga saate ekraani puudutades sisestada kuuepunktist punktkirja.\n\nKasutate ühtset inglise punktkirja. Sisestuskeele muutmiseks avage SandFly seaded.</string>
   <string name="next_step">Edasi</string>
   <string name="leave_keyboard">Sule Braille klaviatuur</string>
   <string name="hold_six_fingers_description">Braille klaviatuuriga ei saa tavapäraseid SandFlyi liigutusi kasutada.\n\nAlustamiseks seadistame kuue Braille punkti asendi, mille abil saate teksti sisestada.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Nüüdsest ei saa te enam kasutada tavapäraseid SandFlyi liigutusi. SandFly ei ole Braille klaviatuuri kasutamise ajal saadaval.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Esmalt pöörake oma telefoni, nii et ekraan oleks suunaga teist eemal.\n\nSeejärel pöörake telefon horisontaalasendisse. Hoidke telefoni lühematest servadest. Teie parem käsi peab telefoni hoidma otsast, kus asub USB-port. Asetage kolm keskmist sõrme ekraanile ning toetage telefoni pöidla ja väikese sõrmega.\n\nKui olete valmis, puudutage jätkamiseks ekraani.\n\nBraille\' klaviatuuri sulgemiseks pühkige kolme sõrmega allapoole. See aktiveerib taas algse klaviatuuri.</string>
   <string name="rotate_orientation_continue_announcement">Telefon on vertikaalasendis. Jätkamiseks pöörake telefon horisontaalasendisse, nii et pikem serv on all. Seejärel pöörake telefoni, nii et ekraan oleks suunaga teist eemal. Kui olete valmis, topeltpuudutage ekraani, et jätkata.</string>
-  <string name="type_letter_a_announcement">Hoidke telefoni nii, et ekraan oleks suunaga teist eemale. Hoidke telefoni mõlema käega lühematest servadest, nii et saaksite mõlema käe kolme keskmise sõrmega ekraani puudutada.\n\nVasak nimetissõrm peaks olema punktil 1. Nüüd puudutage punkti 1, et sisestada täht A.</string>
+  <string name="type_letter_a_announcement_phone">Hoidke telefoni nii, et ekraan oleks suunaga teist eemale. Hoidke telefoni mõlema käega lühematest servadest, nii et saaksite mõlema käe kolme keskmise sõrmega ekraani puudutada.\n\nVasak nimetissõrm peaks olema punktil 1. Nüüd puudutage punkti 1, et sisestada täht A.</string>
+  <string name="type_letter_a_announcement_tablet">Teie vasak nimetissõrm peaks olema punktil 1. Nüüd puudutage punkti 1, et sisestada täht „A“.</string>
   <string name="type_letter_a_inactive_announcement">Puudutage vasaku käe nimetissõrmega punkti 1, et sisestada täht A</string>
   <string name="type_letter_inactive_announcement">Puudutage punkti %1$s, et sisestada täht %2$s</string>
   <string name="swipe_left_announcement">Tähe kustutamiseks pühkige vasakule. Proovige kohe.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Peida klaviatuur. Tavaliselt peidab see klaviatuuri. Braille klaviatuur jääb avatuks, kuna õpetus on veel pooleli.</string>
   <string name="swipe_down_3_fingers_announcement">Teise klaviatuuri aktiveerimiseks pühkige kolme sõrmega alla. Proovige kohe.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Järgmine klaviatuur. Tavaliselt aktiveerib see järgmise klaviatuuri. Praegu jääb Braille klaviatuur aktiivseks, kuna õpetus on veel pooleli.</string>
-  <string name="swipe_up_3_fingers_announcement">Režiimis Laual saate teksti sisestada ka siis, kui asetate telefoni lauale. Õpetuse lõpetamiseks pühkige kolme sõrmega üles ja leidke valik Lõpeta õpetus</string>
-  <string name="open_context_menu_announcement">Valikute menüü on avatud. Pöörake telefon uuesti ümber, et selle ekraan oleks suunatud teie poole, ja hoidke seda tavapäraselt. Nüüd saate navigeerimiseks kasutada tavapäraseid SandFlyi liigutusi. Lisavalikute nägemiseks pühkige paremale.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Režiimis Laual saate teksti sisestada ka siis, kui asetate telefoni lauale. Õpetuse lõpetamiseks pühkige kolme sõrmega üles ja leidke valik Lõpeta õpetus</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Õpetuse lõpetamiseks pühkige kolme sõrmega üles ja leidke õpetuse lõpetamise valik</string>
+  <string name="open_context_menu_announcement_phone">Valikute menüü on avatud. Pöörake telefon uuesti ümber, et selle ekraan oleks suunatud teie poole, ja hoidke seda tavapäraselt. Nüüd saate navigeerimiseks kasutada tavapäraseid SandFlyi liigutusi. Lisavalikute nägemiseks pühkige paremale.</string>
+  <string name="open_context_menu_announcement_tablet">Valikute menüü on avatud. Nüüd saate navigeerimiseks kasutada tavalisi SandFly liigutusi. Rohkemate valikute nägemiseks pühkige paremale.</string>
   <string name="hold_six_fingers_announcement">%s\nAsetage telefon lauale. Seejärel puudutage mõlema käe kolme keskmise sõrmega pikalt ekraani asendis, milles teil on mugav teksti sisestada.</string>
   <string name="hold_six_fingers_inactive_announcement">Asetage telefon lauale. Seejärel puudutage mõlema käe kolme keskmise sõrmega pikalt ekraani asendis, milles teil on mugav teksti sisestada.</string>
-  <string name="finish_tutorial_announcement">Kuvatud on Braille klaviatuur. Pöörake telefon nii, et ekraan oleks teist eemale suunatud. Pöörake telefon horisontaalasendisse. Seejärel alustage sisestamist.</string>
+  <string name="finish_tutorial_announcement_phone">Kuvatud on Braille klaviatuur. Pöörake telefon nii, et ekraan oleks teist eemale suunatud. Pöörake telefon horisontaalasendisse. Seejärel alustage sisestamist.</string>
+  <string name="finish_tutorial_announcement_tablet">Punktkirjaklaviatuuri kuvamine.</string>
   <string name="perform_hide_keyboard_announcement">Peida klaviatuur</string>
   <string name="perform_switch_keyboard_announcement">Klaviatuuri vahetamine</string>
   <string name="perform_submit_text_announcement">Teksti saatmine</string>

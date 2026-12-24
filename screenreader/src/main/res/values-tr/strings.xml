@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">SandFly açık olduğunda, cihazınızı ekrana bakmadan kullanabilmeniz için size sesli geri bildirimler sağlar. Bu özellik, görme engelli veya gözleri az gören kullanıcılar için yararlı olabilir.\n\nSandFly\'i kullanarak gezinirken:\n• Öğeler arasında hareket etmek için sağa veya sola kaydırın\n• Bir öğeyi etkinleştirmek için iki kez dokunun\n• Kaydırmak için iki parmağınızı sürükleyin\n\nSandFly\'i kapatmak için:\n• Anahtara dokunun. Bir dış çizgi görürsünüz. Anahtara iki kez dokunun.\n• Onay mesajında Tamam\'a dokunun. Ardından, Tamam\'a iki kez dokunun.</string>
-  <string name="sandfly_service_html_description"><![CDATA[SandFly açık olduğunda, cihazınızı ekrana bakmadan kullanabilmeniz için sözlü geri bildirim sağlar. SandFly, ekranın zor görüldüğü durumlar veya ekranı görmekte zorluk yaşayan kullanıcılar için tasarlanmıştır.<br><br><b>SandFly nasıl kullanılır?</b><br>• Öğeler arasında gezinmek için sağa veya sola kaydırın<br>• Bir öğeyi etkinleştirmek için iki kez dokunun<br>• Kaydırmak için iki parmağınızı sürükleyin<br><b>SandFly nasıl kapatılır?</b><br>1. Ayarlar\'da <b>SandFly özelliğini kullan</b>\'a dokunun. Bir dış çizgi gösterilir. Bu çizgiye iki kez dokunun.<br>2. Onay mesajında <b>Durdur</b>\'a dokunun. Bir dış çizgi görürsünüz. Bu çizgiye iki kez dokunun.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[SandFly açık olduğunda, cihazınızı ekrana bakmadan kullanabilmeniz için sözlü geri bildirim sağlar. SandFly, ekranın zor görüldüğü durumlar veya ekranı görmekte zorluk yaşayan kullanıcılar için tasarlanmıştır.<br><br><b>SandFly nasıl kullanılır?</b><br>• Öğeler arasında gezinmek için sağa veya sola kaydırın<br>• Bir öğeyi etkinleştirmek için iki kez dokunun<br>• Kaydırmak için iki parmağınızı sürükleyin<br><b>SandFly nasıl kapatılır?</b><br>1. Ayarlar\'da <b>SandFly özelliğini kullan</b>\'a dokunun. Bir dış çizgi gösterilir. Bu çizgiye iki kez dokunun.<br>2. Onay mesajında <b>Durdur</b>\'a dokunun. Bir dış çizgi görürsünüz. Bu çizgiye iki kez dokunun.]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>SandFly nasıl kullanılır?</b><br>• Öğeler arasında gezinmek için sağa veya sola kaydırın<br>• Bir öğeyi etkinleştirmek için iki kez dokunun<br>• Kaydırmak için iki parmağınızı sürükleyin<br><br><b>SandFly nasıl kapatılır?</b><br>1. Ayarlar\'da <b>SandFly özelliğini kullan</b>\'a dokunun. Bir dış çizgi gösterilir. Bu çizgiye iki kez dokunun.<br>2. Onay mesajında <b>Durdur</b>\'a dokunun. Bir dış çizgi görürsünüz. Bu çizgiye iki kez dokunun.]]></string>
   <string name="sandfly_service_summary">Öğelerin sesli okunmasını duymak için ekran okuyucu kullanın</string>
   <string name="sandfly_preferences_title">SandFly ayarları</string>
   <string name="tts_preferences_title">Metin okuma</string>
@@ -899,7 +900,7 @@
   <string name="announcing_text_formatting_tail">Biçimlendirilmiş metnin duyurulma şeklini değiştirmek istiyorsanız %1$s bölümüne gidebilirsiniz.</string>
   <string name="text_formatting_options_settings_path">SandFly ayarları &gt; Ayrıntı düzeyi &gt; Metin biçimlendirme seçenekleri</string>
   <string name="text_formatting_options_settings_path_tts">SandFly ayarlarındaki Ayrıntı düzeyi, ardından Metin biçimlendirme seçenekleri</string>
-  <string name="announcing_text_formatiing_sample">Bu metin &lt;b&gt;kalın&lt;/b&gt; harflerle ve kendinden emin bir tonla yazılmış.
+  <string name="announcing_text_formatiing_sample_light">Bu metin &lt;b&gt;kalın&lt;/b&gt; harflerle ve kendinden emin bir tonla yazılmış.
 &lt;br&gt;Bu metin ise &lt;u&gt;altı çizili&lt;/u&gt; olarak ve fısıldar gibi yazılmış.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Güller kırmızıdır&lt;/span&gt;, tam bir klasiktir ama sevilir,
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;Menekşeler mavidir&lt;/span&gt;, yumuşak tonlu hoş bir renk verir.
@@ -909,6 +910,16 @@
 &lt;br&gt;
 &lt;br&gt;Çeşit çeşit renkler şölen havası verir,
 &lt;br&gt;&lt;font color=\"#db372d\"&gt;Ateş kırmızısından&lt;/font&gt; &lt;font color=\"#128937\"&gt;koyu yeşile&lt;/font&gt; kadar değişiklik gösterir.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[<![CDATA[Bu metin <b>kalın</b> yazılmış, kendinden emin bir haykırış gibi,
+<br>bu ise <u>altı çizili</u>, şüphesiz bir fısıltı gibi.<br>
+<br><span style="background-color:#b22222;">Güller kırmızıdır</span>, klasik bir söz, gerçektir,
+<br><span style="background-color:#0000cd;">Menekşeler mavidir</span>, hoş ve yumuşak bir renktir.
+<br>
+<br>Bazıları <small>küçük</small>, zar zor görünen sırlar gibi,
+<br>bazıları ise <big>kocaman</big>, tüm alanı kaplar.
+<br>
+<br>Renkler saçılarak canlı bir görüntü oluşturur,
+<br><font color="#f08080">ateş kırmızısından</font> <font color="#80da88">gür yeşile</font> kadar yumuşakça dalgalanır.]]></string>
   <string name="update_welcome_sandfly_16.2">Bu SandFly güncellemesiyle birlikte, fiziksel klavyeler için yeni \"Gelişmiş tuş eşleme\", metin biçimlendirme duyuruları desteği ve yeniden tasarlanmış ayarlar düzeni gibi özelliklerin yanı sıra SandFly\'in kullanımını kolaylaştıran diğer iyileştirmeler de sunuluyor.\n\nSonraki birkaç ekranda bu değişiklikler hakkında daha fazla bilgi bulabilirsiniz.\n\nBu bilgileri daha sonra SandFly ayarları &gt; SandFly\'teki yeni özellikler bölümüne giderek tekrar inceleyebilirsiniz.</string>
   <string name="update_welcome_sandfly_16.2_tts">Bu SandFly güncellemesiyle birlikte, fiziksel klavyeler için yeni \"Gelişmiş tuş eşleme\", metin biçimlendirme duyuruları desteği ve yeniden tasarlanmış ayarlar düzeni gibi özelliklerin yanı sıra SandFly\'in kullanımını kolaylaştıran diğer iyileştirmeler de sunuluyor.\n\nSonraki birkaç ekranda bu değişiklikler hakkında daha fazla bilgi bulabilirsiniz.\n\nBu bilgileri daha sonra SandFly ayarlarında SandFly\'teki yeni özellikler bölümüne giderek tekrar inceleyebilirsiniz.</string>
   <string name="new_settings_layout_title">Yeni ayarlar düzeni</string>
@@ -3375,4 +3386,5 @@
     <string name="shortcut_return_from_marker">İşaretçiden geri dön</string>
     <string name="place_marker_no_return_position">Bu ekranda geri dönülecek konum yok</string>
     <string name="place_marker_return_position_not_found">Geri dönülecek konum bulunamadı</string>
+  <string name="sandfly_service_intro">SandFly, cihazınızı ekrana bakmadan kullanabilmeniz için sözlü geri bildirim sağlar. SandFly, ekranı görmekte zorluk yaşayan kullanıcılar için faydalı olabilir.</string>
 </resources>

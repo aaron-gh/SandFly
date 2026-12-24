@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">לא להשתמש</string>
   <string name="next_keyboard">המקלדת הבאה</string>
   <string name="braille_tutorial_title">מדריך למקלדת ברייל</string>
-  <string name="tutorial_intro_description">‏באמצעות מקלדת הברייל אפשר ללחוץ על המסך כדי להזין ברייל של 6 נקודות.\n\nבמכשיר שלך נעשה שימוש במקלדת אנגלית אחידה לברייל. כדי להחליף שפת הקלדה, יש לעבור להגדרות של SandFly.‏\n\nכדי להקליד בברייל, יש להחזיק את הטלפון ולהשתמש בו בצורה שונה.</string>
+  <string name="tutorial_intro_description_phone">‏באמצעות מקלדת הברייל אפשר ללחוץ על המסך כדי להזין ברייל של 6 נקודות.\n\nבמכשיר שלך נעשה שימוש במקלדת אנגלית אחידה לברייל. כדי להחליף שפת הקלדה, יש לעבור להגדרות של SandFly.‏\n\nכדי להקליד בברייל, יש להחזיק את הטלפון ולהשתמש בו בצורה שונה.</string>
+  <string name="tutorial_intro_description_tablet">בעזרת מקלדת הברייל אפשר להקיש על המסך כדי להזין ברייל של 6 נקודות.\n\nבשימוש כרגע: ברייל אנגלי מאוחד. כדי לשנות את שפת הקלט, יש לעבור להגדרות של SandFly.</string>
   <string name="next_step">הבא</string>
   <string name="leave_keyboard">יציאה ממקלדת הברייל</string>
   <string name="hold_six_fingers_description">‏אם משתמשים במקלדת ברייל, אין אפשרות להשתמש בתנועות רגילות של SandFly‏.\n\nכדי להתחיל, עליך להגדיר את המיקום של 6 נקודות הברייל להקלדה.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">‏החל מעכשיו, לא ניתן יהיה להשתמש בתנועות הרגילות של SandFly. תכונת SandFly לא זמינה כשמשתמשים במקלדת הברייל.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">‏ראשית, מסובבים את הטלפון כך שהמסך יפנה כלפי חוץ.\n\nלאחר מכן, מסובבים את הטלפון למצב רוחבי (הקצוות הארוכים מקבילים לרצפה). יש להחזיק את הטלפון בידיים בקצוות הקצרים. על יד ימין להחזיק בקצה עם יציאת ה-USB. מניחים את 3 האצבעות האמצעיות על המסך, ומשתמשים בזרת ובאגודל כדי להחזיק את הטלפון.\n\nכשמוכנים, לוחצים פעמיים על המסך כדי להמשיך.\n\nליציאה ממקלדת הברייל, מחליקים למטה לכיוון הקרקע באמצעות 3 אצבעות. תנועה זו מחליפה בחזרה למקלדת המקורית.</string>
   <string name="rotate_orientation_continue_announcement">הטלפון ממוקם אנכית. כדי להמשיך, יש לסובב את הטלפון למצב רוחבי (הקצוות הארוכים מקבילים לרצפה). לאחר מכן, מסובבים את הטלפון כך שהמסך יפנה כלפי חוץ. כשמוכנים, לוחצים פעמיים על המסך כדי להמשיך.</string>
-  <string name="type_letter_a_announcement">‏שומרים שהמסך יפנה כלפי חוץ. מחזיקים את הטלפון בשתי הידיים, בקצוות הקצרים של הטלפון, כך ששלוש האצבעות האמצעיות של כל יד יוכלו לגעת במסך.\n\nהאצבע המורה השמאלית צריכה להיות על נקודה 1. עכשיו, לוחצים על נקודה 1 כדי להקליד את האות “A”.</string>
+  <string name="type_letter_a_announcement_phone">‏שומרים שהמסך יפנה כלפי חוץ. מחזיקים את הטלפון בשתי הידיים, בקצוות הקצרים של הטלפון, כך ששלוש האצבעות האמצעיות של כל יד יוכלו לגעת במסך.\n\nהאצבע המורה השמאלית צריכה להיות על נקודה 1. עכשיו, לוחצים על נקודה 1 כדי להקליד את האות “A”.</string>
+  <string name="type_letter_a_announcement_tablet">האצבע המורה השמאלית צריכה להיות על נקודה 1. עכשיו יש להקיש על נקודה 1 כדי להקליד את האות ״A״.</string>
   <string name="type_letter_a_inactive_announcement">‏לוחצים על נקודה 1 באמצעות האצבע המורה השמאלית כדי להקליד את האות “A”</string>
   <string name="type_letter_inactive_announcement">לוחצים על %1$s כדי להקליד את האות %2$s</string>
   <string name="swipe_left_announcement">כדי למחוק אות, מחליקים ימינה. כדאי לנסות עכשיו.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">הסתרת המקלדת. בדרך כלל, תנועה זו תסתיר את המקלדת. מקלדת הברייל תישאר פתוחה מפני שהמדריך עדיין לא הסתיים.</string>
   <string name="swipe_down_3_fingers_announcement">כדי להחליף למקלדת השנייה, מחליקים למטה באמצעות 3 אצבעות. כדאי לנסות עכשיו.</string>
   <string name="swipe_down_3_fingers_completed_announcement">המקלדת הבאה. בדרך כלל, תנועה זו תחליף למקלדת הבאה. הפעם, העבודה במקלדת הברייל תימשך מפני שהמדריך עדיין לא הסתיים.</string>
-  <string name="swipe_up_3_fingers_announcement">אפשר גם להקליד במצב \'על פני שולחן\' על ידי הנחת הטלפון במצב שטוח על שולחן. כדי לסיים את המדריך, עליך להחליק כלפי מעלה באמצעות 3 אצבעות כדי למצוא את האפשרות \'סיום המדריך‘</string>
-  <string name="open_context_menu_announcement">‏תפריט האפשרויות פתוח. יש להפוך את הטלפון כך שהמסך יפנה אליך ולהחזיק אותו באופן רגיל. עכשיו ניתן להשתמש בתנועות SandFly רגילות כדי לנווט. יש להחליק ימינה כדי לראות אפשרויות נוספות.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">אפשר גם להקליד במצב \'על פני שולחן\' על ידי הנחת הטלפון במצב שטוח על שולחן. כדי לסיים את המדריך, עליך להחליק כלפי מעלה באמצעות 3 אצבעות כדי למצוא את האפשרות \'סיום המדריך‘</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">כדי לסיים את ההדרכה, החלק למעלה ב-3 אצבעות, ומצא את אפשרות סיום ההדרכה</string>
+  <string name="open_context_menu_announcement_phone">‏תפריט האפשרויות פתוח. יש להפוך את הטלפון כך שהמסך יפנה אליך ולהחזיק אותו באופן רגיל. עכשיו ניתן להשתמש בתנועות SandFly רגילות כדי לנווט. יש להחליק ימינה כדי לראות אפשרויות נוספות.</string>
+  <string name="open_context_menu_announcement_tablet">תפריט האפשרויות פתוח. כעת תוכל להשתמש במחוות רגילות של SandFly כדי לנווט. החלק ימינה כדי לראות אפשרויות נוספות.</string>
   <string name="hold_six_fingers_announcement">‏%s\nעליך להניח את המכשיר במצב שטוח על שולחן. לאחר מכן, יש ללחוץ לחיצה ארוכה על המסך באמצעות 3 האצבעות האמצעיות של כל יד במיקום שיהיה לך נוח להקליד בו.</string>
   <string name="hold_six_fingers_inactive_announcement">עליך להניח את המכשיר במצב שטוח על שולחן. לאחר מכן, יש ללחוץ לחיצה ארוכה על המסך באמצעות 3 האצבעות האמצעיות של כל יד במיקום שיהיה לך נוח להקליד בו.</string>
-  <string name="finish_tutorial_announcement">מקלדת הברייל מוצגת. מסובבים את הטלפון כך שהמסך יפנה כלפי חוץ. מסובבים את הטלפון למצב רוחבי. לאחר מכן מתחילים להקליד.</string>
+  <string name="finish_tutorial_announcement_phone">מקלדת הברייל מוצגת. מסובבים את הטלפון כך שהמסך יפנה כלפי חוץ. מסובבים את הטלפון למצב רוחבי. לאחר מכן מתחילים להקליד.</string>
+  <string name="finish_tutorial_announcement_tablet">מציג מקלדת ברייל.</string>
   <string name="perform_hide_keyboard_announcement">הסתרת מקלדת</string>
   <string name="perform_switch_keyboard_announcement">החלפת מקלדת</string>
   <string name="perform_submit_text_announcement">שליחת טקסט</string>

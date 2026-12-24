@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">Kur SandFly është aktiv, ai të jep komente me zë në mënyrë që të mund ta përdorësh pajisjen pa shikuar në ekran. Kjo mund të jetë e dobishme për personat e verbër ose me vështirësi në shikim.\n\nPër të naviguar duke përdorur SandFly:\n• Rrëshqit shpejt djathtas ose majtas për të lëvizur mes artikujve\n• Trokit dy herë për të aktivizuar një artikull\n• Zvarrit dy gishta për të lëvizur\n\nPër të çaktivizuar SandFly:\n• Trokit çelësin. Do të shohësh një kontur. Trokit dy herë çelësin.\n• Te mesazhi i konfirmimit, trokit \"Në rregull\". Më pas trokit dy herë \"Në rregull\".</string>
-  <string name="sandfly_service_html_description"><![CDATA[Kur SandFly është aktiv, ai të jep komente me zë në mënyrë që të mund ta përdorësh pajisjen pa shikuar në ekran. SandFly është i synuar për situata ku njerëzit kanë vështirësi në shikimin e ekranit.<br><br><b>Si të përdorësh SandFly</b><br>• Rrëshqit shpejt djathtas ose majtas për të lëvizur mes artikujve<br>• Trokit dy herë për të aktivizuar një artikull<br>• Zvarrit 2 gishta për të lëvizur në ekran<br><b>Si të çaktivizosh SandFly</b><br>1. Te \"Cilësimet\", trokit <b>Përdor SandFly</b>. Aty do të ketë një kontur. Trokite atë dy herë.<br>2. Në mesazhin e konfirmimit, trokit <b>Ndalo</b>. Aty do të ketë një kontur. Trokite atë dy herë.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[Kur SandFly është aktiv, ai të jep komente me zë në mënyrë që të mund ta përdorësh pajisjen pa shikuar në ekran. SandFly është i synuar për situata ku njerëzit kanë vështirësi në shikimin e ekranit.<br><br><b>Si të përdorësh SandFly</b><br>• Rrëshqit shpejt djathtas ose majtas për të lëvizur mes artikujve<br>• Trokit dy herë për të aktivizuar një artikull<br>• Zvarrit 2 gishta për të lëvizur në ekran<br><b>Si të çaktivizosh SandFly</b><br>1. Te \"Cilësimet\", trokit <b>Përdor SandFly</b>. Aty do të ketë një kontur. Trokite atë dy herë.<br>2. Në mesazhin e konfirmimit, trokit <b>Ndalo</b>. Aty do të ketë një kontur. Trokite atë dy herë.]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>Si të përdorësh SandFly</b><br>• Rrëshqit shpejt djathtas ose majtas për të lëvizur mes artikujve<br>• Trokit dy herë për të aktivizuar një artikull<br>• Zvarrit 2 gishta për të lëvizur<br><br><b>Si të çaktivizosh SandFly</b><br>1. Te \"Cilësimet\", trokit <b>Përdor SandFly</b>. Aty do të ketë një kontur. Trokite atë dy herë.<br>2. Në mesazhin e konfirmimit, trokit <b>Ndalo</b>. Aty do të ketë një kontur. Trokite atë dy herë.]]></string>
   <string name="sandfly_service_summary">Përdor një lexues ekrani për t\'i dëgjuar artikujt të lexuar me zë</string>
   <string name="sandfly_preferences_title">Cilësimet e SandFly</string>
   <string name="tts_preferences_title">Tekst në ligjërim</string>
@@ -899,7 +900,7 @@
   <string name="announcing_text_formatting_tail">Nëse dëshiron të ndryshosh mënyrën se si njoftohesh për tekstin e formatuar, mund të shkosh në %1$s.</string>
   <string name="text_formatting_options_settings_path">Cilësimet e SandFly &gt; Detajimi zanor &gt; Opsionet e formatimit të tekstit</string>
   <string name="text_formatting_options_settings_path_tts">\"Cilësimet e SandFly\", më pas \"Detajimi zanor\" dhe më pas \"Opsionet e formatimit të tekstit\"</string>
-  <string name="announcing_text_formatiing_sample">Ky tekst është &lt;b&gt;i trashësuar&lt;/b&gt;, një britmë me vetëbesim,
+  <string name="announcing_text_formatiing_sample_light">Ky tekst është &lt;b&gt;i trashësuar&lt;/b&gt;, një britmë me vetëbesim,
 &lt;br&gt;Ndërsa ky tekst është &lt;u&gt;i nënvizuar&lt;/u&gt;, një pëshpërimë, pa dyshim.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Trëndafilat janë të kuq&lt;/span&gt;, klasike, e vërtetë,
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;Vjollcat janë blu&lt;/span&gt;, me një nuancë të ëmbël e të lehtë.
@@ -909,6 +910,16 @@
 &lt;br&gt;
 &lt;br&gt;Ngjyrat mund të përplasen, në një pamje plot gjallëri,
 &lt;br&gt;Nga &lt;font color=\"#db372d\"&gt;e kuqja e zjarrtë&lt;/font&gt; te butësia e tërheqjes &lt;font color=\"#128937\"&gt;të së gjelbrës në blertësi&lt;/font&gt;.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[<![CDATA[Ky tekst është <b>i trashë</b>, si një thirrje plot vetëbesim,
+<br>ndërsa ky është <u>i nënvizuar</u>, si një pëshpëritje, pa dyshim.<br>
+<br><span style="background-color:#b22222;">Trëndafilat janë të kuq</span>, një klasik, kjo është e vërtetë,
+<br><span style="background-color:#0000cd;">Vjollcat janë blu</span>, me një nuancë të bukur e të butë.
+<br>
+<br>Disa janë <small>të vogla</small>, si sekrete mezi të dallueshme,
+<br>disa janë <big>gjigante</big> dhe zënë gjithë hapësirën.
+<br>
+<br>Ngjyrat përhapen në një pamje plot gjallëri,
+<br>nga <font color="#f08080">e kuqja e zjarrtë</font> te <font color="#80da88">e gjelbra e harlisur</font>, që lëkundet lehtë.]]></string>
   <string name="update_welcome_sandfly_16.2">Ky përditësim i SandFly prezanton një \"Hartë të re të përmirësuar të tasteve\" për tastierat fizike, mbështetjen për njoftimet për formatimin e tekstit dhe një strukturë të ridizajnuar të cilësimeve, si dhe përmirësime të tjera për ta bërë SandFly më të lehtë për t\'u përdorur.\n\nDo të mësosh më shumë për këto ndryshime në ekranet në vijim.\n\nMund t\'i rishikosh këto informacione më vonë te Cilësimet e SandFly &gt; Veçoritë e reja në SandFly.</string>
   <string name="update_welcome_sandfly_16.2_tts">Ky përditësim i SandFly prezanton një \"Hartë të re të përmirësuar të tasteve\" për tastierat fizike, mbështetjen për njoftimet për formatimin e tekstit dhe një strukturë të ridizajnuar të cilësimeve, si dhe përmirësime të tjera për ta bërë SandFly më të lehtë për t\'u përdorur.\n\nDo të mësosh më shumë për këto ndryshime në ekranet në vijim.\n\nMund t\'i rishikosh këto informacione më vonë te \"Cilësimet e SandFly\" dhe më pas te \"Veçoritë e reja në SandFly\".</string>
   <string name="new_settings_layout_title">Struktura e re e cilësimeve</string>
@@ -3374,4 +3385,5 @@
     <string name="shortcut_return_from_marker">Kthehu nga shënuesi</string>
     <string name="place_marker_no_return_position">Nuk ka pozicion për t\'u kthyer në këtë ekran</string>
     <string name="place_marker_return_position_not_found">Pozicioni për t\'u kthyer nuk u gjet</string>
+  <string name="sandfly_service_intro">SandFly jep komente me zë në mënyrë që të mund ta përdorësh pajisjen pa parë në ekran. SandFly mund të jetë i dobishëm për njerëzit që kanë vështirësi në shikimin e ekranit.</string>
 </resources>

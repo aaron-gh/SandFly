@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Dit bericht altijd tonen als ondertiteling beschikbaar is</string>
   <string name="bd_usb_connect_dialog_title">Brailleleesregel aangesloten op USB-poort</string>
   <string name="bd_usb_connect_dialog_message">De batterij van je %s laadt je brailleleesregel op.\n\nAls je moet overschakelen naar bluetooth, koppel je je USB-poort of USB-hub los en ga je naar Instellingen voor SandFly &gt; Brailleleesregel.</string>
-  <string name="bd_device">telefoon</string>
+  <string name="bd_device_phone">telefoon</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">Batterij van %s bijna leeg</string>
   <string name="bd_battery_low_dialog_message">De batterij van je %s laadt je brailleleesregel op.\n\nZo spaar je de batterij:\n\n
 1. Ga naar de instellingen van je brailleleesregel.\n

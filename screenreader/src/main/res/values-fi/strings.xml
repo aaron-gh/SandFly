@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">Päällä ollessaan SandFly antaa äänipalautetta, joten voit käyttää laitetta näyttöä katsomatta. Tästä on hyötyä esimerkiksi sokeille tai heikkonäköisille käyttäjille.\n\nNavigointi SandFlylla:\n• Siirry kohteesta toiseen pyyhkäisemällä oikealle tai vasemmalle.\n• Aktivoi kohde kaksoisnapauttamalla.\n• Vieritä vetämällä kahta sormea.\n\nSandFlyn poistaminen käytöstä:\n• Napauta valitsinta, niin näet reunuksen. Kaksoisnapauta valitsinta.\n• Valitse vahvistusviestistä OK, ja kaksoisnapauta sitten OK.</string>
-  <string name="sandfly_service_html_description"><![CDATA[Päällä ollessaan SandFly antaa äänipalautetta, joten voit käyttää laitetta näyttöä katsomatta. SandFly on tarkoitettu tilanteisiin, joissa näyttö on vaikea nähdä, tai ihmisille, joilla on vaikeuksia nähdä näyttö.<br><br><b>SandFlyn käyttö</b><br>• Siirry kohteesta toiseen pyyhkäisemällä oikealle tai vasemmalle<br>• Aktivoi kohde kaksoisnapauttamalla<br>• Vieritä vetämällä kahdella sormella<br><b>SandFlyn laittaminen pois päältä</b><br>1. Valitse asetuksissa <b>Käytä SandFlyta</b>. Näet reunuksen. Kaksoisnapauta sitä.<br>2. Valitse vahvistusviestistä <b>Lopeta</b>. Näet reunuksen. Kaksoisnapauta sitä.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[Päällä ollessaan SandFly antaa äänipalautetta, joten voit käyttää laitetta näyttöä katsomatta. SandFly on tarkoitettu tilanteisiin, joissa näyttö on vaikea nähdä, tai ihmisille, joilla on vaikeuksia nähdä näyttö.<br><br><b>SandFlyn käyttö</b><br>• Siirry kohteesta toiseen pyyhkäisemällä oikealle tai vasemmalle<br>• Aktivoi kohde kaksoisnapauttamalla<br>• Vieritä vetämällä kahdella sormella<br><b>SandFlyn laittaminen pois päältä</b><br>1. Valitse asetuksissa <b>Käytä SandFlyta</b>. Näet reunuksen. Kaksoisnapauta sitä.<br>2. Valitse vahvistusviestistä <b>Lopeta</b>. Näet reunuksen. Kaksoisnapauta sitä.]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>SandFlyin käyttö</b><br>• Siirry kohteesta toiseen pyyhkäisemällä oikealle tai vasemmalle<br>• Aktivoi kohde kaksoisnapauttamalla<br>• Vieritä vetämällä kahta sormea<br><br><b>SandFlyin laittaminen pois päältä</b><br>1. Valitse asetuksissa <b>Käytä SandFlyia</b>. Näet reunuksen. Kaksoisnapauta sitä.<br>2. Valitse vahvistusviestistä <b>Lopeta</b>. Näet reunuksen. Kaksoisnapauta sitä.]]></string>
   <string name="sandfly_service_summary">Kuuntele kohteita ääneen luettuina näytönlukuohjelman avulla</string>
   <string name="sandfly_preferences_title">SandFly-asetukset</string>
   <string name="tts_preferences_title">Tekstistä puheeksi</string>
@@ -899,7 +900,7 @@
   <string name="announcing_text_formatting_tail">Jos haluat muuttaa tapaa, jolla muotoillusta tekstistä ilmoitetaan, siirry kohtaan %1$s.</string>
   <string name="text_formatting_options_settings_path">SandFly-asetukset &gt; Puheen määrä &gt; Tekstin muotoiluasetukset</string>
   <string name="text_formatting_options_settings_path_tts">SandFly-asetukset &gt; Puheen määrä &gt; Tekstin muotoiluasetukset</string>
-  <string name="announcing_text_formatiing_sample">Tämä teksti on &lt;b&gt;lihavoitu&lt;/b&gt; ja toimii kuin itsevarma huudahdus.
+  <string name="announcing_text_formatiing_sample_light">Tämä teksti on &lt;b&gt;lihavoitu&lt;/b&gt; ja toimii kuin itsevarma huudahdus.
 &lt;br&gt;Tämä taas on &lt;u&gt;alleviivattu&lt;/u&gt;, ikään kuin hienovarainen vihjaus.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Ruusuissa on punaa&lt;/span&gt;
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;Orvokeista heijastuu kaunis sini&lt;/span&gt;.
@@ -909,6 +910,7 @@
 &lt;br&gt;
 &lt;br&gt;Värien takana voi piillä tietty merkitys. Varoittavana hehkuu joskus 
 &lt;br&gt;&lt;font color=\"#db372d\"&gt;punainen&lt;/font&gt;, ammattimaisuutta edustaa usein &lt;font color=\"#128937\"&gt;sininen&lt;/font&gt;.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[Tämä teksti on <b>lihavoitu</b>, varma huudahdus, <br>Tämä taas on <u>alleviivattu</u>, hiljainen kuiskaus.<br> <br><span style="background-color:#b22222;">Ruusut ovat punaisia</span>, tuttu säe tuo, <br><span style="background-color:#0000cd;">Orvokit sinisiä</span>, pehmeä väri sulon luo. <br> <br>Jotkin ovat <small>pieniä</small>, kuin salaisuudet piilossa, <br>Toiset <big>valtavia</big>, täyttävät koko tilan. <br> <br>Värit luovat eloisan kuvan, <br><font color="#f08080">Tulipunaisesta</font> <font color="#80da88">vehreään vihreään</font>, joka keinuu hiljalleen.]]></string>
   <string name="update_welcome_sandfly_16.2">Tämä SandFly-päivitys tuo fyysisille näppäimistöille uuden \"Parannettu näppäinkartta\" ‑ominaisuuden, tuen tekstin muotoiluilmoituksille ja uudelleensuunnitellun asettelun asetuksissa sekä muita parannuksia, jotka helpottavat SandFlyn käyttöä.\n\nSaat lisätietoa muutoksista seuraavilla näytöillä.\n\nVoit tarkistaa tiedot myöhemmin valitsemalla SandFly-asetukset &gt; SandFlyn uudet ominaisuudet.</string>
   <string name="update_welcome_sandfly_16.2_tts">Tämä SandFly-päivitys tuo uuden \"Parannettu näppäinkartta\" ‑asetuksen fyysisille näppäimistöille, tuen tekstin muotoiluilmoituksille ja uudelleensuunnitellun asettelun asetuksissa sekä muita parannuksia, jotka helpottavat SandFlyn käyttöä.\n\nSaat lisätietoa muutoksista seuraavilla näytöillä.\n\nVoit tarkistaa tiedot myöhemmin valitsemalla SandFly-asetukset ja sitten SandFlyn uudet ominaisuudet.</string>
   <string name="new_settings_layout_title">Uusi asetusten asettelu</string>
@@ -3374,4 +3376,5 @@
     <string name="shortcut_return_from_marker">Palaa merkistä</string>
     <string name="place_marker_no_return_position">Tällä näytöllä ei ole sijaintia, johon palata</string>
     <string name="place_marker_return_position_not_found">Paluusijaintia ei löytynyt</string>
+  <string name="sandfly_service_intro">SandFly antaa äänipalautetta, joten voit käyttää laitetta näyttöä katsomatta. SandFly voi auttaa, jos näytön näkemisessä on vaikeuksia.</string>
 </resources>

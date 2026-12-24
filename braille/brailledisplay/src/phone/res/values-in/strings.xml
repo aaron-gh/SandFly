@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Selalu tampilkan pesan ini saat subtitel tersedia</string>
   <string name="bd_usb_connect_dialog_title">Penampil braille terhubung ke USB</string>
   <string name="bd_usb_connect_dialog_message">Baterai %s mengisi daya penampil braille.\n\nJika perlu beralih ke Bluetooth, putuskan koneksi USB atau hub USB dan buka setelan SandFly &gt; Penampil braille.</string>
-  <string name="bd_device">ponsel</string>
+  <string name="bd_device_phone">ponsel</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">Baterai %s lemah</string>
   <string name="bd_battery_low_dialog_message">Baterai %s mengisi daya penampil braille.\n\nUntuk menghemat daya baterai:\n\n
     1. Buka setelan penampil braille\n

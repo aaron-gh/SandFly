@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">字幕が利用できる場合はこのメッセージを常に表示する</string>
   <string name="bd_usb_connect_dialog_title">点字ディスプレイは USB に接続されています</string>
   <string name="bd_usb_connect_dialog_message">点字ディスプレイの充電に %s のバッテリーを使用しています。\n\nBluetooth に切り替える必要がある場合は、USB または USB ハブを取り外し、[SandFly の設定] &gt; [点字ディスプレイ] に移動してください。</string>
-  <string name="bd_device">スマートフォン</string>
+  <string name="bd_device_phone">スマートフォン</string>
+  <string name="bd_device_tablet">タブレット</string>
   <string name="bd_battery_low_dialog_title">%s: バッテリー残量少</string>
   <string name="bd_battery_low_dialog_message">点字ディスプレイの充電に %s のバッテリーを使用しています。\n\nバッテリーの消費を抑えるには:\n\n
     1. 点字ディスプレイの設定に移動します\n

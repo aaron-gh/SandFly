@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">SandFly aktiv olduqda Sizi səsləndirilmiş rəylər təmin ediləcək, beləliklə ekrana baxmadan cihazdan istifadə edə bilərsiniz. Bu görmə qüsurlu insanlar və ya gözü zəif olanlar üçün faydalı ola bilər.\n\nSandFly\'dən istifadə etmək üçün:\n• Elementlər arasında hərəkət etmək üçün sağa və ya sola sürüşdürün\n• Elementi aktiv etmək üçün iki dəfə klikləyin\n• Sürüşdürmək üçün iki barmağınızla çəkin\n\nSandFly\'i aktiv etmək üçün:\n• Düyməni klikləyin. Kontur görəcəksiniz. Düyməni iki dəfə klikləyin.\n• Təsdiq mesajında OK seçimini edin. Daha sonra iki dəfə OK seçiminə klikləyin.</string>
-  <string name="sandfly_service_html_description"><![CDATA[SandFly aktiv olduqda səsli rəy ilə ekrana baxmadan cihazdan istifadə edə bilərsiniz. SandFly ekranı görməkdə çətinlik çəkilən zaman və ya çətinlik çəkən şəxslər üçün nəzərdə tutulub.<br><br><b>SandFly-dan istifadə qaydası</b><br>• Sağa və ya sola sürüşdürərək elementlər arasında hərəkət edin<br>• İki dəfə toxunaraq elementi aktivləşdirin<br>• 2 barmaqla çəkərək sürüşdürün<br><b>SandFly-ı deaktiv etmək qaydası</b><br>1. Ayarlarda <b>SandFly-dan istifadə</b> üzərinə toxunun. Kontur görəcəksiniz. Ona iki dəfə toxunun.<br>2. Təsdiq mesajında <b>Dayandırın</b> seçiminə toxunun. Kontur görəcəksiniz. Ona iki dəfə toxunun.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[SandFly aktiv olduqda səsli rəy ilə ekrana baxmadan cihazdan istifadə edə bilərsiniz. SandFly ekranı görməkdə çətinlik çəkilən zaman və ya çətinlik çəkən şəxslər üçün nəzərdə tutulub.<br><br><b>SandFly-dan istifadə qaydası</b><br>• Sağa və ya sola sürüşdürərək elementlər arasında hərəkət edin<br>• İki dəfə toxunaraq elementi aktivləşdirin<br>• 2 barmaqla çəkərək sürüşdürün<br><b>SandFly-ı deaktiv etmək qaydası</b><br>1. Ayarlarda <b>SandFly-dan istifadə</b> üzərinə toxunun. Kontur görəcəksiniz. Ona iki dəfə toxunun.<br>2. Təsdiq mesajında <b>Dayandırın</b> seçiminə toxunun. Kontur görəcəksiniz. Ona iki dəfə toxunun.]]></string>
+  <string name="sandfly_service_html_description_v33">&lt;b&gt;SandFly-dan istifadə qaydası&lt;/b&gt;&lt;br&gt;• Sağ və ya sola sürüşdürərək elementlər arasında keçid edin&lt;br&gt;• İki dəfə toxunaraq elementi aktivləşdirin&lt;br&gt;• 2 barmaqla çəkərək sürüşdürün&lt;br&gt;&lt;br&gt;&lt;b&gt;SandFly-ı deaktiv etmək qaydası&lt;/b&gt;&lt;br&gt;1. Ayarlarda &lt;b&gt;SandFly-dan istifadə&lt;/b&gt; üzərinə toxunun. Kontur görəcəksiniz. Ona iki dəfə toxunun.&lt;br&gt;2. Təsdiq mesajında &lt;b&gt;Dayandırın&lt;/b&gt; seçiminə toxunun. Kontur görəcəksiniz. Ona iki dəfə toxunun.</string>
   <string name="sandfly_service_summary">Elementləri ucadan eşitmək üçün ekran oxuyucusundan istifadə edin</string>
   <string name="sandfly_preferences_title">SandFly ayarları</string>
   <string name="tts_preferences_title">Mətnin nitqə çevrilməsi</string>
@@ -899,7 +900,17 @@
   <string name="announcing_text_formatting_tail">Formatlanmış mətnin səsləndirilmə qaydasını dəyişmək istəyirsinizsə, %1$s bölməsinə keçə bilərsiniz.</string>
   <string name="text_formatting_options_settings_path">SandFly ayarları &gt; Söz yığını &gt; Mətn formatı seçimləri</string>
   <string name="text_formatting_options_settings_path_tts">SandFly ayarları, Söz yığını, Mətn formatı seçimləri</string>
-  <string name="announcing_text_formatiing_sample">Bu mətn &lt;b&gt;qalın&lt;/b&gt; hərflərlə yazılıb, inamlı çağırışdır,
+  <string name="announcing_text_formatiing_sample_light">Bu mətn &lt;b&gt;qalın&lt;/b&gt; hərflərlə yazılıb, inamlı çağırışdır,
+&lt;br&gt;&lt;u&gt;Altından xətt çəkilib&lt;/u&gt;, əlbəttə, pıçıltıdır.&lt;br&gt;
+&lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Qızılgüllər qırmızı&lt;/span&gt;, ənənəvi, həqiqətdir,
+&lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;Bənövşələr mavi&lt;/span&gt;, zərif və gözəl çalardır.
+&lt;br&gt;
+&lt;br&gt;Bəziləri &lt;small&gt;kiçik&lt;/small&gt;, sanki sirr kimi gizli,
+&lt;br&gt;Bəziləri isə &lt;big&gt;böyük&lt;/big&gt;, dağ kimi genişdir.
+&lt;br&gt;
+&lt;br&gt;Rənglər önə çıxa bilər, canlı displey,
+&lt;br&gt;&lt;font color=\"#db372d\"&gt;Kəskin qırmızıdan&lt;/font&gt; &lt;font color=\"#128937\"&gt;yumşaq yaşılın&lt;/font&gt; zərif tonuna qədər.</string>
+  <string name="announcing_text_formatiing_sample_dark">Bu mətn &lt;b&gt;qalın&lt;/b&gt; hərflərlə yazılıb, inamlı çağırışdır,
 &lt;br&gt;&lt;u&gt;Altından xətt çəkilib&lt;/u&gt;, əlbəttə, pıçıltıdır.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Qızılgüllər qırmızı&lt;/span&gt;, ənənəvi, həqiqətdir,
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;Bənövşələr mavi&lt;/span&gt;, zərif və gözəl çalardır.
@@ -3375,4 +3386,5 @@
     <string name="shortcut_return_from_marker">Nişandan geri qayıdın</string>
     <string name="place_marker_no_return_position">Bu ekranda qayıdılacaq mövqe yoxdur</string>
     <string name="place_marker_return_position_not_found">Qayıdılacaq mövqe tapılmadı</string>
+  <string name="sandfly_service_intro">SandFly səsli rəy təmin edir ki, ekrana baxmadan cihazınızdan istifadə edə biləsiniz. SandFly ekranı görməkdə çətinlik çəkən insanlar üçün faydalı ola bilər.</string>
 </resources>

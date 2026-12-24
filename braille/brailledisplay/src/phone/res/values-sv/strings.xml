@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Visa alltid det här meddelandet när textning är tillgänglig</string>
   <string name="bd_usb_connect_dialog_title">Punktskriftsskärmen har anslutits till USB</string>
   <string name="bd_usb_connect_dialog_message">Punktskriftsskärmen laddas med batteriet på %s.\n\nOm du vill byta till Bluetooth kopplar du från USB-enheten eller USB-hubben och öppnar inställningarna för SandFly &gt; Punktskriftsskärm.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">surfplatta</string>
   <string name="bd_battery_low_dialog_title">Låg batterinivå på %s</string>
   <string name="bd_battery_low_dialog_message">Punktskriftsskärmen laddas med batteriet på %s.\n\nGör så här för att spara batteri:\n\n
     1. Öppna visningsinställningarna för punktskrift\n

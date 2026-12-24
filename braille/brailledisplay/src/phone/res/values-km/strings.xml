@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">បង្ហាញសារនេះជានិច្ច នៅពេលមានអក្សររត់</string>
   <string name="bd_usb_connect_dialog_title">បានភ្ជាប់ឧបករណ៍បង្ហាញអក្សរស្ទាបទៅ USB</string>
   <string name="bd_usb_connect_dialog_message">ថ្ម %s របស់អ្នកកំពុងសាកឧបករណ៍បង្ហាញអក្សរស្ទាបរបស់អ្នក។\n\nប្រសិនបើអ្នកត្រូវប្ដូរទៅប៊្លូធូស សូមផ្ដាច់ USB ឬដុំបំបែក USB របស់អ្នក រួចចូលទៅកាន់ការកំណត់ SandFly &gt; ឧបករណ៍បង្ហាញអក្សរស្ទាប។</string>
-  <string name="bd_device">ទូរសព្ទ</string>
+  <string name="bd_device_phone">ទូរសព្ទ</string>
+  <string name="bd_device_tablet">ថេប្លេត</string>
   <string name="bd_battery_low_dialog_title">%s ជិតអស់ថ្មហើយ</string>
   <string name="bd_battery_low_dialog_message">ថ្ម %s របស់អ្នក​កំពុង​សាកថ្ម​ឧបករណ៍បង្ហាញអក្សរស្ទាបរបស់អ្នក។\n\nដើម្បី​សន្សំសំចៃ​ថ្ម៖\n\n
     1. ចូលទៅកាន់ការកំណត់ឧបករណ៍បង្ហាញអក្សរស្ទាប\n

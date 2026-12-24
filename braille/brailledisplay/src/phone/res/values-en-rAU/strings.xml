@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Always show this message when captions are available</string>
   <string name="bd_usb_connect_dialog_title">Braille display connected to USB</string>
   <string name="bd_usb_connect_dialog_message">Your %s\'s battery is charging your braille display.\n\nIf you need to switch to Bluetooth, disconnect your USB or USB hub and go to SandFly settings &gt; Braille display.</string>
-  <string name="bd_device">phone</string>
+  <string name="bd_device_phone">phone</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">%s battery low</string>
   <string name="bd_battery_low_dialog_message">Your %s\'s battery is charging your braille display.\n\nTo save battery:\n\n
     1. Go to braille display settings\n

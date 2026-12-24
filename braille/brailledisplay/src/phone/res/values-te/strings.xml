@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">క్యాప్షన్‌లు అందుబాటులో ఉన్నప్పుడు ఎల్లప్పుడూ ఈ మెసేజ్‌ను చూడండి</string>
   <string name="bd_usb_connect_dialog_title">బ్రెయిలీ డిస్‌ప్లే USBకి కనెక్ట్ చేయబడింది</string>
   <string name="bd_usb_connect_dialog_message">మీ %s బ్యాటరీ మీ బ్రెయిలీ డిస్‌ప్లేను ఛార్జ్ చేస్తోంది.\n\nమీరు బ్లూటూత్‌కు స్విచ్ అవ్వాలనుకుంటే, మీ USB లేదా USB హబ్‌ని డిస్‌కనెక్ట్ చేసి, SandFly సెట్టింగ్‌లు&gt; బ్రెయిలీ డిస్‌ప్లేకి వెళ్లండి.</string>
-  <string name="bd_device">ఫోన్</string>
+  <string name="bd_device_phone">ఫోన్</string>
+  <string name="bd_device_tablet">టాబ్లెట్</string>
   <string name="bd_battery_low_dialog_title">%s బ్యాటరీ స్థాయి తక్కువగా ఉంది</string>
   <string name="bd_battery_low_dialog_message">మీ %s బ్యాటరీ మీ బ్రెయిలీ డిస్‌ప్లేను ఛార్జ్ చేస్తోంది.\n\nబ్యాటరీని సేవ్ చేయడానికి ఈ కింది వాటిని చేయండి:\n\n
     1. బ్రెయిలీ డిస్‌ప్లే సెట్టింగ్‌లకు వెళ్లండి\n

@@ -317,7 +317,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Увек приказуј ову поруку када су титлови доступни</string>
   <string name="bd_usb_connect_dialog_title">Брајев екран је повезан на USB</string>
   <string name="bd_usb_connect_dialog_message">%s батерија пуни Брајев екран.\n\nАко треба да пређете на Bluetooth, искључите USB или USB разделник и идите на Подешавања SandFly-а &gt; Брајев екран.</string>
-  <string name="bd_device">телефон</string>
+  <string name="bd_device_phone">телефон</string>
+  <string name="bd_device_tablet">таблет</string>
   <string name="bd_battery_low_dialog_title">%s низак ниво батерије</string>
   <string name="bd_battery_low_dialog_message">%s батерија пуни Брајев екран.\n\nДа бисте уштедели батерију:\n\n
     1. Идите у подешавања Брајевог екрана\n

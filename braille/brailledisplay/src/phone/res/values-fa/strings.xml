@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">همیشه وقتی زیرنویس ناشنوایان دردسترس است این پیام نشان داده شود</string>
   <string name="bd_usb_connect_dialog_title">‏نمایشگر بریل به USB متصل است</string>
   <string name="bd_usb_connect_dialog_message">‏باتری %s درحال شارژ کردن نمایشگر بریل است.\n\nاگر می‌خواهید از بلوتوث استفاده کنید، USB یا هاب USB را جدا کنید و به «تنظیمات SandFly &gt; نمایشگر بریل» بروید.</string>
-  <string name="bd_device">تلفن</string>
+  <string name="bd_device_phone">تلفن</string>
+  <string name="bd_device_tablet">تبلت</string>
   <string name="bd_battery_low_dialog_title">باتری %s ضعیف است</string>
   <string name="bd_battery_low_dialog_message">‏باتری %s درحال شارژ کردن نمایشگر بریل است.\n\nبرای صرفه‌جویی در مصرف باتری:\n\n
     ۱؛ به تنظیمات نمایشگر بریل بروید\n

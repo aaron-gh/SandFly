@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">কেপশ্বনসমূহ উপলব্ধ হ’লে এই বাৰ্তাটো সদায় দেখুৱাওক</string>
   <string name="bd_usb_connect_dialog_title">ব্ৰেইল ডিছপ্লে’ ইউএছবিৰ সৈতে সংযোগ কৰা হৈছে</string>
   <string name="bd_usb_connect_dialog_message">আপোনাৰ %sৰ বেটাৰীটোৱে আপোনাৰ ব্ৰেইল ডিছপ্লে’ চাৰ্জ কৰি আছে।\n\nআপুনি যদি ব্লুটুথলৈ সলনি কৰিব লাগে, আপোনাৰ ইউএছবি অথবা ইউএছবি হাবৰ সংযোগ বিচ্ছিন্ন কৰক আৰু SandFlyৰ ছেটিং &gt; ব্ৰেইল ডিছপ্লে’লৈ যাওক।</string>
-  <string name="bd_device">ফ’ন</string>
+  <string name="bd_device_phone">ফ’ন</string>
+  <string name="bd_device_tablet">ফ’ন</string>
   <string name="bd_battery_low_dialog_title">%s বেটাৰী কমিছে</string>
   <string name="bd_battery_low_dialog_message">আপোনাৰ %sৰ বেটাৰীটোৱে আপোনাৰ ব্ৰেইল ডিছপ্লে’ চাৰ্জ কৰি আছে।\n\nবেটাৰী ৰাহি কৰিবলৈ:\n\n
     ১) ব্ৰেইল ডিছপ্লে’ৰ ছেটিঙলৈ যাওক\n

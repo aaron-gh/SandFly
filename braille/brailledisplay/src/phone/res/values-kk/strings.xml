@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Жазу пайда болғанда, осы хабарды әрдайым көрсету</string>
   <string name="bd_usb_connect_dialog_title">USB портына жалғанған Брайль дисплейі</string>
   <string name="bd_usb_connect_dialog_message">%s батареясы брайль дисплейін зарядтап жатыр.\n\nОның орнына Bluetooth пайдаланғыңыз келсе, USB портын немесе USB хабын ажыратып, \"SandFly параметрлері &gt; Брайль дисплейі\" тармағына өтіңіз.</string>
-  <string name="bd_device">телефон</string>
+  <string name="bd_device_phone">телефон</string>
+  <string name="bd_device_tablet">планшет</string>
   <string name="bd_battery_low_dialog_title">%s батареясы аз</string>
   <string name="bd_battery_low_dialog_message">%s батареясы Брайль дисплейіне қуат беріп жатыр.\n\nБатареяны үнемдеу үшін:\n\n
     1. Брайль дисплейінің параметрлеріне өтіңіз.\n

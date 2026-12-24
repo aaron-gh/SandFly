@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">Kai „SandFly“ įjungta, ekranas skaitomas balsu, kad galėtumėte naudoti įrenginį nežiūrėdami į ekraną. Tai gali būti naudinga akliems ar sutrikusio regėjimo žmonėms.\n\nJei norite naršyti naudodami „SandFly“, atlikite toliau nurodytus veiksmus.\n• Perbraukite dešinėn arba kairėn, kad pereitumėte nuo vieno elemento prie kito.\n• Dukart palieskite, kad suaktyvintumėte elementą.\n• Slinkite vilkdami dviem pirštais.\n\nJei norite išjungti „SandFly“, atlikite toliau nurodytus veiksmus.\n• Palieskite jungiklį. Bus pateiktas kontūras. Dukart palieskite jungiklį.\n• Patvirtinimo pranešime palieskite „Gerai“. Tada dukart palieskite „Gerai“.</string>
-  <string name="sandfly_service_html_description"><![CDATA[Kai „SandFly“ įjungta, ekranas skaitomas balsu, kad galėtumėte naudoti įrenginį nežiūrėdami į ekraną. „SandFly“ skirta naudoti esant tokioms situacijoms, kai sudėtinga matyti ekraną, arba regos sutrikimų turintiems žmonėms.<br><br><b>Kaip naudoti „SandFly“</b><br>• Perbraukite dešinėn arba kairėn, kad pereitumėte nuo vieno elemento prie kito.<br>• Dukart palieskite, kad suaktyvintumėte elementą.<br>• Slinkite vilkdami dviem pirštais.<br><b>Kaip išjungti „SandFly“</b><br>1. Nustatymuose palieskite <b>Naudoti „SandFly“</b>. Pasirodys kraštinė. Dukart palieskite ją.<br>2. Patvirtinimo pranešime palieskite <b>Sustabdyti</b>. Pasirodys kraštinė. Dukart palieskite ją.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[Kai „SandFly“ įjungta, ekranas skaitomas balsu, kad galėtumėte naudoti įrenginį nežiūrėdami į ekraną. „SandFly“ skirta naudoti esant tokioms situacijoms, kai sudėtinga matyti ekraną, arba regos sutrikimų turintiems žmonėms.<br><br><b>Kaip naudoti „SandFly“</b><br>• Perbraukite dešinėn arba kairėn, kad pereitumėte nuo vieno elemento prie kito.<br>• Dukart palieskite, kad suaktyvintumėte elementą.<br>• Slinkite vilkdami dviem pirštais.<br><b>Kaip išjungti „SandFly“</b><br>1. Nustatymuose palieskite <b>Naudoti „SandFly“</b>. Pasirodys kraštinė. Dukart palieskite ją.<br>2. Patvirtinimo pranešime palieskite <b>Sustabdyti</b>. Pasirodys kraštinė. Dukart palieskite ją.]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>Kaip naudoti „SandFly“</b><br>• Perbraukite dešinėn arba kairėn, kad pereitumėte nuo vieno elemento prie kito.<br>• Dukart palieskite, kad suaktyvintumėte elementą.<br>• Slinkite vilkdami dviem pirštais.<br><br><b>Kaip išjungti „SandFly“</b><br>1. Nustatymuose palieskite <b>Naudoti „SandFly“</b>. Pasirodys kraštinė. Dukart palieskite ją.<br>2. Patvirtinimo pranešime palieskite <b>Sustabdyti</b>. Pasirodys kraštinė. Dukart palieskite ją.]]></string>
   <string name="sandfly_service_summary">Naudokite ekrano skaitytuvą, kad išgirstumėte garsiai ištariamus elementus</string>
   <string name="sandfly_preferences_title">„SandFly“ nustatymai</string>
   <string name="tts_preferences_title">Tekstas į kalbą</string>
@@ -899,7 +900,7 @@
   <string name="announcing_text_formatting_tail">Jei norite pakeisti, kaip skelbiamas formatuotas tekstas, galite eiti į %1$s.</string>
   <string name="text_formatting_options_settings_path">„SandFly“ nustatymai &gt; „Daugiažodiškumas“ &gt; „Teksto formatavimo parinktys“</string>
   <string name="text_formatting_options_settings_path_tts">„SandFly“ nustatymai, tada – „Daugiažodiškumas“, tada – „Teksto formatavimo parinktys“</string>
-  <string name="announcing_text_formatiing_sample">Šis tekstas &lt;b&gt;pusjuodis&lt;/b&gt;, abejonių nekyla,
+  <string name="announcing_text_formatiing_sample_light">Šis tekstas &lt;b&gt;pusjuodis&lt;/b&gt;, abejonių nekyla,
 &lt;br&gt;O šis – &lt;u&gt;pabrauktas&lt;/u&gt;, šnabždesys prityla.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Rožės raudonos&lt;/span&gt;, tai klasika tikra,
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;Žibuoklės mėlynos&lt;/span&gt; – spalva išties miela.
@@ -909,6 +910,16 @@
 &lt;br&gt;
 &lt;br&gt;Štai visa spalvų paletė –
 &lt;br&gt;Nuo &lt;font color=\"#db372d\"&gt;ryškiai raudonos&lt;/font&gt; iki &lt;font color=\"#128937\"&gt;raminančiai žalios&lt;/font&gt;.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[Šis tekstas yra <b>pusjuodžiu šriftu</b>, pasitikintis šauksmu,
+<br>Nors tai <u>pabraukta</u>, be jokios abejonės, šnabždesys.<br>
+<br><span style="background-color:#b22222;">Rožės yra raudonos</span>, klasika, tiesa,
+<br><span style="background-color:#0000cd;">Violetinės spalvos yra mėlynos</span>, puikus švelnus atspalvis.
+<br>
+<br>Kai kurie yra <small>maži</small>, kaip paslaptys, kurių vos nėra,
+<br>O kai kurie yra <big>didžiuliai</big>, reikalaujantys viso oro.
+<br>
+<br>Spalvos gali taškytis, ryškus ekranas,
+<br>Nuo <font color="#f08080"> ugningai raudonos</font> iki <font color="#80da88">žalias</font> švelnaus siūbavimo.]]></string>
   <string name="update_welcome_sandfly_16.2">Šiame „SandFly“ atnaujinime pristatoma nauja fizinių klaviatūrų „Patobulinta klavišų schema“, teksto formatavimo pranešimų palaikymas ir pertvarkytas nustatymų išdėstymas, taip pat kiti patobulinimai, kad būtų lengviau naudoti „SandFly“.\n\nDaugiau apie šiuos pakeitimus sužinosite keliuose kituose ekranuose.\n\nVėliau šią informaciją galėsite peržiūrėti skiltyje „SandFly“ nustatymai“ &gt; „Naujos „SandFly“ funkcijos“.</string>
   <string name="update_welcome_sandfly_16.2_tts">Šiame „SandFly“ atnaujinime pristatoma nauja fizinių klaviatūrų „Patobulinta klavišų schema“, teksto formatavimo pranešimų palaikymas ir pertvarkytas nustatymų išdėstymas, taip pat kiti patobulinimai, kad būtų lengviau naudoti „SandFly“.\n\nDaugiau apie šiuos pakeitimus sužinosite keliuose kituose ekranuose.\n\nVėliau šią informaciją galėsite peržiūrėti skiltyje „SandFly“ nustatymai“, tada – „Naujos „SandFly“ funkcijos“.</string>
   <string name="new_settings_layout_title">Naujas nustatymų išdėstymas</string>
@@ -3418,4 +3429,5 @@
     <string name="shortcut_return_from_marker">Grįžti nuo žymės</string>
     <string name="place_marker_no_return_position">Šiame ekrane nėra padėties, į kurią būtų galima grįžti</string>
     <string name="place_marker_return_position_not_found">Padėtis, į kurią reikia grįžti, nerasta</string>
+  <string name="sandfly_service_intro">Naudojant „SandFly“ galima ekrano skaitymo balsu funkcija, kad galėtumėte naudoti įrenginį nežiūrėdami į ekraną. „SandFly“ gali būti naudinga žmonėms, kuriems sudėtinga matyti ekraną.</string>
 </resources>

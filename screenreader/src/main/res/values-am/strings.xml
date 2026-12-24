@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">SandFly ሲበራ ማያ ገጹን ሳይመለከቱ መሣሪያዎን መጠቀም እንዲችሉ የቃል ግብረመልስን ያቀርባል። ይህ ዓይነ ስውር ለሆኑ ወይም ዝቅተኛ-ዕይታ ላላቸው ሰዎች አጋዥ ሊሆን ይችላል።\n\nSandFlyን በመጠቀም ለማሰስ፦\n•  በንጥሎች መካከል ለማንቀሳቀስ ወደ ቀኝ ወይም ወደ ግራ ያንሸራትቱ\n•  አንድን ንጥል ለማግበር ሁለቴ መታ ያድርጉ\n•  ለመሸብለል በሁለት ጣቶች ይጎትቱ\n\nSandFlyን ለማጥፋት፦\n•  ማብሪያ ማጥፊያውን መታ ያድርጉት። የሆነ ቅርጽ ያያሉ። ማብሪያ ማጥፊያውን ሁለቴ መታ ያድርጉት።\n•  በማረጋገጫ መልዕክቱ ላይ እሺ የሚለውን መታ ያድርጉ። ከዚያ እሺ የሚለውን ሁለቴ መታ ያድርጉት።</string>
-  <string name="sandfly_service_html_description"><![CDATA[SandFly ሲበራ ማያ ገፅን ሳይመለከቱ መሣሪያዎን መጠቀም እንዲችሉ የቃል ግብረመልስን ያቀርባል። SandFly ማያ ገፁን ለመመልከት አስቸጋሪ ለሚሆንባቸው ሁኔታዎች ወይም ሰዎች የታለመ ነው።<br><br><b>እንዴት SandFlyን መጠቀም እንደሚቻል</b><br>• በንጥሎች መካከል ለማንቀሳቀስ ወደ ቀኝ ወይም ወደ ግራ ያንሸራትቱ<br>• አንድን ንጥል ለማግበር ሁለቴ መታ ያድርጉ<br>• ለመሸብለል 2 ጣቶችን ይጎትቱ<br><b>እንዴት SandFlyን ማጥፋት እንደሚቻል</b><br>1. በቅንብሮች ውስጥ <b>SandFlyን ተጠቀም</b> የሚለውን መታ ያድርጉ። የሆነ ቅርጽ ይኖራል። ሁለቴ መታ ያድርጉት።<br>2. በማረጋገጫ መልዕክቱ ላይ <b>አቁም</b> የሚለውን መታ ያድርጉ። የሆነ ቅርጽ ይኖራል። ሁለቴ መታ ያድርጉት።]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[SandFly ሲበራ ማያ ገፅን ሳይመለከቱ መሣሪያዎን መጠቀም እንዲችሉ የቃል ግብረመልስን ያቀርባል። SandFly ማያ ገፁን ለመመልከት አስቸጋሪ ለሚሆንባቸው ሁኔታዎች ወይም ሰዎች የታለመ ነው።<br><br><b>እንዴት SandFlyን መጠቀም እንደሚቻል</b><br>• በንጥሎች መካከል ለማንቀሳቀስ ወደ ቀኝ ወይም ወደ ግራ ያንሸራትቱ<br>• አንድን ንጥል ለማግበር ሁለቴ መታ ያድርጉ<br>• ለመሸብለል 2 ጣቶችን ይጎትቱ<br><b>እንዴት SandFlyን ማጥፋት እንደሚቻል</b><br>1. በቅንብሮች ውስጥ <b>SandFlyን ተጠቀም</b> የሚለውን መታ ያድርጉ። የሆነ ቅርጽ ይኖራል። ሁለቴ መታ ያድርጉት።<br>2. በማረጋገጫ መልዕክቱ ላይ <b>አቁም</b> የሚለውን መታ ያድርጉ። የሆነ ቅርጽ ይኖራል። ሁለቴ መታ ያድርጉት።]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>እንዴት SandFlyን መጠቀም እንደሚቻል</b><br>• በንጥሎች መካከል ለማንቀሳቀስ ወደ ቀኝ ወይም ወደ ግራ ያንሸራትቱ<br>• አንድን ንጥል ለማንቃት ሁለቴ መታ ያድርጉ<br>• ለመሸብለል 2 ጣቶችን ይጎትቱ<br><br><b>እንዴት SandFlyን ማጥፋት እንደሚቻል</b><br>1። በቅንብሮች ውስጥ <b>Use SandFlyን ተጠቀም</b> የሚለውን መታ ያድርጉ። የሆነ ቅርጽ ይኖራል። ሁለቴ መታ ያድርጉት።<br>2። በማረጋገጫ መልዕክቱ ላይ <b>አቁም</b>የሚለውን መታ ያድርጉ። የሆነ ቅርጽ ይኖራል። ሁለቴ መታ ያድርጉት።]]></string>
   <string name="sandfly_service_summary">ንጥሎች በቃል ሲነበቡ ለመስማት ማያ ገፅ አንባቢ ይጠቀሙ</string>
   <string name="sandfly_preferences_title">የSandFly ቅንብሮች</string>
   <string name="tts_preferences_title">ከጽሑፍ ወደ ንግግር</string>
@@ -899,7 +900,7 @@
   <string name="announcing_text_formatting_tail">ቅርጸት የተሠራለት ጽሑፍ እንዴት እንደሚተዋወቅ መለወጥ ከፈለጉ ወደ %1$s መሄድ ይችላሉ።</string>
   <string name="text_formatting_options_settings_path">የSandFly ቅንብሮች &gt; ብዙ ቃላት &gt; የጽሑፍ ቅርጸት አማራጮች</string>
   <string name="text_formatting_options_settings_path_tts">የSandFly ቅንብሮች ከዚያም ብዙ ቃላት ከዚያም የጽሑፍ ቅርጸት አማራጮች</string>
-  <string name="announcing_text_formatiing_sample">ይህ ጽሑፍ &lt;b&gt;ደማቅ&lt;/b&gt; ነው፣ በራስ መተማመን ያለው ጩኸት፣
+  <string name="announcing_text_formatiing_sample_light">ይህ ጽሑፍ &lt;b&gt;ደማቅ&lt;/b&gt; ነው፣ በራስ መተማመን ያለው ጩኸት፣
 &lt;br&gt;ይህ ደግሞ &lt;u&gt;የተሰመረ&lt;/u&gt; ነው፣ ሹክሹክታ ነው አያጠራጥርም።&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;ጽጌረዳዎች ቀይ ናቸው&lt;/span&gt;ታዋቂ፣ እውነት ነው፣
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;ቫዮሌቶች ሰማያዊ ናቸው&lt;/span&gt;፣ አስደሳች ለስላሳ ቀለም።
@@ -909,6 +910,16 @@
 &lt;br&gt;
 &lt;br&gt;ቀለማት ሊፈናጠቁ ይችላሉ፣ ያሸበረቀ ዕይታ፣
 &lt;br&gt;&lt;font color=\"#db372d\"&gt;ከጠንካራ ቀይ&lt;/font&gt; እስከ &lt;font color=\"#128937\"&gt;ደማቅ አረንጓዴዎች&lt;/font&gt; የተረጋጋ ውዝዋዜ።</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[<![CDATA[ይህ ጽሑፍ <b> ደፋር</b> ውስጥ ነው፣ በራስ የመተማመን ጩኸት፣
+<br>ይህ <u>የተሰመረበት</u> እያለ፣ ሹክሹክታ፣ ምንም ጥርጥር የለውም።<br>
+<br><span style="background-color:#b22222;"> Roses ቀይ ናቸው</span>፣ ክላሲክ፣ እውነት ነው፣
+<br><span style="background-color:#0000cd;">ቫዮሌቶች ሰማያዊ ናቸው</span>፣ የሚያምር ለስላሳ ቀለም።
+<br>
+<br>ጥቂቶቹ <small>ትናንሽ</small>፣እንደ ሚስጥሮች ያሉ፣
+<br>እና አንዳንዶቹ <big>ትልቅ</big> ሁሉም አየር ይፈልጋሉ።
+<br>
+<br>ቀለሞች ሊፈነጩ ይችላሉ, ደማቅ ማሳያ,
+<br>ከ <font color="#f08080">እሳታማ ቀይ</font> እስከ <font color="#80da88">verdant አረንጓዴ</font> የዋህ ማወዛወዝ።]>]]></string>
   <string name="update_welcome_sandfly_16.2">ይህ የSandFly ዝማኔ ለተጨባጭ የቁልፍ ሰሌዳዎች አዲስ «የተሻሻለ የቁልፍ ካርታ»፣ ለጽሑፍ ቅርጸት ማስታወቂያዎች ድጋፍ እና እንደገና የተነደፈ የቅንብሮች አቀማመጥን፣ SandFlyን ለመጠቀም ቀላል ለማድረግ ከሌሎች ማሻሻያዎች ጋር ያስተዋውቃል።\n\nበሚቀጥሉት ጥቂት ማያ ገጾች ላይ ስለ እነዚህ ለውጦች የበለጠ ያውቃሉ።\n\nይህን መረጃ በኋላ SandFly ቅንብሮች &gt; በSandFly ውስጥ አዲስ ባህሪዎች ውስጥ መገምገም ይችላሉ።</string>
   <string name="update_welcome_sandfly_16.2_tts">ይህ የSandFly ዝማኔ ለተጨባጭ የቁልፍ ሰሌዳዎች አዲስ «የተሻሻለ የቁልፍ ካርታ»፣ የጽሑፍ ቅርጸት ማስታወቂያዎች ድጋፍ እና እንደገና የተነደፈ የቅንብሮች አቀማመጥን ከሌሎች ማሻሻያዎች ጋር SandFlyን ለመጠቀም ቀላል ያደርገዋል።\n\nበሚቀጥሉት ጥቂት ማያ ገጾች ላይ ስለ እነዚህ ለውጦች የበለጠ ያውቃሉ።\n\nይህን መረጃ በኋላ SandFly ቅንብሮች ከዚያ በSandFly ውስጥ አዲስ ባህሪዎች ውስጥ መገምገም ይችላሉ።</string>
   <string name="new_settings_layout_title">አዲስ የቅንብሮች አቀማመጥ</string>
@@ -3374,4 +3385,5 @@
     <string name="shortcut_return_from_marker">ከማርከር ተመለስ</string>
     <string name="place_marker_no_return_position">በዚህ ማያ ገጽ ላይ የሚመለሱበት ቦታ የለም</string>
     <string name="place_marker_return_position_not_found">የሚመለሱበት ቦታ አልተገኘም</string>
+  <string name="sandfly_service_intro">ተሽከርካሪው ሲበራ ማያ ገጹን ሳይመለከቱ መሣሪያዎን መጠቀም እንዲችሉ የቃል ግብረመልስን ያቀርባል። SandFly ማያ ገጹን ማየት ለሚቸገሩ ሰዎች አጋዥ ሊሆን ይችላል።</string>
 </resources>

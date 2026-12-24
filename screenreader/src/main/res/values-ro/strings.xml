@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">Când este activată, aplicația SandFly oferă feedback rostit, astfel încât să-ți poți folosi dispozitivul fără a privi ecranul. Poate fi utilă persoanelor nevăzătoare sau cu vedere slabă.\n\nPentru a naviga folosind SandFly:\n• glisează la dreapta sau la stânga pentru a trece de la un element la altul; \n• atinge de două ori pentru a activa un element;\n• trage cu două degete pentru a derula.\n\nPentru a dezactiva SandFly:\n• atinge comutatorul. Va apărea un contur. Atinge de două ori comutatorul.\n• pe mesajul de confirmare, atinge OK. Apoi atinge de două ori OK.</string>
-  <string name="sandfly_service_html_description"><![CDATA[Când funcția SandFly este activată, oferă feedback rostit, ca să poți folosi dispozitivul fără să te uiți la ecran. Funcția SandFly este destinată situațiilor sau utilizatorilor cu dificultăți în a vedea ecranul.<br><br><b>Cum se folosește SandFly</b><br>• Glisează spre dreapta sau spre stânga pentru a trece de la un element la altul<br>• Atinge de două ori pentru a activa un element<br>• Trage cu două degete pentru a derula<br><b>Cum se dezactivează SandFly</b><br>1. În Setări, atinge <b>Folosește SandFly</b>. Va apărea un contur. Atinge-l de două ori.<br>2. În mesajul de confirmare, atinge <b>Oprește</b>. Va apărea un contur. Atinge-l de două ori.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[Când funcția SandFly este activată, oferă feedback rostit, ca să poți folosi dispozitivul fără să te uiți la ecran. Funcția SandFly este destinată situațiilor sau utilizatorilor cu dificultăți în a vedea ecranul.<br><br><b>Cum se folosește SandFly</b><br>• Glisează spre dreapta sau spre stânga pentru a trece de la un element la altul<br>• Atinge de două ori pentru a activa un element<br>• Trage cu două degete pentru a derula<br><b>Cum se dezactivează SandFly</b><br>1. În Setări, atinge <b>Folosește SandFly</b>. Va apărea un contur. Atinge-l de două ori.<br>2. În mesajul de confirmare, atinge <b>Oprește</b>. Va apărea un contur. Atinge-l de două ori.]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>Cum se folosește SandFly</b><br>• Glisează spre dreapta sau spre stânga pentru a trece de la un element la altul<br>• Atinge de două ori pentru a activa un element<br>• Trage cu două degete pentru a derula<br><br><b>Cum se dezactivează SandFly</b><br>1. În Setări, atinge <b>Folosește SandFly</b>. Va apărea un contur. Atinge-l de două ori.<br>2. În mesajul de confirmare, atinge <b>Oprește</b>. Va apărea un contur. Atinge-l de două ori.]]></string>
   <string name="sandfly_service_summary">Folosește un cititor de ecran pentru a auzi elementele rostite cu voce tare</string>
   <string name="sandfly_preferences_title">Setări SandFly</string>
   <string name="tts_preferences_title">Redarea vocală a textului</string>
@@ -899,7 +900,7 @@
   <string name="announcing_text_formatting_tail">Dacă vrei să schimbi modul în care este anunțat textul formatat, poți accesa %1$s.</string>
   <string name="text_formatting_options_settings_path">Setări SandFly &gt; Informații rostite &gt; Opțiuni de formatare a textului</string>
   <string name="text_formatting_options_settings_path_tts">Setări SandFly, apoi Informații rostite, apoi Opțiuni de formatare a textului</string>
-  <string name="announcing_text_formatiing_sample">Acest text este &lt;b&gt;aldin&lt;/b&gt;, un strigăt încrezător,
+  <string name="announcing_text_formatiing_sample_light">Acest text este &lt;b&gt;aldin&lt;/b&gt;, un strigăt încrezător,
 &lt;br&gt;În timp ce acesta este &lt;u&gt;subliniat&lt;/u&gt;, în șoaptă, fără îndoială.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Trandafirii sunt roșii&lt;/span&gt;; un citat clasic, e adevărat,
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;Violetele sunt albastre&lt;/span&gt;, o nuanță plăcută și delicată.
@@ -909,6 +910,16 @@
 &lt;br&gt;
 &lt;br&gt;Culorile pot fi explozive, o imagine vie,
 &lt;br&gt;De la &lt;font color=\"#db372d\"&gt;roșu aprins&lt;/font&gt; la &lt;font color=\"#128937\"&gt;verde crud&lt;/font&gt;.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[<![CDATA[Acest text este <b>îngroșat</b>, ca un strigăt încrezător,
+<br>iar acesta este <u>subliniat</u>, ca o șoaptă, fără îndoială.<br>
+<br><span style="background-color:#b22222;">Trandafirii sunt roșii</span>, un clasic, e adevărat,
+<br><span style="background-color:#0000cd;">Violetele sunt albastre</span>, o nuanță delicată și frumoasă.
+<br>
+<br>Unele sunt <small>mici</small>, ca niște secrete abia zărite,
+<br>iar altele sunt <big>uriașe</big>, ocupând tot spațiul.
+<br>
+<br>Culorile se revarsă într-un spectacol vibrant,
+<br>de la <font color="#f08080">roșu aprins</font> la <font color="#80da88">verde luxuriant</font>, unduindu-se ușor.]]></string>
   <string name="update_welcome_sandfly_16.2">Această actualizare pentru SandFly aduce o nouă configurare de taste îmbunătățită pentru tastaturile fizice, compatibilitate cu anunțurile privind formatarea textului și un aspect reproiectat al setărilor, împreună cu alte îmbunătățiri pentru a face SandFly mai ușor de folosit.\n\nVei afla mai multe despre aceste modificări în următoarele ecrane.\n\nPoți să consulți mai târziu aceste informații în Setări SandFly &gt; Funcții noi în SandFly.</string>
   <string name="update_welcome_sandfly_16.2_tts">Această actualizare pentru SandFly introduce o nouă configurare de taste îmbunătățită pentru tastaturile fizice, compatibilitate cu anunțurile privind formatarea textului și un aspect reproiectat al setărilor, împreună cu alte îmbunătățiri pentru a face SandFly mai ușor de folosit.\n\nVei afla mai multe despre aceste modificări în următoarele ecrane.\n\nPoți să consulți mai târziu aceste informații în Setări SandFly, apoi Funcții noi în SandFly.</string>
   <string name="new_settings_layout_title">Noul aspect al setărilor</string>
@@ -3396,4 +3407,5 @@
     <string name="shortcut_return_from_marker">Revino de la marcaj</string>
     <string name="place_marker_no_return_position">Nicio poziție de revenire pe acest ecran</string>
     <string name="place_marker_return_position_not_found">Poziția de revenire nu a fost găsită</string>
+  <string name="sandfly_service_intro">SandFly oferă feedback rostit pentru a folosi dispozitivul fără să te uiți la ecran. Funcția le poate fi utilă utilizatorilor cu dificultăți în a vedea ecranul.</string>
 </resources>

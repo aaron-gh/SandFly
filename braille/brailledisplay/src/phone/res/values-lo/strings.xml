@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">ສະແດງຂໍ້ຄວາມນີ້ສະເໝີເມື່ອຄຳບັນຍາຍມີໃຫ້</string>
   <string name="bd_usb_connect_dialog_title">ເຊື່ອມຕໍ່ຈໍສະແດງຜົນຕົວອັກສອນນູນໄປໃສ່ USB ແລ້ວ</string>
   <string name="bd_usb_connect_dialog_message">ແບັດເຕີຣີຂອງ %s ກຳລັງສາກໄຟໃຫ້ຈໍສະແດງຜົນຕົວອັກສອນນູນຂອງທ່ານ.\n\nຖ້າທ່ານຕ້ອງການສະຫຼັບໄປໃຊ້ Bluetooth, ໃຫ້ຕັດການເຊື່ອມຕໍ່ USB ຫຼື USB hub ຂອງທ່ານ ແລ້ວໄປທີ່ການຕັ້ງຄ່າ SandFly &gt; ຈໍສະແດງຜົນຕົວອັກສອນນູນ.</string>
-  <string name="bd_device">ໂທລະສັບ</string>
+  <string name="bd_device_phone">ໂທລະສັບ</string>
+  <string name="bd_device_tablet">ແທັບເລັດ</string>
   <string name="bd_battery_low_dialog_title">%s ແບັດເຕີຣີຕ່ຳ</string>
   <string name="bd_battery_low_dialog_message">ແບັດເຕີຣີ %s ຂອງທ່ານກຳລັງສາກໄຟຈໍສະແດງຜົນຕົວອັກສອນນູນຂອງທ່ານຢູ່.\n\nເພື່ອປະຢັດແບັດເຕີຣີ:\n\n
     1. ເຂົ້າໄປຫາການຕັ້ງຄ່າຈໍສະແດງຜົນຕົວອັກສອນນູນ\n

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">Når SandFly er slått på, gir den taletilbakemeldinger, slik at du kan bruke enheten uten å se på skjermen. Dette kan være nyttig for svaksynte og blinde personer.\n\nSlik navigerer du med SandFly:\n• Sveip til høyre eller venstre for å flytte mellom elementer.\n• Dobbelttrykk for å aktivere et element.\n• Dra to fingre for å rulle.\n\nSlik slår du av SandFly:\n• Trykk på bryteren. Du ser et omriss. Dobbelttrykk på bryteren.\n• På bekreftelsesmeldingen trykker du på OK. Deretter dobbelttrykker du på OK.</string>
-  <string name="sandfly_service_html_description"><![CDATA[Når SandFly er på, får du taletilbakemeldinger, slik at du kan bruke enheten uten å se på skjermen. SandFly er beregnet på folk som har vanskeligheter med å se skjermen i bestemte situasjoner eller på grunn av synsvansker.<br><br><b>Slik bruker du SandFly</b><br>• Sveip mot høyre eller venstre for å gå mellom elementer.<br>• Dobbelttrykk for å aktivere et element.<br>• Dra med 2 fingre for å rulle.<br><b>Slik slår du av SandFly</b><br>1. Trykk på <b>Bruk SandFly</b> i innstillingene. Du ser et omriss. Dobbelttrykk på det.<br>2. Trykk på <b>Stopp</b> på bekreftelsesmeldingen. Du ser et omriss. Dobbelttrykk på det.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[Når SandFly er på, får du taletilbakemeldinger, slik at du kan bruke enheten uten å se på skjermen. SandFly er beregnet på folk som har vanskeligheter med å se skjermen i bestemte situasjoner eller på grunn av synsvansker.<br><br><b>Slik bruker du SandFly</b><br>• Sveip mot høyre eller venstre for å gå mellom elementer.<br>• Dobbelttrykk for å aktivere et element.<br>• Dra med 2 fingre for å rulle.<br><b>Slik slår du av SandFly</b><br>1. Trykk på <b>Bruk SandFly</b> i innstillingene. Du ser et omriss. Dobbelttrykk på det.<br>2. Trykk på <b>Stopp</b> på bekreftelsesmeldingen. Du ser et omriss. Dobbelttrykk på det.]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>Slik bruker du SandFly</b><br>• Sveip mot høyre eller venstre for å gå mellom elementer.<br>• Dobbelttrykk for å aktivere et element.<br>• Dra med 2 fingre for å rulle.<br><br><b>Slik slår du av SandFly</b><br>1. Trykk på <b>Bruk SandFly</b> i innstillingene. Du ser et omriss. Dobbelttrykk på det.<br>2. Trykk på <b>Stopp</b> på bekreftelsesmeldingen. Du ser et omriss. Dobbelttrykk på det.]]></string>
   <string name="sandfly_service_summary">Bruk en skjermleser for å få lest opp elementer</string>
   <string name="sandfly_preferences_title">SandFly-innstillinger</string>
   <string name="tts_preferences_title">Tekst til tale</string>
@@ -899,7 +900,7 @@
   <string name="announcing_text_formatting_tail">Hvis du vil endre hvordan formatert tekst leses opp, kan du gå til %1$s.</string>
   <string name="text_formatting_options_settings_path">SandFly-innstillinger &gt; Detaljnivå &gt; Alternativer for tekstformatering</string>
   <string name="text_formatting_options_settings_path_tts">SandFly-innstillinger, deretter Detaljnivå og så Alternativer for tekstformatering</string>
-  <string name="announcing_text_formatiing_sample">Denne teksten er &lt;b&gt;fet&lt;/b&gt;, som en selvsikker røst.
+  <string name="announcing_text_formatiing_sample_light">Denne teksten er &lt;b&gt;fet&lt;/b&gt;, som en selvsikker røst.
 &lt;br&gt;Denne er &lt;u&gt;understreket&lt;/u&gt;, som en hvisking.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Roser er røde&lt;/span&gt;, en sann klassiker.
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;Fioler er blå&lt;/span&gt;, en nydelig, myk fargetone.
@@ -909,6 +910,16 @@
 &lt;br&gt;
 &lt;br&gt;Farger kan gjøre teksten livlig,
 &lt;br&gt;fra &lt;font color=\"#db372d\"&gt;ildrød&lt;/font&gt; til &lt;font color=\"#128937\"&gt;frodig grønn&lt;/font&gt;.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[Denne teksten er i <b>fet</b>, et selvsikkert rop,
+<br>Selv om dette er <u>understreket</u>, en hvisking, uten tvil.<br>
+<br><span style="background-color:#b22222;">Roser er røde</span>, en klassiker, det er sant,
+<br><span style="background-color:#0000cd;">Fioler er blå</span>, en nydelig myk nyanse.
+<br>
+<br>Noen er <small>små</small>, som hemmeligheter knapt der,
+<br>Og noen er <big>store</big> og krever all luften.
+<br>
+<br>Farger kan sprute, en levende skjerm,
+<br>Fra <font color="#f08080">brennende rød</font> til <font color="#80da88">verdant greens</font> milde svai.]]></string>
   <string name="update_welcome_sandfly_16.2">Med denne SandFly-oppdateringen introduserer vi et nytt «utvidet tastaturoppsett» for fysiske tastaturer, støtte for kunngjøringer om tekstformatering og et redesignet innstillingsoppsett, samt andre forbedringer som gjør det enklere å bruke SandFly.\n\nDu kan finne ut mer om disse endringene på de neste skjermene.\n\nDu kan gjennomgå denne informasjonen senere i SandFly-innstillinger &gt; Nye funksjoner i SandFly.</string>
   <string name="update_welcome_sandfly_16.2_tts">Med denne SandFly-oppdateringen introduserer vi et nytt «utvidet tastaturoppsett» for fysiske tastaturer, støtte for kunngjøringer om tekstformatering og et redesignet innstillingsoppsett, samt andre forbedringer som gjør det enklere å bruke SandFly.\n\nDu kan finne ut mer om disse endringene på de neste skjermene.\n\nDu kan gjennomgå denne informasjonen senere ved å gå til SandFly-innstillingene og så Nye funksjoner i SandFly.</string>
   <string name="new_settings_layout_title">Nytt innstillingsoppsett</string>
@@ -3374,4 +3385,5 @@
     <string name="shortcut_return_from_marker">Gå tilbake fra markør</string>
     <string name="place_marker_no_return_position">Ingen posisjon å gå tilbake til på denne skjermen</string>
     <string name="place_marker_return_position_not_found">Posisjonen å gå tilbake til ble ikke funnet</string>
+  <string name="sandfly_service_intro">Med SandFly får du taletilbakemeldinger, slik at du kan bruke enheten uten å se på skjermen. SandFly kan være nyttig for personer som har vanskeligheter med å se skjermen.</string>
 </resources>

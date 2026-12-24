@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Mindig jelenjen meg ez az üzenet, ha rendelkezésre állnak feliratok</string>
   <string name="bd_usb_connect_dialog_title">USB-hez csatlakoztatott Braille-kijelző</string>
   <string name="bd_usb_connect_dialog_message">A(z) %s akkumulátora tölti a Braille-kijelzőt.\n\nHa Bluetoothra kell váltania, válassza le az USB-eszközt az vagy USB-hubot, és lépjen A SandFly beállításai &gt; Braille-kijelző menüponthoz.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">táblagép</string>
   <string name="bd_battery_low_dialog_title">%s – alacsony töltöttségi szint</string>
   <string name="bd_battery_low_dialog_message">A(z) %s akkumulátora tölti a Braille-kijelzőt.\n\nAz akkumulátor-üzemidő növeléséhez:\n\n
     1. Nyissa meg a Braille-kijelző beállításait.\n

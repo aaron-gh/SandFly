@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">કૅપ્શન ઉપલબ્ધ હોય ત્યારે હંમેશાં આ મેસેજ બતાવો</string>
   <string name="bd_usb_connect_dialog_title">બ્રેઇલ ડિસ્પ્લે USB સાથે કનેક્ટ કર્યું</string>
   <string name="bd_usb_connect_dialog_message">તમારા %sની બૅટરી તમારા બ્રેઇલ ડિસ્પ્લેને ચાર્જ કરી રહી છે.\n\nજો તમને બ્લૂટૂથ સાથે કનેક્ટ કરવાની જરૂર પડે, તો તમારું USB અથવા USB હબ ડિસ્કનેક્ટ કરો અને SandFlyના સેટિંગ &gt; બ્રેઇલ ડિસ્પ્લે પર જાઓ.</string>
-  <string name="bd_device">ફોન</string>
+  <string name="bd_device_phone">ફોન</string>
+  <string name="bd_device_tablet">ટેબ્લેટ</string>
   <string name="bd_battery_low_dialog_title">%sની બૅટરી ઓછી છે</string>
   <string name="bd_battery_low_dialog_message">તમારા %sની બૅટરી તમારા બ્રેઇલ ડિસ્પ્લેને ચાર્જ કરી રહી છે.\n\nબૅટરી બચાવવા માટે:\n\n
     1. બ્રેઇલ ડિસ્પ્લે સેટિંગ પર જાઓ\n

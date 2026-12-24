@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Luôn hiện thông báo này khi có phụ đề</string>
   <string name="bd_usb_connect_dialog_title">Màn hình chữ nổi được kết nối với USB</string>
   <string name="bd_usb_connect_dialog_message">%s của bạn đang sạc pin cho màn hình chữ nổi.\n\nNếu bạn cần chuyển sang Bluetooth, hãy ngắt kết nối USB hoặc bộ chia USB rồi chuyển đến phần Cài đặt SandFly &gt; Màn hình chữ nổi.</string>
-  <string name="bd_device">điện thoại</string>
+  <string name="bd_device_phone">điện thoại</string>
+  <string name="bd_device_tablet">máy tính bảng</string>
   <string name="bd_battery_low_dialog_title">Pin %s yếu</string>
   <string name="bd_battery_low_dialog_message">%s của bạn đang sạc pin cho màn hình chữ nổi.\n\nCách tiết kiệm pin:\n\n
     1. Chuyển đến phần cài đặt màn hình chữ nổi\n

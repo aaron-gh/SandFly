@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">SandFly을 사용 설정하면 음성 피드백이 제공되므로 화면을 보지 않고도 기기를 사용할 수 있습니다. SandFly은 시각장애인 또는 저시력 사용자에게 유용할 수 있습니다.\n\nSandFly을 사용하여 이동하는 방법:\n• 오른쪽이나 왼쪽으로 스와이프하여 항목 간에 이동합니다.\n• 항목을 두 번 탭하여 활성화합니다.\n• 두 손가락으로 드래그하여 스크롤합니다.\n\nSandFly 사용 중지 방법:\n• 스위치를 탭합니다. 윤곽선이 표시됩니다. 스위치를 두 번 탭합니다.\n• 확인 메시지가 표시되면 확인을 탭합니다. 그런 다음 다시 확인을 두 번 탭합니다.</string>
-  <string name="sandfly_service_html_description"><![CDATA[SandFly을 사용 설정하면 음성 피드백이 제공되어 화면을 보지 않고도 기기를 사용할 수 있습니다. SandFly은 화면을 보기 어려운 상황 또는 사용자를 위해 제작되었습니다.<br><br><b>SandFly 사용 방법</b><br>• 오른쪽 또는 왼쪽으로 스와이프하여 항목 간 이동<br>• 두 번 탭하여 항목 활성화<br>• 손가락 2개를 드래그하여 스크롤<br><b>SandFly 사용 중지 방법</b><br>1. 설정에서 <b>SandFly 사용</b>을 탭합니다. 그러면 윤곽선이 표시됩니다. 두 번 탭합니다.<br>2. 확인 메시지가 표시되면 <b>중지</b>를 탭합니다. 그러면 윤곽선이 표시됩니다. 두 번 탭합니다.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[SandFly을 사용 설정하면 음성 피드백이 제공되어 화면을 보지 않고도 기기를 사용할 수 있습니다. SandFly은 화면을 보기 어려운 상황 또는 사용자를 위해 제작되었습니다.<br><br><b>SandFly 사용 방법</b><br>• 오른쪽 또는 왼쪽으로 스와이프하여 항목 간 이동<br>• 두 번 탭하여 항목 활성화<br>• 손가락 2개를 드래그하여 스크롤<br><b>SandFly 사용 중지 방법</b><br>1. 설정에서 <b>SandFly 사용</b>을 탭합니다. 그러면 윤곽선이 표시됩니다. 두 번 탭합니다.<br>2. 확인 메시지가 표시되면 <b>중지</b>를 탭합니다. 그러면 윤곽선이 표시됩니다. 두 번 탭합니다.]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>SandFly 사용 방법</b><br>• 오른쪽 또는 왼쪽으로 스와이프하여 항목 간 이동<br>• 두 번 탭하여 항목 활성화<br>• 손가락 2개를 드래그하여 스크롤<br><br><b>SandFly 사용 중지 방법</b><br>1. 설정에서 <b>SandFly 사용</b>을 탭합니다. 그러면 윤곽선이 표시됩니다. 두 번 탭합니다.<br>2. 확인 메시지가 표시되면 <b>중지</b>를 탭합니다. 그러면 윤곽선이 표시됩니다. 두 번 탭합니다.]]></string>
   <string name="sandfly_service_summary">스크린 리더를 사용하여 항목을 소리 내어 듣습니다</string>
   <string name="sandfly_preferences_title">SandFly 설정</string>
   <string name="tts_preferences_title">TTS(텍스트 음성 변환)</string>
@@ -899,7 +900,7 @@
   <string name="announcing_text_formatting_tail">서식이 지정된 텍스트의 알림 방식을 변경하려면 %1$s 페이지로 이동하세요.</string>
   <string name="text_formatting_options_settings_path">SandFly 설정 &gt; 상세 출력 &gt; 텍스트 서식 옵션</string>
   <string name="text_formatting_options_settings_path_tts">SandFly 설정, 상세 출력, 텍스트 서식 옵션 순서로 이동합니다.</string>
-  <string name="announcing_text_formatiing_sample">이 텍스트는 &lt;b&gt;굵게&lt;/b&gt; 표시되어 자신 있게 외치는 것 같고,
+  <string name="announcing_text_formatiing_sample_light">이 텍스트는 &lt;b&gt;굵게&lt;/b&gt; 표시되어 자신 있게 외치는 것 같고,
 &lt;br&gt;이 텍스트는 &lt;u&gt;밑줄이 그어져&lt;/u&gt; 속삭이는 것 같습니다.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;장미는 빨간색&lt;/span&gt;, 고전적이면서도 사실적이고,
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;제비꽃은 파란색&lt;/span&gt;, 사랑스럽고 부드러운 색조입니다.
@@ -909,6 +910,16 @@
 &lt;br&gt;
 &lt;br&gt;색상이 튀고, 화면에 생동감이 넘칩니다.
 &lt;br&gt;&lt;font color=\"#db372d\"&gt;불타는 듯한 붉은색&lt;/font&gt;부터 &lt;font color=\"#128937\"&gt;신록&lt;/font&gt;의 부드러운 움직임까지.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[이 텍스트는 <b>굵게</b> 표시되어 자신감 넘치는 외침처럼 들리고,
+<br>이 부분은 <u>밑줄</u>이 그어져 의심할 여지 없이 속삭이는 듯합니다.<br>
+<br><span style="background-color:#b22222;">장미는 빨갛고</span>, 익숙한 표현이죠,
+<br><span style="background-color:#0000cd;">제비꽃은 파랗고</span>, 부드럽고 사랑스러운 빛깔입니다.
+<br>
+<br>어떤 것은 <small>작아서</small>, 간신히 보이는 비밀 같고,
+<br>어떤 것은 <big>거대해서</big>, 온 공간을 차지합니다.
+<br>
+<br>색채가 튀어 오르는 생생한 풍경,
+<br><font color="#f08080">불타는 듯한 빨강</font>에서 <font color="#80da88">싱그러운 초록</font>까지 부드럽게 흔들립니다.]]></string>
   <string name="update_welcome_sandfly_16.2">이번 SandFly 업데이트에서는 물리적 키보드용 새로운 \'향상된 키맵\', 텍스트 서식 알림 지원, 재설계된 설정 레이아웃이 도입되었으며, SandFly을 더 쉽게 사용할 수 있도록 다른 개선사항도 적용되었습니다.\n\n다음 화면에서 이러한 변경사항에 관해 자세히 알아보세요.\n\n이 정보는 나중에 SandFly 설정 &gt; SandFly의 새로운 기능에서 다시 확인할 수 있습니다.</string>
   <string name="update_welcome_sandfly_16.2_tts">이번 SandFly 업데이트에서는 물리적 키보드용 새로운 \'향상된 키맵\', 텍스트 서식 알림 지원, 재설계된 설정 레이아웃이 도입되었으며, SandFly을 더 쉽게 사용할 수 있도록 다른 개선사항도 적용되었습니다.\n\n다음 화면에서는 이러한 변경사항에 관해 자세히 알아봅니다.\n\n이 정보는 추후에 SandFly 설정, SandFly의 새로운 기능에서 다시 확인할 수 있습니다.</string>
   <string name="new_settings_layout_title">새 설정 레이아웃</string>
@@ -3356,4 +3367,5 @@
     <string name="shortcut_return_from_marker">마커에서 돌아가기</string>
     <string name="place_marker_no_return_position">이 화면에 돌아갈 위치 없음</string>
     <string name="place_marker_return_position_not_found">돌아갈 위치를 찾을 수 없음</string>
+  <string name="sandfly_service_intro">SandFly은 화면을 보지 않고 기기를 사용할 수 있도록 음성 피드백을 제공하는 기능으로, 화면을 보기 어려운 사용자에게 도움을 줄 수 있습니다.</string>
 </resources>

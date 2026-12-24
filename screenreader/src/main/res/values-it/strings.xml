@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">Quando SandFly è attivo, la funzione di lettura vocale ti consente di utilizzare il tuo dispositivo senza guardare lo schermo. Ciò può essere utile per gli utenti ciechi o ipovedenti.\n\nPer navigare utilizzando SandFly:\n• Scorri verso destra o sinistra per spostarti tra gli elementi\n• Tocca due volte per attivare un elemento\n• Trascina due dita per scorrere\n\nPer disattivare SandFly:\n• Tocca il sensore. Verrà visualizzato un contorno. Tocca due volte il sensore.\n• Tocca OK sul messaggio di conferma. Quindi tocca due volte OK.</string>
-  <string name="sandfly_service_html_description"><![CDATA[Quando è attivo, SandFly fornisce una funzione di lettura vocale per permetterti di usare il dispositivo senza guardare lo schermo. SandFly è pensato per situazioni o persone con difficoltà a visualizzare lo schermo.<br><br><b>Come usare SandFly</b><br>• Scorri verso destra o sinistra per spostarti tra gli elementi<br>• Tocca due volte per attivare un elemento<br>• Trascina due dita per scorrere<br><b>Come disattivare SandFly</b><br>1. In Impostazioni, tocca <b>Usa SandFly</b>. Vedrai un contorno. Toccalo due volte.<br>2. Tocca <b>Interrompi</b> nel messaggio di conferma. Verrà visualizzato un contorno. Toccalo due volte.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[Quando è attivo, SandFly fornisce una funzione di lettura vocale per permetterti di usare il dispositivo senza guardare lo schermo. SandFly è pensato per situazioni o persone con difficoltà a visualizzare lo schermo.<br><br><b>Come usare SandFly</b><br>• Scorri verso destra o sinistra per spostarti tra gli elementi<br>• Tocca due volte per attivare un elemento<br>• Trascina due dita per scorrere<br><b>Come disattivare SandFly</b><br>1. In Impostazioni, tocca <b>Usa SandFly</b>. Vedrai un contorno. Toccalo due volte.<br>2. Tocca <b>Interrompi</b> nel messaggio di conferma. Verrà visualizzato un contorno. Toccalo due volte.]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>Come usare SandFly</b><br>• Scorri a destra o a sinistra per spostarti tra gli elementi<br>• Tocca due volte per attivare un elemento<br>• Trascina due dita per far scorrere la schermata<br><br><b>Come disattivare SandFly</b><br>1. In Impostazioni, tocca <b>Usa SandFly</b>. Verrà visualizzato un contorno. Toccalo due volte.<br>2. Tocca <b>Interrompi</b> nel messaggio di conferma. Verrà visualizzato un contorno. Toccalo due volte.]]></string>
   <string name="sandfly_service_summary">Utilizza uno screen reader per ascoltare gli elementi letti ad alta voce</string>
   <string name="sandfly_preferences_title">Impostazioni di SandFly</string>
   <string name="tts_preferences_title">Sintesi vocale</string>
@@ -899,7 +900,7 @@
   <string name="announcing_text_formatting_tail">Se vuoi modificare la modalità di annuncio del testo formattato, puoi andare a %1$s.</string>
   <string name="text_formatting_options_settings_path">Impostazioni di SandFly &gt; Preferenze di lettura &gt; Opzioni di formattazione del testo</string>
   <string name="text_formatting_options_settings_path_tts">Impostazioni di SandFly, poi Preferenze di lettura e infine Opzioni di formattazione del testo</string>
-  <string name="announcing_text_formatiing_sample">Questo testo è in &lt;b&gt;grassetto&lt;/b&gt;: un grido deciso,
+  <string name="announcing_text_formatiing_sample_light">Questo testo è in &lt;b&gt;grassetto&lt;/b&gt;: un grido deciso,
 &lt;br&gt;Mentre questo è &lt;u&gt;sottolineato&lt;/u&gt;: un sussurro, a mio avviso.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Le rose sono rosse&lt;/span&gt;, un classico in fiore,
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;Le viole sono blu&lt;/span&gt;, un dolce colore.
@@ -909,6 +910,16 @@
 &lt;br&gt;
 &lt;br&gt;Un colore può risaltare ed essere sgargiante,
 &lt;br&gt;Dal &lt;font color=\"#db372d\"&gt;rosso fuoco&lt;/font&gt; al &lt;font color=\"#128937\"&gt;verde elegante&lt;/font&gt;.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[Questo testo è in <b>grassetto</b>, un grido sicuro di sé,
+<br>mentre questo è <u>sottolineato</u>, un sussurro, senza dubbio.<br>
+<br><span style="background-color:#b22222;">Le rose sono rosse</span>, un classico, è vero,
+<br><span style="background-color:#0000cd;">Le viole sono blu</span>, una splendida tonalità delicata.
+<br>
+<br>Alcune sono <small>piccole</small>, come segreti appena percettibili,
+<br>e alcune sono <big>enormi</big>, tanto da riempire tutta l’aria.
+<br>
+<br>I colori si spargono, uno spettacolo vivace,
+<br>dal <font color="#f08080">rosso fuoco</font> al <font color="#80da88">verde lussureggiante</font>, con dolce armonia.]]></string>
   <string name="update_welcome_sandfly_16.2">Questo aggiornamento di SandFly introduce una nuova \"Mappa dei tasti avanzata\" per le tastiere fisiche, il supporto per gli annunci di formattazione del testo e un layout delle impostazioni riprogettato, insieme ad altri miglioramenti per semplificare l\'utilizzo di SandFly.\n\nScoprirai di più su queste modifiche nelle prossime schermate.\n\nPuoi rivedere queste informazioni in un secondo momento in Impostazioni di SandFly &gt; Nuove funzionalità in SandFly.</string>
   <string name="update_welcome_sandfly_16.2_tts">Questo aggiornamento di SandFly introduce una nuova \"Mappa dei tasti avanzata\" per le tastiere fisiche, il supporto per gli annunci di formattazione del testo e un layout delle impostazioni riprogettato, insieme ad altri miglioramenti per semplificare l\'utilizzo di SandFly.\n\nScoprirai di più su queste modifiche nelle prossime schermate.\n\nPuoi rivedere queste informazioni in un secondo momento in Impostazioni di SandFly e poi in Nuove funzionalità in SandFly.</string>
   <string name="new_settings_layout_title">Nuovo layout delle impostazioni</string>
@@ -3394,4 +3405,5 @@
     <string name="shortcut_return_from_marker">Torna dal segnaposto</string>
     <string name="place_marker_no_return_position">Nessuna posizione a cui tornare in questa schermata</string>
     <string name="place_marker_return_position_not_found">Posizione a cui tornare non trovata</string>
+  <string name="sandfly_service_intro">Utile per chi ha difficoltà a vedere lo schermo, SandFly fornisce una funzione di lettura vocale per permetterti di usare il dispositivo senza guardare il display.</string>
 </resources>

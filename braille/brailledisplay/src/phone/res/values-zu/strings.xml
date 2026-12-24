@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Bonisa njalo lo mlayezo uma amagama-ncazo etholakala</string>
   <string name="bd_usb_connect_dialog_title">Isibonisi se-Braille sixhunywe ku-USB</string>
   <string name="bd_usb_connect_dialog_message">I-%s yebhethri lakho ishaja isibonisi sakho se-braille.\n\nUma udinga ukushintshela ku-Bluetooth, nqamula i-USB yakho noma ihabhu le-USB bese uya kumasethingi e-SandFly &gt; Isibonisi se-Braille.</string>
-  <string name="bd_device">ifoni</string>
+  <string name="bd_device_phone">ifoni</string>
+  <string name="bd_device_tablet">ithebhulethi</string>
   <string name="bd_battery_low_dialog_title">Ibhethri le-%s liphansi</string>
   <string name="bd_battery_low_dialog_message">Ibhethri lakho le-%s lishaja isibonisi sakho se-braille.\n\nUkuze wonge ibhethri:\n\n
     1. Iya kumasethingi esibonisi se-braille\n

@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Nepoužívat</string>
   <string name="next_keyboard">Další klávesnice</string>
   <string name="braille_tutorial_title">Výukový program braillské klávesnice</string>
-  <string name="tutorial_intro_description">Pomocí braillské klávesnice můžete klepáním na displej zadávat šestibodové Braillovo písmo.\n\nPoužíváte standard Unified English Braille. Na jazyk psaní můžete přepnout v nastavení funkce SandFly.\n\nPři psaní Braillovým písmem je potřeba telefon držet a používat jinak.</string>
+  <string name="tutorial_intro_description_phone">Pomocí braillské klávesnice můžete klepáním na displej zadávat šestibodové Braillovo písmo.\n\nPoužíváte standard Unified English Braille. Na jazyk psaní můžete přepnout v nastavení funkce SandFly.\n\nPři psaní Braillovým písmem je potřeba telefon držet a používat jinak.</string>
+  <string name="tutorial_intro_description_tablet">Pomocí braillské klávesnice můžete klepáním na obrazovku zadávat šestibodové Braillovo písmo.\n\nPoužíváte sjednocené anglické Braillovo písmo. Jazyk zadávání změníte v nastavení SandFly.</string>
   <string name="next_step">Další</string>
   <string name="leave_keyboard">Opustit braillskou klávesnici</string>
   <string name="hold_six_fingers_description">Na braillské klávesnici nelze používat běžná gesta SandFly.\n\nPokud chcete začít, nastavíme pozici šesti braillských bodů pro psaní.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Od teď už nebudete moci používat běžná gesta funkce SandFly. Při používání braillské klávesnice není funkce SandFly k dispozici.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Nejdříve telefon otočte displejem od sebe.\n\nPoté telefon otočte na šířku. Rukama byste měli držet kratší strany telefonu. V pravé ruce byste měli držet konec s portem USB. Držte telefon palcem a malíčkem a tři prostřední prsty umístěte na displej.\n\nAž budete připraveni pokračovat, dvakrát klepněte na displej.\n\nBraillskou klávesnici zavřete přejetím třemi prsty dolů směrem k zemi. Vrátíte se tak ke své původní klávesnici.</string>
   <string name="rotate_orientation_continue_announcement">Telefon je otočený na výšku. Chcete-li pokračovat, otočte jej na šířku (tak, aby jeho dlouhá strana byla dole). Poté ho otočte displejem od sebe. Až budete připraveni pokračovat, dvakrát klepněte na displej.</string>
-  <string name="type_letter_a_announcement">Mějte displej směrem od sebe. Držte telefon v obou rukách za kratší hrany tak, abyste se prostředními třemi prsty obou rukou mohli dotýkat displeje.\n\nLevý ukazováček byste měli mít na bodu 1. Nyní klepnutím na bod 1 zadejte písmeno A.</string>
+  <string name="type_letter_a_announcement_phone">Mějte displej směrem od sebe. Držte telefon v obou rukách za kratší hrany tak, abyste se prostředními třemi prsty obou rukou mohli dotýkat displeje.\n\nLevý ukazováček byste měli mít na bodu 1. Nyní klepnutím na bod 1 zadejte písmeno A.</string>
+  <string name="type_letter_a_announcement_tablet">Levý ukazováček by měl být na bodě 1. Nyní klepnutím na bod 1 napište písmeno „A“.</string>
   <string name="type_letter_a_inactive_announcement">Klepnutím na bod 1 levým ukazováčkem zadejte písmeno A</string>
   <string name="type_letter_inactive_announcement">Klepnutím na %1$s zadejte písmeno %2$s</string>
   <string name="swipe_left_announcement">Chcete-li smazat písmeno, přejeďte prstem doleva. Zkuste to.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Skrýt klávesnici. Tímto obvykle skryjete klávesnici. Protože jste však stále ve výukovém programu, zůstane braillská klávesnice otevřená.</string>
   <string name="swipe_down_3_fingers_announcement">Přejetím třemi prsty dolů přepnete na svou další klávesnici. Zkuste to.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Další klávesnice. Tímto obvykle přepnete na další klávesnici. Protože jste však stále ve výukovém programu, tentokrát zůstane aktivní braillská klávesnice.</string>
-  <string name="swipe_up_3_fingers_announcement">Psát můžete také v režimu s obrazovkou k sobě, když telefon položíte na stůl. Pokud chcete výukový program ukončit, přejeďte třemi prsty nahoru a najděte možnost Dokončit výukový program</string>
-  <string name="open_context_menu_announcement">Nabídka možností je otevřená. Otočte telefon zpět, aby obrazovka směřovala nahoru, a držte ho jako obvykle. Nyní můžete navigovat běžnými gesty SandFly. Přejetím vpravo zobrazíte další možnosti.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Psát můžete také v režimu s obrazovkou k sobě, když telefon položíte na stůl. Pokud chcete výukový program ukončit, přejeďte třemi prsty nahoru a najděte možnost Dokončit výukový program</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Pokud chcete výukový program ukončit, přejeďte třemi prsty nahoru a najděte možnost ukončení výukového programu</string>
+  <string name="open_context_menu_announcement_phone">Nabídka možností je otevřená. Otočte telefon zpět, aby obrazovka směřovala nahoru, a držte ho jako obvykle. Nyní můžete navigovat běžnými gesty SandFly. Přejetím vpravo zobrazíte další možnosti.</string>
+  <string name="open_context_menu_announcement_tablet">Nabídka možností je otevřená. Nyní se můžete pohybovat pomocí běžných gest SandFly. Další možnosti zobrazíte přejetím doprava.</string>
   <string name="hold_six_fingers_announcement">%s\nPoložte zařízení na stůl. Potom podržte obrazovku třemi prostředními prsty každé ruky v pozici, ve které se vám pohodlně píše.</string>
   <string name="hold_six_fingers_inactive_announcement">Položte zařízení na stůl. Potom podržte obrazovku třemi prostředními prsty každé ruky v pozici, ve které se vám pohodlně píše.</string>
-  <string name="finish_tutorial_announcement">Je zobrazena braillská klávesnice. Otočte telefon tak, aby obrazovka směřovala od vás. Poté telefon otočte na šířku. Začněte psát.</string>
+  <string name="finish_tutorial_announcement_phone">Je zobrazena braillská klávesnice. Otočte telefon tak, aby obrazovka směřovala od vás. Poté telefon otočte na šířku. Začněte psát.</string>
+  <string name="finish_tutorial_announcement_tablet">Zobrazuje se braillská klávesnice.</string>
   <string name="perform_hide_keyboard_announcement">Skrýt klávesnici</string>
   <string name="perform_switch_keyboard_announcement">Přepnout klávesnici</string>
   <string name="perform_submit_text_announcement">Odeslat text</string>

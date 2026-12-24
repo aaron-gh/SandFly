@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">Праграма SandFly агучвае тэкст з экрана, каб можна было карыстацца прыладай не гледзячы на экран. Гэта дапамагае людзям з парушэннямі зроку.\n\nНавігацыя ў праграме SandFly:\n• Каб перайсці ад аднаго элемента да другога, правядзіце пальцам управа ці ўлева\n• Каб актываваць элемент, двойчы націсніце на яго\n• Каб пракруціць экран, перацягніце яго двума пальцамі\n\nВыключэнне праграмы SandFly:\n• Націсніце на пераключальнік. З’явіцца контур. Двойчы націсніце на пераключальнік.\n• У запыце на пацвярджэнне націсніце ОК спачатку адзін раз, а потым двойчы.</string>
-  <string name="sandfly_service_html_description"><![CDATA[SandFly забяспечвае галасавую зваротную сувязь і дазваляе карыстацца прыладай, не гледзячы на экран. Гэта функцыя прызначана для людзей з парушэннямі зроку ці сітуацый, калі складана разглядзець экран.<br><br><b>Як выкарыстоўваць SandFly:</b><br>• Для пераходу паміж элементамі правядзіце пальцам управа ці ўлева.<br>• Каб актываваць элемент, націсніце на яго двойчы.<br>• Каб прагартаць экран, правядзіце па ім двума пальцамі.<br><b>Як выключыць SandFly:</b><br>1. У наладах націсніце <b>Выкарыстоўваць SandFly</b>. З’явіцца контур. Націсніце на яго двойчы.<br>2. У паведамленні з пацвярджэннем націсніце <b>Спыніць</b>. З’явіцца контур. Націсніце на яго двойчы.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[SandFly забяспечвае галасавую зваротную сувязь і дазваляе карыстацца прыладай, не гледзячы на экран. Гэта функцыя прызначана для людзей з парушэннямі зроку ці сітуацый, калі складана разглядзець экран.<br><br><b>Як выкарыстоўваць SandFly:</b><br>• Для пераходу паміж элементамі правядзіце пальцам управа ці ўлева.<br>• Каб актываваць элемент, націсніце на яго двойчы.<br>• Каб прагартаць экран, правядзіце па ім двума пальцамі.<br><b>Як выключыць SandFly:</b><br>1. У наладах націсніце <b>Выкарыстоўваць SandFly</b>. З’явіцца контур. Націсніце на яго двойчы.<br>2. У паведамленні з пацвярджэннем націсніце <b>Спыніць</b>. З’явіцца контур. Націсніце на яго двойчы.]]></string>
+  <string name="sandfly_service_html_description_v33">&lt;b&gt;Як выкарыстоўваць SandFly:&lt;/b&gt;&lt;br&gt;• Для пераходу паміж элементамі правядзіце пальцам управа ці ўлева.&lt;br&gt;• Каб актываваць элемент, націсніце на яго двойчы.&lt;br&gt;• Каб прагартаць экран, правядзіце па ім двума пальцамі.&lt;br&gt;&lt;br&gt;&lt;b&gt;Як выключыць SandFly:&lt;/b&gt;&lt;br&gt;1. У наладах націсніце &lt;b&gt;Выкарыстоўваць SandFly&lt;/b&gt;. З’явіцца контур. Націсніце на яго двойчы.&lt;br&gt;2. У паведамленні з пацвярджэннем націсніце &lt;b&gt;Спыніць&lt;/b&gt;. З’явіцца контур. Націсніце на яго двойчы.</string>
   <string name="sandfly_service_summary">Выкарыстанне праграм чытання з экрана для агучвання апісанняў элементаў на ім</string>
   <string name="sandfly_preferences_title">Налады SandFly</string>
   <string name="tts_preferences_title">Сінтэз маўлення</string>
@@ -897,7 +898,17 @@
   <string name="announcing_text_formatting_tail">Каб змяніць спосаб, якім агучваецца фармаціраванне тэксту, перайдзіце ў раздзел \"%1$s\".</string>
   <string name="text_formatting_options_settings_path">Налады SandFly &gt; Дэталізацыя &gt; Параметры фармаціравання тэксту</string>
   <string name="text_formatting_options_settings_path_tts">Налады SandFly &gt; Дэталізацыя &gt; Параметры фармаціравання тэксту</string>
-  <string name="announcing_text_formatiing_sample">Тэкстам &lt;b&gt;паўтлустым&lt;/b&gt; загады складаюць,
+  <string name="announcing_text_formatiing_sample_light">Тэкстам &lt;b&gt;паўтлустым&lt;/b&gt; загады складаюць,
+&lt;br&gt;А &lt;u&gt;падкрэсленым&lt;/u&gt; – калыханку спяваюць.&lt;br&gt;
+&lt;br&gt;Што &lt;span style=\"background-color:#f08080;\"&gt;ружы чырвоныя&lt;/span&gt; – ведаем змалку,
+&lt;br&gt;А &lt;span style=\"background-color:#a1c9ff;\"&gt;сінімі&lt;/span&gt; часта бываюць фіялкі.
+&lt;br&gt;
+&lt;br&gt;Шрыфтам &lt;small&gt;драбнюткім&lt;/small&gt; нам пішуць падказкі,
+&lt;br&gt;А &lt;big&gt;вялізным&lt;/big&gt; – назвы раманаў і казак.
+&lt;br&gt;
+&lt;br&gt;І колер у літар мае значэнне:
+&lt;br&gt;&lt;font color=\"#db372d\"&gt;Чырвоны&lt;/font&gt; – увага, а &lt;font color=\"#128937\"&gt;зялёны&lt;/font&gt; – рашэнне.</string>
+  <string name="announcing_text_formatiing_sample_dark">Тэкстам &lt;b&gt;паўтлустым&lt;/b&gt; загады складаюць,
 &lt;br&gt;А &lt;u&gt;падкрэсленым&lt;/u&gt; – калыханку спяваюць.&lt;br&gt;
 &lt;br&gt;Што &lt;span style=\"background-color:#f08080;\"&gt;ружы чырвоныя&lt;/span&gt; – ведаем змалку,
 &lt;br&gt;А &lt;span style=\"background-color:#a1c9ff;\"&gt;сінімі&lt;/span&gt; часта бываюць фіялкі.
@@ -3416,4 +3427,5 @@
     <string name="shortcut_return_from_marker">Вярнуцца ад пазнакі</string>
     <string name="place_marker_no_return_position">Няма пазіцыі для вяртання на гэтым экране</string>
     <string name="place_marker_return_position_not_found">Пазіцыя для вяртання не знойдзена</string>
+  <string name="sandfly_service_intro">Функцыя SandFly забяспечвае галасавую зваротную сувязь, дзякуючы якой можна карыстацца прыладай не гледзячы на экран. Яна дапамагае людзям, у якіх узнікаюць складанасці з праглядам экрана.</string>
 </resources>

@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Να εμφανίζεται πάντα αυτό το μήνυμα όταν είναι διαθέσιμοι υπότιτλοι</string>
   <string name="bd_usb_connect_dialog_title">Συσκευή μπράιγ συνδεδεμένη σε USB</string>
   <string name="bd_usb_connect_dialog_message">Η μπαταρία της συσκευής %s φορτίζει τη συσκευή μπράιγ.\n\nΕάν χρειάζεται να αλλάξετε σε λειτουργία Bluetooth, αποσυνδέστε το USB ή τον διανομέα USB και μεταβείτε στις Ρυθμίσεις SandFly &gt; Συσκευή μπράιγ.</string>
-  <string name="bd_device">τηλέφωνο</string>
+  <string name="bd_device_phone">τηλέφωνο</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">Χαμηλή στάθμη μπαταρίας συσκευής %s</string>
   <string name="bd_battery_low_dialog_message">Η μπαταρία της συσκευής %s φορτίζει τη συσκευή μπράιγ .\n\nΓια την εξοικονόμηση μπαταρίας:\n\n
     1. Μεταβείτε στις ρυθμίσεις της συσκευής μπράιγ\n
