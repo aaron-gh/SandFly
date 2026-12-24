@@ -6441,6 +6441,30 @@ public class FocusProcessorForLogicalNavigation {
     }
   }
 
+  /** Receives the events of a pending scroll even after its success checker has answered. */
+  public static void onEarlyReadScrollEvent(AccessibilityEvent event, int scrollInstanceId) {
+    FocusProcessorForLogicalNavigation processor = current;
+    if (processor == null || processor.trackedCallback == null
+        || processor.trackedCallback != processor.scrollCallback
+        || processor.trackedCallback.failedReadMotion == null
+        || processor.actorState == null || processor.actorState.getScrollerState() == null) {
+      return;
+    }
+    ScrollActionRecord record = processor.actorState.getScrollerState().get();
+    if (record != null && record.scrollInstanceId == scrollInstanceId
+        && record.autoScrolledTime >= processor.lastAutoScrollUptime
+        && event.getEventTime() >= record.autoScrolledTime
+        && record.scrolledNodeMatches(processor.listAtScrollStart)) {
+      int dx = AccessibilityEventUtils.getScrollDeltaX(event);
+      int dy = AccessibilityEventUtils.getScrollDeltaY(event);
+      FailedReadMotion motion = processor.trackedCallback.failedReadMotion;
+      motion.note(record, dx, dy,
+          event.getFromIndex(), event.getToIndex(), event.getItemCount());
+      LogUtils.d(TAG, "Early read recovery motion: %d, %d; nearly stopped=%s; learned page=%s.",
+          dx, dy, motion.nearlyStopped(), motion.closeToKnownPage());
+    }
+  }
+
   /** Lets a manual scroll take over from an in-flight indexed move in the same window. */
   public static void onManualScrollDuringIndexedNavigation(AccessibilityEvent event) {
     FocusProcessorForLogicalNavigation processor = current;
@@ -8146,6 +8170,9 @@ public class FocusProcessorForLogicalNavigation {
       if (!listRead) {
         // The search would read the rest one request and one app frame at a time, hundreds of
         // milliseconds in Lawnchair's app drawer. Only a small list on a fast frame may retry.
+        if (!track.listReadTooSlow) {
+          followFailedEarlyRead(track);
+        }
         track.listReadTooSlow = true;
         LogUtils.d(
             TAG, "While scrolling: the list could not be read in time.");
@@ -8849,6 +8876,7 @@ public class FocusProcessorForLogicalNavigation {
         || !legacyDividerNeedsSettledOrder(track.scrollable, candidate, track.listBounds, false)) {
       return false;
     }
+    followFailedEarlyRead(track);
     track.waitingForLegacyDivider = true;
     LogUtils.d(TAG, "LegacyRecyclerRows: waiting for the row before a divider.");
     return true;
@@ -9314,6 +9342,118 @@ public class FocusProcessorForLogicalNavigation {
     return moved && (step < TRACK_STOP_PX || 2L * step < previousStep);
   }
 
+  /** Follow the motion of the list whose early search could not finish. */
+  @SuppressWarnings("deprecation") // The unclipped list height is required to measure a whole page.
+  private void followFailedEarlyRead(ScrollTrack track) {
+    AccessibilityNodeInfoCompat list = track.scrollable;
+    NavigationAction action = track.callback.sourceAction;
+    if (track.callback.failedReadMotion != null || !BuildVersionUtils.isAtLeastT()
+        || track.pivotFillsList || track.headerToPass != null || !list.equals(track.itemParent)
+        || track.pivotItem == null || action.inputMode != INPUT_MODE_TOUCH
+        || !isMoveToNextOrPreviousItem(action) || !isLegacyRecyclerView(list)
+        || scrollsSideways(list) || TextUtils.isEmpty(list.getPackageName())
+        || TextUtils.equals(service.getPackageName(), list.getPackageName())
+        || action.searchDirection != (track.itemsComeBelow ? SEARCH_FOCUS_FORWARD : SEARCH_FOCUS_BACKWARD)) {
+      return;
+    }
+    CollectionInfoCompat collection = list.getCollectionInfo();
+    if (collection != null && collection.getColumnCount() == 1 && collection.getRowCount() > 1) {
+      int page = 0;
+      if (track.quietAtStart && scrollEventCount == scrollStartEventCount
+          && action.autoScrollAttempt == 0) {
+        Rect size = new Rect();
+        list.getBoundsInParent(size);
+        // A partly clipped list can scroll farther than its accessibility bounds say.
+        if (!size.isEmpty() && size.height() == track.listBounds.height()
+            && size.width() == track.listBounds.width()) {
+          page = size.height();
+        }
+      }
+      track.callback.failedReadMotion =
+          new FailedReadMotion(collection.getRowCount(), track.itemsComeBelow, page,
+              page > 0 && learnedPage(list) == page);
+    }
+  }
+
+  /** A real, almost stopped vertical scroll of the same list and action. */
+  @VisibleForTesting
+  static final class FailedReadMotion {
+    private final int count;
+    private final boolean below;
+    private final int pageDistance;
+    private final boolean knownPage;
+    private @Nullable ScrollActionRecord record;
+    private boolean movedInPixels;
+    private int step;
+    private boolean nearlyStopped;
+    private boolean wholePageObserved;
+    private long total;
+    private boolean closeToKnownPage;
+
+    FailedReadMotion(int count, boolean below, int pageDistance, boolean knownPage) {
+      this.count = count;
+      this.below = below;
+      this.pageDistance = pageDistance;
+      this.knownPage = knownPage;
+      wholePageObserved = pageDistance > 0;
+    }
+
+    void note(ScrollActionRecord record, int dx, int dy, int from, int to, int itemCount) {
+      if (this.record != record) {
+        if (this.record != null) {
+          wholePageObserved = false;
+        }
+        this.record = record;
+        reset();
+      }
+      if (record.userAction != ScrollActionRecord.ACTION_AUTO_SCROLL
+          || !ScrollActionRecord.FOCUS.equals(record.scrollSource)
+          || dx != 0 || dy == DELTA_UNDEFINED || (below ? dy <= 0 : dy >= 0)
+          || itemCount != count || from < 0 || to < from || to >= count) {
+        wholePageObserved = false;
+        reset();
+        return;
+      }
+      int previous = step;
+      step = Math.abs(dy);
+      nearlyStopped = movedInPixels && step < TRACK_STOP_PX
+          && (nearlyStopped || previous >= TRACK_STOP_PX);
+      total += step;
+      long remaining = pageDistance - total;
+      closeToKnownPage = knownPage && wholePageObserved && remaining >= 0
+          && remaining < TRACK_STOP_PX && trackerSlowed(step, previous, movedInPixels);
+      movedInPixels |= step >= MIN_PIXEL_SHIFT;
+    }
+
+    private void reset() {
+      step = 0;
+      nearlyStopped = false;
+      movedInPixels = false;
+      closeToKnownPage = false;
+      total = 0;
+    }
+
+    boolean nearlyStopped() {
+      return nearlyStopped;
+    }
+
+    boolean closeToKnownPage() {
+      return closeToKnownPage;
+    }
+
+    /** A whole measured page that can be kept for later scrolls, as with ordinary settlement. */
+    boolean measuredFullPage() {
+      return wholePageObserved && total == pageDistance && nearlyStopped;
+    }
+  }
+
+  private boolean canFinishFailedEarlyRead(ScrollTrack track) {
+    FailedReadMotion motion = track.callback.failedReadMotion;
+    return motion != null && (motion.measuredFullPage() || motion.closeToKnownPage())
+        && track.actionCountAtStart == scrollActionCount && track.scrollable.equals(listAtScrollStart)
+        && !ScrollEventInterpreter.directTouchSince(lastAutoScrollUptime);
+  }
+
   /**
    * Tracks two consecutive scroll events from the same action, both showing the same focused
    * indexed row alone. The content must move in the direction the swipe scrolled it.
@@ -9468,6 +9608,13 @@ public class FocusProcessorForLogicalNavigation {
           state = LIST_STOPPED;
         }
       }
+      boolean finishedAfterFailedRead = state == LIST_MOVING && canFinishFailedEarlyRead(track);
+      if (finishedAfterFailedRead) {
+        // The usual recovery does the only full read. A missing target can still go through
+        // that recovery's normal settling checks; there is no need to wait for event silence.
+        state = LIST_STOPPED;
+        LogUtils.d(TAG, "The list confirmed a page after early focus was deferred: %d ms.", elapsed);
+      }
       // The event reports the exact edge, and the refreshed node can only scroll back.
       // Continue with the usual search without waiting for other scroll events to go quiet.
       boolean reachedScrollViewEnd =
@@ -9492,10 +9639,13 @@ public class FocusProcessorForLogicalNavigation {
       }
       // A slowing row can still move a little further. Do not teach scrolling ahead a page size
       // from an unfinished page.
-      if (!continuedWhileSlowing) {
+      FailedReadMotion motion = track.callback.failedReadMotion;
+      int measuredPage = finishedAfterFailedRead && motion != null && motion.measuredFullPage()
+          ? motion.pageDistance : 0;
+      if (!continuedWhileSlowing && (!finishedAfterFailedRead || measuredPage > 0)) {
         learnPage(
             track.scrollable,
-            Math.abs(deltaY),
+            measuredPage > 0 ? measuredPage : Math.abs(deltaY),
             track.quietAtStart,
             scrollActionCount != track.actionCountAtStart);
       }
@@ -9507,7 +9657,7 @@ public class FocusProcessorForLogicalNavigation {
           events,
           deltaY,
           reachedScrollViewEnd);
-      listSettled = true;
+      listSettled = !finishedAfterFailedRead;
       if (!reachedScrollViewEnd) {
         track.scrollable.refresh();
       }
@@ -13035,6 +13185,8 @@ public class FocusProcessorForLogicalNavigation {
     private int listDeltaY;
 
     private @Nullable IndexedTallRowMotion indexedTallRowMotion;
+
+    private @Nullable FailedReadMotion failedReadMotion;
 
     private boolean assumeScrollSuccess;
 

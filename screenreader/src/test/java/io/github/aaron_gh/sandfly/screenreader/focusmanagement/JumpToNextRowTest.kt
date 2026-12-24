@@ -764,6 +764,117 @@ class JumpToNextRowTest {
   }
 
   @Test
+  fun failedEarlyReadCanFinishOnlyAfterItsOwnPixelMotionNearlyStops() {
+    val list = node()
+    val motion = FocusProcessorForLogicalNavigation.FailedReadMotion(20, true, 0, false)
+    fun record(id: Int) = ScrollActionRecord(id, null, list,
+      ScrollActionRecord.ACTION_AUTO_SCROLL, SystemClock.uptimeMillis(), ScrollActionRecord.FOCUS)
+    val first = record(7)
+    val next = record(7)
+    fun event(delta: Int, scroll: ScrollActionRecord = first, dx: Int = 0,
+      from: Int = 5, to: Int = 10, count: Int = 20) {
+      motion.note(scroll, dx, delta, from, to, count)
+    }
+    event(1)
+    event(1)
+    assertFalse(motion.nearlyStopped()) // Index changes reported as one pixel are insufficient.
+    event(400)
+    event(115)
+    event(18)
+    assertFalse(motion.nearlyStopped())
+    event(1)
+    assertTrue(motion.nearlyStopped())
+    event(2)
+    assertTrue(motion.nearlyStopped())
+    event(20)
+    assertFalse(motion.nearlyStopped())
+    event(400)
+    event(2, scroll = next)
+    assertFalse(motion.nearlyStopped())
+    event(400)
+    event(1, count = 21)
+    assertFalse(motion.nearlyStopped())
+    event(400)
+    event(1, from = 10, to = 4)
+    assertFalse(motion.nearlyStopped())
+    event(400)
+    event(-1)
+    assertFalse(motion.nearlyStopped())
+    event(400)
+    event(1, dx = 2)
+    assertFalse(motion.nearlyStopped())
+    event(400)
+    event(io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils.DELTA_UNDEFINED)
+    assertFalse(motion.nearlyStopped())
+    event(400)
+    event(0)
+    assertFalse(motion.nearlyStopped())
+  }
+
+  @Test
+  fun aBackwardFailedReadNeedsBackwardMotionFromFocusScrolling() {
+    val list = node()
+    val motion = FocusProcessorForLogicalNavigation.FailedReadMotion(20, false, 0, false)
+    val focus = ScrollActionRecord(8, null, list, ScrollActionRecord.ACTION_AUTO_SCROLL,
+      SystemClock.uptimeMillis(), ScrollActionRecord.FOCUS)
+    val other = ScrollActionRecord(9, null, list, ScrollActionRecord.ACTION_AUTO_SCROLL,
+      SystemClock.uptimeMillis(), ScrollActionRecord.SCROLL_AHEAD)
+    motion.note(focus, 0, -400, 6, 9, 20)
+    motion.note(focus, 0, -20, 5, 9, 20)
+    motion.note(focus, 0, -2, 5, 8, 20)
+    assertTrue(motion.nearlyStopped())
+    motion.note(other, 0, -400, 5, 8, 20)
+    motion.note(other, 0, -2, 5, 8, 20)
+    assertFalse(motion.nearlyStopped())
+  }
+
+  @Test
+  fun learnedPageCanConfirmTheEndOnlyWhenAllMotionWasObservedAndItSlowed() {
+    val list = node()
+    fun record(id: Int) = ScrollActionRecord(id, null, list,
+      ScrollActionRecord.ACTION_AUTO_SCROLL, SystemClock.uptimeMillis(), ScrollActionRecord.FOCUS)
+    val first = record(7)
+    val known = FocusProcessorForLogicalNavigation.FailedReadMotion(20, true, 1661, true)
+    fun event(motion: FocusProcessorForLogicalNavigation.FailedReadMotion, dy: Int,
+      scroll: ScrollActionRecord = first) {
+      motion.note(scroll, 0, dy, 5, 10, 20)
+    }
+    for (delta in listOf(1122, 404, 116)) {
+      event(known, delta)
+      assertFalse(known.closeToKnownPage())
+    }
+    event(known, 18)
+    assertTrue(known.closeToKnownPage()) // One pixel of the learned, full page remains.
+    assertFalse(known.nearlyStopped())
+    assertFalse(known.measuredFullPage())
+    event(known, 1)
+    assertTrue(known.measuredFullPage())
+    event(known, 12)
+    assertFalse(known.closeToKnownPage())
+    assertFalse(known.measuredFullPage())
+
+    val unknown = FocusProcessorForLogicalNavigation.FailedReadMotion(20, true, 1661, false)
+    listOf(1122, 404, 116, 18).forEach { event(unknown, it) }
+    assertFalse(unknown.closeToKnownPage())
+    event(unknown, 1)
+    assertTrue(unknown.nearlyStopped())
+    assertTrue(unknown.measuredFullPage()) // The ordinary page learner may keep the full size.
+
+    val changed = FocusProcessorForLogicalNavigation.FailedReadMotion(20, true, 1661, true)
+    event(changed, 200)
+    val retry = record(7)
+    listOf(1122, 404, 116, 18, 1).forEach { event(changed, it, retry) }
+    assertTrue(changed.nearlyStopped())
+    assertFalse(changed.measuredFullPage())
+    assertFalse(changed.closeToKnownPage())
+
+    val backward = FocusProcessorForLogicalNavigation.FailedReadMotion(20, false, 1661, true)
+    listOf(-1181, -366, -99, -15).forEach { event(backward, it) }
+    assertTrue(backward.closeToKnownPage()) // Android coalesced the last tiny event.
+    assertFalse(backward.nearlyStopped())
+  }
+
+  @Test
   fun keepsUnknownAndOversizedRowsOutOfThePreviousViewport() {
     assertEquals(-1, PreviousListRows.previousViewportAnchor(17, 1966, mapOf(16 to 239)))
     assertEquals(-1, PreviousListRows.previousViewportAnchor(17, 1966, mapOf(17 to 1966)))
