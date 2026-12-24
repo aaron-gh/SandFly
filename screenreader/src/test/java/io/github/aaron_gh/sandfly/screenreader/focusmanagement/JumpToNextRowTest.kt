@@ -545,6 +545,74 @@ class JumpToNextRowTest {
   }
 
   @Test
+  fun readsAcrossOnlyADecorativeDividerBetweenConsecutiveRows() {
+    val list = numberedList().apply {
+      className = "android.support.v7.widget.RecyclerView"
+    }
+    val first = numberedRow(list, 8, 0).apply {
+      setBoundsInParent(Rect(0, 0, 100, 40))
+    }
+    val divider = numberedRow(list, 9, 40).apply {
+      setBoundsInScreen(Rect(0, 40, 100, 44))
+      setBoundsInParent(Rect(0, 0, 100, 4))
+    }
+    val next = numberedRow(list, 10, 44).apply {
+      setBoundsInParent(Rect(0, 0, 100, 40))
+    }
+    val viewport = Rect(0, 0, 100, 84)
+    val rows = listOf(first, divider, next)
+    fun across(from: Int = 0, below: Boolean = true) =
+      FocusProcessorForLogicalNavigation.neighborBeyondDivider(list, rows, from, below, viewport)
+
+    assertEquals(next, across())
+    assertEquals(first, across(2, false))
+
+    divider.isFocusable = true
+    assertNull(across())
+    divider.isFocusable = false
+    divider.isScreenReaderFocusable = true
+    assertNull(across(2, false))
+    divider.isScreenReaderFocusable = false
+    divider.contentDescription = "Separator with a label"
+    assertNull(across())
+    divider.contentDescription = null
+
+    next.setBoundsInScreen(Rect(0, 44, 100, 75))
+    assertNull(across())
+    next.setBoundsInScreen(Rect(0, 44, 100, 84))
+    next.unwrap().collectionItemInfo =
+      AccessibilityNodeInfo.CollectionItemInfo.obtain(11, 1, 0, 1, false)
+    assertNull(across())
+    next.unwrap().collectionItemInfo =
+      AccessibilityNodeInfo.CollectionItemInfo.obtain(10, 1, 0, 1, false)
+
+    list.className = "androidx.recyclerview.widget.RecyclerView"
+    assertNull(across())
+    list.className = "android.support.v7.widget.RecyclerView"
+    node(list)
+    assertNull(across())
+  }
+
+  @Test
+  fun aRowMayLoseVisibilityOnlyBehindTheSwipeAndOnlyIfItWasFullyShown() {
+    val viewport = Rect(0, 0, 100, 100)
+    val size = Rect(0, 0, 100, 40)
+    val before = Rect(0, 30, 100, 70)
+    val clippedTop = Rect(0, 0, 100, 27)
+    val clippedBottom = Rect(0, 73, 100, 100)
+    fun usable(shown: Rect, original: Rect?, forward: Boolean) =
+      FocusProcessorForLogicalNavigation.wholeRowMovedPastViewportEdge(
+        size, shown, original, viewport, forward
+      )
+    assertTrue(usable(clippedTop, before, true))
+    assertTrue(usable(clippedBottom, before, false))
+    assertFalse(usable(clippedTop, before, false))
+    assertFalse(usable(clippedBottom, before, true))
+    assertFalse(usable(clippedBottom, Rect(0, 0, 100, 39), false))
+    assertFalse(usable(clippedTop, null, true))
+  }
+
+  @Test
   @Config(sdk = [32])
   fun legacyRowsStayOnTheUsualPathWithoutBatchPrefetch() {
     val list = node().apply {
