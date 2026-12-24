@@ -101,11 +101,12 @@ object CallNotifications {
   }
 
   /**
-   * For Media control when Telecom has no call: answers the newest ringing call of an app, or
-   * else, while the audio mode is a VoIP call's, hangs up its newest call in progress, and passes
-   * the result to [done]. To answer, the notification listener is connected only to check a call
-   * from an accessibility event, as [attempt] does with connect false; to hang up, it is connected
-   * to look for the call. The result is noted in the Call log.
+   * For Media control when Telecom has no call: answers the newest ringing call of a call app (see
+   * [CallNotices.isCallApp]), or else, while the audio mode is a VoIP call's, hangs up its newest
+   * call in progress, and passes the result to [done]. Calls of other apps are left alone. To
+   * answer, the notification listener is connected only to check a call from an accessibility
+   * event, as [attempt] does with connect false; to hang up, it is connected to look for the call
+   * only when a call app has posted a call notification. The result is noted in the Call log.
    */
   @JvmStatic
   @MainThread
@@ -118,28 +119,38 @@ object CallNotifications {
         )
         done.accept(sent)
       }
-    answer(context, connect = false) { answered ->
-      if (answered != Sent.NONE || !inCommunication(context)) {
-        noted.accept(answered)
-      } else {
-        end(context, connect = true, inProgress = true, noted)
+    val ofCallApps = { candidates: List<Candidate> ->
+      CallNotices.ofCallApps(candidates.map { it.notice }, callApps)
+    }
+    val answered =
+      Consumer<Sent> { sent ->
+        if (sent != Sent.NONE || !inCommunication(context)) {
+          noted.accept(sent)
+        } else {
+          attempt(context, connect = callApps.isNotEmpty(), noted) {
+            CallNotices.endTarget(ofCallApps(it), context.packageName)
+          }
+        }
       }
+    attempt(context, connect = false, answered) {
+      CallNotices.answerTarget(ofCallApps(it), context.packageName)
     }
   }
 
   /**
-   * Whether Media control looks for an app's call with [answerOrEnd]: a call notification arrived
-   * in the last [EVENT_RINGING_MS], or the audio mode is a VoIP call's. Not while the audio mode is
-   * a ringtone's or a phone call's, when play or pause reaches the call.
+   * Whether Media control looks for an app's call with [answerOrEnd], as
+   * [CallNotices.mediaControlLooksForCall] decides.
    */
   @JvmStatic
   @MainThread
   fun mayHaveAppCall(context: Context): Boolean {
-    val mode = AnswerCall.audioMode(context)
-    if (mode == AudioManager.MODE_RINGTONE || mode == AudioManager.MODE_IN_CALL) return false
     val now = SystemClock.uptimeMillis()
-    return mode == AudioManager.MODE_IN_COMMUNICATION ||
-      seen.values.any { now - it.uptime < EVENT_RINGING_MS }
+    return CallNotices.mediaControlLooksForCall(
+      audioMode = AnswerCall.audioMode(context),
+      recentCall = seen.values.any { now - it.uptime < EVENT_RINGING_MS },
+      callAppKnown = callApps.isNotEmpty(),
+      listenerConnected = NotificationListService.instance != null,
+    )
   }
 
   /**

@@ -16,6 +16,7 @@
 
 package io.github.aaron_gh.sandfly.screenreader.calls
 
+import android.media.AudioManager
 import java.util.Locale
 
 /**
@@ -100,6 +101,32 @@ object CallNotices {
     callApp: Boolean,
     inCommunication: Boolean,
   ): Boolean = foregroundService && actionCount == 1 && callApp && inCommunication
+
+  /** The [notices] of call apps, as [isCallApp] finds them. */
+  @JvmStatic
+  fun ofCallApps(notices: List<CallNotice>, callApps: Collection<String>): List<CallNotice> =
+    notices.filter { isCallApp(it.packageName, callApps) }
+
+  /**
+   * Whether Media control, with no call state, looks for an app's call in the call notifications
+   * rather than sending play or pause: not while the [audioMode] is a ringtone's or a phone
+   * call's, when play or pause reaches the call; else when a call notification arrived in the
+   * last minute ([recentCall]), or the audio mode is a VoIP call's and a call app has posted a
+   * call notification ([callAppKnown]) or the notification listener is connected to find one.
+   */
+  @JvmStatic
+  fun mediaControlLooksForCall(
+    audioMode: Int,
+    recentCall: Boolean,
+    callAppKnown: Boolean,
+    listenerConnected: Boolean,
+  ): Boolean =
+    when (audioMode) {
+      AudioManager.MODE_RINGTONE,
+      AudioManager.MODE_IN_CALL -> false
+      AudioManager.MODE_IN_COMMUNICATION -> recentCall || callAppKnown || listenerConnected
+      else -> recentCall
+    }
 
   /** Whether [packageName] is Telegram or one of the [callApps], apps that posted calls. */
   @JvmStatic
