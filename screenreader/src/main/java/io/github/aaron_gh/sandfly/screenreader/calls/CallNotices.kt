@@ -40,6 +40,11 @@ data class CallNotice(
   val hasHangUpIntent: Boolean = false,
   /** The titles of its actions, in order. */
   val actionTitles: List<String> = emptyList(),
+  /**
+   * Whether it is an app's call in progress outside the call category and call style, as
+   * [CallNotices.isCallService] finds.
+   */
+  val callService: Boolean = false,
 )
 
 /** What to send from a call notification. */
@@ -72,10 +77,36 @@ object CallNotices {
   private val DECLINE_TITLES = listOf("decline", "reject")
   private val HANG_UP_TITLES = listOf("hang up", "hangup", "end call", "end", "leave")
 
-  /** Whether [notice] is a call: a call style notification, or one in the call category. */
+  /** Telegram, whose call in progress is outside the call category, and its other builds. */
+  private const val TELEGRAM_PACKAGE = "org.telegram.messenger"
+
+  /**
+   * Whether [notice] is a call: a call style notification, one in the call category, or a call in
+   * progress found by [isCallService].
+   */
   @JvmStatic
   fun isCall(notice: CallNotice): Boolean =
-    notice.callType != CALL_TYPE_UNKNOWN || notice.callCategory
+    notice.callType != CALL_TYPE_UNKNOWN || notice.callCategory || notice.callService
+
+  /**
+   * Whether a notification outside the call category and call style is an app's call in progress,
+   * as Telegram's is: the [foregroundService] notification of a [callApp], with one action, the
+   * hang-up, while the audio mode is a VoIP call's ([inCommunication]).
+   */
+  @JvmStatic
+  fun isCallService(
+    foregroundService: Boolean,
+    actionCount: Int,
+    callApp: Boolean,
+    inCommunication: Boolean,
+  ): Boolean = foregroundService && actionCount == 1 && callApp && inCommunication
+
+  /** Whether [packageName] is Telegram or one of the [callApps], apps that posted calls. */
+  @JvmStatic
+  fun isCallApp(packageName: String, callApps: Collection<String>): Boolean =
+    packageName in callApps ||
+      packageName == TELEGRAM_PACKAGE ||
+      packageName.startsWith("$TELEGRAM_PACKAGE.")
 
   /** Whether [notice] is a call that rings, or one being screened. */
   @JvmStatic
@@ -96,7 +127,8 @@ object CallNotices {
       CALL_TYPE_ONGOING -> true
       CALL_TYPE_INCOMING,
       CALL_TYPE_SCREENING -> false
-      else -> notice.callCategory && notice.ongoing && !isIncoming(notice)
+      else ->
+        (notice.callCategory && notice.ongoing && !isIncoming(notice)) || notice.callService
     }
 
   /**

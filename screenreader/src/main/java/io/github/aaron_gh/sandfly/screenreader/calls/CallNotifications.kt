@@ -19,6 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.calls
 import android.app.Notification
 import android.app.PendingIntent
 import android.content.Context
+import android.media.AudioManager
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -29,6 +30,7 @@ import android.util.Log
 import androidx.annotation.MainThread
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationReplyActivity
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import java.util.function.Consumer
 
 /**
@@ -50,6 +52,8 @@ object CallNotifications {
   /** How long a ringing call's notification from an accessibility event is used for. */
   private const val EVENT_RINGING_MS = 60_000L
   private const val MAX_EVENTS = 8
+  /** Apps [callApps] keeps at most. */
+  private const val MAX_CALL_APPS = 16
   /** Call notifications [describeCallsInShade] describes at most. */
   private const val MAX_DESCRIBED = 5
   /**
@@ -74,6 +78,9 @@ object CallNotifications {
   /** Call notifications from accessibility events, by package, oldest first. Main thread only. */
   private val seen = LinkedHashMap<String, Seen>()
 
+  /** Apps that posted call notifications since SandFly started, oldest first. Main thread only. */
+  private val callApps = LinkedHashSet<String>()
+
   private val handler = Handler(Looper.getMainLooper())
 
   private class Candidate(val notice: CallNotice, val notification: Notification)
@@ -88,6 +95,51 @@ object CallNotifications {
     seen.remove(name)
     seen[name] = Seen(name, notification, SystemClock.uptimeMillis())
     while (seen.size > MAX_EVENTS) seen.remove(seen.keys.first())
+    callApps.remove(name)
+    callApps.add(name)
+    while (callApps.size > MAX_CALL_APPS) callApps.remove(callApps.first())
+  }
+
+  /**
+   * For Media control when Telecom has no call: answers the newest ringing call of an app, or
+   * else, while the audio mode is a VoIP call's, hangs up its newest call in progress, and passes
+   * the result to [done]. To answer, the notification listener is connected only to check a call
+   * from an accessibility event, as [attempt] does with connect false; to hang up, it is connected
+   * to look for the call. The result is noted in the Call log.
+   */
+  @JvmStatic
+  @MainThread
+  fun answerOrEnd(context: Context, done: Consumer<Sent>) {
+    val noted =
+      Consumer<Sent> { sent ->
+        ReportNotes.calls.add(
+          "Media control: $sent; audio mode ${AnswerCall.audioMode(context)}, " +
+            describeForLog(context)
+        )
+        done.accept(sent)
+      }
+    answer(context, connect = false) { answered ->
+      if (answered != Sent.NONE || !inCommunication(context)) {
+        noted.accept(answered)
+      } else {
+        end(context, connect = true, inProgress = true, noted)
+      }
+    }
+  }
+
+  /**
+   * Whether Media control looks for an app's call with [answerOrEnd]: a call notification arrived
+   * in the last [EVENT_RINGING_MS], or the audio mode is a VoIP call's. Not while the audio mode is
+   * a ringtone's or a phone call's, when play or pause reaches the call.
+   */
+  @JvmStatic
+  @MainThread
+  fun mayHaveAppCall(context: Context): Boolean {
+    val mode = AnswerCall.audioMode(context)
+    if (mode == AudioManager.MODE_RINGTONE || mode == AudioManager.MODE_IN_CALL) return false
+    val now = SystemClock.uptimeMillis()
+    return mode == AudioManager.MODE_IN_COMMUNICATION ||
+      seen.values.any { now - it.uptime < EVENT_RINGING_MS }
   }
 
   /**
@@ -137,7 +189,7 @@ object CallNotifications {
       !connect &&
         NotificationListService.instance == null &&
         NotificationListService.isAccessGranted(context) &&
-        choose(candidates()) != null
+        choose(candidates(context)) != null
     ) {
       whenConnected(context) { done.accept(sendChosen(context, choose)) }
       return
@@ -156,7 +208,7 @@ object CallNotifications {
   }
 
   private fun sendChosen(context: Context, choose: (List<Candidate>) -> CallTarget?): Sent {
-    val candidates = candidates()
+    val candidates = candidates(context)
     val target = choose(candidates) ?: return Sent.NONE
     return send(context, candidates, target)
   }
@@ -191,7 +243,7 @@ object CallNotifications {
   @JvmStatic
   @MainThread
   fun incomingCallInShade(context: Context): Notification? =
-    shadeCandidates()
+    shadeCandidates(inCommunication = false)
       ?.filter { it.notice.packageName != context.packageName && CallNotices.isIncoming(it.notice) }
       ?.maxByOrNull { it.notice.postTime }
       ?.notification
@@ -204,7 +256,7 @@ object CallNotifications {
   @JvmStatic
   @MainThread
   fun describeCallsInShade(context: Context): String? =
-    shadeCandidates()?.let { calls ->
+    shadeCandidates(inCommunication(context))?.let { calls ->
       if (calls.isEmpty()) "none"
       else
         calls.take(MAX_DESCRIBED).joinToString("; ") {
@@ -214,6 +266,7 @@ object CallNotifications {
             " answer=${notice.hasAnswerIntent} decline=${notice.hasDeclineIntent}" +
             " hangUp=${notice.hasHangUpIntent} actions=${notice.actionTitles.size}" +
             " incoming=${CallNotices.isIncoming(notice)}" +
+            (if (notice.callService) " service" else "") +
             if (notice.packageName == context.packageName) " own" else ""
         }
     }
@@ -254,8 +307,8 @@ object CallNotifications {
    * The call notifications in the shade, or without the notification listener, those of calls that
    * rang in the last [EVENT_RINGING_MS].
    */
-  private fun candidates(): List<Candidate> {
-    shadeCandidates()?.let {
+  private fun candidates(context: Context): List<Candidate> {
+    shadeCandidates(inCommunication(context))?.let {
       return it
     }
     val now = SystemClock.uptimeMillis()
@@ -272,11 +325,16 @@ object CallNotifications {
     }
   }
 
+  /** Whether the audio mode is a VoIP call's, as during a Telegram call. */
+  private fun inCommunication(context: Context): Boolean =
+    AnswerCall.audioMode(context) == AudioManager.MODE_IN_COMMUNICATION
+
   /**
-   * The call notifications in the shade, or null when the notification listener isn't connected or
-   * can't read them.
+   * The call notifications in the shade, with, when [inCommunication], the calls in progress found
+   * by [CallNotices.isCallService]. Null when the notification listener isn't connected or can't
+   * read them.
    */
-  private fun shadeCandidates(): List<Candidate>? {
+  private fun shadeCandidates(inCommunication: Boolean): List<Candidate>? {
     val listener = NotificationListService.instance ?: return null
     val active =
       try {
@@ -288,9 +346,8 @@ object CallNotifications {
       } ?: return null
     return active.mapNotNull { posted ->
       val notification = posted.notification ?: return@mapNotNull null
-      noticeOf(posted.key, posted.packageName, posted.postTime, notification)?.let {
-        Candidate(it, notification)
-      }
+      noticeOf(posted.key, posted.packageName, posted.postTime, notification, inCommunication)
+        ?.let { Candidate(it, notification) }
     }
   }
 
@@ -314,20 +371,39 @@ object CallNotifications {
     seen.remove(target.key)
     return try {
       intent.send(context, 0, null, null, null, null, NotificationReplyActivity.startOptions())
-      Log.i(TAG, "Sent ${target.intent} of a call of ${intent.creatorPackage}")
+      val line = "Sent ${target.intent} of a call of ${intent.creatorPackage}${kindOf(intent)}"
+      Log.i(TAG, line)
+      ReportNotes.calls.add(line)
       Sent.SENT
     } catch (e: PendingIntent.CanceledException) {
       Log.w(TAG, "Call intent cancelled", e)
+      ReportNotes.calls.add("${target.intent} of a call of ${intent.creatorPackage} cancelled")
       Sent.FAILED
     }
   }
 
-  /** The [CallNotice] of [notification], or null when it isn't a call or can't be read. */
+  /** For the Call log: whether [intent] starts an activity, a broadcast or a service. */
+  private fun kindOf(intent: PendingIntent): String =
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) ""
+    else
+      when {
+        intent.isActivity -> ", an activity"
+        intent.isBroadcast -> ", a broadcast"
+        intent.isService || intent.isForegroundService -> ", a service"
+        else -> ""
+      }
+
+  /**
+   * The [CallNotice] of [notification], or null when it isn't a call or can't be read. With
+   * [inCommunication], a call in progress outside the call category, as
+   * [CallNotices.isCallService] finds, is one too.
+   */
   private fun noticeOf(
     key: String,
     packageName: String,
     postTime: Long,
     notification: Notification,
+    inCommunication: Boolean = false,
   ): CallNotice? {
     val callCategory = notification.category == Notification.CATEGORY_CALL
     return try {
@@ -335,7 +411,17 @@ object CallNotifications {
       val callType =
         extras?.getInt(EXTRA_CALL_TYPE, CallNotices.CALL_TYPE_UNKNOWN)
           ?: CallNotices.CALL_TYPE_UNKNOWN
-      if (callType == CallNotices.CALL_TYPE_UNKNOWN && !callCategory) {
+      val callService =
+        inCommunication &&
+          callType == CallNotices.CALL_TYPE_UNKNOWN &&
+          !callCategory &&
+          CallNotices.isCallService(
+            foregroundService = notification.flags and Notification.FLAG_FOREGROUND_SERVICE != 0,
+            actionCount = notification.actions?.size ?: 0,
+            callApp = CallNotices.isCallApp(packageName, callApps),
+            inCommunication = inCommunication,
+          )
+      if (callType == CallNotices.CALL_TYPE_UNKNOWN && !callCategory && !callService) {
         null
       } else CallNotice(
         key = key,
@@ -349,6 +435,7 @@ object CallNotifications {
         hasDeclineIntent = extras != null && pendingIntent(extras, EXTRA_DECLINE_INTENT) != null,
         hasHangUpIntent = extras != null && pendingIntent(extras, EXTRA_HANG_UP_INTENT) != null,
         actionTitles = notification.actions?.map { it.title?.toString().orEmpty() }.orEmpty(),
+        callService = callService,
       )
     } catch (e: RuntimeException) {
       // BadParcelableException from an app's extras.

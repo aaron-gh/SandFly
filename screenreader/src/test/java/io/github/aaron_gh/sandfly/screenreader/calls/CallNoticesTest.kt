@@ -20,7 +20,9 @@ import io.github.aaron_gh.sandfly.screenreader.calls.CallNotices.CALL_TYPE_INCOM
 import io.github.aaron_gh.sandfly.screenreader.calls.CallNotices.CALL_TYPE_ONGOING
 import io.github.aaron_gh.sandfly.screenreader.calls.CallNotices.CALL_TYPE_SCREENING
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.runners.JUnit4
@@ -201,5 +203,53 @@ class CallNoticesTest {
       CallTarget("ringing", CallIntent.Decline),
       CallNotices.declineTarget(ringing, own),
     )
+  }
+
+  /** Telegram's call in progress: a foreground service notification with one action, End call. */
+  private fun telegramCallService(time: Long = 300) =
+    CallNotice(
+      key = "tg-ongoing",
+      packageName = "org.telegram.messenger",
+      postTime = time,
+      ongoing = true,
+      actionTitles = listOf("Ukončit hovor"),
+      callService = true,
+    )
+
+  @Test
+  fun callService_isHungUpWithItsAction_andNotAnswered() {
+    val notices = listOf(telegramCallService())
+    assertEquals(
+      CallTarget("tg-ongoing", CallIntent.Action(0)),
+      CallNotices.endTarget(notices, own),
+    )
+    assertNull(CallNotices.answerTarget(notices, own))
+    assertNull(CallNotices.declineTarget(notices, own))
+  }
+
+  @Test
+  fun callService_comesAfterARingingCall() {
+    val notices = listOf(telegramCallService(300), incomingCallStyle("ringing", 100))
+    assertEquals(CallTarget("ringing", CallIntent.Decline), CallNotices.endTarget(notices, own))
+  }
+
+  @Test
+  fun foregroundServiceNotification_isACallService_onlyWithOneActionOfACallAppDuringACall() {
+    assertTrue(CallNotices.isCallService(true, 1, callApp = true, inCommunication = true))
+    assertFalse(CallNotices.isCallService(false, 1, callApp = true, inCommunication = true))
+    assertFalse(CallNotices.isCallService(true, 0, callApp = true, inCommunication = true))
+    // A media player's previous, play and next.
+    assertFalse(CallNotices.isCallService(true, 3, callApp = true, inCommunication = true))
+    assertFalse(CallNotices.isCallService(true, 1, callApp = false, inCommunication = true))
+    assertFalse(CallNotices.isCallService(true, 1, callApp = true, inCommunication = false))
+  }
+
+  @Test
+  fun callApps_areTelegramBuildsAndAppsThatPostedCalls() {
+    assertTrue(CallNotices.isCallApp("org.telegram.messenger", emptyList()))
+    assertTrue(CallNotices.isCallApp("org.telegram.messenger.web", emptyList()))
+    assertTrue(CallNotices.isCallApp("tw.nekomimi.nekogram", listOf("tw.nekomimi.nekogram")))
+    assertFalse(CallNotices.isCallApp("org.telegram.messengerx", emptyList()))
+    assertFalse(CallNotices.isCallApp("com.example.vpn", listOf("com.whatsapp")))
   }
 }
