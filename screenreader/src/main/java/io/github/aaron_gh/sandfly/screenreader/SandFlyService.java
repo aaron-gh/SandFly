@@ -236,6 +236,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.ItemGestures;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
 import io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardExploration;
 import io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardHover;
+import io.github.aaron_gh.sandfly.screenreader.gesture.OtherTouchServices;
 import io.github.aaron_gh.sandfly.screenreader.gesture.PowerCommands;
 import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SidewaysSwipe;
@@ -995,6 +996,7 @@ public class SandFlyService extends AccessibilityServiceCompat
 
   private @Nullable SpeechCacheController speechCacheController;
   private @Nullable Boolean useServiceGestureDetection;
+  private @Nullable OtherTouchServices otherTouchServices;
   private LanguageActor languageActor;
   // In general, volume key should work as pass through mode, unless the touch interaction is
   // ongoing or in continuous reading mode. isTouchInteracting denotes the occurrence of key
@@ -1232,6 +1234,7 @@ public class SandFlyService extends AccessibilityServiceCompat
       eventLatencyLogger.destroy();
     }
 
+    stopOtherTouchServices();
     if (shouldUseSandFlyGestureDetection()) {
       unregisterGestureDetection();
     }
@@ -3463,6 +3466,10 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (shouldUseSandFlyGestureDetection()) {
       registerGestureDetection();
       setSupportClickableLinks(true);
+      if (VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && otherTouchServices == null) {
+        otherTouchServices = new OtherTouchServices(this, this::onOtherTouchServiceOff);
+        otherTouchServices.start();
+      }
     }
 
     Intent intent = new Intent(INTENT_SANDFLY_ENABLED);
@@ -6741,6 +6748,7 @@ public class SandFlyService extends AccessibilityServiceCompat
   private boolean releaseTouchHandling() {
     // Android returns no service info once it has disconnected the service.
     boolean connected = getServiceInfo() != null;
+    stopOtherTouchServices();
     if (shouldUseSandFlyGestureDetection()) {
       unregisterGestureDetection();
     }
@@ -7361,6 +7369,26 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (isServiceActive() && shouldUseSandFlyGestureDetection()) {
       unregisterGestureDetection();
       registerGestureDetection();
+    }
+  }
+
+  /**
+   * Sets up gesture detection again after another service that explores by touch turned off: its
+   * release of gesture detection leaves Android detecting gestures, so gestures that only SandFly
+   * detects stop working.
+   */
+  private void onOtherTouchServiceOff() {
+    if (displayIdToTouchInteractionMonitors.size() == 0) {
+      return;
+    }
+    LogUtils.i(TAG, "Another service that explores by touch is off; setting up gestures again");
+    refreshGestureDetection();
+  }
+
+  private void stopOtherTouchServices() {
+    if (VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && otherTouchServices != null) {
+      otherTouchServices.stop();
+      otherTouchServices = null;
     }
   }
 

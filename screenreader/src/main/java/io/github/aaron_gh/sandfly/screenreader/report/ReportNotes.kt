@@ -303,6 +303,14 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
     @JvmField val calls = ReportNotes(MAX_ENTRIES)
 
     /**
+     * Automatic translation, without texts: its settings when they change, and for each utterance
+     * the language found, why it was left untranslated, or the service's result.
+     */
+    @JvmField val translation = ReportNotes(MAX_TRANSLATION_ENTRIES)
+
+    private const val MAX_TRANSLATION_ENTRIES = 60
+
+    /**
      * A [shortcutDialog] note for the key down of [keyName] with [metaState], from SandFly's
      * accessibility service or the dialog's window, whether the dialog [taken] it, and the shortcut
      * [shown] and the [error] shown after it.

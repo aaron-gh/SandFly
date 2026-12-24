@@ -144,25 +144,37 @@ class ScriptActivation(private val service: AccessibilityService) {
 
   private fun readActiveWindow() {
     val windows = runCatching { service.windows.orEmpty() }.getOrDefault(emptyList())
-    val active =
-      windows.firstOrNull {
-        it.isActive && it.type != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY
-      } ?: windows.firstOrNull { it.type == AccessibilityWindowInfo.TYPE_APPLICATION } ?: return
+    val active = frontWindow(windows) ?: return
     activePackage = active.root?.packageName?.toString() ?: return
     // A script's own window is no SandFly setting: scripts run there as in any app.
     inSandFly = activePackage == ownPackage && active.id !in ScriptWindows.windowIds
     windowTitle = active.title?.toString()
   }
 
-  private companion object {
+  internal companion object {
+    /**
+     * The window of the app in front. Android makes the window being touched the active window, so
+     * while a key of the keyboard is touched the keyboard is active, and the window with input focus
+     * becomes active again when the finger lifts. The keyboard is no app in front: the window with
+     * input focus is taken instead, so scripts don't see an app change at each typed key.
+     */
+    fun frontWindow(windows: List<AccessibilityWindowInfo>): AccessibilityWindowInfo? {
+      fun canBeFront(window: AccessibilityWindowInfo) =
+        window.type != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY &&
+          window.type != AccessibilityWindowInfo.TYPE_INPUT_METHOD
+      return windows.firstOrNull { it.isActive && canBeFront(it) }
+        ?: windows.firstOrNull { it.isFocused && canBeFront(it) }
+        ?: windows.firstOrNull { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
+    }
+
     // An activity is only known from the app's window changes. Turning Backtalk off and on starts a
     // new service in the same process, with the app often still open and sending no window change,
     // so what is known outlives the service. It can be out of date if the app changed activity while
     // Backtalk was off, until the app's next window change.
-    val activityByPackage = ConcurrentHashMap<String, String>()
+    private val activityByPackage = ConcurrentHashMap<String, String>()
 
     // Whether each "package/class" seen in a window state change is an activity of the package.
-    val knownActivities = ConcurrentHashMap<String, Boolean>()
-    const val MAX_KNOWN_ACTIVITIES = 512
+    private val knownActivities = ConcurrentHashMap<String, Boolean>()
+    private const val MAX_KNOWN_ACTIVITIES = 512
   }
 }

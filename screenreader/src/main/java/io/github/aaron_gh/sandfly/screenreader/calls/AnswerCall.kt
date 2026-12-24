@@ -26,6 +26,7 @@ import android.util.Log
 import androidx.annotation.MainThread
 import io.github.aaron_gh.sandfly.screenreader.calls.CallNotifications.Sent
 import io.github.aaron_gh.sandfly.screenreader.permission.PermissionUtils
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import java.util.function.Consumer
 
 /**
@@ -34,6 +35,7 @@ import java.util.function.Consumer
  */
 object AnswerCall {
   private const val TAG = "AnswerCall"
+  internal const val COMMAND = "Answer call"
 
   /** The result of the Answer call and End call commands. */
   enum class Result {
@@ -58,7 +60,7 @@ object AnswerCall {
   @JvmStatic
   @MainThread
   fun answer(context: Context, callState: Int, result: Consumer<Result>) {
-    answer(context, callState, "Answer call", connect = true, result)
+    answer(context, callState, COMMAND, connect = true, result)
   }
 
   /**
@@ -143,15 +145,27 @@ object AnswerCall {
     }
   }
 
-  /** Logs the result of the call [command], and what it was found with. */
+  /**
+   * Logs the result of the call [command] and what it was found with, and notes it in the Call log
+   * unless Primary action or Secondary action found no call outside one.
+   */
   @MainThread
   internal fun log(context: Context, command: String, callState: Int, result: Result) {
-    Log.i(
-      TAG,
+    val mode = audioMode(context)
+    val line =
       "$command: $result; call state $callState, managed call ${inManagedCall(context)}, " +
-        "audio mode ${audioMode(context)}, " +
-        CallNotifications.describeForLog(context),
-    )
+        "audio mode $mode, " +
+        CallNotifications.describeForLog(context)
+    Log.i(TAG, line)
+    if (
+      result != Result.NO_CALL ||
+        callState != TelephonyManager.CALL_STATE_IDLE ||
+        mode != AudioManager.MODE_NORMAL ||
+        command == COMMAND ||
+        command == EndCall.COMMAND
+    ) {
+      ReportNotes.calls.add(line)
+    }
   }
 
   @JvmStatic
