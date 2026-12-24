@@ -32,6 +32,7 @@ import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.mlkit.RemoteLanguageIdentifier
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
+import io.github.aaron_gh.sandfly.utils.output.LanguageSwitch
 import io.github.aaron_gh.sandfly.utils.output.SpeechController
 import io.github.aaron_gh.sandfly.utils.output.SpeechControllerImpl
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
@@ -171,7 +172,9 @@ internal constructor(context: Context, private val engine: Engine) : SpeechContr
    * [MIN_LETTERS] letters, or its letters are marked with languages that aren't translated, apart
    * from fewer than [MIN_LETTERS] unmarked ones. Keyboards mark their keys with the keyboard's
    * language and SandFly marks phonetic words with theirs; identification of such short text is
-   * unsure, and took the Gboard key "o, oscar" for another language.
+   * unsure, and took the Gboard key "o, oscar" for another language. An app's own language, a
+   * [LanguageSwitch.DefaultLanguageSpan], says what the app's controls are in, not what each text
+   * is in, so text with it counts as unmarked.
    */
   private fun isLeftAsItIs(text: CharSequence): Boolean {
     if (letters(text.toString()) < MIN_LETTERS) return true
@@ -181,7 +184,7 @@ internal constructor(context: Context, private val engine: Engine) : SpeechContr
     var start = 0
     while (start < text.length) {
       val end = text.nextSpanTransition(start, text.length, LocaleSpan::class.java)
-      val locale = text.getSpans(start, end, LocaleSpan::class.java).firstOrNull()?.locale
+      val locale = markOf(text, start, end)
       val count = letters(text.substring(start, end))
       if (locale == null) {
         unmarked += count
@@ -195,6 +198,12 @@ internal constructor(context: Context, private val engine: Engine) : SpeechContr
     }
     return marked > 0 && unmarked < MIN_LETTERS
   }
+
+  /** The language [text] is marked as from [start] to [end], or null when it has no mark. */
+  private fun markOf(text: Spanned, start: Int, end: Int): Locale? =
+    text.getSpans(start, end, LocaleSpan::class.java)
+      .firstOrNull { it !is LanguageSwitch.DefaultLanguageSpan }
+      ?.locale
 
   /** Whether text in [language] is translated: it isn't the target or a language left as it is. */
   private fun translates(language: String): Boolean {

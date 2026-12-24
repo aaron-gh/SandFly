@@ -21,6 +21,7 @@ import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.LocaleSpan
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.LanguageSwitch
 import io.github.aaron_gh.sandfly.utils.output.SpeechController
 import java.time.Duration
 import java.util.Locale
@@ -199,6 +200,20 @@ class AutomaticTranslationTest {
         .append("Morgen", LocaleSpan(Locale.UK), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
     assertTrue(auto.hold(mostlyUnmarked, SpeechController.QUEUE_MODE_QUEUE, 0) { spoken += it?.toString() })
     assertEquals(listOf("Good morning", "Good morning"), spoken)
+  }
+
+  @Test
+  fun textMarkedWithTheAppsLanguage_isTranslated() {
+    // An app whose own language is the target language marks all its text with it.
+    val german =
+      SpannableStringBuilder()
+        .append(
+          "Guten Morgen",
+          LanguageSwitch.DefaultLanguageSpan(Locale.UK),
+          Spanned.SPAN_EXCLUSIVE_EXCLUSIVE,
+        )
+    assertTrue(auto.hold(german, SpeechController.QUEUE_MODE_QUEUE, 0) { spoken += it?.toString() })
+    assertEquals(listOf("Good morning"), spoken)
   }
 
   @Test
