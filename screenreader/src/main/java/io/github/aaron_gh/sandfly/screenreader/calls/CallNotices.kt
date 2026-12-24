@@ -16,6 +16,7 @@
 
 package io.github.aaron_gh.sandfly.screenreader.calls
 
+import android.media.AudioManager
 import java.util.Locale
 
 /**
@@ -40,6 +41,11 @@ data class CallNotice(
   val hasHangUpIntent: Boolean = false,
   /** The titles of its actions, in order. */
   val actionTitles: List<String> = emptyList(),
+  /**
+   * Whether it is an app's call in progress outside the call category and call style, as
+   * [CallNotices.isCallService] finds.
+   */
+  val callService: Boolean = false,
 )
 
 /** What to send from a call notification. */
@@ -72,10 +78,62 @@ object CallNotices {
   private val DECLINE_TITLES = listOf("decline", "reject")
   private val HANG_UP_TITLES = listOf("hang up", "hangup", "end call", "end", "leave")
 
-  /** Whether [notice] is a call: a call style notification, or one in the call category. */
+  /** Telegram, whose call in progress is outside the call category, and its other builds. */
+  private const val TELEGRAM_PACKAGE = "org.telegram.messenger"
+
+  /**
+   * Whether [notice] is a call: a call style notification, one in the call category, or a call in
+   * progress found by [isCallService].
+   */
   @JvmStatic
   fun isCall(notice: CallNotice): Boolean =
-    notice.callType != CALL_TYPE_UNKNOWN || notice.callCategory
+    notice.callType != CALL_TYPE_UNKNOWN || notice.callCategory || notice.callService
+
+  /**
+   * Whether a notification outside the call category and call style is an app's call in progress,
+   * as Telegram's is: the [foregroundService] notification of a [callApp], with one action, the
+   * hang-up, while the audio mode is a VoIP call's ([inCommunication]).
+   */
+  @JvmStatic
+  fun isCallService(
+    foregroundService: Boolean,
+    actionCount: Int,
+    callApp: Boolean,
+    inCommunication: Boolean,
+  ): Boolean = foregroundService && actionCount == 1 && callApp && inCommunication
+
+  /** The [notices] of call apps, as [isCallApp] finds them. */
+  @JvmStatic
+  fun ofCallApps(notices: List<CallNotice>, callApps: Collection<String>): List<CallNotice> =
+    notices.filter { isCallApp(it.packageName, callApps) }
+
+  /**
+   * Whether Media control, with no call state, looks for an app's call in the call notifications
+   * rather than sending play or pause: not while the [audioMode] is a ringtone's or a phone
+   * call's, when play or pause reaches the call; else when a call notification arrived in the
+   * last minute ([recentCall]), or the audio mode is a VoIP call's and a call app has posted a
+   * call notification ([callAppKnown]) or the notification listener is connected to find one.
+   */
+  @JvmStatic
+  fun mediaControlLooksForCall(
+    audioMode: Int,
+    recentCall: Boolean,
+    callAppKnown: Boolean,
+    listenerConnected: Boolean,
+  ): Boolean =
+    when (audioMode) {
+      AudioManager.MODE_RINGTONE,
+      AudioManager.MODE_IN_CALL -> false
+      AudioManager.MODE_IN_COMMUNICATION -> recentCall || callAppKnown || listenerConnected
+      else -> recentCall
+    }
+
+  /** Whether [packageName] is Telegram or one of the [callApps], apps that posted calls. */
+  @JvmStatic
+  fun isCallApp(packageName: String, callApps: Collection<String>): Boolean =
+    packageName in callApps ||
+      packageName == TELEGRAM_PACKAGE ||
+      packageName.startsWith("$TELEGRAM_PACKAGE.")
 
   /** Whether [notice] is a call that rings, or one being screened. */
   @JvmStatic
@@ -96,7 +154,8 @@ object CallNotices {
       CALL_TYPE_ONGOING -> true
       CALL_TYPE_INCOMING,
       CALL_TYPE_SCREENING -> false
-      else -> notice.callCategory && notice.ongoing && !isIncoming(notice)
+      else ->
+        (notice.callCategory && notice.ongoing && !isIncoming(notice)) || notice.callService
     }
 
   /**

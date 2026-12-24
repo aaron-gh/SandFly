@@ -36,6 +36,7 @@ import java.util.function.Consumer
  */
 object EndCall {
   private const val TAG = "EndCall"
+  internal const val COMMAND = "End call"
 
   /**
    * Ends the ringing call or the call in progress and passes the result to [result], at once or
@@ -48,7 +49,7 @@ object EndCall {
   @JvmStatic
   @MainThread
   fun end(context: Context, callState: Int, result: Consumer<Result>) {
-    end(context, callState, "End call", connect = true, appCallsInProgress = true, result)
+    end(context, callState, COMMAND, connect = true, appCallsInProgress = true, result)
   }
 
   /**
