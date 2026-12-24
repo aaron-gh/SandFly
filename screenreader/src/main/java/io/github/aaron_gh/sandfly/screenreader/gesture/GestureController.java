@@ -171,6 +171,7 @@ import io.github.aaron_gh.sandfly.screenreader.scripting.ItemInspector;
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptCommands;
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
 import io.github.aaron_gh.sandfly.screenreader.calls.AnswerCall;
+import io.github.aaron_gh.sandfly.screenreader.calls.CallNotifications;
 import io.github.aaron_gh.sandfly.screenreader.calls.CallerAnnouncer;
 import io.github.aaron_gh.sandfly.screenreader.calls.EndCall;
 import io.github.aaron_gh.sandfly.screenreader.actor.voicecommands.VoiceEditing;
@@ -1065,6 +1066,22 @@ public class GestureController {
       }
       if (dictation.isActive() || field != null) {
         result = dictation.start(field);
+      } else if (!service.isPhoneCallActive() && CallNotifications.mayHaveAppCall(service)) {
+        // Apps such as Telegram set no call state, and play or pause doesn't reach their calls:
+        // their call notifications answer or end them.
+        CallNotifications.answerOrEnd(
+            service,
+            sent -> {
+              switch (sent) {
+                case NONE ->
+                    pipeline.returnFeedback(
+                        EVENT_ID_UNTRACKED,
+                        Feedback.systemAction(GLOBAL_ACTION_KEYCODE_HEADSETHOOK));
+                case FAILED ->
+                    pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.complete));
+                case SENT -> {}
+              }
+            });
       } else {
         result =
             pipeline.returnFeedback(
