@@ -40,7 +40,7 @@ import org.robolectric.util.ReflectionHelpers
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class RevealClippedRowTest {
-  private val window = 41
+  private val testWindowId = 41
   private var nextId = 1L
 
   private inner class Node(
@@ -51,7 +51,7 @@ class RevealClippedRowTest {
   ) : AccessibilityNodeInfoCompat(
     AccessibilityNodeInfo.obtain().apply {
       ReflectionHelpers.setField(this, "mSourceNodeId", nextId++)
-      ReflectionHelpers.setField(this, "mWindowId", window)
+      ReflectionHelpers.setField(this, "mWindowId", testWindowId)
       this.className = className
       text = label
       isVisibleToUser = true
