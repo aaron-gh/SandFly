@@ -23,6 +23,8 @@ import android.content.ContextWrapper
 import android.content.Intent
 import android.net.wifi.WifiManager
 import android.app.ActivityManager
+import android.app.AppOpsManager
+import android.app.KeyguardManager
 import android.app.PendingIntent
 import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
@@ -549,6 +551,8 @@ class ShizukuGrantService(private val context: Context?) : IShizukuGrants.Stub()
   private var clipboard: ClipboardManager? = null
   private var clipListener: ClipboardManager.OnPrimaryClipChangedListener? = null
   @Volatile private var clipWatcher: IClipboardWatcher? = null
+  // Whether the shell has been shown a clip, which tells that Android doesn't refuse it every clip.
+  @Volatile private var shownClip = false
 
   override fun watchClipboard(watcher: IClipboardWatcher?) {
     // Only the shell user owns the shell's package. Under any other user ID, root under Shizuku or
@@ -569,39 +573,105 @@ class ShizukuGrantService(private val context: Context?) : IShizukuGrants.Stub()
     }
   }
 
-  /** Tells the watcher the new clip's text. The shell may read the clipboard in the background. */
+  /**
+   * Tells the watcher what the clipboard holds. Anything thrown is caught, errors such as too
+   * little memory for a long clip too: uncaught on this thread, it would end the service, and every
+   * Shizuku feature with it.
+   */
   private fun onClipChanged() {
     val watcher = clipWatcher ?: return
+    try {
+      tellClip(watcher)
+    } catch (e: Throwable) {
+      runCatching {
+        // SandFly would go on taking the clip before for what the clipboard holds: tell it that
+        // this isn't known, unless it has stopped.
+        if (watcher.asBinder().isBinderAlive) watcher.onClipUnread(false) else watchClipboard(null)
+      }
+    }
+  }
+
+  /**
+   * Tells the watcher the new clip's text, for the clipboard history, and then what the clipboard
+   * holds, or that it isn't known. The shell may read the clipboard in the background.
+   */
+  private fun tellClip(watcher: IClipboardWatcher) {
+    val unlockedBefore = isUnlocked()
     // The description says what was copied without reading it, which would show Android's
     // "pasted from your clipboard" message: passwords and pictures aren't read at all.
-    val description =
-      try {
-        clipboard?.primaryClipDescription
-      } catch (e: RuntimeException) {
-        null
-      } ?: return
+    val description = clipboard?.primaryClipDescription
+    if (description == null) {
+      // Android gives no description for an empty clipboard, and when it refuses the shell: on a
+      // locked device or without the app-op. A phone maker's limit is taken to refuse the shell
+      // every clip, which shownClip rules out, and might not cover hasPrimaryClip, which is asked
+      // too. Unlocked before and after, the device was unlocked for the read too.
+      val empty =
+        shownClip &&
+          unlockedBefore &&
+          isUnlocked() &&
+          shellMayRead() &&
+          clipboard?.hasPrimaryClip() == false
+      if (empty) watcher.onClipCleared() else watcher.onClipUnread(false)
+      return
+    }
+    shownClip = true
     if (
       description.extras?.getBoolean(EXTRA_IS_SENSITIVE) == true ||
         !description.hasMimeType("text/*")
     ) {
+      watcher.onClipUnread(description.extras?.getBoolean(EXTRA_UNRECORDED) == true)
       return
     }
-    val clip =
-      try {
-        clipboard?.primaryClip
-      } catch (e: RuntimeException) {
-        null
-      } ?: return
+    val clip = clipboard?.primaryClip?.takeIf { it.itemCount > 0 }
+    // The marks of the clip read, which may have replaced the one described meanwhile.
+    val extras = clip?.description?.extras
+    val unrecorded = extras?.getBoolean(EXTRA_UNRECORDED) == true
+    if (clip == null || extras?.getBoolean(EXTRA_IS_SENSITIVE) == true) {
+      watcher.onClipUnread(unrecorded)
+      return
+    }
     // Read, so the watcher learns of it even without text, to leave Android's message unsaid.
-    val text =
-      clip.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text?.toString()?.take(MAX_CLIP_LENGTH)
-    try {
-      watcher.onClipText(text?.takeUnless { it.isBlank() })
-    } catch (e: Exception) {
-      // SandFly has stopped.
-      watchClipboard(null)
+    val item = clip.getItemAt(0)
+    val text = item.text?.toString()
+    val html = item.htmlText
+    val cut = text?.take(MAX_CLIP_LENGTH)
+    // A clip SandFly put back for a script stays out of the history.
+    if (!unrecorded) watcher.onClipText(cut?.takeUnless { it.isBlank() })
+    if (unrecorded && text.isNullOrEmpty() && html == null && clip.itemCount == 1) {
+      // An empty text SandFly put, as it empties the clipboard that way before Android 9.
+      watcher.onClipCleared()
+    } else {
+      // HTML cut short would be broken, and the text alone can still be put back, unless the clip
+      // has more than the text: more items, a link to content, an intent or an intent sender.
+      watcher.onClip(
+        cut,
+        html?.takeIf { it.length <= MAX_CLIP_LENGTH },
+        (text?.length ?: 0) <= MAX_CLIP_LENGTH &&
+          clip.itemCount == 1 &&
+          item.uri == null &&
+          item.intent == null &&
+          (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM ||
+            item.intentSender == null),
+        unrecorded,
+      )
     }
   }
+
+  /** Whether the shell's read_clipboard app-op lets it read the clipboard. */
+  private fun shellMayRead(): Boolean {
+    val appOps = context?.getSystemService(AppOpsManager::class.java)
+    val uid = android.os.Process.myUid()
+    return appOps?.checkOpNoThrow(OP_READ_CLIPBOARD, uid, SHELL_PACKAGE) ==
+      AppOpsManager.MODE_ALLOWED
+  }
+
+  /** False when it can't be told, so that the clip is still read then. */
+  private fun isUnlocked(): Boolean =
+    try {
+      context?.getSystemService(KeyguardManager::class.java)?.isDeviceLocked == false
+    } catch (e: RuntimeException) {
+      false
+    }
 
   /**
    * A ClipboardManager that calls as the shell, which may read the clipboard in the background.
@@ -915,6 +985,12 @@ class ShizukuGrantService(private val context: Context?) : IShizukuGrants.Stub()
     const val WAIT_STEP_MS = 100L
     /** ClipDescription.EXTRA_IS_SENSITIVE, from Android 13, set on clips such as passwords. */
     const val EXTRA_IS_SENSITIVE = "android.content.extra.IS_SENSITIVE"
+
+    /** ClipboardHistory.EXTRA_UNRECORDED, on clips SandFly put back without the history. */
+    const val EXTRA_UNRECORDED = "io.github.aaron_gh.sandfly.extra.UNRECORDED"
+
+    /** AppOpsManager.OPSTR_READ_CLIPBOARD, which isn't public. */
+    const val OP_READ_CLIPBOARD = "android:read_clipboard"
     /** The clipboard history keeps no more of a text than this. */
     const val MAX_CLIP_LENGTH = 10_000
     /** Context.TETHERING_SERVICE, which isn't public. */

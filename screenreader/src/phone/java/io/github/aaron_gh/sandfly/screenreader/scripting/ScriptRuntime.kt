@@ -18,11 +18,8 @@ package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.accessibilityservice.AccessibilityService
 import android.annotation.SuppressLint
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Context
 import android.graphics.Rect
-import android.os.Build
 import android.os.Handler
 import android.os.SystemClock
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
@@ -103,6 +100,8 @@ class ScriptRuntime(
   private val store = manager.store
   private val dialogs = manager.dialogs
   private val nodes = NodeBridge(script.has(PASSWORDS))
+  private val clipboard =
+    ScriptClipboard(manager.service, script.has(PASSWORDS), script.manifest, manager::frontPackage)
   private val timers = HashMap<Int, Runnable>()
   private val fetches = HashSet<Future<*>>()
   private val warned = HashSet<String>()
@@ -645,24 +644,17 @@ class ScriptRuntime(
       promise { settle -> manager.feedback.focus(node) { settle(true, it) } }
     }
     on("fetch", NETWORK) { args -> fetch(args) }
-    on("clipboard.get", CLIPBOARD) {
-      manager.service
-        .getSystemService(ClipboardManager::class.java)
-        ?.primaryClip
-        ?.takeIf { it.itemCount > 0 }
-        ?.getItemAt(0)
-        ?.coerceToText(manager.service)
-        ?.toString() ?: JSONObject.NULL
-    }
+    on("clipboard.get", CLIPBOARD) { clipboard.text() ?: JSONObject.NULL }
     on("clipboard.set", CLIPBOARD) {
-      val text = it.optString("text")
-      if (text.isEmpty()) {
-        emptyClipboard()
-      } else {
-        apiCheck(manager.service.copyToClipboard(script.manifest.name, text)) {
-          "There is no clipboard"
-        }
+      clipboard.set(it.optString("text")) { text ->
+        manager.service.copyToClipboard(script.manifest.name, text)
       }
+    }
+    on("clipboard.save", CLIPBOARD) { clipboard.save() ?: JSONObject.NULL }
+    on("clipboard.restore", CLIPBOARD) {
+      val saved = it.opt("saved")
+      apiCheck(saved == null || saved is JSONObject) { ScriptClipboard.NOT_SAVED }
+      clipboard.restore(saved as JSONObject?)
     }
     on("system.action", SYSTEM) { args ->
       val name = args.optString("name")
@@ -935,18 +927,6 @@ class ScriptRuntime(
         else -> apiError("A binding needs gesture or keys")
       }
     return command to binding
-  }
-
-  /** Empties the clipboard, for clipboard.set with an empty text. The history stays as it is. */
-  private fun emptyClipboard() {
-    val clipboard =
-      manager.service.getSystemService(ClipboardManager::class.java)
-        ?: apiError("There is no clipboard")
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-      clipboard.clearPrimaryClip()
-    } else {
-      clipboard.setPrimaryClip(ClipData.newPlainText(null, ""))
-    }
   }
 
   private fun fetch(args: JSONObject): JSONObject {

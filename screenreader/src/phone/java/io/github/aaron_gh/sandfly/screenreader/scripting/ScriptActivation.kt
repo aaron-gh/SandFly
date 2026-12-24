@@ -142,9 +142,17 @@ class ScriptActivation(private val service: AccessibilityService) {
               (focusedPackage != activePackage && it.matchesOther(focusedPackage)))
         })
 
+  /**
+   * The package of the app in front now, or null when it isn't known. [appInfo] can still have the
+   * app before, until the change of window is handled.
+   */
+  fun frontPackage(): String? = frontWindow()?.root?.packageName?.toString()
+
+  private fun frontWindow(): AccessibilityWindowInfo? =
+    frontWindow(runCatching { service.windows.orEmpty() }.getOrDefault(emptyList()))
+
   private fun readActiveWindow() {
-    val windows = runCatching { service.windows.orEmpty() }.getOrDefault(emptyList())
-    val active = frontWindow(windows) ?: return
+    val active = frontWindow() ?: return
     activePackage = active.root?.packageName?.toString() ?: return
     // A script's own window is no SandFly setting: scripts run there as in any app.
     inSandFly = activePackage == ownPackage && active.id !in ScriptWindows.windowIds

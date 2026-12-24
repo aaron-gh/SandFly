@@ -20,6 +20,9 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.SharedPreferences
+import android.os.Build
+import android.os.PersistableBundle
+import android.os.SystemClock
 import android.os.UserManager
 import org.json.JSONArray
 import org.json.JSONException
@@ -63,13 +66,36 @@ object ClipboardHistory {
   private const val KEY_TIMES = "times"
   private const val DAY_MS = 24L * 60 * 60 * 1000
   /** ClipDescription.EXTRA_IS_SENSITIVE, which apps set before Android 13 too. */
-  private const val EXTRA_IS_SENSITIVE = "android.content.extra.IS_SENSITIVE"
+  const val EXTRA_IS_SENSITIVE = "android.content.extra.IS_SENSITIVE"
+
+  /**
+   * Marks a clip that SandFly put on the clipboard without adding it to the history, so that
+   * neither its own reads nor Shizuku's add it later.
+   */
+  const val EXTRA_UNRECORDED = "io.github.aaron_gh.sandfly.extra.UNRECORDED"
 
   private val listeners = mutableListOf<() -> Unit>()
 
   // When the clip read last was copied, so that the same clip isn't read again: Android announces
   // each read.
   @Volatile private var readClipTime = 0L
+
+  // What SandFly put on the clipboard without adding it to the history, which current() gives in
+  // place of the newest entry until another clip replaces it, and the clip it put back last. A
+  // count of the clips learnt of keeps a clip put back from hiding one learnt of after it.
+  private val putBackLock = Any()
+  @Volatile private var putBack: PutBack? = null
+  @Volatile private var lastPutBack: PutBack? = null
+  private var changes = 0
+
+  // How long after a clip is put back Shizuku's reports may still be of it: they come within
+  // milliseconds, and a clip put back long before isn't taken for one told of later.
+  private const val PUT_BACK_TOLD_MS = 3_000L
+
+  /** A clip put back at [time] in uptime: its [text], or null when it is [empty] or a password. */
+  private class PutBack(val text: String?, val empty: Boolean) {
+    val time = SystemClock.uptimeMillis()
+  }
 
   /** Puts [text] on the clipboard and at the top of the history. Returns false if it is empty. */
   @JvmStatic
@@ -83,9 +109,94 @@ object ClipboardHistory {
     return true
   }
 
+  /**
+   * Puts [clip] on the clipboard, or empties the clipboard for null, without adding it to the
+   * history. The clip is marked so that neither SandFly's reads nor Shizuku's add it later, and
+   * [current] gives its text in place of the newest entry until another clip replaces it. Returns
+   * false without a clipboard.
+   */
+  @JvmStatic
+  fun putUnrecorded(context: Context, clip: ClipData?): Boolean {
+    val clipboard = context.getSystemService(ClipboardManager::class.java) ?: return false
+    if (clip == null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+      putBack(PutBack(null, empty = true)) { clipboard.clearPrimaryClip() }
+      return true
+    }
+    val put = clip ?: ClipData.newPlainText(null, "")
+    val extras = put.description.extras ?: PersistableBundle()
+    val sensitive = extras.getBoolean(EXTRA_IS_SENSITIVE)
+    extras.putBoolean(EXTRA_UNRECORDED, true)
+    put.description.extras = extras
+    val text = put.getItemAt(0).text?.toString()
+    val empty = text.isNullOrEmpty()
+    putBack(PutBack(text?.takeUnless { sensitive || empty }, empty)) {
+      clipboard.setPrimaryClip(put)
+    }
+    // The clip is SandFly's own, and known already.
+    readClipTime = clipboard.primaryClipDescription?.timestamp ?: readClipTime
+    return true
+  }
+
+  /** Runs [put], which puts [clip] back, and has [current] give it unless a newer clip came. */
+  private inline fun putBack(clip: PutBack, put: () -> Unit) {
+    val changesBefore =
+      synchronized(putBackLock) {
+        lastPutBack = clip
+        changes
+      }
+    put()
+    synchronized(putBackLock) {
+      // A clip learnt of meanwhile, this one or a newer one, has set what current() gives.
+      if (changes == changesBefore) putBack = clip
+    }
+  }
+
+  /**
+   * Notes what Shizuku found on the clipboard after it changed: the clip SandFly put back last, for
+   * [putBack], or a clipboard that [maybeEmpty] is empty, which may be an empty one put back, or
+   * else another clip, which [current] then no longer takes for the one put back. A copy made just
+   * before a clip was put back and told of after it may have taken its place.
+   */
+  @JvmStatic
+  fun clipboardChanged(putBack: Boolean, maybeEmpty: Boolean) {
+    synchronized(putBackLock) {
+      changes++
+      val now = SystemClock.uptimeMillis()
+      val last = lastPutBack?.takeIf { now - it.time <= PUT_BACK_TOLD_MS }
+      val current = this.putBack
+      when {
+        last != null && (putBack || maybeEmpty && last.empty) -> {
+          this.putBack = last
+          // Told of once: a later clip that may be empty, such as a password, isn't taken for it.
+          lastPutBack = null
+        }
+        // The clip put back, told of again: what current() gives stays.
+        putBack || maybeEmpty && current?.empty == true && now - current.time <= PUT_BACK_TOLD_MS ->
+          Unit
+        else -> this.putBack = null
+      }
+    }
+  }
+
+  /** Notes that a clip not put back has replaced the one put back, for [current]. */
+  private fun putBackReplaced() {
+    synchronized(putBackLock) {
+      changes++
+      putBack = null
+    }
+  }
+
+  /** Has [current] go on giving [text], of a clip put back before SandFly started again. */
+  private fun putBackFound(text: String) {
+    synchronized(putBackLock) {
+      if (putBack == null) putBack = PutBack(text, empty = false)
+    }
+  }
+
   /** Puts [text] at the top of the history, once. */
   @JvmStatic
   fun record(context: Context, text: CharSequence?) {
+    putBackReplaced()
     if (text.isNullOrBlank()) return
     val entry = text.toString().take(MAX_LENGTH)
     synchronized(this) {
@@ -94,14 +205,17 @@ object ClipboardHistory {
   }
 
   /**
-   * The text on the clipboard, which only SandFly windows with focus may read, or else the newest
-   * text in the history.
+   * The text on the clipboard, which only SandFly windows with focus may read, or else the text
+   * SandFly put back without adding it to the history, or else the newest text in the history.
    */
   @JvmStatic
   fun current(context: Context): String? {
     readClipboard(context)?.let {
-      record(context, it)
-      return it
+      if (!it.unrecorded) record(context, it.text)
+      return it.text
+    }
+    putBack?.let {
+      return it.text
     }
     return entries(context).firstOrNull()
   }
@@ -117,6 +231,7 @@ object ClipboardHistory {
       (if (before.isNullOrEmpty()) added.toString() else before + "\n" + added).take(MAX_LENGTH)
     val clipboard = context.getSystemService(ClipboardManager::class.java) ?: return combined
     clipboard.setPrimaryClip(ClipData.newPlainText(null, combined))
+    putBackReplaced()
     readClipTime = clipboard.primaryClipDescription?.timestamp ?: readClipTime
     synchronized(this) {
       write(
@@ -131,10 +246,13 @@ object ClipboardHistory {
   /** Adds the clipboard's text to the history, if SandFly may read it. */
   @JvmStatic
   fun recordClipboard(context: Context) {
-    readClipboard(context)?.let { record(context, it) }
+    readClipboard(context)?.takeUnless { it.unrecorded }?.let { record(context, it.text) }
   }
 
-  private fun readClipboard(context: Context): String? =
+  /** A text read from the clipboard, and whether SandFly put it there without the history. */
+  private class Read(val text: String, val unrecorded: Boolean)
+
+  private fun readClipboard(context: Context): Read? =
     try {
       val clipboard = context.getSystemService(ClipboardManager::class.java)
       val time = clipboard?.primaryClipDescription?.timestamp
@@ -144,14 +262,18 @@ object ClipboardHistory {
         readClipTime = time
         // Password managers and keyboards mark passwords as sensitive, which the history doesn't
         // keep.
-        val sensitive =
-          clipboard.primaryClipDescription?.extras?.getBoolean(EXTRA_IS_SENSITIVE) == true
+        val extras = clipboard.primaryClipDescription?.extras
+        val sensitive = extras?.getBoolean(EXTRA_IS_SENSITIVE) == true
+        val unrecorded = extras?.getBoolean(EXTRA_UNRECORDED) == true
+        if (!unrecorded) putBackReplaced()
         clipboard.primaryClip
           ?.takeIf { !sensitive && it.itemCount > 0 }
           ?.getItemAt(0)
           ?.coerceToText(context)
           ?.toString()
           ?.takeIf { it.isNotBlank() }
+          ?.also { if (unrecorded) putBackFound(it) }
+          ?.let { Read(it, unrecorded) }
       }
     } catch (e: RuntimeException) {
       // Clipboards some apps put content URIs on.
