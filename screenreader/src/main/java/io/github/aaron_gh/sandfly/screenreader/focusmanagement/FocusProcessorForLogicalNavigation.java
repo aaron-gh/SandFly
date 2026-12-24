@@ -3669,6 +3669,11 @@ public class FocusProcessorForLogicalNavigation {
       return true;
     }
 
+    if (target != null && !wrapping && !revealingOffscreen
+        && revealBeforeReturningToRow(pivot, target, navigationAction, logicalDirection, eventId)) {
+      return true;
+    }
+
     // A plain swipe to an item that is at least partly on screen speaks it first and brings the
     // rest of it on screen after, as reading what may need scrolling waits for the app. An item
     // with text off screen, such as a row whose title is cut off at the list's edge, is described
@@ -3867,6 +3872,199 @@ public class FocusProcessorForLogicalNavigation {
           "Showed the rest of the focused item after focusing it, in %d ms.",
           SystemClock.uptimeMillis() - start);
     }
+  }
+
+  /** Shows the upper part of a row before going back from one of its controls to the row itself. */
+  private boolean revealBeforeReturningToRow(
+      AccessibilityNodeInfoCompat pivot, AccessibilityNodeInfoCompat row,
+      NavigationAction action, @SearchDirection int direction, EventId eventId) {
+    int rowIndex = rowToRevealBeforeFocus(
+        pivot, row, action, direction, /* scrollPending= */ scrollCallback != null);
+    if (rowIndex < 0) {
+      return false;
+    }
+    AccessibilityNodeInfoCompat list = row.getParent();
+    if (list == null || !ensureOnScreenInternal(list, row, eventId)) {
+      return false;
+    }
+    // Keep the pivot until the normal show-on-screen callback sees the row. Its controls may
+    // precede the container that was the best visible target before the scroll.
+    scrollCallback = new AutoScrollCallback(this, action, pivot, /* assumeScrollSuccess= */ true);
+    scrollCallback.rowRevealedBeforeFocus = row;
+    scrollCallback.revealedRowIndex = rowIndex;
+    LogUtils.d(TAG, "Revealing the previous controls of a clipped row before focusing.");
+    return true;
+  }
+
+  /**
+   * The row index of {@code row}, the target of a first backward touch swipe from {@code pivot}
+   * inside it, when the row is cut off at the top of a one-column vertical RecyclerView and a
+   * control before the pivot is entirely above the list; -1 when the row is focused as usual.
+   */
+  @VisibleForTesting
+  @SuppressWarnings("deprecation") // Bounds in parent provide the row's unclipped height.
+  static int rowToRevealBeforeFocus(
+      AccessibilityNodeInfoCompat pivot, AccessibilityNodeInfoCompat row,
+      NavigationAction action, @SearchDirection int direction, boolean scrollPending) {
+    // A repeated search after a scroll has autoScrollAttempt > 0 and never reveals again.
+    if (direction != SEARCH_FOCUS_BACKWARD || action.inputMode != INPUT_MODE_TOUCH
+        || !action.shouldScroll || action.autoScrollAttempt != 0 || !isMoveToNextOrPreviousItem(action)
+        || scrollPending || row.getChildCount() < 2 || !row.isVisibleToUser()
+        || row.isScrollable() || LocalTraversalOrder.isCompose(row)
+        || !AccessibilityNodeInfoUtils.supportsAction(row, AccessibilityActionCompat.ACTION_SHOW_ON_SCREEN.getId())) {
+      return -1;
+    }
+    Rect shown = AccessibilityNodeInfoUtils.getNodeBoundsInScreen(row);
+    Rect size = new Rect();
+    row.getBoundsInParent(size);
+    if (shown.isEmpty() || shown.height() >= size.height()) {
+      return -1;
+    }
+    AccessibilityNodeInfoCompat list = row.getParent();
+    if (list == null || (!TextUtils.equals(list.getClassName(), RecyclerView.class.getName())
+        && !TextUtils.equals(list.getClassName(), "android.support.v7.widget.RecyclerView"))
+        || !VerticalNavigation.scrollsVertically(list) || scrollsSideways(list)
+        || hasExplicitRowOrder(list)) {
+      return -1;
+    }
+    CollectionInfoCompat collection = list.getCollectionInfo();
+    CollectionItemInfoCompat item = row.getCollectionItemInfo();
+    Rect view = AccessibilityNodeInfoUtils.getNodeBoundsInScreen(list);
+    if (collection == null || collection.getColumnCount() != 1 || item == null
+        || item.getRowIndex() < 0 || item.getRowIndex() >= collection.getRowCount()
+        || shown.top != view.top || shown.bottom >= view.bottom || size.height() >= view.height()
+        || !hasClippedControlBefore(pivot, row, view.top)) {
+      return -1;
+    }
+    return item.getRowIndex();
+  }
+
+  /** Looks only in earlier, entirely clipped branches of the pivot's own row. */
+  @VisibleForTesting
+  @SuppressWarnings("deprecation") // Bounds in parent distinguish laid-out controls from empty nodes.
+  static boolean hasClippedControlBefore(
+      AccessibilityNodeInfoCompat pivot, AccessibilityNodeInfoCompat row, int topEdge) {
+    AccessibilityNodeInfoCompat branch = itemOf(pivot, row);
+    if (branch == null || hasExplicitRowOrder(row) || hasExplicitRowOrder(branch)) {
+      return false;
+    }
+    long deadline = SystemClock.uptimeMillis() + MAX_ITEM_CHECK_MS;
+    ArrayDeque<AccessibilityNodeInfoCompat> clipped = new ArrayDeque<>();
+    int read = 0;
+    boolean foundBranch = false;
+    for (int i = 0; i < row.getChildCount(); i++) {
+      if (++read > MAX_ITEM_NODES_CHECKED || SystemClock.uptimeMillis() >= deadline) {
+        return false;
+      }
+      AccessibilityNodeInfoCompat child = row.getChild(i);
+      if (child == null || hasExplicitRowOrder(child)) {
+        return false;
+      }
+      if (child.equals(branch)) {
+        foundBranch = true;
+        break;
+      }
+      Rect childBounds = AccessibilityNodeInfoUtils.getNodeBoundsInScreen(child);
+      if (!child.isVisibleToUser() && childBounds.width() > 0 && childBounds.bottom <= topEdge) {
+        clipped.add(child);
+      }
+    }
+    if (!foundBranch) {
+      return false;
+    }
+    Rect size = new Rect();
+    while (!clipped.isEmpty() && SystemClock.uptimeMillis() < deadline) {
+      AccessibilityNodeInfoCompat node = clipped.remove();
+      node.getBoundsInParent(size);
+      Rect clippedBounds = AccessibilityNodeInfoUtils.getNodeBoundsInScreen(node);
+      if (size.isEmpty() || node.isVisibleToUser() || node.isScrollable()
+          || hasExplicitRowOrder(node) || LocalTraversalOrder.isCompose(node)
+          || WebInterfaceUtils.supportsWebActions(node)
+          || clippedBounds.width() <= 0 || clippedBounds.bottom > topEdge) {
+        continue;
+      }
+      if (AccessibilityNodeInfoUtils.takesFocusWhenVisible(node)) {
+        return true;
+      }
+      for (int i = 0; i < node.getChildCount(); i++) {
+        if (++read > MAX_ITEM_NODES_CHECKED || SystemClock.uptimeMillis() >= deadline) {
+          return false;
+        }
+        AccessibilityNodeInfoCompat child = node.getChild(i);
+        if (child != null) {
+          clipped.add(child);
+        }
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Focuses the control before the pivot in the row shown by {@link #revealBeforeReturningToRow},
+   * or the row itself. Returns false, for the usual search after a scroll, when the row is gone or
+   * now shows another item.
+   */
+  private boolean focusPreviousControlAfterReveal(
+      AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat row, int rowIndex,
+      AccessibilityNodeInfoCompat pivot, NavigationAction action, EventId eventId) {
+    if (ScrollEventInterpreter.directTouchSince(lastAutoScrollUptime)) {
+      return true;
+    }
+    if (BuildVersionUtils.isAtLeastT()) {
+      service.clearCachedSubtree(row.unwrap());
+    }
+    AccessibilityNodeInfoCompat target = focusAfterReveal(list, row, rowIndex, pivot);
+    if (target == null) {
+      LogUtils.d(TAG, "Focus after revealing the previous controls: row changed; searching.");
+      return false;
+    }
+    if (!target.equals(row) && setAccessibilityFocusInternal(target, action, eventId)) {
+      LogUtils.d(TAG, "Focus after revealing the previous controls: control.");
+      return true;
+    }
+    LogUtils.d(TAG, "Focus after revealing the previous controls: row.");
+    setAccessibilityFocusInternal(row, action, eventId);
+    return true;
+  }
+
+  /**
+   * The node to focus after {@code row}, at {@code rowIndex} of {@code list}, was shown for a
+   * backward swipe from {@code pivot}: the control before the pivot in the row, or the row when the
+   * pivot changed or nothing in the row comes before it. Null when the row is gone, hidden, moved to
+   * another list or shows another item. Refreshes {@code pivot}.
+   */
+  @VisibleForTesting
+  static @Nullable AccessibilityNodeInfoCompat focusAfterReveal(
+      AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat row, int rowIndex,
+      AccessibilityNodeInfoCompat pivot) {
+    if (!row.refresh() || !row.isVisibleToUser() || !list.equals(row.getParent())) {
+      return null;
+    }
+    CollectionItemInfoCompat item = row.getCollectionItemInfo();
+    if (item == null || item.getRowIndex() != rowIndex) {
+      return null;
+    }
+    CharSequence label =
+        pivot.getContentDescription() != null ? pivot.getContentDescription() : pivot.getText();
+    if (!pivot.refresh() || !pivot.isVisibleToUser() || !pivot.isAccessibilityFocused()
+        || !TextUtils.equals(label,
+            pivot.getContentDescription() != null ? pivot.getContentDescription() : pivot.getText())
+        || !row.equals(itemOf(pivot, list))) {
+      return row;
+    }
+    long deadline = SystemClock.uptimeMillis() + MAX_ITEM_CHECK_MS;
+    OrderedTraversalStrategy order =
+        new OrderedTraversalStrategy(row, () -> SystemClock.uptimeMillis() >= deadline);
+    AccessibilityNodeInfoCompat previous = order.containsNode(pivot)
+            && rowOrderDecision(order) == TwoRowDecision.SEARCH
+        ? TraversalStrategyUtils.searchFocus(order, pivot, SEARCH_FOCUS_BACKWARD,
+            NavigationTarget.createNodeFilter(NavigationTarget.TARGET_DEFAULT, order.getSpeakingNodesCache()))
+        : null;
+    if (previous != null && !previous.equals(row) && previous.refresh()
+        && AccessibilityNodeInfoUtils.isVisible(previous) && row.equals(itemOf(previous, list))) {
+      return previous;
+    }
+    return row;
   }
 
   /** Generates the speech and hint for the current focused single link. */
@@ -12971,6 +13169,10 @@ public class FocusProcessorForLogicalNavigation {
 
     /** Whether the scroll was a jump to a row. */
     private boolean isJump;
+
+    /** A clipped row shown before considering its previous control for focus. */
+    private @Nullable AccessibilityNodeInfoCompat rowRevealedBeforeFocus;
+    private int revealedRowIndex;
     /** Whether this jump follows a forward page that already failed to move the list. */
     private boolean isRecoveryJump;
     private boolean verifyingTextRow;
@@ -13033,6 +13235,17 @@ public class FocusProcessorForLogicalNavigation {
 
       final NavigationAction navigationAction =
           provideNavigationActionByScrollDelta(scrollDeltaX, scrollDeltaY);
+
+      if (rowRevealedBeforeFocus != null) {
+        AccessibilityNodeInfoCompat row = rowRevealedBeforeFocus;
+        rowRevealedBeforeFocus = null;
+        if (parent.focusPreviousControlAfterReveal(
+            scrolledNode, row, revealedRowIndex, pivot, navigationAction, eventId)) {
+          clear();
+          return;
+        }
+        // The row is gone or shows another item: search from the pivot as after any scroll.
+      }
 
       LogUtils.d(
           TAG,
