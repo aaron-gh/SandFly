@@ -4483,4 +4483,5 @@
     <string name="value_text_recognition_script_japanese">Японское письмо</string>
     <string name="value_text_recognition_script_korean">Корейское письмо</string>
     <string name="value_text_recognition_script_latin">Латиница</string>
+    <string name="speech_dictionary_entry_exists">Для этого текста уже есть запись</string>
 </resources>
