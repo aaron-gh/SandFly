@@ -17,6 +17,9 @@
 package io.github.aaron_gh.sandfly.screenreader.macros
 
 import android.app.KeyguardManager
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.graphics.Rect
 import android.os.Bundle
 import android.os.Handler
@@ -27,6 +30,7 @@ import android.util.Log
 import android.view.ViewConfiguration
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
+import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.R
@@ -40,6 +44,7 @@ import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import io.github.aaron_gh.sandfly.screenreader.screenelements.ScreenElements
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.ClipboardHistory
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
@@ -62,6 +67,9 @@ import io.github.aaron_gh.sandfly.utils.output.VibrationSettings
  */
 object MacroRunner {
   private const val TAG = "MacroRunner"
+
+  /** Why a macro that may not see passwords stops, for the log. */
+  private const val CLIP_WITHHELD = "a clip marked as sensitive needs the passwords permission"
 
   /** The time after a step that changes the screen, such as a command, for the change to start. */
   private const val STEP_GAP_MS = 300L
@@ -130,7 +138,7 @@ object MacroRunner {
   fun run(id: String, sayNotMet: Boolean = false, onDone: ((Boolean) -> Unit)? = null): Boolean {
     val service = SandFlyService.getInstance() ?: return false
     val macro = Macros.find(SharedPreferencesUtils.getSharedPreferences(service), id) ?: return false
-    start(service, macro, sayNotMet, onDone)
+    start(service, macro, sayNotMet, onDone, passwords = Macros.maySeePasswords(id))
     return true
   }
 
@@ -149,22 +157,24 @@ object MacroRunner {
   /**
    * Runs [macro], which isn't one of the user's own, such as one a script gives, when its
    * condition is met, stopping the macro running. With [ifNoneRunning], as for a script's trigger,
-   * a macro running is left to run and [macro] isn't run. Returns false when SandFly isn't running
-   * or [macro] isn't run.
+   * a macro running is left to run and [macro] isn't run. Without [passwords], the macro stops
+   * at a step with {clipboard}, or whose condition depends on the clipboard, while the clip is
+   * marked as sensitive, such as a password. Returns false when SandFly isn't running or [macro]
+   * isn't run.
    */
   @JvmStatic
-  @JvmOverloads
   fun runMacro(
     macro: Macros.Macro,
-    values: Map<String, String> = emptyMap(),
-    ifNoneRunning: Boolean = false,
+    values: Map<String, String>,
+    ifNoneRunning: Boolean,
+    passwords: Boolean,
   ): Boolean {
     val service = SandFlyService.getInstance() ?: return false
     if (ifNoneRunning && isRunning()) {
       Log.w(TAG, "Macro not run: another macro is running")
       return false
     }
-    start(service, macro, sayNotMet = false, onDone = null, values = values)
+    start(service, macro, sayNotMet = false, onDone = null, values = values, passwords = passwords)
     return true
   }
 
@@ -226,13 +236,14 @@ object MacroRunner {
     onDone: ((Boolean) -> Unit)?,
     quiet: Boolean = false,
     values: Map<String, String> = emptyMap(),
+    passwords: Boolean = true,
   ) {
     // A step stopped this way says nothing, so problem reports show which run ended it.
     if (isRunning()) {
       Log.w(TAG, "Macro stopped by ${if (macro.id.startsWith(Macros.EXTERNAL_PREFIX)) "a script's macro" else "another macro"}")
     }
     stop()
-    val run = Run(service, macro, onDone, quiet, values)
+    val run = Run(service, macro, onDone, quiet, values, passwords)
     current = run
     run.later(0) { run.start(sayNotMet) }
   }
@@ -251,6 +262,7 @@ object MacroRunner {
     private var onDone: ((Boolean) -> Unit)?,
     private val quiet: Boolean = false,
     given: Map<String, String> = emptyMap(),
+    private val passwords: Boolean = true,
   ) {
     @Volatile var finished = false
 
@@ -271,7 +283,7 @@ object MacroRunner {
           // {device.wifi} and the like: the state of a device control.
           Regex("\\{(device\\.[A-Za-z]+)\\}").findAll(text).map { it.groupValues[1] }
       for (name in names) {
-        runValue(service, name, values)?.let { all[name] = it }
+        runValue(service, name, values, passwords)?.let { all[name] = it }
       }
       return Macros.fill(text, all)
     }
@@ -489,7 +501,7 @@ object MacroRunner {
         return
       }
       evaluate(Macros.Condition(listOf(Macros.Clause(Macros.AppInFront(app))))) { inApp ->
-        if (inApp) {
+        if (inApp == true) {
           startIfMet(sayNotMet)
         } else {
           if (sayNotMet) say(service.getString(R.string.macro_not_in_app, Macros.appName(service, app)))
@@ -502,9 +514,10 @@ object MacroRunner {
     /** Runs the steps when the macro's condition is met. */
     private fun startIfMet(sayNotMet: Boolean) {
       evaluate(macro.condition) { met ->
-        if (met) {
+        if (met == true) {
           runStep(0)
         } else {
+          if (met == null) Log.w(TAG, "Macro not run: $CLIP_WITHHELD")
           if (sayNotMet) say(service.getString(R.string.macro_not_met))
           failed = true
           done()
@@ -521,7 +534,10 @@ object MacroRunner {
       }
       try {
         when (step) {
-          is Macros.If -> evaluate(step.condition) { if (it) runStep(index + 1) else branch(flow.next[index]) }
+          is Macros.If ->
+            evaluateStep(index, step.condition) {
+              if (it) runStep(index + 1) else branch(flow.next[index])
+            }
           // The branch before it has run.
           is Macros.ElseIf, Macros.Else -> runStep(flow.end[index] + 1)
           Macros.EndIf -> runStep(index + 1)
@@ -580,7 +596,10 @@ object MacroRunner {
     /** Goes on at [index], an Else if, Else or End if reached when the branches before it didn't run. */
     private fun branch(index: Int) {
       when (val step = macro.steps[index]) {
-        is Macros.ElseIf -> evaluate(step.condition) { if (it) runStep(index + 1) else branch(flow.next[index]) }
+        is Macros.ElseIf ->
+          evaluateStep(index, step.condition) {
+            if (it) runStep(index + 1) else branch(flow.next[index])
+          }
         else -> runStep(index + 1)
       }
     }
@@ -611,7 +630,7 @@ object MacroRunner {
       }
       when (step) {
         is Macros.RepeatTimes -> again(repeats[index] < step.count)
-        is Macros.RepeatWhile -> evaluate(step.condition, again)
+        is Macros.RepeatWhile -> evaluateStep(index, step.condition, again)
         else -> runStep(index + 1)
       }
     }
@@ -619,7 +638,8 @@ object MacroRunner {
     private fun waitUntil(index: Int, step: Macros.WaitUntil, deadline: Long) {
       evaluate(step.condition) { met ->
         when {
-          met -> runStep(index + 1)
+          // A withheld clip can be replaced by one the condition is about while it waits.
+          met == true -> runStep(index + 1)
           SystemClock.uptimeMillis() + POLL_MS <= deadline -> later(POLL_MS) { waitUntil(index, step, deadline) }
           else -> {
             Log.w(TAG, "Macro stopped at step ${index + 1}: Wait until timed out")
@@ -633,25 +653,29 @@ object MacroRunner {
 
     /**
      * Checks [condition] on the search thread, and calls [then] on the main thread with whether it
-     * is met, while the run is active. A test that can't read the windows isn't met.
+     * is met, or null when that depends on a withheld clip, while the run is active. A test that
+     * can't read the windows isn't met.
      */
-    private fun evaluate(condition: Macros.Condition, then: (Boolean) -> Unit) {
+    private fun evaluate(condition: Macros.Condition, then: (Boolean?) -> Unit) {
       if (condition.clauses.isEmpty()) {
         then(true)
         return
       }
       searchHandler().post {
         if (finished) return@post
-        val met =
-          try {
-            condition.isMet { check(service, it, values) }
-          } catch (e: RuntimeException) {
-            LogUtils.w(TAG, "Cannot check a macro condition: %s", e)
-            false
-          }
+        val met = isMet(condition) { check(service, it, values, passwords) }
         mainHandler.post { ifActive { then(met) } }
       }
     }
+
+    /**
+     * As [evaluate], for the condition of the step at [index]: the macro stops there when that
+     * depends on a withheld clip.
+     */
+    private fun evaluateStep(index: Int, condition: Macros.Condition, then: (Boolean) -> Unit) =
+      evaluate(condition) { met ->
+        if (met == null) fail(index, macro.steps[index], CLIP_WITHHELD) else then(met)
+      }
 
     private fun searchHandler(): Handler =
       searchHandler
@@ -967,7 +991,8 @@ object MacroRunner {
       val repeat = loop?.let { macro.steps[it] as? Macros.RepeatWhile }
       if (loop != null && repeat != null) {
         evaluate(repeat.condition) { met ->
-          if (met) {
+          // Null, for a withheld clip, doesn't end the repeat.
+          if (met != false) {
             stopFailed(index, step, reason, itemLabel, found)
           } else {
             Log.w(TAG, "Repeat at step ${loop + 1} ended at step ${index + 1}: ${step::class.simpleName}, $reason; its condition is no longer met")
@@ -1239,10 +1264,15 @@ object MacroRunner {
   fun check(service: SandFlyService, test: Macros.Test): Boolean = check(service, test, emptyMap())
 
   /** Returns whether the macro condition test [test] is met. Called on the search thread. */
-  private fun check(service: SandFlyService, test: Macros.Test, values: Map<String, String>): Boolean =
+  private fun check(
+    service: SandFlyService,
+    test: Macros.Test,
+    values: Map<String, String>,
+    passwords: Boolean = true,
+  ): Boolean =
     when (test) {
       is Macros.ValueIs -> {
-        val value = (runValue(service, test.name, values) ?: values[test.name]).orEmpty()
+        val value = (runValue(service, test.name, values, passwords) ?: values[test.name]).orEmpty()
         if (test.label.isEmpty()) value.isNotEmpty() else LabelMatch(test.label, test.regex).isIn(value)
       }
       is Macros.ItemOnScreen ->
@@ -1268,17 +1298,25 @@ object MacroRunner {
   /**
    * The value [name] has as one every run has, such as battery or device.wifi, or null when it
    * isn't one or can't be read. Time and date kept in [values] by a step are used instead of the
-   * current ones.
+   * current ones. Throws a [ClipWithheldException] for the clipboard as [clipboardText] does.
    */
-  private fun runValue(service: SandFlyService, name: String, values: Map<String, String>): String? {
+  private fun runValue(
+    service: SandFlyService,
+    name: String,
+    values: Map<String, String>,
+    passwords: Boolean,
+  ): String? {
     if (name.startsWith(Macros.DEVICE_VALUE_PREFIX)) {
       return DeviceActions.state(service, name.removePrefix(Macros.DEVICE_VALUE_PREFIX))?.text
     }
     return when (Macros.RunValue.entries.firstOrNull { it.key == name }) {
       Macros.RunValue.ITEM -> focusedText(service)
       Macros.RunValue.CLIPBOARD ->
-        service.getSystemService(android.content.ClipboardManager::class.java)
-          ?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(service)?.toString().orEmpty()
+        clipboardText(
+          service.getSystemService(ClipboardManager::class.java)?.primaryClip,
+          passwords,
+          service,
+        )
       Macros.RunValue.BATTERY -> DeviceActions.batteryLevel(service)?.toString()
       Macros.RunValue.AUDIO -> AudioDeviceChanges.connected(service).keys.joinToString(", ")
       Macros.RunValue.TIME -> values[name] ?: android.text.format.DateFormat.getTimeFormat(service).format(java.util.Date())
@@ -1286,6 +1324,40 @@ object MacroRunner {
       null -> null
     }
   }
+
+  /**
+   * The text of [clip]. Throws a [ClipWithheldException] for a clip marked as sensitive without
+   * [passwords]: going on with an empty text could clear a field or replace the clip.
+   */
+  @VisibleForTesting
+  internal fun clipboardText(clip: ClipData?, passwords: Boolean, context: Context): String {
+    if (clip == null || clip.itemCount == 0) return ""
+    if (!passwords && ClipboardHistory.isSensitive(clip)) throw ClipWithheldException()
+    return clip.getItemAt(0).coerceToText(context)?.toString().orEmpty()
+  }
+
+  /**
+   * Whether [condition] is met by what [check] gives for its tests, or null when that depends on a
+   * withheld clip, for which [check] throws a [ClipWithheldException]. A condition with a test that
+   * can't be checked isn't met.
+   */
+  @VisibleForTesting
+  internal fun isMet(condition: Macros.Condition, check: (Macros.Test) -> Boolean): Boolean? =
+    try {
+      condition.isMetOrUnknown { test ->
+        try {
+          check(test)
+        } catch (e: ClipWithheldException) {
+          null
+        }
+      }
+    } catch (e: RuntimeException) {
+      LogUtils.w(TAG, "Cannot check a macro condition: %s", e)
+      false
+    }
+
+  /** The clip is marked as sensitive, and the macro may not see passwords. */
+  @VisibleForTesting internal class ClipWithheldException : RuntimeException(CLIP_WITHHELD)
 
   private fun focusedText(service: SandFlyService): String =
     try {

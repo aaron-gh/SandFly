@@ -381,7 +381,7 @@ class ScriptRuntime(
       // there for a macro started in between.
       val scriptMacro = macro.copy(id = Macros.EXTERNAL_PREFIX + id + ":" + path)
       android.os.Handler(android.os.Looper.getMainLooper()).post {
-        MacroRunner.runMacro(scriptMacro, values, ifNoneRunning)
+        MacroRunner.runMacro(scriptMacro, values, ifNoneRunning, passwords = script.has(PASSWORDS))
       }
       true
     }

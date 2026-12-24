@@ -1,6 +1,6 @@
 # Writing SandFly scripts
 
-This document is the reference for the SandFly script API, version 13. A script is a Lua program that changes how SandFly works in one app or in every app, or adds commands to SandFly. To install and manage scripts, or to make one without code in the script builder, see the [Scripts and custom labels](user-guide/en/21-scripts.md) chapter of the SandFly User Guide.
+This document is the reference for the SandFly script API, version 14. A script is a Lua program that changes how SandFly works in one app or in every app, or adds commands to SandFly. To install and manage scripts, or to make one without code in the script builder, see the [Scripts and custom labels](user-guide/en/21-scripts.md) chapter of the SandFly User Guide.
 
 ## Overview
 
@@ -27,7 +27,7 @@ Scripts run on phones and tablets. Watches and TVs don't run scripts.
 
 ### API versions
 
-This document describes script API version 13. `sf.apiVersion` gives the version of the SandFly a script runs in. Items added after version 1 are marked with the version that added them, such as *Version 2*. Set `minApiVersion` in the manifest to the highest version marked on anything the script uses. Versions 2 to 13 only add to version 1; nothing a version 1 script uses has changed, except that from version 11, `sf.clipboard.get()` gives a script for specific apps what other apps copied, as [Clipboard](#clipboard) says, and gives `nil` for a clip marked as sensitive without the `passwords` permission, and for a clip that can't be read, where it raised an error.
+This document describes script API version 14. `sf.apiVersion` gives the version of the SandFly a script runs in. Items added after version 1 are marked with the version that added them, such as *Version 2*. Set `minApiVersion` in the manifest to the highest version marked on anything the script uses. Versions 2 to 14 only add to version 1; nothing a version 1 script uses has changed, except that from version 11, `sf.clipboard.get()` gives a script for specific apps what other apps copied, as [Clipboard](#clipboard) says, and gives `nil` for a clip marked as sensitive without the `passwords` permission, and for a clip that can't be read, where it raised an error; and that from version 14, a macro without the `passwords` permission doesn't get the text of a clip marked as sensitive.
 
 ## Write your first script
 
@@ -196,7 +196,7 @@ A call that needs a permission the script doesn't have raises the error "This sc
 | `screen` | Reading the screen: `sf.screen`, the methods of [items](#items) that read the screen, `sf.speech.last()`, recognizing text, `sf.chart.explore`, *Version 13:* `sf.widgets`, and the items given to hooks, commands and actions (without it they are `nil`). The hooks `onFocus`, `onAnnouncement`, `onTextChange`, `onContentChange`, `onScroll`, `onSelectionChange`, `onClick`, `onLongClick` and `onInputFocus`. A script for all apps also needs it to learn which app is in front: `sf.app()`, `onAppEnter`, `onAppLeave` and `onWindowChange`. Rule actions that speak the text of an item. |
 | `actions` | Acting on the screen: the actions of items, `item:focus()`, `item:setText()`, `item:tap()` and the other touches, `sf.screen.click`, `sf.touch`, `sf.keys.type`, `sf.keys.press`, and rule actions other than speaking, and `buttonActions`. |
 | `speech` | `sf.speak`, `sf.message`, `sf.speech.stop`, `sf.braille.show`, `sf.feedback.mute`, rules that change an item, `sf.rules`, changing speech from a speech hook, and the `onSpeech` hook. |
-| `passwords` | The text of password fields, in items and events, and *Version 11:* of clips marked as sensitive, such as a copied password, in `sf.clipboard`. Without it, that text is `nil`. |
+| `passwords` | The text of password fields, in items and events, and *Version 11:* of clips marked as sensitive, such as a copied password, in `sf.clipboard`. Without it, that text is `nil`. *Version 14:* while SandFly can read such a clip, a macro stops at a step with `{clipboard}` or whose condition depends on it, isn't run when its own condition depends on it, and waits at **Wait until** for another clip. |
 | `input` | Commands with their own `gesture`, `keys`, `menu` or `control`, `sf.bind`, `sf.unbind`, `navigation`, `readingControls`, `sf.commands.run`, `sf.keys.passAll`, the `onActions` hook, and actions in rules. *Version 6:* commands without their own assignments need no permission; before, every command needed `input`. |
 | `network` | `sf.fetch` and `sf.translate`. |
 | `clipboard` | `sf.clipboard`. *Version 11:* a script for specific apps also gets what other apps copied, while one of its apps is in front. |
@@ -831,7 +831,7 @@ sf.message('Keys go to the game')
 *   `values` is a record of texts the steps use as `{name}`, such as `{ text = item.text }`: up to 200 names of letters, digits, `.`, `-` and `_`, up to 64 characters each, with values up to 10,000 characters. The macro also has the values that macros of the script kept with **Set value**, **Fetch link**, **Translate text** and **Ask AI**.
 *   It raises an error on SandFly screens, for a file that holds no macro, and for a macro that runs **Turn all scripts on or off** or **Turn SandFly keyboard input on or off**.
 
-The script needs the permissions of the steps: `screen` for steps and tests that read the screen or use `{item}` or test the value `item`; `screen` and `actions` for steps that press, hold, focus or act on items; `actions` to tap a position, type text or press keys; `speech` to speak; `input` to run commands, with the permissions those commands need as for [`sf.commands.run`](#run-sandfly-commands); `system` to open apps, links, settings pages and the share sheet, set the volume, ringer mode or device controls, press media keys, set timers and alarms, call, message and open the camera; `clipboard` to copy text, use `{clipboard}` or test the value `clipboard`; `dialogs` to show a message; `network` to fetch a link or translate text; and `network` and `system` to ask AI.
+The script needs the permissions of the steps: `screen` for steps and tests that read the screen or use `{item}` or test the value `item`; `screen` and `actions` for steps that press, hold, focus or act on items; `actions` to tap a position, type text or press keys; `speech` to speak; `input` to run commands, with the permissions those commands need as for [`sf.commands.run`](#run-sandfly-commands); `system` to open apps, links, settings pages and the share sheet, set the volume, ringer mode or device controls, press media keys, set timers and alarms, call, message and open the camera; `clipboard` to copy text, use `{clipboard}` or test the value `clipboard`; `passwords` to use or test a clip marked as sensitive; `dialogs` to show a message; `network` to fetch a link or translate text; and `network` and `system` to ask AI.
 
 **`sf.macros.stop()`** stops a macro this script started.
 

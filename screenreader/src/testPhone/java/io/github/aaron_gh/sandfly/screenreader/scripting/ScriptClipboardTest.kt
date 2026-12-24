@@ -226,8 +226,8 @@ class ScriptClipboardTest {
     assertEquals("secret", ScriptClipboard.textOf(secret, passwords = true, context))
     val copied = ClipData.newPlainText(null, "copied")
     assertEquals("copied", ScriptClipboard.textOf(copied, passwords = false, context))
-    assertTrue(ScriptClipboard.isSensitive(secret))
-    assertFalse(ScriptClipboard.isSensitive(copied))
+    assertTrue(ClipboardHistory.isSensitive(secret))
+    assertFalse(ClipboardHistory.isSensitive(copied))
   }
 
   @Test
