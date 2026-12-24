@@ -3875,29 +3875,57 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   /** Shows the upper part of a row before going back from one of its controls to the row itself. */
-  @SuppressWarnings("deprecation") // Bounds in parent provide the row's unclipped height.
   private boolean revealBeforeReturningToRow(
       AccessibilityNodeInfoCompat pivot, AccessibilityNodeInfoCompat row,
       NavigationAction action, @SearchDirection int direction, EventId eventId) {
+    int rowIndex = rowToRevealBeforeFocus(
+        pivot, row, action, direction, /* scrollPending= */ scrollCallback != null);
+    if (rowIndex < 0) {
+      return false;
+    }
+    AccessibilityNodeInfoCompat list = row.getParent();
+    if (list == null || !ensureOnScreenInternal(list, row, eventId)) {
+      return false;
+    }
+    // Keep the pivot until the normal show-on-screen callback sees the row. Its controls may
+    // precede the container that was the best visible target before the scroll.
+    scrollCallback = new AutoScrollCallback(this, action, pivot, /* assumeScrollSuccess= */ true);
+    scrollCallback.rowRevealedBeforeFocus = row;
+    scrollCallback.revealedRowIndex = rowIndex;
+    LogUtils.d(TAG, "Revealing the previous controls of a clipped row before focusing.");
+    return true;
+  }
+
+  /**
+   * The row index of {@code row}, the target of a first backward touch swipe from {@code pivot}
+   * inside it, when the row is cut off at the top of a one-column vertical RecyclerView and a
+   * control before the pivot is entirely above the list; -1 when the row is focused as usual.
+   */
+  @VisibleForTesting
+  @SuppressWarnings("deprecation") // Bounds in parent provide the row's unclipped height.
+  static int rowToRevealBeforeFocus(
+      AccessibilityNodeInfoCompat pivot, AccessibilityNodeInfoCompat row,
+      NavigationAction action, @SearchDirection int direction, boolean scrollPending) {
+    // A repeated search after a scroll has autoScrollAttempt > 0 and never reveals again.
     if (direction != SEARCH_FOCUS_BACKWARD || action.inputMode != INPUT_MODE_TOUCH
-        || !action.shouldScroll || !isMoveToNextOrPreviousItem(action)
-        || scrollCallback != null || row.getChildCount() < 2 || !row.isVisibleToUser()
+        || !action.shouldScroll || action.autoScrollAttempt != 0 || !isMoveToNextOrPreviousItem(action)
+        || scrollPending || row.getChildCount() < 2 || !row.isVisibleToUser()
         || row.isScrollable() || LocalTraversalOrder.isCompose(row)
         || !AccessibilityNodeInfoUtils.supportsAction(row, AccessibilityActionCompat.ACTION_SHOW_ON_SCREEN.getId())) {
-      return false;
+      return -1;
     }
     Rect shown = AccessibilityNodeInfoUtils.getNodeBoundsInScreen(row);
     Rect size = new Rect();
     row.getBoundsInParent(size);
     if (shown.isEmpty() || shown.height() >= size.height()) {
-      return false;
+      return -1;
     }
     AccessibilityNodeInfoCompat list = row.getParent();
     if (list == null || (!TextUtils.equals(list.getClassName(), RecyclerView.class.getName())
         && !TextUtils.equals(list.getClassName(), "android.support.v7.widget.RecyclerView"))
         || !VerticalNavigation.scrollsVertically(list) || scrollsSideways(list)
         || hasExplicitRowOrder(list)) {
-      return false;
+      return -1;
     }
     CollectionInfoCompat collection = list.getCollectionInfo();
     CollectionItemInfoCompat item = row.getCollectionItemInfo();
@@ -3905,17 +3933,10 @@ public class FocusProcessorForLogicalNavigation {
     if (collection == null || collection.getColumnCount() != 1 || item == null
         || item.getRowIndex() < 0 || item.getRowIndex() >= collection.getRowCount()
         || shown.top != view.top || shown.bottom >= view.bottom || size.height() >= view.height()
-        || !hasClippedControlBefore(pivot, row, view.top)
-        || !ensureOnScreenInternal(list, row, eventId)) {
-      return false;
+        || !hasClippedControlBefore(pivot, row, view.top)) {
+      return -1;
     }
-    // Keep the pivot until the normal show-on-screen callback sees the row. Its controls may
-    // precede the container that was the best visible target before the scroll.
-    scrollCallback = new AutoScrollCallback(this, action, pivot, /* assumeScrollSuccess= */ true);
-    scrollCallback.rowRevealedBeforeFocus = row;
-    scrollCallback.revealedRowIndex = item.getRowIndex();
-    LogUtils.d(TAG, "Revealing the previous controls of a clipped row before focusing.");
-    return true;
+    return item.getRowIndex();
   }
 
   /** Looks only in earlier, entirely clipped branches of the pivot's own row. */
@@ -3978,24 +3999,58 @@ public class FocusProcessorForLogicalNavigation {
     return false;
   }
 
-  private void focusPreviousControlAfterReveal(
+  /**
+   * Focuses the control before the pivot in the row shown by {@link #revealBeforeReturningToRow},
+   * or the row itself. Returns false, for the usual search after a scroll, when the row is gone or
+   * now shows another item.
+   */
+  private boolean focusPreviousControlAfterReveal(
       AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat row, int rowIndex,
-      AccessibilityNodeInfoCompat originalPivot, NavigationAction action, EventId eventId) {
+      AccessibilityNodeInfoCompat pivot, NavigationAction action, EventId eventId) {
     if (ScrollEventInterpreter.directTouchSince(lastAutoScrollUptime)) {
-      return;
+      return true;
     }
     if (BuildVersionUtils.isAtLeastT()) {
       service.clearCachedSubtree(row.unwrap());
     }
+    AccessibilityNodeInfoCompat target = focusAfterReveal(list, row, rowIndex, pivot);
+    if (target == null) {
+      LogUtils.d(TAG, "Focus after revealing the previous controls: row changed; searching.");
+      return false;
+    }
+    if (!target.equals(row) && setAccessibilityFocusInternal(target, action, eventId)) {
+      LogUtils.d(TAG, "Focus after revealing the previous controls: control.");
+      return true;
+    }
+    LogUtils.d(TAG, "Focus after revealing the previous controls: row.");
+    setAccessibilityFocusInternal(row, action, eventId);
+    return true;
+  }
+
+  /**
+   * The node to focus after {@code row}, at {@code rowIndex} of {@code list}, was shown for a
+   * backward swipe from {@code pivot}: the control before the pivot in the row, or the row when the
+   * pivot changed or nothing in the row comes before it. Null when the row is gone, hidden, moved to
+   * another list or shows another item. Refreshes {@code pivot}.
+   */
+  @VisibleForTesting
+  static @Nullable AccessibilityNodeInfoCompat focusAfterReveal(
+      AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat row, int rowIndex,
+      AccessibilityNodeInfoCompat pivot) {
     if (!row.refresh() || !row.isVisibleToUser() || !list.equals(row.getParent())) {
-      return;
+      return null;
     }
     CollectionItemInfoCompat item = row.getCollectionItemInfo();
-    AccessibilityNodeInfoCompat pivot = AccessibilityNodeInfoCompat.obtain(originalPivot);
-    if (item == null || item.getRowIndex() != rowIndex || !pivot.refresh()
-        || !pivot.isVisibleToUser() || !pivot.isAccessibilityFocused() || !sameLabel(pivot, originalPivot)
+    if (item == null || item.getRowIndex() != rowIndex) {
+      return null;
+    }
+    CharSequence label =
+        pivot.getContentDescription() != null ? pivot.getContentDescription() : pivot.getText();
+    if (!pivot.refresh() || !pivot.isVisibleToUser() || !pivot.isAccessibilityFocused()
+        || !TextUtils.equals(label,
+            pivot.getContentDescription() != null ? pivot.getContentDescription() : pivot.getText())
         || !row.equals(itemOf(pivot, list))) {
-      return;
+      return row;
     }
     long deadline = SystemClock.uptimeMillis() + MAX_ITEM_CHECK_MS;
     OrderedTraversalStrategy order =
@@ -4006,13 +4061,10 @@ public class FocusProcessorForLogicalNavigation {
             NavigationTarget.createNodeFilter(NavigationTarget.TARGET_DEFAULT, order.getSpeakingNodesCache()))
         : null;
     if (previous != null && !previous.equals(row) && previous.refresh()
-        && AccessibilityNodeInfoUtils.isVisible(previous) && row.equals(itemOf(previous, list))
-        && setAccessibilityFocusInternal(previous, action, eventId)) {
-      LogUtils.d(TAG, "Focus after revealing the previous controls: control.");
-      return;
+        && AccessibilityNodeInfoUtils.isVisible(previous) && row.equals(itemOf(previous, list))) {
+      return previous;
     }
-    LogUtils.d(TAG, "Focus after revealing the previous controls: row.");
-    setAccessibilityFocusInternal(row, action, eventId);
+    return row;
   }
 
   /** Generates the speech and hint for the current focused single link. */
@@ -13185,10 +13237,14 @@ public class FocusProcessorForLogicalNavigation {
           provideNavigationActionByScrollDelta(scrollDeltaX, scrollDeltaY);
 
       if (rowRevealedBeforeFocus != null) {
-        parent.focusPreviousControlAfterReveal(
-            scrolledNode, rowRevealedBeforeFocus, revealedRowIndex, pivot, navigationAction, eventId);
-        clear();
-        return;
+        AccessibilityNodeInfoCompat row = rowRevealedBeforeFocus;
+        rowRevealedBeforeFocus = null;
+        if (parent.focusPreviousControlAfterReveal(
+            scrolledNode, row, revealedRowIndex, pivot, navigationAction, eventId)) {
+          clear();
+          return;
+        }
+        // The row is gone or shows another item: search from the pivot as after any scroll.
       }
 
       LogUtils.d(
