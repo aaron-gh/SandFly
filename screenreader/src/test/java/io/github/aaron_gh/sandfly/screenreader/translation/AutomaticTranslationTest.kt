@@ -20,6 +20,7 @@ import android.os.Looper
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.LocaleSpan
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.output.LanguageSwitch
 import io.github.aaron_gh.sandfly.utils.output.SpeechController
@@ -204,6 +205,7 @@ class AutomaticTranslationTest {
 
   @Test
   fun textMarkedWithTheAppsLanguage_isTranslated() {
+    ReportNotes.translation.clear()
     // An app whose own language is the target language marks all its text with it.
     val german =
       SpannableStringBuilder()
@@ -214,6 +216,7 @@ class AutomaticTranslationTest {
         )
     assertTrue(auto.hold(german, SpeechController.QUEUE_MODE_QUEUE, 0) { spoken += it?.toString() })
     assertEquals(listOf("Good morning"), spoken)
+    assertTrue(ReportNotes.translation.read()!!.contains("de to en with on_device: translated"))
   }
 
   @Test

@@ -17,6 +17,7 @@
 package io.github.aaron_gh.sandfly.screenreader.translation
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -28,6 +29,7 @@ import androidx.annotation.VisibleForTesting
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.mlkit.RemoteLanguageIdentifier
@@ -104,8 +106,12 @@ internal constructor(context: Context, private val engine: Engine) : SpeechContr
     val moved = queueMode and SpeechController.QUEUE_MODE_BIT_INTERRUPT != 0 ||
       flags and FeedbackItem.FLAG_ADVANCE_CONTINUOUS_READING != 0
     if (moved || lastSeen == null) lastSeen = plain
-    val known = if (isLeftAsItIs(text)) NO_LANGUAGE else languages.get(plain)?.language
-    if (pending.isEmpty() && known != null && !translates(known)) return false
+    val leftAsItIs = isLeftAsItIs(text)
+    val known = if (leftAsItIs) NO_LANGUAGE else languages.get(plain)?.language
+    if (pending.isEmpty() && known != null && !translates(known)) {
+      if (leftAsItIs) noteMarked(text)
+      return false
+    }
     val held =
       Held(text, queueMode and SpeechController.QUEUE_MODE_BIT_UNINTERRUPTIBLE_BY_NEW_SPEECH != 0, release)
     pending.addLast(held)
@@ -127,6 +133,7 @@ internal constructor(context: Context, private val engine: Engine) : SpeechContr
           inFlight.remove(this)
           if (!finished) {
             finished = true
+            note("Spoken untranslated: no answer in time")
             done(text)
           }
         }
@@ -139,7 +146,10 @@ internal constructor(context: Context, private val engine: Engine) : SpeechContr
         done(result)
       }
     }
-    if (isLeftAsItIs(text)) return finish(text)
+    if (isLeftAsItIs(text)) {
+      noteMarked(text)
+      return finish(text)
+    }
     inFlight += timeout
     handler.postDelayed(timeout, MAX_WAIT_MS)
     val waitForDownload = {
@@ -151,6 +161,13 @@ internal constructor(context: Context, private val engine: Engine) : SpeechContr
       if (detection != null && translates(detection.language)) {
         translate(plain, detection, notification, waitForDownload) { finish(it ?: text) }
       } else {
+        note(
+          when {
+            detection == null -> "Language not identified"
+            detection.language == NO_LANGUAGE -> "No language found"
+            else -> "${detection.language}: ${untranslatedReason(detection.language)}"
+          }
+        )
         finish(text)
       }
     }
@@ -206,12 +223,31 @@ internal constructor(context: Context, private val engine: Engine) : SpeechContr
       ?.locale
 
   /** Whether text in [language] is translated: it isn't the target or a language left as it is. */
-  private fun translates(language: String): Boolean {
-    if (language == NO_LANGUAGE) return false
+  private fun translates(language: String): Boolean =
+    language != NO_LANGUAGE && untranslatedReason(language) == null
+
+  /** Why text in [language] isn't translated, for the report notes, or null when it is. */
+  private fun untranslatedReason(language: String): String? {
     val source = TranslationSettings.source(prefs)
-    return !TranslationLanguages.same(language, TranslationSettings.target(prefs)) &&
-      (source == null || TranslationLanguages.same(language, source)) &&
-      TranslationSettings.untranslated(prefs).none { TranslationLanguages.same(it, language) }
+    val target = TranslationSettings.target(prefs)
+    return when {
+      TranslationLanguages.same(language, target) -> "target language"
+      source != null && !TranslationLanguages.same(language, source) -> "not the source language $source"
+      TranslationSettings.untranslated(prefs).any { TranslationLanguages.same(it, language) } ->
+        "left untranslated"
+      else -> null
+    }
+  }
+
+  /** Notes the languages [text] is marked with when it is left as it is for its marks. */
+  private fun noteMarked(text: CharSequence) {
+    if (text !is Spanned || letters(text.toString()) < MIN_LETTERS) return
+    val marks =
+      text.getSpans(0, text.length, LocaleSpan::class.java)
+        .filter { it !is LanguageSwitch.DefaultLanguageSpan }
+        .mapNotNull { it.locale?.toLanguageTag() }
+        .distinct()
+    note("Left as it is: marked ${marks.joinToString()}")
   }
 
   /**
@@ -233,6 +269,7 @@ internal constructor(context: Context, private val engine: Engine) : SpeechContr
     val key = translationKey(service, from, to, text)
     translations.get(key)?.let {
       LogUtils.d(TAG, "Speech translated from %s to %s, as before", from, to)
+      note("$from to $to with ${service.id}: translated before")
       return done(spoken(it, to))
     }
     val downloads =
@@ -247,13 +284,18 @@ internal constructor(context: Context, private val engine: Engine) : SpeechContr
         is Translator.Result.Done -> {
           translations.put(key, result.translation.text)
           LogUtils.d(TAG, "Speech translated from %s to %s", from, to)
+          note("$from to $to with ${service.id}: translated")
           done(spoken(result.translation.text, to))
         }
         is Translator.Result.Downloading -> {
+          note("$from to $to with ${service.id}: downloading ${result.languages.joinToString()}")
           announceDownload(result.languages)
           if (downloads == Translator.Downloads.WAIT) waitForDownload()
         }
         is Translator.Result.Failed -> {
+          val kind = result.failure.kind
+          val language = if (kind == TranslationFailure.Kind.LANGUAGE) " ${result.failure.detail}" else ""
+          note("$from to $to with ${service.id}: $kind$language, models $downloads")
           if (result.failure.kind == TranslationFailure.Kind.NOT_SET_UP) announceNotSetUp(service)
           else if (result.failure.kind != TranslationFailure.Kind.DOWNLOADING) {
             LogUtils.w(TAG, "Not translated: %s %s", result.failure.kind, result.failure.detail)
@@ -462,6 +504,9 @@ internal constructor(context: Context, private val engine: Engine) : SpeechContr
 
     private var instance: AutomaticTranslation? = null
 
+    /** The settings last noted by [update]. */
+    private var notedSettings: String? = null
+
     /**
      * Starts or stops translation as the switches say: Automatic translation takes all speech,
      * Translate notifications only notifications. Main thread only.
@@ -470,6 +515,7 @@ internal constructor(context: Context, private val engine: Engine) : SpeechContr
     fun update(context: Context) {
       val prefs = SharedPreferencesUtils.getSharedPreferences(context)
       val auto = TranslationSettings.auto(prefs)
+      noteSettings(prefs, auto)
       if (!auto && !TranslationSettings.notifications(prefs)) return stop()
       val translation =
         instance ?: AutomaticTranslation(context, PhoneEngine(context.applicationContext)).also { instance = it }
@@ -506,6 +552,22 @@ internal constructor(context: Context, private val engine: Engine) : SpeechContr
     fun untranslated(): Bundle = Bundle().apply { putBoolean(SpeechControllerImpl.SPEECH_PARAM_RELEASED, true) }
 
     fun letters(text: String): Int = text.count { it.isLetter() }
+
+    private fun note(text: String) = ReportNotes.translation.add(text)
+
+    private fun noteSettings(prefs: SharedPreferences, auto: Boolean) {
+      val untranslated = TranslationSettings.untranslated(prefs)
+      val settings =
+        "Automatic translation ${if (auto) "on" else "off"}, " +
+          "Translate notifications ${if (TranslationSettings.notifications(prefs)) "on" else "off"}, " +
+          "service ${TranslationSettings.autoService(prefs, OnDeviceTranslations.isAvailable).id}, " +
+          "source ${TranslationSettings.source(prefs) ?: TranslationSettings.DETECT}, " +
+          "target ${TranslationSettings.target(prefs)}, " +
+          "left untranslated: ${if (untranslated.isEmpty()) "none" else untranslated.sorted().joinToString()}"
+      if (settings == notedSettings) return
+      notedSettings = settings
+      note(settings)
+    }
 
     fun translationKey(service: TranslationService, from: String, to: String, text: String): String =
       "${service.id}|$from|$to|$text"
