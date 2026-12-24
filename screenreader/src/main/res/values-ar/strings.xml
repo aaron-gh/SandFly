@@ -3596,4 +3596,109 @@
     <string name="value_text_recognition_script_japanese">اليابانية</string>
     <string name="value_text_recognition_script_korean">الكورية</string>
   <string name="sandfly_service_intro">‏توفّر ميزة SandFly وصفًا شفهيًا للشاشة حتى يتسنى لك استخدام جهازك بدون النظر إليها. قد تكون SandFly مفيدةً للأشخاص الذين يجدون صعوبة في رؤية الشاشة.</string>
+
+    <!-- Braille table import (9 strings) -->
+    <string name="braille_table_imported">تم الاستيراد: <xliff:g id="files" example="my-table.ctb">%1$s</xliff:g></string>
+    <string name="braille_table_not_table">لم يُستورد. الملف <xliff:g id="file" example="notes.txt">%1$s</xliff:g> ليس ملف جدول liblouis.</string>
+    <string name="braille_table_too_large">لم يُستورد. حجم <xliff:g id="file" example="my-table.ctb">%2$s</xliff:g> أكبر من <xliff:g id="megabytes" example="1">%1$d</xliff:g> ميغابايت.</string>
+    <string name="braille_table_too_many">لم يُستورد. الحد الأقصى <xliff:g id="tables" example="10">%1$d</xliff:g> جداول، و<xliff:g id="files" example="50">%2$d</xliff:g> ملفاً، و<xliff:g id="megabytes" example="8">%3$d</xliff:g> ميغابايت إجمالاً.</string>
+    <string name="braille_table_not_read">لم يُستورد. تعذّرت قراءة <xliff:g id="file" example="my-table.ctb">%1$s</xliff:g>.</string>
+    <string name="braille_table_missing_include">لم يُستورد. يتضمن <xliff:g id="table" example="my-table.ctb">%1$s</xliff:g> الملف <xliff:g id="file" example="my-chars.cti">%2$s</xliff:g>، وهو مفقود.</string>
+    <string name="braille_table_invalid">لم يُستورد. تعذّر على liblouis ترجمة الجدول <xliff:g id="table" example="my-table.ctb">%1$s</xliff:g>.</string>
+    <string name="braille_table_too_slow">لم يُستورد. استغرق liblouis أكثر من <xliff:g id="seconds" example="120">%1$d</xliff:g> ثانية لترجمة الجدول <xliff:g id="table" example="my-table.ctb">%2$s</xliff:g>.</string>
+    <string name="braille_tables_compiling">جارٍ معالجة الجداول</string>
+
+    <!-- Keyboard input (4 strings) -->
+    <string name="keyboard_app_prompt">اكتب اسم تطبيق</string>
+    <string name="keyboard_app_closed">أُغلق البحث عن التطبيقات</string>
+    <string name="keyboard_input_apps_none">لا يوجد تطبيق مثبّت يطلب مفاتيح لوحة المفاتيح</string>
+    <string name="keyboard_input_to_app">إدخال لوحة المفاتيح إلى <xliff:g id="app" example="Portputer">%1$s</xliff:g></string>
+
+    <!-- Text editing & recognition (4 strings) -->
+    <string name="text_field_editing_on_reaching">عند الوصول إليه</string>
+    <string name="text_field_editing_on_tab_or_activation">عند الضغط على Tab أو التفعيل</string>
+    <string name="text_field_editing_on_activation">عند التفعيل</string>
+    <string name="text_recognition_model_missing">لا يوجد نموذج للتعرف على النص للغة <xliff:g id="language" example="Arabic">%1$s</xliff:g>. نزّله من «وصف الصور والشاشة»، ثم «نماذج التعرف على النص».</string>
+
+    <!-- Hold-gesture shortcuts (first 80 strings) -->
+    <string name="title_pref_shortcut_hold_1finger_1tap">الضغط المطوّل، ثم النقر بإصبع واحد</string>
+    <string name="title_pref_shortcut_hold_1finger_2tap">الضغط المطوّل، ثم النقر المزدوج بإصبع واحد</string>
+    <string name="title_pref_shortcut_hold_1finger_3tap">الضغط المطوّل، ثم النقر الثلاثي بإصبع واحد</string>
+    <string name="title_pref_shortcut_hold_1finger_swipe_up">الضغط المطوّل، ثم التمرير للأعلى بإصبع واحد</string>
+    <string name="title_pref_shortcut_hold_1finger_swipe_down">الضغط المطوّل، ثم التمرير للأسفل بإصبع واحد</string>
+    <string name="title_pref_shortcut_hold_1finger_swipe_left">الضغط المطوّل، ثم التمرير لليسار بإصبع واحد</string>
+    <string name="title_pref_shortcut_hold_1finger_swipe_right">الضغط المطوّل، ثم التمرير لليمين بإصبع واحد</string>
+    <string name="title_pref_shortcut_hold_1finger_swipe_up_and_down">الضغط المطوّل، ثم التمرير للأعلى ثم للأسفل بإصبع واحد</string>
+    <string name="title_pref_shortcut_hold_1finger_swipe_down_and_up">الضغط المطوّل، ثم التمرير للأسفل ثم للأعلى بإصبع واحد</string>
+    <string name="title_pref_shortcut_hold_1finger_swipe_left_and_right">الضغط المطوّل، ثم التمرير لليسار ثم لليمين بإصبع واحد</string>
+    <string name="title_pref_shortcut_hold_1finger_swipe_right_and_left">الضغط المطوّل، ثم التمرير لليمين ثم لليسار بإصبع واحد</string>
+    <string name="title_pref_shortcut_hold_1finger_swipe_up_and_left">الضغط المطوّل، ثم التمرير للأعلى ثم لليسار بإصبع واحد</string>
+    <string name="title_pref_shortcut_hold_1finger_swipe_up_and_right">الضغط المطوّل، ثم التمرير للأعلى ثم لليمين بإصبع واحد</string>
+    <string name="title_pref_shortcut_hold_1finger_swipe_down_and_left">الضغط المطوّل، ثم التمرير للأسفل ثم لليسار بإصبع واحد</string>
+    <string name="title_pref_shortcut_hold_1finger_swipe_down_and_right">الضغط المطوّل، ثم التمرير للأسفل ثم لليمين بإصبع واحد</string>
+    <string name="title_pref_shortcut_hold_1finger_swipe_left_and_up">الضغط المطوّل، ثم التمرير لليسار ثم للأعلى بإصبع واحد</string>
+    <string name="title_pref_shortcut_hold_1finger_swipe_left_and_down">الضغط المطوّل، ثم التمرير لليسار ثم للأسفل بإصبع واحد</string>
+    <string name="title_pref_shortcut_hold_1finger_swipe_right_and_up">الضغط المطوّل، ثم التمرير لليمين ثم للأعلى بإصبع واحد</string>
+    <string name="title_pref_shortcut_hold_1finger_swipe_right_and_down">الضغط المطوّل، ثم التمرير لليمين ثم للأسفل بإصبع واحد</string>
+    <string name="title_pref_shortcut_hold_2finger_1tap">الضغط المطوّل، ثم النقر بإصبعين</string>
+    <string name="title_pref_shortcut_hold_2finger_2tap">الضغط المطوّل، ثم النقر المزدوج بإصبعين</string>
+    <string name="title_pref_shortcut_hold_2finger_3tap">الضغط المطوّل، ثم النقر الثلاثي بإصبعين</string>
+    <string name="title_pref_shortcut_hold_2finger_swipe_up">الضغط المطوّل، ثم التمرير للأعلى بإصبعين</string>
+    <string name="title_pref_shortcut_hold_2finger_swipe_down">الضغط المطوّل، ثم التمرير للأسفل بإصبعين</string>
+    <string name="title_pref_shortcut_hold_2finger_swipe_left">الضغط المطوّل، ثم التمرير لليسار بإصبعين</string>
+    <string name="title_pref_shortcut_hold_2finger_swipe_right">الضغط المطوّل، ثم التمرير لليمين بإصبعين</string>
+    <string name="title_pref_shortcut_hold_2finger_swipe_up_and_down">الضغط المطوّل، ثم التمرير للأعلى ثم للأسفل بإصبعين</string>
+    <string name="title_pref_shortcut_hold_2finger_swipe_down_and_up">الضغط المطوّل، ثم التمرير للأسفل ثم للأعلى بإصبعين</string>
+    <string name="title_pref_shortcut_hold_2finger_swipe_left_and_right">الضغط المطوّل، ثم التمرير لليسار ثم لليمين بإصبعين</string>
+    <string name="title_pref_shortcut_hold_2finger_swipe_right_and_left">الضغط المطوّل، ثم التمرير لليمين ثم لليسار بإصبعين</string>
+    <string name="title_pref_shortcut_hold_2finger_swipe_up_and_left">الضغط المطوّل، ثم التمرير للأعلى ثم لليسار بإصبعين</string>
+    <string name="title_pref_shortcut_hold_2finger_swipe_up_and_right">الضغط المطوّل، ثم التمرير للأعلى ثم لليمين بإصبعين</string>
+    <string name="title_pref_shortcut_hold_2finger_swipe_down_and_left">الضغط المطوّل، ثم التمرير للأسفل ثم لليسار بإصبعين</string>
+    <string name="title_pref_shortcut_hold_2finger_swipe_down_and_right">الضغط المطوّل، ثم التمرير للأسفل ثم لليمين بإصبعين</string>
+    <string name="title_pref_shortcut_hold_2finger_swipe_left_and_up">الضغط المطوّل، ثم التمرير لليسار ثم للأعلى بإصبعين</string>
+    <string name="title_pref_shortcut_hold_2finger_swipe_left_and_down">الضغط المطوّل، ثم التمرير لليسار ثم للأسفل بإصبعين</string>
+    <string name="title_pref_shortcut_hold_2finger_swipe_right_and_up">الضغط المطوّل، ثم التمرير لليمين ثم للأعلى بإصبعين</string>
+    <string name="title_pref_shortcut_hold_2finger_swipe_right_and_down">الضغط المطوّل، ثم التمرير لليمين ثم للأسفل بإصبعين</string>
+    <string name="title_pref_shortcut_hold_3finger_1tap">الضغط المطوّل، ثم النقر بثلاثة أصابع</string>
+    <string name="title_pref_shortcut_hold_3finger_2tap">الضغط المطوّل، ثم النقر المزدوج بثلاثة أصابع</string>
+    <string name="title_pref_shortcut_hold_3finger_3tap">الضغط المطوّل، ثم النقر الثلاثي بثلاثة أصابع</string>
+    <string name="title_pref_shortcut_hold_3finger_swipe_up">الضغط المطوّل، ثم التمرير للأعلى بثلاثة أصابع</string>
+    <string name="title_pref_shortcut_hold_3finger_swipe_down">الضغط المطوّل، ثم التمرير للأسفل بثلاثة أصابع</string>
+    <string name="title_pref_shortcut_hold_3finger_swipe_left">الضغط المطوّل، ثم التمرير لليسار بثلاثة أصابع</string>
+    <string name="title_pref_shortcut_hold_3finger_swipe_right">الضغط المطوّل، ثم التمرير لليمين بثلاثة أصابع</string>
+    <string name="title_pref_shortcut_hold_3finger_swipe_up_and_down">الضغط المطوّل، ثم التمرير للأعلى ثم للأسفل بثلاثة أصابع</string>
+    <string name="title_pref_shortcut_hold_3finger_swipe_down_and_up">الضغط المطوّل، ثم التمرير للأسفل ثم للأعلى بثلاثة أصابع</string>
+    <string name="title_pref_shortcut_hold_3finger_swipe_left_and_right">الضغط المطوّل، ثم التمرير لليسار ثم لليمين بثلاثة أصابع</string>
+    <string name="title_pref_shortcut_hold_3finger_swipe_right_and_left">الضغط المطوّل، ثم التمرير لليمين ثم لليسار بثلاثة أصابع</string>
+    <string name="title_pref_shortcut_hold_3finger_swipe_up_and_left">الضغط المطوّل، ثم التمرير للأعلى ثم لليسار بثلاثة أصابع</string>
+    <string name="title_pref_shortcut_hold_3finger_swipe_up_and_right">الضغط المطوّل، ثم التمرير للأعلى ثم لليمين بثلاثة أصابع</string>
+    <string name="title_pref_shortcut_hold_3finger_swipe_down_and_left">الضغط المطوّل، ثم التمرير للأسفل ثم لليسار بثلاثة أصابع</string>
+    <string name="title_pref_shortcut_hold_3finger_swipe_down_and_right">الضغط المطوّل، ثم التمرير للأسفل ثم لليمين بثلاثة أصابع</string>
+    <string name="title_pref_shortcut_hold_3finger_swipe_left_and_up">الضغط المطوّل، ثم التمرير لليسار ثم للأعلى بثلاثة أصابع</string>
+    <string name="title_pref_shortcut_hold_3finger_swipe_left_and_down">الضغط المطوّل، ثم التمرير لليسار ثم للأسفل بثلاثة أصابع</string>
+    <string name="title_pref_shortcut_hold_3finger_swipe_right_and_up">الضغط المطوّل، ثم التمرير لليمين ثم للأعلى بثلاثة أصابع</string>
+    <string name="title_pref_shortcut_hold_3finger_swipe_right_and_down">الضغط المطوّل، ثم التمرير لليمين ثم للأسفل بثلاثة أصابع</string>
+    <string name="title_pref_shortcut_hold_edge_top_down">الضغط المطوّل، ثم التمرير للأسفل من الحافة العلوية</string>
+    <string name="title_pref_shortcut_hold_edge_bottom_up">الضغط المطوّل، ثم التمرير للأعلى من الحافة السفلية</string>
+    <string name="title_pref_shortcut_hold_edge_left_right">الضغط المطوّل، ثم التمرير لليمين من الحافة اليسرى</string>
+    <string name="title_pref_shortcut_hold_edge_right_left">الضغط المطوّل، ثم التمرير لليسار من الحافة اليمنى</string>
+    <string name="title_pref_shortcut_hold_edge_along_left_up">الضغط المطوّل، ثم التمرير للأعلى بمحاذاة الحافة اليسرى</string>
+    <string name="title_pref_shortcut_hold_edge_along_left_down">الضغط المطوّل، ثم التمرير للأسفل بمحاذاة الحافة اليسرى</string>
+    <string name="title_pref_shortcut_hold_edge_along_right_up">الضغط المطوّل، ثم التمرير للأعلى بمحاذاة الحافة اليمنى</string>
+    <string name="title_pref_shortcut_hold_edge_along_right_down">الضغط المطوّل، ثم التمرير للأسفل بمحاذاة الحافة اليمنى</string>
+    <string name="title_pref_shortcut_hold_edge_along_top_left">الضغط المطوّل، ثم التمرير لليسار بمحاذاة الحافة العلوية</string>
+    <string name="title_pref_shortcut_hold_edge_along_top_right">الضغط المطوّل، ثم التمرير لليمين بمحاذاة الحافة العلوية</string>
+    <string name="title_pref_shortcut_hold_edge_along_bottom_left">الضغط المطوّل، ثم التمرير لليسار بمحاذاة الحافة السفلية</string>
+    <string name="title_pref_shortcut_hold_edge_along_bottom_right">الضغط المطوّل، ثم التمرير لليمين بمحاذاة الحافة السفلية</string>
+    <string name="title_pref_shortcut_hold_corner_top_left_tap">الضغط المطوّل، ثم النقر في الزاوية العلوية اليسرى</string>
+    <string name="title_pref_shortcut_hold_corner_top_left_double_tap">الضغط المطوّل، ثم النقر المزدوج في الزاوية العلوية اليسرى</string>
+    <string name="title_pref_shortcut_hold_corner_top_left_triple_tap">الضغط المطوّل، ثم النقر الثلاثي في الزاوية العلوية اليسرى</string>
+    <string name="title_pref_shortcut_hold_corner_top_right_tap">الضغط المطوّل، ثم النقر في الزاوية العلوية اليمنى</string>
+    <string name="title_pref_shortcut_hold_corner_top_right_double_tap">الضغط المطوّل، ثم النقر المزدوج في الزاوية العلوية اليمنى</string>
+    <string name="title_pref_shortcut_hold_corner_top_right_triple_tap">الضغط المطوّل، ثم النقر الثلاثي في الزاوية العلوية اليمنى</string>
+    <string name="title_pref_shortcut_hold_corner_bottom_left_tap">الضغط المطوّل، ثم النقر في الزاوية السفلية اليسرى</string>
+    <string name="title_pref_shortcut_hold_corner_bottom_left_double_tap">الضغط المطوّل، ثم النقر المزدوج في الزاوية السفلية اليسرى</string>
+    <string name="title_pref_shortcut_hold_corner_bottom_left_triple_tap">الضغط المطوّل، ثم النقر الثلاثي في الزاوية السفلية اليسرى</string>
+    <string name="title_pref_shortcut_hold_corner_bottom_right_tap">الضغط المطوّل، ثم النقر في الزاوية السفلية اليمنى</string>
+    <string name="title_pref_shortcut_hold_corner_bottom_right_double_tap">الضغط المطوّل، ثم النقر المزدوج في الزاوية السفلية اليمنى</string>  
 </resources>
