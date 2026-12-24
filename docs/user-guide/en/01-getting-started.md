@@ -16,6 +16,8 @@ Some features need a later version of Android, and some need Shizuku or root, wh
 
 SandFly is published as an APK file on the [SandFly releases page](https://github.com/aaron-gh/SandFly/releases/latest). `sandfly.apk` is for phones, tablets and TVs, and `sandfly-wear.apk` is for watches.
 
+Development builds and releases after 0.8.0 also have a smaller APK for each processor type (ABI): `sandfly-arm64-v8a.apk`, `sandfly-armeabi-v7a.apk` and `sandfly-x86_64.apk`, and `sandfly-wear-` followed by the same names for watches. Most phones use arm64-v8a. An APK for another ABI does not install.
+
 To install SandFly on a phone or tablet:
 
 1. On the phone, open the [latest release](https://github.com/aaron-gh/SandFly/releases/latest) in a browser.
