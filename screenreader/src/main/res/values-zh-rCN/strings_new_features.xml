@@ -18,7 +18,7 @@
     <string name="new_features_0_8_0_suggestions_heading">自动更正和字词建议</string>
     <string name="new_features_0_8_0_suggestions">SandFly 键盘可以更正拼错的字词，并列出您正在输入的字词的建议。向上箭头和向下箭头可在建议之间移动，Enter 键可输入其中一个建议。依次前往“设置”、“输入”、“实体键盘”。两者默认均为关闭。</string>
     <string name="new_features_0_8_0_password_heading">读出密码字符</string>
-    <string name="new_features_0_8_0_password">使用 SandFly 键盘时，SandFly 会读出在密码字段中输入的字符。依次前往“设置”、“输入”、“实体键盘”、“读出密码字符”。“设置”、“命令”、“文本编辑”中的“拼读密码字段”可拼读该字段。</string>
+    <string name="new_features_0_8_0_password">使用 SandFly 键盘时，SandFly 会读出在密码框中输入的字符。依次前往“设置”、“输入”、“实体键盘”、“读出密码字符”。“设置”、“命令”、“文本编辑”中的“拼读密码框”可拼读该字段。</string>
     <string name="new_features_0_8_0_send_key_heading">发送键</string>
     <string name="new_features_0_8_0_send_key">在键盘手机上，发送键会按下消息应用中的“发送”按钮。</string>
     <string name="new_features_0_8_0_browse_mode_heading">快速搜索和浏览模式</string>
@@ -26,13 +26,13 @@
     <string name="new_features_0_8_0_braille_heading">盲文</string>
     <string name="new_features_0_8_0_braille">新的盲文表：印度尼西亚语和 Unicode 盲文。依次前往“设置”、“盲文”、“盲文键盘”、“语言”、“添加语言”。“发送后保持键盘打开”和“返回上一个键盘”位于“设置”、“盲文”、“盲文键盘”中。</string>
     <string name="new_features_0_8_0_voice_editing_heading">开始语音编辑</string>
-    <string name="new_features_0_8_0_voice_editing">此命令会为焦点文本字段连续录制语音命令，例如“全选”、“复制”或“输入”加文本。说“停止编辑”即可结束。此命令位于“设置”、“命令”、“文本编辑”中。</string>
+    <string name="new_features_0_8_0_voice_editing">此命令会为焦点文本框连续录制语音命令，例如“全选”、“复制”或“输入”加文本。说“停止编辑”即可结束。此命令位于“设置”、“命令”、“文本编辑”中。</string>
     <string name="new_features_0_8_0_voice_text_heading">文本语音命令</string>
     <string name="new_features_0_8_0_voice_text">按字符、字词、句子、行或段落移动光标、选择、复制、剪切和删除，例如“删除下五个字词”或“到行末尾”。相关短语见用户指南附录 C。</string>
     <string name="new_features_0_8_0_text_commands_heading">换行、下一句和上一句</string>
     <string name="new_features_0_8_0_text_commands">“换行”会输入一个新行，或执行单行字段的操作。“下一句”和“上一句”位于“设置”、“命令”、“按文本导航”中。</string>
     <string name="new_features_0_8_0_mute_key_heading">静音键</string>
-    <string name="new_features_0_8_0_mute_key">在带有静音键的手机（例如 Zinwa Q25）上，在文本字段中按住静音键即可听写。依次前往“设置”、“音量键”。</string>
+    <string name="new_features_0_8_0_mute_key">在带有静音键的手机（例如 Zinwa Q25）上，在文本框中按住静音键即可听写。依次前往“设置”、“音量键”。</string>
     <string name="new_features_0_8_0_calls_heading">接听电话和结束通话</string>
     <string name="new_features_0_8_0_calls">这两个命令也适用于 WhatsApp 等应用的通话。“结束通话”会拒接或结束通话。这些命令位于“设置”、“命令”、“系统操作”中。</string>
     <string name="new_features_0_8_0_tiles_heading">应用磁贴和系统磁贴</string>

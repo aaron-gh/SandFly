@@ -50,18 +50,18 @@
 | 说 | 结果 |
 | --- | --- |
 | "Type TEXT"，或 "write TEXT"、"enter TEXT"、"input TEXT"、"dictate TEXT" 或 "spell TEXT" | 输入文本。 |
-| "New line"，或 "new paragraph" 或 "press enter" | 在多行文本字段中输入新行，或执行单行字段的操作。 |
+| "New line"，或 "new paragraph" 或 "press enter" | 在多行文本框中输入新行，或执行单行字段的操作。 |
 | "Select all" | 选择全部文本。 |
 | "Select"，或 "start select"、"start selection" 或 "start selection mode" | 启动选择模式。 |
 | "Finish select"，或 "finish selection"、"finish selection mode" 或 "end select" | 结束选择模式。 |
-| 含 "copy" 的短语 | 复制所选文本。文本字段聚焦时见 [](#appendix-voice-commands-text)。 |
-| 含 "cut" 的短语 | 剪切所选文本。文本字段聚焦时见 [](#appendix-voice-commands-text)。 |
+| 含 "copy" 的短语 | 复制所选文本。文本框聚焦时见 [](#appendix-voice-commands-text)。 |
+| 含 "cut" 的短语 | 剪切所选文本。文本框聚焦时见 [](#appendix-voice-commands-text)。 |
 | 含 "paste" 的短语 | 粘贴剪贴板内容。 |
-| 含 "delete" 的短语 | 删除所选文本。文本字段聚焦时见 [](#appendix-voice-commands-text)。 |
+| 含 "delete" 的短语 | 删除所选文本。文本框聚焦时见 [](#appendix-voice-commands-text)。 |
 
-### 文本字段中的文本 {#appendix-voice-commands-text}
+### 文本框中的文本 {#appendix-voice-commands-text}
 
-这些短语作用于有输入焦点的文本字段中的文本。UNITS 是数字加“characters”、“words”、“sentences”、“lines”或“paragraphs”，如“3 words”或“five words”，或其中之一单独出现，如“word”。数字以英文单词表示时为 1 至 20，也可用数字。“Character”、“letter”和“letters”也有效。UNIT 是“word”、“sentence”、“line”、“paragraph”或“text”；“field”、“text field”和“document”也指文本。这些短语如何计数以及 SandFly 朗读什么，见 [](#voice-commands-text)。
+这些短语作用于有输入焦点的文本框中的文本。UNITS 是数字加“characters”、“words”、“sentences”、“lines”或“paragraphs”，如“3 words”或“five words”，或其中之一单独出现，如“word”。数字以英文单词表示时为 1 至 20，也可用数字。“Character”、“letter”和“letters”也有效。UNIT 是“word”、“sentence”、“line”、“paragraph”或“text”；“field”、“text field”和“document”也指文本。这些短语如何计数以及 SandFly 朗读什么，见 [](#voice-commands-text)。
 
 | 说 | 结果 |
 | --- | --- |
@@ -117,7 +117,7 @@
 | 说 | 结果 |
 | --- | --- |
 | "Open APP"，或 "launch APP"、"start APP" 或 "switch to APP" | 打开应用。 |
-| "Tap ITEM"，或 "tap on ITEM"、"double tap (on) ITEM"、"click (on) ITEM"、"press ITEM"、"activate ITEM" 或 "select ITEM" | 激活屏幕上有该文本的项目。聚焦的文本字段中有该文本时，“Select ITEM”选择字段中的文本。 |
+| "Tap ITEM"，或 "tap on ITEM"、"double tap (on) ITEM"、"click (on) ITEM"、"press ITEM"、"activate ITEM" 或 "select ITEM" | 激活屏幕上有该文本的项目。聚焦的文本框中有该文本时，“Select ITEM”选择字段中的文本。 |
 | "Run COMMAND"，或 "do COMMAND" | 运行该名称的命令、宏或脚本命令。 |
 | "Run (the) NAME macro"，或 "run (the) macro NAME" | 运行宏。 |
 | "Wait"，或 "wait (a) second" | 等待 1 秒。 |

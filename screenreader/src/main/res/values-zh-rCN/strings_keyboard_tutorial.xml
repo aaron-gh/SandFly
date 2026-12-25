@@ -30,7 +30,7 @@
   <string name="keyboard_tutorial_tables_page_title">表格</string>
   <string name="keyboard_tutorial_tables_page_text">浏览模式还使得表格导航变得更轻松。当浏览模式开启时，按 Alt + Ctrl + 向上键和向下键可在行之间跳转，按 Alt + Ctrl + 向左键和向右键可在列之间跳转。\n\n按Meta + 向右键可进入练习区。</string>
   <string name="keyboard_tutorial_editing_text_page_title">编辑文字</string>
-  <string name="keyboard_tutorial_editing_text_page_text">当您进入文本字段时，浏览模式会暂时关闭，以便您可以使用所有按键进行输入操作。当浏览模式关闭时，您会听到通知和提示音。退出文本字段后，浏览模式会重新开启，您会听到另一条通知和提示音。\n\n按Meta + 向右键可进入练习区。</string>
+  <string name="keyboard_tutorial_editing_text_page_text">当您进入文本框时，浏览模式会暂时关闭，以便您可以使用所有按键进行输入操作。当浏览模式关闭时，您会听到通知和提示音。退出文本框后，浏览模式会重新开启，您会听到另一条通知和提示音。\n\n按Meta + 向右键可进入练习区。</string>
   <string name="keyboard_tutorial_more_browse_mode_page_title">详细了解浏览模式</string>
   <string name="keyboard_tutorial_more_browse_mode_page_text">如要查看浏览模式下可跳转项的完整列表，请按Meta + Shift + /，然后在键盘快捷键菜单中搜索“浏览模式”。</string>
   <string name="keyboard_tutorial_reading_controls_page_title">按字符、字词或段落朗读</string>

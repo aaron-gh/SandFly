@@ -272,7 +272,7 @@
   <string name="keycombo_key_modifier_shift">Shift 键</string>
   <string name="keycombo_key_modifier_alt">Alt 键</string>
   <string name="keycombo_key_modifier_ctrl">Ctrl 键</string>
-  <string name="keycombo_key_modifier_meta">Meta</string>
+  <string name="keycombo_key_modifier_meta">Meta 键</string>
   <string name="keycombo_key_arrow_right">向右箭头</string>
   <string name="keycombo_key_arrow_left">向左箭头</string>
   <string name="keycombo_key_arrow_up">向上箭头</string>
@@ -515,7 +515,7 @@
   <string name="summary_windows">跳转到其他窗口，例如音量控件或导航栏</string>
   <string name="summary_containers">退出某个容器（例如列表或网格）</string>
   <string name="summary_headings">在标题间跳转</string>
-  <string name="summary_controls">在按钮或文本字段等互动项之间跳转</string>
+  <string name="summary_controls">在按钮或文本框等互动项之间跳转</string>
   <string name="summary_links">在链接间跳转</string>
   <string name="summary_landmarks">在地标之间跳转，例如“main”或“navigation”</string>
   <string name="summary_buttons">在按钮之间跳转</string>
@@ -659,7 +659,7 @@
   <string name="sandfly_keyboard_chooser_item">%1$s、%2$d / %3$d</string>
   <string name="sandfly_keyboard_no_matches">没有匹配项</string>
   <string name="sandfly_keyboard_chooser_closed">已关闭</string>
-  <string name="sandfly_keyboard_needed">需要在文本字段中使用 SandFly 键盘</string>
+  <string name="sandfly_keyboard_needed">需要在文本框中使用 SandFly 键盘</string>
   <string name="shortcut_toggle_editing_mode">开启或关闭编辑模式</string>
   <string name="sandfly_keyboard_editing_mode_on">编辑模式已开启</string>
   <string name="sandfly_keyboard_editing_mode_off">编辑模式已关闭</string>
@@ -730,7 +730,7 @@
   <string name="display_name_button">按钮</string>
   <string name="display_name_combobox">组合框</string>
   <string name="display_name_aria_landmark">ARIA 位置标记</string>
-  <string name="display_name_edit_field">修改字段</string>
+  <string name="display_name_edit_field">编辑框</string>
   <string name="display_name_focusable_item">可设置为焦点的项</string>
   <string name="display_name_heading_1">1 级标题</string>
   <string name="display_name_heading_2">2 级标题</string>
@@ -2300,7 +2300,7 @@
     <string name="title_pref_selector_auto_switch">自动切换朗读控件</string>
     <string name="title_pref_touch_stops_speech">触摸屏幕时停止朗读</string>
     <string name="title_pref_volume_keys_move_cursor">音量键移动光标</string>
-    <string name="summary_pref_volume_keys_move_cursor">当文本字段获得焦点时，调高音量会将光标向后移动一个字符，调低音量会将其向前移动</string>
+    <string name="summary_pref_volume_keys_move_cursor">当文本框获得焦点时，调高音量会将光标向后移动一个字符，调低音量会将其向前移动</string>
     <string name="title_pref_volume_up_double_press">按两次音量调高键</string>
     <string name="title_pref_volume_up_triple_press">按三次音量调高键</string>
     <string name="title_pref_volume_up_long_press">长按音量调高键</string>
@@ -2322,7 +2322,7 @@
     <string name="dictation_not_corrected">未修正。已按识别结果输入。</string>
     <string name="dictation_nothing_recognized">未识别到任何内容</string>
     <string name="dictation_unavailable">语音识别不可用</string>
-    <string name="dictation_field_gone">文本字段已关闭。没有输入任何内容。</string>
+    <string name="dictation_field_gone">文本框已关闭。没有输入任何内容。</string>
     <string name="dictation_transcription_failed">未能将语音转写为文字。没有输入任何内容。</string>
     <string name="title_pref_dictation">听写</string>
     <string name="title_pref_dictation_rambler_live">Rambler 实时转录</string>
@@ -2386,8 +2386,8 @@
   <string name="title_pref_speech_dictionary">朗读词典</string>
   <string name="speech_dictionary_all_apps">所有应用</string>
   <string name="speech_dictionary_not_said">不朗读 <xliff:g id="text" example="#">%1$s</xliff:g></string>
-  <string name="keycombo_key_modifier_insert">Insert</string>
-  <string name="keycombo_key_modifier_numpad_insert">数字小键盘 Insert 键</string>
+  <string name="keycombo_key_modifier_insert">插入键</string>
+  <string name="keycombo_key_modifier_numpad_insert">数字小键盘插入键</string>
   <string name="keycombo_menu_navigate_next_paragraph">前往下一段落</string>
   <string name="keycombo_menu_navigate_previous_paragraph">前往上一段落</string>
   <string name="keycombo_key_modifier_ctrl_alt">Ctrl 键 + Alt 键</string>
@@ -2395,7 +2395,7 @@
   <string name="value_nvda_keymap">NVDA 按键映射</string>
   <string name="value_jaws_keymap">JAWS 按键映射</string>
   <string name="value_orca_keymap">Orca 按键映射</string>
-  <string name="keycombo_key_modifier_ctrl_meta">Ctrl 键 + Meta</string>
+  <string name="keycombo_key_modifier_ctrl_meta">Ctrl 键 + Meta 键</string>
   <string name="keycombo_custom_keymap_default_name">自定义</string>
   <string name="keycombo_menu_new_keymap">新建按键映射</string>
   <string name="keycombo_new_keymap_default_name"><xliff:g id="keymap_name" example="NVDA keymap">%1$s</xliff:g>的副本</string>
@@ -3340,12 +3340,12 @@
     <string name="touch_hold_unavailable">不可用</string>
     <string name="touch_hold_no_focus">没有获得焦点的项</string>
     <string name="title_pref_speak_password_characters">读出密码字符</string>
-    <string name="summary_pref_speak_password_characters">使用 SandFly 键盘时，读出在密码字段中输入、删除和光标经过的字符</string>
-    <string name="shortcut_spell_password_field">拼读密码字段</string>
+    <string name="summary_pref_speak_password_characters">使用 SandFly 键盘时，读出在密码框中输入、删除和光标经过的字符</string>
+    <string name="shortcut_spell_password_field">拼读密码框</string>
     <string name="sandfly_keyboard_password_character"><xliff:g id="position" example="2">%1$d</xliff:g> <xliff:g id="character" example="capital B">%2$s</xliff:g></string>
-    <string name="sandfly_keyboard_not_password_field">不是密码字段</string>
-    <string name="sandfly_keyboard_password_not_available">无法获取密码字段文本</string>
-    <string name="sandfly_keyboard_password_not_read">密码字段中不朗读</string>
+    <string name="sandfly_keyboard_not_password_field">不是密码框</string>
+    <string name="sandfly_keyboard_password_not_available">无法获取密码框文本</string>
+    <string name="sandfly_keyboard_password_not_read">密码框中不朗读</string>
     <string name="title_pref_voice_profile_play_sample">播放示例</string>
     <string name="voice_profile_sample_text">这是此语音配置的示例。</string>
     <string name="voice_profile_sample_failed">未播放示例</string>
@@ -3356,7 +3356,7 @@
     <string name="end_call_permission">需要权限才能结束通话</string>
     <string name="keycombo_menu_navigate_next_paragraph_second_key">前往下一段落（第二个键）</string>
     <string name="keycombo_menu_navigate_previous_paragraph_second_key">前往上一段落（第二个键）</string>
-    <string name="title_pref_mute_key_dictates">在文本字段中按住静音键进行听写</string>
+    <string name="title_pref_mute_key_dictates">在文本框中按住静音键进行听写</string>
     <string name="title_pref_mute_key_press">按下静音键</string>
     <string name="keycombo_menu_navigate_next_link_second_key">前往下一个链接（第二个键）</string>
     <string name="keycombo_menu_navigate_previous_link_second_key">前往上一个链接（第二个键）</string>
@@ -3981,12 +3981,12 @@
     <string name="hold_gestures_bottom_left_quarter_title">在左下四分之一区域按住后做手势</string>
     <string name="hold_gestures_bottom_right_quarter_title">在右下四分之一区域按住后做手势</string>
     <string name="title_pref_category_keymap_behavior">按键映射行为</string>
-    <string name="title_pref_text_field_editing">开始编辑文本字段</string>
+    <string name="title_pref_text_field_editing">开始编辑文本框</string>
     <string name="text_field_editing_on_reaching">到达时</string>
     <string name="text_field_editing_on_tab_or_activation">按 Tab 或激活时</string>
     <string name="text_field_editing_on_activation">激活时</string>
     <string name="title_pref_keys_without_sandfly_key">不带 SandFly 键的按键</string>
-    <string name="keys_without_sandfly_key_outside_editing">在正在编辑的文本字段之外</string>
+    <string name="keys_without_sandfly_key_outside_editing">在正在编辑的文本框之外</string>
     <string name="keys_without_sandfly_key_desktop">桌面导航</string>
     <string name="keys_without_sandfly_key_keyboard_phone">键盘手机按键</string>
     <string name="title_pref_key_sequences">连续两个按键的快捷键</string>

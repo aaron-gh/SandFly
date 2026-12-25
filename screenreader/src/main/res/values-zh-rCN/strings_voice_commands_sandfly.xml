@@ -217,7 +217,7 @@
         <item>新段落</item>
         <item>按回车</item>
     </string-array>
-    <string name="voice_commands_text_password">密码字段中不可用</string>
+    <string name="voice_commands_text_password">密码框中不可用</string>
     <string-array name="voice_commands_text_move">
         <item>移动[光标]到{target}</item>
         <item>转到{target}</item>
@@ -285,7 +285,7 @@
     <string-array name="voice_commands_text_whole">
         <item>文本</item>
         <item>字段</item>
-        <item>文本字段</item>
+        <item>文本框</item>
         <item>文档</item>
     </string-array>
     <string-array name="voice_commands_text_numbers">

@@ -226,7 +226,7 @@
     <string name="macro_recording_notification">正在录制宏步骤：<xliff:g id="macro" example="Turn on Wi-Fi">%1$s</xliff:g></string>
     <string name="macro_recording_toast">正在录制。要停止，请运行“录制宏”或“停止宏”，或打开“正在录制宏步骤”通知。</string>
     <string name="macro_recorded">已录制的步骤</string>
-    <string name="macro_recorded_no_passwords">不会录制在密码字段中输入的文字。</string>
+    <string name="macro_recorded_no_passwords">不会录制在密码框中输入的文字。</string>
     <string name="macro_recorded_too_many">未添加。一个宏最多 <xliff:g id="count" example="200">%1$d</xliff:g> 个步骤。</string>
     <string name="macro_recorded_name">录制于 <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">屏幕上的列表</string>
