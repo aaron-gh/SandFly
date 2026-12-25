@@ -30,17 +30,17 @@ Uwaga: Android 13 i nowsze mogą blokować usługi ułatwień dostępu zainstalo
 
 #### Zainstaluj z komputera {#getting-started-install-computer}
 
-Strona [sandfly.dev/install](https://sandfly.dev/install) instaluje SandFly przez kabel USB z przeglądarki Chrome lub Edge na komputerze albo z Chrome na innym telefonie z Androidem przez przejściówkę USB OTG. Na telefonie musi być włączone **Debugowanie USB** w **Opcjach programisty**; kroki są opisane na stronie. Strona ma te opcje:
+Strona [sandfly.dev/install](https://sandfly.dev/install) instaluje SandFly przez kabel USB z przeglądarki Chrome lub Edge na komputerze albo z Chrome na innym telefonie z Androidem przez przejściówkę USB OTG. Na telefonie musi być włączone **Debugowanie USB** w sekcji **Opcje programisty**; kroki są opisane na stronie. Strona jest w języku przeglądarki; aby użyć innego, wybierz go na liście **Język** i wybierz **Zmień język**. Strona ma te opcje:
 
-- **Install SandFly**, z wyborem **Stable release** lub **Development build**. Domyślnie włączona.
-- **Remove a newer installed version**: potrzebna, aby przejść z wersji deweloperskiej na wydanie stabilne. Usuwa ustawienia i pobrane pliki SandFly; aby zachować ustawienia, najpierw je wyeksportuj. Zobacz [](#profiles-export).
-- **Grant adb permissions**: przyznaje uprawnienia, które Android daje tylko przez adb, na przykład do zmiany ustawień systemowych. Domyślnie włączona. Zobacz [](#updates-adb).
-- **Turn on SandFly and turn off other screen readers**.
-- **Appear installed from Google Play**. Zobacz [](#updates-play-installer).
-- **Volume keys shortcut**: **Unchanged** (domyślnie), **SandFly** lub **Shortcut Menu**. **Shortcut Menu** instaluje aplikację Shortcut Menu, czyli menu, które włącza i wyłącza czytniki ekranu.
-- **Turn off USB debugging** i **Turn off Developer options** po zakończeniu instalacji. Domyślnie włączone.
+- **Zainstaluj SandFly**, z wyborem **Wydanie stabilne** lub **Wersja deweloperska**. Domyślnie włączona.
+- **Usuń zainstalowaną nowszą wersję**: potrzebna, aby przejść z wersji deweloperskiej na wydanie stabilne. Usuwa ustawienia i pobrane pliki SandFly; aby zachować ustawienia, najpierw je wyeksportuj. Zobacz [](#profiles-export).
+- **Przyznaj uprawnienia adb**: przyznaje uprawnienia, które Android daje tylko przez adb, na przykład do zmiany ustawień systemowych. Domyślnie włączona. Zobacz [](#updates-adb).
+- **Włącz SandFly i wyłącz inne czytniki ekranu**.
+- **Zgłaszaj Google Play jako źródło instalacji**. Zobacz [](#updates-play-installer).
+- **Skrót przycisków głośności**: **Bez zmian** (domyślnie), **SandFly** lub **Shortcut Menu**. **Shortcut Menu** instaluje aplikację Shortcut Menu, czyli menu, które włącza i wyłącza czytniki ekranu.
+- **Wyłącz debugowanie USB** i **Wyłącz opcje programisty** po zakończeniu instalacji. Domyślnie włączone.
 
-Wybierz **Connect and install**, a potem zezwól na debugowanie USB na telefonie.
+Wybierz **Połącz i zainstaluj**, a potem zezwól na debugowanie USB na telefonie.
 
 ### Włącz SandFly {#getting-started-turn-on}
 

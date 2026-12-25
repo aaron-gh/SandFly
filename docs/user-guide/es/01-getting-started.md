@@ -32,17 +32,17 @@ Nota: En Android 13 y versiones posteriores, Android puede bloquear los servicio
 
 #### Instalar desde una computadora {#getting-started-install-computer}
 
-La página [sandfly.dev/install](https://sandfly.dev/install) instala SandFly mediante un cable USB desde Chrome o Edge en una computadora, o desde Chrome en otro teléfono Android con un adaptador USB OTG. Necesita **Depuración por USB** activada en **Opciones para desarrolladores** del teléfono; la página indica los pasos. La página tiene estas opciones:
+La página [sandfly.dev/install](https://sandfly.dev/install) instala SandFly mediante un cable USB desde Chrome o Edge en una computadora, o desde Chrome en otro teléfono Android con un adaptador USB OTG. Necesita **Depuración por USB** activada en **Opciones para desarrolladores** del teléfono; la página indica los pasos. La página está en el idioma del navegador; para usar otro, elígelo en **Idioma** y selecciona **Cambiar idioma**. La página tiene estas opciones:
 
-- **Install SandFly**, con **Stable release** o **Development build**. Activada de forma predeterminada.
-- **Remove a newer installed version**: necesaria para cambiar de una compilación de desarrollo a la versión estable. Borra la configuración y los archivos descargados de SandFly; para conservar la configuración, expórtala antes. Consulta [](#profiles-export).
-- **Grant adb permissions**: otorga los permisos que Android da solo mediante adb, como cambiar la configuración segura. Activada de forma predeterminada. Consulta [](#updates-adb).
-- **Turn on SandFly and turn off other screen readers**.
+- **Instalar SandFly**, con **Versión estable** o **Compilación de desarrollo**. Activada de forma predeterminada.
+- **Quitar una versión instalada más reciente**: necesaria para cambiar de una compilación de desarrollo a la versión estable. Borra la configuración y los archivos descargados de SandFly; para conservar la configuración, expórtala antes. Consulta [](#profiles-export).
+- **Otorgar permisos de adb**: otorga los permisos que Android da solo mediante adb, como cambiar la configuración segura. Activada de forma predeterminada. Consulta [](#updates-adb).
+- **Activar SandFly y desactivar otros lectores de pantalla**.
 - **Aparecer como instalado desde Google Play**. Consulta [](#updates-play-installer).
-- **Volume keys shortcut**: **Unchanged**, el valor predeterminado, **SandFly** o **Shortcut Menu**, que instala Shortcut Menu, un menú que activa y desactiva lectores de pantalla.
-- **Turn off USB debugging** y **Turn off Developer options** cuando termina la instalación. Activadas de forma predeterminada.
+- **Atajo de las teclas de volumen**: **Sin cambios**, el valor predeterminado, **SandFly** o **Shortcut Menu**, que instala Shortcut Menu, un menú que activa y desactiva lectores de pantalla.
+- **Desactivar la depuración por USB** y **Desactivar las opciones para desarrolladores** cuando termina la instalación. Activadas de forma predeterminada.
 
-Elige **Connect and install** y luego permite la depuración por USB en el teléfono.
+Elige **Conectar e instalar** y luego permite la depuración por USB en el teléfono.
 
 ### Activar SandFly {#getting-started-turn-on}
 

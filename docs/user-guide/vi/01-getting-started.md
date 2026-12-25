@@ -32,17 +32,17 @@ Lưu ý: Trên Android 13 trở lên, Android có thể chặn các dịch vụ 
 
 #### Cài đặt từ máy tính {#getting-started-install-computer}
 
-Trang [sandfly.dev/install](https://sandfly.dev/install) cài đặt SandFly qua cáp USB từ Chrome hoặc Edge trên máy tính, hoặc từ Chrome trên một điện thoại Android khác có bộ chuyển đổi USB OTG. Trang này cần bật **Gỡ lỗi qua USB** trong **Tùy chọn cho nhà phát triển** trên điện thoại; trang liệt kê các bước. Trang có các tùy chọn sau:
+Trang [sandfly.dev/install](https://sandfly.dev/install) cài đặt SandFly qua cáp USB từ Chrome hoặc Edge trên máy tính, hoặc từ Chrome trên một điện thoại Android khác có bộ chuyển đổi USB OTG. Trang này cần bật **Gỡ lỗi qua USB** trong **Tùy chọn cho nhà phát triển** trên điện thoại; trang liệt kê các bước. Trang hiển thị bằng ngôn ngữ của trình duyệt; để dùng ngôn ngữ khác, hãy chọn ngôn ngữ đó trong **Ngôn ngữ** rồi chọn **Đổi ngôn ngữ**. Trang có các tùy chọn sau:
 
-- **Install SandFly**, với **Stable release** hoặc **Development build**. Bật theo mặc định.
-- **Remove a newer installed version**: cần thiết để chuyển từ bản dựng phát triển sang bản phát hành ổn định. Tùy chọn này xóa chế độ cài đặt và các tệp đã tải xuống của SandFly; để giữ chế độ cài đặt, hãy xuất chế độ cài đặt trước. Xem [](#profiles-export).
-- **Grant adb permissions**: cấp các quyền mà Android chỉ cấp qua adb, chẳng hạn như thay đổi chế độ cài đặt bảo mật. Bật theo mặc định. Xem [](#updates-adb).
-- **Turn on SandFly and turn off other screen readers**.
-- **Appear installed from Google Play**. Xem [](#updates-play-installer).
-- **Volume keys shortcut**: **Unchanged** (mặc định), **SandFly**, hoặc **Shortcut Menu**. **Shortcut Menu** cài đặt Shortcut Menu, một trình đơn bật và tắt trình đọc màn hình.
-- **Turn off USB debugging** và **Turn off Developer options** khi cài đặt xong. Bật theo mặc định.
+- **Cài đặt SandFly**, với **Bản phát hành ổn định** hoặc **Bản dựng phát triển**. Bật theo mặc định.
+- **Gỡ phiên bản mới hơn đã cài đặt**: cần thiết để chuyển từ bản dựng phát triển sang bản phát hành ổn định. Tùy chọn này xóa chế độ cài đặt và các tệp đã tải xuống của SandFly; để giữ chế độ cài đặt, hãy xuất chế độ cài đặt trước. Xem [](#profiles-export).
+- **Cấp quyền adb**: cấp các quyền mà Android chỉ cấp qua adb, chẳng hạn như thay đổi chế độ cài đặt bảo mật. Bật theo mặc định. Xem [](#updates-adb).
+- **Bật SandFly và tắt các trình đọc màn hình khác**.
+- **Hiển thị là được cài đặt từ Google Play**. Xem [](#updates-play-installer).
+- **Phím tắt phím âm lượng**: **Không thay đổi** (mặc định), **SandFly**, hoặc **Shortcut Menu**. **Shortcut Menu** cài đặt Shortcut Menu, một trình đơn bật và tắt trình đọc màn hình.
+- **Tắt Gỡ lỗi qua USB** và **Tắt Tùy chọn cho nhà phát triển** khi cài đặt xong. Bật theo mặc định.
 
-Chọn **Connect and install**, sau đó cho phép gỡ lỗi qua USB trên điện thoại.
+Chọn **Kết nối và cài đặt**, sau đó cho phép gỡ lỗi qua USB trên điện thoại.
 
 ### Bật SandFly {#getting-started-turn-on}
 

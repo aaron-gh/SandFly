@@ -32,7 +32,7 @@ Note: On Android 13 and later, Android can block accessibility services that wer
 
 #### Install from a computer {#getting-started-install-computer}
 
-The page [sandfly.dev/install](https://sandfly.dev/install) installs SandFly over a USB cable from Chrome or Edge on a computer, or from Chrome on another Android phone with a USB OTG adapter. It needs **USB debugging** on in **Developer options** on the phone; the page lists the steps. The page has these options:
+The page [sandfly.dev/install](https://sandfly.dev/install) installs SandFly over a USB cable from Chrome or Edge on a computer, or from Chrome on another Android phone with a USB OTG adapter. It needs **USB debugging** on in **Developer options** on the phone; the page lists the steps. The page is in the browser's language; to use another, choose it in **Language** and select **Change language**. The page has these options:
 
 - **Install SandFly**, with **Stable release** or **Development build**. On by default.
 - **Remove a newer installed version**: needed to change from a development build to the stable release. It deletes the settings and downloaded files of SandFly; to keep the settings, export them first. See [](#profiles-export).
