@@ -107,7 +107,7 @@ constructor(
           return -1
         }
         if (trimmedLength(end) > 0) return end
-      } else if (c == '.' || c == '!' || c == '?') {
+      } else if (c in SENTENCE_ENDS) {
         val end = consumeClosing(i + 1)
         if (end >= len) {
           // Whether it ends a sentence depends on what follows.
@@ -185,6 +185,9 @@ constructor(
     private const val MAX_SENTENCE_CHARS = 600
     private const val MAX_WORD_LOOKBACK = 32
     private const val MAX_ABBREVIATION = 6
+    // These end a sentence when a space follows. The danda and double danda end one in Hindi and
+    // other Indian languages, and the last two are the Urdu full stop and Arabic question mark.
+    private const val SENTENCE_ENDS = ".!?\u0964\u0965\u06d4\u061f"
     private const val CJK_SENTENCE_ENDS = "。！？"
     private const val CLOSING_CHARS = "\"')]}»”’"
     private val ABBREVIATIONS =
