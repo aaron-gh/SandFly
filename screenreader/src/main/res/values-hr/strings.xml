@@ -3298,6 +3298,7 @@
     <string name="directory_error_removed">SandFly je uklonio ovu stavku iz kataloga.</string>
     <string name="directory_error_version">Verzija mora biti viša od <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Isto kao <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> u katalogu.</string>
+    <string name="directory_error_rights">Nije preneseno. Prijenosi moraju poštovati uvjete prijenosa: svaka datoteka u prijenosu mora biti vaša, a ovaj sadrži datoteke koje nisu vaše. Ovom je računu dodano upozorenje.</string>
     <string name="directory_error_large">Datoteka je prevelika.</string>
     <string name="directory_error_invalid">Ne može se prenijeti: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Pretraživanje</string>

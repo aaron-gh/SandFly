@@ -3296,6 +3296,7 @@
     <string name="directory_error_removed">SandFly ha rimosso questo elemento dalla directory.</string>
     <string name="directory_error_version">La versione deve essere superiore a <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Uguale a <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> nella directory.</string>
+    <string name="directory_error_rights">Non caricato. I caricamenti devono rispettare le condizioni di caricamento: ogni file di un caricamento deve essere tuo, e questo contiene file che non sono tuoi. È stato aggiunto un avviso a questo account.</string>
     <string name="directory_error_large">Il file è troppo grande.</string>
     <string name="directory_error_invalid">Impossibile caricare: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Cerca</string>

@@ -15,6 +15,7 @@
     <string name="directory_error_removed">SandFly menghapus item ini dari direktori.</string>
     <string name="directory_error_version">Versi harus lebih tinggi dari <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Sama dengan <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> di direktori.</string>
+    <string name="directory_error_rights">Tidak diunggah. Unggahan harus mengikuti ketentuan unggahan: Anda harus memiliki setiap file dalam unggahan, dan unggahan ini berisi file yang bukan milik Anda. Peringatan telah ditambahkan ke akun ini.</string>
     <string name="directory_error_large">File terlalu besar.</string>
     <string name="directory_error_invalid">Tidak dapat diunggah: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Telusuri</string>

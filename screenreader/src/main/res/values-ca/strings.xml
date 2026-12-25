@@ -3287,6 +3287,7 @@
     <string name="directory_error_removed">SandFly ha retirat aquest element del directori.</string>
     <string name="directory_error_version">La versió ha de ser superior a <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Igual que <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> del directori.</string>
+    <string name="directory_error_rights">No s\'ha penjat. Les càrregues han de complir les condicions de càrrega: has de ser propietari de cada fitxer d\'una càrrega, i aquesta conté fitxers que no són teus. S\'ha afegit un avís a aquest compte.</string>
     <string name="directory_error_large">El fitxer és massa gran.</string>
     <string name="directory_error_invalid">No es pot penjar: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Cerca</string>

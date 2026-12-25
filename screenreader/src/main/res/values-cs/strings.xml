@@ -3123,6 +3123,7 @@
     <string name="directory_error_removed">SandFly tuto položku z katalogu odstranil.</string>
     <string name="directory_error_version">Verze musí být vyšší než <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Stejné jako <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> v katalogu.</string>
+    <string name="directory_error_rights">Nenahráno. Nahrávání musí dodržovat podmínky nahrávání: musíte vlastnit každý soubor v nahrávaném obsahu a tento obsahuje soubory, které nevlastníte. K tomuto účtu bylo přidáno varování.</string>
     <string name="directory_error_large">Soubor je příliš velký.</string>
     <string name="directory_error_invalid">Nelze nahrát: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Hledat</string>

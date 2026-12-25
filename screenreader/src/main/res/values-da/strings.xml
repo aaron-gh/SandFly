@@ -3271,6 +3271,7 @@
     <string name="directory_error_removed">SandFly har fjernet dette element fra kataloget.</string>
     <string name="directory_error_version">Versionen skal være højere end <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Det samme som <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> i kataloget.</string>
+    <string name="directory_error_rights">Ikke uploadet. Uploads skal følge uploadbetingelserne: du skal eje alle filer i en upload, og denne indeholder filer, som du ikke ejer. Der er tilføjet en advarsel til denne konto.</string>
     <string name="directory_error_large">Filen er for stor.</string>
     <string name="directory_error_invalid">Kan ikke uploades: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Søg</string>

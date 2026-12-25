@@ -3271,6 +3271,7 @@
     <string name="directory_error_removed">SandFly eemaldas selle üksuse kataloogist.</string>
     <string name="directory_error_version">Versioon peab olema kõrgem kui <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Sama mis kataloogis olev üksus: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>.</string>
+    <string name="directory_error_rights">Üles ei laaditud. Üleslaadimised peavad järgima üleslaadimise tingimusi: iga üleslaaditav fail peab kuuluma teile, kuid see sisaldab faile, mis teile ei kuulu. Sellele kontole lisati hoiatus.</string>
     <string name="directory_error_large">Fail on liiga suur.</string>
     <string name="directory_error_invalid">Ei saa üles laadida: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Otsi</string>

@@ -3280,6 +3280,7 @@
     <string name="directory_error_removed">SandFly e hoqi këtë artikull nga direktoria.</string>
     <string name="directory_error_version">Versioni duhet të jetë më i lartë se <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Njëlloj si <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> në direktori.</string>
+    <string name="directory_error_rights">Nuk u ngarkua. Ngarkimet duhet të ndjekin kushtet e ngarkimit: çdo skedar në një ngarkim duhet të jetë yti, dhe ky përmban skedarë që nuk janë të tutë. Në këtë llogari u shtua një paralajmërim.</string>
     <string name="directory_error_large">Skedari është shumë i madh.</string>
     <string name="directory_error_invalid">Nuk mund të ngarkohet: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Kërko</string>

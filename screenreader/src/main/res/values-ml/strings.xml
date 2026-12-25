@@ -3280,6 +3280,7 @@
     <string name="directory_error_removed">SandFly ഈ ഇനം ഡയറക്ടറിയിൽ നിന്ന് നീക്കം ചെയ്തു.</string>
     <string name="directory_error_version">പതിപ്പ് <xliff:g id="version" example="1.2">%1$s</xliff:g> എന്നതിനേക്കാൾ ഉയർന്നതായിരിക്കണം.</string>
     <string name="directory_error_duplicate">ഡയറക്ടറിയിലെ <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> എന്നതിന് സമാനമാണ്.</string>
+    <string name="directory_error_rights">അപ്‌ലോഡ് ചെയ്തില്ല. അപ്‌ലോഡുകൾ അപ്‌ലോഡ് നിബന്ധനകൾ പാലിക്കണം: അപ്‌ലോഡിലെ ഓരോ ഫയലും നിങ്ങളുടേതായിരിക്കണം, എന്നാൽ ഇതിൽ നിങ്ങളുടേതല്ലാത്ത ഫയലുകളുണ്ട്. ഈ അക്കൗണ്ടിൽ ഒരു മുന്നറിയിപ്പ് ചേർത്തു.</string>
     <string name="directory_error_large">ഫയൽ വളരെ വലുതാണ്.</string>
     <string name="directory_error_invalid">അപ്‌ലോഡ് ചെയ്യാനാകില്ല: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">തിരയുക</string>

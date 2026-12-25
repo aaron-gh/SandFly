@@ -3280,6 +3280,7 @@
     <string name="directory_error_removed">SandFly бұл элементті каталогтан алып тастады.</string>
     <string name="directory_error_version">Нұсқа <xliff:g id="version" example="1.2">%1$s</xliff:g> нұсқасынан жоғары болуы керек.</string>
     <string name="directory_error_duplicate">Каталогтағы <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> элементімен бірдей.</string>
+    <string name="directory_error_rights">Жүктеп салынбады. Жүктеп салулар жүктеп салу шарттарына сай болуы керек: жүктеп салудағы әр файл сізге тиесілі болуы керек, ал мұнда сізге тиесілі емес файлдар бар. Бұл тіркелгіге ескерту қосылды.</string>
     <string name="directory_error_large">Файл тым үлкен.</string>
     <string name="directory_error_invalid">Жүктеп салу мүмкін емес: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Іздеу</string>

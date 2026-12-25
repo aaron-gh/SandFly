@@ -3266,6 +3266,7 @@
     <string name="directory_error_removed">SandFly telah mengalih keluar item ini daripada direktori.</string>
     <string name="directory_error_version">Versi mestilah lebih tinggi daripada <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Sama dengan <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> dalam direktori.</string>
+    <string name="directory_error_rights">Tidak dimuat naik. Muat naik mesti mematuhi syarat muat naik: anda mesti memiliki setiap fail dalam muat naik, dan muat naik ini mengandungi fail yang bukan milik anda. Amaran telah ditambahkan pada akaun ini.</string>
     <string name="directory_error_large">Fail terlalu besar.</string>
     <string name="directory_error_invalid">Tidak boleh dimuat naik: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Cari</string>

@@ -3314,6 +3314,7 @@
     <string name="directory_error_removed">SandFly выдаліў гэты элемент з каталога.</string>
     <string name="directory_error_version">Версія павінна быць вышэйшая за <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Супадае з <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> у каталогу.</string>
+    <string name="directory_error_rights">Не запампавана. Запампоўкі павінны адпавядаць умовам запампоўкі: кожны файл у запампоўцы павінен належаць вам, а гэтая змяшчае файлы, якія вам не належаць. Да гэтага ўліковага запісу дададзена папярэджанне.</string>
     <string name="directory_error_large">Файл занадта вялікі.</string>
     <string name="directory_error_invalid">Немагчыма запампаваць: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Пошук</string>

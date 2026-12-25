@@ -3277,6 +3277,7 @@
     <string name="directory_error_removed">SandFlyএ এই বস্তুটো ডিৰেক্টৰিৰ পৰা আঁতৰাইছে।</string>
     <string name="directory_error_version">সংস্কৰণটো <xliff:g id="version" example="1.2">%1$s</xliff:g>তকৈ ওপৰৰ হ’ব লাগিব।</string>
     <string name="directory_error_duplicate">ডিৰেক্টৰিত থকা <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>ৰ সৈতে একে।</string>
+    <string name="directory_error_rights">আপল’ড কৰা নহ’ল। আপল’ডে আপল’ডৰ চৰ্তাৱলী মানিব লাগিব: আপল’ডৰ প্ৰতিটো ফাইলৰ মালিক আপুনি হ’ব লাগিব, আৰু এইটোত আপোনাৰ মালিকানা নথকা ফাইল আছে। এই একাউণ্টত এটা সতৰ্কবাণী যোগ কৰা হ’ল।</string>
     <string name="directory_error_large">ফাইলটো অতি ডাঙৰ।</string>
     <string name="directory_error_invalid">আপল’ড কৰিব নোৱাৰি: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">সন্ধান কৰক</string>

@@ -3300,6 +3300,7 @@
     <string name="directory_error_removed">O SandFly removeu este item do diretório.</string>
     <string name="directory_error_version">A versão tem de ser maior que <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Igual a <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> no diretório.</string>
+    <string name="directory_error_rights">Não enviado. Os envios têm de cumprir os termos de envio: tem de ser o proprietário de cada ficheiro de um envio, e este contém ficheiros que não lhe pertencem. Foi adicionado um aviso a esta conta.</string>
     <string name="directory_error_large">O ficheiro é demasiado grande.</string>
     <string name="directory_error_invalid">Não é possível enviar: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Pesquisar</string>

@@ -3280,6 +3280,7 @@
     <string name="directory_error_removed">SandFly bu elementni katalogdan olib tashladi.</string>
     <string name="directory_error_version">Versiya <xliff:g id="version" example="1.2">%1$s</xliff:g> dan yuqori boʻlishi kerak.</string>
     <string name="directory_error_duplicate">Katalogdagi <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> bilan bir xil.</string>
+    <string name="directory_error_rights">Yuklanmadi. Yuklamalar yuklash shartlariga mos boʻlishi kerak: yuklamadagi har bir fayl sizga tegishli boʻlishi kerak, bu yuklamada esa sizga tegishli boʻlmagan fayllar bor. Bu hisobga ogohlantirish qoʻshildi.</string>
     <string name="directory_error_large">Fayl juda katta.</string>
     <string name="directory_error_invalid">Yuklab boʻlmaydi: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Qidiruv</string>

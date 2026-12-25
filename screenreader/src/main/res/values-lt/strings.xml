@@ -3316,6 +3316,7 @@
     <string name="directory_error_removed">SandFly pašalino šį elementą iš katalogo.</string>
     <string name="directory_error_version">Versija turi būti aukštesnė nei <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Toks pats kaip kataloge esantis elementas <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>.</string>
+    <string name="directory_error_rights">Neįkelta. Įkėlimai turi atitikti įkėlimo sąlygas: kiekvienas įkeliamas failas turi priklausyti jums, o šiame yra failų, kurie jums nepriklauso. Šiai paskyrai pridėtas įspėjimas.</string>
     <string name="directory_error_large">Failas per didelis.</string>
     <string name="directory_error_invalid">Negalima įkelti: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Ieškoti</string>

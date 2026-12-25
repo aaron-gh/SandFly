@@ -3266,6 +3266,7 @@
     <string name="directory_error_removed">SandFly ເອົາລາຍການນີ້ອອກຈາກໄດເຣັກທໍຣີແລ້ວ.</string>
     <string name="directory_error_version">ເວີຊັນຕ້ອງສູງກວ່າ <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">ຄືກັນກັບ <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ໃນໄດເຣັກທໍຣີ.</string>
+    <string name="directory_error_rights">ບໍ່ໄດ້ອັບໂຫຼດ. ການອັບໂຫຼດຕ້ອງປະຕິບັດຕາມເງື່ອນໄຂການອັບໂຫຼດ: ທ່ານຕ້ອງເປັນເຈົ້າຂອງທຸກໄຟລ໌ໃນການອັບໂຫຼດ ແລະ ອັນນີ້ມີໄຟລ໌ທີ່ບໍ່ແມ່ນຂອງທ່ານ. ໄດ້ເພີ່ມຄຳເຕືອນໃສ່ບັນຊີນີ້ແລ້ວ.</string>
     <string name="directory_error_large">ໄຟລ໌ໃຫຍ່ເກີນໄປ.</string>
     <string name="directory_error_invalid">ອັບໂຫຼດບໍ່ໄດ້: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">ຊອກຫາ</string>

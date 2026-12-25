@@ -3266,6 +3266,7 @@
     <string name="directory_error_removed">SandFly에서 이 항목을 디렉터리에서 삭제했습니다.</string>
     <string name="directory_error_version">버전은 <xliff:g id="version" example="1.2">%1$s</xliff:g>보다 높아야 합니다.</string>
     <string name="directory_error_duplicate">디렉터리의 <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>과(와) 같습니다.</string>
+    <string name="directory_error_rights">업로드되지 않았습니다. 업로드는 업로드 약관을 따라야 합니다. 업로드에 포함된 모든 파일을 소유하고 있어야 하는데, 이 업로드에는 소유하지 않은 파일이 있습니다. 이 계정에 경고가 추가되었습니다.</string>
     <string name="directory_error_large">파일이 너무 큽니다.</string>
     <string name="directory_error_invalid">업로드할 수 없음: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">검색</string>

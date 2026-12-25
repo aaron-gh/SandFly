@@ -3298,6 +3298,7 @@
     <string name="directory_error_removed">SandFly a eliminat acest element din catalog.</string>
     <string name="directory_error_version">Versiunea trebuie să fie mai mare decât <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Identic cu <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> din catalog.</string>
+    <string name="directory_error_rights">Nu s-a încărcat. Încărcările trebuie să respecte condițiile de încărcare: fiecare fișier dintr-o încărcare trebuie să îți aparțină, iar aceasta conține fișiere care nu îți aparțin. La acest cont a fost adăugat un avertisment.</string>
     <string name="directory_error_large">Fișierul este prea mare.</string>
     <string name="directory_error_invalid">Nu poate fi încărcat: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Caută</string>

@@ -3266,6 +3266,7 @@
     <string name="directory_error_removed">SandFly បានដកធាតុនេះចេញពីបញ្ជីឈ្មោះ។</string>
     <string name="directory_error_version">កំណែត្រូវតែខ្ពស់ជាង <xliff:g id="version" example="1.2">%1$s</xliff:g>។</string>
     <string name="directory_error_duplicate">ដូចគ្នានឹង <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ក្នុងបញ្ជីឈ្មោះ។</string>
+    <string name="directory_error_rights">មិនបានបង្ហោះទេ។ ការបង្ហោះត្រូវតែអនុវត្តតាមលក្ខខណ្ឌនៃការបង្ហោះ៖ អ្នកត្រូវតែជាម្ចាស់ឯកសារនីមួយៗក្នុងការបង្ហោះ ហើយការបង្ហោះនេះមានឯកសារដែលមិនមែនជារបស់អ្នក។ ការព្រមានមួយត្រូវបានបន្ថែមទៅគណនីនេះ។</string>
     <string name="directory_error_large">ឯកសារធំពេក។</string>
     <string name="directory_error_invalid">មិនអាចបង្ហោះបានទេ៖ <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">ស្វែងរក</string>

@@ -3271,6 +3271,7 @@
     <string name="directory_error_removed">SandFly het hierdie item uit die gids verwyder.</string>
     <string name="directory_error_version">Die weergawe moet hoër as <xliff:g id="version" example="1.2">%1$s</xliff:g> wees.</string>
     <string name="directory_error_duplicate">Dieselfde as <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> in die gids.</string>
+    <string name="directory_error_rights">Nie opgelaai nie. Oplaaie moet die oplaaivoorwaardes volg: jy moet elke lêer in \'n oplaai besit, en hierdie een bevat lêers wat jy nie besit nie. \'n Waarskuwing is by hierdie rekening gevoeg.</string>
     <string name="directory_error_large">Die lêer is te groot.</string>
     <string name="directory_error_invalid">Kan nie opgelaai word nie: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Soek</string>

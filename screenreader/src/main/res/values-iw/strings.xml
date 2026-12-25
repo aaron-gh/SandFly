@@ -3298,6 +3298,7 @@
     <string name="directory_error_removed">SandFly הסיר את הפריט הזה מהספרייה.</string>
     <string name="directory_error_version">הגרסה חייבת להיות גבוהה מ-<xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">זהה ל-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> שבספרייה.</string>
+    <string name="directory_error_rights">לא הועלה. העלאות חייבות לעמוד בתנאי ההעלאה: כל קובץ בהעלאה חייב להיות בבעלותך, וההעלאה הזו כוללת קבצים שאינם בבעלותך. נוספה אזהרה לחשבון הזה.</string>
     <string name="directory_error_large">הקובץ גדול מדי.</string>
     <string name="directory_error_invalid">לא ניתן להעלות: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">חיפוש</string>

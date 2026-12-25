@@ -15,6 +15,7 @@
     <string name="directory_error_removed">SandFly usunął tę pozycję z katalogu.</string>
     <string name="directory_error_version">Numer wersji musi być wyższy niż <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">W katalogu jest już taka sama pozycja pod nazwą „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”.</string>
+    <string name="directory_error_rights">Nie opublikowano. Publikowane treści muszą być zgodne z warunkami publikowania: każdy plik w publikacji musi należeć do Ciebie, a ta zawiera pliki, które do Ciebie nie należą. Do tego konta dodano ostrzeżenie.</string>
     <string name="directory_error_large">Plik jest za duży.</string>
     <string name="directory_error_invalid">Nie można opublikować pliku. <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Szukaj</string>

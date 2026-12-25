@@ -3271,6 +3271,7 @@
     <string name="directory_error_removed">SandFly ఈ అంశాన్ని డైరెక్టరీ నుండి తీసివేసింది.</string>
     <string name="directory_error_version">వెర్షన్ <xliff:g id="version" example="1.2">%1$s</xliff:g> కంటే ఎక్కువగా ఉండాలి.</string>
     <string name="directory_error_duplicate">డైరెక్టరీలోని <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>తో సమానంగా ఉంది.</string>
+    <string name="directory_error_rights">అప్‌లోడ్ కాలేదు. అప్‌లోడ్‌లు అప్‌లోడ్ నిబంధనలను పాటించాలి: అప్‌లోడ్‌లోని ప్రతి ఫైల్ మీదై ఉండాలి, కానీ ఇందులో మీవి కాని ఫైల్‌లు ఉన్నాయి. ఈ ఖాతాకు ఒక హెచ్చరిక జోడించబడింది.</string>
     <string name="directory_error_large">ఫైల్ చాలా పెద్దదిగా ఉంది.</string>
     <string name="directory_error_invalid">అప్‌లోడ్ చేయలేము: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">వెతుకు</string>

@@ -3280,6 +3280,7 @@
     <string name="directory_error_removed">SandFly fjarlægði þetta atriði úr safninu.</string>
     <string name="directory_error_version">Útgáfan verður að vera hærri en <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Eins og <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> í safninu.</string>
+    <string name="directory_error_rights">Ekki hlaðið upp. Upphleðslur verða að fylgja skilmálum um upphleðslu: þú verður að eiga hverja skrá í upphleðslu, og þessi inniheldur skrár sem þú átt ekki. Viðvörun var bætt við þennan reikning.</string>
     <string name="directory_error_large">Skráin er of stór.</string>
     <string name="directory_error_invalid">Ekki hægt að hlaða upp: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Leita</string>
