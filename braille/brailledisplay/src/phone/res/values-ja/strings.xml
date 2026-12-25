@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">画面の点字出力: オフ</string>
     <string name="pref_secondary_output_code_title">第 2 点字表</string>
     <string name="pref_secondary_output_code_none">なし</string>
+    <string name="bd_preference_key_learning_mode_title">点字ディスプレイのコマンドを練習</string>
+    <string name="bd_preference_key_learning_mode_summary_active">点字ディスプレイで使用できるコマンドを確認します</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">コマンドを確認するには点字ディスプレイを接続してください</string>
+    <string name="bd_learning_mode_instructions">点字ディスプレイのキーを押すと、その機能が読み上げられます。終了するには、Ctrl+W または Esc を押します。</string>
+    <string name="bd_learning_mode_outro_message">学習モードを終了しています</string>
+    <string name="bd_learning_mode_no_display_found">ディスプレイが見つからないため、学習モードを終了しています。点字ディスプレイを接続して、学習モードをもう一度起動してください。</string>
+    <string name="display_access_channel">点字ディスプレイを使用するアプリ</string>
+    <string name="display_access_ask_title"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> に点字ディスプレイの使用を許可しますか？</string>
+    <string name="display_access_ask_text">許可するまで、ディスプレイは SandFly が使用します。</string>
+    <string name="display_access_warning"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> が点字ディスプレイを使用している間、ディスプレイで押されたすべてのキー（入力内容を含む）がこのアプリに送られ、セルにはアプリが選んだ内容が表示されます。その間、SandFly はディスプレイを使用しません。信頼できるアプリのみを許可してください。</string>
+    <string name="display_access_allow">許可</string>
+    <string name="display_access_deny">許可しない</string>
+    <string name="display_access_apps_title">点字ディスプレイを使用するアプリ</string>
+    <string name="display_access_apps_summary">許可したアプリは、アプリ独自の BRLTTY で点字ディスプレイを使用できます。アプリが使用している間、SandFly はディスプレイを使用せず、ディスプレイで押されたすべてのキーがアプリに送られます。</string>
+    <string name="display_access_apps_none">点字ディスプレイを使用できるアプリはありません。</string>
+    <string name="pref_bd_math_code_title">数式の点字コード</string>
+    <string name="pref_bd_latex_as_math_title">LaTeX を数式として表示</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB 技術表記</string>
+    <string name="pref_bd_following_items_title">複数行ディスプレイに後続の項目を表示</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad のグラフィック領域</string>
+    <string name="pref_bd_graphic_area_text_title">テキスト</string>
+    <string name="pref_bd_graphic_area_focused_image_title">フォーカス中の項目の画像</string>
 </resources>

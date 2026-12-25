@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Ātra vilkšana šurpu turpu</string>
     <string name="gesture_trainer_try_gesture">Izmēģināt žestu</string>
     <string name="gesture_trainer_advice_tap_hold">Pirksti pēdējā pieskārienā tiek pacelti par agru. Īsāka iestatījuma <xliff:g id="setting">%1$s</xliff:g> vērtība ļauj īsāku turēšanu.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Pirksti pieskārās abās ekrāna pusēs.</string>
+    <string name="gesture_trainer_group_hold_zones">Turēt pusē vai ceturtdaļā, pēc tam žests</string>
+    <string name="gesture_trainer_zone_top_half">augšējā pusē</string>
+    <string name="gesture_trainer_zone_bottom_half">apakšējā pusē</string>
+    <string name="gesture_trainer_zone_left_half">kreisajā pusē</string>
+    <string name="gesture_trainer_zone_right_half">labajā pusē</string>
+    <string name="gesture_trainer_zone_top_left_quarter">augšējā kreisajā ceturtdaļā</string>
+    <string name="gesture_trainer_zone_top_right_quarter">augšējā labajā ceturtdaļā</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">apakšējā kreisajā ceturtdaļā</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">apakšējā labajā ceturtdaļā</string>
+    <string name="gesture_trainer_how_hold_start">Turiet vienu pirkstu uz ekrāna, tālāk no malām, un nekustiniet to. Pēc vismaz <xliff:g id="ms">%1$d</xliff:g> ms, kamēr tas paliek uz ekrāna, veiciet pārējo žestu ar citiem pirkstiem.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Turiet vienu pirkstu ekrāna <xliff:g id="zone">%1$s</xliff:g>, tālāk no malām, un nekustiniet to. Pēc vismaz <xliff:g id="ms">%2$d</xliff:g> ms, kamēr tas paliek uz ekrāna, veiciet pārējo žestu ar citiem pirkstiem.</string>
+    <string name="gesture_trainer_how_hold_end">Turēto pirkstu paceliet pēdējo.</string>
+    <string name="gesture_trainer_how_hold_swipe">Velciet <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="direction">%2$s</xliff:g> taisnā līnijā vismaz <xliff:g id="mm">%3$d</xliff:g> mm, tad paceliet.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Velciet <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="first">%2$s</xliff:g> apmēram 2 cm, tad nepaceļot velciet taisni atpakaļ <xliff:g id="second">%3$s</xliff:g> apmēram 2 cm un paceliet.</string>
+    <string name="gesture_trainer_how_hold_edge">Novietojiet vienu pirkstu gar <xliff:g id="edge">%1$s</xliff:g>, ne tālāk kā <xliff:g id="edge_width">%2$d</xliff:g> mm no tās, un velciet <xliff:g id="direction">%3$s</xliff:g> ekrānā vismaz <xliff:g id="mm">%4$d</xliff:g> mm, tad paceliet.</string>
+    <string name="gesture_trainer_how_hold_along">Novietojiet vienu pirkstu ne tālāk kā <xliff:g id="edge_width">%2$d</xliff:g> mm no malas un velciet <xliff:g id="direction">%3$s</xliff:g> gar <xliff:g id="edge">%1$s</xliff:g> vismaz <xliff:g id="mm">%4$d</xliff:g> mm, tad paceliet.</string>
+    <string name="gesture_trainer_how_hold_corner">Pieskarieties <xliff:g id="taps">%1$s</xliff:g> ar vienu pirkstu ekrāna <xliff:g id="corner">%2$s</xliff:g> stūrī, ne tālāk kā <xliff:g id="size">%3$d</xliff:g> mm no abām malām, un ātri paceliet.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Pārējie pirksti pieskārās <xliff:g id="ms">%1$d</xliff:g> ms pēc turētā pirksta, bet turētajam pirkstam vispirms jābūt uz ekrāna vismaz <xliff:g id="limit">%2$d</xliff:g> ms.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Novietojiet pirmo pirkstu un brīdi pagaidiet, pirms pārējie pirksti pieskaras ekrānam.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Turētais pirksts tika pacelts, pirms pārējie pirksti pabeidza žestu.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Turiet pirmo pirkstu uz ekrāna, līdz pārējie pirksti ir veikuši visu žestu un pacelti.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Pirksti bez turētā: <xliff:g id="fingers">%1$d</xliff:g>, nevis <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Turētais pirksts bija <xliff:g id="zone">%1$s</xliff:g>, bet šajā vingrinājumā tas jātur <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Novietojiet turēto pirkstu labi vingrinājumā nosauktās puses vai ceturtdaļas iekšienē, tālāk no ekrāna vidus.</string>
+    <string name="gesture_trainer_measure_hold_first">turētais pirksts uz ekrāna <xliff:g id="ms">%1$d</xliff:g> ms pirms pārējiem</string>
 </resources>

@@ -14,6 +14,8 @@ Niektóre funkcje wymagają nowszego Androida albo dostępu przez [Shizuku lub r
 
 Na [stronie wydań SandFly](https://github.com/aaron-gh/SandFly/releases/latest) znajdziesz `sandfly.apk` dla telefonów, tabletów i telewizorów oraz `sandfly-wear.apk` dla zegarków.
 
+Wersje deweloperskie i wydania nowsze niż 0.8.0 mają też mniejszy plik APK dla każdego typu procesora (ABI): `sandfly-arm64-v8a.apk`, `sandfly-armeabi-v7a.apk` i `sandfly-x86_64.apk`, a dla zegarków `sandfly-wear-` z tymi samymi nazwami. Większość telefonów używa arm64-v8a. Plik APK dla innego ABI się nie zainstaluje.
+
 Na telefonie lub tablecie wykonaj te kroki.
 
 1. Otwórz w przeglądarce [najnowsze wydanie](https://github.com/aaron-gh/SandFly/releases/latest).
@@ -25,6 +27,20 @@ Na telefonie lub tablecie wykonaj te kroki.
 SandFly to osobna aplikacja z własnymi ustawieniami. Możesz ją zainstalować obok innego czytnika. Kolejne [aktualizacje](#updates) zainstalujesz już z poziomu SandFly.
 
 Uwaga: Android 13 i nowsze mogą blokować usługi ułatwień dostępu zainstalowane z przeglądarki lub menedżera plików. Jeśli nie da się włączyć SandFly w ustawieniach ułatwień dostępu, otwórz informacje o aplikacji SandFly w ustawieniach Androida. Otwórz menu **Więcej** i wybierz **Zezwól na ograniczone ustawienia**. Nazwy opcji mogą się różnić zależnie od telefonu.
+
+#### Zainstaluj z komputera {#getting-started-install-computer}
+
+Strona [sandfly.dev/install](https://sandfly.dev/install) instaluje SandFly przez kabel USB z przeglądarki Chrome lub Edge na komputerze albo z Chrome na innym telefonie z Androidem przez przejściówkę USB OTG. Na telefonie musi być włączone **Debugowanie USB** w **Opcjach programisty**; kroki są opisane na stronie. Strona ma te opcje:
+
+- **Install SandFly**, z wyborem **Stable release** lub **Development build**. Domyślnie włączona.
+- **Remove a newer installed version**: potrzebna, aby przejść z wersji deweloperskiej na wydanie stabilne. Usuwa ustawienia i pobrane pliki SandFly; aby zachować ustawienia, najpierw je wyeksportuj. Zobacz [](#profiles-export).
+- **Grant adb permissions**: przyznaje uprawnienia, które Android daje tylko przez adb, na przykład do zmiany ustawień systemowych. Domyślnie włączona. Zobacz [](#updates-adb).
+- **Turn on SandFly and turn off other screen readers**.
+- **Appear installed from Google Play**. Zobacz [](#updates-play-installer).
+- **Volume keys shortcut**: **Unchanged** (domyślnie), **SandFly** lub **Shortcut Menu**. **Shortcut Menu** instaluje aplikację Shortcut Menu, czyli menu, które włącza i wyłącza czytniki ekranu.
+- **Turn off USB debugging** i **Turn off Developer options** po zakończeniu instalacji. Domyślnie włączone.
+
+Wybierz **Connect and install**, a potem zezwól na debugowanie USB na telefonie.
 
 ### Włącz SandFly {#getting-started-turn-on}
 
@@ -39,7 +55,7 @@ Usłyszysz „SandFly włączony”. Przy [pierwszym uruchomieniu](#getting-star
 
 #### Włączaj i wyłączaj SandFly skrótem dostępności {#getting-started-shortcut}
 
-W ustawieniach Androida otwórz **Ułatwienia dostępu** > **SandFly** i włącz skrót dostępności. Android może pozwolić na przykład na przytrzymanie obu klawiszy głośności przez kilka sekund lub użycie przycisku dostępności. Wybór zależy od wersji Androida i telefonu.
+W ustawieniach Androida otwórz **Ustawienia** > **Ułatwienia dostępu** > **SandFly** i włącz skrót dla SandFly. Android może pozwolić na przykład na przytrzymanie obu klawiszy głośności przez kilka sekund lub użycie przycisku dostępności. Wybór zależy od wersji Androida i telefonu.
 
 ### Co się dzieje przy pierwszym uruchomieniu {#getting-started-first-start}
 
@@ -122,23 +138,30 @@ Więcej sposobów nawigacji znajdziesz w rozdziałach o [czytaniu ekranu](#readi
 
 Na głównym ekranie są osobne strony dla ustawień mowy, szczegółowości, dźwięku i wibracji oraz wyjścia audio. Znajdziesz tam też dotyk, gesty, skróty klawiszowe, klawisze głośności, polecenia, sterowanie czytaniem, menu SandFly i własne menu.
 
-Dalej możesz ustawić makra, polecenia głosowe, nawigację, pisanie, brajl, wyświetlanie, powiadomienia, tłumaczenie, opisy obrazów i ekranu, usługi AI, SandFly Pro, skrypty, etykiety niestandardowe, szybkie ustawienia oraz przegląd.
+Dalej możesz ustawić makra, polecenia głosowe, nawigację, pisanie, brajl, wyświetlanie, powiadomienia, tłumaczenie, opisy obrazów i ekranu, usługi AI, SandFly Pro, zdalne sterowanie, NVDA Remote, skrypty, etykiety niestandardowe, znaczniki miejsc, siatkę ekranu, szybkie ustawienia oraz przegląd.
 
 Na tym samym ekranie znajdziesz też wstrzymywanie i wyłączanie, profile ustawień, kopię zapasową i przywracanie, aktualizacje i instalację, Shizuku i root, pomoc oraz ustawienia programisty. Na zegarkach, telewizorach i urządzeniach bez wymaganego sprzętu część stron jest ukryta.
 
+**Ustawienia ułatwień dostępu Androida**, po **Shizuku i root**, otwiera **Ułatwienia dostępu** w ustawieniach Androida. Wstecz wraca do ustawień SandFly.
+
 #### Znajdź ustawienie {#getting-started-search}
 
-1. U góry głównego ekranu ustawień wybierz **Szukaj**.
-2. Wpisz jedno lub kilka słów i rozpocznij wyszukiwanie.
-3. Wybierz wynik.
+Pole **Szukaj** u góry głównego ekranu ustawień znajduje ustawienia i polecenia na wszystkich ekranach ustawień. Pole zostaje na miejscu, gdy lista się przewija.
 
-Wynik musi mieć wszystkie wpisane słowa w nazwie lub opisie. Możesz wpisać też fragment słowa. Wielkość liter i znaki diakrytyczne nie wpływają na wynik. SandFly podaje nazwę wyniku i drogę do niego, na przykład **Mowa** > **Zatrzymywanie mowy**. Po wybraniu ustawienia fokus przechodzi na nie na właściwym ekranie. Wynik będący poleceniem otwiera się na ekranie **Polecenia**.
+1. Stuknij dwukrotnie **Szukaj** i wpisz jedno lub kilka słów.
+2. Wybierz wynik.
 
-Ekrany **Gesty** i **Skróty klawiszowe** mają własną opcję **Szukaj**. Wyszukasz tam gest lub skrót po nazwie albo po poleceniu, które uruchamia.
+W trakcie pisania lista pod polem pokazuje wyniki zamiast ekranów ustawień, a SandFly podaje ich liczbę. Klawisz **Szukaj** na klawiaturze zamyka klawiaturę. Wyczyść pole, aby znów zobaczyć ekrany ustawień.
+
+Wynik musi mieć wszystkie wpisane słowa w nazwie lub opisie. Możesz wpisać też fragment słowa. Wielkość liter i znaki diakrytyczne nie wpływają na wynik. Najpierw są wyniki z najlepiej pasującą nazwą: nazwa taka jak wpisany tekst, nazwy, które się od niego zaczynają, nazwy z każdym słowem jako całym słowem, potem nazwy z każdym słowem wewnątrz słowa, a na końcu wyniki ze słowami w opisie. Słowa z co najmniej czterema literami są znajdowane także z literówką, czyli jedną błędną, brakującą, dodatkową lub przestawioną literą (dwiema w słowach z co najmniej ośmioma literami); te wyniki są na końcu. SandFly podaje nazwę wyniku i drogę do niego, na przykład **Mowa** > **Zatrzymywanie mowy**. Po wybraniu ustawienia fokus przechodzi na nie na właściwym ekranie. Wynik będący poleceniem otwiera się na ekranie **Polecenia**. Po powrocie na główny ekran ustawień fokus jest na wybranym wyniku.
+
+Ekrany **Gesty**, **Skróty klawiszowe** i **Polecenia**, lista poleceń dla gestu oraz listy **Dodaj polecenie** w menu mają własne pole **Szukaj**, które działa tak samo. Na ekranach **Gesty** i **Skróty klawiszowe** wyszukasz gest lub skrót po nazwie albo po poleceniu, które uruchamia.
 
 ### Podręcznik użytkownika {#getting-started-user-guide}
 
 Otwórz **Pomoc i opinie** > **Podręcznik użytkownika**. Ze spisu treści na początku przejdziesz do wybranego rozdziału. Odsyłacze w tekście prowadzą do powiązanych sekcji. SandFly otwiera przewodnik w swoim języku. Jeśli brakuje tłumaczenia rozdziału, wyświetla wersję angielską.
+
+Większość ekranów ustawień SandFly ma **Pomoc** na pasku aplikacji, po tytule ekranu. **Pomoc** otwiera sekcję tego podręcznika o danym ekranie. Odsyłacze w tej sekcji otwierają inne sekcje, a **Wróć do spisu treści** otwiera cały podręcznik.
 
 ### Przejdź z Backtalk Aaron na SandFly {#getting-started-backtalk}
 
@@ -159,4 +182,6 @@ SandFly otrzymuje wydania stabilne. Jeśli chcesz także nowe kompilacje testowe
 adb shell pm grant io.github.aaron_gh.sandfly android.permission.WRITE_SECURE_SETTINGS
 ```
 
-Bez tego uprawnienia ustaw skrót dla SandFly w ułatwieniach dostępu Androida. Jeżeli masz plik ustawień zapisany w Backtalk, zobacz [rozdział o profilach i kopii zapasowej](#profiles).
+Bez tego uprawnienia ustaw skrót dla SandFly w ułatwieniach dostępu Androida.
+
+Jeżeli masz plik ustawień zapisany w Backtalk, zobacz [rozdział o profilach i kopii zapasowej](#profiles).

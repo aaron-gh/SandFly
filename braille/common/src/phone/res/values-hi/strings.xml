@@ -173,4 +173,6 @@
     <string name="bk_gesture_previous_field_suggestion">पिछला ऑटोकंप्लीट सुझाव</string>
     <string name="bk_gesture_next_field_suggestion">अगला ऑटोकंप्लीट सुझाव</string>
     <string name="bk_gesture_choose_field_suggestion">ऑटोकंप्लीट सुझाव चुनें</string>
+    <string name="code_user_facing_name_georgian">जॉर्जियन</string>
+    <string name="braille_imported_tables_title">इंपोर्ट की गई टेबल</string>
 </resources>

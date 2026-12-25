@@ -176,10 +176,12 @@
   <string name="bd_keyboard">Tastiera</string>
   <plurals name="bd_blinking_interval">
     <item quantity="one">%s secondo</item>
+    <item quantity="many">%s secondi</item>
     <item quantity="other">%s secondi</item>
   </plurals>
   <plurals name="bd_auto_scroll_duration">
     <item quantity="one">%s secondo</item>
+    <item quantity="many">%s secondi</item>
     <item quantity="other">%s secondi</item>
   </plurals>
   <string name="bd_commands_touch_and_hold_template">Tocca e tieni premuto %s</string>
@@ -346,4 +348,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Output braille sullo schermo disattivato</string>
     <string name="pref_secondary_output_code_title">Tabella braille secondaria</string>
     <string name="pref_secondary_output_code_none">Nessuna</string>
+    <string name="bd_preference_key_learning_mode_title">Esercitati con i comandi del display braille</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Impara i comandi disponibili sul tuo display braille</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Connetti un display braille per imparare i comandi</string>
+    <string name="bd_learning_mode_instructions">Premi un tasto del display braille per conoscerne la funzione. Premi Ctrl + W o Esc per uscire.</string>
+    <string name="bd_learning_mode_outro_message">Uscita dalla modalità di apprendimento</string>
+    <string name="bd_learning_mode_no_display_found">Nessun display trovato, uscita dalla modalità di apprendimento. Connetti un display braille e riavvia la modalità di apprendimento.</string>
+    <string name="display_access_channel">App che usano il display braille</string>
+    <string name="display_access_ask_title">Consentire a <xliff:g id="app" example="LinDeck">%1$s</xliff:g> di usare il tuo display braille?</string>
+    <string name="display_access_ask_text">SandFly mantiene il display finché non lo consenti.</string>
+    <string name="display_access_warning">Mentre <xliff:g id="app" example="LinDeck">%1$s</xliff:g> usa il display braille, riceve ogni tasto premuto sul display, incluso ciò che digiti, e mostra sulle celle ciò che sceglie. In quel momento SandFly non usa il display. Consenti solo le app di cui ti fidi.</string>
+    <string name="display_access_allow">Consenti</string>
+    <string name="display_access_deny">Non consentire</string>
+    <string name="display_access_apps_title">App che usano il display braille</string>
+    <string name="display_access_apps_summary">Le app che autorizzi possono usare il display braille con un proprio BRLTTY. Mentre un\'app lo usa, SandFly non usa il display e l\'app riceve ogni tasto premuto su di esso.</string>
+    <string name="display_access_apps_none">Nessuna app può usare il display braille.</string>
+    <string name="pref_bd_math_code_title">Codice braille matematico</string>
+    <string name="pref_bd_latex_as_math_title">Mostra LaTeX come formula matematica</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB tecnico</string>
+    <string name="pref_bd_following_items_title">Mostra gli elementi successivi sui display multiriga</string>
+    <string name="pref_bd_graphic_area_title">Area grafica di Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Testo</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Immagine dell\'elemento selezionato</string>
 </resources>

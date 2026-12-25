@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Цуцлах</string>
     <string name="radial_menu_closed">Цэс хаагдсан</string>
     <string name="hint_radial_menu">Дэлгэцийн дунд хүрээд зүйл рүү гулсуулж, сонгохын тулд хуруугаа өргөнө үү. Хаахын тулд дунд нь хуруугаа өргөнө үү.</string>
+    <string name="hint_radial_menu_at_touch">Цэс нээгдсэн газарт хүрээд зүйл рүү гулсуулж, сонгохын тулд хуруугаа өргөнө үү. Хаахын тулд голд нь өргөнө үү.</string>
 </resources>

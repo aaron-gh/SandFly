@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">취소</string>
     <string name="radial_menu_closed">메뉴 닫힘</string>
     <string name="hint_radial_menu">화면 중앙을 터치하고 항목 쪽으로 밀어 손가락을 떼면 선택됩니다. 닫으려면 중앙에서 손가락을 떼세요.</string>
+    <string name="hint_radial_menu_at_touch">메뉴가 열린 위치를 터치하고 항목 쪽으로 밀어서 손가락을 떼면 선택됩니다. 가운데에서 떼면 메뉴가 닫힙니다.</string>
 </resources>

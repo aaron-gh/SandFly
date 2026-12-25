@@ -16,6 +16,8 @@ Sommige functies hebben een nieuwere versie van Android nodig, en sommige hebben
 
 SandFly wordt gepubliceerd als een APK-bestand op de [SandFly-releasepagina](https://github.com/aaron-gh/SandFly/releases/latest). `sandfly.apk` is voor telefoons, tablets en tv's, en `sandfly-wear.apk` is voor horloges.
 
+Ontwikkelversies en releases na 0.8.0 hebben ook een kleinere APK voor elk processortype (ABI): `sandfly-arm64-v8a.apk`, `sandfly-armeabi-v7a.apk` en `sandfly-x86_64.apk`, en voor horloges `sandfly-wear-` gevolgd door dezelfde namen. De meeste telefoons gebruiken arm64-v8a. Een APK voor een andere ABI wordt niet geïnstalleerd.
+
 Zo installeer je SandFly op een telefoon of tablet:
 
 1. Open op de telefoon de [nieuwste release](https://github.com/aaron-gh/SandFly/releases/latest) in een browser.
@@ -27,6 +29,20 @@ Zo installeer je SandFly op een telefoon of tablet:
 SandFly wordt geïnstalleerd als een afzonderlijke app, met eigen instellingen, naast elke andere schermlezer op het apparaat. Daarna installeert SandFly zijn eigen updates. Zie [](#updates).
 
 Opmerking: Op Android 13 en hoger kan Android toegankelijkheidsdiensten blokkeren die vanuit een browser of bestandsbeheerder zijn geïnstalleerd. Als SandFly niet kan worden ingeschakeld in de toegankelijkheidsinstellingen, open dan de app-info van SandFly in de Android-instellingen, open het menu **Meer** en kies **Beperkte instellingen toestaan**. De namen van deze onderdelen kunnen op sommige telefoons anders zijn.
+
+#### Installeren vanaf een computer {#getting-started-install-computer}
+
+De pagina [sandfly.dev/install](https://sandfly.dev/install) installeert SandFly via een USB-kabel vanuit Chrome of Edge op een computer, of vanuit Chrome op een andere Android-telefoon met een USB OTG-adapter. Daarvoor moet **USB-foutopsporing** aan staan in **Ontwikkelaarsopties** op de telefoon; de pagina vermeldt de stappen. De pagina heeft deze opties:
+
+- **Install SandFly**, met **Stable release** of **Development build**. Standaard aan.
+- **Remove a newer installed version**: nodig om van een ontwikkelversie over te stappen naar de stabiele release. Dit verwijdert de instellingen en gedownloade bestanden van SandFly; exporteer de instellingen eerst om ze te behouden. Zie [](#profiles-export).
+- **Grant adb permissions**: verleent de rechten die Android alleen via adb geeft, zoals het wijzigen van beveiligde instellingen. Standaard aan. Zie [](#updates-adb).
+- **Turn on SandFly and turn off other screen readers**.
+- **Appear installed from Google Play**. Zie [](#updates-play-installer).
+- **Volume keys shortcut**: **Unchanged** (standaard), **SandFly** of **Shortcut Menu**. **Shortcut Menu** installeert Shortcut Menu, een menu dat schermlezers in- en uitschakelt.
+- **Turn off USB debugging** en **Turn off Developer options** als de installatie klaar is. Standaard aan.
+
+Kies **Connect and install** en sta daarna USB-foutopsporing toe op de telefoon.
 
 ### SandFly inschakelen {#getting-started-turn-on}
 
@@ -83,7 +99,7 @@ Als een les is afgerond, zegt SandFly welk gebaar de volgende les start en verpl
 
 In een les leiden gebaren die de tutorial zouden verlaten, zoals Terug, Home, recente apps en meldingen, er niet toe dat je de tutorial verlaat. SandFly zegt wat het gebaar zou hebben gedaan. Spraak uitschakelen en SandFly pauzeren werken op dezelfde manier. Terug sluit nog steeds het toetsenbord en menu's. Om een andere les te kiezen of de tutorial te verlaten, gebruik je **Inhoud**, die de lessen vermeldt, zegt welke zijn afgerond, en een van de lessen opent. **Tutorial sluiten** in **Inhoud** sluit de tutorial.
 
-De tutorial opent opnieuw bij de les waar je was, of bij de volgende les als die al is afgerond.
+De tutorial opent alleen de eerste keer dat SandFly start vanzelf. Als je hem opnieuw opent, begint hij bij de les waar je was, of bij de volgende les als die al is afgerond.
 
 In **Gebaren oefenen** zegt elk gebaar zijn naam en de opdracht die erop is toegewezen, zonder de opdracht uit te voeren. Naar het volgende en vorige item bewegen en activeren werken nog wel, zodat je **Oefenen beëindigen** kunt bereiken. Om deze les direct te openen, gebruik **Hulp en feedback** > **Gebaren oefenen**, of **Gebaren oefenen** boven aan het scherm **Gebaren**.
 
@@ -126,19 +142,22 @@ Om de instellingen voor SandFly te openen, doe een van de volgende dingen:
 - Kies **Instellingen voor SandFly** in het SandFly-menu.
 - Ga in de Android-instellingen naar **Toegankelijkheid** > **SandFly** > **Instellingen**.
 
-Het hoofdscherm van de instellingen vermeldt de instellingenschermen: Spraak, Uitgebreidheidsniveau, Geluid en trillen, Audio-uitvoer, Aanraking, Gebaren, Sneltoetsen, Volumetoetsen, Commando's, Leesinstellingen, SandFly-menu, Aangepaste menu's, Macro's, Spraakopdrachten, Navigatie, Typen, Braille, Weergave, Meldingen, Vertaling, Afbeeldings- en schermbeschrijvingen, AI-diensten, SandFly Pro, Scripts, Aangepaste labels, Snelle instellingen, Overzicht, Pauzeren en uitzetten, Instellingenprofielen, Back-up en herstel, Updates en installatie, Shizuku en root, Hulp en feedback en Ontwikkelaarsinstellingen. Sommige schermen worden niet getoond op horloges en tv's, of op apparaten die de hardware voor een functie missen.
+Het hoofdscherm van de instellingen vermeldt de instellingenschermen: Spraak, Uitgebreidheidsniveau, Geluid en trillen, Audio-uitvoer, Aanraking, Gebaren, Sneltoetsen, Volumetoetsen, Commando's, Leesinstellingen, SandFly-menu, Aangepaste menu's, Macro's, Spraakopdrachten, Navigatie, Typen, Braille, Weergave, Meldingen, Vertaling, Afbeeldings- en schermbeschrijvingen, AI-diensten, SandFly Pro, Afstandsbediening, NVDA Remote, Scripts, Aangepaste labels, Plaatsmarkeringen, Schermraster, Snelle instellingen, Overzicht, Pauzeren en uitzetten, Instellingenprofielen, Back-up en herstel, Updates en installatie, Shizuku en root, Hulp en feedback en Ontwikkelaarsinstellingen. Sommige schermen worden niet getoond op horloges en tv's, of op apparaten die de hardware voor een functie missen.
+
+**Android-toegankelijkheidsinstellingen**, na **Shizuku en root**, opent **Toegankelijkheid** in de Android-instellingen. Terug gaat terug naar de instellingen voor SandFly.
 
 #### De instellingen doorzoeken {#getting-started-search}
 
-**Zoeken**, boven aan het hoofdscherm van de instellingen, vindt instellingen en opdrachten op elk instellingenscherm.
+Het veld **Zoeken** boven aan het hoofdscherm van de instellingen vindt instellingen en opdrachten op elk instellingenscherm. Het blijft op zijn plaats terwijl de lijst scrolt.
 
-1. Kies **Zoeken**.
-2. Typ een of meer woorden en zoek dan.
-3. Kies een resultaat.
+1. Dubbeltik op **Zoeken** en typ een of meer woorden.
+2. Kies een resultaat.
 
-Een resultaat heeft elk woord dat je hebt getypt in zijn titel of beschrijving, ook binnen een woord. Hoofdletters en accenten worden genegeerd. Elk resultaat toont zijn titel en de schermen en categorieën die ernaartoe leiden, zoals **Spraak** > **Spraak stoppen**. Het kiezen van een instelling opent het scherm ervan met de instelling gefocust. Het kiezen van een opdracht opent deze in **Commando's**.
+Terwijl je typt, toont de lijst onder het veld de resultaten in plaats van de instellingenschermen, en zegt SandFly hoeveel resultaten er zijn gevonden. De toets **Zoeken** van het toetsenbord sluit het toetsenbord. Maak het veld leeg om de instellingenschermen weer te zien.
 
-De schermen **Gebaren** en **Sneltoetsen** hebben hun eigen **Zoeken**, die een gebaar of sneltoets vindt op naam of op de opdracht die erop is toegewezen.
+Een resultaat heeft elk woord dat je hebt getypt in zijn titel of beschrijving, ook binnen een woord. Hoofdletters en accenten worden genegeerd. Resultaten waarvan de titel het best overeenkomt, staan bovenaan: de titel die je hebt getypt, titels die daarmee beginnen, titels met elk woord als heel woord, dan titels met elk woord binnen een woord, en dan resultaten met de woorden in hun beschrijving. Woorden van vier of meer letters worden ook gevonden met een typfout, zoals een verkeerde, ontbrekende, extra of verwisselde letter (twee in woorden van acht of meer letters); deze resultaten staan onderaan. Elk resultaat toont zijn titel en de schermen en categorieën die ernaartoe leiden, zoals **Spraak** > **Spraak stoppen**. Het kiezen van een instelling opent het scherm ervan met de instelling gefocust. Het kiezen van een opdracht opent deze in **Commando's**. Als je teruggaat naar het hoofdscherm van de instellingen, staat de focus op het resultaat dat je koos.
+
+**Gebaren**, **Sneltoetsen**, **Commando's**, de lijst met opdrachten voor een gebaar en de lijsten **Commando toevoegen** van menu's hebben een eigen veld **Zoeken**, dat op dezelfde manier werkt. Op **Gebaren** en **Sneltoetsen** vindt het een gebaar of sneltoets op naam of op de opdracht die erop is toegewezen.
 
 ### De gebruikershandleiding {#getting-started-user-guide}
 

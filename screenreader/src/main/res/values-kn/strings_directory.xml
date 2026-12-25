@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">ಹೀಗೆ ವಿಂಗಡಿಸಿ</string>
+    <string name="directory_sort_name">ಹೆಸರು, A ಯಿಂದ Z</string>
+    <string name="directory_sort_name_descending">ಹೆಸರು, Z ನಿಂದ A</string>
+    <string name="directory_sort_added">ಇತ್ತೀಚೆಗೆ ಸೇರಿಸಿದವು</string>
+    <string name="directory_sort_updated">ಇತ್ತೀಚೆಗೆ ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವು</string>
+    <string name="directory_sort_rating">ಅತಿ ಹೆಚ್ಚು ರೇಟಿಂಗ್</string>
+    <string name="directory_sort_downloads">ಅತಿ ಹೆಚ್ಚು ಡೌನ್‌ಲೋಡ್</string>
+    <string name="directory_category">ವರ್ಗ</string>
+    <string name="directory_category_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ನ ವರ್ಗ</string>
+    <string name="directory_category_all">ಎಲ್ಲಾ ವರ್ಗಗಳು</string>
+    <string name="directory_category_none">ವರ್ಗ ಇಲ್ಲ</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> ಐಟಂ</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> ಐಟಂಗಳು</item>
+    </plurals>
+    <string name="directory_category_value">ವರ್ಗ: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">ವರ್ಗ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="directory_no_categories">ವರ್ಗಗಳಿಲ್ಲ</string>
+    <string name="directory_error_category">ಈ ರೀತಿಯ ಐಟಂಗೆ ಈ ವರ್ಗ ಲಭ್ಯವಿಲ್ಲ.</string>
+</resources>

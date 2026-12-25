@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">Sürətli tapşırıqlar jesti seçin</string>
     <string name="command_no_quick_tasks">Sürətli tapşırıqlar jesti yoxdur</string>
     <string name="command_remove_quick_task">Sürətli tapşırıqlardan sil</string>
+    <string name="commands_category_item_swipes">Elementdə sürüşdürmələr</string>
+    <string name="shortcut_add_macro_for_app">Bu tətbiq üçün makro əlavə edin</string>
+    <string name="title_pref_item_gestures">Elementlərdə jestlər</string>
+    <string name="title_pref_gesture_order">Jestlərin sırası</string>
+    <string name="shortcut_item_gestures_for_item">Bu element üçün jestlər</string>
+    <string name="item_gestures_add_rule">Qayda əlavə edin</string>
+    <string name="item_gestures_applies_when">Tətbiq olunma şərti</string>
+    <string name="item_gestures_delete_rule">Qaydanı silin</string>
+    <string name="item_gestures_new_name">Qayda <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">Göstərmə forması</string>
+    <string name="list_grid_columns_automatic">Avtomatik</string>
 </resources>

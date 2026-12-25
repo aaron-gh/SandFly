@@ -413,4 +413,5 @@
     <string name="notification_stream_notification">அறிவிப்பு ஒலியளவு</string>
     <string name="notification_stream_alarm">அலாரம் ஒலியளவு</string>
     <string name="notification_history_tile_label">அறிவிப்பு வரலாறு</string>
+    <string name="notification_summary_lock_screen_title">திரை இயக்கப்படும்போது பூட்டுத் திரை அறிவிப்புகளைப் படி</string>
 </resources>

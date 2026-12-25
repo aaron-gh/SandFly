@@ -91,7 +91,7 @@ Layar profil juga memiliki:
 
 **Cadangkan dan pulihkan** menyimpan semua setelan SandFly dan konten buatan Anda ke file, serta menggantinya dengan isi file, misalnya untuk menyiapkan ponsel lain dengan cara yang sama. **Ekspor setelan**, **Impor setelan**, dan **Referensi format file ekspor** tidak tersedia di jam tangan.
 
-Pada build dengan SandFly Pro, **Cadangkan dan pulihkan** juga memiliki **Settings sync**, yang menjaga setelan tetap sama di beberapa perangkat. Lihat [](#pro-sync).
+Pada build dengan SandFly Pro, **Cadangkan dan pulihkan** juga memiliki **Sinkronisasi setelan**, yang menjaga setelan tetap sama di beberapa perangkat. Lihat [](#pro-sync).
 
 #### Mengekspor setelan {#profiles-export}
 

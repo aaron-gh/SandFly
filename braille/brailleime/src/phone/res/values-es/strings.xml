@@ -269,4 +269,13 @@
         <item quantity="other">%d sugerencias de autocompletado</item>
         <item quantity="many">%d sugerencias de autocompletado</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Sugerencias de palabras</string>
+    <string name="title_pref_braille_next_word_suggestions">Sugerencias de la palabra siguiente</string>
+    <string name="title_pref_ignored_edges">Bordes ignorados</string>
+    <string name="title_pref_ignored_edge_top">Borde superior</string>
+    <string name="title_pref_ignored_edge_bottom">Borde inferior</string>
+    <string name="title_pref_ignored_edge_left">Borde izquierdo</string>
+    <string name="title_pref_ignored_edge_right">Borde derecho</string>
+    <string name="value_ignored_edge_off">Desactivado</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

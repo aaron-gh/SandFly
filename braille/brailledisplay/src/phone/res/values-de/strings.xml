@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Brailleausgabe auf dem Bildschirm aus</string>
     <string name="pref_secondary_output_code_title">Sekundäre Brailletabelle</string>
     <string name="pref_secondary_output_code_none">Keine</string>
+    <string name="bd_preference_key_learning_mode_title">Braillezeilenbefehle üben</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Befehle deiner Braillezeile lernen</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Verbinde eine Braillezeile, um Befehle zu lernen</string>
+    <string name="bd_learning_mode_instructions">Drücke eine Taste der Braillezeile, um ihre Funktion zu erfahren. Drücke Strg + W oder Escape, um den Modus zu beenden.</string>
+    <string name="bd_learning_mode_outro_message">Lernmodus wird beendet</string>
+    <string name="bd_learning_mode_no_display_found">Keine Braillezeile gefunden, Lernmodus wird beendet. Verbinde eine Braillezeile und starte den Lernmodus neu.</string>
+    <string name="display_access_channel">Apps, die die Braillezeile verwenden</string>
+    <string name="display_access_ask_title"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> erlauben, deine Braillezeile zu verwenden?</string>
+    <string name="display_access_ask_text">SandFly behält die Braillezeile, bis du es erlaubst.</string>
+    <string name="display_access_warning">Während <xliff:g id="app" example="LinDeck">%1$s</xliff:g> die Braillezeile verwendet, empfängt die App jede auf der Braillezeile gedrückte Taste, auch das, was du eingibst, und zeigt auf den Braillemodulen an, was sie auswählt. SandFly verwendet die Braillezeile dann nicht. Erlaube das nur Apps, denen du vertraust.</string>
+    <string name="display_access_allow">Erlauben</string>
+    <string name="display_access_deny">Nicht erlauben</string>
+    <string name="display_access_apps_title">Apps, die die Braillezeile verwenden</string>
+    <string name="display_access_apps_summary">Apps, die du erlaubst, können die Braillezeile mit einem eigenen BRLTTY verwenden. Während eine App das tut, verwendet SandFly die Braillezeile nicht, und die App empfängt jede darauf gedrückte Taste.</string>
+    <string name="display_access_apps_none">Keine App kann die Braillezeile verwenden.</string>
+    <string name="pref_bd_math_code_title">Braillecode für Mathematik</string>
+    <string name="pref_bd_latex_as_math_title">LaTeX als Formel anzeigen</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB technisch</string>
+    <string name="pref_bd_following_items_title">Folgende Elemente auf mehrzeiligen Braillezeilen anzeigen</string>
+    <string name="pref_bd_graphic_area_title">Grafikbereich des Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Text</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Bild des Elements im Fokus</string>
 </resources>

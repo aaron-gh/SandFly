@@ -82,4 +82,10 @@
     <string name="report_notification_reply"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g> üçün cavab</string>
     <string name="report_notification_status"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>: <xliff:g id="status" example="Closed, completed">%2$s</xliff:g></string>
     <string name="title_pref_privacy_policy">Məxfilik siyasəti</string>
+    <string name="title_pref_share_log">Jurnalı paylaşın</string>
+    <string name="share_log_note">Jurnalda ekrandakı mətn və yazılmış mətn ola bilər.</string>
+    <string name="share_log_preparing">Jurnal hazırlanır</string>
+    <string name="share_log_failed">Jurnal paylaşılmadı.</string>
+    <string name="problem_report_missing_title">Başlıq daxil edin.</string>
+    <string name="problem_report_missing_description">Təsvir daxil edin.</string>
 </resources>

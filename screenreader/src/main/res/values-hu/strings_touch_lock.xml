@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Semmi</string>
     <string name="value_locked_touch_sound">Hang</string>
     <string name="value_locked_touch_vibration">Rezgés</string>
+    <string name="value_lock_touch_proximity_in_call">Amíg hívás közben a közelségérzékelő le van takarva</string>
 </resources>

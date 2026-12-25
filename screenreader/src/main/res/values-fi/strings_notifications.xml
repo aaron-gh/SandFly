@@ -413,4 +413,5 @@
     <string name="notification_stream_notification">Ilmoitusten äänenvoimakkuus</string>
     <string name="notification_stream_alarm">Herätyksen äänenvoimakkuus</string>
     <string name="notification_history_tile_label">Ilmoitushistoria</string>
+    <string name="notification_summary_lock_screen_title">Lue lukitusnäytön ilmoitukset, kun näyttö menee päälle</string>
 </resources>

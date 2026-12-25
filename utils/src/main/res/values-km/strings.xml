@@ -89,4 +89,507 @@
   <string name="color_purple">ស្វាយ</string>
     <string name="granularity_sentence">ប្រយោគ</string>
     <string name="template_emoji_name_suffix">សញ្ញាអារម្មណ៍ <xliff:g id="name" example="grinning face">%1$s</xliff:g></string>
+    <string name="math_role">គណិតវិទ្យា</string>
+    <string name="math_squared">%1$s ការ៉េ</string>
+    <string name="math_cubed">%1$s គូប</string>
+    <string name="math_power">%1$s ស្វ័យគុណ %2$s</string>
+    <string name="math_power_end">%1$s ស្វ័យគុណ %2$s, ចប់ស្វ័យគុណ</string>
+    <string name="math_sub">%1$s សន្ទស្សន៍ %2$s</string>
+    <string name="math_sub_end">%1$s សន្ទស្សន៍ %2$s, ចប់សន្ទស្សន៍</string>
+    <string name="math_prime">%1$s ព្រីម</string>
+    <string name="math_double_prime">%1$s ព្រីមពីរ</string>
+    <string name="math_triple_prime">%1$s ព្រីមបី</string>
+    <string name="math_fraction_simple">%1$s លើ %2$s</string>
+    <string name="math_fraction">ប្រភាគ %1$s លើ %2$s, ចប់ប្រភាគ</string>
+    <string name="math_square_root_simple">ឫសការ៉េនៃ %1$s</string>
+    <string name="math_square_root">ឫសការ៉េនៃ %1$s, ចប់ឫស</string>
+    <string name="math_cube_root_simple">ឫសគូបនៃ %1$s</string>
+    <string name="math_cube_root">ឫសគូបនៃ %1$s, ចប់ឫស</string>
+    <string name="math_root">ឫសទី %1$s នៃ %2$s, ចប់ឫស</string>
+    <string name="math_absolute_value_simple">តម្លៃដាច់ខាតនៃ %1$s</string>
+    <string name="math_absolute_value">តម្លៃដាច់ខាតនៃ %1$s, ចប់តម្លៃដាច់ខាត</string>
+    <string name="math_norm">ណមនៃ %1$s, ចប់ណម</string>
+    <string name="math_floor">ផ្នែកគត់ក្រោមនៃ %1$s, ចប់ផ្នែកគត់ក្រោម</string>
+    <string name="math_ceiling">ផ្នែកគត់លើនៃ %1$s, ចប់ផ្នែកគត់លើ</string>
+    <string name="math_from_to">%1$s ពី %2$s ដល់ %3$s</string>
+    <string name="math_lower_limit">%1$s តាម %2$s</string>
+    <string name="math_upper_limit">%1$s រហូតដល់ %2$s</string>
+    <string name="math_limit_as">%1$s ពេល %2$s</string>
+    <string name="math_approaches">ខិតទៅរក</string>
+    <string name="math_bar">%1$s បារ</string>
+    <string name="math_hat">%1$s មួក</string>
+    <string name="math_vector">វ៉ិចទ័រ %1$s</string>
+    <string name="math_dot_accent">%1$s ចំណុច</string>
+    <string name="math_double_dot_accent">%1$s ចំណុចពីរ</string>
+    <string name="math_tilde">%1$s ទីល</string>
+    <string name="math_underlined">%1$s គូសបន្ទាត់ក្រោម</string>
+    <string name="math_with_above">%1$s មាន %2$s នៅខាងលើ</string>
+    <string name="math_with_below">%1$s មាន %2$s នៅខាងក្រោម</string>
+    <string name="math_function_of">%1$s នៃ %2$s</string>
+    <string name="math_capital">អក្សរធំ %1$s</string>
+    <string name="math_negative">អវិជ្ជមាន</string>
+    <string name="math_matrix">ម៉ាទ្រីស %1$d គុណ %2$d</string>
+    <string name="math_determinant">ដេទែរមីណង់ %1$d គុណ %2$d</string>
+    <string name="math_table">តារាង %1$d គុណ %2$d</string>
+    <string name="math_column_matrix">ម៉ាទ្រីសជួរឈរ %1$d គុណ %2$d</string>
+    <string name="math_row_matrix">ម៉ាទ្រីសជួរដេក %1$d គុណ %2$d</string>
+    <plurals name="math_cases">
+        <item quantity="other">%d ករណី</item>
+    </plurals>
+    <string name="math_case">ករណី %1$d</string>
+    <string name="math_if">បើ</string>
+    <string name="math_row">ជួរដេក %1$d</string>
+    <string name="math_column">ជួរឈរ %1$d</string>
+    <string name="math_open_paren">បើកវង់ក្រចក</string>
+    <string name="math_close_paren">បិទវង់ក្រចក</string>
+    <string name="math_open_bracket">បើកដង្កៀបជ្រុង</string>
+    <string name="math_close_bracket">បិទដង្កៀបជ្រុង</string>
+    <string name="math_open_brace">បើកដង្កៀបអង្កាញ់</string>
+    <string name="math_close_brace">បិទដង្កៀបអង្កាញ់</string>
+    <string name="math_open_angle">បើកដង្កៀបមុំ</string>
+    <string name="math_close_angle">បិទដង្កៀបមុំ</string>
+    <string name="math_empty">ទទេ</string>
+    <string name="math_in">ក្នុង %1$s</string>
+    <string name="math_out_of">ចេញពី %1$s</string>
+    <string name="math_end">ចុងគណិតវិទ្យា</string>
+    <string name="math_start">ដើមគណិតវិទ្យា</string>
+    <string name="math_zoomed_in">បានពង្រីកអស់ហើយ</string>
+    <string name="math_zoomed_out">បានបង្រួមអស់ហើយ</string>
+    <string name="math_numerator">ភាគយក</string>
+    <string name="math_denominator">ភាគបែង</string>
+    <string name="math_base">គោល</string>
+    <string name="math_exponent">និទស្សន្ត</string>
+    <string name="math_subscript">សន្ទស្សន៍ក្រោម</string>
+    <string name="math_radicand">កន្សោមក្រោមឫស</string>
+    <string name="math_index">សន្ទស្សន៍ឫស</string>
+    <string name="math_lower_limit_part">ព្រំដែនក្រោម</string>
+    <string name="math_upper_limit_part">ព្រំដែនលើ</string>
+    <string name="math_below">ខាងក្រោម</string>
+    <string name="math_above">ខាងលើ</string>
+    <string name="math_plus">បូក</string>
+    <string name="math_minus">ដក</string>
+    <string name="math_times">គុណ</string>
+    <string name="math_divided_by">ចែកនឹង</string>
+    <string name="math_plus_or_minus">បូក ឬដក</string>
+    <string name="math_minus_or_plus">ដក ឬបូក</string>
+    <string name="math_equals">ស្មើ</string>
+    <string name="math_not_equal">មិនស្មើ</string>
+    <string name="math_less_than">តូចជាង</string>
+    <string name="math_greater_than">ធំជាង</string>
+    <string name="math_less_or_equal">តូចជាង ឬស្មើ</string>
+    <string name="math_greater_or_equal">ធំជាង ឬស្មើ</string>
+    <string name="math_approximately">ប្រហែលស្មើ</string>
+    <string name="math_identical">ស្មើបេះបិទនឹង</string>
+    <string name="math_similar">ដូចនឹង</string>
+    <string name="math_congruent">ប៉ុននឹង</string>
+    <string name="math_proportional">សមាមាត្រនឹង</string>
+    <string name="math_much_less">តូចជាងឆ្ងាយ</string>
+    <string name="math_much_greater">ធំជាងឆ្ងាយ</string>
+    <string name="math_defined_as">កំណត់ដោយ</string>
+    <string name="math_infinity">អនន្ត</string>
+    <string name="math_partial">ដេរីវេដោយផ្នែក</string>
+    <string name="math_del">ណាប្លា</string>
+    <string name="math_element_of">ធាតុនៃ</string>
+    <string name="math_not_element_of">មិនមែនជាធាតុនៃ</string>
+    <string name="math_contains">មានធាតុ</string>
+    <string name="math_subset">សំណុំរងនៃ</string>
+    <string name="math_subset_or_equal">សំណុំរង ឬស្មើនឹង</string>
+    <string name="math_superset">សំណុំធំនៃ</string>
+    <string name="math_superset_or_equal">សំណុំធំ ឬស្មើនឹង</string>
+    <string name="math_union">ប្រជុំ</string>
+    <string name="math_intersection">ប្រសព្វ</string>
+    <string name="math_set_minus">ផលដកសំណុំ</string>
+    <string name="math_empty_set">សំណុំទទេ</string>
+    <string name="math_for_all">ចំពោះគ្រប់</string>
+    <string name="math_there_exists">មាន</string>
+    <string name="math_there_does_not_exist">គ្មាន</string>
+    <string name="math_not">មិន</string>
+    <string name="math_and">និង</string>
+    <string name="math_or">ឬ</string>
+    <string name="math_right_arrow">ព្រួញស្ដាំ</string>
+    <string name="math_left_arrow">ព្រួញឆ្វេង</string>
+    <string name="math_left_right_arrow">ព្រួញឆ្វេងស្ដាំ</string>
+    <string name="math_implies">នាំឱ្យ</string>
+    <string name="math_implied_by">ត្រូវបាននាំមកពី</string>
+    <string name="math_if_and_only_if">លុះត្រាតែ</string>
+    <string name="math_maps_to">ផ្គូផ្គងទៅ</string>
+    <string name="math_up_arrow">ព្រួញឡើងលើ</string>
+    <string name="math_down_arrow">ព្រួញចុះក្រោម</string>
+    <string name="math_ellipsis">ចុចចុចចុច</string>
+    <string name="math_vertical_ellipsis">ចុចបញ្ឈរ</string>
+    <string name="math_diagonal_ellipsis">ចុចទ្រេត</string>
+    <string name="math_composed_with">បណ្ដាក់ជាមួយ</string>
+    <string name="math_degrees">ដឺក្រេ</string>
+    <string name="math_angle">មុំ</string>
+    <string name="math_measured_angle">រង្វាស់មុំ</string>
+    <string name="math_perpendicular">កែងនឹង</string>
+    <string name="math_parallel">ស្របនឹង</string>
+    <string name="math_triangle">ត្រីកោណ</string>
+    <string name="math_divides">ចែកដាច់</string>
+    <string name="math_therefore">ដូច្នេះ</string>
+    <string name="math_because">ព្រោះ</string>
+    <string name="math_factorial">ហ្វាក់តូរីយ៉ែល</string>
+    <string name="math_percent">ភាគរយ</string>
+    <string name="math_direct_sum">ផលបូកផ្ទាល់</string>
+    <string name="math_tensor_product">ផលគុណតង់ស័រ</string>
+    <string name="math_slash">លើ</string>
+    <string name="math_sum">ផលបូក</string>
+    <string name="math_product">ផលគុណ</string>
+    <string name="math_coproduct">កូផលគុណ</string>
+    <string name="math_integral">អាំងតេក្រាល</string>
+    <string name="math_double_integral">អាំងតេក្រាលឌុប</string>
+    <string name="math_triple_integral">អាំងតេក្រាលទ្រីប</string>
+    <string name="math_contour_integral">អាំងតេក្រាលខ្សែបិទ</string>
+    <string name="math_big_union">ប្រជុំ</string>
+    <string name="math_big_intersection">ប្រសព្វ</string>
+    <string name="math_sine">ស៊ីនុស</string>
+    <string name="math_cosine">កូស៊ីនុស</string>
+    <string name="math_tangent">តង់សង់</string>
+    <string name="math_cotangent">កូតង់សង់</string>
+    <string name="math_secant">សេកង់</string>
+    <string name="math_cosecant">កូសេកង់</string>
+    <string name="math_arcsine">អាកស៊ីនុស</string>
+    <string name="math_arccosine">អាកកូស៊ីនុស</string>
+    <string name="math_arctangent">អាកតង់សង់</string>
+    <string name="math_hyperbolic_sine">ស៊ីនុសអ៊ីពែបូលិក</string>
+    <string name="math_hyperbolic_cosine">កូស៊ីនុសអ៊ីពែបូលិក</string>
+    <string name="math_hyperbolic_tangent">តង់សង់អ៊ីពែបូលិក</string>
+    <string name="math_hyperbolic_cotangent">កូតង់សង់អ៊ីពែបូលិក</string>
+    <string name="math_log">លោការីត</string>
+    <string name="math_natural_log">លោការីតនេពែ</string>
+    <string name="math_exponential">អិចស្ប៉ូណង់ស្យែល</string>
+    <string name="math_limit">លីមីត</string>
+    <string name="math_limit_inferior">លីមីតក្រោម</string>
+    <string name="math_limit_superior">លីមីតលើ</string>
+    <string name="math_maximum">អតិបរមា</string>
+    <string name="math_minimum">អប្បបរមា</string>
+    <string name="math_supremum">ស៊ុបព្រីម៉ូម</string>
+    <string name="math_infimum">អ៊ីនហ្វីម៉ូម</string>
+    <string name="math_determinant_function">ដេទែរមីណង់</string>
+    <string name="math_dimension">វិមាត្រ</string>
+    <string name="math_kernel">ខឺណែល</string>
+    <string name="math_degree_function">ដឺក្រេ</string>
+    <string name="math_gcd">តួចែករួមធំបំផុត</string>
+    <string name="math_argument">អាគុយម៉ង់</string>
+    <string name="math_probability">ប្រូបាប</string>
+    <string name="math_modulo">ម៉ូឌុល</string>
+    <string name="math_alpha">អាល់ហ្វា</string>
+    <string name="math_beta">បេតា</string>
+    <string name="math_gamma">ហ្គាម៉ា</string>
+    <string name="math_delta">ដែលតា</string>
+    <string name="math_epsilon">អិបស៊ីឡុង</string>
+    <string name="math_zeta">ហ្សេតា</string>
+    <string name="math_eta">អេតា</string>
+    <string name="math_theta">តេតា</string>
+    <string name="math_iota">យ៉ូតា</string>
+    <string name="math_kappa">កាប៉ា</string>
+    <string name="math_lambda">ឡាំដា</string>
+    <string name="math_mu">មូ</string>
+    <string name="math_nu">នូ</string>
+    <string name="math_xi">ក្ស៊ី</string>
+    <string name="math_omicron">អូមីក្រុង</string>
+    <string name="math_pi">ពី</string>
+    <string name="math_rho">រ៉ូ</string>
+    <string name="math_sigma">ស៊ីក្មា</string>
+    <string name="math_tau">តូ</string>
+    <string name="math_upsilon">អ៊ុបស៊ីឡុង</string>
+    <string name="math_phi">ភី</string>
+    <string name="math_chi">ឃី</string>
+    <string name="math_psi">ភ្សី</string>
+    <string name="math_omega">អូមេហ្គា</string>
+    <string name="math_real_numbers">សំណុំចំនួនពិត</string>
+    <string name="math_natural_numbers">សំណុំចំនួនគត់ធម្មជាតិ</string>
+    <string name="math_integers">សំណុំចំនួនគត់រ៉ឺឡាទីប</string>
+    <string name="math_rational_numbers">សំណុំចំនួនសនិទាន</string>
+    <string name="math_complex_numbers">សំណុំចំនួនកុំផ្លិច</string>
+    <string name="math_script_l">l សរសេរដៃ</string>
+    <string name="math_h_bar">h បារ</string>
+    <string name="math_aleph">អាឡេហ្វ</string>
+    <plurals name="math_unit_m">
+        <item quantity="other">ម៉ែត្រ</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="other">សង់ទីម៉ែត្រ</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="other">មីលីម៉ែត្រ</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="other">គីឡូម៉ែត្រ</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="other">មីក្រូម៉ែត្រ</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="other">ណាណូម៉ែត្រ</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="other">វិនាទី</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="other">មីលីវិនាទី</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="other">មីក្រូវិនាទី</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="other">ណាណូវិនាទី</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="other">នាទី</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="other">ម៉ោង</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="other">ក្រាម</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="other">គីឡូក្រាម</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="other">មីលីក្រាម</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="other">មីក្រូក្រាម</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="other">ញូតុន</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="other">គីឡូញូតុន</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="other">ហ្ស៊ូល</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="other">គីឡូហ្ស៊ូល</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="other">មេហ្គាហ្ស៊ូល</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="other">វ៉ាត់</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="other">គីឡូវ៉ាត់</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="other">មេហ្គាវ៉ាត់</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="other">ប៉ាស្កាល់</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="other">គីឡូប៉ាស្កាល់</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="other">ហិកតូប៉ាស្កាល់</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="other">ហឺត</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="other">គីឡូហឺត</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="other">មេហ្គាហឺត</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="other">ជីហ្គាហឺត</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="other">វ៉ុល</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="other">មីលីវ៉ុល</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="other">គីឡូវ៉ុល</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="other">អំពែរ</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="other">មីលីអំពែរ</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="other">អូម</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="other">គីឡូអូម</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="other">មេហ្គាអូម</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="other">កែលវិន</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="other">អង្សាសេ</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="other">អង្សាហ្វារិនហៃ</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="other">ម៉ូល</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="other">មីលីម៉ូល</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="other">លីត្រ</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="other">មីលីលីត្រ</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="other">អេឡិចត្រុងវ៉ុល</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="other">គីឡូអេឡិចត្រុងវ៉ុល</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="other">មេហ្គាអេឡិចត្រុងវ៉ុល</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="other">គូឡុំ</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="other">តេស្លា</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="other">កង់ដេឡា</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="other">ផោន</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="other">ហ្វីត</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="other">អ៊ីញ</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="other">ម៉ាយល៍</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="other">គីឡូវ៉ាត់ម៉ោង</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="other">វ៉ាត់ម៉ោង</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="other">ដេស៊ីបែល</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="other">អាតម៉ូស្វ៊ែរ</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="other">បារ</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="other">កាឡូរី</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="other">គីឡូកាឡូរី</item>
+    </plurals>
+    <string name="math_bold">%1$s ដិត</string>
+    <string name="math_script">%1$s សរសេរដៃ</string>
+    <string name="math_fraktur">%1$s ហ្វ្រាក់ទួរ</string>
+    <string name="math_dot_product">ចំណុច</string>
+    <string name="math_cross_product">ខ្វែង</string>
+    <string name="math_magnitude">ប្រវែងនៃ %1$s</string>
+    <string name="math_per">ក្នុងមួយ</string>
+    <string name="math_yields">ផ្ដល់</string>
+    <string name="math_equilibrium">ស្ថិតក្នុងលំនឹងជាមួយ</string>
+    <string name="math_state_aq">រលាយក្នុងទឹក</string>
+    <string name="math_state_s">រឹង</string>
+    <string name="math_state_l">រាវ</string>
+    <string name="math_state_g">ឧស្ម័ន</string>
+    <string name="math_derivative">ដេរីវេនៃ %1$s ធៀបនឹង %2$s</string>
+    <string name="math_second_derivative">ដេរីវេទីពីរនៃ %1$s ធៀបនឹង %2$s</string>
+    <string name="math_partial_derivative">ដេរីវេដោយផ្នែកនៃ %1$s ធៀបនឹង %2$s</string>
+    <string name="math_second_partial_derivative">ដេរីវេដោយផ្នែកទីពីរនៃ %1$s ធៀបនឹង %2$s</string>
+    <string name="math_derivative_by">ដេរីវេធៀបនឹង %1$s នៃ</string>
+    <string name="math_partial_derivative_by">ដេរីវេដោយផ្នែកធៀបនឹង %1$s នៃ</string>
+    <string name="math_bra">bra %1$s</string>
+    <string name="math_ket">ket %1$s</string>
+    <string name="math_braket">bra %1$s ket %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, លេខអាតូម %3$s</string>
+    <string name="seq_alanine">អាឡានីន</string>
+    <string name="seq_arginine">អាជីនីន</string>
+    <string name="seq_asparagine">អាស្ប៉ារ៉ាជីន</string>
+    <string name="seq_aspartic_acid">អាស៊ីតអាស្ប៉ាទិក</string>
+    <string name="seq_cysteine">ស៊ីស្តេអ៊ីន</string>
+    <string name="seq_glutamic_acid">អាស៊ីតគ្លុយតាមិក</string>
+    <string name="seq_glutamine">គ្លុយតាមីន</string>
+    <string name="seq_glycine">គ្លីស៊ីន</string>
+    <string name="seq_histidine">ហ៊ីស្ទីឌីន</string>
+    <string name="seq_isoleucine">អ៊ីសូលូស៊ីន</string>
+    <string name="seq_leucine">លូស៊ីន</string>
+    <string name="seq_lysine">លីស៊ីន</string>
+    <string name="seq_methionine">មេទីអូនីន</string>
+    <string name="seq_phenylalanine">ហ្វេនីលអាឡានីន</string>
+    <string name="seq_proline">ប្រូលីន</string>
+    <string name="seq_serine">សេរីន</string>
+    <string name="seq_threonine">ត្រេអូនីន</string>
+    <string name="seq_tryptophan">ទ្រីបតូហ្វាន</string>
+    <string name="seq_tyrosine">ទីរ៉ូស៊ីន</string>
+    <string name="seq_valine">វ៉ាលីន</string>
+    <string name="seq_stop">បញ្ឈប់</string>
+    <string name="seq_dna">លំដាប់ DNA</string>
+    <string name="seq_rna">លំដាប់ RNA</string>
+    <string name="seq_protein">លំដាប់ប្រូតេអ៊ីន</string>
+    <string name="seq_gc">បរិមាណ GC %1$d ភាគរយ</string>
+    <string name="seq_codon">កូដុង %1$d</string>
+    <string name="seq_base">បាស %1$d, %2$s</string>
+    <string name="seq_residue">សំណល់ %1$d</string>
+    <string name="seq_end">ចុងលំដាប់</string>
+    <string name="seq_start">ដើមលំដាប់</string>
+    <string name="seq_end_of_codon">ចុងកូដុង</string>
+    <string name="seq_start_of_codon">ដើមកូដុង</string>
+    <plurals name="seq_bases">
+        <item quantity="other">%d បាស</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="other">%d កូដុង</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="other">%d សំណល់</item>
+    </plurals>
+    <string name="chart_bar">គំនូសតាងរបារ</string>
+    <string name="chart_line">គំនូសតាងបន្ទាត់</string>
+    <string name="chart_pie">គំនូសតាងចំណិត</string>
+    <string name="chart_scatter">គំនូសតាងចំណុចរាយ</string>
+    <string name="chart_chart">គំនូសតាង</string>
+    <string name="chart_unnamed_series">ស៊េរី</string>
+    <string name="chart_largest">ធំបំផុត %1$s, %2$d ភាគរយ</string>
+    <string name="chart_lowest">ទាបបំផុត %1$s, %2$s</string>
+    <string name="chart_highest">ខ្ពស់បំផុត %1$s, %2$s</string>
+    <string name="chart_trend_rising">កើនឡើង</string>
+    <string name="chart_trend_falling">ធ្លាក់ចុះ</string>
+    <string name="chart_trend_flat">គ្មាននិន្នាការច្បាស់លាស់</string>
+    <string name="chart_percent">%1$d ភាគរយ</string>
+    <string name="chart_up">ឡើង %1$s</string>
+    <string name="chart_down">ចុះ %1$s</string>
+    <string name="chart_end">ចុងស៊េរី</string>
+    <string name="chart_start">ដើមស៊េរី</string>
+    <string name="chart_one_series">ស៊េរីតែមួយ</string>
+    <string name="chart_last_series">ស៊េរីចុងក្រោយ</string>
+    <string name="chart_first_series">ស៊េរីដំបូង</string>
+    <string name="chart_series">ស៊េរី %1$d នៃ %2$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="other">%d ស៊េរី</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="other">%d របារ</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="other">%d ចំណិត</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="other">%d ចំណុច</item>
+    </plurals>
+    <string name="chart_point_of">ចំណុច %1$d នៃ %2$d</string>
 </resources>

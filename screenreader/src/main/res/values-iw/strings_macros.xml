@@ -240,4 +240,19 @@
     <string name="macro_list_on_screen">רשימה במסך</string>
     <string name="macro_insert_value">הוספת ערך</string>
     <string name="macro_value_clipboard">לוח</string>
+    <string name="macro_do_ask_ai">שאלה ל-AI</string>
+    <string name="macro_add_folder">הוספת תיקייה</string>
+    <string name="macro_folders">תיקיות</string>
+    <string name="macro_folder">תיקייה</string>
+    <string name="macro_no_folder">ללא תיקייה</string>
+    <string name="macro_delete_folder">מחיקת התיקייה</string>
+    <string name="macro_folder_menu_show_as">הצגת התפריט בתור</string>
+    <string name="macro_delete_folder_confirm">למחוק את התיקייה <xliff:g id="name" example="Messages">%1$s</xliff:g>? פקודות המאקרו שבה יועברו אל מחוץ לתיקייה.</string>
+    <string name="macro_silent_stop">עצירה בלי הודעה כשהמאקרו נעצר בגלל ״לא נמצא״ או ״תם הזמן״</string>
+    <string name="macro_folders_full">לא נוספה: יש <xliff:g id="count" example="1000">%1$d</xliff:g> תיקיות</string>
+    <string name="macro_folder_command">תיקיית מאקרו <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">תיקיית מאקרו <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">הפעלה כשמתחבר התקן אודיו</string>
+    <string name="macro_on_disconnect">הפעלה כשמתנתק התקן אודיו</string>
+    <string name="macro_value_audio">התקני אודיו מחוברים</string>
 </resources>

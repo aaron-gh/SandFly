@@ -296,4 +296,10 @@
     <string name="script_builder_rule_for_row">Každý riadok ako ten, v ktorom je</string>
     <string name="script_builder_rule_for_item_choice">Každá položka podobná skontrolovanej položke</string>
     <string name="script_builder_setting_command">Príkaz</string>
+    <string name="script_builder_recording_item_not_pressed">Položka pravidla nebola stlačená. Stlačenia pred ňou sa nezaznamenávajú.</string>
+    <string name="script_builder_when_audio_connect">Pri pripojení zvukového zariadenia</string>
+    <string name="script_builder_when_audio_disconnect">Pri odpojení zvukového zariadenia</string>
+    <string name="script_builder_when_audio_connect_value">Pri pripojení zvukového zariadenia: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Pri odpojení zvukového zariadenia: %1$s</string>
+    <string name="script_builder_device_name">Názov zariadenia</string>
 </resources>

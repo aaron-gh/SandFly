@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">ବାତିଲ କରନ୍ତୁ</string>
     <string name="radial_menu_closed">ମେନୁ ବନ୍ଦ</string>
     <string name="hint_radial_menu">ସ୍କ୍ରିନ୍‌ର ମଝିରେ ସ୍ପର୍ଶ କରି ଏକ ଆଇଟମ୍ ଆଡ଼କୁ ସ୍ଲାଇଡ୍ କରନ୍ତୁ, ତାପରେ ଚୟନ କରିବାକୁ ଆଙ୍ଗୁଠି ଉଠାନ୍ତୁ। ବନ୍ଦ କରିବାକୁ ମଝିରେ ଆଙ୍ଗୁଠି ଉଠାନ୍ତୁ।</string>
+    <string name="hint_radial_menu_at_touch">ମେନୁ ଯେଉଁଠି ଖୋଲିଲା ସେଠାରେ ସ୍ପର୍ଶ କରି ଏକ ଆଇଟମ୍ ଆଡ଼କୁ ସ୍ଲାଇଡ୍ କରନ୍ତୁ, ତା’ପରେ ଏହାକୁ ଚୟନ କରିବାକୁ ଆଙ୍ଗୁଠି ଉଠାନ୍ତୁ। ବନ୍ଦ କରିବାକୁ ମଝିରେ ଆଙ୍ଗୁଠି ଉଠାନ୍ତୁ।</string>
 </resources>

@@ -422,4 +422,5 @@
     <string name="notification_stream_notification">Volumul notificărilor</string>
     <string name="notification_stream_alarm">Volumul alarmei</string>
     <string name="notification_history_tile_label">Istoricul notificărilor</string>
+    <string name="notification_summary_lock_screen_title">Citește notificările de pe ecranul de blocare când ecranul se activează</string>
 </resources>

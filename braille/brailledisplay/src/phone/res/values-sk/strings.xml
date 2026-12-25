@@ -350,4 +350,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Braillov výstup na obrazovke je vypnutý</string>
     <string name="pref_secondary_output_code_title">Sekundárna tabuľka Braillovho písma</string>
     <string name="pref_secondary_output_code_none">Žiadna</string>
+    <string name="bd_preference_key_learning_mode_title">Precvičovať príkazy braillovského displeja</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Naučte sa príkazy dostupné na braillovskom displeji</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Pripojte braillovský displej, aby ste sa mohli naučiť príkazy</string>
+    <string name="bd_learning_mode_instructions">Stlačením klávesu braillovského displeja zistíte jeho funkciu. Režim ukončíte stlačením Ctrl + W alebo Escape.</string>
+    <string name="bd_learning_mode_outro_message">Režim učenia sa ukončuje</string>
+    <string name="bd_learning_mode_no_display_found">Nenašiel sa žiadny displej, režim učenia sa ukončuje. Pripojte braillovský displej a znova spustite režim učenia.</string>
+    <string name="display_access_channel">Aplikácie, ktoré používajú braillovský displej</string>
+    <string name="display_access_ask_title">Povoliť aplikácii <xliff:g id="app" example="LinDeck">%1$s</xliff:g> používať váš braillovský displej?</string>
+    <string name="display_access_ask_text">SandFly ponechá displej, kým to nepovolíte.</string>
+    <string name="display_access_warning">Kým aplikácia <xliff:g id="app" example="LinDeck">%1$s</xliff:g> používa braillovský displej, dostáva každý kláves stlačený na displeji vrátane toho, čo píšete, a na bunkách zobrazuje, čo sama zvolí. SandFly vtedy displej nepoužíva. Povoľte to len aplikáciám, ktorým dôverujete.</string>
+    <string name="display_access_allow">Povoliť</string>
+    <string name="display_access_deny">Nepovoliť</string>
+    <string name="display_access_apps_title">Aplikácie, ktoré používajú braillovský displej</string>
+    <string name="display_access_apps_summary">Aplikácie, ktorým to povolíte, môžu používať braillovský displej s vlastným BRLTTY. Kým to niektorá robí, SandFly displej nepoužíva a aplikácia dostáva každý kláves, ktorý sa na ňom stlačí.</string>
+    <string name="display_access_apps_none">Braillovský displej nemôže používať žiadna aplikácia.</string>
+    <string name="pref_bd_math_code_title">Braillovo písmo pre matematiku</string>
+    <string name="pref_bd_latex_as_math_title">Zobrazovať LaTeX ako matematiku</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB technický zápis</string>
+    <string name="pref_bd_following_items_title">Zobrazovať nasledujúce položky na viacriadkových displejoch</string>
+    <string name="pref_bd_graphic_area_title">Grafická oblasť Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Text</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Obrázok označenej položky</string>
 </resources>

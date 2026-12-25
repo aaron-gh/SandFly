@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">ማያ ገጽ ታይቷል</string>
     <string name="individual_sound_full_charge">ሙሉ ኃይል</string>
     <string name="individual_sound_emoji">ኢሞጂ</string>
+    <string name="individual_sound_unlock">መክፈት</string>
+    <string name="individual_vibration_braille_space_or_cursor">የብሬይል ቁልፍ ሰሌዳ፦ ክፍተት ወይም ጠቋሚን ማንቀሳቀስ</string>
+    <string name="individual_vibration_braille_delete">የብሬይል ቁልፍ ሰሌዳ፦ ቁምፊ መሰረዝ</string>
 </resources>

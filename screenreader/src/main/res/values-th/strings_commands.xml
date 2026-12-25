@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">เลือกท่าทางสัมผัสงานด่วน</string>
     <string name="command_no_quick_tasks">ไม่มีท่าทางสัมผัสงานด่วน</string>
     <string name="command_remove_quick_task">นำออกจากงานด่วน</string>
+    <string name="commands_category_item_swipes">การปัดบนรายการ</string>
+    <string name="shortcut_add_macro_for_app">เพิ่มมาโครสำหรับแอปนี้</string>
+    <string name="title_pref_item_gestures">ท่าทางสัมผัสบนรายการ</string>
+    <string name="title_pref_gesture_order">ลำดับท่าทางสัมผัส</string>
+    <string name="shortcut_item_gestures_for_item">ท่าทางสัมผัสสำหรับรายการนี้</string>
+    <string name="item_gestures_add_rule">เพิ่มกฎ</string>
+    <string name="item_gestures_applies_when">ใช้เมื่อ</string>
+    <string name="item_gestures_delete_rule">ลบกฎ</string>
+    <string name="item_gestures_new_name">กฎ <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">แสดงเป็น</string>
+    <string name="list_grid_columns_automatic">อัตโนมัติ</string>
 </resources>

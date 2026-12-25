@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Hurtigt frem og tilbage</string>
     <string name="gesture_trainer_try_gesture">Prøv bevægelsen</string>
     <string name="gesture_trainer_advice_tap_hold">Fingrene løftes for tidligt ved det sidste tryk. En kortere <xliff:g id="setting">%1$s</xliff:g> tillader et kortere hold.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Fingrene trykkede i begge halvdele af skærmen.</string>
+    <string name="gesture_trainer_group_hold_zones">Hold nede i en halvdel eller fjerdedel, og udfør en bevægelse</string>
+    <string name="gesture_trainer_zone_top_half">øverste halvdel</string>
+    <string name="gesture_trainer_zone_bottom_half">nederste halvdel</string>
+    <string name="gesture_trainer_zone_left_half">venstre halvdel</string>
+    <string name="gesture_trainer_zone_right_half">højre halvdel</string>
+    <string name="gesture_trainer_zone_top_left_quarter">øverste venstre fjerdedel</string>
+    <string name="gesture_trainer_zone_top_right_quarter">øverste højre fjerdedel</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">nederste venstre fjerdedel</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">nederste højre fjerdedel</string>
+    <string name="gesture_trainer_how_hold_start">Hold én finger på skærmen, væk fra kanterne, og hold den stille. Efter mindst <xliff:g id="ms">%1$d</xliff:g> ms, mens den bliver nede, skal du udføre resten af bevægelsen med andre fingre.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Hold én finger i skærmens <xliff:g id="zone">%1$s</xliff:g>, væk fra kanterne, og hold den stille. Efter mindst <xliff:g id="ms">%2$d</xliff:g> ms, mens den bliver nede, skal du udføre resten af bevægelsen med andre fingre.</string>
+    <string name="gesture_trainer_how_hold_end">Løft den fastholdte finger til sidst.</string>
+    <string name="gesture_trainer_how_hold_swipe">Glid med <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="direction">%2$s</xliff:g> i en lige linje i mindst <xliff:g id="mm">%3$d</xliff:g> mm, og løft.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Glid med <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="first">%2$s</xliff:g> i ca. 2 cm, gå derefter uden at løfte lige tilbage <xliff:g id="second">%3$s</xliff:g> i ca. 2 cm, og løft.</string>
+    <string name="gesture_trainer_how_hold_edge">Start med én finger højst <xliff:g id="edge_width">%2$d</xliff:g> mm fra <xliff:g id="edge">%1$s</xliff:g>, og glid <xliff:g id="direction">%3$s</xliff:g> ind på skærmen i mindst <xliff:g id="mm">%4$d</xliff:g> mm, og løft.</string>
+    <string name="gesture_trainer_how_hold_along">Start med én finger højst <xliff:g id="edge_width">%2$d</xliff:g> mm fra <xliff:g id="edge">%1$s</xliff:g>, og glid <xliff:g id="direction">%3$s</xliff:g> langs den i mindst <xliff:g id="mm">%4$d</xliff:g> mm, og løft.</string>
+    <string name="gesture_trainer_how_hold_corner">Tryk <xliff:g id="taps">%1$s</xliff:g> med én finger i skærmens <xliff:g id="corner">%2$s</xliff:g> hjørne, højst <xliff:g id="size">%3$d</xliff:g> mm fra begge kanter, og løft hurtigt.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">De andre fingre landede <xliff:g id="ms">%1$d</xliff:g> ms efter den fastholdte finger, og den fastholdte finger skal være nede i mindst <xliff:g id="limit">%2$d</xliff:g> ms først.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Sæt den første finger ned, og vent et øjeblik, før de andre fingre rører skærmen.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Den fastholdte finger blev løftet, før de andre fingre var færdige med bevægelsen.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Hold den første finger på skærmen, indtil de andre fingre har udført hele bevægelsen og er løftet.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Fingre ud over den fastholdte: <xliff:g id="fingers">%1$d</xliff:g> i stedet for <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Den fastholdte finger var i <xliff:g id="zone">%1$s</xliff:g>, og denne øvelse holder den i <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Sæt den fastholdte finger et godt stykke inde i den halvdel eller fjerdedel, som øvelsen nævner, væk fra midten af skærmen.</string>
+    <string name="gesture_trainer_measure_hold_first">fastholdt finger nede <xliff:g id="ms">%1$d</xliff:g> ms før de andre</string>
 </resources>

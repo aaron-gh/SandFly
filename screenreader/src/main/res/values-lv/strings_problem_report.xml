@@ -83,4 +83,10 @@
     <string name="report_notification_reply">Atbilde uz <xliff:g id="title" example="Focus skips a row">%1$s</xliff:g></string>
     <string name="report_notification_status"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>: <xliff:g id="status" example="Closed, completed">%2$s</xliff:g></string>
     <string name="title_pref_privacy_policy">Konfidencialitātes politika</string>
+    <string name="title_pref_share_log">Kopīgot žurnālu</string>
+    <string name="share_log_note">Žurnālā var būt teksts no ekrāna un ievadītais teksts.</string>
+    <string name="share_log_preparing">Žurnāls tiek sagatavots</string>
+    <string name="share_log_failed">Žurnāls netika kopīgots.</string>
+    <string name="problem_report_missing_title">Ievadiet nosaukumu.</string>
+    <string name="problem_report_missing_description">Ievadiet aprakstu.</string>
 </resources>

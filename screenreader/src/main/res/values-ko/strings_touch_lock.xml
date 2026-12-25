@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">없음</string>
     <string name="value_locked_touch_sound">소리</string>
     <string name="value_locked_touch_vibration">진동</string>
+    <string name="value_lock_touch_proximity_in_call">통화 중 근접 센서가 가려져 있는 동안</string>
 </resources>

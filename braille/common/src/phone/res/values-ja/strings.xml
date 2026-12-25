@@ -173,4 +173,6 @@
     <string name="bk_gesture_previous_field_suggestion">前のオートコンプリート候補</string>
     <string name="bk_gesture_next_field_suggestion">次のオートコンプリート候補</string>
     <string name="bk_gesture_choose_field_suggestion">オートコンプリート候補を選択</string>
+    <string name="code_user_facing_name_georgian">ジョージア語</string>
+    <string name="braille_imported_tables_title">インポートした点字表</string>
 </resources>

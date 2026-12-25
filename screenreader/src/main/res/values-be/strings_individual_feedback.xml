@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Экран паказаны</string>
     <string name="individual_sound_full_charge">Поўная зарадка</string>
     <string name="individual_sound_emoji">Эмодзі</string>
+    <string name="individual_sound_unlock">Разблакіроўка</string>
+    <string name="individual_vibration_braille_space_or_cursor">Клавіятура Брайля: прабел або перамяшчэнне курсора</string>
+    <string name="individual_vibration_braille_delete">Клавіятура Брайля: выдаленне сімвала</string>
 </resources>

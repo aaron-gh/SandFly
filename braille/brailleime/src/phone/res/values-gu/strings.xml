@@ -268,4 +268,13 @@
         <item quantity="one">%d ઑટોકમ્પ્લીટ સૂચન</item>
         <item quantity="other">%d ઑટોકમ્પ્લીટ સૂચનો</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">શબ્દ સૂચનો</string>
+    <string name="title_pref_braille_next_word_suggestions">આગલા શબ્દનાં સૂચનો</string>
+    <string name="title_pref_ignored_edges">અવગણેલી ધાર</string>
+    <string name="title_pref_ignored_edge_top">ઉપરની ધાર</string>
+    <string name="title_pref_ignored_edge_bottom">નીચેની ધાર</string>
+    <string name="title_pref_ignored_edge_left">ડાબી ધાર</string>
+    <string name="title_pref_ignored_edge_right">જમણી ધાર</string>
+    <string name="value_ignored_edge_off">બંધ</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> સે.મી</string>
 </resources>

@@ -173,4 +173,6 @@
     <string name="bk_gesture_previous_field_suggestion">ယခင် အလိုအလျောက်ဖြည့် အကြံပြုချက်</string>
     <string name="bk_gesture_next_field_suggestion">နောက် အလိုအလျောက်ဖြည့် အကြံပြုချက်</string>
     <string name="bk_gesture_choose_field_suggestion">အလိုအလျောက်ဖြည့် အကြံပြုချက်ကို ရွေးရန်</string>
+    <string name="code_user_facing_name_georgian">ဂျော်ဂျီယာ</string>
+    <string name="braille_imported_tables_title">တင်သွင်းထားသော ဇယားများ</string>
 </resources>

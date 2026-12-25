@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">ఏమీ వద్దు</string>
     <string name="value_locked_touch_sound">సౌండ్</string>
     <string name="value_locked_touch_vibration">వైబ్రేషన్</string>
+    <string name="value_lock_touch_proximity_in_call">కాల్ సమయంలో సామీప్య సెన్సార్ కవర్ చేయబడి ఉన్నప్పుడు</string>
 </resources>

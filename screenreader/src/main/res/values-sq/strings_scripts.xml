@@ -187,4 +187,5 @@
     <string name="script_permission_files">Lexo, ndrysho dhe fshi skedarë në hapësirën e përbashkët</string>
     <string name="script_files_access">Ky skript ka nevojë për “Qasja te të gjitha skedarët” për SandFly.</string>
     <string name="script_files_access_java">Skriptet që ekzekutojnë kod Java e marrin edhe ato këtë qasje: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">Vetitë</string>
 </resources>

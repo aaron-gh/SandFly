@@ -15,7 +15,7 @@ Lệnh thoại cần quyền dùng micrô. SandFly ghi âm bằng trình nhận 
 
 Không dùng được lệnh thoại khi màn hình bị khoá hoặc trong khi thiết lập thiết bị. Khi màn hình bị khoá, SandFly thông báo điều này và đọc tên cử chỉ mở trình đơn SandFly.
 
-Để liệt kê các lệnh, nói “Trợ giúp”. SandFly mở **Tổng quan về lệnh thoại**.
+Để liệt kê các lệnh, nói “Trợ giúp” hoặc “Tôi có thể nói gì”. SandFly mở **Tổng quan về lệnh thoại**.
 
 Lệnh **Bắt đầu lệnh thoại** cũng có trong danh mục **Thao tác trên hệ thống**, nên một phím tắt hoặc một mục trình đơn có thể chạy lệnh này. Để thêm lệnh này vào trình đơn SandFly, xem [](#commands-edit-menu).
 

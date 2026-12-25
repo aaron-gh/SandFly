@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Cancel</string>
     <string name="radial_menu_closed">Menu closed</string>
     <string name="hint_radial_menu">Touch the middle of the screen and slide towards an item, then lift to select it. Lift in the middle to close.</string>
+    <string name="hint_radial_menu_at_touch">Touch where the menu opened and slide towards an item, then lift to select it. Lift in the middle to close.</string>
 </resources>

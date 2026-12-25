@@ -269,4 +269,13 @@
         <item quantity="few">%d sugestii de completare automată</item>
         <item quantity="other">%d de sugestii de completare automată</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Sugestii de cuvinte</string>
+    <string name="title_pref_braille_next_word_suggestions">Sugestii pentru cuvântul următor</string>
+    <string name="title_pref_ignored_edges">Margini ignorate</string>
+    <string name="title_pref_ignored_edge_top">Marginea de sus</string>
+    <string name="title_pref_ignored_edge_bottom">Marginea de jos</string>
+    <string name="title_pref_ignored_edge_left">Marginea din stânga</string>
+    <string name="title_pref_ignored_edge_right">Marginea din dreapta</string>
+    <string name="value_ignored_edge_off">Dezactivat</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

@@ -187,4 +187,5 @@
     <string name="script_permission_files">อ่าน เปลี่ยนแปลง และลบไฟล์ในพื้นที่เก็บข้อมูลที่แชร์</string>
     <string name="script_files_access">สคริปต์นี้ต้องใช้ “การเข้าถึงไฟล์ทั้งหมด” สำหรับ SandFly</string>
     <string name="script_files_access_java">สคริปต์ที่เรียกใช้โค้ด Java จะได้รับสิทธิ์นี้ด้วย: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">คุณสมบัติ</string>
 </resources>

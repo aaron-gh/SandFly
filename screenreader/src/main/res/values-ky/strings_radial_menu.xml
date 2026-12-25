@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Жокко чыгаруу</string>
     <string name="radial_menu_closed">Меню жабылды</string>
     <string name="hint_radial_menu">Экрандын ортосуна тийип, бир нерсени көздөй сыдырыңыз, андан соң тандоо үчүн манжаңызды көтөрүңүз. Жабуу үчүн манжаны ортодо көтөрүңүз.</string>
+    <string name="hint_radial_menu_at_touch">Меню ачылган жерге тийип, элементти көздөй жылдырыңыз, аны тандоо үчүн манжаңызды көтөрүңүз. Жабуу үчүн ортодо көтөрүңүз.</string>
 </resources>

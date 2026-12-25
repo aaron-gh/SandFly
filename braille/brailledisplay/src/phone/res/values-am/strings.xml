@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">የብሬይል ውጽዓት በማያ ገሱ ላይ ጠፍቷል</string>
     <string name="pref_secondary_output_code_title">ሁለተኛ የብሬይል ሰንጠረዥ</string>
     <string name="pref_secondary_output_code_none">ምንም</string>
+    <string name="bd_preference_key_learning_mode_title">የብሬይል ማሳያ ትዕዛዞችን ይለማመዱ</string>
+    <string name="bd_preference_key_learning_mode_summary_active">በብሬይል ማሳያዎ ላይ የሚገኙ ትዕዛዞችን ይማሩ</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">ትዕዛዞችን ለመማር የብሬይል ማሳያ ያገናኙ</string>
+    <string name="bd_learning_mode_instructions">ተግባሩን ለማወቅ በብሬይል ማሳያው ላይ ቁልፍ ይጫኑ። ለመውጣት control ከw ጋር ወይም escape ይጫኑ።</string>
+    <string name="bd_learning_mode_outro_message">የመማሪያ ሁነታ በመቆም ላይ</string>
+    <string name="bd_learning_mode_no_display_found">ምንም ማሳያ አልተገኘም፣ የመማሪያ ሁነታ በመቆም ላይ። የብሬይል ማሳያ ያገናኙ እና የመማሪያ ሁነታን እንደገና ያስጀምሩ።</string>
+    <string name="display_access_channel">የብሬይል ማሳያውን የሚጠቀሙ መተግበሪያዎች</string>
+    <string name="display_access_ask_title"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> የብሬይል ማሳያዎን እንዲጠቀም ይፈቀድ?</string>
+    <string name="display_access_ask_text">እስኪፈቅዱ ድረስ SandFly ማሳያውን ይይዛል።</string>
+    <string name="display_access_warning"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> የብሬይል ማሳያውን ሲጠቀም የሚተይቡትን ጨምሮ በማሳያው ላይ የሚጫነውን እያንዳንዱን ቁልፍ ይቀበላል፣ እና የሚመርጠውን በሕዋሶቹ ላይ ያሳያል። በዚያ ጊዜ SandFly ማሳያውን አይጠቀምም። የሚያምኗቸውን መተግበሪያዎች ብቻ ይፍቀዱ።</string>
+    <string name="display_access_allow">ፍቀድ</string>
+    <string name="display_access_deny">አትፍቀድ</string>
+    <string name="display_access_apps_title">የብሬይል ማሳያውን የሚጠቀሙ መተግበሪያዎች</string>
+    <string name="display_access_apps_summary">የሚፈቅዷቸው መተግበሪያዎች በራሳቸው BRLTTY የብሬይል ማሳያውን መጠቀም ይችላሉ። አንዱ ሲጠቀም SandFly ማሳያውን አይጠቀምም፣ እና መተግበሪያው በማሳያው ላይ የሚጫነውን እያንዳንዱን ቁልፍ ይቀበላል።</string>
+    <string name="display_access_apps_none">የብሬይል ማሳያውን መጠቀም የሚችል መተግበሪያ የለም።</string>
+    <string name="pref_bd_math_code_title">የሒሳብ ብሬይል ኮድ</string>
+    <string name="pref_bd_latex_as_math_title">LaTeXን እንደ ሒሳብ አሳይ</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB ቴክኒካል</string>
+    <string name="pref_bd_following_items_title">በባለብዙ መስመር ማሳያዎች ላይ ተከታይ ንጥሎችን አሳይ</string>
+    <string name="pref_bd_graphic_area_title">የDot Pad ግራፊክ ቦታ</string>
+    <string name="pref_bd_graphic_area_text_title">ጽሑፍ</string>
+    <string name="pref_bd_graphic_area_focused_image_title">ትኩረት የተደረገበት ንጥል ሥዕል</string>
 </resources>

@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">ਸਕ੍ਰੀਨ ਦਿਖਾਈ ਗਈ</string>
     <string name="individual_sound_full_charge">ਪੂਰਾ ਚਾਰਜ</string>
     <string name="individual_sound_emoji">ਇਮੋਜੀ</string>
+    <string name="individual_sound_unlock">ਅਣਲਾਕ</string>
+    <string name="individual_vibration_braille_space_or_cursor">ਬਰੇਲ ਕੀ-ਬੋਰਡ: ਸਪੇਸ ਜਾਂ ਕਰਸਰ ਹਿਲਾਉਣਾ</string>
+    <string name="individual_vibration_braille_delete">ਬਰੇਲ ਕੀ-ਬੋਰਡ: ਅੱਖਰ ਮਿਟਾਉਣਾ</string>
 </resources>

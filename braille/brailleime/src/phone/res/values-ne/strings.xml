@@ -268,4 +268,13 @@
         <item quantity="one">%d स्वतः पूर्ण सुझाव</item>
         <item quantity="other">%d स्वतः पूर्ण सुझावहरू</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">शब्द सुझावहरू</string>
+    <string name="title_pref_braille_next_word_suggestions">अर्को शब्दका सुझावहरू</string>
+    <string name="title_pref_ignored_edges">बेवास्ता गरिने किनाराहरू</string>
+    <string name="title_pref_ignored_edge_top">माथिल्लो किनारा</string>
+    <string name="title_pref_ignored_edge_bottom">तल्लो किनारा</string>
+    <string name="title_pref_ignored_edge_left">बायाँ किनारा</string>
+    <string name="title_pref_ignored_edge_right">दायाँ किनारा</string>
+    <string name="value_ignored_edge_off">अफ</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> सेमी</string>
 </resources>

@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">სია ეკრანზე</string>
     <string name="macro_insert_value">მნიშვნელობის ჩასმა</string>
     <string name="macro_value_clipboard">ბუფერი</string>
+    <string name="macro_do_ask_ai">AI-ს შეკითხვა</string>
+    <string name="macro_add_folder">საქაღალდის დამატება</string>
+    <string name="macro_folders">საქაღალდეები</string>
+    <string name="macro_folder">საქაღალდე</string>
+    <string name="macro_no_folder">საქაღალდის გარეშე</string>
+    <string name="macro_delete_folder">საქაღალდის წაშლა</string>
+    <string name="macro_folder_menu_show_as">მენიუს ჩვენება როგორც</string>
+    <string name="macro_delete_folder_confirm">წაიშალოს საქაღალდე „<xliff:g id="name" example="Messages">%1$s</xliff:g>“? მისი მაკროები საქაღალდიდან გამოვა.</string>
+    <string name="macro_silent_stop">ჩუმად შეჩერება, როცა „ვერ მოიძებნა“ ან „დრო ამოიწურა“</string>
+    <string name="macro_folders_full">არ დაემატა: უკვე არის <xliff:g id="count" example="1000">%1$d</xliff:g> საქაღალდე</string>
+    <string name="macro_folder_command">მაკროების საქაღალდე „<xliff:g id="name" example="Messages">%1$s</xliff:g>“</string>
+    <string name="macro_app_folder_command">მაკროების საქაღალდე „<xliff:g id="name" example="Messages">%1$s</xliff:g>“, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">გაშვება აუდიო მოწყობილობის დაკავშირებისას</string>
+    <string name="macro_on_disconnect">გაშვება აუდიო მოწყობილობის გათიშვისას</string>
+    <string name="macro_value_audio">დაკავშირებული აუდიო მოწყობილობები</string>
 </resources>

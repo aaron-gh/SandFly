@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Đã hiện màn hình</string>
     <string name="individual_sound_full_charge">Đã sạc đầy</string>
     <string name="individual_sound_emoji">Biểu tượng cảm xúc</string>
+    <string name="individual_sound_unlock">Mở khoá</string>
+    <string name="individual_vibration_braille_space_or_cursor">Bàn phím chữ nổi: dấu cách hoặc di chuyển con trỏ</string>
+    <string name="individual_vibration_braille_delete">Bàn phím chữ nổi: xoá một ký tự</string>
 </resources>

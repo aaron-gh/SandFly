@@ -268,4 +268,13 @@
         <item quantity="one">%d ինքնալրացման առաջարկ</item>
         <item quantity="other">%d ինքնալրացման առաջարկ</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Բառերի առաջարկներ</string>
+    <string name="title_pref_braille_next_word_suggestions">Հաջորդ բառի առաջարկներ</string>
+    <string name="title_pref_ignored_edges">Անտեսվող եզրեր</string>
+    <string name="title_pref_ignored_edge_top">Վերևի եզր</string>
+    <string name="title_pref_ignored_edge_bottom">Ներքևի եզր</string>
+    <string name="title_pref_ignored_edge_left">Ձախ եզր</string>
+    <string name="title_pref_ignored_edge_right">Աջ եզր</string>
+    <string name="value_ignored_edge_off">Անջատված</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> սմ</string>
 </resources>

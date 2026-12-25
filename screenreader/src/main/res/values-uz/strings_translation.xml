@@ -71,4 +71,5 @@
     <string name="translation_swapped"><xliff:g id="source" example="German">%1$s</xliff:g> tilidan <xliff:g id="target" example="English">%2$s</xliff:g> tiliga</string>
     <string name="translation_title">Tarjima</string>
     <string name="translation_untranslated_none">Hech qanday</string>
+    <string name="translation_service_ml_kit">Qurilmada (ML Kit)</string>
 </resources>

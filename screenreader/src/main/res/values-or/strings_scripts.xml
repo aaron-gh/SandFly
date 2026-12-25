@@ -187,4 +187,5 @@
     <string name="script_permission_files">ସେୟାର୍ ହୋଇଥିବା ଷ୍ଟୋରେଜରେ ଥିବା ଫାଇଲ ପଢ଼ିବା, ବଦଳାଇବା ଓ ଡିଲିଟ କରିବା</string>
     <string name="script_files_access">ଏହି ସ୍କ୍ରିପ୍ଟକୁ SandFly ପାଇଁ “ସମସ୍ତ ଫାଇଲର ଆକ୍ସେସ” ଦରକାର।</string>
     <string name="script_files_access_java">Java କୋଡ ଚଲାଉଥିବା ସ୍କ୍ରିପ୍ଟ ମଧ୍ୟ ଏହି ଆକ୍ସେସ ପାଏ: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">ଗୁଣଧର୍ମ</string>
 </resources>

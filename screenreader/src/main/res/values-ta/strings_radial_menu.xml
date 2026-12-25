@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">ரத்துசெய்</string>
     <string name="radial_menu_closed">மெனு மூடப்பட்டது</string>
     <string name="hint_radial_menu">திரையின் நடுப்பகுதியைத் தொட்டு, ஒரு பொருளை நோக்கி ஸ்லைடு செய்து, அதைத் தேர்ந்தெடுக்க உயர்த்தவும். மூடுவதற்கு நடுவில் தூக்குங்கள்.</string>
+    <string name="hint_radial_menu_at_touch">மெனு திறந்த இடத்தைத் தொட்டு, ஒரு உருப்படியை நோக்கி நகர்த்தி, அதைத் தேர்ந்தெடுக்க விரலை எடுக்கவும். மூட, நடுவில் விரலை எடுக்கவும்.</string>
 </resources>

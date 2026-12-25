@@ -16,6 +16,8 @@ Algunas funciones necesitan una versión posterior de Android, y otras necesitan
 
 SandFly se publica como archivo APK en la [página de versiones de SandFly](https://github.com/aaron-gh/SandFly/releases/latest). `sandfly.apk` es para teléfonos, tablets y TV, y `sandfly-wear.apk` es para relojes.
 
+Las compilaciones de desarrollo y las versiones posteriores a la 0.8.0 también tienen un APK más pequeño para cada tipo de procesador (ABI): `sandfly-arm64-v8a.apk`, `sandfly-armeabi-v7a.apk` y `sandfly-x86_64.apk`, y `sandfly-wear-` seguido de los mismos nombres para relojes. La mayoría de los teléfonos usan arm64-v8a. Un APK para otra ABI no se instala.
+
 Para instalar SandFly en un teléfono o una tablet:
 
 1. En el teléfono, abre la [última versión](https://github.com/aaron-gh/SandFly/releases/latest) en un navegador.

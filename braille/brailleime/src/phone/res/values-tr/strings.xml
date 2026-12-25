@@ -268,4 +268,13 @@
         <item quantity="one">%d otomatik tamamlama önerisi</item>
         <item quantity="other">%d otomatik tamamlama önerisi</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Kelime önerileri</string>
+    <string name="title_pref_braille_next_word_suggestions">Sonraki kelime önerileri</string>
+    <string name="title_pref_ignored_edges">Yok sayılan kenarlar</string>
+    <string name="title_pref_ignored_edge_top">Üst kenar</string>
+    <string name="title_pref_ignored_edge_bottom">Alt kenar</string>
+    <string name="title_pref_ignored_edge_left">Sol kenar</string>
+    <string name="title_pref_ignored_edge_right">Sağ kenar</string>
+    <string name="value_ignored_edge_off">Kapalı</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

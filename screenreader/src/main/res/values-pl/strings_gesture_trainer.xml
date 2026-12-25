@@ -320,4 +320,29 @@
     <string name="gesture_trainer_try_gesture">Wypróbuj gest</string>
     <string name="gesture_trainer_advice_tap_hold">Zbyt wcześnie unosisz palce po ostatnim stuknięciu. Zmniejsz wartość ustawienia „<xliff:g id="setting">%1$s</xliff:g>”, aby wystarczyło krótsze przytrzymanie.</string>
   <string name="gesture_trainer_finding_tap_both_halves">Stuknięto palcami w obu połowach ekranu.</string>
+    <string name="gesture_trainer_group_hold_zones">Przytrzymanie w połowie lub ćwiartce, potem gest</string>
+    <string name="gesture_trainer_zone_top_half">górnej połowie</string>
+    <string name="gesture_trainer_zone_bottom_half">dolnej połowie</string>
+    <string name="gesture_trainer_zone_left_half">lewej połowie</string>
+    <string name="gesture_trainer_zone_right_half">prawej połowie</string>
+    <string name="gesture_trainer_zone_top_left_quarter">lewej górnej ćwiartce</string>
+    <string name="gesture_trainer_zone_top_right_quarter">prawej górnej ćwiartce</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">lewej dolnej ćwiartce</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">prawej dolnej ćwiartce</string>
+    <string name="gesture_trainer_how_hold_start">Przytrzymaj jeden palec na ekranie, z dala od krawędzi, nieruchomo. Po co najmniej <xliff:g id="ms">%1$d</xliff:g> ms, nie odrywając go, wykonaj resztę gestu pozostałymi palcami.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Przytrzymaj jeden palec w <xliff:g id="zone">%1$s</xliff:g> ekranu, z dala od krawędzi, nieruchomo. Po co najmniej <xliff:g id="ms">%2$d</xliff:g> ms, nie odrywając go, wykonaj resztę gestu pozostałymi palcami.</string>
+    <string name="gesture_trainer_how_hold_end">Przytrzymany palec unieś na końcu.</string>
+    <string name="gesture_trainer_how_hold_swipe">Przesuń <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="direction">%2$s</xliff:g> po linii prostej o co najmniej <xliff:g id="mm">%3$d</xliff:g> mm, a następnie unieś.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Przesuń <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="first">%2$s</xliff:g> o około 2 cm, a następnie bez odrywania wróć po linii prostej <xliff:g id="second">%3$s</xliff:g> o około 2 cm i unieś.</string>
+    <string name="gesture_trainer_how_hold_edge">Jednym palcem zacznij nie dalej niż <xliff:g id="edge_width">%2$d</xliff:g> mm od <xliff:g id="edge">%1$s</xliff:g> i przesuń <xliff:g id="direction">%3$s</xliff:g> w głąb ekranu o co najmniej <xliff:g id="mm">%4$d</xliff:g> mm, a następnie unieś.</string>
+    <string name="gesture_trainer_how_hold_along">Jednym palcem zacznij nie dalej niż <xliff:g id="edge_width">%2$d</xliff:g> mm od <xliff:g id="edge">%1$s</xliff:g> i przesuń <xliff:g id="direction">%3$s</xliff:g> wzdłuż niej o co najmniej <xliff:g id="mm">%4$d</xliff:g> mm, a następnie unieś.</string>
+    <string name="gesture_trainer_how_hold_corner">Stuknij <xliff:g id="taps">%1$s</xliff:g> jednym palcem w <xliff:g id="corner">%2$s</xliff:g> rogu ekranu, nie dalej niż <xliff:g id="size">%3$d</xliff:g> mm od każdej z dwóch krawędzi, i szybko unieś palec.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Pozostałe palce dotknęły ekranu <xliff:g id="ms">%1$d</xliff:g> ms po przytrzymanym palcu, a przytrzymany palec musi najpierw dotykać ekranu co najmniej <xliff:g id="limit">%2$d</xliff:g> ms.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Połóż pierwszy palec i chwilę odczekaj, zanim pozostałe palce dotkną ekranu.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Przytrzymany palec uniesiono, zanim pozostałe palce zakończyły gest.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Trzymaj pierwszy palec na ekranie, dopóki pozostałe palce nie wykonają całego gestu i nie zostaną uniesione.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Palce poza przytrzymanym: <xliff:g id="fingers">%1$d</xliff:g> zamiast <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Przytrzymany palec był w <xliff:g id="zone">%1$s</xliff:g>, a w tym ćwiczeniu należy go trzymać w <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Umieść przytrzymany palec wyraźnie wewnątrz połowy lub ćwiartki podanej w ćwiczeniu, z dala od środka ekranu.</string>
+    <string name="gesture_trainer_measure_hold_first">przytrzymany palec na ekranie <xliff:g id="ms">%1$d</xliff:g> ms przed pozostałymi</string>
 </resources>

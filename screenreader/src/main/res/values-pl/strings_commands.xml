@@ -102,4 +102,14 @@
     <string name="command_no_quick_tasks">Brak gestów Szybkich zadań</string>
     <string name="command_remove_quick_task">Usuń z Szybkich zadań</string>
     <string name="commands_category_item_swipes">Przesunięcia na elemencie</string>
+    <string name="shortcut_add_macro_for_app">Dodaj makro dla tej aplikacji</string>
+    <string name="title_pref_item_gestures">Gesty na elementach</string>
+    <string name="title_pref_gesture_order">Kolejność gestów</string>
+    <string name="shortcut_item_gestures_for_item">Gesty dla tego elementu</string>
+    <string name="item_gestures_add_rule">Dodaj regułę</string>
+    <string name="item_gestures_applies_when">Obowiązuje, gdy</string>
+    <string name="item_gestures_delete_rule">Usuń regułę</string>
+    <string name="item_gestures_new_name">Reguła <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">Wyświetlaj jako</string>
+    <string name="list_grid_columns_automatic">Automatycznie</string>
 </resources>

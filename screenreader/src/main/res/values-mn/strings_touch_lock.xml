@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Юу ч үгүй</string>
     <string name="value_locked_touch_sound">Дуу</string>
     <string name="value_locked_touch_vibration">Чичиргээ</string>
+    <string name="value_lock_touch_proximity_in_call">Дуудлагын үед ойртолтын мэдрэгч халхлагдсан үед</string>
 </resources>

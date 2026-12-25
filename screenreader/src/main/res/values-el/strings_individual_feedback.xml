@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Η οθόνη εμφανίστηκε</string>
     <string name="individual_sound_full_charge">Πλήρης φόρτιση</string>
     <string name="individual_sound_emoji">Emoji</string>
+    <string name="individual_sound_unlock">Ξεκλείδωμα</string>
+    <string name="individual_vibration_braille_space_or_cursor">Πληκτρολόγιο μπράιγ: διάστημα ή μετακίνηση δρομέα</string>
+    <string name="individual_vibration_braille_delete">Πληκτρολόγιο μπράιγ: διαγραφή χαρακτήρα</string>
 </resources>

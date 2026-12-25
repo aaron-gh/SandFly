@@ -289,4 +289,10 @@
     <string name="script_builder_rule_for_row">Сваки ред попут оног у ком се налази</string>
     <string name="script_builder_rule_for_item_choice">Свака ставка слична прегледаној ставци</string>
     <string name="script_builder_setting_command">Команда</string>
+    <string name="script_builder_recording_item_not_pressed">Ставка правила није притиснута. Притисци пре ње се не снимају.</string>
+    <string name="script_builder_when_audio_connect">Када се аудио уређај повеже</string>
+    <string name="script_builder_when_audio_disconnect">Када се аудио уређај прекине</string>
+    <string name="script_builder_when_audio_connect_value">Када се аудио уређај повеже: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Када се аудио уређај прекине: %1$s</string>
+    <string name="script_builder_device_name">Назив уређаја</string>
 </resources>

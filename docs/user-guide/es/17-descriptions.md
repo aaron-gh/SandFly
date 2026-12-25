@@ -132,7 +132,7 @@ Estos comandos están en la categoría **Descripciones de imagen y pantalla** de
 - **Compartir imagen del elemento enfocado** y **Compartir captura de pantalla**: toman una captura del elemento enfocado o de toda la pantalla y abren con ella la hoja para compartir de Android, para enviarla a otra app. Requieren Android 11 o versiones posteriores. Las ventanas seguras se ven negras en la captura.
 - **Informar una respuesta de IA**: abre un informe de problemas con el último texto que dio un modelo de IA, como una descripción o una respuesta. Consulta [](#help).
 
-Con SandFly Pro, la categoría también tiene los comandos de SandFly Pro: los comandos de reconocimiento de pantalla, **Explore screen**, **Explore image**, **Type AI agent task**, **Crear un script con SandFly Pro** y los comandos del control remoto. **Start or stop AI agent task** está en la categoría **SandFly**. Consulta [](#pro).
+Con SandFly Pro, la categoría también tiene los comandos de SandFly Pro: los comandos de reconocimiento de pantalla, **Explorar pantalla**, **Explorar imagen**, **Escribir tarea del agente de IA**, **Crear un script con SandFly Pro** y los comandos del control remoto. **Iniciar o detener tarea del agente de IA** está en la categoría **SandFly**. Consulta [](#pro).
 
 La categoría **Reconocimiento en vivo** tiene un comando para cada modo del Reconocimiento en vivo, como **Reconocimiento en directo: Escenas**, y **Detener el reconocimiento en directo**. Consulta [](#descriptions-live-recognition).
 
@@ -140,7 +140,7 @@ Para conocer los gestos y las combinaciones de teclas predeterminados, consulta 
 
 #### Control de lectura Acciones de IA {#descriptions-ai-actions}
 
-El control de lectura **Acciones de IA** ejecuta **Describir la pantalla**, **Decir la descripción de la pantalla**, **Preguntar sobre la pantalla**, **Describir imagen**, **Decir la descripción de la imagen**, **Preguntar sobre la imagen**, **Leer texto en la imagen**, **Leer texto en la pantalla**, **Compartir imagen del elemento enfocado** y **Compartir captura de pantalla**, y con SandFly Pro, **Explore screen**, **Explore image**, **Start or stop AI agent task** y **Type AI agent task**. Requiere Android 11 o versiones posteriores.
+El control de lectura **Acciones de IA** ejecuta **Describir la pantalla**, **Decir la descripción de la pantalla**, **Preguntar sobre la pantalla**, **Describir imagen**, **Decir la descripción de la imagen**, **Preguntar sobre la imagen**, **Leer texto en la imagen**, **Leer texto en la pantalla**, **Compartir imagen del elemento enfocado** y **Compartir captura de pantalla**, y con SandFly Pro, **Explorar pantalla**, **Explorar imagen**, **Iniciar o detener tarea del agente de IA** y **Escribir tarea del agente de IA**. Requiere Android 11 o versiones posteriores.
 
 1. Elige el control de lectura **Acciones de IA**.
 2. Desliza hacia arriba o hacia abajo para elegir una acción.

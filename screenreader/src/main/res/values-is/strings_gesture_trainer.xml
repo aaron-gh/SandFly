@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Hraðstrok</string>
     <string name="gesture_trainer_try_gesture">Prófa bendingu</string>
     <string name="gesture_trainer_advice_tap_hold">Fingrunum er lyft of fljótt við síðasta bankið. Lægra gildi í <xliff:g id="setting">%1$s</xliff:g> leyfir styttra hald.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Fingurnir ýttu í báðum helmingum skjásins.</string>
+    <string name="gesture_trainer_group_hold_zones">Halda inni í helmingi eða fjórðungi, síðan bending</string>
+    <string name="gesture_trainer_zone_top_half">efri helmingi</string>
+    <string name="gesture_trainer_zone_bottom_half">neðri helmingi</string>
+    <string name="gesture_trainer_zone_left_half">vinstri helmingi</string>
+    <string name="gesture_trainer_zone_right_half">hægri helmingi</string>
+    <string name="gesture_trainer_zone_top_left_quarter">efri vinstri fjórðungi</string>
+    <string name="gesture_trainer_zone_top_right_quarter">efri hægri fjórðungi</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">neðri vinstri fjórðungi</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">neðri hægri fjórðungi</string>
+    <string name="gesture_trainer_how_hold_start">Haltu einum fingri á skjánum, fjarri brúnunum, og hafðu hann kyrran. Eftir að minnsta kosti <xliff:g id="ms">%1$d</xliff:g> ms, á meðan hann er enn niðri, skaltu ljúka bendingunni með öðrum fingrum.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Haltu einum fingri í <xliff:g id="zone">%1$s</xliff:g> skjásins, fjarri brúnunum, og hafðu hann kyrran. Eftir að minnsta kosti <xliff:g id="ms">%2$d</xliff:g> ms, á meðan hann er enn niðri, skaltu ljúka bendingunni með öðrum fingrum.</string>
+    <string name="gesture_trainer_how_hold_end">Lyftu fingrinum sem haldið er niðri síðast.</string>
+    <string name="gesture_trainer_how_hold_swipe">Renndu <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="direction">%2$s</xliff:g> í beinni línu að minnsta kosti <xliff:g id="mm">%3$d</xliff:g> mm, lyftu svo.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Renndu <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="first">%2$s</xliff:g> um 2 cm, farðu síðan beint til baka <xliff:g id="second">%3$s</xliff:g> um 2 cm án þess að lyfta, og lyftu.</string>
+    <string name="gesture_trainer_how_hold_edge">Byrjaðu með einn fingur ekki meira en <xliff:g id="edge_width">%2$d</xliff:g> mm frá <xliff:g id="edge">%1$s</xliff:g> og renndu <xliff:g id="direction">%3$s</xliff:g> inn á skjáinn að minnsta kosti <xliff:g id="mm">%4$d</xliff:g> mm, lyftu svo.</string>
+    <string name="gesture_trainer_how_hold_along">Byrjaðu með einn fingur ekki meira en <xliff:g id="edge_width">%2$d</xliff:g> mm frá <xliff:g id="edge">%1$s</xliff:g> og renndu <xliff:g id="direction">%3$s</xliff:g> meðfram henni að minnsta kosti <xliff:g id="mm">%4$d</xliff:g> mm, lyftu svo.</string>
+    <string name="gesture_trainer_how_hold_corner">Ýttu <xliff:g id="taps">%1$s</xliff:g> með einum fingri á <xliff:g id="corner">%2$s</xliff:g> horn skjásins, ekki meira en <xliff:g id="size">%3$d</xliff:g> mm frá báðum brúnum, og lyftu hratt.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Hinir fingurnir snertu skjáinn <xliff:g id="ms">%1$d</xliff:g> ms á eftir fingrinum sem haldið er niðri, og hann verður fyrst að vera niðri í að minnsta kosti <xliff:g id="limit">%2$d</xliff:g> ms.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Settu fyrsta fingurinn niður og bíddu andartak áður en hinir fingurnir snerta skjáinn.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Fingrinum sem haldið var niðri var lyft áður en hinir fingurnir luku bendingunni.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Hafðu fyrsta fingurinn á skjánum þar til hinir fingurnir hafa lokið allri bendingunni og lyfst.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Fingur auk þess sem haldið er niðri: <xliff:g id="fingers">%1$d</xliff:g> í stað <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Fingrinum var haldið í <xliff:g id="zone">%1$s</xliff:g>, og í þessari æfingu er honum haldið í <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Settu fingurinn sem haldið er niðri vel inn í helminginn eða fjórðunginn sem æfingin nefnir, fjarri miðju skjásins.</string>
+    <string name="gesture_trainer_measure_hold_first">fingri haldið niðri <xliff:g id="ms">%1$d</xliff:g> ms á undan hinum</string>
 </resources>

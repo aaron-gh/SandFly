@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">እሱ ያለበትን ረድፍ የሚመስል እያንዳንዱ ረድፍ</string>
     <string name="script_builder_rule_for_item_choice">እንደ ተመረመረው ንጥል ያለ እያንዳንዱ ንጥል</string>
     <string name="script_builder_setting_command">ትዕዛዝ</string>
+    <string name="script_builder_recording_item_not_pressed">የደንቡ ንጥል አልተጫነም። ከእሱ በፊት ያሉ መጫኖች አልተቀረጹም።</string>
+    <string name="script_builder_when_audio_connect">የኦዲዮ መሣሪያ ሲገናኝ</string>
+    <string name="script_builder_when_audio_disconnect">የኦዲዮ መሣሪያ ግንኙነት ሲቋረጥ</string>
+    <string name="script_builder_when_audio_connect_value">የኦዲዮ መሣሪያ ሲገናኝ፦ %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">የኦዲዮ መሣሪያ ግንኙነት ሲቋረጥ፦ %1$s</string>
+    <string name="script_builder_device_name">የመሣሪያ ስም</string>
 </resources>

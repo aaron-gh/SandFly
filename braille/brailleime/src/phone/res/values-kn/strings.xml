@@ -268,4 +268,13 @@
         <item quantity="one">%d ಸ್ವಯಂಪೂರ್ಣ ಸಲಹೆ</item>
         <item quantity="other">%d ಸ್ವಯಂಪೂರ್ಣ ಸಲಹೆಗಳು</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">ಪದ ಸಲಹೆಗಳು</string>
+    <string name="title_pref_braille_next_word_suggestions">ಮುಂದಿನ ಪದ ಸಲಹೆಗಳು</string>
+    <string name="title_pref_ignored_edges">ನಿರ್ಲಕ್ಷಿಸಿದ ಅಂಚುಗಳು</string>
+    <string name="title_pref_ignored_edge_top">ಮೇಲಿನ ಅಂಚು</string>
+    <string name="title_pref_ignored_edge_bottom">ಕೆಳಗಿನ ಅಂಚು</string>
+    <string name="title_pref_ignored_edge_left">ಎಡ ಅಂಚು</string>
+    <string name="title_pref_ignored_edge_right">ಬಲ ಅಂಚು</string>
+    <string name="value_ignored_edge_off">ಆಫ್</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> ಸೆಂ.ಮೀ</string>
 </resources>

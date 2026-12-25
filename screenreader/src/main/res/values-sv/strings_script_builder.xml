@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">Varje rad som den det finns i</string>
     <string name="script_builder_rule_for_item_choice">Varje objekt som liknar det inspekterade objektet</string>
     <string name="script_builder_setting_command">Kommando</string>
+    <string name="script_builder_recording_item_not_pressed">Regelns objekt trycktes inte. Tryck före det spelas inte in.</string>
+    <string name="script_builder_when_audio_connect">När en ljudenhet ansluts</string>
+    <string name="script_builder_when_audio_disconnect">När en ljudenhet kopplas från</string>
+    <string name="script_builder_when_audio_connect_value">När en ljudenhet ansluts: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">När en ljudenhet kopplas från: %1$s</string>
+    <string name="script_builder_device_name">Enhetsnamn</string>
 </resources>

@@ -413,4 +413,5 @@
     <string name="notification_stream_notification">ਸੂਚਨਾ ਵਾਲੀਅਮ</string>
     <string name="notification_stream_alarm">ਅਲਾਰਮ ਵਾਲੀਅਮ</string>
     <string name="notification_history_tile_label">ਸੂਚਨਾ ਇਤਿਹਾਸ</string>
+    <string name="notification_summary_lock_screen_title">ਸਕ੍ਰੀਨ ਚਾਲੂ ਹੋਣ \'ਤੇ ਲੌਕ ਸਕ੍ਰੀਨ ਦੀਆਂ ਸੂਚਨਾਵਾਂ ਪੜ੍ਹੋ</string>
 </resources>

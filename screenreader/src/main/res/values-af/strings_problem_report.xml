@@ -82,4 +82,10 @@
     <string name="report_notification_reply">Antwoord op <xliff:g id="title" example="Focus skips a row">%1$s</xliff:g></string>
     <string name="report_notification_status"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>: <xliff:g id="status" example="Closed, completed">%2$s</xliff:g></string>
     <string name="title_pref_privacy_policy">Privaatheidsbeleid</string>
+    <string name="title_pref_share_log">Deel log</string>
+    <string name="share_log_note">Die log kan teks van die skerm en getikte teks bevat.</string>
+    <string name="share_log_preparing">Berei log voor</string>
+    <string name="share_log_failed">Log nie gedeel nie.</string>
+    <string name="problem_report_missing_title">Voer ’n titel in.</string>
+    <string name="problem_report_missing_description">Voer ’n beskrywing in.</string>
 </resources>

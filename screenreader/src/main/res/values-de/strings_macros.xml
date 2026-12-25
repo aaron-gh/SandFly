@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">Liste auf dem Bildschirm</string>
     <string name="macro_insert_value">Wert einfügen</string>
     <string name="macro_value_clipboard">Zwischenablage</string>
+    <string name="macro_do_ask_ai">KI fragen</string>
+    <string name="macro_add_folder">Ordner hinzufügen</string>
+    <string name="macro_folders">Ordner</string>
+    <string name="macro_folder">Ordner</string>
+    <string name="macro_no_folder">Kein Ordner</string>
+    <string name="macro_delete_folder">Ordner löschen</string>
+    <string name="macro_folder_menu_show_as">Menü anzeigen als</string>
+    <string name="macro_delete_folder_confirm">Ordner <xliff:g id="name" example="Messages">%1$s</xliff:g> löschen? Seine Makros werden aus dem Ordner verschoben.</string>
+    <string name="macro_silent_stop">Bei „Nicht gefunden“ oder „Zeitüberschreitung“ ohne Ansage beenden</string>
+    <string name="macro_folders_full">Nicht hinzugefügt: Es gibt <xliff:g id="count" example="1000">%1$d</xliff:g> Ordner</string>
+    <string name="macro_folder_command">Makroordner <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Makroordner <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Ausführen, wenn ein Audiogerät verbunden wird</string>
+    <string name="macro_on_disconnect">Ausführen, wenn ein Audiogerät getrennt wird</string>
+    <string name="macro_value_audio">Verbundene Audiogeräte</string>
 </resources>

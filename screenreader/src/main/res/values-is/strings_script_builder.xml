@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">Hver lína eins og sú sem það er í</string>
     <string name="script_builder_rule_for_item_choice">Hvert atriði eins og skoðaða atriðið</string>
     <string name="script_builder_setting_command">Skipun</string>
+    <string name="script_builder_recording_item_not_pressed">Ekki var ýtt á atriði reglunnar. Ýtingar á undan því eru ekki teknar upp.</string>
+    <string name="script_builder_when_audio_connect">Þegar hljóðtæki tengist</string>
+    <string name="script_builder_when_audio_disconnect">Þegar hljóðtæki aftengist</string>
+    <string name="script_builder_when_audio_connect_value">Þegar hljóðtæki tengist: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Þegar hljóðtæki aftengist: %1$s</string>
+    <string name="script_builder_device_name">Heiti tækis</string>
 </resources>

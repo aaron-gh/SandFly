@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">Each row like the one it is in</string>
     <string name="script_builder_rule_for_item_choice">Each item like the inspected one</string>
     <string name="script_builder_setting_command">Command</string>
+    <string name="script_builder_recording_item_not_pressed">The item of the rule was not pressed. Presses before it are not recorded.</string>
+    <string name="script_builder_when_audio_connect">When an audio device connects</string>
+    <string name="script_builder_when_audio_disconnect">When an audio device disconnects</string>
+    <string name="script_builder_when_audio_connect_value">When an audio device connects: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">When an audio device disconnects: %1$s</string>
+    <string name="script_builder_device_name">Device name</string>
 </resources>

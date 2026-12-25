@@ -268,4 +268,13 @@
         <item quantity="one">%d πρόταση αυτόματης συμπλήρωσης</item>
         <item quantity="other">%d προτάσεις αυτόματης συμπλήρωσης</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Προτάσεις λέξεων</string>
+    <string name="title_pref_braille_next_word_suggestions">Προτάσεις επόμενης λέξης</string>
+    <string name="title_pref_ignored_edges">Άκρες που παραβλέπονται</string>
+    <string name="title_pref_ignored_edge_top">Επάνω άκρη</string>
+    <string name="title_pref_ignored_edge_bottom">Κάτω άκρη</string>
+    <string name="title_pref_ignored_edge_left">Αριστερή άκρη</string>
+    <string name="title_pref_ignored_edge_right">Δεξιά άκρη</string>
+    <string name="value_ignored_edge_off">Ανενεργό</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> εκ</string>
 </resources>

@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">המסך מוצג</string>
     <string name="individual_sound_full_charge">טעינה מלאה</string>
     <string name="individual_sound_emoji">אימוג\'י</string>
+    <string name="individual_sound_unlock">ביטול נעילה</string>
+    <string name="individual_vibration_braille_space_or_cursor">מקלדת ברייל: רווח או הזזת הסמן</string>
+    <string name="individual_vibration_braille_delete">מקלדת ברייל: מחיקת תו</string>
 </resources>

@@ -269,4 +269,13 @@
         <item quantity="two">%d הצעות להשלמה אוטומטית</item>
         <item quantity="other">%d הצעות להשלמה אוטומטית</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">הצעות למילים</string>
+    <string name="title_pref_braille_next_word_suggestions">הצעות למילה הבאה</string>
+    <string name="title_pref_ignored_edges">קצוות שמתעלמים מהם</string>
+    <string name="title_pref_ignored_edge_top">הקצה העליון</string>
+    <string name="title_pref_ignored_edge_bottom">הקצה התחתון</string>
+    <string name="title_pref_ignored_edge_left">הקצה השמאלי</string>
+    <string name="title_pref_ignored_edge_right">הקצה הימני</string>
+    <string name="value_ignored_edge_off">מושבת</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> ס״מ</string>
 </resources>

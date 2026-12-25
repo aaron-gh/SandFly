@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">Gyors feladatok kézmozdulat kiválasztása</string>
     <string name="command_no_quick_tasks">Nincs Gyors feladatok kézmozdulat</string>
     <string name="command_remove_quick_task">Eltávolítás a Gyors feladatokból</string>
+    <string name="commands_category_item_swipes">Csúsztatások az elemen</string>
+    <string name="shortcut_add_macro_for_app">Makró hozzáadása ehhez az alkalmazáshoz</string>
+    <string name="title_pref_item_gestures">Kézmozdulatok az elemeken</string>
+    <string name="title_pref_gesture_order">Kézmozdulatok sorrendje</string>
+    <string name="shortcut_item_gestures_for_item">Kézmozdulatok ehhez az elemhez</string>
+    <string name="item_gestures_add_rule">Szabály hozzáadása</string>
+    <string name="item_gestures_applies_when">Érvényes, ha</string>
+    <string name="item_gestures_delete_rule">Szabály törlése</string>
+    <string name="item_gestures_new_name"><xliff:g id="number" example="2">%1$d</xliff:g>. szabály</string>
+    <string name="list_show_as">Megjelenítés</string>
+    <string name="list_grid_columns_automatic">Automatikus</string>
 </resources>

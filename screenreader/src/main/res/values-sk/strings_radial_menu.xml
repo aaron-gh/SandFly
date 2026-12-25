@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Zrušiť</string>
     <string name="radial_menu_closed">Menu je zatvorené</string>
     <string name="hint_radial_menu">Dotknite sa stredu obrazovky, posuňte prst k položke a zdvihnutím prsta ju vyberte. Na zatvorenie zdvihnite prst v strede.</string>
+    <string name="hint_radial_menu_at_touch">Dotknite sa miesta, kde sa ponuka otvorila, a posuňte prst k položke. Zdvihnutím prsta ju vyberiete. Zdvihnutím v strede ponuku zatvoríte.</string>
 </resources>

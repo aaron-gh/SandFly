@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Punktskriftsutdata på skärmen: av</string>
     <string name="pref_secondary_output_code_title">Sekundär punktskriftstabell</string>
     <string name="pref_secondary_output_code_none">Ingen</string>
+    <string name="bd_preference_key_learning_mode_title">Öva på kommandon för punktskriftsskärmen</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Lär dig kommandona som finns på din punktskriftsskärm</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Anslut en punktskriftsskärm för att lära dig kommandon</string>
+    <string name="bd_learning_mode_instructions">Tryck på en tangent på punktskriftsskärmen för att höra vad den gör. Tryck på Ctrl+W eller Escape för att avsluta.</string>
+    <string name="bd_learning_mode_outro_message">Avslutar inlärningsläget</string>
+    <string name="bd_learning_mode_no_display_found">Ingen skärm hittades, avslutar inlärningsläget. Anslut en punktskriftsskärm och starta inlärningsläget igen.</string>
+    <string name="display_access_channel">Appar som använder punktskriftsskärmen</string>
+    <string name="display_access_ask_title">Vill du tillåta att <xliff:g id="app" example="LinDeck">%1$s</xliff:g> använder din punktskriftsskärm?</string>
+    <string name="display_access_ask_text">SandFly behåller skärmen tills du tillåter det.</string>
+    <string name="display_access_warning">Medan <xliff:g id="app" example="LinDeck">%1$s</xliff:g> använder punktskriftsskärmen tar appen emot varje tangenttryckning på skärmen, även det du skriver, och visar vad den vill i cellerna. SandFly använder inte skärmen under tiden. Tillåt bara appar du litar på.</string>
+    <string name="display_access_allow">Tillåt</string>
+    <string name="display_access_deny">Tillåt inte</string>
+    <string name="display_access_apps_title">Appar som använder punktskriftsskärmen</string>
+    <string name="display_access_apps_summary">Appar som du tillåter kan använda punktskriftsskärmen med en egen BRLTTY. Medan en app gör det använder SandFly inte skärmen, och appen tar emot varje tangenttryckning på den.</string>
+    <string name="display_access_apps_none">Inga appar kan använda punktskriftsskärmen.</string>
+    <string name="pref_bd_math_code_title">Punktskriftskod för matematik</string>
+    <string name="pref_bd_latex_as_math_title">Visa LaTeX som matematik</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB teknisk</string>
+    <string name="pref_bd_following_items_title">Visa följande objekt på flerradiga skärmar</string>
+    <string name="pref_bd_graphic_area_title">Grafikyta på Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Text</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Bild av objektet i fokus</string>
 </resources>

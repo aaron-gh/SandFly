@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Slökkt á blindraletri á skjá</string>
     <string name="pref_secondary_output_code_title">Auka blindraleturstafla</string>
     <string name="pref_secondary_output_code_none">Engin</string>
+    <string name="bd_preference_key_learning_mode_title">Æfa skipanir blindraletursskjás</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Lærðu skipanir sem eru í boði á blindraletursskjánum þínum</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Tengdu blindraletursskjá til að læra skipanir</string>
+    <string name="bd_learning_mode_instructions">Ýttu á lykil á blindraletursskjánum til að læra hlutverk hans. Ýttu á Control og W eða Escape til að hætta.</string>
+    <string name="bd_learning_mode_outro_message">Hætti í æfingaham</string>
+    <string name="bd_learning_mode_no_display_found">Enginn skjár fannst, hætti í æfingaham. Tengdu blindraletursskjá og ræstu æfingaham aftur.</string>
+    <string name="display_access_channel">Forrit sem nota blindraletursskjáinn</string>
+    <string name="display_access_ask_title">Leyfa <xliff:g id="app" example="LinDeck">%1$s</xliff:g> að nota blindraletursskjáinn þinn?</string>
+    <string name="display_access_ask_text">SandFly heldur skjánum þar til þú leyfir það.</string>
+    <string name="display_access_warning">Á meðan <xliff:g id="app" example="LinDeck">%1$s</xliff:g> notar blindraletursskjáinn fær það hvern lykil sem ýtt er á á skjánum, þar á meðal það sem þú skrifar, og sýnir það sem það velur á hólfunum. SandFly notar ekki skjáinn á meðan. Leyfðu aðeins forrit sem þú treystir.</string>
+    <string name="display_access_allow">Leyfa</string>
+    <string name="display_access_deny">Ekki leyfa</string>
+    <string name="display_access_apps_title">Forrit sem nota blindraletursskjáinn</string>
+    <string name="display_access_apps_summary">Forrit sem þú leyfir geta notað blindraletursskjáinn með eigin BRLTTY. Á meðan eitt þeirra gerir það notar SandFly ekki skjáinn og forritið fær hvern lykil sem ýtt er á á honum.</string>
+    <string name="display_access_apps_none">Engin forrit geta notað blindraletursskjáinn.</string>
+    <string name="pref_bd_math_code_title">Blindraletur fyrir stærðfræði</string>
+    <string name="pref_bd_latex_as_math_title">Sýna LaTeX sem stærðfræði</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB tæknilegt</string>
+    <string name="pref_bd_following_items_title">Sýna næstu atriði á fjöllínuskjám</string>
+    <string name="pref_bd_graphic_area_title">Myndsvæði Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Texti</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Mynd af atriði í fókus</string>
 </resources>

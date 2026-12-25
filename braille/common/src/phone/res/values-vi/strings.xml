@@ -173,4 +173,6 @@
     <string name="bk_gesture_previous_field_suggestion">Đề xuất tự động hoàn thành trước</string>
     <string name="bk_gesture_next_field_suggestion">Đề xuất tự động hoàn thành tiếp theo</string>
     <string name="bk_gesture_choose_field_suggestion">Chọn đề xuất tự động hoàn thành</string>
+    <string name="code_user_facing_name_georgian">Tiếng Gruzia</string>
+    <string name="braille_imported_tables_title">Bảng đã nhập</string>
 </resources>

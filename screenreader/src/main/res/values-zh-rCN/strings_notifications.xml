@@ -412,4 +412,5 @@
     <string name="notification_stream_notification">通知音量</string>
     <string name="notification_stream_alarm">闹钟音量</string>
     <string name="notification_history_tile_label">通知历史记录</string>
+    <string name="notification_summary_lock_screen_title">屏幕亮起时朗读锁屏通知</string>
 </resources>

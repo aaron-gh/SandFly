@@ -269,4 +269,13 @@
         <item quantity="one">%d automātiskās pabeigšanas ieteikums</item>
         <item quantity="other">%d automātiskās pabeigšanas ieteikumi</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Vārdu ieteikumi</string>
+    <string name="title_pref_braille_next_word_suggestions">Nākamā vārda ieteikumi</string>
+    <string name="title_pref_ignored_edges">Ignorētās malas</string>
+    <string name="title_pref_ignored_edge_top">Augšējā mala</string>
+    <string name="title_pref_ignored_edge_bottom">Apakšējā mala</string>
+    <string name="title_pref_ignored_edge_left">Kreisā mala</string>
+    <string name="title_pref_ignored_edge_right">Labā mala</string>
+    <string name="value_ignored_edge_off">Izslēgts</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

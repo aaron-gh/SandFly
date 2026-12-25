@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Braille-kimenet a képernyőn kikapcsolva</string>
     <string name="pref_secondary_output_code_title">Másodlagos Braille-táblázat</string>
     <string name="pref_secondary_output_code_none">Nincs</string>
+    <string name="bd_preference_key_learning_mode_title">Braille-kijelző parancsainak gyakorlása</string>
+    <string name="bd_preference_key_learning_mode_summary_active">A Braille-kijelzőn elérhető parancsok megismerése</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">A parancsok megismeréséhez csatlakoztasson egy Braille-kijelzőt</string>
+    <string name="bd_learning_mode_instructions">Egy Braille-kijelzőgomb funkciójának megismeréséhez nyomja meg a gombot. A kilépéshez nyomja meg a Ctrl+W billentyűket vagy az Escape billentyűt.</string>
+    <string name="bd_learning_mode_outro_message">Tanulómód leállítása</string>
+    <string name="bd_learning_mode_no_display_found">Nem található kijelző, a tanulómód leáll. Csatlakoztassa a Braille-kijelzőt, és indítsa újra a tanulómódot.</string>
+    <string name="display_access_channel">A Braille-kijelzőt használó alkalmazások</string>
+    <string name="display_access_ask_title">Engedélyezi, hogy a(z) <xliff:g id="app" example="LinDeck">%1$s</xliff:g> használja a Braille-kijelzőt?</string>
+    <string name="display_access_ask_text">A SandFly az engedélyezésig megtartja a kijelzőt.</string>
+    <string name="display_access_warning">Amíg a(z) <xliff:g id="app" example="LinDeck">%1$s</xliff:g> használja a Braille-kijelzőt, megkap minden, a kijelzőn lenyomott billentyűt, a begépelt szöveget is, és azt jeleníti meg a cellákon, amit akar. A SandFly ilyenkor nem használja a kijelzőt. Csak megbízható alkalmazásoknak adjon engedélyt.</string>
+    <string name="display_access_allow">Engedélyezés</string>
+    <string name="display_access_deny">Elutasítás</string>
+    <string name="display_access_apps_title">A Braille-kijelzőt használó alkalmazások</string>
+    <string name="display_access_apps_summary">Az Ön által engedélyezett alkalmazások saját BRLTTY-vel használhatják a Braille-kijelzőt. Amíg egy alkalmazás használja, a SandFly nem használja a kijelzőt, és az alkalmazás megkap minden, a kijelzőn lenyomott billentyűt.</string>
+    <string name="display_access_apps_none">Egyetlen alkalmazás sem tudja használni a Braille-kijelzőt.</string>
+    <string name="pref_bd_math_code_title">Matematikai Braille-kód</string>
+    <string name="pref_bd_latex_as_math_title">LaTeX megjelenítése matematikaként</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB műszaki</string>
+    <string name="pref_bd_following_items_title">Következő elemek megjelenítése többsoros kijelzőkön</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad grafikus terület</string>
+    <string name="pref_bd_graphic_area_text_title">Szöveg</string>
+    <string name="pref_bd_graphic_area_focused_image_title">A fókuszban lévő elem képe</string>
 </resources>

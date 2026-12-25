@@ -2162,6 +2162,7 @@
     <string name="title_pref_screen_on_notification_count">Número de notificações</string>
     <plurals name="template_screen_on_notification_count">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> notificação</item>
+        <item quantity="many"><xliff:g id="count" example="6">%d</xliff:g> notificações</item>
         <item quantity="other"><xliff:g id="count" example="6">%d</xliff:g> notificações</item>
     </plurals>
     <string name="title_pref_phonetic_letters_review">Falar letras foneticamente ao revisar</string>
@@ -2264,6 +2265,7 @@
     <string name="word_selection_list_cut_off">Lista cortada em <xliff:g id="count" example="1000">%1$d</xliff:g> itens</string>
     <plurals name="word_selection_copied">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> item copiado</item>
+        <item quantity="many"><xliff:g id="count" example="5">%1$d</xliff:g> itens copiados</item>
         <item quantity="other"><xliff:g id="count" example="5">%1$d</xliff:g> itens copiados</item>
     </plurals>
     <string name="title_share_focused_image">Compartilhar imagem do item em foco</string>
@@ -2978,6 +2980,7 @@
     <string name="clipboard_history_search_hint">Pesquisar no histórico da área de transferência</string>
     <plurals name="clipboard_history_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> texto</item>
+        <item quantity="many"><xliff:g id="count" example="12">%d</xliff:g> textos</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> textos</item>
     </plurals>
     <string name="title_pref_edge_menu_horizontal">Deslizar para dentro a partir da borda</string>
@@ -4451,4 +4454,5 @@
     <string name="directory_no_categories">Nenhuma categoria</string>
     <string name="directory_error_category">Esta categoria não está disponível para este tipo de item.</string>
   <string name="sandfly_service_intro">O SandFly oferece respostas faladas para você usar o dispositivo sem olhar para a tela. Ele pode ser útil para pessoas com dificuldade de enxergar.</string>
+    <string name="speech_dictionary_entry_exists">Este texto já tem uma entrada</string>
 </resources>

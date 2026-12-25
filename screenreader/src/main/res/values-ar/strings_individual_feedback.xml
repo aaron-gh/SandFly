@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">تم إظهار الشاشة</string>
     <string name="individual_sound_full_charge">اكتمال الشحن</string>
     <string name="individual_sound_emoji">رمز تعبيري</string>
+    <string name="individual_sound_unlock">فتح القفل</string>
+    <string name="individual_vibration_braille_space_or_cursor">لوحة مفاتيح برايل: مسافة أو نقل المؤشر</string>
+    <string name="individual_vibration_braille_delete">لوحة مفاتيح برايل: حذف حرف</string>
 </resources>

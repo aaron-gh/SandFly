@@ -74,4 +74,6 @@
     <string name="summary_pref_on_device_ai_ignore_memory_limits">מאפשר לבחור מודל שדורש יותר זיכרון ממה שיש בטלפון, וטוען אותו בלי לבדוק כמה זיכרון פנוי, כדי לבדוק מה קורה כש-Android עוצר אותו.</string>
     <string name="on_device_ai_not_enough_memory">אין מספיק זיכרון פנוי עבור %1$s. אפשר לסגור כמה אפליקציות או לבחור מודל קטן יותר בהגדרות של ״AI במכשיר״.</string>
     <string name="on_device_ai_stopped">%1$s נעצר, כנראה כי נגמר הזיכרון בטלפון. אפשר לבחור מודל קטן יותר בהגדרות של ״AI במכשיר״.</string>
+    <string name="on_device_ai_timed_out">%1$s לא ענה בזמן. אפשר לנסות שוב, או להגדיר ערך ארוך יותר ב״מגבלת זמן לתשובות״ בהגדרות של ״AI במכשיר״.</string>
+    <string name="on_device_ai_still_stopping">המודל במכשיר עדיין עוצר את התשובה הקודמת. אפשר לנסות שוב בעוד רגע.</string>
 </resources>

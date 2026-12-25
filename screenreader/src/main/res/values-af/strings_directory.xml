@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">Sorteer volgens</string>
+    <string name="directory_sort_name">Naam, A tot Z</string>
+    <string name="directory_sort_name_descending">Naam, Z tot A</string>
+    <string name="directory_sort_added">Nuutste bygevoeg</string>
+    <string name="directory_sort_updated">Onlangs opgedateer</string>
+    <string name="directory_sort_rating">Hoogste gradering</string>
+    <string name="directory_sort_downloads">Meeste aflaaie</string>
+    <string name="directory_category">Kategorie</string>
+    <string name="directory_category_of">Kategorie van <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_category_all">Alle kategorieë</string>
+    <string name="directory_category_none">Geen kategorie nie</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> item</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> items</item>
+    </plurals>
+    <string name="directory_category_value">Kategorie: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">Kies kategorie</string>
+    <string name="directory_no_categories">Geen kategorieë nie</string>
+    <string name="directory_error_category">Hierdie kategorie is nie vir hierdie soort item beskikbaar nie.</string>
+</resources>

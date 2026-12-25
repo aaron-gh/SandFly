@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">స్క్రీన్‌పై ఉన్న జాబితా</string>
     <string name="macro_insert_value">విలువను చేర్చండి</string>
     <string name="macro_value_clipboard">క్లిప్‌బోర్డ్</string>
+    <string name="macro_do_ask_ai">AIని అడగండి</string>
+    <string name="macro_add_folder">ఫోల్డర్‌ను జోడించండి</string>
+    <string name="macro_folders">ఫోల్డర్‌లు</string>
+    <string name="macro_folder">ఫోల్డర్</string>
+    <string name="macro_no_folder">ఫోల్డర్ లేదు</string>
+    <string name="macro_delete_folder">ఫోల్డర్‌ను తొలగించండి</string>
+    <string name="macro_folder_menu_show_as">మెనూను ఇలా చూపండి</string>
+    <string name="macro_delete_folder_confirm"><xliff:g id="name" example="Messages">%1$s</xliff:g> ఫోల్డర్‌ను తొలగించాలా? దానిలోని మాక్రోలు ఫోల్డర్ నుండి బయటకు తరలించబడతాయి.</string>
+    <string name="macro_silent_stop">కనుగొనబడలేదు లేదా సమయం ముగిసింది అయినప్పుడు నిశ్శబ్దంగా ఆపండి</string>
+    <string name="macro_folders_full">జోడించబడలేదు: <xliff:g id="count" example="1000">%1$d</xliff:g> ఫోల్డర్‌లు ఉన్నాయి</string>
+    <string name="macro_folder_command">మాక్రో ఫోల్డర్ <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">మాక్రో ఫోల్డర్ <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">ఆడియో పరికరం కనెక్ట్ అయినప్పుడు రన్ చేయండి</string>
+    <string name="macro_on_disconnect">ఆడియో పరికరం డిస్‌కనెక్ట్ అయినప్పుడు రన్ చేయండి</string>
+    <string name="macro_value_audio">కనెక్ట్ అయిన ఆడియో పరికరాలు</string>
 </resources>

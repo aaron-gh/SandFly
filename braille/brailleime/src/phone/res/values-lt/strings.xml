@@ -270,4 +270,13 @@
         <item quantity="many">%d automatinio užbaigimo pasiūlymo</item>
         <item quantity="other">%d automatinio užbaigimo pasiūlymų</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Žodžių pasiūlymai</string>
+    <string name="title_pref_braille_next_word_suggestions">Kito žodžio pasiūlymai</string>
+    <string name="title_pref_ignored_edges">Nepaisomi kraštai</string>
+    <string name="title_pref_ignored_edge_top">Viršutinis kraštas</string>
+    <string name="title_pref_ignored_edge_bottom">Apatinis kraštas</string>
+    <string name="title_pref_ignored_edge_left">Kairysis kraštas</string>
+    <string name="title_pref_ignored_edge_right">Dešinysis kraštas</string>
+    <string name="value_ignored_edge_off">Išjungta</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

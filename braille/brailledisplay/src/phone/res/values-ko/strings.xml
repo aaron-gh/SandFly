@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">화면 점자 출력 사용 안함</string>
     <string name="pref_secondary_output_code_title">보조 점자표</string>
     <string name="pref_secondary_output_code_none">없음</string>
+    <string name="bd_preference_key_learning_mode_title">점자 디스플레이 명령어 연습</string>
+    <string name="bd_preference_key_learning_mode_summary_active">점자 디스플레이에서 사용할 수 있는 명령어 알아보기</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">명령어를 알아보려면 점자 디스플레이를 연결하세요</string>
+    <string name="bd_learning_mode_instructions">점자 디스플레이의 키를 눌러 기능을 알아보세요. 종료하려면 Ctrl + W 또는 Esc를 누르세요.</string>
+    <string name="bd_learning_mode_outro_message">학습 모드 종료 중</string>
+    <string name="bd_learning_mode_no_display_found">디스플레이를 찾을 수 없어 학습 모드를 종료합니다. 점자 디스플레이를 연결하고 학습 모드를 다시 시작하세요.</string>
+    <string name="display_access_channel">점자 디스플레이를 사용하는 앱</string>
+    <string name="display_access_ask_title"><xliff:g id="app" example="LinDeck">%1$s</xliff:g>에서 점자 디스플레이를 사용하도록 허용하시겠습니까?</string>
+    <string name="display_access_ask_text">허용할 때까지 SandFly가 디스플레이를 계속 사용합니다.</string>
+    <string name="display_access_warning"><xliff:g id="app" example="LinDeck">%1$s</xliff:g>에서 점자 디스플레이를 사용하는 동안 앱은 입력 내용을 포함하여 디스플레이에서 누르는 모든 키를 받고, 원하는 내용을 셀에 표시합니다. 이때 SandFly는 디스플레이를 사용하지 않습니다. 신뢰할 수 있는 앱만 허용하세요.</string>
+    <string name="display_access_allow">허용</string>
+    <string name="display_access_deny">허용 안함</string>
+    <string name="display_access_apps_title">점자 디스플레이를 사용하는 앱</string>
+    <string name="display_access_apps_summary">허용한 앱은 자체 BRLTTY로 점자 디스플레이를 사용할 수 있습니다. 앱이 사용하는 동안 SandFly는 디스플레이를 사용하지 않으며, 앱이 디스플레이에서 누르는 모든 키를 받습니다.</string>
+    <string name="display_access_apps_none">점자 디스플레이를 사용할 수 있는 앱이 없습니다.</string>
+    <string name="pref_bd_math_code_title">수학 점자 코드</string>
+    <string name="pref_bd_latex_as_math_title">LaTeX를 수식으로 표시</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB 기술 표기</string>
+    <string name="pref_bd_following_items_title">여러 줄 디스플레이에 다음 항목 표시</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad 그래픽 영역</string>
+    <string name="pref_bd_graphic_area_text_title">텍스트</string>
+    <string name="pref_bd_graphic_area_focused_image_title">포커스된 항목의 그림</string>
 </resources>

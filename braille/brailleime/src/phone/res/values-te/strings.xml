@@ -268,4 +268,13 @@
         <item quantity="one">%d ఆటోకంప్లీట్ సూచన</item>
         <item quantity="other">%d ఆటోకంప్లీట్ సూచనలు</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">పద సూచనలు</string>
+    <string name="title_pref_braille_next_word_suggestions">తర్వాతి పదాల సూచనలు</string>
+    <string name="title_pref_ignored_edges">విస్మరించే అంచులు</string>
+    <string name="title_pref_ignored_edge_top">ఎగువ అంచు</string>
+    <string name="title_pref_ignored_edge_bottom">దిగువ అంచు</string>
+    <string name="title_pref_ignored_edge_left">ఎడమ అంచు</string>
+    <string name="title_pref_ignored_edge_right">కుడి అంచు</string>
+    <string name="value_ignored_edge_off">ఆఫ్</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> సెం.మీ.</string>
 </resources>

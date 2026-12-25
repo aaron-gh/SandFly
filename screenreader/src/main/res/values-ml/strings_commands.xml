@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">ദ്രുത ടാസ്‌ക്കുകളുടെ ജെസ്‌ച്ചർ തിരഞ്ഞെടുക്കുക</string>
     <string name="command_no_quick_tasks">ദ്രുത ടാസ്‌ക്കുകളുടെ ജെസ്‌ച്ചറുകളൊന്നുമില്ല</string>
     <string name="command_remove_quick_task">ദ്രുത ടാസ്‌ക്കുകളിൽ നിന്ന് നീക്കം ചെയ്യുക</string>
+    <string name="commands_category_item_swipes">ഇനത്തിലെ സ്വൈപ്പുകൾ</string>
+    <string name="shortcut_add_macro_for_app">ഈ ആപ്പിനായി മാക്രോ ചേർക്കുക</string>
+    <string name="title_pref_item_gestures">ഇനങ്ങളിലെ ജെസ്‌ച്ചറുകൾ</string>
+    <string name="title_pref_gesture_order">ജെസ്‌ച്ചർ ക്രമം</string>
+    <string name="shortcut_item_gestures_for_item">ഈ ഇനത്തിനുള്ള ജെസ്‌ച്ചറുകൾ</string>
+    <string name="item_gestures_add_rule">നിയമം ചേർക്കുക</string>
+    <string name="item_gestures_applies_when">ബാധകമാകുന്നത്</string>
+    <string name="item_gestures_delete_rule">നിയമം ഇല്ലാതാക്കുക</string>
+    <string name="item_gestures_new_name">നിയമം <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">ഇങ്ങനെ കാണിക്കുക</string>
+    <string name="list_grid_columns_automatic">ഓട്ടോമാറ്റിക്</string>
 </resources>

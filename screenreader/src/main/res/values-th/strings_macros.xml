@@ -232,4 +232,19 @@
     <string name="macro_list_on_screen">รายการบนหน้าจอ</string>
     <string name="macro_insert_value">แทรกค่า</string>
     <string name="macro_value_clipboard">คลิปบอร์ด</string>
+    <string name="macro_do_ask_ai">ถาม AI</string>
+    <string name="macro_add_folder">เพิ่มโฟลเดอร์</string>
+    <string name="macro_folders">โฟลเดอร์</string>
+    <string name="macro_folder">โฟลเดอร์</string>
+    <string name="macro_no_folder">ไม่มีโฟลเดอร์</string>
+    <string name="macro_delete_folder">ลบโฟลเดอร์</string>
+    <string name="macro_folder_menu_show_as">แสดงเมนูเป็น</string>
+    <string name="macro_delete_folder_confirm">ลบโฟลเดอร์ <xliff:g id="name" example="Messages">%1$s</xliff:g> ใช่ไหม มาโครในโฟลเดอร์จะย้ายออกมา</string>
+    <string name="macro_silent_stop">หยุดโดยไม่พูดเมื่อไม่พบหรือหมดเวลา</string>
+    <string name="macro_folders_full">ไม่ได้เพิ่ม: มี <xliff:g id="count" example="1000">%1$d</xliff:g> โฟลเดอร์แล้ว</string>
+    <string name="macro_folder_command">โฟลเดอร์มาโคร <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">โฟลเดอร์มาโคร <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">เรียกใช้เมื่ออุปกรณ์เสียงเชื่อมต่อ</string>
+    <string name="macro_on_disconnect">เรียกใช้เมื่ออุปกรณ์เสียงตัดการเชื่อมต่อ</string>
+    <string name="macro_value_audio">อุปกรณ์เสียงที่เชื่อมต่ออยู่</string>
 </resources>

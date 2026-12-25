@@ -296,4 +296,10 @@
     <string name="script_builder_rule_for_row">Kiekviena eilutė, panaši į tą, kurioje jis yra</string>
     <string name="script_builder_rule_for_item_choice">Kiekvienas elementas, panašus į patikrintą elementą</string>
     <string name="script_builder_setting_command">Komanda</string>
+    <string name="script_builder_recording_item_not_pressed">Taisyklėje nurodytas elementas nebuvo paspaustas. Paspaudimai prieš jį neįrašomi.</string>
+    <string name="script_builder_when_audio_connect">Kai prijungiamas garso įrenginys</string>
+    <string name="script_builder_when_audio_disconnect">Kai atjungiamas garso įrenginys</string>
+    <string name="script_builder_when_audio_connect_value">Kai prijungiamas garso įrenginys: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Kai atjungiamas garso įrenginys: %1$s</string>
+    <string name="script_builder_device_name">Įrenginio pavadinimas</string>
 </resources>

@@ -268,4 +268,13 @@
         <item quantity="one">%d outovoltooi-voorstel</item>
         <item quantity="other">%d outovoltooi-voorstelle</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Woordvoorstelle</string>
+    <string name="title_pref_braille_next_word_suggestions">Voorstelle vir volgende woord</string>
+    <string name="title_pref_ignored_edges">Geïgnoreerde rande</string>
+    <string name="title_pref_ignored_edge_top">Boonste rand</string>
+    <string name="title_pref_ignored_edge_bottom">Onderste rand</string>
+    <string name="title_pref_ignored_edge_left">Linkerrand</string>
+    <string name="title_pref_ignored_edge_right">Regterrand</string>
+    <string name="value_ignored_edge_off">Af</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

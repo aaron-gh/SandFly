@@ -16,6 +16,8 @@ Một số tính năng cần phiên bản Android mới hơn, và một số c�
 
 SandFly được phát hành dưới dạng tệp APK trên [trang bản phát hành SandFly](https://github.com/aaron-gh/SandFly/releases/latest). `sandfly.apk` dành cho điện thoại, máy tính bảng và TV, còn `sandfly-wear.apk` dành cho đồng hồ.
 
+Bản dựng phát triển và các bản phát hành sau 0.8.0 còn có một APK nhỏ hơn cho mỗi loại bộ xử lý (ABI): `sandfly-arm64-v8a.apk`, `sandfly-armeabi-v7a.apk` và `sandfly-x86_64.apk`, và cho đồng hồ là `sandfly-wear-` theo sau là các tên tương tự. Hầu hết điện thoại dùng arm64-v8a. APK cho ABI khác không cài đặt được.
+
 Để cài đặt SandFly trên điện thoại hoặc máy tính bảng:
 
 1. Trên điện thoại, mở [bản phát hành mới nhất](https://github.com/aaron-gh/SandFly/releases/latest) trong trình duyệt.
@@ -27,6 +29,20 @@ SandFly được phát hành dưới dạng tệp APK trên [trang bản phát h
 SandFly được cài đặt thành một ứng dụng riêng, với chế độ cài đặt riêng, bên cạnh mọi trình đọc màn hình khác trên thiết bị. Sau đó, SandFly tự cài đặt các bản cập nhật. Xem [](#updates).
 
 Lưu ý: Trên Android 13 trở lên, Android có thể chặn các dịch vụ hỗ trợ tiếp cận được cài đặt từ trình duyệt hoặc trình quản lý tệp. Nếu không bật được SandFly trong phần cài đặt hỗ trợ tiếp cận, hãy mở thông tin ứng dụng của SandFly trong phần cài đặt Android, mở trình đơn **Tùy chọn khác** và chọn **Cho phép chế độ cài đặt bị hạn chế**. Tên của các mục này có thể khác trên một số điện thoại.
+
+#### Cài đặt từ máy tính {#getting-started-install-computer}
+
+Trang [sandfly.dev/install](https://sandfly.dev/install) cài đặt SandFly qua cáp USB từ Chrome hoặc Edge trên máy tính, hoặc từ Chrome trên một điện thoại Android khác có bộ chuyển đổi USB OTG. Trang này cần bật **Gỡ lỗi qua USB** trong **Tùy chọn cho nhà phát triển** trên điện thoại; trang liệt kê các bước. Trang có các tùy chọn sau:
+
+- **Install SandFly**, với **Stable release** hoặc **Development build**. Bật theo mặc định.
+- **Remove a newer installed version**: cần thiết để chuyển từ bản dựng phát triển sang bản phát hành ổn định. Tùy chọn này xóa chế độ cài đặt và các tệp đã tải xuống của SandFly; để giữ chế độ cài đặt, hãy xuất chế độ cài đặt trước. Xem [](#profiles-export).
+- **Grant adb permissions**: cấp các quyền mà Android chỉ cấp qua adb, chẳng hạn như thay đổi chế độ cài đặt bảo mật. Bật theo mặc định. Xem [](#updates-adb).
+- **Turn on SandFly and turn off other screen readers**.
+- **Appear installed from Google Play**. Xem [](#updates-play-installer).
+- **Volume keys shortcut**: **Unchanged** (mặc định), **SandFly**, hoặc **Shortcut Menu**. **Shortcut Menu** cài đặt Shortcut Menu, một trình đơn bật và tắt trình đọc màn hình.
+- **Turn off USB debugging** và **Turn off Developer options** khi cài đặt xong. Bật theo mặc định.
+
+Chọn **Connect and install**, sau đó cho phép gỡ lỗi qua USB trên điện thoại.
 
 ### Bật SandFly {#getting-started-turn-on}
 
@@ -126,19 +142,22 @@ Sau một bản cập nhật có thêm tính năng, SandFly mở các trang mô 
 - Chọn **Cài đặt SandFly** trong Trình đơn SandFly.
 - Trong phần cài đặt Android, chuyển đến **Hỗ trợ tiếp cận** > **SandFly** > **Cài đặt**.
 
-Màn hình cài đặt chính liệt kê các màn hình cài đặt: Lời nói, Độ chi tiết, Âm thanh và kiểu rung, Đầu ra âm thanh, Chạm, Cử chỉ, Phím tắt, Phím âm lượng, Lệnh, Chế độ điều khiển chức năng đọc, Trình đơn SandFly, Trình đơn tuỳ chỉnh, Macro, Lệnh thoại, Điều hướng, Nhập, Chữ nổi, Hiển thị, Thông báo, Dịch, Mô tả hình ảnh và màn hình, Dịch vụ AI, SandFly Pro, Tập lệnh, Nhãn tùy chỉnh, Cài đặt nhanh, Tổng quan, Tạm dừng và tắt, Hồ sơ cài đặt, Sao lưu và khôi phục, Cập nhật và cài đặt, Shizuku và root, Trợ giúp và phản hồi và Chế độ cài đặt cho nhà phát triển. Một số màn hình không xuất hiện trên đồng hồ và TV, hoặc trên thiết bị thiếu phần cứng mà tính năng cần.
+Màn hình cài đặt chính liệt kê các màn hình cài đặt: Lời nói, Độ chi tiết, Âm thanh và kiểu rung, Đầu ra âm thanh, Chạm, Cử chỉ, Phím tắt, Phím âm lượng, Lệnh, Chế độ điều khiển chức năng đọc, Trình đơn SandFly, Trình đơn tuỳ chỉnh, Macro, Lệnh thoại, Điều hướng, Nhập, Chữ nổi, Hiển thị, Thông báo, Dịch, Mô tả hình ảnh và màn hình, Dịch vụ AI, SandFly Pro, Điều khiển từ xa, NVDA Remote, Tập lệnh, Nhãn tùy chỉnh, Điểm đánh dấu vị trí, Lưới màn hình, Cài đặt nhanh, Tổng quan, Tạm dừng và tắt, Hồ sơ cài đặt, Sao lưu và khôi phục, Cập nhật và cài đặt, Shizuku và root, Trợ giúp và phản hồi và Chế độ cài đặt cho nhà phát triển. Một số màn hình không xuất hiện trên đồng hồ và TV, hoặc trên thiết bị thiếu phần cứng mà tính năng cần.
+
+**Cài đặt hỗ trợ tiếp cận của Android**, sau **Shizuku và root**, mở **Hỗ trợ tiếp cận** trong phần cài đặt Android. Quay lại sẽ trở về phần cài đặt SandFly.
 
 #### Tìm kiếm trong phần cài đặt {#getting-started-search}
 
-**Tìm kiếm**, ở đầu màn hình cài đặt chính, tìm các chế độ cài đặt và lệnh trên mọi màn hình cài đặt.
+Trường **Tìm kiếm** ở đầu màn hình cài đặt chính tìm các chế độ cài đặt và lệnh trên mọi màn hình cài đặt. Trường này giữ nguyên vị trí khi danh sách cuộn.
 
-1. Chọn **Tìm kiếm**.
-2. Nhập một hoặc nhiều từ, sau đó tìm kiếm.
-3. Chọn một kết quả.
+1. Nhấn đúp vào **Tìm kiếm** và nhập một hoặc nhiều từ.
+2. Chọn một kết quả.
 
-Một kết quả chứa mọi từ bạn đã nhập trong tiêu đề hoặc nội dung mô tả, kể cả bên trong một từ. Chữ hoa, chữ thường và dấu được bỏ qua. Mỗi kết quả hiển thị tiêu đề và các màn hình, danh mục dẫn đến kết quả đó, chẳng hạn như **Lời nói** > **Dừng lời nói**. Chọn một chế độ cài đặt sẽ mở màn hình của chế độ cài đặt đó với tiêu điểm đặt trên chế độ cài đặt. Chọn một lệnh sẽ mở lệnh đó trong **Lệnh**.
+Khi bạn nhập, danh sách dưới trường hiển thị kết quả thay cho các màn hình cài đặt, và SandFly đọc số kết quả tìm thấy. Phím **Tìm kiếm** của bàn phím đóng bàn phím. Xóa nội dung của trường để xem lại các màn hình cài đặt.
 
-Màn hình **Cử chỉ** và **Phím tắt** có **Tìm kiếm** riêng, tìm cử chỉ hoặc phím tắt theo tên hoặc theo lệnh được chỉ định.
+Một kết quả chứa mọi từ bạn đã nhập trong tiêu đề hoặc nội dung mô tả, kể cả bên trong một từ. Chữ hoa, chữ thường và dấu được bỏ qua. Các kết quả có tiêu đề khớp nhất đứng trước: tiêu đề đúng như bạn nhập, tiêu đề bắt đầu bằng nội dung đó, tiêu đề chứa mỗi từ dưới dạng từ nguyên vẹn, sau đó là tiêu đề chứa mỗi từ bên trong một từ, rồi đến các kết quả có từ trong nội dung mô tả. Từ có bốn chữ cái trở lên cũng được tìm thấy khi có lỗi đánh máy, chẳng hạn như một chữ cái sai, thiếu, thừa hoặc bị đổi chỗ (hai chữ cái với từ có tám chữ cái trở lên); các kết quả này đứng cuối. Mỗi kết quả hiển thị tiêu đề và các màn hình, danh mục dẫn đến kết quả đó, chẳng hạn như **Lời nói** > **Dừng lời nói**. Chọn một chế độ cài đặt sẽ mở màn hình của chế độ cài đặt đó với tiêu điểm đặt trên chế độ cài đặt. Chọn một lệnh sẽ mở lệnh đó trong **Lệnh**. Khi quay lại màn hình cài đặt chính, tiêu điểm nằm trên kết quả bạn đã chọn.
+
+**Cử chỉ**, **Phím tắt**, **Lệnh**, danh sách lệnh cho một cử chỉ và danh sách **Thêm lệnh** của các trình đơn có trường **Tìm kiếm** riêng, hoạt động theo cùng cách. Trên **Cử chỉ** và **Phím tắt**, trường này tìm cử chỉ hoặc phím tắt theo tên hoặc theo lệnh được chỉ định.
 
 ### Hướng dẫn sử dụng {#getting-started-user-guide}
 

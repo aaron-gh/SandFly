@@ -355,4 +355,18 @@
   <string name="display_access_apps_title">برنامه‌های استفاده‌کننده از نمایشگر بریل</string>
   <string name="display_access_apps_summary">برنامه‌هایی که اجازه می‌دهید می‌توانند با BRLTTY خودشان از نمایشگر بریل استفاده کنند. در این مدت SandFly از نمایشگر استفاده نمی‌کند و برنامه همه کلیدهای فشرده‌شده روی آن را دریافت می‌کند.</string>
   <string name="display_access_apps_none">هیچ برنامه‌ای نمی‌تواند از نمایشگر بریل استفاده کند.</string>
+    <string name="bd_preference_key_learning_mode_title">تمرین فرمان‌های نمایشگر بریل</string>
+    <string name="bd_preference_key_learning_mode_summary_active">یادگیری فرمان‌های دردسترس در نمایشگر بریل</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">برای یادگیری فرمان‌ها، نمایشگر بریل را متصل کنید</string>
+    <string name="bd_learning_mode_instructions">برای آگاهی از عملکرد هر کلید نمایشگر بریل، آن را فشار دهید. برای خروج، Control و W یا Escape را فشار دهید.</string>
+    <string name="bd_learning_mode_outro_message">توقف حالت یادگیری</string>
+    <string name="bd_learning_mode_no_display_found">نمایشگری پیدا نشد، حالت یادگیری متوقف شد. نمایشگر بریل را متصل کنید و حالت یادگیری را دوباره شروع کنید.</string>
+    <string name="pref_bd_math_code_title">کد بریل ریاضی</string>
+    <string name="pref_bd_latex_as_math_title">نمایش LaTeX به‌صورت ریاضی</string>
+    <string name="pref_bd_math_code_nemeth_title">نمث</string>
+    <string name="pref_bd_math_code_ueb_title">‏UEB فنی</string>
+    <string name="pref_bd_following_items_title">نمایش موارد بعدی در نمایشگرهای چندخطی</string>
+    <string name="pref_bd_graphic_area_title">ناحیه گرافیکی Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">نوشتار</string>
+    <string name="pref_bd_graphic_area_focused_image_title">تصویر مورد کانونی‌شده</string>
 </resources>

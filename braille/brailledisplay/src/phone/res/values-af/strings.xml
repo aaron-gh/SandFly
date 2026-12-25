@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Braille-uitvoer op skerm af</string>
     <string name="pref_secondary_output_code_title">Sekondêre brailletabel</string>
     <string name="pref_secondary_output_code_none">Geen</string>
+    <string name="bd_preference_key_learning_mode_title">Oefen brailleskermopdragte</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Leer opdragte wat op jou brailleskerm beskikbaar is</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Koppel ’n brailleskerm om opdragte te leer</string>
+    <string name="bd_learning_mode_instructions">Druk ’n sleutel op die brailleskerm om sy funksie te leer. Druk Control met W of Escape om uit te gaan.</string>
+    <string name="bd_learning_mode_outro_message">Stop leermodus</string>
+    <string name="bd_learning_mode_no_display_found">Geen skerm gevind nie, leermodus word gestop. Koppel ’n brailleskerm en begin leermodus weer.</string>
+    <string name="display_access_channel">Apps wat die brailleskerm gebruik</string>
+    <string name="display_access_ask_title">Laat <xliff:g id="app" example="LinDeck">%1$s</xliff:g> toe om jou brailleskerm te gebruik?</string>
+    <string name="display_access_ask_text">SandFly hou die skerm totdat jy dit toelaat.</string>
+    <string name="display_access_warning">Terwyl <xliff:g id="app" example="LinDeck">%1$s</xliff:g> die brailleskerm gebruik, ontvang dit elke sleutel wat op die skerm gedruk word, ook wat jy tik, en wys dit wat dit kies op die selle. SandFly gebruik dan nie die skerm nie. Laat net apps toe wat jy vertrou.</string>
+    <string name="display_access_allow">Laat toe</string>
+    <string name="display_access_deny">Moenie toelaat nie</string>
+    <string name="display_access_apps_title">Apps wat die brailleskerm gebruik</string>
+    <string name="display_access_apps_summary">Apps wat jy toelaat, kan die brailleskerm met hul eie BRLTTY gebruik. Terwyl een dit doen, gebruik SandFly nie die skerm nie, en die app ontvang elke sleutel wat daarop gedruk word.</string>
+    <string name="display_access_apps_none">Geen apps kan die brailleskerm gebruik nie.</string>
+    <string name="pref_bd_math_code_title">Wiskundebraillekode</string>
+    <string name="pref_bd_latex_as_math_title">Wys LaTeX as wiskunde</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB tegnies</string>
+    <string name="pref_bd_following_items_title">Wys volgende items op multireëlskerms</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad-grafiese area</string>
+    <string name="pref_bd_graphic_area_text_title">Teks</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Prent van gefokusde item</string>
 </resources>

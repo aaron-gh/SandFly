@@ -267,4 +267,13 @@
     <plurals name="field_suggestions_announcement">
         <item quantity="other">자동 완성 추천 %d개</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">단어 추천</string>
+    <string name="title_pref_braille_next_word_suggestions">다음 단어 추천</string>
+    <string name="title_pref_ignored_edges">무시할 가장자리</string>
+    <string name="title_pref_ignored_edge_top">위쪽 가장자리</string>
+    <string name="title_pref_ignored_edge_bottom">아래쪽 가장자리</string>
+    <string name="title_pref_ignored_edge_left">왼쪽 가장자리</string>
+    <string name="title_pref_ignored_edge_right">오른쪽 가장자리</string>
+    <string name="value_ignored_edge_off">사용 안함</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g>cm</string>
 </resources>

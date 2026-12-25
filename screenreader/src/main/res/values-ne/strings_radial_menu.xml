@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">रद्द गर्नुहोस्</string>
     <string name="radial_menu_closed">मेनु बन्द</string>
     <string name="hint_radial_menu">स्क्रिनको बीचमा छुनुहोस् र वस्तु तिर स्लाइड गर्नुहोस्, त्यसपछि यसलाई चयन गर्न लिफ्ट गर्नुहोस्। बन्द गर्न बीचमा लिफ्ट गर्नुहोस्।</string>
+    <string name="hint_radial_menu_at_touch">मेनु खुलेको ठाउँमा छोएर कुनै वस्तुतिर सार्नुहोस्, त्यसपछि चयन गर्न औँला उठाउनुहोस्। बन्द गर्न बीचमा उठाउनुहोस्।</string>
 </resources>

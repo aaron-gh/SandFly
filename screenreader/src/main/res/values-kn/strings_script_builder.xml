@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">ಇದು ಇರುವ ಸಾಲಿನಂತಹ ಪ್ರತಿ ಸಾಲು</string>
     <string name="script_builder_rule_for_item_choice">ಪರೀಕ್ಷಿಸಿದ ಐಟಂನಂತಹ ಪ್ರತಿ ಐಟಂ</string>
     <string name="script_builder_setting_command">ಆಜ್ಞೆ</string>
+    <string name="script_builder_recording_item_not_pressed">ನಿಯಮದ ಐಟಂ ಅನ್ನು ಒತ್ತಲಾಗಿಲ್ಲ. ಅದರ ಮೊದಲಿನ ಒತ್ತುವಿಕೆಗಳನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="script_builder_when_audio_connect">ಆಡಿಯೊ ಸಾಧನ ಕನೆಕ್ಟ್ ಆದಾಗ</string>
+    <string name="script_builder_when_audio_disconnect">ಆಡಿಯೊ ಸಾಧನ ಡಿಸ್‌ಕನೆಕ್ಟ್ ಆದಾಗ</string>
+    <string name="script_builder_when_audio_connect_value">ಆಡಿಯೊ ಸಾಧನ ಕನೆಕ್ಟ್ ಆದಾಗ: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">ಆಡಿಯೊ ಸಾಧನ ಡಿಸ್‌ಕನೆಕ್ಟ್ ಆದಾಗ: %1$s</string>
+    <string name="script_builder_device_name">ಸಾಧನದ ಹೆಸರು</string>
 </resources>

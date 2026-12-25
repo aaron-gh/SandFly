@@ -89,4 +89,578 @@
   <string name="color_purple">bənövşəyi</string>
     <string name="granularity_sentence">Cümlələr</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g> emoji</string>
+    <string name="math_role">riyazi ifadə</string>
+    <string name="math_squared">%1$s kvadrat</string>
+    <string name="math_cubed">%1$s kub</string>
+    <string name="math_power">%1$s üstü %2$s</string>
+    <string name="math_power_end">%1$s üstü %2$s, üstün sonu</string>
+    <string name="math_sub">%1$s indeks %2$s</string>
+    <string name="math_sub_end">%1$s indeks %2$s, indeksin sonu</string>
+    <string name="math_prime">%1$s ştrix</string>
+    <string name="math_double_prime">%1$s iki ştrix</string>
+    <string name="math_triple_prime">%1$s üç ştrix</string>
+    <string name="math_fraction_simple">%1$s bölü %2$s</string>
+    <string name="math_fraction">kəsr %1$s bölü %2$s, kəsrin sonu</string>
+    <string name="math_square_root_simple">kvadrat kök %1$s</string>
+    <string name="math_square_root">kvadrat kök %1$s, kökün sonu</string>
+    <string name="math_cube_root_simple">kub kök %1$s</string>
+    <string name="math_cube_root">kub kök %1$s, kökün sonu</string>
+    <string name="math_root">göstəricisi %1$s olan kök %2$s, kökün sonu</string>
+    <string name="math_absolute_value_simple">modul %1$s</string>
+    <string name="math_absolute_value">modul %1$s, modulun sonu</string>
+    <string name="math_norm">norma %1$s, normanın sonu</string>
+    <string name="math_floor">aşağı tam hissə %1$s, aşağı tam hissənin sonu</string>
+    <string name="math_ceiling">yuxarı tam hissə %1$s, yuxarı tam hissənin sonu</string>
+    <string name="math_from_to">%1$s, aşağı hədd %2$s, yuxarı hədd %3$s</string>
+    <string name="math_lower_limit">%1$s, %2$s üzrə</string>
+    <string name="math_upper_limit">%1$s, yuxarı hədd %2$s</string>
+    <string name="math_limit_as">%1$s, burada %2$s</string>
+    <string name="math_approaches">can atır</string>
+    <string name="math_bar">%1$s üstxətli</string>
+    <string name="math_hat">%1$s papaqlı</string>
+    <string name="math_vector">vektor %1$s</string>
+    <string name="math_dot_accent">%1$s nöqtəli</string>
+    <string name="math_double_dot_accent">%1$s iki nöqtəli</string>
+    <string name="math_tilde">%1$s tildalı</string>
+    <string name="math_underlined">%1$s altxətli</string>
+    <string name="math_with_above">%1$s, üstündə %2$s</string>
+    <string name="math_with_below">%1$s, altında %2$s</string>
+    <string name="math_function_of">%1$s, arqument %2$s</string>
+    <string name="math_capital">böyük %1$s</string>
+    <string name="math_negative">mənfi</string>
+    <string name="math_matrix">%1$d sətir və %2$d sütundan ibarət matris</string>
+    <string name="math_determinant">%1$d sətir və %2$d sütundan ibarət determinant</string>
+    <string name="math_table">%1$d sətir və %2$d sütundan ibarət cədvəl</string>
+    <string name="math_column_matrix">%1$d sətir və %2$d sütundan ibarət sütun matrisi</string>
+    <string name="math_row_matrix">%1$d sətir və %2$d sütundan ibarət sətir matrisi</string>
+    <plurals name="math_cases">
+        <item quantity="one">%d hal</item>
+        <item quantity="other">%d hal</item>
+    </plurals>
+    <string name="math_case">hal %1$d</string>
+    <string name="math_if">əgər</string>
+    <string name="math_row">sətir %1$d</string>
+    <string name="math_column">sütun %1$d</string>
+    <string name="math_open_paren">mötərizə açılır</string>
+    <string name="math_close_paren">mötərizə bağlanır</string>
+    <string name="math_open_bracket">kvadrat mötərizə açılır</string>
+    <string name="math_close_bracket">kvadrat mötərizə bağlanır</string>
+    <string name="math_open_brace">fiqurlu mötərizə açılır</string>
+    <string name="math_close_brace">fiqurlu mötərizə bağlanır</string>
+    <string name="math_open_angle">bucaq mötərizəsi açılır</string>
+    <string name="math_close_angle">bucaq mötərizəsi bağlanır</string>
+    <string name="math_empty">boş</string>
+    <string name="math_in">%1$s daxilində</string>
+    <string name="math_out_of">%1$s xaricində</string>
+    <string name="math_end">riyazi ifadənin sonu</string>
+    <string name="math_start">riyazi ifadənin əvvəli</string>
+    <string name="math_zoomed_in">ən daxili hissə</string>
+    <string name="math_zoomed_out">bütöv ifadə</string>
+    <string name="math_numerator">surət</string>
+    <string name="math_denominator">məxrəc</string>
+    <string name="math_base">əsas</string>
+    <string name="math_exponent">üst</string>
+    <string name="math_subscript">indeks</string>
+    <string name="math_radicand">kökaltı ifadə</string>
+    <string name="math_index">kök göstəricisi</string>
+    <string name="math_lower_limit_part">aşağı hədd</string>
+    <string name="math_upper_limit_part">yuxarı hədd</string>
+    <string name="math_below">aşağıdakı hissə</string>
+    <string name="math_above">yuxarıdakı hissə</string>
+    <string name="math_plus">üstəgəl</string>
+    <string name="math_minus">çıx</string>
+    <string name="math_times">vur</string>
+    <string name="math_divided_by">böl</string>
+    <string name="math_plus_or_minus">üstəgəl çıx</string>
+    <string name="math_minus_or_plus">çıx üstəgəl</string>
+    <string name="math_equals">bərabərdir</string>
+    <string name="math_not_equal">bərabər deyil</string>
+    <string name="math_less_than">kiçikdir</string>
+    <string name="math_greater_than">böyükdür</string>
+    <string name="math_less_or_equal">kiçik və ya bərabərdir</string>
+    <string name="math_greater_or_equal">böyük və ya bərabərdir</string>
+    <string name="math_approximately">təxminən bərabərdir</string>
+    <string name="math_identical">eynilik kimi bərabərdir</string>
+    <string name="math_similar">oxşardır</string>
+    <string name="math_congruent">konqruyentdir</string>
+    <string name="math_proportional">mütənasibdir</string>
+    <string name="math_much_less">çox kiçikdir</string>
+    <string name="math_much_greater">çox böyükdür</string>
+    <string name="math_defined_as">tərifə görə bərabərdir</string>
+    <string name="math_infinity">sonsuzluq</string>
+    <string name="math_partial">xüsusi törəmə</string>
+    <string name="math_del">nabla</string>
+    <string name="math_element_of">elementidir</string>
+    <string name="math_not_element_of">elementi deyil</string>
+    <string name="math_contains">element kimi daxil edir</string>
+    <string name="math_subset">alt çoxluğudur</string>
+    <string name="math_subset_or_equal">alt çoxluğudur və ya bərabərdir</string>
+    <string name="math_superset">üst çoxluğudur</string>
+    <string name="math_superset_or_equal">üst çoxluğudur və ya bərabərdir</string>
+    <string name="math_union">birləşmə</string>
+    <string name="math_intersection">kəsişmə</string>
+    <string name="math_set_minus">çoxluqların fərqi</string>
+    <string name="math_empty_set">boş çoxluq</string>
+    <string name="math_for_all">hər bir</string>
+    <string name="math_there_exists">mövcuddur</string>
+    <string name="math_there_does_not_exist">mövcud deyil</string>
+    <string name="math_not">inkar</string>
+    <string name="math_and">və</string>
+    <string name="math_or">və ya</string>
+    <string name="math_right_arrow">sağa ox</string>
+    <string name="math_left_arrow">sola ox</string>
+    <string name="math_left_right_arrow">ikitərəfli ox</string>
+    <string name="math_implies">nəticə verir</string>
+    <string name="math_implied_by">nəticəsidir</string>
+    <string name="math_if_and_only_if">yalnız və yalnız o halda ki</string>
+    <string name="math_maps_to">inikas edir</string>
+    <string name="math_up_arrow">yuxarı ox</string>
+    <string name="math_down_arrow">aşağı ox</string>
+    <string name="math_ellipsis">nöqtə nöqtə nöqtə</string>
+    <string name="math_vertical_ellipsis">şaquli nöqtələr</string>
+    <string name="math_diagonal_ellipsis">diaqonal nöqtələr</string>
+    <string name="math_composed_with">kompozisiya</string>
+    <string name="math_degrees">dərəcə</string>
+    <string name="math_angle">bucaq</string>
+    <string name="math_measured_angle">ölçülən bucaq</string>
+    <string name="math_perpendicular">perpendikulyardır</string>
+    <string name="math_parallel">paraleldir</string>
+    <string name="math_triangle">üçbucaq</string>
+    <string name="math_divides">bölür</string>
+    <string name="math_therefore">deməli</string>
+    <string name="math_because">çünki</string>
+    <string name="math_factorial">faktorial</string>
+    <string name="math_percent">faiz</string>
+    <string name="math_direct_sum">düz cəm</string>
+    <string name="math_tensor_product">tenzor hasili</string>
+    <string name="math_slash">bölü</string>
+    <string name="math_sum">cəm</string>
+    <string name="math_product">hasil</string>
+    <string name="math_coproduct">kohasil</string>
+    <string name="math_integral">inteqral</string>
+    <string name="math_double_integral">ikiqat inteqral</string>
+    <string name="math_triple_integral">üçqat inteqral</string>
+    <string name="math_contour_integral">konturlu inteqral</string>
+    <string name="math_big_union">birləşmə</string>
+    <string name="math_big_intersection">kəsişmə</string>
+    <string name="math_sine">sinus</string>
+    <string name="math_cosine">kosinus</string>
+    <string name="math_tangent">tangens</string>
+    <string name="math_cotangent">kotangens</string>
+    <string name="math_secant">sekans</string>
+    <string name="math_cosecant">kosekans</string>
+    <string name="math_arcsine">arksinus</string>
+    <string name="math_arccosine">arkkosinus</string>
+    <string name="math_arctangent">arktangens</string>
+    <string name="math_hyperbolic_sine">hiperbolik sinus</string>
+    <string name="math_hyperbolic_cosine">hiperbolik kosinus</string>
+    <string name="math_hyperbolic_tangent">hiperbolik tangens</string>
+    <string name="math_hyperbolic_cotangent">hiperbolik kotangens</string>
+    <string name="math_log">loqarifm</string>
+    <string name="math_natural_log">natural loqarifm</string>
+    <string name="math_exponential">eksponent</string>
+    <string name="math_limit">limit</string>
+    <string name="math_limit_inferior">aşağı limit</string>
+    <string name="math_limit_superior">yuxarı limit</string>
+    <string name="math_maximum">maksimum</string>
+    <string name="math_minimum">minimum</string>
+    <string name="math_supremum">supremum</string>
+    <string name="math_infimum">infimum</string>
+    <string name="math_determinant_function">determinant</string>
+    <string name="math_dimension">ölçü</string>
+    <string name="math_kernel">nüvə</string>
+    <string name="math_degree_function">dərəcə</string>
+    <string name="math_gcd">ən böyük ortaq bölən</string>
+    <string name="math_argument">arqument</string>
+    <string name="math_probability">ehtimal</string>
+    <string name="math_modulo">mod</string>
+    <string name="math_alpha">alfa</string>
+    <string name="math_beta">beta</string>
+    <string name="math_gamma">qamma</string>
+    <string name="math_delta">delta</string>
+    <string name="math_epsilon">epsilon</string>
+    <string name="math_zeta">zeta</string>
+    <string name="math_eta">eta</string>
+    <string name="math_theta">teta</string>
+    <string name="math_iota">yota</string>
+    <string name="math_kappa">kappa</string>
+    <string name="math_lambda">lyambda</string>
+    <string name="math_mu">mü</string>
+    <string name="math_nu">nü</string>
+    <string name="math_xi">ksi</string>
+    <string name="math_omicron">omikron</string>
+    <string name="math_pi">pi</string>
+    <string name="math_rho">ro</string>
+    <string name="math_sigma">siqma</string>
+    <string name="math_tau">tau</string>
+    <string name="math_upsilon">ipsilon</string>
+    <string name="math_phi">fi</string>
+    <string name="math_chi">xi</string>
+    <string name="math_psi">psi</string>
+    <string name="math_omega">omeqa</string>
+    <string name="math_real_numbers">həqiqi ədədlər</string>
+    <string name="math_natural_numbers">natural ədədlər</string>
+    <string name="math_integers">tam ədədlər</string>
+    <string name="math_rational_numbers">rasional ədədlər</string>
+    <string name="math_complex_numbers">kompleks ədədlər</string>
+    <string name="math_script_l">yazı l</string>
+    <string name="math_h_bar">h xətli</string>
+    <string name="math_aleph">alef</string>
+    <plurals name="math_unit_m">
+        <item quantity="one">metr</item>
+        <item quantity="other">metr</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="one">santimetr</item>
+        <item quantity="other">santimetr</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="one">millimetr</item>
+        <item quantity="other">millimetr</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="one">kilometr</item>
+        <item quantity="other">kilometr</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="one">mikrometr</item>
+        <item quantity="other">mikrometr</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="one">nanometr</item>
+        <item quantity="other">nanometr</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="one">saniyə</item>
+        <item quantity="other">saniyə</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="one">millisaniyə</item>
+        <item quantity="other">millisaniyə</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="one">mikrosaniyə</item>
+        <item quantity="other">mikrosaniyə</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="one">nanosaniyə</item>
+        <item quantity="other">nanosaniyə</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="one">dəqiqə</item>
+        <item quantity="other">dəqiqə</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="one">saat</item>
+        <item quantity="other">saat</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="one">qram</item>
+        <item quantity="other">qram</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="one">kiloqram</item>
+        <item quantity="other">kiloqram</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="one">milliqram</item>
+        <item quantity="other">milliqram</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="one">mikroqram</item>
+        <item quantity="other">mikroqram</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="one">nyuton</item>
+        <item quantity="other">nyuton</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="one">kilonyuton</item>
+        <item quantity="other">kilonyuton</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="one">coul</item>
+        <item quantity="other">coul</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="one">kilocoul</item>
+        <item quantity="other">kilocoul</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="one">meqacoul</item>
+        <item quantity="other">meqacoul</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="one">vatt</item>
+        <item quantity="other">vatt</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="one">kilovatt</item>
+        <item quantity="other">kilovatt</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="one">meqavatt</item>
+        <item quantity="other">meqavatt</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="one">paskal</item>
+        <item quantity="other">paskal</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="one">kilopaskal</item>
+        <item quantity="other">kilopaskal</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="one">hektopaskal</item>
+        <item quantity="other">hektopaskal</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="one">hers</item>
+        <item quantity="other">hers</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="one">kilohers</item>
+        <item quantity="other">kilohers</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="one">meqahers</item>
+        <item quantity="other">meqahers</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="one">qiqahers</item>
+        <item quantity="other">qiqahers</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="one">volt</item>
+        <item quantity="other">volt</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="one">millivolt</item>
+        <item quantity="other">millivolt</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="one">kilovolt</item>
+        <item quantity="other">kilovolt</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="one">amper</item>
+        <item quantity="other">amper</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="one">milliamper</item>
+        <item quantity="other">milliamper</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="one">om</item>
+        <item quantity="other">om</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="one">kiloom</item>
+        <item quantity="other">kiloom</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="one">meqaom</item>
+        <item quantity="other">meqaom</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="one">kelvin</item>
+        <item quantity="other">kelvin</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="one">Selsi dərəcəsi</item>
+        <item quantity="other">Selsi dərəcəsi</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="one">Farenheyt dərəcəsi</item>
+        <item quantity="other">Farenheyt dərəcəsi</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="one">mol</item>
+        <item quantity="other">mol</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="one">millimol</item>
+        <item quantity="other">millimol</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="one">litr</item>
+        <item quantity="other">litr</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="one">millilitr</item>
+        <item quantity="other">millilitr</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="one">elektronvolt</item>
+        <item quantity="other">elektronvolt</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="one">kiloelektronvolt</item>
+        <item quantity="other">kiloelektronvolt</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="one">meqaelektronvolt</item>
+        <item quantity="other">meqaelektronvolt</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="one">kulon</item>
+        <item quantity="other">kulon</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="one">tesla</item>
+        <item quantity="other">tesla</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="one">kandela</item>
+        <item quantity="other">kandela</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="one">funt</item>
+        <item quantity="other">funt</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="one">fut</item>
+        <item quantity="other">fut</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="one">düym</item>
+        <item quantity="other">düym</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="one">mil</item>
+        <item quantity="other">mil</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="one">kilovatt-saat</item>
+        <item quantity="other">kilovatt-saat</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="one">vatt-saat</item>
+        <item quantity="other">vatt-saat</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="one">desibel</item>
+        <item quantity="other">desibel</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="one">atmosfer</item>
+        <item quantity="other">atmosfer</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="one">bar</item>
+        <item quantity="other">bar</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="one">kalori</item>
+        <item quantity="other">kalori</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="one">kilokalori</item>
+        <item quantity="other">kilokalori</item>
+    </plurals>
+    <string name="math_bold">qalın %1$s</string>
+    <string name="math_script">yazı %1$s</string>
+    <string name="math_fraktur">fraktur %1$s</string>
+    <string name="math_dot_product">skalyar vur</string>
+    <string name="math_cross_product">vektorial vur</string>
+    <string name="math_magnitude">uzunluq %1$s</string>
+    <string name="math_per">bölü</string>
+    <string name="math_yields">əmələ gətirir</string>
+    <string name="math_equilibrium">tarazlıqdadır</string>
+    <string name="math_state_aq">sulu məhlul</string>
+    <string name="math_state_s">bərk</string>
+    <string name="math_state_l">maye</string>
+    <string name="math_state_g">qaz</string>
+    <string name="math_derivative">%1$s funksiyasının %2$s üzrə törəməsi</string>
+    <string name="math_second_derivative">%1$s funksiyasının %2$s üzrə ikinci tərtib törəməsi</string>
+    <string name="math_partial_derivative">%1$s funksiyasının %2$s üzrə xüsusi törəməsi</string>
+    <string name="math_second_partial_derivative">%1$s funksiyasının %2$s üzrə ikinci tərtib xüsusi törəməsi</string>
+    <string name="math_derivative_by">%1$s üzrə törəmə:</string>
+    <string name="math_partial_derivative_by">%1$s üzrə xüsusi törəmə:</string>
+    <string name="math_bra">bra %1$s</string>
+    <string name="math_ket">ket %1$s</string>
+    <string name="math_braket">bra %1$s ket %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, atom nömrəsi %3$s</string>
+    <string name="seq_alanine">alanin</string>
+    <string name="seq_arginine">arginin</string>
+    <string name="seq_asparagine">asparagin</string>
+    <string name="seq_aspartic_acid">asparagin turşusu</string>
+    <string name="seq_cysteine">sistein</string>
+    <string name="seq_glutamic_acid">qlutamin turşusu</string>
+    <string name="seq_glutamine">qlutamin</string>
+    <string name="seq_glycine">qlisin</string>
+    <string name="seq_histidine">histidin</string>
+    <string name="seq_isoleucine">izolösin</string>
+    <string name="seq_leucine">lösin</string>
+    <string name="seq_lysine">lizin</string>
+    <string name="seq_methionine">metionin</string>
+    <string name="seq_phenylalanine">fenilalanin</string>
+    <string name="seq_proline">prolin</string>
+    <string name="seq_serine">serin</string>
+    <string name="seq_threonine">treonin</string>
+    <string name="seq_tryptophan">triptofan</string>
+    <string name="seq_tyrosine">tirozin</string>
+    <string name="seq_valine">valin</string>
+    <string name="seq_stop">stop</string>
+    <string name="seq_dna">DNT ardıcıllığı</string>
+    <string name="seq_rna">RNT ardıcıllığı</string>
+    <string name="seq_protein">zülal ardıcıllığı</string>
+    <string name="seq_gc">GC miqdarı %1$d faiz</string>
+    <string name="seq_codon">kodon %1$d</string>
+    <string name="seq_base">əsas %1$d, %2$s</string>
+    <string name="seq_residue">qalıq %1$d</string>
+    <string name="seq_end">ardıcıllığın sonu</string>
+    <string name="seq_start">ardıcıllığın əvvəli</string>
+    <string name="seq_end_of_codon">kodonun sonu</string>
+    <string name="seq_start_of_codon">kodonun əvvəli</string>
+    <plurals name="seq_bases">
+        <item quantity="one">%d əsas</item>
+        <item quantity="other">%d əsas</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="one">%d kodon</item>
+        <item quantity="other">%d kodon</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="one">%d qalıq</item>
+        <item quantity="other">%d qalıq</item>
+    </plurals>
+    <string name="chart_bar">sütunlu diaqram</string>
+    <string name="chart_line">xətti diaqram</string>
+    <string name="chart_pie">dairəvi diaqram</string>
+    <string name="chart_scatter">nöqtəli diaqram</string>
+    <string name="chart_chart">diaqram</string>
+    <string name="chart_unnamed_series">sıra</string>
+    <string name="chart_largest">ən böyük: %1$s, %2$d faiz</string>
+    <string name="chart_lowest">ən aşağı: %1$s, %2$s</string>
+    <string name="chart_highest">ən yuxarı: %1$s, %2$s</string>
+    <string name="chart_trend_rising">artır</string>
+    <string name="chart_trend_falling">azalır</string>
+    <string name="chart_trend_flat">aydın meyil yoxdur</string>
+    <string name="chart_percent">%1$d faiz</string>
+    <string name="chart_up">%1$s artım</string>
+    <string name="chart_down">%1$s azalma</string>
+    <string name="chart_end">sıranın sonu</string>
+    <string name="chart_start">sıranın əvvəli</string>
+    <string name="chart_one_series">yeganə sıra</string>
+    <string name="chart_last_series">son sıra</string>
+    <string name="chart_first_series">ilk sıra</string>
+    <string name="chart_series">sıra %1$d / %2$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="one">%d sıra</item>
+        <item quantity="other">%d sıra</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="one">%d sütun</item>
+        <item quantity="other">%d sütun</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="one">%d sektor</item>
+        <item quantity="other">%d sektor</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="one">%d nöqtə</item>
+        <item quantity="other">%d nöqtə</item>
+    </plurals>
+    <string name="chart_point_of">nöqtə %1$d / %2$d</string>
 </resources>

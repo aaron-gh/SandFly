@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">තිරය මත බ්‍රේල් ප්‍රතිදානය ක්‍රියාවිරහිතයි</string>
     <string name="pref_secondary_output_code_title">ද්විතීයික බ්‍රේල් වගුව</string>
     <string name="pref_secondary_output_code_none">කිසිවක් නැත</string>
+    <string name="bd_preference_key_learning_mode_title">බ්‍රේල් සංදර්ශක විධාන පුහුණු වන්න</string>
+    <string name="bd_preference_key_learning_mode_summary_active">ඔබේ බ්‍රේල් සංදර්ශකයේ ඇති විධාන ඉගෙන ගන්න</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">විධාන ඉගෙන ගැනීමට බ්‍රේල් සංදර්ශකයක් සම්බන්ධ කරන්න</string>
+    <string name="bd_learning_mode_instructions">එහි කාර්යය ඉගෙන ගැනීමට බ්‍රේල් සංදර්ශකයේ යතුරක් ඔබන්න. පිටවීමට control සමඟ w හෝ escape ඔබන්න.</string>
+    <string name="bd_learning_mode_outro_message">ඉගෙනුම් ප්‍රකාරය නවත්වමින්</string>
+    <string name="bd_learning_mode_no_display_found">සංදර්ශකයක් හමු නොවීය, ඉගෙනුම් ප්‍රකාරය නවත්වමින්. බ්‍රේල් සංදර්ශකය සම්බන්ධ කර ඉගෙනුම් ප්‍රකාරය නැවත ආරම්භ කරන්න.</string>
+    <string name="display_access_channel">බ්‍රේල් සංදර්ශකය භාවිත කරන යෙදුම්</string>
+    <string name="display_access_ask_title"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> හට ඔබේ බ්‍රේල් සංදර්ශකය භාවිත කිරීමට ඉඩ දෙන්නද?</string>
+    <string name="display_access_ask_text">ඔබ ඉඩ දෙන තුරු SandFly සංදර්ශකය තබා ගනී.</string>
+    <string name="display_access_warning"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> බ්‍රේල් සංදර්ශකය භාවිත කරන අතරතුර, ඔබ ටයිප් කරන දේ ඇතුළුව සංදර්ශකයේ ඔබන සෑම යතුරක්ම එයට ලැබෙන අතර, එය තෝරන දේ සෛල මත පෙන්වයි. එවිට SandFly සංදර්ශකය භාවිත නොකරයි. ඔබ විශ්වාස කරන යෙදුම්වලට පමණක් ඉඩ දෙන්න.</string>
+    <string name="display_access_allow">ඉඩ දෙන්න</string>
+    <string name="display_access_deny">ඉඩ නොදෙන්න</string>
+    <string name="display_access_apps_title">බ්‍රේල් සංදර්ශකය භාවිත කරන යෙදුම්</string>
+    <string name="display_access_apps_summary">ඔබ ඉඩ දෙන යෙදුම්වලට ඒවායේම BRLTTY සමඟ බ්‍රේල් සංදර්ශකය භාවිත කළ හැක. එසේ කරන අතරතුර, SandFly සංදර්ශකය භාවිත නොකරන අතර, එහි ඔබන සෑම යතුරක්ම යෙදුමට ලැබේ.</string>
+    <string name="display_access_apps_none">කිසිදු යෙදුමකට බ්‍රේල් සංදර්ශකය භාවිත කළ නොහැක.</string>
+    <string name="pref_bd_math_code_title">ගණිත බ්‍රේල් කේතය</string>
+    <string name="pref_bd_latex_as_math_title">LaTeX ගණිතය ලෙස පෙන්වන්න</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB තාක්ෂණික</string>
+    <string name="pref_bd_following_items_title">බහු-පේළි සංදර්ශකවල ඊළඟ අයිතම පෙන්වන්න</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad ග්‍රැෆික් ප්‍රදේශය</string>
+    <string name="pref_bd_graphic_area_text_title">පෙළ</string>
+    <string name="pref_bd_graphic_area_focused_image_title">අවධානය යොමු කළ අයිතමයේ පින්තූරය</string>
 </resources>

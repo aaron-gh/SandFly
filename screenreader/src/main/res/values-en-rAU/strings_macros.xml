@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">List on screen</string>
     <string name="macro_insert_value">Insert value</string>
     <string name="macro_value_clipboard">Clipboard</string>
+    <string name="macro_do_ask_ai">Ask AI</string>
+    <string name="macro_add_folder">Add folder</string>
+    <string name="macro_folders">Folders</string>
+    <string name="macro_folder">Folder</string>
+    <string name="macro_no_folder">No folder</string>
+    <string name="macro_delete_folder">Delete folder</string>
+    <string name="macro_folder_menu_show_as">Show menu as</string>
+    <string name="macro_delete_folder_confirm">Delete the folder <xliff:g id="name" example="Messages">%1$s</xliff:g>? Its macros move out of it.</string>
+    <string name="macro_silent_stop">Stop silently on Not found or Timed out</string>
+    <string name="macro_folders_full">Not added: there are <xliff:g id="count" example="1000">%1$d</xliff:g> folders</string>
+    <string name="macro_folder_command">Macro folder <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Macro folder <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Run when an audio device connects</string>
+    <string name="macro_on_disconnect">Run when an audio device disconnects</string>
+    <string name="macro_value_audio">Connected audio devices</string>
 </resources>

@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">திரையில் பிரெய்ல் வெளியீடு முடக்கப்பட்டது</string>
     <string name="pref_secondary_output_code_title">இரண்டாம் நிலை பிரெய்லி அட்டவணை</string>
     <string name="pref_secondary_output_code_none">எதுவுமில்லை</string>
+    <string name="bd_preference_key_learning_mode_title">பிரெய்ல் காட்சிக் கட்டளைகளைப் பயிற்சி செய்</string>
+    <string name="bd_preference_key_learning_mode_summary_active">உங்கள் பிரெய்ல் காட்சியில் கிடைக்கும் கட்டளைகளைக் கற்றுக்கொள்ளுங்கள்</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">கட்டளைகளைக் கற்க பிரெய்ல் காட்சியை இணைக்கவும்</string>
+    <string name="bd_learning_mode_instructions">பிரெய்ல் காட்சியின் ஒரு விசையின் செயல்பாட்டை அறிய அதை அழுத்தவும். வெளியேற, control உடன் w ஐ அல்லது escape ஐ அழுத்தவும்.</string>
+    <string name="bd_learning_mode_outro_message">கற்றல் பயன்முறையை நிறுத்துகிறது</string>
+    <string name="bd_learning_mode_no_display_found">காட்சி எதுவும் கண்டறியப்படவில்லை, கற்றல் பயன்முறை நிறுத்தப்படுகிறது. பிரெய்ல் காட்சியை இணைத்து, கற்றல் பயன்முறையை மீண்டும் தொடங்கவும்.</string>
+    <string name="display_access_channel">பிரெய்ல் காட்சியைப் பயன்படுத்தும் ஆப்ஸ்</string>
+    <string name="display_access_ask_title">உங்கள் பிரெய்ல் காட்சியைப் பயன்படுத்த <xliff:g id="app" example="LinDeck">%1$s</xliff:g> ஆப்ஸை அனுமதிக்கவா?</string>
+    <string name="display_access_ask_text">நீங்கள் அனுமதிக்கும் வரை SandFly காட்சியைத் தன்னிடம் வைத்திருக்கும்.</string>
+    <string name="display_access_warning"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> பிரெய்ல் காட்சியைப் பயன்படுத்தும்போது, நீங்கள் தட்டச்சு செய்வது உட்பட காட்சியில் அழுத்தப்படும் ஒவ்வொரு விசையையும் அது பெறும், மேலும் தான் தேர்ந்தெடுப்பதைக் கலங்களில் காட்டும். அப்போது SandFly காட்சியைப் பயன்படுத்தாது. நீங்கள் நம்பும் ஆப்ஸை மட்டுமே அனுமதிக்கவும்.</string>
+    <string name="display_access_allow">அனுமதி</string>
+    <string name="display_access_deny">அனுமதிக்காதே</string>
+    <string name="display_access_apps_title">பிரெய்ல் காட்சியைப் பயன்படுத்தும் ஆப்ஸ்</string>
+    <string name="display_access_apps_summary">நீங்கள் அனுமதிக்கும் ஆப்ஸ் தங்களுக்குச் சொந்தமான BRLTTY மூலம் பிரெய்ல் காட்சியைப் பயன்படுத்தலாம். ஒரு ஆப்ஸ் அவ்வாறு பயன்படுத்தும்போது, SandFly காட்சியைப் பயன்படுத்தாது, அதில் அழுத்தப்படும் ஒவ்வொரு விசையையும் அந்த ஆப்ஸ் பெறும்.</string>
+    <string name="display_access_apps_none">பிரெய்ல் காட்சியை எந்த ஆப்ஸும் பயன்படுத்த முடியாது.</string>
+    <string name="pref_bd_math_code_title">கணிதப் பிரெய்ல் குறியீடு</string>
+    <string name="pref_bd_latex_as_math_title">LaTeX-ஐக் கணிதமாகக் காட்டு</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB தொழில்நுட்பக் குறியீடு</string>
+    <string name="pref_bd_following_items_title">பல வரிக் காட்சிகளில் அடுத்து வரும் உருப்படிகளைக் காட்டு</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad வரைகலைப் பகுதி</string>
+    <string name="pref_bd_graphic_area_text_title">உரை</string>
+    <string name="pref_bd_graphic_area_focused_image_title">ஃபோகஸ் செய்யப்பட்ட உருப்படியின் படம்</string>
 </resources>

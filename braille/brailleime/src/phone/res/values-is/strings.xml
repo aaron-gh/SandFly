@@ -268,4 +268,13 @@
         <item quantity="one">%d tillaga að sjálfvirkri útfyllingu</item>
         <item quantity="other">%d tillögur að sjálfvirkri útfyllingu</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Orðatillögur</string>
+    <string name="title_pref_braille_next_word_suggestions">Tillögur að næsta orði</string>
+    <string name="title_pref_ignored_edges">Hunsaðar brúnir</string>
+    <string name="title_pref_ignored_edge_top">Efri brún</string>
+    <string name="title_pref_ignored_edge_bottom">Neðri brún</string>
+    <string name="title_pref_ignored_edge_left">Vinstri brún</string>
+    <string name="title_pref_ignored_edge_right">Hægri brún</string>
+    <string name="value_ignored_edge_off">Slökkt</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

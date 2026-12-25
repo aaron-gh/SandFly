@@ -69,4 +69,5 @@
     <string name="translation_swapped">จาก<xliff:g id="source" example="German">%1$s</xliff:g>เป็น<xliff:g id="target" example="English">%2$s</xliff:g></string>
     <string name="translation_title">การแปล</string>
     <string name="translation_untranslated_none">ไม่มี</string>
+    <string name="translation_service_ml_kit">บนอุปกรณ์ (ML Kit)</string>
 </resources>

@@ -267,4 +267,13 @@
     <plurals name="field_suggestions_announcement">
         <item quantity="other">%d ຄຳແນະນຳການຕື່ມອັດຕະໂນມັດ</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">ຄຳແນະນຳຄຳສັບ</string>
+    <string name="title_pref_braille_next_word_suggestions">ຄຳແນະນຳຄຳສັບຖັດໄປ</string>
+    <string name="title_pref_ignored_edges">ຂອບທີ່ບໍ່ສົນໃຈ</string>
+    <string name="title_pref_ignored_edge_top">ຂອບເທິງ</string>
+    <string name="title_pref_ignored_edge_bottom">ຂອບລຸ່ມ</string>
+    <string name="title_pref_ignored_edge_left">ຂອບຊ້າຍ</string>
+    <string name="title_pref_ignored_edge_right">ຂອບຂວາ</string>
+    <string name="value_ignored_edge_off">ປິດ</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> ຊມ</string>
 </resources>

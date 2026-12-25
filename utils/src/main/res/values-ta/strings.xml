@@ -89,4 +89,578 @@
   <string name="color_purple">ஊதா</string>
     <string name="granularity_sentence">வாக்கியங்கள்</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g> ஈமோஜி</string>
+    <string name="math_role">கணிதம்</string>
+    <string name="math_squared">%1$s இன் வர்க்கம்</string>
+    <string name="math_cubed">%1$s இன் கனம்</string>
+    <string name="math_power">%1$s அடுக்கு %2$s</string>
+    <string name="math_power_end">%1$s அடுக்கு %2$s, அடுக்கு முடிவு</string>
+    <string name="math_sub">%1$s கீழ்க்குறி %2$s</string>
+    <string name="math_sub_end">%1$s கீழ்க்குறி %2$s, கீழ்க்குறி முடிவு</string>
+    <string name="math_prime">%1$s டாஷ்</string>
+    <string name="math_double_prime">%1$s டபுள் டாஷ்</string>
+    <string name="math_triple_prime">%1$s ட்ரிபிள் டாஷ்</string>
+    <string name="math_fraction_simple">%2$s இல் %1$s</string>
+    <string name="math_fraction">பின்னம், தொகுதி %1$s, பகுதி %2$s, பின்னம் முடிவு</string>
+    <string name="math_square_root_simple">%1$s இன் வர்க்கமூலம்</string>
+    <string name="math_square_root">வர்க்கமூலம் %1$s, மூலம் முடிவு</string>
+    <string name="math_cube_root_simple">%1$s இன் கனமூலம்</string>
+    <string name="math_cube_root">கனமூலம் %1$s, மூலம் முடிவு</string>
+    <string name="math_root">%1$s ஆம் படி மூலம் %2$s, மூலம் முடிவு</string>
+    <string name="math_absolute_value_simple">%1$s இன் தனிமதிப்பு</string>
+    <string name="math_absolute_value">தனிமதிப்பு %1$s, தனிமதிப்பு முடிவு</string>
+    <string name="math_norm">நெறிமம் %1$s, நெறிமம் முடிவு</string>
+    <string name="math_floor">கீழ் முழுவெண் %1$s, கீழ் முழுவெண் முடிவு</string>
+    <string name="math_ceiling">மேல் முழுவெண் %1$s, மேல் முழுவெண் முடிவு</string>
+    <string name="math_from_to">%1$s, %2$s முதல் %3$s வரை</string>
+    <string name="math_lower_limit">%2$s மீது %1$s</string>
+    <string name="math_upper_limit">%1$s, %2$s வரை</string>
+    <string name="math_limit_as">%2$s எனும்போது %1$s</string>
+    <string name="math_approaches">அணுகுகிறது</string>
+    <string name="math_bar">%1$s பார்</string>
+    <string name="math_hat">%1$s ஹேட்</string>
+    <string name="math_vector">திசையன் %1$s</string>
+    <string name="math_dot_accent">%1$s டாட்</string>
+    <string name="math_double_dot_accent">%1$s டபுள் டாட்</string>
+    <string name="math_tilde">%1$s டில்டா</string>
+    <string name="math_underlined">%1$s அடிக்கோடிட்டது</string>
+    <string name="math_with_above">%1$s, மேலே %2$s</string>
+    <string name="math_with_below">%1$s, கீழே %2$s</string>
+    <string name="math_function_of">%1$s, %2$s இன் சார்பு</string>
+    <string name="math_capital">பெரிய %1$s</string>
+    <string name="math_negative">குறை</string>
+    <string name="math_matrix">%1$d-க்கு %2$d அணி</string>
+    <string name="math_determinant">%1$d-க்கு %2$d அணிக்கோவை</string>
+    <string name="math_table">%1$d-க்கு %2$d அட்டவணை</string>
+    <string name="math_column_matrix">%1$d-க்கு %2$d நிரல் அணி</string>
+    <string name="math_row_matrix">%1$d-க்கு %2$d நிரை அணி</string>
+    <plurals name="math_cases">
+        <item quantity="one">%d நிலை</item>
+        <item quantity="other">%d நிலைகள்</item>
+    </plurals>
+    <string name="math_case">நிலை %1$d</string>
+    <string name="math_if">எப்போதென்றால்</string>
+    <string name="math_row">நிரை %1$d</string>
+    <string name="math_column">நிரல் %1$d</string>
+    <string name="math_open_paren">அடைப்புக்குறி திற</string>
+    <string name="math_close_paren">அடைப்புக்குறி மூடு</string>
+    <string name="math_open_bracket">சதுர அடைப்புக்குறி திற</string>
+    <string name="math_close_bracket">சதுர அடைப்புக்குறி மூடு</string>
+    <string name="math_open_brace">நெளி அடைப்புக்குறி திற</string>
+    <string name="math_close_brace">நெளி அடைப்புக்குறி மூடு</string>
+    <string name="math_open_angle">கோண அடைப்புக்குறி திற</string>
+    <string name="math_close_angle">கோண அடைப்புக்குறி மூடு</string>
+    <string name="math_empty">வெற்று</string>
+    <string name="math_in">%1$s உள்ளே</string>
+    <string name="math_out_of">%1$s இலிருந்து வெளியே</string>
+    <string name="math_end">கணிதத்தின் முடிவு</string>
+    <string name="math_start">கணிதத்தின் தொடக்கம்</string>
+    <string name="math_zoomed_in">மேலும் உள்ளே செல்ல முடியாது</string>
+    <string name="math_zoomed_out">மேலும் வெளியே செல்ல முடியாது</string>
+    <string name="math_numerator">தொகுதி</string>
+    <string name="math_denominator">பகுதி</string>
+    <string name="math_base">அடிமானம்</string>
+    <string name="math_exponent">அடுக்கு</string>
+    <string name="math_subscript">கீழ்க்குறி</string>
+    <string name="math_radicand">மூலத்தின் உள்ளுறுப்பு</string>
+    <string name="math_index">மூலப் படி</string>
+    <string name="math_lower_limit_part">கீழ் எல்லை</string>
+    <string name="math_upper_limit_part">மேல் எல்லை</string>
+    <string name="math_below">கீழே</string>
+    <string name="math_above">மேலே</string>
+    <string name="math_plus">கூட்டல்</string>
+    <string name="math_minus">கழித்தல்</string>
+    <string name="math_times">பெருக்கல்</string>
+    <string name="math_divided_by">வகுத்தல்</string>
+    <string name="math_plus_or_minus">கூட்டல் அல்லது கழித்தல்</string>
+    <string name="math_minus_or_plus">கழித்தல் அல்லது கூட்டல்</string>
+    <string name="math_equals">சமம்</string>
+    <string name="math_not_equal">சமமில்லை</string>
+    <string name="math_less_than">குறைவு</string>
+    <string name="math_greater_than">அதிகம்</string>
+    <string name="math_less_or_equal">குறைவு அல்லது சமம்</string>
+    <string name="math_greater_or_equal">அதிகம் அல்லது சமம்</string>
+    <string name="math_approximately">தோராயமாகச் சமம்</string>
+    <string name="math_identical">முற்றொருமை</string>
+    <string name="math_similar">ஒத்தது</string>
+    <string name="math_congruent">சர்வசமம்</string>
+    <string name="math_proportional">விகிதசமம்</string>
+    <string name="math_much_less">மிகக் குறைவு</string>
+    <string name="math_much_greater">மிக அதிகம்</string>
+    <string name="math_defined_as">என வரையறுக்கப்படுகிறது</string>
+    <string name="math_infinity">முடிவிலி</string>
+    <string name="math_partial">பகுதி வகையீடு</string>
+    <string name="math_del">டெல்</string>
+    <string name="math_element_of">உறுப்பு</string>
+    <string name="math_not_element_of">உறுப்பு அல்ல</string>
+    <string name="math_contains">உள்ளடக்கியது</string>
+    <string name="math_subset">உட்கணம்</string>
+    <string name="math_subset_or_equal">உட்கணம் அல்லது சமம்</string>
+    <string name="math_superset">மேற்கணம்</string>
+    <string name="math_superset_or_equal">மேற்கணம் அல்லது சமம்</string>
+    <string name="math_union">சேர்ப்பு</string>
+    <string name="math_intersection">வெட்டு</string>
+    <string name="math_set_minus">கண வித்தியாசம்</string>
+    <string name="math_empty_set">வெற்றுக் கணம்</string>
+    <string name="math_for_all">அனைத்துக்கும்</string>
+    <string name="math_there_exists">உள்ளது</string>
+    <string name="math_there_does_not_exist">எதுவும் இல்லை</string>
+    <string name="math_not">அல்ல</string>
+    <string name="math_and">மற்றும்</string>
+    <string name="math_or">அல்லது</string>
+    <string name="math_right_arrow">வலது அம்புக்குறி</string>
+    <string name="math_left_arrow">இடது அம்புக்குறி</string>
+    <string name="math_left_right_arrow">இடது வலது அம்புக்குறி</string>
+    <string name="math_implies">உணர்த்துகிறது</string>
+    <string name="math_implied_by">ஆல் உணர்த்தப்படுகிறது</string>
+    <string name="math_if_and_only_if">இருந்தால், இருந்தால் மட்டுமே</string>
+    <string name="math_maps_to">படமாக்குகிறது</string>
+    <string name="math_up_arrow">மேல் அம்புக்குறி</string>
+    <string name="math_down_arrow">கீழ் அம்புக்குறி</string>
+    <string name="math_ellipsis">புள்ளி புள்ளி புள்ளி</string>
+    <string name="math_vertical_ellipsis">செங்குத்துப் புள்ளிகள்</string>
+    <string name="math_diagonal_ellipsis">மூலைவிட்டப் புள்ளிகள்</string>
+    <string name="math_composed_with">தொகுப்பு</string>
+    <string name="math_degrees">டிகிரி</string>
+    <string name="math_angle">கோணம்</string>
+    <string name="math_measured_angle">அளவிட்ட கோணம்</string>
+    <string name="math_perpendicular">செங்குத்து</string>
+    <string name="math_parallel">இணை</string>
+    <string name="math_triangle">முக்கோணம்</string>
+    <string name="math_divides">வகுக்கும்</string>
+    <string name="math_therefore">ஆகவே</string>
+    <string name="math_because">ஏனெனில்</string>
+    <string name="math_factorial">தொடர்பெருக்கம்</string>
+    <string name="math_percent">சதவீதம்</string>
+    <string name="math_direct_sum">நேர் கூட்டல்</string>
+    <string name="math_tensor_product">டென்சர் பெருக்கல்</string>
+    <string name="math_slash">வகுத்தல்</string>
+    <string name="math_sum">கூட்டுத்தொகை</string>
+    <string name="math_product">பெருக்குத்தொகை</string>
+    <string name="math_coproduct">இணைப் பெருக்குத்தொகை</string>
+    <string name="math_integral">தொகையீடு</string>
+    <string name="math_double_integral">இருமடித் தொகையீடு</string>
+    <string name="math_triple_integral">மும்மடித் தொகையீடு</string>
+    <string name="math_contour_integral">வரைகோட்டுத் தொகையீடு</string>
+    <string name="math_big_union">சேர்ப்பு</string>
+    <string name="math_big_intersection">வெட்டு</string>
+    <string name="math_sine">சைன்</string>
+    <string name="math_cosine">கொசைன்</string>
+    <string name="math_tangent">டேன்ஜென்ட்</string>
+    <string name="math_cotangent">கோடேன்ஜென்ட்</string>
+    <string name="math_secant">செகண்ட்</string>
+    <string name="math_cosecant">கொசெகண்ட்</string>
+    <string name="math_arcsine">ஆர்க் சைன்</string>
+    <string name="math_arccosine">ஆர்க் கொசைன்</string>
+    <string name="math_arctangent">ஆர்க் டேன்ஜென்ட்</string>
+    <string name="math_hyperbolic_sine">ஹைப்பர்போலிக் சைன்</string>
+    <string name="math_hyperbolic_cosine">ஹைப்பர்போலிக் கொசைன்</string>
+    <string name="math_hyperbolic_tangent">ஹைப்பர்போலிக் டேன்ஜென்ட்</string>
+    <string name="math_hyperbolic_cotangent">ஹைப்பர்போலிக் கோடேன்ஜென்ட்</string>
+    <string name="math_log">லாக்</string>
+    <string name="math_natural_log">இயல் லாக்</string>
+    <string name="math_exponential">எக்ஸ்ப்</string>
+    <string name="math_limit">எல்லை</string>
+    <string name="math_limit_inferior">கீழ் எல்லை மதிப்பு</string>
+    <string name="math_limit_superior">மேல் எல்லை மதிப்பு</string>
+    <string name="math_maximum">பெருமம்</string>
+    <string name="math_minimum">சிறுமம்</string>
+    <string name="math_supremum">மீச்சிறு மேல்வரம்பு</string>
+    <string name="math_infimum">மீப்பெரு கீழ்வரம்பு</string>
+    <string name="math_determinant_function">அணிக்கோவை</string>
+    <string name="math_dimension">பரிமாணம்</string>
+    <string name="math_kernel">கருவகம்</string>
+    <string name="math_degree_function">படி</string>
+    <string name="math_gcd">மீப்பெரு பொது வகுத்தி</string>
+    <string name="math_argument">வீச்சு</string>
+    <string name="math_probability">நிகழ்தகவு</string>
+    <string name="math_modulo">மாடுலோ</string>
+    <string name="math_alpha">ஆல்ஃபா</string>
+    <string name="math_beta">பீட்டா</string>
+    <string name="math_gamma">காமா</string>
+    <string name="math_delta">டெல்டா</string>
+    <string name="math_epsilon">எப்சிலான்</string>
+    <string name="math_zeta">ஸீட்டா</string>
+    <string name="math_eta">ஈட்டா</string>
+    <string name="math_theta">தீட்டா</string>
+    <string name="math_iota">அயோட்டா</string>
+    <string name="math_kappa">கப்பா</string>
+    <string name="math_lambda">லாம்டா</string>
+    <string name="math_mu">மியூ</string>
+    <string name="math_nu">நியூ</string>
+    <string name="math_xi">க்ஸை</string>
+    <string name="math_omicron">ஒமைக்ரான்</string>
+    <string name="math_pi">பை</string>
+    <string name="math_rho">ரோ</string>
+    <string name="math_sigma">சிக்மா</string>
+    <string name="math_tau">டௌ</string>
+    <string name="math_upsilon">உப்சிலான்</string>
+    <string name="math_phi">ஃபை</string>
+    <string name="math_chi">கை</string>
+    <string name="math_psi">சை</string>
+    <string name="math_omega">ஒமேகா</string>
+    <string name="math_real_numbers">மெய்யெண்கள்</string>
+    <string name="math_natural_numbers">இயல் எண்கள்</string>
+    <string name="math_integers">முழு எண்கள்</string>
+    <string name="math_rational_numbers">விகிதமுறு எண்கள்</string>
+    <string name="math_complex_numbers">கலப்பெண்கள்</string>
+    <string name="math_script_l">ஸ்கிரிப்ட் l</string>
+    <string name="math_h_bar">h பார்</string>
+    <string name="math_aleph">அலெஃப்</string>
+    <plurals name="math_unit_m">
+        <item quantity="one">மீட்டர்</item>
+        <item quantity="other">மீட்டர்</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="one">சென்டிமீட்டர்</item>
+        <item quantity="other">சென்டிமீட்டர்</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="one">மில்லிமீட்டர்</item>
+        <item quantity="other">மில்லிமீட்டர்</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="one">கிலோமீட்டர்</item>
+        <item quantity="other">கிலோமீட்டர்</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="one">மைக்ரோமீட்டர்</item>
+        <item quantity="other">மைக்ரோமீட்டர்</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="one">நானோமீட்டர்</item>
+        <item quantity="other">நானோமீட்டர்</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="one">வினாடி</item>
+        <item quantity="other">வினாடிகள்</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="one">மில்லிவினாடி</item>
+        <item quantity="other">மில்லிவினாடிகள்</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="one">மைக்ரோவினாடி</item>
+        <item quantity="other">மைக்ரோவினாடிகள்</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="one">நானோவினாடி</item>
+        <item quantity="other">நானோவினாடிகள்</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="one">நிமிடம்</item>
+        <item quantity="other">நிமிடங்கள்</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="one">மணிநேரம்</item>
+        <item quantity="other">மணிநேரம்</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="one">கிராம்</item>
+        <item quantity="other">கிராம்</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="one">கிலோகிராம்</item>
+        <item quantity="other">கிலோகிராம்</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="one">மில்லிகிராம்</item>
+        <item quantity="other">மில்லிகிராம்</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="one">மைக்ரோகிராம்</item>
+        <item quantity="other">மைக்ரோகிராம்</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="one">நியூட்டன்</item>
+        <item quantity="other">நியூட்டன்</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="one">கிலோநியூட்டன்</item>
+        <item quantity="other">கிலோநியூட்டன்</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="one">ஜூல்</item>
+        <item quantity="other">ஜூல்</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="one">கிலோஜூல்</item>
+        <item quantity="other">கிலோஜூல்</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="one">மெகாஜூல்</item>
+        <item quantity="other">மெகாஜூல்</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="one">வாட்</item>
+        <item quantity="other">வாட்</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="one">கிலோவாட்</item>
+        <item quantity="other">கிலோவாட்</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="one">மெகாவாட்</item>
+        <item quantity="other">மெகாவாட்</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="one">பாஸ்கல்</item>
+        <item quantity="other">பாஸ்கல்</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="one">கிலோபாஸ்கல்</item>
+        <item quantity="other">கிலோபாஸ்கல்</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="one">ஹெக்டோபாஸ்கல்</item>
+        <item quantity="other">ஹெக்டோபாஸ்கல்</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="one">ஹெர்ட்ஸ்</item>
+        <item quantity="other">ஹெர்ட்ஸ்</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="one">கிலோஹெர்ட்ஸ்</item>
+        <item quantity="other">கிலோஹெர்ட்ஸ்</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="one">மெகாஹெர்ட்ஸ்</item>
+        <item quantity="other">மெகாஹெர்ட்ஸ்</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="one">ஜிகாஹெர்ட்ஸ்</item>
+        <item quantity="other">ஜிகாஹெர்ட்ஸ்</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="one">வோல்ட்</item>
+        <item quantity="other">வோல்ட்</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="one">மில்லிவோல்ட்</item>
+        <item quantity="other">மில்லிவோல்ட்</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="one">கிலோவோல்ட்</item>
+        <item quantity="other">கிலோவோல்ட்</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="one">ஆம்பியர்</item>
+        <item quantity="other">ஆம்பியர்</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="one">மில்லிஆம்பியர்</item>
+        <item quantity="other">மில்லிஆம்பியர்</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="one">ஓம்</item>
+        <item quantity="other">ஓம்</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="one">கிலோஓம்</item>
+        <item quantity="other">கிலோஓம்</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="one">மெகாஓம்</item>
+        <item quantity="other">மெகாஓம்</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="one">கெல்வின்</item>
+        <item quantity="other">கெல்வின்</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="one">டிகிரி செல்சியஸ்</item>
+        <item quantity="other">டிகிரி செல்சியஸ்</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="one">டிகிரி ஃபாரன்ஹீட்</item>
+        <item quantity="other">டிகிரி ஃபாரன்ஹீட்</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="one">மோல்</item>
+        <item quantity="other">மோல்</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="one">மில்லிமோல்</item>
+        <item quantity="other">மில்லிமோல்</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="one">லிட்டர்</item>
+        <item quantity="other">லிட்டர்</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="one">மில்லிலிட்டர்</item>
+        <item quantity="other">மில்லிலிட்டர்</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="one">எலக்ட்ரான்வோல்ட்</item>
+        <item quantity="other">எலக்ட்ரான்வோல்ட்</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="one">கிலோஎலக்ட்ரான்வோல்ட்</item>
+        <item quantity="other">கிலோஎலக்ட்ரான்வோல்ட்</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="one">மெகாஎலக்ட்ரான்வோல்ட்</item>
+        <item quantity="other">மெகாஎலக்ட்ரான்வோல்ட்</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="one">கூலூம்</item>
+        <item quantity="other">கூலூம்</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="one">டெஸ்லா</item>
+        <item quantity="other">டெஸ்லா</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="one">கேண்டெலா</item>
+        <item quantity="other">கேண்டெலா</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="one">பவுண்டு</item>
+        <item quantity="other">பவுண்டு</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="one">அடி</item>
+        <item quantity="other">அடி</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="one">அங்குலம்</item>
+        <item quantity="other">அங்குலம்</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="one">மைல்</item>
+        <item quantity="other">மைல்</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="one">கிலோவாட் மணிநேரம்</item>
+        <item quantity="other">கிலோவாட் மணிநேரம்</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="one">வாட் மணிநேரம்</item>
+        <item quantity="other">வாட் மணிநேரம்</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="one">டெசிபல்</item>
+        <item quantity="other">டெசிபல்</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="one">வளிமண்டல அழுத்தம்</item>
+        <item quantity="other">வளிமண்டல அழுத்தம்</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="one">பார்</item>
+        <item quantity="other">பார்</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="one">கலோரி</item>
+        <item quantity="other">கலோரி</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="one">கிலோகலோரி</item>
+        <item quantity="other">கிலோகலோரி</item>
+    </plurals>
+    <string name="math_bold">தடித்த %1$s</string>
+    <string name="math_script">ஸ்கிரிப்ட் %1$s</string>
+    <string name="math_fraktur">ஃப்ராக்டூர் %1$s</string>
+    <string name="math_dot_product">டாட்</string>
+    <string name="math_cross_product">கிராஸ்</string>
+    <string name="math_magnitude">%1$s இன் எண்மதிப்பு</string>
+    <string name="math_per">பெர்</string>
+    <string name="math_yields">தருகிறது</string>
+    <string name="math_equilibrium">உடன் சமநிலையில் உள்ளது</string>
+    <string name="math_state_aq">நீர்க்கரைசல்</string>
+    <string name="math_state_s">திண்மம்</string>
+    <string name="math_state_l">திரவம்</string>
+    <string name="math_state_g">வாயு</string>
+    <string name="math_derivative">%2$s ஐப் பொறுத்து %1$s இன் வகைக்கெழு</string>
+    <string name="math_second_derivative">%2$s ஐப் பொறுத்து %1$s இன் இரண்டாம் வகைக்கெழு</string>
+    <string name="math_partial_derivative">%2$s ஐப் பொறுத்து %1$s இன் பகுதி வகைக்கெழு</string>
+    <string name="math_second_partial_derivative">%2$s ஐப் பொறுத்து %1$s இன் இரண்டாம் பகுதி வகைக்கெழு</string>
+    <string name="math_derivative_by">%1$s ஐப் பொறுத்து வகைக்கெழு, இதன்:</string>
+    <string name="math_partial_derivative_by">%1$s ஐப் பொறுத்து பகுதி வகைக்கெழு, இதன்:</string>
+    <string name="math_bra">பிரா %1$s</string>
+    <string name="math_ket">கெட் %1$s</string>
+    <string name="math_braket">பிரா %1$s கெட் %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, அணு எண் %3$s</string>
+    <string name="seq_alanine">அலனைன்</string>
+    <string name="seq_arginine">ஆர்ஜினைன்</string>
+    <string name="seq_asparagine">அஸ்பரஜின்</string>
+    <string name="seq_aspartic_acid">அஸ்பார்டிக் அமிலம்</string>
+    <string name="seq_cysteine">சிஸ்டீன்</string>
+    <string name="seq_glutamic_acid">குளுட்டாமிக் அமிலம்</string>
+    <string name="seq_glutamine">குளுட்டமைன்</string>
+    <string name="seq_glycine">கிளைசின்</string>
+    <string name="seq_histidine">ஹிஸ்டிடின்</string>
+    <string name="seq_isoleucine">ஐசோலூசின்</string>
+    <string name="seq_leucine">லூசின்</string>
+    <string name="seq_lysine">லைசின்</string>
+    <string name="seq_methionine">மெத்தியோனின்</string>
+    <string name="seq_phenylalanine">ஃபீனைல்அலனைன்</string>
+    <string name="seq_proline">புரோலின்</string>
+    <string name="seq_serine">செரின்</string>
+    <string name="seq_threonine">திரியோனின்</string>
+    <string name="seq_tryptophan">டிரிப்டோபன்</string>
+    <string name="seq_tyrosine">டைரோசின்</string>
+    <string name="seq_valine">வேலின்</string>
+    <string name="seq_stop">நிறுத்தம்</string>
+    <string name="seq_dna">DNA வரிசை</string>
+    <string name="seq_rna">RNA வரிசை</string>
+    <string name="seq_protein">புரத வரிசை</string>
+    <string name="seq_gc">GC அளவு %1$d சதவீதம்</string>
+    <string name="seq_codon">கோடான் %1$d</string>
+    <string name="seq_base">காரம் %1$d, %2$s</string>
+    <string name="seq_residue">எச்சம் %1$d</string>
+    <string name="seq_end">வரிசையின் முடிவு</string>
+    <string name="seq_start">வரிசையின் தொடக்கம்</string>
+    <string name="seq_end_of_codon">கோடானின் முடிவு</string>
+    <string name="seq_start_of_codon">கோடானின் தொடக்கம்</string>
+    <plurals name="seq_bases">
+        <item quantity="one">%d காரம்</item>
+        <item quantity="other">%d காரங்கள்</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="one">%d கோடான்</item>
+        <item quantity="other">%d கோடான்கள்</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="one">%d எச்சம்</item>
+        <item quantity="other">%d எச்சங்கள்</item>
+    </plurals>
+    <string name="chart_bar">பட்டை விளக்கப்படம்</string>
+    <string name="chart_line">கோட்டு விளக்கப்படம்</string>
+    <string name="chart_pie">வட்ட விளக்கப்படம்</string>
+    <string name="chart_scatter">சிதறல் வரைபடம்</string>
+    <string name="chart_chart">விளக்கப்படம்</string>
+    <string name="chart_unnamed_series">தொடர்</string>
+    <string name="chart_largest">மிகப் பெரியது %1$s, %2$d சதவீதம்</string>
+    <string name="chart_lowest">மிகக் குறைந்தது %1$s, %2$s</string>
+    <string name="chart_highest">மிக அதிகமானது %1$s, %2$s</string>
+    <string name="chart_trend_rising">உயர்கிறது</string>
+    <string name="chart_trend_falling">குறைகிறது</string>
+    <string name="chart_trend_flat">தெளிவான போக்கு இல்லை</string>
+    <string name="chart_percent">%1$d சதவீதம்</string>
+    <string name="chart_up">%1$s உயர்வு</string>
+    <string name="chart_down">%1$s இறக்கம்</string>
+    <string name="chart_end">தொடரின் முடிவு</string>
+    <string name="chart_start">தொடரின் தொடக்கம்</string>
+    <string name="chart_one_series">ஒரே தொடர்</string>
+    <string name="chart_last_series">கடைசித் தொடர்</string>
+    <string name="chart_first_series">முதல் தொடர்</string>
+    <string name="chart_series">தொடர் %2$d இல் %1$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="one">%d தொடர்</item>
+        <item quantity="other">%d தொடர்கள்</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="one">%d பட்டை</item>
+        <item quantity="other">%d பட்டைகள்</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="one">%d பகுதி</item>
+        <item quantity="other">%d பகுதிகள்</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="one">%d புள்ளி</item>
+        <item quantity="other">%d புள்ளிகள்</item>
+    </plurals>
+    <string name="chart_point_of">புள்ளி %2$d இல் %1$d</string>
 </resources>

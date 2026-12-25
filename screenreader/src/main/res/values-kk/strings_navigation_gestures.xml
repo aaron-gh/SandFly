@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Келесі 5-тақырып</string>
   <string name="shortcut_previous_heading_6">Алдыңғы 6-тақырып</string>
   <string name="shortcut_next_heading_6">Келесі 6-тақырып</string>
+    <string name="shortcut_text_start">Мәтіннің басы</string>
+    <string name="shortcut_text_end">Мәтіннің соңы</string>
 </resources>

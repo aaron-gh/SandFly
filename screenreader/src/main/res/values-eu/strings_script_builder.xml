@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">Elementua dagoen errenkadaren antzeko errenkada bakoitza</string>
     <string name="script_builder_rule_for_item_choice">Ikuskatutako elementuaren antzeko elementu bakoitza</string>
     <string name="script_builder_setting_command">Agindua</string>
+    <string name="script_builder_recording_item_not_pressed">Ez da sakatu arauaren elementua. Haren aurreko sakatzeak ez dira grabatzen.</string>
+    <string name="script_builder_when_audio_connect">Audio-gailu bat konektatzean</string>
+    <string name="script_builder_when_audio_disconnect">Audio-gailu bat deskonektatzean</string>
+    <string name="script_builder_when_audio_connect_value">Audio-gailu bat konektatzean: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Audio-gailu bat deskonektatzean: %1$s</string>
+    <string name="script_builder_device_name">Gailuaren izena</string>
 </resources>

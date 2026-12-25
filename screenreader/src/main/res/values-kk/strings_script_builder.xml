@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">Ол тұрған жол сияқты әр жол</string>
     <string name="script_builder_rule_for_item_choice">Тексерілген элемент сияқты әр элемент</string>
     <string name="script_builder_setting_command">Команда</string>
+    <string name="script_builder_recording_item_not_pressed">Ереже атаған элемент басылмады. Одан бұрынғы басулар жазылмайды.</string>
+    <string name="script_builder_when_audio_connect">Аудио құрылғы қосылғанда</string>
+    <string name="script_builder_when_audio_disconnect">Аудио құрылғы ажыратылғанда</string>
+    <string name="script_builder_when_audio_connect_value">Аудио құрылғы қосылғанда: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Аудио құрылғы ажыратылғанда: %1$s</string>
+    <string name="script_builder_device_name">Құрылғы атауы</string>
 </resources>

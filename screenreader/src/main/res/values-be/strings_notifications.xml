@@ -431,4 +431,5 @@
     <string name="notification_stream_notification">Гучнасць апавяшчэнняў</string>
     <string name="notification_stream_alarm">Гучнасць будзільніка</string>
     <string name="notification_history_tile_label">Гісторыя апавяшчэнняў</string>
+    <string name="notification_summary_lock_screen_title">Чытаць апавяшчэнні экрана блакіроўкі пры ўключэнні экрана</string>
 </resources>

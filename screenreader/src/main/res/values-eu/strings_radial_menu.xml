@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Utzi</string>
     <string name="radial_menu_closed">Itxi da menua</string>
     <string name="hint_radial_menu">Ukitu pantailaren erdialdea eta irristatu hatza elementu baterantz; ondoren, altxatu hura hautatzeko. Ixteko, altxatu erdialdean.</string>
+    <string name="hint_radial_menu_at_touch">Ukitu menua ireki den tokia eta irristatu hatza elementu baterantz; gero, altxatu hura hautatzeko. Menua ixteko, altxatu erdian.</string>
 </resources>

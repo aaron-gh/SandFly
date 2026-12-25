@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">ბრაილის გამონატანი ეკრანზე გამორთულია</string>
     <string name="pref_secondary_output_code_title">ბრაილის მეორადი ცხრილი</string>
     <string name="pref_secondary_output_code_none">არცერთი</string>
+    <string name="bd_preference_key_learning_mode_title">ბრაილის ეკრანის ბრძანებების ვარჯიში</string>
+    <string name="bd_preference_key_learning_mode_summary_active">ისწავლეთ თქვენს ბრაილის ეკრანზე ხელმისაწვდომი ბრძანებები</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">ბრძანებების შესასწავლად დააკავშირეთ ბრაილის ეკრანი</string>
+    <string name="bd_learning_mode_instructions">დააჭირეთ ბრაილის ეკრანის კლავიშს მისი ფუნქციის გასაგებად. გასასვლელად დააჭირეთ Ctrl + W ან Escape.</string>
+    <string name="bd_learning_mode_outro_message">სწავლის რეჟიმი წყდება</string>
+    <string name="bd_learning_mode_no_display_found">ეკრანი ვერ მოიძებნა, სწავლის რეჟიმი წყდება. დააკავშირეთ ბრაილის ეკრანი და ხელახლა გაუშვით სწავლის რეჟიმი.</string>
+    <string name="display_access_channel">აპები, რომლებიც ბრაილის ეკრანს იყენებს</string>
+    <string name="display_access_ask_title">დაუშვებთ, რომ <xliff:g id="app" example="LinDeck">%1$s</xliff:g> იყენებდეს თქვენს ბრაილის ეკრანს?</string>
+    <string name="display_access_ask_text">SandFly ეკრანს თავისთან იტოვებს, სანამ ნებას არ დართავთ.</string>
+    <string name="display_access_warning">სანამ <xliff:g id="app" example="LinDeck">%1$s</xliff:g> ბრაილის ეკრანს იყენებს, ის იღებს ეკრანზე დაჭერილ ყველა კლავიშს, მათ შორის თქვენ მიერ აკრეფილ ტექსტს, და უჯრედებზე აჩვენებს იმას, რასაც თავად აირჩევს. ამ დროს SandFly ეკრანს არ იყენებს. დაუშვით მხოლოდ სანდო აპები.</string>
+    <string name="display_access_allow">დაშვება</string>
+    <string name="display_access_deny">აკრძალვა</string>
+    <string name="display_access_apps_title">აპები, რომლებიც ბრაილის ეკრანს იყენებს</string>
+    <string name="display_access_apps_summary">აპებს, რომლებსაც ნებას დართავთ, შეუძლიათ ბრაილის ეკრანის გამოყენება საკუთარი BRLTTY-ით. სანამ რომელიმე მათგანი მას იყენებს, SandFly ეკრანს არ იყენებს, აპი კი იღებს მასზე დაჭერილ ყველა კლავიშს.</string>
+    <string name="display_access_apps_none">ბრაილის ეკრანის გამოყენება არცერთ აპს არ შეუძლია.</string>
+    <string name="pref_bd_math_code_title">მათემატიკის ბრაილის კოდი</string>
+    <string name="pref_bd_latex_as_math_title">LaTeX-ის ჩვენება მათემატიკად</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB ტექნიკური</string>
+    <string name="pref_bd_following_items_title">შემდეგი ერთეულების ჩვენება მრავალსტრიქონიან ეკრანებზე</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad-ის გრაფიკული არე</string>
+    <string name="pref_bd_graphic_area_text_title">ტექსტი</string>
+    <string name="pref_bd_graphic_area_focused_image_title">ფოკუსირებული ერთეულის სურათი</string>
 </resources>

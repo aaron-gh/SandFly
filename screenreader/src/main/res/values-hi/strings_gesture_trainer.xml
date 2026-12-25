@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">रगड़ना</string>
     <string name="gesture_trainer_try_gesture">जेस्चर आज़माएं</string>
     <string name="gesture_trainer_advice_tap_hold">आखिरी टैप पर उंगलियां बहुत जल्दी उठ जाती हैं. <xliff:g id="setting">%1$s</xliff:g> कम होने पर कम समय तक दबाकर रखने की अनुमति मिलती है.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">उंगलियों ने स्क्रीन के दोनों आधे हिस्सों में टैप किया.</string>
+    <string name="gesture_trainer_group_hold_zones">आधे या चौथाई हिस्से में दबाकर रखें, फिर जेस्चर</string>
+    <string name="gesture_trainer_zone_top_half">ऊपरी आधे हिस्से</string>
+    <string name="gesture_trainer_zone_bottom_half">निचले आधे हिस्से</string>
+    <string name="gesture_trainer_zone_left_half">बाएं आधे हिस्से</string>
+    <string name="gesture_trainer_zone_right_half">दाएं आधे हिस्से</string>
+    <string name="gesture_trainer_zone_top_left_quarter">ऊपर बाएं चौथाई हिस्से</string>
+    <string name="gesture_trainer_zone_top_right_quarter">ऊपर दाएं चौथाई हिस्से</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">नीचे बाएं चौथाई हिस्से</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">नीचे दाएं चौथाई हिस्से</string>
+    <string name="gesture_trainer_how_hold_start">एक उंगली को स्क्रीन पर किनारों से दूर रखें और उसे स्थिर रखें. कम से कम <xliff:g id="ms">%1$d</xliff:g> ms के बाद, जब तक वह नीचे रहे, बाकी जेस्चर दूसरी उंगलियों से करें.</string>
+    <string name="gesture_trainer_how_hold_start_zone">एक उंगली को स्क्रीन के <xliff:g id="zone">%1$s</xliff:g> में किनारों से दूर रखें और उसे स्थिर रखें. कम से कम <xliff:g id="ms">%2$d</xliff:g> ms के बाद, जब तक वह नीचे रहे, बाकी जेस्चर दूसरी उंगलियों से करें.</string>
+    <string name="gesture_trainer_how_hold_end">दबाकर रखी गई उंगली को सबसे आखिर में उठाएं.</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g> से सीधी लाइन में कम से कम <xliff:g id="mm">%3$d</xliff:g> mm <xliff:g id="direction">%2$s</xliff:g> स्लाइड करें, फिर उठाएं.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g> से लगभग 2 cm <xliff:g id="first">%2$s</xliff:g> स्लाइड करें, फिर बिना उठाए लगभग 2 cm सीधे <xliff:g id="second">%3$s</xliff:g> वापस जाएं, और उठाएं.</string>
+    <string name="gesture_trainer_how_hold_edge">एक उंगली <xliff:g id="edge">%1$s</xliff:g> रखें, किनारे से ज़्यादा से ज़्यादा <xliff:g id="edge_width">%2$d</xliff:g> mm दूर, और स्क्रीन के अंदर <xliff:g id="direction">%3$s</xliff:g> कम से कम <xliff:g id="mm">%4$d</xliff:g> mm स्लाइड करें, फिर उठाएं.</string>
+    <string name="gesture_trainer_how_hold_along">एक उंगली <xliff:g id="edge">%1$s</xliff:g> रखें, किनारे से ज़्यादा से ज़्यादा <xliff:g id="edge_width">%2$d</xliff:g> mm दूर, और किनारे के साथ-साथ <xliff:g id="direction">%3$s</xliff:g> कम से कम <xliff:g id="mm">%4$d</xliff:g> mm स्लाइड करें, फिर उठाएं.</string>
+    <string name="gesture_trainer_how_hold_corner">स्क्रीन के <xliff:g id="corner">%2$s</xliff:g> कोने में एक उंगली से <xliff:g id="taps">%1$s</xliff:g> टैप करें, दोनों किनारों से <xliff:g id="size">%3$d</xliff:g> mm से ज़्यादा दूर नहीं, और जल्दी से उठाएं.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">दूसरी उंगलियां, दबाकर रखी गई उंगली के <xliff:g id="ms">%1$d</xliff:g> ms बाद स्क्रीन पर आईं, और दबाकर रखी गई उंगली को पहले कम से कम <xliff:g id="limit">%2$d</xliff:g> ms नीचे रहना चाहिए.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">पहली उंगली नीचे रखें और दूसरी उंगलियों से स्क्रीन छूने से पहले एक पल इंतज़ार करें.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">दूसरी उंगलियों के जेस्चर पूरा करने से पहले दबाकर रखी गई उंगली उठ गई.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">पहली उंगली को तब तक स्क्रीन पर रखें जब तक दूसरी उंगलियां पूरा जेस्चर करके उठ न जाएं.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">दबाकर रखी गई उंगली के अलावा उंगलियां: <xliff:g id="wanted">%2$d</xliff:g> के बजाय <xliff:g id="fingers">%1$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">दबाकर रखी गई उंगली <xliff:g id="zone">%1$s</xliff:g> में थी, और इस अभ्यास में उसे <xliff:g id="wanted">%2$s</xliff:g> में रखा जाता है.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">दबाकर रखी गई उंगली को अभ्यास में बताए गए आधे या चौथाई हिस्से के अच्छी तरह अंदर रखें, स्क्रीन के बीच से दूर.</string>
+    <string name="gesture_trainer_measure_hold_first">दबाकर रखी गई उंगली बाकी उंगलियों से <xliff:g id="ms">%1$d</xliff:g> ms पहले नीचे</string>
 </resources>

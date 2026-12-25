@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Seuraava tason 5 otsikko</string>
   <string name="shortcut_previous_heading_6">Edellinen tason 6 otsikko</string>
   <string name="shortcut_next_heading_6">Seuraava tason 6 otsikko</string>
+    <string name="shortcut_text_start">Tekstin alku</string>
+    <string name="shortcut_text_end">Tekstin loppu</string>
 </resources>

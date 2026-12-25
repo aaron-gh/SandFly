@@ -207,7 +207,7 @@ Jika folder dihapus atau SandFly tidak dapat lagi membacanya, pemilih folder aka
 
 1. Buka **Suara dan getaran** > **Tema suara**.
 2. Pilih **Buat tema baru**.
-3. Masukkan **Nama**. Nama harus berbeda dari nama tema yang sudah terinstal. **Deskripsi**, **Penulis**, dan **Situs web** bersifat opsional.
+3. Masukkan **Nama**. Nama harus berbeda dari nama tema yang sudah terinstal. **Deskripsi**, **Penulis**, **Versi**, dan **Situs web** bersifat opsional.
 4. Pilih **Oke**. Tema terbuka dalam bentuk daftar suaranya.
 5. Atur **Suara dan getaran kontrol**, **Audio 3D**, dan **Tetap ucapkan jenis kontrol**, lalu pilih file suara untuk setiap suara yang ingin Anda ganti.
 6. Pilih **Simpan** untuk menyimpan tema dan langsung menggunakannya. Pilih **Simpan sebagai file tema** untuk menyimpan tema sebagai file ZIP tanpa menggunakannya.

@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Արագ սահեցումներ այս ու այն կողմ</string>
     <string name="gesture_trainer_try_gesture">Փորձել ժեստը</string>
     <string name="gesture_trainer_advice_tap_hold">Վերջին հպման ժամանակ մատները չափազանց շուտ են բարձրանում։ «<xliff:g id="setting">%1$s</xliff:g>»-ի ավելի կարճ արժեքը թույլ է տալիս ավելի կարճ պահում։</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Մատները հպեցին էկրանի երկու կեսերին էլ։</string>
+    <string name="gesture_trainer_group_hold_zones">Պահել մատը կեսում կամ քառորդում, ապա ժեստ</string>
+    <string name="gesture_trainer_zone_top_half">վերևի կեսում</string>
+    <string name="gesture_trainer_zone_bottom_half">ներքևի կեսում</string>
+    <string name="gesture_trainer_zone_left_half">ձախ կեսում</string>
+    <string name="gesture_trainer_zone_right_half">աջ կեսում</string>
+    <string name="gesture_trainer_zone_top_left_quarter">վերևի ձախ քառորդում</string>
+    <string name="gesture_trainer_zone_top_right_quarter">վերևի աջ քառորդում</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">ներքևի ձախ քառորդում</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">ներքևի աջ քառորդում</string>
+    <string name="gesture_trainer_how_hold_start">Մեկ մատը պահեք էկրանին՝ եզրերից հեռու, և պահեք այն անշարժ։ Առնվազն <xliff:g id="ms">%1$d</xliff:g> մվ անց, քանի դեռ այն էկրանին է, ժեստի մնացած մասը կատարեք մյուս մատներով։</string>
+    <string name="gesture_trainer_how_hold_start_zone">Մեկ մատը պահեք էկրանի <xliff:g id="zone">%1$s</xliff:g>՝ եզրերից հեռու, և պահեք այն անշարժ։ Առնվազն <xliff:g id="ms">%2$d</xliff:g> մվ անց, քանի դեռ այն էկրանին է, ժեստի մնացած մասը կատարեք մյուս մատներով։</string>
+    <string name="gesture_trainer_how_hold_end">Պահված մատը բարձրացրեք վերջինը։</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g> սահեցրեք <xliff:g id="direction">%2$s</xliff:g> ուղիղ գծով առնվազն <xliff:g id="mm">%3$d</xliff:g> մմ, ապա բարձրացրեք։</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g> սահեցրեք <xliff:g id="first">%2$s</xliff:g> մոտ 2 սմ, ապա առանց բարձրացնելու ուղիղ վերադարձեք <xliff:g id="second">%3$s</xliff:g> մոտ 2 սմ և բարձրացրեք։</string>
+    <string name="gesture_trainer_how_hold_edge">Մեկ մատով սկսեք <xliff:g id="edge">%1$s</xliff:g>, եզրից առավելագույնը <xliff:g id="edge_width">%2$d</xliff:g> մմ հեռավորության վրա, և սահեցրեք <xliff:g id="direction">%3$s</xliff:g> դեպի էկրանի ներս առնվազն <xliff:g id="mm">%4$d</xliff:g> մմ, ապա բարձրացրեք։</string>
+    <string name="gesture_trainer_how_hold_along">Մեկ մատով սկսեք <xliff:g id="edge">%1$s</xliff:g>, եզրից առավելագույնը <xliff:g id="edge_width">%2$d</xliff:g> մմ հեռավորության վրա, և սահեցրեք <xliff:g id="direction">%3$s</xliff:g> եզրի երկայնքով առնվազն <xliff:g id="mm">%4$d</xliff:g> մմ, ապա բարձրացրեք։</string>
+    <string name="gesture_trainer_how_hold_corner">Մեկ մատով հպեք <xliff:g id="taps">%1$s</xliff:g> էկրանի <xliff:g id="corner">%2$s</xliff:g> անկյունին՝ երկու եզրերից առավելագույնը <xliff:g id="size">%3$d</xliff:g> մմ հեռավորության վրա, և արագ բարձրացրեք։</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Մյուս մատներն իջան պահված մատից <xliff:g id="ms">%1$d</xliff:g> մվ հետո, իսկ պահված մատը նախ պետք է էկրանին լինի առնվազն <xliff:g id="limit">%2$d</xliff:g> մվ։</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Դրեք առաջին մատը և մի պահ սպասեք, նախքան մյուս մատները կհպվեն էկրանին։</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Պահված մատը բարձրացավ, նախքան մյուս մատները կավարտեին ժեստը։</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Առաջին մատը պահեք էկրանին, մինչև մյուս մատները կատարեն ամբողջ ժեստը և բարձրանան։</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Պահվածից բացի մատներ՝ <xliff:g id="fingers">%1$d</xliff:g>՝ <xliff:g id="wanted">%2$d</xliff:g>-ի փոխարեն։</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Պահված մատը <xliff:g id="zone">%1$s</xliff:g> էր, իսկ այս վարժությունում այն պահվում է <xliff:g id="wanted">%2$s</xliff:g>։</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Պահված մատը դրեք վարժության մեջ նշված կեսի կամ քառորդի խորքում՝ էկրանի մեջտեղից հեռու։</string>
+    <string name="gesture_trainer_measure_hold_first">պահված մատն իջավ մյուսներից <xliff:g id="ms">%1$d</xliff:g> մվ առաջ</string>
 </resources>

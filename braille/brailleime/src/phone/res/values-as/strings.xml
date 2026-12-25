@@ -268,4 +268,13 @@
         <item quantity="one">%dটা স্বয়ংসম্পূৰ্ণ পৰামৰ্শ</item>
         <item quantity="other">%dটা স্বয়ংসম্পূৰ্ণ পৰামৰ্শ</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">শব্দৰ পৰামৰ্শ</string>
+    <string name="title_pref_braille_next_word_suggestions">পৰৱৰ্তী শব্দৰ পৰামৰ্শ</string>
+    <string name="title_pref_ignored_edges">উপেক্ষা কৰা কাষ</string>
+    <string name="title_pref_ignored_edge_top">ওপৰৰ কাষ</string>
+    <string name="title_pref_ignored_edge_bottom">তলৰ কাষ</string>
+    <string name="title_pref_ignored_edge_left">বাওঁফালৰ কাষ</string>
+    <string name="title_pref_ignored_edge_right">সোঁফালৰ কাষ</string>
+    <string name="value_ignored_edge_off">অফ</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> ছেমি</string>
 </resources>

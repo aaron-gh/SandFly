@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Nekas</string>
     <string name="value_locked_touch_sound">Skaņa</string>
     <string name="value_locked_touch_vibration">Vibrācija</string>
+    <string name="value_lock_touch_proximity_in_call">Kamēr zvana laikā tuvuma sensors ir apklāts</string>
 </resources>

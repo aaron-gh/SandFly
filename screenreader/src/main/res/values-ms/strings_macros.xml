@@ -232,4 +232,19 @@
     <string name="macro_list_on_screen">Senarai pada skrin</string>
     <string name="macro_insert_value">Sisipkan nilai</string>
     <string name="macro_value_clipboard">Papan keratan</string>
+    <string name="macro_do_ask_ai">Tanya AI</string>
+    <string name="macro_add_folder">Tambah folder</string>
+    <string name="macro_folders">Folder</string>
+    <string name="macro_folder">Folder</string>
+    <string name="macro_no_folder">Tiada folder</string>
+    <string name="macro_delete_folder">Padamkan folder</string>
+    <string name="macro_folder_menu_show_as">Tunjukkan menu sebagai</string>
+    <string name="macro_delete_folder_confirm">Padamkan folder <xliff:g id="name" example="Messages">%1$s</xliff:g>? Makronya dialihkan keluar daripada folder.</string>
+    <string name="macro_silent_stop">Berhenti tanpa bunyi apabila Tidak ditemui atau Tamat masa</string>
+    <string name="macro_folders_full">Tidak ditambah: terdapat <xliff:g id="count" example="1000">%1$d</xliff:g> folder</string>
+    <string name="macro_folder_command">Folder makro <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Folder makro <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Jalankan apabila peranti audio disambungkan</string>
+    <string name="macro_on_disconnect">Jalankan apabila peranti audio diputuskan sambungan</string>
+    <string name="macro_value_audio">Peranti audio yang disambungkan</string>
 </resources>

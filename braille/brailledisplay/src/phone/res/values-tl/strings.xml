@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Naka-off ang output ng braille sa screen</string>
     <string name="pref_secondary_output_code_title">Pangalawang braille table</string>
     <string name="pref_secondary_output_code_none">Wala</string>
+    <string name="bd_preference_key_learning_mode_title">Magsanay ng mga command ng braille display</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Alamin ang mga command na available sa iyong braille display</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Magkonekta ng braille display para matuto ng mga command</string>
+    <string name="bd_learning_mode_instructions">Pindutin ang isang key ng refreshable braille para malaman ang function nito. Pindutin ang control kasama ang w o ang escape para lumabas.</string>
+    <string name="bd_learning_mode_outro_message">Inihihinto ang learning mode</string>
+    <string name="bd_learning_mode_no_display_found">Walang nakitang display, inihihinto ang learning mode. Magkonekta ng braille display at buksan ulit ang learning mode.</string>
+    <string name="display_access_channel">Mga app na gumagamit ng braille display</string>
+    <string name="display_access_ask_title">Payagan ang <xliff:g id="app" example="LinDeck">%1$s</xliff:g> na gamitin ang iyong braille display?</string>
+    <string name="display_access_ask_text">Hawak ng SandFly ang display hanggang payagan mo ito.</string>
+    <string name="display_access_warning">Habang ginagamit ng <xliff:g id="app" example="LinDeck">%1$s</xliff:g> ang braille display, natatanggap nito ang bawat key na pinindot sa display, kasama ang tina-type mo, at ipinapakita nito sa mga cell ang pinipili nito. Hindi ginagamit ng SandFly ang display sa panahong iyon. Payagan lang ang mga app na pinagkakatiwalaan mo.</string>
+    <string name="display_access_allow">Payagan</string>
+    <string name="display_access_deny">Huwag payagan</string>
+    <string name="display_access_apps_title">Mga app na gumagamit ng braille display</string>
+    <string name="display_access_apps_summary">Puwedeng gamitin ng mga app na pinapayagan mo ang braille display gamit ang sarili nilang BRLTTY. Habang ginagamit ito ng isa, hindi ginagamit ng SandFly ang display, at natatanggap ng app ang bawat key na pinindot dito.</string>
+    <string name="display_access_apps_none">Walang app na puwedeng gumamit ng braille display.</string>
+    <string name="pref_bd_math_code_title">Braille code para sa math</string>
+    <string name="pref_bd_latex_as_math_title">Ipakita ang LaTeX bilang math</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB technical</string>
+    <string name="pref_bd_following_items_title">Ipakita ang mga kasunod na item sa mga multi-line na display</string>
+    <string name="pref_bd_graphic_area_title">Graphic area ng Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Text</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Larawan ng naka-focus na item</string>
 </resources>

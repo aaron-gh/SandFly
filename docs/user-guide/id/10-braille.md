@@ -357,7 +357,7 @@ Di **Braille** > **Penampil braille**, grup **Bahasa dan perintah** berisi:
 - **Tampilkan LaTeX sebagai matematika**: menampilkan LaTeX di item yang bukan kolom teks sebagai braille matematika, yaitu Nemeth di antara indikator pembuka dan penutup Nemeth Code. Aktif secara default; jika nonaktif, LaTeX ditampilkan apa adanya.
 - **Perintah penampil braille**: tombol untuk setiap perintah. Lihat [](#braille-displays-keys).
 - **Elemen braille**: singkatan yang ditampilkan penampil braille untuk item di layar, seperti "btn" untuk tombol atau "lnk" untuk tautan.
-- **Practice braille display commands**: saat penampil braille terhubung, tekan sebuah tombol untuk mendengar perintahnya.
+- **Latih perintah penampil braille**: saat penampil braille terhubung, tekan sebuah tombol untuk mendengar perintahnya.
 
 Grup **Umum** berisi:
 
@@ -380,7 +380,7 @@ Perintah **Buka setelan penampil braille**, di grup **Braille** pada **Perintah*
 
 Jika tombol tersebut sudah dipakai perintah lain, dialog menawarkan pemindahan tombol ke perintah baru. Setelah dipindahkan, perintah lama tidak lagi memiliki tombol. **Reset** mengembalikan tombol default suatu perintah, dan **Reset semua tombol** melakukannya untuk semua perintah.
 
-**Perintah SandFly** mencantumkan perintah yang dijalankan gerakan, seperti **Buka menu SandFly**, **Notifikasi**, atau **Baca dari atas**, menurut grup, sehingga Anda dapat menetapkan tombol penampil braille untuk masing-masing perintah. Perintah tanpa tombol pada penampil braille yang terhubung tercantum dengan "Tidak ada tombol".
+**Perintah SandFly** mencantumkan perintah yang dijalankan gerakan, seperti **Buka menu SandFly**, **Notifikasi**, atau **Baca dari atas**, menurut grup, sehingga Anda dapat menetapkan tombol penampil braille untuk masing-masing perintah. **Makro** dan **Skrip** mencantumkan grupnya terlebih dahulu, seperti setiap folder makro dan setiap aplikasi. Perintah tanpa tombol pada penampil braille yang terhubung tercantum dengan "Tidak ada tombol".
 
 Tombol geser (panning) dan tombol routing tidak dapat diubah, kecuali arah kiri dan kanan joystick kanan pada penampil braille EuroBraille, serta arah kiri dan kanan pad navigasi pada Orbit Reader dan Orbit Writer. Tombol tanpa Spasi tetap mengetikkan titiknya di dalam kolom teks. Enter dan titik 8 saja membuat baris baru di kolom yang memiliki beberapa baris, seperti kolom pesan; di kolom lain, seperti kolom penelusuran, keduanya menekan Enter.
 

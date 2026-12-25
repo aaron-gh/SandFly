@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Ezer ez</string>
     <string name="value_locked_touch_sound">Soinua</string>
     <string name="value_locked_touch_vibration">Dardara</string>
+    <string name="value_lock_touch_proximity_in_call">Dei batean hurbiltasun-sentsorea estalita dagoen bitartean</string>
 </resources>

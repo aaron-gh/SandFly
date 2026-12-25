@@ -72,4 +72,6 @@
     <string name="summary_pref_on_device_ai_ignore_memory_limits">Ikuvumela ukuthi ukhethe imodeli edinga inkumbulo eningi kunaleyo ekule foni, futhi iyilayishe ngaphandle kokuhlola inkumbulo engenalutho, ukuze uhlole ukuthi kwenzakalani uma i-Android iyimisa.</string>
     <string name="on_device_ai_not_enough_memory">Ayikho inkumbulo engenalutho eyanele ye-%1$s. Vala ezinye izinhlelo zokusebenza, noma ukhethe imodeli encane kumasethingi e-I-AI ekudivayisi.</string>
     <string name="on_device_ai_stopped">I-%1$s imile, mhlawumbe ngoba ifoni iphelelwe yinkumbulo. Khetha imodeli encane kumasethingi e-I-AI ekudivayisi.</string>
+    <string name="on_device_ai_timed_out">I-%1$s ithathe isikhathi eside kakhulu ukuphendula. Zama futhi, noma usethe Umkhawulo wesikhathi sezimpendulo omude kumasethingi e-AI ekudivayisi.</string>
+    <string name="on_device_ai_still_stopping">Imodeli ekudivayisi isamisa impendulo edlule. Zama futhi ngemva kwesikhashana.</string>
 </resources>

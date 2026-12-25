@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Ештеңе</string>
     <string name="value_locked_touch_sound">Дыбыс</string>
     <string name="value_locked_touch_vibration">Діріл</string>
+    <string name="value_lock_touch_proximity_in_call">Қоңырау кезінде жақындық сенсоры жабық тұрғанда</string>
 </resources>

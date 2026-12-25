@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">اس کی قطار جیسی ہر قطار</string>
     <string name="script_builder_rule_for_item_choice">معائنہ شدہ آئٹم جیسا ہر آئٹم</string>
     <string name="script_builder_setting_command">کمانڈ</string>
+    <string name="script_builder_recording_item_not_pressed">قاعدے کا آئٹم دبایا نہیں گیا۔ اس سے پہلے کے دباؤ ریکارڈ نہیں ہوتے۔</string>
+    <string name="script_builder_when_audio_connect">جب کوئی آڈیو آلہ منسلک ہو</string>
+    <string name="script_builder_when_audio_disconnect">جب کوئی آڈیو آلہ منقطع ہو</string>
+    <string name="script_builder_when_audio_connect_value">جب کوئی آڈیو آلہ منسلک ہو: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">جب کوئی آڈیو آلہ منقطع ہو: %1$s</string>
+    <string name="script_builder_device_name">آلے کا نام</string>
 </resources>

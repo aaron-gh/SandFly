@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">Cada fila coma a que o contén</string>
     <string name="script_builder_rule_for_item_choice">Cada elemento coma o elemento inspeccionado</string>
     <string name="script_builder_setting_command">Comando</string>
+    <string name="script_builder_recording_item_not_pressed">Non se premeu o elemento da regra. As pulsacións anteriores a el non se gravan.</string>
+    <string name="script_builder_when_audio_connect">Cando se conecta un dispositivo de audio</string>
+    <string name="script_builder_when_audio_disconnect">Cando se desconecta un dispositivo de audio</string>
+    <string name="script_builder_when_audio_connect_value">Cando se conecta un dispositivo de audio: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Cando se desconecta un dispositivo de audio: %1$s</string>
+    <string name="script_builder_device_name">Nome do dispositivo</string>
 </resources>

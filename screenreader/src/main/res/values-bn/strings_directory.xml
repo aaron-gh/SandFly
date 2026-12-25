@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">সাজানোর ক্রম</string>
+    <string name="directory_sort_name">নাম, A থেকে Z</string>
+    <string name="directory_sort_name_descending">নাম, Z থেকে A</string>
+    <string name="directory_sort_added">সবচেয়ে নতুন যোগ করা</string>
+    <string name="directory_sort_updated">সম্প্রতি আপডেট করা</string>
+    <string name="directory_sort_rating">সর্বোচ্চ রেটিং</string>
+    <string name="directory_sort_downloads">সবচেয়ে বেশি ডাউনলোড করা</string>
+    <string name="directory_category">বিভাগ</string>
+    <string name="directory_category_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>-এর বিভাগ</string>
+    <string name="directory_category_all">সব বিভাগ</string>
+    <string name="directory_category_none">কোনও বিভাগ নেই</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g>টি আইটেম</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g>টি আইটেম</item>
+    </plurals>
+    <string name="directory_category_value">বিভাগ: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">বিভাগ বেছে নিন</string>
+    <string name="directory_no_categories">কোনও বিভাগ নেই</string>
+    <string name="directory_error_category">এই ধরনের আইটেমের জন্য এই বিভাগটি উপলভ্য নয়।</string>
+</resources>

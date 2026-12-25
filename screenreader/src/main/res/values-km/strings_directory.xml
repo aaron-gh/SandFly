@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">តម្រៀបតាម</string>
+    <string name="directory_sort_name">ឈ្មោះ A ដល់ Z</string>
+    <string name="directory_sort_name_descending">ឈ្មោះ Z ដល់ A</string>
+    <string name="directory_sort_added">បានបន្ថែមថ្មីបំផុត</string>
+    <string name="directory_sort_updated">បានធ្វើបច្ចុប្បន្នភាពថ្មីៗ</string>
+    <string name="directory_sort_rating">វាយតម្លៃខ្ពស់បំផុត</string>
+    <string name="directory_sort_downloads">ទាញយកច្រើនបំផុត</string>
+    <string name="directory_category">ប្រភេទ</string>
+    <string name="directory_category_of">ប្រភេទនៃ <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_category_all">ប្រភេទទាំងអស់</string>
+    <string name="directory_category_none">គ្មានប្រភេទ</string>
+    <plurals name="directory_category_items">
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> ធាតុ</item>
+    </plurals>
+    <string name="directory_category_value">ប្រភេទ៖ <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">ជ្រើសរើសប្រភេទ</string>
+    <string name="directory_no_categories">គ្មានប្រភេទ</string>
+    <string name="directory_error_category">ប្រភេទនេះមិនអាចប្រើសម្រាប់ធាតុប្រភេទនេះបានទេ។</string>
+</resources>

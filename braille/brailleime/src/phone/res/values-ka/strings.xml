@@ -268,4 +268,13 @@
         <item quantity="one">%d ავტომატური შევსების შემოთავაზება</item>
         <item quantity="other">%d ავტომატური შევსების შემოთავაზება</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">სიტყვის შემოთავაზებები</string>
+    <string name="title_pref_braille_next_word_suggestions">შემდეგი სიტყვის შემოთავაზებები</string>
+    <string name="title_pref_ignored_edges">იგნორირებული კიდეები</string>
+    <string name="title_pref_ignored_edge_top">ზედა კიდე</string>
+    <string name="title_pref_ignored_edge_bottom">ქვედა კიდე</string>
+    <string name="title_pref_ignored_edge_left">მარცხენა კიდე</string>
+    <string name="title_pref_ignored_edge_right">მარჯვენა კიდე</string>
+    <string name="value_ignored_edge_off">გამორთული</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> სმ</string>
 </resources>

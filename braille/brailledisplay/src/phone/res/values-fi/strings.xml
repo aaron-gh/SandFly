@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Pistekirjoitustuloste ruudulla pois päältä</string>
     <string name="pref_secondary_output_code_title">Toissijainen pistekirjoitustaulukko</string>
     <string name="pref_secondary_output_code_none">Ei mitään</string>
+    <string name="bd_preference_key_learning_mode_title">Harjoittele pistekirjoitusnäytön komentoja</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Opettele pistekirjoitusnäytön komennot</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Yhdistä pistekirjoitusnäyttö, niin voit opetella komentoja</string>
+    <string name="bd_learning_mode_instructions">Paina pistekirjoitusnäytön näppäintä kuullaksesi sen toiminnon. Poistu painamalla Ctrl + W tai Esc.</string>
+    <string name="bd_learning_mode_outro_message">Harjoittelutila lopetetaan</string>
+    <string name="bd_learning_mode_no_display_found">Näyttöä ei löytynyt, harjoittelutila lopetetaan. Yhdistä pistekirjoitusnäyttö ja käynnistä harjoittelutila uudelleen.</string>
+    <string name="display_access_channel">Pistekirjoitusnäyttöä käyttävät sovellukset</string>
+    <string name="display_access_ask_title">Sallitaanko sovelluksen <xliff:g id="app" example="LinDeck">%1$s</xliff:g> käyttää pistekirjoitusnäyttöäsi?</string>
+    <string name="display_access_ask_text">SandFly pitää näytön, kunnes sallit sen.</string>
+    <string name="display_access_warning">Kun <xliff:g id="app" example="LinDeck">%1$s</xliff:g> käyttää pistekirjoitusnäyttöä, se vastaanottaa jokaisen näytöllä painetun näppäimen, myös kirjoittamasi tekstin, ja näyttää soluissa haluamansa sisällön. SandFly ei käytä näyttöä sillä aikaa. Salli vain sovellukset, joihin luotat.</string>
+    <string name="display_access_allow">Salli</string>
+    <string name="display_access_deny">Älä salli</string>
+    <string name="display_access_apps_title">Pistekirjoitusnäyttöä käyttävät sovellukset</string>
+    <string name="display_access_apps_summary">Sallimasi sovellukset voivat käyttää pistekirjoitusnäyttöä omalla BRLTTY:llään. Kun jokin niistä käyttää sitä, SandFly ei käytä näyttöä, ja sovellus vastaanottaa jokaisen näytöllä painetun näppäimen.</string>
+    <string name="display_access_apps_none">Mikään sovellus ei voi käyttää pistekirjoitusnäyttöä.</string>
+    <string name="pref_bd_math_code_title">Matematiikan pistekirjoituskoodi</string>
+    <string name="pref_bd_latex_as_math_title">Näytä LaTeX matematiikkana</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB, tekninen</string>
+    <string name="pref_bd_following_items_title">Näytä seuraavat kohteet monirivisillä näytöillä</string>
+    <string name="pref_bd_graphic_area_title">Dot Padin grafiikka-alue</string>
+    <string name="pref_bd_graphic_area_text_title">Teksti</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Korostetun kohteen kuva</string>
 </resources>

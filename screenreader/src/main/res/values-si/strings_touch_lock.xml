@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">කිසිවක් නැත</string>
     <string name="value_locked_touch_sound">ශබ්දය</string>
     <string name="value_locked_touch_vibration">කම්පනය</string>
+    <string name="value_lock_touch_proximity_in_call">ඇමතුමක් අතරතුර ආසන්නතා සංවේදකය ආවරණය වී ඇති අතරතුර</string>
 </resources>

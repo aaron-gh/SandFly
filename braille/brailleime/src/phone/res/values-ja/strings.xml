@@ -267,4 +267,13 @@
     <plurals name="field_suggestions_announcement">
         <item quantity="other">オートコンプリートの候補 %d 件</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">単語の候補</string>
+    <string name="title_pref_braille_next_word_suggestions">次の単語の候補</string>
+    <string name="title_pref_ignored_edges">無視する端</string>
+    <string name="title_pref_ignored_edge_top">上端</string>
+    <string name="title_pref_ignored_edge_bottom">下端</string>
+    <string name="title_pref_ignored_edge_left">左端</string>
+    <string name="title_pref_ignored_edge_right">右端</string>
+    <string name="value_ignored_edge_off">オフ</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

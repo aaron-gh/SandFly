@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">არაფერი</string>
     <string name="value_locked_touch_sound">ხმა</string>
     <string name="value_locked_touch_vibration">ვიბრაცია</string>
+    <string name="value_lock_touch_proximity_in_call">როცა ზარის დროს სიახლოვის სენსორი დაფარულია</string>
 </resources>

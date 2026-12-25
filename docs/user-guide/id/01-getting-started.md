@@ -16,6 +16,8 @@ Beberapa fitur memerlukan versi Android yang lebih baru, dan beberapa memerlukan
 
 SandFly diterbitkan sebagai file APK di [halaman rilis SandFly](https://github.com/aaron-gh/SandFly/releases/latest). `sandfly.apk` untuk ponsel, tablet, dan TV, sedangkan `sandfly-wear.apk` untuk jam tangan.
 
+Build pengembangan dan rilis setelah 0.8.0 juga memiliki APK yang lebih kecil untuk setiap jenis prosesor (ABI): `sandfly-arm64-v8a.apk`, `sandfly-armeabi-v7a.apk`, dan `sandfly-x86_64.apk`, serta `sandfly-wear-` diikuti nama yang sama untuk jam tangan. Sebagian besar ponsel menggunakan arm64-v8a. APK untuk ABI lain tidak dapat diinstal.
+
 Untuk menginstal SandFly di ponsel atau tablet:
 
 1. Di ponsel, buka [rilis terbaru](https://github.com/aaron-gh/SandFly/releases/latest) di browser.

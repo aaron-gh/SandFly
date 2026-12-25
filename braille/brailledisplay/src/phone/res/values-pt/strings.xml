@@ -176,10 +176,12 @@
   <string name="bd_keyboard">teclado</string>
   <plurals name="bd_blinking_interval">
     <item quantity="one">%s segundo</item>
+    <item quantity="many">%s segundos</item>
     <item quantity="other">%s segundos</item>
   </plurals>
   <plurals name="bd_auto_scroll_duration">
     <item quantity="one">%s segundo</item>
+    <item quantity="many">%s segundos</item>
     <item quantity="other">%s segundos</item>
   </plurals>
   <string name="bd_commands_touch_and_hold_template">Tocar e manter a tecla %s pressionada</string>
@@ -363,4 +365,10 @@
     <string name="pref_bd_graphic_area_title">Área gráfica do Dot Pad</string>
     <string name="pref_bd_graphic_area_text_title">Texto</string>
     <string name="pref_bd_graphic_area_focused_image_title">Imagem do item em foco</string>
+    <string name="bd_preference_key_learning_mode_title">Praticar comandos da linha braille</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Aprenda os comandos disponíveis na sua linha braille</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Conecte uma linha braille para aprender os comandos</string>
+    <string name="bd_learning_mode_instructions">Pressione uma tecla da linha braille para saber a função dela. Pressione control com w ou escape para sair.</string>
+    <string name="bd_learning_mode_outro_message">Encerrando o modo de aprendizado</string>
+    <string name="bd_learning_mode_no_display_found">Nenhuma linha braille encontrada, encerrando o modo de aprendizado. Conecte a linha braille e inicie o modo de aprendizado novamente.</string>
 </resources>

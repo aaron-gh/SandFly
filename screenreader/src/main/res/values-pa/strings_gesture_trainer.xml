@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">ਰਗੜਨਾ</string>
     <string name="gesture_trainer_try_gesture">ਇਸ਼ਾਰਾ ਅਜ਼ਮਾਓ</string>
     <string name="gesture_trainer_advice_tap_hold">ਆਖਰੀ ਟੈਪ \'ਤੇ ਉਂਗਲਾਂ ਬਹੁਤ ਜਲਦੀ ਚੁੱਕੀਆਂ ਜਾਂਦੀਆਂ ਹਨ। <xliff:g id="setting">%1$s</xliff:g> ਘਟਾਉਣ ਨਾਲ ਘੱਟ ਸਮੇਂ ਲਈ ਦਬਾ ਕੇ ਰੱਖਣ ਦੀ ਇਜਾਜ਼ਤ ਮਿਲਦੀ ਹੈ।</string>
+    <string name="gesture_trainer_finding_tap_both_halves">ਉਂਗਲਾਂ ਨੇ ਸਕ੍ਰੀਨ ਦੇ ਦੋਵਾਂ ਅੱਧਾਂ ਵਿੱਚ ਟੈਪ ਕੀਤਾ।</string>
+    <string name="gesture_trainer_group_hold_zones">ਅੱਧ ਜਾਂ ਚੌਥਾਈ ਹਿੱਸੇ ਵਿੱਚ ਦਬਾ ਕੇ ਰੱਖੋ, ਫਿਰ ਇਸ਼ਾਰਾ</string>
+    <string name="gesture_trainer_zone_top_half">ਉੱਪਰਲੇ ਅੱਧ</string>
+    <string name="gesture_trainer_zone_bottom_half">ਹੇਠਲੇ ਅੱਧ</string>
+    <string name="gesture_trainer_zone_left_half">ਖੱਬੇ ਅੱਧ</string>
+    <string name="gesture_trainer_zone_right_half">ਸੱਜੇ ਅੱਧ</string>
+    <string name="gesture_trainer_zone_top_left_quarter">ਉੱਪਰਲੇ ਖੱਬੇ ਚੌਥਾਈ ਹਿੱਸੇ</string>
+    <string name="gesture_trainer_zone_top_right_quarter">ਉੱਪਰਲੇ ਸੱਜੇ ਚੌਥਾਈ ਹਿੱਸੇ</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">ਹੇਠਲੇ ਖੱਬੇ ਚੌਥਾਈ ਹਿੱਸੇ</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">ਹੇਠਲੇ ਸੱਜੇ ਚੌਥਾਈ ਹਿੱਸੇ</string>
+    <string name="gesture_trainer_how_hold_start">ਇੱਕ ਉਂਗਲ ਸਕ੍ਰੀਨ \'ਤੇ ਕਿਨਾਰਿਆਂ ਤੋਂ ਦੂਰ ਰੱਖੋ ਅਤੇ ਇਸਨੂੰ ਸਥਿਰ ਰੱਖੋ। ਘੱਟੋ-ਘੱਟ <xliff:g id="ms">%1$d</xliff:g> ms ਬਾਅਦ, ਜਦੋਂ ਇਹ ਟਿਕੀ ਰਹੇ, ਬਾਕੀ ਇਸ਼ਾਰਾ ਹੋਰ ਉਂਗਲਾਂ ਨਾਲ ਕਰੋ।</string>
+    <string name="gesture_trainer_how_hold_start_zone">ਇੱਕ ਉਂਗਲ ਸਕ੍ਰੀਨ ਦੇ <xliff:g id="zone">%1$s</xliff:g> ਵਿੱਚ ਕਿਨਾਰਿਆਂ ਤੋਂ ਦੂਰ ਰੱਖੋ ਅਤੇ ਇਸਨੂੰ ਸਥਿਰ ਰੱਖੋ। ਘੱਟੋ-ਘੱਟ <xliff:g id="ms">%2$d</xliff:g> ms ਬਾਅਦ, ਜਦੋਂ ਇਹ ਟਿਕੀ ਰਹੇ, ਬਾਕੀ ਇਸ਼ਾਰਾ ਹੋਰ ਉਂਗਲਾਂ ਨਾਲ ਕਰੋ।</string>
+    <string name="gesture_trainer_how_hold_end">ਦਬਾ ਕੇ ਰੱਖੀ ਉਂਗਲ ਸਭ ਤੋਂ ਅਖੀਰ ਵਿੱਚ ਚੁੱਕੋ।</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g> ਸਿੱਧੀ ਲਾਈਨ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ <xliff:g id="mm">%3$d</xliff:g> ਮਿ.ਮੀ <xliff:g id="direction">%2$s</xliff:g> ਸਲਾਈਡ ਕਰੋ, ਫਿਰ ਚੁੱਕੋ।</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g> ਲਗਭਗ 2 ਸੈ.ਮੀ <xliff:g id="first">%2$s</xliff:g> ਸਲਾਈਡ ਕਰੋ, ਫਿਰ ਚੁੱਕੇ ਬਿਨਾਂ ਲਗਭਗ 2 ਸੈ.ਮੀ ਸਿੱਧਾ <xliff:g id="second">%3$s</xliff:g> ਵਾਪਸ ਜਾਓ, ਅਤੇ ਚੁੱਕੋ।</string>
+    <string name="gesture_trainer_how_hold_edge">ਇੱਕ ਉਂਗਲ ਨਾਲ, <xliff:g id="edge">%1$s</xliff:g> ਤੋਂ ਵੱਧ ਤੋਂ ਵੱਧ <xliff:g id="edge_width">%2$d</xliff:g> ਮਿ.ਮੀ ਦੂਰ ਸ਼ੁਰੂ ਕਰੋ ਅਤੇ ਸਕ੍ਰੀਨ ਦੇ ਅੰਦਰ ਵੱਲ ਘੱਟੋ-ਘੱਟ <xliff:g id="mm">%4$d</xliff:g> ਮਿ.ਮੀ <xliff:g id="direction">%3$s</xliff:g> ਸਲਾਈਡ ਕਰੋ, ਫਿਰ ਚੁੱਕੋ।</string>
+    <string name="gesture_trainer_how_hold_along">ਇੱਕ ਉਂਗਲ ਨਾਲ, <xliff:g id="edge">%1$s</xliff:g> ਤੋਂ ਵੱਧ ਤੋਂ ਵੱਧ <xliff:g id="edge_width">%2$d</xliff:g> ਮਿ.ਮੀ ਦੂਰ ਸ਼ੁਰੂ ਕਰੋ ਅਤੇ ਇਸਦੇ ਨਾਲ-ਨਾਲ ਘੱਟੋ-ਘੱਟ <xliff:g id="mm">%4$d</xliff:g> ਮਿ.ਮੀ <xliff:g id="direction">%3$s</xliff:g> ਸਲਾਈਡ ਕਰੋ, ਫਿਰ ਚੁੱਕੋ।</string>
+    <string name="gesture_trainer_how_hold_corner">ਸਕ੍ਰੀਨ ਦੇ <xliff:g id="corner">%2$s</xliff:g> ਕੋਨੇ ਵਿੱਚ ਇੱਕ ਉਂਗਲ ਨਾਲ <xliff:g id="taps">%1$s</xliff:g> ਟੈਪ ਕਰੋ, ਦੋਵਾਂ ਕਿਨਾਰਿਆਂ ਤੋਂ <xliff:g id="size">%3$d</xliff:g> ਮਿ.ਮੀ ਤੋਂ ਵੱਧ ਦੂਰ ਨਹੀਂ, ਅਤੇ ਤੇਜ਼ੀ ਨਾਲ ਚੁੱਕੋ।</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">ਹੋਰ ਉਂਗਲਾਂ ਦਬਾ ਕੇ ਰੱਖੀ ਉਂਗਲ ਤੋਂ <xliff:g id="ms">%1$d</xliff:g> ms ਬਾਅਦ ਟਿਕੀਆਂ, ਅਤੇ ਦਬਾ ਕੇ ਰੱਖੀ ਉਂਗਲ ਪਹਿਲਾਂ ਘੱਟੋ-ਘੱਟ <xliff:g id="limit">%2$d</xliff:g> ms ਟਿਕੀ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">ਪਹਿਲੀ ਉਂਗਲ ਰੱਖੋ ਅਤੇ ਹੋਰ ਉਂਗਲਾਂ ਦੇ ਸਕ੍ਰੀਨ ਨੂੰ ਛੂਹਣ ਤੋਂ ਪਹਿਲਾਂ ਥੋੜ੍ਹਾ ਰੁਕੋ।</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">ਹੋਰ ਉਂਗਲਾਂ ਦੇ ਇਸ਼ਾਰਾ ਪੂਰਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਦਬਾ ਕੇ ਰੱਖੀ ਉਂਗਲ ਚੁੱਕੀ ਗਈ।</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">ਪਹਿਲੀ ਉਂਗਲ ਸਕ੍ਰੀਨ \'ਤੇ ਉਦੋਂ ਤੱਕ ਰੱਖੋ ਜਦੋਂ ਤੱਕ ਹੋਰ ਉਂਗਲਾਂ ਪੂਰਾ ਇਸ਼ਾਰਾ ਕਰਕੇ ਚੁੱਕੀਆਂ ਨਾ ਜਾਣ।</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">ਦਬਾ ਕੇ ਰੱਖੀ ਉਂਗਲ ਤੋਂ ਇਲਾਵਾ ਉਂਗਲਾਂ: <xliff:g id="wanted">%2$d</xliff:g> ਦੀ ਬਜਾਏ <xliff:g id="fingers">%1$d</xliff:g>।</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">ਦਬਾ ਕੇ ਰੱਖੀ ਉਂਗਲ <xliff:g id="zone">%1$s</xliff:g> ਵਿੱਚ ਸੀ, ਅਤੇ ਇਸ ਅਭਿਆਸ ਵਿੱਚ ਇਸਨੂੰ <xliff:g id="wanted">%2$s</xliff:g> ਵਿੱਚ ਰੱਖਣਾ ਹੈ।</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">ਦਬਾ ਕੇ ਰੱਖੀ ਉਂਗਲ ਅਭਿਆਸ ਵਿੱਚ ਦੱਸੇ ਅੱਧ ਜਾਂ ਚੌਥਾਈ ਹਿੱਸੇ ਦੇ ਚੰਗੀ ਤਰ੍ਹਾਂ ਅੰਦਰ, ਸਕ੍ਰੀਨ ਦੇ ਵਿਚਕਾਰ ਤੋਂ ਦੂਰ ਰੱਖੋ।</string>
+    <string name="gesture_trainer_measure_hold_first">ਦਬਾ ਕੇ ਰੱਖੀ ਉਂਗਲ ਹੋਰਾਂ ਤੋਂ <xliff:g id="ms">%1$d</xliff:g> ms ਪਹਿਲਾਂ ਟਿਕੀ</string>
 </resources>

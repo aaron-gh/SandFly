@@ -4225,4 +4225,5 @@
       <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> entri</item>
   </plurals>
   <string name="sandfly_service_intro">SandFly memberikan respons lisan sehingga Anda dapat menggunakan perangkat tanpa melihat layar. SandFly dapat berguna bagi orang yang kesulitan melihat layar atau orang yang mengalami gangguan penglihatan.</string>
+    <string name="speech_dictionary_entry_exists">Teks ini sudah memiliki entri</string>
 </resources>

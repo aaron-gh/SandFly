@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Ekranda Brayl shrifti oʻchiq</string>
     <string name="pref_secondary_output_code_title">Qoʻshimcha brayl jadvali</string>
     <string name="pref_secondary_output_code_none">Yoʻq</string>
+    <string name="bd_preference_key_learning_mode_title">Brayl ekrani buyruqlarini mashq qilish</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Brayl ekraningizda mavjud buyruqlarni oʻrganish</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Buyruqlarni oʻrganish uchun brayl ekranini ulang</string>
+    <string name="bd_learning_mode_instructions">Vazifasini bilish uchun brayl ekranidagi tugmani bosing. Chiqish uchun Control va W yoki Escape tugmasini bosing.</string>
+    <string name="bd_learning_mode_outro_message">Oʻrganish rejimi toʻxtatilmoqda</string>
+    <string name="bd_learning_mode_no_display_found">Ekran topilmadi, oʻrganish rejimi toʻxtatilmoqda. Brayl ekranini ulang va oʻrganish rejimini qayta ishga tushiring.</string>
+    <string name="display_access_channel">Brayl ekranidan foydalanadigan ilovalar</string>
+    <string name="display_access_ask_title"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> brayl ekraningizdan foydalanishiga ruxsat berilsinmi?</string>
+    <string name="display_access_ask_text">Ruxsat bermaguningizcha SandFly ekranni oʻzida saqlaydi.</string>
+    <string name="display_access_warning"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> brayl ekranidan foydalanayotganda u ekranda bosilgan har bir tugmani, jumladan, siz yozgan matnni oladi va kataklarda oʻzi tanlaganini koʻrsatadi. Bu vaqtda SandFly ekrandan foydalanmaydi. Faqat ishonchli ilovalarga ruxsat bering.</string>
+    <string name="display_access_allow">Ruxsat berish</string>
+    <string name="display_access_deny">Ruxsat bermaslik</string>
+    <string name="display_access_apps_title">Brayl ekranidan foydalanadigan ilovalar</string>
+    <string name="display_access_apps_summary">Siz ruxsat bergan ilovalar oʻz BRLTTY’si bilan brayl ekranidan foydalana oladi. Ilova foydalanayotganda SandFly ekrandan foydalanmaydi va ilova ekranda bosilgan har bir tugmani oladi.</string>
+    <string name="display_access_apps_none">Hech bir ilova brayl ekranidan foydalana olmaydi.</string>
+    <string name="pref_bd_math_code_title">Matematika brayl kodi</string>
+    <string name="pref_bd_latex_as_math_title">LaTeX’ni matematika sifatida koʻrsatish</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB texnik</string>
+    <string name="pref_bd_following_items_title">Koʻp qatorli ekranlarda keyingi elementlarni koʻrsatish</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad grafik maydoni</string>
+    <string name="pref_bd_graphic_area_text_title">Matn</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Fokusdagi element rasmi</string>
 </resources>

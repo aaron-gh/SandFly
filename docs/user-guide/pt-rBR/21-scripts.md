@@ -225,7 +225,7 @@ O criador de scripts abre. Cada alteração é salva e vale na hora. As partes d
 - **Controles de leitura**: controles de leitura que se movem entre itens de um tipo. **Adicionar controle de leitura** adiciona um, com o item para o qual ele se move.
 - **Comandos**: etapas executadas por um gesto, teclas, o menu do SandFly ou um controle de leitura. Consulte [](#scripts-builder-commands).
 - **Gatilhos**: etapas executadas sozinhas. Consulte [](#scripts-builder-triggers).
-- **Alterações da fala**: mudam o que o SandFly diz. Consulte [](#scripts-builder-speech).
+- **Alterações na fala**: mudam o que o SandFly diz. Consulte [](#scripts-builder-speech).
 - **Configurações**, **Sobre** e **Código**. Consulte [](#scripts-builder-settings).
 - **Script**: **Exportar script** e **Duplicar script**. Consulte [](#scripts-builder-manage).
 
@@ -235,20 +235,20 @@ O criador de scripts abre. Cada alteração é salva e vale na hora. As partes d
 
 Uma regra nomeia um item e o altera. Selecione **Adicionar regra** para adicionar uma.
 
-**Item** nomeia os itens aos quais a regra se aplica, com os mesmos testes de uma macro: texto com **Corresponder em** e **Expressão regular**, tipos de item, **Texto exato**, **ID do recurso**, **ID do recurso pai**, **Nome da classe**, **Função**, **Estados**, **Dentro de um item** e **Tem um item dentro**. Consulte [](#macros). **Usar o item inspecionado** preenche esses campos a partir do último item mostrado com **Inspecionar item em foco** ou **Copiar detalhes do item**. Consulte [](#scripts-inspect).
+**Item** nomeia os itens aos quais a regra se aplica, com os mesmos testes de uma macro: texto com **Corresponder em** e **Expressão regular**, tipos de item, **Texto exato**, **ID do recurso**, **ID do recurso do pai**, **Nome da classe**, **Função**, **Estados**, **Dentro de um item** e **Tem um item dentro**. Consulte [](#macros). **Usar o item inspecionado** preenche esses campos a partir do último item mostrado com **Inspecionar item em foco** ou **Copiar detalhes do item**. Consulte [](#scripts-inspect).
 
 **Alterações** define o que a regra faz com o item:
 
-- **Etiqueta**, **Falar no lugar**, **Dica de uso**, **Estado**, **Função** e **Título**.
+- **Etiqueta**, **Falar em vez disso**, **Dica de uso**, **Estado**, **Função** e **Título**.
 - **Ocultar**: **Ocultar o item** ou **Ocultar o item e os itens dentro dele**.
 - **Silenciar alterações**: impede que o SandFly leia as alterações do item, ou também as dos itens dentro dele.
 - **Ler como um só item**: lê o item e os itens dentro dele como um só item.
 - **Ordem de leitura**: **Ler antes de um item** ou **Ler depois de um item**.
-- **O toque duplo ativa** outro item, **Levantar o dedo para ativar**, **Toque longo após (ms)** e **Tocar na tela para ativar**.
+- **Tocar duas vezes ativa** outro item, **Levantar o dedo para ativar**, **Toque longo após (ms)** e **Tocar na tela para ativar**.
 - **Alterar a fala**: remove, substitui ou reordena o que o SandFly diz para o item. Consulte [](#scripts-builder-speech).
 - **Organizar o que é lido**: escolhe, em ordem, as partes que o SandFly lê para o item. **Adicionar uma parte** adiciona um texto do item, o texto próprio dele ou um item dentro dele.
 
-**Ações** adiciona entradas ao menu Ações do item. **Adicionar ação** escolhe **O que faz**: **Clicar em um item**, **Dar um toque longo em um item**, **Mover o foco para um item**, **Rolar um item para a frente**, **Rolar um item para trás**, **Falar o texto** ou **Falar o texto de um item**, e se ela vem antes ou depois das ações do app. **Botões internos como ações** faz dos botões dentro do item as ações dele, com **Botões a omitir**.
+**Ações** adiciona entradas ao menu Ações do item. **Adicionar ação** escolhe **O que faz**: **Clicar em um item**, **Toque longo em um item**, **Mover o foco para um item**, **Rolar um item para frente**, **Rolar um item para trás**, **Falar o texto** ou **Falar o texto de um item**, e se ela vem antes ou depois das ações do app. **Botões internos como ações** faz dos botões dentro do item as ações dele, com **Botões a omitir**.
 
 Para gravar uma ação:
 
@@ -283,7 +283,7 @@ Quando a regra nomeia o item que você inspecionou, o grupo **Item inspecionado*
 - **Quando uma janela muda**
 - **Quando um anúncio tem um texto** e **Quando uma notificação tem um texto**
 - **Quando o texto muda**, **Quando a tela muda**, **Quando uma lista rola**, **Quando o cursor se move**, **Quando um item é clicado**, **Quando um item recebe um toque longo** e **Quando um campo de edição recebe o foco de entrada**, para qualquer item ou para um item
-- **A cada número de minutos** e **Todo dia em um horário**
+- **A cada certo número de minutos** e **Todos os dias em um horário**
 - **Quando uma configuração de botão é pressionada**
 - **Quando um dispositivo de áudio é conectado** e **Quando um dispositivo de áudio é desconectado**, com **Nome do dispositivo**, um texto que o nome do dispositivo contém, ou vazio para qualquer dispositivo. As etapas têm os valores `{audio.device}`, `{audio.type}` e `{audio.connected}`, como em [](#macros-audio-devices).
 
@@ -291,11 +291,11 @@ Os gatilhos com horário e os gatilhos de dispositivo de áudio só são executa
 
 Um gatilho não é executado enquanto uma macro é executada, como um comando cuja primeira etapa abriu uma janela ou moveu o foco. Um comando ou uma configuração de botão interrompe a macro em execução.
 
-#### Alterações da fala {#scripts-builder-speech}
+#### Alterações na fala {#scripts-builder-speech}
 
-**Adicionar alteração da fala** muda o que o SandFly diz. **Fala alterada** escolhe **Fala de um item**, **Notificações**, opcionalmente de um **App**, **Anúncios** ou **Toda a fala**, com **Tem o texto (vazio: qualquer)**.
+**Adicionar alteração na fala** muda o que o SandFly diz. **Fala alterada** escolhe **Fala de um item**, **Notificações**, opcionalmente de um **App**, **Anúncios** ou **Toda a fala**, com **Tem o texto (vazio: qualquer)**.
 
-**Edições** aplica estas alterações em ordem: **Remover texto**, **Substituir texto**, **Remover partes repetidas**, **Remover partes que têm um texto**, **Manter as primeiras partes**, **Dizer no lugar**, **Dizer antes**, **Dizer depois** e **Não dizer nada**. As partes são os trechos entre vírgulas. Em **Dizer no lugar**, **Dizer antes** e **Dizer depois**, `{text}` é o que o SandFly diria. **Visualizar no item inspecionado** mostra o resultado para o último item que você inspecionou.
+**Edições** aplica estas alterações em ordem: **Remover texto**, **Substituir texto**, **Remover partes repetidas**, **Remover partes que têm um texto**, **Manter as primeiras partes**, **Falar em vez disso**, **Falar antes**, **Falar depois** e **Não falar nada**. As partes são os trechos entre vírgulas. Em **Falar em vez disso**, **Falar antes** e **Falar depois**, `{text}` é o que o SandFly diria. **Visualizar no item inspecionado** mostra o resultado para o último item que você inspecionou.
 
 #### Configurações, Sobre e Código {#scripts-builder-settings}
 
@@ -320,7 +320,7 @@ O script abre então no criador de scripts em **Escrito pelo SandFly Pro**, com 
 
 Estes comandos mostram os detalhes que os scripts e as macros usam para nomear itens. Eles estão no grupo **Configurações do desenvolvedor** de comandos, sem atribuição por padrão, e podem ser adicionados ao menu do SandFly. Consulte [](#commands).
 
-- **Inspecionar item em foco**: abre a janela **Detalhes do item** do item com foco, com **Textos**, **Tipos de item**, **Itens dentro**, **Detalhes para scripts**, **Propriedades** e **App**. Toque duas vezes em uma linha para copiar o valor dela. **Copiar tudo** copia todos os detalhes. **Adicionar uma regra para este item** adiciona uma regra para o item a um script criado, ou a um script novo para o app dele, e o abre.
+- **Inspecionar item em foco**: abre a janela **Detalhes do item** do item com foco, com **Textos**, **Tipos de item**, **Itens dentro**, **Detalhes do script**, **Propriedades** e **App**. Toque duas vezes em uma linha para copiar o valor dela. **Copiar tudo** copia todos os detalhes. **Adicionar regra para este item** adiciona uma regra para o item a um script criado, ou a um script novo para o app dele, e o abre.
 - **Copiar detalhes do item**: copia os mesmos detalhes como texto e diz "Detalhes do item copiados".
 - **Copiar árvore de tela**: copia todos os itens da tela como texto, uma linha para cada item, e diz quantos itens copiou.
 

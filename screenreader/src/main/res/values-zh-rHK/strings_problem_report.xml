@@ -82,4 +82,10 @@
     <string name="report_notification_reply">對<xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>的回覆</string>
     <string name="report_notification_status"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>: <xliff:g id="status" example="Closed, completed">%2$s</xliff:g></string>
     <string name="title_pref_privacy_policy">私隱權政策</string>
+    <string name="title_pref_share_log">分享記錄</string>
+    <string name="share_log_note">記錄可能包含螢幕上的文字和已輸入的文字。</string>
+    <string name="share_log_preparing">正在準備記錄</string>
+    <string name="share_log_failed">未分享記錄。</string>
+    <string name="problem_report_missing_title">請輸入標題。</string>
+    <string name="problem_report_missing_description">請輸入說明。</string>
 </resources>

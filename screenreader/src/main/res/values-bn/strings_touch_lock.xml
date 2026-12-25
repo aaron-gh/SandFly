@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">কিছু না</string>
     <string name="value_locked_touch_sound">সাউন্ড</string>
     <string name="value_locked_touch_vibration">ভাইব্রেশন</string>
+    <string name="value_lock_touch_proximity_in_call">কলের সময় প্রক্সিমিটি সেন্সর ঢাকা থাকলে</string>
 </resources>

@@ -191,4 +191,5 @@
     <string name="script_permission_files">قراءة الملفات في وحدة التخزين المشتركة وتغييرها وحذفها</string>
     <string name="script_files_access">يحتاج هذا النص البرمجي إلى «الوصول إلى جميع الملفات» لـ SandFly.</string>
     <string name="script_files_access_java">النصوص البرمجية التي تشغّل شيفرة Java تحصل أيضًا على هذا الوصول: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">الخصائص</string>
 </resources>

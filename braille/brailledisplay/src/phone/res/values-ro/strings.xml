@@ -348,4 +348,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Rezultatul Braille pe ecran dezactivat</string>
     <string name="pref_secondary_output_code_title">Tabel braille secundar</string>
     <string name="pref_secondary_output_code_none">Niciunul</string>
+    <string name="bd_preference_key_learning_mode_title">Exersează comenzile afișajului Braille</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Învață comenzile disponibile pe afișajul Braille</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Conectează un afișaj Braille pentru a învăța comenzile</string>
+    <string name="bd_learning_mode_instructions">Apasă o tastă a afișajului Braille pentru a afla funcția ei. Apasă Control cu W sau Escape pentru a ieși.</string>
+    <string name="bd_learning_mode_outro_message">Se oprește modul de învățare</string>
+    <string name="bd_learning_mode_no_display_found">Nu s-a găsit niciun afișaj, se oprește modul de învățare. Conectează afișajul Braille și pornește din nou modul de învățare.</string>
+    <string name="display_access_channel">Aplicații care folosesc afișajul Braille</string>
+    <string name="display_access_ask_title">Permiți ca <xliff:g id="app" example="LinDeck">%1$s</xliff:g> să folosească afișajul Braille?</string>
+    <string name="display_access_ask_text">SandFly păstrează afișajul până când permiți.</string>
+    <string name="display_access_warning">Cât timp <xliff:g id="app" example="LinDeck">%1$s</xliff:g> folosește afișajul Braille, primește fiecare tastă apăsată pe afișaj, inclusiv ce introduci, și afișează pe celule ce alege. SandFly nu folosește afișajul în acest timp. Permite doar aplicațiile în care ai încredere.</string>
+    <string name="display_access_allow">Permite</string>
+    <string name="display_access_deny">Nu permite</string>
+    <string name="display_access_apps_title">Aplicații care folosesc afișajul Braille</string>
+    <string name="display_access_apps_summary">Aplicațiile cărora le permiți pot folosi afișajul Braille cu propriul BRLTTY. Cât timp o aplicație îl folosește, SandFly nu folosește afișajul, iar aplicația primește fiecare tastă apăsată pe el.</string>
+    <string name="display_access_apps_none">Nicio aplicație nu poate folosi afișajul Braille.</string>
+    <string name="pref_bd_math_code_title">Cod Braille pentru matematică</string>
+    <string name="pref_bd_latex_as_math_title">Afișează LaTeX ca matematică</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB tehnic</string>
+    <string name="pref_bd_following_items_title">Afișează elementele următoare pe afișajele cu mai multe rânduri</string>
+    <string name="pref_bd_graphic_area_title">Zona grafică Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Text</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Imaginea elementului focalizat</string>
 </resources>

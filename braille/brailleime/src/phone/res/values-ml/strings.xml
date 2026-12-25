@@ -268,4 +268,13 @@
         <item quantity="one">%d സ്വയമേവ പൂർത്തിയാക്കൽ നിർദ്ദേശം</item>
         <item quantity="other">%d സ്വയമേവ പൂർത്തിയാക്കൽ നിർദ്ദേശങ്ങൾ</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">വാക്ക് നിർദ്ദേശങ്ങൾ</string>
+    <string name="title_pref_braille_next_word_suggestions">അടുത്ത വാക്ക് നിർദ്ദേശങ്ങൾ</string>
+    <string name="title_pref_ignored_edges">അവഗണിക്കുന്ന അരികുകൾ</string>
+    <string name="title_pref_ignored_edge_top">മുകളിലെ അരിക്</string>
+    <string name="title_pref_ignored_edge_bottom">താഴത്തെ അരിക്</string>
+    <string name="title_pref_ignored_edge_left">ഇടത് അരിക്</string>
+    <string name="title_pref_ignored_edge_right">വലത് അരിക്</string>
+    <string name="value_ignored_edge_off">ഓഫ്</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

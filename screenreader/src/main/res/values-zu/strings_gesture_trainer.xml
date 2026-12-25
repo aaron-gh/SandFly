@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Ukukhuhla</string>
     <string name="gesture_trainer_try_gesture">Zama ukunyakaza</string>
     <string name="gesture_trainer_advice_tap_hold">Iminwe iphakanyiswa ngokushesha kakhulu ekuthepheni kokugcina. I-<xliff:g id="setting">%1$s</xliff:g> emfushane ivumela ukubamba okufushane.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Iminwe ithephe kuzo zombili izingxenye zesikrini.</string>
+    <string name="gesture_trainer_group_hold_zones">Bamba engxenyeni noma engxenyeni yesine, bese wenza ukunyakaza</string>
+    <string name="gesture_trainer_zone_top_half">engxenyeni ephezulu</string>
+    <string name="gesture_trainer_zone_bottom_half">engxenyeni engezansi</string>
+    <string name="gesture_trainer_zone_left_half">engxenyeni yesokunxele</string>
+    <string name="gesture_trainer_zone_right_half">engxenyeni yesokudla</string>
+    <string name="gesture_trainer_zone_top_left_quarter">engxenyeni yesine ephezulu kwesokunxele</string>
+    <string name="gesture_trainer_zone_top_right_quarter">engxenyeni yesine ephezulu kwesokudla</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">engxenyeni yesine engezansi kwesokunxele</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">engxenyeni yesine engezansi kwesokudla</string>
+    <string name="gesture_trainer_how_hold_start">Bamba umunwe owodwa esikrinini, kude nonqenqema, futhi uwugcine uthule. Ngemva kwama-ms angu-<xliff:g id="ms">%1$d</xliff:g> okungenani, ngenkathi usaphansi, yenza ukunyakaza okusele ngeminye iminwe.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Bamba umunwe owodwa <xliff:g id="zone">%1$s</xliff:g> yesikrini, kude nonqenqema, futhi uwugcine uthule. Ngemva kwama-ms angu-<xliff:g id="ms">%2$d</xliff:g> okungenani, ngenkathi usaphansi, yenza ukunyakaza okusele ngeminye iminwe.</string>
+    <string name="gesture_trainer_how_hold_end">Phakamisa umunwe obanjiwe ekugcineni.</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g>, shelelisa <xliff:g id="direction">%2$s</xliff:g> ngomugqa oqondile okungenani ama-mm angu-<xliff:g id="mm">%3$d</xliff:g>, bese uphakamisa.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g>, shelelisa <xliff:g id="first">%2$s</xliff:g> cishe u-2 cm, bese ngaphandle kokuphakamisa ubuyela uqonde <xliff:g id="second">%3$s</xliff:g> cishe u-2 cm, bese uphakamisa.</string>
+    <string name="gesture_trainer_how_hold_edge">Ngomunwe owodwa, qala ama-mm angu-<xliff:g id="edge_width">%2$d</xliff:g> ubuningi ukusuka <xliff:g id="edge">%1$s</xliff:g> bese ushelelisa <xliff:g id="direction">%3$s</xliff:g> ungene esikrinini okungenani ama-mm angu-<xliff:g id="mm">%4$d</xliff:g>, bese uphakamisa.</string>
+    <string name="gesture_trainer_how_hold_along">Ngomunwe owodwa, qala ama-mm angu-<xliff:g id="edge_width">%2$d</xliff:g> ubuningi ukusuka <xliff:g id="edge">%1$s</xliff:g> bese ushelelisa <xliff:g id="direction">%3$s</xliff:g> ngokulandela lona okungenani ama-mm angu-<xliff:g id="mm">%4$d</xliff:g>, bese uphakamisa.</string>
+    <string name="gesture_trainer_how_hold_corner">Thepha <xliff:g id="taps">%1$s</xliff:g> ngomunwe owodwa ekhoneni <xliff:g id="corner">%2$s</xliff:g> lesikrini, kungabi ngaphezu kwama-mm angu-<xliff:g id="size">%3$d</xliff:g> ukusuka kuyo yomibili imiphetho, bese uphakamisa ngokushesha.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Eminye iminwe ifike ama-ms angu-<xliff:g id="ms">%1$d</xliff:g> ngemva komunwe obanjiwe, futhi umunwe obanjiwe kumele ube phansi okungenani ama-ms angu-<xliff:g id="limit">%2$d</xliff:g> kuqala.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Beka phansi umunwe wokuqala bese ulinda isikhashana ngaphambi kokuthi eminye iminwe ithinte isikrini.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Umunwe obanjiwe uphakanyiswe ngaphambi kokuthi eminye iminwe iqede ukunyakaza.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Gcina umunwe wokuqala esikrinini kuze kube yilapho eminye iminwe isenze konke ukunyakaza futhi yaphakanyiswa.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Iminwe ngaphandle kobanjiwe: <xliff:g id="fingers">%1$d</xliff:g> esikhundleni sika-<xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Umunwe obanjiwe ubukhona <xliff:g id="zone">%1$s</xliff:g>, futhi lo msebenzi uwubamba <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Beka umunwe obanjiwe ngaphakathi kahle engxenyeni noma engxenyeni yesine eshiwo umsebenzi, kude naphakathi kwesikrini.</string>
+    <string name="gesture_trainer_measure_hold_first">umunwe obanjiwe ubuphansi ama-ms angu-<xliff:g id="ms">%1$d</xliff:g> ngaphambi kweminye</string>
 </resources>

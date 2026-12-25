@@ -10,7 +10,9 @@ Tiêu điểm SandFly là mục mà SandFly đọc và thao tác trên đó. M�
 
 Tiêu điểm SandFly tách biệt với tiêu điểm nhập, tức là mục nhận văn bản nhập từ bàn phím. Trường văn bản và một số nội dung web có thể có tiêu điểm nhập trong khi tiêu điểm SandFly ở chỗ khác.
 
-Một mục có thể là nút, dòng văn bản, hàng trong danh sách, hình ảnh hoặc bất kỳ thứ gì khác mà ứng dụng hiển thị. Ứng dụng quyết định cách chia màn hình thành các mục. Khi một mục chứa văn bản khác, SandFly đọc toàn bộ thành một mục, trừ khi **Điều hướng** > **Đặt tiêu điểm riêng cho văn bản bên trong mục** đang bật. Xem [](#reading-navigation-settings).
+Một mục có thể là nút, dòng văn bản, hàng trong danh sách, hình ảnh hoặc bất kỳ thứ gì khác mà ứng dụng hiển thị. Ứng dụng quyết định cách chia màn hình thành các mục. Khi một mục chứa văn bản khác, SandFly đọc toàn bộ thành một mục, trừ khi **Điều hướng** > **Đặt tiêu điểm riêng cho văn bản bên trong mục** được đặt thành một lựa chọn khác **Tắt**. Nút không có nhãn bên trong một mục bị bỏ qua, trừ khi **Điều hướng** > **Đặt tiêu điểm cho nút không có nhãn bên trong mục** bật. Xem [](#reading-navigation-settings).
+
+Một mục cao hơn màn hình, chứa tiêu đề và không có văn bản, trạng thái hoặc thao tác riêng, chẳng hạn như một câu trả lời dài trong ChatGPT, được đọc như một tài liệu: các tiêu đề và đoạn văn của mục nhận tiêu điểm theo thứ tự trong mục. Kích hoạt một đoạn văn sẽ kích hoạt mục đó.
 
 ### Khám phá bằng cách chạm {#reading-explore}
 
@@ -41,7 +43,7 @@ Các lệnh sau di chuyển đến đầu và cuối màn hình. Theo mặc đ�
 
 #### Quay vòng {#reading-wrap}
 
-Khi **Điều hướng** > **Quay vòng** bật (mặc định), thao tác vuốt qua mục cuối cùng chuyển đến mục đầu tiên, và thao tác vuốt qua mục đầu tiên chuyển đến mục cuối cùng.
+Khi **Điều hướng** > **Quay vòng** bật (mặc định), thao tác vuốt qua mục cuối cùng chuyển đến mục đầu tiên, và thao tác vuốt qua mục đầu tiên chuyển đến mục cuối cùng. Mục được đọc cùng âm thanh **Quay vòng**. Xem [](#sound-navigation-sounds).
 
 - **Điều hướng** > **Dừng ở mục cuối cùng trước khi quay vòng**: Lần vuốt đầu tiên qua mục cuối cùng hoặc mục đầu tiên dừng tại đó với âm thanh kết thúc, và chỉ lần vuốt tiếp theo mới quay vòng. Bật theo mặc định. Chế độ cài đặt này không có tác dụng khi **Quay vòng** tắt.
 - Khi **Quay vòng** tắt, mỗi lần vuốt hoặc nhấn phím qua mục đầu tiên hoặc cuối cùng sẽ đọc lại mục đó với âm thanh kết thúc. Di chuyển theo tiêu đề, đường liên kết hoặc thành phần điều khiển trong ứng dụng cũng dừng ở hai đầu. Trang web vẫn có thể tự quay vòng.
@@ -55,11 +57,13 @@ Khi **Điều hướng** > **Quay vòng** bật (mặc định), thao tác vuố
 - Để kích hoạt mục được đặt tiêu điểm, nhấn đúp vào bất kỳ đâu trên màn hình. Đây là lệnh **Kích hoạt**.
 - Để chạm và giữ mục được đặt tiêu điểm, giống như nhấn và giữ, nhấn đúp và giữ. Đây là lệnh **Chạm và giữ**.
 
+Nhấn đúp và giữ sẽ giữ thao tác chạm trên mục trong suốt thời gian ngón tay của bạn còn đặt trên màn hình. Khi chạy từ cử chỉ khác, phím hoặc trình đơn, **Chạm và giữ** thực hiện thao tác nhấn và giữ trên mục, trừ trên mục của ứng dụng màn hình chính: ở đó, lệnh này giữ thao tác chạm trên mục trong khoảng thời gian nhấn và giữ, để các thao tác nhanh của ứng dụng vẫn mở.
+
 Khi chế độ điều khiển chức năng đọc **Thao tác** được chọn, thao tác nhấn đúp thực hiện thao tác đã chọn trong chế độ đó. Xem [](#reading-controls).
 
 Khi **Nhập** > **Nhấn đúp để chuyển con trỏ đến đầu hoặc cuối** bật, thao tác nhấn đúp vào trường văn bản bạn đang nhập sẽ chuyển con trỏ đến đầu hoặc cuối văn bản. Xem [](#typing-double-tap-cursor).
 
-**Kích hoạt** thực hiện đúng việc mà thao tác nhấn đúp thực hiện trong tất cả các trường hợp này, bất kể cử chỉ, lệnh thoại, lệnh chữ nổi hay tập lệnh nào chạy lệnh đó.
+**Kích hoạt** thực hiện đúng việc mà thao tác nhấn đúp thực hiện trong tất cả các trường hợp này, bất kể cử chỉ, phím tắt, lệnh thoại, màn hình chữ nổi hay tập lệnh nào chạy lệnh đó.
 
 **Kích hoạt bằng cách nhấn**, một lệnh không có cử chỉ theo mặc định, nhấn vào giữa mục được đặt tiêu điểm trên màn hình, dành cho các mục chỉ phản hồi khi có ngón tay trên màn hình. Lệnh này cần Android 11 trở lên. Trên phiên bản cũ hơn, mục được kích hoạt như bình thường.
 
@@ -94,7 +98,7 @@ Các chế độ điều khiển chức năng đọc sau di chuyển qua văn b�
 - **Câu**: từng câu một. Câu kết thúc ở dấu câu kết thúc câu, bao gồm 。！？ của tiếng Trung, và ở cuối dòng. Trên trang web, câu tiếp tục sang mục khác, chẳng hạn như đường liên kết bên trong câu, được đọc thành nhiều phần. Không có trong danh sách theo mặc định và không dùng được trong chế độ chọn. Các lệnh **Câu tiếp theo** và **Câu trước**, trong danh mục **Di chuyển theo văn bản**, di chuyển theo câu mà không cần chế độ điều khiển chức năng đọc.
 - **Đoạn**: từng đoạn một.
 
-Trong trường văn bản đang được chỉnh sửa, các chế độ điều khiển chức năng đọc này di chuyển con trỏ, và thao tác vuốt vẫn ở trong trường. Để chỉnh sửa văn bản, xem [](#typing).
+Trong trường văn bản đang được chỉnh sửa, các chế độ điều khiển chức năng đọc này di chuyển con trỏ, và thao tác vuốt vẫn ở trong trường. Để chỉnh sửa văn bản, xem [](#typing). Các cử chỉ của một hồ sơ cử chỉ, chẳng hạn như **Di chuyển theo văn bản**, cũng ở trong văn bản của mục được đặt tiêu điểm. Xem [](#gestures-profiles).
 
 SandFly cũng di chuyển qua văn bản mà ứng dụng tự vẽ và không cho phép trình đọc màn hình di chuyển qua, chẳng hạn như tin nhắn trong Telegram. Trong văn bản đó, một dòng kết thúc ở dấu ngắt dòng.
 
@@ -103,11 +107,11 @@ SandFly cũng di chuyển qua văn bản mà ứng dụng tự vẽ và không c
 Các chế độ điều khiển chức năng đọc sau di chuyển đến mục tiếp theo hoặc mục trước của cùng một loại. Vuốt xuống để đến mục tiếp theo và vuốt lên để đến mục trước.
 
 - **Cách di chuyển mặc định**: từng mục một, giống như vuốt sang phải và sang trái. Không có trong danh sách theo mặc định.
-- **Đầu đề**, **Đường liên kết** và **Các thành phần điều khiển**: tiêu đề, đường liên kết và các mục bạn có thể dùng, chẳng hạn như nút và trường văn bản. Các chế độ này hoạt động trong ứng dụng và trên trang web.
+- **Đầu đề**, **Đường liên kết** và **Các thành phần điều khiển**: tiêu đề, đường liên kết và các mục bạn có thể dùng, chẳng hạn như nút và trường văn bản. Các chế độ này hoạt động trong ứng dụng và trên trang web. Với **Đường liên kết**, thao tác vuốt xuống từ một mục có đường liên kết sẽ di chuyển đến đường liên kết đầu tiên của mục đó trước các mục phía sau.
 - **Cửa sổ**: các cửa sổ khác trên màn hình, chẳng hạn như nút điều khiển âm lượng hoặc thanh điều hướng. Không có trong danh sách theo mặc định.
 - **Vùng chứa**: ra khỏi vùng chứa hiện tại đến vùng chứa tiếp theo hoặc trước đó. Vùng chứa là danh sách, lưới, khung cuộn, thanh công cụ, thanh thẻ, thanh điều hướng, thanh tìm kiếm và ngăn. Một thanh nằm bên trong một thanh khác, chẳng hạn như thanh tìm kiếm trong thanh công cụ, được tính là một. Quay lại sẽ di chuyển đến đầu vùng chứa trước đó, trừ trên trang web. Không có trong danh sách theo mặc định.
 - **Điều hướng dọc**: mục bên dưới hoặc bên trên. Xem [](#reading-vertical).
-- **Place markers**: các mục bạn đã đánh dấu trên màn hình. Xem [](#reading-place-markers). Không có trong danh sách theo mặc định.
+- **Điểm đánh dấu vị trí**: các mục bạn đã đánh dấu trên màn hình. Xem [](#reading-place-markers). Không có trong danh sách theo mặc định.
 - **Tìm kiếm trên màn hình**: các kết quả của lần tìm kiếm trên màn hình gần nhất. Xem [](#reading-search).
 - **Di chuyển**: cuộn danh sách về phía trước khi bạn vuốt lên hoặc sang phải và cuộn lùi khi bạn vuốt xuống hoặc sang trái. Khi danh sách không phản hồi thao tác cuộn, SandFly gửi một thao tác vuốt đến danh sách. Không có trong danh sách theo mặc định.
 
@@ -126,7 +130,7 @@ Bạn có thể chỉ định cử chỉ hoặc phím tắt để di chuyển đ
 - **Bước thanh trượt**: **Theo cài đặt của ứng dụng** (mặc định; thanh trượt Android chuẩn di chuyển 5% phạm vi), **1%** hoặc **Bước nhỏ nhất của dải**: 1 trên thanh trượt số nguyên, 1% trên các thanh trượt khác. **1%** và **Bước nhỏ nhất của dải** áp dụng cho các thanh trượt mà SandFly có thể đặt giá trị. Các thanh trượt khác dùng bước của ứng dụng.
 - **Bỏ qua các bước không thay đổi giá trị**: sau một bước mà giá trị được đọc vẫn như cũ, SandFly thực hiện thêm các bước theo cùng hướng cho đến khi giá trị thay đổi, thanh trượt đến cuối phạm vi hoặc đã thực hiện 200 bước. Thao tác chạm hoặc thay đổi tiêu điểm sẽ dừng quá trình này. Tắt theo mặc định.
 
-**Nhập giá trị**, trong các thao tác của thanh trượt mà SandFly có thể đặt giá trị, mở một trường để nhập giá trị trong khoảng giữa giá trị thấp nhất và cao nhất được hiển thị.
+**Nhập giá trị**, trong các thao tác của thanh trượt mà SandFly có thể đặt giá trị, mở một trường để nhập giá trị trong khoảng giữa giá trị thấp nhất và cao nhất được hiển thị. Trên thanh trượt được đọc dưới dạng phần trăm, chẳng hạn như thanh trượt âm lượng được đọc là 30%, trường này hiển thị phần trăm đó và nhận một phần trăm từ 0 đến 100, chẳng hạn như 30 hoặc 12,5.
 
 ### Đọc liên tục {#reading-continuous}
 
@@ -160,6 +164,8 @@ Trong bố cục cử chỉ mặc định, thao tác vuốt bằng hai ngón tay
 
 Trong chế độ xem PDF không cung cấp thao tác cuộn, chẳng hạn như trình xem PDF của Google Drive và các ứng dụng khác dùng thư viện trình xem PDF của Android, **Di chuyển về phía trước**, **Cuộn lùi**, **Di chuyển lên**, **Di chuyển xuống**, **Di chuyển sang trái** và **Di chuyển sang phải** gửi một thao tác vuốt bằng một ngón tay trên chế độ xem PDF: vuốt lên cho **Di chuyển về phía trước** và **Di chuyển lên**, vuốt xuống cho **Cuộn lùi** và **Di chuyển xuống**, vuốt sang trái hoặc sang phải cho **Di chuyển sang trái** và **Di chuyển sang phải**. Thao tác vuốt đi qua phần lớn chế độ xem, nên tài liệu di chuyển gần một màn hình. Tính năng này cần Android 13 trở lên.
 
+Khi một danh sách cuộn lên xuống không di chuyển với **Di chuyển về phía trước** hoặc **Cuộn lùi**, SandFly gửi một thao tác vuốt lên hoặc xuống trên danh sách, giống như chế độ điều khiển chức năng đọc **Di chuyển**. Việc này không được thực hiện trên màn hình chính hoặc màn hình khóa, và cần Android 13 trở lên.
+
 Trên điện thoại, nếu thao tác cuộn bằng hai ngón tay đưa mục được đặt tiêu điểm ra khỏi màn hình, SandFly có thể di chuyển tiêu điểm đến một mục hiển thị trong cùng danh sách. Khi bạn chạy **Di chuyển về phía trước** hoặc **Cuộn lùi** từ một mục trong danh sách, tiêu điểm di chuyển theo danh sách.
 
 Khi không có gì trên màn hình có thể cuộn theo hướng đó, chẳng hạn như ở cuối danh sách, **Di chuyển về phía trước**, **Cuộn lùi** và bốn lệnh trên phát âm thanh **Thao tác hoàn tất hoặc đã đến cuối**. Ở đầu danh sách, **Cuộn lùi** và **Di chuyển xuống** kéo danh sách xuống mà không phát âm thanh. Từ màn hình chữ nổi, **Di chuyển về phía trước** và **Cuộn lùi** phát âm thanh **Lệnh chữ nổi không thành công**.
@@ -168,7 +174,7 @@ Các lệnh sau, trong danh mục **Cuộn**, không có cử chỉ theo mặc �
 
 - **Cuộn lên đầu** và **Cuộn xuống cuối** cuộn danh sách có tiêu điểm đến đầu hoặc cuối, mỗi lần một trang, sau đó đặt tiêu điểm vào mục đầu tiên hoặc cuối cùng. Thao tác chạm, cử chỉ hoặc nhấn phím sẽ dừng các lệnh này. Không có trên đồng hồ.
 - **Làm mới** cuộn danh sách lên đầu và kéo danh sách xuống. Lệnh này cần Android 13 trở lên.
-- **Zoom in** và **Zoom out** tách hai ngón tay ra hoặc chụm hai ngón tay lại trên mục được đặt tiêu điểm, hoặc ở giữa màn hình khi không có tiêu điểm, như trên bản đồ, ảnh và một số màn hình chính. Các ngón tay di chuyển dọc theo cạnh dài hơn của mục, cách nhau ít nhất 3 cm và nằm trong màn hình. Các lệnh này cần Android 11 trở lên.
+- **Phóng to** và **Thu nhỏ** tách hai ngón tay ra hoặc chụm hai ngón tay lại trên mục được đặt tiêu điểm, hoặc ở giữa màn hình khi không có tiêu điểm, như trên bản đồ, ảnh và một số màn hình chính. Các ngón tay di chuyển dọc theo cạnh dài hơn của mục, cách nhau ít nhất 3 cm và nằm trong màn hình. Các lệnh này cần Android 11 trở lên.
 
 Trong khi bạn cuộn bằng hai ngón tay, SandFly phát âm thanh cuộn và rung nhẹ cho mỗi mục được cuộn qua. Cao độ của âm thanh cuộn tăng dần từ đầu danh sách đến cuối danh sách. Các thao tác cuộn mà SandFly thực hiện để đến mục tiếp theo không phát âm thanh. Để biết các chế độ cài đặt âm thanh và rung, xem [](#sound).
 
@@ -203,6 +209,35 @@ Các chế độ điều khiển chức năng đọc cho bảng chỉ xuất hi�
 
 Việc SandFly có đọc số hàng, số cột và tiêu đề cột với mỗi ô hay không được đặt bằng **Độ chi tiết** > **Đọc số hàng và số cột** và **Đọc tiêu đề cột**. Xem [](#verbosity). Các lệnh bàn phím đọc tiêu đề hàng và cột được mô tả trong [](#keyboards).
 
+#### Đọc mục mới trong danh sách {#reading-new-list-items}
+
+SandFly có thể đọc các mục mà ứng dụng thêm vào danh sách trong khi bạn làm việc khác, chẳng hạn như tin nhắn, quà tặng và lượt tham gia trong cuộc trò chuyện của một buổi phát trực tiếp trên TikTok.
+
+1. Di chuyển tiêu điểm đến một mục trong danh sách.
+2. Mở Trình đơn SandFly và chọn **Đọc mục mới trong danh sách này**.
+
+Sau đó, SandFly đọc từng mục được thêm vào danh sách đó mỗi khi ứng dụng hiển thị danh sách, kể cả sau khi ứng dụng hoặc điện thoại khởi động lại. Để dừng, chọn **Dừng đọc mục mới trong danh sách này** trong Trình đơn SandFly trên một mục trong danh sách.
+
+Mục này chỉ có trong Trình đơn SandFly khi mục được đặt tiêu điểm nằm trong danh sách hoặc là một danh sách. Để bỏ mục này khỏi trình đơn, xoá mục trong **Trình đơn SandFly**. Xem [](#commands-edit-menu).
+
+Lệnh **Đọc mục mới trong danh sách này**, trong danh mục **Đọc**, thực hiện tương tự cho danh sách của mục được đặt tiêu điểm: lệnh này bật tính năng đọc mục mới của danh sách, hoặc tắt khi các mục mới đang được đọc. Bên ngoài danh sách, lệnh này đọc **Không ở trong danh sách**. Theo mặc định, lệnh này không có cử chỉ hoặc phím tắt.
+
+- Mục mới được đọc sau lời nói đang phát, từng mục một và tối đa hai mục mỗi giây. Khi có nhiều mục hơn số SandFly có thể đọc, các mục chờ lâu nhất bị bỏ qua, để tối đa năm mục chờ.
+- Di chuyển tiêu điểm hoặc lời nói khác do bạn gây ra sẽ dừng mục đang được đọc. Mục mới tiếp theo được đọc sau đó.
+- SandFly so sánh các hàng trên màn hình với các hàng trước đó. Danh sách thêm mục ở cuối và danh sách thêm mục ở đầu đều hoạt động. Mục có văn bản thay đổi, chẳng hạn như bộ đếm quà tặng, không được đọc lại.
+- Các hàng xuất hiện do bạn cuộn danh sách không được đọc.
+
+**Độ chi tiết** > **Đọc mục mới trong danh sách** liệt kê các danh sách có mục mới được đọc, cùng tên ứng dụng của từng danh sách. Nhấn đúp vào một danh sách và chọn **Xoá**, hoặc dùng **Xoá** trong **Thao tác** của danh sách, để dừng đọc mục mới của danh sách đó. **Xoá tất cả danh sách**, ở cuối, xoá mọi danh sách.
+
+#### Theo dõi mục được đặt tiêu điểm {#reading-monitor-item}
+
+Lệnh **Bật hoặc tắt theo dõi mục có tiêu điểm**, trong danh mục **Đọc**, theo dõi mục được đặt tiêu điểm, chẳng hạn như thanh tiến trình hoặc văn bản trạng thái. SandFly thông báo **Đã bật theo dõi mục**, và từ đó đọc văn bản của mục mỗi khi văn bản thay đổi, kể cả sau khi tiêu điểm di chuyển đến mục khác. Chạy lại lệnh để dừng. SandFly thông báo **Đã tắt theo dõi mục**. Theo mặc định, lệnh này không có cử chỉ hoặc phím tắt. Xem [](#gestures-change).
+
+- SandFly đọc văn bản, nội dung mô tả và mô tả trạng thái của mục và của các mục bên trong, chẳng hạn như phần trăm của thanh tiến trình.
+- Thay đổi được đọc sau lời nói đang phát, tối đa hai lần mỗi giây. Khi văn bản thay đổi lần nữa trước khi được đọc, chỉ văn bản mới nhất được đọc.
+- Mỗi lần chỉ theo dõi một mục. Khi mục hoặc cửa sổ của mục không còn trên màn hình, việc theo dõi dừng và SandFly thông báo **Mục được theo dõi đã bị xoá. Đã tắt theo dõi mục**. Việc theo dõi cũng dừng khi SandFly tạm dừng.
+- Khi không có mục được đặt tiêu điểm, lệnh này đọc **Không có mục nào có tiêu điểm**.
+
 ### Cửa sổ, vùng chứa và mục bên dưới {#reading-windows}
 
 - Để di chuyển đến cửa sổ tiếp theo, vuốt xuống bằng bốn ngón tay. Để di chuyển đến cửa sổ trước, vuốt lên bằng bốn ngón tay. Đây là **Cửa sổ tiếp theo** và **Cửa sổ trước**.
@@ -216,47 +251,47 @@ Chế độ điều khiển chức năng đọc **Điều hướng dọc** di ch
 
 Các lệnh **Chuyển đến mục bên dưới** và **Chuyển đến mục bên trên** thực hiện cùng các thao tác di chuyển từ cử chỉ hoặc phím tắt, mà không cần chế độ điều khiển chức năng đọc. **Chuyển đến mục bên trái** và **Chuyển đến mục bên phải** di chuyển đến mục gần nhất trên màn hình theo hướng đó. Theo mặc định, không lệnh nào trong số này có cử chỉ.
 
-#### Place marker {#reading-place-markers}
+#### Điểm đánh dấu vị trí {#reading-place-markers}
 
-Place marker đánh dấu một mục trên màn hình mà bạn muốn quay lại, chẳng hạn như một tiêu đề trên trang web, trường tin nhắn của cuộc trò chuyện hoặc một tin nhắn. Mỗi màn hình của ứng dụng có các place marker riêng, được đánh số từ 1 đến 10. Màn hình là một activity của ứng dụng, nên trong một số ứng dụng, chẳng hạn như WhatsApp, tất cả các cuộc trò chuyện dùng chung một bộ 10 place marker. Trên trang web trong trình duyệt, mỗi trang có bộ place marker riêng.
+Điểm đánh dấu vị trí đánh dấu một mục trên màn hình mà bạn muốn quay lại, chẳng hạn như một tiêu đề trên trang web, trường tin nhắn của cuộc trò chuyện hoặc một tin nhắn. Mỗi màn hình của ứng dụng có các điểm đánh dấu riêng, được đánh số từ 1 đến 10. Màn hình là một activity của ứng dụng, nên trong một số ứng dụng, chẳng hạn như WhatsApp, tất cả các cuộc trò chuyện dùng chung một bộ 10 điểm đánh dấu. Trên trang web trong trình duyệt, mỗi trang có bộ điểm đánh dấu riêng.
 
-Các lệnh nằm trong danh mục **Place markers**. Theo mặc định, không lệnh nào có cử chỉ hoặc phím tắt.
+Các lệnh nằm trong danh mục **Điểm đánh dấu vị trí**. Theo mặc định, không lệnh nào có cử chỉ hoặc phím tắt.
 
-- **Set marker** đánh dấu mục được đặt tiêu điểm bằng số còn trống đầu tiên. Khi cả 10 số đều đã dùng, lệnh này di chuyển place marker bạn dùng lâu nhất và đọc mục mà place marker đó đã đánh dấu. Trên một mục đã có place marker, lệnh này đọc số của place marker đó.
-- **Set marker 1** đến **Set marker 10** đánh dấu mục được đặt tiêu điểm bằng số đó. Place marker đang có số đó di chuyển đến mục này, và mục đã có place marker khác sẽ nhận số mới.
-- **Go to marker 1** đến **Go to marker 10** di chuyển đến place marker có số đó.
-- **Next marker** và **Previous marker** di chuyển đến place marker tiếp theo hoặc trước đó trên màn hình. Trong danh sách, các lệnh này cuộn đến place marker ở xa hơn bên dưới hoặc bên trên khi danh sách đánh số các hàng.
-- **Return from marker** quay lại mục bạn đang ở trước khi chuyển đến một place marker. Xem [](#reading-place-markers-return).
-- **Delete marker** xóa place marker của mục được đặt tiêu điểm, và **Delete all markers on this screen** xóa các place marker của màn hình.
-- **Manage place markers** liệt kê các place marker của mọi màn hình để xóa. Xem [](#reading-place-markers-manage).
+- **Đặt điểm đánh dấu** đánh dấu mục được đặt tiêu điểm bằng số còn trống đầu tiên. Khi cả 10 số đều đã dùng, lệnh này di chuyển điểm đánh dấu bạn dùng lâu nhất và đọc mục mà điểm đánh dấu đó đã đánh dấu. Trên một mục đã có điểm đánh dấu, lệnh này đọc số của điểm đánh dấu đó.
+- **Đặt điểm đánh dấu 1** đến **Đặt điểm đánh dấu 10** đánh dấu mục được đặt tiêu điểm bằng số đó. Điểm đánh dấu đang có số đó di chuyển đến mục này, và mục đã có điểm đánh dấu khác sẽ nhận số mới.
+- **Đi tới điểm đánh dấu 1** đến **Đi tới điểm đánh dấu 10** di chuyển đến điểm đánh dấu có số đó.
+- **Điểm đánh dấu tiếp theo** và **Điểm đánh dấu trước** di chuyển đến điểm đánh dấu tiếp theo hoặc trước đó trên màn hình. Trong danh sách, các lệnh này cuộn đến điểm đánh dấu ở xa hơn bên dưới hoặc bên trên khi danh sách đánh số các hàng.
+- **Quay lại từ điểm đánh dấu** quay lại mục bạn đang ở trước khi chuyển đến một điểm đánh dấu. Xem [](#reading-place-markers-return).
+- **Xoá điểm đánh dấu** xoá điểm đánh dấu của mục được đặt tiêu điểm, và **Xoá tất cả điểm đánh dấu trên màn hình này** xoá các điểm đánh dấu của màn hình.
+- **Quản lý điểm đánh dấu vị trí** liệt kê các điểm đánh dấu của mọi màn hình để xoá. Xem [](#reading-place-markers-manage).
 
-Chế độ điều khiển chức năng đọc **Place markers** di chuyển đến place marker tiếp theo khi bạn vuốt xuống và place marker trước đó khi bạn vuốt lên, theo thứ tự trên màn hình, và phát âm thanh kết thúc khi không còn place marker nào khác. Bật chế độ này trong **Chế độ điều khiển chức năng đọc**.
+Chế độ điều khiển chức năng đọc **Điểm đánh dấu vị trí** di chuyển đến điểm đánh dấu tiếp theo khi bạn vuốt xuống và điểm đánh dấu trước đó khi bạn vuốt lên, theo thứ tự trên màn hình, và phát âm thanh kết thúc khi không còn điểm đánh dấu nào khác. Bật chế độ này trong **Chế độ điều khiển chức năng đọc**.
 
-Place marker được giữ lại khi ứng dụng hoặc điện thoại khởi động lại. SandFly tìm lại mục của place marker theo vị trí trên màn hình và văn bản của mục đó, nên mục vẫn được tìm thấy sau khi màn hình xoay hoặc điện thoại mở ra, và sau khi trang web tải lại, miễn là mục đó và các mục xung quanh vẫn giữ nguyên. Khi mục nằm trong danh sách và không có trên màn hình, SandFly cuộn danh sách đến mục đó. Danh sách có thể chuyển thẳng đến một hàng sẽ chuyển đến hàng chứa mục đó. Nếu không, SandFly cuộn mỗi lần một trang, phát một âm thanh nhỏ cho mỗi trang, tối đa 10 trang tính từ vị trí ban đầu của danh sách: về phía hàng của mục khi danh sách đánh số các hàng, và lên rồi xuống khi danh sách không đánh số. SandFly không chuyển trang về phía một hàng cách xa hơn 10 trang, và hoàn toàn không cuộn đối với hàng nằm sau cuối danh sách. Chạm vào màn hình hoặc nhấn phím để dừng. Khi mục không có ở đó, SandFly đọc rằng không tìm thấy place marker, đưa danh sách về vị trí ban đầu, và giữ nguyên place marker và tiêu điểm. Tiêu điểm chỉ di chuyển đến mục mà một nút khớp: tin nhắn có cùng văn bản trong cuộc trò chuyện khác không được coi là tin nhắn đã đánh dấu, và khi hai mục khớp như nhau, không mục nào được đặt tiêu điểm.
+Điểm đánh dấu được giữ lại khi ứng dụng hoặc điện thoại khởi động lại. SandFly tìm lại mục của điểm đánh dấu theo vị trí trên màn hình và văn bản của mục đó, nên mục vẫn được tìm thấy sau khi màn hình xoay hoặc điện thoại mở ra, và sau khi trang web tải lại, miễn là mục đó và các mục xung quanh vẫn giữ nguyên. Khi mục nằm trong danh sách và không có trên màn hình, SandFly cuộn danh sách đến mục đó. Danh sách có thể chuyển thẳng đến một hàng sẽ chuyển đến hàng chứa mục đó. Nếu không, SandFly cuộn mỗi lần một trang, phát một âm thanh nhỏ cho mỗi trang, tối đa 10 trang tính từ vị trí ban đầu của danh sách: về phía hàng của mục khi danh sách đánh số các hàng, và lên rồi xuống khi danh sách không đánh số. SandFly không chuyển trang về phía một hàng cách xa hơn 10 trang, và hoàn toàn không cuộn đối với hàng nằm sau cuối danh sách. Chạm vào màn hình hoặc nhấn phím để dừng. Khi mục không có ở đó, SandFly đọc rằng không tìm thấy điểm đánh dấu, đưa danh sách về vị trí ban đầu, và giữ nguyên điểm đánh dấu và tiêu điểm. Tiêu điểm chỉ di chuyển đến mục mà một nút khớp: tin nhắn có cùng văn bản trong cuộc trò chuyện khác không được coi là tin nhắn đã đánh dấu, và khi hai mục khớp như nhau, không mục nào được đặt tiêu điểm.
 
-Place marker lưu văn bản của các mục được đánh dấu, nhưng không lưu nội dung đã nhập trong trường văn bản hoặc bất kỳ nội dung nào của trường mật khẩu. Place marker không có trong bản sao lưu chế độ cài đặt hoặc hồ sơ cài đặt, và không dùng được khi điện thoại bị khóa. Ngay sau khi SandFly khởi động, màn hình của ứng dụng chỉ được xác định khi ứng dụng thay đổi cửa sổ, và trong trình duyệt, trang chỉ được xác định khi thanh địa chỉ hiển thị địa chỉ của trang. Cho đến lúc đó, SandFly đọc **Screen unknown** khi bạn đặt hoặc xóa place marker.
+Điểm đánh dấu lưu văn bản của các mục được đánh dấu, nhưng không lưu nội dung đã nhập trong trường văn bản hoặc bất kỳ nội dung nào của trường mật khẩu. Điểm đánh dấu không có trong bản sao lưu chế độ cài đặt hoặc hồ sơ cài đặt, và không dùng được khi điện thoại bị khóa. Ngay sau khi SandFly khởi động, màn hình của ứng dụng chỉ được xác định khi ứng dụng thay đổi cửa sổ, và trong trình duyệt, trang chỉ được xác định khi thanh địa chỉ hiển thị địa chỉ của trang. Cho đến lúc đó, SandFly đọc **Không xác định được màn hình** khi bạn đặt hoặc xoá điểm đánh dấu.
 
-#### Quản lý place marker {#reading-place-markers-manage}
+#### Quản lý điểm đánh dấu vị trí {#reading-place-markers-manage}
 
-**Place markers**, trong phần cài đặt SandFly, liệt kê các màn hình có place marker. Lệnh **Manage place markers**, trong danh mục **Place markers**, mở cùng danh sách đó với màn hình nơi lệnh được chạy ở đầu, có tên **This screen**. Các màn hình khác theo sau, màn hình dùng gần đây nhất ở trước. Mỗi màn hình hiển thị tên ứng dụng, tên màn hình và số place marker. Tên màn hình là tiêu đề của cửa sổ, hoặc của trang trong trình duyệt, tại thời điểm place marker được đặt lần cuối trên màn hình đó. Khi không có tiêu đề, tên màn hình là tên của màn hình ứng dụng, chẳng hạn như **Conversation**, hoặc **Page** trong trình duyệt.
+**Điểm đánh dấu vị trí**, trong phần cài đặt SandFly, liệt kê các màn hình có điểm đánh dấu. Lệnh **Quản lý điểm đánh dấu vị trí**, trong danh mục **Điểm đánh dấu vị trí**, mở cùng danh sách đó với màn hình nơi lệnh được chạy ở đầu, có tên **Màn hình này**. Các màn hình khác theo sau, màn hình dùng gần đây nhất ở trước. Mỗi màn hình hiển thị tên ứng dụng, tên màn hình và số điểm đánh dấu. Tên màn hình là tiêu đề của cửa sổ, hoặc của trang trong trình duyệt, tại thời điểm điểm đánh dấu được đặt lần cuối trên màn hình đó. Khi không có tiêu đề, tên màn hình là tên của màn hình ứng dụng, chẳng hạn như **Conversation**, hoặc **Trang** trong trình duyệt.
 
-- Nhấn đúp vào một màn hình để liệt kê các place marker của màn hình đó, cùng số và văn bản của từng place marker. Place marker trên mục không có văn bản hiển thị vai trò của mục, chẳng hạn như **Nút**.
-- Nhấn đúp vào một place marker và chọn **Delete marker** để xóa place marker đó. **Delete marker** cũng có trong **Thao tác** của từng place marker.
-- **Delete all markers on this screen** xóa các place marker của một màn hình. Mục này nằm ở cuối danh sách place marker của màn hình và trong **Thao tác** của từng màn hình trong danh sách.
-- **Delete all markers**, ở cuối danh sách, xóa các place marker của mọi màn hình sau khi bạn xác nhận.
+- Nhấn đúp vào một màn hình để liệt kê các điểm đánh dấu của màn hình đó, cùng số và văn bản của từng điểm đánh dấu. Điểm đánh dấu trên mục không có văn bản hiển thị vai trò của mục, chẳng hạn như **Nút**.
+- Nhấn đúp vào một điểm đánh dấu và chọn **Xoá điểm đánh dấu** để xoá điểm đánh dấu đó. **Xoá điểm đánh dấu** cũng có trong **Thao tác** của từng điểm đánh dấu.
+- **Xoá tất cả điểm đánh dấu trên màn hình này** xoá các điểm đánh dấu của một màn hình, sau khi bạn xác nhận nếu màn hình có nhiều hơn một điểm đánh dấu. Mục này nằm ở cuối danh sách điểm đánh dấu của màn hình và trong **Thao tác** của từng màn hình trong danh sách.
+- **Xoá tất cả điểm đánh dấu**, ở cuối danh sách, xoá các điểm đánh dấu của mọi màn hình sau khi bạn xác nhận.
 
 Không mở được danh sách khi điện thoại bị khóa.
 
-#### Quay lại từ place marker {#reading-place-markers-return}
+#### Quay lại từ điểm đánh dấu {#reading-place-markers-return}
 
-**Return from marker**, trong danh mục **Place markers**, quay lại mục bạn đang ở khi chuyển đến một place marker bằng **Go to marker**, **Next marker**, **Previous marker** hoặc chế độ điều khiển chức năng đọc **Place markers**: đây là vị trí để quay lại.
+**Quay lại từ điểm đánh dấu**, trong danh mục **Điểm đánh dấu vị trí**, quay lại mục bạn đang ở khi chuyển đến một điểm đánh dấu bằng **Đi tới điểm đánh dấu**, **Điểm đánh dấu tiếp theo**, **Điểm đánh dấu trước** hoặc chế độ điều khiển chức năng đọc **Điểm đánh dấu vị trí**: đây là vị trí để quay lại.
 
-- Chuyển tiếp từ place marker này sang place marker khác vẫn giữ vị trí để quay lại, nên **Return from marker** đưa bạn về nơi bắt đầu.
-- Khi quay lại, mục bạn rời đi trở thành vị trí để quay lại, nên chạy lệnh lần nữa sẽ đưa bạn về place marker.
-- Chỉ có một vị trí để quay lại, trên màn hình của lần chuyển gần nhất. Trên màn hình khác, SandFly đọc **No position to return to on this screen**.
-- SandFly tìm vị trí để quay lại giống như tìm place marker, cuộn danh sách đến vị trí đó. Khi vị trí không có ở đó, SandFly đọc **Position to return to not found** và giữ nguyên tiêu điểm.
+- Chuyển tiếp từ điểm đánh dấu này sang điểm đánh dấu khác vẫn giữ vị trí để quay lại, nên **Quay lại từ điểm đánh dấu** đưa bạn về nơi bắt đầu.
+- Khi quay lại, mục bạn rời đi trở thành vị trí để quay lại, nên chạy lệnh lần nữa sẽ đưa bạn về điểm đánh dấu.
+- Chỉ có một vị trí để quay lại, trên màn hình của lần chuyển gần nhất. Trên màn hình khác, SandFly đọc **Không có vị trí để quay lại trên màn hình này**.
+- SandFly tìm vị trí để quay lại giống như tìm điểm đánh dấu, cuộn danh sách đến vị trí đó. Khi vị trí không có ở đó, SandFly đọc **Không tìm thấy vị trí để quay lại** và giữ nguyên tiêu điểm.
 
-Vị trí để quay lại không được lưu, và bị xóa khi SandFly tắt.
+Vị trí để quay lại không được lưu, và bị xoá khi SandFly tắt.
 
 ### Tiêu điểm khi màn hình thay đổi {#reading-screen-changes}
 
@@ -293,6 +328,84 @@ Chế độ điều khiển chức năng đọc **Địa chỉ và số** liệt
 
 Số điện thoại được tìm bằng trình phân loại văn bản của Android, trình phân loại này cũng tìm ngày, giờ, địa chỉ đường phố và số hiệu chuyến bay. Các chữ số trong những nội dung này, và các chữ số nối liền với một từ, tên người dùng, giờ hoặc số tiền, không được liệt kê là mã. Các số khác gồm 4 đến 8 chữ số, chẳng hạn như năm trong tiêu đề tin, được liệt kê là mã. Văn bản được đọc khi bạn vuốt chế độ điều khiển chức năng đọc hoặc mở Trình đơn SandFly, việc này có thể mất tới một giây. Trên Android 8, và khi trình phân loại văn bản không phản hồi trong vòng một giây, chỉ địa chỉ web và địa chỉ email được liệt kê.
 
+### Công thức toán {#reading-math}
+
+SandFly đọc công thức toán trong mọi ứng dụng:
+
+- **Phương trình trên trang web**: MathML trong Chrome, WebView và các ứng dụng hiển thị trang web, bao gồm các trang dùng MathJax và KaTeX. Một phương trình là một mục, được đọc dưới dạng công thức toán, theo sau là "công thức toán", chẳng hạn như "x bình phương cộng 1 bằng 0, công thức toán".
+- **LaTeX trong văn bản**: LaTeX nằm giữa dấu `$`, dấu `$$`, `\(` và `\)`, hoặc `\[` và `\]`, hoặc trong một môi trường như `\begin{equation}`, trong văn bản của mọi mục, chẳng hạn như câu trả lời của AI trong cuộc trò chuyện. **Độ chi tiết** > **Đọc LaTeX dưới dạng toán học** tắt tính năng này. Di chuyển theo ký tự trong trường văn bản sẽ đọc các ký tự.
+
+Ký hiệu khoa học cũng được đọc:
+
+- **Hoá học**, từ `\ce{…}` của LaTeX: "2 H 2 cộng O 2 tạo thành 2 H 2 O", điện tích như "S O 4 2 trừ", trạng thái như "dung dịch", và mũi tên cân bằng.
+- **Đơn vị** sau số, từ `\SI{…}{…}`, `\qty`, `\si`, `\unit`, `\mathrm{m/s^2}`, hoặc văn bản đã nhập như 9.8 m/s²: "9,8 mét trên giây bình phương".
+- **Vectơ**: chữ in đậm ("v in đậm"), mũi tên ("vectơ v"), dấu mũ ("i dấu mũ"), "nhân vô hướng" và "nhân có hướng" giữa các vectơ, và "độ dài của" giữa hai thanh dọc.
+- **Vật lý**: đạo hàm, chẳng hạn như "đạo hàm của y theo x" và "đạo hàm riêng cấp hai của f theo x", `\dv`, `\pdv`, `\abs`, `\norm` và `\braket` của gói physics, ký hiệu Dirac ("bra psi", "ket psi"), và hạt nhân ("C 14, số hiệu nguyên tử 6").
+- **Sinh học**: chuỗi DNA, RNA và protein trong văn bản, từ 12 base hoặc 20 axit amin trở lên. Xem [](#reading-math-explore).
+
+Các phần ngắn được đọc ở dạng ngắn, chẳng hạn như "x bình phương", "a trên b" và "căn bậc hai của x". Phần dài hơn kết thúc bằng "hết phân số", "hết căn", "hết mũ", "hết chỉ số dưới" hoặc "hết giá trị tuyệt đối". Ma trận được đọc theo từng hàng, chẳng hạn như "ma trận 2 nhân 2; hàng 1; a, b; hàng 2; c, d". Với ma trận lớn hơn, hoặc ma trận có các phần tử dài hơn, SandFly đọc cột của từng phần tử. Hàm được định nghĩa theo trường hợp được đọc là "2 trường hợp; trường hợp 1; x nếu x lớn hơn hoặc bằng 0; trường hợp 2; …". Trên màn hình chữ nổi, phương trình và LaTeX được hiển thị bằng **Mã chữ nổi toán học**. Màn hình chữ nổi có một dòng, nên ma trận được hiển thị lần lượt từng hàng, mỗi hàng nằm giữa dấu ngoặc phóng to. Trong UEB, các hàng được phân cách bằng chấm 4-5-6 và một dấu cách. Xem [](#braille-displays-settings).
+
+#### Khám phá công thức toán {#reading-math-explore}
+
+**Khám phá công thức toán** di chuyển qua các phần của phương trình trong mục được đặt tiêu điểm, giống như MathCAT trong NVDA. Chọn **Toán học và khoa học** > **Khám phá công thức toán** trong Trình đơn SandFly, hoặc dùng lệnh **Khám phá công thức toán** từ nhóm **Đọc** của **Lệnh**. SandFly đọc "Trình khám phá công thức toán" và phần đầu tiên.
+
+- Vuốt sang phải hoặc sang trái: phần tiếp theo hoặc phần trước ở cùng cấp, chẳng hạn như số hạng tiếp theo của một tổng. Sau phần cuối cùng của một phân số, căn hoặc phần khác, trình khám phá ra khỏi phần đó và tiếp tục, chẳng hạn như "ra khỏi tử số, vào mẫu số, 2".
+- Vuốt xuống: vào phần hiện tại, chẳng hạn như "vào tử số, x cộng 1". Số hoặc tên gồm nhiều ký tự, chẳng hạn như 365 hoặc sin, được vào theo từng ký tự.
+- Vuốt lên: ra lại phần bao quanh.
+- Nhấn đúp: đọc toàn bộ phương trình.
+
+Một phần được đọc cùng vị trí của phần đó khi bạn vào: "vào tử số", "vào mẫu số", "vào cơ số", "vào số mũ", "vào chỉ số dưới", "vào biểu thức dưới căn", "vào chỉ số căn", "vào cận dưới", "vào cận trên", "vào phía dưới" hoặc "vào phía trên", và "vào hàng" và "vào cột" trong ma trận. Ở hai đầu của phương trình, SandFly đọc "đầu công thức" hoặc "cuối công thức"; ở phần không có gì bên trong, "đã vào hết mức"; và ở toàn bộ phương trình, "đã ra hết mức". Mọi cử chỉ khác, hoặc di chuyển tiêu điểm đến mục khác, sẽ kết thúc trình khám phá.
+
+Trên màn hình chữ nổi, toàn bộ phương trình được hiển thị bằng **Mã chữ nổi toán học** trong khi bạn khám phá, với chấm 7 và 8 dưới ô đầu tiên và ô cuối cùng của phần hiện tại.
+
+Với bàn phím vật lý, giống như MathCAT trong NVDA:
+
+- Mũi tên phải và Mũi tên trái: phần tiếp theo hoặc phần trước.
+- Mũi tên xuống: vào phần hiện tại. Mũi tên lên: ra lại.
+- Home và End: phần đầu tiên hoặc phần cuối cùng ở cùng cấp.
+- Enter: vị trí của phần, chẳng hạn như "vào tử số, x".
+- Phím cách: đọc lại phần hiện tại.
+- Shift+Phím cách: thực hiện như nhấn đúp.
+- Escape: kết thúc trình khám phá.
+
+Chỉ các phím này khi không có Ctrl, Alt hoặc Phím SandFly mới được dùng. Phím tắt hoạt động như trước. Với màn hình chữ nổi:
+
+- Mục tiếp theo và mục trước: phần tiếp theo hoặc phần trước.
+- Dòng tiếp theo và dòng trước: vào phần hiện tại, hoặc ra lại.
+- Đầu và cuối: phần đầu tiên hoặc phần cuối cùng ở cùng cấp.
+- Kích hoạt (chấm 8 theo mặc định): thực hiện như nhấn đúp.
+- Nhấn và giữ (Space cùng chấm 8 theo mặc định): vị trí của phần.
+- Phím định tuyến: di chuyển đến phần của phương trình nằm dưới phím đó.
+- Quay lại: kết thúc trình khám phá.
+
+Thao tác di chuyển màn hình chữ nổi (panning) di chuyển dọc theo phương trình. Mọi cử chỉ, phím hoặc lệnh màn hình chữ nổi khác sẽ kết thúc trình khám phá rồi thực hiện chức năng của nó. Các phím và lệnh tương tự di chuyển qua biểu đồ và chuỗi, với điểm hoặc codon hiện tại được hiển thị trên màn hình chữ nổi bằng chữ.
+
+Trên mục có chuỗi DNA, RNA hoặc protein và không có công thức toán, **Toán học và khoa học** có **Khám phá chuỗi**: vuốt sang phải hoặc sang trái di chuyển theo từng codon, chẳng hạn như "codon 1, A T G, methionin", hoặc theo từng axit amin trong protein; vuốt xuống vào một codon theo từng base, và nhấn đúp đọc loại chuỗi, độ dài, số codon và hàm lượng GC.
+
+Trong mục có văn bản, trình khám phá đọc LaTeX trong mục, hoặc nếu không có, đọc các phần văn bản có ký hiệu toán học, chẳng hạn như x² + 2x + 1 = 0, mà không có các từ xung quanh.
+
+#### Sao chép công thức toán {#reading-math-copy}
+
+**Toán học và khoa học** trong Trình đơn SandFly cũng có **Sao chép dưới dạng LaTeX**, **Sao chép dưới dạng chữ nổi Nemeth** và **Sao chép dưới dạng văn bản thuần tuý**, chẳng hạn như x² + √2. Mục **Toán học và khoa học** xuất hiện khi mục được đặt tiêu điểm có công thức toán hoặc chuỗi. Để viết công thức toán, xem [](#typing-math).
+
+### Biểu đồ {#reading-charts}
+
+**Khám phá biểu đồ** di chuyển qua dữ liệu của biểu đồ. Chọn **Toán học và khoa học** > **Khám phá biểu đồ** trong Trình đơn SandFly, hoặc dùng lệnh **Khám phá biểu đồ** từ nhóm **Đọc** của **Lệnh**. SandFly tìm dữ liệu trong:
+
+- bảng số, với nhãn ở cột đầu tiên và một chuỗi dữ liệu ở mỗi cột số;
+- biểu đồ có các cột, điểm hoặc phần được gắn nhãn bằng giá trị, như các thư viện biểu đồ hỗ trợ tiếp cận, chẳng hạn như Highcharts, gắn nhãn trên trang web;
+- danh sách các giá trị có nhãn trong văn bản, chẳng hạn như "Jan: 32, Feb: 40, Mar: 28";
+- nội dung mô tả của một mục được đặt tên là biểu đồ, với các giá trị trong một danh sách như "Awake 19%, REM 6%, Light 50%, Deep 23%", như trong Samsung Health;
+- biểu đồ được vẽ dưới dạng hình ảnh, hoặc mục của ứng dụng có nội dung mô tả bắt đầu bằng "Chart" hoặc có mã tài nguyên đặt tên là biểu đồ, không có dữ liệu trong nội dung mô tả: được đọc bằng dịch vụ AI dùng để mô tả hình ảnh, khi AI trên thiết bị phản hồi hoặc khi **Mô tả hình ảnh** có thể gửi hình ảnh đến dịch vụ đó. SandFly phát âm thanh tiến trình trong khi chờ.
+
+SandFly đọc "Trình khám phá biểu đồ" và nội dung của biểu đồ: loại, tiêu đề, số cột, điểm hoặc phần, giá trị thấp nhất và cao nhất cùng nhãn của chúng, và các giá trị đang tăng, giảm hay không có xu hướng rõ ràng; với biểu đồ tròn, phần lớn nhất và tỷ lệ của phần đó. Sau đó:
+
+- Vuốt sang phải hoặc sang trái: điểm tiếp theo hoặc điểm trước, chẳng hạn như "Feb, 40", với một âm có cao độ tăng theo giá trị, từ 220 Hz cho giá trị thấp nhất của biểu đồ đến 1760 Hz cho giá trị cao nhất. Trên biểu đồ đường, tiếp theo là thay đổi so với điểm trước, chẳng hạn như "tăng 8"; trên biểu đồ tròn, tỷ lệ của phần, chẳng hạn như "25 phần trăm".
+- Vuốt xuống hoặc lên: chuỗi dữ liệu tiếp theo hoặc trước đó, tại cùng điểm, chẳng hạn như "chuỗi dữ liệu 2 trên 3, Osaka".
+- Nhấn đúp: phát chuỗi dữ liệu dưới dạng các âm, mỗi điểm một âm, như một biểu đồ âm thanh.
+
+Mọi cử chỉ khác, hoặc di chuyển tiêu điểm đến mục khác, sẽ kết thúc trình khám phá. Mục **Toán học và khoa học** cung cấp **Khám phá biểu đồ** khi mục được đặt tiêu điểm có dữ liệu biểu đồ, là hình ảnh được đặt tên là biểu đồ, chẳng hạn như "Bar chart of sales", hoặc là biểu đồ của một ứng dụng, chẳng hạn như "Chart, Blood oxygen". Lệnh này thử với mọi hình ảnh.
+
 ### Sao chép văn bản từ màn hình {#reading-copy-text}
 
 **Sao chép văn bản từ màn hình**, một lệnh trong danh mục **Chỉnh sửa văn bản** không có cử chỉ theo mặc định, mở một cửa sổ chứa văn bản trên màn hình dưới dạng danh sách hộp đánh dấu.
@@ -320,7 +433,11 @@ Màn hình **Điều hướng** trong phần cài đặt SandFly có các chế 
 - **Đọc các mục trước khi chúng được cuộn vào màn hình**: Các mục nằm một phần ngoài màn hình được đọc trước khi danh sách cuộn. Tắt theo mặc định. Xem [](#reading-scroll-swipes).
 - **Cuộn trước đến mục tiếp theo**: Danh sách cuộn trước trong khi mục cuối cùng trên màn hình được đọc. Bật theo mặc định.
 - **Đọc mục tiếp theo khi cuộn**: Mục tiếp theo được đọc ngay khi xuất hiện trên màn hình. Bật theo mặc định.
-- **Đặt tiêu điểm riêng cho văn bản bên trong mục**: Mỗi phần văn bản và mỗi trạng thái bên trong một mục có tiêu điểm riêng, để bạn có thể đến đó bằng thao tác vuốt và chạm. Bản thân mục chỉ giữ tiêu điểm khi mục có văn bản, trạng thái hoặc thao tác riêng. Kích hoạt một phần văn bản bên trong mục sẽ kích hoạt mục đó. Tắt theo mặc định. Lệnh **Đặt tiêu điểm riêng cho văn bản bên trong mục**, trong danh mục **Điều hướng**, bật hoặc tắt chế độ cài đặt này và đọc "Đã bật Đặt tiêu điểm riêng cho văn bản bên trong mục" hoặc "Đã tắt Đặt tiêu điểm riêng cho văn bản bên trong mục".
+- **Đặt tiêu điểm riêng cho văn bản bên trong mục**: văn bản và trạng thái nào bên trong một mục có tiêu điểm riêng, để bạn có thể đến đó bằng thao tác vuốt và chạm. Kích hoạt một phần văn bản bên trong mục sẽ kích hoạt mục đó. Lệnh **Đặt tiêu điểm riêng cho văn bản bên trong mục**, trong danh mục **Điều hướng**, chuyển lần lượt qua các lựa chọn và đọc lựa chọn đã chọn.
+  - **Tắt**, mặc định: mục được đọc thành một.
+  - **Chỉ văn bản không có trong nhãn của mục**: một phần văn bản hoặc một trạng thái chỉ có tiêu điểm riêng khi mục chưa đọc nội dung đó, chẳng hạn như khi ứng dụng đặt cho mục một nhãn không có văn bản hiển thị trong mục. Khi so sánh, chữ hoa chữ thường, dấu câu và khoảng trắng được bỏ qua. Mục vẫn giữ tiêu điểm.
+  - **Luôn luôn**: mỗi phần văn bản và mỗi trạng thái có tiêu điểm riêng. Bản thân mục chỉ giữ tiêu điểm khi mục có văn bản, trạng thái hoặc thao tác riêng.
+- **Đặt tiêu điểm cho nút không có nhãn bên trong mục**: nút không có nhãn bên trong một mục khác, chẳng hạn như hình ảnh không có nhãn mà ứng dụng cho phép nhấn bên trong một hàng có thể nhấn, có tiêu điểm riêng, để bạn có thể đến đó bằng thao tác vuốt và chạm. Nút này được đọc như các nút không có nhãn khác, và có thể được đặt nhãn tùy chỉnh. Xem [](#scripts-labels). Tắt theo mặc định. Nút có nhãn bên trong mục luôn có tiêu điểm riêng.
 - **Chuyển sang thao tác trên bảng khi vào bảng**: **Hàng và cột** được chọn khi tiêu điểm vào một bảng. Tắt theo mặc định. Xem [](#reading-tables).
 - **Chế độ duyệt web thông minh** và **Ghi nhớ chế độ duyệt trong từng ứng dụng**: Xem [](#web).
 - **Bước thanh trượt** và **Bỏ qua các bước không thay đổi giá trị**, trong **Thanh trượt**: Xem [](#reading-sliders).

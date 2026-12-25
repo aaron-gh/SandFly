@@ -270,6 +270,7 @@
     <string name="script_builder_read">Organiser ce qui est lu</string>
     <plurals name="script_builder_read_parts">
         <item quantity="one">%1$d partie</item>
+        <item quantity="many">%1$d parties</item>
         <item quantity="other">%1$d parties</item>
     </plurals>
     <string name="script_builder_read_add">Ajouter une partie</string>
@@ -288,4 +289,10 @@
     <string name="script_builder_rule_for_row">Chaque ligne semblable à celle qui le contient</string>
     <string name="script_builder_rule_for_item_choice">Chaque élément semblable à l\'élément inspecté</string>
     <string name="script_builder_setting_command">Commande</string>
+    <string name="script_builder_recording_item_not_pressed">L\'élément de la règle n\'a pas été appuyé. Les appuis précédents ne sont pas enregistrés.</string>
+    <string name="script_builder_when_audio_connect">À la connexion d\'un appareil audio</string>
+    <string name="script_builder_when_audio_disconnect">À la déconnexion d\'un appareil audio</string>
+    <string name="script_builder_when_audio_connect_value">À la connexion d\'un appareil audio : %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">À la déconnexion d\'un appareil audio : %1$s</string>
+    <string name="script_builder_device_name">Nom de l\'appareil</string>
 </resources>

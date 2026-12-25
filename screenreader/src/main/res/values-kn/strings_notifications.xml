@@ -413,4 +413,5 @@
     <string name="notification_stream_notification">ಅಧಿಸೂಚನೆ ವಾಲ್ಯೂಮ್</string>
     <string name="notification_stream_alarm">ಅಲಾರಾಂ ವಾಲ್ಯೂಮ್</string>
     <string name="notification_history_tile_label">ಅಧಿಸೂಚನೆ ಇತಿಹಾಸ</string>
+    <string name="notification_summary_lock_screen_title">ಸ್ಕ್ರೀನ್ ಆನ್ ಆದಾಗ ಲಾಕ್ ಸ್ಕ್ರೀನ್ ನೋಟಿಫಿಕೇಶನ್‌ಗಳನ್ನು ಓದಿ</string>
 </resources>

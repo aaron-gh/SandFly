@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Isikrini siyabonakala</string>
     <string name="individual_sound_full_charge">Ibhethri ligcwele</string>
     <string name="individual_sound_emoji">I-Emoji</string>
+    <string name="individual_sound_unlock">Vula isikhiya</string>
+    <string name="individual_vibration_braille_space_or_cursor">Ikhibhodi ye-braille: isikhala noma ukuhambisa ikhesa</string>
+    <string name="individual_vibration_braille_delete">Ikhibhodi ye-braille: ukusula uhlamvu</string>
 </resources>

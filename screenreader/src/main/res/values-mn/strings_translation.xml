@@ -71,4 +71,5 @@
     <string name="translation_swapped"><xliff:g id="source" example="German">%1$s</xliff:g> хэлнээс <xliff:g id="target" example="English">%2$s</xliff:g> хэл рүү</string>
     <string name="translation_title">Орчуулга</string>
     <string name="translation_untranslated_none">Байхгүй</string>
+    <string name="translation_service_ml_kit">Төхөөрөмж дээр (ML Kit)</string>
 </resources>

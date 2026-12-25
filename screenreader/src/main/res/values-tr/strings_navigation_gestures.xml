@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Sonraki başlık 5</string>
   <string name="shortcut_previous_heading_6">Önceki başlık 6</string>
   <string name="shortcut_next_heading_6">Sonraki başlık 6</string>
+    <string name="shortcut_text_start">Metnin başı</string>
+    <string name="shortcut_text_end">Metnin sonu</string>
 </resources>

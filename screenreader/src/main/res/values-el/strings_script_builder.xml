@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">Κάθε σειρά όπως αυτή στην οποία βρίσκεται</string>
     <string name="script_builder_rule_for_item_choice">Κάθε στοιχείο όπως το στοιχείο που επιθεωρήθηκε</string>
     <string name="script_builder_setting_command">Εντολή</string>
+    <string name="script_builder_recording_item_not_pressed">Το στοιχείο του κανόνα δεν πατήθηκε. Τα πατήματα πριν από αυτό δεν εγγράφονται.</string>
+    <string name="script_builder_when_audio_connect">Όταν συνδέεται συσκευή ήχου</string>
+    <string name="script_builder_when_audio_disconnect">Όταν αποσυνδέεται συσκευή ήχου</string>
+    <string name="script_builder_when_audio_connect_value">Όταν συνδέεται συσκευή ήχου: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Όταν αποσυνδέεται συσκευή ήχου: %1$s</string>
+    <string name="script_builder_device_name">Όνομα συσκευής</string>
 </resources>

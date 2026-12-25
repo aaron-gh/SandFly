@@ -268,4 +268,13 @@
         <item quantity="one">%dଟି ସ୍ୱତଃପୂରଣ ପରାମର୍ଶ</item>
         <item quantity="other">%dଟି ସ୍ୱତଃପୂରଣ ପରାମର୍ଶ</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">ଶବ୍ଦ ପରାମର୍ଶ</string>
+    <string name="title_pref_braille_next_word_suggestions">ପରବର୍ତ୍ତୀ ଶବ୍ଦ ପରାମର୍ଶ</string>
+    <string name="title_pref_ignored_edges">ଅଣଦେଖା ଧାର</string>
+    <string name="title_pref_ignored_edge_top">ଉପର ଧାର</string>
+    <string name="title_pref_ignored_edge_bottom">ତଳ ଧାର</string>
+    <string name="title_pref_ignored_edge_left">ବାମ ଧାର</string>
+    <string name="title_pref_ignored_edge_right">ଡାହାଣ ଧାର</string>
+    <string name="value_ignored_edge_off">ବନ୍ଦ</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> ସେ.ମି.</string>
 </resources>

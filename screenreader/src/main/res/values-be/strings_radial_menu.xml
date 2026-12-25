@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Скасаваць</string>
     <string name="radial_menu_closed">Меню закрыта</string>
     <string name="hint_radial_menu">Дакраніцеся да сярэдзіны экрана і правядзіце пальцам да пункта, затым адпусціце, каб выбраць яго. Каб закрыць, адпусціце палец пасярэдзіне.</string>
+    <string name="hint_radial_menu_at_touch">Дакраніцеся там, дзе адкрылася меню, правядзіце да пункта і адпусціце палец, каб выбраць яго. Адпусціце палец у цэнтры, каб закрыць меню.</string>
 </resources>

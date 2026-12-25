@@ -20,4 +20,5 @@
     <string name="update_ready_title">SandFly আপডেট ডাউনলোড হয়েছে</string>
     <string name="update_ready_text">ইনস্টল করতে আলতো চাপুন।</string>
     <string name="update_download_failed">আপডেট ডাউনলোড করা যায়নি</string>
+    <string name="title_pref_auto_install_updates">অটোমেটিক আপডেট ইনস্টল করুন</string>
 </resources>

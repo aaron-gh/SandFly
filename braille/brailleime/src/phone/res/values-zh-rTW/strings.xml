@@ -267,4 +267,13 @@
     <plurals name="field_suggestions_announcement">
         <item quantity="other">%d 個自動完成建議</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">字詞建議</string>
+    <string name="title_pref_braille_next_word_suggestions">下一個字詞建議</string>
+    <string name="title_pref_ignored_edges">忽略的邊緣</string>
+    <string name="title_pref_ignored_edge_top">頂部邊緣</string>
+    <string name="title_pref_ignored_edge_bottom">底部邊緣</string>
+    <string name="title_pref_ignored_edge_left">左邊緣</string>
+    <string name="title_pref_ignored_edge_right">右邊緣</string>
+    <string name="value_ignored_edge_off">關閉</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> 公分</string>
 </resources>

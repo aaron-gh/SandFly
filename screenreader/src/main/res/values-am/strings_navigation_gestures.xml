@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">ቀጣይ ርዕስ 5</string>
   <string name="shortcut_previous_heading_6">ቀዳሚ ርዕስ 6</string>
   <string name="shortcut_next_heading_6">ቀጣይ ርዕስ 6</string>
+    <string name="shortcut_text_start">የጽሑፍ መጀመሪያ</string>
+    <string name="shortcut_text_end">የጽሑፍ መጨረሻ</string>
 </resources>

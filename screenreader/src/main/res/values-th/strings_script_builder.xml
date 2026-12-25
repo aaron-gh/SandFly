@@ -275,4 +275,10 @@
     <string name="script_builder_rule_for_row">แต่ละแถวที่คล้ายกับแถวที่รายการนี้อยู่</string>
     <string name="script_builder_rule_for_item_choice">แต่ละรายการที่คล้ายกับรายการที่ตรวจสอบ</string>
     <string name="script_builder_setting_command">คำสั่ง</string>
+    <string name="script_builder_recording_item_not_pressed">ไม่ได้กดรายการของกฎ การกดก่อนหน้านั้นจะไม่ได้รับการบันทึก</string>
+    <string name="script_builder_when_audio_connect">เมื่ออุปกรณ์เสียงเชื่อมต่อ</string>
+    <string name="script_builder_when_audio_disconnect">เมื่ออุปกรณ์เสียงตัดการเชื่อมต่อ</string>
+    <string name="script_builder_when_audio_connect_value">เมื่ออุปกรณ์เสียงเชื่อมต่อ: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">เมื่ออุปกรณ์เสียงตัดการเชื่อมต่อ: %1$s</string>
+    <string name="script_builder_device_name">ชื่ออุปกรณ์</string>
 </resources>

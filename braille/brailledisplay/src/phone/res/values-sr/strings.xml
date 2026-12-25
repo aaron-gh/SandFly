@@ -348,4 +348,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Брајева азбука на екрану је искључена</string>
     <string name="pref_secondary_output_code_title">Секундарна табела Брајевог писма</string>
     <string name="pref_secondary_output_code_none">Ништа</string>
+    <string name="bd_preference_key_learning_mode_title">Вежбање команди Брајевог екрана</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Научите команде доступне на Брајевом екрану</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Повежите Брајев екран да бисте научили команде</string>
+    <string name="bd_learning_mode_instructions">Притисните тастер Брајевог екрана да бисте сазнали његову функцију. Притисните Control и W или Escape да бисте изашли.</string>
+    <string name="bd_learning_mode_outro_message">Заустављање режима учења</string>
+    <string name="bd_learning_mode_no_display_found">Брајев екран није пронађен, режим учења се зауставља. Повежите Брајев екран и поново покрените режим учења.</string>
+    <string name="display_access_channel">Апликације које користе Брајев екран</string>
+    <string name="display_access_ask_title">Желите да дозволите апликацији <xliff:g id="app" example="LinDeck">%1$s</xliff:g> да користи Брајев екран?</string>
+    <string name="display_access_ask_text">SandFly задржава екран док то не дозволите.</string>
+    <string name="display_access_warning">Док <xliff:g id="app" example="LinDeck">%1$s</xliff:g> користи Брајев екран, добија сваки тастер притиснут на екрану, укључујући оно што куцате, и приказује шта изабере на ћелијама. SandFly тада не користи екран. Дозволите само апликације којима верујете.</string>
+    <string name="display_access_allow">Дозволи</string>
+    <string name="display_access_deny">Не дозволи</string>
+    <string name="display_access_apps_title">Апликације које користе Брајев екран</string>
+    <string name="display_access_apps_summary">Апликације којима дозволите могу да користе Брајев екран са сопственим BRLTTY-јем. Док га једна користи, SandFly не користи екран, а апликација добија сваки тастер притиснут на њему.</string>
+    <string name="display_access_apps_none">Ниједна апликација не може да користи Брајев екран.</string>
+    <string name="pref_bd_math_code_title">Брајев код за математику</string>
+    <string name="pref_bd_latex_as_math_title">Приказуј LaTeX као математику</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB техничка нотација</string>
+    <string name="pref_bd_following_items_title">Приказуј следеће ставке на вишередним екранима</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad графичка површина</string>
+    <string name="pref_bd_graphic_area_text_title">Текст</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Слика фокусиране ставке</string>
 </resources>

@@ -268,4 +268,13 @@
         <item quantity="one">%d ऑटोकंप्लीट सूचना</item>
         <item quantity="other">%d ऑटोकंप्लीट सूचना</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">शब्द सूचना</string>
+    <string name="title_pref_braille_next_word_suggestions">पुढील शब्द सूचना</string>
+    <string name="title_pref_ignored_edges">दुर्लक्षित काठ</string>
+    <string name="title_pref_ignored_edge_top">वरचा काठ</string>
+    <string name="title_pref_ignored_edge_bottom">खालचा काठ</string>
+    <string name="title_pref_ignored_edge_left">डावा काठ</string>
+    <string name="title_pref_ignored_edge_right">उजवा काठ</string>
+    <string name="value_ignored_edge_off">बंद</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> सेमी</string>
 </resources>

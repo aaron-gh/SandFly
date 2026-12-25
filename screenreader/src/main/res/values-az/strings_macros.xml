@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">Ekrandakı siyahı</string>
     <string name="macro_insert_value">Dəyər daxil edin</string>
     <string name="macro_value_clipboard">Mübadilə buferi</string>
+    <string name="macro_do_ask_ai">AI-dan soruşun</string>
+    <string name="macro_add_folder">Qovluq əlavə edin</string>
+    <string name="macro_folders">Qovluqlar</string>
+    <string name="macro_folder">Qovluq</string>
+    <string name="macro_no_folder">Qovluq yoxdur</string>
+    <string name="macro_delete_folder">Qovluğu silin</string>
+    <string name="macro_folder_menu_show_as">Menyunun göstərmə forması</string>
+    <string name="macro_delete_folder_confirm"><xliff:g id="name" example="Messages">%1$s</xliff:g> qovluğu silinsin? Onun makroları qovluqdan çıxarılacaq.</string>
+    <string name="macro_silent_stop">“Tapılmadı” və ya “Vaxt bitdi” olduqda səssiz dayandırın</string>
+    <string name="macro_folders_full">Əlavə edilmədi: <xliff:g id="count" example="1000">%1$d</xliff:g> qovluq var</string>
+    <string name="macro_folder_command">Makro qovluğu <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Makro qovluğu <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Audio cihaz qoşulduqda icra edin</string>
+    <string name="macro_on_disconnect">Audio cihaz ayrıldıqda icra edin</string>
+    <string name="macro_value_audio">Qoşulu audio cihazlar</string>
 </resources>

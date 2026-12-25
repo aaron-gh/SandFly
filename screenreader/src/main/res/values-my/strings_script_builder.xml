@@ -275,4 +275,10 @@
     <string name="script_builder_rule_for_row">၎င်းရှိသော အတန်းနှင့် တူသော အတန်းတိုင်း</string>
     <string name="script_builder_rule_for_item_choice">စစ်ဆေးထားသော အရာနှင့် တူသော အရာတိုင်း</string>
     <string name="script_builder_setting_command">ကွန်မန်း</string>
+    <string name="script_builder_recording_item_not_pressed">စည်းကမ်းတွင် ဖော်ပြသော အရာကို မနှိပ်ခဲ့ပါ။ ၎င်းမတိုင်မီ နှိပ်ချက်များကို မှတ်တမ်းမတင်ပါ။</string>
+    <string name="script_builder_when_audio_connect">အသံကိရိယာ ချိတ်ဆက်သည့်အခါ</string>
+    <string name="script_builder_when_audio_disconnect">အသံကိရိယာ ချိတ်ဆက်မှု ပြတ်သည့်အခါ</string>
+    <string name="script_builder_when_audio_connect_value">အသံကိရိယာ ချိတ်ဆက်သည့်အခါ- %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">အသံကိရိယာ ချိတ်ဆက်မှု ပြတ်သည့်အခါ- %1$s</string>
+    <string name="script_builder_device_name">စက်အမည်</string>
 </resources>

@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">স্ক্রিনে ব্রেইল আউটপুট বন্ধ করা হয়েছে</string>
     <string name="pref_secondary_output_code_title">সেকেন্ডারি ব্রেইল টেবিল</string>
     <string name="pref_secondary_output_code_none">কোনওটিই নয়</string>
+    <string name="bd_preference_key_learning_mode_title">ব্রেইল ডিসপ্লের কমান্ড অনুশীলন করুন</string>
+    <string name="bd_preference_key_learning_mode_summary_active">আপনার ব্রেইল ডিসপ্লেতে উপলভ্য কমান্ড শিখুন</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">কমান্ড শিখতে একটি ব্রেইল ডিসপ্লে কানেক্ট করুন</string>
+    <string name="bd_learning_mode_instructions">কোনও রিফ্রেশযোগ্য ব্রেইল কী-এর কাজ জানতে সেটি প্রেস করুন। বেরিয়ে যেতে control-এর সাথে w বা escape প্রেস করুন।</string>
+    <string name="bd_learning_mode_outro_message">শেখার মোড বন্ধ হচ্ছে</string>
+    <string name="bd_learning_mode_no_display_found">কোনও ডিসপ্লে পাওয়া যায়নি, শেখার মোড বন্ধ হচ্ছে। ব্রেইল ডিসপ্লে কানেক্ট করে আবার শেখার মোড চালু করুন।</string>
+    <string name="display_access_channel">যেসব অ্যাপ ব্রেইল ডিসপ্লে ব্যবহার করে</string>
+    <string name="display_access_ask_title"><xliff:g id="app" example="LinDeck">%1$s</xliff:g>-কে আপনার ব্রেইল ডিসপ্লে ব্যবহার করতে দেবেন?</string>
+    <string name="display_access_ask_text">আপনি অনুমতি না দেওয়া পর্যন্ত SandFly ডিসপ্লেটি ব্যবহার করে।</string>
+    <string name="display_access_warning"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> ব্রেইল ডিসপ্লে ব্যবহার করার সময় ডিসপ্লেতে প্রেস করা প্রতিটি কী পায়, আপনি যা টাইপ করেন তা সহ, এবং সেলে নিজের বেছে নেওয়া জিনিস দেখায়। তখন SandFly ডিসপ্লে ব্যবহার করে না। শুধু বিশ্বস্ত অ্যাপকে অনুমতি দিন।</string>
+    <string name="display_access_allow">অনুমতি দিন</string>
+    <string name="display_access_deny">অনুমতি দেবেন না</string>
+    <string name="display_access_apps_title">যেসব অ্যাপ ব্রেইল ডিসপ্লে ব্যবহার করে</string>
+    <string name="display_access_apps_summary">আপনি যেসব অ্যাপকে অনুমতি দেন, সেগুলি নিজস্ব BRLTTY দিয়ে ব্রেইল ডিসপ্লে ব্যবহার করতে পারে। কোনও অ্যাপ ব্যবহার করার সময় SandFly ডিসপ্লে ব্যবহার করে না, এবং অ্যাপটি ডিসপ্লেতে প্রেস করা প্রতিটি কী পায়।</string>
+    <string name="display_access_apps_none">কোনও অ্যাপ ব্রেইল ডিসপ্লে ব্যবহার করতে পারে না।</string>
+    <string name="pref_bd_math_code_title">গণিতের ব্রেইল কোড</string>
+    <string name="pref_bd_latex_as_math_title">LaTeX গণিত হিসেবে দেখান</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB টেকনিক্যাল</string>
+    <string name="pref_bd_following_items_title">মাল্টি-লাইন ডিসপ্লেতে পরের আইটেম দেখান</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad গ্রাফিক এলাকা</string>
+    <string name="pref_bd_graphic_area_text_title">টেক্সট</string>
+    <string name="pref_bd_graphic_area_focused_image_title">ফোকাস করা আইটেমের ছবি</string>
 </resources>

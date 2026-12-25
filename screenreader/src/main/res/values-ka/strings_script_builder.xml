@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">ყოველი მწკრივი, მისი მწკრივის მსგავსი</string>
     <string name="script_builder_rule_for_item_choice">შემოწმებული ერთეულის მსგავსი ყოველი ერთეული</string>
     <string name="script_builder_setting_command">ბრძანება</string>
+    <string name="script_builder_recording_item_not_pressed">წესის ერთეულს არ დააჭირეს. მანამდე შესრულებული დაჭერები არ ჩაიწერება.</string>
+    <string name="script_builder_when_audio_connect">როცა აუდიო მოწყობილობა უკავშირდება</string>
+    <string name="script_builder_when_audio_disconnect">როცა აუდიო მოწყობილობა ითიშება</string>
+    <string name="script_builder_when_audio_connect_value">როცა აუდიო მოწყობილობა უკავშირდება: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">როცა აუდიო მოწყობილობა ითიშება: %1$s</string>
+    <string name="script_builder_device_name">მოწყობილობის სახელი</string>
 </resources>

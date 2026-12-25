@@ -83,4 +83,10 @@
     <string name="report_notification_reply">Resposta a <xliff:g id="title" example="Focus skips a row">%1$s</xliff:g></string>
     <string name="report_notification_status"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>: <xliff:g id="status" example="Closed, completed">%2$s</xliff:g></string>
     <string name="title_pref_privacy_policy">Política de Privacidade</string>
+    <string name="title_pref_share_log">Partilhar registo</string>
+    <string name="share_log_note">O registo pode conter texto do ecrã e texto escrito.</string>
+    <string name="share_log_preparing">A preparar o registo</string>
+    <string name="share_log_failed">Registo não partilhado.</string>
+    <string name="problem_report_missing_title">Introduza um título.</string>
+    <string name="problem_report_missing_description">Introduza uma descrição.</string>
 </resources>

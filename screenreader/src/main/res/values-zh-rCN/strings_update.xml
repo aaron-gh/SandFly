@@ -37,4 +37,5 @@
     <string name="update_ready_title">SandFly 更新已下载</string>
     <string name="update_ready_text">点击即可安装。</string>
     <string name="update_download_failed">无法下载更新</string>
+    <string name="title_pref_auto_install_updates">自动安装更新</string>
 </resources>

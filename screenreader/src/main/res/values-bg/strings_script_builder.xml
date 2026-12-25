@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">Всеки ред като този, в който се намира</string>
     <string name="script_builder_rule_for_item_choice">Всеки елемент като проверения елемент</string>
     <string name="script_builder_setting_command">Команда</string>
+    <string name="script_builder_recording_item_not_pressed">Елементът от правилото не беше натиснат. Натисканията преди него не се записват.</string>
+    <string name="script_builder_when_audio_connect">Когато се свърже аудиоустройство</string>
+    <string name="script_builder_when_audio_disconnect">Когато се прекрати връзката с аудиоустройство</string>
+    <string name="script_builder_when_audio_connect_value">Когато се свърже аудиоустройство: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Когато се прекрати връзката с аудиоустройство: %1$s</string>
+    <string name="script_builder_device_name">Име на устройството</string>
 </resources>

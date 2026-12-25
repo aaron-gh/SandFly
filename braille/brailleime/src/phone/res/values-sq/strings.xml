@@ -268,4 +268,13 @@
         <item quantity="one">%d sugjerim i plotësimit automatik</item>
         <item quantity="other">%d sugjerime të plotësimit automatik</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Sugjerimet e fjalëve</string>
+    <string name="title_pref_braille_next_word_suggestions">Sugjerimet e fjalës së radhës</string>
+    <string name="title_pref_ignored_edges">Buzët e shpërfillura</string>
+    <string name="title_pref_ignored_edge_top">Buza e sipërme</string>
+    <string name="title_pref_ignored_edge_bottom">Buza e poshtme</string>
+    <string name="title_pref_ignored_edge_left">Buza e majtë</string>
+    <string name="title_pref_ignored_edge_right">Buza e djathtë</string>
+    <string name="value_ignored_edge_off">Joaktiv</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

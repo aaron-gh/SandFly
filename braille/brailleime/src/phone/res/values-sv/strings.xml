@@ -268,4 +268,13 @@
         <item quantity="one">%d förslag för autokomplettering</item>
         <item quantity="other">%d förslag för autokomplettering</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Ordförslag</string>
+    <string name="title_pref_braille_next_word_suggestions">Förslag på nästa ord</string>
+    <string name="title_pref_ignored_edges">Ignorerade kanter</string>
+    <string name="title_pref_ignored_edge_top">Övre kant</string>
+    <string name="title_pref_ignored_edge_bottom">Nedre kant</string>
+    <string name="title_pref_ignored_edge_left">Vänster kant</string>
+    <string name="title_pref_ignored_edge_right">Höger kant</string>
+    <string name="value_ignored_edge_off">Av</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

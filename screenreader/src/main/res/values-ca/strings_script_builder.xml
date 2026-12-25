@@ -92,6 +92,7 @@
     <string name="script_builder_add_trigger">Afegeix un activador</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d pas</item>
+        <item quantity="many">%1$d passos</item>
         <item quantity="other">%1$d passos</item>
     </plurals>
     <string name="script_builder_when_focus">Quan el focus es mou a un element</string>
@@ -108,6 +109,7 @@
     <string name="script_builder_extra_permissions">Permisos addicionals</string>
     <plurals name="script_builder_code_lines">
         <item quantity="one">%1$d línia</item>
+        <item quantity="many">%1$d línies</item>
         <item quantity="other">%1$d línies</item>
     </plurals>
     <string name="script_builder_problem_item">defineix l\'element</string>
@@ -211,6 +213,7 @@
     <string name="script_builder_no">No</string>
     <plurals name="script_builder_when_every_value">
         <item quantity="one">Cada minut</item>
+        <item quantity="many">Cada %1$d minuts</item>
         <item quantity="other">Cada %1$d minuts</item>
     </plurals>
     <string name="script_builder_has_depth">Nivells cap avall</string>
@@ -267,6 +270,7 @@
     <string name="script_builder_read">Organitza el que es llegeix</string>
     <plurals name="script_builder_read_parts">
         <item quantity="one">%1$d part</item>
+        <item quantity="many">%1$d parts</item>
         <item quantity="other">%1$d parts</item>
     </plurals>
     <string name="script_builder_read_add">Afegeix una part</string>
@@ -285,4 +289,10 @@
     <string name="script_builder_rule_for_row">Cada fila com la que el conté</string>
     <string name="script_builder_rule_for_item_choice">Cada element com l\'element inspeccionat</string>
     <string name="script_builder_setting_command">Ordre</string>
+    <string name="script_builder_recording_item_not_pressed">No s\'ha premut l\'element de la regla. Les pulsacions anteriors no es graven.</string>
+    <string name="script_builder_when_audio_connect">Quan es connecta un dispositiu d\'àudio</string>
+    <string name="script_builder_when_audio_disconnect">Quan es desconnecta un dispositiu d\'àudio</string>
+    <string name="script_builder_when_audio_connect_value">Quan es connecta un dispositiu d\'àudio: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Quan es desconnecta un dispositiu d\'àudio: %1$s</string>
+    <string name="script_builder_device_name">Nom del dispositiu</string>
 </resources>

@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">Touch-Geste für Schnellaufgaben auswählen</string>
     <string name="command_no_quick_tasks">Keine Touch-Gesten für Schnellaufgaben</string>
     <string name="command_remove_quick_task">Aus Schnellaufgaben entfernen</string>
+    <string name="commands_category_item_swipes">Wischgesten auf Element</string>
+    <string name="shortcut_add_macro_for_app">Makro für diese App hinzufügen</string>
+    <string name="title_pref_item_gestures">Gesten auf Elementen</string>
+    <string name="title_pref_gesture_order">Reihenfolge der Gesten</string>
+    <string name="shortcut_item_gestures_for_item">Gesten für dieses Element</string>
+    <string name="item_gestures_add_rule">Regel hinzufügen</string>
+    <string name="item_gestures_applies_when">Gilt, wenn</string>
+    <string name="item_gestures_delete_rule">Regel löschen</string>
+    <string name="item_gestures_new_name">Regel <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">Anzeigen als</string>
+    <string name="list_grid_columns_automatic">Automatisch</string>
 </resources>

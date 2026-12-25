@@ -133,6 +133,30 @@ Kies een aangepaste spraakopdracht voor **Zin wijzigen**, **Commando wijzigen** 
 
 Een aangepaste spraakopdracht kan elke opdracht uitvoeren, inclusief een macro of een aangepast menu. Om meerdere stappen vanuit één zin uit te voeren, maak je een macro en geef je de macro een zin. Zie [](#macros).
 
+### Niet begrepen zinnen {#voice-commands-not-understood}
+
+SandFly telt de spraakopdrachten die het niet begrijpt. Een zin die drie keer niet wordt begrepen, komt in de lijst onder **Spraakopdrachten** > **Niet begrepen zinnen**, en SandFly zegt "Toegevoegd aan Niet begrepen zinnen".
+
+Een zin uit de lijst een aangepaste spraakopdracht maken:
+
+1. Kies **Spraakopdrachten** in Instellingen voor SandFly.
+2. Kies de zin onder **Niet begrepen zinnen**.
+3. Kies **Spraakopdracht toevoegen**.
+4. Kies een categorie, en dan de opdracht.
+
+De zin verdwijnt uit de lijst. **Verwijderen** haalt een zin uit de lijst zonder spraakopdracht.
+
+Zinnen worden geteld zoals aangepaste spraakopdrachten worden vergeleken: hoofdletters, interpunctie en woorden zoals "alsjeblieft" aan het begin of einde maken niet uit. Alleen een hele spraakopdracht telt, geen deel van een reeks gekoppelde opdrachten. Niet geteld worden:
+
+- Spraakopdrachten die je zegt terwijl een wachtwoordveld invoerfocus heeft.
+- Zinnen die beginnen met "typ", "schrijf" of "voer".
+- Zinnen langer dan 200 tekens.
+- Opdrachten die je zegt tijdens spraakbewerking.
+
+Een telling wordt vergeten 7 dagen nadat de zin voor het laatst niet werd begrepen, en een zin in de lijst na 30 dagen. SandFly bewaart maximaal 50 zinnen. De zinnen blijven op het apparaat en staan niet in instellingenbestanden of instellingenprofielen.
+
+**Niet begrepen zinnen opslaan** zet het tellen aan of uit. Standaard aan. Als je het uitzet, worden de tellingen en de lijst verwijderd.
+
 ### Talen {#voice-commands-languages}
 
 Spraakopdrachten gebruiken de taal van het apparaat. De zinnen van de oorspronkelijke spraakopdrachten, de zinspatronen en de verbindingswoorden worden met SandFly vertaald, en opdrachtnamen worden gelezen in de taal waarin SandFly ze toont. De zinnen in [](#appendix-voice-commands) zijn de Engelse.

@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Brailleoutput på skærmen fra</string>
     <string name="pref_secondary_output_code_title">Sekundær brailletabel</string>
     <string name="pref_secondary_output_code_none">Ingen</string>
+    <string name="bd_preference_key_learning_mode_title">Øv kommandoer til brailleskærm</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Lær de kommandoer, der er tilgængelige på din brailleskærm</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Tilslut en brailleskærm for at lære kommandoer</string>
+    <string name="bd_learning_mode_instructions">Tryk på en tast på brailleskærmen for at lære dens funktion. Tryk på Ctrl + W eller Escape for at afslutte.</string>
+    <string name="bd_learning_mode_outro_message">Stopper læringstilstand</string>
+    <string name="bd_learning_mode_no_display_found">Ingen brailleskærm fundet. Læringstilstand stoppes. Tilslut en brailleskærm, og start læringstilstand igen.</string>
+    <string name="display_access_channel">Apps, der bruger brailleskærmen</string>
+    <string name="display_access_ask_title">Vil du tillade, at <xliff:g id="app" example="LinDeck">%1$s</xliff:g> bruger din brailleskærm?</string>
+    <string name="display_access_ask_text">SandFly beholder skærmen, indtil du giver tilladelse.</string>
+    <string name="display_access_warning">Mens <xliff:g id="app" example="LinDeck">%1$s</xliff:g> bruger brailleskærmen, modtager appen alle taster, der trykkes på skærmen, også det, du skriver, og viser det, den vælger, i cellerne. SandFly bruger ikke skærmen imens. Tillad kun apps, du har tillid til.</string>
+    <string name="display_access_allow">Tillad</string>
+    <string name="display_access_deny">Tillad ikke</string>
+    <string name="display_access_apps_title">Apps, der bruger brailleskærmen</string>
+    <string name="display_access_apps_summary">Apps, du giver tilladelse, kan bruge brailleskærmen med deres egen BRLTTY. Mens en app gør det, bruger SandFly ikke skærmen, og appen modtager alle taster, der trykkes på den.</string>
+    <string name="display_access_apps_none">Ingen apps kan bruge brailleskærmen.</string>
+    <string name="pref_bd_math_code_title">Braillekode til matematik</string>
+    <string name="pref_bd_latex_as_math_title">Vis LaTeX som matematik</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB teknisk</string>
+    <string name="pref_bd_following_items_title">Vis efterfølgende elementer på flerlinjede skærme</string>
+    <string name="pref_bd_graphic_area_title">Grafikområde på Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Tekst</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Billede af elementet i fokus</string>
 </resources>

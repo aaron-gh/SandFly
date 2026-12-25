@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Khansela</string>
     <string name="radial_menu_closed">Imenyu ivaliwe</string>
     <string name="hint_radial_menu">Thinta maphakathi nesikrini bese uslayida uye entweni, bese uphakamisa umunwe ukuze uyikhethe. Phakamisa umunwe phakathi ukuze uvale.</string>
+    <string name="hint_radial_menu_at_touch">Thinta lapho imenyu ivuleke khona bese ushelelisa ubheke entweni, bese uphakamisa ukuze uyikhethe. Phakamisa maphakathi ukuze uvale.</string>
 </resources>

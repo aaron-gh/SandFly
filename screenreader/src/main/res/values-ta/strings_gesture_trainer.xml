@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">தேய்த்தல்கள்</string>
     <string name="gesture_trainer_try_gesture">சைகையை முயற்சி செய்</string>
     <string name="gesture_trainer_advice_tap_hold">கடைசித் தட்டலில் விரல்கள் மிக விரைவில் எடுக்கப்படுகின்றன. குறுகிய <xliff:g id="setting">%1$s</xliff:g> குறுகிய பிடிப்பை அனுமதிக்கும்.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">விரல்கள் திரையின் இரண்டு பாதிகளிலும் தட்டின.</string>
+    <string name="gesture_trainer_group_hold_zones">பாதியில் அல்லது காலாண்டில் அழுத்திப் பிடித்து, பிறகு சைகை</string>
+    <string name="gesture_trainer_zone_top_half">மேல் பாதி</string>
+    <string name="gesture_trainer_zone_bottom_half">கீழ் பாதி</string>
+    <string name="gesture_trainer_zone_left_half">இடது பாதி</string>
+    <string name="gesture_trainer_zone_right_half">வலது பாதி</string>
+    <string name="gesture_trainer_zone_top_left_quarter">மேல் இடது காலாண்டு</string>
+    <string name="gesture_trainer_zone_top_right_quarter">மேல் வலது காலாண்டு</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">கீழ் இடது காலாண்டு</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">கீழ் வலது காலாண்டு</string>
+    <string name="gesture_trainer_how_hold_start">ஒரு விரலை விளிம்புகளிலிருந்து விலகி திரையில் வைத்து, அசையாமல் பிடியுங்கள். குறைந்தது <xliff:g id="ms">%1$d</xliff:g> மி.வி-க்குப் பிறகு, அது திரையில் இருக்கும்போதே, சைகையின் மீதியைப் பிற விரல்களால் செய்யுங்கள்.</string>
+    <string name="gesture_trainer_how_hold_start_zone">ஒரு விரலைத் திரையின் <xliff:g id="zone">%1$s</xliff:g> பகுதியில், விளிம்புகளிலிருந்து விலகி வைத்து, அசையாமல் பிடியுங்கள். குறைந்தது <xliff:g id="ms">%2$d</xliff:g> மி.வி-க்குப் பிறகு, அது திரையில் இருக்கும்போதே, சைகையின் மீதியைப் பிற விரல்களால் செய்யுங்கள்.</string>
+    <string name="gesture_trainer_how_hold_end">பிடித்திருக்கும் விரலைக் கடைசியாக எடுங்கள்.</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g> நேர்கோட்டில் குறைந்தது <xliff:g id="mm">%3$d</xliff:g> மி.மீ <xliff:g id="direction">%2$s</xliff:g> நகர்த்தி, பின்னர் விரலை எடுங்கள்.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g> சுமார் 2 செ.மீ <xliff:g id="first">%2$s</xliff:g> நகர்த்துங்கள், பின்னர் விரலை எடுக்காமல் சுமார் 2 செ.மீ நேராக <xliff:g id="second">%3$s</xliff:g> திரும்பி, விரலை எடுங்கள்.</string>
+    <string name="gesture_trainer_how_hold_edge">ஒரு விரலால், <xliff:g id="edge">%1$s</xliff:g> அருகில், அதிலிருந்து அதிகபட்சம் <xliff:g id="edge_width">%2$d</xliff:g> மி.மீ-க்குள் தொடங்கி, திரைக்குள் குறைந்தது <xliff:g id="mm">%4$d</xliff:g> மி.மீ <xliff:g id="direction">%3$s</xliff:g> நகர்த்தி, பின்னர் விரலை எடுங்கள்.</string>
+    <string name="gesture_trainer_how_hold_along">ஒரு விரலால், <xliff:g id="edge">%1$s</xliff:g> அருகில், அதிலிருந்து அதிகபட்சம் <xliff:g id="edge_width">%2$d</xliff:g> மி.மீ-க்குள் தொடங்கி, அதன் வழியே குறைந்தது <xliff:g id="mm">%4$d</xliff:g> மி.மீ <xliff:g id="direction">%3$s</xliff:g> நகர்த்தி, பின்னர் விரலை எடுங்கள்.</string>
+    <string name="gesture_trainer_how_hold_corner">ஒரு விரலால் திரையின் <xliff:g id="corner">%2$s</xliff:g> மூலையில், இரு விளிம்புகளிலிருந்தும் <xliff:g id="size">%3$d</xliff:g> மி.மீ-க்கு மேல் இல்லாமல், <xliff:g id="taps">%1$s</xliff:g> தட்டி, விரைவாக விரலை எடுங்கள்.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">பிடித்த விரலுக்கு <xliff:g id="ms">%1$d</xliff:g> மி.வி பிறகு பிற விரல்கள் திரையைத் தொட்டன; பிடித்த விரல் முதலில் குறைந்தது <xliff:g id="limit">%2$d</xliff:g> மி.வி திரையில் இருக்க வேண்டும்.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">முதல் விரலை வைத்து, பிற விரல்கள் திரையைத் தொடுவதற்கு முன் சிறிது நேரம் காத்திருங்கள்.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">பிற விரல்கள் சைகையை முடிப்பதற்கு முன் பிடித்த விரல் எடுக்கப்பட்டது.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">பிற விரல்கள் முழுச் சைகையையும் செய்து எடுக்கப்படும் வரை முதல் விரலைத் திரையில் வைத்திருங்கள்.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">பிடித்த விரலைத் தவிர பிற விரல்கள்: <xliff:g id="wanted">%2$d</xliff:g>-க்குப் பதிலாக <xliff:g id="fingers">%1$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">பிடித்த விரல் <xliff:g id="zone">%1$s</xliff:g> பகுதியில் இருந்தது; இந்தப் பயிற்சியில் அதை <xliff:g id="wanted">%2$s</xliff:g> பகுதியில் பிடிக்க வேண்டும்.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">பயிற்சி குறிப்பிடும் பாதி அல்லது காலாண்டுக்குள் நன்றாக, திரையின் நடுப்பகுதியிலிருந்து விலகி, பிடிக்கும் விரலை வையுங்கள்.</string>
+    <string name="gesture_trainer_measure_hold_first">பிற விரல்களுக்கு <xliff:g id="ms">%1$d</xliff:g> மி.வி முன் பிடித்த விரல் வைக்கப்பட்டது</string>
 </resources>

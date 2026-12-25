@@ -268,4 +268,13 @@
         <item quantity="one">%d автотолтыру ұсынысы</item>
         <item quantity="other">%d автотолтыру ұсынысы</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Сөз ұсыныстары</string>
+    <string name="title_pref_braille_next_word_suggestions">Келесі сөз ұсыныстары</string>
+    <string name="title_pref_ignored_edges">Еленбейтін жиектер</string>
+    <string name="title_pref_ignored_edge_top">Жоғарғы жиек</string>
+    <string name="title_pref_ignored_edge_bottom">Төменгі жиек</string>
+    <string name="title_pref_ignored_edge_left">Сол жақ жиек</string>
+    <string name="title_pref_ignored_edge_right">Оң жақ жиек</string>
+    <string name="value_ignored_edge_off">Өшірулі</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> см</string>
 </resources>

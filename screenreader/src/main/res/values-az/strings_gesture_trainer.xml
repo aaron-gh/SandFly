@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Silmələr</string>
     <string name="gesture_trainer_try_gesture">Jesti sınayın</string>
     <string name="gesture_trainer_advice_tap_hold">Barmaqlar son toxunuşda çox tez qalxır. Daha qısa <xliff:g id="setting">%1$s</xliff:g> daha qısa saxlamaya imkan verir.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Barmaqlar ekranın hər iki yarısına toxundu.</string>
+    <string name="gesture_trainer_group_hold_zones">Yarıda və ya dörddəbirdə barmağı saxlayın, sonra jest</string>
+    <string name="gesture_trainer_zone_top_half">yuxarı yarıda</string>
+    <string name="gesture_trainer_zone_bottom_half">aşağı yarıda</string>
+    <string name="gesture_trainer_zone_left_half">sol yarıda</string>
+    <string name="gesture_trainer_zone_right_half">sağ yarıda</string>
+    <string name="gesture_trainer_zone_top_left_quarter">yuxarı sol dörddəbirdə</string>
+    <string name="gesture_trainer_zone_top_right_quarter">yuxarı sağ dörddəbirdə</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">aşağı sol dörddəbirdə</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">aşağı sağ dörddəbirdə</string>
+    <string name="gesture_trainer_how_hold_start">Bir barmağı ekranda, kənarlardan uzaqda qoyun və hərəkətsiz saxlayın. Ən azı <xliff:g id="ms">%1$d</xliff:g> ms sonra, barmaq ekranda qalarkən, jestin qalan hissəsini digər barmaqlarla edin.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Bir barmağı ekranda, <xliff:g id="zone">%1$s</xliff:g>, kənarlardan uzaqda qoyun və hərəkətsiz saxlayın. Ən azı <xliff:g id="ms">%2$d</xliff:g> ms sonra, barmaq ekranda qalarkən, jestin qalan hissəsini digər barmaqlarla edin.</string>
+    <string name="gesture_trainer_how_hold_end">Saxlanılan barmağı sonuncu qaldırın.</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g> ən azı <xliff:g id="mm">%3$d</xliff:g> mm düz xətt üzrə <xliff:g id="direction">%2$s</xliff:g> sürüşdürün, sonra qaldırın.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g> təxminən 2 sm <xliff:g id="first">%2$s</xliff:g> sürüşdürün, sonra qaldırmadan təxminən 2 sm düz geri <xliff:g id="second">%3$s</xliff:g> gedin və qaldırın.</string>
+    <string name="gesture_trainer_how_hold_edge">Bir barmaqla başlayın: <xliff:g id="edge">%1$s</xliff:g>, kənardan ən çox <xliff:g id="edge_width">%2$d</xliff:g> mm aralı. Ekranın içinə doğru ən azı <xliff:g id="mm">%4$d</xliff:g> mm <xliff:g id="direction">%3$s</xliff:g> sürüşdürün, sonra qaldırın.</string>
+    <string name="gesture_trainer_how_hold_along">Bir barmaqla başlayın: <xliff:g id="edge">%1$s</xliff:g>, kənardan ən çox <xliff:g id="edge_width">%2$d</xliff:g> mm aralı. Kənar boyunca ən azı <xliff:g id="mm">%4$d</xliff:g> mm <xliff:g id="direction">%3$s</xliff:g> sürüşdürün, sonra qaldırın.</string>
+    <string name="gesture_trainer_how_hold_corner">Ekranın <xliff:g id="corner">%2$s</xliff:g> küncünə bir barmaqla <xliff:g id="taps">%1$s</xliff:g> toxunun, hər iki kənardan ən çox <xliff:g id="size">%3$d</xliff:g> mm aralı, və tez qaldırın.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Digər barmaqlar saxlanılan barmaqdan <xliff:g id="ms">%1$d</xliff:g> ms sonra toxundu, saxlanılan barmaq isə əvvəlcə ən azı <xliff:g id="limit">%2$d</xliff:g> ms ekranda olmalıdır.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Birinci barmağı qoyun və digər barmaqlar ekrana toxunmazdan əvvəl bir az gözləyin.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Saxlanılan barmaq digər barmaqlar jesti bitirməmiş qalxdı.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Digər barmaqlar bütün jesti edib qalxana qədər birinci barmağı ekranda saxlayın.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Saxlanılan barmaqdan başqa barmaqlar: <xliff:g id="wanted">%2$d</xliff:g> əvəzinə <xliff:g id="fingers">%1$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Saxlanılan barmaq <xliff:g id="zone">%1$s</xliff:g> idi, bu məşqdə isə o <xliff:g id="wanted">%2$s</xliff:g> saxlanılır.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Saxlanılan barmağı məşqin adını çəkdiyi yarının və ya dörddəbirin yaxşıca içində, ekranın ortasından uzaqda qoyun.</string>
+    <string name="gesture_trainer_measure_hold_first">saxlanılan barmaq digərlərindən <xliff:g id="ms">%1$d</xliff:g> ms əvvəl toxundu</string>
 </resources>

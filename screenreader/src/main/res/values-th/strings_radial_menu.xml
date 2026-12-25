@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">ยกเลิก</string>
     <string name="radial_menu_closed">ปิดเมนูแล้ว</string>
     <string name="hint_radial_menu">แตะกลางหน้าจอแล้วเลื่อนไปที่รายการ จากนั้นยกนิ้วขึ้นเพื่อเลือก ยกนิ้วตรงกลางเพื่อปิด</string>
+    <string name="hint_radial_menu_at_touch">แตะตรงที่เมนูเปิดขึ้นแล้วเลื่อนไปที่รายการ จากนั้นยกนิ้วขึ้นเพื่อเลือก ยกนิ้วตรงกลางเพื่อปิด</string>
 </resources>

@@ -14,7 +14,7 @@ O grupo **Itens** define o que o SandFly diz sobre cada item:
 - **Falar o tipo do elemento**: diz o tipo de um item, como "Botão" ou "Caixa de seleção". Ativado por padrão.
 - **Falar o tipo do item sem pausa**: junta o nome e o tipo de um item com um espaço em vez de uma pausa. Desativado por padrão.
 - **Tipos de elemento falados**: os tipos que **Falar o tipo do elemento** diz, como **Botão**, **Link**, **Título** e **Guia**. O tipo de um item cujo tipo está desmarcado não é falado; o nome, o estado e a dica de uso dele continuam sendo. **Outros tipos** vale para os tipos que os apps dão aos itens e que não estão na lista. Todos os tipos vêm marcados por padrão. Disponível enquanto **Falar o tipo do elemento** está ativado.
-- **Ações disponíveis**: para um item com ações do próprio app, como Responder em uma mensagem de chat: **Tocar som ao focar**, o padrão, **Tocar som depois da fala**, **Falar** ou **Desativado**. **Falar** diz "Ações disponíveis" depois do item, sem o som. Funciona com **Falar dicas de uso** ativado ou desativado; com as dicas de uso ativadas, a dica dá apenas o gesto que mostra as ações, como "Use toque com 2 dedos para ver as ações". Veja [](#sound-actions-available).
+- **Ações disponíveis**: para um item com ações do próprio app, como Responder em uma mensagem de chat: **Tocar som ao focar**, o padrão, **Tocar som depois da fala**, **Falar** ou **Desativado**. **Falar** diz "Ações disponíveis" depois do item, sem o som. Com **Tocar som ao focar** ou **Tocar som depois da fala**, "Ações disponíveis" também é dito quando o som não toca: com **Feedback de som** desativado, com o som desativado em **Sons e vibrações individuais** ou quando o tema sonoro não tem um arquivo para ele. Funciona com **Falar dicas de uso** ativado ou desativado; com as dicas de uso ativadas, a dica dá apenas o gesto que mostra as ações, como "Use toque com 2 dedos para ver as ações". Veja [](#sound-actions-available).
 - **Falar o ponto de inserção**: diz onde está o cursor quando um campo de edição recebe o foco de entrada ou é ativado: "Ponto de inserção no início", "Ponto de inserção no final" ou "Ponto de inserção antes de" a próxima palavra ou o próximo caractere. Em um campo de senha, o número do caractere é dito no lugar, como "Ponto de inserção no caractere 3 de 8". Desativado por padrão.
 - **Falar informações da lista**: diz as posições na lista e os detalhes da lista. Ativado por padrão.
 - **Falar informações de grades e tabelas**: diz as linhas e colunas em grades, tabelas e paginadores dispostos em linhas e colunas, como uma pasta na tela inicial. Ativado por padrão. Os ajustes de **Tabelas** só valem enquanto ele está ativado. Veja [](#verbosity-tables).
@@ -113,6 +113,8 @@ O grupo **Anúncios** define o que o SandFly diz quando algo muda:
 - **Incluir segundos quando a tela é ligada**: com **Incluir segundos na hora** ativado, inclui os segundos na hora dita quando a tela liga. Ativado por padrão.
 - **Leitura de status**: os itens do comando **Falar status**. Veja [](#verbosity-status-readout).
 
+Com **Tocar som**, o anúncio também é dito quando o som dele não toca: com **Feedback de som** desativado, com o som desativado em **Sons e vibrações individuais** ou quando o tema sonoro não tem um arquivo para ele.
+
 Em **Falar a data e a hora atuais**, os ajustes do comando com esse nome:
 
 - **Texto antes da hora** e **Texto depois da hora**: texto que o SandFly diz antes e depois da hora e da data, como "Agora são". Vazio por padrão.
@@ -134,6 +136,8 @@ Em **Falar a data e a hora atuais**, os ajustes do comando com esse nome:
 - **Rede móvel**: operadora, tipo de rede e intensidade do sinal. Desativado por padrão.
 - **Toque e Não perturbe**: somente quando a campainha não está no modo tocar ou o Não perturbe está ativado. Desativado por padrão.
 - **Modo avião**: somente quando o modo avião está ativado. Desativado por padrão.
+
+Com **Tocar som** em **Tela desligada** ou **Dispositivo desbloqueado**, "Tela desativada" ou "Dispositivo desbloqueado" também é dito quando o som não toca: com **Feedback de som** desativado, com o som desativado em **Sons e vibrações individuais** ou quando o tema sonoro não tem um arquivo para ele.
 
 **Falar durante a reprodução de mídia**, acima dos grupos, fala os anúncios de tela desligada e de desbloqueio enquanto uma mídia toca. Desativado por padrão. O anúncio de tela ligada é sempre falado durante a reprodução de mídia.
 

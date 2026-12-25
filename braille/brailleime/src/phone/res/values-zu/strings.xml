@@ -268,4 +268,13 @@
         <item quantity="one">Isiphakamiso sokugcwalisa ngokuzenzakalela esingu-%d</item>
         <item quantity="other">Iziphakamiso zokugcwalisa ngokuzenzakalela ezingu-%d</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Iziphakamiso zamagama</string>
+    <string name="title_pref_braille_next_word_suggestions">Iziphakamiso zegama elilandelayo</string>
+    <string name="title_pref_ignored_edges">Unqenqema oluzibayo</string>
+    <string name="title_pref_ignored_edge_top">Unqenqema oluphezulu</string>
+    <string name="title_pref_ignored_edge_bottom">Unqenqema olungezansi</string>
+    <string name="title_pref_ignored_edge_left">Unqenqema lwesokunxele</string>
+    <string name="title_pref_ignored_edge_right">Unqenqema lwesokudla</string>
+    <string name="value_ignored_edge_off">Kuvaliwe</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

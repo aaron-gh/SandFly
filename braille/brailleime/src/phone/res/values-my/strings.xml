@@ -267,4 +267,13 @@
     <plurals name="field_suggestions_announcement">
         <item quantity="other">အလိုအလျောက်ဖြည့် အကြံပြုချက် %d ခု</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">စကားလုံး အကြံပြုချက်များ</string>
+    <string name="title_pref_braille_next_word_suggestions">နောက်စကားလုံး အကြံပြုချက်များ</string>
+    <string name="title_pref_ignored_edges">လျစ်လျူရှုသော အစွန်းများ</string>
+    <string name="title_pref_ignored_edge_top">အပေါ်အစွန်း</string>
+    <string name="title_pref_ignored_edge_bottom">အောက်ခြေအစွန်း</string>
+    <string name="title_pref_ignored_edge_left">ဘယ်ဘက်အစွန်း</string>
+    <string name="title_pref_ignored_edge_right">ညာဘက်အစွန်း</string>
+    <string name="value_ignored_edge_off">ပိတ်</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> စင်တီမီတာ</string>
 </resources>

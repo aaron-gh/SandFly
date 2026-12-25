@@ -187,4 +187,5 @@
     <string name="script_permission_files">Biltegiratze partekatuko fitxategiak irakurri, aldatu eta ezabatzea</string>
     <string name="script_files_access">Script honek «Fitxategi guztietarako sarbidea» behar du SandFly-rentzat.</string>
     <string name="script_files_access_java">Java kodea exekutatzen duten scriptek ere badute sarbide hori: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">Propietateak</string>
 </resources>

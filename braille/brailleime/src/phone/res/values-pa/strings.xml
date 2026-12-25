@@ -268,4 +268,13 @@
         <item quantity="one">%d ਸਵੈ-ਪੂਰਨ ਸੁਝਾਅ</item>
         <item quantity="other">%d ਸਵੈ-ਪੂਰਨ ਸੁਝਾਅ</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">ਸ਼ਬਦ ਸੁਝਾਅ</string>
+    <string name="title_pref_braille_next_word_suggestions">ਅਗਲੇ ਸ਼ਬਦ ਦੇ ਸੁਝਾਅ</string>
+    <string name="title_pref_ignored_edges">ਅਣਡਿੱਠ ਕਿਨਾਰੇ</string>
+    <string name="title_pref_ignored_edge_top">ਉੱਪਰਲਾ ਕਿਨਾਰਾ</string>
+    <string name="title_pref_ignored_edge_bottom">ਹੇਠਲਾ ਕਿਨਾਰਾ</string>
+    <string name="title_pref_ignored_edge_left">ਖੱਬਾ ਕਿਨਾਰਾ</string>
+    <string name="title_pref_ignored_edge_right">ਸੱਜਾ ਕਿਨਾਰਾ</string>
+    <string name="value_ignored_edge_off">ਬੰਦ</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> ਸੈ.ਮੀ</string>
 </resources>

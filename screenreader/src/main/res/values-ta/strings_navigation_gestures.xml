@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">அடுத்த தலைப்பு 5</string>
   <string name="shortcut_previous_heading_6">முந்தைய தலைப்பு 6</string>
   <string name="shortcut_next_heading_6">அடுத்த தலைப்பு 6</string>
+    <string name="shortcut_text_start">உரையின் தொடக்கம்</string>
+    <string name="shortcut_text_end">உரையின் முடிவு</string>
 </resources>

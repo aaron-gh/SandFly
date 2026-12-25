@@ -268,4 +268,13 @@
         <item quantity="one">%d suggestie voor automatisch aanvullen</item>
         <item quantity="other">%d suggesties voor automatisch aanvullen</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Woordsuggesties</string>
+    <string name="title_pref_braille_next_word_suggestions">Suggesties voor volgend woord</string>
+    <string name="title_pref_ignored_edges">Genegeerde randen</string>
+    <string name="title_pref_ignored_edge_top">Bovenrand</string>
+    <string name="title_pref_ignored_edge_bottom">Onderrand</string>
+    <string name="title_pref_ignored_edge_left">Linkerrand</string>
+    <string name="title_pref_ignored_edge_right">Rechterrand</string>
+    <string name="value_ignored_edge_off">Uit</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">સ્ક્રીન પર બ્રેઇલ આઉટપુટ બંધ</string>
     <string name="pref_secondary_output_code_title">ગૌણ બ્રેઇલ ટેબલ</string>
     <string name="pref_secondary_output_code_none">કોઈ નહીં</string>
+    <string name="bd_preference_key_learning_mode_title">બ્રેઇલ ડિસ્પ્લેના આદેશોનો અભ્યાસ કરો</string>
+    <string name="bd_preference_key_learning_mode_summary_active">તમારા બ્રેઇલ ડિસ્પ્લે પર ઉપલબ્ધ આદેશો શીખો</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">આદેશો શીખવા માટે બ્રેઇલ ડિસ્પ્લે કનેક્ટ કરો</string>
+    <string name="bd_learning_mode_instructions">રિફ્રેશ કરી શકાય તેવી બ્રેઇલ કીનું કાર્ય જાણવા માટે તેને દબાવો. બહાર નીકળવા માટે control સાથે w અથવા escape દબાવો.</string>
+    <string name="bd_learning_mode_outro_message">લર્નિંગ મોડ બંધ કરી રહ્યાં છીએ</string>
+    <string name="bd_learning_mode_no_display_found">કોઈ ડિસ્પ્લે મળ્યું નથી, લર્નિંગ મોડ બંધ કરી રહ્યાં છીએ. બ્રેઇલ ડિસ્પ્લે કનેક્ટ કરો અને લર્નિંગ મોડ ફરી શરૂ કરો.</string>
+    <string name="display_access_channel">બ્રેઇલ ડિસ્પ્લેનો ઉપયોગ કરતી ઍપ</string>
+    <string name="display_access_ask_title"><xliff:g id="app" example="LinDeck">%1$s</xliff:g>ને તમારા બ્રેઇલ ડિસ્પ્લેનો ઉપયોગ કરવાની મંજૂરી આપીએ?</string>
+    <string name="display_access_ask_text">તમે મંજૂરી આપો ત્યાં સુધી SandFly ડિસ્પ્લે પોતાની પાસે રાખે છે.</string>
+    <string name="display_access_warning"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> બ્રેઇલ ડિસ્પ્લેનો ઉપયોગ કરે ત્યારે, તેને ડિસ્પ્લે પર દબાવેલી દરેક કી મળે છે, જેમાં તમે ટાઇપ કરો તે પણ શામેલ છે, અને તે સેલ પર પોતે પસંદ કરે તે બતાવે છે. ત્યારે SandFly ડિસ્પ્લેનો ઉપયોગ કરતું નથી. ફક્ત વિશ્વસનીય ઍપને જ મંજૂરી આપો.</string>
+    <string name="display_access_allow">મંજૂરી આપો</string>
+    <string name="display_access_deny">મંજૂરી આપશો નહીં</string>
+    <string name="display_access_apps_title">બ્રેઇલ ડિસ્પ્લેનો ઉપયોગ કરતી ઍપ</string>
+    <string name="display_access_apps_summary">તમે મંજૂરી આપો તે ઍપ પોતાના BRLTTY વડે બ્રેઇલ ડિસ્પ્લેનો ઉપયોગ કરી શકે છે. કોઈ ઍપ ઉપયોગ કરે ત્યારે SandFly ડિસ્પ્લેનો ઉપયોગ કરતું નથી, અને ઍપને તેના પર દબાવેલી દરેક કી મળે છે.</string>
+    <string name="display_access_apps_none">કોઈ ઍપ બ્રેઇલ ડિસ્પ્લેનો ઉપયોગ કરી શકતી નથી.</string>
+    <string name="pref_bd_math_code_title">ગણિત બ્રેઇલ કોડ</string>
+    <string name="pref_bd_latex_as_math_title">LaTeXને ગણિત તરીકે બતાવો</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB ટેક્નિકલ</string>
+    <string name="pref_bd_following_items_title">મલ્ટિ-લાઇન ડિસ્પ્લે પર પછીની આઇટમ બતાવો</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad ગ્રાફિક વિસ્તાર</string>
+    <string name="pref_bd_graphic_area_text_title">ટેક્સ્ટ</string>
+    <string name="pref_bd_graphic_area_focused_image_title">ફોકસ કરેલી આઇટમનું ચિત્ર</string>
 </resources>

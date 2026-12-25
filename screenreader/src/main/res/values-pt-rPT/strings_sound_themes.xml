@@ -10,10 +10,12 @@
     <string name="sound_theme_license">Licença: <xliff:g id="license" example="GPL-2.0">%1$s</xliff:g></string>
     <plurals name="sound_theme_sounds">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> som.</item>
+        <item quantity="many"><xliff:g id="count" example="13">%d</xliff:g> sons.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> sons.</item>
     </plurals>
     <plurals name="sound_theme_vibrations">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> vibração.</item>
+        <item quantity="many"><xliff:g id="count" example="13">%d</xliff:g> vibrações.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> vibrações.</item>
     </plurals>
     <string name="sound_theme_control_sounds_on">Ativa os sons e as vibrações dos controlos.</string>
@@ -26,6 +28,7 @@
     <string name="sound_theme_remove_button">Remover</string>
     <plurals name="sound_theme_exported">
         <item quantity="one">Tema guardado com <xliff:g id="count" example="1">%d</xliff:g> som.</item>
+        <item quantity="many">Tema guardado com <xliff:g id="count" example="13">%d</xliff:g> sons.</item>
         <item quantity="other">Tema guardado com <xliff:g id="count" example="13">%d</xliff:g> sons.</item>
     </plurals>
     <string name="sound_theme_export_failed">O SandFly não conseguiu guardar o ficheiro do tema.</string>
@@ -86,4 +89,46 @@
     <string name="theme_sound_folder_entry"><xliff:g id="folder" example="Clicks">%1$s</xliff:g>, pasta</string>
     <string name="theme_sound_folder_empty">Nenhum ficheiro de som nesta pasta.</string>
     <string name="theme_sound_folder_failed">Não é possível ler a pasta.</string>
+    <string name="theme_sounds_category_moving">Movimento no texto</string>
+    <string name="theme_sounds_category_focus">Item em foco</string>
+    <string name="theme_sounds_category_screen">Alterações no ecrã</string>
+    <string name="theme_sound_typed_character">Caráter escrito</string>
+    <string name="theme_sound_typed_capital">Letra maiúscula escrita</string>
+    <string name="theme_sound_typed_space">Espaço escrito</string>
+    <string name="theme_sound_typed_new_line">Nova linha escrita</string>
+    <string name="theme_sound_typed_password">Caráter escrito num campo de palavra-passe</string>
+    <string name="theme_sound_typed_delete">Caráter eliminado</string>
+    <string name="theme_sound_text_deleted">Texto eliminado</string>
+    <string name="theme_sound_text_cut">Texto cortado</string>
+    <string name="theme_sound_text_copied">Texto copiado</string>
+    <string name="theme_sound_text_pasted">Texto colado</string>
+    <string name="theme_sound_move_character">Mover por caráter</string>
+    <string name="theme_sound_move_word">Mover por palavra</string>
+    <string name="theme_sound_move_line">Mover por linha</string>
+    <string name="theme_sound_move_paragraph">Mover por parágrafo</string>
+    <string name="theme_sound_focus_heading">Título</string>
+    <string name="theme_sound_focus_bold">Texto em negrito</string>
+    <string name="theme_sound_focus_italic">Texto em itálico</string>
+    <string name="theme_sound_focus_disabled">Item desativado</string>
+    <string name="theme_sound_focus_checked">Marcado</string>
+    <string name="theme_sound_focus_not_checked">Desmarcado</string>
+    <string name="theme_sound_focus_switch_on">Interruptor ativado</string>
+    <string name="theme_sound_focus_switch_off">Interruptor desativado</string>
+    <string name="theme_sound_list_first_item">Primeiro item de uma lista</string>
+    <string name="theme_sound_list_last_item">Último item de uma lista</string>
+    <string name="theme_sound_dialog_opened">Caixa de diálogo aberta</string>
+    <string name="theme_sound_popup_opened">Pop-up aberto</string>
+    <string name="theme_sound_popup_closed">Pop-up fechado</string>
+    <string name="theme_sound_item_expanded">Expandido</string>
+    <string name="theme_sound_item_collapsed">Reduzido</string>
+    <string name="theme_sound_progress_complete">Progresso concluído</string>
+    <string name="theme_sound_sandfly_on">SandFly ativado</string>
+    <string name="theme_sound_sandfly_off">SandFly desativado</string>
+    <string name="theme_sound_speech_on">Fala ativada</string>
+    <string name="theme_sound_speech_off">Fala desativada</string>
+    <string name="theme_sound_direct_touch_on">Toque direto ativado</string>
+    <string name="theme_sound_direct_touch_off">Toque direto desativado</string>
+    <string name="theme_sound_translation_on">Tradução automática ativada</string>
+    <string name="theme_sound_translation_off">Tradução automática desativada</string>
+    <string name="theme_sound_speech_translated">Fala traduzida</string>
 </resources>

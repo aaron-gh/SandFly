@@ -275,4 +275,10 @@
     <string name="script_builder_rule_for_row">與其所在列類似的每一列</string>
     <string name="script_builder_rule_for_item_choice">與已檢查的項目類似的每個項目</string>
     <string name="script_builder_setting_command">指令</string>
+    <string name="script_builder_recording_item_not_pressed">未按下規則指定的項目。不會錄製在此之前的按壓。</string>
+    <string name="script_builder_when_audio_connect">音訊裝置連線時</string>
+    <string name="script_builder_when_audio_disconnect">音訊裝置中斷連線時</string>
+    <string name="script_builder_when_audio_connect_value">音訊裝置連線時：%1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">音訊裝置中斷連線時：%1$s</string>
+    <string name="script_builder_device_name">裝置名稱</string>
 </resources>
