@@ -98,7 +98,7 @@ Jika blok makro tidak berpasangan, seperti **Jika** tanpa **Akhir jika**, layar 
 - **Jalankan perintah**: menjalankan perintah apa pun selain makro. Pilih kategori, lalu pilih perintah.
 - **Ketuk item**: mengaktifkan item pertama di layar yang teks atau deskripsinya memuat teks tertentu, tanpa membedakan huruf besar/kecil. Item yang seluruh teksnya cocok didahulukan. SandFly menunggu item muncul selama waktu yang diatur di **Lama menunggu item (detik)**, 3 detik secara default.
 - **Ketuk di posisi**: mengetuk layar pada koordinat X dan Y dalam piksel dari kiri atas. Memerlukan Android 11 ke atas.
-- **Sentuh lama item**: menyentuh bagian tengah item selama **Detik untuk menahan**, 1 detik secara default, lalu mengangkat jari di tempat, atau menggeser ke atas, bawah, kiri, atau kanan sejauh jarak tertentu dalam dp sebelum mengangkat jari. Langkah ini berguna untuk tombol yang bekerja selama ditahan, seperti tombol pesan suara di aplikasi chat. Memerlukan Android 11 atau lebih baru.
+- **Sentuh lama item**: menyentuh bagian tengah item selama **Lama menahan (detik)**, 1 detik secara default, lalu mengangkat jari di tempat, atau menggeser ke atas, bawah, kiri, atau kanan sejauh jarak tertentu dalam dp sebelum mengangkat jari. Langkah ini berguna untuk tombol yang bekerja selama ditahan, seperti tombol pesan suara di aplikasi chat. Memerlukan Android 11 atau lebih baru.
 - **Fokus ke item**: menemukan item dengan cara yang sama seperti **Ketuk item**, lalu memindahkan fokus aksesibilitas ke item dan membacakannya.
 - **Ucapkan item**: menemukan item dengan cara yang sama seperti **Ketuk item**, lalu membacakan nama item tanpa memindahkan fokus.
 - **Sentuh lama atau gulir item**: menyentuh lama, menggulir maju, atau menggulir mundur suatu item beberapa kali. Jika item tidak mendukung tindakan yang dipilih, SandFly memakai item terdekat yang mendukungnya, seperti bilah geser. Jika teks item dikosongkan, pengguliran dilakukan pada daftar terbesar di layar.
@@ -235,7 +235,7 @@ Langkah yang direkam mencari item berdasarkan seluruh teksnya, dalam bentuk eksp
 - Perangkat audio yang terhubung atau terputus, dengan **Jalankan saat perangkat audio terhubung** atau **Jalankan saat perangkat audio terputus**. Lihat [](#macros-audio-devices).
 - **Jalankan sekarang** di layar makro.
 
-Di kategori **Makro** pada daftar perintah, seperti saat Anda menambahkan gerakan atau pintasan keyboard, makro dicantumkan menurut folder dan aplikasi, dengan urutan berikut:
+Di kategori **Makro** pada daftar perintah, seperti saat Anda menambahkan gerakan, pintasan keyboard, atau tombol penampil braille, makro dicantumkan menurut folder dan aplikasi, dengan urutan berikut:
 
 - Setiap folder makro untuk semua aplikasi, dengan nama **Folder makro** diikuti nama folder.
 - **Semua aplikasi**: makro untuk semua aplikasi, di luar folder.

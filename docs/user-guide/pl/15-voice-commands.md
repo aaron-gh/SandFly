@@ -1,6 +1,6 @@
 ## Polecenia głosowe {#voice-commands}
 
-Poleceniami głosowymi możesz przenosić fokus, czytać i edytować tekst, otwierać aplikacje, aktywować elementy ekranu, dzwonić, wysyłać wiadomości i opisywać ekran. Możesz też w jednej wypowiedzi podać kilka poleceń do wykonania po kolei. Na ekranie **Polecenia głosowe** dodasz własne zwroty i wybierzesz, czy niezrozumiałe polecenia ma obsługiwać AI.
+Poleceniami głosowymi możesz przenosić fokus, czytać i edytować tekst, otwierać aplikacje, aktywować elementy ekranu, dzwonić, wysyłać wiadomości i opisywać ekran. Możesz też w jednej wypowiedzi podać kilka poleceń do wykonania po kolei. Na ekranie **Polecenia głosowe** dodasz własne zwroty, wybierzesz, czy niezrozumiałe polecenia ma obsługiwać AI, ustawisz limit czasu edycji głosowej i znajdziesz listę wypowiedzi, których SandFly nie zrozumiał.
 
 Pełny wykaz zwrotów znajdziesz w [](#appendix-voice-commands).
 
@@ -9,7 +9,7 @@ Pełny wykaz zwrotów znajdziesz w [](#appendix-voice-commands).
 1. Użyj polecenia **Użyj polecenia głosowego**. W układzie gestów SandFly przesuń palec w prawo, a potem w górę. Zobacz [](#appendix-gestures).
 2. Powiedz polecenie.
 
-W oknie **Używanie poleceń głosowych podczas korzystania z SandFly** pojawiają się przykładowe zwroty. Wybierz **Używaj poleceń głosowych**, aby rozpocząć nagrywanie. Jeśli chcesz pominąć to okno przy kolejnych użyciach, odznacz **Zawsze pokazuj ten komunikat**.
+W oknie **Używanie poleceń głosowych podczas korzystania z SandFly** pojawiają się przykładowe zwroty. Wybierz **Używaj poleceń głosowych**, aby rozpocząć nagrywanie. Jeśli chcesz pominąć to okno przy kolejnych użyciach, odznacz **Zawsze pokazuj ten komunikat**.
 
 Polecenia głosowe wymagają dostępu do mikrofonu. SandFly używa mechanizmu rozpoznawania mowy wybranego w menu **Pisanie** > **Dyktowanie**. Zobacz [](#typing).
 
@@ -31,7 +31,7 @@ SandFly sprawdza to, co powiesz, w następującej kolejności.
 
 Wielkość liter i znaki przestankowe dodane przy rozpoznawaniu mowy nie wpływają na dopasowanie. SandFly pomija też m.in. „proszę”, „czy możesz”, „możesz”, „chcę” i „teraz” na początku wypowiedzi oraz „proszę”, „dla mnie” i „teraz” na końcu.
 
-Jeśli SandFly nie rozpozna polecenia, odczyta odpowiedni komunikat i podpowie, jak otworzyć listę poleceń.
+Jeśli SandFly nie rozpozna polecenia, odczytuje „Nie udało się rozpoznać tego polecenia” i podaje, jak otworzyć listę poleceń. Gdy po raz trzeci nie zrozumie tej samej wypowiedzi, odczytuje też „Dodano do listy «Niezrozumiane wypowiedzi»”. Zobacz [](#voice-commands-not-understood).
 
 #### Aplikacje, elementy i tekst {#voice-commands-sandfly}
 
@@ -92,7 +92,7 @@ Polecenie **Rozpocznij edycję głosową** z grupy **Edytowanie tekstu** nagrywa
 
 Edycja głosowa wykonuje tylko te polecenia:
 
-- Polecenia z grup **Edytowanie tekstu** i **Nawigacja według tekstu**, wywoływane nazwą, np. „Zaznacz wszystko”, „Kopiuj”, „Wklej”, „Wyczyść tekst”, „Przenieś kursor na koniec”, „Następne słowo” lub „Poprzedni znak”. **Dyktuj** i **Rozpocznij edycję głosową** nie są wykonywane. Zobacz [](#typing-editing-commands).
+- Polecenia z grup **Edytowanie tekstu** i **Nawigacja według tekstu**, wywoływane nazwą, np. „Zaznacz wszystko”, „Kopiuj”, „Wklej”, „Wyczyść tekst”, „Koniec tekstu”, „Następne słowo” lub „Poprzedni znak”. **Dyktuj** i **Rozpocznij edycję głosową** nie są wykonywane. Zobacz [](#typing-editing-commands).
 - „Wpisz”, „napisz” lub „wprowadź” i tekst, który SandFly wpisuje w miejscu kursora i odczytuje.
 - „Nowy wiersz”, „nowy akapit” lub „naciśnij enter”, które uruchamiają **Nowy wiersz**.
 - Zwroty dla tekstu w polu tekstowym, np. „usuń następne pięć słów”, „na koniec wiersza” lub „zaznacz krokodyl”. Tutaj „zaznacz” z tekstem zawsze działa na tekście pola. Zobacz [](#voice-commands-text).
@@ -132,6 +132,30 @@ Wybierz zapisane polecenie, aby użyć opcji **Zmień zwrot**, **Zmień poleceni
 Opcja **Eksportuj do pliku** zapisuje własne polecenia, a **Importuj z pliku** dodaje je z pliku. Zobacz [](#api-item-files).
 
 Własny zwrot może uruchomić dowolne polecenie, również makro lub własne menu. Jeśli chcesz wykonać kilka kroków za pomocą jednego zwrotu, utwórz makro i przypisz do niego zwrot. Zobacz [](#macros).
+
+### Niezrozumiane wypowiedzi {#voice-commands-not-understood}
+
+SandFly liczy polecenia głosowe, których nie zrozumiał. Wypowiedź, której nie zrozumiał trzy razy, trafia na listę **Polecenia głosowe** > **Niezrozumiane wypowiedzi**, a SandFly odczytuje „Dodano do listy «Niezrozumiane wypowiedzi»”.
+
+Aby zamienić wypowiedź z listy we własne polecenie głosowe:
+
+1. W ustawieniach SandFly wybierz **Polecenia głosowe**.
+2. W sekcji **Niezrozumiane wypowiedzi** wybierz wypowiedź.
+3. Wybierz **Dodaj polecenie głosowe**.
+4. Wybierz grupę, a w niej polecenie.
+
+Wypowiedź znika z listy. **Usuń** usuwa wypowiedź z listy bez tworzenia polecenia głosowego.
+
+Wypowiedzi są liczone tak, jak dopasowywane są własne polecenia głosowe: wielkość liter, znaki interpunkcyjne i słowa takie jak „proszę” na początku lub końcu nie mają znaczenia. Liczy się tylko całe polecenie głosowe, nie część łańcucha. Nie są liczone:
+
+- Polecenia głosowe wypowiedziane, gdy fokus wprowadzania ma pole hasła.
+- Wypowiedzi zaczynające się od „wpisz”, „napisz” lub „wprowadź”.
+- Wypowiedzi dłuższe niż 200 znaków.
+- Polecenia wypowiedziane podczas edycji głosowej.
+
+Licznik jest usuwany 7 dni po ostatnim niezrozumieniu wypowiedzi, a wypowiedź z listy po 30 dniach. SandFly przechowuje do 50 wypowiedzi. Wypowiedzi zostają na urządzeniu i nie trafiają do plików ustawień ani profili ustawień.
+
+**Zapisuj niezrozumiane wypowiedzi** włącza i wyłącza liczenie. Domyślnie włączone. Wyłączenie usuwa liczniki i listę.
 
 ### Języki {#voice-commands-languages}
 

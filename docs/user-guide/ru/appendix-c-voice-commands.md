@@ -65,8 +65,8 @@
 
 | Скажите | Что происходит |
 | --- | --- |
-| "Next UNITS", "to (the) next UNITS", "right (by) UNITS" или "forward (by) UNITS" | Перемещает курсор вперёд на эти единицы. |
-| "Previous UNITS", "to (the) previous UNITS", "last UNITS", "left (by) UNITS", "back (by) UNITS" или "backward (by) UNITS" | Перемещает курсор назад на эти единицы. |
+| "(To) (the) next UNITS", "right (by) UNITS" или "forward (by) UNITS" | Перемещает курсор вперёд на эти единицы. |
+| "(To) (the) previous UNITS", "(the) last UNITS", "left (by) UNITS", "back (by) UNITS" или "backward (by) UNITS" | Перемещает курсор назад на эти единицы. |
 | "(To) (the) start of (the) UNIT" или "(to) (the) beginning of (the) UNIT" | Перемещает курсор в начало единицы. |
 | "(To) (the) end of (the) UNIT" | Перемещает курсор в конец единицы. |
 | "To (the) start" или "to (the) beginning" | Перемещает курсор в начало текста. |

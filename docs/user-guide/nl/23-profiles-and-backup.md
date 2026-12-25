@@ -11,7 +11,7 @@ Een instellingenprofiel bevat alleen de instellingen die erin zijn gewijzigd. El
 Een profiel kan op twee manieren worden gebruikt:
 
 - **Nu gebruiken** gebruikt het profiel overal, tot je het stopt. Op deze manier wordt steeds één profiel gebruikt. Zie [](#profiles-use).
-- **Automatisch gebruiken** en **Apps** gebruiken het profiel in webcontent, tijdens doorlopend lezen, tijdens het bewerken van tekst, in de apps die je kiest, of terwijl een toetsenbord dat je kiest wordt getoond. Zie [](#profiles-automatic).
+- **Automatisch gebruiken** en **Apps** gebruiken het profiel in webcontent, tijdens doorlopend lezen, tijdens het bewerken van tekst, in de selectiemodus, in de apps die je kiest, of terwijl een toetsenbord dat je kiest wordt getoond. Zie [](#profiles-automatic).
 
 Een profiel kan de belangrijkste SandFly-instellingen bevatten, de instellingen van het brailletoetsenbord en de instellingen van de brailleleesregel, inclusief gebaren, sneltoetsen, gebarenprofielen en het gebarenprofiel dat in gebruik is. Een profiel bevat geen API-sleutels, de licentie voor SandFly Pro, het tijdstip van de laatste updatecontrole, geïnstalleerde scripts en hun instellingen, concepten van geluidsthema's, of de status van deze telefoon, zoals welke tutorials en dialoogvensters al zijn getoond.
 
@@ -68,6 +68,7 @@ Op het scherm van een profiel:
 - **Automatisch gebruiken** > **Webinhoud**: gebruikt het profiel terwijl de focus in webcontent staat.
 - **Automatisch gebruiken** > **Doorlopend lezen**: gebruikt het profiel tijdens doorlopend lezen, zoals Lees van boven.
 - **Automatisch gebruiken** > **Tekstverwerking**: gebruikt het profiel terwijl de focus in een bewerkingsveld staat, of op het toetsenbord dat erin typt.
+- **Automatisch gebruiken** > **Tekstselectiemodus**: gebruikt het profiel terwijl de selectiemodus aan staat. Zie [](#typing-select-text).
 - **Apps** > **App toevoegen**: gebruikt het profiel terwijl de app die je kiest wordt getoond. Om een app te verwijderen, selecteer je deze en kies je **Verwijderen**.
 - **Toetsenborden** > **Toetsenbord toevoegen**: gebruikt het profiel terwijl het toetsenbord dat je kiest wordt getoond. De lijst toont de toetsenborden die in Android-instellingen zijn aangezet. Om een toetsenbord te verwijderen, selecteer je dit en kies je **Verwijderen**.
 
@@ -88,7 +89,9 @@ Het scherm van een profiel heeft ook:
 
 ### Backup en herstel van instellingen {#profiles-backup}
 
-**Back-up en herstel** slaat alle SandFly-instellingen en je eigen inhoud op in een bestand en vervangt ze door die uit een bestand, zoals om een andere telefoon op dezelfde manier in te stellen. Deze instellingen staan niet op horloges.
+**Back-up en herstel** slaat alle SandFly-instellingen en je eigen inhoud op in een bestand en vervangt ze door die uit een bestand, zoals om een andere telefoon op dezelfde manier in te stellen. **Instellingen exporteren**, **Instellingen importeren** en **Naslag voor exportbestandsindeling** staan niet op horloges.
+
+In builds met SandFly Pro heeft **Back-up en herstel** ook **Instellingen synchroniseren**, dat de instellingen op meerdere apparaten gelijk houdt. Zie [](#pro-sync).
 
 #### Exporteer instellingen {#profiles-export}
 
@@ -112,6 +115,9 @@ Het laat weg:
 - Het tijdstip van de laatste updatecontrole.
 - Gedownloade AI- en spraakherkenningsmodellen, logboeken en probleemrapporten.
 - Concepten van geluidsthema's.
+- Het ingelogde SandFly-account.
+- Plaatsmarkeringen. Zie [](#reading-place-markers-manage).
+- De kanaalsleutel van NVDA Remote en de relaycertificaten die op deze telefoon worden vertrouwd. Zie [](#nvda-remote-settings).
 
 #### Importeer instellingen {#profiles-import}
 
@@ -120,11 +126,11 @@ Het laat weg:
 
 De instellingen in het bestand vervangen je instellingen, en SandFly zegt "Instellingen geïmporteerd". Instellingen die niet in het bestand staan, en de API-sleutels op deze telefoon, blijven zoals ze zijn. De instellingenprofielen die in gebruik zijn, worden opnieuw toegepast over de geïmporteerde instellingen.
 
-Aangepaste labels, instellingenprofielen, scripts en geluidsthema's in het bestand worden toegevoegd. Elk vervangt het item met dezelfde naam of ID op deze telefoon; de overige blijven bestaan. De achtergrondafbeelding in het bestand vervangt die van deze telefoon.
+Aangepaste labels, instellingenprofielen, scripts en geluidsthema's in het bestand worden toegevoegd. Elk vervangt het item op deze telefoon voor hetzelfde item, dezelfde naam of dezelfde ID; de overige blijven bestaan. De achtergrondafbeelding in het bestand vervangt die van deze telefoon.
 
 **Instellingen importeren** leest ook een instellingenbestand met de extensie .json, geëxporteerd door een eerdere versie van SandFly, en een instellingenbestand geëxporteerd vanuit Backtalk. De instellingen van een Backtalk-bestand vervangen die van SandFly, en instellingen die alleen SandFly heeft, blijven zoals ze zijn.
 
-Als SandFly zegt "Dit bestand is geen instellingenbestand van SandFly of Backtalk, of kon niet worden gelezen", is het bestand geen instellingenbestand of is het beschadigd, is een .json-bestand groter dan 5 MB, of is een .zip-bestand na uitpakken groter dan 300 MB. Er wordt niets gewijzigd.
+Als SandFly zegt "Dit bestand is geen SandFly- of Backtalk-instellingenbestand, of het kon niet worden gelezen", is het bestand geen instellingenbestand of is het beschadigd, is een .json-bestand groter dan 5 MB, of is een .zip-bestand na uitpakken groter dan 300 MB. Er wordt niets gewijzigd.
 
 ### Itembestanden {#profiles-item-files}
 
@@ -135,6 +141,7 @@ Elk van deze schermen heeft **Exporteren naar bestand** en **Importeren uit best
 | Items | Scherm |
 | --- | --- |
 | Macro's | **Macro's** |
+| Gebaren | **Gebaren** (exporteert de gebarenindeling die in gebruik is als gebarenprofiel) |
 | Gebarenprofielen | **Gebaren** > **Gebarenprofielen** |
 | Gebaren in apps | **Gebaren** > **Gebaren in apps** |
 | Sneltoetsen in apps | **Sneltoetsen** > **Sneltoetsen in apps** |
@@ -162,9 +169,28 @@ Itembestanden zijn niet beschikbaar op horloges.
 2. Selecteer **Importeren uit bestand**.
 3. Kies het itembestand.
 
-SandFly importeert elk item in het bestand, vanaf welk scherm je het ook importeert, en zegt wat het heeft geïmporteerd, zoals "2 macro's, 1 gebarenprofiel geïmporteerd". Een geïmporteerd item vervangt het item van dezelfde soort met dezelfde naam, zonder onderscheid tussen hoofdletters en kleine letters. Andere items blijven bestaan. Items in woordenboeken vervangen items met dezelfde te zoeken tekst in dezelfde app. Aangepaste brailletekens vervangen die met dezelfde tekst in dezelfde brailletabel. Aangepaste spraakopdrachten vervangen die met dezelfde zin. Geïmporteerde keymaps zijn altijd aangepaste keymaps.
+SandFly importeert elk item in het bestand, vanaf welk scherm je het ook importeert, behalve op het scherm **Gebaren**, waar een gebarenprofiel de gebaren van de indeling in gebruik wijzigt; zie [](#gestures-files). SandFly zegt wat het heeft geïmporteerd, zoals "Geïmporteerd: 2 macro's, 1 gebarenprofiel". Een geïmporteerd item vervangt het item van dezelfde soort met dezelfde naam, zonder onderscheid tussen hoofdletters en kleine letters. Andere items blijven bestaan. Items in woordenboeken vervangen items met dezelfde te zoeken tekst in dezelfde app. Aangepaste brailletekens vervangen die met dezelfde tekst in dezelfde brailletabel. Aangepaste spraakopdrachten vervangen die met dezelfde zin. Geïmporteerde keymaps zijn altijd aangepaste keymaps.
 
-Na een import toont SandFly wat het heeft weggelaten, zoals onbekende opdrachten, gebaren, toetsen en instellingen, en reguliere expressies die het weigert. Als het bestand een instellingenbestand is, zegt SandFly "Dit is een instellingenbestand. Importeer het met Backup en herstel > Instellingen importeren".
+Na een import toont SandFly wat het heeft weggelaten, zoals onbekende opdrachten, gebaren, toetsen en instellingen, en reguliere expressies die het weigert. Als het bestand een instellingenbestand is, zegt SandFly "Dit is een instellingenbestand. Importeer het via Back-up en herstel > Instellingen importeren".
+
+#### Deel items in de SandFly-directory {#profiles-item-directory}
+
+Macro's, gebarenprofielen, keymaps, en de gebaren en sneltoetsen van een app kunnen worden geüpload naar de SandFly-directory, waar andere SandFly-gebruikers ze vinden en installeren. Uploads vereisen een SandFly-account; zie [](#sandfly-account).
+
+Om een item te uploaden:
+
+1. Open het scherm ervan: een macro, een gebarenprofiel, een app onder **Gebaren in apps** of **Sneltoetsen in apps**, of **Sneltoetsen** met de keymap die in gebruik is.
+2. Selecteer **Uploaden naar de SandFly-directory**.
+3. Typ een **Beschrijving**, of laat die leeg, en selecteer **OK**.
+4. Lees het bericht over het recht om te verspreiden, en selecteer dan **Akkoord en uploaden**.
+
+Een upload bevat de macro's die het item uitvoert, en de macro's die die uitvoeren. De uploads van elk account worden herkend aan soort en naam, en die van een app aan het pakket. Dezelfde naam of app opnieuw uploaden is de volgende versie van je upload, genummerd 1, 2 enzovoort. Een upload die gelijk is aan de laatste versie wordt geweigerd. Anderen kunnen items met dezelfde namen uploaden; elk daarvan is een apart item.
+
+Om een item te installeren, selecteer je **SandFly-directory** op het scherm **Macro's**, **Gebarenprofielen**, **Gebaren in apps** of **Sneltoetsen in apps**, of onder **Keymap** op het scherm **Sneltoetsen**. Op het scherm van een app toont **SandFly-directory** de uploads voor die app. Selecteer een item, en dan **Installeren**, **Recensies** of **Melden**. Installeren importeert het item en de macro's ervan zoals **Importeren uit bestand** dat doet. Als het items op deze telefoon met dezelfde namen vervangt, noemt SandFly die en vraagt het eerst; kies **Vervangen** om te installeren.
+
+Items die uit de directory zijn geïnstalleerd, en items die je hebt geüpload, tonen hun versie in de lijst. Als er een nieuwere versie is geüpload, staat het item onder **Updates** bovenaan de lijst. Selecteer het en kies **Installeren** om het bij te werken. Geïnstalleerde items worden niet automatisch bijgewerkt.
+
+**Zoeken**, **Categorie**, **Sorteren op**, **Meer tonen**, **SandFly-account**, **Jouw uploads** en **Meldingen over recensies** werken zoals bij scripts; zie [](#scripts-directory). Zie [](#scripts-directory-reviews) voor recensies.
 
 #### Schrijf een itembestand {#profiles-item-reference}
 

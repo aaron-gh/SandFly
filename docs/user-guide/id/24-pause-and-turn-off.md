@@ -70,6 +70,17 @@ Saat SandFly dinonaktifkan dengan salah satu cara tersebut, SandFly mengembalika
 
 Di jam tangan, item menu SandFly bernama **Nonaktifkan**.
 
+### SandFly dinonaktifkan oleh Pengelola Ponsel {#pause-phone-manager}
+
+Di ponsel OPPO, realme, dan OnePlus, Pengelola Ponsel dapat menonaktifkan SandFly saat jendela SandFly menutupi layar, misalnya **Sembunyikan layar**, menu SandFly, atau menu **Tindakan**. Untuk menambahkan SandFly ke daftar yang diizinkan di Pengelola Ponsel:
+
+1. Buka **Pengelola Ponsel** (Phone Manager).
+2. Buka **Virus & risiko** (Viruses & risks) > **Blokir aktivitas aplikasi yang mencurigakan** (Block suspicious app activities).
+3. Pilih **Opsi lainnya** (More options) > **Daftar yang diizinkan** (Allowed list).
+4. Pilih **SandFly**, lalu konfirmasi jika diminta.
+
+SandFly baru ada di daftar tersebut setelah Pengelola Ponsel menonaktifkannya setidaknya satu kali, meskipun **Tambahkan aplikasi** (Add apps) tidak ada atau tidak tersedia.
+
 ### Petunjuk untuk menonaktifkan SandFly {#pause-exit-banner}
 
 Dalam beberapa kasus setelah SandFly diaktifkan, misalnya ketika halaman tentang fitur baru ditutup sebelum halaman terakhir, SandFly menampilkan spanduk di bagian atas layar: "SandFly aktif. Tahan 2 jari di layar selama 5 detik untuk menonaktifkan." Saat spanduk ditampilkan, sentuh lama layar dengan dua jari selama 5 detik untuk menonaktifkan SandFly.

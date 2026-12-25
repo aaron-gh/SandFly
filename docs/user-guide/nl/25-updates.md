@@ -1,6 +1,6 @@
 ## Updates, Shizuku en root {#updates}
 
-SandFly update zichzelf vanuit de SandFly-releases op GitHub. De instellingen voor updates staan in **Updates en installatie**.
+SandFly werkt zichzelf bij vanuit de SandFly-builds op sandfly.dev, of vanuit de SandFly-releases op GitHub als sandfly.dev niet bereikbaar is. De instellingen voor updates staan in **Updates en installatie**.
 
 Sommige functies hebben machtigingen nodig die Android alleen verleent via adb, de Android Debug Bridge. SandFly kan deze krijgen via Shizuku, of via root op een apparaat met root. De instelling voor root staat in **Shizuku en root**.
 
@@ -24,7 +24,7 @@ SandFly toont "Controleren op updates", en daarna een van deze:
 
 - "SandFly is up-to-date".
 - Een dialoogvenster **SandFly build** *nummer* **is beschikbaar**, met de wijzigingen in de nieuwe build. Voor een stabiele release zijn de wijzigingen de releasenotities. Voor een ontwikkelversie zijn het de wijzigingen sinds de geïnstalleerde build. Kies **Installeren** om deze te installeren, of **Annuleren**.
-- "Kon niet controleren op updates", wanneer GitHub niet bereikt kan worden. Probeer het later opnieuw.
+- "Kon niet controleren op updates", wanneer sandfly.dev en GitHub allebei niet bereikt kunnen worden. Probeer het later opnieuw.
 
 Terwijl een nieuwe ontwikkelversie wordt gepubliceerd, wacht de controle daarop en probeert het opnieuw, tot een minuut lang.
 
@@ -36,16 +36,22 @@ De melding heeft machtiging nodig voor SandFly om meldingen te tonen. Als meldin
 
 Zet **Automatisch controleren op updates** uit om alleen te controleren met **Controleren op updates**.
 
+### Installeer updates automatisch {#updates-auto-install}
+
+**Updates en installatie** > **Updates automatisch installeren** downloadt en installeert nieuwe builds zonder de melding **SandFly-update beschikbaar**. Deze instelling staat standaard uit. Terwijl SandFly aan staat, controleert het hooguit één keer per uur op een nieuwe build terwijl het apparaat oplaadt en niet in gebruik is, met het scherm uit en op een onbeperkt netwerk zoals Wi-Fi, en installeert het de build terwijl het scherm uit blijft. **Ontwikkelversies** geldt zoals bij de andere controles.
+
+Een build wordt alleen op deze manier geïnstalleerd als Android hem installeert zonder installatiemelding: op Android 12 en hoger nadat SandFly een van zijn eigen updates heeft geïnstalleerd, of met **Weergeven als geïnstalleerd via Google Play** aan en Shizuku actief. Anders toont SandFly de melding **SandFly-update beschikbaar**, zoals na een automatische controle.
+
 ### Installeer een update {#updates-install}
 
 1. Tik op de melding **SandFly-update beschikbaar**, of kies **Installeren** in het dialoogvenster van **Controleren op updates**.
 2. De eerste keer opent Android de instelling die toestaat dat SandFly apps installeert, en toont SandFly "Geef SandFly toestemming om apps te installeren en probeer de update vervolgens opnieuw". Zet de instelling aan, ga terug, en herhaal stap 1.
 3. SandFly toont "Update downloaden" en de voortgang van de download in een melding: het percentage, en na een paar seconden de resterende tijd, zoals "40%, nog 1 minuut en 20 seconden".
-4. Wanneer de download voltooid is, opent de Android-installatiemelding. Kies **Update** of **Installeren**.
+4. Wanneer de download voltooid is, opent de Android-installatiemelding. Kies **Updaten** of **Installeren**. Op Android 12 en hoger worden latere updates zonder de melding geïnstalleerd, zodra SandFly een van zijn eigen updates heeft geïnstalleerd.
 
 SandFly start opnieuw op met de nieuwe build, met dezelfde instellingen. Als de installatiemelding niet opent, zoals wanneer het scherm uitging tijdens de download, tik je op de melding **SandFly-update gedownload**. De melding verdwijnt na 10 minuten.
 
-SandFly installeert alleen builds van SandFly die zijn ondertekend met de SandFly-sleutel. Als de download iets anders is, toont SandFly "De download is geen build van deze app, dus is deze niet geïnstalleerd". Wanneer de verbinding wegvalt, probeert SandFly het tot vijf keer opnieuw, en vervolgt de download waar deze stopte. Als de download nog steeds mislukt, toont SandFly "Kan de update niet downloaden". Dezelfde build opnieuw installeren, voordat SandFly opnieuw start, vervolgt de download.
+SandFly downloadt de APK voor de processor van het apparaat van dl.sandfly.dev, en controleert die met de SHA-256-controlesom die sandfly.dev vermeldt; een download die niet overeenkomt, wordt verwijderd. Als sandfly.dev geen APK voor het apparaat heeft, downloadt SandFly de APK van GitHub die op elk apparaat werkt. SandFly installeert alleen builds van SandFly die zijn ondertekend met de SandFly-sleutel. Als de download iets anders is, toont SandFly "Het gedownloade bestand is geen build van deze app en is daarom niet geïnstalleerd". Wanneer de verbinding wegvalt, probeert SandFly het tot vijf keer opnieuw, en vervolgt de download waar deze stopte. Als de download nog steeds mislukt, toont SandFly "Kan de update niet downloaden". Dezelfde build opnieuw installeren, voordat SandFly opnieuw start, vervolgt de download.
 
 Een build van SandFly die je zelf bouwt, is ondertekend met een andere sleutel. Android installeert geen SandFly-release over deze heen, of andersom. Verwijder de ene voordat je de andere installeert.
 
@@ -53,14 +59,15 @@ Op een horloge, zie [](#devices-watch-updates).
 
 ### Laat SandFly lijken geïnstalleerd vanuit Google Play {#updates-play-installer}
 
-Sommige apps, zoals sommige bank-apps, zetten toegankelijkheidsservices uit die Android registreert als geïnstalleerd vanaf een andere plek dan Google Play. **Updates en installatie** > **Weergeven als geïnstalleerd via Google Play** laat Android Google Play registreren als de installer van SandFly, zodat die apps SandFly aan laten staan. Deze instelling staat standaard uit en heeft Shizuku of root nodig.
+Sommige apps, zoals sommige bank-apps, zetten toegankelijkheidsservices uit die Android registreert als geïnstalleerd vanaf een andere plek dan Google Play. **Updates en installatie** > **Weergeven als geïnstalleerd via Google Play** laat Android Google Play registreren als de installer van SandFly, zodat die apps SandFly aan laten staan. Deze instelling staat standaard uit en heeft Shizuku of root nodig. Ze staat aan als Android Google Play als installatiebron registreert, zoals na een installatie vanaf [sandfly.dev/install](https://sandfly.dev/install) met **Weergeven als geïnstalleerd via Google Play** geselecteerd.
 
 Wanneer je de instelling aanzet, installeert SandFly zijn eigen APK opnieuw via Shizuku, waarbij Google Play als installer wordt genoemd. SandFly start opnieuw tijdens de installatie, dus spraak stopt even. De app en de instellingen blijven hetzelfde. Alleen wat andere apps over de installer wordt verteld, verandert. Een app kan nog op andere manieren ontdekken dat SandFly niet is geïnstalleerd vanuit Google Play.
 
 Terwijl de instelling aan staat:
 
 - Installeert SandFly updates via Shizuku, zodat Google Play de geregistreerde installer blijft. Als dat mislukt, installeert SandFly de update met de Android-installatiemelding.
-- Als iets anders de installer registreert, zoals een update die is geïnstalleerd terwijl Shizuku niet actief was, registreert SandFly Google Play opnieuw de volgende keer dat Shizuku SandFly toestaat. Tot die tijd toont de instelling "Aan, maar Google Play is nog niet geregistreerd als installer. SandFly stelt dit in zodra Shizuku beschikbaar is."
+- Als iets anders de installer registreert, zoals een update die is geïnstalleerd terwijl Shizuku niet actief was, registreert SandFly Google Play opnieuw de volgende keer dat Shizuku SandFly toestaat. Tot die tijd toont de instelling "Aan, maar Google Play is nog niet geregistreerd als installatiebron. SandFly stelt dit in zodra Shizuku beschikbaar is."
+- Op sommige telefoons registreert Android een andere installer, ook nadat SandFly zichzelf via Shizuku opnieuw heeft geïnstalleerd. De instelling toont dan "Aan, maar Android heeft Google Play niet als installatiebron geregistreerd toen SandFly zichzelf via Shizuku opnieuw installeerde." SandFly probeert het opnieuw bij de volgende build.
 
 De instelling uitzetten registreert de installer die SandFly ervoor had.
 
@@ -79,8 +86,8 @@ Om de installer weer als een gewone installatie te registreren, voer je `adb ins
 #### Stel Shizuku in {#updates-shizuku-setup}
 
 1. Installeer Shizuku en start het, zoals de Shizuku-app beschrijft. Op Android 11 en hoger kan Shizuku starten met draadloos debuggen, zonder computer. Op een apparaat met root kan Shizuku ook starten met root.
-2. Zet SandFly aan, of zet het uit en weer aan als het al aan staat.
-3. Wanneer SandFly start terwijl Shizuku actief is, toont Shizuku een dialoogvenster om SandFly toe te staan. Kies om dit toe te staan.
+2. Zet SandFly aan, als het uit staat.
+3. Wanneer Shizuku actief is terwijl SandFly aan staat, toont Shizuku een dialoogvenster om SandFly toe te staan. Kies om dit toe te staan.
 
 SandFly vraagt maar één keer zelf om Shizuku-toegang. Daarna opent het Shizuku-dialoogvenster wanneer je een functie aanzet die Shizuku nodig heeft. Als je hebt gekozen om SandFly te weigeren en niet meer te vragen, sta je SandFly toe in de Shizuku-app.
 
@@ -94,15 +101,20 @@ Zonder Shizuku of root zijn deze functies niet beschikbaar of werken ze beperkt,
 - **Audio-uitvoer** > **Luidspreker wanneer de telefoon niet bij je oor is** heeft machtiging nodig om gesprekken te beheren. Vereist Android 12 of hoger. Zie [](#sound).
 - **Audio-uitvoer** > **Toegankelijkheidsaudio resetten na gesprekken** werkt alleen via Shizuku of root. Vereist Android 13 of hoger. Zie [](#sound).
 - **Volumetoetsen** > **Sneltoetsen voor volumetoetsen met het scherm uit** werkt alleen via Shizuku, niet via root. Zie [](#buttons).
-- **Overzicht** > **Overzicht van SandFly gebruiken** leest en opent de recente apps via Shizuku of root. Zonder deze opent in plaats daarvan het overzicht van het systeem. Alt+Tab, apps openen in gesplitst scherm, en de opdrachten **Oudere app** en **Nieuwere app** hebben ook Shizuku of root nodig. Zie [](#display).
+- **Overzicht** > **Overzicht van SandFly gebruiken** leest de recente apps van het systeem, en sluit apps, via Shizuku of root. Zonder deze gebruiken het SandFly-overzicht, **Vorige app** en **Volgende app** de apps die op de voorgrond kwamen sinds SandFly is gestart. Alt+Tab en apps openen in gesplitst scherm hebben ook Shizuku of root nodig. Zie [](#display).
 - De schakelaars van het paneel voor snelle instellingen van SandFly, zoals Wi-Fi, Bluetooth, mobiele data en vliegtuigmodus, en de bedieningselementen voor helderheid, automatisch draaien, nachtverlichting, extra dimmen, kleur en weergavegrootte. Zonder Shizuku of root openen sommige schakelaars in plaats daarvan de instellingen van het systeem. Zie [](#display).
-- De geschiedenis van het klembord voegt tekst die in andere apps is gekopieerd alleen toe via Shizuku of root, met **Kopieën uit andere apps toevoegen** in de geschiedenis. Zie [](#typing).
+- De geschiedenis van het klembord voegt tekst die in andere apps is gekopieerd alleen toe via Shizuku of root, met **Kopieën uit andere apps toevoegen** bij **Instellingen** van de geschiedenis. Zie [](#typing).
 - Gboard speelt zijn eigen toetsfeedback, zoals **Trillen bij toetsaanslag**, terwijl je de toetsen verkent, alleen af via Shizuku of root. Zie [](#typing).
 - Opdrachten die de snelkoppeling voor toegankelijkheid van een andere toegankelijkheidsservice uitvoeren. Zie [](#commands).
 - De opdrachten **App-tegels** en **Systeemtegels**, en **Systeemtegel toevoegen** in de instellingen van het paneel voor snelle instellingen. Zonder Shizuku of root werkt een tegel alleen als deze in de systeeminstellingen voor snelle instellingen staat, en zoekt **Systeemtegel toevoegen** door de systeeminstellingen voor snelle instellingen om de tegels te vinden. Zie [](#commands-categories) en [](#display-quick-settings).
 - App-snelkoppelingen die een app toevoegt terwijl deze actief is, en snelkoppelingen die alleen de startscherm-app mag openen, worden alleen via Shizuku of root getoond. Zie [](#gestures-app-shortcuts).
 - Scripts en macro's die toetsen indrukken, of tekst typen waar geen tekstveld is, en macrostappen die de hierboven genoemde bedieningselementen van snelle instellingen wijzigen. Zie [](#scripts) en [](#macros).
+- **Meldingen** > **Gevoelige inhoud van meldingen tonen**. Vereist Android 15 of hoger. Zie [](#notifications-sensitive).
+- De opdrachten **Telefoon opnieuw opstarten** en **Telefoon uitzetten**. Zonder Shizuku of root openen ze het aan/uit-menu. Zie [](#commands-categories).
+- De aanraakmodus van bediening op afstand van SandFly Pro stuurt aanrakingen naar het scherm van de bediende telefoon, met al de audio en de microfoon, alleen met Shizuku of root op die telefoon. Zie [](#pro-remote).
+- De agent van SandFly Pro typt in apps zonder tekstveld, en drukt op andere toetsen dan Terug, Home en Enter, alleen via Shizuku. Zie [](#pro-agent-limits).
 - **Updates en installatie** > **Weergeven als geïnstalleerd via Google Play**. Zie [](#updates-play-installer).
+- **Ontwikkelaarsinstellingen** > **Compileren met ART-profiel**. Zie [](#help-developer).
 
 Wanneer SandFly start met Shizuku of root toegestaan, geeft het zichzelf de machtigingen die de functies die je hebt aangezet nodig hebben.
 
@@ -122,6 +134,12 @@ De opdrachten zijn:
 
   ```
   adb shell appops set io.github.aaron_gh.sandfly MANAGE_ONGOING_CALLS allow
+  ```
+
+- Voor **Gevoelige inhoud van meldingen tonen**:
+
+  ```
+  adb shell appops set io.github.aaron_gh.sandfly RECEIVE_SENSITIVE_NOTIFICATIONS allow
   ```
 
 - Voor het verplaatsen van snelkoppelingen voor toegankelijkheid vanuit Backtalk Aaron. Zie [](#getting-started-backtalk).

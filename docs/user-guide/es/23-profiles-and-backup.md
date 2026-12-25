@@ -91,7 +91,7 @@ La pantalla de un perfil también tiene:
 
 **Copia de seguridad y restauración** guarda toda la configuración de SandFly y tu propio contenido en un archivo, y los reemplaza por los de un archivo, por ejemplo, para configurar otro teléfono de la misma manera. **Exportar configuración**, **Importar configuración** y **Referencia del formato de archivo de exportación** no están en los relojes.
 
-En las versiones con SandFly Pro, **Copia de seguridad y restauración** también tiene **Settings sync**, que mantiene la misma configuración en varios dispositivos. Consulta [](#pro-sync).
+En las versiones con SandFly Pro, **Copia de seguridad y restauración** también tiene **Sincronización de la configuración**, que mantiene la misma configuración en varios dispositivos. Consulta [](#pro-sync).
 
 #### Exportar la configuración {#profiles-export}
 

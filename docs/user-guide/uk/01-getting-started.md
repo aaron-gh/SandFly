@@ -16,6 +16,8 @@ SandFly працює на таких пристроях:
 
 SandFly поширюється як файл APK на [сторінці випусків SandFly](https://github.com/aaron-gh/SandFly/releases/latest). `sandfly.apk` призначений для телефонів, планшетів і телевізорів, а `sandfly-wear.apk` — для годинників.
 
+Тестові збірки й випуски після 0.8.0 також мають менший APK для кожного типу процесора (ABI): `sandfly-arm64-v8a.apk`, `sandfly-armeabi-v7a.apk` і `sandfly-x86_64.apk`, а для годинників — `sandfly-wear-` з тими самими назвами. Більшість телефонів використовує arm64-v8a. APK для іншого ABI не встановлюється.
+
 Щоб установити SandFly на телефон або планшет:
 
 1. Відкрийте на телефоні [останній випуск](https://github.com/aaron-gh/SandFly/releases/latest) у браузері.
@@ -36,7 +38,7 @@ SandFly установлюється як окремий додаток із в�
 - **Remove a newer installed version** (видалити новішу встановлену версію): потрібно, щоб перейти з тестової збірки на стабільний випуск. Видаляє налаштування й завантажені файли SandFly; щоб зберегти налаштування, спершу експортуйте їх. Див. [](#profiles-export).
 - **Grant adb permissions** (надати дозволи adb): надає дозволи, які Android видає лише через adb, наприклад на зміну захищених налаштувань. Типово ввімкнено. Див. [](#updates-adb).
 - **Turn on SandFly and turn off other screen readers** (увімкнути SandFly і вимкнути інші читачі екрана).
-- **Appear installed from Google Play** (показувати як установлений з Google Play). Див. [](#updates-play-installer).
+- **Показувати як установлений з Google Play**. Див. [](#updates-play-installer).
 - **Volume keys shortcut** (швидкий доступ клавішами гучності): **Unchanged** (без змін, типово), **SandFly** або **Shortcut Menu** — установлює Shortcut Menu, меню, яке вмикає й вимикає читачі екрана.
 - **Turn off USB debugging** і **Turn off Developer options** (вимкнути налагодження USB і параметри розробника) після завершення встановлення. Типово ввімкнено.
 

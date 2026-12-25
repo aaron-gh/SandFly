@@ -101,7 +101,7 @@ Quando os blocos de uma macro não combinam, como um **Se** sem **Fim do se**, a
 - **Tocar e segurar o item**: toca no centro de um item por **Segundos para segurar**, 1 segundo por padrão, e depois solta no mesmo lugar ou desliza para cima, para baixo, para a esquerda ou para a direita por uma distância em dp antes de soltar. Para botões que agem enquanto são mantidos pressionados, como o botão de mensagem de voz de um app de bate-papo. Requer Android 11 ou posterior.
 - **Focar no item**: encontra um item como **Tocar no item** faz e move o foco de acessibilidade para ele, o que o lê.
 - **Falar o item**: encontra um item como **Tocar no item** faz e lê o nome dele sem mover o foco.
-- **Dar um toque longo ou rolar um item**: dá um toque longo, rola para a frente ou rola para trás em um item um certo número de vezes. Para um item que não consegue fazer isso, o SandFly usa o item mais próximo ao redor que consegue, como uma barra de busca. Uma rolagem sem texto de item rola a maior lista da tela.
+- **Toque longo ou rolagem de um item**: dá um toque longo, rola para a frente ou rola para trás em um item um certo número de vezes. Para um item que não consegue fazer isso, o SandFly usa o item mais próximo ao redor que consegue, como uma barra de busca. Uma rolagem sem texto de item rola a maior lista da tela.
 - **Falar o texto**: lê um texto.
 - **Digitar texto**: digita um texto no campo de edição em foco, no cursor. Com **Substituir texto no campo**, o texto substitui o texto do campo.
 - **Abrir app**: abre um app.
@@ -164,7 +164,7 @@ A tela da condição tem **Adicionar teste** e **Testes** e, para **Aguardar at�
 Os testes são:
 
 - **Item na tela**: um item na tela com um texto, e de um tipo de item se você escolher um. Consulte [](#macros-find-items).
-- **Item em foco**: o item com o foco de acessibilidade, ou os itens dentro dele, têm um texto, um tipo de item ou ambos. O texto é opcional.
+- **Item focado**: o item com o foco de acessibilidade, ou os itens dentro dele, têm um texto, um tipo de item ou ambos. O texto é opcional.
 - **Foco dentro de um item**: o item em foco está dentro de um item com um texto, ou é um, como um reprodutor de vídeo encontrado pelo ID do recurso.
 - **App em primeiro plano**: um app está em primeiro plano.
 - **Teclado visível**: o teclado na tela é exibido.
@@ -195,7 +195,7 @@ O "e" vem antes do "ou": a condição é atendida quando todos os testes de um d
 Para rolar uma lista até um item aparecer e depois abri-lo:
 
 1. Adicione **Repetir enquanto** com o teste **Item na tela**, o texto do item e **Mudar para**, de modo que apareça **Nenhum item na tela**.
-2. Adicione **Dar um toque longo ou rolar um item**, **Rolar para a frente**, sem texto de item.
+2. Adicione **Toque longo ou rolagem de um item**, **Rolar para a frente**, sem texto de item.
 3. Depois de **Fim da repetição**, adicione **Tocar no item** com o texto do item.
 
 ### Gravar uma macro {#macros-record}
@@ -235,7 +235,7 @@ As etapas gravadas encontram os itens pelo texto inteiro, como uma expressão re
 - Um dispositivo de áudio que se conecta ou se desconecta, com **Executar quando um dispositivo de áudio é conectado** ou **Executar quando um dispositivo de áudio é desconectado**. Consulte [](#macros-audio-devices).
 - **Executar agora** na tela da macro.
 
-Na categoria **Macros** das listas de comandos, como quando você adiciona um gesto ou um atalho de teclado, as macros aparecem por pasta e por app, nesta ordem:
+Na categoria **Macros** das listas de comandos, como quando você adiciona um gesto, um atalho de teclado ou teclas da linha braille, as macros aparecem por pasta e por app, nesta ordem:
 
 - Cada pasta das macros para todos os apps, com o nome **Pasta de macros** e o nome da pasta.
 - **Todos os apps**: as macros para todos os apps que não estão em uma pasta.
@@ -263,11 +263,11 @@ Uma execução iniciada dessa forma tem estes valores: `{audio.device}`, o nome 
 - **Textos**: o texto, a descrição, a dica e o estado do item, com os nomes que **Corresponder em** usa.
 - **Tipos de item**: os tipos de item que o item é, como **Clicável** ou **Título**.
 - **Itens dentro**: os textos dos itens que estão dentro dele.
-- **Detalhes para scripts**: o ID do recurso, a função, a classe e outros detalhes que os scripts usam.
+- **Detalhes do script**: o ID do recurso, a função, a classe e outros detalhes que os scripts usam.
 - **Propriedades**: os estados, como marcado, que pode receber foco ou senha; as ações, com as etiquetas que o app dá a elas; a linha e a coluna em uma lista ou tabela; os limites na tela; o tipo e o título da janela; o número de itens diretamente dentro dele; e a profundidade, o número de itens dentro dos quais o item está.
 - **App**: o app, a atividade e a janela.
 
-Ative uma linha para copiar o valor dela. **Copiar tudo** copia todos os detalhes como texto. Em versões com scripts, **Adicionar uma regra para este item** abre o construtor de scripts com o item. Consulte [](#scripts).
+Ative uma linha para copiar o valor dela. **Copiar tudo** copia todos os detalhes como texto. Em versões com scripts, **Adicionar regra para este item** abre o construtor de scripts com o item. Consulte [](#scripts).
 
 **Copiar detalhes do item** copia os mesmos detalhes sem abrir a janela e diz "Detalhes do item copiados". **Copiar árvore de tela** copia todos os itens da tela como texto, uma linha para cada item com a classe, o ID, a função, os estados e os textos dele, para escrever scripts.
 

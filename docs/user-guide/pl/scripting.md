@@ -1,6 +1,6 @@
 # Pisanie skryptów SandFly
 
-Ten dodatek opisuje wersję 6 API skryptów SandFly. Skrypt to program w Lua, który zmienia działanie SandFly w wybranej aplikacji lub we wszystkich aplikacjach. Może też dodawać własne polecenia. Instalację, zarządzanie skryptami i tworzenie ich bez pisania kodu opisano w rozdziale „Skrypty i własne etykiety”.
+Ten dodatek opisuje wersję 10 API skryptów SandFly. Skrypt to program w Lua, który zmienia działanie SandFly w wybranej aplikacji lub we wszystkich aplikacjach. Może też dodawać własne polecenia. Instalację, zarządzanie skryptami i tworzenie ich bez pisania kodu opisano w rozdziale „Skrypty i własne etykiety”.
 
 ## Możliwości {#overview}
 
@@ -11,7 +11,7 @@ Skrypty działają na telefonach i tabletach. Zegarki i telewizory ich nie obsł
 - [Reguły](#rules) mogą nazwać lub ukryć element, zmienić kolejność odczytu lub przeczytać wiersz jako jeden element. Mogą też ograniczyć odczyt do wybranych części elementu i dodać pozycje do jego menu **Czynności**.
 - [Obsługa mowy](#speech-hooks) pozwala zmienić wypowiedź dotyczącą elementu, powiadomienia lub komunikatu oraz całą mowę.
 - [Procedury obsługi zdarzeń](#hooks) reagują między innymi na otwarcie aplikacji, zmianę fokusu, edycję tekstu, przewinięcie i powiadomienie.
-- [Polecenia](#commands) mogą działać z gestu, klawiatury, menu i sterowania czytaniem. [Opcje nawigacji](#navigation) przechodzą po wybranych elementach.
+- [Polecenia](#commands) mogą działać z gestu, klawiatury, menu i sterowania czytaniem. [Opcje nawigacji](#navigation) przechodzą po wybranych elementach, a [opcje sterowania czytaniem z czynnościami](#reading-controls-with-actions) dodają czynności dla elementu z fokusem.
 - Kod może znajdować elementy na ekranie, klikać, przewijać, wpisywać tekst, przekazywać dotknięcia, naciskać klawisze i rozpoznawać tekst w wybranym obszarze.
 - Skrypt może odczytywać tekst, odtwarzać dźwięki i tony, uruchamiać wibracje i wyświetlać tekst w brajlu.
 - Może wyświetlać okna dialogowe i pełnoekranowe, zapisywać dane i ustawienia, pobierać dane z internetu, tłumaczyć tekst, uruchamiać makra i polecenia SandFly oraz otwierać aplikacje, linki i strony ustawień. Może też zmieniać ustawienia urządzenia, takie jak Wi-Fi i głośność.
@@ -20,14 +20,14 @@ Skrypty działają na telefonach i tabletach. Zegarki i telewizory ich nie obsł
 
 - Skrypt może korzystać tylko z [uprawnień wymienionych w manifeście](#permissions). Użytkownik widzi je przed instalacją i może wyłączyć każde z osobna.
 - Skrypt nie zmienia [ekranów SandFly](#sandfly-screens), na przykład jego ustawień.
-- Dostęp do plików ogranicza się do odczytu zawartości własnego pakietu. Funkcje `io`, `os.execute`, `debug` i `package` są niedostępne.
+- Dostęp do plików ogranicza się do odczytu zawartości własnego pakietu oraz, z uprawnieniem `files`, plików tekstowych w [pamięci współdzielonej](#shared-storage). Funkcje `io`, `os.execute`, `debug` i `package` są niedostępne.
 - Wywołania Javy lub Androida wymagają [uprawnienia `java`](#java).
 - Każde wywołanie skryptu ma limit 2 sekund. Zobacz [Limity](#limits).
 - Skrypty nie działają po wstrzymaniu SandFly ani po włączeniu **Wyłącz wszystkie skrypty**. [Działanie przy wygaszonym ekranie](#with-the-screen-off) wymaga osobnej zgody.
 
 ### Wersje API {#api-versions}
 
-`sf.apiVersion` zwraca wersję API tej kompilacji SandFly, w której skrypt działa. Elementy dodane po wersji 1 mają adnotację, na przykład *Od wersji 2*. W `minApiVersion` w manifeście podaj najwyższą wersję wymaganą przez elementy, z których korzysta skrypt. Wersje od 2 do 6 rozszerzają API. Skrypty korzystające z wersji 1 działają dalej na tych samych zasadach.
+`sf.apiVersion` zwraca wersję API tej kompilacji SandFly, w której skrypt działa. Elementy dodane po wersji 1 mają adnotację, na przykład *Od wersji 2*. W `minApiVersion` w manifeście podaj najwyższą wersję wymaganą przez elementy, z których korzysta skrypt. Wersje od 2 do 10 rozszerzają API. Skrypty korzystające z wersji 1 działają dalej na tych samych zasadach.
 
 ## Pierwszy skrypt {#write-your-first-script}
 
@@ -40,7 +40,7 @@ local manifest = {
   author = 'Your name',
   version = '1',
   minApiVersion = 6,
-  testedApiVersion = 6,
+  testedApiVersion = 8,
   apps = { 'com.android.settings' },
   permissions = { 'speech' },
   commands = {
@@ -67,16 +67,20 @@ Tabela `manifest` opisuje skrypt, jego zasięg i uprawnienia. SandFly odczytuje 
 5. W ustawieniach SandFly otwórz **Skrypty** > **Hello** > **Dziennik**. Funkcja `print` zapisała tam wiersz `Started in com.android.settings`.
 6. Otwórz **Polecenia** > **Skrypty** i przypisz gest do **Hello: Say hello**. Wróć do ustawień Androida i wykonaj gest. Usłyszysz „Hello, run from command”.
 
-Żeby zaktualizować skrypt, zmień plik, zwiększ `version` i zaimportuj ponownie. Ten sam `id` zastąpi poprzednią wersję. Dane, ustawienia i wybory uprawnień zostaną zachowane. W [części o testowaniu i diagnozowaniu](#testing-and-debugging) opisano dziennik, błędy i przeładowywanie skryptów. Dłuższe skrypty do wykorzystania jako punkt wyjścia znajdziesz w [przykładach](#example-scripts).
+Żeby zaktualizować skrypt, zmień plik, zwiększ `version` i zaimportuj ponownie. Ten sam `id` zastąpi poprzednią wersję. Dane, ustawienia i wybory uprawnień zostaną zachowane.
+
+W [części o testowaniu i diagnozowaniu](#testing-and-debugging) opisano dziennik, błędy i przeładowywanie skryptów. Dłuższe skrypty do wykorzystania jako punkt wyjścia znajdziesz w [przykładach](#example-scripts).
 
 ## Pliki skryptów {#script-files}
+
+Skrypt ma jedną z tych postaci:
 
 - Plik `.lua` do 1 MB jest plikiem `main.lua` skryptu.
 - Archiwum `.zip` może zawierać `main.lua`, kolejne pliki Lua, dźwięki, makra, dane i przekłady. Limit wynosi 5 MB archiwum, 5 MB po rozpakowaniu i 200 plików. `main.lua` może być na najwyższym poziomie albo w pojedynczym wspólnym katalogu. Wpisy zaczynające się od kropki i katalog `__MACOSX` są pomijane.
 
 Nazwa pliku musi mieć rozszerzenie `.lua` lub `.zip`. Do plików w archiwum można sięgnąć przez [require i sf.readFile](#lua-and-files), [sf.playSound](#speech-sound-and-vibration) oraz [sf.macros.run](#macros). [Tłumaczenia](#translations) znajdują się w `locales`.
 
-Instalację rozpocznij przez **Skrypty** > **Importuj skrypt** albo otwórz lub udostępnij plik `.lua`, `.zip` lub prowadzący do niego adres `https` przez **Zainstaluj skrypt SandFly**. Okno instalacji pokazuje pochodzenie skryptu, informację o podpisie SandFly, uprawnienia i polecenia.
+Instalację rozpocznij przez **Skrypty** > **Importuj skrypt** albo otwórz lub udostępnij plik `.lua`, `.zip` lub prowadzący do niego adres `https` przez **Zainstaluj skrypt SandFly**. Okno instalacji pokazuje pochodzenie skryptu, informację o podpisie SandFly, uprawnienia i polecenia. **Skrypty** > **Nowy skrypt z kodu** instaluje plik `main.lua` wpisany w polu tekstowym, sprawdzony w ten sam sposób.
 
 ### Środowisko Lua {#the-lua-environment}
 
@@ -100,9 +104,11 @@ Pozostałe funkcje `os` oraz `io`, `debug`, `package`, `dofile` i `loadfile` są
 
 ## Manifest {#the-manifest}
 
-Umieść `local manifest = { ... }` przed kodem w `main.lua`. SandFly odczyta wartości tekstowe, liczby, `true`, `false`, `nil` i tabele. Komentarze są dozwolone. Zmienne, wywołania funkcji i operator `..` są niedozwolone.
+Umieść `local manifest = { ... }` przed kodem w `main.lua`. SandFly odczytuje tabelę bez uruchamiania skryptu, więc może ona zawierać tylko zwykłe wartości: tekst, liczby, `true`, `false`, `nil` i tabele. Komentarze są dozwolone. Zmienne, wywołania funkcji i operator `..` są niedozwolone.
 
-Tabela z wartościami jest listą, na przykład `{ 'speech', 'screen' }`. Tabela z polami o nazwach jest rekordem, na przykład `{ id = 'x' }`. Nie mieszaj tych postaci. `{}` oznacza pustą listę. W kodzie możesz odczytać manifest przez `sf.manifest()`.
+Tabela z wartościami jest listą, na przykład `{ 'speech', 'screen' }`. Tabela z polami o nazwach jest rekordem, na przykład `{ id = 'x' }`. Nie mieszaj tych postaci. `{}` oznacza pustą listę.
+
+W kodzie możesz odczytać manifest przez `sf.manifest()`.
 
 | Pole | Typ | Zastosowanie |
 | --- | --- | --- |
@@ -110,7 +116,7 @@ Tabela z wartościami jest listą, na przykład `{ 'speech', 'screen' }`. Tabela
 | `name` | Tekst | Wymagany. Widoczny na liście skryptów i na początku tytułu okien skryptu. |
 | `author` | Tekst | Wymagany. |
 | `minApiVersion` | Liczba | Wymagana najstarsza [wersja API](#api-versions). |
-| `testedApiVersion` | Liczba | Najwyższa sprawdzona wersja. Wymagana, nie niższa od `minApiVersion`. SandFly może ostrzec o zmianie wywołań po podanej wersji. Między wersjami 1 i 6 takie zmiany nie występują. |
+| `testedApiVersion` | Liczba | Najwyższa sprawdzona wersja. Wymagana, nie niższa od `minApiVersion`. SandFly ostrzega o skrypcie sprawdzonym tylko z wersją starszą niż ostatnia wersja, która zmieniła istniejące wywołania. Od wersji 1 żadna wersja tego nie zrobiła, więc żaden skrypt nie dostaje jeszcze tego ostrzeżenia. |
 | `version` | Tekst | Wersja skryptu, na przykład `'1.2'`. Domyślna to `'1'`. Porównywana po częściach liczbowych, więc `'1.10'` jest nowsza od `'1.9'`. Zwiększ przy [publikacji zmian](#publish-a-script). |
 | `description` | Tekst | Opis na stronie skryptu i przy instalacji. |
 | `homepage` | Tekst | Adres `http` lub `https`. Na stronie skryptu pojawia się wtedy **Otwórz stronę domową**. |
@@ -120,10 +126,13 @@ Tabela z wartościami jest listą, na przykład `{ 'speech', 'screen' }`. Tabela
 | `rules` | Lista | [Reguły](#rules) zmieniające elementy. |
 | `commands` | Lista | [Polecenia](#commands) dla użytkownika. |
 | `navigation` | Lista | [Sposoby nawigacji](#navigation). |
+| `readingControls` | Lista | Od wersji 8. [Opcje sterowania czytaniem z czynnościami](#reading-controls-with-actions) dla elementu z fokusem. |
 | `onDemand` | Wartość logiczna | Od wersji 4. [Ładuje skrypt](#scripts-loaded-on-demand) wyłącznie do wykonania polecenia. |
 | `keepLoaded` | Wartość logiczna | Od wersji 5. Dodaje **Działaj przy wygaszonym ekranie** na stronie skryptu. Zobacz [działanie przy wygaszonym ekranie](#with-the-screen-off). |
 
-SandFly ignoruje inne pola najwyższego poziomu. Nieznane pola reguł, zapytań, czynności lub nawigacji powodują odrzucenie manifestu. SandFly poda nazwę pola. Jeśli `minApiVersion` jest za wysokie, nadal możesz zainstalować skrypt, ale SandFly wyświetli informację o zgodności przy instalacji, na stronie i w dzienniku.
+SandFly ignoruje inne pola najwyższego poziomu. Nieznane pola reguł, zapytań, czynności, nawigacji lub opcji sterowania czytaniem powodują odrzucenie manifestu. SandFly poda nazwę pola.
+
+Jeśli `minApiVersion` jest za wysokie, nadal możesz zainstalować skrypt, ale SandFly wyświetli informację o zgodności przy instalacji, na stronie i w dzienniku.
 
 ### Gdzie działa skrypt {#where-a-script-runs}
 
@@ -154,13 +163,15 @@ Skrypty nie zmieniają ekranów SandFly. Dzięki temu **Skrypty** w ustawieniach
 - Wywołania wymagające `screen`, `actions`, `system` lub `dialogs` zgłaszają błąd. Dotyczy to też `sf.commands.run`, `sf.macros.run`, `sf.feedback.mute` i `sf.touch.lock`. Tych błędów SandFly nie liczy do limitu powodującego wyłączenie skryptu.
 - `sf.speak` nie przerywa trwającej wypowiedzi, a `sf.speech.stop` nie zatrzymuje mowy.
 
+[Okna w aktywności](#windows-in-an-activity) nie są ekranami SandFly.
+
 Nie można wskazać SandFly w `apps`. Skrypt globalny pozostaje załadowany, więc działają jego ustawienia. Uprawnienie `java` daje pełny dostęp i wykracza poza te ograniczenia.
 
 ### Działanie przy wygaszonym ekranie {#with-the-screen-off}
 
 Od wersji 5 skrypt z `keepLoaded = true` może pozostać w pamięci przy wygaszonym ekranie. Dotyczy to na przykład skryptu odczytującego godzinę lub przypomnienia. Użytkownik włącza **Działaj przy wygaszonym ekranie** na stronie skryptu. Po instalacji opcja jest wyłączona. Skrypt nie może jej sam włączyć. Tylko skrypty bez `apps` i `onDemand` mogą używać `keepLoaded`.
 
-Przy wygaszonym ekranie nadal działają liczniki, żądania i `sf.speak`. Zdarzenia ekranu, takie jak `onFocus`, nie są obsługiwane. Liczniki nie budzą telefonu i mogą wykonać się później.
+Przy wygaszonym ekranie nadal działają liczniki, żądania, `sf.speak` i `onAudioDevice`. Zdarzenia ekranu, takie jak `onFocus`, nie są obsługiwane. Liczniki nie budzą telefonu i mogą wykonać się później.
 
 ### Ładowanie na żądanie {#scripts-loaded-on-demand}
 
@@ -169,7 +180,7 @@ Od wersji 4 `onDemand = true` pozwala trzymać skrypt poza pamięcią, dopóki n
 Zmienne nie przechodzą między uruchomieniami. Do trwałych danych użyj [`sf.storage`](#storage). Obsługa zdarzeń działa tylko przy załadowanym skrypcie. Skrypt ładowany na żądanie ma następujące ograniczenia.
 
 - Musi mieć co najmniej jedno polecenie. Każde z nich ma tylko `id` i `title`. Użytkownik przypisze polecenia na ekranie **Polecenia**.
-- Nie może mieć `apps`, `rules`, `navigation` ani ustawień typu przycisk.
+- Nie może mieć `apps`, `rules`, `navigation`, `readingControls` ani ustawień typu przycisk.
 - Nie może wywoływać `sf.bind` ani `sf.unbind`.
 
 Zobacz [przykład wyszukiwania w Wikipedii](scripting/examples/wikipedia-search.lua).
@@ -182,26 +193,29 @@ Wywołanie bez wymaganego dostępu zgłosi błąd „This script needs the *name
 
 | Uprawnienie | Dostęp |
 | --- | --- |
-| `screen` | Czytanie ekranu, w tym `sf.screen`, odczyty [elementu](#items), `sf.speech.last()` i rozpoznawanie tekstu. Elementy przekazywane do procedur obsługi zdarzeń, poleceń i czynności mają bez tego uprawnienia wartość `nil`. Wymagają go `onFocus`, `onAnnouncement`, `onTextChange`, `onContentChange`, `onScroll`, `onSelectionChange`, `onClick`, `onLongClick`, `onInputFocus` i czynności odczytujące tekst elementu. W skrypcie globalnym obejmuje również `sf.app()`, `onAppEnter`, `onAppLeave` i `onWindowChange`. |
+| `screen` | Czytanie ekranu, w tym `sf.screen`, odczyty [elementu](#items), `sf.speech.last()`, rozpoznawanie tekstu i `sf.chart.explore`. Elementy przekazywane do procedur obsługi zdarzeń, poleceń i czynności mają bez tego uprawnienia wartość `nil`. Wymagają go `onFocus`, `onAnnouncement`, `onTextChange`, `onContentChange`, `onScroll`, `onSelectionChange`, `onClick`, `onLongClick`, `onInputFocus` i czynności odczytujące tekst elementu. W skrypcie globalnym obejmuje również `sf.app()`, `onAppEnter`, `onAppLeave` i `onWindowChange`. |
 | `actions` | Czynności elementu, w tym `item:focus()`, `item:setText()`, `item:tap()` i pozostałe operacje dotykowe, `sf.screen.click`, `sf.touch`, `sf.keys.type`, `sf.keys.press`, `buttonActions` i czynności reguł poza odczytem. |
 | `speech` | `sf.speak`, `sf.message`, `sf.speech.stop`, `sf.braille.show`, `sf.feedback.mute`, reguły modyfikujące element, `sf.rules` i zmienianie wypowiedzi, w tym `onSpeech`. |
 | `passwords` | Tekst pól haseł w elementach i zdarzeniach. Bez zgody ma wartość `nil`. |
-| `input` | Przypisania `gesture`, `keys`, `menu`, `control`, `sf.bind`, `sf.unbind`, `navigation`, `sf.commands.run`, `sf.keys.passAll`, `onActions` i czynności w regułach. Od wersji 6 polecenia bez własnych przypisań go nie potrzebują. Wcześniej było wymagane dla każdego polecenia. |
+| `input` | Przypisania `gesture`, `keys`, `menu`, `control`, `sf.bind`, `sf.unbind`, `navigation`, `readingControls`, `sf.commands.run`, `sf.keys.passAll`, `onActions` i czynności w regułach. Od wersji 6 polecenia bez własnych przypisań go nie potrzebują. Wcześniej było wymagane dla każdego polecenia. |
 | `network` | `sf.fetch` i `sf.translate`. |
 | `clipboard` | `sf.clipboard`. |
 | `system` | `sf.system`, `sf.resume`, `sf.device.setVolume`, `sf.device.setRingerMode`, `sf.device.set` i `sf.device.media`. |
 | `notifications` | `onNotification` z powiadomieniami wszystkich aplikacji. |
 | `events` | `onEvent` ze zdarzeniami dostępności wszystkich aplikacji, również wpisywaniem. |
 | `dialogs` | `sf.ui`. |
+| `files` | Od wersji 8. `sf.files`. Zobacz [Pamięć współdzielona](#shared-storage). |
 | `java` | Moduł [Java](#java) z LuaJava. |
 
 Bez uprawnień można odtwarzać dźwięki, tony i wibracje, używać `sf.speech.isSpeaking`, odczytywać informacje o urządzeniu oraz używać danych, ustawień, liczników, `sf.text`, `sf.readFile`, `require`, `sf.commands.list`, dziennika, JSON i lokalizacji. `sf.app()` nie potrzebuje dodatkowej zgody w skrypcie z `apps`.
 
-SandFly oznacza `passwords`, `network`, `clipboard`, `system`, `notifications`, `events`, `dialogs` i `java` jako uprawnienia dla zaufanych skryptów. Bez `input` SandFly odrzuci manifest z `navigation` lub z poleceniami zawierającymi własne przypisania `gesture`, `keys`, `menu` albo `control`.
+SandFly oznacza `passwords`, `network`, `clipboard`, `system`, `notifications`, `events`, `dialogs`, `files` i `java` jako uprawnienia dla zaufanych skryptów. Bez `input` SandFly odrzuci manifest z `navigation` lub `readingControls` albo z poleceniami zawierającymi własne przypisania `gesture`, `keys`, `menu` albo `control`.
 
 ### Java {#java}
 
 Uprawnienie `java` włącza [moduł LuaJava](https://luajava.iroiro.party/api.html), między innymi `java.import`, `java.new` i `java.proxy`. Kod może wykonywać wywołania Javy z dostępem SandFly w każdej aplikacji. Pozostałe uprawnienia skryptu nie ograniczają wywołań Javy. Potrzebujesz go na przykład do operacji niedostępnych w `sf`, jak zapisanie zrzutu do pliku lub udostępnienie pliku innej aplikacji.
+
+Dotyczy to też pamięci współdzielonej: gdy użytkownik zezwoli SandFly na dostęp do wszystkich plików dla skryptu z uprawnieniem `files`, kod Javy w każdym skrypcie z uprawnieniem `java` również może z niej korzystać. Zanim użytkownik na to zezwoli, SandFly wyświetla listę tych skryptów. Skrypt korzystający z pamięci współdzielonej prosi o `files`, z `java` lub bez, bo SandFly otwiera ustawienie Androida tylko dla tego uprawnienia.
 
 ```lua
 local Build = java.import('android.os.Build')
@@ -309,11 +323,21 @@ Od wersji 6 krok w `steps` ma postać `{ click = item, where = 'item' }`. Zamias
 } }
 ```
 
+Od wersji 8 krok może mieć też postać `{ command = id }`. Uruchamia on polecenie SandFly, na przykład `'QUICK_SETTINGS'` lub `'BACK'`, tak jak [`sf.commands.run`](#run-sandfly-commands), z uprawnieniami, których to polecenie wymaga. Krok po poleceniu czeka na swój element do 3 sekund, bo polecenie może otworzyć okno, na przykład szybkie ustawienia. Czynność z poleceniem, którego `sf.commands.run` nie może uruchomić, z makrem lub z menu Czynności nie wykonuje niczego, a dziennik dostaje ostrzeżenie.
+
+```lua
+{ title = 'Hotspot', steps = {
+  { command = 'QUICK_SETTINGS' },
+  { click = { contentDescription = 'Hotspot' }, where = 'screen' },
+  { command = 'BACK' },
+} }
+```
+
 ### Jak sprawdzić dane elementu {#find-the-details-of-an-item}
 
 Do napisania reguły lub zapytania potrzebujesz identyfikatora, klasy, roli i tekstów elementu. Pokazują je trzy pozycje w kategorii **Ustawienia programisty** na ekranie **Polecenia**. Możesz przypisać im gest albo dodać je do menu SandFly.
 
-- **Sprawdź element z fokusem** otwiera **Szczegóły elementu**. W **Elementy wewnątrz** znajdziesz listę zawartości elementu w kolejności odczytu. Przy każdej pozycji zobaczysz poziom, klasę, klikalność i teksty. Poziom 1 oznacza bezpośrednie dzieci. Dzięki tym danym możesz odróżnić zwykły tekst od przycisku z takim samym napisem.
+- **Sprawdź element z fokusem** otwiera **Szczegóły elementu**. W **Elementy wewnątrz** znajdziesz listę zawartości elementu w kolejności odczytu. Przy każdej pozycji zobaczysz poziom, klasę, klikalność i teksty. Poziom 1 oznacza bezpośrednie dzieci. Dzięki tym danym możesz odróżnić zwykły tekst od przycisku z takim samym napisem. **Właściwości** podają stany, działania, pozycję na liście, granice, okno i głębokość elementu.
 - **Kopiuj szczegóły elementu** kopiuje te dane do schowka.
 - **Kopiuj drzewo ekranu** kopiuje drzewo wszystkich elementów okna. Na początku podaje aplikację, aktywność i tytuł okna. Potem zapisuje po jednym wierszu na element, zawsze przed jego dziećmi. Każdy wiersz podaje poziom, klasę, ID, rolę, stany, teksty, nazwane działania i pasujące reguły skryptów. Przykład to `level 5: Button; id: send; clickable, focusable; description: Send`. Poziom 0 to najwyższy element okna. Rodzicem pozycji jest najbliższy wcześniejszy wiersz o niższym poziomie.
 
@@ -345,6 +369,8 @@ Zapytania służą do wyszukiwania w regułach, nawigacji i kodzie. Podaj ID jak
 ## Elementy {#items}
 
 Obsługa zdarzeń, polecenia, czynności i `sf.screen` przekazują migawkę elementu. Pola opisują stan z chwili pobrania. Użyj `item:refresh()` po zmianie ekranu. Brakujące pole ma wartość `nil`.
+
+Od wersji 10 elementy przekazywane do `onFocus`, `onActions` i opcji sterowania czytaniem z czynnościami pobierają każde pole z SandFly dopiero przy pierwszym użyciu przez skrypt. Pole użyte po raz pierwszy po `item:refresh()` albo po tym, jak inne wywołanie przekazało ten sam element, ma więc nowszą wartość. `rawget` i `next` na takim elemencie zwracają tylko dotąd użyte pola, a `pairs` i `json.encode` zwracają wszystkie. SandFly przechowuje 500 ostatnich elementów przekazanych do skryptu. Pole użyte po raz pierwszy po usunięciu elementu ma wartość `nil`.
 
 | Pole | Wartość |
 | --- | --- |
@@ -443,7 +469,7 @@ stop() -- removes it
 
 | Funkcja | Moment wywołania | Argumenty | Uprawnienie |
 | --- | --- | --- | --- |
-| `sf.onFocus` | Przed odczytaniem elementu, na którym jest fokus. | Element i planowany tekst. | `screen` |
+| `sf.onFocus` | Przed odczytaniem elementu, na którym jest fokus. Od wersji 10: po podaniu [filtra](#filters-on-items) tylko dla elementów, które on przyjmuje. | Element i planowany tekst. | `screen` |
 | `sf.onSpeech` | Przed wypowiedzią SandFly. | Tekst. | `speech` |
 | `sf.onNotification` | Przed odczytem powiadomienia lub krótkiego komunikatu Androida. | `{ package, toast, title, text, category }` i tekst odczytu. `toast` ma wartość `true` dla krótkiego komunikatu typu toast. | `notifications` |
 | `sf.onAnnouncement` | Przed komunikatem aplikacji obsługiwanej przez skrypt. | `{ package, text }` i tekst odczytu. | `screen` |
@@ -458,13 +484,14 @@ stop() -- removes it
 | `sf.onEvent` | Dla każdego zdarzenia dostępności we wszystkich aplikacjach. | `{ type, package, className, text, contentDescription, beforeText, password, windowId, time }`. Dodatkowo `changeTypes` dla treści i okien albo `notification` jak w `onNotification`. `type` to na przykład `'viewClicked'` lub `'windowStateChanged'`. | `events` |
 | `sf.onSettingChange` | Przy zmianie ustawienia skryptu w menu lub przez `sf.settings.set`. | Klucz i nowa wartość. | Brak |
 | `sf.onButton` | Po naciśnięciu przycisku w ustawieniach skryptu. | Klucz. | Brak |
-| `sf.onActions` | Przy przygotowaniu menu czynności. | Element. Zwróć listę `{ title, run }`. | `input` |
+| `sf.onAudioDevice` | Od wersji 9. Około 1,5 sekundy po podłączeniu lub odłączeniu wyjścia audio, na przykład słuchawek Bluetooth lub przewodowych. Nie liczą się wyjścia podłączone przy uruchomieniu SandFly ani wyjście, które w tym czasie zostanie odłączone i ponownie podłączone. | `{ name, type, connected }`. `type` to `'bluetooth'`, w tym aparaty słuchowe, lub `'wired'`, w tym dźwięk przez USB. `connected` ma wartość `false` po odłączeniu. | Brak |
+| `sf.onActions` | Przy przygotowaniu menu czynności. Od wersji 10: po podaniu [filtra](#filters-on-items) tylko dla elementów, które on przyjmuje. | Element. Zwróć listę `{ title, run }`. | `input` |
 
 `node` to źródłowy element lub `nil`. Bez `passwords` tekst pola hasła jest zastąpiony przez `nil`. Procedury z polem `node` dostają zdarzenia tylko z aplikacji objętych skryptem. SandFly pomija własne zdarzenia. Przy 100 oczekujących `onEvent` odrzuca następne.
 
 `onAppEnter` działa też przy załadowaniu skryptu z aplikacją na pierwszym planie. `onAppLeave` dla skryptu z `apps` ma przy usuwaniu z pamięci 250 ms.
 
-`sf.onActions` musi zwrócić listę w 50 ms. Samo przygotowanie listy nie może czekać. Każda funkcja `run` jest wywoływana z elementem jako zadanie i może poczekać na wynik. Domyślnie czynności pojawiają się za pozycjami aplikacji. Od wersji 5 `first = true` umieszcza je przed nimi.
+`sf.onActions` musi zwrócić listę w 50 ms. Samo przygotowanie listy nie może czekać. Każda funkcja `run` jest wywoływana z elementem jako zadanie i może poczekać na wynik. Domyślnie czynności pojawiają się za pozycjami aplikacji. Od wersji 5 `first = true` umieszcza je przed nimi. Aby wszystkie czynności skryptu pojawiły się przed czynnościami aplikacji, nadaj każdej `first = true`. Kolejność jest taka sama w menu Czynności i w opcji sterowania czytaniem **Czynności**. Aby długa lista nie trafiła do menu Czynności, użyj [opcji sterowania czytaniem z czynnościami](#reading-controls-with-actions).
 
 ```lua
 -- Needs screen, actions and input.
@@ -473,6 +500,23 @@ sf.onActions(function(row)
   if reply then
     return { { title = 'Reply', first = true, run = function() reply:click() end } }
   end
+end)
+```
+
+### Filtry elementów {#filters-on-items}
+
+Od wersji 10 `sf.onFocus` i `sf.onActions` przyjmują filtr przed funkcją: `sf.onFocus(filter, fn)`. Funkcja jest wywoływana tylko dla elementów, których ID przyjmuje filtr, a dla elementu, którego nie przyjmuje żadna funkcja danego zdarzenia, SandFly w ogóle nie wywołuje skryptu. Bez filtra funkcja jest wywoływana dla każdego elementu, a SandFly wywołuje skrypt dla każdego elementu.
+
+| Klucz | Wartość | Przyjmuje element |
+| --- | --- | --- |
+| `id` | Tekst lub lista tekstów | którego ID jest jednym z nich. ID bez dwukropka jest porównywane z częścią po `:id/`, tak jak w regułach. |
+| `idContains` | Tekst lub lista tekstów | którego ID zawiera jeden z nich, z uwzględnieniem wielkości liter. |
+
+Filtr wymaga `id`, `idContains` lub obu, każde z najwyżej 100 tekstami. Element bez ID nie jest przyjmowany, a bez uprawnienia `screen` nie jest przyjmowany żaden element.
+
+```lua
+sf.onFocus({ id = 'timestamp' }, function(item, text)
+  return { before = 'Sent' }
 end)
 ```
 
@@ -518,6 +562,7 @@ commands = {
 | `keys` | [Klawisze](#keys) lub ich lista. |
 | `menu` | `true` dodaje do menu SandFly. |
 | `control` | `true` dodaje do sterowania czytaniem. Ruch w górę lub w dół wywołuje polecenie z `direction` równym `'previous'` lub `'next'`. |
+| `overKeyboard` | Od wersji 7. `true` pozwala uruchomić polecenie z przypisania na ekranie **Polecenia**, gdy widoczna jest ekranowa klawiatura brajlowska, i przekazuje jego dotknięcia do aplikacji pod klawiaturą. Zobacz [Nad klawiaturą brajlowską](#over-the-braille-keyboard). |
 
 `gesture`, `keys`, `menu` i `control` wymagają `input`. Od wersji 6 polecenie zawierające tylko `id` i `title` nie potrzebuje tego uprawnienia. Wcześniej wymagało go każde polecenie. Skrypt wykonujący zadanie po użyciu polecenia, na przykład włączający latarkę, deklaruje tylko uprawnienia potrzebne do wykonania zadania. Manifest mieści do 50 poleceń.
 
@@ -536,11 +581,19 @@ Rekord zdarzenia zawiera:
 - `direction` równe `'next'` albo `'previous'` przy sterowaniu czytaniem, w pozostałych przypadkach `nil`,
 - `node`, czyli element, na którym jest fokus lub na którym otwarto menu. Bez `screen` jest to `nil`.
 
-Zwróć `false` przed czekaniem na jakikolwiek wynik, żeby SandFly wykonał standardowe przypisanie gestu lub klawiszy. Skróty skryptu mają pierwszeństwo przed zwykłymi przypisaniami. Wyjątkiem jest gest **Włącz lub wyłącz wszystkie skrypty**. Gdy dwa skrypty używają tego samego gestu lub klawiszy, pierwszeństwo mają skrypty aplikacji. Później liczy się kolejność ustawiona przez **Uruchamiaj wcześniej** i **Uruchamiaj później** na stronach skryptów. Użytkownik może na stronie skryptu wyłączyć lub zmienić każdy gest i skrót.
+Zwróć `false` przed czekaniem na jakikolwiek wynik, żeby SandFly wykonał standardowe przypisanie gestu lub klawiszy.
+
+Gdy skrypt działa, jego klawisze mają pierwszeństwo przed klawiszami SandFly. Jego gesty mają pierwszeństwo przed gestami SandFly w kolejności ustawionej przez użytkownika w **Gesty** > **Kolejność gestów**: domyślnie po używanym profilu gestów, a przed **Gesty na elementach**, **Gesty w aplikacjach** i ekranem **Gesty**. Gest przypisany do **Włącz lub wyłącz wszystkie skrypty** nigdy nie trafia do skryptów. Gdy dwa skrypty używają tego samego gestu lub klawiszy, pierwszeństwo mają skrypty aplikacji. Później liczy się kolejność ustawiona przez **Uruchamiaj wcześniej** i **Uruchamiaj później** na stronach skryptów. Użytkownik może na stronie skryptu wyłączyć lub zmienić każdy gest i skrót.
 
 Od wersji 4 wszystkie polecenia włączonego skryptu pojawiają się w **Polecenia** > **Skrypty**. Każda pozycja zawiera nazwę skryptu i polecenia, na przykład **Hello: Say hello**. Tak jak przy poleceniach SandFly użytkownik może przypisać pozycję do gestu lub skrótu, dodać ją do menu SandFly, własnego menu lub własnej opcji sterowania czytaniem albo przypisać do gestu w aplikacji. Takie przypisania mają `event.via = 'command'` i nie pojawiają się na stronie skryptu.
 
 Jeśli polecenie uruchomi się przy wyłączonym skrypcie, poza aplikacjami, w których ten działa, albo na ekranie SandFly, usłyszysz komunikat o niedostępności skryptu na tym ekranie.
+
+### Nad klawiaturą brajlowską {#over-the-braille-keyboard}
+
+Od wersji 7. Gdy widoczna jest ekranowa klawiatura brajlowska, brajlowskie wprowadzanie na ekranie lub pismo odręczne, polecenie przypisane na ekranie **Polecenia** nie jest uruchamiane, a SandFly tylko odtwarza dźwięk, bo okno otwarte nad klawiaturą by ją zasłoniło. Z `overKeyboard = true` polecenie działa nad ekranową klawiaturą brajlowską. Nad brajlowskim wprowadzaniem na ekranie i pismem odręcznym nadal nie działa. Używaj tej opcji tylko w poleceniach, które nie otwierają okna dialogowego, na przykład naciskają przycisk. `gesture` i `keys` z manifestu nie są w ten sposób wstrzymywane, z `overKeyboard` lub bez.
+
+Dotknięcie polecenia z `overKeyboard`, z `sf.touch` lub `item:tap()`, przechodzi przez klawiaturę brajlowską do aplikacji pod nią, zamiast wpisać punkt, aż do końca dotyku. Przechodzą tylko dotknięcia wykonane przez procedurę samego polecenia, także po [oczekiwaniu](#waiting). Dotknięcia procedur obsługi zdarzeń, reguł, liczników i zadań `sf.run`, które ona uruchamia, wpisują punkty, tak jak dotknięcia innych poleceń.
 
 ### Skróty klawiszowe {#keys}
 
@@ -572,6 +625,45 @@ navigation = {
 ```
 
 Każdy wpis dodaje opcję sterowania czytaniem o nazwie `title`. Ruch w górę lub w dół przechodzi do poprzedniego albo następnego widocznego elementu w oknie pasującego do `id`, `match` lub obu. Brak wyniku uruchamia dźwięk. Wymagane jest `input`. W manifeście może być do 20 takich wpisów.
+
+## Opcje sterowania czytaniem z czynnościami {#reading-controls-with-actions}
+
+Od wersji 8. Opcja sterowania czytaniem z czynnościami działa jak opcja **Czynności**, z czynnościami, które skrypt podaje dla elementu z fokusem. Użyj jej, aby oddzielić grupy czynności, na przykład sterowanie odtwarzaniem wiadomości głosowej, zamiast dodawać wszystkie do menu Czynności. Zadeklaruj każdą opcję w manifeście, a jej czynności podaj w kodzie:
+
+```lua
+readingControls = {
+  { id = 'audio', title = 'Audio controls' },
+},
+```
+
+```lua
+-- Needs screen, actions and input.
+sf.onReadingControl('audio', function(row)
+  local play = row:find({ textContains = 'Play' })
+  local forward = row:find('forward_button')
+  if not play or not forward then
+    return nil
+  end
+  return {
+    { title = 'Play', run = function() play:click() end },
+    { title = 'Seek forward', run = function() forward:click() end },
+  }
+end)
+```
+
+| Pole | Zastosowanie |
+| --- | --- |
+| `id` | Wymagany. Do 64 liter, cyfr, kropek (`.`), łączników (`-`) i podkreśleń (`_`), unikatowy w manifeście. |
+| `title` | Wymagany. Nazwa opcji sterowania czytaniem. |
+
+**`sf.onReadingControl(id, fn)`** podaje czynności opcji `id`, którą musi deklarować manifest. `fn` dostaje element z fokusem i zwraca listę `{ title, run }`, tak jak [`sf.onActions`](#hooks), albo `nil`. Kolejne wywołanie dla tego samego `id` zastępuje funkcję. Zwrócona funkcja ją usuwa.
+
+- Opcja jest dostępna w sterowaniu czytaniem tylko wtedy, gdy skrypt działa, a element z fokusem ma w niej czynności, czyli `fn` zwraca co najmniej jedną. Gdy żaden element nie ma fokusu, opcji nie ma.
+- Gdy opcja jest wybrana, przesunięcie w dół lub w górę odczytuje następną lub poprzednią czynność, a dwukrotne stuknięcie wykonuje ostatnio odczytaną czynność. Przed przesunięciem i po zmianie fokusu dwukrotne stuknięcie aktywuje element.
+- `fn` odpowiada od razu i nie może czekać. Musi odpowiedzieć w ciągu 50 milisekund, które opcje sterowania czytaniem wszystkich skryptów dzielą dla jednego gestu, inaczej opcja nie jest dostępna dla tego elementu. SandFly przechowuje odpowiedź dla elementu przez 1 sekundę, a dłużej, gdy 50 milisekund jest wykorzystane. Każda funkcja `run` jest wywoływana z elementem jako zadanie, więc może czekać.
+- Użytkownik może wyłączyć i przenieść każdą opcję w **Sterowanie czytaniem**, gdzie jest widoczna w grupie **Skrypty** jako „Nazwa skryptu: tytuł”. Poza tym zachowuje się jak opcje sterowania czytaniem SandFly i własne opcje sterowania czytaniem.
+
+Opcje sterowania czytaniem z czynnościami wymagają uprawnienia `input`. Manifest może mieć ich do 20. Wymagają Androida 11 lub nowszego.
 
 ## Mowa, dźwięk i wibracje {#speech-sound-and-vibration}
 
@@ -650,7 +742,7 @@ end)
 
 ### Rozpoznawanie tekstu {#recognizing-text}
 
-Od wersji 2 `sf.screen.recognizeText()` i `item:recognizeText()` rozpoznają tekst ze zrzutu lokalnie. Wybór pisma zależy od języka mowy i urządzenia. Dostępne są alfabet łaciński, chiński, japoński, koreański i dewanagari.
+Od wersji 2 `sf.screen.recognizeText()` i `item:recognizeText()` rozpoznają tekst ze zrzutu lokalnie. Wybór pisma zależy od języka mowy i urządzenia. Dostępne są alfabet łaciński, chiński, japoński, koreański i dewanagari, a także inne pisma, takie jak cyrylica lub alfabet arabski, po pobraniu modelu języka w **Opisy obrazów i ekranu** > **Modele rozpoznawania tekstu**.
 
 Wywołanie [czeka na wynik](#waiting) i wymaga `screen` oraz Androida 11 lub nowszego. Zwraca `{ text, blocks }`. Blok to `{ text, bounds, lines }`, a wiersz `{ text, bounds }`. Współrzędne są w pikselach. Możesz ich użyć do dotknięcia wyniku przez `sf.touch.tap`.
 
@@ -676,7 +768,7 @@ Od wersji 2. Wymagają `actions`, a gdy można [poczekać](#waiting), zwracają 
 
 ### Dotykanie ekranu {#touch-the-screen}
 
-Dotykanie ekranu wymaga Androida 11 lub nowszego. Punkty to współrzędne ekranu w pikselach, od 0. Podczas dotyku wykonywanego przez skrypt dotknięcia trafiają bezpośrednio do aplikacji. Dzięki temu SandFly nie rozpoznaje dotknięć skryptu jako swoich gestów.
+Dotykanie ekranu wymaga Androida 11 lub nowszego. Punkty to współrzędne ekranu w pikselach, od 0. Podczas dotyku wykonywanego przez skrypt dotknięcia trafiają bezpośrednio do aplikacji. Dzięki temu SandFly nie rozpoznaje dotknięć skryptu jako swoich gestów. Od Androida 13 dotyk zaczyna się dopiero wtedy, gdy na ekranie nie ma żadnego palca, więc polecenie gestu z przytrzymaniem, na przykład **Przesuń w dół, potem w lewo i przytrzymaj**, dotyka ekranu po uniesieniu palca. Jeśli palec pozostaje na ekranie przez 10 sekund, dotyk nie zostaje wykonany, a wywołanie zwraca `false`. Dotyk polecenia z `overKeyboard` przechodzi też przez ekranową klawiaturę brajlowską. Zobacz [Nad klawiaturą brajlowską](#over-the-braille-keyboard).
 
 - `sf.touch.tap(x, y)` dotyka punktu.
 - `sf.touch.doubleTap(x, y)` dotyka go dwa razy.
@@ -694,7 +786,7 @@ sf.touch.gesture({
 
 Od wersji 6 `sf.touch.lock(ms)` blokuje dotyk przez `ms` milisekund, najwyżej 10 000. Dotknięcia i gesty użytkownika w tym czasie nie działają ani nie trafiają do aplikacji. Gesty skryptu z `sf.touch` nadal do niej trafiają. Funkcja zwraca uchwyt z metodą `release()`. Metoda kończy blokadę. Możesz też wywołać `sf.touch.unlock()`, żeby zakończyć blokadę rozpoczętą przez ten skrypt.
 
-Blokada kończy się, gdy skrypt zostanie zwolniony z pamięci, zgłosi błąd lub aplikacja, w której ją włączono, przestanie być widoczna. Użytkownik może ją zakończyć, naciskając oba klawisze głośności jednocześnie lub wykonując **Zablokuj lub odblokuj dotyk**. Nowa blokada zastępuje poprzednią także wtedy, gdy pochodzi z innego skryptu. Blokada jest niedostępna na ekranach SandFly. Do jej działania wymagany jest Android 13 lub nowszy oraz włączone **Rozpoznawaj gesty w SandFly**.
+Blokada kończy się, gdy skrypt zostanie zwolniony z pamięci, zgłosi błąd lub aplikacja, w której ją włączono, przestanie być widoczna. Użytkownik może ją zakończyć, naciskając oba klawisze głośności jednocześnie lub wykonując **Zablokuj lub odblokuj dotyk**. Nowa blokada zastępuje poprzednią także wtedy, gdy pochodzi z innego skryptu. Blokada jest niedostępna na ekranach SandFly. Do jej działania wymagany jest Android 13 lub nowszy oraz włączone **Rozpoznawaj gesty w SandFly**. W innych przypadkach nic nie jest blokowane.
 
 ### Pisanie i naciskanie klawiszy {#type-and-press-keys}
 
@@ -715,7 +807,7 @@ Od wersji 3 `sf.keys.passAll(on)` przekazuje wszystkie klawisze Androidowi i apl
 
 Użyj `sf.keys.passAll()` lub `sf.keys.passAll(true)`, żeby zacząć przekazywanie. `sf.keys.passAll(false)` je kończy. Wymagane jest `input`.
 
-Przekazywanie działa, dopóki skrypt jest w pamięci. Skrypt z `apps` kończy przekazywanie po opuszczeniu jego aplikacji. Skrypt działający we wszystkich aplikacjach przekazuje klawisze, dopóki nie zakończy pracy. Ekrany SandFly nie przekazują klawiszy w tym trybie. Użycie skrótu **Włącz lub wyłącz obsługę klawiatury przez SandFly** kończy przekazywanie aż do ponownego wywołania `sf.keys.passAll`. SandFly nie ogłasza początku ani końca przekazywania ze skryptu. Dodaj więc własny komunikat dla użytkownika.
+Przekazywanie działa, dopóki skrypt jest w pamięci. Skrypt z `apps` kończy przekazywanie po opuszczeniu jego aplikacji. Skrypt działający we wszystkich aplikacjach przekazuje klawisze, dopóki nie zakończy pracy. Klawisze nigdy nie są przekazywane na ekranach SandFly ani na ekranie blokady. Użycie skrótu **Włącz lub wyłącz obsługę klawiatury przez SandFly** kończy przekazywanie aż do ponownego wywołania `sf.keys.passAll`. SandFly nie ogłasza początku ani końca przekazywania ze skryptu. Dodaj więc własny komunikat dla użytkownika.
 
 ```lua
 -- A game that uses every key.
@@ -732,10 +824,11 @@ sf.message('Keys go to the game')
 
 ## Makra {#macros}
 
-Od wersji 6 **`sf.macros.run(file, values)`** uruchamia makro z pliku w pakiecie, na przykład `'macros/reply.json'`, tak jak SandFly uruchamia makra użytkownika. Plik może mieć do 1 MB i korzysta z tego samego formatu co **Eksportuj do pliku**. SandFly uruchamia pierwsze makro z pliku. Zobacz [Makra w opisie formatu plików](item-files.md#macros).
+Od wersji 6 **`sf.macros.run(file, values, opts)`** uruchamia makro z pliku w pakiecie, na przykład `'macros/reply.json'`, tak jak SandFly uruchamia makra użytkownika. Plik może mieć do 1 MB i korzysta z tego samego formatu co **Eksportuj do pliku**. SandFly uruchamia pierwsze makro z pliku. Zobacz [Makra w opisie formatu plików](item-files.md#macros).
 
 - Jeśli inne makro już działa, zostanie zatrzymane. Funkcja zwraca `true` od razu. Kroki są wykonywane po wznowieniu skryptu, więc możesz wywołać funkcję z dowolnej procedury obsługi zdarzenia.
-- `values` to rekord tekstów wstawianych w miejscach `{name}` w krokach, na przykład `{ text = item.text }`. Możesz podać do 200 nazw, każdą do 64 znaków. Używaj liter, cyfr, kropek (`.`), łączników (`-`) i podkreśleń (`_`). Każda wartość może mieć do 10 000 znaków. Makro otrzymuje też wartości zapisane przez makra tego skryptu krokami **Ustaw wartość zmiennej**, **Pobierz tekst z adresu** i **Przetłumacz tekst**.
+- Od wersji 8, gdy podasz `opts.ifNoneRunning = true`, a inne makro działa, funkcja zostawia je uruchomione, nic nie uruchamia i zwraca `false`. Używaj tej opcji w procedurach, które może wywołać krok makra, na przykład `sf.onFocus` i `sf.onWindowChange`. Bez niej krok, który przenosi fokus lub otwiera okno, wywołuje procedurę, a ta zatrzymuje makro po tym kroku.
+- `values` to rekord tekstów wstawianych w miejscach `{name}` w krokach, na przykład `{ text = item.text }`. Możesz podać do 200 nazw, każdą do 64 znaków. Używaj liter, cyfr, kropek (`.`), łączników (`-`) i podkreśleń (`_`). Każda wartość może mieć do 10 000 znaków. Makro otrzymuje też wartości zapisane przez makra tego skryptu krokami **Ustaw wartość zmiennej**, **Pobierz tekst z adresu**, **Przetłumacz tekst** i **Zapytaj AI**.
 - Wywołanie zgłasza błąd na ekranie SandFly, przy pliku bez makra lub jeśli makro używa polecenia **Włącz lub wyłącz wszystkie skrypty** albo **Włącz lub wyłącz obsługę klawiatury przez SandFly**.
 
 Skrypt potrzebuje uprawnień kroków:
@@ -751,8 +844,11 @@ Skrypt potrzebuje uprawnień kroków:
 | `clipboard` | Kopiowanie i `{clipboard}`. |
 | `dialogs` | Wyświetlanie komunikatu. |
 | `network` | Pobieranie i tłumaczenie. |
+| `network` razem z `system` | Zapytanie AI. |
 
-**`sf.macros.stop()`** zatrzymuje makro uruchomione przez ten skrypt. Kreator umieszcza kroki poleceń i wyzwalaczy w plikach `macros/` i uruchamia je przez `sf.macros.run`.
+**`sf.macros.stop()`** zatrzymuje makro uruchomione przez ten skrypt.
+
+Kreator umieszcza kroki poleceń i wyzwalaczy w plikach `macros/` i uruchamia je przez `sf.macros.run`. Wyzwalacze, poza ustawieniem typu przycisk, uruchamiają je z `ifNoneRunning`.
 
 ## Uruchamianie poleceń SandFly {#run-sandfly-commands}
 
@@ -764,7 +860,7 @@ Od wersji 2 skrypt może uruchamiać polecenia, którym w SandFly można przypis
 
 Niektóre polecenia wymagają dodatkowych uprawnień.
 
-- `system` jest potrzebne do wstrzymania lub wyciszenia SandFly oraz do zmiany odczytu powiadomień. Dotyczy też poleceń systemowych, takich jak Wstecz, ekran główny, ostatnie aplikacje, poprzednia aplikacja, powiadomienia, szybkie ustawienia, zrzuty, blokada ekranu, menu zasilania, wszystkie aplikacje i przycisk ułatwień dostępu. Wymagają go również odbieranie połączeń, regulacja głośności, zmiana klawiatury, użycie mikrofonu do dyktowania lub poleceń głosowych, przełączanie powiększenia, monitora brajlowskiego, przekazywania gestu i dotyku bezpośredniego oraz polecenia SandFly Pro.
+- `system` jest potrzebne do wstrzymania lub wyciszenia SandFly oraz do zmiany odczytu powiadomień. Dotyczy też poleceń systemowych, takich jak Wstecz, ekran główny, ostatnie aplikacje, poprzednia aplikacja, powiadomienia, szybkie ustawienia, zrzuty, blokada ekranu, menu zasilania, ponowne uruchomienie i wyłączenie, wszystkie aplikacje i przycisk ułatwień dostępu. Wymagają go również odbieranie połączeń, regulacja głośności, zmiana klawiatury, użycie mikrofonu do dyktowania lub poleceń głosowych, przełączanie powiększenia, trybu Nie przeszkadzać, czytania dotykiem, utrzymywania włączonego ekranu, monitora brajlowskiego, przekazywania gestu i dotyku bezpośredniego oraz polecenia SandFly Pro.
 - `clipboard` jest potrzebne do kopiowania, wycinania, wklejania i dodawania do schowka. Wymagają go również kopiowanie tekstu z ekranu, ostatniej wypowiedzi, drzewa ekranu lub szczegółów elementu, zaznaczanie ostatniej wypowiedzi oraz otwieranie schowka lub historii mowy.
 
 ```lua
@@ -812,17 +908,30 @@ settings = {
   { key = 'name', type = 'text', title = 'Your name', summary = 'Used in greetings' },
   { key = 'count', type = 'number', title = 'How many' },
   { key = 'reset', type = 'button', title = 'Reset counts' },
+  { key = 'onUnlock', type = 'command', title = 'When unlocked', default = 'TOGGLE_TOUCH_LOCK',
+    options = { { value = 'vibrate', label = 'Vibrate the time' } } },
 },
 ```
 
 | Pole | Zastosowanie |
 | --- | --- |
 | `key` | Wymagany i unikatowy. Do 64 liter, cyfr, kropek (`.`), łączników (`-`) i podkreśleń (`_`). |
-| `type` | `'switch'` (domyślnie), `'list'`, `'text'`, `'number'` albo `'button'`. |
+| `type` | `'switch'` (domyślnie), `'list'`, `'text'`, `'number'`, `'button'` albo `'command'` (od wersji 7). |
 | `title` | Wymagana nazwa. |
-| `summary` | Tekst pod nazwą. Lista pokazuje zamiast niego bieżącą opcję. |
-| `default` | Wartość początkowa. Bez pola to `false`, pierwsza opcja listy, `''` lub 0, zależnie od typu. |
-| `options` | Wymagana dla listy. Wartości lub rekordy `{ value, label }`. |
+| `summary` | Tekst pod nazwą. Lista pokazuje zamiast niego bieżącą opcję, a ustawienie typu polecenie wybrane polecenie. |
+| `default` | Wartość początkowa. Bez pola to `false`, pierwsza opcja listy, `''` dla tekstu, 0 dla liczby lub `''` (brak polecenia) dla ustawienia typu polecenie. |
+| `options` | Wymagana dla listy. Wartości lub rekordy `{ value, label }`. Dla ustawienia typu polecenie własne opcje skryptu w tej samej postaci. |
+
+Od wersji 7. Ustawienie typu polecenie pozwala wybrać polecenie SandFly z listy używanej do przypisywania poleceń gestom i naciśnięciom klawiszy głośności, z jej kategoriami i wyszukiwaniem. Na liście najpierw są własne `options` ustawienia, potem **Nieprzypisany**, a potem polecenia z [`sf.commands.list()`](#run-sandfly-commands). Wartością jest ID polecenia, które przyjmuje [`sf.commands.run`](#run-sandfly-commands), wartość opcji albo `''` dla **Nieprzypisany**, więc wartość opcji nie może być pusta. `sf.commands.run` wymaga uprawnienia `input` oraz uprawnień, których wymagają niektóre polecenia, na przykład `system`. Skrypt sam obsługuje własne opcje, tak jak w tym przykładzie:
+
+```lua
+local command = sf.settings.get('onUnlock')
+if command == 'vibrate' then
+  vibrateTime()
+elseif command ~= '' then
+  sf.commands.run(command)
+end
+```
 
 Przycisk nie ma wartości. Jego naciśnięcie wywołuje [`sf.onButton`](#hooks) z kluczem przycisku. Przy wyłączonym skrypcie pojawi się komunikat o konieczności włączenia skryptu.
 
@@ -841,16 +950,39 @@ Każde okno wymaga `dialogs`. Tytuł każdego okna ma postać „nazwa skryptu: 
 | `sf.ui.alert(message, options)` | Pokazuje komunikat z **OK** i czeka na zamknięcie. `options.title` podaje tytuł. |
 | `sf.ui.confirm(message, options)` | Pokazuje komunikat z przyciskami **OK** i **Anuluj**. Zwraca `true` po wybraniu **OK**, w pozostałych przypadkach `false`. Opcje to `title` z tytułem oraz `ok` i `cancel` z napisami przycisków. |
 | `sf.ui.prompt(title, options)` | Pokazuje pole edycji. Zwraca wpisany tekst lub `nil` po anulowaniu. Opcje to początkowa treść `text` i podpowiedź `hint`. |
-| `sf.ui.choose(title, choices, options)` | Pokazuje listę 1–500 wartości lub rekordów `{ value, label }`. Zwraca wybór lub `nil`. `options.selected` ustawia wartość początkową. Powyżej 10 pozycji dodaje filtr. |
+| `sf.ui.choose(title, choices, options)` | Pokazuje listę od 1 do 5000 wartości lub rekordów `{ value, label }` (500 przed SandFly 27.0). Zwraca wybór lub `nil`. `options.selected` ustawia wartość początkową. Powyżej 10 pozycji dodaje filtr. |
 | `sf.ui.text(title, text)` | Od wersji 2. Pokazuje tekst do przeglądania po znakach, słowach i wierszach. Tekst można zaznaczać. Funkcja czeka na zamknięcie. Użyj jej na przykład, gdy wynik jest za długi do odczytania na głos. |
 | `sf.ui.dialog(form)` | Otwiera formularz i zwraca go od razu. |
 | `sf.ui.window(form)` | Od wersji 2. Otwiera formularz w pełnoekranowym oknie. Przydaje się w skryptach działających jak osobne aplikacje, na przykład w notatniku. Wstecz zamyka okno. |
 
 Wszystkie te metody poza `dialog` i `window` [czekają na wynik](#waiting). Od wersji 2 okno może otworzyć się nad innym otwartym oknem. Na przykład `sf.ui.confirm` możesz wywołać z pełnoekranowego okna, które pozostanie otwarte pod potwierdzeniem. Możesz mieć maksymalnie osiem otwartych okien. Otwarcie następnego zamyka najstarsze. Zwolnienie skryptu z pamięci zamyka jego okna, na przykład po opuszczeniu aplikacji. Wartości wpisane przez użytkownika możesz zachować w [`sf.storage`](#storage).
 
+### Okna w aktywności {#windows-in-an-activity}
+
+Od wersji 8 formularz z `activity = true` otwiera się w aktywności skryptu, zarówno w `sf.ui.window`, jak i w `sf.ui.dialog`. Aktywność ma własną pozycję na liście ostatnich aplikacji, z nazwą skryptu. Linki, ustawienia i aplikacje otwierane przez skrypt ją zasłaniają, a z listy ostatnich aplikacji można ją otworzyć ponownie.
+
+```lua
+-- In a command.
+sf.ui.window({
+  title = 'Links',
+  activity = true,
+  items = {
+    { type = 'button', label = 'Open the web page', onClick = function()
+      sf.system.openUrl('https://example.com')
+    end },
+  },
+})
+```
+
+- Otwiera się tylko w odpowiedzi na działanie użytkownika w skrypcie: z polecenia, z pozycji menu Czynności dodanej przez skrypt albo z funkcji wywołanej przez pozycję formularza. Kod może najpierw [czekać](#waiting), do 60 sekund od ostatniego działania użytkownika. W innych miejscach, na przykład w procedurach obsługi zdarzeń i licznikach, oraz przy zablokowanym urządzeniu wywołanie zgłasza błąd. Gdy aktywność jest na pierwszym planie, skrypt może otwierać w niej kolejne okna z dowolnego miejsca.
+- Inne okna, które skrypt otwiera, gdy jego aktywność jest na pierwszym planie, należą do aktywności i są zasłaniane razem z nią. Gdy na pierwszym planie jest inna aplikacja, otwierają się nad nią.
+- Wstecz zamyka najwyższe okno, a po ostatnim oknie aktywność. Usunięcie pozycji z listy ostatnich aplikacji zamyka wszystkie okna. Każde zamykane okno wywołuje swoje `onClose`.
+- Okna zamykają się po zwolnieniu skryptu z pamięci: po wygaszeniu ekranu, chyba że skrypt [działa przy wygaszonym ekranie](#with-the-screen-off), oraz po wstrzymaniu lub wyłączeniu SandFly. Obrót urządzenia ich nie zamyka.
+- Skrypt z `apps` nie może z tego korzystać.
+
 ### Formularze {#forms}
 
-Formularz to `{ title, items, onClose }`. Podaj od 1 do 50 pozycji. `onClose` dostaje wartości po zamknięciu. Każda pozycja ma `type` i niepowtarzalne `id`. Brak ID daje `item1`, `item2` i tak dalej. Zwykle dodasz też `label`. `enabled = false` wyłącza pozycję, a `visible = false` ją ukrywa.
+Formularz to `{ title, items, onClose, activity }`. Podaj od 1 do 50 pozycji. `onClose` dostaje wartości po zamknięciu. `activity` opisano w [Okna w aktywności](#windows-in-an-activity). Każda pozycja ma `type` i niepowtarzalne `id`. Brak ID daje `item1`, `item2` i tak dalej. Zwykle dodasz też `label`. `enabled = false` wyłącza pozycję, a `visible = false` ją ukrywa.
 
 | Typ | Pozostałe pola |
 | --- | --- |
@@ -858,18 +990,22 @@ Formularz to `{ title, items, onClose }`. Podaj od 1 do 50 pozycji. `onClose` do
 | `heading` | Od wersji 2. Etykieta pełniąca funkcję nagłówka, po której można przechodzić między częściami okna. |
 | `edit` | `value`, `hint`, `number`, `password`, `multiline`, `onChange`. Od wersji 2 `readOnly = true` pozostawia odczyt i zaznaczanie. `onSubmit` otrzymuje tekst po Enter lub przycisku zatwierdzenia w jednowierszowym polu. |
 | `switch` | `value` i `onChange`. |
-| `list` | `items` z wartościami lub rekordami `{ value, label }`, wybrane `value` i `onChange`. Wybierasz jedną pozycję. |
-| `items` | Od wersji 2. Wiersze, które można otworzyć, na przykład lista notatek. `items` zawiera do 500 wartości lub rekordów `{ value, label }`. `empty` to tekst pustej listy. `actions` zawiera nazwy czynności wiersza widoczne w menu **Czynności**. `onSelect` otrzymuje wartość po dwukrotnym stuknięciu, `onLongPress` po długim naciśnięciu, a `onAction` nazwę czynności i wartość wiersza. |
+| `list` | `items` z najwyżej 5000 wartościami lub rekordami `{ value, label }` (500 przed SandFly 27.0), wybrane `value` i `onChange`. Wybierasz jedną pozycję. |
+| `items` | Od wersji 2. Wiersze, które można otworzyć, na przykład lista notatek. `items` zawiera do 5000 wartości lub rekordów `{ value, label }` (500 przed SandFly 27.0). `empty` to tekst pustej listy. `actions` zawiera nazwy czynności wiersza widoczne w menu **Czynności**. `onSelect` otrzymuje wartość po dwukrotnym stuknięciu, `onLongPress` po długim naciśnięciu, a `onAction` nazwę czynności i wartość wiersza. |
 | `slider` | Od wersji 2. `min`, `max`, `step` domyślnie 0, 100 i 1, do 10 000 kroków. `value` domyślnie równe `min`, dostępne `onChange`. |
 | `button` | `onClick`. `close = true` zamyka formularz po kliknięciu. |
 
+Pozycja `list` lub `items` wyższa niż formularz przewija się wewnątrz niego.
+
 `onChange`, `onSelect`, `onLongPress` i `onSubmit` dostają wartość oraz formularz. `onClick` dostaje formularz, a `onAction` nazwę czynności, wartość i formularz. Wszystkie działają jako zadania i mogą [czekać na wynik](#waiting).
+
+Formularz ma te metody:
 
 - `form:get(id)` zwraca wartość, a `form:values()` wszystkie wartości według ID.
 - `form:set(id, changes)` zmienia `value`, `label`, `hint`, `items`, `actions`, `empty`, `min`, `max`, `step`, `enabled` lub `visible`.
 - `form:close()` zamyka formularz. `form.closed` przyjmuje wtedy `true`.
 - `form:wait()` [czeka](#waiting) na zamknięcie i zwraca wartości.
-- Od wersji 2 `form:add(item, options)` dodaje na końcu lub za pozycją `options.after` i zwraca ID.
+- Od wersji 2 `form:add(item, options)` dodaje na końcu lub za pozycją `options.after` i zwraca ID. Formularz z 50 pozycjami nie dodaje żadnej.
 - Od wersji 2 `form:remove(id)` usuwa pozycję.
 - Od wersji 2 `form:focus(id)` przenosi fokus na pozycję lub pierwszy wiersz listy `items`.
 - Od wersji 2 `form:setTitle(title)` zmienia tytuł formularza.
@@ -893,7 +1029,7 @@ local values = form:wait()
 Obie funkcje wymagają `clipboard`.
 
 - **`sf.clipboard.get()`** zwraca tekst schowka lub `nil`.
-- **`sf.clipboard.set(text)`** zapisuje tekst w schowku.
+- **`sf.clipboard.set(text)`** zapisuje tekst w schowku. Pusty tekst opróżnia schowek.
 
 ## System {#system}
 
@@ -901,8 +1037,18 @@ Te funkcje wymagają `system`.
 
 - **`sf.system.back()`**, **`home()`**, **`recents()`**, **`notifications()`**, **`quickSettings()`**, **`powerDialog()`**, **`lockScreen()`**, **`takeScreenshot()`** i **`allApps()`** wykonują czynność systemową i w zadaniu zwracają wynik. Zrzut Androida nie jest przekazywany skryptowi.
 - **`sf.system.openApp(packageName)`** otwiera aplikację i w zadaniu potwierdza wynik. **`sf.system.apps()`** od wersji 2 zwraca listę aplikacji z ikoną, według nazwy, w rekordach `{ package, label }`.
+- **`sf.system.shizuku()`** od wersji 7 zwraca, czy SandFly może wykonywać polecenia przez Shizuku, bez pytania użytkownika: `'ready'`, `'not running'` lub `'not allowed'`. Gdy włączone jest **Używaj uprawnień root zamiast Shizuku**, `'ready'` oznacza, że su przyznało SandFly uprawnienia root, a `'not allowed'`, że jeszcze ich nie przyznało. Kompilacja z Google Play bez dodatku SandFly zwraca `'not running'`. Skrypt może używać funkcji wymagających Shizuku, na przykład `sf.keys.press`, gdy wynikiem jest `'ready'`, a w przeciwnym razie wykonać zadanie inaczej.
+
+```lua
+if sf.system.shizuku() == 'ready' then
+  sf.keys.press('enter')
+else
+  -- Press the app's Send button instead.
+end
+```
+
 - **`sf.system.openUrl(url)`** od wersji 2 przekazuje do aplikacji adres `http`, `https`, `mailto`, `tel`, `sms`, `smsto`, `geo` lub `market` i zwraca wynik.
-- **`sf.system.share(text, options)`** od wersji 2 otwiera ekran udostępniania Androida z podanym tekstem. W `options` możesz ustawić `title` tego ekranu i `subject`.
+- **`sf.system.share(text, options)`** od wersji 2 otwiera ekran udostępniania Androida z podanym tekstem i zwraca, czy się otworzył. W `options` możesz ustawić `title` tego ekranu i `subject`.
 - **`sf.system.openSettings(page, packageName)`** od wersji 2 otwiera ekran ustawień i wraca z wynikiem. Dozwolone wartości to `settings` (domyślnie), `wifi`, `bluetooth`, `mobileData`, `airplaneMode`, `nfc`, `location`, `sound`, `display`, `battery`, `batterySaver`, `accessibility`, `apps`, `defaultApps`, `notifications`, `doNotDisturb`, `dateTime`, `language`, `keyboard`, `storage`, `security`, `privacy`, `developer`, `about`, `castScreen`, `hotspot`. Z nazwą pakietu możesz podać `app` lub `appNotifications`.
 - **`sf.system.startActivity(intent)`** i **`sf.system.sendBroadcast(intent)`** od wersji 2 przyjmują `{ action, data, type, package, className, categories, extras }`. Konieczne jest `action` lub `className`, a przy klasie także `package`. Komunikat rozgłoszeniowy wymaga pakietu. `extras` zawiera tekst, liczby, `true` lub `false`. Tych wywołań nie można kierować do SandFly. Otwarcie aktywności zwraca powodzenie.
 
@@ -996,7 +1142,7 @@ W katalogu `locales` archiwum umieść pliki JSON nazwane według znacznika jęz
 }
 ```
 
-SandFly czyta plik dla języka urządzenia oraz języka bez regionu. Bardziej szczegółowa wersja ma pierwszeństwo. Tłumaczenie obejmuje nazwę i opis skryptu, nazwy, opisy i opcje ustawień, etykiety i wypowiedzi z reguł, stany, podpowiedzi, nazwy czynności oraz poleceń i nawigacji.
+SandFly czyta plik dla języka urządzenia oraz języka bez regionu. Bardziej szczegółowa wersja ma pierwszeństwo. Tłumaczenie obejmuje nazwę i opis skryptu, nazwy, opisy i opcje ustawień, etykiety, wypowiedzi, stany, podpowiedzi, nazwy czynności i teksty przed odczytywanymi częściami z reguł oraz nazwy poleceń i nawigacji. W kodzie:
 
 - **`sf._(text, params)`** zwraca tłumaczenie albo oryginał. Uzupełnia pola `{name}` z `params`.
 - **`sf.ngettext(singular, plural, count, params)`** szuka tłumaczenia według `singular` i wybiera formę dla `count`. Wstawia `{count}` i pozostałe pola.
@@ -1037,6 +1183,32 @@ sf.onNotification(function(n, said)
 end)
 ```
 
+## Matematyka i nauki ścisłe {#math-and-science}
+
+Od wersji 9. Te funkcje nie wymagają uprawnień, z wyjątkiem `item:math()`, `item:chart()` i `sf.chart.explore`, które wymagają `screen`. Wyrażenia matematyczne można zapisać w dowolnej postaci, którą odczytuje SandFly: w LaTeX (ze znakami `$` lub bez, także `\ce{…}` dla chemii i `\SI{…}{…}` dla jednostek), jako wpisany tekst, na przykład `x^2/2`, słowami, na przykład „x squared over 2”, lub w brajlu Nemetha zapisanym znakami brajlowskimi Unicode. Tekst jest przycinany do 20 000 znaków.
+
+- **`sf.math.parse(text)`** zwraca `{ latex = ..., speech = ..., nemeth = ..., ueb = ..., text = ... }`: wyrażenie w LaTeX, w postaci odczytywanej przez SandFly, w brajlu Nemetha i UEB oraz jako zwykły tekst ze znakami matematycznymi, na przykład `x² + 1`. Dla pustego tekstu zwraca `nil`.
+- **`sf.math.latex(text)`**, **`sf.math.speak(text)`**, **`sf.math.nemeth(text)`**, **`sf.math.ueb(text)`** i **`sf.math.text(text)`** zwracają jedną z tych postaci. `sf.math.speak` zwraca słowa, ale ich nie odczytuje.
+- **`sf.math.find(text)`** zwraca listę fragmentów LaTeX w tekście, na przykład `$x^2$` w odpowiedzi czatu: `{ start = ..., stop = ..., latex = ..., speech = ... }`, gdzie `start` i `stop` to pozycje fragmentu z ogranicznikami, liczone od 1, tak jak przyjmuje je `string.sub`.
+- **`sf.math.has(text)`** zwraca, czy tekst zawiera matematykę: LaTeX, znaki matematyczne, takie jak ² i √, lub równanie.
+- **`item:math()`** zwraca matematykę elementu, tak jak `sf.math.parse`: równanie MathML, w którym element się znajduje lub które zawiera, albo matematykę z jego tekstu. Gdy jej nie ma, zwraca `nil`.
+- **`sf.science.sequences(text)`** zwraca listę sekwencji DNA, RNA i białek w tekście: `{ kind = 'dna', residues = ..., summary = ..., gc = ... }`, gdzie `kind` to `dna`, `rna` lub `protein`, `residues` to litery bez spacji i liczb, `summary` to tekst odczytywany po dwukrotnym stuknięciu w **Przeglądaj sekwencję**, a `gc` to zawartość GC w procentach.
+- **`item:chart()`** zwraca wykres elementu, tak jak znajduje go **Przeglądaj wykres**: `{ kind = 'bar', title = ..., x = ..., y = ..., series = { { name = ..., points = { { label = ..., value = ..., text = ... } } } } }`, gdzie `kind` to `bar`, `line`, `pie`, `scatter` lub `unknown`, a `text` to wartość w zapisanej postaci, na przykład `45%`. Gdy wykresu nie ma, zwraca `nil`. Wykresy narysowane jako obrazy nie są odczytywane.
+- **`sf.chart.parse(text)`** zwraca wykres z listy opisanych wartości w tekście, na przykład `'Jan: 32, Feb: 40, Mar: 28'`, albo `nil`.
+- **`sf.chart.summary(chart)`** zwraca tekst, który SandFly odczytuje dla wykresu: rodzaj, punkty, najniższą i najwyższą wartość oraz trend.
+- **`sf.chart.explore(chart)`** uruchamia przeglądanie wykresu, na przykład zbudowanego przez skrypt z danych aplikacji, na elemencie z fokusem. Zwraca `false`, gdy żaden element nie ma fokusu.
+- **`sf.science.protein(text)`** zwraca białko kodowane przez pierwszą sekwencję DNA lub RNA w tekście, w kodach jednoliterowych, do pierwszego kodonu stop.
+
+```lua
+sf.onFocus(function(item)
+  local math = item:math()
+  if math then sf.log(math.latex) end
+end)
+
+sf.speak(sf.math.speak('\\frac{1}{2}'))   -- one over two
+sf.speak(sf.math.nemeth('x squared'))      -- ⠭⠘⠆
+```
+
 ## Dziennik, liczniki, pliki i JSON {#logs-timers-files-and-json}
 
 - **`print(...)`** i **`sf.log(...)`** zapisują argumenty oddzielone spacjami w **Dziennik** skryptu na poziomie informacyjnym. Użyj `sf.log.debug`, `sf.log.info`, `sf.log.warn` lub `sf.log.error`, aby podać poziom. Tabela bez metatabeli zostanie zapisana jako JSON. Zobacz [dziennik i błędy](#testing-and-debugging).
@@ -1053,9 +1225,27 @@ end)
 - **`sf.readFile(path)`** od wersji 2 zwraca tekst pliku pakietu, na przykład `'data/words.txt'`, do 1 MB lub `nil` przy braku pliku.
 - **`json.encode(value)`** i **`json.decode(text)`**, dostępne też jako `sf.json`, przeliczają między Lua i JSON. Pusta tabela staje się `[]`, a tabela samych wartości listą. Użyj `json.null` dla `null`. Dekodowanie `null` zwraca `nil`.
 
+### Pamięć współdzielona {#shared-storage}
+
+Od wersji 8 `sf.files` odczytuje i zmienia pliki tekstowe w pamięci współdzielonej, w której są foldery takie jak Documents i Download. Wymaga uprawnienia `files` oraz dostępu SandFly do wszystkich plików w ustawieniach Androida. Bez tego dostępu wywołanie zgłasza błąd. Jeśli wywołanie pochodzi z polecenia, z pozycji menu Czynności dodanej przez skrypt lub z pozycji formularza, SandFly wyświetla też okno z przyciskiem **Otwórz ustawienia**, który otwiera ustawienie Androida. Po zezwoleniu na dostęp uruchom polecenie ponownie.
+
+- **`sf.files.read(path)`** zwraca tekst pliku, do 1 MB, albo `nil`, gdy pliku nie ma.
+- **`sf.files.write(path, text, options)`** zapisuje tekst w pliku w miejsce dotychczasowego i tworzy foldery, w których plik się znajduje. `options.append = true` dopisuje tekst na końcu. Plik może mieć do 1 MB.
+- **`sf.files.list(path)`** zwraca pliki i foldery w folderze, według nazwy: `{ name, folder, size, modified }`, gdzie `folder` ma wartość `true` dla folderu, `size` to rozmiar w bajtach, a `modified` to czas w postaci zwracanej przez `os.time()`. Zwraca `nil`, gdy folderu nie ma, i zgłasza błąd przy ponad 2000 plików. Bez `path` zwraca zawartość folderu najwyższego poziomu.
+- **`sf.files.delete(path)`** usuwa plik lub pusty folder i zwraca, czy go usunięto.
+
+Ścieżka jest liczona od początku pamięci współdzielonej, na przykład `'Documents/notes.txt'`, albo jest pełną ścieżką, na przykład `'/storage/emulated/0/Documents/notes.txt'` lub ścieżką na karcie pamięci. Folder `Android` z plikami aplikacji i wszystko poza pamięcią współdzieloną powoduje błąd.
+
+```lua
+-- In a command.
+sf.files.write('Documents/log.txt', os.date() .. '\n', { append = true })
+```
+
+Pamięć współdzielona wymaga Androida 11 lub nowszego. Kompilacja SandFly z Google Play jej nie ma.
+
 ## Gesty {#gestures}
 
-Nazw z tej listy używaj w polu `gesture` i w `sf.bind`.
+Nazw z tej listy używaj w polu `gesture` i w `sf.bind`. SandFly odrzuca manifest z nazwą gestu, którego nie ma, a `sf.bind` zgłasza wtedy błąd.
 
 - Jeden palec. `swipeUp`, `swipeDown`, `swipeLeft`, `swipeRight`, `swipeUpThenDown`, `swipeDownThenUp`, `swipeLeftThenRight`, `swipeRightThenLeft`, `swipeUpThenLeft`, `swipeUpThenRight`, `swipeDownThenLeft`, `swipeDownThenRight`, `swipeLeftThenUp`, `swipeLeftThenDown`, `swipeRightThenUp`, `swipeRightThenDown`, `doubleTap`, `doubleTapAndHold`.
 - Dwa palce. `twoFingerTap`, `twoFingerDoubleTap`, `twoFingerTripleTap`, `twoFingerTapAndHold`, `twoFingerDoubleTapAndHold`, `twoFingerTripleTapAndHold`, `twoFingerSwipeUp`, `twoFingerSwipeDown`, `twoFingerSwipeLeft`, `twoFingerSwipeRight`, `twoFingerSwipeUpThenLeft`, `twoFingerSwipeUpThenRight`, `twoFingerSwipeDownThenLeft`, `twoFingerSwipeDownThenRight`, `twoFingerSwipeLeftThenUp`, `twoFingerSwipeLeftThenDown`, `twoFingerSwipeRightThenUp`, `twoFingerSwipeRightThenDown`, `twoFingerRotateClockwise`, `twoFingerRotateCounterclockwise`.
@@ -1075,8 +1265,10 @@ Poniższe dodatkowe gesty SandFly rozpoznaje tylko wtedy, gdy używa ich polecen
 - Stuknięcie i przesunięcie czterema palcami. `fourFingerTapThenSwipeUp`, `fourFingerTapThenSwipeDown`, `fourFingerTapThenSwipeLeft`, `fourFingerTapThenSwipeRight`, `fourFingerDoubleTapThenSwipeUp`, `fourFingerDoubleTapThenSwipeDown`, `fourFingerDoubleTapThenSwipeLeft`, `fourFingerDoubleTapThenSwipeRight`, `fourFingerTripleTapThenSwipeUp`, `fourFingerTripleTapThenSwipeDown`, `fourFingerTripleTapThenSwipeLeft`, `fourFingerTripleTapThenSwipeRight`.
 - Zsuwanie i rozsuwanie palców oraz szybki ruch dwoma palcami tam i z powrotem. `twoFingerPinch`, `twoFingerSpread`, `threeFingerPinch`, `threeFingerSpread`, `fourFingerPinch`, `fourFingerSpread`, `twoFingerScrub`.
 - Przesunięcie i przytrzymanie. `swipeUpAndHold`, `swipeDownAndHold`, `swipeLeftAndHold`, `swipeRightAndHold`, `swipeUpThenDownAndHold`, `swipeDownThenUpAndHold`, `swipeLeftThenRightAndHold`, `swipeRightThenLeftAndHold`, `swipeUpThenLeftAndHold`, `swipeUpThenRightAndHold`, `swipeDownThenLeftAndHold`, `swipeDownThenRightAndHold`, `swipeLeftThenUpAndHold`, `swipeLeftThenDownAndHold`, `swipeRightThenUpAndHold`, `swipeRightThenDownAndHold`.
+- Gesty z przytrzymaniem palca. `holdThenTap`, `holdThenDoubleTap`, `holdThenTripleTap`, `holdThenSwipeUp`, `holdThenSwipeDown`, `holdThenSwipeLeft`, `holdThenSwipeRight`, `holdThenSwipeUpThenDown`, `holdThenSwipeDownThenUp`, `holdThenSwipeLeftThenRight`, `holdThenSwipeRightThenLeft`, `holdThenSwipeUpThenLeft`, `holdThenSwipeUpThenRight`, `holdThenSwipeDownThenLeft`, `holdThenSwipeDownThenRight`, `holdThenSwipeLeftThenUp`, `holdThenSwipeLeftThenDown`, `holdThenSwipeRightThenUp`, `holdThenSwipeRightThenDown`, `holdThenTwoFingerTap`, `holdThenTwoFingerDoubleTap`, `holdThenTwoFingerTripleTap`, `holdThenTwoFingerSwipeUp`, `holdThenTwoFingerSwipeDown`, `holdThenTwoFingerSwipeLeft`, `holdThenTwoFingerSwipeRight`, `holdThenTwoFingerSwipeUpThenDown`, `holdThenTwoFingerSwipeDownThenUp`, `holdThenTwoFingerSwipeLeftThenRight`, `holdThenTwoFingerSwipeRightThenLeft`, `holdThenTwoFingerSwipeUpThenLeft`, `holdThenTwoFingerSwipeUpThenRight`, `holdThenTwoFingerSwipeDownThenLeft`, `holdThenTwoFingerSwipeDownThenRight`, `holdThenTwoFingerSwipeLeftThenUp`, `holdThenTwoFingerSwipeLeftThenDown`, `holdThenTwoFingerSwipeRightThenUp`, `holdThenTwoFingerSwipeRightThenDown`, `holdThenThreeFingerTap`, `holdThenThreeFingerDoubleTap`, `holdThenThreeFingerTripleTap`, `holdThenThreeFingerSwipeUp`, `holdThenThreeFingerSwipeDown`, `holdThenThreeFingerSwipeLeft`, `holdThenThreeFingerSwipeRight`, `holdThenThreeFingerSwipeUpThenDown`, `holdThenThreeFingerSwipeDownThenUp`, `holdThenThreeFingerSwipeLeftThenRight`, `holdThenThreeFingerSwipeRightThenLeft`, `holdThenThreeFingerSwipeUpThenLeft`, `holdThenThreeFingerSwipeUpThenRight`, `holdThenThreeFingerSwipeDownThenLeft`, `holdThenThreeFingerSwipeDownThenRight`, `holdThenThreeFingerSwipeLeftThenUp`, `holdThenThreeFingerSwipeLeftThenDown`, `holdThenThreeFingerSwipeRightThenUp`, `holdThenThreeFingerSwipeRightThenDown`, `holdThenEdgeSwipeDownFromTop`, `holdThenEdgeSwipeUpFromBottom`, `holdThenEdgeSwipeRightFromLeft`, `holdThenEdgeSwipeLeftFromRight`, `holdThenEdgeSwipeUpAlongLeft`, `holdThenEdgeSwipeDownAlongLeft`, `holdThenEdgeSwipeUpAlongRight`, `holdThenEdgeSwipeDownAlongRight`, `holdThenEdgeSwipeLeftAlongTop`, `holdThenEdgeSwipeRightAlongTop`, `holdThenEdgeSwipeLeftAlongBottom`, `holdThenEdgeSwipeRightAlongBottom`, `holdThenCornerTapTopLeft`, `holdThenCornerDoubleTapTopLeft`, `holdThenCornerTripleTapTopLeft`, `holdThenCornerTapTopRight`, `holdThenCornerDoubleTapTopRight`, `holdThenCornerTripleTapTopRight`, `holdThenCornerTapBottomLeft`, `holdThenCornerDoubleTapBottomLeft`, `holdThenCornerTripleTapBottomLeft`, `holdThenCornerTapBottomRight`, `holdThenCornerDoubleTapBottomRight`, `holdThenCornerTripleTapBottomRight`, `holdThenTwoFingerRotateClockwise`, `holdThenTwoFingerRotateCounterclockwise`.
+- Te same gesty z palcem przytrzymanym w połowie lub ćwiartce ekranu. W nazwie zamiast `hold` jest `holdInTopHalf`, `holdInBottomHalf`, `holdInLeftHalf`, `holdInRightHalf`, `holdInTopLeftQuarter`, `holdInTopRightQuarter`, `holdInBottomLeftQuarter` lub `holdInBottomRightQuarter`, na przykład `holdInTopHalfThenSwipeRight`.
 
-Przesunięcia trzyczęściowe mają nazwy takie jak `swipeRightThenUpThenRight`, `swipeUpThenDownThenUp`. Gesty oddzielone uniesieniem mają nazwy takie jak `swipeRightLiftSwipeUp`, `swipeDownLiftSwipeDown`, `swipeUpThenLeftLiftSwipeRight`, `swipeUpLiftSwipeRightThenDown`. Te ostatnie wymagają ustawienia **Odstęp między częściami gestu dwuetapowego**. Gdy krawędź służy do otwierania menu, ruchy wzdłuż niej trafiają do menu.
+Przesunięcia trzyczęściowe mają nazwy takie jak `swipeRightThenUpThenRight`, `swipeUpThenDownThenUp`. Gesty oddzielone uniesieniem mają nazwy takie jak `swipeRightLiftSwipeUp`, `swipeDownLiftSwipeDown`, `swipeUpThenLeftLiftSwipeRight`, `swipeUpLiftSwipeRightThenDown`. Te ostatnie wymagają ustawienia **Odstęp między częściami gestu dwuetapowego**. Gdy krawędź służy do otwierania menu, ruchy wzdłuż niej trafiają do menu. Do menu trafiają też ruchy od tej krawędzi w głąb ekranu, gdy menu wysuwa się od krawędzi, a opcja **Przesuwaj od krawędzi w głąb ekranu** jest włączona.
 
 Stuknięcia w tył urządzenia i potrząśnięcie SandFly odczytuje z akcelerometru tylko wtedy, gdy używa ich polecenie lub wczytany skrypt: `backDoubleTap`, `backTripleTap`, `backQuadrupleTap`, `shake`.
 
@@ -1106,6 +1298,7 @@ SandFly wyłącza skrypt po pięciu błędach w minutę albo trzech przekroczeni
 ### Ponowne ładowanie {#reload-a-script}
 
 - Zaimportuj plik ponownie przez **Importuj skrypt**. Nowy kod zastąpi poprzedni, a dane, ustawienia i wybory uprawnień zostaną zachowane.
+- Zmień kod przez **Edytuj kod** na stronie skryptu i wybierz **Zapisz**. Zachowane zostają te same elementy co przy **Importuj skrypt**.
 - Na stronie skryptu wyłącz przełącznik **Włącz**, a potem włącz go ponownie. Skrypt wczyta się od nowa i zacznie z początkowymi wartościami zmiennych.
 - Skrypt z `apps` ładuje się za każdym razem, gdy jego aplikacja trafia na pierwszy plan.
 
@@ -1122,19 +1315,21 @@ SandFly wyłącza skrypt po pięciu błędach w minutę albo trzech przekroczeni
 | Zasób | Limit |
 | --- | --- |
 | Ładowanie i wywołanie | 2 sekundy na główny plik lub wywołanie. W zadaniu czekającym liczy się każda część między pauzami. |
-| Procedury mowy i menu | 30 ms łącznie na mowę. `onActions` może działać do 250 ms, ale pozycje trafią do menu tylko przy odpowiedzi w 50 ms. Szukanie elementów wlicza się do czasu i zatrzymuje się po jego upływie. |
+| Procedury mowy i menu | 30 ms łącznie na mowę. Funkcje `onActions` i `sf.onReadingControl` mogą działać do 250 ms, ale ich czynności są używane tylko przy odpowiedzi w 50 ms. Szukanie elementów wlicza się do czasu i zatrzymuje się po jego upływie. |
 | Pamięć | 32 MB dla skryptu i 8 MB tekstu z `string.rep`. |
-| Manifest | 500 reguł, w tym do 100 z `match`, 50 poleceń i 20 opcji nawigacji. Do 10 czynności w regule, 10 kroków w czynności i 12 części w `read`. |
+| Manifest | 500 reguł, w tym do 100 z `match`, 50 poleceń, 20 opcji nawigacji i 20 opcji sterowania czytaniem. Do 10 czynności w regule, 10 kroków w czynności i 12 części w `read`. |
 | Zasoby podczas działania | 200 dodatkowych reguł, 100 liczników, 8 żądań, 8 okien i formularzy oraz 2 rozpoznania tekstu równocześnie. |
 | Dane | 524 288 znaków w `sf.storage`. Klucz od 1 do 200 znaków. Klucz ustawienia i ID polecenia do 64. |
 | Tekst | Do 20 000 znaków mowy lub okna, 1000 znaków w brajlu, 4000 znaków wpisu i 10 000 znaków dla `sf.text`. |
-| Pliki | `.lua` do 1 MB. `.zip` do 5 MB przed i po rozpakowaniu oraz 200 plików. `sf.readFile` i plik makra do 1 MB. |
+| Pliki | `.lua` do 1 MB. `.zip` do 5 MB przed i po rozpakowaniu oraz 200 plików. `sf.readFile`, `sf.files` i plik makra do 1 MB. |
 
 SandFly sprawdza czas i pamięć co 10 000 instrukcji Lua. Przekroczenie powoduje błąd, którego `pcall` nie przechwyci. Wywołanie biblioteczne trwa do końca, więc używaj prostych wzorców przy długim tekście, zwłaszcza przy `.-` i `.*`.
 
 ## Publikowanie skryptu {#publish-a-script}
 
-Żeby udostępnić skrypt, umieść plik `.lua` lub `.zip` w publicznym repozytorium na GitHubie, GitLabie, Codebergu, Gitei (gitea.com) lub Bitbuckecie. Użytkownicy mogą dodać repozytorium, jego gałąź lub katalog jako źródło przez **Skrypty** > **Źródła skryptów** > **Dodaj źródło**. Przykładowe adresy znajdziesz poniżej.
+Żeby udostępnić skrypt, prześlij go do katalogu SandFly: otwórz jego stronę w **Skrypty** i wybierz **Opublikuj w katalogu SandFly**. Właścicielem `id` z manifestu zostaje pierwsze konto, które je prześle. Każde przesłanie wymaga wyższej wartości `version`, a kopia skryptu, który już jest w katalogu, jest odrzucana. Przy przesyłaniu wiersz `-- SandFly signature:` jest usuwany. Twórca SandFly podpisuje skrypty w katalogu po ich sprawdzeniu, a zainstalowane kopie aktualizują się automatycznie tylko do podpisanych wersji.
+
+Możesz też umieścić plik `.lua` lub `.zip` w publicznym repozytorium na GitHubie, GitLabie, Codebergu, Gitei (gitea.com) lub Bitbuckecie. Użytkownicy mogą dodać repozytorium, jego gałąź lub katalog jako źródło przez **Skrypty** > **Źródła skryptów** > **Dodaj źródło**. Przykładowe adresy znajdziesz poniżej.
 
 - `github.com/owner/repository` lub `github.com/owner/repository/tree/main/scripts`.
 - `gitlab.com/group/repository` lub `gitlab.com/group/subgroup/repository/-/tree/main/scripts`.
@@ -1157,7 +1352,7 @@ Przez **Skrypty** > **Nowy skrypt** możesz tworzyć skrypty bez pisania kodu. W
 - Jeśli zmiana utworzyłaby błędny manifest, na przykład reguły w skrypcie ładowanym na żądanie, kreator jej nie zapisze i poda powód.
 - Na stronie skryptu utworzonego poza kreatorem **Kopiuj do kreatora skryptów** tworzy jego edytowalną kopię. Przenosi pola manifestu do odpowiednich części kreatora, kod do **Kod Lua** i dołącza pozostałe pliki.
 - **Eksportuj skrypt** zapisuje projekt jako `.zip`. **Importuj skrypt** instaluje go z zachowaniem możliwości dalszej edycji w kreatorze.
-- **Utwórz skrypt za pomocą SandFly Pro** i **Zmień za pomocą SandFly Pro** tworzą lub zmieniają projekt na podstawie opisu. Dopóki użytkownik nie wybierze **Akceptuj**, skrypt działa bez uprawnień `network` i `java`.
+- **Utwórz skrypt za pomocą SandFly Pro** i **Zmień za pomocą SandFly Pro** tworzą lub zmieniają projekt na podstawie opisu. Dopóki użytkownik nie wybierze **Akceptuj**, skrypt działa bez uprawnień `network`, `files` i `java`.
 
 ## Przykładowe skrypty {#example-scripts}
 

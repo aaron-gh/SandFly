@@ -41,7 +41,7 @@ Wstrzymywanie jest dostępne na telefonach.
 Wybierz jeden ze sposobów wznowienia.
 
 - Stuknij powiadomienie **SandFly jest wstrzymany**. Znajdziesz je w sekcji cichych powiadomień na panelu powiadomień.
-- Naciśnij szybko trzy razy przycisk zmniejszania głośności.
+- Naciśnij szybko trzy razy przycisk zmniejszania głośności. Inne naciśnięcie wybierzesz w **Wznawianie przyciskiem głośności**.
 - Użyj skrótu **Wstrzymaj lub wznów SandFly**, jeśli masz przypisaną kombinację klawiszy.
 - Zablokuj i wybudź telefon albo wyłącz i włącz ekran, zależnie od ustawienia **Wznawianie SandFly**.
 
@@ -51,11 +51,15 @@ W menu **Wstrzymywanie i wyłączanie** > **Wznawianie SandFly** wybierzesz, kie
 
 - **Po wyświetleniu ekranu blokady** przywraca obsługę, gdy ekran się włączy i pojawi się ekran blokady. To ustawienie domyślne.
 - **Po włączeniu ekranu** przywraca obsługę przy każdym włączeniu ekranu, także bez ekranu blokady.
-- **Tylko przez powiadomienie lub skrót** pozwala wznowić obsługę przez powiadomienie, trzy naciśnięcia przycisku zmniejszania głośności albo skrót klawiszowy.
+- **Tylko przez powiadomienie lub skrót** pozwala wznowić obsługę tylko przez powiadomienie, naciśnięcie przycisku głośności albo skrót klawiszowy.
+
+**Wstrzymywanie i wyłączanie** > **Wznawianie przyciskiem głośności** określa naciśnięcie przycisku głośności, które wznawia SandFly: podwójne naciśnięcie, potrójne naciśnięcie lub przytrzymanie przycisku zwiększania albo zmniejszania głośności, lub **Brak**. Domyślnie jest to **Potrójne naciśnięcie przycisku zmniejszania głośności**. Przytrzymanie trwa tyle, ile ustawia **Przyciski głośności** > **Czas przytrzymania przycisku głośności**. Gdy SandFly jest wstrzymany, podwójne i potrójne naciśnięcia zmieniają też głośność, a SandFly wznawia działanie dopiero wtedy, gdy nie nastąpi kolejne naciśnięcie. Przytrzymanie przycisku nie zmienia głośności, a SandFly wznawia działanie, gdy tylko przycisk jest przytrzymany wystarczająco długo. Krótsze naciśnięcie zmienia głośność raz.
 
 Okno **Wstrzymać SandFly?** pokazuje sposoby wznowienia dostępne przy aktualnym ustawieniu. Opcja **Wznawianie SandFly** jest dostępna na telefonach.
 
 ### Wyłącz SandFly {#pause-turn-off}
+
+Żeby wyłączyć SandFly z poziomu SandFly, wykonaj te kroki.
 
 1. Wybierz **Wyłącz SandFly** w menu SandFly albo wykonaj gest przypisany do polecenia o tej nazwie. Pozycja jest domyślnie w menu.
 2. W oknie **Wyłączyć SandFly?** wybierz **Wyłącz**. Aby zamknąć okno dialogowe, wybierz **Nie wyłączaj**.
@@ -65,6 +69,17 @@ SandFly możesz też wyłączyć skrótem ułatwień dostępu, kafelkiem w szybk
 Po wyłączeniu w dowolny z tych sposobów obsługa dotyku wraca do Androida. Dzięki temu kolejny włączony czytnik ekranu odbierze dotknięcia i gesty. Proces SandFly kończy się w ciągu kilku sekund, chyba że nadal jest otwarty ekran SandFly, używasz klawiatury SandFly albo trwa pobieranie aktualizacji lub wysyłanie zgłoszenia.
 
 Na zegarku pozycja w menu SandFly nazywa się **Wyłącz**.
+
+### SandFly wyłączony przez Phone Manager {#pause-phone-manager}
+
+Na telefonach OPPO, realme i OnePlus aplikacja Phone Manager może wyłączyć SandFly, gdy okno SandFly zasłania ekran, na przykład **Ukrywanie ekranu**, menu SandFly lub menu **Czynności**. Żeby dodać SandFly do listy dozwolonych aplikacji Phone Manager, wykonaj te kroki.
+
+1. Otwórz **Phone Manager**.
+2. Otwórz **Viruses & risks** > **Block suspicious app activities**.
+3. Wybierz **More options** > **Allowed list**.
+4. Wybierz **SandFly** i potwierdź, jeśli pojawi się prośba.
+
+SandFly jest na tej liście dopiero wtedy, gdy Phone Manager co najmniej raz go wyłączył, nawet jeśli brakuje pozycji **Add apps** lub jest niedostępna.
 
 ### Instrukcja wyłączania SandFly {#pause-exit-banner}
 
