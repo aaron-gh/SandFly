@@ -20,4 +20,5 @@
     <string name="update_ready_title">SandFly-Update heruntergeladen</string>
     <string name="update_ready_text">Zum Installieren tippen.</string>
     <string name="update_download_failed">Update konnte nicht heruntergeladen werden</string>
+    <string name="title_pref_auto_install_updates">Updates automatisch installieren</string>
 </resources>

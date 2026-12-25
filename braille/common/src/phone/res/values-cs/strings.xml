@@ -173,4 +173,6 @@
     <string name="bk_gesture_previous_field_suggestion">Předchozí návrh automatického doplňování</string>
     <string name="bk_gesture_next_field_suggestion">Další návrh automatického doplňování</string>
     <string name="bk_gesture_choose_field_suggestion">Vybrat návrh automatického doplňování</string>
+    <string name="code_user_facing_name_georgian">Gruzínština</string>
+    <string name="braille_imported_tables_title">Importované tabulky</string>
 </resources>

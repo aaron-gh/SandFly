@@ -60,4 +60,11 @@
     <string name="ai_provider_siliconflow">SiliconFlow</string>
     <string name="ai_service_control_none">No hi ha cap servei d\'IA configurat</string>
     <string name="ai_service_control_one">Només hi ha un servei d\'IA configurat</string>
+    <string name="summary_pref_gemini_model_no_fallback">Automàtic: Gemini Flash</string>
+    <string name="title_pref_gemini_fallback_model">Model Gemini alternatiu</string>
+    <string name="summary_pref_gemini_fallback_model_automatic">Automàtic: Gemini Flash-Lite</string>
+    <string name="ai_service_error_with_code">El servei d\'IA no ha pogut respondre, error <xliff:g id="http_status" example="400">%1$d</xliff:g>.</string>
+    <string name="ai_service_error_with_details">El servei d\'IA no ha pogut respondre, error <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
+    <string name="title_pref_ai_answer_language">Idioma de les respostes de la IA</string>
+    <string name="ai_answer_language_source">Idioma de la pregunta o del text</string>
 </resources>

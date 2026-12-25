@@ -7,4 +7,5 @@
     <string name="update_ready_text">Kliknij, aby zainstalować.</string>
     <string name="update_notification_text">Kompilacja <xliff:g id="build" example="97">%1$d</xliff:g>. Kliknij, aby zainstalować.</string>
     <string name="update_download_failed">Nie udało się pobrać aktualizacji</string>
+    <string name="title_pref_auto_install_updates">Automatycznie instaluj aktualizacje</string>
 </resources>

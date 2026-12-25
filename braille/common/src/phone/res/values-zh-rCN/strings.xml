@@ -178,4 +178,6 @@
     <string name="bk_gesture_previous_field_suggestion">上一个自动补全建议</string>
     <string name="bk_gesture_next_field_suggestion">下一个自动补全建议</string>
     <string name="bk_gesture_choose_field_suggestion">选择自动补全建议</string>
+    <string name="code_user_facing_name_georgian">格鲁吉亚语</string>
+    <string name="braille_imported_tables_title">已导入的盲文表</string>
 </resources>

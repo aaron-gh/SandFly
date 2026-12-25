@@ -187,4 +187,5 @@
     <string name="script_permission_files">공유 저장소의 파일 읽기, 변경, 삭제</string>
     <string name="script_files_access">이 스크립트에는 SandFly의 \'모든 파일 액세스\'가 필요합니다.</string>
     <string name="script_files_access_java">Java 코드를 실행하는 스크립트도 이 액세스 권한을 갖습니다: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">속성</string>
 </resources>

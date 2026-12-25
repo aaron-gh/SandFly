@@ -285,4 +285,10 @@
     <string name="script_builder_rule_for_row">Cada fila com la que el conté</string>
     <string name="script_builder_rule_for_item_choice">Cada element com l\'element inspeccionat</string>
     <string name="script_builder_setting_command">Ordre</string>
+    <string name="script_builder_recording_item_not_pressed">No s\'ha premut l\'element de la regla. Les pulsacions anteriors no es graven.</string>
+    <string name="script_builder_when_audio_connect">Quan es connecta un dispositiu d\'àudio</string>
+    <string name="script_builder_when_audio_disconnect">Quan es desconnecta un dispositiu d\'àudio</string>
+    <string name="script_builder_when_audio_connect_value">Quan es connecta un dispositiu d\'àudio: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Quan es desconnecta un dispositiu d\'àudio: %1$s</string>
+    <string name="script_builder_device_name">Nom del dispositiu</string>
 </resources>

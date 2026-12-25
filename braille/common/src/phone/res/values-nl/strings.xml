@@ -173,4 +173,6 @@
     <string name="bk_gesture_previous_field_suggestion">Vorige suggestie voor aanvullen</string>
     <string name="bk_gesture_next_field_suggestion">Volgende suggestie voor aanvullen</string>
     <string name="bk_gesture_choose_field_suggestion">Suggestie voor aanvullen kiezen</string>
+    <string name="code_user_facing_name_georgian">Georgisch</string>
+    <string name="braille_imported_tables_title">Geïmporteerde tabellen</string>
 </resources>

@@ -421,4 +421,5 @@
     <string name="notification_stream_notification">Volum de notificacions</string>
     <string name="notification_stream_alarm">Volum de l\'alarma</string>
     <string name="notification_history_tile_label">Historial de notificacions</string>
+    <string name="notification_summary_lock_screen_title">Llegeix les notificacions de la pantalla de bloqueig quan s\'encén la pantalla</string>
 </resources>

@@ -237,4 +237,19 @@
     <string name="macro_list_on_screen">Elenco sullo schermo</string>
     <string name="macro_insert_value">Inserisci valore</string>
     <string name="macro_value_clipboard">Appunti</string>
+    <string name="macro_do_ask_ai">Chiedi all\'AI</string>
+    <string name="macro_add_folder">Aggiungi cartella</string>
+    <string name="macro_folders">Cartelle</string>
+    <string name="macro_folder">Cartella</string>
+    <string name="macro_no_folder">Nessuna cartella</string>
+    <string name="macro_delete_folder">Elimina cartella</string>
+    <string name="macro_folder_menu_show_as">Mostra il menu come</string>
+    <string name="macro_delete_folder_confirm">Eliminare la cartella <xliff:g id="name" example="Messages">%1$s</xliff:g>? Le sue macro vengono spostate fuori dalla cartella.</string>
+    <string name="macro_silent_stop">Interrompi senza annuncio in caso di Non trovato o Tempo scaduto</string>
+    <string name="macro_folders_full">Non aggiunta: ci sono <xliff:g id="count" example="1000">%1$d</xliff:g> cartelle</string>
+    <string name="macro_folder_command">Cartella di macro <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Cartella di macro <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Esegui quando si connette un dispositivo audio</string>
+    <string name="macro_on_disconnect">Esegui quando si disconnette un dispositivo audio</string>
+    <string name="macro_value_audio">Dispositivi audio connessi</string>
 </resources>

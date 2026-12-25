@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Chà</string>
     <string name="gesture_trainer_try_gesture">Thử cử chỉ</string>
     <string name="gesture_trainer_advice_tap_hold">Ngón tay nhấc lên quá sớm ở lần nhấn cuối. <xliff:g id="setting">%1$s</xliff:g> ngắn hơn cho phép giữ ngắn hơn.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Các ngón tay đã nhấn vào cả hai nửa màn hình.</string>
+    <string name="gesture_trainer_group_hold_zones">Giữ ở một nửa hoặc một góc phần tư rồi thực hiện cử chỉ</string>
+    <string name="gesture_trainer_zone_top_half">nửa trên</string>
+    <string name="gesture_trainer_zone_bottom_half">nửa dưới</string>
+    <string name="gesture_trainer_zone_left_half">nửa bên trái</string>
+    <string name="gesture_trainer_zone_right_half">nửa bên phải</string>
+    <string name="gesture_trainer_zone_top_left_quarter">góc phần tư trên bên trái</string>
+    <string name="gesture_trainer_zone_top_right_quarter">góc phần tư trên bên phải</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">góc phần tư dưới bên trái</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">góc phần tư dưới bên phải</string>
+    <string name="gesture_trainer_how_hold_start">Giữ một ngón tay trên màn hình, cách xa các cạnh, và giữ yên. Sau ít nhất <xliff:g id="ms">%1$d</xliff:g> ms, trong khi ngón tay đó vẫn chạm màn hình, thực hiện phần còn lại của cử chỉ bằng các ngón tay khác.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Giữ một ngón tay ở <xliff:g id="zone">%1$s</xliff:g> của màn hình, cách xa các cạnh, và giữ yên. Sau ít nhất <xliff:g id="ms">%2$d</xliff:g> ms, trong khi ngón tay đó vẫn chạm màn hình, thực hiện phần còn lại của cử chỉ bằng các ngón tay khác.</string>
+    <string name="gesture_trainer_how_hold_end">Nhấc ngón tay đang giữ lên sau cùng.</string>
+    <string name="gesture_trainer_how_hold_swipe">Bằng <xliff:g id="fingers">%1$s</xliff:g>, trượt <xliff:g id="direction">%2$s</xliff:g> theo đường thẳng ít nhất <xliff:g id="mm">%3$d</xliff:g> mm, rồi nhấc lên.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Bằng <xliff:g id="fingers">%1$s</xliff:g>, trượt <xliff:g id="first">%2$s</xliff:g> khoảng 2 cm, rồi không nhấc lên, quay thẳng lại <xliff:g id="second">%3$s</xliff:g> khoảng 2 cm và nhấc lên.</string>
+    <string name="gesture_trainer_how_hold_edge">Bằng một ngón tay, bắt đầu cách <xliff:g id="edge">%1$s</xliff:g> tối đa <xliff:g id="edge_width">%2$d</xliff:g> mm và trượt <xliff:g id="direction">%3$s</xliff:g> vào trong màn hình ít nhất <xliff:g id="mm">%4$d</xliff:g> mm, rồi nhấc lên.</string>
+    <string name="gesture_trainer_how_hold_along">Bằng một ngón tay, bắt đầu cách <xliff:g id="edge">%1$s</xliff:g> tối đa <xliff:g id="edge_width">%2$d</xliff:g> mm và trượt <xliff:g id="direction">%3$s</xliff:g> dọc theo cạnh đó ít nhất <xliff:g id="mm">%4$d</xliff:g> mm, rồi nhấc lên.</string>
+    <string name="gesture_trainer_how_hold_corner">Nhấn <xliff:g id="taps">%1$s</xliff:g> bằng một ngón tay vào góc <xliff:g id="corner">%2$s</xliff:g> của màn hình, cách cả hai cạnh không quá <xliff:g id="size">%3$d</xliff:g> mm, và nhấc lên nhanh.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Các ngón tay khác chạm xuống <xliff:g id="ms">%1$d</xliff:g> ms sau ngón tay đang giữ, trong khi ngón tay đang giữ phải chạm màn hình trước ít nhất <xliff:g id="limit">%2$d</xliff:g> ms.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Đặt ngón tay đầu tiên xuống và chờ một chút trước khi các ngón tay khác chạm vào màn hình.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Ngón tay đang giữ đã nhấc lên trước khi các ngón tay khác hoàn tất cử chỉ.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Giữ ngón tay đầu tiên trên màn hình cho đến khi các ngón tay khác đã thực hiện toàn bộ cử chỉ và nhấc lên.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Số ngón tay ngoài ngón tay đang giữ: <xliff:g id="fingers">%1$d</xliff:g> thay vì <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Ngón tay đang giữ ở <xliff:g id="zone">%1$s</xliff:g>, trong khi bài tập này giữ ngón tay ở <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Đặt ngón tay đang giữ hẳn vào trong nửa hoặc góc phần tư mà bài tập nêu, cách xa giữa màn hình.</string>
+    <string name="gesture_trainer_measure_hold_first">ngón tay đang giữ chạm xuống <xliff:g id="ms">%1$d</xliff:g> ms trước các ngón tay khác</string>
 </resources>

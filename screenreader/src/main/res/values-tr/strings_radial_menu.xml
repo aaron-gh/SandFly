@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">İptal</string>
     <string name="radial_menu_closed">Menü kapatıldı</string>
     <string name="hint_radial_menu">Ekranın ortasına dokunup bir öğeye doğru kaydırın, ardından seçmek için parmağınızı kaldırın. Kapatmak için parmağınızı ortada kaldırın.</string>
+    <string name="hint_radial_menu_at_touch">Menünün açıldığı yere dokunun ve bir öğeye doğru kaydırın, ardından seçmek için parmağınızı kaldırın. Kapatmak için ortada kaldırın.</string>
 </resources>

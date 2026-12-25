@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">정렬 기준</string>
+    <string name="directory_sort_name">이름, 가나다순</string>
+    <string name="directory_sort_name_descending">이름, 가나다 역순</string>
+    <string name="directory_sort_added">최근 추가순</string>
+    <string name="directory_sort_updated">최근 업데이트순</string>
+    <string name="directory_sort_rating">평점 높은순</string>
+    <string name="directory_sort_downloads">다운로드 많은순</string>
+    <string name="directory_category">카테고리</string>
+    <string name="directory_category_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>의 카테고리</string>
+    <string name="directory_category_all">모든 카테고리</string>
+    <string name="directory_category_none">카테고리 없음</string>
+    <plurals name="directory_category_items">
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, 항목 <xliff:g id="count" example="4">%2$d</xliff:g>개</item>
+    </plurals>
+    <string name="directory_category_value">카테고리: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">카테고리 선택</string>
+    <string name="directory_no_categories">카테고리 없음</string>
+    <string name="directory_error_category">이 카테고리는 이 종류의 항목에 사용할 수 없습니다.</string>
+</resources>

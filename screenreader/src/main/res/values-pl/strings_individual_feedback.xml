@@ -61,4 +61,6 @@
     <string name="individual_sound_full_charge">Pełne naładowanie</string>
     <string name="individual_sound_emoji">Emoji</string>
     <string name="individual_sound_unlock">Odblokowanie</string>
+    <string name="individual_vibration_braille_space_or_cursor">Klawiatura brajlowska: spacja lub przesunięcie kursora</string>
+    <string name="individual_vibration_braille_delete">Klawiatura brajlowska: usuwanie znaku</string>
 </resources>

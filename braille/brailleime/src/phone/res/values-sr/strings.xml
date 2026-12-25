@@ -269,4 +269,13 @@
         <item quantity="few">%d предлога за аутоматско довршавање</item>
         <item quantity="other">%d предлога за аутоматско довршавање</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Предлози речи</string>
+    <string name="title_pref_braille_next_word_suggestions">Предлози следеће речи</string>
+    <string name="title_pref_ignored_edges">Занемарене ивице</string>
+    <string name="title_pref_ignored_edge_top">Горња ивица</string>
+    <string name="title_pref_ignored_edge_bottom">Доња ивица</string>
+    <string name="title_pref_ignored_edge_left">Лева ивица</string>
+    <string name="title_pref_ignored_edge_right">Десна ивица</string>
+    <string name="value_ignored_edge_off">Искључено</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> цм</string>
 </resources>

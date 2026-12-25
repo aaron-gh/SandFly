@@ -60,4 +60,11 @@
     <string name="ai_provider_siliconflow">SiliconFlow</string>
     <string name="ai_service_control_none">AI サービスが設定されていません</string>
     <string name="ai_service_control_one">設定されている AI サービスは 1 つだけです</string>
+    <string name="summary_pref_gemini_model_no_fallback">自動: Gemini Flash</string>
+    <string name="title_pref_gemini_fallback_model">Gemini の代替モデル</string>
+    <string name="summary_pref_gemini_fallback_model_automatic">自動: Gemini Flash-Lite</string>
+    <string name="ai_service_error_with_code">AI サービスが回答できませんでした。エラー <xliff:g id="http_status" example="400">%1$d</xliff:g>。</string>
+    <string name="ai_service_error_with_details">AI サービスが回答できませんでした。エラー <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
+    <string name="title_pref_ai_answer_language">AI の回答の言語</string>
+    <string name="ai_answer_language_source">質問またはテキストの言語</string>
 </resources>

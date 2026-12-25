@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Đã tắt hiển thị chữ nổi đầu ra trên màn hình</string>
     <string name="pref_secondary_output_code_title">Bảng chữ nổi phụ</string>
     <string name="pref_secondary_output_code_none">Không có</string>
+    <string name="bd_preference_key_learning_mode_title">Thực hành lệnh màn hình chữ nổi</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Tìm hiểu các lệnh có trên màn hình chữ nổi</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Kết nối màn hình chữ nổi để tìm hiểu các lệnh</string>
+    <string name="bd_learning_mode_instructions">Nhấn một phím trên màn hình chữ nổi để tìm hiểu chức năng của phím đó. Nhấn Ctrl cùng W hoặc Esc để thoát.</string>
+    <string name="bd_learning_mode_outro_message">Đang dừng chế độ tìm hiểu</string>
+    <string name="bd_learning_mode_no_display_found">Không tìm thấy màn hình chữ nổi, đang dừng chế độ tìm hiểu. Hãy kết nối màn hình chữ nổi và mở lại chế độ tìm hiểu.</string>
+    <string name="display_access_channel">Ứng dụng sử dụng màn hình chữ nổi</string>
+    <string name="display_access_ask_title">Cho phép <xliff:g id="app" example="LinDeck">%1$s</xliff:g> sử dụng màn hình chữ nổi của bạn?</string>
+    <string name="display_access_ask_text">SandFly giữ màn hình chữ nổi cho đến khi bạn cho phép.</string>
+    <string name="display_access_warning">Khi <xliff:g id="app" example="LinDeck">%1$s</xliff:g> sử dụng màn hình chữ nổi, ứng dụng này nhận mọi phím được nhấn trên màn hình chữ nổi, bao gồm cả nội dung bạn nhập, và hiển thị nội dung tuỳ ý trên các ô. Khi đó, SandFly không sử dụng màn hình chữ nổi. Chỉ cho phép những ứng dụng bạn tin cậy.</string>
+    <string name="display_access_allow">Cho phép</string>
+    <string name="display_access_deny">Không cho phép</string>
+    <string name="display_access_apps_title">Ứng dụng sử dụng màn hình chữ nổi</string>
+    <string name="display_access_apps_summary">Ứng dụng bạn cho phép có thể sử dụng màn hình chữ nổi bằng BRLTTY riêng. Khi một ứng dụng đang sử dụng, SandFly không sử dụng màn hình chữ nổi và ứng dụng nhận mọi phím được nhấn trên đó.</string>
+    <string name="display_access_apps_none">Không có ứng dụng nào có thể sử dụng màn hình chữ nổi.</string>
+    <string name="pref_bd_math_code_title">Mã chữ nổi toán học</string>
+    <string name="pref_bd_latex_as_math_title">Hiện LaTeX dưới dạng toán học</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB kỹ thuật</string>
+    <string name="pref_bd_following_items_title">Hiện các mục tiếp theo trên màn hình chữ nổi nhiều dòng</string>
+    <string name="pref_bd_graphic_area_title">Vùng đồ hoạ Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Văn bản</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Hình ảnh của mục có tiêu điểm</string>
 </resources>

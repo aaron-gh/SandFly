@@ -89,4 +89,507 @@
   <string name="color_purple">tím</string>
     <string name="granularity_sentence">Câu</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g> biểu tượng cảm xúc</string>
+    <string name="math_role">công thức toán</string>
+    <string name="math_squared">%1$s bình phương</string>
+    <string name="math_cubed">%1$s lập phương</string>
+    <string name="math_power">%1$s mũ %2$s</string>
+    <string name="math_power_end">%1$s mũ %2$s, hết mũ</string>
+    <string name="math_sub">%1$s chỉ số dưới %2$s</string>
+    <string name="math_sub_end">%1$s chỉ số dưới %2$s, hết chỉ số dưới</string>
+    <string name="math_prime">%1$s phẩy</string>
+    <string name="math_double_prime">%1$s hai phẩy</string>
+    <string name="math_triple_prime">%1$s ba phẩy</string>
+    <string name="math_fraction_simple">%1$s trên %2$s</string>
+    <string name="math_fraction">phân số %1$s trên %2$s, hết phân số</string>
+    <string name="math_square_root_simple">căn bậc hai của %1$s</string>
+    <string name="math_square_root">căn bậc hai của %1$s, hết căn</string>
+    <string name="math_cube_root_simple">căn bậc ba của %1$s</string>
+    <string name="math_cube_root">căn bậc ba của %1$s, hết căn</string>
+    <string name="math_root">căn bậc %1$s của %2$s, hết căn</string>
+    <string name="math_absolute_value_simple">giá trị tuyệt đối của %1$s</string>
+    <string name="math_absolute_value">giá trị tuyệt đối của %1$s, hết giá trị tuyệt đối</string>
+    <string name="math_norm">chuẩn của %1$s, hết chuẩn</string>
+    <string name="math_floor">phần nguyên dưới của %1$s, hết phần nguyên dưới</string>
+    <string name="math_ceiling">phần nguyên trên của %1$s, hết phần nguyên trên</string>
+    <string name="math_from_to">%1$s từ %2$s đến %3$s</string>
+    <string name="math_lower_limit">%1$s theo %2$s</string>
+    <string name="math_upper_limit">%1$s đến %2$s</string>
+    <string name="math_limit_as">%1$s khi %2$s</string>
+    <string name="math_approaches">dần tới</string>
+    <string name="math_bar">%1$s gạch trên</string>
+    <string name="math_hat">%1$s dấu mũ</string>
+    <string name="math_vector">vectơ %1$s</string>
+    <string name="math_dot_accent">%1$s chấm</string>
+    <string name="math_double_dot_accent">%1$s hai chấm</string>
+    <string name="math_tilde">%1$s ngã</string>
+    <string name="math_underlined">%1$s gạch dưới</string>
+    <string name="math_with_above">%1$s có %2$s ở trên</string>
+    <string name="math_with_below">%1$s có %2$s ở dưới</string>
+    <string name="math_function_of">%1$s của %2$s</string>
+    <string name="math_capital">%1$s hoa</string>
+    <string name="math_negative">âm</string>
+    <string name="math_matrix">ma trận %1$d nhân %2$d</string>
+    <string name="math_determinant">định thức %1$d nhân %2$d</string>
+    <string name="math_table">bảng %1$d nhân %2$d</string>
+    <string name="math_column_matrix">ma trận cột %1$d nhân %2$d</string>
+    <string name="math_row_matrix">ma trận hàng %1$d nhân %2$d</string>
+    <plurals name="math_cases">
+        <item quantity="other">%d trường hợp</item>
+    </plurals>
+    <string name="math_case">trường hợp %1$d</string>
+    <string name="math_if">nếu</string>
+    <string name="math_row">hàng %1$d</string>
+    <string name="math_column">cột %1$d</string>
+    <string name="math_open_paren">mở ngoặc</string>
+    <string name="math_close_paren">đóng ngoặc</string>
+    <string name="math_open_bracket">mở ngoặc vuông</string>
+    <string name="math_close_bracket">đóng ngoặc vuông</string>
+    <string name="math_open_brace">mở ngoặc nhọn</string>
+    <string name="math_close_brace">đóng ngoặc nhọn</string>
+    <string name="math_open_angle">mở ngoặc góc</string>
+    <string name="math_close_angle">đóng ngoặc góc</string>
+    <string name="math_empty">trống</string>
+    <string name="math_in">vào %1$s</string>
+    <string name="math_out_of">ra khỏi %1$s</string>
+    <string name="math_end">cuối công thức</string>
+    <string name="math_start">đầu công thức</string>
+    <string name="math_zoomed_in">đã vào hết mức</string>
+    <string name="math_zoomed_out">đã ra hết mức</string>
+    <string name="math_numerator">tử số</string>
+    <string name="math_denominator">mẫu số</string>
+    <string name="math_base">cơ số</string>
+    <string name="math_exponent">số mũ</string>
+    <string name="math_subscript">chỉ số dưới</string>
+    <string name="math_radicand">biểu thức dưới căn</string>
+    <string name="math_index">chỉ số căn</string>
+    <string name="math_lower_limit_part">cận dưới</string>
+    <string name="math_upper_limit_part">cận trên</string>
+    <string name="math_below">phía dưới</string>
+    <string name="math_above">phía trên</string>
+    <string name="math_plus">cộng</string>
+    <string name="math_minus">trừ</string>
+    <string name="math_times">nhân</string>
+    <string name="math_divided_by">chia</string>
+    <string name="math_plus_or_minus">cộng trừ</string>
+    <string name="math_minus_or_plus">trừ cộng</string>
+    <string name="math_equals">bằng</string>
+    <string name="math_not_equal">khác</string>
+    <string name="math_less_than">nhỏ hơn</string>
+    <string name="math_greater_than">lớn hơn</string>
+    <string name="math_less_or_equal">nhỏ hơn hoặc bằng</string>
+    <string name="math_greater_or_equal">lớn hơn hoặc bằng</string>
+    <string name="math_approximately">xấp xỉ bằng</string>
+    <string name="math_identical">đồng nhất với</string>
+    <string name="math_similar">đồng dạng với</string>
+    <string name="math_congruent">tương đẳng với</string>
+    <string name="math_proportional">tỉ lệ với</string>
+    <string name="math_much_less">nhỏ hơn nhiều so với</string>
+    <string name="math_much_greater">lớn hơn nhiều so với</string>
+    <string name="math_defined_as">được định nghĩa là</string>
+    <string name="math_infinity">vô cùng</string>
+    <string name="math_partial">đạo hàm riêng</string>
+    <string name="math_del">nabla</string>
+    <string name="math_element_of">thuộc</string>
+    <string name="math_not_element_of">không thuộc</string>
+    <string name="math_contains">chứa</string>
+    <string name="math_subset">là tập con của</string>
+    <string name="math_subset_or_equal">là tập con hoặc bằng</string>
+    <string name="math_superset">là tập cha của</string>
+    <string name="math_superset_or_equal">là tập cha hoặc bằng</string>
+    <string name="math_union">hợp</string>
+    <string name="math_intersection">giao</string>
+    <string name="math_set_minus">hiệu</string>
+    <string name="math_empty_set">tập rỗng</string>
+    <string name="math_for_all">với mọi</string>
+    <string name="math_there_exists">tồn tại</string>
+    <string name="math_there_does_not_exist">không tồn tại</string>
+    <string name="math_not">phủ định</string>
+    <string name="math_and">và</string>
+    <string name="math_or">hoặc</string>
+    <string name="math_right_arrow">mũi tên phải</string>
+    <string name="math_left_arrow">mũi tên trái</string>
+    <string name="math_left_right_arrow">mũi tên hai chiều</string>
+    <string name="math_implies">suy ra</string>
+    <string name="math_implied_by">được suy ra từ</string>
+    <string name="math_if_and_only_if">khi và chỉ khi</string>
+    <string name="math_maps_to">ánh xạ tới</string>
+    <string name="math_up_arrow">mũi tên lên</string>
+    <string name="math_down_arrow">mũi tên xuống</string>
+    <string name="math_ellipsis">chấm chấm chấm</string>
+    <string name="math_vertical_ellipsis">dấu chấm dọc</string>
+    <string name="math_diagonal_ellipsis">dấu chấm chéo</string>
+    <string name="math_composed_with">hợp với</string>
+    <string name="math_degrees">độ</string>
+    <string name="math_angle">góc</string>
+    <string name="math_measured_angle">số đo góc</string>
+    <string name="math_perpendicular">vuông góc với</string>
+    <string name="math_parallel">song song với</string>
+    <string name="math_triangle">tam giác</string>
+    <string name="math_divides">là ước của</string>
+    <string name="math_therefore">vậy</string>
+    <string name="math_because">vì</string>
+    <string name="math_factorial">giai thừa</string>
+    <string name="math_percent">phần trăm</string>
+    <string name="math_direct_sum">tổng trực tiếp</string>
+    <string name="math_tensor_product">tích tenxơ</string>
+    <string name="math_slash">trên</string>
+    <string name="math_sum">tổng</string>
+    <string name="math_product">tích</string>
+    <string name="math_coproduct">đối tích</string>
+    <string name="math_integral">tích phân</string>
+    <string name="math_double_integral">tích phân kép</string>
+    <string name="math_triple_integral">tích phân bội ba</string>
+    <string name="math_contour_integral">tích phân đường khép kín</string>
+    <string name="math_big_union">hợp</string>
+    <string name="math_big_intersection">giao</string>
+    <string name="math_sine">sin</string>
+    <string name="math_cosine">côsin</string>
+    <string name="math_tangent">tang</string>
+    <string name="math_cotangent">côtang</string>
+    <string name="math_secant">sec</string>
+    <string name="math_cosecant">côsec</string>
+    <string name="math_arcsine">arcsin</string>
+    <string name="math_arccosine">arccôsin</string>
+    <string name="math_arctangent">arctang</string>
+    <string name="math_hyperbolic_sine">sin hypebolic</string>
+    <string name="math_hyperbolic_cosine">côsin hypebolic</string>
+    <string name="math_hyperbolic_tangent">tang hypebolic</string>
+    <string name="math_hyperbolic_cotangent">côtang hypebolic</string>
+    <string name="math_log">lôga</string>
+    <string name="math_natural_log">lôga tự nhiên</string>
+    <string name="math_exponential">hàm mũ</string>
+    <string name="math_limit">giới hạn</string>
+    <string name="math_limit_inferior">giới hạn dưới</string>
+    <string name="math_limit_superior">giới hạn trên</string>
+    <string name="math_maximum">max</string>
+    <string name="math_minimum">min</string>
+    <string name="math_supremum">cận trên đúng</string>
+    <string name="math_infimum">cận dưới đúng</string>
+    <string name="math_determinant_function">định thức</string>
+    <string name="math_dimension">số chiều</string>
+    <string name="math_kernel">hạt nhân</string>
+    <string name="math_degree_function">bậc</string>
+    <string name="math_gcd">ước chung lớn nhất</string>
+    <string name="math_argument">acgumen</string>
+    <string name="math_probability">xác suất</string>
+    <string name="math_modulo">môđulô</string>
+    <string name="math_alpha">anpha</string>
+    <string name="math_beta">bêta</string>
+    <string name="math_gamma">gamma</string>
+    <string name="math_delta">đenta</string>
+    <string name="math_epsilon">epxilon</string>
+    <string name="math_zeta">zêta</string>
+    <string name="math_eta">êta</string>
+    <string name="math_theta">têta</string>
+    <string name="math_iota">iôta</string>
+    <string name="math_kappa">kappa</string>
+    <string name="math_lambda">lamđa</string>
+    <string name="math_mu">muy</string>
+    <string name="math_nu">nuy</string>
+    <string name="math_xi">xi</string>
+    <string name="math_omicron">ômicron</string>
+    <string name="math_pi">pi</string>
+    <string name="math_rho">rô</string>
+    <string name="math_sigma">xích ma</string>
+    <string name="math_tau">tô</string>
+    <string name="math_upsilon">upxilon</string>
+    <string name="math_phi">phi</string>
+    <string name="math_chi">khi</string>
+    <string name="math_psi">psi</string>
+    <string name="math_omega">ômêga</string>
+    <string name="math_real_numbers">tập số thực</string>
+    <string name="math_natural_numbers">tập số tự nhiên</string>
+    <string name="math_integers">tập số nguyên</string>
+    <string name="math_rational_numbers">tập số hữu tỉ</string>
+    <string name="math_complex_numbers">tập số phức</string>
+    <string name="math_script_l">l viết tay</string>
+    <string name="math_h_bar">h gạch</string>
+    <string name="math_aleph">alep</string>
+    <plurals name="math_unit_m">
+        <item quantity="other">mét</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="other">xentimét</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="other">milimét</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="other">kilômét</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="other">micrômét</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="other">nanômét</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="other">giây</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="other">mili giây</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="other">micrô giây</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="other">nanô giây</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="other">phút</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="other">giờ</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="other">gam</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="other">kilôgam</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="other">miligam</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="other">micrôgam</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="other">niutơn</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="other">kilôniutơn</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="other">jun</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="other">kilôjun</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="other">mêgajun</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="other">oát</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="other">kilôoát</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="other">mêgaoát</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="other">pascal</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="other">kilôpascal</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="other">héctôpascal</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="other">héc</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="other">kilôhéc</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="other">mêgahéc</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="other">gigahéc</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="other">vôn</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="other">milivôn</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="other">kilôvôn</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="other">ampe</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="other">miliampe</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="other">ôm</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="other">kilôôm</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="other">mêgaôm</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="other">kenvin</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="other">độ C</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="other">độ F</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="other">mol</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="other">milimol</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="other">lít</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="other">mililít</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="other">êlectron vôn</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="other">kilô êlectron vôn</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="other">mêga êlectron vôn</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="other">culông</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="other">tesla</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="other">candela</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="other">pao</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="other">feet</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="other">inch</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="other">dặm</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="other">kilôoát giờ</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="other">oát giờ</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="other">đêxiben</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="other">atmôtphe</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="other">bar</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="other">calo</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="other">kilôcalo</item>
+    </plurals>
+    <string name="math_bold">%1$s in đậm</string>
+    <string name="math_script">%1$s viết tay</string>
+    <string name="math_fraktur">%1$s chữ Fraktur</string>
+    <string name="math_dot_product">nhân vô hướng</string>
+    <string name="math_cross_product">nhân có hướng</string>
+    <string name="math_magnitude">độ dài của %1$s</string>
+    <string name="math_per">trên</string>
+    <string name="math_yields">tạo thành</string>
+    <string name="math_equilibrium">cân bằng với</string>
+    <string name="math_state_aq">dung dịch</string>
+    <string name="math_state_s">rắn</string>
+    <string name="math_state_l">lỏng</string>
+    <string name="math_state_g">khí</string>
+    <string name="math_derivative">đạo hàm của %1$s theo %2$s</string>
+    <string name="math_second_derivative">đạo hàm cấp hai của %1$s theo %2$s</string>
+    <string name="math_partial_derivative">đạo hàm riêng của %1$s theo %2$s</string>
+    <string name="math_second_partial_derivative">đạo hàm riêng cấp hai của %1$s theo %2$s</string>
+    <string name="math_derivative_by">đạo hàm theo %1$s của</string>
+    <string name="math_partial_derivative_by">đạo hàm riêng theo %1$s của</string>
+    <string name="math_bra">bra %1$s</string>
+    <string name="math_ket">ket %1$s</string>
+    <string name="math_braket">bra %1$s ket %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, số hiệu nguyên tử %3$s</string>
+    <string name="seq_alanine">alanin</string>
+    <string name="seq_arginine">arginin</string>
+    <string name="seq_asparagine">asparagin</string>
+    <string name="seq_aspartic_acid">axit aspartic</string>
+    <string name="seq_cysteine">cystein</string>
+    <string name="seq_glutamic_acid">axit glutamic</string>
+    <string name="seq_glutamine">glutamin</string>
+    <string name="seq_glycine">glycin</string>
+    <string name="seq_histidine">histidin</string>
+    <string name="seq_isoleucine">isoleucin</string>
+    <string name="seq_leucine">leucin</string>
+    <string name="seq_lysine">lysin</string>
+    <string name="seq_methionine">methionin</string>
+    <string name="seq_phenylalanine">phenylalanin</string>
+    <string name="seq_proline">prolin</string>
+    <string name="seq_serine">serin</string>
+    <string name="seq_threonine">threonin</string>
+    <string name="seq_tryptophan">tryptophan</string>
+    <string name="seq_tyrosine">tyrosin</string>
+    <string name="seq_valine">valin</string>
+    <string name="seq_stop">kết thúc</string>
+    <string name="seq_dna">chuỗi DNA</string>
+    <string name="seq_rna">chuỗi RNA</string>
+    <string name="seq_protein">chuỗi protein</string>
+    <string name="seq_gc">hàm lượng GC %1$d phần trăm</string>
+    <string name="seq_codon">codon %1$d</string>
+    <string name="seq_base">bazơ %1$d, %2$s</string>
+    <string name="seq_residue">gốc %1$d</string>
+    <string name="seq_end">cuối chuỗi</string>
+    <string name="seq_start">đầu chuỗi</string>
+    <string name="seq_end_of_codon">cuối codon</string>
+    <string name="seq_start_of_codon">đầu codon</string>
+    <plurals name="seq_bases">
+        <item quantity="other">%d bazơ</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="other">%d codon</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="other">%d gốc</item>
+    </plurals>
+    <string name="chart_bar">biểu đồ cột</string>
+    <string name="chart_line">biểu đồ đường</string>
+    <string name="chart_pie">biểu đồ tròn</string>
+    <string name="chart_scatter">biểu đồ phân tán</string>
+    <string name="chart_chart">biểu đồ</string>
+    <string name="chart_unnamed_series">chuỗi dữ liệu</string>
+    <string name="chart_largest">lớn nhất %1$s, %2$d phần trăm</string>
+    <string name="chart_lowest">thấp nhất %1$s, %2$s</string>
+    <string name="chart_highest">cao nhất %1$s, %2$s</string>
+    <string name="chart_trend_rising">tăng</string>
+    <string name="chart_trend_falling">giảm</string>
+    <string name="chart_trend_flat">không có xu hướng rõ ràng</string>
+    <string name="chart_percent">%1$d phần trăm</string>
+    <string name="chart_up">tăng %1$s</string>
+    <string name="chart_down">giảm %1$s</string>
+    <string name="chart_end">cuối chuỗi dữ liệu</string>
+    <string name="chart_start">đầu chuỗi dữ liệu</string>
+    <string name="chart_one_series">chuỗi dữ liệu duy nhất</string>
+    <string name="chart_last_series">chuỗi dữ liệu cuối cùng</string>
+    <string name="chart_first_series">chuỗi dữ liệu đầu tiên</string>
+    <string name="chart_series">chuỗi dữ liệu %1$d trên %2$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="other">%d chuỗi dữ liệu</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="other">%d cột</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="other">%d phần</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="other">%d điểm</item>
+    </plurals>
+    <string name="chart_point_of">điểm %1$d trên %2$d</string>
 </resources>

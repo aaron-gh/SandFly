@@ -4309,4 +4309,23 @@
     <string name="shortcut_nvda_remote_connect">اتصال یا قطع اتصال NVDA Remote</string>
     <string name="shortcut_nvda_remote_switch">تغییر ورودی NVDA Remote بین گوشی و رایانه</string>
   <string name="sandfly_service_intro">‏SandFly بازخورد گفتاری ارائه می‌دهد تا بتوانید بدون نگاه کردن به صفحه‌نمایش از دستگاهتان استفاده کنید. SandFly برای افرادی که دیدن صفحه‌نمایش برایشان دشوار است می‌تواند مفید باشد.</string>
+    <string name="speech_dictionary_entry_exists">برای این نوشتار از قبل مدخلی وجود دارد</string>
+    <plurals name="speech_dictionary_entry_count">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> مدخل</item>
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> مدخل</item>
+    </plurals>
+    <string name="title_pref_screen_off_announcement">صفحه خاموش است</string>
+    <string name="title_pref_unlock_announcement">قفل دستگاه باز شد</string>
+    <string name="title_pref_actions_available">کنش‌ها دردسترس است</string>
+    <string name="value_actions_available_sound_on_focus">پخش صدا هنگام تمرکز</string>
+    <string name="value_actions_available_sound_after_item">پخش صدا پس‌از گفتار</string>
+    <string name="value_sound_or_speech_sound">پخش صدا</string>
+    <string name="value_sound_or_speech_speech">گفتن</string>
+    <string name="value_sound_or_speech_off">خاموش</string>
+    <plurals name="settings_search_results">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> نتیجه</item>
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> نتیجه</item>
+    </plurals>
+    <string name="title_pref_swipe_hold_on_lift">اجرای تند کشیدن و نگه داشتن پس‌از بلند کردن انگشت</string>
+    <string name="title_pref_held_touch_explores">کاوش پس‌از اشاره‌هایی که پیش‌از بلند کردن انگشت اجرا می‌شوند</string>
 </resources>

@@ -237,4 +237,19 @@
     <string name="macro_list_on_screen">Lista no ecrã</string>
     <string name="macro_insert_value">Inserir valor</string>
     <string name="macro_value_clipboard">Área de transferência</string>
+    <string name="macro_do_ask_ai">Perguntar à IA</string>
+    <string name="macro_add_folder">Adicionar pasta</string>
+    <string name="macro_folders">Pastas</string>
+    <string name="macro_folder">Pasta</string>
+    <string name="macro_no_folder">Sem pasta</string>
+    <string name="macro_delete_folder">Eliminar pasta</string>
+    <string name="macro_folder_menu_show_as">Mostrar menu como</string>
+    <string name="macro_delete_folder_confirm">Eliminar a pasta <xliff:g id="name" example="Messages">%1$s</xliff:g>? As macros saem da pasta.</string>
+    <string name="macro_silent_stop">Parar em silêncio em Não encontrado ou Tempo esgotado</string>
+    <string name="macro_folders_full">Não adicionada: existem <xliff:g id="count" example="1000">%1$d</xliff:g> pastas</string>
+    <string name="macro_folder_command">Pasta de macros <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Pasta de macros <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Executar quando um dispositivo de áudio se liga</string>
+    <string name="macro_on_disconnect">Executar quando um dispositivo de áudio se desliga</string>
+    <string name="macro_value_audio">Dispositivos de áudio ligados</string>
 </resources>

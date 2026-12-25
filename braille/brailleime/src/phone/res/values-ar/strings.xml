@@ -272,4 +272,13 @@
         <item quantity="many">%d اقتراح إكمال تلقائي</item>
         <item quantity="other">%d اقتراح إكمال تلقائي</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">اقتراحات الكلمات</string>
+    <string name="title_pref_braille_next_word_suggestions">اقتراحات الكلمة التالية</string>
+    <string name="title_pref_ignored_edges">الحواف المتجاهَلة</string>
+    <string name="title_pref_ignored_edge_top">الحافة العلوية</string>
+    <string name="title_pref_ignored_edge_bottom">الحافة السفلية</string>
+    <string name="title_pref_ignored_edge_left">الحافة اليسرى</string>
+    <string name="title_pref_ignored_edge_right">الحافة اليمنى</string>
+    <string name="value_ignored_edge_off">غير مفعَّل</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> سم</string>
 </resources>

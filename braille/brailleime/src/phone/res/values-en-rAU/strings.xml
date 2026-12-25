@@ -268,4 +268,13 @@
         <item quantity="one">%d autocomplete suggestion</item>
         <item quantity="other">%d autocomplete suggestions</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Word suggestions</string>
+    <string name="title_pref_braille_next_word_suggestions">Next word suggestions</string>
+    <string name="title_pref_ignored_edges">Ignored edges</string>
+    <string name="title_pref_ignored_edge_top">Top edge</string>
+    <string name="title_pref_ignored_edge_bottom">Bottom edge</string>
+    <string name="title_pref_ignored_edge_left">Left edge</string>
+    <string name="title_pref_ignored_edge_right">Right edge</string>
+    <string name="value_ignored_edge_off">Off</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

@@ -269,4 +269,13 @@
         <item quantity="other">%d suggeriments d\'emplenament automàtic</item>
         <item quantity="many">%d suggeriments d\'emplenament automàtic</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Suggeriments de paraules</string>
+    <string name="title_pref_braille_next_word_suggestions">Suggeriments de paraula següent</string>
+    <string name="title_pref_ignored_edges">Vores ignorades</string>
+    <string name="title_pref_ignored_edge_top">Vora superior</string>
+    <string name="title_pref_ignored_edge_bottom">Vora inferior</string>
+    <string name="title_pref_ignored_edge_left">Vora esquerra</string>
+    <string name="title_pref_ignored_edge_right">Vora dreta</string>
+    <string name="value_ignored_edge_off">Desactivat</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

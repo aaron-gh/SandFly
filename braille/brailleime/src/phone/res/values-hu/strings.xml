@@ -268,4 +268,13 @@
         <item quantity="one">%d automatikus kiegészítési javaslat</item>
         <item quantity="other">%d automatikus kiegészítési javaslat</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Szójavaslatok</string>
+    <string name="title_pref_braille_next_word_suggestions">Következő szó javaslatai</string>
+    <string name="title_pref_ignored_edges">Figyelmen kívül hagyott szélek</string>
+    <string name="title_pref_ignored_edge_top">Felső szél</string>
+    <string name="title_pref_ignored_edge_bottom">Alsó szél</string>
+    <string name="title_pref_ignored_edge_left">Bal szél</string>
+    <string name="title_pref_ignored_edge_right">Jobb szél</string>
+    <string name="value_ignored_edge_off">Ki</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

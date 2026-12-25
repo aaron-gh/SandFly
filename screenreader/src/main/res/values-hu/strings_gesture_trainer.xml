@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Dörzsölések</string>
     <string name="gesture_trainer_try_gesture">Kézmozdulat kipróbálása</string>
     <string name="gesture_trainer_advice_tap_hold">Az ujjak túl korán emelkednek fel az utolsó koppintásnál. A(z) <xliff:g id="setting">%1$s</xliff:g> rövidebb értéke rövidebb nyomva tartást tesz lehetővé.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Az ujjak a képernyő mindkét felére koppintottak.</string>
+    <string name="gesture_trainer_group_hold_zones">Tartás egy félben vagy negyedben, majd kézmozdulat</string>
+    <string name="gesture_trainer_zone_top_half">felső felében</string>
+    <string name="gesture_trainer_zone_bottom_half">alsó felében</string>
+    <string name="gesture_trainer_zone_left_half">bal felében</string>
+    <string name="gesture_trainer_zone_right_half">jobb felében</string>
+    <string name="gesture_trainer_zone_top_left_quarter">bal felső negyedében</string>
+    <string name="gesture_trainer_zone_top_right_quarter">jobb felső negyedében</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">bal alsó negyedében</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">jobb alsó negyedében</string>
+    <string name="gesture_trainer_how_hold_start">Tartson egy ujjat a képernyőn, a szélektől távol, mozdulatlanul. Legalább <xliff:g id="ms">%1$d</xliff:g> ms után, amíg ez az ujj lent marad, a többi ujjával végezze el a kézmozdulat többi részét.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Tartson egy ujjat a képernyő <xliff:g id="zone">%1$s</xliff:g>, a szélektől távol, mozdulatlanul. Legalább <xliff:g id="ms">%2$d</xliff:g> ms után, amíg ez az ujj lent marad, a többi ujjával végezze el a kézmozdulat többi részét.</string>
+    <string name="gesture_trainer_how_hold_end">A tartott ujjat emelje fel utoljára.</string>
+    <string name="gesture_trainer_how_hold_swipe">Csúsztasson <xliff:g id="direction">%2$s</xliff:g> <xliff:g id="fingers">%1$s</xliff:g>, egyenes vonalban legalább <xliff:g id="mm">%3$d</xliff:g> mm-t, majd emelje fel.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Csúsztasson <xliff:g id="first">%2$s</xliff:g> <xliff:g id="fingers">%1$s</xliff:g> kb. 2 cm-t, majd felemelés nélkül menjen egyenesen vissza <xliff:g id="second">%3$s</xliff:g> kb. 2 cm-t, és emelje fel.</string>
+    <string name="gesture_trainer_how_hold_edge">Egy ujjal kezdjen <xliff:g id="edge">%1$s</xliff:g> mellett, attól legfeljebb <xliff:g id="edge_width">%2$d</xliff:g> mm-re, és csúsztassa <xliff:g id="direction">%3$s</xliff:g> a képernyő belseje felé legalább <xliff:g id="mm">%4$d</xliff:g> mm-t, majd emelje fel.</string>
+    <string name="gesture_trainer_how_hold_along">Egy ujjal kezdjen <xliff:g id="edge">%1$s</xliff:g> mellett, attól legfeljebb <xliff:g id="edge_width">%2$d</xliff:g> mm-re, és csúsztassa <xliff:g id="direction">%3$s</xliff:g> a szél mentén legalább <xliff:g id="mm">%4$d</xliff:g> mm-t, majd emelje fel.</string>
+    <string name="gesture_trainer_how_hold_corner">Koppintson <xliff:g id="taps">%1$s</xliff:g> egy ujjal a képernyő <xliff:g id="corner">%2$s</xliff:g> sarkában, legfeljebb <xliff:g id="size">%3$d</xliff:g> mm-re mindkét széltől, és gyorsan emelje fel.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">A többi ujj <xliff:g id="ms">%1$d</xliff:g> ms-mal a tartott ujj után ért le, és a tartott ujjnak előbb legalább <xliff:g id="limit">%2$d</xliff:g> ms-ig lent kell lennie.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Tegye le az első ujját, és várjon egy pillanatot, mielőtt a többi ujj megérinti a képernyőt.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">A tartott ujj felemelkedett, mielőtt a többi ujj befejezte a kézmozdulatot.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Tartsa az első ujját a képernyőn, amíg a többi ujj el nem végezte a teljes kézmozdulatot, és fel nem emelkedett.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Ujjak a tartott ujjon kívül: <xliff:g id="fingers">%1$d</xliff:g> a(z) <xliff:g id="wanted">%2$d</xliff:g> helyett.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">A tartott ujj a képernyő <xliff:g id="zone">%1$s</xliff:g> volt, ez a gyakorlat azonban a képernyő <xliff:g id="wanted">%2$s</xliff:g> tartja.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">A tartott ujjat jóval a gyakorlatban megnevezett félen vagy negyeden belül tegye le, a képernyő közepétől távol.</string>
+    <string name="gesture_trainer_measure_hold_first">a tartott ujj <xliff:g id="ms">%1$d</xliff:g> ms-mal a többi előtt ért le</string>
 </resources>

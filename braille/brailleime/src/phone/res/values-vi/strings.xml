@@ -267,4 +267,13 @@
     <plurals name="field_suggestions_announcement">
         <item quantity="other">%d đề xuất tự động hoàn thành</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Gợi ý từ</string>
+    <string name="title_pref_braille_next_word_suggestions">Gợi ý từ tiếp theo</string>
+    <string name="title_pref_ignored_edges">Cạnh bị bỏ qua</string>
+    <string name="title_pref_ignored_edge_top">Cạnh trên</string>
+    <string name="title_pref_ignored_edge_bottom">Cạnh dưới</string>
+    <string name="title_pref_ignored_edge_left">Cạnh trái</string>
+    <string name="title_pref_ignored_edge_right">Cạnh phải</string>
+    <string name="value_ignored_edge_off">Tắt</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

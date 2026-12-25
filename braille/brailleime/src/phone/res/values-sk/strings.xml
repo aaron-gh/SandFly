@@ -270,4 +270,13 @@
         <item quantity="many">%d návrhu automatického dopĺňania</item>
         <item quantity="other">%d návrhov automatického dopĺňania</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Návrhy slov</string>
+    <string name="title_pref_braille_next_word_suggestions">Návrhy ďalšieho slova</string>
+    <string name="title_pref_ignored_edges">Ignorované okraje</string>
+    <string name="title_pref_ignored_edge_top">Horný okraj</string>
+    <string name="title_pref_ignored_edge_bottom">Spodný okraj</string>
+    <string name="title_pref_ignored_edge_left">Ľavý okraj</string>
+    <string name="title_pref_ignored_edge_right">Pravý okraj</string>
+    <string name="value_ignored_edge_off">Vypnuté</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

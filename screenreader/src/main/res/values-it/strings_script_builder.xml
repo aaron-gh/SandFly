@@ -288,4 +288,10 @@
     <string name="script_builder_rule_for_row">Ogni riga come quella in cui si trova</string>
     <string name="script_builder_rule_for_item_choice">Ogni elemento come l\'elemento esaminato</string>
     <string name="script_builder_setting_command">Comando</string>
+    <string name="script_builder_recording_item_not_pressed">L\'elemento della regola non è stato premuto. Le pressioni precedenti non vengono registrate.</string>
+    <string name="script_builder_when_audio_connect">Quando si connette un dispositivo audio</string>
+    <string name="script_builder_when_audio_disconnect">Quando si disconnette un dispositivo audio</string>
+    <string name="script_builder_when_audio_connect_value">Quando si connette un dispositivo audio: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Quando si disconnette un dispositivo audio: %1$s</string>
+    <string name="script_builder_device_name">Nome del dispositivo</string>
 </resources>

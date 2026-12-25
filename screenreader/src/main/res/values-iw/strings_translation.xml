@@ -75,4 +75,5 @@
     <string name="translation_swapped">מ<xliff:g id="source" example="German">%1$s</xliff:g> ל<xliff:g id="target" example="English">%2$s</xliff:g></string>
     <string name="translation_title">תרגום</string>
     <string name="translation_untranslated_none">ללא</string>
+    <string name="translation_service_ml_kit">במכשיר (ML Kit)</string>
 </resources>

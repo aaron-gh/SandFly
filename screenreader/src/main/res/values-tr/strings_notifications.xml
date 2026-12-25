@@ -413,4 +413,5 @@
     <string name="notification_stream_notification">Bildirim ses düzeyi</string>
     <string name="notification_stream_alarm">Alarm ses düzeyi</string>
     <string name="notification_history_tile_label">Bildirim geçmişi</string>
+    <string name="notification_summary_lock_screen_title">Ekran açıldığında kilit ekranı bildirimlerini oku</string>
 </resources>

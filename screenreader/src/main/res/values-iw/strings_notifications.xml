@@ -422,4 +422,5 @@
     <string name="notification_stream_notification">עוצמת הקול של ההתראות</string>
     <string name="notification_stream_alarm">עוצמת השעון המעורר</string>
     <string name="notification_history_tile_label">היסטוריית התראות</string>
+    <string name="notification_summary_lock_screen_title">הקראת ההתראות שבמסך הנעילה כשהמסך נדלק</string>
 </resources>

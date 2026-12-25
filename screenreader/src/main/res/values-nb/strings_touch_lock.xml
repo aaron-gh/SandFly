@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Ingenting</string>
     <string name="value_locked_touch_sound">Lyd</string>
     <string name="value_locked_touch_vibration">Vibrasjon</string>
+    <string name="value_lock_touch_proximity_in_call">Når nærhetssensoren er dekket under en samtale</string>
 </resources>

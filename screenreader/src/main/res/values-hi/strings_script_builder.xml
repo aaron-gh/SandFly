@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">यह जिस पंक्ति में है उसके जैसी हर पंक्ति</string>
     <string name="script_builder_rule_for_item_choice">जांचे गए आइटम जैसा हर आइटम</string>
     <string name="script_builder_setting_command">निर्देश</string>
+    <string name="script_builder_recording_item_not_pressed">नियम वाला आइटम दबाया नहीं गया. उससे पहले के दबाव रिकॉर्ड नहीं होते.</string>
+    <string name="script_builder_when_audio_connect">जब कोई ऑडियो डिवाइस कनेक्ट हो</string>
+    <string name="script_builder_when_audio_disconnect">जब कोई ऑडियो डिवाइस डिसकनेक्ट हो</string>
+    <string name="script_builder_when_audio_connect_value">जब कोई ऑडियो डिवाइस कनेक्ट हो: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">जब कोई ऑडियो डिवाइस डिसकनेक्ट हो: %1$s</string>
+    <string name="script_builder_device_name">डिवाइस का नाम</string>
 </resources>

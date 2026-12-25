@@ -422,4 +422,5 @@
     <string name="notification_stream_notification">Јачина звука обавештења</string>
     <string name="notification_stream_alarm">Јачина звука аларма</string>
     <string name="notification_history_tile_label">Историја обавештења</string>
+    <string name="notification_summary_lock_screen_title">Читај обавештења са закључаног екрана када се екран укључи</string>
 </resources>

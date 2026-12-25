@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">なし</string>
     <string name="value_locked_touch_sound">音</string>
     <string name="value_locked_touch_vibration">バイブレーション</string>
+    <string name="value_lock_touch_proximity_in_call">通話中に近接センサーが覆われている間</string>
 </resources>

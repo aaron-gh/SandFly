@@ -513,4 +513,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">屏幕盲文输出已关闭</string>
     <string name="pref_secondary_output_code_title">辅助盲文表</string>
     <string name="pref_secondary_output_code_none">无</string>
+    <string name="bd_preference_key_learning_mode_title">练习盲文显示屏命令</string>
+    <string name="bd_preference_key_learning_mode_summary_active">了解盲文显示屏上可用的命令</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">连接盲文显示屏以了解命令</string>
+    <string name="bd_learning_mode_instructions">按盲文显示屏上的键可了解其功能。按 Ctrl+W 或 Esc 可退出。</string>
+    <string name="bd_learning_mode_outro_message">正在退出学习模式</string>
+    <string name="bd_learning_mode_no_display_found">未找到盲文显示屏，正在退出学习模式。请连接盲文显示屏，然后重新启动学习模式。</string>
+    <string name="display_access_channel">使用盲文显示屏的应用</string>
+    <string name="display_access_ask_title">允许 <xliff:g id="app" example="LinDeck">%1$s</xliff:g> 使用你的盲文显示屏吗？</string>
+    <string name="display_access_ask_text">在你允许之前，SandFly 会继续使用该显示屏。</string>
+    <string name="display_access_warning"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> 使用盲文显示屏期间，会收到在显示屏上按下的每个键，包括你输入的内容，并在盲文方上显示它选择的内容。此时 SandFly 不使用该显示屏。请只允许你信任的应用。</string>
+    <string name="display_access_allow">允许</string>
+    <string name="display_access_deny">不允许</string>
+    <string name="display_access_apps_title">使用盲文显示屏的应用</string>
+    <string name="display_access_apps_summary">你允许的应用可以通过其自带的 BRLTTY 使用盲文显示屏。在应用使用期间，SandFly 不使用该显示屏，且该应用会收到在显示屏上按下的每个键。</string>
+    <string name="display_access_apps_none">没有应用可以使用盲文显示屏。</string>
+    <string name="pref_bd_math_code_title">数学盲文代码</string>
+    <string name="pref_bd_latex_as_math_title">以数学盲文显示 LaTeX</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB 技术符号</string>
+    <string name="pref_bd_following_items_title">在多行显示屏上显示后续项目</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad 图形区域</string>
+    <string name="pref_bd_graphic_area_text_title">文本</string>
+    <string name="pref_bd_graphic_area_focused_image_title">焦点项的图片</string>
 </resources>

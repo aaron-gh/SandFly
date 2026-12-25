@@ -363,4 +363,10 @@
     <string name="pref_bd_graphic_area_title">Area grafis Dot Pad</string>
     <string name="pref_bd_graphic_area_text_title">Teks</string>
     <string name="pref_bd_graphic_area_focused_image_title">Gambar item yang difokuskan</string>
+    <string name="bd_preference_key_learning_mode_title">Latih perintah penampil braille</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Pelajari perintah yang tersedia di penampil braille Anda</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Hubungkan penampil braille untuk mempelajari perintah</string>
+    <string name="bd_learning_mode_instructions">Tekan tombol penampil braille untuk mempelajari fungsinya. Tekan control dengan w atau escape untuk keluar.</string>
+    <string name="bd_learning_mode_outro_message">Menghentikan mode belajar</string>
+    <string name="bd_learning_mode_no_display_found">Penampil tidak ditemukan, mode belajar dihentikan. Hubungkan penampil braille dan jalankan lagi mode belajar.</string>
 </resources>

@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">畫面點字輸出已關閉</string>
     <string name="pref_secondary_output_code_title">次要點字表</string>
     <string name="pref_secondary_output_code_none">無</string>
+    <string name="bd_preference_key_learning_mode_title">練習點字顯示器指令</string>
+    <string name="bd_preference_key_learning_mode_summary_active">瞭解點字顯示器上可用的指令</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">連接點字顯示器即可瞭解指令</string>
+    <string name="bd_learning_mode_instructions">按下點字顯示器按鍵即可瞭解其功能。按下 Ctrl + W 或 Esc 鍵即可結束。</string>
+    <string name="bd_learning_mode_outro_message">正在停止學習模式</string>
+    <string name="bd_learning_mode_no_display_found">找不到顯示器，正在停止學習模式。請連接點字顯示器，然後重新啟動學習模式。</string>
+    <string name="display_access_channel">使用點字顯示器的應用程式</string>
+    <string name="display_access_ask_title">要允許「<xliff:g id="app" example="LinDeck">%1$s</xliff:g>」使用你的點字顯示器嗎？</string>
+    <string name="display_access_ask_text">在你允許之前，SandFly 會繼續使用顯示器。</string>
+    <string name="display_access_warning">「<xliff:g id="app" example="LinDeck">%1$s</xliff:g>」使用點字顯示器期間，會接收在顯示器上按下的每個按鍵，包括你輸入的內容，並在點字方格上顯示它選擇的內容。此時 SandFly 不會使用顯示器。請只允許你信任的應用程式。</string>
+    <string name="display_access_allow">允許</string>
+    <string name="display_access_deny">不允許</string>
+    <string name="display_access_apps_title">使用點字顯示器的應用程式</string>
+    <string name="display_access_apps_summary">你允許的應用程式可以透過自己的 BRLTTY 使用點字顯示器。應用程式使用期間，SandFly 不會使用顯示器，而該應用程式會接收在顯示器上按下的每個按鍵。</string>
+    <string name="display_access_apps_none">沒有應用程式可以使用點字顯示器。</string>
+    <string name="pref_bd_math_code_title">數學點字代碼</string>
+    <string name="pref_bd_latex_as_math_title">將 LaTeX 顯示為數學式</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB 技術符號</string>
+    <string name="pref_bd_following_items_title">在多行顯示器上顯示後續項目</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad 圖形區域</string>
+    <string name="pref_bd_graphic_area_text_title">文字</string>
+    <string name="pref_bd_graphic_area_focused_image_title">焦點項目的圖片</string>
 </resources>

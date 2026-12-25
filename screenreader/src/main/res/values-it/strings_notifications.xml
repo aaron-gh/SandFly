@@ -421,4 +421,5 @@
     <string name="notification_stream_notification">Volume delle notifiche</string>
     <string name="notification_stream_alarm">Volume sveglia</string>
     <string name="notification_history_tile_label">Cronologia delle notifiche</string>
+    <string name="notification_summary_lock_screen_title">Leggi le notifiche della schermata di blocco quando lo schermo si accende</string>
 </resources>

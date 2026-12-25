@@ -4451,4 +4451,5 @@
     <string name="directory_no_categories">Nenhuma categoria</string>
     <string name="directory_error_category">Esta categoria não está disponível para este tipo de item.</string>
   <string name="sandfly_service_intro">O SandFly oferece respostas faladas para você usar o dispositivo sem olhar para a tela. Ele pode ser útil para pessoas com dificuldade de enxergar.</string>
+    <string name="speech_dictionary_entry_exists">Este texto já tem uma entrada</string>
 </resources>

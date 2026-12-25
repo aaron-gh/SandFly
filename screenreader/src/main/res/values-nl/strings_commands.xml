@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">Snelle taken-gebaar kiezen</string>
     <string name="command_no_quick_tasks">Geen Snelle taken-gebaren</string>
     <string name="command_remove_quick_task">Verwijderen uit Snelle taken</string>
+    <string name="commands_category_item_swipes">Swipes op item</string>
+    <string name="shortcut_add_macro_for_app">Macro voor deze app toevoegen</string>
+    <string name="title_pref_item_gestures">Gebaren op items</string>
+    <string name="title_pref_gesture_order">Volgorde van gebaren</string>
+    <string name="shortcut_item_gestures_for_item">Gebaren voor dit item</string>
+    <string name="item_gestures_add_rule">Regel toevoegen</string>
+    <string name="item_gestures_applies_when">Geldt als</string>
+    <string name="item_gestures_delete_rule">Regel verwijderen</string>
+    <string name="item_gestures_new_name">Regel <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">Tonen als</string>
+    <string name="list_grid_columns_automatic">Automatisch</string>
 </resources>

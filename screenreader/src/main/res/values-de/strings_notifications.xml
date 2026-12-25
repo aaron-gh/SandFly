@@ -413,4 +413,5 @@
     <string name="notification_stream_notification">Benachrichtigungslautstärke</string>
     <string name="notification_stream_alarm">Weckerlautstärke</string>
     <string name="notification_history_tile_label">Benachrichtigungsverlauf</string>
+    <string name="notification_summary_lock_screen_title">Benachrichtigungen auf dem Sperrbildschirm vorlesen, wenn der Bildschirm eingeschaltet wird</string>
 </resources>

@@ -275,4 +275,10 @@
     <string name="script_builder_rule_for_row">이 항목이 있는 행과 비슷한 각 행</string>
     <string name="script_builder_rule_for_item_choice">검사한 항목과 비슷한 각 항목</string>
     <string name="script_builder_setting_command">명령</string>
+    <string name="script_builder_recording_item_not_pressed">규칙의 항목이 눌리지 않았습니다. 그 전에 누른 항목은 기록되지 않습니다.</string>
+    <string name="script_builder_when_audio_connect">오디오 기기가 연결될 때</string>
+    <string name="script_builder_when_audio_disconnect">오디오 기기 연결이 해제될 때</string>
+    <string name="script_builder_when_audio_connect_value">오디오 기기가 연결될 때: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">오디오 기기 연결이 해제될 때: %1$s</string>
+    <string name="script_builder_device_name">기기 이름</string>
 </resources>

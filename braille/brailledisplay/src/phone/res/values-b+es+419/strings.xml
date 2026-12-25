@@ -363,4 +363,10 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Texto en braille en pantalla desactivado</string>
     <string name="pref_secondary_output_code_title">Tabla braille secundaria</string>
     <string name="pref_secondary_output_code_none">Ninguna</string>
+    <string name="bd_preference_key_learning_mode_title">Practicar comandos de la pantalla braille</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Aprende los comandos disponibles en tu pantalla braille</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Conecta una pantalla braille para aprender comandos</string>
+    <string name="bd_learning_mode_instructions">Presiona una tecla de la pantalla braille para conocer su función. Presiona control con w o escape para salir.</string>
+    <string name="bd_learning_mode_outro_message">Deteniendo el modo de aprendizaje</string>
+    <string name="bd_learning_mode_no_display_found">No se encontró ninguna pantalla, se detiene el modo de aprendizaje. Conecta la pantalla braille y vuelve a iniciar el modo de aprendizaje.</string>
 </resources>

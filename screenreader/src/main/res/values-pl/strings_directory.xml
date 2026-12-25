@@ -138,4 +138,25 @@
     <string name="directory_kind_keymap">Mapa klawiszy</string>
     <string name="directory_no_notifications">Brak powiadomień</string>
     <string name="directory_version">Wersja <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_sort">Sortuj według</string>
+    <string name="directory_sort_name">Nazwa, od A do Z</string>
+    <string name="directory_sort_name_descending">Nazwa, od Z do A</string>
+    <string name="directory_sort_added">Ostatnio dodane</string>
+    <string name="directory_sort_updated">Ostatnio zaktualizowane</string>
+    <string name="directory_sort_rating">Najwyżej oceniane</string>
+    <string name="directory_sort_downloads">Najczęściej pobierane</string>
+    <string name="directory_category">Kategoria</string>
+    <string name="directory_category_of">Kategoria pozycji „<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>”</string>
+    <string name="directory_category_all">Wszystkie kategorie</string>
+    <string name="directory_category_none">Bez kategorii</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> pozycja</item>
+        <item quantity="few"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> pozycje</item>
+        <item quantity="many"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> pozycji</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> pozycji</item>
+    </plurals>
+    <string name="directory_category_value">Kategoria: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">Wybierz kategorię</string>
+    <string name="directory_no_categories">Brak kategorii</string>
+    <string name="directory_error_category">Ta kategoria nie jest dostępna dla tego rodzaju pozycji.</string>
 </resources>

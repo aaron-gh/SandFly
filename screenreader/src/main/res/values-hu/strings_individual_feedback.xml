@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Képernyő megjelenítve</string>
     <string name="individual_sound_full_charge">Teljes töltöttség</string>
     <string name="individual_sound_emoji">Emoji</string>
+    <string name="individual_sound_unlock">Feloldás</string>
+    <string name="individual_vibration_braille_space_or_cursor">Braille-billentyűzet: szóköz vagy kurzormozgatás</string>
+    <string name="individual_vibration_braille_delete">Braille-billentyűzet: karakter törlése</string>
 </resources>

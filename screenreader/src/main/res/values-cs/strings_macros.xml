@@ -244,4 +244,19 @@
     <string name="macro_list_on_screen">Seznam na obrazovce</string>
     <string name="macro_insert_value">Vložit hodnotu</string>
     <string name="macro_value_clipboard">Schránka</string>
+    <string name="macro_do_ask_ai">Zeptat se AI</string>
+    <string name="macro_add_folder">Přidat složku</string>
+    <string name="macro_folders">Složky</string>
+    <string name="macro_folder">Složka</string>
+    <string name="macro_no_folder">Bez složky</string>
+    <string name="macro_delete_folder">Smazat složku</string>
+    <string name="macro_folder_menu_show_as">Zobrazit nabídku jako</string>
+    <string name="macro_delete_folder_confirm">Smazat složku <xliff:g id="name" example="Messages">%1$s</xliff:g>? Její makra se z ní přesunou ven.</string>
+    <string name="macro_silent_stop">Zastavit bez hlášení při Nenalezeno nebo Vypršel čas</string>
+    <string name="macro_folders_full">Nepřidáno: existuje <xliff:g id="count" example="1000">%1$d</xliff:g> složek</string>
+    <string name="macro_folder_command">Složka maker <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Složka maker <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Spustit při připojení zvukového zařízení</string>
+    <string name="macro_on_disconnect">Spustit při odpojení zvukového zařízení</string>
+    <string name="macro_value_audio">Připojená zvuková zařízení</string>
 </resources>

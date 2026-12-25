@@ -74,4 +74,6 @@
     <string name="summary_pref_on_device_ai_ignore_memory_limits">Vă permite să alegeți un model care are nevoie de mai multă memorie decât are acest telefon și să îl încarce fără a verifica dacă există memorie liberă, pentru a testa ce se întâmplă când Android îl oprește.</string>
     <string name="on_device_ai_not_enough_memory">Memorie liberă insuficientă pentru %1$s. Închideți câteva aplicații sau alegeți un model mai mic în setările AI pe dispozitiv.</string>
     <string name="on_device_ai_stopped">%1$s s-a oprit, probabil pentru că telefonul a rămas fără memorie. Alegeți un model mai mic în setările AI pe dispozitiv.</string>
+    <string name="on_device_ai_timed_out">%1$s a depășit timpul de răspuns. Încearcă din nou sau setează o Limită de timp pentru răspunsuri mai mare în setările AI pe dispozitiv.</string>
+    <string name="on_device_ai_still_stopping">Modelul de pe dispozitiv încă oprește răspunsul anterior. Încearcă din nou peste câteva momente.</string>
 </resources>

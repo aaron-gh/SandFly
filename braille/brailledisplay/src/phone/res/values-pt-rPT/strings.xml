@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Saída de braille no ecrã desativada</string>
     <string name="pref_secondary_output_code_title">Tabela braille secundária</string>
     <string name="pref_secondary_output_code_none">Nenhuma</string>
+    <string name="bd_preference_key_learning_mode_title">Praticar comandos do ecrã em braille</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Aprenda os comandos disponíveis no seu ecrã em braille</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Ligue um ecrã em braille para aprender os comandos</string>
+    <string name="bd_learning_mode_instructions">Prima uma tecla do ecrã em braille para saber a função. Prima Control com W ou Escape para sair.</string>
+    <string name="bd_learning_mode_outro_message">A terminar o modo de aprendizagem</string>
+    <string name="bd_learning_mode_no_display_found">Nenhum ecrã em braille encontrado; o modo de aprendizagem vai terminar. Ligue o ecrã em braille e inicie novamente o modo de aprendizagem.</string>
+    <string name="display_access_channel">Apps que usam o ecrã em braille</string>
+    <string name="display_access_ask_title">Permitir que <xliff:g id="app" example="LinDeck">%1$s</xliff:g> use o seu ecrã em braille?</string>
+    <string name="display_access_ask_text">O SandFly mantém o ecrã até o permitir.</string>
+    <string name="display_access_warning">Enquanto <xliff:g id="app" example="LinDeck">%1$s</xliff:g> usa o ecrã em braille, recebe todas as teclas premidas no ecrã, incluindo o que escreve, e mostra nas células o que escolher. Durante esse tempo, o SandFly não usa o ecrã. Só permita apps em que confia.</string>
+    <string name="display_access_allow">Permitir</string>
+    <string name="display_access_deny">Não permitir</string>
+    <string name="display_access_apps_title">Apps que usam o ecrã em braille</string>
+    <string name="display_access_apps_summary">As apps que permitir podem usar o ecrã em braille com o seu próprio BRLTTY. Enquanto uma o usa, o SandFly não usa o ecrã e a app recebe todas as teclas premidas nele.</string>
+    <string name="display_access_apps_none">Nenhuma app pode usar o ecrã em braille.</string>
+    <string name="pref_bd_math_code_title">Código braille matemático</string>
+    <string name="pref_bd_latex_as_math_title">Mostrar LaTeX como matemática</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB técnico</string>
+    <string name="pref_bd_following_items_title">Mostrar os itens seguintes em ecrãs em braille de várias linhas</string>
+    <string name="pref_bd_graphic_area_title">Área gráfica do Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Texto</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Imagem do item em foco</string>
 </resources>

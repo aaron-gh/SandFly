@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Avbryt</string>
     <string name="radial_menu_closed">Menyn stängd</string>
     <string name="hint_radial_menu">Tryck mitt på skärmen och dra mot ett objekt. Lyft fingret för att välja det. Lyft fingret i mitten för att stänga.</string>
+    <string name="hint_radial_menu_at_touch">Tryck där menyn öppnades och dra mot ett objekt. Lyft fingret för att välja det. Lyft fingret i mitten för att stänga.</string>
 </resources>

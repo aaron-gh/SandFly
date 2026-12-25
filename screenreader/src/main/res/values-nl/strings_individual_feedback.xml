@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Scherm weergegeven</string>
     <string name="individual_sound_full_charge">Volledig opgeladen</string>
     <string name="individual_sound_emoji">Emoji</string>
+    <string name="individual_sound_unlock">Ontgrendelen</string>
+    <string name="individual_vibration_braille_space_or_cursor">Brailletoetsenbord: spatie of cursor verplaatsen</string>
+    <string name="individual_vibration_braille_delete">Brailletoetsenbord: teken verwijderen</string>
 </resources>
