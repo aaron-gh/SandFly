@@ -447,10 +447,13 @@ public final class SpeechCleanupUtils {
 
   /**
    * Punctuation that engines pause for and don't say when it ends a word, kept for the pause and
-   * the intonation of a question.
+   * the intonation of a question. The second line has the danda and double danda, which end
+   * sentences in Hindi and other Indian languages, and the Arabic and Urdu full stop, question
+   * mark, comma and semicolon.
    */
   private static final String PAUSE_PUNCTUATION =
-      ".,!?;:\u2026\u3002\uff0c\uff01\uff1f\u3001\uff1b\uff1a";
+      ".,!?;:\u2026\u3002\uff0c\uff01\uff1f\u3001\uff1b\uff1a"
+          + "\u0964\u0965\u06d4\u061f\u060c\u061b";
 
   /** Whether {@code c} is a punctuation mark or a symbol, by its Unicode category. */
   public static boolean isPunctuationOrSymbol(char c) {
