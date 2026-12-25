@@ -343,7 +343,7 @@
         <item quantity="other">%d 个自动补全建议</item>
     </plurals>
     <string name="title_pref_braille_word_suggestions">单词建议</string>
-    <string name="title_pref_braille_next_word_suggestions">后续单词建议</string>
+    <string name="title_pref_braille_next_word_suggestions">下一个字词建议</string>
     <string name="title_pref_ignored_edges">忽略的边缘</string>
     <string name="title_pref_ignored_edge_top">顶部边缘</string>
     <string name="title_pref_ignored_edge_bottom">底部边缘</string>

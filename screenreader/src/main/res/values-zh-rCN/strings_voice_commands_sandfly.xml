@@ -200,7 +200,7 @@
     <string name="shortcut_voice_editing">开始语音编辑</string>
     <string name="voice_editing_on">语音编辑已开启</string>
     <string name="voice_editing_off">语音编辑已关闭</string>
-    <string name="title_pref_voice_editing_time_limit">语音编辑时间限制</string>
+    <string name="title_pref_voice_editing_time_limit">语音编辑时间上限</string>
     <plurals name="voice_editing_minutes">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g>分钟</item>
         <item quantity="other"><xliff:g id="count" example="10">%d</xliff:g>分钟</item>

@@ -189,7 +189,7 @@
   <string name="keycombo_menu_other_open_tts_settings">打开文字转语音设置</string>
   <string name="keycombo_menu_other_open_sandfly_settings">开启 SandFly 设置</string>
   <string name="keycombo_menu_other_report_issue">发送反馈</string>
-  <string name="keycombo_menu_other_cycle_typing_echo">循环输入语音提示</string>
+  <string name="keycombo_menu_other_cycle_typing_echo">循环切换输入语音提示</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">显示键盘快捷键列表</string>
   <string name="keycombo_menu_category_web">元素导航操作</string>
   <string name="keycombo_menu_other_read_current_url">朗读页面网址</string>
@@ -444,10 +444,10 @@
   <string name="title_web_breakout_prev_section">上一个章节</string>
   <string name="title_web_breakout_prev_list">上一个列表</string>
   <string name="title_web_breakout_prev_control">上一个控件</string>
-  <string name="title_edittext_breakout_move_to_beginning">将光标移至开头</string>
-  <string name="title_edittext_breakout_move_to_end">将光标移至末尾</string>
+  <string name="title_edittext_breakout_move_to_beginning">将光标移到开头</string>
+  <string name="title_edittext_breakout_move_to_end">将光标移到末尾</string>
   <string name="title_edittext_breakout_start_selection_mode">启动或结束选择模式</string>
-  <string name="title_edittext_breakout_end_selection_mode">退出选择模式</string>
+  <string name="title_edittext_breakout_end_selection_mode">结束选择模式</string>
   <string name="title_edittext_typo_suggestions">拼写/语法建议</string>
   <string name="title_edittext_typo_suggestion">%1$s，拼写建议。</string>
   <string name="title_edittext_grammar_suggestion">%1$s，语法建议。</string>
@@ -628,9 +628,9 @@
   <string name="title_pref_shortcut_fingerprint_left">在指纹传感器上左滑</string>
   <string name="title_pref_shortcut_fingerprint_right">在指纹传感器上右滑</string>
   <string name="title_pref_version_code">版本代码</string>
-  <string name="value_type_confirmation_double_tap">用手指长按要选择的任意键，然后双击</string>
-  <string name="value_type_confirmation_lift_to_type">用手指长按要选择的字母键，然后松开手指。对于其他键，请双击。</string>
-  <string name="value_type_confirmation_lift_to_type_for_any_key">用手指长按要选择的任意键，然后松开手指</string>
+  <string name="value_type_confirmation_double_tap">按住手指选择任意按键，然后双击</string>
+  <string name="value_type_confirmation_lift_to_type">按住手指选择字母键，然后抬起。其他按键需双击。</string>
+  <string name="value_type_confirmation_lift_to_type_for_any_key">按住手指选择任意按键，然后抬起</string>
   <string name="value_typing_long_press_500ms">0.5 秒</string>
   <string name="value_typing_long_press_1000ms">1 秒</string>
   <string name="value_typing_long_press_2000ms">2 秒</string>
@@ -1140,7 +1140,7 @@
   <string name="title_pref_blue">蓝色</string>
   <string name="title_pref_grey">灰色</string>
   <string name="survey_setting_title">分享反馈</string>
-  <string name="title_summarize_view">描述屏幕内容</string>
+  <string name="title_summarize_view">描述屏幕</string>
   <string name="detected_result">检测到的项目：%1$s</string>
   <string name="title_image_caption">描述图片</string>
   <string name="image_caption_with_gemini_prefix">描述此图片。请勿在回答中使用任何标记。</string>
@@ -1870,7 +1870,7 @@
     <string name="title_pref_shortcut_2finger_rotate_counterclockwise">双指逆时针旋转</string>
 
     <!-- Typing method where lifting the finger types every key except the key that sends or submits, such as Enter, Done, or Send, which needs a double-tap. [CHAR LIMIT=NONE] -->
-    <string name="value_type_confirmation_lift_to_type_except_action_key">长按任意键选择，然后抬起。对 Enter、Done 或 Send 双击。</string>
+    <string name="value_type_confirmation_lift_to_type_except_action_key">按住手指选择任意按键，然后抬起。回车、完成或发送需双击。</string>
 
     <!-- Title for the maximum time between taps of a one-finger multi-tap gesture. [CHAR LIMIT=NONE]-->
     <string name="title_pref_multi_tap_timeout">单指点击间隔时间</string>
@@ -2075,7 +2075,7 @@
     </string-array>
     <string name="category_collapsed">已收起</string>
     <string name="category_expanded">已展开</string>
-    <string name="title_pref_notification_list">使用SandFly的通知列表</string>
+    <string name="title_pref_notification_list">使用 SandFly 的通知列表</string>
     <string name="title_pref_notification_parts">通知详情</string>
     <string name="title_pref_play_installer">显示为从 Google Play 安装</string>
     <string name="summary_pref_play_installer">告诉其他应用 SandFly 是从 Google Play 安装的。某些应用（例如某些银行应用）会关闭从其他来源安装的无障碍服务。需要 Shizuku，且只更改其他应用获知的 SandFly 安装来源。</string>
@@ -2215,7 +2215,7 @@
     <string name="handwriting_unsupported_language">该语言不支持手写识别</string>
     <string name="title_pref_handwriting_keyboard">手写键盘</string>
     <string name="summary_pref_handwriting_keyboard">在Android的键盘设置中打开SandFly手写</string>
-    <string name="title_pref_handwriting_wait">写完后等待</string>
+    <string name="title_pref_handwriting_wait">书写后等待</string>
     <string name="value_handwriting_wait_200">0.2 秒</string>
     <string name="value_handwriting_wait_300">0.3 秒</string>
     <string name="value_handwriting_wait_400">0.4秒</string>
@@ -2272,9 +2272,9 @@
     <string name="title_pref_shortcut_edge_right_top_long_left">从右边缘上半部分向左长滑</string>
     <string name="title_pref_shortcut_edge_right_bottom_left">从右边缘下半部分左滑</string>
     <string name="title_pref_shortcut_edge_right_bottom_long_left">从右边缘下半部分向左长滑</string>
-    <string name="value_type_confirmation_tap_to_type">点击任意键进行输入，或长按任意键选择，然后抬起</string>
-    <string name="value_type_confirmation_keyboard_without_gestures">点击任意键或在其上抬起手指即可输入，键盘上不使用手势</string>
-    <string name="value_type_confirmation_keyboard_direct_touch">点击任意键或在其上抬起手指即可输入，键盘上不使用触摸浏览</string>
+    <string name="value_type_confirmation_tap_to_type">点按任意按键输入，或按住手指选择任意按键，然后抬起</string>
+    <string name="value_type_confirmation_keyboard_without_gestures">点按或在任意按键上抬起手指输入，键盘上不使用手势</string>
+    <string name="value_type_confirmation_keyboard_direct_touch">点按或在任意按键上抬起手指输入，键盘上不使用触摸浏览</string>
     <string name="title_pref_edge_first_click_mm">到第一次点击的距离</string>
     <string name="title_pref_edge_second_click_mm">第一次点击到第二次点击的距离</string>
     <string name="value_distance_5mm">0.5厘米</string>
@@ -2307,37 +2307,37 @@
     <string name="title_pref_volume_down_double_press">按两次音量调低键</string>
     <string name="title_pref_volume_down_triple_press">按三次音量调低键</string>
     <string name="title_pref_volume_down_long_press">长按音量调低键</string>
-    <string name="title_keyboard_echo_on_screen">屏幕键盘输入回声</string>
-    <string name="title_keyboard_echo_physical">实体键盘输入回声</string>
-    <string name="title_keyboard_echo_braille_keyboard">盲文键盘输入回声</string>
-    <string name="title_keyboard_echo_handwriting_keyboard">手写键盘输入回声</string>
-    <string name="title_keyboard_echo_braille_display">盲文显示屏输入回声</string>
+    <string name="title_keyboard_echo_on_screen">屏幕键盘语音提示</string>
+    <string name="title_keyboard_echo_physical">实体键盘语音提示</string>
+    <string name="title_keyboard_echo_braille_keyboard">盲文键盘语音提示</string>
+    <string name="title_keyboard_echo_handwriting_keyboard">手写键盘语音提示</string>
+    <string name="title_keyboard_echo_braille_display">盲文显示屏语音提示</string>
     <string name="template_keyboard_echo_state"><xliff:g example="Physical keyboard echo" id="setting">%1$s</xliff:g>: <xliff:g example="Words" id="value">%2$s</xliff:g></string>
     <string name="keyboard_enhanced_keymap_text">SandFly 现在为实体键盘提供“增强型按键映射”，其中包含多种新命令和快捷键。它包括“浏览模式”，可让使用实体键盘的 SandFly 用户更高效地浏览网页并与内容互动。您可以在 <xliff:g id="settings_path">%1$s</xliff:g> 中切换到“增强型按键映射”。\n\n如果您使用盲文显示屏，还可以使用新的浏览模式快捷键直接从盲文显示屏浏览内容。为配合此变化，部分盲文显示屏快捷键已更改。您可以在 <xliff:g id="braille_display_settings_path">%2$s</xliff:g> 中查看所有盲文显示屏快捷键的列表。</string>
     <string name="image_qna_ask_by_voice">通过语音询问</string>
     <string name="image_qna_stop_listening">停止聆听</string>
     <string name="image_qna_type_question">输入问题</string>
     <string name="shortcut_dictate">听写</string>
-    <string name="title_pref_ai_dictation">使用 AI 修正听写</string>
+    <string name="title_pref_ai_dictation">用 AI 更正听写</string>
     <string name="dictation_not_corrected">未修正。已按识别结果输入。</string>
     <string name="dictation_nothing_recognized">未识别到任何内容</string>
     <string name="dictation_unavailable">语音识别不可用</string>
     <string name="dictation_field_gone">文本字段已关闭。没有输入任何内容。</string>
     <string name="dictation_transcription_failed">未能将语音转写为文字。没有输入任何内容。</string>
     <string name="title_pref_dictation">听写</string>
-    <string name="title_pref_dictation_rambler_live">Rambler 实时转写</string>
+    <string name="title_pref_dictation_rambler_live">Rambler 实时转录</string>
     <string name="title_pref_dictation_recognition">语音识别</string>
     <string name="dictation_recognition_automatic">自动</string>
     <string name="dictation_recognition_google">Google 端侧语音识别</string>
     <string name="dictation_google_unavailable">Google 端侧语音识别，不支持此语言</string>
-    <string name="dictation_google_download">下载<xliff:g id="language" example="English">%1$s</xliff:g>以在设备上识别</string>
+    <string name="dictation_google_download">下载<xliff:g id="language" example="English">%1$s</xliff:g>以进行端侧识别</string>
     <string name="dictation_recognition_android">Android 语音识别</string>
     <string name="dictation_recognition_automatic_using">自动：<xliff:g id="recognition" example="Rambler">%1$s</xliff:g></string>
     <string name="dictation_rambler_needs_key">Rambler，需要 Gemini API 密钥</string>
     <string name="dictation_whisper_needs_model">Whisper，需要已下载的模型</string>
     <string name="title_pref_whisper_models">Whisper 模型</string>
     <string name="dictation_whisper_use">使用</string>
-    <string name="title_pref_dictation_ai_service">用于听写的AI 服务</string>
+    <string name="title_pref_dictation_ai_service">听写所用 AI 服务</string>
     <string name="title_pref_browse_mode_per_app">记住各应用的浏览模式</string>
     <string name="title_pref_telegram_reply_quotes">将 Telegram 回复中的引用与消息一起朗读</string>
     <string name="title_pref_export_settings">导出设置</string>
@@ -2369,7 +2369,7 @@
         <item>30 秒</item>
         <item>1 分钟</item>
     </string-array>
-    <string name="title_pref_dictation_auto_stop">静音后自动停止</string>
+    <string name="title_pref_dictation_auto_stop">静默后自动停止</string>
     <string name="dictation_ai_same">与“AI 服务”相同</string>
     <string name="navigation_settings_link">“SandFly 设置”&gt;“导航”</string>
     <string name="navigation_settings_link_tts">“SandFly 设置”和“导航”</string>
@@ -2386,7 +2386,7 @@
   <string name="title_pref_speech_dictionary">朗读词典</string>
   <string name="speech_dictionary_all_apps">所有应用</string>
   <string name="speech_dictionary_not_said">不朗读 <xliff:g id="text" example="#">%1$s</xliff:g></string>
-  <string name="keycombo_key_modifier_insert">插入</string>
+  <string name="keycombo_key_modifier_insert">Insert</string>
   <string name="keycombo_key_modifier_numpad_insert">数字小键盘 Insert 键</string>
   <string name="keycombo_menu_navigate_next_paragraph">前往下一段落</string>
   <string name="keycombo_menu_navigate_previous_paragraph">前往上一段落</string>
@@ -2430,7 +2430,7 @@
     <string name="title_pref_shortcut_right_and_down_and_hold">先右后下并长按</string>
   <string name="shortcut_toggle_magnification">开启或关闭放大功能</string>
   <string name="shortcut_submit_text">提交文本</string>
-  <string name="shortcut_clear_text">清除文字</string>
+  <string name="shortcut_clear_text">清除文本</string>
   <string name="shortcut_title_accessibility_shortcuts">无障碍快捷方式</string>
     <string name="title_pref_gesture_profiles">手势配置</string>
     <string name="title_gesture_profile">手势配置</string>
@@ -2564,10 +2564,10 @@
     <string name="menu_item_call_number">拨打 <xliff:g id="number" example="020 7946 0018">%1$s</xliff:g></string>
     <string name="menu_item_copy_code">复制 <xliff:g id="code" example="482916">%1$s</xliff:g></string>
     <string name="title_pref_show_focus_indicator">显示焦点指示器</string>
-    <string name="title_pref_dictation_correction_prompt">校正提示词</string>
+    <string name="title_pref_dictation_correction_prompt">更正提示词</string>
     <string name="title_pref_whisper_custom_model">模型文件</string>
     <string name="whisper_custom_model_choose">选择 whisper.cpp 模型文件</string>
-    <string name="whisper_custom_model_replace">选择其他文件</string>
+    <string name="whisper_custom_model_replace">选择另一个文件</string>
     <string name="whisper_custom_model_not_whisper">不是 whisper.cpp 模型文件</string>
     <string name="whisper_custom_model_copying">正在复制</string>
     <string name="gesture_profile_default_command">默认：<xliff:g id="command" example="Scroll back">%1$s</xliff:g></string>
@@ -2841,7 +2841,7 @@
         <item>@string/vibration_type_on_off</item>
         <item>@string/vibration_type_heavy_click</item>
     </string-array>
-    <string name="title_pref_typing_hold_keys_down">长按延迟结束后按住按键</string>
+    <string name="title_pref_typing_hold_keys_down">触摸并按住延迟后按住按键</string>
     <string name="shortcut_move_to_item_left">移到左侧项</string>
     <string name="shortcut_move_to_item_right">移到右侧项</string>
     <string name="shortcut_speak_coordinates">读出坐标</string>
@@ -3289,9 +3289,9 @@
     <string name="focus_text_inside_items_now_off">分别聚焦项内的文字已关闭</string>
     <string name="focus_indicator_now_on">焦点指示器已开启</string>
     <string name="focus_indicator_now_off">焦点指示器已关闭</string>
-    <string name="title_pref_dictation_speak_text">读出听写的文字</string>
-    <string name="title_pref_dictation_punctuation">自动添加标点</string>
-    <string name="title_pref_dictation_block_offensive">屏蔽冒犯性字词</string>
+    <string name="title_pref_dictation_speak_text">朗读听写文本</string>
+    <string name="title_pref_dictation_punctuation">自动标点</string>
+    <string name="title_pref_dictation_block_offensive">屏蔽冒犯性词语</string>
     <string name="settings_profile_keyboards">键盘</string>
     <string name="settings_profile_add_keyboard">添加键盘</string>
     <plurals name="word_selection_added">
@@ -3491,7 +3491,7 @@
     <string name="keycombo_key_media_stop">停止</string>
     <string name="keycombo_key_back">返回</string>
     <string name="keycombo_key_numpad">数字小键盘 <xliff:g id="digit" example="5">%1$s</xliff:g></string>
-    <string name="title_pref_typing_swipes_through_keys">在任何输入方式下逐键滑动</string>
+    <string name="title_pref_typing_swipes_through_keys">每种输入方式都可从一个按键滑到另一个按键</string>
     <string name="shortcut_say_caller">读出来电者</string>
     <string name="say_caller_unknown">来电</string>
     <string name="shortcut_restart_phone">重启手机</string>
@@ -3550,7 +3550,7 @@
     <string name="shortcut_previous_keyboard">上一个键盘</string>
     <string name="clipboard_history_settings">设置</string>
     <string name="clipboard_history_max_entries">最多文本数，1 到 <xliff:g id="max" example="5000">%1$d</xliff:g></string>
-    <string name="clipboard_history_days">保留天数</string>
+    <string name="clipboard_history_days">保存天数</string>
     <string name="clipboard_history_days_unlimited">无限制</string>
     <string name="title_pref_tap_hold_time">点击后长按时间</string>
     <string name="title_pref_android_gesture_navigation">使用 Android 导航手势</string>
@@ -3572,9 +3572,9 @@
   <plurals name="confirm_delete_checked">
         <item quantity="other">删除 <xliff:g id="count" example="3">%d</xliff:g> 项？</item>
     </plurals>
-  <string name="continuous_copy_check_item">此项</string>
-  <string name="continuous_copy_check_item_and_below">此项及以下所有项</string>
-  <string name="continuous_copy_check_same_type">此类型的所有项</string>
+  <string name="continuous_copy_check_item">此项目</string>
+  <string name="continuous_copy_check_item_and_below">此项目及以下全部</string>
+  <string name="continuous_copy_check_same_type">此类型全部项目</string>
   <string name="continuous_copy_check_scope">复选框更改范围</string>
   <plurals name="continuous_copy_save_characters">
         <item quantity="other">保存，<xliff:g id="count" example="1,234">%1$s</xliff:g> 个字符</item>
@@ -3593,7 +3593,7 @@
   <string name="title_pref_reset_speech_settings">重置语音设置</string>
   <string name="message_reset_speech_settings" formatted="false">这会将语速、音调和音量设为 100%，并将当前使用的语音设为 SandFly 默认。</string>
   <string name="speech_settings_reset">语音设置已重置</string>
-  <string name="title_pref_keyboard_echo_voice">键盘回显的语音</string>
+  <string name="title_pref_keyboard_echo_voice">键盘语音提示所用语音</string>
   <string name="title_pref_double_tap_after_swipe">滑动后双击</string>
   <string name="title_pref_double_tap_after_swipe_time">停止等待双击的时间</string>
   <string name="overview_no_next_app">没有下一个应用</string>
@@ -3622,15 +3622,15 @@
     <string name="title_pref_handwriting_gestures">手写键盘手势</string>
     <string name="handwriting_action_none">无操作</string>
     <string name="handwriting_action_space">输入空格</string>
-    <string name="handwriting_action_delete">删除光标前的字符</string>
-    <string name="handwriting_action_new_line">换行或输入框操作</string>
-    <string name="handwriting_action_next_reading">上次手写的下一个识别结果</string>
-    <string name="handwriting_action_read_before_cursor">朗读光标前的文本</string>
+    <string name="handwriting_action_delete">删除光标前字符</string>
+    <string name="handwriting_action_new_line">换行或文本框操作</string>
+    <string name="handwriting_action_next_reading">上次书写的下一个读法</string>
+    <string name="handwriting_action_read_before_cursor">朗读光标前文本</string>
     <string name="handwriting_action_read_all">朗读全部文本</string>
     <string name="handwriting_action_next_character">移到下一个字符</string>
     <string name="handwriting_action_previous_character">移到上一个字符</string>
-    <string name="handwriting_action_next_word">移到下一个字词</string>
-    <string name="handwriting_action_previous_word">移到上一个字词</string>
+    <string name="handwriting_action_next_word">移到下一个词</string>
+    <string name="handwriting_action_previous_word">移到上一个词</string>
     <string name="handwriting_action_next_sentence">移到下一句</string>
     <string name="handwriting_action_previous_sentence">移到上一句</string>
     <string name="handwriting_action_next_paragraph">移到下一段</string>
@@ -3851,7 +3851,7 @@
         <item quantity="other">已更新 <xliff:g id="count" example="2">%1$d</xliff:g> 个声音主题：<xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
     </plurals>
     <string name="sound_themes_up_to_date">所有声音主题都已是最新版本</string>
-    <string name="title_pref_resume_volume_key">用于恢复的音量键操作</string>
+    <string name="title_pref_resume_volume_key">恢复所用的音量键按压</string>
     <string name="value_resume_volume_key_none">无</string>
     <string name="message_resume_keyguard_key">要恢复，请点击“SandFly 已暂停”通知、<xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>，或锁定并唤醒手机以显示锁屏。</string>
     <string name="message_resume_screen_on_key">要恢复，请点击“SandFly 已暂停”通知、<xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>，或关闭屏幕再重新打开。</string>
@@ -4074,8 +4074,8 @@
         <item>@string/value_bluetooth_keep_awake_noise_50</item>
     </string-array>
     <string name="title_pref_volume_keys_ignored_apps">在应用中忽略音量键</string>
-    <string name="title_pref_volume_up_long_press_touching">触摸屏幕时长按音量加键</string>
-    <string name="title_pref_volume_down_long_press_touching">触摸屏幕时长按音量减键</string>
+    <string name="title_pref_volume_up_long_press_touching">触摸屏幕时长按音量调高键</string>
+    <string name="title_pref_volume_down_long_press_touching">触摸屏幕时长按音量调低键</string>
     <string name="title_pref_volume_up_down_together">同时按音量加减键</string>
     <string name="title_pref_category_volume_keys_locked">屏幕锁定时</string>
     <string-array name="pref_sandfly_keyboard_braille_presses_entries">
@@ -4087,7 +4087,7 @@
         <item>左手：Q W E A S D</item>
         <item>右手：Y U I H J K</item>
     </string-array>
-    <string name="title_pref_sandfly_keyboard_next_words">下一个词建议</string>
+    <string name="title_pref_sandfly_keyboard_next_words">下一个字词建议</string>
     <string name="title_pref_sandfly_keyboard_languages">键盘语言</string>
     <string name="shortcut_next_keyboard_language">下一个键盘语言</string>
     <string name="shortcut_previous_keyboard_language">上一个键盘语言</string>
@@ -4154,15 +4154,15 @@
     <string name="math_editor_input_hint">x 的平方除以 2、x^2/2 或 LaTeX</string>
     <string name="math_editor_nemeth_input">输入 Nemeth 盲文</string>
     <string name="math_editor_write_as">写入为：%1$s</string>
-    <string name="math_editor_spoken">朗读内容</string>
+    <string name="math_editor_spoken">朗读</string>
     <string name="math_editor_written">要插入的文本</string>
     <string name="math_editor_insert">插入</string>
     <string name="math_editor_close">关闭</string>
     <string name="math_not_inserted">未插入数学。已复制到剪贴板。</string>
-    <string name="math_format_latex_dollars">$ 符号之间的 LaTeX</string>
-    <string name="math_format_latex_display">$$ 符号之间的 LaTeX</string>
+    <string name="math_format_latex_dollars">$ 号之间的 LaTeX</string>
+    <string name="math_format_latex_display">$$ 号之间的 LaTeX</string>
     <string name="math_format_latex_parens">\\( 和 \\) 之间的 LaTeX</string>
-    <string name="math_format_latex_plain">无分隔符的 LaTeX</string>
+    <string name="math_format_latex_plain">无定界符的 LaTeX</string>
     <string name="math_format_plain_text">纯文本</string>
     <string name="math_format_nemeth">Nemeth 盲文</string>
     <string name="math_format_ueb">UEB 盲文</string>

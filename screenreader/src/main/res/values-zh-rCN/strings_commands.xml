@@ -81,7 +81,7 @@
     <string name="menu_assign">手势和键盘快捷键</string>
     <string name="shortcut_app_gestures_for_app">此应用的手势</string>
     <string name="title_pref_shizuku_root_screen">Shizuku 和 root</string>
-    <string name="title_pref_use_root">使用 root 代替 Shizuku</string>
+    <string name="title_pref_use_root">用 root 代替 Shizuku</string>
     <string name="command_perform_gesture">执行手势</string>
     <string name="command_perform_gesture_message">请做出手势。</string>
     <string name="command_gesture_not_assignable">无法分配 <xliff:g id="gesture" example="Pinch">%1$s</xliff:g></string>
