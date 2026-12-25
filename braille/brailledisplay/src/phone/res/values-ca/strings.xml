@@ -176,10 +176,12 @@
   <string name="bd_keyboard">teclat</string>
   <plurals name="bd_blinking_interval">
     <item quantity="one">%s segon</item>
+    <item quantity="many">%s segons</item>
     <item quantity="other">%s segons</item>
   </plurals>
   <plurals name="bd_auto_scroll_duration">
     <item quantity="one">%s segon</item>
+    <item quantity="many">%s segons</item>
     <item quantity="other">%s segons</item>
   </plurals>
   <string name="bd_commands_touch_and_hold_template">Mantén premut %s</string>

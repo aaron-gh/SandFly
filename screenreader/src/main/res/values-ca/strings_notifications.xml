@@ -404,6 +404,7 @@
     <string name="notification_clock_now_off">Anuncis de l\'hora desactivats</string>
     <plurals name="notification_clock_battery">
         <item quantity="one"><xliff:g id="percent" example="1">%d</xliff:g> per cent</item>
+        <item quantity="many"><xliff:g id="percent" example="1">%d</xliff:g> per cent</item>
         <item quantity="other"><xliff:g id="percent" example="1">%d</xliff:g> per cent</item>
     </plurals>
     <string name="notification_over_other_voice_title">Llegeix per sobre de la veu de SandFly amb una veu diferent</string>

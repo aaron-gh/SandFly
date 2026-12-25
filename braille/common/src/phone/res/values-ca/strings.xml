@@ -6,6 +6,7 @@
   <string name="read_out_deleted">S\'ha suprimit %s</string>
   <plurals name="braille_dots">
     <item quantity="one">el punt %s</item>
+    <item quantity="many">els punts %s</item>
     <item quantity="other">els punts %s</item>
   </plurals>
   <string name="remove_language_button_content_description">suprimeix %s</string>

@@ -13,6 +13,7 @@
     <string name="directory_category_none">Sem categoria</string>
     <plurals name="directory_category_items">
         <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> item</item>
+        <item quantity="many"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> itens</item>
         <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> itens</item>
     </plurals>
     <string name="directory_category_value">Categoria: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>

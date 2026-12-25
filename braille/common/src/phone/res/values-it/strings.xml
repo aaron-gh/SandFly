@@ -6,6 +6,7 @@
   <string name="read_out_deleted">%s eliminato</string>
   <plurals name="braille_dots">
     <item quantity="one">il punto %s</item>
+    <item quantity="many">i punti %s</item>
     <item quantity="other">i punti %s</item>
   </plurals>
   <string name="remove_language_button_content_description">rimuovi %s</string>

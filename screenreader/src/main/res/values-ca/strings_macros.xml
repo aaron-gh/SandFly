@@ -27,10 +27,12 @@
     <string name="macro_step_replace_value">Substitueix el text per <xliff:g id="text" example="On my way">%1$s</xliff:g></string>
     <plurals name="macro_step_wait_seconds">
         <item quantity="one">Espera <xliff:g id="count" example="1">%d</xliff:g> segon</item>
+        <item quantity="many">Espera <xliff:g id="count" example="1">%d</xliff:g> segons</item>
         <item quantity="other">Espera <xliff:g id="count" example="1">%d</xliff:g> segons</item>
     </plurals>
     <plurals name="macro_step_wait_milliseconds">
         <item quantity="one">Espera <xliff:g id="count" example="1">%d</xliff:g> mil·lisegon</item>
+        <item quantity="many">Espera <xliff:g id="count" example="1">%d</xliff:g> mil·lisegons</item>
         <item quantity="other">Espera <xliff:g id="count" example="1">%d</xliff:g> mil·lisegons</item>
     </plurals>
     <string name="macro_step_unavailable">No disponible</string>
@@ -57,6 +59,7 @@
     <string name="macro_step_wait_until_value">Espera fins que <xliff:g id="condition" example="Item on screen: Send">%1$s</xliff:g></string>
     <plurals name="macro_step_repeat_value">
         <item quantity="one">Repeteix <xliff:g id="count" example="1">%d</xliff:g> vegada</item>
+        <item quantity="many">Repeteix <xliff:g id="count" example="1">%d</xliff:g> vegades</item>
         <item quantity="other">Repeteix <xliff:g id="count" example="1">%d</xliff:g> vegades</item>
     </plurals>
     <string name="macro_times">Vegades</string>

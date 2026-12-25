@@ -34,6 +34,7 @@
     <string name="pref_on_device_ai_manage_none">Nessun modello scaricato</string>
     <plurals name="on_device_ai_models_downloaded">
         <item quantity="one">%1$d modello scaricato</item>
+        <item quantity="many">%1$d modelli scaricati</item>
         <item quantity="other">%1$d modelli scaricati</item>
     </plurals>
     <string name="title_pref_manage_models">Gestione modelli</string>
@@ -53,6 +54,7 @@
     <string name="on_device_ai_choose_timeout">Tempo limite per le risposte</string>
     <plurals name="on_device_ai_timeout_minutes">
         <item quantity="one">%1$d minuto</item>
+        <item quantity="many">%1$d minuti</item>
         <item quantity="other">%1$d minuti</item>
     </plurals>
     <string name="pref_on_device_ai_processor">Processore</string>

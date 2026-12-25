@@ -2158,6 +2158,7 @@
     <string name="title_pref_screen_on_notification_count">Número de notificações</string>
     <plurals name="template_screen_on_notification_count">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> notificação</item>
+        <item quantity="many"><xliff:g id="count" example="6">%d</xliff:g> notificações</item>
         <item quantity="other"><xliff:g id="count" example="6">%d</xliff:g> notificações</item>
     </plurals>
     <string name="title_pref_phonetic_letters_review">Dizer as letras foneticamente na revisão</string>
@@ -2260,6 +2261,7 @@
     <string name="word_selection_list_cut_off">Lista cortada em <xliff:g id="count" example="1000">%1$d</xliff:g> itens</string>
     <plurals name="word_selection_copied">
         <item quantity="one">Copiado <xliff:g id="count" example="1">%1$d</xliff:g> item</item>
+        <item quantity="many">Copiados <xliff:g id="count" example="5">%1$d</xliff:g> itens</item>
         <item quantity="other">Copiados <xliff:g id="count" example="5">%1$d</xliff:g> itens</item>
     </plurals>
     <string name="title_share_focused_image">Partilhar imagem do item focado</string>
@@ -2974,6 +2976,7 @@
     <string name="clipboard_history_search_hint">Pesquisar no histórico da área de transferência</string>
     <plurals name="clipboard_history_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> texto</item>
+        <item quantity="many"><xliff:g id="count" example="12">%d</xliff:g> textos</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> textos</item>
     </plurals>
     <string name="title_pref_edge_menu_horizontal">Deslizar para dentro a partir da borda</string>
@@ -3435,6 +3438,7 @@
     <string name="speech_dictionary_entry_exists">Este texto já tem uma entrada</string>
     <plurals name="speech_dictionary_entry_count">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> entrada</item>
+        <item quantity="many"><xliff:g id="count" example="12">%d</xliff:g> entradas</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> entradas</item>
     </plurals>
     <string name="battery_level_at_chosen_levels">Nos níveis escolhidos</string>
@@ -3526,6 +3530,7 @@
     <string name="bluetooth_battery_no_device">Nenhum dispositivo Bluetooth ligado</string>
     <plurals name="settings_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> resultado</item>
+        <item quantity="many"><xliff:g id="count" example="12">%d</xliff:g> resultados</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> resultados</item>
     </plurals>
     <string name="ai_models_search_hint">Pesquisar modelos</string>

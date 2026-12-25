@@ -219,6 +219,7 @@
     <string name="script_builder_has_depth">Níveis abaixo</string>
     <plurals name="script_builder_levels" tools:ignore="ImpliedQuantity">
         <item quantity="one">Diretamente dentro</item>
+        <item quantity="many">Até %1$d níveis</item>
         <item quantity="other">Até %1$d níveis</item>
     </plurals>
     <string name="script_builder_change_speech">Alterar a fala</string>
@@ -238,11 +239,13 @@
     <string name="script_builder_preview_silent">Não diz nada</string>
     <plurals name="script_builder_edit_keep_parts_value" tools:ignore="ImpliedQuantity">
         <item quantity="one">Manter a primeira parte</item>
+        <item quantity="many">Manter as %1$d primeiras partes</item>
         <item quantity="other">Manter as %1$d primeiras partes</item>
     </plurals>
     <string name="script_builder_like_inspected">Itens como o item inspecionado</string>
     <plurals name="script_builder_like_count">
         <item quantity="one">Corresponde ao item inspecionado e a %1$d item semelhante</item>
+        <item quantity="many">Corresponde ao item inspecionado e a %1$d itens semelhantes</item>
         <item quantity="other">Corresponde ao item inspecionado e a %1$d itens semelhantes</item>
     </plurals>
     <string name="script_builder_inspected_category">Item inspecionado</string>

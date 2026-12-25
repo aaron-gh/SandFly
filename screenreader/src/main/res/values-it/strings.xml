@@ -2110,6 +2110,7 @@
     <string name="title_pref_screen_on_notification_count">Numero di notifiche</string>
     <plurals name="template_screen_on_notification_count">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> notifica</item>
+        <item quantity="many"><xliff:g id="count" example="6">%d</xliff:g> notifiche</item>
         <item quantity="other"><xliff:g id="count" example="6">%d</xliff:g> notifiche</item>
     </plurals>
     <string name="title_pref_phonetic_letters_review">Leggi le lettere in modo fonetico durante la revisione</string>
@@ -2212,6 +2213,7 @@
     <string name="word_selection_list_cut_off">Elenco limitato a <xliff:g id="count" example="1000">%1$d</xliff:g> elementi</string>
     <plurals name="word_selection_copied">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> elemento copiato</item>
+        <item quantity="many"><xliff:g id="count" example="5">%1$d</xliff:g> elementi copiati</item>
         <item quantity="other"><xliff:g id="count" example="5">%1$d</xliff:g> elementi copiati</item>
     </plurals>
     <string name="title_share_focused_image">Condividi immagine dell\'elemento selezionato</string>
@@ -2969,6 +2971,7 @@
     <string name="clipboard_history_search_hint">Cerca nella cronologia degli appunti</string>
     <plurals name="clipboard_history_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> testo</item>
+        <item quantity="many"><xliff:g id="count" example="12">%d</xliff:g> testi</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> testi</item>
     </plurals>
     <string name="title_pref_edge_menu_horizontal">Scorri dal bordo verso l\'interno</string>

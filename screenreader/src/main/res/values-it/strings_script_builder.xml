@@ -270,6 +270,7 @@
     <string name="script_builder_read">Organizza ciò che viene letto</string>
     <plurals name="script_builder_read_parts">
         <item quantity="one">%1$d parte</item>
+        <item quantity="many">%1$d parti</item>
         <item quantity="other">%1$d parti</item>
     </plurals>
     <string name="script_builder_read_add">Aggiungi una parte</string>

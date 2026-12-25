@@ -10,10 +10,12 @@
     <string name="sound_theme_license">Licença: <xliff:g id="license" example="GPL-2.0">%1$s</xliff:g></string>
     <plurals name="sound_theme_sounds">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> som.</item>
+        <item quantity="many"><xliff:g id="count" example="13">%d</xliff:g> sons.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> sons.</item>
     </plurals>
     <plurals name="sound_theme_vibrations">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> vibração.</item>
+        <item quantity="many"><xliff:g id="count" example="13">%d</xliff:g> vibrações.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> vibrações.</item>
     </plurals>
     <string name="sound_theme_control_sounds_on">Ativa os sons e as vibrações dos controlos.</string>
@@ -26,6 +28,7 @@
     <string name="sound_theme_remove_button">Remover</string>
     <plurals name="sound_theme_exported">
         <item quantity="one">Tema guardado com <xliff:g id="count" example="1">%d</xliff:g> som.</item>
+        <item quantity="many">Tema guardado com <xliff:g id="count" example="13">%d</xliff:g> sons.</item>
         <item quantity="other">Tema guardado com <xliff:g id="count" example="13">%d</xliff:g> sons.</item>
     </plurals>
     <string name="sound_theme_export_failed">O SandFly não conseguiu guardar o ficheiro do tema.</string>

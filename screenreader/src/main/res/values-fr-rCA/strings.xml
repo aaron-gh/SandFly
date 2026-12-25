@@ -2101,6 +2101,7 @@
     <string name="title_pref_screen_on_notification_count">Nombre de notifications</string>
     <plurals name="template_screen_on_notification_count">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> notification</item>
+        <item quantity="many"><xliff:g id="count" example="6">%d</xliff:g> notifications</item>
         <item quantity="other"><xliff:g id="count" example="6">%d</xliff:g> notifications</item>
     </plurals>
     <string name="title_pref_phonetic_letters_review">Énoncer les lettres phonétiquement à la relecture</string>
@@ -2203,6 +2204,7 @@
     <string name="word_selection_list_cut_off">Liste limitée à <xliff:g id="count" example="1000">%1$d</xliff:g> éléments</string>
     <plurals name="word_selection_copied">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> élément copié</item>
+        <item quantity="many"><xliff:g id="count" example="5">%1$d</xliff:g> éléments copiés</item>
         <item quantity="other"><xliff:g id="count" example="5">%1$d</xliff:g> éléments copiés</item>
     </plurals>
     <string name="title_share_focused_image">Partager l\'image de l\'élément sélectionné</string>

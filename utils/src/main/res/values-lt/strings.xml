@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="untitled_window">be pavadinimo</string>
   <string name="template_shorten_text">%1$d simb. nuo %2$s iki %3$s</string>
   <string name="template_text_copied">nukopijuota, %1$s</string>
@@ -308,379 +308,379 @@
     <string name="math_script_l">rašytinė l</string>
     <string name="math_h_bar">h su brūkšniu</string>
     <string name="math_aleph">alefas</string>
-    <plurals name="math_unit_m">
+    <plurals name="math_unit_m" tools:ignore="ImpliedQuantity">
         <item quantity="one">metras</item>
         <item quantity="few">metrai</item>
         <item quantity="many">metro</item>
         <item quantity="other">metrų</item>
     </plurals>
-    <plurals name="math_unit_cm">
+    <plurals name="math_unit_cm" tools:ignore="ImpliedQuantity">
         <item quantity="one">centimetras</item>
         <item quantity="few">centimetrai</item>
         <item quantity="many">centimetro</item>
         <item quantity="other">centimetrų</item>
     </plurals>
-    <plurals name="math_unit_mm">
+    <plurals name="math_unit_mm" tools:ignore="ImpliedQuantity">
         <item quantity="one">milimetras</item>
         <item quantity="few">milimetrai</item>
         <item quantity="many">milimetro</item>
         <item quantity="other">milimetrų</item>
     </plurals>
-    <plurals name="math_unit_km">
+    <plurals name="math_unit_km" tools:ignore="ImpliedQuantity">
         <item quantity="one">kilometras</item>
         <item quantity="few">kilometrai</item>
         <item quantity="many">kilometro</item>
         <item quantity="other">kilometrų</item>
     </plurals>
-    <plurals name="math_unit_um">
+    <plurals name="math_unit_um" tools:ignore="ImpliedQuantity">
         <item quantity="one">mikrometras</item>
         <item quantity="few">mikrometrai</item>
         <item quantity="many">mikrometro</item>
         <item quantity="other">mikrometrų</item>
     </plurals>
-    <plurals name="math_unit_nm">
+    <plurals name="math_unit_nm" tools:ignore="ImpliedQuantity">
         <item quantity="one">nanometras</item>
         <item quantity="few">nanometrai</item>
         <item quantity="many">nanometro</item>
         <item quantity="other">nanometrų</item>
     </plurals>
-    <plurals name="math_unit_s">
+    <plurals name="math_unit_s" tools:ignore="ImpliedQuantity">
         <item quantity="one">sekundė</item>
         <item quantity="few">sekundės</item>
         <item quantity="many">sekundės</item>
         <item quantity="other">sekundžių</item>
     </plurals>
-    <plurals name="math_unit_ms">
+    <plurals name="math_unit_ms" tools:ignore="ImpliedQuantity">
         <item quantity="one">milisekundė</item>
         <item quantity="few">milisekundės</item>
         <item quantity="many">milisekundės</item>
         <item quantity="other">milisekundžių</item>
     </plurals>
-    <plurals name="math_unit_us">
+    <plurals name="math_unit_us" tools:ignore="ImpliedQuantity">
         <item quantity="one">mikrosekundė</item>
         <item quantity="few">mikrosekundės</item>
         <item quantity="many">mikrosekundės</item>
         <item quantity="other">mikrosekundžių</item>
     </plurals>
-    <plurals name="math_unit_ns">
+    <plurals name="math_unit_ns" tools:ignore="ImpliedQuantity">
         <item quantity="one">nanosekundė</item>
         <item quantity="few">nanosekundės</item>
         <item quantity="many">nanosekundės</item>
         <item quantity="other">nanosekundžių</item>
     </plurals>
-    <plurals name="math_unit_min">
+    <plurals name="math_unit_min" tools:ignore="ImpliedQuantity">
         <item quantity="one">minutė</item>
         <item quantity="few">minutės</item>
         <item quantity="many">minutės</item>
         <item quantity="other">minučių</item>
     </plurals>
-    <plurals name="math_unit_h">
+    <plurals name="math_unit_h" tools:ignore="ImpliedQuantity">
         <item quantity="one">valanda</item>
         <item quantity="few">valandos</item>
         <item quantity="many">valandos</item>
         <item quantity="other">valandų</item>
     </plurals>
-    <plurals name="math_unit_g">
+    <plurals name="math_unit_g" tools:ignore="ImpliedQuantity">
         <item quantity="one">gramas</item>
         <item quantity="few">gramai</item>
         <item quantity="many">gramo</item>
         <item quantity="other">gramų</item>
     </plurals>
-    <plurals name="math_unit_kg">
+    <plurals name="math_unit_kg" tools:ignore="ImpliedQuantity">
         <item quantity="one">kilogramas</item>
         <item quantity="few">kilogramai</item>
         <item quantity="many">kilogramo</item>
         <item quantity="other">kilogramų</item>
     </plurals>
-    <plurals name="math_unit_mg">
+    <plurals name="math_unit_mg" tools:ignore="ImpliedQuantity">
         <item quantity="one">miligramas</item>
         <item quantity="few">miligramai</item>
         <item quantity="many">miligramo</item>
         <item quantity="other">miligramų</item>
     </plurals>
-    <plurals name="math_unit_ug">
+    <plurals name="math_unit_ug" tools:ignore="ImpliedQuantity">
         <item quantity="one">mikrogramas</item>
         <item quantity="few">mikrogramai</item>
         <item quantity="many">mikrogramo</item>
         <item quantity="other">mikrogramų</item>
     </plurals>
-    <plurals name="math_unit__n">
+    <plurals name="math_unit__n" tools:ignore="ImpliedQuantity">
         <item quantity="one">niutonas</item>
         <item quantity="few">niutonai</item>
         <item quantity="many">niutono</item>
         <item quantity="other">niutonų</item>
     </plurals>
-    <plurals name="math_unit_k_n">
+    <plurals name="math_unit_k_n" tools:ignore="ImpliedQuantity">
         <item quantity="one">kiloniutonas</item>
         <item quantity="few">kiloniutonai</item>
         <item quantity="many">kiloniutono</item>
         <item quantity="other">kiloniutonų</item>
     </plurals>
-    <plurals name="math_unit__j">
+    <plurals name="math_unit__j" tools:ignore="ImpliedQuantity">
         <item quantity="one">džaulis</item>
         <item quantity="few">džauliai</item>
         <item quantity="many">džaulio</item>
         <item quantity="other">džaulių</item>
     </plurals>
-    <plurals name="math_unit_k_j">
+    <plurals name="math_unit_k_j" tools:ignore="ImpliedQuantity">
         <item quantity="one">kilodžaulis</item>
         <item quantity="few">kilodžauliai</item>
         <item quantity="many">kilodžaulio</item>
         <item quantity="other">kilodžaulių</item>
     </plurals>
-    <plurals name="math_unit__m_j">
+    <plurals name="math_unit__m_j" tools:ignore="ImpliedQuantity">
         <item quantity="one">megadžaulis</item>
         <item quantity="few">megadžauliai</item>
         <item quantity="many">megadžaulio</item>
         <item quantity="other">megadžaulių</item>
     </plurals>
-    <plurals name="math_unit__w">
+    <plurals name="math_unit__w" tools:ignore="ImpliedQuantity">
         <item quantity="one">vatas</item>
         <item quantity="few">vatai</item>
         <item quantity="many">vato</item>
         <item quantity="other">vatų</item>
     </plurals>
-    <plurals name="math_unit_k_w">
+    <plurals name="math_unit_k_w" tools:ignore="ImpliedQuantity">
         <item quantity="one">kilovatas</item>
         <item quantity="few">kilovatai</item>
         <item quantity="many">kilovato</item>
         <item quantity="other">kilovatų</item>
     </plurals>
-    <plurals name="math_unit__m_w">
+    <plurals name="math_unit__m_w" tools:ignore="ImpliedQuantity">
         <item quantity="one">megavatas</item>
         <item quantity="few">megavatai</item>
         <item quantity="many">megavato</item>
         <item quantity="other">megavatų</item>
     </plurals>
-    <plurals name="math_unit__pa">
+    <plurals name="math_unit__pa" tools:ignore="ImpliedQuantity">
         <item quantity="one">paskalis</item>
         <item quantity="few">paskaliai</item>
         <item quantity="many">paskalio</item>
         <item quantity="other">paskalių</item>
     </plurals>
-    <plurals name="math_unit_k_pa">
+    <plurals name="math_unit_k_pa" tools:ignore="ImpliedQuantity">
         <item quantity="one">kilopaskalis</item>
         <item quantity="few">kilopaskaliai</item>
         <item quantity="many">kilopaskalio</item>
         <item quantity="other">kilopaskalių</item>
     </plurals>
-    <plurals name="math_unit_h_pa">
+    <plurals name="math_unit_h_pa" tools:ignore="ImpliedQuantity">
         <item quantity="one">hektopaskalis</item>
         <item quantity="few">hektopaskaliai</item>
         <item quantity="many">hektopaskalio</item>
         <item quantity="other">hektopaskalių</item>
     </plurals>
-    <plurals name="math_unit__hz">
+    <plurals name="math_unit__hz" tools:ignore="ImpliedQuantity">
         <item quantity="one">hercas</item>
         <item quantity="few">hercai</item>
         <item quantity="many">herco</item>
         <item quantity="other">hercų</item>
     </plurals>
-    <plurals name="math_unit_k_hz">
+    <plurals name="math_unit_k_hz" tools:ignore="ImpliedQuantity">
         <item quantity="one">kilohercas</item>
         <item quantity="few">kilohercai</item>
         <item quantity="many">kiloherco</item>
         <item quantity="other">kilohercų</item>
     </plurals>
-    <plurals name="math_unit__m_hz">
+    <plurals name="math_unit__m_hz" tools:ignore="ImpliedQuantity">
         <item quantity="one">megahercas</item>
         <item quantity="few">megahercai</item>
         <item quantity="many">megaherco</item>
         <item quantity="other">megahercų</item>
     </plurals>
-    <plurals name="math_unit__g_hz">
+    <plurals name="math_unit__g_hz" tools:ignore="ImpliedQuantity">
         <item quantity="one">gigahercas</item>
         <item quantity="few">gigahercai</item>
         <item quantity="many">gigaherco</item>
         <item quantity="other">gigahercų</item>
     </plurals>
-    <plurals name="math_unit__v">
+    <plurals name="math_unit__v" tools:ignore="ImpliedQuantity">
         <item quantity="one">voltas</item>
         <item quantity="few">voltai</item>
         <item quantity="many">volto</item>
         <item quantity="other">voltų</item>
     </plurals>
-    <plurals name="math_unit_m_v">
+    <plurals name="math_unit_m_v" tools:ignore="ImpliedQuantity">
         <item quantity="one">milivoltas</item>
         <item quantity="few">milivoltai</item>
         <item quantity="many">milivolto</item>
         <item quantity="other">milivoltų</item>
     </plurals>
-    <plurals name="math_unit_k_v">
+    <plurals name="math_unit_k_v" tools:ignore="ImpliedQuantity">
         <item quantity="one">kilovoltas</item>
         <item quantity="few">kilovoltai</item>
         <item quantity="many">kilovolto</item>
         <item quantity="other">kilovoltų</item>
     </plurals>
-    <plurals name="math_unit__a">
+    <plurals name="math_unit__a" tools:ignore="ImpliedQuantity">
         <item quantity="one">amperas</item>
         <item quantity="few">amperai</item>
         <item quantity="many">ampero</item>
         <item quantity="other">amperų</item>
     </plurals>
-    <plurals name="math_unit_m_a">
+    <plurals name="math_unit_m_a" tools:ignore="ImpliedQuantity">
         <item quantity="one">miliamperas</item>
         <item quantity="few">miliamperai</item>
         <item quantity="many">miliampero</item>
         <item quantity="other">miliamperų</item>
     </plurals>
-    <plurals name="math_unit_ohm">
+    <plurals name="math_unit_ohm" tools:ignore="ImpliedQuantity">
         <item quantity="one">omas</item>
         <item quantity="few">omai</item>
         <item quantity="many">omo</item>
         <item quantity="other">omų</item>
     </plurals>
-    <plurals name="math_unit_kohm">
+    <plurals name="math_unit_kohm" tools:ignore="ImpliedQuantity">
         <item quantity="one">kiloomas</item>
         <item quantity="few">kiloomai</item>
         <item quantity="many">kiloomo</item>
         <item quantity="other">kiloomų</item>
     </plurals>
-    <plurals name="math_unit_megohm">
+    <plurals name="math_unit_megohm" tools:ignore="ImpliedQuantity">
         <item quantity="one">megaomas</item>
         <item quantity="few">megaomai</item>
         <item quantity="many">megaomo</item>
         <item quantity="other">megaomų</item>
     </plurals>
-    <plurals name="math_unit__k">
+    <plurals name="math_unit__k" tools:ignore="ImpliedQuantity">
         <item quantity="one">kelvinas</item>
         <item quantity="few">kelvinai</item>
         <item quantity="many">kelvino</item>
         <item quantity="other">kelvinų</item>
     </plurals>
-    <plurals name="math_unit_degc">
+    <plurals name="math_unit_degc" tools:ignore="ImpliedQuantity">
         <item quantity="one">Celsijaus laipsnis</item>
         <item quantity="few">Celsijaus laipsniai</item>
         <item quantity="many">Celsijaus laipsnio</item>
         <item quantity="other">Celsijaus laipsnių</item>
     </plurals>
-    <plurals name="math_unit_degf">
+    <plurals name="math_unit_degf" tools:ignore="ImpliedQuantity">
         <item quantity="one">Farenheito laipsnis</item>
         <item quantity="few">Farenheito laipsniai</item>
         <item quantity="many">Farenheito laipsnio</item>
         <item quantity="other">Farenheito laipsnių</item>
     </plurals>
-    <plurals name="math_unit_mol">
+    <plurals name="math_unit_mol" tools:ignore="ImpliedQuantity">
         <item quantity="one">molis</item>
         <item quantity="few">moliai</item>
         <item quantity="many">molio</item>
         <item quantity="other">molių</item>
     </plurals>
-    <plurals name="math_unit_mmol">
+    <plurals name="math_unit_mmol" tools:ignore="ImpliedQuantity">
         <item quantity="one">milimolis</item>
         <item quantity="few">milimoliai</item>
         <item quantity="many">milimolio</item>
         <item quantity="other">milimolių</item>
     </plurals>
-    <plurals name="math_unit__l">
+    <plurals name="math_unit__l" tools:ignore="ImpliedQuantity">
         <item quantity="one">litras</item>
         <item quantity="few">litrai</item>
         <item quantity="many">litro</item>
         <item quantity="other">litrų</item>
     </plurals>
-    <plurals name="math_unit_m_l">
+    <plurals name="math_unit_m_l" tools:ignore="ImpliedQuantity">
         <item quantity="one">mililitras</item>
         <item quantity="few">mililitrai</item>
         <item quantity="many">mililitro</item>
         <item quantity="other">mililitrų</item>
     </plurals>
-    <plurals name="math_unit_e_v">
+    <plurals name="math_unit_e_v" tools:ignore="ImpliedQuantity">
         <item quantity="one">elektronvoltas</item>
         <item quantity="few">elektronvoltai</item>
         <item quantity="many">elektronvolto</item>
         <item quantity="other">elektronvoltų</item>
     </plurals>
-    <plurals name="math_unit_ke_v">
+    <plurals name="math_unit_ke_v" tools:ignore="ImpliedQuantity">
         <item quantity="one">kiloelektronvoltas</item>
         <item quantity="few">kiloelektronvoltai</item>
         <item quantity="many">kiloelektronvolto</item>
         <item quantity="other">kiloelektronvoltų</item>
     </plurals>
-    <plurals name="math_unit__me_v">
+    <plurals name="math_unit__me_v" tools:ignore="ImpliedQuantity">
         <item quantity="one">megaelektronvoltas</item>
         <item quantity="few">megaelektronvoltai</item>
         <item quantity="many">megaelektronvolto</item>
         <item quantity="other">megaelektronvoltų</item>
     </plurals>
-    <plurals name="math_unit__c">
+    <plurals name="math_unit__c" tools:ignore="ImpliedQuantity">
         <item quantity="one">kulonas</item>
         <item quantity="few">kulonai</item>
         <item quantity="many">kulono</item>
         <item quantity="other">kulonų</item>
     </plurals>
-    <plurals name="math_unit__t">
+    <plurals name="math_unit__t" tools:ignore="ImpliedQuantity">
         <item quantity="one">tesla</item>
         <item quantity="few">teslos</item>
         <item quantity="many">teslos</item>
         <item quantity="other">teslų</item>
     </plurals>
-    <plurals name="math_unit_cd">
+    <plurals name="math_unit_cd" tools:ignore="ImpliedQuantity">
         <item quantity="one">kandela</item>
         <item quantity="few">kandelos</item>
         <item quantity="many">kandelos</item>
         <item quantity="other">kandelų</item>
     </plurals>
-    <plurals name="math_unit_lb">
+    <plurals name="math_unit_lb" tools:ignore="ImpliedQuantity">
         <item quantity="one">svaras</item>
         <item quantity="few">svarai</item>
         <item quantity="many">svaro</item>
         <item quantity="other">svarų</item>
     </plurals>
-    <plurals name="math_unit_ft">
+    <plurals name="math_unit_ft" tools:ignore="ImpliedQuantity">
         <item quantity="one">pėda</item>
         <item quantity="few">pėdos</item>
         <item quantity="many">pėdos</item>
         <item quantity="other">pėdų</item>
     </plurals>
-    <plurals name="math_unit_in">
+    <plurals name="math_unit_in" tools:ignore="ImpliedQuantity">
         <item quantity="one">colis</item>
         <item quantity="few">coliai</item>
         <item quantity="many">colio</item>
         <item quantity="other">colių</item>
     </plurals>
-    <plurals name="math_unit_mi">
+    <plurals name="math_unit_mi" tools:ignore="ImpliedQuantity">
         <item quantity="one">mylia</item>
         <item quantity="few">mylios</item>
         <item quantity="many">mylios</item>
         <item quantity="other">mylių</item>
     </plurals>
-    <plurals name="math_unit_k_wh">
+    <plurals name="math_unit_k_wh" tools:ignore="ImpliedQuantity">
         <item quantity="one">kilovatvalandė</item>
         <item quantity="few">kilovatvalandės</item>
         <item quantity="many">kilovatvalandės</item>
         <item quantity="other">kilovatvalandžių</item>
     </plurals>
-    <plurals name="math_unit__wh">
+    <plurals name="math_unit__wh" tools:ignore="ImpliedQuantity">
         <item quantity="one">vatvalandė</item>
         <item quantity="few">vatvalandės</item>
         <item quantity="many">vatvalandės</item>
         <item quantity="other">vatvalandžių</item>
     </plurals>
-    <plurals name="math_unit_d_b">
+    <plurals name="math_unit_d_b" tools:ignore="ImpliedQuantity">
         <item quantity="one">decibelas</item>
         <item quantity="few">decibelai</item>
         <item quantity="many">decibelo</item>
         <item quantity="other">decibelų</item>
     </plurals>
-    <plurals name="math_unit_atm">
+    <plurals name="math_unit_atm" tools:ignore="ImpliedQuantity">
         <item quantity="one">atmosfera</item>
         <item quantity="few">atmosferos</item>
         <item quantity="many">atmosferos</item>
         <item quantity="other">atmosferų</item>
     </plurals>
-    <plurals name="math_unit_bar">
+    <plurals name="math_unit_bar" tools:ignore="ImpliedQuantity">
         <item quantity="one">baras</item>
         <item quantity="few">barai</item>
         <item quantity="many">baro</item>
         <item quantity="other">barų</item>
     </plurals>
-    <plurals name="math_unit_cal">
+    <plurals name="math_unit_cal" tools:ignore="ImpliedQuantity">
         <item quantity="one">kalorija</item>
         <item quantity="few">kalorijos</item>
         <item quantity="many">kalorijos</item>
         <item quantity="other">kalorijų</item>
     </plurals>
-    <plurals name="math_unit_kcal">
+    <plurals name="math_unit_kcal" tools:ignore="ImpliedQuantity">
         <item quantity="one">kilokalorija</item>
         <item quantity="few">kilokalorijos</item>
         <item quantity="many">kilokalorijos</item>

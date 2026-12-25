@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="untitled_window">sem nome</string>
   <string name="template_shorten_text">%1$d carateres de %2$s a %3$s</string>
   <string name="template_text_copied">copiado, %1$s</string>
@@ -135,6 +135,7 @@
     <string name="math_row_matrix">a matriz linha %1$d por %2$d</string>
     <plurals name="math_cases">
         <item quantity="one">%d caso</item>
+        <item quantity="many">%d casos</item>
         <item quantity="other">%d casos</item>
     </plurals>
     <string name="math_case">caso %1$d</string>
@@ -306,256 +307,319 @@
     <string name="math_script_l">l manuscrito</string>
     <string name="math_h_bar">h cortado</string>
     <string name="math_aleph">álefe</string>
-    <plurals name="math_unit_m">
+    <plurals name="math_unit_m" tools:ignore="ImpliedQuantity">
         <item quantity="one">metro</item>
+        <item quantity="many">metros</item>
         <item quantity="other">metros</item>
     </plurals>
-    <plurals name="math_unit_cm">
+    <plurals name="math_unit_cm" tools:ignore="ImpliedQuantity">
         <item quantity="one">centímetro</item>
+        <item quantity="many">centímetros</item>
         <item quantity="other">centímetros</item>
     </plurals>
-    <plurals name="math_unit_mm">
+    <plurals name="math_unit_mm" tools:ignore="ImpliedQuantity">
         <item quantity="one">milímetro</item>
+        <item quantity="many">milímetros</item>
         <item quantity="other">milímetros</item>
     </plurals>
-    <plurals name="math_unit_km">
+    <plurals name="math_unit_km" tools:ignore="ImpliedQuantity">
         <item quantity="one">quilómetro</item>
+        <item quantity="many">quilómetros</item>
         <item quantity="other">quilómetros</item>
     </plurals>
-    <plurals name="math_unit_um">
+    <plurals name="math_unit_um" tools:ignore="ImpliedQuantity">
         <item quantity="one">micrómetro</item>
+        <item quantity="many">micrómetros</item>
         <item quantity="other">micrómetros</item>
     </plurals>
-    <plurals name="math_unit_nm">
+    <plurals name="math_unit_nm" tools:ignore="ImpliedQuantity">
         <item quantity="one">nanómetro</item>
+        <item quantity="many">nanómetros</item>
         <item quantity="other">nanómetros</item>
     </plurals>
-    <plurals name="math_unit_s">
+    <plurals name="math_unit_s" tools:ignore="ImpliedQuantity">
         <item quantity="one">segundo</item>
+        <item quantity="many">segundos</item>
         <item quantity="other">segundos</item>
     </plurals>
-    <plurals name="math_unit_ms">
+    <plurals name="math_unit_ms" tools:ignore="ImpliedQuantity">
         <item quantity="one">milissegundo</item>
+        <item quantity="many">milissegundos</item>
         <item quantity="other">milissegundos</item>
     </plurals>
-    <plurals name="math_unit_us">
+    <plurals name="math_unit_us" tools:ignore="ImpliedQuantity">
         <item quantity="one">microssegundo</item>
+        <item quantity="many">microssegundos</item>
         <item quantity="other">microssegundos</item>
     </plurals>
-    <plurals name="math_unit_ns">
+    <plurals name="math_unit_ns" tools:ignore="ImpliedQuantity">
         <item quantity="one">nanossegundo</item>
+        <item quantity="many">nanossegundos</item>
         <item quantity="other">nanossegundos</item>
     </plurals>
-    <plurals name="math_unit_min">
+    <plurals name="math_unit_min" tools:ignore="ImpliedQuantity">
         <item quantity="one">minuto</item>
+        <item quantity="many">minutos</item>
         <item quantity="other">minutos</item>
     </plurals>
-    <plurals name="math_unit_h">
+    <plurals name="math_unit_h" tools:ignore="ImpliedQuantity">
         <item quantity="one">hora</item>
+        <item quantity="many">horas</item>
         <item quantity="other">horas</item>
     </plurals>
-    <plurals name="math_unit_g">
+    <plurals name="math_unit_g" tools:ignore="ImpliedQuantity">
         <item quantity="one">grama</item>
+        <item quantity="many">gramas</item>
         <item quantity="other">gramas</item>
     </plurals>
-    <plurals name="math_unit_kg">
+    <plurals name="math_unit_kg" tools:ignore="ImpliedQuantity">
         <item quantity="one">quilograma</item>
+        <item quantity="many">quilogramas</item>
         <item quantity="other">quilogramas</item>
     </plurals>
-    <plurals name="math_unit_mg">
+    <plurals name="math_unit_mg" tools:ignore="ImpliedQuantity">
         <item quantity="one">miligrama</item>
+        <item quantity="many">miligramas</item>
         <item quantity="other">miligramas</item>
     </plurals>
-    <plurals name="math_unit_ug">
+    <plurals name="math_unit_ug" tools:ignore="ImpliedQuantity">
         <item quantity="one">micrograma</item>
+        <item quantity="many">microgramas</item>
         <item quantity="other">microgramas</item>
     </plurals>
-    <plurals name="math_unit__n">
+    <plurals name="math_unit__n" tools:ignore="ImpliedQuantity">
         <item quantity="one">newton</item>
+        <item quantity="many">newtons</item>
         <item quantity="other">newtons</item>
     </plurals>
-    <plurals name="math_unit_k_n">
+    <plurals name="math_unit_k_n" tools:ignore="ImpliedQuantity">
         <item quantity="one">quilonewton</item>
+        <item quantity="many">quilonewtons</item>
         <item quantity="other">quilonewtons</item>
     </plurals>
-    <plurals name="math_unit__j">
+    <plurals name="math_unit__j" tools:ignore="ImpliedQuantity">
         <item quantity="one">joule</item>
+        <item quantity="many">joules</item>
         <item quantity="other">joules</item>
     </plurals>
-    <plurals name="math_unit_k_j">
+    <plurals name="math_unit_k_j" tools:ignore="ImpliedQuantity">
         <item quantity="one">quilojoule</item>
+        <item quantity="many">quilojoules</item>
         <item quantity="other">quilojoules</item>
     </plurals>
-    <plurals name="math_unit__m_j">
+    <plurals name="math_unit__m_j" tools:ignore="ImpliedQuantity">
         <item quantity="one">megajoule</item>
+        <item quantity="many">megajoules</item>
         <item quantity="other">megajoules</item>
     </plurals>
-    <plurals name="math_unit__w">
+    <plurals name="math_unit__w" tools:ignore="ImpliedQuantity">
         <item quantity="one">watt</item>
+        <item quantity="many">watts</item>
         <item quantity="other">watts</item>
     </plurals>
-    <plurals name="math_unit_k_w">
+    <plurals name="math_unit_k_w" tools:ignore="ImpliedQuantity">
         <item quantity="one">quilowatt</item>
+        <item quantity="many">quilowatts</item>
         <item quantity="other">quilowatts</item>
     </plurals>
-    <plurals name="math_unit__m_w">
+    <plurals name="math_unit__m_w" tools:ignore="ImpliedQuantity">
         <item quantity="one">megawatt</item>
+        <item quantity="many">megawatts</item>
         <item quantity="other">megawatts</item>
     </plurals>
-    <plurals name="math_unit__pa">
+    <plurals name="math_unit__pa" tools:ignore="ImpliedQuantity">
         <item quantity="one">pascal</item>
+        <item quantity="many">pascals</item>
         <item quantity="other">pascals</item>
     </plurals>
-    <plurals name="math_unit_k_pa">
+    <plurals name="math_unit_k_pa" tools:ignore="ImpliedQuantity">
         <item quantity="one">quilopascal</item>
+        <item quantity="many">quilopascals</item>
         <item quantity="other">quilopascals</item>
     </plurals>
-    <plurals name="math_unit_h_pa">
+    <plurals name="math_unit_h_pa" tools:ignore="ImpliedQuantity">
         <item quantity="one">hectopascal</item>
+        <item quantity="many">hectopascals</item>
         <item quantity="other">hectopascals</item>
     </plurals>
-    <plurals name="math_unit__hz">
+    <plurals name="math_unit__hz" tools:ignore="ImpliedQuantity">
         <item quantity="one">hertz</item>
+        <item quantity="many">hertz</item>
         <item quantity="other">hertz</item>
     </plurals>
-    <plurals name="math_unit_k_hz">
+    <plurals name="math_unit_k_hz" tools:ignore="ImpliedQuantity">
         <item quantity="one">quilohertz</item>
+        <item quantity="many">quilohertz</item>
         <item quantity="other">quilohertz</item>
     </plurals>
-    <plurals name="math_unit__m_hz">
+    <plurals name="math_unit__m_hz" tools:ignore="ImpliedQuantity">
         <item quantity="one">megahertz</item>
+        <item quantity="many">megahertz</item>
         <item quantity="other">megahertz</item>
     </plurals>
-    <plurals name="math_unit__g_hz">
+    <plurals name="math_unit__g_hz" tools:ignore="ImpliedQuantity">
         <item quantity="one">gigahertz</item>
+        <item quantity="many">gigahertz</item>
         <item quantity="other">gigahertz</item>
     </plurals>
-    <plurals name="math_unit__v">
+    <plurals name="math_unit__v" tools:ignore="ImpliedQuantity">
         <item quantity="one">volt</item>
+        <item quantity="many">volts</item>
         <item quantity="other">volts</item>
     </plurals>
-    <plurals name="math_unit_m_v">
+    <plurals name="math_unit_m_v" tools:ignore="ImpliedQuantity">
         <item quantity="one">milivolt</item>
+        <item quantity="many">milivolts</item>
         <item quantity="other">milivolts</item>
     </plurals>
-    <plurals name="math_unit_k_v">
+    <plurals name="math_unit_k_v" tools:ignore="ImpliedQuantity">
         <item quantity="one">quilovolt</item>
+        <item quantity="many">quilovolts</item>
         <item quantity="other">quilovolts</item>
     </plurals>
-    <plurals name="math_unit__a">
+    <plurals name="math_unit__a" tools:ignore="ImpliedQuantity">
         <item quantity="one">ampere</item>
+        <item quantity="many">amperes</item>
         <item quantity="other">amperes</item>
     </plurals>
-    <plurals name="math_unit_m_a">
+    <plurals name="math_unit_m_a" tools:ignore="ImpliedQuantity">
         <item quantity="one">miliampere</item>
+        <item quantity="many">miliamperes</item>
         <item quantity="other">miliamperes</item>
     </plurals>
-    <plurals name="math_unit_ohm">
+    <plurals name="math_unit_ohm" tools:ignore="ImpliedQuantity">
         <item quantity="one">ohm</item>
+        <item quantity="many">ohms</item>
         <item quantity="other">ohms</item>
     </plurals>
-    <plurals name="math_unit_kohm">
+    <plurals name="math_unit_kohm" tools:ignore="ImpliedQuantity">
         <item quantity="one">quilo-ohm</item>
+        <item quantity="many">quilo-ohms</item>
         <item quantity="other">quilo-ohms</item>
     </plurals>
-    <plurals name="math_unit_megohm">
+    <plurals name="math_unit_megohm" tools:ignore="ImpliedQuantity">
         <item quantity="one">megaohm</item>
+        <item quantity="many">megaohms</item>
         <item quantity="other">megaohms</item>
     </plurals>
-    <plurals name="math_unit__k">
+    <plurals name="math_unit__k" tools:ignore="ImpliedQuantity">
         <item quantity="one">kelvin</item>
+        <item quantity="many">kelvins</item>
         <item quantity="other">kelvins</item>
     </plurals>
-    <plurals name="math_unit_degc">
+    <plurals name="math_unit_degc" tools:ignore="ImpliedQuantity">
         <item quantity="one">grau Celsius</item>
+        <item quantity="many">graus Celsius</item>
         <item quantity="other">graus Celsius</item>
     </plurals>
-    <plurals name="math_unit_degf">
+    <plurals name="math_unit_degf" tools:ignore="ImpliedQuantity">
         <item quantity="one">grau Fahrenheit</item>
+        <item quantity="many">graus Fahrenheit</item>
         <item quantity="other">graus Fahrenheit</item>
     </plurals>
-    <plurals name="math_unit_mol">
+    <plurals name="math_unit_mol" tools:ignore="ImpliedQuantity">
         <item quantity="one">mole</item>
+        <item quantity="many">moles</item>
         <item quantity="other">moles</item>
     </plurals>
-    <plurals name="math_unit_mmol">
+    <plurals name="math_unit_mmol" tools:ignore="ImpliedQuantity">
         <item quantity="one">milimole</item>
+        <item quantity="many">milimoles</item>
         <item quantity="other">milimoles</item>
     </plurals>
-    <plurals name="math_unit__l">
+    <plurals name="math_unit__l" tools:ignore="ImpliedQuantity">
         <item quantity="one">litro</item>
+        <item quantity="many">litros</item>
         <item quantity="other">litros</item>
     </plurals>
-    <plurals name="math_unit_m_l">
+    <plurals name="math_unit_m_l" tools:ignore="ImpliedQuantity">
         <item quantity="one">mililitro</item>
+        <item quantity="many">mililitros</item>
         <item quantity="other">mililitros</item>
     </plurals>
-    <plurals name="math_unit_e_v">
+    <plurals name="math_unit_e_v" tools:ignore="ImpliedQuantity">
         <item quantity="one">eletrão-volt</item>
+        <item quantity="many">eletrões-volt</item>
         <item quantity="other">eletrões-volt</item>
     </plurals>
-    <plurals name="math_unit_ke_v">
+    <plurals name="math_unit_ke_v" tools:ignore="ImpliedQuantity">
         <item quantity="one">quiloeletrão-volt</item>
+        <item quantity="many">quiloeletrões-volt</item>
         <item quantity="other">quiloeletrões-volt</item>
     </plurals>
-    <plurals name="math_unit__me_v">
+    <plurals name="math_unit__me_v" tools:ignore="ImpliedQuantity">
         <item quantity="one">megaeletrão-volt</item>
+        <item quantity="many">megaeletrões-volt</item>
         <item quantity="other">megaeletrões-volt</item>
     </plurals>
-    <plurals name="math_unit__c">
+    <plurals name="math_unit__c" tools:ignore="ImpliedQuantity">
         <item quantity="one">coulomb</item>
+        <item quantity="many">coulombs</item>
         <item quantity="other">coulombs</item>
     </plurals>
-    <plurals name="math_unit__t">
+    <plurals name="math_unit__t" tools:ignore="ImpliedQuantity">
         <item quantity="one">tesla</item>
+        <item quantity="many">teslas</item>
         <item quantity="other">teslas</item>
     </plurals>
-    <plurals name="math_unit_cd">
+    <plurals name="math_unit_cd" tools:ignore="ImpliedQuantity">
         <item quantity="one">candela</item>
+        <item quantity="many">candelas</item>
         <item quantity="other">candelas</item>
     </plurals>
-    <plurals name="math_unit_lb">
+    <plurals name="math_unit_lb" tools:ignore="ImpliedQuantity">
         <item quantity="one">libra</item>
+        <item quantity="many">libras</item>
         <item quantity="other">libras</item>
     </plurals>
-    <plurals name="math_unit_ft">
+    <plurals name="math_unit_ft" tools:ignore="ImpliedQuantity">
         <item quantity="one">pé</item>
+        <item quantity="many">pés</item>
         <item quantity="other">pés</item>
     </plurals>
-    <plurals name="math_unit_in">
+    <plurals name="math_unit_in" tools:ignore="ImpliedQuantity">
         <item quantity="one">polegada</item>
+        <item quantity="many">polegadas</item>
         <item quantity="other">polegadas</item>
     </plurals>
-    <plurals name="math_unit_mi">
+    <plurals name="math_unit_mi" tools:ignore="ImpliedQuantity">
         <item quantity="one">milha</item>
+        <item quantity="many">milhas</item>
         <item quantity="other">milhas</item>
     </plurals>
-    <plurals name="math_unit_k_wh">
+    <plurals name="math_unit_k_wh" tools:ignore="ImpliedQuantity">
         <item quantity="one">quilowatt-hora</item>
+        <item quantity="many">quilowatts-hora</item>
         <item quantity="other">quilowatts-hora</item>
     </plurals>
-    <plurals name="math_unit__wh">
+    <plurals name="math_unit__wh" tools:ignore="ImpliedQuantity">
         <item quantity="one">watt-hora</item>
+        <item quantity="many">watts-hora</item>
         <item quantity="other">watts-hora</item>
     </plurals>
-    <plurals name="math_unit_d_b">
+    <plurals name="math_unit_d_b" tools:ignore="ImpliedQuantity">
         <item quantity="one">decibel</item>
+        <item quantity="many">decibéis</item>
         <item quantity="other">decibéis</item>
     </plurals>
-    <plurals name="math_unit_atm">
+    <plurals name="math_unit_atm" tools:ignore="ImpliedQuantity">
         <item quantity="one">atmosfera</item>
+        <item quantity="many">atmosferas</item>
         <item quantity="other">atmosferas</item>
     </plurals>
-    <plurals name="math_unit_bar">
+    <plurals name="math_unit_bar" tools:ignore="ImpliedQuantity">
         <item quantity="one">bar</item>
+        <item quantity="many">bares</item>
         <item quantity="other">bares</item>
     </plurals>
-    <plurals name="math_unit_cal">
+    <plurals name="math_unit_cal" tools:ignore="ImpliedQuantity">
         <item quantity="one">caloria</item>
+        <item quantity="many">calorias</item>
         <item quantity="other">calorias</item>
     </plurals>
-    <plurals name="math_unit_kcal">
+    <plurals name="math_unit_kcal" tools:ignore="ImpliedQuantity">
         <item quantity="one">quilocaloria</item>
+        <item quantity="many">quilocalorias</item>
         <item quantity="other">quilocalorias</item>
     </plurals>
     <string name="math_bold">%1$s em negrito</string>
@@ -615,14 +679,17 @@
     <string name="seq_start_of_codon">início do codão</string>
     <plurals name="seq_bases">
         <item quantity="one">%d base</item>
+        <item quantity="many">%d bases</item>
         <item quantity="other">%d bases</item>
     </plurals>
     <plurals name="seq_codons">
         <item quantity="one">%d codão</item>
+        <item quantity="many">%d codões</item>
         <item quantity="other">%d codões</item>
     </plurals>
     <plurals name="seq_residues">
         <item quantity="one">%d resíduo</item>
+        <item quantity="many">%d resíduos</item>
         <item quantity="other">%d resíduos</item>
     </plurals>
     <string name="chart_bar">gráfico de barras</string>
@@ -648,18 +715,22 @@
     <string name="chart_series">série %1$d de %2$d, %3$s</string>
     <plurals name="chart_series_count">
         <item quantity="one">%d série</item>
+        <item quantity="many">%d séries</item>
         <item quantity="other">%d séries</item>
     </plurals>
     <plurals name="chart_bars">
         <item quantity="one">%d barra</item>
+        <item quantity="many">%d barras</item>
         <item quantity="other">%d barras</item>
     </plurals>
     <plurals name="chart_slices">
         <item quantity="one">%d fatia</item>
+        <item quantity="many">%d fatias</item>
         <item quantity="other">%d fatias</item>
     </plurals>
     <plurals name="chart_points">
         <item quantity="one">%d ponto</item>
+        <item quantity="many">%d pontos</item>
         <item quantity="other">%d pontos</item>
     </plurals>
     <string name="chart_point_of">ponto %1$d de %2$d</string>
