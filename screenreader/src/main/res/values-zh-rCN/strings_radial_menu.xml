@@ -13,4 +13,5 @@
     <string name="radial_menu_closed">菜单已关闭</string>
     <!-- Circle menu: hint spoken when the user has not touched the screen a short time after the menu opens. [CHAR LIMIT=NONE] -->
     <string name="hint_radial_menu">触摸屏幕中央并朝某项滑动，然后抬手选中。在中央抬手可关闭。</string>
+    <string name="hint_radial_menu_at_touch">触摸菜单打开的位置，向某个项目滑动，然后抬起以选择。在中间抬起可关闭。</string>
 </resources>

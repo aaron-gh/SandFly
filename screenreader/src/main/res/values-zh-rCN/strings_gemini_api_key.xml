@@ -67,4 +67,11 @@
     <string name="ai_provider_siliconflow">SiliconFlow</string>
     <string name="ai_service_control_none">未设置 AI 服务</string>
     <string name="ai_service_control_one">只设置了一个 AI 服务</string>
+    <string name="summary_pref_gemini_model_no_fallback">自动：Gemini Flash</string>
+    <string name="title_pref_gemini_fallback_model">Gemini 备用模型</string>
+    <string name="summary_pref_gemini_fallback_model_automatic">自动：Gemini Flash-Lite</string>
+    <string name="ai_service_error_with_code">AI 服务无法回答，错误 %1$d。</string>
+    <string name="ai_service_error_with_details">AI 服务无法回答，错误 %1$d：%2$s</string>
+    <string name="title_pref_ai_answer_language">AI 回答语言</string>
+    <string name="ai_answer_language_source">问题或文本的语言</string>
 </resources>

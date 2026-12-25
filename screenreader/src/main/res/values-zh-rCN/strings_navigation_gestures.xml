@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">下一个 5 级标题</string>
   <string name="shortcut_previous_heading_6">上一个 6 级标题</string>
   <string name="shortcut_next_heading_6">下一个 6 级标题</string>
+    <string name="shortcut_text_start">文本开头</string>
+    <string name="shortcut_text_end">文本末尾</string>
 </resources>
