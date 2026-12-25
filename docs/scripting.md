@@ -1,6 +1,6 @@
 # Writing SandFly scripts
 
-This document is the reference for the SandFly script API, version 10. A script is a Lua program that changes how SandFly works in one app or in every app, or adds commands to SandFly. To install and manage scripts, or to make one without code in the script builder, see the [Scripts and custom labels](user-guide/en/21-scripts.md) chapter of the SandFly User Guide.
+This document is the reference for the SandFly script API, version 11. A script is a Lua program that changes how SandFly works in one app or in every app, or adds commands to SandFly. To install and manage scripts, or to make one without code in the script builder, see the [Scripts and custom labels](user-guide/en/21-scripts.md) chapter of the SandFly User Guide.
 
 ## Overview
 
@@ -27,7 +27,7 @@ Scripts run on phones and tablets. Watches and TVs don't run scripts.
 
 ### API versions
 
-This document describes script API version 10. `sf.apiVersion` gives the version of the SandFly a script runs in. Items added after version 1 are marked with the version that added them, such as *Version 2*. Set `minApiVersion` in the manifest to the highest version marked on anything the script uses. Versions 2 to 10 only add to version 1; nothing a version 1 script uses has changed.
+This document describes script API version 11. `sf.apiVersion` gives the version of the SandFly a script runs in. Items added after version 1 are marked with the version that added them, such as *Version 2*. Set `minApiVersion` in the manifest to the highest version marked on anything the script uses. Versions 2 to 11 only add to version 1; nothing a version 1 script uses has changed.
 
 ## Write your first script
 
@@ -353,6 +353,7 @@ A query finds items, in rules, navigation entries and code. It is an id as text,
 | `contentDescription` | The content description, exactly. |
 | `className` | The end of the class name, so `'Button'` matches `android.widget.Button`. |
 | `role` | The role from the class of the item, such as `'button'` or `'check_box'`, as the `role` field of an item gives it. |
+| `roleDescription` | *Version 11.* The role the app names itself, such as `'main'` on a web landmark, ignoring case and spaces around it. Separate from `role`, which comes from the class of the item. |
 | `clickable` | `true` or `false`. |
 | `parentId` | The view id of the parent, short or full. |
 | `inside` | A query that one of the items around the item must match: its parent, the parent of the parent, and so on. `{ className = 'Button', inside = { textContains = 'play video' } }` matches every button in the row of a video, and not the row itself. `inside` can't hold `inside` or `has`. *Version 2:* a list of up to 4 queries, each of which one of the items around it must match. `{ clickable = true, inside = { { clickable = true }, { id = 'results' } } }` matches every item that can be clicked inside another one in the list `results`, and not the rows of the list. |

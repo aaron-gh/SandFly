@@ -104,6 +104,29 @@ class NodeQueryMacroMatchTest {
   }
 
   @Test
+  fun roleDescription_matchesTheRoleTheAppNamed() {
+    // Chrome names a web landmark with its own token, and doesn't translate main.
+    val main = withRole(roleDescription = " main ")
+    val nav = withRole(className = "android.widget.Button", roleDescription = "navigation")
+
+    assertTrue(query("""{"roleDescription":"main"}""").matches(main))
+    assertTrue(query("""{"roleDescription":"Main"}""").matches(main))
+    assertFalse(query("""{"roleDescription":"navigation"}""").matches(main))
+    assertFalse(query("""{"roleDescription":"main"}""").matches(node {}))
+    // The field is separate from role, which comes from the class of the item.
+    assertTrue(query("""{"role":"button","roleDescription":"navigation"}""").matches(nav))
+    assertFalse(query("""{"role":"navigation"}""").matches(nav))
+  }
+
+  /** An item with the class and the role description an app gives it. */
+  private fun withRole(className: String? = null, roleDescription: String?): AccessibilityNodeInfo {
+    val compat = AccessibilityNodeInfoCompat.wrap(node {})
+    className?.let { compat.className = it }
+    compat.roleDescription = roleDescription
+    return compat.unwrap()
+  }
+
+  @Test
   fun kind_matchesAsMacroItemTypes() {
     val button = node { isClickable = true }
     val label = node { text = "New post" }
