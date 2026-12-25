@@ -67,7 +67,7 @@ Select a script, then:
 
 To upload a script, open its page under **Scripts** and select **Upload to the SandFly directory**. Uploads need a SandFly account; without one signed in, SandFly asks you to sign in first. See [](#sandfly-account).
 
-Before every upload, SandFly shows a message about the right to distribute. Only upload content that you made, or that you have permission to share. To upload, select **Agree and upload**.
+Before every upload, SandFly shows a message about the right to distribute. Only upload content that you made, or that you have permission to share. To upload, select **Agree and upload**. An upload that contains files SandFly lists as not owned by uploaders, such as the sounds of another screen reader, is refused, and a warning is added to the account.
 
 A script is identified by the `id` in its manifest. The first account to upload an `id` owns it; only that account can upload newer versions. Each upload needs a higher `version` than the versions before it. Uploads that are the same as a script already in the directory are refused, even with another `id` or name.
 
