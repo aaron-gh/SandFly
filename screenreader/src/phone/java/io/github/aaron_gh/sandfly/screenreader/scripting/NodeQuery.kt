@@ -34,6 +34,8 @@ data class NodeQuery(
   val contentDescription: String? = null,
   val hint: String? = null,
   val stateDescription: String? = null,
+  /** The role the app named itself, such as `main` on a web landmark, ignoring case. */
+  val roleDescription: String? = null,
   /** Text that one of the item's texts, or its [field], contains, ignoring case. */
   val contains: String? = null,
   /** A regular expression found in one of the item's texts, or in its [field], ignoring case. */
@@ -81,6 +83,10 @@ data class NodeQuery(
       (textContains == null || contains(node, textOf, textContains)) &&
       (hint == null || node.hintText?.toString() == hint) &&
       (stateDescription == null || node.stateDescription?.toString() == stateDescription) &&
+      (
+        roleDescription == null ||
+          node.roleDescription?.toString()?.trim()?.equals(roleDescription.trim(), ignoreCase = true) == true
+        ) &&
       (contains == null || textsOf(node, textOf).any { it.contains(contains.trim(), ignoreCase = true) }) &&
       (regex == null || matchesPattern(node, textOf)) &&
       kinds.all { MacroRunner.isKind(node.unwrap(), KINDS.getValue(it)) } &&
@@ -258,6 +264,7 @@ data class NodeQuery(
         "contentDescription",
         "hint",
         "stateDescription",
+        "roleDescription",
         "contains",
         "matches",
         "field",
@@ -303,6 +310,7 @@ data class NodeQuery(
         contentDescription = text("contentDescription"),
         hint = text("hint"),
         stateDescription = text("stateDescription"),
+        roleDescription = text("roleDescription"),
         contains = text("contains")?.takeIf { it.isNotBlank() },
         regex = text("matches")?.trim(),
         field = text("field"),
