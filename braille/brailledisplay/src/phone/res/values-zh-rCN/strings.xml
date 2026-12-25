@@ -99,8 +99,8 @@
   <string name="bd_braille_elements_drbtn">• drbtn 表示下拉菜单按钮</string>
   <string name="bd_braille_elements_clickable">• ⠿⠄ 表示您可以激活的元素</string>
   <string name="bd_braille_elements_longClickable">• ⠿⠤ 表示您可以轻触并长按的元素</string>
-  <string name="bd_braille_elements_edt">• edt 表示可编辑的文本字段</string>
-  <string name="bd_braille_elements_mln">• mln 表示可包含多行内容的文本字段</string>
+  <string name="bd_braille_elements_edt">• edt 表示可编辑的文本框</string>
+  <string name="bd_braille_elements_mln">• mln 表示可包含多行内容的文本框</string>
   <string name="bd_braille_elements_checked">• () 或 (x) 表示复选框或单选按钮</string>
   <string name="bd_braille_elements_checked_content_description">括号或括号中的 x 表示复选框或单选按钮</string>
   <string name="bd_braille_elements_sel">• sel 表示所选的元素</string>

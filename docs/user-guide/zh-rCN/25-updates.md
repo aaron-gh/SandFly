@@ -108,11 +108,11 @@ SandFly 只自行请求一次 Shizuku 访问。此后，开启需要 Shizuku 的
 - 运行其他无障碍服务的无障碍快捷方式的命令。见 [](#commands)。
 - **应用磁贴**和**系统磁贴**命令，以及快速设置面板设置中的**添加系统磁贴**。没有 Shizuku 或 root 时，磁贴只有位于系统快捷设置中才有效，**添加系统磁贴**查看系统快捷设置以查找磁贴。见 [](#commands-categories) 和 [](#display-quick-settings)。
 - 应用运行时添加的应用快捷方式，以及只有主屏幕应用可打开的快捷方式，只有通过 Shizuku 或 root 才列出。见 [](#gestures-app-shortcuts)。
-- 按键或在没有文本字段处输入文本的脚本和宏，以及更改上述快速设置控件的宏步骤。见 [](#scripts) 和 [](#macros)。
+- 按键或在没有文本框处输入文本的脚本和宏，以及更改上述快速设置控件的宏步骤。见 [](#scripts) 和 [](#macros)。
 - 设置 > **通知** > **显示敏感通知内容**。需要 Android 15 或更高版本。见 [](#notifications-sensitive)。
 - **重启手机**和**关闭手机**命令。没有 Shizuku 或 root 时，它们打开电源菜单。见 [](#commands-categories)。
 - SandFly Pro 远程控制的触摸模式，只有被控手机上有 Shizuku 或 root 时，才将触摸发送到被控手机屏幕，并传送其全部音频和麦克风。见 [](#pro-remote)。
-- SandFly Pro 智能体只有通过 Shizuku，才能在没有文本字段的应用中输入，并按返回、主屏幕和 Enter 以外的按键。见 [](#pro-agent-limits)。
+- SandFly Pro 智能体只有通过 Shizuku，才能在没有文本框的应用中输入，并按返回、主屏幕和 Enter 以外的按键。见 [](#pro-agent-limits)。
 - 设置 > **更新和安装** > **显示为从 Google Play 安装**。见 [](#updates-play-installer)。
 - 设置 > **开发者设置** > **使用 ART 配置文件编译**。见 [](#help-developer)。
 
