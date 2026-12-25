@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Erakutsi mezu hau beti azpitituluak erabilgarri daudenean</string>
   <string name="bd_usb_connect_dialog_title">Braille-pantaila USB atakara konektatuta dago</string>
   <string name="bd_usb_connect_dialog_message">%s gailuaren bateriarekin ari da kargatzen braille-pantaila.\n\nBluetootha erabili behar baduzu, deskonektatu USB kablea edo USB kontzentragailua eta joan SandFly-en ezarpenak &gt; Braille-pantaila atalera.</string>
-  <string name="bd_device">telefonoa</string>
+  <string name="bd_device_phone">telefonoa</string>
+  <string name="bd_device_tablet">tableta</string>
   <string name="bd_battery_low_dialog_title">%s bateria gutxirekin dabil</string>
   <string name="bd_battery_low_dialog_message">%s gailuaren bateriarekin ari da kargatzen braille-pantaila.\n\nBateria aurrezteko:\n\n
     1. Joan braille-pantailaren ezarpenetara.\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Desaktibatu da braille-idazketa pantailan</string>
     <string name="pref_secondary_output_code_title">Bigarren mailako braille taula</string>
     <string name="pref_secondary_output_code_none">Bat ere ez</string>
+    <string name="bd_preference_key_learning_mode_title">Landu braille-pantailaren aginduak</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Ikasi braille-pantailan erabilgarri dauden aginduak</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Aginduak ikasteko, konektatu braille-pantaila bat</string>
+    <string name="bd_learning_mode_instructions">Sakatu braille-pantailaren tekla bat haren funtzioa ikasteko. Irteteko, sakatu Ktrl eta W, edo Ihes.</string>
+    <string name="bd_learning_mode_outro_message">Ikasteko modua gelditzen</string>
+    <string name="bd_learning_mode_no_display_found">Ez da pantailarik aurkitu; ikasteko modua gelditzen. Konektatu braille-pantaila bat eta abiarazi berriro ikasteko modua.</string>
+    <string name="display_access_channel">Braille-pantaila erabiltzen duten aplikazioak</string>
+    <string name="display_access_ask_title"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> aplikazioari zure braille-pantaila erabiltzeko baimena eman nahi diozu?</string>
+    <string name="display_access_ask_text">SandFly-ek pantaila erabiltzen jarraituko du baimena eman arte.</string>
+    <string name="display_access_warning"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> aplikazioak braille-pantaila erabiltzen duen bitartean, pantailan sakatzen den tekla oro jasotzen du, idazten duzuna barne, eta nahi duena erakusten du geletan. Bitartean, SandFly-ek ez du pantaila erabiltzen. Eman baimena fidagarriak diren aplikazioei soilik.</string>
+    <string name="display_access_allow">Eman baimena</string>
+    <string name="display_access_deny">Ez eman baimenik</string>
+    <string name="display_access_apps_title">Braille-pantaila erabiltzen duten aplikazioak</string>
+    <string name="display_access_apps_summary">Baimena ematen diezun aplikazioek braille-pantaila erabil dezakete beren BRLTTY-rekin. Haietako batek erabiltzen duen bitartean, SandFly-ek ez du pantaila erabiltzen, eta aplikazioak pantailan sakatzen den tekla oro jasotzen du.</string>
+    <string name="display_access_apps_none">Ez dago braille-pantaila erabil dezakeen aplikaziorik.</string>
+    <string name="pref_bd_math_code_title">Matematikako braille-kodea</string>
+    <string name="pref_bd_latex_as_math_title">Erakutsi LaTeX matematika gisa</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB teknikoa</string>
+    <string name="pref_bd_following_items_title">Erakutsi hurrengo elementuak lerro anitzeko pantailetan</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad-en eremu grafikoa</string>
+    <string name="pref_bd_graphic_area_text_title">Testua</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Fokuratutako elementuaren irudia</string>
 </resources>

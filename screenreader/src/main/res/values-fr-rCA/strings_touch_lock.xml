@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Rien</string>
     <string name="value_locked_touch_sound">Son</string>
     <string name="value_locked_touch_vibration">Vibration</string>
+    <string name="value_lock_touch_proximity_in_call">Quand le capteur de proximité est couvert pendant un appel</string>
 </resources>

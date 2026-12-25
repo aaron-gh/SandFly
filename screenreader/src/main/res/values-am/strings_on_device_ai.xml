@@ -72,4 +72,6 @@
     <string name="summary_pref_on_device_ai_ignore_memory_limits">Android ሲያቆመው ምን እንደሚሆን ለመሞከር፣ ይህ ስልክ ካለው በላይ ማህደረ ትውስታ የሚያስፈልገውን ሞዴል እንዲመርጡ ያስችላል፣ እና ነፃ ማህደረ ትውስታን ሳይፈትሽ ይጭነዋል።</string>
     <string name="on_device_ai_not_enough_memory">ለ%1$s በቂ ነፃ ማህደረ ትውስታ የለም። አንዳንድ መተግበሪያዎችን ይዝጉ፣ ወይም በ«በመሣሪያ ላይ ያለ ሰው ሠራሽ አስተውሎት» ቅንብሮች ውስጥ አነስ ያለ ሞዴል ይምረጡ።</string>
     <string name="on_device_ai_stopped">%1$s ቆሟል፣ ምናልባት የስልኩ ማህደረ ትውስታ ስላለቀ። በ«በመሣሪያ ላይ ያለ ሰው ሠራሽ አስተውሎት» ቅንብሮች ውስጥ አነስ ያለ ሞዴል ይምረጡ።</string>
+    <string name="on_device_ai_timed_out">%1$s ለመመለስ በጣም ረጅም ጊዜ ወስዷል። እንደገና ይሞክሩ፣ ወይም በበመሣሪያ ላይ ያለ ሰው ሠራሽ አስተውሎት ቅንብሮች ውስጥ ረዘም ያለ የመልሶች የጊዜ ገደብ ያቀናብሩ።</string>
+    <string name="on_device_ai_still_stopping">በመሣሪያ ላይ ያለው ሞዴል አሁንም የቀደመውን መልስ በማቆም ላይ ነው። ትንሽ ቆይተው እንደገና ይሞክሩ።</string>
 </resources>

@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Nākamais 5. līmeņa virsraksts</string>
   <string name="shortcut_previous_heading_6">Iepriekšējais 6. līmeņa virsraksts</string>
   <string name="shortcut_next_heading_6">Nākamais 6. līmeņa virsraksts</string>
+    <string name="shortcut_text_start">Teksta sākums</string>
+    <string name="shortcut_text_end">Teksta beigas</string>
 </resources>

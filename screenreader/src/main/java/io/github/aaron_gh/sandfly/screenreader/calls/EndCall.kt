@@ -36,18 +36,20 @@ import java.util.function.Consumer
  */
 object EndCall {
   private const val TAG = "EndCall"
+  internal const val COMMAND = "End call"
 
   /**
    * Ends the ringing call or the call in progress and passes the result to [result], at once or
    * once the notification listener has connected. [callState] is the TelephonyManager call state
    * SandFly follows, which stays idle without READ_PHONE_STATE. A phone call is ended through
    * Telecom; else an app's call through its notification; else, when the audio mode is the
-   * ringtone's or a phone call's, through Telecom. The result is logged.
+   * ringtone's or a phone call's, through Telecom. With no managed call, an app's self-managed call,
+   * which also sets the call state, is ended through its notification. The result is logged.
    */
   @JvmStatic
   @MainThread
   fun end(context: Context, callState: Int, result: Consumer<Result>) {
-    end(context, callState, "End call", connect = true, appCallsInProgress = true, result)
+    end(context, callState, COMMAND, connect = true, appCallsInProgress = true, result)
   }
 
   /**
@@ -70,10 +72,7 @@ object EndCall {
       AnswerCall.log(context, command, callState, it)
       result.accept(it)
     }
-    if (
-      callState == TelephonyManager.CALL_STATE_RINGING ||
-        callState == TelephonyManager.CALL_STATE_OFFHOOK
-    ) {
+    if (endsByTelecom(callState) { AnswerCall.inManagedCall(context) }) {
       done.accept(endByTelecom(context, ifNone = Result.FAILED))
       return
     }
@@ -90,6 +89,14 @@ object EndCall {
       )
     }
   }
+
+  /**
+   * Whether End call goes to Telecom before the call notifications: the [callState] is ringing or
+   * in progress and [inManagedCall] isn't false.
+   */
+  internal fun endsByTelecom(callState: Int, inManagedCall: () -> Boolean?): Boolean =
+    (callState == TelephonyManager.CALL_STATE_RINGING ||
+      callState == TelephonyManager.CALL_STATE_OFFHOOK) && inManagedCall() != false
 
   /** Whether the [audioMode] is that of a ringing phone call or one in progress. */
   @JvmStatic

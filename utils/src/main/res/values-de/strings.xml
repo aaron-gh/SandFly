@@ -89,4 +89,578 @@
   <string name="color_purple">Lila</string>
     <string name="granularity_sentence">Sätze</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g> Emoji</string>
+    <string name="math_role">Formel</string>
+    <string name="math_squared">%1$s Quadrat</string>
+    <string name="math_cubed">%1$s hoch 3</string>
+    <string name="math_power">%1$s hoch %2$s</string>
+    <string name="math_power_end">%1$s hoch %2$s, Ende Exponent</string>
+    <string name="math_sub">%1$s Index %2$s</string>
+    <string name="math_sub_end">%1$s Index %2$s, Ende Index</string>
+    <string name="math_prime">%1$s Strich</string>
+    <string name="math_double_prime">%1$s zwei Strich</string>
+    <string name="math_triple_prime">%1$s drei Strich</string>
+    <string name="math_fraction_simple">%1$s durch %2$s</string>
+    <string name="math_fraction">Bruch %1$s durch %2$s, Ende Bruch</string>
+    <string name="math_square_root_simple">Wurzel aus %1$s</string>
+    <string name="math_square_root">Wurzel aus %1$s, Ende Wurzel</string>
+    <string name="math_cube_root_simple">dritte Wurzel aus %1$s</string>
+    <string name="math_cube_root">dritte Wurzel aus %1$s, Ende Wurzel</string>
+    <string name="math_root">Wurzel mit Wurzelexponent %1$s aus %2$s, Ende Wurzel</string>
+    <string name="math_absolute_value_simple">Betrag von %1$s</string>
+    <string name="math_absolute_value">Betrag von %1$s, Ende Betrag</string>
+    <string name="math_norm">Norm von %1$s, Ende Norm</string>
+    <string name="math_floor">Abrundung von %1$s, Ende Abrundung</string>
+    <string name="math_ceiling">Aufrundung von %1$s, Ende Aufrundung</string>
+    <string name="math_from_to">%1$s von %2$s bis %3$s</string>
+    <string name="math_lower_limit">%1$s über %2$s</string>
+    <string name="math_upper_limit">%1$s bis %2$s</string>
+    <string name="math_limit_as">%1$s für %2$s</string>
+    <string name="math_approaches">gegen</string>
+    <string name="math_bar">%1$s quer</string>
+    <string name="math_hat">%1$s Dach</string>
+    <string name="math_vector">Vektor %1$s</string>
+    <string name="math_dot_accent">%1$s Punkt</string>
+    <string name="math_double_dot_accent">%1$s zwei Punkt</string>
+    <string name="math_tilde">%1$s Tilde</string>
+    <string name="math_underlined">%1$s unterstrichen</string>
+    <string name="math_with_above">%1$s mit %2$s darüber</string>
+    <string name="math_with_below">%1$s mit %2$s darunter</string>
+    <string name="math_function_of">%1$s von %2$s</string>
+    <string name="math_capital">groß %1$s</string>
+    <string name="math_negative">minus</string>
+    <string name="math_matrix">die %1$d-mal-%2$d-Matrix</string>
+    <string name="math_determinant">die %1$d-mal-%2$d-Determinante</string>
+    <string name="math_table">die %1$d-mal-%2$d-Tabelle</string>
+    <string name="math_column_matrix">die %1$d-mal-%2$d-Spaltenmatrix</string>
+    <string name="math_row_matrix">die %1$d-mal-%2$d-Zeilenmatrix</string>
+    <plurals name="math_cases">
+        <item quantity="one">%d Fall</item>
+        <item quantity="other">%d Fälle</item>
+    </plurals>
+    <string name="math_case">Fall %1$d</string>
+    <string name="math_if">falls</string>
+    <string name="math_row">Zeile %1$d</string>
+    <string name="math_column">Spalte %1$d</string>
+    <string name="math_open_paren">Klammer auf</string>
+    <string name="math_close_paren">Klammer zu</string>
+    <string name="math_open_bracket">eckige Klammer auf</string>
+    <string name="math_close_bracket">eckige Klammer zu</string>
+    <string name="math_open_brace">geschweifte Klammer auf</string>
+    <string name="math_close_brace">geschweifte Klammer zu</string>
+    <string name="math_open_angle">spitze Klammer auf</string>
+    <string name="math_close_angle">spitze Klammer zu</string>
+    <string name="math_empty">leer</string>
+    <string name="math_in">in %1$s</string>
+    <string name="math_out_of">aus %1$s</string>
+    <string name="math_end">Ende der Formel</string>
+    <string name="math_start">Anfang der Formel</string>
+    <string name="math_zoomed_in">ganz hineingezoomt</string>
+    <string name="math_zoomed_out">ganz herausgezoomt</string>
+    <string name="math_numerator">Zähler</string>
+    <string name="math_denominator">Nenner</string>
+    <string name="math_base">Basis</string>
+    <string name="math_exponent">Exponent</string>
+    <string name="math_subscript">Index</string>
+    <string name="math_radicand">Radikand</string>
+    <string name="math_index">Wurzelexponent</string>
+    <string name="math_lower_limit_part">untere Grenze</string>
+    <string name="math_upper_limit_part">obere Grenze</string>
+    <string name="math_below">darunter</string>
+    <string name="math_above">darüber</string>
+    <string name="math_plus">plus</string>
+    <string name="math_minus">minus</string>
+    <string name="math_times">mal</string>
+    <string name="math_divided_by">geteilt durch</string>
+    <string name="math_plus_or_minus">plus minus</string>
+    <string name="math_minus_or_plus">minus plus</string>
+    <string name="math_equals">gleich</string>
+    <string name="math_not_equal">ungleich</string>
+    <string name="math_less_than">kleiner als</string>
+    <string name="math_greater_than">größer als</string>
+    <string name="math_less_or_equal">kleiner oder gleich</string>
+    <string name="math_greater_or_equal">größer oder gleich</string>
+    <string name="math_approximately">ungefähr gleich</string>
+    <string name="math_identical">identisch mit</string>
+    <string name="math_similar">ähnlich zu</string>
+    <string name="math_congruent">kongruent zu</string>
+    <string name="math_proportional">proportional zu</string>
+    <string name="math_much_less">viel kleiner als</string>
+    <string name="math_much_greater">viel größer als</string>
+    <string name="math_defined_as">ist definiert als</string>
+    <string name="math_infinity">unendlich</string>
+    <string name="math_partial">partiell</string>
+    <string name="math_del">Nabla</string>
+    <string name="math_element_of">Element von</string>
+    <string name="math_not_element_of">kein Element von</string>
+    <string name="math_contains">enthält</string>
+    <string name="math_subset">Teilmenge von</string>
+    <string name="math_subset_or_equal">Teilmenge von oder gleich</string>
+    <string name="math_superset">Obermenge von</string>
+    <string name="math_superset_or_equal">Obermenge von oder gleich</string>
+    <string name="math_union">vereinigt mit</string>
+    <string name="math_intersection">geschnitten mit</string>
+    <string name="math_set_minus">ohne</string>
+    <string name="math_empty_set">leere Menge</string>
+    <string name="math_for_all">für alle</string>
+    <string name="math_there_exists">es existiert</string>
+    <string name="math_there_does_not_exist">es existiert kein</string>
+    <string name="math_not">nicht</string>
+    <string name="math_and">und</string>
+    <string name="math_or">oder</string>
+    <string name="math_right_arrow">Pfeil nach rechts</string>
+    <string name="math_left_arrow">Pfeil nach links</string>
+    <string name="math_left_right_arrow">Pfeil nach links und rechts</string>
+    <string name="math_implies">daraus folgt</string>
+    <string name="math_implied_by">folgt aus</string>
+    <string name="math_if_and_only_if">genau dann, wenn</string>
+    <string name="math_maps_to">wird abgebildet auf</string>
+    <string name="math_up_arrow">Pfeil nach oben</string>
+    <string name="math_down_arrow">Pfeil nach unten</string>
+    <string name="math_ellipsis">Punkt Punkt Punkt</string>
+    <string name="math_vertical_ellipsis">vertikale Punkte</string>
+    <string name="math_diagonal_ellipsis">diagonale Punkte</string>
+    <string name="math_composed_with">verkettet mit</string>
+    <string name="math_degrees">Grad</string>
+    <string name="math_angle">Winkel</string>
+    <string name="math_measured_angle">gemessener Winkel</string>
+    <string name="math_perpendicular">senkrecht zu</string>
+    <string name="math_parallel">parallel zu</string>
+    <string name="math_triangle">Dreieck</string>
+    <string name="math_divides">teilt</string>
+    <string name="math_therefore">also</string>
+    <string name="math_because">weil</string>
+    <string name="math_factorial">Fakultät</string>
+    <string name="math_percent">Prozent</string>
+    <string name="math_direct_sum">direkte Summe</string>
+    <string name="math_tensor_product">Tensorprodukt</string>
+    <string name="math_slash">durch</string>
+    <string name="math_sum">Summe</string>
+    <string name="math_product">Produkt</string>
+    <string name="math_coproduct">Koprodukt</string>
+    <string name="math_integral">Integral</string>
+    <string name="math_double_integral">Doppelintegral</string>
+    <string name="math_triple_integral">Dreifachintegral</string>
+    <string name="math_contour_integral">Kurvenintegral</string>
+    <string name="math_big_union">Vereinigung</string>
+    <string name="math_big_intersection">Durchschnitt</string>
+    <string name="math_sine">Sinus</string>
+    <string name="math_cosine">Kosinus</string>
+    <string name="math_tangent">Tangens</string>
+    <string name="math_cotangent">Kotangens</string>
+    <string name="math_secant">Sekans</string>
+    <string name="math_cosecant">Kosekans</string>
+    <string name="math_arcsine">Arkussinus</string>
+    <string name="math_arccosine">Arkuskosinus</string>
+    <string name="math_arctangent">Arkustangens</string>
+    <string name="math_hyperbolic_sine">Sinus hyperbolicus</string>
+    <string name="math_hyperbolic_cosine">Kosinus hyperbolicus</string>
+    <string name="math_hyperbolic_tangent">Tangens hyperbolicus</string>
+    <string name="math_hyperbolic_cotangent">Kotangens hyperbolicus</string>
+    <string name="math_log">Logarithmus</string>
+    <string name="math_natural_log">natürlicher Logarithmus</string>
+    <string name="math_exponential">Exponentialfunktion</string>
+    <string name="math_limit">Limes</string>
+    <string name="math_limit_inferior">Limes inferior</string>
+    <string name="math_limit_superior">Limes superior</string>
+    <string name="math_maximum">Maximum</string>
+    <string name="math_minimum">Minimum</string>
+    <string name="math_supremum">Supremum</string>
+    <string name="math_infimum">Infimum</string>
+    <string name="math_determinant_function">Determinante</string>
+    <string name="math_dimension">Dimension</string>
+    <string name="math_kernel">Kern</string>
+    <string name="math_degree_function">Grad</string>
+    <string name="math_gcd">größter gemeinsamer Teiler</string>
+    <string name="math_argument">Argument</string>
+    <string name="math_probability">Wahrscheinlichkeit</string>
+    <string name="math_modulo">modulo</string>
+    <string name="math_alpha">Alpha</string>
+    <string name="math_beta">Beta</string>
+    <string name="math_gamma">Gamma</string>
+    <string name="math_delta">Delta</string>
+    <string name="math_epsilon">Epsilon</string>
+    <string name="math_zeta">Zeta</string>
+    <string name="math_eta">Eta</string>
+    <string name="math_theta">Theta</string>
+    <string name="math_iota">Jota</string>
+    <string name="math_kappa">Kappa</string>
+    <string name="math_lambda">Lambda</string>
+    <string name="math_mu">My</string>
+    <string name="math_nu">Ny</string>
+    <string name="math_xi">Xi</string>
+    <string name="math_omicron">Omikron</string>
+    <string name="math_pi">Pi</string>
+    <string name="math_rho">Rho</string>
+    <string name="math_sigma">Sigma</string>
+    <string name="math_tau">Tau</string>
+    <string name="math_upsilon">Ypsilon</string>
+    <string name="math_phi">Phi</string>
+    <string name="math_chi">Chi</string>
+    <string name="math_psi">Psi</string>
+    <string name="math_omega">Omega</string>
+    <string name="math_real_numbers">die reellen Zahlen</string>
+    <string name="math_natural_numbers">die natürlichen Zahlen</string>
+    <string name="math_integers">die ganzen Zahlen</string>
+    <string name="math_rational_numbers">die rationalen Zahlen</string>
+    <string name="math_complex_numbers">die komplexen Zahlen</string>
+    <string name="math_script_l">Schreibschrift-l</string>
+    <string name="math_h_bar">h quer</string>
+    <string name="math_aleph">Aleph</string>
+    <plurals name="math_unit_m">
+        <item quantity="one">Meter</item>
+        <item quantity="other">Meter</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="one">Zentimeter</item>
+        <item quantity="other">Zentimeter</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="one">Millimeter</item>
+        <item quantity="other">Millimeter</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="one">Kilometer</item>
+        <item quantity="other">Kilometer</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="one">Mikrometer</item>
+        <item quantity="other">Mikrometer</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="one">Nanometer</item>
+        <item quantity="other">Nanometer</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="one">Sekunde</item>
+        <item quantity="other">Sekunden</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="one">Millisekunde</item>
+        <item quantity="other">Millisekunden</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="one">Mikrosekunde</item>
+        <item quantity="other">Mikrosekunden</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="one">Nanosekunde</item>
+        <item quantity="other">Nanosekunden</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="one">Minute</item>
+        <item quantity="other">Minuten</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="one">Stunde</item>
+        <item quantity="other">Stunden</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="one">Gramm</item>
+        <item quantity="other">Gramm</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="one">Kilogramm</item>
+        <item quantity="other">Kilogramm</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="one">Milligramm</item>
+        <item quantity="other">Milligramm</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="one">Mikrogramm</item>
+        <item quantity="other">Mikrogramm</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="one">Newton</item>
+        <item quantity="other">Newton</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="one">Kilonewton</item>
+        <item quantity="other">Kilonewton</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="one">Joule</item>
+        <item quantity="other">Joule</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="one">Kilojoule</item>
+        <item quantity="other">Kilojoule</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="one">Megajoule</item>
+        <item quantity="other">Megajoule</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="one">Watt</item>
+        <item quantity="other">Watt</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="one">Kilowatt</item>
+        <item quantity="other">Kilowatt</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="one">Megawatt</item>
+        <item quantity="other">Megawatt</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="one">Pascal</item>
+        <item quantity="other">Pascal</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="one">Kilopascal</item>
+        <item quantity="other">Kilopascal</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="one">Hektopascal</item>
+        <item quantity="other">Hektopascal</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="one">Hertz</item>
+        <item quantity="other">Hertz</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="one">Kilohertz</item>
+        <item quantity="other">Kilohertz</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="one">Megahertz</item>
+        <item quantity="other">Megahertz</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="one">Gigahertz</item>
+        <item quantity="other">Gigahertz</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="one">Volt</item>
+        <item quantity="other">Volt</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="one">Millivolt</item>
+        <item quantity="other">Millivolt</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="one">Kilovolt</item>
+        <item quantity="other">Kilovolt</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="one">Ampere</item>
+        <item quantity="other">Ampere</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="one">Milliampere</item>
+        <item quantity="other">Milliampere</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="one">Ohm</item>
+        <item quantity="other">Ohm</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="one">Kiloohm</item>
+        <item quantity="other">Kiloohm</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="one">Megaohm</item>
+        <item quantity="other">Megaohm</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="one">Kelvin</item>
+        <item quantity="other">Kelvin</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="one">Grad Celsius</item>
+        <item quantity="other">Grad Celsius</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="one">Grad Fahrenheit</item>
+        <item quantity="other">Grad Fahrenheit</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="one">Mol</item>
+        <item quantity="other">Mol</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="one">Millimol</item>
+        <item quantity="other">Millimol</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="one">Liter</item>
+        <item quantity="other">Liter</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="one">Milliliter</item>
+        <item quantity="other">Milliliter</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="one">Elektronenvolt</item>
+        <item quantity="other">Elektronenvolt</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="one">Kiloelektronenvolt</item>
+        <item quantity="other">Kiloelektronenvolt</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="one">Megaelektronenvolt</item>
+        <item quantity="other">Megaelektronenvolt</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="one">Coulomb</item>
+        <item quantity="other">Coulomb</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="one">Tesla</item>
+        <item quantity="other">Tesla</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="one">Candela</item>
+        <item quantity="other">Candela</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="one">Pfund</item>
+        <item quantity="other">Pfund</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="one">Fuß</item>
+        <item quantity="other">Fuß</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="one">Zoll</item>
+        <item quantity="other">Zoll</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="one">Meile</item>
+        <item quantity="other">Meilen</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="one">Kilowattstunde</item>
+        <item quantity="other">Kilowattstunden</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="one">Wattstunde</item>
+        <item quantity="other">Wattstunden</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="one">Dezibel</item>
+        <item quantity="other">Dezibel</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="one">Atmosphäre</item>
+        <item quantity="other">Atmosphären</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="one">Bar</item>
+        <item quantity="other">Bar</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="one">Kalorie</item>
+        <item quantity="other">Kalorien</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="one">Kilokalorie</item>
+        <item quantity="other">Kilokalorien</item>
+    </plurals>
+    <string name="math_bold">fett %1$s</string>
+    <string name="math_script">Schreibschrift %1$s</string>
+    <string name="math_fraktur">Fraktur %1$s</string>
+    <string name="math_dot_product">Punkt</string>
+    <string name="math_cross_product">Kreuz</string>
+    <string name="math_magnitude">Betrag von %1$s</string>
+    <string name="math_per">pro</string>
+    <string name="math_yields">reagiert zu</string>
+    <string name="math_equilibrium">steht im Gleichgewicht mit</string>
+    <string name="math_state_aq">wässrig</string>
+    <string name="math_state_s">fest</string>
+    <string name="math_state_l">flüssig</string>
+    <string name="math_state_g">gasförmig</string>
+    <string name="math_derivative">die Ableitung von %1$s nach %2$s</string>
+    <string name="math_second_derivative">die zweite Ableitung von %1$s nach %2$s</string>
+    <string name="math_partial_derivative">die partielle Ableitung von %1$s nach %2$s</string>
+    <string name="math_second_partial_derivative">die zweite partielle Ableitung von %1$s nach %2$s</string>
+    <string name="math_derivative_by">die Ableitung nach %1$s von</string>
+    <string name="math_partial_derivative_by">die partielle Ableitung nach %1$s von</string>
+    <string name="math_bra">Bra %1$s</string>
+    <string name="math_ket">Ket %1$s</string>
+    <string name="math_braket">Bra %1$s Ket %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, Ordnungszahl %3$s</string>
+    <string name="seq_alanine">Alanin</string>
+    <string name="seq_arginine">Arginin</string>
+    <string name="seq_asparagine">Asparagin</string>
+    <string name="seq_aspartic_acid">Asparaginsäure</string>
+    <string name="seq_cysteine">Cystein</string>
+    <string name="seq_glutamic_acid">Glutaminsäure</string>
+    <string name="seq_glutamine">Glutamin</string>
+    <string name="seq_glycine">Glycin</string>
+    <string name="seq_histidine">Histidin</string>
+    <string name="seq_isoleucine">Isoleucin</string>
+    <string name="seq_leucine">Leucin</string>
+    <string name="seq_lysine">Lysin</string>
+    <string name="seq_methionine">Methionin</string>
+    <string name="seq_phenylalanine">Phenylalanin</string>
+    <string name="seq_proline">Prolin</string>
+    <string name="seq_serine">Serin</string>
+    <string name="seq_threonine">Threonin</string>
+    <string name="seq_tryptophan">Tryptophan</string>
+    <string name="seq_tyrosine">Tyrosin</string>
+    <string name="seq_valine">Valin</string>
+    <string name="seq_stop">Stopp</string>
+    <string name="seq_dna">DNA-Sequenz</string>
+    <string name="seq_rna">RNA-Sequenz</string>
+    <string name="seq_protein">Proteinsequenz</string>
+    <string name="seq_gc">GC-Gehalt %1$d Prozent</string>
+    <string name="seq_codon">Codon %1$d</string>
+    <string name="seq_base">Base %1$d, %2$s</string>
+    <string name="seq_residue">Rest %1$d</string>
+    <string name="seq_end">Ende der Sequenz</string>
+    <string name="seq_start">Anfang der Sequenz</string>
+    <string name="seq_end_of_codon">Ende des Codons</string>
+    <string name="seq_start_of_codon">Anfang des Codons</string>
+    <plurals name="seq_bases">
+        <item quantity="one">%d Base</item>
+        <item quantity="other">%d Basen</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="one">%d Codon</item>
+        <item quantity="other">%d Codons</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="one">%d Rest</item>
+        <item quantity="other">%d Reste</item>
+    </plurals>
+    <string name="chart_bar">Balkendiagramm</string>
+    <string name="chart_line">Liniendiagramm</string>
+    <string name="chart_pie">Kreisdiagramm</string>
+    <string name="chart_scatter">Streudiagramm</string>
+    <string name="chart_chart">Diagramm</string>
+    <string name="chart_unnamed_series">Datenreihe</string>
+    <string name="chart_largest">größter Anteil %1$s, %2$d Prozent</string>
+    <string name="chart_lowest">niedrigster Wert %1$s, %2$s</string>
+    <string name="chart_highest">höchster Wert %1$s, %2$s</string>
+    <string name="chart_trend_rising">steigend</string>
+    <string name="chart_trend_falling">fallend</string>
+    <string name="chart_trend_flat">kein klarer Trend</string>
+    <string name="chart_percent">%1$d Prozent</string>
+    <string name="chart_up">steigt um %1$s</string>
+    <string name="chart_down">fällt um %1$s</string>
+    <string name="chart_end">Ende der Datenreihe</string>
+    <string name="chart_start">Anfang der Datenreihe</string>
+    <string name="chart_one_series">einzige Datenreihe</string>
+    <string name="chart_last_series">letzte Datenreihe</string>
+    <string name="chart_first_series">erste Datenreihe</string>
+    <string name="chart_series">Datenreihe %1$d von %2$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="one">%d Datenreihe</item>
+        <item quantity="other">%d Datenreihen</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="one">%d Balken</item>
+        <item quantity="other">%d Balken</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="one">%d Segment</item>
+        <item quantity="other">%d Segmente</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="one">%d Punkt</item>
+        <item quantity="other">%d Punkte</item>
+    </plurals>
+    <string name="chart_point_of">Punkt %1$d von %2$d</string>
 </resources>

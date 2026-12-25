@@ -19,7 +19,9 @@ package io.github.aaron_gh.sandfly.screenreader.shizuku
 import android.content.Context
 import android.hardware.display.DisplayManager
 import android.hardware.input.InputManager
+import android.media.AudioAttributes
 import android.media.AudioManager
+import android.media.AudioPlaybackConfiguration
 import android.os.Handler
 import android.os.HandlerThread
 import android.os.IBinder
@@ -292,11 +294,7 @@ internal class ScreenOffVolumeKeyCapture(
     val mode = audio.mode
     // Leave the Android handling of call volume and silencing an incoming call available.
     if (mode == AudioManager.MODE_RINGTONE || mode == AudioManager.MODE_IN_CALL) return false
-    return !VolumeKeyPresses.isAppCall(
-      audio.activePlaybackConfigurations.map { it.audioAttributes.usage },
-      speechUsage,
-      mode,
-    )
+    return !isAppCall(audio.activePlaybackConfigurations, speechUsage, mode)
   }
 
   private fun stayAwakeBriefly() {
@@ -374,6 +372,30 @@ internal class ScreenOffVolumeKeyCapture(
   }
 
   companion object {
+    private val isPlaybackActive by lazy {
+      runCatching { AudioPlaybackConfiguration::class.java.getMethod("isActive") }.getOrNull()
+    }
+
+    internal fun isAppCall(
+      playbacks: List<AudioPlaybackConfiguration>,
+      speechUsage: Int,
+      mode: Int,
+    ): Boolean =
+      VolumeKeyPresses.isAppCall(
+        playbacks.mapNotNull { playback ->
+          val usage = playback.audioAttributes.usage
+          // The shell's MODIFY_AUDIO_ROUTING permission gives it inactive players too. Only
+          // active voice playback counts as a call, as in Android's public list. If the system
+          // method is unavailable, keep the previous protection for a possible call.
+          usage.takeUnless {
+            usage == AudioAttributes.USAGE_VOICE_COMMUNICATION &&
+              runCatching { isPlaybackActive?.invoke(playback) }.getOrNull() == false
+          }
+        },
+        speechUsage,
+        mode,
+      )
+
     private const val TAG = "ScreenOffVolumeKeys"
     private const val OUTPUT_NAME = "SandFly Volume Keys"
     private const val OUTPUT_START_TIMEOUT_MS = 750L

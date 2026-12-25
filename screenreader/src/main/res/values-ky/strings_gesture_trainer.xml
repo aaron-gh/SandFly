@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Сүртүүлөр</string>
     <string name="gesture_trainer_try_gesture">Жаңсоону сынап көрүү</string>
     <string name="gesture_trainer_advice_tap_hold">Акыркы таптоодо манжалар өтө эрте көтөрүлөт. <xliff:g id="setting">%1$s</xliff:g> кыскараак болсо, кыскараак кармап турууга уруксат берет.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Манжалар экрандын эки жарымында тең таптады.</string>
+    <string name="gesture_trainer_group_hold_zones">Жарымда же чейректе кармап туруп, жаңсоо</string>
+    <string name="gesture_trainer_zone_top_half">үстүнкү жарымында</string>
+    <string name="gesture_trainer_zone_bottom_half">ылдыйкы жарымында</string>
+    <string name="gesture_trainer_zone_left_half">сол жарымында</string>
+    <string name="gesture_trainer_zone_right_half">оң жарымында</string>
+    <string name="gesture_trainer_zone_top_left_quarter">жогорку сол чейрегинде</string>
+    <string name="gesture_trainer_zone_top_right_quarter">жогорку оң чейрегинде</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">ылдыйкы сол чейрегинде</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">ылдыйкы оң чейрегинде</string>
+    <string name="gesture_trainer_how_hold_start">Бир манжаны экранда, четтерден алысыраак кармап, кыймылсыз туруңуз. Кеминде <xliff:g id="ms">%1$d</xliff:g> мс өткөндөн кийин, ал экранда турган убакта, жаңсоонун калган бөлүгүн башка манжалар менен аткарыңыз.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Бир манжаны экрандын <xliff:g id="zone">%1$s</xliff:g>, четтерден алысыраак кармап, кыймылсыз туруңуз. Кеминде <xliff:g id="ms">%2$d</xliff:g> мс өткөндөн кийин, ал экранда турган убакта, жаңсоонун калган бөлүгүн башка манжалар менен аткарыңыз.</string>
+    <string name="gesture_trainer_how_hold_end">Кармалган манжаны акырында көтөрүңүз.</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g> менен түз сызык боюнча <xliff:g id="direction">%2$s</xliff:g> кеминде <xliff:g id="mm">%3$d</xliff:g> мм сүрүп, көтөрүңүз.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g> менен <xliff:g id="first">%2$s</xliff:g> 2 смдей сүрүп, көтөрбөстөн түз артка <xliff:g id="second">%3$s</xliff:g> 2 смдей сүрүп, көтөрүңүз.</string>
+    <string name="gesture_trainer_how_hold_edge">Бир манжа менен баштаңыз: <xliff:g id="edge">%1$s</xliff:g> менен манжанын аралыгы эң көп <xliff:g id="edge_width">%2$d</xliff:g> мм болсун. Анан экрандын ичин карай <xliff:g id="direction">%3$s</xliff:g> кеминде <xliff:g id="mm">%4$d</xliff:g> мм сүрүп, көтөрүңүз.</string>
+    <string name="gesture_trainer_how_hold_along">Бир манжа менен баштаңыз: <xliff:g id="edge">%1$s</xliff:g> менен манжанын аралыгы эң көп <xliff:g id="edge_width">%2$d</xliff:g> мм болсун. Анан чет боюнча <xliff:g id="direction">%3$s</xliff:g> кеминде <xliff:g id="mm">%4$d</xliff:g> мм сүрүп, көтөрүңүз.</string>
+    <string name="gesture_trainer_how_hold_corner">Экрандын <xliff:g id="corner">%2$s</xliff:g> бурчунда, эки четтен тең эң көп <xliff:g id="size">%3$d</xliff:g> мм аралыкта бир манжа менен <xliff:g id="taps">%1$s</xliff:g> таптап, тез көтөрүңүз.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Башка манжалар кармалган манжадан <xliff:g id="ms">%1$d</xliff:g> мс кийин тийди, ал эми кармалган манжа алардан мурун кеминде <xliff:g id="limit">%2$d</xliff:g> мс экранда турушу керек.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Биринчи манжаны коюп, башка манжалар экранга тийгенге чейин бир аз күтүңүз.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Кармалган манжа башка манжалар жаңсоону бүтүргөнгө чейин көтөрүлдү.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Башка манжалар жаңсоону толук аткарып, көтөрүлгөнгө чейин биринчи манжаны экранда кармап туруңуз.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Кармалгандан башка манжалар: <xliff:g id="wanted">%2$d</xliff:g> ордуна <xliff:g id="fingers">%1$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Кармалган манжа экрандын <xliff:g id="zone">%1$s</xliff:g> болду, ал эми бул көнүгүүдө аны <xliff:g id="wanted">%2$s</xliff:g> кармоо керек.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Кармалган манжаны көнүгүүдө аталган жарымдын же чейректин ичине, экрандын ортосунан алысыраак коюңуз.</string>
+    <string name="gesture_trainer_measure_hold_first">кармалган манжа башкалардан <xliff:g id="ms">%1$d</xliff:g> мс мурун тийди</string>
 </resources>

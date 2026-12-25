@@ -412,4 +412,5 @@
     <string name="notification_stream_notification">ລະດັບສຽງການແຈ້ງເຕືອນ</string>
     <string name="notification_stream_alarm">ລະດັບສຽງປຸກ</string>
     <string name="notification_history_tile_label">ປະຫວັດການແຈ້ງເຕືອນ</string>
+    <string name="notification_summary_lock_screen_title">ອ່ານການແຈ້ງເຕືອນໜ້າຈໍລັອກເມື່ອໜ້າຈໍເປີດ</string>
 </resources>

@@ -1,6 +1,6 @@
 ## Lệnh thoại {#voice-commands}
 
-Lệnh thoại chạy các lệnh của SandFly bằng lời nói: di chuyển tiêu điểm, đọc, chỉnh sửa văn bản, mở ứng dụng, kích hoạt mục trên màn hình, gọi cho một người liên hệ, gửi tin nhắn hoặc mô tả màn hình. Một lệnh thoại có thể chứa nhiều lệnh nối tiếp nhau. **Lệnh thoại** trong phần cài đặt SandFly bật AI cho các lệnh mà SandFly không hiểu, đặt giới hạn thời gian chỉnh sửa bằng giọng nói, chứa các lệnh thoại bạn tạo và liệt kê các cụm từ mà SandFly không hiểu. Màn hình **Lệnh thoại** không hiện trên đồng hồ.
+Lệnh thoại chạy các lệnh của SandFly bằng lời nói: di chuyển tiêu điểm, đọc, chỉnh sửa văn bản, mở ứng dụng, kích hoạt mục trên màn hình, gọi cho một người liên hệ, gửi tin nhắn hoặc mô tả màn hình. Một lệnh thoại có thể chứa nhiều lệnh nối tiếp nhau. **Lệnh thoại** trong phần cài đặt SandFly bật AI cho các lệnh mà SandFly không hiểu, đặt giới hạn thời gian chỉnh sửa bằng giọng nói, chứa các lệnh thoại bạn tạo và liệt kê các cụm từ mà SandFly không hiểu.
 
 Để xem danh sách đầy đủ các cụm từ, xem [](#appendix-voice-commands).
 
@@ -15,7 +15,7 @@ Lệnh thoại cần quyền dùng micrô. SandFly ghi âm bằng trình nhận 
 
 Không dùng được lệnh thoại khi màn hình bị khoá hoặc trong khi thiết lập thiết bị. Khi màn hình bị khoá, SandFly thông báo điều này và đọc tên cử chỉ mở trình đơn SandFly.
 
-Để liệt kê các lệnh, nói “Trợ giúp”. SandFly mở **Tổng quan về lệnh thoại**.
+Để liệt kê các lệnh, nói “Trợ giúp” hoặc “Tôi có thể nói gì”. SandFly mở **Tổng quan về lệnh thoại**.
 
 Lệnh **Bắt đầu lệnh thoại** cũng có trong danh mục **Thao tác trên hệ thống**, nên một phím tắt hoặc một mục trình đơn có thể chạy lệnh này. Để thêm lệnh này vào trình đơn SandFly, xem [](#commands-edit-menu).
 

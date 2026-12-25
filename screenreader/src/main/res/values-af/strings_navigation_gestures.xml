@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Volgende opskrif 5</string>
   <string name="shortcut_previous_heading_6">Vorige opskrif 6</string>
   <string name="shortcut_next_heading_6">Volgende opskrif 6</string>
+    <string name="shortcut_text_start">Begin van teks</string>
+    <string name="shortcut_text_end">Einde van teks</string>
 </resources>

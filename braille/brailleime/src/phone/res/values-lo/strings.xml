@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">ບໍ່ໃຊ້</string>
   <string name="next_keyboard">ແປ້ນພິມຕໍ່ໄປ</string>
   <string name="braille_tutorial_title">ການສອນການນຳໃຊ້ແປ້ນພິມອັກສອນນູນ</string>
-  <string name="tutorial_intro_description">ດ້ວຍແປ້ນພິມອັກສອນນູນ, ທ່ານສາມາດແຕະໃສ່ໜ້າຈໍຂອງທ່ານເພື່ອໃສ່ອັກສອນນູນ 6 ຈຸດໄດ້.\n\nທ່ານກຳລັງໃຊ້ອັກສອນນູນພາສາອັງກິດແບບຮວມ. ເພື່ອສະຫຼັບພາສາການພິມຂອງທ່ານ, ໃຫ້ໄປທີ່ການຕັ້ງຄ່າ SandFly.\n\nເພື່ອພິມອັກສອນນູນ, ທ່ານຈະຕ້ອງຖື ແລະ ໃຊ້ໂທລະສັບຂອງທ່ານດ້ວຍວິທີອື່ນ.</string>
+  <string name="tutorial_intro_description_phone">ດ້ວຍແປ້ນພິມອັກສອນນູນ, ທ່ານສາມາດແຕະໃສ່ໜ້າຈໍຂອງທ່ານເພື່ອໃສ່ອັກສອນນູນ 6 ຈຸດໄດ້.\n\nທ່ານກຳລັງໃຊ້ອັກສອນນູນພາສາອັງກິດແບບຮວມ. ເພື່ອສະຫຼັບພາສາການພິມຂອງທ່ານ, ໃຫ້ໄປທີ່ການຕັ້ງຄ່າ SandFly.\n\nເພື່ອພິມອັກສອນນູນ, ທ່ານຈະຕ້ອງຖື ແລະ ໃຊ້ໂທລະສັບຂອງທ່ານດ້ວຍວິທີອື່ນ.</string>
+  <string name="tutorial_intro_description_tablet">ດ້ວຍແປ້ນພິມຕົວອັກສອນນູນ, ທ່ານສາມາດແຕະໃສ່ໜ້າຈໍຂອງທ່ານເພື່ອປ້ອນຕົວອັກສອນນູນ 6 ຈຸດ.\n\nທ່ານກຳລັງໃຊ້ອັກສອນນູນພາສາອັງກິດແບບຮວມ. ເພື່ອປ່ຽນພາສາປ້ອນຂໍ້ມູນຂອງທ່ານ, ໃຫ້ໄປທີ່ການຕັ້ງຄ່າ SandFly.</string>
   <string name="next_step">ຕໍ່ໄປ</string>
   <string name="leave_keyboard">ອອກຈາກແປ້ນພິມອັກສອນນູນ</string>
   <string name="hold_six_fingers_description">ທ່ານຈະບໍ່ສາມາດໃຊ້ທ່າທາງ SandFly ແບບປົກກະຕິໄດ້ໃນແປ້ນພິມອັກສອນນູນ.\n\nເພື່ອເລີ່ມຕົ້ນ, ໃຫ້ຕັ້ງຄ່າຕຳແໜ່ງຂອງຈຸດອັກສອນນູນ 6 ຈຸດເມື່ອທ່ານພິມ.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">ເລີ່ມຕົ້ນຕອນນີ້, ທ່ານຈະບໍ່ສາມາດໃຊ້ທ່າທາງ SandFly ແບບທຳມະດາໄດ້ອີກ. ບໍ່ສາມາດໃຊ້ SandFly ໄດ້ໃນເວລາທີ່ກຳລັງໃຊ້ແປ້ນພິມອັກສອນນູນ.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">ທຳອິດ, ໃຫ້ປິ່ນໜ້າຈໍອອກຈາກຕົວທ່ານ.\n\nຕໍ່ໄປ, ໃຫ້ອຽງໂທລະສັບໃຫ້ຢູ່ໃນແນວນອນ. ຄວນໃຊ້ທັງສອງມືຈັບປາຍທາງຊ້າຍ ແລະ ຂວາຂອງໂທລະສັບໃຫ້ໝັ້ນຄົງ. ຄວນໃຊ້ມືຂວາຈັບສ່ວນປາຍຂອງຜອດ USB ໄວ້. ວາງນິ້ວຊີ້, ນິ້ວກາງ ແລະ ນິ້ວນາງທັງ 3 ນິ້ວຢູ່ໜ້າຈໍ ແລະ ໃຊ້ນິ້ວກ້ອຍກັບນິ້ວໂປ້ຮອງໂທລະສັບໄວ້.\n\nເມື່ອພ້ອມແລ້ວ, ໃຫ້ແຕະໜ້າຈໍສອງເທື່ອເພື່ອດຳເນີນການຕໍ່.\n\nເພື່ອອອກຈາກແປ້ນພິມອັກສອນນູນ, ໃຫ້ປັດລົງໄປຫາພື້ນທາງລຸ່ມດ້ວຍ 3 ນິ້ວ. ນີ້ຈະເປັນການສະຫຼັບກັບໄປຫາແປ້ນພິມເດີມຂອງທ່ານ.</string>
   <string name="rotate_orientation_continue_announcement">ໂທລະສັບຂອງທ່ານຢູ່ໃນແນວຕັ້ງຢູ່. ເພື່ອສືບຕໍ່, ໃຫ້ໝຸນໂທລະສັບຂອງທ່ານເປັນແນວນອນເພື່ອໃຫ້ລວງຍາວຢູ່ທາງລຸ່ມ. ຈາກນັ້ນປິ່ນໜ້າຈໍອອກຈາກຕົວທ່ານ. ເມື່ອພ້ອມແລ້ວ, ໃຫ້ແຕະສອງເທື່ອໃສ່ໜ້າຈໍເພື່ອດຳເນີນການຕໍ່.</string>
-  <string name="type_letter_a_announcement">ໃຫ້ປິ່ນໜ້າຈໍອອກຈາກຕົວທ່ານໄວ້. ໃຊ້ມືທັງສອງຈັບປາຍທາງຊ້າຍ ແລະ ຂວາຂອງໂທລະສັບໂດຍໃຫ້ນິ້ວຊີ້, ນິ້ວກາງ ແລະ ນິ້ວນາງຂອງມືແຕ່ລະຂ້າງສາມາດແຕະໜ້າຈໍໄດ້.\n\nນິ້ວຊີ້ຊ້າຍຄວນຢູ່ທີ່ຈຸດ 1. ຕອນນີ້, ໃຫ້ແຕະຈຸດ 1 ເພື່ອພິມຕົວອັກສອນ \"A\".</string>
+  <string name="type_letter_a_announcement_phone">ໃຫ້ປິ່ນໜ້າຈໍອອກຈາກຕົວທ່ານໄວ້. ໃຊ້ມືທັງສອງຈັບປາຍທາງຊ້າຍ ແລະ ຂວາຂອງໂທລະສັບໂດຍໃຫ້ນິ້ວຊີ້, ນິ້ວກາງ ແລະ ນິ້ວນາງຂອງມືແຕ່ລະຂ້າງສາມາດແຕະໜ້າຈໍໄດ້.\n\nນິ້ວຊີ້ຊ້າຍຄວນຢູ່ທີ່ຈຸດ 1. ຕອນນີ້, ໃຫ້ແຕະຈຸດ 1 ເພື່ອພິມຕົວອັກສອນ \"A\".</string>
+  <string name="type_letter_a_announcement_tablet">ນິ້ວຊີ້ຊ້າຍຂອງເຈົ້າຄວນຢູ່ຈຸດ 1. ດຽວນີ້, ແຕະຈຸດ 1 ເພື່ອພິມຕົວອັກສອນ “A”.</string>
   <string name="type_letter_a_inactive_announcement">ແຕະຈຸດ 1 ດ້ວຍນິ້ວຊີ້ຊ້າຍຂອງທ່ານເພື່ອພິມ “A”</string>
   <string name="type_letter_inactive_announcement">ແຕະ %1$s ເພື່ອພິວຕົວ %2$s</string>
   <string name="swipe_left_announcement">ເພື່ອລຶບຕົວອັກສອນໃດໜຶ່ງ, ໃຫ້ປັດຊ້າຍ ລອງໃຊ້ມັນດຽວນີ້.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">ເຊື່ອງແປ້ນພິມ. ປົກກະຕິ, ນີ້ຈະເປັນການເຊື່ອງແປ້ນພິມ. ແປ້ນພິມອັກສອນນູນຈະເປີດໄວ້ເນື່ອງຈາກທ່ານຍັງຢູ່ໃນການສອນການນຳໃຊ້ຢູ່.</string>
   <string name="swipe_down_3_fingers_announcement">ເພື່ອສະຫຼັບໄປໃຊ້ແປ້ນພິມອື່ນຂອງທ່ານ, ໃຫ້ປັດລົງດ້ວຍ 3 ນິ້ວ. ລອງໃຊ້ມັນດຽວນີ້.</string>
   <string name="swipe_down_3_fingers_completed_announcement">ແປ້ນພິມຕໍ່ໄປ. ໂດຍປົກກະຕິ, ນີ້ຈະເປັນການສະຫຼັບໄປໃຊ້ແປ້ນພິມຕໍ່ໄປ. ຕອນນີ້, ທ່ານຈະຢູ່ໃນແປ້ນພິມອັກສອນນູນເນື່ອງຈາກທ່າຍັງຄົງຢູ່ໃນການສອນການນຳໃຊ້ຢູ່.</string>
-  <string name="swipe_up_3_fingers_announcement">ນອກຈາກນັ້ນ, ທ່ານຍັງສາມາດພິມໃນໂໝດຕັ້ງໂຕະໄດ້ໂດຍການວາງໂທລະສັບຂອງທ່ານໄວ້ໜ້າໂຕະນຳ. ເພື່ອສຳເລັດການສອນການນຳໃຊ້, ໃຫ້ປັດຂຶ້ນດ້ວຍ 3 ນິ້ວແລ້ວຊອກຫາຕົວເລືອກການສຳເລັດການສອນນຳໃຊ້</string>
-  <string name="open_context_menu_announcement">ເມນູຕົວເລືອກນີ້ເປີດຢູ່. ປີ້ນໂທລະສັບຂອງທ່ານກັບມາເພື່ອໃຫ້ມັນຫັນມາຫາທ່ານແລ້ວຖືມັນຕາມປົກກະຕິ. ຕອນນີ້ທ່ານຈະໃຊ້ທ່າທາງສຳຜັດ SandFly ຕາມປົກກະຕິເພື່ອໄປຫາສ່ວນຕ່າງໆໄດ້. ປັດຂວາເພື່ອເບິ່ງຕົວເລືອກເພີ່ມເຕີມ.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">ນອກຈາກນັ້ນ, ທ່ານຍັງສາມາດພິມໃນໂໝດຕັ້ງໂຕະໄດ້ໂດຍການວາງໂທລະສັບຂອງທ່ານໄວ້ໜ້າໂຕະນຳ. ເພື່ອສຳເລັດການສອນການນຳໃຊ້, ໃຫ້ປັດຂຶ້ນດ້ວຍ 3 ນິ້ວແລ້ວຊອກຫາຕົວເລືອກການສຳເລັດການສອນນຳໃຊ້</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">ເພື່ອສຳເລັດບົດສອນ, ໃຫ້ປັດຂຶ້ນດ້ວຍ 3 ນິ້ວ ແລະ ຊອກຫາຕົວເລືອກສຳເລັດບົດສອນ</string>
+  <string name="open_context_menu_announcement_phone">ເມນູຕົວເລືອກນີ້ເປີດຢູ່. ປີ້ນໂທລະສັບຂອງທ່ານກັບມາເພື່ອໃຫ້ມັນຫັນມາຫາທ່ານແລ້ວຖືມັນຕາມປົກກະຕິ. ຕອນນີ້ທ່ານຈະໃຊ້ທ່າທາງສຳຜັດ SandFly ຕາມປົກກະຕິເພື່ອໄປຫາສ່ວນຕ່າງໆໄດ້. ປັດຂວາເພື່ອເບິ່ງຕົວເລືອກເພີ່ມເຕີມ.</string>
+  <string name="open_context_menu_announcement_tablet">ເມນູຕົວເລືອກເປີດ. ດຽວນີ້ທ່ານສາມາດໃຊ້ທ່າທາງ SandFly ປົກກະຕິເພື່ອນຳທາງ. ປັດຂວາເພື່ອເບິ່ງຕົວເລືອກເພີ່ມເຕີມ.</string>
   <string name="hold_six_fingers_announcement">%s\nວາງອຸປະກອນຂອງທ່ານນອນຮາບໄວ້ຢູ່ໂຕະ. ຈາກນັ້ນ, ແຕະໜ້າຈໍຄ້າງໄວ້ດ້ວຍນິ້ວກາງ 3 ນິ້ວໂດຍໃຊ້ມືແຕ່ລະຂ້າງໃນຕຳແໜ່ງທີ່ທ່ານພິມແລ້ວສະບາຍ.</string>
   <string name="hold_six_fingers_inactive_announcement">ວາງອຸປະກອນຂອງທ່ານໄວ້ໂຕະ. ຈາກນັ້ນ, ແຕະໜ້າຈໍຄ້າງໄວ້ດ້ວຍນິ້ວກາງ 3 ນິ້ວໂດຍໃຊ້ມືແຕ່ລະຂ້າງໃນຕຳແໜ່ງທີ່ທ່ານພິມແລ້ວສະບາຍ.</string>
-  <string name="finish_tutorial_announcement">ກຳລັງສະແດງແປ້ນພິມອັກສອນນູນ. ໝຸນໂທລະສັບຂອງທ່ານໃຫ້ໜ້າຈໍປິ່ນອອກຈາກຕົວທ່ານ. ໝຸນໂທລະສັບລວງນອນເປັນຕຳແໜ່ງລວງນອນ. ຈາກນັ້ນເລີ່ມການພິມ.</string>
+  <string name="finish_tutorial_announcement_phone">ກຳລັງສະແດງແປ້ນພິມອັກສອນນູນ. ໝຸນໂທລະສັບຂອງທ່ານໃຫ້ໜ້າຈໍປິ່ນອອກຈາກຕົວທ່ານ. ໝຸນໂທລະສັບລວງນອນເປັນຕຳແໜ່ງລວງນອນ. ຈາກນັ້ນເລີ່ມການພິມ.</string>
+  <string name="finish_tutorial_announcement_tablet">ກຳລັງສະແດງແປ້ນພິມອັກສອນນູນ.</string>
   <string name="perform_hide_keyboard_announcement">ເຊື່ອງແປ້ນພິມ</string>
   <string name="perform_switch_keyboard_announcement">ສະຫຼັບແປ້ນພິມ</string>
   <string name="perform_submit_text_announcement">ສົ່ງຂໍ້ມູນ</string>
@@ -262,4 +267,13 @@
     <plurals name="field_suggestions_announcement">
         <item quantity="other">%d ຄຳແນະນຳການຕື່ມອັດຕະໂນມັດ</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">ຄຳແນະນຳຄຳສັບ</string>
+    <string name="title_pref_braille_next_word_suggestions">ຄຳແນະນຳຄຳສັບຖັດໄປ</string>
+    <string name="title_pref_ignored_edges">ຂອບທີ່ບໍ່ສົນໃຈ</string>
+    <string name="title_pref_ignored_edge_top">ຂອບເທິງ</string>
+    <string name="title_pref_ignored_edge_bottom">ຂອບລຸ່ມ</string>
+    <string name="title_pref_ignored_edge_left">ຂອບຊ້າຍ</string>
+    <string name="title_pref_ignored_edge_right">ຂອບຂວາ</string>
+    <string name="value_ignored_edge_off">ປິດ</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> ຊມ</string>
 </resources>

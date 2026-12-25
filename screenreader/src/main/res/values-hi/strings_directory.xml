@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">इसके हिसाब से क्रम में लगाएं</string>
+    <string name="directory_sort_name">नाम, A से Z</string>
+    <string name="directory_sort_name_descending">नाम, Z से A</string>
+    <string name="directory_sort_added">सबसे नए जोड़े गए</string>
+    <string name="directory_sort_updated">हाल ही में अपडेट किए गए</string>
+    <string name="directory_sort_rating">सबसे ज़्यादा रेटिंग वाले</string>
+    <string name="directory_sort_downloads">सबसे ज़्यादा डाउनलोड किए गए</string>
+    <string name="directory_category">कैटगरी</string>
+    <string name="directory_category_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> की कैटगरी</string>
+    <string name="directory_category_all">सभी कैटगरी</string>
+    <string name="directory_category_none">कोई कैटगरी नहीं</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> आइटम</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> आइटम</item>
+    </plurals>
+    <string name="directory_category_value">कैटगरी: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">कैटगरी चुनें</string>
+    <string name="directory_no_categories">कोई कैटगरी नहीं</string>
+    <string name="directory_error_category">यह कैटगरी इस तरह के आइटम के लिए उपलब्ध नहीं है.</string>
+</resources>

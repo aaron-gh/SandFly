@@ -413,4 +413,5 @@
     <string name="notification_stream_notification">දැනුම්දීම් හඬ පරිමාව</string>
     <string name="notification_stream_alarm">එලාම් හඬ පරිමාව</string>
     <string name="notification_history_tile_label">දැනුම්දීම් ඉතිහාසය</string>
+    <string name="notification_summary_lock_screen_title">තිරය ක්‍රියාත්මක වන විට අගුළු තිරයේ දැනුම්දීම් කියවන්න</string>
 </resources>

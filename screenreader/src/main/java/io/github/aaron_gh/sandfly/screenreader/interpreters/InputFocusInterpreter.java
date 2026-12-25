@@ -17,16 +17,22 @@
 package io.github.aaron_gh.sandfly.screenreader.interpreters;
 
 import static android.view.accessibility.AccessibilityNodeInfo.FOCUS_INPUT;
+import static io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker.INPUT_MODE_TOUCH;
 
+import android.os.SystemClock;
 import android.view.accessibility.AccessibilityEvent;
+import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.actor.AutoScrollActor;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForScreenStateChange;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.LiftToActivate;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenState;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenStateMonitor.ScreenStateChangeListener;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord;
 import io.github.aaron_gh.sandfly.screenreader.overview.SplitScreen;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
@@ -71,6 +77,30 @@ public class InputFocusInterpreter
 
   public static void setLastKeyDownTime(long eventTime) {
     lastKeyDownTime = eventTime;
+  }
+
+  /** List in which SandFly selected a row to scroll it, and when, in uptime milliseconds. */
+  private static volatile @Nullable AccessibilityNodeInfoCompat ownSelectionList;
+
+  private static volatile long ownSelectionTime = 0;
+
+  /**
+   * Records that SandFly selects a row of {@code list} to scroll it. Selection events from that
+   * list for {@link #INPUT_FOCUS_ACTION_TIMEOUT} ms don't move accessibility focus.
+   */
+  public static void noteOwnSelection(AccessibilityNodeInfoCompat list) {
+    ownSelectionList = list;
+    ownSelectionTime = SystemClock.uptimeMillis();
+  }
+
+  private static boolean isOwnSelection(
+      AccessibilityEvent event, AccessibilityNodeInfoCompat selected) {
+    AccessibilityNodeInfoCompat list = ownSelectionList;
+    long timeDiff = event.getEventTime() - ownSelectionTime;
+    return list != null
+        && timeDiff >= 0L
+        && timeDiff < INPUT_FOCUS_ACTION_TIMEOUT
+        && (selected.equals(list) || AccessibilityNodeInfoUtils.hasAncestor(selected, list));
   }
 
   /** Listens to target view changes. */
@@ -319,8 +349,63 @@ public class InputFocusInterpreter
     if (selectedNode != null
         && AccessibilityNodeInfoUtils.shouldFocusNode(selectedNode)
         && followsInputFocus(event)) {
+      // Selected items can report a scroll-induced selection late, just like input focus.
+      // Keep navigation that already placed focus after this event was generated.
+      if (isOwnSelection(event, selectedNode)) {
+        LogUtils.d(TAG, "Ignore TYPE_VIEW_SELECTED event from a row SandFly selected to scroll.");
+        return;
+      }
+      if (selectionSuperseded(event, selectedNode)) {
+        LogUtils.d(TAG, "Ignore TYPE_VIEW_SELECTED event superseded by a swipe in the same list.");
+        return;
+      }
       targetViewChangeListener.onViewTargeted(eventId, event, selectedNode);
     }
+  }
+
+  private boolean selectionSuperseded(
+      AccessibilityEvent event, AccessibilityNodeInfoCompat selected) {
+    if (actorState == null
+        || actorState.getFocusHistory() == null || actorState.getScrollerState() == null) {
+      return false;
+    }
+    FocusActionRecord move = actorState.getFocusHistory().getLastFocusActionRecord();
+    if (move == null) {
+      return false;
+    }
+    AutoScrollActor.StateReader scrolls = actorState.getScrollerState();
+    return selectionSuperseded(event.getEventTime(), selected, lastKeyDownTime, move, scrolls.get())
+        || selectionSuperseded(event.getEventTime(), selected, lastKeyDownTime, move,
+            scrolls.getFinishedScrollActionRecord());
+  }
+
+  @VisibleForTesting
+  static boolean selectionSuperseded(
+      long eventTime,
+      AccessibilityNodeInfoCompat selected,
+      long keyTime,
+      FocusActionRecord move,
+      @Nullable ScrollActionRecord scroll) {
+    if (scroll == null || scroll.userAction != ScrollActionRecord.ACTION_AUTO_SCROLL
+        || selected.isFocused() || selected.isEditable()
+        || eventTime < scroll.autoScrolledTime
+        || eventTime - scroll.autoScrolledTime >= INPUT_FOCUS_ACTION_TIMEOUT
+        || keyTime >= scroll.autoScrolledTime || move.getActionTime() <= eventTime) {
+      return false;
+    }
+    FocusActionInfo info = move.getExtraInfo();
+    if (info.sourceAction != FocusActionInfo.LOGICAL_NAVIGATION
+        || info.navigationAction == null
+        || info.navigationAction.actionType != NavigationAction.DIRECTIONAL_NAVIGATION
+        || info.navigationAction.inputMode != INPUT_MODE_TOUCH) {
+      return false;
+    }
+    AccessibilityNodeInfoCompat focused = move.getFocusedNode();
+    AccessibilityNodeInfoCompat list = scroll.getScrolledNode();
+    return list != null && !focused.equals(selected)
+        && focused.getWindowId() == selected.getWindowId()
+        && AccessibilityNodeInfoUtils.hasAncestor(selected, list)
+        && AccessibilityNodeInfoUtils.hasAncestor(focused, list);
   }
 
   /** Gets the source selected item from the AdapterView. */

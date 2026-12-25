@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Ne pas utiliser</string>
   <string name="next_keyboard">Clavier suivant</string>
   <string name="braille_tutorial_title">Tutoriel pour le clavier braille</string>
-  <string name="tutorial_intro_description">Avec le clavier braille, vous pouvez toucher votre écran pour entrer des caractères braille à six points.\n\nVous utilisez le clavier braille anglais unifié. Pour changer la langue d\'entrée, revenez aux paramètres de SandFly.\n\nPour écrire en braille, vous devez tenir et utiliser votre téléphone différemment.</string>
+  <string name="tutorial_intro_description_phone">Avec le clavier braille, vous pouvez toucher votre écran pour entrer des caractères braille à six points.\n\nVous utilisez le clavier braille anglais unifié. Pour changer la langue d\'entrée, revenez aux paramètres de SandFly.\n\nPour écrire en braille, vous devez tenir et utiliser votre téléphone différemment.</string>
+  <string name="tutorial_intro_description_tablet">Le clavier braille vous permet de saisir du braille à six points en appuyant sur l’écran.\n\nVous utilisez le braille anglais unifié. Pour changer de langue de saisie, accédez aux paramètres de SandFly.</string>
   <string name="next_step">Suivant</string>
   <string name="leave_keyboard">Quitter le clavier braille</string>
   <string name="hold_six_fingers_description">Vous ne pourrez pas utiliser les gestes SandFly habituels avec le clavier braille.\n\nPour commencer, configurez la position des six points utilisés lorsque vous écrivez en braille.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">À partir de maintenant, vous ne pourrez plus utiliser les gestes habituels de SandFly. SandFly ne peut pas être utilisé en même temps que le clavier braille.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">En premier, tournez votre téléphone avec l\'écran orienté du côté opposé à vous.\n\nEnsuite, tournez le téléphone à l\'horizontale en position paysage. Vos mains doivent tenir le téléphone par ses côtés courts. Vous devez tenir l\'extrémité avec le port USB à l\'aide de votre main droite. Utilisez le pouce et l\'auriculaire pour tenir le téléphone et laissez reposer vos trois doigts médians sur l\'écran.\n\nQuand vous êtes prêt, touchez deux fois l\'écran pour continuer.\n\nPour quitter le clavier braille, balayez l\'écran vers le bas avec trois doigts. Cela vous fait revenir à votre clavier initial.</string>
   <string name="rotate_orientation_continue_announcement">Votre téléphone est en position verticale. Pour continuer, faites tourner votre téléphone à l\'horizontale de sorte que le côté long soit situé en bas. Ensuite, tournez l\'écran du côté opposé à vous. Quand vous êtes prêt, touchez deux fois l\'écran pour continuer.</string>
-  <string name="type_letter_a_announcement">Gardez l\'écran tourné du côté opposé à vous. Tenez votre téléphone à deux mains par ses côtés courts, de sorte que les trois doigts médians de chaque main puissent toucher l\'écran.\n\nVotre index gauche doit être sur le point 1. Maintenant, touchez le point 1 pour entrer la lettre « A ».</string>
+  <string name="type_letter_a_announcement_phone">Gardez l\'écran tourné du côté opposé à vous. Tenez votre téléphone à deux mains par ses côtés courts, de sorte que les trois doigts médians de chaque main puissent toucher l\'écran.\n\nVotre index gauche doit être sur le point 1. Maintenant, touchez le point 1 pour entrer la lettre « A ».</string>
+  <string name="type_letter_a_announcement_tablet">Votre index gauche doit être sur le point 1. Appuyez maintenant sur le point 1 pour saisir la lettre « A ».</string>
   <string name="type_letter_a_inactive_announcement">Touchez le point 1 avec votre index gauche pour entrer « A »</string>
   <string name="type_letter_inactive_announcement">Touchez %1$s pour entrer la lettre %2$s</string>
   <string name="swipe_left_announcement">Pour supprimer une lettre, balayez l\'écran vers la gauche. Essayez-le maintenant.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Masquer le clavier. Habituellement, cette action va masquer le clavier. Le clavier braille reste ouvert parce que vous êtes toujours dans le tutoriel.</string>
   <string name="swipe_down_3_fingers_announcement">Pour passer à votre autre clavier, balayez l\'écran vers le bas avec trois doigts. Essayez-le maintenant.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Clavier suivant. Habituellement, cette action va vous faire passer au clavier suivant. Cette fois-ci, vous restez avec le clavier braille parce que vous êtes toujours dans le tutoriel.</string>
-  <string name="swipe_up_3_fingers_announcement">Vous pouvez également écrire en mode À plat en plaçant votre téléphone à plat sur une table. Pour terminer le tutoriel, balayez l\'écran vers le haut avec trois doigts, puis accédez à l\'option « Terminer le tutoriel ».</string>
-  <string name="open_context_menu_announcement">Le menu des options est ouvert. Retournez de nouveau votre téléphone pour que l\'écran soit face à vous et tenez-le normalement. Vous pouvez maintenant utiliser les gestes SandFly ordinaires pour naviguer. Balayez l\'écran vers la droite pour afficher plus d\'options.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Vous pouvez également écrire en mode À plat en plaçant votre téléphone à plat sur une table. Pour terminer le tutoriel, balayez l\'écran vers le haut avec trois doigts, puis accédez à l\'option « Terminer le tutoriel ».</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Pour terminer le tutoriel, balayez l’écran vers le haut avec trois doigts et trouvez l’option permettant de terminer le tutoriel</string>
+  <string name="open_context_menu_announcement_phone">Le menu des options est ouvert. Retournez de nouveau votre téléphone pour que l\'écran soit face à vous et tenez-le normalement. Vous pouvez maintenant utiliser les gestes SandFly ordinaires pour naviguer. Balayez l\'écran vers la droite pour afficher plus d\'options.</string>
+  <string name="open_context_menu_announcement_tablet">Le menu des options est ouvert. Vous pouvez maintenant naviguer avec les gestes SandFly habituels. Balayez l’écran vers la droite pour afficher d’autres options.</string>
   <string name="hold_six_fingers_announcement">%s\nPlacez votre appareil à plat sur une table. Ensuite, maintenez sur l\'écran les trois doigts du milieu de chaque main, dans une position suffisamment confortable pour écrire.</string>
   <string name="hold_six_fingers_inactive_announcement">Placez votre appareil à plat sur une table. Ensuite, maintenez sur l\'écran les trois doigts du milieu de chaque main, dans une position suffisamment confortable pour écrire.</string>
-  <string name="finish_tutorial_announcement">Clavier braille affiché. Retournez votre téléphone pour que l\'écran soit face à l\'extérieur. Faites pivoter le téléphone à l\'horizontale en position paysage. Ensuite, commencez à écrire.</string>
+  <string name="finish_tutorial_announcement_phone">Clavier braille affiché. Retournez votre téléphone pour que l\'écran soit face à l\'extérieur. Faites pivoter le téléphone à l\'horizontale en position paysage. Ensuite, commencez à écrire.</string>
+  <string name="finish_tutorial_announcement_tablet">Affichage du clavier braille.</string>
   <string name="perform_hide_keyboard_announcement">Masquer le clavier</string>
   <string name="perform_switch_keyboard_announcement">Changer de clavier</string>
   <string name="perform_submit_text_announcement">Envoyer du texte</string>
@@ -264,4 +269,13 @@
         <item quantity="other">%d suggestions de saisie automatique</item>
         <item quantity="many">%d suggestions de saisie automatique</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Suggestions de mots</string>
+    <string name="title_pref_braille_next_word_suggestions">Suggestions du mot suivant</string>
+    <string name="title_pref_ignored_edges">Bords ignorés</string>
+    <string name="title_pref_ignored_edge_top">Bord supérieur</string>
+    <string name="title_pref_ignored_edge_bottom">Bord inférieur</string>
+    <string name="title_pref_ignored_edge_left">Bord gauche</string>
+    <string name="title_pref_ignored_edge_right">Bord droit</string>
+    <string name="value_ignored_edge_off">Désactivé</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

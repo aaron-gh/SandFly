@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">দ্ৰুত কাৰ্যৰ নিৰ্দেশ বাছনি কৰক</string>
     <string name="command_no_quick_tasks">দ্ৰুত কাৰ্যৰ কোনো নিৰ্দেশ নাই</string>
     <string name="command_remove_quick_task">দ্ৰুত কাৰ্যৰ পৰা আঁতৰাওক</string>
+    <string name="commands_category_item_swipes">বস্তুত ছোৱাইপ</string>
+    <string name="shortcut_add_macro_for_app">এই এপৰ বাবে মেক্ৰ’ যোগ দিয়ক</string>
+    <string name="title_pref_item_gestures">বস্তুত আঙুলিৰ স্পৰ্শৰে নিৰ্দেশ</string>
+    <string name="title_pref_gesture_order">আঙুলিৰ স্পৰ্শৰে নিৰ্দেশৰ ক্ৰম</string>
+    <string name="shortcut_item_gestures_for_item">এই বস্তুৰ বাবে আঙুলিৰ স্পৰ্শৰে নিৰ্দেশ</string>
+    <string name="item_gestures_add_rule">নিয়ম যোগ দিয়ক</string>
+    <string name="item_gestures_applies_when">প্ৰযোজ্য হয় যেতিয়া</string>
+    <string name="item_gestures_delete_rule">নিয়ম মচক</string>
+    <string name="item_gestures_new_name">নিয়ম <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">এইদৰে দেখুৱাওক</string>
+    <string name="list_grid_columns_automatic">স্বয়ংক্ৰিয়</string>
 </resources>

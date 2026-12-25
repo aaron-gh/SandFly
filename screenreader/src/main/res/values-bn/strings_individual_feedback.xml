@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">স্ক্রিন দেখানো</string>
     <string name="individual_sound_full_charge">পুরো চার্জ</string>
     <string name="individual_sound_emoji">ইমোজি</string>
+    <string name="individual_sound_unlock">আনলক</string>
+    <string name="individual_vibration_braille_space_or_cursor">ব্রেইল কীবোর্ড: স্পেস বা কার্সার সরানো</string>
+    <string name="individual_vibration_braille_delete">ব্রেইল কীবোর্ড: অক্ষর মুছে ফেলা</string>
 </resources>

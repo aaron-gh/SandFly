@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">Сартаванне</string>
+    <string name="directory_sort_name">Назва, ад А да Я</string>
+    <string name="directory_sort_name_descending">Назва, ад Я да А</string>
+    <string name="directory_sort_added">Нядаўна дададзеныя</string>
+    <string name="directory_sort_updated">Нядаўна абноўленыя</string>
+    <string name="directory_sort_rating">З найвышэйшай ацэнкай</string>
+    <string name="directory_sort_downloads">Найбольш спампаваныя</string>
+    <string name="directory_category">Катэгорыя</string>
+    <string name="directory_category_of">Катэгорыя для <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_category_all">Усе катэгорыі</string>
+    <string name="directory_category_none">Без катэгорыі</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> элемент</item>
+        <item quantity="few"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> элементы</item>
+        <item quantity="many"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> элементаў</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> элемента</item>
+    </plurals>
+    <string name="directory_category_value">Катэгорыя: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">Выбраць катэгорыю</string>
+    <string name="directory_no_categories">Няма катэгорый</string>
+    <string name="directory_error_category">Гэта катэгорыя недаступная для такога віду элементаў.</string>
+</resources>

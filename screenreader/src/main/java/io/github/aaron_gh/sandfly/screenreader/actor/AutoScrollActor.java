@@ -30,6 +30,7 @@ import io.github.aaron_gh.sandfly.screenreader.Pipeline.SyntheticEvent;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.EnsureOnScreenSuccessChecker;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForLogicalNavigation;
 import io.github.aaron_gh.sandfly.screenreader.interpreters.AutoScrollInterpreter;
+import io.github.aaron_gh.sandfly.screenreader.interpreters.InputFocusInterpreter;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.DelayHandler;
@@ -245,6 +246,40 @@ public class AutoScrollActor {
         nodeCompat,
         actionNodeCompat,
         ScrollActionRecord.userActionToString(userAction));
+    return result;
+  }
+
+  /**
+   * Selects {@code row} of {@code list} and records it as an auto-scroll of {@code list}. A ListView
+   * outside touch mode moves its selected row to the top.
+   */
+  public boolean selectRow(
+      @Nullable AccessibilityNodeInfoCompat list,
+      @Nullable AccessibilityNodeInfoCompat row,
+      String scrollSource,
+      ScrollTimeout scrollTimeout,
+      int autoScrollAttempt,
+      EventId eventId) {
+    if (list == null || row == null) {
+      return false;
+    }
+    long currentTime = SystemClock.uptimeMillis();
+    InputFocusInterpreter.noteOwnSelection(list);
+    boolean result =
+        feedbackReturner.returnFeedback(
+            eventId, Feedback.nodeAction(row, AccessibilityNodeInfoCompat.ACTION_SELECT));
+    if (result) {
+      setScrollRecord(
+          ScrollActionRecord.ACTION_AUTO_SCROLL,
+          /* node= */ null,
+          list,
+          scrollSource,
+          currentTime,
+          scrollTimeout,
+          autoScrollAttempt,
+          /* autoScrollSuccessChecker= */ null);
+    }
+    LogUtils.d(TAG, "Perform ACTION_SELECT on a list row as a scroll: result=%s", result);
     return result;
   }
 

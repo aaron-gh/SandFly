@@ -187,4 +187,5 @@
     <string name="script_permission_files">Tiedostojen lukeminen, muuttaminen ja poistaminen jaetussa tallennustilassa</string>
     <string name="script_files_access">Tämä skripti tarvitsee SandFlylle oikeuden ”Pääsy kaikkiin tiedostoihin”.</string>
     <string name="script_files_access_java">Java-koodia suorittavat skriptit saavat myös tämän oikeuden: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">Ominaisuudet</string>
 </resources>

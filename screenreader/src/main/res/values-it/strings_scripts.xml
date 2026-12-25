@@ -149,6 +149,7 @@
     <string name="script_update_available"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="3.4">%2$s</xliff:g></string>
     <plurals name="scripts_updated">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> script aggiornato: <xliff:g id="names" example="WhatsApp messages">%2$s</xliff:g></item>
+        <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> script aggiornati: <xliff:g id="names" example="WhatsApp messages, YouTube actions">%2$s</xliff:g></item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> script aggiornati: <xliff:g id="names" example="WhatsApp messages, YouTube actions">%2$s</xliff:g></item>
     </plurals>
     <string name="scripts_updates_to_approve">Gli aggiornamenti sono elencati in “Aggiornamenti”</string>
@@ -187,4 +188,5 @@
     <string name="script_permission_files">Leggere, modificare ed eliminare file nella memoria condivisa</string>
     <string name="script_files_access">Questo script richiede “Accesso a tutti i file” per SandFly.</string>
     <string name="script_files_access_java">Anche gli script che eseguono codice Java ottengono questo accesso: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">Proprietà</string>
 </resources>

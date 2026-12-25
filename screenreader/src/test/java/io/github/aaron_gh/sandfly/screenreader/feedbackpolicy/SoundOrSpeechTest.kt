@@ -19,11 +19,38 @@ package io.github.aaron_gh.sandfly.screenreader.feedbackpolicy
 import io.github.aaron_gh.sandfly.screenreader.directtouch.FakeSharedPreferences
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
+import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.w3c.dom.Element
 
 class SoundOrSpeechTest {
+
+  @After
+  fun resetPlayable() {
+    SoundOrSpeech.setPlayable(null)
+  }
+
+  @Test
+  fun aSoundThatDoesNotPlayIsSpoken() {
+    val prefs = FakeSharedPreferences()
+    prefs.edit().putString(SoundOrSpeech.SCREEN_OFF.key, SoundOrSpeech.SOUND).apply()
+    assertFalse(SoundOrSpeech.SCREEN_OFF.speaks(prefs, 1))
+    SoundOrSpeech.setPlayable { it != 1 }
+    assertTrue(SoundOrSpeech.SCREEN_OFF.playsSound(prefs))
+    assertTrue(SoundOrSpeech.SCREEN_OFF.speaks(prefs, 1))
+    assertFalse(SoundOrSpeech.SCREEN_OFF.speaks(prefs, 2))
+  }
+
+  @Test
+  fun offStaysOffWhenTheSoundDoesNotPlay() {
+    SoundOrSpeech.setPlayable { false }
+    assertEquals(SoundOrSpeech.OFF, SoundOrSpeech.withFallback(SoundOrSpeech.OFF, 1))
+    assertEquals(SoundOrSpeech.SPEECH, SoundOrSpeech.withFallback(SoundOrSpeech.SPEECH, 1))
+    assertEquals(SoundOrSpeech.SPEECH, SoundOrSpeech.withFallback(SoundOrSpeech.SOUND, 1))
+  }
 
   @Test
   fun defaultsFollowTheOldSwitchDefaults() {

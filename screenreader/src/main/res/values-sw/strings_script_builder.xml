@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">Kila safu mlalo kama ile kilipo</string>
     <string name="script_builder_rule_for_item_choice">Kila kipengee kama kipengee kilichokaguliwa</string>
     <string name="script_builder_setting_command">Amri</string>
+    <string name="script_builder_recording_item_not_pressed">Kipengee cha kanuni hakikubonyezwa. Mibonyezo kabla yake hairekodiwi.</string>
+    <string name="script_builder_when_audio_connect">Kifaa cha sauti kinapounganishwa</string>
+    <string name="script_builder_when_audio_disconnect">Kifaa cha sauti kinapotenganishwa</string>
+    <string name="script_builder_when_audio_connect_value">Kifaa cha sauti kinapounganishwa: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Kifaa cha sauti kinapotenganishwa: %1$s</string>
+    <string name="script_builder_device_name">Jina la kifaa</string>
 </resources>

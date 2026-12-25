@@ -20,4 +20,5 @@
     <string name="update_install_canceled">Kemas kini dibatalkan</string>
     <string name="update_allow_install">Benarkan SandFly memasang apl, kemudian cuba kemas kini sekali lagi</string>
     <string name="update_download_failed">Tidak dapat memuat turun kemas kini</string>
+    <string name="title_pref_auto_install_updates">Pasang kemas kini secara automatik</string>
 </resources>

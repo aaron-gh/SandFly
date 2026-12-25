@@ -89,6 +89,7 @@ import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 import io.github.aaron_gh.sandfly.utils.SettingsUtils;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter;
 import io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter.EventInterpretation;
 import io.github.aaron_gh.sandfly.utils.input.WindowEventInterpreter.WindowEventHandler;
 import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
@@ -451,7 +452,7 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
       SplitScreenMenuProcessor.prepareSplitScreenMenu(service, pipeline, menu);
       menu.setTitle(service.getString(R.string.title_split_screen));
     } else if (menuId == EDITING) {
-      EditingMenuProcessor.prepareEditingMenu(service, menu);
+      EditingMenuProcessor.prepareEditingMenu(service, menu, currentNode);
       menu.setTitle(service.getString(R.string.title_editing_menu));
     } else if (menuId == TEXT_ENTITIES) {
       final AccessibilityNodeInfoCompat currentNode =
@@ -613,7 +614,32 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
                 }
               },
               RadialMenuController.DEFERRED_ACTION_DELAY_MS);
+    } else if (deferredAction.type == DeferredType.WINDOWS_STABLE) {
+      runWhenWindowsStableTimesOut(deferredAction);
     }
+  }
+
+  /**
+   * Runs {@code action} if it is still waiting for stable windows {@link
+   * #windowsStableTimeoutMs()} after the menu closed. Some launchers, such as Poco's, send no window
+   * event when the menu closes, and the action waited until a touch sent one (R1172).
+   */
+  @VisibleForTesting
+  void runWhenWindowsStableTimesOut(DeferredAction action) {
+    new Handler(Looper.getMainLooper())
+        .postDelayed(
+            () -> {
+              if (deferredAction == action) {
+                executeDeferredAction();
+              }
+            },
+            windowsStableTimeoutMs());
+  }
+
+  /** Twice the longest wait for windows to be stable after a window change. */
+  @VisibleForTesting
+  static long windowsStableTimeoutMs() {
+    return 2 * WindowEventInterpreter.getWindowChangeDelayMs();
   }
 
   private void openAlert(A11yAlertDialogWrapper.Builder builder, boolean isDimming) {

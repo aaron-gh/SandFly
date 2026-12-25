@@ -23,6 +23,7 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordSuggester
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.SpellChecker
+import java.util.Locale
 
 /**
  * The SandFly keyboard's spell checking for other ways of typing and reading text: proofreading
@@ -97,12 +98,19 @@ internal object SandFlySpelling {
     return (if (start < end) before.subSequence(start, end).toString() else null) to false
   }
 
-  /** Proofreading with the dictionary, in place of Android's spell checker. */
+  /**
+   * Proofreading with the dictionary, in place of Android's spell checker, and with Android's spell
+   * checker in the chosen language.
+   */
   class Proofreading(context: Context) : SpellChecker.LocalChecker {
     private val context = context.applicationContext
     private var lastText: String? = null
     private var lastSuggester: WordSuggester? = null
     private var lastResult: List<SpellChecker.Misspelling> = emptyList()
+
+    override fun language(): Locale? =
+      SpellingSettings.chosenLanguage(context, SharedPreferencesUtils.getSharedPreferences(context))
+        ?.locale
 
     override fun check(text: CharSequence): List<SpellChecker.Misspelling>? {
       if (text.length > MAX_TEXT) return null

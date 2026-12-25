@@ -16,6 +16,8 @@ Some features need a later version of Android, and some need Shizuku or root, wh
 
 SandFly is published as an APK file on the [SandFly releases page](https://github.com/aaron-gh/SandFly/releases/latest). `sandfly.apk` is for phones, tablets and TVs, and `sandfly-wear.apk` is for watches.
 
+Development builds and releases after 0.8.0 also have a smaller APK for each processor type (ABI): `sandfly-arm64-v8a.apk`, `sandfly-armeabi-v7a.apk` and `sandfly-x86_64.apk`, and `sandfly-wear-` followed by the same names for watches. Most phones use arm64-v8a. An APK for another ABI does not install.
+
 To install SandFly on a phone or tablet:
 
 1. On the phone, open the [latest release](https://github.com/aaron-gh/SandFly/releases/latest) in a browser.
@@ -30,7 +32,7 @@ Note: On Android 13 and later, Android can block accessibility services that wer
 
 #### Install from a computer {#getting-started-install-computer}
 
-The page [sandfly.dev/install](https://sandfly.dev/install) installs SandFly over a USB cable from Chrome or Edge on a computer, or from Chrome on another Android phone with a USB OTG adapter. It needs **USB debugging** on in **Developer options** on the phone; the page lists the steps. The page has these options:
+The page [sandfly.dev/install](https://sandfly.dev/install) installs SandFly over a USB cable from Chrome or Edge on a computer, or from Chrome on another Android phone with a USB OTG adapter. It needs **USB debugging** on in **Developer options** on the phone; the page lists the steps. The page is in the browser's language; to use another, choose it in **Language** and select **Change language**. The page has these options:
 
 - **Install SandFly**, with **Stable release** or **Development build**. On by default.
 - **Remove a newer installed version**: needed to change from a development build to the stable release. It deletes the settings and downloaded files of SandFly; to keep the settings, export them first. See [](#profiles-export).

@@ -317,7 +317,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">ההודעה הזו מוצגת בכל פעם שיש כתוביות</string>
   <string name="bd_usb_connect_dialog_title">‏צג הברייל מחובר ל-USB</string>
   <string name="bd_usb_connect_dialog_message">‏הסוללה של %s טוענת את צג הברייל.\n\nאם צריך לעבור ל-Bluetooth, יש לנתק את ה-USB או את מפצל ה-USB ולעבור להגדרות של SandFly &gt; \'צג ברייל\'.</string>
-  <string name="bd_device">טלפון</string>
+  <string name="bd_device_phone">טלפון</string>
+  <string name="bd_device_tablet">טאבלט</string>
   <string name="bd_battery_low_dialog_title">%s הסוללה חלשה</string>
   <string name="bd_battery_low_dialog_message">‏הסוללה של %s טוענת את צג הברייל.\n\nכדי לחסוך בצריכת הסוללה:\n\n
     1. עוברים להגדרות צג הברייל\n
@@ -347,4 +348,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">פלט ברייל במסך מושבת</string>
     <string name="pref_secondary_output_code_title">טבלת ברייל משנית</string>
     <string name="pref_secondary_output_code_none">ללא</string>
+    <string name="bd_preference_key_learning_mode_title">תרגול פקודות של צג הברייל</string>
+    <string name="bd_preference_key_learning_mode_summary_active">לימוד הפקודות שזמינות בצג הברייל שלך</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">כדי ללמוד פקודות, צריך לחבר צג ברייל</string>
+    <string name="bd_learning_mode_instructions">לוחצים על מקש בצג הברייל כדי לשמוע את הפעולה שלו. כדי לצאת, לוחצים על Control עם W או על Escape.</string>
+    <string name="bd_learning_mode_outro_message">היציאה ממצב הלמידה מתבצעת</string>
+    <string name="bd_learning_mode_no_display_found">לא נמצא צג, היציאה ממצב הלמידה מתבצעת. צריך לחבר צג ברייל ולהפעיל שוב את מצב הלמידה.</string>
+    <string name="display_access_channel">אפליקציות שמשתמשות בצג הברייל</string>
+    <string name="display_access_ask_title">לאפשר ל-<xliff:g id="app" example="LinDeck">%1$s</xliff:g> להשתמש בצג הברייל שלך?</string>
+    <string name="display_access_ask_text">SandFly ממשיך להשתמש בצג עד שתאשר.</string>
+    <string name="display_access_warning">בזמן ש-<xliff:g id="app" example="LinDeck">%1$s</xliff:g> משתמשת בצג הברייל, היא מקבלת כל מקש שנלחץ בצג, כולל מה שמקלידים, ומציגה בתאים מה שהיא בוחרת. SandFly לא משתמש בצג באותו זמן. יש לאשר רק אפליקציות מהימנות.</string>
+    <string name="display_access_allow">אישור</string>
+    <string name="display_access_deny">לא לאשר</string>
+    <string name="display_access_apps_title">אפליקציות שמשתמשות בצג הברייל</string>
+    <string name="display_access_apps_summary">אפליקציות שאישרת יכולות להשתמש בצג הברייל עם BRLTTY משלהן. בזמן שאפליקציה משתמשת בצג, SandFly לא משתמש בו, והאפליקציה מקבלת כל מקש שנלחץ בו.</string>
+    <string name="display_access_apps_none">אין אפליקציות שיכולות להשתמש בצג הברייל.</string>
+    <string name="pref_bd_math_code_title">קוד ברייל למתמטיקה</string>
+    <string name="pref_bd_latex_as_math_title">הצגת LaTeX כמתמטיקה</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB טכני</string>
+    <string name="pref_bd_following_items_title">הצגת הפריטים הבאים בצגים מרובי שורות</string>
+    <string name="pref_bd_graphic_area_title">האזור הגרפי של Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">טקסט</string>
+    <string name="pref_bd_graphic_area_focused_image_title">תמונה של הפריט שבמיקוד</string>
 </resources>

@@ -60,4 +60,11 @@
     <string name="ai_provider_siliconflow">SiliconFlow</string>
     <string name="ai_service_control_none">Ingen AI-tjänst konfigurerad</string>
     <string name="ai_service_control_one">Bara en AI-tjänst konfigurerad</string>
+    <string name="summary_pref_gemini_model_no_fallback">Automatisk: Gemini Flash</string>
+    <string name="title_pref_gemini_fallback_model">Reservmodell för Gemini</string>
+    <string name="summary_pref_gemini_fallback_model_automatic">Automatisk: Gemini Flash-Lite</string>
+    <string name="ai_service_error_with_code">AI-tjänsten kunde inte svara, fel <xliff:g id="http_status" example="400">%1$d</xliff:g>.</string>
+    <string name="ai_service_error_with_details">AI-tjänsten kunde inte svara, fel <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
+    <string name="title_pref_ai_answer_language">Språk för AI-svar</string>
+    <string name="ai_answer_language_source">Frågans eller textens språk</string>
 </resources>

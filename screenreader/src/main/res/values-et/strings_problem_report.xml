@@ -82,4 +82,10 @@
     <string name="report_notification_reply">Vastus: <xliff:g id="title" example="Focus skips a row">%1$s</xliff:g></string>
     <string name="report_notification_status"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>: <xliff:g id="status" example="Closed, completed">%2$s</xliff:g></string>
     <string name="title_pref_privacy_policy">Privaatsuseeskirjad</string>
+    <string name="title_pref_share_log">Jaga logi</string>
+    <string name="share_log_note">Logi võib sisaldada ekraanil olevat ja sisestatud teksti.</string>
+    <string name="share_log_preparing">Logi ettevalmistamine</string>
+    <string name="share_log_failed">Logi ei jagatud.</string>
+    <string name="problem_report_missing_title">Sisestage pealkiri.</string>
+    <string name="problem_report_missing_description">Sisestage kirjeldus.</string>
 </resources>

@@ -27,10 +27,12 @@
     <string name="macro_step_replace_value">Reemplazar texto por <xliff:g id="text" example="On my way">%1$s</xliff:g></string>
     <plurals name="macro_step_wait_seconds">
         <item quantity="one">Esperar <xliff:g id="count" example="1">%d</xliff:g> segundo</item>
+        <item quantity="many">Esperar <xliff:g id="count" example="1">%d</xliff:g> segundos</item>
         <item quantity="other">Esperar <xliff:g id="count" example="1">%d</xliff:g> segundos</item>
     </plurals>
     <plurals name="macro_step_wait_milliseconds">
         <item quantity="one">Esperar <xliff:g id="count" example="1">%d</xliff:g> milisegundo</item>
+        <item quantity="many">Esperar <xliff:g id="count" example="1">%d</xliff:g> milisegundos</item>
         <item quantity="other">Esperar <xliff:g id="count" example="1">%d</xliff:g> milisegundos</item>
     </plurals>
     <string name="macro_step_unavailable">No disponible</string>
@@ -57,6 +59,7 @@
     <string name="macro_step_wait_until_value">Esperar hasta que <xliff:g id="condition" example="Item on screen: Send">%1$s</xliff:g></string>
     <plurals name="macro_step_repeat_value">
         <item quantity="one">Repetir <xliff:g id="count" example="1">%d</xliff:g> vez</item>
+        <item quantity="many">Repetir <xliff:g id="count" example="1">%d</xliff:g> veces</item>
         <item quantity="other">Repetir <xliff:g id="count" example="1">%d</xliff:g> veces</item>
     </plurals>
     <string name="macro_times">Veces</string>
@@ -141,6 +144,7 @@
     <string name="macro_do_set_value">Establecer valor</string>
     <string name="macro_do_fetch">Descargar vínculo</string>
     <string name="macro_do_translate">Traducir texto</string>
+    <string name="macro_do_ask_ai">Preguntar a la IA</string>
     <string name="macro_do_value">%1$s: %2$s</string>
     <string name="macro_do_into_value">%1$s: %2$s, en %3$s</string>
     <string name="macro_do_vibrate_value">Vibrar %1$d ms</string>
@@ -218,8 +222,16 @@
     <string name="macro_all_apps">Todas las apps</string>
     <string name="macro_add_app">Agregar app</string>
     <string name="macro_apps">Apps</string>
+    <string name="macro_add_folder">Agregar carpeta</string>
+    <string name="macro_folders">Carpetas</string>
+    <string name="macro_folder">Carpeta</string>
+    <string name="macro_no_folder">Sin carpeta</string>
+    <string name="macro_delete_folder">Eliminar carpeta</string>
+    <string name="macro_folder_menu_show_as">Mostrar el menú como</string>
+    <string name="macro_delete_folder_confirm">¿Quieres eliminar la carpeta <xliff:g id="name" example="Messages">%1$s</xliff:g>? Sus macros saldrán de ella.</string>
     <string name="macro_in_actions">Mostrar en Acciones</string>
     <string name="macro_in_actions_only_when">Mostrar en Acciones solo si</string>
+    <string name="macro_silent_stop">Detener sin aviso si No encontrado o Tiempo agotado</string>
     <string name="macro_not_in_app">No se ejecutó la macro. Solo se ejecuta en <xliff:g id="app" example="WhatsApp">%1$s</xliff:g></string>
     <plurals name="macro_count">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> macro</item>
@@ -235,6 +247,12 @@
     <string name="macro_recorded_too_many">No se agregó. Una macro tiene como máximo <xliff:g id="count" example="200">%1$d</xliff:g> pasos.</string>
     <string name="macro_recorded_name">Grabada el <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">Lista en pantalla</string>
+    <string name="macro_folders_full">No se agregó: hay <xliff:g id="count" example="1000">%1$d</xliff:g> carpetas</string>
+    <string name="macro_folder_command">Carpeta de macros <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Carpeta de macros <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Ejecutar al conectarse un dispositivo de audio</string>
+    <string name="macro_on_disconnect">Ejecutar al desconectarse un dispositivo de audio</string>
+    <string name="macro_value_audio">Dispositivos de audio conectados</string>
     <string name="macro_insert_value">Insertar valor</string>
     <string name="macro_value_clipboard">Portapapeles</string>
 </resources>

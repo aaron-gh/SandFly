@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">இது உள்ள வரிசையைப் போன்ற ஒவ்வொரு வரிசையும்</string>
     <string name="script_builder_rule_for_item_choice">சரிபார்த்த உருப்படியைப் போன்ற ஒவ்வொரு உருப்படியும்</string>
     <string name="script_builder_setting_command">கட்டளை</string>
+    <string name="script_builder_recording_item_not_pressed">விதியின் உருப்படி அழுத்தப்படவில்லை. அதற்கு முந்தைய அழுத்தங்கள் பதிவுசெய்யப்படவில்லை.</string>
+    <string name="script_builder_when_audio_connect">ஆடியோ சாதனம் இணைக்கப்படும்போது</string>
+    <string name="script_builder_when_audio_disconnect">ஆடியோ சாதனம் துண்டிக்கப்படும்போது</string>
+    <string name="script_builder_when_audio_connect_value">ஆடியோ சாதனம் இணைக்கப்படும்போது: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">ஆடியோ சாதனம் துண்டிக்கப்படும்போது: %1$s</string>
+    <string name="script_builder_device_name">சாதனத்தின் பெயர்</string>
 </resources>

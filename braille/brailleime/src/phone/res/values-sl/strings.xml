@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Ne uporabi</string>
   <string name="next_keyboard">Naslednja tipkovnica</string>
   <string name="braille_tutorial_title">Vadnica za braillovo tipkovnico</string>
-  <string name="tutorial_intro_description">Z braillovo tipkovnico lahko z dotikanjem zaslona vnašate braillovo pisavo s šestimi pikami.\n\nUporabljate poenoteno angleško braillovo pisavo. Če želite preklopiti jezik vnašanja, odprite nastavitve funkcije SandFly.\n\nČe želite pisati v braillovi pisavi, morate telefon držati in uporabljati drugače.</string>
+  <string name="tutorial_intro_description_phone">Z braillovo tipkovnico lahko z dotikanjem zaslona vnašate braillovo pisavo s šestimi pikami.\n\nUporabljate poenoteno angleško braillovo pisavo. Če želite preklopiti jezik vnašanja, odprite nastavitve funkcije SandFly.\n\nČe želite pisati v braillovi pisavi, morate telefon držati in uporabljati drugače.</string>
+  <string name="tutorial_intro_description_tablet">Z braillovo tipkovnico se lahko dotaknete zaslona, da vnesete 6-točkovno braillovo pisavo.\n\nUporabljate enotno angleško braillovo pisavo. Če želite preklopiti jezik vnosa, pojdite na nastavitve SandFly.</string>
   <string name="next_step">Naprej</string>
   <string name="leave_keyboard">Zapusti braillovo tipkovnico</string>
   <string name="hold_six_fingers_description">Na braillovi tipkovnici ne boste mogli uporabljati običajnih potez za SandFly.\n\nZa začetek nastavite položaje šestih pik braillove pisave za vnašanje.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Zdaj ne boste mogli uporabljati običajnih potez za SandFly. Funkcija SandFly ni na voljo med uporabo braillove tipkovnice.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Najprej obrnite telefon tako, da bo zaslon obrnjen stran od vas.\n\nNato telefon zasukajte v ležeči položaj. Z rokama morate držati krajša konca telefona. Z desno roko morate držati konec z vrati USB. Sredinske tri prste položite na zaslon, z mezincem in palcem pa podpirajte telefon.\n\nKo boste pripravljeni, se za nadaljevanje dvakrat dotaknite zaslona.\n\nČe želite zapreti braillovo tipkovnico, povlecite navzdol proti tlom s tremi prsti. S tem boste preklopili na prvotno tipkovnico.</string>
   <string name="rotate_orientation_continue_announcement">Telefon je v pokončnem položaju. Če želite nadaljevati, ga zasukajte v ležeči položaj, tako da bo daljša stran na dnu. Nato obrnite zaslon stran od sebe. Ko boste pripravljeni, se za nadaljevanje dvakrat dotaknite zaslona.</string>
-  <string name="type_letter_a_announcement">Zaslon naj bo obrnjen stran od vas. Krajša konca telefona držite z obema rokama, tako da se boste lahko s sredinskimi tremi prsti vsake roke dotikali zaslona.\n\nLevi kazalec mora biti na piki 1. Nato se dotaknite pike 1, da natipkate črko »A«.</string>
+  <string name="type_letter_a_announcement_phone">Zaslon naj bo obrnjen stran od vas. Krajša konca telefona držite z obema rokama, tako da se boste lahko s sredinskimi tremi prsti vsake roke dotikali zaslona.\n\nLevi kazalec mora biti na piki 1. Nato se dotaknite pike 1, da natipkate črko »A«.</string>
+  <string name="type_letter_a_announcement_tablet">Vaš levi kazalec mora biti na točki 1. Zdaj se dotaknite točke 1, da vnesete črko »A«.</string>
   <string name="type_letter_a_inactive_announcement">Z levim kazalcem se dotaknite pike 1, da natipkate črko »A«</string>
   <string name="type_letter_inactive_announcement">Dotaknite se pike %1$s, da natipkate črko %2$s</string>
   <string name="swipe_left_announcement">Če želite izbrisati črko, povlecite v levo. Preizkusite.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Skrivanje tipkovnice. S tem boste običajno skrili tipkovnico. Braillova tipkovnica bo ostala odprta, ker ste še vedno v vadnici.</string>
   <string name="swipe_down_3_fingers_announcement">Če želite preklopiti na drugo tipkovnico, povlecite navzdol s tremi prsti. Preizkusite.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Naslednja tipkovnica. S tem boste običajno preklopili na naslednjo tipkovnico. Tokrat boste ostali v braillovi tipkovnici, ker ste še vedno v vadnici.</string>
-  <string name="swipe_up_3_fingers_announcement">Vnašate lahko tudi v namiznem načinu, če telefon položite plosko na mizo. Če želite dokončati vadnico, s tremi prsti povlecite navzgor in poiščite možnost za dokončanje vadnice.</string>
-  <string name="open_context_menu_announcement">Meni z možnostmi je odprt. Telefon obrnite tako, da bo zaslon obrnjen proti vam, in ga držite kot običajno. Zdaj se lahko premikate z običajnimi potezami za SandFly. Povlecite v desno, da prikažete več možnosti.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Vnašate lahko tudi v namiznem načinu, če telefon položite plosko na mizo. Če želite dokončati vadnico, s tremi prsti povlecite navzgor in poiščite možnost za dokončanje vadnice.</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Če želite končati vadnico, povlecite navzgor s 3 prsti in poiščite možnost dokončanja vadnice</string>
+  <string name="open_context_menu_announcement_phone">Meni z možnostmi je odprt. Telefon obrnite tako, da bo zaslon obrnjen proti vam, in ga držite kot običajno. Zdaj se lahko premikate z običajnimi potezami za SandFly. Povlecite v desno, da prikažete več možnosti.</string>
+  <string name="open_context_menu_announcement_tablet">Meni z možnostmi je odprt. Zdaj lahko za navigacijo uporabljate običajne poteze SandFly. Povlecite desno, da vidite več možnosti.</string>
   <string name="hold_six_fingers_announcement">%s\nNapravo položite plosko na mizo. Nato na zaslonu pridržite srednje tri prste obeh rok tako, da vam bo med vnašanjem udobno.</string>
   <string name="hold_six_fingers_inactive_announcement">Napravo položite plosko na mizo. Nato na zaslonu pridržite srednje tri prste obeh rok tako, da vam bo med vnašanjem udobno.</string>
-  <string name="finish_tutorial_announcement">Prikaz braillove tipkovnice. Telefon obrnite tako, da bo zaslon obrnjen stran od vas. Telefon zasukajte v ležeči položaj. Nato začnite vnašati.</string>
+  <string name="finish_tutorial_announcement_phone">Prikaz braillove tipkovnice. Telefon obrnite tako, da bo zaslon obrnjen stran od vas. Telefon zasukajte v ležeči položaj. Nato začnite vnašati.</string>
+  <string name="finish_tutorial_announcement_tablet">Prikaz braillove tipkovnice.</string>
   <string name="perform_hide_keyboard_announcement">Skrij tipkovnico</string>
   <string name="perform_switch_keyboard_announcement">Preklop tipkovnice</string>
   <string name="perform_submit_text_announcement">Pošiljanje besedila</string>
@@ -265,4 +270,13 @@
         <item quantity="few">%d predlogi za samodokončanje</item>
         <item quantity="other">%d predlogov za samodokončanje</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Predlogi besed</string>
+    <string name="title_pref_braille_next_word_suggestions">Predlogi naslednje besede</string>
+    <string name="title_pref_ignored_edges">Prezrti robovi</string>
+    <string name="title_pref_ignored_edge_top">Zgornji rob</string>
+    <string name="title_pref_ignored_edge_bottom">Spodnji rob</string>
+    <string name="title_pref_ignored_edge_left">Levi rob</string>
+    <string name="title_pref_ignored_edge_right">Desni rob</string>
+    <string name="value_ignored_edge_off">Izklopljeno</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

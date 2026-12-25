@@ -9,6 +9,7 @@
     <string name="value_lock_touch_screen_on">Al encenderse la pantalla</string>
     <string name="value_lock_touch_lock_screen">En la pantalla de bloqueo</string>
     <string name="value_lock_touch_proximity">Mientras el sensor de proximidad está tapado</string>
+    <string name="value_lock_touch_proximity_in_call">Mientras el sensor de proximidad esté cubierto durante una llamada</string>
     <string name="title_pref_locked_touch_feedback">Toques con la pantalla táctil bloqueada</string>
     <string name="value_locked_touch_nothing">Nada</string>
     <string name="value_locked_touch_sound">Sonido</string>

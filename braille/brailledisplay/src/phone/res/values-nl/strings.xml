@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Dit bericht altijd tonen als ondertiteling beschikbaar is</string>
   <string name="bd_usb_connect_dialog_title">Brailleleesregel aangesloten op USB-poort</string>
   <string name="bd_usb_connect_dialog_message">De batterij van je %s laadt je brailleleesregel op.\n\nAls je moet overschakelen naar bluetooth, koppel je je USB-poort of USB-hub los en ga je naar Instellingen voor SandFly &gt; Brailleleesregel.</string>
-  <string name="bd_device">telefoon</string>
+  <string name="bd_device_phone">telefoon</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">Batterij van %s bijna leeg</string>
   <string name="bd_battery_low_dialog_message">De batterij van je %s laadt je brailleleesregel op.\n\nZo spaar je de batterij:\n\n
 1. Ga naar de instellingen van je brailleleesregel.\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Braille-uitvoer op scherm uit</string>
     <string name="pref_secondary_output_code_title">Secundaire brailletabel</string>
     <string name="pref_secondary_output_code_none">Geen</string>
+    <string name="bd_preference_key_learning_mode_title">Opdrachten voor brailleleesregel oefenen</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Leer de opdrachten die op je brailleleesregel beschikbaar zijn</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Verbind een brailleleesregel om opdrachten te leren</string>
+    <string name="bd_learning_mode_instructions">Druk op een toets van de brailleleesregel om de functie ervan te leren. Druk op Ctrl + W of Escape om af te sluiten.</string>
+    <string name="bd_learning_mode_outro_message">Leermodus wordt gestopt</string>
+    <string name="bd_learning_mode_no_display_found">Geen leesregel gevonden, leermodus wordt gestopt. Verbind een brailleleesregel en start de leermodus opnieuw.</string>
+    <string name="display_access_channel">Apps die de brailleleesregel gebruiken</string>
+    <string name="display_access_ask_title"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> toestaan je brailleleesregel te gebruiken?</string>
+    <string name="display_access_ask_text">SandFly houdt de leesregel tot je toestemming geeft.</string>
+    <string name="display_access_warning">Terwijl <xliff:g id="app" example="LinDeck">%1$s</xliff:g> de brailleleesregel gebruikt, ontvangt de app elke toets die op de leesregel wordt ingedrukt, ook wat je typt, en toont de app wat hij wil op de cellen. SandFly gebruikt de leesregel dan niet. Sta alleen apps toe die je vertrouwt.</string>
+    <string name="display_access_allow">Toestaan</string>
+    <string name="display_access_deny">Niet toestaan</string>
+    <string name="display_access_apps_title">Apps die de brailleleesregel gebruiken</string>
+    <string name="display_access_apps_summary">Apps die je toestaat, kunnen de brailleleesregel gebruiken met hun eigen BRLTTY. Terwijl een app dat doet, gebruikt SandFly de leesregel niet en ontvangt de app elke toets die erop wordt ingedrukt.</string>
+    <string name="display_access_apps_none">Geen apps kunnen de brailleleesregel gebruiken.</string>
+    <string name="pref_bd_math_code_title">Braillecode voor wiskunde</string>
+    <string name="pref_bd_latex_as_math_title">LaTeX als wiskunde tonen</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB technisch</string>
+    <string name="pref_bd_following_items_title">Volgende items tonen op leesregels met meerdere regels</string>
+    <string name="pref_bd_graphic_area_title">Grafisch gebied van Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Tekst</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Afbeelding van gefocust item</string>
 </resources>

@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">แสดงข้อความนี้เสมอเมื่อมีคําบรรยาย</string>
   <string name="bd_usb_connect_dialog_title">จอแสดงผลอักษรเบรลล์เชื่อมต่อกับ USB แล้ว</string>
   <string name="bd_usb_connect_dialog_message">แบตเตอรี่ของ %s กำลังชาร์จจอแสดงผลอักษรเบรลล์\n\nหากคุณต้องการเปลี่ยนไปใช้บลูทูธ ให้ยกเลิกการเชื่อมต่อ USB หรือฮับ USB แล้วไปที่การตั้งค่า SandFly &gt; จอแสดงผลอักษรเบรลล์</string>
-  <string name="bd_device">โทรศัพท์</string>
+  <string name="bd_device_phone">โทรศัพท์</string>
+  <string name="bd_device_tablet">แท็บเล็ต</string>
   <string name="bd_battery_low_dialog_title">%s แบตเตอรี่ต่ำ</string>
   <string name="bd_battery_low_dialog_message">แบตเตอรี่ของ %s กำลังชาร์จจอแสดงผลอักษรเบรลล์\n\nหากต้องการประหยัดแบตเตอรี่ ให้ดำเนินการดังนี้\n\n
     1. ไปที่การตั้งค่าจอแสดงผลอักษรเบรลล์\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">ปิดการแสดงผลอักษรเบรลล์บนหน้าจอแล้ว</string>
     <string name="pref_secondary_output_code_title">ตารางอักษรเบรลล์รอง</string>
     <string name="pref_secondary_output_code_none">ไม่มี</string>
+    <string name="bd_preference_key_learning_mode_title">ฝึกใช้คำสั่งของจอแสดงผลอักษรเบรลล์</string>
+    <string name="bd_preference_key_learning_mode_summary_active">เรียนรู้คำสั่งที่ใช้ได้บนจอแสดงผลอักษรเบรลล์</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">เชื่อมต่อจอแสดงผลอักษรเบรลล์เพื่อเรียนรู้คำสั่ง</string>
+    <string name="bd_learning_mode_instructions">กดแป้นอักษรเบรลล์เพื่อเรียนรู้หน้าที่ของแป้น กด Control กับ W หรือ Escape เพื่อออก</string>
+    <string name="bd_learning_mode_outro_message">กำลังหยุดโหมดการเรียนรู้</string>
+    <string name="bd_learning_mode_no_display_found">ไม่พบจอแสดงผล กำลังหยุดโหมดการเรียนรู้ เชื่อมต่อจอแสดงผลอักษรเบรลล์แล้วเปิดโหมดการเรียนรู้อีกครั้ง</string>
+    <string name="display_access_channel">แอปที่ใช้จอแสดงผลอักษรเบรลล์</string>
+    <string name="display_access_ask_title">อนุญาตให้ <xliff:g id="app" example="LinDeck">%1$s</xliff:g> ใช้จอแสดงผลอักษรเบรลล์ไหม</string>
+    <string name="display_access_ask_text">SandFly จะใช้จอแสดงผลต่อไปจนกว่าคุณจะอนุญาต</string>
+    <string name="display_access_warning">ขณะที่ <xliff:g id="app" example="LinDeck">%1$s</xliff:g> ใช้จอแสดงผลอักษรเบรลล์ แอปจะได้รับทุกแป้นที่กดบนจอแสดงผล รวมถึงสิ่งที่คุณพิมพ์ และแสดงสิ่งที่แอปเลือกบนเซลล์ ในระหว่างนั้น SandFly จะไม่ใช้จอแสดงผล อนุญาตเฉพาะแอปที่คุณเชื่อถือ</string>
+    <string name="display_access_allow">อนุญาต</string>
+    <string name="display_access_deny">ไม่อนุญาต</string>
+    <string name="display_access_apps_title">แอปที่ใช้จอแสดงผลอักษรเบรลล์</string>
+    <string name="display_access_apps_summary">แอปที่คุณอนุญาตใช้จอแสดงผลอักษรเบรลล์ด้วย BRLTTY ของแอปเองได้ ขณะที่แอปใช้อยู่ SandFly จะไม่ใช้จอแสดงผล และแอปจะได้รับทุกแป้นที่กดบนจอแสดงผล</string>
+    <string name="display_access_apps_none">ไม่มีแอปที่ใช้จอแสดงผลอักษรเบรลล์ได้</string>
+    <string name="pref_bd_math_code_title">รหัสอักษรเบรลล์คณิตศาสตร์</string>
+    <string name="pref_bd_latex_as_math_title">แสดง LaTeX เป็นคณิตศาสตร์</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB ทางเทคนิค</string>
+    <string name="pref_bd_following_items_title">แสดงรายการถัดไปบนจอแสดงผลหลายบรรทัด</string>
+    <string name="pref_bd_graphic_area_title">พื้นที่กราฟิกของ Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">ข้อความ</string>
+    <string name="pref_bd_graphic_area_focused_image_title">ภาพของรายการที่โฟกัส</string>
 </resources>

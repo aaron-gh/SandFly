@@ -319,7 +319,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Když jsou k dispozici titulky, vždy zobrazit tuto zprávu</string>
   <string name="bd_usb_connect_dialog_title">Hmatový displej je připojen k USB</string>
   <string name="bd_usb_connect_dialog_message">Baterie zařízení %s nabíjí hmatový displej.\n\nPokud potřebujete přejít na Bluetooth, odpojte USB nebo USB hub a přejděte do Nastavení funkce SandFly &gt; Hmatový displej.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">%s Baterie je téměř vybitá</string>
   <string name="bd_battery_low_dialog_message">Baterie zařízení %s nabíjí hmatový displej.\n\nPokud baterií chcete šetřit, postupujte takto:\n\n
     1. Přejděte na nastavení hmatového displeje.\n
@@ -338,4 +339,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Braillovo písmo na obrazovce vypnuto</string>
     <string name="pref_secondary_output_code_title">Sekundární braillská tabulka</string>
     <string name="pref_secondary_output_code_none">Žádná</string>
+    <string name="bd_preference_key_learning_mode_title">Procvičit příkazy hmatového displeje</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Naučte se příkazy dostupné na hmatovém displeji</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Pro výuku příkazů připojte hmatový displej</string>
+    <string name="bd_learning_mode_instructions">Stisknutím klávesy hmatového displeje zjistíte její funkci. Ukončíte stisknutím Ctrl+W nebo Escape.</string>
+    <string name="bd_learning_mode_outro_message">Ukončování režimu výuky</string>
+    <string name="bd_learning_mode_no_display_found">Nenalezen žádný displej, režim výuky se ukončuje. Připojte hmatový displej a spusťte režim výuky znovu.</string>
+    <string name="display_access_channel">Aplikace používající hmatový displej</string>
+    <string name="display_access_ask_title">Povolit aplikaci <xliff:g id="app" example="LinDeck">%1$s</xliff:g> používat hmatový displej?</string>
+    <string name="display_access_ask_text">SandFly si displej ponechá, dokud to nepovolíte.</string>
+    <string name="display_access_warning">Když aplikace <xliff:g id="app" example="LinDeck">%1$s</xliff:g> používá hmatový displej, dostává každou klávesu stisknutou na displeji včetně toho, co píšete, a zobrazuje na buňkách, co sama zvolí. SandFly displej mezitím nepoužívá. Povolujte jen aplikacím, kterým důvěřujete.</string>
+    <string name="display_access_allow">Povolit</string>
+    <string name="display_access_deny">Nepovolovat</string>
+    <string name="display_access_apps_title">Aplikace používající hmatový displej</string>
+    <string name="display_access_apps_summary">Povolené aplikace mohou používat hmatový displej s vlastním BRLTTY. Když ho některá používá, SandFly displej nepoužívá a aplikace dostává každou klávesu na něm stisknutou.</string>
+    <string name="display_access_apps_none">Hmatový displej nemůže používat žádná aplikace.</string>
+    <string name="pref_bd_math_code_title">Braillský kód pro matematiku</string>
+    <string name="pref_bd_latex_as_math_title">Zobrazovat LaTeX jako matematiku</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB technický</string>
+    <string name="pref_bd_following_items_title">Zobrazovat následující položky na víceřádkových displejích</string>
+    <string name="pref_bd_graphic_area_title">Grafická oblast Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Text</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Obrázek položky s fokusem</string>
 </resources>

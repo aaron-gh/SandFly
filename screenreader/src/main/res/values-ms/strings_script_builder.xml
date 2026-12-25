@@ -275,4 +275,10 @@
     <string name="script_builder_rule_for_row">Setiap baris seperti baris tempat item ini berada</string>
     <string name="script_builder_rule_for_item_choice">Setiap item seperti item yang diperiksa</string>
     <string name="script_builder_setting_command">Perintah</string>
+    <string name="script_builder_recording_item_not_pressed">Item peraturan tidak ditekan. Tekanan sebelumnya tidak dirakam.</string>
+    <string name="script_builder_when_audio_connect">Apabila peranti audio disambungkan</string>
+    <string name="script_builder_when_audio_disconnect">Apabila peranti audio diputuskan sambungan</string>
+    <string name="script_builder_when_audio_connect_value">Apabila peranti audio disambungkan: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Apabila peranti audio diputuskan sambungan: %1$s</string>
+    <string name="script_builder_device_name">Nama peranti</string>
 </resources>

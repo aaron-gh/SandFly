@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">اگلی سرخی 5</string>
   <string name="shortcut_previous_heading_6">پچھلی سرخی 6</string>
   <string name="shortcut_next_heading_6">اگلی سرخی 6</string>
+    <string name="shortcut_text_start">ٹیکسٹ کا آغاز</string>
+    <string name="shortcut_text_end">ٹیکسٹ کا اختتام</string>
 </resources>

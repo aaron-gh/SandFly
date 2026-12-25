@@ -57,10 +57,10 @@ public class GeminiRestRequestPerformer {
    * How long a model that has another after it is given before the next is asked instead. Models
    * slow down when they are in high demand, and the lighter model behind usually answers in seconds.
    */
-  private static final int TIMEOUT_BEFORE_NEXT_MODEL_MS = 15_000;
+  private static final int TIMEOUT_BEFORE_NEXT_MODEL_MS = 25_000;
 
   /** The last model gets what is left of this, so the answer comes before the user gives up. */
-  private static final int TOTAL_TIMEOUT_MS = 32_000;
+  private static final int TOTAL_TIMEOUT_MS = 50_000;
 
   /** The least a model that is asked is given, in milliseconds. */
   private static final int MIN_TIMEOUT_MS = 8_000;
@@ -74,7 +74,7 @@ public class GeminiRestRequestPerformer {
    * How long to wait before asking every model again when each answered that it is busy (HTTP 500
    * and above, such as 503 when a model is overloaded), which often passes within seconds.
    */
-  private static final long[] BUSY_RETRY_DELAYS_MS = {1_000, 2_000, 4_000};
+  private static final long[] BUSY_RETRY_DELAYS_MS = {1_000, 2_000, 4_000, 8_000};
 
   /** No retry starts later than this after the first request, so the answer comes in time. */
   private static final long RETRY_WINDOW_MS = 20_000;

@@ -101,10 +101,10 @@ class GeminiRestRequestPerformerTest {
 
   @Test
   fun aModelWithAnotherAfterItIsGivenLessTime() {
-    assertEquals(15_000, GeminiRestRequestPerformer.timeoutMs(true, 0))
+    assertEquals(25_000, GeminiRestRequestPerformer.timeoutMs(true, 0))
     assertEquals(30_000, GeminiRestRequestPerformer.timeoutMs(false, 0))
-    assertEquals(17_000, GeminiRestRequestPerformer.timeoutMs(false, 15_000))
-    assertEquals(8_000, GeminiRestRequestPerformer.timeoutMs(false, 30_000))
+    assertEquals(25_000, GeminiRestRequestPerformer.timeoutMs(false, 25_000))
+    assertEquals(8_000, GeminiRestRequestPerformer.timeoutMs(false, 45_000))
   }
 
   @Test
@@ -112,6 +112,7 @@ class GeminiRestRequestPerformerTest {
     assertEquals(1_000L, GeminiRestRequestPerformer.busyRetryDelayMs(0, 0L))
     assertEquals(2_000L, GeminiRestRequestPerformer.busyRetryDelayMs(1, 500L))
     assertEquals(4_000L, GeminiRestRequestPerformer.busyRetryDelayMs(2, 0L))
+    assertEquals(8_000L, GeminiRestRequestPerformer.busyRetryDelayMs(3, 0L))
     assertEquals(5_000L, GeminiRestRequestPerformer.busyRetryDelayMs(0, 5_000L))
   }
 
@@ -198,8 +199,8 @@ class GeminiRestRequestPerformerTest {
     assertEquals(2, queue.requests.size)
     shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1))
     assertEquals(3, queue.requests.size)
-    // Model 0 with another after it gets remaining budget (32_000 - 19_500 = 12_500 <= 15_000).
-    assertEquals(12_500, queue.requests[2].retryPolicy.currentTimeout)
+    // Model 0 with another after it gets its own limit (50_000 - 19_500 = 30_500 > 25_000).
+    assertEquals(25_000, queue.requests[2].retryPolicy.currentTimeout)
 
     // Model 0 fails at 19_600 ms -> model 1 starts immediately, then fails past the window.
     shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))

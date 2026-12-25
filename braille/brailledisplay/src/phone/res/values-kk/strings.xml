@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Жазу пайда болғанда, осы хабарды әрдайым көрсету</string>
   <string name="bd_usb_connect_dialog_title">USB портына жалғанған Брайль дисплейі</string>
   <string name="bd_usb_connect_dialog_message">%s батареясы брайль дисплейін зарядтап жатыр.\n\nОның орнына Bluetooth пайдаланғыңыз келсе, USB портын немесе USB хабын ажыратып, \"SandFly параметрлері &gt; Брайль дисплейі\" тармағына өтіңіз.</string>
-  <string name="bd_device">телефон</string>
+  <string name="bd_device_phone">телефон</string>
+  <string name="bd_device_tablet">планшет</string>
   <string name="bd_battery_low_dialog_title">%s батареясы аз</string>
   <string name="bd_battery_low_dialog_message">%s батареясы Брайль дисплейіне қуат беріп жатыр.\n\nБатареяны үнемдеу үшін:\n\n
     1. Брайль дисплейінің параметрлеріне өтіңіз.\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Экрандағы Брайль мәтіні өшірулі</string>
     <string name="pref_secondary_output_code_title">Қосымша брайль кестесі</string>
     <string name="pref_secondary_output_code_none">Ешқайсысы</string>
+    <string name="bd_preference_key_learning_mode_title">Брайль дисплейі пәрмендерін жаттықтыру</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Брайль дисплейіңізде қолжетімді пәрмендерді үйрену</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Пәрмендерді үйрену үшін Брайль дисплейін қосыңыз</string>
+    <string name="bd_learning_mode_instructions">Функциясын білу үшін Брайль дисплейінің пернесін басыңыз. Шығу үшін Control + W не Escape пернесін басыңыз.</string>
+    <string name="bd_learning_mode_outro_message">Үйрену режимі тоқтатылуда</string>
+    <string name="bd_learning_mode_no_display_found">Дисплей табылмады, үйрену режимі тоқтатылуда. Брайль дисплейін қосып, үйрену режимін қайта іске қосыңыз.</string>
+    <string name="display_access_channel">Брайль дисплейін пайдаланатын қолданбалар</string>
+    <string name="display_access_ask_title"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> қолданбасына Брайль дисплейін пайдалануға рұқсат берілсін бе?</string>
+    <string name="display_access_ask_text">Рұқсат бергенге дейін дисплейді SandFly пайдаланады.</string>
+    <string name="display_access_warning"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> Брайль дисплейін пайдаланған кезде, ол дисплейде басылған әр пернені, соның ішінде сіз терген мәтінді алады және ұяшықтарда өзі таңдағанды көрсетеді. Ол кезде SandFly дисплейді пайдаланбайды. Тек сенетін қолданбаларға рұқсат беріңіз.</string>
+    <string name="display_access_allow">Рұқсат ету</string>
+    <string name="display_access_deny">Рұқсат етпеу</string>
+    <string name="display_access_apps_title">Брайль дисплейін пайдаланатын қолданбалар</string>
+    <string name="display_access_apps_summary">Рұқсат берілген қолданбалар Брайль дисплейін өздерінің BRLTTY арқылы пайдалана алады. Бір қолданба пайдаланған кезде SandFly дисплейді пайдаланбайды, ал қолданба онда басылған әр пернені алады.</string>
+    <string name="display_access_apps_none">Брайль дисплейін пайдалана алатын қолданбалар жоқ.</string>
+    <string name="pref_bd_math_code_title">Математикалық Брайль коды</string>
+    <string name="pref_bd_latex_as_math_title">LaTeX-ті математика ретінде көрсету</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB техникалық</string>
+    <string name="pref_bd_following_items_title">Көп жолды дисплейлерде келесі элементтерді көрсету</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad графикалық аймағы</string>
+    <string name="pref_bd_graphic_area_text_title">Мәтін</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Фокустағы элементтің суреті</string>
 </resources>

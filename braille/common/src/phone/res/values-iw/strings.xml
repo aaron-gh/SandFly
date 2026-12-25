@@ -174,4 +174,6 @@
     <string name="bk_gesture_previous_field_suggestion">ההצעה הקודמת להשלמה אוטומטית</string>
     <string name="bk_gesture_next_field_suggestion">ההצעה הבאה להשלמה אוטומטית</string>
     <string name="bk_gesture_choose_field_suggestion">בחירת הצעה להשלמה אוטומטית</string>
+    <string name="code_user_facing_name_georgian">גאורגית</string>
+    <string name="braille_imported_tables_title">טבלאות שיובאו</string>
 </resources>

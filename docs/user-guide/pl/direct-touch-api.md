@@ -72,7 +72,9 @@ Możesz dodać warunek aktywności lub stanu. Pominięcie warunku obejmuje wszys
 | `top`, `bottom` | Odległość od górnej krawędzi okna. |
 | `width`, `height` | Rozmiar przy jednej krawędzi na danej osi albo bez obu krawędzi. |
 
-Wartość może być procentem lub ułamkiem rozmiaru okna (`30%`, `0.3`), rozmiarem w dp (`48dp`) albo w pikselach (`120px`). Ułamek powyżej 100% jest przycinany do 100%. Wartości ujemne są niedozwolone. Pominięta krawędź oznacza krawędź okna. Wszystkie współrzędne są liczone od lewego górnego rogu.
+Wartość może być procentem lub ułamkiem rozmiaru okna (`30%`, `0.3`), rozmiarem w dp (`48dp` lub `48dip`) albo w pikselach (`120px`). Ułamek powyżej 100% jest przycinany do 100%. Reguła z wartością ujemną lub wartością w innym formacie jest pomijana.
+
+Każda krawędź jest liczona od lewego górnego rogu okna, a nie od przeciwnej strony. Pominięta krawędź oznacza krawędź okna:
 
 | Deklaracja | Wynik |
 | --- | --- |
@@ -85,7 +87,9 @@ Wartość może być procentem lub ułamkiem rozmiaru okna (`30%`, `0.3`), rozmi
 
 Jeśli podasz obie krawędzie na danej osi, rozmiar na tej osi jest ignorowany. Liczy się okno aplikacji, które może zaczynać się pod paskiem stanu. Obszary są przycinane do jego granic. Jednostka dp uwzględnia gęstość ekranu, dlatego piksele sprawdzają się przy znanej wielkości.
 
-Jeśli pasuje reguła całego ekranu, obejmuje również poszczególne obszary. W innych przypadkach pasujące obszary się sumują. SandFly czyta do 64 reguł i pomija nieznane elementy. Puste `<direct-touch />` pozostawia obsługę SandFly aż do żądania aplikacji.
+Jeśli pasuje reguła całego ekranu, obejmuje również poszczególne obszary. W innych przypadkach pasujące obszary się sumują. SandFly czyta do 64 reguł i pomija nieznane elementy.
+
+Puste `<direct-touch />` pozostawia obsługę SandFly aż do żądania aplikacji.
 
 SandFly ustala bieżącą aktywność w chwili jej otwarcia. Jeśli jedna z aktywności aplikacji była już otwarta podczas uruchamiania SandFly, reguły wskazujące nazwę aktywności zaczną obowiązywać od chwili otwarcia następnej aktywności. Po aktualizacji aplikacji SandFly ponownie wczyta deklarację.
 
@@ -96,6 +100,8 @@ Dodaj uprawnienie do manifestu:
 ```xml
 <uses-permission android:name="io.github.aaron_gh.sandfly.permission.DIRECT_TOUCH" />
 ```
+
+SandFly sprawdza, czy manifest deklaruje uprawnienie, a nie to, czy Android je przyznał: Android przyznaje je tylko wtedy, gdy SandFly zainstalowano przed instalacją lub ostatnią aktualizacją Twojej aplikacji.
 
 Od Androida 11 dodaj widoczność pakietu:
 
@@ -143,7 +149,9 @@ directTouch.setState(client, null)
 | `requestAreas(client, areas, viewIds)` | Przekazuje dotyk z prostokątów ekranu w pikselach i nazwanych widoków. Nazwa bez pakietu, na przykład `joystick`, oznacza widok z pakietu aplikacji. Każda tablica może być pusta lub zawierać do 32 pozycji. |
 | `stop(client)` | Wstrzymuje dotyk bezpośredni mimo deklaracji lub ustawienia. Obowiązuje do nowego żądania lub `reset`. |
 | `reset(client)` | Usuwa żądanie i przywraca deklarację manifestu. |
-| `setState(client, state)` | Ustawia stan do dopasowania reguł. `null` go usuwa. |
+| `setState(client, state)` | Ustawia stan do dopasowania reguł. `null` lub pusty ciąg go usuwa. |
+
+Identyfikatory widoków i stany dłuższe niż 256 znaków są ignorowane, podobnie jak tak długie wartości atrybutów w deklaracji w manifeście.
 
 Każde żądanie zastępuje poprzednie. Wywołania są jednokierunkowe i wracają od razu. Żądanie obowiązuje, tylko gdy aplikacja jest na pierwszym planie. Jeśli wyślesz je z tła, zacznie działać po przejściu aplikacji na pierwszy plan. Obszary są przycinane do okna aplikacji. Po zmianie układu wyślij ponownie prostokąty podane w pikselach ekranu. Możesz też użyć identyfikatorów widoków. SandFly przy zmianach zawartości ponownie ustali ich położenie.
 

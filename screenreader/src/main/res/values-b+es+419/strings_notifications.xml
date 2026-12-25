@@ -114,6 +114,7 @@
     <string name="notification_summary_now_title">Leer notificaciones ahora</string>
     <string name="notification_summary_daily_title">Leer notificaciones todos los días</string>
     <string name="notification_summary_time_title">Hora</string>
+    <string name="notification_summary_lock_screen_title">Leer las notificaciones de la pantalla de bloqueo al encender la pantalla</string>
     <string name="notification_summary_newest_first_title">Más recientes primero</string>
     <string name="notification_summary_name_title">Tu nombre</string>
     <string name="notification_summary_gap_title">Pausa entre notificaciones</string>
@@ -404,6 +405,7 @@
     <string name="notification_clock_now_off">Anuncios de la hora desactivados</string>
     <plurals name="notification_clock_battery">
         <item quantity="one"><xliff:g id="percent" example="1">%d</xliff:g> por ciento</item>
+        <item quantity="many"><xliff:g id="percent" example="1">%d</xliff:g> por ciento</item>
         <item quantity="other"><xliff:g id="percent" example="1">%d</xliff:g> por ciento</item>
     </plurals>
     <string name="notification_over_other_voice_title">Leer sobre la voz de SandFly con otra voz</string>

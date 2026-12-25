@@ -412,4 +412,5 @@
     <string name="notification_stream_notification">Âm lượng thông báo</string>
     <string name="notification_stream_alarm">Âm lượng chuông báo</string>
     <string name="notification_history_tile_label">Nhật ký thông báo</string>
+    <string name="notification_summary_lock_screen_title">Đọc thông báo trên màn hình khoá khi màn hình bật</string>
 </resources>

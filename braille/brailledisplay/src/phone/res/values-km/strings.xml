@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">បង្ហាញសារនេះជានិច្ច នៅពេលមានអក្សររត់</string>
   <string name="bd_usb_connect_dialog_title">បានភ្ជាប់ឧបករណ៍បង្ហាញអក្សរស្ទាបទៅ USB</string>
   <string name="bd_usb_connect_dialog_message">ថ្ម %s របស់អ្នកកំពុងសាកឧបករណ៍បង្ហាញអក្សរស្ទាបរបស់អ្នក។\n\nប្រសិនបើអ្នកត្រូវប្ដូរទៅប៊្លូធូស សូមផ្ដាច់ USB ឬដុំបំបែក USB របស់អ្នក រួចចូលទៅកាន់ការកំណត់ SandFly &gt; ឧបករណ៍បង្ហាញអក្សរស្ទាប។</string>
-  <string name="bd_device">ទូរសព្ទ</string>
+  <string name="bd_device_phone">ទូរសព្ទ</string>
+  <string name="bd_device_tablet">ថេប្លេត</string>
   <string name="bd_battery_low_dialog_title">%s ជិតអស់ថ្មហើយ</string>
   <string name="bd_battery_low_dialog_message">ថ្ម %s របស់អ្នក​កំពុង​សាកថ្ម​ឧបករណ៍បង្ហាញអក្សរស្ទាបរបស់អ្នក។\n\nដើម្បី​សន្សំសំចៃ​ថ្ម៖\n\n
     1. ចូលទៅកាន់ការកំណត់ឧបករណ៍បង្ហាញអក្សរស្ទាប\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">បានបិទ​លទ្ធផលជាអក្សរស្ទាប​នៅលើអេក្រង់</string>
     <string name="pref_secondary_output_code_title">តារាងអក្សរស្ទាបបន្ទាប់បន្សំ</string>
     <string name="pref_secondary_output_code_none">គ្មាន</string>
+    <string name="bd_preference_key_learning_mode_title">អនុវត្តឃ្លាបញ្ជាឧបករណ៍បង្ហាញអក្សរស្ទាប</string>
+    <string name="bd_preference_key_learning_mode_summary_active">រៀនឃ្លាបញ្ជាដែលមាននៅលើឧបករណ៍បង្ហាញអក្សរស្ទាបរបស់អ្នក</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">ភ្ជាប់ឧបករណ៍បង្ហាញអក្សរស្ទាប ដើម្បីរៀនឃ្លាបញ្ជា</string>
+    <string name="bd_learning_mode_instructions">ចុចគ្រាប់ចុចអក្សរស្ទាប ដើម្បីរៀនមុខងាររបស់វា។ ចុច Control ជាមួយ W ឬ Escape ដើម្បីចាកចេញ។</string>
+    <string name="bd_learning_mode_outro_message">កំពុងបញ្ឈប់មុខងាររៀន</string>
+    <string name="bd_learning_mode_no_display_found">រកមិនឃើញឧបករណ៍បង្ហាញទេ កំពុងបញ្ឈប់មុខងាររៀន។ សូមភ្ជាប់ឧបករណ៍បង្ហាញអក្សរស្ទាប ហើយបើកមុខងាររៀនម្ដងទៀត។</string>
+    <string name="display_access_channel">កម្មវិធីដែលប្រើឧបករណ៍បង្ហាញអក្សរស្ទាប</string>
+    <string name="display_access_ask_title">អនុញ្ញាតឱ្យ <xliff:g id="app" example="LinDeck">%1$s</xliff:g> ប្រើឧបករណ៍បង្ហាញអក្សរស្ទាបរបស់អ្នកឬ?</string>
+    <string name="display_access_ask_text">SandFly រក្សាឧបករណ៍បង្ហាញ រហូតដល់អ្នកអនុញ្ញាត។</string>
+    <string name="display_access_warning">ខណៈ <xliff:g id="app" example="LinDeck">%1$s</xliff:g> ប្រើឧបករណ៍បង្ហាញអក្សរស្ទាប វាទទួលគ្រប់គ្រាប់ចុចដែលបានចុចលើឧបករណ៍បង្ហាញ រួមទាំងអ្វីដែលអ្នកវាយ ហើយបង្ហាញអ្វីដែលវាជ្រើសរើសនៅលើក្រឡា។ ពេលនោះ SandFly មិនប្រើឧបករណ៍បង្ហាញទេ។ អនុញ្ញាតតែកម្មវិធីដែលអ្នកទុកចិត្តប៉ុណ្ណោះ។</string>
+    <string name="display_access_allow">អនុញ្ញាត</string>
+    <string name="display_access_deny">មិនអនុញ្ញាត</string>
+    <string name="display_access_apps_title">កម្មវិធីដែលប្រើឧបករណ៍បង្ហាញអក្សរស្ទាប</string>
+    <string name="display_access_apps_summary">កម្មវិធីដែលអ្នកអនុញ្ញាតអាចប្រើឧបករណ៍បង្ហាញអក្សរស្ទាបជាមួយ BRLTTY ផ្ទាល់ខ្លួន។ ខណៈកម្មវិធីមួយប្រើវា SandFly មិនប្រើឧបករណ៍បង្ហាញទេ ហើយកម្មវិធីទទួលគ្រប់គ្រាប់ចុចដែលបានចុចលើវា។</string>
+    <string name="display_access_apps_none">គ្មានកម្មវិធីណាអាចប្រើឧបករណ៍បង្ហាញអក្សរស្ទាបបានទេ។</string>
+    <string name="pref_bd_math_code_title">កូដអក្សរស្ទាបគណិតវិទ្យា</string>
+    <string name="pref_bd_latex_as_math_title">បង្ហាញ LaTeX ជាគណិតវិទ្យា</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB បច្ចេកទេស</string>
+    <string name="pref_bd_following_items_title">បង្ហាញធាតុបន្ទាប់នៅលើឧបករណ៍បង្ហាញច្រើនបន្ទាត់</string>
+    <string name="pref_bd_graphic_area_title">ផ្ទៃក្រាហ្វិក Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">អត្ថបទ</string>
+    <string name="pref_bd_graphic_area_focused_image_title">រូបភាពនៃធាតុដែលបានផ្ដោត</string>
 </resources>

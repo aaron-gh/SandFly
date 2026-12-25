@@ -98,4 +98,15 @@
     <string name="command_choose_quick_task">အမြန်လုပ်ငန်း လက်ဟန် ရွေးရန်</string>
     <string name="command_no_quick_tasks">အမြန်လုပ်ငန်း လက်ဟန် မရှိပါ</string>
     <string name="command_remove_quick_task">အမြန်လုပ်ငန်းများမှ ဖယ်ရှားရန်</string>
+    <string name="commands_category_item_swipes">အရာပေါ်ရှိ ပွတ်ဆွဲမှုများ</string>
+    <string name="shortcut_add_macro_for_app">ဤအက်ပ်အတွက် မက်ခရို ထည့်ရန်</string>
+    <string name="title_pref_item_gestures">အရာများပေါ်ရှိ လက်ဟန်များ</string>
+    <string name="title_pref_gesture_order">လက်ဟန် အစီအစဉ်</string>
+    <string name="shortcut_item_gestures_for_item">ဤအရာအတွက် လက်ဟန်များ</string>
+    <string name="item_gestures_add_rule">စည်းကမ်း ထည့်ရန်</string>
+    <string name="item_gestures_applies_when">သက်ရောက်သည့်အခါ</string>
+    <string name="item_gestures_delete_rule">စည်းကမ်း ဖျက်ရန်</string>
+    <string name="item_gestures_new_name">စည်းကမ်း <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">ပြသပုံ</string>
+    <string name="list_grid_columns_automatic">အလိုအလျောက်</string>
 </resources>

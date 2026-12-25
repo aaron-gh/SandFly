@@ -173,4 +173,6 @@
     <string name="bk_gesture_previous_field_suggestion">Önceki otomatik tamamlama önerisi</string>
     <string name="bk_gesture_next_field_suggestion">Sonraki otomatik tamamlama önerisi</string>
     <string name="bk_gesture_choose_field_suggestion">Otomatik tamamlama önerisini seç</string>
+    <string name="code_user_facing_name_georgian">Gürcüce</string>
+    <string name="braille_imported_tables_title">İçe aktarılan tablolar</string>
 </resources>

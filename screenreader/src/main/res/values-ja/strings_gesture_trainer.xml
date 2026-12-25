@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">こする</string>
     <string name="gesture_trainer_try_gesture">ジェスチャーを試す</string>
     <string name="gesture_trainer_advice_tap_hold">最後のタップで指を離すのが早すぎます。<xliff:g id="setting">%1$s</xliff:g>を短くすると、短い長押しでも認識されます。</string>
+    <string name="gesture_trainer_finding_tap_both_halves">画面の両方の半分をタップしました。</string>
+    <string name="gesture_trainer_group_hold_zones">半分または 4 分の 1 の領域を長押ししてからジェスチャー</string>
+    <string name="gesture_trainer_zone_top_half">上半分</string>
+    <string name="gesture_trainer_zone_bottom_half">下半分</string>
+    <string name="gesture_trainer_zone_left_half">左半分</string>
+    <string name="gesture_trainer_zone_right_half">右半分</string>
+    <string name="gesture_trainer_zone_top_left_quarter">左上 4 分の 1</string>
+    <string name="gesture_trainer_zone_top_right_quarter">右上 4 分の 1</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">左下 4 分の 1</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">右下 4 分の 1</string>
+    <string name="gesture_trainer_how_hold_start">1 本の指を画面の端から離れた位置に置き、動かさずに押したままにします。<xliff:g id="ms">%1$d</xliff:g> ミリ秒以上たったら、その指を置いたまま、他の指でジェスチャーの残りを行います。</string>
+    <string name="gesture_trainer_how_hold_start_zone">1 本の指を画面の<xliff:g id="zone">%1$s</xliff:g>の、端から離れた位置に置き、動かさずに押したままにします。<xliff:g id="ms">%2$d</xliff:g> ミリ秒以上たったら、その指を置いたまま、他の指でジェスチャーの残りを行います。</string>
+    <string name="gesture_trainer_how_hold_end">押したままの指は最後に離します。</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g>で<xliff:g id="direction">%2$s</xliff:g>へ <xliff:g id="mm">%3$d</xliff:g> mm 以上まっすぐスライドしてから離します。</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g>で<xliff:g id="first">%2$s</xliff:g>へ約 2 cm スライドし、指を離さずにそのまま<xliff:g id="second">%3$s</xliff:g>へ約 2 cm 戻してから離します。</string>
+    <string name="gesture_trainer_how_hold_edge">1 本の指を<xliff:g id="edge">%1$s</xliff:g>から <xliff:g id="edge_width">%2$d</xliff:g> mm 以内に置き、画面の内側へ<xliff:g id="direction">%3$s</xliff:g>に <xliff:g id="mm">%4$d</xliff:g> mm 以上スライドしてから離します。</string>
+    <string name="gesture_trainer_how_hold_along">1 本の指を<xliff:g id="edge">%1$s</xliff:g>から <xliff:g id="edge_width">%2$d</xliff:g> mm 以内に置き、端に沿って<xliff:g id="direction">%3$s</xliff:g>へ <xliff:g id="mm">%4$d</xliff:g> mm 以上スライドしてから離します。</string>
+    <string name="gesture_trainer_how_hold_corner">1 本の指で画面の<xliff:g id="corner">%2$s</xliff:g>隅を<xliff:g id="taps">%1$s</xliff:g>タップします。両方の端から <xliff:g id="size">%3$d</xliff:g> mm 以内に置き、すばやく離します。</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">他の指は押したままの指の <xliff:g id="ms">%1$d</xliff:g> ミリ秒後に触れました。押したままの指は先に <xliff:g id="limit">%2$d</xliff:g> ミリ秒以上置く必要があります。</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">最初の指を置き、少し待ってから他の指で画面に触れてください。</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">他の指がジェスチャーを終える前に、押したままの指が離れました。</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">他の指がジェスチャー全体を行って離れるまで、最初の指を画面に置いたままにしてください。</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">押したままの指以外の指: <xliff:g id="wanted">%2$d</xliff:g> 本ではなく <xliff:g id="fingers">%1$d</xliff:g> 本。</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">押したままの指は<xliff:g id="zone">%1$s</xliff:g>にありました。この練習では<xliff:g id="wanted">%2$s</xliff:g>に置きます。</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">押したままの指は、練習で指定された半分または 4 分の 1 の領域の内側、画面の中央から離れた位置に置いてください。</string>
+    <string name="gesture_trainer_measure_hold_first">押したままの指は他の指の <xliff:g id="ms">%1$d</xliff:g> ミリ秒前に接触</string>
 </resources>

@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">സ്ക്രീൻ കാണിച്ചു</string>
     <string name="individual_sound_full_charge">പൂർണ്ണ ചാർജ്</string>
     <string name="individual_sound_emoji">ഇമോജി</string>
+    <string name="individual_sound_unlock">അൺലോക്ക്</string>
+    <string name="individual_vibration_braille_space_or_cursor">ബ്രെയ്‌ലി കീബോർഡ്: സ്‌പെയ്‌സ് അല്ലെങ്കിൽ കഴ്‌സർ നീക്കൽ</string>
+    <string name="individual_vibration_braille_delete">ബ്രെയ്‌ലി കീബോർഡ്: അക്ഷരം ഇല്ലാതാക്കൽ</string>
 </resources>

@@ -187,4 +187,5 @@
     <string name="script_permission_files">ਸਾਂਝੀ ਸਟੋਰੇਜ ਵਿੱਚ ਫ਼ਾਈਲਾਂ ਪੜ੍ਹੋ, ਬਦਲੋ ਅਤੇ ਮਿਟਾਓ</string>
     <string name="script_files_access">ਇਸ ਸਕ੍ਰਿਪਟ ਨੂੰ SandFly ਲਈ “ਸਾਰੀਆਂ ਫ਼ਾਈਲਾਂ ਤੱਕ ਪਹੁੰਚ” ਚਾਹੀਦੀ ਹੈ।</string>
     <string name="script_files_access_java">Java ਕੋਡ ਚਲਾਉਣ ਵਾਲੀਆਂ ਸਕ੍ਰਿਪਟਾਂ ਨੂੰ ਵੀ ਇਹ ਪਹੁੰਚ ਮਿਲਦੀ ਹੈ: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ</string>
 </resources>

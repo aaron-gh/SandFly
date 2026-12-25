@@ -6,6 +6,7 @@
   <string name="read_out_deleted">Se borró %s</string>
   <plurals name="braille_dots">
     <item quantity="one">punto %s</item>
+    <item quantity="many">puntos %s</item>
     <item quantity="other">puntos %s</item>
   </plurals>
   <string name="remove_language_button_content_description">quitar %s</string>
@@ -32,6 +33,7 @@
   <string name="code_user_facing_name_danish">Danés</string>
   <string name="code_user_facing_name_danish_eight">Braille de 8 puntos en danés</string>
   <string name="code_user_facing_name_danish_comp8">Braille para PC danés de 8 puntos</string>
+  <string name="code_user_facing_name_georgian">Georgiano</string>
   <string name="code_user_facing_name_german_comp8">Braille para PC alemán de 8 puntos</string>
   <string name="code_user_facing_name_german">Alemán</string>
   <string name="code_user_facing_name_greek">Griego</string>
@@ -115,6 +117,7 @@
   <string name="auto_detect">Adaptar a cómo sostienes el dispositivo</string>
   <string name="braille_languages_title">Idiomas</string>
   <string name="braille_add_a_language_preference_title">Agregar un idioma</string>
+  <string name="braille_imported_tables_title">Tablas importadas</string>
   <string name="icon_delete">Borrar</string>
   <string name="bk_gesture_add_space">Agregar un espacio</string>
   <string name="bk_gesture_delete">Borrar</string>

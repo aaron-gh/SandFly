@@ -232,4 +232,19 @@
     <string name="macro_list_on_screen">画面上のリスト</string>
     <string name="macro_insert_value">値を挿入</string>
     <string name="macro_value_clipboard">クリップボード</string>
+    <string name="macro_do_ask_ai">AI に質問</string>
+    <string name="macro_add_folder">フォルダを追加</string>
+    <string name="macro_folders">フォルダ</string>
+    <string name="macro_folder">フォルダ</string>
+    <string name="macro_no_folder">フォルダなし</string>
+    <string name="macro_delete_folder">フォルダを削除</string>
+    <string name="macro_folder_menu_show_as">メニューの表示形式</string>
+    <string name="macro_delete_folder_confirm">フォルダ <xliff:g id="name" example="Messages">%1$s</xliff:g> を削除しますか？フォルダ内のマクロはフォルダの外に移動します。</string>
+    <string name="macro_silent_stop">[見つかりません] または [タイムアウト] で停止するときに読み上げない</string>
+    <string name="macro_folders_full">追加されませんでした。フォルダは <xliff:g id="count" example="1000">%1$d</xliff:g> 個あります</string>
+    <string name="macro_folder_command">マクロ フォルダ <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">マクロ フォルダ <xliff:g id="name" example="Messages">%1$s</xliff:g>、<xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">オーディオ デバイスの接続時に実行</string>
+    <string name="macro_on_disconnect">オーディオ デバイスの切断時に実行</string>
+    <string name="macro_value_audio">接続中のオーディオ デバイス</string>
 </resources>

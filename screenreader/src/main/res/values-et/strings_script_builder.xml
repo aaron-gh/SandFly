@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">Iga rida nagu see, milles see on</string>
     <string name="script_builder_rule_for_item_choice">Iga uuritud üksusega sarnane üksus</string>
     <string name="script_builder_setting_command">Käsk</string>
+    <string name="script_builder_recording_item_not_pressed">Reegli üksust ei vajutatud. Sellele eelnevaid vajutusi ei salvestata.</string>
+    <string name="script_builder_when_audio_connect">Kui heliseade ühendatakse</string>
+    <string name="script_builder_when_audio_disconnect">Kui heliseadme ühendus katkeb</string>
+    <string name="script_builder_when_audio_connect_value">Kui heliseade ühendatakse: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Kui heliseadme ühendus katkeb: %1$s</string>
+    <string name="script_builder_device_name">Seadme nimi</string>
 </resources>

@@ -72,4 +72,6 @@
     <string name="summary_pref_on_device_ai_ignore_memory_limits">Hukuruhusu kuchagua muundo unaohitaji kumbukumbu zaidi ya iliyo kwenye simu hii, na kuupakia bila kuangalia kumbukumbu iliyo wazi, ili kujaribu kinachotokea Android inapousimamisha.</string>
     <string name="on_device_ai_not_enough_memory">Hakuna kumbukumbu ya kutosha iliyo wazi kwa %1$s. Funga baadhi ya programu au uchague muundo mdogo zaidi katika mipangilio ya AI kwenye kifaa.</string>
     <string name="on_device_ai_stopped">%1$s imesimama, huenda kwa sababu simu iliishiwa na kumbukumbu. Chagua muundo mdogo zaidi katika mipangilio ya AI kwenye kifaa.</string>
+    <string name="on_device_ai_timed_out">%1$s ilichukua muda mrefu mno kujibu. Jaribu tena, au weka Kikomo cha muda kwa majibu kirefu zaidi katika mipangilio ya AI kwenye kifaa.</string>
+    <string name="on_device_ai_still_stopping">Muundo wa kwenye kifaa bado unasimamisha jibu lililotangulia. Jaribu tena baada ya muda mfupi.</string>
 </resources>

@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">Ekraanil olev loend</string>
     <string name="macro_insert_value">Sisesta väärtus</string>
     <string name="macro_value_clipboard">Lõikelaud</string>
+    <string name="macro_do_ask_ai">Küsi AI-lt</string>
+    <string name="macro_add_folder">Lisa kaust</string>
+    <string name="macro_folders">Kaustad</string>
+    <string name="macro_folder">Kaust</string>
+    <string name="macro_no_folder">Kaust puudub</string>
+    <string name="macro_delete_folder">Kustuta kaust</string>
+    <string name="macro_folder_menu_show_as">Kuva menüü kujul</string>
+    <string name="macro_delete_folder_confirm">Kas kustutada kaust <xliff:g id="name" example="Messages">%1$s</xliff:g>? Selle makrod viiakse kaustast välja.</string>
+    <string name="macro_silent_stop">Peatu vaikselt, kui Ei leitud või Aegus</string>
+    <string name="macro_folders_full">Ei lisatud: kaustu on <xliff:g id="count" example="1000">%1$d</xliff:g></string>
+    <string name="macro_folder_command">Makrokaust <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Makrokaust <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Käivita, kui heliseade ühendatakse</string>
+    <string name="macro_on_disconnect">Käivita, kui heliseadme ühendus katkeb</string>
+    <string name="macro_value_audio">Ühendatud heliseadmed</string>
 </resources>

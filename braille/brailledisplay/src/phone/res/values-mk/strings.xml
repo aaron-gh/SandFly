@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Секогаш прикажувај ја поракава кога се достапни титлови</string>
   <string name="bd_usb_connect_dialog_title">Уред за приказ на брајово писмо е поврзан со USB-портата</string>
   <string name="bd_usb_connect_dialog_message">Батеријата на вашиот %s го полни уредот за приказ на брајово писмо.\n\nАко треба да се префрлите на Bluetooth, исклучете го вашиот USB-уред или USB-центар и одете на „Поставки за SandFly &gt; Уред за приказ на брајово писмо“.</string>
-  <string name="bd_device">телефон</string>
+  <string name="bd_device_phone">телефон</string>
+  <string name="bd_device_tablet">таблет</string>
   <string name="bd_battery_low_dialog_title">%s слаба батерија</string>
   <string name="bd_battery_low_dialog_message">Батеријата на вашиот %s го полни уредот за приказ на брајово писмо.\n\nЗа заштеда на батерија:\n\n
     1. Одете на поставките за уредот за приказ на брајово писмо\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Брајовото писмо на екранот е исклучено</string>
     <string name="pref_secondary_output_code_title">Секундарна брајова табела</string>
     <string name="pref_secondary_output_code_none">Нема</string>
+    <string name="bd_preference_key_learning_mode_title">Вежбајте команди на уредот за приказ на брајово писмо</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Научете ги командите достапни на вашиот уред за приказ на брајово писмо</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Поврзете уред за приказ на брајово писмо за да ги научите командите</string>
+    <string name="bd_learning_mode_instructions">Притиснете копче на брајовиот уред за да ја научите неговата функција. Притиснете Control и W или Escape за излез.</string>
+    <string name="bd_learning_mode_outro_message">Режимот за учење се запира</string>
+    <string name="bd_learning_mode_no_display_found">Не е пронајден уред, режимот за учење се запира. Поврзете уред за приказ на брајово писмо и повторно стартувајте го режимот за учење.</string>
+    <string name="display_access_channel">Апликации што го користат уредот за приказ на брајово писмо</string>
+    <string name="display_access_ask_title">Да се дозволи <xliff:g id="app" example="LinDeck">%1$s</xliff:g> да го користи вашиот уред за приказ на брајово писмо?</string>
+    <string name="display_access_ask_text">SandFly го задржува уредот додека не дозволите.</string>
+    <string name="display_access_warning">Додека <xliff:g id="app" example="LinDeck">%1$s</xliff:g> го користи уредот за приказ на брајово писмо, ги прима сите копчиња притиснати на уредот, вклучително и она што го пишувате, и на ќелиите прикажува што ќе избере. Тогаш SandFly не го користи уредот. Дозволувајте само апликации на кои им верувате.</string>
+    <string name="display_access_allow">Дозволи</string>
+    <string name="display_access_deny">Не дозволувај</string>
+    <string name="display_access_apps_title">Апликации што го користат уредот за приказ на брајово писмо</string>
+    <string name="display_access_apps_summary">Апликациите што ги дозволувате може да го користат уредот за приказ на брајово писмо со сопствен BRLTTY. Додека некоја го користи, SandFly не го користи уредот, а апликацијата го прима секое копче притиснато на него.</string>
+    <string name="display_access_apps_none">Ниедна апликација не може да го користи уредот за приказ на брајово писмо.</string>
+    <string name="pref_bd_math_code_title">Брајов код за математика</string>
+    <string name="pref_bd_latex_as_math_title">Прикажувај LaTeX како математика</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB технички</string>
+    <string name="pref_bd_following_items_title">Прикажувај ги следните ставки на повеќередни уреди</string>
+    <string name="pref_bd_graphic_area_title">Графичка површина на Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Текст</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Слика од фокусираната ставка</string>
 </resources>

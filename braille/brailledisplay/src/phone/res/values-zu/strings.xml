@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Bonisa njalo lo mlayezo uma amagama-ncazo etholakala</string>
   <string name="bd_usb_connect_dialog_title">Isibonisi se-Braille sixhunywe ku-USB</string>
   <string name="bd_usb_connect_dialog_message">I-%s yebhethri lakho ishaja isibonisi sakho se-braille.\n\nUma udinga ukushintshela ku-Bluetooth, nqamula i-USB yakho noma ihabhu le-USB bese uya kumasethingi e-SandFly &gt; Isibonisi se-Braille.</string>
-  <string name="bd_device">ifoni</string>
+  <string name="bd_device_phone">ifoni</string>
+  <string name="bd_device_tablet">ithebhulethi</string>
   <string name="bd_battery_low_dialog_title">Ibhethri le-%s liphansi</string>
   <string name="bd_battery_low_dialog_message">Ibhethri lakho le-%s lishaja isibonisi sakho se-braille.\n\nUkuze wonge ibhethri:\n\n
     1. Iya kumasethingi esibonisi se-braille\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Okukhishwa yi-braille kusikrini kuvaliwe</string>
     <string name="pref_secondary_output_code_title">Ithebula le-braille lesibili</string>
     <string name="pref_secondary_output_code_none">Lutho</string>
+    <string name="bd_preference_key_learning_mode_title">Zijwayeze imiyalo yesibonisi se-braille</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Funda imiyalo etholakala esibonisini sakho se-braille</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Xhuma isibonisi se-braille ukuze ufunde imiyalo</string>
+    <string name="bd_learning_mode_instructions">Cindezela ukhiye we-braille ukuze ufunde umsebenzi wawo. Cindezela u-control no-w noma u-escape ukuze uphume.</string>
+    <string name="bd_learning_mode_outro_message">Imisa imodi yokufunda</string>
+    <string name="bd_learning_mode_no_display_found">Asikho isibonisi esitholiwe, imisa imodi yokufunda. Xhuma isibonisi se-braille bese uqala kabusha imodi yokufunda.</string>
+    <string name="display_access_channel">Ama-app asebenzisa isibonisi se-braille</string>
+    <string name="display_access_ask_title">Vumela i-<xliff:g id="app" example="LinDeck">%1$s</xliff:g> ukuthi isebenzise isibonisi sakho se-braille?</string>
+    <string name="display_access_ask_text">I-SandFly igcina isibonisi uze uvumele.</string>
+    <string name="display_access_warning">Ngenkathi i-<xliff:g id="app" example="LinDeck">%1$s</xliff:g> isebenzisa isibonisi se-braille, ithola wonke okhiye abacindezelwe esibonisini, kuhlanganise nalokho okuthayiphayo, futhi ibonisa lokho ekukhethayo kumaseli. I-SandFly ayisisebenzisi isibonisi ngaleso sikhathi. Vumela kuphela ama-app owathembayo.</string>
+    <string name="display_access_allow">Vumela</string>
+    <string name="display_access_deny">Ungavumeli</string>
+    <string name="display_access_apps_title">Ama-app asebenzisa isibonisi se-braille</string>
+    <string name="display_access_apps_summary">Ama-app owavumelayo angasebenzisa isibonisi se-braille nge-BRLTTY yawo. Ngenkathi enye yawo isisebenzisa, i-SandFly ayisisebenzisi isibonisi, futhi i-app ithola wonke okhiye abacindezelwe kuso.</string>
+    <string name="display_access_apps_none">Ayikho i-app engasebenzisa isibonisi se-braille.</string>
+    <string name="pref_bd_math_code_title">Ikhodi ye-braille yezibalo</string>
+    <string name="pref_bd_latex_as_math_title">Bonisa i-LaTeX njengezibalo</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB yobuchwepheshe</string>
+    <string name="pref_bd_following_items_title">Bonisa izinto ezilandelayo ezibonisini ezinemigqa eminingi</string>
+    <string name="pref_bd_graphic_area_title">Indawo yezithombe ye-Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Umbhalo</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Isithombe sento egxilisiwe</string>
 </resources>

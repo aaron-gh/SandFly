@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">កុំប្រើ</string>
   <string name="next_keyboard">ក្ដារចុច​បន្ទាប់</string>
   <string name="braille_tutorial_title">មេរៀន​ក្ដារចុច​អក្សរស្ទាប</string>
-  <string name="tutorial_intro_description">ដោយប្រើក្ដារចុចអក្សរស្ទាប អ្នកអាចប៉ះអេក្រង់ ដើម្បីបញ្ចូលអក្សរស្ទាប 6 ចំណុច។\n\nអ្នកកំពុងប្រើ Unified English Braille។ ដើម្បីប្ដូរភាសាវាយអក្សរ សូមចូលទៅកាន់ការកំណត់ SandFly។\n\nដើម្បីវាយអក្សរស្ទាប អ្នកត្រូវកាន់ និងប្រើទូរសព្ទតាមរបៀបផ្សេង។</string>
+  <string name="tutorial_intro_description_phone">ដោយប្រើក្ដារចុចអក្សរស្ទាប អ្នកអាចប៉ះអេក្រង់ ដើម្បីបញ្ចូលអក្សរស្ទាប 6 ចំណុច។\n\nអ្នកកំពុងប្រើ Unified English Braille។ ដើម្បីប្ដូរភាសាវាយអក្សរ សូមចូលទៅកាន់ការកំណត់ SandFly។\n\nដើម្បីវាយអក្សរស្ទាប អ្នកត្រូវកាន់ និងប្រើទូរសព្ទតាមរបៀបផ្សេង។</string>
+  <string name="tutorial_intro_description_tablet">ដោយប្រើក្តារចុចអក្សរស្ទាប អ្នកអាចប៉ះអេក្រង់របស់អ្នក ដើម្បីបញ្ចូលអក្សរស្ទាប 6 ចំណុច។\n\nអ្នកកំពុងប្រើ Unified English Braille។ ដើម្បីប្តូរភាសាបញ្ចូលរបស់អ្នក សូមចូលទៅកាន់ការកំណត់ SandFly។</string>
   <string name="next_step">បន្ទាប់</string>
   <string name="leave_keyboard">ចាកចេញពី​ក្ដារចុច​អក្សរស្ទាប</string>
   <string name="hold_six_fingers_description">អ្នកនឹងមិនអាចប្រើចលនា SandFly ធម្មតានៅក្នុងក្តារចុចអក្សរស្ទាបបានទេ។\n\nដើម្បីចាប់ផ្តើម ចូរយើងរៀបចំទីតាំងនៃចំណុចអក្សរស្ទាបទាំង 6 នៅពេលអ្នកវាយ។</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">ចាប់ពីពេលនេះតទៅ អ្នកនឹងមិនអាចប្រើចលនា SandFly ធម្មតាបានទេ។ SandFlyមិនអាចប្រើបានទេ ពេលកំពុងប្រើក្តារចុចអក្សរស្ទាប។\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">ជាដំបូង សូមបែរ​ទូរសព្ទ​របស់អ្នក ដើម្បីឱ្យ​អេក្រង់​បែរចេញ​ពីអ្នក។\n\nបន្ទាប់មក បង្វិល​ទូរសព្ទ​ទៅផ្ដេក។ ដៃ​របស់អ្នក​គួរតែ​ក្ដាប់គែម​ទទឹងរបស់​ទូរសព្ទ។ ដៃស្ដាំ​របស់អ្នក​គួរតែកាន់​ចុងរន្ធ USB។ ដាក់ម្រាមដៃ​កណ្ដាល 3 របស់អ្នក​នៅលើ​អេក្រង់ ហើយប្រើ​កូនដៃ និងមេដៃ​របស់អ្នក ដើម្បី​ទ្រទូរសព្ទ។\n\nនៅពេល​ដែលអ្នក​រួចរាល់ សូមចុចពីរដង​នៅលើ​អេក្រង់​ដើម្បីបន្ត។\n\nដើម្បី​ចាកចេញពី​ក្ដារចុច​អក្សរស្ទាប សូមអូស​ចុះក្រោម​តម្រង់ទៅដី​ដោយប្រើ​ម្រាមដៃ 3។ ការធ្វើបែបនេះ​នឹងប្ដូរទៅ​ក្ដារចុចដើម​របស់អ្នក​វិញ។</string>
   <string name="rotate_orientation_continue_announcement">ទូរសព្ទ​របស់អ្នក​កំពុង​បញ្ឈរ។ ដើម្បីបន្ត សូមបង្វិល​ទូរសព្ទ​របស់អ្នក​ទៅផ្ដេក ដើម្បីឱ្យ​ចំហៀងទ្រវែង​ស្ថិតនៅក្រោម។ បន្ទាប់មក បែរ​អេក្រង់​ឱ្យចេញ​ពីអ្នក។ នៅពេល​ដែលអ្នក​រួចរាល់ សូមចុច​ពីរដងនៅលើ​អេក្រង់​ដើម្បីបន្ត។</string>
-  <string name="type_letter_a_announcement">បន្តបែរ​អេក្រង់​ចេញពីអ្នក។ កាន់​ទូរសព្ទ​របស់អ្នក​ដោយដៃ​ទាំងពីរនៅ​គែមទទឹង​របស់ទូរសព្ទ ដើម្បីឱ្យ​ម្រាមដៃ​កណ្ដាល 3 នៃ​ដៃម្ខាងៗ​របស់អ្នក​អាចប៉ះ​អេក្រង់បាន។\n\nម្រាមដៃ​ចង្អុល​ខាងឆ្វេង​របស់អ្នក​គួរតែ​ស្ថិតនៅលើ​ចំណុលេខ 1។ ឥឡូវនេះ សូមចុច​ចំណុចលេខ 1 ដើម្បី​វាយបញ្ចូល​អក្សរ “A”។</string>
+  <string name="type_letter_a_announcement_phone">បន្តបែរ​អេក្រង់​ចេញពីអ្នក។ កាន់​ទូរសព្ទ​របស់អ្នក​ដោយដៃ​ទាំងពីរនៅ​គែមទទឹង​របស់ទូរសព្ទ ដើម្បីឱ្យ​ម្រាមដៃ​កណ្ដាល 3 នៃ​ដៃម្ខាងៗ​របស់អ្នក​អាចប៉ះ​អេក្រង់បាន។\n\nម្រាមដៃ​ចង្អុល​ខាងឆ្វេង​របស់អ្នក​គួរតែ​ស្ថិតនៅលើ​ចំណុលេខ 1។ ឥឡូវនេះ សូមចុច​ចំណុចលេខ 1 ដើម្បី​វាយបញ្ចូល​អក្សរ “A”។</string>
+  <string name="type_letter_a_announcement_tablet">ម្រាមដៃចង្អុលខាងឆ្វេងរបស់អ្នកគួរស្ថិតនៅលើចំនុចទី 1។ ឥឡូវនេះ សូមប៉ះចំនុចទី 1 ដើម្បីវាយអក្សរ “A”។</string>
   <string name="type_letter_a_inactive_announcement">ចុច​ចំណុចលេខ 1 ដោយប្រើ​ម្រាមដៃចង្អុល​ខាងឆ្វេង​របស់អ្នក ដើម្បី​វាយបញ្ចូល​អក្សរ “A”</string>
   <string name="type_letter_inactive_announcement">ចុច %1$s ដើម្បី​វាយបញ្ចូល​អក្សរ %2$s</string>
   <string name="swipe_left_announcement">ដើម្បី​លុបអក្សរ សូមអូស​ទៅឆ្វេង។ សាកល្បង​ឥឡូវ​នេះ។</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">លាក់​ក្ដារចុច។ ជាទូទៅ ការធ្វើបែបនេះ​នឹងលាក់​ក្ដារចុច។ ក្ដារចុច​អក្សរស្ទាប​នឹងបន្តបើក ដោយសារ​អ្នកស្ថិត​នៅក្នុង​ការសិក្សា​មេរៀន​នៅឡើយ។</string>
   <string name="swipe_down_3_fingers_announcement">ដើម្បី​ប្ដូរទៅ​ក្ដារចុច​ផ្សេងទៀត​របស់អ្នក សូមអូស​ចុះក្រោម​ដោយប្រើ​ម្រាមដៃ 3។ សាកល្បង​ឥឡូវ​នេះ។</string>
   <string name="swipe_down_3_fingers_completed_announcement">ក្ដារចុច​បន្ទាប់។ ជាទូទៅ ការធ្វើបែបនេះ​នឹងប្ដូរទៅ​ក្ដារចុច​បន្ទាប់។ លើកនេះ អ្នកកំពុង​ស្ថិតនៅក្នុង​ក្ដារចុច​អក្សរស្ទាប ដោយសារ​អ្នកស្ថិត​នៅក្នុង​ការសិក្សា​មេរៀន​នៅឡើយ។</string>
-  <string name="swipe_up_3_fingers_announcement">អ្នកក៏អាចវាយបញ្ចូល​នៅក្នុងមុខងារនៅលើតុបានផងដែរ ដោយដាក់ទូរសព្ទ​របស់អ្នក​ឱ្យរាបស្មើនៅលើតុ។ ដើម្បីបញ្ចប់មេរៀននេះ សូមអូសឡើងលើដោយប្រើម្រាមដៃ 3 ហើយរកមើល​ជម្រើស \"បញ្ចប់មេរៀន\"</string>
-  <string name="open_context_menu_announcement">ម៉ឺនុយជម្រើសត្រូវបានបើក។ ត្រឡប់ទូរសព្ទរបស់អ្នកមកវិញ ដើម្បីឱ្យវាបែរមុខអ្នក ហើយកាន់វាជាធម្មតា។ ឥឡូវនេះអ្នកអាចប្រើចលនា SandFly ធម្មតា ដើម្បីរុករក។ អូសទៅស្តាំដើម្បីមើលជម្រើសច្រើនទៀត។</string>
+  <string name="swipe_up_3_fingers_announcement_phone">អ្នកក៏អាចវាយបញ្ចូល​នៅក្នុងមុខងារនៅលើតុបានផងដែរ ដោយដាក់ទូរសព្ទ​របស់អ្នក​ឱ្យរាបស្មើនៅលើតុ។ ដើម្បីបញ្ចប់មេរៀននេះ សូមអូសឡើងលើដោយប្រើម្រាមដៃ 3 ហើយរកមើល​ជម្រើស \"បញ្ចប់មេរៀន\"</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">ដើម្បីបញ្ចប់ការបង្រៀន សូមអូសឡើងលើដោយប្រើម្រាមដៃ 3 ហើយស្វែងរកជម្រើសបញ្ចប់ការបង្រៀន</string>
+  <string name="open_context_menu_announcement_phone">ម៉ឺនុយជម្រើសត្រូវបានបើក។ ត្រឡប់ទូរសព្ទរបស់អ្នកមកវិញ ដើម្បីឱ្យវាបែរមុខអ្នក ហើយកាន់វាជាធម្មតា។ ឥឡូវនេះអ្នកអាចប្រើចលនា SandFly ធម្មតា ដើម្បីរុករក។ អូសទៅស្តាំដើម្បីមើលជម្រើសច្រើនទៀត។</string>
+  <string name="open_context_menu_announcement_tablet">ម៉ឺនុយជម្រើសត្រូវបានបើក។ ឥឡូវនេះអ្នកអាចប្រើកាយវិការ SandFly ធម្មតា ដើម្បីរុករក។ អូសទៅស្តាំដើម្បីមើលជម្រើសច្រើនទៀត។</string>
   <string name="hold_six_fingers_announcement">%s\nដាក់ឧបករណ៍របស់អ្នកឱ្យរាបស្មើនៅលើតុ។ បន្ទាប់មក ចុចអេក្រង់ឱ្យជាប់ដោយប្រើ​ម្រាមដៃកណ្ដាល 3 នៃដៃម្ខាងៗ​នៅក្នុងទីតាំងដែលងាយស្រួល​សម្រាប់ឱ្យអ្នក​វាយបញ្ចូល។</string>
   <string name="hold_six_fingers_inactive_announcement">ដាក់ឧបករណ៍របស់អ្នកឱ្យរាបស្មើនៅលើតុ។ បន្ទាប់មក ចុចអេក្រង់ឱ្យជាប់ដោយប្រើ​ម្រាមដៃកណ្ដាល 3 នៃដៃម្ខាងៗ​នៅក្នុងទីតាំងដែលងាយស្រួល​សម្រាប់ឱ្យអ្នក​វាយបញ្ចូល។</string>
-  <string name="finish_tutorial_announcement">កំពុង​បង្ហាញ​ក្ដារចុច​អក្សរស្ទាប។ សូមបែរ​ទូរសព្ទ​របស់អ្នក ដើម្បីឱ្យ​អេក្រង់​បែរចេញ​ពីអ្នក។ បង្វិល​ទូរសព្ទ​ទៅផ្ដេក។ រួច​ចាប់ផ្ដើម​វាយបញ្ចូល​។</string>
+  <string name="finish_tutorial_announcement_phone">កំពុង​បង្ហាញ​ក្ដារចុច​អក្សរស្ទាប។ សូមបែរ​ទូរសព្ទ​របស់អ្នក ដើម្បីឱ្យ​អេក្រង់​បែរចេញ​ពីអ្នក។ បង្វិល​ទូរសព្ទ​ទៅផ្ដេក។ រួច​ចាប់ផ្ដើម​វាយបញ្ចូល​។</string>
+  <string name="finish_tutorial_announcement_tablet">បង្ហាញក្តារចុចអក្សរស្ទាប។</string>
   <string name="perform_hide_keyboard_announcement">លាក់​ក្ដារចុច</string>
   <string name="perform_switch_keyboard_announcement">ប្ដូរ​ក្ដារចុច</string>
   <string name="perform_submit_text_announcement">ដាក់បញ្ជូន​អត្ថបទ</string>
@@ -262,4 +267,13 @@
     <plurals name="field_suggestions_announcement">
         <item quantity="other">ការណែនាំបំពេញស្វ័យប្រវត្តិ %d</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">ការណែនាំពាក្យ</string>
+    <string name="title_pref_braille_next_word_suggestions">ការណែនាំពាក្យបន្ទាប់</string>
+    <string name="title_pref_ignored_edges">គែមដែលមិនអើពើ</string>
+    <string name="title_pref_ignored_edge_top">គែមខាងលើ</string>
+    <string name="title_pref_ignored_edge_bottom">គែមខាងក្រោម</string>
+    <string name="title_pref_ignored_edge_left">គែមខាងឆ្វេង</string>
+    <string name="title_pref_ignored_edge_right">គែមខាងស្ដាំ</string>
+    <string name="value_ignored_edge_off">បិទ</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> សង់ទីម៉ែត្រ</string>
 </resources>

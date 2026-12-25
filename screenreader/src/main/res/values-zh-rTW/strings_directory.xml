@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">排序依據</string>
+    <string name="directory_sort_name">名稱，A 到 Z</string>
+    <string name="directory_sort_name_descending">名稱，Z 到 A</string>
+    <string name="directory_sort_added">最新加入</string>
+    <string name="directory_sort_updated">最近更新</string>
+    <string name="directory_sort_rating">評分最高</string>
+    <string name="directory_sort_downloads">下載次數最多</string>
+    <string name="directory_category">類別</string>
+    <string name="directory_category_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>的類別</string>
+    <string name="directory_category_all">所有類別</string>
+    <string name="directory_category_none">沒有類別</string>
+    <plurals name="directory_category_items">
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>，<xliff:g id="count" example="4">%2$d</xliff:g> 個項目</item>
+    </plurals>
+    <string name="directory_category_value">類別：<xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">選擇類別</string>
+    <string name="directory_no_categories">沒有類別</string>
+    <string name="directory_error_category">這種項目無法使用這個類別。</string>
+</resources>

@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">Jede Zeile wie die, in der es steht</string>
     <string name="script_builder_rule_for_item_choice">Jedes Element wie das untersuchte Element</string>
     <string name="script_builder_setting_command">Befehl</string>
+    <string name="script_builder_recording_item_not_pressed">Das Element der Regel wurde nicht gedrückt. Drücken davor wird nicht aufgezeichnet.</string>
+    <string name="script_builder_when_audio_connect">Wenn ein Audiogerät verbunden wird</string>
+    <string name="script_builder_when_audio_disconnect">Wenn ein Audiogerät getrennt wird</string>
+    <string name="script_builder_when_audio_connect_value">Wenn ein Audiogerät verbunden wird: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Wenn ein Audiogerät getrennt wird: %1$s</string>
+    <string name="script_builder_device_name">Gerätename</string>
 </resources>

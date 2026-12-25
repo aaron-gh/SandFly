@@ -51,8 +51,9 @@ On watches:
 - **Practice gestures** isn't shown in **Help & feedback** or **Gestures**.
 - **User guide**, **Gesture trainer**, **Keyboard practice** and **Share log** aren't in **Help & feedback**, and settings screens have no **Help** button.
 - **Version history** and **Privacy policy** show the address of the page when the watch has no browser.
+- Macros don't offer the steps **Open settings page**, **Set volume**, **Set ringer mode**, **Press keys**, **Show message**, **Fetch link**, **Translate text** and **Share text**. See [](#macros).
 
-These features aren't available on watches, and their settings aren't shown: scripts, macros, custom menus, custom reading controls, voice commands, place markers, the screen grid, NVDA Remote, direct touch, **Double tap taps the screen**, back tap, shake, edge and corner gesture settings, **Hold, then gesture** and **Tap, then swipe** gestures, the braille keyboard, the handwriting keyboard, the SandFly keyboard, on-device AI, **Use SandFly as the wallpaper**, **Speaker when away from your ear**, **Reset accessibility audio after calls**, **Volume key shortcuts with the screen off**, and **Show instructions for turning off SandFly**.
+These features aren't available on watches, and their settings aren't shown: scripts, place markers, the screen grid, NVDA Remote, direct touch, **Double tap taps the screen**, back tap, shake, edge and corner gesture settings, **Hold, then gesture** and **Tap, then swipe** gestures, the braille keyboard, the handwriting keyboard, the SandFly keyboard, on-device AI, **Use SandFly as the wallpaper**, **Speaker when away from your ear**, **Reset accessibility audio after calls**, **Volume key shortcuts with the screen off**, and **Show instructions for turning off SandFly**.
 
 For notifications on Samsung watches, see [](#notifications).
 

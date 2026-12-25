@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">사용 안 함</string>
   <string name="next_keyboard">다음 키보드</string>
   <string name="braille_tutorial_title">점자 키보드 가이드</string>
-  <string name="tutorial_intro_description">점자 키보드를 사용하면 화면을 탭하여 6점 점자를 입력할 수 있습니다.\n\n사용 중인 점자는 통합 영어 점자입니다. 입력 언어를 바꾸려면 SandFly 설정으로 이동하세요.\n\n점자를 입력하려면 휴대전화를 다른 방식으로 잡고 사용해야 합니다.</string>
+  <string name="tutorial_intro_description_phone">점자 키보드를 사용하면 화면을 탭하여 6점 점자를 입력할 수 있습니다.\n\n사용 중인 점자는 통합 영어 점자입니다. 입력 언어를 바꾸려면 SandFly 설정으로 이동하세요.\n\n점자를 입력하려면 휴대전화를 다른 방식으로 잡고 사용해야 합니다.</string>
+  <string name="tutorial_intro_description_tablet">점자 키보드를 사용하면 화면을 탭하여 6점 점자를 입력할 수 있습니다.\n\n통합 영어 점자를 사용하고 있습니다. 입력 언어를 전환하려면 SandFly 설정으로 이동하세요.</string>
   <string name="next_step">다음</string>
   <string name="leave_keyboard">점자 키보드 종료</string>
   <string name="hold_six_fingers_description">점자 키보드에서는 일반 SandFly 동작을 사용할 수 없습니다.\n\n시작하기 위해 입력할 때 사용할 점자 점 위치 6곳을 설정합니다.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">지금부터 일반적인 SandFly 동작은 사용할 수 없습니다. 점자 키보드를 사용할 때는 SandFly이 지원되지 않습니다.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">우선 화면이 내 반대쪽을 향하도록 휴대전화를 듭니다.\n\n다음으로 휴대전화가 가로 모드가 되도록 돌립니다. 손으로 휴대전화의 짧은 쪽 모서리를 쥐어야 합니다. 오른손으로 USB 포트가 있는 쪽을 잡아야 합니다. 가운데 세 손가락을 화면에 두고 새끼손가락과 엄지손가락으로 휴대전화를 지지합니다.\n\n준비가 되면 화면을 두 번 탭하여 계속합니다.\n\n점자 키보드를 종료하려면 세 손가락을 사용하여 땅을 향해 아래로 스와이프하세요. 이렇게 하면 원래 키보드로 다시 전환됩니다.</string>
   <string name="rotate_orientation_continue_announcement">휴대전화가 세로 모드입니다. 계속하려면 긴 쪽이 밑으로 가도록 휴대전화를 가로로 돌립니다. 그런 다음 화면이 나의 반대쪽을 향하도록 돌립니다. 준비가 되면 화면을 두 번 탭하여 계속합니다.</string>
-  <string name="type_letter_a_announcement">화면이 나의 반대쪽을 향하도록 유지합니다. 양손의 가운데 세 손가락이 화면을 터치할 수 있도록 두 손으로 휴대전화 양쪽의 짧은 쪽 모서리를 잡습니다.\n\n왼쪽 검지 손가락이 1점 위에 위치해야 합니다. 이제 1점을 탭하여 \'A\'를 입력합니다.</string>
+  <string name="type_letter_a_announcement_phone">화면이 나의 반대쪽을 향하도록 유지합니다. 양손의 가운데 세 손가락이 화면을 터치할 수 있도록 두 손으로 휴대전화 양쪽의 짧은 쪽 모서리를 잡습니다.\n\n왼쪽 검지 손가락이 1점 위에 위치해야 합니다. 이제 1점을 탭하여 \'A\'를 입력합니다.</string>
+  <string name="type_letter_a_announcement_tablet">왼쪽 집게손가락이 점 1 위에 있어야 합니다. 이제 점 1을 탭하여 문자 \"A\"를 입력하세요.</string>
   <string name="type_letter_a_inactive_announcement">왼쪽 검지 손가락으로 1점을 탭하여 \'A\'를 입력합니다</string>
   <string name="type_letter_inactive_announcement">%1$s을(를) 탭하여 글자 %2$s을(를) 입력합니다</string>
   <string name="swipe_left_announcement">글자를 삭제하려면 왼쪽으로 스와이프합니다. 지금 해 보세요.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">키보드를 숨깁니다. 보통 이렇게 하면 키보드가 사라집니다. 아직 가이드가 진행되고 있기 때문에 점자 키보드가 켜진 상태로 유지됩니다.</string>
   <string name="swipe_down_3_fingers_announcement">다른 키보드로 전환하려면 세 손가락으로 아래로 스와이프합니다. 지금 해 보세요.</string>
   <string name="swipe_down_3_fingers_completed_announcement">다음 키보드입니다. 보통 이렇게 하면 다음 키보드로 전환됩니다. 아직 가이드가 진행되고 있기 때문에 이번에는 점자 키보드가 켜진 상태로 유지됩니다.</string>
-  <string name="swipe_up_3_fingers_announcement">휴대전화를 탁자 위에 평평하게 올려놓고 탁자 모드에서 입력할 수도 있습니다. 가이드를 종료하려면 세 손가락을 사용하여 위로 스와이프하고 가이드 종료 옵션을 찾습니다.</string>
-  <string name="open_context_menu_announcement">옵션 메뉴가 열렸습니다. 화면이 나를 향하도록 휴대전화를 다시 돌려 평소와 같이 잡습니다. 이제 일반적인 SandFly 동작을 사용해 탐색할 수 있습니다. 옵션을 더 보려면 오른쪽으로 스와이프하세요.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">휴대전화를 탁자 위에 평평하게 올려놓고 탁자 모드에서 입력할 수도 있습니다. 가이드를 종료하려면 세 손가락을 사용하여 위로 스와이프하고 가이드 종료 옵션을 찾습니다.</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">튜토리얼을 마치려면 세 손가락을 사용하여 위로 스와이프하고 튜토리얼 종료 옵션을 찾으세요.</string>
+  <string name="open_context_menu_announcement_phone">옵션 메뉴가 열렸습니다. 화면이 나를 향하도록 휴대전화를 다시 돌려 평소와 같이 잡습니다. 이제 일반적인 SandFly 동작을 사용해 탐색할 수 있습니다. 옵션을 더 보려면 오른쪽으로 스와이프하세요.</string>
+  <string name="open_context_menu_announcement_tablet">옵션 메뉴가 열려 있습니다. 이제 일반 SandFly 동작을 사용하여 탐색할 수 있습니다. 더 많은 옵션을 보려면 오른쪽으로 스와이프하세요.</string>
   <string name="hold_six_fingers_announcement">%s\n기기를 탁자 위에 평평하게 올려놓습니다. 입력하기 편한 자세로 양손 가운데 세 손가락을 사용하여 화면을 길게 터치합니다.</string>
   <string name="hold_six_fingers_inactive_announcement">기기를 탁자 위에 평평하게 올려놓습니다. 입력하기 편한 자세로 양손 가운데 세 손가락을 사용하여 화면을 길게 터치합니다.</string>
-  <string name="finish_tutorial_announcement">점자 키보드를 표시하고 있습니다. 화면이 내 반대쪽을 향하도록 휴대전화를 돌립니다. 가로 모드가 되도록 휴대전화를 가로로 돌립니다. 그런 다음 키보드 입력을 시작합니다.</string>
+  <string name="finish_tutorial_announcement_phone">점자 키보드를 표시하고 있습니다. 화면이 내 반대쪽을 향하도록 휴대전화를 돌립니다. 가로 모드가 되도록 휴대전화를 가로로 돌립니다. 그런 다음 키보드 입력을 시작합니다.</string>
+  <string name="finish_tutorial_announcement_tablet">점자 키보드를 표시합니다.</string>
   <string name="perform_hide_keyboard_announcement">키보드 숨기기</string>
   <string name="perform_switch_keyboard_announcement">키보드 전환</string>
   <string name="perform_submit_text_announcement">텍스트 제출</string>
@@ -262,4 +267,13 @@
     <plurals name="field_suggestions_announcement">
         <item quantity="other">자동 완성 추천 %d개</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">단어 추천</string>
+    <string name="title_pref_braille_next_word_suggestions">다음 단어 추천</string>
+    <string name="title_pref_ignored_edges">무시할 가장자리</string>
+    <string name="title_pref_ignored_edge_top">위쪽 가장자리</string>
+    <string name="title_pref_ignored_edge_bottom">아래쪽 가장자리</string>
+    <string name="title_pref_ignored_edge_left">왼쪽 가장자리</string>
+    <string name="title_pref_ignored_edge_right">오른쪽 가장자리</string>
+    <string name="value_ignored_edge_off">사용 안함</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g>cm</string>
 </resources>

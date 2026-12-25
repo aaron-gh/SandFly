@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">স্ক্ৰীন দেখুওৱা হ’ল</string>
     <string name="individual_sound_full_charge">সম্পূৰ্ণ চাৰ্জ</string>
     <string name="individual_sound_emoji">ইম’জি</string>
+    <string name="individual_sound_unlock">আনলক</string>
+    <string name="individual_vibration_braille_space_or_cursor">ব্ৰেইল কীব’ৰ্ড: স্পে’চ বা কাৰ্ছৰ নিয়া</string>
+    <string name="individual_vibration_braille_delete">ব্ৰেইল কীব’ৰ্ড: বৰ্ণ মচা</string>
 </resources>

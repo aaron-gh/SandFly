@@ -30,9 +30,9 @@
   <string name="how_to_use_braille_keyboard">Як користуватися брайлівською клавіатурою</string>
   <string name="use_brailleime_pref_dialog_case_ime_enabled">Щоб використовувати брайлівську клавіатуру, відкрийте звичайну клавіатуру, а тоді натисніть значок %1$s (зазвичай він розташований у правому нижньому куті). Виберіть \"%2$s\".</string>
   <string name="use_brailleime_pref_dialog_case_ime_disabled_settings">1. Натисніть \"Налаштування\" нижче. На наступному екрані ввімкніть опцію \"%1$s\".\n\n2. Відкрийте звичайну клавіатуру, а тоді натисніть \"Змінити метод введення\" %2$s (зазвичай цей значок розташований у правому нижньому куті).\n\n3. Виберіть \"%1$s\".</string>
-  <string name="use_brailleime_pref_dialog_case_ime_enabled_gboard">Якщо у вас немає варіанту вибору клавіатури, спробуйте встановити %s – клавіатуру Google.</string>
+  <string name="use_brailleime_pref_dialog_case_ime_enabled_gboard">Якщо у вас немає варіанту вибору клавіатури, спробуйте встановити %s — клавіатуру Google.</string>
   <string name="use_brailleime_pref_dialog_case_ime_disabled_turn_on">1. Увімкніть брайлівську клавіатуру нижче.\n\n2. Відкрийте звичайну клавіатуру, а тоді натисніть \"Змінити метод введення\" %2$s (зазвичай цей значок розташований у правому нижньому куті).\n\n3. Виберіть \"%1$s\".</string>
-  <string name="use_brailleime_pref_dialog_case_ime_disabled_turn_on_gboard">Якщо неможливо змінити клавіатуру, спробуйте встановити %s – клавіатуру Google.</string>
+  <string name="use_brailleime_pref_dialog_case_ime_disabled_turn_on_gboard">Якщо неможливо змінити клавіатуру, спробуйте встановити %s — клавіатуру Google.</string>
   <string name="use_brailleime_pref_button_case_ime_disabled_settings">Налаштування</string>
   <string name="use_brailleime_pref_button_case_ime_disabled_turn_on">Увімкнути</string>
   <string name="use_brailleime_pref_button_case_ime_disabled_turn_on_announcement">Увімкнути брайлівську клавіатуру</string>
@@ -42,17 +42,17 @@
   <string name="preferred_typing_language_title">Бажана мова введення</string>
   <string name="preferred_braille_grade_title">Бажаний рівень шрифту Брайля</string>
   <string name="switch_input_code_gesture_tip_dialog_title">Швидко змінити мову під час введення</string>
-  <string name="switch_input_code_gesture_tip_dialog_message">Щоб змінити мову під час введення тексту на брайлівській клавіатурі, проведіть угору по екрану 3 пальцями. Потім виберіть наступну мову.</string>
+  <string name="switch_input_code_gesture_tip_dialog_message">Щоб змінити мову під час введення тексту на брайлівській клавіатурі, проведіть угору по екрану 3 пальцями. Потім виберіть «Перейти на наступну мову».</string>
   <string name="title_pref_accumulate_presses">Включати всі натиснуті крапки</string>
   <string name="summary_pref_accumulate_presses">Кожна натиснута крапка є частиною вводу, навіть якщо її відпустили перед іншими крапками</string>
   <string name="title_pref_reverse_dots">Поміняти місцями ліві й праві крапки</string>
   <string name="summary_pref_reverse_dots">Крапки 1, 2 і 3 міняються місцями з крапками 4, 5 і 6</string>
-  <string name="bd_preference_braille_contracted">Скорочена брайлівська розкладка</string>
-  <string name="bd_preference_braille_uncontracted">Розширена брайлівська розкладка</string>
+  <string name="bd_preference_braille_contracted">Шрифт Брайля зі скороченнями</string>
+  <string name="bd_preference_braille_uncontracted">Шрифт Брайля без скорочень</string>
   <string name="context_menu_title">Параметри брайлівської клавіатури</string>
-  <string name="context_menu_input_language_selection">Вибрати таку мову: %s</string>
+  <string name="context_menu_input_language_selection">Перейти на наступну мову: %s</string>
   <string name="context_menu_input_language_selection_summary">Зараз використовується: %s</string>
-  <string name="context_menu_switch_contracted_status_selection">Переключитися на брайлівську клавіатуру %s</string>
+  <string name="context_menu_switch_contracted_status_selection">Перейти на шрифт Брайля %s</string>
   <string name="contracted">зі скороченнями</string>
   <string name="uncontracted">без скорочень</string>
   <string name="context_menu_review_gestures_selection">Переглянути жести</string>
@@ -109,16 +109,16 @@
   <string name="sandfly_off_custom_gestures_dialog_message">Функцію SandFly вимкнено. Увімкніть її, щоб змінити жести для брайлівської клавіатури.</string>
   <string name="sandfly_off_custom_gestures_dialog_positive_button">Відкрити налаштування</string>
   <string name="reset_gestures_dialog_title">Скинути всі жести?</string>
-  <string name="reset_gestures_dialog_message">Для всіх жестів для брайлівської клавіатури буде відновлено значення за умовчанням</string>
+  <string name="reset_gestures_dialog_message">Для всіх жестів брайлівської клавіатури буде відновлено типові значення</string>
   <string name="reset_gestures_dialog_positive_button">Скинути</string>
-  <string name="reset_to_default_dialog_title">Скинути дію для жесту?</string>
-  <string name="reset_to_default_dialog_message">Для дії буде відновлено жест \"%s\".\n\nЯкщо цей жест використовується для іншої дії, її буде замінено.</string>
+  <string name="reset_to_default_dialog_title">Відновити типовий жест?</string>
+  <string name="reset_to_default_dialog_message">Для дії буде відновлено жест «%s».\n\nЯкщо цей жест використовується для іншої дії, її буде замінено.</string>
   <string name="reset_to_default_dialog_positive_button">Скинути</string>
   <string name="reset_to_default_dialog_snackbar">Жест скинуто</string>
   <string name="custom_gestures_dialog_description">поточний жест</string>
-  <string name="custom_gestures_dialog_share_description">Для цієї дії використовується той самий жест, що й для дії \"%s\". Якщо змінити цей жест, він зміниться для обох дій.</string>
+  <string name="custom_gestures_dialog_share_description">Для цієї дії використовується той самий жест, що й для дії «<xliff:g id="action">%s</xliff:g>». Якщо змінити цей жест, він зміниться для обох дій.</string>
   <string name="custom_gestures_dialog_change_gesture_button">Змінити жест</string>
-  <string name="custom_gestures_dialog_reset_to_default_button">Відновити значення за умовчанням</string>
+  <string name="custom_gestures_dialog_reset_to_default_button">Відновити типовий жест</string>
   <string name="custom_gestures_dialog_remove_button">Вилучити жест</string>
   <string name="change_gestures_dialog_message_title">Як змінити жест</string>
   <string name="change_gestures_dialog_message">На наступному екрані відкриється брайлівська клавіатура, і ви не зможете використовувати жести SandFly.\n\nКоли ця клавіатура відкриється, виконайте потрібний жест або проведіть двома пальцями вниз, щоб її закрити й скасувати зміну жесту.\n\nПереглянути доступні жести\n</string>
@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Не використовувати</string>
   <string name="next_keyboard">Наступна клавіатура</string>
   <string name="braille_tutorial_title">Навчальний посібник до брайлівської клавіатури</string>
-  <string name="tutorial_intro_description">Коли ввімкнено брайлівську розкладку клавіатури, ви можете вводити шестикрапкові брайлівські символи, торкаючись екрана.\n\nЗараз використовується уніфікований англійський шрифт Брайля. Щоб змінити мову введення, перейдіть у налаштування SandFly.\n\nЩоб вводити брайлівські символи, потрібно тримати й використовувати телефон по-іншому.</string>
+  <string name="tutorial_intro_description_phone">Коли ввімкнено брайлівську розкладку клавіатури, ви можете вводити шестикрапкові брайлівські символи, торкаючись екрана.\n\nЗараз використовується уніфікований англійський шрифт Брайля. Щоб змінити мову введення, перейдіть у налаштування SandFly.\n\nЩоб вводити брайлівські символи, потрібно тримати й використовувати телефон по-іншому.</string>
+  <string name="tutorial_intro_description_tablet">Коли ввімкнено брайлівську розкладку клавіатури, ви можете вводити шестикрапкові брайлівські символи, торкаючись екрана.\n\nЗараз використовується уніфікований англійський шрифт Брайля. Щоб змінити мову введення, перейдіть у налаштування SandFly.</string>
   <string name="next_step">Далі</string>
   <string name="leave_keyboard">Закрити брайлівську клавіатуру</string>
   <string name="hold_six_fingers_description">Ви не зможете використовувати звичайні жести SandFly із брайлівською клавіатурою.\n\nЩоб почати, налаштуємо положення шести брайлівських крапок для введення.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Ви більше не зможете використовувати звичайні жести SandFly. Функція SandFly недоступна, коли використовується брайлівська клавіатура.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Щоб розпочати, візьміть телефон екраном від себе.\n\nТепер поверніть його в горизонтальне положення та візьміть за коротші сторони корпусу. Сторона з USB-портом має бути в правій руці. Покладіть вказівний, середній і безіменний пальці кожної руки на екран. Підтримуйте телефон мізинцями й великими пальцями.\n\nКоли будете готові, двічі торкніться екрана, щоб продовжити.\n\nЩоб закрити брайлівську клавіатуру, проведіть трьома пальцями вниз. Ви перейдете до звичайної клавіатури.</string>
   <string name="rotate_orientation_continue_announcement">Ваш телефон у вертикальному положенні. Поверніть його в горизонтальне положення, довшим ребром донизу. Потім поверніть телефон екраном від себе. Коли будете готові, двічі торкніться екрана, щоб продовжити.</string>
-  <string name="type_letter_a_announcement">Поверніть екран від себе. Тримайте телефон обома руками за торці, щоб вказівний, середній і безіменний пальці кожної руки могли торкатися екрана.\n\nЛівий вказівний палець має лежати на крапці 1. Тепер натисніть крапку 1, щоб ввести букву \"A\"</string>
+  <string name="type_letter_a_announcement_phone">Поверніть екран від себе. Тримайте телефон обома руками за торці, щоб вказівний, середній і безіменний пальці кожної руки могли торкатися екрана.\n\nЛівий вказівний палець має лежати на крапці 1. Тепер натисніть крапку 1, щоб увести літеру «A».</string>
+  <string name="type_letter_a_announcement_tablet">Лівий вказівний палець має лежати на крапці 1. Тепер натисніть крапку 1, щоб увести літеру «A».</string>
   <string name="type_letter_a_inactive_announcement">Натисніть крапку 1 лівим вказівним пальцем, щоб ввести букву \"A\".</string>
   <string name="type_letter_inactive_announcement">Натисніть точку %1$s, щоб ввести букву \"%2$s\"</string>
   <string name="swipe_left_announcement">Щоб видалити букву, проведіть пальцем ліворуч. Спробуйте зараз.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Сховати клавіатуру. Зазвичай ця команда ховає клавіатуру, але зараз брайлівська клавіатура залишиться відкритою, оскільки ви ще не завершили навчання.</string>
   <string name="swipe_down_3_fingers_announcement">Щоб перейти до іншої клавіатури, проведіть трьома пальцями вниз. Спробуйте зараз.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Наступна клавіатура. Зазвичай ця команда вмикає наступну клавіатуру, але зараз брайлівська клавіатура залишиться відкритою, оскільки ви ще не завершили навчання.</string>
-  <string name="swipe_up_3_fingers_announcement">Ви також можете вводити текст у настільному режимі, поклавши телефон на стіл. Щоб завершити навчання, проведіть трьома пальцями вгору та знайдіть відповідний варіант</string>
-  <string name="open_context_menu_announcement">Відкрито меню параметрів. Переверніть телефон екраном до себе й тримайте його як зазвичай. Тепер ви можете використовувати звичайні жести SandFly для навігації. Проведіть пальцем праворуч, щоб переглянути інші варіанти.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Ви також можете вводити текст у настільному режимі, поклавши телефон на стіл. Щоб завершити навчання, проведіть трьома пальцями вгору та знайдіть відповідний варіант</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Щоб завершити навчання, проведіть трьома пальцями вгору та знайдіть відповідний варіант</string>
+  <string name="open_context_menu_announcement_phone">Відкрито меню параметрів. Переверніть телефон екраном до себе й тримайте його як зазвичай. Тепер ви можете використовувати звичайні жести SandFly для навігації. Проведіть пальцем праворуч, щоб переглянути інші варіанти.</string>
+  <string name="open_context_menu_announcement_tablet">Відкрито меню параметрів. Тепер ви можете використовувати звичайні жести SandFly для навігації. Проведіть пальцем праворуч, щоб переглянути інші варіанти.</string>
   <string name="hold_six_fingers_announcement">%s\nПокладіть пристрій на стіл. Натисніть і втримуйте екран безіменним, середнім та вказівним пальцями кожної руки в тому положенні, у якому вам зручно вводити текст.</string>
   <string name="hold_six_fingers_inactive_announcement">Покладіть пристрій на стіл. Натисніть і втримуйте екран безіменним, середнім та вказівним пальцями кожної руки в тому положенні, у якому вам зручно вводити текст.</string>
-  <string name="finish_tutorial_announcement">Показ брайлівської клавіатури. Тримайте телефон екраном від себе. Потім поверніть його горизонтально. Почніть вводити текст.</string>
+  <string name="finish_tutorial_announcement_phone">Показ брайлівської клавіатури. Тримайте телефон екраном від себе. Потім поверніть його горизонтально. Почніть вводити текст.</string>
+  <string name="finish_tutorial_announcement_tablet">Показ брайлівської клавіатури.</string>
   <string name="perform_hide_keyboard_announcement">Сховати клавіатуру</string>
   <string name="perform_switch_keyboard_announcement">Змінити клавіатуру</string>
   <string name="perform_submit_text_announcement">Надіслати текст</string>
@@ -242,7 +247,7 @@
     <string name="summary_pref_tablet_held_up_faces_away">Якщо вимкнено, піднятий планшет або розкладений телефон використовує розкладку настільного режиму, екраном до вас</string>
     <string name="title_pref_typing_sounds">Звуки введення</string>
     <string name="summary_pref_typing_sounds">Відтворювати клацання клавіатури під час введення символу, пробілу чи нового рядка або видалення</string>
-    <string name="skip_tutorial">Пропустити підручник</string>
+  <string name="skip_tutorial">Пропустити навчальний посібник</string>
     <string name="perform_action_no_send_button">Кнопку надсилання не знайдено</string>
   <string name="title_pref_speak_submitting">Промовляти «Надсилання тексту»</string>
   <string name="title_pref_quick_calibration">Оновити положення крапок однією рукою, потім іншою</string>
@@ -265,4 +270,13 @@
         <item quantity="many">%d пропозицій автозаповнення</item>
         <item quantity="other">%d пропозиції автозаповнення</item>
     </plurals>
+  <string name="title_pref_braille_word_suggestions">Пропозиції слів</string>
+  <string name="title_pref_braille_next_word_suggestions">Пропозиції наступного слова</string>
+  <string name="title_pref_ignored_edges">Ігноровані краї</string>
+  <string name="title_pref_ignored_edge_top">Верхній край</string>
+  <string name="title_pref_ignored_edge_bottom">Нижній край</string>
+  <string name="title_pref_ignored_edge_left">Лівий край</string>
+  <string name="title_pref_ignored_edge_right">Правий край</string>
+  <string name="value_ignored_edge_off">Вимкнено</string>
+  <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> см</string>
 </resources>

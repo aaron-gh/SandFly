@@ -144,4 +144,6 @@
     <string name="on_device_ai_not_enough_memory">可用内存不足以运行 %1$s。请关闭一些应用，或在端侧 AI 设置中选择更小的模型。</string>
     <!-- Spoken when Android stopped the model while it was working, most likely for lack of memory. %1$s is the model name. [CHAR LIMIT=NONE] -->
     <string name="on_device_ai_stopped">%1$s 已停止，可能是手机内存耗尽。请在端侧 AI 设置中选择更小的模型。</string>
+    <string name="on_device_ai_timed_out">%1$s 回答超时。请重试，或在端侧 AI 设置中设置更长的回答时限。</string>
+    <string name="on_device_ai_still_stopping">端侧模型仍在停止上一个回答。请稍后再试。</string>
 </resources>

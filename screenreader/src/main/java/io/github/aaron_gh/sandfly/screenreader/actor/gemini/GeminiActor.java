@@ -184,7 +184,15 @@ public class GeminiActor {
 
   private static final String TAG = "GeminiActor";
 
-  private static final long KEEP_WAITING_TIME_MS = SECONDS.toMillis(35);
+  /** How long to wait for Gemini, whose requests end on their own within 50 s. */
+  private static final long KEEP_WAITING_TIME_MS = SECONDS.toMillis(53);
+
+  /**
+   * How long to wait for another AI service or SandFly Pro, whose first attempt ends on its own
+   * after {@link AiServiceRequestPerformer#TIMEOUT_MS}, with the same margin as for Gemini.
+   */
+  private static final long AI_SERVICE_KEEP_WAITING_TIME_MS =
+      AiServiceRequestPerformer.TIMEOUT_MS + SECONDS.toMillis(3);
 
   private final Context context;
   private final SandFlyService service;
@@ -200,8 +208,9 @@ public class GeminiActor {
   private final ProgressTonePlayer progressTonePlayer;
   // Whether the on-device model reports when it loads, so its loading tones can be told apart.
   private boolean reportsModelStages;
-  // The image description that waits for its answer, which the progress tones' timeout ends.
-  private @Nullable OneAnswer waitingImageDescription;
+  // Ends the request that waits for its answer with the timeout message, when the progress tones'
+  // time limit passes.
+  private @Nullable Runnable endOnTimeout;
 
   private final BottomSheetResultOverlay bottomSheetResultOverlay;
 
@@ -393,8 +402,8 @@ public class GeminiActor {
                   : newStreamedDescription(requestId, imageBytes, /* screenDescription= */ false);
           // Only the first answer counts: a request that the timeout ended is not ended again
           // when its cancelled request reports.
-          OneAnswer responseListener =
-              new OneAnswer(
+          OneTextAnswer responseListener =
+              new OneTextAnswer(
                   new GeminiResponseListener() {
                     @Override
                     public boolean streams() {
@@ -439,7 +448,7 @@ public class GeminiActor {
             progressTonePlayer.stop();
             aiCoreEndpoint.cancelCommand();
             startProgressTones();
-            waitingImageDescription = responseListener;
+            endOnTimeout = () -> responseListener.onResponse(ERROR_RESPONSE, timeoutMessage());
             cachedImageMap.put(requestId, imageBytes);
           }
         });
@@ -516,41 +525,44 @@ public class GeminiActor {
         TextUtils.isEmpty(query)
             ? newStreamedDescription(requestId, imageBytes, /* screenDescription= */ true)
             : null;
+    // Only the first answer counts: a request that the timeout ended is not ended again when its
+    // cancelled request, or a late answer, reports.
     var responseListener =
-        new GeminiResponseCallback<OverviewResponse>() {
-          @Override
-          public boolean streams() {
-            return stream != null;
-          }
+        new OneAnswer<OverviewResponse>(
+            new GeminiResponseCallback<OverviewResponse>() {
+              @Override
+              public boolean streams() {
+                return stream != null;
+              }
 
-          @Override
-          public void onChunk(String chunk) {
-            onStreamedChunk(stream, chunk);
-          }
+              @Override
+              public void onChunk(String chunk) {
+                onStreamedChunk(stream, chunk);
+              }
 
-          @Override
-          public void onResponse(FinishReason finishReason, OverviewResponse response) {
-            endStream(
-                requestId,
-                stream,
-                finishReason == STOP && response instanceof OverviewResponse.Success);
-            if (saved != null
-                && finishReason == STOP
-                && response instanceof OverviewResponse.Success success) {
-              saved.put(key, saveableScreenOverview(success));
-            }
-            // Instead of providing direct feedback, #handleImageCaptionResponse will send the
-            // result to the pipeline and rearrange it in ImageCaptioner. For use cases other than
-            // image captioning, we need another method to handle the result.
-            handleScreenOverviewResponse(requestId, finishReason, response);
-          }
+              @Override
+              public void onResponse(FinishReason finishReason, OverviewResponse response) {
+                endStream(
+                    requestId,
+                    stream,
+                    finishReason == STOP && response instanceof OverviewResponse.Success);
+                if (saved != null
+                    && finishReason == STOP
+                    && response instanceof OverviewResponse.Success success) {
+                  saved.put(key, saveableScreenOverview(success));
+                }
+                // Instead of providing direct feedback, #handleImageCaptionResponse will send the
+                // result to the pipeline and rearrange it in ImageCaptioner. For use cases other
+                // than image captioning, we need another method to handle the result.
+                handleScreenOverviewResponse(requestId, finishReason, response);
+              }
 
-          @Override
-          public void onError(ErrorReason errorReason) {
-            endStream(requestId, stream, /* complete= */ false);
-            handleScreenOverviewErrorResponse(requestId, errorReason);
-          }
-        };
+              @Override
+              public void onError(ErrorReason errorReason) {
+                endStream(requestId, stream, /* complete= */ false);
+                handleScreenOverviewErrorResponse(requestId, errorReason);
+              }
+            });
 
     GeminiCommand command;
     if (TextUtils.isEmpty(query)) {
@@ -572,8 +584,13 @@ public class GeminiActor {
       progressTonePlayer.stop();
       aiCoreEndpoint.cancelCommand();
       startProgressTones();
+      endOnTimeout =
+          () ->
+              responseListener.onResponse(
+                  ERROR_RESPONSE,
+                  new OverviewResponse.Error(
+                      /* errorReason= */ null, ERROR_RESPONSE, timeoutMessage()));
     }
-
   }
 
   /**
@@ -631,77 +648,83 @@ public class GeminiActor {
    */
   public void requestImageQna(
       Action action, String text, @Nullable List<ChatHistoryItem> history, byte[] imageBytes) {
-    GeminiResponseListener responseListener =
-        new GeminiResponseListener() {
-          @Override
-          public void onResponse(FinishReason finishReason, String text) {
-            // TODO: Add error handling for Gemini responses.
-            switch (finishReason) {
-              case STOP ->
-                  analytics.onGeminiEvent(
-                      SandFlyAnalytics.GEMINI_SUCCESS,
-                      /* serverSide= */ true,
-                      /* manualRequest= */ true);
-              case ERROR_PARSING_RESULT ->
-                  analytics.onGeminiFailEvent(
-                      SandFlyAnalytics.GEMINI_FAIL_FAIL_TO_PARSE_RESPONSE, /* serverSide= */ true);
-              case ERROR_RESPONSE ->
-                  analytics.onGeminiFailEvent(
-                      SandFlyAnalytics.GEMINI_FAIL_PROTOCOL_ERROR, /* serverSide= */ true);
-              case ERROR_BLOCKED ->
-                  analytics.onGeminiFailEvent(
-                      SandFlyAnalytics.GEMINI_FAIL_CONTENT_BLOCKED, /* serverSide= */ true);
-              case ERROR_NOT_FINISHED -> {
-                //  Do nothing.
+    // Only the first answer counts, as for descriptions.
+    OneTextAnswer responseListener =
+        new OneTextAnswer(
+            new GeminiResponseListener() {
+              @Override
+              public void onResponse(FinishReason finishReason, String text) {
+                // TODO: Add error handling for Gemini responses.
+                switch (finishReason) {
+                  case STOP ->
+                      analytics.onGeminiEvent(
+                          SandFlyAnalytics.GEMINI_SUCCESS,
+                          /* serverSide= */ true,
+                          /* manualRequest= */ true);
+                  case ERROR_PARSING_RESULT ->
+                      analytics.onGeminiFailEvent(
+                          SandFlyAnalytics.GEMINI_FAIL_FAIL_TO_PARSE_RESPONSE,
+                          /* serverSide= */ true);
+                  case ERROR_RESPONSE ->
+                      analytics.onGeminiFailEvent(
+                          SandFlyAnalytics.GEMINI_FAIL_PROTOCOL_ERROR, /* serverSide= */ true);
+                  case ERROR_BLOCKED ->
+                      analytics.onGeminiFailEvent(
+                          SandFlyAnalytics.GEMINI_FAIL_CONTENT_BLOCKED, /* serverSide= */ true);
+                  case ERROR_NOT_FINISHED -> {
+                    //  Do nothing.
+                  }
+                }
+                progressTonePlayer.stop();
+                if (TextUtils.isEmpty(text)) {
+                  // Response blocked, or a failure the endpoint could not explain.
+                  text = context.getString(R.string.gemini_error_message);
+                }
+                speak(text);
+                bottomSheetResultOverlay.onImageQnaResponse(text);
               }
-            }
-            progressTonePlayer.stop();
-            if (TextUtils.isEmpty(text)) {
-              // Response blocked, or a failure the endpoint could not explain.
-              text = context.getString(R.string.gemini_error_message);
-            }
-            speak(text);
-            bottomSheetResultOverlay.onImageQnaResponse(text);
-          }
 
-          @Override
-          public void onError(ErrorReason errorReason) {
-            switch (errorReason) {
-              case UNSUPPORTED ->
-                  analytics.onGeminiFailEvent(
-                      SandFlyAnalytics.GEMINI_FAIL_SERVICE_UNAVAILABLE, /* serverSide= */ true);
-              case DISABLED ->
-                  analytics.onGeminiFailEvent(
-                      SandFlyAnalytics.GEMINI_FAIL_USER_NOT_OPT_IN, /* serverSide= */ true);
-              case NETWORK_ERROR ->
-                  analytics.onGeminiFailEvent(
-                      SandFlyAnalytics.GEMINI_FAIL_NETWORK_UNAVAILABLE, /* serverSide= */ true);
-              case NO_IMAGE ->
-                  analytics.onGeminiFailEvent(
-                      SandFlyAnalytics.GEMINI_FAIL_NO_SCREENSHOT_PROVIDED, /* serverSide= */ true);
-              case BITMAP_COMPRESSION_FAIL ->
-                  analytics.onGeminiFailEvent(
-                      SandFlyAnalytics.GEMINI_FAIL_FAIL_TO_ENCODE_PICTURE, /* serverSide= */ true);
-              case EMPTY_PROMPT ->
-                  analytics.onGeminiFailEvent(
-                      SandFlyAnalytics.GEMINI_FAIL_COMMAND_NOT_PROVIDED, /* serverSide= */ true);
-              case FEATURE_DOWNLOADING -> {
-                // Do nothing
+              @Override
+              public void onError(ErrorReason errorReason) {
+                switch (errorReason) {
+                  case UNSUPPORTED ->
+                      analytics.onGeminiFailEvent(
+                          SandFlyAnalytics.GEMINI_FAIL_SERVICE_UNAVAILABLE, /* serverSide= */ true);
+                  case DISABLED ->
+                      analytics.onGeminiFailEvent(
+                          SandFlyAnalytics.GEMINI_FAIL_USER_NOT_OPT_IN, /* serverSide= */ true);
+                  case NETWORK_ERROR ->
+                      analytics.onGeminiFailEvent(
+                          SandFlyAnalytics.GEMINI_FAIL_NETWORK_UNAVAILABLE, /* serverSide= */ true);
+                  case NO_IMAGE ->
+                      analytics.onGeminiFailEvent(
+                          SandFlyAnalytics.GEMINI_FAIL_NO_SCREENSHOT_PROVIDED,
+                          /* serverSide= */ true);
+                  case BITMAP_COMPRESSION_FAIL ->
+                      analytics.onGeminiFailEvent(
+                          SandFlyAnalytics.GEMINI_FAIL_FAIL_TO_ENCODE_PICTURE,
+                          /* serverSide= */ true);
+                  case EMPTY_PROMPT ->
+                      analytics.onGeminiFailEvent(
+                          SandFlyAnalytics.GEMINI_FAIL_COMMAND_NOT_PROVIDED,
+                          /* serverSide= */ true);
+                  case FEATURE_DOWNLOADING -> {
+                    // Do nothing
+                  }
+                  case JOB_CANCELLED ->
+                      analytics.onGeminiFailEvent(
+                          SandFlyAnalytics.GEMINI_FAIL_USER_ABORT, /* serverSide= */ true);
+                }
+                progressTonePlayer.stop();
+                String text =
+                    context.getString(
+                        errorReason == ErrorReason.UNSUPPORTED
+                            ? R.string.ai_service_not_set_up
+                            : R.string.gemini_error_message);
+                speak(text);
+                bottomSheetResultOverlay.onImageQnaResponse(text);
               }
-              case JOB_CANCELLED ->
-                  analytics.onGeminiFailEvent(
-                      SandFlyAnalytics.GEMINI_FAIL_USER_ABORT, /* serverSide= */ true);
-            }
-            progressTonePlayer.stop();
-            String text =
-                context.getString(
-                    errorReason == ErrorReason.UNSUPPORTED
-                        ? R.string.ai_service_not_set_up
-                        : R.string.gemini_error_message);
-            speak(text);
-            bottomSheetResultOverlay.onImageQnaResponse(text);
-          }
-        };
+            });
 
     analytics.onGeminiEvent(
         SandFlyAnalytics.GEMINI_REQUEST, /* serverSide= */ true, /* manualRequest= */ true);
@@ -716,6 +739,7 @@ public class GeminiActor {
       progressTonePlayer.stop();
       aiCoreEndpoint.cancelCommand();
       startProgressTones();
+      endOnTimeout = () -> responseListener.onResponse(ERROR_RESPONSE, timeoutMessage());
     }
   }
 
@@ -724,23 +748,25 @@ public class GeminiActor {
    * waits. The listener gets the answer, or an error.
    */
   public void requestText(String prompt, GeminiResponseListener listener) {
-    GeminiResponseListener stopTones =
-        new GeminiResponseListener() {
-          @Override
-          public void onResponse(FinishReason finishReason, String text) {
-            progressTonePlayer.stop();
-            listener.onResponse(finishReason, text);
-          }
+    OneTextAnswer stopTones =
+        new OneTextAnswer(
+            new GeminiResponseListener() {
+              @Override
+              public void onResponse(FinishReason finishReason, String text) {
+                progressTonePlayer.stop();
+                listener.onResponse(finishReason, text);
+              }
 
-          @Override
-          public void onError(ErrorReason errorReason) {
-            progressTonePlayer.stop();
-            listener.onError(errorReason);
-          }
-        };
+              @Override
+              public void onError(ErrorReason errorReason) {
+                progressTonePlayer.stop();
+                listener.onError(errorReason);
+              }
+            });
     if (geminiEndpoint.requestText(prompt, stopTones)) {
       progressTonePlayer.stop();
       startProgressTones();
+      endOnTimeout = () -> stopTones.onResponse(ERROR_RESPONSE, timeoutMessage());
     }
   }
 
@@ -791,6 +817,7 @@ public class GeminiActor {
       progressTonePlayer.stop();
       geminiEndpoint.cancelCommand();
       progressTonePlayer.play(/* playTone= */ true, /* delayPlayTone= */ !manualTrigger);
+      endOnTimeout = null;
     }
   }
 
@@ -1367,24 +1394,28 @@ public class GeminiActor {
   }
 
   /**
-   * How long to wait for an answer to an image request. The cloud gives up after a fixed time. A
-   * model on the phone is slower, so the user sets it.
+   * How long to wait for an answer to an image request. The cloud gives up after a fixed time,
+   * which is longer for other AI services than for Gemini. A model on the phone is slower, so the
+   * user sets it.
    */
   public static long keepWaitingTimeMs(Context context) {
     SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(context);
-    return LocalModelManager.Companion.get(context).answersRequests()
-        ? SECONDS.toMillis(OnDeviceAiSettings.INSTANCE.timeoutSeconds(prefs))
+    if (LocalModelManager.Companion.get(context).answersRequests()) {
+      return SECONDS.toMillis(OnDeviceAiSettings.INSTANCE.timeoutSeconds(prefs));
+    }
+    return AiService.isSetUp(prefs, AiUse.DESCRIPTIONS)
+        ? AI_SERVICE_KEEP_WAITING_TIME_MS
         : KEEP_WAITING_TIME_MS;
   }
 
   private void onTimeout() {
-    OneAnswer imageDescription = waitingImageDescription;
-    waitingImageDescription = null;
+    @Nullable Runnable end = endOnTimeout;
+    endOnTimeout = null;
     geminiEndpoint.cancelOnTimeout();
     aiCoreEndpoint.cancelCommand();
-    // A cancelled request ends without a word, so the image description that timed out says so.
-    if (imageDescription != null) {
-      imageDescription.onResponse(ERROR_RESPONSE, timeoutMessage());
+    // A cancelled request ends without a word, so the request that timed out says so.
+    if (end != null) {
+      end.run();
     }
   }
 
@@ -1410,11 +1441,11 @@ public class GeminiActor {
    * Passes on the first answer or error of a request, and drops the ones after it. Main thread
    * only.
    */
-  private static final class OneAnswer implements GeminiResponseListener {
-    private final GeminiResponseListener listener;
+  private static class OneAnswer<T> implements GeminiResponseCallback<T> {
+    private final GeminiResponseCallback<T> listener;
     private boolean answered;
 
-    OneAnswer(GeminiResponseListener listener) {
+    OneAnswer(GeminiResponseCallback<T> listener) {
       this.listener = listener;
     }
 
@@ -1431,12 +1462,12 @@ public class GeminiActor {
     }
 
     @Override
-    public void onResponse(FinishReason finishReason, String text) {
+    public void onResponse(FinishReason finishReason, T response) {
       if (answered) {
         return;
       }
       answered = true;
-      listener.onResponse(finishReason, text);
+      listener.onResponse(finishReason, response);
     }
 
     @Override
@@ -1446,6 +1477,14 @@ public class GeminiActor {
       }
       answered = true;
       listener.onError(errorReason);
+    }
+  }
+
+  /** {@link OneAnswer} for a request whose answer is text. */
+  private static final class OneTextAnswer extends OneAnswer<String>
+      implements GeminiResponseListener {
+    OneTextAnswer(GeminiResponseListener listener) {
+      super(listener);
     }
   }
 }

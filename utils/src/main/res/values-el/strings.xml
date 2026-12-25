@@ -89,4 +89,578 @@
   <string name="color_purple">μοβ</string>
     <string name="granularity_sentence">Προτάσεις</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g> emoji</string>
+    <string name="math_role">μαθηματικά</string>
+    <string name="math_squared">%1$s στο τετράγωνο</string>
+    <string name="math_cubed">%1$s στον κύβο</string>
+    <string name="math_power">%1$s στη δύναμη %2$s</string>
+    <string name="math_power_end">%1$s στη δύναμη %2$s, τέλος δύναμης</string>
+    <string name="math_sub">%1$s δείκτης %2$s</string>
+    <string name="math_sub_end">%1$s δείκτης %2$s, τέλος δείκτη</string>
+    <string name="math_prime">%1$s τονούμενο</string>
+    <string name="math_double_prime">%1$s δις τονούμενο</string>
+    <string name="math_triple_prime">%1$s τρις τονούμενο</string>
+    <string name="math_fraction_simple">%1$s προς %2$s</string>
+    <string name="math_fraction">κλάσμα %1$s προς %2$s, τέλος κλάσματος</string>
+    <string name="math_square_root_simple">τετραγωνική ρίζα του %1$s</string>
+    <string name="math_square_root">τετραγωνική ρίζα του %1$s, τέλος ρίζας</string>
+    <string name="math_cube_root_simple">κυβική ρίζα του %1$s</string>
+    <string name="math_cube_root">κυβική ρίζα του %1$s, τέλος ρίζας</string>
+    <string name="math_root">ρίζα τάξης %1$s του %2$s, τέλος ρίζας</string>
+    <string name="math_absolute_value_simple">απόλυτη τιμή του %1$s</string>
+    <string name="math_absolute_value">απόλυτη τιμή του %1$s, τέλος απόλυτης τιμής</string>
+    <string name="math_norm">νόρμα του %1$s, τέλος νόρμας</string>
+    <string name="math_floor">κάτω ακέραιο μέρος του %1$s, τέλος κάτω ακέραιου μέρους</string>
+    <string name="math_ceiling">άνω ακέραιο μέρος του %1$s, τέλος άνω ακέραιου μέρους</string>
+    <string name="math_from_to">%1$s από %2$s έως %3$s</string>
+    <string name="math_lower_limit">%1$s ως προς %2$s</string>
+    <string name="math_upper_limit">%1$s έως %2$s</string>
+    <string name="math_limit_as">%1$s καθώς %2$s</string>
+    <string name="math_approaches">τείνει στο</string>
+    <string name="math_bar">%1$s μπαρ</string>
+    <string name="math_hat">%1$s καπέλο</string>
+    <string name="math_vector">διάνυσμα %1$s</string>
+    <string name="math_dot_accent">%1$s με τελεία</string>
+    <string name="math_double_dot_accent">%1$s με δύο τελείες</string>
+    <string name="math_tilde">%1$s περισπωμένη</string>
+    <string name="math_underlined">%1$s υπογραμμισμένο</string>
+    <string name="math_with_above">%1$s με %2$s από πάνω</string>
+    <string name="math_with_below">%1$s με %2$s από κάτω</string>
+    <string name="math_function_of">%1$s του %2$s</string>
+    <string name="math_capital">κεφαλαίο %1$s</string>
+    <string name="math_negative">μείον</string>
+    <string name="math_matrix">πίνακας %1$d επί %2$d</string>
+    <string name="math_determinant">ορίζουσα %1$d επί %2$d</string>
+    <string name="math_table">πλέγμα %1$d επί %2$d</string>
+    <string name="math_column_matrix">πίνακας στήλη %1$d επί %2$d</string>
+    <string name="math_row_matrix">πίνακας γραμμή %1$d επί %2$d</string>
+    <plurals name="math_cases">
+        <item quantity="one">%d περίπτωση</item>
+        <item quantity="other">%d περιπτώσεις</item>
+    </plurals>
+    <string name="math_case">περίπτωση %1$d</string>
+    <string name="math_if">αν</string>
+    <string name="math_row">γραμμή %1$d</string>
+    <string name="math_column">στήλη %1$d</string>
+    <string name="math_open_paren">άνοιγμα παρένθεσης</string>
+    <string name="math_close_paren">κλείσιμο παρένθεσης</string>
+    <string name="math_open_bracket">άνοιγμα αγκύλης</string>
+    <string name="math_close_bracket">κλείσιμο αγκύλης</string>
+    <string name="math_open_brace">άνοιγμα άγκιστρου</string>
+    <string name="math_close_brace">κλείσιμο άγκιστρου</string>
+    <string name="math_open_angle">άνοιγμα γωνιώδους αγκύλης</string>
+    <string name="math_close_angle">κλείσιμο γωνιώδους αγκύλης</string>
+    <string name="math_empty">κενό</string>
+    <string name="math_in">είσοδος: %1$s</string>
+    <string name="math_out_of">έξοδος: %1$s</string>
+    <string name="math_end">τέλος μαθηματικής έκφρασης</string>
+    <string name="math_start">αρχή μαθηματικής έκφρασης</string>
+    <string name="math_zoomed_in">πλήρης μεγέθυνση</string>
+    <string name="math_zoomed_out">πλήρης σμίκρυνση</string>
+    <string name="math_numerator">αριθμητής</string>
+    <string name="math_denominator">παρονομαστής</string>
+    <string name="math_base">βάση</string>
+    <string name="math_exponent">εκθέτης</string>
+    <string name="math_subscript">δείκτης</string>
+    <string name="math_radicand">υπόρριζο</string>
+    <string name="math_index">τάξη ρίζας</string>
+    <string name="math_lower_limit_part">κάτω όριο</string>
+    <string name="math_upper_limit_part">άνω όριο</string>
+    <string name="math_below">από κάτω</string>
+    <string name="math_above">από πάνω</string>
+    <string name="math_plus">συν</string>
+    <string name="math_minus">μείον</string>
+    <string name="math_times">επί</string>
+    <string name="math_divided_by">διά</string>
+    <string name="math_plus_or_minus">συν πλην</string>
+    <string name="math_minus_or_plus">πλην συν</string>
+    <string name="math_equals">ίσον</string>
+    <string name="math_not_equal">διάφορο του</string>
+    <string name="math_less_than">μικρότερο από</string>
+    <string name="math_greater_than">μεγαλύτερο από</string>
+    <string name="math_less_or_equal">μικρότερο ή ίσο με</string>
+    <string name="math_greater_or_equal">μεγαλύτερο ή ίσο με</string>
+    <string name="math_approximately">περίπου ίσο με</string>
+    <string name="math_identical">ταυτοτικά ίσο με</string>
+    <string name="math_similar">όμοιο με</string>
+    <string name="math_congruent">ισότιμο με</string>
+    <string name="math_proportional">ανάλογο του</string>
+    <string name="math_much_less">πολύ μικρότερο από</string>
+    <string name="math_much_greater">πολύ μεγαλύτερο από</string>
+    <string name="math_defined_as">ορίζεται ως</string>
+    <string name="math_infinity">άπειρο</string>
+    <string name="math_partial">μερική</string>
+    <string name="math_del">ανάδελτα</string>
+    <string name="math_element_of">ανήκει στο</string>
+    <string name="math_not_element_of">δεν ανήκει στο</string>
+    <string name="math_contains">περιέχει</string>
+    <string name="math_subset">υποσύνολο του</string>
+    <string name="math_subset_or_equal">υποσύνολο ή ίσο του</string>
+    <string name="math_superset">υπερσύνολο του</string>
+    <string name="math_superset_or_equal">υπερσύνολο ή ίσο του</string>
+    <string name="math_union">ένωση</string>
+    <string name="math_intersection">τομή</string>
+    <string name="math_set_minus">διαφορά συνόλων</string>
+    <string name="math_empty_set">κενό σύνολο</string>
+    <string name="math_for_all">για κάθε</string>
+    <string name="math_there_exists">υπάρχει</string>
+    <string name="math_there_does_not_exist">δεν υπάρχει</string>
+    <string name="math_not">όχι</string>
+    <string name="math_and">και</string>
+    <string name="math_or">ή</string>
+    <string name="math_right_arrow">δεξί βέλος</string>
+    <string name="math_left_arrow">αριστερό βέλος</string>
+    <string name="math_left_right_arrow">αμφίδρομο βέλος</string>
+    <string name="math_implies">συνεπάγεται</string>
+    <string name="math_implied_by">συνεπάγεται από</string>
+    <string name="math_if_and_only_if">αν και μόνο αν</string>
+    <string name="math_maps_to">απεικονίζεται στο</string>
+    <string name="math_up_arrow">επάνω βέλος</string>
+    <string name="math_down_arrow">κάτω βέλος</string>
+    <string name="math_ellipsis">τελεία τελεία τελεία</string>
+    <string name="math_vertical_ellipsis">κάθετες τελείες</string>
+    <string name="math_diagonal_ellipsis">διαγώνιες τελείες</string>
+    <string name="math_composed_with">σύνθεση με</string>
+    <string name="math_degrees">μοίρες</string>
+    <string name="math_angle">γωνία</string>
+    <string name="math_measured_angle">μετρούμενη γωνία</string>
+    <string name="math_perpendicular">κάθετο στο</string>
+    <string name="math_parallel">παράλληλο στο</string>
+    <string name="math_triangle">τρίγωνο</string>
+    <string name="math_divides">διαιρεί</string>
+    <string name="math_therefore">άρα</string>
+    <string name="math_because">επειδή</string>
+    <string name="math_factorial">παραγοντικό</string>
+    <string name="math_percent">τοις εκατό</string>
+    <string name="math_direct_sum">ευθύ άθροισμα</string>
+    <string name="math_tensor_product">τανυστικό γινόμενο</string>
+    <string name="math_slash">προς</string>
+    <string name="math_sum">άθροισμα</string>
+    <string name="math_product">γινόμενο</string>
+    <string name="math_coproduct">συνγινόμενο</string>
+    <string name="math_integral">ολοκλήρωμα</string>
+    <string name="math_double_integral">διπλό ολοκλήρωμα</string>
+    <string name="math_triple_integral">τριπλό ολοκλήρωμα</string>
+    <string name="math_contour_integral">επικαμπύλιο ολοκλήρωμα</string>
+    <string name="math_big_union">ένωση</string>
+    <string name="math_big_intersection">τομή</string>
+    <string name="math_sine">ημίτονο</string>
+    <string name="math_cosine">συνημίτονο</string>
+    <string name="math_tangent">εφαπτομένη</string>
+    <string name="math_cotangent">συνεφαπτομένη</string>
+    <string name="math_secant">τέμνουσα</string>
+    <string name="math_cosecant">συντέμνουσα</string>
+    <string name="math_arcsine">τόξο ημιτόνου</string>
+    <string name="math_arccosine">τόξο συνημιτόνου</string>
+    <string name="math_arctangent">τόξο εφαπτομένης</string>
+    <string name="math_hyperbolic_sine">υπερβολικό ημίτονο</string>
+    <string name="math_hyperbolic_cosine">υπερβολικό συνημίτονο</string>
+    <string name="math_hyperbolic_tangent">υπερβολική εφαπτομένη</string>
+    <string name="math_hyperbolic_cotangent">υπερβολική συνεφαπτομένη</string>
+    <string name="math_log">λογάριθμος</string>
+    <string name="math_natural_log">φυσικός λογάριθμος</string>
+    <string name="math_exponential">εκθετική</string>
+    <string name="math_limit">όριο</string>
+    <string name="math_limit_inferior">κατώτερο όριο</string>
+    <string name="math_limit_superior">ανώτερο όριο</string>
+    <string name="math_maximum">μέγιστο</string>
+    <string name="math_minimum">ελάχιστο</string>
+    <string name="math_supremum">supremum</string>
+    <string name="math_infimum">infimum</string>
+    <string name="math_determinant_function">ορίζουσα</string>
+    <string name="math_dimension">διάσταση</string>
+    <string name="math_kernel">πυρήνας</string>
+    <string name="math_degree_function">βαθμός</string>
+    <string name="math_gcd">μέγιστος κοινός διαιρέτης</string>
+    <string name="math_argument">όρισμα</string>
+    <string name="math_probability">πιθανότητα</string>
+    <string name="math_modulo">mod</string>
+    <string name="math_alpha">άλφα</string>
+    <string name="math_beta">βήτα</string>
+    <string name="math_gamma">γάμμα</string>
+    <string name="math_delta">δέλτα</string>
+    <string name="math_epsilon">έψιλον</string>
+    <string name="math_zeta">ζήτα</string>
+    <string name="math_eta">ήτα</string>
+    <string name="math_theta">θήτα</string>
+    <string name="math_iota">γιώτα</string>
+    <string name="math_kappa">κάπα</string>
+    <string name="math_lambda">λάμδα</string>
+    <string name="math_mu">μι</string>
+    <string name="math_nu">νι</string>
+    <string name="math_xi">ξι</string>
+    <string name="math_omicron">όμικρον</string>
+    <string name="math_pi">πι</string>
+    <string name="math_rho">ρο</string>
+    <string name="math_sigma">σίγμα</string>
+    <string name="math_tau">ταυ</string>
+    <string name="math_upsilon">ύψιλον</string>
+    <string name="math_phi">φι</string>
+    <string name="math_chi">χι</string>
+    <string name="math_psi">ψι</string>
+    <string name="math_omega">ωμέγα</string>
+    <string name="math_real_numbers">οι πραγματικοί αριθμοί</string>
+    <string name="math_natural_numbers">οι φυσικοί αριθμοί</string>
+    <string name="math_integers">οι ακέραιοι αριθμοί</string>
+    <string name="math_rational_numbers">οι ρητοί αριθμοί</string>
+    <string name="math_complex_numbers">οι μιγαδικοί αριθμοί</string>
+    <string name="math_script_l">καλλιγραφικό l</string>
+    <string name="math_h_bar">h μπαρ</string>
+    <string name="math_aleph">άλεφ</string>
+    <plurals name="math_unit_m">
+        <item quantity="one">μέτρο</item>
+        <item quantity="other">μέτρα</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="one">εκατοστό</item>
+        <item quantity="other">εκατοστά</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="one">χιλιοστό</item>
+        <item quantity="other">χιλιοστά</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="one">χιλιόμετρο</item>
+        <item quantity="other">χιλιόμετρα</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="one">μικρόμετρο</item>
+        <item quantity="other">μικρόμετρα</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="one">νανόμετρο</item>
+        <item quantity="other">νανόμετρα</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="one">δευτερόλεπτο</item>
+        <item quantity="other">δευτερόλεπτα</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="one">χιλιοστό του δευτερολέπτου</item>
+        <item quantity="other">χιλιοστά του δευτερολέπτου</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="one">μικροδευτερόλεπτο</item>
+        <item quantity="other">μικροδευτερόλεπτα</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="one">νανοδευτερόλεπτο</item>
+        <item quantity="other">νανοδευτερόλεπτα</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="one">λεπτό</item>
+        <item quantity="other">λεπτά</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="one">ώρα</item>
+        <item quantity="other">ώρες</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="one">γραμμάριο</item>
+        <item quantity="other">γραμμάρια</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="one">κιλό</item>
+        <item quantity="other">κιλά</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="one">χιλιοστόγραμμο</item>
+        <item quantity="other">χιλιοστόγραμμα</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="one">μικρογραμμάριο</item>
+        <item quantity="other">μικρογραμμάρια</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="one">νιούτον</item>
+        <item quantity="other">νιούτον</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="one">κιλονιούτον</item>
+        <item quantity="other">κιλονιούτον</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="one">τζάουλ</item>
+        <item quantity="other">τζάουλ</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="one">κιλοτζάουλ</item>
+        <item quantity="other">κιλοτζάουλ</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="one">μεγατζάουλ</item>
+        <item quantity="other">μεγατζάουλ</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="one">βατ</item>
+        <item quantity="other">βατ</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="one">κιλοβάτ</item>
+        <item quantity="other">κιλοβάτ</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="one">μεγαβάτ</item>
+        <item quantity="other">μεγαβάτ</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="one">πασκάλ</item>
+        <item quantity="other">πασκάλ</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="one">κιλοπασκάλ</item>
+        <item quantity="other">κιλοπασκάλ</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="one">εκτοπασκάλ</item>
+        <item quantity="other">εκτοπασκάλ</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="one">χερτζ</item>
+        <item quantity="other">χερτζ</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="one">κιλοχέρτζ</item>
+        <item quantity="other">κιλοχέρτζ</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="one">μεγαχέρτζ</item>
+        <item quantity="other">μεγαχέρτζ</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="one">γιγαχέρτζ</item>
+        <item quantity="other">γιγαχέρτζ</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="one">βολτ</item>
+        <item quantity="other">βολτ</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="one">μιλιβόλτ</item>
+        <item quantity="other">μιλιβόλτ</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="one">κιλοβόλτ</item>
+        <item quantity="other">κιλοβόλτ</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="one">αμπέρ</item>
+        <item quantity="other">αμπέρ</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="one">μιλιαμπέρ</item>
+        <item quantity="other">μιλιαμπέρ</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="one">ωμ</item>
+        <item quantity="other">ωμ</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="one">κιλοώμ</item>
+        <item quantity="other">κιλοώμ</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="one">μεγαώμ</item>
+        <item quantity="other">μεγαώμ</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="one">κέλβιν</item>
+        <item quantity="other">κέλβιν</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="one">βαθμός Κελσίου</item>
+        <item quantity="other">βαθμοί Κελσίου</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="one">βαθμός Φαρενάιτ</item>
+        <item quantity="other">βαθμοί Φαρενάιτ</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="one">μολ</item>
+        <item quantity="other">μολ</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="one">μιλιμόλ</item>
+        <item quantity="other">μιλιμόλ</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="one">λίτρο</item>
+        <item quantity="other">λίτρα</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="one">χιλιοστόλιτρο</item>
+        <item quantity="other">χιλιοστόλιτρα</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="one">ηλεκτρονιοβόλτ</item>
+        <item quantity="other">ηλεκτρονιοβόλτ</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="one">κιλοηλεκτρονιοβόλτ</item>
+        <item quantity="other">κιλοηλεκτρονιοβόλτ</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="one">μεγαηλεκτρονιοβόλτ</item>
+        <item quantity="other">μεγαηλεκτρονιοβόλτ</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="one">κουλόμπ</item>
+        <item quantity="other">κουλόμπ</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="one">τέσλα</item>
+        <item quantity="other">τέσλα</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="one">καντέλα</item>
+        <item quantity="other">καντέλες</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="one">λίβρα</item>
+        <item quantity="other">λίβρες</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="one">πόδι</item>
+        <item quantity="other">πόδια</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="one">ίντσα</item>
+        <item quantity="other">ίντσες</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="one">μίλι</item>
+        <item quantity="other">μίλια</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="one">κιλοβατώρα</item>
+        <item quantity="other">κιλοβατώρες</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="one">βατώρα</item>
+        <item quantity="other">βατώρες</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="one">ντεσιμπέλ</item>
+        <item quantity="other">ντεσιμπέλ</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="one">ατμόσφαιρα</item>
+        <item quantity="other">ατμόσφαιρες</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="one">μπαρ</item>
+        <item quantity="other">μπαρ</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="one">θερμίδα</item>
+        <item quantity="other">θερμίδες</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="one">χιλιοθερμίδα</item>
+        <item quantity="other">χιλιοθερμίδες</item>
+    </plurals>
+    <string name="math_bold">έντονο %1$s</string>
+    <string name="math_script">καλλιγραφικό %1$s</string>
+    <string name="math_fraktur">φράκτουρ %1$s</string>
+    <string name="math_dot_product">εσωτερικό γινόμενο</string>
+    <string name="math_cross_product">εξωτερικό γινόμενο</string>
+    <string name="math_magnitude">μέτρο του %1$s</string>
+    <string name="math_per">ανά</string>
+    <string name="math_yields">δίνει</string>
+    <string name="math_equilibrium">βρίσκεται σε ισορροπία με</string>
+    <string name="math_state_aq">υδατικό διάλυμα</string>
+    <string name="math_state_s">στερεό</string>
+    <string name="math_state_l">υγρό</string>
+    <string name="math_state_g">αέριο</string>
+    <string name="math_derivative">η παράγωγος του %1$s ως προς %2$s</string>
+    <string name="math_second_derivative">η δεύτερη παράγωγος του %1$s ως προς %2$s</string>
+    <string name="math_partial_derivative">η μερική παράγωγος του %1$s ως προς %2$s</string>
+    <string name="math_second_partial_derivative">η δεύτερη μερική παράγωγος του %1$s ως προς %2$s</string>
+    <string name="math_derivative_by">η παράγωγος ως προς %1$s του</string>
+    <string name="math_partial_derivative_by">η μερική παράγωγος ως προς %1$s του</string>
+    <string name="math_bra">μπρα %1$s</string>
+    <string name="math_ket">κετ %1$s</string>
+    <string name="math_braket">μπρα %1$s κετ %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, ατομικός αριθμός %3$s</string>
+    <string name="seq_alanine">αλανίνη</string>
+    <string name="seq_arginine">αργινίνη</string>
+    <string name="seq_asparagine">ασπαραγίνη</string>
+    <string name="seq_aspartic_acid">ασπαρτικό οξύ</string>
+    <string name="seq_cysteine">κυστεΐνη</string>
+    <string name="seq_glutamic_acid">γλουταμινικό οξύ</string>
+    <string name="seq_glutamine">γλουταμίνη</string>
+    <string name="seq_glycine">γλυκίνη</string>
+    <string name="seq_histidine">ιστιδίνη</string>
+    <string name="seq_isoleucine">ισολευκίνη</string>
+    <string name="seq_leucine">λευκίνη</string>
+    <string name="seq_lysine">λυσίνη</string>
+    <string name="seq_methionine">μεθειονίνη</string>
+    <string name="seq_phenylalanine">φαινυλαλανίνη</string>
+    <string name="seq_proline">προλίνη</string>
+    <string name="seq_serine">σερίνη</string>
+    <string name="seq_threonine">θρεονίνη</string>
+    <string name="seq_tryptophan">τρυπτοφάνη</string>
+    <string name="seq_tyrosine">τυροσίνη</string>
+    <string name="seq_valine">βαλίνη</string>
+    <string name="seq_stop">τερματισμός</string>
+    <string name="seq_dna">αλληλουχία DNA</string>
+    <string name="seq_rna">αλληλουχία RNA</string>
+    <string name="seq_protein">αλληλουχία πρωτεΐνης</string>
+    <string name="seq_gc">περιεκτικότητα GC %1$d τοις εκατό</string>
+    <string name="seq_codon">κωδικόνιο %1$d</string>
+    <string name="seq_base">βάση %1$d, %2$s</string>
+    <string name="seq_residue">κατάλοιπο %1$d</string>
+    <string name="seq_end">τέλος αλληλουχίας</string>
+    <string name="seq_start">αρχή αλληλουχίας</string>
+    <string name="seq_end_of_codon">τέλος κωδικονίου</string>
+    <string name="seq_start_of_codon">αρχή κωδικονίου</string>
+    <plurals name="seq_bases">
+        <item quantity="one">%d βάση</item>
+        <item quantity="other">%d βάσεις</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="one">%d κωδικόνιο</item>
+        <item quantity="other">%d κωδικόνια</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="one">%d κατάλοιπο</item>
+        <item quantity="other">%d κατάλοιπα</item>
+    </plurals>
+    <string name="chart_bar">ραβδόγραμμα</string>
+    <string name="chart_line">γράφημα γραμμών</string>
+    <string name="chart_pie">κυκλικό διάγραμμα</string>
+    <string name="chart_scatter">διάγραμμα διασποράς</string>
+    <string name="chart_chart">γράφημα</string>
+    <string name="chart_unnamed_series">σειρά</string>
+    <string name="chart_largest">μεγαλύτερο %1$s, %2$d τοις εκατό</string>
+    <string name="chart_lowest">χαμηλότερο %1$s, %2$s</string>
+    <string name="chart_highest">υψηλότερο %1$s, %2$s</string>
+    <string name="chart_trend_rising">ανοδική τάση</string>
+    <string name="chart_trend_falling">καθοδική τάση</string>
+    <string name="chart_trend_flat">χωρίς σαφή τάση</string>
+    <string name="chart_percent">%1$d τοις εκατό</string>
+    <string name="chart_up">άνοδος %1$s</string>
+    <string name="chart_down">πτώση %1$s</string>
+    <string name="chart_end">τέλος σειράς</string>
+    <string name="chart_start">αρχή σειράς</string>
+    <string name="chart_one_series">μόνο μία σειρά</string>
+    <string name="chart_last_series">τελευταία σειρά</string>
+    <string name="chart_first_series">πρώτη σειρά</string>
+    <string name="chart_series">σειρά %1$d από %2$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="one">%d σειρά</item>
+        <item quantity="other">%d σειρές</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="one">%d ράβδος</item>
+        <item quantity="other">%d ράβδοι</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="one">%d τομέας</item>
+        <item quantity="other">%d τομείς</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="one">%d σημείο</item>
+        <item quantity="other">%d σημεία</item>
+    </plurals>
+    <string name="chart_point_of">σημείο %1$d από %2$d</string>
 </resources>

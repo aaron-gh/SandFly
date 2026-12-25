@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Ոչինչ</string>
     <string name="value_locked_touch_sound">Ձայն</string>
     <string name="value_locked_touch_vibration">Թրթռոց</string>
+    <string name="value_lock_touch_proximity_in_call">Զանգի ժամանակ, երբ մոտիկության սենսորը ծածկված է</string>
 </resources>

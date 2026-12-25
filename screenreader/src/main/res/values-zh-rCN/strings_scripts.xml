@@ -89,11 +89,11 @@
     <!-- What the actions permission lets a script do. [CHAR LIMIT=NONE] -->
     <string name="script_permission_actions">点击、滚动、输入和移动焦点</string>
     <!-- What the speech permission lets a script do. [CHAR LIMIT=NONE] -->
-    <string name="script_permission_speech">听取并更改 SandFly 的语音</string>
+    <string name="script_permission_speech">听取和更改 SandFly 的语音</string>
     <!-- What the passwords permission lets a script do. [CHAR LIMIT=NONE] -->
     <string name="script_permission_passwords">读取密码框</string>
     <!-- What the input permission lets a script do. [CHAR LIMIT=NONE] -->
-    <string name="script_permission_input">添加手势、按键、菜单项和朗读控件，以及运行 SandFly 的命令</string>
+    <string name="script_permission_input">添加手势、按键、菜单项目和朗读控件，并运行 SandFly 的命令</string>
     <!-- What the network permission lets a script do. [CHAR LIMIT=NONE] -->
     <string name="script_permission_network">使用互联网</string>
     <!-- What the clipboard permission lets a script do. [CHAR LIMIT=NONE] -->
@@ -283,7 +283,7 @@
     <!-- Message of the dialog that asks to remove a script source. [CHAR LIMIT=NONE] -->
     <string name="script_source_remove_message">从此来源安装的脚本会保持安装状态。</string>
     <string name="script_import_summary">.lua 文件，或包含 main.lua 的 .zip</string>
-    <string name="script_permission_java">在任何应用中以 SandFly 的全部访问权限运行 Java 代码</string>
+    <string name="script_permission_java">在每个应用中以 SandFly 的全部访问权限运行 Java 代码</string>
     <string name="script_binding_type_keys_summary">例如 sf+shift+n 或 sf+t, s</string>
     <string name="scripts_auto_update">自动更新脚本</string>
     <string name="scripts_check_updates">检查更新</string>
@@ -330,4 +330,5 @@
     <string name="script_permission_files">读取、更改和删除共享存储空间中的文件</string>
     <string name="script_files_access">此脚本需要 SandFly 的“所有文件访问权限”。</string>
     <string name="script_files_access_java">运行 Java 代码的脚本也会获得此权限：<xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">属性</string>
 </resources>

@@ -244,4 +244,19 @@
     <string name="macro_list_on_screen">Sąrašas ekrane</string>
     <string name="macro_insert_value">Įterpti reikšmę</string>
     <string name="macro_value_clipboard">Iškarpinė</string>
+    <string name="macro_do_ask_ai">Klausti AI</string>
+    <string name="macro_add_folder">Pridėti aplanką</string>
+    <string name="macro_folders">Aplankai</string>
+    <string name="macro_folder">Aplankas</string>
+    <string name="macro_no_folder">Be aplanko</string>
+    <string name="macro_delete_folder">Ištrinti aplanką</string>
+    <string name="macro_folder_menu_show_as">Rodyti meniu kaip</string>
+    <string name="macro_delete_folder_confirm">Ištrinti aplanką „<xliff:g id="name" example="Messages">%1$s</xliff:g>“? Jo makrokomandos iškeliamos iš jo.</string>
+    <string name="macro_silent_stop">Tyliai sustoti esant „Nerasta“ arba „Baigėsi laikas“</string>
+    <string name="macro_folders_full">Nepridėta: yra <xliff:g id="count" example="1000">%1$d</xliff:g> aplankų</string>
+    <string name="macro_folder_command">Makrokomandų aplankas „<xliff:g id="name" example="Messages">%1$s</xliff:g>“</string>
+    <string name="macro_app_folder_command">Makrokomandų aplankas „<xliff:g id="name" example="Messages">%1$s</xliff:g>“, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Vykdyti prijungus garso įrenginį</string>
+    <string name="macro_on_disconnect">Vykdyti atjungus garso įrenginį</string>
+    <string name="macro_value_audio">Prijungti garso įrenginiai</string>
 </resources>

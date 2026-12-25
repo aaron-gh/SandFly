@@ -44,7 +44,7 @@
     <string name="macro_step_repeat">Повторювати</string>
     <string name="macro_step_repeat_while">Повторювати, поки</string>
     <string name="macro_step_end_repeat">Кінець «Повторювати»</string>
-    <string name="macro_step_exit_loop">Вийти з циклу</string>
+    <string name="macro_step_exit_loop">Вийти із циклу</string>
     <string name="macro_step_if_value">Якщо <xliff:g id="condition" example="Keyboard shown">%1$s</xliff:g></string>
     <string name="macro_step_else_if_value">Інакше, якщо <xliff:g id="condition" example="Keyboard shown">%1$s</xliff:g></string>
     <string name="macro_step_repeat_while_value">Повторювати, поки <xliff:g id="condition" example="Item on screen: Load more">%1$s</xliff:g></string>
@@ -54,10 +54,10 @@
     <string name="macro_invalid_times">Введіть число від 1 до <xliff:g id="max" example="1000">%1$d</xliff:g></string>
     <string name="macro_run_only_when">Запускати лише коли</string>
     <string name="macro_always">Завжди</string>
-    <string name="macro_no_tests">Немає умов</string>
-    <string name="macro_add_test">Додати умову</string>
-    <string name="macro_tests">Умови</string>
-    <string name="macro_choose_test">Умова</string>
+    <string name="macro_no_tests">Немає перевірок</string>
+    <string name="macro_add_test">Додати перевірку</string>
+    <string name="macro_tests">Перевірки</string>
+    <string name="macro_choose_test">Перевірка</string>
     <string name="macro_test_item">Елемент на екрані</string>
     <string name="macro_test_focused">Елемент у фокусі</string>
     <string name="macro_test_app">Додаток на передньому плані</string>
@@ -112,7 +112,7 @@
     <string name="macro_problem_no_repeat">«Кінець “Повторювати”» без «Повторювати»</string>
     <string name="macro_problem_no_end_if">«Якщо» без «Кінець “Якщо”»</string>
     <string name="macro_problem_no_end_repeat">«Повторювати» без «Кінець “Повторювати”»</string>
-    <string name="macro_problem_exit">«Вийти з циклу» поза циклом</string>
+    <string name="macro_problem_exit">«Вийти із циклу» поза циклом</string>
     <string name="macro_stopped_problem">Макрос зупинено. Крок <xliff:g id="step" example="3">%1$d</xliff:g>: <xliff:g id="problem" example="If without End if">%2$s</xliff:g></string>
     <string name="macro_stopped_repeats">Макрос зупинено. Повторено <xliff:g id="count" example="1000">%1$d</xliff:g> разів: <xliff:g id="step" example="Repeat while Item on screen: Load more">%2$s</xliff:g></string>
     <string name="macro_stopped_timeout">Макрос зупинено. Час очікування вичерпано: <xliff:g id="step" example="Wait until Item on screen: Send">%1$s</xliff:g></string>
@@ -193,7 +193,7 @@
     <string name="macro_tap_x">X, пікселі від лівого краю</string>
     <string name="macro_tap_y">Y, пікселі від верхнього краю</string>
     <string name="macro_invalid_position">Введіть X і Y від 0 до <xliff:g id="max" example="10000">%1$d</xliff:g></string>
-    <string name="macro_field_tooltip">Підказка</string>
+    <string name="macro_field_tooltip">Спливна підказка</string>
     <string name="macro_step_touch_hold">Натиснути й утримувати елемент</string>
     <string name="macro_step_touch_hold_value">Натиснути й утримувати «<xliff:g id="label" example="Voice message">%1$s</xliff:g>» <xliff:g id="seconds" example="1.5">%2$s</xliff:g> с</string>
     <string name="macro_step_touch_hold_slide_value">Натиснути й утримувати «<xliff:g id="label" example="Voice message">%1$s</xliff:g>» <xliff:g id="seconds" example="1">%2$s</xliff:g> с. <xliff:g id="slide" example="Slide up">%3$s</xliff:g> <xliff:g id="distance" example="100">%4$d</xliff:g> dp</string>
@@ -211,7 +211,7 @@
     <string name="macro_apps">Додатки</string>
     <string name="macro_in_actions">Показувати в «Діях»</string>
     <string name="macro_in_actions_only_when">Показувати в «Діях», лише коли</string>
-    <string name="macro_not_in_app">Макрос не виконано. Виконується лише в <xliff:g id="app" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="macro_not_in_app">Макрос не запущено. Запускається лише в <xliff:g id="app" example="WhatsApp">%1$s</xliff:g></string>
     <plurals name="macro_count">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> макрос</item>
         <item quantity="few"><xliff:g id="count" example="3">%d</xliff:g> макроси</item>
@@ -229,4 +229,19 @@
     <string name="macro_list_on_screen">Список на екрані</string>
     <string name="macro_insert_value">Вставити значення</string>
     <string name="macro_value_clipboard">Буфер обміну</string>
+    <string name="macro_do_ask_ai">Запитати ШІ</string>
+    <string name="macro_add_folder">Додати папку</string>
+    <string name="macro_folders">Папки</string>
+    <string name="macro_folder">Папка</string>
+    <string name="macro_no_folder">Без папки</string>
+    <string name="macro_delete_folder">Видалити папку</string>
+    <string name="macro_folder_menu_show_as">Показувати меню як</string>
+    <string name="macro_delete_folder_confirm">Видалити папку «<xliff:g id="name" example="Messages">%1$s</xliff:g>»? Її макроси залишаться, але вже поза папкою.</string>
+    <string name="macro_silent_stop">Зупиняти мовчки в разі «Не знайдено» чи «Час очікування вичерпано»</string>
+    <string name="macro_folders_full">Не додано: максимальна кількість папок — <xliff:g id="count" example="1000">%1$d</xliff:g></string>
+    <string name="macro_folder_command">Папка макросів «<xliff:g id="name" example="Messages">%1$s</xliff:g>»</string>
+    <string name="macro_app_folder_command">Папка макросів «<xliff:g id="name" example="Messages">%1$s</xliff:g>», <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Запускати, коли аудіопристрій підключається</string>
+    <string name="macro_on_disconnect">Запускати, коли аудіопристрій відключається</string>
+    <string name="macro_value_audio">Підключені аудіопристрої</string>
 </resources>

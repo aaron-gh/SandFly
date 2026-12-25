@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">キャンセル</string>
     <string name="radial_menu_closed">メニューを閉じました</string>
     <string name="hint_radial_menu">画面の中央をタップしたまま項目に向かってスライドし、指を離して選択します。中央で指を離すと閉じます。</string>
+    <string name="hint_radial_menu_at_touch">メニューが開いた位置をタップしたまま項目に向かってスライドし、指を離して選択します。中央で指を離すと閉じます。</string>
 </resources>

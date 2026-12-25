@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Ekran göstərilir</string>
     <string name="individual_sound_full_charge">Tam dolub</string>
     <string name="individual_sound_emoji">Emoji</string>
+    <string name="individual_sound_unlock">Kilidin açılması</string>
+    <string name="individual_vibration_braille_space_or_cursor">Brayl klaviaturası: boşluq və ya kursoru hərəkət etdirmək</string>
+    <string name="individual_vibration_braille_delete">Brayl klaviaturası: simvol silmək</string>
 </resources>

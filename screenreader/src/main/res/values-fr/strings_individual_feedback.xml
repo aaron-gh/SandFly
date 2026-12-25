@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Écran affiché</string>
     <string name="individual_sound_full_charge">Charge complète</string>
     <string name="individual_sound_emoji">Emoji</string>
+    <string name="individual_sound_unlock">Déverrouillage</string>
+    <string name="individual_vibration_braille_space_or_cursor">Clavier braille : espace ou déplacement du curseur</string>
+    <string name="individual_vibration_braille_delete">Clavier braille : suppression d\'un caractère</string>
 </resources>

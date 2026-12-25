@@ -404,6 +404,7 @@
     <string name="notification_clock_now_off">Annunci orari disattivati</string>
     <plurals name="notification_clock_battery">
         <item quantity="one"><xliff:g id="percent" example="1">%d</xliff:g> percento</item>
+        <item quantity="many"><xliff:g id="percent" example="76">%d</xliff:g> percento</item>
         <item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g> percento</item>
     </plurals>
     <string name="notification_over_other_voice_title">Leggi durante il parlato di SandFly con una voce diversa</string>
@@ -421,4 +422,5 @@
     <string name="notification_stream_notification">Volume delle notifiche</string>
     <string name="notification_stream_alarm">Volume sveglia</string>
     <string name="notification_history_tile_label">Cronologia delle notifiche</string>
+    <string name="notification_summary_lock_screen_title">Leggi le notifiche della schermata di blocco quando lo schermo si accende</string>
 </resources>

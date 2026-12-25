@@ -48,8 +48,8 @@ class SandFlyPreferenceFilterTest {
   // Watches hide these settings.
   private lateinit var scripts: String
   private lateinit var placeMarkers: String
-  private lateinit var macros: String
-  private lateinit var customMenus: String
+  private lateinit var screenGrid: String
+  private lateinit var directTouch: String
 
   @Before
   fun setUp() {
@@ -61,8 +61,8 @@ class SandFlyPreferenceFilterTest {
     context = ContextThemeWrapper(app, R.style.SandFlySettings)
     scripts = context.getString(R.string.pref_scripts_key)
     placeMarkers = context.getString(R.string.pref_place_markers_key)
-    macros = context.getString(R.string.pref_macros_key)
-    customMenus = context.getString(R.string.pref_custom_menus_key)
+    screenGrid = context.getString(R.string.pref_screen_grid_key)
+    directTouch = context.getString(R.string.pref_direct_touch_key)
   }
 
   @After
@@ -80,9 +80,9 @@ class SandFlyPreferenceFilterTest {
       listOf(
         "screen" to scripts,
         "all_hidden" to placeMarkers,
-        "all_hidden" to macros,
+        "all_hidden" to screenGrid,
         "screen" to "all_hidden",
-        "mixed" to customMenus,
+        "mixed" to directTouch,
         "screen" to "empty_category",
       ),
       hidden.map { it.group.key to it.preference.key },
@@ -110,11 +110,11 @@ class SandFlyPreferenceFilterTest {
     val allHidden = category("all_hidden")
     screen.addPreference(allHidden)
     allHidden.addPreference(preference(placeMarkers))
-    allHidden.addPreference(preference(macros))
+    allHidden.addPreference(preference(screenGrid))
     val mixed = category("mixed")
     screen.addPreference(mixed)
     mixed.addPreference(preference("kept_in_mixed"))
-    mixed.addPreference(preference(customMenus))
+    mixed.addPreference(preference(directTouch))
     screen.addPreference(manager.createPreferenceScreen(context).apply { key = "empty_screen" })
     screen.addPreference(category("empty_category"))
     return screen

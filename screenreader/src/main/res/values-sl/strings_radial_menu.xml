@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Prekliči</string>
     <string name="radial_menu_closed">Meni zaprt</string>
     <string name="hint_radial_menu">Dotaknite se sredine zaslona in podrsajte proti elementu, nato dvignite prst, da ga izberete. Za zapiranje dvignite prst na sredini.</string>
+    <string name="hint_radial_menu_at_touch">Dotaknite se mesta, kjer se je odprl meni, in podrsajte proti elementu, nato dvignite prst, da ga izberete. Za zapiranje dvignite prst na sredini.</string>
 </resources>

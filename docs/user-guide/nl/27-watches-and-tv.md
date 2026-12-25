@@ -48,17 +48,18 @@ Op horloges:
 - Scrolt het SandFly-menu, zodat elk item bereikt kan worden. **Scherm beschrijven** staat standaard niet in het menu. Het item dat SandFly uitzet, heet **Uitzetten**. Zie [](#commands).
 - Heet **Nieuwe functies in SandFly** **Wat is er nieuw**.
 - Is SandFly pauzeren niet beschikbaar, en wordt **SandFly hervatten** niet getoond. Zie [](#pause).
-- Staat **Gebaren oefenen** niet in **Hulp en feedback**. Gebruik **Gebaren oefenen** boven aan **Gebaren**, dat de gebaaroefening van de tutorial voor horloges opent.
-- Staan **Gebarentrainer** en **Toetsenbordoefening** niet in **Hulp en feedback**.
+- Wordt **Gebaren oefenen** niet getoond in **Hulp en feedback** of **Gebaren**.
+- Staan **Gebruikershandleiding**, **Gebarentrainer**, **Toetsenbordoefening** en **Logboek delen** niet in **Hulp en feedback**, en hebben instellingenschermen geen knop **Hulp**.
 - Tonen **Versiegeschiedenis** en **Privacybeleid** het adres van de pagina wanneer het horloge geen browser heeft.
+- Bieden macro's de stappen **Instellingenpagina openen**, **Volume instellen**, **Belmodus instellen**, **Toetsen indrukken**, **Bericht tonen**, **Link ophalen**, **Tekst vertalen** en **Tekst delen** niet aan. Zie [](#macros).
 
-Deze functies zijn niet beschikbaar op horloges, en hun instellingen worden niet getoond: scripts, macro's, aangepaste menu's, aangepaste leesinstellingen, spraakopdrachten, directe aanraking, tikken op de achterkant, schudden, instellingen voor rand- en hoekgebaren, het brailletoetsenbord, het handschrifttoetsenbord, het SandFly-toetsenbord, AI op het apparaat, **SandFly als achtergrond gebruiken**, **Luidspreker wanneer de telefoon niet bij je oor is**, **Toegankelijkheidsaudio resetten na gesprekken**, **Sneltoetsen voor volumetoetsen met het scherm uit**, en **Instructies tonen om SandFly uit te zetten**.
+Deze functies zijn niet beschikbaar op horloges, en hun instellingen worden niet getoond: scripts, plaatsmarkeringen, het schermraster, NVDA Remote, directe aanraking, **Dubbeltikken tikt op het scherm**, tikken op de achterkant, schudden, instellingen voor rand- en hoekgebaren, gebaren met **Vasthouden, dan gebaar** en **Tikken, dan swipen**, het brailletoetsenbord, het handschrifttoetsenbord, het SandFly-toetsenbord, AI op het apparaat, **SandFly als achtergrond gebruiken**, **Luidspreker wanneer de telefoon niet bij je oor is**, **Toegankelijkheidsaudio resetten na gesprekken**, **Sneltoetsen voor volumetoetsen met het scherm uit**, en **Instructies tonen om SandFly uit te zetten**.
 
 Voor meldingen op Samsung-horloges, zie [](#notifications).
 
 #### Updates op horloges {#devices-watch-updates}
 
-Een horloge update naar nieuwe builds van `sandfly-wear.apk`, zoals beschreven in [](#updates). Het horloge downloadt de update via zijn eigen Wi-Fi wanneer Wi-Fi beschikbaar is, niet via de telefoon, en toont de voortgang in een melding. Als de installatiemelding niet opent, zoals wanneer het scherm uitging tijdens de download, tik je op de melding **SandFly-update gedownload**.
+Een horloge werkt bij naar nieuwe builds voor horloges, zoals beschreven in [](#updates). Het horloge downloadt de update via zijn eigen Wi-Fi wanneer Wi-Fi beschikbaar is, niet via de telefoon, en toont de voortgang in een melding. Als de installatiemelding niet opent, zoals wanneer het scherm uitging tijdens de download, tik je op de melding **SandFly-update gedownload**.
 
 ### Android TV {#devices-tv}
 
@@ -96,7 +97,8 @@ SandFly behandelt de pijl- en selectieknoppen niet terwijl het schermtoetsenbord
 
 Op tv's:
 
-- Worden instellingen voor functies die een aanraakscherm of een telefoon nodig hebben niet getoond, zoals **Gebaren**, **Gebarentrainer**, **Directe aanraking**, **Status voorlezen**, **Overzicht van SandFly gebruiken**, **Meldingenlijst van SandFly gebruiken**, **Luidspreker wanneer de telefoon niet bij je oor is** en **Afbeeldings- en schermbeschrijvingen**. De instellingenschermen **SandFly-menu** en **Leesinstellingen** worden ook niet getoond.
+- Worden instellingen voor functies die een aanraakscherm of een telefoon nodig hebben niet getoond, zoals **Gebaren**, **Gebaren oefenen**, **Gebarentrainer**, **Directe aanraking**, **Schermraster**, **Status voorlezen**, **Overzicht van SandFly gebruiken**, **Meldingenlijst van SandFly gebruiken**, **Luidspreker wanneer de telefoon niet bij je oor is** en **Afbeeldings- en schermbeschrijvingen**. De instellingenschermen **SandFly-menu** en **Leesinstellingen** worden ook niet getoond.
 - Is SandFly pauzeren niet beschikbaar, en wordt **SandFly hervatten** niet getoond. Zie [](#pause).
-- Opent het eerste item in **Hulp en feedback** de tutorial van de tv waar de tv er een heeft. Anders heet het **Hulp**.
+- Opent **Hulp en feedback** > **SandFly-tutorial** de tutorial van de tv waar de tv er een heeft. Anders heet het item **Hulp**.
+- Wordt **Nieuwe functies in SandFly** niet getoond.
 - Tonen tv's vaak geen meldingen, dus de updatemelding verschijnt mogelijk niet. Om te updaten, ga je naar **Updates en installatie** > **Controleren op updates**. Zie [](#updates-check).

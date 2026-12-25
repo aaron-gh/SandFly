@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">Rendit sipas</string>
+    <string name="directory_sort_name">Emri, A deri në Z</string>
+    <string name="directory_sort_name_descending">Emri, Z deri në A</string>
+    <string name="directory_sort_added">Shtuar së fundi</string>
+    <string name="directory_sort_updated">Përditësuar së fundi</string>
+    <string name="directory_sort_rating">Vlerësimi më i lartë</string>
+    <string name="directory_sort_downloads">Më të shkarkuarat</string>
+    <string name="directory_category">Kategoria</string>
+    <string name="directory_category_of">Kategoria e <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_category_all">Të gjitha kategoritë</string>
+    <string name="directory_category_none">Pa kategori</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> artikull</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> artikuj</item>
+    </plurals>
+    <string name="directory_category_value">Kategoria: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">Zgjidh kategorinë</string>
+    <string name="directory_no_categories">Nuk ka kategori</string>
+    <string name="directory_error_category">Kjo kategori nuk ofrohet për këtë lloj artikulli.</string>
+</resources>

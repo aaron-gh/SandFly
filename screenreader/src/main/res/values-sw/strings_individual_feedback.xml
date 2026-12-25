@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Skrini imeonyeshwa</string>
     <string name="individual_sound_full_charge">Chaji imejaa</string>
     <string name="individual_sound_emoji">Emoji</string>
+    <string name="individual_sound_unlock">Kufungua kifaa</string>
+    <string name="individual_vibration_braille_space_or_cursor">Kibodi ya nukta nundu: nafasi au kusogeza kiteuzi</string>
+    <string name="individual_vibration_braille_delete">Kibodi ya nukta nundu: kufuta herufi</string>
 </resources>

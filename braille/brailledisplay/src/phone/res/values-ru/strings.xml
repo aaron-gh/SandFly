@@ -319,7 +319,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Всегда показывать это сообщение, если субтитры доступны</string>
   <string name="bd_usb_connect_dialog_title">Дисплей Брайля подключён к USB</string>
   <string name="bd_usb_connect_dialog_message">Для зарядки дисплея Брайля используется %s.\n\nЕсли вы хотите подключиться по Bluetooth, отсоедините от дисплея кабель USB и в настройках SandFly выберите \"Дисплей Брайля\".</string>
-  <string name="bd_device">телефон</string>
+  <string name="bd_device_phone">телефон</string>
+  <string name="bd_device_tablet">планшет</string>
   <string name="bd_battery_low_dialog_title">Низкий заряд батареи %s</string>
   <string name="bd_battery_low_dialog_message">Для зарядки дисплея Брайля используется %s.\n\nЧтобы сэкономить заряд:\n\n
     1. Перейдите в настройки дисплея Брайля.\n
@@ -367,4 +368,10 @@
     <string name="pref_bd_math_code_nemeth_title">Немет</string>
     <string name="pref_bd_math_code_title">Брайлевский код для математики</string>
     <string name="pref_bd_math_code_ueb_title">Технический UEB</string>
+  <string name="bd_preference_key_learning_mode_title">Практика команд дисплея Брайля</string>
+  <string name="bd_preference_key_learning_mode_summary_active">Изучайте команды, доступные на вашем дисплее Брайля</string>
+  <string name="bd_preference_key_learning_mode_summary_inactive">Подключите дисплей Брайля, чтобы изучать команды</string>
+  <string name="bd_learning_mode_instructions">Нажмите клавишу дисплея Брайля, чтобы узнать её действие. Чтобы выйти, нажмите Ctrl+W или Escape.</string>
+  <string name="bd_learning_mode_outro_message">Остановка режима обучения</string>
+  <string name="bd_learning_mode_no_display_found">Дисплей не найден, режим обучения остановлен. Подключите дисплей Брайля и снова запустите режим обучения.</string>
 </resources>

@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Кийинки 5-деңгээлдеги аталыш</string>
   <string name="shortcut_previous_heading_6">Мурунку 6-деңгээлдеги аталыш</string>
   <string name="shortcut_next_heading_6">Кийинки 6-деңгээлдеги аталыш</string>
+    <string name="shortcut_text_start">Тексттин башы</string>
+    <string name="shortcut_text_end">Тексттин аягы</string>
 </resources>

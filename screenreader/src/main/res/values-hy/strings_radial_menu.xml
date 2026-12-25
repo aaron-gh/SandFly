@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Չեղարկել</string>
     <string name="radial_menu_closed">Ընտրացանկը փակվեց</string>
     <string name="hint_radial_menu">Հպեք էկրանի մեջտեղին և սահեցրեք մատը դեպի տարրը, ապա բարձրացրեք մատը՝ այն ընտրելու համար։ Փակելու համար բարձրացրեք մատը մեջտեղում։</string>
+    <string name="hint_radial_menu_at_touch">Հպեք այնտեղ, որտեղ ընտրացանկը բացվեց, և մատը սահեցրեք դեպի տարրը, ապա բարձրացրեք՝ այն ընտրելու համար։ Մեջտեղում բարձրացնելը փակում է ընտրացանկը։</string>
 </resources>

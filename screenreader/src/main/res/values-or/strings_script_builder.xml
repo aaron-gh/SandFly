@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">ଏହା ଥିବା ଧାଡ଼ି ପରି ପ୍ରତ୍ୟେକ ଧାଡ଼ି</string>
     <string name="script_builder_rule_for_item_choice">ଯାଞ୍ଚ କରାଯାଇଥିବା ଆଇଟମ ପରି ପ୍ରତ୍ୟେକ ଆଇଟମ</string>
     <string name="script_builder_setting_command">କମାଣ୍ଡ</string>
+    <string name="script_builder_recording_item_not_pressed">ନିୟମର ଆଇଟମ୍ ଦବାଯାଇନଥିଲା। ଏହା ପୂର୍ବର ଦବାଇବା ରେକର୍ଡ ହୁଏ ନାହିଁ।</string>
+    <string name="script_builder_when_audio_connect">ଏକ ଅଡିଓ ଡିଭାଇସ୍ କନେକ୍ଟ ହେଲେ</string>
+    <string name="script_builder_when_audio_disconnect">ଏକ ଅଡିଓ ଡିଭାଇସ୍ ଡିସକନେକ୍ଟ ହେଲେ</string>
+    <string name="script_builder_when_audio_connect_value">ଏକ ଅଡିଓ ଡିଭାଇସ୍ କନେକ୍ଟ ହେଲେ: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">ଏକ ଅଡିଓ ଡିଭାଇସ୍ ଡିସକନେକ୍ଟ ହେଲେ: %1$s</string>
+    <string name="script_builder_device_name">ଡିଭାଇସ୍ ନାମ</string>
 </resources>

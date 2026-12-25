@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Екран је приказан</string>
     <string name="individual_sound_full_charge">Батерија је пуна</string>
     <string name="individual_sound_emoji">Емоџи</string>
+    <string name="individual_sound_unlock">Откључавање</string>
+    <string name="individual_vibration_braille_space_or_cursor">Тастатура са Брајевом азбуком: размак или померање курсора</string>
+    <string name="individual_vibration_braille_delete">Тастатура са Брајевом азбуком: брисање знака</string>
 </resources>

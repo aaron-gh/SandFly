@@ -9,7 +9,7 @@
     <string name="addon_shizuku_allowed">Shizuku: доповнення дозволено</string>
     <string name="addon_allow">Дозволити в Shizuku</string>
     <string name="addon_sandfly_missing">SandFly: не встановлено</string>
-    <string name="addon_sandfly_other_key">SandFly: підписано іншим ключем. Доповнення не працює з цією збіркою SandFly.</string>
+    <string name="addon_sandfly_other_key">SandFly: підписано іншим ключем. Доповнення не працює із цією збіркою SandFly.</string>
     <string name="addon_sandfly_ready">SandFly: встановлено</string>
     <string name="addon_check_updates">Перевірити оновлення</string>
     <string name="addon_checking">Перевірка оновлень</string>

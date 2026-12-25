@@ -21,7 +21,7 @@
     <string name="granular_editing_selected">Виділено</string>
     <string name="granular_editing_save">Зберегти</string>
     <string name="granular_editing_more">Більше</string>
-    <string name="granular_editing_undo">Відмінити</string>
+    <string name="granular_editing_undo">Скасувати дію</string>
     <string name="granular_editing_redo">Повторити</string>
     <string name="granular_editing_find">Знайти</string>
     <string name="granular_editing_find_next">Знайти далі</string>

@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Asgjë</string>
     <string name="value_locked_touch_sound">Tingull</string>
     <string name="value_locked_touch_vibration">Dridhje</string>
+    <string name="value_lock_touch_proximity_in_call">Kur sensori i afërsisë është i mbuluar gjatë një telefonate</string>
 </resources>

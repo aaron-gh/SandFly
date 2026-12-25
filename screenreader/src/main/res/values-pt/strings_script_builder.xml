@@ -92,6 +92,7 @@
     <string name="script_builder_add_trigger">Adicionar gatilho</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d etapa</item>
+        <item quantity="many">%1$d etapas</item>
         <item quantity="other">%1$d etapas</item>
     </plurals>
     <string name="script_builder_when_focus">Quando o foco vai para um item</string>
@@ -108,6 +109,7 @@
     <string name="script_builder_extra_permissions">Permissões extras</string>
     <plurals name="script_builder_code_lines">
         <item quantity="one">%1$d linha</item>
+        <item quantity="many">%1$d linhas</item>
         <item quantity="other">%1$d linhas</item>
     </plurals>
     <string name="script_builder_problem_item">defina o item</string>
@@ -211,11 +213,13 @@
     <string name="script_builder_no">Não</string>
     <plurals name="script_builder_when_every_value" tools:ignore="ImpliedQuantity">
         <item quantity="one">A cada minuto</item>
+        <item quantity="many">A cada %1$d minutos</item>
         <item quantity="other">A cada %1$d minutos</item>
     </plurals>
     <string name="script_builder_has_depth">Níveis abaixo</string>
     <plurals name="script_builder_levels">
         <item quantity="one">Até %1$d nível</item>
+        <item quantity="many">Até %1$d níveis</item>
         <item quantity="other">Até %1$d níveis</item>
     </plurals>
     <string name="script_builder_change_speech">Alterar a fala</string>
@@ -235,11 +239,13 @@
     <string name="script_builder_preview_silent">Não diz nada</string>
     <plurals name="script_builder_edit_keep_parts_value">
         <item quantity="one">Manter %1$d primeira parte</item>
+        <item quantity="many">Manter as %1$d primeiras partes</item>
         <item quantity="other">Manter as %1$d primeiras partes</item>
     </plurals>
     <string name="script_builder_like_inspected">Itens como o item inspecionado</string>
     <plurals name="script_builder_like_count">
         <item quantity="one">Corresponde ao item inspecionado e a %1$d item semelhante</item>
+        <item quantity="many">Corresponde ao item inspecionado e a %1$d itens semelhantes</item>
         <item quantity="other">Corresponde ao item inspecionado e a %1$d itens semelhantes</item>
     </plurals>
     <string name="script_builder_inspected_category">Item inspecionado</string>
@@ -285,4 +291,9 @@
     <string name="script_builder_setting_command">Comando</string>
     <string name="script_builder_steps">Etapas</string>
     <string name="script_builder_recording_item_not_pressed">O item da regra não foi pressionado. Os toques antes dele não são gravados.</string>
+    <string name="script_builder_when_audio_connect">Quando um dispositivo de áudio é conectado</string>
+    <string name="script_builder_when_audio_disconnect">Quando um dispositivo de áudio é desconectado</string>
+    <string name="script_builder_when_audio_connect_value">Quando um dispositivo de áudio é conectado: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Quando um dispositivo de áudio é desconectado: %1$s</string>
+    <string name="script_builder_device_name">Nome do dispositivo</string>
 </resources>

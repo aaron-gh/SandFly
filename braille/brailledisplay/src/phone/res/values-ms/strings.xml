@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Sentiasa paparkan mesej ini apabila sari kata tersedia</string>
   <string name="bd_usb_connect_dialog_title">Paparan braille disambungkan kepada port USB</string>
   <string name="bd_usb_connect_dialog_message">Bateri %s anda sedang mengecas paparan braille anda.\n\nJika anda perlu beralih kepada Bluetooth, cabut USB atau hab USB anda dan pergi ke tetapan SandFly &gt; Paparan Braille.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">Bateri %s lemah</string>
   <string name="bd_battery_low_dialog_message">Bateri %s anda sedang mengecas paparan braille anda.\n\nUntuk menjimatkan bateri:\n\n
     1. Pergi ke tetapan paparan braille\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Output braille pada skrin dimatikan</string>
     <string name="pref_secondary_output_code_title">Jadual braille kedua</string>
     <string name="pref_secondary_output_code_none">Tiada</string>
+    <string name="bd_preference_key_learning_mode_title">Latih perintah paparan braille</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Pelajari perintah yang tersedia pada paparan braille anda</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Sambungkan paparan braille untuk mempelajari perintah</string>
+    <string name="bd_learning_mode_instructions">Tekan kekunci braille boleh segar untuk mengetahui fungsinya. Tekan control dengan w atau escape untuk keluar.</string>
+    <string name="bd_learning_mode_outro_message">Menghentikan mod pembelajaran</string>
+    <string name="bd_learning_mode_no_display_found">Tiada paparan ditemui, menghentikan mod pembelajaran. Sambungkan paparan braille dan lancarkan semula mod pembelajaran.</string>
+    <string name="display_access_channel">Apl yang menggunakan paparan braille</string>
+    <string name="display_access_ask_title">Benarkan <xliff:g id="app" example="LinDeck">%1$s</xliff:g> menggunakan paparan braille anda?</string>
+    <string name="display_access_ask_text">SandFly memegang paparan sehingga anda membenarkannya.</string>
+    <string name="display_access_warning">Semasa <xliff:g id="app" example="LinDeck">%1$s</xliff:g> menggunakan paparan braille, apl ini menerima setiap kekunci yang ditekan pada paparan, termasuk apa yang anda taip, dan menunjukkan apa yang dipilihnya pada sel. SandFly tidak menggunakan paparan pada masa itu. Benarkan apl yang anda percayai sahaja.</string>
+    <string name="display_access_allow">Benarkan</string>
+    <string name="display_access_deny">Jangan benarkan</string>
+    <string name="display_access_apps_title">Apl yang menggunakan paparan braille</string>
+    <string name="display_access_apps_summary">Apl yang anda benarkan boleh menggunakan paparan braille dengan BRLTTY sendiri. Semasa apl berbuat demikian, SandFly tidak menggunakan paparan, dan apl menerima setiap kekunci yang ditekan padanya.</string>
+    <string name="display_access_apps_none">Tiada apl yang boleh menggunakan paparan braille.</string>
+    <string name="pref_bd_math_code_title">Kod braille matematik</string>
+    <string name="pref_bd_latex_as_math_title">Tunjukkan LaTeX sebagai matematik</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB teknikal</string>
+    <string name="pref_bd_following_items_title">Tunjukkan item berikutnya pada paparan berbilang baris</string>
+    <string name="pref_bd_graphic_area_title">Kawasan grafik Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Teks</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Gambar item yang difokuskan</string>
 </resources>

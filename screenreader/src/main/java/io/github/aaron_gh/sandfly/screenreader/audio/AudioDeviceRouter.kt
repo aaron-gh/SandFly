@@ -66,7 +66,8 @@ import java.util.function.BooleanSupplier
  *
  * With the screen off, the track and the routing stop [SCREEN_OFF_IDLE_MS] after the screen turns
  * off or SandFly's last speech or sound, and are set up again before the next one, which
- * [OwnAudio] reports.
+ * [OwnAudio] reports. Not while stopping them would move SandFly's audio to another output, see
+ * [stoppingMovesAudio].
  */
 class AudioDeviceRouter @JvmOverloads constructor(
   private val context: Context,
@@ -224,9 +225,46 @@ class AudioDeviceRouter @JvmOverloads constructor(
         isVoiceInputActive = active
         Log.i(TAG, "Voice input ${if (active) "started" else "stopped"} in another app")
         applyRouting()
-        if (!active) scheduleReassertion()
+        if (!active) {
+          scheduleReassertion()
+          for (waiting in afterVoiceInput.toList()) {
+            mainHandler.removeCallbacks(waiting)
+            mainHandler.postDelayed(waiting, ROUTE_SETTLE_MS)
+          }
+        }
       }
     }
+
+  /** What waits for [afterVoiceInput]. */
+  private val afterVoiceInput = ArrayList<Runnable>()
+
+  /**
+   * Runs [action] on the main thread once routing is set up again after another app's voice input
+   * ended, or after [timeoutMs]; at once when routing isn't stepping aside for voice input. A sound
+   * played before then starts on the output used meanwhile and moves to the routed output while it
+   * plays.
+   */
+  fun afterVoiceInput(timeoutMs: Long, action: Runnable) {
+    if (
+      !isMonitoring ||
+        !isVoiceInputActive ||
+        isPhoneCallActive ||
+        currentTarget == AudioTarget.SystemDefault
+    ) {
+      action.run()
+      return
+    }
+    val waiting =
+      object : Runnable {
+        override fun run() {
+          if (!afterVoiceInput.remove(this)) return
+          mainHandler.removeCallbacks(this)
+          action.run()
+        }
+      }
+    afterVoiceInput.add(waiting)
+    mainHandler.postDelayed(waiting, timeoutMs)
+  }
 
   private var reassertionStep = 0
   private val reassertionRunnable =
@@ -367,9 +405,16 @@ class AudioDeviceRouter @JvmOverloads constructor(
       return
     }
     if (isParked) {
-      // The next speech or sound sets the routing up again.
-      if (getTargetAudioDevice() == null) stopKeepAlive()
-      return
+      val device = getTargetAudioDevice()
+      if (device == null) {
+        stopKeepAlive()
+        return
+      }
+      // The next speech or sound sets the routing up again, unless another output connected
+      // meanwhile would take its start.
+      if (!stoppingMovesAudio(am, device)) return
+      Log.i(TAG, "Screen off: another output is connected, setting up routing again")
+      parked = false
     }
 
     Log.i(TAG, "Applying audio routing for target: $currentTarget")
@@ -472,12 +517,28 @@ class AudioDeviceRouter @JvmOverloads constructor(
   private fun parkIfIdle() {
     if (isScreenOn || stepsAside || keepAliveTrack == null) return
     if (speechPlaying?.asBoolean == true || OwnPlayback.counts().isNotEmpty()) return
+    val am = audioManager ?: return
+    val device = getTargetAudioDevice()
+    if (device != null && stoppingMovesAudio(am, device)) return
     mainHandler.removeCallbacks(reassertionRunnable)
     parked = true
     releaseKeepAlive()
-    audioManager?.let { clearDeviceRouting(it) }
+    clearDeviceRouting(am)
     Log.i(TAG, "Screen off: keep-alive track and routing stopped until the next speech or sound")
   }
+
+  /**
+   * Whether stopping the routing to [target] would move SandFly's audio to another output. Setting
+   * the routing up again takes Android about 200 ms, so the start of the next speech or sound, such
+   * as on waking the phone, played on the other output, such as a Bluetooth speaker, before moving.
+   */
+  private fun stoppingMovesAudio(am: AudioManager, target: AudioDeviceInfo): Boolean =
+    stoppingMovesAudio(
+      target.type,
+      am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).count {
+        isExternalDevice(it) && !(it.type == target.type && it.id == target.id)
+      },
+    )
 
   private fun ensureRoutingInternal(force: Boolean) {
     if (currentTarget == AudioTarget.SystemDefault) return
@@ -800,6 +861,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
       Log.e(TAG, "Failed to unregister prefChangeListener", e)
     }
     mainHandler.removeCallbacksAndMessages(null)
+    afterVoiceInput.clear()
     audioDeviceCallback = null
     isMonitoring = false
     isRoutingActive = false
@@ -1031,6 +1093,23 @@ class AudioDeviceRouter @JvmOverloads constructor(
     // With the screen off, how long the routing stays set up after the screen turns off or after
     // SandFly's last speech or sound.
     @VisibleForTesting const val SCREEN_OFF_IDLE_MS = 4_000L
+    /**
+     * How long after routing is set up again a sound waiting for [afterVoiceInput] plays: Android
+     * raises the volume of the output it moved accessibility audio to over about 130 ms.
+     */
+    @VisibleForTesting const val ROUTE_SETTLE_MS = 150L
+
+    /**
+     * Whether stopping the routing to an output of [targetType] moves SandFly's audio elsewhere,
+     * with [otherExternalOutputs] external outputs connected besides it: always for the phone
+     * speaker, which is routed to only while an external output is connected, and otherwise
+     * while another external output is connected, which Android may route the audio to.
+     */
+    @VisibleForTesting
+    @JvmStatic
+    fun stoppingMovesAudio(targetType: Int, otherExternalOutputs: Int): Boolean =
+      targetType == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER || otherExternalOutputs > 0
+
     // Gaps between re-assertion passes, covering slow Bluetooth profile switches.
     private val REASSERTION_DELAYS_MS = longArrayOf(150L, 300L, 500L, 800L, 1200L, 2000L)
     private val MEDIA_ATTRIBUTES by lazy {
@@ -1068,16 +1147,39 @@ class AudioDeviceRouter @JvmOverloads constructor(
     }
 
     /**
-     * Whether an app is listening as a call or a voice assistant does. A voice recorder, which uses
-     * the plain microphone, worked all along, so it doesn't count.
+     * Whether another app is listening as a call or a voice assistant does. A voice recorder, which
+     * uses the plain microphone, worked all along, so it doesn't count, nor do SandFly's own
+     * recordings, which use the microphone whatever the communication device.
      */
     @VisibleForTesting
     @JvmStatic
     fun isVoiceInput(configs: List<AudioRecordingConfiguration>?): Boolean =
       configs.orEmpty().any {
-        it.clientAudioSource == MediaRecorder.AudioSource.VOICE_COMMUNICATION ||
-          it.clientAudioSource == MediaRecorder.AudioSource.VOICE_RECOGNITION
+        (it.clientAudioSource == MediaRecorder.AudioSource.VOICE_COMMUNICATION ||
+          it.clientAudioSource == MediaRecorder.AudioSource.VOICE_RECOGNITION) &&
+          !isOwnRecording(it.clientAudioSessionId)
       }
+
+    /** The audio sessions of SandFly's latest recordings. Android doesn't reuse them soon. */
+    private val ownRecordings = ArrayDeque<Int>()
+    private const val OWN_RECORDINGS_KEPT = 8
+
+    /**
+     * Notes that SandFly records with audio session [sessionId], before it starts recording, so that
+     * routing stays as it is while it records.
+     */
+    @JvmStatic
+    fun noteOwnRecording(sessionId: Int) {
+      if (sessionId <= 0) return
+      synchronized(ownRecordings) {
+        if (sessionId in ownRecordings) return
+        ownRecordings.addLast(sessionId)
+        while (ownRecordings.size > OWN_RECORDINGS_KEPT) ownRecordings.removeFirst()
+      }
+    }
+
+    private fun isOwnRecording(sessionId: Int): Boolean =
+      synchronized(ownRecordings) { sessionId in ownRecordings }
 
     /**
      * Whether an output of [type] is Bluetooth. As a communication device, Android uses a Bluetooth

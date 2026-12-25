@@ -252,4 +252,34 @@
     <string name="macro_list_on_screen">القائمة على الشاشة</string>
     <string name="macro_insert_value">إدراج قيمة</string>
     <string name="macro_value_clipboard">الحافظة</string>
+    <!-- Macro step that sends a text to the AI service in use and keeps the answer as a value. [CHAR LIMIT=40] -->
+    <string name="macro_do_ask_ai">سؤال الذكاء الاصطناعي</string>
+    <!-- Action on the Macros screen, and on the list of an app's macros, that makes a folder of macros and opens it; also the last choice of a macro's Folder setting. [CHAR LIMIT=40] -->
+    <string name="macro_add_folder">إضافة مجلد</string>
+    <!-- Heading of the folders of macros on the Macros screen and on the list of an app's macros. [CHAR LIMIT=40] -->
+    <string name="macro_folders">المجلدات</string>
+    <!-- Setting of a macro: the folder it is listed in on the Macros screen. [CHAR LIMIT=40] -->
+    <string name="macro_folder">المجلد</string>
+    <!-- The Folder setting of a macro that isn't in a folder, and its first choice. [CHAR LIMIT=40] -->
+    <string name="macro_no_folder">بدون مجلد</string>
+    <!-- Action on the screen of a folder of macros that deletes the folder, keeping its macros. [CHAR LIMIT=40] -->
+    <string name="macro_delete_folder">حذف المجلد</string>
+    <!-- Setting on the screen of a folder of macros: whether the menu that the command of the folder opens shows as a list or as a grid. Its choices are List and Grid. [CHAR LIMIT=40] -->
+    <string name="macro_folder_menu_show_as">عرض القائمة كـ</string>
+    <!-- Question before deleting a folder of macros. name is its name. Its macros aren't deleted. [CHAR LIMIT=NONE] -->
+    <string name="macro_delete_folder_confirm">هل تريد حذف المجلد <xliff:g id="name" example="Messages">%1$s</xliff:g>؟ ستُنقل وحدات الماكرو الخاصة به إلى خارجه.</string>
+    <!-- Switch on a macro's screen: when on, the macro stops without speaking "Macro stopped. Not found" or "Macro stopped. Timed out". [CHAR LIMIT=NONE] -->
+    <string name="macro_silent_stop">إيقاف صامت عند «غير موجود» أو «انتهت المهلة»</string>
+    <!-- Shown when Add folder can't add a folder of macros, as there are as many as are kept. count is that number. [CHAR LIMIT=NONE] -->
+    <string name="macro_folders_full">لم تُضَف: يوجد <xliff:g id="count" example="1000">%1$d</xliff:g> مجلد</string>
+    <!-- Name of the command that opens a menu of the macros in a folder of macros for all apps, in command lists and gesture settings. name is the folder's name. [CHAR LIMIT=NONE] -->
+    <string name="macro_folder_command">مجلد ماكرو <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <!-- Name of the command that opens a menu of the macros in a folder of the macros of an app. name is the folder's name, app the app's name. [CHAR LIMIT=NONE] -->
+    <string name="macro_app_folder_command">مجلد ماكرو <xliff:g id="name" example="Messages">%1$s</xliff:g>، <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <!-- Setting of a macro: runs it when an audio device, such as Bluetooth headphones, connects. Its choices: Off, Any device, Bluetooth device, Wired headphones, and device names. [CHAR LIMIT=NONE] -->
+    <string name="macro_on_connect">التشغيل عند توصيل جهاز صوت</string>
+    <!-- Setting of a macro: runs it when an audio device, such as Bluetooth headphones, disconnects. [CHAR LIMIT=NONE] -->
+    <string name="macro_on_disconnect">التشغيل عند فصل جهاز صوت</string>
+    <!-- The names of the connected audio devices, such as Bluetooth headphones, in the list of values of Insert value. [CHAR LIMIT=40] -->
+    <string name="macro_value_audio">أجهزة الصوت المتصلة</string>
 </resources>

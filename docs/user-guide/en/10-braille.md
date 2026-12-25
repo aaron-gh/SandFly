@@ -380,7 +380,7 @@ The **Navigate to braille display settings** command, in the **Braille** group o
 
 If the keys already run another command, a dialog offers to move them to the new command; the other command then has no keys. **Reset** gives a command its default keys back, and **Reset all keys** does so for every command.
 
-**SandFly commands** lists the commands that gestures run, such as **Open SandFly menu**, **Notifications** or **Read from top**, by group, so that you can give each one display keys. Commands without keys on the connected display are listed with "No keys".
+**SandFly commands** lists the commands that gestures run, such as **Open SandFly menu**, **Notifications** or **Read from top**, by group, so that you can give each one display keys. **Macros** and **Scripts** list their groups first, such as each folder of macros and each app. Commands without keys on the connected display are listed with "No keys".
 
 Panning and routing keys can't be changed, except right joystick left and right on EuroBraille displays, and navigation pad left and right on the Orbit Reader and Orbit Writer. Keys without Space still type their dots in text fields. Enter and dot 8 alone start a new line in fields with several lines, such as message fields; in other fields, such as search fields, they press Enter.
 

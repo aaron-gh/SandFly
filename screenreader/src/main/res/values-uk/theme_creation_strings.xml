@@ -4,7 +4,7 @@
     <string name="theme_create_name">Назва</string>
     <string name="theme_create_description">Опис</string>
     <string name="theme_create_author">Автор</string>
-    <string name="theme_create_website">Веб-сайт</string>
+    <string name="theme_create_website">Вебсайт</string>
     <string name="theme_create_name_required">Введіть назву.</string>
     <string name="theme_create_duplicate">Тема з такою назвою вже існує. Виберіть іншу назву.</string>
     <string name="theme_create_save">Зберегти</string>

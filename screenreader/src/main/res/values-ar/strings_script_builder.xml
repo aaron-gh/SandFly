@@ -310,4 +310,10 @@
     <string name="script_builder_rule_for_row">كل صف مثل الصف الذي يوجد فيه العنصر</string>
     <string name="script_builder_rule_for_item_choice">كل عنصر مشابه للعنصر الذي تم فحصه</string>
     <string name="script_builder_setting_command">الأمر</string>
+    <string name="script_builder_recording_item_not_pressed">لم يتم الضغط على عنصر القاعدة. لا يتم تسجيل الضغطات التي تسبقه.</string>
+    <string name="script_builder_when_audio_connect">عند اتصال جهاز صوت</string>
+    <string name="script_builder_when_audio_disconnect">عند قطع اتصال جهاز صوت</string>
+    <string name="script_builder_when_audio_connect_value">عند اتصال جهاز صوت: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">عند قطع اتصال جهاز صوت: %1$s</string>
+    <string name="script_builder_device_name">اسم الجهاز</string>
 </resources>

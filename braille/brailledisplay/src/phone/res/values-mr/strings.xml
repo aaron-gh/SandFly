@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">कॅप्शन उपलब्ध असताना हा मेसेज नेहमी दाखवा</string>
   <string name="bd_usb_connect_dialog_title">ब्रेल डिस्प्ले USB शी कनेक्ट केले आहे</string>
   <string name="bd_usb_connect_dialog_message">तुमची %s ची बॅटरी तुमचे ब्रेल डिस्प्ले चार्ज करत आहे.\n\nतुम्हाला ब्लूटूथवर स्विच करायचे असल्यास, तुमचा USB किंवा USB हब डिस्कनेक्ट करा आणि SandFly सेटिंग्ज &gt; ब्रेल डिस्प्लेवर जा.</string>
-  <string name="bd_device">फोन</string>
+  <string name="bd_device_phone">फोन</string>
+  <string name="bd_device_tablet">टॅब्लेट</string>
   <string name="bd_battery_low_dialog_title">%s बॅटरी कमी आहे</string>
   <string name="bd_battery_low_dialog_message">तुमच्या %s ची बॅटरी तुमचे ब्रेल डिस्प्ले चार्ज करत आहे.\n\nबॅटरीची बचत करण्यासाठी:\n\n
     1. ब्रेल डिस्प्ले सेटिंग्जवर जा\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">स्क्रीनवर ब्रेल आउटपुट बंद केले</string>
     <string name="pref_secondary_output_code_title">दुय्यम ब्रेल टेबल</string>
     <string name="pref_secondary_output_code_none">कोणतेही नाही</string>
+    <string name="bd_preference_key_learning_mode_title">ब्रेल डिस्प्ले कमांडचा सराव करा</string>
+    <string name="bd_preference_key_learning_mode_summary_active">तुमच्या ब्रेल डिस्प्लेवर उपलब्ध कमांड शिका</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">कमांड शिकण्यासाठी ब्रेल डिस्प्ले कनेक्ट करा</string>
+    <string name="bd_learning_mode_instructions">ब्रेल डिस्प्लेच्या कीचे कार्य जाणून घेण्यासाठी ती की दाबा. बाहेर पडण्यासाठी Ctrl + W किंवा Escape दाबा.</string>
+    <string name="bd_learning_mode_outro_message">लर्निंग मोड थांबवत आहे</string>
+    <string name="bd_learning_mode_no_display_found">डिस्प्ले आढळला नाही, लर्निंग मोड थांबवत आहे. ब्रेल डिस्प्ले कनेक्ट करा आणि लर्निंग मोड पुन्हा सुरू करा.</string>
+    <string name="display_access_channel">ब्रेल डिस्प्ले वापरणारी ॲप्स</string>
+    <string name="display_access_ask_title"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> ला तुमचा ब्रेल डिस्प्ले वापरू द्यायचा आहे का?</string>
+    <string name="display_access_ask_text">तुम्ही अनुमती देईपर्यंत SandFly डिस्प्ले स्वतःकडे ठेवते.</string>
+    <string name="display_access_warning"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> ब्रेल डिस्प्ले वापरत असताना, त्याला डिस्प्लेवर दाबलेली प्रत्येक की मिळते, तुम्ही टाइप करता त्यासह, आणि ते निवडेल ते सेलवर दाखवते. त्या वेळी SandFly डिस्प्ले वापरत नाही. फक्त विश्वसनीय ॲप्सना अनुमती द्या.</string>
+    <string name="display_access_allow">अनुमती द्या</string>
+    <string name="display_access_deny">अनुमती देऊ नका</string>
+    <string name="display_access_apps_title">ब्रेल डिस्प्ले वापरणारी ॲप्स</string>
+    <string name="display_access_apps_summary">तुम्ही अनुमती दिलेली ॲप्स त्यांच्या स्वतःच्या BRLTTY सह ब्रेल डिस्प्ले वापरू शकतात. एखादे ॲप तो वापरत असताना, SandFly डिस्प्ले वापरत नाही, आणि ॲपला त्यावर दाबलेली प्रत्येक की मिळते.</string>
+    <string name="display_access_apps_none">कोणतेही ॲप ब्रेल डिस्प्ले वापरू शकत नाही.</string>
+    <string name="pref_bd_math_code_title">गणित ब्रेल कोड</string>
+    <string name="pref_bd_latex_as_math_title">LaTeX गणित म्हणून दाखवा</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB तांत्रिक</string>
+    <string name="pref_bd_following_items_title">मल्टी-लाइन डिस्प्लेवर पुढील आयटम दाखवा</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad ग्राफिक क्षेत्र</string>
+    <string name="pref_bd_graphic_area_text_title">मजकूर</string>
+    <string name="pref_bd_graphic_area_focused_image_title">फोकस केलेल्या आयटमचे चित्र</string>
 </resources>

@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">使用しない</string>
   <string name="next_keyboard">次のキーボード</string>
   <string name="braille_tutorial_title">点字キーボードのチュートリアル</string>
-  <string name="tutorial_intro_description">点字キーボードでは、画面をタップすることで 6 点式の点字を入力できます。\n\n現在、統一英語点字を使用しています。入力言語を切り替えるには、SandFly の設定に移動してください。\n\n点字を入力するには、スマートフォンの持ち方や操作方法を変える必要があります。</string>
+  <string name="tutorial_intro_description_phone">点字キーボードでは、画面をタップすることで 6 点式の点字を入力できます。\n\n現在、統一英語点字を使用しています。入力言語を切り替えるには、SandFly の設定に移動してください。\n\n点字を入力するには、スマートフォンの持ち方や操作方法を変える必要があります。</string>
+  <string name="tutorial_intro_description_tablet">点字キーボードを使用すると、画面をタップして 6 点点字を入力できます。\n\n統一英語点字を使用しています。入力言語を切り替えるには、SandFly 設定に移動します。</string>
   <string name="next_step">次へ</string>
   <string name="leave_keyboard">点字キーボードの終了</string>
   <string name="hold_six_fingers_description">点字キーボードでは、通常の SandFly ジェスチャーを使用できません。\n\n始めに、入力するときの 6 つの点字ドットの位置を設定しましょう。</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">ここからは、通常のSandFlyジェスチャーを使用できなくなります。点字キーボードの使用中は、SandFlyをご利用いただけません。\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">まず、画面が自分とは反対側を向くようにスマートフォンを回します。\n\n次に、スマートフォンを横向きにします。左右の手でスマートフォンの短い方の縁をしっかり持ちます。右手でUSBポートがある方の縁を持ちます。人差し指、中指、薬指の3本の指を画面に置き、小指と親指でスマートフォンを支えます。\n\n準備ができたら、画面をダブルタップして続行します。\n\n点字キーボードを終了するには、3本指で下方向にスワイプします。これで、元のキーボードに戻ります。</string>
   <string name="rotate_orientation_continue_announcement">スマートフォンが縦向きになっています。続行するには、長い方の縁が下になるようスマートフォンを横向きにします。次に、画面を自分とは反対側に向けます。準備ができたら、画面をダブルタップして続行します。</string>
-  <string name="type_letter_a_announcement">画面を自分とは反対側に向けておきます。左右の手でスマートフォンの短い方の縁をしっかり持ち、左右の人差し指、中指、薬指の3本で画面をタップできるようにします。\n\n左手の薬指をドット1に置きます。ドット1をタップして文字「A」を入力します。</string>
+  <string name="type_letter_a_announcement_phone">画面を自分とは反対側に向けておきます。左右の手でスマートフォンの短い方の縁をしっかり持ち、左右の人差し指、中指、薬指の3本で画面をタップできるようにします。\n\n左手の薬指をドット1に置きます。ドット1をタップして文字「A」を入力します。</string>
+  <string name="type_letter_a_announcement_tablet">左手の人差し指が点 1 の上にあるはずです。次に、点 1 をタップして文字「A」を入力します。</string>
   <string name="type_letter_a_inactive_announcement">左手の薬指でドット1をタップして「A」を入力します</string>
   <string name="type_letter_inactive_announcement">%1$sをタップして文字「%2$s」を入力します</string>
   <string name="swipe_left_announcement">文字を削除するには、左にスワイプします。では、やってみましょう。</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">キーボードを非表示にします。通常はこれでキーボードが表示されなくなりますが、チュートリアルの途中なので、点字キーボードは開いたままになります。</string>
   <string name="swipe_down_3_fingers_announcement">他のキーボードに切り替えるには、3本指で下にスワイプします。では、やってみましょう。</string>
   <string name="swipe_down_3_fingers_completed_announcement">次のキーボードに切り替わります。通常はこれで次のキーボードに切り替わりますが、チュートリアルの途中なので、点字キーボードのままになります。</string>
-  <string name="swipe_up_3_fingers_announcement">また、テーブルの上にスマートフォンを平らに置いて、テーブルトップモードで入力することもできます。チュートリアルを終了するには、3本の指で上にスワイプすると、[チュートリアルを終了]オプションがあります。</string>
-  <string name="open_context_menu_announcement">オプション メニューが開きます。スマートフォンを自分のほうに向けて、普段のように持ちます。通常の SandFly ジェスチャーで操作できるようになりました。右にスワイプすると、その他のオプションが表示されます。</string>
+  <string name="swipe_up_3_fingers_announcement_phone">また、テーブルの上にスマートフォンを平らに置いて、テーブルトップモードで入力することもできます。チュートリアルを終了するには、3本の指で上にスワイプすると、[チュートリアルを終了]オプションがあります。</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">チュートリアルを終了するには、3 本の指で上にスワイプし、チュートリアルを終了するオプションを見つけます</string>
+  <string name="open_context_menu_announcement_phone">オプション メニューが開きます。スマートフォンを自分のほうに向けて、普段のように持ちます。通常の SandFly ジェスチャーで操作できるようになりました。右にスワイプすると、その他のオプションが表示されます。</string>
+  <string name="open_context_menu_announcement_tablet">オプション メニューが開いています。通常の SandFly ジェスチャーで移動できます。右にスワイプすると、その他のオプションが表示されます。</string>
   <string name="hold_six_fingers_announcement">%s\nテーブルの上にデバイスを平らに置きます。次に、右手と左手の人差し指、中指、薬指の 3 本の指で、画面上の入力しやすい位置を長押しします。</string>
   <string name="hold_six_fingers_inactive_announcement">テーブルの上にデバイスを平らに置きます。次に、右手と左手の人差し指、中指、薬指の 3 本の指で、画面上の入力しやすい位置を長押しします。</string>
-  <string name="finish_tutorial_announcement">点字キーボードを表示しています。画面が自分とは反対側を向くようにスマートフォンを回します。スマートフォンを横向きにします。入力してください。</string>
+  <string name="finish_tutorial_announcement_phone">点字キーボードを表示しています。画面が自分とは反対側を向くようにスマートフォンを回します。スマートフォンを横向きにします。入力してください。</string>
+  <string name="finish_tutorial_announcement_tablet">点字キーボードを表示しています。</string>
   <string name="perform_hide_keyboard_announcement">キーボードを非表示にします</string>
   <string name="perform_switch_keyboard_announcement">キーボードを切り替えます</string>
   <string name="perform_submit_text_announcement">文字を入力します</string>
@@ -262,4 +267,13 @@
     <plurals name="field_suggestions_announcement">
         <item quantity="other">オートコンプリートの候補 %d 件</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">単語の候補</string>
+    <string name="title_pref_braille_next_word_suggestions">次の単語の候補</string>
+    <string name="title_pref_ignored_edges">無視する端</string>
+    <string name="title_pref_ignored_edge_top">上端</string>
+    <string name="title_pref_ignored_edge_bottom">下端</string>
+    <string name="title_pref_ignored_edge_left">左端</string>
+    <string name="title_pref_ignored_edge_right">右端</string>
+    <string name="value_ignored_edge_off">オフ</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

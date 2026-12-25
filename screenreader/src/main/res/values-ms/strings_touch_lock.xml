@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Tiada</string>
     <string name="value_locked_touch_sound">Bunyi</string>
     <string name="value_locked_touch_vibration">Getaran</string>
+    <string name="value_lock_touch_proximity_in_call">Semasa penderia kehampiran ditutup ketika panggilan</string>
 </resources>

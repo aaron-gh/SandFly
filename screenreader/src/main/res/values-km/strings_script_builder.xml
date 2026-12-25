@@ -275,4 +275,10 @@
     <string name="script_builder_rule_for_row">ជួរ​ដេកនីមួយៗដូចជួរ​ដេកដែលវានៅ</string>
     <string name="script_builder_rule_for_item_choice">ធាតុនីមួយៗដូចធាតុដែលបានពិនិត្យ</string>
     <string name="script_builder_setting_command">ពាក្យបញ្ជា</string>
+    <string name="script_builder_recording_item_not_pressed">ធាតុរបស់ច្បាប់មិនត្រូវបានចុចទេ។ ការចុចមុនវាមិនត្រូវបានថតទេ។</string>
+    <string name="script_builder_when_audio_connect">ពេលឧបករណ៍សំឡេងភ្ជាប់</string>
+    <string name="script_builder_when_audio_disconnect">ពេលឧបករណ៍សំឡេងផ្ដាច់</string>
+    <string name="script_builder_when_audio_connect_value">ពេលឧបករណ៍សំឡេងភ្ជាប់៖ %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">ពេលឧបករណ៍សំឡេងផ្ដាច់៖ %1$s</string>
+    <string name="script_builder_device_name">ឈ្មោះឧបករណ៍</string>
 </resources>

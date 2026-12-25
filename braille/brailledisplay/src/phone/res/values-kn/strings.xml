@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">ಕ್ಯಾಪ್ಶನ್‌ಗಳು ಲಭ್ಯವಿದ್ದಾಗ ಯಾವಾಗಲೂ ಈ ಸಂದೇಶವನ್ನು ತೋರಿಸಿ</string>
   <string name="bd_usb_connect_dialog_title">ಬ್ರೈಲ್‌ ಡಿಸ್‌ಪ್ಲೇ USB ಗೆ ಕನೆಕ್ಟ್ ಆಗಿದೆ</string>
   <string name="bd_usb_connect_dialog_message">ನಿಮ್ಮ %s ನ ಬ್ಯಾಟರಿಯು ನಿಮ್ಮ ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಅನ್ನು ಚಾರ್ಜ್ ಮಾಡುತ್ತಿದೆ.\n\nನೀವು ಬ್ಲೂಟೂತ್‌ಗೆ ಬದಲಾಯಿಸಬೇಕಾದರೆ, ನಿಮ್ಮ USB ಅಥವಾ USB ಹಬ್ ಸಂಪರ್ಕ ಕಡಿತಗೊಳಿಸಿ ಮತ್ತು SandFly ಸೆಟ್ಟಿಂಗ್‌ಗಳು &gt; ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇಗೆ ಹೋಗಿ.</string>
-  <string name="bd_device">ಫೋನ್</string>
+  <string name="bd_device_phone">ಫೋನ್</string>
+  <string name="bd_device_tablet">ಟ್ಯಾಬ್ಲೆಟ್</string>
   <string name="bd_battery_low_dialog_title">%s ಬ್ಯಾಟರಿ ಕಡಿಮೆಯಾಗಿದೆ</string>
   <string name="bd_battery_low_dialog_message">ನಿಮ್ಮ %s ನ ಬ್ಯಾಟರಿಯು ನಿಮ್ಮ ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಅನ್ನು ಚಾರ್ಜ್ ಮಾಡುತ್ತಿದೆ.\n\nಬ್ಯಾಟರಿಯನ್ನು ಉಳಿಸಲು ಇವುಗಳನ್ನು ಮಾಡಿ:\n\n
     1. ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಗೆ ಹೋಗಿ\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಬ್ರೈಲ್ ಔಟ್‌ಪುಟ್ ಆಫ್ ಆಗಿದೆ</string>
     <string name="pref_secondary_output_code_title">ದ್ವಿತೀಯ ಬ್ರೈಲ್ ಟೇಬಲ್</string>
     <string name="pref_secondary_output_code_none">ಯಾವುದೂ ಇಲ್ಲ</string>
+    <string name="bd_preference_key_learning_mode_title">ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಕಮಾಂಡ್‌ಗಳನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿ</string>
+    <string name="bd_preference_key_learning_mode_summary_active">ನಿಮ್ಮ ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇಯಲ್ಲಿ ಲಭ್ಯವಿರುವ ಕಮಾಂಡ್‌ಗಳನ್ನು ಕಲಿಯಿರಿ</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">ಕಮಾಂಡ್‌ಗಳನ್ನು ಕಲಿಯಲು ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಕನೆಕ್ಟ್ ಮಾಡಿ</string>
+    <string name="bd_learning_mode_instructions">ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇಯ ಕೀಯ ಕಾರ್ಯವನ್ನು ಕಲಿಯಲು ಅದನ್ನು ಒತ್ತಿರಿ. ನಿರ್ಗಮಿಸಲು control ಜೊತೆಗೆ w ಅಥವಾ escape ಒತ್ತಿರಿ.</string>
+    <string name="bd_learning_mode_outro_message">ಕಲಿಕೆಯ ಮೋಡ್ ನಿಲ್ಲಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="bd_learning_mode_no_display_found">ಯಾವುದೇ ಡಿಸ್‌ಪ್ಲೇ ಕಂಡುಬಂದಿಲ್ಲ, ಕಲಿಕೆಯ ಮೋಡ್ ನಿಲ್ಲಿಸಲಾಗುತ್ತಿದೆ. ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಕನೆಕ್ಟ್ ಮಾಡಿ ಮತ್ತು ಕಲಿಕೆಯ ಮೋಡ್ ಅನ್ನು ಮತ್ತೆ ಆರಂಭಿಸಿ.</string>
+    <string name="display_access_channel">ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಬಳಸುವ ಆ್ಯಪ್‌ಗಳು</string>
+    <string name="display_access_ask_title">ನಿಮ್ಮ ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಬಳಸಲು <xliff:g id="app" example="LinDeck">%1$s</xliff:g> ಗೆ ಅನುಮತಿಸಬೇಕೆ?</string>
+    <string name="display_access_ask_text">ನೀವು ಅನುಮತಿಸುವವರೆಗೆ SandFly ಡಿಸ್‌ಪ್ಲೇಯನ್ನು ಇರಿಸಿಕೊಳ್ಳುತ್ತದೆ.</string>
+    <string name="display_access_warning"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಬಳಸುವಾಗ, ನೀವು ಟೈಪ್ ಮಾಡುವುದೂ ಸೇರಿದಂತೆ ಡಿಸ್‌ಪ್ಲೇಯಲ್ಲಿ ಒತ್ತುವ ಪ್ರತಿ ಕೀಯನ್ನು ಅದು ಪಡೆಯುತ್ತದೆ, ಮತ್ತು ತಾನು ಆಯ್ಕೆ ಮಾಡಿದ್ದನ್ನು ಸೆಲ್‌ಗಳಲ್ಲಿ ತೋರಿಸುತ್ತದೆ. ಆಗ SandFly ಡಿಸ್‌ಪ್ಲೇಯನ್ನು ಬಳಸುವುದಿಲ್ಲ. ನೀವು ನಂಬುವ ಆ್ಯಪ್‌ಗಳಿಗೆ ಮಾತ್ರ ಅನುಮತಿಸಿ.</string>
+    <string name="display_access_allow">ಅನುಮತಿಸಿ</string>
+    <string name="display_access_deny">ಅನುಮತಿಸಬೇಡಿ</string>
+    <string name="display_access_apps_title">ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಬಳಸುವ ಆ್ಯಪ್‌ಗಳು</string>
+    <string name="display_access_apps_summary">ನೀವು ಅನುಮತಿಸುವ ಆ್ಯಪ್‌ಗಳು ತಮ್ಮದೇ BRLTTY ಮೂಲಕ ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಬಳಸಬಹುದು. ಒಂದು ಆ್ಯಪ್ ಬಳಸುತ್ತಿರುವಾಗ, SandFly ಡಿಸ್‌ಪ್ಲೇಯನ್ನು ಬಳಸುವುದಿಲ್ಲ, ಮತ್ತು ಅದರಲ್ಲಿ ಒತ್ತುವ ಪ್ರತಿ ಕೀಯನ್ನು ಆ್ಯಪ್ ಪಡೆಯುತ್ತದೆ.</string>
+    <string name="display_access_apps_none">ಯಾವುದೇ ಆ್ಯಪ್ ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಬಳಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string name="pref_bd_math_code_title">ಗಣಿತ ಬ್ರೈಲ್ ಕೋಡ್</string>
+    <string name="pref_bd_latex_as_math_title">LaTeX ಅನ್ನು ಗಣಿತವಾಗಿ ತೋರಿಸಿ</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB ತಾಂತ್ರಿಕ</string>
+    <string name="pref_bd_following_items_title">ಬಹು-ಸಾಲಿನ ಡಿಸ್‌ಪ್ಲೇಗಳಲ್ಲಿ ಮುಂದಿನ ಐಟಂಗಳನ್ನು ತೋರಿಸಿ</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad ಗ್ರಾಫಿಕ್ ಪ್ರದೇಶ</string>
+    <string name="pref_bd_graphic_area_text_title">ಪಠ್ಯ</string>
+    <string name="pref_bd_graphic_area_focused_image_title">ಫೋಕಸ್ ಮಾಡಿದ ಐಟಂನ ಚಿತ್ರ</string>
 </resources>

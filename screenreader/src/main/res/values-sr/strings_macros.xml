@@ -240,4 +240,19 @@
     <string name="macro_list_on_screen">Листа на екрану</string>
     <string name="macro_insert_value">Уметни вредност</string>
     <string name="macro_value_clipboard">Привремена меморија</string>
+    <string name="macro_do_ask_ai">Питај АИ</string>
+    <string name="macro_add_folder">Додај фолдер</string>
+    <string name="macro_folders">Фолдери</string>
+    <string name="macro_folder">Фолдер</string>
+    <string name="macro_no_folder">Без фолдера</string>
+    <string name="macro_delete_folder">Избриши фолдер</string>
+    <string name="macro_folder_menu_show_as">Прикажи мени као</string>
+    <string name="macro_delete_folder_confirm">Желите да избришете фолдер <xliff:g id="name" example="Messages">%1$s</xliff:g>? Његови макрои се премештају из њега.</string>
+    <string name="macro_silent_stop">Заустави без најаве код Није пронађено или Истекло време</string>
+    <string name="macro_folders_full">Није додато: постоји <xliff:g id="count" example="1000">%1$d</xliff:g> фолдера</string>
+    <string name="macro_folder_command">Фолдер макроа <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Фолдер макроа <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Покрени када се аудио уређај повеже</string>
+    <string name="macro_on_disconnect">Покрени када се аудио уређај прекине</string>
+    <string name="macro_value_audio">Повезани аудио уређаји</string>
 </resources>

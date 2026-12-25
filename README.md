@@ -44,10 +44,17 @@ Each item links to the chapter of the user guide that describes it.
 
 ## Install SandFly
 
-SandFly is published on the [releases page](https://github.com/aaron-gh/SandFly/releases/latest). Each release has two APK files:
+SandFly is published on the [releases page](https://github.com/aaron-gh/SandFly/releases/latest). Each release has two APK files that install on any device:
 
 - `sandfly.apk` for phones, tablets and TVs.
 - `sandfly-wear.apk` for Wear OS watches.
+
+Development builds and releases after 0.8.0 also have a smaller APK for each processor type (ABI), with the native libraries of that ABI only:
+
+- `sandfly-arm64-v8a.apk`, `sandfly-armeabi-v7a.apk` and `sandfly-x86_64.apk` for phones, tablets and TVs.
+- `sandfly-wear-arm64-v8a.apk`, `sandfly-wear-armeabi-v7a.apk` and `sandfly-wear-x86_64.apk` for watches.
+
+Most phones use arm64-v8a. `adb shell getprop ro.product.cpu.abi` shows the ABI of a device. An APK for another ABI does not install.
 
 To install SandFly on a phone or tablet:
 
@@ -165,7 +172,7 @@ You can also open an [issue on GitHub](https://github.com/aaron-gh/SandFly/issue
 
 SandFly is translated into Afrikaans, Albanian, Amharic, Arabic, Armenian, Assamese, Azerbaijani, Bangla, Basque, Belarusian, Bosnian, Bulgarian, Burmese, Catalan, Chinese (Simplified, Traditional and Hong Kong), Croatian, Czech, Danish, Dutch, English (United Kingdom, Australia and India), Estonian, Filipino, Finnish, French (France and Canada), Galician, Georgian, German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Kannada, Kazakh, Khmer, Korean, Kyrgyz, Lao, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Marathi, Mongolian, Nepali, Norwegian, Odia, Persian, Polish, Portuguese (Brazil and Portugal), Punjabi, Romanian, Russian, Serbian (Cyrillic and Latin), Sinhala, Slovak, Slovenian, Spanish (Spain and Latin America), Swahili, Swedish, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Uzbek, Vietnamese and Zulu.
 
-The user guide is in English, Dutch, Indonesian, Polish, Russian and Vietnamese, and shows in English in other languages. Its lists of default gestures and keyboard shortcuts are shown in the language of SandFly. To translate the guide, see [docs/user-guide/README.md](docs/user-guide/README.md).
+The user guide is in English, Dutch, Indonesian, Polish, Russian, Spanish (Latin America) and Vietnamese, and shows in English in other languages. Its lists of default gestures and keyboard shortcuts are shown in the language of SandFly. To translate the guide, see [docs/user-guide/README.md](docs/user-guide/README.md).
 
 ## For developers
 

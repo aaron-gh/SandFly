@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Τριψίματα</string>
     <string name="gesture_trainer_try_gesture">Δοκιμή κίνησης</string>
     <string name="gesture_trainer_advice_tap_hold">Τα δάχτυλα σηκώνονται πολύ νωρίς στο τελευταίο πάτημα. Μικρότερη τιμή στη ρύθμιση <xliff:g id="setting">%1$s</xliff:g> επιτρέπει μικρότερο κράτημα.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Τα δάχτυλα πάτησαν και στα δύο μισά της οθόνης.</string>
+    <string name="gesture_trainer_group_hold_zones">Κράτημα σε μισό ή τεταρτημόριο και μετά κίνηση</string>
+    <string name="gesture_trainer_zone_top_half">επάνω μισό</string>
+    <string name="gesture_trainer_zone_bottom_half">κάτω μισό</string>
+    <string name="gesture_trainer_zone_left_half">αριστερό μισό</string>
+    <string name="gesture_trainer_zone_right_half">δεξί μισό</string>
+    <string name="gesture_trainer_zone_top_left_quarter">επάνω αριστερό τεταρτημόριο</string>
+    <string name="gesture_trainer_zone_top_right_quarter">επάνω δεξί τεταρτημόριο</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">κάτω αριστερό τεταρτημόριο</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">κάτω δεξί τεταρτημόριο</string>
+    <string name="gesture_trainer_how_hold_start">Ακουμπήστε ένα δάχτυλο στην οθόνη, μακριά από τις άκρες, και κρατήστε το ακίνητο. Μετά από τουλάχιστον <xliff:g id="ms">%1$d</xliff:g> ms, ενώ παραμένει στην οθόνη, κάντε την υπόλοιπη κίνηση με άλλα δάχτυλα.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Ακουμπήστε ένα δάχτυλο στο <xliff:g id="zone">%1$s</xliff:g> της οθόνης, μακριά από τις άκρες, και κρατήστε το ακίνητο. Μετά από τουλάχιστον <xliff:g id="ms">%2$d</xliff:g> ms, ενώ παραμένει στην οθόνη, κάντε την υπόλοιπη κίνηση με άλλα δάχτυλα.</string>
+    <string name="gesture_trainer_how_hold_end">Σηκώστε τελευταίο το κρατημένο δάχτυλο.</string>
+    <string name="gesture_trainer_how_hold_swipe">Με <xliff:g id="fingers">%1$s</xliff:g>, σύρετε <xliff:g id="direction">%2$s</xliff:g> σε ευθεία γραμμή για τουλάχιστον <xliff:g id="mm">%3$d</xliff:g> mm και σηκώστε.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Με <xliff:g id="fingers">%1$s</xliff:g>, σύρετε <xliff:g id="first">%2$s</xliff:g> για περίπου 2 cm, μετά χωρίς να σηκώσετε επιστρέψτε ευθεία <xliff:g id="second">%3$s</xliff:g> για περίπου 2 cm και σηκώστε.</string>
+    <string name="gesture_trainer_how_hold_edge">Με ένα δάχτυλο, ξεκινήστε το πολύ <xliff:g id="edge_width">%2$d</xliff:g> mm από το όριο <xliff:g id="edge">%1$s</xliff:g> και σύρετε <xliff:g id="direction">%3$s</xliff:g> προς το εσωτερικό της οθόνης για τουλάχιστον <xliff:g id="mm">%4$d</xliff:g> mm και σηκώστε.</string>
+    <string name="gesture_trainer_how_hold_along">Με ένα δάχτυλο, ξεκινήστε το πολύ <xliff:g id="edge_width">%2$d</xliff:g> mm από το όριο <xliff:g id="edge">%1$s</xliff:g> και σύρετε <xliff:g id="direction">%3$s</xliff:g> κατά μήκος της για τουλάχιστον <xliff:g id="mm">%4$d</xliff:g> mm και σηκώστε.</string>
+    <string name="gesture_trainer_how_hold_corner">Πατήστε <xliff:g id="taps">%1$s</xliff:g> με ένα δάχτυλο στην <xliff:g id="corner">%2$s</xliff:g> γωνία της οθόνης, όχι περισσότερο από <xliff:g id="size">%3$d</xliff:g> mm από τις δύο άκρες, και σηκώστε γρήγορα.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Τα άλλα δάχτυλα ακούμπησαν <xliff:g id="ms">%1$d</xliff:g> ms μετά το κρατημένο δάχτυλο, ενώ το κρατημένο δάχτυλο πρέπει να βρίσκεται πρώτα στην οθόνη για τουλάχιστον <xliff:g id="limit">%2$d</xliff:g> ms.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Ακουμπήστε πρώτα το πρώτο δάχτυλο και περιμένετε λίγο πριν αγγίξουν την οθόνη τα άλλα δάχτυλα.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Το κρατημένο δάχτυλο σηκώθηκε πριν τα άλλα δάχτυλα ολοκληρώσουν την κίνηση.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Κρατήστε το πρώτο δάχτυλο στην οθόνη μέχρι τα άλλα δάχτυλα να κάνουν όλη την κίνηση και να σηκωθούν.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Δάχτυλα εκτός του κρατημένου: <xliff:g id="fingers">%1$d</xliff:g> αντί για <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Το κρατημένο δάχτυλο ήταν στο <xliff:g id="zone">%1$s</xliff:g>, ενώ αυτή η άσκηση το κρατά στο <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Τοποθετήστε το κρατημένο δάχτυλο καλά μέσα στο μισό ή στο τεταρτημόριο που ορίζει η άσκηση, μακριά από τη μέση της οθόνης.</string>
+    <string name="gesture_trainer_measure_hold_first">κρατημένο δάχτυλο στην οθόνη <xliff:g id="ms">%1$d</xliff:g> ms πριν από τα άλλα</string>
 </resources>

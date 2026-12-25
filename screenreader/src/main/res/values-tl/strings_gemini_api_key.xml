@@ -60,4 +60,11 @@
     <string name="ai_provider_siliconflow">SiliconFlow</string>
     <string name="ai_service_control_none">Walang naka-set up na serbisyo ng AI</string>
     <string name="ai_service_control_one">Isang serbisyo ng AI lang ang naka-set up</string>
+    <string name="summary_pref_gemini_model_no_fallback">Awtomatiko: Gemini Flash</string>
+    <string name="title_pref_gemini_fallback_model">Fallback na modelo ng Gemini</string>
+    <string name="summary_pref_gemini_fallback_model_automatic">Awtomatiko: Gemini Flash-Lite</string>
+    <string name="ai_service_error_with_code">Hindi makasagot ang serbisyo ng AI, error <xliff:g id="http_status" example="400">%1$d</xliff:g>.</string>
+    <string name="ai_service_error_with_details">Hindi makasagot ang serbisyo ng AI, error <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
+    <string name="title_pref_ai_answer_language">Wika ng mga sagot ng AI</string>
+    <string name="ai_answer_language_source">Wika ng tanong o text</string>
 </resources>

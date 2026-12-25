@@ -89,4 +89,507 @@
   <string name="color_purple">紫</string>
     <string name="granularity_sentence">文</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g> 絵文字</string>
+    <string name="math_role">数式</string>
+    <string name="math_squared">%1$s の 2 乗</string>
+    <string name="math_cubed">%1$s の 3 乗</string>
+    <string name="math_power">%1$s の %2$s 乗</string>
+    <string name="math_power_end">%1$s の %2$s 乗、累乗終わり</string>
+    <string name="math_sub">%1$s 添え字 %2$s</string>
+    <string name="math_sub_end">%1$s 添え字 %2$s、添え字終わり</string>
+    <string name="math_prime">%1$s ダッシュ</string>
+    <string name="math_double_prime">%1$s ツーダッシュ</string>
+    <string name="math_triple_prime">%1$s スリーダッシュ</string>
+    <string name="math_fraction_simple">%2$s 分の %1$s</string>
+    <string name="math_fraction">分数 %2$s 分の %1$s、分数終わり</string>
+    <string name="math_square_root_simple">ルート %1$s</string>
+    <string name="math_square_root">ルート %1$s、ルート終わり</string>
+    <string name="math_cube_root_simple">3 乗根 %1$s</string>
+    <string name="math_cube_root">3 乗根 %1$s、ルート終わり</string>
+    <string name="math_root">%1$s 乗根 %2$s、ルート終わり</string>
+    <string name="math_absolute_value_simple">%1$s の絶対値</string>
+    <string name="math_absolute_value">絶対値 %1$s、絶対値終わり</string>
+    <string name="math_norm">ノルム %1$s、ノルム終わり</string>
+    <string name="math_floor">床関数 %1$s、床関数終わり</string>
+    <string name="math_ceiling">天井関数 %1$s、天井関数終わり</string>
+    <string name="math_from_to">%1$s、%2$s から %3$s まで</string>
+    <string name="math_lower_limit">%1$s、%2$s について</string>
+    <string name="math_upper_limit">%1$s、%2$s まで</string>
+    <string name="math_limit_as">%1$s、%2$s のとき</string>
+    <string name="math_approaches">近づく</string>
+    <string name="math_bar">%1$s バー</string>
+    <string name="math_hat">%1$s ハット</string>
+    <string name="math_vector">ベクトル %1$s</string>
+    <string name="math_dot_accent">%1$s ドット</string>
+    <string name="math_double_dot_accent">%1$s ダブルドット</string>
+    <string name="math_tilde">%1$s チルダ</string>
+    <string name="math_underlined">%1$s 下線付き</string>
+    <string name="math_with_above">%1$s、上に %2$s</string>
+    <string name="math_with_below">%1$s、下に %2$s</string>
+    <string name="math_function_of">%1$s %2$s</string>
+    <string name="math_capital">大文字 %1$s</string>
+    <string name="math_negative">マイナス</string>
+    <string name="math_matrix">%1$d 行 %2$d 列の行列</string>
+    <string name="math_determinant">%1$d 行 %2$d 列の行列式</string>
+    <string name="math_table">%1$d 行 %2$d 列の表</string>
+    <string name="math_column_matrix">%1$d 行 %2$d 列の列行列</string>
+    <string name="math_row_matrix">%1$d 行 %2$d 列の行行列</string>
+    <plurals name="math_cases">
+        <item quantity="other">%d 通りの場合</item>
+    </plurals>
+    <string name="math_case">場合 %1$d</string>
+    <string name="math_if">ただし</string>
+    <string name="math_row">%1$d 行目</string>
+    <string name="math_column">%1$d 列目</string>
+    <string name="math_open_paren">左かっこ</string>
+    <string name="math_close_paren">右かっこ</string>
+    <string name="math_open_bracket">左角かっこ</string>
+    <string name="math_close_bracket">右角かっこ</string>
+    <string name="math_open_brace">左波かっこ</string>
+    <string name="math_close_brace">右波かっこ</string>
+    <string name="math_open_angle">左山かっこ</string>
+    <string name="math_close_angle">右山かっこ</string>
+    <string name="math_empty">空</string>
+    <string name="math_in">%1$s に移動</string>
+    <string name="math_out_of">%1$s から出る</string>
+    <string name="math_end">数式の終わり</string>
+    <string name="math_start">数式の始まり</string>
+    <string name="math_zoomed_in">これ以上内側に移動できません</string>
+    <string name="math_zoomed_out">これ以上外側に移動できません</string>
+    <string name="math_numerator">分子</string>
+    <string name="math_denominator">分母</string>
+    <string name="math_base">底</string>
+    <string name="math_exponent">指数</string>
+    <string name="math_subscript">添え字</string>
+    <string name="math_radicand">根号の中</string>
+    <string name="math_index">根指数</string>
+    <string name="math_lower_limit_part">下端</string>
+    <string name="math_upper_limit_part">上端</string>
+    <string name="math_below">下</string>
+    <string name="math_above">上</string>
+    <string name="math_plus">プラス</string>
+    <string name="math_minus">マイナス</string>
+    <string name="math_times">かける</string>
+    <string name="math_divided_by">わる</string>
+    <string name="math_plus_or_minus">プラスマイナス</string>
+    <string name="math_minus_or_plus">マイナスプラス</string>
+    <string name="math_equals">イコール</string>
+    <string name="math_not_equal">ノットイコール</string>
+    <string name="math_less_than">小なり</string>
+    <string name="math_greater_than">大なり</string>
+    <string name="math_less_or_equal">小なりイコール</string>
+    <string name="math_greater_or_equal">大なりイコール</string>
+    <string name="math_approximately">ニアリーイコール</string>
+    <string name="math_identical">恒等的に等しい</string>
+    <string name="math_similar">相似</string>
+    <string name="math_congruent">合同</string>
+    <string name="math_proportional">比例</string>
+    <string name="math_much_less">はるかに小さい</string>
+    <string name="math_much_greater">はるかに大きい</string>
+    <string name="math_defined_as">と定義する</string>
+    <string name="math_infinity">無限大</string>
+    <string name="math_partial">パーシャル</string>
+    <string name="math_del">ナブラ</string>
+    <string name="math_element_of">属する</string>
+    <string name="math_not_element_of">属さない</string>
+    <string name="math_contains">含む</string>
+    <string name="math_subset">部分集合</string>
+    <string name="math_subset_or_equal">部分集合または等しい</string>
+    <string name="math_superset">上位集合</string>
+    <string name="math_superset_or_equal">上位集合または等しい</string>
+    <string name="math_union">和集合</string>
+    <string name="math_intersection">共通部分</string>
+    <string name="math_set_minus">差集合</string>
+    <string name="math_empty_set">空集合</string>
+    <string name="math_for_all">任意の</string>
+    <string name="math_there_exists">存在する</string>
+    <string name="math_there_does_not_exist">存在しない</string>
+    <string name="math_not">否定</string>
+    <string name="math_and">かつ</string>
+    <string name="math_or">または</string>
+    <string name="math_right_arrow">右矢印</string>
+    <string name="math_left_arrow">左矢印</string>
+    <string name="math_left_right_arrow">左右矢印</string>
+    <string name="math_implies">ならば</string>
+    <string name="math_implied_by">から導かれる</string>
+    <string name="math_if_and_only_if">同値</string>
+    <string name="math_maps_to">に写す</string>
+    <string name="math_up_arrow">上矢印</string>
+    <string name="math_down_arrow">下矢印</string>
+    <string name="math_ellipsis">点点点</string>
+    <string name="math_vertical_ellipsis">縦の点</string>
+    <string name="math_diagonal_ellipsis">斜めの点</string>
+    <string name="math_composed_with">合成</string>
+    <string name="math_degrees">度</string>
+    <string name="math_angle">角</string>
+    <string name="math_measured_angle">測定角</string>
+    <string name="math_perpendicular">垂直</string>
+    <string name="math_parallel">平行</string>
+    <string name="math_triangle">三角形</string>
+    <string name="math_divides">割り切る</string>
+    <string name="math_therefore">ゆえに</string>
+    <string name="math_because">なぜならば</string>
+    <string name="math_factorial">階乗</string>
+    <string name="math_percent">パーセント</string>
+    <string name="math_direct_sum">直和</string>
+    <string name="math_tensor_product">テンソル積</string>
+    <string name="math_slash">わる</string>
+    <string name="math_sum">総和</string>
+    <string name="math_product">総乗</string>
+    <string name="math_coproduct">余積</string>
+    <string name="math_integral">インテグラル</string>
+    <string name="math_double_integral">二重積分</string>
+    <string name="math_triple_integral">三重積分</string>
+    <string name="math_contour_integral">周回積分</string>
+    <string name="math_big_union">和集合</string>
+    <string name="math_big_intersection">共通部分</string>
+    <string name="math_sine">サイン</string>
+    <string name="math_cosine">コサイン</string>
+    <string name="math_tangent">タンジェント</string>
+    <string name="math_cotangent">コタンジェント</string>
+    <string name="math_secant">セカント</string>
+    <string name="math_cosecant">コセカント</string>
+    <string name="math_arcsine">アークサイン</string>
+    <string name="math_arccosine">アークコサイン</string>
+    <string name="math_arctangent">アークタンジェント</string>
+    <string name="math_hyperbolic_sine">ハイパボリックサイン</string>
+    <string name="math_hyperbolic_cosine">ハイパボリックコサイン</string>
+    <string name="math_hyperbolic_tangent">ハイパボリックタンジェント</string>
+    <string name="math_hyperbolic_cotangent">ハイパボリックコタンジェント</string>
+    <string name="math_log">ログ</string>
+    <string name="math_natural_log">自然対数</string>
+    <string name="math_exponential">エクスポネンシャル</string>
+    <string name="math_limit">リミット</string>
+    <string name="math_limit_inferior">下極限</string>
+    <string name="math_limit_superior">上極限</string>
+    <string name="math_maximum">最大</string>
+    <string name="math_minimum">最小</string>
+    <string name="math_supremum">上限</string>
+    <string name="math_infimum">下限</string>
+    <string name="math_determinant_function">行列式</string>
+    <string name="math_dimension">次元</string>
+    <string name="math_kernel">核</string>
+    <string name="math_degree_function">次数</string>
+    <string name="math_gcd">最大公約数</string>
+    <string name="math_argument">偏角</string>
+    <string name="math_probability">確率</string>
+    <string name="math_modulo">モッド</string>
+    <string name="math_alpha">アルファ</string>
+    <string name="math_beta">ベータ</string>
+    <string name="math_gamma">ガンマ</string>
+    <string name="math_delta">デルタ</string>
+    <string name="math_epsilon">イプシロン</string>
+    <string name="math_zeta">ゼータ</string>
+    <string name="math_eta">イータ</string>
+    <string name="math_theta">シータ</string>
+    <string name="math_iota">イオタ</string>
+    <string name="math_kappa">カッパ</string>
+    <string name="math_lambda">ラムダ</string>
+    <string name="math_mu">ミュー</string>
+    <string name="math_nu">ニュー</string>
+    <string name="math_xi">グザイ</string>
+    <string name="math_omicron">オミクロン</string>
+    <string name="math_pi">パイ</string>
+    <string name="math_rho">ロー</string>
+    <string name="math_sigma">シグマ</string>
+    <string name="math_tau">タウ</string>
+    <string name="math_upsilon">ウプシロン</string>
+    <string name="math_phi">ファイ</string>
+    <string name="math_chi">カイ</string>
+    <string name="math_psi">プサイ</string>
+    <string name="math_omega">オメガ</string>
+    <string name="math_real_numbers">実数</string>
+    <string name="math_natural_numbers">自然数</string>
+    <string name="math_integers">整数</string>
+    <string name="math_rational_numbers">有理数</string>
+    <string name="math_complex_numbers">複素数</string>
+    <string name="math_script_l">筆記体の l</string>
+    <string name="math_h_bar">エイチバー</string>
+    <string name="math_aleph">アレフ</string>
+    <plurals name="math_unit_m">
+        <item quantity="other">メートル</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="other">センチメートル</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="other">ミリメートル</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="other">キロメートル</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="other">マイクロメートル</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="other">ナノメートル</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="other">秒</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="other">ミリ秒</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="other">マイクロ秒</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="other">ナノ秒</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="other">分</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="other">時間</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="other">グラム</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="other">キログラム</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="other">ミリグラム</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="other">マイクログラム</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="other">ニュートン</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="other">キロニュートン</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="other">ジュール</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="other">キロジュール</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="other">メガジュール</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="other">ワット</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="other">キロワット</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="other">メガワット</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="other">パスカル</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="other">キロパスカル</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="other">ヘクトパスカル</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="other">ヘルツ</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="other">キロヘルツ</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="other">メガヘルツ</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="other">ギガヘルツ</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="other">ボルト</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="other">ミリボルト</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="other">キロボルト</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="other">アンペア</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="other">ミリアンペア</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="other">オーム</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="other">キロオーム</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="other">メガオーム</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="other">ケルビン</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="other">摂氏度</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="other">華氏度</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="other">モル</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="other">ミリモル</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="other">リットル</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="other">ミリリットル</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="other">電子ボルト</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="other">キロ電子ボルト</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="other">メガ電子ボルト</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="other">クーロン</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="other">テスラ</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="other">カンデラ</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="other">ポンド</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="other">フィート</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="other">インチ</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="other">マイル</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="other">キロワット時</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="other">ワット時</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="other">デシベル</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="other">気圧</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="other">バール</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="other">カロリー</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="other">キロカロリー</item>
+    </plurals>
+    <string name="math_bold">太字の %1$s</string>
+    <string name="math_script">筆記体の %1$s</string>
+    <string name="math_fraktur">ドイツ文字の %1$s</string>
+    <string name="math_dot_product">ドット</string>
+    <string name="math_cross_product">クロス</string>
+    <string name="math_magnitude">%1$s の大きさ</string>
+    <string name="math_per">毎</string>
+    <string name="math_yields">やじるし</string>
+    <string name="math_equilibrium">平衡やじるし</string>
+    <string name="math_state_aq">水溶液</string>
+    <string name="math_state_s">固体</string>
+    <string name="math_state_l">液体</string>
+    <string name="math_state_g">気体</string>
+    <string name="math_derivative">%1$s の %2$s による微分</string>
+    <string name="math_second_derivative">%1$s の %2$s による 2 階微分</string>
+    <string name="math_partial_derivative">%1$s の %2$s による偏微分</string>
+    <string name="math_second_partial_derivative">%1$s の %2$s による 2 階偏微分</string>
+    <string name="math_derivative_by">%1$s による微分</string>
+    <string name="math_partial_derivative_by">%1$s による偏微分</string>
+    <string name="math_bra">ブラ %1$s</string>
+    <string name="math_ket">ケット %1$s</string>
+    <string name="math_braket">ブラ %1$s ケット %2$s</string>
+    <string name="math_nuclide">%1$s %2$s、原子番号 %3$s</string>
+    <string name="seq_alanine">アラニン</string>
+    <string name="seq_arginine">アルギニン</string>
+    <string name="seq_asparagine">アスパラギン</string>
+    <string name="seq_aspartic_acid">アスパラギン酸</string>
+    <string name="seq_cysteine">システイン</string>
+    <string name="seq_glutamic_acid">グルタミン酸</string>
+    <string name="seq_glutamine">グルタミン</string>
+    <string name="seq_glycine">グリシン</string>
+    <string name="seq_histidine">ヒスチジン</string>
+    <string name="seq_isoleucine">イソロイシン</string>
+    <string name="seq_leucine">ロイシン</string>
+    <string name="seq_lysine">リシン</string>
+    <string name="seq_methionine">メチオニン</string>
+    <string name="seq_phenylalanine">フェニルアラニン</string>
+    <string name="seq_proline">プロリン</string>
+    <string name="seq_serine">セリン</string>
+    <string name="seq_threonine">トレオニン</string>
+    <string name="seq_tryptophan">トリプトファン</string>
+    <string name="seq_tyrosine">チロシン</string>
+    <string name="seq_valine">バリン</string>
+    <string name="seq_stop">終止</string>
+    <string name="seq_dna">DNA 配列</string>
+    <string name="seq_rna">RNA 配列</string>
+    <string name="seq_protein">タンパク質配列</string>
+    <string name="seq_gc">GC 含量 %1$d パーセント</string>
+    <string name="seq_codon">コドン %1$d</string>
+    <string name="seq_base">塩基 %1$d、%2$s</string>
+    <string name="seq_residue">残基 %1$d</string>
+    <string name="seq_end">配列の終わり</string>
+    <string name="seq_start">配列の始め</string>
+    <string name="seq_end_of_codon">コドンの終わり</string>
+    <string name="seq_start_of_codon">コドンの始め</string>
+    <plurals name="seq_bases">
+        <item quantity="other">%d 塩基</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="other">%d コドン</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="other">%d 残基</item>
+    </plurals>
+    <string name="chart_bar">棒グラフ</string>
+    <string name="chart_line">折れ線グラフ</string>
+    <string name="chart_pie">円グラフ</string>
+    <string name="chart_scatter">散布図</string>
+    <string name="chart_chart">グラフ</string>
+    <string name="chart_unnamed_series">系列</string>
+    <string name="chart_largest">最大 %1$s、%2$d パーセント</string>
+    <string name="chart_lowest">最低 %1$s、%2$s</string>
+    <string name="chart_highest">最高 %1$s、%2$s</string>
+    <string name="chart_trend_rising">上昇傾向</string>
+    <string name="chart_trend_falling">下降傾向</string>
+    <string name="chart_trend_flat">明確な傾向なし</string>
+    <string name="chart_percent">%1$d パーセント</string>
+    <string name="chart_up">%1$s 上昇</string>
+    <string name="chart_down">%1$s 下降</string>
+    <string name="chart_end">系列の終わり</string>
+    <string name="chart_start">系列の始め</string>
+    <string name="chart_one_series">系列は 1 つのみ</string>
+    <string name="chart_last_series">最後の系列</string>
+    <string name="chart_first_series">最初の系列</string>
+    <string name="chart_series">%2$d 個中 %1$d 番目の系列、%3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="other">%d 系列</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="other">%d 本の棒</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="other">%d 個の扇形</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="other">%d 個の点</item>
+    </plurals>
+    <string name="chart_point_of">%2$d 個中 %1$d 番目の点</string>
 </resources>

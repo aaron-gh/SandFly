@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Nopeat edestakaiset pyyhkäisyt</string>
     <string name="gesture_trainer_try_gesture">Kokeile elettä</string>
     <string name="gesture_trainer_advice_tap_hold">Sormet nousevat liian pian viimeisellä napautuksella. Lyhyempi <xliff:g id="setting">%1$s</xliff:g> sallii lyhyemmän pidon.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Sormet napauttivat näytön molempia puoliskoja.</string>
+    <string name="gesture_trainer_group_hold_zones">Pidä sormi puoliskossa tai neljänneksessä ja tee ele</string>
+    <string name="gesture_trainer_zone_top_half">yläpuoliskossa</string>
+    <string name="gesture_trainer_zone_bottom_half">alapuoliskossa</string>
+    <string name="gesture_trainer_zone_left_half">vasemmassa puoliskossa</string>
+    <string name="gesture_trainer_zone_right_half">oikeassa puoliskossa</string>
+    <string name="gesture_trainer_zone_top_left_quarter">vasemmassa yläneljänneksessä</string>
+    <string name="gesture_trainer_zone_top_right_quarter">oikeassa yläneljänneksessä</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">vasemmassa alaneljänneksessä</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">oikeassa alaneljänneksessä</string>
+    <string name="gesture_trainer_how_hold_start">Pidä yhtä sormea näytöllä kaukana reunoista ja pidä se paikallaan. Kun on kulunut vähintään <xliff:g id="ms">%1$d</xliff:g> ms, tee eleen loppuosa muilla sormilla sormen pysyessä näytöllä.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Pidä yhtä sormea näytön <xliff:g id="zone">%1$s</xliff:g> kaukana reunoista ja pidä se paikallaan. Kun on kulunut vähintään <xliff:g id="ms">%2$d</xliff:g> ms, tee eleen loppuosa muilla sormilla sormen pysyessä näytöllä.</string>
+    <string name="gesture_trainer_how_hold_end">Nosta pidetty sormi viimeisenä.</string>
+    <string name="gesture_trainer_how_hold_swipe">Liu\'uta <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="direction">%2$s</xliff:g> suorassa linjassa vähintään <xliff:g id="mm">%3$d</xliff:g> mm ja nosta sitten.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Liu\'uta <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="first">%2$s</xliff:g> noin 2 cm, palaa sitten nostamatta suoraan takaisin <xliff:g id="second">%3$s</xliff:g> noin 2 cm, ja nosta.</string>
+    <string name="gesture_trainer_how_hold_edge">Aloita yhdellä sormella lähellä <xliff:g id="edge">%1$s</xliff:g>, enintään <xliff:g id="edge_width">%2$d</xliff:g> mm:n päässä siitä, ja liu\'uta <xliff:g id="direction">%3$s</xliff:g> näytölle vähintään <xliff:g id="mm">%4$d</xliff:g> mm, ja nosta sitten.</string>
+    <string name="gesture_trainer_how_hold_along">Aloita yhdellä sormella lähellä <xliff:g id="edge">%1$s</xliff:g>, enintään <xliff:g id="edge_width">%2$d</xliff:g> mm:n päässä siitä, ja liu\'uta <xliff:g id="direction">%3$s</xliff:g> sitä pitkin vähintään <xliff:g id="mm">%4$d</xliff:g> mm, ja nosta sitten.</string>
+    <string name="gesture_trainer_how_hold_corner">Napauta <xliff:g id="taps">%1$s</xliff:g> yhdellä sormella näytön <xliff:g id="corner">%2$s</xliff:g>, enintään <xliff:g id="size">%3$d</xliff:g> mm kummastakin reunasta, ja nosta nopeasti.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Muut sormet koskivat näyttöön <xliff:g id="ms">%1$d</xliff:g> ms pidetyn sormen jälkeen, ja pidetyn sormen on oltava ensin näytöllä vähintään <xliff:g id="limit">%2$d</xliff:g> ms.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Laske ensimmäinen sormi näytölle ja odota hetki, ennen kuin muut sormet koskettavat näyttöä.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Pidetty sormi nousi, ennen kuin muut sormet tekivät eleen loppuun.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Pidä ensimmäinen sormi näytöllä, kunnes muut sormet ovat tehneet koko eleen ja nousseet.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Sormia pidetyn lisäksi: <xliff:g id="fingers">%1$d</xliff:g>, ei <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Pidetty sormi oli <xliff:g id="zone">%1$s</xliff:g>, ja tässä harjoituksessa se pidetään <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Aseta pidetty sormi selvästi harjoituksen nimeämän puoliskon tai neljänneksen sisälle, kauas näytön keskeltä.</string>
+    <string name="gesture_trainer_measure_hold_first">pidetty sormi näytöllä <xliff:g id="ms">%1$d</xliff:g> ms ennen muita</string>
 </resources>

@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">ਕੁਝ ਨਹੀਂ</string>
     <string name="value_locked_touch_sound">ਧੁਨੀ</string>
     <string name="value_locked_touch_vibration">ਥਰਥਰਾਹਟ</string>
+    <string name="value_lock_touch_proximity_in_call">ਕਾਲ ਦੌਰਾਨ ਜਦੋਂ ਨੇੜਤਾ ਸੈਂਸਰ ਢੱਕਿਆ ਹੋਵੇ</string>
 </resources>

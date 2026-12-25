@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">ਅਗਲਾ ਸਿਰਲੇਖ 5</string>
   <string name="shortcut_previous_heading_6">ਪਿਛਲਾ ਸਿਰਲੇਖ 6</string>
   <string name="shortcut_next_heading_6">ਅਗਲਾ ਸਿਰਲੇਖ 6</string>
+    <string name="shortcut_text_start">ਲਿਖਤ ਦੀ ਸ਼ੁਰੂਆਤ</string>
+    <string name="shortcut_text_end">ਲਿਖਤ ਦਾ ਅੰਤ</string>
 </resources>

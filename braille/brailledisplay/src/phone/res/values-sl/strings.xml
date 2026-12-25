@@ -319,7 +319,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Vedno pokaži to sporočilo, ko so podnapisi na voljo</string>
   <string name="bd_usb_connect_dialog_title">Zaslon braille je povezan prek kabla USB</string>
   <string name="bd_usb_connect_dialog_message">Baterija naprave %s se uporablja za polnjenje zaslona braille.\n\nČe želite preklopiti na Bluetooth, odklopite kabel ali zvezdišče USB in odprite »Nastavitve funkcije SandFly« &gt; »Zaslon braille«.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">tablični računalnik</string>
   <string name="bd_battery_low_dialog_title">Baterija je skoraj prazna (%s)</string>
   <string name="bd_battery_low_dialog_message">Baterija %s naprave se uporablja za polnjenje zaslona braille.\n\nČe želite varčevati z energijo baterije:\n\n
     1. Odprite nastavitve zaslona braille.\n
@@ -349,4 +350,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Izhod v braillovi pisavi na zaslonu je izklopljen</string>
     <string name="pref_secondary_output_code_title">Sekundarna braillova tabela</string>
     <string name="pref_secondary_output_code_none">Brez</string>
+    <string name="bd_preference_key_learning_mode_title">Vadba ukazov zaslona braille</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Naučite se ukazov, ki so na voljo na zaslonu braille</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Povežite zaslon braille, da se naučite ukazov</string>
+    <string name="bd_learning_mode_instructions">Pritisnite tipko zaslona braille, da spoznate njeno funkcijo. Za izhod pritisnite Control in W ali Escape.</string>
+    <string name="bd_learning_mode_outro_message">Ustavljanje načina učenja</string>
+    <string name="bd_learning_mode_no_display_found">Zaslona ni mogoče najti, ustavljanje načina učenja. Povežite zaslon braille in znova zaženite način učenja.</string>
+    <string name="display_access_channel">Aplikacije, ki uporabljajo zaslon braille</string>
+    <string name="display_access_ask_title">Želite aplikaciji <xliff:g id="app" example="LinDeck">%1$s</xliff:g> dovoliti uporabo zaslona braille?</string>
+    <string name="display_access_ask_text">SandFly obdrži zaslon, dokler tega ne dovolite.</string>
+    <string name="display_access_warning">Medtem ko <xliff:g id="app" example="LinDeck">%1$s</xliff:g> uporablja zaslon braille, prejema vse tipke, pritisnjene na zaslonu, vključno z vnesenim besedilom, in na celicah prikazuje, kar izbere. SandFly takrat zaslona ne uporablja. Dovolite samo aplikacijam, ki jim zaupate.</string>
+    <string name="display_access_allow">Dovoli</string>
+    <string name="display_access_deny">Ne dovoli</string>
+    <string name="display_access_apps_title">Aplikacije, ki uporabljajo zaslon braille</string>
+    <string name="display_access_apps_summary">Aplikacije, ki jim to dovolite, lahko uporabljajo zaslon braille z lastnim BRLTTY. Medtem ko ga ena uporablja, SandFly zaslona ne uporablja, aplikacija pa prejema vse tipke, pritisnjene na njem.</string>
+    <string name="display_access_apps_none">Nobena aplikacija ne more uporabljati zaslona braille.</string>
+    <string name="pref_bd_math_code_title">Matematična braillova koda</string>
+    <string name="pref_bd_latex_as_math_title">Prikaz LaTeX kot matematike</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB, tehnični zapis</string>
+    <string name="pref_bd_following_items_title">Prikaz naslednjih elementov na večvrstičnih zaslonih</string>
+    <string name="pref_bd_graphic_area_title">Grafično območje Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Besedilo</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Slika elementa v fokusu</string>
 </resources>

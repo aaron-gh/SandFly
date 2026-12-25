@@ -173,4 +173,6 @@
     <string name="bk_gesture_previous_field_suggestion">Oldingi avtomatik toʻldirish taklifi</string>
     <string name="bk_gesture_next_field_suggestion">Keyingi avtomatik toʻldirish taklifi</string>
     <string name="bk_gesture_choose_field_suggestion">Avtomatik toʻldirish taklifini tanlash</string>
+    <string name="code_user_facing_name_georgian">Gruzin</string>
+    <string name="braille_imported_tables_title">Import qilingan jadvallar</string>
 </resources>

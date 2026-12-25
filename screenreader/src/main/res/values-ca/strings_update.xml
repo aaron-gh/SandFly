@@ -20,4 +20,5 @@
     <string name="update_ready_title">S\'ha baixat l\'actualització de SandFly</string>
     <string name="update_ready_text">Toca per instal·lar.</string>
     <string name="update_download_failed">No s\'ha pogut baixar l\'actualització</string>
+    <string name="title_pref_auto_install_updates">Instal·la les actualitzacions automàticament</string>
 </resources>

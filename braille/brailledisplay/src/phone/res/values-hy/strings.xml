@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Միշտ ցույց տալ այս հաղորդագրությունը, երբ ենթագրերը հասանելի են</string>
   <string name="bd_usb_connect_dialog_title">Բրայլյան էկրանը միացված է USB-ի միջոցով</string>
   <string name="bd_usb_connect_dialog_message">Ձեր սարքի (%s) մարտկոցը լիցքավորում է ձեր բրայլյան էկրանը։\n\nԵթե ձեզ անհրաժեշտ է միանալ Bluetooth-ին, անջատեք USB-ն կամ USB հանգույցը և անցեք SandFly-ի կարգավորումներ &gt; Բրայլյան էկրան։</string>
-  <string name="bd_device">հեռախոս</string>
+  <string name="bd_device_phone">հեռախոս</string>
+  <string name="bd_device_tablet">պլանշետ</string>
   <string name="bd_battery_low_dialog_title">Սարքի (%s) մարտկոցի լիցքը քիչ է</string>
   <string name="bd_battery_low_dialog_message">Ձեր սարքի (%s) մարտկոցը լիցքավորում է ձեր բրայլյան էկրանը։\n\nՄարտկոցի լիցքը խնայելու համար՝\n\n
     1. Անցեք բրայլյան էկրանի կարգավորումներ\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Բրայլյան արտածումը էկրանին անջատված է</string>
     <string name="pref_secondary_output_code_title">Երկրորդային բրայլյան աղյուսակ</string>
     <string name="pref_secondary_output_code_none">Ոչ մեկը</string>
+    <string name="bd_preference_key_learning_mode_title">Բրայլյան էկրանի հրամանների վարժանք</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Սովորել ձեր բրայլյան էկրանում հասանելի հրամանները</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Միացրեք բրայլյան էկրան՝ հրամանները սովորելու համար</string>
+    <string name="bd_learning_mode_instructions">Սեղմեք բրայլյան էկրանի որևէ ստեղն՝ դրա գործառույթն իմանալու համար։ Դուրս գալու համար սեղմեք Control և W կամ Escape։</string>
+    <string name="bd_learning_mode_outro_message">Ուսուցման ռեժիմն անջատվում է</string>
+    <string name="bd_learning_mode_no_display_found">Էկրան չի գտնվել, ուսուցման ռեժիմն անջատվում է։ Միացրեք բրայլյան էկրանը և նորից գործարկեք ուսուցման ռեժիմը։</string>
+    <string name="display_access_channel">Բրայլյան էկրանն օգտագործող հավելվածներ</string>
+    <string name="display_access_ask_title">Թույլատրե՞լ <xliff:g id="app" example="LinDeck">%1$s</xliff:g>-ին օգտագործել ձեր բրայլյան էկրանը</string>
+    <string name="display_access_ask_text">SandFly-ը պահում է էկրանը, մինչև դուք թույլատրեք։</string>
+    <string name="display_access_warning">Քանի դեռ <xliff:g id="app" example="LinDeck">%1$s</xliff:g>-ն օգտագործում է բրայլյան էկրանը, այն ստանում է էկրանի վրա սեղմված յուրաքանչյուր ստեղն, ներառյալ ձեր մուտքագրածը, և բջիջներում ցույց է տալիս իր ընտրածը։ Այդ ընթացքում SandFly-ը էկրանը չի օգտագործում։ Թույլատրեք միայն այն հավելվածներին, որոնց վստահում եք։</string>
+    <string name="display_access_allow">Թույլատրել</string>
+    <string name="display_access_deny">Չթույլատրել</string>
+    <string name="display_access_apps_title">Բրայլյան էկրանն օգտագործող հավելվածներ</string>
+    <string name="display_access_apps_summary">Ձեր թույլատրած հավելվածները կարող են օգտագործել բրայլյան էկրանը իրենց սեփական BRLTTY-ով։ Քանի դեռ հավելվածը օգտագործում է այն, SandFly-ը էկրանը չի օգտագործում, և հավելվածը ստանում է դրա վրա սեղմված յուրաքանչյուր ստեղն։</string>
+    <string name="display_access_apps_none">Ոչ մի հավելված չի կարող օգտագործել բրայլյան էկրանը։</string>
+    <string name="pref_bd_math_code_title">Մաթեմատիկայի բրայլյան կոդ</string>
+    <string name="pref_bd_latex_as_math_title">Ցույց տալ LaTeX-ը որպես մաթեմատիկա</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB տեխնիկական</string>
+    <string name="pref_bd_following_items_title">Ցույց տալ հաջորդ տարրերը բազմատող էկրաններում</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad-ի գրաֆիկական տարածք</string>
+    <string name="pref_bd_graphic_area_text_title">Տեքստ</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Ֆոկուսում գտնվող տարրի պատկեր</string>
 </resources>

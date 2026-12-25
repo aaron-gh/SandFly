@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">এটি যে সারিতে আছে তার মতো প্রতিটি সারি</string>
     <string name="script_builder_rule_for_item_choice">পরীক্ষা করা আইটেমের মতো প্রতিটি আইটেম</string>
     <string name="script_builder_setting_command">কমান্ড</string>
+    <string name="script_builder_recording_item_not_pressed">নিয়মে বলা আইটেমটি প্রেস করা হয়নি। এর আগের প্রেসগুলি রেকর্ড করা হয় না।</string>
+    <string name="script_builder_when_audio_connect">যখন কোনও অডিও ডিভাইস কানেক্ট হয়</string>
+    <string name="script_builder_when_audio_disconnect">যখন কোনও অডিও ডিভাইস ডিসকানেক্ট হয়</string>
+    <string name="script_builder_when_audio_connect_value">যখন কোনও অডিও ডিভাইস কানেক্ট হয়: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">যখন কোনও অডিও ডিভাইস ডিসকানেক্ট হয়: %1$s</string>
+    <string name="script_builder_device_name">ডিভাইসের নাম</string>
 </resources>

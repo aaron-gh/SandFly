@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">Uhlu olusesikrinini</string>
     <string name="macro_insert_value">Faka inani</string>
     <string name="macro_value_clipboard">Ibhodi yokunamathisela</string>
+    <string name="macro_do_ask_ai">Buza i-AI</string>
+    <string name="macro_add_folder">Engeza ifolda</string>
+    <string name="macro_folders">Amafolda</string>
+    <string name="macro_folder">Ifolda</string>
+    <string name="macro_no_folder">Ayikho ifolda</string>
+    <string name="macro_delete_folder">Susa ifolda</string>
+    <string name="macro_folder_menu_show_as">Bonisa imenyu njenge</string>
+    <string name="macro_delete_folder_confirm">Susa ifolda ethi <xliff:g id="name" example="Messages">%1$s</xliff:g>? Amamakhro ayo azokhishwa kuyo.</string>
+    <string name="macro_silent_stop">Misa ngokuthula uma Ayitholakalanga noma Isikhathi siphelile</string>
+    <string name="macro_folders_full">Akwengezwanga: kunamafolda angu-<xliff:g id="count" example="1000">%1$d</xliff:g></string>
+    <string name="macro_folder_command">Ifolda yamamakhro <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Ifolda yamamakhro <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Sebenzisa uma idivayisi yomsindo ixhuma</string>
+    <string name="macro_on_disconnect">Sebenzisa uma idivayisi yomsindo inqamuka</string>
+    <string name="macro_value_audio">Amadivayisi omsindo axhunyiwe</string>
 </resources>

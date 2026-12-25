@@ -1174,6 +1174,9 @@ public class KeyComboManager
    */
   private boolean onKeyEventWhileInputOff(KeyEvent event) {
     int keyCode = event.getKeyCode();
+    // The presses of the keyboard phone keymap don't see these keys: a key pressed before keyboard
+    // input went off would stay down for them, and no key pressed twice would run afterwards.
+    keyPresses.clear();
     if (event.getAction() == KeyEvent.ACTION_UP) {
       // The review cursor and arrow key navigation release the keys they took.
       @Nullable ScreenReview screenReview =
@@ -2058,7 +2061,7 @@ public class KeyComboManager
 
   /**
    * The feedback of browse mode turning on or off, by Announce browse mode on or off: its sound,
-   * {@code announcement} or nothing.
+   * {@code announcement} or nothing. The announcement is also spoken when the sound doesn't play.
    */
   static Feedback.Part.Builder browseModeFeedback(
       Context context, int soundResId, CharSequence announcement, SpeakOptions speakOptions) {
@@ -2067,7 +2070,8 @@ public class KeyComboManager
         SoundOrSpeech.BROWSE_MODE.read(SharedPreferencesUtils.getSharedPreferences(context));
     if (mode.equals(SoundOrSpeech.SOUND)) {
       feedback.sound(soundResId);
-    } else if (mode.equals(SoundOrSpeech.SPEECH)) {
+    }
+    if (SoundOrSpeech.withFallback(mode, soundResId).equals(SoundOrSpeech.SPEECH)) {
       feedback.speech(announcement, speakOptions);
     }
     return feedback;

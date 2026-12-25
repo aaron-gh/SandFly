@@ -6,6 +6,7 @@
   <string name="read_out_deleted">%s eliminato</string>
   <plurals name="braille_dots">
     <item quantity="one">il punto %s</item>
+    <item quantity="many">i punti %s</item>
     <item quantity="other">i punti %s</item>
   </plurals>
   <string name="remove_language_button_content_description">rimuovi %s</string>
@@ -173,4 +174,6 @@
     <string name="bk_gesture_previous_field_suggestion">Suggerimento di completamento automatico precedente</string>
     <string name="bk_gesture_next_field_suggestion">Suggerimento di completamento automatico successivo</string>
     <string name="bk_gesture_choose_field_suggestion">Scegli il suggerimento di completamento automatico</string>
+    <string name="code_user_facing_name_georgian">Georgiano</string>
+    <string name="braille_imported_tables_title">Tabelle importate</string>
 </resources>

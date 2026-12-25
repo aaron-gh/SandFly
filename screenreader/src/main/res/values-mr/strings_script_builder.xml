@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">ते ज्या पंक्तीत आहे तिच्यासारखी प्रत्येक पंक्ती</string>
     <string name="script_builder_rule_for_item_choice">तपासलेल्या आयटमसारखा प्रत्येक आयटम</string>
     <string name="script_builder_setting_command">कमांड</string>
+    <string name="script_builder_recording_item_not_pressed">नियमातील आयटम दाबला गेला नाही. त्याच्या आधीचे दाबणे रेकॉर्ड केले जात नाहीत.</string>
+    <string name="script_builder_when_audio_connect">ऑडिओ डिव्हाइस कनेक्ट झाल्यावर</string>
+    <string name="script_builder_when_audio_disconnect">ऑडिओ डिव्हाइस डिस्कनेक्ट झाल्यावर</string>
+    <string name="script_builder_when_audio_connect_value">ऑडिओ डिव्हाइस कनेक्ट झाल्यावर: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">ऑडिओ डिव्हाइस डिस्कनेक्ट झाल्यावर: %1$s</string>
+    <string name="script_builder_device_name">डिव्हाइसचे नाव</string>
 </resources>

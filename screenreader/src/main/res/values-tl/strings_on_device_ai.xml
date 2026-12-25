@@ -72,4 +72,6 @@
     <string name="summary_pref_on_device_ai_ignore_memory_limits">Puwede kang pumili ng modelong nangangailangan ng mas maraming memory kaysa sa mayroon ang teleponong ito, at nilo-load ito nang hindi sinusuri ang bakanteng memory, para subukan kung ano ang mangyayari kapag ihinto ito ng Android.</string>
     <string name="on_device_ai_not_enough_memory">Walang sapat na bakanteng memory para sa %1$s. Magsara ng ilang app, o pumili ng mas maliit na modelo sa mga setting ng On-device na AI.</string>
     <string name="on_device_ai_stopped">Huminto ang %1$s, malamang dahil naubusan ng memory ang telepono. Pumili ng mas maliit na modelo sa mga setting ng On-device na AI.</string>
+    <string name="on_device_ai_timed_out">Masyadong natagalan ang %1$s sa pagsagot. Subukan ulit, o magtakda ng mas mahabang Limitasyon sa oras para sa mga sagot sa mga setting ng On-device na AI.</string>
+    <string name="on_device_ai_still_stopping">Inihihinto pa ng on-device na model ang nakaraang sagot. Subukan ulit mamaya.</string>
 </resources>

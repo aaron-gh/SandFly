@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Onyesha ujumbe huu kila mara manukuu yanapopatikana</string>
   <string name="bd_usb_connect_dialog_title">Skrini ya nukta nundu imeunganishwa kwenye USB</string>
   <string name="bd_usb_connect_dialog_message">Betri yako ya %s inachaji skrini yako ya nukta nundu.\n\nIkiwa unahitaji kubadilisha ili utumie Bluetooth, tenganisha USB au mlango wa jumla wa USB yako kisha uende katika mipangilio ya SandFly &gt;Skrini ya nukta nundu</string>
-  <string name="bd_device">simu</string>
+  <string name="bd_device_phone">simu</string>
+  <string name="bd_device_tablet">kompyuta kibao</string>
   <string name="bd_battery_low_dialog_title">Chaji ya betri ya %s imepungua</string>
   <string name="bd_battery_low_dialog_message">Betri ya %s yako inachaji skrini yako ya nukta nundu.\n\nIli kuhifadhi betri:\n\n
     1. Nenda kwenye mipangilio ya skrini ya nukta nundu\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Matokeo ya nukta nundu kwenye skrini yamezimwa</string>
     <string name="pref_secondary_output_code_title">Jedwali la pili la nukta nundu</string>
     <string name="pref_secondary_output_code_none">Hamna</string>
+    <string name="bd_preference_key_learning_mode_title">Fanya mazoezi ya amri za skrini ya nukta nundu</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Jifunze amri zinazopatikana kwenye skrini yako ya nukta nundu</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Unganisha skrini ya nukta nundu ili ujifunze amri</string>
+    <string name="bd_learning_mode_instructions">Bonyeza kitufe cha skrini ya nukta nundu ili ujifunze kazi yake. Bonyeza Ctrl pamoja na W au Escape ili uondoke.</string>
+    <string name="bd_learning_mode_outro_message">Inasimamisha hali ya kujifunza</string>
+    <string name="bd_learning_mode_no_display_found">Hakuna skrini iliyopatikana, hali ya kujifunza inasimamishwa. Unganisha skrini ya nukta nundu na uanzishe tena hali ya kujifunza.</string>
+    <string name="display_access_channel">Programu zinazotumia skrini ya nukta nundu</string>
+    <string name="display_access_ask_title">Ungependa kuruhusu <xliff:g id="app" example="LinDeck">%1$s</xliff:g> itumie skrini yako ya nukta nundu?</string>
+    <string name="display_access_ask_text">SandFly inashikilia skrini hadi uiruhusu.</string>
+    <string name="display_access_warning">Wakati <xliff:g id="app" example="LinDeck">%1$s</xliff:g> inatumia skrini ya nukta nundu, inapokea kila kitufe kinachobonyezwa kwenye skrini, ikiwa ni pamoja na unachoandika, na huonyesha inachochagua kwenye seli. SandFly haitumii skrini wakati huo. Ruhusu tu programu unazoziamini.</string>
+    <string name="display_access_allow">Ruhusu</string>
+    <string name="display_access_deny">Usiruhusu</string>
+    <string name="display_access_apps_title">Programu zinazotumia skrini ya nukta nundu</string>
+    <string name="display_access_apps_summary">Programu unazoruhusu zinaweza kutumia skrini ya nukta nundu kwa BRLTTY yao wenyewe. Wakati mojawapo inaitumia, SandFly haitumii skrini, na programu hupokea kila kitufe kinachobonyezwa juu yake.</string>
+    <string name="display_access_apps_none">Hakuna programu zinazoweza kutumia skrini ya nukta nundu.</string>
+    <string name="pref_bd_math_code_title">Msimbo wa nukta nundu wa hisabati</string>
+    <string name="pref_bd_latex_as_math_title">Onyesha LaTeX kama hisabati</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB ya kiufundi</string>
+    <string name="pref_bd_following_items_title">Onyesha vipengee vinavyofuata kwenye skrini za mistari mingi</string>
+    <string name="pref_bd_graphic_area_title">Eneo la michoro la Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Maandishi</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Picha ya kipengee kilichoangaziwa</string>
 </resources>

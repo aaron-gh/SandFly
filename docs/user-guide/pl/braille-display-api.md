@@ -10,6 +10,8 @@ Monitor może odczytać wszystko, co SandFly pokazuje w brajlu, a jego klawisze 
 - Aplikacja może też od razu otworzyć ostrzeżenie. Zobacz [Manifest aplikacji](#your-apps-manifest).
 - W ustawieniach **Brajl** > **Monitor brajlowski** > **Monitory brajlowskie z innych aplikacji** znajduje się lista wszystkich aplikacji, które mogą działać jako monitor. Użytkownik może tam nadać lub cofnąć zgodę dla każdej z nich. Przy udzielaniu zgody również pojawi się ostrzeżenie.
 
+Jeśli zmieni się certyfikat podpisu Twojej aplikacji, użytkownik musi ponownie udzielić jej zgody.
+
 Gdy monitor aplikacji działa, SandFly wyświetla powiadomienie z jej nazwą. Po udzieleniu zgody SandFly nie ogranicza treści ani częstotliwości danych, które wysyła monitor.
 
 ## Manifest aplikacji {#your-apps-manifest}
@@ -30,6 +32,8 @@ Zadeklaruj uprawnienie, które umożliwia zgłoszenie aplikacji jako monitora. U
     </service>
 </application>
 ```
+
+SandFly używa tylko usług, które wymagają `BIND_BRAILLE_DISPLAY`, z aplikacji, których manifest deklaruje `BRAILLE_DISPLAY`. Sprawdza manifest, a nie to, czy Android przyznał uprawnienie: Android przyznaje je tylko wtedy, gdy SandFly zainstalowano przed instalacją lub ostatnią aktualizacją Twojej aplikacji.
 
 Od Androida 11 dodaj widoczność pakietu:
 
@@ -85,12 +89,14 @@ class DisplayService : Service() {
 
 | Metoda `IBrailleDisplayHost` | Działanie |
 | --- | --- |
-| `start(name, cellCount)` | Zgłasza gotowy monitor, jego nazwę i liczbę komórek. Użyj 0 dla urządzenia z samymi klawiszami. Wywołaj ponownie po zmianie nazwy lub liczby. |
+| `start(name, cellCount)` | Zgłasza gotowy monitor, jego nazwę i liczbę komórek (najwyżej 1000). Użyj 0 dla urządzenia z samymi klawiszami. Wywołaj ponownie po zmianie nazwy lub liczby. |
 | `stop()` | Zgłasza niedostępność monitora, na przykład po rozłączeniu. Kiedy wróci, wywołaj `start`. |
 | `brailleKeys(dots, space)` | Przekazuje punkty naciśnięte razem. Bit 0 oznacza punkt 1, a bit 7 punkt 8. `space` oznacza spację. Kombinacja wykonuje przypisane polecenie lub wpisuje znak. Dla samej spacji przekaż `brailleKeys(0, true)`. |
 | `command(name, argument)` | Uruchamia dla innego klawisza polecenie z `BrailleInputEvent` bez prefiksu `CMD_`, na przykład `NAV_ITEM_NEXT`, `NAV_PAN_DOWN`, `ACTIVATE_CURRENT` lub `GLOBAL_BACK`. W `ROUTE` argument to numer komórki od 0. W pozostałych poleceniach przekaż 0. |
 
-`showCells(cells)` przekazuje jeden bajt na komórkę. Punkty mają te same bity co w `brailleKeys`. Wywołania są jednokierunkowe i wracają od razu.
+`showCells(cells)` przekazuje jeden bajt na komórkę. Punkty mają te same bity co w `brailleKeys`.
+
+Wszystkie te wywołania są jednokierunkowe i wracają od razu.
 
 ## Pierwszeństwo monitorów {#one-display-at-a-time}
 

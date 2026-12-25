@@ -232,4 +232,19 @@
     <string name="macro_list_on_screen">បញ្ជីនៅលើអេក្រង់</string>
     <string name="macro_insert_value">បញ្ចូលតម្លៃ</string>
     <string name="macro_value_clipboard">ឃ្លីបបត</string>
+    <string name="macro_do_ask_ai">សួរ AI</string>
+    <string name="macro_add_folder">បន្ថែមថត</string>
+    <string name="macro_folders">ថត</string>
+    <string name="macro_folder">ថត</string>
+    <string name="macro_no_folder">គ្មានថត</string>
+    <string name="macro_delete_folder">លុបថត</string>
+    <string name="macro_folder_menu_show_as">បង្ហាញម៉ឺនុយជា</string>
+    <string name="macro_delete_folder_confirm">លុបថត <xliff:g id="name" example="Messages">%1$s</xliff:g> ឬ? ម៉ាក្រូរបស់វានឹងត្រូវផ្លាស់ចេញពីថត។</string>
+    <string name="macro_silent_stop">បញ្ឈប់ដោយស្ងាត់ពេល រកមិនឃើញ ឬ អស់ពេល</string>
+    <string name="macro_folders_full">មិនបានបន្ថែម៖ មានថត <xliff:g id="count" example="1000">%1$d</xliff:g> រួចហើយ</string>
+    <string name="macro_folder_command">ថតម៉ាក្រូ <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">ថតម៉ាក្រូ <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">ដំណើរការពេលឧបករណ៍សំឡេងភ្ជាប់</string>
+    <string name="macro_on_disconnect">ដំណើរការពេលឧបករណ៍សំឡេងផ្ដាច់</string>
+    <string name="macro_value_audio">ឧបករណ៍សំឡេងដែលបានភ្ជាប់</string>
 </resources>

@@ -73,4 +73,5 @@
     <string name="translation_swapped"><xliff:g id="source" example="German">%1$s</xliff:g> a <xliff:g id="target" example="English">%2$s</xliff:g></string>
     <string name="translation_title">Traducció</string>
     <string name="translation_untranslated_none">Cap</string>
+    <string name="translation_service_ml_kit">Al dispositiu (ML Kit)</string>
 </resources>

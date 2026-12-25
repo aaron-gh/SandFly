@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">Lista på skärmen</string>
     <string name="macro_insert_value">Infoga värde</string>
     <string name="macro_value_clipboard">Urklipp</string>
+    <string name="macro_do_ask_ai">Fråga AI</string>
+    <string name="macro_add_folder">Lägg till mapp</string>
+    <string name="macro_folders">Mappar</string>
+    <string name="macro_folder">Mapp</string>
+    <string name="macro_no_folder">Ingen mapp</string>
+    <string name="macro_delete_folder">Radera mapp</string>
+    <string name="macro_folder_menu_show_as">Visa menyn som</string>
+    <string name="macro_delete_folder_confirm">Vill du radera mappen <xliff:g id="name" example="Messages">%1$s</xliff:g>? Dess makron flyttas ut ur den.</string>
+    <string name="macro_silent_stop">Stoppa tyst vid Hittades inte eller Tidsgränsen överskreds</string>
+    <string name="macro_folders_full">Inte tillagd: det finns <xliff:g id="count" example="1000">%1$d</xliff:g> mappar</string>
+    <string name="macro_folder_command">Makromapp <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Makromapp <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Kör när en ljudenhet ansluts</string>
+    <string name="macro_on_disconnect">Kör när en ljudenhet kopplas från</string>
+    <string name="macro_value_audio">Anslutna ljudenheter</string>
 </resources>

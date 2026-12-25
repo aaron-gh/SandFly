@@ -963,6 +963,7 @@ In **Verbosity** > **Announcements**:
 - **Battery level**: SandFly speaks the battery level each time it reaches a multiple of 5% or 10%, or every 15 minutes, 30 minutes or hour, charging or not, and not while the screen is off. **Off** by default. **Battery level voice** is **Notification voice**, **SandFly's voice**, the default, or a voice profile.
 - **Announce keyboard shown or hidden**: when an on-screen keyboard is shown or hidden, **Play sound** plays the **Keyboard opened** and **Keyboard closed** sounds and **Speak**, the default, says it. **Off** plays neither.
 - **Announce browse mode on or off**: when browse mode changes, by **Smart browse mode**, by the keyboard shortcut or command, and when Escape stops editing in web content, **Play sound** plays the browse mode sounds and **Speak**, the default, says "Browse mode on" or "Browse mode off". **Off** plays neither.
+- With **Play sound**, the announcement is also spoken when its sound doesn't play: with **Sound feedback** off, with the sound turned off in **Individual sounds and vibrations**, or when the sound theme has no file for it. This also applies to **Screen off**, **Device unlocked** and **Actions available**.
 - **Caller voice**: the caller of an incoming call is said in **SandFly's voice**, the default, or in a voice profile.
 - **Caller audio channel**: the caller is said at **Same as SandFly audio channel**, the default, or at the accessibility, media or ring volume, in either voice. During a call, the caller is said on **SandFly audio channel**.
 - **Announce call length**: when a phone call ends, SandFly speaks how long it lasted, from when the call was answered or dialed. Off by default.
@@ -1722,7 +1723,7 @@ A voice command can hold several commands, joined by "then", "and then", "after 
 
 ## Macros
 
-For macros, see the user guide chapter [Macros](docs/user-guide/en/16-macros.md). Macros aren't on watches.
+For macros, see the user guide chapter [Macros](docs/user-guide/en/16-macros.md). On watches, macros don't offer the steps that need the phone build.
 
 ### Lists of steps
 
@@ -2129,7 +2130,7 @@ For watches, see the user guide chapter [Watches and TVs](docs/user-guide/en/27-
 
 ### Same settings as phones
 
-Watches have a build of their own, `sandfly-wear.apk`, with the same SandFly settings as phones, including **Speech**, all of **Verbosity**, **Individual sounds and vibrations**, **Lift to activate**, **Turn off animations**, **Status readout**, the rotor, the reading controls, the delay settings, update checks, and the circle menu, which is scaled to fit the screen. Settings for features that watches don't support are hidden: scripts, macros, custom menus, custom reading controls, voice commands, direct touch, back tap, edge and corner gesture settings, the braille keyboard, the handwriting keyboard, the SandFly keyboard, on-device AI, **Use SandFly as the wallpaper**, **Speaker when away from your ear**, **Reset accessibility audio after calls**, **Volume key shortcuts with the screen off**, **Resume SandFly** and **Show instructions for turning off SandFly**. On watches, the reading controls include **Scroll** and **Accessibility volume** by default, and **Audio output** > **Low-latency audio** is off by default.
+Watches have a build of their own, `sandfly-wear.apk`, with the same SandFly settings as phones, including **Speech**, all of **Verbosity**, **Individual sounds and vibrations**, **Lift to activate**, **Turn off animations**, **Status readout**, the rotor, the reading controls, the delay settings, update checks, and the circle menu, which is scaled to fit the screen. Settings for features that watches don't support are hidden: scripts, place markers, the screen grid, direct touch, back tap, edge and corner gesture settings, the braille keyboard, the handwriting keyboard, the SandFly keyboard, on-device AI, **Use SandFly as the wallpaper**, **Speaker when away from your ear**, **Reset accessibility audio after calls**, **Volume key shortcuts with the screen off**, **Resume SandFly** and **Show instructions for turning off SandFly**. On watches, the reading controls include **Scroll** and **Accessibility volume** by default, and **Audio output** > **Low-latency audio** is off by default.
 
 ### Gestures on watches
 

@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Không sử dụng</string>
   <string name="next_keyboard">Bàn phím tiếp theo</string>
   <string name="braille_tutorial_title">Hướng dẫn dùng bàn phím chữ nổi</string>
-  <string name="tutorial_intro_description">Với bàn phím chữ nổi, bạn có thể nhấn vào màn hình để nhập chữ nổi qua 6 dấu chấm.\n\nBạn đang dùng Chữ nổi tiếng Anh hợp nhất. Để chuyển đổi ngôn ngữ nhập, hãy chuyển đến phần cài đặt SandFly.\n\nĐể nhập chữ nổi, bạn cần phải cầm và dùng điện thoại của mình theo cách riêng.</string>
+  <string name="tutorial_intro_description_phone">Với bàn phím chữ nổi, bạn có thể nhấn vào màn hình để nhập chữ nổi qua 6 dấu chấm.\n\nBạn đang dùng Chữ nổi tiếng Anh hợp nhất. Để chuyển đổi ngôn ngữ nhập, hãy chuyển đến phần cài đặt SandFly.\n\nĐể nhập chữ nổi, bạn cần phải cầm và dùng điện thoại của mình theo cách riêng.</string>
+  <string name="tutorial_intro_description_tablet">Với bàn phím chữ nổi, bạn có thể chạm vào màn hình để nhập chữ nổi 6 chấm.\n\nBạn đang dùng chữ nổi tiếng Anh thống nhất. Để đổi ngôn ngữ nhập, hãy mở phần cài đặt SandFly.</string>
   <string name="next_step">Tiếp theo</string>
   <string name="leave_keyboard">Thoát khỏi bàn phím chữ nổi</string>
   <string name="hold_six_fingers_description">Bạn sẽ không thể dùng các cử chỉ SandFly thông thường với bàn phím chữ nổi.\n\nĐể bắt đầu, hãy thiết lập vị trí của 6 dấu chấm chữ nổi khi bạn nhập.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Kể từ giờ, bạn sẽ không thể dùng các cử chỉ SandFly thông thường nữa. SandFly không hoạt động khi bạn dùng bàn phím chữ nổi.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Trước tiên, hãy xoay điện thoại sao cho màn hình hướng ra phía ngoài.\n\nTiếp đến, hãy xoay điện thoại sao cho điện thoại nằm ngang. Hai tay bạn cầm vào hai cạnh ngắn của điện thoại. Tay phải bạn cầm vào cạnh có cổng USB. Đặt 3 ngón tay giữa trên màn hình, dùng ngón cái và ngón út để đỡ điện thoại.\n\nKhi đã sẵn sàng, hãy nhấn đúp vào màn hình để tiếp tục.\n\nĐể thoát khỏi bàn phím chữ nổi, hãy vuốt xuống dưới bằng 3 ngón tay. Thao tác này sẽ chuyển lại về bàn phím ban đầu.</string>
   <string name="rotate_orientation_continue_announcement">Bạn đang cầm điện thoại theo chiều dọc. Để tiếp tục, hãy xoay ngang điện thoại sao cho cạnh dài ở phía dưới cùng. Sau đó, xoay màn hình hướng ra phía ngoài. Khi bạn đã sẵn sàng, hãy nhấn đúp vào màn hình để tiếp tục.</string>
-  <string name="type_letter_a_announcement">Giữ sao cho màn hình hướng ra phía ngoài. Cầm vào phần cạnh ngắn của điện thoại bằng cả 2 tay sao cho 3 ngón giữa của mỗi bàn tay có thể chạm vào màn hình.\n\nNgón trỏ trái nên đặt ở vị trí dấu chấm 1. Giờ đây, hãy nhấn vào dấu chấm 1 để nhập chữ “A”.</string>
+  <string name="type_letter_a_announcement_phone">Giữ sao cho màn hình hướng ra phía ngoài. Cầm vào phần cạnh ngắn của điện thoại bằng cả 2 tay sao cho 3 ngón giữa của mỗi bàn tay có thể chạm vào màn hình.\n\nNgón trỏ trái nên đặt ở vị trí dấu chấm 1. Giờ đây, hãy nhấn vào dấu chấm 1 để nhập chữ “A”.</string>
+  <string name="type_letter_a_announcement_tablet">Ngón trỏ trái của bạn phải đặt trên chấm 1. Giờ hãy chạm vào chấm 1 để nhập chữ cái “A”.</string>
   <string name="type_letter_a_inactive_announcement">Nhấn vào dấu chấm 1 bằng ngón trỏ trái để nhập chữ “A”</string>
   <string name="type_letter_inactive_announcement">Nhấn vào %1$s để nhập chữ %2$s</string>
   <string name="swipe_left_announcement">Để xóa một chữ cái, hãy vuốt sang trái. Thử ngay.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Ẩn bàn phím. Thông thường, thao tác này sẽ giúp ẩn bàn phím. Bàn phím chữ nổi sẽ vẫn ở trạng thái mở vì bạn vẫn đang ở chế độ hướng dẫn.</string>
   <string name="swipe_down_3_fingers_announcement">Để chuyển sang bàn phím khác, hãy vuốt xuống bằng 3 ngón tay. Thử ngay.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Bàn phím tiếp theo. Thông thường, thao tác này sẽ chuyển sang bàn phím tiếp theo. Lúc này, bạn đang dùng bàn phím chữ nổi vì vẫn đang ở chế độ hướng dẫn.</string>
-  <string name="swipe_up_3_fingers_announcement">Bạn cũng có thể nhập ở chế độ trên mặt bàn bằng cách đặt điện thoại nằm trên bàn. Để kết thúc phần hướng dẫn, hãy vuốt lên bằng 3 ngón tay rồi tìm tùy chọn kết thúc phần hướng dẫn</string>
-  <string name="open_context_menu_announcement">Trình đơn tùy chọn đang mở. Lật lại điện thoại sao cho màn hình hướng về phía bạn và cầm như bình thường. Bây giờ, bạn có thể dùng các cử chỉ SandFly thông thường để thao tác. Vuốt sang phải để xem thêm các tùy chọn.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Bạn cũng có thể nhập ở chế độ trên mặt bàn bằng cách đặt điện thoại nằm trên bàn. Để kết thúc phần hướng dẫn, hãy vuốt lên bằng 3 ngón tay rồi tìm tùy chọn kết thúc phần hướng dẫn</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Để kết thúc hướng dẫn, hãy vuốt lên bằng 3 ngón tay rồi tìm tùy chọn kết thúc hướng dẫn</string>
+  <string name="open_context_menu_announcement_phone">Trình đơn tùy chọn đang mở. Lật lại điện thoại sao cho màn hình hướng về phía bạn và cầm như bình thường. Bây giờ, bạn có thể dùng các cử chỉ SandFly thông thường để thao tác. Vuốt sang phải để xem thêm các tùy chọn.</string>
+  <string name="open_context_menu_announcement_tablet">Đã mở trình đơn tùy chọn. Giờ bạn có thể dùng các cử chỉ SandFly thông thường để di chuyển. Vuốt sang phải để xem thêm tùy chọn.</string>
   <string name="hold_six_fingers_announcement">%s\nĐặt thiết bị nằm trên bàn. Sau đó, chạm và giữ màn hình bằng 3 ngón giữa của mỗi bàn tay ở vị trí mà bạn cảm thấy thoải mái khi nhập.</string>
   <string name="hold_six_fingers_inactive_announcement">Đặt thiết bị nằm trên bàn. Sau đó, chạm và giữ màn hình bằng 3 ngón giữa của mỗi bàn tay ở vị trí mà bạn cảm thấy thoải mái khi nhập.</string>
-  <string name="finish_tutorial_announcement">Đang hiển thị bàn phím chữ nổi. Xoay điện thoại sao cho màn hình hướng ra phía ngoài. Xoay điện thoại sao cho điện thoại nằm ngang. Sau đó, hãy bắt đầu nhập.</string>
+  <string name="finish_tutorial_announcement_phone">Đang hiển thị bàn phím chữ nổi. Xoay điện thoại sao cho màn hình hướng ra phía ngoài. Xoay điện thoại sao cho điện thoại nằm ngang. Sau đó, hãy bắt đầu nhập.</string>
+  <string name="finish_tutorial_announcement_tablet">Đang hiển thị bàn phím chữ nổi.</string>
   <string name="perform_hide_keyboard_announcement">Ẩn bàn phím</string>
   <string name="perform_switch_keyboard_announcement">Chuyển đổi bàn phím</string>
   <string name="perform_submit_text_announcement">Gửi nội dung</string>
@@ -262,4 +267,13 @@
     <plurals name="field_suggestions_announcement">
         <item quantity="other">%d đề xuất tự động hoàn thành</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Gợi ý từ</string>
+    <string name="title_pref_braille_next_word_suggestions">Gợi ý từ tiếp theo</string>
+    <string name="title_pref_ignored_edges">Cạnh bị bỏ qua</string>
+    <string name="title_pref_ignored_edge_top">Cạnh trên</string>
+    <string name="title_pref_ignored_edge_bottom">Cạnh dưới</string>
+    <string name="title_pref_ignored_edge_left">Cạnh trái</string>
+    <string name="title_pref_ignored_edge_right">Cạnh phải</string>
+    <string name="value_ignored_edge_off">Tắt</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

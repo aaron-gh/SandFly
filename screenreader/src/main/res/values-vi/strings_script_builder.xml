@@ -275,4 +275,10 @@
     <string name="script_builder_rule_for_row">Mỗi hàng giống hàng chứa mục này</string>
     <string name="script_builder_rule_for_item_choice">Mỗi mục giống mục đã kiểm tra</string>
     <string name="script_builder_setting_command">Lệnh</string>
+    <string name="script_builder_recording_item_not_pressed">Chưa nhấn vào mục của quy tắc. Các lần nhấn trước đó không được ghi lại.</string>
+    <string name="script_builder_when_audio_connect">Khi một thiết bị âm thanh kết nối</string>
+    <string name="script_builder_when_audio_disconnect">Khi một thiết bị âm thanh ngắt kết nối</string>
+    <string name="script_builder_when_audio_connect_value">Khi một thiết bị âm thanh kết nối: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Khi một thiết bị âm thanh ngắt kết nối: %1$s</string>
+    <string name="script_builder_device_name">Tên thiết bị</string>
 </resources>

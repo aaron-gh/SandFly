@@ -1,6 +1,6 @@
 ## Voice commands {#voice-commands}
 
-Voice commands run SandFly commands from speech: moving focus, reading, editing text, opening apps, activating items on the screen, calling a contact, sending a message, or describing the screen. One voice command can hold several commands one after another. **Voice commands** in SandFly settings turns on AI for commands that SandFly doesn't understand, sets the time limit of voice editing, holds the voice commands that you make, and lists the phrases that SandFly doesn't understand. The **Voice commands** screen isn't shown on watches.
+Voice commands run SandFly commands from speech: moving focus, reading, editing text, opening apps, activating items on the screen, calling a contact, sending a message, or describing the screen. One voice command can hold several commands one after another. **Voice commands** in SandFly settings turns on AI for commands that SandFly doesn't understand, sets the time limit of voice editing, holds the voice commands that you make, and lists the phrases that SandFly doesn't understand.
 
 For the full list of phrases, see [](#appendix-voice-commands).
 

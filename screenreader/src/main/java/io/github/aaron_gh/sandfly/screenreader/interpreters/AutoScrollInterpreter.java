@@ -108,7 +108,8 @@ public class AutoScrollInterpreter implements ScrollEventHandler {
 
       int deltaX = AccessibilityEventUtils.getScrollDeltaX(event);
       int deltaY = AccessibilityEventUtils.getScrollDeltaY(event);
-      FocusProcessorForLogicalNavigation.onFocusedRowRevealScroll(record, deltaX, deltaY);
+      FocusProcessorForLogicalNavigation.onFocusedRowRevealScroll(record, deltaX, deltaY,
+          event.getFromIndex(), event.getToIndex(), event.getItemCount());
       boolean pageComplete = record.userAction == ScrollActionRecord.ACTION_SCROLL_COMMAND
           && readNativePageProgress(record, deltaX, deltaY);
       AutoScrollSuccessChecker checker = record.getAutoScrollSuccessChecker();

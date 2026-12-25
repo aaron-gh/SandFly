@@ -20,4 +20,5 @@
     <string name="update_install_canceled">Ажурирање је отказано</string>
     <string name="update_allow_install">Дозволите SandFly да инсталира апликације, а затим покушајте поново са ажурирањем</string>
     <string name="update_download_failed">Преузимање ажурирања није успело</string>
+    <string name="title_pref_auto_install_updates">Аутоматски инсталирај ажурирања</string>
 </resources>

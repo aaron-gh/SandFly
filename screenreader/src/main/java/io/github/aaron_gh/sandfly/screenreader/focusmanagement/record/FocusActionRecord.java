@@ -21,6 +21,7 @@ import static io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.toStri
 import android.accessibilityservice.AccessibilityService;
 import android.os.Build;
 import android.os.Trace;
+import android.text.TextUtils;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.WebTreeOrder.ParentHint;
@@ -84,6 +85,14 @@ public class FocusActionRecord {
   private final @NonNull FocusActionInfo extraInfo;
   /** Unique id for the node */
   private final String uniqueId;
+  /**
+   * The focused node's checked, selected and enabled state when it was focused. The node itself
+   * can be refreshed later, by a restore of focus from this record.
+   */
+  private final boolean focusedChecked;
+
+  private final boolean focusedSelected;
+  private final boolean focusedEnabled;
 
   private static @Nullable String compoundPackageNameAndUniqueId(
       @Nullable AccessibilityNodeInfoCompat nodeInfo) {
@@ -150,6 +159,9 @@ public class FocusActionRecord {
     this.extraInfo = extraInfo;
     this.actionTime = actionTime;
     this.uniqueId = compoundPackageNameAndUniqueId(focusedNode);
+    focusedChecked = focusedNode.isChecked();
+    focusedSelected = focusedNode.isSelected();
+    focusedEnabled = focusedNode.isEnabled();
   }
 
   /** Constructs FocusActionRecord. Used internally by {@link #copy(FocusActionRecord)}. */
@@ -160,7 +172,10 @@ public class FocusActionRecord {
       @Nullable DeferredPath deferredPath,
       @NonNull FocusActionInfo extraInfo,
       long actionTime,
-      String uniqueId) {
+      String uniqueId,
+      boolean focusedChecked,
+      boolean focusedSelected,
+      boolean focusedEnabled) {
     this.focusedNode = focusedNode;
     this.nodePathDescription = nodePathDescription == null ? null : new NodePathDescription(nodePathDescription);
     this.siblingContext = siblingContext;
@@ -168,6 +183,9 @@ public class FocusActionRecord {
     this.extraInfo = extraInfo;
     this.actionTime = actionTime;
     this.uniqueId = uniqueId;
+    this.focusedChecked = focusedChecked;
+    this.focusedSelected = focusedSelected;
+    this.focusedEnabled = focusedEnabled;
   }
 
   /** Returns an instance of the focused node. */
@@ -321,7 +339,10 @@ public class FocusActionRecord {
         record.deferredPath,
         record.extraInfo,
         record.actionTime,
-        record.uniqueId);
+        record.uniqueId,
+        record.focusedChecked,
+        record.focusedSelected,
+        record.focusedEnabled);
   }
 
   /**
@@ -659,6 +680,42 @@ public class FocusActionRecord {
     if (deferredPath != null && deferredPath == otherRecord.deferredPath) return true;
     Deadline deadline = Deadline.afterSearchTimeLimit();
     return getAncestorIdentityPath(deadline).equals(otherRecord.getAncestorIdentityPath(deadline));
+  }
+
+  /**
+   * Whether {@code node} is the focused item drawn again, as a list does when it binds its rows
+   * again, as another node or as the same node bound once more: in the same window, with the same
+   * class, view ID, checked, selected and enabled state, and the same text, its descendants'
+   * included, as when it was focused.
+   */
+  public boolean isSameItemDrawnAgain(@Nullable AccessibilityNodeInfoCompat node) {
+    return node != null && matchesRecordedItem(node);
+  }
+
+  /** Checks the saved item's text without waiting for a background history capture. */
+  public boolean matchesReadyRecordedItem(@Nullable AccessibilityNodeInfoCompat node) {
+    return !isPathCapturePending() && matchesRecordedItem(node);
+  }
+
+  private boolean matchesRecordedItem(@Nullable AccessibilityNodeInfoCompat node) {
+    if (node == null
+        || node.getWindowId() != focusedNode.getWindowId()
+        || !TextUtils.equals(node.getClassName(), focusedNode.getClassName())
+        || !TextUtils.equals(node.getViewIdResourceName(), focusedNode.getViewIdResourceName())
+        || node.isChecked() != focusedChecked
+        || node.isSelected() != focusedSelected
+        || node.isEnabled() != focusedEnabled) {
+      return false;
+    }
+    Deadline deadline = Deadline.afterSearchTimeLimit();
+    CharSequence recorded = getAncestorIdentityPath(deadline).getEndText();
+    if (TextUtils.isEmpty(recorded)) {
+      return false;
+    }
+    CharSequence current =
+        NodeDescription.getText(
+            AccessibilityNode.takeOwnership(node), /* isPathEnd= */ true, deadline);
+    return !deadline.stopped() && TextUtils.equals(recorded, current);
   }
 
   public boolean focusedNodeEquals(AccessibilityNodeInfoCompat targetNode) {

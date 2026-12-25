@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">Minden olyan sor, mint amelyikben van</string>
     <string name="script_builder_rule_for_item_choice">Minden, a vizsgált elemhez hasonló elem</string>
     <string name="script_builder_setting_command">Parancs</string>
+    <string name="script_builder_recording_item_not_pressed">A szabályban szereplő elemet nem nyomták meg. Az előtte lévő megnyomások nem lettek rögzítve.</string>
+    <string name="script_builder_when_audio_connect">Amikor egy audioeszköz csatlakozik</string>
+    <string name="script_builder_when_audio_disconnect">Amikor egy audioeszköz leválik</string>
+    <string name="script_builder_when_audio_connect_value">Amikor egy audioeszköz csatlakozik: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Amikor egy audioeszköz leválik: %1$s</string>
+    <string name="script_builder_device_name">Eszköznév</string>
 </resources>

@@ -93,10 +93,22 @@
     <string name="commands_search_hint">Pesquisar comandos</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> comando</item>
+        <item quantity="many"><xliff:g id="count" example="12">%d</xliff:g> comandos</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> comandos</item>
     </plurals>
     <string name="command_add_quick_task">Adicionar gesto de Tarefas rápidas</string>
     <string name="command_choose_quick_task">Escolher gesto de Tarefas rápidas</string>
     <string name="command_no_quick_tasks">Nenhum gesto de Tarefas rápidas</string>
     <string name="command_remove_quick_task">Remover de Tarefas rápidas</string>
+    <string name="commands_category_item_swipes">Deslizes no item</string>
+    <string name="shortcut_add_macro_for_app">Adicionar macro para este app</string>
+    <string name="title_pref_item_gestures">Gestos em itens</string>
+    <string name="title_pref_gesture_order">Ordem dos gestos</string>
+    <string name="shortcut_item_gestures_for_item">Gestos para este item</string>
+    <string name="item_gestures_add_rule">Adicionar regra</string>
+    <string name="item_gestures_applies_when">Aplica-se quando</string>
+    <string name="item_gestures_delete_rule">Excluir regra</string>
+    <string name="item_gestures_new_name">Regra <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">Mostrar como</string>
+    <string name="list_grid_columns_automatic">Automático</string>
 </resources>

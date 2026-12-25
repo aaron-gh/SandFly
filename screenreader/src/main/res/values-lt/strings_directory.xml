@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">Rūšiuoti pagal</string>
+    <string name="directory_sort_name">Pavadinimas, A–Ž</string>
+    <string name="directory_sort_name_descending">Pavadinimas, Ž–A</string>
+    <string name="directory_sort_added">Naujausi pridėti</string>
+    <string name="directory_sort_updated">Neseniai atnaujinti</string>
+    <string name="directory_sort_rating">Geriausiai įvertinti</string>
+    <string name="directory_sort_downloads">Dažniausiai atsisiunčiami</string>
+    <string name="directory_category">Kategorija</string>
+    <string name="directory_category_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> kategorija</string>
+    <string name="directory_category_all">Visos kategorijos</string>
+    <string name="directory_category_none">Be kategorijos</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> elementas</item>
+        <item quantity="few"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> elementai</item>
+        <item quantity="many"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> elemento</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> elementų</item>
+    </plurals>
+    <string name="directory_category_value">Kategorija: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">Pasirinkti kategoriją</string>
+    <string name="directory_no_categories">Nėra kategorijų</string>
+    <string name="directory_error_category">Ši kategorija negalima šios rūšies elementams.</string>
+</resources>

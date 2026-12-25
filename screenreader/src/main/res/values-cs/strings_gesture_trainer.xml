@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Drhnutí (přejetí tam a zpět více prsty)</string>
     <string name="gesture_trainer_try_gesture">Vyzkoušet gesto</string>
     <string name="gesture_trainer_advice_tap_hold">Prsty se při posledním klepnutí zvedají příliš brzy. Kratší hodnota nastavení <xliff:g id="setting">%1$s</xliff:g> umožní kratší podržení.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Prsty klepnuly v obou polovinách obrazovky.</string>
+    <string name="gesture_trainer_group_hold_zones">Podržení v polovině nebo čtvrtině, pak gesto</string>
+    <string name="gesture_trainer_zone_top_half">horní polovině</string>
+    <string name="gesture_trainer_zone_bottom_half">dolní polovině</string>
+    <string name="gesture_trainer_zone_left_half">levé polovině</string>
+    <string name="gesture_trainer_zone_right_half">pravé polovině</string>
+    <string name="gesture_trainer_zone_top_left_quarter">levé horní čtvrtině</string>
+    <string name="gesture_trainer_zone_top_right_quarter">pravé horní čtvrtině</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">levé dolní čtvrtině</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">pravé dolní čtvrtině</string>
+    <string name="gesture_trainer_how_hold_start">Položte jeden prst na obrazovku, daleko od okrajů, a nechte ho bez pohybu. Nejdříve po <xliff:g id="ms">%1$d</xliff:g> ms, zatímco zůstává na obrazovce, proveďte zbytek gesta dalšími prsty.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Položte jeden prst v <xliff:g id="zone">%1$s</xliff:g> obrazovky, daleko od okrajů, a nechte ho bez pohybu. Nejdříve po <xliff:g id="ms">%2$d</xliff:g> ms, zatímco zůstává na obrazovce, proveďte zbytek gesta dalšími prsty.</string>
+    <string name="gesture_trainer_how_hold_end">Podržený prst zvedněte jako poslední.</string>
+    <string name="gesture_trainer_how_hold_swipe">Dotkněte se obrazovky <xliff:g id="fingers">%1$s</xliff:g> a přejeďte <xliff:g id="direction">%2$s</xliff:g> v přímé linii alespoň <xliff:g id="mm">%3$d</xliff:g> mm, pak prsty zvedněte.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Dotkněte se obrazovky <xliff:g id="fingers">%1$s</xliff:g> a přejeďte <xliff:g id="first">%2$s</xliff:g> asi 2 cm, pak bez zvednutí přejeďte přímo zpět <xliff:g id="second">%3$s</xliff:g> asi 2 cm a prsty zvedněte.</string>
+    <string name="gesture_trainer_how_hold_edge">Položte jeden prst <xliff:g id="edge">%1$s</xliff:g>, nejvýše <xliff:g id="edge_width">%2$d</xliff:g> mm od okraje, a přejeďte <xliff:g id="direction">%3$s</xliff:g> do obrazovky alespoň <xliff:g id="mm">%4$d</xliff:g> mm, pak prst zvedněte.</string>
+    <string name="gesture_trainer_how_hold_along">Položte jeden prst <xliff:g id="edge">%1$s</xliff:g>, nejvýše <xliff:g id="edge_width">%2$d</xliff:g> mm od okraje, a přejeďte <xliff:g id="direction">%3$s</xliff:g> podél okraje alespoň <xliff:g id="mm">%4$d</xliff:g> mm, pak prst zvedněte.</string>
+    <string name="gesture_trainer_how_hold_corner">Klepněte <xliff:g id="taps">%1$s</xliff:g> jedním prstem do <xliff:g id="corner">%2$s</xliff:g> rohu obrazovky, nejvýše <xliff:g id="size">%3$d</xliff:g> mm od obou okrajů, a rychle prst zvedněte.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Ostatní prsty dopadly <xliff:g id="ms">%1$d</xliff:g> ms po podrženém prstu a podržený prst musí být na obrazovce nejprve alespoň <xliff:g id="limit">%2$d</xliff:g> ms.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Položte první prst a chvíli počkejte, než se obrazovky dotknou ostatní prsty.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Podržený prst se zvedl dřív, než ostatní prsty dokončily gesto.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Nechte první prst na obrazovce, dokud ostatní prsty neprovedou celé gesto a nezvednou se.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Prstů kromě podrženého: <xliff:g id="fingers">%1$d</xliff:g> místo <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Podržený prst byl v <xliff:g id="zone">%1$s</xliff:g> a toto cvičení ho drží v <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Položte podržený prst dobře dovnitř poloviny nebo čtvrtiny, kterou cvičení uvádí, daleko od středu obrazovky.</string>
+    <string name="gesture_trainer_measure_hold_first">podržený prst na obrazovce <xliff:g id="ms">%1$d</xliff:g> ms před ostatními</string>
 </resources>

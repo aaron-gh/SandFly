@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Ungasebenzisi</string>
   <string name="next_keyboard">Ikhibhodi elandelayo</string>
   <string name="braille_tutorial_title">Okokufundisa kwekhibhodi ye-braille</string>
-  <string name="tutorial_intro_description">Ngekhibhodi ye-braille, ungathepha isikrini sakho ukuze ufake i-braille yamachashazi ayi-6.\n\nAwusebenzisi i-Unified English Braille. Ukuze ushintshe ulimi lwakho lokuthayipha, iya kumasethingi e-SandFly.\n\nUkuze uthayiphe i-braille, kudingeka ubambe futhi usebenzise ifoni yakho ngokwehlukile.</string>
+  <string name="tutorial_intro_description_phone">Ngekhibhodi ye-braille, ungathepha isikrini sakho ukuze ufake i-braille yamachashazi ayi-6.\n\nAwusebenzisi i-Unified English Braille. Ukuze ushintshe ulimi lwakho lokuthayipha, iya kumasethingi e-SandFly.\n\nUkuze uthayiphe i-braille, kudingeka ubambe futhi usebenzise ifoni yakho ngokwehlukile.</string>
+  <string name="tutorial_intro_description_tablet">Ngekhibhodi ye-braille, ungathepha isikrini ukuze ufake i-braille yamachashazi angu-6.\n\nUsebenzisa i-Unified English Braille. Ukuze ushintshe ulimi lokufaka, iya ku-Amasethingi weSandFly.</string>
   <string name="next_step">Okulandelayo</string>
   <string name="leave_keyboard">Shiya ikhibhodi ye-braille</string>
   <string name="hold_six_fingers_description">Ngeke ukwazi ukusebenzisa ukunyakaza kwe-SandFly okuvamile kwikhibhodi ye-braille.\n\nUkuze uqalise, asisethe ukuma kwamachashazi we-braille ayi-6 lapho uthayipha.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Kusukela manje, ngeke ukwazi ukusebenzisa ukunyakaza okuvamile kwe-SandFly. I-SandFly ayitholakali uma usebenzisa ikhibhodi ye-braille.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Okokuqala, jikisa ifoni yakho ukuze isikrini sibheke kude nawe.\n\nOkulandelayo, zungezisa ifoni ngokuvundlile ukuze ibe ukuma okundlaleke ngobubanzi. Izandla zakho kufanele zibambe amaphethelo amafushane wefoni. Isandla sakho sokudla kufanele sibambe ekugcineni ngembobo ye-USB. Phumuza iminwe yakho engaphakathi engu-3 kusikrini, futhi usebenzise ucikicane nesithupha sakho ukusekela ifoni.\n\nLapho usukulungele, thepha kabili kusikrini ukuze uqhubeke.\n\nUkuphuma kukhibhodi ye-braille, swayipha ngenzansi kuya phansi ngeminwe engu-3. Lokhu kushintshela kwikhibhodi yakho evamile.</string>
   <string name="rotate_orientation_continue_announcement">Ifoni yakho iqondile. Ukuze uqhubeke, zungezisa ifoni yakho ivundle ukuze uhlangothi olude lube ngenzansi. Lokhu kujikisa isikrini ukuze singabheki ngakuwe. Lapho usukulungele, thepha kabili isikrini ukuze uqhubeke.</string>
-  <string name="type_letter_a_announcement">Gcina isikrini sibheke kude nawe. Bamba ifoni yakho ngazo zombili izandla, kunqenqema olufushane lwefoni, ukuze iminwe engu-3 emaphakathi yesandla ngasinye ikwazi ukuthinta isikrini.\n\nUmunwe wakho oyinkomba ongakwesokunxele kufanele ube echashazini 1. Manje, thepha ichashazi 1 ukuthayipha iletha “A”.</string>
+  <string name="type_letter_a_announcement_phone">Gcina isikrini sibheke kude nawe. Bamba ifoni yakho ngazo zombili izandla, kunqenqema olufushane lwefoni, ukuze iminwe engu-3 emaphakathi yesandla ngasinye ikwazi ukuthinta isikrini.\n\nUmunwe wakho oyinkomba ongakwesokunxele kufanele ube echashazini 1. Manje, thepha ichashazi 1 ukuthayipha iletha “A”.</string>
+  <string name="type_letter_a_announcement_tablet">Umunwe wakho wokukhomba wesobunxele kufanele ube kuchashazi 1. Manje, thepha ichashazi 1 ukuze uthayiphe uhlamvu “A”.</string>
   <string name="type_letter_a_inactive_announcement">Thepha ichashazi 1 ngomunwe wakho oyinkomba ongakwesokunxele ukuthayipha “A”</string>
   <string name="type_letter_inactive_announcement">Thepha %1$s ukuthayipha iletha %2$s</string>
   <string name="swipe_left_announcement">Ukususa iletha, swayipha ngakwesokunxele. Izame manje.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Fihla ikhibhodi. Ngokuvamile, lokhu kufihla ikhibhodi. Ikhibhodi ye-braille izohlala ivuliwe ngoba usephakathi nokokufundisa.</string>
   <string name="swipe_down_3_fingers_announcement">Ukushintshela kwenye ikhibhodi yakho, swayipha ngenzansi ngeminwe engu-3. Izame manje.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Ikhibhodi elandelayo. Ngokuvamile, lokhu kushintshela kwibhodi elandelayo. Manje, uzohlala kukhibhodi ye-braille ngoba usephakathi nokokufundisa.</string>
-  <string name="swipe_up_3_fingers_announcement">Ungase futhi uthayiphe kumodi ye-tabletop ngokubeka ifoni yakho phansi etafuleni. Ukuze uqedele okokufundisa, swayipha phezulu ngeminwe emi-3, bese uthola inketho yokokufundisa yokuqedela</string>
-  <string name="open_context_menu_announcement">Imenyu yezinketho ivuliwe. Jikisa ifoni yakho ibeke ngakuwe bese uyibamba ngendlela evamile. Manje usungakwazi ukusebenzisa ukunyakaza kwe-SandFly ukuzulazula. Swayiphela ngakwesokudla ukuze ubone okunye okungakhethwa.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Ungase futhi uthayiphe kumodi ye-tabletop ngokubeka ifoni yakho phansi etafuleni. Ukuze uqedele okokufundisa, swayipha phezulu ngeminwe emi-3, bese uthola inketho yokokufundisa yokuqedela</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Ukuze uqede isifundo, swayiphela phezulu ngeminwe emi-3, bese uthola inketho yokuqeda isifundo</string>
+  <string name="open_context_menu_announcement_phone">Imenyu yezinketho ivuliwe. Jikisa ifoni yakho ibeke ngakuwe bese uyibamba ngendlela evamile. Manje usungakwazi ukusebenzisa ukunyakaza kwe-SandFly ukuzulazula. Swayiphela ngakwesokudla ukuze ubone okunye okungakhethwa.</string>
+  <string name="open_context_menu_announcement_tablet">Imenyu yezinketho ivuliwe. Manje ungasebenzisa ukuthinta okujwayelekile kwe-SandFly ukuze uzulazule. Swayiphela kwesokudla ukuze ubone ezinye izinketho.</string>
   <string name="hold_six_fingers_announcement">%s\nBeka phansi idivayisi yakho etafuleni. Bese, uthinta uphinde ubambe isikrini ngeminwe emi-3 engaphakathi yesandla ngasinye ngokuma okhululeke ukuthayipha ngakho.</string>
   <string name="hold_six_fingers_inactive_announcement">Beka phansi idivayisi yakho etafuleni. Bese, uthinta uphinde ubambe isikrini ngeminwe emi-3 engaphakathi yesandla ngasinye ngokuma okhululeke ukuthayipha ngakho.</string>
-  <string name="finish_tutorial_announcement">Ibonisa ikhibhodi ye-braille. Jikisa ifoni yakho ukuze isikrini sibheke kude nawe. Zungezisa ifoni ngokuvundlile ngokuma kokwakheka kwezwe. Bese uqala ukuthayipha.</string>
+  <string name="finish_tutorial_announcement_phone">Ibonisa ikhibhodi ye-braille. Jikisa ifoni yakho ukuze isikrini sibheke kude nawe. Zungezisa ifoni ngokuvundlile ngokuma kokwakheka kwezwe. Bese uqala ukuthayipha.</string>
+  <string name="finish_tutorial_announcement_tablet">Ibonisa ikhibhodi ye-braille.</string>
   <string name="perform_hide_keyboard_announcement">Fihla ikhibhodi</string>
   <string name="perform_switch_keyboard_announcement">Shintsha ikhibhodi</string>
   <string name="perform_submit_text_announcement">Thumela umbhalo</string>
@@ -263,4 +268,13 @@
         <item quantity="one">Isiphakamiso sokugcwalisa ngokuzenzakalela esingu-%d</item>
         <item quantity="other">Iziphakamiso zokugcwalisa ngokuzenzakalela ezingu-%d</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Iziphakamiso zamagama</string>
+    <string name="title_pref_braille_next_word_suggestions">Iziphakamiso zegama elilandelayo</string>
+    <string name="title_pref_ignored_edges">Unqenqema oluzibayo</string>
+    <string name="title_pref_ignored_edge_top">Unqenqema oluphezulu</string>
+    <string name="title_pref_ignored_edge_bottom">Unqenqema olungezansi</string>
+    <string name="title_pref_ignored_edge_left">Unqenqema lwesokunxele</string>
+    <string name="title_pref_ignored_edge_right">Unqenqema lwesokudla</string>
+    <string name="value_ignored_edge_off">Kuvaliwe</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

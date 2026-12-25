@@ -24,7 +24,7 @@ Màn hình **Tập lệnh** còn có:
 - **Tập lệnh mới từ mã**: cài đặt tập lệnh mà bạn nhập dưới dạng mã. Xem [](#scripts-code).
 - **Tạo tập lệnh bằng SandFly Pro**: SandFly Pro viết tập lệnh theo nội dung bạn mô tả. Xem [](#scripts-builder-pro).
 - **Nhập tập lệnh**: cài đặt một tệp tập lệnh. Xem [](#scripts-install).
-- **SandFly directory**: các tập lệnh do người dùng SandFly tải lên. Xem [](#scripts-directory).
+- **Thư mục SandFly**: các tập lệnh do người dùng SandFly tải lên. Xem [](#scripts-directory).
 - **Nguồn tập lệnh**: liệt kê các nơi tìm tập lệnh. Xem [](#scripts-sources).
 - **Tự động cập nhật tập lệnh** và **Kiểm tra bản cập nhật**. Xem [](#scripts-updates).
 - **Thêm tập lệnh mẫu**: cài đặt một tập lệnh đọc tên của từng ứng dụng bạn chuyển sang, làm điểm khởi đầu. Mục này hiển thị cho đến khi bạn cài đặt tập lệnh mẫu.
@@ -55,49 +55,55 @@ Nguồn tập lệnh là một kho lưu trữ tập lệnh công khai trên GitH
 
 Chọn một nguồn để liệt kê các tập lệnh của nguồn đó. Chọn một tập lệnh để tải xuống và mở hộp thoại cài đặt. Nếu không tải được danh sách, chọn **Thử lại**. **Xoá nguồn** xoá nguồn khỏi danh sách; các tập lệnh đã cài đặt từ nguồn đó vẫn được giữ lại.
 
-#### SandFly directory {#scripts-directory}
+#### Thư mục SandFly {#scripts-directory}
 
-SandFly directory chứa tập lệnh, giao diện âm thanh và các mục SandFly như macro do người dùng SandFly tải lên; về các mục, xem [](#profiles-item-directory). **Tập lệnh** > **SandFly directory** liệt kê các tập lệnh theo tên, kèm phiên bản, SandFly đã ký hay chưa, người tải lên, điểm xếp hạng và nội dung mô tả. **Tìm kiếm** tìm tập lệnh theo tên, tác giả, người tải lên hoặc nội dung mô tả; **Show more** tải 50 tập lệnh tiếp theo.
+Thư mục SandFly chứa tập lệnh, chủ đề âm thanh và các mục SandFly như macro do người dùng SandFly tải lên; về các mục, xem [](#profiles-item-directory). **Tập lệnh** > **Thư mục SandFly** liệt kê các tập lệnh trong thư mục, kèm phiên bản, SandFly đã ký hay chưa, người tải lên, danh mục, điểm xếp hạng và nội dung mô tả. **Tìm kiếm** tìm tập lệnh theo tên, tác giả hoặc người tải lên. **Danh mục** liệt kê các tập lệnh của một danh mục, hoặc các tập lệnh không có danh mục. **Sắp xếp theo** sắp xếp danh sách: **Tên, từ A đến Z**, **Tên, từ Z đến A**, **Thêm mới nhất**, **Cập nhật gần đây**, **Xếp hạng cao nhất** hoặc **Tải xuống nhiều nhất**; thứ tự này áp dụng cho mọi danh sách trong thư mục. **Hiển thị thêm** tải 50 mục tiếp theo.
 
 Chọn một tập lệnh, rồi chọn:
 
-- **Install**: tải tập lệnh xuống và mở hộp thoại cài đặt.
-- **Reviews**: liệt kê các bài đánh giá của tập lệnh; xem [](#scripts-directory-reviews).
-- **Report**: gửi lý do đến nhà phát triển SandFly, chẳng hạn như phần mềm độc hại hoặc nội dung không phù hợp với thư mục.
+- **Cài đặt**: tải tập lệnh xuống và mở hộp thoại cài đặt.
+- **Bài đánh giá**: liệt kê các bài đánh giá của tập lệnh; xem [](#scripts-directory-reviews).
+- **Báo cáo**: gửi lý do đến nhà phát triển SandFly, chẳng hạn như phần mềm độc hại hoặc nội dung không phù hợp với thư mục.
 
-Để tải một tập lệnh lên, mở trang của tập lệnh trong **Tập lệnh** và chọn **Upload to the SandFly directory**. Việc tải lên cần có tài khoản SandFly; nếu chưa đăng nhập, SandFly yêu cầu bạn đăng nhập trước. Xem [](#sandfly-account).
+Để tải một tập lệnh lên, mở trang của tập lệnh trong **Tập lệnh** và chọn **Tải lên thư mục SandFly**. Việc tải lên cần có tài khoản SandFly; nếu chưa đăng nhập, SandFly yêu cầu bạn đăng nhập trước. Xem [](#sandfly-account).
 
-Tập lệnh được xác định bằng `id` trong tệp kê khai. Tài khoản đầu tiên tải lên một `id` sở hữu `id` đó; chỉ tài khoản đó mới có thể tải lên phiên bản mới hơn. Mỗi lần tải lên cần có `version` cao hơn các phiên bản trước. Nội dung tải lên giống với một tập lệnh đã có trong thư mục sẽ bị từ chối, ngay cả khi có `id` hoặc tên khác.
+Trước mỗi lần tải lên, SandFly hiển thị thông báo về quyền phân phối. Chỉ tải lên nội dung bạn tạo, hoặc nội dung bạn được phép chia sẻ. Để tải lên, chọn **Đồng ý và tải lên**. Bản tải lên chứa tệp mà SandFly liệt kê là không thuộc sở hữu của người tải lên, chẳng hạn như âm thanh của một trình đọc màn hình khác, sẽ bị từ chối và tài khoản sẽ nhận một cảnh báo.
 
-Trong **Uploads**, **SandFly account** dùng để đăng nhập, đổi tên hiển thị trên nội dung tải lên hoặc đăng xuất. **Your uploads** liệt kê những gì bạn đã tải lên, kèm số lượt tải xuống và điểm xếp hạng; chọn một mục, rồi chọn **Reviews** để đọc các bài đánh giá, hoặc **Delete** để xoá mục đó khỏi thư mục. Các bản đã cài đặt vẫn được giữ lại. **Review notifications** liệt kê thông báo của tài khoản đang đăng nhập; xem [](#scripts-directory-reviews).
+Tập lệnh được xác định bằng `id` trong tệp kê khai. Tài khoản đầu tiên tải lên một `id` sở hữu `id` đó; chỉ tài khoản đó mới có thể tải lên phiên bản mới hơn. Mỗi lần tải lên cần có `version` cao hơn các phiên bản trước. Bản tải lên giống với một tập lệnh đã có trong thư mục sẽ bị từ chối, ngay cả khi có `id` hoặc tên khác.
 
-Nhà phát triển SandFly có thể ký tập lệnh trong thư mục, xoá nội dung tải lên và cấm tài khoản tải lên. Tài khoản bị cấm vẫn dùng được cho Settings sync. Phiên bản mới của một tập lệnh chưa được ký cho đến khi nhà phát triển SandFly ký. Xem [](#scripts-updates).
+Sau khi tải lên một mục không có danh mục, chọn **Chọn danh mục** để xếp mục đó vào một danh mục. Nhà phát triển SandFly quản lý danh sách danh mục và có thể chuyển một bản tải lên sang danh mục khác. Phiên bản mới giữ danh mục của phiên bản trước.
 
-#### Đánh giá trong SandFly directory {#scripts-directory-reviews}
+Trong **Bản tải lên**, **Tài khoản SandFly** dùng để đăng nhập, đổi tên hiển thị trên bản tải lên hoặc đăng xuất. **Bản tải lên của bạn** liệt kê những gì bạn đã tải lên, kèm danh mục, số lượt tải xuống và điểm xếp hạng; chọn một mục, rồi chọn **Bài đánh giá** để đọc các bài đánh giá, **Danh mục** để đổi danh mục, hoặc **Xoá** để xoá mục đó khỏi thư mục. Các bản đã cài đặt vẫn được giữ lại. **Thông báo về bài đánh giá** liệt kê thông báo của tài khoản đang đăng nhập; xem [](#scripts-directory-reviews).
 
-Mọi tập lệnh, giao diện âm thanh và mục trong SandFly directory đều có thể được xếp hạng từ 1 đến 5 sao và đánh giá. Các danh sách hiển thị điểm xếp hạng trung bình và số bài đánh giá của mỗi nội dung tải lên. **Reviews** liệt kê các bài đánh giá của một nội dung tải lên, mới nhất trước, mỗi bài kèm điểm xếp hạng, tác giả, ngày, phiên bản được đánh giá và phản hồi của người tải lên.
+Nhà phát triển SandFly có thể ký tập lệnh trong thư mục, xoá bản tải lên và cấm tài khoản tải lên. Tài khoản bị cấm vẫn dùng được cho **Đồng bộ hoá cài đặt**. Phiên bản mới của một tập lệnh chưa được ký cho đến khi nhà phát triển SandFly ký. Xem [](#scripts-updates).
 
-- **Write a review**: chọn **Rating** và nhập **Review text**, có thể để trống. Bài đánh giá cần có tài khoản SandFly; mỗi tài khoản chỉ có một bài đánh giá cho mỗi nội dung tải lên. Bạn không thể đánh giá nội dung do chính mình tải lên. Sau khi viết, **Your review** được liệt kê đầu tiên.
-- Chọn một bài đánh giá để mở. Chọn lại bài đánh giá để dùng **Edit review** và **Delete review** (bài của bạn), **Respond** (người tải lên mục đó), hoặc **Report**. Trong **Response**, người tải lên chỉnh sửa hoặc xoá phản hồi của mình, còn người khác báo cáo phản hồi đó.
-- Mọi lần chỉnh sửa đều được lưu. **Review revisions** và **Response revisions** liệt kê mọi phiên bản của một bài đánh giá hoặc phản hồi, kèm ngày và điểm xếp hạng; các phiên bản do nhà phát triển SandFly viết có ghi **edited by SandFly**.
+Khi nhà phát triển SandFly xoá, khôi phục, ký hoặc huỷ chữ ký bản tải lên của bạn, bạn nhận được email tại địa chỉ của tài khoản SandFly. **Bản tải lên của bạn** hiển thị lý do xoá.
+
+#### Đánh giá trong thư mục SandFly {#scripts-directory-reviews}
+
+Mọi tập lệnh, chủ đề âm thanh và mục trong thư mục SandFly đều có thể được xếp hạng từ 1 đến 5 sao và đánh giá. Các danh sách hiển thị điểm xếp hạng trung bình và số bài đánh giá của mỗi bản tải lên. **Bài đánh giá** liệt kê các bài đánh giá của một bản tải lên, mới nhất trước, mỗi bài kèm điểm xếp hạng, tác giả, ngày, phiên bản được đánh giá và phản hồi của người tải lên.
+
+- **Viết bài đánh giá**: chọn **Xếp hạng** và nhập **Nội dung đánh giá**, có thể để trống. Bài đánh giá cần có tài khoản SandFly; mỗi tài khoản chỉ có một bài đánh giá cho mỗi bản tải lên. Bạn không thể đánh giá bản do chính mình tải lên. Sau khi viết, **Bài đánh giá của bạn** được liệt kê đầu tiên.
+- Chọn một bài đánh giá để mở. Chọn lại bài đánh giá để dùng **Chỉnh sửa bài đánh giá** và **Xoá bài đánh giá** (bài của bạn), **Phản hồi** (người tải lên mục đó), hoặc **Báo cáo**. Trong mục **Phản hồi**, người tải lên chỉnh sửa hoặc xoá phản hồi của mình, còn người khác báo cáo phản hồi đó.
+- Mọi lần chỉnh sửa đều được lưu. **Các bản sửa đổi bài đánh giá** và **Các bản sửa đổi phản hồi** liệt kê mọi phiên bản của một bài đánh giá hoặc phản hồi, kèm ngày và điểm xếp hạng; các phiên bản do nhà phát triển SandFly viết có ghi **SandFly đã chỉnh sửa**.
 - Khi bạn xoá bài đánh giá hoặc phản hồi, các phiên bản trước của bài đó cũng bị xoá. Phản hồi của một bài đánh giá đã xoá cũng bị xoá theo.
 
-Nhà phát triển SandFly có thể chỉnh sửa và xoá bài đánh giá và phản hồi, cũng như xoá các phiên bản trước của chúng. Bài đánh giá hoặc phản hồi bị SandFly xoá hiển thị với tác giả là **Removed by SandFly** kèm lý do, và không thể chỉnh sửa hoặc viết lại.
+Nhà phát triển SandFly có thể chỉnh sửa và xoá bài đánh giá và phản hồi, cũng như xoá các phiên bản trước của chúng. Bài đánh giá hoặc phản hồi bị SandFly xoá hiển thị với tác giả là **SandFly đã xoá** kèm lý do, và không thể chỉnh sửa hoặc viết lại.
 
-**Review notifications**, trong **Uploads**, liệt kê:
+**Thông báo về bài đánh giá**, trong **Bản tải lên**, liệt kê:
 
-- bài đánh giá mới và đã chỉnh sửa về nội dung bạn tải lên;
+- bài đánh giá mới và đã chỉnh sửa về bản tải lên của bạn;
 - phản hồi mới và đã chỉnh sửa cho bài đánh giá của bạn;
 - các thay đổi nhà phát triển SandFly đã thực hiện với bài đánh giá và phản hồi của bạn, kèm lý do.
 
-Chọn một thông báo để mở bài đánh giá. Khi SandFly đang bật và có tài khoản đăng nhập, SandFly kiểm tra thông báo mới mỗi giờ và hiển thị từng thông báo dưới dạng thông báo Android trong kênh **SandFly directory**; nếu có hơn 5 thông báo cùng lúc, chúng được hiển thị thành một thông báo. Các thông báo có trước khi tài khoản đăng nhập trên điện thoại này được liệt kê nhưng không hiển thị. Mở **Review notifications** sẽ đánh dấu các thông báo là đã đọc.
+Chọn một thông báo để mở bài đánh giá. Khi SandFly đang bật và có tài khoản đăng nhập, SandFly kiểm tra thông báo mới mỗi giờ và hiển thị từng thông báo dưới dạng thông báo Android trong kênh **Thư mục SandFly**; nếu có hơn 5 thông báo cùng lúc, chúng được hiển thị thành một thông báo. Các thông báo có trước khi tài khoản đăng nhập trên điện thoại này được liệt kê nhưng không hiển thị. Mở **Thông báo về bài đánh giá** sẽ đánh dấu các thông báo là đã đọc.
 
 #### Xem lại tập lệnh trước khi cài đặt {#scripts-install-dialog}
 
 Trước khi SandFly cài đặt tập lệnh, hộp thoại cài đặt hiển thị:
 
-- Nguồn gốc của tập lệnh: một tệp, một đường liên kết, một nguồn tập lệnh, SandFly directory, hoặc **Đi kèm với SandFly.**
-- SandFly đã ký tập lệnh hay chưa. SandFly ký các tập lệnh trong kho lưu trữ của chính SandFly, và các tập lệnh trong SandFly directory mà nhà phát triển SandFly đã kiểm tra. Tập lệnh đã ký hiển thị **Đã được SandFly ký.** bất kể nguồn gốc. Các tập lệnh khác hiển thị **Chưa được SandFly ký.** Tập lệnh đã ký nhưng bị thay đổi sau khi ký sẽ cho biết chữ ký không khớp. Tác giả ghi trong tập lệnh là do người viết tự ghi; chỉ chữ ký mới cho biết tập lệnh đến từ SandFly.
+- Nguồn gốc của tập lệnh: một tệp, một đường liên kết, một nguồn tập lệnh, thư mục SandFly, hoặc **Đi kèm với SandFly.**
+- SandFly đã ký tập lệnh hay chưa. SandFly ký các tập lệnh trong kho lưu trữ của chính SandFly, và các tập lệnh trong thư mục SandFly mà nhà phát triển SandFly đã kiểm tra. Tập lệnh đã ký hiển thị **Đã được SandFly ký.** bất kể nguồn gốc. Các tập lệnh khác hiển thị **Chưa được SandFly ký.** Tập lệnh đã ký nhưng bị thay đổi sau khi ký sẽ cho biết chữ ký không khớp. Tác giả ghi trong tập lệnh là do người viết tự ghi; chỉ chữ ký mới cho biết tập lệnh đến từ SandFly.
 - **Tập lệnh này có thể:** các quyền tập lệnh cần. Các quyền được đánh dấu “Chỉ cho phép đối với tập lệnh đáng tin cậy” cho phép tập lệnh truy cập dữ liệu nhạy cảm hoặc toàn bộ SandFly. Xem [](#scripts-permissions).
 - **Tập lệnh này thêm:** các lệnh tập lệnh thêm vào, kèm cử chỉ, phím, mục trình đơn SandFly và chế độ điều khiển chức năng đọc.
 
@@ -107,11 +113,11 @@ Nhập một tập lệnh đã cài đặt sẽ cập nhật tập lệnh đó v
 
 ### Cập nhật tập lệnh {#scripts-updates}
 
-SandFly kiểm tra phiên bản mới hơn của các tập lệnh đã cài đặt trong nguồn của chúng mỗi ngày một lần. Để kiểm tra ngay, chuyển đến **Tập lệnh** > **Kiểm tra bản cập nhật**.
+Khi **Tự động cập nhật tập lệnh** đang bật, SandFly kiểm tra phiên bản mới hơn của các tập lệnh đã cài đặt trong nguồn của chúng mỗi ngày một lần. Để kiểm tra ngay, chuyển đến **Tập lệnh** > **Kiểm tra bản cập nhật**.
 
-Khi **Tự động cập nhật tập lệnh** đang bật, SandFly cài đặt phiên bản mới hơn mà không hỏi khi phiên bản đó có cùng tác giả, không cần quyền mới, được tạo cho phiên bản SandFly này và đến từ nguồn của tập lệnh. Phiên bản mới hơn từ kho lưu trữ SandFly hoặc SandFly directory chỉ được cài đặt mà không hỏi nếu SandFly đã ký, và khi đó có thể có tác giả khác.
+Khi **Tự động cập nhật tập lệnh** đang bật, SandFly cài đặt phiên bản mới hơn mà không hỏi khi phiên bản đó có cùng tác giả, không cần quyền mới, được tạo cho phiên bản SandFly này và đến từ nguồn của tập lệnh. Phiên bản mới hơn từ kho lưu trữ SandFly hoặc thư mục SandFly chỉ được cài đặt mà không hỏi nếu SandFly đã ký, và khi đó có thể có tác giả khác.
 
-Các tập lệnh đã cài đặt từ kho lưu trữ SandFly được cập nhật từ SandFly directory khi thư mục có một tập lệnh cùng ID đã được SandFly ký. Các tập lệnh SandFly đã phát hành được người khác duy trì ở đó. **Tự động cập nhật tập lệnh** mặc định bật.
+Các tập lệnh đã cài đặt từ kho lưu trữ SandFly được cập nhật từ thư mục SandFly khi thư mục có một tập lệnh cùng ID đã được SandFly ký. Các tập lệnh SandFly đã phát hành được người khác duy trì ở đó. **Tự động cập nhật tập lệnh** mặc định bật.
 
 Các phiên bản mới hơn khác được liệt kê trong **Bản cập nhật** trên màn hình **Tập lệnh**. Chọn một phiên bản để mở hộp thoại cài đặt.
 
@@ -126,6 +132,7 @@ Chuyển đến **Tập lệnh** và chọn tập lệnh. Trang của tập lệ
 - **Chỉnh sửa mã**: thay đổi mã của tập lệnh. Không hiển thị với các tập lệnh tạo trong trình tạo tập lệnh. Xem [](#scripts-code).
 - **Chỉnh sửa trong trình tạo tập lệnh**, cho tập lệnh tạo trong trình tạo tập lệnh, hoặc **Sao chép vào trình tạo tập lệnh** cho các tập lệnh khác. Xem [](#scripts-builder-manage).
 - **Thay đổi bằng SandFly Pro**: hiển thị cho tập lệnh tạo trong trình tạo tập lệnh, khi có SandFly Pro. Xem [](#scripts-builder-pro).
+- **Chia sẻ**: gửi tệp tập lệnh đến ứng dụng khác qua trang chia sẻ của Android: một tệp `.lua`, hoặc một tệp `.zip` đối với tập lệnh gồm nhiều tệp. Tệp này được cài đặt bằng **Nhập tập lệnh**.
 - **Khả năng tương thích**: hiển thị khi tập lệnh được tạo cho một phiên bản SandFly khác.
 - **Mở trang chủ**: mở trang web của tập lệnh, sau khi bạn xác nhận địa chỉ.
 - **Cài đặt**: các chế độ cài đặt của tập lệnh, nếu có. Chế độ cài đặt dạng lệnh mở danh sách các lệnh dùng cho cử chỉ, có chức năng tìm kiếm, với các lựa chọn riêng của tập lệnh ở đầu.
@@ -133,7 +140,7 @@ Chuyển đến **Tập lệnh** và chọn tập lệnh. Trang của tập lệ
 - **Lệnh**: các lệnh của tập lệnh, kèm cử chỉ và phím. Xem [](#scripts-commands).
 - **Chạy sớm hơn** và **Chạy muộn hơn**: thứ tự của các tập lệnh thay đổi cùng một lời nói. Tập lệnh ứng dụng chạy trước.
 - **Nhật ký**: đầu ra và lỗi của tập lệnh từ khi SandFly khởi động. Xem [](#scripts-log).
-- **Xoá dữ liệu đã lưu**: xoá dữ liệu tập lệnh đã lưu.
+- **Xoá dữ liệu đã lưu**: xoá dữ liệu tập lệnh đã lưu, sau khi bạn xác nhận.
 - **Xoá**: xoá tập lệnh, cùng mã, dữ liệu và chế độ cài đặt, sau khi bạn xác nhận.
 
 #### Xem và chỉnh sửa mã của tập lệnh {#scripts-code}
@@ -166,14 +173,17 @@ Các quyền:
 - **Quay lại hoặc về màn hình chính, mở thông báo, liệt kê và mở ứng dụng, mở phần cài đặt và đường liên kết, gửi intent đến ứng dụng, thay đổi âm lượng, chế độ chuông và các cài đặt thiết bị như Wi-Fi và đèn pin, điều khiển nội dung nghe nhìn, đặt bộ hẹn giờ và báo thức, bắt đầu cuộc gọi và tin nhắn**
 - **Đọc và thay đổi thông báo được đọc to**
 - **Xem mọi hoạt động trong mọi ứng dụng, kể cả nội dung nhập**
-- **Hiện hộp thoại trên mọi ứng dụng**
+- **Hiện hộp thoại trên mọi ứng dụng**: tập lệnh cũng có thể mở cửa sổ riêng, với tên của tập lệnh trong danh sách ứng dụng gần đây.
+- **Đọc, thay đổi và xóa tệp trong bộ nhớ dùng chung**: lần đầu bạn dùng một phần của tập lệnh cần quyền này, một hộp thoại hiển thị “Tập lệnh này cần “Quyền truy cập vào tất cả tệp” cho SandFly.” Chọn **Mở phần cài đặt**, rồi bật Quyền truy cập vào tất cả tệp cho SandFly trong phần cài đặt Android. Các tập lệnh chạy mã Java cũng nhận quyền truy cập này, và hộp thoại liệt kê các tập lệnh đó. Thư mục của các ứng dụng không được tính. Cần Android 11 trở lên.
 - **Chạy mã Java với toàn bộ quyền truy cập của SandFly, trong mọi ứng dụng**: không quyền nào khác giới hạn tập lệnh có quyền này.
 
-Chỉ cho phép các quyền về Internet, bảng nhớ tạm, mật khẩu, thao tác hệ thống, thông báo, mọi hoạt động, hộp thoại và mã Java đối với tập lệnh của những người bạn tin tưởng.
+Chỉ cho phép các quyền về Internet, bảng nhớ tạm, mật khẩu, thao tác hệ thống, thông báo, mọi hoạt động, hộp thoại, bộ nhớ dùng chung và mã Java đối với tập lệnh của những người bạn tin tưởng.
 
 #### Lệnh của tập lệnh {#scripts-commands}
 
-Tập lệnh có thể thêm lệnh, mà bạn có thể chạy bằng cử chỉ, phím tắt, trình đơn SandFly hoặc chế độ điều khiển chức năng đọc. Lệnh của các tập lệnh đã cài đặt cũng có trong nhóm **Tập lệnh** của **Lệnh**, với tên dạng “Tên tập lệnh: lệnh”, nơi bạn có thể gán chúng như các lệnh khác. Xem [](#commands).
+Tập lệnh có thể thêm lệnh, mà bạn có thể chạy bằng cử chỉ, phím tắt, trình đơn SandFly hoặc chế độ điều khiển chức năng đọc. Lệnh của các tập lệnh đã cài đặt cũng có trong nhóm **Tập lệnh** của **Lệnh**, nơi bạn có thể gán chúng như các lệnh khác. Xem [](#commands). Các danh sách lệnh, chẳng hạn như danh sách cho một cử chỉ, **Cử chỉ trong ứng dụng**, phím tắt, trình đơn, macro và lệnh thoại, hiển thị các tập lệnh trong **Tập lệnh**, mỗi tập lệnh kèm các lệnh của nó. Ở những nơi khác, chẳng hạn như trong lệnh mà một cử chỉ chạy và trong kết quả tìm kiếm, lệnh của tập lệnh có tên dạng “Tên tập lệnh: lệnh”.
+
+Tập lệnh cũng có thể thêm chế độ điều khiển chức năng đọc liệt kê các thao tác cho mục đang có tiêu điểm, chẳng hạn như các nút điều khiển phát cho tin nhắn thoại. **Chế độ điều khiển chức năng đọc** liệt kê các chế độ này trong **Tập lệnh**, nơi bạn có thể thêm, xoá và di chuyển chúng. Xem [](#commands-reading-control-groups).
 
 Để thay đổi cử chỉ và phím của một lệnh tập lệnh:
 
@@ -185,7 +195,7 @@ Tập lệnh có thể thêm lệnh, mà bạn có thể chạy bằng cử ch�
    - **Nhập phím**: nhập các phím như `sf+shift+n`, `sf+t`, `s` hoặc `shift+n`.
    - **Khôi phục mặc định**: khôi phục cử chỉ và phím của tập lệnh. Hiển thị sau khi bạn thay đổi chúng.
 
-Khi tập lệnh chạy, cử chỉ và phím của tập lệnh được ưu tiên hơn cử chỉ và phím của SandFly. Một số tập lệnh chỉ tải khi chạy một lệnh; lệnh của các tập lệnh đó chỉ có trong **Lệnh**. Nếu bạn chạy lệnh của một tập lệnh không chạy trên màn hình hiện tại, SandFly đọc “Tập lệnh không chạy trên màn hình này”.
+Khi tập lệnh chạy, phím của tập lệnh được ưu tiên hơn phím của SandFly, và cử chỉ của tập lệnh được ưu tiên hơn cử chỉ của SandFly theo thứ tự trong **Cử chỉ** > **Thứ tự cử chỉ**; xem [](#gestures-order). Một số tập lệnh chỉ tải khi chạy một lệnh; lệnh của các tập lệnh đó chỉ có trong **Lệnh**. Nếu bạn chạy lệnh của một tập lệnh không chạy trên màn hình hiện tại, SandFly đọc “Tập lệnh không chạy trên màn hình này”.
 
 #### Nhật ký và lỗi của tập lệnh {#scripts-log}
 
@@ -243,9 +253,13 @@ Quy tắc nêu tên một mục và thay đổi mục đó. Chọn **Thêm quy t
 Để ghi một thao tác:
 
 1. Trong **Thao tác**, chọn **Ghi một thao tác**. Ứng dụng của tập lệnh mở ra.
-2. Nhấn hoặc nhấn giữ các mục, bằng SandFly hoặc bằng cách chạm.
+2. Nhấn hoặc nhấn giữ mục mà quy tắc nêu tên, rồi từng mục sau đó, chẳng hạn như các mục của một trình đơn mở ra, bằng SandFly hoặc bằng cách chạm. Các lệnh trong **Thao tác trên hệ thống** mà bạn chạy bằng cử chỉ, phím hoặc trình đơn SandFly, chẳng hạn như **Cài đặt nhanh**, **Thông báo**, **Quay lại** và **Màn hình chính**, cũng là các bước.
 3. Mở thông báo **Đang ghi thao tác**.
 4. Chọn **Lưu**, hoặc **Ghi lại lần nữa**.
+
+Các lần nhấn và lệnh trước lần nhấn vào mục của quy tắc không được ghi; khi mục của quy tắc không được nhấn, quá trình ghi kết thúc với **Chưa ghi bước nào**. Khi mục của quy tắc có trên màn hình nhưng không nhấn được, chẳng hạn như một biểu tượng trên thanh trạng thái, quá trình ghi bắt đầu từ lệnh hoặc lần nhấn đầu tiên. Các lần nhấn trong SandFly, giao diện người dùng hệ thống và ứng dụng màn hình chính cũng không được ghi, trừ khi mục của quy tắc nằm trong một trong số đó, và lần nhấn vào thông báo **Đang ghi thao tác** không bao giờ được ghi. Các lần nhấn trong giao diện người dùng hệ thống được ghi sau một lệnh mở ngăn thông báo hoặc Cài đặt nhanh, nên một thao tác có thể mở Cài đặt nhanh và nhấn vào một ô. Các lần nhấn trong ứng dụng khác, chẳng hạn như trang chia sẻ, được ghi. Lần nhấn vào một mục không có ID hoặc nhãn không được ghi, vì thao tác không thể tìm lại mục đó; khi đó, các bước đã ghi kết thúc bằng một ghi chú. Các lệnh mở ngăn thông báo, Cài đặt nhanh, ứng dụng gần đây hoặc tất cả ứng dụng ở cuối quá trình ghi không được giữ, vì đó là cách kết thúc quá trình ghi, và **Quay lại** chạy ngay trước khi quá trình ghi kết thúc cũng vậy. Trước khi quá trình ghi bắt đầu, các lệnh chạy trên màn hình SandFly, chẳng hạn như **Màn hình chính** để rời khỏi SandFly, không bắt đầu quá trình ghi, trừ các lệnh mở ngăn thông báo hoặc Cài đặt nhanh. **Khởi động lại điện thoại**, **Tắt điện thoại** và các thao tác hệ thống mở một cửa sổ SandFly không được ghi.
+
+Khi một thao tác chạy, mỗi bước chờ mục của bước đó tối đa 2 giây, và một bước sau một lệnh chờ tối đa 3 giây. Một bước nhấn vào mục nằm bên trong mục của quy tắc sẽ tìm trên toàn màn hình khi mục của quy tắc không còn nữa, như sau một bước đã mở màn hình khác. Khi một bước không tìm thấy mục, thao tác dừng và phát một âm thanh, Quay lại đóng những gì các bước trước đã mở, và nhật ký của tập lệnh nêu tên bước đó.
 
 Khi quy tắc nêu tên mục bạn đã kiểm tra, nhóm **Mục đã kiểm tra** có **Đọc như một mục, với các nút của mục làm thao tác** và **Chọn nội dung được đọc**, liệt kê các phần SandFly đọc cho mục: các phần bỏ chọn bị xoá khỏi mọi mục tương tự. **Quy tắc cho** chọn quy tắc nêu tên **Mỗi hàng giống hàng chứa mục này** hay **Mỗi mục giống mục đã kiểm tra**.
 
@@ -257,7 +271,7 @@ Khi quy tắc nêu tên mục bạn đã kiểm tra, nhóm **Mục đã kiểm t
 
 - **Các bước**: các bước lệnh chạy, tạo trong cùng trình chỉnh sửa với các bước của macro. Xem [](#macros).
 - **Cử chỉ và phím tắt**: gán lệnh trên điện thoại này. Xem [](#scripts-commands).
-- **Mặc định khi chia sẻ**: cử chỉ, phím, **Trong trình đơn SandFly** và **Dưới dạng chế độ điều khiển chức năng đọc** mà lệnh có ở nơi tập lệnh được cài đặt.
+- **Mặc định khi chia sẻ**: cử chỉ, phím, **Trong trình đơn SandFly** và **Dưới dạng chế độ điều khiển chức năng đọc** mà lệnh có ở nơi tập lệnh được cài đặt. **Thực hiện cử chỉ**, ở đầu danh sách **Cử chỉ**, chọn cử chỉ bạn thực hiện; xem [](#gestures-perform).
 - **Đổi tên** và **Xoá**.
 
 #### Trình kích hoạt {#scripts-builder-triggers}
@@ -271,8 +285,11 @@ Khi quy tắc nêu tên mục bạn đã kiểm tra, nhóm **Mục đã kiểm t
 - **Khi văn bản thay đổi**, **Khi màn hình thay đổi**, **Khi một danh sách cuộn**, **Khi con trỏ di chuyển**, **Khi một mục được nhấp**, **Khi một mục được nhấn giữ** và **Khi một trường chỉnh sửa nhận tiêu điểm nhập**, cho mọi mục hoặc một mục
 - **Sau mỗi số phút nhất định** và **Hằng ngày vào một thời điểm**
 - **Khi nhấn một chế độ cài đặt dạng nút**
+- **Khi một thiết bị âm thanh kết nối** và **Khi một thiết bị âm thanh ngắt kết nối**, với **Tên thiết bị**, một văn bản có trong tên của thiết bị, hoặc để trống cho mọi thiết bị. Các bước có các giá trị `{audio.device}`, `{audio.type}` và `{audio.connected}`, như trong [](#macros-audio-devices).
 
-Trình kích hoạt theo thời gian chỉ chạy khi tập lệnh đang chạy.
+Trình kích hoạt theo thời gian và trình kích hoạt thiết bị âm thanh chỉ chạy khi tập lệnh đang chạy. Để chạy các trình kích hoạt này khi tắt màn hình, bật **Tiếp tục chạy khi tắt màn hình** trong **Giới thiệu**, rồi trên trang của tập lệnh.
+
+Trình kích hoạt không chạy khi một macro đang chạy, chẳng hạn như một lệnh có bước đầu tiên đã mở cửa sổ hoặc di chuyển tiêu điểm. Lệnh hoặc chế độ cài đặt dạng nút dừng macro đang chạy.
 
 #### Thay đổi lời nói {#scripts-builder-speech}
 
@@ -297,13 +314,13 @@ Trình kích hoạt theo thời gian chỉ chạy khi tập lệnh đang chạy.
 
 Khi có SandFly Pro, **Tạo tập lệnh bằng SandFly Pro**, trên màn hình **Tập lệnh**, viết tập lệnh theo nội dung bạn mô tả về chức năng của tập lệnh. **Thay đổi bằng SandFly Pro**, trên trang của một tập lệnh đã tạo và trong trình tạo tập lệnh, thay đổi tập lệnh. SandFly Pro đọc màn hình đang hiển thị và kiểm thử tập lệnh. Trong thông báo của mình, SandFly Pro hiển thị yêu cầu mở màn hình khác hoặc thử các phần của tập lệnh; chọn **Xong** hoặc **Trả lời** tại đó khi bạn đã thực hiện.
 
-Sau đó, tập lệnh mở trong trình tạo tập lệnh trong **Do SandFly Pro viết**, kèm bản tóm tắt, **Chấp nhận**, **Yêu cầu thay đổi** và **Huỷ**. Cho đến khi bạn chấp nhận, tập lệnh chạy mà không có quyền Internet và quyền mã Java. Tạo tập lệnh dùng nhiều hạn mức sử dụng hằng tháng của SandFly Pro hơn nhiều so với các tác vụ khác. Xem [](#pro-scripts).
+Sau đó, tập lệnh mở trong trình tạo tập lệnh trong **Do SandFly Pro viết**, kèm bản tóm tắt, **Chấp nhận**, **Yêu cầu thay đổi** và **Huỷ**. Cho đến khi bạn chấp nhận, tập lệnh chạy mà không có quyền Internet, quyền bộ nhớ dùng chung và quyền mã Java. Tạo tập lệnh dùng nhiều hạn mức sử dụng hằng tháng của SandFly Pro hơn nhiều so với các tác vụ khác. Xem [](#pro-scripts).
 
 ### Kiểm tra mục {#scripts-inspect}
 
 Các lệnh này hiển thị các chi tiết mà tập lệnh và macro dùng để nêu tên mục. Các lệnh nằm trong nhóm lệnh **Chế độ cài đặt cho nhà phát triển**, mặc định chưa được gán, và có thể thêm vào trình đơn SandFly. Xem [](#commands).
 
-- **Kiểm tra mục đang có tiêu điểm**: mở cửa sổ **Chi tiết mục** cho mục có tiêu điểm, với **Văn bản**, **Loại mục**, **Mục bên trong**, **Chi tiết cho tập lệnh** và **Ứng dụng**. Nhấn đúp vào một dòng để sao chép giá trị của dòng đó. **Sao chép tất cả** sao chép mọi chi tiết. **Thêm quy tắc cho mục này** thêm quy tắc cho mục vào một tập lệnh đã tạo, hoặc vào một tập lệnh mới cho ứng dụng của mục, rồi mở quy tắc đó.
+- **Kiểm tra mục đang có tiêu điểm**: mở cửa sổ **Chi tiết mục** cho mục có tiêu điểm, với **Văn bản**, **Loại mục**, **Mục bên trong**, **Chi tiết cho tập lệnh**, **Thuộc tính** và **Ứng dụng**. Nhấn đúp vào một dòng để sao chép giá trị của dòng đó. **Sao chép tất cả** sao chép mọi chi tiết. **Thêm quy tắc cho mục này** thêm quy tắc cho mục vào một tập lệnh đã tạo, hoặc vào một tập lệnh mới cho ứng dụng của mục, rồi mở quy tắc đó.
 - **Sao chép chi tiết mục**: sao chép cùng các chi tiết đó dưới dạng văn bản, và đọc “Đã sao chép chi tiết mục”.
 - **Sao chép cây màn hình**: sao chép mọi mục trên màn hình dưới dạng văn bản, mỗi mục một dòng, và đọc số mục đã sao chép.
 
@@ -311,7 +328,9 @@ SandFly đọc “Không có mục nào có tiêu điểm” khi không có mụ
 
 ### Nhãn tùy chỉnh {#scripts-labels}
 
-Nhãn tùy chỉnh thay thế tên của một mục, chẳng hạn như một nút chưa được gắn nhãn trong ứng dụng. SandFly đọc nhãn mỗi khi đọc mục đó. Bạn có thể gắn nhãn cho các mục có ID tài nguyên trong ứng dụng.
+Nhãn tùy chỉnh thay thế tên của một mục, chẳng hạn như một nút chưa được gắn nhãn trong ứng dụng. SandFly đọc nhãn mỗi khi đọc mục đó. Bạn có thể gắn nhãn cho các mục có ID tài nguyên trong ứng dụng, và các nút điều khiển chưa được gắn nhãn không có ID tài nguyên.
+
+Nhãn cho một nút điều khiển không có ID tài nguyên được lưu theo vị trí của nút điều khiển: đường dẫn từ mục gần nhất phía trên nút điều khiển có ID tài nguyên, hoặc từ đầu cửa sổ, kèm loại của từng mục trên đường dẫn và vị trí của mục đó giữa các mục cùng loại. Hộp thoại **Thêm nhãn** hiển thị vị trí này. SandFly chỉ đọc nhãn như vậy khi nút điều khiển không có văn bản riêng. Nhãn không còn được đọc khi ứng dụng thay đổi các mục giữa nút điều khiển và mục đó, và được đọc cho một nút điều khiển khác khi ứng dụng thêm hoặc xoá các mục cùng loại trước nút điều khiển, hoặc hiển thị một nút điều khiển khác ở cùng vị trí. Không thể gắn nhãn theo cách này cho các nút điều khiển trong trang web.
 
 #### Thêm hoặc chỉnh sửa nhãn {#scripts-labels-add}
 

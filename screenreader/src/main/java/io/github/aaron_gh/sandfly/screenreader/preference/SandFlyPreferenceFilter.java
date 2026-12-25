@@ -51,6 +51,7 @@ public class SandFlyPreferenceFilter {
     HIDDEN_ON_TV,
     HIDDEN_ON_TV_NO_KEYBOARD,
     HIDDEN_ON_WATCH,
+    SHOWN_ON_WATCH_ONLY,
     HIDDEN_NO_VIBRATION,
     HIDDEN_SETUP,
     HIDE_NO_PROXIMITY_SENSOR,
@@ -92,6 +93,8 @@ public class SandFlyPreferenceFilter {
   private static final int HIDDEN_ON_TV_NO_KEYBOARD = 0x80;
   /** Flag to hide preference on watch. */
   private static final int HIDDEN_ON_WATCH = 0x08;
+  /** Flag to hide preference on everything but a watch. */
+  private static final int SHOWN_ON_WATCH_ONLY = 0x01;
   /** Flag to hide preference if the device doesn't support vibration. */
   private static final int HIDDEN_NO_VIBRATION = 0x10;
   /** Flag to hide preference during device setup. */
@@ -290,12 +293,12 @@ public class SandFlyPreferenceFilter {
     RESUME_VOLUME_KEY(R.string.pref_resume_volume_key_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
     // Pausing is turned off on TVs too: the volume keys often go to the TV or a soundbar, and there
     // is no notification shade to resume from.
-    CUSTOM_MENUS(R.string.pref_custom_menus_key, HIDDEN_ON_WATCH),
-    CUSTOM_READING_CONTROLS(R.string.pref_custom_reading_controls_key, HIDDEN_ON_WATCH),
-    MACROS(R.string.pref_macros_key, HIDDEN_ON_WATCH),
-    VOICE_COMMANDS_SCREEN(R.string.pref_voice_commands_screen_key, HIDDEN_ON_WATCH),
     PAUSE_SANDFLY_MENU_ITEM(
         R.string.pref_show_context_menu_pause_backtalk_setting_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
+    // Telling time on or off, a command of watches only.
+    SANDFLY_MENU_TELLING_TIME(
+        R.string.pref_show_context_menu_control_telling_time_setting_key, SHOWN_ON_WATCH_ONLY),
+    READING_CONTROL_TELLING_TIME(R.string.pref_selector_control_telling_time, SHOWN_ON_WATCH_ONLY),
     // A TV has no touchscreen for direct touch, and no gesture for the status readout.
     DIRECT_TOUCH(R.string.pref_direct_touch_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
     DOUBLE_TAP_TAPS(R.string.pref_double_tap_taps_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
@@ -809,6 +812,10 @@ public class SandFlyPreferenceFilter {
     }
 
     if (hasFlag(pref.get(), HIDDEN_ON_WATCH) && FormFactorUtils.isAndroidWear()) {
+      return true;
+    }
+
+    if (hasFlag(pref.get(), SHOWN_ON_WATCH_ONLY) && !FormFactorUtils.isAndroidWear()) {
       return true;
     }
 

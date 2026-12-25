@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Vis alltid denne meldingen når teksting er tilgjengelig</string>
   <string name="bd_usb_connect_dialog_title">Leselisten er koblet til via USB</string>
   <string name="bd_usb_connect_dialog_message">Leselisten lades av batteriet i %s.\n\nHvis du må bytte til Bluetooth, kobler du fra USB eller USB-huben og går til SandFly-innstillinger &gt; Leselist.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">nettbrett</string>
   <string name="bd_battery_low_dialog_title">%s – lavt batterinivå</string>
   <string name="bd_battery_low_dialog_message">Batteriet til %s lader leselisten.\n\nGjør dette for å spare batteri:\n\n
     1. Gå til innstillingene for leselisten.\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Punktskriftsutdata på skjermen: av</string>
     <string name="pref_secondary_output_code_title">Sekundær punktskriftstabell</string>
     <string name="pref_secondary_output_code_none">Ingen</string>
+    <string name="bd_preference_key_learning_mode_title">Øv på kommandoer for leselisten</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Lær kommandoene som er tilgjengelige på leselisten</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Koble til en leselist for å lære kommandoer</string>
+    <string name="bd_learning_mode_instructions">Trykk på en tast på leselisten for å lære hva den gjør. Trykk på Ctrl og W eller Esc for å avslutte.</string>
+    <string name="bd_learning_mode_outro_message">Avslutter læringsmodus</string>
+    <string name="bd_learning_mode_no_display_found">Fant ingen leselist. Avslutter læringsmodus. Koble til en leselist og start læringsmodus på nytt.</string>
+    <string name="display_access_channel">Apper som bruker leselisten</string>
+    <string name="display_access_ask_title">Vil du la <xliff:g id="app" example="LinDeck">%1$s</xliff:g> bruke leselisten?</string>
+    <string name="display_access_ask_text">SandFly beholder leselisten til du tillater det.</string>
+    <string name="display_access_warning">Mens <xliff:g id="app" example="LinDeck">%1$s</xliff:g> bruker leselisten, mottar appen alle tastetrykk på leselisten, også det du skriver, og viser det den velger i cellene. SandFly bruker ikke leselisten da. Tillat bare apper du stoler på.</string>
+    <string name="display_access_allow">Tillat</string>
+    <string name="display_access_deny">Ikke tillat</string>
+    <string name="display_access_apps_title">Apper som bruker leselisten</string>
+    <string name="display_access_apps_summary">Apper du tillater, kan bruke leselisten med sin egen BRLTTY. Mens en app gjør det, bruker ikke SandFly leselisten, og appen mottar alle tastetrykk på den.</string>
+    <string name="display_access_apps_none">Ingen apper kan bruke leselisten.</string>
+    <string name="pref_bd_math_code_title">Punktskriftkode for matematikk</string>
+    <string name="pref_bd_latex_as_math_title">Vis LaTeX som matematikk</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB teknisk</string>
+    <string name="pref_bd_following_items_title">Vis påfølgende elementer på leselister med flere linjer</string>
+    <string name="pref_bd_graphic_area_title">Grafisk område på Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Tekst</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Bilde av elementet i fokus</string>
 </resources>

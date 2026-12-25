@@ -413,4 +413,5 @@
     <string name="notification_stream_notification">അറിയിപ്പ് വോളിയം</string>
     <string name="notification_stream_alarm">അലാറം വോളിയം</string>
     <string name="notification_history_tile_label">അറിയിപ്പ് ചരിത്രം</string>
+    <string name="notification_summary_lock_screen_title">സ്ക്രീൻ ഓണാകുമ്പോൾ ലോക്ക് സ്ക്രീൻ അറിയിപ്പുകൾ വായിക്കുക</string>
 </resources>

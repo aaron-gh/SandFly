@@ -173,4 +173,6 @@
     <string name="bk_gesture_previous_field_suggestion">ការណែនាំបំពេញស្វ័យប្រវត្តិមុន</string>
     <string name="bk_gesture_next_field_suggestion">ការណែនាំបំពេញស្វ័យប្រវត្តិបន្ទាប់</string>
     <string name="bk_gesture_choose_field_suggestion">ជ្រើសការណែនាំបំពេញស្វ័យប្រវត្តិ</string>
+    <string name="code_user_facing_name_georgian">ហ្សកហ្ស៊ី</string>
+    <string name="braille_imported_tables_title">តារាងដែលបាននាំចូល</string>
 </resources>

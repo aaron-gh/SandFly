@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">ಸ್ಕ್ರೀನ್ ತೋರಿಸಲಾಗಿದೆ</string>
     <string name="individual_sound_full_charge">ಪೂರ್ಣ ಚಾರ್ಜ್</string>
     <string name="individual_sound_emoji">ಎಮೋಜಿ</string>
+    <string name="individual_sound_unlock">ಅನ್‌ಲಾಕ್</string>
+    <string name="individual_vibration_braille_space_or_cursor">ಬ್ರೈಲ್ ಕೀಬೋರ್ಡ್: ಸ್ಪೇಸ್ ಅಥವಾ ಕರ್ಸರ್ ಸರಿಸುವಿಕೆ</string>
+    <string name="individual_vibration_braille_delete">ಬ್ರೈಲ್ ಕೀಬೋರ್ಡ್: ಅಕ್ಷರ ಅಳಿಸುವಿಕೆ</string>
 </resources>

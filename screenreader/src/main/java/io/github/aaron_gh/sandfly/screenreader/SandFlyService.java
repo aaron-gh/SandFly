@@ -236,6 +236,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.ItemGestures;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
 import io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardExploration;
 import io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardHover;
+import io.github.aaron_gh.sandfly.screenreader.gesture.OtherTouchServices;
 import io.github.aaron_gh.sandfly.screenreader.gesture.PowerCommands;
 import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SidewaysSwipe;
@@ -995,6 +996,7 @@ public class SandFlyService extends AccessibilityServiceCompat
 
   private @Nullable SpeechCacheController speechCacheController;
   private @Nullable Boolean useServiceGestureDetection;
+  private @Nullable OtherTouchServices otherTouchServices;
   private LanguageActor languageActor;
   // In general, volume key should work as pass through mode, unless the touch interaction is
   // ongoing or in continuous reading mode. isTouchInteracting denotes the occurrence of key
@@ -1232,6 +1234,7 @@ public class SandFlyService extends AccessibilityServiceCompat
       eventLatencyLogger.destroy();
     }
 
+    stopOtherTouchServices();
     if (shouldUseSandFlyGestureDetection()) {
       unregisterGestureDetection();
     }
@@ -1255,6 +1258,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     AutomaticTranslation.stop();
     WordLanguageGuesser.stop();
     EventSounds.setPlayer(null);
+    SoundOrSpeech.setPlayable(null);
 
     if (keyboardWindowSounds != null) {
       keyboardWindowSounds.shutdown();
@@ -3462,6 +3466,10 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (shouldUseSandFlyGestureDetection()) {
       registerGestureDetection();
       setSupportClickableLinks(true);
+      if (VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && otherTouchServices == null) {
+        otherTouchServices = new OtherTouchServices(this, this::onOtherTouchServiceOff);
+        otherTouchServices.start();
+      }
     }
 
     Intent intent = new Intent(INTENT_SANDFLY_ENABLED);
@@ -3613,6 +3621,9 @@ public class SandFlyService extends AccessibilityServiceCompat
     accessibilityEventProcessor = new AccessibilityEventProcessor(this, displayMonitor);
     feedbackController = new FeedbackController(this);
     feedbackController.setSoundHaptics(SoundVibrations.patternIds(this));
+    // Play sound announcements are spoken when their sound doesn't play.
+    SoundOrSpeech.setPlayable(
+        soundId -> feedbackController == null || feedbackController.canPlaySound(soundId));
     // Event sounds that SandFly plays outside the compositor, such as typing and Speech off.
     EventSounds.setPlayer(
         soundId -> {
@@ -5256,7 +5267,9 @@ public class SandFlyService extends AccessibilityServiceCompat
       inputMethodMonitor.onSuspendInfrastructure();
     }
 
-    dimScreenController.suspend();
+    // Turning off: a plain suspend would clear the mark that turns Hide screen off at the next
+    // start when the phone turned SandFly off right after the screen was hidden.
+    dimScreenController.suspendForTurnOff();
 
     interruptAllFeedback(/* stopTtsSpeechCompletely */ false);
 
@@ -5751,8 +5764,8 @@ public class SandFlyService extends AccessibilityServiceCompat
             R.string.pref_window_names_on_app_change_key,
             R.bool.pref_window_names_on_app_change_default));
     AppSpeechFilter.load(this, prefs);
-    ScreenFeedbackManager.setKeyboardShownOrHiddenSpoken(
-        SoundOrSpeech.KEYBOARD_SHOWN_HIDDEN.speaks(prefs));
+    ScreenFeedbackManager.setKeyboardShownOrHidden(
+        SoundOrSpeech.KEYBOARD_SHOWN_HIDDEN.read(prefs));
     ScreenFeedbackManager.setKeyboardShownInterrupts(
         getBooleanPref(
             R.string.pref_keyboard_shown_interrupts_key,
@@ -6276,7 +6289,11 @@ public class SandFlyService extends AccessibilityServiceCompat
       globalVariables.setUsageHintEnabled(speakUsageHints);
 
       // Update preferences: Speak Actions available, and when the Actions available sound plays.
-      globalVariables.setSpeakActionsAvailable(ActionsAvailable.isSpoken(prefs));
+      // Spoken also when the sound doesn't play; after the feedback controller's settings above.
+      globalVariables.setSpeakActionsAvailable(
+          ActionsAvailable.isSpoken(prefs)
+              || (ActionsAvailable.isSoundOn(prefs)
+                  && !SoundOrSpeech.soundPlays(R.raw.actions_available)));
       globalVariables.setActionsSoundOn(ActionsAvailable.isSoundOn(prefs));
       globalVariables.setActionsSoundAfterSpeech(ActionsAvailable.isSoundAfterSpeech(prefs));
 
@@ -6731,6 +6748,7 @@ public class SandFlyService extends AccessibilityServiceCompat
   private boolean releaseTouchHandling() {
     // Android returns no service info once it has disconnected the service.
     boolean connected = getServiceInfo() != null;
+    stopOtherTouchServices();
     if (shouldUseSandFlyGestureDetection()) {
       unregisterGestureDetection();
     }
@@ -6802,7 +6820,8 @@ public class SandFlyService extends AccessibilityServiceCompat
             || getString(R.string.sandfly_off_timestamp).equals(key)
             || PREF_HAS_TRAINING_FINISHED.equals(key)
             || PREF_HAS_ONBOARDING_FINISHED.equals(key)
-            || DirectTouchSettings.PREF_SEEN.equals(key)) {
+            || DirectTouchSettings.PREF_SEEN.equals(key)
+            || SelectorController.isCurrentSettingKey(this, key)) {
           return;
         }
         // Settings profiles write many settings at once, and reload them once afterwards.
@@ -6963,6 +6982,18 @@ public class SandFlyService extends AccessibilityServiceCompat
       return false;
     }
     gestureController.performAction(value, EVENT_ID_UNTRACKED);
+    return true;
+  }
+
+  /**
+   * Runs the command saved as {@code value}, with Copy and Add to clipboard copying {@code target}
+   * rather than the item focused now.
+   */
+  public boolean performCommandOn(String value, @Nullable AccessibilityNodeInfoCompat target) {
+    if (gestureController == null) {
+      return false;
+    }
+    gestureController.performActionOn(value, target, EVENT_ID_UNTRACKED);
     return true;
   }
 
@@ -7338,6 +7369,26 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (isServiceActive() && shouldUseSandFlyGestureDetection()) {
       unregisterGestureDetection();
       registerGestureDetection();
+    }
+  }
+
+  /**
+   * Sets up gesture detection again after another service that explores by touch turned off: its
+   * release of gesture detection leaves Android detecting gestures, so gestures that only SandFly
+   * detects stop working.
+   */
+  private void onOtherTouchServiceOff() {
+    if (displayIdToTouchInteractionMonitors.size() == 0) {
+      return;
+    }
+    LogUtils.i(TAG, "Another service that explores by touch is off; setting up gestures again");
+    refreshGestureDetection();
+  }
+
+  private void stopOtherTouchServices() {
+    if (VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && otherTouchServices != null) {
+      otherTouchServices.stop();
+      otherTouchServices = null;
     }
   }
 

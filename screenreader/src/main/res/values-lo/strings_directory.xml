@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">ຮຽງຕາມ</string>
+    <string name="directory_sort_name">ຊື່, A ຫາ Z</string>
+    <string name="directory_sort_name_descending">ຊື່, Z ຫາ A</string>
+    <string name="directory_sort_added">ເພີ່ມໃໝ່ລ່າສຸດ</string>
+    <string name="directory_sort_updated">ອັບເດດລ່າສຸດ</string>
+    <string name="directory_sort_rating">ຄະແນນສູງສຸດ</string>
+    <string name="directory_sort_downloads">ດາວໂຫຼດຫຼາຍທີ່ສຸດ</string>
+    <string name="directory_category">ໝວດໝູ່</string>
+    <string name="directory_category_of">ໝວດໝູ່ຂອງ <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_category_all">ທຸກໝວດໝູ່</string>
+    <string name="directory_category_none">ບໍ່ມີໝວດໝູ່</string>
+    <plurals name="directory_category_items">
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> ລາຍການ</item>
+    </plurals>
+    <string name="directory_category_value">ໝວດໝູ່: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">ເລືອກໝວດໝູ່</string>
+    <string name="directory_no_categories">ບໍ່ມີໝວດໝູ່</string>
+    <string name="directory_error_category">ໝວດໝູ່ນີ້ໃຊ້ບໍ່ໄດ້ສຳລັບລາຍການປະເພດນີ້.</string>
+</resources>

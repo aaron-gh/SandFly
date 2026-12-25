@@ -24,14 +24,19 @@ import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor
+import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction
 import io.github.aaron_gh.sandfly.utils.Filter
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.Performance.EventId
+import io.github.aaron_gh.sandfly.utils.monitor.CollectionState
+import io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker
 import io.github.aaron_gh.sandfly.utils.traversal.OrderedTraversalStrategy
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_BACKWARD
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_FORWARD
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategyUtils
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -53,6 +58,8 @@ class AnyRoleAutoScrollTest {
   private lateinit var processor: FocusProcessorForLogicalNavigation
   private val feedback = ArrayList<Feedback>()
   private var nextId = 1L
+  private var focusedNode: AccessibilityNodeInfoCompat? = null
+  private var refusedScroll: AccessibilityNodeInfoCompat? = null
 
   /** A node whose parent and children are set by the test. */
   private inner class Node(className: String, vararg actions: AccessibilityAction) :
@@ -61,6 +68,10 @@ class AnyRoleAutoScrollTest {
     val children = mutableListOf<Node>()
 
     override fun getParent(): AccessibilityNodeInfoCompat? = parentNode
+
+    override fun getParent(prefetchingStrategy: Int): AccessibilityNodeInfoCompat? = parentNode
+
+    override fun refresh(): Boolean = true
 
     override fun getChildCount(): Int = children.size
 
@@ -103,13 +114,14 @@ class AnyRoleAutoScrollTest {
   fun setUp() {
     val service = Robolectric.buildService(SandFlyService::class.java).get()
     FormFactorUtils.initialize(service)
+    TraversalTreeCache.clear("test")
     val monitor =
       object : AccessibilityFocusMonitor(service, null, null) {
         override fun getAccessibilityFocus(
           useInputFocusIfEmpty: Boolean,
           requireEditable: Boolean,
           isCurrent: Filter<AccessibilityNodeInfoCompat>?,
-        ): AccessibilityNodeInfoCompat? = null
+        ): AccessibilityNodeInfoCompat? = focusedNode
       }
     processor =
       FocusProcessorForLogicalNavigation(
@@ -119,24 +131,37 @@ class AnyRoleAutoScrollTest {
           null,
           null,
           Compositor.TextComposer { _, _, _ -> null },
-          null,
+          GlobalVariables(service, InputModeTracker(), CollectionState(), null),
         )
         .apply {
           setPipeline(
             Pipeline.FeedbackReturner {
               feedback.add(it)
-              true
+              it.failovers().firstNotNullOfOrNull { part -> part.focus()?.target() }
+                ?.let { target -> focusedNode = target }
+              refusedScroll == null ||
+                it.failovers().none { part -> part.scroll()?.nodeCompat() == refusedScroll }
             }
           )
         }
   }
 
-  private fun action(target: Int = NavigationTarget.TARGET_DEFAULT) =
+  @After
+  fun tearDown() {
+    focusedNode?.let { TraversalTreeCache.forgetWindow(it.windowId) }
+    TraversalTreeCache.clear("test")
+  }
+
+  private fun action(
+    target: Int = NavigationTarget.TARGET_DEFAULT,
+    direction: Int = SEARCH_FOCUS_FORWARD,
+    shouldScroll: Boolean = true,
+  ) =
     NavigationAction.Builder()
       .setAction(NavigationAction.DIRECTIONAL_NAVIGATION)
-      .setDirection(SEARCH_FOCUS_FORWARD)
+      .setDirection(direction)
       .setTarget(target)
-      .setShouldScroll(true)
+      .setShouldScroll(shouldScroll)
       .build()
 
   private fun autoScrollAtEdge(
@@ -164,6 +189,7 @@ class AnyRoleAutoScrollTest {
 
   private fun scrolls(): List<Feedback.Scroll> =
     feedback.flatMap { it.failovers() }.mapNotNull { it.scroll() }
+      .filter { it.nodeCompat() != null }
 
   private fun note(): String = ReflectionHelpers.getField(processor, "edgeScrollNote")
 
@@ -243,6 +269,205 @@ class AnyRoleAutoScrollTest {
       autoScrollAtEdge(last, root, navigationAction = action(NavigationTarget.TARGET_HEADING))
     )
     assertTrue(scrolls().isEmpty())
+  }
+
+  private fun row(top: Int, heading: Boolean = false): Node =
+    item().apply {
+      setBoundsInScreen(Rect(0, top, 200, top + 100))
+      isHeading = heading
+    }
+
+  private fun axislessList(
+    first: Node,
+    last: Node,
+    className: String = "android.view.View",
+    positionAction: Boolean = true,
+  ): Node =
+    Node(
+        className,
+        AccessibilityAction.ACTION_SCROLL_FORWARD,
+        AccessibilityAction.ACTION_SCROLL_BACKWARD,
+      )
+      .apply {
+        if (positionAction) {
+          addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION)
+        }
+        setBoundsInScreen(Rect(0, 200, 200, 800))
+      }
+      .add(first, last)
+
+  private fun macroWindow(vararg children: Node) =
+    Node("android.widget.FrameLayout").apply { setBoundsInScreen(Rect(0, 0, 200, 1000)) }
+      .add(*children)
+
+  private fun headingMove(direction: Int = SEARCH_FOCUS_FORWARD, shouldScroll: Boolean = true) =
+    processor.onNavigationAction(
+      action(NavigationTarget.TARGET_HEADING, direction, shouldScroll),
+      EVENT_ID_UNTRACKED,
+    )
+
+  private fun focusTargets(): List<AccessibilityNodeInfoCompat> =
+    feedback.flatMap { it.failovers() }.mapNotNull { it.focus()?.target() }
+
+  @Test
+  fun macroNextHeadingScrollsBeforeLeavingTheList() {
+    val heading = row(300, heading = true)
+    val list = axislessList(heading, row(500))
+    val outside = row(850, heading = true)
+    macroWindow(list, outside)
+    focusedNode = heading
+
+    assertTrue(headingMove())
+    assertEquals(list, scrolls().single().nodeCompat())
+    assertEquals(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD, scrolls().single().nodeAction())
+    assertTrue(focusTargets().isEmpty())
+
+    // The old focused row leaves the screen, and a new heading comes on screen.
+    val next = row(300, heading = true)
+    list.children.clear()
+    list.add(next, row(500))
+    focusedNode = null
+    processor.onAutoScrolled(list, EVENT_ID_UNTRACKED, 0, 500)
+    assertEquals(listOf(next), focusTargets())
+  }
+
+  @Test
+  fun macroPreviousHeadingScrollsBeforeLeavingTheList() {
+    val heading = row(500, heading = true)
+    val list = axislessList(row(300), heading)
+    macroWindow(row(50, heading = true), list)
+    focusedNode = heading
+
+    assertTrue(headingMove(SEARCH_FOCUS_BACKWARD))
+    assertEquals(list, scrolls().single().nodeCompat())
+    assertEquals(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD, scrolls().single().nodeAction())
+    assertTrue(focusTargets().isEmpty())
+
+    val previous = row(500, heading = true)
+    list.children.clear()
+    list.add(row(300), previous)
+    focusedNode = null
+    processor.onAutoScrolled(list, EVENT_ID_UNTRACKED, 0, -500)
+    assertEquals(listOf(previous), focusTargets())
+  }
+
+  @Test
+  fun macroNextHeadingScrollsWhenThereIsNoOtherHeadingOnScreen() {
+    val heading = row(300, heading = true)
+    val list = axislessList(heading, row(500))
+    macroWindow(list)
+    focusedNode = heading
+
+    assertTrue(headingMove())
+    assertEquals(list, scrolls().single().nodeCompat())
+  }
+
+  @Test
+  fun macroFindsAnOnscreenHeadingWithoutScrolling() {
+    val first = row(300, heading = true)
+    val last = row(500, heading = true)
+    macroWindow(axislessList(first, last))
+    focusedNode = first
+
+    assertTrue(headingMove())
+    assertEquals(listOf(last), focusTargets())
+    assertTrue(scrolls().isEmpty())
+  }
+
+  @Test
+  fun macroDoesNotScrollAnUnconfirmedAxislessView() {
+    val heading = row(300, heading = true)
+    val outside = row(850, heading = true)
+    macroWindow(axislessList(heading, row(500), positionAction = false), outside)
+    focusedNode = heading
+
+    assertTrue(headingMove())
+    assertEquals(listOf(outside), focusTargets())
+    assertTrue(scrolls().isEmpty())
+  }
+
+  @Test
+  fun macroDoesNotScrollASidewaysView() {
+    val heading = row(300, heading = true)
+    val outside = row(850, heading = true)
+    val list =
+      axislessList(heading, row(500)).apply {
+        addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_SCROLL_LEFT)
+        addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_SCROLL_RIGHT)
+      }
+    macroWindow(list, outside)
+    focusedNode = heading
+
+    assertTrue(headingMove())
+    assertEquals(listOf(outside), focusTargets())
+    assertTrue(scrolls().isEmpty())
+  }
+
+  @Test
+  fun macroDoesNotScrollAnAxislessListWhenScrollingIsDisabled() {
+    val heading = row(300, heading = true)
+    val outside = row(850, heading = true)
+    macroWindow(axislessList(heading, row(500)), outside)
+    focusedNode = heading
+
+    assertTrue(headingMove(shouldScroll = false))
+    assertEquals(listOf(outside), focusTargets())
+    assertTrue(scrolls().isEmpty())
+  }
+
+  @Test
+  fun macroKeepsTheRoleBasedList() {
+    val heading = row(300, heading = true)
+    val custom = axislessList(heading, row(500))
+    val standard =
+      Node("android.widget.ListView", AccessibilityAction.ACTION_SCROLL_FORWARD)
+        .apply { setBoundsInScreen(Rect(0, 100, 200, 800)) }
+        .add(custom)
+    macroWindow(standard, row(850, heading = true))
+    focusedNode = heading
+
+    assertTrue(headingMove())
+    assertEquals(standard, scrolls().single().nodeCompat())
+  }
+
+  @Test
+  fun macroCanLeaveTheListWhenTheAppDeclinesTheScroll() {
+    val heading = row(300, heading = true)
+    val outside = row(850, heading = true)
+    val list = axislessList(heading, row(500))
+    macroWindow(list, outside)
+    focusedNode = heading
+    refusedScroll = list
+
+    assertTrue(headingMove())
+    assertEquals(list, scrolls().single().nodeCompat())
+    assertEquals(listOf(outside), focusTargets())
+  }
+
+  @Test
+  fun macroNextControlAlsoScrollsTheList() {
+    val control =
+      Node("android.widget.Button", AccessibilityAction.ACTION_CLICK).apply {
+        setBoundsInScreen(Rect(0, 300, 200, 400))
+        isFocusable = true
+        isClickable = true
+        text = "Control"
+      }
+    val plainText =
+      Node("android.widget.TextView").apply {
+        setBoundsInScreen(Rect(0, 500, 200, 600))
+        isFocusable = true
+        text = "Text"
+      }
+    val list = axislessList(control, plainText)
+    macroWindow(list)
+    focusedNode = control
+
+    assertTrue(
+      processor.onNavigationAction(action(NavigationTarget.TARGET_CONTROL), EVENT_ID_UNTRACKED)
+    )
+    assertEquals(list, scrolls().single().nodeCompat())
+    assertEquals(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD, scrolls().single().nodeAction())
   }
 
   @Test

@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Nimic</string>
     <string name="value_locked_touch_sound">Sunet</string>
     <string name="value_locked_touch_vibration">Vibrație</string>
+    <string name="value_lock_touch_proximity_in_call">Cât timp senzorul de proximitate este acoperit în timpul unui apel</string>
 </resources>

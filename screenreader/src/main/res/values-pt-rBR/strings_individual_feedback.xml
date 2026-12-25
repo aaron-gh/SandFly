@@ -66,4 +66,6 @@
     <string name="individual_sound_full_charge">Carga completa</string>
     <string name="individual_sound_emoji">Emoji</string>
     <string name="individual_sound_unlock">Desbloquear</string>
+    <string name="individual_vibration_braille_space_or_cursor">Teclado braille: espaço ou mover o cursor</string>
+    <string name="individual_vibration_braille_delete">Teclado braille: apagar um caractere</string>
 </resources>

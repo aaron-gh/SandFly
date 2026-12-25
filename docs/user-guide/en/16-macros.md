@@ -2,7 +2,7 @@
 
 A macro is a named list of steps that SandFly runs one after another: commands, taps on items, typed text, waits, and steps that check the screen and repeat or skip other steps. Each macro is a command, so a gesture, a keyboard shortcut, a menu item, a voice command or a home screen shortcut can run it.
 
-You make macros in **Macros** in SandFly settings, by adding steps or by recording what you do. Macros aren't available on watches. For scripts, which can do more than macros, see [](#scripts).
+You make macros in **Macros** in SandFly settings, by adding steps or by recording what you do. On watches, macros don't offer the steps that need the phone build; see [](#devices-watch-settings). For scripts, which can do more than macros, see [](#scripts).
 
 ### Make a macro {#macros-add}
 
@@ -235,7 +235,7 @@ Recorded steps find items by their whole text, as a regular expression. Edit the
 - An audio device that connects or disconnects, with **Run when an audio device connects** or **Run when an audio device disconnects**. See [](#macros-audio-devices).
 - **Run now** on the macro screen.
 
-In the **Macros** category of command lists, such as when you add a gesture or keyboard shortcut, the macros are listed by folder and app, in this order:
+In the **Macros** category of command lists, such as when you add a gesture, keyboard shortcut or braille display keys, the macros are listed by folder and app, in this order:
 
 - Each folder of the macros for all apps, named **Macro folder** and the name of the folder.
 - **All apps**: the macros for all apps that aren't in a folder.

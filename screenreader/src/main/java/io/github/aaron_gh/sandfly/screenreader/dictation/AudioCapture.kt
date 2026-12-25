@@ -21,6 +21,7 @@ import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaRecorder
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceRouter
 import java.io.ByteArrayOutputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -74,6 +75,8 @@ class AudioCapture(
       record.release()
       return false
     }
+    // Audio output routing would otherwise step aside for it as for another app's voice input.
+    AudioDeviceRouter.noteOwnRecording(record.audioSessionId)
     try {
       record.startRecording()
     } catch (e: IllegalStateException) {
@@ -162,7 +165,10 @@ class AudioCapture(
   /** The loudest tenth of a second and the background noise level so far, out of 32767. */
   fun levels(): Pair<Int, Int> = loudest.toInt() to noiseFloor.toInt()
 
-  /** Stops recording and returns the 16-bit samples recorded, little-endian. */
+  /**
+   * Stops recording and returns the 16-bit samples recorded, little-endian. Waits up to
+   * [STOP_WAIT_MS] for the microphone to be released, so not on the main thread.
+   */
   fun stop(): ByteArray {
     recording = false
     thread?.join(STOP_WAIT_MS)

@@ -275,4 +275,10 @@
     <string name="script_builder_rule_for_row">この項目がある行と同様の各行</string>
     <string name="script_builder_rule_for_item_choice">検査した項目と同様の各項目</string>
     <string name="script_builder_setting_command">コマンド</string>
+    <string name="script_builder_recording_item_not_pressed">ルールの項目は押されませんでした。それより前の操作は記録されません。</string>
+    <string name="script_builder_when_audio_connect">オーディオ デバイスが接続されたとき</string>
+    <string name="script_builder_when_audio_disconnect">オーディオ デバイスが切断されたとき</string>
+    <string name="script_builder_when_audio_connect_value">オーディオ デバイスが接続されたとき: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">オーディオ デバイスが切断されたとき: %1$s</string>
+    <string name="script_builder_device_name">デバイス名</string>
 </resources>

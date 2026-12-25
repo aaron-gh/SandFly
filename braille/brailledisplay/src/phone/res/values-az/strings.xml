@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Subtitrlər mövcud olduqda həmişə bu mesajı göstərin</string>
   <string name="bd_usb_connect_dialog_title">Brayl displeyi USB-yə qoşulub</string>
   <string name="bd_usb_connect_dialog_message">%s batareyası brayl displeyinizi şarj edir.\n\nBluetooth\'a keçmək lazımdırsa, USB və ya USB habını ayırın və SandFly ayarları &gt; Brayl displeyinə keçin.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">telefon</string>
   <string name="bd_battery_low_dialog_title">%s enerjisi azdır</string>
   <string name="bd_battery_low_dialog_message">%s batareyası brayl displeyinizi şarj edir.\n\nEnerjiyə qənaət üçün:\n\n
     1. Brayl displey ayarlarına keçin\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Ekranda Brayl çıxışı deaktivdir</string>
     <string name="pref_secondary_output_code_title">İkinci Brayl cədvəli</string>
     <string name="pref_secondary_output_code_none">Heç biri</string>
+    <string name="bd_preference_key_learning_mode_title">Brayl displeyi əmrlərini məşq edin</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Brayl displeyinizdə əlçatan əmrləri öyrənin</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Əmrləri öyrənmək üçün brayl displeyi qoşun</string>
+    <string name="bd_learning_mode_instructions">Funksiyasını öyrənmək üçün brayl displeyinin düyməsinə basın. Çıxmaq üçün Control və W və ya Escape düyməsinə basın.</string>
+    <string name="bd_learning_mode_outro_message">Öyrənmə rejimi dayandırılır</string>
+    <string name="bd_learning_mode_no_display_found">Displey tapılmadı, öyrənmə rejimi dayandırılır. Brayl displeyini qoşun və öyrənmə rejimini yenidən başladın.</string>
+    <string name="display_access_channel">Brayl displeyindən istifadə edən tətbiqlər</string>
+    <string name="display_access_ask_title"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> tətbiqinə brayl displeyinizdən istifadə etməyə icazə verilsin?</string>
+    <string name="display_access_ask_text">İcazə verənə qədər displey SandFly-da qalır.</string>
+    <string name="display_access_warning"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> brayl displeyindən istifadə etdiyi müddətdə displeydə basılan hər düyməni, o cümlədən yazdıqlarınızı alır və xanalarda özü seçdiyini göstərir. Bu zaman SandFly displeydən istifadə etmir. Yalnız etibar etdiyiniz tətbiqlərə icazə verin.</string>
+    <string name="display_access_allow">İcazə verin</string>
+    <string name="display_access_deny">İcazə verməyin</string>
+    <string name="display_access_apps_title">Brayl displeyindən istifadə edən tətbiqlər</string>
+    <string name="display_access_apps_summary">İcazə verdiyiniz tətbiqlər öz BRLTTY-ləri ilə brayl displeyindən istifadə edə bilər. Tətbiq bunu etdiyi müddətdə SandFly displeydən istifadə etmir və tətbiq displeydə basılan hər düyməni alır.</string>
+    <string name="display_access_apps_none">Heç bir tətbiq brayl displeyindən istifadə edə bilməz.</string>
+    <string name="pref_bd_math_code_title">Riyaziyyat üçün brayl kodu</string>
+    <string name="pref_bd_latex_as_math_title">LaTeX-i riyazi ifadə kimi göstərin</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB texniki</string>
+    <string name="pref_bd_following_items_title">Çoxsətirli displeylərdə sonrakı elementləri göstərin</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad qrafik sahəsi</string>
+    <string name="pref_bd_graphic_area_text_title">Mətn</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Fokuslanmış elementin şəkli</string>
 </resources>

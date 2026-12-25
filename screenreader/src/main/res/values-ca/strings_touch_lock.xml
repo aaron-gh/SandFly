@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Res</string>
     <string name="value_locked_touch_sound">So</string>
     <string name="value_locked_touch_vibration">Vibració</string>
+    <string name="value_lock_touch_proximity_in_call">Mentre el sensor de proximitat està tapat durant una trucada</string>
 </resources>

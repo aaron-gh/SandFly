@@ -23,14 +23,14 @@
   <string name="shortcut_next_button">Наступна кнопка</string>
   <string name="shortcut_previous_checkbox">Попередній прапорець</string>
   <string name="shortcut_next_checkbox">Наступний прапорець</string>
-  <string name="shortcut_previous_radio">Попередній перемикач</string>
-  <string name="shortcut_next_radio">Наступний перемикач</string>
+  <string name="shortcut_previous_radio">Попередня радіокнопка</string>
+  <string name="shortcut_next_radio">Наступна радіокнопка</string>
   <string name="shortcut_previous_edit_field">Попереднє поле редагування</string>
   <string name="shortcut_next_edit_field">Наступне поле редагування</string>
   <string name="shortcut_previous_combobox">Попереднє поле зі списком</string>
   <string name="shortcut_next_combobox">Наступне поле зі списком</string>
-  <string name="shortcut_previous_focusable_item">Попередній об’єкт із фокусуванням</string>
-  <string name="shortcut_next_focusable_item">Наступний об’єкт із фокусуванням</string>
+  <string name="shortcut_previous_focusable_item">Попередній елемент, що може мати фокус</string>
+  <string name="shortcut_next_focusable_item">Наступний елемент, що може мати фокус</string>
   <string name="shortcut_previous_graphic">Попередній графічний об’єкт</string>
   <string name="shortcut_next_graphic">Наступний графічний об’єкт</string>
   <string name="shortcut_previous_list">Попередній список</string>
@@ -39,10 +39,10 @@
   <string name="shortcut_next_list_item">Наступний елемент списку</string>
   <string name="shortcut_previous_table">Попередня таблиця</string>
   <string name="shortcut_next_table">Наступна таблиця</string>
-  <string name="shortcut_previous_visited_link">Попереднє натиснуте посилання</string>
-  <string name="shortcut_next_visited_link">Наступне натиснуте посилання</string>
-  <string name="shortcut_previous_unvisited_link">Попереднє ненатиснуте посилання</string>
-  <string name="shortcut_next_unvisited_link">Наступне ненатиснуте посилання</string>
+  <string name="shortcut_previous_visited_link">Попереднє відвідане посилання</string>
+  <string name="shortcut_next_visited_link">Наступне відвідане посилання</string>
+  <string name="shortcut_previous_unvisited_link">Попереднє невідвідане посилання</string>
+  <string name="shortcut_next_unvisited_link">Наступне невідвідане посилання</string>
   <string name="shortcut_previous_heading_1">Попередній заголовок 1</string>
   <string name="shortcut_next_heading_1">Наступний заголовок 1</string>
   <string name="shortcut_previous_heading_2">Попередній заголовок 2</string>
@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Наступний заголовок 5</string>
   <string name="shortcut_previous_heading_6">Попередній заголовок 6</string>
   <string name="shortcut_next_heading_6">Наступний заголовок 6</string>
+  <string name="shortcut_text_start">Початок тексту</string>
+  <string name="shortcut_text_end">Кінець тексту</string>
 </resources>

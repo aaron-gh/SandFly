@@ -358,9 +358,13 @@ object MacroRunner {
         Macros.DoKind.SHARE_TEXT -> {
           val send =
             android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, text)
-          service.startActivity(
-            android.content.Intent.createChooser(send, null).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-          )
+          try {
+            service.startActivity(
+              android.content.Intent.createChooser(send, null).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+          } catch (e: android.content.ActivityNotFoundException) {
+            return fail(index, step, "no app shares text")
+          }
           next()
         }
         Macros.DoKind.ASK_AI -> askAi(index, step, text)
@@ -1085,6 +1089,54 @@ object MacroRunner {
         .sortedWith(compareByDescending<AccessibilityWindowInfo> { it.isActive }.thenByDescending { it.layer })
         .mapNotNull { it.root }
     return findItemIn(roots, label, kind, anyMatch, field)
+  }
+
+  /**
+   * The items on screen a step that finds items by [label] in [field], a regular expression for
+   * [regex], could find, at most [max]. For [MacroRecorder], which checks that only the item pressed
+   * has the text.
+   */
+  internal fun itemsWith(service: SandFlyService, label: String, regex: Boolean, field: Macros.Field?, max: Int): List<AccessibilityNodeInfo> {
+    val roots =
+      service.windows
+        .filter { it.type != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY }
+        .mapNotNull { it.root }
+    return itemsWithIn(roots, label, regex, field, max)
+  }
+
+  /** [itemsWith] in the windows of [roots]. */
+  internal fun itemsWithIn(
+    roots: List<AccessibilityNodeInfo>,
+    label: String,
+    regex: Boolean = false,
+    field: Macros.Field? = null,
+    max: Int = Int.MAX_VALUE,
+  ): List<AccessibilityNodeInfo> {
+    val match = LabelMatch(label, regex)
+    if (!match.isUsable) return emptyList()
+    val found = ArrayList<AccessibilityNodeInfo>()
+    var count = 0
+    for (root in roots) {
+      val queue = ArrayDeque<AccessibilityNodeInfo>()
+      queue.add(root)
+      while (queue.isNotEmpty() && count < MAX_NODES) {
+        val node = queue.removeFirst()
+        count++
+        if (node.isVisibleToUser) {
+          val texts =
+            if (field != null) texts(node, field)
+            else listOfNotNull(node.text, node.contentDescription, AccessibilityNodeInfoCompat.wrap(node).tooltipText)
+          if (texts.any { text -> text.toString().trim().let { match.isExactly(it) || match.isIn(it) } }) {
+            found += node
+            if (found.size >= max) return found
+          }
+        }
+        for (i in 0 until node.childCount) {
+          node.getChild(i)?.let { queue.add(it) }
+        }
+      }
+    }
+    return found
   }
 
   /**

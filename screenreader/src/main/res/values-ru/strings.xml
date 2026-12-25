@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">Функция SandFly озвучивает текст на экране, поэтому вы можете не смотреть на него, когда пользуетесь устройством. Она предназначена для слепых и людей со слабым зрением.\n\nКак работает SandFly\n• Чтобы перейти от одного объекта к другому, проведите по экрану вправо или влево.\n• Чтобы активировать объект, нажмите на него дважды.\n• Чтобы прокрутить экран, проведите по нему двумя пальцами.\n\nКак отключить SandFly\n• Нажмите на переключатель. Появится контур. Дважды нажмите на переключатель.\n• Чтобы подтвердить действие, нажмите \"ОК\": сначала один раз, а затем дважды.</string>
-  <string name="sandfly_service_html_description">Функция SandFly озвучивает текст на экране, поэтому вы можете не смотреть на него, когда пользуетесь устройством. Она предназначена для людей с нарушениями зрения.&lt;br&gt;&lt;br&gt;&lt;b&gt;Как работает SandFly&lt;/b&gt;&lt;br&gt;• Чтобы перейти от одного объекта к другому, проведите по экрану вправо или влево.&lt;br&gt;• Чтобы активировать объект, нажмите на него дважды.&lt;br&gt;• Чтобы прокрутить экран, проведите по нему двумя пальцами.&lt;br&gt;&lt;b&gt;Как отключить SandFly&lt;/b&gt;&lt;br&gt;1. В настройках выберите &lt;b&gt;Использовать SandFly&lt;/b&gt;. Появится контур. Дважды нажмите на него.&lt;br&gt;2. В окне подтверждения нажмите &lt;b&gt;Остановить&lt;/b&gt;. Появится контур. Дважды нажмите на него.</string>
+  <string name="sandfly_service_html_description_older">Функция SandFly озвучивает текст на экране, поэтому вы можете не смотреть на него, когда пользуетесь устройством. Она предназначена для людей с нарушениями зрения.&lt;br&gt;&lt;br&gt;&lt;b&gt;Как работает SandFly&lt;/b&gt;&lt;br&gt;• Чтобы перейти от одного объекта к другому, проведите по экрану вправо или влево.&lt;br&gt;• Чтобы активировать объект, нажмите на него дважды.&lt;br&gt;• Чтобы прокрутить экран, проведите по нему двумя пальцами.&lt;br&gt;&lt;b&gt;Как отключить SandFly&lt;/b&gt;&lt;br&gt;1. В настройках выберите &lt;b&gt;Использовать SandFly&lt;/b&gt;. Появится контур. Дважды нажмите на него.&lt;br&gt;2. В окне подтверждения нажмите &lt;b&gt;Остановить&lt;/b&gt;. Появится контур. Дважды нажмите на него.</string>
+  <string name="sandfly_service_html_description_v33">&lt;b&gt;Как работает SandFly&lt;/b&gt;&lt;br&gt;• Чтобы перейти от одного элемента к другому, проведите по экрану вправо или влево.&lt;br&gt;• Чтобы активировать элемент, нажмите на него дважды.&lt;br&gt;• Чтобы прокрутить экран, проведите по нему двумя пальцами.&lt;br&gt;&lt;br&gt;&lt;b&gt;Как отключить SandFly&lt;/b&gt;&lt;br&gt;1. В настройках выберите &lt;b&gt;Использовать SandFly&lt;/b&gt;. Появится контур. Дважды нажмите на него.&lt;br&gt;2. В окне подтверждения нажмите &lt;b&gt;Остановить&lt;/b&gt;. Появится контур. Дважды нажмите на него.</string>
   <string name="sandfly_service_summary">Чтобы слушать описание элементов, используйте программу чтения с экрана</string>
   <string name="sandfly_preferences_title">Настройки SandFly</string>
   <string name="tts_preferences_title">Синтез речи</string>
@@ -323,7 +324,7 @@
   <string name="dialog_title_turn_on_image_description">Включите описания изображений в настройках</string>
   <string name="dialog_message_turn_on_image_description">Включите автоматические или подробные описания изображений и повторите попытку.</string>
   <string name="title_pref_detailed_image_description">Подробные описания изображений</string>
-  <string name="dialog_message_on_device_ai_description">При переходе к изображению в поддерживаемом приложении вы услышите краткое описание.\n\nИзображения обрабатываются на вашем устройстве и никогда не отправляются в Google. \n\nГенеративный ИИ может допускать ошибки, поскольку это экспериментальная технология. Продолжая, вы принимаете <a href="https://policies.google.com/terms/generative-ai">Условия использования Google</a>.</string>
+  <string name="dialog_message_on_device_ai_description">При переходе к изображению в поддерживаемом приложении вы услышите краткое описание.\n\nИзображения обрабатываются на вашем устройстве и никогда не отправляются в Google.\n\nГенеративный ИИ может допускать ошибки, поскольку это экспериментальная технология. Продолжая, вы принимаете <a href="https://policies.google.com/terms/generative-ai">Условия использования Google</a>.</string>
   <string name="enable_gemini">Включить</string>
   <string name="powered_by_gemini">На базе генеративного ИИ</string>
   <string name="dialog_message_on_device_detailed_ai_promotion">Изображения обрабатываются на вашем устройстве и никогда не отправляются в Google.\n\nГенеративный ИИ – это экспериментальная технология, поэтому он может допускать ошибки. Продолжая, вы принимаете %1$s.</string>
@@ -561,7 +562,7 @@
   <string name="summary_cache_keyboard_keys">SandFly предварительно загружает данные озвучивания, чтобы уменьшить задержку при вводе текста.</string>
   <string name="summary_cache_keyboard_keys_disabled">Чтобы использовать эту функцию, включите Синтезатор речи Google.</string>
   <string name="title_pref_shortcut_up">Вверх</string>
-  <string name="title_pref_shortcut_up_xr">Повернуть ладонь неведущ. руки к себе, свести 2 пальца, провести вверх</string>
+  <string name="title_pref_shortcut_up_xr">Повернуть ладонь неведущей руки к себе, свести 2 пальца, провести вверх</string>
   <string name="title_pref_shortcut_down">Вниз</string>
   <string name="title_pref_shortcut_down_xr">Повернуть ладонь неведущей руки к себе, свести 2 пальца, провести вниз</string>
   <string name="title_pref_shortcut_left">Влево</string>
@@ -690,7 +691,7 @@
   <string name="label_import_dialog_message">Укажите, нужно ли заменять существующие ярлыки в случае конфликтов.</string>
   <string name="label_import_dialog_skip">Не заменять</string>
   <string name="label_import_dialog_override">Заменять</string>
-  <string name="label_export_empty">Ярлыков нет.</string>
+  <string name="label_export_empty">Экспортировать нечего. Вы не добавляли ярлыков.</string>
   <string name="label_export_failed">Не удалось экспортировать ярлыки</string>
   <string name="label_import_failed">Не удалось импортировать ярлыки</string>
   <string name="label_import_succeeded">{count,plural, =0{Новых ярлыков нет.}=1{Обновлён # ярлык.}one{Обновлён # ярлык.}few{Обновлено # ярлыка.}many{Обновлено # ярлыков.}other{Обновлено # ярлыка.}}</string>
@@ -712,9 +713,9 @@
   <string name="dialog_message_enable_performance_stats">Включить статистику производительности?\n\nЭто может увеличить расход памяти и заряда батареи.</string>
   <string name="dialog_title_extend_log_level">Включить ведение подробных журналов?</string>
   <string name="dialog_message_extend_log_level">Ведение подробных журналов может помочь в отладке, однако есть вероятность, что личные данные появятся в буфере системного журнала.\n\nВключить ведение подробных журналов?</string>
-  <string name="dialog_ok_buggon_extend_log_level">Да, включить</string>
+  <string name="dialog_ok_buggon_extend_log_level">Да, включить подробный журнал</string>
   <string name="dialog_title_diagnosis_mode">Включить режим диагностики?</string>
-  <string name="dialog_message_diagnosis_mode">Режим диагностики помогает при отладке.  В нём жест \"Нажатие четырьмя пальцами\" используется для того, чтобы скопировать контент на экране в системные журналы.  Обратите внимание, что этот контент может содержать личную информацию. \n\nВключить режим диагностики?</string>
+  <string name="dialog_message_diagnosis_mode">Режим диагностики помогает при отладке. В нём жест \"Нажатие четырьмя пальцами\" используется для того, чтобы скопировать контент на экране в системные журналы. Обратите внимание, что этот контент может содержать личную информацию.\n\nВключить режим диагностики?</string>
   <string name="title_request_phone_permission">Разрешить доступ к телефону?</string>
   <string name="message_request_phone_permission">Это позволит SandFly отключать некоторые подсказки во время звонка.</string>
   <string name="continue_button">Продолжить</string>
@@ -900,7 +901,7 @@
   <string name="announcing_text_formatting_tail">Чтобы выбрать, как SandFly будет сообщать о форматировании, нажмите %1$s.</string>
   <string name="text_formatting_options_settings_path">\"Настройки SandFly &gt; Детализация &gt; Параметры форматирования текста\"</string>
   <string name="text_formatting_options_settings_path_tts">\"Настройки SandFly\", \"Детализация\", а затем \"Параметры форматирования текста\"</string>
-  <string name="announcing_text_formatiing_sample">Текст &lt;b&gt;полужирный&lt;/b&gt; уверенно, громко читаем,
+  <string name="announcing_text_formatiing_sample_light">Текст &lt;b&gt;полужирный&lt;/b&gt; уверенно, громко читаем,
 &lt;br&gt;&lt;u&gt;Подчёркнутый&lt;/u&gt; – шепчем, да так, словно мы угасаем.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Розы красны,&lt;/span&gt; это истина, классика цвета,
 &lt;br&gt;Мягко &lt;span style=\"background-color:#a1c9ff;\"&gt;фиалки синеют&lt;/span&gt;, понятно и это.
@@ -910,6 +911,16 @@
 &lt;br&gt;
 &lt;br&gt;Яркий, насыщенный цвет виден в тексте прекрасно:
 &lt;br&gt;Здесь &lt;font color=\"#128937\"&gt;травянисто-зелёный&lt;/font&gt; и &lt;font color=\"#db372d\"&gt;огненно-красный&lt;/font&gt;.</string>
+  <string name="announcing_text_formatiing_sample_dark">Текст &lt;b&gt;полужирный&lt;/b&gt; уверенно, громко читаем,
+&lt;br&gt;&lt;u&gt;Подчёркнутый&lt;/u&gt; – шепчем, да так, словно мы угасаем.&lt;br&gt;
+&lt;br&gt;&lt;span style=\"background-color:#b22222;\"&gt;Розы красны,&lt;/span&gt; это истина, классика цвета,
+&lt;br&gt;Мягко &lt;span style=\"background-color:#0000cd;\"&gt;фиалки синеют&lt;/span&gt;, понятно и это.
+&lt;br&gt;
+&lt;br&gt;&lt;small&gt;Маленький&lt;/small&gt; шрифт говорит о едва различимых секретах,
+&lt;br&gt;&lt;big&gt;Огромный&lt;/big&gt; – звучит во всю мощь, словно голос поэта.
+&lt;br&gt;
+&lt;br&gt;Яркий, насыщенный цвет виден в тексте прекрасно:
+&lt;br&gt;Здесь &lt;font color=\"#80da88\"&gt;травянисто-зелёный&lt;/font&gt; и &lt;font color=\"#f08080\"&gt;огненно-красный&lt;/font&gt;.</string>
   <string name="update_welcome_sandfly_16.2">В этом обновлении SandFly: улучшена раскладка для физических клавиатур, добавлена поддержка оповещений о форматировании текста, обновлены настройки и введены другие улучшения, благодаря которым пользоваться SandFly теперь удобнее.\n\nВы узнаете об изменениях больше на следующих экранах.\n\nЭту информацию также можно найти в настройках SandFly (раздел \"Новые функции в SandFly\").</string>
   <string name="update_welcome_sandfly_16.2_tts">В этом обновлении SandFly: улучшена раскладка для физических клавиатур, добавлена поддержка оповещений о форматировании текста, обновлены настройки и введены другие улучшения, благодаря которым пользоваться SandFly теперь удобнее.\n\nВы узнаете об изменениях больше на следующих экранах.\n\nЭту информацию также можно найти в разделе \"Новые функции в SandFly\" настроек SandFly.</string>
   <string name="new_settings_layout_title">Обновлённые настройки</string>
@@ -932,8 +943,8 @@
   <string name="turn_off_sandfly">Отключить SandFly</string>
   <string name="tap_again_to_turn_off">Нажмите ещё раз, чтобы отключить</string>
   <string name="sandfly_turn_off_description_pointer_and_touch">SandFly читает текст на экране вслух и меняет способ взаимодействия с интерфейсом устройства. Если эта функция вам не нужна, выберите \"Отключить SandFly\" или нажмите на неё два раза.</string>
-  <string name="welcome_to_sandfly_text">Функция SandFly озвучивает текст, чтобы вы могли пользоваться устройством не глядя на экран. Она полезна для людей с нарушениями зрения. \n\nВы можете включать и отключать SandFly с помощью кнопок регулировки громкости. Для этого нужно установить для них быструю команду в настройках SandFly.\n\nКогда функция включена, она озвучивает элементы интерфейса, которые вы выбираете.\n\nЧтобы перейти к следующему элементу, нужно провести по экрану вправо, а чтобы вернуться к предыдущему – влево.\n\nСейчас проведите по экрану вправо, чтобы выбрать кнопку \"Далее\".</string>
-  <string name="welcome_to_sandfly_text_tts">Функция SandFly озвучивает текст, чтобы вы могли пользоваться устройством не глядя на экран. Она полезна для людей с нарушениями зрения. \n\nВы можете быстро включать и отключать SandFly с помощью кнопок регулировки громкости. Для этого нужно установить для них быструю команду в настройках SandFly.\n\nКогда функция включена, она озвучивает элементы интерфейса, которые вы выбираете.\n\nЧтобы перейти к следующему элементу, нужно провести по экрану вправо, а чтобы вернуться к предыдущему – влево.\n\nВыберите кнопку \"Далее\", проведя по экрану вправо.</string>
+  <string name="welcome_to_sandfly_text">Функция SandFly озвучивает текст, чтобы вы могли пользоваться устройством не глядя на экран. Она полезна для людей с нарушениями зрения.\n\nВы можете включать и отключать SandFly с помощью кнопок регулировки громкости. Для этого нужно установить для них быструю команду в настройках SandFly.\n\nКогда функция включена, она озвучивает элементы интерфейса, которые вы выбираете.\n\nЧтобы перейти к следующему элементу, нужно провести по экрану вправо, а чтобы вернуться к предыдущему – влево.\n\nСейчас проведите по экрану вправо, чтобы выбрать кнопку \"Далее\".</string>
+  <string name="welcome_to_sandfly_text_tts">Функция SandFly озвучивает текст, чтобы вы могли пользоваться устройством не глядя на экран. Она полезна для людей с нарушениями зрения.\n\nВы можете быстро включать и отключать SandFly с помощью кнопок регулировки громкости. Для этого нужно установить для них быструю команду в настройках SandFly.\n\nКогда функция включена, она озвучивает элементы интерфейса, которые вы выбираете.\n\nЧтобы перейти к следующему элементу, нужно провести по экрану вправо, а чтобы вернуться к предыдущему – влево.\n\nВыберите кнопку \"Далее\", проведя по экрану вправо.</string>
   <string name="welcome_to_sandfly_page_idle_announcement">Выберите кнопку \"Далее\", проведя по экрану вправо</string>
   <string name="explore_by_touch_title">Находите элементы, проводя пальцем по экрану</string>
   <string name="explore_by_touch_text">Вы также можете искать элементы на экране, проводя по нему пальцем.\n\nПопробуйте найти кнопку \"Далее\". Для этого проведите пальцем по экрану в сторону левого нижнего угла.</string>
@@ -1067,7 +1078,7 @@
   <string name="reading_web_emails_tips">Когда приложение \"Режим чтения\" будет установлено:\n\n1. Перейдите в \"Настройки &gt; Специальные возможности &gt; Режим чтения\".\n2. Включите быстрый доступ.\n3. Откройте любой сайт или приложение и запустите режим чтения, используя команду быстрого доступа.</string>
   <string name="reading_web_emails_tips_tts">Когда приложение \"Режим чтения\" будет установлено:\n\n1. В настройках устройства выберите \"Специальные возможности\" и нажмите \"Режим чтения\".\n2. Включите быстрый доступ.\n3. Откройте любой сайт или приложение и запустите Режим чтения, используя команду быстрого доступа.</string>
   <string name="lookout_title">Как анализировать окружающие вас предметы и текст</string>
-  <string name="lookout_text">Приложение Lookout использует камеру устройства, чтобы рассказывать вам о находящихся рядом объектах, изображениях и тексте.  Так вы можете читать вывески, сортировать письма и выполнять другие действия.</string>
+  <string name="lookout_text">Приложение Lookout использует камеру устройства, чтобы рассказывать вам о находящихся рядом объектах, изображениях и тексте. Так вы можете читать вывески, сортировать письма и выполнять другие действия.</string>
   <string name="lookout_tips">Lookout может работать в разных режимах в зависимости от задачи. Например, чтобы сканировать страницы текста, выберите режим \"Документы\".</string>
   <string name="checking_notifications_title">Проверка уведомлений</string>
   <string name="checking_notifications_text_head">SandFly будет сообщать вам о новых уведомлениях.</string>
@@ -1509,7 +1520,7 @@
         <item>@string/speech_stream_ring</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="category_collapsed">Свернутый раздел</string>
+    <string name="category_collapsed">Свёрнутый раздел</string>
     <string name="category_expanded">Развернутый раздел</string>
     <string name="title_pref_category_apps">Приложения</string>
     <string name="title_pref_touch_activation">Касание и активация</string>
@@ -1865,6 +1876,7 @@
     <string name="title_pref_swipe_hold_time">Время удержания после свайпа</string>
     <string name="shortcut_touch_click_action">Активировать нажатием</string>
     <string name="title_pref_swipe_hold_on_lift">Выполнять свайп с удержанием после отрыва пальца</string>
+    <string name="title_pref_held_touch_explores">Изучать экран после жестов, выполняемых до отрыва пальца</string>
     <string name="title_pref_shortcut_up_and_hold">Вверх с удержанием</string>
     <string name="title_pref_shortcut_down_and_hold">Вниз с удержанием</string>
     <string name="title_pref_shortcut_left_and_hold">Влево с удержанием</string>
@@ -3324,6 +3336,7 @@
     <string name="directory_error_removed">SandFly удалил этот элемент из каталога.</string>
     <string name="directory_error_version">Версия должна быть выше <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Совпадает с <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> в каталоге.</string>
+    <string name="directory_error_rights">Не загружено. Загрузки должны соответствовать условиям загрузки: каждый файл в загрузке должен принадлежать вам, а эта содержит файлы, которые вам не принадлежат. К этому аккаунту добавлено предупреждение.</string>
     <string name="directory_error_large">Файл слишком большой.</string>
     <string name="directory_error_invalid">Невозможно загрузить: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Поиск</string>
@@ -4482,4 +4495,6 @@
     <string name="value_text_recognition_script_japanese">Японское письмо</string>
     <string name="value_text_recognition_script_korean">Корейское письмо</string>
     <string name="value_text_recognition_script_latin">Латиница</string>
+    <string name="speech_dictionary_entry_exists">Для этого текста уже есть запись</string>
+  <string name="sandfly_service_intro">SandFly озвучивает текст, чтобы вы могли пользоваться устройством, не глядя на экран. Эта функция помогает людям с нарушениями зрения.</string>
 </resources>

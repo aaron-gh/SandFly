@@ -20,4 +20,5 @@
     <string name="update_install_canceled">Frissítés megszakítva</string>
     <string name="update_allow_install">Engedélyezze a SandFly számára az alkalmazások telepítését, majd próbálkozzon újra a frissítéssel</string>
     <string name="update_download_failed">A frissítés letöltése nem sikerült</string>
+    <string name="title_pref_auto_install_updates">Frissítések automatikus telepítése</string>
 </resources>

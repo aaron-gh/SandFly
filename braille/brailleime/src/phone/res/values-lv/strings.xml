@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Neizmantot</string>
   <string name="next_keyboard">Nākamā tastatūra</string>
   <string name="braille_tutorial_title">Braila tastatūras pamācība</string>
-  <string name="tutorial_intro_description">Izmantojot Braila tastatūru, varat pieskarties ekrānam, lai ievadītu Braila raksta sešu punktu simbolus.\n\nJūs izmantojat vienoto angļu valodas Braila rakstu. Lai pārslēgtos uz savu rakstīšanas valodu, pārejiet uz SandFly iestatījumiem.\n\nLai rakstītu Braila rakstā, tālrunis ir jātur un jāizmanto citādi.</string>
+  <string name="tutorial_intro_description_phone">Izmantojot Braila tastatūru, varat pieskarties ekrānam, lai ievadītu Braila raksta sešu punktu simbolus.\n\nJūs izmantojat vienoto angļu valodas Braila rakstu. Lai pārslēgtos uz savu rakstīšanas valodu, pārejiet uz SandFly iestatījumiem.\n\nLai rakstītu Braila rakstā, tālrunis ir jātur un jāizmanto citādi.</string>
+  <string name="tutorial_intro_description_tablet">Izmantojot Braila tastatūru, varat pieskarties ekrānam, lai ievadītu 6 punktu Braila rakstu.\n\nJūs izmantojat vienoto angļu Braila rakstu. Lai mainītu ievades valodu, dodieties uz SandFly iestatījumiem.</string>
   <string name="next_step">Tālāk</string>
   <string name="leave_keyboard">Braila tastatūras aizvēršana</string>
   <string name="hold_six_fingers_description">Braila tastatūrā nevarēsiet izmantot parastos SandFly žestus.\n\nLai sāktu darbu, rakstīšanai jāiestata Braila raksta sešu punktu pozīcija.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">No šī brīža jūs nevarēsiet izmantot parastos SandFly žestus. Funkcija SandFly nav pieejama, kamēr izmantojat Braila tastatūru.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Vispirms pavērsiet tālruni ar ekrānu prom no sevis.\n\nPēc tam pagrieziet tālruni horizontāli ainavas pozīcijā. Rokām ir jāsatver tālruņa īsākās malas. Labajai rokai ir jātur mala, kurā ir USB pieslēgvieta. Turiet 3 vidējos pirkstus uz ekrāna, un pieturiet tālruni ar mazo pirkstiņu un īkšķi.\n\nKad esat gatavs, ekrānā veiciet dubultskārienu, lai turpinātu.\n\nLai aizvērtu Braila tastatūru, ar 3 pirkstiem velciet lejup uz zemi. Notiek pāreja uz sākotnējo tastatūru.</string>
   <string name="rotate_orientation_continue_announcement">Tālrunis ir vertikālā pozīcijā. Lai turpinātu, pagrieziet tālruni horizontāli ar garo malu apakšdaļā. Pēc tam pagrieziet ekrānu prom no sevis. Kad esat gatavs, ekrānā veiciet dubultskārienu, lai turpinātu.</string>
-  <string name="type_letter_a_announcement">Pavērsiet ekrānu prom no sevis. Turiet tālruni abās rokās aiz tā īsākajām malām, lai katras rokas 3 vidējie pirksti pieskartos ekrānam.\n\nKreisajam rādītājpirkstam ir jāatrodas uz 1. punkta. Pēc tam pieskarieties 1. punktam, lai ievadītu burtu “A”.</string>
+  <string name="type_letter_a_announcement_phone">Pavērsiet ekrānu prom no sevis. Turiet tālruni abās rokās aiz tā īsākajām malām, lai katras rokas 3 vidējie pirksti pieskartos ekrānam.\n\nKreisajam rādītājpirkstam ir jāatrodas uz 1. punkta. Pēc tam pieskarieties 1. punktam, lai ievadītu burtu “A”.</string>
+  <string name="type_letter_a_announcement_tablet">Kreisajam rādītājpirkstam jāatrodas uz 1. punkta. Tagad pieskarieties 1. punktam, lai ierakstītu burtu “A”.</string>
   <string name="type_letter_a_inactive_announcement">Ar kreiso rādītājpirkstu pieskarieties 1. punktam, lai ievadītu burtu “A”.</string>
   <string name="type_letter_inactive_announcement">Lai ievadītu burtu “%2$s”, pieskarieties: %1$s.</string>
   <string name="swipe_left_announcement">Lai dzēstu burtu, velciet pa kreisi. Izmēģiniet tūlīt!</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Paslēpt tastatūru. Parasti ar šo darbību tiek paslēpta tastatūra. Braila tastatūra joprojām būs atvērta, jo izmantojat pamācību.</string>
   <string name="swipe_down_3_fingers_announcement">Lai pārietu uz citu tastatūru, velciet lejup ar 3 pirkstiem. Izmēģiniet tūlīt!</string>
   <string name="swipe_down_3_fingers_completed_announcement">Nākamā tastatūra. Parasti ar šo darbību notiek pāreja uz nākamo tastatūru. Šoreiz joprojām tiek rādīta Braila tastatūra, jo izmantojat pamācību.</string>
-  <string name="swipe_up_3_fingers_announcement">Varat rakstīt galda režīmā, novietojot tālruni plakaniski uz galda. Lai pabeigtu mācības, velciet augšup ar trim pirkstiem un atrodiet opciju Pabeigt pamācību.</string>
-  <string name="open_context_menu_announcement">Opciju izvēlne ir atvērta. Apvērsiet tālruni otrādi, lai tas būtu vērsts pret jums, un turiet to kā parasti. Tagad navigācijai varat izmantot parastus SandFly žestus. Velciet pa labi, lai skatītu citas opcijas.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Varat rakstīt galda režīmā, novietojot tālruni plakaniski uz galda. Lai pabeigtu mācības, velciet augšup ar trim pirkstiem un atrodiet opciju Pabeigt pamācību.</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Lai pabeigtu apmācību, velciet augšup ar 3 pirkstiem un atrodiet apmācības pabeigšanas opciju</string>
+  <string name="open_context_menu_announcement_phone">Opciju izvēlne ir atvērta. Apvērsiet tālruni otrādi, lai tas būtu vērsts pret jums, un turiet to kā parasti. Tagad navigācijai varat izmantot parastus SandFly žestus. Velciet pa labi, lai skatītu citas opcijas.</string>
+  <string name="open_context_menu_announcement_tablet">Ir atvērta opciju izvēlne. Tagad navigācijai varat izmantot parastos SandFly žestus. Velciet pa labi, lai skatītu vairāk opciju.</string>
   <string name="hold_six_fingers_announcement">%s\nNovietojiet ierīci plakaniski uz galda. Pēc tam pieskarieties ekrānam ar abu roku trim vidējiem pirkstiem un turiet tos pozīcijā, kurā jums ir ērti rakstīt.</string>
   <string name="hold_six_fingers_inactive_announcement">Novietojiet ierīci plakaniski uz galda. Pēc tam pieskarieties ekrānam ar abu roku trim vidējiem pirkstiem un turiet tos pozīcijā, kurā jums ir ērti rakstīt.</string>
-  <string name="finish_tutorial_announcement">Tiek rādīta Braila tastatūra. Pavērsiet tālruni ar ekrānu prom no sevis. Pagrieziet tālruni horizontāli ainavas pozīcijā. Pēc tam sāciet rakstīt.</string>
+  <string name="finish_tutorial_announcement_phone">Tiek rādīta Braila tastatūra. Pavērsiet tālruni ar ekrānu prom no sevis. Pagrieziet tālruni horizontāli ainavas pozīcijā. Pēc tam sāciet rakstīt.</string>
+  <string name="finish_tutorial_announcement_tablet">Tiek rādīta Braila tastatūra.</string>
   <string name="perform_hide_keyboard_announcement">Tastatūras paslēpšana</string>
   <string name="perform_switch_keyboard_announcement">Pārslēgt tastatūru</string>
   <string name="perform_submit_text_announcement">Iesniegt tekstu</string>
@@ -264,4 +269,13 @@
         <item quantity="one">%d automātiskās pabeigšanas ieteikums</item>
         <item quantity="other">%d automātiskās pabeigšanas ieteikumi</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Vārdu ieteikumi</string>
+    <string name="title_pref_braille_next_word_suggestions">Nākamā vārda ieteikumi</string>
+    <string name="title_pref_ignored_edges">Ignorētās malas</string>
+    <string name="title_pref_ignored_edge_top">Augšējā mala</string>
+    <string name="title_pref_ignored_edge_bottom">Apakšējā mala</string>
+    <string name="title_pref_ignored_edge_left">Kreisā mala</string>
+    <string name="title_pref_ignored_edge_right">Labā mala</string>
+    <string name="value_ignored_edge_off">Izslēgts</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

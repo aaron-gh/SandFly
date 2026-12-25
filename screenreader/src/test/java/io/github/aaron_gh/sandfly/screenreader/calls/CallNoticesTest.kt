@@ -16,11 +16,14 @@
 
 package io.github.aaron_gh.sandfly.screenreader.calls
 
+import android.media.AudioManager
 import io.github.aaron_gh.sandfly.screenreader.calls.CallNotices.CALL_TYPE_INCOMING
 import io.github.aaron_gh.sandfly.screenreader.calls.CallNotices.CALL_TYPE_ONGOING
 import io.github.aaron_gh.sandfly.screenreader.calls.CallNotices.CALL_TYPE_SCREENING
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.runners.JUnit4
@@ -201,5 +204,89 @@ class CallNoticesTest {
       CallTarget("ringing", CallIntent.Decline),
       CallNotices.declineTarget(ringing, own),
     )
+  }
+
+  /** Telegram's call in progress: a foreground service notification with one action, End call. */
+  private fun telegramCallService(time: Long = 300) =
+    CallNotice(
+      key = "tg-ongoing",
+      packageName = "org.telegram.messenger",
+      postTime = time,
+      ongoing = true,
+      actionTitles = listOf("Ukončit hovor"),
+      callService = true,
+    )
+
+  @Test
+  fun callService_isHungUpWithItsAction_andNotAnswered() {
+    val notices = listOf(telegramCallService())
+    assertEquals(
+      CallTarget("tg-ongoing", CallIntent.Action(0)),
+      CallNotices.endTarget(notices, own),
+    )
+    assertNull(CallNotices.answerTarget(notices, own))
+    assertNull(CallNotices.declineTarget(notices, own))
+  }
+
+  @Test
+  fun callService_comesAfterARingingCall() {
+    val notices = listOf(telegramCallService(300), incomingCallStyle("ringing", 100))
+    assertEquals(CallTarget("ringing", CallIntent.Decline), CallNotices.endTarget(notices, own))
+  }
+
+  @Test
+  fun foregroundServiceNotification_isACallService_onlyWithOneActionOfACallAppDuringACall() {
+    assertTrue(CallNotices.isCallService(true, 1, callApp = true, inCommunication = true))
+    assertFalse(CallNotices.isCallService(false, 1, callApp = true, inCommunication = true))
+    assertFalse(CallNotices.isCallService(true, 0, callApp = true, inCommunication = true))
+    // A media player's previous, play and next.
+    assertFalse(CallNotices.isCallService(true, 3, callApp = true, inCommunication = true))
+    assertFalse(CallNotices.isCallService(true, 1, callApp = false, inCommunication = true))
+    assertFalse(CallNotices.isCallService(true, 1, callApp = true, inCommunication = false))
+  }
+
+  @Test
+  fun callApps_areTelegramBuildsAndAppsThatPostedCalls() {
+    assertTrue(CallNotices.isCallApp("org.telegram.messenger", emptyList()))
+    assertTrue(CallNotices.isCallApp("org.telegram.messenger.web", emptyList()))
+    assertTrue(CallNotices.isCallApp("tw.nekomimi.nekogram", listOf("tw.nekomimi.nekogram")))
+    assertFalse(CallNotices.isCallApp("org.telegram.messengerx", emptyList()))
+    assertFalse(CallNotices.isCallApp("com.example.vpn", listOf("com.whatsapp")))
+  }
+
+  @Test
+  fun mediaControl_hangsUpOnlyCallsOfCallApps() {
+    // Meet's call in progress, from an app that posted no call notification SandFly saw.
+    val meet = ongoingCallStyle("meet", 400).copy(packageName = "com.google.android.apps.tachyon")
+    val telegram = telegramCallService(300)
+    val notices = listOf(meet, telegram)
+    assertEquals(
+      CallTarget("tg-ongoing", CallIntent.Action(0)),
+      CallNotices.endTarget(CallNotices.ofCallApps(notices, emptyList()), own),
+    )
+    assertNull(CallNotices.endTarget(CallNotices.ofCallApps(listOf(meet), emptyList()), own))
+    assertEquals(
+      CallTarget("meet", CallIntent.HangUp),
+      CallNotices.endTarget(
+        CallNotices.ofCallApps(notices, listOf("com.google.android.apps.tachyon")),
+        own,
+      ),
+    )
+  }
+
+  @Test
+  fun mediaControl_looksForACallOnlyWithACallAppOrARecentCall() {
+    val voip = AudioManager.MODE_IN_COMMUNICATION
+    // A VoIP call of an app that never posted a call notification: play or pause.
+    assertFalse(CallNotices.mediaControlLooksForCall(voip, false, false, false))
+    assertTrue(CallNotices.mediaControlLooksForCall(voip, false, true, false))
+    assertTrue(CallNotices.mediaControlLooksForCall(voip, false, false, true))
+    assertTrue(CallNotices.mediaControlLooksForCall(voip, true, false, false))
+    // Telegram rings with the normal audio mode.
+    assertTrue(CallNotices.mediaControlLooksForCall(AudioManager.MODE_NORMAL, true, false, false))
+    assertFalse(CallNotices.mediaControlLooksForCall(AudioManager.MODE_NORMAL, false, true, true))
+    // Play or pause reaches ringing calls and phone calls.
+    assertFalse(CallNotices.mediaControlLooksForCall(AudioManager.MODE_RINGTONE, true, true, true))
+    assertFalse(CallNotices.mediaControlLooksForCall(AudioManager.MODE_IN_CALL, true, true, true))
   }
 }

@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">Bawat row na tulad ng kinaroroonan nito</string>
     <string name="script_builder_rule_for_item_choice">Bawat item na tulad ng sinuring item</string>
     <string name="script_builder_setting_command">Command</string>
+    <string name="script_builder_recording_item_not_pressed">Hindi napindot ang item ng panuntunan. Hindi nire-record ang mga pagpindot bago ito.</string>
+    <string name="script_builder_when_audio_connect">Kapag kumonekta ang isang audio device</string>
+    <string name="script_builder_when_audio_disconnect">Kapag nadiskonekta ang isang audio device</string>
+    <string name="script_builder_when_audio_connect_value">Kapag kumonekta ang isang audio device: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Kapag nadiskonekta ang isang audio device: %1$s</string>
+    <string name="script_builder_device_name">Pangalan ng device</string>
 </resources>

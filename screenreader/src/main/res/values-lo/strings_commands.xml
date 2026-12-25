@@ -98,4 +98,15 @@
     <string name="command_choose_quick_task">ເລືອກທ່າທາງໜ້າວຽກດ່ວນ</string>
     <string name="command_no_quick_tasks">ບໍ່ມີທ່າທາງໜ້າວຽກດ່ວນ</string>
     <string name="command_remove_quick_task">ລຶບອອກຈາກໜ້າວຽກດ່ວນ</string>
+    <string name="commands_category_item_swipes">ການປັດເທິງລາຍການ</string>
+    <string name="shortcut_add_macro_for_app">ເພີ່ມມາໂຄຣສຳລັບແອັບນີ້</string>
+    <string name="title_pref_item_gestures">ທ່າທາງເທິງລາຍການ</string>
+    <string name="title_pref_gesture_order">ລຳດັບທ່າທາງ</string>
+    <string name="shortcut_item_gestures_for_item">ທ່າທາງສຳລັບລາຍການນີ້</string>
+    <string name="item_gestures_add_rule">ເພີ່ມກົດ</string>
+    <string name="item_gestures_applies_when">ໃຊ້ເມື່ອ</string>
+    <string name="item_gestures_delete_rule">ລຶບກົດ</string>
+    <string name="item_gestures_new_name">ກົດ <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">ສະແດງເປັນ</string>
+    <string name="list_grid_columns_automatic">ອັດຕະໂນມັດ</string>
 </resources>

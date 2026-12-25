@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Следващо заглавие от ниво 5</string>
   <string name="shortcut_previous_heading_6">Предишно заглавие от ниво 6</string>
   <string name="shortcut_next_heading_6">Следващо заглавие от ниво 6</string>
+    <string name="shortcut_text_start">Начало на текста</string>
+    <string name="shortcut_text_end">Край на текста</string>
 </resources>

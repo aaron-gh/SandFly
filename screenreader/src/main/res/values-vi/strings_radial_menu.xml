@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Huỷ</string>
     <string name="radial_menu_closed">Đã đóng trình đơn</string>
     <string name="hint_radial_menu">Chạm vào giữa màn hình và trượt về phía một mục, sau đó nhấc ngón tay để chọn. Nhấc ngón tay ở giữa để đóng.</string>
+    <string name="hint_radial_menu_at_touch">Chạm vào nơi trình đơn đã mở và trượt về phía một mục, sau đó nhấc ngón tay để chọn. Nhấc ngón tay ở giữa để đóng.</string>
 </resources>

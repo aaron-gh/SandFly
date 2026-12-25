@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_sound_themes">Tema suara</string>
-    <string name="summary_pref_sound_themes">Instal dan pilih kumpulan suara dan getaran, ganti suara tertentu dengan suara Anda sendiri, serta aktifkan suara dan getaran kontrol dan audio 3D.</string>
+    <string name="summary_pref_sound_themes">Instal dan pilih kumpulan suara dan getaran, ganti suara tertentu dengan file suara Anda, serta aktifkan suara dan getaran kontrol dan audio 3D.</string>
     <string name="sound_themes_installed_category">Tema terinstal</string>
     <string name="sound_theme_backtalk">SandFly</string>
-    <string name="sound_theme_backtalk_description">Suara dan getaran bawaan SandFly, serta suara Anda sendiri.</string>
+    <string name="sound_theme_backtalk_description">Suara dan getaran bawaan SandFly, serta file suara yang Anda tambahkan.</string>
     <string name="sound_theme_in_use">Digunakan</string>
     <string name="sound_theme_by">Oleh <xliff:g id="author" example="Bryan Smart">%1$s</xliff:g></string>
     <string name="sound_theme_license">Lisensi: <xliff:g id="license" example="GPL-2.0">%1$s</xliff:g></string>
@@ -31,18 +31,18 @@
     <string name="sound_theme_export_failed">SandFly tidak dapat menyimpan file tema.</string>
     <string name="sound_theme_no_picker">Tidak ada aplikasi di perangkat ini untuk memilih file.</string>
     <string name="title_pref_theme_sounds">Suara</string>
-    <string name="summary_pref_theme_sounds">Ganti suara apa pun dari tema ini dengan file suara Anda sendiri.</string>
+    <string name="summary_pref_theme_sounds">Ganti suara apa pun dari tema ini dengan file suara Anda.</string>
     <string name="sound_themes_install_category">Instal tema</string>
     <string name="title_pref_sound_theme_install_file">Dari file</string>
     <string name="summary_pref_sound_theme_install_file">File tema adalah file ZIP. Anda juga dapat membukanya dengan SandFly atau membagikannya ke SandFly dari aplikasi lain.</string>
     <string name="title_pref_sound_theme_install_link">Dari tautan</string>
     <string name="summary_pref_sound_theme_install_link">Tautan ke file tema, atau ke repositori GitHub yang berisi tema. Anda juga dapat membagikan tautan ke SandFly dari browser.</string>
     <string name="title_pref_sound_theme_install_source">Dari sebuah sumber</string>
-    <string name="summary_pref_sound_theme_install_source">File tema dalam repositori di GitHub, GitLab, Codeberg, Gitea atau Bitbucket.</string>
+    <string name="summary_pref_sound_theme_install_source">File tema dalam repositori di GitHub, GitLab, Codeberg, Gitea, atau Bitbucket.</string>
     <string name="sound_theme_sources">Sumber tema suara</string>
     <string name="sound_theme_source_empty">Tidak ada tema suara di sumber ini</string>
     <string name="sound_theme_source_failed">Tidak dapat memuat tema suara. <xliff:g id="reason" example="HTTP 404">%1$s</xliff:g></string>
-    <string name="sound_theme_source_remove_message">Tema suara yang diinstal darinya tetap terinstal.</string>
+    <string name="sound_theme_source_remove_message">Tema suara yang diinstal dari sumber ini tetap terinstal.</string>
     <string name="sound_theme_link_message">Masukkan atau tempel tautan ke file tema, atau ke repositori GitHub yang berisi tema.</string>
     <string name="sound_theme_link_hint">https://</string>
     <string name="sound_theme_install_label">Instal tema suara</string>

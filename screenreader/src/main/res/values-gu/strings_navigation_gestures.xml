@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">આગલું હેડિંગ 5</string>
   <string name="shortcut_previous_heading_6">પાછલું હેડિંગ 6</string>
   <string name="shortcut_next_heading_6">આગલું હેડિંગ 6</string>
+    <string name="shortcut_text_start">ટેક્સ્ટની શરૂઆત</string>
+    <string name="shortcut_text_end">ટેક્સ્ટનો અંત</string>
 </resources>

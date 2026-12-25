@@ -23,7 +23,9 @@ import static android.view.textservice.SuggestionsInfo.RESULT_ATTR_IN_THE_DICTIO
 import static android.view.textservice.SuggestionsInfo.RESULT_ATTR_LOOKS_LIKE_TYPO;
 
 import android.content.Context;
+import android.content.res.Resources;
 import android.os.Handler;
+import android.os.LocaleList;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.text.Spannable;
@@ -95,8 +97,18 @@ public class SpellChecker {
   private final CharSequence text;
   private final TextServicesManager textServicesManager;
   private final SpellCheckingListener listener;
-  /** The language of the keyboard in use, which the check is in, or null for the settings'. */
+  /**
+   * The language the check is in: the one chosen in SandFly's settings, else the keyboard's, or null
+   * for Android's spell checker settings'.
+   */
   private final @Nullable Locale locale;
+  /** Whether {@link #locale} is chosen in SandFly's settings rather than the keyboard's. */
+  private final boolean languageChosen;
+  /**
+   * Whether the app's misspelled words and grammar errors are left out of the result, as they are
+   * in another language than {@link #locale}.
+   */
+  private final boolean appMarksLeftOut;
   private @Nullable SpellCheckerSession session;
   /** Runs when the result of a background check is in the cache. */
   private Runnable onChecked = () -> {};
@@ -117,17 +129,23 @@ public class SpellChecker {
    * SpellCheckerSessionListener}.
    */
   public SpellChecker(Context context, CharSequence text, SpellCheckingListener listener) {
-    this(context, text, listener, keyboardLocale(context));
+    this(context, text, listener, chosenLanguage());
   }
 
+  /**
+   * A check in {@code chosen}, the language chosen in SandFly's settings, or in the keyboard's
+   * where it is null.
+   */
   private SpellChecker(
       Context context,
       CharSequence text,
       SpellCheckingListener listener,
-      @Nullable Locale locale) {
+      @Nullable Locale chosen) {
     this.text = text instanceof Spannable ? text : new SpannableString(text);
     this.listener = listener;
-    this.locale = locale;
+    this.languageChosen = chosen != null;
+    this.locale = chosen != null ? chosen : keyboardLocale(context);
+    this.appMarksLeftOut = leavesOutAppMarks(locale, languageChosen, systemLocale());
     this.textServicesManager =
         (TextServicesManager) context.getSystemService(Context.TEXT_SERVICES_MANAGER_SERVICE);
   }
@@ -144,6 +162,63 @@ public class SpellChecker {
       return imm == null ? null : localeOf(imm.getCurrentInputMethodSubtype());
     } catch (RuntimeException e) {
       LogUtils.w(TAG, "No keyboard language: %s", e.toString());
+      return null;
+    }
+  }
+
+  /**
+   * The language chosen for spell checking in SandFly's settings, used in place of the keyboard's,
+   * or null where none is.
+   */
+  private static @Nullable Locale chosenLanguage() {
+    @Nullable LocalChecker checker = localChecker;
+    if (checker == null) {
+      return null;
+    }
+    try {
+      return checker.language();
+    } catch (RuntimeException e) {
+      LogUtils.w(TAG, "No chosen language: %s", e.toString());
+      return null;
+    }
+  }
+
+  /**
+   * Whether {@code span}, which the app marked in its text, is kept. Where {@code appMarksLeftOut},
+   * the app's misspelled words and grammar errors, found in the language of the app's spell
+   * checker, are not.
+   */
+  @VisibleForTesting
+  static boolean isAppSpanKept(SuggestionSpan span, boolean appMarksLeftOut) {
+    return !appMarksLeftOut || (span.getFlags() & (FLAG_MISSPELLED | FLAG_GRAMMAR_ERROR)) == 0;
+  }
+
+  /**
+   * Whether a check in {@code locale} leaves out the app's misspelled words and grammar errors:
+   * where the language is chosen in SandFly's settings, or is the keyboard's, such as the braille
+   * keyboard's table language, and not the system language {@code system}. Apps check in the
+   * system language where Android's spell checker is set to the system languages, whatever the
+   * keyboard's.
+   */
+  @VisibleForTesting
+  static boolean leavesOutAppMarks(
+      @Nullable Locale locale, boolean languageChosen, @Nullable Locale system) {
+    if (languageChosen) {
+      return true;
+    }
+    return locale != null
+        && system != null
+        && !system.getLanguage().isEmpty()
+        && !locale.getLanguage().equals(system.getLanguage());
+  }
+
+  /** The system language, which apps' spell checking takes, or null if it can't be read. */
+  private static @Nullable Locale systemLocale() {
+    try {
+      LocaleList locales = Resources.getSystem().getConfiguration().getLocales();
+      return locales.isEmpty() ? null : locales.get(0);
+    } catch (RuntimeException e) {
+      LogUtils.w(TAG, "No system language: %s", e.toString());
       return null;
     }
   }
@@ -240,6 +315,14 @@ public class SpellChecker {
      * instead.
      */
     @Nullable List<Misspelling> check(CharSequence text);
+
+    /**
+     * The language chosen for spell checking, used by Android's spell checker in place of the
+     * keyboard's, or null for the keyboard's.
+     */
+    default @Nullable Locale language() {
+      return null;
+    }
   }
 
   private static @Nullable LocalChecker localChecker;
@@ -285,9 +368,12 @@ public class SpellChecker {
               new MisspellingSpan(context, misspelling)));
     }
     SuggestionSpan[] appSpans = spanned.getSpans(0, spanned.length(), SuggestionSpan.class);
+    boolean languageChosen = chosenLanguage() != null;
     List<SpellingSuggestion> fromApp = new ArrayList<>();
     for (SuggestionSpan span : appSpans) {
-      fromApp.add(createSpellingSuggestion(spanned, span));
+      if (isAppSpanKept(span, languageChosen)) {
+        fromApp.add(createSpellingSuggestion(spanned, span));
+      }
     }
     return wrapSuggestionSpans(text, mergeSuggestions(fromApp, local));
   }
@@ -355,7 +441,8 @@ public class SpellChecker {
       return checkedLocally;
     }
 
-    @Nullable Locale locale = keyboardLocale(context);
+    final SpellChecker spellChecker = new SpellChecker(context, text, listener, chosenLanguage());
+    @Nullable Locale locale = spellChecker.locale;
     @Nullable CharSequence cached = resultCache.get(text, locale);
     if (cached != null) {
       LogUtils.v(TAG, "Get result from the cache.");
@@ -366,7 +453,6 @@ public class SpellChecker {
       return text;
     }
 
-    final SpellChecker spellChecker = new SpellChecker(context, text, listener, locale);
     final AtomicReference<Looper> threadLooper = new AtomicReference<>();
     final Thread thread =
         new Thread(
@@ -403,7 +489,8 @@ public class SpellChecker {
     }
 
     CharSequence result =
-        wrapSuggestionSpansForAllMisspelledWords(context, text, spellChecker.listener.getResult());
+        wrapSuggestionSpansForAllMisspelledWords(
+            context, text, spellChecker.listener.getResult(), spellChecker.appMarksLeftOut);
     updateCachedResult(result, locale);
     return result;
   }
@@ -454,7 +541,9 @@ public class SpellChecker {
       onChecked.run();
       return;
     }
-    @Nullable Locale locale = keyboardLocale(context);
+    SpellCheckingListener listener = new SpellCheckingListener();
+    SpellChecker check = new SpellChecker(context, text, listener, chosenLanguage());
+    @Nullable Locale locale = check.locale;
     if (resultCache.get(text, locale) != null) {
       onChecked.run();
       return;
@@ -464,8 +553,6 @@ public class SpellChecker {
       return;
     }
     cancelBackgroundCheck();
-    SpellCheckingListener listener = new SpellCheckingListener();
-    SpellChecker check = new SpellChecker(context, text, listener, locale);
     check.onChecked = onChecked;
     listener.onFinishedCallback =
         () -> {
@@ -474,7 +561,8 @@ public class SpellChecker {
           }
           cancelBackgroundCheck();
           updateCachedResult(
-              wrapSuggestionSpansForAllMisspelledWords(context, text, listener.getResult()),
+              wrapSuggestionSpansForAllMisspelledWords(
+                  context, text, listener.getResult(), check.appMarksLeftOut),
               locale);
           check.onChecked.run();
         };
@@ -519,7 +607,11 @@ public class SpellChecker {
    */
   @CanIgnoreReturnValue
   public boolean perform() {
-    LogUtils.v(TAG, "Start a session for [%s]", text);
+    LogUtils.v(
+        TAG,
+        "Start a session for [%s] in %s",
+        text,
+        locale == null ? "the settings' language" : locale + (languageChosen ? ", chosen" : ""));
     if (TextUtils.isEmpty(text)) {
       LogUtils.e(TAG, "Spell checking in an empty text.");
       return false;
@@ -543,7 +635,8 @@ public class SpellChecker {
               listener,
               /* referToSpellCheckerLanguageSettings= */ false);
     }
-    if (session == null) {
+    // A language chosen in SandFly's settings isn't replaced by the spell checker settings' language.
+    if (session == null && !languageChosen) {
       session =
           textServicesManager.newSpellCheckerSession(
               /* bundle= */ null,
@@ -564,7 +657,10 @@ public class SpellChecker {
   }
 
   private static List<SpellingSuggestion> mergeSuggestions(
-      Context context, CharSequence text, ImmutableList<SentenceSuggestionsInfo> results) {
+      Context context,
+      CharSequence text,
+      ImmutableList<SentenceSuggestionsInfo> results,
+      boolean appMarksLeftOut) {
     // Merges two suggestions list in order of misspelled words index.
     if (TextUtils.isEmpty(text)) {
       return ImmutableList.of();
@@ -614,7 +710,9 @@ public class SpellChecker {
         spanned.getSpans(0, spanned.length(), SuggestionSpan.class);
     List<SpellingSuggestion> suggestionsForOriginalSuggestionSpan = new ArrayList<>();
     for (SuggestionSpan suggestionSpan : originalSuggestionSpans) {
-      suggestionsForOriginalSuggestionSpan.add(createSpellingSuggestion(spanned, suggestionSpan));
+      if (isAppSpanKept(suggestionSpan, appMarksLeftOut)) {
+        suggestionsForOriginalSuggestionSpan.add(createSpellingSuggestion(spanned, suggestionSpan));
+      }
     }
 
     return mergeSuggestions(suggestionsForOriginalSuggestionSpan, suggestionsForSpellCheck);
@@ -688,7 +786,22 @@ public class SpellChecker {
       Context context,
       CharSequence text,
       ImmutableList<SentenceSuggestionsInfo> sentenceSuggestionsInfos) {
-    return wrapSuggestionSpans(text, mergeSuggestions(context, text, sentenceSuggestionsInfos));
+    return wrapSuggestionSpansForAllMisspelledWords(
+        context, text, sentenceSuggestionsInfos, /* appMarksLeftOut= */ false);
+  }
+
+  /**
+   * {@code text} with the misspelled words of {@code sentenceSuggestionsInfos} and those the app
+   * marked, without the app's misspelled words where {@code appMarksLeftOut}.
+   */
+  @VisibleForTesting
+  static CharSequence wrapSuggestionSpansForAllMisspelledWords(
+      Context context,
+      CharSequence text,
+      ImmutableList<SentenceSuggestionsInfo> sentenceSuggestionsInfos,
+      boolean appMarksLeftOut) {
+    return wrapSuggestionSpans(
+        text, mergeSuggestions(context, text, sentenceSuggestionsInfos, appMarksLeftOut));
   }
 
   @Nullable

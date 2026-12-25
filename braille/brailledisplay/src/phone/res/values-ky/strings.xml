@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Коштомо жазуулар жеткиликтүү болгондо, ар дайым бул билдирүүнү көрсөтүү</string>
   <string name="bd_usb_connect_dialog_title">Брайль дисплейи USB\'ге туташты</string>
   <string name="bd_usb_connect_dialog_message">%s түзмөгүңүздүн батареясы брайль дисплейиңизди кубаттап жатат.\n\nЭгер Bluetooth\'га которулгуңуз келсе, USB же USB түйүнүңүздү ажыратып, SandFly параметрлери &gt; Брайль дисплейине өтүңүз.</string>
-  <string name="bd_device">телефон</string>
+  <string name="bd_device_phone">телефон</string>
+  <string name="bd_device_tablet">планшет</string>
   <string name="bd_battery_low_dialog_title">%s батареясы аз</string>
   <string name="bd_battery_low_dialog_message">%s түзмөгүнүн батареясы брайль дисплейин кубаттайт.\n\nБатареянын кубатын үнөмдөө үчүн:\n\n
     1. Брайль дисплейинин параметрлерине өтүңүз\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Экрандагы Брайль чыгарылышы өчүк</string>
     <string name="pref_secondary_output_code_title">Кошумча Брайль таблицасы</string>
     <string name="pref_secondary_output_code_none">Жок</string>
+    <string name="bd_preference_key_learning_mode_title">Брайль дисплейинин буйруктарын машыгуу</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Брайль дисплейиңизде жеткиликтүү буйруктарды үйрөнүү</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Буйруктарды үйрөнүү үчүн брайль дисплейин туташтырыңыз</string>
+    <string name="bd_learning_mode_instructions">Брайль дисплейинин баскычынын милдетин билүү үчүн аны басыңыз. Чыгуу үчүн Ctrl+W же Escape баскычын басыңыз.</string>
+    <string name="bd_learning_mode_outro_message">Үйрөнүү режими токтотулууда</string>
+    <string name="bd_learning_mode_no_display_found">Дисплей табылган жок, үйрөнүү режими токтотулду. Брайль дисплейин туташтырып, үйрөнүү режимин кайра иштетиңиз.</string>
+    <string name="display_access_channel">Брайль дисплейин колдонгон колдонмолор</string>
+    <string name="display_access_ask_title"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> колдонмосуна брайль дисплейиңизди колдонууга уруксат берилсинби?</string>
+    <string name="display_access_ask_text">Сиз уруксат бергенге чейин дисплей SandFly\'да калат.</string>
+    <string name="display_access_warning"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> брайль дисплейин колдонуп турганда, дисплейде басылган ар бир баскычты, анын ичинде сиз тергенди, алат жана клеткаларда өзү тандаганды көрсөтөт. Ошол убакта SandFly дисплейди колдонбойт. Ишенген колдонмолорго гана уруксат бериңиз.</string>
+    <string name="display_access_allow">Уруксат берүү</string>
+    <string name="display_access_deny">Уруксат бербөө</string>
+    <string name="display_access_apps_title">Брайль дисплейин колдонгон колдонмолор</string>
+    <string name="display_access_apps_summary">Сиз уруксат берген колдонмолор брайль дисплейин өздөрүнүн BRLTTY программасы менен колдоно алат. Бири колдонуп турганда SandFly дисплейди колдонбойт, ал эми колдонмо андагы ар бир басылган баскычты алат.</string>
+    <string name="display_access_apps_none">Брайль дисплейин эч бир колдонмо колдоно албайт.</string>
+    <string name="pref_bd_math_code_title">Математика үчүн брайль коду</string>
+    <string name="pref_bd_latex_as_math_title">LaTeX\'ти математика катары көрсөтүү</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB техникалык</string>
+    <string name="pref_bd_following_items_title">Көп саптуу дисплейлерде кийинки элементтерди көрсөтүү</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad графикалык аймагы</string>
+    <string name="pref_bd_graphic_area_text_title">Текст</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Фокустагы элементтин сүрөтү</string>
 </resources>

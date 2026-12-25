@@ -42,6 +42,7 @@ import android.graphics.RectF;
 import android.os.Bundle;
 import android.os.LocaleList;
 import android.os.Parcelable;
+import android.os.SystemClock;
 import android.text.Editable;
 import android.text.NoCopySpan;
 import android.text.SpanWatcher;
@@ -54,6 +55,7 @@ import android.text.style.ClickableSpan;
 import android.text.style.SuggestionSpan;
 import android.text.style.URLSpan;
 import android.util.Pair;
+import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction;
 import android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo;
@@ -228,6 +230,8 @@ public class AccessibilityNodeInfoUtils {
   }
 
   private static final int SYSTEM_ACTION_MAX = 0x01FFFFFF;
+  // IDs of Android's own resources start with package 0x01.
+  private static final int FRAMEWORK_RESOURCE_ID_MIN = 0x01000000;
 
   public static final int WINDOW_TYPE_PICTURE_IN_PICTURE = 1000;
 
@@ -619,14 +623,135 @@ public class AccessibilityNodeInfoUtils {
                 && (!isPlainViewScrollingWithoutAxis(node) || hasStackedRows(node));
           });
 
+  /** Only the last list. This is evidence of its axis, never a target position. */
+  private record VerticalRange(AccessibilityNodeInfo list, boolean single, long time,
+      @Nullable Rect confirmedViewport) {}
+
+  private static volatile @Nullable VerticalRange verticalRange;
+
+  public static void clearSingleRowScroll() {
+    verticalRange = null;
+  }
+
+  /** Use the source already obtained by the scroll interpreter, without another app request. */
+  public static void noteSingleRowScroll(
+      @Nullable AccessibilityNodeInfo source, AccessibilityEvent event) {
+    if (source == null || !BuildVersionUtils.isAtLeastT()
+        || event.getEventType() != AccessibilityEvent.TYPE_VIEW_SCROLLED
+        || !TextUtils.equals(source.getClassName(), "android.view.View")
+        || event.getFromIndex() < 0 || event.getToIndex() < event.getFromIndex()
+        || event.getToIndex() >= event.getItemCount() || event.getItemCount() < 2
+        || event.getScrollDeltaX() != 0 || event.getScrollDeltaY() == 0) {
+      verticalRange = null;
+      return;
+    }
+    // A final step of -1 is indistinguishable from an undefined delta. It cannot
+    // establish or renew evidence of vertical movement.
+    if (event.getScrollDeltaY() == -1) {
+      VerticalRange last = verticalRange;
+      if (last != null && !source.equals(last.list())) {
+        verticalRange = null;
+      }
+      return;
+    }
+    boolean single = event.getFromIndex() == event.getToIndex();
+    boolean confirmsSingle = single && source.getChildCount() == 1;
+    Rect confirmedViewport = null;
+    VerticalRange previous = verticalRange;
+    boolean keep = previous != null && previous.confirmedViewport() != null
+        && previous.list().equals(source);
+    if ((confirmsSingle || keep) && source.isScrollable()) {
+      AccessibilityNodeInfoCompat list = AccessibilityNodeInfoCompat.wrap(source);
+      if (isPlainViewScrollingWithoutAxis(list)
+          && supportsAction(list, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId())) {
+        Rect viewport = new Rect();
+        list.getBoundsInScreen(viewport);
+        // A later valid vertical scroll can temporarily expose more rows. Its range does not
+        // contradict the axis already confirmed for this same list and viewport.
+        if (confirmsSingle || (keep && matchesConfirmedViewport(previous, list, viewport))) {
+          confirmedViewport = viewport;
+        }
+      }
+    }
+    verticalRange = new VerticalRange(source, single, event.getEventTime(), confirmedViewport);
+  }
+
+  private static boolean currentMotion(VerticalRange last) {
+    long age = SystemClock.uptimeMillis() - last.time();
+    return age >= 0 && age <= 1000;
+  }
+
+  /** Whether the one child is a row of this list, even though its content may have many parts. */
+  @SuppressWarnings("deprecation") // Screen bounds can be clipped to the list.
+  public static boolean hasSingleTallRow(AccessibilityNodeInfoCompat node) {
+    VerticalRange last = verticalRange;
+    if (last == null || !last.list().equals(node.unwrap())
+        || (!currentMotion(last) && last.confirmedViewport() == null)
+        || node.getChildCount() != 1
+        || !isPlainViewScrollingWithoutAxis(node)
+        || !supportsAction(node, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId())) {
+      return false;
+    }
+    AccessibilityNodeInfoCompat child = node.getChild(0);
+    return isTallVisibleRow(node, child, !last.single(), last, /* allowRetained= */ true);
+  }
+
+  // Scroll events can still describe the preceding frame. In this case only use evidence of
+  // the vertical axis, never derive a position from the older range.
+  @SuppressWarnings("deprecation")
+  private static boolean isTallVisibleRow(AccessibilityNodeInfoCompat node,
+      @Nullable AccessibilityNodeInfoCompat child, boolean changing, VerticalRange last,
+      boolean allowRetained) {
+    boolean recent = currentMotion(last);
+    if (child == null || !child.isVisibleToUser()
+        || (!recent && (!allowRetained || last.confirmedViewport() == null
+            || SystemClock.uptimeMillis() < last.time()))) {
+      return false;
+    }
+    Rect list = new Rect();
+    Rect row = new Rect();
+    node.getBoundsInScreen(list);
+    child.getBoundsInParent(row);
+    if (list.isEmpty() || row.width() != list.width() || row.height() <= list.height()) {
+      return false;
+    }
+    child.getBoundsInScreen(row);
+    if (!row.intersect(list) || row.left != list.left || row.right != list.right
+        || (row.top != list.top && row.bottom != list.bottom)) {
+      return false;
+    }
+    boolean covers = list.height() - row.height() <= list.height() / 100;
+    if (recent) {
+      return !changing || covers;
+    }
+    // The reader can spend minutes speaking a single tall item. Its list's confirmed axis is
+    // still useful after motion stops if the same view and a viewport-filling row remain.
+    boolean retained = covers && matchesConfirmedViewport(last, node, list);
+    if (retained && changing) {
+      LogUtils.d(TAG, "Using the confirmed vertical axis after the visible row range changed.");
+    }
+    return retained;
+  }
+
+  private static boolean matchesConfirmedViewport(
+      VerticalRange last, AccessibilityNodeInfoCompat node, Rect viewport) {
+    AccessibilityNodeInfoCompat previous = AccessibilityNodeInfoCompat.wrap(last.list());
+    return last.list().equals(node.unwrap()) && viewport.equals(last.confirmedViewport())
+        && TextUtils.equals(previous.getPackageName(), node.getPackageName())
+        && TextUtils.equals(previous.getViewIdResourceName(), node.getViewIdResourceName())
+        && TextUtils.equals(previous.getUniqueId(), node.getUniqueId());
+  }
+
   /**
    * Some virtual lists report neither a collection nor an axis. A position action alone
    * doesn't distinguish a horizontal pager. Require two distinct full-width rows in view,
-   * one above the other. A plain View without that evidence is still left alone.
+   * one above the other, or a confirmed vertical scroll to one row taller than the viewport.
    */
   private static boolean hasStackedRows(AccessibilityNodeInfoCompat node) {
-    if (!supportsAction(node, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId())
-        || node.getChildCount() < 2) {
+    if (node.getChildCount() < 2) {
+      return hasSingleTallRow(node);
+    }
+    if (!supportsAction(node, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId())) {
       return false;
     }
     Rect list = new Rect();
@@ -635,11 +760,17 @@ public class AccessibilityNodeInfoUtils {
       return false;
     }
     Rect first = null;
+    boolean complete = true;
+    AccessibilityNodeInfoCompat visible = null;
     Rect row = new Rect();
     int count = Math.min(node.getChildCount(), 4);
     for (int i = 0; i < count; i++) {
       AccessibilityNodeInfoCompat item = node.getChild(i);
-      if (item == null || !item.isVisibleToUser()) {
+      if (item == null) {
+        complete = false;
+        continue;
+      }
+      if (!item.isVisibleToUser()) {
         continue;
       }
       item.getBoundsInScreen(row);
@@ -647,13 +778,52 @@ public class AccessibilityNodeInfoUtils {
         return false;
       }
       if (first != null) {
-        return first.bottom <= row.top || row.bottom <= first.top;
+        if (first.bottom <= row.top || row.bottom <= first.top) {
+          return true;
+        }
+        return count == 2 && node.getChildCount() == 2 && complete && visible != null
+            && isConfirmedTallTransition(node, visible, item, list, first, row);
       }
       first = new Rect(row);
+      visible = item;
     }
-    return false;
+    VerticalRange last = verticalRange;
+    return complete && visible != null && count == node.getChildCount() && last != null
+        && last.list().equals(node.unwrap()) && isTallVisibleRow(node, visible, true, last,
+            /* allowRetained= */ false);
   }
 
+
+  /** Temporarily overlapping rows can be exposed in a moving, already confirmed vertical list. */
+  @SuppressWarnings("deprecation") // The unclipped row height is reported in parent bounds.
+  private static boolean isConfirmedTallTransition(
+      AccessibilityNodeInfoCompat node, AccessibilityNodeInfoCompat firstItem,
+      AccessibilityNodeInfoCompat secondItem, Rect viewport, Rect first, Rect second) {
+    VerticalRange last = verticalRange;
+    if (firstItem.equals(secondItem) || last == null || !currentMotion(last)
+        || !matchesConfirmedViewport(last, node, viewport)) {
+      return false;
+    }
+    Rect upper = first.top < second.top ? first : second;
+    Rect lower = upper == first ? second : first;
+    // Both rows are full width and each has a visible part at its own edge. Two pages that
+    // cover the same area, or an incomplete frame, do not establish this vertical structure.
+    if (upper.top != viewport.top || lower.bottom != viewport.bottom
+        || upper.top >= lower.top || upper.bottom >= lower.bottom) {
+      return false;
+    }
+    Rect size = new Rect();
+    firstItem.getBoundsInParent(size);
+    boolean tall = size.height() > viewport.height();
+    if (!tall) {
+      secondItem.getBoundsInParent(size);
+      tall = size.height() > viewport.height();
+    }
+    if (tall) {
+      LogUtils.d(TAG, "Using the confirmed vertical axis through overlapping tall rows.");
+    }
+    return tall;
+  }
 
   /**
    * Returns whether {@code node} is a plain android.view.View that scrolls only forward and back:
@@ -902,38 +1072,57 @@ public class AccessibilityNodeInfoUtils {
     return customActions;
   }
 
+  /**
+   * Whether {@code action} is one an app made up, as opposed to one of Android's own. Android's
+   * newer actions have IDs from Android's resource range, up to {@link #SYSTEM_ACTION_MAX}. Some
+   * apps give their own actions IDs from that range too: such an action is the app's own when it
+   * has a label and neither this version of Android nor AndroidX has a standard action with its ID.
+   */
   public static boolean isCustomAction(AccessibilityActionCompat action) {
     int id = action.getId();
     if (id > SYSTEM_ACTION_MAX) {
       return true;
     }
-    // Some apps give their own actions IDs from android.R.id. Allow named actions there when
-    // they don't use an ID already assigned to a standard accessibility action.
-    if ((id >>> 16) != (android.R.id.background >>> 16) || TextUtils.isEmpty(action.getLabel())) {
-      return false;
-    }
-    ImmutableSet<Integer> standardIds = StandardActionIds.IDS;
-    return standardIds != null && !standardIds.contains(id);
+    return id >= FRAMEWORK_RESOURCE_ID_MIN
+        && !TextUtils.isEmpty(action.getLabel())
+        && !StandardActionIds.IDS.contains(id);
   }
 
-  /** Loads the public action constants of the running Android version on first use. */
+  /** The IDs of the standard actions of this version of Android and of AndroidX, read once. */
   private static final class StandardActionIds {
-    private static final @Nullable ImmutableSet<Integer> IDS = load();
+    private static final ImmutableSet<Integer> IDS = load();
 
-    private static @Nullable ImmutableSet<Integer> load() {
+    private static ImmutableSet<Integer> load() {
       ImmutableSet.Builder<Integer> ids = ImmutableSet.builder();
-      try {
-        for (Field field : AccessibilityAction.class.getFields()) {
-          if (field.getType() == AccessibilityAction.class && Modifier.isStatic(field.getModifiers())) {
-            AccessibilityAction action = (AccessibilityAction) field.get(null);
-            if (action != null) {
-              ids.add(action.getId());
-            }
-          }
+      for (Field field : AccessibilityAction.class.getFields()) {
+        if (field.getType() != AccessibilityAction.class
+            || !Modifier.isStatic(field.getModifiers())) {
+          continue;
         }
-      } catch (IllegalAccessException | SecurityException e) {
-        LogUtils.w(TAG, "Could not read Android's standard accessibility actions: %s", e);
-        return null;
+        try {
+          AccessibilityAction action = (AccessibilityAction) field.get(null);
+          if (action != null) {
+            ids.add(action.getId());
+          }
+        } catch (IllegalAccessException | RuntimeException e) {
+          LogUtils.w(TAG, "Could not read the standard action %s: %s", field.getName(), e);
+        }
+      }
+      // AndroidX knows actions of newer versions of Android than the one running, and an app can
+      // offer those on an older version.
+      for (Field field : AccessibilityActionCompat.class.getFields()) {
+        if (field.getType() != AccessibilityActionCompat.class
+            || !Modifier.isStatic(field.getModifiers())) {
+          continue;
+        }
+        try {
+          AccessibilityActionCompat action = (AccessibilityActionCompat) field.get(null);
+          if (action != null) {
+            ids.add(action.getId());
+          }
+        } catch (IllegalAccessException | RuntimeException e) {
+          LogUtils.w(TAG, "Could not read the standard action %s: %s", field.getName(), e);
+        }
       }
       return ids.build();
     }

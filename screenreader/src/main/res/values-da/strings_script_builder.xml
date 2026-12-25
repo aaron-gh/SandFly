@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">Hver række som den, det er i</string>
     <string name="script_builder_rule_for_item_choice">Hvert element som det undersøgte element</string>
     <string name="script_builder_setting_command">Kommando</string>
+    <string name="script_builder_recording_item_not_pressed">Der blev ikke trykket på reglens element. Tryk før det optages ikke.</string>
+    <string name="script_builder_when_audio_connect">Når en lydenhed tilsluttes</string>
+    <string name="script_builder_when_audio_disconnect">Når en lydenhed afbrydes</string>
+    <string name="script_builder_when_audio_connect_value">Når en lydenhed tilsluttes: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Når en lydenhed afbrydes: %1$s</string>
+    <string name="script_builder_device_name">Enhedsnavn</string>
 </resources>

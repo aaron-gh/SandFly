@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">لا شيء</string>
     <string name="value_locked_touch_sound">صوت</string>
     <string name="value_locked_touch_vibration">اهتزاز</string>
+    <string name="value_lock_touch_proximity_in_call">أثناء تغطية مستشعر القرب خلال مكالمة</string>
 </resources>

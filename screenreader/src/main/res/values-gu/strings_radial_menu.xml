@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">રદ કરો</string>
     <string name="radial_menu_closed">મેનૂ બંધ કર્યું</string>
     <string name="hint_radial_menu">સ્ક્રીનની મધ્યમાં સ્પર્શ કરો અને આઇટમ તરફ આંગળી સ્લાઇડ કરો, પછી તેને પસંદ કરવા માટે આંગળી ઉઠાવો. બંધ કરવા માટે મધ્યમાં આંગળી ઉઠાવો.</string>
+    <string name="hint_radial_menu_at_touch">મેનૂ જ્યાં ખૂલ્યું ત્યાં ટચ કરો અને આઇટમ તરફ સ્લાઇડ કરો, પછી તેને પસંદ કરવા માટે આંગળી ઉઠાવો. બંધ કરવા માટે મધ્યમાં આંગળી ઉઠાવો.</string>
 </resources>

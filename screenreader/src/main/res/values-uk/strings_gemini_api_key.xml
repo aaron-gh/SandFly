@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gemini_api_key">Ключ API Gemini</string>
-    <string name="summary_pref_gemini_api_key_built_in">Використовується ключ, вбудований у цю програму</string>
+    <string name="summary_pref_gemini_api_key_built_in">Використовується ключ, вбудований у цей додаток</string>
     <string name="gemini_api_key_dialog_message">Отримайте безкоштовний ключ API у Google AI Studio за адресою aistudio.google.com/apikey і вставте його сюди. Щоб видалити ключ, очистьте поле та збережіть.\n\nЗображення й екрани, опис яких ви запитуєте, надсилаються в Google. У безкоштовному тарифі Google може використовувати їх для покращення своїх продуктів.</string>
     <string name="gemini_api_key_hint">Ключ API</string>
     <string name="gemini_api_key_save">Зберегти</string>
@@ -31,7 +31,7 @@
     <string name="ai_provider_ollama">Ollama Cloud</string>
     <string name="ai_provider_none">Немає</string>
     <string name="ai_service_not_set_up">Не використовується жоден сервіс ШІ. Налаштуйте або виберіть його в розділі «Сервіси ШІ».</string>
-    <string name="ai_provider_none_set_up">Сервіс ШІ не налаштовано. Налаштуйте його в налаштуваннях нижче.</string>
+    <string name="ai_provider_none_set_up">Сервіс ШІ не налаштовано. Налаштуйте його нижче.</string>
     <string name="ai_provider_other">Інший сервіс</string>
     <string name="title_pref_category_ai_services">Сервіси ШІ</string>
     <string name="title_pref_ai_provider">Сервіс ШІ</string>
@@ -60,4 +60,11 @@
     <string name="ai_provider_siliconflow">SiliconFlow</string>
     <string name="ai_service_control_none">Сервіс ШІ не налаштовано</string>
     <string name="ai_service_control_one">Налаштовано лише один сервіс ШІ</string>
+    <string name="summary_pref_gemini_model_no_fallback">Автоматично: Gemini Flash</string>
+    <string name="title_pref_gemini_fallback_model">Резервна модель Gemini</string>
+    <string name="summary_pref_gemini_fallback_model_automatic">Автоматично: Gemini Flash-Lite</string>
+    <string name="ai_service_error_with_code">Сервіс ШІ не зміг відповісти, помилка <xliff:g id="http_status" example="400">%1$d</xliff:g>.</string>
+    <string name="ai_service_error_with_details">Сервіс ШІ не зміг відповісти, помилка <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
+    <string name="title_pref_ai_answer_language">Мова відповідей ШІ</string>
+    <string name="ai_answer_language_source">Мова запитання або тексту</string>
 </resources>

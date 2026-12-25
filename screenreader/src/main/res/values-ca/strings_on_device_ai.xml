@@ -74,4 +74,6 @@
     <string name="summary_pref_on_device_ai_ignore_memory_limits">Permet triar un model que necessita més memòria de la que té aquest telèfon i el carrega sense comprovar la memòria lliure, per provar què passa quan Android l\'atura.</string>
     <string name="on_device_ai_not_enough_memory">No hi ha prou memòria lliure per a %1$s. Tanca algunes aplicacions o tria un model més petit a la configuració d\'IA al dispositiu.</string>
     <string name="on_device_ai_stopped">%1$s s\'ha aturat, probablement perquè el telèfon s\'ha quedat sense memòria. Tria un model més petit a la configuració d\'IA al dispositiu.</string>
+    <string name="on_device_ai_timed_out">%1$s ha tardat massa a respondre. Torna-ho a provar o defineix un Límit de temps per a les respostes més llarg a la configuració d\'IA al dispositiu.</string>
+    <string name="on_device_ai_still_stopping">El model al dispositiu encara està aturant la resposta anterior. Torna-ho a provar d\'aquí a un moment.</string>
 </resources>

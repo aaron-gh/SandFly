@@ -173,4 +173,6 @@
     <string name="bk_gesture_previous_field_suggestion">Suggestion de saisie automatique précédente</string>
     <string name="bk_gesture_next_field_suggestion">Suggestion de saisie automatique suivante</string>
     <string name="bk_gesture_choose_field_suggestion">Choisir la suggestion de saisie automatique</string>
+    <string name="code_user_facing_name_georgian">Géorgien</string>
+    <string name="braille_imported_tables_title">Tables importées</string>
 </resources>

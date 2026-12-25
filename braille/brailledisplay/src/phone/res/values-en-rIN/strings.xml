@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Always show this message when captions are available</string>
   <string name="bd_usb_connect_dialog_title">Braille display connected to USB</string>
   <string name="bd_usb_connect_dialog_message">Your %s\'s battery is charging your braille display.\n\nIf you need to switch to Bluetooth, disconnect your USB or USB hub and go to SandFly settings &gt; Braille display.</string>
-  <string name="bd_device">phone</string>
+  <string name="bd_device_phone">phone</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">%s battery low</string>
   <string name="bd_battery_low_dialog_message">Your %s\'s battery is charging your braille display.\n\nTo save battery:\n\n
     1. Go to braille display settings\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Braille output on screen off</string>
     <string name="pref_secondary_output_code_title">Secondary braille table</string>
     <string name="pref_secondary_output_code_none">None</string>
+    <string name="bd_preference_key_learning_mode_title">Practise braille display commands</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Learn commands available on your braille display</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Connect a braille display to learn commands</string>
+    <string name="bd_learning_mode_instructions">Press a refreshable braille key to learn its function. Press control with w or escape to exit.</string>
+    <string name="bd_learning_mode_outro_message">Stopping learning mode</string>
+    <string name="bd_learning_mode_no_display_found">No display found, stopping learning mode. Please connect Braille display and relaunch learning mode.</string>
+    <string name="display_access_channel">Apps that use the braille display</string>
+    <string name="display_access_ask_title">Allow <xliff:g id="app" example="LinDeck">%1$s</xliff:g> to use your braille display?</string>
+    <string name="display_access_ask_text">SandFly keeps the display until you allow it.</string>
+    <string name="display_access_warning">While <xliff:g id="app" example="LinDeck">%1$s</xliff:g> uses the braille display, it receives every key pressed on the display, including what you type, and shows what it chooses on the cells. SandFly doesn\'t use the display then. Only allow apps you trust.</string>
+    <string name="display_access_allow">Allow</string>
+    <string name="display_access_deny">Don\'t allow</string>
+    <string name="display_access_apps_title">Apps that use the braille display</string>
+    <string name="display_access_apps_summary">Apps that you allow can use the braille display with BRLTTY of their own. While one does, SandFly doesn\'t use the display, and the app receives every key pressed on it.</string>
+    <string name="display_access_apps_none">No apps can use the braille display.</string>
+    <string name="pref_bd_math_code_title">Maths braille code</string>
+    <string name="pref_bd_latex_as_math_title">Show LaTeX as maths</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB technical</string>
+    <string name="pref_bd_following_items_title">Show following items on multi-line displays</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad graphic area</string>
+    <string name="pref_bd_graphic_area_text_title">Text</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Picture of focused item</string>
 </resources>

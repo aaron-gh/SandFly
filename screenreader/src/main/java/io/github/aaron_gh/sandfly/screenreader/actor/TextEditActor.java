@@ -518,6 +518,9 @@ public class TextEditActor {
       return copySelected(eventId);
     }
     if (node == null) {
+      pipeline.returnFeedback(
+          eventId,
+          Feedback.speech(service.getString(R.string.cannot_copy_feedback), SPEAK_OPTIONS));
       return false;
     }
 

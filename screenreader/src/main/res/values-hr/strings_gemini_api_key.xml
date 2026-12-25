@@ -60,4 +60,11 @@
     <string name="ai_provider_siliconflow">SiliconFlow</string>
     <string name="ai_service_control_none">Nije postavljena nijedna AI usluga</string>
     <string name="ai_service_control_one">Postavljena je samo jedna AI usluga</string>
+    <string name="summary_pref_gemini_model_no_fallback">Automatski: Gemini Flash</string>
+    <string name="title_pref_gemini_fallback_model">Rezervni Gemini model</string>
+    <string name="summary_pref_gemini_fallback_model_automatic">Automatski: Gemini Flash-Lite</string>
+    <string name="ai_service_error_with_code">AI usluga nije mogla odgovoriti, pogreška <xliff:g id="http_status" example="400">%1$d</xliff:g>.</string>
+    <string name="ai_service_error_with_details">AI usluga nije mogla odgovoriti, pogreška <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
+    <string name="title_pref_ai_answer_language">Jezik AI odgovora</string>
+    <string name="ai_answer_language_source">Jezik pitanja ili teksta</string>
 </resources>

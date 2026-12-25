@@ -187,4 +187,5 @@
     <string name="script_permission_files">શેર કરેલા સ્ટોરેજમાંની ફાઇલ વાંચવી, બદલવી અને ડિલીટ કરવી</string>
     <string name="script_files_access">આ સ્ક્રિપ્ટને SandFly માટે “બધી ફાઇલોનો ઍક્સેસ” જોઈએ છે.</string>
     <string name="script_files_access_java">Java કોડ ચલાવતી સ્ક્રિપ્ટને પણ આ ઍક્સેસ મળે છે: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">ગુણધર્મો</string>
 </resources>

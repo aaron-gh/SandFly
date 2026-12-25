@@ -3,7 +3,7 @@
   <string name="voice_commands_read_from_next">Читати від курсора</string>
   <string name="voice_commands_edit_options">Параметри редагування</string>
   <string name="voice_commands_what">що</string>
-  <string name="voice_commands_say">казати</string>
+  <string name="voice_commands_say">сказати</string>
   <string name="voice_commands_language">Мова</string>
   <string name="voice_commands_languages">Мови</string>
   <string name="voice_commands_custom_actions">спеціальні дії</string>
@@ -23,7 +23,7 @@
   <string name="voice_commands_recents">Нещодавні</string>
   <string name="voice_commands_find">Знайти</string>
   <string name="voice_commands_search">Пошук</string>
-  <string name="voice_commands_search_for">Пошук за словами:</string>
+  <string name="voice_commands_search_for">Шукати</string>
   <string name="voice_commands_next_heading">Наступний заголовок</string>
   <string name="voice_commands_next_control">Наступний елемент керування</string>
   <string name="voice_commands_next_link">Наступне посилання</string>
@@ -48,7 +48,7 @@
   <string name="voice_commands_input">Надиктувати</string>
   <string name="voice_commands_dictate">Диктувати</string>
   <string name="voice_commands_write">Записати</string>
-  <string name="voice_commands_Spell">Вимовити</string>
+  <string name="voice_commands_Spell">Надрукувати</string>
   <string name="voice_commands_sandfly_settings">Налаштування SandFly</string>
   <string name="voice_commands_sandfly_setting">Налаштування SandFly</string>
   <string name="voice_commands_talkback_settings">Налаштування TalkBack</string>
@@ -61,35 +61,35 @@
   <string name="voice_commands_paste">@android:string/paste</string>
   <string name="voice_commands_notification">Сповіщення</string>
   <string name="voice_commands_notifications">Сповіщення</string>
-  <string name="voice_commands_verbosity_parameter">Рівень деталізації: %s</string>
+  <string name="voice_commands_verbosity_parameter">Деталізація %s</string>
   <string name="voice_commands_parameter_verbosity">%s деталізація</string>
-  <string name="voice_commands_change_verbosity_to_parameter">Змінити деталізацію на \"%s\"</string>
-  <string name="voice_commands_navigation_by_parameter">Крок навігації: %s</string>
-  <string name="voice_commands_parameter_navigation">Крок навігації: %s</string>
-  <string name="voice_commands_parameter_granularity">Рівень деталізації: %s</string>
-  <string name="voice_commands_read_by_parameter">Читати по: %s</string>
+  <string name="voice_commands_change_verbosity_to_parameter">Змінити деталізацію на «%s»</string>
+  <string name="voice_commands_navigation_by_parameter">Крок навігації %s</string>
+  <string name="voice_commands_parameter_navigation">Крок навігації %s</string>
+  <string name="voice_commands_parameter_granularity">Рівень деталізації %s</string>
+  <string name="voice_commands_read_by_parameter">Читати %s</string>
   <string name="voice_commands_back">Назад</string>
   <string name="voice_commands_go_back">Повернутися</string>
   <string name="voice_commands_home">Головний екран</string>
-  <string name="voice_commands_desktop">Комп\'ютер</string>
+  <string name="voice_commands_desktop">Робочий стіл</string>
   <string name="voice_commands_stop">Стоп</string>
   <string name="voice_commands_quit">Вийти</string>
   <string name="voice_commands_quiet">Тихо</string>
   <string name="voice_commands_pause">Пауза</string>
   <string name="voice_commands_nevermind">Скасувати</string>
-  <string name="voice_commands_shut_up">Закрити</string>
+  <string name="voice_commands_shut_up">Замовкни</string>
   <string name="voice_commands_faster">Швидше</string>
   <string name="voice_commands_increase_speech_rate">Підвищити темп мовлення</string>
   <string name="voice_commands_slower">Повільніше</string>
-  <string name="voice_commands_decrease_speech_rate">знизити швидкість мовлення</string>
+  <string name="voice_commands_decrease_speech_rate">знизити темп мовлення</string>
   <string name="voice_commands_no_action">Голосова команда не підтримується</string>
   <string name="voice_commands_no_mic_permissions">Щоб скористатися цією функцією, потрібно надати дозвіл на використання мікрофона.</string>
   <string name="voice_commands_no_voice_recognition_ability">Ця функція недоступна на вашому пристрої</string>
   <string name="voice_commands_error">Помилка розпізнавання голосової команди</string>
-  <string name="voice_commands_partial_result">Команду не розпізнано. Промовте \"%1$s\", щоб переглянути список усіх команд.</string>
-  <string name="voice_commands_timeout">Промовте \"%1$s\", щоб переглянути список усіх команд.</string>
+  <string name="voice_commands_partial_result">Команду не розпізнано. Промовте «<xliff:g example="Help" id="command">%1$s</xliff:g>», щоб переглянути список усіх команд.</string>
+  <string name="voice_commands_timeout">Промовте «<xliff:g example="Help" id="command">%1$s</xliff:g>», щоб переглянути список усіх команд.</string>
   <string name="voice_commands_many_requests">Повторіть спробу за кілька хвилин</string>
-  <string name="voice_commands_echo_feedback_not_recognized">\"%1$s\" не розпізнано як голосову команду.</string>
+  <string name="voice_commands_echo_feedback_not_recognized">«<xliff:g example="Nothing" id="command">%1$s</xliff:g>» не розпізнано як голосову команду.</string>
   <string name="voice_commands_label_saved">Мітку збережено</string>
   <string name="voice_commands_no_actions_feedback">Немає доступних дій</string>
   <string name="voice_commands_no_next_heading_feedback">Немає наступного заголовка</string>
@@ -97,14 +97,14 @@
   <string name="voice_commands_no_next_control_feedback">Немає наступного елемента керування</string>
   <string name="voice_commands_no_next_landmark_feedback">Немає наступного орієнтира</string>
   <string name="voice_commands_help_title">Огляд голосових команд</string>
-  <string name="voice_commands_help_description">Щоб використовувати голосові команди, проведіть пальцем по екрану вправо, а потім угору. Щоб переглянути цей список команд, промовте будь-коли \"%1$s\" або \"Що можна сказати?\".</string>
+  <string name="voice_commands_help_description">Щоб використовувати голосові команди, проведіть пальцем по екрану вправо, а потім угору. Щоб переглянути цей список команд, промовте будь-коли «<xliff:g example="Help">%1$s</xliff:g>» або «Що можна сказати?».</string>
   <string name="voice_commands_help_hint">Щоб отримати найкращі результати, промовте точну фразу з наведених на екранах нижче.</string>
   <string name="voice_command_screen_locked_hint">Голосові команди недоступні, коли екран заблоковано. Щоб скористатися натомість меню SandFly, виконайте таку дію: <xliff:g id="gesture" example="Swipe right then up">%1$s</xliff:g>.</string>
   <string name="voice_commands_during_setup_hint">Голосові команди недоступні під час налаштування.</string>
   <string name="voice_commands_help_reading_controls_title">@string/shortcut_title_reading_control</string>
   <string name="voice_commands_help_reading_controls_description">Змінити спосіб читання контенту на цьому екрані</string>
   <string name="voice_commands_help_next">Наступний [заголовок]</string>
-  <string name="voice_commands_help_navigation">Деталізація на рівні [слово]</string>
+  <string name="voice_commands_help_navigation">Крок навігації [слова]</string>
   <string name="voice_commands_help_speech_rate">Говорити [швидше]</string>
   <string name="voice_commands_help_verbosity">[Низька] деталізація</string>
   <string name="voice_commands_help_next_description">Перейти до наступного заголовка, елемента керування, списку чи орієнтира</string>
@@ -131,10 +131,10 @@
   <string name="voice_commands_help_assistant_description">Відкрити Google Асистент</string>
   <string name="voice_commands_help_other_commands_title">Інші команди</string>
   <string name="voice_commands_help_other_commands_description">Перейти до налаштувань SandFly, приховати екран, відкрити дії, додати спеціальні мітки тощо</string>
-  <string name="voice_commands_help_label">Позначити термін [надіслати]</string>
+  <string name="voice_commands_help_label">Мітка [надіслати]</string>
   <string name="voice_commands_help_hide_screen_description">Приховувати вміст екрана від сторонніх людей у громадських місцях</string>
   <string name="voice_commands_help_show_screen_description">Повернути прихований екран до звичайного стану</string>
-  <string name="voice_commands_help_actions_description">Перелічити доступні дії з цим елементом</string>
-  <string name="voice_commands_help_label_description">Додати або змінити спеціальну мітку для команди \"надіслати\"</string>
+  <string name="voice_commands_help_actions_description">Перелічити доступні дії із цим елементом</string>
+  <string name="voice_commands_help_label_description">Додати або змінити спеціальну мітку елемента, наприклад «надіслати»</string>
   <string name="voice_commands_help_stop_description">Зупинити виконання цієї голосової команди</string>
 </resources>

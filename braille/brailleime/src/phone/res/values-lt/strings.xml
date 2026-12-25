@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Nenaudoti</string>
   <string name="next_keyboard">Kita klaviatūra</string>
   <string name="braille_tutorial_title">Brailio rašmenų klaviatūros mokymo programa</string>
-  <string name="tutorial_intro_description">Naudodami Brailio rašmenų klaviatūrą galite vesti 6 taškų Brailio rašmenis paliesdami ekraną.\n\nNaudojate „Unified English Braille“. Jei norite perjungti teksto vedimo kalbą, eikite į „SandFly“ nustatymus.\n\nJei norite vesti Brailio rašmenis, turite skirtingomis padėtimis laikyti ir naudoti telefoną.</string>
+  <string name="tutorial_intro_description_phone">Naudodami Brailio rašmenų klaviatūrą galite vesti 6 taškų Brailio rašmenis paliesdami ekraną.\n\nNaudojate „Unified English Braille“. Jei norite perjungti teksto vedimo kalbą, eikite į „SandFly“ nustatymus.\n\nJei norite vesti Brailio rašmenis, turite skirtingomis padėtimis laikyti ir naudoti telefoną.</string>
+  <string name="tutorial_intro_description_tablet">Naudodami Brailio klaviatūrą galite liesti ekraną, kad įvestumėte 6 taškų Brailio raštą.\n\nNaudojate vieningąjį anglų Brailio raštą (UEB). Norėdami pakeisti įvesties kalbą, eikite į „SandFly“ nustatymus.</string>
   <string name="next_step">Kitas</string>
   <string name="leave_keyboard">Išeiti iš Brailio rašmenų klaviatūros</string>
   <string name="hold_six_fingers_description">Negalėsite naudoti įprastų „SandFly“ gestų naudodami Brailio rašmenų klaviatūrą.\n\nJei norite pradėti, nustatykite šešių Brailio rašmenų taškų, naudojamų vedant tekstą, padėtį.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Nuo dabar nebegalėsite naudoti įprastų „SandFly“ gestų. „SandFly“ nepasiekiama naudojant Brailio rašmenų klaviatūrą.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Pirmiausia pasukite telefoną, kad ekranas būtų nukreiptas nuo jūsų.\n\nTada pasukite telefoną horizontaliai į gulsčią padėtį. Rankomis turėtumėte laikyti už trumpesnių telefono kraštų. Dešiniąja ranka laikykite už krašto, kuriame yra USB prievadas. Tris vidurinius pirštus laikykite virš telefono, o mažyliu ir nykščiu prilaikykite telefoną.\n\nKai būsite pasiruošę, tęskite dukart palietę ekraną.\n\nJei norite išeiti iš Brailio rašmenų klaviatūros, trim pirštais perbraukite žemyn iki apačios. Bus vėl įjungta pradinė klaviatūra.</string>
   <string name="rotate_orientation_continue_announcement">Telefonas vertikalioje padėtyje. Jei norite tęsti, pasukite telefoną horizontaliai, kad ilgasis kraštas būtų nukreiptas žemyn. Tada nukreipkite ekraną nuo savęs. Kai būsite pasiruošę, tęskite palietę ekraną du kartus.</string>
-  <string name="type_letter_a_announcement">Laikykite ekraną nukreiptą nuo savęs. Laikykite telefoną abiem rankomis už trumpesnių telefono kraštų, kad kiekvienos rankos viduriniais trim pirštais galėtumėte paliesti ekraną.\n\nKairės rankos smilius turėtų būti virš 1 taško. Dabar palieskite 1 tašką, kad įvestumėte raidę A.</string>
+  <string name="type_letter_a_announcement_phone">Laikykite ekraną nukreiptą nuo savęs. Laikykite telefoną abiem rankomis už trumpesnių telefono kraštų, kad kiekvienos rankos viduriniais trim pirštais galėtumėte paliesti ekraną.\n\nKairės rankos smilius turėtų būti virš 1 taško. Dabar palieskite 1 tašką, kad įvestumėte raidę A.</string>
+  <string name="type_letter_a_announcement_tablet">Kairysis rodomasis pirštas turi būti ties 1 tašku. Dabar bakstelėkite 1 tašką, kad įvestumėte raidę „A“.</string>
   <string name="type_letter_a_inactive_announcement">Palietę 1 tašką kairės rankos smiliumi įvesite A</string>
   <string name="type_letter_inactive_announcement">Palietę %1$s įvesite raidę %2$s</string>
   <string name="swipe_left_announcement">Kad ištrintumėte raidę, perbraukite kairėn. Išbandykite dabar.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Slėpti klaviatūrą. Įprastai klaviatūra paslepiama. Brailio rašmenų klaviatūra liks atidaryta, nes vis dar dalyvaujate mokymo programoje.</string>
   <string name="swipe_down_3_fingers_announcement">Jei norite perjungti į kitą klaviatūrą, perbraukite žemyn trim pirštais. Išbandykite dabar.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Kita klaviatūra. Įprastai perjungiama kita klaviatūra. Šiuo metu vis tiek rodoma Brailio rašmenų klaviatūra, nes vis dar dalyvaujate mokymo programoje.</string>
-  <string name="swipe_up_3_fingers_announcement">Taip pat galite vesti tekstą gulsčiuoju režimu padėję telefoną gulsčiai ant stalo. Jei norite užbaigti mokymo programą, perbraukite aukštyn trim pirštais ir suraskite mokymo programos užbaigimo parinktį</string>
-  <string name="open_context_menu_announcement">Parinkčių meniu atidarytas. Vėl apverskite telefoną, kad jis būtų atsuktas į jus, ir laikykite įprastai. Dabar galite naudoti įprastus „SandFly“ gestus naršydami. Perbraukę dešinėn matysite daugiau parinkčių.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Taip pat galite vesti tekstą gulsčiuoju režimu padėję telefoną gulsčiai ant stalo. Jei norite užbaigti mokymo programą, perbraukite aukštyn trim pirštais ir suraskite mokymo programos užbaigimo parinktį</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Norėdami baigti mokymo programą, perbraukite aukštyn 3 pirštais ir raskite mokymo programos užbaigimo parinktį</string>
+  <string name="open_context_menu_announcement_phone">Parinkčių meniu atidarytas. Vėl apverskite telefoną, kad jis būtų atsuktas į jus, ir laikykite įprastai. Dabar galite naudoti įprastus „SandFly“ gestus naršydami. Perbraukę dešinėn matysite daugiau parinkčių.</string>
+  <string name="open_context_menu_announcement_tablet">Atidarytas parinkčių meniu. Dabar naršydami galite naudoti įprastus SandFly gestus. Braukite dešinėn, kad pamatytumėte daugiau parinkčių.</string>
   <string name="hold_six_fingers_announcement">%s\nPadėkite įrenginį gulsčiai ant stalo. Tada palieskite ir palaikykite ekraną trim viduriniais abiejų rankų pirštais tokioje padėtyje, kad būtų patogu vesti tekstą.</string>
   <string name="hold_six_fingers_inactive_announcement">Padėkite įrenginį gulsčiai ant stalo. Tada palieskite ir palaikykite ekraną trim viduriniais abiejų rankų pirštais tokioje padėtyje, kad būtų patogu vesti tekstą.</string>
-  <string name="finish_tutorial_announcement">Rodoma Brailio rašmenų klaviatūra. Pasukite telefoną, kad ekranas būtų nukreiptas nuo jūsų. Pasukite telefoną horizontaliai į gulsčią padėtį. Tada pradėkite vesti tekstą.</string>
+  <string name="finish_tutorial_announcement_phone">Rodoma Brailio rašmenų klaviatūra. Pasukite telefoną, kad ekranas būtų nukreiptas nuo jūsų. Pasukite telefoną horizontaliai į gulsčią padėtį. Tada pradėkite vesti tekstą.</string>
+  <string name="finish_tutorial_announcement_tablet">Rodoma Brailio rašto klaviatūra.</string>
   <string name="perform_hide_keyboard_announcement">Slėpti klaviatūrą</string>
   <string name="perform_switch_keyboard_announcement">Perjungti klaviatūrą</string>
   <string name="perform_submit_text_announcement">Pateikti tekstą</string>
@@ -265,4 +270,13 @@
         <item quantity="many">%d automatinio užbaigimo pasiūlymo</item>
         <item quantity="other">%d automatinio užbaigimo pasiūlymų</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Žodžių pasiūlymai</string>
+    <string name="title_pref_braille_next_word_suggestions">Kito žodžio pasiūlymai</string>
+    <string name="title_pref_ignored_edges">Nepaisomi kraštai</string>
+    <string name="title_pref_ignored_edge_top">Viršutinis kraštas</string>
+    <string name="title_pref_ignored_edge_bottom">Apatinis kraštas</string>
+    <string name="title_pref_ignored_edge_left">Kairysis kraštas</string>
+    <string name="title_pref_ignored_edge_right">Dešinysis kraštas</string>
+    <string name="value_ignored_edge_off">Išjungta</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

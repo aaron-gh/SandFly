@@ -20,4 +20,5 @@
     <string name="update_install_canceled">ਅੱਪਡੇਟ ਰੱਦ ਕੀਤਾ ਗਿਆ</string>
     <string name="update_allow_install">SandFly ਨੂੰ ਐਪਸ ਸਥਾਪਤ ਕਰਨ ਦਿਓ, ਫਿਰ ਅੱਪਡੇਟ ਦੀ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
     <string name="update_download_failed">ਅੱਪਡੇਟ ਡਾਊਨਲੋਡ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ</string>
+    <string name="title_pref_auto_install_updates">ਅੱਪਡੇਟ ਆਪਣੇ-ਆਪ ਸਥਾਪਤ ਕਰੋ</string>
 </resources>

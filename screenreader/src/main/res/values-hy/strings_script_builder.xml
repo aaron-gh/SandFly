@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">Յուրաքանչյուր տող, որը նման է իր տողին</string>
     <string name="script_builder_rule_for_item_choice">Զննված տարրի նման յուրաքանչյուր տարր</string>
     <string name="script_builder_setting_command">Հրաման</string>
+    <string name="script_builder_recording_item_not_pressed">Կանոնի տարրը չսեղմվեց։ Դրանից առաջ կատարված սեղմումները չեն գրանցվում։</string>
+    <string name="script_builder_when_audio_connect">Երբ աուդիո սարք է միանում</string>
+    <string name="script_builder_when_audio_disconnect">Երբ աուդիո սարքն անջատվում է</string>
+    <string name="script_builder_when_audio_connect_value">Երբ աուդիո սարք է միանում՝ %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Երբ աուդիո սարքն անջատվում է՝ %1$s</string>
+    <string name="script_builder_device_name">Սարքի անուն</string>
 </resources>

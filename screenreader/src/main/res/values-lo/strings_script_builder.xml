@@ -275,4 +275,10 @@
     <string name="script_builder_rule_for_row">ແຕ່ລະແຖວທີ່ຄ້າຍກັບແຖວທີ່ມັນຢູ່</string>
     <string name="script_builder_rule_for_item_choice">ແຕ່ລະລາຍການທີ່ຄ້າຍກັບລາຍການທີ່ກວດກາແລ້ວ</string>
     <string name="script_builder_setting_command">ຄຳສັ່ງ</string>
+    <string name="script_builder_recording_item_not_pressed">ລາຍການຂອງກົດບໍ່ໄດ້ຖືກກົດ. ການກົດກ່ອນໜ້ານັ້ນບໍ່ໄດ້ຖືກບັນທຶກ.</string>
+    <string name="script_builder_when_audio_connect">ເມື່ອອຸປະກອນສຽງເຊື່ອມຕໍ່</string>
+    <string name="script_builder_when_audio_disconnect">ເມື່ອອຸປະກອນສຽງຕັດການເຊື່ອມຕໍ່</string>
+    <string name="script_builder_when_audio_connect_value">ເມື່ອອຸປະກອນສຽງເຊື່ອມຕໍ່: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">ເມື່ອອຸປະກອນສຽງຕັດການເຊື່ອມຕໍ່: %1$s</string>
+    <string name="script_builder_device_name">ຊື່ອຸປະກອນ</string>
 </resources>

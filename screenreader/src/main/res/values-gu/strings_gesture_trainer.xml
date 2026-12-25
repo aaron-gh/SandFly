@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">સ્ક્રબ</string>
     <string name="gesture_trainer_try_gesture">સંકેત અજમાવો</string>
     <string name="gesture_trainer_advice_tap_hold">છેલ્લા ટૅપ પર આંગળીઓ બહુ વહેલી ઉઠે છે. <xliff:g id="setting">%1$s</xliff:g> ઘટાડવાથી ઓછો સમય પકડી રાખવું માન્ય થાય છે.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">આંગળીઓએ સ્ક્રીનના બંને અડધા ભાગમાં ટૅપ કર્યો.</string>
+    <string name="gesture_trainer_group_hold_zones">અડધા અથવા ચોથા ભાગમાં દબાવી રાખો, પછી સંકેત</string>
+    <string name="gesture_trainer_zone_top_half">ઉપરના અડધા ભાગ</string>
+    <string name="gesture_trainer_zone_bottom_half">નીચેના અડધા ભાગ</string>
+    <string name="gesture_trainer_zone_left_half">ડાબા અડધા ભાગ</string>
+    <string name="gesture_trainer_zone_right_half">જમણા અડધા ભાગ</string>
+    <string name="gesture_trainer_zone_top_left_quarter">ઉપરના ડાબા ચોથા ભાગ</string>
+    <string name="gesture_trainer_zone_top_right_quarter">ઉપરના જમણા ચોથા ભાગ</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">નીચેના ડાબા ચોથા ભાગ</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">નીચેના જમણા ચોથા ભાગ</string>
+    <string name="gesture_trainer_how_hold_start">સ્ક્રીન પર ધારથી દૂર એક આંગળી દબાવી રાખો અને તેને સ્થિર રાખો. ઓછામાં ઓછા <xliff:g id="ms">%1$d</xliff:g> ms પછી, તે નીચે રહે ત્યારે, બાકીનો સંકેત અન્ય આંગળીઓ વડે કરો.</string>
+    <string name="gesture_trainer_how_hold_start_zone">સ્ક્રીનના <xliff:g id="zone">%1$s</xliff:g>માં ધારથી દૂર એક આંગળી દબાવી રાખો અને તેને સ્થિર રાખો. ઓછામાં ઓછા <xliff:g id="ms">%2$d</xliff:g> ms પછી, તે નીચે રહે ત્યારે, બાકીનો સંકેત અન્ય આંગળીઓ વડે કરો.</string>
+    <string name="gesture_trainer_how_hold_end">દબાવી રાખેલી આંગળી છેલ્લે ઉઠાવો.</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g> વડે સીધી લીટીમાં ઓછામાં ઓછા <xliff:g id="mm">%3$d</xliff:g> મિ.મી <xliff:g id="direction">%2$s</xliff:g> સ્લાઇડ કરો, પછી ઉઠાવો.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g> વડે આશરે 2 સે.મી <xliff:g id="first">%2$s</xliff:g> સ્લાઇડ કરો, પછી ઉઠાવ્યા વિના આશરે 2 સે.મી સીધા <xliff:g id="second">%3$s</xliff:g> પાછા જાઓ અને ઉઠાવો.</string>
+    <string name="gesture_trainer_how_hold_edge">એક આંગળી વડે, <xliff:g id="edge">%1$s</xliff:g>થી વધુમાં વધુ <xliff:g id="edge_width">%2$d</xliff:g> મિ.મી દૂરથી શરૂ કરો અને સ્ક્રીનની અંદર તરફ ઓછામાં ઓછા <xliff:g id="mm">%4$d</xliff:g> મિ.મી <xliff:g id="direction">%3$s</xliff:g> સ્લાઇડ કરો, પછી ઉઠાવો.</string>
+    <string name="gesture_trainer_how_hold_along">એક આંગળી વડે, <xliff:g id="edge">%1$s</xliff:g>થી વધુમાં વધુ <xliff:g id="edge_width">%2$d</xliff:g> મિ.મી દૂરથી શરૂ કરો અને તેની સાથે-સાથે ઓછામાં ઓછા <xliff:g id="mm">%4$d</xliff:g> મિ.મી <xliff:g id="direction">%3$s</xliff:g> સ્લાઇડ કરો, પછી ઉઠાવો.</string>
+    <string name="gesture_trainer_how_hold_corner">સ્ક્રીનના <xliff:g id="corner">%2$s</xliff:g> ખૂણામાં, બંને ધારથી વધુમાં વધુ <xliff:g id="size">%3$d</xliff:g> મિ.મી દૂર, એક આંગળી વડે <xliff:g id="taps">%1$s</xliff:g> ટૅપ કરો અને ઝડપથી ઉઠાવો.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">દબાવી રાખેલી આંગળીના <xliff:g id="ms">%1$d</xliff:g> ms પછી અન્ય આંગળીઓ સ્ક્રીન પર આવી, અને દબાવી રાખેલી આંગળી પહેલાં ઓછામાં ઓછા <xliff:g id="limit">%2$d</xliff:g> ms સુધી નીચે હોવી જોઈએ.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">પહેલી આંગળી મૂકો અને અન્ય આંગળીઓ સ્ક્રીનને સ્પર્શે તે પહેલાં એક ક્ષણ રાહ જુઓ.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">અન્ય આંગળીઓ સંકેત પૂરો કરે તે પહેલાં દબાવી રાખેલી આંગળી ઉઠી ગઈ.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">અન્ય આંગળીઓ આખો સંકેત કરીને ઉઠી જાય ત્યાં સુધી પહેલી આંગળી સ્ક્રીન પર રાખો.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">દબાવી રાખેલી આંગળી સિવાયની આંગળીઓ: <xliff:g id="wanted">%2$d</xliff:g>ને બદલે <xliff:g id="fingers">%1$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">દબાવી રાખેલી આંગળી <xliff:g id="zone">%1$s</xliff:g>માં હતી, અને આ અભ્યાસમાં તે <xliff:g id="wanted">%2$s</xliff:g>માં દબાવી રાખવામાં આવે છે.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">દબાવી રાખેલી આંગળી અભ્યાસમાં જણાવેલા અડધા અથવા ચોથા ભાગની બરાબર અંદર, સ્ક્રીનના મધ્યથી દૂર મૂકો.</string>
+    <string name="gesture_trainer_measure_hold_first">દબાવી રાખેલી આંગળી અન્ય આંગળીઓ કરતાં <xliff:g id="ms">%1$d</xliff:g> ms પહેલાં નીચે</string>
 </resources>

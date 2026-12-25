@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">クイックタスクのジェスチャーを選択</string>
     <string name="command_no_quick_tasks">クイックタスクのジェスチャーなし</string>
     <string name="command_remove_quick_task">クイックタスクから削除</string>
+    <string name="commands_category_item_swipes">項目上のスワイプ</string>
+    <string name="shortcut_add_macro_for_app">このアプリのマクロを追加</string>
+    <string name="title_pref_item_gestures">項目のジェスチャー</string>
+    <string name="title_pref_gesture_order">ジェスチャーの優先順位</string>
+    <string name="shortcut_item_gestures_for_item">この項目のジェスチャー</string>
+    <string name="item_gestures_add_rule">ルールを追加</string>
+    <string name="item_gestures_applies_when">適用する条件</string>
+    <string name="item_gestures_delete_rule">ルールを削除</string>
+    <string name="item_gestures_new_name">ルール <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">表示形式</string>
+    <string name="list_grid_columns_automatic">自動</string>
 </resources>

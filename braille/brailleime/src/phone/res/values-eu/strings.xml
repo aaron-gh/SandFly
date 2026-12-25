@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Ez erabili</string>
   <string name="next_keyboard">Hurrengo teklatua</string>
   <string name="braille_tutorial_title">Braille-teklatuaren tutoriala</string>
-  <string name="tutorial_intro_description">Braille-teklatuarekin, sakatu pantaila sei puntuko braille-idazketa erabiltzeko.\n\nBraille ingeles bateratua ari zara erabiltzen. Idazketa-hizkuntza aldatzeko, joan SandFly-en ezarpenetara.\n\nBraille-ikurrak idazteko, telefonoa beste era batean hartu eta erabili behar duzu.</string>
+  <string name="tutorial_intro_description_phone">Braille-teklatuarekin, sakatu pantaila sei puntuko braille-idazketa erabiltzeko.\n\nBraille ingeles bateratua ari zara erabiltzen. Idazketa-hizkuntza aldatzeko, joan SandFly-en ezarpenetara.\n\nBraille-ikurrak idazteko, telefonoa beste era batean hartu eta erabili behar duzu.</string>
+  <string name="tutorial_intro_description_tablet">Braille teklatuarekin, pantaila ukituz sei puntuko braillea sar dezakezu.\n\nIngeleseko braille bateratua erabiltzen ari zara. Sarrerako hizkuntza aldatzeko, joan SandFly-ren ezarpenetara.</string>
   <string name="next_step">Hurrengoa</string>
   <string name="leave_keyboard">Irten braille-teklatutik</string>
   <string name="hold_six_fingers_description">Ezingo dituzu erabili SandFly-en ohiko keinuak braille-teklatuan.\n\nHasteko, idazten duzun bitartean sei braille-puntuak non egongo diren konfiguratuko dugu.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Hemendik aurrera, ezin izango dituzu erabili SandFly-en ohiko keinuak. SandFly ez dago erabilgarri braille-teklatua erabiltzen duzun bitartean.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Lehendabizi, aldendu pantaila eta jar ezazu aurrez aurre.\n\nGero, jarri telefonoa modu horizontalean. Heldu telefonoari alde laburretatik. Erabili eskuineko eskua USB ataka duen aldeari eusteko. Jarri erdiko hiru hatzak pantailaren gainean, eta erabili hatz txikia eta erpurua telefonoari heltzeko.\n\nPrest zaudenean, sakatu pantaila birritan aurrera egiteko.\n\nBraille-teklatutik irteteko, pasatu hiru hatz behera. Jatorrizko teklatura itzuliko zara horrela.</string>
   <string name="rotate_orientation_continue_announcement">Telefonoa modu bertikalean dago. Aurrera egiteko, biratu telefonoa horizontalki, alde luzea behean utzi arte. Aldendu pantaila eta jar ezazu aurrez aurre. Prest zaudenean, sakatu pantaila birritan aurrera egiteko.</string>
-  <string name="type_letter_a_announcement">Aldendu pantaila eta jar ezazu aurrez aurre. Heldu telefonoari bi eskuekin alde laburretatik, esku bakoitzeko erdiko hiru hatzak pantaila ukitzeko moduan gera daitezen.\n\nJarri ezkerreko hatz erakuslea lehenengo puntuan. Sakatu lehenengo puntua \"A\" hizkia idazteko.</string>
+  <string name="type_letter_a_announcement_phone">Aldendu pantaila eta jar ezazu aurrez aurre. Heldu telefonoari bi eskuekin alde laburretatik, esku bakoitzeko erdiko hiru hatzak pantaila ukitzeko moduan gera daitezen.\n\nJarri ezkerreko hatz erakuslea lehenengo puntuan. Sakatu lehenengo puntua \"A\" hizkia idazteko.</string>
+  <string name="type_letter_a_announcement_tablet">Ezkerreko hatz erakuslea 1. puntuan egon behar da. Orain, ukitu 1. puntua «A» letra idazteko.</string>
   <string name="type_letter_a_inactive_announcement">Sakatu lehenengo puntua ezkerreko hatz erakuslearekin \"A\" hizkia idazteko</string>
   <string name="type_letter_inactive_announcement">Sakatu %1$s \"%2$s\" hizkia idazteko</string>
   <string name="swipe_left_announcement">Hizki bat ezabatzeko, pasatu hatza ezkerrera. Proba ezazu.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Ezkutatu teklatua. Normalean, teklatua ezkutatuko da hori eginez gero. Oraindik tutorialean zaudenez, braille-teklatua irekita geratuko da oraingo honetan.</string>
   <string name="swipe_down_3_fingers_announcement">Beste teklatu batera aldatzeko, pasatu hiru hatz behera. Proba ezazu.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Hurrengo teklatua. Normalean, hurrengo teklatura eramango zaitu eginbide horrek. Oraindik tutorialean zaudenez, braille-teklatuan geratuko zara oraingo honetan.</string>
-  <string name="swipe_up_3_fingers_announcement">Telefonoa mahai baten gainean horizontalki jarrita ere idatz dezakezu mahaigaineko moduan. Tutoriala amaitzeko, pasatu hiru hatz gora, eta bilatu tutoriala amaitzeko aukera.</string>
-  <string name="open_context_menu_announcement">Irekita dago aukeren menua. Irauli telefonoa zuri begira jartzeko eta euts iezaiozu ohi bezala. Orain, SandFly-en ohiko keinuak erabil ditzakezu nabigatzeko. Pasatu hatza eskuinera aukera gehiago ikusteko.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Telefonoa mahai baten gainean horizontalki jarrita ere idatz dezakezu mahaigaineko moduan. Tutoriala amaitzeko, pasatu hiru hatz gora, eta bilatu tutoriala amaitzeko aukera.</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Tutoriala amaitzeko, irristatu gorantz hiru hatzekin eta bilatu tutoriala amaitzeko aukera</string>
+  <string name="open_context_menu_announcement_phone">Irekita dago aukeren menua. Irauli telefonoa zuri begira jartzeko eta euts iezaiozu ohi bezala. Orain, SandFly-en ohiko keinuak erabil ditzakezu nabigatzeko. Pasatu hatza eskuinera aukera gehiago ikusteko.</string>
+  <string name="open_context_menu_announcement_tablet">Aukeren menua irekita dago. Orain SandFly-ren ohiko keinuak erabil ditzakezu nabigatzeko. Irristatu eskuinera aukera gehiago ikusteko.</string>
   <string name="hold_six_fingers_announcement">%s\nJarri gailua mahai baten gainean horizontalki. Ondoren, eduki sakatuta pantaila esku bakoitzeko erdiko hiru hatzekin, idazteko erosoa iruditzen zaizun posizio batean.</string>
   <string name="hold_six_fingers_inactive_announcement">Jarri gailua mahai baten gainean horizontalki. Ondoren, eduki sakatuta pantaila esku bakoitzeko erdiko hiru hatzekin, idazteko erosoa iruditzen zaizun posizio batean.</string>
-  <string name="finish_tutorial_announcement">Braille-teklatua ikusgai dago. Aldendu pantaila eta jar ezazu aurrez aurre. Telefonoa horizontalki jartzeko, bira ezazu. Ondoren, hasi idazten.</string>
+  <string name="finish_tutorial_announcement_phone">Braille-teklatua ikusgai dago. Aldendu pantaila eta jar ezazu aurrez aurre. Telefonoa horizontalki jartzeko, bira ezazu. Ondoren, hasi idazten.</string>
+  <string name="finish_tutorial_announcement_tablet">Braille teklatua erakusten.</string>
   <string name="perform_hide_keyboard_announcement">Ezkutatu teklatua</string>
   <string name="perform_switch_keyboard_announcement">Aldatu teklatuz</string>
   <string name="perform_submit_text_announcement">Bidali testua</string>
@@ -263,4 +268,13 @@
         <item quantity="one">Osatze automatikoko %d iradokizun</item>
         <item quantity="other">Osatze automatikoko %d iradokizun</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Hitz-iradokizunak</string>
+    <string name="title_pref_braille_next_word_suggestions">Hurrengo hitzaren iradokizunak</string>
+    <string name="title_pref_ignored_edges">Kontuan hartzen ez diren ertzak</string>
+    <string name="title_pref_ignored_edge_top">Goiko ertza</string>
+    <string name="title_pref_ignored_edge_bottom">Beheko ertza</string>
+    <string name="title_pref_ignored_edge_left">Ezkerreko ertza</string>
+    <string name="title_pref_ignored_edge_right">Eskuineko ertza</string>
+    <string name="value_ignored_edge_off">Desaktibatuta</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

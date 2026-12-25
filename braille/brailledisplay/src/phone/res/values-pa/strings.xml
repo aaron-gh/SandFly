@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">ਸੁਰਖੀਆਂ ਉਪਲਬਧ ਹੋਣ \'ਤੇ, ਹਮੇਸ਼ਾਂ ਇਹ ਸੁਨੇਹਾ ਦਿਖਾਇਆ ਜਾਂਦਾ ਹੈ</string>
   <string name="bd_usb_connect_dialog_title">ਬਰੇਲ ਡਿਸਪਲੇ ਨੂੰ USB ਨਾਲ ਕਨੈਕਟ ਕੀਤਾ ਗਿਆ</string>
   <string name="bd_usb_connect_dialog_message">ਤੁਹਾਡੇ %s ਦੀ ਬੈਟਰੀ ਤੁਹਾਡੀ ਬਰੇਲ ਡਿਸਪਲੇ ਨੂੰ ਚਾਰਜ ਕਰ ਰਹੀ ਹੈ।\n\nਜੇ ਤੁਸੀਂ ਬਲੂਟੁੱਥ \'ਤੇ ਸਵਿੱਚ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਆਪਣੀ USB ਜਾਂ USB ਹੱਬ ਨੂੰ ਡਿਸਕਨੈਕਟ ਕਰ ਕੇ SandFly ਸੈਟਿੰਗਾਂ &gt; ਬਰੇਲ ਡਿਸਪਲੇ \'ਤੇ ਜਾਓ।</string>
-  <string name="bd_device">ਫ਼ੋਨ</string>
+  <string name="bd_device_phone">ਫ਼ੋਨ</string>
+  <string name="bd_device_tablet">ਟੈਬਲੇਟ</string>
   <string name="bd_battery_low_dialog_title">%s ਬੈਟਰੀ ਘੱਟ ਹੈ</string>
   <string name="bd_battery_low_dialog_message">ਤੁਹਾਡੇ %s ਦੀ ਬੈਟਰੀ ਤੁਹਾਡੀ ਬਰੇਲ ਡਿਸਪਲੇ ਨੂੰ ਚਾਰਜ ਕਰ ਰਹੀ ਹੈ।\n\nਬੈਟਰੀ ਬਚਾਉਣ ਲਈ:\n\n
     1. ਬਰੇਲ ਡਿਸਪਲੇ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਜਾਓ\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">ਸਕ੍ਰੀਨ \'ਤੇ ਬਰੇਲ ਲਿਪੀ ਆਊਟਪੁੱਟ ਬੰਦ ਹੈ</string>
     <string name="pref_secondary_output_code_title">ਦੂਜੀ ਬਰੇਲ ਟੇਬਲ</string>
     <string name="pref_secondary_output_code_none">ਕੋਈ ਨਹੀਂ</string>
+    <string name="bd_preference_key_learning_mode_title">ਬਰੇਲ ਡਿਸਪਲੇ ਕਮਾਂਡਾਂ ਦਾ ਅਭਿਆਸ ਕਰੋ</string>
+    <string name="bd_preference_key_learning_mode_summary_active">ਆਪਣੀ ਬਰੇਲ ਡਿਸਪਲੇ \'ਤੇ ਉਪਲਬਧ ਕਮਾਂਡਾਂ ਸਿੱਖੋ</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">ਕਮਾਂਡਾਂ ਸਿੱਖਣ ਲਈ ਬਰੇਲ ਡਿਸਪਲੇ ਕਨੈਕਟ ਕਰੋ</string>
+    <string name="bd_learning_mode_instructions">ਕਿਸੇ ਬਰੇਲ ਕੁੰਜੀ ਦਾ ਕੰਮ ਜਾਣਨ ਲਈ ਉਸਨੂੰ ਦਬਾਓ। ਬਾਹਰ ਜਾਣ ਲਈ control ਨਾਲ w ਜਾਂ escape ਦਬਾਓ।</string>
+    <string name="bd_learning_mode_outro_message">ਸਿੱਖਣ ਮੋਡ ਬੰਦ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ</string>
+    <string name="bd_learning_mode_no_display_found">ਕੋਈ ਡਿਸਪਲੇ ਨਹੀਂ ਮਿਲੀ, ਸਿੱਖਣ ਮੋਡ ਬੰਦ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ। ਬਰੇਲ ਡਿਸਪਲੇ ਕਨੈਕਟ ਕਰੋ ਅਤੇ ਸਿੱਖਣ ਮੋਡ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ।</string>
+    <string name="display_access_channel">ਬਰੇਲ ਡਿਸਪਲੇ ਵਰਤਣ ਵਾਲੀਆਂ ਐਪਾਂ</string>
+    <string name="display_access_ask_title">ਕੀ <xliff:g id="app" example="LinDeck">%1$s</xliff:g> ਨੂੰ ਤੁਹਾਡੀ ਬਰੇਲ ਡਿਸਪਲੇ ਵਰਤਣ ਦੀ ਇਜਾਜ਼ਤ ਦੇਣੀ ਹੈ?</string>
+    <string name="display_access_ask_text">ਤੁਹਾਡੇ ਇਜਾਜ਼ਤ ਦੇਣ ਤੱਕ SandFly ਡਿਸਪਲੇ ਆਪਣੇ ਕੋਲ ਰੱਖਦਾ ਹੈ।</string>
+    <string name="display_access_warning">ਜਦੋਂ <xliff:g id="app" example="LinDeck">%1$s</xliff:g> ਬਰੇਲ ਡਿਸਪਲੇ ਵਰਤਦੀ ਹੈ, ਤਾਂ ਇਸਨੂੰ ਡਿਸਪਲੇ \'ਤੇ ਦਬਾਈ ਹਰ ਕੁੰਜੀ ਮਿਲਦੀ ਹੈ, ਤੁਹਾਡੇ ਵੱਲੋਂ ਟਾਈਪ ਕੀਤੀ ਲਿਖਤ ਸਮੇਤ, ਅਤੇ ਇਹ ਸੈੱਲਾਂ \'ਤੇ ਜੋ ਚਾਹੇ ਦਿਖਾਉਂਦੀ ਹੈ। ਉਸ ਦੌਰਾਨ SandFly ਡਿਸਪਲੇ ਨਹੀਂ ਵਰਤਦਾ। ਸਿਰਫ਼ ਭਰੋਸੇਯੋਗ ਐਪਾਂ ਨੂੰ ਇਜਾਜ਼ਤ ਦਿਓ।</string>
+    <string name="display_access_allow">ਇਜਾਜ਼ਤ ਦਿਓ</string>
+    <string name="display_access_deny">ਇਜਾਜ਼ਤ ਨਾ ਦਿਓ</string>
+    <string name="display_access_apps_title">ਬਰੇਲ ਡਿਸਪਲੇ ਵਰਤਣ ਵਾਲੀਆਂ ਐਪਾਂ</string>
+    <string name="display_access_apps_summary">ਜਿਨ੍ਹਾਂ ਐਪਾਂ ਨੂੰ ਤੁਸੀਂ ਇਜਾਜ਼ਤ ਦਿੰਦੇ ਹੋ, ਉਹ ਆਪਣੇ BRLTTY ਨਾਲ ਬਰੇਲ ਡਿਸਪਲੇ ਵਰਤ ਸਕਦੀਆਂ ਹਨ। ਜਦੋਂ ਕੋਈ ਐਪ ਇਸਨੂੰ ਵਰਤਦੀ ਹੈ, SandFly ਡਿਸਪਲੇ ਨਹੀਂ ਵਰਤਦਾ, ਅਤੇ ਐਪ ਨੂੰ ਇਸ \'ਤੇ ਦਬਾਈ ਹਰ ਕੁੰਜੀ ਮਿਲਦੀ ਹੈ।</string>
+    <string name="display_access_apps_none">ਕੋਈ ਐਪ ਬਰੇਲ ਡਿਸਪਲੇ ਨਹੀਂ ਵਰਤ ਸਕਦੀ।</string>
+    <string name="pref_bd_math_code_title">ਗਣਿਤ ਬਰੇਲ ਕੋਡ</string>
+    <string name="pref_bd_latex_as_math_title">LaTeX ਨੂੰ ਗਣਿਤ ਵਜੋਂ ਦਿਖਾਓ</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB ਤਕਨੀਕੀ</string>
+    <string name="pref_bd_following_items_title">ਮਲਟੀ-ਲਾਈਨ ਡਿਸਪਲੇ \'ਤੇ ਅਗਲੀਆਂ ਆਈਟਮਾਂ ਦਿਖਾਓ</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad ਗ੍ਰਾਫਿਕ ਖੇਤਰ</string>
+    <string name="pref_bd_graphic_area_text_title">ਲਿਖਤ</string>
+    <string name="pref_bd_graphic_area_focused_image_title">ਫੋਕਸ ਕੀਤੀ ਆਈਟਮ ਦੀ ਤਸਵੀਰ</string>
 </resources>

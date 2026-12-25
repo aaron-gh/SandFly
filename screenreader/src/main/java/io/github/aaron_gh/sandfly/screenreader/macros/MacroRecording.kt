@@ -117,6 +117,29 @@ object MacroRecording {
 
   private const val REGEX_SPECIAL = "\\^$.|?*+()[]{}"
 
+  /**
+   * [label], a regular expression [wholeText] made, with each number in it matching any number,
+   * and a unit of one or two letters after a number, such as MB in "Clear chat (1.8 MB)", any such
+   * unit: so that a step finds the item when a size, count or time in it changes. Null when [label]
+   * has no number, or fewer than [MIN_LETTERS] letters besides the numbers and units.
+   */
+  @JvmStatic
+  fun anyNumber(label: String): String? {
+    if (!NUMBER.containsMatchIn(label)) return null
+    if (NUMBER.replace(label, "").count { it.isLetter() } < MIN_LETTERS) return null
+    return NUMBER.replace(label) { if (it.groups[1] != null) ANY_NUMBER + ANY_UNIT else ANY_NUMBER }
+  }
+
+  /**
+   * A number in a label [wholeText] made, not in a word, such as 1\.8 or 1,200, and the unit of one
+   * or two letters after it, if any.
+   */
+  private val NUMBER =
+    Regex("(?<![\\p{L}\\p{N}])[0-9](?:[0-9]|,(?=[0-9])|\\\\\\.(?=[0-9]))*([\\s\\p{Z}]?\\p{L}{1,2}(?![\\p{L}\\p{N}]))?")
+  private const val ANY_NUMBER = "\\d[\\d.,]*"
+  private const val ANY_UNIT = "[\\s\\p{Z}]?\\p{L}{1,2}"
+  private const val MIN_LETTERS = 3
+
   /** The app SandFly reads the notification shade and quick settings of. */
   const val SYSTEM_UI = "com.android.systemui"
 

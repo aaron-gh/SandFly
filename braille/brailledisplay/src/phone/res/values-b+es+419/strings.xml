@@ -176,10 +176,12 @@
   <string name="bd_keyboard">teclado</string>
   <plurals name="bd_blinking_interval">
     <item quantity="one">%s segundo</item>
+    <item quantity="many">%s segundos</item>
     <item quantity="other">%s segundos</item>
   </plurals>
   <plurals name="bd_auto_scroll_duration">
     <item quantity="one">%s segundos</item>
+    <item quantity="many">%s segundos</item>
     <item quantity="other">%s segundos</item>
   </plurals>
   <string name="bd_commands_touch_and_hold_template">Mantener presionado %s</string>
@@ -315,7 +317,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Muestra siempre este mensaje cuando haya subtítulos disponibles</string>
   <string name="bd_usb_connect_dialog_title">Se conectó la pantalla braille al puerto USB</string>
   <string name="bd_usb_connect_dialog_message">La batería de tu %s está cargando la pantalla braille.\n\nSi necesitas cambiar a Bluetooth, desconecta el puerto o el hub USB y ve a la configuración de SandFly &gt; Pantalla braille.</string>
-  <string name="bd_device">teléfono</string>
+  <string name="bd_device_phone">teléfono</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">%s batería baja</string>
   <string name="bd_battery_low_dialog_message">La batería de %s está cargando tu pantalla braille.\n\nPara ahorrar batería:\n\n
     1. Ve a la configuración de la pantalla braille.\n
@@ -340,9 +343,32 @@
     <string name="external_displays_title">Pantallas de otras aplicaciones</string>
     <string name="external_displays_summary">Las aplicaciones que autorices pueden funcionar como pantallas braille para SandFly. Una aplicación que funcione como pantalla braille puede leer la pantalla y controlar el dispositivo.</string>
     <string name="external_displays_none">Ninguna aplicación puede funcionar como pantalla braille.</string>
+  <string name="display_access_channel">Apps que usan la pantalla braille</string>
+  <string name="display_access_ask_title">¿Permitir que <xliff:g id="app" example="LinDeck">%1$s</xliff:g> use tu pantalla braille?</string>
+  <string name="display_access_ask_text">SandFly conserva la pantalla hasta que lo permitas.</string>
+  <string name="display_access_warning">Mientras <xliff:g id="app" example="LinDeck">%1$s</xliff:g> usa la pantalla braille, recibe cada tecla que se presiona en la pantalla, incluido lo que escribes, y muestra lo que decida en las celdas. Durante ese tiempo, SandFly no usa la pantalla. Permite solo apps de confianza.</string>
+  <string name="display_access_allow">Permitir</string>
+  <string name="display_access_deny">No permitir</string>
+  <string name="display_access_apps_title">Apps que usan la pantalla braille</string>
+  <string name="display_access_apps_summary">Las apps que permitas pueden usar la pantalla braille con su propio BRLTTY. Mientras una la usa, SandFly no usa la pantalla y la app recibe cada tecla que se presiona en ella.</string>
+  <string name="display_access_apps_none">Ninguna app puede usar la pantalla braille.</string>
+  <string name="pref_bd_math_code_title">Código braille matemático</string>
+  <string name="pref_bd_latex_as_math_title">Mostrar LaTeX como matemáticas</string>
+  <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+  <string name="pref_bd_math_code_ueb_title">UEB técnico</string>
+  <string name="pref_bd_following_items_title">Mostrar los elementos siguientes en pantallas de varias líneas</string>
+  <string name="pref_bd_graphic_area_title">Área gráfica de Dot Pad</string>
+  <string name="pref_bd_graphic_area_text_title">Texto</string>
+  <string name="pref_bd_graphic_area_focused_image_title">Imagen del elemento enfocado</string>
     <string name="bd_preference_hide_screen_keyboard_title">Ocultar el teclado en pantalla</string>
     <string name="bd_turn_braille_on_screen_overlay_on">Texto en braille en pantalla activado</string>
     <string name="bd_turn_braille_on_screen_overlay_off">Texto en braille en pantalla desactivado</string>
     <string name="pref_secondary_output_code_title">Tabla braille secundaria</string>
     <string name="pref_secondary_output_code_none">Ninguna</string>
+    <string name="bd_preference_key_learning_mode_title">Practicar comandos de la pantalla braille</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Aprende los comandos disponibles en tu pantalla braille</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Conecta una pantalla braille para aprender comandos</string>
+    <string name="bd_learning_mode_instructions">Presiona una tecla de la pantalla braille para conocer su función. Presiona control con w o escape para salir.</string>
+    <string name="bd_learning_mode_outro_message">Deteniendo el modo de aprendizaje</string>
+    <string name="bd_learning_mode_no_display_found">No se encontró ninguna pantalla, se detiene el modo de aprendizaje. Conecta la pantalla braille y vuelve a iniciar el modo de aprendizaje.</string>
 </resources>

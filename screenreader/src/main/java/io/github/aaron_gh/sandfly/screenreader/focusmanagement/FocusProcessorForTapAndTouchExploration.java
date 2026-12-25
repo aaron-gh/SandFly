@@ -52,6 +52,7 @@ import io.github.aaron_gh.sandfly.screenreader.contextmenu.radial.RadialMenuCont
 import io.github.aaron_gh.sandfly.screenreader.directtouch.DirectTouchRegions;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.TouchExplorationAction;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GboardPopupNotes;
 import io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardExploration;
@@ -282,6 +283,8 @@ public class FocusProcessorForTapAndTouchExploration {
   @Nullable private AccessibilityNodeInfoCompat tapToTypeKey;
 
   private long touchInteractionStartTime;
+  // When the finger of the touch in progress went down, from the event that started the touch.
+  private long touchDownTimeMs;
 
   // Whether the finger of the touch in progress was last at the edge of the screen, where lifting
   // it, such as by sliding it off the screen, activates nothing.
@@ -417,11 +420,21 @@ public class FocusProcessorForTapAndTouchExploration {
     isTapExploration = false;
 
     touchInteractionStartTime = SystemClock.uptimeMillis();
+    // From the event: a busy main thread can handle it after placing focus that came after the
+    // finger went down.
+    touchDownTimeMs =
+        (eventId != null && eventId.getEventTimeMs() > 0)
+            ? eventId.getEventTimeMs()
+            : touchInteractionStartTime;
 
     interpretationReceiver.input(eventId, null, Interpretation.TouchInteraction.create(true));
     // The circle menu speaks the item under the finger as the touch starts, before this event
-    // arrives, so stopping speech here would cut that item off.
-    if (actorState.getSpeechState().isSpeaking() && !RadialMenuController.getAnyShowing()) {
+    // arrives, so stopping speech here would cut that item off. Focus that a window change placed
+    // after the finger went down is spoken after it too; the first item touched decides whether
+    // that speech stops.
+    if (isSpeaking()
+        && !RadialMenuController.getAnyShowing()
+        && windowFocusAfterTouchDown(/* node= */ null) == null) {
       // We refocus and re-announce a node if TalkBack is currently speaking.
       mayBeRefocusAction = true;
       interpretationReceiver.input(
@@ -478,14 +491,18 @@ public class FocusProcessorForTapAndTouchExploration {
     }
     postDelayHandler.cancelLongPress();
     postDelayHandler.cancelRefocusTimeout();
-    if (touchedFocusableNode != null && !touchedFocusableNode.isAccessibilityFocused()) {
+    boolean keepsSpeech = keepsWindowFocusSpeech(touchedFocusableNode);
+    if (keepsSpeech) {
+      // The item's speech plays on, and the item is not focused and spoken again.
+      mayBeRefocusAction = false;
+    } else if (touchedFocusableNode != null && !touchedFocusableNode.isAccessibilityFocused()) {
       // TalkBack do not enter the focused view with Split-typing & Lift-to-type the same time. When
       // focused moved into a new node, by default, TalkBack assumes the lift-to-type until a
       // split-typing gesture detected.
       isSplitTap = false;
       interpretationReceiver.input(
           eventId, /* event= */ null, Interpretation.Touch.create(TOUCH_ENTERED_UNFOCUSED_NODE));
-    } else if (!hasHoveredEnterNode && actorState.getSpeechState().isSpeaking()) {
+    } else if (!hasHoveredEnterNode && isSpeaking()) {
       // Speech that started after the finger went down, such as an app's announcement, isn't
       // stopped at the start of the touch, and an item that is already focused is spoken after
       // speech that new speech can't interrupt.
@@ -517,7 +534,7 @@ public class FocusProcessorForTapAndTouchExploration {
     } else if (!hasHoveredEnterNode) {
       hasHoveredEnterNode = true;
       // Handle the first node being touched.
-      result = onHoverEnterFirstNode(touchedFocusableNode, eventId);
+      result = !keepsSpeech && onHoverEnterFirstNode(touchedFocusableNode, eventId);
     } else {
       result = onHoverEnterGeneralNode(touchedFocusableNode, eventId);
     }
@@ -551,6 +568,52 @@ public class FocusProcessorForTapAndTouchExploration {
         && !node.isAccessibilityFocused()
         && node.equals(lastFocusableNodeBeingTouched)
         && hasAccessibilityFocusNow(node);
+  }
+
+  /**
+   * Whether the first item this touch reaches is the one that a window change focused after the
+   * finger went down, such as the icon focused last on the home screen. The item is spoken from
+   * that focus, so touching it doesn't stop its speech and say it again. The copy of the item may
+   * not show the focus yet, as the app's focus event can come after the hover.
+   */
+  private boolean keepsWindowFocusSpeech(@Nullable AccessibilityNodeInfoCompat node) {
+    return node != null
+        && !hasHoveredEnterNode
+        && windowFocusAfterTouchDown(node) != null
+        && !typesOnLift(node)
+        && (node.isAccessibilityFocused() || hasAccessibilityFocusNow(node));
+  }
+
+  /**
+   * Returns the last focus action if a window change placed it, with speech, after the finger of
+   * this touch went down, on {@code node} if not null; otherwise null.
+   */
+  private @Nullable FocusActionRecord windowFocusAfterTouchDown(
+      @Nullable AccessibilityNodeInfoCompat node) {
+    @Nullable FocusActionRecord record = lastFocusAction();
+    return isWindowFocusAfterTouchDown(record, node, touchDownTimeMs) ? record : null;
+  }
+
+  @VisibleForTesting
+  static boolean isWindowFocusAfterTouchDown(
+      @Nullable FocusActionRecord record,
+      @Nullable AccessibilityNodeInfoCompat node,
+      long touchDownTimeMs) {
+    return record != null
+        && record.getExtraInfo().sourceAction == FocusActionInfo.SCREEN_STATE_CHANGE
+        && !record.getExtraInfo().forceMuteFeedback
+        && record.getActionTime() >= touchDownTimeMs
+        && (node == null || node.equals(record.getFocusedNode()));
+  }
+
+  @VisibleForTesting
+  protected @Nullable FocusActionRecord lastFocusAction() {
+    return actorState == null ? null : actorState.getFocusHistory().getLastFocusActionRecord();
+  }
+
+  @VisibleForTesting
+  protected boolean isSpeaking() {
+    return actorState.getSpeechState().isSpeaking();
   }
 
   /** Reads {@code node} again from the app, and returns whether it has accessibility focus. */

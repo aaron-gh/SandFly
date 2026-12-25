@@ -34,6 +34,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -164,6 +165,8 @@ class TapSwipeGesturesTest {
       )!!
     twoFingers.setCollapsible("Collapsed", "Expanded")
     tapSwipe.setCollapsible("Collapsed", "Expanded")
+    // Categories collapse on phones only.
+    assumeTrue(tapSwipe.isCollapsed)
     val row = screen.findPreference<Preference>(s(R.string.pref_shortcut_2finger_1tap_swipe_up_key))!!
     assertFalse(twoFingers.isVisible)
     assertFalse(row.isVisible)

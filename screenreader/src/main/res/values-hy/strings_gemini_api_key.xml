@@ -60,4 +60,11 @@
     <string name="ai_provider_siliconflow">SiliconFlow</string>
     <string name="ai_service_control_none">AI ծառայություն կարգավորված չէ</string>
     <string name="ai_service_control_one">Կարգավորված է միայն մեկ AI ծառայություն</string>
+    <string name="summary_pref_gemini_model_no_fallback">Ավտոմատ՝ Gemini Flash</string>
+    <string name="title_pref_gemini_fallback_model">Gemini-ի պահուստային մոդել</string>
+    <string name="summary_pref_gemini_fallback_model_automatic">Ավտոմատ՝ Gemini Flash-Lite</string>
+    <string name="ai_service_error_with_code">ԱԲ ծառայությունը չկարողացավ պատասխանել, սխալ <xliff:g id="http_status" example="400">%1$d</xliff:g>։</string>
+    <string name="ai_service_error_with_details">ԱԲ ծառայությունը չկարողացավ պատասխանել, սխալ <xliff:g id="http_status" example="400">%1$d</xliff:g>․ <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
+    <string name="title_pref_ai_answer_language">ԱԲ պատասխանների լեզուն</string>
+    <string name="ai_answer_language_source">Հարցի կամ տեքստի լեզուն</string>
 </resources>

@@ -26,6 +26,7 @@ import android.util.Log
 import androidx.annotation.MainThread
 import io.github.aaron_gh.sandfly.screenreader.calls.CallNotifications.Sent
 import io.github.aaron_gh.sandfly.screenreader.permission.PermissionUtils
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import java.util.function.Consumer
 
 /**
@@ -34,6 +35,7 @@ import java.util.function.Consumer
  */
 object AnswerCall {
   private const val TAG = "AnswerCall"
+  internal const val COMMAND = "Answer call"
 
   /** The result of the Answer call and End call commands. */
   enum class Result {
@@ -51,12 +53,14 @@ object AnswerCall {
    * listener has connected. [callState] is the TelephonyManager call state SandFly follows, which stays
    * idle without READ_PHONE_STATE. A ringing phone call is answered through Telecom; else an app's
    * ringing call through its notification; else, when the audio mode is the ringtone's, through
-   * Telecom. The result is logged.
+   * Telecom. The self-managed calls of apps such as WhatsApp and Signal also set the call state,
+   * but Telecom ignores them: with no managed call, the notification comes first. The result is
+   * logged.
    */
   @JvmStatic
   @MainThread
   fun answer(context: Context, callState: Int, result: Consumer<Result>) {
-    answer(context, callState, "Answer call", connect = true, result)
+    answer(context, callState, COMMAND, connect = true, result)
   }
 
   /**
@@ -76,7 +80,7 @@ object AnswerCall {
       log(context, command, callState, it)
       result.accept(it)
     }
-    if (callState == TelephonyManager.CALL_STATE_RINGING) {
+    if (answersByTelecom(callState) { inManagedCall(context) }) {
       done.accept(answerByTelecom(context))
       return
     }
@@ -90,6 +94,34 @@ object AnswerCall {
             else Result.NO_CALL
         }
       )
+    }
+  }
+
+  /**
+   * Whether Answer call goes to Telecom before the call notifications: the [callState] is ringing
+   * and [inManagedCall] isn't false.
+   */
+  internal fun answersByTelecom(callState: Int, inManagedCall: () -> Boolean?): Boolean =
+    callState == TelephonyManager.CALL_STATE_RINGING && inManagedCall() != false
+
+  /**
+   * Whether Telecom has a managed call, such as a phone call, ringing or in progress; null without
+   * READ_PHONE_STATE or Telecom. Telecom doesn't answer or end self-managed calls for other apps.
+   */
+  @MainThread
+  internal fun inManagedCall(context: Context): Boolean? {
+    if (
+      context.checkSelfPermission(Manifest.permission.READ_PHONE_STATE) !=
+        PackageManager.PERMISSION_GRANTED
+    ) {
+      return null
+    }
+    val telecom = context.getSystemService(TelecomManager::class.java) ?: return null
+    return try {
+      telecom.isInManagedCall
+    } catch (e: SecurityException) {
+      Log.w(TAG, "Telecom refused the call check", e)
+      null
     }
   }
 
@@ -113,14 +145,27 @@ object AnswerCall {
     }
   }
 
-  /** Logs the result of the call [command], and what it was found with. */
+  /**
+   * Logs the result of the call [command] and what it was found with, and notes it in the Call log
+   * unless Primary action or Secondary action found no call outside one.
+   */
   @MainThread
   internal fun log(context: Context, command: String, callState: Int, result: Result) {
-    Log.i(
-      TAG,
-      "$command: $result; call state $callState, audio mode ${audioMode(context)}, " +
-        CallNotifications.describeForLog(context),
-    )
+    val mode = audioMode(context)
+    val line =
+      "$command: $result; call state $callState, managed call ${inManagedCall(context)}, " +
+        "audio mode $mode, " +
+        CallNotifications.describeForLog(context)
+    Log.i(TAG, line)
+    if (
+      result != Result.NO_CALL ||
+        callState != TelephonyManager.CALL_STATE_IDLE ||
+        mode != AudioManager.MODE_NORMAL ||
+        command == COMMAND ||
+        command == EndCall.COMMAND
+    ) {
+      ReportNotes.calls.add(line)
+    }
   }
 
   @JvmStatic

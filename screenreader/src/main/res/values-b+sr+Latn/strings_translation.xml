@@ -73,4 +73,5 @@
     <string name="translation_swapped">Sa jezika: <xliff:g id="source" example="German">%1$s</xliff:g>, na jezik: <xliff:g id="target" example="English">%2$s</xliff:g></string>
     <string name="translation_title">Prevod</string>
     <string name="translation_untranslated_none">Ništa</string>
+    <string name="translation_service_ml_kit">Na uređaju (ML Kit)</string>
 </resources>

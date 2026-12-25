@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Kuvage see teade alati, kui subtiitrid on saadaval</string>
   <string name="bd_usb_connect_dialog_title">Braille ekraan on ühendatud USB-ga</string>
   <string name="bd_usb_connect_dialog_message">Teie seadme %s aku laadib teie Braille ekraani.\n\nKui soovite lülituda Bluetoothile, eemaldage USB-seade või USB-jaotur ja tehke valikud SandFlyi seaded &gt; Braille ekraan.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">tahvelarvuti</string>
   <string name="bd_battery_low_dialog_title">Seadme %s aku on tühjenemas</string>
   <string name="bd_battery_low_dialog_message">Teie seadme %s aku laadib teie Braille ekraani.\n\nAku säästmiseks tehke järgmist.\n\n
     1. Avage Braille ekraani seaded.\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Braille väljund ekraanil väljas</string>
     <string name="pref_secondary_output_code_title">Teisene punktkirjatabel</string>
     <string name="pref_secondary_output_code_none">Puudub</string>
+    <string name="bd_preference_key_learning_mode_title">Harjuta Braille ekraani käske</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Õppige Braille ekraanil saadaolevaid käske</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Käskude õppimiseks ühendage Braille ekraan</string>
+    <string name="bd_learning_mode_instructions">Vajutage Braille ekraani klahvi, et selle funktsiooni teada saada. Väljumiseks vajutage Ctrl + W või Escape.</string>
+    <string name="bd_learning_mode_outro_message">Õppimisrežiimi peatamine</string>
+    <string name="bd_learning_mode_no_display_found">Ekraani ei leitud, õppimisrežiim peatatakse. Ühendage Braille ekraan ja käivitage õppimisrežiim uuesti.</string>
+    <string name="display_access_channel">Braille ekraani kasutavad rakendused</string>
+    <string name="display_access_ask_title">Kas lubada rakendusel <xliff:g id="app" example="LinDeck">%1$s</xliff:g> teie Braille ekraani kasutada?</string>
+    <string name="display_access_ask_text">SandFly kasutab ekraani, kuni te selle lubate.</string>
+    <string name="display_access_warning">Kui <xliff:g id="app" example="LinDeck">%1$s</xliff:g> kasutab Braille ekraani, saab see kõik ekraanil vajutatud klahvid, sh teie sisestatud teksti, ja kuvab lahtritel seda, mida ise valib. SandFly ei kasuta siis ekraani. Lubage ainult usaldusväärseid rakendusi.</string>
+    <string name="display_access_allow">Luba</string>
+    <string name="display_access_deny">Ära luba</string>
+    <string name="display_access_apps_title">Braille ekraani kasutavad rakendused</string>
+    <string name="display_access_apps_summary">Teie lubatud rakendused saavad Braille ekraani kasutada oma BRLTTY-ga. Kui mõni seda teeb, ei kasuta SandFly ekraani ja rakendus saab kõik ekraanil vajutatud klahvid.</string>
+    <string name="display_access_apps_none">Ükski rakendus ei saa Braille ekraani kasutada.</string>
+    <string name="pref_bd_math_code_title">Matemaatika punktkirjakood</string>
+    <string name="pref_bd_latex_as_math_title">Kuva LaTeX matemaatikana</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB tehniline</string>
+    <string name="pref_bd_following_items_title">Kuva mitmerealistel ekraanidel järgmised üksused</string>
+    <string name="pref_bd_graphic_area_title">Dot Padi graafikaala</string>
+    <string name="pref_bd_graphic_area_text_title">Tekst</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Fookuses oleva üksuse pilt</string>
 </resources>

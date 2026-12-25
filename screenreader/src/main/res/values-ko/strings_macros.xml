@@ -232,4 +232,19 @@
     <string name="macro_list_on_screen">화면의 목록</string>
     <string name="macro_insert_value">값 삽입</string>
     <string name="macro_value_clipboard">클립보드</string>
+    <string name="macro_do_ask_ai">AI에 묻기</string>
+    <string name="macro_add_folder">폴더 추가</string>
+    <string name="macro_folders">폴더</string>
+    <string name="macro_folder">폴더</string>
+    <string name="macro_no_folder">폴더 없음</string>
+    <string name="macro_delete_folder">폴더 삭제</string>
+    <string name="macro_folder_menu_show_as">메뉴 표시 방식</string>
+    <string name="macro_delete_folder_confirm"><xliff:g id="name" example="Messages">%1$s</xliff:g> 폴더를 삭제하시겠습니까? 폴더의 매크로는 폴더 밖으로 이동합니다.</string>
+    <string name="macro_silent_stop">찾을 수 없음 또는 시간 초과 시 알림 없이 중지</string>
+    <string name="macro_folders_full">추가되지 않음: 폴더가 <xliff:g id="count" example="1000">%1$d</xliff:g>개 있습니다</string>
+    <string name="macro_folder_command">매크로 폴더 <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">매크로 폴더 <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">오디오 기기 연결 시 실행</string>
+    <string name="macro_on_disconnect">오디오 기기 연결 해제 시 실행</string>
+    <string name="macro_value_audio">연결된 오디오 기기</string>
 </resources>

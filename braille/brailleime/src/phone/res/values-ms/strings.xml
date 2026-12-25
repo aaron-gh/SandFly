@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Jangan gunakan</string>
   <string name="next_keyboard">Papan kekunci seterusnya</string>
   <string name="braille_tutorial_title">Tutorial papan kekunci Braille</string>
-  <string name="tutorial_intro_description">Dengan papan kekunci braille, anda boleh mengetik skrin untuk memasukkan braille 6 titik.\n\nAnda menggunakan Unified English Braille. Untuk menukar bahasa menaip anda, pergi ke tetapan SandFly.\n\nUntuk menaip braille, anda perlu memegang dan menggunakan telefon anda dengan cara yang berbeza.</string>
+  <string name="tutorial_intro_description_phone">Dengan papan kekunci braille, anda boleh mengetik skrin untuk memasukkan braille 6 titik.\n\nAnda menggunakan Unified English Braille. Untuk menukar bahasa menaip anda, pergi ke tetapan SandFly.\n\nUntuk menaip braille, anda perlu memegang dan menggunakan telefon anda dengan cara yang berbeza.</string>
+  <string name="tutorial_intro_description_tablet">Dengan papan kekunci braille, anda boleh mengetik skrin anda untuk memasukkan braille 6 titik.\n\nAnda menggunakan Braille Inggeris Bersepadu. Untuk menukar bahasa input anda, pergi ke tetapan SandFly.</string>
   <string name="next_step">Seterusnya</string>
   <string name="leave_keyboard">Tinggalkan papan kekunci braille</string>
   <string name="hold_six_fingers_description">Anda tidak dapat menggunakan gerak isyarat SandFly biasa dalam papan kekunci braille.\n\nUntuk memulakan, mari sediakan kedudukan 6 titik braille apabila anda menaip.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Mulai sekarang, anda tidak akan dapat menggunakan gerak isyarat SandFly yang biasa. SandFly tidak tersedia semasa menggunakan papan kekunci braille.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Mula-mula, pusingkan telefon anda supaya skrin membelakangi anda.\n\nSeterusnya, putarkan telefon secara mendatar kepada kedudukan landskap. Tangan anda seharusnya mencengkam kedua-dua hujung pendek telefon. Tangan kanan anda seharusnya memegang hujung yang terdapat port USB. Letakkan 3 jari tengah anda pada skrin dan gunakan jari kelengkeng serta ibu jari untuk menyokong telefon.\n\nSetelah bersedia, dwiketik skrin untuk meneruskan penggunaan.\n\nUntuk keluar daripada papan kekunci braille, leret ke arah lantai di sebelah bawah menggunakan 3 jari. Tindakan ini menukar papan kekunci kembali kepada papan kekunci asal.</string>
   <string name="rotate_orientation_continue_announcement">Telefon anda dalam kedudukan menegak. Untuk meneruskan, pusingkan telefon secara mendatar supaya bahagian panjang terletak di sebelah bawah. Kemudian, pusingkan skrin supaya membelakangi anda. Apabila anda bersedia, dwiketik skrin untuk meneruskan.</string>
-  <string name="type_letter_a_announcement">Pastikan skrin membelakangi anda. Pegang telefon anda menggunakan kedua-dua tangan pada hujung pendek telefon, supaya 3 jari tengah setiap tangan dapat menyentuh skrin.\n\nJari telunjuk kiri anda seharusnya berada pada titik 1. Sekarang, ketik titik 1 untuk menaip huruf “A”.</string>
+  <string name="type_letter_a_announcement_phone">Pastikan skrin membelakangi anda. Pegang telefon anda menggunakan kedua-dua tangan pada hujung pendek telefon, supaya 3 jari tengah setiap tangan dapat menyentuh skrin.\n\nJari telunjuk kiri anda seharusnya berada pada titik 1. Sekarang, ketik titik 1 untuk menaip huruf “A”.</string>
+  <string name="type_letter_a_announcement_tablet">Jari telunjuk kiri anda sepatutnya berada pada titik 1. Sekarang, ketik titik 1 untuk menaip huruf \"A\".</string>
   <string name="type_letter_a_inactive_announcement">Ketik titik 1 dengan jari telunjuk kiri anda untuk menaip huruf “A”</string>
   <string name="type_letter_inactive_announcement">Ketik %1$s untuk menaip huruf %2$s</string>
   <string name="swipe_left_announcement">Untuk memadamkan surat, leret ke kiri. Cubalah sekarang.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Sembunyikan papan kekunci. Biasanya, tindakan ini akan menyembunyikan papan kekunci. Papan kekunci braille akan kekal terbuka kerana anda masih dalam tutorial.</string>
   <string name="swipe_down_3_fingers_announcement">Untuk bertukar kepada papan kekunci anda yang lain, leret ke bawah menggunakan 3 jari. Cubalah sekarang.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Papan kekunci seterusnya Biasanya, tindakan ini akan menukar papan kekunci kepada papan kekunci yang seterusnya. Pada masa ini, anda kekal menggunakan papan kekunci braille kerana anda masih dalam tutorial.</string>
-  <string name="swipe_up_3_fingers_announcement">Anda juga boleh menaip dalam mod atas meja dengan meletakkan telefon anda mendatar atas meja. Untuk menyelesaikan tutorial, leret ke atas dengan 3 jari dan cari pilihan selesai tutorial</string>
-  <string name="open_context_menu_announcement">Menu pilihan dibuka. Terbalikkan telefon anda supaya telefon itu berhadapan dengan anda dan pegang telefon seperti biasa. Kini, anda boleh menggunakan gerak isyarat SandFly biasa untuk menavigasi. Leret ke kanan untuk melihat lebih banyak pilihan.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Anda juga boleh menaip dalam mod atas meja dengan meletakkan telefon anda mendatar atas meja. Untuk menyelesaikan tutorial, leret ke atas dengan 3 jari dan cari pilihan selesai tutorial</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Untuk menyelesaikan tutorial, leret ke atas dengan 3 jari dan cari pilihan untuk menyelesaikan tutorial</string>
+  <string name="open_context_menu_announcement_phone">Menu pilihan dibuka. Terbalikkan telefon anda supaya telefon itu berhadapan dengan anda dan pegang telefon seperti biasa. Kini, anda boleh menggunakan gerak isyarat SandFly biasa untuk menavigasi. Leret ke kanan untuk melihat lebih banyak pilihan.</string>
+  <string name="open_context_menu_announcement_tablet">Menu pilihan dibuka. Anda kini boleh menggunakan gerak isyarat SandFly biasa untuk menavigasi. Leret ke kanan untuk melihat lebih banyak pilihan.</string>
   <string name="hold_six_fingers_announcement">%s\nLetakkan peranti anda mendatar di atas meja. Kemudian, sentuh dan tahan skrin dengan 3 jari tengah setiap tangan dalam kedudukan yang selesa untuk anda taip.</string>
   <string name="hold_six_fingers_inactive_announcement">Letakkan peranti anda mendatar di atas meja. Kemudian, sentuh dan tahan skrin dengan 3 jari tengah setiap tangan dalam kedudukan yang selesa untuk anda taip.</string>
-  <string name="finish_tutorial_announcement">Menunjukkan papan kekunci braille. Pusingkan telefon anda supaya skrin membelakangi anda. Pusingkan telefon secara mendatar kepada kedudukan landskap. Kemudian, mula taip.</string>
+  <string name="finish_tutorial_announcement_phone">Menunjukkan papan kekunci braille. Pusingkan telefon anda supaya skrin membelakangi anda. Pusingkan telefon secara mendatar kepada kedudukan landskap. Kemudian, mula taip.</string>
+  <string name="finish_tutorial_announcement_tablet">Menunjukkan papan kekunci braille.</string>
   <string name="perform_hide_keyboard_announcement">Sembunyikan papan kekunci</string>
   <string name="perform_switch_keyboard_announcement">Tukar papan kekunci</string>
   <string name="perform_submit_text_announcement">Serahkan teks</string>
@@ -262,4 +267,13 @@
     <plurals name="field_suggestions_announcement">
         <item quantity="other">%d cadangan autolengkap</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Cadangan perkataan</string>
+    <string name="title_pref_braille_next_word_suggestions">Cadangan perkataan seterusnya</string>
+    <string name="title_pref_ignored_edges">Tepi yang diabaikan</string>
+    <string name="title_pref_ignored_edge_top">Tepi atas</string>
+    <string name="title_pref_ignored_edge_bottom">Tepi bawah</string>
+    <string name="title_pref_ignored_edge_left">Tepi kiri</string>
+    <string name="title_pref_ignored_edge_right">Tepi kanan</string>
+    <string name="value_ignored_edge_off">Mati</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> sm</string>
 </resources>

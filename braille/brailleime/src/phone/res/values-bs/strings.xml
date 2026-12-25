@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Nemoj koristiti</string>
   <string name="next_keyboard">Sljedeća tastatura</string>
   <string name="braille_tutorial_title">Vodič za tastaturu s Braillevim pismom</string>
-  <string name="tutorial_intro_description">Kada koristite tastaturu s Braillevim pismom, dodirom ekrana možete unijeti Braillev simbol od 6 tačaka.\n\nKoristite unificirano Braillevo pismo na engleskom jeziku. Da zamijenite jezik pisanja, idite u postavke SandFlya.\n\nDa pišete na Braillevom pismu, morate drugačije držati i koristiti telefon.</string>
+  <string name="tutorial_intro_description_phone">Kada koristite tastaturu s Braillevim pismom, dodirom ekrana možete unijeti Braillev simbol od 6 tačaka.\n\nKoristite unificirano Braillevo pismo na engleskom jeziku. Da zamijenite jezik pisanja, idite u postavke SandFlya.\n\nDa pišete na Braillevom pismu, morate drugačije držati i koristiti telefon.</string>
+  <string name="tutorial_intro_description_tablet">Kada koristite tastaturu s Braillevim pismom, dodirom ekrana možete unijeti Braillev simbol od 6 tačaka.\n\nKoristite unificirano Braillevo pismo na engleskom jeziku. Da zamijenite jezik pisanja, idite u postavke SandFlya.\n\nDa pišete na Braillevom pismu, morate drugačije držati i koristiti telefon.</string>
   <string name="next_step">Dalje</string>
   <string name="leave_keyboard">Zatvori tastaturu s Braillevim pismom</string>
   <string name="hold_six_fingers_description">Na tastaturi s Braillevim pismom nećete moći koristiti uobičajene pokrete za SandFly.\n\nDa započnete, trebate postaviti položaj 6 tačaka Braillevog pisma dok pišete.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Od sada nećete moći koristiti obične SandFly pokrete. SandFly nije dostupan dok koristite tastaturu s Braillevim pismom.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Prvo, okrenite telefon tako da je ekran usmjeren od vas.\n\nZatim okrenite telefon u vodoravni položaj. Vaše ruke trebaju držati kraće krajeve telefona. Desnom rukom trebate držati kraj s USB priključkom. Ostavite 3 srednja prsta na ekranu i pomoću malog prsta i palca pridržavajte telefon.\n\nKada ste spremni, dodirnite ekran dvaput da nastavite.\n\nDa zatvorite tastaturu s Braillevim pismom, prevucite prema dolje s 3 prsta. Time ćete se vratiti na početnu tastaturu.</string>
   <string name="rotate_orientation_continue_announcement">Vaš telefon je u uspravnom položaju. Da nastavite, okrenite telefon horizontalno s dužom stranom na dnu. Zatim okrenite ekran od sebe. Kada ste spremni, dodirnite ekran dvaput da nastavite.</string>
-  <string name="type_letter_a_announcement">Držite ekran okrenutim od vas. Držite telefon s obje ruke za njegove kraće krajeve da bi srednja 3 prsta svake ruke mogla dotaći ekran.\n\nVaš lijevi kažiprst treba biti na tački 1. Sada, dodirnite tačku 1 da upišete slovo \"A\".</string>
+  <string name="type_letter_a_announcement_phone">Držite ekran okrenutim od vas. Držite telefon s obje ruke za njegove kraće krajeve da bi srednja 3 prsta svake ruke mogla dotaći ekran.\n\nVaš lijevi kažiprst treba biti na tački 1. Sada, dodirnite tačku 1 da upišete slovo \"A\".</string>
+  <string name="type_letter_a_announcement_tablet">Držite ekran okrenutim od vas. Držite telefon s obje ruke za njegove kraće krajeve da bi srednja 3 prsta svake ruke mogla dotaći ekran.\n\nVaš lijevi kažiprst treba biti na tački 1. Sada, dodirnite tačku 1 da upišete slovo \"A\".</string>
   <string name="type_letter_a_inactive_announcement">Dodirnite tačku 1 lijevim kažiprstom da upišete \"A\"</string>
   <string name="type_letter_inactive_announcement">Dodirnite %1$s da upišete slovo %2$s</string>
   <string name="swipe_left_announcement">Da izbrišete slovo, prevucite lijevo. Isprobajte sada.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Sakrij tastaturu. Ovako ćete obično sakriti tastaturu. Tastatura s Braillevim pismom će ostati otvorena jer još uvijek koristite vodič.</string>
   <string name="swipe_down_3_fingers_announcement">Da se prebacite na drugu tastaturu, prevucite prema dolje s 3 prsta. Isprobajte sada.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Sljedeća tastatura. Ovako ćete obično preći na sljedeću tastaturu. Ovaj put ostajete na tastaturi s Braillevim pismom jer još uvijek koristite vodič.</string>
-  <string name="swipe_up_3_fingers_announcement">Također možete pisati u načinu rada na stolu postavljanjem telefona ravno na stol. Da zatvorite vodič, prevucite s 3 prsta i pronađite opciju za zatvaranje vodiča</string>
-  <string name="open_context_menu_announcement">Ovaj meni s opcijama je otvoren. Okrenite telefon prema sebi i držite ga normalno. Sada možete koristiti uobičajene pokrete SandFlya za navigaciju. Prevucite udesno da vidite više opcija.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Također možete pisati u načinu rada na stolu postavljanjem telefona ravno na stol. Da zatvorite vodič, prevucite s 3 prsta i pronađite opciju za zatvaranje vodiča</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Također možete pisati u načinu rada na stolu postavljanjem telefona ravno na stol. Da zatvorite vodič, prevucite s 3 prsta i pronađite opciju za zatvaranje vodiča</string>
+  <string name="open_context_menu_announcement_phone">Ovaj meni s opcijama je otvoren. Okrenite telefon prema sebi i držite ga normalno. Sada možete koristiti uobičajene pokrete SandFlya za navigaciju. Prevucite udesno da vidite više opcija.</string>
+  <string name="open_context_menu_announcement_tablet">Ovaj meni s opcijama je otvoren. Okrenite telefon prema sebi i držite ga normalno. Sada možete koristiti uobičajene pokrete SandFlya za navigaciju. Prevucite udesno da vidite više opcija.</string>
   <string name="hold_six_fingers_announcement">%s\nPostavite uređaj ravno na stol. Zatim dodirnite i držite ekran s 3 srednja prsta obje ruke u položaju koji vam odgovara za pisanje.</string>
   <string name="hold_six_fingers_inactive_announcement">Postavite uređaj ravno na stol. Zatim dodirnite i držite ekran s 3 srednja prsta obje ruke u položaju koji vam odgovara za pisanje.</string>
-  <string name="finish_tutorial_announcement">Prikazuje se tastatura s Braillevim pismom. Okrenite telefon tako da ekran bude okrenut od vas. Rotirajte telefon u vodoravni položaj. Zatim počnite pisati.</string>
+  <string name="finish_tutorial_announcement_phone">Prikazuje se tastatura s Braillevim pismom. Okrenite telefon tako da ekran bude okrenut od vas. Rotirajte telefon u vodoravni položaj. Zatim počnite pisati.</string>
+  <string name="finish_tutorial_announcement_tablet">Prikazuje se tastatura s Braillevim pismom. Okrenite telefon tako da ekran bude okrenut od vas. Rotirajte telefon u vodoravni položaj. Zatim počnite pisati.</string>
   <string name="perform_hide_keyboard_announcement">Sakrivanje tastature</string>
   <string name="perform_switch_keyboard_announcement">Zamjena tastature</string>
   <string name="perform_submit_text_announcement">Slanje teksta</string>
@@ -264,4 +269,13 @@
         <item quantity="few">%d prijedloga za automatsko dovršavanje</item>
         <item quantity="other">%d prijedloga za automatsko dovršavanje</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Prijedlozi riječi</string>
+    <string name="title_pref_braille_next_word_suggestions">Prijedlozi sljedeće riječi</string>
+    <string name="title_pref_ignored_edges">Zanemareni rubovi</string>
+    <string name="title_pref_ignored_edge_top">Gornji rub</string>
+    <string name="title_pref_ignored_edge_bottom">Donji rub</string>
+    <string name="title_pref_ignored_edge_left">Lijevi rub</string>
+    <string name="title_pref_ignored_edge_right">Desni rub</string>
+    <string name="value_ignored_edge_off">Isključeno</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

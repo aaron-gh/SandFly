@@ -82,4 +82,10 @@
     <string name="report_notification_reply">Përgjigje për <xliff:g id="title" example="Focus skips a row">%1$s</xliff:g></string>
     <string name="report_notification_status"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>: <xliff:g id="status" example="Closed, completed">%2$s</xliff:g></string>
     <string name="title_pref_privacy_policy">Politika e privatësisë</string>
+    <string name="title_pref_share_log">Ndaj regjistrin</string>
+    <string name="share_log_note">Regjistri mund të përmbajë tekst nga ekrani dhe tekst të shtypur.</string>
+    <string name="share_log_preparing">Po përgatitet regjistri</string>
+    <string name="share_log_failed">Regjistri nuk u nda.</string>
+    <string name="problem_report_missing_title">Fut një titull.</string>
+    <string name="problem_report_missing_description">Fut një përshkrim.</string>
 </resources>

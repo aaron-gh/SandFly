@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Ei mitään</string>
     <string name="value_locked_touch_sound">Ääni</string>
     <string name="value_locked_touch_vibration">Värinä</string>
+    <string name="value_lock_touch_proximity_in_call">Kun läheisyysanturi on peitetty puhelun aikana</string>
 </resources>

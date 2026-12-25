@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:ns0="urn:oasis:names:tc:xliff:document:1.2" xmlns:ns1="http://schemas.android.com/tools">
   <string name="sandfly_service_description">‏وقتی SandFly روشن است، بازخورد گفتاری ارائه می‌دهد تا بتوانید بدون نگاه کردن به صفحه‌نمایش از دستگاهتان استفاده کنید. این ویژگی می‌تواند برای افراد نابینا یا کم‌بینا مفید باشد.\n\nبرای پیمایش بااستفاده از SandFly:‏\n• برای جابه‌جایی بین موارد، تند به‌سمت چپ یا راست بکشید\n• برای فعال کردن هر مورد، دوتک‌ضرب بزنید\n• برای پیمایش، دو انگشتتان را بکشید\n\nبرای خاموش کردن SandFly:‏\n• روی کلید تک‌ضرب بزنید. طرحی کلی خواهید دید. روی کلید دوتک‌ضرب بزنید.\n• در پیام تأیید، روی «تأیید» تک‌ضرب بزنید. سپس روی «تأیید» دوتک‌ضرب بزنید.</string>
-  <string name="sandfly_service_html_description">‏وقتی SandFly روشن باشد، بازخورد گفتاری ارائه می‌دهد تا بتوانید بدون نگاه کردن به صفحه‌نمایش از دستگاهتان استفاده کنید. ‫SandFly برای شرایط یا افرادی درنظر گرفته شده است که نمی‌توانند صفحه‌نمایش را به‌راحتی ببینند.&lt;br&gt;&lt;br&gt;&lt;b&gt;نحوه استفاده از SandFly‏&lt;/b&gt;&lt;br&gt;• برای جابه‌جایی بین موارد، تند به‌سمت راست یا چپ بکشید&lt;br&gt;• برای فعال کردن هر مورد، دوتک‌ضرب بزنید&lt;br&gt;• برای پیمایش کردن، ۲ انگشت را بکشید&lt;br&gt;&lt;b&gt;نحوه خاموش کردن SandFly‏&lt;/b&gt;&lt;br&gt;‏۱. در «تنظیمات»، روی &lt;b&gt;استفاده از SandFly‏&lt;/b&gt; تک‌ضرب بزنید. طرحی خواهید دید. روی آن دوتک‌ضرب بزنید.&lt;br&gt;‏۲. در پیام تأیید، روی &lt;b&gt;متوقف کردن&lt;/b&gt; تک‌ضرب بزنید. طرحی خواهید دید. روی آن دوتک‌ضرب بزنید.</string>
+  <string name="sandfly_service_html_description_older">‏وقتی SandFly روشن باشد، بازخورد گفتاری ارائه می‌دهد تا بتوانید بدون نگاه کردن به صفحه‌نمایش از دستگاهتان استفاده کنید. ‫SandFly برای شرایط یا افرادی درنظر گرفته شده است که نمی‌توانند صفحه‌نمایش را به‌راحتی ببینند.&lt;br&gt;&lt;br&gt;&lt;b&gt;نحوه استفاده از SandFly‏&lt;/b&gt;&lt;br&gt;• برای جابه‌جایی بین موارد، تند به‌سمت راست یا چپ بکشید&lt;br&gt;• برای فعال کردن هر مورد، دوتک‌ضرب بزنید&lt;br&gt;• برای پیمایش کردن، ۲ انگشت را بکشید&lt;br&gt;&lt;b&gt;نحوه خاموش کردن SandFly‏&lt;/b&gt;&lt;br&gt;‏۱. در «تنظیمات»، روی &lt;b&gt;استفاده از SandFly‏&lt;/b&gt; تک‌ضرب بزنید. طرحی خواهید دید. روی آن دوتک‌ضرب بزنید.&lt;br&gt;‏۲. در پیام تأیید، روی &lt;b&gt;متوقف کردن&lt;/b&gt; تک‌ضرب بزنید. طرحی خواهید دید. روی آن دوتک‌ضرب بزنید.</string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[‏<b>نحوه استفاده از SandFly‏</b><br>• برای جابه‌جایی بین موارد، تند به‌سمت راست یا چپ بکشید<br>• برای فعال کردن مورد، دوتک‌ضرب بزنید<br>• برای پیمایش کردن، با ۲ انگشت بکشید<br><br><b>نحوه خاموش کردن SandFly‏</b><br>‏۱. در «تنظیمات»، روی <b>استفاده از SandFly‏</b> تک‌ضرب بزنید. طرحی خواهید دید. روی آن دوتک‌ضرب بزنید.<br>‏۲. در پیام تأیید، روی <b>متوقف کردن</b> تک‌ضرب بزنید. طرحی خواهید دید. روی آن دوتک‌ضرب بزنید.]]></string>
   <string name="sandfly_service_summary">استفاده از صفحه‌خوان برای شنیدن موارد با صدای بلند</string>
   <string name="sandfly_preferences_title">‏تنظیمات SandFly</string>
   <string name="tts_preferences_title">نوشتار به گفتار</string>
@@ -901,7 +902,7 @@
   <string name="announcing_text_formatting_tail">اگر می‌خواهید نحوه اعلام نوشتار قالب‌بندی‌شده را تغییر دهید، می‌توانید به «%1$s» بروید.</string>
   <string name="text_formatting_options_settings_path">‏«تنظیمات SandFly &gt; سطح جزئیات &gt; گزینه‌های قالب‌بندی نوشتار»</string>
   <string name="text_formatting_options_settings_path_tts">‏«تنظیمات SandFly» سپس «سطح جزئیات» سپس «گزینه‌های قالب‌بندی نوشتار»</string>
-  <string name="announcing_text_formatiing_sample">‏این نوشتار &lt;b&gt;پررنگ&lt;/b&gt; است، مثل فریادی پرصلابت،
+  <string name="announcing_text_formatiing_sample_light">‏این نوشتار &lt;b&gt;پررنگ&lt;/b&gt; است، مثل فریادی پرصلابت،
 &lt;br&gt;درحالی‌که این نوشتار &lt;u&gt;زیرخط‌دار است&lt;/u&gt;، مثل نجوایی آرام و بی‌تردید.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;گل‌های رز قرمزند&lt;/span&gt;، نمادی کلاسیک، حقیقتاً همین است،
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;گل‌های بنفشه آبی‌اند&lt;/span&gt;، رنگ‌مایه‌ای ملایم و دلنشین.
@@ -911,6 +912,7 @@
 &lt;br&gt;
 &lt;br&gt;رنگ‌ها می‌توانند پاشیده شوند، نمایشی زنده،
 &lt;br&gt;از &lt;font color=\"#db372d\"&gt;قرمز آتشین&lt;/font&gt; تا جنبشی ملایم از &lt;font color=\"#128937\"&gt;سبز خرم&lt;/font&gt;.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[این متن <b>پررنگ</b> است، همچون فریادی رسا، <br>و این یکی <u>زیرخط‌دار</u>، همچون نجوا.<br> <br><span style="background-color:#b22222;">گل‌های سرخ قرمزند</span>، سخنی آشنا، <br><span style="background-color:#0000cd;">بنفشه‌ها آبی‌اند</span>، با رنگی نرم و زیبا. <br> <br>برخی <small>کوچک‌اند</small>، همچون رازهای پنهان، <br>و برخی <big>بسیار بزرگ‌اند</big>، پرکنندهٔ تمام فضا. <br> <br>رنگ‌ها تصویری زنده می‌آفرینند، <br>از <font color="#f08080">قرمز آتشین</font> تا <font color="#80da88">سبز شاداب</font> که آرام می‌رقصد.]]></string>
   <string name="update_welcome_sandfly_16.2">‏این به‌روزرسانی SandFly «نقشه‌کلید بهبودیافته» جدیدی برای صفحه‌کلیدهای فیزیکی، پشتیبانی از اعلام قالب‌بندی نوشتار، و چیدمان تنظیمات بازطراحی‌شده‌ای به‌همراه بهبودهای دیگر ارائه می‌کند تا استفاده از SandFly آسان‌تر شود.\n\nدر چند صفحه بعدی با این تغییرات بیشتر آشنا خواهید شد.\n\nمی‌توانید این اطلاعات را بعداً در «تنظیمات SandFly &gt; ویژگی‌های جدید SandFly» مرور کنید.</string>
   <string name="update_welcome_sandfly_16.2_tts">‏این به‌روزرسانی SandFly «نقشه‌کلید بهبودیافته» جدیدی برای صفحه‌کلیدهای فیزیکی، پشتیبانی از اعلام قالب‌بندی نوشتار، و چیدمان تنظیمات بازطراحی‌شده‌ای به‌همراه بهبودهای دیگر ارائه می‌کند تا استفاده از SandFly آسان‌تر شود.\n\nدر چند صفحه بعدی با این تغییرات بیشتر آشنا خواهید شد.\n\nمی‌توانید این اطلاعات را بعداً در «تنظیمات SandFly» و سپس «ویژگی‌های جدید SandFly» مرور کنید.</string>
   <string name="new_settings_layout_title">چیدمان جدید تنظیمات</string>
@@ -4306,4 +4308,33 @@
     <string name="nvda_remote_privacy">سرور رله می‌تواند گفتار، کلیدها و متن کلیپ‌بوردی را که عبور می‌دهد بخواند.</string>
     <string name="shortcut_nvda_remote_connect">اتصال یا قطع اتصال NVDA Remote</string>
     <string name="shortcut_nvda_remote_switch">تغییر ورودی NVDA Remote بین گوشی و رایانه</string>
+  <string name="sandfly_service_intro">‏SandFly بازخورد گفتاری ارائه می‌دهد تا بتوانید بدون نگاه کردن به صفحه‌نمایش از دستگاهتان استفاده کنید. SandFly برای افرادی که دیدن صفحه‌نمایش برایشان دشوار است می‌تواند مفید باشد.</string>
+    <string name="speech_dictionary_entry_exists">برای این نوشتار از قبل مدخلی وجود دارد</string>
+    <plurals name="speech_dictionary_entry_count">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> مدخل</item>
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> مدخل</item>
+    </plurals>
+    <string name="title_pref_screen_off_announcement">صفحه خاموش است</string>
+    <string name="title_pref_unlock_announcement">قفل دستگاه باز شد</string>
+    <string name="title_pref_actions_available">کنش‌ها دردسترس است</string>
+    <string name="value_actions_available_sound_on_focus">پخش صدا هنگام تمرکز</string>
+    <string name="value_actions_available_sound_after_item">پخش صدا پس‌از گفتار</string>
+    <string name="value_sound_or_speech_sound">پخش صدا</string>
+    <string name="value_sound_or_speech_speech">گفتن</string>
+    <string name="value_sound_or_speech_off">خاموش</string>
+    <plurals name="settings_search_results">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> نتیجه</item>
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> نتیجه</item>
+    </plurals>
+    <string name="title_pref_swipe_hold_on_lift">اجرای تند کشیدن و نگه داشتن پس‌از بلند کردن انگشت</string>
+    <string name="title_pref_held_touch_explores">کاوش پس‌از اشاره‌هایی که پیش‌از بلند کردن انگشت اجرا می‌شوند</string>
+    <string-array name="pref_sandfly_keyboard_braille_presses_entries">
+        <item>کلیدها با هم</item>
+        <item>هر بار یک کلید</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_braille_keys_entries">
+        <item>چیدمان پرکینز: F D S J K L</item>
+        <item>دست چپ: Q W E A S D</item>
+        <item>دست راست: Y U I H J K</item>
+    </string-array>
 </resources>

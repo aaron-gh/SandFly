@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">ደርድር በ</string>
+    <string name="directory_sort_name">ስም፣ ከA እስከ Z</string>
+    <string name="directory_sort_name_descending">ስም፣ ከZ እስከ A</string>
+    <string name="directory_sort_added">በቅርቡ የታከሉ</string>
+    <string name="directory_sort_updated">በቅርቡ የተዘመኑ</string>
+    <string name="directory_sort_rating">ከፍተኛ ደረጃ የተሰጣቸው</string>
+    <string name="directory_sort_downloads">በብዛት የወረዱ</string>
+    <string name="directory_category">ምድብ</string>
+    <string name="directory_category_of">የ<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ምድብ</string>
+    <string name="directory_category_all">ሁሉም ምድቦች</string>
+    <string name="directory_category_none">ምድብ የለም</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>፣ <xliff:g id="count" example="1">%2$d</xliff:g> ንጥል</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>፣ <xliff:g id="count" example="4">%2$d</xliff:g> ንጥሎች</item>
+    </plurals>
+    <string name="directory_category_value">ምድብ፦ <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">ምድብ ምረጥ</string>
+    <string name="directory_no_categories">ምድቦች የሉም</string>
+    <string name="directory_error_category">ይህ ምድብ ለዚህ ዓይነት ንጥል አይገኝም።</string>
+</resources>

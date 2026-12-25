@@ -71,4 +71,5 @@
     <string name="translation_swapped">Kutoka <xliff:g id="source" example="German">%1$s</xliff:g> kuwa <xliff:g id="target" example="English">%2$s</xliff:g></string>
     <string name="translation_title">Tafsiri</string>
     <string name="translation_untranslated_none">Hamna</string>
+    <string name="translation_service_ml_kit">Kwenye kifaa (ML Kit)</string>
 </resources>

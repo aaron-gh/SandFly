@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">केही पनि होइन</string>
     <string name="value_locked_touch_sound">साउन्ड</string>
     <string name="value_locked_touch_vibration">कम्पन</string>
+    <string name="value_lock_touch_proximity_in_call">कलका बेला निकटता सेन्सर छोपिएको हुँदा</string>
 </resources>

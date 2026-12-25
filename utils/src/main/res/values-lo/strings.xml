@@ -89,4 +89,507 @@
   <string name="color_purple">ມ່ວງ</string>
     <string name="granularity_sentence">ປະໂຫຍກ</string>
     <string name="template_emoji_name_suffix">ອີໂມຈິ <xliff:g id="name" example="grinning face">%1$s</xliff:g></string>
+    <string name="math_role">ຄະນິດສາດ</string>
+    <string name="math_squared">%1$s ກຳລັງສອງ</string>
+    <string name="math_cubed">%1$s ກຳລັງສາມ</string>
+    <string name="math_power">%1$s ກຳລັງ %2$s</string>
+    <string name="math_power_end">%1$s ກຳລັງ %2$s, ສິ້ນສຸດກຳລັງ</string>
+    <string name="math_sub">%1$s ຕົວຫ້ອຍ %2$s</string>
+    <string name="math_sub_end">%1$s ຕົວຫ້ອຍ %2$s, ສິ້ນສຸດຕົວຫ້ອຍ</string>
+    <string name="math_prime">%1$s ໄພຣມ</string>
+    <string name="math_double_prime">%1$s ດັບເບິນໄພຣມ</string>
+    <string name="math_triple_prime">%1$s ທຣິບເປິນໄພຣມ</string>
+    <string name="math_fraction_simple">%1$s ສ່ວນ %2$s</string>
+    <string name="math_fraction">ເສດສ່ວນ %1$s ສ່ວນ %2$s, ສິ້ນສຸດເສດສ່ວນ</string>
+    <string name="math_square_root_simple">ຮາກທີສອງຂອງ %1$s</string>
+    <string name="math_square_root">ຮາກທີສອງຂອງ %1$s, ສິ້ນສຸດຮາກ</string>
+    <string name="math_cube_root_simple">ຮາກທີສາມຂອງ %1$s</string>
+    <string name="math_cube_root">ຮາກທີສາມຂອງ %1$s, ສິ້ນສຸດຮາກ</string>
+    <string name="math_root">ຮາກທີ %1$s ຂອງ %2$s, ສິ້ນສຸດຮາກ</string>
+    <string name="math_absolute_value_simple">ຄ່າສົມບູນຂອງ %1$s</string>
+    <string name="math_absolute_value">ຄ່າສົມບູນຂອງ %1$s, ສິ້ນສຸດຄ່າສົມບູນ</string>
+    <string name="math_norm">ນອມຂອງ %1$s, ສິ້ນສຸດນອມ</string>
+    <string name="math_floor">ຟັງຊັນພື້ນຂອງ %1$s, ສິ້ນສຸດຟັງຊັນພື້ນ</string>
+    <string name="math_ceiling">ຟັງຊັນເພດານຂອງ %1$s, ສິ້ນສຸດຟັງຊັນເພດານ</string>
+    <string name="math_from_to">%1$s ຈາກ %2$s ຫາ %3$s</string>
+    <string name="math_lower_limit">%1$s ຕາມ %2$s</string>
+    <string name="math_upper_limit">%1$s ເຖິງ %2$s</string>
+    <string name="math_limit_as">%1$s ເມື່ອ %2$s</string>
+    <string name="math_approaches">ເຂົ້າໃກ້</string>
+    <string name="math_bar">%1$s ບາ</string>
+    <string name="math_hat">%1$s ແຮັດ</string>
+    <string name="math_vector">ເວັກເຕີ %1$s</string>
+    <string name="math_dot_accent">%1$s ຈຸດ</string>
+    <string name="math_double_dot_accent">%1$s ສອງຈຸດ</string>
+    <string name="math_tilde">%1$s ທິລເດ</string>
+    <string name="math_underlined">%1$s ຂີດກ້ອງ</string>
+    <string name="math_with_above">%1$s ທີ່ມີ %2$s ຢູ່ເທິງ</string>
+    <string name="math_with_below">%1$s ທີ່ມີ %2$s ຢູ່ລຸ່ມ</string>
+    <string name="math_function_of">%1$s ຂອງ %2$s</string>
+    <string name="math_capital">ຕົວພິມໃຫຍ່ %1$s</string>
+    <string name="math_negative">ລົບ</string>
+    <string name="math_matrix">ເມທຣິກຂະໜາດ %1$d ຄູນ %2$d</string>
+    <string name="math_determinant">ດີເທີມິແນນຂະໜາດ %1$d ຄູນ %2$d</string>
+    <string name="math_table">ຕາຕະລາງຂະໜາດ %1$d ຄູນ %2$d</string>
+    <string name="math_column_matrix">ເມທຣິກຖັນຂະໜາດ %1$d ຄູນ %2$d</string>
+    <string name="math_row_matrix">ເມທຣິກແຖວຂະໜາດ %1$d ຄູນ %2$d</string>
+    <plurals name="math_cases">
+        <item quantity="other">%d ກໍລະນີ</item>
+    </plurals>
+    <string name="math_case">ກໍລະນີ %1$d</string>
+    <string name="math_if">ຖ້າ</string>
+    <string name="math_row">ແຖວ %1$d</string>
+    <string name="math_column">ຖັນ %1$d</string>
+    <string name="math_open_paren">ວົງເລັບເປີດ</string>
+    <string name="math_close_paren">ວົງເລັບປິດ</string>
+    <string name="math_open_bracket">ວົງເລັບລ່ຽມເປີດ</string>
+    <string name="math_close_bracket">ວົງເລັບລ່ຽມປິດ</string>
+    <string name="math_open_brace">ວົງເລັບປີກກາເປີດ</string>
+    <string name="math_close_brace">ວົງເລັບປີກກາປິດ</string>
+    <string name="math_open_angle">ວົງເລັບມຸມເປີດ</string>
+    <string name="math_close_angle">ວົງເລັບມຸມປິດ</string>
+    <string name="math_empty">ວ່າງ</string>
+    <string name="math_in">ໃນ %1$s</string>
+    <string name="math_out_of">ອອກຈາກ %1$s</string>
+    <string name="math_end">ສິ້ນສຸດຄະນິດສາດ</string>
+    <string name="math_start">ເລີ່ມຕົ້ນຄະນິດສາດ</string>
+    <string name="math_zoomed_in">ຊູມເຂົ້າສຸດແລ້ວ</string>
+    <string name="math_zoomed_out">ຊູມອອກສຸດແລ້ວ</string>
+    <string name="math_numerator">ຕົວເສດ</string>
+    <string name="math_denominator">ຕົວສ່ວນ</string>
+    <string name="math_base">ຖານ</string>
+    <string name="math_exponent">ເລກກຳລັງ</string>
+    <string name="math_subscript">ຕົວຫ້ອຍ</string>
+    <string name="math_radicand">ຈຳນວນໃນເຄື່ອງໝາຍຮາກ</string>
+    <string name="math_index">ດັດຊະນີ</string>
+    <string name="math_lower_limit_part">ຂອບເຂດລຸ່ມ</string>
+    <string name="math_upper_limit_part">ຂອບເຂດເທິງ</string>
+    <string name="math_below">ລຸ່ມ</string>
+    <string name="math_above">ເທິງ</string>
+    <string name="math_plus">ບວກ</string>
+    <string name="math_minus">ລົບ</string>
+    <string name="math_times">ຄູນ</string>
+    <string name="math_divided_by">ຫານດ້ວຍ</string>
+    <string name="math_plus_or_minus">ບວກ ຫຼື ລົບ</string>
+    <string name="math_minus_or_plus">ລົບ ຫຼື ບວກ</string>
+    <string name="math_equals">ເທົ່າກັບ</string>
+    <string name="math_not_equal">ບໍ່ເທົ່າກັບ</string>
+    <string name="math_less_than">ນ້ອຍກວ່າ</string>
+    <string name="math_greater_than">ໃຫຍ່ກວ່າ</string>
+    <string name="math_less_or_equal">ນ້ອຍກວ່າ ຫຼື ເທົ່າກັບ</string>
+    <string name="math_greater_or_equal">ໃຫຍ່ກວ່າ ຫຼື ເທົ່າກັບ</string>
+    <string name="math_approximately">ປະມານເທົ່າກັບ</string>
+    <string name="math_identical">ເທົ່າກັນທຸກປະການກັບ</string>
+    <string name="math_similar">ຄ້າຍກັບ</string>
+    <string name="math_congruent">ສອດຄ່ອງກັບ</string>
+    <string name="math_proportional">ແປຜັນຕາມ</string>
+    <string name="math_much_less">ນ້ອຍກວ່າຫຼາຍ</string>
+    <string name="math_much_greater">ໃຫຍ່ກວ່າຫຼາຍ</string>
+    <string name="math_defined_as">ນິຍາມວ່າ</string>
+    <string name="math_infinity">ອະນັນ</string>
+    <string name="math_partial">ພາເຊຍລ</string>
+    <string name="math_del">ເດລ</string>
+    <string name="math_element_of">ເປັນສະມາຊິກຂອງ</string>
+    <string name="math_not_element_of">ບໍ່ເປັນສະມາຊິກຂອງ</string>
+    <string name="math_contains">ມີສະມາຊິກ</string>
+    <string name="math_subset">ເປັນເຊດຍ່ອຍຂອງ</string>
+    <string name="math_subset_or_equal">ເປັນເຊດຍ່ອຍຂອງ ຫຼື ເທົ່າກັບ</string>
+    <string name="math_superset">ເປັນຊຸບເປີເຊດຂອງ</string>
+    <string name="math_superset_or_equal">ເປັນຊຸບເປີເຊດຂອງ ຫຼື ເທົ່າກັບ</string>
+    <string name="math_union">ຢູນຽນ</string>
+    <string name="math_intersection">ອິນເຕີເຊັກຊັນ</string>
+    <string name="math_set_minus">ຜົນຕ່າງເຊດ</string>
+    <string name="math_empty_set">ເຊດວ່າງ</string>
+    <string name="math_for_all">ສຳລັບທຸກ</string>
+    <string name="math_there_exists">ມີ</string>
+    <string name="math_there_does_not_exist">ບໍ່ມີ</string>
+    <string name="math_not">ບໍ່</string>
+    <string name="math_and">ແລະ</string>
+    <string name="math_or">ຫຼື</string>
+    <string name="math_right_arrow">ລູກສອນຂວາ</string>
+    <string name="math_left_arrow">ລູກສອນຊ້າຍ</string>
+    <string name="math_left_right_arrow">ລູກສອນຊ້າຍຂວາ</string>
+    <string name="math_implies">ສົ່ງຜົນໃຫ້</string>
+    <string name="math_implied_by">ເປັນຜົນຈາກ</string>
+    <string name="math_if_and_only_if">ກໍຕໍ່ເມື່ອ</string>
+    <string name="math_maps_to">ສົ່ງໄປຫາ</string>
+    <string name="math_up_arrow">ລູກສອນຂຶ້ນ</string>
+    <string name="math_down_arrow">ລູກສອນລົງ</string>
+    <string name="math_ellipsis">ຈຸດ ຈຸດ ຈຸດ</string>
+    <string name="math_vertical_ellipsis">ຈຸດແນວຕັ້ງ</string>
+    <string name="math_diagonal_ellipsis">ຈຸດແນວທະແຍງ</string>
+    <string name="math_composed_with">ປະກອບກັບ</string>
+    <string name="math_degrees">ອົງສາ</string>
+    <string name="math_angle">ມຸມ</string>
+    <string name="math_measured_angle">ມຸມທີ່ວັດ</string>
+    <string name="math_perpendicular">ຕັ້ງສາກກັບ</string>
+    <string name="math_parallel">ຂະໜານກັບ</string>
+    <string name="math_triangle">ສາມຫຼ່ຽມ</string>
+    <string name="math_divides">ຫານລົງຕົວ</string>
+    <string name="math_therefore">ສະນັ້ນ</string>
+    <string name="math_because">ເພາະວ່າ</string>
+    <string name="math_factorial">ແຟັກທໍຣຽວ</string>
+    <string name="math_percent">ເປີເຊັນ</string>
+    <string name="math_direct_sum">ຜົນບວກກົງ</string>
+    <string name="math_tensor_product">ຜົນຄູນເທັນເຊີ</string>
+    <string name="math_slash">ສ່ວນ</string>
+    <string name="math_sum">ຜົນບວກ</string>
+    <string name="math_product">ຜົນຄູນ</string>
+    <string name="math_coproduct">ໂຄໂປຣດັກ</string>
+    <string name="math_integral">ອິນທິເກຣດ</string>
+    <string name="math_double_integral">ອິນທິເກຣດສອງຊັ້ນ</string>
+    <string name="math_triple_integral">ອິນທິເກຣດສາມຊັ້ນ</string>
+    <string name="math_contour_integral">ອິນທິເກຣດຕາມເສັ້ນໂຄ້ງປິດ</string>
+    <string name="math_big_union">ຢູນຽນ</string>
+    <string name="math_big_intersection">ອິນເຕີເຊັກຊັນ</string>
+    <string name="math_sine">ຊິນ</string>
+    <string name="math_cosine">ໂຄຊິນ</string>
+    <string name="math_tangent">ແທນເຈັນ</string>
+    <string name="math_cotangent">ໂຄແທນເຈັນ</string>
+    <string name="math_secant">ຊີແຄນ</string>
+    <string name="math_cosecant">ໂຄຊີແຄນ</string>
+    <string name="math_arcsine">ອາກຊິນ</string>
+    <string name="math_arccosine">ອາກໂຄຊິນ</string>
+    <string name="math_arctangent">ອາກແທນເຈັນ</string>
+    <string name="math_hyperbolic_sine">ໄຮເປີໂບລິກຊິນ</string>
+    <string name="math_hyperbolic_cosine">ໄຮເປີໂບລິກໂຄຊິນ</string>
+    <string name="math_hyperbolic_tangent">ໄຮເປີໂບລິກແທນເຈັນ</string>
+    <string name="math_hyperbolic_cotangent">ໄຮເປີໂບລິກໂຄແທນເຈັນ</string>
+    <string name="math_log">ລັອກ</string>
+    <string name="math_natural_log">ລັອກທຳມະຊາດ</string>
+    <string name="math_exponential">ເອັກໂປເນັນຊຽລ</string>
+    <string name="math_limit">ລີມິດ</string>
+    <string name="math_limit_inferior">ລີມິດລຸ່ມ</string>
+    <string name="math_limit_superior">ລີມິດເທິງ</string>
+    <string name="math_maximum">ຄ່າສູງສຸດ</string>
+    <string name="math_minimum">ຄ່າຕ່ຳສຸດ</string>
+    <string name="math_supremum">ຊູພຣີມຳ</string>
+    <string name="math_infimum">ອິນຟີມຳ</string>
+    <string name="math_determinant_function">ດີເທີມິແນນ</string>
+    <string name="math_dimension">ມິຕິ</string>
+    <string name="math_kernel">ເຄີເນລ</string>
+    <string name="math_degree_function">ດີກຣີ</string>
+    <string name="math_gcd">ຕົວຫານຮ່ວມຫຼາຍ</string>
+    <string name="math_argument">ອາກິວເມັນ</string>
+    <string name="math_probability">ຄວາມເປັນໄປໄດ້</string>
+    <string name="math_modulo">ມອດ</string>
+    <string name="math_alpha">ແອລຟາ</string>
+    <string name="math_beta">ເບຕ້າ</string>
+    <string name="math_gamma">ແກມມາ</string>
+    <string name="math_delta">ເດລຕ້າ</string>
+    <string name="math_epsilon">ເອັບຊີລອນ</string>
+    <string name="math_zeta">ຊີຕ້າ</string>
+    <string name="math_eta">ອີຕ້າ</string>
+    <string name="math_theta">ທີຕ້າ</string>
+    <string name="math_iota">ໄອໂອຕ້າ</string>
+    <string name="math_kappa">ແຄັບປາ</string>
+    <string name="math_lambda">ແລມດ້າ</string>
+    <string name="math_mu">ມິວ</string>
+    <string name="math_nu">ນິວ</string>
+    <string name="math_xi">ໄຊ</string>
+    <string name="math_omicron">ໂອມິຄຣອນ</string>
+    <string name="math_pi">ພາຍ</string>
+    <string name="math_rho">ໂຣ</string>
+    <string name="math_sigma">ຊິກມາ</string>
+    <string name="math_tau">ເທົາ</string>
+    <string name="math_upsilon">ອັບຊີລອນ</string>
+    <string name="math_phi">ຟາຍ</string>
+    <string name="math_chi">ໄຄ</string>
+    <string name="math_psi">ພຊາຍ</string>
+    <string name="math_omega">ໂອເມກາ</string>
+    <string name="math_real_numbers">ເຊດຂອງຈຳນວນຈິງ</string>
+    <string name="math_natural_numbers">ເຊດຂອງຈຳນວນທຳມະຊາດ</string>
+    <string name="math_integers">ເຊດຂອງຈຳນວນຖ້ວນ</string>
+    <string name="math_rational_numbers">ເຊດຂອງຈຳນວນປົກກະຕິ</string>
+    <string name="math_complex_numbers">ເຊດຂອງຈຳນວນຊັບຊ້ອນ</string>
+    <string name="math_script_l">l ຕົວຂຽນ</string>
+    <string name="math_h_bar">h ບາ</string>
+    <string name="math_aleph">ອາເລັບ</string>
+    <plurals name="math_unit_m">
+        <item quantity="other">ແມັດ</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="other">ຊັງຕີແມັດ</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="other">ມິນລິແມັດ</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="other">ກິໂລແມັດ</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="other">ໄມໂຄຣແມັດ</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="other">ນາໂນແມັດ</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="other">ວິນາທີ</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="other">ມິນລິວິນາທີ</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="other">ໄມໂຄຣວິນາທີ</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="other">ນາໂນວິນາທີ</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="other">ນາທີ</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="other">ຊົ່ວໂມງ</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="other">ກຣາມ</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="other">ກິໂລກຣາມ</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="other">ມິນລິກຣາມ</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="other">ໄມໂຄຣກຣາມ</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="other">ນິວຕັນ</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="other">ກິໂລນິວຕັນ</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="other">ຈູນ</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="other">ກິໂລຈູນ</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="other">ເມກະຈູນ</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="other">ວັດ</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="other">ກິໂລວັດ</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="other">ເມກະວັດ</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="other">ປາສະການ</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="other">ກິໂລປາສະການ</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="other">ເຮັກໂຕປາສະການ</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="other">ເຮີດ</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="other">ກິໂລເຮີດ</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="other">ເມກະເຮີດ</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="other">ກິກະເຮີດ</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="other">ໂວນ</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="other">ມິນລິໂວນ</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="other">ກິໂລໂວນ</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="other">ແອມແປ</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="other">ມິນລິແອມແປ</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="other">ໂອມ</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="other">ກິໂລໂອມ</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="other">ເມກະໂອມ</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="other">ເຄວິນ</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="other">ອົງສາເຊວຊຽດ</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="other">ອົງສາຟາເຣັນໄຮ</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="other">ໂມນ</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="other">ມິນລິໂມນ</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="other">ລິດ</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="other">ມິນລິລິດ</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="other">ອີເລັກຕຣອນໂວນ</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="other">ກິໂລອີເລັກຕຣອນໂວນ</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="other">ເມກະອີເລັກຕຣອນໂວນ</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="other">ຄູລອມ</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="other">ເທສລາ</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="other">ແຄນເດລາ</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="other">ປອນ</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="other">ຟຸດ</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="other">ນິ້ວ</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="other">ໄມລ໌</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="other">ກິໂລວັດຊົ່ວໂມງ</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="other">ວັດຊົ່ວໂມງ</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="other">ເດຊິເບວ</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="other">ບັນຍາກາດ</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="other">ບາ</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="other">ແຄລໍຣີ</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="other">ກິໂລແຄລໍຣີ</item>
+    </plurals>
+    <string name="math_bold">%1$s ຕົວໜາ</string>
+    <string name="math_script">%1$s ຕົວຂຽນ</string>
+    <string name="math_fraktur">%1$s ຟຣັກທູ</string>
+    <string name="math_dot_product">ດັອດ</string>
+    <string name="math_cross_product">ຄຣອສ</string>
+    <string name="math_magnitude">ຂະໜາດຂອງ %1$s</string>
+    <string name="math_per">ຕໍ່</string>
+    <string name="math_yields">ໄດ້</string>
+    <string name="math_equilibrium">ຢູ່ໃນສະພາວະສົມດຸນກັບ</string>
+    <string name="math_state_aq">ສານລະລາຍໃນນ້ຳ</string>
+    <string name="math_state_s">ຂອງແຂງ</string>
+    <string name="math_state_l">ຂອງແຫຼວ</string>
+    <string name="math_state_g">ອາຍແກັສ</string>
+    <string name="math_derivative">ອະນຸພັນຂອງ %1$s ທຽບກັບ %2$s</string>
+    <string name="math_second_derivative">ອະນຸພັນອັນດັບສອງຂອງ %1$s ທຽບກັບ %2$s</string>
+    <string name="math_partial_derivative">ອະນຸພັນຍ່ອຍຂອງ %1$s ທຽບກັບ %2$s</string>
+    <string name="math_second_partial_derivative">ອະນຸພັນຍ່ອຍອັນດັບສອງຂອງ %1$s ທຽບກັບ %2$s</string>
+    <string name="math_derivative_by">ອະນຸພັນທຽບກັບ %1$s ຂອງ</string>
+    <string name="math_partial_derivative_by">ອະນຸພັນຍ່ອຍທຽບກັບ %1$s ຂອງ</string>
+    <string name="math_bra">ບຣາ %1$s</string>
+    <string name="math_ket">ເຄັດ %1$s</string>
+    <string name="math_braket">ບຣາ %1$s ເຄັດ %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, ເລກອະຕອມ %3$s</string>
+    <string name="seq_alanine">ອາລານີນ</string>
+    <string name="seq_arginine">ອາຈີນີນ</string>
+    <string name="seq_asparagine">ແອສພາຣາຈີນ</string>
+    <string name="seq_aspartic_acid">ກົດແອສປາຕິກ</string>
+    <string name="seq_cysteine">ຊິສເທອີນ</string>
+    <string name="seq_glutamic_acid">ກົດກລູຕາມິກ</string>
+    <string name="seq_glutamine">ກລູຕາມີນ</string>
+    <string name="seq_glycine">ໄກລຊີນ</string>
+    <string name="seq_histidine">ຮິສທິດີນ</string>
+    <string name="seq_isoleucine">ໄອໂຊລິວຊີນ</string>
+    <string name="seq_leucine">ລິວຊີນ</string>
+    <string name="seq_lysine">ໄລຊີນ</string>
+    <string name="seq_methionine">ເມທິໂອນີນ</string>
+    <string name="seq_phenylalanine">ເຟນິລອາລານີນ</string>
+    <string name="seq_proline">ໂພຣລີນ</string>
+    <string name="seq_serine">ເຊຣີນ</string>
+    <string name="seq_threonine">ທຣີໂອນີນ</string>
+    <string name="seq_tryptophan">ທຣິບໂຕແຟນ</string>
+    <string name="seq_tyrosine">ໄທໂຣຊີນ</string>
+    <string name="seq_valine">ວາລີນ</string>
+    <string name="seq_stop">ຢຸດ</string>
+    <string name="seq_dna">ລຳດັບ DNA</string>
+    <string name="seq_rna">ລຳດັບ RNA</string>
+    <string name="seq_protein">ລຳດັບໂປຣຕີນ</string>
+    <string name="seq_gc">ປະລິມານ GC %1$d ເປີເຊັນ</string>
+    <string name="seq_codon">ໂຄດອນ %1$d</string>
+    <string name="seq_base">ເບສ %1$d, %2$s</string>
+    <string name="seq_residue">ເຣຊິດິວ %1$d</string>
+    <string name="seq_end">ສິ້ນສຸດລຳດັບ</string>
+    <string name="seq_start">ເລີ່ມຕົ້ນລຳດັບ</string>
+    <string name="seq_end_of_codon">ສິ້ນສຸດໂຄດອນ</string>
+    <string name="seq_start_of_codon">ເລີ່ມຕົ້ນໂຄດອນ</string>
+    <plurals name="seq_bases">
+        <item quantity="other">%d ເບສ</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="other">%d ໂຄດອນ</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="other">%d ເຣຊິດິວ</item>
+    </plurals>
+    <string name="chart_bar">ແຜນພູມແທ່ງ</string>
+    <string name="chart_line">ແຜນພູມເສັ້ນ</string>
+    <string name="chart_pie">ແຜນພູມວົງມົນ</string>
+    <string name="chart_scatter">ແຜນພູມກະຈາຍ</string>
+    <string name="chart_chart">ແຜນພູມ</string>
+    <string name="chart_unnamed_series">ຊຸດຂໍ້ມູນ</string>
+    <string name="chart_largest">ໃຫຍ່ທີ່ສຸດ %1$s, %2$d ເປີເຊັນ</string>
+    <string name="chart_lowest">ຕ່ຳສຸດ %1$s, %2$s</string>
+    <string name="chart_highest">ສູງສຸດ %1$s, %2$s</string>
+    <string name="chart_trend_rising">ເພີ່ມຂຶ້ນ</string>
+    <string name="chart_trend_falling">ຫຼຸດລົງ</string>
+    <string name="chart_trend_flat">ບໍ່ມີແນວໂນ້ມຊັດເຈນ</string>
+    <string name="chart_percent">%1$d ເປີເຊັນ</string>
+    <string name="chart_up">ຂຶ້ນ %1$s</string>
+    <string name="chart_down">ລົງ %1$s</string>
+    <string name="chart_end">ສິ້ນສຸດຊຸດຂໍ້ມູນ</string>
+    <string name="chart_start">ເລີ່ມຕົ້ນຊຸດຂໍ້ມູນ</string>
+    <string name="chart_one_series">ຊຸດຂໍ້ມູນດຽວ</string>
+    <string name="chart_last_series">ຊຸດຂໍ້ມູນສຸດທ້າຍ</string>
+    <string name="chart_first_series">ຊຸດຂໍ້ມູນທຳອິດ</string>
+    <string name="chart_series">ຊຸດຂໍ້ມູນ %1$d ຈາກ %2$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="other">%d ຊຸດຂໍ້ມູນ</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="other">%d ແທ່ງ</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="other">%d ສ່ວນ</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="other">%d ຈຸດ</item>
+    </plurals>
+    <string name="chart_point_of">ຈຸດ %1$d ຈາກ %2$d</string>
 </resources>
