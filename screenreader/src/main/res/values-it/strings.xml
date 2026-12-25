@@ -4423,4 +4423,13 @@
     <string name="title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap">Tieni premuto nel quarto in basso a destra, poi tocca tre volte l\'angolo in basso a destra</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise">Tieni premuto nel quarto in basso a destra, poi ruota in senso orario con 2 dita</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise">Tieni premuto nel quarto in basso a destra, poi ruota in senso antiorario con 2 dita</string>
+    <string-array name="pref_sandfly_keyboard_braille_presses_entries">
+        <item>Tasti insieme</item>
+        <item>Un tasto alla volta</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_braille_keys_entries">
+        <item>Layout Perkins: F D S J K L</item>
+        <item>Mano sinistra: Q W E A S D</item>
+        <item>Mano destra: Y U I H J K</item>
+    </string-array>
 </resources>

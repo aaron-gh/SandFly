@@ -268,4 +268,13 @@
         <item quantity="one">%d தானியங்கு நிரப்புப் பரிந்துரை</item>
         <item quantity="other">%d தானியங்கு நிரப்புப் பரிந்துரைகள்</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">சொல் பரிந்துரைகள்</string>
+    <string name="title_pref_braille_next_word_suggestions">அடுத்த சொல் பரிந்துரைகள்</string>
+    <string name="title_pref_ignored_edges">புறக்கணிக்கப்படும் விளிம்புகள்</string>
+    <string name="title_pref_ignored_edge_top">மேல் விளிம்பு</string>
+    <string name="title_pref_ignored_edge_bottom">கீழ் விளிம்பு</string>
+    <string name="title_pref_ignored_edge_left">இடது விளிம்பு</string>
+    <string name="title_pref_ignored_edge_right">வலது விளிம்பு</string>
+    <string name="value_ignored_edge_off">முடக்கப்பட்டுள்ளது</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> செ.மீ</string>
 </resources>

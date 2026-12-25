@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">বাতিল কৰক</string>
     <string name="radial_menu_closed">মেনু বন্ধ কৰা হ’ল</string>
     <string name="hint_radial_menu">স্ক্ৰীনৰ মাজত স্পৰ্শ কৰি এটা বস্তুৰ ফালে শ্লাইড কৰক, তাৰ পাছত বাছনি কৰিবলৈ আঙুলি উঠাওক। বন্ধ কৰিবলৈ মাজত আঙুলি উঠাওক।</string>
+    <string name="hint_radial_menu_at_touch">মেনু খোলা ঠাইত স্পৰ্শ কৰক আৰু এটা বস্তুৰ ফালে আঙুলি নিয়ক, তাৰ পাছত সেইটো বাছনি কৰিবলৈ আঙুলি তোলক। বন্ধ কৰিবলৈ মাজত আঙুলি তোলক।</string>
 </resources>

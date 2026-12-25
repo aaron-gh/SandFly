@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">Էկրանի ցանկը</string>
     <string name="macro_insert_value">Տեղադրել արժեք</string>
     <string name="macro_value_clipboard">Սեղմատախտակ</string>
+    <string name="macro_do_ask_ai">Հարցնել ԱԲ-ին</string>
+    <string name="macro_add_folder">Ավելացնել պանակ</string>
+    <string name="macro_folders">Պանակներ</string>
+    <string name="macro_folder">Պանակ</string>
+    <string name="macro_no_folder">Առանց պանակի</string>
+    <string name="macro_delete_folder">Ջնջել պանակը</string>
+    <string name="macro_folder_menu_show_as">Ցույց տալ ընտրացանկը որպես</string>
+    <string name="macro_delete_folder_confirm">Ջնջե՞լ <xliff:g id="name" example="Messages">%1$s</xliff:g> պանակը։ Դրա մակրոները դուրս կբերվեն պանակից։</string>
+    <string name="macro_silent_stop">Լուռ դադարել «Չգտնվեց» կամ «Ժամանակը սպառվեց» դեպքում</string>
+    <string name="macro_folders_full">Չավելացվեց․ արդեն կա <xliff:g id="count" example="1000">%1$d</xliff:g> պանակ</string>
+    <string name="macro_folder_command">Մակրոների պանակ <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Մակրոների պանակ <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Կատարել, երբ աուդիո սարք է միանում</string>
+    <string name="macro_on_disconnect">Կատարել, երբ աուդիո սարքն անջատվում է</string>
+    <string name="macro_value_audio">Միացված աուդիո սարքեր</string>
 </resources>

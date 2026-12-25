@@ -89,4 +89,578 @@
   <string name="color_purple">purppura</string>
     <string name="granularity_sentence">Lauseet</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g> emoji</string>
+    <string name="math_role">kaava</string>
+    <string name="math_squared">%1$s toiseen</string>
+    <string name="math_cubed">%1$s kolmanteen</string>
+    <string name="math_power">%1$s potenssiin %2$s</string>
+    <string name="math_power_end">%1$s potenssiin %2$s, potenssi loppuu</string>
+    <string name="math_sub">%1$s alaindeksi %2$s</string>
+    <string name="math_sub_end">%1$s alaindeksi %2$s, alaindeksi loppuu</string>
+    <string name="math_prime">%1$s pilkku</string>
+    <string name="math_double_prime">%1$s kaksi pilkkua</string>
+    <string name="math_triple_prime">%1$s kolme pilkkua</string>
+    <string name="math_fraction_simple">%1$s per %2$s</string>
+    <string name="math_fraction">murtoluku %1$s per %2$s, murtoluku loppuu</string>
+    <string name="math_square_root_simple">neliöjuuri %1$s</string>
+    <string name="math_square_root">neliöjuuri %1$s, juuri loppuu</string>
+    <string name="math_cube_root_simple">kuutiojuuri %1$s</string>
+    <string name="math_cube_root">kuutiojuuri %1$s, juuri loppuu</string>
+    <string name="math_root">juuri indeksillä %1$s lausekkeesta %2$s, juuri loppuu</string>
+    <string name="math_absolute_value_simple">itseisarvo %1$s</string>
+    <string name="math_absolute_value">itseisarvo %1$s, itseisarvo loppuu</string>
+    <string name="math_norm">normi %1$s, normi loppuu</string>
+    <string name="math_floor">lattiafunktio %1$s, lattiafunktio loppuu</string>
+    <string name="math_ceiling">kattofunktio %1$s, kattofunktio loppuu</string>
+    <string name="math_from_to">%1$s, alaraja %2$s, yläraja %3$s</string>
+    <string name="math_lower_limit">%1$s, alaraja %2$s</string>
+    <string name="math_upper_limit">%1$s, yläraja %2$s</string>
+    <string name="math_limit_as">%1$s, kun %2$s</string>
+    <string name="math_approaches">lähestyy</string>
+    <string name="math_bar">%1$s viiva</string>
+    <string name="math_hat">%1$s hattu</string>
+    <string name="math_vector">vektori %1$s</string>
+    <string name="math_dot_accent">%1$s piste</string>
+    <string name="math_double_dot_accent">%1$s kaksi pistettä</string>
+    <string name="math_tilde">%1$s tilde</string>
+    <string name="math_underlined">%1$s alleviivattu</string>
+    <string name="math_with_above">%1$s, yläpuolella %2$s</string>
+    <string name="math_with_below">%1$s, alapuolella %2$s</string>
+    <string name="math_function_of">%1$s %2$s</string>
+    <string name="math_capital">iso %1$s</string>
+    <string name="math_negative">miinus</string>
+    <string name="math_matrix">%1$d kertaa %2$d -matriisi</string>
+    <string name="math_determinant">%1$d kertaa %2$d -determinantti</string>
+    <string name="math_table">%1$d kertaa %2$d -taulukko</string>
+    <string name="math_column_matrix">%1$d kertaa %2$d -sarakematriisi</string>
+    <string name="math_row_matrix">%1$d kertaa %2$d -rivimatriisi</string>
+    <plurals name="math_cases">
+        <item quantity="one">%d tapaus</item>
+        <item quantity="other">%d tapausta</item>
+    </plurals>
+    <string name="math_case">tapaus %1$d</string>
+    <string name="math_if">jos</string>
+    <string name="math_row">rivi %1$d</string>
+    <string name="math_column">sarake %1$d</string>
+    <string name="math_open_paren">sulku auki</string>
+    <string name="math_close_paren">sulku kiinni</string>
+    <string name="math_open_bracket">hakasulku auki</string>
+    <string name="math_close_bracket">hakasulku kiinni</string>
+    <string name="math_open_brace">aaltosulku auki</string>
+    <string name="math_close_brace">aaltosulku kiinni</string>
+    <string name="math_open_angle">kulmasulku auki</string>
+    <string name="math_close_angle">kulmasulku kiinni</string>
+    <string name="math_empty">tyhjä</string>
+    <string name="math_in">sisään: %1$s</string>
+    <string name="math_out_of">ulos: %1$s</string>
+    <string name="math_end">kaavan loppu</string>
+    <string name="math_start">kaavan alku</string>
+    <string name="math_zoomed_in">lähennetty kokonaan</string>
+    <string name="math_zoomed_out">loitonnettu kokonaan</string>
+    <string name="math_numerator">osoittaja</string>
+    <string name="math_denominator">nimittäjä</string>
+    <string name="math_base">kantaluku</string>
+    <string name="math_exponent">eksponentti</string>
+    <string name="math_subscript">alaindeksi</string>
+    <string name="math_radicand">juurrettava</string>
+    <string name="math_index">indeksi</string>
+    <string name="math_lower_limit_part">alaraja</string>
+    <string name="math_upper_limit_part">yläraja</string>
+    <string name="math_below">alapuolella</string>
+    <string name="math_above">yläpuolella</string>
+    <string name="math_plus">plus</string>
+    <string name="math_minus">miinus</string>
+    <string name="math_times">kertaa</string>
+    <string name="math_divided_by">jaettuna</string>
+    <string name="math_plus_or_minus">plus miinus</string>
+    <string name="math_minus_or_plus">miinus plus</string>
+    <string name="math_equals">on yhtä kuin</string>
+    <string name="math_not_equal">on erisuuri kuin</string>
+    <string name="math_less_than">on pienempi kuin</string>
+    <string name="math_greater_than">on suurempi kuin</string>
+    <string name="math_less_or_equal">on pienempi tai yhtä suuri kuin</string>
+    <string name="math_greater_or_equal">on suurempi tai yhtä suuri kuin</string>
+    <string name="math_approximately">on likimain yhtä kuin</string>
+    <string name="math_identical">on identtisesti yhtä kuin</string>
+    <string name="math_similar">on yhdenmuotoinen kuin</string>
+    <string name="math_congruent">on yhtenevä kuin</string>
+    <string name="math_proportional">on verrannollinen</string>
+    <string name="math_much_less">on paljon pienempi kuin</string>
+    <string name="math_much_greater">on paljon suurempi kuin</string>
+    <string name="math_defined_as">määritellään</string>
+    <string name="math_infinity">ääretön</string>
+    <string name="math_partial">osittais</string>
+    <string name="math_del">nabla</string>
+    <string name="math_element_of">kuuluu joukkoon</string>
+    <string name="math_not_element_of">ei kuulu joukkoon</string>
+    <string name="math_contains">sisältää alkion</string>
+    <string name="math_subset">on osajoukko</string>
+    <string name="math_subset_or_equal">on osajoukko tai yhtä kuin</string>
+    <string name="math_superset">on ylijoukko</string>
+    <string name="math_superset_or_equal">on ylijoukko tai yhtä kuin</string>
+    <string name="math_union">yhdiste</string>
+    <string name="math_intersection">leikkaus</string>
+    <string name="math_set_minus">erotus</string>
+    <string name="math_empty_set">tyhjä joukko</string>
+    <string name="math_for_all">kaikilla</string>
+    <string name="math_there_exists">on olemassa</string>
+    <string name="math_there_does_not_exist">ei ole olemassa</string>
+    <string name="math_not">ei</string>
+    <string name="math_and">ja</string>
+    <string name="math_or">tai</string>
+    <string name="math_right_arrow">nuoli oikealle</string>
+    <string name="math_left_arrow">nuoli vasemmalle</string>
+    <string name="math_left_right_arrow">nuoli vasemmalle ja oikealle</string>
+    <string name="math_implies">implikoi</string>
+    <string name="math_implied_by">on seurausta</string>
+    <string name="math_if_and_only_if">jos ja vain jos</string>
+    <string name="math_maps_to">kuvautuu</string>
+    <string name="math_up_arrow">nuoli ylös</string>
+    <string name="math_down_arrow">nuoli alas</string>
+    <string name="math_ellipsis">piste piste piste</string>
+    <string name="math_vertical_ellipsis">pystypisteet</string>
+    <string name="math_diagonal_ellipsis">vinopisteet</string>
+    <string name="math_composed_with">yhdistettynä</string>
+    <string name="math_degrees">astetta</string>
+    <string name="math_angle">kulma</string>
+    <string name="math_measured_angle">mitattu kulma</string>
+    <string name="math_perpendicular">on kohtisuorassa</string>
+    <string name="math_parallel">on yhdensuuntainen</string>
+    <string name="math_triangle">kolmio</string>
+    <string name="math_divides">jakaa</string>
+    <string name="math_therefore">siis</string>
+    <string name="math_because">koska</string>
+    <string name="math_factorial">kertoma</string>
+    <string name="math_percent">prosenttia</string>
+    <string name="math_direct_sum">suora summa</string>
+    <string name="math_tensor_product">tensoritulo</string>
+    <string name="math_slash">per</string>
+    <string name="math_sum">summa</string>
+    <string name="math_product">tulo</string>
+    <string name="math_coproduct">kotulo</string>
+    <string name="math_integral">integraali</string>
+    <string name="math_double_integral">kaksoisintegraali</string>
+    <string name="math_triple_integral">kolmoisintegraali</string>
+    <string name="math_contour_integral">käyräintegraali</string>
+    <string name="math_big_union">yhdiste</string>
+    <string name="math_big_intersection">leikkaus</string>
+    <string name="math_sine">sini</string>
+    <string name="math_cosine">kosini</string>
+    <string name="math_tangent">tangentti</string>
+    <string name="math_cotangent">kotangentti</string>
+    <string name="math_secant">sekantti</string>
+    <string name="math_cosecant">kosekantti</string>
+    <string name="math_arcsine">arkussini</string>
+    <string name="math_arccosine">arkuskosini</string>
+    <string name="math_arctangent">arkustangentti</string>
+    <string name="math_hyperbolic_sine">hyperbolinen sini</string>
+    <string name="math_hyperbolic_cosine">hyperbolinen kosini</string>
+    <string name="math_hyperbolic_tangent">hyperbolinen tangentti</string>
+    <string name="math_hyperbolic_cotangent">hyperbolinen kotangentti</string>
+    <string name="math_log">logaritmi</string>
+    <string name="math_natural_log">luonnollinen logaritmi</string>
+    <string name="math_exponential">eksponenttifunktio</string>
+    <string name="math_limit">raja-arvo</string>
+    <string name="math_limit_inferior">limes inferior</string>
+    <string name="math_limit_superior">limes superior</string>
+    <string name="math_maximum">maksimi</string>
+    <string name="math_minimum">minimi</string>
+    <string name="math_supremum">supremum</string>
+    <string name="math_infimum">infimum</string>
+    <string name="math_determinant_function">determinantti</string>
+    <string name="math_dimension">dimensio</string>
+    <string name="math_kernel">ydin</string>
+    <string name="math_degree_function">aste</string>
+    <string name="math_gcd">suurin yhteinen tekijä</string>
+    <string name="math_argument">argumentti</string>
+    <string name="math_probability">todennäköisyys</string>
+    <string name="math_modulo">modulo</string>
+    <string name="math_alpha">alfa</string>
+    <string name="math_beta">beeta</string>
+    <string name="math_gamma">gamma</string>
+    <string name="math_delta">delta</string>
+    <string name="math_epsilon">epsilon</string>
+    <string name="math_zeta">zeeta</string>
+    <string name="math_eta">eeta</string>
+    <string name="math_theta">theeta</string>
+    <string name="math_iota">iota</string>
+    <string name="math_kappa">kappa</string>
+    <string name="math_lambda">lambda</string>
+    <string name="math_mu">myy</string>
+    <string name="math_nu">nyy</string>
+    <string name="math_xi">ksii</string>
+    <string name="math_omicron">omikron</string>
+    <string name="math_pi">pii</string>
+    <string name="math_rho">rhoo</string>
+    <string name="math_sigma">sigma</string>
+    <string name="math_tau">tau</string>
+    <string name="math_upsilon">ypsilon</string>
+    <string name="math_phi">fii</string>
+    <string name="math_chi">khii</string>
+    <string name="math_psi">psii</string>
+    <string name="math_omega">oomega</string>
+    <string name="math_real_numbers">reaaliluvut</string>
+    <string name="math_natural_numbers">luonnolliset luvut</string>
+    <string name="math_integers">kokonaisluvut</string>
+    <string name="math_rational_numbers">rationaaliluvut</string>
+    <string name="math_complex_numbers">kompleksiluvut</string>
+    <string name="math_script_l">kauno-l</string>
+    <string name="math_h_bar">h-viiva</string>
+    <string name="math_aleph">alef</string>
+    <plurals name="math_unit_m">
+        <item quantity="one">metri</item>
+        <item quantity="other">metriä</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="one">senttimetri</item>
+        <item quantity="other">senttimetriä</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="one">millimetri</item>
+        <item quantity="other">millimetriä</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="one">kilometri</item>
+        <item quantity="other">kilometriä</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="one">mikrometri</item>
+        <item quantity="other">mikrometriä</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="one">nanometri</item>
+        <item quantity="other">nanometriä</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="one">sekunti</item>
+        <item quantity="other">sekuntia</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="one">millisekunti</item>
+        <item quantity="other">millisekuntia</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="one">mikrosekunti</item>
+        <item quantity="other">mikrosekuntia</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="one">nanosekunti</item>
+        <item quantity="other">nanosekuntia</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="one">minuutti</item>
+        <item quantity="other">minuuttia</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="one">tunti</item>
+        <item quantity="other">tuntia</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="one">gramma</item>
+        <item quantity="other">grammaa</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="one">kilogramma</item>
+        <item quantity="other">kilogrammaa</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="one">milligramma</item>
+        <item quantity="other">milligrammaa</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="one">mikrogramma</item>
+        <item quantity="other">mikrogrammaa</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="one">newton</item>
+        <item quantity="other">newtonia</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="one">kilonewton</item>
+        <item quantity="other">kilonewtonia</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="one">joule</item>
+        <item quantity="other">joulea</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="one">kilojoule</item>
+        <item quantity="other">kilojoulea</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="one">megajoule</item>
+        <item quantity="other">megajoulea</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="one">watti</item>
+        <item quantity="other">wattia</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="one">kilowatti</item>
+        <item quantity="other">kilowattia</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="one">megawatti</item>
+        <item quantity="other">megawattia</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="one">pascal</item>
+        <item quantity="other">pascalia</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="one">kilopascal</item>
+        <item quantity="other">kilopascalia</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="one">hehtopascal</item>
+        <item quantity="other">hehtopascalia</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="one">hertsi</item>
+        <item quantity="other">hertsiä</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="one">kilohertsi</item>
+        <item quantity="other">kilohertsiä</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="one">megahertsi</item>
+        <item quantity="other">megahertsiä</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="one">gigahertsi</item>
+        <item quantity="other">gigahertsiä</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="one">voltti</item>
+        <item quantity="other">volttia</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="one">millivoltti</item>
+        <item quantity="other">millivolttia</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="one">kilovoltti</item>
+        <item quantity="other">kilovolttia</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="one">ampeeri</item>
+        <item quantity="other">ampeeria</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="one">milliampeeri</item>
+        <item quantity="other">milliampeeria</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="one">ohmi</item>
+        <item quantity="other">ohmia</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="one">kilo-ohmi</item>
+        <item quantity="other">kilo-ohmia</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="one">megaohmi</item>
+        <item quantity="other">megaohmia</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="one">kelvin</item>
+        <item quantity="other">kelviniä</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="one">celsiusaste</item>
+        <item quantity="other">celsiusastetta</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="one">fahrenheitaste</item>
+        <item quantity="other">fahrenheitastetta</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="one">mooli</item>
+        <item quantity="other">moolia</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="one">millimooli</item>
+        <item quantity="other">millimoolia</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="one">litra</item>
+        <item quantity="other">litraa</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="one">millilitra</item>
+        <item quantity="other">millilitraa</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="one">elektronivoltti</item>
+        <item quantity="other">elektronivolttia</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="one">kiloelektronivoltti</item>
+        <item quantity="other">kiloelektronivolttia</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="one">megaelektronivoltti</item>
+        <item quantity="other">megaelektronivolttia</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="one">coulombi</item>
+        <item quantity="other">coulombia</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="one">tesla</item>
+        <item quantity="other">teslaa</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="one">kandela</item>
+        <item quantity="other">kandelaa</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="one">pauna</item>
+        <item quantity="other">paunaa</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="one">jalka</item>
+        <item quantity="other">jalkaa</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="one">tuuma</item>
+        <item quantity="other">tuumaa</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="one">maili</item>
+        <item quantity="other">mailia</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="one">kilowattitunti</item>
+        <item quantity="other">kilowattituntia</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="one">wattitunti</item>
+        <item quantity="other">wattituntia</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="one">desibeli</item>
+        <item quantity="other">desibeliä</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="one">normaali-ilmakehä</item>
+        <item quantity="other">normaali-ilmakehää</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="one">baari</item>
+        <item quantity="other">baaria</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="one">kalori</item>
+        <item quantity="other">kaloria</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="one">kilokalori</item>
+        <item quantity="other">kilokaloria</item>
+    </plurals>
+    <string name="math_bold">lihavoitu %1$s</string>
+    <string name="math_script">kaunokirjoitettu %1$s</string>
+    <string name="math_fraktur">fraktuura %1$s</string>
+    <string name="math_dot_product">piste</string>
+    <string name="math_cross_product">risti</string>
+    <string name="math_magnitude">pituus %1$s</string>
+    <string name="math_per">per</string>
+    <string name="math_yields">tuottaa</string>
+    <string name="math_equilibrium">on tasapainossa</string>
+    <string name="math_state_aq">vesiliuos</string>
+    <string name="math_state_s">kiinteä</string>
+    <string name="math_state_l">neste</string>
+    <string name="math_state_g">kaasu</string>
+    <string name="math_derivative">derivaatta %1$s muuttujan %2$s suhteen</string>
+    <string name="math_second_derivative">toinen derivaatta %1$s muuttujan %2$s suhteen</string>
+    <string name="math_partial_derivative">osittaisderivaatta %1$s muuttujan %2$s suhteen</string>
+    <string name="math_second_partial_derivative">toinen osittaisderivaatta %1$s muuttujan %2$s suhteen</string>
+    <string name="math_derivative_by">derivaatta muuttujan %1$s suhteen lausekkeesta</string>
+    <string name="math_partial_derivative_by">osittaisderivaatta muuttujan %1$s suhteen lausekkeesta</string>
+    <string name="math_bra">bra %1$s</string>
+    <string name="math_ket">ket %1$s</string>
+    <string name="math_braket">bra %1$s ket %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, järjestysluku %3$s</string>
+    <string name="seq_alanine">alaniini</string>
+    <string name="seq_arginine">arginiini</string>
+    <string name="seq_asparagine">asparagiini</string>
+    <string name="seq_aspartic_acid">asparagiinihappo</string>
+    <string name="seq_cysteine">kysteiini</string>
+    <string name="seq_glutamic_acid">glutamiinihappo</string>
+    <string name="seq_glutamine">glutamiini</string>
+    <string name="seq_glycine">glysiini</string>
+    <string name="seq_histidine">histidiini</string>
+    <string name="seq_isoleucine">isoleusiini</string>
+    <string name="seq_leucine">leusiini</string>
+    <string name="seq_lysine">lysiini</string>
+    <string name="seq_methionine">metioniini</string>
+    <string name="seq_phenylalanine">fenyylialaniini</string>
+    <string name="seq_proline">proliini</string>
+    <string name="seq_serine">seriini</string>
+    <string name="seq_threonine">treoniini</string>
+    <string name="seq_tryptophan">tryptofaani</string>
+    <string name="seq_tyrosine">tyrosiini</string>
+    <string name="seq_valine">valiini</string>
+    <string name="seq_stop">lopetus</string>
+    <string name="seq_dna">DNA-sekvenssi</string>
+    <string name="seq_rna">RNA-sekvenssi</string>
+    <string name="seq_protein">proteiinisekvenssi</string>
+    <string name="seq_gc">GC-pitoisuus %1$d prosenttia</string>
+    <string name="seq_codon">kodoni %1$d</string>
+    <string name="seq_base">emäs %1$d, %2$s</string>
+    <string name="seq_residue">tähde %1$d</string>
+    <string name="seq_end">sekvenssin loppu</string>
+    <string name="seq_start">sekvenssin alku</string>
+    <string name="seq_end_of_codon">kodonin loppu</string>
+    <string name="seq_start_of_codon">kodonin alku</string>
+    <plurals name="seq_bases">
+        <item quantity="one">%d emäs</item>
+        <item quantity="other">%d emästä</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="one">%d kodoni</item>
+        <item quantity="other">%d kodonia</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="one">%d tähde</item>
+        <item quantity="other">%d tähdettä</item>
+    </plurals>
+    <string name="chart_bar">pylväskaavio</string>
+    <string name="chart_line">viivakaavio</string>
+    <string name="chart_pie">ympyräkaavio</string>
+    <string name="chart_scatter">hajontakaavio</string>
+    <string name="chart_chart">kaavio</string>
+    <string name="chart_unnamed_series">sarja</string>
+    <string name="chart_largest">suurin %1$s, %2$d prosenttia</string>
+    <string name="chart_lowest">matalin %1$s, %2$s</string>
+    <string name="chart_highest">korkein %1$s, %2$s</string>
+    <string name="chart_trend_rising">nouseva</string>
+    <string name="chart_trend_falling">laskeva</string>
+    <string name="chart_trend_flat">ei selvää suuntausta</string>
+    <string name="chart_percent">%1$d prosenttia</string>
+    <string name="chart_up">nousu %1$s</string>
+    <string name="chart_down">lasku %1$s</string>
+    <string name="chart_end">sarjan loppu</string>
+    <string name="chart_start">sarjan alku</string>
+    <string name="chart_one_series">ainoa sarja</string>
+    <string name="chart_last_series">viimeinen sarja</string>
+    <string name="chart_first_series">ensimmäinen sarja</string>
+    <string name="chart_series">sarja %1$d/%2$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="one">%d sarja</item>
+        <item quantity="other">%d sarjaa</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="one">%d pylväs</item>
+        <item quantity="other">%d pylvästä</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="one">%d sektori</item>
+        <item quantity="other">%d sektoria</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="one">%d piste</item>
+        <item quantity="other">%d pistettä</item>
+    </plurals>
+    <string name="chart_point_of">piste %1$d/%2$d</string>
 </resources>

@@ -89,4 +89,578 @@
   <string name="color_purple">fjólublár</string>
     <string name="granularity_sentence">Setningar</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g> emoji</string>
+    <string name="math_role">stærðfræði</string>
+    <string name="math_squared">%1$s í öðru veldi</string>
+    <string name="math_cubed">%1$s í þriðja veldi</string>
+    <string name="math_power">%1$s í veldinu %2$s</string>
+    <string name="math_power_end">%1$s í veldinu %2$s, veldi lýkur</string>
+    <string name="math_sub">%1$s fótvísir %2$s</string>
+    <string name="math_sub_end">%1$s fótvísir %2$s, fótvísi lýkur</string>
+    <string name="math_prime">%1$s merkt</string>
+    <string name="math_double_prime">%1$s tvímerkt</string>
+    <string name="math_triple_prime">%1$s þrímerkt</string>
+    <string name="math_fraction_simple">%1$s deilt með %2$s</string>
+    <string name="math_fraction">brot %1$s deilt með %2$s, brot lýkur</string>
+    <string name="math_square_root_simple">kvaðratrót af %1$s</string>
+    <string name="math_square_root">kvaðratrót af %1$s, rót lýkur</string>
+    <string name="math_cube_root_simple">þriðja rót af %1$s</string>
+    <string name="math_cube_root">þriðja rót af %1$s, rót lýkur</string>
+    <string name="math_root">rót með rótarvísi %1$s af %2$s, rót lýkur</string>
+    <string name="math_absolute_value_simple">tölugildi %1$s</string>
+    <string name="math_absolute_value">tölugildi %1$s, tölugildi lýkur</string>
+    <string name="math_norm">norm %1$s, norm lýkur</string>
+    <string name="math_floor">gólf %1$s, gólf lýkur</string>
+    <string name="math_ceiling">þak %1$s, þak lýkur</string>
+    <string name="math_from_to">%1$s frá %2$s til %3$s</string>
+    <string name="math_lower_limit">%1$s yfir %2$s</string>
+    <string name="math_upper_limit">%1$s upp í %2$s</string>
+    <string name="math_limit_as">%1$s þegar %2$s</string>
+    <string name="math_approaches">stefnir á</string>
+    <string name="math_bar">%1$s strik</string>
+    <string name="math_hat">%1$s hattur</string>
+    <string name="math_vector">vigur %1$s</string>
+    <string name="math_dot_accent">%1$s punktur</string>
+    <string name="math_double_dot_accent">%1$s tvípunktur</string>
+    <string name="math_tilde">%1$s tilda</string>
+    <string name="math_underlined">%1$s undirstrikað</string>
+    <string name="math_with_above">%1$s með %2$s fyrir ofan</string>
+    <string name="math_with_below">%1$s með %2$s fyrir neðan</string>
+    <string name="math_function_of">%1$s af %2$s</string>
+    <string name="math_capital">stórt %1$s</string>
+    <string name="math_negative">mínus</string>
+    <string name="math_matrix">%1$d sinnum %2$d fylki</string>
+    <string name="math_determinant">%1$d sinnum %2$d ákveða</string>
+    <string name="math_table">%1$d sinnum %2$d tafla</string>
+    <string name="math_column_matrix">%1$d sinnum %2$d dálkfylki</string>
+    <string name="math_row_matrix">%1$d sinnum %2$d línufylki</string>
+    <plurals name="math_cases">
+        <item quantity="one">%d tilvik</item>
+        <item quantity="other">%d tilvik</item>
+    </plurals>
+    <string name="math_case">tilvik %1$d</string>
+    <string name="math_if">ef</string>
+    <string name="math_row">lína %1$d</string>
+    <string name="math_column">dálkur %1$d</string>
+    <string name="math_open_paren">svigi opnast</string>
+    <string name="math_close_paren">svigi lokast</string>
+    <string name="math_open_bracket">hornklofi opnast</string>
+    <string name="math_close_bracket">hornklofi lokast</string>
+    <string name="math_open_brace">slaufusvigi opnast</string>
+    <string name="math_close_brace">slaufusvigi lokast</string>
+    <string name="math_open_angle">oddklofi opnast</string>
+    <string name="math_close_angle">oddklofi lokast</string>
+    <string name="math_empty">tómt</string>
+    <string name="math_in">inn í: %1$s</string>
+    <string name="math_out_of">út úr: %1$s</string>
+    <string name="math_end">lok stærðfræði</string>
+    <string name="math_start">upphaf stærðfræði</string>
+    <string name="math_zoomed_in">ekki hægt að fara innar</string>
+    <string name="math_zoomed_out">ekki hægt að fara utar</string>
+    <string name="math_numerator">teljari</string>
+    <string name="math_denominator">nefnari</string>
+    <string name="math_base">stofn</string>
+    <string name="math_exponent">veldisvísir</string>
+    <string name="math_subscript">fótvísir</string>
+    <string name="math_radicand">rótarstofn</string>
+    <string name="math_index">rótarvísir</string>
+    <string name="math_lower_limit_part">neðri mörk</string>
+    <string name="math_upper_limit_part">efri mörk</string>
+    <string name="math_below">fyrir neðan</string>
+    <string name="math_above">fyrir ofan</string>
+    <string name="math_plus">plús</string>
+    <string name="math_minus">mínus</string>
+    <string name="math_times">sinnum</string>
+    <string name="math_divided_by">deilt með</string>
+    <string name="math_plus_or_minus">plús eða mínus</string>
+    <string name="math_minus_or_plus">mínus eða plús</string>
+    <string name="math_equals">jafnt og</string>
+    <string name="math_not_equal">ekki jafnt og</string>
+    <string name="math_less_than">minna en</string>
+    <string name="math_greater_than">stærra en</string>
+    <string name="math_less_or_equal">minna en eða jafnt og</string>
+    <string name="math_greater_or_equal">stærra en eða jafnt og</string>
+    <string name="math_approximately">um það bil jafnt og</string>
+    <string name="math_identical">jafngilt</string>
+    <string name="math_similar">einslaga</string>
+    <string name="math_congruent">aleins</string>
+    <string name="math_proportional">í réttu hlutfalli við</string>
+    <string name="math_much_less">miklu minna en</string>
+    <string name="math_much_greater">miklu stærra en</string>
+    <string name="math_defined_as">er skilgreint sem</string>
+    <string name="math_infinity">óendanlegt</string>
+    <string name="math_partial">hlutafleiða</string>
+    <string name="math_del">nabla</string>
+    <string name="math_element_of">stak í</string>
+    <string name="math_not_element_of">ekki stak í</string>
+    <string name="math_contains">inniheldur</string>
+    <string name="math_subset">hlutmengi í</string>
+    <string name="math_subset_or_equal">hlutmengi í eða jafnt og</string>
+    <string name="math_superset">yfirmengi</string>
+    <string name="math_superset_or_equal">yfirmengi eða jafnt og</string>
+    <string name="math_union">sammengi</string>
+    <string name="math_intersection">sniðmengi</string>
+    <string name="math_set_minus">mengjamismunur</string>
+    <string name="math_empty_set">tóma mengið</string>
+    <string name="math_for_all">fyrir öll</string>
+    <string name="math_there_exists">til er</string>
+    <string name="math_there_does_not_exist">ekki er til</string>
+    <string name="math_not">ekki</string>
+    <string name="math_and">og</string>
+    <string name="math_or">eða</string>
+    <string name="math_right_arrow">ör til hægri</string>
+    <string name="math_left_arrow">ör til vinstri</string>
+    <string name="math_left_right_arrow">ör til vinstri og hægri</string>
+    <string name="math_implies">leiðir af sér</string>
+    <string name="math_implied_by">leiðir af</string>
+    <string name="math_if_and_only_if">ef og aðeins ef</string>
+    <string name="math_maps_to">varpast í</string>
+    <string name="math_up_arrow">ör upp</string>
+    <string name="math_down_arrow">ör niður</string>
+    <string name="math_ellipsis">punktur punktur punktur</string>
+    <string name="math_vertical_ellipsis">lóðréttir punktar</string>
+    <string name="math_diagonal_ellipsis">skáhallir punktar</string>
+    <string name="math_composed_with">samskeytt við</string>
+    <string name="math_degrees">gráður</string>
+    <string name="math_angle">horn</string>
+    <string name="math_measured_angle">mælt horn</string>
+    <string name="math_perpendicular">hornrétt á</string>
+    <string name="math_parallel">samsíða</string>
+    <string name="math_triangle">þríhyrningur</string>
+    <string name="math_divides">gengur upp í</string>
+    <string name="math_therefore">þar af leiðandi</string>
+    <string name="math_because">vegna þess að</string>
+    <string name="math_factorial">hrópmerkt</string>
+    <string name="math_percent">prósent</string>
+    <string name="math_direct_sum">bein summa</string>
+    <string name="math_tensor_product">tensormargfeldi</string>
+    <string name="math_slash">deilt með</string>
+    <string name="math_sum">summa</string>
+    <string name="math_product">margfeldi</string>
+    <string name="math_coproduct">hjámargfeldi</string>
+    <string name="math_integral">heildi</string>
+    <string name="math_double_integral">tvöfalt heildi</string>
+    <string name="math_triple_integral">þrefalt heildi</string>
+    <string name="math_contour_integral">ferilheildi</string>
+    <string name="math_big_union">sammengi</string>
+    <string name="math_big_intersection">sniðmengi</string>
+    <string name="math_sine">sínus</string>
+    <string name="math_cosine">kósínus</string>
+    <string name="math_tangent">tangens</string>
+    <string name="math_cotangent">kótangens</string>
+    <string name="math_secant">sekant</string>
+    <string name="math_cosecant">kósekant</string>
+    <string name="math_arcsine">arkarsínus</string>
+    <string name="math_arccosine">arkarkósínus</string>
+    <string name="math_arctangent">arkartangens</string>
+    <string name="math_hyperbolic_sine">breiðbogasínus</string>
+    <string name="math_hyperbolic_cosine">breiðbogakósínus</string>
+    <string name="math_hyperbolic_tangent">breiðbogatangens</string>
+    <string name="math_hyperbolic_cotangent">breiðbogakótangens</string>
+    <string name="math_log">log</string>
+    <string name="math_natural_log">náttúrulegur lógaritmi</string>
+    <string name="math_exponential">exp</string>
+    <string name="math_limit">markgildi</string>
+    <string name="math_limit_inferior">neðra markgildi</string>
+    <string name="math_limit_superior">efra markgildi</string>
+    <string name="math_maximum">hámark</string>
+    <string name="math_minimum">lágmark</string>
+    <string name="math_supremum">efra mark</string>
+    <string name="math_infimum">neðra mark</string>
+    <string name="math_determinant_function">ákveða</string>
+    <string name="math_dimension">vídd</string>
+    <string name="math_kernel">kjarni</string>
+    <string name="math_degree_function">stig</string>
+    <string name="math_gcd">stærsti samdeilir</string>
+    <string name="math_argument">horngildi</string>
+    <string name="math_probability">líkur</string>
+    <string name="math_modulo">mod</string>
+    <string name="math_alpha">alfa</string>
+    <string name="math_beta">beta</string>
+    <string name="math_gamma">gamma</string>
+    <string name="math_delta">delta</string>
+    <string name="math_epsilon">epsílon</string>
+    <string name="math_zeta">zeta</string>
+    <string name="math_eta">eta</string>
+    <string name="math_theta">þeta</string>
+    <string name="math_iota">jóta</string>
+    <string name="math_kappa">kappa</string>
+    <string name="math_lambda">lambda</string>
+    <string name="math_mu">mý</string>
+    <string name="math_nu">ný</string>
+    <string name="math_xi">xí</string>
+    <string name="math_omicron">ómíkron</string>
+    <string name="math_pi">pí</string>
+    <string name="math_rho">hró</string>
+    <string name="math_sigma">sigma</string>
+    <string name="math_tau">tá</string>
+    <string name="math_upsilon">upsílon</string>
+    <string name="math_phi">fí</string>
+    <string name="math_chi">kí</string>
+    <string name="math_psi">psí</string>
+    <string name="math_omega">ómega</string>
+    <string name="math_real_numbers">rauntölurnar</string>
+    <string name="math_natural_numbers">náttúrlegu tölurnar</string>
+    <string name="math_integers">heiltölurnar</string>
+    <string name="math_rational_numbers">ræðu tölurnar</string>
+    <string name="math_complex_numbers">tvinntölurnar</string>
+    <string name="math_script_l">skrifað l</string>
+    <string name="math_h_bar">h strik</string>
+    <string name="math_aleph">alef</string>
+    <plurals name="math_unit_m">
+        <item quantity="one">metri</item>
+        <item quantity="other">metrar</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="one">sentímetri</item>
+        <item quantity="other">sentímetrar</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="one">millímetri</item>
+        <item quantity="other">millímetrar</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="one">kílómetri</item>
+        <item quantity="other">kílómetrar</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="one">míkrómetri</item>
+        <item quantity="other">míkrómetrar</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="one">nanómetri</item>
+        <item quantity="other">nanómetrar</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="one">sekúnda</item>
+        <item quantity="other">sekúndur</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="one">millisekúnda</item>
+        <item quantity="other">millisekúndur</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="one">míkrósekúnda</item>
+        <item quantity="other">míkrósekúndur</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="one">nanósekúnda</item>
+        <item quantity="other">nanósekúndur</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="one">mínúta</item>
+        <item quantity="other">mínútur</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="one">klukkustund</item>
+        <item quantity="other">klukkustundir</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="one">gramm</item>
+        <item quantity="other">grömm</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="one">kílógramm</item>
+        <item quantity="other">kílógrömm</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="one">milligramm</item>
+        <item quantity="other">milligrömm</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="one">míkrógramm</item>
+        <item quantity="other">míkrógrömm</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="one">njúton</item>
+        <item quantity="other">njúton</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="one">kílónjúton</item>
+        <item quantity="other">kílónjúton</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="one">júl</item>
+        <item quantity="other">júl</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="one">kílójúl</item>
+        <item quantity="other">kílójúl</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="one">megajúl</item>
+        <item quantity="other">megajúl</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="one">vatt</item>
+        <item quantity="other">vött</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="one">kílóvatt</item>
+        <item quantity="other">kílóvött</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="one">megavatt</item>
+        <item quantity="other">megavött</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="one">paskal</item>
+        <item quantity="other">pasköl</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="one">kílópaskal</item>
+        <item quantity="other">kílópasköl</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="one">hektópaskal</item>
+        <item quantity="other">hektópasköl</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="one">hertz</item>
+        <item quantity="other">hertz</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="one">kílóhertz</item>
+        <item quantity="other">kílóhertz</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="one">megahertz</item>
+        <item quantity="other">megahertz</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="one">gígahertz</item>
+        <item quantity="other">gígahertz</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="one">volt</item>
+        <item quantity="other">volt</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="one">millivolt</item>
+        <item quantity="other">millivolt</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="one">kílóvolt</item>
+        <item quantity="other">kílóvolt</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="one">amper</item>
+        <item quantity="other">amper</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="one">milliamper</item>
+        <item quantity="other">milliamper</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="one">óm</item>
+        <item quantity="other">óm</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="one">kílóóm</item>
+        <item quantity="other">kílóóm</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="one">megaóm</item>
+        <item quantity="other">megaóm</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="one">kelvín</item>
+        <item quantity="other">kelvín</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="one">gráða á Celsíus</item>
+        <item quantity="other">gráður á Celsíus</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="one">gráða á Fahrenheit</item>
+        <item quantity="other">gráður á Fahrenheit</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="one">mól</item>
+        <item quantity="other">mól</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="one">millimól</item>
+        <item quantity="other">millimól</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="one">lítri</item>
+        <item quantity="other">lítrar</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="one">millilítri</item>
+        <item quantity="other">millilítrar</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="one">rafeindavolt</item>
+        <item quantity="other">rafeindavolt</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="one">kílórafeindavolt</item>
+        <item quantity="other">kílórafeindavolt</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="one">megarafeindavolt</item>
+        <item quantity="other">megarafeindavolt</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="one">kúlomb</item>
+        <item quantity="other">kúlomb</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="one">tesla</item>
+        <item quantity="other">teslur</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="one">kandela</item>
+        <item quantity="other">kandelur</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="one">pund</item>
+        <item quantity="other">pund</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="one">fet</item>
+        <item quantity="other">fet</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="one">tomma</item>
+        <item quantity="other">tommur</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="one">míla</item>
+        <item quantity="other">mílur</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="one">kílóvattstund</item>
+        <item quantity="other">kílóvattstundir</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="one">vattstund</item>
+        <item quantity="other">vattstundir</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="one">desíbel</item>
+        <item quantity="other">desíbel</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="one">loftþyngd</item>
+        <item quantity="other">loftþyngdir</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="one">bar</item>
+        <item quantity="other">bör</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="one">kaloría</item>
+        <item quantity="other">kaloríur</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="one">kílókaloría</item>
+        <item quantity="other">kílókaloríur</item>
+    </plurals>
+    <string name="math_bold">feitletrað %1$s</string>
+    <string name="math_script">skrifletrað %1$s</string>
+    <string name="math_fraktur">fraktúr %1$s</string>
+    <string name="math_dot_product">punkt</string>
+    <string name="math_cross_product">kross</string>
+    <string name="math_magnitude">lengd %1$s</string>
+    <string name="math_per">á</string>
+    <string name="math_yields">gefur</string>
+    <string name="math_equilibrium">er í jafnvægi við</string>
+    <string name="math_state_aq">í vatnslausn</string>
+    <string name="math_state_s">fast efni</string>
+    <string name="math_state_l">vökvi</string>
+    <string name="math_state_g">gas</string>
+    <string name="math_derivative">afleiða %1$s með tilliti til %2$s</string>
+    <string name="math_second_derivative">önnur afleiða %1$s með tilliti til %2$s</string>
+    <string name="math_partial_derivative">hlutafleiða %1$s með tilliti til %2$s</string>
+    <string name="math_second_partial_derivative">önnur hlutafleiða %1$s með tilliti til %2$s</string>
+    <string name="math_derivative_by">afleiðan með tilliti til %1$s af</string>
+    <string name="math_partial_derivative_by">hlutafleiðan með tilliti til %1$s af</string>
+    <string name="math_bra">bra %1$s</string>
+    <string name="math_ket">ket %1$s</string>
+    <string name="math_braket">bra %1$s ket %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, sætistala %3$s</string>
+    <string name="seq_alanine">alanín</string>
+    <string name="seq_arginine">arginín</string>
+    <string name="seq_asparagine">asparagín</string>
+    <string name="seq_aspartic_acid">asparssýra</string>
+    <string name="seq_cysteine">systeín</string>
+    <string name="seq_glutamic_acid">glútamínsýra</string>
+    <string name="seq_glutamine">glútamín</string>
+    <string name="seq_glycine">glýsín</string>
+    <string name="seq_histidine">histidín</string>
+    <string name="seq_isoleucine">ísóleusín</string>
+    <string name="seq_leucine">leusín</string>
+    <string name="seq_lysine">lýsín</string>
+    <string name="seq_methionine">meþíónín</string>
+    <string name="seq_phenylalanine">fenýlalanín</string>
+    <string name="seq_proline">prólín</string>
+    <string name="seq_serine">serín</string>
+    <string name="seq_threonine">þreónín</string>
+    <string name="seq_tryptophan">tryptófan</string>
+    <string name="seq_tyrosine">týrósín</string>
+    <string name="seq_valine">valín</string>
+    <string name="seq_stop">stopp</string>
+    <string name="seq_dna">DNA-röð</string>
+    <string name="seq_rna">RNA-röð</string>
+    <string name="seq_protein">prótínröð</string>
+    <string name="seq_gc">GC-hlutfall %1$d prósent</string>
+    <string name="seq_codon">tákni %1$d</string>
+    <string name="seq_base">basi %1$d, %2$s</string>
+    <string name="seq_residue">leif %1$d</string>
+    <string name="seq_end">lok raðar</string>
+    <string name="seq_start">upphaf raðar</string>
+    <string name="seq_end_of_codon">lok tákna</string>
+    <string name="seq_start_of_codon">upphaf tákna</string>
+    <plurals name="seq_bases">
+        <item quantity="one">%d basi</item>
+        <item quantity="other">%d basar</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="one">%d tákni</item>
+        <item quantity="other">%d táknar</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="one">%d leif</item>
+        <item quantity="other">%d leifar</item>
+    </plurals>
+    <string name="chart_bar">súlurit</string>
+    <string name="chart_line">línurit</string>
+    <string name="chart_pie">kökurit</string>
+    <string name="chart_scatter">punktarit</string>
+    <string name="chart_chart">graf</string>
+    <string name="chart_unnamed_series">gagnaröð</string>
+    <string name="chart_largest">stærst %1$s, %2$d prósent</string>
+    <string name="chart_lowest">lægst %1$s, %2$s</string>
+    <string name="chart_highest">hæst %1$s, %2$s</string>
+    <string name="chart_trend_rising">hækkandi</string>
+    <string name="chart_trend_falling">lækkandi</string>
+    <string name="chart_trend_flat">engin skýr þróun</string>
+    <string name="chart_percent">%1$d prósent</string>
+    <string name="chart_up">upp um %1$s</string>
+    <string name="chart_down">niður um %1$s</string>
+    <string name="chart_end">lok gagnaraðar</string>
+    <string name="chart_start">upphaf gagnaraðar</string>
+    <string name="chart_one_series">eina gagnaröðin</string>
+    <string name="chart_last_series">síðasta gagnaröðin</string>
+    <string name="chart_first_series">fyrsta gagnaröðin</string>
+    <string name="chart_series">gagnaröð %1$d af %2$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="one">%d gagnaröð</item>
+        <item quantity="other">%d gagnaraðir</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="one">%d súla</item>
+        <item quantity="other">%d súlur</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="one">%d sneið</item>
+        <item quantity="other">%d sneiðar</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="one">%d punktur</item>
+        <item quantity="other">%d punktar</item>
+    </plurals>
+    <string name="chart_point_of">punktur %1$d af %2$d</string>
 </resources>

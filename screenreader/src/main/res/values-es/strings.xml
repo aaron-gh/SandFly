@@ -4415,4 +4415,13 @@
     <string name="title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap">Mantener pulsado en el cuarto inferior derecho y hacer triple toque en la esquina inferior derecha</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise">Mantener pulsado en el cuarto inferior derecho y girar en el sentido de las agujas del reloj con 2 dedos</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise">Mantener pulsado en el cuarto inferior derecho y girar en el sentido contrario a las agujas del reloj con 2 dedos</string>
+    <string-array name="pref_sandfly_keyboard_braille_presses_entries">
+        <item>Teclas a la vez</item>
+        <item>Una tecla cada vez</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_braille_keys_entries">
+        <item>Distribución Perkins: F D S J K L</item>
+        <item>Mano izquierda: Q W E A S D</item>
+        <item>Mano derecha: Y U I H J K</item>
+    </string-array>
 </resources>

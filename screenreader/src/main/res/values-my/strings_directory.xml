@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">စီရန်</string>
+    <string name="directory_sort_name">အမည်၊ A မှ Z</string>
+    <string name="directory_sort_name_descending">အမည်၊ Z မှ A</string>
+    <string name="directory_sort_added">နောက်ဆုံး ထည့်ထားသည်များ</string>
+    <string name="directory_sort_updated">မကြာသေးမီက အပ်ဒိတ်လုပ်ထားသည်များ</string>
+    <string name="directory_sort_rating">အဆင့်သတ်မှတ်ချက် အမြင့်ဆုံး</string>
+    <string name="directory_sort_downloads">ဒေါင်းလုဒ် အများဆုံး</string>
+    <string name="directory_category">အမျိုးအစား</string>
+    <string name="directory_category_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ၏ အမျိုးအစား</string>
+    <string name="directory_category_all">အမျိုးအစားအားလုံး</string>
+    <string name="directory_category_none">အမျိုးအစား မရှိ</string>
+    <plurals name="directory_category_items">
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>၊ <xliff:g id="count" example="4">%2$d</xliff:g> ခု</item>
+    </plurals>
+    <string name="directory_category_value">အမျိုးအစား- <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">အမျိုးအစား ရွေးရန်</string>
+    <string name="directory_no_categories">အမျိုးအစား မရှိပါ</string>
+    <string name="directory_error_category">ဤအမျိုးအစားကို ဤအရာအမျိုးအစားအတွက် မရနိုင်ပါ။</string>
+</resources>

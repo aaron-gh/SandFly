@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Эч нерсе</string>
     <string name="value_locked_touch_sound">Үн</string>
     <string name="value_locked_touch_vibration">Дирилдөө</string>
+    <string name="value_lock_touch_proximity_in_call">Чалуу учурунда жакындык сенсору жабылып турганда</string>
 </resources>

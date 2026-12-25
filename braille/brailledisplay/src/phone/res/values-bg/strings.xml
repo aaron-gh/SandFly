@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Показването на брайловите символи на екрана е изключено</string>
     <string name="pref_secondary_output_code_title">Допълнителна брайлова таблица</string>
     <string name="pref_secondary_output_code_none">Няма</string>
+    <string name="bd_preference_key_learning_mode_title">Упражняване на командите за екрана за брайлово писмо</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Научете командите, налице на екрана ви за брайлово писмо</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Свържете екран за брайлово писмо, за да научите командите</string>
+    <string name="bd_learning_mode_instructions">Натиснете клавиш на екрана за брайлово писмо, за да научите функцията му. Натиснете Ctrl + W или Escape за изход.</string>
+    <string name="bd_learning_mode_outro_message">Режимът на обучение се спира</string>
+    <string name="bd_learning_mode_no_display_found">Не е открит екран. Режимът на обучение се спира. Свържете екран за брайлово писмо и стартирайте режима на обучение отново.</string>
+    <string name="display_access_channel">Приложения, които използват екрана за брайлово писмо</string>
+    <string name="display_access_ask_title">Да се разреши ли на <xliff:g id="app" example="LinDeck">%1$s</xliff:g> да използва екрана ви за брайлово писмо?</string>
+    <string name="display_access_ask_text">SandFly задържа екрана, докато не разрешите.</string>
+    <string name="display_access_warning">Докато <xliff:g id="app" example="LinDeck">%1$s</xliff:g> използва екрана за брайлово писмо, приложението получава всеки клавиш, натиснат на екрана, включително въвеждания от вас текст, и показва в клетките каквото избере. Тогава SandFly не използва екрана. Разрешавайте само на приложения, на които имате доверие.</string>
+    <string name="display_access_allow">Разрешаване</string>
+    <string name="display_access_deny">Без разрешаване</string>
+    <string name="display_access_apps_title">Приложения, които използват екрана за брайлово писмо</string>
+    <string name="display_access_apps_summary">Разрешените от вас приложения могат да използват екрана за брайлово писмо със собствен BRLTTY. Докато някое го използва, SandFly не използва екрана, а приложението получава всеки клавиш, натиснат на него.</string>
+    <string name="display_access_apps_none">Няма приложения, които могат да използват екрана за брайлово писмо.</string>
+    <string name="pref_bd_math_code_title">Брайлов код за математика</string>
+    <string name="pref_bd_latex_as_math_title">Показване на LaTeX като математика</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">Технически UEB</string>
+    <string name="pref_bd_following_items_title">Показване на следващите елементи на многоредови екрани</string>
+    <string name="pref_bd_graphic_area_title">Графична област на Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Текст</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Изображение на елемента във фокус</string>
 </resources>

@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Nieko</string>
     <string name="value_locked_touch_sound">Garsas</string>
     <string name="value_locked_touch_vibration">Vibravimas</string>
+    <string name="value_lock_touch_proximity_in_call">Kai skambučio metu uždengtas artumo jutiklis</string>
 </resources>

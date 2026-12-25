@@ -4368,4 +4368,13 @@
     <string name="title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap">Giữ ở góc phần tư dưới bên phải rồi nhấn ba lần góc dưới bên phải</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise">Giữ ở góc phần tư dưới bên phải rồi xoay theo chiều kim đồng hồ bằng 2 ngón tay</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise">Giữ ở góc phần tư dưới bên phải rồi xoay ngược chiều kim đồng hồ bằng 2 ngón tay</string>
+    <string-array name="pref_sandfly_keyboard_braille_presses_entries">
+        <item>Các phím cùng lúc</item>
+        <item>Từng phím một</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_braille_keys_entries">
+        <item>Bố cục Perkins: F D S J K L</item>
+        <item>Tay trái: Q W E A S D</item>
+        <item>Tay phải: Y U I H J K</item>
+    </string-array>
 </resources>

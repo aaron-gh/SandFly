@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">తర్వాత హెడింగ్ 5</string>
   <string name="shortcut_previous_heading_6">మునుపటి హెడింగ్ 6</string>
   <string name="shortcut_next_heading_6">తర్వాత హెడింగ్ 6</string>
+    <string name="shortcut_text_start">టెక్స్ట్ ప్రారంభం</string>
+    <string name="shortcut_text_end">టెక్స్ట్ ముగింపు</string>
 </resources>

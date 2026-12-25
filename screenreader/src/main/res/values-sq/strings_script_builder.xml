@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">Çdo rresht si ai ku ndodhet</string>
     <string name="script_builder_rule_for_item_choice">Çdo artikull si artikulli i inspektuar</string>
     <string name="script_builder_setting_command">Komanda</string>
+    <string name="script_builder_recording_item_not_pressed">Artikulli i rregullit nuk u shtyp. Shtypjet para tij nuk regjistrohen.</string>
+    <string name="script_builder_when_audio_connect">Kur lidhet një pajisje audio</string>
+    <string name="script_builder_when_audio_disconnect">Kur shkëputet një pajisje audio</string>
+    <string name="script_builder_when_audio_connect_value">Kur lidhet një pajisje audio: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Kur shkëputet një pajisje audio: %1$s</string>
+    <string name="script_builder_device_name">Emri i pajisjes</string>
 </resources>

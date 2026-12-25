@@ -4425,4 +4425,13 @@
     <string name="title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap">Ține apăsat în sfertul din dreapta jos și atinge de trei ori colțul din dreapta jos</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise">Ține apăsat în sfertul din dreapta jos și rotește în sensul acelor de ceasornic cu două degete</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise">Ține apăsat în sfertul din dreapta jos și rotește în sens invers acelor de ceasornic cu două degete</string>
+    <string-array name="pref_sandfly_keyboard_braille_presses_entries">
+        <item>Taste împreună</item>
+        <item>Câte o tastă</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_braille_keys_entries">
+        <item>Aranjament Perkins: F D S J K L</item>
+        <item>Mâna stângă: Q W E A S D</item>
+        <item>Mâna dreaptă: Y U I H J K</item>
+    </string-array>
 </resources>

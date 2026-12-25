@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">ປິດເອົ້າພຸດອັກສອນນູນຢູ່ໜ້າຈໍແລ້ວ</string>
     <string name="pref_secondary_output_code_title">ຕາຕະລາງອັກສອນນູນທີສອງ</string>
     <string name="pref_secondary_output_code_none">ບໍ່ມີ</string>
+    <string name="bd_preference_key_learning_mode_title">ຝຶກຄຳສັ່ງຈໍສະແດງຜົນຕົວອັກສອນນູນ</string>
+    <string name="bd_preference_key_learning_mode_summary_active">ຮຽນຮູ້ຄຳສັ່ງທີ່ມີໃນຈໍສະແດງຜົນຕົວອັກສອນນູນຂອງທ່ານ</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">ເຊື່ອມຕໍ່ຈໍສະແດງຜົນຕົວອັກສອນນູນເພື່ອຮຽນຮູ້ຄຳສັ່ງ</string>
+    <string name="bd_learning_mode_instructions">ກົດປຸ່ມຕົວອັກສອນນູນເພື່ອຮຽນຮູ້ໜ້າທີ່ຂອງມັນ. ກົດ Control ກັບ W ຫຼື Escape ເພື່ອອອກ.</string>
+    <string name="bd_learning_mode_outro_message">ກຳລັງຢຸດໂໝດຮຽນຮູ້</string>
+    <string name="bd_learning_mode_no_display_found">ບໍ່ພົບຈໍສະແດງຜົນ, ກຳລັງຢຸດໂໝດຮຽນຮູ້. ເຊື່ອມຕໍ່ຈໍສະແດງຜົນຕົວອັກສອນນູນ ແລະ ເປີດໂໝດຮຽນຮູ້ອີກຄັ້ງ.</string>
+    <string name="display_access_channel">ແອັບທີ່ໃຊ້ຈໍສະແດງຜົນຕົວອັກສອນນູນ</string>
+    <string name="display_access_ask_title">ອະນຸຍາດໃຫ້ <xliff:g id="app" example="LinDeck">%1$s</xliff:g> ໃຊ້ຈໍສະແດງຜົນຕົວອັກສອນນູນຂອງທ່ານບໍ?</string>
+    <string name="display_access_ask_text">SandFly ຖືຈໍສະແດງຜົນໄວ້ຈົນກວ່າທ່ານຈະອະນຸຍາດ.</string>
+    <string name="display_access_warning">ໃນຂະນະທີ່ <xliff:g id="app" example="LinDeck">%1$s</xliff:g> ໃຊ້ຈໍສະແດງຜົນຕົວອັກສອນນູນ, ມັນຈະໄດ້ຮັບທຸກປຸ່ມທີ່ກົດໃນຈໍສະແດງຜົນ, ລວມທັງສິ່ງທີ່ທ່ານພິມ, ແລະ ສະແດງສິ່ງທີ່ມັນເລືອກໃນເຊວ. ເມື່ອນັ້ນ SandFly ບໍ່ໃຊ້ຈໍສະແດງຜົນ. ອະນຸຍາດສະເພາະແອັບທີ່ທ່ານເຊື່ອຖື.</string>
+    <string name="display_access_allow">ອະນຸຍາດ</string>
+    <string name="display_access_deny">ບໍ່ອະນຸຍາດ</string>
+    <string name="display_access_apps_title">ແອັບທີ່ໃຊ້ຈໍສະແດງຜົນຕົວອັກສອນນູນ</string>
+    <string name="display_access_apps_summary">ແອັບທີ່ທ່ານອະນຸຍາດສາມາດໃຊ້ຈໍສະແດງຜົນຕົວອັກສອນນູນດ້ວຍ BRLTTY ຂອງມັນເອງ. ໃນຂະນະທີ່ແອັບໃດໜຶ່ງໃຊ້ຢູ່, SandFly ບໍ່ໃຊ້ຈໍສະແດງຜົນ, ແລະ ແອັບຈະໄດ້ຮັບທຸກປຸ່ມທີ່ກົດໃນມັນ.</string>
+    <string name="display_access_apps_none">ບໍ່ມີແອັບໃດສາມາດໃຊ້ຈໍສະແດງຜົນຕົວອັກສອນນູນໄດ້.</string>
+    <string name="pref_bd_math_code_title">ລະຫັດຕົວອັກສອນນູນຄະນິດສາດ</string>
+    <string name="pref_bd_latex_as_math_title">ສະແດງ LaTeX ເປັນຄະນິດສາດ</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB ດ້ານເຕັກນິກ</string>
+    <string name="pref_bd_following_items_title">ສະແດງລາຍການຖັດໄປໃນຈໍສະແດງຜົນຫຼາຍແຖວ</string>
+    <string name="pref_bd_graphic_area_title">ພື້ນທີ່ກຣາຟິກ Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">ຂໍ້ຄວາມ</string>
+    <string name="pref_bd_graphic_area_focused_image_title">ຮູບຂອງລາຍການທີ່ໂຟກັສ</string>
 </resources>

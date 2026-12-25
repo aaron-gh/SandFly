@@ -60,4 +60,11 @@
     <string name="ai_provider_siliconflow">SiliconFlow</string>
     <string name="ai_service_control_none">មិនទាន់រៀបចំសេវាកម្ម AI ទេ</string>
     <string name="ai_service_control_one">បានរៀបចំសេវាកម្ម AI តែមួយប៉ុណ្ណោះ</string>
+    <string name="summary_pref_gemini_model_no_fallback">ស្វ័យប្រវត្តិ៖ Gemini Flash</string>
+    <string name="title_pref_gemini_fallback_model">ម៉ូដែល Gemini បម្រុង</string>
+    <string name="summary_pref_gemini_fallback_model_automatic">ស្វ័យប្រវត្តិ៖ Gemini Flash-Lite</string>
+    <string name="ai_service_error_with_code">សេវាកម្ម AI មិនអាចឆ្លើយបានទេ កំហុស <xliff:g id="http_status" example="400">%1$d</xliff:g>។</string>
+    <string name="ai_service_error_with_details">សេវាកម្ម AI មិនអាចឆ្លើយបានទេ កំហុស <xliff:g id="http_status" example="400">%1$d</xliff:g>៖ <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
+    <string name="title_pref_ai_answer_language">ភាសានៃចម្លើយ AI</string>
+    <string name="ai_answer_language_source">ភាសានៃសំណួរ ឬអត្ថបទ</string>
 </resources>

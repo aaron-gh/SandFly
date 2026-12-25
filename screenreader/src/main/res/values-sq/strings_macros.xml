@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">Lista në ekran</string>
     <string name="macro_insert_value">Fut vlerë</string>
     <string name="macro_value_clipboard">Kujtesa e fragmenteve</string>
+    <string name="macro_do_ask_ai">Pyet AI</string>
+    <string name="macro_add_folder">Shto dosje</string>
+    <string name="macro_folders">Dosjet</string>
+    <string name="macro_folder">Dosja</string>
+    <string name="macro_no_folder">Pa dosje</string>
+    <string name="macro_delete_folder">Fshi dosjen</string>
+    <string name="macro_folder_menu_show_as">Shfaq menynë si</string>
+    <string name="macro_delete_folder_confirm">Të fshihet dosja <xliff:g id="name" example="Messages">%1$s</xliff:g>? Makrot e saj nxirren prej saj.</string>
+    <string name="macro_silent_stop">Ndalo pa zë te \"Nuk u gjet\" ose \"Koha skadoi\"</string>
+    <string name="macro_folders_full">Nuk u shtua: ka <xliff:g id="count" example="1000">%1$d</xliff:g> dosje</string>
+    <string name="macro_folder_command">Dosja e makrove <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Dosja e makrove <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Ekzekuto kur lidhet një pajisje audio</string>
+    <string name="macro_on_disconnect">Ekzekuto kur shkëputet një pajisje audio</string>
+    <string name="macro_value_audio">Pajisjet audio të lidhura</string>
 </resources>

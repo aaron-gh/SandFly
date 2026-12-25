@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Wala</string>
     <string name="value_locked_touch_sound">Tunog</string>
     <string name="value_locked_touch_vibration">Vibration</string>
+    <string name="value_lock_touch_proximity_in_call">Habang natatakpan ang proximity sensor sa isang tawag</string>
 </resources>

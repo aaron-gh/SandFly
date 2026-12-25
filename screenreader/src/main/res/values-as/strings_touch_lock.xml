@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">একো নাই</string>
     <string name="value_locked_touch_sound">ধ্বনি</string>
     <string name="value_locked_touch_vibration">কম্পন</string>
+    <string name="value_lock_touch_proximity_in_call">কলৰ সময়ত নৈকট্য ছেন্সৰ ঢাকি থকাৰ সময়ত</string>
 </resources>

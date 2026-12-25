@@ -270,4 +270,13 @@
         <item quantity="few">%d predlogi za samodokončanje</item>
         <item quantity="other">%d predlogov za samodokončanje</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Predlogi besed</string>
+    <string name="title_pref_braille_next_word_suggestions">Predlogi naslednje besede</string>
+    <string name="title_pref_ignored_edges">Prezrti robovi</string>
+    <string name="title_pref_ignored_edge_top">Zgornji rob</string>
+    <string name="title_pref_ignored_edge_bottom">Spodnji rob</string>
+    <string name="title_pref_ignored_edge_left">Levi rob</string>
+    <string name="title_pref_ignored_edge_right">Desni rob</string>
+    <string name="value_ignored_edge_off">Izklopljeno</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

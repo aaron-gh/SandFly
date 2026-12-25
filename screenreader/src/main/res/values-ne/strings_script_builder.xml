@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">यो भएको रोजस्तै प्रत्येक रो</string>
     <string name="script_builder_rule_for_item_choice">निरीक्षण गरिएको वस्तुजस्तो प्रत्येक वस्तु</string>
     <string name="script_builder_setting_command">आदेश</string>
+    <string name="script_builder_recording_item_not_pressed">नियमको वस्तु थिचिएन। त्यसअघिका थिचाइहरू रेकर्ड गरिँदैनन्।</string>
+    <string name="script_builder_when_audio_connect">अडियो डिभाइस जोडिँदा</string>
+    <string name="script_builder_when_audio_disconnect">अडियो डिभाइस विच्छेद हुँदा</string>
+    <string name="script_builder_when_audio_connect_value">अडियो डिभाइस जोडिँदा: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">अडियो डिभाइस विच्छेद हुँदा: %1$s</string>
+    <string name="script_builder_device_name">डिभाइसको नाम</string>
 </resources>

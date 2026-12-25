@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">स्क्रिनमा रहेको सूची</string>
     <string name="macro_insert_value">मान घुसाउनुहोस्</string>
     <string name="macro_value_clipboard">क्लिपबोर्ड</string>
+    <string name="macro_do_ask_ai">AI लाई सोध्नुहोस्</string>
+    <string name="macro_add_folder">फोल्डर थप्नुहोस्</string>
+    <string name="macro_folders">फोल्डरहरू</string>
+    <string name="macro_folder">फोल्डर</string>
+    <string name="macro_no_folder">फोल्डर छैन</string>
+    <string name="macro_delete_folder">फोल्डर मेटाउनुहोस्</string>
+    <string name="macro_folder_menu_show_as">मेनु यस रूपमा देखाउनुहोस्</string>
+    <string name="macro_delete_folder_confirm"><xliff:g id="name" example="Messages">%1$s</xliff:g> फोल्डर मेटाउने? यसका म्याक्रोहरू फोल्डरबाट बाहिर सर्छन्।</string>
+    <string name="macro_silent_stop">फेला परेन वा समय सकियो हुँदा चुपचाप रोक्नुहोस्</string>
+    <string name="macro_folders_full">थपिएन: <xliff:g id="count" example="1000">%1$d</xliff:g> फोल्डरहरू छन्</string>
+    <string name="macro_folder_command">म्याक्रो फोल्डर <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">म्याक्रो फोल्डर <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">अडियो डिभाइस जोडिँदा चलाउनुहोस्</string>
+    <string name="macro_on_disconnect">अडियो डिभाइस विच्छेद हुँदा चलाउनुहोस्</string>
+    <string name="macro_value_audio">जोडिएका अडियो डिभाइसहरू</string>
 </resources>

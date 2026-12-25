@@ -270,4 +270,13 @@
         <item quantity="many">%d прапаноў аўтазапаўнення</item>
         <item quantity="other">%d прапановы аўтазапаўнення</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Падказкі слоў</string>
+    <string name="title_pref_braille_next_word_suggestions">Падказкі наступных слоў</string>
+    <string name="title_pref_ignored_edges">Ігнараваныя краі</string>
+    <string name="title_pref_ignored_edge_top">Верхні край</string>
+    <string name="title_pref_ignored_edge_bottom">Ніжні край</string>
+    <string name="title_pref_ignored_edge_left">Левы край</string>
+    <string name="title_pref_ignored_edge_right">Правы край</string>
+    <string name="value_ignored_edge_off">Выключана</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> см</string>
 </resources>

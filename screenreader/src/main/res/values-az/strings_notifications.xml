@@ -413,4 +413,5 @@
     <string name="notification_stream_notification">Bildiriş səsi</string>
     <string name="notification_stream_alarm">Zəngli saatın səs səviyyəsi</string>
     <string name="notification_history_tile_label">Bildiriş tarixçəsi</string>
+    <string name="notification_summary_lock_screen_title">Ekran yandıqda kilid ekranındakı bildirişləri oxuyun</string>
 </resources>

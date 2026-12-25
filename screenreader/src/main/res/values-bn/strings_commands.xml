@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">দ্রুত কাজের জেসচার বেছে নিন</string>
     <string name="command_no_quick_tasks">দ্রুত কাজের কোনও জেসচার নেই</string>
     <string name="command_remove_quick_task">দ্রুত কাজ থেকে সরান</string>
+    <string name="commands_category_item_swipes">আইটেমে সোয়াইপ</string>
+    <string name="shortcut_add_macro_for_app">এই অ্যাপের জন্য ম্যাক্রো যোগ করুন</string>
+    <string name="title_pref_item_gestures">আইটেমে জেসচার</string>
+    <string name="title_pref_gesture_order">জেসচারের ক্রম</string>
+    <string name="shortcut_item_gestures_for_item">এই আইটেমের জন্য জেসচার</string>
+    <string name="item_gestures_add_rule">নিয়ম যোগ করুন</string>
+    <string name="item_gestures_applies_when">যখন প্রযোজ্য</string>
+    <string name="item_gestures_delete_rule">নিয়ম মুছুন</string>
+    <string name="item_gestures_new_name">নিয়ম <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">যেভাবে দেখাবেন</string>
+    <string name="list_grid_columns_automatic">স্বয়ংক্রিয়</string>
 </resources>

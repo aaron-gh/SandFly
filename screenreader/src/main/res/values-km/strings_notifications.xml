@@ -412,4 +412,5 @@
     <string name="notification_stream_notification">កម្រិតសំឡេងជូនដំណឹង</string>
     <string name="notification_stream_alarm">កម្រិតសំឡេងម៉ោងរោទ៍</string>
     <string name="notification_history_tile_label">ប្រវត្តិនៃការជូនដំណឹង</string>
+    <string name="notification_summary_lock_screen_title">អានការជូនដំណឹងលើអេក្រង់ចាក់សោ ពេលអេក្រង់បើក</string>
 </resources>

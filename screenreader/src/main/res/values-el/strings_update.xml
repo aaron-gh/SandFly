@@ -20,4 +20,5 @@
     <string name="update_ready_title">Έγινε λήψη της ενημέρωσης SandFly</string>
     <string name="update_ready_text">Πατήστε για εγκατάσταση.</string>
     <string name="update_download_failed">Δεν ήταν δυνατή η λήψη της ενημέρωσης</string>
+    <string name="title_pref_auto_install_updates">Αυτόματη εγκατάσταση ενημερώσεων</string>
 </resources>

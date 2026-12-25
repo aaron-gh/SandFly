@@ -71,4 +71,5 @@
     <string name="translation_swapped">ከ<xliff:g id="source" example="German">%1$s</xliff:g> ወደ <xliff:g id="target" example="English">%2$s</xliff:g></string>
     <string name="translation_title">ትርጉም</string>
     <string name="translation_untranslated_none">ምንም</string>
+    <string name="translation_service_ml_kit">በመሣሪያ ላይ (ML Kit)</string>
 </resources>

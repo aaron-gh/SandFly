@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Ləğv et</string>
     <string name="radial_menu_closed">Menyu bağlandı</string>
     <string name="hint_radial_menu">Ekranın ortasına toxunun və elementə doğru sürüşdürün, sonra seçmək üçün barmağınızı qaldırın. Bağlamaq üçün ortada qaldırın.</string>
+    <string name="hint_radial_menu_at_touch">Menyunun açıldığı yerə toxunun və elementə doğru sürüşdürün, sonra seçmək üçün barmağınızı qaldırın. Bağlamaq üçün ortada qaldırın.</string>
 </resources>

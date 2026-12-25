@@ -4256,4 +4256,13 @@
     <string name="title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap">Podržení v pravé dolní čtvrtině, pak trojité klepnutí na pravý dolní roh</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise">Podržení v pravé dolní čtvrtině, pak otočení dvěma prsty po směru hodinových ručiček</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise">Podržení v pravé dolní čtvrtině, pak otočení dvěma prsty proti směru hodinových ručiček</string>
+    <string-array name="pref_sandfly_keyboard_braille_presses_entries">
+        <item>Klávesy současně</item>
+        <item>Po jedné klávese</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_braille_keys_entries">
+        <item>Rozložení Perkins: F D S J K L</item>
+        <item>Levá ruka: Q W E A S D</item>
+        <item>Pravá ruka: Y U I H J K</item>
+    </string-array>
 </resources>

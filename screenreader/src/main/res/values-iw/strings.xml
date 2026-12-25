@@ -4425,4 +4425,13 @@
     <string name="title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap">החזקה ברבע הימני התחתון, ואז לחיצה משולשת על הפינה הימנית התחתונה</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise">החזקה ברבע הימני התחתון, ואז סיבוב בכיוון השעון בשתי אצבעות</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise">החזקה ברבע הימני התחתון, ואז סיבוב נגד כיוון השעון בשתי אצבעות</string>
+    <string-array name="pref_sandfly_keyboard_braille_presses_entries">
+        <item>מקשים יחד</item>
+        <item>מקש אחד בכל פעם</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_braille_keys_entries">
+        <item>פריסת פרקינס: F D S J K L</item>
+        <item>יד שמאל: Q W E A S D</item>
+        <item>יד ימין: Y U I H J K</item>
+    </string-array>
 </resources>

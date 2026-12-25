@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">ຫົວຂໍ້ 5 ຕໍ່ໄປ</string>
   <string name="shortcut_previous_heading_6">ຫົວຂໍ້ 6 ກ່ອນໜ້າ</string>
   <string name="shortcut_next_heading_6">ຫົວຂໍ້ 6 ຕໍ່ໄປ</string>
+    <string name="shortcut_text_start">ຕົ້ນຂໍ້ຄວາມ</string>
+    <string name="shortcut_text_end">ທ້າຍຂໍ້ຄວາມ</string>
 </resources>

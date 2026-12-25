@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">Λίστα στην οθόνη</string>
     <string name="macro_insert_value">Εισαγωγή τιμής</string>
     <string name="macro_value_clipboard">Πρόχειρο</string>
+    <string name="macro_do_ask_ai">Ερώτηση στο AI</string>
+    <string name="macro_add_folder">Προσθήκη φακέλου</string>
+    <string name="macro_folders">Φάκελοι</string>
+    <string name="macro_folder">Φάκελος</string>
+    <string name="macro_no_folder">Χωρίς φάκελο</string>
+    <string name="macro_delete_folder">Διαγραφή φακέλου</string>
+    <string name="macro_folder_menu_show_as">Εμφάνιση μενού ως</string>
+    <string name="macro_delete_folder_confirm">Διαγραφή του φακέλου <xliff:g id="name" example="Messages">%1$s</xliff:g>; Οι μακροεντολές του μετακινούνται έξω από αυτόν.</string>
+    <string name="macro_silent_stop">Σιωπηλή διακοπή σε Δεν βρέθηκε ή Έληξε ο χρόνος</string>
+    <string name="macro_folders_full">Δεν προστέθηκε: υπάρχουν <xliff:g id="count" example="1000">%1$d</xliff:g> φάκελοι</string>
+    <string name="macro_folder_command">Φάκελος μακροεντολών <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Φάκελος μακροεντολών <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Εκτέλεση όταν συνδέεται συσκευή ήχου</string>
+    <string name="macro_on_disconnect">Εκτέλεση όταν αποσυνδέεται συσκευή ήχου</string>
+    <string name="macro_value_audio">Συνδεδεμένες συσκευές ήχου</string>
 </resources>

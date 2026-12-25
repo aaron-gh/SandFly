@@ -71,4 +71,5 @@
     <string name="translation_swapped">წყარო: <xliff:g id="source" example="German">%1$s</xliff:g>, სამიზნე: <xliff:g id="target" example="English">%2$s</xliff:g></string>
     <string name="translation_title">თარგმანი</string>
     <string name="translation_untranslated_none">არცერთი</string>
+    <string name="translation_service_ml_kit">მოწყობილობაზე (ML Kit)</string>
 </resources>

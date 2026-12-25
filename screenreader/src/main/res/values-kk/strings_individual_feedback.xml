@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Экран көрсетілді</string>
     <string name="individual_sound_full_charge">Толық зарядталды</string>
     <string name="individual_sound_emoji">Эмодзи</string>
+    <string name="individual_sound_unlock">Құлыпты ашу</string>
+    <string name="individual_vibration_braille_space_or_cursor">Брайль пернетақтасы: бос орын не курсорды жылжыту</string>
+    <string name="individual_vibration_braille_delete">Брайль пернетақтасы: таңбаны жою</string>
 </resources>

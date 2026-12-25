@@ -412,4 +412,5 @@
     <string name="notification_stream_notification">ระดับเสียงการแจ้งเตือน</string>
     <string name="notification_stream_alarm">ระดับเสียงปลุก</string>
     <string name="notification_history_tile_label">ประวัติการแจ้งเตือน</string>
+    <string name="notification_summary_lock_screen_title">อ่านการแจ้งเตือนในหน้าจอล็อกเมื่อหน้าจอเปิดขึ้น</string>
 </resources>

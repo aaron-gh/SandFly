@@ -348,4 +348,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Braila raksta izvade ekrānā izslēgta</string>
     <string name="pref_secondary_output_code_title">Sekundārā Braila tabula</string>
     <string name="pref_secondary_output_code_none">Nav</string>
+    <string name="bd_preference_key_learning_mode_title">Vingrināties ar Braila displeja komandām</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Apgūstiet Braila displejā pieejamās komandas</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Pievienojiet Braila displeju, lai apgūtu komandas</string>
+    <string name="bd_learning_mode_instructions">Nospiediet Braila displeja taustiņu, lai uzzinātu tā funkciju. Lai izietu, nospiediet Ctrl+W vai Escape.</string>
+    <string name="bd_learning_mode_outro_message">Mācību režīms tiek apturēts</string>
+    <string name="bd_learning_mode_no_display_found">Displejs nav atrasts, mācību režīms tiek apturēts. Pievienojiet Braila displeju un vēlreiz palaidiet mācību režīmu.</string>
+    <string name="display_access_channel">Lietotnes, kas izmanto Braila displeju</string>
+    <string name="display_access_ask_title">Vai atļaut lietotnei <xliff:g id="app" example="LinDeck">%1$s</xliff:g> izmantot jūsu Braila displeju?</string>
+    <string name="display_access_ask_text">SandFly patur displeju, līdz jūs to atļaujat.</string>
+    <string name="display_access_warning">Kamēr <xliff:g id="app" example="LinDeck">%1$s</xliff:g> izmanto Braila displeju, tā saņem katru displejā nospiesto taustiņu, arī jūsu ievadīto tekstu, un rāda šūnās to, ko pati izvēlas. SandFly tad displeju neizmanto. Atļaujiet tikai uzticamas lietotnes.</string>
+    <string name="display_access_allow">Atļaut</string>
+    <string name="display_access_deny">Neatļaut</string>
+    <string name="display_access_apps_title">Lietotnes, kas izmanto Braila displeju</string>
+    <string name="display_access_apps_summary">Jūsu atļautās lietotnes var izmantot Braila displeju ar savu BRLTTY. Kamēr kāda to dara, SandFly displeju neizmanto, un lietotne saņem katru tajā nospiesto taustiņu.</string>
+    <string name="display_access_apps_none">Neviena lietotne nevar izmantot Braila displeju.</string>
+    <string name="pref_bd_math_code_title">Matemātikas Braila kods</string>
+    <string name="pref_bd_latex_as_math_title">Rādīt LaTeX kā matemātiku</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB tehniskais</string>
+    <string name="pref_bd_following_items_title">Rādīt nākamos vienumus vairākrindu displejos</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad grafiskā zona</string>
+    <string name="pref_bd_graphic_area_text_title">Teksts</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Fokusētā vienuma attēls</string>
 </resources>

@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">Ал турган сапка окшош ар бир сап</string>
     <string name="script_builder_rule_for_item_choice">Текшерилген объектке окшош ар бир объект</string>
     <string name="script_builder_setting_command">Команда</string>
+    <string name="script_builder_recording_item_not_pressed">Эреженин элементи басылган жок. Андан мурунку басуулар жазылбайт.</string>
+    <string name="script_builder_when_audio_connect">Аудио түзмөк туташканда</string>
+    <string name="script_builder_when_audio_disconnect">Аудио түзмөк ажыратылганда</string>
+    <string name="script_builder_when_audio_connect_value">Аудио түзмөк туташканда: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Аудио түзмөк ажыратылганда: %1$s</string>
+    <string name="script_builder_device_name">Түзмөктүн аты</string>
 </resources>

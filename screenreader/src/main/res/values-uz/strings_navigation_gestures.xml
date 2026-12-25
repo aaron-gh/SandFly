@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Keyingi 5-darajali sarlavha</string>
   <string name="shortcut_previous_heading_6">Avvalgi 6-darajali sarlavha</string>
   <string name="shortcut_next_heading_6">Keyingi 6-darajali sarlavha</string>
+    <string name="shortcut_text_start">Matn boshi</string>
+    <string name="shortcut_text_end">Matn oxiri</string>
 </resources>

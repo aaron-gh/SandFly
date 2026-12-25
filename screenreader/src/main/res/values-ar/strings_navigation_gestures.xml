@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">العنوان التالي من المستوى 5</string>
   <string name="shortcut_previous_heading_6">العنوان السابق من المستوى 6</string>
   <string name="shortcut_next_heading_6">العنوان التالي من المستوى 6</string>
+    <string name="shortcut_text_start">بداية النص</string>
+    <string name="shortcut_text_end">نهاية النص</string>
 </resources>

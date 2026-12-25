@@ -4414,4 +4414,13 @@
     <string name="title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap">Mantén premut al quadrant inferior dret i després fes triple toc a la cantonada inferior dreta</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise">Mantén premut al quadrant inferior dret i després gira en el sentit de les agulles del rellotge amb 2 dits</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise">Mantén premut al quadrant inferior dret i després gira en sentit contrari a les agulles del rellotge amb 2 dits</string>
+    <string-array name="pref_sandfly_keyboard_braille_presses_entries">
+        <item>Tecles alhora</item>
+        <item>Una tecla cada vegada</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_braille_keys_entries">
+        <item>Disposició Perkins: F D S J K L</item>
+        <item>Mà esquerra: Q W E A S D</item>
+        <item>Mà dreta: Y U I H J K</item>
+    </string-array>
 </resources>

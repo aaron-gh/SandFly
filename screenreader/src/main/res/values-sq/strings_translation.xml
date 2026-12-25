@@ -71,4 +71,5 @@
     <string name="translation_swapped">Nga <xliff:g id="source" example="German">%1$s</xliff:g> në <xliff:g id="target" example="English">%2$s</xliff:g></string>
     <string name="translation_title">Përkthimi</string>
     <string name="translation_untranslated_none">Asnjë</string>
+    <string name="translation_service_ml_kit">Në pajisje (ML Kit)</string>
 </resources>

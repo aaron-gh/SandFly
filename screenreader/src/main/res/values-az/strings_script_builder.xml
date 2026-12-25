@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">Elementin olduğu sıraya bənzər hər sıra</string>
     <string name="script_builder_rule_for_item_choice">Yoxlanılmış elementə bənzər hər element</string>
     <string name="script_builder_setting_command">Əmr</string>
+    <string name="script_builder_recording_item_not_pressed">Qaydadakı elementə basılmadı. Ondan əvvəlki basmalar qeyd edilmir.</string>
+    <string name="script_builder_when_audio_connect">Audio cihaz qoşulduqda</string>
+    <string name="script_builder_when_audio_disconnect">Audio cihaz ayrıldıqda</string>
+    <string name="script_builder_when_audio_connect_value">Audio cihaz qoşulduqda: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Audio cihaz ayrıldıqda: %1$s</string>
+    <string name="script_builder_device_name">Cihazın adı</string>
 </resources>

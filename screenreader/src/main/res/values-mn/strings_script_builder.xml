@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">Түүний байгаа мөртэй төстэй мөр бүр</string>
     <string name="script_builder_rule_for_item_choice">Шалгасан зүйлтэй төстэй зүйл бүр</string>
     <string name="script_builder_setting_command">Тушаал</string>
+    <string name="script_builder_recording_item_not_pressed">Дүрмийн зүйлийг дараагүй. Түүнээс өмнөх даралтыг бичээгүй.</string>
+    <string name="script_builder_when_audio_connect">Аудио төхөөрөмж холбогдоход</string>
+    <string name="script_builder_when_audio_disconnect">Аудио төхөөрөмж салахад</string>
+    <string name="script_builder_when_audio_connect_value">Аудио төхөөрөмж холбогдоход: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Аудио төхөөрөмж салахад: %1$s</string>
+    <string name="script_builder_device_name">Төхөөрөмжийн нэр</string>
 </resources>

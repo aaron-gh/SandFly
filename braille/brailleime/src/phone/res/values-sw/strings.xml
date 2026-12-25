@@ -268,4 +268,13 @@
         <item quantity="one">Pendekezo %d la kujaza kiotomatiki</item>
         <item quantity="other">Mapendekezo %d ya kujaza kiotomatiki</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Mapendekezo ya maneno</string>
+    <string name="title_pref_braille_next_word_suggestions">Mapendekezo ya neno linalofuata</string>
+    <string name="title_pref_ignored_edges">Kingo zinazopuuzwa</string>
+    <string name="title_pref_ignored_edge_top">Ukingo wa juu</string>
+    <string name="title_pref_ignored_edge_bottom">Ukingo wa chini</string>
+    <string name="title_pref_ignored_edge_left">Ukingo wa kushoto</string>
+    <string name="title_pref_ignored_edge_right">Ukingo wa kulia</string>
+    <string name="value_ignored_edge_off">Zima</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

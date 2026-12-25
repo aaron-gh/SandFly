@@ -173,4 +173,6 @@
     <string name="bk_gesture_previous_field_suggestion">Osatze automatikoko aurreko iradokizuna</string>
     <string name="bk_gesture_next_field_suggestion">Osatze automatikoko hurrengo iradokizuna</string>
     <string name="bk_gesture_choose_field_suggestion">Aukeratu osatze automatikoko iradokizuna</string>
+    <string name="code_user_facing_name_georgian">Georgiarra</string>
+    <string name="braille_imported_tables_title">Inportatutako taulak</string>
 </resources>

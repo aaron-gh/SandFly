@@ -268,4 +268,13 @@
         <item quantity="one">%d suhestyon sa autocomplete</item>
         <item quantity="other">%d na suhestyon sa autocomplete</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Mga mungkahing salita</string>
+    <string name="title_pref_braille_next_word_suggestions">Mga mungkahi ng susunod na salita</string>
+    <string name="title_pref_ignored_edges">Mga hindi pinapansing gilid</string>
+    <string name="title_pref_ignored_edge_top">Itaas na gilid</string>
+    <string name="title_pref_ignored_edge_bottom">Ibabang gilid</string>
+    <string name="title_pref_ignored_edge_left">Kaliwang gilid</string>
+    <string name="title_pref_ignored_edge_right">Kanang gilid</string>
+    <string name="value_ignored_edge_off">Naka-off</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

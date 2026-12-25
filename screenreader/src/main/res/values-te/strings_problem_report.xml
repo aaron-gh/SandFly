@@ -82,4 +82,10 @@
     <string name="report_notification_reply"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>కి ప్రత్యుత్తరం</string>
     <string name="report_notification_status"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>: <xliff:g id="status" example="Closed, completed">%2$s</xliff:g></string>
     <string name="title_pref_privacy_policy">గోప్యతా పాలసీ</string>
+    <string name="title_pref_share_log">లాగ్‌ను షేర్ చేయండి</string>
+    <string name="share_log_note">లాగ్‌లో స్క్రీన్‌పై ఉన్న టెక్స్ట్, టైప్ చేసిన టెక్స్ట్ ఉండవచ్చు.</string>
+    <string name="share_log_preparing">లాగ్ సిద్ధం అవుతోంది</string>
+    <string name="share_log_failed">లాగ్ షేర్ చేయబడలేదు.</string>
+    <string name="problem_report_missing_title">టైటిల్‌ను ఎంటర్ చేయండి.</string>
+    <string name="problem_report_missing_description">వివరణను ఎంటర్ చేయండి.</string>
 </resources>

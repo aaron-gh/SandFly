@@ -413,4 +413,5 @@
     <string name="notification_stream_notification">জাননীৰ ভলিউম</string>
     <string name="notification_stream_alarm">এলাৰ্ম ভলিউম</string>
     <string name="notification_history_tile_label">অধিসূচনাৰ ইতিহাস</string>
+    <string name="notification_summary_lock_screen_title">স্ক্ৰীন অন হ’লে লক স্ক্ৰীনৰ জাননী পঢ়ক</string>
 </resources>

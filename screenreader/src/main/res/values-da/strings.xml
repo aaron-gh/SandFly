@@ -4392,4 +4392,13 @@
     <string name="title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap">Hold nede i nederste højre fjerdedel, og tryk tre gange på nederste højre hjørne</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise">Hold nede i nederste højre fjerdedel, og drej med uret med to fingre</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise">Hold nede i nederste højre fjerdedel, og drej mod uret med to fingre</string>
+    <string-array name="pref_sandfly_keyboard_braille_presses_entries">
+        <item>Taster samtidig</item>
+        <item>Én tast ad gangen</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_braille_keys_entries">
+        <item>Perkins-layout: F D S J K L</item>
+        <item>Venstre hånd: Q W E A S D</item>
+        <item>Højre hånd: Y U I H J K</item>
+    </string-array>
 </resources>

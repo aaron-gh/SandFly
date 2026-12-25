@@ -89,4 +89,578 @@
   <string name="color_purple">იისფერი</string>
     <string name="granularity_sentence">წინადადებები</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g> emoji</string>
+    <string name="math_role">მათემატიკა</string>
+    <string name="math_squared">%1$s კვადრატში</string>
+    <string name="math_cubed">%1$s კუბში</string>
+    <string name="math_power">%1$s ხარისხად %2$s</string>
+    <string name="math_power_end">%1$s ხარისხად %2$s, ხარისხის დასასრული</string>
+    <string name="math_sub">%1$s ინდექსით %2$s</string>
+    <string name="math_sub_end">%1$s ინდექსით %2$s, ინდექსის დასასრული</string>
+    <string name="math_prime">%1$s შტრიხი</string>
+    <string name="math_double_prime">%1$s ორი შტრიხი</string>
+    <string name="math_triple_prime">%1$s სამი შტრიხი</string>
+    <string name="math_fraction_simple">%1$s გაყოფილი %2$s-ზე</string>
+    <string name="math_fraction">წილადი, მრიცხველი %1$s, მნიშვნელი %2$s, წილადის დასასრული</string>
+    <string name="math_square_root_simple">კვადრატული ფესვი %1$s-დან</string>
+    <string name="math_square_root">კვადრატული ფესვი, %1$s, ფესვის დასასრული</string>
+    <string name="math_cube_root_simple">კუბური ფესვი %1$s-დან</string>
+    <string name="math_cube_root">კუბური ფესვი, %1$s, ფესვის დასასრული</string>
+    <string name="math_root">ფესვი მაჩვენებლით %1$s, %2$s, ფესვის დასასრული</string>
+    <string name="math_absolute_value_simple">მოდული %1$s</string>
+    <string name="math_absolute_value">მოდული, %1$s, მოდულის დასასრული</string>
+    <string name="math_norm">ნორმა, %1$s, ნორმის დასასრული</string>
+    <string name="math_floor">ქვედა მთელი ნაწილი, %1$s, ქვედა მთელი ნაწილის დასასრული</string>
+    <string name="math_ceiling">ზედა მთელი ნაწილი, %1$s, ზედა მთელი ნაწილის დასასრული</string>
+    <string name="math_from_to">%1$s %2$s-დან %3$s-მდე</string>
+    <string name="math_lower_limit">%1$s %2$s-ით</string>
+    <string name="math_upper_limit">%1$s %2$s-მდე</string>
+    <string name="math_limit_as">%1$s, როცა %2$s</string>
+    <string name="math_approaches">მიისწრაფვის</string>
+    <string name="math_bar">%1$s ზედა ხაზით</string>
+    <string name="math_hat">%1$s ქუდით</string>
+    <string name="math_vector">ვექტორი %1$s</string>
+    <string name="math_dot_accent">%1$s წერტილით</string>
+    <string name="math_double_dot_accent">%1$s ორი წერტილით</string>
+    <string name="math_tilde">%1$s ტილდით</string>
+    <string name="math_underlined">%1$s ხაზგასმული</string>
+    <string name="math_with_above">%1$s, ზემოთ %2$s</string>
+    <string name="math_with_below">%1$s, ქვემოთ %2$s</string>
+    <string name="math_function_of">%1$s %2$s-დან</string>
+    <string name="math_capital">დიდი %1$s</string>
+    <string name="math_negative">მინუს</string>
+    <string name="math_matrix">%1$d %2$d-ზე მატრიცა</string>
+    <string name="math_determinant">%1$d %2$d-ზე დეტერმინანტი</string>
+    <string name="math_table">%1$d %2$d-ზე ცხრილი</string>
+    <string name="math_column_matrix">%1$d %2$d-ზე სვეტ-მატრიცა</string>
+    <string name="math_row_matrix">%1$d %2$d-ზე სტრიქონ-მატრიცა</string>
+    <plurals name="math_cases">
+        <item quantity="one">%d შემთხვევა</item>
+        <item quantity="other">%d შემთხვევა</item>
+    </plurals>
+    <string name="math_case">შემთხვევა %1$d</string>
+    <string name="math_if">თუ</string>
+    <string name="math_row">სტრიქონი %1$d</string>
+    <string name="math_column">სვეტი %1$d</string>
+    <string name="math_open_paren">გახსნილი ფრჩხილი</string>
+    <string name="math_close_paren">დახურული ფრჩხილი</string>
+    <string name="math_open_bracket">გახსნილი კვადრატული ფრჩხილი</string>
+    <string name="math_close_bracket">დახურული კვადრატული ფრჩხილი</string>
+    <string name="math_open_brace">გახსნილი ფიგურული ფრჩხილი</string>
+    <string name="math_close_brace">დახურული ფიგურული ფრჩხილი</string>
+    <string name="math_open_angle">გახსნილი კუთხური ფრჩხილი</string>
+    <string name="math_close_angle">დახურული კუთხური ფრჩხილი</string>
+    <string name="math_empty">ცარიელი</string>
+    <string name="math_in">შესვლა: %1$s</string>
+    <string name="math_out_of">გამოსვლა: %1$s</string>
+    <string name="math_end">მათემატიკის დასასრული</string>
+    <string name="math_start">მათემატიკის დასაწყისი</string>
+    <string name="math_zoomed_in">მაქსიმალურად გადიდებულია</string>
+    <string name="math_zoomed_out">მაქსიმალურად დაპატარავებულია</string>
+    <string name="math_numerator">მრიცხველი</string>
+    <string name="math_denominator">მნიშვნელი</string>
+    <string name="math_base">ფუძე</string>
+    <string name="math_exponent">ხარისხის მაჩვენებელი</string>
+    <string name="math_subscript">ქვედა ინდექსი</string>
+    <string name="math_radicand">ფესვქვეშა გამოსახულება</string>
+    <string name="math_index">ფესვის მაჩვენებელი</string>
+    <string name="math_lower_limit_part">ქვედა საზღვარი</string>
+    <string name="math_upper_limit_part">ზედა საზღვარი</string>
+    <string name="math_below">ქვემოთ</string>
+    <string name="math_above">ზემოთ</string>
+    <string name="math_plus">პლუს</string>
+    <string name="math_minus">მინუს</string>
+    <string name="math_times">გამრავლებული</string>
+    <string name="math_divided_by">გაყოფილი</string>
+    <string name="math_plus_or_minus">პლუს-მინუს</string>
+    <string name="math_minus_or_plus">მინუს-პლუს</string>
+    <string name="math_equals">ტოლია</string>
+    <string name="math_not_equal">არ არის ტოლი</string>
+    <string name="math_less_than">ნაკლებია</string>
+    <string name="math_greater_than">მეტია</string>
+    <string name="math_less_or_equal">ნაკლებია ან ტოლი</string>
+    <string name="math_greater_or_equal">მეტია ან ტოლი</string>
+    <string name="math_approximately">დაახლოებით ტოლია</string>
+    <string name="math_identical">იგივურად ტოლია</string>
+    <string name="math_similar">მსგავსია</string>
+    <string name="math_congruent">კონგრუენტულია</string>
+    <string name="math_proportional">პროპორციულია</string>
+    <string name="math_much_less">ბევრად ნაკლებია</string>
+    <string name="math_much_greater">ბევრად მეტია</string>
+    <string name="math_defined_as">განსაზღვრებით ტოლია</string>
+    <string name="math_infinity">უსასრულობა</string>
+    <string name="math_partial">კერძო</string>
+    <string name="math_del">ნაბლა</string>
+    <string name="math_element_of">ეკუთვნის</string>
+    <string name="math_not_element_of">არ ეკუთვნის</string>
+    <string name="math_contains">შეიცავს</string>
+    <string name="math_subset">ქვესიმრავლეა</string>
+    <string name="math_subset_or_equal">ქვესიმრავლეა ან ტოლია</string>
+    <string name="math_superset">ზესიმრავლეა</string>
+    <string name="math_superset_or_equal">ზესიმრავლეა ან ტოლია</string>
+    <string name="math_union">გაერთიანება</string>
+    <string name="math_intersection">თანაკვეთა</string>
+    <string name="math_set_minus">სიმრავლეთა სხვაობა</string>
+    <string name="math_empty_set">ცარიელი სიმრავლე</string>
+    <string name="math_for_all">ყოველი</string>
+    <string name="math_there_exists">არსებობს</string>
+    <string name="math_there_does_not_exist">არ არსებობს</string>
+    <string name="math_not">არა</string>
+    <string name="math_and">და</string>
+    <string name="math_or">ან</string>
+    <string name="math_right_arrow">ისარი მარჯვნივ</string>
+    <string name="math_left_arrow">ისარი მარცხნივ</string>
+    <string name="math_left_right_arrow">ორმხრივი ისარი</string>
+    <string name="math_implies">გამომდინარეობს</string>
+    <string name="math_implied_by">გამომდინარეობს მისგან</string>
+    <string name="math_if_and_only_if">მაშინ და მხოლოდ მაშინ, როცა</string>
+    <string name="math_maps_to">აისახება</string>
+    <string name="math_up_arrow">ისარი ზემოთ</string>
+    <string name="math_down_arrow">ისარი ქვემოთ</string>
+    <string name="math_ellipsis">წერტილი წერტილი წერტილი</string>
+    <string name="math_vertical_ellipsis">ვერტიკალური წერტილები</string>
+    <string name="math_diagonal_ellipsis">დიაგონალური წერტილები</string>
+    <string name="math_composed_with">კომპოზიცია</string>
+    <string name="math_degrees">გრადუსი</string>
+    <string name="math_angle">კუთხე</string>
+    <string name="math_measured_angle">გაზომილი კუთხე</string>
+    <string name="math_perpendicular">მართობულია</string>
+    <string name="math_parallel">პარალელურია</string>
+    <string name="math_triangle">სამკუთხედი</string>
+    <string name="math_divides">ყოფს</string>
+    <string name="math_therefore">მაშასადამე</string>
+    <string name="math_because">რადგან</string>
+    <string name="math_factorial">ფაქტორიალი</string>
+    <string name="math_percent">პროცენტი</string>
+    <string name="math_direct_sum">პირდაპირი ჯამი</string>
+    <string name="math_tensor_product">ტენზორული ნამრავლი</string>
+    <string name="math_slash">გაყოფილი</string>
+    <string name="math_sum">ჯამი</string>
+    <string name="math_product">ნამრავლი</string>
+    <string name="math_coproduct">კონამრავლი</string>
+    <string name="math_integral">ინტეგრალი</string>
+    <string name="math_double_integral">ორმაგი ინტეგრალი</string>
+    <string name="math_triple_integral">სამმაგი ინტეგრალი</string>
+    <string name="math_contour_integral">კონტურული ინტეგრალი</string>
+    <string name="math_big_union">გაერთიანება</string>
+    <string name="math_big_intersection">თანაკვეთა</string>
+    <string name="math_sine">სინუსი</string>
+    <string name="math_cosine">კოსინუსი</string>
+    <string name="math_tangent">ტანგენსი</string>
+    <string name="math_cotangent">კოტანგენსი</string>
+    <string name="math_secant">სეკანსი</string>
+    <string name="math_cosecant">კოსეკანსი</string>
+    <string name="math_arcsine">არკსინუსი</string>
+    <string name="math_arccosine">არკკოსინუსი</string>
+    <string name="math_arctangent">არკტანგენსი</string>
+    <string name="math_hyperbolic_sine">ჰიპერბოლური სინუსი</string>
+    <string name="math_hyperbolic_cosine">ჰიპერბოლური კოსინუსი</string>
+    <string name="math_hyperbolic_tangent">ჰიპერბოლური ტანგენსი</string>
+    <string name="math_hyperbolic_cotangent">ჰიპერბოლური კოტანგენსი</string>
+    <string name="math_log">ლოგარითმი</string>
+    <string name="math_natural_log">ნატურალური ლოგარითმი</string>
+    <string name="math_exponential">ექსპონენტა</string>
+    <string name="math_limit">ზღვარი</string>
+    <string name="math_limit_inferior">ქვედა ზღვარი</string>
+    <string name="math_limit_superior">ზედა ზღვარი</string>
+    <string name="math_maximum">მაქსიმუმი</string>
+    <string name="math_minimum">მინიმუმი</string>
+    <string name="math_supremum">სუპრემუმი</string>
+    <string name="math_infimum">ინფიმუმი</string>
+    <string name="math_determinant_function">დეტერმინანტი</string>
+    <string name="math_dimension">განზომილება</string>
+    <string name="math_kernel">ბირთვი</string>
+    <string name="math_degree_function">ხარისხი</string>
+    <string name="math_gcd">უდიდესი საერთო გამყოფი</string>
+    <string name="math_argument">არგუმენტი</string>
+    <string name="math_probability">ალბათობა</string>
+    <string name="math_modulo">მოდულით</string>
+    <string name="math_alpha">ალფა</string>
+    <string name="math_beta">ბეტა</string>
+    <string name="math_gamma">გამა</string>
+    <string name="math_delta">დელტა</string>
+    <string name="math_epsilon">ეფსილონი</string>
+    <string name="math_zeta">ძეტა</string>
+    <string name="math_eta">ეტა</string>
+    <string name="math_theta">თეტა</string>
+    <string name="math_iota">იოტა</string>
+    <string name="math_kappa">კაპა</string>
+    <string name="math_lambda">ლამბდა</string>
+    <string name="math_mu">მიუ</string>
+    <string name="math_nu">ნიუ</string>
+    <string name="math_xi">ქსი</string>
+    <string name="math_omicron">ომიკრონი</string>
+    <string name="math_pi">პი</string>
+    <string name="math_rho">რო</string>
+    <string name="math_sigma">სიგმა</string>
+    <string name="math_tau">ტაუ</string>
+    <string name="math_upsilon">იფსილონი</string>
+    <string name="math_phi">ფი</string>
+    <string name="math_chi">ხი</string>
+    <string name="math_psi">ფსი</string>
+    <string name="math_omega">ომეგა</string>
+    <string name="math_real_numbers">ნამდვილ რიცხვთა სიმრავლე</string>
+    <string name="math_natural_numbers">ნატურალურ რიცხვთა სიმრავლე</string>
+    <string name="math_integers">მთელ რიცხვთა სიმრავლე</string>
+    <string name="math_rational_numbers">რაციონალურ რიცხვთა სიმრავლე</string>
+    <string name="math_complex_numbers">კომპლექსურ რიცხვთა სიმრავლე</string>
+    <string name="math_script_l">კალიგრაფიული l</string>
+    <string name="math_h_bar">h ხაზით</string>
+    <string name="math_aleph">ალეფი</string>
+    <plurals name="math_unit_m">
+        <item quantity="one">მეტრი</item>
+        <item quantity="other">მეტრი</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="one">სანტიმეტრი</item>
+        <item quantity="other">სანტიმეტრი</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="one">მილიმეტრი</item>
+        <item quantity="other">მილიმეტრი</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="one">კილომეტრი</item>
+        <item quantity="other">კილომეტრი</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="one">მიკრომეტრი</item>
+        <item quantity="other">მიკრომეტრი</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="one">ნანომეტრი</item>
+        <item quantity="other">ნანომეტრი</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="one">წამი</item>
+        <item quantity="other">წამი</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="one">მილიწამი</item>
+        <item quantity="other">მილიწამი</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="one">მიკროწამი</item>
+        <item quantity="other">მიკროწამი</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="one">ნანოწამი</item>
+        <item quantity="other">ნანოწამი</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="one">წუთი</item>
+        <item quantity="other">წუთი</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="one">საათი</item>
+        <item quantity="other">საათი</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="one">გრამი</item>
+        <item quantity="other">გრამი</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="one">კილოგრამი</item>
+        <item quantity="other">კილოგრამი</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="one">მილიგრამი</item>
+        <item quantity="other">მილიგრამი</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="one">მიკროგრამი</item>
+        <item quantity="other">მიკროგრამი</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="one">ნიუტონი</item>
+        <item quantity="other">ნიუტონი</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="one">კილონიუტონი</item>
+        <item quantity="other">კილონიუტონი</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="one">ჯოული</item>
+        <item quantity="other">ჯოული</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="one">კილოჯოული</item>
+        <item quantity="other">კილოჯოული</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="one">მეგაჯოული</item>
+        <item quantity="other">მეგაჯოული</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="one">ვატი</item>
+        <item quantity="other">ვატი</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="one">კილოვატი</item>
+        <item quantity="other">კილოვატი</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="one">მეგავატი</item>
+        <item quantity="other">მეგავატი</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="one">პასკალი</item>
+        <item quantity="other">პასკალი</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="one">კილოპასკალი</item>
+        <item quantity="other">კილოპასკალი</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="one">ჰექტოპასკალი</item>
+        <item quantity="other">ჰექტოპასკალი</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="one">ჰერცი</item>
+        <item quantity="other">ჰერცი</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="one">კილოჰერცი</item>
+        <item quantity="other">კილოჰერცი</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="one">მეგაჰერცი</item>
+        <item quantity="other">მეგაჰერცი</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="one">გიგაჰერცი</item>
+        <item quantity="other">გიგაჰერცი</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="one">ვოლტი</item>
+        <item quantity="other">ვოლტი</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="one">მილივოლტი</item>
+        <item quantity="other">მილივოლტი</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="one">კილოვოლტი</item>
+        <item quantity="other">კილოვოლტი</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="one">ამპერი</item>
+        <item quantity="other">ამპერი</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="one">მილიამპერი</item>
+        <item quantity="other">მილიამპერი</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="one">ომი</item>
+        <item quantity="other">ომი</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="one">კილოომი</item>
+        <item quantity="other">კილოომი</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="one">მეგაომი</item>
+        <item quantity="other">მეგაომი</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="one">კელვინი</item>
+        <item quantity="other">კელვინი</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="one">ცელსიუსის გრადუსი</item>
+        <item quantity="other">ცელსიუსის გრადუსი</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="one">ფარენჰაიტის გრადუსი</item>
+        <item quantity="other">ფარენჰაიტის გრადუსი</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="one">მოლი</item>
+        <item quantity="other">მოლი</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="one">მილიმოლი</item>
+        <item quantity="other">მილიმოლი</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="one">ლიტრი</item>
+        <item quantity="other">ლიტრი</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="one">მილილიტრი</item>
+        <item quantity="other">მილილიტრი</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="one">ელექტრონვოლტი</item>
+        <item quantity="other">ელექტრონვოლტი</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="one">კილოელექტრონვოლტი</item>
+        <item quantity="other">კილოელექტრონვოლტი</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="one">მეგაელექტრონვოლტი</item>
+        <item quantity="other">მეგაელექტრონვოლტი</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="one">კულონი</item>
+        <item quantity="other">კულონი</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="one">ტესლა</item>
+        <item quantity="other">ტესლა</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="one">კანდელა</item>
+        <item quantity="other">კანდელა</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="one">გირვანქა</item>
+        <item quantity="other">გირვანქა</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="one">ფუტი</item>
+        <item quantity="other">ფუტი</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="one">დიუიმი</item>
+        <item quantity="other">დიუიმი</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="one">მილი</item>
+        <item quantity="other">მილი</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="one">კილოვატსაათი</item>
+        <item quantity="other">კილოვატსაათი</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="one">ვატსაათი</item>
+        <item quantity="other">ვატსაათი</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="one">დეციბელი</item>
+        <item quantity="other">დეციბელი</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="one">ატმოსფერო</item>
+        <item quantity="other">ატმოსფერო</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="one">ბარი</item>
+        <item quantity="other">ბარი</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="one">კალორია</item>
+        <item quantity="other">კალორია</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="one">კილოკალორია</item>
+        <item quantity="other">კილოკალორია</item>
+    </plurals>
+    <string name="math_bold">მუქი %1$s</string>
+    <string name="math_script">კალიგრაფიული %1$s</string>
+    <string name="math_fraktur">გოთიკური %1$s</string>
+    <string name="math_dot_product">სკალარულად</string>
+    <string name="math_cross_product">ვექტორულად</string>
+    <string name="math_magnitude">სიგრძე %1$s</string>
+    <string name="math_per">გაყოფილი</string>
+    <string name="math_yields">იძლევა</string>
+    <string name="math_equilibrium">წონასწორობაშია</string>
+    <string name="math_state_aq">წყალხსნარი</string>
+    <string name="math_state_s">მყარი</string>
+    <string name="math_state_l">თხევადი</string>
+    <string name="math_state_g">აირი</string>
+    <string name="math_derivative">%1$s-ის წარმოებული %2$s-ით</string>
+    <string name="math_second_derivative">%1$s-ის მეორე რიგის წარმოებული %2$s-ით</string>
+    <string name="math_partial_derivative">%1$s-ის კერძო წარმოებული %2$s-ით</string>
+    <string name="math_second_partial_derivative">%1$s-ის მეორე რიგის კერძო წარმოებული %2$s-ით</string>
+    <string name="math_derivative_by">%1$s-ით წარმოებული</string>
+    <string name="math_partial_derivative_by">%1$s-ით კერძო წარმოებული</string>
+    <string name="math_bra">ბრა %1$s</string>
+    <string name="math_ket">კეტ %1$s</string>
+    <string name="math_braket">ბრა %1$s კეტ %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, ატომური ნომერი %3$s</string>
+    <string name="seq_alanine">ალანინი</string>
+    <string name="seq_arginine">არგინინი</string>
+    <string name="seq_asparagine">ასპარაგინი</string>
+    <string name="seq_aspartic_acid">ასპარაგინის მჟავა</string>
+    <string name="seq_cysteine">ცისტეინი</string>
+    <string name="seq_glutamic_acid">გლუტამინის მჟავა</string>
+    <string name="seq_glutamine">გლუტამინი</string>
+    <string name="seq_glycine">გლიცინი</string>
+    <string name="seq_histidine">ჰისტიდინი</string>
+    <string name="seq_isoleucine">იზოლეიცინი</string>
+    <string name="seq_leucine">ლეიცინი</string>
+    <string name="seq_lysine">ლიზინი</string>
+    <string name="seq_methionine">მეთიონინი</string>
+    <string name="seq_phenylalanine">ფენილალანინი</string>
+    <string name="seq_proline">პროლინი</string>
+    <string name="seq_serine">სერინი</string>
+    <string name="seq_threonine">ტრეონინი</string>
+    <string name="seq_tryptophan">ტრიპტოფანი</string>
+    <string name="seq_tyrosine">ტიროზინი</string>
+    <string name="seq_valine">ვალინი</string>
+    <string name="seq_stop">სტოპ</string>
+    <string name="seq_dna">დნმ-ის მიმდევრობა</string>
+    <string name="seq_rna">რნმ-ის მიმდევრობა</string>
+    <string name="seq_protein">ცილის მიმდევრობა</string>
+    <string name="seq_gc">GC შემცველობა %1$d პროცენტი</string>
+    <string name="seq_codon">კოდონი %1$d</string>
+    <string name="seq_base">ფუძე %1$d, %2$s</string>
+    <string name="seq_residue">ნაშთი %1$d</string>
+    <string name="seq_end">მიმდევრობის დასასრული</string>
+    <string name="seq_start">მიმდევრობის დასაწყისი</string>
+    <string name="seq_end_of_codon">კოდონის დასასრული</string>
+    <string name="seq_start_of_codon">კოდონის დასაწყისი</string>
+    <plurals name="seq_bases">
+        <item quantity="one">%d ფუძე</item>
+        <item quantity="other">%d ფუძე</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="one">%d კოდონი</item>
+        <item quantity="other">%d კოდონი</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="one">%d ნაშთი</item>
+        <item quantity="other">%d ნაშთი</item>
+    </plurals>
+    <string name="chart_bar">სვეტოვანი დიაგრამა</string>
+    <string name="chart_line">ხაზოვანი დიაგრამა</string>
+    <string name="chart_pie">წრიული დიაგრამა</string>
+    <string name="chart_scatter">წერტილოვანი დიაგრამა</string>
+    <string name="chart_chart">დიაგრამა</string>
+    <string name="chart_unnamed_series">სერია</string>
+    <string name="chart_largest">უდიდესი %1$s, %2$d პროცენტი</string>
+    <string name="chart_lowest">ყველაზე დაბალი %1$s, %2$s</string>
+    <string name="chart_highest">ყველაზე მაღალი %1$s, %2$s</string>
+    <string name="chart_trend_rising">ზრდადი</string>
+    <string name="chart_trend_falling">კლებადი</string>
+    <string name="chart_trend_flat">მკაფიო ტენდენციის გარეშე</string>
+    <string name="chart_percent">%1$d პროცენტი</string>
+    <string name="chart_up">მატება %1$s</string>
+    <string name="chart_down">კლება %1$s</string>
+    <string name="chart_end">სერიის დასასრული</string>
+    <string name="chart_start">სერიის დასაწყისი</string>
+    <string name="chart_one_series">ერთადერთი სერია</string>
+    <string name="chart_last_series">ბოლო სერია</string>
+    <string name="chart_first_series">პირველი სერია</string>
+    <string name="chart_series">სერია %1$d / %2$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="one">%d სერია</item>
+        <item quantity="other">%d სერია</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="one">%d სვეტი</item>
+        <item quantity="other">%d სვეტი</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="one">%d სექტორი</item>
+        <item quantity="other">%d სექტორი</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="one">%d წერტილი</item>
+        <item quantity="other">%d წერტილი</item>
+    </plurals>
+    <string name="chart_point_of">წერტილი %1$d / %2$d</string>
 </resources>

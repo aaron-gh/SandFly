@@ -4381,4 +4381,13 @@
     <string name="title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap">오른쪽 아래 4분의 1에서 길게 누른 후 오른쪽 아래 모서리 세 번 탭</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise">오른쪽 아래 4분의 1에서 길게 누른 후 두 손가락으로 시계 방향으로 회전</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise">오른쪽 아래 4분의 1에서 길게 누른 후 두 손가락으로 시계 반대 방향으로 회전</string>
+    <string-array name="pref_sandfly_keyboard_braille_presses_entries">
+        <item>키 동시에 누르기</item>
+        <item>키 하나씩 누르기</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_braille_keys_entries">
+        <item>퍼킨스 배열: F D S J K L</item>
+        <item>왼손: Q W E A S D</item>
+        <item>오른손: Y U I H J K</item>
+    </string-array>
 </resources>

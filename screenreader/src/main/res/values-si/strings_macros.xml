@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">තිරයේ ඇති ලැයිස්තුව</string>
     <string name="macro_insert_value">අගය ඇතුළත් කරන්න</string>
     <string name="macro_value_clipboard">පසුරු පුවරුව</string>
+    <string name="macro_do_ask_ai">AI ගෙන් අසන්න</string>
+    <string name="macro_add_folder">ෆෝල්ඩරයක් එක් කරන්න</string>
+    <string name="macro_folders">ෆෝල්ඩර</string>
+    <string name="macro_folder">ෆෝල්ඩරය</string>
+    <string name="macro_no_folder">ෆෝල්ඩරයක් නැත</string>
+    <string name="macro_delete_folder">ෆෝල්ඩරය මකන්න</string>
+    <string name="macro_folder_menu_show_as">මෙනුව පෙන්වන ආකාරය</string>
+    <string name="macro_delete_folder_confirm"><xliff:g id="name" example="Messages">%1$s</xliff:g> ෆෝල්ඩරය මකන්නද? එහි මැක්‍රෝ එයින් පිටතට ගෙන යනු ලැබේ.</string>
+    <string name="macro_silent_stop">හමු නොවීය හෝ කාලය ඉකුත් විය විට නිහඬව නවත්වන්න</string>
+    <string name="macro_folders_full">එක් කළේ නැත: ෆෝල්ඩර <xliff:g id="count" example="1000">%1$d</xliff:g> ක් ඇත</string>
+    <string name="macro_folder_command">මැක්‍රෝ ෆෝල්ඩරය <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">මැක්‍රෝ ෆෝල්ඩරය <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">ශ්‍රව්‍ය උපාංගයක් සම්බන්ධ වන විට ධාවනය කරන්න</string>
+    <string name="macro_on_disconnect">ශ්‍රව්‍ය උපාංගයක් විසන්ධි වන විට ධාවනය කරන්න</string>
+    <string name="macro_value_audio">සම්බන්ධ ශ්‍රව්‍ය උපාංග</string>
 </resources>

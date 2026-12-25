@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">તે જે પંક્તિમાં છે તેના જેવી દરેક પંક્તિ</string>
     <string name="script_builder_rule_for_item_choice">નિરીક્ષણ કરેલી આઇટમ જેવી દરેક આઇટમ</string>
     <string name="script_builder_setting_command">આદેશ</string>
+    <string name="script_builder_recording_item_not_pressed">નિયમની આઇટમ દબાવવામાં આવી નથી. તેની પહેલાંનાં દબાણ રેકોર્ડ થતાં નથી.</string>
+    <string name="script_builder_when_audio_connect">ઑડિયો ડિવાઇસ કનેક્ટ થાય ત્યારે</string>
+    <string name="script_builder_when_audio_disconnect">ઑડિયો ડિવાઇસ ડિસ્કનેક્ટ થાય ત્યારે</string>
+    <string name="script_builder_when_audio_connect_value">ઑડિયો ડિવાઇસ કનેક્ટ થાય ત્યારે: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">ઑડિયો ડિવાઇસ ડિસ્કનેક્ટ થાય ત્યારે: %1$s</string>
+    <string name="script_builder_device_name">ડિવાઇસનું નામ</string>
 </resources>

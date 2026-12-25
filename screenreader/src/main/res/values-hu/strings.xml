@@ -4401,4 +4401,13 @@
     <string name="title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap">Tartás a jobb alsó negyedben, majd tripla koppintás a jobb alsó sarokra</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise">Tartás a jobb alsó negyedben, majd forgatás az óramutató járásával megegyező irányba két ujjal</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise">Tartás a jobb alsó negyedben, majd forgatás az óramutató járásával ellentétes irányba két ujjal</string>
+    <string-array name="pref_sandfly_keyboard_braille_presses_entries">
+        <item>Billentyűk együtt</item>
+        <item>Egyszerre egy billentyű</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_braille_keys_entries">
+        <item>Perkins-kiosztás: F D S J K L</item>
+        <item>Bal kéz: Q W E A S D</item>
+        <item>Jobb kéz: Y U I H J K</item>
+    </string-array>
 </resources>

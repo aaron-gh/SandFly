@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">Jokainen samanlainen rivi kuin sen rivi</string>
     <string name="script_builder_rule_for_item_choice">Jokainen tarkastellun kohteen kaltainen kohde</string>
     <string name="script_builder_setting_command">Komento</string>
+    <string name="script_builder_recording_item_not_pressed">Säännön kohdetta ei painettu. Sitä edeltäviä painalluksia ei nauhoiteta.</string>
+    <string name="script_builder_when_audio_connect">Kun äänilaite yhdistetään</string>
+    <string name="script_builder_when_audio_disconnect">Kun äänilaitteen yhteys katkeaa</string>
+    <string name="script_builder_when_audio_connect_value">Kun äänilaite yhdistetään: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Kun äänilaitteen yhteys katkeaa: %1$s</string>
+    <string name="script_builder_device_name">Laitteen nimi</string>
 </resources>

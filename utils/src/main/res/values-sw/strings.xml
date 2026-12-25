@@ -89,4 +89,578 @@
   <string name="color_purple">zambarau</string>
     <string name="granularity_sentence">Sentensi</string>
     <string name="template_emoji_name_suffix">Emoji ya <xliff:g id="name" example="grinning face">%1$s</xliff:g></string>
+    <string name="math_role">hisabati</string>
+    <string name="math_squared">%1$s kipeo cha pili</string>
+    <string name="math_cubed">%1$s kipeo cha tatu</string>
+    <string name="math_power">%1$s kipeo %2$s</string>
+    <string name="math_power_end">%1$s kipeo %2$s, mwisho wa kipeo</string>
+    <string name="math_sub">%1$s chini %2$s</string>
+    <string name="math_sub_end">%1$s chini %2$s, mwisho wa chini</string>
+    <string name="math_prime">%1$s dashi</string>
+    <string name="math_double_prime">%1$s dashi mbili</string>
+    <string name="math_triple_prime">%1$s dashi tatu</string>
+    <string name="math_fraction_simple">%1$s juu ya %2$s</string>
+    <string name="math_fraction">sehemu %1$s juu ya %2$s, mwisho wa sehemu</string>
+    <string name="math_square_root_simple">kipeuo cha pili cha %1$s</string>
+    <string name="math_square_root">kipeuo cha pili cha %1$s, mwisho wa kipeuo</string>
+    <string name="math_cube_root_simple">kipeuo cha tatu cha %1$s</string>
+    <string name="math_cube_root">kipeuo cha tatu cha %1$s, mwisho wa kipeuo</string>
+    <string name="math_root">kipeuo chenye kielezo %1$s cha %2$s, mwisho wa kipeuo</string>
+    <string name="math_absolute_value_simple">thamani kamili ya %1$s</string>
+    <string name="math_absolute_value">thamani kamili ya %1$s, mwisho wa thamani kamili</string>
+    <string name="math_norm">nomu ya %1$s, mwisho wa nomu</string>
+    <string name="math_floor">sakafu ya %1$s, mwisho wa sakafu</string>
+    <string name="math_ceiling">dari ya %1$s, mwisho wa dari</string>
+    <string name="math_from_to">%1$s kutoka %2$s hadi %3$s</string>
+    <string name="math_lower_limit">%1$s kwa %2$s</string>
+    <string name="math_upper_limit">%1$s hadi %2$s</string>
+    <string name="math_limit_as">%1$s wakati %2$s</string>
+    <string name="math_approaches">inakaribia</string>
+    <string name="math_bar">%1$s baa</string>
+    <string name="math_hat">%1$s kofia</string>
+    <string name="math_vector">vekta %1$s</string>
+    <string name="math_dot_accent">%1$s nukta</string>
+    <string name="math_double_dot_accent">%1$s nukta mbili</string>
+    <string name="math_tilde">%1$s tilde</string>
+    <string name="math_underlined">%1$s iliyopigiwa mstari</string>
+    <string name="math_with_above">%1$s ikiwa na %2$s juu</string>
+    <string name="math_with_below">%1$s ikiwa na %2$s chini</string>
+    <string name="math_function_of">%1$s ya %2$s</string>
+    <string name="math_capital">%1$s kubwa</string>
+    <string name="math_negative">hasi</string>
+    <string name="math_matrix">matriki ya %1$d kwa %2$d</string>
+    <string name="math_determinant">detaminanti ya %1$d kwa %2$d</string>
+    <string name="math_table">jedwali la %1$d kwa %2$d</string>
+    <string name="math_column_matrix">matriki safu wima ya %1$d kwa %2$d</string>
+    <string name="math_row_matrix">matriki safu mlalo ya %1$d kwa %2$d</string>
+    <plurals name="math_cases">
+        <item quantity="one">hali %d</item>
+        <item quantity="other">hali %d</item>
+    </plurals>
+    <string name="math_case">hali %1$d</string>
+    <string name="math_if">ikiwa</string>
+    <string name="math_row">safu mlalo %1$d</string>
+    <string name="math_column">safu wima %1$d</string>
+    <string name="math_open_paren">fungua mabano</string>
+    <string name="math_close_paren">funga mabano</string>
+    <string name="math_open_bracket">fungua mabano ya mraba</string>
+    <string name="math_close_bracket">funga mabano ya mraba</string>
+    <string name="math_open_brace">fungua mabano yaliyopindwa</string>
+    <string name="math_close_brace">funga mabano yaliyopindwa</string>
+    <string name="math_open_angle">fungua mabano ya pembe</string>
+    <string name="math_close_angle">funga mabano ya pembe</string>
+    <string name="math_empty">tupu</string>
+    <string name="math_in">katika %1$s</string>
+    <string name="math_out_of">nje ya %1$s</string>
+    <string name="math_end">mwisho wa hisabati</string>
+    <string name="math_start">mwanzo wa hisabati</string>
+    <string name="math_zoomed_in">umekuza hadi mwisho</string>
+    <string name="math_zoomed_out">umepunguza hadi mwisho</string>
+    <string name="math_numerator">kiasi</string>
+    <string name="math_denominator">kigawe</string>
+    <string name="math_base">msingi</string>
+    <string name="math_exponent">kipeo</string>
+    <string name="math_subscript">kipachiko cha chini</string>
+    <string name="math_radicand">kipeuliwa</string>
+    <string name="math_index">kielezo</string>
+    <string name="math_lower_limit_part">kikomo cha chini</string>
+    <string name="math_upper_limit_part">kikomo cha juu</string>
+    <string name="math_below">chini</string>
+    <string name="math_above">juu</string>
+    <string name="math_plus">jumlisha</string>
+    <string name="math_minus">toa</string>
+    <string name="math_times">zidisha</string>
+    <string name="math_divided_by">gawanya kwa</string>
+    <string name="math_plus_or_minus">jumlisha au toa</string>
+    <string name="math_minus_or_plus">toa au jumlisha</string>
+    <string name="math_equals">ni sawa na</string>
+    <string name="math_not_equal">si sawa na</string>
+    <string name="math_less_than">ni ndogo kuliko</string>
+    <string name="math_greater_than">ni kubwa kuliko</string>
+    <string name="math_less_or_equal">ni ndogo kuliko au sawa na</string>
+    <string name="math_greater_or_equal">ni kubwa kuliko au sawa na</string>
+    <string name="math_approximately">takriban sawa na</string>
+    <string name="math_identical">inafanana kikamilifu na</string>
+    <string name="math_similar">inafanana na</string>
+    <string name="math_congruent">inalingana na</string>
+    <string name="math_proportional">inawiana na</string>
+    <string name="math_much_less">ni ndogo sana kuliko</string>
+    <string name="math_much_greater">ni kubwa sana kuliko</string>
+    <string name="math_defined_as">inafafanuliwa kama</string>
+    <string name="math_infinity">infiniti</string>
+    <string name="math_partial">parshiali</string>
+    <string name="math_del">del</string>
+    <string name="math_element_of">ni kipengele cha</string>
+    <string name="math_not_element_of">si kipengele cha</string>
+    <string name="math_contains">ina</string>
+    <string name="math_subset">seti ndogo ya</string>
+    <string name="math_subset_or_equal">seti ndogo ya au sawa na</string>
+    <string name="math_superset">seti kuu ya</string>
+    <string name="math_superset_or_equal">seti kuu ya au sawa na</string>
+    <string name="math_union">muungano</string>
+    <string name="math_intersection">mwingiliano</string>
+    <string name="math_set_minus">seti toa</string>
+    <string name="math_empty_set">seti tupu</string>
+    <string name="math_for_all">kwa kila</string>
+    <string name="math_there_exists">kuna</string>
+    <string name="math_there_does_not_exist">hakuna</string>
+    <string name="math_not">si</string>
+    <string name="math_and">na</string>
+    <string name="math_or">au</string>
+    <string name="math_right_arrow">kishale cha kulia</string>
+    <string name="math_left_arrow">kishale cha kushoto</string>
+    <string name="math_left_right_arrow">kishale cha kushoto na kulia</string>
+    <string name="math_implies">inamaanisha</string>
+    <string name="math_implied_by">inamaanishwa na</string>
+    <string name="math_if_and_only_if">ikiwa na tu ikiwa</string>
+    <string name="math_maps_to">inapeleka kwa</string>
+    <string name="math_up_arrow">kishale cha juu</string>
+    <string name="math_down_arrow">kishale cha chini</string>
+    <string name="math_ellipsis">nukta nukta nukta</string>
+    <string name="math_vertical_ellipsis">nukta wima</string>
+    <string name="math_diagonal_ellipsis">nukta za mshazari</string>
+    <string name="math_composed_with">ikifuatana na</string>
+    <string name="math_degrees">digrii</string>
+    <string name="math_angle">pembe</string>
+    <string name="math_measured_angle">pembe iliyopimwa</string>
+    <string name="math_perpendicular">ni wima kwa</string>
+    <string name="math_parallel">sambamba na</string>
+    <string name="math_triangle">pembetatu</string>
+    <string name="math_divides">inagawanya</string>
+    <string name="math_therefore">kwa hiyo</string>
+    <string name="math_because">kwa sababu</string>
+    <string name="math_factorial">faktoria</string>
+    <string name="math_percent">asilimia</string>
+    <string name="math_direct_sum">jumla ya moja kwa moja</string>
+    <string name="math_tensor_product">zao la tensa</string>
+    <string name="math_slash">juu ya</string>
+    <string name="math_sum">jumla</string>
+    <string name="math_product">zao</string>
+    <string name="math_coproduct">kozao</string>
+    <string name="math_integral">kamilisho</string>
+    <string name="math_double_integral">kamilisho mara mbili</string>
+    <string name="math_triple_integral">kamilisho mara tatu</string>
+    <string name="math_contour_integral">kamilisho ya kontua</string>
+    <string name="math_big_union">muungano</string>
+    <string name="math_big_intersection">mwingiliano</string>
+    <string name="math_sine">sini</string>
+    <string name="math_cosine">kosini</string>
+    <string name="math_tangent">tanjenti</string>
+    <string name="math_cotangent">kotanjenti</string>
+    <string name="math_secant">sekanti</string>
+    <string name="math_cosecant">kosekanti</string>
+    <string name="math_arcsine">sini kinyume</string>
+    <string name="math_arccosine">kosini kinyume</string>
+    <string name="math_arctangent">tanjenti kinyume</string>
+    <string name="math_hyperbolic_sine">sini hipaboliki</string>
+    <string name="math_hyperbolic_cosine">kosini hipaboliki</string>
+    <string name="math_hyperbolic_tangent">tanjenti hipaboliki</string>
+    <string name="math_hyperbolic_cotangent">kotanjenti hipaboliki</string>
+    <string name="math_log">logi</string>
+    <string name="math_natural_log">logi asilia</string>
+    <string name="math_exponential">exp</string>
+    <string name="math_limit">limiti</string>
+    <string name="math_limit_inferior">limiti ya chini</string>
+    <string name="math_limit_superior">limiti ya juu</string>
+    <string name="math_maximum">upeo</string>
+    <string name="math_minimum">kima cha chini</string>
+    <string name="math_supremum">supremamu</string>
+    <string name="math_infimum">infimamu</string>
+    <string name="math_determinant_function">detaminanti</string>
+    <string name="math_dimension">kipimo</string>
+    <string name="math_kernel">kerneli</string>
+    <string name="math_degree_function">daraja</string>
+    <string name="math_gcd">kigawo kikuu cha shirika</string>
+    <string name="math_argument">hoja</string>
+    <string name="math_probability">uwezekano</string>
+    <string name="math_modulo">modulo</string>
+    <string name="math_alpha">alfa</string>
+    <string name="math_beta">beta</string>
+    <string name="math_gamma">gama</string>
+    <string name="math_delta">delta</string>
+    <string name="math_epsilon">epsiloni</string>
+    <string name="math_zeta">zeta</string>
+    <string name="math_eta">eta</string>
+    <string name="math_theta">theta</string>
+    <string name="math_iota">iota</string>
+    <string name="math_kappa">kapa</string>
+    <string name="math_lambda">lambda</string>
+    <string name="math_mu">mu</string>
+    <string name="math_nu">nu</string>
+    <string name="math_xi">ksi</string>
+    <string name="math_omicron">omikroni</string>
+    <string name="math_pi">pi</string>
+    <string name="math_rho">ro</string>
+    <string name="math_sigma">sigma</string>
+    <string name="math_tau">tau</string>
+    <string name="math_upsilon">upsiloni</string>
+    <string name="math_phi">fi</string>
+    <string name="math_chi">kai</string>
+    <string name="math_psi">psi</string>
+    <string name="math_omega">omega</string>
+    <string name="math_real_numbers">namba halisi</string>
+    <string name="math_natural_numbers">namba asilia</string>
+    <string name="math_integers">namba kamili</string>
+    <string name="math_rational_numbers">namba wiano</string>
+    <string name="math_complex_numbers">namba changamano</string>
+    <string name="math_script_l">l ya mwandiko</string>
+    <string name="math_h_bar">h baa</string>
+    <string name="math_aleph">alefu</string>
+    <plurals name="math_unit_m">
+        <item quantity="one">mita</item>
+        <item quantity="other">mita</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="one">sentimita</item>
+        <item quantity="other">sentimita</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="one">milimita</item>
+        <item quantity="other">milimita</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="one">kilomita</item>
+        <item quantity="other">kilomita</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="one">mikromita</item>
+        <item quantity="other">mikromita</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="one">nanomita</item>
+        <item quantity="other">nanomita</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="one">sekunde</item>
+        <item quantity="other">sekunde</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="one">milisekunde</item>
+        <item quantity="other">milisekunde</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="one">mikrosekunde</item>
+        <item quantity="other">mikrosekunde</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="one">nanosekunde</item>
+        <item quantity="other">nanosekunde</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="one">dakika</item>
+        <item quantity="other">dakika</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="one">saa</item>
+        <item quantity="other">saa</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="one">gramu</item>
+        <item quantity="other">gramu</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="one">kilogramu</item>
+        <item quantity="other">kilogramu</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="one">miligramu</item>
+        <item quantity="other">miligramu</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="one">mikrogramu</item>
+        <item quantity="other">mikrogramu</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="one">newtoni</item>
+        <item quantity="other">newtoni</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="one">kilonewtoni</item>
+        <item quantity="other">kilonewtoni</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="one">jouli</item>
+        <item quantity="other">jouli</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="one">kilojouli</item>
+        <item quantity="other">kilojouli</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="one">megajouli</item>
+        <item quantity="other">megajouli</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="one">wati</item>
+        <item quantity="other">wati</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="one">kilowati</item>
+        <item quantity="other">kilowati</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="one">megawati</item>
+        <item quantity="other">megawati</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="one">paskali</item>
+        <item quantity="other">paskali</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="one">kilopaskali</item>
+        <item quantity="other">kilopaskali</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="one">hektopaskali</item>
+        <item quantity="other">hektopaskali</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="one">hezi</item>
+        <item quantity="other">hezi</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="one">kilohezi</item>
+        <item quantity="other">kilohezi</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="one">megahezi</item>
+        <item quantity="other">megahezi</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="one">gigahezi</item>
+        <item quantity="other">gigahezi</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="one">volti</item>
+        <item quantity="other">volti</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="one">milivolti</item>
+        <item quantity="other">milivolti</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="one">kilovolti</item>
+        <item quantity="other">kilovolti</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="one">ampea</item>
+        <item quantity="other">ampea</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="one">miliampea</item>
+        <item quantity="other">miliampea</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="one">ohmu</item>
+        <item quantity="other">ohmu</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="one">kiloohmu</item>
+        <item quantity="other">kiloohmu</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="one">megaohmu</item>
+        <item quantity="other">megaohmu</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="one">kelvini</item>
+        <item quantity="other">kelvini</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="one">digrii Selsiasi</item>
+        <item quantity="other">digrii Selsiasi</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="one">digrii Farenhaiti</item>
+        <item quantity="other">digrii Farenhaiti</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="one">moli</item>
+        <item quantity="other">moli</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="one">milimoli</item>
+        <item quantity="other">milimoli</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="one">lita</item>
+        <item quantity="other">lita</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="one">mililita</item>
+        <item quantity="other">mililita</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="one">elektronivolti</item>
+        <item quantity="other">elektronivolti</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="one">kiloelektronivolti</item>
+        <item quantity="other">kiloelektronivolti</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="one">megaelektronivolti</item>
+        <item quantity="other">megaelektronivolti</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="one">kulombu</item>
+        <item quantity="other">kulombu</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="one">tesla</item>
+        <item quantity="other">tesla</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="one">kandela</item>
+        <item quantity="other">kandela</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="one">ratili</item>
+        <item quantity="other">ratili</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="one">futi</item>
+        <item quantity="other">futi</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="one">inchi</item>
+        <item quantity="other">inchi</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="one">maili</item>
+        <item quantity="other">maili</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="one">kilowati saa</item>
+        <item quantity="other">kilowati saa</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="one">wati saa</item>
+        <item quantity="other">wati saa</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="one">desibeli</item>
+        <item quantity="other">desibeli</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="one">angahewa</item>
+        <item quantity="other">angahewa</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="one">bar</item>
+        <item quantity="other">bar</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="one">kalori</item>
+        <item quantity="other">kalori</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="one">kilokalori</item>
+        <item quantity="other">kilokalori</item>
+    </plurals>
+    <string name="math_bold">%1$s nzito</string>
+    <string name="math_script">%1$s ya mwandiko</string>
+    <string name="math_fraktur">%1$s fraktur</string>
+    <string name="math_dot_product">nukta</string>
+    <string name="math_cross_product">msalaba</string>
+    <string name="math_magnitude">ukubwa wa %1$s</string>
+    <string name="math_per">kwa</string>
+    <string name="math_yields">hutoa</string>
+    <string name="math_equilibrium">iko katika msawazo na</string>
+    <string name="math_state_aq">myeyusho</string>
+    <string name="math_state_s">yabisi</string>
+    <string name="math_state_l">kimiminika</string>
+    <string name="math_state_g">gesi</string>
+    <string name="math_derivative">kinyambuo cha %1$s kuhusiana na %2$s</string>
+    <string name="math_second_derivative">kinyambuo cha pili cha %1$s kuhusiana na %2$s</string>
+    <string name="math_partial_derivative">kinyambuo parshiali cha %1$s kuhusiana na %2$s</string>
+    <string name="math_second_partial_derivative">kinyambuo parshiali cha pili cha %1$s kuhusiana na %2$s</string>
+    <string name="math_derivative_by">kinyambuo kuhusiana na %1$s cha</string>
+    <string name="math_partial_derivative_by">kinyambuo parshiali kuhusiana na %1$s cha</string>
+    <string name="math_bra">bra %1$s</string>
+    <string name="math_ket">ket %1$s</string>
+    <string name="math_braket">bra %1$s ket %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, namba ya atomiki %3$s</string>
+    <string name="seq_alanine">alanini</string>
+    <string name="seq_arginine">arijinini</string>
+    <string name="seq_asparagine">asparajini</string>
+    <string name="seq_aspartic_acid">asidi asparitiki</string>
+    <string name="seq_cysteine">sisteini</string>
+    <string name="seq_glutamic_acid">asidi glutamiki</string>
+    <string name="seq_glutamine">glutamini</string>
+    <string name="seq_glycine">glisini</string>
+    <string name="seq_histidine">histidini</string>
+    <string name="seq_isoleucine">isolusini</string>
+    <string name="seq_leucine">lusini</string>
+    <string name="seq_lysine">lisini</string>
+    <string name="seq_methionine">methionini</string>
+    <string name="seq_phenylalanine">fenilalanini</string>
+    <string name="seq_proline">prolini</string>
+    <string name="seq_serine">serini</string>
+    <string name="seq_threonine">threonini</string>
+    <string name="seq_tryptophan">triptofani</string>
+    <string name="seq_tyrosine">tirosini</string>
+    <string name="seq_valine">valini</string>
+    <string name="seq_stop">simama</string>
+    <string name="seq_dna">mfuatano wa DNA</string>
+    <string name="seq_rna">mfuatano wa RNA</string>
+    <string name="seq_protein">mfuatano wa protini</string>
+    <string name="seq_gc">kiwango cha GC asilimia %1$d</string>
+    <string name="seq_codon">kodoni %1$d</string>
+    <string name="seq_base">besi %1$d, %2$s</string>
+    <string name="seq_residue">mabaki %1$d</string>
+    <string name="seq_end">mwisho wa mfuatano</string>
+    <string name="seq_start">mwanzo wa mfuatano</string>
+    <string name="seq_end_of_codon">mwisho wa kodoni</string>
+    <string name="seq_start_of_codon">mwanzo wa kodoni</string>
+    <plurals name="seq_bases">
+        <item quantity="one">besi %d</item>
+        <item quantity="other">besi %d</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="one">kodoni %d</item>
+        <item quantity="other">kodoni %d</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="one">mabaki %d</item>
+        <item quantity="other">mabaki %d</item>
+    </plurals>
+    <string name="chart_bar">chati ya pau</string>
+    <string name="chart_line">chati ya mstari</string>
+    <string name="chart_pie">chati ya duara</string>
+    <string name="chart_scatter">chati ya mtawanyiko</string>
+    <string name="chart_chart">chati</string>
+    <string name="chart_unnamed_series">mfululizo</string>
+    <string name="chart_largest">kubwa zaidi %1$s, asilimia %2$d</string>
+    <string name="chart_lowest">chini zaidi %1$s, %2$s</string>
+    <string name="chart_highest">juu zaidi %1$s, %2$s</string>
+    <string name="chart_trend_rising">inapanda</string>
+    <string name="chart_trend_falling">inashuka</string>
+    <string name="chart_trend_flat">hakuna mwelekeo wazi</string>
+    <string name="chart_percent">asilimia %1$d</string>
+    <string name="chart_up">juu %1$s</string>
+    <string name="chart_down">chini %1$s</string>
+    <string name="chart_end">mwisho wa mfululizo</string>
+    <string name="chart_start">mwanzo wa mfululizo</string>
+    <string name="chart_one_series">mfululizo pekee</string>
+    <string name="chart_last_series">mfululizo wa mwisho</string>
+    <string name="chart_first_series">mfululizo wa kwanza</string>
+    <string name="chart_series">mfululizo %1$d kati ya %2$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="one">mfululizo %d</item>
+        <item quantity="other">mifululizo %d</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="one">pau %d</item>
+        <item quantity="other">pau %d</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="one">kipande %d</item>
+        <item quantity="other">vipande %d</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="one">pointi %d</item>
+        <item quantity="other">pointi %d</item>
+    </plurals>
+    <string name="chart_point_of">pointi %1$d kati ya %2$d</string>
 </resources>

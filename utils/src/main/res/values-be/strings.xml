@@ -89,4 +89,720 @@
   <string name="color_purple">фіялетавы</string>
     <string name="granularity_sentence">Сказы</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g>, эмодзі</string>
+    <string name="math_role">матэматыка</string>
+    <string name="math_squared">%1$s у квадраце</string>
+    <string name="math_cubed">%1$s у кубе</string>
+    <string name="math_power">%1$s у ступені %2$s</string>
+    <string name="math_power_end">%1$s у ступені %2$s, канец ступені</string>
+    <string name="math_sub">%1$s з індэксам %2$s</string>
+    <string name="math_sub_end">%1$s з індэксам %2$s, канец індэкса</string>
+    <string name="math_prime">%1$s штрых</string>
+    <string name="math_double_prime">%1$s два штрыхі</string>
+    <string name="math_triple_prime">%1$s тры штрыхі</string>
+    <string name="math_fraction_simple">%1$s падзяліць на %2$s</string>
+    <string name="math_fraction">дроб %1$s падзяліць на %2$s, канец дробу</string>
+    <string name="math_square_root_simple">квадратны корань з %1$s</string>
+    <string name="math_square_root">квадратны корань з %1$s, канец кораня</string>
+    <string name="math_cube_root_simple">кубічны корань з %1$s</string>
+    <string name="math_cube_root">кубічны корань з %1$s, канец кораня</string>
+    <string name="math_root">корань ступені %1$s з %2$s, канец кораня</string>
+    <string name="math_absolute_value_simple">модуль %1$s</string>
+    <string name="math_absolute_value">модуль %1$s, канец модуля</string>
+    <string name="math_norm">норма %1$s, канец нормы</string>
+    <string name="math_floor">ніжняя цэлая частка %1$s, канец ніжняй цэлай часткі</string>
+    <string name="math_ceiling">верхняя цэлая частка %1$s, канец верхняй цэлай часткі</string>
+    <string name="math_from_to">%1$s ад %2$s да %3$s</string>
+    <string name="math_lower_limit">%1$s па %2$s</string>
+    <string name="math_upper_limit">%1$s да %2$s</string>
+    <string name="math_limit_as">%1$s, калі %2$s</string>
+    <string name="math_approaches">імкнецца да</string>
+    <string name="math_bar">%1$s з рыскай зверху</string>
+    <string name="math_hat">%1$s з шапачкай</string>
+    <string name="math_vector">вектар %1$s</string>
+    <string name="math_dot_accent">%1$s з кропкай зверху</string>
+    <string name="math_double_dot_accent">%1$s з дзвюма кропкамі зверху</string>
+    <string name="math_tilde">%1$s з тыльдай</string>
+    <string name="math_underlined">%1$s з падкрэсліваннем</string>
+    <string name="math_with_above">%1$s, зверху %2$s</string>
+    <string name="math_with_below">%1$s, знізу %2$s</string>
+    <string name="math_function_of">%1$s ад %2$s</string>
+    <string name="math_capital">вялікая %1$s</string>
+    <string name="math_negative">мінус</string>
+    <string name="math_matrix">матрыца %1$d на %2$d</string>
+    <string name="math_determinant">вызначнік %1$d на %2$d</string>
+    <string name="math_table">табліца %1$d на %2$d</string>
+    <string name="math_column_matrix">матрыца-слупок %1$d на %2$d</string>
+    <string name="math_row_matrix">матрыца-радок %1$d на %2$d</string>
+    <plurals name="math_cases">
+        <item quantity="one">%d выпадак</item>
+        <item quantity="few">%d выпадкі</item>
+        <item quantity="many">%d выпадкаў</item>
+        <item quantity="other">%d выпадку</item>
+    </plurals>
+    <string name="math_case">выпадак %1$d</string>
+    <string name="math_if">калі</string>
+    <string name="math_row">радок %1$d</string>
+    <string name="math_column">слупок %1$d</string>
+    <string name="math_open_paren">адкрывальная круглая дужка</string>
+    <string name="math_close_paren">закрывальная круглая дужка</string>
+    <string name="math_open_bracket">адкрывальная квадратная дужка</string>
+    <string name="math_close_bracket">закрывальная квадратная дужка</string>
+    <string name="math_open_brace">адкрывальная фігурная дужка</string>
+    <string name="math_close_brace">закрывальная фігурная дужка</string>
+    <string name="math_open_angle">адкрывальная вуглавая дужка</string>
+    <string name="math_close_angle">закрывальная вуглавая дужка</string>
+    <string name="math_empty">пуста</string>
+    <string name="math_in">%1$s</string>
+    <string name="math_out_of">выхад: %1$s</string>
+    <string name="math_end">канец матэматыкі</string>
+    <string name="math_start">пачатак матэматыкі</string>
+    <string name="math_zoomed_in">ужо на самым ніжнім узроўні</string>
+    <string name="math_zoomed_out">ужо на самым верхнім узроўні</string>
+    <string name="math_numerator">лічнік</string>
+    <string name="math_denominator">назоўнік</string>
+    <string name="math_base">аснова</string>
+    <string name="math_exponent">паказчык ступені</string>
+    <string name="math_subscript">ніжні індэкс</string>
+    <string name="math_radicand">падкарэнны выраз</string>
+    <string name="math_index">паказчык кораня</string>
+    <string name="math_lower_limit_part">ніжняя мяжа</string>
+    <string name="math_upper_limit_part">верхняя мяжа</string>
+    <string name="math_below">падрадковая частка</string>
+    <string name="math_above">надрадковая частка</string>
+    <string name="math_plus">плюс</string>
+    <string name="math_minus">мінус</string>
+    <string name="math_times">памножыць на</string>
+    <string name="math_divided_by">падзяліць на</string>
+    <string name="math_plus_or_minus">плюс-мінус</string>
+    <string name="math_minus_or_plus">мінус-плюс</string>
+    <string name="math_equals">роўна</string>
+    <string name="math_not_equal">не роўна</string>
+    <string name="math_less_than">менш</string>
+    <string name="math_greater_than">больш</string>
+    <string name="math_less_or_equal">менш або роўна</string>
+    <string name="math_greater_or_equal">больш або роўна</string>
+    <string name="math_approximately">прыблізна роўна</string>
+    <string name="math_identical">тоесна роўна</string>
+    <string name="math_similar">падобна</string>
+    <string name="math_congruent">кангруэнтна</string>
+    <string name="math_proportional">прапарцыянальна</string>
+    <string name="math_much_less">значна менш</string>
+    <string name="math_much_greater">значна больш</string>
+    <string name="math_defined_as">па азначэнні роўна</string>
+    <string name="math_infinity">бясконцасць</string>
+    <string name="math_partial">частковая вытворная</string>
+    <string name="math_del">набла</string>
+    <string name="math_element_of">належыць</string>
+    <string name="math_not_element_of">не належыць</string>
+    <string name="math_contains">змяшчае</string>
+    <string name="math_subset">падмноства</string>
+    <string name="math_subset_or_equal">падмноства або роўна</string>
+    <string name="math_superset">надмноства</string>
+    <string name="math_superset_or_equal">надмноства або роўна</string>
+    <string name="math_union">аб’яднанне</string>
+    <string name="math_intersection">перасячэнне</string>
+    <string name="math_set_minus">рознасць мностваў</string>
+    <string name="math_empty_set">пустое мноства</string>
+    <string name="math_for_all">для ўсіх</string>
+    <string name="math_there_exists">існуе</string>
+    <string name="math_there_does_not_exist">не існуе</string>
+    <string name="math_not">не</string>
+    <string name="math_and">і</string>
+    <string name="math_or">або</string>
+    <string name="math_right_arrow">стрэлка ўправа</string>
+    <string name="math_left_arrow">стрэлка ўлева</string>
+    <string name="math_left_right_arrow">стрэлка ўлева-ўправа</string>
+    <string name="math_implies">вынікае</string>
+    <string name="math_implied_by">вынікае з</string>
+    <string name="math_if_and_only_if">тады і толькі тады, калі</string>
+    <string name="math_maps_to">адлюстроўваецца ў</string>
+    <string name="math_up_arrow">стрэлка ўверх</string>
+    <string name="math_down_arrow">стрэлка ўніз</string>
+    <string name="math_ellipsis">шматкроп’е</string>
+    <string name="math_vertical_ellipsis">вертыкальнае шматкроп’е</string>
+    <string name="math_diagonal_ellipsis">дыяганальнае шматкроп’е</string>
+    <string name="math_composed_with">у кампазіцыі з</string>
+    <string name="math_degrees">градусаў</string>
+    <string name="math_angle">вугал</string>
+    <string name="math_measured_angle">вымераны вугал</string>
+    <string name="math_perpendicular">перпендыкулярна</string>
+    <string name="math_parallel">паралельна</string>
+    <string name="math_triangle">трохвугольнік</string>
+    <string name="math_divides">дзеліць</string>
+    <string name="math_therefore">такім чынам</string>
+    <string name="math_because">таму што</string>
+    <string name="math_factorial">фактарыял</string>
+    <string name="math_percent">працэнтаў</string>
+    <string name="math_direct_sum">прамая сума</string>
+    <string name="math_tensor_product">тэнзарны здабытак</string>
+    <string name="math_slash">падзяліць на</string>
+    <string name="math_sum">сума</string>
+    <string name="math_product">здабытак</string>
+    <string name="math_coproduct">каздабытак</string>
+    <string name="math_integral">інтэграл</string>
+    <string name="math_double_integral">двайны інтэграл</string>
+    <string name="math_triple_integral">трайны інтэграл</string>
+    <string name="math_contour_integral">контурны інтэграл</string>
+    <string name="math_big_union">аб’яднанне</string>
+    <string name="math_big_intersection">перасячэнне</string>
+    <string name="math_sine">сінус</string>
+    <string name="math_cosine">косінус</string>
+    <string name="math_tangent">тангенс</string>
+    <string name="math_cotangent">катангенс</string>
+    <string name="math_secant">секанс</string>
+    <string name="math_cosecant">касеканс</string>
+    <string name="math_arcsine">арксінус</string>
+    <string name="math_arccosine">арккосінус</string>
+    <string name="math_arctangent">арктангенс</string>
+    <string name="math_hyperbolic_sine">гіпербалічны сінус</string>
+    <string name="math_hyperbolic_cosine">гіпербалічны косінус</string>
+    <string name="math_hyperbolic_tangent">гіпербалічны тангенс</string>
+    <string name="math_hyperbolic_cotangent">гіпербалічны катангенс</string>
+    <string name="math_log">лагарыфм</string>
+    <string name="math_natural_log">натуральны лагарыфм</string>
+    <string name="math_exponential">экспанента</string>
+    <string name="math_limit">ліміт</string>
+    <string name="math_limit_inferior">ніжні ліміт</string>
+    <string name="math_limit_superior">верхні ліміт</string>
+    <string name="math_maximum">максімум</string>
+    <string name="math_minimum">мінімум</string>
+    <string name="math_supremum">супрэмум</string>
+    <string name="math_infimum">інфімум</string>
+    <string name="math_determinant_function">вызначнік</string>
+    <string name="math_dimension">памернасць</string>
+    <string name="math_kernel">ядро</string>
+    <string name="math_degree_function">ступень</string>
+    <string name="math_gcd">найбольшы агульны дзельнік</string>
+    <string name="math_argument">аргумент</string>
+    <string name="math_probability">імавернасць</string>
+    <string name="math_modulo">па модулі</string>
+    <string name="math_alpha">альфа</string>
+    <string name="math_beta">бэта</string>
+    <string name="math_gamma">гама</string>
+    <string name="math_delta">дэльта</string>
+    <string name="math_epsilon">эпсілон</string>
+    <string name="math_zeta">дзэта</string>
+    <string name="math_eta">эта</string>
+    <string name="math_theta">тэта</string>
+    <string name="math_iota">ёта</string>
+    <string name="math_kappa">капа</string>
+    <string name="math_lambda">лямбда</string>
+    <string name="math_mu">мю</string>
+    <string name="math_nu">ню</string>
+    <string name="math_xi">ксі</string>
+    <string name="math_omicron">амікрон</string>
+    <string name="math_pi">пі</string>
+    <string name="math_rho">ро</string>
+    <string name="math_sigma">сігма</string>
+    <string name="math_tau">тау</string>
+    <string name="math_upsilon">іпсілон</string>
+    <string name="math_phi">фі</string>
+    <string name="math_chi">хі</string>
+    <string name="math_psi">псі</string>
+    <string name="math_omega">омега</string>
+    <string name="math_real_numbers">рэчаісныя лікі</string>
+    <string name="math_natural_numbers">натуральныя лікі</string>
+    <string name="math_integers">цэлыя лікі</string>
+    <string name="math_rational_numbers">рацыянальныя лікі</string>
+    <string name="math_complex_numbers">камплексныя лікі</string>
+    <string name="math_script_l">рукапісная l</string>
+    <string name="math_h_bar">h з рыскай</string>
+    <string name="math_aleph">алеф</string>
+    <plurals name="math_unit_m">
+        <item quantity="one">метр</item>
+        <item quantity="few">метры</item>
+        <item quantity="many">метраў</item>
+        <item quantity="other">метра</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="one">сантыметр</item>
+        <item quantity="few">сантыметры</item>
+        <item quantity="many">сантыметраў</item>
+        <item quantity="other">сантыметра</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="one">міліметр</item>
+        <item quantity="few">міліметры</item>
+        <item quantity="many">міліметраў</item>
+        <item quantity="other">міліметра</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="one">кіламетр</item>
+        <item quantity="few">кіламетры</item>
+        <item quantity="many">кіламетраў</item>
+        <item quantity="other">кіламетра</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="one">мікраметр</item>
+        <item quantity="few">мікраметры</item>
+        <item quantity="many">мікраметраў</item>
+        <item quantity="other">мікраметра</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="one">нанаметр</item>
+        <item quantity="few">нанаметры</item>
+        <item quantity="many">нанаметраў</item>
+        <item quantity="other">нанаметра</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="one">секунда</item>
+        <item quantity="few">секунды</item>
+        <item quantity="many">секунд</item>
+        <item quantity="other">секунды</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="one">мілісекунда</item>
+        <item quantity="few">мілісекунды</item>
+        <item quantity="many">мілісекунд</item>
+        <item quantity="other">мілісекунды</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="one">мікрасекунда</item>
+        <item quantity="few">мікрасекунды</item>
+        <item quantity="many">мікрасекунд</item>
+        <item quantity="other">мікрасекунды</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="one">нанасекунда</item>
+        <item quantity="few">нанасекунды</item>
+        <item quantity="many">нанасекунд</item>
+        <item quantity="other">нанасекунды</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="one">хвіліна</item>
+        <item quantity="few">хвіліны</item>
+        <item quantity="many">хвілін</item>
+        <item quantity="other">хвіліны</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="one">гадзіна</item>
+        <item quantity="few">гадзіны</item>
+        <item quantity="many">гадзін</item>
+        <item quantity="other">гадзіны</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="one">грам</item>
+        <item quantity="few">грамы</item>
+        <item quantity="many">грамаў</item>
+        <item quantity="other">грама</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="one">кілаграм</item>
+        <item quantity="few">кілаграмы</item>
+        <item quantity="many">кілаграмаў</item>
+        <item quantity="other">кілаграма</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="one">міліграм</item>
+        <item quantity="few">міліграмы</item>
+        <item quantity="many">міліграмаў</item>
+        <item quantity="other">міліграма</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="one">мікраграм</item>
+        <item quantity="few">мікраграмы</item>
+        <item quantity="many">мікраграмаў</item>
+        <item quantity="other">мікраграма</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="one">ньютан</item>
+        <item quantity="few">ньютаны</item>
+        <item quantity="many">ньютанаў</item>
+        <item quantity="other">ньютана</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="one">кіланьютан</item>
+        <item quantity="few">кіланьютаны</item>
+        <item quantity="many">кіланьютанаў</item>
+        <item quantity="other">кіланьютана</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="one">джоўль</item>
+        <item quantity="few">джоўлі</item>
+        <item quantity="many">джоўляў</item>
+        <item quantity="other">джоўля</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="one">кіладжоўль</item>
+        <item quantity="few">кіладжоўлі</item>
+        <item quantity="many">кіладжоўляў</item>
+        <item quantity="other">кіладжоўля</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="one">мегаджоўль</item>
+        <item quantity="few">мегаджоўлі</item>
+        <item quantity="many">мегаджоўляў</item>
+        <item quantity="other">мегаджоўля</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="one">ват</item>
+        <item quantity="few">ваты</item>
+        <item quantity="many">ватаў</item>
+        <item quantity="other">вата</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="one">кілават</item>
+        <item quantity="few">кілаваты</item>
+        <item quantity="many">кілаватаў</item>
+        <item quantity="other">кілавата</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="one">мегават</item>
+        <item quantity="few">мегаваты</item>
+        <item quantity="many">мегаватаў</item>
+        <item quantity="other">мегавата</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="one">паскаль</item>
+        <item quantity="few">паскалі</item>
+        <item quantity="many">паскаляў</item>
+        <item quantity="other">паскаля</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="one">кілапаскаль</item>
+        <item quantity="few">кілапаскалі</item>
+        <item quantity="many">кілапаскаляў</item>
+        <item quantity="other">кілапаскаля</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="one">гектапаскаль</item>
+        <item quantity="few">гектапаскалі</item>
+        <item quantity="many">гектапаскаляў</item>
+        <item quantity="other">гектапаскаля</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="one">герц</item>
+        <item quantity="few">герцы</item>
+        <item quantity="many">герцаў</item>
+        <item quantity="other">герца</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="one">кілагерц</item>
+        <item quantity="few">кілагерцы</item>
+        <item quantity="many">кілагерцаў</item>
+        <item quantity="other">кілагерца</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="one">мегагерц</item>
+        <item quantity="few">мегагерцы</item>
+        <item quantity="many">мегагерцаў</item>
+        <item quantity="other">мегагерца</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="one">гігагерц</item>
+        <item quantity="few">гігагерцы</item>
+        <item quantity="many">гігагерцаў</item>
+        <item quantity="other">гігагерца</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="one">вольт</item>
+        <item quantity="few">вольты</item>
+        <item quantity="many">вольтаў</item>
+        <item quantity="other">вольта</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="one">мілівольт</item>
+        <item quantity="few">мілівольты</item>
+        <item quantity="many">мілівольтаў</item>
+        <item quantity="other">мілівольта</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="one">кілавольт</item>
+        <item quantity="few">кілавольты</item>
+        <item quantity="many">кілавольтаў</item>
+        <item quantity="other">кілавольта</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="one">ампер</item>
+        <item quantity="few">амперы</item>
+        <item quantity="many">ампераў</item>
+        <item quantity="other">ампера</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="one">міліампер</item>
+        <item quantity="few">міліамперы</item>
+        <item quantity="many">міліампераў</item>
+        <item quantity="other">міліампера</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="one">ом</item>
+        <item quantity="few">омы</item>
+        <item quantity="many">омаў</item>
+        <item quantity="other">ома</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="one">кілаом</item>
+        <item quantity="few">кілаомы</item>
+        <item quantity="many">кілаомаў</item>
+        <item quantity="other">кілаома</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="one">мегаом</item>
+        <item quantity="few">мегаомы</item>
+        <item quantity="many">мегаомаў</item>
+        <item quantity="other">мегаома</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="one">кельвін</item>
+        <item quantity="few">кельвіны</item>
+        <item quantity="many">кельвінаў</item>
+        <item quantity="other">кельвіна</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="one">градус Цэльсія</item>
+        <item quantity="few">градусы Цэльсія</item>
+        <item quantity="many">градусаў Цэльсія</item>
+        <item quantity="other">градуса Цэльсія</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="one">градус Фарэнгейта</item>
+        <item quantity="few">градусы Фарэнгейта</item>
+        <item quantity="many">градусаў Фарэнгейта</item>
+        <item quantity="other">градуса Фарэнгейта</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="one">моль</item>
+        <item quantity="few">молі</item>
+        <item quantity="many">моляў</item>
+        <item quantity="other">моля</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="one">мілімоль</item>
+        <item quantity="few">мілімолі</item>
+        <item quantity="many">мілімоляў</item>
+        <item quantity="other">мілімоля</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="one">літр</item>
+        <item quantity="few">літры</item>
+        <item quantity="many">літраў</item>
+        <item quantity="other">літра</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="one">мілілітр</item>
+        <item quantity="few">мілілітры</item>
+        <item quantity="many">мілілітраў</item>
+        <item quantity="other">мілілітра</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="one">электронвольт</item>
+        <item quantity="few">электронвольты</item>
+        <item quantity="many">электронвольтаў</item>
+        <item quantity="other">электронвольта</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="one">кілаэлектронвольт</item>
+        <item quantity="few">кілаэлектронвольты</item>
+        <item quantity="many">кілаэлектронвольтаў</item>
+        <item quantity="other">кілаэлектронвольта</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="one">мегаэлектронвольт</item>
+        <item quantity="few">мегаэлектронвольты</item>
+        <item quantity="many">мегаэлектронвольтаў</item>
+        <item quantity="other">мегаэлектронвольта</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="one">кулон</item>
+        <item quantity="few">кулоны</item>
+        <item quantity="many">кулонаў</item>
+        <item quantity="other">кулона</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="one">тэсла</item>
+        <item quantity="few">тэслы</item>
+        <item quantity="many">тэсл</item>
+        <item quantity="other">тэслы</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="one">кандэла</item>
+        <item quantity="few">кандэлы</item>
+        <item quantity="many">кандэл</item>
+        <item quantity="other">кандэлы</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="one">фунт</item>
+        <item quantity="few">фунты</item>
+        <item quantity="many">фунтаў</item>
+        <item quantity="other">фунта</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="one">фут</item>
+        <item quantity="few">футы</item>
+        <item quantity="many">футаў</item>
+        <item quantity="other">фута</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="one">цаля</item>
+        <item quantity="few">цалі</item>
+        <item quantity="many">цаляў</item>
+        <item quantity="other">цалі</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="one">міля</item>
+        <item quantity="few">мілі</item>
+        <item quantity="many">міль</item>
+        <item quantity="other">мілі</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="one">кілават-гадзіна</item>
+        <item quantity="few">кілават-гадзіны</item>
+        <item quantity="many">кілават-гадзін</item>
+        <item quantity="other">кілават-гадзіны</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="one">ват-гадзіна</item>
+        <item quantity="few">ват-гадзіны</item>
+        <item quantity="many">ват-гадзін</item>
+        <item quantity="other">ват-гадзіны</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="one">дэцыбел</item>
+        <item quantity="few">дэцыбелы</item>
+        <item quantity="many">дэцыбелаў</item>
+        <item quantity="other">дэцыбела</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="one">атмасфера</item>
+        <item quantity="few">атмасферы</item>
+        <item quantity="many">атмасфер</item>
+        <item quantity="other">атмасферы</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="one">бар</item>
+        <item quantity="few">бары</item>
+        <item quantity="many">бараў</item>
+        <item quantity="other">бара</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="one">калорыя</item>
+        <item quantity="few">калорыі</item>
+        <item quantity="many">калорый</item>
+        <item quantity="other">калорыі</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="one">кілакалорыя</item>
+        <item quantity="few">кілакалорыі</item>
+        <item quantity="many">кілакалорый</item>
+        <item quantity="other">кілакалорыі</item>
+    </plurals>
+    <string name="math_bold">тоўстая %1$s</string>
+    <string name="math_script">рукапісная %1$s</string>
+    <string name="math_fraktur">гатычная %1$s</string>
+    <string name="math_dot_product">скалярна памножыць на</string>
+    <string name="math_cross_product">вектарна памножыць на</string>
+    <string name="math_magnitude">модуль %1$s</string>
+    <string name="math_per">на</string>
+    <string name="math_yields">дае</string>
+    <string name="math_equilibrium">знаходзіцца ў раўнавазе з</string>
+    <string name="math_state_aq">у водным растворы</string>
+    <string name="math_state_s">у цвёрдым стане</string>
+    <string name="math_state_l">у вадкім стане</string>
+    <string name="math_state_g">у газападобным стане</string>
+    <string name="math_derivative">вытворная %1$s па %2$s</string>
+    <string name="math_second_derivative">другая вытворная %1$s па %2$s</string>
+    <string name="math_partial_derivative">частковая вытворная %1$s па %2$s</string>
+    <string name="math_second_partial_derivative">другая частковая вытворная %1$s па %2$s</string>
+    <string name="math_derivative_by">вытворная па %1$s ад</string>
+    <string name="math_partial_derivative_by">частковая вытворная па %1$s ад</string>
+    <string name="math_bra">бра %1$s</string>
+    <string name="math_ket">кет %1$s</string>
+    <string name="math_braket">бра %1$s кет %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, атамны нумар %3$s</string>
+    <string name="seq_alanine">аланін</string>
+    <string name="seq_arginine">аргінін</string>
+    <string name="seq_asparagine">аспарагін</string>
+    <string name="seq_aspartic_acid">аспарагінавая кіслата</string>
+    <string name="seq_cysteine">цыстэін</string>
+    <string name="seq_glutamic_acid">глутамінавая кіслата</string>
+    <string name="seq_glutamine">глутамін</string>
+    <string name="seq_glycine">гліцын</string>
+    <string name="seq_histidine">гістыдзін</string>
+    <string name="seq_isoleucine">ізалейцын</string>
+    <string name="seq_leucine">лейцын</string>
+    <string name="seq_lysine">лізін</string>
+    <string name="seq_methionine">метыянін</string>
+    <string name="seq_phenylalanine">фенілаланін</string>
+    <string name="seq_proline">пралін</string>
+    <string name="seq_serine">серын</string>
+    <string name="seq_threonine">трэанін</string>
+    <string name="seq_tryptophan">трыптафан</string>
+    <string name="seq_tyrosine">тыразін</string>
+    <string name="seq_valine">валін</string>
+    <string name="seq_stop">стоп-кодон</string>
+    <string name="seq_dna">паслядоўнасць ДНК</string>
+    <string name="seq_rna">паслядоўнасць РНК</string>
+    <string name="seq_protein">паслядоўнасць бялку</string>
+    <string name="seq_gc">GC-склад: %1$d працэнтаў</string>
+    <string name="seq_codon">кодон %1$d</string>
+    <string name="seq_base">аснова %1$d, %2$s</string>
+    <string name="seq_residue">рэшта %1$d</string>
+    <string name="seq_end">канец паслядоўнасці</string>
+    <string name="seq_start">пачатак паслядоўнасці</string>
+    <string name="seq_end_of_codon">канец кодона</string>
+    <string name="seq_start_of_codon">пачатак кодона</string>
+    <plurals name="seq_bases">
+        <item quantity="one">%d аснова</item>
+        <item quantity="few">%d асновы</item>
+        <item quantity="many">%d асноў</item>
+        <item quantity="other">%d асновы</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="one">%d кодон</item>
+        <item quantity="few">%d кодоны</item>
+        <item quantity="many">%d кодонаў</item>
+        <item quantity="other">%d кодона</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="one">%d рэшта</item>
+        <item quantity="few">%d рэшты</item>
+        <item quantity="many">%d рэшт</item>
+        <item quantity="other">%d рэшты</item>
+    </plurals>
+    <string name="chart_bar">слупковая дыяграма</string>
+    <string name="chart_line">лінейная дыяграма</string>
+    <string name="chart_pie">кругавая дыяграма</string>
+    <string name="chart_scatter">кропкавая дыяграма</string>
+    <string name="chart_chart">дыяграма</string>
+    <string name="chart_unnamed_series">шэраг</string>
+    <string name="chart_largest">найбольшы сектар: %1$s, %2$d працэнтаў</string>
+    <string name="chart_lowest">найніжэйшая кропка: %1$s, %2$s</string>
+    <string name="chart_highest">найвышэйшая кропка: %1$s, %2$s</string>
+    <string name="chart_trend_rising">расце</string>
+    <string name="chart_trend_falling">падае</string>
+    <string name="chart_trend_flat">без выразнай тэндэнцыі</string>
+    <string name="chart_percent">%1$d працэнтаў</string>
+    <string name="chart_up">вышэй на %1$s</string>
+    <string name="chart_down">ніжэй на %1$s</string>
+    <string name="chart_end">канец шэрагу</string>
+    <string name="chart_start">пачатак шэрагу</string>
+    <string name="chart_one_series">адзіны шэраг</string>
+    <string name="chart_last_series">апошні шэраг</string>
+    <string name="chart_first_series">першы шэраг</string>
+    <string name="chart_series">шэраг %1$d з %2$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="one">%d шэраг</item>
+        <item quantity="few">%d шэрагі</item>
+        <item quantity="many">%d шэрагаў</item>
+        <item quantity="other">%d шэрагу</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="one">%d слупок</item>
+        <item quantity="few">%d слупкі</item>
+        <item quantity="many">%d слупкоў</item>
+        <item quantity="other">%d слупка</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="one">%d сектар</item>
+        <item quantity="few">%d сектары</item>
+        <item quantity="many">%d сектараў</item>
+        <item quantity="other">%d сектара</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="one">%d кропка</item>
+        <item quantity="few">%d кропкі</item>
+        <item quantity="many">%d кропак</item>
+        <item quantity="other">%d кропкі</item>
+    </plurals>
+    <string name="chart_point_of">кропка %1$d з %2$d</string>
 </resources>

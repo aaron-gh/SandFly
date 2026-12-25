@@ -4505,4 +4505,13 @@
     <string name="title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap">الضغط المطوّل في الربع السفلي الأيمن، ثم النقر الثلاثي في الزاوية السفلية اليمنى</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise">الضغط المطوّل في الربع السفلي الأيمن، ثم التدوير باتجاه عقارب الساعة بإصبعين</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise">الضغط المطوّل في الربع السفلي الأيمن، ثم التدوير عكس اتجاه عقارب الساعة بإصبعين</string>
+    <string-array name="pref_sandfly_keyboard_braille_presses_entries">
+        <item>المفاتيح معًا</item>
+        <item>مفتاح واحد في كل مرة</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_braille_keys_entries">
+        <item>تخطيط بيركنز: F D S J K L</item>
+        <item>اليد اليسرى: Q W E A S D</item>
+        <item>اليد اليمنى: Y U I H J K</item>
+    </string-array>
 </resources>

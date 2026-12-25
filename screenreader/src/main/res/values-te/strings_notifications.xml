@@ -413,4 +413,5 @@
     <string name="notification_stream_notification">నోటిఫికేషన్ వాల్యూమ్</string>
     <string name="notification_stream_alarm">అలారం వాల్యూమ్</string>
     <string name="notification_history_tile_label">నోటిఫికేషన్ చరిత్ర</string>
+    <string name="notification_summary_lock_screen_title">స్క్రీన్ ఆన్ అయినప్పుడు లాక్ స్క్రీన్ నోటిఫికేషన్‌లను చదవండి</string>
 </resources>

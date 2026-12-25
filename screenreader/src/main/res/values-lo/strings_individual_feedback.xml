@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">ສະແດງໜ້າຈໍແລ້ວ</string>
     <string name="individual_sound_full_charge">ສາກເຕັມແລ້ວ</string>
     <string name="individual_sound_emoji">ອີໂມຈິ</string>
+    <string name="individual_sound_unlock">ປົດລັອກ</string>
+    <string name="individual_vibration_braille_space_or_cursor">ແປ້ນພິມຕົວອັກສອນນູນ: ຍະຫວ່າງ ຫຼື ການຍ້າຍເຄີເຊີ</string>
+    <string name="individual_vibration_braille_delete">ແປ້ນພິມຕົວອັກສອນນູນ: ການລຶບຕົວອັກສອນ</string>
 </resources>

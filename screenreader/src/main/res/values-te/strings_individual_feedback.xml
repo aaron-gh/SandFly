@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">స్క్రీన్ చూపబడింది</string>
     <string name="individual_sound_full_charge">పూర్తి ఛార్జ్</string>
     <string name="individual_sound_emoji">ఎమోజి</string>
+    <string name="individual_sound_unlock">అన్‌లాక్</string>
+    <string name="individual_vibration_braille_space_or_cursor">బ్రెయిలీ కీబోర్డ్: స్పేస్ లేదా కర్సర్‌ను తరలించడం</string>
+    <string name="individual_vibration_braille_delete">బ్రెయిలీ కీబోర్డ్: అక్షరాన్ని తొలగించడం</string>
 </resources>

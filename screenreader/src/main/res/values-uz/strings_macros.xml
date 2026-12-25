@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">Ekrandagi roʻyxat</string>
     <string name="macro_insert_value">Qiymat qoʻyish</string>
     <string name="macro_value_clipboard">Klipbord</string>
+    <string name="macro_do_ask_ai">AI’dan soʻrash</string>
+    <string name="macro_add_folder">Jild qoʻshish</string>
+    <string name="macro_folders">Jildlar</string>
+    <string name="macro_folder">Jild</string>
+    <string name="macro_no_folder">Jildsiz</string>
+    <string name="macro_delete_folder">Jildni oʻchirish</string>
+    <string name="macro_folder_menu_show_as">Menyu koʻrinishi</string>
+    <string name="macro_delete_folder_confirm"><xliff:g id="name" example="Messages">%1$s</xliff:g> jildi oʻchirilsinmi? Undagi makrolar jilddan chiqariladi.</string>
+    <string name="macro_silent_stop">Topilmadi yoki Vaqt tugadi holatida jim toʻxtash</string>
+    <string name="macro_folders_full">Qoʻshilmadi: <xliff:g id="count" example="1000">%1$d</xliff:g> ta jild bor</string>
+    <string name="macro_folder_command"><xliff:g id="name" example="Messages">%1$s</xliff:g> makro jildi</string>
+    <string name="macro_app_folder_command"><xliff:g id="name" example="Messages">%1$s</xliff:g> makro jildi, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Audio qurilma ulanganda ishga tushirish</string>
+    <string name="macro_on_disconnect">Audio qurilma uzilganda ishga tushirish</string>
+    <string name="macro_value_audio">Ulangan audio qurilmalar</string>
 </resources>

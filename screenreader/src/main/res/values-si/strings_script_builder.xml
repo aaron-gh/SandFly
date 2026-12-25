@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">එය ඇති පේළිය වැනි සෑම පේළියක්ම</string>
     <string name="script_builder_rule_for_item_choice">පරීක්ෂා කළ අයිතමය වැනි සෑම අයිතමයක්ම</string>
     <string name="script_builder_setting_command">විධානය</string>
+    <string name="script_builder_recording_item_not_pressed">නීතියේ අයිතමය එබුවේ නැත. ඊට පෙර එබීම් පටිගත නොකෙරේ.</string>
+    <string name="script_builder_when_audio_connect">ශ්‍රව්‍ය උපාංගයක් සම්බන්ධ වන විට</string>
+    <string name="script_builder_when_audio_disconnect">ශ්‍රව්‍ය උපාංගයක් විසන්ධි වන විට</string>
+    <string name="script_builder_when_audio_connect_value">ශ්‍රව්‍ය උපාංගයක් සම්බන්ධ වන විට: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">ශ්‍රව්‍ය උපාංගයක් විසන්ධි වන විට: %1$s</string>
+    <string name="script_builder_device_name">උපාංගයේ නම</string>
 </resources>

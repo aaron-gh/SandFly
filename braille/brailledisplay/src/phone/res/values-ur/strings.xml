@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">اسکرین پر بریل آؤٹ پٹ آف ہے</string>
     <string name="pref_secondary_output_code_title">ثانوی بریل ٹیبل</string>
     <string name="pref_secondary_output_code_none">کوئی نہیں</string>
+    <string name="bd_preference_key_learning_mode_title">بریل ڈسپلے کی کمانڈز کی مشق کریں</string>
+    <string name="bd_preference_key_learning_mode_summary_active">اپنے بریل ڈسپلے پر دستیاب کمانڈز سیکھیں</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">کمانڈز سیکھنے کے لیے بریل ڈسپلے منسلک کریں</string>
+    <string name="bd_learning_mode_instructions">کسی ریفریش ایبل بریل کلید کا فنکشن جاننے کے لیے اسے دبائیں۔ باہر نکلنے کے لیے control کے ساتھ w یا escape دبائیں۔</string>
+    <string name="bd_learning_mode_outro_message">سیکھنے کا موڈ بند ہو رہا ہے</string>
+    <string name="bd_learning_mode_no_display_found">کوئی ڈسپلے نہیں ملا، سیکھنے کا موڈ بند ہو رہا ہے۔ بریل ڈسپلے منسلک کریں اور سیکھنے کا موڈ دوبارہ شروع کریں۔</string>
+    <string name="display_access_channel">بریل ڈسپلے استعمال کرنے والی ایپس</string>
+    <string name="display_access_ask_title">‏<xliff:g id="app" example="LinDeck">%1$s</xliff:g> کو اپنا بریل ڈسپلے استعمال کرنے کی اجازت دیں؟</string>
+    <string name="display_access_ask_text">آپ کے اجازت دینے تک SandFly ڈسپلے اپنے پاس رکھتا ہے۔</string>
+    <string name="display_access_warning">جب <xliff:g id="app" example="LinDeck">%1$s</xliff:g> بریل ڈسپلے استعمال کرتی ہے تو اسے ڈسپلے پر دبائی گئی ہر کلید ملتی ہے، بشمول آپ کا ٹائپ کردہ ٹیکسٹ، اور وہ سیلز پر جو چاہے دکھاتی ہے۔ اس دوران SandFly ڈسپلے استعمال نہیں کرتا۔ صرف ان ایپس کو اجازت دیں جن پر آپ کو بھروسہ ہے۔</string>
+    <string name="display_access_allow">اجازت دیں</string>
+    <string name="display_access_deny">اجازت نہ دیں</string>
+    <string name="display_access_apps_title">بریل ڈسپلے استعمال کرنے والی ایپس</string>
+    <string name="display_access_apps_summary">جن ایپس کو آپ اجازت دیں وہ اپنے BRLTTY کے ساتھ بریل ڈسپلے استعمال کر سکتی ہیں۔ جب کوئی ایپ اسے استعمال کرتی ہے تو SandFly ڈسپلے استعمال نہیں کرتا، اور ایپ کو اس پر دبائی گئی ہر کلید ملتی ہے۔</string>
+    <string name="display_access_apps_none">کوئی ایپ بریل ڈسپلے استعمال نہیں کر سکتی۔</string>
+    <string name="pref_bd_math_code_title">ریاضی کا بریل کوڈ</string>
+    <string name="pref_bd_latex_as_math_title">‏LaTeX کو ریاضی کے طور پر دکھائیں</string>
+    <string name="pref_bd_math_code_nemeth_title">‏Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">‏UEB تکنیکی</string>
+    <string name="pref_bd_following_items_title">کثیر سطری ڈسپلے پر اگلے آئٹمز دکھائیں</string>
+    <string name="pref_bd_graphic_area_title">‏Dot Pad گرافک ایریا</string>
+    <string name="pref_bd_graphic_area_text_title">ٹیکسٹ</string>
+    <string name="pref_bd_graphic_area_focused_image_title">فوکس شدہ آئٹم کی تصویر</string>
 </resources>

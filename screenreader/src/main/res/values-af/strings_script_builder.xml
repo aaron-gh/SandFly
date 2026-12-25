@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">Elke ry soos die een waarin dit is</string>
     <string name="script_builder_rule_for_item_choice">Elke item soos die geïnspekteerde item</string>
     <string name="script_builder_setting_command">Opdrag</string>
+    <string name="script_builder_recording_item_not_pressed">Die item van die reël is nie gedruk nie. Drukke daarvoor word nie opgeneem nie.</string>
+    <string name="script_builder_when_audio_connect">Wanneer ’n oudiotoestel koppel</string>
+    <string name="script_builder_when_audio_disconnect">Wanneer ’n oudiotoestel ontkoppel</string>
+    <string name="script_builder_when_audio_connect_value">Wanneer ’n oudiotoestel koppel: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Wanneer ’n oudiotoestel ontkoppel: %1$s</string>
+    <string name="script_builder_device_name">Toestelnaam</string>
 </resources>

@@ -89,4 +89,578 @@
   <string name="color_purple">ሐምራዊ</string>
     <string name="granularity_sentence">ዓረፍተ ነገሮች</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g> ኢሞጂ</string>
+    <string name="math_role">ሒሳብ</string>
+    <string name="math_squared">%1$s ካሬ</string>
+    <string name="math_cubed">%1$s ኪዩብ</string>
+    <string name="math_power">%1$s ኃይል %2$s</string>
+    <string name="math_power_end">%1$s ኃይል %2$s፣ የኃይል መጨረሻ</string>
+    <string name="math_sub">%1$s ንዑስ %2$s</string>
+    <string name="math_sub_end">%1$s ንዑስ %2$s፣ የንዑስ መጨረሻ</string>
+    <string name="math_prime">%1$s ፕራይም</string>
+    <string name="math_double_prime">%1$s ድርብ ፕራይም</string>
+    <string name="math_triple_prime">%1$s ሶስቴ ፕራይም</string>
+    <string name="math_fraction_simple">%1$s ሲካፈል %2$s</string>
+    <string name="math_fraction">ክፍልፋይ %1$s ሲካፈል %2$s፣ የክፍልፋይ መጨረሻ</string>
+    <string name="math_square_root_simple">ካሬ ሥር %1$s</string>
+    <string name="math_square_root">ካሬ ሥር %1$s፣ የሥር መጨረሻ</string>
+    <string name="math_cube_root_simple">ኪዩብ ሥር %1$s</string>
+    <string name="math_cube_root">ኪዩብ ሥር %1$s፣ የሥር መጨረሻ</string>
+    <string name="math_root">ጠቋሚው %1$s የሆነ ሥር፣ %2$s፣ የሥር መጨረሻ</string>
+    <string name="math_absolute_value_simple">ፍጹም እሴት %1$s</string>
+    <string name="math_absolute_value">ፍጹም እሴት %1$s፣ የፍጹም እሴት መጨረሻ</string>
+    <string name="math_norm">ኖርም %1$s፣ የኖርም መጨረሻ</string>
+    <string name="math_floor">ወለል %1$s፣ የወለል መጨረሻ</string>
+    <string name="math_ceiling">ጣሪያ %1$s፣ የጣሪያ መጨረሻ</string>
+    <string name="math_from_to">%1$s ከ%2$s እስከ %3$s</string>
+    <string name="math_lower_limit">%1$s በ%2$s ላይ</string>
+    <string name="math_upper_limit">%1$s እስከ %2$s</string>
+    <string name="math_limit_as">%1$s፣ %2$s ሲሆን</string>
+    <string name="math_approaches">ወደ</string>
+    <string name="math_bar">%1$s ባር</string>
+    <string name="math_hat">%1$s ኮፍያ</string>
+    <string name="math_vector">ቬክተር %1$s</string>
+    <string name="math_dot_accent">%1$s ነጥብ</string>
+    <string name="math_double_dot_accent">%1$s ድርብ ነጥብ</string>
+    <string name="math_tilde">%1$s ቲልድ</string>
+    <string name="math_underlined">%1$s ከስር የተሰመረ</string>
+    <string name="math_with_above">%1$s፣ ከላይ %2$s</string>
+    <string name="math_with_below">%1$s፣ ከታች %2$s</string>
+    <string name="math_function_of">%1$s በ%2$s</string>
+    <string name="math_capital">ትልቅ %1$s</string>
+    <string name="math_negative">አሉታዊ</string>
+    <string name="math_matrix">የ%1$d በ%2$d ማትሪክስ</string>
+    <string name="math_determinant">የ%1$d በ%2$d ዲተርሚናንት</string>
+    <string name="math_table">የ%1$d በ%2$d ሰንጠረዥ</string>
+    <string name="math_column_matrix">የ%1$d በ%2$d ዓምድ ማትሪክስ</string>
+    <string name="math_row_matrix">የ%1$d በ%2$d ረድፍ ማትሪክስ</string>
+    <plurals name="math_cases">
+        <item quantity="one">%d ሁኔታ</item>
+        <item quantity="other">%d ሁኔታዎች</item>
+    </plurals>
+    <string name="math_case">ሁኔታ %1$d</string>
+    <string name="math_if">ከሆነ</string>
+    <string name="math_row">ረድፍ %1$d</string>
+    <string name="math_column">ዓምድ %1$d</string>
+    <string name="math_open_paren">የመክፈቻ ቅንፍ</string>
+    <string name="math_close_paren">የመዝጊያ ቅንፍ</string>
+    <string name="math_open_bracket">የመክፈቻ ካሬ ቅንፍ</string>
+    <string name="math_close_bracket">የመዝጊያ ካሬ ቅንፍ</string>
+    <string name="math_open_brace">የመክፈቻ ጥምዝ ቅንፍ</string>
+    <string name="math_close_brace">የመዝጊያ ጥምዝ ቅንፍ</string>
+    <string name="math_open_angle">የመክፈቻ አንግል ቅንፍ</string>
+    <string name="math_close_angle">የመዝጊያ አንግል ቅንፍ</string>
+    <string name="math_empty">ባዶ</string>
+    <string name="math_in">በ%1$s ውስጥ</string>
+    <string name="math_out_of">ከ%1$s ወጥቷል</string>
+    <string name="math_end">የሒሳብ መጨረሻ</string>
+    <string name="math_start">የሒሳብ መጀመሪያ</string>
+    <string name="math_zoomed_in">በጣም ውስጠኛው ደረጃ ላይ ነው</string>
+    <string name="math_zoomed_out">በጣም ውጫዊው ደረጃ ላይ ነው</string>
+    <string name="math_numerator">ተካፋይ</string>
+    <string name="math_denominator">አካፋይ</string>
+    <string name="math_base">መሠረት</string>
+    <string name="math_exponent">ኃይል</string>
+    <string name="math_subscript">ንዑስ ጽሑፍ</string>
+    <string name="math_radicand">በሥር ውስጥ ያለው</string>
+    <string name="math_index">የሥር ጠቋሚ</string>
+    <string name="math_lower_limit_part">የታችኛው ወሰን</string>
+    <string name="math_upper_limit_part">የላይኛው ወሰን</string>
+    <string name="math_below">ከታች ያለው</string>
+    <string name="math_above">ከላይ ያለው</string>
+    <string name="math_plus">ሲደመር</string>
+    <string name="math_minus">ሲቀነስ</string>
+    <string name="math_times">ሲባዛ</string>
+    <string name="math_divided_by">ሲካፈል</string>
+    <string name="math_plus_or_minus">ሲደመር ወይም ሲቀነስ</string>
+    <string name="math_minus_or_plus">ሲቀነስ ወይም ሲደመር</string>
+    <string name="math_equals">እኩል ነው</string>
+    <string name="math_not_equal">እኩል አይደለም</string>
+    <string name="math_less_than">ያንሳል ከ</string>
+    <string name="math_greater_than">ይበልጣል ከ</string>
+    <string name="math_less_or_equal">ያንሳል ወይም እኩል ነው ከ</string>
+    <string name="math_greater_or_equal">ይበልጣል ወይም እኩል ነው ከ</string>
+    <string name="math_approximately">በግምት እኩል ነው</string>
+    <string name="math_identical">ፍጹም እኩል ነው</string>
+    <string name="math_similar">ተመሳሳይ ነው ከ</string>
+    <string name="math_congruent">ተገጣጣሚ ነው ከ</string>
+    <string name="math_proportional">ተመጣጣኝ ነው ከ</string>
+    <string name="math_much_less">በጣም ያንሳል ከ</string>
+    <string name="math_much_greater">በጣም ይበልጣል ከ</string>
+    <string name="math_defined_as">በትርጓሜ እኩል ነው</string>
+    <string name="math_infinity">ኢንፊኒቲ</string>
+    <string name="math_partial">ፓርሻል</string>
+    <string name="math_del">ዴል</string>
+    <string name="math_element_of">አባል ነው የ</string>
+    <string name="math_not_element_of">አባል አይደለም የ</string>
+    <string name="math_contains">ይይዛል</string>
+    <string name="math_subset">ንዑስ ስብስብ ነው የ</string>
+    <string name="math_subset_or_equal">ንዑስ ስብስብ ወይም እኩል ነው ከ</string>
+    <string name="math_superset">ልዕለ ስብስብ ነው የ</string>
+    <string name="math_superset_or_equal">ልዕለ ስብስብ ወይም እኩል ነው ከ</string>
+    <string name="math_union">ውህደት</string>
+    <string name="math_intersection">መገናኛ</string>
+    <string name="math_set_minus">የስብስብ ልዩነት</string>
+    <string name="math_empty_set">ባዶ ስብስብ</string>
+    <string name="math_for_all">ለሁሉም</string>
+    <string name="math_there_exists">አለ</string>
+    <string name="math_there_does_not_exist">የለም</string>
+    <string name="math_not">አይደለም</string>
+    <string name="math_and">እና</string>
+    <string name="math_or">ወይም</string>
+    <string name="math_right_arrow">የቀኝ ቀስት</string>
+    <string name="math_left_arrow">የግራ ቀስት</string>
+    <string name="math_left_right_arrow">የግራ ቀኝ ቀስት</string>
+    <string name="math_implies">ያስከትላል</string>
+    <string name="math_implied_by">የሚመጣው ከ</string>
+    <string name="math_if_and_only_if">ከሆነ እና ከሆነ ብቻ</string>
+    <string name="math_maps_to">ይዛመዳል ወደ</string>
+    <string name="math_up_arrow">የላይ ቀስት</string>
+    <string name="math_down_arrow">የታች ቀስት</string>
+    <string name="math_ellipsis">ነጥብ ነጥብ ነጥብ</string>
+    <string name="math_vertical_ellipsis">ቁመታዊ ነጥቦች</string>
+    <string name="math_diagonal_ellipsis">ሰያፍ ነጥቦች</string>
+    <string name="math_composed_with">የተቀናበረ ከ</string>
+    <string name="math_degrees">ዲግሪ</string>
+    <string name="math_angle">ማዕዘን</string>
+    <string name="math_measured_angle">የተለካ ማዕዘን</string>
+    <string name="math_perpendicular">ቀጤ ነክ ነው ከ</string>
+    <string name="math_parallel">ትይዩ ነው ከ</string>
+    <string name="math_triangle">ሦስት ማዕዘን</string>
+    <string name="math_divides">ያካፍላል</string>
+    <string name="math_therefore">ስለዚህ</string>
+    <string name="math_because">ምክንያቱም</string>
+    <string name="math_factorial">ፋክቶሪያል</string>
+    <string name="math_percent">በመቶ</string>
+    <string name="math_direct_sum">ቀጥተኛ ድምር</string>
+    <string name="math_tensor_product">ቴንሰር ብዜት</string>
+    <string name="math_slash">ሲካፈል</string>
+    <string name="math_sum">ድምር</string>
+    <string name="math_product">ብዜት</string>
+    <string name="math_coproduct">ኮፕሮዳክት</string>
+    <string name="math_integral">ኢንቴግራል</string>
+    <string name="math_double_integral">ድርብ ኢንቴግራል</string>
+    <string name="math_triple_integral">ሶስትዮሽ ኢንቴግራል</string>
+    <string name="math_contour_integral">ኮንቱር ኢንቴግራል</string>
+    <string name="math_big_union">ውህደት</string>
+    <string name="math_big_intersection">መገናኛ</string>
+    <string name="math_sine">ሳይን</string>
+    <string name="math_cosine">ኮሳይን</string>
+    <string name="math_tangent">ታንጀንት</string>
+    <string name="math_cotangent">ኮታንጀንት</string>
+    <string name="math_secant">ሴካንት</string>
+    <string name="math_cosecant">ኮሴካንት</string>
+    <string name="math_arcsine">አርክ ሳይን</string>
+    <string name="math_arccosine">አርክ ኮሳይን</string>
+    <string name="math_arctangent">አርክ ታንጀንት</string>
+    <string name="math_hyperbolic_sine">ሃይፐርቦሊክ ሳይን</string>
+    <string name="math_hyperbolic_cosine">ሃይፐርቦሊክ ኮሳይን</string>
+    <string name="math_hyperbolic_tangent">ሃይፐርቦሊክ ታንጀንት</string>
+    <string name="math_hyperbolic_cotangent">ሃይፐርቦሊክ ኮታንጀንት</string>
+    <string name="math_log">ሎግ</string>
+    <string name="math_natural_log">የተፈጥሮ ሎግ</string>
+    <string name="math_exponential">ኤክስፖኔንሻል</string>
+    <string name="math_limit">ገደብ</string>
+    <string name="math_limit_inferior">የታችኛው ገደብ</string>
+    <string name="math_limit_superior">የላይኛው ገደብ</string>
+    <string name="math_maximum">ከፍተኛ</string>
+    <string name="math_minimum">ዝቅተኛ</string>
+    <string name="math_supremum">ሱፕሬመም</string>
+    <string name="math_infimum">ኢንፊመም</string>
+    <string name="math_determinant_function">ዲተርሚናንት</string>
+    <string name="math_dimension">ልኬት</string>
+    <string name="math_kernel">ከርነል</string>
+    <string name="math_degree_function">ደረጃ</string>
+    <string name="math_gcd">ታላቁ የጋራ አካፋይ</string>
+    <string name="math_argument">አርጉመንት</string>
+    <string name="math_probability">የመሆን ዕድል</string>
+    <string name="math_modulo">ሞድ</string>
+    <string name="math_alpha">አልፋ</string>
+    <string name="math_beta">ቤታ</string>
+    <string name="math_gamma">ጋማ</string>
+    <string name="math_delta">ዴልታ</string>
+    <string name="math_epsilon">ኤፕሲሎን</string>
+    <string name="math_zeta">ዜታ</string>
+    <string name="math_eta">ኤታ</string>
+    <string name="math_theta">ቴታ</string>
+    <string name="math_iota">ዮታ</string>
+    <string name="math_kappa">ካፓ</string>
+    <string name="math_lambda">ላምዳ</string>
+    <string name="math_mu">ሚው</string>
+    <string name="math_nu">ኒው</string>
+    <string name="math_xi">ክሳይ</string>
+    <string name="math_omicron">ኦሚክሮን</string>
+    <string name="math_pi">ፓይ</string>
+    <string name="math_rho">ሮ</string>
+    <string name="math_sigma">ሲግማ</string>
+    <string name="math_tau">ታው</string>
+    <string name="math_upsilon">ኡፕሲሎን</string>
+    <string name="math_phi">ፊ</string>
+    <string name="math_chi">ካይ</string>
+    <string name="math_psi">ፕሳይ</string>
+    <string name="math_omega">ኦሜጋ</string>
+    <string name="math_real_numbers">እውን ቁጥሮች</string>
+    <string name="math_natural_numbers">የተፈጥሮ ቁጥሮች</string>
+    <string name="math_integers">ኢንቲጀሮች</string>
+    <string name="math_rational_numbers">ምክንያታዊ ቁጥሮች</string>
+    <string name="math_complex_numbers">ውስብስብ ቁጥሮች</string>
+    <string name="math_script_l">የእጅ ጽሑፍ l</string>
+    <string name="math_h_bar">h ባር</string>
+    <string name="math_aleph">አሌፍ</string>
+    <plurals name="math_unit_m">
+        <item quantity="one">ሜትር</item>
+        <item quantity="other">ሜትር</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="one">ሴንቲሜትር</item>
+        <item quantity="other">ሴንቲሜትር</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="one">ሚሊሜትር</item>
+        <item quantity="other">ሚሊሜትር</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="one">ኪሎሜትር</item>
+        <item quantity="other">ኪሎሜትር</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="one">ማይክሮሜትር</item>
+        <item quantity="other">ማይክሮሜትር</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="one">ናኖሜትር</item>
+        <item quantity="other">ናኖሜትር</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="one">ሰከንድ</item>
+        <item quantity="other">ሰከንድ</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="one">ሚሊሰከንድ</item>
+        <item quantity="other">ሚሊሰከንድ</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="one">ማይክሮሰከንድ</item>
+        <item quantity="other">ማይክሮሰከንድ</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="one">ናኖሰከንድ</item>
+        <item quantity="other">ናኖሰከንድ</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="one">ደቂቃ</item>
+        <item quantity="other">ደቂቃ</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="one">ሰዓት</item>
+        <item quantity="other">ሰዓት</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="one">ግራም</item>
+        <item quantity="other">ግራም</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="one">ኪሎግራም</item>
+        <item quantity="other">ኪሎግራም</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="one">ሚሊግራም</item>
+        <item quantity="other">ሚሊግራም</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="one">ማይክሮግራም</item>
+        <item quantity="other">ማይክሮግራም</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="one">ኒውተን</item>
+        <item quantity="other">ኒውተን</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="one">ኪሎኒውተን</item>
+        <item quantity="other">ኪሎኒውተን</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="one">ጁል</item>
+        <item quantity="other">ጁል</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="one">ኪሎጁል</item>
+        <item quantity="other">ኪሎጁል</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="one">ሜጋጁል</item>
+        <item quantity="other">ሜጋጁል</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="one">ዋት</item>
+        <item quantity="other">ዋት</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="one">ኪሎዋት</item>
+        <item quantity="other">ኪሎዋት</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="one">ሜጋዋት</item>
+        <item quantity="other">ሜጋዋት</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="one">ፓስካል</item>
+        <item quantity="other">ፓስካል</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="one">ኪሎፓስካል</item>
+        <item quantity="other">ኪሎፓስካል</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="one">ሄክቶፓስካል</item>
+        <item quantity="other">ሄክቶፓስካል</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="one">ኸርትዝ</item>
+        <item quantity="other">ኸርትዝ</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="one">ኪሎኸርትዝ</item>
+        <item quantity="other">ኪሎኸርትዝ</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="one">ሜጋኸርትዝ</item>
+        <item quantity="other">ሜጋኸርትዝ</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="one">ጊጋኸርትዝ</item>
+        <item quantity="other">ጊጋኸርትዝ</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="one">ቮልት</item>
+        <item quantity="other">ቮልት</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="one">ሚሊቮልት</item>
+        <item quantity="other">ሚሊቮልት</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="one">ኪሎቮልት</item>
+        <item quantity="other">ኪሎቮልት</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="one">አምፔር</item>
+        <item quantity="other">አምፔር</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="one">ሚሊአምፔር</item>
+        <item quantity="other">ሚሊአምፔር</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="one">ኦም</item>
+        <item quantity="other">ኦም</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="one">ኪሎኦም</item>
+        <item quantity="other">ኪሎኦም</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="one">ሜጋኦም</item>
+        <item quantity="other">ሜጋኦም</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="one">ኬልቪን</item>
+        <item quantity="other">ኬልቪን</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="one">ዲግሪ ሴልሺየስ</item>
+        <item quantity="other">ዲግሪ ሴልሺየስ</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="one">ዲግሪ ፋራናይት</item>
+        <item quantity="other">ዲግሪ ፋራናይት</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="one">ሞል</item>
+        <item quantity="other">ሞል</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="one">ሚሊሞል</item>
+        <item quantity="other">ሚሊሞል</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="one">ሊትር</item>
+        <item quantity="other">ሊትር</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="one">ሚሊሊትር</item>
+        <item quantity="other">ሚሊሊትር</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="one">ኤሌክትሮን ቮልት</item>
+        <item quantity="other">ኤሌክትሮን ቮልት</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="one">ኪሎ ኤሌክትሮን ቮልት</item>
+        <item quantity="other">ኪሎ ኤሌክትሮን ቮልት</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="one">ሜጋ ኤሌክትሮን ቮልት</item>
+        <item quantity="other">ሜጋ ኤሌክትሮን ቮልት</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="one">ኩሎምብ</item>
+        <item quantity="other">ኩሎምብ</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="one">ቴስላ</item>
+        <item quantity="other">ቴስላ</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="one">ካንዴላ</item>
+        <item quantity="other">ካንዴላ</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="one">ፓውንድ</item>
+        <item quantity="other">ፓውንድ</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="one">ጫማ</item>
+        <item quantity="other">ጫማ</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="one">ኢንች</item>
+        <item quantity="other">ኢንች</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="one">ማይል</item>
+        <item quantity="other">ማይል</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="one">ኪሎዋት ሰዓት</item>
+        <item quantity="other">ኪሎዋት ሰዓት</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="one">ዋት ሰዓት</item>
+        <item quantity="other">ዋት ሰዓት</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="one">ዴሲቤል</item>
+        <item quantity="other">ዴሲቤል</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="one">አትሞስፌር</item>
+        <item quantity="other">አትሞስፌር</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="one">ባር</item>
+        <item quantity="other">ባር</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="one">ካሎሪ</item>
+        <item quantity="other">ካሎሪ</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="one">ኪሎካሎሪ</item>
+        <item quantity="other">ኪሎካሎሪ</item>
+    </plurals>
+    <string name="math_bold">ደማቅ %1$s</string>
+    <string name="math_script">የእጅ ጽሑፍ %1$s</string>
+    <string name="math_fraktur">ፍራክቱር %1$s</string>
+    <string name="math_dot_product">ዶት</string>
+    <string name="math_cross_product">ክሮስ</string>
+    <string name="math_magnitude">የ%1$s መጠን</string>
+    <string name="math_per">በ</string>
+    <string name="math_yields">ይሰጣል</string>
+    <string name="math_equilibrium">ከሚከተለው ጋር በሚዛን ላይ ነው፦</string>
+    <string name="math_state_aq">በውሃ የሟሟ</string>
+    <string name="math_state_s">ጠጣር</string>
+    <string name="math_state_l">ፈሳሽ</string>
+    <string name="math_state_g">ጋዝ</string>
+    <string name="math_derivative">የ%1$s ደሪቫቲቭ ከ%2$s አንጻር</string>
+    <string name="math_second_derivative">የ%1$s ሁለተኛ ደሪቫቲቭ ከ%2$s አንጻር</string>
+    <string name="math_partial_derivative">የ%1$s ከፊል ደሪቫቲቭ ከ%2$s አንጻር</string>
+    <string name="math_second_partial_derivative">የ%1$s ሁለተኛ ከፊል ደሪቫቲቭ ከ%2$s አንጻር</string>
+    <string name="math_derivative_by">ከ%1$s አንጻር የሚከተለው ደሪቫቲቭ፦</string>
+    <string name="math_partial_derivative_by">ከ%1$s አንጻር የሚከተለው ከፊል ደሪቫቲቭ፦</string>
+    <string name="math_bra">ብራ %1$s</string>
+    <string name="math_ket">ኬት %1$s</string>
+    <string name="math_braket">ብራ %1$s ኬት %2$s</string>
+    <string name="math_nuclide">%1$s %2$s፣ አቶሚክ ቁጥር %3$s</string>
+    <string name="seq_alanine">አላኒን</string>
+    <string name="seq_arginine">አርጂኒን</string>
+    <string name="seq_asparagine">አስፓራጂን</string>
+    <string name="seq_aspartic_acid">አስፓርቲክ አሲድ</string>
+    <string name="seq_cysteine">ሲስቲን</string>
+    <string name="seq_glutamic_acid">ግሉታሚክ አሲድ</string>
+    <string name="seq_glutamine">ግሉታሚን</string>
+    <string name="seq_glycine">ግላይሲን</string>
+    <string name="seq_histidine">ሂስቲዲን</string>
+    <string name="seq_isoleucine">አይሶሉሲን</string>
+    <string name="seq_leucine">ሉሲን</string>
+    <string name="seq_lysine">ላይሲን</string>
+    <string name="seq_methionine">ሜቲዮኒን</string>
+    <string name="seq_phenylalanine">ፌኒላላኒን</string>
+    <string name="seq_proline">ፕሮሊን</string>
+    <string name="seq_serine">ሴሪን</string>
+    <string name="seq_threonine">ትሪዮኒን</string>
+    <string name="seq_tryptophan">ትሪፕቶፋን</string>
+    <string name="seq_tyrosine">ታይሮሲን</string>
+    <string name="seq_valine">ቫሊን</string>
+    <string name="seq_stop">ማቆሚያ</string>
+    <string name="seq_dna">የDNA ቅደም ተከተል</string>
+    <string name="seq_rna">የRNA ቅደም ተከተል</string>
+    <string name="seq_protein">የፕሮቲን ቅደም ተከተል</string>
+    <string name="seq_gc">የGC ይዘት %1$d በመቶ</string>
+    <string name="seq_codon">ኮዶን %1$d</string>
+    <string name="seq_base">ቤዝ %1$d፣ %2$s</string>
+    <string name="seq_residue">አሚኖ አሲድ %1$d</string>
+    <string name="seq_end">የቅደም ተከተል መጨረሻ</string>
+    <string name="seq_start">የቅደም ተከተል መጀመሪያ</string>
+    <string name="seq_end_of_codon">የኮዶን መጨረሻ</string>
+    <string name="seq_start_of_codon">የኮዶን መጀመሪያ</string>
+    <plurals name="seq_bases">
+        <item quantity="one">%d ቤዝ</item>
+        <item quantity="other">%d ቤዞች</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="one">%d ኮዶን</item>
+        <item quantity="other">%d ኮዶኖች</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="one">%d አሚኖ አሲድ</item>
+        <item quantity="other">%d አሚኖ አሲዶች</item>
+    </plurals>
+    <string name="chart_bar">የአሞሌ ገበታ</string>
+    <string name="chart_line">የመስመር ገበታ</string>
+    <string name="chart_pie">የክብ ገበታ</string>
+    <string name="chart_scatter">የነጥብ ስርጭት ገበታ</string>
+    <string name="chart_chart">ገበታ</string>
+    <string name="chart_unnamed_series">ተከታታይ</string>
+    <string name="chart_largest">ትልቁ %1$s፣ %2$d በመቶ</string>
+    <string name="chart_lowest">ዝቅተኛው %1$s፣ %2$s</string>
+    <string name="chart_highest">ከፍተኛው %1$s፣ %2$s</string>
+    <string name="chart_trend_rising">እየጨመረ</string>
+    <string name="chart_trend_falling">እየቀነሰ</string>
+    <string name="chart_trend_flat">ግልጽ አዝማሚያ የለም</string>
+    <string name="chart_percent">%1$d በመቶ</string>
+    <string name="chart_up">በ%1$s ጨምሯል</string>
+    <string name="chart_down">በ%1$s ቀንሷል</string>
+    <string name="chart_end">የተከታታዩ መጨረሻ</string>
+    <string name="chart_start">የተከታታዩ መጀመሪያ</string>
+    <string name="chart_one_series">ብቸኛው ተከታታይ</string>
+    <string name="chart_last_series">የመጨረሻው ተከታታይ</string>
+    <string name="chart_first_series">የመጀመሪያው ተከታታይ</string>
+    <string name="chart_series">ተከታታይ %1$d ከ%2$d፣ %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="one">%d ተከታታይ</item>
+        <item quantity="other">%d ተከታታዮች</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="one">%d አሞሌ</item>
+        <item quantity="other">%d አሞሌዎች</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="one">%d ቁራጭ</item>
+        <item quantity="other">%d ቁራጮች</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="one">%d ነጥብ</item>
+        <item quantity="other">%d ነጥቦች</item>
+    </plurals>
+    <string name="chart_point_of">ነጥብ %1$d ከ%2$d</string>
 </resources>

@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Tühista</string>
     <string name="radial_menu_closed">Menüü on suletud</string>
     <string name="hint_radial_menu">Puudutage ekraani keskosa ja libistage sõrm üksuse suunas, seejärel tõstke see valimiseks üles. Sulgemiseks tõstke sõrm keskel üles.</string>
+    <string name="hint_radial_menu_at_touch">Puudutage kohta, kus menüü avanes, ja libistage üksuse poole, seejärel tõstke sõrm selle valimiseks. Sulgemiseks tõstke sõrm keskel.</string>
 </resources>

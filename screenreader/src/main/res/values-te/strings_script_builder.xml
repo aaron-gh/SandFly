@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">ఇది ఉన్న అడ్డు వరుస లాంటి ప్రతి అడ్డు వరుస</string>
     <string name="script_builder_rule_for_item_choice">తనిఖీ చేసిన ఐటెమ్‌ను పోలిన ప్రతి ఐటెమ్</string>
     <string name="script_builder_setting_command">ఆదేశం</string>
+    <string name="script_builder_recording_item_not_pressed">నియమంలోని ఐటెమ్ నొక్కబడలేదు. దానికి ముందు నొక్కినవి రికార్డ్ చేయబడవు.</string>
+    <string name="script_builder_when_audio_connect">ఆడియో పరికరం కనెక్ట్ అయినప్పుడు</string>
+    <string name="script_builder_when_audio_disconnect">ఆడియో పరికరం డిస్‌కనెక్ట్ అయినప్పుడు</string>
+    <string name="script_builder_when_audio_connect_value">ఆడియో పరికరం కనెక్ట్ అయినప్పుడు: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">ఆడియో పరికరం డిస్‌కనెక్ట్ అయినప్పుడు: %1$s</string>
+    <string name="script_builder_device_name">పరికరం పేరు</string>
 </resources>

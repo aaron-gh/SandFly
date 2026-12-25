@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">Zgjidh gjestin për Detyrat e shpejta</string>
     <string name="command_no_quick_tasks">Asnjë gjest për Detyrat e shpejta</string>
     <string name="command_remove_quick_task">Hiq nga Detyrat e shpejta</string>
+    <string name="commands_category_item_swipes">Rrëshqitjet mbi artikullin</string>
+    <string name="shortcut_add_macro_for_app">Shto makro për këtë aplikacion</string>
+    <string name="title_pref_item_gestures">Gjestet mbi artikujt</string>
+    <string name="title_pref_gesture_order">Renditja e gjesteve</string>
+    <string name="shortcut_item_gestures_for_item">Gjestet për këtë artikull</string>
+    <string name="item_gestures_add_rule">Shto rregull</string>
+    <string name="item_gestures_applies_when">Zbatohet kur</string>
+    <string name="item_gestures_delete_rule">Fshi rregullin</string>
+    <string name="item_gestures_new_name">Rregulli <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">Shfaq si</string>
+    <string name="list_grid_columns_automatic">Automatik</string>
 </resources>

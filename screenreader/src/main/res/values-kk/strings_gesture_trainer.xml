@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Сүртулер</string>
     <string name="gesture_trainer_try_gesture">Қимылды байқап көру</string>
     <string name="gesture_trainer_advice_tap_hold">Соңғы түртуде саусақтар тым ерте көтеріледі. Қысқарақ <xliff:g id="setting">%1$s</xliff:g> қысқарақ ұстауға мүмкіндік береді.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Саусақтар экранның екі жартысын да түртті.</string>
+    <string name="gesture_trainer_group_hold_zones">Жартысында не ширегінде ұстап тұрып, қимыл</string>
+    <string name="gesture_trainer_zone_top_half">жоғарғы жарты</string>
+    <string name="gesture_trainer_zone_bottom_half">төменгі жарты</string>
+    <string name="gesture_trainer_zone_left_half">сол жақ жарты</string>
+    <string name="gesture_trainer_zone_right_half">оң жақ жарты</string>
+    <string name="gesture_trainer_zone_top_left_quarter">жоғарғы сол жақ ширек</string>
+    <string name="gesture_trainer_zone_top_right_quarter">жоғарғы оң жақ ширек</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">төменгі сол жақ ширек</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">төменгі оң жақ ширек</string>
+    <string name="gesture_trainer_how_hold_start">Бір саусақты экранда, жиектерден алысырақ ұстап, қозғалыссыз тұрыңыз. Кемінде <xliff:g id="ms">%1$d</xliff:g> мс өткен соң, ол экранда тұрған кезде, қимылдың қалған бөлігін басқа саусақтармен жасаңыз.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Бір саусақты экранның <xliff:g id="zone">%1$s</xliff:g> бөлігінде, жиектерден алысырақ ұстап, қозғалыссыз тұрыңыз. Кемінде <xliff:g id="ms">%2$d</xliff:g> мс өткен соң, ол экранда тұрған кезде, қимылдың қалған бөлігін басқа саусақтармен жасаңыз.</string>
+    <string name="gesture_trainer_how_hold_end">Ұсталған саусақты ең соңында көтеріңіз.</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g>, түзу сызық бойымен кемінде <xliff:g id="mm">%3$d</xliff:g> мм <xliff:g id="direction">%2$s</xliff:g> сырғытып, көтеріңіз.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g>, шамамен 2 см <xliff:g id="first">%2$s</xliff:g> сырғытыңыз, содан кейін көтермей шамамен 2 см тура кері <xliff:g id="second">%3$s</xliff:g> жылжытып, көтеріңіз.</string>
+    <string name="gesture_trainer_how_hold_edge">Бір саусақты <xliff:g id="edge">%1$s</xliff:g> жанынан, жиектен ең көбі <xliff:g id="edge_width">%2$d</xliff:g> мм қашықтықта бастап, экранның ішіне қарай кемінде <xliff:g id="mm">%4$d</xliff:g> мм <xliff:g id="direction">%3$s</xliff:g> сырғытып, көтеріңіз.</string>
+    <string name="gesture_trainer_how_hold_along">Бір саусақты <xliff:g id="edge">%1$s</xliff:g> жанынан, жиектен ең көбі <xliff:g id="edge_width">%2$d</xliff:g> мм қашықтықта бастап, оның бойымен кемінде <xliff:g id="mm">%4$d</xliff:g> мм <xliff:g id="direction">%3$s</xliff:g> сырғытып, көтеріңіз.</string>
+    <string name="gesture_trainer_how_hold_corner">Экранның <xliff:g id="corner">%2$s</xliff:g> бұрышын бір саусақпен <xliff:g id="taps">%1$s</xliff:g> түртіңіз, екі жиектен де ең көбі <xliff:g id="size">%3$d</xliff:g> мм қашықтықта, және жылдам көтеріңіз.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Басқа саусақтар ұсталған саусақтан <xliff:g id="ms">%1$d</xliff:g> мс кейін тиді, ал ұсталған саусақ алдымен кемінде <xliff:g id="limit">%2$d</xliff:g> мс экранда тұруы керек.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Бірінші саусақты қойып, басқа саусақтар экранға тигенге дейін сәл күтіңіз.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Ұсталған саусақ басқа саусақтар қимылды аяқтамай тұрып көтерілді.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Басқа саусақтар бүкіл қимылды жасап, көтерілгенге дейін бірінші саусақты экранда ұстаңыз.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Ұсталған саусақтан басқа саусақтар: <xliff:g id="wanted">%2$d</xliff:g> орнына <xliff:g id="fingers">%1$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Ұсталған саусақ <xliff:g id="zone">%1$s</xliff:g> бөлігінде болды, ал бұл жаттығуда ол <xliff:g id="wanted">%2$s</xliff:g> бөлігінде ұсталады.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Ұсталған саусақты жаттығу атаған жартының не ширектің ішіне, экранның ортасынан алысырақ қойыңыз.</string>
+    <string name="gesture_trainer_measure_hold_first">ұсталған саусақ басқалардан <xliff:g id="ms">%1$d</xliff:g> мс бұрын тиді</string>
 </resources>

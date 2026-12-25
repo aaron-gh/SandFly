@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">Шуурхай даалгаврын зангаа сонгох</string>
     <string name="command_no_quick_tasks">Шуурхай даалгаврын зангаа алга</string>
     <string name="command_remove_quick_task">Шуурхай даалгавраас хасах</string>
+    <string name="commands_category_item_swipes">Зүйл дээр шудрах</string>
+    <string name="shortcut_add_macro_for_app">Энэ аппад макро нэмэх</string>
+    <string name="title_pref_item_gestures">Зүйл дээрх зангаа</string>
+    <string name="title_pref_gesture_order">Зангааны дараалал</string>
+    <string name="shortcut_item_gestures_for_item">Энэ зүйлийн зангаа</string>
+    <string name="item_gestures_add_rule">Дүрэм нэмэх</string>
+    <string name="item_gestures_applies_when">Хэрэгжих нөхцөл</string>
+    <string name="item_gestures_delete_rule">Дүрэм устгах</string>
+    <string name="item_gestures_new_name">Дүрэм <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">Харуулах хэлбэр</string>
+    <string name="list_grid_columns_automatic">Автомат</string>
 </resources>

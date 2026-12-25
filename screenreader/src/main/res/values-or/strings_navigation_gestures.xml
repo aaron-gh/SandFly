@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">ପରବର୍ତ୍ତୀ ହେଡିଂ 5</string>
   <string name="shortcut_previous_heading_6">ପୂର୍ବବର୍ତ୍ତୀ ହେଡିଂ 6</string>
   <string name="shortcut_next_heading_6">ପରବର୍ତ୍ତୀ ହେଡିଂ 6</string>
+    <string name="shortcut_text_start">ଟେକ୍ସଟର ଆରମ୍ଭ</string>
+    <string name="shortcut_text_end">ଟେକ୍ସଟର ଶେଷ</string>
 </resources>

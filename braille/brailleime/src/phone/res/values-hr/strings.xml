@@ -269,4 +269,13 @@
         <item quantity="few">%d prijedloga za automatsko dovršavanje</item>
         <item quantity="other">%d prijedloga za automatsko dovršavanje</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Prijedlozi riječi</string>
+    <string name="title_pref_braille_next_word_suggestions">Prijedlozi sljedeće riječi</string>
+    <string name="title_pref_ignored_edges">Zanemareni rubovi</string>
+    <string name="title_pref_ignored_edge_top">Gornji rub</string>
+    <string name="title_pref_ignored_edge_bottom">Donji rub</string>
+    <string name="title_pref_ignored_edge_left">Lijevi rub</string>
+    <string name="title_pref_ignored_edge_right">Desni rub</string>
+    <string name="value_ignored_edge_off">Isključeno</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

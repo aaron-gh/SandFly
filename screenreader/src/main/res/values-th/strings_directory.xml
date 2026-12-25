@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">จัดเรียงตาม</string>
+    <string name="directory_sort_name">ชื่อ ก ถึง ฮ</string>
+    <string name="directory_sort_name_descending">ชื่อ ฮ ถึง ก</string>
+    <string name="directory_sort_added">เพิ่มล่าสุด</string>
+    <string name="directory_sort_updated">อัปเดตล่าสุด</string>
+    <string name="directory_sort_rating">คะแนนสูงสุด</string>
+    <string name="directory_sort_downloads">ดาวน์โหลดมากที่สุด</string>
+    <string name="directory_category">หมวดหมู่</string>
+    <string name="directory_category_of">หมวดหมู่ของ <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_category_all">ทุกหมวดหมู่</string>
+    <string name="directory_category_none">ไม่มีหมวดหมู่</string>
+    <plurals name="directory_category_items">
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> รายการ</item>
+    </plurals>
+    <string name="directory_category_value">หมวดหมู่: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">เลือกหมวดหมู่</string>
+    <string name="directory_no_categories">ไม่มีหมวดหมู่</string>
+    <string name="directory_error_category">หมวดหมู่นี้ใช้กับรายการประเภทนี้ไม่ได้</string>
+</resources>

@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">ဘာမျှမဟုတ်</string>
     <string name="value_locked_touch_sound">အသံ</string>
     <string name="value_locked_touch_vibration">တုန်ခါမှု</string>
+    <string name="value_lock_touch_proximity_in_call">ခေါ်ဆိုမှုအတွင်း အနီးကပ်အာရုံခံကိရိယာကို ဖုံးထားစဉ်</string>
 </resources>

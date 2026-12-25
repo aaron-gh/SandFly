@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">ਤਤਕਾਲ ਕਾਰਜ ਇਸ਼ਾਰਾ ਚੁਣੋ</string>
     <string name="command_no_quick_tasks">ਕੋਈ ਤਤਕਾਲ ਕਾਰਜ ਇਸ਼ਾਰਾ ਨਹੀਂ</string>
     <string name="command_remove_quick_task">ਤਤਕਾਲ ਕਾਰਜ ਵਿੱਚੋਂ ਹਟਾਓ</string>
+    <string name="commands_category_item_swipes">ਆਈਟਮ \'ਤੇ ਸਵਾਈਪ</string>
+    <string name="shortcut_add_macro_for_app">ਇਸ ਐਪ ਲਈ ਮੈਕਰੋ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="title_pref_item_gestures">ਆਈਟਮਾਂ \'ਤੇ ਇਸ਼ਾਰੇ</string>
+    <string name="title_pref_gesture_order">ਇਸ਼ਾਰਿਆਂ ਦਾ ਕ੍ਰਮ</string>
+    <string name="shortcut_item_gestures_for_item">ਇਸ ਆਈਟਮ ਲਈ ਇਸ਼ਾਰੇ</string>
+    <string name="item_gestures_add_rule">ਨਿਯਮ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="item_gestures_applies_when">ਕਦੋਂ ਲਾਗੂ ਹੁੰਦਾ ਹੈ</string>
+    <string name="item_gestures_delete_rule">ਨਿਯਮ ਮਿਟਾਓ</string>
+    <string name="item_gestures_new_name">ਨਿਯਮ <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">ਇਸ ਤਰ੍ਹਾਂ ਦਿਖਾਓ</string>
+    <string name="list_grid_columns_automatic">ਆਟੋਮੈਟਿਕ</string>
 </resources>

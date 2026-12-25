@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Kichwa cha 5 kinachofuata</string>
   <string name="shortcut_previous_heading_6">Kichwa cha 6 kilichotangulia</string>
   <string name="shortcut_next_heading_6">Kichwa cha 6 kinachofuata</string>
+    <string name="shortcut_text_start">Mwanzo wa maandishi</string>
+    <string name="shortcut_text_end">Mwisho wa maandishi</string>
 </resources>

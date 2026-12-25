@@ -268,4 +268,13 @@
         <item quantity="one">%d automaattisen täydennyksen ehdotus</item>
         <item quantity="other">%d automaattisen täydennyksen ehdotusta</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Sanaehdotukset</string>
+    <string name="title_pref_braille_next_word_suggestions">Seuraavan sanan ehdotukset</string>
+    <string name="title_pref_ignored_edges">Ohitettavat reunat</string>
+    <string name="title_pref_ignored_edge_top">Yläreuna</string>
+    <string name="title_pref_ignored_edge_bottom">Alareuna</string>
+    <string name="title_pref_ignored_edge_left">Vasen reuna</string>
+    <string name="title_pref_ignored_edge_right">Oikea reuna</string>
+    <string name="value_ignored_edge_off">Pois päältä</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

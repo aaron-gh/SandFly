@@ -268,4 +268,13 @@
         <item quantity="one">Osatze automatikoko %d iradokizun</item>
         <item quantity="other">Osatze automatikoko %d iradokizun</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Hitz-iradokizunak</string>
+    <string name="title_pref_braille_next_word_suggestions">Hurrengo hitzaren iradokizunak</string>
+    <string name="title_pref_ignored_edges">Kontuan hartzen ez diren ertzak</string>
+    <string name="title_pref_ignored_edge_top">Goiko ertza</string>
+    <string name="title_pref_ignored_edge_bottom">Beheko ertza</string>
+    <string name="title_pref_ignored_edge_left">Ezkerreko ertza</string>
+    <string name="title_pref_ignored_edge_right">Eskuineko ertza</string>
+    <string name="value_ignored_edge_off">Desaktibatuta</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Ghairi</string>
     <string name="radial_menu_closed">Menyu imefungwa</string>
     <string name="hint_radial_menu">Gusa katikati ya skrini na telezesha kuelekea kipengee, kisha inua ili kukichagua. Inua katikati ili kufunga.</string>
+    <string name="hint_radial_menu_at_touch">Gusa mahali menyu ilipofunguka na telezesha kuelekea kipengee, kisha inua ili kukichagua. Inua katikati ili kufunga.</string>
 </resources>

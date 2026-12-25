@@ -4379,4 +4379,13 @@
     <string name="title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap">右下 4 分の 1 を長押ししながら、右下隅をトリプルタップ</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise">右下 4 分の 1 を長押ししながら、2 本の指で時計回りに回転</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise">右下 4 分の 1 を長押ししながら、2 本の指で反時計回りに回転</string>
+    <string-array name="pref_sandfly_keyboard_braille_presses_entries">
+        <item>キーを同時に押す</item>
+        <item>キーを1つずつ押す</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_braille_keys_entries">
+        <item>パーキンス配列: F D S J K L</item>
+        <item>左手: Q W E A S D</item>
+        <item>右手: Y U I H J K</item>
+    </string-array>
 </resources>

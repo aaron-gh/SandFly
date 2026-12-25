@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">แสดงหน้าจอแล้ว</string>
     <string name="individual_sound_full_charge">ชาร์จเต็ม</string>
     <string name="individual_sound_emoji">อิโมจิ</string>
+    <string name="individual_sound_unlock">ปลดล็อก</string>
+    <string name="individual_vibration_braille_space_or_cursor">แป้นพิมพ์อักษรเบรลล์: ช่องว่างหรือการย้ายเคอร์เซอร์</string>
+    <string name="individual_vibration_braille_delete">แป้นพิมพ์อักษรเบรลล์: การลบอักขระ</string>
 </resources>

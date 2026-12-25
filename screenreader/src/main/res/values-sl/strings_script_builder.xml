@@ -296,4 +296,10 @@
     <string name="script_builder_rule_for_row">Vsaka vrstica, kot je tista, v kateri je</string>
     <string name="script_builder_rule_for_item_choice">Vsak element, podoben pregledanemu elementu</string>
     <string name="script_builder_setting_command">Ukaz</string>
+    <string name="script_builder_recording_item_not_pressed">Element pravila ni bil pritisnjen. Pritiski pred njim niso posneti.</string>
+    <string name="script_builder_when_audio_connect">Ko se poveže zvočna naprava</string>
+    <string name="script_builder_when_audio_disconnect">Ko se prekine povezava zvočne naprave</string>
+    <string name="script_builder_when_audio_connect_value">Ko se poveže zvočna naprava: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Ko se prekine povezava zvočne naprave: %1$s</string>
+    <string name="script_builder_device_name">Ime naprave</string>
 </resources>

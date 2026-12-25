@@ -173,4 +173,6 @@
     <string name="bk_gesture_previous_field_suggestion">ପୂର୍ବବର୍ତ୍ତୀ ସ୍ୱତଃପୂରଣ ପରାମର୍ଶ</string>
     <string name="bk_gesture_next_field_suggestion">ପରବର୍ତ୍ତୀ ସ୍ୱତଃପୂରଣ ପରାମର୍ଶ</string>
     <string name="bk_gesture_choose_field_suggestion">ସ୍ୱତଃପୂରଣ ପରାମର୍ଶ ବାଛନ୍ତୁ</string>
+    <string name="code_user_facing_name_georgian">ଜର୍ଜିଆନ୍</string>
+    <string name="braille_imported_tables_title">ଆମଦାନୀ ହୋଇଥିବା ଟେବୁଲ୍</string>
 </resources>

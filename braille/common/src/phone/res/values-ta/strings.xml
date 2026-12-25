@@ -173,4 +173,6 @@
     <string name="bk_gesture_previous_field_suggestion">முந்தைய தானியங்கு நிரப்புப் பரிந்துரை</string>
     <string name="bk_gesture_next_field_suggestion">அடுத்த தானியங்கு நிரப்புப் பரிந்துரை</string>
     <string name="bk_gesture_choose_field_suggestion">தானியங்கு நிரப்புப் பரிந்துரையைத் தேர்ந்தெடு</string>
+    <string name="code_user_facing_name_georgian">ஜார்ஜியன்</string>
+    <string name="braille_imported_tables_title">இறக்குமதி செய்த அட்டவணைகள்</string>
 </resources>

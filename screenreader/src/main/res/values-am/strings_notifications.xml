@@ -413,4 +413,5 @@
     <string name="notification_stream_notification">የማሳወቂያ መጠን</string>
     <string name="notification_stream_alarm">የማንቂያ መጠን</string>
     <string name="notification_history_tile_label">የማሳወቂያ ታሪክ</string>
+    <string name="notification_summary_lock_screen_title">ማያ ገጹ ሲበራ የማያ ገጽ ቁልፍ ማሳወቂያዎችን አንብብ</string>
 </resources>

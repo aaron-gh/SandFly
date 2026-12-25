@@ -100,4 +100,15 @@
     <string name="command_choose_quick_task">Choisir un geste Tâches rapides</string>
     <string name="command_no_quick_tasks">Aucun geste Tâches rapides</string>
     <string name="command_remove_quick_task">Retirer des Tâches rapides</string>
+    <string name="commands_category_item_swipes">Balayages sur l\'élément</string>
+    <string name="shortcut_add_macro_for_app">Ajouter une macro pour cette application</string>
+    <string name="title_pref_item_gestures">Gestes sur les éléments</string>
+    <string name="title_pref_gesture_order">Ordre des gestes</string>
+    <string name="shortcut_item_gestures_for_item">Gestes pour cet élément</string>
+    <string name="item_gestures_add_rule">Ajouter une règle</string>
+    <string name="item_gestures_applies_when">S\'applique quand</string>
+    <string name="item_gestures_delete_rule">Supprimer la règle</string>
+    <string name="item_gestures_new_name">Règle <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">Afficher sous forme de</string>
+    <string name="list_grid_columns_automatic">Automatique</string>
 </resources>

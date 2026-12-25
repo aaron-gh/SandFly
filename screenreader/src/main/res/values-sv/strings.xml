@@ -4401,4 +4401,13 @@
     <string name="title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap">Håll kvar i nedre högra fjärdedelen och trippeltryck på nedre högra hörnet</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise">Håll kvar i nedre högra fjärdedelen och vrid medurs med 2 fingrar</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise">Håll kvar i nedre högra fjärdedelen och vrid moturs med 2 fingrar</string>
+    <string-array name="pref_sandfly_keyboard_braille_presses_entries">
+        <item>Tangenter samtidigt</item>
+        <item>En tangent i taget</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_braille_keys_entries">
+        <item>Perkins-layout: F D S J K L</item>
+        <item>Vänster hand: Q W E A S D</item>
+        <item>Höger hand: Y U I H J K</item>
+    </string-array>
 </resources>

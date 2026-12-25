@@ -72,4 +72,6 @@
     <string name="summary_pref_on_device_ai_ignore_memory_limits">এই ফ’নটোত থকাতকৈ অধিক মেমৰিৰ প্ৰয়োজন থকা মডেল বাছনি কৰিব দিয়ে, আৰু Androidএ বন্ধ কৰিলে কি হয় পৰীক্ষা কৰিবলৈ খালী মেমৰি পৰীক্ষা নকৰাকৈ সেইটো ল’ড কৰে।</string>
     <string name="on_device_ai_not_enough_memory">%1$sৰ বাবে পৰ্যাপ্ত খালী মেমৰি নাই। কিছুমান এপ বন্ধ কৰক, বা ডিভাইচত থকা AIৰ ছেটিঙত এটা সৰু মডেল বাছনি কৰক।</string>
     <string name="on_device_ai_stopped">%1$s বন্ধ হ’ল, সম্ভৱতঃ ফ’নটোৰ মেমৰি শেষ হোৱাৰ বাবে। ডিভাইচত থকা AIৰ ছেটিঙত এটা সৰু মডেল বাছনি কৰক।</string>
+    <string name="on_device_ai_timed_out">%1$sএ উত্তৰ দিবলৈ অতি বেছি সময় ল’লে। পুনৰ চেষ্টা কৰক, বা ডিভাইচত থকা AIৰ ছেটিঙত উত্তৰৰ সময়সীমা দীঘলীয়া কৰক।</string>
+    <string name="on_device_ai_still_stopping">ডিভাইচত থকা মডেলটোৱে এতিয়াও আগৰ উত্তৰটো বন্ধ কৰি আছে। অলপ পাছত পুনৰ চেষ্টা কৰক।</string>
 </resources>

@@ -346,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">സ്‌ക്രീനിൽ ബ്രെയ്‌ലി ഔട്ട്‌പുട്ട് ഓഫാക്കി</string>
     <string name="pref_secondary_output_code_title">രണ്ടാമത്തെ ബ്രെയ്‌ലി പട്ടിക</string>
     <string name="pref_secondary_output_code_none">ഒന്നുമില്ല</string>
+    <string name="bd_preference_key_learning_mode_title">ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ കമാൻഡുകൾ പരിശീലിക്കുക</string>
+    <string name="bd_preference_key_learning_mode_summary_active">നിങ്ങളുടെ ബ്രെയ്‌ലി ഡിസ്‌പ്ലേയിൽ ലഭ്യമായ കമാൻഡുകൾ പഠിക്കുക</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">കമാൻഡുകൾ പഠിക്കാൻ ഒരു ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ കണക്റ്റ് ചെയ്യുക</string>
+    <string name="bd_learning_mode_instructions">ഒരു ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ കീയുടെ പ്രവർത്തനം അറിയാൻ അത് അമർത്തുക. പുറത്തുകടക്കാൻ Control + W അല്ലെങ്കിൽ Escape അമർത്തുക.</string>
+    <string name="bd_learning_mode_outro_message">പഠന മോഡ് നിർത്തുന്നു</string>
+    <string name="bd_learning_mode_no_display_found">ഡിസ്‌പ്ലേ കണ്ടെത്തിയില്ല, പഠന മോഡ് നിർത്തുന്നു. ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ കണക്റ്റ് ചെയ്ത് പഠന മോഡ് വീണ്ടും ആരംഭിക്കുക.</string>
+    <string name="display_access_channel">ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ ഉപയോഗിക്കുന്ന ആപ്പുകൾ</string>
+    <string name="display_access_ask_title">നിങ്ങളുടെ ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ ഉപയോഗിക്കാൻ <xliff:g id="app" example="LinDeck">%1$s</xliff:g>-നെ അനുവദിക്കണോ?</string>
+    <string name="display_access_ask_text">നിങ്ങൾ അനുവദിക്കുന്നത് വരെ SandFly ഡിസ്‌പ്ലേ ഉപയോഗിക്കുന്നത് തുടരും.</string>
+    <string name="display_access_warning"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ ഉപയോഗിക്കുമ്പോൾ, നിങ്ങൾ ടൈപ്പ് ചെയ്യുന്നത് ഉൾപ്പെടെ ഡിസ്‌പ്ലേയിൽ അമർത്തുന്ന എല്ലാ കീകളും അതിന് ലഭിക്കും, അത് തിരഞ്ഞെടുക്കുന്നത് സെല്ലുകളിൽ കാണിക്കുകയും ചെയ്യും. ആ സമയത്ത് SandFly ഡിസ്‌പ്ലേ ഉപയോഗിക്കില്ല. വിശ്വസിക്കുന്ന ആപ്പുകളെ മാത്രം അനുവദിക്കുക.</string>
+    <string name="display_access_allow">അനുവദിക്കുക</string>
+    <string name="display_access_deny">അനുവദിക്കരുത്</string>
+    <string name="display_access_apps_title">ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ ഉപയോഗിക്കുന്ന ആപ്പുകൾ</string>
+    <string name="display_access_apps_summary">നിങ്ങൾ അനുവദിക്കുന്ന ആപ്പുകൾക്ക് അവയുടെ സ്വന്തം BRLTTY ഉപയോഗിച്ച് ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ ഉപയോഗിക്കാം. ഒരു ആപ്പ് അത് ഉപയോഗിക്കുമ്പോൾ, SandFly ഡിസ്‌പ്ലേ ഉപയോഗിക്കില്ല, ഡിസ്‌പ്ലേയിൽ അമർത്തുന്ന എല്ലാ കീകളും ആപ്പിന് ലഭിക്കും.</string>
+    <string name="display_access_apps_none">ഒരു ആപ്പിനും ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ ഉപയോഗിക്കാനാകില്ല.</string>
+    <string name="pref_bd_math_code_title">ഗണിത ബ്രെയ്‌ലി കോഡ്</string>
+    <string name="pref_bd_latex_as_math_title">LaTeX ഗണിതമായി കാണിക്കുക</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB സാങ്കേതികം</string>
+    <string name="pref_bd_following_items_title">മൾട്ടി-ലൈൻ ഡിസ്‌പ്ലേകളിൽ തുടർന്നുള്ള ഇനങ്ങൾ കാണിക്കുക</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad ഗ്രാഫിക് ഏരിയ</string>
+    <string name="pref_bd_graphic_area_text_title">ടെക്സ്റ്റ്</string>
+    <string name="pref_bd_graphic_area_focused_image_title">ഫോക്കസിലുള്ള ഇനത്തിന്റെ ചിത്രം</string>
 </resources>

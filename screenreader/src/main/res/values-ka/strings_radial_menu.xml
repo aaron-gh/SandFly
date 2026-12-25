@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">გაუქმება</string>
     <string name="radial_menu_closed">მენიუ დახურულია</string>
     <string name="hint_radial_menu">შეეხეთ ეკრანის შუა ნაწილს და გაასრიალეთ თითი ელემენტისკენ, შემდეგ აუშვით თითი ასარჩევად. დასახურად თითი შუაში აუშვით.</string>
+    <string name="hint_radial_menu_at_touch">შეეხეთ იქ, სადაც მენიუ გაიხსნა, გაასრიალეთ თითი ერთეულისკენ და აწიეთ მის ასარჩევად. დასახურად თითი შუაში აწიეთ.</string>
 </resources>

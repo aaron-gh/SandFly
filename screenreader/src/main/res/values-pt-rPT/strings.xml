@@ -4421,4 +4421,13 @@
     <string name="title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap">Manter premido no quarto inferior direito e depois tocar três vezes no canto inferior direito</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise">Manter premido no quarto inferior direito e depois rodar no sentido dos ponteiros do relógio com 2 dedos</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise">Manter premido no quarto inferior direito e depois rodar no sentido contrário ao dos ponteiros do relógio com 2 dedos</string>
+    <string-array name="pref_sandfly_keyboard_braille_presses_entries">
+        <item>Teclas em simultâneo</item>
+        <item>Uma tecla de cada vez</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_braille_keys_entries">
+        <item>Esquema Perkins: F D S J K L</item>
+        <item>Mão esquerda: Q W E A S D</item>
+        <item>Mão direita: Y U I H J K</item>
+    </string-array>
 </resources>

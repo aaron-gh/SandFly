@@ -187,4 +187,5 @@
     <string name="script_permission_files">Жалпы сактагычтагы файлдарды окуу, өзгөртүү жана өчүрүү</string>
     <string name="script_files_access">Бул скрипт SandFly үчүн «Бардык файлдарга мүмкүнчүлүк» уруксатын талап кылат.</string>
     <string name="script_files_access_java">Java кодун иштеткен скрипттер да бул мүмкүнчүлүккө ээ болот: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">Касиеттери</string>
 </resources>

@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Ništa</string>
     <string name="value_locked_touch_sound">Zvuk</string>
     <string name="value_locked_touch_vibration">Vibracija</string>
+    <string name="value_lock_touch_proximity_in_call">Dok je senzor blizine pokriven tijekom poziva</string>
 </resources>

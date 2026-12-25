@@ -282,4 +282,10 @@
     <string name="script_builder_rule_for_row">ਇਹ ਜਿਸ ਕਤਾਰ ਵਿੱਚ ਹੈ ਉਸ ਵਰਗੀ ਹਰ ਕਤਾਰ</string>
     <string name="script_builder_rule_for_item_choice">ਜਾਂਚੀ ਗਈ ਆਈਟਮ ਵਰਗੀ ਹਰ ਆਈਟਮ</string>
     <string name="script_builder_setting_command">ਕਮਾਂਡ</string>
+    <string name="script_builder_recording_item_not_pressed">ਨਿਯਮ ਵਾਲੀ ਆਈਟਮ ਨਹੀਂ ਦਬਾਈ ਗਈ। ਉਸ ਤੋਂ ਪਹਿਲਾਂ ਦੇ ਦਬਾਅ ਰਿਕਾਰਡ ਨਹੀਂ ਕੀਤੇ ਜਾਂਦੇ।</string>
+    <string name="script_builder_when_audio_connect">ਜਦੋਂ ਕੋਈ ਆਡੀਓ ਡੀਵਾਈਸ ਕਨੈਕਟ ਹੁੰਦਾ ਹੈ</string>
+    <string name="script_builder_when_audio_disconnect">ਜਦੋਂ ਕੋਈ ਆਡੀਓ ਡੀਵਾਈਸ ਡਿਸਕਨੈਕਟ ਹੁੰਦਾ ਹੈ</string>
+    <string name="script_builder_when_audio_connect_value">ਜਦੋਂ ਕੋਈ ਆਡੀਓ ਡੀਵਾਈਸ ਕਨੈਕਟ ਹੁੰਦਾ ਹੈ: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">ਜਦੋਂ ਕੋਈ ਆਡੀਓ ਡੀਵਾਈਸ ਡਿਸਕਨੈਕਟ ਹੁੰਦਾ ਹੈ: %1$s</string>
+    <string name="script_builder_device_name">ਡੀਵਾਈਸ ਦਾ ਨਾਮ</string>
 </resources>

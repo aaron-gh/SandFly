@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Batal</string>
     <string name="radial_menu_closed">Menu ditutup</string>
     <string name="hint_radial_menu">Sentuh bahagian tengah skrin dan luncurkan ke arah item, kemudian angkat untuk memilihnya. Angkat di tengah untuk menutup.</string>
+    <string name="hint_radial_menu_at_touch">Sentuh tempat menu dibuka dan luncurkan ke arah item, kemudian angkat jari untuk memilihnya. Angkat jari di tengah untuk menutup.</string>
 </resources>

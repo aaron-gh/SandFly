@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">Подреди по</string>
+    <string name="directory_sort_name">Име, А до Ш</string>
+    <string name="directory_sort_name_descending">Име, Ш до А</string>
+    <string name="directory_sort_added">Најново додадени</string>
+    <string name="directory_sort_updated">Неодамна ажурирани</string>
+    <string name="directory_sort_rating">Најдобро оценети</string>
+    <string name="directory_sort_downloads">Најмногу преземани</string>
+    <string name="directory_category">Категорија</string>
+    <string name="directory_category_of">Категорија на <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_category_all">Сите категории</string>
+    <string name="directory_category_none">Без категорија</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> ставка</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> ставки</item>
+    </plurals>
+    <string name="directory_category_value">Категорија: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">Избери категорија</string>
+    <string name="directory_no_categories">Нема категории</string>
+    <string name="directory_error_category">Оваа категорија не е достапна за овој вид ставка.</string>
+</resources>

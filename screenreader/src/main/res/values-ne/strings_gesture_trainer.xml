@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">स्क्रबहरू</string>
     <string name="gesture_trainer_try_gesture">जेस्चर प्रयास गर्नुहोस्</string>
     <string name="gesture_trainer_advice_tap_hold">अन्तिम ट्यापमा औँलाहरू धेरै चाँडो उठ्छन्। छोटो <xliff:g id="setting">%1$s</xliff:g> ले छोटो थिचाइ अनुमति दिन्छ।</string>
+    <string name="gesture_trainer_finding_tap_both_halves">औँलाहरूले स्क्रिनका दुवै आधामा ट्याप गरे।</string>
+    <string name="gesture_trainer_group_hold_zones">आधा वा चौथाइमा होल्ड गरी त्यसपछि जेस्चर</string>
+    <string name="gesture_trainer_zone_top_half">माथिल्लो आधा</string>
+    <string name="gesture_trainer_zone_bottom_half">तल्लो आधा</string>
+    <string name="gesture_trainer_zone_left_half">बायाँ आधा</string>
+    <string name="gesture_trainer_zone_right_half">दायाँ आधा</string>
+    <string name="gesture_trainer_zone_top_left_quarter">माथिल्लो बायाँ चौथाइ</string>
+    <string name="gesture_trainer_zone_top_right_quarter">माथिल्लो दायाँ चौथाइ</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">तल्लो बायाँ चौथाइ</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">तल्लो दायाँ चौथाइ</string>
+    <string name="gesture_trainer_how_hold_start">एउटा औँला स्क्रिनमा, किनाराहरूबाट टाढा राखेर स्थिर राख्नुहोस्। कम्तीमा <xliff:g id="ms">%1$d</xliff:g> मिलिसेकेन्डपछि, त्यो औँला नउठाईकन, जेस्चरको बाँकी भाग अन्य औँलाहरूले गर्नुहोस्।</string>
+    <string name="gesture_trainer_how_hold_start_zone">एउटा औँला स्क्रिनको <xliff:g id="zone">%1$s</xliff:g> मा, किनाराहरूबाट टाढा राखेर स्थिर राख्नुहोस्। कम्तीमा <xliff:g id="ms">%2$d</xliff:g> मिलिसेकेन्डपछि, त्यो औँला नउठाईकन, जेस्चरको बाँकी भाग अन्य औँलाहरूले गर्नुहोस्।</string>
+    <string name="gesture_trainer_how_hold_end">होल्ड गरिएको औँला अन्तिममा उठाउनुहोस्।</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g> सीधा रेखामा कम्तीमा <xliff:g id="mm">%3$d</xliff:g> मिमि <xliff:g id="direction">%2$s</xliff:g> सार्नुहोस्, त्यसपछि उठाउनुहोस्।</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g> करिब २ सेमी <xliff:g id="first">%2$s</xliff:g> सार्नुहोस्, त्यसपछि नउठाईकन करिब २ सेमी सीधै <xliff:g id="second">%3$s</xliff:g> फर्कनुहोस् र उठाउनुहोस्।</string>
+    <string name="gesture_trainer_how_hold_edge">एउटा औँला <xliff:g id="edge">%1$s</xliff:g>, किनाराबाट बढीमा <xliff:g id="edge_width">%2$d</xliff:g> मिमि भित्र राखेर सुरु गर्नुहोस् र स्क्रिनभित्र कम्तीमा <xliff:g id="mm">%4$d</xliff:g> मिमि <xliff:g id="direction">%3$s</xliff:g> सार्नुहोस्, त्यसपछि उठाउनुहोस्।</string>
+    <string name="gesture_trainer_how_hold_along">एउटा औँला किनाराबाट बढीमा <xliff:g id="edge_width">%2$d</xliff:g> मिमि भित्र राखेर सुरु गर्नुहोस् र <xliff:g id="edge">%1$s</xliff:g> कम्तीमा <xliff:g id="mm">%4$d</xliff:g> मिमि <xliff:g id="direction">%3$s</xliff:g> सार्नुहोस्, त्यसपछि उठाउनुहोस्।</string>
+    <string name="gesture_trainer_how_hold_corner">स्क्रिनको <xliff:g id="corner">%2$s</xliff:g> कुनामा, दुवै किनाराबाट बढीमा <xliff:g id="size">%3$d</xliff:g> मिमि भित्र, एउटा औँलाले <xliff:g id="taps">%1$s</xliff:g> ट्याप गर्नुहोस् र छिटो उठाउनुहोस्।</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">अन्य औँलाहरू होल्ड गरिएको औँलाभन्दा <xliff:g id="ms">%1$d</xliff:g> मिलिसेकेन्डपछि छोए, तर होल्ड गरिएको औँला पहिले कम्तीमा <xliff:g id="limit">%2$d</xliff:g> मिलिसेकेन्ड राखिनुपर्छ।</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">पहिलो औँला राखेर अन्य औँलाहरूले स्क्रिन छुनुअघि केही बेर पर्खनुहोस्।</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">अन्य औँलाहरूले जेस्चर पूरा गर्नुअघि नै होल्ड गरिएको औँला उठ्यो।</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">अन्य औँलाहरूले पूरा जेस्चर गरेर नउठाएसम्म पहिलो औँला स्क्रिनमै राख्नुहोस्।</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">होल्ड गरिएकोबाहेकका औँलाहरू: <xliff:g id="wanted">%2$d</xliff:g> को सट्टा <xliff:g id="fingers">%1$d</xliff:g>।</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">होल्ड गरिएको औँला <xliff:g id="zone">%1$s</xliff:g> मा थियो, र यो अभ्यासले यसलाई <xliff:g id="wanted">%2$s</xliff:g> मा होल्ड गर्छ।</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">होल्ड गरिएको औँला अभ्यासले भनेको आधा वा चौथाइभित्र राम्ररी, स्क्रिनको बीचबाट टाढा राख्नुहोस्।</string>
+    <string name="gesture_trainer_measure_hold_first">होल्ड गरिएको औँला अरूभन्दा <xliff:g id="ms">%1$d</xliff:g> मिलिसेकेन्ड अघि राखियो</string>
 </resources>

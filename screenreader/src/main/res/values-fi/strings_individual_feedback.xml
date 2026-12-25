@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Näyttö näkyvissä</string>
     <string name="individual_sound_full_charge">Täysi lataus</string>
     <string name="individual_sound_emoji">Emoji</string>
+    <string name="individual_sound_unlock">Lukituksen avaus</string>
+    <string name="individual_vibration_braille_space_or_cursor">Pistekirjoitusnäppäimistö: välilyönti tai kohdistimen siirto</string>
+    <string name="individual_vibration_braille_delete">Pistekirjoitusnäppäimistö: merkin poistaminen</string>
 </resources>

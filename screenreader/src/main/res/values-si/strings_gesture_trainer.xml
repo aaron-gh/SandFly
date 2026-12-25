@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">ස්ක්‍රබ්</string>
     <string name="gesture_trainer_try_gesture">ඉංගිතය උත්සාහ කරන්න</string>
     <string name="gesture_trainer_advice_tap_hold">අවසන් තට්ටුවේදී ඇඟිලි ඉතා ඉක්මනින් ඔසවයි. කෙටි <xliff:g id="setting">%1$s</xliff:g> කෙටි අල්ලා සිටීමකට ඉඩ දෙයි.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">ඇඟිලි තිරයේ භාග දෙකෙහිම තට්ටු කළේය.</string>
+    <string name="gesture_trainer_group_hold_zones">භාගයක හෝ කාර්තුවක අල්ලාගෙන සිට, ඉන්පසු ඉංගිතය</string>
+    <string name="gesture_trainer_zone_top_half">ඉහළ භාගය</string>
+    <string name="gesture_trainer_zone_bottom_half">පහළ භාගය</string>
+    <string name="gesture_trainer_zone_left_half">වම් භාගය</string>
+    <string name="gesture_trainer_zone_right_half">දකුණු භාගය</string>
+    <string name="gesture_trainer_zone_top_left_quarter">ඉහළ වම් කාර්තුව</string>
+    <string name="gesture_trainer_zone_top_right_quarter">ඉහළ දකුණු කාර්තුව</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">පහළ වම් කාර්තුව</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">පහළ දකුණු කාර්තුව</string>
+    <string name="gesture_trainer_how_hold_start">දාරවලින් ඈතින්, එක් ඇඟිල්ලක් තිරය මත තබා එය නිශ්චලව තබා ගන්න. අවම වශයෙන් මිලිතත්පර <xliff:g id="ms">%1$d</xliff:g> කට පසු, එය තිරය මත තිබියදී, ඉංගිතයේ ඉතිරි කොටස අනෙක් ඇඟිලිවලින් කරන්න.</string>
+    <string name="gesture_trainer_how_hold_start_zone">දාරවලින් ඈතින්, එක් ඇඟිල්ලක් තිරයේ <xliff:g id="zone">%1$s</xliff:g> තුළ තබා එය නිශ්චලව තබා ගන්න. අවම වශයෙන් මිලිතත්පර <xliff:g id="ms">%2$d</xliff:g> කට පසු, එය තිරය මත තිබියදී, ඉංගිතයේ ඉතිරි කොටස අනෙක් ඇඟිලිවලින් කරන්න.</string>
+    <string name="gesture_trainer_how_hold_end">අල්ලාගෙන සිටින ඇඟිල්ල අවසානයට ඔසවන්න.</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g> සරල රේඛාවක <xliff:g id="direction">%2$s</xliff:g> අවම වශයෙන් මි.මී <xliff:g id="mm">%3$d</xliff:g> ක් ලිස්සා යවා, ඉන්පසු ඔසවන්න.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="first">%2$s</xliff:g> 2 සෙ.මී පමණ ලිස්සා යවා, ඉන්පසු ඔසවන්නේ නැතිව <xliff:g id="second">%3$s</xliff:g> 2 සෙ.මී පමණ කෙළින්ම ආපසු ගොස් ඔසවන්න.</string>
+    <string name="gesture_trainer_how_hold_edge">එක් ඇඟිල්ලකින්, <xliff:g id="edge">%1$s</xliff:g> සිට උපරිම මි.මී <xliff:g id="edge_width">%2$d</xliff:g> ක් ඇතුළත ආරම්භ කර, තිරය තුළට <xliff:g id="direction">%3$s</xliff:g> අවම වශයෙන් මි.මී <xliff:g id="mm">%4$d</xliff:g> ක් ලිස්සා යවා, ඉන්පසු ඔසවන්න.</string>
+    <string name="gesture_trainer_how_hold_along">එක් ඇඟිල්ලකින්, <xliff:g id="edge">%1$s</xliff:g> සිට උපරිම මි.මී <xliff:g id="edge_width">%2$d</xliff:g> ක් ඇතුළත ආරම්භ කර, එය දිගේ <xliff:g id="direction">%3$s</xliff:g> අවම වශයෙන් මි.මී <xliff:g id="mm">%4$d</xliff:g> ක් ලිස්සා යවා, ඉන්පසු ඔසවන්න.</string>
+    <string name="gesture_trainer_how_hold_corner">තිරයේ <xliff:g id="corner">%2$s</xliff:g> කොනේ, දාර දෙකේම සිට මි.මී <xliff:g id="size">%3$d</xliff:g> ට වඩා නොවැඩි දුරින්, එක් ඇඟිල්ලකින් <xliff:g id="taps">%1$s</xliff:g> තට්ටු කර, ඉක්මනින් ඔසවන්න.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">අනෙක් ඇඟිලි අල්ලාගෙන සිටින ඇඟිල්ලට මිලිතත්පර <xliff:g id="ms">%1$d</xliff:g> කට පසු තිරයට පතිත විය, අල්ලාගෙන සිටින ඇඟිල්ල පළමුව අවම වශයෙන් මිලිතත්පර <xliff:g id="limit">%2$d</xliff:g> ක් තිරය මත තිබිය යුතුය.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">පළමු ඇඟිල්ල තිරය මත තබා, අනෙක් ඇඟිලි තිරය ස්පර්ශ කිරීමට පෙර මොහොතක් රැඳී සිටින්න.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">අනෙක් ඇඟිලි ඉංගිතය අවසන් කිරීමට පෙර අල්ලාගෙන සිටින ඇඟිල්ල ඔසවන ලදී.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">අනෙක් ඇඟිලි මුළු ඉංගිතයම කර ඔසවන තුරු පළමු ඇඟිල්ල තිරය මත තබා ගන්න.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">අල්ලාගෙන සිටින ඇඟිල්ලට අමතරව ඇඟිලි: <xliff:g id="wanted">%2$d</xliff:g> වෙනුවට <xliff:g id="fingers">%1$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">අල්ලාගෙන සිටි ඇඟිල්ල <xliff:g id="zone">%1$s</xliff:g> තුළ විය, මෙම අභ්‍යාසයේදී එය <xliff:g id="wanted">%2$s</xliff:g> තුළ අල්ලාගෙන සිටිය යුතුය.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">අල්ලාගෙන සිටින ඇඟිල්ල, තිරයේ මැදින් ඈතින්, අභ්‍යාසය නම් කරන භාගය හෝ කාර්තුව තුළ හොඳින් ඇතුළතින් තබන්න.</string>
+    <string name="gesture_trainer_measure_hold_first">අල්ලාගෙන සිටි ඇඟිල්ල අනෙක් ඇඟිලිවලට මිලිතත්පර <xliff:g id="ms">%1$d</xliff:g> කට පෙර තිරය මත</string>
 </resources>

@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Anulo</string>
     <string name="radial_menu_closed">Menyja u mbyll</string>
     <string name="hint_radial_menu">Prekni mesin e ekranit dhe rrëshqitni drejt një artikulli, pastaj ngrini gishtin për ta zgjedhur. Ngrini gishtin në mes për ta mbyllur.</string>
+    <string name="hint_radial_menu_at_touch">Prek aty ku u hap menyja dhe rrëshqit drejt një artikulli, pastaj ngrije gishtin për ta zgjedhur. Ngrije gishtin në mes për ta mbyllur.</string>
 </resources>

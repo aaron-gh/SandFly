@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">পৰৱৰ্তী শিৰোনাম ৫</string>
   <string name="shortcut_previous_heading_6">পূৰ্বৱৰ্তী শিৰোনাম ৬</string>
   <string name="shortcut_next_heading_6">পৰৱৰ্তী শিৰোনাম ৬</string>
+    <string name="shortcut_text_start">পাঠৰ আৰম্ভণি</string>
+    <string name="shortcut_text_end">পাঠৰ শেষ</string>
 </resources>

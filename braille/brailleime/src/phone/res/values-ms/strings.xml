@@ -267,4 +267,13 @@
     <plurals name="field_suggestions_announcement">
         <item quantity="other">%d cadangan autolengkap</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Cadangan perkataan</string>
+    <string name="title_pref_braille_next_word_suggestions">Cadangan perkataan seterusnya</string>
+    <string name="title_pref_ignored_edges">Tepi yang diabaikan</string>
+    <string name="title_pref_ignored_edge_top">Tepi atas</string>
+    <string name="title_pref_ignored_edge_bottom">Tepi bawah</string>
+    <string name="title_pref_ignored_edge_left">Tepi kiri</string>
+    <string name="title_pref_ignored_edge_right">Tepi kanan</string>
+    <string name="value_ignored_edge_off">Mati</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> sm</string>
 </resources>

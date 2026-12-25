@@ -4382,4 +4382,13 @@
     <string name="title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap">按住右下四分之一，然後輕觸右下角三下</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise">按住右下四分之一，然後使用 2 指順時針旋轉</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise">按住右下四分之一，然後使用 2 指逆時針旋轉</string>
+    <string-array name="pref_sandfly_keyboard_braille_presses_entries">
+        <item>同時按下按鍵</item>
+        <item>逐一按鍵</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_braille_keys_entries">
+        <item>Perkins 配置：F D S J K L</item>
+        <item>左手：Q W E A S D</item>
+        <item>右手：Y U I H J K</item>
+    </string-array>
 </resources>

@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">Valitse Pikatehtävät-ele</string>
     <string name="command_no_quick_tasks">Ei Pikatehtävät-eleitä</string>
     <string name="command_remove_quick_task">Poista Pikatehtävistä</string>
+    <string name="commands_category_item_swipes">Pyyhkäisyt kohteessa</string>
+    <string name="shortcut_add_macro_for_app">Lisää makro tälle sovellukselle</string>
+    <string name="title_pref_item_gestures">Eleet kohteissa</string>
+    <string name="title_pref_gesture_order">Eleiden järjestys</string>
+    <string name="shortcut_item_gestures_for_item">Tämän kohteen eleet</string>
+    <string name="item_gestures_add_rule">Lisää sääntö</string>
+    <string name="item_gestures_applies_when">Käytetään, kun</string>
+    <string name="item_gestures_delete_rule">Poista sääntö</string>
+    <string name="item_gestures_new_name">Sääntö <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">Näytä muodossa</string>
+    <string name="list_grid_columns_automatic">Automaattinen</string>
 </resources>

@@ -72,4 +72,6 @@
     <string name="summary_pref_on_device_ai_ignore_memory_limits">Permite escoller un modelo que necesita máis memoria da que ten este teléfono e cárgao sen comprobar a memoria libre, para probar que pasa cando Android o detén.</string>
     <string name="on_device_ai_not_enough_memory">Non hai memoria libre suficiente para %1$s. Pecha algunhas aplicacións ou escolle un modelo máis pequeno na configuración de IA no dispositivo.</string>
     <string name="on_device_ai_stopped">%1$s detívose, probablemente porque o teléfono quedou sen memoria. Escolle un modelo máis pequeno na configuración de IA no dispositivo.</string>
+    <string name="on_device_ai_timed_out">%1$s tardou demasiado en responder. Téntao de novo ou establece un Tempo límite para as respostas maior na configuración de IA no dispositivo.</string>
+    <string name="on_device_ai_still_stopping">O modelo no dispositivo aínda está a deter a resposta anterior. Téntao de novo nun momento.</string>
 </resources>

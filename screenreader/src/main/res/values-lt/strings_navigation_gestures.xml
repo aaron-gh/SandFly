@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Kita 5 antraštė</string>
   <string name="shortcut_previous_heading_6">Ankstesnė 6 antraštė</string>
   <string name="shortcut_next_heading_6">Kita 6 antraštė</string>
+    <string name="shortcut_text_start">Teksto pradžia</string>
+    <string name="shortcut_text_end">Teksto pabaiga</string>
 </resources>

@@ -20,4 +20,5 @@
     <string name="update_ready_title">SandFly-opdatering afgelaai</string>
     <string name="update_ready_text">Tik om te installeer.</string>
     <string name="update_download_failed">Kon nie die opdatering aflaai nie</string>
+    <string name="title_pref_auto_install_updates">Installeer opdaterings outomaties</string>
 </resources>

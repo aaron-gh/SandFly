@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">තිරය පෙන්වා ඇත</string>
     <string name="individual_sound_full_charge">සම්පූර්ණ ආරෝපණය</string>
     <string name="individual_sound_emoji">ඉමොජි</string>
+    <string name="individual_sound_unlock">අගුළු හැරීම</string>
+    <string name="individual_vibration_braille_space_or_cursor">බ්‍රේල් යතුරු පුවරුව: හිස්තැන හෝ කර්සරය ගෙන යාම</string>
+    <string name="individual_vibration_braille_delete">බ්‍රේල් යතුරු පුවරුව: අනුලකුණක් මැකීම</string>
 </resources>

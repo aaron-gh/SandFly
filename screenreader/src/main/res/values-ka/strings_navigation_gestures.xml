@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">მომდევნო სათაური 5</string>
   <string name="shortcut_previous_heading_6">წინა სათაური 6</string>
   <string name="shortcut_next_heading_6">მომდევნო სათაური 6</string>
+    <string name="shortcut_text_start">ტექსტის დასაწყისი</string>
+    <string name="shortcut_text_end">ტექსტის ბოლო</string>
 </resources>

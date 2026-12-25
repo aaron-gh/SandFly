@@ -89,4 +89,720 @@
   <string name="color_purple">violetinė</string>
     <string name="granularity_sentence">Sakiniai</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g>, jaustukas</string>
+    <string name="math_role">matematika</string>
+    <string name="math_squared">%1$s kvadratu</string>
+    <string name="math_cubed">%1$s kubu</string>
+    <string name="math_power">%1$s laipsniu %2$s</string>
+    <string name="math_power_end">%1$s laipsniu %2$s, laipsnio pabaiga</string>
+    <string name="math_sub">%1$s indeksas %2$s</string>
+    <string name="math_sub_end">%1$s indeksas %2$s, indekso pabaiga</string>
+    <string name="math_prime">%1$s štrichas</string>
+    <string name="math_double_prime">%1$s du štrichai</string>
+    <string name="math_triple_prime">%1$s trys štrichai</string>
+    <string name="math_fraction_simple">%1$s dalyti iš %2$s</string>
+    <string name="math_fraction">trupmena %1$s dalyti iš %2$s, trupmenos pabaiga</string>
+    <string name="math_square_root_simple">kvadratinė šaknis iš %1$s</string>
+    <string name="math_square_root">kvadratinė šaknis iš %1$s, šaknies pabaiga</string>
+    <string name="math_cube_root_simple">kubinė šaknis iš %1$s</string>
+    <string name="math_cube_root">kubinė šaknis iš %1$s, šaknies pabaiga</string>
+    <string name="math_root">šaknis, kurios rodiklis %1$s, iš %2$s, šaknies pabaiga</string>
+    <string name="math_absolute_value_simple">modulis %1$s</string>
+    <string name="math_absolute_value">modulis %1$s, modulio pabaiga</string>
+    <string name="math_norm">norma %1$s, normos pabaiga</string>
+    <string name="math_floor">apvalinimas žemyn %1$s, apvalinimo pabaiga</string>
+    <string name="math_ceiling">apvalinimas aukštyn %1$s, apvalinimo pabaiga</string>
+    <string name="math_from_to">%1$s nuo %2$s iki %3$s</string>
+    <string name="math_lower_limit">%1$s pagal %2$s</string>
+    <string name="math_upper_limit">%1$s iki %2$s</string>
+    <string name="math_limit_as">%1$s, kai %2$s</string>
+    <string name="math_approaches">artėja prie</string>
+    <string name="math_bar">%1$s su brūkšniu</string>
+    <string name="math_hat">%1$s su stogeliu</string>
+    <string name="math_vector">vektorius %1$s</string>
+    <string name="math_dot_accent">%1$s su tašku</string>
+    <string name="math_double_dot_accent">%1$s su dviem taškais</string>
+    <string name="math_tilde">%1$s su tilde</string>
+    <string name="math_underlined">%1$s pabrauktas</string>
+    <string name="math_with_above">%1$s, virš jo %2$s</string>
+    <string name="math_with_below">%1$s, po juo %2$s</string>
+    <string name="math_function_of">%1$s nuo %2$s</string>
+    <string name="math_capital">didžioji %1$s</string>
+    <string name="math_negative">minus</string>
+    <string name="math_matrix">%1$d iš %2$d matrica</string>
+    <string name="math_determinant">%1$d iš %2$d determinantas</string>
+    <string name="math_table">%1$d iš %2$d lentelė</string>
+    <string name="math_column_matrix">%1$d iš %2$d stulpelio matrica</string>
+    <string name="math_row_matrix">%1$d iš %2$d eilutės matrica</string>
+    <plurals name="math_cases">
+        <item quantity="one">%d atvejis</item>
+        <item quantity="few">%d atvejai</item>
+        <item quantity="many">%d atvejo</item>
+        <item quantity="other">%d atvejų</item>
+    </plurals>
+    <string name="math_case">atvejis %1$d</string>
+    <string name="math_if">kai</string>
+    <string name="math_row">eilutė %1$d</string>
+    <string name="math_column">stulpelis %1$d</string>
+    <string name="math_open_paren">kairysis skliaustas</string>
+    <string name="math_close_paren">dešinysis skliaustas</string>
+    <string name="math_open_bracket">kairysis laužtinis skliaustas</string>
+    <string name="math_close_bracket">dešinysis laužtinis skliaustas</string>
+    <string name="math_open_brace">kairysis riestinis skliaustas</string>
+    <string name="math_close_brace">dešinysis riestinis skliaustas</string>
+    <string name="math_open_angle">kairysis kampinis skliaustas</string>
+    <string name="math_close_angle">dešinysis kampinis skliaustas</string>
+    <string name="math_empty">tuščia</string>
+    <string name="math_in">įeita į: %1$s</string>
+    <string name="math_out_of">išeita iš: %1$s</string>
+    <string name="math_end">matematikos pabaiga</string>
+    <string name="math_start">matematikos pradžia</string>
+    <string name="math_zoomed_in">priartinta iki galo</string>
+    <string name="math_zoomed_out">nutolinta iki galo</string>
+    <string name="math_numerator">skaitiklis</string>
+    <string name="math_denominator">vardiklis</string>
+    <string name="math_base">pagrindas</string>
+    <string name="math_exponent">laipsnio rodiklis</string>
+    <string name="math_subscript">indeksas</string>
+    <string name="math_radicand">pošaknis</string>
+    <string name="math_index">šaknies rodiklis</string>
+    <string name="math_lower_limit_part">apatinis rėžis</string>
+    <string name="math_upper_limit_part">viršutinis rėžis</string>
+    <string name="math_below">apačioje</string>
+    <string name="math_above">viršuje</string>
+    <string name="math_plus">plius</string>
+    <string name="math_minus">minus</string>
+    <string name="math_times">kart</string>
+    <string name="math_divided_by">dalyti iš</string>
+    <string name="math_plus_or_minus">plius minus</string>
+    <string name="math_minus_or_plus">minus plius</string>
+    <string name="math_equals">lygu</string>
+    <string name="math_not_equal">nelygu</string>
+    <string name="math_less_than">mažiau už</string>
+    <string name="math_greater_than">daugiau už</string>
+    <string name="math_less_or_equal">mažiau arba lygu</string>
+    <string name="math_greater_or_equal">daugiau arba lygu</string>
+    <string name="math_approximately">apytiksliai lygu</string>
+    <string name="math_identical">tapačiai lygu</string>
+    <string name="math_similar">panašu į</string>
+    <string name="math_congruent">kongruentu</string>
+    <string name="math_proportional">proporcinga</string>
+    <string name="math_much_less">daug mažiau už</string>
+    <string name="math_much_greater">daug daugiau už</string>
+    <string name="math_defined_as">pagal apibrėžimą lygu</string>
+    <string name="math_infinity">begalybė</string>
+    <string name="math_partial">dalinis d</string>
+    <string name="math_del">nabla</string>
+    <string name="math_element_of">priklauso</string>
+    <string name="math_not_element_of">nepriklauso</string>
+    <string name="math_contains">turi elementą</string>
+    <string name="math_subset">poaibis</string>
+    <string name="math_subset_or_equal">poaibis arba lygu</string>
+    <string name="math_superset">viršaibis</string>
+    <string name="math_superset_or_equal">viršaibis arba lygu</string>
+    <string name="math_union">sąjunga</string>
+    <string name="math_intersection">sankirta</string>
+    <string name="math_set_minus">skirtumas</string>
+    <string name="math_empty_set">tuščioji aibė</string>
+    <string name="math_for_all">visiems</string>
+    <string name="math_there_exists">egzistuoja</string>
+    <string name="math_there_does_not_exist">neegzistuoja</string>
+    <string name="math_not">ne</string>
+    <string name="math_and">ir</string>
+    <string name="math_or">arba</string>
+    <string name="math_right_arrow">rodyklė dešinėn</string>
+    <string name="math_left_arrow">rodyklė kairėn</string>
+    <string name="math_left_right_arrow">rodyklė kairėn ir dešinėn</string>
+    <string name="math_implies">išplaukia</string>
+    <string name="math_implied_by">išplaukia iš</string>
+    <string name="math_if_and_only_if">tada ir tik tada, kai</string>
+    <string name="math_maps_to">atvaizduojama į</string>
+    <string name="math_up_arrow">rodyklė aukštyn</string>
+    <string name="math_down_arrow">rodyklė žemyn</string>
+    <string name="math_ellipsis">daugtaškis</string>
+    <string name="math_vertical_ellipsis">vertikalus daugtaškis</string>
+    <string name="math_diagonal_ellipsis">įstrižas daugtaškis</string>
+    <string name="math_composed_with">kompozicija su</string>
+    <string name="math_degrees">laipsnių</string>
+    <string name="math_angle">kampas</string>
+    <string name="math_measured_angle">išmatuotas kampas</string>
+    <string name="math_perpendicular">statmena</string>
+    <string name="math_parallel">lygiagreti</string>
+    <string name="math_triangle">trikampis</string>
+    <string name="math_divides">dalija</string>
+    <string name="math_therefore">vadinasi</string>
+    <string name="math_because">nes</string>
+    <string name="math_factorial">faktorialas</string>
+    <string name="math_percent">procentų</string>
+    <string name="math_direct_sum">tiesioginė suma</string>
+    <string name="math_tensor_product">tenzorinė sandauga</string>
+    <string name="math_slash">dalyti iš</string>
+    <string name="math_sum">suma</string>
+    <string name="math_product">sandauga</string>
+    <string name="math_coproduct">kosandauga</string>
+    <string name="math_integral">integralas</string>
+    <string name="math_double_integral">dvilypis integralas</string>
+    <string name="math_triple_integral">trilypis integralas</string>
+    <string name="math_contour_integral">kontūrinis integralas</string>
+    <string name="math_big_union">sąjunga</string>
+    <string name="math_big_intersection">sankirta</string>
+    <string name="math_sine">sinusas</string>
+    <string name="math_cosine">kosinusas</string>
+    <string name="math_tangent">tangentas</string>
+    <string name="math_cotangent">kotangentas</string>
+    <string name="math_secant">sekantas</string>
+    <string name="math_cosecant">kosekantas</string>
+    <string name="math_arcsine">arksinusas</string>
+    <string name="math_arccosine">arkkosinusas</string>
+    <string name="math_arctangent">arktangentas</string>
+    <string name="math_hyperbolic_sine">hiperbolinis sinusas</string>
+    <string name="math_hyperbolic_cosine">hiperbolinis kosinusas</string>
+    <string name="math_hyperbolic_tangent">hiperbolinis tangentas</string>
+    <string name="math_hyperbolic_cotangent">hiperbolinis kotangentas</string>
+    <string name="math_log">logaritmas</string>
+    <string name="math_natural_log">natūrinis logaritmas</string>
+    <string name="math_exponential">eksponentė</string>
+    <string name="math_limit">riba</string>
+    <string name="math_limit_inferior">apatinė riba</string>
+    <string name="math_limit_superior">viršutinė riba</string>
+    <string name="math_maximum">maksimumas</string>
+    <string name="math_minimum">minimumas</string>
+    <string name="math_supremum">supremumas</string>
+    <string name="math_infimum">infimumas</string>
+    <string name="math_determinant_function">determinantas</string>
+    <string name="math_dimension">dimensija</string>
+    <string name="math_kernel">branduolys</string>
+    <string name="math_degree_function">laipsnis</string>
+    <string name="math_gcd">didžiausias bendrasis daliklis</string>
+    <string name="math_argument">argumentas</string>
+    <string name="math_probability">tikimybė</string>
+    <string name="math_modulo">moduliu</string>
+    <string name="math_alpha">alfa</string>
+    <string name="math_beta">beta</string>
+    <string name="math_gamma">gama</string>
+    <string name="math_delta">delta</string>
+    <string name="math_epsilon">epsilon</string>
+    <string name="math_zeta">dzeta</string>
+    <string name="math_eta">eta</string>
+    <string name="math_theta">teta</string>
+    <string name="math_iota">jota</string>
+    <string name="math_kappa">kapa</string>
+    <string name="math_lambda">lambda</string>
+    <string name="math_mu">miu</string>
+    <string name="math_nu">niu</string>
+    <string name="math_xi">ksi</string>
+    <string name="math_omicron">omikron</string>
+    <string name="math_pi">pi</string>
+    <string name="math_rho">ro</string>
+    <string name="math_sigma">sigma</string>
+    <string name="math_tau">tau</string>
+    <string name="math_upsilon">upsilon</string>
+    <string name="math_phi">fi</string>
+    <string name="math_chi">chi</string>
+    <string name="math_psi">psi</string>
+    <string name="math_omega">omega</string>
+    <string name="math_real_numbers">realiųjų skaičių aibė</string>
+    <string name="math_natural_numbers">natūraliųjų skaičių aibė</string>
+    <string name="math_integers">sveikųjų skaičių aibė</string>
+    <string name="math_rational_numbers">racionaliųjų skaičių aibė</string>
+    <string name="math_complex_numbers">kompleksinių skaičių aibė</string>
+    <string name="math_script_l">rašytinė l</string>
+    <string name="math_h_bar">h su brūkšniu</string>
+    <string name="math_aleph">alefas</string>
+    <plurals name="math_unit_m">
+        <item quantity="one">metras</item>
+        <item quantity="few">metrai</item>
+        <item quantity="many">metro</item>
+        <item quantity="other">metrų</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="one">centimetras</item>
+        <item quantity="few">centimetrai</item>
+        <item quantity="many">centimetro</item>
+        <item quantity="other">centimetrų</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="one">milimetras</item>
+        <item quantity="few">milimetrai</item>
+        <item quantity="many">milimetro</item>
+        <item quantity="other">milimetrų</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="one">kilometras</item>
+        <item quantity="few">kilometrai</item>
+        <item quantity="many">kilometro</item>
+        <item quantity="other">kilometrų</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="one">mikrometras</item>
+        <item quantity="few">mikrometrai</item>
+        <item quantity="many">mikrometro</item>
+        <item quantity="other">mikrometrų</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="one">nanometras</item>
+        <item quantity="few">nanometrai</item>
+        <item quantity="many">nanometro</item>
+        <item quantity="other">nanometrų</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="one">sekundė</item>
+        <item quantity="few">sekundės</item>
+        <item quantity="many">sekundės</item>
+        <item quantity="other">sekundžių</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="one">milisekundė</item>
+        <item quantity="few">milisekundės</item>
+        <item quantity="many">milisekundės</item>
+        <item quantity="other">milisekundžių</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="one">mikrosekundė</item>
+        <item quantity="few">mikrosekundės</item>
+        <item quantity="many">mikrosekundės</item>
+        <item quantity="other">mikrosekundžių</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="one">nanosekundė</item>
+        <item quantity="few">nanosekundės</item>
+        <item quantity="many">nanosekundės</item>
+        <item quantity="other">nanosekundžių</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="one">minutė</item>
+        <item quantity="few">minutės</item>
+        <item quantity="many">minutės</item>
+        <item quantity="other">minučių</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="one">valanda</item>
+        <item quantity="few">valandos</item>
+        <item quantity="many">valandos</item>
+        <item quantity="other">valandų</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="one">gramas</item>
+        <item quantity="few">gramai</item>
+        <item quantity="many">gramo</item>
+        <item quantity="other">gramų</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="one">kilogramas</item>
+        <item quantity="few">kilogramai</item>
+        <item quantity="many">kilogramo</item>
+        <item quantity="other">kilogramų</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="one">miligramas</item>
+        <item quantity="few">miligramai</item>
+        <item quantity="many">miligramo</item>
+        <item quantity="other">miligramų</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="one">mikrogramas</item>
+        <item quantity="few">mikrogramai</item>
+        <item quantity="many">mikrogramo</item>
+        <item quantity="other">mikrogramų</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="one">niutonas</item>
+        <item quantity="few">niutonai</item>
+        <item quantity="many">niutono</item>
+        <item quantity="other">niutonų</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="one">kiloniutonas</item>
+        <item quantity="few">kiloniutonai</item>
+        <item quantity="many">kiloniutono</item>
+        <item quantity="other">kiloniutonų</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="one">džaulis</item>
+        <item quantity="few">džauliai</item>
+        <item quantity="many">džaulio</item>
+        <item quantity="other">džaulių</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="one">kilodžaulis</item>
+        <item quantity="few">kilodžauliai</item>
+        <item quantity="many">kilodžaulio</item>
+        <item quantity="other">kilodžaulių</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="one">megadžaulis</item>
+        <item quantity="few">megadžauliai</item>
+        <item quantity="many">megadžaulio</item>
+        <item quantity="other">megadžaulių</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="one">vatas</item>
+        <item quantity="few">vatai</item>
+        <item quantity="many">vato</item>
+        <item quantity="other">vatų</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="one">kilovatas</item>
+        <item quantity="few">kilovatai</item>
+        <item quantity="many">kilovato</item>
+        <item quantity="other">kilovatų</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="one">megavatas</item>
+        <item quantity="few">megavatai</item>
+        <item quantity="many">megavato</item>
+        <item quantity="other">megavatų</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="one">paskalis</item>
+        <item quantity="few">paskaliai</item>
+        <item quantity="many">paskalio</item>
+        <item quantity="other">paskalių</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="one">kilopaskalis</item>
+        <item quantity="few">kilopaskaliai</item>
+        <item quantity="many">kilopaskalio</item>
+        <item quantity="other">kilopaskalių</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="one">hektopaskalis</item>
+        <item quantity="few">hektopaskaliai</item>
+        <item quantity="many">hektopaskalio</item>
+        <item quantity="other">hektopaskalių</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="one">hercas</item>
+        <item quantity="few">hercai</item>
+        <item quantity="many">herco</item>
+        <item quantity="other">hercų</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="one">kilohercas</item>
+        <item quantity="few">kilohercai</item>
+        <item quantity="many">kiloherco</item>
+        <item quantity="other">kilohercų</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="one">megahercas</item>
+        <item quantity="few">megahercai</item>
+        <item quantity="many">megaherco</item>
+        <item quantity="other">megahercų</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="one">gigahercas</item>
+        <item quantity="few">gigahercai</item>
+        <item quantity="many">gigaherco</item>
+        <item quantity="other">gigahercų</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="one">voltas</item>
+        <item quantity="few">voltai</item>
+        <item quantity="many">volto</item>
+        <item quantity="other">voltų</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="one">milivoltas</item>
+        <item quantity="few">milivoltai</item>
+        <item quantity="many">milivolto</item>
+        <item quantity="other">milivoltų</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="one">kilovoltas</item>
+        <item quantity="few">kilovoltai</item>
+        <item quantity="many">kilovolto</item>
+        <item quantity="other">kilovoltų</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="one">amperas</item>
+        <item quantity="few">amperai</item>
+        <item quantity="many">ampero</item>
+        <item quantity="other">amperų</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="one">miliamperas</item>
+        <item quantity="few">miliamperai</item>
+        <item quantity="many">miliampero</item>
+        <item quantity="other">miliamperų</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="one">omas</item>
+        <item quantity="few">omai</item>
+        <item quantity="many">omo</item>
+        <item quantity="other">omų</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="one">kiloomas</item>
+        <item quantity="few">kiloomai</item>
+        <item quantity="many">kiloomo</item>
+        <item quantity="other">kiloomų</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="one">megaomas</item>
+        <item quantity="few">megaomai</item>
+        <item quantity="many">megaomo</item>
+        <item quantity="other">megaomų</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="one">kelvinas</item>
+        <item quantity="few">kelvinai</item>
+        <item quantity="many">kelvino</item>
+        <item quantity="other">kelvinų</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="one">Celsijaus laipsnis</item>
+        <item quantity="few">Celsijaus laipsniai</item>
+        <item quantity="many">Celsijaus laipsnio</item>
+        <item quantity="other">Celsijaus laipsnių</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="one">Farenheito laipsnis</item>
+        <item quantity="few">Farenheito laipsniai</item>
+        <item quantity="many">Farenheito laipsnio</item>
+        <item quantity="other">Farenheito laipsnių</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="one">molis</item>
+        <item quantity="few">moliai</item>
+        <item quantity="many">molio</item>
+        <item quantity="other">molių</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="one">milimolis</item>
+        <item quantity="few">milimoliai</item>
+        <item quantity="many">milimolio</item>
+        <item quantity="other">milimolių</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="one">litras</item>
+        <item quantity="few">litrai</item>
+        <item quantity="many">litro</item>
+        <item quantity="other">litrų</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="one">mililitras</item>
+        <item quantity="few">mililitrai</item>
+        <item quantity="many">mililitro</item>
+        <item quantity="other">mililitrų</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="one">elektronvoltas</item>
+        <item quantity="few">elektronvoltai</item>
+        <item quantity="many">elektronvolto</item>
+        <item quantity="other">elektronvoltų</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="one">kiloelektronvoltas</item>
+        <item quantity="few">kiloelektronvoltai</item>
+        <item quantity="many">kiloelektronvolto</item>
+        <item quantity="other">kiloelektronvoltų</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="one">megaelektronvoltas</item>
+        <item quantity="few">megaelektronvoltai</item>
+        <item quantity="many">megaelektronvolto</item>
+        <item quantity="other">megaelektronvoltų</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="one">kulonas</item>
+        <item quantity="few">kulonai</item>
+        <item quantity="many">kulono</item>
+        <item quantity="other">kulonų</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="one">tesla</item>
+        <item quantity="few">teslos</item>
+        <item quantity="many">teslos</item>
+        <item quantity="other">teslų</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="one">kandela</item>
+        <item quantity="few">kandelos</item>
+        <item quantity="many">kandelos</item>
+        <item quantity="other">kandelų</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="one">svaras</item>
+        <item quantity="few">svarai</item>
+        <item quantity="many">svaro</item>
+        <item quantity="other">svarų</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="one">pėda</item>
+        <item quantity="few">pėdos</item>
+        <item quantity="many">pėdos</item>
+        <item quantity="other">pėdų</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="one">colis</item>
+        <item quantity="few">coliai</item>
+        <item quantity="many">colio</item>
+        <item quantity="other">colių</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="one">mylia</item>
+        <item quantity="few">mylios</item>
+        <item quantity="many">mylios</item>
+        <item quantity="other">mylių</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="one">kilovatvalandė</item>
+        <item quantity="few">kilovatvalandės</item>
+        <item quantity="many">kilovatvalandės</item>
+        <item quantity="other">kilovatvalandžių</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="one">vatvalandė</item>
+        <item quantity="few">vatvalandės</item>
+        <item quantity="many">vatvalandės</item>
+        <item quantity="other">vatvalandžių</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="one">decibelas</item>
+        <item quantity="few">decibelai</item>
+        <item quantity="many">decibelo</item>
+        <item quantity="other">decibelų</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="one">atmosfera</item>
+        <item quantity="few">atmosferos</item>
+        <item quantity="many">atmosferos</item>
+        <item quantity="other">atmosferų</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="one">baras</item>
+        <item quantity="few">barai</item>
+        <item quantity="many">baro</item>
+        <item quantity="other">barų</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="one">kalorija</item>
+        <item quantity="few">kalorijos</item>
+        <item quantity="many">kalorijos</item>
+        <item quantity="other">kalorijų</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="one">kilokalorija</item>
+        <item quantity="few">kilokalorijos</item>
+        <item quantity="many">kilokalorijos</item>
+        <item quantity="other">kilokalorijų</item>
+    </plurals>
+    <string name="math_bold">paryškinta %1$s</string>
+    <string name="math_script">rašytinė %1$s</string>
+    <string name="math_fraktur">fraktūrinė %1$s</string>
+    <string name="math_dot_product">skaliariškai</string>
+    <string name="math_cross_product">vektoriškai</string>
+    <string name="math_magnitude">%1$s ilgis</string>
+    <string name="math_per">per</string>
+    <string name="math_yields">duoda</string>
+    <string name="math_equilibrium">pusiausvyroje su</string>
+    <string name="math_state_aq">vandeninis tirpalas</string>
+    <string name="math_state_s">kietoji medžiaga</string>
+    <string name="math_state_l">skystis</string>
+    <string name="math_state_g">dujos</string>
+    <string name="math_derivative">%1$s išvestinė pagal %2$s</string>
+    <string name="math_second_derivative">antroji %1$s išvestinė pagal %2$s</string>
+    <string name="math_partial_derivative">%1$s dalinė išvestinė pagal %2$s</string>
+    <string name="math_second_partial_derivative">antroji %1$s dalinė išvestinė pagal %2$s</string>
+    <string name="math_derivative_by">išvestinė pagal %1$s nuo</string>
+    <string name="math_partial_derivative_by">dalinė išvestinė pagal %1$s nuo</string>
+    <string name="math_bra">bra %1$s</string>
+    <string name="math_ket">ket %1$s</string>
+    <string name="math_braket">bra %1$s ket %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, atominis numeris %3$s</string>
+    <string name="seq_alanine">alaninas</string>
+    <string name="seq_arginine">argininas</string>
+    <string name="seq_asparagine">asparaginas</string>
+    <string name="seq_aspartic_acid">asparto rūgštis</string>
+    <string name="seq_cysteine">cisteinas</string>
+    <string name="seq_glutamic_acid">glutamo rūgštis</string>
+    <string name="seq_glutamine">glutaminas</string>
+    <string name="seq_glycine">glicinas</string>
+    <string name="seq_histidine">histidinas</string>
+    <string name="seq_isoleucine">izoleucinas</string>
+    <string name="seq_leucine">leucinas</string>
+    <string name="seq_lysine">lizinas</string>
+    <string name="seq_methionine">metioninas</string>
+    <string name="seq_phenylalanine">fenilalaninas</string>
+    <string name="seq_proline">prolinas</string>
+    <string name="seq_serine">serinas</string>
+    <string name="seq_threonine">treoninas</string>
+    <string name="seq_tryptophan">triptofanas</string>
+    <string name="seq_tyrosine">tirozinas</string>
+    <string name="seq_valine">valinas</string>
+    <string name="seq_stop">stop</string>
+    <string name="seq_dna">DNR seka</string>
+    <string name="seq_rna">RNR seka</string>
+    <string name="seq_protein">baltymo seka</string>
+    <string name="seq_gc">GC kiekis %1$d proc.</string>
+    <string name="seq_codon">kodonas %1$d</string>
+    <string name="seq_base">bazė %1$d, %2$s</string>
+    <string name="seq_residue">liekana %1$d</string>
+    <string name="seq_end">sekos pabaiga</string>
+    <string name="seq_start">sekos pradžia</string>
+    <string name="seq_end_of_codon">kodono pabaiga</string>
+    <string name="seq_start_of_codon">kodono pradžia</string>
+    <plurals name="seq_bases">
+        <item quantity="one">%d bazė</item>
+        <item quantity="few">%d bazės</item>
+        <item quantity="many">%d bazės</item>
+        <item quantity="other">%d bazių</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="one">%d kodonas</item>
+        <item quantity="few">%d kodonai</item>
+        <item quantity="many">%d kodono</item>
+        <item quantity="other">%d kodonų</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="one">%d liekana</item>
+        <item quantity="few">%d liekanos</item>
+        <item quantity="many">%d liekanos</item>
+        <item quantity="other">%d liekanų</item>
+    </plurals>
+    <string name="chart_bar">stulpelinė diagrama</string>
+    <string name="chart_line">linijinė diagrama</string>
+    <string name="chart_pie">skritulinė diagrama</string>
+    <string name="chart_scatter">sklaidos diagrama</string>
+    <string name="chart_chart">diagrama</string>
+    <string name="chart_unnamed_series">serija</string>
+    <string name="chart_largest">didžiausias: %1$s, %2$d proc.</string>
+    <string name="chart_lowest">žemiausias: %1$s, %2$s</string>
+    <string name="chart_highest">aukščiausias: %1$s, %2$s</string>
+    <string name="chart_trend_rising">kyla</string>
+    <string name="chart_trend_falling">krinta</string>
+    <string name="chart_trend_flat">aiškios tendencijos nėra</string>
+    <string name="chart_percent">%1$d proc.</string>
+    <string name="chart_up">padidėjo %1$s</string>
+    <string name="chart_down">sumažėjo %1$s</string>
+    <string name="chart_end">serijos pabaiga</string>
+    <string name="chart_start">serijos pradžia</string>
+    <string name="chart_one_series">vienintelė serija</string>
+    <string name="chart_last_series">paskutinė serija</string>
+    <string name="chart_first_series">pirma serija</string>
+    <string name="chart_series">serija %1$d iš %2$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="one">%d serija</item>
+        <item quantity="few">%d serijos</item>
+        <item quantity="many">%d serijos</item>
+        <item quantity="other">%d serijų</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="one">%d stulpelis</item>
+        <item quantity="few">%d stulpeliai</item>
+        <item quantity="many">%d stulpelio</item>
+        <item quantity="other">%d stulpelių</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="one">%d sektorius</item>
+        <item quantity="few">%d sektoriai</item>
+        <item quantity="many">%d sektoriaus</item>
+        <item quantity="other">%d sektorių</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="one">%d taškas</item>
+        <item quantity="few">%d taškai</item>
+        <item quantity="many">%d taško</item>
+        <item quantity="other">%d taškų</item>
+    </plurals>
+    <string name="chart_point_of">taškas %1$d iš %2$d</string>
 </resources>

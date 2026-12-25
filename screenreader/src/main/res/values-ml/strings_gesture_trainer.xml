@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">സ്‌ക്രബുകൾ</string>
     <string name="gesture_trainer_try_gesture">ജെസ്‌ച്ചർ പരീക്ഷിക്കുക</string>
     <string name="gesture_trainer_advice_tap_hold">അവസാന ടാപ്പിൽ വിരലുകൾ വളരെ നേരത്തെ ഉയരുന്നു. “<xliff:g id="setting">%1$s</xliff:g>” കുറച്ചാൽ കുറഞ്ഞ സമയത്തെ പിടുത്തം അനുവദിക്കും.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">വിരലുകൾ സ്ക്രീനിന്റെ രണ്ട് പകുതികളിലും ടാപ്പ് ചെയ്തു.</string>
+    <string name="gesture_trainer_group_hold_zones">ഒരു പകുതിയിലോ കാൽഭാഗത്തോ അമർത്തിപ്പിടിക്കുക, തുടർന്ന് ജെസ്‌ച്ചർ</string>
+    <string name="gesture_trainer_zone_top_half">മുകളിലെ പകുതി</string>
+    <string name="gesture_trainer_zone_bottom_half">താഴത്തെ പകുതി</string>
+    <string name="gesture_trainer_zone_left_half">ഇടത് പകുതി</string>
+    <string name="gesture_trainer_zone_right_half">വലത് പകുതി</string>
+    <string name="gesture_trainer_zone_top_left_quarter">മുകളിൽ ഇടത് കാൽഭാഗം</string>
+    <string name="gesture_trainer_zone_top_right_quarter">മുകളിൽ വലത് കാൽഭാഗം</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">താഴെ ഇടത് കാൽഭാഗം</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">താഴെ വലത് കാൽഭാഗം</string>
+    <string name="gesture_trainer_how_hold_start">അരികുകളിൽ നിന്ന് അകലെ, സ്ക്രീനിൽ ഒരു വിരൽ അനങ്ങാതെ അമർത്തിപ്പിടിക്കുക. കുറഞ്ഞത് <xliff:g id="ms">%1$d</xliff:g> ms കഴിഞ്ഞ്, ആ വിരൽ സ്ക്രീനിൽ തന്നെ വച്ചുകൊണ്ട്, ജെസ്‌ച്ചറിന്റെ ബാക്കി ഭാഗം മറ്റ് വിരലുകൾ കൊണ്ട് ചെയ്യുക.</string>
+    <string name="gesture_trainer_how_hold_start_zone">അരികുകളിൽ നിന്ന് അകലെ, സ്ക്രീനിന്റെ <xliff:g id="zone">%1$s</xliff:g> എന്ന ഭാഗത്ത് ഒരു വിരൽ അനങ്ങാതെ അമർത്തിപ്പിടിക്കുക. കുറഞ്ഞത് <xliff:g id="ms">%2$d</xliff:g> ms കഴിഞ്ഞ്, ആ വിരൽ സ്ക്രീനിൽ തന്നെ വച്ചുകൊണ്ട്, ജെസ്‌ച്ചറിന്റെ ബാക്കി ഭാഗം മറ്റ് വിരലുകൾ കൊണ്ട് ചെയ്യുക.</string>
+    <string name="gesture_trainer_how_hold_end">അമർത്തിപ്പിടിച്ച വിരൽ അവസാനം ഉയർത്തുക.</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g> ഉപയോഗിച്ച്, നേർരേഖയിൽ കുറഞ്ഞത് <xliff:g id="mm">%3$d</xliff:g> mm <xliff:g id="direction">%2$s</xliff:g> നീക്കുക, തുടർന്ന് ഉയർത്തുക.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g> ഉപയോഗിച്ച്, ഏകദേശം 2 cm <xliff:g id="first">%2$s</xliff:g> നീക്കുക, തുടർന്ന് ഉയർത്താതെ ഏകദേശം 2 cm നേരെ <xliff:g id="second">%3$s</xliff:g> തിരികെ നീക്കി ഉയർത്തുക.</string>
+    <string name="gesture_trainer_how_hold_edge">ഒരു വിരൽ കൊണ്ട്, <xliff:g id="edge">%1$s</xliff:g>, അരികിൽ നിന്ന് പരമാവധി <xliff:g id="edge_width">%2$d</xliff:g> mm ഉള്ളിൽ തുടങ്ങി, സ്ക്രീനിനുള്ളിലേക്ക് കുറഞ്ഞത് <xliff:g id="mm">%4$d</xliff:g> mm <xliff:g id="direction">%3$s</xliff:g> സ്ലൈഡ് ചെയ്യുക, തുടർന്ന് ഉയർത്തുക.</string>
+    <string name="gesture_trainer_how_hold_along">ഒരു വിരൽ കൊണ്ട്, അരികിൽ നിന്ന് പരമാവധി <xliff:g id="edge_width">%2$d</xliff:g> mm ഉള്ളിൽ തുടങ്ങി, <xliff:g id="edge">%1$s</xliff:g> <xliff:g id="direction">%3$s</xliff:g> കുറഞ്ഞത് <xliff:g id="mm">%4$d</xliff:g> mm സ്ലൈഡ് ചെയ്യുക, തുടർന്ന് ഉയർത്തുക.</string>
+    <string name="gesture_trainer_how_hold_corner">സ്ക്രീനിന്റെ <xliff:g id="corner">%2$s</xliff:g> മൂലയിൽ, രണ്ട് അരികുകളിൽ നിന്നും പരമാവധി <xliff:g id="size">%3$d</xliff:g> mm ഉള്ളിൽ, ഒരു വിരൽ കൊണ്ട് <xliff:g id="taps">%1$s</xliff:g> ടാപ്പ് ചെയ്ത് വേഗത്തിൽ ഉയർത്തുക.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">അമർത്തിപ്പിടിച്ച വിരലിന് <xliff:g id="ms">%1$d</xliff:g> ms ശേഷം മറ്റ് വിരലുകൾ സ്ക്രീനിൽ പതിച്ചു, എന്നാൽ അമർത്തിപ്പിടിച്ച വിരൽ ആദ്യം കുറഞ്ഞത് <xliff:g id="limit">%2$d</xliff:g> ms സ്ക്രീനിൽ ഉണ്ടായിരിക്കണം.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">ആദ്യ വിരൽ സ്ക്രീനിൽ വച്ച്, മറ്റ് വിരലുകൾ സ്പർശിക്കുന്നതിന് മുമ്പ് ഒരു നിമിഷം കാത്തിരിക്കുക.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">മറ്റ് വിരലുകൾ ജെസ്‌ച്ചർ പൂർത്തിയാക്കുന്നതിന് മുമ്പ് അമർത്തിപ്പിടിച്ച വിരൽ ഉയർത്തി.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">മറ്റ് വിരലുകൾ ജെസ്‌ച്ചർ മുഴുവനായി ചെയ്ത് ഉയർത്തുന്നത് വരെ ആദ്യ വിരൽ സ്ക്രീനിൽ തന്നെ വയ്ക്കുക.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">അമർത്തിപ്പിടിച്ചതിന് പുറമെയുള്ള വിരലുകൾ: <xliff:g id="wanted">%2$d</xliff:g>-ന് പകരം <xliff:g id="fingers">%1$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">അമർത്തിപ്പിടിച്ച വിരൽ <xliff:g id="zone">%1$s</xliff:g> എന്ന ഭാഗത്തായിരുന്നു, ഈ വ്യായാമത്തിൽ അത് <xliff:g id="wanted">%2$s</xliff:g> എന്ന ഭാഗത്താണ് പിടിക്കേണ്ടത്.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">വ്യായാമം പറയുന്ന പകുതിയുടെയോ കാൽഭാഗത്തിന്റെയോ നന്നായി ഉള്ളിൽ, സ്ക്രീനിന്റെ മധ്യത്തിൽ നിന്ന് അകലെ, അമർത്തിപ്പിടിക്കുന്ന വിരൽ വയ്ക്കുക.</string>
+    <string name="gesture_trainer_measure_hold_first">മറ്റുള്ളവയ്ക്ക് <xliff:g id="ms">%1$d</xliff:g> ms മുമ്പ് അമർത്തിപ്പിടിച്ച വിരൽ സ്ക്രീനിൽ വച്ചു</string>
 </resources>

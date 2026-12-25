@@ -268,4 +268,13 @@
         <item quantity="one">%dটি অটোকমপ্লিট সাজেশন</item>
         <item quantity="other">%dটি অটোকমপ্লিট সাজেশন</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">শব্দের সাজেশন</string>
+    <string name="title_pref_braille_next_word_suggestions">পরের শব্দের সাজেশন</string>
+    <string name="title_pref_ignored_edges">উপেক্ষা করা প্রান্ত</string>
+    <string name="title_pref_ignored_edge_top">উপরের প্রান্ত</string>
+    <string name="title_pref_ignored_edge_bottom">নিচের প্রান্ত</string>
+    <string name="title_pref_ignored_edge_left">বাম প্রান্ত</string>
+    <string name="title_pref_ignored_edge_right">ডান প্রান্ত</string>
+    <string name="value_ignored_edge_off">বন্ধ</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> সেমি</string>
 </resources>

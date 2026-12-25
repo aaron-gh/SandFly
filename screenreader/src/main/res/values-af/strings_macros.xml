@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">Lys op skerm</string>
     <string name="macro_insert_value">Voeg waarde in</string>
     <string name="macro_value_clipboard">Knipbord</string>
+    <string name="macro_do_ask_ai">Vra KI</string>
+    <string name="macro_add_folder">Voeg gids by</string>
+    <string name="macro_folders">Gidse</string>
+    <string name="macro_folder">Gids</string>
+    <string name="macro_no_folder">Geen gids nie</string>
+    <string name="macro_delete_folder">Vee gids uit</string>
+    <string name="macro_folder_menu_show_as">Wys kieslys as</string>
+    <string name="macro_delete_folder_confirm">Vee die gids <xliff:g id="name" example="Messages">%1$s</xliff:g> uit? Sy makro’s word daaruit geskuif.</string>
+    <string name="macro_silent_stop">Stop stil by Nie gevind nie of Tydsverloop</string>
+    <string name="macro_folders_full">Nie bygevoeg nie: daar is <xliff:g id="count" example="1000">%1$d</xliff:g> gidse</string>
+    <string name="macro_folder_command">Makrogids <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Makrogids <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Voer uit wanneer ’n oudiotoestel koppel</string>
+    <string name="macro_on_disconnect">Voer uit wanneer ’n oudiotoestel ontkoppel</string>
+    <string name="macro_value_audio">Gekoppelde oudiotoestelle</string>
 </resources>

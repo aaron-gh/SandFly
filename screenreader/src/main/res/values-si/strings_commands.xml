@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">ඉක්මන් කාර්යයන් ඉංගිතය තෝරන්න</string>
     <string name="command_no_quick_tasks">ඉක්මන් කාර්යයන් ඉංගිත නැත</string>
     <string name="command_remove_quick_task">ඉක්මන් කාර්යයන් වෙතින් ඉවත් කරන්න</string>
+    <string name="commands_category_item_swipes">අයිතමය මත ස්වයිප්</string>
+    <string name="shortcut_add_macro_for_app">මෙම යෙදුම සඳහා මැක්‍රෝවක් එක් කරන්න</string>
+    <string name="title_pref_item_gestures">අයිතම මත ඉංගිත</string>
+    <string name="title_pref_gesture_order">ඉංගිත අනුපිළිවෙල</string>
+    <string name="shortcut_item_gestures_for_item">මෙම අයිතමය සඳහා ඉංගිත</string>
+    <string name="item_gestures_add_rule">නීතියක් එක් කරන්න</string>
+    <string name="item_gestures_applies_when">අදාළ වන විට</string>
+    <string name="item_gestures_delete_rule">නීතිය මකන්න</string>
+    <string name="item_gestures_new_name">නීතිය <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">පෙන්වන ආකාරය</string>
+    <string name="list_grid_columns_automatic">ස්වයංක්‍රීය</string>
 </resources>

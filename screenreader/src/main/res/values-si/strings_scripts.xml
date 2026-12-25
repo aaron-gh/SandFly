@@ -187,4 +187,5 @@
     <string name="script_permission_files">බෙදාගත් ගබඩාවේ ගොනු කියවන්න, වෙනස් කරන්න සහ මකන්න</string>
     <string name="script_files_access">මෙම ස්ක්‍රිප්ට් එකට SandFly සඳහා “සියලු ගොනු වෙත ප්‍රවේශය” අවශ්‍යයි.</string>
     <string name="script_files_access_java">Java කේතය ක්‍රියාත්මක කරන ස්ක්‍රිප්ට්වලටද මෙම ප්‍රවේශය ලැබේ: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">ගුණාංග</string>
 </resources>

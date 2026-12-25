@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">Chagua ishara ya Kazi za haraka</string>
     <string name="command_no_quick_tasks">Hakuna ishara za Kazi za haraka</string>
     <string name="command_remove_quick_task">Ondoa kwenye Kazi za haraka</string>
+    <string name="commands_category_item_swipes">Kutelezesha kwenye kipengee</string>
+    <string name="shortcut_add_macro_for_app">Ongeza makro ya programu hii</string>
+    <string name="title_pref_item_gestures">Ishara kwenye vipengee</string>
+    <string name="title_pref_gesture_order">Mpangilio wa ishara</string>
+    <string name="shortcut_item_gestures_for_item">Ishara za kipengee hiki</string>
+    <string name="item_gestures_add_rule">Ongeza kanuni</string>
+    <string name="item_gestures_applies_when">Inatumika wakati</string>
+    <string name="item_gestures_delete_rule">Futa kanuni</string>
+    <string name="item_gestures_new_name">Kanuni <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">Onyesha kama</string>
+    <string name="list_grid_columns_automatic">Kiotomatiki</string>
 </resources>

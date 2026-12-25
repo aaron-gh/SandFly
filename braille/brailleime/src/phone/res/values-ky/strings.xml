@@ -268,4 +268,13 @@
         <item quantity="one">%d автотолтуруу сунушу</item>
         <item quantity="other">%d автотолтуруу сунушу</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Сөз сунуштары</string>
+    <string name="title_pref_braille_next_word_suggestions">Кийинки сөз сунуштары</string>
+    <string name="title_pref_ignored_edges">Этибарга алынбаган четтер</string>
+    <string name="title_pref_ignored_edge_top">Жогорку чет</string>
+    <string name="title_pref_ignored_edge_bottom">Төмөнкү чет</string>
+    <string name="title_pref_ignored_edge_left">Сол чет</string>
+    <string name="title_pref_ignored_edge_right">Оң чет</string>
+    <string name="value_ignored_edge_off">Өчүк</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> см</string>
 </resources>

@@ -4402,4 +4402,13 @@
     <string name="title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap">Sağ alt çeyrekte basılı tutma, ardından sağ alt köşeye üç kez dokunma</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise">Sağ alt çeyrekte basılı tutma, ardından 2 parmakla saat yönünde döndürme</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise">Sağ alt çeyrekte basılı tutma, ardından 2 parmakla saat yönünün tersine döndürme</string>
+    <string-array name="pref_sandfly_keyboard_braille_presses_entries">
+        <item>Tuşlar birlikte</item>
+        <item>Tek seferde bir tuş</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_braille_keys_entries">
+        <item>Perkins düzeni: F D S J K L</item>
+        <item>Sol el: Q W E A S D</item>
+        <item>Sağ el: Y U I H J K</item>
+    </string-array>
 </resources>

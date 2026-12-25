@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Další nadpis 5</string>
   <string name="shortcut_previous_heading_6">Předchozí nadpis 6</string>
   <string name="shortcut_next_heading_6">Další nadpis 6</string>
+    <string name="shortcut_text_start">Začátek textu</string>
+    <string name="shortcut_text_end">Konec textu</string>
 </resources>

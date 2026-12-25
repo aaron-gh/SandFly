@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">წინ-უკან გასმები</string>
     <string name="gesture_trainer_try_gesture">ჟესტის ცდა</string>
     <string name="gesture_trainer_advice_tap_hold">ბოლო შეხებისას თითები ზედმეტად ადრე აიწევა. უფრო მოკლე „<xliff:g id="setting">%1$s</xliff:g>“ უფრო მოკლე დაჭერას უშვებს.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">თითები ეკრანის ორივე ნახევარს შეეხო.</string>
+    <string name="gesture_trainer_group_hold_zones">დაყოვნება ნახევარში ან მეოთხედში, შემდეგ ჟესტი</string>
+    <string name="gesture_trainer_zone_top_half">ზედა ნახევარში</string>
+    <string name="gesture_trainer_zone_bottom_half">ქვედა ნახევარში</string>
+    <string name="gesture_trainer_zone_left_half">მარცხენა ნახევარში</string>
+    <string name="gesture_trainer_zone_right_half">მარჯვენა ნახევარში</string>
+    <string name="gesture_trainer_zone_top_left_quarter">ზედა მარცხენა მეოთხედში</string>
+    <string name="gesture_trainer_zone_top_right_quarter">ზედა მარჯვენა მეოთხედში</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">ქვედა მარცხენა მეოთხედში</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">ქვედა მარჯვენა მეოთხედში</string>
+    <string name="gesture_trainer_how_hold_start">დაადეთ ერთი თითი ეკრანს, კიდეებისგან მოშორებით, და გააჩერეთ უძრავად. სულ მცირე <xliff:g id="ms">%1$d</xliff:g> მწ-ის შემდეგ, სანამ ის ეკრანზეა, ჟესტის დანარჩენი ნაწილი სხვა თითებით შეასრულეთ.</string>
+    <string name="gesture_trainer_how_hold_start_zone">დაადეთ ერთი თითი ეკრანის <xliff:g id="zone">%1$s</xliff:g>, კიდეებისგან მოშორებით, და გააჩერეთ უძრავად. სულ მცირე <xliff:g id="ms">%2$d</xliff:g> მწ-ის შემდეგ, სანამ ის ეკრანზეა, ჟესტის დანარჩენი ნაწილი სხვა თითებით შეასრულეთ.</string>
+    <string name="gesture_trainer_how_hold_end">დაყოვნებული თითი ბოლოს აწიეთ.</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g> გაასრიალეთ <xliff:g id="direction">%2$s</xliff:g> სწორ ხაზზე სულ მცირე <xliff:g id="mm">%3$d</xliff:g> მმ, შემდეგ აწიეთ.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g> გაასრიალეთ <xliff:g id="first">%2$s</xliff:g> დაახლოებით 2 სმ, შემდეგ აუწევლად პირდაპირ დაბრუნდით <xliff:g id="second">%3$s</xliff:g> დაახლოებით 2 სმ და აწიეთ.</string>
+    <string name="gesture_trainer_how_hold_edge">ერთი თითით დაიწყეთ <xliff:g id="edge">%1$s</xliff:g>გან არაუმეტეს <xliff:g id="edge_width">%2$d</xliff:g> მმ-ზე და გაასრიალეთ <xliff:g id="direction">%3$s</xliff:g> ეკრანის შიგნით სულ მცირე <xliff:g id="mm">%4$d</xliff:g> მმ, შემდეგ აწიეთ.</string>
+    <string name="gesture_trainer_how_hold_along">ერთი თითით დაიწყეთ <xliff:g id="edge">%1$s</xliff:g>გან არაუმეტეს <xliff:g id="edge_width">%2$d</xliff:g> მმ-ზე და გაასრიალეთ <xliff:g id="direction">%3$s</xliff:g> მის გასწვრივ სულ მცირე <xliff:g id="mm">%4$d</xliff:g> მმ, შემდეგ აწიეთ.</string>
+    <string name="gesture_trainer_how_hold_corner">შეეხეთ <xliff:g id="taps">%1$s</xliff:g> ერთი თითით ეკრანის <xliff:g id="corner">%2$s</xliff:g> კუთხეში, ორივე კიდიდან არაუმეტეს <xliff:g id="size">%3$d</xliff:g> მმ-ზე, და სწრაფად აწიეთ.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">დანარჩენი თითები დაყოვნებული თითიდან <xliff:g id="ms">%1$d</xliff:g> მწ-ის შემდეგ შეეხო ეკრანს, დაყოვნებული თითი კი ჯერ სულ მცირე <xliff:g id="limit">%2$d</xliff:g> მწ უნდა იყოს ეკრანზე.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">დადეთ პირველი თითი და ცოტა მოიცადეთ, სანამ დანარჩენი თითები ეკრანს შეეხება.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">დაყოვნებული თითი აიწია, სანამ დანარჩენმა თითებმა ჟესტი დაასრულეს.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">პირველი თითი ეკრანზე გეჭიროთ, სანამ დანარჩენი თითები მთელ ჟესტს შეასრულებს და აიწევს.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">თითები დაყოვნებულის გარდა: <xliff:g id="fingers">%1$d</xliff:g> <xliff:g id="wanted">%2$d</xliff:g>-ის ნაცვლად.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">დაყოვნებული თითი იყო <xliff:g id="zone">%1$s</xliff:g>, ეს სავარჯიშო კი მას <xliff:g id="wanted">%2$s</xliff:g> აყოვნებს.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">დაყოვნებული თითი სავარჯიშოში დასახელებული ნახევრის ან მეოთხედის შიგნით დადეთ, ეკრანის შუა ნაწილისგან მოშორებით.</string>
+    <string name="gesture_trainer_measure_hold_first">დაყოვნებული თითი დანარჩენებზე <xliff:g id="ms">%1$d</xliff:g> მწ-ით ადრე</string>
 </resources>
