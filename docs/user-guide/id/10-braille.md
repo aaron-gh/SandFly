@@ -357,7 +357,7 @@ Di **Braille** > **Penampil braille**, grup **Bahasa dan perintah** berisi:
 - **Tampilkan LaTeX sebagai matematika**: menampilkan LaTeX di item yang bukan kolom teks sebagai braille matematika, yaitu Nemeth di antara indikator pembuka dan penutup Nemeth Code. Aktif secara default; jika nonaktif, LaTeX ditampilkan apa adanya.
 - **Perintah penampil braille**: tombol untuk setiap perintah. Lihat [](#braille-displays-keys).
 - **Elemen braille**: singkatan yang ditampilkan penampil braille untuk item di layar, seperti "btn" untuk tombol atau "lnk" untuk tautan.
-- **Latih perintah penampil braille**: saat penampil braille terhubung, tekan sebuah tombol untuk mendengar perintahnya.
+- **Berlatih perintah penampil braille**: saat penampil braille terhubung, tekan sebuah tombol untuk mendengar perintahnya.
 
 Grup **Umum** berisi:
 
