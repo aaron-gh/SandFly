@@ -9,13 +9,13 @@ SandFly 可与蓝牙或 USB 键盘一起使用，也可使用键盘手机的内�
 大多数键盘快捷键使用 SandFly 键加其他按键，例如 SandFly 键 + 右方向键移到下一个项目。SandFly 键是为每种按键映射选择的一个按键，或同时按住的两个按键。依按键映射而定，它可以是以下按键之一：
 
 - **Meta**：Windows 键，位于左 Alt 键旁。在 Apple 键盘上是 Command 键。
-- **Alt**
-- **Ctrl + Alt**：同时按住两个按键。
-- **Ctrl + Meta**：同时按住两个按键。
-- **Ctrl**
+- **Alt 键**
+- **Ctrl 键 + Alt 键**：同时按住两个按键。
+- **Ctrl 键 + Meta**：同时按住两个按键。
+- **Ctrl 键**
 - **Insert**：在大多数键盘上，位于方向键上方六个按键的组中。
 - **数字小键盘 Insert 键**：数字小键盘的 0 键，Num Lock 关闭时。
-- **Sym**、**右 Alt 键**、**右 Shift 键**和 **Fn**：键盘手机的按键。见 [](#keyboards-phones)。
+- **Sym 键**、**右 Alt 键**、**右 Shift 键**和 **Fn 键**：键盘手机的按键。见 [](#keyboards-phones)。
 
 Insert、数字小键盘 Insert、Sym、右 Alt、右 Shift 和 Fn 是 Android 不作为修饰键处理的按键。按住它们时，SandFly 接收它们，它们不传到应用。
 
@@ -362,12 +362,12 @@ Ctrl + 下方向键和 Ctrl + 上方向键移到下一段和上一段。在 NVDA
 部分应用使用 SandFly 也使用的按键。以下命令将按键留给应用：
 
 - **直接传递到系统**：在快捷键之后按下的下一个按键，或一起按下的按键，传给应用而不传给 SandFly。SandFly 说 “Ignoring next key press”（忽略下一次按键）。
-- **将不带 SandFly 键的按键传递给此应用**：显示的应用获得每个不带 SandFly 键按下的按键，例如方向键和浏览模式字母，直到在该应用中再次运行该命令。SandFly 说 “Passing keys to”（将按键传递给）或 “Not passing keys to”（不将按键传递给）加应用名称，并为每个应用保留该选择。查看光标开启时，它仍接收其按键。
+- **将不含 SandFly 键的按键传递给此应用**：显示的应用获得每个不带 SandFly 键按下的按键，例如方向键和浏览模式字母，直到在该应用中再次运行该命令。SandFly 说 “Passing keys to”（将按键传递给）或 “Not passing keys to”（不将按键传递给）加应用名称，并为每个应用保留该选择。查看光标开启时，它仍接收其按键。
 - **开启或关闭 SandFly 键盘输入**：每个按键都传给 Android，包括带 SandFly 键的快捷键，直到再次按该命令的快捷键。SandFly 说 “SandFly keyboard input off”（SandFly 键盘输入已关闭）或 “SandFly keyboard input on”（SandFly 键盘输入已开启）。SandFly 重启时，键盘输入重新开启。
 
 默认快捷键为：
 
-| 按键映射 | 直接传递到系统 | 将不带 SandFly 键的按键传递给此应用 | 开启或关闭 SandFly 键盘输入 |
+| 按键映射 | 直接传递到系统 | 将不含 SandFly 键的按键传递给此应用 | 开启或关闭 SandFly 键盘输入 |
 | --- | --- | --- | --- |
 | SandFly 按键映射 | SandFly 键 + Shift + Escape | 无 | SandFly 键 + Shift + K |
 | VoiceOver 按键映射 | 无 | 无 | SandFly 键 + Shift + ; |
@@ -413,7 +413,7 @@ API 见 [](#api-keyboard-input)。
 键盘手机是内置键盘有字母、Shift、Alt 且常有 Sym，但没有 Ctrl、Meta 或方向键的手机：Unihertz Titan 手机、BlackBerry KEYone、KEY2 和 KEY2 LE，以及 Zinwa 手机如 Q25。SandFly 识别这些手机并在其上使用**键盘手机按键映射**。可在任何手机上选择键盘手机的任意按键映射。
 
 - **键盘手机按键映射**：最常用的快捷键是输入不使用的按键的按压，在各处可用，包括文本字段。单独按下 SandFly 键移到下一个项目，Shift + SandFly 键移到上一个项目。Enter 激活 SandFly 焦点移到的项目。连按两次 Alt 播放或暂停媒体并接听来电。按住 Alt + Shift 选择下一个朗读控件。其他快捷键是 SandFly 键加字母，例如 SandFly 键 + J、I 和 K 用于朗读控件，T 和 B 用于屏幕顶部和底部。
-- **BlackBerry 按键映射**：键盘手机按键映射，带有与 BlackBerry 10 屏幕阅读器外接键盘相近的按键，以 SandFly 键代替 Ctrl。SandFly 键 + A 从顶部朗读，SandFly 键 + Shift + A 从聚焦的项目朗读。SandFly 键 + Enter 朗读聚焦的项目。SandFly 键 + S 暂停朗读，SandFly 键 + Shift + S 隐藏或显示屏幕。SandFly 键 + . 说出屏幕标题。SandFly 键 + Shift + T 启动快速任务；见 [](#gestures-quick-tasks)。方向键，例如 Zinwa Q25 触控板的方向键，用右和左按导航设置移动，用上和下选择下一个和上一个导航设置。键盘手机按键映射在这些按键上的快捷键移动：长按移到 SandFly 键 + Shift + Enter，**屏幕搜索**移到 SandFly 键 + Shift + Space，**打开 SandFly 设置**移到 SandFly 键 + Shift + O，**描述图片**移到 SandFly 键 + Z。
+- **BlackBerry 按键映射**：键盘手机按键映射，带有与 BlackBerry 10 屏幕阅读器外接键盘相近的按键，以 SandFly 键代替 Ctrl。SandFly 键 + A 从顶部朗读，SandFly 键 + Shift + A 从聚焦的项目朗读。SandFly 键 + Enter 朗读聚焦的项目。SandFly 键 + S 暂停朗读，SandFly 键 + Shift + S 隐藏或显示屏幕。SandFly 键 + . 说出屏幕标题。SandFly 键 + Shift + T 启动快速任务；见 [](#gestures-quick-tasks)。方向键，例如 Zinwa Q25 触控板的方向键，用右和左按导航设置移动，用上和下选择下一个和上一个导航设置。键盘手机按键映射在这些按键上的快捷键移动：长按移到 SandFly 键 + Shift + Enter，**搜索屏幕上的某一项**移到 SandFly 键 + Shift + Space，**打开 SandFly 设置**移到 SandFly 键 + Shift + O，**描述图片**移到 SandFly 键 + Z。
 - **键盘手机单键按键映射**：单键运行命令，例如 Space 移到下一个项目，Shift + Space 移到上一个项目，H 移到下一个标题，J、L、I 和 K 用于朗读控件。单键在正在编辑的文本字段之外可用。SandFly 键加其中任意按键在各处作用相同，包括文本字段，因此 SandFly 键 + Space 移出文本字段。Shift + Z 锁定或解锁触摸。连按两次 SandFly 键开启或关闭浏览模式。浏览模式下，字母如 SandFly 按键映射中那样按元素移动，例如 B 移到下一个按钮，K 移到下一个链接；SandFly 键加字母在浏览模式之外运行其快捷键，例如 SandFly 键 + T 移到屏幕顶部。见 [](#keyboards-browse-mode)。
 - **键盘手机单手按键映射**：用于单手使用手机。每个快捷键是一个按键：按下、连按两次或按住半秒，从不两个按键一起。按键是键盘手机单键按键映射的按键，按住一个按键的作用如该处 Shift 加该键，例如 H 移到下一个标题，按住 H 移到上一个标题，Del 是返回，按住 Del 是主屏幕，按住 Enter 是长按。Space 移到下一个项目。连按两次 SandFly 键在各处移到上一个项目，包括文本字段，因此它移出文本字段。以 Alt 为 SandFly 键时，改为按住 Space 移到上一个项目。按住 SandFly 键开启或关闭浏览模式。按住 Z 锁定或解锁触摸。只有**开启或关闭 SandFly 键盘输入**（SandFly 键 + P）和文本字段中的 SandFly 键盘命令需要两个按键。单键和按住的按键在正在编辑的文本字段之外可用。
 
@@ -526,7 +526,7 @@ Space 输入空格，Backspace 和 Delete 删除。Enter 完成以盲文输入�
 
 命令**文本编辑**类别中的**开启或关闭盲文输入**开启或关闭该设置，SandFly 说 “Braille input on”（盲文输入已开启）或 “Braille input off”（盲文输入已关闭）。它没有默认快捷键；在设置 > **键盘快捷键**中分配它。
 
-方和词按设置 > **输入** > **键盘语音提示** > **盲文键盘输入回声**的设置朗读。见 [](#typing-keyboard-echo)。盲文输入适用于文本字段，不适用于数字、电话和日期字段。
+方和词按设置 > **输入** > **键盘语音提示** > **盲文键盘语音提示**的设置朗读。见 [](#typing-keyboard-echo)。盲文输入适用于文本字段，不适用于数字、电话和日期字段。
 
 #### 缩写 {#keyboards-abbreviations}
 
@@ -619,7 +619,7 @@ SandFly 键盘在文本字段中输入时，Ctrl + Space 切换到这些语言�
 
 #### 密码字段 {#keyboards-passwords}
 
-Android 只以圆点形式给屏幕阅读器密码字段的文本，因此 SandFly 为输入的每个字符说 “bullet”（圆点）。声音**密码字段中输入的字符**已设置且声音开启时，改为播放该声音，盲文键盘除外。见 [](#sound-themes-event-sounds)。SandFly 键盘朗读它输入的字段的文本，SandFly 可用两种方式说出字符。
+Android 只以圆点形式给屏幕阅读器密码字段的文本，因此 SandFly 为输入的每个字符说 “bullet”（圆点）。声音**在密码框中输入字符**已设置且声音开启时，改为播放该声音，盲文键盘除外。见 [](#sound-themes-event-sounds)。SandFly 键盘朗读它输入的字段的文本，SandFly 可用两种方式说出字符。
 
 设置 > **输入** > **实体键盘** > **读出密码字符**，默认关闭：在使用 SandFly 键盘编辑的密码字段中，SandFly 说出：
 

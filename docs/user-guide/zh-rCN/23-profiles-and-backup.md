@@ -21,7 +21,7 @@
 
 - 设置 > **手势** > **手势布局**为 **BlackBerry 手势**，并开启**由 SandFly 处理双指滑动**。见 [](#gestures-layout)。
 - 在键盘手机上，使用 **BlackBerry 按键映射**。见 [](#keyboards-phones)。
-- SandFly 安装的 **BlackBerry** 声音主题。该主题使用 SandFly 声音，不是 BlackBerry 10 声音：焦点移动时无声音；屏幕变化、点击、滚动、列表末尾、错误以及键盘显示或隐藏时有声音。**控制声音和振动**关闭。见 [](#sound)。
+- SandFly 安装的 **BlackBerry** 声音主题。该主题使用 SandFly 声音，不是 BlackBerry 10 声音：焦点移动时无声音；屏幕变化、点击、滚动、列表末尾、错误以及键盘显示或隐藏时有声音。**控件声音与振动**关闭。见 [](#sound)。
 - 不朗读使用提示、列表和网格位置、可用操作，以及键盘显示和隐藏。控件种类仍朗读，音调变化开启。
 
 其他设置保持原状。更改 BlackBerry 模式的设置时，更改 **BlackBerry 模式**配置的设置；见 [](#profiles-change-settings)。关闭 BlackBerry 模式即停止使用该配置；再次开启时，使用含你的更改的配置。如需从默认值重新开始，删除该配置。**命令**页面 **SandFly** 下的**开启或关闭 BlackBerry 模式**可用手势或按键完成同一操作，开启前也打开对话框。

@@ -58,7 +58,7 @@ SandFly 不理解一条命令时，会说 “Can't recognize this command”（�
 
 #### 通话和消息 {#voice-commands-calls}
 
-- **打电话**：说 “call”、“phone”、“ring”或 “dial”，再加联系人名称或电话号码。SandFly 说 “Calling”（正在呼叫）和名称，并开始通话。首次使用时，SandFly 请求拨打电话的权限；允许后再次说出命令。没有权限时，电话应用打开并显示号码。
+- **拨打电话**：说 “call”、“phone”、“ring”或 “dial”，再加联系人名称或电话号码。SandFly 说 “Calling”（正在呼叫）和名称，并开始通话。首次使用时，SandFly 请求拨打电话的权限；允许后再次说出命令。没有权限时，电话应用打开并显示号码。
 - **发送消息**：例如 “message Sam saying I'm on my way”、“text Sam I'm on my way”、“send a message to Sam on WhatsApp saying hello”或 “tell Sam on Signal hello”。不说消息文本时，SandFly 说 “Message to”（发消息给）和名称，并录制文本。
 
 使用联系人名称时，SandFly 需要读取联系人的权限，首次使用时会请求。多个联系人同名时，SandFly 说 “More than one contact named”（有多个联系人名为……）和他们的全名；请说全名。没有联系人同名时，SandFly 说 “No contact named”（没有联系人名为……）和该名称。
