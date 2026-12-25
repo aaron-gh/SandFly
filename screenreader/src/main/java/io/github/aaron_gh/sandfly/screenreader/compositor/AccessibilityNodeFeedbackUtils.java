@@ -57,6 +57,7 @@ import io.github.aaron_gh.sandfly.utils.output.SpeechControllerImpl;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.auto.value.AutoValue;
 import com.google.common.base.Joiner;
+import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -308,7 +309,11 @@ public class AccessibilityNodeFeedbackUtils {
     if (globalVariables.isRoleSaidBySound(node)) {
       return "";
     }
-    CharSequence nodeRoleDescription = getNodeRoleDescription(node, context, globalVariables);
+    CharSequence landmarkName = landmarkRoleName(node, context);
+    CharSequence nodeRoleDescription =
+        TextUtils.isEmpty(landmarkName)
+            ? getNodeRoleDescription(node, context, globalVariables)
+            : landmarkName;
     CharSequence role =
         TextUtils.isEmpty(nodeRoleDescription)
             ? getNodeRoleName(node, context)
@@ -319,6 +324,40 @@ public class AccessibilityNodeFeedbackUtils {
     }
     return role;
   }
+
+  /**
+   * The reader's name for a web landmark an app named only with a token, such as the "main" Chrome
+   * sends untranslated, or an empty text when the app named its role in its own words. Android has
+   * no role constant for landmarks, so {@link Role#getRole} gives none and the reader has no name
+   * of its own to say.
+   */
+  private static CharSequence landmarkRoleName(AccessibilityNodeInfoCompat node, Context context) {
+    if (Role.getRole(node) != Role.ROLE_NONE) {
+      return "";
+    }
+    CharSequence namedByApp = node.getRoleDescription();
+    if (TextUtils.isEmpty(namedByApp)) {
+      return "";
+    }
+    Integer nameId = LANDMARK_ROLES.get(namedByApp.toString().trim().toLowerCase(Locale.ROOT));
+    if (nameId == null) {
+      return "";
+    }
+    return SpannableUtils.wrapWithNonCopyableTextSpan(context.getString(nameId));
+  }
+
+  /** Landmark roles browsers name with an untranslated token, by that token in lower case. */
+  private static final ImmutableMap<String, Integer> LANDMARK_ROLES =
+      ImmutableMap.<String, Integer>builder()
+          .put("main", R.string.value_main_content)
+          .put("navigation", R.string.value_navigation)
+          .put("search", R.string.value_search)
+          .put("form", R.string.value_form)
+          .put("banner", R.string.value_banner)
+          .put("contentinfo", R.string.value_content_information)
+          .put("complementary", R.string.value_complementary)
+          .put("article", R.string.value_article)
+          .build();
 
   /**
    * Returns the node role description, which should respect the AppLocale.
