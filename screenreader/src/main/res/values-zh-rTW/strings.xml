@@ -3267,6 +3267,7 @@
     <string name="directory_error_removed">SandFly 已從目錄中移除這個項目。</string>
     <string name="directory_error_version">版本必須高於 <xliff:g id="version" example="1.2">%1$s</xliff:g>。</string>
     <string name="directory_error_duplicate">與目錄中的<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>相同。</string>
+    <string name="directory_error_rights">未上傳。上傳必須遵守上傳條款：上傳中的每個檔案都必須屬於你，而這次上傳包含不屬於你的檔案。已在這個帳戶新增一則警告。</string>
     <string name="directory_error_large">檔案過大。</string>
     <string name="directory_error_invalid">無法上傳：<xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">搜尋</string>

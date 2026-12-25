@@ -3280,6 +3280,7 @@
     <string name="directory_error_removed">SandFly removed this item from the directory.</string>
     <string name="directory_error_version">The version must be higher than <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">The same as <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> in the directory.</string>
+    <string name="directory_error_rights">Not uploaded. Uploads must follow the upload terms: you must own every file in an upload, and this one contains files that you don\'t own. A warning was added to this account.</string>
     <string name="directory_error_large">The file is too large.</string>
     <string name="directory_error_invalid">Can\'t be uploaded: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Search</string>

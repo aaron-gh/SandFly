@@ -3283,6 +3283,7 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     <string name="directory_error_removed">SandFly ने हा आयटम डिरेक्टरीमधून काढला.</string>
     <string name="directory_error_version">आवृत्ती <xliff:g id="version" example="1.2">%1$s</xliff:g> पेक्षा जास्त असणे आवश्यक आहे.</string>
     <string name="directory_error_duplicate">डिरेक्टरीमधील <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> सारखेच.</string>
+    <string name="directory_error_rights">अपलोड झाले नाही. अपलोडने अपलोडच्या अटींचे पालन करणे आवश्यक आहे: अपलोडमधील प्रत्येक फाइल तुमच्या मालकीची असणे आवश्यक आहे, आणि यामध्ये तुमच्या मालकीच्या नसलेल्या फाइल आहेत. या खात्यात एक चेतावणी जोडली गेली.</string>
     <string name="directory_error_large">फाइल खूप मोठी आहे.</string>
     <string name="directory_error_invalid">अपलोड करता येत नाही: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">शोधा</string>

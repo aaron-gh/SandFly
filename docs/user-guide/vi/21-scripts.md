@@ -67,6 +67,8 @@ Chọn một tập lệnh, rồi chọn:
 
 Để tải một tập lệnh lên, mở trang của tập lệnh trong **Tập lệnh** và chọn **Upload to the SandFly directory**. Việc tải lên cần có tài khoản SandFly; nếu chưa đăng nhập, SandFly yêu cầu bạn đăng nhập trước. Xem [](#sandfly-account).
 
+Bản tải lên chứa tệp mà SandFly liệt kê là không thuộc sở hữu của người tải lên, chẳng hạn như âm thanh của một trình đọc màn hình khác, sẽ bị từ chối và tài khoản sẽ nhận một cảnh báo.
+
 Tập lệnh được xác định bằng `id` trong tệp kê khai. Tài khoản đầu tiên tải lên một `id` sở hữu `id` đó; chỉ tài khoản đó mới có thể tải lên phiên bản mới hơn. Mỗi lần tải lên cần có `version` cao hơn các phiên bản trước. Nội dung tải lên giống với một tập lệnh đã có trong thư mục sẽ bị từ chối, ngay cả khi có `id` hoặc tên khác.
 
 Trong **Uploads**, **SandFly account** dùng để đăng nhập, đổi tên hiển thị trên nội dung tải lên hoặc đăng xuất. **Your uploads** liệt kê những gì bạn đã tải lên, kèm số lượt tải xuống và điểm xếp hạng; chọn một mục, rồi chọn **Reviews** để đọc các bài đánh giá, hoặc **Delete** để xoá mục đó khỏi thư mục. Các bản đã cài đặt vẫn được giữ lại. **Review notifications** liệt kê thông báo của tài khoản đang đăng nhập; xem [](#scripts-directory-reviews).

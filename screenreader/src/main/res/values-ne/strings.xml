@@ -3281,6 +3281,7 @@
     <string name="directory_error_removed">SandFly ले यो वस्तु डाइरेक्टरीबाट हटायो।</string>
     <string name="directory_error_version">संस्करण <xliff:g id="version" example="1.2">%1$s</xliff:g> भन्दा माथिको हुनुपर्छ।</string>
     <string name="directory_error_duplicate">डाइरेक्टरीमा भएको <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> सँग उस्तै छ।</string>
+    <string name="directory_error_rights">अपलोड भएन। अपलोडले अपलोडका सर्तहरू पालना गर्नुपर्छ: अपलोडका हरेक फाइलको मालिक तपाईं हुनुपर्छ, तर यसमा तपाईंको स्वामित्वमा नभएका फाइलहरू छन्। यो खातामा एउटा चेतावनी थपियो।</string>
     <string name="directory_error_large">फाइल धेरै ठूलो छ।</string>
     <string name="directory_error_invalid">अपलोड गर्न सकिँदैन: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">खोज्नुहोस्</string>

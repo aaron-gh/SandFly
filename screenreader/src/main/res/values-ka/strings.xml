@@ -3280,6 +3280,7 @@
     <string name="directory_error_removed">SandFly-მ ეს ელემენტი დირექტორიიდან ამოიღო.</string>
     <string name="directory_error_version">ვერსია უნდა იყოს <xliff:g id="version" example="1.2">%1$s</xliff:g>-ზე მაღალი.</string>
     <string name="directory_error_duplicate">იგივეა, რაც <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> დირექტორიაში.</string>
+    <string name="directory_error_rights">არ აიტვირთა. ატვირთვები უნდა შეესაბამებოდეს ატვირთვის პირობებს: ატვირთვის ყველა ფაილი თქვენი უნდა იყოს, ეს კი შეიცავს ფაილებს, რომლებიც თქვენი არ არის. ამ ანგარიშს დაემატა გაფრთხილება.</string>
     <string name="directory_error_large">ფაილი ძალიან დიდია.</string>
     <string name="directory_error_invalid">ატვირთვა შეუძლებელია: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">ძიება</string>

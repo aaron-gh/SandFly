@@ -3271,6 +3271,7 @@
     <string name="directory_error_removed">Inalis ng SandFly ang item na ito sa direktoryo.</string>
     <string name="directory_error_version">Dapat ay mas mataas ang bersyon kaysa sa <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Kapareho ng <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> sa direktoryo.</string>
+    <string name="directory_error_rights">Hindi na-upload. Dapat sumunod ang mga upload sa mga tuntunin sa pag-upload: dapat ikaw ang may-ari ng bawat file sa upload, at may mga file ito na hindi sa iyo. Nagdagdag ng babala sa account na ito.</string>
     <string name="directory_error_large">Masyadong malaki ang file.</string>
     <string name="directory_error_invalid">Hindi ma-upload: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Maghanap</string>

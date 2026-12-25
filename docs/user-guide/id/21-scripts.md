@@ -67,7 +67,7 @@ Pilih sebuah skrip, lalu:
 
 Untuk mengunggah skrip, buka halamannya di **Skrip** lalu pilih **Unggah ke direktori SandFly**. Unggahan memerlukan akun SandFly; jika Anda belum masuk, SandFly meminta Anda masuk lebih dulu. Lihat [](#sandfly-account).
 
-Sebelum setiap unggahan, SandFly menampilkan pesan tentang hak untuk menyebarkan. Unggah hanya konten buatan Anda atau konten yang boleh Anda bagikan. Untuk mengunggah, pilih **Setuju dan unggah**.
+Sebelum setiap unggahan, SandFly menampilkan pesan tentang hak untuk menyebarkan. Unggah hanya konten buatan Anda atau konten yang boleh Anda bagikan. Untuk mengunggah, pilih **Setuju dan unggah**. Unggahan yang berisi file yang dicatat SandFly sebagai bukan milik pengunggah, seperti suara pembaca layar lain, ditolak, dan peringatan ditambahkan ke akun.
 
 Skrip dikenali dari `id` di manifesnya. Akun pertama yang mengunggah sebuah `id` menjadi pemiliknya; hanya akun pemilik yang dapat mengunggah versi lebih baru. Setiap unggahan memerlukan `version` lebih tinggi dari versi sebelumnya. Unggahan yang isinya sama dengan skrip di direktori ditolak, walaupun `id` atau namanya berbeda.
 

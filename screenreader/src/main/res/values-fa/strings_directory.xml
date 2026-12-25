@@ -15,6 +15,7 @@
     <string name="directory_error_removed">‏SandFly این مورد را از دایرکتوری حذف کرده است.</string>
     <string name="directory_error_version">نسخه باید بالاتر از <xliff:g id="version" example="1.2">%1$s</xliff:g> باشد.</string>
     <string name="directory_error_duplicate">همانند <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> در دایرکتوری است.</string>
+    <string name="directory_error_rights">بارگذاری نشد. بارگذاری‌ها باید از شرایط بارگذاری پیروی کنند: باید مالک همه فایل‌های یک بارگذاری باشید، و این بارگذاری فایل‌هایی دارد که مالک آن‌ها نیستید. یک هشدار به این حساب افزوده شد.</string>
     <string name="directory_error_large">فایل بیش از حد بزرگ است.</string>
     <string name="directory_error_invalid">بارگذاری ممکن نیست: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">جستجو</string>

@@ -3261,6 +3261,7 @@
     <string name="directory_error_removed">SandFly đã xoá mục này khỏi thư mục.</string>
     <string name="directory_error_version">Phiên bản phải cao hơn <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Giống với <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> trong thư mục.</string>
+    <string name="directory_error_rights">Chưa tải lên. Nội dung tải lên phải tuân theo điều khoản tải lên: mọi tệp trong bản tải lên phải thuộc sở hữu của bạn, nhưng bản này có tệp không thuộc sở hữu của bạn. Một cảnh báo đã được thêm vào tài khoản này.</string>
     <string name="directory_error_large">Tệp quá lớn.</string>
     <string name="directory_error_invalid">Không thể tải lên: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Tìm kiếm</string>

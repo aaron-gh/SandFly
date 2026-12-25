@@ -3280,6 +3280,7 @@
     <string name="directory_error_removed">SandFly энэ зүйлийг каталогоос хассан.</string>
     <string name="directory_error_version">Хувилбар <xliff:g id="version" example="1.2">%1$s</xliff:g>-ээс өндөр байх ёстой.</string>
     <string name="directory_error_duplicate">Каталог дахь <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>-тэй ижил.</string>
+    <string name="directory_error_rights">Байршуулсангүй. Байршуулалт нь байршуулах нөхцөлийг дагах ёстой: байршуулалтын файл бүр таных байх ёстой, харин үүнд таных биш файл байна. Энэ бүртгэлд сануулга нэмэгдлээ.</string>
     <string name="directory_error_large">Файл хэт том байна.</string>
     <string name="directory_error_invalid">Байршуулах боломжгүй: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Хайх</string>

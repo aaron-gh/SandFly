@@ -3272,6 +3272,7 @@
     <string name="directory_error_removed">SandFly hat dieses Element aus dem Verzeichnis entfernt.</string>
     <string name="directory_error_version">Die Version muss höher als <xliff:g id="version" example="1.2">%1$s</xliff:g> sein.</string>
     <string name="directory_error_duplicate">Identisch mit <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> im Verzeichnis.</string>
+    <string name="directory_error_rights">Nicht hochgeladen. Uploads müssen den Upload-Bedingungen entsprechen: Jede Datei in einem Upload muss dir gehören, und dieser enthält Dateien, die dir nicht gehören. Diesem Konto wurde eine Verwarnung hinzugefügt.</string>
     <string name="directory_error_large">Die Datei ist zu groß.</string>
     <string name="directory_error_invalid">Kann nicht hochgeladen werden: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Suchen</string>

@@ -3288,6 +3288,7 @@
     <string name="directory_error_removed">SandFly a retiré cet élément du répertoire.</string>
     <string name="directory_error_version">La version doit être supérieure à <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Identique à <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> dans le répertoire.</string>
+    <string name="directory_error_rights">Non téléversé. Les téléversements doivent respecter les conditions de téléversement : chaque fichier d\'un téléversement doit vous appartenir, et celui-ci contient des fichiers qui ne vous appartiennent pas. Un avertissement a été ajouté à ce compte.</string>
     <string name="directory_error_large">Le fichier est trop volumineux.</string>
     <string name="directory_error_invalid">Téléversement impossible : <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Rechercher</string>

@@ -3298,6 +3298,7 @@
     <string name="directory_error_removed">SandFly је уклонио ову ставку из каталога.</string>
     <string name="directory_error_version">Верзија мора да буде виша од <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Исто као <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> у каталогу.</string>
+    <string name="directory_error_rights">Није отпремљено. Отпремања морају да поштују услове отпремања: морате да поседујете сваку датотеку у отпремању, а ово садржи датотеке које не поседујете. Овом налогу је додато упозорење.</string>
     <string name="directory_error_large">Датотека је превелика.</string>
     <string name="directory_error_invalid">Не може да се отпреми: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Претрага</string>

@@ -3280,6 +3280,7 @@
     <string name="directory_error_removed">I-SandFly isuse le nto enkombeni.</string>
     <string name="directory_error_version">Inguqulo kufanele ibe ngaphezu kuka-<xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Kuyafana ne-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> esenkombeni.</string>
+    <string name="directory_error_rights">Akulayishwanga. Okulayishwayo kufanele kulandele imigomo yokulayisha: kufanele ube ngumnikazi wefayela ngalinye elilayishwayo, futhi lokhu kunamafayela okungewona akho. Kwengezwe isixwayiso kule akhawunti.</string>
     <string name="directory_error_large">Ifayela likhulu kakhulu.</string>
     <string name="directory_error_invalid">Akukwazi ukulayishwa: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Sesha</string>

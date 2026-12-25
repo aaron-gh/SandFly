@@ -3280,6 +3280,7 @@
     <string name="directory_error_removed">SandFly har tagit bort det här objektet från katalogen.</string>
     <string name="directory_error_version">Versionen måste vara högre än <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Samma som <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> i katalogen.</string>
+    <string name="directory_error_rights">Inte uppladdat. Uppladdningar måste följa uppladdningsvillkoren: du måste äga varje fil i en uppladdning, och den här innehåller filer som du inte äger. En varning har lagts till på det här kontot.</string>
     <string name="directory_error_large">Filen är för stor.</string>
     <string name="directory_error_invalid">Kan inte laddas upp: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Sök</string>

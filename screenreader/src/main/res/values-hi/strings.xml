@@ -3280,6 +3280,7 @@
     <string name="directory_error_removed">SandFly ने यह आइटम डायरेक्ट्री से हटा दिया है.</string>
     <string name="directory_error_version">वर्शन <xliff:g id="version" example="1.2">%1$s</xliff:g> से ज़्यादा होना चाहिए.</string>
     <string name="directory_error_duplicate">डायरेक्ट्री में मौजूद <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> जैसा ही है.</string>
+    <string name="directory_error_rights">अपलोड नहीं हुआ. अपलोड को अपलोड की शर्तों का पालन करना होगा: अपलोड की हर फ़ाइल आपकी होनी चाहिए, और इसमें ऐसी फ़ाइलें हैं जो आपकी नहीं हैं. इस खाते में एक चेतावनी जोड़ी गई है.</string>
     <string name="directory_error_large">फ़ाइल बहुत बड़ी है.</string>
     <string name="directory_error_invalid">अपलोड नहीं किया जा सकता: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">खोजें</string>

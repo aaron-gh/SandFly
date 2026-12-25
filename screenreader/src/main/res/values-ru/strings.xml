@@ -3336,6 +3336,7 @@
     <string name="directory_error_removed">SandFly удалил этот элемент из каталога.</string>
     <string name="directory_error_version">Версия должна быть выше <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Совпадает с <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> в каталоге.</string>
+    <string name="directory_error_rights">Не загружено. Загрузки должны соответствовать условиям загрузки: каждый файл в загрузке должен принадлежать вам, а эта содержит файлы, которые вам не принадлежат. К этому аккаунту добавлено предупреждение.</string>
     <string name="directory_error_large">Файл слишком большой.</string>
     <string name="directory_error_invalid">Невозможно загрузить: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Поиск</string>

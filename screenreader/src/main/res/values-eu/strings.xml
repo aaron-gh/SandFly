@@ -3271,6 +3271,7 @@
     <string name="directory_error_removed">SandFly-k direktoriotik kendu du elementu hau.</string>
     <string name="directory_error_version">Bertsioak <xliff:g id="version" example="1.2">%1$s</xliff:g> baino handiagoa izan behar du.</string>
     <string name="directory_error_duplicate">Direktorioko hau bezalakoa da: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_error_rights">Ez da kargatu. Kargek kargatzeko baldintzak bete behar dituzte: kargako fitxategi guztien jabea izan behar duzu, eta honek zureak ez diren fitxategiak ditu. Abisu bat gehitu zaio kontu honi.</string>
     <string name="directory_error_large">Fitxategia handiegia da.</string>
     <string name="directory_error_invalid">Ezin da kargatu: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Bilatu</string>

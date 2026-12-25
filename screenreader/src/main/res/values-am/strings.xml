@@ -3280,6 +3280,7 @@
     <string name="directory_error_removed">SandFly ይህን ንጥል ከማውጫው አስወግዷል።</string>
     <string name="directory_error_version">ስሪቱ ከ<xliff:g id="version" example="1.2">%1$s</xliff:g> ከፍ ያለ መሆን አለበት።</string>
     <string name="directory_error_duplicate">በማውጫው ውስጥ ካለው <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ጋር ተመሳሳይ ነው።</string>
+    <string name="directory_error_rights">አልተሰቀለም። ሰቀላዎች የሰቀላ ውሎችን መከተል አለባቸው፦ በሰቀላ ውስጥ ያለው እያንዳንዱ ፋይል የእርስዎ መሆን አለበት፣ ይህ ግን የእርስዎ ያልሆኑ ፋይሎችን ይዟል። በዚህ መለያ ላይ ማስጠንቀቂያ ታክሏል።</string>
     <string name="directory_error_large">ፋይሉ በጣም ትልቅ ነው።</string>
     <string name="directory_error_invalid">መስቀል አይቻልም፦ <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">ፍለጋ</string>

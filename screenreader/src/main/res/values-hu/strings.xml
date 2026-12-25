@@ -3280,6 +3280,7 @@
     <string name="directory_error_removed">A SandFly eltávolította ezt az elemet a katalógusból.</string>
     <string name="directory_error_version">A verziónak magasabbnak kell lennie, mint <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Megegyezik a katalógusban lévő elemmel: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>.</string>
+    <string name="directory_error_rights">Nincs feltöltve. A feltöltéseknek meg kell felelniük a feltöltési feltételeknek: a feltöltés minden fájljának az Ön tulajdonában kell lennie, ez pedig olyan fájlokat tartalmaz, amelyek nem az Öné. Figyelmeztetés került ehhez a fiókhoz.</string>
     <string name="directory_error_large">A fájl túl nagy.</string>
     <string name="directory_error_invalid">Nem tölthető fel: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Keresés</string>

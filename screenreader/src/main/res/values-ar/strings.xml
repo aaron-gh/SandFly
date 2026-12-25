@@ -3344,6 +3344,7 @@
     <string name="directory_error_removed">أزال SandFly هذا العنصر من الدليل.</string>
     <string name="directory_error_version">يجب أن يكون الإصدار أعلى من <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">مطابق لـ <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> في الدليل.</string>
+    <string name="directory_error_rights">لم يتم التحميل. يجب أن تلتزم عمليات التحميل بشروط التحميل: يجب أن تملك كل ملف في التحميل، وهذا التحميل يحتوي على ملفات لا تملكها. أُضيف تحذير إلى هذا الحساب.</string>
     <string name="directory_error_large">الملف كبير جدًا.</string>
     <string name="directory_error_invalid">لا يمكن التحميل: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">بحث</string>

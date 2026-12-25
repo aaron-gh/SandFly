@@ -3271,6 +3271,7 @@
     <string name="directory_error_removed">SandFly премахна този елемент от каталога.</string>
     <string name="directory_error_version">Версията трябва да е по-висока от <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Същото като <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> в каталога.</string>
+    <string name="directory_error_rights">Не е качено. Качванията трябва да спазват условията за качване: трябва да притежавате всеки файл в качването, а това съдържа файлове, които не притежавате. Към този профил е добавено предупреждение.</string>
     <string name="directory_error_large">Файлът е твърде голям.</string>
     <string name="directory_error_invalid">Не може да се качи: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Търсене</string>

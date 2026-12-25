@@ -3306,6 +3306,7 @@
   <string name="directory_error_removed">Розробник SandFly видалив цей елемент із каталогу.</string>
     <string name="directory_error_version">Версія має бути вищою за <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Збігається з <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> у каталозі.</string>
+    <string name="directory_error_rights">Не опубліковано. Публікації мають відповідати умовам публікації: кожен файл у публікації має належати вам, а ця містить файли, які вам не належать. До цього облікового запису додано попередження.</string>
     <string name="directory_error_large">Файл завеликий.</string>
   <string name="directory_error_invalid">Не вдається опублікувати: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Пошук</string>

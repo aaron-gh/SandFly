@@ -3266,6 +3266,7 @@
     <string name="directory_error_removed">SandFly က ဤအရာကို လမ်းညွှန်မှ ဖယ်ရှားခဲ့သည်။</string>
     <string name="directory_error_version">ဗားရှင်းသည် <xliff:g id="version" example="1.2">%1$s</xliff:g> ထက် မြင့်ရမည်။</string>
     <string name="directory_error_duplicate">လမ်းညွှန်ရှိ <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> နှင့် တူညီသည်။</string>
+    <string name="directory_error_rights">အပ်လုဒ်မလုပ်ခဲ့ပါ။ အပ်လုဒ်များသည် အပ်လုဒ်စည်းကမ်းများကို လိုက်နာရမည်- အပ်လုဒ်ရှိ ဖိုင်တိုင်းကို သင်ပိုင်ဆိုင်ရမည်ဖြစ်ပြီး ဤအပ်လုဒ်တွင် သင်မပိုင်သော ဖိုင်များ ပါဝင်သည်။ ဤအကောင့်တွင် သတိပေးချက်တစ်ခု ထည့်ထားသည်။</string>
     <string name="directory_error_large">ဖိုင် ကြီးလွန်းသည်။</string>
     <string name="directory_error_invalid">အပ်လုဒ်လုပ်၍ မရပါ- <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">ရှာရန်</string>

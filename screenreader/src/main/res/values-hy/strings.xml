@@ -3280,6 +3280,7 @@
     <string name="directory_error_removed">SandFly-ը հեռացրել է այս տարրը գրացուցակից։</string>
     <string name="directory_error_version">Տարբերակը պետք է լինի <xliff:g id="version" example="1.2">%1$s</xliff:g>-ից բարձր։</string>
     <string name="directory_error_duplicate">Նույնն է, ինչ <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>-ը գրացուցակում։</string>
+    <string name="directory_error_rights">Չվերբեռնվեց։ Վերբեռնումները պետք է համապատասխանեն վերբեռնման պայմաններին՝ վերբեռնման յուրաքանչյուր ֆայլ պետք է պատկանի ձեզ, իսկ այս մեկը պարունակում է ֆայլեր, որոնք ձեզ չեն պատկանում։ Այս հաշվին նախազգուշացում է ավելացվել։</string>
     <string name="directory_error_large">Ֆայլը չափազանց մեծ է։</string>
     <string name="directory_error_invalid">Հնարավոր չէ վերբեռնել՝ <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Որոնել</string>

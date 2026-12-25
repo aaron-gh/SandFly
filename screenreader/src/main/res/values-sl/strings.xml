@@ -3316,6 +3316,7 @@
     <string name="directory_error_removed">SandFly je ta element odstranil iz imenika.</string>
     <string name="directory_error_version">Različica mora biti višja od <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Enako kot <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> v imeniku.</string>
+    <string name="directory_error_rights">Ni naloženo. Nalaganja morajo upoštevati pogoje nalaganja: vsaka datoteka v nalaganju mora biti vaša, to pa vsebuje datoteke, ki niso vaše. Temu računu je bilo dodano opozorilo.</string>
     <string name="directory_error_large">Datoteka je prevelika.</string>
     <string name="directory_error_invalid">Ni mogoče naložiti: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Iskanje</string>

@@ -3267,6 +3267,7 @@
     <string name="directory_error_removed">SandFly นำรายการนี้ออกจากไดเรกทอรีแล้ว</string>
     <string name="directory_error_version">เวอร์ชันต้องสูงกว่า <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
     <string name="directory_error_duplicate">เหมือนกับ <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ในไดเรกทอรี</string>
+    <string name="directory_error_rights">ไม่ได้อัปโหลด การอัปโหลดต้องเป็นไปตามข้อกำหนดการอัปโหลด: คุณต้องเป็นเจ้าของทุกไฟล์ในการอัปโหลด แต่การอัปโหลดนี้มีไฟล์ที่ไม่ใช่ของคุณ มีการเพิ่มคำเตือนในบัญชีนี้แล้ว</string>
     <string name="directory_error_large">ไฟล์มีขนาดใหญ่เกินไป</string>
     <string name="directory_error_invalid">อัปโหลดไม่ได้: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">ค้นหา</string>

@@ -3271,6 +3271,7 @@
     <string name="directory_error_removed">Το SandFly κατάργησε αυτό το στοιχείο από τον κατάλογο.</string>
     <string name="directory_error_version">Η έκδοση πρέπει να είναι μεγαλύτερη από <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Ίδιο με το <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> στον κατάλογο.</string>
+    <string name="directory_error_rights">Δεν μεταφορτώθηκε. Οι μεταφορτώσεις πρέπει να τηρούν τους όρους μεταφόρτωσης: πρέπει να σας ανήκει κάθε αρχείο μιας μεταφόρτωσης, και αυτή περιέχει αρχεία που δεν σας ανήκουν. Προστέθηκε μια προειδοποίηση σε αυτόν τον λογαριασμό.</string>
     <string name="directory_error_large">Το αρχείο είναι υπερβολικά μεγάλο.</string>
     <string name="directory_error_invalid">Δεν είναι δυνατή η μεταφόρτωση: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Αναζήτηση</string>

@@ -3288,6 +3288,7 @@
     <string name="directory_error_removed">SandFly ha retirado este elemento del directorio.</string>
     <string name="directory_error_version">La versión debe ser posterior a <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Igual que <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> del directorio.</string>
+    <string name="directory_error_rights">No se subió. Las subidas deben cumplir las condiciones de subida: debes ser propietario de cada archivo de una subida, y esta contiene archivos que no son tuyos. Se añadió una advertencia a esta cuenta.</string>
     <string name="directory_error_large">El archivo es demasiado grande.</string>
     <string name="directory_error_invalid">No se puede subir: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Buscar</string>

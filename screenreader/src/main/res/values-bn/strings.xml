@@ -3271,6 +3271,7 @@
     <string name="directory_error_removed">SandFly এই আইটেমটি ডিরেক্টরি থেকে সরিয়ে দিয়েছে।</string>
     <string name="directory_error_version">ভার্সন অবশ্যই <xliff:g id="version" example="1.2">%1$s</xliff:g>-এর চেয়ে বেশি হতে হবে।</string>
     <string name="directory_error_duplicate">ডিরেক্টরিতে থাকা <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>-এর মতোই।</string>
+    <string name="directory_error_rights">আপলোড হয়নি। আপলোডকে আপলোডের শর্তাবলি মানতে হবে: আপলোডের প্রতিটি ফাইলের মালিক আপনাকে হতে হবে, আর এটিতে এমন ফাইল আছে যার মালিক আপনি নন। এই অ্যাকাউন্টে একটি সতর্কতা যোগ করা হয়েছে।</string>
     <string name="directory_error_large">ফাইলটি অনেক বড়।</string>
     <string name="directory_error_invalid">আপলোড করা যাবে না: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">সার্চ করুন</string>

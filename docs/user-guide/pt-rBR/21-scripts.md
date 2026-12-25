@@ -67,7 +67,7 @@ Selecione um script e depois:
 
 Para enviar um script, abra a página dele em **Scripts** e selecione **Enviar ao diretório do SandFly**. Os envios precisam de uma conta do SandFly; se nenhuma estiver conectada, o SandFly pede que você entre primeiro. Consulte [](#sandfly-account).
 
-Antes de cada envio, o SandFly mostra uma mensagem sobre o direito de distribuição. Envie somente conteúdo que você criou ou que você tem permissão para compartilhar. Para enviar, selecione **Concordar e enviar**.
+Antes de cada envio, o SandFly mostra uma mensagem sobre o direito de distribuição. Envie somente conteúdo que você criou ou que você tem permissão para compartilhar. Para enviar, selecione **Concordar e enviar**. Um envio com arquivos que o SandFly lista como não pertencentes a quem envia, como os sons de outro leitor de tela, é recusado, e um aviso é adicionado à conta.
 
 Um script é identificado pelo `id` do manifesto dele. A primeira conta que envia um `id` é a dona dele; somente essa conta pode enviar versões mais novas. Cada envio precisa de uma `version` maior do que as versões anteriores. Envios iguais a um script que já está no diretório são recusados, mesmo com outro `id` ou nome.
 

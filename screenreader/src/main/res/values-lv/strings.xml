@@ -3281,6 +3281,7 @@
     <string name="directory_error_removed">SandFly noņēma šo vienumu no kataloga.</string>
     <string name="directory_error_version">Versijai jābūt augstākai par <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Tāds pats kā katalogā esošais vienums <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>.</string>
+    <string name="directory_error_rights">Nav augšupielādēts. Augšupielādēm jāatbilst augšupielādes noteikumiem: katram augšupielādes failam jāpieder jums, bet šajā ir faili, kas jums nepieder. Šim kontam pievienots brīdinājums.</string>
     <string name="directory_error_large">Fails ir pārāk liels.</string>
     <string name="directory_error_invalid">Nevar augšupielādēt: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Meklēt</string>

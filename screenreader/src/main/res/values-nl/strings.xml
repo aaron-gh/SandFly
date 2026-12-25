@@ -3289,6 +3289,7 @@
     <string name="directory_error_removed">SandFly heeft dit item uit de directory verwijderd.</string>
     <string name="directory_error_version">De versie moet hoger zijn dan <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Hetzelfde als <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> in de directory.</string>
+    <string name="directory_error_rights">Niet geüpload. Uploads moeten aan de uploadvoorwaarden voldoen: elk bestand in een upload moet van jou zijn, en deze bevat bestanden die niet van jou zijn. Er is een waarschuwing aan dit account toegevoegd.</string>
     <string name="directory_error_large">Het bestand is te groot.</string>
     <string name="directory_error_invalid">Kan niet worden geüpload: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Zoeken</string>

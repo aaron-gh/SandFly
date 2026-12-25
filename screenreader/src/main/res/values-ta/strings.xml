@@ -3280,6 +3280,7 @@
     <string name="directory_error_removed">SandFly இந்த உருப்படியைக் கோப்பகத்திலிருந்து அகற்றியது.</string>
     <string name="directory_error_version">பதிப்பு <xliff:g id="version" example="1.2">%1$s</xliff:g>-ஐ விட உயர்வாக இருக்க வேண்டும்.</string>
     <string name="directory_error_duplicate">கோப்பகத்தில் உள்ள <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> போலவே உள்ளது.</string>
+    <string name="directory_error_rights">பதிவேற்றப்படவில்லை. பதிவேற்றங்கள் பதிவேற்ற விதிமுறைகளைப் பின்பற்ற வேண்டும்: பதிவேற்றத்தில் உள்ள ஒவ்வொரு கோப்பும் உங்களுக்குச் சொந்தமாக இருக்க வேண்டும், ஆனால் இதில் உங்களுக்குச் சொந்தமில்லாத கோப்புகள் உள்ளன. இந்தக் கணக்கில் ஓர் எச்சரிக்கை சேர்க்கப்பட்டது.</string>
     <string name="directory_error_large">கோப்பு மிகப் பெரியது.</string>
     <string name="directory_error_invalid">பதிவேற்ற முடியாது: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">தேடு</string>

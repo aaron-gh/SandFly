@@ -3271,6 +3271,7 @@
     <string name="directory_error_removed">SandFly ја отстрани оваа ставка од директориумот.</string>
     <string name="directory_error_version">Верзијата мора да биде повисока од <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Исто како <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> во директориумот.</string>
+    <string name="directory_error_rights">Не е поставено. Поставувањата мора да ги почитуваат условите за поставување: секоја датотека во поставувањето мора да биде ваша, а ова содржи датотеки што не се ваши. На оваа сметка е додадено предупредување.</string>
     <string name="directory_error_large">Датотеката е преголема.</string>
     <string name="directory_error_invalid">Не може да се постави: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Пребарај</string>

@@ -3280,6 +3280,7 @@
     <string name="directory_error_removed">SandFly imeondoa kipengee hiki kwenye saraka.</string>
     <string name="directory_error_version">Toleo lazima liwe juu kuliko <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Sawa na <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> kwenye saraka.</string>
+    <string name="directory_error_rights">Haijapakiwa. Upakiaji lazima ufuate masharti ya upakiaji: lazima uwe mmiliki wa kila faili katika upakiaji, na huu una faili ambazo si zako. Onyo limeongezwa kwenye akaunti hii.</string>
     <string name="directory_error_large">Faili ni kubwa mno.</string>
     <string name="directory_error_invalid">Haiwezi kupakiwa: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Tafuta</string>

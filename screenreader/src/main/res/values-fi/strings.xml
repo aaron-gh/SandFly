@@ -3271,6 +3271,7 @@
     <string name="directory_error_removed">SandFly poisti tämän kohteen hakemistosta.</string>
     <string name="directory_error_version">Version on oltava suurempi kuin <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Sama kuin hakemistossa oleva <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>.</string>
+    <string name="directory_error_rights">Ei lähetetty. Lähetysten on noudatettava lähetysehtoja: jokaisen lähetyksen tiedoston on oltava sinun, ja tämä sisältää tiedostoja, jotka eivät ole sinun. Tälle tilille lisättiin varoitus.</string>
     <string name="directory_error_large">Tiedosto on liian suuri.</string>
     <string name="directory_error_invalid">Ei voi lähettää: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Haku</string>

@@ -3280,6 +3280,7 @@
     <string name="directory_error_removed">SandFly මෙම අයිතමය නාමාවලියෙන් ඉවත් කළේය.</string>
     <string name="directory_error_version">අනුවාදය <xliff:g id="version" example="1.2">%1$s</xliff:g> ට වඩා ඉහළ විය යුතුය.</string>
     <string name="directory_error_duplicate">නාමාවලියේ ඇති <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ට සමානයි.</string>
+    <string name="directory_error_rights">උඩුගත නොකළා. උඩුගත කිරීම් උඩුගත කිරීමේ නියමයන්ට අනුකූල විය යුතුය: උඩුගත කිරීමක ඇති සෑම ගොනුවක්ම ඔබට අයිති විය යුතු අතර, මෙහි ඔබට අයිති නැති ගොනු ඇත. මෙම ගිණුමට අනතුරු ඇඟවීමක් එක් කරන ලදී.</string>
     <string name="directory_error_large">ගොනුව ඉතා විශාලයි.</string>
     <string name="directory_error_invalid">උඩුගත කළ නොහැක: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">සොයන්න</string>
