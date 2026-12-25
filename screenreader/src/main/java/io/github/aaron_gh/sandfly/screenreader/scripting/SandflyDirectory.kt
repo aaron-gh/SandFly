@@ -239,6 +239,7 @@ object SandflyDirectory {
       "version" -> context.getString(R.string.directory_error_version, details.optString("current"))
       "unchanged" -> context.getString(R.string.directory_error_unchanged)
       "duplicate" -> context.getString(R.string.directory_error_duplicate, details.optString("of"))
+      "rights" -> context.getString(R.string.directory_error_rights)
       "large" -> context.getString(R.string.directory_error_large)
       "invalid" -> context.getString(R.string.directory_error_invalid, details.optString("message"))
       "own" -> context.getString(R.string.directory_review_error_own)
