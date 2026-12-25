@@ -32,17 +32,17 @@ Catatan: Di Android 13 dan lebih baru, Android dapat memblokir layanan aksesibil
 
 #### Menginstal dari komputer {#getting-started-install-computer}
 
-Halaman [sandfly.dev/install](https://sandfly.dev/install) menginstal SandFly melalui kabel USB dari Chrome atau Edge di komputer, atau dari Chrome di ponsel Android lain dengan adaptor USB OTG. Halaman ini memerlukan **Proses debug USB** yang aktif di **Opsi developer** ponsel; langkah-langkahnya dijelaskan di sana. Halaman ini memiliki opsi berikut (namanya berbahasa Inggris):
+Halaman [sandfly.dev/install](https://sandfly.dev/install) menginstal SandFly melalui kabel USB dari Chrome atau Edge di komputer, atau dari Chrome di ponsel Android lain dengan adaptor USB OTG. Halaman ini memerlukan **Proses debug USB** yang aktif di **Opsi developer** ponsel; langkah-langkahnya dijelaskan di sana. Halaman ini ditampilkan dalam bahasa browser; untuk menggunakan bahasa lain, pilih bahasa tersebut di **Bahasa**, lalu pilih **Ganti bahasa**. Halaman ini memiliki opsi berikut:
 
-- **Install SandFly**, dengan **Stable release** (rilis stabil) atau **Development build** (build pengembangan). Aktif secara default.
-- **Remove a newer installed version**: diperlukan untuk beralih dari build pengembangan ke rilis stabil. Opsi ini menghapus setelan dan file unduhan SandFly; untuk menyimpan setelan, ekspor setelan terlebih dahulu. Lihat [](#profiles-export).
-- **Grant adb permissions**: memberikan izin yang hanya dapat diberikan Android melalui adb, seperti mengubah setelan aman. Aktif secara default. Lihat [](#updates-adb).
-- **Turn on SandFly and turn off other screen readers**: mengaktifkan SandFly dan menonaktifkan pembaca layar lain.
-- **Appear installed from Google Play**: sama dengan setelan **Tampak terinstal dari Google Play**. Lihat [](#updates-play-installer).
-- **Volume keys shortcut**: **Unchanged** (tidak diubah, default), **SandFly**, atau **Shortcut Menu**, yang menginstal Shortcut Menu, menu untuk mengaktifkan dan menonaktifkan pembaca layar.
-- **Turn off USB debugging** dan **Turn off Developer options** setelah penginstalan selesai. Aktif secara default.
+- **Instal SandFly**, dengan **Rilis stabil** atau **Build pengembangan**. Aktif secara default.
+- **Hapus versi lebih baru yang terinstal**: diperlukan untuk beralih dari build pengembangan ke rilis stabil. Opsi ini menghapus setelan dan file unduhan SandFly; untuk menyimpan setelan, ekspor setelan terlebih dahulu. Lihat [](#profiles-export).
+- **Berikan izin adb**: memberikan izin yang hanya dapat diberikan Android melalui adb, seperti mengubah setelan aman. Aktif secara default. Lihat [](#updates-adb).
+- **Aktifkan SandFly dan nonaktifkan pembaca layar lain**.
+- **Tampak terinstal dari Google Play**. Lihat [](#updates-play-installer).
+- **Pintasan tombol volume**: **Tidak diubah** (default), **SandFly**, atau **Shortcut Menu**, yang menginstal Shortcut Menu, menu untuk mengaktifkan dan menonaktifkan pembaca layar.
+- **Nonaktifkan proses debug USB** dan **Nonaktifkan Opsi developer** setelah penginstalan selesai. Aktif secara default.
 
-Pilih **Connect and install**, lalu izinkan proses debug USB di ponsel.
+Pilih **Hubungkan dan instal**, lalu izinkan proses debug USB di ponsel.
 
 ### Mengaktifkan SandFly {#getting-started-turn-on}
 

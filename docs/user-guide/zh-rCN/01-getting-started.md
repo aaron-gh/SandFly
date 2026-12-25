@@ -32,17 +32,17 @@ SandFly 作为独立应用安装，有独立的设置，可与设备上的其他
 
 #### 从电脑安装 {#getting-started-install-computer}
 
-[sandfly.dev/install](https://sandfly.dev/install) 页面可通过 USB 线从电脑的 Chrome 或 Edge 安装 SandFly，也可通过 USB OTG 转接头从另一部 Android 手机的 Chrome 安装。手机须开启**开发者选项**中的 **USB 调试**；页面列出了操作步骤。页面包含以下选项：
+[sandfly.dev/install](https://sandfly.dev/install) 页面可通过 USB 线从电脑的 Chrome 或 Edge 安装 SandFly，也可通过 USB OTG 转接头从另一部 Android 手机的 Chrome 安装。手机须开启**开发者选项**中的 **USB 调试**；页面列出了操作步骤。页面使用浏览器的语言；如需使用其他语言，请在**语言**中选择该语言，然后选择**更改语言**。页面包含以下选项：
 
-- **Install SandFly**（安装 SandFly），可选 **Stable release**（正式版）或 **Development build**（开发版）。默认开启。
-- **Remove a newer installed version**（移除已安装的较新版本）：由开发版换回正式版时需要。此选项会删除 SandFly 的设置和已下载文件；如需保留设置，请先导出。见 [](#profiles-export)。
-- **Grant adb permissions**（授予 adb 权限）：授予 Android 仅通过 adb 提供的权限，例如更改安全设置。默认开启。见 [](#updates-adb)。
-- **Turn on SandFly and turn off other screen readers**（开启 SandFly 并关闭其他屏幕阅读器）。
-- **Appear installed from Google Play**（显示为从 Google Play 安装）。见 [](#updates-play-installer)。
-- **Volume keys shortcut**（音量键快捷方式）：**Unchanged**（不更改，默认）、**SandFly**，或 **Shortcut Menu**。Shortcut Menu 是用于开关屏幕阅读器的菜单，选择它将安装 Shortcut Menu。
-- 安装完成后 **Turn off USB debugging**（关闭 USB 调试）和 **Turn off Developer options**（关闭开发者选项）。默认开启。
+- **安装 SandFly**，可选**正式版**或**开发版**。默认开启。
+- **移除已安装的较新版本**：由开发版换回正式版时需要。此选项会删除 SandFly 的设置和已下载文件；如需保留设置，请先导出。见 [](#profiles-export)。
+- **授予 adb 权限**：授予 Android 仅通过 adb 提供的权限，例如更改安全设置。默认开启。见 [](#updates-adb)。
+- **开启 SandFly 并关闭其他屏幕阅读器**。
+- **显示为从 Google Play 安装**。见 [](#updates-play-installer)。
+- **音量键快捷方式**：**不更改**（默认）、**SandFly**，或 **Shortcut Menu**。Shortcut Menu 是用于开关屏幕阅读器的菜单，选择它将安装 Shortcut Menu。
+- 安装完成后**关闭 USB 调试**和**关闭开发者选项**。默认开启。
 
-选择 **Connect and install**（连接并安装），然后在手机上允许 USB 调试。
+选择**连接并安装**，然后在手机上允许 USB 调试。
 
 ### 开启 SandFly {#getting-started-turn-on}
 

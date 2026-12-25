@@ -32,17 +32,17 @@ Opmerking: Op Android 13 en hoger kan Android toegankelijkheidsdiensten blokkere
 
 #### Installeren vanaf een computer {#getting-started-install-computer}
 
-De pagina [sandfly.dev/install](https://sandfly.dev/install) installeert SandFly via een USB-kabel vanuit Chrome of Edge op een computer, of vanuit Chrome op een andere Android-telefoon met een USB OTG-adapter. Daarvoor moet **USB-foutopsporing** aan staan in **Ontwikkelaarsopties** op de telefoon; de pagina vermeldt de stappen. De pagina heeft deze opties:
+De pagina [sandfly.dev/install](https://sandfly.dev/install) installeert SandFly via een USB-kabel vanuit Chrome of Edge op een computer, of vanuit Chrome op een andere Android-telefoon met een USB OTG-adapter. Daarvoor moet **USB-foutopsporing** aan staan in **Ontwikkelaarsopties** op de telefoon; de pagina vermeldt de stappen. De pagina staat in de taal van de browser; kies voor een andere taal die taal in **Taal** en selecteer **Taal wijzigen**. De pagina heeft deze opties:
 
-- **Install SandFly**, met **Stable release** of **Development build**. Standaard aan.
-- **Remove a newer installed version**: nodig om van een ontwikkelversie over te stappen naar de stabiele release. Dit verwijdert de instellingen en gedownloade bestanden van SandFly; exporteer de instellingen eerst om ze te behouden. Zie [](#profiles-export).
-- **Grant adb permissions**: verleent de rechten die Android alleen via adb geeft, zoals het wijzigen van beveiligde instellingen. Standaard aan. Zie [](#updates-adb).
-- **Turn on SandFly and turn off other screen readers**.
-- **Appear installed from Google Play**. Zie [](#updates-play-installer).
-- **Volume keys shortcut**: **Unchanged** (standaard), **SandFly** of **Shortcut Menu**. **Shortcut Menu** installeert Shortcut Menu, een menu dat schermlezers in- en uitschakelt.
-- **Turn off USB debugging** en **Turn off Developer options** als de installatie klaar is. Standaard aan.
+- **SandFly installeren**, met **Stabiele release** of **Ontwikkelversie**. Standaard aan.
+- **Een nieuwere geïnstalleerde versie verwijderen**: nodig om van een ontwikkelversie over te stappen naar de stabiele release. Dit verwijdert de instellingen en gedownloade bestanden van SandFly; exporteer de instellingen eerst om ze te behouden. Zie [](#profiles-export).
+- **adb-machtigingen verlenen**: verleent de rechten die Android alleen via adb geeft, zoals het wijzigen van beveiligde instellingen. Standaard aan. Zie [](#updates-adb).
+- **SandFly inschakelen en andere schermlezers uitschakelen**.
+- **Weergeven als geïnstalleerd via Google Play**. Zie [](#updates-play-installer).
+- **Snelkoppeling voor volumetoetsen**: **Ongewijzigd** (standaard), **SandFly** of **Shortcut Menu**. **Shortcut Menu** installeert Shortcut Menu, een menu dat schermlezers in- en uitschakelt.
+- **USB-foutopsporing uitschakelen** en **Ontwikkelaarsopties uitschakelen** als de installatie klaar is. Standaard aan.
 
-Kies **Connect and install** en sta daarna USB-foutopsporing toe op de telefoon.
+Kies **Verbinden en installeren** en sta daarna USB-foutopsporing toe op de telefoon.
 
 ### SandFly inschakelen {#getting-started-turn-on}
 

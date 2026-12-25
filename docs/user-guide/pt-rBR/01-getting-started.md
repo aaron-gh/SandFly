@@ -32,7 +32,7 @@ Nota: No Android 13 e posterior, o Android pode bloquear serviços de acessibili
 
 #### Instalar a partir de um computador {#getting-started-install-computer}
 
-A página [sandfly.dev/install](https://sandfly.dev/install) instala o SandFly por um cabo USB, a partir do Chrome ou do Edge em um computador, ou do Chrome em outro celular Android com um adaptador USB OTG. Ela exige que a **Depuração USB** esteja ativada nas **Opções do desenvolvedor** do celular; a página lista os passos. A página tem estas opções:
+A página [sandfly.dev/install](https://sandfly.dev/install) instala o SandFly por um cabo USB, a partir do Chrome ou do Edge em um computador, ou do Chrome em outro celular Android com um adaptador USB OTG. Ela exige que a **Depuração USB** esteja ativada nas **Opções do desenvolvedor** do celular; a página lista os passos. A página fica no idioma do navegador; para usar outro, escolha-o em **Idioma** e selecione **Mudar idioma**. A página tem estas opções:
 
 - **Instalar o SandFly**, com **Versão estável** ou **Versão de desenvolvimento**. Ativada por padrão.
 - **Remover uma versão mais recente instalada**: necessária para trocar de uma versão de desenvolvimento para a versão estável. Ela apaga os ajustes e os arquivos baixados do SandFly; para manter os ajustes, exporte-os antes. Consulte [](#profiles-export).
