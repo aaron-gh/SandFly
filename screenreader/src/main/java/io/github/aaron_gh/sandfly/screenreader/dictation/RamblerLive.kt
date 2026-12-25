@@ -21,6 +21,8 @@ import android.os.Looper
 import android.util.Base64
 import androidx.annotation.VisibleForTesting
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiProvider
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ApiKeyPool
 import java.util.concurrent.TimeUnit
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -186,11 +188,22 @@ internal class RamblerLive(
 
       override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {
         LogUtils.w(TAG, "Session failed: %s (HTTP %s)", t, response?.code)
+        if (response?.code == 429) {
+          ApiKeyPool.noteQuotaFailure(
+            AiProvider.GEMINI.id,
+            apiKey,
+            MODEL,
+            response.message.ifEmpty { "HTTP 429" },
+          )
+        }
         endEarly()
       }
 
       override fun onClosing(webSocket: WebSocket, code: Int, reason: String) {
         LogUtils.w(TAG, "Session closed: %d %s", code, reason)
+        if (code != NORMAL_CLOSURE && reason.contains("quota", ignoreCase = true)) {
+          ApiKeyPool.noteQuotaFailure(AiProvider.GEMINI.id, apiKey, MODEL, reason)
+        }
         endEarly()
       }
     }
@@ -219,6 +232,7 @@ internal class RamblerLive(
         return
       }
     if (json.has("setupComplete")) {
+      ApiKeyPool.noteSuccess(AiProvider.GEMINI.id, apiKey)
       // Sent under the lock, so a chunk the recording thread sends now goes after them.
       synchronized(lock) {
         ready = true
@@ -261,22 +275,22 @@ internal class RamblerLive(
     }
   }
 
-  private companion object {
-    const val TAG = "RamblerLive"
+  companion object {
+    private const val TAG = "RamblerLive"
     const val MODEL = "gemini-3.5-transcribe-live"
-    const val URL =
+    private const val URL =
       "wss://generativelanguage.googleapis.com/ws/" +
         "google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent"
-    const val API_KEY_HEADER = "x-goog-api-key"
-    const val NORMAL_CLOSURE = 1000
+    private const val API_KEY_HEADER = "x-goog-api-key"
+    private const val NORMAL_CLOSURE = 1000
     /** Fifty seconds of audio. */
-    const val MAX_WAITING_CHUNKS = 500
+    private const val MAX_WAITING_CHUNKS = 500
     /** How long to wait for the last phrase after the end of the audio. */
-    const val FINISH_TIMEOUT_MS = 5_000L
+    private const val FINISH_TIMEOUT_MS = 5_000L
     /** How long to wait for any text already on its way. */
-    const val SETTLE_MS = 600L
+    private const val SETTLE_MS = 600L
 
-    val client: OkHttpClient by lazy {
+    private val client: OkHttpClient by lazy {
       OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS).pingInterval(20, TimeUnit.SECONDS).build()
     }
   }

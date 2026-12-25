@@ -20,6 +20,8 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.Looper;
+import androidx.annotation.VisibleForTesting;
+import com.android.volley.RequestQueue;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelStage;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.OnDeviceAiSettings;
@@ -91,6 +93,20 @@ public class LocalGemmaRequestPerformer extends GeminiRestRequestPerformer {
         new AiServiceRequestPerformer(this.context, retryWhenBusy, /* queueOverride= */ null, use);
   }
 
+  @VisibleForTesting
+  LocalGemmaRequestPerformer(
+      Context context,
+      AiServiceRequestPerformer aiService,
+      RequestQueue queueOverride,
+      AiUse use) {
+    super(queueOverride, /* retryWhenBusy= */ true);
+    this.context = context.getApplicationContext();
+    this.use = use;
+    this.prefs = SharedPreferencesUtils.getSharedPreferences(this.context);
+    this.runner = null;
+    this.aiService = aiService;
+  }
+
   /**
    * Sets who is told, on the main thread, when the model on the phone starts loading and when it
    * starts on the prompt, for the request that is running. Null to tell no one.
@@ -119,7 +135,7 @@ public class LocalGemmaRequestPerformer extends GeminiRestRequestPerformer {
       aiService.performRequest(
           AiService.INSTANCE.address(prefs, use),
           AiService.INSTANCE.model(prefs, use),
-          AiService.INSTANCE.apiKey(prefs, use),
+          AiService.INSTANCE.apiKeys(prefs, use),
           postData,
           loggingFailures(callback));
     } else {

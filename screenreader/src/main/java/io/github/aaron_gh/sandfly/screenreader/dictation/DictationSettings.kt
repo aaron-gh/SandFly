@@ -27,6 +27,7 @@ import androidx.core.content.edit
 import io.github.aaron_gh.sandfly.screenreader.BuildConfig
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiProvider
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ApiKeyPool
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiApiKey
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
@@ -117,7 +118,11 @@ object DictationSettings {
 
   /** The Gemini API key Rambler uses, or empty when there is none. */
   fun ramblerKey(prefs: SharedPreferences): String =
-    GeminiApiKey.effectiveKey(prefs, BuildConfig.GEMINI_API_KEY)
+    ApiKeyPool.preferredKey(
+      AiProvider.GEMINI.id,
+      GeminiApiKey.effectiveKeys(prefs, BuildConfig.GEMINI_API_KEY),
+      RamblerLive.MODEL,
+    )
 
   /** Whether Rambler transcribes while the user speaks, so that the text is ready sooner. */
   fun ramblerLive(prefs: SharedPreferences): Boolean = prefs.getBoolean(PREF_RAMBLER_LIVE, true)

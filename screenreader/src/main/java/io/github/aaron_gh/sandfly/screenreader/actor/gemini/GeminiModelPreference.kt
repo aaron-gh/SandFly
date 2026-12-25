@@ -90,8 +90,8 @@ object GeminiModelPreference {
   ) {
     val context = fragment.requireContext().applicationContext
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
-    val key = GeminiApiKey.effectiveKey(prefs, BuildConfig.GEMINI_API_KEY)
-    if (key.isEmpty()) {
+    val keys = GeminiApiKey.effectiveKeys(prefs, BuildConfig.GEMINI_API_KEY)
+    if (keys.isEmpty()) {
       if (isFallback) {
         showChoices(fragment, primary, fallback, emptyList(), isFallback = true)
       } else {
@@ -101,7 +101,14 @@ object GeminiModelPreference {
     }
     Toast.makeText(context, R.string.gemini_model_loading, Toast.LENGTH_SHORT).show()
     executor.execute {
-      val result = runCatching { GeminiModel.list(key) }
+      val result = runCatching {
+        ApiKeyPool.runWithKeys(
+          AiProvider.GEMINI.id,
+          keys,
+          "",
+          GeminiFailure::rateLimitBody,
+        ) { k -> GeminiModel.list(k) }
+      }
       main.post {
         if (!fragment.isAdded) return@post
         result.fold(

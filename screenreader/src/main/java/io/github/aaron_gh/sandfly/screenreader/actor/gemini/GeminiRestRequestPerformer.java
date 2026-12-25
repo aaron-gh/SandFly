@@ -202,9 +202,18 @@ public class GeminiRestRequestPerformer {
       loggingFailures(unloggedCallback).onFailure(GeminiFailure.other("No AI service is set up"));
       return;
     }
+    List<String> parsedKeys = GeminiApiKey.INSTANCE.parseKeys(apiKey);
+    List<String> allKeys = parsedKeys.isEmpty() ? ImmutableList.of("") : parsedKeys;
+    List<String> initialKeys =
+        allKeys.get(0).isEmpty()
+            ? allKeys
+            : ApiKeyPool.availableKeys(
+                AiProvider.GEMINI.getId(), allKeys, modelOf(urls.get(0)));
     send(
         urls,
-        apiKey,
+        allKeys,
+        initialKeys,
+        0,
         postData,
         loggingFailures(unloggedCallback),
         0,
@@ -216,7 +225,9 @@ public class GeminiRestRequestPerformer {
 
   private void send(
       List<String> urls,
-      String apiKey,
+      List<String> allKeys,
+      List<String> keysForModel,
+      int keyIndex,
       JSONObject postData,
       GeminiRestResponseCallback callback,
       int model,
@@ -227,6 +238,7 @@ public class GeminiRestRequestPerformer {
     if (gen != cancelGeneration.get()) {
       return;
     }
+    String apiKey = keysForModel.get(keyIndex);
     String url = urls.get(model);
     String modelName = modelOf(url);
     boolean thinkingSetting = !modelsWithoutThinkingSetting.contains(modelName);
@@ -242,6 +254,9 @@ public class GeminiRestRequestPerformer {
     if (callback.streams()) {
       sendStreaming(
           urls,
+          allKeys,
+          keysForModel,
+          keyIndex,
           url,
           modelName,
           apiKey,
@@ -267,6 +282,7 @@ public class GeminiRestRequestPerformer {
               }
               try {
                 GeminiResponse result = DataFieldUtils.parseGeminiResponse(response);
+                ApiKeyPool.noteSuccess(AiProvider.GEMINI.getId(), apiKey);
                 callback.onResponse(result);
               } catch (JSONException e) {
                 callback.onFailure(GeminiFailure.other("Could not read the answer: " + e));
@@ -278,6 +294,9 @@ public class GeminiRestRequestPerformer {
               }
               handleFailure(
                   urls,
+                  allKeys,
+                  keysForModel,
+                  keyIndex,
                   modelName,
                   apiKey,
                   postData,
@@ -317,6 +336,9 @@ public class GeminiRestRequestPerformer {
    */
   private void sendStreaming(
       List<String> urls,
+      List<String> allKeys,
+      List<String> keysForModel,
+      int keyIndex,
       String url,
       String modelName,
       String apiKey,
@@ -350,6 +372,7 @@ public class GeminiRestRequestPerformer {
                 () -> {
                   activeStreams.remove(call[0]);
                   if (gen == cancelGeneration.get()) {
+                    ApiKeyPool.noteSuccess(AiProvider.GEMINI.getId(), apiKey);
                     callback.onResponse(response);
                   }
                 });
@@ -372,6 +395,9 @@ public class GeminiRestRequestPerformer {
                   }
                   handleFailure(
                       urls,
+                      allKeys,
+                      keysForModel,
+                      keyIndex,
                       modelName,
                       apiKey,
                       postData,
@@ -397,6 +423,9 @@ public class GeminiRestRequestPerformer {
    */
   private void handleFailure(
       List<String> urls,
+      List<String> allKeys,
+      List<String> keysForModel,
+      int keyIndex,
       String modelName,
       String apiKey,
       JSONObject postData,
@@ -418,7 +447,27 @@ public class GeminiRestRequestPerformer {
           modelName,
           failure.getLogMessage());
       modelsWithoutThinkingSetting.add(modelName);
-      send(urls, apiKey, postData, callback, model, round, firstAt, gen, sawBusy);
+      send(urls, allKeys, keysForModel, keyIndex, postData, callback, model, round, firstAt, gen, sawBusy);
+      return;
+    }
+    boolean rotateKey =
+        ApiKeyPool.onFailure(
+            AiProvider.GEMINI.getId(), apiKey, modelName, failure, allKeys.size());
+    if (rotateKey && keyIndex + 1 < keysForModel.size()) {
+      LogUtils.w(
+          TAG, "%s, quota reached, trying next API key: %s", modelName, failure.getLogMessage());
+      send(
+          urls,
+          allKeys,
+          keysForModel,
+          keyIndex + 1,
+          postData,
+          callback,
+          model,
+          round,
+          firstAt,
+          gen,
+          sawBusy);
       return;
     }
     boolean busy = kind == GeminiFailure.Kind.BUSY;
@@ -427,7 +476,12 @@ public class GeminiRestRequestPerformer {
         busy || kind == GeminiFailure.Kind.QUOTA || kind == GeminiFailure.Kind.TIMEOUT;
     if (another && model + 1 < urls.size() && now - firstAt < RETRY_WINDOW_MS) {
       LogUtils.w(TAG, "%s, asking the next model: %s", modelName, failure.getLogMessage());
-      send(urls, apiKey, postData, callback, model + 1, round, firstAt, gen, nextSawBusy);
+      String nextModelName = modelOf(urls.get(model + 1));
+      List<String> nextKeys =
+          allKeys.get(0).isEmpty()
+              ? allKeys
+              : ApiKeyPool.availableKeys(AiProvider.GEMINI.getId(), allKeys, nextModelName);
+      send(urls, allKeys, nextKeys, 0, postData, callback, model + 1, round, firstAt, gen, nextSawBusy);
       return;
     }
     boolean hasRetryAfter = headers != null && GeminiFailure.hasRetryAfter(headers);
@@ -445,7 +499,12 @@ public class GeminiRestRequestPerformer {
       handler.postAtTime(
           () -> {
             if (gen == cancelGeneration.get()) {
-              send(urls, apiKey, postData, callback, 0, round + 1, firstAt, gen, false);
+              List<String> retryKeys =
+                  allKeys.get(0).isEmpty()
+                      ? allKeys
+                      : ApiKeyPool.availableKeys(
+                          AiProvider.GEMINI.getId(), allKeys, modelOf(urls.get(0)));
+              send(urls, allKeys, retryKeys, 0, postData, callback, 0, round + 1, firstAt, gen, false);
             }
           },
           retryToken,
