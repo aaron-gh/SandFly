@@ -26,6 +26,7 @@ import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.GestureDescription;
 import android.accessibilityservice.GestureDescription.StrokeDescription;
 import android.accessibilityservice.TouchInteractionController;
+import android.text.TextUtils;
 import android.graphics.Path;
 import android.graphics.Rect;
 import android.os.Build;
@@ -218,6 +219,13 @@ public class FocusActor implements UserInputEventListener {
    * Android 11 without that tap, or when the item is off the screen.
    */
   private boolean touchFocus(AccessibilityNodeInfoCompat focus, EventId eventId) {
+    Rect bounds = new Rect();
+    focus.getBoundsInScreen(bounds);
+    return touchFocus(focus, bounds, eventId);
+  }
+
+  /** Taps {@code bounds} of {@code focus}, as {@link #touchFocus(AccessibilityNodeInfoCompat, EventId)}. */
+  private boolean touchFocus(AccessibilityNodeInfoCompat focus, Rect bounds, EventId eventId) {
     if (pipeline == null) {
       return false;
     }
@@ -226,8 +234,6 @@ public class FocusActor implements UserInputEventListener {
         && PassThroughTouch.isSupported()
         && displayId == Display.DEFAULT_DISPLAY
         && !PassThroughTouch.isLockedElsewhere(sandFly)) {
-      Rect bounds = new Rect();
-      focus.getBoundsInScreen(bounds);
       if (PassThroughTouch.visibleCentre(sandFly, bounds) == null) {
         return false;
       }
@@ -284,6 +290,53 @@ public class FocusActor implements UserInputEventListener {
    * click action of the item around it when it is text inside an item, or the click action of the
    * button it is the caption of ({@link CaptionButtons}). Returns whether the app took the click.
    */
+  /**
+   * Opens or closes a tree item or row of a web page that can be expanded or collapsed with a tap
+   * on it, as a finger would. Chromium's click action only selects a tree item, and its expand and
+   * collapse actions don't reach the page's script, so a tree that opens its items on a click
+   * stayed closed. Returns whether it tapped.
+   */
+  private boolean toggleWebTreeItem(AccessibilityNodeInfoCompat node, EventId eventId) {
+    if (!WebInterfaceUtils.supportsWebActions(node)) {
+      return false;
+    }
+    CharSequence role = AccessibilityNodeInfoUtils.getChromeRole(node);
+    if (!TextUtils.equals(role, "treeItem") && !TextUtils.equals(role, "row")) {
+      return false;
+    }
+    if (!PerformActionUtils.isNodeSupportAction(node, AccessibilityNodeInfoCompat.ACTION_EXPAND)
+        && !PerformActionUtils.isNodeSupportAction(
+            node, AccessibilityNodeInfoCompat.ACTION_COLLAPSE)) {
+      return false;
+    }
+    return touchFocus(node, labelBounds(node), eventId);
+  }
+
+  /**
+   * Where the label of tree item {@code node} is: its children before the group of its own items,
+   * such as an icon and a name, or the whole item if it has no such children. The middle of an
+   * open item can be one of its own items.
+   */
+  private static Rect labelBounds(AccessibilityNodeInfoCompat node) {
+    Rect label = new Rect();
+    Rect child = new Rect();
+    for (int i = 0; i < node.getChildCount(); i++) {
+      AccessibilityNodeInfoCompat item = node.getChild(i);
+      if (item == null) {
+        continue;
+      }
+      if (item.getChildCount() > 0 && TextUtils.isEmpty(item.getText())) {
+        break;
+      }
+      item.getBoundsInScreen(child);
+      label.union(child);
+    }
+    if (label.isEmpty()) {
+      node.getBoundsInScreen(label);
+    }
+    return label;
+  }
+
   private boolean sendClick(AccessibilityNodeInfoCompat node, EventId eventId) {
     // Drop the focused item's usage hint, which would otherwise be spoken after the item is
     // activated, ahead of the next window's name.
@@ -291,6 +344,10 @@ public class FocusActor implements UserInputEventListener {
 
     if (globalVariables.supportClickableLinks() && tryClickLinks(node, eventId)) {
       noteActivation("Activate a link", node, true);
+      return true;
+    }
+
+    if (toggleWebTreeItem(node, eventId)) {
       return true;
     }
 

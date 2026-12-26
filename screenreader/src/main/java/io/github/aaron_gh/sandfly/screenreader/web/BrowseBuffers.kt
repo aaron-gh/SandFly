@@ -479,6 +479,13 @@ object BrowseBuffers {
         add(node, ancestors)
         return
       }
+      if (count > 0 && chromeRole(node) in OUTLINE_ROLES) {
+        // An open tree item is one item, like a link, followed by the items inside it, such as
+        // the tree items of its group: its own label and icons are part of it.
+        add(node, ancestors)
+        if (depth < MAX_DEPTH) children(node, depth, ancestors + node, insideControl = true)
+        return
+      }
       when (WebTreeOrder.kindOf(node, count)) {
         WebTreeOrder.Kind.TEXT ->
           // A list's bullet is no stop of its own; a number, as in an ordered list, is.
@@ -556,6 +563,9 @@ object BrowseBuffers {
       "contentInsertion", "subscript", "superscript", "abbr", "code", "time", "listMarker",
       "lineBreak", "ruby", "rubyAnnotation", "genericContainer", "labelText", "",
     )
+
+  /** Chromium roles of items of an outline that hold their own items when open. */
+  private val OUTLINE_ROLES = setOf("treeItem")
 
   /** Chromium roles of tables, including ARIA grids; a layout table has none of them. */
   private val TABLE_ROLES = setOf("table", "grid", "treeGrid")
