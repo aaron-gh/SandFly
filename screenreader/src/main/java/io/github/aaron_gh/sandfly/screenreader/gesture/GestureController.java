@@ -866,6 +866,14 @@ public class GestureController {
           action,
           ran -> {
             if (!ran) {
+              if (AccessibilityShortcutActions.needsShizuku(service, action)) {
+                pipeline.returnFeedback(
+                    EVENT_ID_UNTRACKED,
+                    Feedback.requestedSpeech(
+                        service.getString(
+                            R.string.accessibility_shortcut_needs_shizuku,
+                            AccessibilityShortcutActions.label(service, action))));
+              }
               pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.complete));
             }
             return kotlin.Unit.INSTANCE;

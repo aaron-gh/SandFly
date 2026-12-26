@@ -24,6 +24,19 @@ object AccessibilityShortcutActions {
   /** Starts every saved value of these actions. It must never change once released. */
   private const val PREFIX = "ACCESSIBILITY_SHORTCUT:"
 
+  /**
+   * Shortcut activities that finish at once unless Android, the system UI, Settings or TalkBack
+   * started them. Gemini's Guided Vision checks the caller since late 2026. Android starts them when
+   * Shizuku runs the shortcut, so they're never started directly.
+   */
+  private val ANDROID_ONLY =
+    setOf(
+      ComponentName(
+        "com.google.android.apps.bard",
+        "com.google.android.apps.bard.shellapp.VisualInterpreterShortcutActivity",
+      )
+    )
+
   /** A feature that has an accessibility shortcut, and the action that runs it. */
   data class Target(val label: String, val value: String)
 
@@ -72,6 +85,14 @@ object AccessibilityShortcutActions {
   private fun services(context: Context): List<AccessibilityServiceInfo> =
     context.getSystemService(AccessibilityManager::class.java)?.installedAccessibilityServiceList.orEmpty()
 
+  /**
+   * Returns whether the action saved as [value] can't run because its feature accepts only
+   * Android's shortcut, which SandFly runs through Shizuku, and Shizuku isn't available.
+   */
+  @JvmStatic
+  fun needsShizuku(context: Context, value: String?): Boolean =
+    component(value) in ANDROID_ONLY && !ShizukuShell.isAvailable(context)
+
   /** Returns the feature's name, or null when [value] isn't one of these actions. */
   @JvmStatic
   fun label(context: Context, value: String?): String? {
@@ -112,6 +133,16 @@ object AccessibilityShortcutActions {
         ShizukuCommand.ACCESSIBILITY_SHORTCUT,
         argument,
         logged(argument, onDone),
+      )
+      return
+    }
+    if (component in ANDROID_ONLY) {
+      Log.i(TAG, "Accessibility shortcut activity $component through Shizuku")
+      ShizukuShell.run(
+        context,
+        ShizukuCommand.START_SHORTCUT_ACTIVITY,
+        component.flattenToString(),
+        logged(component.flattenToString(), onDone),
       )
       return
     }
