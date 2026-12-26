@@ -949,6 +949,8 @@ class TrainerLimits(
   val rotation: Int = 0,
   /** How long the finger of each tap of a one-finger double tap or other multi-tap stays down. */
   val oneFingerTapMs: Long = tapTimeoutMs,
+  /** How long the finger of the last tap of a one-finger double tap or other multi-tap stays down. */
+  val oneFingerLastTapMs: Long = oneFingerTapMs,
   /** How long the held finger of a hold gesture is down, at least, before the next finger lands. */
   val holdStartMs: Long = multiTapGapMs + 50,
   /**
@@ -1044,6 +1046,7 @@ class TrainerLimits(
         twoStrokeMs = TrainerExercises.twoStrokeSwipeTimeMs(context).toLong(),
         rotation = rotation,
         oneFingerTapMs = GestureConfiguration.getOneFingerTapTimeMs().toLong(),
+        oneFingerLastTapMs = GestureConfiguration.getOneFingerLastTapTimeMs().toLong(),
         holdStartMs = GestureConfiguration.getMultiTapCompletionTimeoutMs().toLong(),
         holdTapMs =
           maxOf(

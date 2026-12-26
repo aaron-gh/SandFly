@@ -144,6 +144,17 @@ public final class GestureConfiguration {
     return timeMs > 0 ? timeMs : ViewConfiguration.getTapTimeout();
   }
 
+  /**
+   * Returns how long the finger of the last tap of a one-finger double tap or other multi-tap may
+   * stay down: the Longest one-finger tap setting, or the tap and hold time while that is System
+   * default. Android's own gesture detection limits only the taps before the last to its tap
+   * timeout; the last tap is a hold once the tap and hold gesture completes.
+   */
+  public static int getOneFingerLastTapTimeMs() {
+    int timeMs = oneFingerTapTimeMs;
+    return timeMs > 0 ? timeMs : getTapHoldTimeMs();
+  }
+
   /** Returns the Longest one-finger tap setting, or 0 while it is System default. */
   public static int getLongOneFingerTapTimeMs() {
     return oneFingerTapTimeMs;

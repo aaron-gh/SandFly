@@ -295,7 +295,11 @@ public class MultiTap extends GestureMatcher {
     long time = upEvent.getEventTime();
     long timeDelta = time - lastDownTime;
     // The Longest one-finger tap setting, read at each tap so that a change applies at once.
-    if (timeDelta > GestureConfiguration.getOneFingerTapTimeMs() + deltaTapTimeout) {
+    int maxTapMs =
+        currentTaps + 1 == targetTaps
+            ? GestureConfiguration.getOneFingerLastTapTimeMs()
+            : GestureConfiguration.getOneFingerTapTimeMs();
+    if (timeDelta > maxTapMs + deltaTapTimeout) {
       debugMotionEvent(TAG, "isValidUpEvent/tapTimeout's over. Gesture:%d", getGestureId());
       return false;
     }
