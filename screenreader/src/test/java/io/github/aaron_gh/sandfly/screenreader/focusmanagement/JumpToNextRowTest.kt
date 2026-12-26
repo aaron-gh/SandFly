@@ -518,6 +518,149 @@ class JumpToNextRowTest {
   }
 
   @Test
+  fun legacyRowsMustPassTheSameAdjacencyChecks() {
+    val list = node().apply {
+      className = "android.support.v7.widget.RecyclerView"
+      unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(20, 1, false)
+    }
+    val a = node(list).apply { setBoundsInScreen(Rect(0, 0, 100, 40)) }
+    val b = node(list).apply { setBoundsInScreen(Rect(0, 40, 100, 90)) }
+    val rows = listOf(a, b)
+    assertTrue(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, a, b, true))
+    assertTrue(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, b, a, false))
+    assertFalse(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, b, a, true))
+    b.setBoundsInScreen(Rect(0, 41, 100, 90))
+    assertFalse(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, a, b, true))
+    b.setBoundsInScreen(Rect(0, 40, 100, 90))
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(20, 2, false)
+    assertFalse(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, a, b, true))
+    list.unwrap().collectionInfo = null
+    assertFalse(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, a, b, true))
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(20, 1, false)
+    list.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_LEFT)
+    assertFalse(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, a, b, true))
+    list.unwrap().removeAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_LEFT)
+    node(list)
+    assertFalse(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, a, b, true))
+  }
+
+  @Test
+  fun readsAcrossOnlyADecorativeDividerBetweenConsecutiveRows() {
+    val list = numberedList().apply {
+      className = "android.support.v7.widget.RecyclerView"
+    }
+    val first = numberedRow(list, 8, 0).apply {
+      setBoundsInParent(Rect(0, 0, 100, 40))
+    }
+    val divider = numberedRow(list, 9, 40).apply {
+      setBoundsInScreen(Rect(0, 40, 100, 44))
+      setBoundsInParent(Rect(0, 0, 100, 4))
+    }
+    val next = numberedRow(list, 10, 44).apply {
+      setBoundsInParent(Rect(0, 0, 100, 40))
+    }
+    val viewport = Rect(0, 0, 100, 84)
+    val rows = listOf(first, divider, next)
+    fun across(from: Int = 0, below: Boolean = true) =
+      FocusProcessorForLogicalNavigation.neighborBeyondDivider(list, rows, from, below, viewport)
+
+    assertEquals(next, across())
+    assertEquals(first, across(2, false))
+
+    divider.isFocusable = true
+    assertNull(across())
+    divider.isFocusable = false
+    divider.isScreenReaderFocusable = true
+    assertNull(across(2, false))
+    divider.isScreenReaderFocusable = false
+    divider.contentDescription = "Separator with a label"
+    assertNull(across())
+    divider.contentDescription = null
+
+    next.setBoundsInScreen(Rect(0, 44, 100, 75))
+    assertNull(across())
+    next.setBoundsInScreen(Rect(0, 44, 100, 84))
+    next.unwrap().collectionItemInfo =
+      AccessibilityNodeInfo.CollectionItemInfo.obtain(11, 1, 0, 1, false)
+    assertNull(across())
+    next.unwrap().collectionItemInfo =
+      AccessibilityNodeInfo.CollectionItemInfo.obtain(10, 1, 0, 1, false)
+
+    list.className = "androidx.recyclerview.widget.RecyclerView"
+    assertNull(across())
+    list.className = "android.support.v7.widget.RecyclerView"
+    node(list)
+    assertNull(across())
+  }
+
+  @Test
+  fun aRowMayLoseVisibilityOnlyBehindTheSwipeAndOnlyIfItWasFullyShown() {
+    val viewport = Rect(0, 0, 100, 100)
+    val size = Rect(0, 0, 100, 40)
+    val before = Rect(0, 30, 100, 70)
+    val clippedTop = Rect(0, 0, 100, 27)
+    val clippedBottom = Rect(0, 73, 100, 100)
+    fun usable(shown: Rect, original: Rect?, forward: Boolean) =
+      FocusProcessorForLogicalNavigation.wholeRowMovedPastViewportEdge(
+        size, shown, original, viewport, forward
+      )
+    assertTrue(usable(clippedTop, before, true))
+    assertTrue(usable(clippedBottom, before, false))
+    assertFalse(usable(clippedTop, before, false))
+    assertFalse(usable(clippedBottom, before, true))
+    assertFalse(usable(clippedBottom, Rect(0, 0, 100, 39), false))
+    assertFalse(usable(clippedTop, null, true))
+  }
+
+  @Test
+  @Config(sdk = [32])
+  fun legacyRowsStayOnTheUsualPathWithoutBatchPrefetch() {
+    val list = node().apply {
+      className = "android.support.v7.widget.RecyclerView"
+      unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(20, 1, false)
+    }
+    val a = node(list).apply { setBoundsInScreen(Rect(0, 0, 100, 40)) }
+    val b = node(list).apply {
+      setBoundsInScreen(Rect(0, 40, 100, 43))
+      setBoundsInParent(Rect(0, 0, 100, 3))
+    }
+    assertFalse(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, listOf(a, b), a, b, true))
+    assertFalse(FocusProcessorForLogicalNavigation.legacyDividerNeedsSettledOrder(
+      list, b, Rect(0, 0, 100, 100), false))
+  }
+
+  @Test
+  fun onlyTheBackwardEmptyLegacyDividerNeedsTheOrdinarySettledOrder() {
+    val list = node().apply {
+      className = "android.support.v7.widget.RecyclerView"
+      unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(20, 1, false)
+    }
+    val viewport = Rect(0, 0, 100, 100)
+    val divider = node(list).apply {
+      setBoundsInScreen(Rect(0, 40, 100, 43))
+      setBoundsInParent(Rect(0, 0, 100, 3))
+    }
+    fun waits(below: Boolean = false) =
+      FocusProcessorForLogicalNavigation.legacyDividerNeedsSettledOrder(list, divider, viewport, below)
+    assertTrue(waits())
+    assertFalse(waits(true))
+    divider.text = "Action"
+    assertFalse(waits())
+    divider.text = null
+    divider.setBoundsInParent(Rect(0, 0, 100, 40))
+    assertFalse(waits())
+    divider.setBoundsInParent(Rect(0, 0, 100, 3))
+    divider.isVisibleToUser = false
+    assertFalse(waits())
+    divider.isVisibleToUser = true
+    list.className = "androidx.recyclerview.widget.RecyclerView"
+    assertFalse(waits())
+    list.className = "android.support.v7.widget.RecyclerView"
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(20, 2, false)
+    assertFalse(waits())
+  }
+
+  @Test
   fun rejectsAnInvisibleRowAGridAndInconsistentBounds() {
     val list = node()
     list.unwrap().className = "androidx.recyclerview.widget.RecyclerView"
@@ -686,6 +829,117 @@ class JumpToNextRowTest {
     assertTrue(backward.slowed())
     backward.note(back, 1, -8, 5, 5, 10)
     assertFalse(backward.slowed())
+  }
+
+  @Test
+  fun failedEarlyReadCanFinishOnlyAfterItsOwnPixelMotionNearlyStops() {
+    val list = node()
+    val motion = FocusProcessorForLogicalNavigation.FailedReadMotion(20, true, 0, false)
+    fun record(id: Int) = ScrollActionRecord(id, null, list,
+      ScrollActionRecord.ACTION_AUTO_SCROLL, SystemClock.uptimeMillis(), ScrollActionRecord.FOCUS)
+    val first = record(7)
+    val next = record(7)
+    fun event(delta: Int, scroll: ScrollActionRecord = first, dx: Int = 0,
+      from: Int = 5, to: Int = 10, count: Int = 20) {
+      motion.note(scroll, dx, delta, from, to, count)
+    }
+    event(1)
+    event(1)
+    assertFalse(motion.nearlyStopped()) // Index changes reported as one pixel are insufficient.
+    event(400)
+    event(115)
+    event(18)
+    assertFalse(motion.nearlyStopped())
+    event(1)
+    assertTrue(motion.nearlyStopped())
+    event(2)
+    assertTrue(motion.nearlyStopped())
+    event(20)
+    assertFalse(motion.nearlyStopped())
+    event(400)
+    event(2, scroll = next)
+    assertFalse(motion.nearlyStopped())
+    event(400)
+    event(1, count = 21)
+    assertFalse(motion.nearlyStopped())
+    event(400)
+    event(1, from = 10, to = 4)
+    assertFalse(motion.nearlyStopped())
+    event(400)
+    event(-1)
+    assertFalse(motion.nearlyStopped())
+    event(400)
+    event(1, dx = 2)
+    assertFalse(motion.nearlyStopped())
+    event(400)
+    event(io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils.DELTA_UNDEFINED)
+    assertFalse(motion.nearlyStopped())
+    event(400)
+    event(0)
+    assertFalse(motion.nearlyStopped())
+  }
+
+  @Test
+  fun aBackwardFailedReadNeedsBackwardMotionFromFocusScrolling() {
+    val list = node()
+    val motion = FocusProcessorForLogicalNavigation.FailedReadMotion(20, false, 0, false)
+    val focus = ScrollActionRecord(8, null, list, ScrollActionRecord.ACTION_AUTO_SCROLL,
+      SystemClock.uptimeMillis(), ScrollActionRecord.FOCUS)
+    val other = ScrollActionRecord(9, null, list, ScrollActionRecord.ACTION_AUTO_SCROLL,
+      SystemClock.uptimeMillis(), ScrollActionRecord.SCROLL_AHEAD)
+    motion.note(focus, 0, -400, 6, 9, 20)
+    motion.note(focus, 0, -20, 5, 9, 20)
+    motion.note(focus, 0, -2, 5, 8, 20)
+    assertTrue(motion.nearlyStopped())
+    motion.note(other, 0, -400, 5, 8, 20)
+    motion.note(other, 0, -2, 5, 8, 20)
+    assertFalse(motion.nearlyStopped())
+  }
+
+  @Test
+  fun learnedPageCanConfirmTheEndOnlyWhenAllMotionWasObservedAndItSlowed() {
+    val list = node()
+    fun record(id: Int) = ScrollActionRecord(id, null, list,
+      ScrollActionRecord.ACTION_AUTO_SCROLL, SystemClock.uptimeMillis(), ScrollActionRecord.FOCUS)
+    val first = record(7)
+    val known = FocusProcessorForLogicalNavigation.FailedReadMotion(20, true, 1661, true)
+    fun event(motion: FocusProcessorForLogicalNavigation.FailedReadMotion, dy: Int,
+      scroll: ScrollActionRecord = first) {
+      motion.note(scroll, 0, dy, 5, 10, 20)
+    }
+    for (delta in listOf(1122, 404, 116)) {
+      event(known, delta)
+      assertFalse(known.closeToKnownPage())
+    }
+    event(known, 18)
+    assertTrue(known.closeToKnownPage()) // One pixel of the learned, full page remains.
+    assertFalse(known.nearlyStopped())
+    assertFalse(known.measuredFullPage())
+    event(known, 1)
+    assertTrue(known.measuredFullPage())
+    event(known, 12)
+    assertFalse(known.closeToKnownPage())
+    assertFalse(known.measuredFullPage())
+
+    val unknown = FocusProcessorForLogicalNavigation.FailedReadMotion(20, true, 1661, false)
+    listOf(1122, 404, 116, 18).forEach { event(unknown, it) }
+    assertFalse(unknown.closeToKnownPage())
+    event(unknown, 1)
+    assertTrue(unknown.nearlyStopped())
+    assertTrue(unknown.measuredFullPage()) // The ordinary page learner may keep the full size.
+
+    val changed = FocusProcessorForLogicalNavigation.FailedReadMotion(20, true, 1661, true)
+    event(changed, 200)
+    val retry = record(7)
+    listOf(1122, 404, 116, 18, 1).forEach { event(changed, it, retry) }
+    assertTrue(changed.nearlyStopped())
+    assertFalse(changed.measuredFullPage())
+    assertFalse(changed.closeToKnownPage())
+
+    val backward = FocusProcessorForLogicalNavigation.FailedReadMotion(20, false, 1661, true)
+    listOf(-1181, -366, -99, -15).forEach { event(backward, it) }
+    assertTrue(backward.closeToKnownPage()) // Android coalesced the last tiny event.
+    assertFalse(backward.nearlyStopped())
   }
 
   @Test
