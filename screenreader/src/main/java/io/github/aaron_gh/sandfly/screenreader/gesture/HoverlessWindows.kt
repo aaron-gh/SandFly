@@ -175,7 +175,9 @@ object HoverlessWindows {
 
   /**
    * Whether the finger was on [node] as touch exploration of the touch started, and [node] is
-   * still shown there.
+   * still shown there. The finger is on [node] also inside a parent that only wraps it: one with
+   * no other child or with the same label, such as a heading around its link, which is wider than
+   * the link's text and which Chrome's hit test takes for the link.
    */
   @JvmStatic
   fun startIsOn(node: AccessibilityNodeInfoCompat): Boolean {
@@ -185,8 +187,40 @@ object HoverlessWindows {
     if (!node.refresh() || !node.isVisibleToUser) {
       return false
     }
-    return Rect().also(node::getBoundsInScreen).contains(startX.toInt(), startY.toInt())
+    val x = startX.toInt()
+    val y = startY.toInt()
+    val bounds = Rect()
+    node.getBoundsInScreen(bounds)
+    if (bounds.contains(x, y)) {
+      return true
+    }
+    val window = AccessibilityNodeInfoUtils.getWindow(node) ?: return false
+    val windowBounds = Rect().also(window::getBoundsInScreen)
+    val label = labelOf(node)
+    var child = node
+    for (level in 0 until MAX_WRAPPER_LEVELS) {
+      val parent = child.parent ?: return false
+      val wraps = parent.childCount == 1 || (label != null && label == labelOf(parent))
+      parent.getBoundsInScreen(bounds)
+      if (!wraps || coversMostOf(bounds, windowBounds)) {
+        return false
+      }
+      if (bounds.contains(x, y)) {
+        LogUtils.d(TAG, "Touch at %d, %d on a parent that wraps the item hovered last", x, y)
+        return true
+      }
+      child = parent
+    }
+    return false
   }
+
+  /** How many parents up a node that only wraps the item hovered last is looked for. */
+  private const val MAX_WRAPPER_LEVELS = 2
+
+  private fun labelOf(node: AccessibilityNodeInfoCompat): String? =
+    (node.contentDescription?.takeIf { it.isNotEmpty() } ?: node.text?.takeIf { it.isNotEmpty() })
+      ?.toString()
+      ?.trim()
 
   /**
    * Returns the item to focus in place of [focusable], which touch exploration found under the

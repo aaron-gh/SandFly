@@ -14,6 +14,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.TouchExplo
 import io.github.aaron_gh.sandfly.screenreader.gesture.HoverlessWindows
 import io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -120,6 +121,45 @@ class TouchExplorationInterpreterTest {
     shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
 
     assertEquals(listOf(AccessibilityNodeInfoCompat.wrap(link)), hovers())
+  }
+
+  @Test
+  fun aSecondTouchOnTheHeadingAroundTheLinkTouchesTheLink() {
+    // A heading around its link is wider than the link's text, and Chrome's hit test takes a
+    // touch beside the text for one on the link.
+    val heading =
+      node(Rect(100, 990, 1000, 1210)).apply {
+        text = "Developers room"
+        isHeading = true
+      }
+    val headedLink =
+      node(Rect(100, 1000, 500, 1200)).apply {
+        contentDescription = "Developers room"
+        isClickable = true
+        isFocusable = true
+        addAction(AccessibilityNodeInfo.ACTION_CLICK)
+      }
+    shadowOf(heading).addChild(headedLink)
+    shadowOf(root).addChild(heading)
+    send(AccessibilityEvent.TYPE_TOUCH_INTERACTION_START)
+    HoverlessWindows.onTouchExplorationRequested(300f, 1100f)
+    send(AccessibilityEvent.TYPE_VIEW_HOVER_ENTER, headedLink)
+    send(AccessibilityEvent.TYPE_TOUCH_INTERACTION_END)
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
+    actions.clear()
+    shadowOf(window).setRoot(null)
+
+    send(AccessibilityEvent.TYPE_TOUCH_INTERACTION_START)
+    HoverlessWindows.onTouchExplorationRequested(800f, 1100f)
+    send(AccessibilityEvent.TYPE_VIEW_HOVER_ENTER, root)
+    send(AccessibilityEvent.TYPE_VIEW_HOVER_EXIT, root)
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
+
+    // The link, or the heading that touch exploration focuses for it.
+    val focusedForLink =
+      setOf(AccessibilityNodeInfoCompat.wrap(headedLink), AccessibilityNodeInfoCompat.wrap(heading))
+    assertEquals(1, hovers().size)
+    assertTrue(hovers()[0] in focusedForLink)
   }
 
   @Test
