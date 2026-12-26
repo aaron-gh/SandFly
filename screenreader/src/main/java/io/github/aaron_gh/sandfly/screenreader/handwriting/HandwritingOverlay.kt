@@ -22,6 +22,8 @@ import android.graphics.PixelFormat
 import android.graphics.Region
 import android.hardware.display.DisplayManager
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.util.DisplayMetrics
 import android.view.Display
 import android.view.MotionEvent
@@ -96,6 +98,7 @@ class HandwritingOverlay(
       return false
     }
     view = surface
+    showing += this
     setPassthroughRegion()
     return true
   }
@@ -107,6 +110,7 @@ class HandwritingOverlay(
   fun remove(releasePassthrough: Boolean = true) {
     val current = view ?: return
     view = null
+    showing -= this
     if (releasePassthrough) clearPassthroughRegion() else passthroughRegionSet = false
     try {
       windowManager.removeViewImmediate(current)
@@ -151,7 +155,62 @@ class HandwritingOverlay(
     }
   }
 
-  private companion object {
-    const val TAG = "HandwritingOverlay"
+  /** Makes the surface take touches, or lets them reach the windows under it. */
+  private fun setTouchable(touchable: Boolean) {
+    val current = view ?: return
+    val params = current.layoutParams as? WindowManager.LayoutParams ?: return
+    val flags =
+      if (touchable) params.flags and WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE.inv()
+      else params.flags or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
+    if (flags == params.flags) return
+    params.flags = flags
+    try {
+      windowManager.updateViewLayout(current, params)
+    } catch (e: IllegalArgumentException) {
+      LogUtils.w(TAG, "Handwriting surface was not attached: %s", e)
+    }
+  }
+
+  companion object {
+    private const val TAG = "HandwritingOverlay"
+
+    /** How long Android takes to stop sending touches to a surface made untouchable. */
+    private const val UNTOUCHABLE_WAIT_MS = 150L
+
+    /** How long after [tapThrough]'s tap the surfaces take touches again. */
+    private const val TOUCHABLE_AGAIN_MS = 200L
+
+    private val handler = Handler(Looper.getMainLooper())
+
+    /** The surfaces showing. Used on the main thread only. */
+    private val showing = LinkedHashSet<HandwritingOverlay>()
+
+    /** The surfaces [tapThrough] made untouchable. */
+    private val untouchable = LinkedHashSet<HandwritingOverlay>()
+
+    private val touchableAgain = Runnable {
+      for (overlay in untouchable) overlay.setTouchable(true)
+      untouchable.clear()
+    }
+
+    /**
+     * Runs [tap], a tap Android sends to the screen, such as its tap on the accessibility focus,
+     * once the surfaces showing let touches through to the windows under them, so that the tap
+     * reaches the app and not a surface over the whole screen. The surfaces take touches again a
+     * moment after the tap. Returns false, without running [tap], when no surface is showing.
+     * Called on the main thread.
+     */
+    @JvmStatic
+    fun tapThrough(tap: Runnable): Boolean {
+      if (showing.isEmpty()) return false
+      handler.removeCallbacks(touchableAgain)
+      for (overlay in showing) {
+        overlay.setTouchable(false)
+        untouchable += overlay
+      }
+      handler.postDelayed(tap, UNTOUCHABLE_WAIT_MS)
+      handler.postDelayed(touchableAgain, UNTOUCHABLE_WAIT_MS + TOUCHABLE_AGAIN_MS)
+      return true
+    }
   }
 }
