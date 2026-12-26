@@ -58,11 +58,11 @@ class BrowseBuffer(
    */
   fun indexOf(node: AccessibilityNodeInfoCompat): Int {
     indexes[node]?.let { return it }
-    var parent = node.parent
+    var parent = BrowseBuffers.parentOf(node)
     var depth = 0
     while (parent != null && depth < MAX_PARENTS && parent != root) {
       indexes[parent]?.let { return it }
-      parent = parent.parent
+      parent = BrowseBuffers.parentOf(parent)
       depth++
     }
     return items.indexOfFirst { item -> item.ancestors.contains(node) }

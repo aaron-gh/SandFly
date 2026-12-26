@@ -55,6 +55,19 @@ object BrowseBuffers {
   private val buffers = HashMap<Int, BrowseBuffer>()
   private val stale = HashSet<Int>()
 
+  /**
+   * The page item that browse mode focused last, by a move or a touch, until focus goes to
+   * something else. Single taps go by it, as the page's own focus events can be late or missing.
+   */
+  @JvmStatic
+  var focusedItem: AccessibilityNodeInfoCompat? = null
+    private set
+
+  @JvmStatic
+  fun noteFocused(node: AccessibilityNodeInfoCompat?) {
+    focusedItem = node
+  }
+
   /** Whether [node] is web content: on a page, or the page itself. */
   @JvmStatic
   fun isWeb(node: AccessibilityNodeInfoCompat?): Boolean = node != null && pageOf(node) != null
@@ -70,11 +83,24 @@ object BrowseBuffers {
     var level = 0
     while (current != null && level < MAX_PAGE_LEVELS) {
       if (Role.getRole(current) == Role.ROLE_WEB_VIEW) page = current
-      current = current.parent
+      current = parentOf(current)
       level++
     }
     return page
   }
+
+  /**
+   * The parent of [node], or null if the app gave none. Android 16 throws when the app answers the
+   * request with no nodes.
+   */
+  @JvmStatic
+  fun parentOf(node: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? =
+    try {
+      node.parent
+    } catch (e: NullPointerException) {
+      LogUtils.w(TAG, "Could not read a parent: %s", e)
+      null
+    }
 
   /** The buffer of the page that [node] is on, built again if the page changed. Null off pages. */
   @JvmStatic
@@ -187,6 +213,7 @@ object BrowseBuffers {
   /** Forgets every buffer, as when SandFly stops. */
   @JvmStatic
   fun clear() {
+    focusedItem = null
     buffers.clear()
     stale.clear()
     noPage.clear()

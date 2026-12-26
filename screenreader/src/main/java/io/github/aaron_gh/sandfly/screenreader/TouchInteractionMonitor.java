@@ -661,6 +661,10 @@ public class TouchInteractionMonitor
   public void newItemFocused(
       AccessibilityNodeInfo nodeInfo, Interpretation.AccessibilityFocused axFocused) {
     noteFocusForSingleTap(nodeInfo, axFocused);
+    if (nodeInfo == null || !BrowseBuffers.isWeb(AccessibilityNodeInfoCompat.wrap(nodeInfo))) {
+      // Focus left the page: single taps go by the item focused now.
+      BrowseBuffers.noteFocused(null);
+    }
     FocusActionInfo info = axFocused == null ? null : axFocused.focusActionInfo();
     doubleTapAfterSwipe.onFocused(
         info == null ? FocusActionInfo.UNKNOWN : info.sourceAction,
@@ -2824,6 +2828,7 @@ public class TouchInteractionMonitor
    * the double-tap command unless another item is at the touch ({@link #isOtherItemAt}).
    */
   private boolean isInSingleTapZone(long downTime, float x, float y) {
+    takeWebFocusForSingleTap();
     Rect focused = focusedBounds;
     if (!singleTapActivation() || focused == null || isLiftToType || downOnKeyboard) {
       return false;
@@ -3069,6 +3074,22 @@ public class TouchInteractionMonitor
     fresh.getBoundsInScreen(bounds);
     focusedBounds = bounds;
     return true;
+  }
+
+  /**
+   * Takes the page item that browse mode focused as the item single taps act on, when it isn't
+   * already: browse mode moves and touches don't wait for the page's focus events.
+   */
+  private void takeWebFocusForSingleTap() {
+    @Nullable AccessibilityNodeInfoCompat item = BrowseBuffers.getFocusedItem();
+    if (item == null || item.equals(focusedNode)) {
+      return;
+    }
+    Rect bounds = new Rect();
+    item.getBoundsInScreen(bounds);
+    focusedNode = item;
+    focusedBounds = bounds;
+    focusedFingerprint = null;
   }
 
   /** Forgets where the focused item is, when content moved, as in a scroll. */
@@ -4357,7 +4378,12 @@ public class TouchInteractionMonitor
     int index = webItemAt(buffer, lastFingerX, lastFingerY);
     if (!fingerDown) {
       LogUtils.v(LOG_TAG, "Web page tapped, instead of %s: item %d", caller, index);
-      service.onWebItemTapped(index < 0 ? null : buffer.getItems().get(index).getNode());
+      @Nullable AccessibilityNodeInfoCompat tapped =
+          index < 0 ? null : buffer.getItems().get(index).getNode();
+      if (tapped != null) {
+        BrowseBuffers.noteFocused(tapped);
+      }
+      service.onWebItemTapped(tapped);
       clearGestureDetectorOnNextDown = true;
       return true;
     }
@@ -4417,7 +4443,9 @@ public class TouchInteractionMonitor
       return;
     }
     lastWebItem = index;
-    service.onKeyboardNodeTouched(buffer.getItems().get(index).getNode());
+    AccessibilityNodeInfoCompat node = buffer.getItems().get(index).getNode();
+    BrowseBuffers.noteFocused(node);
+    service.onKeyboardNodeTouched(node);
   }
 
   /**

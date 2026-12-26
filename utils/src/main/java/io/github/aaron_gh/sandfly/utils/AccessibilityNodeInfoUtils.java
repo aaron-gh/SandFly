@@ -2752,7 +2752,14 @@ public class AccessibilityNodeInfoUtils {
         return node;
       }
 
-      node = webAncestors ? node.getParent(parentFlags) : node.getParent();
+      try {
+        node = webAncestors ? node.getParent(parentFlags) : node.getParent();
+      } catch (NullPointerException e) {
+        // Android 16's AccessibilityInteractionClient throws when the app answers the parent
+        // request with no nodes, as a frozen or busy app can.
+        LogUtils.w(TAG, "Could not read a parent: %s", e);
+        return null;
+      }
     }
 
     return null;

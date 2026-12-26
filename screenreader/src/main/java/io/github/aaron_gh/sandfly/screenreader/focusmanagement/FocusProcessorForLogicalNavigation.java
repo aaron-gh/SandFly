@@ -4607,6 +4607,7 @@ public class FocusProcessorForLogicalNavigation {
     if (!setAccessibilityFocusInternal(target, navigationAction, eventId)) {
       return false;
     }
+    BrowseBuffers.noteFocused(target);
     LogUtils.d(TAG, "Browse buffer item %d of %d: %s", index, buffer.getSize(), target);
     lastLogicalDirection =
         TraversalStrategyUtils.getLogicalDirection(
