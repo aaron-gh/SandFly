@@ -188,6 +188,7 @@ import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Locale;
 import java.util.Queue;
 import java.util.Set;
@@ -490,14 +491,16 @@ public class TouchInteractionMonitor
   // Whether this touch is being explored here instead of by touch exploration.
   private boolean exploringKeyboard;
 
-  // Whether this touch explores a web page by its browse buffer, from its motion events, instead of
-  // by touch exploration's hover events, and the buffer and item found last.
+  // Whether this touch explores a window with a web page itself, from its motion events, instead
+  // of by touch exploration's hover events: the page's buffer, the window and its root, and what
+  // the finger touched last, if anything yet, with its bounds off the page.
   private boolean exploringWeb;
   private @Nullable BrowseBuffer webBuffer;
-  private int lastWebItem = -1;
-
-  // The item found last before any lookup of the touch: not yet looked up, unlike -1 for nothing.
-  private static final int NO_WEB_ITEM_YET = -2;
+  private int webWindowId = -1;
+  private @Nullable AccessibilityNodeInfoCompat webWindowRoot;
+  private boolean webTouchedYet;
+  private @Nullable AccessibilityNodeInfoCompat lastWebNode;
+  private final Rect lastWebNodeBounds = new Rect();
   // Whether a second finger typed the explored key during this touch on the keyboard.
   private boolean splitTappedKeyboard;
   // The popup that Gboard opened during this touch, such as its popup of alternative characters.
@@ -1974,9 +1977,7 @@ public class TouchInteractionMonitor
       KeyboardHover.exit();
     }
     exploringKeyboard = false;
-    exploringWeb = false;
-    webBuffer = null;
-    lastWebItem = -1;
+    endWebExploration();
     gboardPopup = null;
     gboardPopupKeys = ImmutableList.of();
     gboardPopupFetches = 0;
@@ -4353,11 +4354,11 @@ public class TouchInteractionMonitor
   }
 
   /**
-   * Explores a touch on a web page here, by the page's browse buffer and the touch's motion events,
-   * instead of requesting touch exploration, whose hover events the page reports late, for another
-   * node, or not at all. A tap whose finger already lifted touches the item where it lifted. Returns
-   * false, leaving the touch to touch exploration, when the finger is not on a page read into a
-   * buffer.
+   * Explores a touch in a window with a web page here, from the touch's motion events, instead of
+   * requesting touch exploration, whose hover events the page reports late, for another node, or
+   * not at all: on the page by its browse buffer, and elsewhere in the window, such as on a
+   * browser's toolbar, by the window's nodes. A tap whose finger already lifted touches what is
+   * where it lifted. Returns false, leaving the touch to touch exploration, outside such windows.
    */
   private boolean startExploringWeb(String caller) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R
@@ -4370,56 +4371,58 @@ public class TouchInteractionMonitor
     if (window == null) {
       return false;
     }
-    @Nullable BrowseBuffer buffer = BrowseBuffers.bufferAt(window, lastFingerX, lastFingerY);
+    @Nullable BrowseBuffer buffer = BrowseBuffers.bufferIn(window);
     if (buffer == null || buffer.getSize() == 0) {
       return false;
     }
+    @Nullable AccessibilityNodeInfo root = window.getRoot();
     twoStrokeSwipes.flush();
     keepMonitorTouchExplore = false;
     requestTouchExplorationDelayed.cancel();
     gestureDetector.clear();
-    int index = webItemAt(buffer, lastFingerX, lastFingerY);
+    webBuffer = buffer;
+    webWindowId = window.getId();
+    webWindowRoot = root == null ? null : AccessibilityNodeInfoCompat.wrap(root);
+    webTouchedYet = false;
+    lastWebNode = null;
+    lastWebNodeBounds.setEmpty();
+    @Nullable AccessibilityNodeInfoCompat target = webTargetAt(lastFingerX, lastFingerY);
     if (!fingerDown) {
-      LogUtils.v(LOG_TAG, "Web page tapped, instead of %s: item %d", caller, index);
-      @Nullable AccessibilityNodeInfoCompat tapped =
-          index < 0 ? null : buffer.getItems().get(index).getNode();
-      if (tapped != null) {
-        BrowseBuffers.noteFocused(tapped);
-      }
-      service.onWebItemTapped(tapped);
+      LogUtils.v(LOG_TAG, "Web page window tapped, instead of %s: %s", caller, target);
+      noteWebFocus(target);
+      service.onWebItemTapped(target);
       clearGestureDetectorOnNextDown = true;
+      endWebExploration();
       return true;
     }
-    LogUtils.v(LOG_TAG, "Exploring the web page, instead of %s", caller);
+    LogUtils.v(LOG_TAG, "Exploring the web page's window, instead of %s", caller);
     exploringWeb = true;
-    webBuffer = buffer;
-    lastWebItem = NO_WEB_ITEM_YET;
-    touchWebItem(index);
+    touchWebTarget(target);
     return true;
   }
 
   private void exploreWeb(MotionEvent event) {
     switch (event.getActionMasked()) {
       case ACTION_MOVE -> {
-        BrowseBuffer buffer = webBuffer;
-        if (buffer == null) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
           return;
         }
-        if (!buffer.contains(lastFingerX, lastFingerY)) {
-          // Off the page, such as onto the browser's toolbar: touch exploration finds what is there.
-          LogUtils.v(LOG_TAG, "The finger left the web page: touch exploration");
-          exploringWeb = false;
-          webBuffer = null;
-          lastWebItem = -1;
+        @Nullable AccessibilityWindowInfo window =
+            KeyboardExploration.appWindowAt(service, windows(), lastFingerX, lastFingerY);
+        if (window == null || window.getId() != webWindowId) {
+          // Out of the window, such as onto the navigation bar: touch exploration finds what is
+          // there.
+          LogUtils.v(LOG_TAG, "The finger left the web page's window: touch exploration");
+          endWebExploration();
           service.onKeyboardTouchLeft();
-          requestTouchExploration("leftWebPage");
+          requestTouchExploration("leftWebPageWindow");
           return;
         }
-        touchWebItem(webItemAt(buffer, lastFingerX, lastFingerY));
+        touchWebTarget(webTargetAt(lastFingerX, lastFingerY));
       }
-      // A second finger activates the item explored: split tap.
+      // A second finger activates what the finger explores: split tap.
       case MotionEvent.ACTION_POINTER_DOWN -> {
-        if (event.getPointerCount() == 2 && lastWebItem >= 0) {
+        if (event.getPointerCount() == 2 && lastWebNode != null) {
           service.onKeyboardSplitTap();
         }
       }
@@ -4427,34 +4430,63 @@ public class TouchInteractionMonitor
         if (event.getActionMasked() == MotionEvent.ACTION_UP) {
           service.onKeyboardTouchEnded();
         }
-        exploringWeb = false;
-        webBuffer = null;
-        lastWebItem = -1;
+        endWebExploration();
       }
       default -> {}
     }
   }
 
-  private int webItemAt(BrowseBuffer buffer, float x, float y) {
-    display.getRealSize(screenSize);
-    return buffer.itemAt(x, y, singleTapDistancePx, screenSize.x, screenSize.y);
+  private void endWebExploration() {
+    exploringWeb = false;
+    webBuffer = null;
+    webWindowRoot = null;
+    lastWebNode = null;
   }
 
-  private void touchWebItem(int index) {
-    BrowseBuffer buffer = webBuffer;
-    if (buffer == null || index == lastWebItem) {
+  /**
+   * What the finger at {@code x}, {@code y} touches in the web page's window: the browse buffer's
+   * item on the page, or the window's node elsewhere. Null for nothing.
+   */
+  private @Nullable AccessibilityNodeInfoCompat webTargetAt(float x, float y) {
+    @Nullable BrowseBuffer buffer = webBuffer;
+    if (buffer != null && buffer.contains(x, y)) {
+      display.getRealSize(screenSize);
+      int index = buffer.itemAt(x, y, singleTapDistancePx, screenSize.x, screenSize.y);
+      return index < 0 ? null : buffer.getItems().get(index).getNode();
+    }
+    if (lastWebNode != null && lastWebNodeBounds.contains((int) x, (int) y)) {
+      // Still on the node looked up last: no lookup, which reads the window's nodes.
+      return lastWebNode;
+    }
+    @Nullable AccessibilityNodeInfoCompat root = webWindowRoot;
+    return root == null ? null : KeyboardExploration.nodeUnder(root, x, y);
+  }
+
+  private void touchWebTarget(@Nullable AccessibilityNodeInfoCompat target) {
+    if (webTouchedYet && Objects.equals(target, lastWebNode)) {
       return;
     }
-    if (index < 0) {
+    webTouchedYet = true;
+    lastWebNode = target;
+    lastWebNodeBounds.setEmpty();
+    if (target == null) {
       // Empty space between the page's items.
-      lastWebItem = index;
       service.onWebNothingTouched();
       return;
     }
-    lastWebItem = index;
-    AccessibilityNodeInfoCompat node = buffer.getItems().get(index).getNode();
-    BrowseBuffers.noteFocused(node);
-    service.onKeyboardNodeTouched(node);
+    @Nullable BrowseBuffer buffer = webBuffer;
+    if (buffer == null || !buffer.contains(lastFingerX, lastFingerY)) {
+      target.getBoundsInScreen(lastWebNodeBounds);
+    }
+    noteWebFocus(target);
+    service.onKeyboardNodeTouched(target);
+  }
+
+  /** Notes {@code target} as browse mode's focused item if it is on the page. */
+  private void noteWebFocus(@Nullable AccessibilityNodeInfoCompat target) {
+    @Nullable BrowseBuffer buffer = webBuffer;
+    BrowseBuffers.noteFocused(
+        target != null && buffer != null && buffer.indexOf(target) >= 0 ? target : null);
   }
 
   /**

@@ -164,7 +164,15 @@ object BrowseBuffers {
    * changed, or null if there is no page there.
    */
   @JvmStatic
-  fun bufferAt(window: AccessibilityWindowInfo, x: Float, y: Float): BrowseBuffer? {
+  fun bufferAt(window: AccessibilityWindowInfo, x: Float, y: Float): BrowseBuffer? =
+    bufferIn(window)?.takeIf { it.contains(x, y) }
+
+  /**
+   * The buffer of the page in [window], read if it hasn't been or only stale, or null if there is
+   * no page in it.
+   */
+  @JvmStatic
+  fun bufferIn(window: AccessibilityWindowInfo): BrowseBuffer? {
     val windowId = window.id
     if (windowId !in buffers) {
       val searched = noPage[windowId]
@@ -177,7 +185,7 @@ object BrowseBuffers {
       noPage.remove(windowId)
       quickRead(page)
     }
-    return bufferAt(windowId, x, y)
+    return bufferIn(windowId)
   }
 
   /** The outermost web view under [root], found breadth first, or null. */
@@ -201,7 +209,10 @@ object BrowseBuffers {
    * changed, or null if no page there has been read.
    */
   @JvmStatic
-  fun bufferAt(windowId: Int, x: Float, y: Float): BrowseBuffer? {
+  fun bufferAt(windowId: Int, x: Float, y: Float): BrowseBuffer? =
+    bufferIn(windowId)?.takeIf { it.contains(x, y) }
+
+  private fun bufferIn(windowId: Int): BrowseBuffer? {
     val buffer = buffers[windowId] ?: return null
     val current =
       if (buffer.size == 0) {
@@ -214,7 +225,7 @@ object BrowseBuffers {
       } else {
         buffer
       }
-    return current.takeIf { it.contains(x, y) }
+    return current
   }
 
   /** The windows with a page read into a buffer. */
