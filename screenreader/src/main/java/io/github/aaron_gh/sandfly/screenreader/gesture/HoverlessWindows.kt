@@ -89,11 +89,23 @@ object HoverlessWindows {
    * Returns the item to focus for a hover entering [touched], which touch exploration found nothing
    * to focus for, or null. The item is the one at the finger's position as touch exploration
    * started, when [touched] is an empty container covering most of an app window. The container may
-   * be focusable, as long as it has nothing to speak.
+   * be focusable, as long as it has nothing to speak. With nothing at that position, the item for
+   * [lastHovered], the node the app reported a hover for last, if the position is on it or within
+   * [distancePx] of it as [startIsOn] counts it: Chrome reports no hover for the node it reported
+   * last. Otherwise the nearest item within [distancePx], as [SingleTapZone] counts it on a
+   * [screenWidth] by [screenHeight] screen: Chrome reports no hover in the gap beside a link.
    */
   @JvmStatic
-  fun itemUnderFinger(touched: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
+  @JvmOverloads
+  fun itemUnderFinger(
+    touched: AccessibilityNodeInfoCompat,
+    distancePx: Float = 0f,
+    screenWidth: Int = 0,
+    screenHeight: Int = 0,
+    lastHovered: AccessibilityNodeInfoCompat? = null,
+  ): AccessibilityNodeInfoCompat? {
     if (!hasStart || SystemClock.uptimeMillis() - startTimeMs > START_POINT_MS) {
+      LogUtils.d(TAG, "Empty hover: no finger position for the touch")
       return null
     }
     if (
@@ -105,8 +117,9 @@ object HoverlessWindows {
     ) {
       return null
     }
-    val window = AccessibilityNodeInfoUtils.getWindow(touched) ?: return null
-    if (window.type != AccessibilityWindowInfo.TYPE_APPLICATION) {
+    val window = AccessibilityNodeInfoUtils.getWindow(touched)
+    if (window == null || window.type != AccessibilityWindowInfo.TYPE_APPLICATION) {
+      LogUtils.d(TAG, "Empty hover: not in an app window (%s)", window)
       return null
     }
     val windowBounds = Rect().also(window::getBoundsInScreen)
@@ -116,13 +129,32 @@ object HoverlessWindows {
     if (!windowBounds.contains(x, y) || !coversMostOf(touchedBounds, windowBounds)) {
       return null
     }
-    val root = window.root ?: return null
+    val root = window.root
+    if (root == null) {
+      LogUtils.d(TAG, "Empty hover: the window has no root")
+    }
     // ChatGPT's answers are in a view that it reports as not visible, so a lookup from the window's
     // root doesn't reach them, and their hover goes to a focusable container in that view.
+    // A lookup from Chrome's window root doesn't reach its web page's nodes; one from the page's
+    // root, found from the node the app reported a hover for last, does.
+    val webRoot = lastHovered?.takeIf { it.windowId == touched.windowId }?.let(::webRootOf)
     val item =
-      KeyboardExploration.nodeUnder(root, startX, startY)?.takeIf { it != touched }
-        ?: KeyboardExploration.nodeUnder(touched, startX, startY)
+      webRoot?.let { KeyboardExploration.nodeUnder(it, startX, startY) }
+        ?: root?.let { KeyboardExploration.nodeUnder(it, startX, startY) }?.takeIf { it != touched }
+        ?: KeyboardExploration.nodeUnder(touched, startX, startY)?.takeIf { it != touched }
+        ?: lastHovered
+          ?.takeIf {
+            it.windowId == touched.windowId && startIsOn(it, distancePx, screenWidth, screenHeight)
+          }
+          ?.let { AccessibilityNodeInfoUtils.findFocusFromHover(it) }
+          ?.also {
+            LogUtils.d(TAG, "Empty hover: on the item hovered last, which the app doesn't report again")
+          }
+        ?: (webRoot ?: root)?.let {
+          nearestItemWithin(it, touched, windowBounds, distancePx, screenWidth, screenHeight)
+        }
     if (item == null || item == touched) {
+      LogUtils.d(TAG, "Empty hover: no item at %d, %d in the window's nodes", x, y)
       return null
     }
     // Gemini's chat has a status item, "Response completed", that an empty touch found this way. An
@@ -140,6 +172,172 @@ object HoverlessWindows {
     LogUtils.d(TAG, "Hover entered an empty container; the item at %d, %d is focused", x, y)
     return item
   }
+
+  /** Most parents read to find the root of a web page. */
+  private const val MAX_WEB_ROOT_LEVELS = 60
+
+  /** Returns the root of the web page that [node] is in, or null if it isn't in one. */
+  private fun webRootOf(node: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
+    var current: AccessibilityNodeInfoCompat? = node
+    for (level in 0 until MAX_WEB_ROOT_LEVELS) {
+      val checked = current ?: return null
+      if (Role.getRole(checked) == Role.ROLE_WEB_VIEW) {
+        return checked
+      }
+      current = checked.parent
+    }
+    return null
+  }
+
+  /** Most nodes read to find the nearest item beside the finger. */
+  private const val MAX_NEAREST_NODES = 300
+
+  /**
+   * Returns the item nearest the finger's start position within [distancePx] of it, under [root]:
+   * one that touch exploration focuses, not [touched] and not covering most of [windowBounds]. Only
+   * nodes whose bounds reach within [distancePx] of the position are read.
+   */
+  private fun nearestItemWithin(
+    root: AccessibilityNodeInfoCompat,
+    touched: AccessibilityNodeInfoCompat,
+    windowBounds: Rect,
+    distancePx: Float,
+    screenWidth: Int,
+    screenHeight: Int,
+  ): AccessibilityNodeInfoCompat? {
+    if (distancePx <= 0f) {
+      return null
+    }
+    val reach =
+      Rect(
+        (startX - distancePx).toInt(),
+        (startY - distancePx).toInt(),
+        (startX + distancePx).toInt() + 1,
+        (startY + distancePx).toInt() + 1,
+      )
+    var best: AccessibilityNodeInfoCompat? = null
+    var bestDistance = Float.MAX_VALUE
+    var nodesLeft = MAX_NEAREST_NODES
+    val bounds = Rect()
+    val pending = ArrayDeque<Pair<AccessibilityNodeInfoCompat, Int>>()
+    pending.add(root to 0)
+    while (pending.isNotEmpty() && nodesLeft-- > 0) {
+      val (node, depth) = pending.removeFirst()
+      if (!node.isVisibleToUser) {
+        continue
+      }
+      node.getBoundsInScreen(bounds)
+      if (!Rect.intersects(bounds, reach)) {
+        continue
+      }
+      if (
+        node != touched &&
+          !coversMostOf(bounds, windowBounds) &&
+          SingleTapZone.contains(bounds, startX, startY, distancePx, screenWidth, screenHeight) &&
+          AccessibilityNodeInfoUtils.FILTER_SHOULD_FOCUS_EXCEPT_WEB_VIEW.accept(node)
+      ) {
+        val dx = maxOf(bounds.left - startX, 0f, startX - bounds.right)
+        val dy = maxOf(bounds.top - startY, 0f, startY - bounds.bottom)
+        val distance = Math.hypot(dx.toDouble(), dy.toDouble()).toFloat()
+        // A deeper item at the same distance, such as a link in its heading, is the one touched.
+        if (distance <= bestDistance) {
+          best = node
+          bestDistance = distance
+        }
+      }
+      if (depth < MAX_NEAREST_DEPTH) {
+        for (i in 0 until node.childCount) {
+          node.getChild(i)?.let { pending.add(it to depth + 1) }
+        }
+      }
+    }
+    if (best != null) {
+      LogUtils.d(TAG, "Empty hover: the item %.0f px from %.0f, %.0f is focused", bestDistance, startX, startY)
+    }
+    return best
+  }
+
+  private const val MAX_NEAREST_DEPTH = 40
+
+  /**
+   * Whether [touched] is an empty container covering most of an app window, with no label or
+   * action of its own. Chrome reports a hover for its window's root view as touch exploration
+   * starts, before its web view takes the hover, and again at times while the finger rests on a
+   * link.
+   */
+  @JvmStatic
+  fun isEmptyWindowCover(touched: AccessibilityNodeInfoCompat): Boolean {
+    if (
+      !TextUtils.isEmpty(touched.text) ||
+        !TextUtils.isEmpty(touched.contentDescription) ||
+        touched.isClickable ||
+        touched.isLongClickable ||
+        touched.isScreenReaderFocusable
+    ) {
+      return false
+    }
+    val window = AccessibilityNodeInfoUtils.getWindow(touched) ?: return false
+    if (window.type != AccessibilityWindowInfo.TYPE_APPLICATION) {
+      return false
+    }
+    val windowBounds = Rect().also(window::getBoundsInScreen)
+    return coversMostOf(Rect().also(touched::getBoundsInScreen), windowBounds)
+  }
+
+  /**
+   * Whether the finger was on [node] as touch exploration of the touch started, or within
+   * [distancePx] of it as [SingleTapZone] counts it on a [screenWidth] by [screenHeight] screen,
+   * and [node] is still shown there. The finger is on [node] also inside a parent that only wraps
+   * it: one with no other child or with the same label, such as a heading around its link, which
+   * is wider than the link's text and which Chrome's hit test takes for the link.
+   */
+  @JvmStatic
+  fun startIsOn(
+    node: AccessibilityNodeInfoCompat,
+    distancePx: Float,
+    screenWidth: Int,
+    screenHeight: Int,
+  ): Boolean {
+    if (!hasStart || SystemClock.uptimeMillis() - startTimeMs > START_POINT_MS) {
+      return false
+    }
+    if (!node.refresh() || !node.isVisibleToUser) {
+      return false
+    }
+    val x = startX.toInt()
+    val y = startY.toInt()
+    val bounds = Rect()
+    node.getBoundsInScreen(bounds)
+    if (SingleTapZone.contains(bounds, startX, startY, distancePx, screenWidth, screenHeight)) {
+      return true
+    }
+    val window = AccessibilityNodeInfoUtils.getWindow(node) ?: return false
+    val windowBounds = Rect().also(window::getBoundsInScreen)
+    val label = labelOf(node)
+    var child = node
+    for (level in 0 until MAX_WRAPPER_LEVELS) {
+      val parent = child.parent ?: return false
+      val wraps = parent.childCount == 1 || (label != null && label == labelOf(parent))
+      parent.getBoundsInScreen(bounds)
+      if (!wraps || coversMostOf(bounds, windowBounds)) {
+        return false
+      }
+      if (SingleTapZone.contains(bounds, startX, startY, distancePx, screenWidth, screenHeight)) {
+        LogUtils.d(TAG, "Touch at %d, %d on a parent that wraps the item hovered last", x, y)
+        return true
+      }
+      child = parent
+    }
+    return false
+  }
+
+  /** How many parents up a node that only wraps the item hovered last is looked for. */
+  private const val MAX_WRAPPER_LEVELS = 2
+
+  private fun labelOf(node: AccessibilityNodeInfoCompat): String? =
+    (node.contentDescription?.takeIf { it.isNotEmpty() } ?: node.text?.takeIf { it.isNotEmpty() })
+      ?.toString()
+      ?.trim()
 
   /**
    * Returns the item to focus in place of [focusable], which touch exploration found under the

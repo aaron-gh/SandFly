@@ -23,9 +23,11 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
 import android.os.SystemClock;
+import android.util.DisplayMetrics;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.HomeScreenPages;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.TouchExplorationAction;
 import io.github.aaron_gh.sandfly.screenreader.gesture.HoverlessWindows;
@@ -35,7 +37,9 @@ import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.WeakReferenceHandler;
+import io.github.aaron_gh.sandfly.utils.gestures.GestureUtils;
 import io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
@@ -72,7 +76,8 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
   private static final int EVENT_MASK =
       AccessibilityEvent.TYPE_TOUCH_INTERACTION_START
           | AccessibilityEvent.TYPE_TOUCH_INTERACTION_END
-          | AccessibilityEvent.TYPE_VIEW_HOVER_ENTER;
+          | AccessibilityEvent.TYPE_VIEW_HOVER_ENTER
+          | AccessibilityEvent.TYPE_VIEW_HOVER_EXIT;
 
   private final InputModeTracker inputModeTracker;
   private final Context context;
@@ -85,6 +90,23 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
    * See {@link HoverlessWindows}.
    */
   private @Nullable AccessibilityNodeInfoCompat emptyTouchedNode;
+
+  /**
+   * The source of the last hover that found an item to focus, kept across touches. Chrome reports
+   * no hover for the node it reported last, so a touch on that node again reaches only its
+   * window's root view.
+   */
+  private @Nullable AccessibilityNodeInfoCompat lastItemHover;
+
+  // Whether a hover of the current touch found an item to focus.
+  private boolean itemHoveredThisTouch;
+
+  /**
+   * The item that the current touch's empty touch action focused, found by SandFly. Focusing it
+   * again clears Chrome's record of the node hovered last, so Chrome then reports a hover for it,
+   * which is passed over.
+   */
+  private @Nullable AccessibilityNodeInfoCompat emptyTouchFocused;
 
   /**
    * How late a hover must be to be set aside rather than handled. Normal exploring keeps up, so it
@@ -153,6 +175,7 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
           result = handleTouchInteractionEndEvent(eventId);
         }
       }
+      case AccessibilityEvent.TYPE_VIEW_HOVER_EXIT -> result = handleHoverExitEvent(event, eventId);
       default -> {
         long startMs = SystemClock.uptimeMillis();
         if (startMs - event.getEventTime() > LATE_HOVER_MS) {
@@ -216,6 +239,8 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
     // Android sends a touch's end before the next touch starts, so a passed-over end can't be due.
     touchEndedEarly = false;
     pendingHover = null;
+    itemHoveredThisTouch = false;
+    emptyTouchFocused = null;
     postDelayHandler.executePendingTouchEndAction();
     setLastTouchedNode(/*touchedNode= */ null);
     postDelayHandler.cancelPendingEmptyTouchAction(/* dispatchPendingActionImmediately= */ false);
@@ -300,6 +325,14 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
       }
     }
     final AccessibilityNodeInfoCompat touchedFocusableNode = focusableNode;
+    if (touchedFocusableNode != null && touchedFocusableNode.equals(emptyTouchFocused)) {
+      // Already focused and spoken for this touch; see emptyTouchFocused.
+      emptyTouchFocused = null;
+      lastItemHover = touchedNode;
+      itemHoveredThisTouch = true;
+      postDelayHandler.cancelPendingEmptyTouchAction(/* dispatchPendingActionImmediately= */ false);
+      return false;
+    }
     LogUtils.v(
         TAG,
         "handleHoverEnterEvent: touchedNode=%s, touchedFocusableNode=%s",
@@ -327,10 +360,17 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
       // REFERTO. If no focusable node is being touched, don't dispatch empty touch
       // event immediately. Instead, we post delay to dispatch it. If we receive hover enter event
       // from other node before timeout, we cancel this post-delayed action.
-      postDelayHandler.postDelayEmptyTouchAction(eventId);
+      // Chrome's hover of the web item under the finger comes up to 75 ms after its root view's.
+      postDelayHandler.postDelayEmptyTouchAction(
+          eventId,
+          HoverlessWindows.isEmptyWindowCover(touchedNode)
+              ? PostDelayHandler.WINDOW_COVER_TOUCH_DELAY_MS
+              : PostDelayHandler.EMPTY_TOUCH_AREA_DELAY_MS);
       emptyTouchedNode = touchedNode;
     } else {
       postDelayHandler.cancelPendingEmptyTouchAction(/* dispatchPendingActionImmediately= */ false);
+      lastItemHover = touchedNode;
+      itemHoveredThisTouch = true;
       LogUtils.v(
           TAG, "handleHoverEnterEvent: HOVER_ENTER, touchedFocusableNode=%s", touchedFocusableNode);
       return dispatchTouchExplorationAction(
@@ -338,6 +378,63 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
           eventId);
     }
     return false;
+  }
+
+  /**
+   * Handles a hover leaving the empty container whose empty touch action is pending. When that
+   * container covers its app window, a view inside it took the hover, and the app reports a hover
+   * for the item under the finger after it. Chrome doesn't when the item is the node it reported
+   * last: when the hover leaves the root view again during a touch on an item, the finger is still
+   * on that item.
+   *
+   * @return {@code true} if any accessibility action is successfully performed.
+   */
+  private boolean handleHoverExitEvent(AccessibilityEvent event, EventId eventId) {
+    @Nullable AccessibilityNodeInfoCompat empty = emptyTouchedNode;
+    @Nullable AccessibilityNodeInfoCompat item = lastItemHover;
+    if (empty == null
+        || item == null
+        || !postDelayHandler.hasPendingEmptyTouchAction()
+        || item.getWindowId() != empty.getWindowId()
+        || !empty.equals(AccessibilityNodeInfoUtils.toCompat(event.getSource()))
+        || !HoverlessWindows.isEmptyWindowCover(empty)) {
+      return false;
+    }
+    if (itemHoveredThisTouch) {
+      // The finger rests on the item the touch is on; nothing changed.
+      LogUtils.d(TAG, "Hover left the window's root view again: the finger is on the item");
+      postDelayHandler.cancelPendingEmptyTouchAction(/* dispatchPendingActionImmediately= */ false);
+      setLastTouchedNode(item);
+    }
+    // At the start of a touch, the app's hover of the item under the finger can still come: Chrome
+    // finds it 15 to 75 ms after its root view's hover. The empty touch action waits for it.
+    return false;
+  }
+
+  /** The item under the finger, or within the Single-tap distance of it, for an empty hover. */
+  private @Nullable AccessibilityNodeInfoCompat itemUnderFinger(
+      AccessibilityNodeInfoCompat touched) {
+    DisplayMetrics metrics = context.getResources().getDisplayMetrics();
+    return HoverlessWindows.itemUnderFinger(
+        touched,
+        singleTapDistancePx(metrics),
+        metrics.widthPixels,
+        metrics.heightPixels,
+        lastItemHover);
+  }
+
+  /**
+   * The Single-tap distance in pixels: a touch that finds nothing this close to the item touched
+   * last is taken for one on it.
+   */
+  private float singleTapDistancePx(DisplayMetrics metrics) {
+    int tenthsOfCm =
+        SharedPreferencesUtils.getIntFromStringPref(
+            SharedPreferencesUtils.getSharedPreferences(context),
+            context.getResources(),
+            R.string.pref_single_tap_distance_key,
+            R.string.pref_single_tap_distance_default);
+    return metrics.ydpi / GestureUtils.CM_PER_INCH * tenthsOfCm / 10f;
   }
 
   /**
@@ -349,8 +446,9 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
     @Nullable AccessibilityNodeInfoCompat touched = emptyTouchedNode;
     emptyTouchedNode = null;
     @Nullable AccessibilityNodeInfoCompat item =
-        touched == null ? null : HoverlessWindows.itemUnderFinger(touched);
+        touched == null ? null : itemUnderFinger(touched);
     LogUtils.v(TAG, "dispatchEmptyTouchAction: HOVER_ENTER, touchedFocusableNode=%s", item);
+    emptyTouchFocused = item;
     if (dispatchTouchExplorationAction(
             new TouchExplorationAction(TouchExplorationAction.HOVER_ENTER, item), eventId)
         && item != null) {
@@ -387,6 +485,9 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
     // after its containers' on a fast phone, with room for slower phones, and short enough that
     // empty space answers almost as fast as an item.
     private static final int EMPTY_TOUCH_AREA_DELAY_MS = 40;
+    // For a hover of a window's empty root view, after which Chrome reports the web item under the
+    // finger up to 75 ms later.
+    private static final int WINDOW_COVER_TOUCH_DELAY_MS = 100;
     private static final int TOUCH_END_DELAY_MS = 70;
 
     private static final int MSG_EMPTY_TOUCH_ACTION = 0;
@@ -411,8 +512,12 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
       }
     }
 
-    void postDelayEmptyTouchAction(EventId eventId) {
-      sendMessageDelayed(obtainMessage(MSG_EMPTY_TOUCH_ACTION, eventId), EMPTY_TOUCH_AREA_DELAY_MS);
+    void postDelayEmptyTouchAction(EventId eventId, int delayMs) {
+      sendMessageDelayed(obtainMessage(MSG_EMPTY_TOUCH_ACTION, eventId), delayMs);
+    }
+
+    boolean hasPendingEmptyTouchAction() {
+      return hasMessages(MSG_EMPTY_TOUCH_ACTION);
     }
 
     void cancelPendingEmptyTouchAction(boolean dispatchPendingActionImmediately) {
