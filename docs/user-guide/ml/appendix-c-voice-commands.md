@@ -16,7 +16,7 @@
 
 ഇനി റീഡിംഗ് കൺട്രോളുകൾ. "**Characters** navigation", "navigation by characters", "characters granularity", അല്ലെങ്കിൽ "read by characters", **Characters** റീഡിംഗ് കൺട്രോൾ തിരഞ്ഞെടുക്കും. അതേ മാതൃകയിൽ "**Words** navigation", **Words** റീഡിംഗ് കൺട്രോൾ തിരഞ്ഞെടുക്കും, "**Lines** navigation", **Lines**-ഉം, "**Paragraphs** navigation", **Paragraphs**-ഉം, "**Headings** navigation", **Headings**-ഉം, "**Controls** navigation", **Controls**-ഉം, "**Landmarks** navigation", **Landmarks**-ഉം, "**Windows** navigation", **Windows**-ഉം. "**Default navigation**", അല്ലെങ്കിൽ "navigation by default", "default granularity", അല്ലെങ്കിൽ "read by default", **Default navigation** തിരഞ്ഞെടുക്കും.
 
-ഓരോന്നിനും ഈ നാല് രൂപങ്ങളും ഒരുപോലെ പ്രവർത്തിക്കും, അതുകൊണ്ട് നിങ്ങൾക്ക് ഏറ്റവും എളുപ്പമുള്ളത് പറയുക. ഉദാഹരണത്തിന് വാക്കുകൾ കൊണ്ട് വായിക്കാൻ "read by words" എന്ന് പറഞ്ഞാൽ മതി.
+ഓരോന്നിനും ഈ 4 രൂപങ്ങളും ഒരുപോലെ പ്രവർത്തിക്കും, അതുകൊണ്ട് നിങ്ങൾക്ക് ഏറ്റവും എളുപ്പമുള്ളത് പറയുക. ഉദാഹരണത്തിന് വാക്കുകൾ കൊണ്ട് വായിക്കാൻ "read by words" എന്ന് പറഞ്ഞാൽ മതി.
 
 ### വായന {#appendix-voice-commands-reading}
 
@@ -30,7 +30,7 @@
 
 ### ഒരു ടെക്സ്റ്റ് ഫീൽഡിലെ ടെക്സ്റ്റ് {#appendix-voice-commands-text}
 
-ഇനി ഒരു ടെക്സ്റ്റ് ഫീൽഡിലെ ടെക്സ്റ്റ്. ഈ ഫ്രെയ്സുകൾ ഇൻപുട്ട് ഫോക്കസ് ഉള്ള ടെക്സ്റ്റ് ഫീൽഡിന്റെ ടെക്സ്റ്റിൽ പ്രവർത്തിക്കും. UNITS എന്നത് ഒരു സംഖ്യയും "characters", "words", "sentences", "lines", അല്ലെങ്കിൽ "paragraphs" എന്നിവയും ചേർന്നതാണ്, "3 words" അല്ലെങ്കിൽ "five words" പോലെ, അല്ലെങ്കിൽ അവയിൽ ഒന്ന് മാത്രം, "word" പോലെ. സംഖ്യ 1 മുതൽ 20 വരെ വാക്കുകളിൽ ആകാം, അല്ലെങ്കിൽ അക്കങ്ങളിൽ. "Character", "letter", "letters" എന്നിവയും പ്രവർത്തിക്കും. UNIT എന്നത് "word", "sentence", "line", "paragraph", അല്ലെങ്കിൽ "text"; "field", "text field", "document" എന്നിവയും ടെക്സ്റ്റ് തന്നെ.
+ഇനി ഒരു ടെക്സ്റ്റ് ഫീൽഡിലെ ടെക്സ്റ്റ്. ഈ ഫ്രെയ്സുകൾ ഇൻപുട്ട് ഫോക്കസ് ഉള്ള ടെക്സ്റ്റ് ഫീൽഡിന്റെ ടെക്സ്റ്റിൽ പ്രവർത്തിക്കും. UNITS എന്നത് ഒരു സംഖ്യയും "characters", "words", "sentences", "lines", അല്ലെങ്കിൽ "paragraphs" എന്നിവയും ചേർന്നതാണ്, "3 words" അല്ലെങ്കിൽ "five words" പോലെ, അല്ലെങ്കിൽ അവയിൽ 1 മാത്രം, "word" പോലെ. സംഖ്യ 1 മുതൽ 20 വരെ വാക്കുകളിൽ ആകാം, അല്ലെങ്കിൽ അക്കങ്ങളിൽ. "Character", "letter", "letters" എന്നിവയും പ്രവർത്തിക്കും. UNIT എന്നത് "word", "sentence", "line", "paragraph", അല്ലെങ്കിൽ "text"; "field", "text field", "document" എന്നിവയും ടെക്സ്റ്റ് തന്നെ.
 
 "(To) (the) next UNITS", അല്ലെങ്കിൽ "right (by) UNITS" അല്ലെങ്കിൽ "forward (by) UNITS", കഴ്സർ യൂണിറ്റുകൾക്ക് മുൻപോട്ട് നീക്കും. "(To) (the) previous UNITS", "(the) last UNITS", "left (by) UNITS", "back (by) UNITS", അല്ലെങ്കിൽ "backward (by) UNITS", കഴ്സർ പിന്നോട്ട് നീക്കും.
 
@@ -48,13 +48,13 @@
 
 ഇനി സിസ്റ്റം. "home" അല്ലെങ്കിൽ "desktop" ഉള്ള ഒരു ഫ്രെയ്സ് ഹോം സ്ക്രീനിലേക്ക് പോകും. "**Back**", അല്ലെങ്കിൽ "go back", പിന്നോട്ട് പോകും. "notification" അല്ലെങ്കിൽ "notifications" ഉള്ള ഒരു ഫ്രെയ്സ് നോട്ടിഫിക്കേഷനുകൾ തുറക്കും. "**Quick Settings**", അല്ലെങ്കിൽ "quick setting", ക്വിക്ക് സെറ്റിംഗ്സ് തുറക്കും.
 
-"apps" ഉള്ള ഒരു ഫ്രെയ്സ്, "recent" അല്ലെങ്കിൽ "recents" ഇല്ലാതെ, അത് പിന്തുണയ്ക്കുന്ന ഡിവൈസുകളിൽ എല്ലാ ആപ്പുകളും തുറക്കും. "**Recent apps**", അല്ലെങ്കിൽ "overview", "recent", "recents" എന്നിവയിൽ ഒന്ന് ഉള്ള ഫ്രെയ്സ്, റീസെന്റ് ആപ്പുകൾ തുറക്കും. "assistant" ഉള്ള ഒരു ഫ്രെയ്സ് ഡിവൈസിന്റെ വോയ്സ് അസിസ്റ്റന്റ് തുറക്കും.
+"apps" ഉള്ള ഒരു ഫ്രെയ്സ്, "recent" അല്ലെങ്കിൽ "recents" ഇല്ലാതെ, അത് പിന്തുണയ്ക്കുന്ന ഡിവൈസുകളിൽ എല്ലാ ആപ്പുകളും തുറക്കും. "**Recent apps**", അല്ലെങ്കിൽ "overview", "recent", "recents" എന്നിവയിൽ 1 ഉള്ള ഫ്രെയ്സ്, റീസെന്റ് ആപ്പുകൾ തുറക്കും. "assistant" ഉള്ള ഒരു ഫ്രെയ്സ് ഡിവൈസിന്റെ വോയ്സ് അസിസ്റ്റന്റ് തുറക്കും.
 
 ### SandFly {#appendix-voice-commands-sandfly}
 
 ഇനി സാൻഫ്ലൈ. "**SandFly settings**", "**SandFly** setting", "TalkBack **settings**", അല്ലെങ്കിൽ "TalkBack setting", സാൻഫ്ലൈ സെറ്റിംഗ്സ് തുറക്കും. "**Hide screen**", അല്ലെങ്കിൽ "dim" അല്ലെങ്കിൽ "darken" ഉള്ള ഒരു ഫ്രെയ്സ് സ്ക്രീൻ മറയ്ക്കും. "Show screen", "brighten screen", "restore screen", അല്ലെങ്കിൽ "cancel hide screen" സ്ക്രീൻ വീണ്ടും കാണിക്കും.
 
-"**Label** TEXT" ഫോക്കസ് ഉള്ള ഇനത്തിന് കസ്റ്റം ലേബൽ നൽകും; സാൻഫ്ലൈ "**Label** saved" എന്ന് പറയും. "help" ഉള്ള ഒരു ഫ്രെയ്സ്, അല്ലെങ്കിൽ "what" എന്നും "say" എന്നും ഉള്ളത്, "What can I say" പോലെ, **Voice command overview** തുറക്കും. "**Cancel**", "never mind", "nevermind", "shut up", അല്ലെങ്കിൽ "stop", "quit", "quiet", "pause" എന്നിവയിൽ ഒന്ന് ഉള്ള ഫ്രെയ്സ്, നടക്കുന്ന വോയ്സ് കമാൻഡ് നിർത്തും.
+"**Label** TEXT" ഫോക്കസ് ഉള്ള ഇനത്തിന് കസ്റ്റം ലേബൽ നൽകും; സാൻഫ്ലൈ "**Label** saved" എന്ന് പറയും. "help" ഉള്ള ഒരു ഫ്രെയ്സ്, അല്ലെങ്കിൽ "what" എന്നും "say" എന്നും ഉള്ളത്, "What can I say" പോലെ, **Voice command overview** തുറക്കും. "**Cancel**", "never mind", "nevermind", "shut up", അല്ലെങ്കിൽ "stop", "quit", "quiet", "pause" എന്നിവയിൽ 1 ഉള്ള ഫ്രെയ്സ്, നടക്കുന്ന വോയ്സ് കമാൻഡ് നിർത്തും.
 
 ### ആപ്പുകൾ, ഇനങ്ങൾ, കമാൻഡുകൾ {#appendix-voice-commands-apps}
 
