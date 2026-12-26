@@ -28,6 +28,15 @@
         <ignore regexp="title_pref_shortcut_3finger_4tap" />
         <ignore regexp="title_pref_multi_tap_timeout" />
         <ignore regexp="value_multi_tap_timeout_100ms" />
+        <!-- Names for the web landmarks browsers name with an untranslated token. -->
+        <ignore regexp="value_main_content" />
+        <ignore regexp="value_navigation" />
+        <ignore regexp="value_search" />
+        <ignore regexp="value_form" />
+        <ignore regexp="value_banner" />
+        <ignore regexp="value_content_information" />
+        <ignore regexp="value_complementary" />
+        <ignore regexp="value_article" />
         <ignore regexp="value_multi_tap_timeout_150ms" />
         <ignore regexp="value_multi_tap_timeout_200ms" />
         <ignore regexp="value_multi_tap_timeout_250ms" />

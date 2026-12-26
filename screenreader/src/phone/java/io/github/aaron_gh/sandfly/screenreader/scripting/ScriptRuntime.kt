@@ -1120,13 +1120,20 @@ class ScriptRuntime(
 
     /**
      * The permissions a script needs to run [macro] with sf.macros.run: reading the screen and
-     * acting on it, as its steps do, and those of the commands it runs and of opening apps.
+     * acting on it, as its steps do, reading the clipboard, and those of the commands it runs and
+     * of opening apps.
      */
     fun macroPermissions(macro: Macros.Macro): Set<ScriptPermission> {
       val needed = mutableSetOf<ScriptPermission>()
       fun test(condition: Macros.Condition?) {
         condition?.clauses?.forEach { clause ->
-          when (clause.test) {
+          when (val test = clause.test) {
+            // A test tells what the value has, as putting {clipboard} or {item} in a text does.
+            is Macros.ValueIs ->
+              when (test.name) {
+                Macros.RunValue.CLIPBOARD.key -> needed += CLIPBOARD
+                Macros.RunValue.ITEM.key -> needed += SCREEN
+              }
             is Macros.ItemOnScreen, is Macros.FocusedItem, is Macros.FocusInside, is Macros.AppInFront, Macros.KeyboardShown ->
               needed += SCREEN
             else -> {}

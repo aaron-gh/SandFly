@@ -166,12 +166,7 @@ internal class ResumableDownload(
     info.delete()
   }
 
-  private fun readInfo(): List<String>? =
-    try {
-      if (info.isFile && info.length() <= MAX_INFO_BYTES) info.readText().split('\n') else null
-    } catch (e: IOException) {
-      null
-    }
+  private fun readInfo(): List<String>? = readInfo(info)
 
   private fun writeInfo(validator: String) {
     try {
@@ -191,6 +186,17 @@ internal class ResumableDownload(
 
     /** What a part is a download of: the address and the asset size. */
     fun identity(url: String, size: Long): String = "$url $size".replace('\n', ' ')
+
+    /** What the part [part] is a download of, from its info, or null if it has no info. */
+    fun storedIdentity(part: File): String? =
+      readInfo(File(part.path + INFO_SUFFIX))?.getOrNull(0)
+
+    private fun readInfo(info: File): List<String>? =
+      try {
+        if (info.isFile && info.length() <= MAX_INFO_BYTES) info.readText().split('\n') else null
+      } catch (e: IOException) {
+        null
+      }
 
     /**
      * Returns the first byte and the whole size, or -1 when the server gives none, of a

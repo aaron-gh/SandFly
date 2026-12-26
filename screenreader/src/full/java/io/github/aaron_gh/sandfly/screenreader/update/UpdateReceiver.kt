@@ -20,7 +20,10 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 
-/** Receives taps on the update notification and status updates from the install session. */
+/**
+ * Receives taps on the update notification, status updates from the install session, and the
+ * update of this app.
+ */
 class UpdateReceiver : BroadcastReceiver() {
   override fun onReceive(context: Context, intent: Intent) {
     when (intent.action) {
@@ -35,6 +38,10 @@ class UpdateReceiver : BroadcastReceiver() {
           )
         }
       ACTION_INSTALL_STATUS -> Updater.onInstallStatus(context, intent)
+      Intent.ACTION_MY_PACKAGE_REPLACED -> {
+        val result = goAsync()
+        Updater.onPackageReplaced(context) { result.finish() }
+      }
     }
   }
 

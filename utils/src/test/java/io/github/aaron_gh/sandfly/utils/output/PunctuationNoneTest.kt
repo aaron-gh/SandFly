@@ -81,6 +81,9 @@ class PunctuationNoneTest {
   fun punctuationEndingAWord_staysForThePause() {
     assertNull(SpeechCleanupUtils.withPunctuationHidden("Hello, world. Who? Yes! a; b: c…"))
     assertNull(SpeechCleanupUtils.withPunctuationHidden("你好。再见"))
+    assertNull(SpeechCleanupUtils.withPunctuationHidden("वह घर गया। मैं यहाँ हूँ॥"))
+    assertNull(SpeechCleanupUtils.withPunctuationHidden("ہاں، وہ گھر گیا۔ کیوں؟"))
+    assertTrue(SpeechCleanupUtils.isHiddenAt("है ।", 3))
   }
 
   @Test

@@ -439,26 +439,26 @@ public final class BrailleImeGestureAction {
     return false;
   }
 
+  /**
+   * Returns the gesture with the stored id. An id that isn't a swipe is tried as a hold-and-swipe,
+   * so a failed parse is expected and not logged; only an id that is neither, nor unassigned, is.
+   * The map is built at each swipe, so logging each failed parse filled the log.
+   */
   @Nullable
   private static Gesture getGestureById(String id) {
-    Gesture gesture = null;
     try {
-      gesture = new Swipe(id);
+      return new Swipe(id);
     } catch (IllegalArgumentException e) {
-      BrailleImeLog.w(TAG, "Failed to create Swipe", e);
+      // Not a swipe.
     }
-    if (gesture == null) {
-      try {
-        gesture = new DotHoldSwipe(id);
-      } catch (IllegalArgumentException e) {
-        BrailleImeLog.w(TAG, "Failed to create DotHoldSwipe", e);
-      }
+    try {
+      return new DotHoldSwipe(id);
+    } catch (IllegalArgumentException e) {
+      // Not a hold-and-swipe.
     }
-    if (gesture == null) {
-      gesture = new UnassignedGesture();
-      if (gesture.getId().equals(id)) {
-        return gesture;
-      }
+    Gesture gesture = new UnassignedGesture();
+    if (!gesture.getId().equals(id)) {
+      BrailleImeLog.w(TAG, "Unknown gesture id: " + id);
     }
     return gesture;
   }

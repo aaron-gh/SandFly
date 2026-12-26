@@ -78,6 +78,32 @@ class SentenceStreamBufferTest {
   }
 
   @Test
+  fun hindiAndUrduSentencesComeAsTheyComplete() {
+    val hindi = SentenceStreamBuffer()
+    assertEquals(
+      listOf("यह एक सुंदर तस्वीर है।"),
+      hindi.append("यह एक सुंदर तस्वीर है। इसमें"),
+    )
+    assertEquals(listOf("इसमें दो लोग हैं।"), hindi.append(" दो लोग हैं। "))
+    assertEquals(
+      listOf("یہ ایک خوبصورت تصویر ہے۔", "کیا یہ ایک کتا ہے؟"),
+      SentenceStreamBuffer().append("یہ ایک خوبصورت تصویر ہے۔ کیا یہ ایک کتا ہے؟ "),
+    )
+  }
+
+  @Test
+  fun aShortHindiSentenceAndAVerseNumberJoinTheNext() {
+    assertEquals(
+      listOf("हाँ। यह एक कुत्ता है।"),
+      SentenceStreamBuffer().append("हाँ। यह एक कुत्ता है। "),
+    )
+    assertEquals(
+      listOf("पहला श्लोक यहाँ है ॥", "१ ॥ दूसरा श्लोक यहाँ है ॥"),
+      SentenceStreamBuffer().append("पहला श्लोक यहाँ है ॥ १ ॥ दूसरा श्लोक यहाँ है ॥ "),
+    )
+  }
+
+  @Test
   fun oneCharacterAtATimeGivesTheSameSentences() {
     val text =
       "A photo of a beach at sunset. Two people walk along the water, about 3.5 m apart! " +

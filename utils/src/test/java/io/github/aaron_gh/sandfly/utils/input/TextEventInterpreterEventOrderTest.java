@@ -189,4 +189,19 @@ public class TextEventInterpreterEventOrderTest {
     send(selection("cm", 1));
     assertEquals(List.of(TextEventInterpretation.SELECTION_MOVE_CURSOR_NO_SELECTION), sent);
   }
+
+  @Test
+  public void aCursorIndexOfOtherTextIsNotRead() {
+    // Google Calculator as 7, + and 8 are pressed.
+    for (String formula : List.of("7", "7+", "7+8")) {
+      time += 1000;
+      for (int cursor : new int[] {0, formula.length()}) {
+        AccessibilityEvent event = selection("Formula: " + formula, cursor);
+        event.setItemCount(formula.length());
+        send(event);
+      }
+    }
+    assertEquals(false, sent.contains(TextEventInterpretation.SELECTION_MOVE_CURSOR_NO_SELECTION));
+    assertEquals(false, sent.contains(TextEventInterpretation.SELECTION_MOVE_CURSOR_TO_BEGINNING));
+  }
 }
