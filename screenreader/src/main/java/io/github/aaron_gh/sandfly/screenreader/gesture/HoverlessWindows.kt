@@ -89,9 +89,11 @@ object HoverlessWindows {
    * Returns the item to focus for a hover entering [touched], which touch exploration found nothing
    * to focus for, or null. The item is the one at the finger's position as touch exploration
    * started, when [touched] is an empty container covering most of an app window. The container may
-   * be focusable, as long as it has nothing to speak. With nothing at that position, the nearest
-   * item within [distancePx] of it, as [SingleTapZone] counts it on a [screenWidth] by
-   * [screenHeight] screen: Chrome reports no hover for a touch in the gap beside a link.
+   * be focusable, as long as it has nothing to speak. With nothing at that position, the item for
+   * [lastHovered], the node the app reported a hover for last, if the position is on it or within
+   * [distancePx] of it as [startIsOn] counts it: Chrome reports no hover for the node it reported
+   * last. Otherwise the nearest item within [distancePx], as [SingleTapZone] counts it on a
+   * [screenWidth] by [screenHeight] screen: Chrome reports no hover in the gap beside a link.
    */
   @JvmStatic
   @JvmOverloads
@@ -100,6 +102,7 @@ object HoverlessWindows {
     distancePx: Float = 0f,
     screenWidth: Int = 0,
     screenHeight: Int = 0,
+    lastHovered: AccessibilityNodeInfoCompat? = null,
   ): AccessibilityNodeInfoCompat? {
     if (!hasStart || SystemClock.uptimeMillis() - startTimeMs > START_POINT_MS) {
       LogUtils.d(TAG, "Empty hover: no finger position for the touch")
@@ -129,14 +132,23 @@ object HoverlessWindows {
     val root = window.root
     if (root == null) {
       LogUtils.d(TAG, "Empty hover: the window has no root")
-      return null
     }
     // ChatGPT's answers are in a view that it reports as not visible, so a lookup from the window's
     // root doesn't reach them, and their hover goes to a focusable container in that view.
     val item =
-      KeyboardExploration.nodeUnder(root, startX, startY)?.takeIf { it != touched }
+      root?.let { KeyboardExploration.nodeUnder(it, startX, startY) }?.takeIf { it != touched }
         ?: KeyboardExploration.nodeUnder(touched, startX, startY)?.takeIf { it != touched }
-        ?: nearestItemWithin(root, touched, windowBounds, distancePx, screenWidth, screenHeight)
+        ?: lastHovered
+          ?.takeIf {
+            it.windowId == touched.windowId && startIsOn(it, distancePx, screenWidth, screenHeight)
+          }
+          ?.let { AccessibilityNodeInfoUtils.findFocusFromHover(it) }
+          ?.also {
+            LogUtils.d(TAG, "Empty hover: on the item hovered last, which the app doesn't report again")
+          }
+        ?: root?.let {
+          nearestItemWithin(it, touched, windowBounds, distancePx, screenWidth, screenHeight)
+        }
     if (item == null || item == touched) {
       LogUtils.d(TAG, "Empty hover: no item at %d, %d in the window's nodes", x, y)
       return null

@@ -344,7 +344,12 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
       // REFERTO. If no focusable node is being touched, don't dispatch empty touch
       // event immediately. Instead, we post delay to dispatch it. If we receive hover enter event
       // from other node before timeout, we cancel this post-delayed action.
-      postDelayHandler.postDelayEmptyTouchAction(eventId);
+      // Chrome's hover of the web item under the finger comes up to 75 ms after its root view's.
+      postDelayHandler.postDelayEmptyTouchAction(
+          eventId,
+          HoverlessWindows.isEmptyWindowCover(touchedNode)
+              ? PostDelayHandler.WINDOW_COVER_TOUCH_DELAY_MS
+              : PostDelayHandler.EMPTY_TOUCH_AREA_DELAY_MS);
       emptyTouchedNode = touchedNode;
     } else {
       postDelayHandler.cancelPendingEmptyTouchAction(/* dispatchPendingActionImmediately= */ false);
@@ -363,8 +368,8 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
    * Handles a hover leaving the empty container whose empty touch action is pending. When that
    * container covers its app window, a view inside it took the hover, and the app reports a hover
    * for the item under the finger after it. Chrome doesn't when the item is the node it reported
-   * last: the finger is then still on that node, or on it again in a new touch. A new touch that
-   * finds nothing within the Single-tap distance of that node is taken for one on it too.
+   * last: when the hover leaves the root view again during a touch on an item, the finger is still
+   * on that item.
    *
    * @return {@code true} if any accessibility action is successfully performed.
    */
@@ -384,16 +389,10 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
       LogUtils.d(TAG, "Hover left the window's root view again: the finger is on the item");
       postDelayHandler.cancelPendingEmptyTouchAction(/* dispatchPendingActionImmediately= */ false);
       setLastTouchedNode(item);
-      return false;
     }
-    DisplayMetrics metrics = context.getResources().getDisplayMetrics();
-    if (!HoverlessWindows.startIsOn(
-        item, singleTapDistancePx(metrics), metrics.widthPixels, metrics.heightPixels)) {
-      return false;
-    }
-    LogUtils.d(TAG, "Touch on the item hovered last, which the app reports no hover for");
-    postDelayHandler.cancelPendingEmptyTouchAction(/* dispatchPendingActionImmediately= */ false);
-    return handleTouchedNode(item, eventId);
+    // At the start of a touch, the app's hover of the item under the finger can still come: Chrome
+    // finds it 15 to 75 ms after its root view's hover. The empty touch action waits for it.
+    return false;
   }
 
   /** The item under the finger, or within the Single-tap distance of it, for an empty hover. */
@@ -401,7 +400,11 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
       AccessibilityNodeInfoCompat touched) {
     DisplayMetrics metrics = context.getResources().getDisplayMetrics();
     return HoverlessWindows.itemUnderFinger(
-        touched, singleTapDistancePx(metrics), metrics.widthPixels, metrics.heightPixels);
+        touched,
+        singleTapDistancePx(metrics),
+        metrics.widthPixels,
+        metrics.heightPixels,
+        lastItemHover);
   }
 
   /**
@@ -465,6 +468,9 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
     // after its containers' on a fast phone, with room for slower phones, and short enough that
     // empty space answers almost as fast as an item.
     private static final int EMPTY_TOUCH_AREA_DELAY_MS = 40;
+    // For a hover of a window's empty root view, after which Chrome reports the web item under the
+    // finger up to 75 ms later.
+    private static final int WINDOW_COVER_TOUCH_DELAY_MS = 100;
     private static final int TOUCH_END_DELAY_MS = 70;
 
     private static final int MSG_EMPTY_TOUCH_ACTION = 0;
@@ -489,8 +495,8 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
       }
     }
 
-    void postDelayEmptyTouchAction(EventId eventId) {
-      sendMessageDelayed(obtainMessage(MSG_EMPTY_TOUCH_ACTION, eventId), EMPTY_TOUCH_AREA_DELAY_MS);
+    void postDelayEmptyTouchAction(EventId eventId, int delayMs) {
+      sendMessageDelayed(obtainMessage(MSG_EMPTY_TOUCH_ACTION, eventId), delayMs);
     }
 
     boolean hasPendingEmptyTouchAction() {

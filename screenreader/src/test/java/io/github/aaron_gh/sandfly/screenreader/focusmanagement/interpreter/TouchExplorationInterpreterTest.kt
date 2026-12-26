@@ -140,6 +140,29 @@ class TouchExplorationInterpreterTest {
   }
 
   @Test
+  fun theAppsLateHoverOfAnotherItemWins() {
+    touchLinkThenLift()
+    actions.clear()
+    val text =
+      node(Rect(100, 1220, 900, 1400)).apply {
+        text = "If you've developed a new game"
+        isFocusable = true
+      }
+    shadowOf(root).addChild(text)
+
+    // Near the link, but Chrome finds the text under the finger 50 ms after its root view's hover.
+    send(AccessibilityEvent.TYPE_TOUCH_INTERACTION_START)
+    HoverlessWindows.onTouchExplorationRequested(500f, LINK.bottom + 25f)
+    send(AccessibilityEvent.TYPE_VIEW_HOVER_ENTER, root)
+    send(AccessibilityEvent.TYPE_VIEW_HOVER_EXIT, root)
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50))
+    send(AccessibilityEvent.TYPE_VIEW_HOVER_ENTER, text)
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
+
+    assertEquals(listOf(AccessibilityNodeInfoCompat.wrap(text)), hovers())
+  }
+
+  @Test
   fun aFirstTouchJustBesideALinkTouchesTheLink() {
     // Chrome reports no item in the gap beside a link; the nearest item within the Single-tap
     // distance is touched.
