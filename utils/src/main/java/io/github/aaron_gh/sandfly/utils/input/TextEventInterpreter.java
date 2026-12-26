@@ -638,6 +638,12 @@ public class TextEventInterpreter {
         mHistory.setLastFromIndex(fromIndex);
         mHistory.setLastToIndex(toIndex);
         return interpretation;
+      } else if (count > 0 && count < textLength) {
+        // The event counts fewer characters than its text has, so the indices are of other text.
+        // Google Calculator counts "7+8" and sends the text "Formula: 7+8".
+        mHistory.setLastFromIndex(fromIndex);
+        mHistory.setLastToIndex(toIndex);
+        return interpretation.setInvalid("The indices are not of the event's text.");
       } else if (fromIndex == 0
           && toIndex == 0
           && previousCursorPos == 0
