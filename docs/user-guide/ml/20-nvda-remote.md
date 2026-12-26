@@ -71,7 +71,23 @@ NVDA-യ്ക്ക് ഇവ പ്രവർത്തിപ്പിക്ക�
 
 ### ഈ ഫോൺ കമ്പ്യൂട്ടർ നിയന്ത്രിക്കുന്നു {#nvda-remote-controls}
 
-**അടുത്ത ഇനം**, Down Arrow അയക്കും. **മുമ്പത്തെ ഇനം**, Up Arrow. **നാവിഗേഷൻ ക്രമീകരണം അനുസരിച്ച് അടുത്തത്**, Right Arrow. **നാവിഗേഷൻ ക്രമീകരണം അനുസരിച്ച് മുമ്പത്തേത്**, Left Arrow. **അടുത്ത കണ്ടെയ്‌നർ**, **ടാബ്**. **മുമ്പത്തെ കണ്ടെയ്‌നർ**, Shift+**ടാബ്**. **സജീവമാക്കുക**, Enter. **സ്‌പർശിച്ച് പിടിക്കുക**, Applications കീ. **മടങ്ങുക**, Escape. **ഹോം**, **Windows** കീ. **മുമ്പിലേക്ക് സ്‌ക്രോൾ ചെയ്യുക**, **പേജ്** Down. **പുറകിലേക്ക് സ്‌ക്രോൾ ചെയ്യുക**, **പേജ്** Up. **സ്‌ക്രീനിലെ ആദ്യ ഇനത്തിൽ ഫോക്കസ് ചെയ്യുക**, **കൺട്രോൾ**+**ഹോം**. **സ്‌ക്രീനിലെ അവസാന ഇനത്തിൽ ഫോക്കസ് ചെയ്യുക**, **കൺട്രോൾ**+**എൻഡ്**. **സംഭാഷണം തൽക്കാലം നിർത്തുക അല്ലെങ്കിൽ പുനരാരംഭിക്കുക**, **കൺട്രോൾ**.
+| കമാൻഡ് | കീകൾ |
+| --- | --- |
+| Next item | Down Arrow അയക്കും. |
+| Previous item | Up Arrow. |
+| Next by navigation setting | Right Arrow. |
+| Previous by navigation setting | Left Arrow. |
+| Next container | **ടാബ്**. |
+| Previous container | Shift+**ടാബ്**. |
+| Activate | Enter. |
+| Touch and hold | Applications കീ. |
+| Back | Escape. |
+| Home | **Windows** കീ. |
+| Scroll forward | **പേജ്** Down. |
+| Scroll back | **പേജ്** Up. |
+| Focus on first item on screen | **കൺട്രോൾ**+**ഹോം**. |
+| Focus on last item on screen | **കൺട്രോൾ**+**എൻഡ്**. |
+| Pause or resume speech | **കൺട്രോൾ**. |
 
 മറ്റ് കമാൻഡുകൾ ഫോണിൽ പ്രവർത്തിക്കും, സ്ക്രിപ്റ്റുകളും മാക്രോകളും പ്രവർത്തിപ്പിക്കുന്ന കമാൻഡുകളും ഫോണിൽ തന്നെ.
 
