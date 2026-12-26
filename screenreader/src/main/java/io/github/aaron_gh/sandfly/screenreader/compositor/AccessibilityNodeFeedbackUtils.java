@@ -355,6 +355,7 @@ public class AccessibilityNodeFeedbackUtils {
           .put("form", R.string.value_form)
           .put("banner", R.string.value_banner)
           .put("contentinfo", R.string.value_content_information)
+          .put("content information", R.string.value_content_information)
           .put("complementary", R.string.value_complementary)
           .put("article", R.string.value_article)
           .build();
