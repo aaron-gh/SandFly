@@ -4493,7 +4493,14 @@ public class FocusProcessorForLogicalNavigation {
       TraversalStrategy traversalStrategy,
       EventId eventId) {
     @Nullable BrowseBuffer browseBuffer = BrowseBuffers.bufferFor(webPivot);
-    if (browseBuffer != null && browseBuffer.getComplete()) {
+    boolean backward =
+        TraversalStrategyUtils.getLogicalDirection(
+                navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service))
+            == TraversalStrategy.SEARCH_FOCUS_BACKWARD;
+    // A buffer read in part has all of the page's start: back from there leaves the page too.
+    if (browseBuffer != null
+        && browseBuffer.getSize() > 0
+        && (browseBuffer.getComplete() || backward)) {
       // The browse buffer found no item past the pivot: the move leaves the page, without asking
       // the page for one.
       if (focusLastWebItem(webPivot, navigationAction, eventId)) {
@@ -4656,7 +4663,12 @@ public class FocusProcessorForLogicalNavigation {
             buffer.next(from, forward, i -> BrowseBuffers.accepts(buffer, i, from, targetType));
       }
     }
-    if (index < 0 && !buffer.getComplete()) {
+    boolean backward =
+        !jump
+            && TraversalStrategyUtils.getLogicalDirection(
+                    navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service))
+                == TraversalStrategy.SEARCH_FOCUS_BACKWARD;
+    if (index < 0 && !buffer.getComplete() && !backward) {
       // Only the start of the page is read yet: the usual navigation finds what is further on.
       LogUtils.d(TAG, "Browse buffer: no item there in the part read yet");
       return false;
@@ -4748,9 +4760,13 @@ public class FocusProcessorForLogicalNavigation {
       NavigationAction navigationAction,
       Filter<AccessibilityNodeInfoCompat> nodeFilter,
       TraversalStrategy traversalStrategy) {
-    AccessibilityNodeInfoCompat webContainer = webPivot;
-    if (Role.getRole(webPivot) != Role.ROLE_WEB_VIEW) {
-      webContainer = WebInterfaceUtils.ascendToWebView(webPivot);
+    // From the outermost WebView: the page's document inside it is a stop of its own otherwise.
+    @Nullable AccessibilityNodeInfoCompat webContainer = BrowseBuffers.pageOf(webPivot);
+    if (webContainer == null) {
+      webContainer =
+          Role.getRole(webPivot) == Role.ROLE_WEB_VIEW
+              ? webPivot
+              : WebInterfaceUtils.ascendToWebView(webPivot);
     }
     if (webContainer == null) {
       return NavigationResult.create(NavigationResult.Type.EMPTY);
@@ -5745,6 +5761,36 @@ public class FocusProcessorForLogicalNavigation {
         eventId, Feedback.scrollEnsureOnScreen(scrollableNode, nodeToFocus));
   }
 
+  /**
+   * The first item of the web page that a move to the next item enters at {@code target}, the page
+   * itself, so that the move reads the page's content rather than the WebView; otherwise {@code
+   * target}.
+   */
+  private AccessibilityNodeInfoCompat firstItemOfPageEntered(
+      AccessibilityNodeInfoCompat target, NavigationAction navigationAction) {
+    if (navigationAction.actionType != NavigationAction.DIRECTIONAL_NAVIGATION
+        || navigationAction.targetType != NavigationTarget.TARGET_DEFAULT
+        || Role.getRole(target) != Role.ROLE_WEB_VIEW
+        || TraversalStrategyUtils.getLogicalDirection(
+                navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service))
+            != TraversalStrategy.SEARCH_FOCUS_FORWARD) {
+      return target;
+    }
+    @Nullable BrowseBuffer buffer = BrowseBuffers.bufferFor(target);
+    // The page, or its document inside the WebView, holds the items rather than being one.
+    if (buffer == null
+        || buffer.getSize() == 0
+        || buffer.isAtOrInside(target, buffer.indexOf(target))) {
+      return target;
+    }
+    AccessibilityNodeInfoCompat first = buffer.getItems().get(buffer.getScope().getFirst()).getNode();
+    if (!first.refresh()) {
+      return target;
+    }
+    LogUtils.d(TAG, "Page entered: its first item instead of the page itself");
+    return first;
+  }
+
   private boolean setAccessibilityFocusInternal(
       AccessibilityNodeInfoCompat target, NavigationAction navigationAction, EventId eventId) {
     return setAccessibilityFocusInternal(target, navigationAction, /* linkIndex= */ -1, eventId);
@@ -5765,6 +5811,7 @@ public class FocusProcessorForLogicalNavigation {
       int linkIndex,
       int columnWrap,
       EventId eventId) {
+    target = firstItemOfPageEntered(target, navigationAction);
     // Clear the "reachEdge" flag.
     reachEdge = false;
     resetLastScrolledNodeForNativeMacroGranularity();
