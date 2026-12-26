@@ -4486,7 +4486,7 @@ public class FocusProcessorForLogicalNavigation {
     @Nullable BrowseBuffer buffer = BrowseBuffers.bufferFor(webView);
     @Nullable AccessibilityNodeInfoCompat target =
         buffer != null && buffer.getSize() > 0
-            ? buffer.getItems().get(buffer.getSize() - 1).getNode()
+            ? buffer.getItems().get(buffer.getScope().getLast()).getNode()
             : WebTreeOrder.findLast(webView);
     LogUtils.d(TAG, "Last web item from the %s: %s", buffer != null ? "browse buffer" : "node tree", target);
     if (target == null || !setAccessibilityFocusInternal(target, navigationAction, eventId)) {
@@ -4593,7 +4593,10 @@ public class FocusProcessorForLogicalNavigation {
     }
     int index;
     if (jump) {
-      index = actionType == NavigationAction.JUMP_TO_TOP ? 0 : buffer.getSize() - 1;
+      index =
+          actionType == NavigationAction.JUMP_TO_TOP
+              ? buffer.getScope().getFirst()
+              : buffer.getScope().getLast();
     } else {
       boolean forward =
           TraversalStrategyUtils.getLogicalDirection(

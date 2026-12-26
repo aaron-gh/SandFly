@@ -670,7 +670,13 @@ public class TouchInteractionMonitor
     // Browse mode goes on from the item focused now, on the page or off it.
     @Nullable AccessibilityNodeInfoCompat focusedNow =
         nodeInfo == null ? null : AccessibilityNodeInfoCompat.wrap(nodeInfo);
-    BrowseBuffers.noteFocused(BrowseBuffers.isWeb(focusedNow) ? focusedNow : null);
+    if (focusedNow == null || !BrowseBuffers.isWeb(focusedNow)) {
+      BrowseBuffers.noteFocused(null);
+    } else if (!BrowseBuffers.isPageItselfOverItem(focusedNow)) {
+      // The page itself takes focus when an item on it is clicked, such as a paragraph: browse
+      // mode goes on from that item.
+      BrowseBuffers.noteFocused(focusedNow);
+    }
     FocusActionInfo info = axFocused == null ? null : axFocused.focusActionInfo();
     doubleTapAfterSwipe.onFocused(
         info == null ? FocusActionInfo.UNKNOWN : info.sourceAction,

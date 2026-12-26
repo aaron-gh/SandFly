@@ -19,6 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.web
 import android.graphics.Rect
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.gesture.SingleTapZone
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 
 /**
  * One item of a web page in the browse buffer: a node that browse mode stops at, such as a run of
@@ -31,6 +32,8 @@ class BrowseItem(
   val ancestors: List<AccessibilityNodeInfoCompat>,
   /** Whether the page showed the item on the screen when the buffer was built. */
   val shown: Boolean,
+  /** What the item says as text, for moving through it by character or word. */
+  val text: String = "",
 )
 
 /**
@@ -48,6 +51,26 @@ class BrowseBuffer(
 
   init {
     items.forEachIndexed { i, item -> indexes.putIfAbsent(item.node, i) }
+  }
+
+  /**
+   * The items that moves and touches reach: those of the dialog shown last, if the page shows one,
+   * as the page beneath a dialog takes no input; otherwise all of them.
+   */
+  val scope: IntRange = dialogScope()
+
+  private fun dialogScope(): IntRange {
+    for (i in items.indices.reversed()) {
+      if (!items[i].shown) continue
+      val dialog =
+        items[i].ancestors.lastOrNull {
+          AccessibilityNodeInfoUtils.getChromeRole(it)?.toString() in DIALOG_ROLES
+        } ?: continue
+      val first = items.indexOfFirst { it.node == dialog || it.ancestors.contains(dialog) }
+      val last = items.indexOfLast { it.node == dialog || it.ancestors.contains(dialog) }
+      return first..last
+    }
+    return items.indices
   }
 
   val size: Int
@@ -83,10 +106,10 @@ class BrowseBuffer(
    */
   fun next(from: Int, forward: Boolean, accept: (Int) -> Boolean): Int {
     if (forward) {
-      for (i in (from + 1) until items.size) if (accept(i)) return i
+      for (i in maxOf(from + 1, scope.first)..scope.last) if (accept(i)) return i
     } else {
-      val start = if (from < 0) items.size - 1 else from - 1
-      for (i in start downTo 0) if (accept(i)) return i
+      val start = if (from < 0 || from > scope.last + 1) scope.last else from - 1
+      for (i in start downTo scope.first) if (accept(i)) return i
     }
     return -1
   }
@@ -99,7 +122,7 @@ class BrowseBuffer(
   fun itemAt(x: Float, y: Float, distancePx: Float, screenWidth: Int, screenHeight: Int): Int {
     var best = -1
     var bestArea = Long.MAX_VALUE
-    for (i in items.indices) {
+    for (i in scope) {
       val item = items[i]
       if (!item.shown || !item.bounds.contains(x.toInt(), y.toInt())) continue
       val area = item.bounds.width().toLong() * item.bounds.height()
@@ -110,7 +133,7 @@ class BrowseBuffer(
     }
     if (best >= 0 || distancePx <= 0f) return best
     var bestDistance = Float.MAX_VALUE
-    for (i in items.indices) {
+    for (i in scope) {
       val item = items[i]
       if (!item.shown ||
           !SingleTapZone.contains(item.bounds, x, y, distancePx, screenWidth, screenHeight)) {
@@ -136,5 +159,6 @@ class BrowseBuffer(
 
   private companion object {
     const val MAX_PARENTS = 40
+    val DIALOG_ROLES = setOf("dialog", "alertDialog")
   }
 }

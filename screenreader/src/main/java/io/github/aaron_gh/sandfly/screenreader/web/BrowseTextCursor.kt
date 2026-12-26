@@ -125,8 +125,5 @@ object BrowseTextCursor {
 
   /** What an item says as text: its own text, or its description, as for a link. */
   @JvmStatic
-  fun textOf(buffer: BrowseBuffer, index: Int): String {
-    val node = buffer.items[index].node
-    return (node.text?.takeIf { it.isNotBlank() } ?: node.contentDescription ?: "").toString()
-  }
+  fun textOf(buffer: BrowseBuffer, index: Int): String = buffer.items[index].text
 }

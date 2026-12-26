@@ -105,6 +105,15 @@ object BrowseBuffers {
     return if (buffer.indexOf(item) >= 0) item else focused
   }
 
+  /** Whether [node] is a page itself, and browse mode's focused item is on it. */
+  @JvmStatic
+  fun isPageItselfOverItem(node: AccessibilityNodeInfoCompat): Boolean {
+    val item = focusedItem ?: return false
+    if (Role.getRole(node) != Role.ROLE_WEB_VIEW) return false
+    val buffer = buffers[node.windowId] ?: return false
+    return buffer.root == node && buffer.indexOf(item) >= 0
+  }
+
   /** Whether [node] is web content: on a page, or the page itself. */
   @JvmStatic
   fun isWeb(node: AccessibilityNodeInfoCompat?): Boolean = node != null && pageOf(node) != null
@@ -309,6 +318,7 @@ object BrowseBuffers {
     }
     buffers[windowId] = BrowseBuffer(page, items, complete)
     LogUtils.d(TAG, "Page read again: %d items%s", items.size, if (complete) "" else ", not all")
+    dump(items)
     if ((changes[windowId] ?: 0) == changesAtStart) {
       stale.remove(windowId)
     } else if (reading.add(windowId)) {
@@ -350,6 +360,7 @@ object BrowseBuffers {
     val buffer = BrowseBuffer(page, builder.items, complete = !builder.stopped)
     buffers[page.windowId] = buffer
     if (buffer.complete) stale.remove(page.windowId)
+    dump(buffer.items)
     LogUtils.d(
       TAG,
       "Page read%s: %d items from %d nodes in %d ms",
@@ -360,6 +371,32 @@ object BrowseBuffers {
     )
     return buffer
   }
+
+  /** Logs [items] at the verbose level, for checking what the buffer holds against the page. */
+  private fun dump(items: List<BrowseItem>) {
+    if (!LogUtils.shouldLog(android.util.Log.VERBOSE)) return
+    items.take(MAX_DUMPED_ITEMS).forEachIndexed { i, item ->
+      val node = item.node
+      LogUtils.v(
+        TAG,
+        "Item %d: role=%s desc=%s level=%d line=%s label=%s state=%s bounds=%s shown=%b",
+        i,
+        AccessibilityNodeInfoUtils.getChromeRole(node),
+        node.roleDescription,
+        headingLevel(node),
+        item.text,
+        node.contentDescription,
+        node.stateDescription,
+        item.bounds.toShortString(),
+        item.shown,
+      )
+    }
+  }
+
+  private const val MAX_DUMPED_ITEMS = 600
+
+  /** Most text runs a line of text holds to be read as one item. */
+  private const val MAX_LINE_RUNS = 40
 
   /** Reads a page's nodes into items, until [deadline] in uptime milliseconds. */
   private class Builder(private val deadline: Long) {
@@ -396,8 +433,16 @@ object BrowseBuffers {
       insideControl: Boolean,
     ) {
       val count = WebTreeOrder.childCountOf(node)
+      if (count > 0 && node.isEditable) {
+        // An editable region, such as a rich text editor, is one item: the field, which holds its
+        // text.
+        add(node, ancestors)
+        return
+      }
       when (WebTreeOrder.kindOf(node, count)) {
-        WebTreeOrder.Kind.TEXT -> if (!insideControl) add(node, ancestors)
+        WebTreeOrder.Kind.TEXT ->
+          // A list's bullet is no stop of its own; a number, as in an ordered list, is.
+          if (!insideControl && !isBullet(node)) add(node, ancestors)
         WebTreeOrder.Kind.ACTION -> add(node, ancestors)
         WebTreeOrder.Kind.SKIP -> {}
         WebTreeOrder.Kind.CONTROL -> {
@@ -406,6 +451,13 @@ object BrowseBuffers {
         }
         WebTreeOrder.Kind.CONTAINER,
         WebTreeOrder.Kind.UNSURE -> {
+          val line = if (insideControl) null else lineOfText(node, count)
+          if (line != null) {
+            // A paragraph of text runs, such as plain, bold and marked text, or a list item with
+            // its marker: one item, read whole, as a line.
+            add(node, ancestors, line)
+            return
+          }
           val before = items.size
           if (depth < MAX_DEPTH) children(node, depth, ancestors + node, insideControl)
           // A clickable section with nothing to stop at inside is an item of its own.
@@ -414,12 +466,68 @@ object BrowseBuffers {
       }
     }
 
-    private fun add(node: AccessibilityNodeInfoCompat, ancestors: List<AccessibilityNodeInfoCompat>) {
+    /**
+     * The text of [node], with [count] children, if it is a block of text runs: a paragraph-like
+     * node whose children are at least two runs of text, with no children of their own and nothing
+     * to act on among them, such as a paragraph with bold text in it. Null otherwise.
+     */
+    private fun lineOfText(node: AccessibilityNodeInfoCompat, count: Int): String? {
+      if (count < 2 || count > MAX_LINE_RUNS || isActionable(node) || node.isEditable) return null
+      val role = chromeRole(node)
+      if (role != null && role !in LINE_ROLES) return null
+      var texts = 0
+      val text = StringBuilder()
+      for (i in 0 until count) {
+        val child = node.getChild(i) ?: return null
+        reads++
+        if (WebTreeOrder.childCountOf(child) > 0 || isActionable(child)) return null
+        // Only runs of text within a line; a heading or paragraph is a line of its own.
+        val childRole = chromeRole(child)
+        if (childRole != null && childRole !in INLINE_ROLES) return null
+        if (hasText(child)) texts++
+        text.append(textOf(child))
+      }
+      return if (texts >= 2) text.toString().trim() else null
+    }
+
+    private fun add(
+      node: AccessibilityNodeInfoCompat,
+      ancestors: List<AccessibilityNodeInfoCompat>,
+      text: String = textOf(node),
+    ) {
       val bounds = Rect()
       node.getBoundsInScreen(bounds)
-      items.add(BrowseItem(node, bounds, ancestors, node.isVisibleToUser && !bounds.isEmpty))
+      items.add(BrowseItem(node, bounds, ancestors, node.isVisibleToUser && !bounds.isEmpty, text))
     }
   }
+
+  /** What [node] says as text: its text, or its description, as a link's. */
+  private fun textOf(node: AccessibilityNodeInfoCompat): String =
+    (node.text?.takeIf { it.isNotEmpty() } ?: node.contentDescription ?: "").toString()
+
+  /** Whether [node] is a list's bullet, a marker with no letter or digit. */
+  private fun isBullet(node: AccessibilityNodeInfoCompat): Boolean =
+    chromeRole(node) == "listMarker" && textOf(node).none { it.isLetterOrDigit() }
+
+  /** Chromium roles of runs of text within a line. */
+  private val INLINE_ROLES =
+    setOf(
+      "staticText", "inlineTextBox", "strong", "emphasis", "mark", "contentDeletion",
+      "contentInsertion", "subscript", "superscript", "abbr", "code", "time", "listMarker",
+      "lineBreak", "ruby", "rubyAnnotation", "genericContainer", "labelText", "",
+    )
+
+  /** Chromium roles of tables, including ARIA grids; a layout table has none of them. */
+  private val TABLE_ROLES = setOf("table", "grid", "treeGrid")
+
+  /** Chromium roles of blocks whose runs of text are read as one line. */
+  private val LINE_ROLES =
+    setOf(
+      "paragraph", "genericContainer", "listItem", "blockquote", "caption", "cell", "gridCell",
+      "columnHeader", "rowHeader", "heading", "figcaption", "legend", "labelText", "term",
+      "definition", "note", "status", "contentDeletion", "contentInsertion", "mark", "emphasis",
+      "strong", "code", "time", "abbr", "pre", "section", "article", "region",
+    )
 
   private fun hasText(node: AccessibilityNodeInfoCompat): Boolean =
     !node.text.isNullOrBlank() || !node.contentDescription.isNullOrBlank()
@@ -454,7 +562,9 @@ object BrowseBuffers {
         firstItemOf(buffer, index, from, levels = Int.MAX_VALUE) { node ->
           filter.accept(node) ||
             (targetType == NavigationTarget.TARGET_HTML_ELEMENT_ARIA_LANDMARK &&
-              AccessibilityNodeInfoUtils.isWebLandmark(node))
+              AccessibilityNodeInfoUtils.isWebLandmark(node)) ||
+            (targetType == NavigationTarget.TARGET_HTML_ELEMENT_TABLE &&
+              chromeRole(node) in TABLE_ROLES)
         }
       }
       NavigationTarget.TARGET_HTML_ELEMENT_LIST_ITEM ->

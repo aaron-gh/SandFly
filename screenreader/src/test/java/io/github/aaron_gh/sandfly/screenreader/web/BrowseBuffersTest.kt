@@ -153,6 +153,75 @@ class BrowseBuffersTest {
     assertEquals(listOf(0 until 5, 6 until 10), BrowseTextCursor.words("Share code."))
   }
 
+  private fun pageOf(vararg children: AccessibilityNodeInfo): BrowseBuffer {
+    BrowseBuffers.clear()
+    val root = node(Rect(0, 200, 1080, 2300), "rootWebArea").apply { className = "android.webkit.WebView" }
+    for (child in children) shadowOf(root).addChild(child)
+    return BrowseBuffers.build(AccessibilityNodeInfoCompat.wrap(root))
+  }
+
+  private fun text(value: String, role: String = "staticText", bounds: Rect = Rect(0, 300, 500, 340)) =
+    node(bounds, role).apply {
+      text = value
+      className = "android.widget.TextView"
+    }
+
+  private fun block(role: String, vararg children: AccessibilityNodeInfo) =
+    node(Rect(0, 300, 1000, 400), role).apply { for (child in children) shadowOf(this).addChild(child) }
+
+  @Test
+  fun aParagraphOfTextRunsIsOneItemWithTheirText() {
+    val paragraph = block("paragraph", text("Plain "), text("bold", "strong"), text(" text"))
+    val page = pageOf(paragraph)
+    assertEquals(listOf(wrap(paragraph)), page.items.map { it.node })
+    assertEquals("Plain bold text", page.items[0].text)
+  }
+
+  @Test
+  fun aBlockWithAHeadingIsNotOneLine() {
+    val heading = text("Post 1", "heading")
+    val body = text("Body", "paragraph")
+    val article = block("article", heading, body)
+    val page = pageOf(article)
+    assertEquals(listOf(wrap(heading), wrap(body)), page.items.map { it.node })
+  }
+
+  @Test
+  fun bulletsAreNoStopsButNumbersAre() {
+    val page = pageOf(text("•", "listMarker"), text("One"), text("3.", "listMarker"), text("Three"))
+    assertEquals(listOf("One", "3.", "Three"), page.items.map { it.text })
+  }
+
+  @Test
+  fun anEditableRegionIsOneItem() {
+    val editor =
+      block("textField", text("Editable"), text(" text")).apply {
+        isEditable = true
+        isFocusable = true
+      }
+    val page = pageOf(editor)
+    assertEquals(listOf(wrap(editor)), page.items.map { it.node })
+  }
+
+  @Test
+  fun movesAndTouchesStayInAShownDialog() {
+    val before = text("Behind the dialog", bounds = Rect(0, 300, 1000, 340))
+    val title = text("Dialog title", "heading", Rect(100, 800, 900, 850))
+    val close =
+      node(Rect(100, 900, 400, 950), "button").apply {
+        text = "Close"
+        isClickable = true
+        isFocusable = true
+      }
+    val dialog = block("dialog", title, close)
+    val page = pageOf(before, dialog)
+    assertEquals(1..2, page.scope)
+    assertEquals(-1, page.next(2, forward = true) { true })
+    assertEquals(2, page.next(1, forward = true) { true })
+    assertEquals(-1, page.next(1, forward = false) { true })
+    assertEquals(-1, page.itemAt(500f, 320f, 0f, SCREEN_WIDTH, SCREEN_HEIGHT))
+  }
+
   private companion object {
     const val SCREEN_WIDTH = 1080
     const val SCREEN_HEIGHT = 2400
