@@ -55,6 +55,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.Accessibil
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.AccessibilityFocusActionHistory.ActivatedItem;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord;
+import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingOverlay;
 import io.github.aaron_gh.sandfly.screenreader.macros.PassThroughTouch;
 import io.github.aaron_gh.sandfly.screenreader.macros.TouchHold;
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
@@ -245,6 +246,11 @@ public class FocusActor implements UserInputEventListener {
       return false;
     }
     pipeline.returnFeedback(eventId, Feedback.interrupt(Feedback.HINT, /* level= */ 2));
+    if (HandwritingOverlay.tapThrough(controller::performClick)) {
+      noteActivation(
+          "Activate with Android's tap on the focus through a SandFly surface", focus, true);
+      return true;
+    }
     controller.performClick();
     noteActivation("Activate with Android's tap on the focus", focus, true);
     return true;
@@ -334,6 +340,13 @@ public class FocusActor implements UserInputEventListener {
           service.getTouchInteractionController(
               AccessibilityWindowInfoUtils.getDisplayId(node.getWindow()));
       if (controller != null) {
+        // Android's tap would land on a SandFly surface over the whole screen, such as braille
+        // commands, and not on the item.
+        if (HandwritingOverlay.tapThrough(controller::performClick)) {
+          noteActivation(
+              "Activate with Android's tap on the focus through a SandFly surface", node, true);
+          return true;
+        }
         controller.performClick();
         noteActivation("Activate with Android's tap on the focus, no click action", node, true);
         return true;
