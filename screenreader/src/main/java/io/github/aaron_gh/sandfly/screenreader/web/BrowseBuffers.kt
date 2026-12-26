@@ -45,8 +45,14 @@ import java.util.concurrent.Executors
 object BrowseBuffers {
   private const val TAG = "BrowseBuffers"
 
-  /** Most nodes read to build one buffer. */
-  @VisibleForTesting const val MAX_NODES = 6000
+  /** Most nodes read to build one buffer off the main thread. */
+  @VisibleForTesting const val MAX_NODES = 15000
+
+  /**
+   * Longest a read on the main thread takes, as the first read of a page that a move or touch
+   * waits for: the start of the page, with the rest read off the main thread after.
+   */
+  private const val QUICK_READ_MS = 80L
 
   /** Deepest node read below the page. */
   private const val MAX_DEPTH = 80
@@ -141,7 +147,7 @@ object BrowseBuffers {
     // A buffer that a change made stale is being read again off the main thread: moves go by it
     // meanwhile, and one that finds its item gone reads the page again at once.
     if (buffer != null && buffer.root == page && buffer.size > 0) return buffer
-    return build(page)
+    return quickRead(page)
   }
 
   /** Windows found to have no page, with when they were searched. */
@@ -169,7 +175,7 @@ object BrowseBuffers {
         return null
       }
       noPage.remove(windowId)
-      build(page)
+      quickRead(page)
     }
     return bufferAt(windowId, x, y)
   }
@@ -204,7 +210,7 @@ object BrowseBuffers {
           stale.remove(windowId)
           return null
         }
-        build(buffer.root)
+        quickRead(buffer.root)
       } else {
         buffer
       }
@@ -262,14 +268,16 @@ object BrowseBuffers {
     @Suppress("DEPRECATION") // obtain(): a copy for the reader thread.
     val page = AccessibilityNodeInfoCompat.obtain(buffer.root)
     reader.execute {
-      val items =
+      val builder =
         try {
-          if (page.refresh()) Builder().also { it.children(page, 0, listOf(page), false) }.items else null
+          if (page.refresh()) Builder(deadline = Long.MAX_VALUE).also { it.children(page, 0, listOf(page), false) } else null
         } catch (e: RuntimeException) {
           LogUtils.w(TAG, "Could not read the page: %s", e)
           null
         }
-      mainHandler.post { finishRead(windowId, page, items, changesAtStart) }
+      mainHandler.post {
+        finishRead(windowId, page, builder?.items, builder?.stopped == false, changesAtStart)
+      }
     }
   }
 
@@ -277,6 +285,7 @@ object BrowseBuffers {
     windowId: Int,
     page: AccessibilityNodeInfoCompat,
     items: List<BrowseItem>?,
+    complete: Boolean,
     changesAtStart: Int,
   ) {
     reading.remove(windowId)
@@ -287,8 +296,8 @@ object BrowseBuffers {
       stale.remove(windowId)
       return
     }
-    buffers[windowId] = BrowseBuffer(page, items)
-    LogUtils.d(TAG, "Page read again: %d items", items.size)
+    buffers[windowId] = BrowseBuffer(page, items, complete)
+    LogUtils.d(TAG, "Page read again: %d items%s", items.size, if (complete) "" else ", not all")
     if ((changes[windowId] ?: 0) == changesAtStart) {
       stale.remove(windowId)
     } else if (reading.add(windowId)) {
@@ -309,18 +318,31 @@ object BrowseBuffers {
     mainHandler.removeCallbacksAndMessages(null)
   }
 
-  /** Reads [page] into a buffer and keeps it for its window. */
+  /** Reads [page] into a buffer, whole, and keeps it for its window. */
   @JvmStatic
-  fun build(page: AccessibilityNodeInfoCompat): BrowseBuffer {
+  fun build(page: AccessibilityNodeInfoCompat): BrowseBuffer = read(page, Long.MAX_VALUE)
+
+  /**
+   * Reads the start of [page] for at most [QUICK_READ_MS], and the rest off the main thread after,
+   * for a move or touch that waits for it.
+   */
+  private fun quickRead(page: AccessibilityNodeInfoCompat): BrowseBuffer {
+    val buffer = read(page, SystemClock.uptimeMillis() + QUICK_READ_MS)
+    if (!buffer.complete) markChanged(page.windowId)
+    return buffer
+  }
+
+  private fun read(page: AccessibilityNodeInfoCompat, deadline: Long): BrowseBuffer {
     val start = SystemClock.uptimeMillis()
-    val builder = Builder()
+    val builder = Builder(deadline)
     builder.children(page, depth = 0, ancestors = listOf(page), insideControl = false)
-    val buffer = BrowseBuffer(page, builder.items)
+    val buffer = BrowseBuffer(page, builder.items, complete = !builder.stopped)
     buffers[page.windowId] = buffer
-    stale.remove(page.windowId)
+    if (buffer.complete) stale.remove(page.windowId)
     LogUtils.d(
       TAG,
-      "Page read: %d items from %d nodes in %d ms",
+      "Page read%s: %d items from %d nodes in %d ms",
+      if (buffer.complete) "" else " in part",
       buffer.size,
       builder.reads,
       SystemClock.uptimeMillis() - start,
@@ -328,9 +350,13 @@ object BrowseBuffers {
     return buffer
   }
 
-  private class Builder {
+  /** Reads a page's nodes into items, until [deadline] in uptime milliseconds. */
+  private class Builder(private val deadline: Long) {
     val items = ArrayList<BrowseItem>()
     var reads = 0
+
+    /** Whether the read stopped before the end of the page, at [MAX_NODES] or [deadline]. */
+    var stopped = false
 
     fun children(
       node: AccessibilityNodeInfoCompat,
@@ -340,7 +366,12 @@ object BrowseBuffers {
     ) {
       val count = WebTreeOrder.childCountOf(node)
       for (i in 0 until count) {
-        if (reads >= MAX_NODES) return
+        if (stopped) return
+        if (reads >= MAX_NODES ||
+            (deadline != Long.MAX_VALUE && reads % 16 == 0 && SystemClock.uptimeMillis() > deadline)) {
+          stopped = true
+          return
+        }
         val child = node.getChild(i) ?: continue
         reads++
         visit(child, depth + 1, ancestors, insideControl)

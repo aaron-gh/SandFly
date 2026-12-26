@@ -41,6 +41,8 @@ class BrowseItem(
 class BrowseBuffer(
   val root: AccessibilityNodeInfoCompat,
   val items: List<BrowseItem>,
+  /** Whether the whole page was read, rather than only its start, as a first quick read does. */
+  val complete: Boolean = true,
 ) {
   private val indexes = HashMap<AccessibilityNodeInfoCompat, Int>()
 

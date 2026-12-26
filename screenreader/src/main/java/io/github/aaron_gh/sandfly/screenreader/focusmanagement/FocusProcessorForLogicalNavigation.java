@@ -3412,7 +3412,8 @@ public class FocusProcessorForLogicalNavigation {
       TraversalTreeCache.rememberPivot(pivot);
       // A page with a browse buffer has none past the pivot, or the buffer would have moved: the
       // move leaves the page, without asking the page.
-      if (BrowseBuffers.bufferFor(pivot) == null
+      @Nullable BrowseBuffer browseBuffer = BrowseBuffers.bufferFor(pivot);
+      if ((browseBuffer == null || !browseBuffer.getComplete())
           && navigateToHtmlTargetExpectingFocus(pivot, navigationAction, eventId)) {
         reachEdge = false;
         return true;
@@ -4451,7 +4452,8 @@ public class FocusProcessorForLogicalNavigation {
       Filter<AccessibilityNodeInfoCompat> nodeFilter,
       TraversalStrategy traversalStrategy,
       EventId eventId) {
-    if (BrowseBuffers.bufferFor(webPivot) != null) {
+    @Nullable BrowseBuffer browseBuffer = BrowseBuffers.bufferFor(webPivot);
+    if (browseBuffer != null && browseBuffer.getComplete()) {
       // The browse buffer found no item past the pivot: the move leaves the page, without asking
       // the page for one.
       if (focusLastWebItem(webPivot, navigationAction, eventId)) {
@@ -4598,6 +4600,11 @@ public class FocusProcessorForLogicalNavigation {
                   navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service))
               == TraversalStrategy.SEARCH_FOCUS_FORWARD;
       index = buffer.next(from, forward, i -> BrowseBuffers.accepts(buffer, i, from, targetType));
+    }
+    if (index < 0 && !buffer.getComplete()) {
+      // Only the start of the page is read yet: the usual navigation finds what is further on.
+      LogUtils.d(TAG, "Browse buffer: no item there in the part read yet");
+      return false;
     }
     if (index < 0) {
       LogUtils.d(TAG, "Browse buffer: no item there from item %d of %d", from, buffer.getSize());

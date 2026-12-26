@@ -27,7 +27,9 @@ import android.text.TextUtils;
 import android.text.style.ClickableSpan;
 import android.text.style.URLSpan;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import io.github.aaron_gh.sandfly.utils.Role;
 import io.github.aaron_gh.sandfly.utils.SpannableUtils.SpannableWithOffset;
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
 import io.github.aaron_gh.sandfly.utils.traversal.SpannableTraversalUtils;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
@@ -39,6 +41,12 @@ public final class LinkUtils {
 
   /** Returns the link spans in the node group. */
   public static List<LinkSpan> getLinkSpansInNodeGroup(AccessibilityNodeInfoCompat node) {
+    if (node.getChildCount() > 0
+        && (Role.getRole(node) == Role.ROLE_WEB_VIEW || WebInterfaceUtils.supportsWebActions(node))) {
+      // A web page's links are items of their own, not spans in text, and searching a page's
+      // whole tree for spans read every node of it: 9.6 s for a page of 3000 items.
+      return new ArrayList<>();
+    }
     final List<SpannableWithOffset> spannableStrings = new ArrayList<>();
     SpannableTraversalUtils.getSpannableStringsWithTargetClickableSpanInNodeTree(
         node, BASE_CLICKABLE_SPAN, spannableStrings);
