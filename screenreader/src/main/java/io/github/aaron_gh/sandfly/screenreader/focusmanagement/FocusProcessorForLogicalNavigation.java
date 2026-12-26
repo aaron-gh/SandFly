@@ -2123,9 +2123,9 @@ public class FocusProcessorForLogicalNavigation {
 
   /**
    * The swipe that Scroll left or Scroll right sends where no node takes a scroll or page action
-   * for it: over the closest pager around {@code pivot}, as {@link SidewaysSwipe#swipeLine} gives
-   * it. Null for other actions, where a node takes the action, or where no pager holds {@code
-   * pivot}.
+   * for it: over the closest pager around {@code pivot}, or else over the only pager in its window
+   * that has no scroll actions, as {@link SidewaysSwipe#swipeLine} gives it. Null for other actions,
+   * where a node takes the action, or where there is no such pager.
    */
   @VisibleForTesting
   static float @Nullable [] sidewaysSwipeLine(
@@ -2146,6 +2146,11 @@ public class FocusProcessorForLogicalNavigation {
       return null;
     }
     AccessibilityNodeInfoCompat pager = SidewaysSwipe.pagerHolding(pivot);
+    if (pager == null && root != null) {
+      // Nothing has focus yet, as after an app opens, or the focus is outside the pager, such as
+      // on a toolbar: the only pager in the window (report 1212).
+      pager = SidewaysSwipe.onlyPagerUnder(root);
+    }
     if (pager == null) {
       return null;
     }
