@@ -2690,6 +2690,7 @@
     <string name="shortcut_title_app_tiles">Kafelki aplikacji</string>
     <string name="shortcut_title_system_tiles">Kafelki systemowe</string>
     <string name="app_shortcut_needs_shizuku">Skrót aplikacji wymaga Shizuku uruchomionego przez adb lub debugowanie bezprzewodowe</string>
+    <string name="accessibility_shortcut_needs_shizuku">%1$s wymaga Shizuku uruchomionego przez adb lub debugowanie bezprzewodowe</string>
   <string name="value_focus_delay_500ms">0,5 sekundy</string>
   <string name="value_focus_delay_750ms">0,75 sekundy</string>
   <string name="value_focus_delay_1000ms">1 sekunda</string>

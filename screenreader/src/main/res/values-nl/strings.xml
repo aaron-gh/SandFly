@@ -2839,6 +2839,7 @@
     <string name="shortcut_title_app_tiles">App-tegels</string>
     <string name="shortcut_title_system_tiles">Systeemtegels</string>
     <string name="app_shortcut_needs_shizuku">App-snelkoppeling vereist Shizuku gestart via adb of draadloze foutopsporing</string>
+    <string name="accessibility_shortcut_needs_shizuku">%1$s vereist Shizuku gestart via adb of draadloze foutopsporing</string>
     <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g> gebruikt verouderde namen van de SandFly-API</string>
     <string name="deprecated_api_replace">Vervang <xliff:g id="deprecated_name" example="fyi.quin.backtalk.action.SPEAK">%1$s</xliff:g> door <xliff:g id="name" example="io.github.aaron_gh.sandfly.action.SPEAK">%2$s</xliff:g>.</string>
   <string name="value_focus_delay_500ms">0,5 seconden</string>
