@@ -4658,6 +4658,12 @@ public class FocusProcessorForLogicalNavigation {
           announce(service.getString(R.string.table_navigation_not_supported), eventId);
           return true;
         }
+      } else if (tableEdgeOf(targetType) >= 0) {
+        index = BrowseBuffers.tableEdge(buffer, from, tableEdgeOf(targetType), forward);
+        if (index == BrowseBuffers.NOT_IN_TABLE) {
+          announce(service.getString(R.string.table_navigation_not_supported), eventId);
+          return true;
+        }
       } else {
         index =
             buffer.next(from, forward, i -> BrowseBuffers.accepts(buffer, i, from, targetType));
@@ -4668,10 +4674,22 @@ public class FocusProcessorForLogicalNavigation {
             && TraversalStrategyUtils.getLogicalDirection(
                     navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service))
                 == TraversalStrategy.SEARCH_FOCUS_BACKWARD;
-    if (index < 0 && !buffer.getComplete() && !backward) {
-      // Only the start of the page is read yet: the usual navigation finds what is further on.
-      LogUtils.d(TAG, "Browse buffer: no item there in the part read yet");
-      return false;
+    if (index < 0 && !buffer.getComplete() && !backward && !movingAfterWholeRead) {
+      // Only the start of the page is read yet: the move goes on once the rest is read.
+      LogUtils.d(TAG, "Browse buffer: no item there in the part read yet; waiting for the rest");
+      final AccessibilityNodeInfoCompat pivot = currentFocus;
+      BrowseBuffers.afterWholeRead(
+          buffer.getRoot().getWindowId(),
+          () -> {
+            // A page too large to read whole ends where its read ended.
+            movingAfterWholeRead = true;
+            try {
+              navigateInBrowseBuffer(pivot, navigationAction, eventId);
+            } finally {
+              movingAfterWholeRead = false;
+            }
+          });
+      return true;
     }
     if (index < 0) {
       LogUtils.d(TAG, "Browse buffer: no item there from item %d of %d", from, buffer.getSize());
@@ -4703,7 +4721,7 @@ public class FocusProcessorForLogicalNavigation {
       if (retryingBrowseMove || !buffer.getRoot().refresh()) {
         return false;
       }
-      BrowseBuffers.build(buffer.getRoot());
+      BrowseBuffers.readNow(buffer.getRoot());
       retryingBrowseMove = true;
       try {
         return navigateInBrowseBuffer(currentFocus, navigationAction, eventId);
@@ -4726,9 +4744,24 @@ public class FocusProcessorForLogicalNavigation {
   // Whether a browse buffer move is being tried again after the page was read again.
   private boolean retryingBrowseMove;
 
+  // Whether a browse buffer move goes on after waiting for the whole page to be read.
+  private boolean movingAfterWholeRead;
+
   /** Whether moves to {@code targetType} in web content go by the browse buffer. */
+  /** The edge of a table that moves to {@code targetType} go to, or -1 for other moves. */
+  private static int tableEdgeOf(@TargetType int targetType) {
+    return switch (targetType) {
+      case NavigationTarget.TARGET_HTML_ELEMENT_ROW_BOUNDS -> BrowseBuffers.EDGE_OF_ROW;
+      case NavigationTarget.TARGET_HTML_ELEMENT_COLUMN_BOUNDS -> BrowseBuffers.EDGE_OF_COLUMN;
+      case NavigationTarget.TARGET_HTML_ELEMENT_TABLE_BOUNDS -> BrowseBuffers.EDGE_OF_TABLE;
+      default -> -1;
+    };
+  }
+
   private static boolean browsesTo(@TargetType int targetType) {
     return targetType == NavigationTarget.TARGET_DEFAULT
+        || targetType == NavigationTarget.TARGET_HTML_ELEMENT_VISITED_LINK
+        || tableEdgeOf(targetType) >= 0
         || targetType == NavigationTarget.TARGET_ROW
         || targetType == NavigationTarget.TARGET_COLUMN
         || targetType == NavigationTarget.TARGET_HEADING

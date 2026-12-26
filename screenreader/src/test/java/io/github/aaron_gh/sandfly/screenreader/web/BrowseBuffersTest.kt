@@ -263,6 +263,49 @@ class BrowseBuffersTest {
   }
 
   @Test
+  fun tableEdgesAreTheRowsColumnsAndTablesFirstAndLastCells() {
+    val table =
+      block(
+        "table",
+        block("row", cell("Name", "columnHeader"), cell("Score", "columnHeader")),
+        block("row", cell("Ann", "rowHeader"), cell("9")),
+        block("row", cell("Bob", "rowHeader"), cell("7")),
+      )
+    val page = pageOf(table)
+    // Items: Name 0, Score 1, Ann 2, 9 3, Bob 4, 7 5.
+    assertEquals(3, BrowseBuffers.tableEdge(page, 2, BrowseBuffers.EDGE_OF_ROW, forward = true))
+    assertEquals(-1, BrowseBuffers.tableEdge(page, 3, BrowseBuffers.EDGE_OF_ROW, forward = true))
+    assertEquals(4, BrowseBuffers.tableEdge(page, 0, BrowseBuffers.EDGE_OF_COLUMN, forward = true))
+    assertEquals(1, BrowseBuffers.tableEdge(page, 5, BrowseBuffers.EDGE_OF_COLUMN, forward = false))
+    assertEquals(5, BrowseBuffers.tableEdge(page, 0, BrowseBuffers.EDGE_OF_TABLE, forward = true))
+    assertEquals(0, BrowseBuffers.tableEdge(page, 5, BrowseBuffers.EDGE_OF_TABLE, forward = false))
+  }
+
+  private fun linkTo(name: String, url: String) =
+    node(Rect(0, 300, 200, 340), "link").apply {
+      contentDescription = name
+      isFocusable = true
+      isClickable = true
+      extras.putCharSequence("AccessibilityNodeInfo.targetUrl", url)
+    }
+
+  @Test
+  fun linksActivatedAreVisited() {
+    val first = linkTo("First", "https://example.com/1")
+    val second = linkTo("Second", "https://example.com/2")
+    val page = pageOf(first, second)
+    BrowseBuffers.noteActivated(wrap(second))
+    val visited = page.next(-1, forward = true) {
+      BrowseBuffers.accepts(page, it, -1, NavigationTarget.TARGET_HTML_ELEMENT_VISITED_LINK)
+    }
+    val unvisited = page.next(-1, forward = true) {
+      BrowseBuffers.accepts(page, it, -1, NavigationTarget.TARGET_HTML_ELEMENT_UNVISITED_LINK)
+    }
+    assertEquals(1, visited)
+    assertEquals(0, unvisited)
+  }
+
+  @Test
   fun aLinksImageIsNoSecondStopForLinks() {
     val image = node(Rect(0, 300, 100, 340), "image").apply { contentDescription = "Logo" }
     val link =

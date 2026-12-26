@@ -46,13 +46,19 @@ object BrowseBuffers {
   private const val TAG = "BrowseBuffers"
 
   /** Most nodes read to build one buffer off the main thread. */
-  @VisibleForTesting const val MAX_NODES = 15000
+  @VisibleForTesting const val MAX_NODES = 200_000
+
+  /** Longest a read of a whole page on the main thread takes, as for a list of its links. */
+  private const val WHOLE_READ_MS = 2000L
 
   /**
    * Longest a read on the main thread takes, as the first read of a page that a move or touch
    * waits for: the start of the page, with the rest read off the main thread after.
    */
   private const val QUICK_READ_MS = 80L
+
+  /** Characters of a node's own text from which it is one item, without reading inside it. */
+  private const val LONG_TEXT = 2000
 
   /** Deepest node read below the page. */
   private const val MAX_DEPTH = 80
@@ -82,6 +88,13 @@ object BrowseBuffers {
   /** Counts the changes in each window, to tell whether one came during a read. */
   private val changes = HashMap<Int, Int>()
 
+  /** How long each window's page took to read last, which spaces out reads of large pages. */
+  private val readTimes = HashMap<Int, Long>()
+
+  /** The move that waits for the whole page in [pendingWindow] to be read, past its start. */
+  private var pendingMove: Runnable? = null
+  private var pendingWindow = -1
+
   /**
    * The page item that browse mode focused last, by a move or a touch, until focus goes to
    * something else. Single taps go by it, as the page's own focus events can be late or missing.
@@ -103,6 +116,7 @@ object BrowseBuffers {
    */
   @JvmStatic
   fun onFocusSet(node: AccessibilityNodeInfoCompat, byTouch: Boolean) {
+    dropPendingMove()
     val buffer = buffers[node.windowId]
     if (buffer == null || buffer.size == 0) {
       focusedItem = null
@@ -137,7 +151,9 @@ object BrowseBuffers {
         windowId !in stale) {
       return buffer
     }
-    return build(page)
+    return read(page, SystemClock.uptimeMillis() + WHOLE_READ_MS).also {
+      if (!it.complete) markChanged(windowId)
+    }
   }
 
   /**
@@ -171,6 +187,68 @@ object BrowseBuffers {
     return if (index < 0) null else buffer.items[index].node
   }
 
+  /**
+   * The item of the page with [scrolled] that is in view after the user scrolled it: the first
+   * item from the top of the view if the page moved on [forward], or the last one to its bottom.
+   * Null off pages, or if the page changed so that the buffer's items are gone.
+   */
+  @JvmStatic
+  fun itemInView(scrolled: AccessibilityNodeInfoCompat, forward: Boolean): AccessibilityNodeInfoCompat? {
+    val buffer = bufferFor(scrolled) ?: return null
+    if (buffer.size == 0 || !buffer.root.refresh()) return null
+    val view = Rect()
+    buffer.root.getBoundsInScreen(view)
+    if (view.isEmpty) return null
+    val scope = buffer.scope
+    // Items are in page order, top to bottom: the first one whose top is in view or below it.
+    var low = scope.first
+    var high = scope.last + 1
+    while (low < high) {
+      val middle = (low + high) / 2
+      val place = placeOf(buffer.items[middle].node) ?: return null
+      if (place.bottom <= view.top) low = middle + 1 else high = middle
+    }
+    // low: the first item reaching into the view or below it.
+    var last: AccessibilityNodeInfoCompat? = null
+    for (i in low..scope.last) {
+      val node = buffer.items[i].node
+      val place = placeOf(node) ?: return null
+      if (place.top >= view.bottom) break
+      if (forward) {
+        // The first item whose top is in view; an item cut at the top only if none is.
+        if (place.top >= view.top) return node
+        if (last == null) last = node
+      } else {
+        // The last item whose bottom is in view.
+        if (place.bottom <= view.bottom) last = node else if (last == null) last = node
+      }
+      if (i - low > MAX_VIEW_ITEMS) break
+    }
+    return last
+  }
+
+  /** Most items read in a view to find the one to focus after a scroll. */
+  private const val MAX_VIEW_ITEMS = 400
+
+  /**
+   * Where [node] is now on the screen, unclipped: Chromium clips an item outside the page's view to
+   * the view's edge and reports where it is in extras; Gecko reports where it is.
+   */
+  private fun placeOf(node: AccessibilityNodeInfoCompat): Rect? {
+    if (!node.refresh()) return null
+    val place = Rect()
+    node.getBoundsInScreen(place)
+    val extras = node.extras
+    if (extras.containsKey(UNCLIPPED_TOP_KEY) && extras.containsKey(UNCLIPPED_BOTTOM_KEY)) {
+      place.top = extras.getInt(UNCLIPPED_TOP_KEY)
+      place.bottom = extras.getInt(UNCLIPPED_BOTTOM_KEY)
+    }
+    return place
+  }
+
+  private const val UNCLIPPED_TOP_KEY = "AccessibilityNodeInfo.unclippedTop"
+  private const val UNCLIPPED_BOTTOM_KEY = "AccessibilityNodeInfo.unclippedBottom"
+
   /** [tableMove]'s answer when the item it moves from is in no table's cell. */
   const val NOT_IN_TABLE = -2
 
@@ -181,10 +259,57 @@ object BrowseBuffers {
    */
   @JvmStatic
   fun tableMove(buffer: BrowseBuffer, from: Int, byRow: Boolean, forward: Boolean): Int {
-    if (from !in 0 until buffer.size) return NOT_IN_TABLE
-    val cell = cellOf(buffer.items[from]) ?: return NOT_IN_TABLE
-    val table = buffer.items[from].ancestors.lastOrNull { chromeRole(it) in TABLE_ROLES }
-      ?: return NOT_IN_TABLE
+    val grid = gridOf(buffer, from) ?: return NOT_IN_TABLE
+    val step = if (forward) 1 else -1
+    if (byRow) {
+      val next = grid.rows.getOrNull(grid.row + step) ?: return -1
+      return next[minOf(grid.column, next.size - 1)].second
+    }
+    return grid.rows[grid.row].getOrNull(grid.column + step)?.second ?: -1
+  }
+
+  /** Which edge [tableEdge] goes to: of the row, of the column, or of the whole table. */
+  const val EDGE_OF_ROW = 0
+  const val EDGE_OF_COLUMN = 1
+  const val EDGE_OF_TABLE = 2
+
+  /**
+   * The item that a move to the last cell, or the first if not [forward], of the row, column or
+   * table ([edge]) that the item at [from] is in goes to; -1 if it is there already, or
+   * [NOT_IN_TABLE].
+   */
+  @JvmStatic
+  fun tableEdge(buffer: BrowseBuffer, from: Int, edge: Int, forward: Boolean): Int {
+    val grid = gridOf(buffer, from) ?: return NOT_IN_TABLE
+    val rows = grid.rows
+    val target =
+      when (edge) {
+        EDGE_OF_ROW -> {
+          val cells = rows[grid.row]
+          if (forward) cells.last() else cells.first()
+        }
+        EDGE_OF_COLUMN -> {
+          val cells = if (forward) rows.last() else rows.first()
+          cells[minOf(grid.column, cells.size - 1)]
+        }
+        else -> if (forward) rows.last().last() else rows.first().first()
+      }
+    return if (target.first == grid.cell) -1 else target.second
+  }
+
+  /** A table's rows of cells, each cell with its first item, and where an item's cell is. */
+  private class Grid(
+    val rows: List<List<Pair<AccessibilityNodeInfoCompat, Int>>>,
+    val cell: AccessibilityNodeInfoCompat,
+    val row: Int,
+    val column: Int,
+  )
+
+  /** The table that the item at [from] is in, or null if it is in no table's cell. */
+  private fun gridOf(buffer: BrowseBuffer, from: Int): Grid? {
+    if (from !in 0 until buffer.size) return null
+    val cell = cellOf(buffer.items[from]) ?: return null
+    val table = buffer.items[from].ancestors.lastOrNull { chromeRole(it) in TABLE_ROLES } ?: return null
     // The table's rows of cells, each cell with its first item, in page order.
     val rows = ArrayList<MutableList<Pair<AccessibilityNodeInfoCompat, Int>>>()
     val rowNodes = ArrayList<AccessibilityNodeInfoCompat?>()
@@ -201,16 +326,27 @@ object BrowseBuffers {
         }
       if (cells.none { it.first == itemCell }) cells.add(itemCell to i)
     }
-    val rowIndex = rows.indexOfFirst { cells -> cells.any { it.first == cell } }
-    if (rowIndex < 0) return NOT_IN_TABLE
-    val column = rows[rowIndex].indexOfFirst { it.first == cell }
-    val step = if (forward) 1 else -1
-    if (byRow) {
-      val next = rows.getOrNull(rowIndex + step) ?: return -1
-      return next[minOf(column, next.size - 1)].second
-    }
-    return rows[rowIndex].getOrNull(column + step)?.second ?: -1
+    val row = rows.indexOfFirst { cells -> cells.any { it.first == cell } }
+    if (row < 0) return null
+    return Grid(rows, cell, row, rows[row].indexOfFirst { it.first == cell })
   }
+
+  /**
+   * The links that the user activated, by their target, which make them visited links: Chromium
+   * reports no link as visited. Kept for as long as SandFly runs, not saved.
+   */
+  private val visitedTargets = HashSet<String>()
+
+  /** Notes that [node], a link of a page, was activated, so that it counts as visited. */
+  @JvmStatic
+  fun noteActivated(node: AccessibilityNodeInfoCompat) {
+    targetOf(node)?.let { visitedTargets.add(it) }
+  }
+
+  private fun targetOf(node: AccessibilityNodeInfoCompat): String? =
+    node.extras.getCharSequence(TARGET_URL_KEY)?.toString()?.takeIf { it.isNotEmpty() }
+
+  private const val TARGET_URL_KEY = "AccessibilityNodeInfo.targetUrl"
 
   /** The table cell that [item] is in, or is. */
   private fun cellOf(item: BrowseItem): AccessibilityNodeInfoCompat? =
@@ -492,6 +628,11 @@ object BrowseBuffers {
         noPage.clear()
       }
       AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> noPage.remove(event.windowId)
+      AccessibilityEvent.TYPE_VIEW_CLICKED ->
+        // A link clicked by any means, such as Android's double tap, counts as visited.
+        if (event.windowId in buffers) {
+          event.source?.let { noteActivated(AccessibilityNodeInfoCompat.wrap(it)) }
+        }
       else -> {}
     }
   }
@@ -501,8 +642,32 @@ object BrowseBuffers {
     stale.add(windowId)
     changes[windowId] = (changes[windowId] ?: 0) + 1
     if (reading.add(windowId)) {
-      mainHandler.postDelayed({ startRead(windowId) }, READ_DELAY_MS)
+      mainHandler.postDelayed({ startRead(windowId) }, readDelay(windowId))
     }
+  }
+
+  /** How long after a change a page is read again: longer for a page that takes long to read. */
+  private fun readDelay(windowId: Int): Long = maxOf(READ_DELAY_MS, readTimes[windowId] ?: 0L)
+
+  /**
+   * Runs [move] once the whole page in window [windowId] is read, for a move past the part read
+   * so far. A later move, or focus set by anything else, drops it.
+   */
+  @JvmStatic
+  fun afterWholeRead(windowId: Int, move: Runnable) {
+    pendingMove = move
+    pendingWindow = windowId
+    if (windowId !in reading) {
+      reading.add(windowId)
+      mainHandler.post { startRead(windowId) }
+    }
+  }
+
+  /** Drops the move waiting for a page's read, as when focus moves some other way. */
+  @JvmStatic
+  fun dropPendingMove() {
+    pendingMove = null
+    pendingWindow = -1
   }
 
   private fun startRead(windowId: Int) {
@@ -514,6 +679,7 @@ object BrowseBuffers {
     val changesAtStart = changes[windowId] ?: 0
     @Suppress("DEPRECATION") // obtain(): a copy for the reader thread.
     val page = AccessibilityNodeInfoCompat.obtain(buffer.root)
+    val started = SystemClock.uptimeMillis()
     reader.execute {
       val builder =
         try {
@@ -523,7 +689,9 @@ object BrowseBuffers {
           LogUtils.w(TAG, "Could not read the page: %s", e)
           null
         }
+      val took = SystemClock.uptimeMillis() - started
       mainHandler.post {
+        readTimes[windowId] = took
         finishRead(windowId, page, builder?.items, builder?.stopped == false, changesAtStart)
       }
     }
@@ -542,10 +710,17 @@ object BrowseBuffers {
       // The page is gone: the next move or touch finds what is there now.
       buffers.remove(windowId)
       stale.remove(windowId)
+      if (pendingWindow == windowId) dropPendingMove()
       return
     }
     val buffer = BrowseBuffer(page, items, complete)
     buffers[windowId] = buffer
+    if (pendingWindow == windowId) {
+      // The move past the part read before goes on, by the whole page.
+      val move = pendingMove
+      dropPendingMove()
+      move?.run()
+    }
     noteSelectedOption(windowId, buffer)
     LogUtils.d(TAG, "Page read again: %d items%s", items.size, if (complete) "" else ", not all")
     dump(items)
@@ -553,7 +728,7 @@ object BrowseBuffers {
       stale.remove(windowId)
     } else if (reading.add(windowId)) {
       // The page changed during the read: read it again.
-      mainHandler.postDelayed({ startRead(windowId) }, READ_DELAY_MS)
+      mainHandler.postDelayed({ startRead(windowId) }, readDelay(windowId))
     }
   }
 
@@ -570,8 +745,21 @@ object BrowseBuffers {
     selectedOptions.clear()
     reading.clear()
     changes.clear()
+    readTimes.clear()
+    visitedTargets.clear()
+    dropPendingMove()
     mainHandler.removeCallbacksAndMessages(null)
   }
+
+  /**
+   * Reads [page] again at once, as when an item that a move goes to is gone: for at most
+   * [WHOLE_READ_MS], with the rest read off the main thread after.
+   */
+  @JvmStatic
+  fun readNow(page: AccessibilityNodeInfoCompat): BrowseBuffer =
+    read(page, SystemClock.uptimeMillis() + WHOLE_READ_MS).also {
+      if (!it.complete) markChanged(page.windowId)
+    }
 
   /** Reads [page] into a buffer, whole, and keeps it for its window. */
   @JvmStatic
@@ -675,6 +863,12 @@ object BrowseBuffers {
       // A list's bullet is no stop of its own, even where Gecko lets it be clicked, as inside a
       // tree item; a number, as in an ordered list, is.
       if (count == 0 && (isBullet(node) || isIcon(node))) return
+      if (count > 0 && !isActionable(node) && (node.text?.length ?: 0) >= LONG_TEXT) {
+        // A block of long text, such as a licence's in a cell, is one item with the text it has:
+        // apps can take seconds to give the nodes inside it, which then time out.
+        add(node, ancestors)
+        return
+      }
       if (count > 0 && node.isEditable) {
         // An editable region, such as a rich text editor, is one item: the field, which holds its
         // text.
@@ -936,7 +1130,14 @@ object BrowseBuffers {
             node.collectionItemInfo != null ||
             AccessibilityNodeInfoUtils.nodeIsListOrGridItem(node)
         }
-      NavigationTarget.TARGET_HTML_ELEMENT_VISITED_LINK -> null
+      NavigationTarget.TARGET_HTML_ELEMENT_VISITED_LINK ->
+        firstItemOf(buffer, index, from) { node ->
+          chromeRole(node) == "link" && targetOf(node) in visitedTargets
+        }
+      NavigationTarget.TARGET_HTML_ELEMENT_UNVISITED_LINK ->
+        firstItemOf(buffer, index, from) { node ->
+          chromeRole(node) == "link" && targetOf(node) !in visitedTargets
+        }
       else -> {
         val roles = ROLES[targetType]
         val matches: (AccessibilityNodeInfoCompat) -> Boolean =

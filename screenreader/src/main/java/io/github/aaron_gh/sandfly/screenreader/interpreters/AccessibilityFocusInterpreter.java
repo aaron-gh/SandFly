@@ -16,6 +16,7 @@
 
 package io.github.aaron_gh.sandfly.screenreader.interpreters;
 
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
 import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter;
 
 import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED;
@@ -611,6 +612,9 @@ public class AccessibilityFocusInterpreter
           (record != null && WebInterfaceUtils.supportsWebActions(record.getFocusedNode()))
               ? record.getFocusedNode()
               : null;
+      if (focusBufferItemInView(interpretation, scrolled, forward)) {
+        return true;
+      }
       startWebFocusRecovery(
           interpretation,
           new WebFocusRecovery(
@@ -651,10 +655,40 @@ public class AccessibilityFocusInterpreter
     if (!leftBehind && !underStrip && !WebScrollFocus.isOutside(focusBounds, scrolledBounds)) {
       return true;
     }
+    if (focusBufferItemInView(interpretation, scrolled, forward)) {
+      return true;
+    }
     startWebFocusRecovery(
         interpretation,
         new WebFocusRecovery(focus, null, scrolled, leftBehind, forward, strip, focusMoved,
             readyAncestorsFor(focus)));
+    return true;
+  }
+
+  /**
+   * Focuses the item of the browse buffer that is in view in the page the user scrolled, as
+   * browse mode reads the page. Returns false off pages, for the page's own search to find one.
+   */
+  private boolean focusBufferItemInView(
+      ManualScrollInterpretation interpretation,
+      @Nullable AccessibilityNodeInfoCompat scrolled,
+      boolean forward) {
+    if (scrolled == null) {
+      return false;
+    }
+    @Nullable AccessibilityNodeInfoCompat item = BrowseBuffers.itemInView(scrolled, forward);
+    if (item == null) {
+      return false;
+    }
+    LogUtils.d(TAG, "Browse buffer item in view after the scroll: %s", item);
+    pipelineInterpretations.input(
+        interpretation.eventId(),
+        interpretation.event(),
+        ManualScroll.builder()
+            .setDirection(interpretation.direction())
+            .setScreenState(screenState.getStableScreenState())
+            .setItemInView(item)
+            .build());
     return true;
   }
 
