@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">കമാൻഡ് ചേർക്കുക</string>
     <string name="script_builder_triggers">ട്രിഗറുകൾ</string>
     <string name="script_builder_add_trigger">ട്രിഗർ ചേർക്കുക</string>
+    <string name="script_builder_steps">ഘട്ടങ്ങൾ</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d ഘട്ടം</item>
         <item quantity="other">%1$d ഘട്ടങ്ങൾ</item>
