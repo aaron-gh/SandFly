@@ -87,7 +87,8 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
   // Whether the track has the fast path, and its underrun count when its buffer was last sized.
   @Volatile private var fastPath = false
   @Volatile private var underruns = 0
-  // The fast path's buffer size, once it has had to grow, kept for new tracks and outputs.
+  // The fast path's buffer size, once it has had to grow, kept for new tracks and outputs until a
+  // call ends.
   @Volatile private var fastFrames = 0
   // Set when the track starts, until its first write completes. Running short before that is only
   // the track starting, not a buffer too small.
@@ -809,11 +810,14 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
 
   /**
    * Replaces the track with a new one, which takes the output Android picks now. A track keeps the
-   * output it was made for in some cases, such as the earpiece after a call.
+   * output it was made for in some cases, such as the earpiece after a call. The new track starts
+   * with the smallest fast path buffer again: the mixer runs short more often during a call, and a
+   * buffer grown then delayed every sound after the call until SandFly restarted.
    */
   private fun remake() {
     synchronized(lock) {
       if (released || broken) return
+      fastFrames = 0
       if (thread != null) {
         remakeTrack = true
         interrupt(track)
@@ -1323,7 +1327,10 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     val grown = if (fastPath) size + burstFrames else size * 2
     output.setBufferSizeInFrames(minOf(grown, limit))
     settleWrites = 2 * output.bufferSizeInFrames / burstFrames
-    if (fastPath) fastFrames = output.bufferSizeInFrames
+    if (fastPath) {
+      // Not kept for the next track while this one is being replaced, such as after a call.
+      synchronized(lock) { if (!remakeTrack) fastFrames = output.bufferSizeInFrames }
+    }
     LogUtils.d(TAG, "Track ran short, now %d frames", output.bufferSizeInFrames)
   }
 
