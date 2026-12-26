@@ -45,6 +45,7 @@ import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForLogicalNavigation;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget.TargetType;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.SheetsGrid;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction;
@@ -624,9 +625,11 @@ public class DirectionNavigationActor implements UserInputEventListener {
       pivot = AccessibilityServiceCompatUtils.getRootInActiveWindow(service);
     }
 
-    // Outside web content, these targets are found among the window's nodes.
-    if (NavigationTarget.isWebOnlyTarget(targetType)
-        && !WebInterfaceUtils.supportsWebActions(pivot)) {
+    // Outside web content, these targets are found among the window's nodes. In web content, the
+    // page's browse buffer finds them, not the page's own search.
+    if (BrowseBuffers.isWeb(pivot)
+        || (NavigationTarget.isWebOnlyTarget(targetType)
+            && !WebInterfaceUtils.supportsWebActions(pivot))) {
       boolean moved =
           sendNavigationAction(
               new NavigationAction.Builder()

@@ -229,6 +229,19 @@ object WebTreeOrder {
   }
 
   /**
+   * The number of children of [node] that count, and what [node] is, by the same rules as the
+   * search: a text node's lines don't count as children. For the browse buffer, which reads the
+   * whole page.
+   */
+  @JvmStatic
+  fun childCountOf(node: AccessibilityNodeInfoCompat): Int =
+    if (CompatTree.isText(node)) 0 else node.childCount
+
+  @JvmStatic
+  fun kindOf(node: AccessibilityNodeInfoCompat, childCount: Int): Kind =
+    CompatTree.kind(node, childCount)
+
+  /**
    * The next item after [pivot] in web content, going [forward] or back, or `null` when the page
    * should be asked: no item in the page in that direction, an item in doubt, or too many nodes to
    * read.

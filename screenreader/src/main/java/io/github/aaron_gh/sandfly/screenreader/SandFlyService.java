@@ -235,6 +235,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles;
 import io.github.aaron_gh.sandfly.screenreader.gesture.ItemGestures;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
 import io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardExploration;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
 import io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardHover;
 import io.github.aaron_gh.sandfly.screenreader.gesture.OtherTouchServices;
 import io.github.aaron_gh.sandfly.screenreader.gesture.PowerCommands;
@@ -1610,6 +1611,7 @@ public class SandFlyService extends AccessibilityServiceCompat
         touchInteractionMonitor.onTouchInteractionStart(event.getEventTime());
       }
     }
+    BrowseBuffers.onAccessibilityEvent(event);
     if (event.getEventType() == AccessibilityEvent.TYPE_VIEW_SCROLLED
         && FeatureSupport.supportGestureDetection()) {
       // The focused item may have moved, so single taps go by where it is once it is focused
@@ -5350,6 +5352,7 @@ public class SandFlyService extends AccessibilityServiceCompat
 
   /** Shuts down the infrastructure in case it has been initialized. */
   protected void shutdownInfrastructure() {
+    BrowseBuffers.clear();
     stopNodeQueries();
     setServiceState(ServiceStateListener.SERVICE_STATE_SHUTTING_DOWN);
     if (liftCancelStrip != null) {
@@ -5516,6 +5519,22 @@ public class SandFlyService extends AccessibilityServiceCompat
     }
     onTapExploration();
     touchExplorationInterpreter.onNodeTouched(target, EVENT_ID_UNTRACKED);
+    touchExplorationInterpreter.onTouchEndedEarly(EVENT_ID_UNTRACKED);
+  }
+
+  /**
+   * Handles a tap on a web page whose item {@code node} SandFly found in the page's browse buffer
+   * where the finger lifted, or null for none, as touch exploration would: the item is touched, and
+   * the touch ends.
+   */
+  public void onWebItemTapped(@Nullable AccessibilityNodeInfoCompat node) {
+    if (touchExplorationInterpreter == null || PauseController.isPaused()) {
+      return;
+    }
+    onTapExploration();
+    if (node != null) {
+      touchExplorationInterpreter.onNodeTouched(node, EVENT_ID_UNTRACKED);
+    }
     touchExplorationInterpreter.onTouchEndedEarly(EVENT_ID_UNTRACKED);
   }
 

@@ -552,10 +552,12 @@ public class EventFilter {
       boolean continuousReading) {
     spokenFirst = null;
     if (continuousReading || !shouldSpeakFocusEarly(info)) {
+      LogUtils.d(TAG, "Early speech: not by source %s", info.sourceAction);
       return false;
     }
     if (focusedNode.equals(failedFocusNode)
         && SystemClock.uptimeMillis() - failedFocusTime < FAILED_FOCUS_MS) {
+      LogUtils.d(TAG, "Early speech: focus failed on it before");
       return false;
     }
     boolean touch = isTouchExploration(info);
@@ -579,6 +581,7 @@ public class EventFilter {
       node = copy;
     }
     if (!shouldSpeakFocusBeforeAction(node, touch)) {
+      LogUtils.d(TAG, "Early speech: not for this node");
       return false;
     }
     AccessibilityEvent event = focusEventFor(node);
@@ -601,6 +604,7 @@ public class EventFilter {
       return false;
     }
     if (!hasSpeech(feedback)) {
+      LogUtils.d(TAG, "Early speech: nothing to say");
       // Some nodes show their content only once focused, so they are left to the action.
       globalVariables.restoreFocusState(saved);
       return false;

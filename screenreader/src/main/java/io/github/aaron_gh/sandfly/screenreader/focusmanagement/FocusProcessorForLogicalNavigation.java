@@ -94,6 +94,8 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.PdfViewSwipe;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SidewaysSwipe;
 import io.github.aaron_gh.sandfly.screenreader.interpreters.InputFocusInterpreter;
 import io.github.aaron_gh.sandfly.screenreader.screenelements.ScreenElements;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffer;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
 import io.github.aaron_gh.sandfly.screenreader.selector.VerticalNavigation;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenState;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenStateMonitor;
@@ -815,6 +817,9 @@ public class FocusProcessorForLogicalNavigation {
         LogUtils.d(TAG, "Focused an item in the list that was scrolled.");
         return true;
       }
+    }
+    if (!batchWaiting && navigateInBrowseBuffer(currentFocus, navigationAction, eventId)) {
+      return true;
     }
     AccessibilityNodeInfoCompat pivot =
         getPivotNodeForNavigationAction(navigationAction, currentFocus);
@@ -4530,6 +4535,96 @@ public class FocusProcessorForLogicalNavigation {
    * scroll comes within the navigation's scroll window, so it is not taken for a manual scroll.
    * (#621)
    */
+  /**
+   * Moves by {@code navigationAction} in the web page that {@code currentFocus} is on, by the
+   * page's browse buffer: the next item, heading, link, control or container, or the first or last
+   * item. Returns false, leaving the move to the usual navigation, outside web content, for other
+   * moves, and at the first or last item of the page, from where the move leaves the page.
+   */
+  private boolean navigateInBrowseBuffer(
+      @Nullable AccessibilityNodeInfoCompat currentFocus,
+      NavigationAction navigationAction,
+      EventId eventId) {
+    if (currentFocus == null) {
+      return false;
+    }
+    int actionType = navigationAction.actionType;
+    boolean jump =
+        actionType == NavigationAction.JUMP_TO_TOP || actionType == NavigationAction.JUMP_TO_BOTTOM;
+    int targetType = navigationAction.targetType;
+    if (!jump
+        && (actionType != NavigationAction.DIRECTIONAL_NAVIGATION
+            || !browsesTo(targetType)
+            || navigationAction.searchDirection == TraversalStrategy.SEARCH_FOCUS_UNKNOWN)) {
+      return false;
+    }
+    @Nullable BrowseBuffer buffer = BrowseBuffers.bufferFor(currentFocus);
+    if (buffer == null || buffer.getSize() == 0) {
+      return false;
+    }
+    int found = buffer.indexOf(currentFocus);
+    // From a node that holds items, such as the page itself, the next item is the first inside it.
+    int from = buffer.isAtOrInside(currentFocus, found) ? found : found - 1;
+    int index;
+    if (jump) {
+      index = actionType == NavigationAction.JUMP_TO_TOP ? 0 : buffer.getSize() - 1;
+    } else {
+      boolean forward =
+          TraversalStrategyUtils.getLogicalDirection(
+                  navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service))
+              == TraversalStrategy.SEARCH_FOCUS_FORWARD;
+      index = buffer.next(from, forward, i -> BrowseBuffers.accepts(buffer, i, from, targetType));
+    }
+    if (index < 0) {
+      LogUtils.d(TAG, "Browse buffer: no item there from item %d of %d", from, buffer.getSize());
+      if (jump
+          || targetType == NavigationTarget.TARGET_DEFAULT
+          || navigationAction.shouldContinueOutsideWeb) {
+        // Past the page's first or last item, the move goes on in the app around the page.
+        return false;
+      }
+      boolean forward =
+          TraversalStrategyUtils.getLogicalDirection(
+                  navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service))
+              == TraversalStrategy.SEARCH_FOCUS_FORWARD;
+      String name = NavigationTarget.htmlTargetToDisplayName(service, targetType);
+      if (TextUtils.isEmpty(name)) {
+        name = NavigationTarget.nativeTargetToDisplayName(service, targetType);
+      }
+      if (!TextUtils.isEmpty(name)) {
+        announce(
+            service.getString(forward ? R.string.end_of_page : R.string.start_of_page, name),
+            eventId);
+      }
+      return true;
+    }
+    AccessibilityNodeInfoCompat target = buffer.getItems().get(index).getNode();
+    if (!target.refresh()) {
+      // The page changed under the buffer: read it again for the next move.
+      BrowseBuffers.build(buffer.getRoot());
+      return false;
+    }
+    if (!setAccessibilityFocusInternal(target, navigationAction, eventId)) {
+      return false;
+    }
+    LogUtils.d(TAG, "Browse buffer item %d of %d: %s", index, buffer.getSize(), target);
+    lastLogicalDirection =
+        TraversalStrategyUtils.getLogicalDirection(
+            navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service));
+    showWebItemOnScreen(target, eventId);
+    return true;
+  }
+
+  /** Whether moves to {@code targetType} in web content go by the browse buffer. */
+  private static boolean browsesTo(@TargetType int targetType) {
+    return targetType == NavigationTarget.TARGET_DEFAULT
+        || targetType == NavigationTarget.TARGET_HEADING
+        || targetType == NavigationTarget.TARGET_CONTROL
+        || targetType == NavigationTarget.TARGET_LINK
+        || (NavigationTarget.isWebOnlyTarget(targetType)
+            && !NavigationTarget.supportsTableNavigation(targetType));
+  }
+
   private void showWebItemOnScreen(AccessibilityNodeInfoCompat target, EventId eventId) {
     if (!WebInterfaceUtils.isOutsideWebViewport(target)) {
       return;

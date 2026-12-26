@@ -125,6 +125,8 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.GboardPopupNotes;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureController;
 import io.github.aaron_gh.sandfly.screenreader.gesture.NearbyItemLookup;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SingleTapZone;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffer;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SwipeReportDelay;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLog;
 import io.github.aaron_gh.sandfly.screenreader.gesture.HeldTouchExplores;
@@ -487,6 +489,12 @@ public class TouchInteractionMonitor
   private @Nullable AccessibilityNodeInfoCompat gboardRoot;
   // Whether this touch is being explored here instead of by touch exploration.
   private boolean exploringKeyboard;
+
+  // Whether this touch explores a web page by its browse buffer, from its motion events, instead of
+  // by touch exploration's hover events, and the buffer and item found last.
+  private boolean exploringWeb;
+  private @Nullable BrowseBuffer webBuffer;
+  private int lastWebItem = -1;
   // Whether a second finger typed the explored key during this touch on the keyboard.
   private boolean splitTappedKeyboard;
   // The popup that Gboard opened during this touch, such as its popup of alternative characters.
@@ -1355,6 +1363,10 @@ public class TouchInteractionMonitor
       exploreKeyboard(event);
       return;
     }
+    if (exploringWeb) {
+      exploreWeb(event);
+      return;
+    }
     if (followingHeldTouch) {
       followHeldTouch(event);
       return;
@@ -1955,6 +1967,9 @@ public class TouchInteractionMonitor
       KeyboardHover.exit();
     }
     exploringKeyboard = false;
+    exploringWeb = false;
+    webBuffer = null;
+    lastWebItem = -1;
     gboardPopup = null;
     gboardPopupKeys = ImmutableList.of();
     gboardPopupFetches = 0;
@@ -2905,6 +2920,17 @@ public class TouchInteractionMonitor
     AccessibilityNodeInfoCompat focused = focusedNode;
     if (focused == null) {
       return false;
+    }
+    // On a web page, the browse buffer tells the items apart, as touch exploration there goes by it.
+    @Nullable BrowseBuffer buffer =
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.R ? BrowseBuffers.bufferFor(focused) : null;
+    if (buffer != null && buffer.getSize() > 0) {
+      int under = buffer.itemAt(x, y, /* distancePx= */ 0f, 0, 0);
+      boolean other = under >= 0 && under != buffer.indexOf(focused);
+      if (other && GestureLog.getEnabled()) {
+        Log.d(DEBUG_GESTURE_TAG, "Other web item at the touch, no single tap: " + under);
+      }
+      return other;
     }
     try {
       AccessibilityNodeInfoCompat other = nearbyItemLookup.otherItemAt(focused, (int) x, (int) y);
@@ -4253,6 +4279,9 @@ public class TouchInteractionMonitor
       startExploringKeyboard(caller);
       return;
     }
+    if (state == STATE_TOUCH_INTERACTING && startExploringWeb(caller)) {
+      return;
+    }
     if (stationaryTouch != StationaryTouch.NONE) {
       return;
     }
@@ -4297,6 +4326,98 @@ public class TouchInteractionMonitor
       throw packExceptionWithCallerInfo(e);
     }
     stateChangeRequested = true;
+  }
+
+  /**
+   * Explores a touch on a web page here, by the page's browse buffer and the touch's motion events,
+   * instead of requesting touch exploration, whose hover events the page reports late, for another
+   * node, or not at all. A tap whose finger already lifted touches the item where it lifted. Returns
+   * false, leaving the touch to touch exploration, when the finger is not on a page read into a
+   * buffer.
+   */
+  private boolean startExploringWeb(String caller) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R
+        || isOnKeyboard(lastFingerX, lastFingerY)
+        || receivedPointerTracker.getReceivedPointerDownCount() > 1) {
+      return false;
+    }
+    @Nullable AccessibilityWindowInfo window =
+        KeyboardExploration.appWindowAt(service, windows(), lastFingerX, lastFingerY);
+    if (window == null) {
+      return false;
+    }
+    @Nullable BrowseBuffer buffer = BrowseBuffers.bufferAt(window, lastFingerX, lastFingerY);
+    if (buffer == null || buffer.getSize() == 0) {
+      return false;
+    }
+    twoStrokeSwipes.flush();
+    keepMonitorTouchExplore = false;
+    requestTouchExplorationDelayed.cancel();
+    gestureDetector.clear();
+    int index = webItemAt(buffer, lastFingerX, lastFingerY);
+    if (!fingerDown) {
+      LogUtils.v(LOG_TAG, "Web page tapped, instead of %s: item %d", caller, index);
+      service.onWebItemTapped(index < 0 ? null : buffer.getItems().get(index).getNode());
+      clearGestureDetectorOnNextDown = true;
+      return true;
+    }
+    LogUtils.v(LOG_TAG, "Exploring the web page, instead of %s", caller);
+    exploringWeb = true;
+    webBuffer = buffer;
+    lastWebItem = -1;
+    touchWebItem(index);
+    return true;
+  }
+
+  private void exploreWeb(MotionEvent event) {
+    switch (event.getActionMasked()) {
+      case ACTION_MOVE -> {
+        BrowseBuffer buffer = webBuffer;
+        if (buffer == null) {
+          return;
+        }
+        if (!buffer.contains(lastFingerX, lastFingerY)) {
+          // Off the page, such as onto the browser's toolbar: touch exploration finds what is there.
+          LogUtils.v(LOG_TAG, "The finger left the web page: touch exploration");
+          exploringWeb = false;
+          webBuffer = null;
+          lastWebItem = -1;
+          service.onKeyboardTouchLeft();
+          requestTouchExploration("leftWebPage");
+          return;
+        }
+        touchWebItem(webItemAt(buffer, lastFingerX, lastFingerY));
+      }
+      // A second finger activates the item explored: split tap.
+      case MotionEvent.ACTION_POINTER_DOWN -> {
+        if (event.getPointerCount() == 2 && lastWebItem >= 0) {
+          service.onKeyboardSplitTap();
+        }
+      }
+      case MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+        if (event.getActionMasked() == MotionEvent.ACTION_UP) {
+          service.onKeyboardTouchEnded();
+        }
+        exploringWeb = false;
+        webBuffer = null;
+        lastWebItem = -1;
+      }
+      default -> {}
+    }
+  }
+
+  private int webItemAt(BrowseBuffer buffer, float x, float y) {
+    display.getRealSize(screenSize);
+    return buffer.itemAt(x, y, singleTapDistancePx, screenSize.x, screenSize.y);
+  }
+
+  private void touchWebItem(int index) {
+    BrowseBuffer buffer = webBuffer;
+    if (buffer == null || index < 0 || index == lastWebItem) {
+      return;
+    }
+    lastWebItem = index;
+    service.onKeyboardNodeTouched(buffer.getItems().get(index).getNode());
   }
 
   /**

@@ -1,0 +1,395 @@
+/*
+ * Copyright 2026 SandFly contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package io.github.aaron_gh.sandfly.screenreader.web
+
+import android.graphics.Rect
+import android.os.SystemClock
+import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityWindowInfo
+import androidx.annotation.MainThread
+import androidx.annotation.VisibleForTesting
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.WebTreeOrder
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.Role
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
+
+/**
+ * The browse buffers of the web pages on the screen, one per window, built from each page's node
+ * tree when browse mode first needs it and again after the page changes.
+ *
+ * Browse mode reads the page from its buffer, as NVDA's virtual buffer does, instead of relying on
+ * the page's own search for the next item, its hover events for touch, and its focus events for
+ * speech, which Chromium and WebView versions keep changing.
+ */
+@MainThread
+object BrowseBuffers {
+  private const val TAG = "BrowseBuffers"
+
+  /** Most nodes read to build one buffer. */
+  @VisibleForTesting const val MAX_NODES = 6000
+
+  /** Deepest node read below the page. */
+  private const val MAX_DEPTH = 80
+
+  /** Most parents read to find the page that a node is on. */
+  private const val MAX_PAGE_LEVELS = 80
+
+  private const val WEB_VIEW_CLASS = "android.webkit.WebView"
+
+  private val buffers = HashMap<Int, BrowseBuffer>()
+  private val stale = HashSet<Int>()
+
+  /** Whether [node] is web content: on a page, or the page itself. */
+  @JvmStatic
+  fun isWeb(node: AccessibilityNodeInfoCompat?): Boolean = node != null && pageOf(node) != null
+
+  /**
+   * The page that [node] is on: its outermost web view, which holds the page's frames, or null if
+   * [node] is not web content.
+   */
+  @JvmStatic
+  fun pageOf(node: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
+    var page: AccessibilityNodeInfoCompat? = null
+    var current: AccessibilityNodeInfoCompat? = node
+    var level = 0
+    while (current != null && level < MAX_PAGE_LEVELS) {
+      if (Role.getRole(current) == Role.ROLE_WEB_VIEW) page = current
+      current = current.parent
+      level++
+    }
+    return page
+  }
+
+  /** The buffer of the page that [node] is on, built again if the page changed. Null off pages. */
+  @JvmStatic
+  fun bufferFor(node: AccessibilityNodeInfoCompat): BrowseBuffer? {
+    val page = pageOf(node) ?: return null
+    val buffer = buffers[page.windowId]
+    if (buffer != null && buffer.root == page && page.windowId !in stale) return buffer
+    return build(page)
+  }
+
+  /** Windows found to have no page, with when they were searched. */
+  private val noPage = HashMap<Int, Long>()
+
+  /** How long a window searched without finding a page is not searched again. */
+  private const val NO_PAGE_MS = 2_000L
+
+  /** Most nodes read to find the page in a window. */
+  private const val MAX_PAGE_SEARCH_NODES = 300
+
+  /**
+   * The buffer of the page in [window] that holds [x], [y], read if it hasn't been or the page
+   * changed, or null if there is no page there.
+   */
+  @JvmStatic
+  fun bufferAt(window: AccessibilityWindowInfo, x: Float, y: Float): BrowseBuffer? {
+    val windowId = window.id
+    if (windowId !in buffers) {
+      val searched = noPage[windowId]
+      if (searched != null && SystemClock.uptimeMillis() - searched < NO_PAGE_MS) return null
+      val page = window.root?.let { findPage(AccessibilityNodeInfoCompat.wrap(it)) }
+      if (page == null) {
+        noPage[windowId] = SystemClock.uptimeMillis()
+        return null
+      }
+      noPage.remove(windowId)
+      build(page)
+    }
+    return bufferAt(windowId, x, y)
+  }
+
+  /** The outermost web view under [root], found breadth first, or null. */
+  private fun findPage(root: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
+    val pending = ArrayDeque<AccessibilityNodeInfoCompat>()
+    pending.add(root)
+    var reads = 0
+    while (pending.isNotEmpty() && reads < MAX_PAGE_SEARCH_NODES) {
+      val node = pending.removeFirst()
+      if (Role.getRole(node) == Role.ROLE_WEB_VIEW) return node
+      for (i in 0 until node.childCount) {
+        reads++
+        node.getChild(i)?.let { pending.add(it) }
+      }
+    }
+    return null
+  }
+
+  /**
+   * The buffer of the page in window [windowId] whose page holds [x], [y], built again if the page
+   * changed, or null if no page there has been read.
+   */
+  @JvmStatic
+  fun bufferAt(windowId: Int, x: Float, y: Float): BrowseBuffer? {
+    val buffer = buffers[windowId] ?: return null
+    val current =
+      if (windowId in stale) {
+        if (!buffer.root.refresh()) {
+          buffers.remove(windowId)
+          stale.remove(windowId)
+          return null
+        }
+        build(buffer.root)
+      } else {
+        buffer
+      }
+    return current.takeIf { it.contains(x, y) }
+  }
+
+  /** The windows with a page read into a buffer. */
+  @JvmStatic
+  fun windowsWithPages(): Set<Int> = buffers.keys
+
+  /**
+   * Notes [event]: a change in a window with a buffer marks it to be built again, and an event
+   * from a web view makes its page known for touches on it before any navigation there.
+   */
+  @JvmStatic
+  fun onAccessibilityEvent(event: AccessibilityEvent) {
+    when (event.eventType) {
+      AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED,
+      AccessibilityEvent.TYPE_VIEW_SCROLLED -> {
+        val windowId = event.windowId
+        if (windowId in buffers) {
+          stale.add(windowId)
+        } else if (WEB_VIEW_CLASS.contentEquals(event.className)) {
+          val source = event.source ?: return
+          val page = pageOf(AccessibilityNodeInfoCompat.wrap(source)) ?: return
+          buffers[windowId] = BrowseBuffer(page, emptyList())
+          stale.add(windowId)
+        }
+      }
+      AccessibilityEvent.TYPE_WINDOWS_CHANGED -> {
+        stale.addAll(buffers.keys)
+        noPage.clear()
+      }
+      AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> noPage.remove(event.windowId)
+      else -> {}
+    }
+  }
+
+  /** Forgets every buffer, as when SandFly stops. */
+  @JvmStatic
+  fun clear() {
+    buffers.clear()
+    stale.clear()
+    noPage.clear()
+  }
+
+  /** Reads [page] into a buffer and keeps it for its window. */
+  @JvmStatic
+  fun build(page: AccessibilityNodeInfoCompat): BrowseBuffer {
+    val start = SystemClock.uptimeMillis()
+    val builder = Builder()
+    builder.children(page, depth = 0, ancestors = listOf(page), insideControl = false)
+    val buffer = BrowseBuffer(page, builder.items)
+    buffers[page.windowId] = buffer
+    stale.remove(page.windowId)
+    LogUtils.d(
+      TAG,
+      "Page read: %d items from %d nodes in %d ms",
+      buffer.size,
+      builder.reads,
+      SystemClock.uptimeMillis() - start,
+    )
+    return buffer
+  }
+
+  private class Builder {
+    val items = ArrayList<BrowseItem>()
+    var reads = 0
+
+    fun children(
+      node: AccessibilityNodeInfoCompat,
+      depth: Int,
+      ancestors: List<AccessibilityNodeInfoCompat>,
+      insideControl: Boolean,
+    ) {
+      val count = WebTreeOrder.childCountOf(node)
+      for (i in 0 until count) {
+        if (reads >= MAX_NODES) return
+        val child = node.getChild(i) ?: continue
+        reads++
+        visit(child, depth + 1, ancestors, insideControl)
+      }
+    }
+
+    fun visit(
+      node: AccessibilityNodeInfoCompat,
+      depth: Int,
+      ancestors: List<AccessibilityNodeInfoCompat>,
+      insideControl: Boolean,
+    ) {
+      val count = WebTreeOrder.childCountOf(node)
+      when (WebTreeOrder.kindOf(node, count)) {
+        WebTreeOrder.Kind.TEXT -> if (!insideControl) add(node, ancestors)
+        WebTreeOrder.Kind.ACTION -> add(node, ancestors)
+        WebTreeOrder.Kind.SKIP -> {}
+        WebTreeOrder.Kind.CONTROL -> {
+          add(node, ancestors)
+          if (depth < MAX_DEPTH) children(node, depth, ancestors + node, insideControl = true)
+        }
+        WebTreeOrder.Kind.CONTAINER,
+        WebTreeOrder.Kind.UNSURE -> {
+          val before = items.size
+          if (depth < MAX_DEPTH) children(node, depth, ancestors + node, insideControl)
+          // A clickable section with nothing to stop at inside is an item of its own.
+          if (items.size == before && (hasText(node) || isActionable(node))) add(node, ancestors)
+        }
+      }
+    }
+
+    private fun add(node: AccessibilityNodeInfoCompat, ancestors: List<AccessibilityNodeInfoCompat>) {
+      val bounds = Rect()
+      node.getBoundsInScreen(bounds)
+      items.add(BrowseItem(node, bounds, ancestors, node.isVisibleToUser && !bounds.isEmpty))
+    }
+  }
+
+  private fun hasText(node: AccessibilityNodeInfoCompat): Boolean =
+    !node.text.isNullOrBlank() || !node.contentDescription.isNullOrBlank()
+
+  private fun isActionable(node: AccessibilityNodeInfoCompat): Boolean =
+    node.isClickable || node.isLongClickable || node.isFocusable || node.isEditable
+
+  /**
+   * Whether the item at [index] is one that a move to [targetType] stops at, coming from the item at
+   * [from]. Containers, such as lists, tables and landmarks, are stopped at by their first item.
+   */
+  @JvmStatic
+  fun accepts(buffer: BrowseBuffer, index: Int, from: Int, targetType: Int): Boolean =
+    when (targetType) {
+      NavigationTarget.TARGET_DEFAULT -> true
+      NavigationTarget.TARGET_HEADING ->
+        firstItemOf(buffer, index, from) { node -> headingLevel(node) >= 0 }
+      NavigationTarget.TARGET_HTML_ELEMENT_HEADING_1,
+      NavigationTarget.TARGET_HTML_ELEMENT_HEADING_2,
+      NavigationTarget.TARGET_HTML_ELEMENT_HEADING_3,
+      NavigationTarget.TARGET_HTML_ELEMENT_HEADING_4,
+      NavigationTarget.TARGET_HTML_ELEMENT_HEADING_5,
+      NavigationTarget.TARGET_HTML_ELEMENT_HEADING_6 -> {
+        val level = targetType - NavigationTarget.TARGET_HTML_ELEMENT_HEADING_1 + 1
+        firstItemOf(buffer, index, from) { node -> headingLevel(node) == level }
+      }
+      NavigationTarget.TARGET_CONTAINER,
+      NavigationTarget.TARGET_HTML_ELEMENT_LIST,
+      NavigationTarget.TARGET_HTML_ELEMENT_TABLE,
+      NavigationTarget.TARGET_HTML_ELEMENT_ARIA_LANDMARK -> {
+        val filter = NavigationTarget.createContainerFilter(targetType)
+        firstItemOf(buffer, index, from, levels = Int.MAX_VALUE) { node ->
+          filter.accept(node) ||
+            (targetType == NavigationTarget.TARGET_HTML_ELEMENT_ARIA_LANDMARK &&
+              AccessibilityNodeInfoUtils.isWebLandmark(node))
+        }
+      }
+      NavigationTarget.TARGET_HTML_ELEMENT_LIST_ITEM ->
+        firstItemOf(buffer, index, from) { node ->
+          chromeRole(node) == "listItem" ||
+            node.collectionItemInfo != null ||
+            AccessibilityNodeInfoUtils.nodeIsListOrGridItem(node)
+        }
+      NavigationTarget.TARGET_HTML_ELEMENT_VISITED_LINK -> false
+      else -> {
+        val roles = ROLES[targetType]
+        val matches: (AccessibilityNodeInfoCompat) -> Boolean =
+          when (targetType) {
+            NavigationTarget.TARGET_CONTROL -> { node -> isControl(node) }
+            NavigationTarget.TARGET_HTML_ELEMENT_EDIT_FIELD -> { node ->
+                node.isEditable || chromeRole(node) in EDIT_ROLES
+              }
+            NavigationTarget.TARGET_HTML_ELEMENT_FOCUSABLE_ITEM -> { node -> node.isFocusable }
+            NavigationTarget.TARGET_HTML_ELEMENT_GRAPHIC -> { node ->
+                chromeRole(node) in GRAPHIC_ROLES || Role.getRole(node) == Role.ROLE_IMAGE
+              }
+            else -> { node -> roles != null && chromeRole(node) in roles }
+          }
+        firstItemOf(buffer, index, from, matches = matches)
+      }
+    }
+
+  /**
+   * The level of heading [node], 0 for a heading without one, or -1 if it is no heading. Chromium
+   * reports headings by their role and its description, such as "heading 2", and not always as
+   * Android headings.
+   */
+  @JvmStatic
+  fun headingLevel(node: AccessibilityNodeInfoCompat): Int {
+    val chromeRole = AccessibilityNodeInfoUtils.getChromeRole(node)?.toString()
+    // Chromium marks table headers as Android headings too; its role tells them apart.
+    val heading =
+      if (chromeRole.isNullOrEmpty()) AccessibilityNodeInfoUtils.isHeading(node)
+      else chromeRole == "heading"
+    if (!heading) return -1
+    val description = node.roleDescription?.toString() ?: return 0
+    return Regex("\\d").find(description)?.value?.toIntOrNull() ?: 0
+  }
+
+  private fun chromeRole(node: AccessibilityNodeInfoCompat): String? =
+    AccessibilityNodeInfoUtils.getChromeRole(node)?.toString()
+
+  /** Whether [node] is a control: something to act on other than a link. */
+  private fun isControl(node: AccessibilityNodeInfoCompat): Boolean {
+    val role = chromeRole(node)
+    return role in CONTROL_ROLES || node.isEditable || node.isCheckable
+  }
+
+  private val BUTTON_ROLES = setOf("button", "toggleButton", "popUpButton", "menuButton")
+  private val CHECK_ROLES = setOf("checkBox", "switch", "menuItemCheckBox", "toggleButton")
+  private val RADIO_ROLES = setOf("radioButton", "menuItemRadio")
+  private val EDIT_ROLES = setOf("textField", "searchBox", "textFieldWithComboBox", "spinButton")
+  private val COMBO_ROLES =
+    setOf("comboBoxSelect", "comboBoxMenuButton", "comboBoxGrouping", "textFieldWithComboBox", "listBox")
+  private val GRAPHIC_ROLES = setOf("image", "svgRoot", "graphicsDocument", "graphicsSymbol", "figure")
+  private val CONTROL_ROLES =
+    BUTTON_ROLES + CHECK_ROLES + RADIO_ROLES + EDIT_ROLES + COMBO_ROLES +
+      setOf("slider", "tab", "menuItem", "listBoxOption", "disclosureTriangle", "colorWell", "date", "dateTime", "inputTime")
+
+  /** The Chromium roles that a move to each kind of web element stops at. */
+  private val ROLES =
+    mapOf(
+      NavigationTarget.TARGET_LINK to setOf("link"),
+      NavigationTarget.TARGET_HTML_ELEMENT_UNVISITED_LINK to setOf("link"),
+      NavigationTarget.TARGET_HTML_ELEMENT_BUTTON to BUTTON_ROLES,
+      NavigationTarget.TARGET_HTML_ELEMENT_CHECKBOX to CHECK_ROLES,
+      NavigationTarget.TARGET_HTML_ELEMENT_RADIO to RADIO_ROLES,
+      NavigationTarget.TARGET_HTML_ELEMENT_COMBOBOX to COMBO_ROLES,
+    )
+
+  /**
+   * Whether the item at [index] is the first item inside a node that [matches], one of its own
+   * nodes or one of the few nearest nodes holding it, that doesn't also hold the item at [from].
+   */
+  private fun firstItemOf(
+    buffer: BrowseBuffer,
+    index: Int,
+    from: Int,
+    levels: Int = MAX_HOLDING_LEVELS,
+    matches: (AccessibilityNodeInfoCompat) -> Boolean,
+  ): Boolean {
+    val item = buffer.items[index]
+    val candidates = listOf(item.node) + item.ancestors.asReversed().take(levels)
+    val holder = candidates.firstOrNull { it != buffer.root && matches(it) } ?: return false
+    if (holder == item.node) return true
+    if (from >= 0 && buffer.items[from].ancestors.contains(holder)) return false
+    return index == 0 || !buffer.items[index - 1].ancestors.contains(holder)
+  }
+
+  /** How many of the nodes holding an item are checked for the heading or container it starts. */
+  private const val MAX_HOLDING_LEVELS = 4
+}
