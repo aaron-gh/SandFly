@@ -89,10 +89,18 @@ object HoverlessWindows {
    * Returns the item to focus for a hover entering [touched], which touch exploration found nothing
    * to focus for, or null. The item is the one at the finger's position as touch exploration
    * started, when [touched] is an empty container covering most of an app window. The container may
-   * be focusable, as long as it has nothing to speak.
+   * be focusable, as long as it has nothing to speak. With nothing at that position, the nearest
+   * item within [distancePx] of it, as [SingleTapZone] counts it on a [screenWidth] by
+   * [screenHeight] screen: Chrome reports no hover for a touch in the gap beside a link.
    */
   @JvmStatic
-  fun itemUnderFinger(touched: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
+  @JvmOverloads
+  fun itemUnderFinger(
+    touched: AccessibilityNodeInfoCompat,
+    distancePx: Float = 0f,
+    screenWidth: Int = 0,
+    screenHeight: Int = 0,
+  ): AccessibilityNodeInfoCompat? {
     if (!hasStart || SystemClock.uptimeMillis() - startTimeMs > START_POINT_MS) {
       LogUtils.d(TAG, "Empty hover: no finger position for the touch")
       return null
@@ -127,7 +135,8 @@ object HoverlessWindows {
     // root doesn't reach them, and their hover goes to a focusable container in that view.
     val item =
       KeyboardExploration.nodeUnder(root, startX, startY)?.takeIf { it != touched }
-        ?: KeyboardExploration.nodeUnder(touched, startX, startY)
+        ?: KeyboardExploration.nodeUnder(touched, startX, startY)?.takeIf { it != touched }
+        ?: nearestItemWithin(root, touched, windowBounds, distancePx, screenWidth, screenHeight)
     if (item == null || item == touched) {
       LogUtils.d(TAG, "Empty hover: no item at %d, %d in the window's nodes", x, y)
       return null
@@ -147,6 +156,76 @@ object HoverlessWindows {
     LogUtils.d(TAG, "Hover entered an empty container; the item at %d, %d is focused", x, y)
     return item
   }
+
+  /** Most nodes read to find the nearest item beside the finger. */
+  private const val MAX_NEAREST_NODES = 300
+
+  /**
+   * Returns the item nearest the finger's start position within [distancePx] of it, under [root]:
+   * one that touch exploration focuses, not [touched] and not covering most of [windowBounds]. Only
+   * nodes whose bounds reach within [distancePx] of the position are read.
+   */
+  private fun nearestItemWithin(
+    root: AccessibilityNodeInfoCompat,
+    touched: AccessibilityNodeInfoCompat,
+    windowBounds: Rect,
+    distancePx: Float,
+    screenWidth: Int,
+    screenHeight: Int,
+  ): AccessibilityNodeInfoCompat? {
+    if (distancePx <= 0f) {
+      return null
+    }
+    val reach =
+      Rect(
+        (startX - distancePx).toInt(),
+        (startY - distancePx).toInt(),
+        (startX + distancePx).toInt() + 1,
+        (startY + distancePx).toInt() + 1,
+      )
+    var best: AccessibilityNodeInfoCompat? = null
+    var bestDistance = Float.MAX_VALUE
+    var nodesLeft = MAX_NEAREST_NODES
+    val bounds = Rect()
+    val pending = ArrayDeque<Pair<AccessibilityNodeInfoCompat, Int>>()
+    pending.add(root to 0)
+    while (pending.isNotEmpty() && nodesLeft-- > 0) {
+      val (node, depth) = pending.removeFirst()
+      if (!node.isVisibleToUser) {
+        continue
+      }
+      node.getBoundsInScreen(bounds)
+      if (!Rect.intersects(bounds, reach)) {
+        continue
+      }
+      if (
+        node != touched &&
+          !coversMostOf(bounds, windowBounds) &&
+          SingleTapZone.contains(bounds, startX, startY, distancePx, screenWidth, screenHeight) &&
+          AccessibilityNodeInfoUtils.FILTER_SHOULD_FOCUS_EXCEPT_WEB_VIEW.accept(node)
+      ) {
+        val dx = maxOf(bounds.left - startX, 0f, startX - bounds.right)
+        val dy = maxOf(bounds.top - startY, 0f, startY - bounds.bottom)
+        val distance = Math.hypot(dx.toDouble(), dy.toDouble()).toFloat()
+        // A deeper item at the same distance, such as a link in its heading, is the one touched.
+        if (distance <= bestDistance) {
+          best = node
+          bestDistance = distance
+        }
+      }
+      if (depth < MAX_NEAREST_DEPTH) {
+        for (i in 0 until node.childCount) {
+          node.getChild(i)?.let { pending.add(it to depth + 1) }
+        }
+      }
+    }
+    if (best != null) {
+      LogUtils.d(TAG, "Empty hover: the item %.0f px from %.0f, %.0f is focused", bestDistance, startX, startY)
+    }
+    return best
+  }
+
+  private const val MAX_NEAREST_DEPTH = 40
 
   /**
    * Whether [touched] is an empty container covering most of an app window, with no label or

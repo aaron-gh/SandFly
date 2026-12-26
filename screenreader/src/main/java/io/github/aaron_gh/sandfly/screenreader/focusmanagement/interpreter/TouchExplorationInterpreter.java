@@ -396,6 +396,14 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
     return handleTouchedNode(item, eventId);
   }
 
+  /** The item under the finger, or within the Single-tap distance of it, for an empty hover. */
+  private @Nullable AccessibilityNodeInfoCompat itemUnderFinger(
+      AccessibilityNodeInfoCompat touched) {
+    DisplayMetrics metrics = context.getResources().getDisplayMetrics();
+    return HoverlessWindows.itemUnderFinger(
+        touched, singleTapDistancePx(metrics), metrics.widthPixels, metrics.heightPixels);
+  }
+
   /**
    * The Single-tap distance in pixels: a touch that finds nothing this close to the item touched
    * last is taken for one on it.
@@ -419,7 +427,7 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
     @Nullable AccessibilityNodeInfoCompat touched = emptyTouchedNode;
     emptyTouchedNode = null;
     @Nullable AccessibilityNodeInfoCompat item =
-        touched == null ? null : HoverlessWindows.itemUnderFinger(touched);
+        touched == null ? null : itemUnderFinger(touched);
     LogUtils.v(TAG, "dispatchEmptyTouchAction: HOVER_ENTER, touchedFocusableNode=%s", item);
     if (dispatchTouchExplorationAction(
             new TouchExplorationAction(TouchExplorationAction.HOVER_ENTER, item), eventId)

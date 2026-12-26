@@ -140,6 +140,30 @@ class TouchExplorationInterpreterTest {
   }
 
   @Test
+  fun aFirstTouchJustBesideALinkTouchesTheLink() {
+    // Chrome reports no item in the gap beside a link; the nearest item within the Single-tap
+    // distance is touched.
+    send(AccessibilityEvent.TYPE_TOUCH_INTERACTION_START)
+    HoverlessWindows.onTouchExplorationRequested(500f, LINK.top - 15f)
+    send(AccessibilityEvent.TYPE_VIEW_HOVER_ENTER, root)
+    send(AccessibilityEvent.TYPE_VIEW_HOVER_EXIT, root)
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
+
+    assertEquals(listOf(AccessibilityNodeInfoCompat.wrap(link)), hovers())
+  }
+
+  @Test
+  fun aFirstTouchFarFromAnyItemIsEmpty() {
+    send(AccessibilityEvent.TYPE_TOUCH_INTERACTION_START)
+    HoverlessWindows.onTouchExplorationRequested(500f, LINK.top - 300f)
+    send(AccessibilityEvent.TYPE_VIEW_HOVER_ENTER, root)
+    send(AccessibilityEvent.TYPE_VIEW_HOVER_EXIT, root)
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
+
+    assertEquals(listOf<AccessibilityNodeInfoCompat?>(null), hovers())
+  }
+
+  @Test
   fun aSecondTouchOnTheHeadingAroundTheLinkTouchesTheLink() {
     // A heading around its link is wider than the link's text, and Chrome's hit test takes a
     // touch beside the text for one on the link.
