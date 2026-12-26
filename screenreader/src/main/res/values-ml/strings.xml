@@ -76,10 +76,10 @@
   <string name="summary_pref_single_tap_command">ഫോക്കസ് ചെയ്‌തിരിക്കുന്ന ഇനത്തിലോ അതിനടുത്തോ ടാപ്പ് ചെയ്‌താൽ ഡബിൾ ടാപ്പ് കമാൻഡ് റൺ ചെയ്യും</string>
   <string name="title_pref_single_tap_distance">ഒറ്റ ടാപ്പ് ദൂരം</string>
   <string name="value_single_tap_distance_on_item">ഇനത്തിൽ</string>
-  <string name="value_single_tap_distance_5mm">0.5 സെ.മീ.</string>
-  <string name="value_single_tap_distance_10mm">1 സെ.മീ.</string>
-  <string name="value_single_tap_distance_15mm">1.5 സെ.മീ.</string>
-  <string name="value_single_tap_distance_20mm">2 സെ.മീ.</string>
+  <string name="value_single_tap_distance_5mm">0.5 സെന്റീമീറ്റർ.</string>
+  <string name="value_single_tap_distance_10mm">1 സെന്റീമീറ്റർ.</string>
+  <string name="value_single_tap_distance_15mm">1.5 സെന്റീമീറ്റർ.</string>
+  <string name="value_single_tap_distance_20mm">2 സെന്റീമീറ്റർ.</string>
   <string name="title_pref_single_tap_within_tap_time">ടാപ്പുകൾക്കിടയിലുള്ള സമയത്തിനുള്ളിൽ മാത്രം ഒറ്റ ടാപ്പ്</string>
   <string name="pref_verbosity_title">വാചാലത</string>
   <string name="pref_punctuation_title">ചിഹ്നങ്ങളും അടയാളങ്ങളും പറയുക</string>
@@ -277,7 +277,7 @@
   <string name="keycombo_key_arrow_left">ഇടത്തേക്കുള്ള അമ്പടയാളം</string>
   <string name="keycombo_key_arrow_up">മുകളിലേക്കുള്ള അമ്പടയാളം</string>
   <string name="keycombo_key_arrow_down">താഴേയ്‌ക്കുള്ള അമ്പടയാളം</string>
-  <string name="keycombo_key_backspace">Backspace</string>
+  <string name="keycombo_key_backspace">ബാക്സ്പേസ്</string>
   <string name="override_keycombo">കീ ഇതിനകം ഉപയോഗത്തിലുണ്ട്</string>
   <string name="override_keycombo_message_two_params">\'%1$s\' പ്രവർത്തനത്തിനായാണ് ഈ കീ കോമ്പിനേഷൻ ഉപയോഗിക്കുന്നത്. നിങ്ങൾക്കത് മായ്‌ച്ച് ഈ കുറുക്കുവഴി \'%2$s\' എന്നതിന് നിയുക്തമാക്കണോ?</string>
   <string name="title_pref_intonation">പിച്ച് മാറ്റങ്ങൾ ഉപയോഗിക്കുക</string>
@@ -1671,13 +1671,13 @@
     <string name="title_pref_rotor_step_degrees">ഓരോ ഘട്ടത്തിലും റോട്ടർ ടേൺ</string>
     <string name="title_pref_edge_first_click_mm">ആദ്യ ക്ലിക്കിലേക്കുള്ള ദൂരം</string>
     <string name="title_pref_edge_second_click_mm">ആദ്യ ക്ലിക്ക് മുതൽ രണ്ടാമത്തേത് വരെയുള്ള ദൂരം</string>
-    <string name="value_distance_5mm">0.5 സെ.മീ</string>
-    <string name="value_distance_10mm">1 സെ.മീ</string>
-    <string name="value_distance_15mm">1.5 സെ.മീ</string>
-    <string name="value_distance_20mm">2 സെ.മീ</string>
-    <string name="value_distance_30mm">3 സെ.മീ</string>
-    <string name="value_distance_40mm">4 സെ.മീ</string>
-    <string name="value_distance_50mm">5 സെ.മീ</string>
+    <string name="value_distance_5mm">0.5 സെന്റീമീറ്റർ</string>
+    <string name="value_distance_10mm">1 സെന്റീമീറ്റർ</string>
+    <string name="value_distance_15mm">1.5 സെന്റീമീറ്റർ</string>
+    <string name="value_distance_20mm">2 സെന്റീമീറ്റർ</string>
+    <string name="value_distance_30mm">3 സെന്റീമീറ്റർ</string>
+    <string name="value_distance_40mm">4 സെന്റീമീറ്റർ</string>
+    <string name="value_distance_50mm">5 സെന്റീമീറ്റർ</string>
     <string name="value_rotor_step_15">15 ഡിഗ്രി</string>
     <string name="value_rotor_step_20">20 ഡിഗ്രി</string>
     <string name="value_rotor_step_30">30 ഡിഗ്രി (ഡിഫോൾട്ട്)</string>
@@ -1836,7 +1836,7 @@
   <string name="speech_dictionary_all_apps">എല്ലാ ആപ്പുകളും</string>
   <string name="speech_dictionary_not_said"><xliff:g id="text" example="#">%1$s</xliff:g> പറയില്ല</string>
   <string name="keycombo_key_modifier_insert">ചേർക്കുക</string>
-  <string name="keycombo_key_modifier_numpad_insert">Numpad insert</string>
+  <string name="keycombo_key_modifier_numpad_insert">നമ്പ്പാഡ് ഇൻസേർട്ട്</string>
   <string name="keycombo_menu_navigate_next_paragraph">അടുത്ത ഖണ്ഡികയിലേക്ക് നാവിഗേറ്റ് ചെയ്യുക</string>
   <string name="keycombo_menu_navigate_previous_paragraph">മുമ്പത്തെ ഖണ്ഡികയിലേക്ക് നാവിഗേറ്റ് ചെയ്യുക</string>
   <string name="keycombo_key_modifier_ctrl_alt">കൺട്രോൾ + ആൾട്ട്</string>
@@ -3520,8 +3520,8 @@
     <string name="title_pref_edge_menu_halves">മുകളിലെയും താഴത്തെയും പകുതികളായി വിഭജിക്കുക</string>
     <string name="edge_menu_top_half">മുകളിലെ പകുതി</string>
     <string name="edge_menu_bottom_half">താഴത്തെ പകുതി</string>
-    <string name="value_distance_2mm">0.2 cm</string>
-    <string name="value_distance_3mm">0.3 cm</string>
+    <string name="value_distance_2mm">0.2 സെന്റീമീറ്റർ</string>
+    <string name="value_distance_3mm">0.3 സെന്റീമീറ്റർ</string>
     <string name="title_pref_bluetooth_keep_awake">Bluetooth ഉപകരണങ്ങൾ സജീവമായി നിലനിർത്തുക</string>
     <string name="value_bluetooth_keep_awake_off">ഓഫ്</string>
     <string name="value_bluetooth_keep_awake_30_seconds">30 സെക്കൻഡ്</string>
