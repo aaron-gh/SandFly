@@ -342,7 +342,8 @@ public class FocusActor implements UserInputEventListener {
       if (controller != null) {
         // Android's tap would land on a SandFly surface over the whole screen, such as braille
         // commands, and not on the item.
-        if (HandwritingOverlay.tapThrough(controller::performClick)) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+            && HandwritingOverlay.tapThrough(controller::performClick)) {
           noteActivation(
               "Activate with Android's tap on the focus through a SandFly surface", node, true);
           return true;
