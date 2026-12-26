@@ -232,10 +232,86 @@ object Updater {
         }
       note(checkNote("Automatic check", update))
       prefs.edit().putLong(PREF_LAST_CHECK_TIME, System.currentTimeMillis()).apply()
+      discardStaleDownloads(context, update)
       if (update != null) {
         notifyIfNew(context, update)
       }
     }
+  }
+
+  /**
+   * Deletes what earlier downloads left that no install can use, which otherwise stays until the
+   * service starts: a part of a download other than [offered]'s, the update now offered, and an
+   * APK given to an installer once its version is installed or 30 minutes have passed. A part of
+   * [offered] is kept, for the download to resume. Runs on the download thread, after a download or
+   * install that is under way; [done] runs after.
+   */
+  private fun discardStaleDownloads(
+    context: Context,
+    offered: UpdateInfo?,
+    done: () -> Unit = {},
+  ) {
+    val appContext = context.applicationContext
+    downloadExecutor.execute {
+      try {
+        if (!isBusy) {
+          discardStaleDownloadsNow(appContext, offered)
+        }
+      } catch (e: RuntimeException) {
+        LogUtils.w(TAG, "Cannot delete old downloads: %s", e)
+      } finally {
+        done()
+      }
+    }
+  }
+
+  private fun discardStaleDownloadsNow(context: Context, offered: UpdateInfo?) {
+    val directory = File(context.filesDir, DOWNLOAD_DIRECTORY)
+    val files = directory.listFiles() ?: return
+    val part = File(directory, APK_FILE_NAME + PART_SUFFIX)
+    val partIdentity = ResumableDownload.storedIdentity(part)
+    val keepsPart =
+      offered != null &&
+        partIdentity != null &&
+        partIdentity == ResumableDownload.identity(offered.downloadUrl, offered.size)
+    val handOffTime =
+      SharedPreferencesUtils.getSharedPreferences(context).getLong(PREF_HANDOFF_TIME, 0)
+    for (file in files) {
+      val keep =
+        when (file.name) {
+          part.name,
+          part.name + ResumableDownload.INFO_SUFFIX -> keepsPart
+          APK_FILE_NAME ->
+            keepsHandedOffApk(System.currentTimeMillis(), handOffTime) &&
+              !isInstalledVersion(context, file)
+          else -> false
+        }
+      if (!keep) {
+        note("Deleted ${file.name} of an earlier download")
+        file.deleteRecursively()
+      }
+    }
+  }
+
+  /** Whether [apk] is an APK of this app whose version, or a later one, is installed. */
+  private fun isInstalledVersion(context: Context, apk: File): Boolean {
+    val info = readArchive(context, apk) ?: return false
+    if (info.packageName != context.packageName) {
+      return false
+    }
+    val installed =
+      try {
+        context.packageManager.getPackageInfo(context.packageName, 0)
+      } catch (e: PackageManager.NameNotFoundException) {
+        return false
+      }
+    return PackageInfoCompat.getLongVersionCode(installed) >=
+      PackageInfoCompat.getLongVersionCode(info)
+  }
+
+  /** After this app was updated, by SandFly or otherwise: deletes the downloads it left. */
+  fun onPackageReplaced(context: Context, done: () -> Unit) {
+    discardStaleDownloads(context, offered = null, done = done)
   }
 
   /** Shows the notification for [update] unless it was shown for that build already. */
@@ -274,6 +350,7 @@ object Updater {
         .edit()
         .putLong(PREF_LAST_CHECK_TIME, System.currentTimeMillis())
         .apply()
+      discardStaleDownloads(context, update)
       mainHandler.post {
         when {
           update == null -> toast(context, R.string.update_up_to_date)
