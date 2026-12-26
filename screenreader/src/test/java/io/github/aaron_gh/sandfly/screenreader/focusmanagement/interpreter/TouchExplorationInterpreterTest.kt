@@ -36,6 +36,7 @@ class TouchExplorationInterpreterTest {
   private lateinit var window: AccessibilityWindowInfo
   private lateinit var root: AccessibilityNodeInfo
   private lateinit var link: AccessibilityNodeInfo
+  private lateinit var page: AccessibilityNodeInfo
   private lateinit var interpreter: TouchExplorationInterpreter
   private val actions = mutableListOf<TouchExplorationAction>()
 
@@ -51,7 +52,7 @@ class TouchExplorationInterpreterTest {
     }
     root = node(SCREEN).apply { className = "android.widget.FrameLayout" }
     shadowOf(window).setRoot(root)
-    val page = node(Rect(0, 200, 1080, 2300)).apply { className = "android.webkit.WebView" }
+    page = node(Rect(0, 200, 1080, 2300)).apply { className = "android.webkit.WebView" }
     link =
       node(LINK).apply {
         contentDescription = "Developers room"
@@ -160,6 +161,31 @@ class TouchExplorationInterpreterTest {
     shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
 
     assertEquals(listOf(AccessibilityNodeInfoCompat.wrap(text)), hovers())
+  }
+
+  @Test
+  fun aTouchOnAnotherItemThatTheWindowsRootDoesNotReachIsFoundFromThePage() {
+    val other =
+      node(Rect(100, 1500, 900, 1600)).apply {
+        text = "Sticky, Closed: Database submissions"
+        isFocusable = true
+      }
+    shadowOf(page).addChild(other)
+    touchLinkThenLift()
+    actions.clear()
+    // Chrome's window root doesn't lead to the page's nodes.
+    shadowOf(window).setRoot(node(SCREEN))
+
+    send(AccessibilityEvent.TYPE_TOUCH_INTERACTION_START)
+    HoverlessWindows.onTouchExplorationRequested(500f, 1550f)
+    send(AccessibilityEvent.TYPE_VIEW_HOVER_ENTER, root)
+    send(AccessibilityEvent.TYPE_VIEW_HOVER_EXIT, root)
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(150))
+    send(AccessibilityEvent.TYPE_VIEW_HOVER_ENTER, other)
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
+
+    // Chrome's hover for the item, which focusing it brings, is passed over.
+    assertEquals(listOf(AccessibilityNodeInfoCompat.wrap(other)), hovers())
   }
 
   @Test

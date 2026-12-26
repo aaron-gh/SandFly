@@ -102,6 +102,13 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
   private boolean itemHoveredThisTouch;
 
   /**
+   * The item that the current touch's empty touch action focused, found by SandFly. Focusing it
+   * again clears Chrome's record of the node hovered last, so Chrome then reports a hover for it,
+   * which is passed over.
+   */
+  private @Nullable AccessibilityNodeInfoCompat emptyTouchFocused;
+
+  /**
    * How late a hover must be to be set aside rather than handled. Normal exploring keeps up, so it
    * is unchanged.
    */
@@ -233,6 +240,7 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
     touchEndedEarly = false;
     pendingHover = null;
     itemHoveredThisTouch = false;
+    emptyTouchFocused = null;
     postDelayHandler.executePendingTouchEndAction();
     setLastTouchedNode(/*touchedNode= */ null);
     postDelayHandler.cancelPendingEmptyTouchAction(/* dispatchPendingActionImmediately= */ false);
@@ -317,6 +325,14 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
       }
     }
     final AccessibilityNodeInfoCompat touchedFocusableNode = focusableNode;
+    if (touchedFocusableNode != null && touchedFocusableNode.equals(emptyTouchFocused)) {
+      // Already focused and spoken for this touch; see emptyTouchFocused.
+      emptyTouchFocused = null;
+      lastItemHover = touchedNode;
+      itemHoveredThisTouch = true;
+      postDelayHandler.cancelPendingEmptyTouchAction(/* dispatchPendingActionImmediately= */ false);
+      return false;
+    }
     LogUtils.v(
         TAG,
         "handleHoverEnterEvent: touchedNode=%s, touchedFocusableNode=%s",
@@ -432,6 +448,7 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
     @Nullable AccessibilityNodeInfoCompat item =
         touched == null ? null : itemUnderFinger(touched);
     LogUtils.v(TAG, "dispatchEmptyTouchAction: HOVER_ENTER, touchedFocusableNode=%s", item);
+    emptyTouchFocused = item;
     if (dispatchTouchExplorationAction(
             new TouchExplorationAction(TouchExplorationAction.HOVER_ENTER, item), eventId)
         && item != null) {

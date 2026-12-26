@@ -135,8 +135,12 @@ object HoverlessWindows {
     }
     // ChatGPT's answers are in a view that it reports as not visible, so a lookup from the window's
     // root doesn't reach them, and their hover goes to a focusable container in that view.
+    // A lookup from Chrome's window root doesn't reach its web page's nodes; one from the page's
+    // root, found from the node the app reported a hover for last, does.
+    val webRoot = lastHovered?.takeIf { it.windowId == touched.windowId }?.let(::webRootOf)
     val item =
-      root?.let { KeyboardExploration.nodeUnder(it, startX, startY) }?.takeIf { it != touched }
+      webRoot?.let { KeyboardExploration.nodeUnder(it, startX, startY) }
+        ?: root?.let { KeyboardExploration.nodeUnder(it, startX, startY) }?.takeIf { it != touched }
         ?: KeyboardExploration.nodeUnder(touched, startX, startY)?.takeIf { it != touched }
         ?: lastHovered
           ?.takeIf {
@@ -146,7 +150,7 @@ object HoverlessWindows {
           ?.also {
             LogUtils.d(TAG, "Empty hover: on the item hovered last, which the app doesn't report again")
           }
-        ?: root?.let {
+        ?: (webRoot ?: root)?.let {
           nearestItemWithin(it, touched, windowBounds, distancePx, screenWidth, screenHeight)
         }
     if (item == null || item == touched) {
@@ -167,6 +171,22 @@ object HoverlessWindows {
     }
     LogUtils.d(TAG, "Hover entered an empty container; the item at %d, %d is focused", x, y)
     return item
+  }
+
+  /** Most parents read to find the root of a web page. */
+  private const val MAX_WEB_ROOT_LEVELS = 60
+
+  /** Returns the root of the web page that [node] is in, or null if it isn't in one. */
+  private fun webRootOf(node: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
+    var current: AccessibilityNodeInfoCompat? = node
+    for (level in 0 until MAX_WEB_ROOT_LEVELS) {
+      val checked = current ?: return null
+      if (Role.getRole(checked) == Role.ROLE_WEB_VIEW) {
+        return checked
+      }
+      current = checked.parent
+    }
+    return null
   }
 
   /** Most nodes read to find the nearest item beside the finger. */
