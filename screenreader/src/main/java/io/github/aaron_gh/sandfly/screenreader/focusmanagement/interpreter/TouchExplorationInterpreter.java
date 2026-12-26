@@ -23,9 +23,11 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
 import android.os.SystemClock;
+import android.util.DisplayMetrics;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.HomeScreenPages;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.TouchExplorationAction;
 import io.github.aaron_gh.sandfly.screenreader.gesture.HoverlessWindows;
@@ -35,7 +37,9 @@ import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.WeakReferenceHandler;
+import io.github.aaron_gh.sandfly.utils.gestures.GestureUtils;
 import io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
@@ -359,7 +363,8 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
    * Handles a hover leaving the empty container whose empty touch action is pending. When that
    * container covers its app window, a view inside it took the hover, and the app reports a hover
    * for the item under the finger after it. Chrome doesn't when the item is the node it reported
-   * last: the finger is then still on that node, or on it again in a new touch.
+   * last: the finger is then still on that node, or on it again in a new touch. A new touch that
+   * finds nothing within the Single-tap distance of that node is taken for one on it too.
    *
    * @return {@code true} if any accessibility action is successfully performed.
    */
@@ -381,12 +386,28 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
       setLastTouchedNode(item);
       return false;
     }
-    if (!HoverlessWindows.startIsOn(item)) {
+    DisplayMetrics metrics = context.getResources().getDisplayMetrics();
+    if (!HoverlessWindows.startIsOn(
+        item, singleTapDistancePx(metrics), metrics.widthPixels, metrics.heightPixels)) {
       return false;
     }
     LogUtils.d(TAG, "Touch on the item hovered last, which the app reports no hover for");
     postDelayHandler.cancelPendingEmptyTouchAction(/* dispatchPendingActionImmediately= */ false);
     return handleTouchedNode(item, eventId);
+  }
+
+  /**
+   * The Single-tap distance in pixels: a touch that finds nothing this close to the item touched
+   * last is taken for one on it.
+   */
+  private float singleTapDistancePx(DisplayMetrics metrics) {
+    int tenthsOfCm =
+        SharedPreferencesUtils.getIntFromStringPref(
+            SharedPreferencesUtils.getSharedPreferences(context),
+            context.getResources(),
+            R.string.pref_single_tap_distance_key,
+            R.string.pref_single_tap_distance_default);
+    return metrics.ydpi / GestureUtils.CM_PER_INCH * tenthsOfCm / 10f;
   }
 
   /**

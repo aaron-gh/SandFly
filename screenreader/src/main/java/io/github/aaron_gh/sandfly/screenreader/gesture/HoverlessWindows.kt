@@ -174,13 +174,19 @@ object HoverlessWindows {
   }
 
   /**
-   * Whether the finger was on [node] as touch exploration of the touch started, and [node] is
-   * still shown there. The finger is on [node] also inside a parent that only wraps it: one with
-   * no other child or with the same label, such as a heading around its link, which is wider than
-   * the link's text and which Chrome's hit test takes for the link.
+   * Whether the finger was on [node] as touch exploration of the touch started, or within
+   * [distancePx] of it as [SingleTapZone] counts it on a [screenWidth] by [screenHeight] screen,
+   * and [node] is still shown there. The finger is on [node] also inside a parent that only wraps
+   * it: one with no other child or with the same label, such as a heading around its link, which
+   * is wider than the link's text and which Chrome's hit test takes for the link.
    */
   @JvmStatic
-  fun startIsOn(node: AccessibilityNodeInfoCompat): Boolean {
+  fun startIsOn(
+    node: AccessibilityNodeInfoCompat,
+    distancePx: Float,
+    screenWidth: Int,
+    screenHeight: Int,
+  ): Boolean {
     if (!hasStart || SystemClock.uptimeMillis() - startTimeMs > START_POINT_MS) {
       return false
     }
@@ -191,7 +197,7 @@ object HoverlessWindows {
     val y = startY.toInt()
     val bounds = Rect()
     node.getBoundsInScreen(bounds)
-    if (bounds.contains(x, y)) {
+    if (SingleTapZone.contains(bounds, startX, startY, distancePx, screenWidth, screenHeight)) {
       return true
     }
     val window = AccessibilityNodeInfoUtils.getWindow(node) ?: return false
@@ -205,7 +211,7 @@ object HoverlessWindows {
       if (!wraps || coversMostOf(bounds, windowBounds)) {
         return false
       }
-      if (bounds.contains(x, y)) {
+      if (SingleTapZone.contains(bounds, startX, startY, distancePx, screenWidth, screenHeight)) {
         LogUtils.d(TAG, "Touch at %d, %d on a parent that wraps the item hovered last", x, y)
         return true
       }

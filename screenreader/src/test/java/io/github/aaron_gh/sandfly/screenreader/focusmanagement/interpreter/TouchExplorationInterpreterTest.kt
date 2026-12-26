@@ -30,7 +30,7 @@ import org.robolectric.util.ReflectionHelpers
  * touched before reached only the root view and was taken as one on empty space.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
+@Config(sdk = [34], qualifiers = "w1080dp-h2400dp-mdpi")
 class TouchExplorationInterpreterTest {
 
   private lateinit var window: AccessibilityWindowInfo
@@ -116,6 +116,22 @@ class TouchExplorationInterpreterTest {
 
     send(AccessibilityEvent.TYPE_TOUCH_INTERACTION_START)
     HoverlessWindows.onTouchExplorationRequested(500f, 1100f)
+    send(AccessibilityEvent.TYPE_VIEW_HOVER_ENTER, root)
+    send(AccessibilityEvent.TYPE_VIEW_HOVER_EXIT, root)
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
+
+    assertEquals(listOf(AccessibilityNodeInfoCompat.wrap(link)), hovers())
+  }
+
+  @Test
+  fun aSecondTouchJustBesideTheLinkTouchesTheLink() {
+    touchLinkThenLift()
+    actions.clear()
+    shadowOf(window).setRoot(null)
+
+    // Within the Single-tap distance above the link, where Chrome reports no item.
+    send(AccessibilityEvent.TYPE_TOUCH_INTERACTION_START)
+    HoverlessWindows.onTouchExplorationRequested(500f, LINK.top - 15f)
     send(AccessibilityEvent.TYPE_VIEW_HOVER_ENTER, root)
     send(AccessibilityEvent.TYPE_VIEW_HOVER_EXIT, root)
     shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
