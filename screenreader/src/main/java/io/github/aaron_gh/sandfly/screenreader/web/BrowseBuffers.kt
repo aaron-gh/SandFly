@@ -17,6 +17,8 @@
 package io.github.aaron_gh.sandfly.screenreader.web
 
 import android.graphics.Rect
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityWindowInfo
@@ -28,6 +30,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.WebTreeOrder
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.Role
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
+import java.util.concurrent.Executors
 
 /**
  * The browse buffers of the web pages on the screen, one per window, built from each page's node
@@ -37,6 +40,7 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
  * the page's own search for the next item, its hover events for touch, and its focus events for
  * speech, which Chromium and WebView versions keep changing.
  */
+/** Its state is used on the main thread; pages are read again on a thread of their own. */
 @MainThread
 object BrowseBuffers {
   private const val TAG = "BrowseBuffers"
@@ -54,6 +58,23 @@ object BrowseBuffers {
 
   private val buffers = HashMap<Int, BrowseBuffer>()
   private val stale = HashSet<Int>()
+
+  /** How long after a change in a page its buffer is read again, so that a burst of changes is one read. */
+  private const val READ_DELAY_MS = 150L
+
+  private val mainHandler = Handler(Looper.getMainLooper())
+
+  /** Reads pages off the main thread, one at a time. */
+  private val reader =
+    Executors.newSingleThreadExecutor { runnable ->
+      Thread(runnable, "BrowseBufferReader").apply { isDaemon = true }
+    }
+
+  /** Windows whose page is waiting to be read again or being read. */
+  private val reading = HashSet<Int>()
+
+  /** Counts the changes in each window, to tell whether one came during a read. */
+  private val changes = HashMap<Int, Int>()
 
   /**
    * The page item that browse mode focused last, by a move or a touch, until focus goes to
@@ -117,7 +138,9 @@ object BrowseBuffers {
   fun bufferFor(node: AccessibilityNodeInfoCompat): BrowseBuffer? {
     val page = pageOf(node) ?: return null
     val buffer = buffers[page.windowId]
-    if (buffer != null && buffer.root == page && page.windowId !in stale) return buffer
+    // A buffer that a change made stale is being read again off the main thread: moves go by it
+    // meanwhile, and one that finds its item gone reads the page again at once.
+    if (buffer != null && buffer.root == page && buffer.size > 0) return buffer
     return build(page)
   }
 
@@ -175,7 +198,7 @@ object BrowseBuffers {
   fun bufferAt(windowId: Int, x: Float, y: Float): BrowseBuffer? {
     val buffer = buffers[windowId] ?: return null
     val current =
-      if (windowId in stale) {
+      if (buffer.size == 0) {
         if (!buffer.root.refresh()) {
           buffers.remove(windowId)
           stale.remove(windowId)
@@ -203,7 +226,7 @@ object BrowseBuffers {
       AccessibilityEvent.TYPE_VIEW_SCROLLED -> {
         val windowId = event.windowId
         if (windowId in buffers) {
-          stale.add(windowId)
+          markChanged(windowId)
         } else if (WEB_VIEW_CLASS.contentEquals(event.className)) {
           val source = event.source ?: return
           val page = pageOf(AccessibilityNodeInfoCompat.wrap(source)) ?: return
@@ -212,11 +235,65 @@ object BrowseBuffers {
         }
       }
       AccessibilityEvent.TYPE_WINDOWS_CHANGED -> {
-        stale.addAll(buffers.keys)
+        buffers.keys.toList().forEach(::markChanged)
         noPage.clear()
       }
       AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> noPage.remove(event.windowId)
       else -> {}
+    }
+  }
+
+  /** Notes a change in window [windowId], whose page is then read again off the main thread. */
+  private fun markChanged(windowId: Int) {
+    stale.add(windowId)
+    changes[windowId] = (changes[windowId] ?: 0) + 1
+    if (reading.add(windowId)) {
+      mainHandler.postDelayed({ startRead(windowId) }, READ_DELAY_MS)
+    }
+  }
+
+  private fun startRead(windowId: Int) {
+    val buffer = buffers[windowId]
+    if (buffer == null) {
+      reading.remove(windowId)
+      return
+    }
+    val changesAtStart = changes[windowId] ?: 0
+    @Suppress("DEPRECATION") // obtain(): a copy for the reader thread.
+    val page = AccessibilityNodeInfoCompat.obtain(buffer.root)
+    reader.execute {
+      val items =
+        try {
+          if (page.refresh()) Builder().also { it.children(page, 0, listOf(page), false) }.items else null
+        } catch (e: RuntimeException) {
+          LogUtils.w(TAG, "Could not read the page: %s", e)
+          null
+        }
+      mainHandler.post { finishRead(windowId, page, items, changesAtStart) }
+    }
+  }
+
+  private fun finishRead(
+    windowId: Int,
+    page: AccessibilityNodeInfoCompat,
+    items: List<BrowseItem>?,
+    changesAtStart: Int,
+  ) {
+    reading.remove(windowId)
+    if (windowId !in buffers) return
+    if (items == null) {
+      // The page is gone: the next move or touch finds what is there now.
+      buffers.remove(windowId)
+      stale.remove(windowId)
+      return
+    }
+    buffers[windowId] = BrowseBuffer(page, items)
+    LogUtils.d(TAG, "Page read again: %d items", items.size)
+    if ((changes[windowId] ?: 0) == changesAtStart) {
+      stale.remove(windowId)
+    } else if (reading.add(windowId)) {
+      // The page changed during the read: read it again.
+      mainHandler.postDelayed({ startRead(windowId) }, READ_DELAY_MS)
     }
   }
 
@@ -227,6 +304,9 @@ object BrowseBuffers {
     buffers.clear()
     stale.clear()
     noPage.clear()
+    reading.clear()
+    changes.clear()
+    mainHandler.removeCallbacksAndMessages(null)
   }
 
   /** Reads [page] into a buffer and keeps it for its window. */
