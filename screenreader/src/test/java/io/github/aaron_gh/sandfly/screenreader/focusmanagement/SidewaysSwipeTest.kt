@@ -31,7 +31,8 @@ import org.robolectric.util.ReflectionHelpers
 
 /**
  * Scroll left and Scroll right swipe over a pager that has no scroll actions, such as the folder
- * tabs of Solid Explorer (report 540), and only where nothing takes a scroll or page action.
+ * tabs of Solid Explorer (report 540), and only where nothing takes a scroll or page action. With
+ * the focus in no pager, they swipe over the only pager in the window (report 1212).
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -163,6 +164,65 @@ class SidewaysSwipeTest {
     assertNull(
       FocusProcessorForLogicalNavigation.sidewaysSwipeLine(
         root,
+        action(NavigationAction.SCROLL_LEFT),
+        screen,
+      )
+    )
+  }
+
+  /** Nothing has focus after MiXplorer opens, so the pivot is the window (report 1212). */
+  @Test
+  fun withNoFocusScrollLeftSwipesOverTheOnlyPager() {
+    val tabs = solidExplorer()
+    val line =
+      FocusProcessorForLogicalNavigation.sidewaysSwipeLine(
+        tabs.root,
+        action(NavigationAction.SCROLL_LEFT),
+        screen,
+      )
+    assertArrayEquals(floatArrayOf(1200f, 767f, 313f), line, 0.01f)
+  }
+
+  @Test
+  fun withFocusOutsideThePagerScrollRightSwipesOverIt() {
+    val tabs = solidExplorer()
+    val toolbarButton = Node("android.widget.ImageButton", Rect(0, 2300, 200, 2340))
+    (tabs.root as Node).add(toolbarButton)
+    val line =
+      FocusProcessorForLogicalNavigation.sidewaysSwipeLine(
+        toolbarButton,
+        action(NavigationAction.SCROLL_RIGHT),
+        screen,
+      )
+    assertArrayEquals(floatArrayOf(1200f, 313f, 767f), line, 0.01f)
+  }
+
+  @Test
+  fun withNoFocusTwoPagersGetNoSwipe() {
+    val tabs = solidExplorer()
+    val pagerBounds = Rect(0, 2300, 1080, 2340)
+    val page = Node("android.widget.LinearLayout", pagerBounds)
+    val otherPage = Node("android.widget.LinearLayout", Rect(), visible = false)
+    (tabs.root as Node).add(Node("android.view.ViewGroup", pagerBounds).add(page, otherPage))
+    assertNull(
+      FocusProcessorForLogicalNavigation.sidewaysSwipeLine(
+        tabs.root,
+        action(NavigationAction.SCROLL_LEFT),
+        screen,
+      )
+    )
+  }
+
+  /** A pager that scrolls forward but not sideways moves up and down, as a video feed does. */
+  @Test
+  fun withNoFocusAPagerThatScrollsUpAndDownGetsNoSwipe() {
+    val tabs = solidExplorer()
+    val pager = (tabs.root as Node).children[0]
+    pager.isScrollable = true
+    pager.addAction(AccessibilityActionCompat.ACTION_SCROLL_FORWARD)
+    assertNull(
+      FocusProcessorForLogicalNavigation.sidewaysSwipeLine(
+        tabs.root,
         action(NavigationAction.SCROLL_LEFT),
         screen,
       )
