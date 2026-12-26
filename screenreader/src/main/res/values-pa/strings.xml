@@ -2827,6 +2827,7 @@
     <string name="fast_search_key_left_meta">ਖੱਬਾ Meta</string>
     <string name="fast_search_key_right_meta">ਸੱਜਾ Meta</string>
     <string name="app_shortcut_needs_shizuku">ਐਪ ਸ਼ਾਰਟਕੱਟ ਲਈ adb ਜਾਂ ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਰਾਹੀਂ ਸ਼ੁਰੂ ਕੀਤਾ Shizuku ਲੋੜੀਂਦਾ ਹੈ</string>
+    <string name="accessibility_shortcut_needs_shizuku">%1$s ਲਈ adb ਜਾਂ ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਰਾਹੀਂ ਸ਼ੁਰੂ ਕੀਤਾ Shizuku ਲੋੜੀਂਦਾ ਹੈ</string>
     <string name="quick_settings_tile_failed"><xliff:g id="tile_name" example="Hotspot">%1$s</xliff:g> ਅਸਫਲ ਰਿਹਾ</string>
     <string name="shortcut_title_app_tiles">ਐਪ ਟਾਇਲਾਂ</string>
     <string name="shortcut_title_system_tiles">ਸਿਸਟਮ ਟਾਇਲਾਂ</string>
