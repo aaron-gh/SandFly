@@ -94,6 +94,7 @@ object HoverlessWindows {
   @JvmStatic
   fun itemUnderFinger(touched: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
     if (!hasStart || SystemClock.uptimeMillis() - startTimeMs > START_POINT_MS) {
+      LogUtils.d(TAG, "Empty hover: no finger position for the touch")
       return null
     }
     if (
@@ -105,8 +106,9 @@ object HoverlessWindows {
     ) {
       return null
     }
-    val window = AccessibilityNodeInfoUtils.getWindow(touched) ?: return null
-    if (window.type != AccessibilityWindowInfo.TYPE_APPLICATION) {
+    val window = AccessibilityNodeInfoUtils.getWindow(touched)
+    if (window == null || window.type != AccessibilityWindowInfo.TYPE_APPLICATION) {
+      LogUtils.d(TAG, "Empty hover: not in an app window (%s)", window)
       return null
     }
     val windowBounds = Rect().also(window::getBoundsInScreen)
@@ -116,13 +118,18 @@ object HoverlessWindows {
     if (!windowBounds.contains(x, y) || !coversMostOf(touchedBounds, windowBounds)) {
       return null
     }
-    val root = window.root ?: return null
+    val root = window.root
+    if (root == null) {
+      LogUtils.d(TAG, "Empty hover: the window has no root")
+      return null
+    }
     // ChatGPT's answers are in a view that it reports as not visible, so a lookup from the window's
     // root doesn't reach them, and their hover goes to a focusable container in that view.
     val item =
       KeyboardExploration.nodeUnder(root, startX, startY)?.takeIf { it != touched }
         ?: KeyboardExploration.nodeUnder(touched, startX, startY)
     if (item == null || item == touched) {
+      LogUtils.d(TAG, "Empty hover: no item at %d, %d in the window's nodes", x, y)
       return null
     }
     // Gemini's chat has a status item, "Response completed", that an empty touch found this way. An
@@ -139,6 +146,46 @@ object HoverlessWindows {
     }
     LogUtils.d(TAG, "Hover entered an empty container; the item at %d, %d is focused", x, y)
     return item
+  }
+
+  /**
+   * Whether [touched] is an empty container covering most of an app window, with no label or
+   * action of its own. Chrome reports a hover for its window's root view as touch exploration
+   * starts, before its web view takes the hover, and again at times while the finger rests on a
+   * link.
+   */
+  @JvmStatic
+  fun isEmptyWindowCover(touched: AccessibilityNodeInfoCompat): Boolean {
+    if (
+      !TextUtils.isEmpty(touched.text) ||
+        !TextUtils.isEmpty(touched.contentDescription) ||
+        touched.isClickable ||
+        touched.isLongClickable ||
+        touched.isScreenReaderFocusable
+    ) {
+      return false
+    }
+    val window = AccessibilityNodeInfoUtils.getWindow(touched) ?: return false
+    if (window.type != AccessibilityWindowInfo.TYPE_APPLICATION) {
+      return false
+    }
+    val windowBounds = Rect().also(window::getBoundsInScreen)
+    return coversMostOf(Rect().also(touched::getBoundsInScreen), windowBounds)
+  }
+
+  /**
+   * Whether the finger was on [node] as touch exploration of the touch started, and [node] is
+   * still shown there.
+   */
+  @JvmStatic
+  fun startIsOn(node: AccessibilityNodeInfoCompat): Boolean {
+    if (!hasStart || SystemClock.uptimeMillis() - startTimeMs > START_POINT_MS) {
+      return false
+    }
+    if (!node.refresh() || !node.isVisibleToUser) {
+      return false
+    }
+    return Rect().also(node::getBoundsInScreen).contains(startX.toInt(), startY.toInt())
   }
 
   /**
