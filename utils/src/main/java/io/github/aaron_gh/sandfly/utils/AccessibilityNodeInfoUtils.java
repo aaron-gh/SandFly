@@ -2735,7 +2735,7 @@ public class AccessibilityNodeInfoUtils {
     final HashSet<AccessibilityNodeInfoCompat> ancestors = new HashSet<>();
 
     ancestors.add(node);
-    node = webAncestors ? node.getParent(parentFlags) : node.getParent();
+    node = parentOf(node, webAncestors, parentFlags);
 
     while (node != null) {
       if (!ancestors.add(node)) {
@@ -2752,17 +2752,37 @@ public class AccessibilityNodeInfoUtils {
         return node;
       }
 
-      try {
-        node = webAncestors ? node.getParent(parentFlags) : node.getParent();
-      } catch (NullPointerException e) {
-        // Android 16's AccessibilityInteractionClient throws when the app answers the parent
-        // request with no nodes, as a frozen or busy app can.
-        LogUtils.w(TAG, "Could not read a parent: %s", e);
-        return null;
-      }
+      node = parentOf(node, webAncestors, parentFlags);
     }
 
     return null;
+  }
+
+  /**
+   * Whether {@code e} is Android 16's failure to read a node that the app answered the request for
+   * with no node, as Firefox does for a node it has just removed: AccessibilityInteractionClient
+   * reads the size of the missing list of nodes.
+   */
+  public static boolean isNodeMissingFromAnswer(NullPointerException e) {
+    StackTraceElement[] trace = e.getStackTrace();
+    return trace.length > 0
+        && "android.view.accessibility.AccessibilityInteractionClient"
+            .equals(trace[0].getClassName());
+  }
+
+  /**
+   * The parent of {@code node}, read with {@code parentFlags} if {@code prefetch}; null if the app
+   * gives none. Android 16's AccessibilityInteractionClient throws when the app answers the parent
+   * request with no nodes, as a frozen or busy app, or Firefox, can.
+   */
+  private static @Nullable AccessibilityNodeInfoCompat parentOf(
+      AccessibilityNodeInfoCompat node, boolean prefetch, int parentFlags) {
+    try {
+      return prefetch ? node.getParent(parentFlags) : node.getParent();
+    } catch (NullPointerException e) {
+      LogUtils.w(TAG, "Could not read a parent: %s", e);
+      return null;
+    }
   }
 
   /**

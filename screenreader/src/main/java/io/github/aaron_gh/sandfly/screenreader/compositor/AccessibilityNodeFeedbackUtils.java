@@ -39,6 +39,7 @@ import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.PictureInPictureItem;
 import io.github.aaron_gh.sandfly.screenreader.screenelements.ScreenElements;
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseRoles;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.BuildVersionUtils;
 import io.github.aaron_gh.sandfly.utils.Filter;
@@ -85,7 +86,7 @@ public class AccessibilityNodeFeedbackUtils {
       AccessibilityNodeInfoCompat node, Context context, GlobalVariables globalVariables) {
     CharSequence text =
         prepareSpans(
-            AccessibilityNodeInfoUtils.getText(node),
+            BrowseRoles.withoutBullet(node, AccessibilityNodeInfoUtils.getText(node)),
             node,
             context,
             globalVariables);

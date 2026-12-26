@@ -44,6 +44,7 @@ import io.github.aaron_gh.sandfly.screenreader.Mappers.Variables;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenState;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.Filter;
@@ -281,6 +282,8 @@ public class FocusFeedbackMapper {
     // Showing an item that is already in view could move the content the user just scrolled.
     @Nullable AccessibilityNodeInfoCompat item = variables.itemInView(depth);
     if (item != null) {
+      // On a page, the browse buffer's item, such as a heading rather than its text.
+      item = BrowseBuffers.itemFor(item);
       return Feedback.part()
           .setFocus(
               Feedback.focus(

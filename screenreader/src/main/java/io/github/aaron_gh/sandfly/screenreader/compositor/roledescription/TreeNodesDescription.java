@@ -39,6 +39,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.SystemBarCover;
 import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageContents;
 import io.github.aaron_gh.sandfly.screenreader.math.MathReading;
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseRoles;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.Role;
@@ -407,6 +408,11 @@ public class TreeNodesDescription {
             if (logString != null) {
               logString.append(
                   String.format("error: sourceNode (%s) has a null child.", node.hashCode()));
+            }
+          } else if (BrowseRoles.isPartOfParentText(node, childNode)) {
+            if (logString != null) {
+              logString.append(
+                  String.format("\n        childNode:(%s), in parent text", childNode.hashCode()));
             }
           } else {
             boolean isVisible =

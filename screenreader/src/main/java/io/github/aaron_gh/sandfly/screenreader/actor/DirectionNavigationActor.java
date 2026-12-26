@@ -49,7 +49,9 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
 import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffer;
 import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseRoles;
 import io.github.aaron_gh.sandfly.screenreader.web.BrowseTextCursor;
+import io.github.aaron_gh.sandfly.screenreader.web.GeckoScroll;
 import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget.TargetType;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.SheetsGrid;
@@ -470,7 +472,7 @@ public class DirectionNavigationActor implements UserInputEventListener {
   /**
    * Moves by character, word or line on a web page by its browse buffer: characters and words by
    * the buffer's text cursor, from item to item, and lines by item. Returns false for other moves,
-   * off pages, and in text fields, whose own cursor moves.
+   * off pages, and in text fields being edited, whose own cursor moves.
    */
   private boolean moveInBrowseBufferText(
       @Nullable AccessibilityNodeInfoCompat currentFocus,
@@ -482,7 +484,9 @@ public class DirectionNavigationActor implements UserInputEventListener {
       @InputMode int inputMode,
       EventId eventId) {
     if (currentFocus == null
-        || currentFocus.isEditable()
+        // A field being edited: its own cursor moves. One that browse mode only reached is an
+        // item like any other.
+        || (currentFocus.isEditable() && currentFocus.isFocused())
         || (granularity != CursorGranularity.CHARACTER
             && granularity != CursorGranularity.WORD
             && granularity != CursorGranularity.LINE)) {
@@ -519,6 +523,10 @@ public class DirectionNavigationActor implements UserInputEventListener {
     if (move.getItem() != null) {
       // The cursor went on into another item: focus follows without reading the item.
       BrowseBuffers.noteFocused(move.getItem());
+      AccessibilityNodeInfoCompat page = BrowseBuffers.pageOf(move.getItem());
+      if (page != null && BrowseRoles.isGecko(page)) {
+        GeckoScroll.show(move.getItem(), page);
+      }
       pipeline.returnFeedback(
           eventId,
           Feedback.focus(

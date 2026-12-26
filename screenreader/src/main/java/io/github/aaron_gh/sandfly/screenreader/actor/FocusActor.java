@@ -37,6 +37,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityWindowInfoCompat;
+import com.google.common.collect.ImmutableSet;
 import io.github.aaron_gh.sandfly.screenreader.ActorStateWritable;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Interpretation;
@@ -62,6 +63,7 @@ import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
 import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils;
 import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils.LinkSpan;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseRoles;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.LongItem;
 import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils;
@@ -239,6 +241,7 @@ public class FocusActor implements UserInputEventListener {
       }
       pipeline.returnFeedback(eventId, Feedback.interrupt(Feedback.HINT, /* level= */ 2));
       boolean tapped = PassThroughTouch.tap(sandFly, bounds);
+      LogUtils.d(TAG, "Tapped %s", bounds);
       noteActivation("Activate with a tap on the screen", focus, tapped);
       return tapped;
     }
@@ -300,7 +303,7 @@ public class FocusActor implements UserInputEventListener {
     if (!WebInterfaceUtils.supportsWebActions(node)) {
       return false;
     }
-    CharSequence role = AccessibilityNodeInfoUtils.getChromeRole(node);
+    @Nullable String role = BrowseRoles.of(node);
     if (!TextUtils.equals(role, "treeItem") && !TextUtils.equals(role, "row")) {
       return false;
     }
@@ -317,6 +320,10 @@ public class FocusActor implements UserInputEventListener {
    * such as an icon and a name, or the whole item if it has no such children. The middle of an
    * open item can be one of its own items.
    */
+  /** Roles of what holds a tree item's own items. */
+  private static final ImmutableSet<String> TREE_GROUP_ROLES =
+      ImmutableSet.of("group", "list", "tree", "treeItem");
+
   private static Rect labelBounds(AccessibilityNodeInfoCompat node) {
     Rect label = new Rect();
     Rect child = new Rect();
@@ -325,7 +332,12 @@ public class FocusActor implements UserInputEventListener {
       if (item == null) {
         continue;
       }
-      if (item.getChildCount() > 0 && TextUtils.isEmpty(item.getText())) {
+      @Nullable String role = BrowseRoles.of(item);
+      if (TREE_GROUP_ROLES.contains(role)
+          || (item.getChildCount() > 0
+              && TextUtils.isEmpty(item.getText())
+              && !TextUtils.equals(role, "genericContainer"))) {
+        // The group of the item's own items. Gecko puts the icon and name in a container.
         break;
       }
       item.getBoundsInScreen(child);

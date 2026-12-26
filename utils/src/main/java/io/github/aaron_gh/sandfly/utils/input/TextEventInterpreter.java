@@ -39,6 +39,7 @@ import io.github.aaron_gh.sandfly.utils.BuildVersionUtils;
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 import io.github.aaron_gh.sandfly.utils.R;
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
 import io.github.aaron_gh.sandfly.utils.input.GranularityIterator.TextSegmentIterator;
 import io.github.aaron_gh.sandfly.utils.input.TextEventFilter.KeyboardEchoType;
 import io.github.aaron_gh.sandfly.utils.input.TextEventFilter.TypingInput;
@@ -431,6 +432,9 @@ public class TextEventInterpreter {
     if (!isValid(event)) {
       return interpretation.setInvalid("isValid() is false.");
     }
+    if (isWebTextNotBeingEdited(event)) {
+      return interpretation.setInvalid("Text of a web page that isn't being edited.");
+    }
 
     // Check for ongoing cut/paste.
     if (actionHistory.hasCutActionAtTime(event.getEventTime())) {
@@ -468,6 +472,12 @@ public class TextEventInterpreter {
       if (suggestionSpans.length > 0) {
         return interpretation.setInvalid("Proofread, text unchanged.");
       }
+    }
+
+    // Gecko marks each element inside a web page's text with U+FFFC, and reports a change of the
+    // text when one is shown or hidden there, as when a tree item opens.
+    if (isOnlyEmbeddedObjects(addedText) && isOnlyEmbeddedObjects(removedText)) {
+      return interpretation.setInvalid("Only embedded objects changed.");
     }
 
     // Translate partial replacement into net addition / deletion.
@@ -525,6 +535,28 @@ public class TextEventInterpreter {
   }
 
   /**
+   * Whether {@code event} is about text on a web page that isn't being edited: Gecko reports a
+   * change of any of a page's text, such as a tree item's as it opens, as if it was typed, and pages
+   * fill in fields that the user isn't in.
+   */
+  private static boolean isWebTextNotBeingEdited(AccessibilityEvent event) {
+    AccessibilityNodeInfo source = event.getSource();
+    if (source == null || (source.isEditable() && source.isFocused())) {
+      return false;
+    }
+    return WebInterfaceUtils.supportsWebActions(AccessibilityNodeInfoCompat.wrap(source));
+  }
+
+  private static boolean isOnlyEmbeddedObjects(CharSequence text) {
+    for (int i = 0; i < text.length(); i++) {
+      if (text.charAt(i) != '\uFFFC') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  /**
    * Returns {@code true} if it's a junky {@link AccessibilityEvent#TYPE_VIEW_TEXT_CHANGED} when
    * typing pin code in unlock screen.
    *
@@ -549,6 +581,11 @@ public class TextEventInterpreter {
     // Default to original event type.
     int eventType = event.getEventType();
     TextEventInterpretation interpretation = new TextEventInterpretation(eventType);
+    if (eventType == AccessibilityEvent.TYPE_VIEW_TEXT_SELECTION_CHANGED
+        && isWebTextNotBeingEdited(event)) {
+      // Gecko moves its caret through a page's text as it is clicked.
+      return interpretation.setInvalid("Selection in a web page's text that isn't being edited.");
+    }
 
     // Extract text from input field.
     final boolean isGranularTraversal =

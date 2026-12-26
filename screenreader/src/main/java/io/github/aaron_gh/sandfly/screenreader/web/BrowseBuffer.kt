@@ -19,7 +19,6 @@ package io.github.aaron_gh.sandfly.screenreader.web
 import android.graphics.Rect
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.gesture.SingleTapZone
-import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 
 /**
  * One item of a web page in the browse buffer: a node that browse mode stops at, such as a run of
@@ -64,7 +63,7 @@ class BrowseBuffer(
       if (!items[i].shown) continue
       val dialog =
         items[i].ancestors.lastOrNull {
-          AccessibilityNodeInfoUtils.getChromeRole(it)?.toString() in DIALOG_ROLES
+          BrowseRoles.of(it) in DIALOG_ROLES
         } ?: continue
       val first = items.indexOfFirst { it.node == dialog || it.ancestors.contains(dialog) }
       val last = items.indexOfLast { it.node == dialog || it.ancestors.contains(dialog) }

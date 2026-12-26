@@ -4380,6 +4380,9 @@ public class SandFlyService extends AccessibilityServiceCompat
                             .setFlags(FeedbackItem.FLAG_FORCE_FEEDBACK)));
           }
         });
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+      BrowseBuffers.setCacheClearer(node -> clearCachedSubtree(node.unwrap()));
+    }
     eventFilter =
         new EventFilter(this, compositor, touchMonitor, globalVariables, earlyFocusSpeech);
     eventFilter.setCallerAnnouncer(callerAnnouncer);

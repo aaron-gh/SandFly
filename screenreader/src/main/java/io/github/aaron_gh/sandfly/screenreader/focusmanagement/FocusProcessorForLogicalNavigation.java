@@ -103,6 +103,8 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActio
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord;
 import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils;
 import io.github.aaron_gh.sandfly.screenreader.utils.SandFlyFeatureSupport;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseRoles;
+import io.github.aaron_gh.sandfly.screenreader.web.GeckoScroll;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
@@ -4673,6 +4675,14 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   private void showWebItemOnScreen(AccessibilityNodeInfoCompat target, EventId eventId) {
+    if (BrowseRoles.isGecko(target)) {
+      // Gecko shows no item on its own: its page scrolls until the item is on screen.
+      AccessibilityNodeInfoCompat page = BrowseBuffers.pageOf(target);
+      if (page != null) {
+        GeckoScroll.show(target, page);
+      }
+      return;
+    }
     if (!WebInterfaceUtils.isOutsideWebViewport(target)) {
       return;
     }

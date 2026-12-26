@@ -93,6 +93,7 @@ object BrowseBuffers {
   @JvmStatic
   fun noteFocused(node: AccessibilityNodeInfoCompat?) {
     focusedItem = node
+    GeckoScroll.cancel()
   }
 
   /**
@@ -103,6 +104,18 @@ object BrowseBuffers {
   fun pivotFor(focused: AccessibilityNodeInfoCompat, buffer: BrowseBuffer): AccessibilityNodeInfoCompat {
     val item = focusedItem ?: return focused
     return if (buffer.indexOf(item) >= 0) item else focused
+  }
+
+  /**
+   * The browse buffer's item that [node] is part of, such as the heading that holds a run of its
+   * text; [node] itself if it is no page's or no item's.
+   */
+  @JvmStatic
+  fun itemFor(node: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat {
+    val buffer = buffers[node.windowId] ?: return node
+    val index = buffer.indexOf(node)
+    if (index < 0 || !buffer.isAtOrInside(node, index)) return node
+    return buffer.items[index].node
   }
 
   /** Whether [node] is a page itself, and browse mode's focused item is on it. */
@@ -169,6 +182,21 @@ object BrowseBuffers {
   }
 
   @JvmStatic var activeOptionListener: ActiveOptionListener? = null
+
+  /**
+   * Clears Android's cache of a node and the nodes inside it. Gecko sends no event that clears the
+   * cache when part of a page is shown or hidden, so a page of Firefox is read past it.
+   */
+  fun interface CacheClearer {
+    fun clearSubtree(node: AccessibilityNodeInfoCompat)
+  }
+
+  @JvmStatic var cacheClearer: CacheClearer? = null
+
+  /** Clears the cache of [page] if Gecko shows it, so that it is read as it is now. */
+  private fun clearCacheOfGeckoPage(page: AccessibilityNodeInfoCompat) {
+    if (BrowseRoles.isGecko(page)) cacheClearer?.clearSubtree(page)
+  }
 
   /** The option that was selected at the last read of each window's page. */
   private val selectedOptions = HashMap<Int, AccessibilityNodeInfoCompat>()
@@ -327,6 +355,7 @@ object BrowseBuffers {
     reader.execute {
       val builder =
         try {
+          clearCacheOfGeckoPage(page)
           if (page.refresh()) Builder(deadline = Long.MAX_VALUE).also { it.children(page, 0, listOf(page), false) } else null
         } catch (e: RuntimeException) {
           LogUtils.w(TAG, "Could not read the page: %s", e)
@@ -366,10 +395,13 @@ object BrowseBuffers {
     }
   }
 
-  /** Forgets every buffer, as when SandFly stops. */
+  /** Forgets every buffer and listener, as when SandFly stops. */
   @JvmStatic
   fun clear() {
+    activeOptionListener = null
+    cacheClearer = null
     focusedItem = null
+    GeckoScroll.cancel()
     buffers.clear()
     stale.clear()
     noPage.clear()
@@ -395,6 +427,7 @@ object BrowseBuffers {
 
   private fun read(page: AccessibilityNodeInfoCompat, deadline: Long): BrowseBuffer {
     val start = SystemClock.uptimeMillis()
+    clearCacheOfGeckoPage(page)
     val builder = Builder(deadline)
     builder.children(page, depth = 0, ancestors = listOf(page), insideControl = false)
     val buffer = BrowseBuffer(page, builder.items, complete = !builder.stopped)
@@ -419,9 +452,10 @@ object BrowseBuffers {
       val node = item.node
       LogUtils.v(
         TAG,
-        "Item %d: role=%s desc=%s level=%d line=%s label=%s state=%s bounds=%s shown=%b",
+        "Item %d: role=%s parent=%s desc=%s level=%d line=%s label=%s state=%s bounds=%s shown=%b",
         i,
-        AccessibilityNodeInfoUtils.getChromeRole(node),
+        BrowseRoles.of(node),
+        item.ancestors.lastOrNull()?.let { BrowseRoles.of(it) },
         node.roleDescription,
         headingLevel(node),
         item.text,
@@ -434,6 +468,9 @@ object BrowseBuffers {
   }
 
   private const val MAX_DUMPED_ITEMS = 600
+
+  /** How deep inline elements in a line of text are read for their runs of text. */
+  private const val MAX_RUN_DEPTH = 3
 
   /** Most text runs a line of text holds to be read as one item. */
   private const val MAX_LINE_RUNS = 40
@@ -473,13 +510,35 @@ object BrowseBuffers {
       insideControl: Boolean,
     ) {
       val count = WebTreeOrder.childCountOf(node)
+      // A list's bullet is no stop of its own, even where Gecko lets it be clicked, as inside a
+      // tree item; a number, as in an ordered list, is.
+      if (count == 0 && (isBullet(node) || isIcon(node))) return
       if (count > 0 && node.isEditable) {
         // An editable region, such as a rich text editor, is one item: the field, which holds its
         // text.
         add(node, ancestors)
         return
       }
-      if (count > 0 && chromeRole(node) in OUTLINE_ROLES) {
+      val role = chromeRole(node)
+      if (count > 0 && role in BUFFER_CONTROL_ROLES) {
+        // A link, button or other control is one item, as Chromium's are; Gecko gives it a text
+        // leaf of its own, which is part of it. A select's options are chosen in its own list.
+        add(node, ancestors)
+        if (depth < MAX_DEPTH && role != "comboBoxSelect") {
+          children(node, depth, ancestors + node, insideControl = true)
+        }
+        return
+      }
+      if (count > 0 && role == "heading" && !insideControl) {
+        // A heading is one item, as Chromium's are, with the text that Gecko puts in it.
+        // A heading that a page can move focus to, as to a section's start, is one too.
+        val line = lineOfText(node, count, minimumRuns = 1, focusable = true)
+        if (line != null) {
+          add(node, ancestors, line)
+          return
+        }
+      }
+      if (count > 0 && role in OUTLINE_ROLES) {
         // An open tree item is one item, like a link, followed by the items inside it, such as
         // the tree items of its group: its own label and icons are part of it.
         add(node, ancestors)
@@ -487,10 +546,12 @@ object BrowseBuffers {
         return
       }
       when (WebTreeOrder.kindOf(node, count)) {
-        WebTreeOrder.Kind.TEXT ->
-          // A list's bullet is no stop of its own; a number, as in an ordered list, is.
-          if (!insideControl && !isBullet(node)) add(node, ancestors)
-        WebTreeOrder.Kind.ACTION -> add(node, ancestors)
+        WebTreeOrder.Kind.TEXT -> if (!insideControl) add(node, ancestors)
+        WebTreeOrder.Kind.ACTION ->
+          // Text inside a control, which Gecko marks clickable when the control is, is part of it.
+          if (!insideControl || node.isFocusable || chromeRole(node) != "staticText") {
+            add(node, ancestors)
+          }
         WebTreeOrder.Kind.SKIP -> {}
         WebTreeOrder.Kind.CONTROL -> {
           add(node, ancestors)
@@ -508,7 +569,10 @@ object BrowseBuffers {
           val before = items.size
           if (depth < MAX_DEPTH) children(node, depth, ancestors + node, insideControl)
           // A clickable section with nothing to stop at inside is an item of its own.
-          if (items.size == before && (hasText(node) || isActionable(node))) add(node, ancestors)
+          // Inside a control, it is part of the control.
+          if (items.size == before && !insideControl && (hasText(node) || isActionable(node))) {
+            add(node, ancestors)
+          }
         }
       }
     }
@@ -518,8 +582,14 @@ object BrowseBuffers {
      * node whose children are at least two runs of text, with no children of their own and nothing
      * to act on among them, such as a paragraph with bold text in it. Null otherwise.
      */
-    private fun lineOfText(node: AccessibilityNodeInfoCompat, count: Int): String? {
-      if (count < 2 || count > MAX_LINE_RUNS || isActionable(node) || node.isEditable) return null
+    private fun lineOfText(
+      node: AccessibilityNodeInfoCompat,
+      count: Int,
+      minimumRuns: Int = 2,
+      focusable: Boolean = false,
+    ): String? {
+      if (count < minimumRuns || count > MAX_LINE_RUNS || node.isEditable) return null
+      if (!focusable && isActionable(node)) return null
       val role = chromeRole(node)
       if (role != null && role !in LINE_ROLES) return null
       var texts = 0
@@ -527,14 +597,35 @@ object BrowseBuffers {
       for (i in 0 until count) {
         val child = node.getChild(i) ?: return null
         reads++
-        if (WebTreeOrder.childCountOf(child) > 0 || isActionable(child)) return null
-        // Only runs of text within a line; a heading or paragraph is a line of its own.
-        val childRole = chromeRole(child)
-        if (childRole != null && childRole !in INLINE_ROLES) return null
-        if (hasText(child)) texts++
-        text.append(textOf(child))
+        val run = runOfText(child, depth = 0) ?: return null
+        if (run.isNotBlank()) texts++
+        text.append(run)
       }
-      return if (texts >= 2) text.toString().trim() else null
+      return if (texts >= minimumRuns) text.toString().trim() else null
+    }
+
+    /**
+     * The text of [node] if it is a run of text within a line: text, or an inline element such as
+     * bold text, which Gecko gives runs of text of its own. Null for anything else, such as a
+     * heading, a paragraph or something to act on.
+     */
+    private fun runOfText(node: AccessibilityNodeInfoCompat, depth: Int): String? {
+      val role = chromeRole(node)
+      // Gecko marks text clickable inside anything that the page listens to clicks on; text that
+      // takes no focus of its own is still a run of text.
+      if (isActionable(node) && (role != "staticText" || node.isFocusable)) return null
+      // Only runs of text within a line; a heading or paragraph is a line of its own.
+      if (role != null && role !in INLINE_ROLES) return null
+      val count = WebTreeOrder.childCountOf(node)
+      if (count == 0) return textOf(node)
+      if (depth >= MAX_RUN_DEPTH || count > MAX_LINE_RUNS) return null
+      val text = StringBuilder()
+      for (i in 0 until count) {
+        val child = node.getChild(i) ?: return null
+        reads++
+        text.append(runOfText(child, depth + 1) ?: return null)
+      }
+      return text.toString()
     }
 
     private fun add(
@@ -542,6 +633,16 @@ object BrowseBuffers {
       ancestors: List<AccessibilityNodeInfoCompat>,
       text: String = textOf(node),
     ) {
+      val last = items.lastOrNull()
+      if (last != null &&
+          !isActionable(node) &&
+          text.isNotBlank() &&
+          text.trim() == last.text.trim() &&
+          (ancestors.contains(last.node) || ancestors.lastOrNull() == last.ancestors.lastOrNull())) {
+        // The label or image of the control just before, which is read with it: Gecko gives a
+        // check box's label and a link's image items of their own.
+        return
+      }
       val bounds = Rect()
       node.getBoundsInScreen(bounds)
       items.add(BrowseItem(node, bounds, ancestors, node.isVisibleToUser && !bounds.isEmpty, text))
@@ -550,11 +651,35 @@ object BrowseBuffers {
 
   /** What [node] says as text: its text, or its description, as a link's. */
   private fun textOf(node: AccessibilityNodeInfoCompat): String =
-    (node.text?.takeIf { it.isNotEmpty() } ?: node.contentDescription ?: "").toString()
+    (BrowseRoles.withoutBullet(node, node.text)?.takeIf { it.isNotEmpty() }
+        ?: node.contentDescription
+        ?: "")
+      .toString()
 
   /** Whether [node] is a list's bullet, a marker with no letter or digit. */
   private fun isBullet(node: AccessibilityNodeInfoCompat): Boolean =
     chromeRole(node) == "listMarker" && textOf(node).none { it.isLetterOrDigit() }
+
+  /**
+   * Whether [node] is text of nothing but icons: characters of an icon font, in Unicode's private
+   * use areas, which have no name to read.
+   */
+  private fun isIcon(node: AccessibilityNodeInfoCompat): Boolean {
+    if (!node.contentDescription.isNullOrBlank()) return false
+    val text = node.text
+    if (text.isNullOrEmpty()) return false
+    var icons = 0
+    var i = 0
+    while (i < text.length) {
+      val c = Character.codePointAt(text, i)
+      when {
+        Character.getType(c) == Character.PRIVATE_USE.toInt() -> icons++
+        !Character.isWhitespace(c) -> return false
+      }
+      i += Character.charCount(c)
+    }
+    return icons > 0
+  }
 
   /** Chromium roles of runs of text within a line. */
   private val INLINE_ROLES =
@@ -563,6 +688,18 @@ object BrowseBuffers {
       "contentInsertion", "subscript", "superscript", "abbr", "code", "time", "listMarker",
       "lineBreak", "ruby", "rubyAnnotation", "genericContainer", "labelText", "",
     )
+
+  /** Roles of controls that are one item with what is inside them, as links are. */
+  private val BUFFER_CONTROL_ROLES =
+    setOf(
+      "link", "button", "toggleButton", "popUpButton", "checkBox", "radioButton", "switch", "tab",
+      "menuItem", "menuItemCheckBox", "menuItemRadio", "listBoxOption", "disclosureTriangle",
+      "comboBoxSelect",
+    )
+
+  /** Roles of landmarks, including Gecko's, which names them all landmark. */
+  private val LANDMARK_ROLES =
+    setOf("landmark", "navigation", "main", "banner", "contentInfo", "complementary", "region", "form", "search")
 
   /** Chromium roles of items of an outline that hold their own items when open. */
   private val OUTLINE_ROLES = setOf("treeItem")
@@ -612,7 +749,8 @@ object BrowseBuffers {
         firstItemOf(buffer, index, from, levels = Int.MAX_VALUE) { node ->
           filter.accept(node) ||
             (targetType == NavigationTarget.TARGET_HTML_ELEMENT_ARIA_LANDMARK &&
-              AccessibilityNodeInfoUtils.isWebLandmark(node)) ||
+              (AccessibilityNodeInfoUtils.isWebLandmark(node) ||
+                chromeRole(node) in LANDMARK_ROLES)) ||
             (targetType == NavigationTarget.TARGET_HTML_ELEMENT_TABLE &&
               chromeRole(node) in TABLE_ROLES)
         }
@@ -649,7 +787,7 @@ object BrowseBuffers {
    */
   @JvmStatic
   fun headingLevel(node: AccessibilityNodeInfoCompat): Int {
-    val chromeRole = AccessibilityNodeInfoUtils.getChromeRole(node)?.toString()
+    val chromeRole = BrowseRoles.of(node)
     // Chromium marks table headers as Android headings too; its role tells them apart.
     val heading =
       if (chromeRole.isNullOrEmpty()) AccessibilityNodeInfoUtils.isHeading(node)
@@ -659,8 +797,8 @@ object BrowseBuffers {
     return Regex("\\d").find(description)?.value?.toIntOrNull() ?: 0
   }
 
-  private fun chromeRole(node: AccessibilityNodeInfoCompat): String? =
-    AccessibilityNodeInfoUtils.getChromeRole(node)?.toString()
+  /** The role of [node] by Chromium's names, from Chromium's or Gecko's own. */
+  private fun chromeRole(node: AccessibilityNodeInfoCompat): String? = BrowseRoles.of(node)
 
   /** Whether [node] is a control: something to act on other than a link. */
   private fun isControl(node: AccessibilityNodeInfoCompat): Boolean {
