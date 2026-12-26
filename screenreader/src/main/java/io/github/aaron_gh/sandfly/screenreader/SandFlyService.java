@@ -4365,6 +4365,21 @@ public class SandFlyService extends AccessibilityServiceCompat
 
     // Add event processors. These will process incoming AccessibilityEvents
     // in the order they are added.
+    // The option that the arrow keys select in a page's combobox, which Chromium sends no event for.
+    BrowseBuffers.setActiveOptionListener(
+        text -> {
+          if (pipeline != null) {
+            pipeline
+                .getFeedbackReturner()
+                .returnFeedback(
+                    EVENT_ID_UNTRACKED,
+                    Feedback.speech(
+                        text,
+                        SpeakOptions.create()
+                            .setQueueMode(SpeechController.QUEUE_MODE_INTERRUPT)
+                            .setFlags(FeedbackItem.FLAG_FORCE_FEEDBACK)));
+          }
+        });
     eventFilter =
         new EventFilter(this, compositor, touchMonitor, globalVariables, earlyFocusSpeech);
     eventFilter.setCallerAnnouncer(callerAnnouncer);

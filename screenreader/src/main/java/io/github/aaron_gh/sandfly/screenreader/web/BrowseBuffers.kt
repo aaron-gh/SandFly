@@ -159,6 +159,43 @@ object BrowseBuffers {
     return quickRead(page)
   }
 
+  /**
+   * Told the option that became the selected one of a list while a combobox has browse mode's
+   * focus, such as the suggestion that the arrow keys moved to: pages report it with
+   * aria-activedescendant, which Chromium sends no event for that a screen reader would speak.
+   */
+  fun interface ActiveOptionListener {
+    fun onActiveOption(text: String)
+  }
+
+  @JvmStatic var activeOptionListener: ActiveOptionListener? = null
+
+  /** The option that was selected at the last read of each window's page. */
+  private val selectedOptions = HashMap<Int, AccessibilityNodeInfoCompat>()
+
+  private val OPTION_ROLES = setOf("listBoxOption", "menuListOption", "option", "treeItem", "gridCell", "row")
+  private val COMBOBOX_ROLES =
+    setOf("textFieldWithComboBox", "comboBoxGrouping", "comboBoxMenuButton", "searchBox", "textField")
+
+  /** Speaks the option that became the selected one in [buffer], if a combobox has focus. */
+  private fun noteSelectedOption(windowId: Int, buffer: BrowseBuffer) {
+    val selected =
+      buffer.items.firstOrNull { item ->
+        item.shown && item.node.isSelected && chromeRole(item.node) in OPTION_ROLES
+      }
+    val before = selectedOptions[windowId]
+    if (selected == null) {
+      selectedOptions.remove(windowId)
+      return
+    }
+    selectedOptions[windowId] = selected.node
+    if (selected.node == before) return
+    val focused = focusedItem ?: return
+    if (focused.windowId != windowId || chromeRole(focused) !in COMBOBOX_ROLES) return
+    LogUtils.d(TAG, "Active option: %s", selected.text)
+    activeOptionListener?.onActiveOption(selected.text)
+  }
+
   /** Windows found to have no page, with when they were searched. */
   private val noPage = HashMap<Int, Long>()
 
@@ -316,7 +353,9 @@ object BrowseBuffers {
       stale.remove(windowId)
       return
     }
-    buffers[windowId] = BrowseBuffer(page, items, complete)
+    val buffer = BrowseBuffer(page, items, complete)
+    buffers[windowId] = buffer
+    noteSelectedOption(windowId, buffer)
     LogUtils.d(TAG, "Page read again: %d items%s", items.size, if (complete) "" else ", not all")
     dump(items)
     if ((changes[windowId] ?: 0) == changesAtStart) {
@@ -334,6 +373,7 @@ object BrowseBuffers {
     buffers.clear()
     stale.clear()
     noPage.clear()
+    selectedOptions.clear()
     reading.clear()
     changes.clear()
     mainHandler.removeCallbacksAndMessages(null)
