@@ -63,6 +63,7 @@ import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
 import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils;
 import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils.LinkSpan;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
 import io.github.aaron_gh.sandfly.screenreader.web.BrowseRoles;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.LongItem;
@@ -624,7 +625,9 @@ public class FocusActor implements UserInputEventListener {
       return false;
     }
 
-    if (!nodeToRestoreFocus.refresh() || !nodeToRestoreFocus.isVisibleToUser()) {
+    // A web page's item off screen, as a list of the page's links chooses, is scrolled to.
+    if (!nodeToRestoreFocus.refresh()
+        || (!nodeToRestoreFocus.isVisibleToUser() && !BrowseBuffers.isItem(nodeToRestoreFocus))) {
       return false;
     }
     // Checks if the node is in the window for pane changes.

@@ -97,6 +97,168 @@ object BrowseBuffers {
   }
 
   /**
+   * Notes that SandFly set accessibility focus on [node], by any command, such as a place marker,
+   * a list or a search: browse mode moves on from its item. The page itself keeps the item that
+   * was focused on it.
+   */
+  @JvmStatic
+  fun onFocusSet(node: AccessibilityNodeInfoCompat, byTouch: Boolean) {
+    val buffer = buffers[node.windowId]
+    if (buffer == null || buffer.size == 0) {
+      focusedItem = null
+      return
+    }
+    if (node == buffer.root) return
+    val item = itemFor(node)
+    focusedItem = if (buffer.indexOf(item) >= 0) item else null
+    // Gecko shows no item that gets focus: its page scrolls to it, as for a list's or a place
+    // marker's item. A touched item is on screen already.
+    if (!byTouch && BrowseRoles.isGecko(node)) GeckoScroll.show(node, buffer.root)
+  }
+
+  /** Whether [node] is an item of a page's browse buffer itself, not only inside one. */
+  @JvmStatic
+  fun isItem(node: AccessibilityNodeInfoCompat): Boolean =
+    buffers[node.windowId]?.isItem(node) == true
+
+  /**
+   * The whole browse buffer of the page in the window with [windowRoot], read again at once if the
+   * last read was partial or older than a change; null if the window shows no page.
+   */
+  @JvmStatic
+  fun wholeBufferIn(windowRoot: AccessibilityNodeInfoCompat): BrowseBuffer? {
+    val windowId = windowRoot.windowId
+    val buffer = buffers[windowId]
+    val page = buffer?.root?.takeIf { it.refresh() } ?: findPage(windowRoot) ?: return null
+    if (buffer != null &&
+        buffer.root == page &&
+        buffer.complete &&
+        buffer.size > 0 &&
+        windowId !in stale) {
+      return buffer
+    }
+    return build(page)
+  }
+
+  /**
+   * The first item of the page in the window with [windowRoot], or of the dialog shown on it; null
+   * if the window shows no page.
+   */
+  @JvmStatic
+  fun firstItemIn(windowRoot: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
+    val buffer =
+      buffers[windowRoot.windowId]?.takeIf { it.size > 0 && it.root.refresh() }
+        ?: findPage(windowRoot)?.let(::quickRead)
+        ?: return null
+    if (buffer.size == 0) return null
+    return buffer.items[buffer.scope.first].node
+  }
+
+  /** Whether [node] is on a page whose whole browse buffer is read. */
+  @JvmStatic
+  fun hasWholeBuffer(node: AccessibilityNodeInfoCompat): Boolean {
+    val buffer = bufferFor(node) ?: return false
+    return buffer.complete && buffer.size > 0
+  }
+
+  /** The item of [node]'s page after the one [node] is, or is in, or before it if not [forward]. */
+  @JvmStatic
+  fun step(node: AccessibilityNodeInfoCompat, forward: Boolean): AccessibilityNodeInfoCompat? {
+    val buffer = bufferFor(node) ?: return null
+    val found = buffer.indexOf(node)
+    val from = if (buffer.isAtOrInside(node, found)) found else found - 1
+    val index = buffer.next(from, forward) { true }
+    return if (index < 0) null else buffer.items[index].node
+  }
+
+  /** [tableMove]'s answer when the item it moves from is in no table's cell. */
+  const val NOT_IN_TABLE = -2
+
+  /**
+   * The item that a move to the next row, or the next column if not [byRow], [forward] or back
+   * from the item at [from] goes to: the first item of the cell in the same column of the next
+   * row, or the next cell of the same row. -1 at the table's edge, or [NOT_IN_TABLE].
+   */
+  @JvmStatic
+  fun tableMove(buffer: BrowseBuffer, from: Int, byRow: Boolean, forward: Boolean): Int {
+    if (from !in 0 until buffer.size) return NOT_IN_TABLE
+    val cell = cellOf(buffer.items[from]) ?: return NOT_IN_TABLE
+    val table = buffer.items[from].ancestors.lastOrNull { chromeRole(it) in TABLE_ROLES }
+      ?: return NOT_IN_TABLE
+    // The table's rows of cells, each cell with its first item, in page order.
+    val rows = ArrayList<MutableList<Pair<AccessibilityNodeInfoCompat, Int>>>()
+    val rowNodes = ArrayList<AccessibilityNodeInfoCompat?>()
+    for (i in 0 until buffer.size) {
+      val item = buffer.items[i]
+      if (!item.ancestors.contains(table)) continue
+      val itemCell = cellOf(item) ?: continue
+      val row = item.ancestors.lastOrNull { chromeRole(it) == "row" }
+      val cells =
+        if (rows.isNotEmpty() && rowNodes.last() == row) rows.last()
+        else ArrayList<Pair<AccessibilityNodeInfoCompat, Int>>().also {
+          rows.add(it)
+          rowNodes.add(row)
+        }
+      if (cells.none { it.first == itemCell }) cells.add(itemCell to i)
+    }
+    val rowIndex = rows.indexOfFirst { cells -> cells.any { it.first == cell } }
+    if (rowIndex < 0) return NOT_IN_TABLE
+    val column = rows[rowIndex].indexOfFirst { it.first == cell }
+    val step = if (forward) 1 else -1
+    if (byRow) {
+      val next = rows.getOrNull(rowIndex + step) ?: return -1
+      return next[minOf(column, next.size - 1)].second
+    }
+    return rows[rowIndex].getOrNull(column + step)?.second ?: -1
+  }
+
+  /** The table cell that [item] is in, or is. */
+  private fun cellOf(item: BrowseItem): AccessibilityNodeInfoCompat? =
+    (item.ancestors + item.node).lastOrNull { chromeRole(it) in CELL_ROLES }
+
+  /** Chromium roles of a table's cells, headers included. */
+  private val CELL_ROLES = setOf("cell", "gridCell", "columnHeader", "rowHeader")
+
+  /** An entry of a list of a page's headings, links or other items, and the item it goes to. */
+  class ListEntry(@JvmField val item: AccessibilityNodeInfoCompat, @JvmField val text: String)
+
+  /**
+   * The items of [buffer] that a move to [targetType] stops at, in page order, each with its text:
+   * a landmark or table by its name, or its first item's text without one.
+   */
+  @JvmStatic
+  fun listOf(buffer: BrowseBuffer, targetType: Int): List<ListEntry> {
+    val entries = ArrayList<ListEntry>()
+    for (i in 0 until buffer.size) {
+      val holder = holderOf(buffer, i, -1, targetType) ?: continue
+      val item = buffer.items[i]
+      val text =
+        if (holder == item.node) item.text.ifBlank { textOf(item.node) }.ifBlank { labelOf(item.node) }
+        else nameOf(holder).ifBlank { item.text }
+      if (text.isNotBlank()) entries.add(ListEntry(item.node, text.trim()))
+    }
+    return entries
+  }
+
+  /** The label of [node], such as an empty text field's: its label's text, or its hint. */
+  private fun labelOf(node: AccessibilityNodeInfoCompat): String =
+    listOf(node.labeledBy?.text, node.labeledBy?.contentDescription, node.hintText, node.roleDescription)
+      .firstOrNull { !it.isNullOrBlank() }
+      ?.toString()
+      .orEmpty()
+
+  /** The name of a container such as a landmark or table, with what it is, as "Main, region". */
+  private fun nameOf(node: AccessibilityNodeInfoCompat): String {
+    val name =
+      listOf(node.contentDescription, node.text, node.containerTitle, node.paneTitle)
+        .firstOrNull { !it.isNullOrBlank() }
+        ?.toString()
+        .orEmpty()
+    val role = node.roleDescription?.toString().orEmpty()
+    return listOf(name, role).filter { it.isNotBlank() }.joinToString(", ")
+  }
+
+  /**
    * The item browse mode moves from: [focusedItem] if it is on the same page as [focused], the
    * accessibility focus, which can lag behind a move that SandFly just made; otherwise [focused].
    */
@@ -548,8 +710,9 @@ object BrowseBuffers {
       when (WebTreeOrder.kindOf(node, count)) {
         WebTreeOrder.Kind.TEXT -> if (!insideControl) add(node, ancestors)
         WebTreeOrder.Kind.ACTION ->
-          // Text inside a control, which Gecko marks clickable when the control is, is part of it.
-          if (!insideControl || node.isFocusable || chromeRole(node) != "staticText") {
+          // What is inside a control, which Gecko marks clickable when the control is, such as its
+          // text or image, is part of it.
+          if (!insideControl || node.isFocusable || !BrowseRoles.isGecko(node)) {
             add(node, ancestors)
           }
         WebTreeOrder.Kind.SKIP -> {}
@@ -728,8 +891,20 @@ object BrowseBuffers {
    */
   @JvmStatic
   fun accepts(buffer: BrowseBuffer, index: Int, from: Int, targetType: Int): Boolean =
+    targetType == NavigationTarget.TARGET_DEFAULT || holderOf(buffer, index, from, targetType) != null
+
+  /**
+   * What makes the item at [index] one that a move to [targetType] stops at, coming from the item
+   * at [from]: the item itself, or the heading or container it starts. Null if it is no such item.
+   */
+  private fun holderOf(
+    buffer: BrowseBuffer,
+    index: Int,
+    from: Int,
+    targetType: Int,
+  ): AccessibilityNodeInfoCompat? =
     when (targetType) {
-      NavigationTarget.TARGET_DEFAULT -> true
+      NavigationTarget.TARGET_DEFAULT -> buffer.items[index].node
       NavigationTarget.TARGET_HEADING ->
         firstItemOf(buffer, index, from) { node -> headingLevel(node) >= 0 }
       NavigationTarget.TARGET_HTML_ELEMENT_HEADING_1,
@@ -761,7 +936,7 @@ object BrowseBuffers {
             node.collectionItemInfo != null ||
             AccessibilityNodeInfoUtils.nodeIsListOrGridItem(node)
         }
-      NavigationTarget.TARGET_HTML_ELEMENT_VISITED_LINK -> false
+      NavigationTarget.TARGET_HTML_ELEMENT_VISITED_LINK -> null
       else -> {
         val roles = ROLES[targetType]
         val matches: (AccessibilityNodeInfoCompat) -> Boolean =
@@ -838,13 +1013,16 @@ object BrowseBuffers {
     from: Int,
     levels: Int = MAX_HOLDING_LEVELS,
     matches: (AccessibilityNodeInfoCompat) -> Boolean,
-  ): Boolean {
+  ): AccessibilityNodeInfoCompat? {
     val item = buffer.items[index]
     val candidates = listOf(item.node) + item.ancestors.asReversed().take(levels)
-    val holder = candidates.firstOrNull { it != buffer.root && matches(it) } ?: return false
-    if (holder == item.node) return true
-    if (from >= 0 && buffer.items[from].ancestors.contains(holder)) return false
-    return index == 0 || !buffer.items[index - 1].ancestors.contains(holder)
+    val holder = candidates.firstOrNull { it != buffer.root && matches(it) } ?: return null
+    if (holder == item.node) return holder
+    if (from >= 0 && buffer.items[from].ancestors.contains(holder)) return null
+    // The heading or container started at an item before, such as a link before its image.
+    val before = buffer.items.getOrNull(index - 1)
+    return if (before == null || (before.node != holder && !before.ancestors.contains(holder))) holder
+    else null
   }
 
   /** How many of the nodes holding an item are checked for the heading or container it starts. */

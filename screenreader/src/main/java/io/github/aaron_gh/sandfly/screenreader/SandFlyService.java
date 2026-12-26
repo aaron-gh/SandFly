@@ -98,6 +98,7 @@ import androidx.annotation.VisibleForTesting;
 import androidx.core.content.ContextCompat;
 import androidx.core.os.UserManagerCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.PageItems;
 import io.github.aaron_gh.sandfly.utils.ConcurrentNodeQueries;
 import io.github.aaron_gh.sandfly.utils.Filter;
 import io.github.aaron_gh.sandfly.screenreader.actor.search.SearchScreenNodeStrategy;
@@ -4383,6 +4384,20 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
       BrowseBuffers.setCacheClearer(node -> clearCachedSubtree(node.unwrap()));
     }
+    // A braille display's pages of a web page go by the browse buffer's items.
+    PageItems.setSource(
+        new PageItems.Source() {
+          @Override
+          public boolean handles(AccessibilityNodeInfoCompat node) {
+            return BrowseBuffers.hasWholeBuffer(node);
+          }
+
+          @Override
+          public @Nullable AccessibilityNodeInfoCompat step(
+              AccessibilityNodeInfoCompat node, boolean forward) {
+            return BrowseBuffers.step(node, forward);
+          }
+        });
     eventFilter =
         new EventFilter(this, compositor, touchMonitor, globalVariables, earlyFocusSpeech);
     eventFilter.setCallerAnnouncer(callerAnnouncer);
@@ -5371,6 +5386,7 @@ public class SandFlyService extends AccessibilityServiceCompat
   /** Shuts down the infrastructure in case it has been initialized. */
   protected void shutdownInfrastructure() {
     BrowseBuffers.clear();
+    PageItems.setSource(null);
     stopNodeQueries();
     setServiceState(ServiceStateListener.SERVICE_STATE_SHUTTING_DOWN);
     if (liftCancelStrip != null) {

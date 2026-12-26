@@ -222,6 +222,60 @@ class BrowseBuffersTest {
     assertEquals(-1, page.itemAt(500f, 320f, 0f, SCREEN_WIDTH, SCREEN_HEIGHT))
   }
 
+  @Test
+  fun listsHoldThePagesHeadingsAndNamedLandmarks() {
+    val headings = BrowseBuffers.listOf(buffer, NavigationTarget.TARGET_HEADING)
+    assertEquals(listOf("Developers"), headings.map { it.text })
+    assertEquals(wrap(heading), headings[0].item)
+
+    val inside = text("Home", "link").apply { isFocusable = true; isClickable = true }
+    val nav =
+      block("navigation", inside).apply {
+        contentDescription = "Primary"
+        wrap(this).roleDescription = "navigation"
+      }
+    val page = pageOf(nav)
+    val landmarks = BrowseBuffers.listOf(page, NavigationTarget.TARGET_HTML_ELEMENT_ARIA_LANDMARK)
+    assertEquals(listOf("Primary, navigation"), landmarks.map { it.text })
+    assertEquals(wrap(inside), landmarks[0].item)
+  }
+
+  private fun cell(value: String, role: String = "cell") = block(role, text(value))
+
+  @Test
+  fun tableMovesGoByRowAndColumn() {
+    val table =
+      block(
+        "table",
+        block("row", cell("Name", "columnHeader"), cell("Score", "columnHeader")),
+        block("row", cell("Ann", "rowHeader"), cell("9")),
+        block("row", cell("Bob", "rowHeader"), cell("7")),
+      )
+    val page = pageOf(text("Before"), table)
+    assertEquals(listOf("Before", "Name", "Score", "Ann", "9", "Bob", "7"), page.items.map { it.text })
+    // From Score, down a row is 9, then 7, then the table's edge.
+    assertEquals(4, BrowseBuffers.tableMove(page, 2, byRow = true, forward = true))
+    assertEquals(6, BrowseBuffers.tableMove(page, 4, byRow = true, forward = true))
+    assertEquals(-1, BrowseBuffers.tableMove(page, 6, byRow = true, forward = true))
+    assertEquals(3, BrowseBuffers.tableMove(page, 4, byRow = false, forward = false))
+    assertEquals(-1, BrowseBuffers.tableMove(page, 3, byRow = false, forward = false))
+    assertEquals(BrowseBuffers.NOT_IN_TABLE, BrowseBuffers.tableMove(page, 0, byRow = true, forward = true))
+  }
+
+  @Test
+  fun aLinksImageIsNoSecondStopForLinks() {
+    val image = node(Rect(0, 300, 100, 340), "image").apply { contentDescription = "Logo" }
+    val link =
+      node(Rect(0, 300, 100, 340), "link").apply {
+        contentDescription = "Logo"
+        isFocusable = true
+        isClickable = true
+        shadowOf(this).addChild(image)
+      }
+    val page = pageOf(link)
+    assertEquals(1, BrowseBuffers.listOf(page, NavigationTarget.TARGET_LINK).size)
+  }
+
   private companion object {
     const val SCREEN_WIDTH = 1080
     const val SCREEN_HEIGHT = 2400

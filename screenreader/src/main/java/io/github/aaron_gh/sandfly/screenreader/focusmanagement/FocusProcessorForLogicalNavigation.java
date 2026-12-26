@@ -1265,6 +1265,13 @@ public class FocusProcessorForLogicalNavigation {
       }
     }
 
+    // On a web page, the browse buffer's items after the item browse mode is on, in page order.
+    @Nullable AccessibilityNodeInfoCompat webTarget =
+        start == rootNode ? null : searchInBrowseBuffer(start, direction, filter);
+    if (webTarget != null) {
+      return focusSearchResult(webTarget, focus, direction, beforeFocus);
+    }
+
     // Search for node satisfying filter. Swipes move through web content with its own
     // navigation actions, so the traversal order leaves out its children unless asked; a search
     // has to look inside web pages and WebViews too.
@@ -1284,6 +1291,37 @@ public class FocusProcessorForLogicalNavigation {
     if (target == null) {
       return null;
     }
+    return focusSearchResult(target, focus, direction, beforeFocus);
+  }
+
+  /**
+   * The item of the browse buffer of the page with {@code start} that {@code filter} accepts, after
+   * browse mode's item in {@code direction}; null off pages, with no whole buffer, or no such item.
+   */
+  private @Nullable AccessibilityNodeInfoCompat searchInBrowseBuffer(
+      AccessibilityNodeInfoCompat start,
+      @SearchDirection int direction,
+      Filter<AccessibilityNodeInfoCompat> filter) {
+    @Nullable BrowseBuffer buffer = BrowseBuffers.bufferFor(start);
+    if (buffer == null || !buffer.getComplete() || buffer.getSize() == 0) {
+      return null;
+    }
+    int from = buffer.indexOf(BrowseBuffers.pivotFor(start, buffer));
+    boolean forward = direction == TraversalStrategy.SEARCH_FOCUS_FORWARD;
+    int index =
+        buffer.next(
+            from,
+            forward,
+            i -> filter.accept(buffer.getItems().get(i).getNode()));
+    return index < 0 ? null : buffer.getItems().get(index).getNode();
+  }
+
+  /** Focuses {@code target}, a search's result, if {@code focus}; returns it, or null if not. */
+  private @Nullable AccessibilityNode focusSearchResult(
+      AccessibilityNodeInfoCompat target,
+      boolean focus,
+      @SearchDirection int direction,
+      @Nullable Runnable beforeFocus) {
     if (beforeFocus != null) {
       beforeFocus.run();
     }
@@ -4604,7 +4642,19 @@ public class FocusProcessorForLogicalNavigation {
           TraversalStrategyUtils.getLogicalDirection(
                   navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service))
               == TraversalStrategy.SEARCH_FOCUS_FORWARD;
-      index = buffer.next(from, forward, i -> BrowseBuffers.accepts(buffer, i, from, targetType));
+      if (targetType == NavigationTarget.TARGET_ROW
+          || targetType == NavigationTarget.TARGET_COLUMN) {
+        index =
+            BrowseBuffers.tableMove(
+                buffer, from, targetType == NavigationTarget.TARGET_ROW, forward);
+        if (index == BrowseBuffers.NOT_IN_TABLE) {
+          announce(service.getString(R.string.table_navigation_not_supported), eventId);
+          return true;
+        }
+      } else {
+        index =
+            buffer.next(from, forward, i -> BrowseBuffers.accepts(buffer, i, from, targetType));
+      }
     }
     if (index < 0 && !buffer.getComplete()) {
       // Only the start of the page is read yet: the usual navigation finds what is further on.
@@ -4667,6 +4717,8 @@ public class FocusProcessorForLogicalNavigation {
   /** Whether moves to {@code targetType} in web content go by the browse buffer. */
   private static boolean browsesTo(@TargetType int targetType) {
     return targetType == NavigationTarget.TARGET_DEFAULT
+        || targetType == NavigationTarget.TARGET_ROW
+        || targetType == NavigationTarget.TARGET_COLUMN
         || targetType == NavigationTarget.TARGET_HEADING
         || targetType == NavigationTarget.TARGET_CONTROL
         || targetType == NavigationTarget.TARGET_LINK

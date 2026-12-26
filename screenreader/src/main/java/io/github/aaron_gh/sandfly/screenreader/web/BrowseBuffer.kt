@@ -80,6 +80,9 @@ class BrowseBuffer(
    * around a text, or the first item inside it, such as the first item of a list. -1 if [node] is
    * not on the page.
    */
+  /** Whether [node] is one of the items itself, not only inside one. */
+  fun isItem(node: AccessibilityNodeInfoCompat): Boolean = indexes.containsKey(node)
+
   fun indexOf(node: AccessibilityNodeInfoCompat): Int {
     indexes[node]?.let { return it }
     var parent = BrowseBuffers.parentOf(node)

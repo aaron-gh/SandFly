@@ -70,6 +70,7 @@ import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.AnnounceType;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.SpellingSuggestion;
 import io.github.aaron_gh.sandfly.utils.monitor.RecentUserInput;
 import io.github.aaron_gh.sandfly.utils.FocusFinder;
@@ -328,7 +329,13 @@ public final class BrailleHelper implements ScreenReaderActionPerformer {
       case ACCESSIBILITY_FOCUS -> {
         if (args[0] instanceof AccessibilityNodeInfoCompat) {
           AccessibilityNodeInfoCompat node = (AccessibilityNodeInfoCompat) args[0];
-          return node.performAction(AccessibilityNodeInfoCompat.ACTION_ACCESSIBILITY_FOCUS);
+          boolean focused =
+              node.performAction(AccessibilityNodeInfoCompat.ACTION_ACCESSIBILITY_FOCUS);
+          if (focused) {
+            // Browse mode moves on from the item that a page up showed.
+            BrowseBuffers.onFocusSet(node, /* byTouch= */ false);
+          }
+          return focused;
         }
         return false;
       }

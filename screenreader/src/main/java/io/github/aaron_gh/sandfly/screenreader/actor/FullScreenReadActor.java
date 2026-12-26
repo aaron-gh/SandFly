@@ -41,6 +41,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActio
 import io.github.aaron_gh.sandfly.screenreader.screenelements.ScreenElements;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
 import io.github.aaron_gh.sandfly.screenreader.tutorial.TutorialHooks;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
 import io.github.aaron_gh.sandfly.utils.KeepScreenOn;
@@ -250,9 +251,13 @@ public class FullScreenReadActor {
     }
 
     AccessibilityNodeInfoCompat firstNode;
+    @Nullable AccessibilityNodeInfoCompat pageStart = null;
     if (ScreenElements.replaces(rootNode.getWindowId())) {
       // Recognised screen elements replace the window's nodes.
       firstNode = ScreenElements.nodeOf(0);
+    } else if ((pageStart = BrowseBuffers.firstItemIn(rootNode)) != null) {
+      // A web page is read from its first item, as in browse mode, not from the browser's toolbar.
+      firstNode = pageStart;
     } else {
       TraversalStrategy traversal = new OrderedTraversalStrategy(rootNode);
       firstNode =

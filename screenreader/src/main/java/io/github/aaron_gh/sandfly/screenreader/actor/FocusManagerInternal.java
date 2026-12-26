@@ -55,6 +55,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.Accessibil
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord;
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils;
@@ -1497,6 +1498,8 @@ public class FocusManagerInternal {
       // AccessibilityFocusActionHistory makes copy of the node, no need to obtain() here.
       history.onAccessibilityFocusAction(
           node, focusActionInfo, currentTime, screenState.getStableScreenState());
+      BrowseBuffers.onFocusSet(
+          node, focusActionInfo.sourceAction == FocusActionInfo.TOUCH_EXPLORATION);
     }
     LogUtils.d(
         TAG,

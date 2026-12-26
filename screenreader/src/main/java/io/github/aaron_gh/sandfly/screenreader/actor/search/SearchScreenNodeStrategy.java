@@ -27,8 +27,11 @@ import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.actor.DirectionNavigationActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.search.SearchState.MatchedNodeInfo;
 import io.github.aaron_gh.sandfly.screenreader.actor.search.StringMatcher.MatchResult;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget;
 import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager;
 import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils.LinkSpan;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffer;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityWindow;
@@ -56,6 +59,12 @@ public final class SearchScreenNodeStrategy {
 
   /** The cache for all searchable nodes on current screen. */
   private final ScreenNodesCache nodesCache;
+
+  /**
+   * The browse buffer of the web page that the window searched shows, whose items are searched in
+   * page order instead of the window's nodes; null for a window that shows no page.
+   */
+  @Nullable private BrowseBuffer pageBuffer;
 
   /** The type of list to show. */
   public enum ListType {
@@ -198,6 +207,11 @@ public final class SearchScreenNodeStrategy {
   /** Caches all the searchable nodes in currentWindow. */
   void cacheNodeTree(@Nullable AccessibilityWindow currentWindow) {
     clearCachedNodes();
+    @Nullable AccessibilityNode root = currentWindow == null ? null : currentWindow.getRoot();
+    pageBuffer = root == null ? null : BrowseBuffers.wholeBufferIn(root.getCompat());
+    if (pageBuffer != null) {
+      return;
+    }
 
     nodesCache.cacheCurrentWindow(
         currentWindow,
@@ -234,6 +248,7 @@ public final class SearchScreenNodeStrategy {
 
   void clearCachedNodes() {
     nodesCache.clearCachedNodes();
+    pageBuffer = null;
   }
 
   /**
@@ -426,6 +441,51 @@ public final class SearchScreenNodeStrategy {
   }
 
   /**
+   * Searches the items of the web page in {@code buffer}, in page order: the items that a move to
+   * {@code listType} stops at, and of those, or of all items, the ones with {@code query} in their
+   * text.
+   */
+  private void searchPage(
+      BrowseBuffer buffer,
+      @Nullable String query,
+      @Nullable ListType listType,
+      SearchState state) {
+    List<BrowseBuffers.ListEntry> entries;
+    if (listType != null) {
+      entries = BrowseBuffers.listOf(buffer, targetOf(listType));
+    } else {
+      entries = BrowseBuffers.listOf(buffer, NavigationTarget.TARGET_DEFAULT);
+    }
+    for (BrowseBuffers.ListEntry entry : entries) {
+      @Nullable AccessibilityNode node = AccessibilityNode.obtainCopy(entry.item);
+      if (node == null) {
+        continue;
+      }
+      if (query != null) {
+        List<MatchResult> matches = StringMatcher.findMatches(entry.text, query);
+        if (!matches.isEmpty()) {
+          state.addResult(new MatchedNodeInfo(node, matches, entry.text));
+        }
+      } else {
+        List<MatchResult> result = new ArrayList<>();
+        result.add(new MatchResult(entry.text));
+        state.addResult(new MatchedNodeInfo(node, result, entry.text));
+      }
+    }
+  }
+
+  /** The browse buffer's navigation target of the items of {@code listType}. */
+  private static int targetOf(ListType listType) {
+    return switch (listType) {
+      case HEADING -> NavigationTarget.TARGET_HEADING;
+      case LANDMARK -> NavigationTarget.TARGET_HTML_ELEMENT_ARIA_LANDMARK;
+      case LINK -> NavigationTarget.TARGET_LINK;
+      case CONTROL -> NavigationTarget.TARGET_CONTROL;
+      case TABLE -> NavigationTarget.TARGET_HTML_ELEMENT_TABLE;
+    };
+  }
+
+  /**
    * Internal method to perform search via list type and/or text query.
    *
    * @param query the query to search. If null, search will be performed by list type only.
@@ -442,6 +502,11 @@ public final class SearchScreenNodeStrategy {
 
     @Nullable String trimmedQuery = !TextUtils.isEmpty(query) ? query.toString().trim() : null;
     lastKeyword = trimmedQuery;
+
+    if (pageBuffer != null) {
+      searchPage(pageBuffer, trimmedQuery, listTypeFilter, state);
+      return state;
+    }
 
     for (AccessibilityNode node : nodesCache.getCachedNodes()) {
       if (listTypeFilter != null && !isTargetListType(node, listTypeFilter)) {
