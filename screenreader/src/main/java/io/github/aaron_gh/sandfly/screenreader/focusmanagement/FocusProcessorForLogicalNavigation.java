@@ -1699,9 +1699,9 @@ public class FocusProcessorForLogicalNavigation {
       @NonNull AccessibilityNodeInfoCompat pivot,
       @NonNull NavigationAction navigationAction,
       @Nullable EventId eventId) {
-    if (WebInterfaceUtils.supportsWebActions(pivot)
-        && NavigationTarget.supportsTableNavigation(navigationAction.targetType)) {
-      return pipeline.returnFeedback(eventId, Feedback.webDirectionHtml(pivot, navigationAction));
+    if (WebInterfaceUtils.supportsWebActions(pivot)) {
+      // Web tables are moved through by the browse buffer; one it has not read has no cells yet.
+      return false;
     } else if (TableNavigation.isNativeTableGranularity(navigationAction.targetType)) {
       return navigateToNativeTable(pivot, navigationAction, eventId);
     } else {
@@ -1895,9 +1895,6 @@ public class FocusProcessorForLogicalNavigation {
       return leavePictureInPicture(pivot, navigationAction, eventId);
     } else if (NavigationTarget.supportsTableNavigation(navigationAction.targetType)) {
       return navigateToTableTarget(pivot, navigationAction, eventId);
-    } else if (NavigationTarget.isWebOnlyTarget(navigationAction.targetType)
-        && WebInterfaceUtils.supportsWebActions(pivot)) {
-      return navigateToHtmlTarget(pivot, navigationAction, eventId);
     } else if (navigationAction.targetType == NavigationTarget.TARGET_SEARCH) {
       return navigateToScreenSearchTarget(pivot, navigationAction, eventId);
     } else if (navigationAction.targetType == NavigationTarget.TARGET_HTML_ELEMENT_VISITED_LINK) {
@@ -2307,16 +2304,6 @@ public class FocusProcessorForLogicalNavigation {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////
   // Internal directional navigation methods based on target types.
-
-  /**
-   * Navigates to html target from a web pivot.
-   *
-   * @return {@code true} if any accessibility action is successfully performed.
-   */
-  private boolean navigateToHtmlTarget(
-      AccessibilityNodeInfoCompat pivot, NavigationAction navigationAction, EventId eventId) {
-    return pipeline.returnFeedback(eventId, Feedback.webDirectionHtml(pivot, navigationAction));
-  }
 
   /**
    * Finds next node in a different container (list/grid/pager/recycler/scrollable/containerTitle).
@@ -3439,9 +3426,8 @@ public class FocusProcessorForLogicalNavigation {
       }
     }
 
-    // In web content, the page finds the next item itself, and the window's reading order, which
-    // leaves out the page's items, is only needed to leave the page. Building that order took up
-    // to a few hundred milliseconds on every swipe in a big app, so ask the page first.
+    // In web content, the browse buffer finds the next item, and the window's reading order, which
+    // leaves out the page's items, is only needed to leave the page.
     if (!htmlActionFailed
         && !ignoreDescendantsOfPivot
         && navigationAction.actionType == NavigationAction.DIRECTIONAL_NAVIGATION
@@ -3450,14 +3436,8 @@ public class FocusProcessorForLogicalNavigation {
         && Role.getRole(pivot) != Role.ROLE_WEB_VIEW) {
       // A search of the saved order would remember where this swipe started.
       TraversalTreeCache.rememberPivot(pivot);
-      // A page with a browse buffer has none past the pivot, or the buffer would have moved: the
-      // move leaves the page, without asking the page.
-      @Nullable BrowseBuffer browseBuffer = BrowseBuffers.bufferFor(pivot);
-      if ((browseBuffer == null || !browseBuffer.getComplete())
-          && navigateToHtmlTargetExpectingFocus(pivot, navigationAction, eventId)) {
-        reachEdge = false;
-        return true;
-      }
+      // The browse buffer has no item past the pivot, or it would have moved: the move leaves the
+      // page.
       htmlActionFailed = true;
       // The page's last item is focused, and the page is a row of a native list ending at its edge:
       // scroll the list, so the rows past it come on screen.
@@ -4483,8 +4463,8 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   /**
-   * Finds the next or previous web element. If it fails, jump out of the WebView container to find
-   * the next or previous native element as the fallback.
+   * Finds the item past a web page's first or last item: its last item when going back into it, or
+   * the native item before or after the page.
    */
   private NavigationResult navigateToHtmlTargetWithFallBack(
       AccessibilityNodeInfoCompat webPivot,
@@ -4492,24 +4472,9 @@ public class FocusProcessorForLogicalNavigation {
       Filter<AccessibilityNodeInfoCompat> nodeFilter,
       TraversalStrategy traversalStrategy,
       EventId eventId) {
-    @Nullable BrowseBuffer browseBuffer = BrowseBuffers.bufferFor(webPivot);
-    boolean backward =
-        TraversalStrategyUtils.getLogicalDirection(
-                navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service))
-            == TraversalStrategy.SEARCH_FOCUS_BACKWARD;
-    // A buffer read in part has all of the page's start: back from there leaves the page too.
-    if (browseBuffer != null
-        && browseBuffer.getSize() > 0
-        && (browseBuffer.getComplete() || backward)) {
-      // The browse buffer found no item past the pivot: the move leaves the page, without asking
-      // the page for one.
-      if (focusLastWebItem(webPivot, navigationAction, eventId)) {
-        return NavigationResult.create(NavigationResult.Type.WEB_ELEMENT);
-      }
-      return findTargetOutsideWebView(webPivot, navigationAction, nodeFilter, traversalStrategy);
-    }
-    if (navigateToHtmlTargetExpectingFocus(webPivot, navigationAction, eventId)
-        || focusLastWebItem(webPivot, navigationAction, eventId)) {
+    // The browse buffer found no item past the pivot: the move leaves the page, or going back into
+    // the page from after it, goes to its last item.
+    if (focusLastWebItem(webPivot, navigationAction, eventId)) {
       return NavigationResult.create(NavigationResult.Type.WEB_ELEMENT);
     }
     return findTargetOutsideWebView(webPivot, navigationAction, nodeFilter, traversalStrategy);
@@ -4517,9 +4482,7 @@ public class FocusProcessorForLogicalNavigation {
 
   /**
    * Going back into the WebView {@code webView} from the item after it, as when wrapping around
-   * from the first item of the window, focuses the last item of its page from the page's node tree.
-   * Firefox's page finds no item before the WebView itself, where Chromium's finds its last item,
-   * and the move would otherwise pass over the page to the item before the WebView.
+   * from the first item of the window, focuses the last item of its page from the browse buffer.
    */
   private boolean focusLastWebItem(
       AccessibilityNodeInfoCompat webView, NavigationAction navigationAction, EventId eventId) {
@@ -4531,74 +4494,18 @@ public class FocusProcessorForLogicalNavigation {
       return false;
     }
     @Nullable BrowseBuffer buffer = BrowseBuffers.bufferFor(webView);
-    @Nullable AccessibilityNodeInfoCompat target =
-        buffer != null && buffer.getSize() > 0
-            ? buffer.getItems().get(buffer.getScope().getLast()).getNode()
-            : WebTreeOrder.findLast(webView);
-    LogUtils.d(TAG, "Last web item from the %s: %s", buffer != null ? "browse buffer" : "node tree", target);
-    if (target == null || !setAccessibilityFocusInternal(target, navigationAction, eventId)) {
+    if (buffer == null || buffer.getSize() == 0) {
+      return false;
+    }
+    AccessibilityNodeInfoCompat target = buffer.getItems().get(buffer.getScope().getLast()).getNode();
+    LogUtils.d(TAG, "Last web item from the browse buffer: %s", target);
+    if (!setAccessibilityFocusInternal(target, navigationAction, eventId)) {
       return false;
     }
     showWebItemOnScreen(target, eventId);
     return true;
   }
 
-  /**
-   * Asks the web page to move focus from {@code webPivot}, as {@link #navigateToHtmlTarget} does,
-   * and when it moves to the next or previous item, has its focus event checked for leaving a row.
-   * The next or previous item is taken from the page's node tree instead where that is clear:
-   * Chromium's own search can skip items, or find none, in a page that was just loaded.
-   */
-  private boolean navigateToHtmlTargetExpectingFocus(
-      AccessibilityNodeInfoCompat webPivot, NavigationAction navigationAction, EventId eventId) {
-    if (isMoveToNextOrPreviousItem(navigationAction)) {
-      int logicalDirection =
-          TraversalStrategyUtils.getLogicalDirection(
-              navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service));
-      long searchStart = SystemClock.uptimeMillis();
-      @Nullable AccessibilityNodeInfoCompat target =
-          WebTreeOrder.find(
-              webPivot, logicalDirection == TraversalStrategy.SEARCH_FOCUS_FORWARD);
-      LogUtils.d(
-          TAG,
-          "Web node tree searched in %d ms, %s",
-          SystemClock.uptimeMillis() - searchStart,
-          (target == null) ? "asking the page" : "found");
-      if (target != null
-          && setAccessibilityFocusInternal(
-              target,
-              navigationAction,
-              /* linkIndex= */ -1,
-              columnWrap(webPivot, target, navigationAction, logicalDirection),
-              eventId)) {
-        LogUtils.d(TAG, "Web item from the node tree: %s", target);
-        showWebItemOnScreen(target, eventId);
-        return true;
-      }
-    }
-    if (!navigateToHtmlTarget(webPivot, navigationAction, eventId)) {
-      return false;
-    }
-    if (isMoveToNextOrPreviousItem(navigationAction)) {
-      // The page moves the focus, so its focus event shows where it went.
-      boolean rtl = WindowUtils.isScreenLayoutRTL(service);
-      ColumnWrap.expectWebFocus(
-          webPivot,
-          TraversalStrategyUtils.getLogicalDirection(navigationAction.searchDirection, rtl)
-              == TraversalStrategy.SEARCH_FOCUS_FORWARD,
-          rtl);
-    }
-    return true;
-  }
-
-  /**
-   * Scrolls a web item that focus has moved to from the page's node tree onto the screen when it is
-   * wholly or partly outside the page's viewport. Chromium scrolls for its own next and previous
-   * item actions, but for an accessibility focus action only while no hover is in progress, and a
-   * paragraph left outside the viewport is not moved through by character or word. The page's
-   * scroll comes within the navigation's scroll window, so it is not taken for a manual scroll.
-   * (#621)
-   */
   /**
    * Moves by {@code navigationAction} in the web page that {@code currentFocus} is on, by the
    * page's browse buffer: the next item, heading, link, control or container, or the first or last
@@ -12831,19 +12738,9 @@ public class FocusProcessorForLogicalNavigation {
           rowDescription(nodeToFocus));
     }
 
-    // If we're moving backward with default target from native views to WebView container node,
-    // automatically descend to the last element in the WebView.
-    int logicalDirection =
-        TraversalStrategyUtils.getLogicalDirection(
-            navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service));
-    if (logicalDirection == TraversalStrategy.SEARCH_FOCUS_BACKWARD) {
-      // We don't need to check role of the last focused node, because auto-scroll always
-      // happens on native pivot.
-      if (Role.getRole(nodeToFocus) == Role.ROLE_WEB_VIEW) {
-        if (navigateToHtmlTarget(/* pivot= */ nodeToFocus, navigationAction, eventId)) {
-          return;
-        }
-      }
+    // Moving back from native views to a WebView goes to the last item of its page.
+    if (focusLastWebItem(nodeToFocus, navigationAction, eventId)) {
+      return;
     }
 
     if (shouldReEnsureSmallNodeOnScreen(focusBeforeScroll, nodeToFocus, navigationAction)) {

@@ -62,7 +62,6 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActio
 import io.github.aaron_gh.sandfly.screenreader.gesture.TextCursor;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
-import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
 import io.github.aaron_gh.sandfly.utils.Filter;
 import io.github.aaron_gh.sandfly.utils.FocusFinder;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
@@ -711,54 +710,25 @@ public class DirectionNavigationActor implements UserInputEventListener {
       return false;
     }
 
-    NavigationAction action =
-        new NavigationAction.Builder()
-            .setDirection(direction)
-            .setTarget(targetType)
-            .setInputMode(inputMode)
-            .build();
-    AccessibilityNodeInfoCompat pivot =
-        accessibilityFocusMonitor.getAccessibilityFocus(action.useInputFocusAsPivotIfEmpty);
-    // If we cannot find a pivot, or the pivot is not accessible, choose the root node if the
-    // active window.
-    if (pivot == null || !pivot.refresh()) {
-      pivot = AccessibilityServiceCompatUtils.getRootInActiveWindow(service);
-    }
-
     // Outside web content, these targets are found among the window's nodes. In web content, the
-    // page's browse buffer finds them, not the page's own search.
-    if (BrowseBuffers.isWeb(pivot)
-        || (NavigationTarget.isWebOnlyTarget(targetType)
-            && !WebInterfaceUtils.supportsWebActions(pivot))) {
-      boolean moved =
-          sendNavigationAction(
-              new NavigationAction.Builder()
-                  .setAction(NavigationAction.DIRECTIONAL_NAVIGATION)
-                  .setDirection(direction)
-                  .setTarget(targetType)
-                  .setShouldScroll(true)
-                  .setUseInputFocusAsPivotIfEmpty(true)
-                  .setInputMode(inputMode)
-                  .setOriginalNavigationGranularity(
-                      NavigationTarget.targetTypeToGranularity(targetType))
-                  .build(),
-              eventId);
-      if (moved) {
-        analytics.onMoveWithGranularity(NavigationTarget.targetTypeToGranularity(targetType));
-      }
-      return moved;
+    // page's browse buffer finds them.
+    boolean moved =
+        sendNavigationAction(
+            new NavigationAction.Builder()
+                .setAction(NavigationAction.DIRECTIONAL_NAVIGATION)
+                .setDirection(direction)
+                .setTarget(targetType)
+                .setShouldScroll(true)
+                .setUseInputFocusAsPivotIfEmpty(true)
+                .setInputMode(inputMode)
+                .setOriginalNavigationGranularity(
+                    NavigationTarget.targetTypeToGranularity(targetType))
+                .build(),
+            eventId);
+    if (moved) {
+      analytics.onMoveWithGranularity(NavigationTarget.targetTypeToGranularity(targetType));
     }
-
-    boolean result = pipeline.returnFeedback(eventId, Feedback.webDirectionHtml(pivot, action));
-
-    if (result) {
-      analytics.onMoveWithGranularity(NavigationTarget.targetTypeToGranularity(action.targetType));
-    }
-    if (result && (inputMode != INPUT_MODE_UNKNOWN)) {
-      inputModeTracker.setInputMode(inputMode);
-    }
-
-    return result;
+    return moved;
   }
 
   /** Jumps focus to next container, example: {list, grid, pager, recycler-view, scrollable...} */

@@ -56,7 +56,7 @@ class ScrollPercentTest {
     val list = AccessibilityNodeInfo()
     val interpreter =
       object : ScrollEventInterpreter(null, TouchMonitor(), false) {
-        override fun readSource(e: AccessibilityEvent, navigation: Boolean) = list
+        override fun readSource(e: AccessibilityEvent) = list
       }.apply { setScrollActorState { null } }
     assertEquals(-1, interpreter.scrollPercent(list))
     interpreter.onAccessibilityEvent(

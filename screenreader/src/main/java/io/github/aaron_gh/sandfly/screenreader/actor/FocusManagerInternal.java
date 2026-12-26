@@ -238,7 +238,6 @@ public class FocusManagerInternal {
       boolean forceRefocusIfAlreadyFocused,
       @NonNull FocusActionInfo focusActionInfo,
       @Nullable EventId eventId) {
-    history.cancelPendingWebBoundaryNavigation();
     SheetsGrid.onFocusAction(focusActionInfo.sourceAction);
     if (focusActionInfo.sourceAction == FocusActionInfo.LOGICAL_NAVIGATION) {
       // Keyboard and braille display users never touch the screen between such restores.
@@ -277,54 +276,6 @@ public class FocusManagerInternal {
       clearFocus(eventId, /* includeEditable= */ false);
     }
     return isAccessibilityFocusActionPerformedSuccessfully;
-  }
-
-  void completePendingWebFocus(@NonNull AccessibilityNodeInfoCompat pivot) {
-    if (pivot.isAccessibilityFocused() && WebInterfaceUtils.supportsWebActions(pivot)) {
-      history.completePendingWebFocusFromPivot(pivot);
-    }
-  }
-
-  void updateFocusHistory(
-      @NonNull AccessibilityNodeInfoCompat pivot, @NonNull FocusActionInfo focusActionInfo,
-      long actionTime) {
-    if (WebInterfaceUtils.supportsWebActions(pivot)
-        && focusActionInfo.navigationAction != null
-        && (focusActionInfo.navigationAction.shouldContinueOutsideWeb
-            || focusActionInfo.navigationAction.originalNavigationGranularity
-                == CursorGranularity.DEFAULT)) {
-      // The browser sends the actual target in its focus event. Looking it up immediately
-      // reads the old cached focus, refreshes it, and builds a path before that event clears
-      // the cache again. Wait for the event for default navigation and moves through focusable items.
-      history.onPendingWebNavigationAction(
-          updateFocusActionInfoIfNecessary(focusActionInfo, null), actionTime,
-          screenState.getStableScreenState(), pivot);
-      return;
-    }
-    // Cache the accessibility focus action history.
-    long currentTime = SystemClock.uptimeMillis();
-    AccessibilityNodeInfoCompat newFocus = focusFinder.findFocusCompat(FOCUS_ACCESSIBILITY);
-
-    LogUtils.d(
-        TAG,
-        "Navigate in web:result=%s\nNode:%s\nFocusActionInfo:%s",
-        newFocus,
-        pivot,
-        focusActionInfo);
-
-    FocusActionInfo updatedFocusActionInfo =
-        updateFocusActionInfoIfNecessary(focusActionInfo, newFocus);
-
-    if (newFocus == null || pivot.equals(newFocus)) {
-      // The focus should have been changed, otherwise we have to wait for the next
-      // TYPE_VIEW_ACCESSIBILITY_FOCUSED event to get the correct focused node.
-      // Usually this logic will not be invoked. A known case for this is navigating in Firefox.
-      history.onPendingAccessibilityFocusActionOnWebElement(
-          updatedFocusActionInfo, currentTime, screenState.getStableScreenState());
-    } else {
-      history.onAccessibilityFocusAction(
-          newFocus, updatedFocusActionInfo, currentTime, screenState.getStableScreenState());
-    }
   }
 
   /**

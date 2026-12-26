@@ -46,7 +46,6 @@ import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService.GestureDetectionState;
 import io.github.aaron_gh.sandfly.screenreader.UserInterface.UserInputEventListener;
-import io.github.aaron_gh.sandfly.screenreader.WebActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.helper.FocusActorHelper;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
@@ -97,7 +96,6 @@ public class FocusActor implements UserInputEventListener {
   /** Actor-state passed in from pipeline, which encapsulates {@code history}. */
   private ActorStateWritable actorState;
 
-  private final WebActor webActor;
   private final GestureDetectionState gestureDetectionState;
   private Pipeline.FeedbackReturner pipeline;
   private ListMenuManager menuManager;
@@ -122,17 +120,6 @@ public class FocusActor implements UserInputEventListener {
     focusManagerInternal =
         new FocusManagerInternal(
             service, focusFinder, screenState, history, accessibilityFocusMonitor);
-    webActor = new WebActor(service, new WebActor.UpdateFocusHistory() {
-      @Override
-      public void beforeNavigation(AccessibilityNodeInfoCompat start) {
-        focusManagerInternal.completePendingWebFocus(start);
-      }
-
-      @Override
-      public void updateHistory(AccessibilityNodeInfoCompat start, FocusActionInfo info, long actionTime) {
-        focusManagerInternal.updateFocusHistory(start, info, actionTime);
-      }
-    });
   }
 
   public void setActorState(ActorStateWritable actorState) {
@@ -143,7 +130,6 @@ public class FocusActor implements UserInputEventListener {
   public void setPipeline(Pipeline.FeedbackReturner pipeline) {
     this.pipeline = pipeline;
     focusManagerInternal.setPipeline(pipeline);
-    webActor.setPipeline(pipeline);
   }
 
   public void setFocusSetListener(FocusManagerInternal.@Nullable FocusSetListener listener) {
@@ -554,10 +540,6 @@ public class FocusActor implements UserInputEventListener {
       EventId eventId) {
     return focusManagerInternal.setAccessibilityFocus(
         node, forceRefocusIfAlreadyFocused, focusActionInfo, eventId);
-  }
-
-  public WebActor getWebActor() {
-    return webActor;
   }
 
   /**

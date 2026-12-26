@@ -302,14 +302,13 @@ public class AccessibilityFocusInterpreter
   public boolean shouldIgnoreManualScroll(
       AccessibilityEvent event, AccessibilityNodeInfoCompat scrolledNode) {
     return !FormFactorUtils.isAndroidWear() && WebScrollFocus.isWebContent(scrolledNode)
-        && (ScrollEventInterpreter.isWebNavigationEvent(event)
-            || (isSubsidiaryOfPendingWebScroll(scrolledNode) && !isFingerScroll(event)));
+        && isSubsidiaryOfPendingWebScroll(scrolledNode) && !isFingerScroll(event);
   }
 
   private boolean isSubsidiaryOfPendingWebScroll(AccessibilityNodeInfoCompat scrolled) {
     return webScroll != null
         && webScroll.event().getWindowId() == scrolled.getWindowId()
-        && (pendingManualScroll == webScroll || webFocusRecoveryScroll == webScroll)
+        && pendingManualScroll == webScroll
         && !webScrollSource.userScrollIsSideways()
         && WebScrollFocus.scrollsOnlySideways(scrolled);
   }
@@ -330,7 +329,6 @@ public class AccessibilityFocusInterpreter
 
   /** Handles {@link #pendingManualScroll} once scrolling settles, in place of any earlier scroll. */
   private void schedulePendingManualScroll() {
-    cancelWebFocusRecovery();
     handler.removeCallbacks(handlePendingManualScroll);
     handler.postDelayed(handlePendingManualScroll, MANUAL_SCROLL_SETTLE_MS);
   }
@@ -361,12 +359,6 @@ public class AccessibilityFocusInterpreter
         AccessibilityEventUtils.sourceCompat(interpretation.event());
     if (scrolled == null || !WebScrollFocus.isWebContent(scrolled)) {
       return false;
-    }
-    if (ScrollEventInterpreter.isWebNavigationEvent(interpretation.event())) {
-      // HTML navigation scrolls its new item into view too. It must not schedule manual-scroll
-      // recovery and then run the native focusability fallback on the same web item.
-      LogUtils.d(TAG, "Web scroll follows a focus action; no manual recovery needed");
-      return true;
     }
     // Keyboard and page-script scrolls keep the original non-touch handling.
     if (!isUserScroll(interpretation, scrolled)) return false;
@@ -418,8 +410,7 @@ public class AccessibilityFocusInterpreter
     AccessibilityNodeInfoCompat scrolled =
         AccessibilityEventUtils.sourceCompat(interpretation.event());
     if (!FormFactorUtils.isAndroidWear() && WebScrollFocus.isWebContent(scrolled)
-        && (ScrollEventInterpreter.isWebNavigationEvent(interpretation.event())
-            || hasNewerUserFocus(interpretation.event().getEventTime()))) {
+        && hasNewerUserFocus(interpretation.event().getEventTime())) {
       // A swipe can move focus after this scroll was queued. Neither web recovery nor the
       // native fallback may then pull focus away from the newer navigation.
       LogUtils.d(TAG, "Discard delayed web scroll after newer focus navigation");
@@ -429,7 +420,7 @@ public class AccessibilityFocusInterpreter
     AccessibilityNodeInfoCompat currentA11yFocusedNode =
         accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
     if (!FormFactorUtils.isAndroidWear()
-        && startWebFocusRecovery(interpretation, currentA11yFocusedNode, stripScrolled, scrolled)) {
+        && moveWebFocusIntoView(interpretation, currentA11yFocusedNode, stripScrolled, scrolled)) {
       return;
     }
     moveFocusFromScrolledOutNode(interpretation, currentA11yFocusedNode);
@@ -547,47 +538,16 @@ public class AccessibilityFocusInterpreter
             }));
   }
 
-  /** How long one run of {@link #webFocusRecovery} may read nodes before other input is handled. */
-  private static final long WEB_FOCUS_RECOVERY_SLICE_MS = 16;
-
   /**
-   * How long {@link #webFocusRecovery} may take in all. Past it, focus moves to an item across an
-   * edge of the view if one was found, or stays.
-   */
-  private static final long WEB_FOCUS_RECOVERY_TIME_LIMIT_MS = 500;
-
-  /**
-   * How long past {@link #WEB_FOCUS_RECOVERY_TIME_LIMIT_MS} polling waits for a worker read that
-   * was outstanding at the limit, before the item across an edge found so far is used.
-   */
-  private static final long WEB_FOCUS_RECOVERY_GRACE_MS = 150;
-
-  /** The search for an item in view after the user scrolled web content, while it runs. */
-  private @Nullable WebFocusRecovery webFocusRecovery;
-  private @Nullable Future<Boolean> webFocusRecoveryWork;
-
-  /** The scroll that {@link #webFocusRecovery} handles. */
-  private @Nullable ManualScrollInterpretation webFocusRecoveryScroll;
-
-  private long webFocusRecoveryStartTime;
-
-  /** The time of the last focus action when {@link #webFocusRecovery} started. */
-  private long webFocusRecoveryFocusTime;
-
-  private final Runnable continueWebFocusRecovery =
-      () -> runWebFocusRecovery(/* yieldToInput= */ true);
-
-  /**
-   * Starts to move accessibility focus that the user scrolled out of view in web content to an item
-   * in view. Web content counts as focusable while its WebView is visible, so focus out of view is
-   * kept, and the next swipe from it would scroll the page back. Returns whether the scroll is
-   * handled here: focus that stays in view, or a search for an item in view, which reads the app's
-   * nodes in short runs so that touch input is handled between them.
+   * Moves accessibility focus that the user scrolled out of view in web content to the browse
+   * buffer's item in view. Web content counts as focusable while its WebView is visible, so focus
+   * out of view is kept, and the next swipe from it would scroll the page back. Returns whether the
+   * scroll is handled here: focus that stays in view, or focus moved to an item in view.
    *
    * @param stripScrolled whether the page scrolled a strip that holds the focus and scrolls only
    *     sideways, after the user scrolled other content
    */
-  private boolean startWebFocusRecovery(
+  private boolean moveWebFocusIntoView(
       ManualScrollInterpretation interpretation,
       @Nullable AccessibilityNodeInfoCompat focus,
       boolean stripScrolled,
@@ -598,33 +558,13 @@ public class AccessibilityFocusInterpreter
     // swipe from it goes to the start of the page.
     boolean focusLost = focus == null || Role.getRole(focus) == Role.ROLE_WEB_VIEW;
     if (focusLost) {
-      if (ScrollEventInterpreter.isWebNavigationEvent(interpretation.event())
-          || !isUserScroll(interpretation, scrolled)) {
+      if (!isUserScroll(interpretation, scrolled)) {
         return false;
       }
       if (scrolled == null || !WebScrollFocus.isWebContent(scrolled)) {
         return false;
       }
-      // The item that had focus may have left the tree, but its parent can still be there to
-      // search from.
-      FocusActionRecord record = actorState.getFocusHistory().getLastFocusActionRecord();
-      AccessibilityNodeInfoCompat lastFocused =
-          (record != null && WebInterfaceUtils.supportsWebActions(record.getFocusedNode()))
-              ? record.getFocusedNode()
-              : null;
-      if (focusBufferItemInView(interpretation, scrolled, forward)) {
-        return true;
-      }
-      startWebFocusRecovery(
-          interpretation,
-          new WebFocusRecovery(
-              null,
-              lastFocused,
-              scrolled,
-              /* leftBehind= */ true,
-              forward,
-              stripIn(scrolled),
-              /* focusMoved= */ true));
+      focusBufferItemInView(interpretation, scrolled, forward);
       return true;
     }
     if (!WebInterfaceUtils.supportsWebActions(focus) || !isUserScroll(interpretation, scrolled)) {
@@ -655,19 +595,13 @@ public class AccessibilityFocusInterpreter
     if (!leftBehind && !underStrip && !WebScrollFocus.isOutside(focusBounds, scrolledBounds)) {
       return true;
     }
-    if (focusBufferItemInView(interpretation, scrolled, forward)) {
-      return true;
-    }
-    startWebFocusRecovery(
-        interpretation,
-        new WebFocusRecovery(focus, null, scrolled, leftBehind, forward, strip, focusMoved,
-            readyAncestorsFor(focus)));
+    focusBufferItemInView(interpretation, scrolled, forward);
     return true;
   }
 
   /**
    * Focuses the item of the browse buffer that is in view in the page the user scrolled, as
-   * browse mode reads the page. Returns false off pages, for the page's own search to find one.
+   * browse mode reads the page. Returns false off pages, where focus stays.
    */
   private boolean focusBufferItemInView(
       ManualScrollInterpretation interpretation,
@@ -692,12 +626,6 @@ public class AccessibilityFocusInterpreter
     return true;
   }
 
-  private List<AccessibilityNodeInfoCompat> readyAncestorsFor(AccessibilityNodeInfoCompat focus) {
-    FocusActionRecord record = actorState.getFocusHistory().getLastFocusActionRecord();
-    return record != null && record.focusedNodeEquals(focus)
-        ? record.getReadyAncestorNodes() : Collections.emptyList();
-  }
-
   /** Returns {@link #webStrip} if it is in the window of {@code scrolled}. */
   private @Nullable AccessibilityNodeInfoCompat stripIn(AccessibilityNodeInfoCompat scrolled) {
     return (webStrip != null && webStrip.getWindowId() == scrolled.getWindowId())
@@ -719,146 +647,8 @@ public class AccessibilityFocusInterpreter
     return !then.equals(focusBounds);
   }
 
-  private void startWebFocusRecovery(
-      ManualScrollInterpretation interpretation, WebFocusRecovery recovery) {
-    cancelWebFocusRecovery();
-    webFocusRecovery = recovery;
-    webFocusRecoveryScroll = interpretation;
-    webFocusRecoveryStartTime = SystemClock.uptimeMillis();
-    webFocusRecoveryFocusTime = lastFocusActionTime();
-    webFocusRecoveryWork = recovery.startInBackground(
-        webFocusRecoveryStartTime + WEB_FOCUS_RECOVERY_TIME_LIMIT_MS);
-    runWebFocusRecovery(/* yieldToInput= */ true);
-  }
-
-  /**
-   * Runs {@link #webFocusRecovery} on. With {@code yieldToInput}, stops after {@link
-   * #WEB_FOCUS_RECOVERY_SLICE_MS} and goes on once the events that arrived meanwhile, such as
-   * motion events, are handled.
-   */
-  private void runWebFocusRecovery(boolean yieldToInput) {
-    WebFocusRecovery recovery = webFocusRecovery;
-    ManualScrollInterpretation interpretation = webFocusRecoveryScroll;
-    if (recovery == null || interpretation == null) {
-      return;
-    }
-    handler.removeCallbacks(continueWebFocusRecovery);
-    // A swipe or touch exploration moved focus since the search started.
-    if (lastFocusActionTime() != webFocusRecoveryFocusTime) {
-      cancelWebFocusRecovery();
-      return;
-    }
-    @WebFocusRecovery.Outcome int outcome;
-    @Nullable AccessibilityNodeInfoCompat item;
-    Future<Boolean> work = webFocusRecoveryWork;
-    if (work != null) {
-      long elapsed = SystemClock.uptimeMillis() - webFocusRecoveryStartTime;
-      if (yieldToInput && !work.isDone()
-          && elapsed < WEB_FOCUS_RECOVERY_TIME_LIMIT_MS + WEB_FOCUS_RECOVERY_GRACE_MS) {
-        // The worker stops starting reads at the deadline. A read outstanding then may still
-        // finish within the grace time. Keep polling without blocking input; new focus or
-        // another scroll still cancels it.
-        handler.postDelayed(continueWebFocusRecovery, WEB_FOCUS_RECOVERY_SLICE_MS);
-        return;
-      }
-      try {
-        // A gesture must start from the item in view. Waiting here uses only what is left
-        // of this recovery's original deadline; it never starts a second time budget.
-        long left = Math.max(0, WEB_FOCUS_RECOVERY_TIME_LIMIT_MS - elapsed);
-        if (!work.get(left, TimeUnit.MILLISECONDS)) {
-          cancelWebFocusRecovery();
-          return;
-        }
-        outcome = recovery.outcome();
-        item = recovery.item();
-      } catch (TimeoutException e) {
-        // A read is still outstanding at the time limit. As the serial search does at its limit,
-        // use the item across an edge of the view found so far, and stop the worker.
-        item = recovery.publishedPartial();
-        outcome = (item != null) ? WebFocusRecovery.FOUND : WebFocusRecovery.NOTHING_IN_VIEW;
-        LogUtils.w(TAG, "Stopped the search for a web item in view with a read outstanding");
-        recovery.cancelBackground();
-        ConcurrentNodeQueries.cancel(work);
-      } catch (InterruptedException e) {
-        Thread.currentThread().interrupt();
-        cancelWebFocusRecovery();
-        return;
-      } catch (ExecutionException | CancellationException e) {
-        LogUtils.w(TAG, "Web scroll recovery did not finish: %s", e);
-        cancelWebFocusRecovery();
-        return;
-      }
-    } else {
-      long sliceEnd = SystemClock.uptimeMillis() + WEB_FOCUS_RECOVERY_SLICE_MS;
-      while (!recovery.step()) {
-        long now = SystemClock.uptimeMillis();
-        if (now - webFocusRecoveryStartTime >= WEB_FOCUS_RECOVERY_TIME_LIMIT_MS) {
-          LogUtils.w(TAG, "Stopped the search for a web item in view at its time limit");
-          recovery.stop();
-          break;
-        }
-        if (yieldToInput && now >= sliceEnd) {
-          // Posted behind the motion events and other messages that arrived meanwhile.
-          handler.post(continueWebFocusRecovery);
-          return;
-        }
-      }
-      outcome = recovery.outcome();
-      item = recovery.item();
-    }
-    webFocusRecoveryWork = null;
-    webFocusRecovery = null;
-    webFocusRecoveryScroll = null;
-    if (!screenState.areMainWindowsStable()
-        || lastFocusActionTime() != webFocusRecoveryFocusTime) {
-      return;
-    }
-    switch (outcome) {
-      case WebFocusRecovery.FOUND -> {
-        boolean focused = pipelineInterpretations.input(
-              interpretation.eventId(),
-              interpretation.event(),
-              ManualScroll.builder()
-                  .setDirection(interpretation.direction())
-                  .setScreenState(screenState.getStableScreenState())
-                  .setItemInView(item)
-                  .build());
-        if (focused && webScroll == interpretation) {
-          // Focusing the item may make its carousel scroll it sideways into view. That is
-          // not another reason to recover this already-handled vertical scroll.
-          webScroll = null;
-          pageScrolledFocusStrip = false;
-        }
-      }
-      case WebFocusRecovery.NOTHING_IN_VIEW -> {
-        LogUtils.d(TAG, "Web focus is out of view, and no item is in view");
-        AccessibilityNodeInfoCompat focus =
-            accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
-        // TalkBack's handling would focus the whole WebView in place of lost focus.
-        if (focus != null) {
-          moveFocusFromScrolledOutNode(interpretation, focus);
-        }
-      }
-      case WebFocusRecovery.NOT_WEB_SCROLL ->
-          moveFocusFromScrolledOutNode(
-              interpretation,
-              accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false));
-      default -> {}
-    }
-  }
-
-  private void cancelWebFocusRecovery() {
-    handler.removeCallbacks(continueWebFocusRecovery);
-    if (webFocusRecovery != null) webFocusRecovery.cancelBackground();
-    if (webFocusRecoveryWork != null) ConcurrentNodeQueries.cancel(webFocusRecoveryWork);
-    webFocusRecoveryWork = null;
-    webFocusRecovery = null;
-    webFocusRecoveryScroll = null;
-  }
-
   /** Drops this service's pending manual-scroll work before its node-query workers stop. */
   public void shutdown() {
-    cancelWebFocusRecovery();
     handler.removeCallbacks(handlePendingManualScroll);
     pendingManualScroll = null;
     lastScrollOfFocusedList = null;
@@ -869,14 +659,12 @@ public class AccessibilityFocusInterpreter
 
   /** Whether manual web-scroll recovery must finish before general lost-focus recovery runs. */
   public boolean isWebScrollFocusPending() {
-    return webFocusRecovery != null
-        || (pendingManualScroll != null && pendingManualScroll == webScroll);
+    return pendingManualScroll != null && pendingManualScroll == webScroll;
   }
 
   /**
-   * Handles a scroll of web content that waits for scrolling to settle, and finishes the search for
-   * an item in view, at once. Called before a gesture runs its command, so that a swipe after a
-   * scroll moves on from the content in view.
+   * Handles a scroll of web content that waits for scrolling to settle at once. Called before a
+   * gesture runs its command, so that a swipe after a scroll moves on from the content in view.
    */
   public void finishWebScrollFocus() {
     if (FormFactorUtils.isAndroidWear()) {
@@ -886,9 +674,6 @@ public class AccessibilityFocusInterpreter
       handler.removeCallbacks(handlePendingManualScroll);
       // Posts itself again while the fingers that scroll the page are still down.
       handlePendingManualScroll.run();
-    }
-    if (webFocusRecovery != null) {
-      runWebFocusRecovery(/* yieldToInput= */ false);
     }
   }
 
@@ -920,8 +705,8 @@ public class AccessibilityFocusInterpreter
     FocusActionRecord record = actorState.getFocusHistory().getLastFocusActionRecord();
     boolean continued = record != null
         && WebScrollFocus.isPlainTouchNavigation(record.getExtraInfo().navigationAction)
-        && (WebFocusRecovery.sameIdentity(lastFingerScrolledWebSource, scrolled)
-            || WebFocusRecovery.sameNativeViewport(lastFingerScrolledWebSource, scrolled,
+        && (WebScrollFocus.sameIdentity(lastFingerScrolledWebSource, scrolled)
+            || WebScrollFocus.sameNativeViewport(lastFingerScrolledWebSource, scrolled,
                 record.getReadyAncestorNodes()))
         && WebScrollFocus.continuesManualScrollAfterNavigation(
         interpretation.event().getEventTime(), lastFingerWebScrollTime, record.getActionTime(),
@@ -1051,27 +836,13 @@ public class AccessibilityFocusInterpreter
           node);
     }
 
-    // Focus that a web page moved, when asked to go to the next or previous item, is compared
-    // with where it was here.
-    int webColumnWrap =
-        event.getEventType() == TYPE_VIEW_ACCESSIBILITY_FOCUSED
-            ? ColumnWrap.takeWebFocus(event)
-            : ColumnWrap.NONE;
-
     if (info == null) {
-      if (webColumnWrap == ColumnWrap.NONE) {
-        return null;
-      }
-      AccessibilityFocusEventInterpretation interpretation =
-          new AccessibilityFocusEventInterpretation(Compositor.toCompositorEvent(event));
-      interpretation.setColumnWrap(webColumnWrap);
-      return interpretation;
+      return null;
     }
 
     AccessibilityFocusEventInterpretation interpretation =
         new AccessibilityFocusEventInterpretation(Compositor.toCompositorEvent(event));
-    interpretation.setColumnWrap(
-        info.columnWrap != ColumnWrap.NONE ? info.columnWrap : webColumnWrap);
+    interpretation.setColumnWrap(info.columnWrap);
     interpretation.setForceFeedbackEvenIfAudioPlaybackActive(
         info.forceFeedbackEvenIfAudioPlaybackActive());
     interpretation.setForceFeedbackEvenIfMicrophoneActive(
