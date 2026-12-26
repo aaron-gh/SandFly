@@ -68,6 +68,16 @@ object BrowseBuffers {
     focusedItem = node
   }
 
+  /**
+   * The item browse mode moves from: [focusedItem] if it is on the same page as [focused], the
+   * accessibility focus, which can lag behind a move that SandFly just made; otherwise [focused].
+   */
+  @JvmStatic
+  fun pivotFor(focused: AccessibilityNodeInfoCompat, buffer: BrowseBuffer): AccessibilityNodeInfoCompat {
+    val item = focusedItem ?: return focused
+    return if (buffer.indexOf(item) >= 0) item else focused
+  }
+
   /** Whether [node] is web content: on a page, or the page itself. */
   @JvmStatic
   fun isWeb(node: AccessibilityNodeInfoCompat?): Boolean = node != null && pageOf(node) != null

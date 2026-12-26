@@ -3410,7 +3410,10 @@ public class FocusProcessorForLogicalNavigation {
         && Role.getRole(pivot) != Role.ROLE_WEB_VIEW) {
       // A search of the saved order would remember where this swipe started.
       TraversalTreeCache.rememberPivot(pivot);
-      if (navigateToHtmlTargetExpectingFocus(pivot, navigationAction, eventId)) {
+      // A page with a browse buffer has none past the pivot, or the buffer would have moved: the
+      // move leaves the page, without asking the page.
+      if (BrowseBuffers.bufferFor(pivot) == null
+          && navigateToHtmlTargetExpectingFocus(pivot, navigationAction, eventId)) {
         reachEdge = false;
         return true;
       }
@@ -4448,6 +4451,14 @@ public class FocusProcessorForLogicalNavigation {
       Filter<AccessibilityNodeInfoCompat> nodeFilter,
       TraversalStrategy traversalStrategy,
       EventId eventId) {
+    if (BrowseBuffers.bufferFor(webPivot) != null) {
+      // The browse buffer found no item past the pivot: the move leaves the page, without asking
+      // the page for one.
+      if (focusLastWebItem(webPivot, navigationAction, eventId)) {
+        return NavigationResult.create(NavigationResult.Type.WEB_ELEMENT);
+      }
+      return findTargetOutsideWebView(webPivot, navigationAction, nodeFilter, traversalStrategy);
+    }
     if (navigateToHtmlTargetExpectingFocus(webPivot, navigationAction, eventId)
         || focusLastWebItem(webPivot, navigationAction, eventId)) {
       return NavigationResult.create(NavigationResult.Type.WEB_ELEMENT);
@@ -4470,8 +4481,12 @@ public class FocusProcessorForLogicalNavigation {
             != TraversalStrategy.SEARCH_FOCUS_BACKWARD) {
       return false;
     }
-    @Nullable AccessibilityNodeInfoCompat target = WebTreeOrder.findLast(webView);
-    LogUtils.d(TAG, "Last web item from the node tree: %s", target);
+    @Nullable BrowseBuffer buffer = BrowseBuffers.bufferFor(webView);
+    @Nullable AccessibilityNodeInfoCompat target =
+        buffer != null && buffer.getSize() > 0
+            ? buffer.getItems().get(buffer.getSize() - 1).getNode()
+            : WebTreeOrder.findLast(webView);
+    LogUtils.d(TAG, "Last web item from the %s: %s", buffer != null ? "browse buffer" : "node tree", target);
     if (target == null || !setAccessibilityFocusInternal(target, navigationAction, eventId)) {
       return false;
     }
@@ -4562,9 +4577,18 @@ public class FocusProcessorForLogicalNavigation {
     if (buffer == null || buffer.getSize() == 0) {
       return false;
     }
+    currentFocus = BrowseBuffers.pivotFor(currentFocus, buffer);
     int found = buffer.indexOf(currentFocus);
     // From a node that holds items, such as the page itself, the next item is the first inside it.
     int from = buffer.isAtOrInside(currentFocus, found) ? found : found - 1;
+    if (!jump
+        && currentFocus.equals(buffer.getRoot())
+        && TraversalStrategyUtils.getLogicalDirection(
+                navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service))
+            == TraversalStrategy.SEARCH_FOCUS_BACKWARD) {
+      // Back from the page itself goes to what is before the page.
+      return false;
+    }
     int index;
     if (jump) {
       index = actionType == NavigationAction.JUMP_TO_TOP ? 0 : buffer.getSize() - 1;
@@ -4600,9 +4624,18 @@ public class FocusProcessorForLogicalNavigation {
     }
     AccessibilityNodeInfoCompat target = buffer.getItems().get(index).getNode();
     if (!target.refresh()) {
-      // The page changed under the buffer: read it again for the next move.
+      // The page changed under the buffer: read it again and move by the new one.
+      LogUtils.d(TAG, "Browse buffer item gone: reading the page again");
+      if (retryingBrowseMove || !buffer.getRoot().refresh()) {
+        return false;
+      }
       BrowseBuffers.build(buffer.getRoot());
-      return false;
+      retryingBrowseMove = true;
+      try {
+        return navigateInBrowseBuffer(currentFocus, navigationAction, eventId);
+      } finally {
+        retryingBrowseMove = false;
+      }
     }
     if (!setAccessibilityFocusInternal(target, navigationAction, eventId)) {
       return false;
@@ -4615,6 +4648,9 @@ public class FocusProcessorForLogicalNavigation {
     showWebItemOnScreen(target, eventId);
     return true;
   }
+
+  // Whether a browse buffer move is being tried again after the page was read again.
+  private boolean retryingBrowseMove;
 
   /** Whether moves to {@code targetType} in web content go by the browse buffer. */
   private static boolean browsesTo(@TargetType int targetType) {

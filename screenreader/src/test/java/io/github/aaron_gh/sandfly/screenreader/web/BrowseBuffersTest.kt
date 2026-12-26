@@ -129,6 +129,30 @@ class BrowseBuffersTest {
     assertTrue(buffer.isAtOrInside(wrap(linkText), 2))
   }
 
+  @Test
+  fun charactersAndWordsMoveThroughTheTextOfItemAfterItem() {
+    BrowseTextCursor.reset()
+    val headingItem = wrap(heading)
+    assertEquals("e", BrowseTextCursor.move(buffer, headingItem, byCharacter = true, forward = true)!!.text)
+    BrowseTextCursor.reset()
+    val first = BrowseTextCursor.move(buffer, headingItem, byCharacter = false, forward = true)!!
+    // "Developers" is the heading's only word: the next is the paragraph's first.
+    assertEquals("Share", first.text)
+    assertEquals(wrap(paragraph), first.item)
+    val second = BrowseTextCursor.move(buffer, wrap(paragraph), byCharacter = false, forward = true)!!
+    assertEquals("code", second.text)
+    assertEquals(null, second.item)
+    BrowseTextCursor.reset()
+    val back = BrowseTextCursor.move(buffer, wrap(paragraph), byCharacter = true, forward = false)!!
+    assertEquals("s", back.text)
+    assertEquals(wrap(heading), back.item)
+  }
+
+  @Test
+  fun wordsLeaveOutSpacesAndPunctuation() {
+    assertEquals(listOf(0 until 5, 6 until 10), BrowseTextCursor.words("Share code."))
+  }
+
   private companion object {
     const val SCREEN_WIDTH = 1080
     const val SCREEN_HEIGHT = 2400

@@ -495,6 +495,9 @@ public class TouchInteractionMonitor
   private boolean exploringWeb;
   private @Nullable BrowseBuffer webBuffer;
   private int lastWebItem = -1;
+
+  // The item found last before any lookup of the touch: not yet looked up, unlike -1 for nothing.
+  private static final int NO_WEB_ITEM_YET = -2;
   // Whether a second finger typed the explored key during this touch on the keyboard.
   private boolean splitTappedKeyboard;
   // The popup that Gboard opened during this touch, such as its popup of alternative characters.
@@ -661,10 +664,10 @@ public class TouchInteractionMonitor
   public void newItemFocused(
       AccessibilityNodeInfo nodeInfo, Interpretation.AccessibilityFocused axFocused) {
     noteFocusForSingleTap(nodeInfo, axFocused);
-    if (nodeInfo == null || !BrowseBuffers.isWeb(AccessibilityNodeInfoCompat.wrap(nodeInfo))) {
-      // Focus left the page: single taps go by the item focused now.
-      BrowseBuffers.noteFocused(null);
-    }
+    // Browse mode goes on from the item focused now, on the page or off it.
+    @Nullable AccessibilityNodeInfoCompat focusedNow =
+        nodeInfo == null ? null : AccessibilityNodeInfoCompat.wrap(nodeInfo);
+    BrowseBuffers.noteFocused(BrowseBuffers.isWeb(focusedNow) ? focusedNow : null);
     FocusActionInfo info = axFocused == null ? null : axFocused.focusActionInfo();
     doubleTapAfterSwipe.onFocused(
         info == null ? FocusActionInfo.UNKNOWN : info.sourceAction,
@@ -4390,7 +4393,7 @@ public class TouchInteractionMonitor
     LogUtils.v(LOG_TAG, "Exploring the web page, instead of %s", caller);
     exploringWeb = true;
     webBuffer = buffer;
-    lastWebItem = -1;
+    lastWebItem = NO_WEB_ITEM_YET;
     touchWebItem(index);
     return true;
   }
@@ -4439,7 +4442,13 @@ public class TouchInteractionMonitor
 
   private void touchWebItem(int index) {
     BrowseBuffer buffer = webBuffer;
-    if (buffer == null || index < 0 || index == lastWebItem) {
+    if (buffer == null || index == lastWebItem) {
+      return;
+    }
+    if (index < 0) {
+      // Empty space between the page's items.
+      lastWebItem = index;
+      service.onWebNothingTouched();
       return;
     }
     lastWebItem = index;

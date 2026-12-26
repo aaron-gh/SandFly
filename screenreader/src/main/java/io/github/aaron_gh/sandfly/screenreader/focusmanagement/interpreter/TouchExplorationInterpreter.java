@@ -294,6 +294,19 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
   }
 
   /**
+   * Handles a touch that SandFly found on nothing itself, as on empty space between the items of a
+   * web page in its browse buffer: as touch exploration's hover on nothing to focus.
+   */
+  public void onNothingTouched(EventId eventId) {
+    pendingHover = null;
+    setLastTouchedNode(/* touchedNode= */ null);
+    postDelayHandler.cancelPendingEmptyTouchAction(/* dispatchPendingActionImmediately= */ false);
+    dispatchTouchExplorationAction(
+        new TouchExplorationAction(TouchExplorationAction.HOVER_ENTER, /* touchedFocusableNode= */ null),
+        eventId);
+  }
+
+  /**
    * Forgets the node touched last, so that touching it again is reported, as when the finger moves
    * back to it from SandFly's strip at the bottom of the screen, which reports no nodes.
    */

@@ -5534,8 +5534,17 @@ public class SandFlyService extends AccessibilityServiceCompat
     onTapExploration();
     if (node != null) {
       touchExplorationInterpreter.onNodeTouched(node, EVENT_ID_UNTRACKED);
+    } else {
+      touchExplorationInterpreter.onNothingTouched(EVENT_ID_UNTRACKED);
     }
     touchExplorationInterpreter.onTouchEndedEarly(EVENT_ID_UNTRACKED);
+  }
+
+  /** Handles a touch that SandFly found on empty space of a web page in its browse buffer. */
+  public void onWebNothingTouched() {
+    if (touchExplorationInterpreter != null && !PauseController.isPaused()) {
+      touchExplorationInterpreter.onNothingTouched(EVENT_ID_UNTRACKED);
+    }
   }
 
   /** Types the key explored on Gboard when a second finger touches the screen: split tap. */
