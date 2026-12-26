@@ -28,12 +28,10 @@ import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor
-import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.Performance.EventId
 import io.github.aaron_gh.sandfly.utils.ServiceStateListener
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
-import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -56,7 +54,7 @@ class WebTabKeyEventTest {
   private var sandFlyFocus: AccessibilityNodeInfoCompat? = null
   private var inputFocusNode: AccessibilityNodeInfoCompat? = null
   private var time = 1_000L
-  private val searches = mutableListOf<Feedback.WebAction>()
+  private val focusMoves = mutableListOf<Feedback.Focus>()
   private val activation = mutableListOf<String>()
 
   @Before
@@ -83,7 +81,7 @@ class WebTabKeyEventTest {
     val service = Robolectric.buildService(TestService::class.java).create().get()
     val pipeline = Pipeline.FeedbackReturner { feedback ->
       for (part in feedback.failovers()) {
-        part.webAction()?.let { searches += it }
+        part.focus()?.let { focusMoves += it }
       }
       true
     }
@@ -131,7 +129,7 @@ class WebTabKeyEventTest {
     setSandFlyFocus(link)
 
     assertEquals(false to false, press(KeyEvent.KEYCODE_TAB))
-    assertTrue(searches.isEmpty())
+    assertTrue(focusMoves.isEmpty())
   }
 
   @Test
@@ -143,22 +141,7 @@ class WebTabKeyEventTest {
     key(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_SHIFT_LEFT, KeyEvent.META_SHIFT_ON)
     assertEquals(false to false, press(KeyEvent.KEYCODE_TAB, KeyEvent.META_SHIFT_ON))
     key(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_SHIFT_LEFT)
-    assertTrue(searches.isEmpty())
-  }
-
-  @Test
-  fun tabSearchesFromSandFlyFocusWhenInputFocusIsElsewhere() {
-    val readingPosition = webNode()
-    setInputFocus(webNode())
-    setSandFlyFocus(readingPosition)
-
-    assertEquals(true to true, press(KeyEvent.KEYCODE_TAB))
-    val request = searches.single()
-    assertEquals(Feedback.WebAction.Action.HTML_DIRECTION, request.action())
-    assertEquals(readingPosition, request.target())
-    val navigation = requireNotNull(request.navigationAction())
-    assertEquals(NavigationTarget.TARGET_HTML_ELEMENT_FOCUSABLE_ITEM, navigation.targetType)
-    assertEquals(TraversalStrategy.SEARCH_FOCUS_FORWARD, navigation.searchDirection)
+    assertTrue(focusMoves.isEmpty())
   }
 
   @Test

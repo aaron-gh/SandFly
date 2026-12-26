@@ -30,6 +30,7 @@ import io.github.aaron_gh.sandfly.screenreader.compositor.parsetree.ParseTree;
 import io.github.aaron_gh.sandfly.screenreader.compositor.parsetree.ParseTree.VariableDelegate;
 import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.EditTextDescription;
 import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageContents;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseRoles;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.Role;
 import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
@@ -499,7 +500,8 @@ class NodeVariables implements ParseTree.VariableDelegate {
     while (childIterator.hasNext()) {
       AccessibilityNodeInfoCompat childNode = childIterator.next();
       if (childNode != null) {
-        if (!mVisitedNodes.contains(childNode)) {
+        if (!mVisitedNodes.contains(childNode)
+            && !BrowseRoles.isPartOfParentText(mNode, childNode)) {
           mChildNodesAscending.add(childNode);
         }
       } else {

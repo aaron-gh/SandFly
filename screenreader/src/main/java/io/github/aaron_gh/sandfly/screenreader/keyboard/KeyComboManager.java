@@ -898,9 +898,6 @@ public class KeyComboManager
       navigatedSinceTyping = true;
       textFieldActivation.onInput();
     }
-    if (keyComboMapper != null) {
-      keyComboMapper.onAccessibilityEvent(event);
-    }
     onTextFieldActivationEvent(event);
     if (event.getEventType() != AccessibilityEvent.TYPE_VIEW_FOCUSED
         && event.getEventType() != AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED) {

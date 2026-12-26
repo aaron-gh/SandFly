@@ -71,6 +71,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget;
 import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
 import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
 import io.github.aaron_gh.sandfly.utils.AccessibilityMessageFormat;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
@@ -529,9 +530,12 @@ public class SearchScreenOverlay implements SearchObserver {
           @Override
           public void run() {
             // Finding clickNodes's matching ancestor or self.
+            // A web page's item in the browse buffer is focused itself, as browse mode does.
             AccessibilityNode focusableVisibleNode =
-                clickedNode.getSelfOrMatchingAncestor(
-                    AccessibilityNodeInfoUtils.FILTER_SHOULD_FOCUS);
+                BrowseBuffers.isItem(clickedNode.getCompat())
+                    ? clickedNode
+                    : clickedNode.getSelfOrMatchingAncestor(
+                        AccessibilityNodeInfoUtils.FILTER_SHOULD_FOCUS);
 
             if (focusableVisibleNode != null) {
               // Cache the matching node as the focus target then restore focus when the window

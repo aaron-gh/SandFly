@@ -56,6 +56,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorFor
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenState;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
 import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryMonitor;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.FocusFinder;
@@ -298,6 +299,12 @@ public final class Mappers {
       if (WebInterfaceUtils.supportsWebActions(targetedNode)
           && targetedNode.isAccessibilityFocused()) {
         LogDepth.log(LOG_TAG, depth, "Return, target already has accessibility focus");
+        return null;
+      }
+      // Firefox gives the page itself input focus after a click on something that takes none,
+      // such as a menu item; browse mode's focus stays on that item.
+      if (BrowseBuffers.isPageItselfOverItem(targetedNode)) {
+        LogDepth.log(LOG_TAG, depth, "Return, target is the page under browse mode's item");
         return null;
       }
       FocusActionInfo focusActionInfo =

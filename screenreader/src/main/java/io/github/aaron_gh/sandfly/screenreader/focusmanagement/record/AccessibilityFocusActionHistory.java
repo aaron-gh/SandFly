@@ -115,15 +115,6 @@ public final class AccessibilityFocusActionHistory {
       return AccessibilityFocusActionHistory.this.hasFocusedOther(node, time);
     }
 
-    /** The page sent this focus before a later move in the same window had even started. */
-    public boolean hasNewerPendingWebNavigation(int windowId, long eventTime) {
-      return pendingWebPivot != null
-          && windowId >= 0
-          && pendingWebPivot.getWindowId() == windowId
-          && eventTime > 0
-          && eventTime < pendingWebFocusActionTime;
-    }
-
     public @Nullable FocusActionRecord getLastFocusActionRecord() {
       return AccessibilityFocusActionHistory.this.getLastFocusActionRecord();
     }
@@ -191,9 +182,6 @@ public final class AccessibilityFocusActionHistory {
    */
   static final int WEB_TIMEOUT_TOLERANCE_MS = 500;
 
-  /** A boundary move can be acknowledged late by a busy web provider. */
-  public static final long WEB_BOUNDARY_FOCUS_TIMEOUT_MS = 2000L;
-
   /**
    * Maximum difference between action time and event time on TV, within which we think the event
    * might result from the action.
@@ -226,13 +214,7 @@ public final class AccessibilityFocusActionHistory {
 
   private @Nullable AccessibilityNodeInfoCompat cachedNodeToRestoreFocus;
 
-  private @Nullable FocusActionInfo pendingWebFocusActionInfo = null;
-  private @Nullable ScreenState pendingScreenState = null;
-
   private boolean focusOnSandFlyUiBeforeWindowTransition = false;
-  private long pendingWebFocusActionTime = -1;
-  /** For event-driven default navigation, its old pivot and pre-action timestamp. */
-  private @Nullable AccessibilityNodeInfoCompat pendingWebPivot = null;
 
   /** The number of {@link #startRefocus} calls not yet ended by {@link #endRefocus}. */
   private int refocusDepth = 0;
@@ -331,34 +313,6 @@ public final class AccessibilityFocusActionHistory {
       }
     }
     return false;
-  }
-
-  /**
-   * Registers the action information on WebView element when the new focus is known.
-   *
-   * @param extraData Extra information of the action.
-   * @param actionTime {@link SystemClock#uptimeMillis()} right before performing focus action.
-   */
-  public void onPendingAccessibilityFocusActionOnWebElement(
-      FocusActionInfo extraData, long actionTime, ScreenState currentScreenState) {
-    pendingWebFocusActionInfo = extraData;
-    pendingScreenState = currentScreenState;
-    pendingWebFocusActionTime = actionTime;
-    pendingWebPivot = null;
-  }
-
-  public void onPendingWebNavigationAction(
-      @NonNull FocusActionInfo info, long actionTime, @Nullable ScreenState state,
-      @NonNull AccessibilityNodeInfoCompat pivot) {
-    onPendingAccessibilityFocusActionOnWebElement(info, actionTime, state);
-    pendingWebPivot = AccessibilityNodeInfoCompat.obtain(pivot);
-  }
-
-  /** A newer command may run before the earlier focus event. Its fresh pivot completes it. */
-  public void completePendingWebFocusFromPivot(@NonNull AccessibilityNodeInfoCompat pivot) {
-    if (pendingWebPivot != null) {
-      tryMatchingPendingFocusAction(pivot, SystemClock.uptimeMillis(), /* eventAction= */ 0);
-    }
   }
 
   public @Nullable FocusActionRecord getLastFocusActionRecordInWindow(
@@ -477,13 +431,9 @@ public final class AccessibilityFocusActionHistory {
     if (eventNode == null) {
       return null;
     }
-    // We don't use the AccessibilityEvent.getEventTime() here because the potential race condition
-    // that the event could be earlier than the actionTime of
-    // onPendingAccessibilityFocusActionOnWebElement.
+    // The time the event is handled, not the event's own time, which can be earlier than the
+    // action that caused it.
     long eventTime = SystemClock.uptimeMillis();
-
-    tryMatchingPendingFocusAction(
-        eventNode, pendingWebPivot == null ? eventTime : event.getEventTime(), event.getAction());
 
     FocusActionRecord result = null;
     // Iterate from the newest(last) record to the eldest(first) record.
@@ -491,12 +441,10 @@ public final class AccessibilityFocusActionHistory {
     int timeoutToleranceMs = getTimeoutToleranceMs(eventNode);
     while (iterator.hasNext()) {
       FocusActionRecord record = iterator.next();
-      boolean boundary = continuesOutsideWeb(record.getExtraInfo());
-      long timeDiff = (boundary ? event.getEventTime() : eventTime) - record.getActionTime();
+      long timeDiff = eventTime - record.getActionTime();
       AccessibilityNodeInfoCompat recordNode = record.getFocusedNode();
 
-      boolean timeMatches =
-          timeDiff >= 0 && timeDiff < (boundary ? WEB_BOUNDARY_FOCUS_TIMEOUT_MS : timeoutToleranceMs);
+      boolean timeMatches = timeDiff >= 0 && timeDiff < timeoutToleranceMs;
       boolean nodeMatches = eventNode.equals(recordNode);
       if (nodeMatches) {
         if (timeMatches) {
@@ -508,27 +456,6 @@ public final class AccessibilityFocusActionHistory {
       }
     }
     return result;
-  }
-
-  private void tryMatchingPendingFocusAction(
-      @NonNull AccessibilityNodeInfoCompat focusedNode, long focusEventTime, int eventAction) {
-    boolean boundary = continuesOutsideWeb(pendingWebFocusActionInfo);
-    long elapsed = focusEventTime - pendingWebFocusActionTime;
-    if (boundary && !isWebBoundaryFocusEvent(eventAction, elapsed)) {
-      return;
-    }
-    if ((pendingWebFocusActionInfo != null)
-        && (focusEventTime - pendingWebFocusActionTime >= 0)
-        && (pendingWebPivot != null || focusEventTime > pendingWebFocusActionTime)
-        && (pendingWebPivot == null
-            || (pendingWebPivot.getWindowId() == focusedNode.getWindowId()
-                && !pendingWebPivot.equals(focusedNode)))
-        && WebInterfaceUtils.supportsWebActions(focusedNode)
-        && (elapsed < (boundary ? WEB_BOUNDARY_FOCUS_TIMEOUT_MS : getTimeoutToleranceMs(focusedNode)))) {
-      onAccessibilityFocusAction(
-          focusedNode, pendingWebFocusActionInfo, pendingWebFocusActionTime, pendingScreenState);
-      clearPendingFocusAction();
-    }
   }
 
   /**
@@ -812,36 +739,6 @@ public final class AccessibilityFocusActionHistory {
     backRunByApp = false;
     focusAtBack = null;
     focusLabelAtBack = null;
-
-    clearPendingFocusAction();
-  }
-
-  /** Drops a boundary move when the service requests focus explicitly. */
-  public void cancelPendingWebBoundaryNavigation() {
-    if (continuesOutsideWeb(pendingWebFocusActionInfo)) {
-      clearPendingFocusAction();
-    }
-  }
-
-  private static boolean continuesOutsideWeb(@Nullable FocusActionInfo info) {
-    return info != null && info.navigationAction != null
-        && info.navigationAction.shouldContinueOutsideWeb;
-  }
-
-  private boolean isWebBoundaryFocusEvent(int eventAction, long elapsed) {
-    int expectedAction =
-        pendingWebFocusActionInfo.navigationAction.searchDirection
-                == TraversalStrategy.SEARCH_FOCUS_FORWARD
-            ? AccessibilityNodeInfoCompat.ACTION_NEXT_HTML_ELEMENT
-            : AccessibilityNodeInfoCompat.ACTION_PREVIOUS_HTML_ELEMENT;
-    // Some WebViews omit the action. Match those only within the ordinary web window.
-    return eventAction == expectedAction || (eventAction == 0 && elapsed < WEB_TIMEOUT_TOLERANCE_MS);
-  }
-
-  private void clearPendingFocusAction() {
-    pendingWebFocusActionInfo = null;
-    pendingWebFocusActionTime = -1;
-    pendingWebPivot = null;
   }
 
   private int getTimeoutToleranceMs(AccessibilityNodeInfoCompat node) {
@@ -852,15 +749,6 @@ public final class AccessibilityFocusActionHistory {
       return TV_TIMEOUT_TOLERANCE_MS;
     }
     return TIMEOUT_TOLERANCE_MS;
-  }
-
-  // For verification at
-  // navigateToHtmlElement_hasNoNewFocusNode_updatePendingWebAccessibilityFocusActionInfo() of
-  // FocusActorTest if pendingWebFocusActionInfo is updated by
-  // onPendingAccessibilityFocusActionOnWebElement()
-  @VisibleForTesting
-  public FocusActionInfo getPendingWebFocusActionInfo() {
-    return pendingWebFocusActionInfo;
   }
 
   /** An identifier for essential accessibility data pertaining to a window. */

@@ -868,12 +868,7 @@ class DefaultConsumer implements EventConsumer {
             root, behaviorFocus.createFocusFinder(), TraversalStrategy.SEARCH_FOCUS_FORWARD);
     AccessibilityNodeInfoCompat current = node;
     while (items.size() <= count) {
-      current =
-          TraversalStrategyUtils.searchFocus(
-              traversal,
-              current,
-              TraversalStrategy.SEARCH_FOCUS_FORWARD,
-              AccessibilityNodeInfoUtils.FILTER_SHOULD_FOCUS);
+      current = PageItems.step(traversal, current, TraversalStrategy.SEARCH_FOCUS_FORWARD);
       if (current == null) {
         break;
       }

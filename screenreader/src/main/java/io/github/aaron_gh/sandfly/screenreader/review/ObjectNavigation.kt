@@ -16,8 +16,6 @@
 package io.github.aaron_gh.sandfly.screenreader.review
 
 import android.accessibilityservice.AccessibilityService
-import android.os.SystemClock
-import android.view.accessibility.AccessibilityEvent
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
@@ -27,13 +25,11 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocu
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TraversalTreeCache
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction
-import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.AccessibilityFocusActionHistory
-import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.AccessibilityFocusActionHistory.WEB_BOUNDARY_FOCUS_TIMEOUT_MS
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
-import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManagerHelper
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut as Key
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.Filter
 import io.github.aaron_gh.sandfly.utils.FocusFinder
@@ -57,10 +53,7 @@ class ObjectNavigation(
   private val service: AccessibilityService,
   private val pipeline: Pipeline.FeedbackReturner,
   private val focusMonitor: AccessibilityFocusMonitor,
-  private val focusHistory: AccessibilityFocusActionHistory.Reader?,
 ) {
-  private val webFocus = WebFocusRequest()
-
   /** A native Tab uses the app's tab order when it starts from the same web item as the reader. */
   fun webInputFocus(): AccessibilityNodeInfoCompat? {
     val focus = focusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false)
@@ -74,24 +67,6 @@ class ObjectNavigation(
     val target = focusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false) ?: return
     if (target.isEditable && !target.isFocused && WebInterfaceUtils.supportsWebActions(target)) {
       requestInputFocus(target)
-    }
-  }
-
-  /** Follows the matching focus event when a web move selects its target asynchronously. */
-  fun onAccessibilityEvent(event: AccessibilityEvent) {
-    when (event.eventType) {
-      AccessibilityEvent.TYPE_TOUCH_INTERACTION_START,
-      AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> webFocus.clear()
-      AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED -> {
-        if (focusHistory == null ||
-          !webFocus.isWaitingFor(SystemClock.uptimeMillis()) ||
-          !webFocus.isWaitingFor(event.eventTime)) {
-          return
-        }
-        val record = focusHistory.matchFocusActionRecordFromEvent(event)
-        val target = webFocus.take(event.eventTime, record, focusHistory.lastFocusActionRecord)
-        if (target != null && target.isEnabled && target.isFocusable) focusInput(target)
-      }
     }
   }
 
@@ -163,7 +138,6 @@ class ObjectNavigation(
     val start = current() ?: return
     val direction =
       if (forward) TraversalStrategy.SEARCH_FOCUS_FORWARD else TraversalStrategy.SEARCH_FOCUS_BACKWARD
-    webFocus.clear()
     val inWeb = WebInterfaceUtils.supportsWebActions(start)
     if (inWeb && moveWebFocusable(start, direction, eventId)) return
 
@@ -235,20 +209,30 @@ class ObjectNavigation(
     return true
   }
 
+  /**
+   * Moves to the item of the page with [start] after it, or before it, that takes input focus, by
+   * the page's browse buffer. From the page itself, as when entering it, the page's first or last
+   * such item. Returns false past the page's first or last one.
+   */
   private fun moveWebFocusable(
     start: AccessibilityNodeInfoCompat,
     direction: Int,
     eventId: EventId?,
   ): Boolean {
-    val action = NavigationAction.Builder()
-      .setAction(NavigationAction.DIRECTIONAL_NAVIGATION)
-      .setTarget(NavigationTarget.TARGET_HTML_ELEMENT_FOCUSABLE_ITEM)
-      .setDirection(direction)
-      .setShouldContinueOutsideWeb(true)
-      .build()
-    val requestedAt = SystemClock.uptimeMillis()
-    if (!pipeline.returnFeedback(eventId, Feedback.webDirectionHtml(start, action))) return false
-    webFocus.begin(action, requestedAt, start.windowId)
+    val buffer = BrowseBuffers.bufferFor(start) ?: return false
+    if (buffer.size == 0) return false
+    val forward = direction == TraversalStrategy.SEARCH_FOCUS_FORWARD
+    val found = buffer.indexOf(BrowseBuffers.pivotFor(start, buffer))
+    val from = if (found >= 0 && buffer.isAtOrInside(start, found)) found else -1
+    val index =
+      buffer.next(from, forward) {
+        BrowseBuffers.accepts(buffer, it, from, NavigationTarget.TARGET_HTML_ELEMENT_FOCUSABLE_ITEM)
+      }
+    if (index < 0) return false
+    val target = buffer.items[index].node
+    // Read the item before requesting input focus, which waits for the app.
+    focus(target, eventId, direction)
+    focusInput(target)
     return true
   }
 
@@ -315,46 +299,6 @@ class ObjectNavigation(
     OwnInputFocus.note(target)
     TraversalTreeCache.onOwnInputFocus(target.windowId)
     target.performAction(AccessibilityNodeInfoCompat.ACTION_FOCUS)
-  }
-
-  /** At most one command can still set input focus. An unconfirmed move expires quietly. */
-  internal class WebFocusRequest {
-    private var action: NavigationAction? = null
-    private var requestedAt = 0L
-    private var windowId = -1
-
-    fun begin(action: NavigationAction, time: Long, windowId: Int) {
-      this.action = action
-      requestedAt = time
-      this.windowId = windowId
-    }
-
-    fun clear() {
-      action = null
-    }
-
-    fun isWaitingFor(eventTime: Long): Boolean {
-      if (eventTime - requestedAt >= WEB_BOUNDARY_FOCUS_TIMEOUT_MS) clear()
-      return action != null && eventTime >= requestedAt
-    }
-
-    fun take(
-      eventTime: Long,
-      record: FocusActionRecord?,
-      latest: FocusActionRecord?,
-    ): AccessibilityNodeInfoCompat? {
-      if (!isWaitingFor(eventTime)) return null
-      if (latest != null && latest.extraInfo.navigationAction !== action &&
-        latest.actionTime > requestedAt) {
-        clear()
-        return null
-      }
-      if (record == null || record.extraInfo.navigationAction !== action) return null
-      val target = record.focusedNode
-      if (target.windowId != windowId) return null
-      clear()
-      return target
-    }
   }
 
   private companion object {

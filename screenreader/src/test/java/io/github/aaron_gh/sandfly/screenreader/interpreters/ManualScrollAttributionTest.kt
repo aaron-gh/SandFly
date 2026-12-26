@@ -40,25 +40,6 @@ class ManualScrollAttributionTest {
   }
   @After fun stop() { ScrollEventInterpreter.resetNavigation() }
 
-  @Test fun shutdownCancelsARecoveryBeforeAQueuedWorkerCanReadTheApp() {
-    val context = RuntimeEnvironment.getApplication()
-    val interpreter = AccessibilityFocusInterpreter(context, null, null, TouchMonitor(), null)
-    val node = AccessibilityNodeInfoCompat.wrap(AccessibilityNodeInfo.obtain(View(context)))
-    val recovery = WebFocusRecovery(null, null, node, true, true, null, false)
-    var pending: java.util.function.Supplier<Boolean>? = null
-    val task = java.util.concurrent.FutureTask<Boolean> { true }
-    recovery.startInBackground(SystemClock.uptimeMillis() + 500) { read ->
-      pending = read
-      task
-    }
-    ReflectionHelpers.setField(interpreter, "webFocusRecovery", recovery)
-    ReflectionHelpers.setField(interpreter, "webFocusRecoveryWork", task)
-    interpreter.shutdown()
-    assertTrue(task.isCancelled)
-    assertFalse(pending!!.get())
-    assertFalse(interpreter.isWebScrollFocusPending)
-  }
-
   @Test fun aPendingVerticalScrollCannotDiscardASidewaysScrollFromAnotherWindow() {
     val context = RuntimeEnvironment.getApplication()
     val interpreter = AccessibilityFocusInterpreter(context, null, null, TouchMonitor(), null)
@@ -78,24 +59,7 @@ class ManualScrollAttributionTest {
     assertFalse(interpreter.shouldIgnoreManualScroll(event, other))
   }
 
-  @Test fun noRecentTouchDoesNotMakeAWebScrollAnAutomaticNavigationScroll() {
-    val context = RuntimeEnvironment.getApplication()
-    val interpreter = AccessibilityFocusInterpreter(context, null, null, TouchMonitor(), null)
-    val web = AccessibilityNodeInfoCompat.wrap(AccessibilityNodeInfo.obtain(View(context)).apply {
-      addAction(AccessibilityNodeInfo.ACTION_NEXT_HTML_ELEMENT)
-    })
-    val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_SCROLLED).apply {
-      eventTime = SystemClock.uptimeMillis()
-      org.robolectric.Shadows.shadowOf(this).setWindowId(12)
-    }
-    assertFalse(interpreter.shouldIgnoreManualScroll(event, web))
-    ScrollEventInterpreter.onWebNavigation(12, event.eventTime)
-    assertTrue(interpreter.shouldIgnoreManualScroll(event, web))
-    ScrollEventInterpreter.resetNavigation()
-    assertFalse(interpreter.shouldIgnoreManualScroll(event, web))
-  }
-
-  @Test fun aScrollWithoutTouchAfterFocusWasLostStartsNoWebFocusRecovery() {
+  @Test fun aScrollWithoutTouchAfterFocusWasLostMovesNoWebFocus() {
     val context = RuntimeEnvironment.getApplication()
     val interpreter = AccessibilityFocusInterpreter(context, null, null, TouchMonitor(), null)
     interpreter.setActorState(ActorState(ActorStateWritable(null, null, null, null,
@@ -113,7 +77,7 @@ class ManualScrollAttributionTest {
     val interpretation = ManualScrollInterpretation.create(
       null, event, TraversalStrategy.SEARCH_FOCUS_FORWARD, false)
     val handled: Boolean = ReflectionHelpers.callInstanceMethod(interpreter,
-      "startWebFocusRecovery",
+      "moveWebFocusIntoView",
       ClassParameter.from(ManualScrollInterpretation::class.java, interpretation),
       ClassParameter.from(AccessibilityNodeInfoCompat::class.java, null),
       ClassParameter.from(Boolean::class.javaPrimitiveType, false),
@@ -158,7 +122,6 @@ class ManualScrollAttributionTest {
       ClassParameter.from(ManualScrollInterpretation::class.java,
         ManualScrollInterpretation.create(null, event, TraversalStrategy.SEARCH_FOCUS_FORWARD, true)),
       ClassParameter.from(Boolean::class.javaPrimitiveType, false))
-    assertNull(ReflectionHelpers.getField(interpreter, "webFocusRecovery"))
     return focusQueries to inputs
   }
 

@@ -60,10 +60,7 @@ class RecyclerNavigationScrollOrderTest {
     private var superseded: ScrollActionRecord? = null
     private val received = mutableListOf<ScrollEventInterpreter.ScrollEventInterpretation>()
     private val interpreter = object : ScrollEventInterpreter(null, TouchMonitor(), false) {
-      override fun readSource(
-        event: AccessibilityEvent,
-        fromWebNavigation: Boolean,
-      ): AccessibilityNodeInfo? = event.source
+      override fun readSource(event: AccessibilityEvent): AccessibilityNodeInfo? = event.source
     }.apply {
       setScrollActorState { active }
       setSupersededScrollActionRecord { superseded }

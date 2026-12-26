@@ -292,47 +292,6 @@ public abstract class Feedback {
             .build());
   }
 
-  public static Part.Builder navigateWebByAction(
-      AccessibilityNodeInfoCompat target,
-      int action,
-      String htmlElement,
-      boolean updateFocusHistory) {
-    Bundle args = new Bundle();
-    args.putString(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_HTML_ELEMENT_STRING, htmlElement);
-    return webAction(target, action, args, updateFocusHistory);
-  }
-
-  public static Part.Builder webAction(
-      AccessibilityNodeInfoCompat node,
-      int action,
-      @Nullable Bundle args,
-      boolean updateFocusHistory) {
-    Part.Builder partBuilder = Part.builder();
-    if (node == null) {
-      return partBuilder;
-    }
-    return partBuilder.setWebAction(
-        WebAction.builder()
-            .setAction(WebAction.Action.PERFORM_ACTION)
-            .setTarget(node)
-            .setNodeAction(action)
-            .setNodeActionArgs(args)
-            .setUpdateFocusHistory(updateFocusHistory)
-            .build());
-  }
-
-  public static Part.Builder webDirectionHtml(
-      AccessibilityNodeInfoCompat target, NavigationAction action) {
-
-    return Part.builder()
-        .setWebAction(
-            WebAction.builder()
-                .setAction(WebAction.Action.HTML_DIRECTION)
-                .setTarget(target)
-                .setNavigationAction(action)
-                .build());
-  }
-
   public static Part.Builder scroll(
       AccessibilityNode node, @UserAction int userAction, int nodeAction, @Nullable String source) {
     return Part.builder()
@@ -1002,7 +961,6 @@ public abstract class Feedback {
 
     public abstract @Nullable NodeAction nodeAction();
 
-    public abstract @Nullable WebAction webAction();
 
     public abstract @Nullable Scroll scroll();
 
@@ -1137,7 +1095,6 @@ public abstract class Feedback {
 
       public abstract Builder setNodeAction(NodeAction nodeAction);
 
-      public abstract Builder setWebAction(WebAction webAction);
 
       public abstract Builder setScroll(Scroll scroll);
 
@@ -1214,7 +1171,6 @@ public abstract class Feedback {
               StringBuilderUtils.optionalSubObj("edit", edit()),
               StringBuilderUtils.optionalSubObj("systemAction", systemAction()),
               StringBuilderUtils.optionalSubObj("nodeAction", nodeAction()),
-              StringBuilderUtils.optionalSubObj("webAction", webAction()),
               StringBuilderUtils.optionalSubObj("scroll", scroll()),
               StringBuilderUtils.optionalSubObj("focus", focus()),
               StringBuilderUtils.optionalSubObj("focusDirection", focusDirection()),
@@ -1726,63 +1682,6 @@ public abstract class Feedback {
           StringBuilderUtils.optionalField(
               "actionId", AccessibilityNodeInfoUtils.actionToString(actionId())),
           StringBuilderUtils.optionalSubObj("args", args()));
-    }
-  }
-
-  /** Inner data-structure for performing an action of web. */
-  @AutoValue
-  public abstract static class WebAction {
-    /** Types of exclusive web actions, mostly without additional feedback data. */
-    public enum Action {
-      PERFORM_ACTION,
-      HTML_DIRECTION; // Requires start, direction, htmlElementType, focusActionInfo.
-    }
-
-    public abstract WebAction.Action action();
-
-    public abstract AccessibilityNodeInfoCompat target();
-
-    public abstract int nodeAction();
-
-    public abstract @Nullable Bundle nodeActionArgs();
-
-    public abstract boolean updateFocusHistory();
-
-    public abstract @Nullable NavigationAction navigationAction();
-
-    public static Builder builder() {
-      return new AutoValue_Feedback_WebAction.Builder()
-          .setUpdateFocusHistory(false)
-          .setNodeAction(AccessibilityNodeInfoCompat.ACTION_NEXT_HTML_ELEMENT);
-    }
-
-    /** Builder for WebAction feedback data */
-    @AutoValue.Builder
-    public abstract static class Builder {
-      public abstract Builder setAction(WebAction.Action action);
-
-      public abstract Builder setTarget(AccessibilityNodeInfoCompat target);
-
-      public abstract Builder setNodeAction(int nodeAction);
-
-      public abstract Builder setNodeActionArgs(@Nullable Bundle nodeActionArgs);
-
-      public abstract Builder setUpdateFocusHistory(boolean updateFocusHistory);
-
-      public abstract Builder setNavigationAction(NavigationAction navigationAction);
-
-      public abstract WebAction build();
-    }
-
-    @Override
-    public final String toString() {
-      return StringBuilderUtils.joinFields(
-          StringBuilderUtils.optionalField("action", action()),
-          StringBuilderUtils.optionalField("performNodeAction", nodeAction()),
-          StringBuilderUtils.optionalSubObj("nodeActionArgs", nodeActionArgs()),
-          StringBuilderUtils.optionalTag("updateFocusHistory", updateFocusHistory()),
-          StringBuilderUtils.optionalSubObj("navigationAction", navigationAction()),
-          StringBuilderUtils.optionalSubObj("target", toStringShort(target())));
     }
   }
 
