@@ -863,6 +863,20 @@ object BrowseBuffers {
       // A list's bullet is no stop of its own, even where Gecko lets it be clicked, as inside a
       // tree item; a number, as in an ordered list, is.
       if (count == 0 && (isBullet(node) || isIcon(node))) return
+      if (insideControl &&
+          !node.isFocusable &&
+          !node.isEditable &&
+          chromeRole(node) !in ITEM_ROLES) {
+        // Inside a link or other control, what takes no focus of its own is part of it, as a
+        // heading or text inside a link, which browsers mark clickable with the link. A heading
+        // there makes the control a stop for moves by heading.
+        val control = items.lastOrNull()
+        if (control != null && control.headingInside == null && headingLevel(node) >= 0) {
+          control.headingInside = node
+        }
+        if (count > 0 && depth < MAX_DEPTH) children(node, depth, ancestors + node, insideControl = true)
+        return
+      }
       if (count > 0 && !isActionable(node) && (node.text?.length ?: 0) >= LONG_TEXT) {
         // A block of long text, such as a licence's in a cell, is one item with the text it has:
         // apps can take seconds to give the nodes inside it, which then time out.
@@ -904,11 +918,7 @@ object BrowseBuffers {
       when (WebTreeOrder.kindOf(node, count)) {
         WebTreeOrder.Kind.TEXT -> if (!insideControl) add(node, ancestors)
         WebTreeOrder.Kind.ACTION ->
-          // What is inside a control, which Gecko marks clickable when the control is, such as its
-          // text or image, is part of it.
-          if (!insideControl || node.isFocusable || !BrowseRoles.isGecko(node)) {
-            add(node, ancestors)
-          }
+          add(node, ancestors)
         WebTreeOrder.Kind.SKIP -> {}
         WebTreeOrder.Kind.CONTROL -> {
           add(node, ancestors)
@@ -1047,6 +1057,12 @@ object BrowseBuffers {
     )
 
   /** Roles of controls that are one item with what is inside them, as links are. */
+  /**
+   * Roles of what is an item of its own inside a control, even when it takes no focus: a control,
+   * or a tree item or option inside another.
+   */
+  private val ITEM_ROLES by lazy { BUFFER_CONTROL_ROLES + OUTLINE_ROLES + setOf("row") }
+
   private val BUFFER_CONTROL_ROLES =
     setOf(
       "link", "button", "toggleButton", "popUpButton", "checkBox", "radioButton", "switch", "tab",
@@ -1101,6 +1117,7 @@ object BrowseBuffers {
       NavigationTarget.TARGET_DEFAULT -> buffer.items[index].node
       NavigationTarget.TARGET_HEADING ->
         firstItemOf(buffer, index, from) { node -> headingLevel(node) >= 0 }
+          ?: buffer.items[index].headingInside
       NavigationTarget.TARGET_HTML_ELEMENT_HEADING_1,
       NavigationTarget.TARGET_HTML_ELEMENT_HEADING_2,
       NavigationTarget.TARGET_HTML_ELEMENT_HEADING_3,
@@ -1109,6 +1126,7 @@ object BrowseBuffers {
       NavigationTarget.TARGET_HTML_ELEMENT_HEADING_6 -> {
         val level = targetType - NavigationTarget.TARGET_HTML_ELEMENT_HEADING_1 + 1
         firstItemOf(buffer, index, from) { node -> headingLevel(node) == level }
+          ?: buffer.items[index].headingInside?.takeIf { headingLevel(it) == level }
       }
       NavigationTarget.TARGET_CONTAINER,
       NavigationTarget.TARGET_HTML_ELEMENT_LIST,

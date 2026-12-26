@@ -33,7 +33,10 @@ class BrowseItem(
   val shown: Boolean,
   /** What the item says as text, for moving through it by character or word. */
   val text: String = "",
-)
+) {
+  /** The heading inside the item, as in a link that holds a heading, which heading moves stop at. */
+  var headingInside: AccessibilityNodeInfoCompat? = null
+}
 
 /**
  * The items of one web page, in the order of the page, as browse mode reads them. Built from the

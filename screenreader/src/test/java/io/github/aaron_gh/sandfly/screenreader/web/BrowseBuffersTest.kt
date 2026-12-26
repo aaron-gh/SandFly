@@ -306,6 +306,26 @@ class BrowseBuffersTest {
   }
 
   @Test
+  fun aHeadingInsideALinkIsPartOfTheLinkAndMakesItAHeadingStop() {
+    val heading =
+      text("Result title", "heading").apply {
+        isClickable = true
+        wrap(this).roleDescription = "heading 3"
+      }
+    val link =
+      node(Rect(0, 300, 1000, 400), "link").apply {
+        isFocusable = true
+        isClickable = true
+        shadowOf(this).addChild(heading)
+        shadowOf(this).addChild(text("example.com").apply { isClickable = true })
+      }
+    val page = pageOf(link)
+    assertEquals(listOf(wrap(link)), page.items.map { it.node })
+    assertTrue(BrowseBuffers.accepts(page, 0, -1, NavigationTarget.TARGET_HEADING))
+    assertTrue(BrowseBuffers.accepts(page, 0, -1, NavigationTarget.TARGET_HTML_ELEMENT_HEADING_3))
+  }
+
+  @Test
   fun aLinksImageIsNoSecondStopForLinks() {
     val image = node(Rect(0, 300, 100, 340), "image").apply { contentDescription = "Logo" }
     val link =
