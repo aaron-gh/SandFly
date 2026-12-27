@@ -16,16 +16,19 @@
 
 package io.github.aaron_gh.sandfly.brailleime.input
 
+import android.os.Looper
 import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.MotionEvent.PointerCoords
 import android.view.MotionEvent.PointerProperties
 import java.util.Optional
+import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 /** Taps are decided as the last finger lifts, timed by the touch events. */
@@ -268,5 +271,47 @@ class MultitouchHandlerTest {
       Triple(130L, MotionEvent.ACTION_UP, listOf(2 to 500f)),
     )
     assertEquals(listOf(listOf(100f, 300f, 500f)), tapsX())
+  }
+
+  @Test
+  fun swipesWhileADotIsHeld_eachCountTheirOwnFingersOnly() {
+    val holdResults = mutableListOf<MultitouchResult>()
+    val holdHandler =
+      MultitouchHandler(
+        RuntimeEnvironment.getApplication().resources,
+        object : MultitouchHandler.HoldRecognizer {
+          override fun isCalibrationHoldRecognized(pointersHeldCount: Int) = false
+
+          override fun isHoldRecognized(pointersHeldCount: Int) = pointersHeldCount == 1
+        },
+      ) { result: Optional<MultitouchResult> ->
+        result.ifPresent { holdResults.add(it) }
+        true
+      }
+    val t0 = SystemClock.uptimeMillis()
+    holdHandler.onTouchEvent(event(t0, t0, MotionEvent.ACTION_DOWN, 0 to 100f))
+    // The finger is held.
+    shadowOf(Looper.getMainLooper()).idleFor(1, TimeUnit.SECONDS)
+    val start = SystemClock.uptimeMillis() - t0
+    // Two quick one-finger swipes to the right while the dot stays held, 120 ms apart.
+    for (swipeStart in listOf(start, start + 120)) {
+      for ((offset, action, x) in
+        listOf(
+          Triple(0L, down(1), 300f),
+          Triple(30L, MotionEvent.ACTION_MOVE, 450f),
+          Triple(60L, MotionEvent.ACTION_MOVE, 600f),
+          Triple(60L, up(1), 600f),
+        )) {
+        holdHandler.onTouchEvent(
+          event(t0, t0 + swipeStart + offset, action, 0 to 100f, 1 to x)
+        )
+      }
+    }
+    val swipes = holdResults.filter { it.type == MultitouchResult.TYPE_HOLD_AND_SWIPE }
+    assertEquals(listOf(1, 1), swipes.map { it.swipe!!.touchCount })
+    assertEquals(
+      listOf(Swipe.Direction.RIGHT, Swipe.Direction.RIGHT),
+      swipes.map { it.swipe!!.direction },
+    )
   }
 }
