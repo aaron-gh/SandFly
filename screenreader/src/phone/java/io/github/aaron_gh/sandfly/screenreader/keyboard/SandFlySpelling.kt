@@ -16,8 +16,11 @@
 package io.github.aaron_gh.sandfly.screenreader.keyboard
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.os.SystemClock
+import androidx.annotation.VisibleForTesting
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordLanguage
 import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordList
 import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordSuggester
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
@@ -36,18 +39,44 @@ internal object SandFlySpelling {
   /**
    * The keyboard's suggester with its downloaded dictionary open, or null where Spell checker
    * isn't Downloaded dictionary or the dictionary or word list isn't ready. Starts reading them.
-   * Main thread.
+   * [keyboard] is the language of the keyboard in use where the check follows it
+   * ([languages]). Main thread.
    */
-  fun suggester(context: Context): WordSuggester? {
+  fun suggester(context: Context, keyboard: Locale? = null): WordSuggester? {
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     if (SpellingSettings.checker(context, prefs) != SpellingSettings.Checker.DICTIONARY) return null
-    val language = SpellingSettings.language(context, prefs) ?: return null
+    val (listLanguage, language) = languages(context, prefs, keyboard) ?: return null
     if (!SpellDictionaries.isDownloaded(context, language)) return null
-    val listLanguage = SpellingSettings.wordListLanguage(context, prefs) ?: return null
     val choice = SpellChoice(SpellingSettings.Checker.DICTIONARY, language, downloaded = true)
     val suggester = WordData.suggester(context, listLanguage, choice) ?: return null
     val check = suggester.spellCheck as? KeyboardSpellCheck ?: return null
     return if (check.hasDictionary) suggester else null
+  }
+
+  /**
+   * The word list and dictionary languages of a check: with [keyboard], the language of the
+   * keyboard in use, such as the braille keyboard's table language, the word list of its language
+   * ([BrailleKeyboardWords.language]) and the Spell checker language where it is of that language,
+   * else the list's; without, the Word list language and the Spell checker language. Null where
+   * there is no such word list.
+   */
+  @VisibleForTesting
+  internal fun languages(
+    context: Context,
+    prefs: SharedPreferences,
+    keyboard: Locale?,
+  ): Pair<WordLanguage, WordLanguage>? {
+    if (keyboard == null || keyboard.language.isEmpty()) {
+      val language = SpellingSettings.language(context, prefs) ?: return null
+      val list = SpellingSettings.wordListLanguage(context, prefs) ?: return null
+      return list to language
+    }
+    val list = BrailleKeyboardWords.language(context, keyboard) ?: return null
+    val spell =
+      SpellingSettings.language(context, prefs)?.takeIf {
+        it.locale.language == list.locale.language
+      } ?: list
+    return list to spell
   }
 
   /** Whether the dictionary of [suggester] accepts [word] as written or in lowercase. */
@@ -112,9 +141,19 @@ internal object SandFlySpelling {
       SpellingSettings.chosenLanguage(context, SharedPreferencesUtils.getSharedPreferences(context))
         ?.locale
 
-    override fun check(text: CharSequence): List<SpellChecker.Misspelling>? {
+    override fun check(text: CharSequence): List<SpellChecker.Misspelling>? = check(text, null)
+
+    /**
+     * With [keyboardLanguage], the dictionary and word list are of the keyboard's language, as
+     * Android's spell checker is asked in it: the braille keyboard's table language rather than
+     * the Word list language.
+     */
+    override fun check(
+      text: CharSequence,
+      keyboardLanguage: Locale?,
+    ): List<SpellChecker.Misspelling>? {
       if (text.length > MAX_TEXT) return null
-      val suggester = suggester(context) ?: return null
+      val suggester = suggester(context, keyboardLanguage) ?: return null
       val string = text.toString()
       if (string == lastText && suggester === lastSuggester) return lastResult
       val start = SystemClock.elapsedRealtime()

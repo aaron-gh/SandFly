@@ -108,7 +108,7 @@ internal object BrailleKeyboardWords : BrailleWordSource {
    * The word list language for [locale]: the Word list language where it is of the same language
    * or no locale is given, else the word list of [locale], or null without one.
    */
-  private fun language(context: Context, locale: Locale?): WordLanguage? {
+  fun language(context: Context, locale: Locale?): WordLanguage? {
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     val setting = SpellingSettings.wordListLanguage(context, prefs)
     if (locale == null || locale.language.isEmpty()) return setting
