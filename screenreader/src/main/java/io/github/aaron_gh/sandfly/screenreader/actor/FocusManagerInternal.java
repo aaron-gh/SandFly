@@ -982,6 +982,18 @@ public class FocusManagerInternal {
     }
 
     final String subTag = "EnsureOnScreen";
+    @Nullable AccessibilityNodeInfoCompat browseItem = BrowseBuffers.getFocusedItem();
+    if (browseItem != null
+        && browseItem.getWindowId() == lastFocus.getWindowId()
+        && BrowseBuffers.windowsWithPages().contains(lastFocus.getWindowId())) {
+      // Browse mode's item on a web page that drew it again as a new node: browse mode keeps its
+      // place, and the next move finds the item again in the page read again. Searching the page's
+      // nodes here held up the main thread for 450 ms on a long list, and focus could go to the
+      // page itself.
+      LogUtils.d(TAG, "%s: Browse mode keeps the place of the web item drawn again.", subTag);
+      BrowseBuffers.markPageChanged(lastFocus.getWindowId());
+      return true;
+    }
     if (skipRefocus
         && record.getExtraInfo().isSourceEnsureOnScreen()
         && sameItemRestores < MAX_SAME_ITEM_RESTORES) {

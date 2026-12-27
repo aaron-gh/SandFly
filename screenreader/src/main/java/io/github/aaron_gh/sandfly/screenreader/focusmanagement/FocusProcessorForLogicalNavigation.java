@@ -4521,8 +4521,29 @@ public class FocusProcessorForLogicalNavigation {
       @Nullable AccessibilityNodeInfoCompat currentFocus,
       NavigationAction navigationAction,
       EventId eventId) {
+    return navigateInBrowseBuffer(
+        currentFocus, navigationAction, eventId, /* steps= */ 1, /* pivotGiven= */ false);
+  }
+
+  /**
+   * As {@link #navigateInBrowseBuffer(AccessibilityNodeInfoCompat, NavigationAction, EventId)},
+   * moving {@code steps} items at once and focusing only the last, for moves that waited for more
+   * of the page. With {@code pivotGiven}, the move goes from {@code currentFocus}, an item that
+   * isn't focused, rather than from browse mode's focused item.
+   */
+  private boolean navigateInBrowseBuffer(
+      @Nullable AccessibilityNodeInfoCompat currentFocus,
+      NavigationAction navigationAction,
+      EventId eventId,
+      int steps,
+      boolean pivotGiven) {
     if (currentFocus == null) {
-      return false;
+      // A page that drew browse mode's item again as a new node leaves no accessibility focus:
+      // the move goes on from browse mode's place.
+      currentFocus = BrowseBuffers.getFocusedItem();
+      if (currentFocus == null) {
+        return false;
+      }
     }
     int actionType = navigationAction.actionType;
     boolean jump =
@@ -4534,18 +4555,47 @@ public class FocusProcessorForLogicalNavigation {
             || navigationAction.searchDirection == TraversalStrategy.SEARCH_FOCUS_UNKNOWN)) {
       return false;
     }
-    if (BrowseBuffers.hasPendingMoves() && !isSameMove(navigationAction, waitingBrowseMove)) {
+    if (BrowseBuffers.hasPendingMoves()) {
+      if (isSameMove(navigationAction, waitingBrowseMove)) {
+        // Another of the moves waiting for more of the page: they run as one, which focuses only
+        // the item the last one reaches.
+        waitingBrowseSteps++;
+        LogUtils.d(TAG, "Browse buffer: %d moves waiting for more of the page", waitingBrowseSteps);
+        return true;
+      }
       // Another move, such as one back, replaces the moves waiting for more of the page.
       BrowseBuffers.dropPendingMove();
     }
     @Nullable BrowseBuffer buffer = BrowseBuffers.bufferFor(currentFocus);
+    if (buffer == null && currentFocus.equals(BrowseBuffers.getFocusedItem())) {
+      // Browse mode's item is gone from the page, so it is on no page by its parents.
+      buffer = BrowseBuffers.bufferOfPlace(currentFocus.getWindowId());
+    }
     if (buffer == null || buffer.getSize() == 0) {
       return false;
     }
-    currentFocus = BrowseBuffers.pivotFor(currentFocus, buffer);
+    if (!pivotGiven) {
+      currentFocus = BrowseBuffers.pivotFor(currentFocus, buffer);
+    }
     int found = buffer.indexOf(currentFocus);
+    boolean placed = false;
+    if (found < 0 && !jump && !currentFocus.equals(buffer.getRoot())) {
+      // The page replaced its nodes since the item was focused: find the item again by its text
+      // and place, rather than starting at the top of the page.
+      int place = BrowseBuffers.placeIn(buffer, buffer.getComplete() || movingAfterWholeRead);
+      if (place == BrowseBuffers.PLACE_NOT_READ_YET) {
+        LogUtils.d(TAG, "Browse buffer: focused item not read again yet; waiting for more");
+        waitForMoreOfPage(buffer, currentFocus, pivotGiven, navigationAction, eventId, steps);
+        return true;
+      }
+      if (place >= 0) {
+        LogUtils.d(TAG, "Browse buffer: focused item found again as item %d", place);
+        found = place;
+        placed = true;
+      }
+    }
     // From a node that holds items, such as the page itself, the next item is the first inside it.
-    int from = buffer.isAtOrInside(currentFocus, found) ? found : found - 1;
+    int from = placed || buffer.isAtOrInside(currentFocus, found) ? found : found - 1;
     if (!jump
         && currentFocus.equals(buffer.getRoot())
         && TraversalStrategyUtils.getLogicalDirection(
@@ -4555,6 +4605,7 @@ public class FocusProcessorForLogicalNavigation {
       return false;
     }
     int index;
+    int stepsTaken = 0;
     if (jump) {
       index =
           actionType == NavigationAction.JUMP_TO_TOP
@@ -4574,15 +4625,32 @@ public class FocusProcessorForLogicalNavigation {
           announce(service.getString(R.string.table_navigation_not_supported), eventId);
           return true;
         }
+        stepsTaken = index >= 0 ? steps : 0;
       } else if (tableEdgeOf(targetType) >= 0) {
         index = BrowseBuffers.tableEdge(buffer, from, tableEdgeOf(targetType), forward);
         if (index == BrowseBuffers.NOT_IN_TABLE) {
           announce(service.getString(R.string.table_navigation_not_supported), eventId);
           return true;
         }
+        stepsTaken = index >= 0 ? steps : 0;
       } else {
-        index =
-            buffer.next(from, forward, i -> BrowseBuffers.accepts(buffer, i, from, targetType));
+        index = -1;
+        int at = from;
+        for (int step = 0; step < steps; step++) {
+          final int stepFrom = at;
+          final BrowseBuffer pageBuffer = buffer;
+          int next =
+              buffer.next(
+                  stepFrom,
+                  forward,
+                  i -> BrowseBuffers.accepts(pageBuffer, i, stepFrom, targetType));
+          if (next < 0) {
+            break;
+          }
+          index = next;
+          at = next;
+          stepsTaken++;
+        }
       }
     }
     boolean backward =
@@ -4590,23 +4658,25 @@ public class FocusProcessorForLogicalNavigation {
             && TraversalStrategyUtils.getLogicalDirection(
                     navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service))
                 == TraversalStrategy.SEARCH_FOCUS_BACKWARD;
-    if (index < 0 && !buffer.getComplete() && !backward && !movingAfterWholeRead) {
-      // Only the start of the page is read yet: the move goes on once the rest is read.
+    if (!jump
+        && stepsTaken < steps
+        && !buffer.getComplete()
+        && !backward
+        && !movingAfterWholeRead) {
+      // Only the start of the page is read yet: the moves go on once more of it is read, from the
+      // item the ones taken reached.
       LogUtils.d(TAG, "Browse buffer: no item there in the part read yet; waiting for the rest");
-      final AccessibilityNodeInfoCompat pivot = currentFocus;
-      waitingBrowseMove = navigationAction;
-      BrowseBuffers.afterWholeRead(
-          buffer.getRoot().getWindowId(),
-          lastChance -> {
-            // Goes on as more of the page is read; a page too large to read whole ends where its
-            // read ended. Each waiting move goes on from where the one before it went.
-            movingAfterWholeRead = lastChance;
-            try {
-              navigateInBrowseBuffer(pivot, navigationAction, eventId);
-            } finally {
-              movingAfterWholeRead = false;
-            }
-          });
+      if (index >= 0) {
+        waitForMoreOfPage(
+            buffer,
+            buffer.getItems().get(index).getNode(),
+            /* pivotGiven= */ true,
+            navigationAction,
+            eventId,
+            steps - stepsTaken);
+      } else {
+        waitForMoreOfPage(buffer, currentFocus, pivotGiven, navigationAction, eventId, steps);
+      }
       return true;
     }
     if (index < 0) {
@@ -4634,23 +4704,27 @@ public class FocusProcessorForLogicalNavigation {
     }
     AccessibilityNodeInfoCompat target = buffer.getItems().get(index).getNode();
     if (!target.refresh()) {
-      // The page changed under the buffer: read it again and move by the new one.
-      LogUtils.d(TAG, "Browse buffer item gone: reading the page again");
-      if (retryingBrowseMove || !buffer.getRoot().refresh()) {
+      // The page changed under the buffer. Reading it again here held up the main thread for 2 s
+      // on a long page: the page is read again off the main thread, and the move waits for it.
+      if (!buffer.getRoot().refresh()) {
         return false;
       }
-      BrowseBuffers.readNow(buffer.getRoot());
-      retryingBrowseMove = true;
-      try {
-        return navigateInBrowseBuffer(currentFocus, navigationAction, eventId);
-      } finally {
-        retryingBrowseMove = false;
+      if (movingAfterWholeRead && ++browseItemGoneReads > MAX_BROWSE_ITEM_GONE_READS) {
+        // A page that keeps drawing its items again while it is read.
+        LogUtils.d(TAG, "Browse buffer item gone after the page was read again");
+        browseItemGoneReads = 0;
+        return false;
       }
+      LogUtils.d(TAG, "Browse buffer item gone: waiting for the page to be read again");
+      BrowseBuffers.markPageChanged(buffer.getRoot().getWindowId());
+      waitForMoreOfPage(buffer, currentFocus, pivotGiven, navigationAction, eventId, steps);
+      return true;
     }
     if (!setAccessibilityFocusInternal(target, navigationAction, eventId)) {
       return false;
     }
     BrowseBuffers.noteFocused(target);
+    browseItemGoneReads = 0;
     LogUtils.d(TAG, "Browse buffer item %d of %d: %s", index, buffer.getSize(), target);
     if (!jump) {
       // A jump to the first or last item has no direction.
@@ -4662,11 +4736,46 @@ public class FocusProcessorForLogicalNavigation {
     return true;
   }
 
-  // Whether a browse buffer move is being tried again after the page was read again.
-  private boolean retryingBrowseMove;
-
   // The kind of move that waits for more of a page to be read, while one does.
   private @Nullable NavigationAction waitingBrowseMove;
+
+  // How many items the waiting move goes on by when it runs: one for each such move made.
+  private int waitingBrowseSteps;
+
+  // How many times in a row a move's item was gone from a page read again whole.
+  private int browseItemGoneReads;
+
+  // Most reads a move waits for while the page keeps drawing its item again.
+  private static final int MAX_BROWSE_ITEM_GONE_READS = 3;
+
+  /**
+   * Has the move of {@code steps} items from {@code pivot} wait for more of the page of {@code
+   * buffer} to be read, as it is read and once it is read whole. Further moves of the same kind add
+   * to its steps.
+   */
+  private void waitForMoreOfPage(
+      BrowseBuffer buffer,
+      AccessibilityNodeInfoCompat pivot,
+      boolean pivotGiven,
+      NavigationAction navigationAction,
+      EventId eventId,
+      int steps) {
+    waitingBrowseMove = navigationAction;
+    waitingBrowseSteps = steps;
+    BrowseBuffers.afterWholeRead(
+        buffer.getRoot().getWindowId(),
+        lastChance -> {
+          // A page too large to read whole ends where its read ended.
+          int waitingSteps = Math.max(1, waitingBrowseSteps);
+          waitingBrowseSteps = 0;
+          movingAfterWholeRead = lastChance;
+          try {
+            navigateInBrowseBuffer(pivot, navigationAction, eventId, waitingSteps, pivotGiven);
+          } finally {
+            movingAfterWholeRead = false;
+          }
+        });
+  }
 
   /** Whether {@code a} and {@code b} move the same way: same action, target and direction. */
   private static boolean isSameMove(NavigationAction a, @Nullable NavigationAction b) {

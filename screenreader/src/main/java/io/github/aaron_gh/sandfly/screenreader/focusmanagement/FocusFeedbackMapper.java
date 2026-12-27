@@ -303,6 +303,14 @@ public class FocusFeedbackMapper {
     if (scrolledNode == null) {
       return null;
     }
+    @Nullable AccessibilityNodeInfoCompat browseItem = BrowseBuffers.getFocusedItem();
+    if (browseItem != null
+        && browseItem.getWindowId() == scrolledNode.getWindowId()
+        && BrowseBuffers.windowsWithPages().contains(scrolledNode.getWindowId())) {
+      // A page scrolled to show an item that browse mode moved to, whose node the page then drew
+      // again: browse mode keeps its place, and the page itself isn't focused.
+      return null;
+    }
 
     // The scroll cleared the scrolled node's subtree from Android's node cache, and the order
     // below reads it again one node at a time: a launcher's pages took 350 to 440 ms on each page
