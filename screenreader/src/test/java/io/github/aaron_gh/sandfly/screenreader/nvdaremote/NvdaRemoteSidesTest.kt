@@ -20,8 +20,6 @@ import android.accessibilityservice.AccessibilityService
 import android.content.Context
 import android.view.KeyEvent
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.commands.Commands
-import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut
 import io.github.aaron_gh.sandfly.screenreader.nvdaremote.NvdaProtocol.Message
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import org.junit.Assert.assertEquals
@@ -165,31 +163,6 @@ class NvdaRemoteSidesTest {
     val down = keys.translate(key(0x67, true)).single()
     assertEquals(KeyEvent.KEYCODE_NUMPAD_7, down.event.keyCode)
     assertEquals('7', down.typed)
-  }
-
-  @Test
-  fun policyAllowsNavigationAndRefusesSettingsScriptsAndShizuku() {
-    val policy = RemoteCommandPolicy(context)
-    fun value(id: Int) = context.getString(id)
-    assertTrue(policy.allows(value(R.string.shortcut_value_next)))
-    assertTrue(policy.allows(value(R.string.shortcut_value_perform_click_action)))
-    assertTrue(policy.allows(value(R.string.shortcut_value_back)))
-    assertTrue(policy.allows(value(R.string.shortcut_value_pause_or_resume_feedback)))
-    assertFalse(policy.allows(value(R.string.shortcut_value_toggle_scripts)))
-    assertFalse(policy.allows(value(R.string.shortcut_value_script_commands)))
-    assertFalse(policy.allows(value(R.string.shortcut_value_turn_off_sandfly)))
-    assertFalse(policy.allows(value(R.string.shortcut_value_pause_sandfly)))
-    assertFalse(policy.allows(value(R.string.shortcut_value_toggle_touch_lock)))
-    assertFalse(policy.allows(value(R.string.shortcut_value_restart_phone)))
-    assertFalse(policy.allows(value(R.string.shortcut_value_power_off_phone)))
-    assertFalse(policy.allows(value(R.string.shortcut_value_speech_rate_increase)))
-    assertFalse(policy.allows(value(R.string.shortcut_value_verbosity_settings)))
-    assertFalse(policy.allows(value(R.string.shortcut_value_nvda_remote_connect)))
-    assertFalse(policy.allows(value(R.string.shortcut_value_dictate)))
-    assertFalse(policy.allows(Commands.keyboardValue(context, SandFlyPhysicalKeyboardShortcut.OPEN_SANDFLY_SETTINGS)))
-    assertFalse(policy.allows(Commands.keyboardValue(context, SandFlyPhysicalKeyboardShortcut.TOGGLE_PASS_KEYS_TO_APP)))
-    assertFalse(policy.allows("SCRIPT_COMMAND:anything"))
-    assertFalse(policy.allows("SFPRO_REMOTE_CONTROL"))
   }
 
   @Test

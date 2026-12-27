@@ -26,10 +26,12 @@ import androidx.annotation.MainThread
  * count: a transport that was replaced or closed can't end or change the connection that followed
  * it.
  *
- * An error from the server, or a protocol version it doesn't speak, stops the connection. An
- * error that another client sent through the server doesn't. Only the first channel_joined of a
- * connection counts: the server's reply to the join comes before anything from the channel.
- * Runs on [handler]'s thread.
+ * A protocol version the server doesn't speak stops the connection for good, as does an untrusted
+ * certificate. A plain error from the server does not: the phone reconnects after [backoff]'s wait,
+ * so that an unattended phone stays reachable through a transient relay error. An error that
+ * another client sent through the server is ignored. Only the first channel_joined of a connection
+ * counts: the server's reply to the join comes before anything from the channel. Runs on
+ * [handler]'s thread.
  */
 @MainThread
 class RelayConnection(
@@ -49,7 +51,10 @@ class RelayConnection(
     /** The certificate of the server isn't trusted; the connection stopped. */
     fun onUntrusted(fingerprint: String)
 
-    /** The server sent an error, [code], or doesn't speak this protocol; the connection stopped. */
+    /**
+     * The server doesn't speak this protocol ([code] is "version_mismatch"); the connection
+     * stopped for good. A plain server error no longer reaches here: it reconnects instead.
+     */
     fun onServerError(code: String)
   }
 
@@ -119,11 +124,7 @@ class RelayConnection(
           }
 
         override fun onClosed(transport: RelayTransport, reason: String) =
-          onCurrent(transport) {
-            this@RelayConnection.transport = null
-            setState(State.RECONNECTING)
-            handler.postDelayed(retry, backoff.next())
-          }
+          onCurrent(transport) { scheduleReconnect() }
       }
     val created = newTransport(listener)
     transport = created
@@ -135,6 +136,13 @@ class RelayConnection(
     handler.post { if (transport === from) block() }
   }
 
+  /** Drops the current transport and connects again after the backoff's wait. */
+  private fun scheduleReconnect() {
+    transport = null
+    setState(State.RECONNECTING)
+    handler.postDelayed(retry, backoff.next())
+  }
+
   private fun handle(message: NvdaProtocol.Message) {
     when {
       message is NvdaProtocol.Message.ChannelJoined -> {
@@ -144,8 +152,12 @@ class RelayConnection(
         events.onMessage(message)
       }
       message is NvdaProtocol.Message.Error && message.origin == null -> {
-        stop()
-        events.onServerError(message.code)
+        // This used to stop() for good, which left an unattended phone unreachable after a transient
+        // relay error. Reconnect after the backoff instead, exactly as for a dropped connection, so
+        // the phone keeps trying; only a version mismatch and an untrusted certificate are fatal.
+        val old = transport
+        scheduleReconnect()
+        old?.close()
       }
       message is NvdaProtocol.Message.VersionMismatch -> {
         stop()

@@ -164,14 +164,31 @@ class RelayConnectionTest {
   }
 
   @Test
-  fun serverErrorStopsTheConnection() {
+  fun serverErrorReconnectsInsteadOfEnding() {
     connection.start()
     join(transports[0])
     transports[0].receive("""{"type":"error","error":"invalid_parameters"}""")
     idle()
-    assertEquals(listOf("invalid_parameters"), serverErrors)
-    assertEquals(State.STOPPED, connection.state)
+    // A plain server error no longer ends the session: the phone reconnects, so that an unattended
+    // phone stays reachable through a transient relay error. It is not reported as a fatal error.
+    assertTrue(serverErrors.isEmpty())
+    assertEquals(State.RECONNECTING, connection.state)
     assertTrue(transports[0].closed)
+    idleFor(ReconnectBackoff.INITIAL_MS)
+    assertEquals(2, transports.size)
+    assertTrue(transports[1].started)
+  }
+
+  @Test
+  fun versionMismatchStopsWithoutReconnecting() {
+    connection.start()
+    join(transports[0])
+    transports[0].receive("""{"type":"version_mismatch"}""")
+    idle()
+    assertEquals(listOf("version_mismatch"), serverErrors)
+    assertEquals(State.STOPPED, connection.state)
+    idleFor(ReconnectBackoff.MAX_MS)
+    assertEquals(1, transports.size)
   }
 
   @Test

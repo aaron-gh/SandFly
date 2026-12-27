@@ -102,6 +102,44 @@ class NvdaProtocolTest {
     )
   }
 
+  /**
+   * A protocol v2 relay (NVDA's own server, nvdaremote.com, and compatible relays) stamps
+   * client_joined and client_left with the joining or leaving client's own id as origin. These must
+   * still be taken, not dropped as spoofs: otherwise a computer joining after this phone is never
+   * noticed until the phone reconnects. This is the exact shape such a relay sends (origin ==
+   * user_id == id).
+   */
+  @Test
+  fun takesClientJoinedAndLeftThatCarryTheRelayStampedOrigin() {
+    assertEquals(
+      Message.ClientJoined(Peer(226, Role.CONTROLS)),
+      NvdaProtocol.decode(
+        """{"type":"client_joined","user_id":226,"origin":226,"client":{"id":226,"connection_type":"master"}}"""
+      ),
+    )
+    assertEquals(
+      Message.ClientLeft(226),
+      NvdaProtocol.decode(
+        """{"type":"client_left","user_id":226,"origin":226,"client":{"id":226,"connection_type":"master"}}"""
+      ),
+    )
+  }
+
+  /** A client forging a join or leave for a different id (origin != client id) is still refused. */
+  @Test
+  fun rejectsClientJoinedOrLeftWhoseOriginDoesNotMatchTheClientId() {
+    assertEquals(
+      Message.Other("client_joined"),
+      NvdaProtocol.decode(
+        """{"type":"client_joined","user_id":7,"origin":3,"client":{"id":7,"connection_type":"master"}}"""
+      ),
+    )
+    assertEquals(
+      Message.Other("client_left"),
+      NvdaProtocol.decode("""{"type":"client_left","user_id":7,"origin":3}"""),
+    )
+  }
+
   @Test
   fun tellsServerErrorsFromRelayedOnes() {
     assertEquals(Message.Error("invalid_parameters", null), NvdaProtocol.decode("""{"type":"error","error":"invalid_parameters"}"""))
