@@ -401,6 +401,68 @@ class HoverlessWindowsTest {
     assertEquals(AccessibilityNodeInfoCompat.wrap(like), coverItemFor(frame))
   }
 
+  /**
+   * A TikTok feed page whose "Video" view has no label while the video plays (report 1239): the
+   * view, which can be long pressed, and the clickable frame with no label drawn over it.
+   */
+  private fun playingVideoPage(): Pair<AccessibilityNodeInfo, AccessibilityNodeInfo> {
+    val pager =
+      node(SCREEN).apply {
+        className = "androidx.viewpager.widget.ViewPager"
+        isScrollable = true
+        addAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
+      }
+    shadowOf(root).addChild(pager)
+    val page = node(SCREEN)
+    shadowOf(pager).addChild(page)
+    val video =
+      clickable(node(Rect(0, 0, 1080, 2250))).apply {
+        isLongClickable = true
+        addAction(AccessibilityNodeInfo.ACTION_LONG_CLICK)
+      }
+    val frame = clickable(node(Rect(0, 0, 1080, 2250)))
+    shadowOf(page).addChild(video)
+    shadowOf(page).addChild(frame)
+    return video to frame
+  }
+
+  @Test
+  fun silentFrameOverAVideoWithNoLabel_focusesTheVideoThatCanBeLongPressed() {
+    val (video, frame) = playingVideoPage()
+    HoverlessWindows.onTouchExplorationRequested(400f, 600f)
+    assertEquals(AccessibilityNodeInfoCompat.wrap(video), coverItemFor(frame))
+  }
+
+  @Test
+  fun silentFrameOverAVideoWithNoLabel_aFrameThatCanBeLongPressedIsLeftAlone() {
+    val (_, frame) = playingVideoPage()
+    frame.isLongClickable = true
+    HoverlessWindows.onTouchExplorationRequested(400f, 600f)
+    assertNull(coverItemFor(frame))
+  }
+
+  @Test
+  fun silentFrameOverAViewThatCanOnlyBeClicked_isLeftAlone() {
+    val (video, frame) = playingVideoPage()
+    video.isLongClickable = false
+    HoverlessWindows.onTouchExplorationRequested(400f, 600f)
+    assertNull(coverItemFor(frame))
+  }
+
+  @Test
+  fun silentFrameOverAPressableLayerOutsideAPager_isLeftAlone() {
+    val layer =
+      clickable(node(SCREEN)).apply {
+        isLongClickable = true
+        addAction(AccessibilityNodeInfo.ACTION_LONG_CLICK)
+      }
+    val frame = clickable(node(SCREEN))
+    shadowOf(root).addChild(layer)
+    shadowOf(root).addChild(frame)
+    HoverlessWindows.onTouchExplorationRequested(400f, 600f)
+    assertNull(coverItemFor(frame))
+  }
+
   @Test
   fun silentLayer_needsAPagerAroundCoverAndItem() {
     val card = clickable(node(Rect(0, 400, 1080, 1400))).apply { contentDescription = "Card" }
