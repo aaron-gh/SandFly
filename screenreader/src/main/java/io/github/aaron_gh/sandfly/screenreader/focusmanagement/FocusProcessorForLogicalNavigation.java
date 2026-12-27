@@ -4716,9 +4716,28 @@ public class FocusProcessorForLogicalNavigation {
     if (webContainer == null) {
       return NavigationResult.create(NavigationResult.Type.EMPTY);
     }
+    AccessibilityNodeInfoCompat start = webContainer;
+    if (TraversalStrategyUtils.getLogicalDirection(
+            navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service))
+        == TraversalStrategy.SEARCH_FOCUS_FORWARD) {
+      // The page's own nodes follow the WebView in the window's order, so forward from the WebView
+      // finds the page again: an app's WebView last in its window would never reach the wrap.
+      @Nullable
+      AccessibilityNodeInfoCompat last =
+          traversalStrategy.focusFirst(webContainer, TraversalStrategy.SEARCH_FOCUS_BACKWARD);
+      if (last != null) {
+        start = last;
+      }
+    }
+    @Nullable
     AccessibilityNodeInfoCompat target =
         TraversalStrategyUtils.searchFocus(
-            traversalStrategy, webContainer, navigationAction.searchDirection, nodeFilter);
+            traversalStrategy, start, navigationAction.searchDirection, nodeFilter);
+    if (target != null && AccessibilityNodeInfoUtils.hasAncestor(target, webContainer)) {
+      LogUtils.d(TAG, "Page exit found the page again: %s", target);
+      target = null;
+    }
+    LogUtils.d(TAG, "Page exit from %s: %s", start, target);
     return NavigationResult.create(target);
   }
 
