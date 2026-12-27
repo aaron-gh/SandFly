@@ -91,9 +91,28 @@ object BrowseBuffers {
   /** How long each window's page took to read last, which spaces out reads of large pages. */
   private val readTimes = HashMap<Int, Long>()
 
-  /** The move that waits for the whole page in [pendingWindow] to be read, past its start. */
-  private var pendingMove: Runnable? = null
+  /** A move that waits for more of a page to be read than its start. */
+  fun interface PendingMove {
+    /** Runs the move; [lastChance] once the read has ended, when it waits no more. */
+    fun run(lastChance: Boolean)
+  }
+
+  /** The moves, in order, that wait for more of the page in [pendingWindow] to be read. */
+  private val pendingMoves = ArrayList<PendingMove>()
   private var pendingWindow = -1
+
+  /** Whether waiting moves are running, whose own focus changes keep the rest waiting. */
+  private var runningPendingMoves = false
+
+  /** How often a read in progress gives waiting moves the items read so far. */
+  private const val READ_PROGRESS_MS = 200L
+
+  /**
+   * Items that SandFly focused, whose focus events have not come yet. A late event for one of them
+   * leaves browse mode's position at the item focused since.
+   */
+  private val focusEventsDue = LinkedHashSet<AccessibilityNodeInfoCompat>()
+  private const val MAX_FOCUS_EVENTS_DUE = 8
 
   /**
    * The page item that browse mode focused last, by a move or a touch, until focus goes to
@@ -117,6 +136,9 @@ object BrowseBuffers {
   @JvmStatic
   fun onFocusSet(node: AccessibilityNodeInfoCompat, byTouch: Boolean) {
     dropPendingMove()
+    focusEventsDue.remove(node)
+    focusEventsDue.add(node)
+    if (focusEventsDue.size > MAX_FOCUS_EVENTS_DUE) focusEventsDue.remove(focusEventsDue.first())
     val buffer = buffers[node.windowId]
     if (buffer == null || buffer.size == 0) {
       focusedItem = null
@@ -128,6 +150,17 @@ object BrowseBuffers {
     // Gecko shows no item that gets focus: its page scrolls to it, as for a list's or a place
     // marker's item. A touched item is on screen already.
     if (!byTouch && BrowseRoles.isGecko(node)) GeckoScroll.show(node, buffer.root)
+  }
+
+  /**
+   * Whether a focus event for [node] comes late: for an item that SandFly focused before the item
+   * it focused since, as when the page reports a move's focus after the next move.
+   */
+  @JvmStatic
+  fun isLateFocusEvent(node: AccessibilityNodeInfoCompat): Boolean {
+    if (!focusEventsDue.remove(node)) return false
+    val current = focusedItem ?: return false
+    return itemFor(node) != current
   }
 
   /** Whether [node] is an item of a page's browse buffer itself, not only inside one. */
@@ -704,8 +737,9 @@ object BrowseBuffers {
    * so far. A later move, or focus set by anything else, drops it.
    */
   @JvmStatic
-  fun afterWholeRead(windowId: Int, move: Runnable) {
-    pendingMove = move
+  fun afterWholeRead(windowId: Int, move: PendingMove) {
+    if (pendingWindow != windowId) pendingMoves.clear()
+    pendingMoves.add(move)
     pendingWindow = windowId
     if (windowId !in reading) {
       reading.add(windowId)
@@ -713,11 +747,54 @@ object BrowseBuffers {
     }
   }
 
-  /** Drops the move waiting for a page's read, as when focus moves some other way. */
+  /** Whether moves wait for more of a page to be read. */
+  @JvmStatic
+  fun hasPendingMoves(): Boolean = pendingMoves.isNotEmpty()
+
+  /**
+   * Drops the moves waiting for a page's read, as when focus moves some other way or a different
+   * move comes. Not while they run.
+   */
   @JvmStatic
   fun dropPendingMove() {
-    pendingMove = null
+    if (runningPendingMoves) return
+    pendingMoves.clear()
     pendingWindow = -1
+  }
+
+  /**
+   * Runs the moves waiting in window [windowId], in order, until one waits again for more of the
+   * page, which the moves after it then wait behind.
+   */
+  private fun runPendingMoves(windowId: Int, lastChance: Boolean) {
+    if (pendingWindow != windowId || pendingMoves.isEmpty()) return
+    val moves = ArrayList(pendingMoves)
+    pendingMoves.clear()
+    pendingWindow = -1
+    runningPendingMoves = true
+    try {
+      for ((i, move) in moves.withIndex()) {
+        move.run(lastChance)
+        if (pendingMoves.isNotEmpty()) {
+          pendingMoves.addAll(moves.subList(i + 1, moves.size))
+          break
+        }
+      }
+    } finally {
+      runningPendingMoves = false
+    }
+  }
+
+  /**
+   * Gives the moves waiting in window [windowId] the [items] read so far of [page], while its read
+   * goes on: those whose item is read go on at once.
+   */
+  private fun onReadProgress(windowId: Int, page: AccessibilityNodeInfoCompat, items: List<BrowseItem>) {
+    if (pendingWindow != windowId || pendingMoves.isEmpty()) return
+    val current = buffers[windowId] ?: return
+    if (current.complete || current.root != page || items.size <= current.size) return
+    buffers[windowId] = BrowseBuffer(page, items, complete = false)
+    runPendingMoves(windowId, lastChance = false)
   }
 
   private fun startRead(windowId: Int) {
@@ -734,7 +811,14 @@ object BrowseBuffers {
       val builder =
         try {
           clearCacheOfGeckoPage(page)
-          if (page.refresh()) Builder(deadline = Long.MAX_VALUE).also { it.children(page, 0, listOf(page), false) } else null
+          if (page.refresh()) {
+            Builder(deadline = Long.MAX_VALUE) { items ->
+                mainHandler.post { onReadProgress(windowId, page, items) }
+              }
+              .also { it.children(page, 0, listOf(page), false) }
+          } else {
+            null
+          }
         } catch (e: RuntimeException) {
           LogUtils.w(TAG, "Could not read the page: %s", e)
           null
@@ -760,17 +844,16 @@ object BrowseBuffers {
       // The page is gone: the next move or touch finds what is there now.
       buffers.remove(windowId)
       stale.remove(windowId)
-      if (pendingWindow == windowId) dropPendingMove()
+      if (pendingWindow == windowId) {
+        pendingMoves.clear()
+        pendingWindow = -1
+      }
       return
     }
     val buffer = BrowseBuffer(page, items, complete)
     buffers[windowId] = buffer
-    if (pendingWindow == windowId) {
-      // The move past the part read before goes on, by the whole page.
-      val move = pendingMove
-      dropPendingMove()
-      move?.run()
-    }
+    // The moves past the part read before go on, by the whole page.
+    runPendingMoves(windowId, lastChance = true)
     noteSelectedOption(windowId, buffer)
     LogUtils.d(TAG, "Page read again: %d items%s", items.size, if (complete) "" else ", not all")
     dump(items)
@@ -799,7 +882,9 @@ object BrowseBuffers {
     changes.clear()
     readTimes.clear()
     visitedTargets.clear()
-    dropPendingMove()
+    focusEventsDue.clear()
+    pendingMoves.clear()
+    pendingWindow = -1
     mainHandler.removeCallbacksAndMessages(null)
   }
 
@@ -878,9 +963,14 @@ object BrowseBuffers {
   private const val MAX_LINE_RUNS = 40
 
   /** Reads a page's nodes into items, until [deadline] in uptime milliseconds. */
-  private class Builder(private val deadline: Long) {
+  private class Builder(
+    private val deadline: Long,
+    /** Given copies of the items read so far, every [READ_PROGRESS_MS], on the reading thread. */
+    private val onProgress: ((List<BrowseItem>) -> Unit)? = null,
+  ) {
     val items = ArrayList<BrowseItem>()
     var reads = 0
+    private var lastProgress = SystemClock.uptimeMillis()
 
     /** Whether the read stopped before the end of the page, at [MAX_NODES] or [deadline]. */
     var stopped = false
@@ -1065,6 +1155,12 @@ object BrowseBuffers {
       val bounds = Rect()
       node.getBoundsInScreen(bounds)
       items.add(BrowseItem(node, bounds, ancestors, node.isVisibleToUser && !bounds.isEmpty, text))
+      val progress = onProgress ?: return
+      val now = SystemClock.uptimeMillis()
+      if (now - lastProgress >= READ_PROGRESS_MS) {
+        lastProgress = now
+        progress(ArrayList(items))
+      }
     }
   }
 

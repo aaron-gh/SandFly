@@ -4534,6 +4534,10 @@ public class FocusProcessorForLogicalNavigation {
             || navigationAction.searchDirection == TraversalStrategy.SEARCH_FOCUS_UNKNOWN)) {
       return false;
     }
+    if (BrowseBuffers.hasPendingMoves() && !isSameMove(navigationAction, waitingBrowseMove)) {
+      // Another move, such as one back, replaces the moves waiting for more of the page.
+      BrowseBuffers.dropPendingMove();
+    }
     @Nullable BrowseBuffer buffer = BrowseBuffers.bufferFor(currentFocus);
     if (buffer == null || buffer.getSize() == 0) {
       return false;
@@ -4590,11 +4594,13 @@ public class FocusProcessorForLogicalNavigation {
       // Only the start of the page is read yet: the move goes on once the rest is read.
       LogUtils.d(TAG, "Browse buffer: no item there in the part read yet; waiting for the rest");
       final AccessibilityNodeInfoCompat pivot = currentFocus;
+      waitingBrowseMove = navigationAction;
       BrowseBuffers.afterWholeRead(
           buffer.getRoot().getWindowId(),
-          () -> {
-            // A page too large to read whole ends where its read ended.
-            movingAfterWholeRead = true;
+          lastChance -> {
+            // Goes on as more of the page is read; a page too large to read whole ends where its
+            // read ended. Each waiting move goes on from where the one before it went.
+            movingAfterWholeRead = lastChance;
             try {
               navigateInBrowseBuffer(pivot, navigationAction, eventId);
             } finally {
@@ -4658,6 +4664,17 @@ public class FocusProcessorForLogicalNavigation {
 
   // Whether a browse buffer move is being tried again after the page was read again.
   private boolean retryingBrowseMove;
+
+  // The kind of move that waits for more of a page to be read, while one does.
+  private @Nullable NavigationAction waitingBrowseMove;
+
+  /** Whether {@code a} and {@code b} move the same way: same action, target and direction. */
+  private static boolean isSameMove(NavigationAction a, @Nullable NavigationAction b) {
+    return b != null
+        && a.actionType == b.actionType
+        && a.targetType == b.targetType
+        && a.searchDirection == b.searchDirection;
+  }
 
   // Whether a browse buffer move goes on after waiting for the whole page to be read.
   private boolean movingAfterWholeRead;

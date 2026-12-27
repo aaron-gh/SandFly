@@ -614,6 +614,11 @@ public class AccessibilityFocusInterpreter
     if (item == null) {
       return false;
     }
+    if (item.equals(BrowseBuffers.getFocusedItem())) {
+      // Browse mode is on it already, as after an earlier event of the same scroll: the next swipe
+      // goes on from it, and it is not read again.
+      return true;
+    }
     LogUtils.d(TAG, "Browse buffer item in view after the scroll: %s", item);
     pipelineInterpretations.input(
         interpretation.eventId(),
