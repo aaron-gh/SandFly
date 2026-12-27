@@ -1777,6 +1777,9 @@ public class TouchInteractionMonitor
       return false;
     }
     LogUtils.d(LOG_TAG, "holdFocusedItemDown");
+    ReportNotes.activation.add("Hold keys: Android's long press and drag at the focus");
+    // Android can leave this delegation as it does a double tap and hold's.
+    longPressDelegated = true;
     controller.performLongClickAndStartDrag();
     return true;
   }
@@ -1894,8 +1897,8 @@ public class TouchInteractionMonitor
   }
 
   /**
-   * Hands the rest of a double-tap-and-hold touch back to the app after Android left the delegation
-   * it started for the long press.
+   * Hands the rest of a double-tap-and-hold touch, or of a key held down with Hold keys, back to the
+   * app after Android left the delegation it started for the long press.
    *
    * <p>When the long press starts from touch exploration, Android sends the end of touch
    * exploration after it has started delegating, and that end moves its touch state to touch
@@ -1907,11 +1910,11 @@ public class TouchInteractionMonitor
    */
   private void delegateLongPressAgain() {
     if (!fingerDown) {
-      ReportNotes.activation.add("Double-tap and hold: Android left the delegation after the lift");
+      ReportNotes.activation.add("Long press: Android left the delegation after the lift");
       return;
     }
     ReportNotes.activation.add(
-        "Double-tap and hold: Android left the delegation during the hold, delegating again");
+        "Long press: Android left the delegation during the hold, delegating again");
     requestDelegating("longPressDelegationLeft");
   }
 

@@ -317,6 +317,16 @@ public class SpellChecker {
     @Nullable List<Misspelling> check(CharSequence text);
 
     /**
+     * As {@link #check(CharSequence)}, where no language is chosen and the keyboard in use is in
+     * {@code keyboardLanguage}, such as the braille keyboard's table language, or null where it has
+     * none. The check is in that language, or null where it can't be.
+     */
+    default @Nullable List<Misspelling> check(
+        CharSequence text, @Nullable Locale keyboardLanguage) {
+      return check(text);
+    }
+
+    /**
      * The language chosen for spell checking, used by Android's spell checker in place of the
      * keyboard's, or null for the keyboard's.
      */
@@ -342,9 +352,11 @@ public class SpellChecker {
     if (checker == null || Looper.myLooper() != Looper.getMainLooper()) {
       return null;
     }
+    @Nullable Locale chosen = chosenLanguage();
+    @Nullable Locale keyboard = chosen == null ? keyboardLocale(context) : null;
     @Nullable List<Misspelling> found;
     try {
-      found = checker.check(text);
+      found = checker.check(text, keyboard);
     } catch (RuntimeException e) {
       LogUtils.e(TAG, "Local spell check failed: %s", e);
       return null;
@@ -368,10 +380,11 @@ public class SpellChecker {
               new MisspellingSpan(context, misspelling)));
     }
     SuggestionSpan[] appSpans = spanned.getSpans(0, spanned.length(), SuggestionSpan.class);
-    boolean languageChosen = chosenLanguage() != null;
+    boolean appMarksLeftOut =
+        leavesOutAppMarks(chosen != null ? chosen : keyboard, chosen != null, systemLocale());
     List<SpellingSuggestion> fromApp = new ArrayList<>();
     for (SuggestionSpan span : appSpans) {
-      if (isAppSpanKept(span, languageChosen)) {
+      if (isAppSpanKept(span, appMarksLeftOut)) {
         fromApp.add(createSpellingSuggestion(spanned, span));
       }
     }

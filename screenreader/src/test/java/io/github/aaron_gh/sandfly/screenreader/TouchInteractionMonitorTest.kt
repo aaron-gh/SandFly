@@ -1864,6 +1864,23 @@ class TouchInteractionMonitorTest {
   }
 
   @Test
+  fun heldKeyDelegationLeftDuringTheHoldIsDelegatedAgain() {
+    ReportNotes.activation.clear()
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    stateChangeAt(STATE_TOUCH_EXPLORING, 17)
+    // Hold keys presses the key down at the touch and hold delay.
+    var held = false
+    main.postAtTime({ held = monitor.holdFocusedItemDown() }, start + 1000)
+    stateChangeAt(STATE_DELEGATING, 1007)
+    stateChangeAt(STATE_TOUCH_INTERACTING, 1009)
+    runUntil(1100)
+
+    assertEquals(true, held)
+    assertEquals(true, ReportNotes.activation.read()?.contains("during the hold, delegating again"))
+  }
+
+  @Test
   fun gestureWhileAndroidHasLeftTheLongPressDelegationIsDropped() {
     doubleTapAndHoldFromTouchExploration(downAtMs = 0, holdAtMs = 500, leftAtMs = 516)
     // The finger still holds the long press; SandFly has asked to delegate again.
