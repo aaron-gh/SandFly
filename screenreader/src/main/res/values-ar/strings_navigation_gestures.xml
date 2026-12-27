@@ -27,8 +27,8 @@
   <string name="shortcut_next_radio">زر الاختيار التالي</string>
   <string name="shortcut_previous_edit_field">حقل التعديل السابق</string>
   <string name="shortcut_next_edit_field">حقل التعديل التالي</string>
-  <string name="shortcut_previous_combobox">مربّع تحرير وسرد السابق</string>
-  <string name="shortcut_next_combobox">مربّع تحرير وسرد التالي</string>
+  <string name="shortcut_previous_combobox">مربّع التحرير والسرد السابق</string>
+  <string name="shortcut_next_combobox">مربّع التحرير والسرد التالي</string>
   <string name="shortcut_previous_focusable_item">العنصر السابق القابل للتركيز</string>
   <string name="shortcut_next_focusable_item">العنصر التالي القابل للتركيز</string>
   <string name="shortcut_previous_graphic">الرسم السابق</string>

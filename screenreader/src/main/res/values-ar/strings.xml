@@ -3881,7 +3881,7 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> إدخال</item>
         <item quantity="two"><xliff:g id="count" example="12">%d</xliff:g> إدخالان</item>
         <item quantity="few"><xliff:g id="count" example="12">%d</xliff:g> إدخالات</item>
-        <item quantity="many"><xliff:g id="count" example="12">%d</xliff:g> إدخال</item>
+        <item quantity="many"><xliff:g id="count" example="12">%d</xliff:g> إدخالًا</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> إدخال</item>
     </plurals>
     <string name="battery_level_at_chosen_levels">عند المستويات المختارة</string>
@@ -3891,11 +3891,11 @@
     <string name="title_pref_announce_browse_mode">الإعلان عن تفعيل «وضع التصفّح» أو إيقافه</string>
     <string name="title_pref_screen_off_announcement">الشاشة متوقفة</string>
     <string name="title_pref_unlock_announcement">تم فتح قفل الجهاز</string>
-    <string name="permission_keyboard_input_label">أخذ المفاتيح من SandFly</string>
-    <string name="permission_keyboard_input_description">يسمح للتطبيق بأخذ المفاتيح من SandFly، حتى عندما لا يكون في المقدمة. يمكنك إيقاف ذلك للتطبيق في إعدادات SandFly.</string>
+    <string name="permission_keyboard_input_label">تلقي ضغطات المفاتيح من SandFly</string>
+    <string name="permission_keyboard_input_description">يسمح للتطبيق بتلقي ضغطات المفاتيح من SandFly، حتى عندما لا يكون في المقدمة. يمكنك إيقاف ذلك لهذا التطبيق في إعدادات SandFly.</string>
     <string name="permission_braille_display_access_label">استخدام جهاز العرض بلغة برايل من خلال SandFly</string>
-    <string name="permission_braille_display_access_description">يسمح للتطبيق بطلب استخدام جهاز العرض بلغة برايل المتصل به SandFly. يطلب SandFly موافقتك قبل أن يتمكّن التطبيق من استخدامه.</string>
-    <string name="title_pref_latex_as_math">قراءة LaTeX كمعادلات رياضية</string>
+    <string name="permission_braille_display_access_description">يسمح للتطبيق بطلب استخدام جهاز العرض بلغة برايل المتصل بـ SandFly. يطلب SandFly موافقتك قبل أن يتمكّن التطبيق من استخدامه.</string>
+    <string name="title_pref_latex_as_math">قراءة LaTeX كصيغ رياضية</string>
     <string name="title_pref_actions_available">الإجراءات متاحة</string>
     <string name="title_pref_speak_insertion_point">نطق موضع الإدراج</string>
     <string name="template_insertion_point_before">موضع الإدراج قبل <xliff:g id="text" example="world">%1$s</xliff:g></string>
@@ -3927,8 +3927,8 @@
     <string name="title_pref_time_text_after">النص بعد الوقت</string>
     <string name="percent_slider_invalid">أدخِل رقمًا من <xliff:g id="min" example="1">%1$d</xliff:g> إلى <xliff:g id="max" example="200">%2$d</xliff:g></string>
     <string name="vibration_type_heavy_click">نقرة قوية</string>
-    <string name="title_pref_speaker_devices_change">تغيير جهاز الإخراج مع هذه الأجهزة</string>
-    <string name="title_pref_speaker_devices_output">جهاز الإخراج مع هذه الأجهزة</string>
+    <string name="title_pref_speaker_devices_change">تغيير جهاز إخراج الصوت عند اتصال هذه الأجهزة</string>
+    <string name="title_pref_speaker_devices_output">جهاز إخراج الصوت لهذه الأجهزة</string>
     <string name="title_pref_save_descriptions">حفظ الأوصاف</string>
     <string name="title_pref_delete_saved_descriptions">حذف الأوصاف المحفوظة</string>
     <string name="delete_saved_descriptions_confirm">هل تريد حذف جميع الأوصاف المحفوظة؟</string>
@@ -3955,8 +3955,8 @@
     <string name="edge_menu_top_half">النصف العلوي</string>
     <string name="edge_menu_bottom_half">النصف السفلي</string>
     <string name="title_pref_bluetooth_keep_awake">إبقاء أجهزة البلوتوث نشطة</string>
-    <string name="title_pref_bluetooth_keep_awake_noise">مستوى ضوضاء الإبقاء نشطًا</string>
-    <string name="title_pref_volume_keys_ignored_apps">تجاهل مفاتيح مستوى الصوت في التطبيقات</string>
+    <string name="title_pref_bluetooth_keep_awake_noise">مستوى الصوت لإبقاء الجهاز نشطًا</string>
+    <string name="title_pref_volume_keys_ignored_apps">تطبيقات تُتجاهَل فيها مفاتيح مستوى الصوت</string>
     <string name="title_pref_volume_up_long_press_touching">الضغط مع الاستمرار على زر رفع مستوى الصوت أثناء لمس الشاشة</string>
     <string name="title_pref_volume_down_long_press_touching">الضغط مع الاستمرار على زر خفض مستوى الصوت أثناء لمس الشاشة</string>
     <string name="title_pref_volume_up_down_together">زرا رفع مستوى الصوت وخفضه معًا</string>
