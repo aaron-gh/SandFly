@@ -283,6 +283,9 @@ public class GestureController {
   private final AccessibilityFocusInterpreter accessibilityFocusInterpreter;
   // The item that Copy and Add to clipboard use instead of the focused one, while a menu item runs.
   private @Nullable AccessibilityNodeInfoCompat copyTarget;
+  // While a command typed in braille runs, the commands it runs in turn, such as the command a
+  // reading control's Activate runs, run over input overlays as it does.
+  private boolean runningBrailleCommand;
   private final GestureShortcutMapping gestureShortcutMapping;
   private final SandFlyAnalytics analytics;
   private final VolumeMonitor volumeMonitor;
@@ -496,7 +499,10 @@ public class GestureController {
         : ProHooks.interceptCommand(action)) {
       return;
     }
-    if (isInputOverlayShown() && !runsOverInputOverlay(action) && !runsOverBrailleKeyboard(action)) {
+    if (!runningBrailleCommand
+        && isInputOverlayShown()
+        && !runsOverInputOverlay(action)
+        && !runsOverBrailleKeyboard(action)) {
       // A window would open over the braille keyboard, braille input or handwriting.
       LogUtils.d(LOG_TAG, "Not run over an input overlay: [%s]", action);
       pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete));
@@ -2773,7 +2779,13 @@ public class GestureController {
     @Override
     public void runCommand(String value) {
       // A command typed in braille runs even when it opens a window.
-      runAction(value, EVENT_ID_UNTRACKED);
+      boolean outer = runningBrailleCommand;
+      runningBrailleCommand = true;
+      try {
+        runAction(value, EVENT_ID_UNTRACKED);
+      } finally {
+        runningBrailleCommand = outer;
+      }
     }
 
     @Override

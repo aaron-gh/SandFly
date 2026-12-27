@@ -360,18 +360,25 @@ class MultitouchHandler {
     ImmutableList<PointF> heldPoints = getHeldPoints();
     if (!heldPoints.isEmpty()) {
       if (heldPoints.size() == getActivePoints().size()) {
+        // A finger that swiped before, while the same fingers were held, made its own gesture and
+        // doesn't count again, however soon the next swipe ends.
+        ImmutableList<PointerWithHistory> swiped =
+            getRecentlyInactivatedPointsHistory(eventTime).stream()
+                .filter(pointer -> !pointer.isSwipeDecided)
+                .collect(toImmutableList());
         Optional<Swipe> swipe =
-            createSwipe(
-                getLastRecentlyInactivatedPointsHistory(eventTime),
-                getRecentlyInactivatedPointsHistory(eventTime));
+            createSwipe(swiped.stream().findFirst(), swiped);
         BrailleImeLog.d(
             TAG, "swipe is present: " + (swipe.isPresent() ? swipe.get() : false));
         if (swipe.isPresent()) {
+          for (PointerWithHistory pointer : swiped) {
+            pointer.isSwipeDecided = true;
+          }
           MultitouchResult result =
               MultitouchResult.createHoldAndDotSwipe(
                   getActivePoints(),
                   swipe.get(),
-                  getRecentlyInactivatedInitialPoints(eventTime));
+                  swiped.stream().map(pointer -> pointer.pointInitial).collect(toImmutableList()));
           isProcessed = multitouchResultListener.detect(Optional.of(result));
           BrailleImeLog.d(TAG, "hold and swipe result: " + isProcessed);
           handler.removeCallbacksAndMessages(null);
@@ -759,6 +766,8 @@ class MultitouchHandler {
     long momentMadeInactive;
     final long momentMadeInitial;
     boolean isHoldInProgress;
+    // Whether the finger lifted as part of a hold-and-swipe gesture that was decided.
+    boolean isSwipeDecided;
 
     private PointerWithHistory(int pointerId, PointF pointInitial, long initialEventTime) {
       this.pointerId = pointerId;
