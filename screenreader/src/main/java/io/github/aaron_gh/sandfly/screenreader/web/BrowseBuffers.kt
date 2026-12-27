@@ -578,7 +578,7 @@ object BrowseBuffers {
           noPage[windowId] = SystemClock.uptimeMillis()
         } else if (windowId !in buffers) {
           noPage.remove(windowId)
-          LogUtils.d(TAG, "Page found in window %d", windowId)
+          LogUtils.d(TAG, "Page found in window %d: %s", windowId, page)
           // Read on the first touch or move there, as for a page known from its events.
           buffers[windowId] = BrowseBuffer(page, emptyList())
           stale.add(windowId)
