@@ -47,4 +47,20 @@ class MediaRecorderMonitorTest {
   fun recordingWhatThePhonePlaysDoesNotCount() {
     assertFalse(MediaRecorderMonitor.recordsMicrophone(AudioSource.REMOTE_SUBMIX, false))
   }
+
+  @Test
+  fun aMicrophoneRecordingCountsOutsideCalls() {
+    assertTrue(MediaRecorderMonitor.recordsMicrophoneOutsideCall(AudioSource.MIC, false))
+    assertTrue(
+      MediaRecorderMonitor.recordsMicrophoneOutsideCall(AudioSource.VOICE_RECOGNITION, false)
+    )
+  }
+
+  @Test
+  fun aCallDoesNotCountOutsideCalls() {
+    assertFalse(
+      MediaRecorderMonitor.recordsMicrophoneOutsideCall(AudioSource.VOICE_COMMUNICATION, false)
+    )
+    assertFalse(MediaRecorderMonitor.recordsMicrophoneOutsideCall(AudioSource.MIC, true))
+  }
 }
