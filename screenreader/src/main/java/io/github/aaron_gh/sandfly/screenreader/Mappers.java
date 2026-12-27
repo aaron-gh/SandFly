@@ -314,7 +314,8 @@ public final class Mappers {
           Feedback.part().setFocus(Feedback.focus(targetedNode, focusActionInfo).build()).build());
     } else if (interpretation instanceof Interpretation.ManualScroll) {
       Feedback.Part.Builder focusBuilder =
-          FocusFeedbackMapper.onNodeManuallyScrolled(variables, depth, focusFinder);
+          FocusFeedbackMapper.onNodeManuallyScrolled(
+              variables, depth, focusFinder, context.getPackageName());
       if (focusBuilder == null) {
         LogDepth.log(LOG_TAG, depth, "Return, Manual scroll event cannot map to a feedback");
         return null;
