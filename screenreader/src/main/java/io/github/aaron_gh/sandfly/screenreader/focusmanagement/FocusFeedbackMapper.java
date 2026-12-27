@@ -53,6 +53,7 @@ import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 import io.github.aaron_gh.sandfly.utils.LogDepth;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy;
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SearchDirectionOrUnknown;
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategyUtils;
@@ -273,9 +274,12 @@ public class FocusFeedbackMapper {
     return upDown && !sideways;
   }
 
-  /** Feedback-mapping function. */
+  /**
+   * Feedback-mapping function. {@code ownPackage} is the screen reader's package, whose windows are
+   * not read ahead; see {@link WindowNodePrefetcher#prefetch}.
+   */
   public static Part.@Nullable Builder onNodeManuallyScrolled(
-      Variables variables, int depth, FocusFinder focusFinder) {
+      Variables variables, int depth, FocusFinder focusFinder, String ownPackage) {
 
     LogDepth.logFunc(Mappers.LOG_TAG, ++depth, "onNodeManuallyScrolled");
 
@@ -298,6 +302,14 @@ public class FocusFeedbackMapper {
     @Nullable AccessibilityNodeInfoCompat scrolledNode = variables.source(depth); // Not owner.
     if (scrolledNode == null) {
       return null;
+    }
+
+    // The scroll cleared the scrolled node's subtree from Android's node cache, and the order
+    // below reads it again one node at a time: a launcher's pages took 350 to 440 ms on each page
+    // turn (#541). Read it on several threads first, as a swipe does before it builds its order.
+    // The order reads nothing below web content, which is read through its own actions.
+    if (!WebInterfaceUtils.supportsWebActions(scrolledNode)) {
+      WindowNodePrefetcher.prefetch(scrolledNode, ownPackage);
     }
 
     // Try to focus on the next/previous focusable node.
