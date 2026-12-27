@@ -670,7 +670,11 @@ public class TouchInteractionMonitor
     // Browse mode goes on from the item focused now, on the page or off it.
     @Nullable AccessibilityNodeInfoCompat focusedNow =
         nodeInfo == null ? null : AccessibilityNodeInfoCompat.wrap(nodeInfo);
-    if (focusedNow == null || !BrowseBuffers.isWeb(focusedNow)) {
+    if (focusedNow != null && focusedNow.equals(BrowseBuffers.getFocusedItem())) {
+      // The focus event of browse mode's own item keeps its place, also when the page has drawn the
+      // item again since, so that its node is on no page any more.
+      BrowseBuffers.isLateFocusEvent(focusedNow);
+    } else if (focusedNow == null || !BrowseBuffers.isWeb(focusedNow)) {
       BrowseBuffers.noteFocused(null);
     } else if (BrowseBuffers.isLateFocusEvent(focusedNow)) {
       // The event of a move before the last one, which the page reported late.
