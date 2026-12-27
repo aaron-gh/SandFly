@@ -150,6 +150,26 @@ class GuideMarkdownTest {
   }
 
   @Test
+  fun malayalamNotesAreNotes() {
+    val html =
+      render(
+        "01-a.md" to
+          """
+          ## ആരംഭിക്കുക {#getting-started}
+
+          കുറിപ്പ്: ഇതൊരു കുറിപ്പാണ്.
+
+          **കുറിപ്പ്:** ഇതും ഒരു കുറിപ്പാണ്.
+
+          സാധാരണ ഖണ്ഡിക.
+          """
+      )
+    assertTrue(html.contains("<p class=\"note\">കുറിപ്പ്: ഇതൊരു കുറിപ്പാണ്.</p>"))
+    assertTrue(html.contains("<p class=\"note\"><strong>കുറിപ്പ്:</strong> ഇതും ഒരു കുറിപ്പാണ്.</p>"))
+    assertTrue(html.contains("<p>സാധാരണ ഖണ്ഡിക.</p>"))
+  }
+
+  @Test
   fun includedDocumentsMoveDownALevelAndKeepTheirLinks() {
     val scripting =
       """
