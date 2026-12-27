@@ -213,6 +213,31 @@ object CallNotices {
     newest(notices, ownPackage) { if (isIncoming(it)) answerIntent(it) else null }
 
   /**
+   * For when an app's call rings and Telecom has no managed call, after [answerTarget] found none:
+   * the newest ongoing notification in the call category without call style, with two or more
+   * actions, none titled as a hang-up, leaving out those of [ownPackage]. Its last action is
+   * answered, unless one is titled as an answer. WhatsApp replaces its incoming call's notification
+   * with one like this while the device is locked.
+   */
+  @JvmStatic
+  fun ringingAnswerTarget(notices: List<CallNotice>, ownPackage: String): CallTarget? =
+    newest(notices, ownPackage) {
+      val titles = it.actionTitles
+      if (
+        it.callType != CALL_TYPE_UNKNOWN ||
+          !it.callCategory ||
+          !it.ongoing ||
+          it.hasHangUpIntent ||
+          titles.size < 2 ||
+          titleIndex(titles, HANG_UP_TITLES) != null
+      ) {
+        null
+      } else {
+        CallIntent.Action(titleIndex(titles, ANSWER_TITLES) ?: (titles.size - 1))
+      }
+    }
+
+  /**
    * The call among [notices] to end, leaving out those of [ownPackage]: the newest incoming call,
    * as Telecom ends a ringing call first, else the newest call in progress.
    */

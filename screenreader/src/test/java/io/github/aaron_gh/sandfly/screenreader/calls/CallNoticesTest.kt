@@ -125,6 +125,58 @@ class CallNoticesTest {
   }
 
   @Test
+  fun lockedWhatsAppCall_isAnsweredOnlyWhenRinging() {
+    // WhatsApp's incoming call notification while the device is locked: no call style, no
+    // full-screen intent, untitled actions.
+    val notice =
+      CallNotice(
+        key = "wa",
+        packageName = "com.whatsapp",
+        postTime = 1,
+        callCategory = true,
+        ongoing = true,
+        actionTitles = listOf("Odmítnout", "Přijmout"),
+      )
+    assertNull(CallNotices.answerTarget(listOf(notice), own))
+    assertEquals(
+      CallTarget("wa", CallIntent.Action(1)),
+      CallNotices.ringingAnswerTarget(listOf(notice), own),
+    )
+    assertEquals(
+      CallTarget("wa", CallIntent.Action(0)),
+      CallNotices.ringingAnswerTarget(
+        listOf(notice.copy(actionTitles = listOf("Answer", "Decline"))),
+        own,
+      ),
+    )
+  }
+
+  @Test
+  fun ringingAnswerTarget_leavesCallsInProgressAndOtherNotificationsAlone() {
+    val base =
+      CallNotice(
+        key = "c",
+        packageName = "com.example.voip",
+        postTime = 1,
+        callCategory = true,
+        ongoing = true,
+        actionTitles = listOf("Mute", "Hang up"),
+      )
+    assertNull(CallNotices.ringingAnswerTarget(listOf(base), own))
+    val untitled = base.copy(actionTitles = listOf("A", "B"))
+    assertNull(CallNotices.ringingAnswerTarget(listOf(untitled.copy(ongoing = false)), own))
+    assertNull(CallNotices.ringingAnswerTarget(listOf(untitled.copy(callCategory = false)), own))
+    assertNull(CallNotices.ringingAnswerTarget(listOf(untitled.copy(hasHangUpIntent = true)), own))
+    assertNull(
+      CallNotices.ringingAnswerTarget(listOf(untitled.copy(actionTitles = listOf("A"))), own)
+    )
+    assertNull(
+      CallNotices.ringingAnswerTarget(listOf(untitled.copy(callType = CALL_TYPE_ONGOING)), own)
+    )
+    assertNull(CallNotices.ringingAnswerTarget(listOf(untitled.copy(packageName = own)), own))
+  }
+
+  @Test
   fun ongoingCallWithoutCallStyle_hangsUpByTitle() {
     val notice =
       CallNotice(
