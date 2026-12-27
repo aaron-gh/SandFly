@@ -62,10 +62,17 @@ class DoubleTapTapsAppsTest {
   }
 
   @Test
-  fun clicksFirstOnlyForUnclickableItemsWithALabelledClick() {
-    assertTrue(DoubleTapTapsApps.clicksFirst(clickable = false, clickLabel = "Play"))
-    assertFalse(DoubleTapTapsApps.clicksFirst(clickable = true, clickLabel = "Play"))
-    assertFalse(DoubleTapTapsApps.clicksFirst(clickable = false, clickLabel = null))
-    assertFalse(DoubleTapTapsApps.clicksFirst(clickable = false, clickLabel = ""))
+  fun clicksFirstForUnclickableItemsWithALabelledClick() {
+    assertTrue(DoubleTapTapsApps.clicksFirst("other.app", clickable = false, clickLabel = "Play"))
+    assertFalse(DoubleTapTapsApps.clicksFirst("other.app", clickable = true, clickLabel = "Play"))
+    assertFalse(DoubleTapTapsApps.clicksFirst("other.app", clickable = false, clickLabel = null))
+    assertFalse(DoubleTapTapsApps.clicksFirst("other.app", clickable = false, clickLabel = ""))
+    assertFalse(DoubleTapTapsApps.clicksFirst(null, clickable = true, clickLabel = null))
+  }
+
+  @Test
+  fun clicksFirstForEveryItemInTelegramApps() {
+    assertTrue(DoubleTapTapsApps.clicksFirst("org.telegram.messenger.web", clickable = true, clickLabel = null))
+    assertTrue(DoubleTapTapsApps.clicksFirst("tw.nekomimi.nekogram", clickable = false, clickLabel = null))
   }
 }

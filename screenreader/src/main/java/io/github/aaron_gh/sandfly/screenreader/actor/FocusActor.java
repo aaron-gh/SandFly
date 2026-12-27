@@ -266,6 +266,7 @@ public class FocusActor implements UserInputEventListener {
     // A tap on a caption misses its button, which the caption's click reaches.
     if (CaptionButtons.buttonOf(target) == null
         && !DoubleTapTapsApps.clicksFirst(
+            target.getPackageName(),
             target.isClickable(),
             AccessibilityNodeInfoUtils.getActionLabelById(target, ACTION_CLICK.getId()))) {
       return touchFocus(focus, eventId) || clickNode(focus, eventId);
