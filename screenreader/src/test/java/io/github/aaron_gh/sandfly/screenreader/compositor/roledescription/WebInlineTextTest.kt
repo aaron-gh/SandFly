@@ -27,7 +27,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34])
 class WebInlineTextTest {
   private fun join(vararg texts: CharSequence) =
-    TreeNodesDescription.joinWebTexts(texts.toList()).toString()
+    TreeNodesDescription.joinWebTexts(texts.toList(), emptySet()).toString()
 
   @Test
   fun boldTextInASentence_isReadWithoutPauses() {
@@ -42,6 +42,23 @@ class WebInlineTextTest {
   @Test
   fun textsWithoutSpaceBetweenThem_areSeparated() {
     assertEquals("Bullet, List item", join("Bullet", "List item"))
+  }
+
+  @Test
+  fun textLevelElementsInAWord_areJoinedToIt() {
+    val h = StringBuilder("H")
+    val two = StringBuilder("2")
+    val o = StringBuilder("O")
+    val textLevel: Set<CharSequence> =
+      java.util.Collections.newSetFromMap(java.util.IdentityHashMap<CharSequence, Boolean>()).apply {
+        add(h)
+        add(two)
+        add(o)
+      }
+    assertEquals(
+      "Water is H2O",
+      TreeNodesDescription.joinWebTexts(listOf("Water is ", h, two, o), textLevel).toString(),
+    )
   }
 
   @Test

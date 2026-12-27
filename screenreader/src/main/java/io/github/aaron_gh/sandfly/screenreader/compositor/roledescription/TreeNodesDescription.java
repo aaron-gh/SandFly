@@ -40,6 +40,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.SystemBarCover;
 import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageContents;
 import io.github.aaron_gh.sandfly.screenreader.math.MathReading;
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
 import io.github.aaron_gh.sandfly.screenreader.web.BrowseRoles;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
@@ -50,7 +51,10 @@ import io.github.aaron_gh.sandfly.utils.TelegramReplyQuote;
 import io.github.aaron_gh.sandfly.utils.traversal.ReorderedChildrenIterator;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Provides tree nodes description.
@@ -123,6 +127,11 @@ public class TreeNodesDescription {
     if (node == null) {
       LogUtils.w(TAG, "aggregateNodeTreeDescription: node is null");
       return "";
+    }
+    // Browse mode reads the runs of text around a link with bold words in them as one item.
+    CharSequence lineOfRuns = BrowseBuffers.lineOfRuns(node);
+    if (lineOfRuns != null) {
+      return lineOfRuns;
     }
     int descriptionOrder = globalVariables.getDescriptionOrder();
     CharSequence treeDescription = treeDescriptionWithLabel(node, event, shouldIterateChildren);
@@ -326,6 +335,8 @@ public class TreeNodesDescription {
       return math;
     }
     int role = Role.getRole(node);
+    // The texts in joinList of children that are text or mark text within a line, such as bold.
+    Set<CharSequence> textLevel = Collections.newSetFromMap(new IdentityHashMap<>());
     List<CharSequence> joinList = new ArrayList<>();
     // Join the role description text.
     joinList.add(roleDescriptionExtractor.nodeRoleDescriptionText(node, event));
@@ -477,13 +488,23 @@ public class TreeNodesDescription {
                       || !TextUtils.isEmpty(AccessibilityNodeInfoUtils.getChromeRole(childNode)))) {
                 continue;
               }
-              // Join the tree description of child node.
+              // Join the tree description of child node. Text and the elements that mark text
+              // within a line of a web element, such as bold or a subscript, are words of the line,
+              // read without the role or capital letter marks Gecko's elements get.
+              boolean textLevelWebChild =
+                  isWebElement(node) && BrowseRoles.isTextLevel(childNode);
+              CharSequence webText = textLevelWebChild ? webTextOf(childNode, 0) : null;
               CharSequence description =
-                  getAppendedTreeDescription(
-                      childNode, event, shouldIterateChildren, shouldAppendChildNode);
+                  webText != null
+                      ? webText
+                      : getAppendedTreeDescription(
+                          childNode, event, shouldIterateChildren, shouldAppendChildNode);
               if (logString != null) {
                 logString.append(
                     String.format("\n        > appendChildNodeDescription= {%s}", description));
+              }
+              if (BrowseRoles.isTextLevel(childNode)) {
+                textLevel.add(description);
               }
               joinList.add(description);
             }
@@ -508,11 +529,13 @@ public class TreeNodesDescription {
         && role != Role.ROLE_PAGER
         && isNamedByChildren(node)) {
       RoleDescription roleDescription = roleDescriptionExtractor.getRoleDescription(node);
-      boolean web = !TextUtils.isEmpty(AccessibilityNodeInfoUtils.getChromeRole(node));
+      boolean web = isWebElement(node);
       CharSequence[] nameAndDescription =
           web
               // The texts of a web element are its name, read as one line.
-              ? new CharSequence[] {joinWebTexts(joinList.subList(1, joinList.size())), ""}
+              ? new CharSequence[] {
+                joinWebTexts(joinList.subList(1, joinList.size()), textLevel), ""
+              }
               : nameAndDescription(joinList.subList(1, joinList.size()), canSplitName(node));
       return RoleDescriptionExtractor.joinInOrder(
           globalVariables.getDescriptionOrder(),
@@ -524,8 +547,8 @@ public class TreeNodesDescription {
     }
 
     if (namelessControl == null) {
-      if (!TextUtils.isEmpty(AccessibilityNodeInfoUtils.getChromeRole(node))) {
-        return joinWebTexts(joinList);
+      if (isWebElement(node)) {
+        return joinWebTexts(joinList, textLevel);
       }
       return CompositorUtils.joinCharSequences(
           joinList, CompositorUtils.getSeparator(), PRUNE_EMPTY);
@@ -538,15 +561,57 @@ public class TreeNodesDescription {
   }
 
   /**
+   * The text of {@code node}, a web element that marks text within a line such as bold, and of
+   * the text inside it; null where something in it isn't text, such as an image, or is too deep.
+   */
+  private static @Nullable CharSequence webTextOf(AccessibilityNodeInfoCompat node, int depth) {
+    int count = node.getChildCount();
+    if (count == 0) {
+      CharSequence text = node.getText();
+      return TextUtils.isEmpty(text) ? null : text;
+    }
+    if (depth >= MAX_WEB_TEXT_DEPTH || count > MAX_WEB_TEXT_CHILDREN) {
+      return null;
+    }
+    SpannableStringBuilder text = new SpannableStringBuilder();
+    for (int i = 0; i < count; i++) {
+      AccessibilityNodeInfoCompat child = node.getChild(i);
+      if (child == null || !BrowseRoles.isTextLevel(child)) {
+        return null;
+      }
+      CharSequence childText = webTextOf(child, depth + 1);
+      if (childText == null) {
+        return null;
+      }
+      text.append(childText);
+    }
+    return text;
+  }
+
+  /** How deep the text inside an element such as bold is read. */
+  private static final int MAX_WEB_TEXT_DEPTH = 3;
+
+  /** Most children an element such as bold has to be read as text. */
+  private static final int MAX_WEB_TEXT_CHILDREN = 20;
+
+  /** Whether {@code node} is an element of a web page, in Chromium or in Gecko, as in Firefox. */
+  private static boolean isWebElement(AccessibilityNodeInfoCompat node) {
+    return !TextUtils.isEmpty(AccessibilityNodeInfoUtils.getChromeRole(node))
+        || BrowseRoles.isGecko(node);
+  }
+
+  /**
    * Joins {@code texts}, the descriptions of a web element and its children, as the words of one
    * line where they are, such as the words around bold text: two texts that already have the space
-   * between them, or whose second starts with closing punctuation, are joined without the
-   * separator.
+   * between them, whose second starts with closing punctuation, or that are both in {@code
+   * textLevel}, the texts of text and of elements such as bold or a subscript, are joined without
+   * the separator.
    */
   @VisibleForTesting
-  static CharSequence joinWebTexts(List<CharSequence> texts) {
+  static CharSequence joinWebTexts(List<CharSequence> texts, Set<CharSequence> textLevel) {
     String separator = CompositorUtils.getSeparator();
     SpannableStringBuilder builder = new SpannableStringBuilder();
+    @Nullable CharSequence previous = null;
     for (CharSequence text : texts) {
       if (TextUtils.isEmpty(text)) {
         continue;
@@ -557,13 +622,15 @@ public class TreeNodesDescription {
         boolean sameLine =
             Character.isWhitespace(last)
                 || Character.isWhitespace(first)
-                || CLOSING_PUNCTUATION.indexOf(first) >= 0;
+                || CLOSING_PUNCTUATION.indexOf(first) >= 0
+                || (textLevel.contains(previous) && textLevel.contains(text));
         if (!sameLine && separator != null) {
           // A separator of its own span, as CompositorUtils.joinCharSequences adds it.
           builder.append(SpannableUtils.wrapWithIdentifierSpan(separator));
         }
       }
       builder.append(text);
+      previous = text;
     }
     return builder;
   }
