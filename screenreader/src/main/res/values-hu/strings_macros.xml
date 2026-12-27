@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">Lista a képernyőn</string>
     <string name="macro_insert_value">Érték beszúrása</string>
     <string name="macro_value_clipboard">Vágólap</string>
+    <string name="macro_do_ask_ai">AI megkérdezése</string>
+    <string name="macro_add_folder">Mappa hozzáadása</string>
+    <string name="macro_folders">Mappák</string>
+    <string name="macro_folder">Mappa</string>
+    <string name="macro_no_folder">Nincs mappa</string>
+    <string name="macro_delete_folder">Mappa törlése</string>
+    <string name="macro_folder_menu_show_as">Menü megjelenítése</string>
+    <string name="macro_delete_folder_confirm">Törli a(z) <xliff:g id="name" example="Messages">%1$s</xliff:g> mappát? A makrói kikerülnek belőle.</string>
+    <string name="macro_silent_stop">Leállás bejelentés nélkül Nem található vagy Időtúllépés esetén</string>
+    <string name="macro_folders_full">Nincs hozzáadva: <xliff:g id="count" example="1000">%1$d</xliff:g> mappa van</string>
+    <string name="macro_folder_command">Makrómappa: <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Makrómappa: <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Futtatás audioeszköz csatlakozásakor</string>
+    <string name="macro_on_disconnect">Futtatás audioeszköz leválasztásakor</string>
+    <string name="macro_value_audio">Csatlakoztatott audioeszközök</string>
 </resources>

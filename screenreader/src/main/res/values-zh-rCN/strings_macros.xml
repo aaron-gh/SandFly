@@ -226,10 +226,25 @@
     <string name="macro_recording_notification">正在录制宏步骤：<xliff:g id="macro" example="Turn on Wi-Fi">%1$s</xliff:g></string>
     <string name="macro_recording_toast">正在录制。要停止，请运行“录制宏”或“停止宏”，或打开“正在录制宏步骤”通知。</string>
     <string name="macro_recorded">已录制的步骤</string>
-    <string name="macro_recorded_no_passwords">不会录制在密码字段中输入的文字。</string>
+    <string name="macro_recorded_no_passwords">不会录制在密码框中输入的文字。</string>
     <string name="macro_recorded_too_many">未添加。一个宏最多 <xliff:g id="count" example="200">%1$d</xliff:g> 个步骤。</string>
     <string name="macro_recorded_name">录制于 <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <string name="macro_list_on_screen">屏幕上的列表</string>
     <string name="macro_insert_value">插入值</string>
     <string name="macro_value_clipboard">剪贴板</string>
+    <string name="macro_do_ask_ai">询问 AI</string>
+    <string name="macro_add_folder">添加文件夹</string>
+    <string name="macro_folders">文件夹</string>
+    <string name="macro_folder">文件夹</string>
+    <string name="macro_no_folder">无文件夹</string>
+    <string name="macro_delete_folder">删除文件夹</string>
+    <string name="macro_folder_menu_show_as">菜单显示方式</string>
+    <string name="macro_delete_folder_confirm">删除文件夹 %1$s？其中的宏将移出该文件夹。</string>
+    <string name="macro_silent_stop">“未找到”或“超时”时静默停止</string>
+    <string name="macro_folders_full">未添加：已有 %1$d 个文件夹</string>
+    <string name="macro_folder_command">宏文件夹 %1$s</string>
+    <string name="macro_app_folder_command">宏文件夹 %1$s，%2$s</string>
+    <string name="macro_on_connect">音频设备连接时运行</string>
+    <string name="macro_on_disconnect">音频设备断开连接时运行</string>
+    <string name="macro_value_audio">已连接的音频设备</string>
 </resources>

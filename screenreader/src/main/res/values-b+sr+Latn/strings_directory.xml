@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">Sortiraj po</string>
+    <string name="directory_sort_name">Naziv, A do Š</string>
+    <string name="directory_sort_name_descending">Naziv, Š do A</string>
+    <string name="directory_sort_added">Najnovije dodato</string>
+    <string name="directory_sort_updated">Nedavno ažurirano</string>
+    <string name="directory_sort_rating">Najbolje ocenjeno</string>
+    <string name="directory_sort_downloads">Najviše preuzimanja</string>
+    <string name="directory_category">Kategorija</string>
+    <string name="directory_category_of">Kategorija za <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_category_all">Sve kategorije</string>
+    <string name="directory_category_none">Bez kategorije</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> stavka</item>
+        <item quantity="few"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> stavke</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> stavki</item>
+    </plurals>
+    <string name="directory_category_value">Kategorija: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">Izaberi kategoriju</string>
+    <string name="directory_no_categories">Nema kategorija</string>
+    <string name="directory_error_category">Ova kategorija nije dostupna za ovu vrstu stavke.</string>
+</resources>

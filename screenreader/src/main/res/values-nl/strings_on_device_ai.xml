@@ -72,4 +72,6 @@
     <string name="summary_pref_on_device_ai_ignore_memory_limits">Hiermee kun je een model kiezen dat meer geheugen nodig heeft dan deze telefoon, en dit laden zonder te controleren op vrij geheugen, om te testen wat er gebeurt als Android het stopt.</string>
     <string name="on_device_ai_not_enough_memory">Niet genoeg vrij geheugen voor %1$s. Sluit een paar apps of kies een kleiner model in de instellingen voor AI op het apparaat.</string>
     <string name="on_device_ai_stopped">%1$s is gestopt, waarschijnlijk omdat de telefoon geen geheugen meer had. Kies een kleiner model in de instellingen voor AI op het apparaat.</string>
+    <string name="on_device_ai_timed_out">%1$s deed er te lang over om te antwoorden. Probeer het opnieuw of stel een langere Tijdslimiet voor antwoorden in bij AI op het apparaat.</string>
+    <string name="on_device_ai_still_stopping">Het model op het apparaat is nog bezig het vorige antwoord te stoppen. Probeer het zo opnieuw.</string>
 </resources>

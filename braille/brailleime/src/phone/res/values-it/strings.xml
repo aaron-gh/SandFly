@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Non utilizzare</string>
   <string name="next_keyboard">Tastiera successiva</string>
   <string name="braille_tutorial_title">Tutorial tastiera braille</string>
-  <string name="tutorial_intro_description">Con la tastiera braille, puoi toccare lo schermo per inserire caratteri braille a 6 punti.\n\nStai usando il Braille inglese unificato. Per cambiare lingua di digitazione, vai alle impostazioni di SandFly.\n\nPer digitare in braille, devi tenere e utilizzare il telefono in modo diverso.</string>
+  <string name="tutorial_intro_description_phone">Con la tastiera braille, puoi toccare lo schermo per inserire caratteri braille a 6 punti.\n\nStai usando il Braille inglese unificato. Per cambiare lingua di digitazione, vai alle impostazioni di SandFly.\n\nPer digitare in braille, devi tenere e utilizzare il telefono in modo diverso.</string>
+  <string name="tutorial_intro_description_tablet">Con la tastiera braille, puoi toccare lo schermo per inserire il braille a 6 punti.\n\nStai utilizzando il Braille inglese unificato. Per cambiare la lingua di input, vai alle impostazioni SandFly.</string>
   <string name="next_step">Avanti</string>
   <string name="leave_keyboard">Esci dalla tastiera braille</string>
   <string name="hold_six_fingers_description">Non potrai usare i gesti standard di SandFly con la tastiera braille.\n\nPer iniziare, configura la posizione dei 6 punti braille per la digitazione.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Se inizi ora, non potrai utilizzare i gesti standard di SandFly. SandFly non è disponibile durante l\'utilizzo della tastiera braille.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Per prima cosa, gira il telefono in modo tale che lo schermo sia rivolto verso l\'esterno.\n\nQuindi ruota il telefono in posizione orizzontale. Afferra il telefono dai lati più corti. La mano destra dovrebbe tenere il lato con la porta USB. Appoggia le tre dita centrali sullo schermo e utilizza il mignolo e il pollice per reggere il telefono.\n\nQuando hai posizionato le dita in questo modo, tocca due volte lo schermo per continuare.\n\nPer uscire dalla tastiera braille, scorri verso il basso con 3 dita. In questo modo tornerai alla tastiera originale.</string>
   <string name="rotate_orientation_continue_announcement">Il tuo telefono è in posizione verticale. Per continuare, ruota in orizzontale il telefono in modo tale che il lato lungo sia in basso. Quindi gira lo schermo in modo tale che sia rivolto verso l\'esterno. Quando il telefono è posizionato correttamente, tocca due volte lo schermo per continuare.</string>
-  <string name="type_letter_a_announcement">Tieni lo schermo in modo tale che sia rivolto verso l\'esterno. Tieni il telefono con entrambe le mani afferrandolo per i lati più corti, in modo tale che le tre dita centrali di entrambe le mani possano toccare lo schermo.\n\nIl tuo dito indice sinistro deve essere posizionato sul punto 1. Ora tocca il punto 1 per digitare la lettera \"A\".</string>
+  <string name="type_letter_a_announcement_phone">Tieni lo schermo in modo tale che sia rivolto verso l\'esterno. Tieni il telefono con entrambe le mani afferrandolo per i lati più corti, in modo tale che le tre dita centrali di entrambe le mani possano toccare lo schermo.\n\nIl tuo dito indice sinistro deve essere posizionato sul punto 1. Ora tocca il punto 1 per digitare la lettera \"A\".</string>
+  <string name="type_letter_a_announcement_tablet">L\'indice sinistro dovrebbe trovarsi sul punto 1. Ora tocca il punto 1 per digitare la lettera \"A\".</string>
   <string name="type_letter_a_inactive_announcement">Tocca il punto 1 con il dito indice sinistro per digitare la lettera \"A\"</string>
   <string name="type_letter_inactive_announcement">Tocca %1$s per digitare la lettera %2$s</string>
   <string name="swipe_left_announcement">Per eliminare una lettera, scorri verso sinistra. Prova ora.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Nascondi tastiera. Generalmente, in questo modo la tastiera verrà nascosta. La tastiera braille rimarrà aperta perché il tutorial è ancora attivo.</string>
   <string name="swipe_down_3_fingers_announcement">Per passare all\'altra tastiera, scorri verso il basso con 3 dita. Prova ora.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Tastiera successiva. Generalmente, in questo modo passerai alla tastiera successiva. Questa volta stai ancora utilizzando la tastiera braille perché il tutorial è ancora attivo.</string>
-  <string name="swipe_up_3_fingers_announcement">Puoi anche digitare in modalità Da tavolo posizionando il telefono in orizzontale su un piano. Per terminare il tutorial, scorri verso l\'alto con 3 dita e cerca l\'opzione Termina tutorial</string>
-  <string name="open_context_menu_announcement">Il menu opzioni è aperto. Capovolgi di nuovo il telefono in modo che lo schermo sia rivolto verso di te e tienilo normalmente. Ora puoi utilizzare i gesti SandFly standard per navigare. Scorri verso destra per visualizzare altre opzioni.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Puoi anche digitare in modalità Da tavolo posizionando il telefono in orizzontale su un piano. Per terminare il tutorial, scorri verso l\'alto con 3 dita e cerca l\'opzione Termina tutorial</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Per terminare il tutorial, scorri verso l\'alto con 3 dita e trova l\'opzione Termina tutorial</string>
+  <string name="open_context_menu_announcement_phone">Il menu opzioni è aperto. Capovolgi di nuovo il telefono in modo che lo schermo sia rivolto verso di te e tienilo normalmente. Ora puoi utilizzare i gesti SandFly standard per navigare. Scorri verso destra per visualizzare altre opzioni.</string>
+  <string name="open_context_menu_announcement_tablet">Il menu delle opzioni è aperto. Ora puoi utilizzare i normali gesti SandFly per navigare. Scorri verso destra per visualizzare più opzioni.</string>
   <string name="hold_six_fingers_announcement">%s\nAppoggia il dispositivo in orizzontale su un piano. Dopodiché, tocca e tieni premuto lo schermo con le 3 dita centrali di ogni mano tenendole in una posizione comoda per la digitazione.</string>
   <string name="hold_six_fingers_inactive_announcement">Appoggia il dispositivo in orizzontale su un piano. Dopodiché, tocca e tieni premuto lo schermo con le 3 dita centrali di ogni mano tenendole in una posizione comoda per la digitazione.</string>
-  <string name="finish_tutorial_announcement">È visualizzata la tastiera braille. Gira il telefono in modo tale che lo schermo sia rivolto verso l\'esterno. Gira il telefono in orizzontale e inizia a digitare.</string>
+  <string name="finish_tutorial_announcement_phone">È visualizzata la tastiera braille. Gira il telefono in modo tale che lo schermo sia rivolto verso l\'esterno. Gira il telefono in orizzontale e inizia a digitare.</string>
+  <string name="finish_tutorial_announcement_tablet">Tastiera braille visualizzata.</string>
   <string name="perform_hide_keyboard_announcement">Nascondi la tastiera</string>
   <string name="perform_switch_keyboard_announcement">Cambia tastiera</string>
   <string name="perform_submit_text_announcement">Invia testo</string>
@@ -264,4 +269,13 @@
         <item quantity="other">%d suggerimenti di completamento automatico</item>
         <item quantity="many">%d suggerimenti di completamento automatico</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Suggerimenti di parole</string>
+    <string name="title_pref_braille_next_word_suggestions">Suggerimenti della parola successiva</string>
+    <string name="title_pref_ignored_edges">Bordi ignorati</string>
+    <string name="title_pref_ignored_edge_top">Bordo superiore</string>
+    <string name="title_pref_ignored_edge_bottom">Bordo inferiore</string>
+    <string name="title_pref_ignored_edge_left">Bordo sinistro</string>
+    <string name="title_pref_ignored_edge_right">Bordo destro</string>
+    <string name="value_ignored_edge_off">Disattivato</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

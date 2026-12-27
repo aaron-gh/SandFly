@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Frottements</string>
     <string name="gesture_trainer_try_gesture">Essayer le geste</string>
     <string name="gesture_trainer_advice_tap_hold">Les doigts se relèvent trop tôt au dernier toucher. Une valeur plus courte pour <xliff:g id="setting">%1$s</xliff:g> permet un maintien plus court.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Les doigts ont touché les deux moitiés de l\'écran.</string>
+    <string name="gesture_trainer_group_hold_zones">Maintenir dans une moitié ou un quart, puis geste</string>
+    <string name="gesture_trainer_zone_top_half">la moitié supérieure</string>
+    <string name="gesture_trainer_zone_bottom_half">la moitié inférieure</string>
+    <string name="gesture_trainer_zone_left_half">la moitié gauche</string>
+    <string name="gesture_trainer_zone_right_half">la moitié droite</string>
+    <string name="gesture_trainer_zone_top_left_quarter">le quart supérieur gauche</string>
+    <string name="gesture_trainer_zone_top_right_quarter">le quart supérieur droit</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">le quart inférieur gauche</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">le quart inférieur droit</string>
+    <string name="gesture_trainer_how_hold_start">Maintenez un doigt sur l\'écran, loin des bords, et gardez-le immobile. Après au moins <xliff:g id="ms">%1$d</xliff:g> ms, sans le relever, faites le reste du geste avec d\'autres doigts.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Maintenez un doigt dans <xliff:g id="zone">%1$s</xliff:g> de l\'écran, loin des bords, et gardez-le immobile. Après au moins <xliff:g id="ms">%2$d</xliff:g> ms, sans le relever, faites le reste du geste avec d\'autres doigts.</string>
+    <string name="gesture_trainer_how_hold_end">Relâchez le doigt maintenu en dernier.</string>
+    <string name="gesture_trainer_how_hold_swipe">Avec <xliff:g id="fingers">%1$s</xliff:g>, glissez <xliff:g id="direction">%2$s</xliff:g> en ligne droite sur au moins <xliff:g id="mm">%3$d</xliff:g> mm, puis relâchez.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Avec <xliff:g id="fingers">%1$s</xliff:g>, glissez <xliff:g id="first">%2$s</xliff:g> sur environ 2 cm, puis sans relâcher revenez directement <xliff:g id="second">%3$s</xliff:g> sur environ 2 cm, et relâchez.</string>
+    <string name="gesture_trainer_how_hold_edge">Avec un doigt, commencez à au plus <xliff:g id="edge_width">%2$d</xliff:g> mm du <xliff:g id="edge">%1$s</xliff:g> et glissez <xliff:g id="direction">%3$s</xliff:g> vers l\'intérieur de l\'écran sur au moins <xliff:g id="mm">%4$d</xliff:g> mm, puis relâchez.</string>
+    <string name="gesture_trainer_how_hold_along">Avec un doigt, commencez à au plus <xliff:g id="edge_width">%2$d</xliff:g> mm du <xliff:g id="edge">%1$s</xliff:g> et glissez <xliff:g id="direction">%3$s</xliff:g> le long de ce bord sur au moins <xliff:g id="mm">%4$d</xliff:g> mm, puis relâchez.</string>
+    <string name="gesture_trainer_how_hold_corner">Touchez <xliff:g id="taps">%1$s</xliff:g> avec un doigt dans le coin <xliff:g id="corner">%2$s</xliff:g> de l\'écran, à au plus <xliff:g id="size">%3$d</xliff:g> mm des deux bords, et relâchez rapidement.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Les autres doigts se sont posés <xliff:g id="ms">%1$d</xliff:g> ms après le doigt maintenu, et le doigt maintenu doit d\'abord être posé pendant au moins <xliff:g id="limit">%2$d</xliff:g> ms.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Posez le premier doigt et attendez un instant avant que les autres doigts touchent l\'écran.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Le doigt maintenu s\'est relevé avant que les autres doigts aient terminé le geste.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Gardez le premier doigt sur l\'écran jusqu\'à ce que les autres doigts aient fait tout le geste et se soient relevés.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Doigts en plus du doigt maintenu : <xliff:g id="fingers">%1$d</xliff:g> au lieu de <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Le doigt maintenu était dans <xliff:g id="zone">%1$s</xliff:g>, et cet exercice le maintient dans <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Placez le doigt maintenu bien à l\'intérieur de la moitié ou du quart indiqué par l\'exercice, loin du milieu de l\'écran.</string>
+    <string name="gesture_trainer_measure_hold_first">doigt maintenu posé <xliff:g id="ms">%1$d</xliff:g> ms avant les autres</string>
 </resources>

@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">Дэлгэц дээрх жагсаалт</string>
     <string name="macro_insert_value">Утга оруулах</string>
     <string name="macro_value_clipboard">Санах ой</string>
+    <string name="macro_do_ask_ai">AI-аас асуух</string>
+    <string name="macro_add_folder">Хавтас нэмэх</string>
+    <string name="macro_folders">Хавтаснууд</string>
+    <string name="macro_folder">Хавтас</string>
+    <string name="macro_no_folder">Хавтасгүй</string>
+    <string name="macro_delete_folder">Хавтас устгах</string>
+    <string name="macro_folder_menu_show_as">Цэсийг харуулах хэлбэр</string>
+    <string name="macro_delete_folder_confirm">«<xliff:g id="name" example="Messages">%1$s</xliff:g>» хавтсыг устгах уу? Түүний макронууд хавтаснаас гарна.</string>
+    <string name="macro_silent_stop">Олдсонгүй эсвэл Хугацаа хэтэрсэн үед чимээгүй зогсох</string>
+    <string name="macro_folders_full">Нэмсэнгүй: <xliff:g id="count" example="1000">%1$d</xliff:g> хавтас байна</string>
+    <string name="macro_folder_command">Макро хавтас <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Макро хавтас <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Аудио төхөөрөмж холбогдоход ажиллуулах</string>
+    <string name="macro_on_disconnect">Аудио төхөөрөмж салахад ажиллуулах</string>
+    <string name="macro_value_audio">Холбогдсон аудио төхөөрөмжүүд</string>
 </resources>

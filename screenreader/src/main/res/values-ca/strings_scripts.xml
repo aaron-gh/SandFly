@@ -188,4 +188,5 @@
     <string name="script_permission_files">Llegeix, canvia i suprimeix fitxers de l\'emmagatzematge compartit</string>
     <string name="script_files_access">Aquest script necessita «Accés a tots els fitxers» per a SandFly.</string>
     <string name="script_files_access_java">Els scripts que executen codi Java també obtenen aquest accés: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">Propietats</string>
 </resources>

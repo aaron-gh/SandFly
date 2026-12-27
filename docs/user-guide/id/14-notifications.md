@@ -58,7 +58,7 @@ Di bawah **Teks**:
 - **Lewati emoji**: emoji dalam notifikasi tidak dibacakan. Nonaktif secara default.
 - **Baca kata berhuruf kapital sebagai kata biasa**: kata yang seluruhnya berhuruf kapital dibacakan sebagai kata. Tanpa setelan ini, beberapa mesin ucapan mengejanya huruf demi huruf. Nonaktif secara default.
 - **Bacakan angka panjang per digit**: angka seperti kode dan nomor telepon dibacakan digit demi digit. Nonaktif secara default. **Jumlah digit minimum dalam angka panjang** mengatur berapa digit minimal sebuah angka agar dibacakan dengan cara ini, dari 3 hingga 10. Nilai default adalah 5.
-- **Tautan**: **Bacakan seluruh tautan** (default), **Bacakan situsnya saja**, **Ucapkan teks pengganti tautan**, atau **Lewati**. **Teks pengganti tautan** adalah teks untuk pilihan **Ucapkan teks pengganti tautan**.
+- **Tautan**: **Bacakan seluruh tautan** (default), **Bacakan nama situs saja**, **Ucapkan teks pengganti tautan**, atau **Lewati**. **Teks pengganti tautan** adalah teks untuk pilihan **Ucapkan teks pengganti tautan**.
 - **Lewati notifikasi tanpa teks**: notifikasi tanpa teks tidak dibacakan. Nonaktif secara default.
 
 Di bawah **Panjang**, semuanya **Nonaktif** secara default:
@@ -108,11 +108,11 @@ Jika mesin ucapan suatu profil suara gagal, SandFly membacakan notifikasi dengan
 
 Untuk satu aplikasi:
 
-- **Notifikasi**: **Seperti aplikasi lainnya** (default), **Baca**, **Hanya nama aplikasi**, **Baca dulu**, atau **Jangan baca**. **Hanya nama aplikasi** tidak pernah membacakan isi notifikasi. Notifikasi dari aplikasi dengan setelan **Baca dulu** memotong notifikasi yang sedang dibacakan.
+- **Notifikasi**: **Ikuti setelan Aplikasi lain** (default), **Baca**, **Hanya nama aplikasi**, **Baca dulu**, atau **Jangan baca**. **Hanya nama aplikasi** tidak pernah membacakan isi notifikasi. Notifikasi dari aplikasi dengan setelan **Baca dulu** memotong notifikasi yang sedang dibacakan.
 - **Nama yang diucapkan**: nama aplikasi yang diucapkan SandFly.
-- **Jeda antara notifikasi dari aplikasi yang sama**: jeda tersingkat antara dua notifikasi aplikasi ini yang dibacakan. **Seperti aplikasi lainnya** menggunakan setelan di **Pengulangan**.
+- **Jeda antara notifikasi dari aplikasi yang sama**: jeda tersingkat antara dua notifikasi aplikasi ini yang dibacakan. **Ikuti setelan Aplikasi lain** menggunakan setelan di **Pengulangan**.
 - **Format ucapan**: format ucapan khusus aplikasi ini. Lihat [](#notifications-reading).
-- **Suara**: **Seperti aplikasi lainnya**, **Suara SandFly**, atau profil suara, seperti profil dengan mesin ucapan lain.
+- **Suara**: **Ikuti setelan Aplikasi lain**, **Suara SandFly**, atau profil suara, seperti profil dengan mesin ucapan lain.
 - **Reset**: menghapus setelan khusus aplikasi ini. Hanya ditampilkan untuk aplikasi dengan setelan khusus.
 
 ### Kata dan pengganti {#notifications-words}

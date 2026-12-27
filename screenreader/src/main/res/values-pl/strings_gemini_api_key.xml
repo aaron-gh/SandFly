@@ -57,4 +57,7 @@
     <string name="ai_service_error_with_details">Usługa AI nie mogła odpowiedzieć. Błąd <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g>.</string>
     <string name="title_pref_ai_answer_language">Język odpowiedzi AI</string>
     <string name="ai_answer_language_source">Język pytania lub tekstu</string>
+    <string name="summary_pref_gemini_model_no_fallback">Automatycznie: Gemini Flash</string>
+    <string name="title_pref_gemini_fallback_model">Zapasowy model Gemini</string>
+    <string name="summary_pref_gemini_fallback_model_automatic">Automatycznie: Gemini Flash-Lite</string>
 </resources>

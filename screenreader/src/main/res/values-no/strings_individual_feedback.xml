@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Skjermen vises</string>
     <string name="individual_sound_full_charge">Fulladet</string>
     <string name="individual_sound_emoji">Emoji</string>
+    <string name="individual_sound_unlock">Opplåsing</string>
+    <string name="individual_vibration_braille_space_or_cursor">Punktskrifttastatur: mellomrom eller flytting av markøren</string>
+    <string name="individual_vibration_braille_delete">Punktskrifttastatur: sletting av et tegn</string>
 </resources>

@@ -1,6 +1,6 @@
 ## Bản cập nhật, Shizuku và root {#updates}
 
-SandFly tự cập nhật từ các bản phát hành SandFly trên GitHub. Chế độ cài đặt cho bản cập nhật nằm trong **Cập nhật và cài đặt**.
+SandFly tự cập nhật từ các bản dựng SandFly trên sandfly.dev, hoặc từ các bản phát hành SandFly trên GitHub khi không kết nối được với sandfly.dev. Chế độ cài đặt cho bản cập nhật nằm trong **Cập nhật và cài đặt**.
 
 Một số tính năng cần những quyền mà Android chỉ cấp qua adb, Android Debug Bridge. SandFly có thể nhận các quyền này qua Shizuku, hoặc qua root trên thiết bị đã root. Chế độ cài đặt cho root nằm trong **Shizuku và root**.
 
@@ -24,7 +24,7 @@ SandFly hiển thị “Đang kiểm tra bản cập nhật”, rồi một tron
 
 - “SandFly là phiên bản mới nhất”.
 - Hộp thoại **Đã có bản dựng SandFly** *số*, kèm các thay đổi trong bản dựng mới. Với bản phát hành ổn định, các thay đổi là ghi chú phát hành. Với bản dựng phát triển, đó là các thay đổi kể từ bản dựng đã cài đặt. Chọn **Cài đặt** để cài đặt bản dựng, hoặc **Huỷ**.
-- “Không kiểm tra được bản cập nhật”, khi không kết nối được với GitHub. Hãy thử lại sau.
+- “Không kiểm tra được bản cập nhật”, khi không kết nối được với cả sandfly.dev lẫn GitHub. Hãy thử lại sau.
 
 Trong khi một bản dựng phát triển mới đang được phát hành, quá trình kiểm tra chờ bản dựng đó và thử lại, trong tối đa một phút.
 
@@ -36,16 +36,22 @@ SandFly cần quyền hiện thông báo để hiện thông báo này. Nếu th
 
 Tắt **Tự động kiểm tra bản cập nhật** để chỉ kiểm tra bằng **Kiểm tra bản cập nhật**.
 
+### Tự động cài đặt bản cập nhật {#updates-auto-install}
+
+**Cập nhật và cài đặt** > **Tự động cài đặt bản cập nhật** tải xuống và cài đặt bản dựng mới mà không hiện thông báo **Đã có bản cập nhật SandFly**. Theo mặc định, chế độ cài đặt này tắt. Khi SandFly bật, SandFly kiểm tra bản dựng mới tối đa mỗi giờ một lần khi thiết bị đang sạc và không hoạt động, màn hình tắt và đang dùng mạng không đo lưu lượng như Wi-Fi, rồi cài đặt bản dựng trong khi màn hình vẫn tắt. **Bản dựng phát triển** được áp dụng như với các lần kiểm tra khác.
+
+Bản dựng chỉ được cài đặt theo cách này khi Android cài đặt mà không hiện lời nhắc cài đặt: trên Android 12 trở lên sau khi SandFly đã cài đặt một bản cập nhật của chính SandFly, hoặc khi **Hiển thị là được cài đặt từ Google Play** bật và Shizuku đang chạy. Nếu không, SandFly hiện thông báo **Đã có bản cập nhật SandFly**, như sau một lần tự động kiểm tra.
+
 ### Cài đặt bản cập nhật {#updates-install}
 
 1. Nhấn vào thông báo **Đã có bản cập nhật SandFly**, hoặc chọn **Cài đặt** trong hộp thoại của **Kiểm tra bản cập nhật**.
 2. Lần đầu tiên, Android mở chế độ cài đặt cho phép SandFly cài đặt ứng dụng, và SandFly hiển thị “Hãy cho phép SandFly cài đặt ứng dụng rồi thử cập nhật lại”. Bật chế độ cài đặt đó, quay lại, rồi lặp lại bước 1.
 3. SandFly hiển thị “Đang tải bản cập nhật xuống” và tiến trình tải xuống trong một thông báo: phần trăm, và sau vài giây là thời gian còn lại, chẳng hạn như “40%, còn 1 phút 20 giây”.
-4. Khi tải xuống xong, lời nhắc cài đặt của Android mở ra. Chọn **Cập nhật** hoặc **Cài đặt**.
+4. Khi tải xuống xong, lời nhắc cài đặt của Android mở ra. Chọn **Cập nhật** hoặc **Cài đặt**. Trên Android 12 trở lên, khi SandFly đã cài đặt một bản cập nhật của chính SandFly, các bản cập nhật sau được cài đặt mà không hiện lời nhắc.
 
 SandFly khởi động lại với bản dựng mới, giữ nguyên chế độ cài đặt. Nếu lời nhắc cài đặt không mở ra, chẳng hạn như khi màn hình tắt trong lúc tải xuống, hãy nhấn vào thông báo **Đã tải bản cập nhật SandFly xuống**. Thông báo này biến mất sau 10 phút.
 
-SandFly chỉ cài đặt bản dựng SandFly được ký bằng khoá SandFly. Nếu tệp tải xuống là tệp khác, SandFly hiển thị “Tệp đã tải xuống không phải là bản dựng của ứng dụng này nên chưa được cài đặt”. Khi mất kết nối, SandFly thử lại tối đa năm lần và tiếp tục tải xuống từ vị trí đã dừng. Nếu vẫn không tải xuống được, SandFly hiển thị “Không tải được bản cập nhật”. Cài đặt lại cùng bản dựng trước khi SandFly khởi động lại sẽ tiếp tục quá trình tải xuống.
+SandFly tải tệp APK cho bộ xử lý của thiết bị từ dl.sandfly.dev xuống, và kiểm tra tệp đó với tổng kiểm tra SHA-256 mà sandfly.dev liệt kê; tệp tải xuống không khớp sẽ bị xoá. Khi sandfly.dev không có tệp APK cho thiết bị, SandFly tải từ GitHub tệp APK chạy được trên mọi thiết bị. SandFly chỉ cài đặt bản dựng SandFly được ký bằng khoá SandFly. Nếu tệp tải xuống là tệp khác, SandFly hiển thị “Tệp đã tải xuống không phải là bản dựng của ứng dụng này nên chưa được cài đặt”. Khi mất kết nối, SandFly thử lại tối đa năm lần và tiếp tục tải xuống từ vị trí đã dừng. Nếu vẫn không tải xuống được, SandFly hiển thị “Không tải được bản cập nhật”. Cài đặt lại cùng bản dựng trước khi SandFly khởi động lại sẽ tiếp tục quá trình tải xuống.
 
 Bản dựng SandFly do bạn tự dựng được ký bằng một khoá khác. Android không cài đặt bản phát hành SandFly đè lên bản dựng đó, và ngược lại. Hãy gỡ cài đặt một bản trước khi cài đặt bản kia.
 
@@ -53,7 +59,7 @@ Trên đồng hồ, hãy xem [](#devices-watch-updates).
 
 ### Hiển thị là được cài đặt từ Google Play {#updates-play-installer}
 
-Một số ứng dụng, chẳng hạn như một số ứng dụng ngân hàng, tắt các dịch vụ hỗ trợ tiếp cận mà Android ghi nhận là được cài đặt từ nguồn khác ngoài Google Play. **Cập nhật và cài đặt** > **Hiển thị là được cài đặt từ Google Play** khiến Android ghi nhận Google Play là trình cài đặt SandFly, để các ứng dụng đó giữ SandFly ở trạng thái bật. Theo mặc định, chế độ cài đặt này tắt và cần Shizuku hoặc root.
+Một số ứng dụng, chẳng hạn như một số ứng dụng ngân hàng, tắt các dịch vụ hỗ trợ tiếp cận mà Android ghi nhận là được cài đặt từ nguồn khác ngoài Google Play. **Cập nhật và cài đặt** > **Hiển thị là được cài đặt từ Google Play** khiến Android ghi nhận Google Play là trình cài đặt SandFly, để các ứng dụng đó giữ SandFly ở trạng thái bật. Theo mặc định, chế độ cài đặt này tắt và cần Shizuku hoặc root. Chế độ cài đặt này bật khi Android ghi nhận Google Play là trình cài đặt, chẳng hạn như sau khi cài đặt từ [sandfly.dev/install](https://sandfly.dev/install) với **Hiển thị là được cài đặt từ Google Play** được chọn.
 
 Khi bạn bật chế độ cài đặt này, SandFly cài đặt lại tệp APK của chính SandFly qua Shizuku, với Google Play là trình cài đặt. SandFly khởi động lại trong khi cài đặt, nên lời nói dừng trong giây lát. Ứng dụng và chế độ cài đặt của ứng dụng giữ nguyên. Chỉ thông tin về trình cài đặt được cung cấp cho ứng dụng khác thay đổi. Ứng dụng vẫn có thể biết theo cách khác rằng SandFly không được cài đặt từ Google Play.
 
@@ -61,6 +67,7 @@ Khi chế độ cài đặt này bật:
 
 - SandFly cài đặt bản cập nhật qua Shizuku, để Google Play vẫn là trình cài đặt được ghi nhận. Nếu không được, SandFly cài đặt bản cập nhật bằng lời nhắc cài đặt của Android.
 - Nếu trình cài đặt khác được ghi nhận, chẳng hạn như khi bản cập nhật được cài đặt lúc Shizuku không chạy, SandFly ghi nhận lại Google Play vào lần tiếp theo Shizuku cho phép SandFly. Cho đến lúc đó, chế độ cài đặt hiển thị “Đang bật, nhưng Google Play chưa được ghi nhận là trình cài đặt. SandFly sẽ đặt khi có Shizuku.”
+- Trên một số điện thoại, Android ghi nhận trình cài đặt khác ngay cả sau khi SandFly tự cài đặt lại qua Shizuku. Khi đó, chế độ cài đặt hiển thị “Đang bật, nhưng Android không ghi nhận Google Play là trình cài đặt khi SandFly tự cài đặt lại qua Shizuku.” SandFly thử lại với bản dựng tiếp theo.
 
 Khi tắt chế độ cài đặt này, SandFly ghi nhận lại trình cài đặt trước đó.
 
@@ -79,8 +86,8 @@ adb install -r -i com.android.vending sandfly.apk
 #### Thiết lập Shizuku {#updates-shizuku-setup}
 
 1. Cài đặt và khởi động Shizuku theo mô tả trong ứng dụng Shizuku. Trên Android 11 trở lên, Shizuku có thể khởi động bằng tính năng gỡ lỗi không dây, không cần máy tính. Trên thiết bị đã root, Shizuku cũng có thể khởi động bằng root.
-2. Bật SandFly, hoặc tắt rồi bật lại nếu SandFly đang bật.
-3. Khi SandFly khởi động trong lúc Shizuku đang chạy, Shizuku hiện hộp thoại để cho phép SandFly. Chọn cho phép.
+2. Bật SandFly, nếu SandFly đang tắt.
+3. Khi Shizuku đang chạy trong lúc SandFly bật, Shizuku hiện hộp thoại để cho phép SandFly. Chọn cho phép.
 
 SandFly chỉ tự yêu cầu quyền truy cập Shizuku một lần. Sau đó, hộp thoại Shizuku mở ra khi bạn bật một tính năng cần Shizuku. Nếu bạn đã chọn từ chối SandFly và không hỏi lại, hãy cho phép SandFly trong ứng dụng Shizuku.
 
@@ -94,7 +101,7 @@ Khi không có Shizuku hoặc root, các tính năng sau không dùng được h
 - **Đầu ra âm thanh** > **Dùng loa ngoài khi đưa điện thoại ra xa tai** cần quyền quản lý cuộc gọi. Yêu cầu Android 12 trở lên. Xem [](#sound).
 - **Đầu ra âm thanh** > **Đặt lại âm thanh hỗ trợ tiếp cận sau cuộc gọi** chỉ hoạt động qua Shizuku hoặc root. Yêu cầu Android 13 trở lên. Xem [](#sound).
 - **Phím âm lượng** > **Phím tắt phím âm lượng khi màn hình tắt** chỉ hoạt động qua Shizuku, không qua root. Xem [](#buttons).
-- **Tổng quan** > **Dùng chế độ tổng quan của SandFly** đọc và mở các ứng dụng gần đây qua Shizuku hoặc root. Khi không có Shizuku hoặc root, chế độ tổng quan của hệ thống mở ra. Alt+Tab, mở ứng dụng ở chế độ chia đôi màn hình và các lệnh **Ứng dụng cũ hơn** và **Ứng dụng mới hơn** cũng cần Shizuku hoặc root. Xem [](#display).
+- **Tổng quan** > **Dùng chế độ tổng quan của SandFly** đọc các ứng dụng gần đây của hệ thống và đóng ứng dụng qua Shizuku hoặc root. Khi không có Shizuku hoặc root, chế độ tổng quan của SandFly, **Ứng dụng trước đó** và **Ứng dụng tiếp theo** dùng các ứng dụng được đưa lên phía trước kể từ khi SandFly khởi động. Alt+Tab và mở ứng dụng ở chế độ chia đôi màn hình cũng cần Shizuku hoặc root. Xem [](#display).
 - Các nút chuyển của bảng cài đặt nhanh SandFly, chẳng hạn như Wi-Fi, Bluetooth, dữ liệu di động và chế độ trên máy bay, cùng các chế độ điều khiển độ sáng, tự động xoay, ánh sáng ban đêm, siêu tối, màu sắc và kích thước hiển thị. Khi không có Shizuku hoặc root, một số nút chuyển mở phần cài đặt của hệ thống thay thế. Xem [](#display).
 - Nhật ký bảng nhớ tạm chỉ thêm văn bản được sao chép trong ứng dụng khác qua Shizuku hoặc root, với **Thêm nội dung sao chép từ ứng dụng khác** trong **Cài đặt** của nhật ký. Xem [](#typing).
 - Gboard chỉ phát phản hồi phím của Gboard, chẳng hạn như **Rung khi nhấn phím**, trong khi bạn khám phá các phím của Gboard qua Shizuku hoặc root. Xem [](#typing).
@@ -102,7 +109,12 @@ Khi không có Shizuku hoặc root, các tính năng sau không dùng được h
 - Các lệnh **Ô của ứng dụng** và **Ô hệ thống**, và **Thêm ô hệ thống** trong chế độ cài đặt bảng cài đặt nhanh. Khi không có Shizuku hoặc root, một ô chỉ hoạt động nếu ô đó có trong phần cài đặt nhanh của hệ thống, và **Thêm ô hệ thống** tìm các ô bằng cách duyệt qua phần cài đặt nhanh của hệ thống. Xem [](#commands-categories) và [](#display-quick-settings).
 - Lối tắt ứng dụng mà ứng dụng thêm trong khi chạy, và lối tắt mà chỉ ứng dụng màn hình chính được mở, chỉ được liệt kê qua Shizuku hoặc root. Xem [](#gestures-app-shortcuts).
 - Tập lệnh và macro nhấn phím hoặc nhập văn bản ở nơi không có trường văn bản, và các bước macro thay đổi những chế độ điều khiển cài đặt nhanh nêu ở trên. Xem [](#scripts) và [](#macros).
+- **Thông báo** > **Hiện nội dung thông báo nhạy cảm**. Yêu cầu Android 15 trở lên. Xem [](#notifications-sensitive).
+- Các lệnh **Khởi động lại điện thoại** và **Tắt điện thoại**. Khi không có Shizuku hoặc root, các lệnh này mở trình đơn nguồn. Xem [](#commands-categories).
+- Chế độ chạm của tính năng điều khiển từ xa SandFly Pro gửi thao tác chạm đến màn hình của điện thoại được điều khiển, cùng toàn bộ âm thanh và micrô của điện thoại đó, chỉ khi điện thoại đó có Shizuku hoặc root. Xem [](#pro-remote).
+- Tác nhân SandFly Pro nhập văn bản trong ứng dụng không có trường văn bản, và nhấn các phím khác ngoài Quay lại, Màn hình chính và Enter, chỉ qua Shizuku. Xem [](#pro-agent-limits).
 - **Cập nhật và cài đặt** > **Hiển thị là được cài đặt từ Google Play**. Xem [](#updates-play-installer).
+- **Chế độ cài đặt cho nhà phát triển** > **Biên dịch với hồ sơ ART**. Xem [](#help-developer).
 
 Khi SandFly khởi động với Shizuku hoặc root được cho phép, SandFly tự cấp cho mình những quyền mà các tính năng bạn đã bật cần.
 
@@ -122,6 +134,12 @@ Các lệnh là:
 
   ```
   adb shell appops set io.github.aaron_gh.sandfly MANAGE_ONGOING_CALLS allow
+  ```
+
+- Cho **Hiện nội dung thông báo nhạy cảm**:
+
+  ```
+  adb shell appops set io.github.aaron_gh.sandfly RECEIVE_SENSITIVE_NOTIFICATIONS allow
   ```
 
 - Để chuyển phím tắt hỗ trợ tiếp cận từ Backtalk Aaron. Xem [](#getting-started-backtalk).

@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Atšaukti</string>
     <string name="radial_menu_closed">Meniu uždarytas</string>
     <string name="hint_radial_menu">Palieskite ekrano vidurį ir slinkite link elemento, tada atitraukite pirštą, kad jį pasirinktumėte. Norėdami uždaryti, atitraukite pirštą viduryje.</string>
+    <string name="hint_radial_menu_at_touch">Palieskite ten, kur atsidarė meniu, ir slinkite link elemento, tada atitraukite pirštą, kad jį pasirinktumėte. Norėdami uždaryti, atitraukite pirštą viduryje.</string>
 </resources>

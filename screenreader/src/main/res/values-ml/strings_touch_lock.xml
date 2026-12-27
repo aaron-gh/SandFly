@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">ഒന്നുമില്ല</string>
     <string name="value_locked_touch_sound">ശബ്‌ദം</string>
     <string name="value_locked_touch_vibration">വൈബ്രേഷൻ</string>
+    <string name="value_lock_touch_proximity_in_call">കോളിനിടെ പ്രോക്‌സിമിറ്റി സെൻസർ മൂടിയിരിക്കുമ്പോൾ</string>
 </resources>

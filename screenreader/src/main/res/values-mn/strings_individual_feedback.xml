@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Дэлгэцийг харуулсан</string>
     <string name="individual_sound_full_charge">Бүрэн цэнэглэгдсэн</string>
     <string name="individual_sound_emoji">Эможи</string>
+    <string name="individual_sound_unlock">Түгжээ тайлах</string>
+    <string name="individual_vibration_braille_space_or_cursor">Брайл гар: зай эсвэл курсор зөөх</string>
+    <string name="individual_vibration_braille_delete">Брайл гар: тэмдэгт устгах</string>
 </resources>

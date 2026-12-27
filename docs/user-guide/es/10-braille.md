@@ -357,7 +357,7 @@ En **Braille** > **Pantalla braille**, el grupo **Idiomas y comandos** tiene:
 - **Mostrar LaTeX como matemáticas**: muestra el LaTeX de los elementos que no son campos de texto como braille matemático, en Nemeth entre los indicadores de apertura y cierre del código Nemeth. Activado de forma predeterminada; desactivado, muestra los caracteres de LaTeX.
 - **Comandos de la pantalla braille**: las teclas de cada comando. Consulta [](#braille-displays-keys).
 - **Elementos de braille**: las abreviaturas que muestra la pantalla braille para los elementos de la pantalla, como "btn" para un botón o "lnk" para un vínculo.
-- **Practice braille display commands**: con una pantalla braille conectada, presiona una tecla para escuchar su comando.
+- **Practicar comandos de la pantalla braille**: con una pantalla braille conectada, presiona una tecla para escuchar su comando.
 
 El grupo **General** tiene:
 

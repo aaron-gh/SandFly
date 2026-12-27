@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Hızlı ileri geri kaydırmalar</string>
     <string name="gesture_trainer_try_gesture">Hareketi dene</string>
     <string name="gesture_trainer_advice_tap_hold">Parmaklar son dokunuşta çok erken kalkıyor. Daha kısa bir <xliff:g id="setting">%1$s</xliff:g> değeri daha kısa basılı tutmaya izin verir.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Parmaklar ekranın iki yarısına da dokundu.</string>
+    <string name="gesture_trainer_group_hold_zones">Bir yarıda veya çeyrekte basılı tutma, ardından hareket</string>
+    <string name="gesture_trainer_zone_top_half">ekranın üst yarısında</string>
+    <string name="gesture_trainer_zone_bottom_half">ekranın alt yarısında</string>
+    <string name="gesture_trainer_zone_left_half">ekranın sol yarısında</string>
+    <string name="gesture_trainer_zone_right_half">ekranın sağ yarısında</string>
+    <string name="gesture_trainer_zone_top_left_quarter">ekranın sol üst çeyreğinde</string>
+    <string name="gesture_trainer_zone_top_right_quarter">ekranın sağ üst çeyreğinde</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">ekranın sol alt çeyreğinde</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">ekranın sağ alt çeyreğinde</string>
+    <string name="gesture_trainer_how_hold_start">Bir parmağı kenarlardan uzakta ekranda basılı tutun ve hareket ettirmeyin. En az <xliff:g id="ms">%1$d</xliff:g> ms sonra, bu parmak ekrandayken hareketin geri kalanını diğer parmaklarla yapın.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Bir parmağı <xliff:g id="zone">%1$s</xliff:g>, kenarlardan uzakta basılı tutun ve hareket ettirmeyin. En az <xliff:g id="ms">%2$d</xliff:g> ms sonra, bu parmak ekrandayken hareketin geri kalanını diğer parmaklarla yapın.</string>
+    <string name="gesture_trainer_how_hold_end">Basılı tutulan parmağı en son kaldırın.</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g> en az <xliff:g id="mm">%3$d</xliff:g> mm boyunca düz bir çizgide <xliff:g id="direction">%2$s</xliff:g> kaydırın, ardından kaldırın.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g> yaklaşık 2 cm <xliff:g id="first">%2$s</xliff:g> kaydırın, ardından kaldırmadan yaklaşık 2 cm düz bir şekilde <xliff:g id="second">%3$s</xliff:g> geri dönün ve kaldırın.</string>
+    <string name="gesture_trainer_how_hold_edge">Bir parmağı, <xliff:g id="edge">%1$s</xliff:g> ile arasında en fazla <xliff:g id="edge_width">%2$d</xliff:g> mm olacak şekilde koyun ve en az <xliff:g id="mm">%4$d</xliff:g> mm boyunca ekranın içine doğru <xliff:g id="direction">%3$s</xliff:g> kaydırın, ardından kaldırın.</string>
+    <string name="gesture_trainer_how_hold_along">Bir parmağı, <xliff:g id="edge">%1$s</xliff:g> ile arasında en fazla <xliff:g id="edge_width">%2$d</xliff:g> mm olacak şekilde koyun ve kenar boyunca en az <xliff:g id="mm">%4$d</xliff:g> mm <xliff:g id="direction">%3$s</xliff:g> kaydırın, ardından kaldırın.</string>
+    <string name="gesture_trainer_how_hold_corner">Ekranın <xliff:g id="corner">%2$s</xliff:g> köşesine, her iki kenardan en fazla <xliff:g id="size">%3$d</xliff:g> mm uzakta, bir parmakla <xliff:g id="taps">%1$s</xliff:g> dokunun ve hızlıca kaldırın.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Diğer parmaklar, basılı tutulan parmaktan <xliff:g id="ms">%1$d</xliff:g> ms sonra ekrana değdi; basılı tutulan parmak önce en az <xliff:g id="limit">%2$d</xliff:g> ms ekranda olmalıdır.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">İlk parmağı koyun ve diğer parmaklar ekrana dokunmadan önce kısa bir süre bekleyin.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Basılı tutulan parmak, diğer parmaklar hareketi bitirmeden kalktı.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Diğer parmaklar hareketin tamamını yapıp kalkana kadar ilk parmağı ekranda tutun.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Basılı tutulan parmak dışındaki parmaklar: <xliff:g id="wanted">%2$d</xliff:g> yerine <xliff:g id="fingers">%1$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Basılı tutulan parmak <xliff:g id="zone">%1$s</xliff:g> idi; bu alıştırmada parmak <xliff:g id="wanted">%2$s</xliff:g> tutulur.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Basılı tutulan parmağı, alıştırmanın belirttiği yarının veya çeyreğin iyice içine, ekranın ortasından uzağa koyun.</string>
+    <string name="gesture_trainer_measure_hold_first">basılı tutulan parmak diğerlerinden <xliff:g id="ms">%1$d</xliff:g> ms önce ekrana değdi</string>
 </resources>

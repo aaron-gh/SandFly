@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Lutho</string>
     <string name="value_locked_touch_sound">Umsindo</string>
     <string name="value_locked_touch_vibration">Ukudlidliza</string>
+    <string name="value_lock_touch_proximity_in_call">Ngenkathi inzwa yokusondela imbozwe ngesikhathi sekholi</string>
 </resources>

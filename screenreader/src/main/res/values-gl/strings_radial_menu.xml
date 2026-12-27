@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Cancelar</string>
     <string name="radial_menu_closed">Pechouse o menú</string>
     <string name="hint_radial_menu">Toca o centro da pantalla e pasa o dedo cara a un elemento; despois levántao para seleccionalo. Levanta o dedo no centro para pechar.</string>
+    <string name="hint_radial_menu_at_touch">Toca onde se abriu o menú e desliza o dedo ata un elemento; despois levántao para seleccionalo. Levanta o dedo no centro para pechar.</string>
 </resources>

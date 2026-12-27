@@ -11,6 +11,7 @@ Na każdym z poniższych ekranów znajdziesz **Eksportuj do pliku** i **Importuj
 | Zawartość | Gdzie ją znaleźć w ustawieniach |
 | --- | --- |
 | Makra | **Makra** |
+| Gesty | **Gesty** (eksport zapisuje używany układ gestów jako profil gestów) |
 | Profile gestów | **Gesty** > **Profile gestów** |
 | Gesty aplikacji | **Gesty** > **Gesty w aplikacjach** |
 | Skróty klawiszowe aplikacji | **Skróty klawiszowe** > **Skróty klawiszowe w aplikacjach** |
@@ -26,11 +27,11 @@ Przycisk **Importuj z pliku** na każdym z tych ekranów wczytuje wszystkie pozy
 
 Po imporcie SandFly wyświetla listę pominiętych pozycji. Mogą to być nieznane polecenia, gesty, klawisze lub ustawienia, wpisy bez nazwy i odrzucone wyrażenia regularne.
 
-**Kopia zapasowa i przywracanie** > **Eksportuj opis formatu plików elementów** zapisuje opis wraz z gestami, poleceniami i ustawieniami dostępnymi na urządzeniu oraz ich aktualnymi wartościami. Jeśli chcesz przygotować plik za pomocą czatu AI, dołącz ten opis i podaj, jakie pozycje mają powstać.
+**Kopia zapasowa i przywracanie** > **Eksportuj opis formatu plików elementów** zapisuje opis wraz z gestami, poleceniami, klawiszami, klawiaturami i ustawieniami dostępnymi na urządzeniu oraz ich aktualnymi wartościami. Jeśli chcesz przygotować plik za pomocą czatu AI, dołącz ten opis i podaj, jakie pozycje mają powstać.
 
 ## Struktura pliku {#the-file}
 
-Plik jest obiektem JSON. Pole `format` przyjmuje `"sandfly-items"`, a `version` wartość `1`. Każdy rodzaj ma własną listę. Listy możesz pominąć lub podać w dowolnej kolejności.
+Plik jest obiektem JSON. Pole `format` przyjmuje `"sandfly-items"`, a `version` wartość `1`. Każdy rodzaj ma własną listę. Listy możesz pominąć lub podać w dowolnej kolejności. Plik przesłany do katalogu SandFly może też mieć tekst `description`, który katalog wyświetla. Import go pomija.
 
 ```json
 {
@@ -67,7 +68,9 @@ Zapisz gest za pomocą jego klucza. Na przykład `"pref_shortcut_up"` oznacza ge
 
 Połącz nazwy klawiszy znakiem `+`, na przykład `"SandFly+Shift+Right"` lub `"Ctrl+Alt+H"`. `SandFly` oznacza klawisz z bieżącej mapy. Modyfikatory to `Shift`, `Ctrl`, `Alt`, `Meta`, `Sym` i `Fn`.
 
-Możesz podać literę, cyfrę lub nazwę. Przykłady to `Left`, `Right`, `Up`, `Down`, `Enter`, `Space`, `Backspace`, `Delete`, `Escape`, `Tab`, `PageUp`, `PageDown`, `Home`, `End`, `Insert`, `Menu`, `Grave`, `Minus`, `Equals`, `LeftBracket`, `RightBracket`, `Backslash`, `Semicolon`, `Apostrophe`, `Comma`, `Period` i `Slash`. Działa też nazwa Androida bez prefiksu `KEYCODE_`, na przykład `F5` lub `Numpad_5`. Wielkość liter nie ma znaczenia.
+Możesz podać literę, cyfrę lub nazwę. Przykłady to `Left`, `Right`, `Up`, `Down`, `Center`, `Enter`, `Space`, `Backspace`, `Delete`, `Escape`, `Tab`, `PageUp`, `PageDown`, `Home`, `End`, `Insert`, `Menu`, `Grave`, `Minus`, `Equals`, `LeftBracket`, `RightBracket`, `Backslash`, `Semicolon`, `Apostrophe`, `Comma`, `Period` i `Slash`. Działa też nazwa Androida bez prefiksu `KEYCODE_`, na przykład `F5` lub `Numpad_5`. Wielkość liter nie ma znaczenia.
+
+Skrót, który działa tylko podczas edycji pola tekstowego, kończy się dopiskiem `while editing`, na przykład `"Ctrl+B while editing"`, a skrót, który działa tylko w trybie przeglądania, dopiskiem `in browse mode`, na przykład `"B in browse mode"`.
 
 Przecinek rozdziela części skrótu sekwencyjnego, na przykład `"SandFly+O, H"`. `"SandFly twice"` oznacza dwa naciśnięcia modyfikatora SandFly.
 
@@ -91,7 +94,9 @@ Mapa telefonu z klawiaturą obsługuje dodatkowe zapisy. Dopisek `alone` oznacza
 
 `id` jest opcjonalne. Inne pozycje mogą się nim posłużyć. `condition` jest opcjonalne. Bez warunku makro może uruchomić się za każdym razem. Opcjonalne `app` ogranicza je do pakietu, na przykład `"com.whatsapp"`. Bez `app` makro działa we wszystkich aplikacjach. Jeśli pole `app` pominięto, ale `condition` zawiera test `app` bez zaprzeczenia i nie ma w nim `"or"`, SandFly ustawi pakiet zgodnie z tym testem.
 
-`"actions": true` dodaje makro do menu **Czynności** elementów w danej aplikacji albo we wszystkich aplikacjach. Opcjonalne `actionsCondition` ma tę samą strukturę co `condition`. Jeśli je ustawisz, makro pojawi się w menu tylko po spełnieniu warunku, na przykład `[{ "test": "focused", "label": "Send", "not": true }]`.
+`"actions": true` dodaje makro do menu **Czynności** elementów w danej aplikacji albo we wszystkich aplikacjach. Opcjonalne `actionsCondition` ma tę samą strukturę co `condition`. Jeśli je ustawisz, makro pojawi się w menu tylko po spełnieniu warunku, na przykład `[{ "test": "focused", "label": "Send", "not": true }]`. `"silentStop": true` zatrzymuje makro bez komunikatu, gdy nie znaleziono elementu kroku lub upłynął czas `wait_until`.
+
+Opcjonalne `folder` to nazwa folderu, w którym makro jest widoczne na ekranie **Makra**, wśród folderów jego aplikacji lub wszystkich aplikacji, na przykład `"Messages"`. Makro bez `folder` zostaje w folderze makra, które zastępuje. Opcjonalne `onConnect` i `onDisconnect` uruchamiają makro, gdy wyjście audio zostanie podłączone lub odłączone: `{ "kind": "any" }`, `"bluetooth"`, `"wired"` albo `{ "kind": "named", "name": "Pixel Buds" }` dla wyjścia o tej nazwie, bez względu na wielkość liter.
 
 Rodzaje kroków:
 
@@ -104,10 +109,11 @@ Rodzaje kroków:
 | `touch_hold` | `label`, `hold`, `slide`, `distance`, `timeout`, `regex`, `field`, `kind` | Przytrzymuje środek przez `hold` ms, opcjonalnie przesuwa o `distance` dp w stronę `slide` i unosi. |
 | `focus_item` | `label`, `timeout`, `regex`, `field`, `kind` | Przenosi fokus dostępności na znaleziony element. |
 | `speak_item` | `label`, `timeout`, `regex`, `field`, `kind` | Czyta element. |
-| `act_item` | `act`, `label`, `times`, `timeout`, `regex`, `field`, `kind` | Przytrzymuje lub przewija `times` razy. `act` to `"long_press"`, `"scroll_forward"` lub `"scroll_backward"`. Jeśli w kroku przewijania nie ma `label`, SandFly przewija największą listę na ekranie. |
+| `act_item` | `act`, `label`, `times`, `timeout`, `regex`, `field`, `kind` | Przytrzymuje lub przewija `times` razy, od 1 do 1000. `act` to `"long_press"`, `"scroll_forward"` lub `"scroll_backward"`. Jeśli w kroku przewijania nie ma `label`, SandFly przewija największą listę na ekranie. |
 | `speak_text` | `text` | Czyta tekst. |
 | `open_app` | `app` | Otwiera aplikację. Podaj polecenie otwarcia. |
 | `type_text` | `text`, `replace` | Wpisuje tekst w polu, na którym jest fokus. `replace` zastępuje zawartość tego pola. |
+| `do` | `do`, `text`, `name`, `number` | Wykonuje działanie podane w `do`. Zobacz [Kroki typu „do”](#do-steps). |
 | `if` | `condition` | Wykonuje kroki po spełnieniu warunku, do `else_if`, `else` lub `end_if`. |
 | `else_if` | `condition` | Sprawdza kolejną możliwość. |
 | `else` | | Obejmuje pozostałe przypadki. |
@@ -117,7 +123,7 @@ Rodzaje kroków:
 | `end_repeat` | | Kończy blok powtórzeń. |
 | `exit_loop` | | Wychodzi z powtórzenia. |
 | `stop` | | Zatrzymuje makro. |
-| `wait_until` | `condition`, `timeout` | Czeka na spełnienie warunku. Po upływie `timeout` ms zatrzymuje makro. |
+| `wait_until` | `condition`, `timeout` | Czeka na spełnienie warunku. Po upływie `timeout` ms zatrzymuje makro. `timeout` wynosi od 500 do 600 000, domyślnie 10 000. |
 
 Pole `timeout` w krokach `tap`, `touch_hold`, `focus_item`, `speak_item` i `act_item` określa czas oczekiwania na element, od 500 do 60 000 ms. Domyślnie wynosi 3000 ms. `label` może pasować w dowolnym miejscu w tekście, opisie, podpowiedzi, stanie lub dymku elementu. Wielkość liter nie ma znaczenia. `"regex": true` traktuje `label` jako wyrażenie regularne. `field` ogranicza szukanie do `"text"`, `"description"`, `"hint"`, `"state"`, `"tooltip"` albo `"id"`, czyli identyfikatora zasobu. `kind` ogranicza szukanie do jednego typu, tak jak w teście `item`. Bez niego pasuje każdy typ.
 
@@ -128,12 +134,45 @@ Warunek to lista do 20 testów połączonych przez „i”. `"or": true` przy te
 | `test` | Pola | Kiedy pasuje |
 | --- | --- | --- |
 | `item` | `label`, `kind`, `regex`, `field` | Element na ekranie zawiera `label`. |
-| `focused` | `label`, `kind`, `regex`, `field` | Element, na którym jest fokus, zawiera `label`. Pusta wartość pasuje do dowolnego tekstu. |
+| `focused` | `label`, `kind`, `regex`, `field` | Element, na którym jest fokus, lub element w nim zawiera `label`. Puste `label` z `kind` pasuje do każdego elementu tego typu. |
+| `focus_inside` | `label`, `regex`, `field` | Element, na którym jest fokus, jest elementem, którego własny tekst zawiera `label`, lub znajduje się w takim elemencie, na przykład w odtwarzaczu wideo znalezionym po identyfikatorze zasobu. |
+| `value` | `name`, `label`, `regex` | Wartość `name` zawiera `label`, bez względu na wielkość liter. Puste `label` pasuje do każdej niepustej wartości. |
 | `app` | `package` | Aktywne okno ma podany pakiet. |
 | `keyboard` | | Klawiatura ekranowa jest widoczna. |
 | `locked` | | Ekran blokady jest widoczny. |
 
 Opcjonalne `kind` może mieć wartość `clickable`, `long_clickable`, `editable`, `scrollable`, `adjustable`, `checkable`, `checked`, `selected`, `heading` lub `enabled`. `clickable`, `long_clickable` i `checked` sprawdzają również kilka poziomów w pobliżu elementu z tekstem. `checked` uwzględnia także zaznaczony przełącznik lub pole w tym samym wierszu.
+
+### Kroki typu „do” {#do-steps}
+
+Krok `do` wykonuje działanie podane w polu `do`. Pola `text`, `name` i `number` zawierają potrzebne dane:
+
+| `do` | Pola | Działanie |
+| --- | --- | --- |
+| `play_sound` | `text` | Odtwarza dźwięk SandFly: `focus`, `actionable`, `click`, `longClick`, `scroll`, `listEnter`, `listExit`, `end`, `enter`, `typo` lub `beep`. |
+| `vibrate` | `number` | Wibruje przez `number` ms, od 1 do 5000. |
+| `play_tone` | `number` | Odtwarza ton o częstotliwości `number` Hz, od 20 do 20 000. |
+| `copy_text` | `text` | Kopiuje tekst do schowka. |
+| `open_link` | `text` | Otwiera adres: `http`, `https`, `mailto`, `tel`, `sms`, `smsto`, `geo` lub `market`. |
+| `open_settings` | `text` | Otwiera stronę ustawień Androida, na przykład `wifi`, `bluetooth`, `accessibility` lub `battery`. |
+| `share_text` | `text` | Udostępnia tekst. |
+| `set_volume` | `name`, `number` | Ustawia głośność `name`, domyślnie `media`, na `number` procent: `media`, `ring`, `notification`, `alarm`, `call`, `system` lub `accessibility`. |
+| `set_ringer` | `text` | Ustawia tryb dzwonka: `normal`, `vibrate` lub `silent`. |
+| `press_keys` | `text` | Naciska klawisze rozdzielone spacjami lub przecinkami, na przykład `"tab enter"`, przez Shizuku. |
+| `show_message` | `text` | Wyświetla tekst w oknie dialogowym i czeka na jego zamknięcie. |
+| `set_value` | `name`, `text` | Zachowuje tekst jako wartość `name`. |
+| `fetch` | `name`, `text` | Pobiera adres i zachowuje stronę jako wartość `name`. |
+| `translate` | `name`, `text` | Tłumaczy tekst i zachowuje tłumaczenie jako wartość `name`. |
+| `ask_ai` | `name`, `text` | Wysyła tekst do używanej usługi AI i zachowuje odpowiedź jako wartość `name`. |
+| `device_control` | `name`, `text` | Zmienia ustawienie urządzenia, na przykład `wifi`, `flashlight` lub `brightness`. Przełącznik przyjmuje `on`, `off` lub `toggle`, suwak liczbę, procent albo `+1` lub `-1`, a wybór opcję lub `next`. |
+| `media` | `text` | Naciska klawisz multimediów: `playPause`, `play`, `pause`, `next`, `previous`, `stop`, `rewind` lub `fastForward`. |
+| `set_timer` | `number`, `text` | Ustawia minutnik na `number` sekund z etykietą `text`. |
+| `set_alarm` | `number`, `text` | Ustawia alarm na `number` minut po północy z etykietą `text`. |
+| `call` | `text` | Dzwoni pod numer. |
+| `send_message` | `name`, `text` | Otwiera do wysłania wiadomość SMS o treści `text` do numeru `name`. |
+| `open_camera` | `text` | Otwiera aparat, z `video` do nagrywania wideo. |
+
+Nazwa wartości ma od 1 do 64 liter, cyfr, kropek, myślników lub podkreśleń. W tekście kroków `do`, `speak_text` i `type_text` `{name}` jest zastępowane wartością `name`. Wartości dostępne w każdym uruchomieniu: `{item}` (element, na którym jest fokus), `{clipboard}`, `{time}`, `{date}`, `{battery}`, `{audio}` (podłączone wyjścia audio) oraz `{device.wifi}` i podobne (stan ustawienia urządzenia). Uruchomienie przez `onConnect` lub `onDisconnect` ma też `{audio.device}`, `{audio.type}` i `{audio.connected}`. SandFly zachowuje do 200 wartości, po 10 000 znaków każda.
 
 ## Profile gestów {#gesture-profiles}
 
@@ -149,7 +188,9 @@ Opcjonalne `kind` może mieć wartość `clickable`, `long_clickable`, `editable
 }
 ```
 
-Gesty pominięte w `gestures` zachowują wcześniejsze działanie. Opcjonalne `swipesBeforeLift` ustawia w tym profilu opcję **Rozpoznawaj przesunięcia przed uniesieniem palca**. Nazwa profilu **Domyślny** jest zajęta.
+Gesty pominięte w `gestures` zachowują wcześniejsze działanie. Opcjonalne `swipesBeforeLift` ustawia w tym profilu opcję **Rozpoznawaj przesunięcia przed uniesieniem palca**. Opcjonalne są też `swipeHoldOnLift` i `heldTouchExplores`, czyli **Wykonuj przesunięcie i przytrzymanie po uniesieniu palca** i **Czytanie dotykiem po gestach wykonywanych przed uniesieniem palca** w tym profilu. Gest ustawiony na `"DEFAULT"` lub `""` jest pomijany. Nazwa profilu **Domyślny** jest zajęta.
+
+**Eksportuj do pliku** na ekranie **Gesty** zapisuje używany układ gestów jako jeden profil gestów z nazwą układu i wszystkimi gestami. **Importuj z pliku** na ekranie **Gesty** przypisuje gesty pierwszego profilu gestów z pliku do używanego układu gestów, zamiast dodawać profil. Pominięte gesty zachowują swoje polecenia, a `swipesBeforeLift` i pozostałe profile nie są odczytywane.
 
 ## Mapy klawiatury {#keymaps}
 
@@ -170,7 +211,18 @@ Gesty pominięte w `gestures` zachowują wcześniejsze działanie. Opcjonalne `s
 
 Po imporcie mapa trafia do własnych map. Otwórz **Skróty klawiszowe** > **Wybierz mapę klawiszy** i wybierz ją z listy. Działania pominięte w `shortcuts` nie mają skrótu. Aby zmienić kilka skrótów, zacznij od eksportu działającej mapy. Każde polecenie ma jeden skrót i każdy skrót prowadzi do jednego polecenia.
 
-`sandFlyKey` przyjmuje `Meta`, `Alt`, `Ctrl+Alt`, `Ctrl+Meta`, `Insert`, `Numpad Insert`, `Sym`, `Right Alt`, `Ctrl`, `Right Shift` lub `Fn`. Domyślnie jest to `Meta`. `sequences` pozwala na skróty złożone. `arrowsNavigate` pozwala używać skrótów bez modyfikatora SandFly również poza trybem przeglądania, jak w NVDA. `plainKeys` pozwala wywoływać skrót dla zwykłego klawisza w połączeniu z modyfikatorem SandFly także podczas pisania, jak w mapie telefonu z klawiaturą. Początkowo jest wyłączone.
+`sandFlyKey` przyjmuje `Meta`, `Alt`, `Ctrl+Alt`, `Ctrl+Meta`, `Insert`, `Numpad Insert`, `Sym`, `Right Alt`, `Ctrl`, `Right Shift` lub `Fn`. Domyślnie jest to `Meta`. `sequences` pozwala na skróty złożone. `arrowsNavigate` pozwala używać skrótów bez modyfikatora SandFly również poza trybem przeglądania, jak w NVDA. `plainKeys` pozwala wywoływać skrót dla zwykłego klawisza w połączeniu z modyfikatorem SandFly także podczas pisania, jak w mapie telefonu z klawiaturą. Jest opcjonalne i domyślnie ma wartość `false`. Te trzy pola to ustawienia domyślne mapy. Eksport zapisuje używane wartości.
+
+Opcjonalne `behavior` zawiera ustawienia z **Działanie mapy klawiszy**, które mapa ma własne. Pominięte ustawienia przyjmują wartości z **Ustawienia domyślne wszystkich map klawiszy**. Pola:
+
+- `text_fields`: **Rozpoczynaj edycję pól tekstowych**, `on_reaching`, `on_tab_or_activation` lub `on_activation`.
+- `keys`: **Klawisze bez modyfikatora SandFly**, `browse_mode`, `outside_editing`, `desktop` lub `keyboard_phone`.
+- `sequences`: **Skróty z dwóch kolejnych klawiszy**, `on` lub `off`.
+- `presses`: **Dwukrotne naciśnięcie i przytrzymanie klawiszy**, `on` lub `off`.
+
+```json
+"behavior": { "text_fields": "on_activation", "keys": "desktop" }
+```
 
 ## Gesty i skróty w aplikacjach {#gestures-and-keyboard-shortcuts-in-apps}
 
@@ -183,7 +235,7 @@ Po imporcie mapa trafia do własnych map. Otwórz **Skróty klawiszowe** > **Wyb
 }
 ```
 
-Każda pozycja odpowiada jednej aplikacji wskazanej nazwą pakietu. Import zastępuje jej dotychczasowe przypisania. Skrót w `keys` bez składnika `SandFly` działa bez tego klawisza.
+Każda pozycja odpowiada jednej aplikacji wskazanej nazwą pakietu. Import zastępuje jej dotychczasowe przypisania. Skrót w `keys` bez składnika `SandFly` działa bez tego klawisza. Opcjonalne `swipeHoldOnLift` i `heldTouchExplores` działają jak w profilach gestów, dla tej aplikacji.
 
 ## Profile ustawień {#settings-profiles}
 
@@ -194,6 +246,7 @@ Każda pozycja odpowiada jednej aplikacji wskazanej nazwą pakietu. Import zast�
   "web": false,
   "reading": true,
   "editing": false,
+  "selection": false,
   "keyboards": ["com.example.keyboard/.KeyboardService"],
   "settings": {
     "pref_vibration": false,
@@ -202,7 +255,7 @@ Każda pozycja odpowiada jednej aplikacji wskazanej nazwą pakietu. Import zast�
 }
 ```
 
-`apps`, `web`, `reading`, `editing` i `keyboards` określają automatyczny wybór profilu w aplikacji, treści WWW, czytaniu ciągłym, edycji oraz przy wyświetlonej klawiaturze. `keyboards` zawiera identyfikatory klawiatur z listy danego urządzenia.
+`apps`, `web`, `reading`, `editing`, `selection` i `keyboards` określają automatyczny wybór profilu w tych aplikacjach, w treści WWW, podczas czytania ciągłego, podczas edycji tekstu, w trybie zaznaczania oraz przy wyświetlonej jednej z tych klawiatur. `keyboards` zawiera identyfikatory klawiatur z listy danego urządzenia.
 
 W `settings` podaj klucze i wartości, które mają obowiązywać przy włączonym profilu. Użyj formatu z opisu urządzenia: wartości logicznej, liczby, napisu lub listy napisów. Ustawienie zapisane jako tekst wymaga cudzysłowów, na przykład `"1.5"`. `null` przywraca dla profilu wartość domyślną. Przy ustawieniach klawiatury i monitora brajlowskiego nazwę pliku podaj przed kluczem, tak jak w opisie formatu, na przykład `"braille_keyboard/key"`.
 
@@ -216,7 +269,7 @@ Profil pomija klucze API, licencję Pro i stan urządzenia, na przykład informa
 { "find": "btw", "replace": "by the way", "regex": false, "wholeWord": true, "app": "", "appName": "" }
 ```
 
-Puste `replace` usuwa dopasowany tekst. `regex` i `wholeWord` są opcjonalne. Słownik symboli ich nie obsługuje. `app` ogranicza wpis do pakietu. Pusta wartość obejmuje wszystkie aplikacje. SandFly odrzuca powtarzane grupy zawierające inne powtórzenia lub alternatywy, na przykład `(a+)+`. Po imporcie limit to 500 wpisów dla symboli i 5000 dla mowy lub brajla.
+`find` ma od 1 do 1000 znaków. `replace` jest wymagane, ma najwyżej 10 000 znaków i może być puste, co usuwa dopasowany tekst. `regex` i `wholeWord` są opcjonalne, domyślnie `false` i `true`. Słownik symboli ich nie obsługuje. `app` ogranicza wpis do pakietu. Pusta wartość obejmuje wszystkie aplikacje. W słowniku mowy `engine` to nazwa pakietu syntezatora mowy, dla wpisu używanego tylko z tym syntezatorem. Brak lub pusta wartość obejmuje wszystkie syntezatory. SandFly odrzuca powtarzane grupy zawierające inne powtórzenia lub alternatywy, na przykład `(a+)+`. Po imporcie limit to 500 wpisów dla symboli i 5000 dla mowy lub brajla.
 
 ## Własne znaki brajlowskie {#custom-braille-characters}
 
@@ -226,7 +279,7 @@ W `brailleCharacters` można przypisać tekst do własnej kombinacji komórek w 
 { "text": ")", "cells": "56-2356", "table": "POLISH" }
 ```
 
-`text` ma od 1 do 50 znaków. `cells` to punkty od 1 do 8 w każdej komórce. Oddziel komórki myślnikiem. Maksimum to 20 komórek. `table` identyfikuje tablicę, na przykład `"POLISH"`, `"POLISH_COMP8"`, `"UEB"` lub `"GERMAN"`. Identyfikatory używanych tabel znajdziesz w pliku wyeksportowanym z ekranu **Własne znaki brajlowskie**. SandFly zachowuje do 500 znaków niestandardowych.
+`text` ma od 1 do 50 znaków. `cells` to punkty od 1 do 8 w każdej komórce. Oddziel komórki myślnikiem, spacją lub ukośnikiem. Maksimum to 20 komórek. `table` identyfikuje tablicę, na przykład `"POLISH"`, `"POLISH_COMP8"`, `"UEB"` lub `"GERMAN"`. Identyfikatory używanych tabel znajdziesz w pliku wyeksportowanym z ekranu **Własne znaki brajlowskie**. SandFly zachowuje do 500 znaków niestandardowych.
 
 ## Własne polecenia głosowe {#custom-voice-commands}
 
@@ -234,4 +287,4 @@ W `brailleCharacters` można przypisać tekst do własnej kombinacji komórek w 
 { "phrase": "open mail", "command": "MACRO:Open mail" }
 ```
 
-SandFly zachowuje do 500 własnych poleceń głosowych.
+`phrase` ma najwyżej 200 znaków. SandFly zachowuje do 500 własnych poleceń głosowych.

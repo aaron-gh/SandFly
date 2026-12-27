@@ -44,6 +44,7 @@ import io.github.aaron_gh.sandfly.screenreader.Mappers.Variables;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenState;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.Filter;
@@ -52,6 +53,7 @@ import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 import io.github.aaron_gh.sandfly.utils.LogDepth;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy;
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SearchDirectionOrUnknown;
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategyUtils;
@@ -272,15 +274,20 @@ public class FocusFeedbackMapper {
     return upDown && !sideways;
   }
 
-  /** Feedback-mapping function. */
+  /**
+   * Feedback-mapping function. {@code ownPackage} is the screen reader's package, whose windows are
+   * not read ahead; see {@link WindowNodePrefetcher#prefetch}.
+   */
   public static Part.@Nullable Builder onNodeManuallyScrolled(
-      Variables variables, int depth, FocusFinder focusFinder) {
+      Variables variables, int depth, FocusFinder focusFinder, String ownPackage) {
 
     LogDepth.logFunc(Mappers.LOG_TAG, ++depth, "onNodeManuallyScrolled");
 
     // Showing an item that is already in view could move the content the user just scrolled.
     @Nullable AccessibilityNodeInfoCompat item = variables.itemInView(depth);
     if (item != null) {
+      // On a page, the browse buffer's item, such as a heading rather than its text.
+      item = BrowseBuffers.itemFor(item);
       return Feedback.part()
           .setFocus(
               Feedback.focus(
@@ -295,6 +302,22 @@ public class FocusFeedbackMapper {
     @Nullable AccessibilityNodeInfoCompat scrolledNode = variables.source(depth); // Not owner.
     if (scrolledNode == null) {
       return null;
+    }
+    @Nullable AccessibilityNodeInfoCompat browseItem = BrowseBuffers.getFocusedItem();
+    if (browseItem != null
+        && browseItem.getWindowId() == scrolledNode.getWindowId()
+        && BrowseBuffers.windowsWithPages().contains(scrolledNode.getWindowId())) {
+      // A page scrolled to show an item that browse mode moved to, whose node the page then drew
+      // again: browse mode keeps its place, and the page itself isn't focused.
+      return null;
+    }
+
+    // The scroll cleared the scrolled node's subtree from Android's node cache, and the order
+    // below reads it again one node at a time: a launcher's pages took 350 to 440 ms on each page
+    // turn (#541). Read it on several threads first, as a swipe does before it builds its order.
+    // The order reads nothing below web content, which is read through its own actions.
+    if (!WebInterfaceUtils.supportsWebActions(scrolledNode)) {
+      WindowNodePrefetcher.prefetch(scrolledNode, ownPackage);
     }
 
     // Try to focus on the next/previous focusable node.

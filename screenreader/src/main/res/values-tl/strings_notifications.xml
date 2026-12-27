@@ -413,4 +413,5 @@
     <string name="notification_stream_notification">Volume ng notification</string>
     <string name="notification_stream_alarm">Volume ng alarm</string>
     <string name="notification_history_tile_label">Kasaysayan ng notification</string>
+    <string name="notification_summary_lock_screen_title">Basahin ang mga notification sa lock screen kapag na-on ang screen</string>
 </resources>

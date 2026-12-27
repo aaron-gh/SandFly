@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Annulla</string>
     <string name="radial_menu_closed">Menù chiuso</string>
     <string name="hint_radial_menu">Tocca il centro dello schermo e scorri verso un elemento, poi solleva il dito per selezionarlo. Solleva il dito al centro per chiudere.</string>
+    <string name="hint_radial_menu_at_touch">Tocca dove si è aperto il menu e scorri verso un elemento, poi solleva il dito per selezionarlo. Solleva il dito al centro per chiudere.</string>
 </resources>

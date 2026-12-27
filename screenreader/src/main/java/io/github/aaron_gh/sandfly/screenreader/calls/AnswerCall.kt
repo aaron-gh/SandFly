@@ -26,6 +26,7 @@ import android.util.Log
 import androidx.annotation.MainThread
 import io.github.aaron_gh.sandfly.screenreader.calls.CallNotifications.Sent
 import io.github.aaron_gh.sandfly.screenreader.permission.PermissionUtils
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import java.util.function.Consumer
 
 /**
@@ -34,6 +35,7 @@ import java.util.function.Consumer
  */
 object AnswerCall {
   private const val TAG = "AnswerCall"
+  internal const val COMMAND = "Answer call"
 
   /** The result of the Answer call and End call commands. */
   enum class Result {
@@ -50,15 +52,15 @@ object AnswerCall {
    * Answers the ringing call and passes the result to [result], at once or once the notification
    * listener has connected. [callState] is the TelephonyManager call state SandFly follows, which stays
    * idle without READ_PHONE_STATE. A ringing phone call is answered through Telecom; else an app's
-   * ringing call through its notification; else, when the audio mode is the ringtone's, through
-   * Telecom. The self-managed calls of apps such as WhatsApp and Signal also set the call state,
-   * but Telecom ignores them: with no managed call, the notification comes first. The result is
-   * logged.
+   * ringing call through its notification; else, when a call rings, an app's call through a
+   * notification without call style ([answerRingingAppCall]), or else through Telecom. The
+   * self-managed calls of apps such as WhatsApp and Signal also set the call state, but Telecom
+   * ignores them: with no managed call, the notification comes first. The result is logged.
    */
   @JvmStatic
   @MainThread
   fun answer(context: Context, callState: Int, result: Consumer<Result>) {
-    answer(context, callState, "Answer call", connect = true, result)
+    answer(context, callState, COMMAND, connect = true, result)
   }
 
   /**
@@ -88,10 +90,33 @@ object AnswerCall {
           Sent.SENT -> Result.DONE
           Sent.FAILED -> Result.FAILED
           Sent.NONE ->
-            if (isRinging(callState, audioMode(context))) answerByTelecom(context)
-            else Result.NO_CALL
+            if (isRinging(callState, audioMode(context))) {
+              answerRingingAppCall(context) ?: answerByTelecom(context)
+            } else Result.NO_CALL
         }
       )
+    }
+  }
+
+  /**
+   * Answers an app's ringing call whose notification has no call style, as WhatsApp's while the
+   * device is locked. Only while no call is in progress, by the audio mode, and Telecom has no
+   * managed call, so the ringing call is a self-managed one that Telecom doesn't answer. Null when
+   * that isn't so or no such notification is found.
+   */
+  @MainThread
+  private fun answerRingingAppCall(context: Context): Result? {
+    val mode = audioMode(context)
+    if (
+      (mode != AudioManager.MODE_RINGTONE && mode != AudioManager.MODE_NORMAL) ||
+        inManagedCall(context) != false
+    ) {
+      return null
+    }
+    return when (CallNotifications.answerRinging(context)) {
+      Sent.SENT -> Result.DONE
+      Sent.FAILED -> Result.FAILED
+      Sent.NONE -> null
     }
   }
 
@@ -143,15 +168,27 @@ object AnswerCall {
     }
   }
 
-  /** Logs the result of the call [command], and what it was found with. */
+  /**
+   * Logs the result of the call [command] and what it was found with, and notes it in the Call log
+   * unless Primary action or Secondary action found no call outside one.
+   */
   @MainThread
   internal fun log(context: Context, command: String, callState: Int, result: Result) {
-    Log.i(
-      TAG,
+    val mode = audioMode(context)
+    val line =
       "$command: $result; call state $callState, managed call ${inManagedCall(context)}, " +
-        "audio mode ${audioMode(context)}, " +
-        CallNotifications.describeForLog(context),
-    )
+        "audio mode $mode, " +
+        CallNotifications.describeForLog(context)
+    Log.i(TAG, line)
+    if (
+      result != Result.NO_CALL ||
+        callState != TelephonyManager.CALL_STATE_IDLE ||
+        mode != AudioManager.MODE_NORMAL ||
+        command == COMMAND ||
+        command == EndCall.COMMAND
+    ) {
+      ReportNotes.calls.add(line)
+    }
   }
 
   @JvmStatic

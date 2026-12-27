@@ -54,6 +54,14 @@
   <string name="value_pager_page">Page</string>
   <string name="value_progress_bar">Progress bar</string>
   <string name="value_webview">Webview</string>
+  <string name="value_main_content">Pangunahing content</string>
+  <string name="value_navigation">Navigation</string>
+  <string name="value_search">Paghahanap</string>
+  <string name="value_form">Form</string>
+  <string name="value_banner">Banner</string>
+  <string name="value_content_information">Impormasyon ng content</string>
+  <string name="value_complementary">Karagdagang content</string>
+  <string name="value_article">Artikulo</string>
   <string name="value_password">password</string>
   <string name="value_sliding_drawer_opened">Nakabukas ang sliding drawer</string>
   <string name="value_options_menu_open">Mga Opsyon</string>

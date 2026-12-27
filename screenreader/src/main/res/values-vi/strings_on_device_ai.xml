@@ -70,4 +70,6 @@
     <string name="summary_pref_on_device_ai_ignore_memory_limits">Cho phép chọn mô hình cần nhiều bộ nhớ hơn dung lượng của điện thoại này và tải mô hình mà không kiểm tra bộ nhớ trống, để kiểm tra điều xảy ra khi Android dừng mô hình.</string>
     <string name="on_device_ai_not_enough_memory">Không đủ bộ nhớ trống cho %1$s. Hãy đóng một số ứng dụng hoặc chọn mô hình nhỏ hơn trong phần cài đặt AI trên thiết bị.</string>
     <string name="on_device_ai_stopped">%1$s đã dừng, có thể do điện thoại hết bộ nhớ. Hãy chọn mô hình nhỏ hơn trong phần cài đặt AI trên thiết bị.</string>
+    <string name="on_device_ai_timed_out">%1$s mất quá nhiều thời gian để trả lời. Hãy thử lại hoặc đặt Giới hạn thời gian trả lời dài hơn trong cài đặt AI trên thiết bị.</string>
+    <string name="on_device_ai_still_stopping">Mô hình trên thiết bị vẫn đang dừng câu trả lời trước. Hãy thử lại sau giây lát.</string>
 </resources>

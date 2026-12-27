@@ -69,4 +69,5 @@
     <string name="translation_swapped">Daripada <xliff:g id="source" example="German">%1$s</xliff:g> ke <xliff:g id="target" example="English">%2$s</xliff:g></string>
     <string name="translation_title">Terjemahan</string>
     <string name="translation_untranslated_none">Tiada</string>
+    <string name="translation_service_ml_kit">Pada peranti (ML Kit)</string>
 </resources>

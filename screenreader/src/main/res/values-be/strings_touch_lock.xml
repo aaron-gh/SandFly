@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Нічога</string>
     <string name="value_locked_touch_sound">Гук</string>
     <string name="value_locked_touch_vibration">Вібрацыя</string>
+    <string name="value_lock_touch_proximity_in_call">Пакуль датчык набліжэння закрыты падчас выкліку</string>
 </resources>

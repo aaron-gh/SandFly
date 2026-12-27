@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Atcelt</string>
     <string name="radial_menu_closed">Izvēlne aizvērta</string>
     <string name="hint_radial_menu">Pieskarieties ekrāna vidum un velciet uz vienumu, pēc tam paceliet pirkstu, lai to atlasītu. Lai aizvērtu, paceliet pirkstu vidū.</string>
+    <string name="hint_radial_menu_at_touch">Pieskarieties vietā, kur atvērās izvēlne, un velciet uz vienumu, pēc tam paceliet pirkstu, lai to atlasītu. Paceliet pirkstu vidū, lai aizvērtu.</string>
 </resources>

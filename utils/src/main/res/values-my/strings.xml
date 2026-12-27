@@ -89,4 +89,507 @@
   <string name="color_purple">ခရမ်း</string>
     <string name="granularity_sentence">စာကြောင်းများ</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g> အီမိုဂျီ</string>
+    <string name="math_role">သင်္ချာ</string>
+    <string name="math_squared">%1$s နှစ်ထပ်</string>
+    <string name="math_cubed">%1$s သုံးထပ်</string>
+    <string name="math_power">%1$s ၏ %2$s ထပ်</string>
+    <string name="math_power_end">%1$s ၏ %2$s ထပ်၊ ထပ်ညွှန်း အဆုံး</string>
+    <string name="math_sub">%1$s အောက်ညွှန်း %2$s</string>
+    <string name="math_sub_end">%1$s အောက်ညွှန်း %2$s၊ အောက်ညွှန်း အဆုံး</string>
+    <string name="math_prime">%1$s ပရိုင်း</string>
+    <string name="math_double_prime">%1$s ဒဗယ်လ် ပရိုင်း</string>
+    <string name="math_triple_prime">%1$s ထရီပယ်လ် ပရိုင်း</string>
+    <string name="math_fraction_simple">%2$s ပုံ %1$s</string>
+    <string name="math_fraction">အပိုင်းကိန်း၊ ပိုင်းဝေ %1$s၊ ပိုင်းခြေ %2$s၊ အပိုင်းကိန်း အဆုံး</string>
+    <string name="math_square_root_simple">%1$s ၏ နှစ်ထပ်ကိန်းရင်း</string>
+    <string name="math_square_root">%1$s ၏ နှစ်ထပ်ကိန်းရင်း၊ ကိန်းရင်း အဆုံး</string>
+    <string name="math_cube_root_simple">%1$s ၏ သုံးထပ်ကိန်းရင်း</string>
+    <string name="math_cube_root">%1$s ၏ သုံးထပ်ကိန်းရင်း၊ ကိန်းရင်း အဆုံး</string>
+    <string name="math_root">%2$s ၏ %1$s ထပ်ကိန်းရင်း၊ ကိန်းရင်း အဆုံး</string>
+    <string name="math_absolute_value_simple">%1$s ၏ ပကတိတန်ဖိုး</string>
+    <string name="math_absolute_value">%1$s ၏ ပကတိတန်ဖိုး၊ ပကတိတန်ဖိုး အဆုံး</string>
+    <string name="math_norm">%1$s ၏ နော်မ်၊ နော်မ် အဆုံး</string>
+    <string name="math_floor">%1$s ၏ အောက်ကိန်းပြည့်၊ အောက်ကိန်းပြည့် အဆုံး</string>
+    <string name="math_ceiling">%1$s ၏ အထက်ကိန်းပြည့်၊ အထက်ကိန်းပြည့် အဆုံး</string>
+    <string name="math_from_to">%2$s မှ %3$s အထိ %1$s</string>
+    <string name="math_lower_limit">%2$s အတွက် %1$s</string>
+    <string name="math_upper_limit">%2$s အထိ %1$s</string>
+    <string name="math_limit_as">%1$s၊ %2$s</string>
+    <string name="math_approaches">သို့ ချဉ်းကပ်</string>
+    <string name="math_bar">%1$s ဘား</string>
+    <string name="math_hat">%1$s ဟတ်</string>
+    <string name="math_vector">ဗက်တာ %1$s</string>
+    <string name="math_dot_accent">%1$s ဒေါ့</string>
+    <string name="math_double_dot_accent">%1$s ဒဗယ်လ် ဒေါ့</string>
+    <string name="math_tilde">%1$s တီလ်ဒါ</string>
+    <string name="math_underlined">မျဉ်းသားထားသော %1$s</string>
+    <string name="math_with_above">%1$s၊ အပေါ်တွင် %2$s</string>
+    <string name="math_with_below">%1$s၊ အောက်တွင် %2$s</string>
+    <string name="math_function_of">%1$s ၏ %2$s</string>
+    <string name="math_capital">စာလုံးကြီး %1$s</string>
+    <string name="math_negative">အနုတ်</string>
+    <string name="math_matrix">%1$d တန်း %2$d တိုင် မက်ထရစ်</string>
+    <string name="math_determinant">%1$d တန်း %2$d တိုင် ဒီတာမိနင့်</string>
+    <string name="math_table">%1$d တန်း %2$d တိုင် ဇယား</string>
+    <string name="math_column_matrix">%1$d တန်း %2$d တိုင် ကော်လံ မက်ထရစ်</string>
+    <string name="math_row_matrix">%1$d တန်း %2$d တိုင် အတန်း မက်ထရစ်</string>
+    <plurals name="math_cases">
+        <item quantity="other">အခြေအနေ %d ခု</item>
+    </plurals>
+    <string name="math_case">အခြေအနေ %1$d</string>
+    <string name="math_if">အကယ်၍</string>
+    <string name="math_row">အတန်း %1$d</string>
+    <string name="math_column">ကော်လံ %1$d</string>
+    <string name="math_open_paren">ကွင်းစ</string>
+    <string name="math_close_paren">ကွင်းပိတ်</string>
+    <string name="math_open_bracket">လေးထောင့်ကွင်းစ</string>
+    <string name="math_close_bracket">လေးထောင့်ကွင်းပိတ်</string>
+    <string name="math_open_brace">တွန့်ကွင်းစ</string>
+    <string name="math_close_brace">တွန့်ကွင်းပိတ်</string>
+    <string name="math_open_angle">ထောင့်ကွင်းစ</string>
+    <string name="math_close_angle">ထောင့်ကွင်းပိတ်</string>
+    <string name="math_empty">ဗလာ</string>
+    <string name="math_in">%1$s ထဲသို့</string>
+    <string name="math_out_of">%1$s မှ ထွက်</string>
+    <string name="math_end">သင်္ချာ အဆုံး</string>
+    <string name="math_start">သင်္ချာ အစ</string>
+    <string name="math_zoomed_in">အတွင်းဆုံးအထိ ချဲ့ထားသည်</string>
+    <string name="math_zoomed_out">အပြင်ဆုံးအထိ ချုံ့ထားသည်</string>
+    <string name="math_numerator">ပိုင်းဝေ</string>
+    <string name="math_denominator">ပိုင်းခြေ</string>
+    <string name="math_base">အခြေ</string>
+    <string name="math_exponent">ထပ်ညွှန်း</string>
+    <string name="math_subscript">အောက်ညွှန်း</string>
+    <string name="math_radicand">ကိန်းရင်းအတွင်းကိန်း</string>
+    <string name="math_index">ကိန်းရင်းညွှန်း</string>
+    <string name="math_lower_limit_part">အောက်ကန့်သတ်</string>
+    <string name="math_upper_limit_part">အထက်ကန့်သတ်</string>
+    <string name="math_below">အောက်</string>
+    <string name="math_above">အပေါ်</string>
+    <string name="math_plus">အပေါင်း</string>
+    <string name="math_minus">အနုတ်</string>
+    <string name="math_times">အမြှောက်</string>
+    <string name="math_divided_by">အစား</string>
+    <string name="math_plus_or_minus">အပေါင်း သို့မဟုတ် အနုတ်</string>
+    <string name="math_minus_or_plus">အနုတ် သို့မဟုတ် အပေါင်း</string>
+    <string name="math_equals">ညီမျှ</string>
+    <string name="math_not_equal">မညီမျှ</string>
+    <string name="math_less_than">ငယ်</string>
+    <string name="math_greater_than">ကြီး</string>
+    <string name="math_less_or_equal">ငယ် သို့မဟုတ် ညီမျှ</string>
+    <string name="math_greater_or_equal">ကြီး သို့မဟုတ် ညီမျှ</string>
+    <string name="math_approximately">ခန့်မှန်းခြေ ညီမျှ</string>
+    <string name="math_identical">ထပ်တူညီ</string>
+    <string name="math_similar">ဆင်တူ</string>
+    <string name="math_congruent">ထပ်တူကျ</string>
+    <string name="math_proportional">အချိုးကျ</string>
+    <string name="math_much_less">အလွန်ငယ်</string>
+    <string name="math_much_greater">အလွန်ကြီး</string>
+    <string name="math_defined_as">ဟု သတ်မှတ်သည်</string>
+    <string name="math_infinity">အနန္တ</string>
+    <string name="math_partial">ပါရှယ်</string>
+    <string name="math_del">နာဘလာ</string>
+    <string name="math_element_of">၏ အဖွဲ့ဝင်</string>
+    <string name="math_not_element_of">၏ အဖွဲ့ဝင် မဟုတ်</string>
+    <string name="math_contains">အဖွဲ့ဝင်အဖြစ် ပါဝင်</string>
+    <string name="math_subset">၏ အစုခွဲ</string>
+    <string name="math_subset_or_equal">၏ အစုခွဲ သို့မဟုတ် ညီမျှ</string>
+    <string name="math_superset">၏ အစုကြီး</string>
+    <string name="math_superset_or_equal">၏ အစုကြီး သို့မဟုတ် ညီမျှ</string>
+    <string name="math_union">ပေါင်းစု</string>
+    <string name="math_intersection">ဆုံစု</string>
+    <string name="math_set_minus">အစုနုတ်</string>
+    <string name="math_empty_set">ဗလာအစု</string>
+    <string name="math_for_all">အားလုံးအတွက်</string>
+    <string name="math_there_exists">ရှိသည်</string>
+    <string name="math_there_does_not_exist">မရှိ</string>
+    <string name="math_not">မဟုတ်</string>
+    <string name="math_and">နှင့်</string>
+    <string name="math_or">သို့မဟုတ်</string>
+    <string name="math_right_arrow">ညာမြား</string>
+    <string name="math_left_arrow">ဘယ်မြား</string>
+    <string name="math_left_right_arrow">ဘယ်ညာမြား</string>
+    <string name="math_implies">ဆိုလိုသည်</string>
+    <string name="math_implied_by">ဖြင့် ဆိုလိုသည်</string>
+    <string name="math_if_and_only_if">လျှင်နှင့် လျှင်သာ</string>
+    <string name="math_maps_to">သို့ ဆက်စပ်</string>
+    <string name="math_up_arrow">အပေါ်မြား</string>
+    <string name="math_down_arrow">အောက်မြား</string>
+    <string name="math_ellipsis">အစက် အစက် အစက်</string>
+    <string name="math_vertical_ellipsis">ဒေါင်လိုက် အစက်များ</string>
+    <string name="math_diagonal_ellipsis">ထောင့်ဖြတ် အစက်များ</string>
+    <string name="math_composed_with">ပေါင်းစပ်</string>
+    <string name="math_degrees">ဒီဂရီ</string>
+    <string name="math_angle">ထောင့်</string>
+    <string name="math_measured_angle">တိုင်းထားသော ထောင့်</string>
+    <string name="math_perpendicular">ထောင့်မတ်ကျ</string>
+    <string name="math_parallel">အပြိုင်</string>
+    <string name="math_triangle">တြိဂံ</string>
+    <string name="math_divides">စားပြတ်</string>
+    <string name="math_therefore">ထို့ကြောင့်</string>
+    <string name="math_because">အဘယ်ကြောင့်ဆိုသော်</string>
+    <string name="math_factorial">ဖက်တိုရီရယ်</string>
+    <string name="math_percent">ရာခိုင်နှုန်း</string>
+    <string name="math_direct_sum">တိုက်ရိုက် ပေါင်းလဒ်</string>
+    <string name="math_tensor_product">တင်ဆာ မြှောက်လဒ်</string>
+    <string name="math_slash">စား</string>
+    <string name="math_sum">ပေါင်းလဒ်</string>
+    <string name="math_product">မြှောက်လဒ်</string>
+    <string name="math_coproduct">ကိုပရိုဒက်</string>
+    <string name="math_integral">အင်တီဂရယ်</string>
+    <string name="math_double_integral">နှစ်ထပ် အင်တီဂရယ်</string>
+    <string name="math_triple_integral">သုံးထပ် အင်တီဂရယ်</string>
+    <string name="math_contour_integral">ကွန်တိုး အင်တီဂရယ်</string>
+    <string name="math_big_union">ပေါင်းစု</string>
+    <string name="math_big_intersection">ဆုံစု</string>
+    <string name="math_sine">ဆိုင်း</string>
+    <string name="math_cosine">ကိုဆိုင်း</string>
+    <string name="math_tangent">တန်းဂျင့်</string>
+    <string name="math_cotangent">ကိုတန်းဂျင့်</string>
+    <string name="math_secant">စီကန့်</string>
+    <string name="math_cosecant">ကိုစီကန့်</string>
+    <string name="math_arcsine">အာ့ခ် ဆိုင်း</string>
+    <string name="math_arccosine">အာ့ခ် ကိုဆိုင်း</string>
+    <string name="math_arctangent">အာ့ခ် တန်းဂျင့်</string>
+    <string name="math_hyperbolic_sine">ဟိုက်ပါဘောလစ် ဆိုင်း</string>
+    <string name="math_hyperbolic_cosine">ဟိုက်ပါဘောလစ် ကိုဆိုင်း</string>
+    <string name="math_hyperbolic_tangent">ဟိုက်ပါဘောလစ် တန်းဂျင့်</string>
+    <string name="math_hyperbolic_cotangent">ဟိုက်ပါဘောလစ် ကိုတန်းဂျင့်</string>
+    <string name="math_log">လော့ဂ်</string>
+    <string name="math_natural_log">သဘာဝ လော့ဂ်</string>
+    <string name="math_exponential">ထပ်ညွှန်း ဖန်ရှင်</string>
+    <string name="math_limit">လစ်မစ်</string>
+    <string name="math_limit_inferior">အောက် လစ်မစ်</string>
+    <string name="math_limit_superior">အထက် လစ်မစ်</string>
+    <string name="math_maximum">အများဆုံး</string>
+    <string name="math_minimum">အနည်းဆုံး</string>
+    <string name="math_supremum">ဆူပရီမမ်</string>
+    <string name="math_infimum">အင်ဖီမမ်</string>
+    <string name="math_determinant_function">ဒီတာမိနင့်</string>
+    <string name="math_dimension">ဒိုင်မင်းရှင်း</string>
+    <string name="math_kernel">ကာနယ်</string>
+    <string name="math_degree_function">ဒီဂရီ</string>
+    <string name="math_gcd">အကြီးဆုံး ဘုံဆခွဲကိန်း</string>
+    <string name="math_argument">အာဂျူမင့်</string>
+    <string name="math_probability">ဖြစ်နိုင်ခြေ</string>
+    <string name="math_modulo">မော့ဒ်</string>
+    <string name="math_alpha">အယ်လ်ဖာ</string>
+    <string name="math_beta">ဘီတာ</string>
+    <string name="math_gamma">ဂမ်မာ</string>
+    <string name="math_delta">ဒယ်လ်တာ</string>
+    <string name="math_epsilon">အက်ပ်ဆီလွန်</string>
+    <string name="math_zeta">ဇီတာ</string>
+    <string name="math_eta">အီတာ</string>
+    <string name="math_theta">သီတာ</string>
+    <string name="math_iota">အိုင်အိုတာ</string>
+    <string name="math_kappa">ကပ်ပါ</string>
+    <string name="math_lambda">လမ်ဒါ</string>
+    <string name="math_mu">မျူ</string>
+    <string name="math_nu">နျူ</string>
+    <string name="math_xi">ဇိုင်</string>
+    <string name="math_omicron">အိုမီခရွန်</string>
+    <string name="math_pi">ပိုင်</string>
+    <string name="math_rho">ရို</string>
+    <string name="math_sigma">ဆစ်ဂ်မာ</string>
+    <string name="math_tau">တောင်</string>
+    <string name="math_upsilon">အုပ်ဆီလွန်</string>
+    <string name="math_phi">ဖိုင်</string>
+    <string name="math_chi">ခိုင်</string>
+    <string name="math_psi">ဆိုင်</string>
+    <string name="math_omega">အိုမီဂါ</string>
+    <string name="math_real_numbers">ကိန်းစစ်များ</string>
+    <string name="math_natural_numbers">သဘာဝကိန်းများ</string>
+    <string name="math_integers">ကိန်းပြည့်များ</string>
+    <string name="math_rational_numbers">ရာရှင်နယ်ကိန်းများ</string>
+    <string name="math_complex_numbers">ကွန်ပလက်စ်ကိန်းများ</string>
+    <string name="math_script_l">စခရစ် l</string>
+    <string name="math_h_bar">h ဘား</string>
+    <string name="math_aleph">အလက်ဖ်</string>
+    <plurals name="math_unit_m">
+        <item quantity="other">မီတာ</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="other">စင်တီမီတာ</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="other">မီလီမီတာ</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="other">ကီလိုမီတာ</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="other">မိုက်ခရိုမီတာ</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="other">နာနိုမီတာ</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="other">စက္ကန့်</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="other">မီလီစက္ကန့်</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="other">မိုက်ခရိုစက္ကန့်</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="other">နာနိုစက္ကန့်</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="other">မိနစ်</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="other">နာရီ</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="other">ဂရမ်</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="other">ကီလိုဂရမ်</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="other">မီလီဂရမ်</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="other">မိုက်ခရိုဂရမ်</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="other">နယူတန်</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="other">ကီလိုနယူတန်</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="other">ဂျူး</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="other">ကီလိုဂျူး</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="other">မဂ္ဂါဂျူး</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="other">ဝပ်</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="other">ကီလိုဝပ်</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="other">မဂ္ဂါဝပ်</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="other">ပါစကယ်</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="other">ကီလိုပါစကယ်</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="other">ဟက်တိုပါစကယ်</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="other">ဟတ်ဇ်</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="other">ကီလိုဟတ်ဇ်</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="other">မဂ္ဂါဟတ်ဇ်</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="other">ဂီဂါဟတ်ဇ်</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="other">ဗို့</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="other">မီလီဗို့</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="other">ကီလိုဗို့</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="other">အမ်ပီယာ</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="other">မီလီအမ်ပီယာ</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="other">အုမ်း</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="other">ကီလိုအုမ်း</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="other">မဂ္ဂါအုမ်း</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="other">ကယ်လ်ဗင်</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="other">ဒီဂရီ စင်တီဂရိတ်</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="other">ဒီဂရီ ဖာရင်ဟိုက်</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="other">မိုးလ်</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="other">မီလီမိုးလ်</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="other">လီတာ</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="other">မီလီလီတာ</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="other">အီလက်ထရွန်ဗို့</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="other">ကီလိုအီလက်ထရွန်ဗို့</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="other">မဂ္ဂါအီလက်ထရွန်ဗို့</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="other">ကူလုံ</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="other">တက်စလာ</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="other">ကန်ဒဲလာ</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="other">ပေါင်</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="other">ပေ</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="other">လက်မ</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="other">မိုင်</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="other">ကီလိုဝပ်နာရီ</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="other">ဝပ်နာရီ</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="other">ဒက်ဆီဘယ်</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="other">လေထုဖိအား</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="other">ဘား</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="other">ကယ်လိုရီ</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="other">ကီလိုကယ်လိုရီ</item>
+    </plurals>
+    <string name="math_bold">စာလုံးထူ %1$s</string>
+    <string name="math_script">စခရစ် %1$s</string>
+    <string name="math_fraktur">ဖရက်တာ %1$s</string>
+    <string name="math_dot_product">ဒေါ့</string>
+    <string name="math_cross_product">ခရော့စ်</string>
+    <string name="math_magnitude">%1$s ၏ ပမာဏ</string>
+    <string name="math_per">တစ်</string>
+    <string name="math_yields">ထွက်ရှိ</string>
+    <string name="math_equilibrium">နှင့် မျှခြေဖြစ်</string>
+    <string name="math_state_aq">ရေပျော်</string>
+    <string name="math_state_s">အစိုင်အခဲ</string>
+    <string name="math_state_l">အရည်</string>
+    <string name="math_state_g">ဓာတ်ငွေ့</string>
+    <string name="math_derivative">%2$s နှင့်စပ်လျဉ်း၍ %1$s ၏ ဆင်းသက်ကိန်း</string>
+    <string name="math_second_derivative">%2$s နှင့်စပ်လျဉ်း၍ %1$s ၏ ဒုတိယ ဆင်းသက်ကိန်း</string>
+    <string name="math_partial_derivative">%2$s နှင့်စပ်လျဉ်း၍ %1$s ၏ တစ်စိတ်တစ်ပိုင်း ဆင်းသက်ကိန်း</string>
+    <string name="math_second_partial_derivative">%2$s နှင့်စပ်လျဉ်း၍ %1$s ၏ ဒုတိယ တစ်စိတ်တစ်ပိုင်း ဆင်းသက်ကိန်း</string>
+    <string name="math_derivative_by">%1$s နှင့်စပ်လျဉ်း၍ ဆင်းသက်ကိန်း</string>
+    <string name="math_partial_derivative_by">%1$s နှင့်စပ်လျဉ်း၍ တစ်စိတ်တစ်ပိုင်း ဆင်းသက်ကိန်း</string>
+    <string name="math_bra">ဘရာ %1$s</string>
+    <string name="math_ket">ကက် %1$s</string>
+    <string name="math_braket">ဘရာ %1$s ကက် %2$s</string>
+    <string name="math_nuclide">%1$s %2$s၊ အက်တမ်နံပါတ် %3$s</string>
+    <string name="seq_alanine">အလာနင်း</string>
+    <string name="seq_arginine">အာဂျီနင်း</string>
+    <string name="seq_asparagine">အက်စပါရာဂျင်း</string>
+    <string name="seq_aspartic_acid">အက်စပါတစ် အက်ဆစ်</string>
+    <string name="seq_cysteine">ဆစ်စတိန်း</string>
+    <string name="seq_glutamic_acid">ဂလူတမစ် အက်ဆစ်</string>
+    <string name="seq_glutamine">ဂလူတာမင်း</string>
+    <string name="seq_glycine">ဂလိုင်ဆင်း</string>
+    <string name="seq_histidine">ဟစ်စတီဒင်း</string>
+    <string name="seq_isoleucine">အိုင်ဆိုလူဆင်း</string>
+    <string name="seq_leucine">လူဆင်း</string>
+    <string name="seq_lysine">လိုင်ဆင်း</string>
+    <string name="seq_methionine">မက်သီယိုနင်း</string>
+    <string name="seq_phenylalanine">ဖီနိုင်းလ်အလာနင်း</string>
+    <string name="seq_proline">ပရိုလင်း</string>
+    <string name="seq_serine">ဆီရင်း</string>
+    <string name="seq_threonine">သရီယိုနင်း</string>
+    <string name="seq_tryptophan">ထရစ်ပတိုဖန်</string>
+    <string name="seq_tyrosine">တိုင်ရိုဆင်း</string>
+    <string name="seq_valine">ဗယ်လင်း</string>
+    <string name="seq_stop">ရပ်</string>
+    <string name="seq_dna">DNA အစီအစဉ်</string>
+    <string name="seq_rna">RNA အစီအစဉ်</string>
+    <string name="seq_protein">ပရိုတင်း အစီအစဉ်</string>
+    <string name="seq_gc">GC ပါဝင်မှု %1$d ရာခိုင်နှုန်း</string>
+    <string name="seq_codon">ကိုဒွန် %1$d</string>
+    <string name="seq_base">ဘေ့စ် %1$d၊ %2$s</string>
+    <string name="seq_residue">ကျန်ကြွင်း %1$d</string>
+    <string name="seq_end">အစီအစဉ် အဆုံး</string>
+    <string name="seq_start">အစီအစဉ် အစ</string>
+    <string name="seq_end_of_codon">ကိုဒွန် အဆုံး</string>
+    <string name="seq_start_of_codon">ကိုဒွန် အစ</string>
+    <plurals name="seq_bases">
+        <item quantity="other">ဘေ့စ် %d ခု</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="other">ကိုဒွန် %d ခု</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="other">ကျန်ကြွင်း %d ခု</item>
+    </plurals>
+    <string name="chart_bar">ဘားဇယား</string>
+    <string name="chart_line">မျဉ်းဇယား</string>
+    <string name="chart_pie">စက်ဝိုင်းဇယား</string>
+    <string name="chart_scatter">အစက်ပြန့်ဇယား</string>
+    <string name="chart_chart">ဇယား</string>
+    <string name="chart_unnamed_series">စီးရီး</string>
+    <string name="chart_largest">အကြီးဆုံး %1$s၊ %2$d ရာခိုင်နှုန်း</string>
+    <string name="chart_lowest">အနိမ့်ဆုံး %1$s၊ %2$s</string>
+    <string name="chart_highest">အမြင့်ဆုံး %1$s၊ %2$s</string>
+    <string name="chart_trend_rising">တက်နေသည်</string>
+    <string name="chart_trend_falling">ကျနေသည်</string>
+    <string name="chart_trend_flat">ရှင်းလင်းသော လမ်းကြောင်း မရှိ</string>
+    <string name="chart_percent">%1$d ရာခိုင်နှုန်း</string>
+    <string name="chart_up">%1$s တက်</string>
+    <string name="chart_down">%1$s ကျ</string>
+    <string name="chart_end">စီးရီး အဆုံး</string>
+    <string name="chart_start">စီးရီး အစ</string>
+    <string name="chart_one_series">စီးရီး တစ်ခုတည်း</string>
+    <string name="chart_last_series">နောက်ဆုံး စီးရီး</string>
+    <string name="chart_first_series">ပထမ စီးရီး</string>
+    <string name="chart_series">စီးရီး %2$d ခုအနက် %1$d၊ %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="other">စီးရီး %d ခု</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="other">ဘား %d ခု</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="other">အစိတ် %d ခု</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="other">အမှတ် %d ခု</item>
+    </plurals>
+    <string name="chart_point_of">အမှတ် %2$d ခုအနက် %1$d</string>
 </resources>

@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">បោះបង់</string>
     <string name="radial_menu_closed">បានបិទម៉ឺនុយ</string>
     <string name="hint_radial_menu">ប៉ះកណ្ដាលអេក្រង់ ហើយអូសទៅរកធាតុ រួចលើកម្រាមដៃដើម្បីជ្រើសរើសវា។ លើកម្រាមដៃនៅកណ្ដាលដើម្បីបិទ។</string>
+    <string name="hint_radial_menu_at_touch">ប៉ះកន្លែងដែលម៉ឺនុយបានបើក ហើយអូសទៅរកធាតុ រួចលើកម្រាមដៃដើម្បីជ្រើសរើសវា។ លើកម្រាមដៃនៅកណ្ដាលដើម្បីបិទ។</string>
 </resources>

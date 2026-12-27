@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">સ્ક્રીન બતાવી</string>
     <string name="individual_sound_full_charge">પૂરો ચાર્જ</string>
     <string name="individual_sound_emoji">ઇમોજી</string>
+    <string name="individual_sound_unlock">અનલૉક</string>
+    <string name="individual_vibration_braille_space_or_cursor">બ્રેઇલ કીબોર્ડ: સ્પેસ અથવા કર્સર ખસેડવું</string>
+    <string name="individual_vibration_braille_delete">બ્રેઇલ કીબોર્ડ: અક્ષર ડિલીટ કરવો</string>
 </resources>

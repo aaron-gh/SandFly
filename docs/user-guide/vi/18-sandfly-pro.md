@@ -4,11 +4,12 @@ SandFly Pro là tiện ích bổ sung trả phí, thêm các tính năng AI vào
 
 - Tác nhân AI: thực hiện một tác vụ mà bạn nói hoặc nhập trong ứng dụng đang ở phía trước, chẳng hạn như “bắt đầu ván mới”. Xem [](#pro-agent).
 - Nhận dạng màn hình: tìm các nút và các thành phần khác mà một ứng dụng vẽ ra nhưng không cung cấp cho tính năng hỗ trợ tiếp cận, rồi thêm chúng thành các mục mà bạn có thể đọc, chạm và kích hoạt. Xem [](#pro-screen-recognition).
+- Khám phá màn hình và Khám phá hình ảnh: hiển thị ảnh chụp màn hình, hoặc hình ảnh của mục có tiêu điểm, với từng thứ trong đó ở đúng vị trí của nó, để khám phá bằng cách chạm hoặc bằng thao tác vuốt, và mô tả chi tiết bất kỳ thứ nào trong đó. Xem [](#pro-explore).
 - Tác nhân tập lệnh: viết một tập lệnh SandFly từ nội dung mô tả những việc tập lệnh cần làm, để bạn xem lại trong trình tạo tập lệnh. Xem [](#pro-scripts).
 - SandFly Pro làm dịch vụ AI: mô tả hình ảnh và màn hình, câu hỏi, Nhận dạng trực tiếp và tính năng dịch mà không cần khoá API riêng. Xem [](#pro-ai-service).
 - Điều khiển từ xa: điều khiển một điện thoại khác chạy SandFly; điện thoại đó không cần SandFly Pro. Xem [](#pro-remote).
 
-SandFly Pro cần kết nối Internet. Tác nhân AI, tính năng nhận dạng màn hình và tác nhân tập lệnh cần Android 11 trở lên. Mỗi mã có một giới hạn sử dụng hằng tháng. Xem [](#pro-usage).
+SandFly Pro cần kết nối Internet. Tác nhân AI, tính năng nhận dạng màn hình, Khám phá màn hình, Khám phá hình ảnh và tác nhân tập lệnh cần Android 11 trở lên. Mỗi mã có một giới hạn sử dụng hằng tháng. Xem [](#pro-usage).
 
 Cài đặt SandFly Pro nằm trong **SandFly Pro**, sau **Dịch vụ AI** trong màn hình cài đặt chính của SandFly. **Dịch vụ AI** > **Cài đặt SandFly Pro** mở cùng màn hình này.
 
@@ -30,7 +31,7 @@ Trang mua hàng có ba cấp: **SandFly Pro**, **SandFly Pro (2x)** và **SandFl
 2. Nhập hoặc dán mã.
 3. Chọn **Kích hoạt**.
 
-SandFly thông báo thời hạn hoạt động của SandFly Pro trên thiết bị này. Nếu đã có một mã đang hoạt động, mã mới cộng thời hạn của nó vào sau ngày kết thúc của mã hiện tại, và SandFly thông báo ngày kết thúc mới.
+SandFly thông báo thời hạn hoạt động của SandFly Pro trên thiết bị này. Nếu đã có một mã đang hoạt động, thời hạn còn lại của mã đó được quy đổi sang cấp của mã mới, theo tỷ lệ giá, và thời hạn của mã mới được cộng thêm. SandFly thông báo ngày kết thúc mới. Ví dụ: 10 ngày **SandFly Pro** trở thành 5 ngày **SandFly Pro (2x)**.
 
 Nếu không kích hoạt được mã, SandFly thông báo lý do, ví dụ:
 
@@ -40,16 +41,27 @@ Nếu không kích hoạt được mã, SandFly thông báo lý do, ví dụ:
 - Mã đã được dùng trên số thiết bị tối đa mà mã cho phép. Xem [](#pro-devices).
 - Đã thử quá nhiều mã từ mạng này: đợi một phút rồi thử lại.
 
+#### Gửi mã qua email {#pro-send-codes}
+
+Nếu bạn không còn mã của mình, SandFly Pro có thể gửi các mã đã mua bằng một địa chỉ email tới địa chỉ đó:
+
+1. Chuyển đến **SandFly Pro** > **Gửi mã qua email**. Mục này hiển thị khi SandFly Pro không hoạt động trên thiết bị này.
+2. Nhập địa chỉ email đã dùng để thanh toán.
+3. Chọn **Gửi**.
+
+Email liệt kê từng mã đã mua bằng địa chỉ này, kèm cấp và ngày kết thúc của mã. Các mã được gia hạn bằng địa chỉ này nhưng mua bằng địa chỉ khác không có trong danh sách, các mã bị huỷ sau khi hoàn tiền hoặc do bộ phận hỗ trợ huỷ cũng vậy. Mỗi mã được gửi tối đa một lần trong 10 phút. Bạn cũng có thể gửi mã từ trang https://sandfly.dev/recover.
+
 ### Cài đặt SandFly Pro {#pro-settings}
 
 **SandFly Pro** có các mục sau:
 
 - Trạng thái: **Hoạt động đến** kèm một ngày, **Đang hoạt động. Gia hạn vào** kèm một ngày, **Thanh toán không thành công. Hoạt động đến** kèm một ngày, **Đã hết hạn vào** kèm một ngày, hoặc **Chưa hoạt động**. Khi SandFly Pro đang hoạt động, trạng thái còn cho biết đã dùng bao nhiêu phần giới hạn sử dụng hằng tháng.
 - **Nhập mã**: kích hoạt một mã trên thiết bị này.
+- **Gửi mã qua email**: gửi các mã đã mua bằng một địa chỉ email tới địa chỉ đó. Hiển thị khi SandFly Pro không hoạt động. Xem [](#pro-send-codes).
 - **Xóa thiết bị này**: tắt SandFly Pro trên thiết bị này, để có thể kích hoạt mã trên thiết bị khác. Hiển thị khi thiết bị đang có mã.
 - **Mua**: mở trang mua hàng. Khi thiết bị đang có mã, mục này là **Gia hạn**, dùng để thêm thời hạn cho mã đó. Khi mã tự động gia hạn, mục này là **Quản lý gói thuê bao**.
 - **Bật tự động gia hạn**: hiển thị cho mã không tự động gia hạn. Xem [](#pro-auto-renewal).
-- **Tự động nhận dạng màn hình** và **Xoá các màn hình đã nhận dạng**: xem [](#pro-screen-recognition).
+- **Tự động nhận dạng màn hình**, **Mục được nhận dạng thay thế mục của ứng dụng** và **Xoá các màn hình đã nhận dạng**: xem [](#pro-screen-recognition).
 - **Điều khoản bán hàng** và **Chính sách quyền riêng tư**.
 
 ### Tự động gia hạn {#pro-auto-renewal}
@@ -65,7 +77,7 @@ SandFly đăng một thông báo 7 ngày trước khi gia hạn, 7 ngày và 1 n
 
 ### Giới hạn sử dụng {#pro-usage}
 
-Mỗi mã có một giới hạn sử dụng hằng tháng, dùng chung cho tác nhân, tác nhân tập lệnh, tính năng nhận dạng màn hình và SandFly Pro khi làm dịch vụ AI. Trạng thái trong **SandFly Pro** cho biết đã dùng bao nhiêu phần giới hạn của tháng này. Mỗi tháng một lần, khi đã dùng từ 80% trở lên, SandFly đọc tỷ lệ đã dùng sau một tác vụ của tác nhân.
+Mỗi mã có một giới hạn sử dụng hằng tháng, dùng chung cho tác nhân, tác nhân tập lệnh, tính năng nhận dạng màn hình, Khám phá màn hình, Khám phá hình ảnh và SandFly Pro khi làm dịch vụ AI. Trạng thái trong **SandFly Pro** cho biết đã dùng bao nhiêu phần giới hạn của tháng này. Mỗi tháng một lần, khi đã dùng từ 80% trở lên, SandFly đọc tỷ lệ đã dùng sau một tác vụ của tác nhân.
 
 Khi đạt giới hạn, SandFly đọc “Đã đạt giới hạn sử dụng SandFly Pro của tháng này.” Các tính năng ngừng hoạt động cho đến tháng sau.
 
@@ -83,44 +95,44 @@ Nếu không truy cập được thiết bị cũ, hãy gửi phản hồi trong
 
 Nếu cùng một lượt kích hoạt được phát hiện trên hai thiết bị, chẳng hạn sau khi chế độ cài đặt của một điện thoại được sao chép sang điện thoại khác, SandFly tắt SandFly Pro trên thiết bị này và thông báo điều đó. Nhập lại mã trong **SandFly Pro**.
 
-### Settings sync {#pro-sync}
+### Đồng bộ hoá cài đặt {#pro-sync}
 
-Settings sync giữ chế độ cài đặt giống nhau trên các thiết bị đăng nhập cùng một SandFly account, trong cùng một nhóm đồng bộ. Mỗi thiết bị cần một mã SandFly Pro đang hoạt động; các thiết bị không cần dùng cùng một mã, nên một tài khoản có thể đồng bộ nhiều thiết bị hơn số thiết bị mà một mã cho phép. Tính năng đồng bộ tắt cho đến khi bạn bật trên từng thiết bị.
+Đồng bộ hoá cài đặt giữ chế độ cài đặt giống nhau trên các thiết bị đăng nhập cùng một tài khoản SandFly, trong cùng một nhóm đồng bộ hoá. Mỗi thiết bị cần một mã SandFly Pro đang hoạt động; các thiết bị không cần dùng cùng một mã, nên một tài khoản có thể đồng bộ hoá nhiều thiết bị hơn số thiết bị mà một mã cho phép. Tính năng đồng bộ hoá tắt cho đến khi bạn bật trên từng thiết bị.
 
-1. Chuyển đến **Sao lưu và khôi phục** > **Settings sync**.
-2. Chọn **SandFly account** rồi đăng nhập, nếu chưa có tài khoản nào đăng nhập trên thiết bị này. Xem [](#sandfly-account).
-3. Chọn nhóm đồng bộ trong **Sync group**. Xem [](#pro-sync-groups).
-4. Bật **Sync this device**. Khi các thiết bị khác trong nhóm đã có dữ liệu đồng bộ, chọn **Replace this device's data** để nhận dữ liệu đó, hoặc **Replace synced data** để gửi dữ liệu của thiết bị này.
+1. Chuyển đến **Sao lưu và khôi phục** > **Đồng bộ hoá cài đặt**.
+2. Chọn **Tài khoản SandFly** rồi đăng nhập, nếu chưa có tài khoản nào đăng nhập trên thiết bị này. Xem [](#sandfly-account).
+3. Chọn nhóm đồng bộ hoá trong **Nhóm đồng bộ hoá**. Xem [](#pro-sync-groups).
+4. Bật **Đồng bộ hoá thiết bị này**. Khi các thiết bị khác trong nhóm đã có dữ liệu đồng bộ hoá, chọn **Thay thế dữ liệu của thiết bị này** để nhận dữ liệu đó, hoặc **Thay thế dữ liệu đã đồng bộ hoá** để gửi dữ liệu của thiết bị này.
 
-SandFly đồng bộ sau khi khởi động, một phút sau khi một chế độ cài đặt thay đổi, cứ 30 phút một lần, và khi bạn chọn **Sync now**. Trong **What to sync**, tắt các phần mà thiết bị này không đồng bộ. Khoá API, giấy phép SandFly Pro và nhật ký bảng nhớ tạm không bao giờ được đồng bộ.
+SandFly đồng bộ hoá sau khi khởi động, một phút sau khi một chế độ cài đặt thay đổi, cứ 30 phút một lần, và khi bạn chọn **Đồng bộ hoá ngay**. Trong **Nội dung cần đồng bộ hoá**, tắt các phần mà thiết bị này không đồng bộ hoá: **Cài đặt**, **Hồ sơ cử chỉ**, **Cử chỉ và phím tắt trong ứng dụng**, **Macro**, **Chế độ điều khiển chức năng đọc**, **Danh sách chế độ điều khiển chức năng đọc**, **Trình đơn SandFly và trình đơn tuỳ chỉnh**, **Trình đơn cạnh**, **Sơ đồ bàn phím**, **Hồ sơ giọng nói**, **Hồ sơ cài đặt**, **Nhãn tùy chỉnh**, **Tập lệnh**, **Chủ đề âm thanh** và **Ảnh hình nền**. Khoá API, giấy phép SandFly Pro và nhật ký bảng nhớ tạm không bao giờ được đồng bộ hoá.
 
-**Delete synced data** xoá dữ liệu của nhóm đồng bộ của thiết bị này khỏi máy chủ và tắt tính năng đồng bộ trên thiết bị này.
+**Xoá dữ liệu đã đồng bộ hoá** xoá dữ liệu của nhóm đồng bộ hoá của thiết bị này khỏi máy chủ và tắt tính năng đồng bộ hoá trên thiết bị này.
 
-#### Nhóm đồng bộ {#pro-sync-groups}
+#### Nhóm đồng bộ hoá {#pro-sync-groups}
 
-Thiết bị chỉ đồng bộ với các thiết bị trong cùng nhóm đồng bộ. Dữ liệu của mỗi nhóm được lưu riêng. Thiết bị chưa chọn nhóm nằm trong **Default**. Ví dụ: một chiếc Fold và một chiếc Nothing Phone trong **Default** giữ cùng chế độ cài đặt, còn một chiếc Q25 trong nhóm tên Q25 giữ chế độ cài đặt riêng.
+Thiết bị chỉ đồng bộ hoá với các thiết bị trong cùng nhóm đồng bộ hoá. Dữ liệu của mỗi nhóm được lưu riêng. Thiết bị chưa chọn nhóm nằm trong **Mặc định**. Ví dụ: một chiếc Fold và một chiếc Nothing Phone trong **Mặc định** giữ cùng chế độ cài đặt, còn một chiếc Q25 trong nhóm tên Q25 giữ chế độ cài đặt riêng.
 
 Để đổi nhóm:
 
-1. Chọn **Sync group**. Danh sách gồm các nhóm của tài khoản và **New sync group**.
-2. Chọn một nhóm, rồi chọn **Use on this device**. Hoặc chọn **New sync group**, nhập tên rồi chọn **OK**.
+1. Chọn **Nhóm đồng bộ hoá**. Danh sách gồm các nhóm của tài khoản và **Nhóm đồng bộ hoá mới**.
+2. Chọn một nhóm, rồi chọn **Dùng trên thiết bị này**. Hoặc chọn **Nhóm đồng bộ hoá mới**, nhập tên rồi chọn **OK**.
 
-Khi tính năng đồng bộ đang bật và nhóm đã có dữ liệu đồng bộ, chọn **Replace this device's data** hoặc **Replace synced data**. Nhóm mới nhận dữ liệu của thiết bị này.
+Khi tính năng đồng bộ hoá đang bật và nhóm đã có dữ liệu đồng bộ hoá, chọn **Thay thế dữ liệu của thiết bị này** hoặc **Thay thế dữ liệu đã đồng bộ hoá**. Nhóm mới nhận dữ liệu của thiết bị này.
 
-Để xoá dữ liệu của nhóm khác, chọn nhóm đó trong **Sync group**, rồi chọn **Delete synced data**. Một tài khoản có thể có 20 nhóm đồng bộ.
+Để xoá dữ liệu của nhóm khác, chọn nhóm đó trong **Nhóm đồng bộ hoá**, rồi chọn **Xoá dữ liệu đã đồng bộ hoá**. Một tài khoản có thể có 20 nhóm đồng bộ hoá.
 
-Dữ liệu được đồng bộ trước khi có SandFly account thuộc về mã của dữ liệu đó. Tài khoản đầu tiên đồng bộ trên một thiết bị có mã đó sẽ tiếp nhận dữ liệu.
+Dữ liệu được đồng bộ hoá trước khi có tài khoản SandFly thuộc về mã của dữ liệu đó. Tài khoản đầu tiên đồng bộ hoá trên một thiết bị có mã đó sẽ tiếp nhận dữ liệu.
 
-#### SandFly account {#sandfly-account}
+#### Tài khoản SandFly {#sandfly-account}
 
-SandFly account gồm một địa chỉ email và một tên. Settings sync và tính năng tải lên SandFly directory dùng tài khoản này. Để đăng nhập:
+Tài khoản SandFly gồm một địa chỉ email và một tên. Đồng bộ hoá cài đặt và tính năng tải lên Thư mục SandFly dùng tài khoản này. Để đăng nhập:
 
-1. Chọn **SandFly account**, trên màn hình **Settings sync** hoặc trên màn hình **SandFly directory**.
+1. Chọn **Tài khoản SandFly**, trên màn hình **Đồng bộ hoá cài đặt** hoặc trên màn hình **Thư mục SandFly**.
 2. Nhập địa chỉ email. Máy chủ SandFly gửi một mã tới địa chỉ đó. Người khác không thấy địa chỉ này.
 3. Nhập mã. Mỗi lần đăng nhập cần một mã mới.
 4. Với tài khoản mới, nhập tên hiển thị trên các mục bạn tải lên, dài từ 2 đến 40 ký tự.
 
-Khi đã đăng nhập, **SandFly account** hiển thị tên và địa chỉ của tài khoản. Chọn mục này, rồi chọn **Name shown on uploads** để đổi tên, hoặc **Sign out** để đăng xuất trên thiết bị này.
+Khi đã đăng nhập, **Tài khoản SandFly** hiển thị tên và địa chỉ của tài khoản. Chọn mục này, rồi chọn **Tên hiển thị trên bản tải lên** để đổi tên, hoặc **Đăng xuất** để đăng xuất trên thiết bị này.
 
 ### SandFly Pro làm dịch vụ AI {#pro-ai-service}
 
@@ -186,11 +198,37 @@ SandFly đọc “Đang nhận dạng màn hình”, rồi số mục tìm thấ
 - Trong ứng dụng, chọn **Bật tính năng nhận dạng màn hình trong** kèm tên ứng dụng trong trình đơn SandFly, hoặc chạy **Bật hoặc tắt tính năng nhận dạng màn hình trong ứng dụng hiện tại**. Cùng mục này tắt lại tính năng.
 - Hoặc chuyển đến **SandFly Pro** > **Tự động nhận dạng màn hình** rồi chọn các ứng dụng. Theo mặc định, không có ứng dụng nào được chọn.
 
+Theo mặc định, mục được nhận dạng được thêm vào các mục của chính ứng dụng, và nhãn của ứng dụng được giữ nguyên. Khi nhãn của chính ứng dụng sai, chẳng hạn như tên lấy từ mã nguồn của ứng dụng, mục được nhận dạng có thể thay thế mục của ứng dụng:
+
+- Trong ứng dụng, khi tính năng nhận dạng màn hình đang bật trong ứng dụng đó, chọn **Thay thế mục của ứng dụng bằng mục được nhận dạng trong** kèm tên ứng dụng trong trình đơn SandFly, hoặc chạy **Thay thế mục của ứng dụng hiện tại bằng mục được nhận dạng, hoặc thêm vào**. SandFly đọc “Mục được nhận dạng thay thế mục của ứng dụng trong” kèm tên ứng dụng, và nhận dạng lại màn hình. Sau đó mục trình đơn là **Thêm mục được nhận dạng vào mục của ứng dụng trong** kèm tên ứng dụng, mục này chuyển lại sang thêm mục.
+- Hoặc chuyển đến **SandFly Pro** > **Mục được nhận dạng thay thế mục của ứng dụng** rồi chọn các ứng dụng. Theo mặc định, không có ứng dụng nào được chọn.
+
+Khi mục được nhận dạng thay thế mục của ứng dụng, tính năng nhận dạng màn hình nhận ảnh chụp màn hình không kèm các mục của chính ứng dụng, và trả về mọi thứ trong cửa sổ của ứng dụng. Thao tác vuốt, chạm, **Đầu đề**, **Các thành phần điều khiển** và **Đường liên kết** trong chế độ điều khiển chức năng đọc, mục đầu tiên và cuối cùng trên màn hình, di chuyển giữa các cửa sổ và đọc từ đầu khi đó chỉ đi đến các mục được nhận dạng. Nhấn đúp vẫn nhấn vào màn hình tại vị trí của mục. Khi các mục của một màn hình mới hiển thị, tiêu điểm chuyển đến mục được nhận dạng đầu tiên, trừ khi tiêu điểm đang ở một mục được nhận dạng hoặc trong một cửa sổ khác, chẳng hạn như bàn phím. Các mục của những cửa sổ khác, chẳng hạn như thanh trạng thái, thanh điều hướng và bàn phím, được giữ nguyên. Khi không nhận dạng được gì, các mục của chính ứng dụng được giữ nguyên.
+
+Thao tác vuốt qua mục được nhận dạng cuối cùng hoặc trước mục đầu tiên tuân theo **Điều hướng** > **Di chuyển từ thanh trạng thái và thanh điều hướng sang các cửa sổ khác**. Khi chế độ này bật, thao tác vuốt đi tiếp đến cửa sổ ứng dụng tiếp theo, giống như thao tác vuốt qua cuối một ứng dụng, và không đi vào bàn phím. Thao tác vuốt rời khỏi thanh trạng thái hoặc thanh điều hướng đi tiếp đến các mục được nhận dạng. Khi chế độ này tắt (mặc định), thao tác vuốt dừng ở mục cuối cùng hoặc quay vòng về mục đầu tiên, theo **Quay vòng** và **Dừng ở mục cuối cùng trước khi quay vòng**.
+
 SandFly lưu các màn hình đã nhận dạng và hiển thị lại các mục của chúng mà không gửi yêu cầu mới. **Xoá các màn hình đã nhận dạng**, trong **SandFly Pro**, xoá các màn hình này để mỗi màn hình được nhận dạng lại.
 
-Hai mục trình đơn SandFly này mặc định bật và có thể tắt trong **Trình đơn SandFly**. Xem [](#commands).
+Ba mục trình đơn SandFly này mặc định bật và có thể tắt trong **Trình đơn SandFly**. Xem [](#commands).
 
 Tính năng nhận dạng màn hình cần Android 11 trở lên. Trên các phiên bản trước Android 14, SandFly không chụp được màn hình khi màn hình bị ẩn. Có thể nhấn vào các trường văn bản mà tính năng nhận dạng màn hình tìm thấy để đặt tiêu điểm vào đó, nhưng tính năng chỉnh sửa văn bản của SandFly không hoạt động trong các trường này.
+
+### Khám phá màn hình và Khám phá hình ảnh {#pro-explore}
+
+Khám phá màn hình chụp màn hình, còn Khám phá hình ảnh lấy hình ảnh của mục có tiêu điểm, chẳng hạn như một bức ảnh. SandFly Pro tìm người, đồ vật, văn bản và các thành phần điều khiển trong đó, mỗi thứ kèm một nội dung mô tả ngắn để phân biệt với những thứ tương tự, chẳng hạn như “Người phụ nữ mặc áo khoác đỏ, đang cười”. Hình ảnh mở trên một màn hình riêng, được điều chỉnh vừa với màn hình, với từng mục ở đúng vị trí của nó trong hình ảnh.
+
+Để khám phá:
+
+1. Chọn **Khám phá màn hình** hoặc **Khám phá hình ảnh** trong trình đơn SandFly, hoặc chạy lệnh **Khám phá màn hình** hoặc **Khám phá hình ảnh**. **Khám phá hình ảnh** chỉ có trong trình đơn khi có một mục đang có tiêu điểm.
+2. SandFly đọc “Finding items”, rồi số mục, chẳng hạn như “12 items”, hoặc “No items found”.
+3. Di chuyển ngón tay trên hình ảnh, hoặc vuốt qua các mục. Các mục nằm trong một mục khác, chẳng hạn như những người trong một bức ảnh, đứng sau mục đó. Thao tác chạm tìm mục nhỏ nhất dưới ngón tay.
+4. Nhấn đúp vào một mục để nhận nội dung mô tả chi tiết chỉ riêng về mục đó. Nội dung mô tả mở trong một hộp thoại; **Đóng** đóng hộp thoại. Một mục đã được mô tả một lần không được gửi lại trong khi màn hình còn mở.
+
+**Đóng** và **Chia sẻ** nằm ở cuối màn hình. **Chia sẻ** mở bảng chia sẻ của Android với hình ảnh đó.
+
+Hai lệnh khám phá được tính vào giới hạn sử dụng hằng tháng: một lần cho các mục, và một lần cho mỗi mục được mô tả. Hai lệnh này cần Android 11 trở lên. Trên các phiên bản trước Android 14, SandFly không chụp được màn hình khi màn hình bị ẩn. Cửa sổ bảo mật, chẳng hạn như một số ứng dụng ngân hàng, có màu đen trong ảnh chụp màn hình.
+
+Hai mục trình đơn SandFly này mặc định bật và có thể tắt trong **Trình đơn SandFly**. Xem [](#commands).
 
 ### Tạo tập lệnh bằng SandFly Pro {#pro-scripts}
 
@@ -209,35 +247,35 @@ Trong khi tập lệnh đang được tạo, thông báo **SandFly Pro đang t�
 
 Việc tạo tập lệnh dùng giới hạn sử dụng hằng tháng nhiều hơn nhiều so với một tác vụ của tác nhân. Một tập lệnh có thể dùng một phần lớn giới hạn. Mỗi tập lệnh có giới hạn chi tiêu riêng: khi đạt giới hạn này, tác nhân lưu những phần hoạt động được và kết thúc, và phần tóm tắt liệt kê những việc chưa xong. Về tập lệnh và trình tạo tập lệnh, xem [](#scripts).
 
-### Remote control {#pro-remote}
+### Điều khiển từ xa {#pro-remote}
 
-Remote control cho phép điện thoại này điều khiển một điện thoại khác chạy SandFly. Chỉ điện thoại điều khiển cần SandFly Pro. Cả hai điện thoại cần Android 11 trở lên và kết nối Internet. Chế độ cài đặt **Remote control** nằm trong màn hình cài đặt chính của SandFly, sau **SandFly Pro**. **Remote control settings**, trong trình đơn SandFly, cũng mở các chế độ cài đặt này. Hai điện thoại kết nối qua máy chủ SandFly Pro, máy chủ này chuyển tiếp dữ liệu được mã hoá đầu cuối: máy chủ không đọc được dữ liệu. Thời gian cả hai điện thoại được kết nối được tính vào giới hạn sử dụng của điện thoại điều khiển, theo phút; phiên kết thúc khi đạt giới hạn.
+Điều khiển từ xa cho phép điện thoại này điều khiển một điện thoại khác chạy SandFly. Chỉ điện thoại điều khiển cần SandFly Pro. Cả hai điện thoại cần Android 11 trở lên và kết nối Internet. Chế độ cài đặt **Điều khiển từ xa** nằm trong màn hình cài đặt chính của SandFly, sau **SandFly Pro**. **Cài đặt điều khiển từ xa**, trong trình đơn SandFly, cũng mở các chế độ cài đặt này. Hai điện thoại kết nối qua máy chủ SandFly Pro, máy chủ này chuyển tiếp dữ liệu được mã hoá đầu cuối: máy chủ không đọc được dữ liệu. Thời gian cả hai điện thoại được kết nối được tính vào giới hạn sử dụng của điện thoại điều khiển, theo phút; phiên kết thúc khi đạt giới hạn.
 
 Trên điện thoại được điều khiển:
 
-1. Chuyển đến **Remote control** rồi chọn **Allow remote control**, hoặc chạy lệnh **Allow remote control**. SandFly đọc một mã gồm 12 ký tự, và một thông báo hiển thị mã đó.
-2. Đưa mã cho người điều khiển điện thoại. **Copy code** sao chép mã. Mã hết hạn sau 10 phút nếu không có ai kết nối.
+1. Chuyển đến **Điều khiển từ xa** rồi chọn **Cho phép điều khiển từ xa**, hoặc chạy lệnh **Cho phép điều khiển từ xa**. SandFly đọc một mã gồm 12 ký tự, và một thông báo hiển thị mã đó.
+2. Đưa mã cho người điều khiển điện thoại. **Sao chép mã** sao chép mã. Mã hết hạn sau 10 phút nếu không có ai kết nối.
 
 Trên điện thoại điều khiển:
 
-1. Chuyển đến **Remote control** rồi chọn **Control another phone**, hoặc chạy lệnh **Remote control**.
-2. Nhập mã rồi chọn **Connect**. Màn hình điều khiển từ xa mở ra.
+1. Chuyển đến **Điều khiển từ xa** rồi chọn **Điều khiển điện thoại khác**, hoặc chạy lệnh **Điều khiển từ xa**.
+2. Nhập mã rồi chọn **Kết nối**. Màn hình điều khiển từ xa mở ra.
 
-Khi màn hình điều khiển từ xa ở phía trước, dữ liệu đầu vào được gửi tới điện thoại kia. Phiên bắt đầu ở chế độ được chọn trong **Mode when connecting**. Để mở trình đơn điều khiển từ xa, giữ phím giảm âm lượng, hoặc chạy lệnh **Remote control**. Trình đơn này chuyển đổi giữa các chế độ, dừng và bắt đầu chuyển lệnh, mở **Type on the other phone**, bật và tắt micrô, và ngắt kết nối. Khi trình đơn đang mở, mọi thao tác đều ở lại trên điện thoại này. **Stop passing commands** giữ lệnh, phím và thao tác chạm trên điện thoại này mà không rời khỏi chế độ, để bạn có thể dùng điện thoại này, chẳng hạn với **Màn hình chính**; **Pass commands**, hoặc lệnh **Pass commands to the other phone**, gửi lại chúng sang điện thoại kia. Ở chế độ màn hình, cùng mục này là **Stop mirroring the screen** và **Mirror the screen**. **Type on the other phone** bắt đầu với văn bản của trường có tiêu điểm nhập trên điện thoại kia, và thay đổi văn bản đó khi bạn nhập. Các lệnh **Remote control screen mode**, **Remote control commands mode** và **Remote control touch mode** chuyển chế độ trực tiếp; khi không có phiên nào, các lệnh này chọn chế độ mà phiên tiếp theo bắt đầu. Khi bạn rời khỏi màn hình điều khiển từ xa, kết nối vẫn giữ: thông báo, lệnh **Remote control** và **Open remote control screen** trong **Remote control** mở lại màn hình này.
+Khi màn hình điều khiển từ xa ở phía trước, dữ liệu đầu vào được gửi tới điện thoại kia. Phiên bắt đầu ở chế độ được chọn trong **Chế độ khi kết nối**. Để mở trình đơn điều khiển từ xa, giữ phím giảm âm lượng, hoặc chạy lệnh **Điều khiển từ xa**. Trình đơn này chuyển đổi giữa các chế độ, dừng và bắt đầu chuyển lệnh, mở **Nhập trên điện thoại kia**, bật và tắt micrô, và ngắt kết nối. Khi trình đơn đang mở, mọi thao tác đều ở lại trên điện thoại này. **Dừng chuyển lệnh** giữ lệnh, phím và thao tác chạm trên điện thoại này mà không rời khỏi chế độ, để bạn có thể dùng điện thoại này, chẳng hạn với **Màn hình chính**; **Chuyển lệnh**, hoặc lệnh **Chuyển lệnh sang điện thoại kia**, gửi lại chúng sang điện thoại kia. Ở chế độ màn hình, cùng mục này là **Dừng phản chiếu màn hình** và **Phản chiếu màn hình**. **Nhập trên điện thoại kia** bắt đầu với văn bản của trường có tiêu điểm nhập trên điện thoại kia, và thay đổi văn bản đó khi bạn nhập. Các lệnh **Chế độ màn hình điều khiển từ xa**, **Chế độ lệnh điều khiển từ xa** và **Chế độ chạm điều khiển từ xa** chuyển chế độ trực tiếp; khi không có phiên nào, các lệnh này chọn chế độ mà phiên tiếp theo bắt đầu. Khi bạn rời khỏi màn hình điều khiển từ xa, kết nối vẫn giữ: thông báo, lệnh **Điều khiển từ xa** và **Mở màn hình điều khiển từ xa** trong **Điều khiển từ xa** mở lại màn hình này.
 
-- **Screen mode:** màn hình điều khiển từ xa hiển thị các cửa sổ của điện thoại kia. Đọc và di chuyển trong các cửa sổ đó bằng cử chỉ, phím và lệnh của bạn. Thao tác kích hoạt, cuộn, mở rộng và các thao tác khác diễn ra trên điện thoại kia, và màn hình cập nhật khi điện thoại kia thay đổi. **Quay lại**, **Màn hình chính**, **Tổng quan**, **Thông báo** và các lệnh hệ thống khác chạy trên điện thoại kia. Kích hoạt một trường văn bản cũng mở **Type on the other phone**: những gì bạn nhập ở đó xuất hiện trong trường khi bạn nhập. Đường liên kết trong văn bản hoạt động như trên điện thoại này. Các phím không phải là lệnh SandFly, chẳng hạn như chữ cái, Delete và Enter, nhập vào trường có tiêu điểm nhập trên điện thoại kia. Khi **Move focus on the other phone** đang bật, tiêu điểm SandFly của điện thoại kia đi theo tiêu điểm của bạn.
-- **Commands mode:** mọi lệnh SandFly, từ cử chỉ, phím hoặc màn hình chữ nổi, chạy trên điện thoại kia giống như SandFly của điện thoại đó chạy lệnh. Lời nói, âm thanh và kiểu rung của điện thoại kia, và nội dung trên màn hình chữ nổi của điện thoại kia, được phát trên điện thoại này, bằng giọng nói và trên màn hình chữ nổi của điện thoại này. Các phím không phải là lệnh SandFly nhập vào trường có tiêu điểm nhập trên điện thoại kia. Thao tác tạm dừng và tắt SandFly vẫn ở lại trên điện thoại này.
-- **Touch mode:** mọi thao tác chạm và phím được gửi tới điện thoại kia ngay khi thực hiện, và SandFly của điện thoại đó đọc chúng như cử chỉ của chính nó, với chế độ cài đặt cử chỉ của chính nó. Mọi âm thanh và kiểu rung của điện thoại kia được phát trên điện thoại này. Khi bạn chọn **Turn on microphone** trong trình đơn, các ứng dụng trên điện thoại kia ghi âm từ micrô của điện thoại này.
+- **Chế độ màn hình:** màn hình điều khiển từ xa hiển thị các cửa sổ của điện thoại kia. Đọc và di chuyển trong các cửa sổ đó bằng cử chỉ, phím và lệnh của bạn. Thao tác kích hoạt, cuộn, mở rộng và các thao tác khác diễn ra trên điện thoại kia, và màn hình cập nhật khi điện thoại kia thay đổi. **Quay lại**, **Màn hình chính**, **Tổng quan**, **Thông báo** và các lệnh hệ thống khác chạy trên điện thoại kia. Kích hoạt một trường văn bản cũng mở **Nhập trên điện thoại kia**: những gì bạn nhập ở đó xuất hiện trong trường khi bạn nhập. Đường liên kết trong văn bản hoạt động như trên điện thoại này. Thao tác nhấn đúp và giữ sẽ chạm và giữ mục đó trên điện thoại kia. Các phím không phải là lệnh SandFly, chẳng hạn như chữ cái, Delete và Enter, nhập vào trường có tiêu điểm nhập trên điện thoại kia. Khi **Di chuyển tiêu điểm trên điện thoại kia** đang bật, tiêu điểm SandFly của điện thoại kia đi theo tiêu điểm của bạn.
+- **Chế độ lệnh:** mọi lệnh SandFly, từ cử chỉ, phím hoặc màn hình chữ nổi, chạy trên điện thoại kia giống như SandFly của điện thoại đó chạy lệnh. Thao tác nhấn đúp và giữ chạy lệnh của nó, **Chạm và giữ**, trên điện thoại kia. Lời nói, âm thanh và kiểu rung của điện thoại kia, và nội dung trên màn hình chữ nổi của điện thoại kia, được phát trên điện thoại này, bằng giọng nói và trên màn hình chữ nổi của điện thoại này. Các phím không phải là lệnh SandFly nhập vào trường có tiêu điểm nhập trên điện thoại kia. Thao tác tạm dừng và tắt SandFly vẫn ở lại trên điện thoại này.
+- **Chế độ chạm:** mọi thao tác chạm và phím được gửi tới điện thoại kia ngay khi thực hiện, và SandFly của điện thoại đó đọc chúng như cử chỉ của chính nó, với chế độ cài đặt cử chỉ của chính nó. Mọi âm thanh và kiểu rung của điện thoại kia được phát trên điện thoại này. Khi bạn chọn **Bật micrô** trong trình đơn, các ứng dụng trên điện thoại kia ghi âm từ micrô của điện thoại này.
   - Khi điện thoại kia có Shizuku hoặc quyền root, và SandFly được phép dùng, thao tác chạm đến điện thoại kia như thao tác chạm trên màn hình của nó, nên bàn phím và cử chỉ của các ứng dụng khác cũng hoạt động, và mọi âm thanh, kiểu rung và micrô đều được chuyển qua.
   - Khi không có Shizuku hoặc root, điện thoại kia nhận dạng cử chỉ SandFly trong thao tác chạm của bạn, và một ngón tay giữ yên sẽ khám phá màn hình. Lời nói, âm thanh và kiểu rung của SandFly trên điện thoại kia được chuyển qua, và âm thanh của nội dung đa phương tiện và trò chơi được chuyển qua khi người cầm điện thoại đó cho phép trong hộp thoại mở ra trên điện thoại đó. Không dùng được micrô.
 
-Để kết thúc phiên trên điện thoại được điều khiển, giữ phím giảm âm lượng trong một giây rưỡi, hoặc chọn **Stop remote control** trong thông báo; điện thoại điều khiển ngắt kết nối ngay. Trong một phiên, nhấn nhanh phím giảm âm lượng trên điện thoại được điều khiển sẽ giảm âm lượng một mức. Tính năng khoá cảm ứng và thao tác tạm dừng hoặc tắt SandFly không có sẵn trên điện thoại được điều khiển trong phiên, nên điện thoại điều khiển không thể khoá người dùng. Khoá cảm ứng đã bật trước phiên vẫn mở khoá được bằng cả hai phím âm lượng. Trên điện thoại điều khiển, chọn **Disconnect** trong trình đơn điều khiển từ xa hoặc trong thông báo. Lệnh **End remote control** kết thúc phiên từ cả hai điện thoại. Khi mất kết nối, SandFly kết nối lại trong tối đa 2 phút.
+Để kết thúc phiên trên điện thoại được điều khiển, giữ phím giảm âm lượng trong một giây rưỡi, hoặc chọn **Dừng điều khiển từ xa** trong thông báo; điện thoại điều khiển ngắt kết nối ngay. Trong một phiên, nhấn nhanh phím giảm âm lượng trên điện thoại được điều khiển sẽ giảm âm lượng một mức. Tính năng khoá cảm ứng và thao tác tạm dừng hoặc tắt SandFly không có sẵn trên điện thoại được điều khiển trong phiên, nên điện thoại điều khiển không thể khoá người dùng. Khoá cảm ứng đã bật trước phiên vẫn mở khoá được bằng cả hai phím âm lượng. Trên điện thoại điều khiển, chọn **Ngắt kết nối** trong trình đơn điều khiển từ xa hoặc trong thông báo. Lệnh **Kết thúc điều khiển từ xa** kết thúc phiên từ cả hai điện thoại. Khi mất kết nối, SandFly kết nối lại trong tối đa 2 phút. Một phiên kết thúc sau 12 giờ.
 
-Chế độ cài đặt cho điện thoại điều khiển, trong **Remote control** > **Controlling another phone**:
+Chế độ cài đặt cho điện thoại điều khiển, trong **Điều khiển từ xa** > **Điều khiển điện thoại khác**:
 
-- **Mode when connecting**: chế độ mà mỗi phiên bắt đầu.
-- **Move focus on the other phone**: ở chế độ màn hình, tiêu điểm SandFly của điện thoại kia đi theo tiêu điểm của bạn.
-- **Compressed audio**: âm thanh ở chế độ chạm được nén, dùng ít dữ liệu hơn. Khi tắt, âm thanh được gửi ở dạng không nén.
+- **Chế độ khi kết nối**: chế độ mà mỗi phiên bắt đầu: **Chế độ màn hình**, **Chế độ lệnh** (mặc định) hoặc **Chế độ chạm**.
+- **Di chuyển tiêu điểm trên điện thoại kia** (mặc định bật): ở chế độ màn hình, tiêu điểm SandFly của điện thoại kia đi theo tiêu điểm của bạn.
+- **Âm thanh nén** (mặc định bật): âm thanh ở chế độ chạm được nén, dùng ít dữ liệu hơn. Khi tắt, âm thanh được gửi ở dạng không nén.
+- **Bộ đệm âm thanh**: lượng âm thanh được giữ để bù độ trễ mạng: **Tự động** (mặc định), điều chỉnh theo mạng, hoặc từ 20 đến 250 ms.
 
 Ở nơi máy chủ SandFly Pro hỗ trợ, âm thanh ở chế độ chạm được gửi qua UDP, để một gói bị mất không làm trễ phần âm thanh sau đó; nếu không, âm thanh được gửi qua cùng kết nối với mọi dữ liệu khác.
-- **Audio buffer**: lượng âm thanh được giữ để bù độ trễ mạng. **Automatic** điều chỉnh theo mạng.

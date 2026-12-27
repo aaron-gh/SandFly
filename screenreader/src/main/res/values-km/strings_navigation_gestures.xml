@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">ចំណងជើង 5 បន្ទាប់</string>
   <string name="shortcut_previous_heading_6">ចំណងជើង 6 មុន</string>
   <string name="shortcut_next_heading_6">ចំណងជើង 6 បន្ទាប់</string>
+    <string name="shortcut_text_start">ដើមអត្ថបទ</string>
+    <string name="shortcut_text_end">ចុងអត្ថបទ</string>
 </resources>

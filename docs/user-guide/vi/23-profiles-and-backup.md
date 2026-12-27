@@ -11,7 +11,7 @@ Hồ sơ cài đặt chỉ chứa những chế độ cài đặt đã thay đ�
 Có hai cách dùng một hồ sơ:
 
 - **Dùng ngay** dùng hồ sơ ở mọi nơi cho đến khi bạn dừng. Mỗi lần chỉ có một hồ sơ được dùng theo cách này. Xem [](#profiles-use).
-- **Tự động dùng** và **Ứng dụng** dùng hồ sơ trong nội dung web, khi đọc liên tục, khi chỉnh sửa văn bản, trong các ứng dụng bạn chọn hoặc khi một bàn phím bạn chọn đang hiển thị. Xem [](#profiles-automatic).
+- **Tự động dùng** và **Ứng dụng** dùng hồ sơ trong nội dung web, khi đọc liên tục, khi chỉnh sửa văn bản, ở chế độ chọn văn bản, trong các ứng dụng bạn chọn hoặc khi một bàn phím bạn chọn đang hiển thị. Xem [](#profiles-automatic).
 
 Hồ sơ có thể chứa chế độ cài đặt chính của SandFly, chế độ cài đặt bàn phím chữ nổi và chế độ cài đặt màn hình chữ nổi, bao gồm cử chỉ, phím tắt, hồ sơ cử chỉ và hồ sơ cử chỉ đang dùng. Hồ sơ không chứa khoá API, giấy phép SandFly Pro, thời điểm kiểm tra bản cập nhật gần nhất, các tập lệnh đã cài đặt cùng chế độ cài đặt của chúng, bản nháp chủ đề âm thanh, hoặc trạng thái của điện thoại này, chẳng hạn như những hướng dẫn và hộp thoại đã hiển thị.
 
@@ -68,6 +68,7 @@ Trên màn hình của một hồ sơ:
 - **Tự động dùng** > **Nội dung web**: dùng hồ sơ khi tiêu điểm ở trong nội dung web.
 - **Tự động dùng** > **Đọc liên tục**: dùng hồ sơ khi đọc liên tục, chẳng hạn như Đọc từ đầu.
 - **Tự động dùng** > **Chỉnh sửa văn bản**: dùng hồ sơ khi tiêu điểm ở trong trường văn bản, hoặc trên bàn phím nhập vào trường đó.
+- **Tự động dùng** > **Chế độ chọn văn bản**: dùng hồ sơ khi chế độ chọn văn bản đang bật. Xem [](#typing-select-text).
 - **Ứng dụng** > **Thêm ứng dụng**: dùng hồ sơ khi ứng dụng bạn chọn đang hiển thị. Để xoá một ứng dụng, hãy chọn ứng dụng đó, rồi chọn **Xoá**.
 - **Bàn phím** > **Thêm bàn phím**: dùng hồ sơ khi bàn phím bạn chọn đang hiển thị. Danh sách gồm các bàn phím đã bật trong phần cài đặt Android. Để xoá một bàn phím, hãy chọn bàn phím đó, rồi chọn **Xoá**.
 
@@ -88,7 +89,9 @@ Màn hình của hồ sơ còn có:
 
 ### Sao lưu và khôi phục chế độ cài đặt {#profiles-backup}
 
-**Sao lưu và khôi phục** lưu mọi chế độ cài đặt SandFly và nội dung của riêng bạn vào một tệp, và thay thế chúng bằng nội dung trong một tệp, chẳng hạn như để thiết lập một điện thoại khác theo cùng cách. Đồng hồ không có các chế độ cài đặt này.
+**Sao lưu và khôi phục** lưu mọi chế độ cài đặt SandFly và nội dung của riêng bạn vào một tệp, và thay thế chúng bằng nội dung trong một tệp, chẳng hạn như để thiết lập một điện thoại khác theo cùng cách. Đồng hồ không có **Xuất chế độ cài đặt**, **Nhập chế độ cài đặt** và **Tài liệu tham chiếu định dạng tệp xuất**.
+
+Trong các bản dựng có SandFly Pro, **Sao lưu và khôi phục** còn có **Đồng bộ hoá cài đặt**, giữ cho chế độ cài đặt giống nhau trên nhiều thiết bị. Xem [](#pro-sync).
 
 #### Xuất chế độ cài đặt {#profiles-export}
 
@@ -112,6 +115,9 @@ Tệp không chứa:
 - Thời điểm kiểm tra bản cập nhật gần nhất.
 - Các mô hình AI và mô hình nhận dạng giọng nói đã tải xuống, nhật ký và báo cáo sự cố.
 - Bản nháp chủ đề âm thanh.
+- Thông tin đăng nhập tài khoản SandFly.
+- Điểm đánh dấu vị trí. Xem [](#reading-place-markers-manage).
+- Khoá kênh NVDA Remote và các chứng chỉ máy chủ chuyển tiếp được tin cậy trên điện thoại này. Xem [](#nvda-remote-settings).
 
 #### Nhập chế độ cài đặt {#profiles-import}
 
@@ -174,16 +180,17 @@ Bạn có thể tải macro, hồ sơ cử chỉ, sơ đồ bàn phím, và cử
 Để tải một mục lên:
 
 1. Mở màn hình của mục: một macro, một hồ sơ cử chỉ, một ứng dụng trong **Cử chỉ trong ứng dụng** hoặc **Phím tắt trong ứng dụng**, hoặc **Phím tắt** với sơ đồ bàn phím đang dùng.
-2. Chọn **Upload to the SandFly directory**.
-3. Nhập **Description** hoặc để trống, rồi chọn **OK**.
+2. Chọn **Tải lên thư mục SandFly**.
+3. Nhập **Nội dung mô tả** hoặc để trống, rồi chọn **OK**.
+4. Đọc thông báo về quyền phân phối, rồi chọn **Đồng ý và tải lên**.
 
 Một lượt tải lên bao gồm các macro mà mục đó chạy, và các macro mà những macro này chạy. Các lượt tải lên của mỗi tài khoản được xác định theo loại và tên, còn lượt tải lên của một ứng dụng được xác định theo gói của ứng dụng. Tải lên lại cùng tên hoặc cùng ứng dụng sẽ tạo phiên bản tiếp theo của lượt tải lên, được đánh số 1, 2, v.v. Lượt tải lên giống hệt phiên bản gần nhất sẽ bị từ chối. Người khác có thể tải lên mục có cùng tên; mỗi mục là một mục riêng.
 
-Để cài đặt một mục, hãy chọn **SandFly directory** trên màn hình **Macro**, **Hồ sơ cử chỉ**, **Cử chỉ trong ứng dụng** hoặc **Phím tắt trong ứng dụng**, hoặc trong **Sơ đồ bàn phím** trên màn hình **Phím tắt**. Trên màn hình của một ứng dụng, **SandFly directory** liệt kê các lượt tải lên cho ứng dụng đó. Chọn một mục, rồi chọn **Cài đặt**, **Reviews** hoặc **Report**. Khi cài đặt, SandFly nhập mục và các macro của mục giống như **Nhập từ tệp**. Khi mục thay thế các mục có cùng tên trên điện thoại này, SandFly liệt kê các mục đó và yêu cầu xác nhận trước; chọn **Thay thế** để cài đặt.
+Để cài đặt một mục, hãy chọn **Thư mục SandFly** trên màn hình **Macro**, **Hồ sơ cử chỉ**, **Cử chỉ trong ứng dụng** hoặc **Phím tắt trong ứng dụng**, hoặc trong **Sơ đồ bàn phím** trên màn hình **Phím tắt**. Trên màn hình của một ứng dụng, **Thư mục SandFly** liệt kê các lượt tải lên cho ứng dụng đó. Chọn một mục, rồi chọn **Cài đặt**, **Bài đánh giá** hoặc **Báo cáo**. Khi cài đặt, SandFly nhập mục và các macro của mục giống như **Nhập từ tệp**. Khi mục thay thế các mục có cùng tên trên điện thoại này, SandFly liệt kê các mục đó và yêu cầu xác nhận trước; chọn **Thay thế** để cài đặt.
 
 Các mục đã cài đặt từ thư mục và các mục bạn đã tải lên hiển thị phiên bản trong danh sách. Khi có phiên bản mới hơn được tải lên, mục được liệt kê trong **Bản cập nhật** ở đầu danh sách. Chọn mục đó và chọn **Cài đặt** để cập nhật. Các mục đã cài đặt không được tự động cập nhật.
 
-**Tìm kiếm**, **Show more**, **SandFly account**, **Your uploads** và **Review notifications** hoạt động giống như với tập lệnh; xem [](#scripts-directory). Về bài đánh giá, hãy xem [](#scripts-directory-reviews).
+**Tìm kiếm**, **Danh mục**, **Sắp xếp theo**, **Hiển thị thêm**, **Tài khoản SandFly**, **Bản tải lên của bạn** và **Thông báo về bài đánh giá** hoạt động giống như với tập lệnh; xem [](#scripts-directory). Về bài đánh giá, hãy xem [](#scripts-directory-reviews).
 
 #### Viết tệp mục {#profiles-item-reference}
 

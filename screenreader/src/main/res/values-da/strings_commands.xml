@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">Vælg bevægelse til Hurtige opgaver</string>
     <string name="command_no_quick_tasks">Ingen bevægelser til Hurtige opgaver</string>
     <string name="command_remove_quick_task">Fjern fra Hurtige opgaver</string>
+    <string name="commands_category_item_swipes">Strygninger på element</string>
+    <string name="shortcut_add_macro_for_app">Tilføj makro for denne app</string>
+    <string name="title_pref_item_gestures">Bevægelser på elementer</string>
+    <string name="title_pref_gesture_order">Rækkefølge for bevægelser</string>
+    <string name="shortcut_item_gestures_for_item">Bevægelser for dette element</string>
+    <string name="item_gestures_add_rule">Tilføj regel</string>
+    <string name="item_gestures_applies_when">Gælder, når</string>
+    <string name="item_gestures_delete_rule">Slet regel</string>
+    <string name="item_gestures_new_name">Regel <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">Vis som</string>
+    <string name="list_grid_columns_automatic">Automatisk</string>
 </resources>

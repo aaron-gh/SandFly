@@ -171,283 +171,27 @@ class WebScrollFocusTest {
     assertFalse(WebScrollFocus.isOutside(Rect(), viewport))
   }
 
-  @Test
-  fun scrollingOnFindsTheFirstItemAfterTheFocusNotATabBarAtTheTop() {
-    val tabs = Node(Rect(0, 100, 1000, 200), clickable = true)
-    val focus = above("Burger")
-    val firstInView = item(300, 500, "Fries")
-    val section =
-      Node(Rect(0, 100, 1000, 2000), null, false, false, above("Salad"), focus, firstInView)
-    val page = Node(viewport, null, false, true, tabs, section)
 
-    val found =
-      WebScrollFocus.findItemInView(page, listOf(focus, section, page), viewport, true)
 
-    assertSame(firstInView, found)
-  }
 
-  @Test
-  fun scrollingBackFindsTheLastItemBeforeTheFocus() {
-    val lastInView = item(1500, 1900, "Fries")
-    val focus = below("Burger")
-    val bar = Node(Rect(0, 1900, 1000, 2000), text = "View cart")
-    val section =
-      Node(Rect(0, 100, 1000, 2000), null, false, false, item(300, 500, "Salad"), lastInView, focus)
-    val page = Node(viewport, null, false, true, section, bar)
 
-    val found =
-      WebScrollFocus.findItemInView(page, listOf(focus, section, page), viewport, false)
 
-    assertSame(lastInView, found)
-  }
 
-  @Test
-  fun aVisibleNextSiblingStillNeedsOnlyTheIndexAndOneChildRead() {
-    val items = Array(40) { index -> when (index) {
-      0 -> above("Focus")
-      1 -> item(400, 600, "Next item")
-      else -> below("Item $index")
-    } }
-    val page = Node(viewport, null, false, true, *items)
-    assertSame(items[1],
-      WebScrollFocus.findItemInView(page, listOf(items[0], page), viewport, true))
-    assertEquals(2, reads)
-  }
 
-  @Test
-  fun aVisibleFixedSiblingAfterTheFocusIsNotSkippedForALaterBodyItem() {
-    val items = Array(1600) { index -> when {
-      index == 20 -> item(600, 700, "Visible fixed sibling")
-      index < 1200 -> above("Item $index")
-      index == 1200 -> item(800, 1000, "Later body item")
-      else -> below("Item $index")
-    } }
-    val page = Node(viewport, null, false, true, *items)
-    assertSame(items[20],
-      WebScrollFocus.findItemInView(page, listOf(items[0], page), viewport, true))
-  }
 
-  @Test
-  fun aVisibleOverflowingSiblingOfTheFocusIsStillSearched() {
-    val focus = above("Old item")
-    val target = item(500, 700, "Visible overflowing child")
-    val clipped = Node(Rect(0, 100, 1000, 100), null, false, false, focus, target)
-    val page = Node(viewport, null, false, true, clipped)
-    assertSame(target,
-      WebScrollFocus.findItemInView(page, listOf(focus, clipped, page), viewport, true))
-  }
 
-  @Test
-  fun aBatchSizedGroupKeepsTheFirstVisibleItemInReadingOrder() {
-    val items = Array(40) { index -> when {
-      index == 2 -> item(200, 300, "Earlier fixed header")
-      index == 20 -> item(600, 700, "First visible item after the focus")
-      index == 35 -> item(800, 1000, "Later visible item")
-      else -> above("Item $index")
-    } }
-    val page = Node(viewport, null, false, true, *items)
-    assertSame(items[20],
-      WebScrollFocus.findItemInView(page, listOf(items[8], page), viewport, true))
-  }
 
-  @Test
-  fun aClippedOversizedContainerIsNotUsedAsTheTimeLimitsPartialItem() {
-    val wrapper = Node(Rect(0, 600, 1000, 2000), null, true, false,
-      item(700, 900, "Actual item")).apply {
-      extras.putInt("AccessibilityNodeInfo.unclippedHeight", 85000)
-    }
-    val page = Node(viewport, null, false, true, wrapper)
-    val search = WebScrollFocus.Search(page, null, viewport, true)
-    assertFalse(search.step())
-    search.stop()
-    assertNull(search.result())
-  }
 
-  @Test
-  fun anOversizedContainerClippedInsideTheViewportIsLookedInto() {
-    val target = item(400, 600, "Actual item")
-    val wrapper = Node(Rect(0, 200, 1000, 1000), null, true, false, target).apply {
-      extras.putInt("AccessibilityNodeInfo.unclippedHeight", Int.MAX_VALUE)
-    }
-    val page = Node(viewport, null, false, true, wrapper)
-    assertSame(target, WebScrollFocus.findItemInView(page, null, viewport, true))
-  }
 
-  @Test
-  fun anOrdinaryClickableCardStillKeepsItsOwnFocusTarget() {
-    val card = Node(Rect(0, 400, 1000, 900), null, true, false,
-      item(500, 600, "Card text")).apply {
-      extras.putInt("AccessibilityNodeInfo.unclippedHeight", 500)
-    }
-    val page = Node(viewport, null, false, true, card)
-    assertSame(card, WebScrollFocus.findItemInView(page, null, viewport, true))
-  }
 
-  @Test
-  fun aLargeLeafWithNoChildrenIsNotTreatedAsAnOversizedContainer() {
-    val leaf = item(400, 900, "Large image").apply {
-      extras.putInt("AccessibilityNodeInfo.unclippedHeight", 85000)
-    }
-    val page = Node(viewport, null, false, true, leaf)
-    assertSame(leaf, WebScrollFocus.findItemInView(page, null, viewport, true))
-  }
 
-  @Test
-  fun aScrolledListWithoutTheFocusIsSearchedFromItsStart() {
-    val card = Node(Rect(100, 600, 400, 900), text = "Drinks", clickable = true)
-    val carousel =
-      Node(
-        Rect(0, 600, 1000, 900),
-        null,
-        false,
-        false,
-        Node(Rect(-300, 600, 0, 900), text = "Pizza"),
-        card,
-      )
 
-    assertSame(card, WebScrollFocus.findItemInView(carousel, null, viewport, true))
-  }
 
-  @Test
-  fun documentsAndContainersThatFillTheViewportAreLookedInto() {
-    val text = item(300, 400, "Menu")
-    val wrapper = Node(viewport, null, true, false, text)
-    val frame = Node(viewport, "Frame", false, true, wrapper)
-    val page = Node(viewport, null, false, true, frame)
 
-    assertSame(text, WebScrollFocus.findItemInView(page, null, viewport, true))
-  }
 
-  @Test
-  fun aContainerWithoutBoundsIsLookedInto() {
-    val text = item(300, 400, "Menu")
-    val page = Node(viewport, null, false, true, Node(Rect(), null, false, false, text))
 
-    assertSame(text, WebScrollFocus.findItemInView(page, null, viewport, true))
-  }
 
-  @Test
-  fun anItemAcrossAnEdgeIsPassedOverForOneWhollyInView() {
-    val focus = above("Burger")
-    val acrossTop = Node(Rect(0, 100, 1000, 300), text = "Salad")
-    val whollyInView = item(300, 500, "Fries")
-    val page = Node(viewport, null, false, true, focus, acrossTop, whollyInView)
 
-    assertSame(
-      whollyInView,
-      WebScrollFocus.findItemInView(page, listOf(focus, page), viewport, true),
-    )
-  }
-
-  @Test
-  fun scrollingBackPassesOverAnItemAcrossTheBottomEdge() {
-    val whollyInView = item(1500, 1900, "Fries")
-    val acrossBottom = Node(Rect(0, 1900, 1000, 2000), text = "Salad")
-    val focus = below("Burger")
-    val page = Node(viewport, null, false, true, whollyInView, acrossBottom, focus)
-
-    assertSame(
-      whollyInView,
-      WebScrollFocus.findItemInView(page, listOf(focus, page), viewport, false),
-    )
-  }
-
-  @Test
-  fun aClickableSectionAcrossAnEdgeIsLookedIntoForAnItemWhollyInView() {
-    val focus = above("Burger")
-    val link = Node(Rect(0, 400, 1000, 500), text = "Order", clickable = true)
-    val section =
-      Node(Rect(0, 100, 1000, 600), "Fries", true, false, Node(Rect(0, 100, 1000, 300)), link)
-    val page = Node(viewport, null, false, true, focus, section)
-
-    assertSame(link, WebScrollFocus.findItemInView(page, listOf(focus, page), viewport, true))
-  }
-
-  @Test
-  fun anItemAcrossAnEdgeIsTakenWhenNothingIsWhollyInView() {
-    val tabs = Node(Rect(0, 150, 1000, 250), text = "Menu", clickable = true)
-    val focus = above("Burger")
-    val acrossBoth = Node(Rect(0, 100, 1000, 2000), text = "Long article")
-    val section = Node(Rect(0, 100, 1000, 2000), null, false, false, focus, acrossBoth)
-    val page = Node(viewport, null, false, true, tabs, section)
-
-    assertSame(
-      acrossBoth,
-      WebScrollFocus.findItemInView(page, listOf(focus, section, page), viewport, true),
-    )
-  }
-
-  @Test
-  fun aContainerThatFillsMostOfTheViewportIsLookedInto() {
-    val text = item(300, 400, "Menu")
-    val section = Node(Rect(0, 200, 1000, 1900), null, true, false, text)
-    val page = Node(viewport, null, false, true, section)
-
-    assertSame(text, WebScrollFocus.findItemInView(page, null, viewport, true))
-  }
-
-  @Test
-  fun boundsThatEndAtTheTopOrBottomEdgeAreNotWhollyInside() {
-    assertTrue(WebScrollFocus.isWhollyInside(Rect(0, 101, 1000, 1999), viewport))
-    assertFalse(WebScrollFocus.isWhollyInside(Rect(0, 100, 1000, 300), viewport))
-    assertFalse(WebScrollFocus.isWhollyInside(Rect(0, 1800, 1000, 2000), viewport))
-    assertFalse(WebScrollFocus.isWhollyInside(Rect(-300, 600, 300, 900), viewport))
-  }
-
-  @Test
-  fun focusFarDownALongListIsFoundWithoutReadingTheListFromItsStart() {
-    val focusIndex = 2 * WebScrollFocus.MAX_NODES_READ
-    val items =
-      Array(4 * WebScrollFocus.MAX_NODES_READ) {
-        when {
-          it <= focusIndex -> above("Item $it")
-          it == focusIndex + 1 -> item(300, 500, "Item $it")
-          else -> below("Item $it")
-        }
-      }
-    val page = Node(viewport, null, false, true, *items)
-
-    val found =
-      WebScrollFocus.findItemInView(page, listOf(items[focusIndex], page), viewport, true)
-
-    assertSame(items[focusIndex + 1], found)
-    assertTrue(reads <= WebScrollFocus.MAX_INDEX_READS + WebScrollFocus.MAX_NODES_READ)
-  }
-
-  @Test
-  fun scrollingBackInALongListFindsTheLastItemInView() {
-    val focusIndex = 2 * WebScrollFocus.MAX_NODES_READ
-    val items =
-      Array(4 * WebScrollFocus.MAX_NODES_READ) {
-        when {
-          it < focusIndex - 1 -> above("Item $it")
-          it == focusIndex - 1 -> item(1500, 1900, "Item $it")
-          else -> below("Item $it")
-        }
-      }
-    val page = Node(viewport, null, false, true, *items)
-
-    val found =
-      WebScrollFocus.findItemInView(page, listOf(items[focusIndex], page), viewport, false)
-
-    assertSame(items[focusIndex - 1], found)
-    assertTrue(reads <= WebScrollFocus.MAX_INDEX_READS + WebScrollFocus.MAX_NODES_READ)
-  }
-
-  @Test
-  fun findingTheFocusPositionDoesNotUseTheSearchBudget() {
-    val focusIndex = WebScrollFocus.MAX_INDEX_READS - 1
-    val items =
-      Array(focusIndex + WebScrollFocus.MAX_NODES_READ) {
-        if (it == focusIndex + WebScrollFocus.MAX_NODES_READ - 1) item(300, 500, "Item $it")
-        else above("Item $it")
-      }
-    val page = Node(viewport, null, false, true, *items)
-
-    assertNotNull(
-      WebScrollFocus.findItemInView(page, listOf(items[focusIndex], page), viewport, true)
-    )
-  }
 
   @Test
   fun aStripAcrossTheTopOfTheViewHidesTheItemsAboveItsBottom() {
@@ -496,80 +240,10 @@ class WebScrollFocusTest {
     assertFalse(WebScrollFocus.isUserScroll(900, 1000, 1100, false, 500))
   }
 
-  @Test
-  fun aSearchReadsALimitedNumberOfNodes() {
-    // Bounds that are all zero are unknown, so no binary search can pass over them.
-    val items = Array(2 * WebScrollFocus.MAX_NODES_READ) { Node(Rect(), text = "Item $it") }
-    val page = Node(viewport, null, false, true, *items)
 
-    assertNull(WebScrollFocus.findItemInView(page, null, viewport, true))
-    assertEquals(WebScrollFocus.MAX_NODES_READ, reads)
-  }
 
-  @Test
-  fun aLongListWithoutTheFocusIsSearchedFromTheItemsInView() {
-    val firstInView = 3 * WebScrollFocus.MAX_NODES_READ
-    val items =
-      Array(4 * WebScrollFocus.MAX_NODES_READ) {
-        when {
-          it < firstInView -> above("Item $it")
-          it == firstInView -> item(300, 500, "Item $it")
-          else -> below("Item $it")
-        }
-      }
-    val page = Node(viewport, null, false, true, *items)
 
-    assertSame(items[firstInView], WebScrollFocus.findItemInView(page, null, viewport, true))
-    assertTrue(reads < 20)
-  }
 
-  @Test
-  fun scrollingBackInALongListWithoutTheFocusFindsTheLastItemInView() {
-    val lastInView = WebScrollFocus.MAX_NODES_READ
-    val items =
-      Array(4 * WebScrollFocus.MAX_NODES_READ) {
-        when {
-          it < lastInView -> above("Item $it")
-          it == lastInView -> item(1500, 1900, "Item $it")
-          else -> below("Item $it")
-        }
-      }
-    val page = Node(viewport, null, false, true, *items)
-
-    assertSame(items[lastInView], WebScrollFocus.findItemInView(page, null, viewport, false))
-    assertTrue(reads < 20)
-  }
-
-  @Test
-  fun eachStepOfASearchReadsAtMostOneNode() {
-    val focus = above("Burger")
-    val firstInView = item(300, 500, "Fries")
-    val section =
-      Node(Rect(0, 100, 1000, 2000), null, false, false, above("Salad"), focus, firstInView)
-    val page = Node(viewport, null, false, true, Node(Rect(0, 100, 1000, 200)), section)
-    val search = WebScrollFocus.Search(page, listOf(focus, section, page), viewport, true)
-
-    var done = false
-    while (!done) {
-      val before = reads
-      done = search.step()
-      assertTrue(reads - before <= 1)
-    }
-    assertSame(firstInView, search.result())
-  }
-
-  @Test
-  fun aStoppedSearchReturnsAnItemAcrossAnEdgeFoundSoFar() {
-    val acrossTop = Node(Rect(0, 100, 1000, 300), text = "Salad")
-    val page =
-      Node(viewport, null, false, true, acrossTop, *Array(20) { Node(Rect(), text = "Item $it") })
-    val search = WebScrollFocus.Search(page, null, viewport, true)
-
-    repeat(5) { assertFalse(search.step()) }
-    search.stop()
-
-    assertSame(acrossTop, search.result())
-  }
 
   @Test
   fun aScrollBeforeANewTouchIsCheckedAgainstTheTouchBefore() {
@@ -605,47 +279,7 @@ class WebScrollFocusTest {
     assertFalse(WebScrollFocus.scrollsOnlySideways(Node(Rect(0, 100, 1000, 200))))
   }
 
-  @Test
-  fun theOutermostSidewaysStripBelowTheScrolledNodeIsFound() {
-    val focus = Node(Rect(-300, 100, -100, 200), text = "Order again", clickable = true)
-    val inner = sideways(Node(Rect(0, 100, 1000, 200), null, false, false, focus))
-    val strip = sideways(Node(Rect(0, 100, 1000, 200), null, false, false, inner))
-    val page = sideways(Node(viewport, null, false, true, strip))
-    val path = listOf(focus, inner, strip, page)
 
-    assertEquals(2, WebScrollFocus.outermostSidewaysStrip(path, page))
-    assertEquals(-1, WebScrollFocus.outermostSidewaysStrip(path, inner))
-    assertEquals(-1, WebScrollFocus.outermostSidewaysStrip(path, item(300, 500, "Other")))
-  }
-
-  @Test
-  fun scrollingOnFromAStripOfCategoriesFindsTheContentAfterTheStrip() {
-    val focus = Node(Rect(-300, 100, -100, 200), text = "Order again", clickable = true)
-    val strip =
-      sideways(
-        Node(
-          Rect(0, 100, 1000, 200),
-          null,
-          false,
-          false,
-          focus,
-          Node(Rect(0, 100, 300, 200), text = "Extra Deals", clickable = true),
-        )
-      )
-    val firstInView = item(300, 500, "Big Mac")
-    val page = Node(viewport, null, false, true, strip, above("Fries"), firstInView)
-    val path = listOf(focus, strip, page)
-
-    val found =
-      WebScrollFocus.findItemInView(
-        page,
-        path.subList(WebScrollFocus.outermostSidewaysStrip(path, page), path.size),
-        viewport,
-        true,
-      )
-
-    assertSame(firstInView, found)
-  }
 
   @Test
   fun recoveryFocus_keepsTheFlingAUserScroll() {

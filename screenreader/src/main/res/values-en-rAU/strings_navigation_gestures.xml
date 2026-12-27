@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Next heading 5</string>
   <string name="shortcut_previous_heading_6">Previous heading 6</string>
   <string name="shortcut_next_heading_6">Next heading 6</string>
+    <string name="shortcut_text_start">Start of text</string>
+    <string name="shortcut_text_end">End of text</string>
 </resources>

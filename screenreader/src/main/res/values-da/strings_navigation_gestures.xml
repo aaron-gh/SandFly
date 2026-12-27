@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Næste overskrift 5</string>
   <string name="shortcut_previous_heading_6">Forrige overskrift 6</string>
   <string name="shortcut_next_heading_6">Næste overskrift 6</string>
+    <string name="shortcut_text_start">Starten af teksten</string>
+    <string name="shortcut_text_end">Slutningen af teksten</string>
 </resources>

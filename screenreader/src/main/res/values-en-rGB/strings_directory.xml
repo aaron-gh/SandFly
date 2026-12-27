@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">Sort by</string>
+    <string name="directory_sort_name">Name, A to Z</string>
+    <string name="directory_sort_name_descending">Name, Z to A</string>
+    <string name="directory_sort_added">Newest added</string>
+    <string name="directory_sort_updated">Recently updated</string>
+    <string name="directory_sort_rating">Highest rated</string>
+    <string name="directory_sort_downloads">Most downloaded</string>
+    <string name="directory_category">Category</string>
+    <string name="directory_category_of">Category of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_category_all">All categories</string>
+    <string name="directory_category_none">No category</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> item</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> items</item>
+    </plurals>
+    <string name="directory_category_value">Category: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">Choose category</string>
+    <string name="directory_no_categories">No categories</string>
+    <string name="directory_error_category">This category isn\'t available for this kind of item.</string>
+</resources>

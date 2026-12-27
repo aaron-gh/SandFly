@@ -319,7 +319,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Zawsze pokazuj tę wiadomość, gdy są dostępne napisy</string>
   <string name="bd_usb_connect_dialog_title">Monitor brajlowski połączony z USB</string>
   <string name="bd_usb_connect_dialog_message">Monitor brajlowski jest ładowany przez baterię urządzenia %s.\n\nJeśli chcesz przełączyć się na Bluetooth, odłącz USB lub hub USB i otwórz Ustawienia SandFly &gt; Monitor brajlowski.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">Bateria rozładowana: %s</string>
   <string name="bd_battery_low_dialog_message">Monitor brajlowski jest ładowany przez baterię urządzenia %s.\n\nAby oszczędzać baterię:\n\n
     1. Otwórz ustawienia monitora brajlowskiego\n
@@ -358,4 +359,18 @@
     <string name="display_access_apps_title">Aplikacje korzystające z monitora brajlowskiego</string>
     <string name="display_access_apps_summary">Aplikacje, którym zezwolisz na dostęp, mogą korzystać z monitora brajlowskiego za pomocą własnego BRLTTY. Gdy aplikacja korzysta z monitora, SandFly przestaje z niego korzystać, a aplikacja odbiera wszystkie naciśnięcia jego klawiszy.</string>
     <string name="display_access_apps_none">Żadna aplikacja nie ma dostępu do monitora brajlowskiego.</string>
+    <string name="bd_preference_key_learning_mode_title">Ćwiczenie poleceń monitora brajlowskiego</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Poznaj polecenia dostępne na monitorze brajlowskim</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Połącz monitor brajlowski, aby poznać polecenia</string>
+    <string name="bd_learning_mode_instructions">Naciśnij klawisz monitora brajlowskiego, aby poznać jego funkcję. Aby zakończyć, naciśnij Ctrl+W lub Escape.</string>
+    <string name="bd_learning_mode_outro_message">Zatrzymywanie trybu nauki</string>
+    <string name="bd_learning_mode_no_display_found">Nie znaleziono monitora, tryb nauki zatrzymany. Połącz monitor brajlowski i ponownie uruchom tryb nauki.</string>
+    <string name="pref_bd_math_code_title">Brajlowski zapis matematyczny</string>
+    <string name="pref_bd_latex_as_math_title">Pokazuj LaTeX jako matematykę</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB techniczny</string>
+    <string name="pref_bd_following_items_title">Pokazuj następne elementy na monitorach wielowierszowych</string>
+    <string name="pref_bd_graphic_area_title">Obszar graficzny Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Tekst</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Obraz elementu z fokusem</string>
 </resources>

@@ -54,6 +54,14 @@
   <string name="value_pager_page">單頁</string>
   <string name="value_progress_bar">進度列</string>
   <string name="value_webview">網頁檢視</string>
+  <string name="value_main_content">主要內容</string>
+  <string name="value_navigation">導覽</string>
+  <string name="value_search">搜尋</string>
+  <string name="value_form">表單</string>
+  <string name="value_banner">橫額</string>
+  <string name="value_content_information">內容資訊</string>
+  <string name="value_complementary">補充內容</string>
+  <string name="value_article">文章</string>
   <string name="value_password">密碼</string>
   <string name="value_sliding_drawer_opened">已開啟滑動導覽列</string>
   <string name="value_options_menu_open">選項</string>

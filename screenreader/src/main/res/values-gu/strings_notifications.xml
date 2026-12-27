@@ -413,4 +413,5 @@
     <string name="notification_stream_notification">સૂચના વોલ્યુમ</string>
     <string name="notification_stream_alarm">એલાર્મ વોલ્યુમ</string>
     <string name="notification_history_tile_label">સૂચના ઇતિહાસ</string>
+    <string name="notification_summary_lock_screen_title">સ્ક્રીન ચાલુ થાય ત્યારે લૉક સ્ક્રીનના નોટિફિકેશન વાંચો</string>
 </resources>

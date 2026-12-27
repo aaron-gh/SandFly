@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Dodaj naredbu</string>
     <string name="script_builder_triggers">Okidači</string>
     <string name="script_builder_add_trigger">Dodaj okidač</string>
+    <string name="script_builder_steps">Koraci</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d korak</item>
         <item quantity="few">%1$d koraka</item>
@@ -289,4 +290,10 @@
     <string name="script_builder_rule_for_row">Svaki redak poput onog u kojem se nalazi</string>
     <string name="script_builder_rule_for_item_choice">Svaka stavka poput pregledane stavke</string>
     <string name="script_builder_setting_command">Naredba</string>
+    <string name="script_builder_recording_item_not_pressed">Stavka iz pravila nije pritisnuta. Pritisci prije nje ne snimaju se.</string>
+    <string name="script_builder_when_audio_connect">Kada se poveže audiouređaj</string>
+    <string name="script_builder_when_audio_disconnect">Kada se audiouređaj odspoji</string>
+    <string name="script_builder_when_audio_connect_value">Kada se poveže audiouređaj: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Kada se audiouređaj odspoji: %1$s</string>
+    <string name="script_builder_device_name">Naziv uređaja</string>
 </resources>

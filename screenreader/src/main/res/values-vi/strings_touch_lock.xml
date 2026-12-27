@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Không có gì</string>
     <string name="value_locked_touch_sound">Âm thanh</string>
     <string name="value_locked_touch_vibration">Rung</string>
+    <string name="value_lock_touch_proximity_in_call">Khi cảm biến tiệm cận bị che trong cuộc gọi</string>
 </resources>

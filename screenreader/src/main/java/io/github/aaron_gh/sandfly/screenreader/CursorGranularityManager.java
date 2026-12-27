@@ -648,10 +648,9 @@ public class CursorGranularityManager {
       return NOT_SUPPORTED;
     }
 
-    // Handle web granularity separately.
+    // Web granularities move by targets, through the browse buffer, never here.
     if (requestedGranularity.supportsWebGranularity()) {
-      LogUtils.d(TAG, "Granularity navigation handled by web view");
-      return navigateWeb(action, requestedGranularity, eventId);
+      return NOT_SUPPORTED;
     }
 
     if (requestedGranularity == CursorGranularity.PARAGRAPH
@@ -873,68 +872,6 @@ public class CursorGranularityManager {
     }
     granularityTraversal.announceCopyChange("", changed);
     return SUCCESS;
-  }
-
-  /**
-   * Attempts to navigate web content at the specified granularity.
-   *
-   * @param action The accessibility action to perform, one of:
-   *     <ul>
-   *       <li>{@link AccessibilityNodeInfoCompat#ACTION_NEXT_AT_MOVEMENT_GRANULARITY}
-   *       <li>{@link AccessibilityNodeInfoCompat#ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY}
-   *     </ul>
-   *
-   * @param granularity The granularity at which to navigate.
-   * @return The result of navigation, which is always {@link #NOT_SUPPORTED} if there is no locked
-   *     node or if the requested granularity is {@link CursorGranularity#DEFAULT}.
-   */
-  private int navigateWeb(int action, CursorGranularity granularity, EventId eventId) {
-    String htmlElementType;
-
-    if ((action != AccessibilityNodeInfoCompat.ACTION_NEXT_AT_MOVEMENT_GRANULARITY)
-        && (action != AccessibilityNodeInfoCompat.ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY)) {
-      return NOT_SUPPORTED;
-    }
-
-    switch (granularity) {
-      case HEADING -> htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_HEADING;
-      case LINK -> htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_LINK;
-      case WEB_LIST -> htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_LIST;
-      case CONTROL -> htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_CONTROL;
-      case WEB_LANDMARK -> htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_LANDMARK;
-      case WEB_BUTTON -> htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_BUTTON;
-      case WEB_CHECKBOX -> htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_CHECKBOX;
-      case WEB_EDITFIELD -> htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_EDIT_FIELD;
-      case WEB_FOCUSABLE -> htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_FOCUSABLE_ITEM;
-      case WEB_H1 -> htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_HEADING_1;
-      case WEB_H2 -> htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_HEADING_2;
-      case WEB_H3 -> htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_HEADING_3;
-      case WEB_H4 -> htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_HEADING_4;
-      case WEB_H5 -> htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_HEADING_5;
-      case WEB_H6 -> htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_HEADING_6;
-      case WEB_GRAPHIC -> htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_GRAPHIC;
-      case WEB_LISTITEM -> htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_LIST_ITEM;
-      case WEB_TABLE -> htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_TABLE;
-      case WEB_COMBOBOX -> htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_COMBOBOX;
-      case WEB_VISITED_LINK ->
-          htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_VISITED_LINK;
-      case WEB_UNVISITED_LINK ->
-          htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_UNVISITED_LINK;
-      case ROW_COLUMN, ROW -> htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_ROW;
-      case COLUMN -> htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_COLUMN;
-      case WEB_RADIO -> htmlElementType = WebInterfaceUtils.HTML_ELEMENT_MOVE_BY_RADIO;
-      default -> {
-        return NOT_SUPPORTED;
-      }
-    }
-
-    if (pipeline.returnFeedback(
-        eventId,
-        Feedback.navigateWebByAction(
-            lockedNode, action, htmlElementType, /* updateFocusHistory= */ false))) {
-      return SUCCESS;
-    }
-    return HIT_EDGE;
   }
 
   /**

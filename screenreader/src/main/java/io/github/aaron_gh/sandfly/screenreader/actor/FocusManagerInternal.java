@@ -55,6 +55,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.Accessibil
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord;
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils;
@@ -237,7 +238,6 @@ public class FocusManagerInternal {
       boolean forceRefocusIfAlreadyFocused,
       @NonNull FocusActionInfo focusActionInfo,
       @Nullable EventId eventId) {
-    history.cancelPendingWebBoundaryNavigation();
     SheetsGrid.onFocusAction(focusActionInfo.sourceAction);
     if (focusActionInfo.sourceAction == FocusActionInfo.LOGICAL_NAVIGATION) {
       // Keyboard and braille display users never touch the screen between such restores.
@@ -276,54 +276,6 @@ public class FocusManagerInternal {
       clearFocus(eventId, /* includeEditable= */ false);
     }
     return isAccessibilityFocusActionPerformedSuccessfully;
-  }
-
-  void completePendingWebFocus(@NonNull AccessibilityNodeInfoCompat pivot) {
-    if (pivot.isAccessibilityFocused() && WebInterfaceUtils.supportsWebActions(pivot)) {
-      history.completePendingWebFocusFromPivot(pivot);
-    }
-  }
-
-  void updateFocusHistory(
-      @NonNull AccessibilityNodeInfoCompat pivot, @NonNull FocusActionInfo focusActionInfo,
-      long actionTime) {
-    if (WebInterfaceUtils.supportsWebActions(pivot)
-        && focusActionInfo.navigationAction != null
-        && (focusActionInfo.navigationAction.shouldContinueOutsideWeb
-            || focusActionInfo.navigationAction.originalNavigationGranularity
-                == CursorGranularity.DEFAULT)) {
-      // The browser sends the actual target in its focus event. Looking it up immediately
-      // reads the old cached focus, refreshes it, and builds a path before that event clears
-      // the cache again. Wait for the event for default navigation and moves through focusable items.
-      history.onPendingWebNavigationAction(
-          updateFocusActionInfoIfNecessary(focusActionInfo, null), actionTime,
-          screenState.getStableScreenState(), pivot);
-      return;
-    }
-    // Cache the accessibility focus action history.
-    long currentTime = SystemClock.uptimeMillis();
-    AccessibilityNodeInfoCompat newFocus = focusFinder.findFocusCompat(FOCUS_ACCESSIBILITY);
-
-    LogUtils.d(
-        TAG,
-        "Navigate in web:result=%s\nNode:%s\nFocusActionInfo:%s",
-        newFocus,
-        pivot,
-        focusActionInfo);
-
-    FocusActionInfo updatedFocusActionInfo =
-        updateFocusActionInfoIfNecessary(focusActionInfo, newFocus);
-
-    if (newFocus == null || pivot.equals(newFocus)) {
-      // The focus should have been changed, otherwise we have to wait for the next
-      // TYPE_VIEW_ACCESSIBILITY_FOCUSED event to get the correct focused node.
-      // Usually this logic will not be invoked. A known case for this is navigating in Firefox.
-      history.onPendingAccessibilityFocusActionOnWebElement(
-          updatedFocusActionInfo, currentTime, screenState.getStableScreenState());
-    } else {
-      history.onAccessibilityFocusAction(
-          newFocus, updatedFocusActionInfo, currentTime, screenState.getStableScreenState());
-    }
   }
 
   /**
@@ -1030,6 +982,18 @@ public class FocusManagerInternal {
     }
 
     final String subTag = "EnsureOnScreen";
+    @Nullable AccessibilityNodeInfoCompat browseItem = BrowseBuffers.getFocusedItem();
+    if (browseItem != null
+        && browseItem.getWindowId() == lastFocus.getWindowId()
+        && BrowseBuffers.windowsWithPages().contains(lastFocus.getWindowId())) {
+      // Browse mode's item on a web page that drew it again as a new node: browse mode keeps its
+      // place, and the next move finds the item again in the page read again. Searching the page's
+      // nodes here held up the main thread for 450 ms on a long list, and focus could go to the
+      // page itself.
+      LogUtils.d(TAG, "%s: Browse mode keeps the place of the web item drawn again.", subTag);
+      BrowseBuffers.markPageChanged(lastFocus.getWindowId());
+      return true;
+    }
     if (skipRefocus
         && record.getExtraInfo().isSourceEnsureOnScreen()
         && sameItemRestores < MAX_SAME_ITEM_RESTORES) {
@@ -1497,6 +1461,8 @@ public class FocusManagerInternal {
       // AccessibilityFocusActionHistory makes copy of the node, no need to obtain() here.
       history.onAccessibilityFocusAction(
           node, focusActionInfo, currentTime, screenState.getStableScreenState());
+      BrowseBuffers.onFocusSet(
+          node, focusActionInfo.sourceAction == FocusActionInfo.TOUCH_EXPLORATION);
     }
     LogUtils.d(
         TAG,

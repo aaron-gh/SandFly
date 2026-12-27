@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that differ by configuration. Each points to a translated string with a suffix for the default configuration, and values-<qualifier>/strings_qualified.xml points to the one for that configuration. Only the default locale has these aliases: a locale folder with a qualifier, such as values-fr-night, adds an offset for every string ID to resources.arsc. -->
+<resources>
+  <string name="swipe_up_3_fingers_announcement" translatable="false">@string/swipe_up_3_fingers_announcement_phone</string>
+  <string name="open_context_menu_announcement" translatable="false">@string/open_context_menu_announcement_phone</string>
+  <string name="finish_tutorial_announcement" translatable="false">@string/finish_tutorial_announcement_phone</string>
+  <string name="tutorial_intro_description" translatable="false">@string/tutorial_intro_description_phone</string>
+  <string name="type_letter_a_announcement" translatable="false">@string/type_letter_a_announcement_phone</string>
+</resources>

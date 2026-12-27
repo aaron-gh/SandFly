@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">화면 표시됨</string>
     <string name="individual_sound_full_charge">완전 충전</string>
     <string name="individual_sound_emoji">이모티콘</string>
+    <string name="individual_sound_unlock">잠금 해제</string>
+    <string name="individual_vibration_braille_space_or_cursor">점자 키보드: 스페이스 또는 커서 이동</string>
+    <string name="individual_vibration_braille_delete">점자 키보드: 문자 삭제</string>
 </resources>

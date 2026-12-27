@@ -100,4 +100,15 @@
     <string name="command_choose_quick_task">בחירת תנועה למשימות מהירות</string>
     <string name="command_no_quick_tasks">אין תנועות למשימות מהירות</string>
     <string name="command_remove_quick_task">הסרה ממשימות מהירות</string>
+    <string name="commands_category_item_swipes">החלקות על הפריט</string>
+    <string name="shortcut_add_macro_for_app">הוספת מאקרו לאפליקציה הזו</string>
+    <string name="title_pref_item_gestures">תנועות על פריטים</string>
+    <string name="title_pref_gesture_order">סדר התנועות</string>
+    <string name="shortcut_item_gestures_for_item">תנועות לפריט הזה</string>
+    <string name="item_gestures_add_rule">הוספת כלל</string>
+    <string name="item_gestures_applies_when">חל כאשר</string>
+    <string name="item_gestures_delete_rule">מחיקת הכלל</string>
+    <string name="item_gestures_new_name">כלל <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">הצגה בתור</string>
+    <string name="list_grid_columns_automatic">אוטומטי</string>
 </resources>

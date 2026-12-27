@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">रद्द करा</string>
     <string name="radial_menu_closed">मेनू बंद</string>
     <string name="hint_radial_menu">स्क्रीनच्या मध्यभागी स्पर्श करा आणि आयटमकडे स्लाइड करा, नंतर तो निवडण्यासाठी उचला. बंद करण्यासाठी मध्यभागी लिफ्ट करा.</string>
+    <string name="hint_radial_menu_at_touch">मेनू उघडला तिथे स्पर्श करा आणि आयटमकडे सरकवा, नंतर तो निवडण्यासाठी बोट उचला. मेनू बंद करण्यासाठी मध्यभागी बोट उचला.</string>
 </resources>

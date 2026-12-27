@@ -413,4 +413,5 @@
     <string name="notification_stream_notification">Ծանուցումների ձայնի ուժգնություն</string>
     <string name="notification_stream_alarm">Զարթուցիչի ձայնի ուժգնություն</string>
     <string name="notification_history_tile_label">Ծանուցումների պատմություն</string>
+    <string name="notification_summary_lock_screen_title">Կարդալ կողպէկրանի ծանուցումները էկրանը միանալիս</string>
 </resources>

@@ -394,6 +394,7 @@ public final class EventTypeWindowContentChangedFeedbackRule {
       }
       case CONTENT_CHANGE_TYPE_TEXT -> {
         return nodeRole != Role.ROLE_EDIT_TEXT
+                && !isAiDescriptionText(node, context)
                 && AccessibilityNodeInfoUtils.isSelfOrAncestorFocused(node)
             ? AccessibilityNodeFeedbackUtils.getNodeText(node, context, globalVariables)
             : "";
@@ -447,6 +448,20 @@ public final class EventTypeWindowContentChangedFeedbackRule {
         return "";
       }
     }
+  }
+
+  /**
+   * Whether {@code node} is the description in SandFly's Describe image or Describe screen result
+   * window. Its text grows while an online description streams in, and StreamedDescription says
+   * the sentences as they arrive; saying the text change as well, as the focused item's, said the
+   * first part of the description before all of it.
+   */
+  @VisibleForTesting
+  static boolean isAiDescriptionText(AccessibilityNodeInfoCompat node, Context context) {
+    String viewId = node.getViewIdResourceName();
+    return viewId != null
+        && viewId.equals(
+            context.getResources().getResourceName(R.id.image_description_result_bottomsheet));
   }
 
   private static int queueMode(int nodeLiveRegion) {

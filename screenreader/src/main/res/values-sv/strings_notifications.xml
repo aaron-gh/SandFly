@@ -413,4 +413,5 @@
     <string name="notification_stream_notification">Aviseringsvolym</string>
     <string name="notification_stream_alarm">Larmvolym</string>
     <string name="notification_history_tile_label">Aviseringshistorik</string>
+    <string name="notification_summary_lock_screen_title">Läs upp aviseringar på låsskärmen när skärmen slås på</string>
 </resources>

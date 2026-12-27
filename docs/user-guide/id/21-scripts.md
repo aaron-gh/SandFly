@@ -67,7 +67,7 @@ Pilih sebuah skrip, lalu:
 
 Untuk mengunggah skrip, buka halamannya di **Skrip** lalu pilih **Unggah ke direktori SandFly**. Unggahan memerlukan akun SandFly; jika Anda belum masuk, SandFly meminta Anda masuk lebih dulu. Lihat [](#sandfly-account).
 
-Sebelum setiap unggahan, SandFly menampilkan pesan tentang hak untuk menyebarkan. Unggah hanya konten buatan Anda atau konten yang boleh Anda bagikan. Untuk mengunggah, pilih **Setuju dan unggah**.
+Sebelum setiap unggahan, SandFly menampilkan pesan tentang hak untuk menyebarkan. Unggah hanya konten buatan Anda atau konten yang boleh Anda bagikan. Untuk mengunggah, pilih **Setuju dan unggah**. Unggahan yang berisi file yang dicatat SandFly sebagai bukan milik pengunggah, seperti suara pembaca layar lain, ditolak, dan peringatan ditambahkan ke akun.
 
 Skrip dikenali dari `id` di manifesnya. Akun pertama yang mengunggah sebuah `id` menjadi pemiliknya; hanya akun pemilik yang dapat mengunggah versi lebih baru. Setiap unggahan memerlukan `version` lebih tinggi dari versi sebelumnya. Unggahan yang isinya sama dengan skrip di direktori ditolak, walaupun `id` atau namanya berbeda.
 
@@ -261,7 +261,7 @@ Penekanan dan perintah sebelum penekanan pada item aturan tidak direkam; jika it
 
 Saat sebuah tindakan berjalan, setiap langkah menunggu itemnya hingga 2 detik, dan langkah setelah sebuah perintah hingga 3 detik. Langkah yang menekan item di dalam item aturan mencari di seluruh layar setelah item aturan hilang, seperti setelah langkah yang membuka layar lain. Jika sebuah langkah tidak menemukan item, tindakan berhenti dan memutar suara. Kembali menutup apa yang dibuka langkah sebelumnya, dan log skrip menyebutkan langkah yang gagal.
 
-Jika aturan merujuk pada item yang baru Anda periksa, kelompok **Item yang diperiksa** menyediakan **Baca sebagai satu item, dengan tombolnya sebagai tindakan** dan **Pilih yang dibaca**. Pilihan kedua mencantumkan bagian yang dibacakan SandFly untuk item; bagian yang tidak dicentang dihapus dari setiap item serupa. **Aturan untuk** menentukan apakah aturan berlaku bagi **Setiap baris seperti baris tempatnya berada** atau **Setiap item seperti item yang diperiksa**.
+Jika aturan merujuk pada item yang baru Anda periksa, kelompok **Item yang diperiksa** menyediakan **Baca sebagai satu item, dengan tombolnya sebagai tindakan** dan **Pilih yang dibaca**. Pilihan kedua mencantumkan bagian yang dibacakan SandFly untuk item; bagian yang tidak dicentang dihapus dari setiap item serupa. **Aturan untuk** menentukan apakah aturan berlaku bagi **Setiap baris seperti baris tempat item yang diperiksa berada** atau **Setiap item seperti item yang diperiksa**.
 
 **Gandakan aturan** menyalin aturan di skrip yang sama, **Salin aturan ke skrip** menyalinnya ke skrip buatan lain, dan **Hapus aturan** menghapusnya.
 

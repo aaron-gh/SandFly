@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">اسکرین ظاہر ہو گئی</string>
     <string name="individual_sound_full_charge">مکمل چارج</string>
     <string name="individual_sound_emoji">ایموجی</string>
+    <string name="individual_sound_unlock">ان لاک</string>
+    <string name="individual_vibration_braille_space_or_cursor">بریل کی بورڈ: اسپیس یا کرسر کو منتقل کرنا</string>
+    <string name="individual_vibration_braille_delete">بریل کی بورڈ: ایک حرف حذف کرنا</string>
 </resources>

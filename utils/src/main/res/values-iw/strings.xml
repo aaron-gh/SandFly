@@ -89,4 +89,649 @@
   <string name="color_purple">סגול</string>
     <string name="granularity_sentence">משפטים</string>
     <string name="template_emoji_name_suffix">אימוג\'י <xliff:g id="name" example="grinning face">%1$s</xliff:g></string>
+    <string name="math_role">מתמטיקה</string>
+    <string name="math_squared">%1$s בריבוע</string>
+    <string name="math_cubed">%1$s בשלישית</string>
+    <string name="math_power">%1$s בחזקת %2$s</string>
+    <string name="math_power_end">%1$s בחזקת %2$s, סוף חזקה</string>
+    <string name="math_sub">%1$s אינדקס %2$s</string>
+    <string name="math_sub_end">%1$s אינדקס %2$s, סוף אינדקס</string>
+    <string name="math_prime">%1$s תג</string>
+    <string name="math_double_prime">%1$s שני תגים</string>
+    <string name="math_triple_prime">%1$s שלושה תגים</string>
+    <string name="math_fraction_simple">%1$s חלקי %2$s</string>
+    <string name="math_fraction">שבר %1$s חלקי %2$s, סוף שבר</string>
+    <string name="math_square_root_simple">שורש של %1$s</string>
+    <string name="math_square_root">שורש של %1$s, סוף שורש</string>
+    <string name="math_cube_root_simple">שורש שלישי של %1$s</string>
+    <string name="math_cube_root">שורש שלישי של %1$s, סוף שורש</string>
+    <string name="math_root">שורש מסדר %1$s של %2$s, סוף שורש</string>
+    <string name="math_absolute_value_simple">ערך מוחלט של %1$s</string>
+    <string name="math_absolute_value">ערך מוחלט של %1$s, סוף ערך מוחלט</string>
+    <string name="math_norm">נורמה של %1$s, סוף נורמה</string>
+    <string name="math_floor">ערך רצפה של %1$s, סוף רצפה</string>
+    <string name="math_ceiling">ערך תקרה של %1$s, סוף תקרה</string>
+    <string name="math_from_to">%1$s מ-%2$s עד %3$s</string>
+    <string name="math_lower_limit">%1$s על %2$s</string>
+    <string name="math_upper_limit">%1$s עד %2$s</string>
+    <string name="math_limit_as">%1$s כאשר %2$s</string>
+    <string name="math_approaches">שואף אל</string>
+    <string name="math_bar">%1$s עם קו עליון</string>
+    <string name="math_hat">%1$s כובע</string>
+    <string name="math_vector">וקטור %1$s</string>
+    <string name="math_dot_accent">%1$s נקודה</string>
+    <string name="math_double_dot_accent">%1$s שתי נקודות</string>
+    <string name="math_tilde">%1$s טילדה</string>
+    <string name="math_underlined">%1$s עם קו תחתון</string>
+    <string name="math_with_above">%1$s ומעליו %2$s</string>
+    <string name="math_with_below">%1$s ומתחתיו %2$s</string>
+    <string name="math_function_of">%1$s של %2$s</string>
+    <string name="math_capital">%1$s גדולה</string>
+    <string name="math_negative">מינוס</string>
+    <string name="math_matrix">מטריצה %1$d על %2$d</string>
+    <string name="math_determinant">דטרמיננטה %1$d על %2$d</string>
+    <string name="math_table">טבלה %1$d על %2$d</string>
+    <string name="math_column_matrix">מטריצת עמודה %1$d על %2$d</string>
+    <string name="math_row_matrix">מטריצת שורה %1$d על %2$d</string>
+    <plurals name="math_cases">
+        <item quantity="one">%d מקרה</item>
+        <item quantity="two">%d מקרים</item>
+        <item quantity="other">%d מקרים</item>
+    </plurals>
+    <string name="math_case">מקרה %1$d</string>
+    <string name="math_if">אם</string>
+    <string name="math_row">שורה %1$d</string>
+    <string name="math_column">עמודה %1$d</string>
+    <string name="math_open_paren">פתח סוגריים</string>
+    <string name="math_close_paren">סגור סוגריים</string>
+    <string name="math_open_bracket">פתח סוגריים מרובעים</string>
+    <string name="math_close_bracket">סגור סוגריים מרובעים</string>
+    <string name="math_open_brace">פתח סוגריים מסולסלים</string>
+    <string name="math_close_brace">סגור סוגריים מסולסלים</string>
+    <string name="math_open_angle">פתח סוגר זוויתי</string>
+    <string name="math_close_angle">סגור סוגר זוויתי</string>
+    <string name="math_empty">ריק</string>
+    <string name="math_in">כניסה ל%1$s</string>
+    <string name="math_out_of">יציאה מ%1$s</string>
+    <string name="math_end">סוף הביטוי</string>
+    <string name="math_start">תחילת הביטוי</string>
+    <string name="math_zoomed_in">אין חלקים פנימיים נוספים</string>
+    <string name="math_zoomed_out">כבר בביטוי השלם</string>
+    <string name="math_numerator">מונה</string>
+    <string name="math_denominator">מכנה</string>
+    <string name="math_base">בסיס</string>
+    <string name="math_exponent">מעריך</string>
+    <string name="math_subscript">אינדקס</string>
+    <string name="math_radicand">ביטוי תחת השורש</string>
+    <string name="math_index">סדר השורש</string>
+    <string name="math_lower_limit_part">גבול תחתון</string>
+    <string name="math_upper_limit_part">גבול עליון</string>
+    <string name="math_below">מתחת</string>
+    <string name="math_above">מעל</string>
+    <string name="math_plus">פלוס</string>
+    <string name="math_minus">מינוס</string>
+    <string name="math_times">כפול</string>
+    <string name="math_divided_by">חלקי</string>
+    <string name="math_plus_or_minus">פלוס מינוס</string>
+    <string name="math_minus_or_plus">מינוס פלוס</string>
+    <string name="math_equals">שווה</string>
+    <string name="math_not_equal">לא שווה</string>
+    <string name="math_less_than">קטן מן</string>
+    <string name="math_greater_than">גדול מן</string>
+    <string name="math_less_or_equal">קטן או שווה</string>
+    <string name="math_greater_or_equal">גדול או שווה</string>
+    <string name="math_approximately">שווה בקירוב</string>
+    <string name="math_identical">זהה</string>
+    <string name="math_similar">דומה</string>
+    <string name="math_congruent">חופף</string>
+    <string name="math_proportional">פרופורציונלי</string>
+    <string name="math_much_less">קטן בהרבה מן</string>
+    <string name="math_much_greater">גדול בהרבה מן</string>
+    <string name="math_defined_as">מוגדר להיות</string>
+    <string name="math_infinity">אינסוף</string>
+    <string name="math_partial">נגזרת חלקית</string>
+    <string name="math_del">נבלה</string>
+    <string name="math_element_of">איבר של</string>
+    <string name="math_not_element_of">אינו איבר של</string>
+    <string name="math_contains">מכיל</string>
+    <string name="math_subset">תת-קבוצה של</string>
+    <string name="math_subset_or_equal">תת-קבוצה של או שווה</string>
+    <string name="math_superset">קבוצת-על של</string>
+    <string name="math_superset_or_equal">קבוצת-על של או שווה</string>
+    <string name="math_union">איחוד</string>
+    <string name="math_intersection">חיתוך</string>
+    <string name="math_set_minus">הפרש</string>
+    <string name="math_empty_set">הקבוצה הריקה</string>
+    <string name="math_for_all">לכל</string>
+    <string name="math_there_exists">קיים</string>
+    <string name="math_there_does_not_exist">לא קיים</string>
+    <string name="math_not">לא</string>
+    <string name="math_and">וגם</string>
+    <string name="math_or">או</string>
+    <string name="math_right_arrow">חץ ימינה</string>
+    <string name="math_left_arrow">חץ שמאלה</string>
+    <string name="math_left_right_arrow">חץ דו-כיווני</string>
+    <string name="math_implies">גורר</string>
+    <string name="math_implied_by">נגרר מן</string>
+    <string name="math_if_and_only_if">אם ורק אם</string>
+    <string name="math_maps_to">מועתק אל</string>
+    <string name="math_up_arrow">חץ למעלה</string>
+    <string name="math_down_arrow">חץ למטה</string>
+    <string name="math_ellipsis">נקודה נקודה נקודה</string>
+    <string name="math_vertical_ellipsis">נקודות אנכיות</string>
+    <string name="math_diagonal_ellipsis">נקודות אלכסוניות</string>
+    <string name="math_composed_with">הרכבה עם</string>
+    <string name="math_degrees">מעלות</string>
+    <string name="math_angle">זווית</string>
+    <string name="math_measured_angle">זווית נמדדת</string>
+    <string name="math_perpendicular">מאונך אל</string>
+    <string name="math_parallel">מקביל אל</string>
+    <string name="math_triangle">משולש</string>
+    <string name="math_divides">מחלק את</string>
+    <string name="math_therefore">לכן</string>
+    <string name="math_because">כי</string>
+    <string name="math_factorial">עצרת</string>
+    <string name="math_percent">אחוז</string>
+    <string name="math_direct_sum">סכום ישר</string>
+    <string name="math_tensor_product">מכפלה טנזורית</string>
+    <string name="math_slash">חלקי</string>
+    <string name="math_sum">סכום</string>
+    <string name="math_product">מכפלה</string>
+    <string name="math_coproduct">קו-מכפלה</string>
+    <string name="math_integral">אינטגרל</string>
+    <string name="math_double_integral">אינטגרל כפול</string>
+    <string name="math_triple_integral">אינטגרל משולש</string>
+    <string name="math_contour_integral">אינטגרל מסילתי</string>
+    <string name="math_big_union">איחוד</string>
+    <string name="math_big_intersection">חיתוך</string>
+    <string name="math_sine">סינוס</string>
+    <string name="math_cosine">קוסינוס</string>
+    <string name="math_tangent">טנגנס</string>
+    <string name="math_cotangent">קוטנגנס</string>
+    <string name="math_secant">סקנס</string>
+    <string name="math_cosecant">קוסקנס</string>
+    <string name="math_arcsine">ארקסינוס</string>
+    <string name="math_arccosine">ארקקוסינוס</string>
+    <string name="math_arctangent">ארקטנגנס</string>
+    <string name="math_hyperbolic_sine">סינוס היפרבולי</string>
+    <string name="math_hyperbolic_cosine">קוסינוס היפרבולי</string>
+    <string name="math_hyperbolic_tangent">טנגנס היפרבולי</string>
+    <string name="math_hyperbolic_cotangent">קוטנגנס היפרבולי</string>
+    <string name="math_log">לוג</string>
+    <string name="math_natural_log">לוגריתם טבעי</string>
+    <string name="math_exponential">אקספוננט</string>
+    <string name="math_limit">גבול</string>
+    <string name="math_limit_inferior">גבול תחתון</string>
+    <string name="math_limit_superior">גבול עליון</string>
+    <string name="math_maximum">מקסימום</string>
+    <string name="math_minimum">מינימום</string>
+    <string name="math_supremum">סופרמום</string>
+    <string name="math_infimum">אינפימום</string>
+    <string name="math_determinant_function">דטרמיננטה</string>
+    <string name="math_dimension">ממד</string>
+    <string name="math_kernel">גרעין</string>
+    <string name="math_degree_function">מעלה</string>
+    <string name="math_gcd">המחלק המשותף הגדול ביותר</string>
+    <string name="math_argument">ארגומנט</string>
+    <string name="math_probability">הסתברות</string>
+    <string name="math_modulo">מודולו</string>
+    <string name="math_alpha">אלפא</string>
+    <string name="math_beta">בטא</string>
+    <string name="math_gamma">גמא</string>
+    <string name="math_delta">דלתא</string>
+    <string name="math_epsilon">אפסילון</string>
+    <string name="math_zeta">זטא</string>
+    <string name="math_eta">אטא</string>
+    <string name="math_theta">תטא</string>
+    <string name="math_iota">יוטא</string>
+    <string name="math_kappa">קפא</string>
+    <string name="math_lambda">למדא</string>
+    <string name="math_mu">מיו</string>
+    <string name="math_nu">ניו</string>
+    <string name="math_xi">קסי</string>
+    <string name="math_omicron">אומיקרון</string>
+    <string name="math_pi">פאי</string>
+    <string name="math_rho">רו</string>
+    <string name="math_sigma">סיגמא</string>
+    <string name="math_tau">טאו</string>
+    <string name="math_upsilon">אופסילון</string>
+    <string name="math_phi">פי</string>
+    <string name="math_chi">חי</string>
+    <string name="math_psi">פסי</string>
+    <string name="math_omega">אומגה</string>
+    <string name="math_real_numbers">המספרים הממשיים</string>
+    <string name="math_natural_numbers">המספרים הטבעיים</string>
+    <string name="math_integers">המספרים השלמים</string>
+    <string name="math_rational_numbers">המספרים הרציונליים</string>
+    <string name="math_complex_numbers">המספרים המרוכבים</string>
+    <string name="math_script_l">l כתב</string>
+    <string name="math_h_bar">h בר</string>
+    <string name="math_aleph">אלף</string>
+    <plurals name="math_unit_m">
+        <item quantity="one">מטר</item>
+        <item quantity="two">מטרים</item>
+        <item quantity="other">מטרים</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="one">סנטימטר</item>
+        <item quantity="two">סנטימטרים</item>
+        <item quantity="other">סנטימטרים</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="one">מילימטר</item>
+        <item quantity="two">מילימטרים</item>
+        <item quantity="other">מילימטרים</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="one">קילומטר</item>
+        <item quantity="two">קילומטרים</item>
+        <item quantity="other">קילומטרים</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="one">מיקרומטר</item>
+        <item quantity="two">מיקרומטרים</item>
+        <item quantity="other">מיקרומטרים</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="one">ננומטר</item>
+        <item quantity="two">ננומטרים</item>
+        <item quantity="other">ננומטרים</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="one">שנייה</item>
+        <item quantity="two">שניות</item>
+        <item quantity="other">שניות</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="one">מילישנייה</item>
+        <item quantity="two">מילישניות</item>
+        <item quantity="other">מילישניות</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="one">מיקרושנייה</item>
+        <item quantity="two">מיקרושניות</item>
+        <item quantity="other">מיקרושניות</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="one">ננושנייה</item>
+        <item quantity="two">ננושניות</item>
+        <item quantity="other">ננושניות</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="one">דקה</item>
+        <item quantity="two">דקות</item>
+        <item quantity="other">דקות</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="one">שעה</item>
+        <item quantity="two">שעות</item>
+        <item quantity="other">שעות</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="one">גרם</item>
+        <item quantity="two">גרם</item>
+        <item quantity="other">גרם</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="one">קילוגרם</item>
+        <item quantity="two">קילוגרם</item>
+        <item quantity="other">קילוגרם</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="one">מיליגרם</item>
+        <item quantity="two">מיליגרם</item>
+        <item quantity="other">מיליגרם</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="one">מיקרוגרם</item>
+        <item quantity="two">מיקרוגרם</item>
+        <item quantity="other">מיקרוגרם</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="one">ניוטון</item>
+        <item quantity="two">ניוטון</item>
+        <item quantity="other">ניוטון</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="one">קילוניוטון</item>
+        <item quantity="two">קילוניוטון</item>
+        <item quantity="other">קילוניוטון</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="one">ג׳אול</item>
+        <item quantity="two">ג׳אול</item>
+        <item quantity="other">ג׳אול</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="one">קילוג׳אול</item>
+        <item quantity="two">קילוג׳אול</item>
+        <item quantity="other">קילוג׳אול</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="one">מגה-ג׳אול</item>
+        <item quantity="two">מגה-ג׳אול</item>
+        <item quantity="other">מגה-ג׳אול</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="one">ואט</item>
+        <item quantity="two">ואט</item>
+        <item quantity="other">ואט</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="one">קילוואט</item>
+        <item quantity="two">קילוואט</item>
+        <item quantity="other">קילוואט</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="one">מגה-ואט</item>
+        <item quantity="two">מגה-ואט</item>
+        <item quantity="other">מגה-ואט</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="one">פסקל</item>
+        <item quantity="two">פסקל</item>
+        <item quantity="other">פסקל</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="one">קילופסקל</item>
+        <item quantity="two">קילופסקל</item>
+        <item quantity="other">קילופסקל</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="one">הקטופסקל</item>
+        <item quantity="two">הקטופסקל</item>
+        <item quantity="other">הקטופסקל</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="one">הרץ</item>
+        <item quantity="two">הרץ</item>
+        <item quantity="other">הרץ</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="one">קילוהרץ</item>
+        <item quantity="two">קילוהרץ</item>
+        <item quantity="other">קילוהרץ</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="one">מגה-הרץ</item>
+        <item quantity="two">מגה-הרץ</item>
+        <item quantity="other">מגה-הרץ</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="one">גיגה-הרץ</item>
+        <item quantity="two">גיגה-הרץ</item>
+        <item quantity="other">גיגה-הרץ</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="one">וולט</item>
+        <item quantity="two">וולט</item>
+        <item quantity="other">וולט</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="one">מיליוולט</item>
+        <item quantity="two">מיליוולט</item>
+        <item quantity="other">מיליוולט</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="one">קילווולט</item>
+        <item quantity="two">קילווולט</item>
+        <item quantity="other">קילווולט</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="one">אמפר</item>
+        <item quantity="two">אמפר</item>
+        <item quantity="other">אמפר</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="one">מיליאמפר</item>
+        <item quantity="two">מיליאמפר</item>
+        <item quantity="other">מיליאמפר</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="one">אוהם</item>
+        <item quantity="two">אוהם</item>
+        <item quantity="other">אוהם</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="one">קילו-אוהם</item>
+        <item quantity="two">קילו-אוהם</item>
+        <item quantity="other">קילו-אוהם</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="one">מגה-אוהם</item>
+        <item quantity="two">מגה-אוהם</item>
+        <item quantity="other">מגה-אוהם</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="one">קלווין</item>
+        <item quantity="two">קלווין</item>
+        <item quantity="other">קלווין</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="one">מעלת צלזיוס</item>
+        <item quantity="two">מעלות צלזיוס</item>
+        <item quantity="other">מעלות צלזיוס</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="one">מעלת פרנהייט</item>
+        <item quantity="two">מעלות פרנהייט</item>
+        <item quantity="other">מעלות פרנהייט</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="one">מול</item>
+        <item quantity="two">מול</item>
+        <item quantity="other">מול</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="one">מילימול</item>
+        <item quantity="two">מילימול</item>
+        <item quantity="other">מילימול</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="one">ליטר</item>
+        <item quantity="two">ליטרים</item>
+        <item quantity="other">ליטרים</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="one">מיליליטר</item>
+        <item quantity="two">מיליליטרים</item>
+        <item quantity="other">מיליליטרים</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="one">אלקטרון-וולט</item>
+        <item quantity="two">אלקטרון-וולט</item>
+        <item quantity="other">אלקטרון-וולט</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="one">קילו-אלקטרון-וולט</item>
+        <item quantity="two">קילו-אלקטרון-וולט</item>
+        <item quantity="other">קילו-אלקטרון-וולט</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="one">מגה-אלקטרון-וולט</item>
+        <item quantity="two">מגה-אלקטרון-וולט</item>
+        <item quantity="other">מגה-אלקטרון-וולט</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="one">קולון</item>
+        <item quantity="two">קולון</item>
+        <item quantity="other">קולון</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="one">טסלה</item>
+        <item quantity="two">טסלה</item>
+        <item quantity="other">טסלה</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="one">קנדלה</item>
+        <item quantity="two">קנדלה</item>
+        <item quantity="other">קנדלה</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="one">ליברה</item>
+        <item quantity="two">ליברות</item>
+        <item quantity="other">ליברות</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="one">רגל</item>
+        <item quantity="two">רגל</item>
+        <item quantity="other">רגל</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="one">אינץ׳</item>
+        <item quantity="two">אינץ׳</item>
+        <item quantity="other">אינץ׳</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="one">מייל</item>
+        <item quantity="two">מיילים</item>
+        <item quantity="other">מיילים</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="one">קילוואט-שעה</item>
+        <item quantity="two">קילוואט-שעה</item>
+        <item quantity="other">קילוואט-שעה</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="one">ואט-שעה</item>
+        <item quantity="two">ואט-שעה</item>
+        <item quantity="other">ואט-שעה</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="one">דציבל</item>
+        <item quantity="two">דציבלים</item>
+        <item quantity="other">דציבלים</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="one">אטמוספרה</item>
+        <item quantity="two">אטמוספרות</item>
+        <item quantity="other">אטמוספרות</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="one">בר</item>
+        <item quantity="two">בר</item>
+        <item quantity="other">בר</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="one">קלוריה</item>
+        <item quantity="two">קלוריות</item>
+        <item quantity="other">קלוריות</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="one">קילוקלוריה</item>
+        <item quantity="two">קילוקלוריות</item>
+        <item quantity="other">קילוקלוריות</item>
+    </plurals>
+    <string name="math_bold">%1$s מודגש</string>
+    <string name="math_script">%1$s כתב</string>
+    <string name="math_fraktur">%1$s פרקטור</string>
+    <string name="math_dot_product">נקודה</string>
+    <string name="math_cross_product">כפול וקטורית</string>
+    <string name="math_magnitude">גודל של %1$s</string>
+    <string name="math_per">לכל</string>
+    <string name="math_yields">מניב</string>
+    <string name="math_equilibrium">בשיווי משקל עם</string>
+    <string name="math_state_aq">מימי</string>
+    <string name="math_state_s">מוצק</string>
+    <string name="math_state_l">נוזל</string>
+    <string name="math_state_g">גז</string>
+    <string name="math_derivative">הנגזרת של %1$s לפי %2$s</string>
+    <string name="math_second_derivative">הנגזרת השנייה של %1$s לפי %2$s</string>
+    <string name="math_partial_derivative">הנגזרת החלקית של %1$s לפי %2$s</string>
+    <string name="math_second_partial_derivative">הנגזרת החלקית השנייה של %1$s לפי %2$s</string>
+    <string name="math_derivative_by">הנגזרת לפי %1$s של</string>
+    <string name="math_partial_derivative_by">הנגזרת החלקית לפי %1$s של</string>
+    <string name="math_bra">ברה %1$s</string>
+    <string name="math_ket">קט %1$s</string>
+    <string name="math_braket">ברה %1$s קט %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, מספר אטומי %3$s</string>
+    <string name="seq_alanine">אלנין</string>
+    <string name="seq_arginine">ארגינין</string>
+    <string name="seq_asparagine">אספרגין</string>
+    <string name="seq_aspartic_acid">חומצה אספרטית</string>
+    <string name="seq_cysteine">ציסטאין</string>
+    <string name="seq_glutamic_acid">חומצה גלוטמית</string>
+    <string name="seq_glutamine">גלוטמין</string>
+    <string name="seq_glycine">גליצין</string>
+    <string name="seq_histidine">היסטידין</string>
+    <string name="seq_isoleucine">איזולאוצין</string>
+    <string name="seq_leucine">לאוצין</string>
+    <string name="seq_lysine">ליזין</string>
+    <string name="seq_methionine">מתיונין</string>
+    <string name="seq_phenylalanine">פנילאלנין</string>
+    <string name="seq_proline">פרולין</string>
+    <string name="seq_serine">סרין</string>
+    <string name="seq_threonine">תראונין</string>
+    <string name="seq_tryptophan">טריפטופן</string>
+    <string name="seq_tyrosine">טירוזין</string>
+    <string name="seq_valine">ואלין</string>
+    <string name="seq_stop">עצירה</string>
+    <string name="seq_dna">רצף DNA</string>
+    <string name="seq_rna">רצף RNA</string>
+    <string name="seq_protein">רצף חלבון</string>
+    <string name="seq_gc">תכולת GC‏ %1$d אחוז</string>
+    <string name="seq_codon">קודון %1$d</string>
+    <string name="seq_base">בסיס %1$d, %2$s</string>
+    <string name="seq_residue">שייר %1$d</string>
+    <string name="seq_end">סוף הרצף</string>
+    <string name="seq_start">תחילת הרצף</string>
+    <string name="seq_end_of_codon">סוף הקודון</string>
+    <string name="seq_start_of_codon">תחילת הקודון</string>
+    <plurals name="seq_bases">
+        <item quantity="one">%d בסיס</item>
+        <item quantity="two">%d בסיסים</item>
+        <item quantity="other">%d בסיסים</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="one">%d קודון</item>
+        <item quantity="two">%d קודונים</item>
+        <item quantity="other">%d קודונים</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="one">%d שייר</item>
+        <item quantity="two">%d שיירים</item>
+        <item quantity="other">%d שיירים</item>
+    </plurals>
+    <string name="chart_bar">תרשים עמודות</string>
+    <string name="chart_line">תרשים קווי</string>
+    <string name="chart_pie">תרשים עוגה</string>
+    <string name="chart_scatter">תרשים פיזור</string>
+    <string name="chart_chart">תרשים</string>
+    <string name="chart_unnamed_series">סדרה</string>
+    <string name="chart_largest">הגדול ביותר %1$s, %2$d אחוז</string>
+    <string name="chart_lowest">הנמוך ביותר %1$s, %2$s</string>
+    <string name="chart_highest">הגבוה ביותר %1$s, %2$s</string>
+    <string name="chart_trend_rising">עולה</string>
+    <string name="chart_trend_falling">יורד</string>
+    <string name="chart_trend_flat">אין מגמה ברורה</string>
+    <string name="chart_percent">%1$d אחוז</string>
+    <string name="chart_up">עלייה של %1$s</string>
+    <string name="chart_down">ירידה של %1$s</string>
+    <string name="chart_end">סוף הסדרה</string>
+    <string name="chart_start">תחילת הסדרה</string>
+    <string name="chart_one_series">סדרה יחידה</string>
+    <string name="chart_last_series">הסדרה האחרונה</string>
+    <string name="chart_first_series">הסדרה הראשונה</string>
+    <string name="chart_series">סדרה %1$d מתוך %2$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="one">%d סדרה</item>
+        <item quantity="two">%d סדרות</item>
+        <item quantity="other">%d סדרות</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="one">%d עמודה</item>
+        <item quantity="two">%d עמודות</item>
+        <item quantity="other">%d עמודות</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="one">%d פלח</item>
+        <item quantity="two">%d פלחים</item>
+        <item quantity="other">%d פלחים</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="one">%d נקודה</item>
+        <item quantity="two">%d נקודות</item>
+        <item quantity="other">%d נקודות</item>
+    </plurals>
+    <string name="chart_point_of">נקודה %1$d מתוך %2$d</string>
 </resources>

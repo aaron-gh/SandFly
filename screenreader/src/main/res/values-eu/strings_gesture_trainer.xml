@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Igurtziak</string>
     <string name="gesture_trainer_try_gesture">Probatu keinua</string>
     <string name="gesture_trainer_advice_tap_hold">Hatzak goizegi altxatzen dira azken sakatzean. «<xliff:g id="setting">%1$s</xliff:g>» ezarpenaren balio laburrago batek eusteko denbora laburragoa onartzen du.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Hatzek pantailaren bi erdietan sakatu dute.</string>
+    <string name="gesture_trainer_group_hold_zones">Eduki sakatuta erdi edo laurden batean eta, gero, egin keinua</string>
+    <string name="gesture_trainer_zone_top_half">goiko erdia</string>
+    <string name="gesture_trainer_zone_bottom_half">beheko erdia</string>
+    <string name="gesture_trainer_zone_left_half">ezkerreko erdia</string>
+    <string name="gesture_trainer_zone_right_half">eskuineko erdia</string>
+    <string name="gesture_trainer_zone_top_left_quarter">goiko ezkerreko laurdena</string>
+    <string name="gesture_trainer_zone_top_right_quarter">goiko eskuineko laurdena</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">beheko ezkerreko laurdena</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">beheko eskuineko laurdena</string>
+    <string name="gesture_trainer_how_hold_start">Eduki hatz bat pantailan, ertzetatik urrun, eta ez mugitu. Gutxienez <xliff:g id="ms">%1$d</xliff:g> ms igaro ondoren, hatz hori sakatuta dagoen bitartean, egin keinuaren gainerakoa beste hatz batzuekin.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Eduki hatz bat pantailaren eremu honetan: <xliff:g id="zone">%1$s</xliff:g>, ertzetatik urrun, eta ez mugitu. Gutxienez <xliff:g id="ms">%2$d</xliff:g> ms igaro ondoren, hatz hori sakatuta dagoen bitartean, egin keinuaren gainerakoa beste hatz batzuekin.</string>
+    <string name="gesture_trainer_how_hold_end">Altxatu sakatuta dagoen hatza azkenik.</string>
+    <string name="gesture_trainer_how_hold_swipe">Irristatu <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="direction">%2$s</xliff:g> lerro zuzenean gutxienez <xliff:g id="mm">%3$d</xliff:g> mm, eta altxatu.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Irristatu <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="first">%2$s</xliff:g> 2 cm inguru; gero, altxatu gabe, itzuli zuzen <xliff:g id="second">%3$s</xliff:g> 2 cm inguru, eta altxatu.</string>
+    <string name="gesture_trainer_how_hold_edge">Hatz batekin, hasi <xliff:g id="edge">%1$s</xliff:g>, ertzetik gehienez <xliff:g id="edge_width">%2$d</xliff:g> mm-ra, eta irristatu <xliff:g id="direction">%3$s</xliff:g> pantailaren barrualdera gutxienez <xliff:g id="mm">%4$d</xliff:g> mm; gero, altxatu.</string>
+    <string name="gesture_trainer_how_hold_along">Hatz batekin, hasi <xliff:g id="edge">%1$s</xliff:g>, ertzetik gehienez <xliff:g id="edge_width">%2$d</xliff:g> mm-ra, eta irristatu <xliff:g id="direction">%3$s</xliff:g> ertzean zehar gutxienez <xliff:g id="mm">%4$d</xliff:g> mm; gero, altxatu.</string>
+    <string name="gesture_trainer_how_hold_corner">Sakatu <xliff:g id="taps">%1$s</xliff:g> hatz batekin pantailaren <xliff:g id="corner">%2$s</xliff:g> izkinan, bi ertzetatik gehienez <xliff:g id="size">%3$d</xliff:g> mm-ra, eta altxatu azkar.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Beste hatzak sakatutako hatzaren ondoren <xliff:g id="ms">%1$d</xliff:g> ms-ra jarri dira, eta sakatutako hatzak gutxienez <xliff:g id="limit">%2$d</xliff:g> ms egon behar du lehenik pantailan.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Jarri lehen hatza pantailan eta itxaron une bat beste hatzek pantaila ukitu aurretik.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Sakatutako hatza altxatu da beste hatzek keinua amaitu aurretik.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Eduki lehen hatza pantailan beste hatzek keinu osoa egin eta altxatu arte.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Sakatutakoaz gain beste hatzak: <xliff:g id="fingers">%1$d</xliff:g>, <xliff:g id="wanted">%2$d</xliff:g> beharrean.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Sakatutako hatza eremu honetan zegoen: <xliff:g id="zone">%1$s</xliff:g>. Ariketa honetan, eremu honetan eduki behar da: <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Jarri sakatutako hatza ariketak aipatzen duen erdiaren edo laurdenaren barruan, pantailaren erditik urrun.</string>
+    <string name="gesture_trainer_measure_hold_first">sakatutako hatza besteak baino <xliff:g id="ms">%1$d</xliff:g> ms lehenago</string>
 </resources>

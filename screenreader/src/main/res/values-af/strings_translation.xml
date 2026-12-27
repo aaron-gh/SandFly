@@ -71,4 +71,5 @@
     <string name="translation_swapped">Uit <xliff:g id="source" example="German">%1$s</xliff:g> na <xliff:g id="target" example="English">%2$s</xliff:g></string>
     <string name="translation_title">Vertaling</string>
     <string name="translation_untranslated_none">Geen</string>
+    <string name="translation_service_ml_kit">Op die toestel (ML Kit)</string>
 </resources>

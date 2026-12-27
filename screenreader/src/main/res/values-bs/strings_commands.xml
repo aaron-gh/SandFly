@@ -100,4 +100,15 @@
     <string name="command_choose_quick_task">Odaberite pokret za Brze zadatke</string>
     <string name="command_no_quick_tasks">Nema pokreta za Brze zadatke</string>
     <string name="command_remove_quick_task">Ukloni iz Brzih zadataka</string>
+    <string name="commands_category_item_swipes">Prevlačenja na stavci</string>
+    <string name="shortcut_add_macro_for_app">Dodaj makro za ovu aplikaciju</string>
+    <string name="title_pref_item_gestures">Pokreti na stavkama</string>
+    <string name="title_pref_gesture_order">Redoslijed pokreta</string>
+    <string name="shortcut_item_gestures_for_item">Pokreti za ovu stavku</string>
+    <string name="item_gestures_add_rule">Dodaj pravilo</string>
+    <string name="item_gestures_applies_when">Primjenjuje se kada</string>
+    <string name="item_gestures_delete_rule">Izbriši pravilo</string>
+    <string name="item_gestures_new_name">Pravilo <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">Prikaži kao</string>
+    <string name="list_grid_columns_automatic">Automatski</string>
 </resources>

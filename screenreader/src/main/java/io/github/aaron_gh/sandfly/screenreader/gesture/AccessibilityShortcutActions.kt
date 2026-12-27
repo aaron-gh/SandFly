@@ -5,6 +5,7 @@ import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Build
 import android.util.Log
 import android.view.accessibility.AccessibilityManager
@@ -22,6 +23,19 @@ object AccessibilityShortcutActions {
 
   /** Starts every saved value of these actions. It must never change once released. */
   private const val PREFIX = "ACCESSIBILITY_SHORTCUT:"
+
+  /**
+   * Shortcut activities that finish at once unless Android, the system UI, Settings or TalkBack
+   * started them. Gemini's Guided Vision checks the caller since late 2026. Android starts them when
+   * Shizuku runs the shortcut, so they're never started directly.
+   */
+  private val ANDROID_ONLY =
+    setOf(
+      ComponentName(
+        "com.google.android.apps.bard",
+        "com.google.android.apps.bard.shellapp.VisualInterpreterShortcutActivity",
+      )
+    )
 
   /** A feature that has an accessibility shortcut, and the action that runs it. */
   data class Target(val label: String, val value: String)
@@ -71,6 +85,14 @@ object AccessibilityShortcutActions {
   private fun services(context: Context): List<AccessibilityServiceInfo> =
     context.getSystemService(AccessibilityManager::class.java)?.installedAccessibilityServiceList.orEmpty()
 
+  /**
+   * Returns whether the action saved as [value] can't run because its feature accepts only
+   * Android's shortcut, which SandFly runs through Shizuku, and Shizuku isn't available.
+   */
+  @JvmStatic
+  fun needsShizuku(context: Context, value: String?): Boolean =
+    component(value) in ANDROID_ONLY && !ShizukuShell.isAvailable(context)
+
   /** Returns the feature's name, or null when [value] isn't one of these actions. */
   @JvmStatic
   fun label(context: Context, value: String?): String? {
@@ -105,9 +127,26 @@ object AccessibilityShortcutActions {
           service.flags and AccessibilityServiceInfo.FLAG_REQUEST_ACCESSIBILITY_BUTTON != 0 &&
           service.resolveInfo.serviceInfo.applicationInfo.targetSdkVersion > Build.VERSION_CODES.Q
       val argument = component.flattenToString() + if (opens) ShizukuCommand.BUTTON else ""
-      ShizukuShell.run(context, ShizukuCommand.ACCESSIBILITY_SHORTCUT, argument, onDone)
+      Log.i(TAG, "Accessibility service shortcut $argument through Shizuku")
+      ShizukuShell.run(
+        context,
+        ShizukuCommand.ACCESSIBILITY_SHORTCUT,
+        argument,
+        logged(argument, onDone),
+      )
       return
     }
+    if (component in ANDROID_ONLY) {
+      Log.i(TAG, "Accessibility shortcut activity $component through Shizuku")
+      ShizukuShell.run(
+        context,
+        ShizukuCommand.START_SHORTCUT_ACTIVITY,
+        component.flattenToString(),
+        logged(component.flattenToString(), onDone),
+      )
+      return
+    }
+    Log.i(TAG, "Starting accessibility shortcut activity ${describe(context, component)}")
     try {
       context.startActivity(
         shortcutIntent().setComponent(component).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -118,14 +157,33 @@ object AccessibilityShortcutActions {
       onDone(false)
     } catch (e: SecurityException) {
       // Activities that only Android starts can be started as the shell user.
+      Log.w(TAG, "Accessibility shortcut activity $component refused, trying Shizuku: $e")
       ShizukuShell.run(
         context,
         ShizukuCommand.START_SHORTCUT_ACTIVITY,
         component.flattenToString(),
-        onDone,
+        logged(component.flattenToString(), onDone),
       )
     }
   }
+
+  private fun logged(target: String, onDone: (Boolean) -> Unit): (Boolean) -> Unit = { ran ->
+    Log.i(TAG, "Shizuku accessibility shortcut $target: ${if (ran) "ran" else "failed"}")
+    onDone(ran)
+  }
+
+  /** Describes the activity for the log: whether it's exported and enabled, and its permission. */
+  private fun describe(context: Context, component: ComponentName): String =
+    try {
+      val packageManager = context.packageManager
+      val info =
+        packageManager.getActivityInfo(component, PackageManager.MATCH_DISABLED_COMPONENTS)
+      val setting = packageManager.getComponentEnabledSetting(component)
+      "$component exported ${info.exported} enabled ${info.enabled} setting $setting " +
+        "permission ${info.permission}"
+    } catch (e: Exception) {
+      "$component ($e)"
+    }
 
   private fun shortcutIntent(): Intent =
     Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_ACCESSIBILITY_SHORTCUT_TARGET)

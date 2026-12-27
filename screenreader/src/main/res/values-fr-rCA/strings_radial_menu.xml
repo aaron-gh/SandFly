@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Annuler</string>
     <string name="radial_menu_closed">Menu fermé</string>
     <string name="hint_radial_menu">Touchez le milieu de l\'écran et glissez le doigt vers un élément, puis soulevez-le pour le sélectionner. Soulevez le doigt au milieu pour fermer.</string>
+    <string name="hint_radial_menu_at_touch">Touchez l\'endroit où le menu s\'est ouvert et glissez vers un élément, puis relevez le doigt pour le sélectionner. Relevez le doigt au centre pour fermer.</string>
 </resources>

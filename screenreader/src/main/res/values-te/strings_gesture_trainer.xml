@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">స్క్రబ్‌లు</string>
     <string name="gesture_trainer_try_gesture">సంజ్ఞను ప్రయత్నించండి</string>
     <string name="gesture_trainer_advice_tap_hold">చివరి ట్యాప్‌లో వేళ్లు చాలా త్వరగా ఎత్తబడుతున్నాయి. తక్కువ <xliff:g id="setting">%1$s</xliff:g> తక్కువ హోల్డ్‌ను అనుమతిస్తుంది.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">వేళ్లు స్క్రీన్ రెండు సగాల్లోనూ ట్యాప్ చేశాయి.</string>
+    <string name="gesture_trainer_group_hold_zones">సగంలో లేదా పావు భాగంలో పట్టుకుని, ఆపై సంజ్ఞ</string>
+    <string name="gesture_trainer_zone_top_half">ఎగువ సగం</string>
+    <string name="gesture_trainer_zone_bottom_half">దిగువ సగం</string>
+    <string name="gesture_trainer_zone_left_half">ఎడమ సగం</string>
+    <string name="gesture_trainer_zone_right_half">కుడి సగం</string>
+    <string name="gesture_trainer_zone_top_left_quarter">ఎగువ ఎడమ పావు భాగం</string>
+    <string name="gesture_trainer_zone_top_right_quarter">ఎగువ కుడి పావు భాగం</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">దిగువ ఎడమ పావు భాగం</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">దిగువ కుడి పావు భాగం</string>
+    <string name="gesture_trainer_how_hold_start">ఒక వేలిని అంచులకు దూరంగా స్క్రీన్‌పై ఉంచి, కదలకుండా పట్టుకోండి. కనీసం <xliff:g id="ms">%1$d</xliff:g> ms తర్వాత, అది అలాగే ఉండగా, మిగిలిన సంజ్ఞను ఇతర వేళ్లతో చేయండి.</string>
+    <string name="gesture_trainer_how_hold_start_zone">ఒక వేలిని స్క్రీన్ <xliff:g id="zone">%1$s</xliff:g>లో, అంచులకు దూరంగా ఉంచి, కదలకుండా పట్టుకోండి. కనీసం <xliff:g id="ms">%2$d</xliff:g> ms తర్వాత, అది అలాగే ఉండగా, మిగిలిన సంజ్ఞను ఇతర వేళ్లతో చేయండి.</string>
+    <string name="gesture_trainer_how_hold_end">పట్టుకున్న వేలిని చివరిగా ఎత్తండి.</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g> సరళ రేఖలో కనీసం <xliff:g id="mm">%3$d</xliff:g> మి.మీ <xliff:g id="direction">%2$s</xliff:g> జరపండి, ఆపై ఎత్తండి.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g> సుమారు 2 సెం.మీ <xliff:g id="first">%2$s</xliff:g> జరపండి, ఆపై ఎత్తకుండా సుమారు 2 సెం.మీ నేరుగా తిరిగి <xliff:g id="second">%3$s</xliff:g> వెళ్లి, ఎత్తండి.</string>
+    <string name="gesture_trainer_how_hold_edge">ఒక వేలితో, <xliff:g id="edge">%1$s</xliff:g> నుండి గరిష్ఠంగా <xliff:g id="edge_width">%2$d</xliff:g> మి.మీ దూరంలో ప్రారంభించి, కనీసం <xliff:g id="mm">%4$d</xliff:g> మి.మీ స్క్రీన్ లోపలికి <xliff:g id="direction">%3$s</xliff:g> జరపండి, ఆపై ఎత్తండి.</string>
+    <string name="gesture_trainer_how_hold_along">ఒక వేలితో, <xliff:g id="edge">%1$s</xliff:g> నుండి గరిష్ఠంగా <xliff:g id="edge_width">%2$d</xliff:g> మి.మీ దూరంలో ప్రారంభించి, దాని వెంబడి కనీసం <xliff:g id="mm">%4$d</xliff:g> మి.మీ <xliff:g id="direction">%3$s</xliff:g> జరపండి, ఆపై ఎత్తండి.</string>
+    <string name="gesture_trainer_how_hold_corner">స్క్రీన్ <xliff:g id="corner">%2$s</xliff:g> మూలలో, రెండు అంచుల నుండి <xliff:g id="size">%3$d</xliff:g> మి.మీ కంటే ఎక్కువ కాకుండా, ఒక వేలితో <xliff:g id="taps">%1$s</xliff:g> ట్యాప్ చేసి, వేగంగా ఎత్తండి.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">ఇతర వేళ్లు పట్టుకున్న వేలి తర్వాత <xliff:g id="ms">%1$d</xliff:g> msకు తాకాయి, కానీ పట్టుకున్న వేలు ముందుగా కనీసం <xliff:g id="limit">%2$d</xliff:g> ms స్క్రీన్‌పై ఉండాలి.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">మొదటి వేలిని ఉంచి, ఇతర వేళ్లు స్క్రీన్‌ను తాకే ముందు కొద్దిసేపు ఆగండి.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">ఇతర వేళ్లు సంజ్ఞను పూర్తి చేయక ముందే పట్టుకున్న వేలు ఎత్తబడింది.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">ఇతర వేళ్లు పూర్తి సంజ్ఞను చేసి ఎత్తే వరకు మొదటి వేలిని స్క్రీన్‌పై ఉంచండి.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">పట్టుకున్న వేలు కాకుండా ఇతర వేళ్లు: <xliff:g id="wanted">%2$d</xliff:g>కు బదులుగా <xliff:g id="fingers">%1$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">పట్టుకున్న వేలు <xliff:g id="zone">%1$s</xliff:g>లో ఉంది, ఈ వ్యాయామంలో దాన్ని <xliff:g id="wanted">%2$s</xliff:g>లో పట్టుకోవాలి.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">పట్టుకునే వేలిని వ్యాయామం పేర్కొన్న సగం లేదా పావు భాగం లోపల, స్క్రీన్ మధ్య నుండి దూరంగా ఉంచండి.</string>
+    <string name="gesture_trainer_measure_hold_first">పట్టుకున్న వేలు ఇతరుల కంటే <xliff:g id="ms">%1$d</xliff:g> ms ముందు తాకింది</string>
 </resources>

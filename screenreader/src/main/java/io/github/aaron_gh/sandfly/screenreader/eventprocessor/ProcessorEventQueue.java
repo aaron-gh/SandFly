@@ -28,6 +28,7 @@ import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor;
 import io.github.aaron_gh.sandfly.screenreader.compositor.EventFilter;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.ConcurrentNodeQueries;
 import io.github.aaron_gh.sandfly.utils.Performance;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
@@ -316,7 +317,14 @@ public class ProcessorEventQueue implements AccessibilityEventListener {
     LogUtils.d(TAG, "Processing event: %s", event);
     assertiveClassifications.remove(event);
 
-    eventProcessor.accept(event, eventId);
+    try {
+      eventProcessor.accept(event, eventId);
+    } catch (NullPointerException e) {
+      if (!AccessibilityNodeInfoUtils.isNodeMissingFromAnswer(e)) {
+        throw e;
+      }
+      LogUtils.w(TAG, "Event dropped: the app answered a node request with no node: %s", e);
+    }
   }
 
   private static final int WHAT_SPEAK = 1;

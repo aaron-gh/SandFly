@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Fregaments</string>
     <string name="gesture_trainer_try_gesture">Prova el gest</string>
     <string name="gesture_trainer_advice_tap_hold">Els dits s\'aixequen massa aviat en l\'últim toc. Un valor més curt de <xliff:g id="setting">%1$s</xliff:g> permet mantenir premut menys estona.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Els dits han tocat a les dues meitats de la pantalla.</string>
+    <string name="gesture_trainer_group_hold_zones">Mantén premut en una meitat o un quadrant i després fes un gest</string>
+    <string name="gesture_trainer_zone_top_half">a la meitat superior</string>
+    <string name="gesture_trainer_zone_bottom_half">a la meitat inferior</string>
+    <string name="gesture_trainer_zone_left_half">a la meitat esquerra</string>
+    <string name="gesture_trainer_zone_right_half">a la meitat dreta</string>
+    <string name="gesture_trainer_zone_top_left_quarter">al quadrant superior esquerre</string>
+    <string name="gesture_trainer_zone_top_right_quarter">al quadrant superior dret</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">al quadrant inferior esquerre</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">al quadrant inferior dret</string>
+    <string name="gesture_trainer_how_hold_start">Mantén un dit a la pantalla, lluny de les vores, i deixa\'l quiet. Al cap d\'almenys <xliff:g id="ms">%1$d</xliff:g> ms, sense aixecar-lo, fes la resta del gest amb altres dits.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Mantén un dit <xliff:g id="zone">%1$s</xliff:g> de la pantalla, lluny de les vores, i deixa\'l quiet. Al cap d\'almenys <xliff:g id="ms">%2$d</xliff:g> ms, sense aixecar-lo, fes la resta del gest amb altres dits.</string>
+    <string name="gesture_trainer_how_hold_end">Aixeca l\'últim el dit mantingut.</string>
+    <string name="gesture_trainer_how_hold_swipe">Amb <xliff:g id="fingers">%1$s</xliff:g>, llisca <xliff:g id="direction">%2$s</xliff:g> en línia recta almenys <xliff:g id="mm">%3$d</xliff:g> mm i després aixeca\'ls.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Amb <xliff:g id="fingers">%1$s</xliff:g>, llisca <xliff:g id="first">%2$s</xliff:g> uns 2 cm; després, sense aixecar, torna directament <xliff:g id="second">%3$s</xliff:g> uns 2 cm i aixeca.</string>
+    <string name="gesture_trainer_how_hold_edge">Amb un dit, comença a <xliff:g id="edge_width">%2$d</xliff:g> mm com a màxim de <xliff:g id="edge">%1$s</xliff:g> i llisca <xliff:g id="direction">%3$s</xliff:g> cap a dins de la pantalla almenys <xliff:g id="mm">%4$d</xliff:g> mm; després aixeca\'l.</string>
+    <string name="gesture_trainer_how_hold_along">Amb un dit, comença a <xliff:g id="edge_width">%2$d</xliff:g> mm com a màxim de <xliff:g id="edge">%1$s</xliff:g> i llisca <xliff:g id="direction">%3$s</xliff:g> al llarg de la vora almenys <xliff:g id="mm">%4$d</xliff:g> mm; després aixeca\'l.</string>
+    <string name="gesture_trainer_how_hold_corner">Toca <xliff:g id="taps">%1$s</xliff:g> amb un dit a la cantonada <xliff:g id="corner">%2$s</xliff:g> de la pantalla, a no més de <xliff:g id="size">%3$d</xliff:g> mm de totes dues vores, i aixeca\'l ràpidament.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Els altres dits han tocat <xliff:g id="ms">%1$d</xliff:g> ms després del dit mantingut, i el dit mantingut ha d\'estar a la pantalla almenys <xliff:g id="limit">%2$d</xliff:g> ms abans.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Posa el primer dit i espera un moment abans que els altres dits toquin la pantalla.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">El dit mantingut s\'ha aixecat abans que els altres dits acabessin el gest.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Mantén el primer dit a la pantalla fins que els altres dits hagin fet tot el gest i s\'hagin aixecat.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Dits a més del mantingut: <xliff:g id="fingers">%1$d</xliff:g> en lloc de <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">El dit mantingut era <xliff:g id="zone">%1$s</xliff:g>, i aquest exercici el manté <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Posa el dit mantingut ben a dins de la meitat o el quadrant que indica l\'exercici, lluny del centre de la pantalla.</string>
+    <string name="gesture_trainer_measure_hold_first">dit mantingut a la pantalla <xliff:g id="ms">%1$d</xliff:g> ms abans que els altres</string>
 </resources>

@@ -30,6 +30,7 @@ import io.github.aaron_gh.sandfly.utils.PerformActionUtils;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 import io.github.aaron_gh.sandfly.utils.R;
 import io.github.aaron_gh.sandfly.utils.input.TextEventInterpreter.InterpretationConsumer;
+import io.github.aaron_gh.sandfly.utils.monitor.RecentUserInput;
 import io.github.aaron_gh.sandfly.utils.monitor.VoiceActionDelegate;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.lang.annotation.Retention;
@@ -232,6 +233,18 @@ public class TextEventFilter {
     return voiceActionDelegate != null && voiceActionDelegate.isVoiceRecognitionActive();
   }
 
+  /**
+   * Whether a text change comes from voice input that records with a source other than voice
+   * recognition, such as the Yandex keyboard's dictation, which records with the microphone source:
+   * an app records the microphone other than for a call, and the user pressed no key and touched
+   * nothing in the last couple of seconds. Speaking such text would be recorded and typed too.
+   */
+  private boolean isTextFromMicrophoneInput() {
+    return voiceActionDelegate != null
+        && voiceActionDelegate.isMicrophoneActiveOutsideCall()
+        && !RecentUserInput.isRecent();
+  }
+
   public void updateTextCursorTracker(AccessibilityEvent event, @Nullable EventId eventId) {
     // TODO: Has to move TextCursorTracker, together with TextEventInterpreter, to
     // pipeline. Also need to prepare a copy of TextEventInterpreter for switch-access.
@@ -324,6 +337,10 @@ public class TextEventFilter {
           textEventHistory.setLastTextChangePackageName(event.getPackageName());
           if (voiceRecognitionActive) {
             LogUtils.d(TAG, "Drop TYPE_VIEW_TEXT_CHANGED event: Voice recognition is active.");
+            return;
+          }
+          if (isTextFromMicrophoneInput()) {
+            LogUtils.d(TAG, "Drop text change: the microphone records and the user did nothing.");
             return;
           }
           // Removing and replacing text is spoken even with echo off, so a keyboard that speaks

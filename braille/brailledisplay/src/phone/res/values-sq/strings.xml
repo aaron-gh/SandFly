@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Shfaqe gjithmonë këtë mesazh kur ofrohen titra</string>
   <string name="bd_usb_connect_dialog_title">Ekrani breil është lidhur me USB</string>
   <string name="bd_usb_connect_dialog_message">Bateria e %s po karikon ekranin breil.\n\nNëse duhet të kalosh në Bluetooth, shkëput USB-në ose lidhjen USB dhe shko te \"Cilësimet e SandFly &gt; Ekrani breil\".</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">Bateria e %s në nivel të ulët</string>
   <string name="bd_battery_low_dialog_message">Bateria e %s po karikon ekranin breil.\n\nPër të kursyer baterinë:\n\n
     1. Shko te cilësimet e ekranit breil\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Dalja e breil në ekran joaktive</string>
     <string name="pref_secondary_output_code_title">Tabela dytësore e braillit</string>
     <string name="pref_secondary_output_code_none">Asnjë</string>
+    <string name="bd_preference_key_learning_mode_title">Praktiko komandat e ekranit breil</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Mëso komandat që ofrohen në ekranin tënd breil</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Lidh një ekran breil për të mësuar komandat</string>
+    <string name="bd_learning_mode_instructions">Shtyp një tast të ekranit breil për të mësuar funksionin e tij. Shtyp Control me W ose Escape për të dalë.</string>
+    <string name="bd_learning_mode_outro_message">Po ndalohet modaliteti i mësimit</string>
+    <string name="bd_learning_mode_no_display_found">Nuk u gjet asnjë ekran, po ndalohet modaliteti i mësimit. Lidh ekranin breil dhe hap sërish modalitetin e mësimit.</string>
+    <string name="display_access_channel">Aplikacionet që përdorin ekranin breil</string>
+    <string name="display_access_ask_title">Të lejohet <xliff:g id="app" example="LinDeck">%1$s</xliff:g> të përdorë ekranin tënd breil?</string>
+    <string name="display_access_ask_text">SandFly e mban ekranin derisa ta lejosh.</string>
+    <string name="display_access_warning">Ndërsa <xliff:g id="app" example="LinDeck">%1$s</xliff:g> përdor ekranin breil, ai merr çdo tast të shtypur në ekran, përfshirë atë që shkruan, dhe shfaq në qeliza atë që zgjedh. SandFly nuk e përdor ekranin atëherë. Lejo vetëm aplikacionet që u beson.</string>
+    <string name="display_access_allow">Lejo</string>
+    <string name="display_access_deny">Mos lejo</string>
+    <string name="display_access_apps_title">Aplikacionet që përdorin ekranin breil</string>
+    <string name="display_access_apps_summary">Aplikacionet që lejon mund ta përdorin ekranin breil me BRLTTY-në e tyre. Ndërsa një aplikacion e përdor, SandFly nuk e përdor ekranin dhe aplikacioni merr çdo tast të shtypur në të.</string>
+    <string name="display_access_apps_none">Asnjë aplikacion nuk mund ta përdorë ekranin breil.</string>
+    <string name="pref_bd_math_code_title">Kodi breil për matematikën</string>
+    <string name="pref_bd_latex_as_math_title">Shfaq LaTeX si matematikë</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB teknik</string>
+    <string name="pref_bd_following_items_title">Shfaq artikujt pasues në ekranet me shumë rreshta</string>
+    <string name="pref_bd_graphic_area_title">Zona grafike e Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Tekst</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Figura e artikullit të fokusuar</string>
 </resources>

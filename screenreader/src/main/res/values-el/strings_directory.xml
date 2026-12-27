@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">Ταξινόμηση κατά</string>
+    <string name="directory_sort_name">Όνομα, Α έως Ω</string>
+    <string name="directory_sort_name_descending">Όνομα, Ω έως Α</string>
+    <string name="directory_sort_added">Νεότερες προσθήκες</string>
+    <string name="directory_sort_updated">Πρόσφατα ενημερωμένα</string>
+    <string name="directory_sort_rating">Υψηλότερη βαθμολογία</string>
+    <string name="directory_sort_downloads">Περισσότερες λήψεις</string>
+    <string name="directory_category">Κατηγορία</string>
+    <string name="directory_category_of">Κατηγορία του <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_category_all">Όλες οι κατηγορίες</string>
+    <string name="directory_category_none">Χωρίς κατηγορία</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> στοιχείο</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> στοιχεία</item>
+    </plurals>
+    <string name="directory_category_value">Κατηγορία: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">Επιλογή κατηγορίας</string>
+    <string name="directory_no_categories">Δεν υπάρχουν κατηγορίες</string>
+    <string name="directory_error_category">Αυτή η κατηγορία δεν είναι διαθέσιμη για αυτό το είδος στοιχείου.</string>
+</resources>

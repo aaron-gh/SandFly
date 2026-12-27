@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">စာတန်းများ ရနိုင်သည့်အခါ ဤမက်ဆေ့ဂျ်ကို အမြဲပြပါ</string>
   <string name="bd_usb_connect_dialog_title">မျက်မမြင်စာဖတ်ကိရိယာကို USB နှင့် ချိတ်ဆက်ထားသည်</string>
   <string name="bd_usb_connect_dialog_message">သင့် %s ၏ ဘက်ထရီက မျက်မမြင်စာဖတ်ကိရိယာကို အားသွင်းနေသည်။\n\nဘလူးတုသ်သို့ ပြောင်းရန်လိုအပ်ပါက USB (သို့) USB ပလတ်ခုံကို ချိတ်ဆက်မှုဖြုတ်ပြီး SandFly ဆက်တင်များ &gt; မျက်မမြင်စာဖတ်ကိရိယာသို့ သွားပါ။</string>
-  <string name="bd_device">ဖုန်း</string>
+  <string name="bd_device_phone">ဖုန်း</string>
+  <string name="bd_device_tablet">တက်ဘလက်</string>
   <string name="bd_battery_low_dialog_title">%s ဘက်ထရီအားနည်းနေသည်</string>
   <string name="bd_battery_low_dialog_message">သင့် %s ၏ ဘက်ထရီက မျက်မမြင်စာဖတ်ကိရိယာကို အားသွင်းနေသည်။\n\nဘက်ထရီချွေတာရန်-\n\n
     ၁။ မျက်မမြင်စာဖတ်ကိရိယာ ဆက်တင်များသို့ သွားပါ\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">စခရင်ပေါ်ရှိ မျက်မမြင်စာရေးစနစ် ရေးသားမှု ပိတ်</string>
     <string name="pref_secondary_output_code_title">ဒုတိယ ဘရေးလ်ဇယား</string>
     <string name="pref_secondary_output_code_none">မရှိ</string>
+    <string name="bd_preference_key_learning_mode_title">မျက်မမြင်စာဖတ်ကိရိယာ ကွန်မန်းများ လေ့ကျင့်ရန်</string>
+    <string name="bd_preference_key_learning_mode_summary_active">သင့်မျက်မမြင်စာဖတ်ကိရိယာတွင် ရနိုင်သော ကွန်မန်းများကို လေ့လာရန်</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">ကွန်မန်းများ လေ့လာရန် မျက်မမြင်စာဖတ်ကိရိယာကို ချိတ်ဆက်ပါ</string>
+    <string name="bd_learning_mode_instructions">ကီးတစ်ခု၏ လုပ်ဆောင်ချက်ကို လေ့လာရန် မျက်မမြင်စာဖတ်ကိရိယာ ကီးကို နှိပ်ပါ။ ထွက်ရန် Control နှင့် W သို့မဟုတ် Escape ကို နှိပ်ပါ။</string>
+    <string name="bd_learning_mode_outro_message">လေ့လာမုဒ်ကို ရပ်နေသည်</string>
+    <string name="bd_learning_mode_no_display_found">ကိရိယာ မတွေ့ပါ၊ လေ့လာမုဒ်ကို ရပ်နေသည်။ မျက်မမြင်စာဖတ်ကိရိယာကို ချိတ်ဆက်ပြီး လေ့လာမုဒ်ကို ပြန်စပါ။</string>
+    <string name="display_access_channel">မျက်မမြင်စာဖတ်ကိရိယာကို သုံးသော အက်ပ်များ</string>
+    <string name="display_access_ask_title"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> ကို သင့်မျက်မမြင်စာဖတ်ကိရိယာ သုံးခွင့်ပြုမလား။</string>
+    <string name="display_access_ask_text">သင် ခွင့်မပြုမချင်း SandFly က ကိရိယာကို ဆက်သုံးထားသည်။</string>
+    <string name="display_access_warning"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> က မျက်မမြင်စာဖတ်ကိရိယာကို သုံးနေစဉ် ၎င်းသည် သင်ရိုက်သည့်အရာ အပါအဝင် ကိရိယာပေါ်တွင် နှိပ်သော ကီးတိုင်းကို လက်ခံရရှိပြီး ၎င်းရွေးသည့်အရာကို ဆဲလ်များပေါ်တွင် ပြသည်။ ထိုအချိန်တွင် SandFly က ကိရိယာကို မသုံးပါ။ သင်ယုံကြည်သော အက်ပ်များကိုသာ ခွင့်ပြုပါ။</string>
+    <string name="display_access_allow">ခွင့်ပြုပါ</string>
+    <string name="display_access_deny">ခွင့်မပြုပါ</string>
+    <string name="display_access_apps_title">မျက်မမြင်စာဖတ်ကိရိယာကို သုံးသော အက်ပ်များ</string>
+    <string name="display_access_apps_summary">သင်ခွင့်ပြုသော အက်ပ်များသည် ၎င်းတို့ကိုယ်ပိုင် BRLTTY ဖြင့် မျက်မမြင်စာဖတ်ကိရိယာကို သုံးနိုင်သည်။ အက်ပ်တစ်ခုက သုံးနေစဉ် SandFly က ကိရိယာကို မသုံးဘဲ အက်ပ်သည် ၎င်းပေါ်တွင် နှိပ်သော ကီးတိုင်းကို လက်ခံရရှိသည်။</string>
+    <string name="display_access_apps_none">မျက်မမြင်စာဖတ်ကိရိယာကို မည်သည့်အက်ပ်မျှ မသုံးနိုင်ပါ။</string>
+    <string name="pref_bd_math_code_title">သင်္ချာ မျက်မမြင်စာ ကုဒ်</string>
+    <string name="pref_bd_latex_as_math_title">LaTeX ကို သင်္ချာအဖြစ် ပြရန်</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB နည်းပညာ</string>
+    <string name="pref_bd_following_items_title">စာကြောင်းများစွာပါ ကိရိယာများတွင် နောက်ဆက်တွဲ အရာများကို ပြရန်</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad ဂရပ်ဖစ် ဧရိယာ</string>
+    <string name="pref_bd_graphic_area_text_title">စာသား</string>
+    <string name="pref_bd_graphic_area_focused_image_title">ဖိုကပ်စ်ရှိ အရာ၏ ပုံ</string>
 </resources>

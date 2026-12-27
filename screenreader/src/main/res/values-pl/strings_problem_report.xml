@@ -84,4 +84,10 @@
     <string name="report_notification_reply">Odpowiedź na zgłoszenie <xliff:g id="title" example="Focus skips a row">%1$s</xliff:g></string>
     <string name="report_notification_status"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>: <xliff:g id="status" example="Closed, completed">%2$s</xliff:g></string>
     <string name="title_pref_privacy_policy">Polityka prywatności</string>
+    <string name="title_pref_share_log">Udostępnij dziennik</string>
+    <string name="share_log_note">Dziennik może zawierać tekst z ekranu i wpisany tekst.</string>
+    <string name="share_log_preparing">Przygotowywanie dziennika</string>
+    <string name="share_log_failed">Nie udostępniono dziennika.</string>
+    <string name="problem_report_missing_title">Wpisz tytuł.</string>
+    <string name="problem_report_missing_description">Wpisz opis.</string>
 </resources>

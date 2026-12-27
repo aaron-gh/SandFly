@@ -189,4 +189,5 @@
     <string name="script_permission_files">Branje, spreminjanje in brisanje datotek v skupni shrambi</string>
     <string name="script_files_access">Ta skripta za SandFly potrebuje Dostop do vseh datotek.</string>
     <string name="script_files_access_java">Skripte, ki izvajajo kodo Java, prav tako dobijo ta dostop: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">Lastnosti</string>
 </resources>

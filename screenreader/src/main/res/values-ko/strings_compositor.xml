@@ -54,6 +54,14 @@
   <string name="value_pager_page">페이지</string>
   <string name="value_progress_bar">진행률 표시줄</string>
   <string name="value_webview">웹뷰</string>
+  <string name="value_main_content">기본 콘텐츠</string>
+  <string name="value_navigation">탐색</string>
+  <string name="value_search">검색</string>
+  <string name="value_form">양식</string>
+  <string name="value_banner">배너</string>
+  <string name="value_content_information">콘텐츠 정보</string>
+  <string name="value_complementary">보충 콘텐츠</string>
+  <string name="value_article">기사</string>
   <string name="value_password">비밀번호</string>
   <string name="value_sliding_drawer_opened">슬라이딩 창 열림</string>
   <string name="value_options_menu_open">옵션</string>

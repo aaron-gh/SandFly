@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">କେପ୍ସନଗୁଡ଼ିକ ଉପଲବ୍ଧ ହେବା ସମୟରେ ସର୍ବଦା ଏହି ମେସେଜ ଦେଖାନ୍ତୁ</string>
   <string name="bd_usb_connect_dialog_title">ବ୍ରେଲି ଡିସପ୍ଲେକୁ USB ସହ କନେକ୍ଟ କରାଯାଇଛି</string>
   <string name="bd_usb_connect_dialog_message">ଆପଣଙ୍କ %sର ବେଟେରୀ ଆପଣଙ୍କର ବ୍ରେଲି ଡିସପ୍ଲେକୁ ଚାର୍ଜ କରୁଛି।\n\nଯଦି ଆପଣ ବ୍ଲୁଟୁଥକୁ ସ୍ୱିଚ କରିବା ଆବଶ୍ୟକ କରନ୍ତି, ତେବେ ଆପଣଙ୍କ USB କିମ୍ବା USB ହବକୁ ଡିସକନେକ୍ଟ କରି SandFly ସେଟିଂସ &gt; ବ୍ରେଲି ଡିସପ୍ଲେକୁ ଯାଆନ୍ତୁ।</string>
-  <string name="bd_device">ଫୋନ</string>
+  <string name="bd_device_phone">ଫୋନ</string>
+  <string name="bd_device_tablet">ଟାବଲେଟ୍</string>
   <string name="bd_battery_low_dialog_title">%s ବେଟେରୀର ଚାର୍ଜ କମ୍ ଅଛି</string>
   <string name="bd_battery_low_dialog_message">ଆପଣଙ୍କ %sର ବେଟେରୀ ଆପଣଙ୍କର ବ୍ରେଲି ଡିସପ୍ଲେକୁ ଚାର୍ଜ କରୁଛି।\n\nବେଟେରୀର ଚାର୍ଜ ସେଭ କରିବାକୁ:\n\n
     1. ବ୍ରେଲି ଡିସପ୍ଲେ ସେଟିଂସକୁ ଯାଆନ୍ତୁ\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">ସ୍କ୍ରିନରେ ବ୍ରେଲିର ଆଉଟପୁଟ ବନ୍ଦ</string>
     <string name="pref_secondary_output_code_title">ଦ୍ୱିତୀୟ ବ୍ରେଲି ଟେବଲ</string>
     <string name="pref_secondary_output_code_none">କିଛି ନାହିଁ</string>
+    <string name="bd_preference_key_learning_mode_title">ବ୍ରେଲି ଡିସପ୍ଲେ କମାଣ୍ଡ ଅଭ୍ୟାସ କରନ୍ତୁ</string>
+    <string name="bd_preference_key_learning_mode_summary_active">ଆପଣଙ୍କ ବ୍ରେଲି ଡିସପ୍ଲେରେ ଉପଲବ୍ଧ କମାଣ୍ଡ ଶିଖନ୍ତୁ</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">କମାଣ୍ଡ ଶିଖିବାକୁ ଏକ ବ୍ରେଲି ଡିସପ୍ଲେ କନେକ୍ଟ କରନ୍ତୁ</string>
+    <string name="bd_learning_mode_instructions">ଏକ ରିଫ୍ରେସେବଲ୍ ବ୍ରେଲି କୀର କାର୍ଯ୍ୟ ଜାଣିବାକୁ ଏହାକୁ ଦବାନ୍ତୁ। ବାହାରିବାକୁ control ସହ w କିମ୍ବା escape ଦବାନ୍ତୁ।</string>
+    <string name="bd_learning_mode_outro_message">ଶିକ୍ଷଣ ମୋଡ୍ ବନ୍ଦ ହେଉଛି</string>
+    <string name="bd_learning_mode_no_display_found">କୌଣସି ଡିସପ୍ଲେ ମିଳିଲା ନାହିଁ, ଶିକ୍ଷଣ ମୋଡ୍ ବନ୍ଦ ହେଉଛି। ବ୍ରେଲି ଡିସପ୍ଲେ କନେକ୍ଟ କରି ଶିକ୍ଷଣ ମୋଡ୍ ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ।</string>
+    <string name="display_access_channel">ବ୍ରେଲି ଡିସପ୍ଲେ ବ୍ୟବହାର କରୁଥିବା ଆପ୍</string>
+    <string name="display_access_ask_title"><xliff:g id="app" example="LinDeck">%1$s</xliff:g>କୁ ଆପଣଙ୍କ ବ୍ରେଲି ଡିସପ୍ଲେ ବ୍ୟବହାର କରିବାକୁ ଅନୁମତି ଦେବେ?</string>
+    <string name="display_access_ask_text">ଆପଣ ଅନୁମତି ଦେବା ପର୍ଯ୍ୟନ୍ତ SandFly ଡିସପ୍ଲେ ରଖେ।</string>
+    <string name="display_access_warning"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> ବ୍ରେଲି ଡିସପ୍ଲେ ବ୍ୟବହାର କରୁଥିବା ବେଳେ, ଏହା ଡିସପ୍ଲେରେ ଦବାଯାଉଥିବା ପ୍ରତ୍ୟେକ କୀ, ଆପଣ ଟାଇପ୍ କରୁଥିବା ଟେକ୍ସଟ ସମେତ, ପାଏ ଏବଂ ସେଲଗୁଡ଼ିକରେ ନିଜେ ବାଛିଥିବା ବିଷୟ ଦେଖାଏ। ସେତେବେଳେ SandFly ଡିସପ୍ଲେ ବ୍ୟବହାର କରେ ନାହିଁ। କେବଳ ବିଶ୍ୱସନୀୟ ଆପ୍‌କୁ ଅନୁମତି ଦିଅନ୍ତୁ।</string>
+    <string name="display_access_allow">ଅନୁମତି ଦିଅନ୍ତୁ</string>
+    <string name="display_access_deny">ଅନୁମତି ଦିଅନ୍ତୁ ନାହିଁ</string>
+    <string name="display_access_apps_title">ବ୍ରେଲି ଡିସପ୍ଲେ ବ୍ୟବହାର କରୁଥିବା ଆପ୍</string>
+    <string name="display_access_apps_summary">ଆପଣ ଅନୁମତି ଦେଇଥିବା ଆପ୍ ନିଜର BRLTTY ସହ ବ୍ରେଲି ଡିସପ୍ଲେ ବ୍ୟବହାର କରିପାରେ। ଗୋଟିଏ ଆପ୍ ଏହା କରୁଥିବା ବେଳେ, SandFly ଡିସପ୍ଲେ ବ୍ୟବହାର କରେ ନାହିଁ, ଏବଂ ଆପ୍ ଏଥିରେ ଦବାଯାଉଥିବା ପ୍ରତ୍ୟେକ କୀ ପାଏ।</string>
+    <string name="display_access_apps_none">କୌଣସି ଆପ୍ ବ୍ରେଲି ଡିସପ୍ଲେ ବ୍ୟବହାର କରିପାରିବ ନାହିଁ।</string>
+    <string name="pref_bd_math_code_title">ଗଣିତ ବ୍ରେଲି କୋଡ୍</string>
+    <string name="pref_bd_latex_as_math_title">LaTeXକୁ ଗଣିତ ଭାବେ ଦେଖାନ୍ତୁ</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB ଟେକ୍ନିକାଲ୍</string>
+    <string name="pref_bd_following_items_title">ମଲ୍ଟି-ଲାଇନ୍ ଡିସପ୍ଲେରେ ପରବର୍ତ୍ତୀ ଆଇଟମ୍ ଦେଖାନ୍ତୁ</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad ଗ୍ରାଫିକ୍ ଅଞ୍ଚଳ</string>
+    <string name="pref_bd_graphic_area_text_title">ଟେକ୍ସଟ</string>
+    <string name="pref_bd_graphic_area_focused_image_title">ଫୋକସ୍ ଥିବା ଆଇଟମ୍‌ର ଚିତ୍ର</string>
 </resources>

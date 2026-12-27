@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">Aukeratu Zeregin bizkorren keinua</string>
     <string name="command_no_quick_tasks">Ez dago Zeregin bizkorren keinurik</string>
     <string name="command_remove_quick_task">Kendu Zeregin bizkorretatik</string>
+    <string name="commands_category_item_swipes">Hatza pasatzea elementuan</string>
+    <string name="shortcut_add_macro_for_app">Gehitu makroa aplikazio honetarako</string>
+    <string name="title_pref_item_gestures">Elementuetako keinuak</string>
+    <string name="title_pref_gesture_order">Keinuen ordena</string>
+    <string name="shortcut_item_gestures_for_item">Elementu honetarako keinuak</string>
+    <string name="item_gestures_add_rule">Gehitu araua</string>
+    <string name="item_gestures_applies_when">Noiz aplikatzen den</string>
+    <string name="item_gestures_delete_rule">Ezabatu araua</string>
+    <string name="item_gestures_new_name"><xliff:g id="number" example="2">%1$d</xliff:g>. araua</string>
+    <string name="list_show_as">Erakutsi honela</string>
+    <string name="list_grid_columns_automatic">Automatikoa</string>
 </resources>

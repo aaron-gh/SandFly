@@ -60,4 +60,11 @@
     <string name="ai_provider_siliconflow">SiliconFlow</string>
     <string name="ai_service_control_none">Chưa thiết lập dịch vụ AI nào</string>
     <string name="ai_service_control_one">Chỉ thiết lập một dịch vụ AI</string>
+    <string name="summary_pref_gemini_model_no_fallback">Tự động: Gemini Flash</string>
+    <string name="title_pref_gemini_fallback_model">Mô hình Gemini dự phòng</string>
+    <string name="summary_pref_gemini_fallback_model_automatic">Tự động: Gemini Flash-Lite</string>
+    <string name="ai_service_error_with_code">Dịch vụ AI không trả lời được, lỗi <xliff:g id="http_status" example="400">%1$d</xliff:g>.</string>
+    <string name="ai_service_error_with_details">Dịch vụ AI không trả lời được, lỗi <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
+    <string name="title_pref_ai_answer_language">Ngôn ngữ của câu trả lời AI</string>
+    <string name="ai_answer_language_source">Ngôn ngữ của câu hỏi hoặc văn bản</string>
 </resources>

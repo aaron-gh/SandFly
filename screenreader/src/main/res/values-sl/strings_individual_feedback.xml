@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Zaslon prikazan</string>
     <string name="individual_sound_full_charge">Polna napolnjenost</string>
     <string name="individual_sound_emoji">Emoji</string>
+    <string name="individual_sound_unlock">Odklepanje</string>
+    <string name="individual_vibration_braille_space_or_cursor">Braillova tipkovnica: presledek ali premik kazalca</string>
+    <string name="individual_vibration_braille_delete">Braillova tipkovnica: brisanje znaka</string>
 </resources>

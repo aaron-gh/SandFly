@@ -69,4 +69,5 @@
     <string name="translation_swapped"><xliff:g id="source" example="German">%1$s</xliff:g>から<xliff:g id="target" example="English">%2$s</xliff:g>へ</string>
     <string name="translation_title">翻訳</string>
     <string name="translation_untranslated_none">なし</string>
+    <string name="translation_service_ml_kit">デバイス上（ML Kit）</string>
 </resources>

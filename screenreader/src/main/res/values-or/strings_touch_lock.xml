@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">କିଛି ନୁହେଁ</string>
     <string name="value_locked_touch_sound">ଶବ୍ଦ</string>
     <string name="value_locked_touch_vibration">କମ୍ପନ</string>
+    <string name="value_lock_touch_proximity_in_call">କଲ୍ ସମୟରେ ପ୍ରୋକ୍ସିମିଟୀ ସେନ୍ସର ଢଙ୍କା ଥିବା ବେଳେ</string>
 </resources>

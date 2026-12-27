@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">સ્ક્રીન પરની સૂચિ</string>
     <string name="macro_insert_value">મૂલ્ય દાખલ કરો</string>
     <string name="macro_value_clipboard">ક્લિપબોર્ડ</string>
+    <string name="macro_do_ask_ai">AIને પૂછો</string>
+    <string name="macro_add_folder">ફોલ્ડર ઉમેરો</string>
+    <string name="macro_folders">ફોલ્ડર</string>
+    <string name="macro_folder">ફોલ્ડર</string>
+    <string name="macro_no_folder">કોઈ ફોલ્ડર નથી</string>
+    <string name="macro_delete_folder">ફોલ્ડર ડિલીટ કરો</string>
+    <string name="macro_folder_menu_show_as">મેનૂ આ રીતે બતાવો</string>
+    <string name="macro_delete_folder_confirm"><xliff:g id="name" example="Messages">%1$s</xliff:g> ફોલ્ડર ડિલીટ કરીએ? તેના મેક્રો તેમાંથી બહાર ખસે છે.</string>
+    <string name="macro_silent_stop">મળ્યું નથી અથવા સમય સમાપ્ત પર શાંતિથી રોકો</string>
+    <string name="macro_folders_full">ઉમેર્યું નથી: <xliff:g id="count" example="1000">%1$d</xliff:g> ફોલ્ડર છે</string>
+    <string name="macro_folder_command">મેક્રો ફોલ્ડર <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">મેક્રો ફોલ્ડર <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">ઑડિયો ડિવાઇસ કનેક્ટ થાય ત્યારે ચલાવો</string>
+    <string name="macro_on_disconnect">ઑડિયો ડિવાઇસ ડિસ્કનેક્ટ થાય ત્યારે ચલાવો</string>
+    <string name="macro_value_audio">કનેક્ટ થયેલાં ઑડિયો ડિવાઇસ</string>
 </resources>

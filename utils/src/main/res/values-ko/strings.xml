@@ -89,4 +89,507 @@
   <string name="color_purple">자주색</string>
     <string name="granularity_sentence">문장</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g> 이모티콘</string>
+    <string name="math_role">수식</string>
+    <string name="math_squared">%1$s 제곱</string>
+    <string name="math_cubed">%1$s 세제곱</string>
+    <string name="math_power">%1$s의 %2$s제곱</string>
+    <string name="math_power_end">%1$s의 %2$s제곱, 지수 끝</string>
+    <string name="math_sub">%1$s 아래첨자 %2$s</string>
+    <string name="math_sub_end">%1$s 아래첨자 %2$s, 아래첨자 끝</string>
+    <string name="math_prime">%1$s 프라임</string>
+    <string name="math_double_prime">%1$s 더블 프라임</string>
+    <string name="math_triple_prime">%1$s 트리플 프라임</string>
+    <string name="math_fraction_simple">%2$s분의 %1$s</string>
+    <string name="math_fraction">분수 %2$s분의 %1$s, 분수 끝</string>
+    <string name="math_square_root_simple">루트 %1$s</string>
+    <string name="math_square_root">루트 %1$s, 루트 끝</string>
+    <string name="math_cube_root_simple">세제곱근 %1$s</string>
+    <string name="math_cube_root">세제곱근 %1$s, 근호 끝</string>
+    <string name="math_root">%1$s제곱근 %2$s, 근호 끝</string>
+    <string name="math_absolute_value_simple">%1$s의 절댓값</string>
+    <string name="math_absolute_value">절댓값 %1$s, 절댓값 끝</string>
+    <string name="math_norm">노름 %1$s, 노름 끝</string>
+    <string name="math_floor">바닥 함수 %1$s, 바닥 함수 끝</string>
+    <string name="math_ceiling">천장 함수 %1$s, 천장 함수 끝</string>
+    <string name="math_from_to">%2$s부터 %3$s까지 %1$s</string>
+    <string name="math_lower_limit">%2$s에 대한 %1$s</string>
+    <string name="math_upper_limit">%2$s까지 %1$s</string>
+    <string name="math_limit_as">%1$s, %2$s일 때</string>
+    <string name="math_approaches">접근</string>
+    <string name="math_bar">%1$s 바</string>
+    <string name="math_hat">%1$s 햇</string>
+    <string name="math_vector">벡터 %1$s</string>
+    <string name="math_dot_accent">%1$s 닷</string>
+    <string name="math_double_dot_accent">%1$s 더블 닷</string>
+    <string name="math_tilde">%1$s 틸드</string>
+    <string name="math_underlined">%1$s 밑줄</string>
+    <string name="math_with_above">%1$s 위에 %2$s</string>
+    <string name="math_with_below">%1$s 아래에 %2$s</string>
+    <string name="math_function_of">%1$s %2$s</string>
+    <string name="math_capital">대문자 %1$s</string>
+    <string name="math_negative">마이너스</string>
+    <string name="math_matrix">%1$d행 %2$d열 행렬</string>
+    <string name="math_determinant">%1$d행 %2$d열 행렬식</string>
+    <string name="math_table">%1$d행 %2$d열 표</string>
+    <string name="math_column_matrix">%1$d행 %2$d열 열 행렬</string>
+    <string name="math_row_matrix">%1$d행 %2$d열 행 행렬</string>
+    <plurals name="math_cases">
+        <item quantity="other">경우 %d개</item>
+    </plurals>
+    <string name="math_case">경우 %1$d</string>
+    <string name="math_if">조건</string>
+    <string name="math_row">%1$d행</string>
+    <string name="math_column">%1$d열</string>
+    <string name="math_open_paren">여는 괄호</string>
+    <string name="math_close_paren">닫는 괄호</string>
+    <string name="math_open_bracket">여는 대괄호</string>
+    <string name="math_close_bracket">닫는 대괄호</string>
+    <string name="math_open_brace">여는 중괄호</string>
+    <string name="math_close_brace">닫는 중괄호</string>
+    <string name="math_open_angle">여는 꺾쇠괄호</string>
+    <string name="math_close_angle">닫는 꺾쇠괄호</string>
+    <string name="math_empty">비어 있음</string>
+    <string name="math_in">%1$s 안으로</string>
+    <string name="math_out_of">%1$s 밖으로</string>
+    <string name="math_end">수식 끝</string>
+    <string name="math_start">수식 시작</string>
+    <string name="math_zoomed_in">더 이상 확대할 수 없음</string>
+    <string name="math_zoomed_out">더 이상 축소할 수 없음</string>
+    <string name="math_numerator">분자</string>
+    <string name="math_denominator">분모</string>
+    <string name="math_base">밑</string>
+    <string name="math_exponent">지수</string>
+    <string name="math_subscript">아래첨자</string>
+    <string name="math_radicand">근호 안의 식</string>
+    <string name="math_index">근지수</string>
+    <string name="math_lower_limit_part">하한</string>
+    <string name="math_upper_limit_part">상한</string>
+    <string name="math_below">아래</string>
+    <string name="math_above">위</string>
+    <string name="math_plus">더하기</string>
+    <string name="math_minus">빼기</string>
+    <string name="math_times">곱하기</string>
+    <string name="math_divided_by">나누기</string>
+    <string name="math_plus_or_minus">플러스 마이너스</string>
+    <string name="math_minus_or_plus">마이너스 플러스</string>
+    <string name="math_equals">는</string>
+    <string name="math_not_equal">같지 않음</string>
+    <string name="math_less_than">보다 작음</string>
+    <string name="math_greater_than">보다 큼</string>
+    <string name="math_less_or_equal">보다 작거나 같음</string>
+    <string name="math_greater_or_equal">보다 크거나 같음</string>
+    <string name="math_approximately">근사적으로 같음</string>
+    <string name="math_identical">항등</string>
+    <string name="math_similar">닮음</string>
+    <string name="math_congruent">합동</string>
+    <string name="math_proportional">비례</string>
+    <string name="math_much_less">보다 매우 작음</string>
+    <string name="math_much_greater">보다 매우 큼</string>
+    <string name="math_defined_as">정의</string>
+    <string name="math_infinity">무한대</string>
+    <string name="math_partial">편미분</string>
+    <string name="math_del">델</string>
+    <string name="math_element_of">원소</string>
+    <string name="math_not_element_of">원소 아님</string>
+    <string name="math_contains">포함</string>
+    <string name="math_subset">부분집합</string>
+    <string name="math_subset_or_equal">부분집합 또는 같음</string>
+    <string name="math_superset">상위집합</string>
+    <string name="math_superset_or_equal">상위집합 또는 같음</string>
+    <string name="math_union">합집합</string>
+    <string name="math_intersection">교집합</string>
+    <string name="math_set_minus">차집합</string>
+    <string name="math_empty_set">공집합</string>
+    <string name="math_for_all">모든</string>
+    <string name="math_there_exists">존재</string>
+    <string name="math_there_does_not_exist">존재하지 않음</string>
+    <string name="math_not">부정</string>
+    <string name="math_and">그리고</string>
+    <string name="math_or">또는</string>
+    <string name="math_right_arrow">오른쪽 화살표</string>
+    <string name="math_left_arrow">왼쪽 화살표</string>
+    <string name="math_left_right_arrow">양쪽 화살표</string>
+    <string name="math_implies">이면</string>
+    <string name="math_implied_by">역함의</string>
+    <string name="math_if_and_only_if">필요충분조건</string>
+    <string name="math_maps_to">대응</string>
+    <string name="math_up_arrow">위쪽 화살표</string>
+    <string name="math_down_arrow">아래쪽 화살표</string>
+    <string name="math_ellipsis">점점점</string>
+    <string name="math_vertical_ellipsis">세로 점</string>
+    <string name="math_diagonal_ellipsis">대각선 점</string>
+    <string name="math_composed_with">합성</string>
+    <string name="math_degrees">도</string>
+    <string name="math_angle">각</string>
+    <string name="math_measured_angle">측정각</string>
+    <string name="math_perpendicular">수직</string>
+    <string name="math_parallel">평행</string>
+    <string name="math_triangle">삼각형</string>
+    <string name="math_divides">나누어떨어짐</string>
+    <string name="math_therefore">그러므로</string>
+    <string name="math_because">왜냐하면</string>
+    <string name="math_factorial">팩토리얼</string>
+    <string name="math_percent">퍼센트</string>
+    <string name="math_direct_sum">직합</string>
+    <string name="math_tensor_product">텐서곱</string>
+    <string name="math_slash">나누기</string>
+    <string name="math_sum">합</string>
+    <string name="math_product">곱</string>
+    <string name="math_coproduct">쌍대곱</string>
+    <string name="math_integral">적분</string>
+    <string name="math_double_integral">이중적분</string>
+    <string name="math_triple_integral">삼중적분</string>
+    <string name="math_contour_integral">선적분</string>
+    <string name="math_big_union">합집합</string>
+    <string name="math_big_intersection">교집합</string>
+    <string name="math_sine">사인</string>
+    <string name="math_cosine">코사인</string>
+    <string name="math_tangent">탄젠트</string>
+    <string name="math_cotangent">코탄젠트</string>
+    <string name="math_secant">시컨트</string>
+    <string name="math_cosecant">코시컨트</string>
+    <string name="math_arcsine">아크사인</string>
+    <string name="math_arccosine">아크코사인</string>
+    <string name="math_arctangent">아크탄젠트</string>
+    <string name="math_hyperbolic_sine">쌍곡사인</string>
+    <string name="math_hyperbolic_cosine">쌍곡코사인</string>
+    <string name="math_hyperbolic_tangent">쌍곡탄젠트</string>
+    <string name="math_hyperbolic_cotangent">쌍곡코탄젠트</string>
+    <string name="math_log">로그</string>
+    <string name="math_natural_log">자연로그</string>
+    <string name="math_exponential">지수함수</string>
+    <string name="math_limit">극한</string>
+    <string name="math_limit_inferior">하극한</string>
+    <string name="math_limit_superior">상극한</string>
+    <string name="math_maximum">최댓값</string>
+    <string name="math_minimum">최솟값</string>
+    <string name="math_supremum">상한</string>
+    <string name="math_infimum">하한</string>
+    <string name="math_determinant_function">행렬식</string>
+    <string name="math_dimension">차원</string>
+    <string name="math_kernel">핵</string>
+    <string name="math_degree_function">차수</string>
+    <string name="math_gcd">최대공약수</string>
+    <string name="math_argument">편각</string>
+    <string name="math_probability">확률</string>
+    <string name="math_modulo">모듈로</string>
+    <string name="math_alpha">알파</string>
+    <string name="math_beta">베타</string>
+    <string name="math_gamma">감마</string>
+    <string name="math_delta">델타</string>
+    <string name="math_epsilon">엡실론</string>
+    <string name="math_zeta">제타</string>
+    <string name="math_eta">에타</string>
+    <string name="math_theta">세타</string>
+    <string name="math_iota">요타</string>
+    <string name="math_kappa">카파</string>
+    <string name="math_lambda">람다</string>
+    <string name="math_mu">뮤</string>
+    <string name="math_nu">뉴</string>
+    <string name="math_xi">크시</string>
+    <string name="math_omicron">오미크론</string>
+    <string name="math_pi">파이</string>
+    <string name="math_rho">로</string>
+    <string name="math_sigma">시그마</string>
+    <string name="math_tau">타우</string>
+    <string name="math_upsilon">입실론</string>
+    <string name="math_phi">피</string>
+    <string name="math_chi">카이</string>
+    <string name="math_psi">프사이</string>
+    <string name="math_omega">오메가</string>
+    <string name="math_real_numbers">실수 집합</string>
+    <string name="math_natural_numbers">자연수 집합</string>
+    <string name="math_integers">정수 집합</string>
+    <string name="math_rational_numbers">유리수 집합</string>
+    <string name="math_complex_numbers">복소수 집합</string>
+    <string name="math_script_l">필기체 l</string>
+    <string name="math_h_bar">에이치 바</string>
+    <string name="math_aleph">알레프</string>
+    <plurals name="math_unit_m">
+        <item quantity="other">미터</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="other">센티미터</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="other">밀리미터</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="other">킬로미터</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="other">마이크로미터</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="other">나노미터</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="other">초</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="other">밀리초</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="other">마이크로초</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="other">나노초</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="other">분</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="other">시간</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="other">그램</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="other">킬로그램</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="other">밀리그램</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="other">마이크로그램</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="other">뉴턴</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="other">킬로뉴턴</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="other">줄</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="other">킬로줄</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="other">메가줄</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="other">와트</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="other">킬로와트</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="other">메가와트</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="other">파스칼</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="other">킬로파스칼</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="other">헥토파스칼</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="other">헤르츠</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="other">킬로헤르츠</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="other">메가헤르츠</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="other">기가헤르츠</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="other">볼트</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="other">밀리볼트</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="other">킬로볼트</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="other">암페어</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="other">밀리암페어</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="other">옴</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="other">킬로옴</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="other">메가옴</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="other">켈빈</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="other">섭씨 도</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="other">화씨 도</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="other">몰</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="other">밀리몰</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="other">리터</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="other">밀리리터</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="other">전자볼트</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="other">킬로전자볼트</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="other">메가전자볼트</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="other">쿨롱</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="other">테슬라</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="other">칸델라</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="other">파운드</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="other">피트</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="other">인치</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="other">마일</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="other">킬로와트시</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="other">와트시</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="other">데시벨</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="other">기압</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="other">바</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="other">칼로리</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="other">킬로칼로리</item>
+    </plurals>
+    <string name="math_bold">굵은 %1$s</string>
+    <string name="math_script">필기체 %1$s</string>
+    <string name="math_fraktur">프락투어 %1$s</string>
+    <string name="math_dot_product">내적</string>
+    <string name="math_cross_product">외적</string>
+    <string name="math_magnitude">%1$s의 크기</string>
+    <string name="math_per">퍼</string>
+    <string name="math_yields">반응하여 생성</string>
+    <string name="math_equilibrium">평형</string>
+    <string name="math_state_aq">수용액</string>
+    <string name="math_state_s">고체</string>
+    <string name="math_state_l">액체</string>
+    <string name="math_state_g">기체</string>
+    <string name="math_derivative">%2$s에 대한 %1$s의 도함수</string>
+    <string name="math_second_derivative">%2$s에 대한 %1$s의 이계도함수</string>
+    <string name="math_partial_derivative">%2$s에 대한 %1$s의 편도함수</string>
+    <string name="math_second_partial_derivative">%2$s에 대한 %1$s의 이계편도함수</string>
+    <string name="math_derivative_by">%1$s에 대한 도함수:</string>
+    <string name="math_partial_derivative_by">%1$s에 대한 편도함수:</string>
+    <string name="math_bra">브라 %1$s</string>
+    <string name="math_ket">켓 %1$s</string>
+    <string name="math_braket">브라 %1$s 켓 %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, 원자 번호 %3$s</string>
+    <string name="seq_alanine">알라닌</string>
+    <string name="seq_arginine">아르지닌</string>
+    <string name="seq_asparagine">아스파라진</string>
+    <string name="seq_aspartic_acid">아스파르트산</string>
+    <string name="seq_cysteine">시스테인</string>
+    <string name="seq_glutamic_acid">글루탐산</string>
+    <string name="seq_glutamine">글루타민</string>
+    <string name="seq_glycine">글라이신</string>
+    <string name="seq_histidine">히스티딘</string>
+    <string name="seq_isoleucine">아이소류신</string>
+    <string name="seq_leucine">류신</string>
+    <string name="seq_lysine">라이신</string>
+    <string name="seq_methionine">메싸이오닌</string>
+    <string name="seq_phenylalanine">페닐알라닌</string>
+    <string name="seq_proline">프롤린</string>
+    <string name="seq_serine">세린</string>
+    <string name="seq_threonine">트레오닌</string>
+    <string name="seq_tryptophan">트립토판</string>
+    <string name="seq_tyrosine">타이로신</string>
+    <string name="seq_valine">발린</string>
+    <string name="seq_stop">종결</string>
+    <string name="seq_dna">DNA 서열</string>
+    <string name="seq_rna">RNA 서열</string>
+    <string name="seq_protein">단백질 서열</string>
+    <string name="seq_gc">GC 함량 %1$d퍼센트</string>
+    <string name="seq_codon">코돈 %1$d</string>
+    <string name="seq_base">염기 %1$d, %2$s</string>
+    <string name="seq_residue">잔기 %1$d</string>
+    <string name="seq_end">서열 끝</string>
+    <string name="seq_start">서열 시작</string>
+    <string name="seq_end_of_codon">코돈 끝</string>
+    <string name="seq_start_of_codon">코돈 시작</string>
+    <plurals name="seq_bases">
+        <item quantity="other">염기 %d개</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="other">코돈 %d개</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="other">잔기 %d개</item>
+    </plurals>
+    <string name="chart_bar">막대 차트</string>
+    <string name="chart_line">선 차트</string>
+    <string name="chart_pie">원형 차트</string>
+    <string name="chart_scatter">분산형 차트</string>
+    <string name="chart_chart">차트</string>
+    <string name="chart_unnamed_series">계열</string>
+    <string name="chart_largest">가장 큰 항목 %1$s, %2$d퍼센트</string>
+    <string name="chart_lowest">최저 %1$s, %2$s</string>
+    <string name="chart_highest">최고 %1$s, %2$s</string>
+    <string name="chart_trend_rising">상승</string>
+    <string name="chart_trend_falling">하락</string>
+    <string name="chart_trend_flat">뚜렷한 추세 없음</string>
+    <string name="chart_percent">%1$d퍼센트</string>
+    <string name="chart_up">%1$s 상승</string>
+    <string name="chart_down">%1$s 하락</string>
+    <string name="chart_end">계열 끝</string>
+    <string name="chart_start">계열 시작</string>
+    <string name="chart_one_series">유일한 계열</string>
+    <string name="chart_last_series">마지막 계열</string>
+    <string name="chart_first_series">첫 번째 계열</string>
+    <string name="chart_series">계열 %1$d/%2$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="other">계열 %d개</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="other">막대 %d개</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="other">조각 %d개</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="other">점 %d개</item>
+    </plurals>
+    <string name="chart_point_of">점 %1$d/%2$d</string>
 </resources>

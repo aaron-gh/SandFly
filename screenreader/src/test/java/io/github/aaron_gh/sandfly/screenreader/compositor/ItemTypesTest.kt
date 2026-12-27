@@ -97,6 +97,22 @@ class ItemTypesTest {
   }
 
   @Test
+  fun roleInOtherLanguage_landmarkTokenUsesTheReadersName() {
+    // Chrome names a web landmark with a token it doesn't translate, and Android has no role
+    // constant for it, so the reader would otherwise say the token itself.
+    assertEquals(
+      context.getString(R.string.value_main_content),
+      role(node("android.view.View", roleDescription = "main")),
+    )
+    assertEquals(
+      context.getString(R.string.value_navigation),
+      role(node(roleDescription = " Navigation ")),
+    )
+    // A role the app named in its own words is still followed.
+    assertEquals("Hero", role(node(roleDescription = "Hero")))
+  }
+
+  @Test
   fun nativeItems_haveTheTypeOfTheirRole() {
     assertEquals(ItemTypes.BUTTON, ItemTypes.of(node("android.widget.Button")))
     assertEquals(

@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Ekrāns parādīts</string>
     <string name="individual_sound_full_charge">Pilna uzlāde</string>
     <string name="individual_sound_emoji">Emocijzīme</string>
+    <string name="individual_sound_unlock">Atbloķēšana</string>
+    <string name="individual_vibration_braille_space_or_cursor">Braila tastatūra: atstarpe vai kursora pārvietošana</string>
+    <string name="individual_vibration_braille_delete">Braila tastatūra: rakstzīmes dzēšana</string>
 </resources>

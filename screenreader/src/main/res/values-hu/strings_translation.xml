@@ -71,4 +71,5 @@
     <string name="translation_swapped">Fordítás <xliff:g id="source" example="German">%1$s</xliff:g> nyelvről <xliff:g id="target" example="English">%2$s</xliff:g> nyelvre</string>
     <string name="translation_title">Fordítás</string>
     <string name="translation_untranslated_none">Nincs</string>
+    <string name="translation_service_ml_kit">Eszközön (ML Kit)</string>
 </resources>

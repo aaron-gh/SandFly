@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Hætta við</string>
     <string name="radial_menu_closed">Valmynd lokað</string>
     <string name="hint_radial_menu">Snertu miðjan skjáinn og renndu fingri að atriði, lyftu svo til að velja það. Lyftu á miðjunni til að loka.</string>
+    <string name="hint_radial_menu_at_touch">Snertu þar sem valmyndin opnaðist og renndu fingri að atriði, lyftu svo til að velja það. Lyftu á miðjunni til að loka.</string>
 </resources>

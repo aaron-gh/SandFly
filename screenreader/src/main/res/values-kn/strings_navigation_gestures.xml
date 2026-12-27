@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">ಮುಂದಿನ ಶಿರೋನಾಮೆ 5</string>
   <string name="shortcut_previous_heading_6">ಹಿಂದಿನ ಶಿರೋನಾಮೆ 6</string>
   <string name="shortcut_next_heading_6">ಮುಂದಿನ ಶಿರೋನಾಮೆ 6</string>
+    <string name="shortcut_text_start">ಪಠ್ಯದ ಆರಂಭ</string>
+    <string name="shortcut_text_end">ಪಠ್ಯದ ಅಂತ್ಯ</string>
 </resources>

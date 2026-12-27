@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">কামাণ্ড যোগ দিয়ক</string>
     <string name="script_builder_triggers">ট্ৰিগাৰ</string>
     <string name="script_builder_add_trigger">ট্ৰিগাৰ যোগ দিয়ক</string>
+    <string name="script_builder_steps">পদক্ষেপসমূহ</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$dটা পদক্ষেপ</item>
         <item quantity="other">%1$dটা পদক্ষেপ</item>
@@ -282,4 +283,10 @@
     <string name="script_builder_rule_for_row">ই থকা শাৰীটোৰ দৰে প্ৰতিটো শাৰী</string>
     <string name="script_builder_rule_for_item_choice">পৰীক্ষা কৰা বস্তুটোৰ দৰে প্ৰতিটো বস্তু</string>
     <string name="script_builder_setting_command">কামাণ্ড</string>
+    <string name="script_builder_recording_item_not_pressed">নিয়মৰ বস্তুটো টিপা নহ’ল। ইয়াৰ আগৰ টিপাবোৰ ৰেকৰ্ড কৰা নহয়।</string>
+    <string name="script_builder_when_audio_connect">যেতিয়া এটা অডিঅ’ ডিভাইচ সংযোগ হয়</string>
+    <string name="script_builder_when_audio_disconnect">যেতিয়া এটা অডিঅ’ ডিভাইচৰ সংযোগ বিচ্ছিন্ন হয়</string>
+    <string name="script_builder_when_audio_connect_value">যেতিয়া এটা অডিঅ’ ডিভাইচ সংযোগ হয়: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">যেতিয়া এটা অডিঅ’ ডিভাইচৰ সংযোগ বিচ্ছিন্ন হয়: %1$s</string>
+    <string name="script_builder_device_name">ডিভাইচৰ নাম</string>
 </resources>

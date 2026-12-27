@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Ekran gösterildi</string>
     <string name="individual_sound_full_charge">Tam şarj</string>
     <string name="individual_sound_emoji">Emoji</string>
+    <string name="individual_sound_unlock">Kilit açma</string>
+    <string name="individual_vibration_braille_space_or_cursor">Braille klavye: boşluk veya imleci taşıma</string>
+    <string name="individual_vibration_braille_delete">Braille klavye: bir karakteri silme</string>
 </resources>

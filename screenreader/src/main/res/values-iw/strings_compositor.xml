@@ -55,6 +55,14 @@
   <string name="value_pager_page">דף</string>
   <string name="value_progress_bar">סרגל התקדמות</string>
   <string name="value_webview">תצוגת אינטרנט.</string>
+  <string name="value_main_content">תוכן ראשי</string>
+  <string name="value_navigation">ניווט</string>
+  <string name="value_search">חיפוש</string>
+  <string name="value_form">טופס</string>
+  <string name="value_banner">באנר</string>
+  <string name="value_content_information">מידע על התוכן</string>
+  <string name="value_complementary">תוכן משלים</string>
+  <string name="value_article">מאמר</string>
   <string name="value_password">סיסמה</string>
   <string name="value_sliding_drawer_opened">חלונית הזזה נפתחה</string>
   <string name="value_options_menu_open">אפשרויות</string>

@@ -431,4 +431,5 @@
     <string name="notification_stream_notification">Pranešimų garsumas</string>
     <string name="notification_stream_alarm">Žadintuvo garsumas</string>
     <string name="notification_history_tile_label">Pranešimų istorija</string>
+    <string name="notification_summary_lock_screen_title">Skaityti užrakinimo ekrano pranešimus, kai įsijungia ekranas</string>
 </resources>

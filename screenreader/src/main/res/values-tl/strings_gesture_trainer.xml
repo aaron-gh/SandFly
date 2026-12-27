@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Mga scrub</string>
     <string name="gesture_trainer_try_gesture">Subukan ang galaw</string>
     <string name="gesture_trainer_advice_tap_hold">Masyadong maagang naiaangat ang mga daliri sa huling tap. Pinapayagan ng mas maikling <xliff:g id="setting">%1$s</xliff:g> ang mas maikling pagpindot.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Nag-tap ang mga daliri sa parehong kalahati ng screen.</string>
+    <string name="gesture_trainer_group_hold_zones">Mag-hold sa kalahati o kapat, pagkatapos ay gumawa ng galaw</string>
+    <string name="gesture_trainer_zone_top_half">itaas na kalahati</string>
+    <string name="gesture_trainer_zone_bottom_half">ibabang kalahati</string>
+    <string name="gesture_trainer_zone_left_half">kaliwang kalahati</string>
+    <string name="gesture_trainer_zone_right_half">kanang kalahati</string>
+    <string name="gesture_trainer_zone_top_left_quarter">kapat sa kaliwang itaas</string>
+    <string name="gesture_trainer_zone_top_right_quarter">kapat sa kanang itaas</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">kapat sa kaliwang ibaba</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">kapat sa kanang ibaba</string>
+    <string name="gesture_trainer_how_hold_start">Mag-hold ng isang daliri sa screen, malayo sa mga gilid, at panatilihin itong hindi gumagalaw. Pagkatapos ng hindi bababa sa <xliff:g id="ms">%1$d</xliff:g> ms, habang nakalapat pa ito, gawin ang natitirang bahagi ng galaw gamit ang ibang daliri.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Mag-hold ng isang daliri sa <xliff:g id="zone">%1$s</xliff:g> ng screen, malayo sa mga gilid, at panatilihin itong hindi gumagalaw. Pagkatapos ng hindi bababa sa <xliff:g id="ms">%2$d</xliff:g> ms, habang nakalapat pa ito, gawin ang natitirang bahagi ng galaw gamit ang ibang daliri.</string>
+    <string name="gesture_trainer_how_hold_end">Iangat nang huli ang naka-hold na daliri.</string>
+    <string name="gesture_trainer_how_hold_swipe">Gamit ang <xliff:g id="fingers">%1$s</xliff:g>, mag-slide <xliff:g id="direction">%2$s</xliff:g> nang tuwid nang hindi bababa sa <xliff:g id="mm">%3$d</xliff:g> mm, pagkatapos ay iangat.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Gamit ang <xliff:g id="fingers">%1$s</xliff:g>, mag-slide <xliff:g id="first">%2$s</xliff:g> nang mga 2 cm, pagkatapos nang hindi iniaangat ay bumalik nang diretso <xliff:g id="second">%3$s</xliff:g> nang mga 2 cm, at iangat.</string>
+    <string name="gesture_trainer_how_hold_edge">Gamit ang isang daliri, magsimula nang hindi hihigit sa <xliff:g id="edge_width">%2$d</xliff:g> mm mula sa <xliff:g id="edge">%1$s</xliff:g> at mag-slide <xliff:g id="direction">%3$s</xliff:g> papasok sa screen nang hindi bababa sa <xliff:g id="mm">%4$d</xliff:g> mm, pagkatapos ay iangat.</string>
+    <string name="gesture_trainer_how_hold_along">Gamit ang isang daliri, magsimula nang hindi hihigit sa <xliff:g id="edge_width">%2$d</xliff:g> mm mula sa <xliff:g id="edge">%1$s</xliff:g> at mag-slide <xliff:g id="direction">%3$s</xliff:g> sa kahabaan nito nang hindi bababa sa <xliff:g id="mm">%4$d</xliff:g> mm, pagkatapos ay iangat.</string>
+    <string name="gesture_trainer_how_hold_corner">Mag-tap <xliff:g id="taps">%1$s</xliff:g> gamit ang isang daliri sa sulok sa <xliff:g id="corner">%2$s</xliff:g> ng screen, hindi hihigit sa <xliff:g id="size">%3$d</xliff:g> mm mula sa parehong gilid, at iangat nang mabilis.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Lumapat ang ibang daliri <xliff:g id="ms">%1$d</xliff:g> ms pagkatapos ng naka-hold na daliri, at dapat munang nakalapat ang naka-hold na daliri nang hindi bababa sa <xliff:g id="limit">%2$d</xliff:g> ms.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Ilapat ang unang daliri at maghintay sandali bago pumindot sa screen ang ibang daliri.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Naiangat ang naka-hold na daliri bago natapos ng ibang daliri ang galaw.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Panatilihin ang unang daliri sa screen hanggang magawa ng ibang daliri ang buong galaw at maiangat ang mga ito.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Mga daliri bukod sa naka-hold: <xliff:g id="fingers">%1$d</xliff:g> sa halip na <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Nasa <xliff:g id="zone">%1$s</xliff:g> ang naka-hold na daliri, at sa <xliff:g id="wanted">%2$s</xliff:g> ito naka-hold sa ehersisyong ito.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Ilagay ang naka-hold na daliri sa loob mismo ng kalahati o kapat na sinasabi ng ehersisyo, malayo sa gitna ng screen.</string>
+    <string name="gesture_trainer_measure_hold_first">nakalapat ang naka-hold na daliri <xliff:g id="ms">%1$d</xliff:g> ms bago ang iba</string>
 </resources>

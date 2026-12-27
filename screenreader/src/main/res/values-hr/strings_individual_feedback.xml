@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Zaslon prikazan</string>
     <string name="individual_sound_full_charge">Baterija puna</string>
     <string name="individual_sound_emoji">Emojiji</string>
+    <string name="individual_sound_unlock">Otključavanje</string>
+    <string name="individual_vibration_braille_space_or_cursor">Brajična tipkovnica: razmak ili pomicanje pokazivača</string>
+    <string name="individual_vibration_braille_delete">Brajična tipkovnica: brisanje znaka</string>
 </resources>

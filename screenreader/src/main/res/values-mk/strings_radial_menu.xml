@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Откажи</string>
     <string name="radial_menu_closed">Менито е затворено</string>
     <string name="hint_radial_menu">Допрете ја средината на екранот и лизгајте кон ставка, а потоа подигнете го прстот за да ја изберете. Подигнете го прстот во средината за да затворите.</string>
+    <string name="hint_radial_menu_at_touch">Допрете каде што се отвори менито и лизнете кон ставка, па подигнете за да ја изберете. Подигнете во средината за да го затворите.</string>
 </resources>

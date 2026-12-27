@@ -54,6 +54,14 @@
   <string name="value_pager_page">页面</string>
   <string name="value_progress_bar">进度条</string>
   <string name="value_webview">网页视图</string>
+  <string name="value_main_content">主要内容</string>
+  <string name="value_navigation">导航</string>
+  <string name="value_search">搜索</string>
+  <string name="value_form">表单</string>
+  <string name="value_banner">横幅</string>
+  <string name="value_content_information">内容信息</string>
+  <string name="value_complementary">补充内容</string>
+  <string name="value_article">文章</string>
   <string name="value_password">密码</string>
   <string name="value_sliding_drawer_opened">滑动抽屉式导航栏已打开</string>
   <string name="value_options_menu_open">选项</string>

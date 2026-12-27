@@ -84,4 +84,10 @@
     <string name="report_notification_reply">Odpoveď na <xliff:g id="title" example="Focus skips a row">%1$s</xliff:g></string>
     <string name="report_notification_status"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>: <xliff:g id="status" example="Closed, completed">%2$s</xliff:g></string>
     <string name="title_pref_privacy_policy">Pravidlá ochrany súkromia</string>
+    <string name="title_pref_share_log">Zdieľať denník</string>
+    <string name="share_log_note">Denník môže obsahovať text z obrazovky a napísaný text.</string>
+    <string name="share_log_preparing">Pripravuje sa denník</string>
+    <string name="share_log_failed">Denník nebol zdieľaný.</string>
+    <string name="problem_report_missing_title">Zadajte názov.</string>
+    <string name="problem_report_missing_description">Zadajte popis.</string>
 </resources>

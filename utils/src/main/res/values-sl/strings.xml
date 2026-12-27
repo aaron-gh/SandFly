@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="untitled_window">brez naslova</string>
   <string name="template_shorten_text">Število znakov: %1$d od %2$s do %3$s</string>
   <string name="template_text_copied">kopirano, %1$s</string>
@@ -89,4 +89,720 @@
   <string name="color_purple">vijolična</string>
     <string name="granularity_sentence">Stavki</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g> emoji</string>
+    <string name="math_role">matematika</string>
+    <string name="math_squared">%1$s na kvadrat</string>
+    <string name="math_cubed">%1$s na kub</string>
+    <string name="math_power">%1$s na potenco %2$s</string>
+    <string name="math_power_end">%1$s na potenco %2$s, konec potence</string>
+    <string name="math_sub">%1$s indeks %2$s</string>
+    <string name="math_sub_end">%1$s indeks %2$s, konec indeksa</string>
+    <string name="math_prime">%1$s črtica</string>
+    <string name="math_double_prime">%1$s dve črtici</string>
+    <string name="math_triple_prime">%1$s tri črtice</string>
+    <string name="math_fraction_simple">%1$s skozi %2$s</string>
+    <string name="math_fraction">ulomek %1$s skozi %2$s, konec ulomka</string>
+    <string name="math_square_root_simple">kvadratni koren iz %1$s</string>
+    <string name="math_square_root">kvadratni koren iz %1$s, konec korena</string>
+    <string name="math_cube_root_simple">kubični koren iz %1$s</string>
+    <string name="math_cube_root">kubični koren iz %1$s, konec korena</string>
+    <string name="math_root">koren stopnje %1$s iz %2$s, konec korena</string>
+    <string name="math_absolute_value_simple">absolutna vrednost %1$s</string>
+    <string name="math_absolute_value">absolutna vrednost %1$s, konec absolutne vrednosti</string>
+    <string name="math_norm">norma %1$s, konec norme</string>
+    <string name="math_floor">spodnji celi del %1$s, konec spodnjega celega dela</string>
+    <string name="math_ceiling">zgornji celi del %1$s, konec zgornjega celega dela</string>
+    <string name="math_from_to">%1$s od %2$s do %3$s</string>
+    <string name="math_lower_limit">%1$s po %2$s</string>
+    <string name="math_upper_limit">%1$s do %2$s</string>
+    <string name="math_limit_as">%1$s, ko %2$s</string>
+    <string name="math_approaches">gre proti</string>
+    <string name="math_bar">%1$s s črto</string>
+    <string name="math_hat">%1$s s strešico</string>
+    <string name="math_vector">vektor %1$s</string>
+    <string name="math_dot_accent">%1$s s piko</string>
+    <string name="math_double_dot_accent">%1$s z dvema pikama</string>
+    <string name="math_tilde">%1$s tilda</string>
+    <string name="math_underlined">%1$s podčrtano</string>
+    <string name="math_with_above">%1$s, nad njim %2$s</string>
+    <string name="math_with_below">%1$s, pod njim %2$s</string>
+    <string name="math_function_of">%1$s od %2$s</string>
+    <string name="math_capital">veliki %1$s</string>
+    <string name="math_negative">minus</string>
+    <string name="math_matrix">matrika %1$d krat %2$d</string>
+    <string name="math_determinant">determinanta %1$d krat %2$d</string>
+    <string name="math_table">tabela %1$d krat %2$d</string>
+    <string name="math_column_matrix">stolpčna matrika %1$d krat %2$d</string>
+    <string name="math_row_matrix">vrstična matrika %1$d krat %2$d</string>
+    <plurals name="math_cases">
+        <item quantity="one">%d primer</item>
+        <item quantity="two">%d primera</item>
+        <item quantity="few">%d primeri</item>
+        <item quantity="other">%d primerov</item>
+    </plurals>
+    <string name="math_case">primer %1$d</string>
+    <string name="math_if">če</string>
+    <string name="math_row">vrstica %1$d</string>
+    <string name="math_column">stolpec %1$d</string>
+    <string name="math_open_paren">oklepaj</string>
+    <string name="math_close_paren">zaklepaj</string>
+    <string name="math_open_bracket">oglati oklepaj</string>
+    <string name="math_close_bracket">oglati zaklepaj</string>
+    <string name="math_open_brace">zaviti oklepaj</string>
+    <string name="math_close_brace">zaviti zaklepaj</string>
+    <string name="math_open_angle">kotni oklepaj</string>
+    <string name="math_close_angle">kotni zaklepaj</string>
+    <string name="math_empty">prazno</string>
+    <string name="math_in">noter: %1$s</string>
+    <string name="math_out_of">ven: %1$s</string>
+    <string name="math_end">konec matematike</string>
+    <string name="math_start">začetek matematike</string>
+    <string name="math_zoomed_in">največja povečava</string>
+    <string name="math_zoomed_out">najmanjša povečava</string>
+    <string name="math_numerator">števec</string>
+    <string name="math_denominator">imenovalec</string>
+    <string name="math_base">osnova</string>
+    <string name="math_exponent">eksponent</string>
+    <string name="math_subscript">indeks</string>
+    <string name="math_radicand">korenjenec</string>
+    <string name="math_index">stopnja korena</string>
+    <string name="math_lower_limit_part">spodnja meja</string>
+    <string name="math_upper_limit_part">zgornja meja</string>
+    <string name="math_below">spodaj</string>
+    <string name="math_above">zgoraj</string>
+    <string name="math_plus">plus</string>
+    <string name="math_minus">minus</string>
+    <string name="math_times">krat</string>
+    <string name="math_divided_by">deljeno z</string>
+    <string name="math_plus_or_minus">plus minus</string>
+    <string name="math_minus_or_plus">minus plus</string>
+    <string name="math_equals">je enako</string>
+    <string name="math_not_equal">ni enako</string>
+    <string name="math_less_than">je manjše od</string>
+    <string name="math_greater_than">je večje od</string>
+    <string name="math_less_or_equal">je manjše ali enako</string>
+    <string name="math_greater_or_equal">je večje ali enako</string>
+    <string name="math_approximately">je približno enako</string>
+    <string name="math_identical">je identično enako</string>
+    <string name="math_similar">je podobno</string>
+    <string name="math_congruent">je skladno z</string>
+    <string name="math_proportional">je sorazmerno z</string>
+    <string name="math_much_less">je veliko manjše od</string>
+    <string name="math_much_greater">je veliko večje od</string>
+    <string name="math_defined_as">je po definiciji enako</string>
+    <string name="math_infinity">neskončno</string>
+    <string name="math_partial">parcialno</string>
+    <string name="math_del">nabla</string>
+    <string name="math_element_of">je element</string>
+    <string name="math_not_element_of">ni element</string>
+    <string name="math_contains">vsebuje</string>
+    <string name="math_subset">je podmnožica</string>
+    <string name="math_subset_or_equal">je podmnožica ali enako</string>
+    <string name="math_superset">je nadmnožica</string>
+    <string name="math_superset_or_equal">je nadmnožica ali enako</string>
+    <string name="math_union">unija</string>
+    <string name="math_intersection">presek</string>
+    <string name="math_set_minus">brez</string>
+    <string name="math_empty_set">prazna množica</string>
+    <string name="math_for_all">za vsak</string>
+    <string name="math_there_exists">obstaja</string>
+    <string name="math_there_does_not_exist">ne obstaja</string>
+    <string name="math_not">ne</string>
+    <string name="math_and">in</string>
+    <string name="math_or">ali</string>
+    <string name="math_right_arrow">puščica desno</string>
+    <string name="math_left_arrow">puščica levo</string>
+    <string name="math_left_right_arrow">puščica levo desno</string>
+    <string name="math_implies">sledi</string>
+    <string name="math_implied_by">sledi iz</string>
+    <string name="math_if_and_only_if">natanko tedaj, ko</string>
+    <string name="math_maps_to">se preslika v</string>
+    <string name="math_up_arrow">puščica gor</string>
+    <string name="math_down_arrow">puščica dol</string>
+    <string name="math_ellipsis">pika pika pika</string>
+    <string name="math_vertical_ellipsis">navpične pike</string>
+    <string name="math_diagonal_ellipsis">diagonalne pike</string>
+    <string name="math_composed_with">kompozitum z</string>
+    <string name="math_degrees">stopinj</string>
+    <string name="math_angle">kot</string>
+    <string name="math_measured_angle">merjeni kot</string>
+    <string name="math_perpendicular">je pravokotno na</string>
+    <string name="math_parallel">je vzporedno z</string>
+    <string name="math_triangle">trikotnik</string>
+    <string name="math_divides">deli</string>
+    <string name="math_therefore">torej</string>
+    <string name="math_because">ker</string>
+    <string name="math_factorial">fakulteta</string>
+    <string name="math_percent">odstotkov</string>
+    <string name="math_direct_sum">direktna vsota</string>
+    <string name="math_tensor_product">tenzorski produkt</string>
+    <string name="math_slash">skozi</string>
+    <string name="math_sum">vsota</string>
+    <string name="math_product">produkt</string>
+    <string name="math_coproduct">koprodukt</string>
+    <string name="math_integral">integral</string>
+    <string name="math_double_integral">dvojni integral</string>
+    <string name="math_triple_integral">trojni integral</string>
+    <string name="math_contour_integral">krivuljni integral</string>
+    <string name="math_big_union">unija</string>
+    <string name="math_big_intersection">presek</string>
+    <string name="math_sine">sinus</string>
+    <string name="math_cosine">kosinus</string>
+    <string name="math_tangent">tangens</string>
+    <string name="math_cotangent">kotangens</string>
+    <string name="math_secant">sekans</string>
+    <string name="math_cosecant">kosekans</string>
+    <string name="math_arcsine">arkus sinus</string>
+    <string name="math_arccosine">arkus kosinus</string>
+    <string name="math_arctangent">arkus tangens</string>
+    <string name="math_hyperbolic_sine">hiperbolični sinus</string>
+    <string name="math_hyperbolic_cosine">hiperbolični kosinus</string>
+    <string name="math_hyperbolic_tangent">hiperbolični tangens</string>
+    <string name="math_hyperbolic_cotangent">hiperbolični kotangens</string>
+    <string name="math_log">logaritem</string>
+    <string name="math_natural_log">naravni logaritem</string>
+    <string name="math_exponential">eksponentna funkcija</string>
+    <string name="math_limit">limita</string>
+    <string name="math_limit_inferior">limes inferior</string>
+    <string name="math_limit_superior">limes superior</string>
+    <string name="math_maximum">maksimum</string>
+    <string name="math_minimum">minimum</string>
+    <string name="math_supremum">supremum</string>
+    <string name="math_infimum">infimum</string>
+    <string name="math_determinant_function">determinanta</string>
+    <string name="math_dimension">dimenzija</string>
+    <string name="math_kernel">jedro</string>
+    <string name="math_degree_function">stopnja</string>
+    <string name="math_gcd">največji skupni delitelj</string>
+    <string name="math_argument">argument</string>
+    <string name="math_probability">verjetnost</string>
+    <string name="math_modulo">modulo</string>
+    <string name="math_alpha">alfa</string>
+    <string name="math_beta">beta</string>
+    <string name="math_gamma">gama</string>
+    <string name="math_delta">delta</string>
+    <string name="math_epsilon">epsilon</string>
+    <string name="math_zeta">zeta</string>
+    <string name="math_eta">eta</string>
+    <string name="math_theta">theta</string>
+    <string name="math_iota">jota</string>
+    <string name="math_kappa">kapa</string>
+    <string name="math_lambda">lambda</string>
+    <string name="math_mu">mi</string>
+    <string name="math_nu">ni</string>
+    <string name="math_xi">ksi</string>
+    <string name="math_omicron">omikron</string>
+    <string name="math_pi">pi</string>
+    <string name="math_rho">ro</string>
+    <string name="math_sigma">sigma</string>
+    <string name="math_tau">tau</string>
+    <string name="math_upsilon">ipsilon</string>
+    <string name="math_phi">fi</string>
+    <string name="math_chi">hi</string>
+    <string name="math_psi">psi</string>
+    <string name="math_omega">omega</string>
+    <string name="math_real_numbers">realna števila</string>
+    <string name="math_natural_numbers">naravna števila</string>
+    <string name="math_integers">cela števila</string>
+    <string name="math_rational_numbers">racionalna števila</string>
+    <string name="math_complex_numbers">kompleksna števila</string>
+    <string name="math_script_l">pisani l</string>
+    <string name="math_h_bar">h s prečko</string>
+    <string name="math_aleph">alef</string>
+    <plurals name="math_unit_m" tools:ignore="ImpliedQuantity">
+        <item quantity="one">meter</item>
+        <item quantity="two">metra</item>
+        <item quantity="few">metri</item>
+        <item quantity="other">metrov</item>
+    </plurals>
+    <plurals name="math_unit_cm" tools:ignore="ImpliedQuantity">
+        <item quantity="one">centimeter</item>
+        <item quantity="two">centimetra</item>
+        <item quantity="few">centimetri</item>
+        <item quantity="other">centimetrov</item>
+    </plurals>
+    <plurals name="math_unit_mm" tools:ignore="ImpliedQuantity">
+        <item quantity="one">milimeter</item>
+        <item quantity="two">milimetra</item>
+        <item quantity="few">milimetri</item>
+        <item quantity="other">milimetrov</item>
+    </plurals>
+    <plurals name="math_unit_km" tools:ignore="ImpliedQuantity">
+        <item quantity="one">kilometer</item>
+        <item quantity="two">kilometra</item>
+        <item quantity="few">kilometri</item>
+        <item quantity="other">kilometrov</item>
+    </plurals>
+    <plurals name="math_unit_um" tools:ignore="ImpliedQuantity">
+        <item quantity="one">mikrometer</item>
+        <item quantity="two">mikrometra</item>
+        <item quantity="few">mikrometri</item>
+        <item quantity="other">mikrometrov</item>
+    </plurals>
+    <plurals name="math_unit_nm" tools:ignore="ImpliedQuantity">
+        <item quantity="one">nanometer</item>
+        <item quantity="two">nanometra</item>
+        <item quantity="few">nanometri</item>
+        <item quantity="other">nanometrov</item>
+    </plurals>
+    <plurals name="math_unit_s" tools:ignore="ImpliedQuantity">
+        <item quantity="one">sekunda</item>
+        <item quantity="two">sekundi</item>
+        <item quantity="few">sekunde</item>
+        <item quantity="other">sekund</item>
+    </plurals>
+    <plurals name="math_unit_ms" tools:ignore="ImpliedQuantity">
+        <item quantity="one">milisekunda</item>
+        <item quantity="two">milisekundi</item>
+        <item quantity="few">milisekunde</item>
+        <item quantity="other">milisekund</item>
+    </plurals>
+    <plurals name="math_unit_us" tools:ignore="ImpliedQuantity">
+        <item quantity="one">mikrosekunda</item>
+        <item quantity="two">mikrosekundi</item>
+        <item quantity="few">mikrosekunde</item>
+        <item quantity="other">mikrosekund</item>
+    </plurals>
+    <plurals name="math_unit_ns" tools:ignore="ImpliedQuantity">
+        <item quantity="one">nanosekunda</item>
+        <item quantity="two">nanosekundi</item>
+        <item quantity="few">nanosekunde</item>
+        <item quantity="other">nanosekund</item>
+    </plurals>
+    <plurals name="math_unit_min" tools:ignore="ImpliedQuantity">
+        <item quantity="one">minuta</item>
+        <item quantity="two">minuti</item>
+        <item quantity="few">minute</item>
+        <item quantity="other">minut</item>
+    </plurals>
+    <plurals name="math_unit_h" tools:ignore="ImpliedQuantity">
+        <item quantity="one">ura</item>
+        <item quantity="two">uri</item>
+        <item quantity="few">ure</item>
+        <item quantity="other">ur</item>
+    </plurals>
+    <plurals name="math_unit_g" tools:ignore="ImpliedQuantity">
+        <item quantity="one">gram</item>
+        <item quantity="two">grama</item>
+        <item quantity="few">grami</item>
+        <item quantity="other">gramov</item>
+    </plurals>
+    <plurals name="math_unit_kg" tools:ignore="ImpliedQuantity">
+        <item quantity="one">kilogram</item>
+        <item quantity="two">kilograma</item>
+        <item quantity="few">kilogrami</item>
+        <item quantity="other">kilogramov</item>
+    </plurals>
+    <plurals name="math_unit_mg" tools:ignore="ImpliedQuantity">
+        <item quantity="one">miligram</item>
+        <item quantity="two">miligrama</item>
+        <item quantity="few">miligrami</item>
+        <item quantity="other">miligramov</item>
+    </plurals>
+    <plurals name="math_unit_ug" tools:ignore="ImpliedQuantity">
+        <item quantity="one">mikrogram</item>
+        <item quantity="two">mikrograma</item>
+        <item quantity="few">mikrogrami</item>
+        <item quantity="other">mikrogramov</item>
+    </plurals>
+    <plurals name="math_unit__n" tools:ignore="ImpliedQuantity">
+        <item quantity="one">newton</item>
+        <item quantity="two">newtona</item>
+        <item quantity="few">newtoni</item>
+        <item quantity="other">newtonov</item>
+    </plurals>
+    <plurals name="math_unit_k_n" tools:ignore="ImpliedQuantity">
+        <item quantity="one">kilonewton</item>
+        <item quantity="two">kilonewtona</item>
+        <item quantity="few">kilonewtoni</item>
+        <item quantity="other">kilonewtonov</item>
+    </plurals>
+    <plurals name="math_unit__j" tools:ignore="ImpliedQuantity">
+        <item quantity="one">joule</item>
+        <item quantity="two">joula</item>
+        <item quantity="few">jouli</item>
+        <item quantity="other">joulov</item>
+    </plurals>
+    <plurals name="math_unit_k_j" tools:ignore="ImpliedQuantity">
+        <item quantity="one">kilojoule</item>
+        <item quantity="two">kilojoula</item>
+        <item quantity="few">kilojouli</item>
+        <item quantity="other">kilojoulov</item>
+    </plurals>
+    <plurals name="math_unit__m_j" tools:ignore="ImpliedQuantity">
+        <item quantity="one">megajoule</item>
+        <item quantity="two">megajoula</item>
+        <item quantity="few">megajouli</item>
+        <item quantity="other">megajoulov</item>
+    </plurals>
+    <plurals name="math_unit__w" tools:ignore="ImpliedQuantity">
+        <item quantity="one">vat</item>
+        <item quantity="two">vata</item>
+        <item quantity="few">vati</item>
+        <item quantity="other">vatov</item>
+    </plurals>
+    <plurals name="math_unit_k_w" tools:ignore="ImpliedQuantity">
+        <item quantity="one">kilovat</item>
+        <item quantity="two">kilovata</item>
+        <item quantity="few">kilovati</item>
+        <item quantity="other">kilovatov</item>
+    </plurals>
+    <plurals name="math_unit__m_w" tools:ignore="ImpliedQuantity">
+        <item quantity="one">megavat</item>
+        <item quantity="two">megavata</item>
+        <item quantity="few">megavati</item>
+        <item quantity="other">megavatov</item>
+    </plurals>
+    <plurals name="math_unit__pa" tools:ignore="ImpliedQuantity">
+        <item quantity="one">pascal</item>
+        <item quantity="two">pascala</item>
+        <item quantity="few">pascali</item>
+        <item quantity="other">pascalov</item>
+    </plurals>
+    <plurals name="math_unit_k_pa" tools:ignore="ImpliedQuantity">
+        <item quantity="one">kilopascal</item>
+        <item quantity="two">kilopascala</item>
+        <item quantity="few">kilopascali</item>
+        <item quantity="other">kilopascalov</item>
+    </plurals>
+    <plurals name="math_unit_h_pa" tools:ignore="ImpliedQuantity">
+        <item quantity="one">hektopascal</item>
+        <item quantity="two">hektopascala</item>
+        <item quantity="few">hektopascali</item>
+        <item quantity="other">hektopascalov</item>
+    </plurals>
+    <plurals name="math_unit__hz" tools:ignore="ImpliedQuantity">
+        <item quantity="one">hertz</item>
+        <item quantity="two">hertza</item>
+        <item quantity="few">hertzi</item>
+        <item quantity="other">hertzov</item>
+    </plurals>
+    <plurals name="math_unit_k_hz" tools:ignore="ImpliedQuantity">
+        <item quantity="one">kilohertz</item>
+        <item quantity="two">kilohertza</item>
+        <item quantity="few">kilohertzi</item>
+        <item quantity="other">kilohertzov</item>
+    </plurals>
+    <plurals name="math_unit__m_hz" tools:ignore="ImpliedQuantity">
+        <item quantity="one">megahertz</item>
+        <item quantity="two">megahertza</item>
+        <item quantity="few">megahertzi</item>
+        <item quantity="other">megahertzov</item>
+    </plurals>
+    <plurals name="math_unit__g_hz" tools:ignore="ImpliedQuantity">
+        <item quantity="one">gigahertz</item>
+        <item quantity="two">gigahertza</item>
+        <item quantity="few">gigahertzi</item>
+        <item quantity="other">gigahertzov</item>
+    </plurals>
+    <plurals name="math_unit__v" tools:ignore="ImpliedQuantity">
+        <item quantity="one">volt</item>
+        <item quantity="two">volta</item>
+        <item quantity="few">volti</item>
+        <item quantity="other">voltov</item>
+    </plurals>
+    <plurals name="math_unit_m_v" tools:ignore="ImpliedQuantity">
+        <item quantity="one">milivolt</item>
+        <item quantity="two">milivolta</item>
+        <item quantity="few">milivolti</item>
+        <item quantity="other">milivoltov</item>
+    </plurals>
+    <plurals name="math_unit_k_v" tools:ignore="ImpliedQuantity">
+        <item quantity="one">kilovolt</item>
+        <item quantity="two">kilovolta</item>
+        <item quantity="few">kilovolti</item>
+        <item quantity="other">kilovoltov</item>
+    </plurals>
+    <plurals name="math_unit__a" tools:ignore="ImpliedQuantity">
+        <item quantity="one">amper</item>
+        <item quantity="two">ampera</item>
+        <item quantity="few">amperi</item>
+        <item quantity="other">amperov</item>
+    </plurals>
+    <plurals name="math_unit_m_a" tools:ignore="ImpliedQuantity">
+        <item quantity="one">miliamper</item>
+        <item quantity="two">miliampera</item>
+        <item quantity="few">miliamperi</item>
+        <item quantity="other">miliamperov</item>
+    </plurals>
+    <plurals name="math_unit_ohm" tools:ignore="ImpliedQuantity">
+        <item quantity="one">ohm</item>
+        <item quantity="two">ohma</item>
+        <item quantity="few">ohmi</item>
+        <item quantity="other">ohmov</item>
+    </plurals>
+    <plurals name="math_unit_kohm" tools:ignore="ImpliedQuantity">
+        <item quantity="one">kiloohm</item>
+        <item quantity="two">kiloohma</item>
+        <item quantity="few">kiloohmi</item>
+        <item quantity="other">kiloohmov</item>
+    </plurals>
+    <plurals name="math_unit_megohm" tools:ignore="ImpliedQuantity">
+        <item quantity="one">megaohm</item>
+        <item quantity="two">megaohma</item>
+        <item quantity="few">megaohmi</item>
+        <item quantity="other">megaohmov</item>
+    </plurals>
+    <plurals name="math_unit__k" tools:ignore="ImpliedQuantity">
+        <item quantity="one">kelvin</item>
+        <item quantity="two">kelvina</item>
+        <item quantity="few">kelvini</item>
+        <item quantity="other">kelvinov</item>
+    </plurals>
+    <plurals name="math_unit_degc" tools:ignore="ImpliedQuantity">
+        <item quantity="one">stopinja Celzija</item>
+        <item quantity="two">stopinji Celzija</item>
+        <item quantity="few">stopinje Celzija</item>
+        <item quantity="other">stopinj Celzija</item>
+    </plurals>
+    <plurals name="math_unit_degf" tools:ignore="ImpliedQuantity">
+        <item quantity="one">stopinja Fahrenheita</item>
+        <item quantity="two">stopinji Fahrenheita</item>
+        <item quantity="few">stopinje Fahrenheita</item>
+        <item quantity="other">stopinj Fahrenheita</item>
+    </plurals>
+    <plurals name="math_unit_mol" tools:ignore="ImpliedQuantity">
+        <item quantity="one">mol</item>
+        <item quantity="two">mola</item>
+        <item quantity="few">moli</item>
+        <item quantity="other">molov</item>
+    </plurals>
+    <plurals name="math_unit_mmol" tools:ignore="ImpliedQuantity">
+        <item quantity="one">milimol</item>
+        <item quantity="two">milimola</item>
+        <item quantity="few">milimoli</item>
+        <item quantity="other">milimolov</item>
+    </plurals>
+    <plurals name="math_unit__l" tools:ignore="ImpliedQuantity">
+        <item quantity="one">liter</item>
+        <item quantity="two">litra</item>
+        <item quantity="few">litri</item>
+        <item quantity="other">litrov</item>
+    </plurals>
+    <plurals name="math_unit_m_l" tools:ignore="ImpliedQuantity">
+        <item quantity="one">mililiter</item>
+        <item quantity="two">mililitra</item>
+        <item quantity="few">mililitri</item>
+        <item quantity="other">mililitrov</item>
+    </plurals>
+    <plurals name="math_unit_e_v" tools:ignore="ImpliedQuantity">
+        <item quantity="one">elektronvolt</item>
+        <item quantity="two">elektronvolta</item>
+        <item quantity="few">elektronvolti</item>
+        <item quantity="other">elektronvoltov</item>
+    </plurals>
+    <plurals name="math_unit_ke_v" tools:ignore="ImpliedQuantity">
+        <item quantity="one">kiloelektronvolt</item>
+        <item quantity="two">kiloelektronvolta</item>
+        <item quantity="few">kiloelektronvolti</item>
+        <item quantity="other">kiloelektronvoltov</item>
+    </plurals>
+    <plurals name="math_unit__me_v" tools:ignore="ImpliedQuantity">
+        <item quantity="one">megaelektronvolt</item>
+        <item quantity="two">megaelektronvolta</item>
+        <item quantity="few">megaelektronvolti</item>
+        <item quantity="other">megaelektronvoltov</item>
+    </plurals>
+    <plurals name="math_unit__c" tools:ignore="ImpliedQuantity">
+        <item quantity="one">coulomb</item>
+        <item quantity="two">coulomba</item>
+        <item quantity="few">coulombi</item>
+        <item quantity="other">coulombov</item>
+    </plurals>
+    <plurals name="math_unit__t" tools:ignore="ImpliedQuantity">
+        <item quantity="one">tesla</item>
+        <item quantity="two">tesli</item>
+        <item quantity="few">tesle</item>
+        <item quantity="other">tesel</item>
+    </plurals>
+    <plurals name="math_unit_cd" tools:ignore="ImpliedQuantity">
+        <item quantity="one">kandela</item>
+        <item quantity="two">kandeli</item>
+        <item quantity="few">kandele</item>
+        <item quantity="other">kandel</item>
+    </plurals>
+    <plurals name="math_unit_lb" tools:ignore="ImpliedQuantity">
+        <item quantity="one">funt</item>
+        <item quantity="two">funta</item>
+        <item quantity="few">funti</item>
+        <item quantity="other">funtov</item>
+    </plurals>
+    <plurals name="math_unit_ft" tools:ignore="ImpliedQuantity">
+        <item quantity="one">čevelj</item>
+        <item quantity="two">čevlja</item>
+        <item quantity="few">čevlji</item>
+        <item quantity="other">čevljev</item>
+    </plurals>
+    <plurals name="math_unit_in" tools:ignore="ImpliedQuantity">
+        <item quantity="one">palec</item>
+        <item quantity="two">palca</item>
+        <item quantity="few">palci</item>
+        <item quantity="other">palcev</item>
+    </plurals>
+    <plurals name="math_unit_mi" tools:ignore="ImpliedQuantity">
+        <item quantity="one">milja</item>
+        <item quantity="two">milji</item>
+        <item quantity="few">milje</item>
+        <item quantity="other">milj</item>
+    </plurals>
+    <plurals name="math_unit_k_wh" tools:ignore="ImpliedQuantity">
+        <item quantity="one">kilovatna ura</item>
+        <item quantity="two">kilovatni uri</item>
+        <item quantity="few">kilovatne ure</item>
+        <item quantity="other">kilovatnih ur</item>
+    </plurals>
+    <plurals name="math_unit__wh" tools:ignore="ImpliedQuantity">
+        <item quantity="one">vatna ura</item>
+        <item quantity="two">vatni uri</item>
+        <item quantity="few">vatne ure</item>
+        <item quantity="other">vatnih ur</item>
+    </plurals>
+    <plurals name="math_unit_d_b" tools:ignore="ImpliedQuantity">
+        <item quantity="one">decibel</item>
+        <item quantity="two">decibela</item>
+        <item quantity="few">decibeli</item>
+        <item quantity="other">decibelov</item>
+    </plurals>
+    <plurals name="math_unit_atm" tools:ignore="ImpliedQuantity">
+        <item quantity="one">atmosfera</item>
+        <item quantity="two">atmosferi</item>
+        <item quantity="few">atmosfere</item>
+        <item quantity="other">atmosfer</item>
+    </plurals>
+    <plurals name="math_unit_bar" tools:ignore="ImpliedQuantity">
+        <item quantity="one">bar</item>
+        <item quantity="two">bara</item>
+        <item quantity="few">bari</item>
+        <item quantity="other">barov</item>
+    </plurals>
+    <plurals name="math_unit_cal" tools:ignore="ImpliedQuantity">
+        <item quantity="one">kalorija</item>
+        <item quantity="two">kaloriji</item>
+        <item quantity="few">kalorije</item>
+        <item quantity="other">kalorij</item>
+    </plurals>
+    <plurals name="math_unit_kcal" tools:ignore="ImpliedQuantity">
+        <item quantity="one">kilokalorija</item>
+        <item quantity="two">kilokaloriji</item>
+        <item quantity="few">kilokalorije</item>
+        <item quantity="other">kilokalorij</item>
+    </plurals>
+    <string name="math_bold">krepki %1$s</string>
+    <string name="math_script">pisani %1$s</string>
+    <string name="math_fraktur">fraktura %1$s</string>
+    <string name="math_dot_product">pika</string>
+    <string name="math_cross_product">križ</string>
+    <string name="math_magnitude">velikost %1$s</string>
+    <string name="math_per">na</string>
+    <string name="math_yields">da</string>
+    <string name="math_equilibrium">je v ravnovesju z</string>
+    <string name="math_state_aq">vodna raztopina</string>
+    <string name="math_state_s">trdno</string>
+    <string name="math_state_l">tekoče</string>
+    <string name="math_state_g">plin</string>
+    <string name="math_derivative">odvod %1$s po %2$s</string>
+    <string name="math_second_derivative">drugi odvod %1$s po %2$s</string>
+    <string name="math_partial_derivative">parcialni odvod %1$s po %2$s</string>
+    <string name="math_second_partial_derivative">drugi parcialni odvod %1$s po %2$s</string>
+    <string name="math_derivative_by">odvod po %1$s od</string>
+    <string name="math_partial_derivative_by">parcialni odvod po %1$s od</string>
+    <string name="math_bra">bra %1$s</string>
+    <string name="math_ket">ket %1$s</string>
+    <string name="math_braket">bra %1$s ket %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, vrstno število %3$s</string>
+    <string name="seq_alanine">alanin</string>
+    <string name="seq_arginine">arginin</string>
+    <string name="seq_asparagine">asparagin</string>
+    <string name="seq_aspartic_acid">asparaginska kislina</string>
+    <string name="seq_cysteine">cistein</string>
+    <string name="seq_glutamic_acid">glutaminska kislina</string>
+    <string name="seq_glutamine">glutamin</string>
+    <string name="seq_glycine">glicin</string>
+    <string name="seq_histidine">histidin</string>
+    <string name="seq_isoleucine">izolevcin</string>
+    <string name="seq_leucine">levcin</string>
+    <string name="seq_lysine">lizin</string>
+    <string name="seq_methionine">metionin</string>
+    <string name="seq_phenylalanine">fenilalanin</string>
+    <string name="seq_proline">prolin</string>
+    <string name="seq_serine">serin</string>
+    <string name="seq_threonine">treonin</string>
+    <string name="seq_tryptophan">triptofan</string>
+    <string name="seq_tyrosine">tirozin</string>
+    <string name="seq_valine">valin</string>
+    <string name="seq_stop">stop</string>
+    <string name="seq_dna">zaporedje DNK</string>
+    <string name="seq_rna">zaporedje RNK</string>
+    <string name="seq_protein">beljakovinsko zaporedje</string>
+    <string name="seq_gc">vsebnost GC %1$d odstotkov</string>
+    <string name="seq_codon">kodon %1$d</string>
+    <string name="seq_base">baza %1$d, %2$s</string>
+    <string name="seq_residue">ostanek %1$d</string>
+    <string name="seq_end">konec zaporedja</string>
+    <string name="seq_start">začetek zaporedja</string>
+    <string name="seq_end_of_codon">konec kodona</string>
+    <string name="seq_start_of_codon">začetek kodona</string>
+    <plurals name="seq_bases">
+        <item quantity="one">%d baza</item>
+        <item quantity="two">%d bazi</item>
+        <item quantity="few">%d baze</item>
+        <item quantity="other">%d baz</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="one">%d kodon</item>
+        <item quantity="two">%d kodona</item>
+        <item quantity="few">%d kodoni</item>
+        <item quantity="other">%d kodonov</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="one">%d ostanek</item>
+        <item quantity="two">%d ostanka</item>
+        <item quantity="few">%d ostanki</item>
+        <item quantity="other">%d ostankov</item>
+    </plurals>
+    <string name="chart_bar">stolpčni grafikon</string>
+    <string name="chart_line">črtni grafikon</string>
+    <string name="chart_pie">tortni grafikon</string>
+    <string name="chart_scatter">raztreseni grafikon</string>
+    <string name="chart_chart">grafikon</string>
+    <string name="chart_unnamed_series">niz</string>
+    <string name="chart_largest">največji izsek %1$s, %2$d odstotkov</string>
+    <string name="chart_lowest">najnižja točka %1$s, %2$s</string>
+    <string name="chart_highest">najvišja točka %1$s, %2$s</string>
+    <string name="chart_trend_rising">naraščajoče</string>
+    <string name="chart_trend_falling">padajoče</string>
+    <string name="chart_trend_flat">brez jasnega trenda</string>
+    <string name="chart_percent">%1$d odstotkov</string>
+    <string name="chart_up">višje za %1$s</string>
+    <string name="chart_down">nižje za %1$s</string>
+    <string name="chart_end">konec niza</string>
+    <string name="chart_start">začetek niza</string>
+    <string name="chart_one_series">edini niz</string>
+    <string name="chart_last_series">zadnji niz</string>
+    <string name="chart_first_series">prvi niz</string>
+    <string name="chart_series">niz %1$d od %2$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="one">%d niz</item>
+        <item quantity="two">%d niza</item>
+        <item quantity="few">%d nizi</item>
+        <item quantity="other">%d nizov</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="one">%d stolpec</item>
+        <item quantity="two">%d stolpca</item>
+        <item quantity="few">%d stolpci</item>
+        <item quantity="other">%d stolpcev</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="one">%d izsek</item>
+        <item quantity="two">%d izseka</item>
+        <item quantity="few">%d izseki</item>
+        <item quantity="other">%d izsekov</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="one">%d točka</item>
+        <item quantity="two">%d točki</item>
+        <item quantity="few">%d točke</item>
+        <item quantity="other">%d točk</item>
+    </plurals>
+    <string name="chart_point_of">točka %1$d od %2$d</string>
 </resources>

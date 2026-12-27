@@ -20,4 +20,5 @@
     <string name="update_install_canceled">Isibuyekezo sikhanseliwe</string>
     <string name="update_allow_install">Vumela i-SandFly ukuthi ifake izinhlelo zokusebenza, bese uzama ukubuyekeza futhi</string>
     <string name="update_download_failed">Ayikwazanga ukulanda isibuyekezo</string>
+    <string name="title_pref_auto_install_updates">Faka izibuyekezo ngokuzenzakalelayo</string>
 </resources>

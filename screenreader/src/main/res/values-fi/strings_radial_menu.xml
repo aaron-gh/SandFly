@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Peruuta</string>
     <string name="radial_menu_closed">Valikko suljettu</string>
     <string name="hint_radial_menu">Kosketa näytön keskikohtaa ja liu\'uta kohti kohdetta, ja valitse se sitten nostamalla sormi. Sulje nostamalla sormi keskellä.</string>
+    <string name="hint_radial_menu_at_touch">Kosketa kohtaa, jossa valikko avautui, ja liu\'uta kohti kohdetta, ja valitse se sitten nostamalla sormi. Sulje nostamalla sormi keskellä.</string>
 </resources>

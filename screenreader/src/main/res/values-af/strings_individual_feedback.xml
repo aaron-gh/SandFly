@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Skerm gewys</string>
     <string name="individual_sound_full_charge">Volle lading</string>
     <string name="individual_sound_emoji">Emosiekoon</string>
+    <string name="individual_sound_unlock">Ontsluit</string>
+    <string name="individual_vibration_braille_space_or_cursor">Braille-sleutelbord: spasie of skuif die skermpyltjie</string>
+    <string name="individual_vibration_braille_delete">Braille-sleutelbord: vee ’n karakter uit</string>
 </resources>

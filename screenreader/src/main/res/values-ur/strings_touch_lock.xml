@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">کچھ نہیں</string>
     <string name="value_locked_touch_sound">آواز</string>
     <string name="value_locked_touch_vibration">وائبریشن</string>
+    <string name="value_lock_touch_proximity_in_call">کال کے دوران جب قربت کا سینسر ڈھکا ہو</string>
 </resources>

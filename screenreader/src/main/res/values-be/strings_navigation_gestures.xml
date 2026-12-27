@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Наступны загаловак 5</string>
   <string name="shortcut_previous_heading_6">Папярэдні загаловак 6</string>
   <string name="shortcut_next_heading_6">Наступны загаловак 6</string>
+    <string name="shortcut_text_start">Пачатак тэксту</string>
+    <string name="shortcut_text_end">Канец тэксту</string>
 </resources>

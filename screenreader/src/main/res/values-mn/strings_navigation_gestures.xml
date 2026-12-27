@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Дараагийн гарчиг 5</string>
   <string name="shortcut_previous_heading_6">Өмнөх гарчиг 6</string>
   <string name="shortcut_next_heading_6">Дараагийн гарчиг 6</string>
+    <string name="shortcut_text_start">Текстийн эхлэл</string>
+    <string name="shortcut_text_end">Текстийн төгсгөл</string>
 </resources>

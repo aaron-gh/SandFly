@@ -20,4 +20,5 @@
     <string name="update_ready_title">SandFly yeniləməsi endirildi</string>
     <string name="update_ready_text">Quraşdırmaq üçün toxunun.</string>
     <string name="update_download_failed">Yeniləməni yükləmək alınmadı</string>
+    <string name="title_pref_auto_install_updates">Yeniləmələri avtomatik quraşdırın</string>
 </resources>

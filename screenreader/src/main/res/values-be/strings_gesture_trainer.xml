@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Рухі туды і назад</string>
     <string name="gesture_trainer_try_gesture">Паспрабаваць жэст</string>
     <string name="gesture_trainer_advice_tap_hold">Пальцы адрываюцца занадта рана пры апошнім націсканні. Меншае значэнне налады «<xliff:g id="setting">%1$s</xliff:g>» дазваляе карацейшае ўтрыманне.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Пальцы націснулі ў абедзвюх палавінах экрана.</string>
+    <string name="gesture_trainer_group_hold_zones">Утрыманне ў палове або чвэрці, затым жэст</string>
+    <string name="gesture_trainer_zone_top_half">верхняй палове</string>
+    <string name="gesture_trainer_zone_bottom_half">ніжняй палове</string>
+    <string name="gesture_trainer_zone_left_half">левай палове</string>
+    <string name="gesture_trainer_zone_right_half">правай палове</string>
+    <string name="gesture_trainer_zone_top_left_quarter">левай верхняй чвэрці</string>
+    <string name="gesture_trainer_zone_top_right_quarter">правай верхняй чвэрці</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">левай ніжняй чвэрці</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">правай ніжняй чвэрці</string>
+    <string name="gesture_trainer_how_hold_start">Пастаўце адзін палец на экран далей ад краёў і трымайце яго нерухома. Не раней чым праз <xliff:g id="ms">%1$d</xliff:g> мс, не адрываючы яго, выканайце астатнюю частку жэсту іншымі пальцамі.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Пастаўце адзін палец у <xliff:g id="zone">%1$s</xliff:g> экрана далей ад краёў і трымайце яго нерухома. Не раней чым праз <xliff:g id="ms">%2$d</xliff:g> мс, не адрываючы яго, выканайце астатнюю частку жэсту іншымі пальцамі.</string>
+    <string name="gesture_trainer_how_hold_end">Утрыманы палец адпусціце апошнім.</string>
+    <string name="gesture_trainer_how_hold_swipe">Дакраніцеся да экрана <xliff:g id="fingers">%1$s</xliff:g> і правядзіце <xliff:g id="direction">%2$s</xliff:g> па прамой не менш за <xliff:g id="mm">%3$d</xliff:g> мм, потым адпусціце.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Дакраніцеся да экрана <xliff:g id="fingers">%1$s</xliff:g> і правядзіце <xliff:g id="first">%2$s</xliff:g> прыкладна на 2 см, потым, не адрываючы, вярніцеся проста <xliff:g id="second">%3$s</xliff:g> прыкладна на 2 см і адпусціце.</string>
+    <string name="gesture_trainer_how_hold_edge">Пастаўце адзін палец не далей чым за <xliff:g id="edge_width">%2$d</xliff:g> мм ад <xliff:g id="edge">%1$s</xliff:g> і правядзіце <xliff:g id="direction">%3$s</xliff:g> углыб экрана не менш за <xliff:g id="mm">%4$d</xliff:g> мм, потым адпусціце.</string>
+    <string name="gesture_trainer_how_hold_along">Пастаўце адзін палец не далей чым за <xliff:g id="edge_width">%2$d</xliff:g> мм ад <xliff:g id="edge">%1$s</xliff:g> і правядзіце <xliff:g id="direction">%3$s</xliff:g> уздоўж яго не менш за <xliff:g id="mm">%4$d</xliff:g> мм, потым адпусціце.</string>
+    <string name="gesture_trainer_how_hold_corner">Націсніце <xliff:g id="taps">%1$s</xliff:g> адным пальцам у <xliff:g id="corner">%2$s</xliff:g> куце экрана, не далей чым за <xliff:g id="size">%3$d</xliff:g> мм ад абодвух краёў, і хутка адпусціце.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Астатнія пальцы дакрануліся праз <xliff:g id="ms">%1$d</xliff:g> мс пасля ўтрыманага пальца, а ўтрыманы палец павінен спачатку быць на экране не менш за <xliff:g id="limit">%2$d</xliff:g> мс.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Пастаўце першы палец і крыху пачакайце, перш чым астатнія пальцы дакрануцца да экрана.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Утрыманы палец адарваўся раней, чым астатнія пальцы завяршылі жэст.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Трымайце першы палец на экране, пакуль астатнія пальцы не выканаюць увесь жэст і не адарвуцца.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Пальцаў, акрамя ўтрыманага: <xliff:g id="fingers">%1$d</xliff:g> замест <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Утрыманы палец быў у <xliff:g id="zone">%1$s</xliff:g>, а ў гэтым практыкаванні яго трэба трымаць у <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Стаўце ўтрыманы палец глыбока ўнутры паловы або чвэрці, названай у практыкаванні, далей ад сярэдзіны экрана.</string>
+    <string name="gesture_trainer_measure_hold_first">утрыманы палец на экране за <xliff:g id="ms">%1$d</xliff:g> мс да астатніх</string>
 </resources>

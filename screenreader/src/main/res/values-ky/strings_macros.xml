@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">Экрандагы тизме</string>
     <string name="macro_insert_value">Маани киргизүү</string>
     <string name="macro_value_clipboard">Алмашуу буфери</string>
+    <string name="macro_do_ask_ai">AI\'дан суроо</string>
+    <string name="macro_add_folder">Папка кошуу</string>
+    <string name="macro_folders">Папкалар</string>
+    <string name="macro_folder">Папка</string>
+    <string name="macro_no_folder">Папкасыз</string>
+    <string name="macro_delete_folder">Папканы өчүрүү</string>
+    <string name="macro_folder_menu_show_as">Менюну көрсөтүү түрү</string>
+    <string name="macro_delete_folder_confirm"><xliff:g id="name" example="Messages">%1$s</xliff:g> папкасы өчүрүлсүнбү? Анын макростору папкадан чыгарылат.</string>
+    <string name="macro_silent_stop">Табылган жок же убакыт бүттү болгондо үнсүз токтоо</string>
+    <string name="macro_folders_full">Кошулган жок: <xliff:g id="count" example="1000">%1$d</xliff:g> папка бар</string>
+    <string name="macro_folder_command">Макрос папкасы <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Макрос папкасы <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Аудио түзмөк туташканда иштетүү</string>
+    <string name="macro_on_disconnect">Аудио түзмөк ажыратылганда иштетүү</string>
+    <string name="macro_value_audio">Туташкан аудио түзмөктөр</string>
 </resources>

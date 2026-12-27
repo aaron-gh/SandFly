@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">빠른 작업 동작 선택</string>
     <string name="command_no_quick_tasks">빠른 작업 동작 없음</string>
     <string name="command_remove_quick_task">빠른 작업에서 삭제</string>
+    <string name="commands_category_item_swipes">항목에서 스와이프</string>
+    <string name="shortcut_add_macro_for_app">이 앱의 매크로 추가</string>
+    <string name="title_pref_item_gestures">항목별 동작</string>
+    <string name="title_pref_gesture_order">동작 순서</string>
+    <string name="shortcut_item_gestures_for_item">이 항목의 동작</string>
+    <string name="item_gestures_add_rule">규칙 추가</string>
+    <string name="item_gestures_applies_when">적용 조건</string>
+    <string name="item_gestures_delete_rule">규칙 삭제</string>
+    <string name="item_gestures_new_name">규칙 <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">표시 방식</string>
+    <string name="list_grid_columns_automatic">자동</string>
 </resources>

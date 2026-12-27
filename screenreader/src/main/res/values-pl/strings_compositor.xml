@@ -56,6 +56,14 @@
   <string name="value_pager_page">Strona</string>
   <string name="value_progress_bar">Pasek postępu</string>
   <string name="value_webview">Komponent WebView</string>
+  <string name="value_main_content">Treść główna</string>
+  <string name="value_navigation">Nawigacja</string>
+  <string name="value_search">Wyszukiwanie</string>
+  <string name="value_form">Formularz</string>
+  <string name="value_banner">Baner</string>
+  <string name="value_content_information">Informacje o zawartości</string>
+  <string name="value_complementary">Treść uzupełniająca</string>
+  <string name="value_article">Artykuł</string>
   <string name="value_password">hasło</string>
   <string name="value_sliding_drawer_opened">Wysuwany panel otwarty</string>
   <string name="value_options_menu_open">Opcje</string>

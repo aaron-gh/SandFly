@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Lëvizje para-mbrapa</string>
     <string name="gesture_trainer_try_gesture">Provo gjestin</string>
     <string name="gesture_trainer_advice_tap_hold">Gishtat ngrihen shumë shpejt në trokitjen e fundit. Një vlerë më e shkurtër për <xliff:g id="setting">%1$s</xliff:g> lejon një mbajtje më të shkurtër.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Gishtat trokitën në të dyja gjysmat e ekranit.</string>
+    <string name="gesture_trainer_group_hold_zones">Mbaj shtypur në një gjysmë ose çerek, pastaj gjesti</string>
+    <string name="gesture_trainer_zone_top_half">gjysmën e sipërme</string>
+    <string name="gesture_trainer_zone_bottom_half">gjysmën e poshtme</string>
+    <string name="gesture_trainer_zone_left_half">gjysmën e majtë</string>
+    <string name="gesture_trainer_zone_right_half">gjysmën e djathtë</string>
+    <string name="gesture_trainer_zone_top_left_quarter">çerekun e sipërm majtas</string>
+    <string name="gesture_trainer_zone_top_right_quarter">çerekun e sipërm djathtas</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">çerekun e poshtëm majtas</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">çerekun e poshtëm djathtas</string>
+    <string name="gesture_trainer_how_hold_start">Mbaj një gisht në ekran, larg buzëve, dhe mbaje të palëvizur. Pas të paktën <xliff:g id="ms">%1$d</xliff:g> ms, ndërsa ai mbetet i shtypur, bëj pjesën tjetër të gjestit me gishtat e tjerë.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Mbaj një gisht në <xliff:g id="zone">%1$s</xliff:g> të ekranit, larg buzëve, dhe mbaje të palëvizur. Pas të paktën <xliff:g id="ms">%2$d</xliff:g> ms, ndërsa ai mbetet i shtypur, bëj pjesën tjetër të gjestit me gishtat e tjerë.</string>
+    <string name="gesture_trainer_how_hold_end">Ngri të fundit gishtin e mbajtur.</string>
+    <string name="gesture_trainer_how_hold_swipe">Me <xliff:g id="fingers">%1$s</xliff:g>, rrëshqit <xliff:g id="direction">%2$s</xliff:g> në vijë të drejtë për të paktën <xliff:g id="mm">%3$d</xliff:g> mm, pastaj ngrije.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Me <xliff:g id="fingers">%1$s</xliff:g>, rrëshqit <xliff:g id="first">%2$s</xliff:g> rreth 2 cm, pastaj pa e ngritur kthehu drejt <xliff:g id="second">%3$s</xliff:g> rreth 2 cm dhe ngrije.</string>
+    <string name="gesture_trainer_how_hold_edge">Me një gisht, fillo jo më larg se <xliff:g id="edge_width">%2$d</xliff:g> mm nga <xliff:g id="edge">%1$s</xliff:g> dhe rrëshqit <xliff:g id="direction">%3$s</xliff:g> drejt ekranit për të paktën <xliff:g id="mm">%4$d</xliff:g> mm, pastaj ngrije.</string>
+    <string name="gesture_trainer_how_hold_along">Me një gisht, fillo jo më larg se <xliff:g id="edge_width">%2$d</xliff:g> mm nga <xliff:g id="edge">%1$s</xliff:g> dhe rrëshqit <xliff:g id="direction">%3$s</xliff:g> përgjatë saj për të paktën <xliff:g id="mm">%4$d</xliff:g> mm, pastaj ngrije.</string>
+    <string name="gesture_trainer_how_hold_corner">Trokit <xliff:g id="taps">%1$s</xliff:g> me një gisht në cepin <xliff:g id="corner">%2$s</xliff:g> të ekranit, jo më larg se <xliff:g id="size">%3$d</xliff:g> mm nga të dyja buzët, dhe ngrije shpejt.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Gishtat e tjerë ranë <xliff:g id="ms">%1$d</xliff:g> ms pas gishtit të mbajtur, dhe gishti i mbajtur duhet të jetë i shtypur të paktën <xliff:g id="limit">%2$d</xliff:g> ms më parë.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Vendos gishtin e parë dhe prit një çast para se gishtat e tjerë të prekin ekranin.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Gishti i mbajtur u ngrit para se gishtat e tjerë të përfundonin gjestin.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Mbaje gishtin e parë në ekran derisa gishtat e tjerë të kenë bërë të gjithë gjestin dhe të jenë ngritur.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Gishta përveç atij të mbajtur: <xliff:g id="fingers">%1$d</xliff:g> në vend të <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Gishti i mbajtur ishte në <xliff:g id="zone">%1$s</xliff:g>, dhe ky ushtrim e mban atë në <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Vendose gishtin e mbajtur mirë brenda gjysmës ose çerekut që përmend ushtrimi, larg mesit të ekranit.</string>
+    <string name="gesture_trainer_measure_hold_first">gishti i mbajtur ra <xliff:g id="ms">%1$d</xliff:g> ms para të tjerëve</string>
 </resources>

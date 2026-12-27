@@ -67,7 +67,7 @@ Selecciona un script y, luego:
 
 Para subir un script, abre su página en **Scripts** y selecciona **Subir al directorio de SandFly**. Las subidas necesitan una cuenta de SandFly; si no accediste a ninguna, SandFly te pide que accedas primero. Consulta [](#sandfly-account).
 
-Antes de cada subida, SandFly muestra un mensaje sobre el derecho de distribución. Solo sube contenido que creaste o que tienes permiso para compartir. Para subirlo, selecciona **Aceptar y subir**.
+Antes de cada subida, SandFly muestra un mensaje sobre el derecho de distribución. Solo sube contenido que creaste o que tienes permiso para compartir. Para subirlo, selecciona **Aceptar y subir**. Una subida con archivos que SandFly tiene registrados como no pertenecientes a quien sube, como los sonidos de otro lector de pantalla, se rechaza, y se añade una advertencia a la cuenta.
 
 Un script se identifica por el `id` de su manifiesto. La primera cuenta que sube un `id` es su dueña; solo esa cuenta puede subir versiones más recientes. Cada subida necesita un `version` mayor que el de las versiones anteriores. Se rechazan las subidas iguales a un script que ya está en el directorio, aunque tengan otro `id` u otro nombre.
 

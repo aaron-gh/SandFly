@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Бързи движения напред-назад</string>
     <string name="gesture_trainer_try_gesture">Изпробване на жеста</string>
     <string name="gesture_trainer_advice_tap_hold">Пръстите се вдигат твърде рано при последното докосване. По-малка стойност за „<xliff:g id="setting">%1$s</xliff:g>“ позволява по-кратко задържане.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Пръстите докоснаха и двете половини на екрана.</string>
+    <string name="gesture_trainer_group_hold_zones">Задържане в половина или четвърт, след това жест</string>
+    <string name="gesture_trainer_zone_top_half">горната половина</string>
+    <string name="gesture_trainer_zone_bottom_half">долната половина</string>
+    <string name="gesture_trainer_zone_left_half">лявата половина</string>
+    <string name="gesture_trainer_zone_right_half">дясната половина</string>
+    <string name="gesture_trainer_zone_top_left_quarter">горната лява четвърт</string>
+    <string name="gesture_trainer_zone_top_right_quarter">горната дясна четвърт</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">долната лява четвърт</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">долната дясна четвърт</string>
+    <string name="gesture_trainer_how_hold_start">Задръжте един пръст на екрана, далеч от ръбовете, и го дръжте неподвижен. След поне <xliff:g id="ms">%1$d</xliff:g> мс, докато той остава на екрана, направете останалата част от жеста с други пръсти.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Задръжте един пръст в <xliff:g id="zone">%1$s</xliff:g> на екрана, далеч от ръбовете, и го дръжте неподвижен. След поне <xliff:g id="ms">%2$d</xliff:g> мс, докато той остава на екрана, направете останалата част от жеста с други пръсти.</string>
+    <string name="gesture_trainer_how_hold_end">Вдигнете задържания пръст последен.</string>
+    <string name="gesture_trainer_how_hold_swipe">С <xliff:g id="fingers">%1$s</xliff:g> плъзнете <xliff:g id="direction">%2$s</xliff:g> по права линия поне <xliff:g id="mm">%3$d</xliff:g> мм, след това вдигнете.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">С <xliff:g id="fingers">%1$s</xliff:g> плъзнете <xliff:g id="first">%2$s</xliff:g> на около 2 см, след това без вдигане се върнете право <xliff:g id="second">%3$s</xliff:g> на около 2 см и вдигнете.</string>
+    <string name="gesture_trainer_how_hold_edge">С един пръст започнете най-много на <xliff:g id="edge_width">%2$d</xliff:g> мм от <xliff:g id="edge">%1$s</xliff:g> и плъзнете <xliff:g id="direction">%3$s</xliff:g> навътре в екрана поне <xliff:g id="mm">%4$d</xliff:g> мм, след това вдигнете.</string>
+    <string name="gesture_trainer_how_hold_along">С един пръст започнете най-много на <xliff:g id="edge_width">%2$d</xliff:g> мм от <xliff:g id="edge">%1$s</xliff:g> и плъзнете <xliff:g id="direction">%3$s</xliff:g> по него поне <xliff:g id="mm">%4$d</xliff:g> мм, след това вдигнете.</string>
+    <string name="gesture_trainer_how_hold_corner">Докоснете <xliff:g id="taps">%1$s</xliff:g> с един пръст в <xliff:g id="corner">%2$s</xliff:g> ъгъл на екрана, не повече от <xliff:g id="size">%3$d</xliff:g> мм от двата ръба, и вдигнете бързо.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Другите пръсти докоснаха екрана <xliff:g id="ms">%1$d</xliff:g> мс след задържания пръст, а задържаният пръст трябва първо да е на екрана поне <xliff:g id="limit">%2$d</xliff:g> мс.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Поставете първия пръст и изчакайте малко, преди другите пръсти да докоснат екрана.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Задържаният пръст се вдигна, преди другите пръсти да завършат жеста.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Дръжте първия пръст на екрана, докато другите пръсти направят целия жест и се вдигнат.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Пръсти освен задържания: <xliff:g id="fingers">%1$d</xliff:g> вместо <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Задържаният пръст беше в <xliff:g id="zone">%1$s</xliff:g>, а в това упражнение той се задържа в <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Поставете задържания пръст добре навътре в половината или четвъртта, която упражнението посочва, далеч от средата на екрана.</string>
+    <string name="gesture_trainer_measure_hold_first">задържаният пръст е поставен <xliff:g id="ms">%1$d</xliff:g> мс преди другите</string>
 </resources>

@@ -240,4 +240,19 @@
     <string name="macro_list_on_screen">Lista na ekranu</string>
     <string name="macro_insert_value">Umetni vrijednost</string>
     <string name="macro_value_clipboard">Međuspremnik</string>
+    <string name="macro_do_ask_ai">Pitaj AI</string>
+    <string name="macro_add_folder">Dodaj folder</string>
+    <string name="macro_folders">Folderi</string>
+    <string name="macro_folder">Folder</string>
+    <string name="macro_no_folder">Bez foldera</string>
+    <string name="macro_delete_folder">Izbriši folder</string>
+    <string name="macro_folder_menu_show_as">Prikaži meni kao</string>
+    <string name="macro_delete_folder_confirm">Izbrisati folder <xliff:g id="name" example="Messages">%1$s</xliff:g>? Njegovi makroi se premještaju iz njega.</string>
+    <string name="macro_silent_stop">Zaustavi bez obavijesti pri „Nije pronađeno“ ili „Isteklo vrijeme“</string>
+    <string name="macro_folders_full">Nije dodano: postoji <xliff:g id="count" example="1000">%1$d</xliff:g> foldera</string>
+    <string name="macro_folder_command">Folder makroa <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Folder makroa <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Pokreni kada se poveže audio uređaj</string>
+    <string name="macro_on_disconnect">Pokreni kada se audio uređaj odvoji</string>
+    <string name="macro_value_audio">Povezani audio uređaji</string>
 </resources>

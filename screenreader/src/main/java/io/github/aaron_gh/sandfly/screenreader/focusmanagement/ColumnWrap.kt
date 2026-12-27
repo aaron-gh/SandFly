@@ -17,11 +17,8 @@
 package io.github.aaron_gh.sandfly.screenreader.focusmanagement
 
 import android.graphics.Rect
-import android.os.SystemClock
-import android.view.accessibility.AccessibilityEvent
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 
 /**
  * Finds when moving to the next or previous item leaves the row of items the focus is in: forward
@@ -43,14 +40,6 @@ object ColumnWrap {
    * the first to the last.
    */
   const val WRAP = 4
-
-  /** How long a web page has to move focus after being asked to, in milliseconds. */
-  private const val WEB_FOCUS_TIMEOUT_MS = 1000L
-
-  private var webPivot: AccessibilityNodeInfoCompat? = null
-  private var webForward = false
-  private var webRtl = false
-  private var webRequestTime = 0L
 
   /** The sound of [wrap], or 0 for [NONE]. */
   @JvmStatic
@@ -97,32 +86,6 @@ object ColumnWrap {
   @JvmStatic
   fun leavesRow(from: Rect, to: Rect, forward: Boolean): Boolean =
     if (forward) to.centerY() >= from.bottom else to.centerY() <= from.top
-
-  /**
-   * Remembers that a web page was asked to move focus [forward] or back from [pivot], so that the
-   * focus event that follows can be compared with it by [takeWebFocus].
-   */
-  @JvmStatic
-  fun expectWebFocus(pivot: AccessibilityNodeInfoCompat, forward: Boolean, rtl: Boolean) {
-    webPivot = pivot
-    webForward = forward
-    webRtl = rtl
-    webRequestTime = SystemClock.uptimeMillis()
-  }
-
-  /**
-   * Whether the focus [event], the first after [expectWebFocus], went to another row of a grid.
-   * Any focus event ends the wait.
-   */
-  @JvmStatic
-  fun takeWebFocus(event: AccessibilityEvent): Int {
-    val pivot = webPivot ?: return NONE
-    webPivot = null
-    if (SystemClock.uptimeMillis() - webRequestTime > WEB_FOCUS_TIMEOUT_MS) {
-      return NONE
-    }
-    return detect(pivot, AccessibilityNodeInfoUtils.toCompat(event.source), webForward, webRtl)
-  }
 
   private fun bounds(node: AccessibilityNodeInfoCompat): Rect =
     Rect().also { node.getBoundsInScreen(it) }

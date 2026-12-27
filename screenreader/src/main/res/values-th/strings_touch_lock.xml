@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">ไม่มี</string>
     <string name="value_locked_touch_sound">เสียง</string>
     <string name="value_locked_touch_vibration">การสั่น</string>
+    <string name="value_lock_touch_proximity_in_call">ขณะที่มีสิ่งปิดพร็อกซิมิตีเซ็นเซอร์ระหว่างการโทร</string>
 </resources>

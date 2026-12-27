@@ -14,7 +14,7 @@ El grupo **Elementos** establece lo que SandFly dice sobre cada elemento:
 - **Enunciar el tipo de elemento**: dice el tipo de un elemento, como "Botón" o "Casilla de verificación". Activada de forma predeterminada.
 - **Decir el tipo de elemento sin pausa**: une el nombre y el tipo de un elemento con un espacio en lugar de una pausa. Desactivada de forma predeterminada.
 - **Tipos de elementos que se enuncian**: los tipos que dice **Enunciar el tipo de elemento**, como **Botón**, **Vínculo**, **Encabezado** y **Pestaña**. El tipo de un elemento cuyo tipo está desmarcado no se dice; su nombre, su estado y su sugerencia de uso sí. **Otros tipos** es para los tipos que las apps les dan a los elementos y que no están en la lista. Todos los tipos están marcados de forma predeterminada. Disponible mientras **Enunciar el tipo de elemento** está activada.
-- **Acciones disponibles**: para un elemento con acciones de su app, como Responder en un mensaje de chat: **Reproducir sonido al enfocar**, el valor predeterminado, **Reproducir sonido después de la voz**, **Voz** o **Desactivado**. **Voz** dice "Acciones disponibles" después del elemento, sin el sonido. Funciona con **Leer sugerencias de uso** activada o desactivada; con las sugerencias de uso activadas, la sugerencia solo indica entonces el gesto que muestra las acciones, como "Usa Presionar con 2 dedos para ver las acciones". Consulta [](#sound-actions-available).
+- **Acciones disponibles**: para un elemento con acciones de su app, como Responder en un mensaje de chat: **Reproducir sonido al enfocar**, el valor predeterminado, **Reproducir sonido después de la voz**, **Voz** o **Desactivado**. **Voz** dice "Acciones disponibles" después del elemento, sin el sonido. Con **Reproducir sonido al enfocar** o **Reproducir sonido después de la voz**, "Acciones disponibles" también se dice cuando el sonido no se reproduce: con **Respuesta de sonido** desactivada, con el sonido desactivado en **Sonidos y vibraciones individuales** o cuando el tema de sonido no tiene un archivo para él. Funciona con **Leer sugerencias de uso** activada o desactivada; con las sugerencias de uso activadas, la sugerencia solo indica entonces el gesto que muestra las acciones, como "Usa Presionar con 2 dedos para ver las acciones". Consulta [](#sound-actions-available).
 - **Decir el punto de inserción**: dice dónde está el cursor cuando un campo de texto recibe el foco de entrada o se activa: "Punto de inserción al principio", "Punto de inserción al final" o "Punto de inserción antes de" la palabra o el carácter siguiente. En un campo de contraseña, en su lugar se dice el número de carácter, como "Punto de inserción en el carácter 3 de 8". Desactivada de forma predeterminada.
 - **Decir información de listas**: dice las posiciones y los detalles de las listas. Activada de forma predeterminada.
 - **Decir información de cuadrículas y tablas**: dice las filas y las columnas de las cuadrículas, las tablas y los paginadores organizados en filas y columnas, como una carpeta en una pantalla principal. Activada de forma predeterminada. Las opciones de **Tablas** solo se aplican mientras está activada. Consulta [](#verbosity-tables).
@@ -113,6 +113,8 @@ El grupo **Anuncios** establece lo que SandFly dice cuando algo cambia:
 - **Incluir los segundos al encenderse la pantalla**: con **Incluir los segundos en la hora** activada, incluye los segundos en la hora que se dice cuando se enciende la pantalla. Activada de forma predeterminada.
 - **Lectura del estado**: los elementos del comando **Leer estado**. Consulta [](#verbosity-status-readout).
 
+Con **Reproducir sonido**, el anuncio también se dice cuando su sonido no se reproduce: con **Respuesta de sonido** desactivada, con el sonido desactivado en **Sonidos y vibraciones individuales** o cuando el tema de sonido no tiene un archivo para él.
+
 En **Pronunciar la fecha y la hora actuales**, las opciones del comando con ese nombre:
 
 - **Texto antes de la hora** y **Texto después de la hora**: texto que SandFly dice antes y después de la hora y la fecha, como "Son las". Vacías de forma predeterminada.
@@ -134,6 +136,8 @@ En **Pronunciar la fecha y la hora actuales**, las opciones del comando con ese 
 - **Red móvil**: operador, tipo de red e intensidad de la señal. Desactivada de forma predeterminada.
 - **Timbre y No interrumpir**: solo cuando el timbre no está configurado para sonar o No interrumpir está activado. Desactivada de forma predeterminada.
 - **Modo avión**: solo cuando el modo avión está activado. Desactivada de forma predeterminada.
+
+Con **Reproducir sonido** en **Pantalla apagada** o **Dispositivo desbloqueado**, "Pantalla apagada" o "Se desbloqueó el dispositivo" también se dice cuando el sonido no se reproduce: con **Respuesta de sonido** desactivada, con el sonido desactivado en **Sonidos y vibraciones individuales** o cuando el tema de sonido no tiene un archivo para él.
 
 **Enunciar durante la reproducción de contenido multimedia**, encima de los grupos, lee los anuncios de apagado de la pantalla y de desbloqueo mientras se reproduce contenido multimedia. Desactivada de forma predeterminada. El anuncio de encendido de la pantalla siempre se lee durante la reproducción de contenido multimedia.
 

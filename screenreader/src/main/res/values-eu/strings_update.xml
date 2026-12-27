@@ -20,4 +20,5 @@
     <string name="update_ready_title">SandFly-en eguneratzea deskargatu da</string>
     <string name="update_ready_text">Sakatu instalatzeko.</string>
     <string name="update_download_failed">Ezin izan da eguneratzea deskargatu</string>
+    <string name="title_pref_auto_install_updates">Instalatu eguneratzeak automatikoki</string>
 </resources>

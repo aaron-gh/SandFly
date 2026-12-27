@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Επόμενη επικεφαλίδα 5</string>
   <string name="shortcut_previous_heading_6">Προηγούμενη επικεφαλίδα 6</string>
   <string name="shortcut_next_heading_6">Επόμενη επικεφαλίδα 6</string>
+    <string name="shortcut_text_start">Αρχή κειμένου</string>
+    <string name="shortcut_text_end">Τέλος κειμένου</string>
 </resources>

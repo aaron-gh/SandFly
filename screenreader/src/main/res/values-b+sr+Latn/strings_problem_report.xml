@@ -83,4 +83,10 @@
     <string name="report_notification_reply">Odgovor na <xliff:g id="title" example="Focus skips a row">%1$s</xliff:g></string>
     <string name="report_notification_status"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>: <xliff:g id="status" example="Closed, completed">%2$s</xliff:g></string>
     <string name="title_pref_privacy_policy">Politika privatnosti</string>
+    <string name="title_pref_share_log">Deli evidenciju</string>
+    <string name="share_log_note">Evidencija može da sadrži tekst sa ekrana i uneti tekst.</string>
+    <string name="share_log_preparing">Priprema evidencije</string>
+    <string name="share_log_failed">Evidencija nije podeljena.</string>
+    <string name="problem_report_missing_title">Unesite naslov.</string>
+    <string name="problem_report_missing_description">Unesite opis.</string>
 </resources>

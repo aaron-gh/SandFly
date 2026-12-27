@@ -14,8 +14,11 @@ Một số tính năng cần quyền truy cập thông báo cho SandFly. Bạn c
 - Dừng đọc một thông báo khi thông báo bị loại bỏ hoặc bị xoá.
 - Tổng hợp các thông báo trong ngăn thông báo.
 - Danh sách thông báo của SandFly.
-- Kết thúc cuộc gọi đang diễn ra của một ứng dụng, chẳng hạn như WhatsApp, bằng **Kết thúc cuộc gọi**. Xem [](#commands-calls).
-- Đọc lặp lại người gọi trong cuộc gọi của một ứng dụng bằng **Độ chi tiết** > **Thông báo người gọi**. Xem [](#verbosity-announcements).
+- Kết thúc cuộc gọi đang diễn ra của một ứng dụng, chẳng hạn như WhatsApp, bằng **Kết thúc cuộc gọi** hoặc **Thao tác phụ**. Xem [](#commands-calls).
+- Đọc lặp lại người gọi trong cuộc gọi của một ứng dụng bằng **Độ chi tiết** > **Thông báo người gọi**, và đọc người gọi của cuộc gọi điện thoại khi điện thoại bị khoá nếu ứng dụng điện thoại ẩn người gọi với trình đọc màn hình. Xem [](#verbosity-announcements).
+- **Đọc thông báo trên màn hình khoá khi màn hình bật**. Xem [](#notifications-summary).
+- **Số lượng thông báo**, được đọc khi màn hình bật. Xem [](#verbosity-screen-on-off).
+- **Tua lại** và **Tua đi** trong hầu hết ứng dụng. Khi không có quyền truy cập thông báo, các lệnh này gửi phím nội dung nghe nhìn tua lại hoặc tua đi, nhưng ít ứng dụng nhận phím này.
 
 Để cấp quyền truy cập thông báo, chọn **Bật quyền truy cập thông báo** trên màn hình **Thời điểm đọc**, **Dừng đọc** hoặc **Tổng hợp và thời gian**, rồi bật SandFly trong danh sách. Mục này chỉ hiện khi SandFly chưa có quyền truy cập thông báo. SandFly chỉ kết nối với thông báo trong khi SandFly đang bật.
 
@@ -209,6 +212,7 @@ Tất cả, trừ **Chế độ bỏ túi** và **Kể cả khi loại bỏ trê
 - **Bật quyền truy cập thông báo**: bản tổng hợp cần quyền này. Chỉ hiện khi SandFly chưa có quyền truy cập thông báo.
 - **Đọc thông báo ngay**: đọc các thông báo trong ngăn thông báo. Cần SandFly đang bật.
 - **Đọc thông báo hằng ngày**: đọc thông báo mỗi ngày vào **Thời gian**, mặc định là 08:00.
+- **Đọc thông báo trên màn hình khoá khi màn hình bật**: khi màn hình bật trong lúc điện thoại bị khoá, đọc một lần các thông báo mà màn hình khoá hiển thị, theo thứ tự của ngăn thông báo, sau thông báo khi màn hình bật. Mỗi thông báo được đọc theo thứ tự ứng dụng, tiêu đề và văn bản. Thông báo liên tục bị bỏ qua, và **Ứng dụng**, **Từ và nội dung thay thế**, **Loại thông báo** và **Quy tắc** đều áp dụng. Chỉ đọc những gì chế độ cài đặt màn hình khoá của Android hiển thị: không đọc gì khi màn hình khoá không hiển thị thông báo, không đọc thông báo im lặng khi màn hình khoá ẩn chúng, và chỉ đọc ứng dụng của thông báo bị ẩn nội dung, theo **Nội dung đọc cho thông báo riêng tư**. Không đọc gì khi không có thông báo hoặc khi điện thoại được mở khoá trước. Chạm, cử chỉ, mở khoá điện thoại hoặc tắt màn hình sẽ dừng việc đọc. Tắt theo mặc định.
 - **Thông báo mới nhất trước**: đọc thông báo mới nhất trước. Tắt theo mặc định.
 - **Tên của bạn**: tên dùng trong lời chào ở đầu, chẳng hạn như “Chào buổi sáng. Sam.”
 - **Khoảng dừng giữa các thông báo**: từ **Tắt** (mặc định) đến 5 giây.
@@ -221,6 +225,7 @@ Trong **Thông báo giờ**:
 - **Bật Chuông báo và lời nhắc**: mở chế độ cài đặt Android cho phép SandFly đọc giờ đúng thời điểm. Nếu không có chế độ này, Android có thể làm chậm thông báo giờ. Chỉ hiện khi **Đọc giờ sau mỗi** không phải **Tắt** và chế độ cài đặt đó đang tắt. SandFly cũng mở chế độ cài đặt Android này khi bạn chọn một khoảng thời gian cho **Đọc giờ sau mỗi** hoặc bật **Đọc thông báo hằng ngày**, trừ khi chế độ này đã bật.
 - **Định dạng thời gian**: nội dung SandFly đọc, với các phần giữ chỗ `{time}`, `{date}` và `{battery}` (tỷ lệ phần trăm pin). Mặc định là “Bây giờ là {time}”.
 - **Giọng nói**: **Giọng nói cho thông báo** (mặc định), **Giọng nói của SandFly** hoặc một hồ sơ giọng nói.
+- **Giờ yên lặng**: không đọc giờ theo khoảng thời gian từ **Bắt đầu** đến **Kết thúc**, mặc định là 22:00 và 07:00. **Kết thúc** có thể sớm hơn **Bắt đầu**, cho khoảng thời gian qua nửa đêm. Giờ vẫn được đọc vào lúc **Kết thúc**. Các lệnh đọc giờ không bị ảnh hưởng. Tắt theo mặc định.
 
 Bản tổng hợp được đọc bằng giọng đọc thông báo.
 
@@ -231,7 +236,7 @@ Bản tổng hợp được đọc bằng giọng đọc thông báo.
 **Thông báo** > **Nhật ký** liệt kê 100 thông báo gần nhất đã đến kể từ khi SandFly khởi động, kèm thời gian đến của mỗi thông báo, thông báo đã được đọc hay chưa, lý do không đọc (chẳng hạn như “Không đọc: chế độ Không làm phiền”) và nội dung SandFly đã đọc. Nhật ký chỉ được lưu trong bộ nhớ.
 
 - **Lưu nhật ký**: bật theo mặc định.
-- **Xoá nhật ký**
+- **Xoá nhật ký**: xoá mọi thông báo trong nhật ký, sau khi bạn xác nhận nếu có nhiều hơn một thông báo.
 
 Chọn một thông báo để dùng các thao tác sau, hiện kèm tên ứng dụng của thông báo, chẳng hạn như Chat:
 
@@ -240,6 +245,8 @@ Chọn một thông báo để dùng các thao tác sau, hiện kèm tên ứng 
 - **Đọc thông báo của Chat trước**: đặt ứng dụng thành **Đọc trước**.
 - **Không đọc thông báo như thế này**: thêm vào **Không đọc thông báo có** một biểu thức chính quy khớp với các thông báo giống thông báo này.
 - **Sao chép**: sao chép tiêu đề và văn bản của thông báo.
+
+Để mở nhật ký từ phần cài đặt nhanh của hệ thống, thêm ô **Nhật ký thông báo**. Khi điện thoại bị khoá, ô này mở nhật ký sau khi bạn mở khoá.
 
 ### Kiểm tra chế độ cài đặt {#notifications-test}
 
@@ -278,7 +285,15 @@ Chế độ cài đặt cho danh sách:
 
 - **Liệt kê thông báo mới nhất trước, không nhóm**: mỗi thông báo là một mục riêng, mới nhất trước, đọc theo thứ tự ứng dụng, thời gian, tiêu đề và văn bản. Tắt theo mặc định.
 - **Không đưa trình phát nội dung nghe nhìn vào danh sách thông báo**: bỏ qua thông báo của trình phát nội dung nghe nhìn. Số thông báo được đọc khi màn hình bật cũng không tính các thông báo này. Tắt theo mặc định.
-- **Chi tiết thông báo**: những phần của thông báo mà danh sách đọc, và thứ tự đọc: **Tiêu đề**, **Văn bản**, **Tên ứng dụng**, **Thời gian** và **Đang phát hoặc tạm dừng**. Mỗi phần là một hộp đánh dấu, tất cả đều được đánh dấu theo mặc định, và có các thao tác **Di chuyển lên** và **Di chuyển xuống**.
+- **Chi tiết thông báo**: những phần của thông báo mà danh sách đọc, và thứ tự đọc: **Tiêu đề**, **Văn bản**, **Tên ứng dụng**, **Thời gian** và **Đang phát hoặc tạm dừng**. Mỗi phần là một hộp đánh dấu, tất cả đều được đánh dấu theo mặc định, và có các thao tác **Di chuyển lên**, **Di chuyển xuống**, **Di chuyển lên đầu**, **Di chuyển xuống cuối** và **Di chuyển lên trước…**.
+
+#### Nội dung thông báo nhạy cảm {#notifications-sensitive}
+
+Từ Android 15, Android ẩn văn bản của các thông báo mà Android coi là nhạy cảm, chẳng hạn như thông báo có mã đăng nhập, với các ứng dụng có quyền truy cập thông báo. Một thông báo như vậy có tiêu đề là tên ứng dụng và văn bản cho biết nội dung thông báo nhạy cảm đã bị ẩn.
+
+SandFly liệt kê toàn bộ văn bản của các thông báo này từ những gì Android báo cho trình đọc màn hình khi thông báo đến. Cách này không dùng được cho thông báo đã đến khi điện thoại bị khoá hoặc khi SandFly tắt.
+
+**Thông báo** > **Hiện nội dung thông báo nhạy cảm** cho phép SandFly nhận toàn bộ văn bản của mọi thông báo. Bật chế độ cài đặt này sẽ cấp quyền app op qua Shizuku; xem [](#updates-shizuku). Khi không có Shizuku, chạy lệnh mà chế độ cài đặt hiển thị bằng adb, rồi mở lại phần cài đặt **Thông báo**; trình đơn thao tác của chế độ cài đặt có **Sao chép lệnh**. Chế độ cài đặt này bật khi Android cho phép và không thể tắt trong SandFly. Chế độ cài đặt này không hiện trước Android 15.
 
 ### Thông báo mà Android không thông báo {#notifications-not-announced}
 

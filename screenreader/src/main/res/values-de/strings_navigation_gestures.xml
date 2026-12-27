@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Nächste Überschrift der Ebene 5</string>
   <string name="shortcut_previous_heading_6">Vorherige Überschrift der Ebene 6</string>
   <string name="shortcut_next_heading_6">Nächste Überschrift der Ebene 6</string>
+    <string name="shortcut_text_start">Textanfang</string>
+    <string name="shortcut_text_end">Textende</string>
 </resources>

@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Нищо</string>
     <string name="value_locked_touch_sound">Звук</string>
     <string name="value_locked_touch_vibration">Вибриране</string>
+    <string name="value_lock_touch_proximity_in_call">Докато сензорът за близост е закрит по време на разговор</string>
 </resources>

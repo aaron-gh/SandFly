@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Næsta fyrirsögn 5</string>
   <string name="shortcut_previous_heading_6">Fyrri fyrirsögn 6</string>
   <string name="shortcut_next_heading_6">Næsta fyrirsögn 6</string>
+    <string name="shortcut_text_start">Upphaf texta</string>
+    <string name="shortcut_text_end">Endir texta</string>
 </resources>

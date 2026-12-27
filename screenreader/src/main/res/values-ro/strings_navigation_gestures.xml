@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Următorul titlu 5</string>
   <string name="shortcut_previous_heading_6">Titlul 6 anterior</string>
   <string name="shortcut_next_heading_6">Următorul titlu 6</string>
+    <string name="shortcut_text_start">Începutul textului</string>
+    <string name="shortcut_text_end">Sfârșitul textului</string>
 </resources>

@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Titulli tjetër i nivelit 5</string>
   <string name="shortcut_previous_heading_6">Titulli i mëparshëm i nivelit 6</string>
   <string name="shortcut_next_heading_6">Titulli tjetër i nivelit 6</string>
+    <string name="shortcut_text_start">Fillimi i tekstit</string>
+    <string name="shortcut_text_end">Fundi i tekstit</string>
 </resources>

@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Skropgebare</string>
     <string name="gesture_trainer_try_gesture">Probeer gebaar</string>
     <string name="gesture_trainer_advice_tap_hold">Die vingers lig te gou by die laaste tik. ’n Korter <xliff:g id="setting">%1$s</xliff:g> laat ’n korter hou toe.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Die vingers het in albei helftes van die skerm getik.</string>
+    <string name="gesture_trainer_group_hold_zones">Hou in ’n helfte of kwart, dan gebaar</string>
+    <string name="gesture_trainer_zone_top_half">boonste helfte</string>
+    <string name="gesture_trainer_zone_bottom_half">onderste helfte</string>
+    <string name="gesture_trainer_zone_left_half">linkerhelfte</string>
+    <string name="gesture_trainer_zone_right_half">regterhelfte</string>
+    <string name="gesture_trainer_zone_top_left_quarter">linkerbokwart</string>
+    <string name="gesture_trainer_zone_top_right_quarter">regterbokwart</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">linkeronderkwart</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">regteronderkwart</string>
+    <string name="gesture_trainer_how_hold_start">Hou een vinger op die skerm, weg van die rande af, en hou dit stil. Ná minstens <xliff:g id="ms">%1$d</xliff:g> ms, terwyl dit bly lê, maak die res van die gebaar met ander vingers.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Hou een vinger in die <xliff:g id="zone">%1$s</xliff:g> van die skerm, weg van die rande af, en hou dit stil. Ná minstens <xliff:g id="ms">%2$d</xliff:g> ms, terwyl dit bly lê, maak die res van die gebaar met ander vingers.</string>
+    <string name="gesture_trainer_how_hold_end">Lig die gehoue vinger laaste op.</string>
+    <string name="gesture_trainer_how_hold_swipe">Skuif met <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="direction">%2$s</xliff:g> in ’n reguit lyn vir minstens <xliff:g id="mm">%3$d</xliff:g> mm, en lig dan op.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Skuif met <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="first">%2$s</xliff:g> vir sowat 2 cm, gaan dan sonder om op te lig reguit terug <xliff:g id="second">%3$s</xliff:g> vir sowat 2 cm, en lig op.</string>
+    <string name="gesture_trainer_how_hold_edge">Begin met een vinger hoogstens <xliff:g id="edge_width">%2$d</xliff:g> mm van <xliff:g id="edge">%1$s</xliff:g> af en skuif <xliff:g id="direction">%3$s</xliff:g> die skerm in vir minstens <xliff:g id="mm">%4$d</xliff:g> mm, en lig dan op.</string>
+    <string name="gesture_trainer_how_hold_along">Begin met een vinger hoogstens <xliff:g id="edge_width">%2$d</xliff:g> mm van <xliff:g id="edge">%1$s</xliff:g> af en skuif <xliff:g id="direction">%3$s</xliff:g> daarlangs vir minstens <xliff:g id="mm">%4$d</xliff:g> mm, en lig dan op.</string>
+    <string name="gesture_trainer_how_hold_corner">Tik <xliff:g id="taps">%1$s</xliff:g> met een vinger in die hoek <xliff:g id="corner">%2$s</xliff:g> van die skerm, hoogstens <xliff:g id="size">%3$d</xliff:g> mm van albei rande af, en lig vinnig op.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Die ander vingers het <xliff:g id="ms">%1$d</xliff:g> ms ná die gehoue vinger geland, en die gehoue vinger moet eers minstens <xliff:g id="limit">%2$d</xliff:g> ms neer wees.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Sit die eerste vinger neer en wag ’n oomblik voordat die ander vingers die skerm aanraak.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Die gehoue vinger is opgelig voordat die ander vingers die gebaar voltooi het.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Hou die eerste vinger op die skerm totdat die ander vingers die hele gebaar gemaak het en opgelig is.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Vingers behalwe die gehoue een: <xliff:g id="fingers">%1$d</xliff:g> in plaas van <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Die gehoue vinger was in die <xliff:g id="zone">%1$s</xliff:g>, en hierdie oefening hou dit in die <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Sit die gehoue vinger goed binne die helfte of kwart wat die oefening noem, weg van die middel van die skerm.</string>
+    <string name="gesture_trainer_measure_hold_first">gehoue vinger <xliff:g id="ms">%1$d</xliff:g> ms voor die ander neer</string>
 </resources>

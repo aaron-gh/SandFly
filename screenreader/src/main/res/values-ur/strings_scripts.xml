@@ -187,4 +187,5 @@
     <string name="script_permission_files">مشترکہ اسٹوریج میں فائلیں پڑھیں، تبدیل کریں اور حذف کریں</string>
     <string name="script_files_access">اس اسکرپٹ کو SandFly کے لیے “تمام فائلوں تک رسائی” درکار ہے۔</string>
     <string name="script_files_access_java">Java کوڈ چلانے والے اسکرپٹس کو بھی یہ رسائی ملتی ہے: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">خصوصیات</string>
 </resources>

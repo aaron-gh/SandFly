@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">விரைவுப் பணிகள் சைகையைத் தேர்ந்தெடு</string>
     <string name="command_no_quick_tasks">விரைவுப் பணிகள் சைகைகள் இல்லை</string>
     <string name="command_remove_quick_task">விரைவுப் பணிகளிலிருந்து அகற்று</string>
+    <string name="commands_category_item_swipes">உருப்படியில் ஸ்வைப்கள்</string>
+    <string name="shortcut_add_macro_for_app">இந்த ஆப்ஸுக்கு மேக்ரோவைச் சேர்</string>
+    <string name="title_pref_item_gestures">உருப்படிகளில் சைகைகள்</string>
+    <string name="title_pref_gesture_order">சைகை வரிசை</string>
+    <string name="shortcut_item_gestures_for_item">இந்த உருப்படிக்கான சைகைகள்</string>
+    <string name="item_gestures_add_rule">விதியைச் சேர்</string>
+    <string name="item_gestures_applies_when">எப்போது பொருந்தும்</string>
+    <string name="item_gestures_delete_rule">விதியை நீக்கு</string>
+    <string name="item_gestures_new_name">விதி <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">இவ்வாறு காட்டு</string>
+    <string name="list_grid_columns_automatic">தானியங்கி</string>
 </resources>

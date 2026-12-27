@@ -76,4 +76,6 @@
     <string name="on_device_ai_stopped">%1$s se zastavil, pravděpodobně proto, že telefonu došla paměť. V nastavení AI v zařízení zvolte menší model.</string>
     <string name="on_device_ai_notification_paused">Android stahování pozastavil. Pro pokračování otevřete nastavení.</string>
     <string name="on_device_ai_error_time_limit">Android stahování pozastavil po několika hodinách na pozadí. Klepnutím budete pokračovat od místa, kde se zastavilo.</string>
+    <string name="on_device_ai_timed_out">%1$s neodpověděl včas. Zkuste to znovu nebo v nastavení AI v zařízení nastavte delší Časový limit odpovědí.</string>
+    <string name="on_device_ai_still_stopping">Model v zařízení ještě zastavuje předchozí odpověď. Zkuste to znovu za chvíli.</string>
 </resources>

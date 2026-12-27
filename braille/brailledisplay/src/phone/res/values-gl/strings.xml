@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Mostrar sempre esta mensaxe cando estean dispoñibles os subtítulos</string>
   <string name="bd_usb_connect_dialog_title">A liña braille está conectada ao porto USB</string>
   <string name="bd_usb_connect_dialog_message">A batería do dispositivo (%s) está cargando a liña braille.\n\nSe precisas cambiar á conexión Bluetooth, desconecta o USB ou o concentrador USB e vai a Configuración de SandFly &gt; Liña braille.</string>
-  <string name="bd_device">teléfono</string>
+  <string name="bd_device_phone">teléfono</string>
+  <string name="bd_device_tablet">tableta</string>
   <string name="bd_battery_low_dialog_title">O dispositivo (%s) ten pouca batería</string>
   <string name="bd_battery_low_dialog_message">A batería do dispositivo (%s) está cargando a liña braille.\n\nPara aforrar batería, sigue estes pasos:\n\n
     1. Vai á configuración da liña braille\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Braille en pantalla desactivado</string>
     <string name="pref_secondary_output_code_title">Táboa braille secundaria</string>
     <string name="pref_secondary_output_code_none">Ningunha</string>
+    <string name="bd_preference_key_learning_mode_title">Practicar os comandos da liña braille</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Aprende os comandos dispoñibles na túa liña braille</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Conecta unha liña braille para aprender os comandos</string>
+    <string name="bd_learning_mode_instructions">Preme unha tecla da liña braille para coñecer a súa función. Preme Control + W ou Escape para saír.</string>
+    <string name="bd_learning_mode_outro_message">Saíndo do modo de aprendizaxe</string>
+    <string name="bd_learning_mode_no_display_found">Non se atopou ningunha liña braille; saíndo do modo de aprendizaxe. Conecta unha liña braille e inicia de novo o modo de aprendizaxe.</string>
+    <string name="display_access_channel">Aplicacións que usan a liña braille</string>
+    <string name="display_access_ask_title">Queres permitir que <xliff:g id="app" example="LinDeck">%1$s</xliff:g> use a túa liña braille?</string>
+    <string name="display_access_ask_text">SandFly mantén a liña braille ata que o permitas.</string>
+    <string name="display_access_warning">Mentres <xliff:g id="app" example="LinDeck">%1$s</xliff:g> usa a liña braille, recibe todas as teclas premidas nela, incluído o que escribes, e mostra nas celas o que escolle. SandFly non usa a liña braille mentres tanto. Permíteo só a aplicacións de confianza.</string>
+    <string name="display_access_allow">Permitir</string>
+    <string name="display_access_deny">Non permitir</string>
+    <string name="display_access_apps_title">Aplicacións que usan a liña braille</string>
+    <string name="display_access_apps_summary">As aplicacións que permitas poden usar a liña braille co seu propio BRLTTY. Mentres unha o fai, SandFly non usa a liña braille e a aplicación recibe todas as teclas premidas nela.</string>
+    <string name="display_access_apps_none">Ningunha aplicación pode usar a liña braille.</string>
+    <string name="pref_bd_math_code_title">Código braille para matemáticas</string>
+    <string name="pref_bd_latex_as_math_title">Mostrar LaTeX como matemáticas</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB técnico</string>
+    <string name="pref_bd_following_items_title">Mostrar os elementos seguintes nas liñas braille de varias liñas</string>
+    <string name="pref_bd_graphic_area_title">Área gráfica de Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Texto</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Imaxe do elemento enfocado</string>
 </resources>

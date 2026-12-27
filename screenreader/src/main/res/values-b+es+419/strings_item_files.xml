@@ -23,38 +23,47 @@
     <string name="item_file_problem_more">Se omitieron más elementos</string>
     <plurals name="item_file_count_macros">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> macro</item>
+        <item quantity="many"><xliff:g id="count" example="1">%d</xliff:g> macros</item>
         <item quantity="other"><xliff:g id="count" example="1">%d</xliff:g> macros</item>
     </plurals>
     <plurals name="item_file_count_gesture_profiles">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> perfil de gestos</item>
+        <item quantity="many"><xliff:g id="count" example="1">%d</xliff:g> perfiles de gestos</item>
         <item quantity="other"><xliff:g id="count" example="1">%d</xliff:g> perfiles de gestos</item>
     </plurals>
     <plurals name="item_file_count_keymaps">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> asignación de teclas</item>
+        <item quantity="many"><xliff:g id="count" example="1">%d</xliff:g> asignaciones de teclas</item>
         <item quantity="other"><xliff:g id="count" example="1">%d</xliff:g> asignaciones de teclas</item>
     </plurals>
     <plurals name="item_file_count_apps">
         <item quantity="one">gestos y combinaciones de teclas de <xliff:g id="count" example="1">%d</xliff:g> aplicación</item>
+        <item quantity="many">gestos y combinaciones de teclas de <xliff:g id="count" example="1">%d</xliff:g> aplicaciones</item>
         <item quantity="other">gestos y combinaciones de teclas de <xliff:g id="count" example="1">%d</xliff:g> aplicaciones</item>
     </plurals>
     <plurals name="item_file_count_settings_profiles">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> perfil de configuración</item>
+        <item quantity="many"><xliff:g id="count" example="1">%d</xliff:g> perfiles de configuración</item>
         <item quantity="other"><xliff:g id="count" example="1">%d</xliff:g> perfiles de configuración</item>
     </plurals>
     <plurals name="item_file_count_speech_dictionary">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> entrada del diccionario de voz</item>
+        <item quantity="many"><xliff:g id="count" example="1">%d</xliff:g> entradas del diccionario de voz</item>
         <item quantity="other"><xliff:g id="count" example="1">%d</xliff:g> entradas del diccionario de voz</item>
     </plurals>
     <plurals name="item_file_count_symbol_dictionary">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> entrada del diccionario de símbolos</item>
+        <item quantity="many"><xliff:g id="count" example="1">%d</xliff:g> entradas del diccionario de símbolos</item>
         <item quantity="other"><xliff:g id="count" example="1">%d</xliff:g> entradas del diccionario de símbolos</item>
     </plurals>
     <plurals name="item_file_count_braille_dictionary">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> entrada del diccionario braille</item>
+        <item quantity="many"><xliff:g id="count" example="1">%d</xliff:g> entradas del diccionario braille</item>
         <item quantity="other"><xliff:g id="count" example="1">%d</xliff:g> entradas del diccionario braille</item>
     </plurals>
     <plurals name="item_file_count_voice_commands">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> comando por voz personalizado</item>
+        <item quantity="many"><xliff:g id="count" example="1">%d</xliff:g> comandos por voz personalizados</item>
         <item quantity="other"><xliff:g id="count" example="1">%d</xliff:g> comandos por voz personalizados</item>
     </plurals>
     <plurals name="item_file_count_braille_characters">

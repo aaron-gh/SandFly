@@ -111,7 +111,7 @@ Sem o Shizuku ou root, estes recursos ficam indisponíveis ou funcionam de modo 
 - Scripts e macros que pressionam teclas ou digitam texto onde não há campo de texto, e etapas de macros que alteram os controles de configurações rápidas listados acima. Veja [](#scripts) e [](#macros).
 - **Notificações** > **Mostrar conteúdo sensível das notificações**. Exige o Android 15 ou posterior. Veja [](#notifications-sensitive).
 - Os comandos **Reiniciar o telefone** e **Desligar o telefone**. Sem o Shizuku ou root, eles abrem o menu de energia. Veja [](#commands-categories).
-- O modo de toque do controle remoto do SandFly Pro envia toques à tela do telefone controlado, com todo o áudio dele e o microfone, somente com o Shizuku ou root nesse telefone. Veja [](#pro-remote).
+- O modo toque do controle remoto do SandFly Pro envia toques à tela do telefone controlado, com todo o áudio dele e o microfone, somente com o Shizuku ou root nesse telefone. Veja [](#pro-remote).
 - O agente do SandFly Pro digita em apps sem campo de texto e pressiona teclas diferentes de Voltar, Início e Enter somente pelo Shizuku. Veja [](#pro-agent-limits).
 - **Atualizações e instalação** > **Aparecer como instalado pelo Google Play**. Veja [](#updates-play-installer).
 - **Configurações do desenvolvedor** > **Compilar com perfil ART**. Veja [](#help-developer).

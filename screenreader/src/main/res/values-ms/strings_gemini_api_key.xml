@@ -60,4 +60,11 @@
     <string name="ai_provider_siliconflow">SiliconFlow</string>
     <string name="ai_service_control_none">Tiada perkhidmatan AI disediakan</string>
     <string name="ai_service_control_one">Hanya satu perkhidmatan AI disediakan</string>
+    <string name="summary_pref_gemini_model_no_fallback">Automatik: Gemini Flash</string>
+    <string name="title_pref_gemini_fallback_model">Model sandaran Gemini</string>
+    <string name="summary_pref_gemini_fallback_model_automatic">Automatik: Gemini Flash-Lite</string>
+    <string name="ai_service_error_with_code">Perkhidmatan AI tidak dapat menjawab, ralat <xliff:g id="http_status" example="400">%1$d</xliff:g>.</string>
+    <string name="ai_service_error_with_details">Perkhidmatan AI tidak dapat menjawab, ralat <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
+    <string name="title_pref_ai_answer_language">Bahasa jawapan AI</string>
+    <string name="ai_answer_language_source">Bahasa soalan atau teks</string>
 </resources>

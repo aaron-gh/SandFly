@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">Escoller xesto de Tarefas rápidas</string>
     <string name="command_no_quick_tasks">Ningún xesto de Tarefas rápidas</string>
     <string name="command_remove_quick_task">Quitar de Tarefas rápidas</string>
+    <string name="commands_category_item_swipes">Pasar o dedo no elemento</string>
+    <string name="shortcut_add_macro_for_app">Engadir macro para esta aplicación</string>
+    <string name="title_pref_item_gestures">Xestos nos elementos</string>
+    <string name="title_pref_gesture_order">Orde dos xestos</string>
+    <string name="shortcut_item_gestures_for_item">Xestos para este elemento</string>
+    <string name="item_gestures_add_rule">Engadir regra</string>
+    <string name="item_gestures_applies_when">Aplícase cando</string>
+    <string name="item_gestures_delete_rule">Eliminar regra</string>
+    <string name="item_gestures_new_name">Regra <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">Mostrar como</string>
+    <string name="list_grid_columns_automatic">Automático</string>
 </resources>

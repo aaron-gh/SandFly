@@ -81,7 +81,7 @@
     <string name="menu_assign">手势和键盘快捷键</string>
     <string name="shortcut_app_gestures_for_app">此应用的手势</string>
     <string name="title_pref_shizuku_root_screen">Shizuku 和 root</string>
-    <string name="title_pref_use_root">使用 root 代替 Shizuku</string>
+    <string name="title_pref_use_root">用 root 代替 Shizuku</string>
     <string name="command_perform_gesture">执行手势</string>
     <string name="command_perform_gesture_message">请做出手势。</string>
     <string name="command_gesture_not_assignable">无法分配 <xliff:g id="gesture" example="Pinch">%1$s</xliff:g></string>
@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">选择快速任务手势</string>
     <string name="command_no_quick_tasks">无快速任务手势</string>
     <string name="command_remove_quick_task">从快速任务中移除</string>
+    <string name="commands_category_item_swipes">在项目上滑动</string>
+    <string name="shortcut_add_macro_for_app">为此应用添加宏</string>
+    <string name="title_pref_item_gestures">项目上的手势</string>
+    <string name="title_pref_gesture_order">手势顺序</string>
+    <string name="shortcut_item_gestures_for_item">此项目的手势</string>
+    <string name="item_gestures_add_rule">添加规则</string>
+    <string name="item_gestures_applies_when">适用条件</string>
+    <string name="item_gestures_delete_rule">删除规则</string>
+    <string name="item_gestures_new_name">规则 %1$d</string>
+    <string name="list_show_as">显示为</string>
+    <string name="list_grid_columns_automatic">自动</string>
 </resources>

@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">Näytön luettelo</string>
     <string name="macro_insert_value">Lisää arvo</string>
     <string name="macro_value_clipboard">Leikepöytä</string>
+    <string name="macro_do_ask_ai">Kysy tekoälyltä</string>
+    <string name="macro_add_folder">Lisää kansio</string>
+    <string name="macro_folders">Kansiot</string>
+    <string name="macro_folder">Kansio</string>
+    <string name="macro_no_folder">Ei kansiota</string>
+    <string name="macro_delete_folder">Poista kansio</string>
+    <string name="macro_folder_menu_show_as">Näytä valikko muodossa</string>
+    <string name="macro_delete_folder_confirm">Poistetaanko kansio <xliff:g id="name" example="Messages">%1$s</xliff:g>? Sen makrot siirretään pois kansiosta.</string>
+    <string name="macro_silent_stop">Pysäytä hiljaa, kun Ei löytynyt tai Aikakatkaisu</string>
+    <string name="macro_folders_full">Ei lisätty: kansioita on <xliff:g id="count" example="1000">%1$d</xliff:g></string>
+    <string name="macro_folder_command">Makrokansio <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Makrokansio <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Suorita, kun äänilaite yhdistetään</string>
+    <string name="macro_on_disconnect">Suorita, kun äänilaitteen yhteys katkeaa</string>
+    <string name="macro_value_audio">Yhdistetyt äänilaitteet</string>
 </resources>

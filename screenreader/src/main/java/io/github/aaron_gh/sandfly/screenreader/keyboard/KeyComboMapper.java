@@ -185,19 +185,11 @@ public class KeyComboMapper {
     this.gestureShortcutMapping = gestureShortcutMapping;
     screenReview = new ScreenReview(accessibilityService, pipeline, accessibilityFocusMonitor);
     objectNavigation =
-        new ObjectNavigation(
-            accessibilityService,
-            pipeline,
-            accessibilityFocusMonitor,
-            actorState == null ? null : actorState.getFocusHistory());
+        new ObjectNavigation(accessibilityService, pipeline, accessibilityFocusMonitor);
   }
 
   @Nullable AccessibilityNodeInfoCompat webInputFocus() {
     return objectNavigation.webInputFocus();
-  }
-
-  void onAccessibilityEvent(AccessibilityEvent event) {
-    objectNavigation.onAccessibilityEvent(event);
   }
 
   void focusWebFieldForActivation() {

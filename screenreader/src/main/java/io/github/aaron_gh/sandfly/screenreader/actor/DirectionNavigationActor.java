@@ -25,6 +25,7 @@ import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MOD
 
 import android.accessibilityservice.AccessibilityService;
 import android.os.Handler;
+import android.text.TextUtils;
 import android.os.Looper;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
@@ -45,6 +46,13 @@ import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForLogicalNavigation;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffer;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseRoles;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseTextCursor;
+import io.github.aaron_gh.sandfly.screenreader.web.GeckoScroll;
+import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget.TargetType;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.SheetsGrid;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction;
@@ -54,7 +62,6 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActio
 import io.github.aaron_gh.sandfly.screenreader.gesture.TextCursor;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
-import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
 import io.github.aaron_gh.sandfly.utils.Filter;
 import io.github.aaron_gh.sandfly.utils.FocusFinder;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
@@ -413,6 +420,17 @@ public class DirectionNavigationActor implements UserInputEventListener {
     setCurrentGranularityToCurrentNode(granularity, eventId);
 
     AccessibilityNodeInfoCompat currentFocus = focusForMove();
+    if (moveInBrowseBufferText(
+        currentFocus,
+        granularity,
+        direction,
+        shouldWrap,
+        shouldScroll,
+        useInputFocusAsPivotIfEmpty,
+        inputMode,
+        eventId)) {
+      return true;
+    }
     if (isNavigatingWithMicroGranularity(currentFocus)) {
       // The focused item's hint would be spoken after the text moved to, or over it.
       pipeline.returnFeedback(eventId, Feedback.interrupt(Feedback.HINT, /* level= */ 2));
@@ -448,6 +466,88 @@ public class DirectionNavigationActor implements UserInputEventListener {
       analytics.onMoveWithGranularity(granularity);
     }
     return success;
+  }
+
+  /**
+   * Moves by character, word or line on a web page by its browse buffer: characters and words by
+   * the buffer's text cursor, from item to item, and lines by item. Returns false for other moves,
+   * off pages, and in text fields being edited, whose own cursor moves.
+   */
+  private boolean moveInBrowseBufferText(
+      @Nullable AccessibilityNodeInfoCompat currentFocus,
+      CursorGranularity granularity,
+      @TraversalStrategy.SearchDirection int direction,
+      boolean shouldWrap,
+      boolean shouldScroll,
+      boolean useInputFocusAsPivotIfEmpty,
+      @InputMode int inputMode,
+      EventId eventId) {
+    if (currentFocus == null
+        // A field being edited: its own cursor moves. One that browse mode only reached is an
+        // item like any other.
+        || (currentFocus.isEditable() && currentFocus.isFocused())
+        || (granularity != CursorGranularity.CHARACTER
+            && granularity != CursorGranularity.WORD
+            && granularity != CursorGranularity.LINE)) {
+      return false;
+    }
+    @Nullable BrowseBuffer buffer = BrowseBuffers.bufferFor(currentFocus);
+    if (buffer == null || buffer.getSize() == 0) {
+      return false;
+    }
+    if (granularity == CursorGranularity.LINE) {
+      // A line of the page is one of its items, as the buffer's items are read whole.
+      BrowseTextCursor.reset();
+      return navigateWithMacroOrDefaultGranularity(
+          direction,
+          CursorGranularity.DEFAULT,
+          shouldWrap,
+          shouldScroll,
+          useInputFocusAsPivotIfEmpty,
+          inputMode,
+          eventId);
+    }
+    boolean forward =
+        TraversalStrategyUtils.getLogicalDirection(direction, WindowUtils.isScreenLayoutRTL(service))
+            == TraversalStrategy.SEARCH_FOCUS_FORWARD;
+    BrowseTextCursor.@Nullable Move move =
+        BrowseTextCursor.move(
+            buffer,
+            BrowseBuffers.pivotFor(currentFocus, buffer),
+            granularity == CursorGranularity.CHARACTER,
+            forward);
+    if (move == null) {
+      return false;
+    }
+    if (move.getItem() != null) {
+      // The cursor went on into another item: focus follows without reading the item.
+      BrowseBuffers.noteFocused(move.getItem());
+      AccessibilityNodeInfoCompat page = BrowseBuffers.pageOf(move.getItem());
+      if (page != null && BrowseRoles.isGecko(page)) {
+        GeckoScroll.show(move.getItem(), page);
+      }
+      pipeline.returnFeedback(
+          eventId,
+          Feedback.focus(
+                  move.getItem(),
+                  FocusActionInfo.builder()
+                      .setSourceAction(FocusActionInfo.LOGICAL_NAVIGATION)
+                      .setForceMuteFeedback(true)
+                      .build())
+              .setForceRefocus(true));
+    }
+    CharSequence text = SpeechCleanupUtils.cleanUp(service, move.getText());
+    if (!TextUtils.isEmpty(text)) {
+      pipeline.returnFeedback(
+          eventId,
+          Feedback.speech(
+              text,
+              SpeakOptions.create()
+                  .setQueueMode(QUEUE_MODE_INTERRUPT)
+                  .setFlags(FeedbackItem.FLAG_FORCE_FEEDBACK_ALL)));
+    }
+    inputModeTracker.setInputMode(inputMode);
+    return true;
   }
 
   /**
@@ -610,52 +710,25 @@ public class DirectionNavigationActor implements UserInputEventListener {
       return false;
     }
 
-    NavigationAction action =
-        new NavigationAction.Builder()
-            .setDirection(direction)
-            .setTarget(targetType)
-            .setInputMode(inputMode)
-            .build();
-    AccessibilityNodeInfoCompat pivot =
-        accessibilityFocusMonitor.getAccessibilityFocus(action.useInputFocusAsPivotIfEmpty);
-    // If we cannot find a pivot, or the pivot is not accessible, choose the root node if the
-    // active window.
-    if (pivot == null || !pivot.refresh()) {
-      pivot = AccessibilityServiceCompatUtils.getRootInActiveWindow(service);
+    // Outside web content, these targets are found among the window's nodes. In web content, the
+    // page's browse buffer finds them.
+    boolean moved =
+        sendNavigationAction(
+            new NavigationAction.Builder()
+                .setAction(NavigationAction.DIRECTIONAL_NAVIGATION)
+                .setDirection(direction)
+                .setTarget(targetType)
+                .setShouldScroll(true)
+                .setUseInputFocusAsPivotIfEmpty(true)
+                .setInputMode(inputMode)
+                .setOriginalNavigationGranularity(
+                    NavigationTarget.targetTypeToGranularity(targetType))
+                .build(),
+            eventId);
+    if (moved) {
+      analytics.onMoveWithGranularity(NavigationTarget.targetTypeToGranularity(targetType));
     }
-
-    // Outside web content, these targets are found among the window's nodes.
-    if (NavigationTarget.isWebOnlyTarget(targetType)
-        && !WebInterfaceUtils.supportsWebActions(pivot)) {
-      boolean moved =
-          sendNavigationAction(
-              new NavigationAction.Builder()
-                  .setAction(NavigationAction.DIRECTIONAL_NAVIGATION)
-                  .setDirection(direction)
-                  .setTarget(targetType)
-                  .setShouldScroll(true)
-                  .setUseInputFocusAsPivotIfEmpty(true)
-                  .setInputMode(inputMode)
-                  .setOriginalNavigationGranularity(
-                      NavigationTarget.targetTypeToGranularity(targetType))
-                  .build(),
-              eventId);
-      if (moved) {
-        analytics.onMoveWithGranularity(NavigationTarget.targetTypeToGranularity(targetType));
-      }
-      return moved;
-    }
-
-    boolean result = pipeline.returnFeedback(eventId, Feedback.webDirectionHtml(pivot, action));
-
-    if (result) {
-      analytics.onMoveWithGranularity(NavigationTarget.targetTypeToGranularity(action.targetType));
-    }
-    if (result && (inputMode != INPUT_MODE_UNKNOWN)) {
-      inputModeTracker.setInputMode(inputMode);
-    }
-
-    return result;
+    return moved;
   }
 
   /** Jumps focus to next container, example: {list, grid, pager, recycler-view, scrollable...} */

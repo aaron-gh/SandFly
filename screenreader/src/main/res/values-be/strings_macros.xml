@@ -244,4 +244,19 @@
     <string name="macro_list_on_screen">Спіс на экране</string>
     <string name="macro_insert_value">Уставіць значэнне</string>
     <string name="macro_value_clipboard">Буфер абмену</string>
+    <string name="macro_do_ask_ai">Спытаць у ШІ</string>
+    <string name="macro_add_folder">Дадаць папку</string>
+    <string name="macro_folders">Папкі</string>
+    <string name="macro_folder">Папка</string>
+    <string name="macro_no_folder">Без папкі</string>
+    <string name="macro_delete_folder">Выдаліць папку</string>
+    <string name="macro_folder_menu_show_as">Паказваць меню як</string>
+    <string name="macro_delete_folder_confirm">Выдаліць папку «<xliff:g id="name" example="Messages">%1$s</xliff:g>»? Яе макрасы будуць перанесены з яе.</string>
+    <string name="macro_silent_stop">Спыняць без паведамлення пры «Не знойдзена» або «Час выйшаў»</string>
+    <string name="macro_folders_full">Не дададзена: ужо ёсць <xliff:g id="count" example="1000">%1$d</xliff:g> папак</string>
+    <string name="macro_folder_command">Папка макрасаў <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Папка макрасаў <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Выконваць пры падключэнні аўдыяпрылады</string>
+    <string name="macro_on_disconnect">Выконваць пры адключэнні аўдыяпрылады</string>
+    <string name="macro_value_audio">Падключаныя аўдыяпрылады</string>
 </resources>

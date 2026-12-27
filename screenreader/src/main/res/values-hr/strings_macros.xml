@@ -240,4 +240,19 @@
     <string name="macro_list_on_screen">Popis na zaslonu</string>
     <string name="macro_insert_value">Umetni vrijednost</string>
     <string name="macro_value_clipboard">Međuspremnik</string>
+    <string name="macro_do_ask_ai">Pitaj AI</string>
+    <string name="macro_add_folder">Dodaj mapu</string>
+    <string name="macro_folders">Mape</string>
+    <string name="macro_folder">Mapa</string>
+    <string name="macro_no_folder">Bez mape</string>
+    <string name="macro_delete_folder">Izbriši mapu</string>
+    <string name="macro_folder_menu_show_as">Prikaži izbornik kao</string>
+    <string name="macro_delete_folder_confirm">Izbrisati mapu <xliff:g id="name" example="Messages">%1$s</xliff:g>? Njezini makroi premještaju se iz nje.</string>
+    <string name="macro_silent_stop">Tiho zaustavi kod Nije pronađeno ili Isteklo vrijeme</string>
+    <string name="macro_folders_full">Nije dodano: broj mapa je <xliff:g id="count" example="1000">%1$d</xliff:g></string>
+    <string name="macro_folder_command">Mapa makroa <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Mapa makroa <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Pokreni kad se poveže audiouređaj</string>
+    <string name="macro_on_disconnect">Pokreni kad se audiouređaj odspoji</string>
+    <string name="macro_value_audio">Povezani audiouređaji</string>
 </resources>

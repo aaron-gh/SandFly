@@ -55,6 +55,14 @@
   <string name="value_pager_page">Strana</string>
   <string name="value_progress_bar">Traka napretka</string>
   <string name="value_webview">Web prikaz</string>
+  <string name="value_main_content">Glavni sadržaj</string>
+  <string name="value_navigation">Navigacija</string>
+  <string name="value_search">Pretraživanje</string>
+  <string name="value_form">Obrazac</string>
+  <string name="value_banner">Baner</string>
+  <string name="value_content_information">Informacije o sadržaju</string>
+  <string name="value_complementary">Dopunski sadržaj</string>
+  <string name="value_article">Članak</string>
   <string name="value_password">lozinka</string>
   <string name="value_sliding_drawer_opened">Klizna ladica je otvorena</string>
   <string name="value_options_menu_open">Opcije</string>

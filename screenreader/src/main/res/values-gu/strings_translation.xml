@@ -71,4 +71,5 @@
     <string name="translation_swapped"><xliff:g id="source" example="German">%1$s</xliff:g>માંથી <xliff:g id="target" example="English">%2$s</xliff:g>માં</string>
     <string name="translation_title">અનુવાદ</string>
     <string name="translation_untranslated_none">કોઈ નહીં</string>
+    <string name="translation_service_ml_kit">ડિવાઇસ પર (ML Kit)</string>
 </resources>

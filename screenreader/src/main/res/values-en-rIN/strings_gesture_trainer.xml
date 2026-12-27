@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Scrubs</string>
     <string name="gesture_trainer_try_gesture">Try gesture</string>
     <string name="gesture_trainer_advice_tap_hold">The fingers lift too soon on the last tap. A shorter <xliff:g id="setting">%1$s</xliff:g> allows a shorter hold.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">The fingers tapped in both halves of the screen.</string>
+    <string name="gesture_trainer_group_hold_zones">Hold in a half or quarter, then gesture</string>
+    <string name="gesture_trainer_zone_top_half">top half</string>
+    <string name="gesture_trainer_zone_bottom_half">bottom half</string>
+    <string name="gesture_trainer_zone_left_half">left half</string>
+    <string name="gesture_trainer_zone_right_half">right half</string>
+    <string name="gesture_trainer_zone_top_left_quarter">top left quarter</string>
+    <string name="gesture_trainer_zone_top_right_quarter">top right quarter</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">bottom left quarter</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">bottom right quarter</string>
+    <string name="gesture_trainer_how_hold_start">Hold one finger on the screen, away from the edges, and keep it still. After at least <xliff:g id="ms">%1$d</xliff:g> ms, while it stays down, make the rest of the gesture with other fingers.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Hold one finger in the <xliff:g id="zone">%1$s</xliff:g> of the screen, away from the edges, and keep it still. After at least <xliff:g id="ms">%2$d</xliff:g> ms, while it stays down, make the rest of the gesture with other fingers.</string>
+    <string name="gesture_trainer_how_hold_end">Lift the held finger last.</string>
+    <string name="gesture_trainer_how_hold_swipe">With <xliff:g id="fingers">%1$s</xliff:g>, slide <xliff:g id="direction">%2$s</xliff:g> in a straight line for at least <xliff:g id="mm">%3$d</xliff:g> mm, then lift.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">With <xliff:g id="fingers">%1$s</xliff:g>, slide <xliff:g id="first">%2$s</xliff:g> for about 2 cm, then without lifting go straight back <xliff:g id="second">%3$s</xliff:g> for about 2 cm, and lift.</string>
+    <string name="gesture_trainer_how_hold_edge">With one finger, start at most <xliff:g id="edge_width">%2$d</xliff:g> mm from <xliff:g id="edge">%1$s</xliff:g> and slide <xliff:g id="direction">%3$s</xliff:g> into the screen for at least <xliff:g id="mm">%4$d</xliff:g> mm, then lift.</string>
+    <string name="gesture_trainer_how_hold_along">With one finger, start at most <xliff:g id="edge_width">%2$d</xliff:g> mm from <xliff:g id="edge">%1$s</xliff:g> and slide <xliff:g id="direction">%3$s</xliff:g> along it for at least <xliff:g id="mm">%4$d</xliff:g> mm, then lift.</string>
+    <string name="gesture_trainer_how_hold_corner">Tap <xliff:g id="taps">%1$s</xliff:g> with one finger in the <xliff:g id="corner">%2$s</xliff:g> corner of the screen, no more than <xliff:g id="size">%3$d</xliff:g> mm from both edges, and lift quickly.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">The other fingers landed <xliff:g id="ms">%1$d</xliff:g> ms after the held finger, and the held finger must be down at least <xliff:g id="limit">%2$d</xliff:g> ms first.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Put the first finger down and wait a moment before the other fingers touch the screen.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">The held finger lifted before the other fingers finished the gesture.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Keep the first finger on the screen until the other fingers have made the whole gesture and lifted.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Fingers besides the held one: <xliff:g id="fingers">%1$d</xliff:g> instead of <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">The held finger was in the <xliff:g id="zone">%1$s</xliff:g>, and this exercise holds it in the <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Put the held finger well inside the half or quarter the exercise names, away from the middle of the screen.</string>
+    <string name="gesture_trainer_measure_hold_first">held finger down <xliff:g id="ms">%1$d</xliff:g> ms before the others</string>
 </resources>

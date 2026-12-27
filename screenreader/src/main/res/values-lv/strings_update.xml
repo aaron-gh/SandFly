@@ -20,4 +20,5 @@
     <string name="update_install_canceled">Atjaunināšana atcelta</string>
     <string name="update_allow_install">Ļaujiet SandFly instalēt lietotnes, pēc tam mēģiniet atjaunināt vēlreiz</string>
     <string name="update_download_failed">Neizdevās lejupielādēt atjauninājumu</string>
+    <string name="title_pref_auto_install_updates">Instalēt atjauninājumus automātiski</string>
 </resources>

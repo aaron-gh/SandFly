@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">اسکرین پر فہرست</string>
     <string name="macro_insert_value">قدر داخل کریں</string>
     <string name="macro_value_clipboard">کلپ بورڈ</string>
+    <string name="macro_do_ask_ai">‏AI سے پوچھیں</string>
+    <string name="macro_add_folder">فولڈر شامل کریں</string>
+    <string name="macro_folders">فولڈرز</string>
+    <string name="macro_folder">فولڈر</string>
+    <string name="macro_no_folder">کوئی فولڈر نہیں</string>
+    <string name="macro_delete_folder">فولڈر حذف کریں</string>
+    <string name="macro_folder_menu_show_as">مینو اس طرح دکھائیں</string>
+    <string name="macro_delete_folder_confirm">فولڈر <xliff:g id="name" example="Messages">%1$s</xliff:g> حذف کریں؟ اس کے میکروز اس سے باہر منتقل ہو جائیں گے۔</string>
+    <string name="macro_silent_stop">«نہیں ملا» یا «وقت ختم» پر خاموشی سے رکیں</string>
+    <string name="macro_folders_full">شامل نہیں ہوا: <xliff:g id="count" example="1000">%1$d</xliff:g> فولڈرز موجود ہیں</string>
+    <string name="macro_folder_command">میکرو فولڈر <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">میکرو فولڈر <xliff:g id="name" example="Messages">%1$s</xliff:g>، <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">آڈیو آلہ منسلک ہونے پر چلائیں</string>
+    <string name="macro_on_disconnect">آڈیو آلہ منقطع ہونے پر چلائیں</string>
+    <string name="macro_value_audio">منسلک آڈیو آلات</string>
 </resources>

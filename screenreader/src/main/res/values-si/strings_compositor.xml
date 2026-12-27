@@ -54,6 +54,14 @@
   <string name="value_pager_page">පිටුව</string>
   <string name="value_progress_bar">ප්‍රගති තීරුව</string>
   <string name="value_webview">වෙබ් දසුන</string>
+  <string name="value_main_content">ප්‍රධාන අන්තර්ගතය</string>
+  <string name="value_navigation">සංචාලනය</string>
+  <string name="value_search">සෙවීම</string>
+  <string name="value_form">පෝරමය</string>
+  <string name="value_banner">බැනරය</string>
+  <string name="value_content_information">අන්තර්ගත තොරතුරු</string>
+  <string name="value_complementary">අනුපූරක අන්තර්ගතය</string>
+  <string name="value_article">ලිපිය</string>
   <string name="value_password">මුරපදය</string>
   <string name="value_sliding_drawer_opened">ලිස්සන ලාච්චුව විවෘත විය</string>
   <string name="value_options_menu_open">විකල්ප</string>

@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">በማያ ገጽ ላይ ያለ ዝርዝር</string>
     <string name="macro_insert_value">እሴት አስገባ</string>
     <string name="macro_value_clipboard">ቅንጥብ ሰሌዳ</string>
+    <string name="macro_do_ask_ai">AIን ጠይቅ</string>
+    <string name="macro_add_folder">አቃፊ አክል</string>
+    <string name="macro_folders">አቃፊዎች</string>
+    <string name="macro_folder">አቃፊ</string>
+    <string name="macro_no_folder">አቃፊ የለም</string>
+    <string name="macro_delete_folder">አቃፊ ሰርዝ</string>
+    <string name="macro_folder_menu_show_as">ምናሌን አሳይ እንደ</string>
+    <string name="macro_delete_folder_confirm"><xliff:g id="name" example="Messages">%1$s</xliff:g> አቃፊ ይሰረዝ? ማክሮዎቹ ከአቃፊው ይወጣሉ።</string>
+    <string name="macro_silent_stop">በ«አልተገኘም» ወይም «ጊዜው አልፏል» ላይ ያለድምፅ አቁም</string>
+    <string name="macro_folders_full">አልታከለም፦ <xliff:g id="count" example="1000">%1$d</xliff:g> አቃፊዎች አሉ</string>
+    <string name="macro_folder_command">የማክሮ አቃፊ <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">የማክሮ አቃፊ <xliff:g id="name" example="Messages">%1$s</xliff:g>፣ <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">የኦዲዮ መሣሪያ ሲገናኝ አሂድ</string>
+    <string name="macro_on_disconnect">የኦዲዮ መሣሪያ ግንኙነት ሲቋረጥ አሂድ</string>
+    <string name="macro_value_audio">የተገናኙ የኦዲዮ መሣሪያዎች</string>
 </resources>

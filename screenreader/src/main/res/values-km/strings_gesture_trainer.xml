@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">ការជូត</string>
     <string name="gesture_trainer_try_gesture">សាកល្បងចលនា</string>
     <string name="gesture_trainer_advice_tap_hold">ម្រាមដៃលើកលឿនពេកនៅពេលចុចចុងក្រោយ។ <xliff:g id="setting">%1$s</xliff:g> ដែលខ្លីជាងអនុញ្ញាតឱ្យសង្កត់ខ្លីជាង។</string>
+    <string name="gesture_trainer_finding_tap_both_halves">ម្រាមដៃបានចុចនៅពាក់កណ្ដាលទាំងពីរនៃអេក្រង់។</string>
+    <string name="gesture_trainer_group_hold_zones">ចុចឱ្យជាប់នៅពាក់កណ្ដាល ឬមួយភាគបួន រួចធ្វើចលនា</string>
+    <string name="gesture_trainer_zone_top_half">ពាក់កណ្ដាលខាងលើ</string>
+    <string name="gesture_trainer_zone_bottom_half">ពាក់កណ្ដាលខាងក្រោម</string>
+    <string name="gesture_trainer_zone_left_half">ពាក់កណ្ដាលខាងឆ្វេង</string>
+    <string name="gesture_trainer_zone_right_half">ពាក់កណ្ដាលខាងស្ដាំ</string>
+    <string name="gesture_trainer_zone_top_left_quarter">មួយភាគបួនខាងលើឆ្វេង</string>
+    <string name="gesture_trainer_zone_top_right_quarter">មួយភាគបួនខាងលើស្ដាំ</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">មួយភាគបួនខាងក្រោមឆ្វេង</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">មួយភាគបួនខាងក្រោមស្ដាំ</string>
+    <string name="gesture_trainer_how_hold_start">ចុចម្រាមដៃមួយឱ្យជាប់លើអេក្រង់ ឆ្ងាយពីគែម ហើយទុកវាឱ្យនៅស្ងៀម។ បន្ទាប់ពីយ៉ាងហោចណាស់ <xliff:g id="ms">%1$d</xliff:g> ms ខណៈវានៅតែប៉ះ ធ្វើចលនាដែលនៅសល់ដោយម្រាមដៃផ្សេងទៀត។</string>
+    <string name="gesture_trainer_how_hold_start_zone">ចុចម្រាមដៃមួយឱ្យជាប់នៅ<xliff:g id="zone">%1$s</xliff:g>នៃអេក្រង់ ឆ្ងាយពីគែម ហើយទុកវាឱ្យនៅស្ងៀម។ បន្ទាប់ពីយ៉ាងហោចណាស់ <xliff:g id="ms">%2$d</xliff:g> ms ខណៈវានៅតែប៉ះ ធ្វើចលនាដែលនៅសល់ដោយម្រាមដៃផ្សេងទៀត។</string>
+    <string name="gesture_trainer_how_hold_end">លើកម្រាមដៃដែលចុចឱ្យជាប់ចុងក្រោយគេ។</string>
+    <string name="gesture_trainer_how_hold_swipe">ដោយ<xliff:g id="fingers">%1$s</xliff:g> រុញ<xliff:g id="direction">%2$s</xliff:g>ជាបន្ទាត់ត្រង់យ៉ាងហោចណាស់ <xliff:g id="mm">%3$d</xliff:g> មីលីម៉ែត្រ រួចលើកម្រាមដៃ។</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">ដោយ<xliff:g id="fingers">%1$s</xliff:g> រុញ<xliff:g id="first">%2$s</xliff:g>ប្រហែល 2 សង់ទីម៉ែត្រ បន្ទាប់មកដោយមិនលើកម្រាមដៃ ត្រឡប់ត្រង់<xliff:g id="second">%3$s</xliff:g>ប្រហែល 2 សង់ទីម៉ែត្រ រួចលើកម្រាមដៃ។</string>
+    <string name="gesture_trainer_how_hold_edge">ដោយម្រាមដៃមួយ ចាប់ផ្ដើមមិនឱ្យលើសពី <xliff:g id="edge_width">%2$d</xliff:g> មីលីម៉ែត្រពី<xliff:g id="edge">%1$s</xliff:g> ហើយរុញ<xliff:g id="direction">%3$s</xliff:g>ចូលក្នុងអេក្រង់យ៉ាងហោចណាស់ <xliff:g id="mm">%4$d</xliff:g> មីលីម៉ែត្រ រួចលើកម្រាមដៃ។</string>
+    <string name="gesture_trainer_how_hold_along">ដោយម្រាមដៃមួយ ចាប់ផ្ដើមមិនឱ្យលើសពី <xliff:g id="edge_width">%2$d</xliff:g> មីលីម៉ែត្រពី<xliff:g id="edge">%1$s</xliff:g> ហើយរុញ<xliff:g id="direction">%3$s</xliff:g>តាមបណ្ដោយវាយ៉ាងហោចណាស់ <xliff:g id="mm">%4$d</xliff:g> មីលីម៉ែត្រ រួចលើកម្រាមដៃ។</string>
+    <string name="gesture_trainer_how_hold_corner">ចុច<xliff:g id="taps">%1$s</xliff:g>ដោយម្រាមដៃមួយនៅជ្រុង<xliff:g id="corner">%2$s</xliff:g>នៃអេក្រង់ មិនឱ្យលើសពី <xliff:g id="size">%3$d</xliff:g> មីលីម៉ែត្រពីគែមទាំងពីរ ហើយលើកឱ្យលឿន។</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">ម្រាមដៃផ្សេងទៀតបានប៉ះ <xliff:g id="ms">%1$d</xliff:g> ms បន្ទាប់ពីម្រាមដៃដែលចុចឱ្យជាប់ ហើយម្រាមដៃដែលចុចឱ្យជាប់ត្រូវប៉ះជាមុនយ៉ាងហោចណាស់ <xliff:g id="limit">%2$d</xliff:g> ms។</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">ដាក់ម្រាមដៃទីមួយចុះ ហើយរង់ចាំបន្តិច មុនពេលម្រាមដៃផ្សេងទៀតប៉ះអេក្រង់។</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">ម្រាមដៃដែលចុចឱ្យជាប់បានលើកមុនពេលម្រាមដៃផ្សេងទៀតធ្វើចលនាចប់។</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">ទុកម្រាមដៃទីមួយនៅលើអេក្រង់ រហូតដល់ម្រាមដៃផ្សេងទៀតធ្វើចលនាទាំងមូល ហើយបានលើក។</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">ម្រាមដៃក្រៅពីម្រាមដៃដែលចុចឱ្យជាប់៖ <xliff:g id="fingers">%1$d</xliff:g> ជំនួសឱ្យ <xliff:g id="wanted">%2$d</xliff:g>។</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">ម្រាមដៃដែលចុចឱ្យជាប់នៅ<xliff:g id="zone">%1$s</xliff:g> ហើយលំហាត់នេះចុចវាឱ្យជាប់នៅ<xliff:g id="wanted">%2$s</xliff:g>។</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">ដាក់ម្រាមដៃដែលចុចឱ្យជាប់ឱ្យនៅខាងក្នុងពាក់កណ្ដាល ឬមួយភាគបួនដែលលំហាត់បានដាក់ឈ្មោះ ឆ្ងាយពីកណ្ដាលអេក្រង់។</string>
+    <string name="gesture_trainer_measure_hold_first">ម្រាមដៃដែលចុចឱ្យជាប់បានប៉ះ <xliff:g id="ms">%1$d</xliff:g> ms មុនម្រាមដៃផ្សេងទៀត</string>
 </resources>

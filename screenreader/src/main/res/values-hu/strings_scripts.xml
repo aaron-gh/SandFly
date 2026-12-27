@@ -187,4 +187,5 @@
     <string name="script_permission_files">Fájlok olvasása, módosítása és törlése a megosztott tárhelyen</string>
     <string name="script_files_access">Ennek a szkriptnek a SandFly számára „Hozzáférés az összes fájlhoz” szükséges.</string>
     <string name="script_files_access_java">A Java-kódot futtató szkriptek is megkapják ezt a hozzáférést: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">Tulajdonságok</string>
 </resources>

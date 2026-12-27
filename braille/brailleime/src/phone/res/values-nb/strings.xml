@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Ikke bruk</string>
   <string name="next_keyboard">Neste tastatur</string>
   <string name="braille_tutorial_title">Veiledning for punktskrifttastatur</string>
-  <string name="tutorial_intro_description">Med punktskrifttastaturet kan du trykke på skjermen for å skrive inn punktskrift med seks punkter.\n\nDu bruker Unified English Braille. For å endre skriftspråk, gå til SandFly-innstillingene.\n\nFor å skrive punktskrift må du holde og bruke telefonen på en annen måte.</string>
+  <string name="tutorial_intro_description_phone">Med punktskrifttastaturet kan du trykke på skjermen for å skrive inn punktskrift med seks punkter.\n\nDu bruker Unified English Braille. For å endre skriftspråk, gå til SandFly-innstillingene.\n\nFor å skrive punktskrift må du holde og bruke telefonen på en annen måte.</string>
+  <string name="tutorial_intro_description_tablet">Med punktskrifttastaturet kan du trykke på skjermen for å skrive inn 6-punkts punktskrift.\n\nDu bruker Unified English Braille. For å bytte inndataspråk, gå til SandFly-innstillinger.</string>
   <string name="next_step">Neste</string>
   <string name="leave_keyboard">Lukk punktskrifttastaturet</string>
   <string name="hold_six_fingers_description">Du kan ikke bruke vanlige SandFly-bevegelser i punktskrifttastaturet.\n\nFor å komme i gang, la oss konfigurere posisjonen til de seks punktskriftpunktene når du skriver.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Fra og med nå kan du ikke bruke vanlige SandFly-bevegelser. SandFly er ikke tilgjengelig når du bruker punktskrifttastaturet.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Først snur du telefonen, slik at skjermen er vendt bort fra deg.\n\nDeretter roterer du den til liggende (vannrett) posisjon. Hendene dine skal holde kortsidene av telefonen. Høyre hånd skal holde enden med USB-porten. Hvil de tre midterste fingrene på skjermen, og bruk lillefingeren og tommelen til å støtte telefonen.\n\nNår du er klar, dobbelttrykker du på skjermen for å fortsette.\n\nFor å lukke punktskrifttastaturet, sveip ned mot bakken med tre fingre. Da bytter du tilbake til det opprinnelige tastaturet.</string>
   <string name="rotate_orientation_continue_announcement">Telefonen er i stående (loddrett) posisjon. For å fortsette, rotér telefonen til liggende posisjon, slik at langsiden er nederst. Deretter snur du skjermen, slik at den er vendt bort fra deg. Når du er klar, dobbelttrykker du på skjermen for å fortsette.</string>
-  <string name="type_letter_a_announcement">Hold skjermen vendt bort fra deg. Hold telefonen med begge hendene på kortsidene av telefonen, slik at de tre midterste fingrene på hver hånd kan berøre skjermen.\n\nVenstre pekefinger skal være på punkt 1. Trykk på punkt 1 for å skrive bokstaven «A».</string>
+  <string name="type_letter_a_announcement_phone">Hold skjermen vendt bort fra deg. Hold telefonen med begge hendene på kortsidene av telefonen, slik at de tre midterste fingrene på hver hånd kan berøre skjermen.\n\nVenstre pekefinger skal være på punkt 1. Trykk på punkt 1 for å skrive bokstaven «A».</string>
+  <string name="type_letter_a_announcement_tablet">Venstre pekefinger skal være på prikk 1. Trykk nå på prikk 1 for å skrive inn bokstaven \"A\".</string>
   <string name="type_letter_a_inactive_announcement">Trykk på punkt 1 med venstre pekefinger for å skrive «A»</string>
   <string name="type_letter_inactive_announcement">Trykk på %1$s for å skrive bokstaven %2$s</string>
   <string name="swipe_left_announcement">For å slette en bokstav, sveip til venstre. Prøv nå.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Skjul tastaturet. Dette skjuler vanligvis tastaturet. Punktskrifttastaturet holdes åpent fordi du fremdeles er i veiledningen.</string>
   <string name="swipe_down_3_fingers_announcement">For å bytte til det andre tastaturet, sveip ned med tre fingre. Prøv nå.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Neste tastatur. Dette bytter vanligvis til neste tastatur. Denne gangen holdes punktskrifttastaturet åpent fordi du fremdeles er i veiledningen.</string>
-  <string name="swipe_up_3_fingers_announcement">Du kan også skrive i bordmodus ved å legge telefonen flatt på et bord. For å avslutte veiledningen, sveip opp med tre fingre og finn alternativet for å avslutte veiledningen</string>
-  <string name="open_context_menu_announcement">Alternativmenyen er åpen. Vend telefonen tilbake, slik at skjermen er vendt mot deg, og hold den som normalt. Nå kan du bruke vanlige SandFly-bevegelser for å navigere. Sveip til høyre for å se flere alternativer.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Du kan også skrive i bordmodus ved å legge telefonen flatt på et bord. For å avslutte veiledningen, sveip opp med tre fingre og finn alternativet for å avslutte veiledningen</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">For å fullføre opplæringen, sveip opp med 3 fingre, og finn alternativet for å fullføre opplæringen</string>
+  <string name="open_context_menu_announcement_phone">Alternativmenyen er åpen. Vend telefonen tilbake, slik at skjermen er vendt mot deg, og hold den som normalt. Nå kan du bruke vanlige SandFly-bevegelser for å navigere. Sveip til høyre for å se flere alternativer.</string>
+  <string name="open_context_menu_announcement_tablet">Alternativmenyen er åpen. Du kan nå bruke vanlige SandFly-bevegelser for å navigere. Sveip til høyre for å se flere alternativer.</string>
   <string name="hold_six_fingers_announcement">%s\nLegg enheten flatt på et bord. Deretter trykker og holder du skjermen med de tre midterste fingrene på hver hånd i en posisjon som er komfortabel for skriving.</string>
   <string name="hold_six_fingers_inactive_announcement">Legg enheten flatt på et bord. Deretter trykker og holder du skjermen med de tre midterste fingrene på hver hånd i en posisjon som er komfortabel for skriving.</string>
-  <string name="finish_tutorial_announcement">Viser punktskrifttastatur. Snu telefonen slik at skjermen er vendt vekk fra deg. Rotér telefonen til liggende (vannrett) posisjon. Deretter begynner du å skrive.</string>
+  <string name="finish_tutorial_announcement_phone">Viser punktskrifttastatur. Snu telefonen slik at skjermen er vendt vekk fra deg. Rotér telefonen til liggende (vannrett) posisjon. Deretter begynner du å skrive.</string>
+  <string name="finish_tutorial_announcement_tablet">Viser punktskrifttastatur.</string>
   <string name="perform_hide_keyboard_announcement">Skjul tastaturet</string>
   <string name="perform_switch_keyboard_announcement">Bytt tastatur</string>
   <string name="perform_submit_text_announcement">Send inn tekst</string>
@@ -263,4 +268,13 @@
         <item quantity="one">%d forslag til autofullføring</item>
         <item quantity="other">%d forslag til autofullføring</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Ordforslag</string>
+    <string name="title_pref_braille_next_word_suggestions">Forslag til neste ord</string>
+    <string name="title_pref_ignored_edges">Ignorerte kanter</string>
+    <string name="title_pref_ignored_edge_top">Øverste kant</string>
+    <string name="title_pref_ignored_edge_bottom">Nederste kant</string>
+    <string name="title_pref_ignored_edge_left">Venstre kant</string>
+    <string name="title_pref_ignored_edge_right">Høyre kant</string>
+    <string name="value_ignored_edge_off">Av</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

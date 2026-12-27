@@ -443,7 +443,10 @@ class AttemptAnalyzer(private val limits: TrainerLimits) {
         check.atLeast(FindingKind.HOLD_TOO_SHORT, allDown, limits.holdMs(shape).toFloat())
       } else {
         check.measure(MeasureKind.TAP_MS, touch.durationMs.toFloat())
-        check.atMost(FindingKind.TAP_HELD_LONG, allDown, limits.tapMs(fingers).toFloat())
+        val tapMs =
+          if (fingers == 1 && shape.taps > 1 && index == shape.taps - 1) limits.oneFingerLastTapMs
+          else limits.tapMs(fingers)
+        check.atMost(FindingKind.TAP_HELD_LONG, allDown, tapMs.toFloat())
       }
     }
     val gapLimit = if (fingers == 1) limits.multiTapGapMs else limits.multiFingerTapGapMs

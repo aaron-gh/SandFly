@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">Hızlı Görevler hareketi seçin</string>
     <string name="command_no_quick_tasks">Hızlı Görevler hareketi yok</string>
     <string name="command_remove_quick_task">Hızlı Görevler\'den kaldır</string>
+    <string name="commands_category_item_swipes">Öğe üzerinde kaydırmalar</string>
+    <string name="shortcut_add_macro_for_app">Bu uygulama için makro ekle</string>
+    <string name="title_pref_item_gestures">Öğelerdeki hareketler</string>
+    <string name="title_pref_gesture_order">Hareket sırası</string>
+    <string name="shortcut_item_gestures_for_item">Bu öğe için hareketler</string>
+    <string name="item_gestures_add_rule">Kural ekle</string>
+    <string name="item_gestures_applies_when">Uygulanma koşulu</string>
+    <string name="item_gestures_delete_rule">Kuralı sil</string>
+    <string name="item_gestures_new_name">Kural <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">Gösterim biçimi</string>
+    <string name="list_grid_columns_automatic">Otomatik</string>
 </resources>

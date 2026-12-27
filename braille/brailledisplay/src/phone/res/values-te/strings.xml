@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">క్యాప్షన్‌లు అందుబాటులో ఉన్నప్పుడు ఎల్లప్పుడూ ఈ మెసేజ్‌ను చూడండి</string>
   <string name="bd_usb_connect_dialog_title">బ్రెయిలీ డిస్‌ప్లే USBకి కనెక్ట్ చేయబడింది</string>
   <string name="bd_usb_connect_dialog_message">మీ %s బ్యాటరీ మీ బ్రెయిలీ డిస్‌ప్లేను ఛార్జ్ చేస్తోంది.\n\nమీరు బ్లూటూత్‌కు స్విచ్ అవ్వాలనుకుంటే, మీ USB లేదా USB హబ్‌ని డిస్‌కనెక్ట్ చేసి, SandFly సెట్టింగ్‌లు&gt; బ్రెయిలీ డిస్‌ప్లేకి వెళ్లండి.</string>
-  <string name="bd_device">ఫోన్</string>
+  <string name="bd_device_phone">ఫోన్</string>
+  <string name="bd_device_tablet">టాబ్లెట్</string>
   <string name="bd_battery_low_dialog_title">%s బ్యాటరీ స్థాయి తక్కువగా ఉంది</string>
   <string name="bd_battery_low_dialog_message">మీ %s బ్యాటరీ మీ బ్రెయిలీ డిస్‌ప్లేను ఛార్జ్ చేస్తోంది.\n\nబ్యాటరీని సేవ్ చేయడానికి ఈ కింది వాటిని చేయండి:\n\n
     1. బ్రెయిలీ డిస్‌ప్లే సెట్టింగ్‌లకు వెళ్లండి\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">స్క్రీన్‌లో బ్రెయిలీ అవుట్‌పుట్ ఆఫ్</string>
     <string name="pref_secondary_output_code_title">సెకండరీ బ్రెయిలీ పట్టిక</string>
     <string name="pref_secondary_output_code_none">ఏదీ లేదు</string>
+    <string name="bd_preference_key_learning_mode_title">బ్రెయిలీ డిస్‌ప్లే కమాండ్‌లను ప్రాక్టీస్ చేయండి</string>
+    <string name="bd_preference_key_learning_mode_summary_active">మీ బ్రెయిలీ డిస్‌ప్లేలో అందుబాటులో ఉన్న కమాండ్‌లను నేర్చుకోండి</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">కమాండ్‌లను నేర్చుకోవడానికి బ్రెయిలీ డిస్‌ప్లేను కనెక్ట్ చేయండి</string>
+    <string name="bd_learning_mode_instructions">రిఫ్రెష్ చేయగల బ్రెయిలీ కీ పనిని నేర్చుకోవడానికి దాన్ని నొక్కండి. నిష్క్రమించడానికి control, w లేదా escapeను నొక్కండి.</string>
+    <string name="bd_learning_mode_outro_message">లెర్నింగ్ మోడ్ ఆపివేయబడుతోంది</string>
+    <string name="bd_learning_mode_no_display_found">డిస్‌ప్లే కనుగొనబడలేదు, లెర్నింగ్ మోడ్ ఆపివేయబడుతోంది. బ్రెయిలీ డిస్‌ప్లేను కనెక్ట్ చేసి, లెర్నింగ్ మోడ్‌ను మళ్లీ ప్రారంభించండి.</string>
+    <string name="display_access_channel">బ్రెయిలీ డిస్‌ప్లేను ఉపయోగించే యాప్‌లు</string>
+    <string name="display_access_ask_title">మీ బ్రెయిలీ డిస్‌ప్లేను ఉపయోగించడానికి <xliff:g id="app" example="LinDeck">%1$s</xliff:g>ను అనుమతించాలా?</string>
+    <string name="display_access_ask_text">మీరు అనుమతించే వరకు SandFly డిస్‌ప్లేను తన వద్దే ఉంచుకుంటుంది.</string>
+    <string name="display_access_warning"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> బ్రెయిలీ డిస్‌ప్లేను ఉపయోగిస్తున్నప్పుడు, మీరు టైప్ చేసేదానితో సహా డిస్‌ప్లేలో నొక్కిన ప్రతి కీని అది అందుకుంటుంది, అది ఎంచుకున్నదాన్ని సెల్‌లపై చూపుతుంది. ఆ సమయంలో SandFly డిస్‌ప్లేను ఉపయోగించదు. మీరు విశ్వసించే యాప్‌లను మాత్రమే అనుమతించండి.</string>
+    <string name="display_access_allow">అనుమతించండి</string>
+    <string name="display_access_deny">అనుమతించవద్దు</string>
+    <string name="display_access_apps_title">బ్రెయిలీ డిస్‌ప్లేను ఉపయోగించే యాప్‌లు</string>
+    <string name="display_access_apps_summary">మీరు అనుమతించిన యాప్‌లు తమ సొంత BRLTTYతో బ్రెయిలీ డిస్‌ప్లేను ఉపయోగించవచ్చు. ఒక యాప్ ఉపయోగిస్తున్నప్పుడు, SandFly డిస్‌ప్లేను ఉపయోగించదు, దానిలో నొక్కిన ప్రతి కీని యాప్ అందుకుంటుంది.</string>
+    <string name="display_access_apps_none">బ్రెయిలీ డిస్‌ప్లేను ఏ యాప్ ఉపయోగించలేదు.</string>
+    <string name="pref_bd_math_code_title">గణిత బ్రెయిలీ కోడ్</string>
+    <string name="pref_bd_latex_as_math_title">LaTeXను గణితంగా చూపండి</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB టెక్నికల్</string>
+    <string name="pref_bd_following_items_title">మల్టీ-లైన్ డిస్‌ప్లేలలో తర్వాతి ఐటెమ్‌లను చూపండి</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad గ్రాఫిక్ ప్రాంతం</string>
+    <string name="pref_bd_graphic_area_text_title">టెక్స్ట్</string>
+    <string name="pref_bd_graphic_area_focused_image_title">ఫోకస్ చేసిన ఐటెమ్ చిత్రం</string>
 </resources>

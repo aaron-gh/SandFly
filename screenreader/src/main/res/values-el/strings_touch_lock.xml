@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Τίποτα</string>
     <string name="value_locked_touch_sound">Ήχος</string>
     <string name="value_locked_touch_vibration">Δόνηση</string>
+    <string name="value_lock_touch_proximity_in_call">Όσο ο αισθητήρας εγγύτητας είναι καλυμμένος κατά τη διάρκεια κλήσης</string>
 </resources>

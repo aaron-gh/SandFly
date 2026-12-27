@@ -187,4 +187,5 @@
     <string name="script_permission_files">በጋራ ማከማቻ ውስጥ ያሉ ፋይሎችን ማንበብ፣ መለወጥ እና መሰረዝ</string>
     <string name="script_files_access">ይህ ስክሪፕት ለSandFly «የሁሉም ፋይሎች መዳረሻ» ያስፈልገዋል።</string>
     <string name="script_files_access_java">ጃቫ ኮድ የሚያሂዱ ስክሪፕቶችም ይህን መዳረሻ ያገኛሉ፦ <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">ባሕሪያት</string>
 </resources>

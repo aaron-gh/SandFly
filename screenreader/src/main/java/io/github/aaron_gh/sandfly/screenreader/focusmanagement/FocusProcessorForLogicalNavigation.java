@@ -94,6 +94,9 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.PdfViewSwipe;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SidewaysSwipe;
 import io.github.aaron_gh.sandfly.screenreader.interpreters.InputFocusInterpreter;
 import io.github.aaron_gh.sandfly.screenreader.screenelements.ScreenElements;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffer;
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
 import io.github.aaron_gh.sandfly.screenreader.selector.VerticalNavigation;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenState;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenStateMonitor;
@@ -101,6 +104,8 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActio
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord;
 import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils;
 import io.github.aaron_gh.sandfly.screenreader.utils.SandFlyFeatureSupport;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseRoles;
+import io.github.aaron_gh.sandfly.screenreader.web.GeckoScroll;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
@@ -816,6 +821,9 @@ public class FocusProcessorForLogicalNavigation {
         return true;
       }
     }
+    if (!batchWaiting && navigateInBrowseBuffer(currentFocus, navigationAction, eventId)) {
+      return true;
+    }
     AccessibilityNodeInfoCompat pivot =
         getPivotNodeForNavigationAction(navigationAction, currentFocus);
     if (pivot == null) {
@@ -1258,6 +1266,13 @@ public class FocusProcessorForLogicalNavigation {
       }
     }
 
+    // On a web page, the browse buffer's items after the item browse mode is on, in page order.
+    @Nullable AccessibilityNodeInfoCompat webTarget =
+        start == rootNode ? null : searchInBrowseBuffer(start, direction, filter);
+    if (webTarget != null) {
+      return focusSearchResult(webTarget, focus, direction, beforeFocus);
+    }
+
     // Search for node satisfying filter. Swipes move through web content with its own
     // navigation actions, so the traversal order leaves out its children unless asked; a search
     // has to look inside web pages and WebViews too.
@@ -1277,6 +1292,37 @@ public class FocusProcessorForLogicalNavigation {
     if (target == null) {
       return null;
     }
+    return focusSearchResult(target, focus, direction, beforeFocus);
+  }
+
+  /**
+   * The item of the browse buffer of the page with {@code start} that {@code filter} accepts, after
+   * browse mode's item in {@code direction}; null off pages, with no whole buffer, or no such item.
+   */
+  private @Nullable AccessibilityNodeInfoCompat searchInBrowseBuffer(
+      AccessibilityNodeInfoCompat start,
+      @SearchDirection int direction,
+      Filter<AccessibilityNodeInfoCompat> filter) {
+    @Nullable BrowseBuffer buffer = BrowseBuffers.bufferFor(start);
+    if (buffer == null || !buffer.getComplete() || buffer.getSize() == 0) {
+      return null;
+    }
+    int from = buffer.indexOf(BrowseBuffers.pivotFor(start, buffer));
+    boolean forward = direction == TraversalStrategy.SEARCH_FOCUS_FORWARD;
+    int index =
+        buffer.next(
+            from,
+            forward,
+            i -> filter.accept(buffer.getItems().get(i).getNode()));
+    return index < 0 ? null : buffer.getItems().get(index).getNode();
+  }
+
+  /** Focuses {@code target}, a search's result, if {@code focus}; returns it, or null if not. */
+  private @Nullable AccessibilityNode focusSearchResult(
+      AccessibilityNodeInfoCompat target,
+      boolean focus,
+      @SearchDirection int direction,
+      @Nullable Runnable beforeFocus) {
     if (beforeFocus != null) {
       beforeFocus.run();
     }
@@ -1654,9 +1700,9 @@ public class FocusProcessorForLogicalNavigation {
       @NonNull AccessibilityNodeInfoCompat pivot,
       @NonNull NavigationAction navigationAction,
       @Nullable EventId eventId) {
-    if (WebInterfaceUtils.supportsWebActions(pivot)
-        && NavigationTarget.supportsTableNavigation(navigationAction.targetType)) {
-      return pipeline.returnFeedback(eventId, Feedback.webDirectionHtml(pivot, navigationAction));
+    if (WebInterfaceUtils.supportsWebActions(pivot)) {
+      // Web tables are moved through by the browse buffer; one it has not read has no cells yet.
+      return false;
     } else if (TableNavigation.isNativeTableGranularity(navigationAction.targetType)) {
       return navigateToNativeTable(pivot, navigationAction, eventId);
     } else {
@@ -1850,9 +1896,6 @@ public class FocusProcessorForLogicalNavigation {
       return leavePictureInPicture(pivot, navigationAction, eventId);
     } else if (NavigationTarget.supportsTableNavigation(navigationAction.targetType)) {
       return navigateToTableTarget(pivot, navigationAction, eventId);
-    } else if (NavigationTarget.isWebOnlyTarget(navigationAction.targetType)
-        && WebInterfaceUtils.supportsWebActions(pivot)) {
-      return navigateToHtmlTarget(pivot, navigationAction, eventId);
     } else if (navigationAction.targetType == NavigationTarget.TARGET_SEARCH) {
       return navigateToScreenSearchTarget(pivot, navigationAction, eventId);
     } else if (navigationAction.targetType == NavigationTarget.TARGET_HTML_ELEMENT_VISITED_LINK) {
@@ -2123,9 +2166,9 @@ public class FocusProcessorForLogicalNavigation {
 
   /**
    * The swipe that Scroll left or Scroll right sends where no node takes a scroll or page action
-   * for it: over the closest pager around {@code pivot}, as {@link SidewaysSwipe#swipeLine} gives
-   * it. Null for other actions, where a node takes the action, or where no pager holds {@code
-   * pivot}.
+   * for it: over the closest pager around {@code pivot}, or else over the only pager in its window
+   * that has no scroll actions, as {@link SidewaysSwipe#swipeLine} gives it. Null for other actions,
+   * where a node takes the action, or where there is no such pager.
    */
   @VisibleForTesting
   static float @Nullable [] sidewaysSwipeLine(
@@ -2146,6 +2189,11 @@ public class FocusProcessorForLogicalNavigation {
       return null;
     }
     AccessibilityNodeInfoCompat pager = SidewaysSwipe.pagerHolding(pivot);
+    if (pager == null && root != null) {
+      // Nothing has focus yet, as after an app opens, or the focus is outside the pager, such as
+      // on a toolbar: the only pager in the window (report 1212).
+      pager = SidewaysSwipe.onlyPagerUnder(root);
+    }
     if (pager == null) {
       return null;
     }
@@ -2262,16 +2310,6 @@ public class FocusProcessorForLogicalNavigation {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////
   // Internal directional navigation methods based on target types.
-
-  /**
-   * Navigates to html target from a web pivot.
-   *
-   * @return {@code true} if any accessibility action is successfully performed.
-   */
-  private boolean navigateToHtmlTarget(
-      AccessibilityNodeInfoCompat pivot, NavigationAction navigationAction, EventId eventId) {
-    return pipeline.returnFeedback(eventId, Feedback.webDirectionHtml(pivot, navigationAction));
-  }
 
   /**
    * Finds next node in a different container (list/grid/pager/recycler/scrollable/containerTitle).
@@ -3394,9 +3432,8 @@ public class FocusProcessorForLogicalNavigation {
       }
     }
 
-    // In web content, the page finds the next item itself, and the window's reading order, which
-    // leaves out the page's items, is only needed to leave the page. Building that order took up
-    // to a few hundred milliseconds on every swipe in a big app, so ask the page first.
+    // In web content, the browse buffer finds the next item, and the window's reading order, which
+    // leaves out the page's items, is only needed to leave the page.
     if (!htmlActionFailed
         && !ignoreDescendantsOfPivot
         && navigationAction.actionType == NavigationAction.DIRECTIONAL_NAVIGATION
@@ -3405,10 +3442,8 @@ public class FocusProcessorForLogicalNavigation {
         && Role.getRole(pivot) != Role.ROLE_WEB_VIEW) {
       // A search of the saved order would remember where this swipe started.
       TraversalTreeCache.rememberPivot(pivot);
-      if (navigateToHtmlTargetExpectingFocus(pivot, navigationAction, eventId)) {
-        reachEdge = false;
-        return true;
-      }
+      // The browse buffer has no item past the pivot, or it would have moved: the move leaves the
+      // page.
       htmlActionFailed = true;
       // The page's last item is focused, and the page is a row of a native list ending at its edge:
       // scroll the list, so the rows past it come on screen.
@@ -3669,6 +3704,11 @@ public class FocusProcessorForLogicalNavigation {
       return true;
     }
 
+    if (target != null && !wrapping && !revealingOffscreen
+        && revealBeforeReturningToRow(pivot, target, navigationAction, logicalDirection, eventId)) {
+      return true;
+    }
+
     // A plain swipe to an item that is at least partly on screen speaks it first and brings the
     // rest of it on screen after, as reading what may need scrolling waits for the app. An item
     // with text off screen, such as a row whose title is cut off at the list's edge, is described
@@ -3867,6 +3907,199 @@ public class FocusProcessorForLogicalNavigation {
           "Showed the rest of the focused item after focusing it, in %d ms.",
           SystemClock.uptimeMillis() - start);
     }
+  }
+
+  /** Shows the upper part of a row before going back from one of its controls to the row itself. */
+  private boolean revealBeforeReturningToRow(
+      AccessibilityNodeInfoCompat pivot, AccessibilityNodeInfoCompat row,
+      NavigationAction action, @SearchDirection int direction, EventId eventId) {
+    int rowIndex = rowToRevealBeforeFocus(
+        pivot, row, action, direction, /* scrollPending= */ scrollCallback != null);
+    if (rowIndex < 0) {
+      return false;
+    }
+    AccessibilityNodeInfoCompat list = row.getParent();
+    if (list == null || !ensureOnScreenInternal(list, row, eventId)) {
+      return false;
+    }
+    // Keep the pivot until the normal show-on-screen callback sees the row. Its controls may
+    // precede the container that was the best visible target before the scroll.
+    scrollCallback = new AutoScrollCallback(this, action, pivot, /* assumeScrollSuccess= */ true);
+    scrollCallback.rowRevealedBeforeFocus = row;
+    scrollCallback.revealedRowIndex = rowIndex;
+    LogUtils.d(TAG, "Revealing the previous controls of a clipped row before focusing.");
+    return true;
+  }
+
+  /**
+   * The row index of {@code row}, the target of a first backward touch swipe from {@code pivot}
+   * inside it, when the row is cut off at the top of a one-column vertical RecyclerView and a
+   * control before the pivot is entirely above the list; -1 when the row is focused as usual.
+   */
+  @VisibleForTesting
+  @SuppressWarnings("deprecation") // Bounds in parent provide the row's unclipped height.
+  static int rowToRevealBeforeFocus(
+      AccessibilityNodeInfoCompat pivot, AccessibilityNodeInfoCompat row,
+      NavigationAction action, @SearchDirection int direction, boolean scrollPending) {
+    // A repeated search after a scroll has autoScrollAttempt > 0 and never reveals again.
+    if (direction != SEARCH_FOCUS_BACKWARD || action.inputMode != INPUT_MODE_TOUCH
+        || !action.shouldScroll || action.autoScrollAttempt != 0 || !isMoveToNextOrPreviousItem(action)
+        || scrollPending || row.getChildCount() < 2 || !row.isVisibleToUser()
+        || row.isScrollable() || LocalTraversalOrder.isCompose(row)
+        || !AccessibilityNodeInfoUtils.supportsAction(row, AccessibilityActionCompat.ACTION_SHOW_ON_SCREEN.getId())) {
+      return -1;
+    }
+    Rect shown = AccessibilityNodeInfoUtils.getNodeBoundsInScreen(row);
+    Rect size = new Rect();
+    row.getBoundsInParent(size);
+    if (shown.isEmpty() || shown.height() >= size.height()) {
+      return -1;
+    }
+    AccessibilityNodeInfoCompat list = row.getParent();
+    if (list == null || (!TextUtils.equals(list.getClassName(), RecyclerView.class.getName())
+        && !TextUtils.equals(list.getClassName(), "android.support.v7.widget.RecyclerView"))
+        || !VerticalNavigation.scrollsVertically(list) || scrollsSideways(list)
+        || hasExplicitRowOrder(list)) {
+      return -1;
+    }
+    CollectionInfoCompat collection = list.getCollectionInfo();
+    CollectionItemInfoCompat item = row.getCollectionItemInfo();
+    Rect view = AccessibilityNodeInfoUtils.getNodeBoundsInScreen(list);
+    if (collection == null || collection.getColumnCount() != 1 || item == null
+        || item.getRowIndex() < 0 || item.getRowIndex() >= collection.getRowCount()
+        || shown.top != view.top || shown.bottom >= view.bottom || size.height() >= view.height()
+        || !hasClippedControlBefore(pivot, row, view.top)) {
+      return -1;
+    }
+    return item.getRowIndex();
+  }
+
+  /** Looks only in earlier, entirely clipped branches of the pivot's own row. */
+  @VisibleForTesting
+  @SuppressWarnings("deprecation") // Bounds in parent distinguish laid-out controls from empty nodes.
+  static boolean hasClippedControlBefore(
+      AccessibilityNodeInfoCompat pivot, AccessibilityNodeInfoCompat row, int topEdge) {
+    AccessibilityNodeInfoCompat branch = itemOf(pivot, row);
+    if (branch == null || hasExplicitRowOrder(row) || hasExplicitRowOrder(branch)) {
+      return false;
+    }
+    long deadline = SystemClock.uptimeMillis() + MAX_ITEM_CHECK_MS;
+    ArrayDeque<AccessibilityNodeInfoCompat> clipped = new ArrayDeque<>();
+    int read = 0;
+    boolean foundBranch = false;
+    for (int i = 0; i < row.getChildCount(); i++) {
+      if (++read > MAX_ITEM_NODES_CHECKED || SystemClock.uptimeMillis() >= deadline) {
+        return false;
+      }
+      AccessibilityNodeInfoCompat child = row.getChild(i);
+      if (child == null || hasExplicitRowOrder(child)) {
+        return false;
+      }
+      if (child.equals(branch)) {
+        foundBranch = true;
+        break;
+      }
+      Rect childBounds = AccessibilityNodeInfoUtils.getNodeBoundsInScreen(child);
+      if (!child.isVisibleToUser() && childBounds.width() > 0 && childBounds.bottom <= topEdge) {
+        clipped.add(child);
+      }
+    }
+    if (!foundBranch) {
+      return false;
+    }
+    Rect size = new Rect();
+    while (!clipped.isEmpty() && SystemClock.uptimeMillis() < deadline) {
+      AccessibilityNodeInfoCompat node = clipped.remove();
+      node.getBoundsInParent(size);
+      Rect clippedBounds = AccessibilityNodeInfoUtils.getNodeBoundsInScreen(node);
+      if (size.isEmpty() || node.isVisibleToUser() || node.isScrollable()
+          || hasExplicitRowOrder(node) || LocalTraversalOrder.isCompose(node)
+          || WebInterfaceUtils.supportsWebActions(node)
+          || clippedBounds.width() <= 0 || clippedBounds.bottom > topEdge) {
+        continue;
+      }
+      if (AccessibilityNodeInfoUtils.takesFocusWhenVisible(node)) {
+        return true;
+      }
+      for (int i = 0; i < node.getChildCount(); i++) {
+        if (++read > MAX_ITEM_NODES_CHECKED || SystemClock.uptimeMillis() >= deadline) {
+          return false;
+        }
+        AccessibilityNodeInfoCompat child = node.getChild(i);
+        if (child != null) {
+          clipped.add(child);
+        }
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Focuses the control before the pivot in the row shown by {@link #revealBeforeReturningToRow},
+   * or the row itself. Returns false, for the usual search after a scroll, when the row is gone or
+   * now shows another item.
+   */
+  private boolean focusPreviousControlAfterReveal(
+      AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat row, int rowIndex,
+      AccessibilityNodeInfoCompat pivot, NavigationAction action, EventId eventId) {
+    if (ScrollEventInterpreter.directTouchSince(lastAutoScrollUptime)) {
+      return true;
+    }
+    if (BuildVersionUtils.isAtLeastT()) {
+      service.clearCachedSubtree(row.unwrap());
+    }
+    AccessibilityNodeInfoCompat target = focusAfterReveal(list, row, rowIndex, pivot);
+    if (target == null) {
+      LogUtils.d(TAG, "Focus after revealing the previous controls: row changed; searching.");
+      return false;
+    }
+    if (!target.equals(row) && setAccessibilityFocusInternal(target, action, eventId)) {
+      LogUtils.d(TAG, "Focus after revealing the previous controls: control.");
+      return true;
+    }
+    LogUtils.d(TAG, "Focus after revealing the previous controls: row.");
+    setAccessibilityFocusInternal(row, action, eventId);
+    return true;
+  }
+
+  /**
+   * The node to focus after {@code row}, at {@code rowIndex} of {@code list}, was shown for a
+   * backward swipe from {@code pivot}: the control before the pivot in the row, or the row when the
+   * pivot changed or nothing in the row comes before it. Null when the row is gone, hidden, moved to
+   * another list or shows another item. Refreshes {@code pivot}.
+   */
+  @VisibleForTesting
+  static @Nullable AccessibilityNodeInfoCompat focusAfterReveal(
+      AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat row, int rowIndex,
+      AccessibilityNodeInfoCompat pivot) {
+    if (!row.refresh() || !row.isVisibleToUser() || !list.equals(row.getParent())) {
+      return null;
+    }
+    CollectionItemInfoCompat item = row.getCollectionItemInfo();
+    if (item == null || item.getRowIndex() != rowIndex) {
+      return null;
+    }
+    CharSequence label =
+        pivot.getContentDescription() != null ? pivot.getContentDescription() : pivot.getText();
+    if (!pivot.refresh() || !pivot.isVisibleToUser() || !pivot.isAccessibilityFocused()
+        || !TextUtils.equals(label,
+            pivot.getContentDescription() != null ? pivot.getContentDescription() : pivot.getText())
+        || !row.equals(itemOf(pivot, list))) {
+      return row;
+    }
+    long deadline = SystemClock.uptimeMillis() + MAX_ITEM_CHECK_MS;
+    OrderedTraversalStrategy order =
+        new OrderedTraversalStrategy(row, () -> SystemClock.uptimeMillis() >= deadline);
+    AccessibilityNodeInfoCompat previous = order.containsNode(pivot)
+            && rowOrderDecision(order) == TwoRowDecision.SEARCH
+        ? TraversalStrategyUtils.searchFocus(order, pivot, SEARCH_FOCUS_BACKWARD,
+            NavigationTarget.createNodeFilter(NavigationTarget.TARGET_DEFAULT, order.getSpeakingNodesCache()))
+        : null;
+    if (previous != null && !previous.equals(row) && previous.refresh()
+        && AccessibilityNodeInfoUtils.isVisible(previous) && row.equals(itemOf(previous, list))) {
+      return previous;
+    }
+    return row;
   }
 
   /** Generates the speech and hint for the current focused single link. */
@@ -4236,8 +4469,8 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   /**
-   * Finds the next or previous web element. If it fails, jump out of the WebView container to find
-   * the next or previous native element as the fallback.
+   * Finds the item past a web page's first or last item: its last item when going back into it, or
+   * the native item before or after the page.
    */
   private NavigationResult navigateToHtmlTargetWithFallBack(
       AccessibilityNodeInfoCompat webPivot,
@@ -4245,8 +4478,9 @@ public class FocusProcessorForLogicalNavigation {
       Filter<AccessibilityNodeInfoCompat> nodeFilter,
       TraversalStrategy traversalStrategy,
       EventId eventId) {
-    if (navigateToHtmlTargetExpectingFocus(webPivot, navigationAction, eventId)
-        || focusLastWebItem(webPivot, navigationAction, eventId)) {
+    // The browse buffer found no item past the pivot: the move leaves the page, or going back into
+    // the page from after it, goes to its last item.
+    if (focusLastWebItem(webPivot, navigationAction, eventId)) {
       return NavigationResult.create(NavigationResult.Type.WEB_ELEMENT);
     }
     return findTargetOutsideWebView(webPivot, navigationAction, nodeFilter, traversalStrategy);
@@ -4254,9 +4488,7 @@ public class FocusProcessorForLogicalNavigation {
 
   /**
    * Going back into the WebView {@code webView} from the item after it, as when wrapping around
-   * from the first item of the window, focuses the last item of its page from the page's node tree.
-   * Firefox's page finds no item before the WebView itself, where Chromium's finds its last item,
-   * and the move would otherwise pass over the page to the item before the WebView.
+   * from the first item of the window, focuses the last item of its page from the browse buffer.
    */
   private boolean focusLastWebItem(
       AccessibilityNodeInfoCompat webView, NavigationAction navigationAction, EventId eventId) {
@@ -4267,9 +4499,13 @@ public class FocusProcessorForLogicalNavigation {
             != TraversalStrategy.SEARCH_FOCUS_BACKWARD) {
       return false;
     }
-    @Nullable AccessibilityNodeInfoCompat target = WebTreeOrder.findLast(webView);
-    LogUtils.d(TAG, "Last web item from the node tree: %s", target);
-    if (target == null || !setAccessibilityFocusInternal(target, navigationAction, eventId)) {
+    @Nullable BrowseBuffer buffer = BrowseBuffers.bufferFor(webView);
+    if (buffer == null || buffer.getSize() == 0) {
+      return false;
+    }
+    AccessibilityNodeInfoCompat target = buffer.getItems().get(buffer.getScope().getLast()).getNode();
+    LogUtils.d(TAG, "Last web item from the browse buffer: %s", target);
+    if (!setAccessibilityFocusInternal(target, navigationAction, eventId)) {
       return false;
     }
     showWebItemOnScreen(target, eventId);
@@ -4277,68 +4513,342 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   /**
-   * Asks the web page to move focus from {@code webPivot}, as {@link #navigateToHtmlTarget} does,
-   * and when it moves to the next or previous item, has its focus event checked for leaving a row.
-   * The next or previous item is taken from the page's node tree instead where that is clear:
-   * Chromium's own search can skip items, or find none, in a page that was just loaded.
+   * Moves by {@code navigationAction} in the web page that {@code currentFocus} is on, by the
+   * page's browse buffer: the next item, heading, link, control or container, or the first or last
+   * item. Returns false, leaving the move to the usual navigation, outside web content, for other
+   * moves, and at the first or last item of the page, from where the move leaves the page.
    */
-  private boolean navigateToHtmlTargetExpectingFocus(
-      AccessibilityNodeInfoCompat webPivot, NavigationAction navigationAction, EventId eventId) {
-    if (isMoveToNextOrPreviousItem(navigationAction)) {
-      int logicalDirection =
-          TraversalStrategyUtils.getLogicalDirection(
-              navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service));
-      long searchStart = SystemClock.uptimeMillis();
-      @Nullable AccessibilityNodeInfoCompat target =
-          WebTreeOrder.find(
-              webPivot, logicalDirection == TraversalStrategy.SEARCH_FOCUS_FORWARD);
-      LogUtils.d(
-          TAG,
-          "Web node tree searched in %d ms, %s",
-          SystemClock.uptimeMillis() - searchStart,
-          (target == null) ? "asking the page" : "found");
-      if (target != null
-          && setAccessibilityFocusInternal(
-              target,
-              navigationAction,
-              /* linkIndex= */ -1,
-              columnWrap(webPivot, target, navigationAction, logicalDirection),
-              eventId)) {
-        LogUtils.d(TAG, "Web item from the node tree: %s", target);
-        showWebItemOnScreen(target, eventId);
-        return true;
-      }
-    }
-    if (!navigateToHtmlTarget(webPivot, navigationAction, eventId)) {
-      return false;
-    }
-    if (isMoveToNextOrPreviousItem(navigationAction)) {
-      // The page moves the focus, so its focus event shows where it went.
-      boolean rtl = WindowUtils.isScreenLayoutRTL(service);
-      ColumnWrap.expectWebFocus(
-          webPivot,
-          TraversalStrategyUtils.getLogicalDirection(navigationAction.searchDirection, rtl)
-              == TraversalStrategy.SEARCH_FOCUS_FORWARD,
-          rtl);
-    }
-    return true;
+  private boolean navigateInBrowseBuffer(
+      @Nullable AccessibilityNodeInfoCompat currentFocus,
+      NavigationAction navigationAction,
+      EventId eventId) {
+    return navigateInBrowseBuffer(
+        currentFocus, navigationAction, eventId, /* steps= */ 1, /* pivotGiven= */ false);
   }
 
   /**
-   * Scrolls a web item that focus has moved to from the page's node tree onto the screen when it is
-   * wholly or partly outside the page's viewport. Chromium scrolls for its own next and previous
-   * item actions, but for an accessibility focus action only while no hover is in progress, and a
-   * paragraph left outside the viewport is not moved through by character or word. The page's
-   * scroll comes within the navigation's scroll window, so it is not taken for a manual scroll.
-   * (#621)
+   * As {@link #navigateInBrowseBuffer(AccessibilityNodeInfoCompat, NavigationAction, EventId)},
+   * moving {@code steps} items at once and focusing only the last, for moves that waited for more
+   * of the page. With {@code pivotGiven}, the move goes from {@code currentFocus}, an item that
+   * isn't focused, rather than from browse mode's focused item.
    */
+  private boolean navigateInBrowseBuffer(
+      @Nullable AccessibilityNodeInfoCompat currentFocus,
+      NavigationAction navigationAction,
+      EventId eventId,
+      int steps,
+      boolean pivotGiven) {
+    if (currentFocus == null) {
+      // A page that drew browse mode's item again as a new node leaves no accessibility focus:
+      // the move goes on from browse mode's place.
+      currentFocus = BrowseBuffers.getFocusedItem();
+      if (currentFocus == null) {
+        return false;
+      }
+    }
+    int actionType = navigationAction.actionType;
+    boolean jump =
+        actionType == NavigationAction.JUMP_TO_TOP || actionType == NavigationAction.JUMP_TO_BOTTOM;
+    int targetType = navigationAction.targetType;
+    if (!jump
+        && (actionType != NavigationAction.DIRECTIONAL_NAVIGATION
+            || !browsesTo(targetType)
+            || navigationAction.searchDirection == TraversalStrategy.SEARCH_FOCUS_UNKNOWN)) {
+      return false;
+    }
+    if (BrowseBuffers.hasPendingMoves()) {
+      if (isSameMove(navigationAction, waitingBrowseMove)) {
+        // Another of the moves waiting for more of the page: they run as one, which focuses only
+        // the item the last one reaches.
+        waitingBrowseSteps++;
+        LogUtils.d(TAG, "Browse buffer: %d moves waiting for more of the page", waitingBrowseSteps);
+        return true;
+      }
+      // Another move, such as one back, replaces the moves waiting for more of the page.
+      BrowseBuffers.dropPendingMove();
+    }
+    @Nullable BrowseBuffer buffer = BrowseBuffers.bufferFor(currentFocus);
+    if (buffer == null && currentFocus.equals(BrowseBuffers.getFocusedItem())) {
+      // Browse mode's item is gone from the page, so it is on no page by its parents.
+      buffer = BrowseBuffers.bufferOfPlace(currentFocus.getWindowId());
+    }
+    if (buffer == null || buffer.getSize() == 0) {
+      return false;
+    }
+    if (!pivotGiven) {
+      currentFocus = BrowseBuffers.pivotFor(currentFocus, buffer);
+    }
+    int found = buffer.indexOf(currentFocus);
+    boolean placed = false;
+    if (found < 0 && !jump && !currentFocus.equals(buffer.getRoot())) {
+      // The page replaced its nodes since the item was focused: find the item again by its text
+      // and place, rather than starting at the top of the page.
+      int place = BrowseBuffers.placeIn(buffer, buffer.getComplete() || movingAfterWholeRead);
+      if (place == BrowseBuffers.PLACE_NOT_READ_YET) {
+        LogUtils.d(TAG, "Browse buffer: focused item not read again yet; waiting for more");
+        waitForMoreOfPage(buffer, currentFocus, pivotGiven, navigationAction, eventId, steps);
+        return true;
+      }
+      if (place >= 0) {
+        LogUtils.d(TAG, "Browse buffer: focused item found again as item %d", place);
+        found = place;
+        placed = true;
+      }
+    }
+    // From a node that holds items, such as the page itself, the next item is the first inside it.
+    int from = placed || buffer.isAtOrInside(currentFocus, found) ? found : found - 1;
+    if (!jump
+        && currentFocus.equals(buffer.getRoot())
+        && TraversalStrategyUtils.getLogicalDirection(
+                navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service))
+            == TraversalStrategy.SEARCH_FOCUS_BACKWARD) {
+      // Back from the page itself goes to what is before the page.
+      return false;
+    }
+    int index;
+    int stepsTaken = 0;
+    if (jump) {
+      index =
+          actionType == NavigationAction.JUMP_TO_TOP
+              ? buffer.getScope().getFirst()
+              : buffer.getScope().getLast();
+    } else {
+      boolean forward =
+          TraversalStrategyUtils.getLogicalDirection(
+                  navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service))
+              == TraversalStrategy.SEARCH_FOCUS_FORWARD;
+      if (targetType == NavigationTarget.TARGET_ROW
+          || targetType == NavigationTarget.TARGET_COLUMN) {
+        index =
+            BrowseBuffers.tableMove(
+                buffer, from, targetType == NavigationTarget.TARGET_ROW, forward);
+        if (index == BrowseBuffers.NOT_IN_TABLE) {
+          announce(service.getString(R.string.table_navigation_not_supported), eventId);
+          return true;
+        }
+        stepsTaken = index >= 0 ? steps : 0;
+      } else if (tableEdgeOf(targetType) >= 0) {
+        index = BrowseBuffers.tableEdge(buffer, from, tableEdgeOf(targetType), forward);
+        if (index == BrowseBuffers.NOT_IN_TABLE) {
+          announce(service.getString(R.string.table_navigation_not_supported), eventId);
+          return true;
+        }
+        stepsTaken = index >= 0 ? steps : 0;
+      } else {
+        index = -1;
+        int at = from;
+        for (int step = 0; step < steps; step++) {
+          final int stepFrom = at;
+          final BrowseBuffer pageBuffer = buffer;
+          int next =
+              buffer.next(
+                  stepFrom,
+                  forward,
+                  i -> BrowseBuffers.accepts(pageBuffer, i, stepFrom, targetType));
+          if (next < 0) {
+            break;
+          }
+          index = next;
+          at = next;
+          stepsTaken++;
+        }
+      }
+    }
+    boolean backward =
+        !jump
+            && TraversalStrategyUtils.getLogicalDirection(
+                    navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service))
+                == TraversalStrategy.SEARCH_FOCUS_BACKWARD;
+    if (!jump
+        && stepsTaken < steps
+        && !buffer.getComplete()
+        && !backward
+        && !movingAfterWholeRead) {
+      // Only the start of the page is read yet: the moves go on once more of it is read, from the
+      // item the ones taken reached.
+      LogUtils.d(TAG, "Browse buffer: no item there in the part read yet; waiting for the rest");
+      if (index >= 0) {
+        waitForMoreOfPage(
+            buffer,
+            buffer.getItems().get(index).getNode(),
+            /* pivotGiven= */ true,
+            navigationAction,
+            eventId,
+            steps - stepsTaken);
+      } else {
+        waitForMoreOfPage(buffer, currentFocus, pivotGiven, navigationAction, eventId, steps);
+      }
+      return true;
+    }
+    if (index < 0) {
+      LogUtils.d(TAG, "Browse buffer: no item there from item %d of %d", from, buffer.getSize());
+      if (jump
+          || targetType == NavigationTarget.TARGET_DEFAULT
+          || navigationAction.shouldContinueOutsideWeb) {
+        // Past the page's first or last item, the move goes on in the app around the page.
+        return false;
+      }
+      boolean forward =
+          TraversalStrategyUtils.getLogicalDirection(
+                  navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service))
+              == TraversalStrategy.SEARCH_FOCUS_FORWARD;
+      String name = NavigationTarget.htmlTargetToDisplayName(service, targetType);
+      if (TextUtils.isEmpty(name)) {
+        name = NavigationTarget.nativeTargetToDisplayName(service, targetType);
+      }
+      if (!TextUtils.isEmpty(name)) {
+        announce(
+            service.getString(forward ? R.string.end_of_page : R.string.start_of_page, name),
+            eventId);
+      }
+      return true;
+    }
+    AccessibilityNodeInfoCompat target = buffer.getItems().get(index).getNode();
+    if (!target.refresh()) {
+      // The page changed under the buffer. Reading it again here held up the main thread for 2 s
+      // on a long page: the page is read again off the main thread, and the move waits for it.
+      if (!buffer.getRoot().refresh()) {
+        return false;
+      }
+      if (movingAfterWholeRead && ++browseItemGoneReads > MAX_BROWSE_ITEM_GONE_READS) {
+        // A page that keeps drawing its items again while it is read.
+        LogUtils.d(TAG, "Browse buffer item gone after the page was read again");
+        browseItemGoneReads = 0;
+        return false;
+      }
+      LogUtils.d(TAG, "Browse buffer item gone: waiting for the page to be read again");
+      BrowseBuffers.markPageChanged(buffer.getRoot().getWindowId());
+      waitForMoreOfPage(buffer, currentFocus, pivotGiven, navigationAction, eventId, steps);
+      return true;
+    }
+    if (!setAccessibilityFocusInternal(target, navigationAction, eventId)) {
+      return false;
+    }
+    BrowseBuffers.noteFocused(target);
+    browseItemGoneReads = 0;
+    LogUtils.d(TAG, "Browse buffer item %d of %d: %s", index, buffer.getSize(), target);
+    if (!jump) {
+      // A jump to the first or last item has no direction.
+      lastLogicalDirection =
+          TraversalStrategyUtils.getLogicalDirection(
+              navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service));
+    }
+    showWebItemOnScreen(target, eventId);
+    return true;
+  }
+
+  // The kind of move that waits for more of a page to be read, while one does.
+  private @Nullable NavigationAction waitingBrowseMove;
+
+  // How many items the waiting move goes on by when it runs: one for each such move made.
+  private int waitingBrowseSteps;
+
+  // How many times in a row a move's item was gone from a page read again whole.
+  private int browseItemGoneReads;
+
+  // Most reads a move waits for while the page keeps drawing its item again.
+  private static final int MAX_BROWSE_ITEM_GONE_READS = 3;
+
+  /**
+   * Has the move of {@code steps} items from {@code pivot} wait for more of the page of {@code
+   * buffer} to be read, as it is read and once it is read whole. Further moves of the same kind add
+   * to its steps.
+   */
+  private void waitForMoreOfPage(
+      BrowseBuffer buffer,
+      AccessibilityNodeInfoCompat pivot,
+      boolean pivotGiven,
+      NavigationAction navigationAction,
+      EventId eventId,
+      int steps) {
+    waitingBrowseMove = navigationAction;
+    waitingBrowseSteps = steps;
+    BrowseBuffers.afterWholeRead(
+        buffer.getRoot().getWindowId(),
+        lastChance -> {
+          // A page too large to read whole ends where its read ended.
+          int waitingSteps = Math.max(1, waitingBrowseSteps);
+          waitingBrowseSteps = 0;
+          movingAfterWholeRead = lastChance;
+          try {
+            navigateInBrowseBuffer(pivot, navigationAction, eventId, waitingSteps, pivotGiven);
+          } finally {
+            movingAfterWholeRead = false;
+          }
+        });
+  }
+
+  /** Whether {@code a} and {@code b} move the same way: same action, target and direction. */
+  private static boolean isSameMove(NavigationAction a, @Nullable NavigationAction b) {
+    return b != null
+        && a.actionType == b.actionType
+        && a.targetType == b.targetType
+        && a.searchDirection == b.searchDirection;
+  }
+
+  // Whether a browse buffer move goes on after waiting for the whole page to be read.
+  private boolean movingAfterWholeRead;
+
+  /** Whether moves to {@code targetType} in web content go by the browse buffer. */
+  /** The edge of a table that moves to {@code targetType} go to, or -1 for other moves. */
+  private static int tableEdgeOf(@TargetType int targetType) {
+    return switch (targetType) {
+      case NavigationTarget.TARGET_HTML_ELEMENT_ROW_BOUNDS -> BrowseBuffers.EDGE_OF_ROW;
+      case NavigationTarget.TARGET_HTML_ELEMENT_COLUMN_BOUNDS -> BrowseBuffers.EDGE_OF_COLUMN;
+      case NavigationTarget.TARGET_HTML_ELEMENT_TABLE_BOUNDS -> BrowseBuffers.EDGE_OF_TABLE;
+      default -> -1;
+    };
+  }
+
+  private static boolean browsesTo(@TargetType int targetType) {
+    return targetType == NavigationTarget.TARGET_DEFAULT
+        || targetType == NavigationTarget.TARGET_HTML_ELEMENT_VISITED_LINK
+        || tableEdgeOf(targetType) >= 0
+        || targetType == NavigationTarget.TARGET_ROW
+        || targetType == NavigationTarget.TARGET_COLUMN
+        || targetType == NavigationTarget.TARGET_HEADING
+        || targetType == NavigationTarget.TARGET_CONTROL
+        || targetType == NavigationTarget.TARGET_LINK
+        || (NavigationTarget.isWebOnlyTarget(targetType)
+            && !NavigationTarget.supportsTableNavigation(targetType));
+  }
+
   private void showWebItemOnScreen(AccessibilityNodeInfoCompat target, EventId eventId) {
+    if (BrowseRoles.isGecko(target)) {
+      // Gecko shows no item on its own: its page scrolls until the item is on screen.
+      AccessibilityNodeInfoCompat page = BrowseBuffers.pageOf(target);
+      if (page != null) {
+        GeckoScroll.show(target, page);
+      }
+      return;
+    }
+    webShowCheck.removeCallbacksAndMessages(null);
     if (!WebInterfaceUtils.isOutsideWebViewport(target)) {
       return;
     }
-    boolean shown = showOnScreen(target, eventId);
-    LogUtils.i(TAG, "Web item outside the viewport, shown on screen: %s", shown);
+    // Chromium scrolls an item that gets accessibility focus into view itself, once no hover is in
+    // progress. Asking it too held up each move for the page's answer: only an item it leaves
+    // outside the viewport is shown here.
+    webShowCheck.postDelayed(
+        () -> {
+          if (!target.equals(BrowseBuffers.getFocusedItem()) || !target.refresh()) {
+            return;
+          }
+          if (!WebInterfaceUtils.isOutsideWebViewport(target)) {
+            LogUtils.d(TAG, "Web item shown by the page");
+            return;
+          }
+          boolean shown = showOnScreen(target, eventId);
+          LogUtils.i(TAG, "Web item left outside the viewport, shown on screen: %s", shown);
+        },
+        WEB_SHOW_CHECK_MS);
   }
+
+  /** Checks that the page showed the web item a move focused, after it had time to. */
+  private final Handler webShowCheck = new Handler(Looper.getMainLooper());
+
+  /** How long after a move the page has to show the item before SandFly asks it to. */
+  private static final long WEB_SHOW_CHECK_MS = 300;
 
   /** Finds the node next to the WebView that holds {@code webPivot}, in the window's order. */
   private NavigationResult findTargetOutsideWebView(
@@ -4346,16 +4856,39 @@ public class FocusProcessorForLogicalNavigation {
       NavigationAction navigationAction,
       Filter<AccessibilityNodeInfoCompat> nodeFilter,
       TraversalStrategy traversalStrategy) {
-    AccessibilityNodeInfoCompat webContainer = webPivot;
-    if (Role.getRole(webPivot) != Role.ROLE_WEB_VIEW) {
-      webContainer = WebInterfaceUtils.ascendToWebView(webPivot);
+    // From the outermost WebView: the page's document inside it is a stop of its own otherwise.
+    @Nullable AccessibilityNodeInfoCompat webContainer = BrowseBuffers.pageOf(webPivot);
+    if (webContainer == null) {
+      webContainer =
+          Role.getRole(webPivot) == Role.ROLE_WEB_VIEW
+              ? webPivot
+              : WebInterfaceUtils.ascendToWebView(webPivot);
     }
     if (webContainer == null) {
       return NavigationResult.create(NavigationResult.Type.EMPTY);
     }
+    AccessibilityNodeInfoCompat start = webContainer;
+    if (TraversalStrategyUtils.getLogicalDirection(
+            navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service))
+        == TraversalStrategy.SEARCH_FOCUS_FORWARD) {
+      // The page's own nodes follow the WebView in the window's order, so forward from the WebView
+      // finds the page again: an app's WebView last in its window would never reach the wrap.
+      @Nullable
+      AccessibilityNodeInfoCompat last =
+          traversalStrategy.focusFirst(webContainer, TraversalStrategy.SEARCH_FOCUS_BACKWARD);
+      if (last != null) {
+        start = last;
+      }
+    }
+    @Nullable
     AccessibilityNodeInfoCompat target =
         TraversalStrategyUtils.searchFocus(
-            traversalStrategy, webContainer, navigationAction.searchDirection, nodeFilter);
+            traversalStrategy, start, navigationAction.searchDirection, nodeFilter);
+    if (target != null && AccessibilityNodeInfoUtils.hasAncestor(target, webContainer)) {
+      LogUtils.d(TAG, "Page exit found the page again: %s", target);
+      target = null;
+    }
+    LogUtils.d(TAG, "Page exit from %s: %s", start, target);
     return NavigationResult.create(target);
   }
 
@@ -5343,6 +5876,36 @@ public class FocusProcessorForLogicalNavigation {
         eventId, Feedback.scrollEnsureOnScreen(scrollableNode, nodeToFocus));
   }
 
+  /**
+   * The first item of the web page that a move to the next item enters at {@code target}, the page
+   * itself, so that the move reads the page's content rather than the WebView; otherwise {@code
+   * target}.
+   */
+  private AccessibilityNodeInfoCompat firstItemOfPageEntered(
+      AccessibilityNodeInfoCompat target, NavigationAction navigationAction) {
+    if (navigationAction.actionType != NavigationAction.DIRECTIONAL_NAVIGATION
+        || navigationAction.targetType != NavigationTarget.TARGET_DEFAULT
+        || Role.getRole(target) != Role.ROLE_WEB_VIEW
+        || TraversalStrategyUtils.getLogicalDirection(
+                navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service))
+            != TraversalStrategy.SEARCH_FOCUS_FORWARD) {
+      return target;
+    }
+    @Nullable BrowseBuffer buffer = BrowseBuffers.bufferFor(target);
+    // The page, or its document inside the WebView, holds the items rather than being one.
+    if (buffer == null
+        || buffer.getSize() == 0
+        || buffer.isAtOrInside(target, buffer.indexOf(target))) {
+      return target;
+    }
+    AccessibilityNodeInfoCompat first = buffer.getItems().get(buffer.getScope().getFirst()).getNode();
+    if (!first.refresh()) {
+      return target;
+    }
+    LogUtils.d(TAG, "Page entered: its first item instead of the page itself");
+    return first;
+  }
+
   private boolean setAccessibilityFocusInternal(
       AccessibilityNodeInfoCompat target, NavigationAction navigationAction, EventId eventId) {
     return setAccessibilityFocusInternal(target, navigationAction, /* linkIndex= */ -1, eventId);
@@ -5363,6 +5926,7 @@ public class FocusProcessorForLogicalNavigation {
       int linkIndex,
       int columnWrap,
       EventId eventId) {
+    target = firstItemOfPageEntered(target, navigationAction);
     // Clear the "reachEdge" flag.
     reachEdge = false;
     resetLastScrolledNodeForNativeMacroGranularity();
@@ -7227,6 +7791,12 @@ public class FocusProcessorForLogicalNavigation {
           },
           LIST_STOPPED_MS + FRAME_MS);
     }
+    ReportNotes.scrolls.add(
+        "For a swipe from "
+            + ReportNotes.nodeName(pivot)
+            + ", attempt "
+            + navigationAction.autoScrollAttempt
+            + (scrolled ? "" : ", not scrolled"));
     if (LogUtils.shouldLog(Log.INFO)) {
       Rect listBounds = new Rect();
       scrollableNodeInfo.getNode().getBoundsInScreen(listBounds);
@@ -7535,6 +8105,12 @@ public class FocusProcessorForLogicalNavigation {
 
     /** Whether the row structure or identity ruled out the neighboring-row search. */
     boolean rejectedTwoRows;
+
+    /**
+     * Whether, at the last look, an item past the pivot's was in the list but under a system bar,
+     * such as the navigation bar, which Android reports as not visible to the user.
+     */
+    boolean pastItemCovered;
 
     /** A read of the whole list took longer than {@link #TRACK_READ_MS} while it moved. */
     boolean listReadTooSlow;
@@ -8052,12 +8628,23 @@ public class FocusProcessorForLogicalNavigation {
         header.getBoundsInScreen(headerBounds);
       }
     }
+    boolean pastItemCovered = false;
     for (AccessibilityNodeInfoCompat child : children) {
       if (child.equals(track.pivotItem)) {
         continue;
       }
       AccessibilityNodeInfoCompat fresh = AccessibilityNodeInfoCompat.obtain(child);
-      if ((!itemsRead && !fresh.refresh()) || !fresh.isVisibleToUser()) {
+      if (!itemsRead && !fresh.refresh()) {
+        continue;
+      }
+      if (!fresh.isVisibleToUser()) {
+        if (!pastItemCovered && itemBounds != null) {
+          fresh.getBoundsInScreen(bounds);
+          pastItemCovered =
+              isPastItem(bounds, itemBounds, track.itemsComeBelow)
+                  && SystemBarCover.isCovered(
+                      fresh, track.listBounds, SystemBarCover.systemBarBounds(service));
+        }
         continue;
       }
       fresh.getBoundsInScreen(bounds);
@@ -8081,6 +8668,7 @@ public class FocusProcessorForLogicalNavigation {
         nearestBounds.set(bounds);
       }
     }
+    track.pastItemCovered = pastItemCovered;
     if (nearest == null) {
       return false;
     }
@@ -9713,6 +10301,20 @@ public class FocusProcessorForLogicalNavigation {
           state = LIST_STOPPED;
         }
       }
+      // The next item is still under a system bar, such as the navigation bar, and the list's
+      // scroll events show its scroll nearly ended: it takes another scroll, which needn't wait
+      // for the events to go quiet. Super Launcher's widget list shows a strip above the
+      // navigation bar and scrolls a fraction of it per scroll action: each item took several.
+      boolean slowedPastCoveredItem =
+          state == LIST_MOVING
+              && !track.pivotFillsList
+              && !continuedWhileSlowing
+              && slowedWithItemCovered(
+                  track.pastItemCovered, events, lastScrollStep, previousScrollStep);
+      if (slowedPastCoveredItem) {
+        LogUtils.d(TAG, "The next item is under a system bar and the list has slowed down.");
+        state = LIST_STOPPED;
+      }
       boolean finishedAfterFailedRead = state == LIST_MOVING && canFinishFailedEarlyRead(track);
       if (finishedAfterFailedRead) {
         // The usual recovery does the only full read. A missing target can still go through
@@ -9745,9 +10347,13 @@ public class FocusProcessorForLogicalNavigation {
       // A slowing row can still move a little further. Do not teach scrolling ahead a page size
       // from an unfinished page.
       FailedReadMotion motion = track.callback.failedReadMotion;
-      int measuredPage = finishedAfterFailedRead && motion != null && motion.measuredFullPage()
-          ? motion.pageDistance : 0;
-      if (!continuedWhileSlowing && (!finishedAfterFailedRead || measuredPage > 0)) {
+      int measuredPage =
+          finishedAfterFailedRead && motion != null && motion.measuredFullPage()
+              ? motion.pageDistance
+              : 0;
+      if (!continuedWhileSlowing
+          && !slowedPastCoveredItem
+          && (!finishedAfterFailedRead || measuredPage > 0)) {
         learnPage(
             track.scrollable,
             measuredPage > 0 ? measuredPage : Math.abs(deltaY),
@@ -9953,6 +10559,17 @@ public class FocusProcessorForLogicalNavigation {
       return LIST_STOPPED;
     }
     return LIST_MOVING;
+  }
+
+  /**
+   * Whether a list whose item past the pivot's was in the list but under a system bar, when {@code
+   * pastItemCovered}, counts as stopped: its scroll has sent {@code events} scroll events, the last
+   * of which moved under half as far as the one before.
+   */
+  @VisibleForTesting
+  static boolean slowedWithItemCovered(
+      boolean pastItemCovered, int events, int lastStep, int previousStep) {
+    return pastItemCovered && events >= 2 && 2L * lastStep < previousStep;
   }
 
   // Lists such as Compose lazy lists jump a whole page at once and send one scroll event for it.
@@ -12673,19 +13290,9 @@ public class FocusProcessorForLogicalNavigation {
           rowDescription(nodeToFocus));
     }
 
-    // If we're moving backward with default target from native views to WebView container node,
-    // automatically descend to the last element in the WebView.
-    int logicalDirection =
-        TraversalStrategyUtils.getLogicalDirection(
-            navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service));
-    if (logicalDirection == TraversalStrategy.SEARCH_FOCUS_BACKWARD) {
-      // We don't need to check role of the last focused node, because auto-scroll always
-      // happens on native pivot.
-      if (Role.getRole(nodeToFocus) == Role.ROLE_WEB_VIEW) {
-        if (navigateToHtmlTarget(/* pivot= */ nodeToFocus, navigationAction, eventId)) {
-          return;
-        }
-      }
+    // Moving back from native views to a WebView goes to the last item of its page.
+    if (focusLastWebItem(nodeToFocus, navigationAction, eventId)) {
+      return;
     }
 
     if (shouldReEnsureSmallNodeOnScreen(focusBeforeScroll, nodeToFocus, navigationAction)) {
@@ -13297,6 +13904,10 @@ public class FocusProcessorForLogicalNavigation {
 
     /** Whether the scroll was a jump to a row. */
     private boolean isJump;
+
+    /** A clipped row shown before considering its previous control for focus. */
+    private @Nullable AccessibilityNodeInfoCompat rowRevealedBeforeFocus;
+    private int revealedRowIndex;
     /** Whether this jump follows a forward page that already failed to move the list. */
     private boolean isRecoveryJump;
     private boolean verifyingTextRow;
@@ -13359,6 +13970,17 @@ public class FocusProcessorForLogicalNavigation {
 
       final NavigationAction navigationAction =
           provideNavigationActionByScrollDelta(scrollDeltaX, scrollDeltaY);
+
+      if (rowRevealedBeforeFocus != null) {
+        AccessibilityNodeInfoCompat row = rowRevealedBeforeFocus;
+        rowRevealedBeforeFocus = null;
+        if (parent.focusPreviousControlAfterReveal(
+            scrolledNode, row, revealedRowIndex, pivot, navigationAction, eventId)) {
+          clear();
+          return;
+        }
+        // The row is gone or shows another item: search from the pivot as after any scroll.
+      }
 
       LogUtils.d(
           TAG,

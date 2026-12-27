@@ -244,4 +244,19 @@
     <string name="macro_list_on_screen">Zoznam na obrazovke</string>
     <string name="macro_insert_value">Vložiť hodnotu</string>
     <string name="macro_value_clipboard">Schránka</string>
+    <string name="macro_do_ask_ai">Opýtať sa AI</string>
+    <string name="macro_add_folder">Pridať priečinok</string>
+    <string name="macro_folders">Priečinky</string>
+    <string name="macro_folder">Priečinok</string>
+    <string name="macro_no_folder">Bez priečinka</string>
+    <string name="macro_delete_folder">Odstrániť priečinok</string>
+    <string name="macro_folder_menu_show_as">Zobraziť ponuku ako</string>
+    <string name="macro_delete_folder_confirm">Odstrániť priečinok <xliff:g id="name" example="Messages">%1$s</xliff:g>? Jeho makrá sa z neho presunú.</string>
+    <string name="macro_silent_stop">Zastaviť bez oznámenia pri Nenájdené alebo Časový limit vypršal</string>
+    <string name="macro_folders_full">Nepridané: existuje <xliff:g id="count" example="1000">%1$d</xliff:g> priečinkov</string>
+    <string name="macro_folder_command">Priečinok makier <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Priečinok makier <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Spustiť pri pripojení zvukového zariadenia</string>
+    <string name="macro_on_disconnect">Spustiť pri odpojení zvukového zariadenia</string>
+    <string name="macro_value_audio">Pripojené zvukové zariadenia</string>
 </resources>

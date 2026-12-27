@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">ဖန်သားပြင် ပြထားသည်</string>
     <string name="individual_sound_full_charge">အားအပြည့်</string>
     <string name="individual_sound_emoji">အီမိုဂျီ</string>
+    <string name="individual_sound_unlock">လော့ခ်ဖွင့်ခြင်း</string>
+    <string name="individual_vibration_braille_space_or_cursor">မျက်မမြင်စာရေးစနစ် လက်ကွက်- စပေ့စ် သို့မဟုတ် ကာဆာရွှေ့ခြင်း</string>
+    <string name="individual_vibration_braille_delete">မျက်မမြင်စာရေးစနစ် လက်ကွက်- အက္ခရာ ဖျက်ခြင်း</string>
 </resources>

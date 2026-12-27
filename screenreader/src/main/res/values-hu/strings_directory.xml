@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">Rendezés</string>
+    <string name="directory_sort_name">Név, A–Z</string>
+    <string name="directory_sort_name_descending">Név, Z–A</string>
+    <string name="directory_sort_added">Legutóbb hozzáadott</string>
+    <string name="directory_sort_updated">Legutóbb frissített</string>
+    <string name="directory_sort_rating">Legjobbra értékelt</string>
+    <string name="directory_sort_downloads">Legtöbbet letöltött</string>
+    <string name="directory_category">Kategória</string>
+    <string name="directory_category_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> kategóriája</string>
+    <string name="directory_category_all">Összes kategória</string>
+    <string name="directory_category_none">Nincs kategória</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> elem</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> elem</item>
+    </plurals>
+    <string name="directory_category_value">Kategória: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">Kategória kiválasztása</string>
+    <string name="directory_no_categories">Nincsenek kategóriák</string>
+    <string name="directory_error_category">Ez a kategória nem érhető el ehhez az elemtípushoz.</string>
+</resources>

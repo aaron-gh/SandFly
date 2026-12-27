@@ -20,4 +20,5 @@
     <string name="update_install_canceled">Güncelleme iptal edildi</string>
     <string name="update_allow_install">SandFly\'nin uygulamaları yüklemesine izin verin, ardından güncellemeyi tekrar deneyin</string>
     <string name="update_download_failed">Güncelleme indirilemedi</string>
+    <string name="title_pref_auto_install_updates">Güncellemeleri otomatik olarak yükle</string>
 </resources>

@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">ပွတ်တိုက်ခြင်းများ</string>
     <string name="gesture_trainer_try_gesture">လက်ဟန်ကို စမ်းကြည့်ရန်</string>
     <string name="gesture_trainer_advice_tap_hold">နောက်ဆုံးတို့ချက်တွင် လက်ချောင်းများ စောစွာ ကြွသည်။ <xliff:g id="setting">%1$s</xliff:g> ကို ပိုတိုစွာ သတ်မှတ်လျှင် ပိုတိုသော ဖိထားမှုကို ခွင့်ပြုသည်။</string>
+    <string name="gesture_trainer_finding_tap_both_halves">လက်ချောင်းများသည် မျက်နှာပြင်၏ တစ်ခြမ်းစလုံးတွင် တို့ခဲ့သည်။</string>
+    <string name="gesture_trainer_group_hold_zones">တစ်ခြမ်း သို့မဟုတ် လေးပုံတစ်ပုံတွင် ဖိထားပြီးနောက် လက်ဟန်</string>
+    <string name="gesture_trainer_zone_top_half">အပေါ်တစ်ခြမ်း</string>
+    <string name="gesture_trainer_zone_bottom_half">အောက်တစ်ခြမ်း</string>
+    <string name="gesture_trainer_zone_left_half">ဘယ်တစ်ခြမ်း</string>
+    <string name="gesture_trainer_zone_right_half">ညာတစ်ခြမ်း</string>
+    <string name="gesture_trainer_zone_top_left_quarter">ဘယ်ဘက်အပေါ် လေးပုံတစ်ပုံ</string>
+    <string name="gesture_trainer_zone_top_right_quarter">ညာဘက်အပေါ် လေးပုံတစ်ပုံ</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">ဘယ်ဘက်အောက် လေးပုံတစ်ပုံ</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">ညာဘက်အောက် လေးပုံတစ်ပုံ</string>
+    <string name="gesture_trainer_how_hold_start">လက်ချောင်းတစ်ချောင်းကို အစွန်းများနှင့် ခွာ၍ မျက်နှာပြင်ပေါ်တွင် ဖိထားပြီး ငြိမ်ငြိမ် ထားပါ။ အနည်းဆုံး <xliff:g id="ms">%1$d</xliff:g> ms ကြာပြီးနောက် ၎င်းကို ဖိထားစဉ် ကျန်လက်ဟန်ကို အခြားလက်ချောင်းများဖြင့် လုပ်ပါ။</string>
+    <string name="gesture_trainer_how_hold_start_zone">လက်ချောင်းတစ်ချောင်းကို မျက်နှာပြင်၏ <xliff:g id="zone">%1$s</xliff:g>တွင် အစွန်းများနှင့် ခွာ၍ ဖိထားပြီး ငြိမ်ငြိမ် ထားပါ။ အနည်းဆုံး <xliff:g id="ms">%2$d</xliff:g> ms ကြာပြီးနောက် ၎င်းကို ဖိထားစဉ် ကျန်လက်ဟန်ကို အခြားလက်ချောင်းများဖြင့် လုပ်ပါ။</string>
+    <string name="gesture_trainer_how_hold_end">ဖိထားသော လက်ချောင်းကို နောက်ဆုံးမှ ကြွပါ။</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="direction">%2$s</xliff:g> မျဉ်းဖြောင့်အတိုင်း အနည်းဆုံး <xliff:g id="mm">%3$d</xliff:g> မီလီမီတာ ဆွဲပြီး ကြွပါ။</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="first">%2$s</xliff:g> 2 စင်တီမီတာခန့် ဆွဲပါ၊ ထို့နောက် မကြွဘဲ <xliff:g id="second">%3$s</xliff:g> 2 စင်တီမီတာခန့် တည့်တည့် ပြန်ဆွဲပြီး ကြွပါ။</string>
+    <string name="gesture_trainer_how_hold_edge">လက်ချောင်းတစ်ချောင်းဖြင့် <xliff:g id="edge">%1$s</xliff:g>မှ အများဆုံး <xliff:g id="edge_width">%2$d</xliff:g> မီလီမီတာအတွင်း စပြီး မျက်နှာပြင်ထဲသို့ <xliff:g id="direction">%3$s</xliff:g> အနည်းဆုံး <xliff:g id="mm">%4$d</xliff:g> မီလီမီတာ ဆွဲပြီး ကြွပါ။</string>
+    <string name="gesture_trainer_how_hold_along">လက်ချောင်းတစ်ချောင်းဖြင့် <xliff:g id="edge">%1$s</xliff:g>မှ အများဆုံး <xliff:g id="edge_width">%2$d</xliff:g> မီလီမီတာအတွင်း စပြီး ၎င်းတစ်လျှောက် <xliff:g id="direction">%3$s</xliff:g> အနည်းဆုံး <xliff:g id="mm">%4$d</xliff:g> မီလီမီတာ ဆွဲပြီး ကြွပါ။</string>
+    <string name="gesture_trainer_how_hold_corner">မျက်နှာပြင်၏ <xliff:g id="corner">%2$s</xliff:g>ထောင့်တွင် အစွန်းနှစ်ဖက်စလုံးမှ <xliff:g id="size">%3$d</xliff:g> မီလီမီတာထက် မပိုစေဘဲ လက်ချောင်းတစ်ချောင်းဖြင့် <xliff:g id="taps">%1$s</xliff:g> တို့ပြီး မြန်မြန် ကြွပါ။</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">အခြားလက်ချောင်းများသည် ဖိထားသော လက်ချောင်းပြီးနောက် <xliff:g id="ms">%1$d</xliff:g> ms တွင် ထိခဲ့ပြီး ဖိထားသော လက်ချောင်းကို အရင် အနည်းဆုံး <xliff:g id="limit">%2$d</xliff:g> ms ဖိထားရမည်။</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">ပထမလက်ချောင်းကို ချပြီး အခြားလက်ချောင်းများ မျက်နှာပြင်ကို မထိမီ ခဏ စောင့်ပါ။</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">အခြားလက်ချောင်းများ လက်ဟန်ကို မပြီးမီ ဖိထားသော လက်ချောင်းကို ကြွလိုက်သည်။</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">အခြားလက်ချောင်းများ လက်ဟန်တစ်ခုလုံး လုပ်ပြီး ကြွသည်အထိ ပထမလက်ချောင်းကို မျက်နှာပြင်ပေါ်တွင် ထားပါ။</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">ဖိထားသော လက်ချောင်းအပြင် လက်ချောင်းများ- <xliff:g id="wanted">%2$d</xliff:g> အစား <xliff:g id="fingers">%1$d</xliff:g>။</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">ဖိထားသော လက်ချောင်းသည် <xliff:g id="zone">%1$s</xliff:g>တွင် ရှိခဲ့ပြီး ဤလေ့ကျင့်ခန်းတွင် ၎င်းကို <xliff:g id="wanted">%2$s</xliff:g>တွင် ဖိထားရမည်။</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">ဖိထားသော လက်ချောင်းကို လေ့ကျင့်ခန်းတွင် ဖော်ပြသော တစ်ခြမ်း သို့မဟုတ် လေးပုံတစ်ပုံ၏ အတွင်းပိုင်းတွင် မျက်နှာပြင်အလယ်နှင့် ခွာ၍ ထားပါ။</string>
+    <string name="gesture_trainer_measure_hold_first">ဖိထားသော လက်ချောင်းကို အခြားလက်ချောင်းများထက် <xliff:g id="ms">%1$d</xliff:g> ms စော၍ ချသည်</string>
 </resources>

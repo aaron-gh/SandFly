@@ -89,4 +89,578 @@
   <string name="color_purple">lila</string>
     <string name="granularity_sentence">Mondatok</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g> emoji</string>
+    <string name="math_role">képlet</string>
+    <string name="math_squared">%1$s a négyzeten</string>
+    <string name="math_cubed">%1$s a köbön</string>
+    <string name="math_power">%1$s, kitevő %2$s</string>
+    <string name="math_power_end">%1$s, kitevő %2$s, kitevő vége</string>
+    <string name="math_sub">%1$s alsó index %2$s</string>
+    <string name="math_sub_end">%1$s alsó index %2$s, alsó index vége</string>
+    <string name="math_prime">%1$s vessző</string>
+    <string name="math_double_prime">%1$s két vessző</string>
+    <string name="math_triple_prime">%1$s három vessző</string>
+    <string name="math_fraction_simple">%1$s per %2$s</string>
+    <string name="math_fraction">tört: %1$s per %2$s, tört vége</string>
+    <string name="math_square_root_simple">négyzetgyök %1$s</string>
+    <string name="math_square_root">négyzetgyök %1$s, gyök vége</string>
+    <string name="math_cube_root_simple">köbgyök %1$s</string>
+    <string name="math_cube_root">köbgyök %1$s, gyök vége</string>
+    <string name="math_root">gyök, gyökkitevő %1$s, alatta %2$s, gyök vége</string>
+    <string name="math_absolute_value_simple">%1$s abszolút értéke</string>
+    <string name="math_absolute_value">abszolút érték %1$s, abszolút érték vége</string>
+    <string name="math_norm">norma %1$s, norma vége</string>
+    <string name="math_floor">alsó egészrész %1$s, alsó egészrész vége</string>
+    <string name="math_ceiling">felső egészrész %1$s, felső egészrész vége</string>
+    <string name="math_from_to">%1$s, alsó határ %2$s, felső határ %3$s</string>
+    <string name="math_lower_limit">%1$s, alsó határ %2$s</string>
+    <string name="math_upper_limit">%1$s, felső határ %2$s</string>
+    <string name="math_limit_as">%1$s, ha %2$s</string>
+    <string name="math_approaches">tart</string>
+    <string name="math_bar">%1$s felülvonás</string>
+    <string name="math_hat">%1$s kalap</string>
+    <string name="math_vector">%1$s vektor</string>
+    <string name="math_dot_accent">%1$s pont</string>
+    <string name="math_double_dot_accent">%1$s két pont</string>
+    <string name="math_tilde">%1$s hullám</string>
+    <string name="math_underlined">%1$s aláhúzva</string>
+    <string name="math_with_above">%1$s, felette %2$s</string>
+    <string name="math_with_below">%1$s, alatta %2$s</string>
+    <string name="math_function_of">%1$s %2$s</string>
+    <string name="math_capital">nagy %1$s</string>
+    <string name="math_negative">mínusz</string>
+    <string name="math_matrix">mátrix, %1$d sor, %2$d oszlop</string>
+    <string name="math_determinant">determináns, %1$d sor, %2$d oszlop</string>
+    <string name="math_table">táblázat, %1$d sor, %2$d oszlop</string>
+    <string name="math_column_matrix">oszlopmátrix, %1$d sor, %2$d oszlop</string>
+    <string name="math_row_matrix">sormátrix, %1$d sor, %2$d oszlop</string>
+    <plurals name="math_cases">
+        <item quantity="one">%d eset</item>
+        <item quantity="other">%d eset</item>
+    </plurals>
+    <string name="math_case">%1$d. eset</string>
+    <string name="math_if">ha</string>
+    <string name="math_row">%1$d. sor</string>
+    <string name="math_column">%1$d. oszlop</string>
+    <string name="math_open_paren">nyitó zárójel</string>
+    <string name="math_close_paren">záró zárójel</string>
+    <string name="math_open_bracket">nyitó szögletes zárójel</string>
+    <string name="math_close_bracket">záró szögletes zárójel</string>
+    <string name="math_open_brace">nyitó kapcsos zárójel</string>
+    <string name="math_close_brace">záró kapcsos zárójel</string>
+    <string name="math_open_angle">nyitó csúcsos zárójel</string>
+    <string name="math_close_angle">záró csúcsos zárójel</string>
+    <string name="math_empty">üres</string>
+    <string name="math_in">belépve: %1$s</string>
+    <string name="math_out_of">kilépve: %1$s</string>
+    <string name="math_end">képlet vége</string>
+    <string name="math_start">képlet eleje</string>
+    <string name="math_zoomed_in">nincs mélyebb szint</string>
+    <string name="math_zoomed_out">nincs magasabb szint</string>
+    <string name="math_numerator">számláló</string>
+    <string name="math_denominator">nevező</string>
+    <string name="math_base">alap</string>
+    <string name="math_exponent">kitevő</string>
+    <string name="math_subscript">alsó index</string>
+    <string name="math_radicand">gyök alatti kifejezés</string>
+    <string name="math_index">gyökkitevő</string>
+    <string name="math_lower_limit_part">alsó határ</string>
+    <string name="math_upper_limit_part">felső határ</string>
+    <string name="math_below">alul</string>
+    <string name="math_above">felül</string>
+    <string name="math_plus">plusz</string>
+    <string name="math_minus">mínusz</string>
+    <string name="math_times">szorozva</string>
+    <string name="math_divided_by">osztva</string>
+    <string name="math_plus_or_minus">plusz-mínusz</string>
+    <string name="math_minus_or_plus">mínusz-plusz</string>
+    <string name="math_equals">egyenlő</string>
+    <string name="math_not_equal">nem egyenlő</string>
+    <string name="math_less_than">kisebb, mint</string>
+    <string name="math_greater_than">nagyobb, mint</string>
+    <string name="math_less_or_equal">kisebb vagy egyenlő</string>
+    <string name="math_greater_or_equal">nagyobb vagy egyenlő</string>
+    <string name="math_approximately">közelítőleg egyenlő</string>
+    <string name="math_identical">azonosan egyenlő</string>
+    <string name="math_similar">hasonló</string>
+    <string name="math_congruent">egybevágó</string>
+    <string name="math_proportional">egyenesen arányos</string>
+    <string name="math_much_less">sokkal kisebb, mint</string>
+    <string name="math_much_greater">sokkal nagyobb, mint</string>
+    <string name="math_defined_as">definíció szerint egyenlő</string>
+    <string name="math_infinity">végtelen</string>
+    <string name="math_partial">parciális</string>
+    <string name="math_del">nabla</string>
+    <string name="math_element_of">eleme</string>
+    <string name="math_not_element_of">nem eleme</string>
+    <string name="math_contains">tartalmazza</string>
+    <string name="math_subset">részhalmaza</string>
+    <string name="math_subset_or_equal">részhalmaza vagy egyenlő</string>
+    <string name="math_superset">bővített halmaza</string>
+    <string name="math_superset_or_equal">bővített halmaza vagy egyenlő</string>
+    <string name="math_union">unió</string>
+    <string name="math_intersection">metszet</string>
+    <string name="math_set_minus">különbség</string>
+    <string name="math_empty_set">üres halmaz</string>
+    <string name="math_for_all">minden</string>
+    <string name="math_there_exists">létezik</string>
+    <string name="math_there_does_not_exist">nem létezik</string>
+    <string name="math_not">nem</string>
+    <string name="math_and">és</string>
+    <string name="math_or">vagy</string>
+    <string name="math_right_arrow">jobbra nyíl</string>
+    <string name="math_left_arrow">balra nyíl</string>
+    <string name="math_left_right_arrow">kétirányú nyíl</string>
+    <string name="math_implies">implikálja</string>
+    <string name="math_implied_by">következménye ennek:</string>
+    <string name="math_if_and_only_if">akkor és csak akkor</string>
+    <string name="math_maps_to">leképezi</string>
+    <string name="math_up_arrow">felfelé nyíl</string>
+    <string name="math_down_arrow">lefelé nyíl</string>
+    <string name="math_ellipsis">pont pont pont</string>
+    <string name="math_vertical_ellipsis">függőleges pontok</string>
+    <string name="math_diagonal_ellipsis">átlós pontok</string>
+    <string name="math_composed_with">kompozíció</string>
+    <string name="math_degrees">fok</string>
+    <string name="math_angle">szög</string>
+    <string name="math_measured_angle">mért szög</string>
+    <string name="math_perpendicular">merőleges</string>
+    <string name="math_parallel">párhuzamos</string>
+    <string name="math_triangle">háromszög</string>
+    <string name="math_divides">osztója</string>
+    <string name="math_therefore">tehát</string>
+    <string name="math_because">mivel</string>
+    <string name="math_factorial">faktoriális</string>
+    <string name="math_percent">százalék</string>
+    <string name="math_direct_sum">direkt összeg</string>
+    <string name="math_tensor_product">tenzorszorzat</string>
+    <string name="math_slash">per</string>
+    <string name="math_sum">szumma</string>
+    <string name="math_product">produktum</string>
+    <string name="math_coproduct">koprodukt</string>
+    <string name="math_integral">integrál</string>
+    <string name="math_double_integral">kettős integrál</string>
+    <string name="math_triple_integral">hármas integrál</string>
+    <string name="math_contour_integral">vonalintegrál</string>
+    <string name="math_big_union">unió</string>
+    <string name="math_big_intersection">metszet</string>
+    <string name="math_sine">szinusz</string>
+    <string name="math_cosine">koszinusz</string>
+    <string name="math_tangent">tangens</string>
+    <string name="math_cotangent">kotangens</string>
+    <string name="math_secant">szekáns</string>
+    <string name="math_cosecant">koszekáns</string>
+    <string name="math_arcsine">arkusz szinusz</string>
+    <string name="math_arccosine">arkusz koszinusz</string>
+    <string name="math_arctangent">arkusz tangens</string>
+    <string name="math_hyperbolic_sine">szinusz hiperbolikusz</string>
+    <string name="math_hyperbolic_cosine">koszinusz hiperbolikusz</string>
+    <string name="math_hyperbolic_tangent">tangens hiperbolikusz</string>
+    <string name="math_hyperbolic_cotangent">kotangens hiperbolikusz</string>
+    <string name="math_log">logaritmus</string>
+    <string name="math_natural_log">természetes logaritmus</string>
+    <string name="math_exponential">exp</string>
+    <string name="math_limit">limesz</string>
+    <string name="math_limit_inferior">limesz inferior</string>
+    <string name="math_limit_superior">limesz szuperior</string>
+    <string name="math_maximum">max</string>
+    <string name="math_minimum">min</string>
+    <string name="math_supremum">szuprémum</string>
+    <string name="math_infimum">infimum</string>
+    <string name="math_determinant_function">determináns</string>
+    <string name="math_dimension">dimenzió</string>
+    <string name="math_kernel">magtér</string>
+    <string name="math_degree_function">fokszám</string>
+    <string name="math_gcd">legnagyobb közös osztó</string>
+    <string name="math_argument">argumentum</string>
+    <string name="math_probability">valószínűség</string>
+    <string name="math_modulo">modulo</string>
+    <string name="math_alpha">alfa</string>
+    <string name="math_beta">béta</string>
+    <string name="math_gamma">gamma</string>
+    <string name="math_delta">delta</string>
+    <string name="math_epsilon">epszilon</string>
+    <string name="math_zeta">dzéta</string>
+    <string name="math_eta">éta</string>
+    <string name="math_theta">théta</string>
+    <string name="math_iota">ióta</string>
+    <string name="math_kappa">kappa</string>
+    <string name="math_lambda">lambda</string>
+    <string name="math_mu">mű</string>
+    <string name="math_nu">nű</string>
+    <string name="math_xi">kszí</string>
+    <string name="math_omicron">omikron</string>
+    <string name="math_pi">pí</string>
+    <string name="math_rho">ró</string>
+    <string name="math_sigma">szigma</string>
+    <string name="math_tau">tau</string>
+    <string name="math_upsilon">üpszilon</string>
+    <string name="math_phi">fí</string>
+    <string name="math_chi">khí</string>
+    <string name="math_psi">pszí</string>
+    <string name="math_omega">ómega</string>
+    <string name="math_real_numbers">a valós számok</string>
+    <string name="math_natural_numbers">a természetes számok</string>
+    <string name="math_integers">az egész számok</string>
+    <string name="math_rational_numbers">a racionális számok</string>
+    <string name="math_complex_numbers">a komplex számok</string>
+    <string name="math_script_l">írott l</string>
+    <string name="math_h_bar">h vonás</string>
+    <string name="math_aleph">alef</string>
+    <plurals name="math_unit_m">
+        <item quantity="one">méter</item>
+        <item quantity="other">méter</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="one">centiméter</item>
+        <item quantity="other">centiméter</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="one">milliméter</item>
+        <item quantity="other">milliméter</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="one">kilométer</item>
+        <item quantity="other">kilométer</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="one">mikrométer</item>
+        <item quantity="other">mikrométer</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="one">nanométer</item>
+        <item quantity="other">nanométer</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="one">másodperc</item>
+        <item quantity="other">másodperc</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="one">milliszekundum</item>
+        <item quantity="other">milliszekundum</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="one">mikroszekundum</item>
+        <item quantity="other">mikroszekundum</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="one">nanoszekundum</item>
+        <item quantity="other">nanoszekundum</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="one">perc</item>
+        <item quantity="other">perc</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="one">óra</item>
+        <item quantity="other">óra</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="one">gramm</item>
+        <item quantity="other">gramm</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="one">kilogramm</item>
+        <item quantity="other">kilogramm</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="one">milligramm</item>
+        <item quantity="other">milligramm</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="one">mikrogramm</item>
+        <item quantity="other">mikrogramm</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="one">newton</item>
+        <item quantity="other">newton</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="one">kilonewton</item>
+        <item quantity="other">kilonewton</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="one">joule</item>
+        <item quantity="other">joule</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="one">kilojoule</item>
+        <item quantity="other">kilojoule</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="one">megajoule</item>
+        <item quantity="other">megajoule</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="one">watt</item>
+        <item quantity="other">watt</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="one">kilowatt</item>
+        <item quantity="other">kilowatt</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="one">megawatt</item>
+        <item quantity="other">megawatt</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="one">pascal</item>
+        <item quantity="other">pascal</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="one">kilopascal</item>
+        <item quantity="other">kilopascal</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="one">hektopascal</item>
+        <item quantity="other">hektopascal</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="one">hertz</item>
+        <item quantity="other">hertz</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="one">kilohertz</item>
+        <item quantity="other">kilohertz</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="one">megahertz</item>
+        <item quantity="other">megahertz</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="one">gigahertz</item>
+        <item quantity="other">gigahertz</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="one">volt</item>
+        <item quantity="other">volt</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="one">millivolt</item>
+        <item quantity="other">millivolt</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="one">kilovolt</item>
+        <item quantity="other">kilovolt</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="one">amper</item>
+        <item quantity="other">amper</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="one">milliamper</item>
+        <item quantity="other">milliamper</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="one">ohm</item>
+        <item quantity="other">ohm</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="one">kiloohm</item>
+        <item quantity="other">kiloohm</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="one">megaohm</item>
+        <item quantity="other">megaohm</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="one">kelvin</item>
+        <item quantity="other">kelvin</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="one">Celsius-fok</item>
+        <item quantity="other">Celsius-fok</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="one">Fahrenheit-fok</item>
+        <item quantity="other">Fahrenheit-fok</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="one">mól</item>
+        <item quantity="other">mól</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="one">millimól</item>
+        <item quantity="other">millimól</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="one">liter</item>
+        <item quantity="other">liter</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="one">milliliter</item>
+        <item quantity="other">milliliter</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="one">elektronvolt</item>
+        <item quantity="other">elektronvolt</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="one">kiloelektronvolt</item>
+        <item quantity="other">kiloelektronvolt</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="one">megaelektronvolt</item>
+        <item quantity="other">megaelektronvolt</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="one">coulomb</item>
+        <item quantity="other">coulomb</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="one">tesla</item>
+        <item quantity="other">tesla</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="one">kandela</item>
+        <item quantity="other">kandela</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="one">font</item>
+        <item quantity="other">font</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="one">láb</item>
+        <item quantity="other">láb</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="one">hüvelyk</item>
+        <item quantity="other">hüvelyk</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="one">mérföld</item>
+        <item quantity="other">mérföld</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="one">kilowattóra</item>
+        <item quantity="other">kilowattóra</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="one">wattóra</item>
+        <item quantity="other">wattóra</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="one">decibel</item>
+        <item quantity="other">decibel</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="one">atmoszféra</item>
+        <item quantity="other">atmoszféra</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="one">bar</item>
+        <item quantity="other">bar</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="one">kalória</item>
+        <item quantity="other">kalória</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="one">kilokalória</item>
+        <item quantity="other">kilokalória</item>
+    </plurals>
+    <string name="math_bold">félkövér %1$s</string>
+    <string name="math_script">írott %1$s</string>
+    <string name="math_fraktur">fraktúr %1$s</string>
+    <string name="math_dot_product">skalárisan szorozva</string>
+    <string name="math_cross_product">vektoriálisan szorozva</string>
+    <string name="math_magnitude">%1$s hossza</string>
+    <string name="math_per">per</string>
+    <string name="math_yields">ad</string>
+    <string name="math_equilibrium">egyensúlyban van ezzel:</string>
+    <string name="math_state_aq">vizes oldat</string>
+    <string name="math_state_s">szilárd</string>
+    <string name="math_state_l">folyékony</string>
+    <string name="math_state_g">gáz</string>
+    <string name="math_derivative">%1$s deriváltja %2$s szerint</string>
+    <string name="math_second_derivative">%1$s második deriváltja %2$s szerint</string>
+    <string name="math_partial_derivative">%1$s parciális deriváltja %2$s szerint</string>
+    <string name="math_second_partial_derivative">%1$s második parciális deriváltja %2$s szerint</string>
+    <string name="math_derivative_by">%1$s szerinti deriváltja ennek:</string>
+    <string name="math_partial_derivative_by">%1$s szerinti parciális deriváltja ennek:</string>
+    <string name="math_bra">bra %1$s</string>
+    <string name="math_ket">ket %1$s</string>
+    <string name="math_braket">bra %1$s ket %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, rendszám: %3$s</string>
+    <string name="seq_alanine">alanin</string>
+    <string name="seq_arginine">arginin</string>
+    <string name="seq_asparagine">aszparagin</string>
+    <string name="seq_aspartic_acid">aszparaginsav</string>
+    <string name="seq_cysteine">cisztein</string>
+    <string name="seq_glutamic_acid">glutaminsav</string>
+    <string name="seq_glutamine">glutamin</string>
+    <string name="seq_glycine">glicin</string>
+    <string name="seq_histidine">hisztidin</string>
+    <string name="seq_isoleucine">izoleucin</string>
+    <string name="seq_leucine">leucin</string>
+    <string name="seq_lysine">lizin</string>
+    <string name="seq_methionine">metionin</string>
+    <string name="seq_phenylalanine">fenilalanin</string>
+    <string name="seq_proline">prolin</string>
+    <string name="seq_serine">szerin</string>
+    <string name="seq_threonine">treonin</string>
+    <string name="seq_tryptophan">triptofán</string>
+    <string name="seq_tyrosine">tirozin</string>
+    <string name="seq_valine">valin</string>
+    <string name="seq_stop">stop</string>
+    <string name="seq_dna">DNS-szekvencia</string>
+    <string name="seq_rna">RNS-szekvencia</string>
+    <string name="seq_protein">fehérjeszekvencia</string>
+    <string name="seq_gc">GC-tartalom: %1$d százalék</string>
+    <string name="seq_codon">%1$d. kodon</string>
+    <string name="seq_base">%1$d. bázis, %2$s</string>
+    <string name="seq_residue">%1$d. aminosav</string>
+    <string name="seq_end">a szekvencia vége</string>
+    <string name="seq_start">a szekvencia eleje</string>
+    <string name="seq_end_of_codon">a kodon vége</string>
+    <string name="seq_start_of_codon">a kodon eleje</string>
+    <plurals name="seq_bases">
+        <item quantity="one">%d bázis</item>
+        <item quantity="other">%d bázis</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="one">%d kodon</item>
+        <item quantity="other">%d kodon</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="one">%d aminosav</item>
+        <item quantity="other">%d aminosav</item>
+    </plurals>
+    <string name="chart_bar">oszlopdiagram</string>
+    <string name="chart_line">vonaldiagram</string>
+    <string name="chart_pie">kördiagram</string>
+    <string name="chart_scatter">pontdiagram</string>
+    <string name="chart_chart">diagram</string>
+    <string name="chart_unnamed_series">adatsor</string>
+    <string name="chart_largest">legnagyobb: %1$s, %2$d százalék</string>
+    <string name="chart_lowest">legalacsonyabb: %1$s, %2$s</string>
+    <string name="chart_highest">legmagasabb: %1$s, %2$s</string>
+    <string name="chart_trend_rising">emelkedő</string>
+    <string name="chart_trend_falling">csökkenő</string>
+    <string name="chart_trend_flat">nincs egyértelmű trend</string>
+    <string name="chart_percent">%1$d százalék</string>
+    <string name="chart_up">emelkedés: %1$s</string>
+    <string name="chart_down">csökkenés: %1$s</string>
+    <string name="chart_end">az adatsor vége</string>
+    <string name="chart_start">az adatsor eleje</string>
+    <string name="chart_one_series">egyetlen adatsor</string>
+    <string name="chart_last_series">utolsó adatsor</string>
+    <string name="chart_first_series">első adatsor</string>
+    <string name="chart_series">adatsor: %1$d / %2$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="one">%d adatsor</item>
+        <item quantity="other">%d adatsor</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="one">%d oszlop</item>
+        <item quantity="other">%d oszlop</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="one">%d körcikk</item>
+        <item quantity="other">%d körcikk</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="one">%d pont</item>
+        <item quantity="other">%d pont</item>
+    </plurals>
+    <string name="chart_point_of">pont: %1$d / %2$d</string>
 </resources>

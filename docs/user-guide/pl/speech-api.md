@@ -29,6 +29,8 @@ Dodaj uprawnienie SandFly do manifestu:
 <uses-permission android:name="io.github.aaron_gh.sandfly.permission.SPEAK" />
 ```
 
+SandFly przyjmuje komunikaty rozgłoszeniowe tylko od aplikacji, których manifest deklaruje to uprawnienie. Sprawdza manifest, a nie to, czy Android przyznał uprawnienie: Android przyznaje je tylko wtedy, gdy SandFly zainstalowano przed instalacją lub ostatnią aktualizacją Twojej aplikacji.
+
 Od Androida 11 zadbaj o widoczność pakietu:
 
 ```xml
@@ -78,11 +80,11 @@ speech.stop()
 | `stop()` | Zatrzymuje mowę innych aplikacji. |
 | `setTypingSpoken(spoken)` | Pozwala klawiaturze przejąć echo wpisywania. |
 
-Wywołania są jednokierunkowe i wracają od razu.
+Wszystkie trzy wywołania są jednokierunkowe i wracają od razu.
 
 ## Klawiatury {#keyboards}
 
-Aplikacja wybrana jako bieżąca klawiatura korzysta z usługi tak jak echo klawiatury SandFly. Nie potrzebuje zgody użytkownika i nie pojawia się w **Zezwalaj innym aplikacjom na odczytywanie tekstu przez SandFly**. Nie obowiązuje jej limit żądań ani dźwięk przed wypowiedzią. Może odczytywać tekst także przy zablokowanym urządzeniu. `interrupt` zatrzymuje całą bieżącą mowę, również wypowiedzi SandFly. Bez tej opcji nowy odczyt poczeka na zakończenie bieżącej wypowiedzi. Te zasady dotyczą wywołań usługi. Komunikaty rozgłoszeniowe od klawiatury są obsługiwane tak jak komunikaty innych aplikacji.
+Aplikacja wybrana jako bieżąca klawiatura korzysta z usługi tak jak echo klawiatury SandFly. Nie potrzebuje zgody użytkownika i nie pojawia się w **Zezwalaj innym aplikacjom na odczytywanie tekstu przez SandFly**. Nie obowiązuje jej limit żądań ani dźwięk przed wypowiedzią. Może odczytywać tekst także przy zablokowanym urządzeniu. `interrupt` zatrzymuje całą bieżącą mowę, również wypowiedzi SandFly. Bez tej opcji nowy odczyt poczeka na zakończenie bieżącej wypowiedzi. Dotyczy to wywołania `speak` i komunikatu rozgłoszeniowego `io.github.aaron_gh.sandfly.action.SPEAK` od bieżącej klawiatury. `stop()` i `STOP_SPEECH` od klawiatury są obsługiwane tak jak od każdej innej aplikacji.
 
 Klawiatura z własnym echem wywołuje `setTypingSpoken(true)` przy otwarciu i `setTypingSpoken(false)`, kiedy kończy odczyt. Dzięki temu SandFly nie powtarza zmian wykonanych klawiaturą ekranową, w tym wpisywania, kasowania, zastępowania, ruchu kursora i zaznaczenia. Nadal czyta własne polecenia edycji oraz wpisywanie i ruch kursora z klawiatury fizycznej lub monitora brajlowskiego. Po przełączeniu na inną klawiaturę SandFly wraca do echa. Wywołaj `setTypingSpoken(true)` ponownie, gdy Twoja klawiatura znów będzie aktywna.
 

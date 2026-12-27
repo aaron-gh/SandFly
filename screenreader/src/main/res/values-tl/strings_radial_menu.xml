@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Kanselahin</string>
     <string name="radial_menu_closed">Isinara ang menu</string>
     <string name="hint_radial_menu">Pindutin ang gitna ng screen at mag-slide papunta sa isang item, pagkatapos ay iangat para piliin ito. Iangat sa gitna para isara.</string>
+    <string name="hint_radial_menu_at_touch">Pindutin kung saan nagbukas ang menu at mag-slide papunta sa isang item, pagkatapos ay iangat para piliin ito. Iangat sa gitna para isara.</string>
 </resources>

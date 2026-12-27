@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">နောက်ခေါင်းစီး ၅</string>
   <string name="shortcut_previous_heading_6">ယခင်ခေါင်းစီး ၆</string>
   <string name="shortcut_next_heading_6">နောက်ခေါင်းစီး ၆</string>
+    <string name="shortcut_text_start">စာသား အစ</string>
+    <string name="shortcut_text_end">စာသား အဆုံး</string>
 </resources>

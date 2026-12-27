@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Encabezado de nivel 5 siguiente</string>
   <string name="shortcut_previous_heading_6">Encabezado de nivel 6 anterior</string>
   <string name="shortcut_next_heading_6">Encabezado de nivel 6 siguiente</string>
+    <string name="shortcut_text_start">Inicio del texto</string>
+    <string name="shortcut_text_end">Final del texto</string>
 </resources>

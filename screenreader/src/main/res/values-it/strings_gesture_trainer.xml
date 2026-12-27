@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Strofinamenti</string>
     <string name="gesture_trainer_try_gesture">Prova il gesto</string>
     <string name="gesture_trainer_advice_tap_hold">Le dita si sollevano troppo presto nell\'ultimo tocco. Un valore più breve di <xliff:g id="setting">%1$s</xliff:g> consente una pressione più breve.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Le dita hanno toccato in entrambe le metà dello schermo.</string>
+    <string name="gesture_trainer_group_hold_zones">Tieni premuto in una metà o in un quarto, poi gesto</string>
+    <string name="gesture_trainer_zone_top_half">nella metà superiore</string>
+    <string name="gesture_trainer_zone_bottom_half">nella metà inferiore</string>
+    <string name="gesture_trainer_zone_left_half">nella metà sinistra</string>
+    <string name="gesture_trainer_zone_right_half">nella metà destra</string>
+    <string name="gesture_trainer_zone_top_left_quarter">nel quarto in alto a sinistra</string>
+    <string name="gesture_trainer_zone_top_right_quarter">nel quarto in alto a destra</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">nel quarto in basso a sinistra</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">nel quarto in basso a destra</string>
+    <string name="gesture_trainer_how_hold_start">Tieni un dito sullo schermo, lontano dai bordi, e tienilo fermo. Dopo almeno <xliff:g id="ms">%1$d</xliff:g> ms, mentre resta appoggiato, esegui il resto del gesto con le altre dita.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Tieni un dito <xliff:g id="zone">%1$s</xliff:g> dello schermo, lontano dai bordi, e tienilo fermo. Dopo almeno <xliff:g id="ms">%2$d</xliff:g> ms, mentre resta appoggiato, esegui il resto del gesto con le altre dita.</string>
+    <string name="gesture_trainer_how_hold_end">Solleva per ultimo il dito tenuto premuto.</string>
+    <string name="gesture_trainer_how_hold_swipe">Con <xliff:g id="fingers">%1$s</xliff:g>, scorri <xliff:g id="direction">%2$s</xliff:g> in linea retta per almeno <xliff:g id="mm">%3$d</xliff:g> mm, poi solleva.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Con <xliff:g id="fingers">%1$s</xliff:g>, scorri <xliff:g id="first">%2$s</xliff:g> per circa 2 cm, poi senza sollevare torna dritto <xliff:g id="second">%3$s</xliff:g> per circa 2 cm e solleva.</string>
+    <string name="gesture_trainer_how_hold_edge">Con un dito, tocca lo schermo presso <xliff:g id="edge">%1$s</xliff:g>, a non più di <xliff:g id="edge_width">%2$d</xliff:g> mm da esso, e scorri <xliff:g id="direction">%3$s</xliff:g> verso l\'interno dello schermo per almeno <xliff:g id="mm">%4$d</xliff:g> mm, poi solleva.</string>
+    <string name="gesture_trainer_how_hold_along">Con un dito, tocca lo schermo presso <xliff:g id="edge">%1$s</xliff:g>, a non più di <xliff:g id="edge_width">%2$d</xliff:g> mm da esso, e scorri <xliff:g id="direction">%3$s</xliff:g> lungo il bordo per almeno <xliff:g id="mm">%4$d</xliff:g> mm, poi solleva.</string>
+    <string name="gesture_trainer_how_hold_corner">Tocca <xliff:g id="taps">%1$s</xliff:g> con un dito nell\'angolo <xliff:g id="corner">%2$s</xliff:g> dello schermo, a non più di <xliff:g id="size">%3$d</xliff:g> mm da entrambi i bordi, e solleva rapidamente.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Le altre dita sono arrivate <xliff:g id="ms">%1$d</xliff:g> ms dopo il dito tenuto premuto, che deve restare appoggiato prima per almeno <xliff:g id="limit">%2$d</xliff:g> ms.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Appoggia il primo dito e attendi un momento prima che le altre dita tocchino lo schermo.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Il dito tenuto premuto è stato sollevato prima che le altre dita finissero il gesto.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Tieni il primo dito sullo schermo finché le altre dita non hanno eseguito l\'intero gesto e non si sono sollevate.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Dita oltre a quella tenuta premuta: <xliff:g id="fingers">%1$d</xliff:g> invece di <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Il dito tenuto premuto era <xliff:g id="zone">%1$s</xliff:g>, e questo esercizio lo tiene <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Appoggia il dito tenuto premuto ben all\'interno della metà o del quarto indicato dall\'esercizio, lontano dal centro dello schermo.</string>
+    <string name="gesture_trainer_measure_hold_first">dito tenuto premuto appoggiato <xliff:g id="ms">%1$d</xliff:g> ms prima degli altri</string>
 </resources>

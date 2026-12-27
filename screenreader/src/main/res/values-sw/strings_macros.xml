@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">Orodha kwenye skrini</string>
     <string name="macro_insert_value">Weka thamani</string>
     <string name="macro_value_clipboard">Ubao wa kunakili</string>
+    <string name="macro_do_ask_ai">Uliza AI</string>
+    <string name="macro_add_folder">Ongeza folda</string>
+    <string name="macro_folders">Folda</string>
+    <string name="macro_folder">Folda</string>
+    <string name="macro_no_folder">Hakuna folda</string>
+    <string name="macro_delete_folder">Futa folda</string>
+    <string name="macro_folder_menu_show_as">Onyesha menyu kama</string>
+    <string name="macro_delete_folder_confirm">Ungependa kufuta folda <xliff:g id="name" example="Messages">%1$s</xliff:g>? Makro zake zitaondolewa ndani yake.</string>
+    <string name="macro_silent_stop">Simama kimya ikiwa Haikupatikana au Muda umeisha</string>
+    <string name="macro_folders_full">Haijaongezwa: kuna folda <xliff:g id="count" example="1000">%1$d</xliff:g></string>
+    <string name="macro_folder_command">Folda ya makro <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Folda ya makro <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Tekeleza wakati kifaa cha sauti kinapounganishwa</string>
+    <string name="macro_on_disconnect">Tekeleza wakati kifaa cha sauti kinapotenganishwa</string>
+    <string name="macro_value_audio">Vifaa vya sauti vilivyounganishwa</string>
 </resources>

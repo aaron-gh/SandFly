@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="untitled_window">без наслов</string>
   <string name="template_shorten_text">%1$d знаци од %2$s до %3$s</string>
   <string name="template_text_copied">копирано, %1$s</string>
@@ -89,4 +89,578 @@
   <string name="color_purple">виолетова</string>
     <string name="granularity_sentence">Реченици</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g> емоџи</string>
+    <string name="math_role">математика</string>
+    <string name="math_squared">%1$s на квадрат</string>
+    <string name="math_cubed">%1$s на куб</string>
+    <string name="math_power">%1$s на степен %2$s</string>
+    <string name="math_power_end">%1$s на степен %2$s, крај на степенот</string>
+    <string name="math_sub">%1$s индекс %2$s</string>
+    <string name="math_sub_end">%1$s индекс %2$s, крај на индексот</string>
+    <string name="math_prime">%1$s прим</string>
+    <string name="math_double_prime">%1$s двојно прим</string>
+    <string name="math_triple_prime">%1$s тројно прим</string>
+    <string name="math_fraction_simple">%1$s низ %2$s</string>
+    <string name="math_fraction">дропка %1$s низ %2$s, крај на дропката</string>
+    <string name="math_square_root_simple">квадратен корен од %1$s</string>
+    <string name="math_square_root">квадратен корен од %1$s, крај на коренот</string>
+    <string name="math_cube_root_simple">кубен корен од %1$s</string>
+    <string name="math_cube_root">кубен корен од %1$s, крај на коренот</string>
+    <string name="math_root">корен со показател %1$s од %2$s, крај на коренот</string>
+    <string name="math_absolute_value_simple">апсолутна вредност од %1$s</string>
+    <string name="math_absolute_value">апсолутна вредност од %1$s, крај на апсолутната вредност</string>
+    <string name="math_norm">норма од %1$s, крај на нормата</string>
+    <string name="math_floor">долен цел дел од %1$s, крај на долниот цел дел</string>
+    <string name="math_ceiling">горен цел дел од %1$s, крај на горниот цел дел</string>
+    <string name="math_from_to">%1$s од %2$s до %3$s</string>
+    <string name="math_lower_limit">%1$s по %2$s</string>
+    <string name="math_upper_limit">%1$s до %2$s</string>
+    <string name="math_limit_as">%1$s кога %2$s</string>
+    <string name="math_approaches">тежи кон</string>
+    <string name="math_bar">%1$s со црта</string>
+    <string name="math_hat">%1$s капа</string>
+    <string name="math_vector">вектор %1$s</string>
+    <string name="math_dot_accent">%1$s точка</string>
+    <string name="math_double_dot_accent">%1$s две точки</string>
+    <string name="math_tilde">%1$s тилда</string>
+    <string name="math_underlined">%1$s подвлечено</string>
+    <string name="math_with_above">%1$s со %2$s горе</string>
+    <string name="math_with_below">%1$s со %2$s долу</string>
+    <string name="math_function_of">%1$s од %2$s</string>
+    <string name="math_capital">големо %1$s</string>
+    <string name="math_negative">минус</string>
+    <string name="math_matrix">матрица %1$d по %2$d</string>
+    <string name="math_determinant">детерминанта %1$d по %2$d</string>
+    <string name="math_table">табела %1$d по %2$d</string>
+    <string name="math_column_matrix">матрица-колона %1$d по %2$d</string>
+    <string name="math_row_matrix">матрица-ред %1$d по %2$d</string>
+    <plurals name="math_cases">
+        <item quantity="one">%d случај</item>
+        <item quantity="other">%d случаи</item>
+    </plurals>
+    <string name="math_case">случај %1$d</string>
+    <string name="math_if">ако</string>
+    <string name="math_row">ред %1$d</string>
+    <string name="math_column">колона %1$d</string>
+    <string name="math_open_paren">отворена заграда</string>
+    <string name="math_close_paren">затворена заграда</string>
+    <string name="math_open_bracket">отворена средна заграда</string>
+    <string name="math_close_bracket">затворена средна заграда</string>
+    <string name="math_open_brace">отворена голема заграда</string>
+    <string name="math_close_brace">затворена голема заграда</string>
+    <string name="math_open_angle">отворена аголна заграда</string>
+    <string name="math_close_angle">затворена аголна заграда</string>
+    <string name="math_empty">празно</string>
+    <string name="math_in">во %1$s</string>
+    <string name="math_out_of">надвор од %1$s</string>
+    <string name="math_end">крај на изразот</string>
+    <string name="math_start">почеток на изразот</string>
+    <string name="math_zoomed_in">најдлабоко ниво</string>
+    <string name="math_zoomed_out">целиот израз</string>
+    <string name="math_numerator">броител</string>
+    <string name="math_denominator">именител</string>
+    <string name="math_base">основа</string>
+    <string name="math_exponent">степенов показател</string>
+    <string name="math_subscript">индекс</string>
+    <string name="math_radicand">поткоренова величина</string>
+    <string name="math_index">показател на коренот</string>
+    <string name="math_lower_limit_part">долна граница</string>
+    <string name="math_upper_limit_part">горна граница</string>
+    <string name="math_below">долу</string>
+    <string name="math_above">горе</string>
+    <string name="math_plus">плус</string>
+    <string name="math_minus">минус</string>
+    <string name="math_times">пати</string>
+    <string name="math_divided_by">поделено со</string>
+    <string name="math_plus_or_minus">плус минус</string>
+    <string name="math_minus_or_plus">минус плус</string>
+    <string name="math_equals">е еднакво на</string>
+    <string name="math_not_equal">не е еднакво на</string>
+    <string name="math_less_than">помало од</string>
+    <string name="math_greater_than">поголемо од</string>
+    <string name="math_less_or_equal">помало или еднакво на</string>
+    <string name="math_greater_or_equal">поголемо или еднакво на</string>
+    <string name="math_approximately">приближно еднакво на</string>
+    <string name="math_identical">идентично со</string>
+    <string name="math_similar">слично на</string>
+    <string name="math_congruent">складно со</string>
+    <string name="math_proportional">пропорционално на</string>
+    <string name="math_much_less">многу помало од</string>
+    <string name="math_much_greater">многу поголемо од</string>
+    <string name="math_defined_as">е дефинирано како</string>
+    <string name="math_infinity">бесконечност</string>
+    <string name="math_partial">парцијално</string>
+    <string name="math_del">набла</string>
+    <string name="math_element_of">елемент од</string>
+    <string name="math_not_element_of">не е елемент од</string>
+    <string name="math_contains">содржи</string>
+    <string name="math_subset">подмножество од</string>
+    <string name="math_subset_or_equal">подмножество од или еднакво на</string>
+    <string name="math_superset">надмножество од</string>
+    <string name="math_superset_or_equal">надмножество од или еднакво на</string>
+    <string name="math_union">унија</string>
+    <string name="math_intersection">пресек</string>
+    <string name="math_set_minus">разлика на множества</string>
+    <string name="math_empty_set">празно множество</string>
+    <string name="math_for_all">за секое</string>
+    <string name="math_there_exists">постои</string>
+    <string name="math_there_does_not_exist">не постои</string>
+    <string name="math_not">не</string>
+    <string name="math_and">и</string>
+    <string name="math_or">или</string>
+    <string name="math_right_arrow">стрелка надесно</string>
+    <string name="math_left_arrow">стрелка налево</string>
+    <string name="math_left_right_arrow">стрелка налево-надесно</string>
+    <string name="math_implies">следува</string>
+    <string name="math_implied_by">следува од</string>
+    <string name="math_if_and_only_if">ако и само ако</string>
+    <string name="math_maps_to">се пресликува во</string>
+    <string name="math_up_arrow">стрелка нагоре</string>
+    <string name="math_down_arrow">стрелка надолу</string>
+    <string name="math_ellipsis">точка точка точка</string>
+    <string name="math_vertical_ellipsis">вертикални точки</string>
+    <string name="math_diagonal_ellipsis">дијагонални точки</string>
+    <string name="math_composed_with">композиција со</string>
+    <string name="math_degrees">степени</string>
+    <string name="math_angle">агол</string>
+    <string name="math_measured_angle">мерен агол</string>
+    <string name="math_perpendicular">нормално на</string>
+    <string name="math_parallel">паралелно со</string>
+    <string name="math_triangle">триаголник</string>
+    <string name="math_divides">е делител на</string>
+    <string name="math_therefore">следствено</string>
+    <string name="math_because">бидејќи</string>
+    <string name="math_factorial">факториел</string>
+    <string name="math_percent">проценти</string>
+    <string name="math_direct_sum">директна сума</string>
+    <string name="math_tensor_product">тензорски производ</string>
+    <string name="math_slash">низ</string>
+    <string name="math_sum">сума</string>
+    <string name="math_product">производ</string>
+    <string name="math_coproduct">копроизвод</string>
+    <string name="math_integral">интеграл</string>
+    <string name="math_double_integral">двоен интеграл</string>
+    <string name="math_triple_integral">троен интеграл</string>
+    <string name="math_contour_integral">контурен интеграл</string>
+    <string name="math_big_union">унија</string>
+    <string name="math_big_intersection">пресек</string>
+    <string name="math_sine">синус</string>
+    <string name="math_cosine">косинус</string>
+    <string name="math_tangent">тангенс</string>
+    <string name="math_cotangent">котангенс</string>
+    <string name="math_secant">секанс</string>
+    <string name="math_cosecant">косеканс</string>
+    <string name="math_arcsine">аркус синус</string>
+    <string name="math_arccosine">аркус косинус</string>
+    <string name="math_arctangent">аркус тангенс</string>
+    <string name="math_hyperbolic_sine">хиперболичен синус</string>
+    <string name="math_hyperbolic_cosine">хиперболичен косинус</string>
+    <string name="math_hyperbolic_tangent">хиперболичен тангенс</string>
+    <string name="math_hyperbolic_cotangent">хиперболичен котангенс</string>
+    <string name="math_log">логаритам</string>
+    <string name="math_natural_log">природен логаритам</string>
+    <string name="math_exponential">експоненцијална функција</string>
+    <string name="math_limit">лимес</string>
+    <string name="math_limit_inferior">лимес инфериор</string>
+    <string name="math_limit_superior">лимес супериор</string>
+    <string name="math_maximum">максимум</string>
+    <string name="math_minimum">минимум</string>
+    <string name="math_supremum">супремум</string>
+    <string name="math_infimum">инфимум</string>
+    <string name="math_determinant_function">детерминанта</string>
+    <string name="math_dimension">димензија</string>
+    <string name="math_kernel">јадро</string>
+    <string name="math_degree_function">степен</string>
+    <string name="math_gcd">најголем заеднички делител</string>
+    <string name="math_argument">аргумент</string>
+    <string name="math_probability">веројатност</string>
+    <string name="math_modulo">модуло</string>
+    <string name="math_alpha">алфа</string>
+    <string name="math_beta">бета</string>
+    <string name="math_gamma">гама</string>
+    <string name="math_delta">делта</string>
+    <string name="math_epsilon">епсилон</string>
+    <string name="math_zeta">зета</string>
+    <string name="math_eta">ета</string>
+    <string name="math_theta">тета</string>
+    <string name="math_iota">јота</string>
+    <string name="math_kappa">капа</string>
+    <string name="math_lambda">ламбда</string>
+    <string name="math_mu">ми</string>
+    <string name="math_nu">ни</string>
+    <string name="math_xi">кси</string>
+    <string name="math_omicron">омикрон</string>
+    <string name="math_pi">пи</string>
+    <string name="math_rho">ро</string>
+    <string name="math_sigma">сигма</string>
+    <string name="math_tau">тау</string>
+    <string name="math_upsilon">ипсилон</string>
+    <string name="math_phi">фи</string>
+    <string name="math_chi">хи</string>
+    <string name="math_psi">пси</string>
+    <string name="math_omega">омега</string>
+    <string name="math_real_numbers">реалните броеви</string>
+    <string name="math_natural_numbers">природните броеви</string>
+    <string name="math_integers">целите броеви</string>
+    <string name="math_rational_numbers">рационалните броеви</string>
+    <string name="math_complex_numbers">комплексните броеви</string>
+    <string name="math_script_l">ракописно л</string>
+    <string name="math_h_bar">х со црта</string>
+    <string name="math_aleph">алеф</string>
+    <plurals name="math_unit_m" tools:ignore="ImpliedQuantity">
+        <item quantity="one">метар</item>
+        <item quantity="other">метри</item>
+    </plurals>
+    <plurals name="math_unit_cm" tools:ignore="ImpliedQuantity">
+        <item quantity="one">сантиметар</item>
+        <item quantity="other">сантиметри</item>
+    </plurals>
+    <plurals name="math_unit_mm" tools:ignore="ImpliedQuantity">
+        <item quantity="one">милиметар</item>
+        <item quantity="other">милиметри</item>
+    </plurals>
+    <plurals name="math_unit_km" tools:ignore="ImpliedQuantity">
+        <item quantity="one">километар</item>
+        <item quantity="other">километри</item>
+    </plurals>
+    <plurals name="math_unit_um" tools:ignore="ImpliedQuantity">
+        <item quantity="one">микрометар</item>
+        <item quantity="other">микрометри</item>
+    </plurals>
+    <plurals name="math_unit_nm" tools:ignore="ImpliedQuantity">
+        <item quantity="one">нанометар</item>
+        <item quantity="other">нанометри</item>
+    </plurals>
+    <plurals name="math_unit_s" tools:ignore="ImpliedQuantity">
+        <item quantity="one">секунда</item>
+        <item quantity="other">секунди</item>
+    </plurals>
+    <plurals name="math_unit_ms" tools:ignore="ImpliedQuantity">
+        <item quantity="one">милисекунда</item>
+        <item quantity="other">милисекунди</item>
+    </plurals>
+    <plurals name="math_unit_us" tools:ignore="ImpliedQuantity">
+        <item quantity="one">микросекунда</item>
+        <item quantity="other">микросекунди</item>
+    </plurals>
+    <plurals name="math_unit_ns" tools:ignore="ImpliedQuantity">
+        <item quantity="one">наносекунда</item>
+        <item quantity="other">наносекунди</item>
+    </plurals>
+    <plurals name="math_unit_min" tools:ignore="ImpliedQuantity">
+        <item quantity="one">минута</item>
+        <item quantity="other">минути</item>
+    </plurals>
+    <plurals name="math_unit_h" tools:ignore="ImpliedQuantity">
+        <item quantity="one">час</item>
+        <item quantity="other">часа</item>
+    </plurals>
+    <plurals name="math_unit_g" tools:ignore="ImpliedQuantity">
+        <item quantity="one">грам</item>
+        <item quantity="other">грама</item>
+    </plurals>
+    <plurals name="math_unit_kg" tools:ignore="ImpliedQuantity">
+        <item quantity="one">килограм</item>
+        <item quantity="other">килограми</item>
+    </plurals>
+    <plurals name="math_unit_mg" tools:ignore="ImpliedQuantity">
+        <item quantity="one">милиграм</item>
+        <item quantity="other">милиграми</item>
+    </plurals>
+    <plurals name="math_unit_ug" tools:ignore="ImpliedQuantity">
+        <item quantity="one">микрограм</item>
+        <item quantity="other">микрограми</item>
+    </plurals>
+    <plurals name="math_unit__n" tools:ignore="ImpliedQuantity">
+        <item quantity="one">њутн</item>
+        <item quantity="other">њутни</item>
+    </plurals>
+    <plurals name="math_unit_k_n" tools:ignore="ImpliedQuantity">
+        <item quantity="one">килоњутн</item>
+        <item quantity="other">килоњутни</item>
+    </plurals>
+    <plurals name="math_unit__j" tools:ignore="ImpliedQuantity">
+        <item quantity="one">џул</item>
+        <item quantity="other">џули</item>
+    </plurals>
+    <plurals name="math_unit_k_j" tools:ignore="ImpliedQuantity">
+        <item quantity="one">килоџул</item>
+        <item quantity="other">килоџули</item>
+    </plurals>
+    <plurals name="math_unit__m_j" tools:ignore="ImpliedQuantity">
+        <item quantity="one">мегаџул</item>
+        <item quantity="other">мегаџули</item>
+    </plurals>
+    <plurals name="math_unit__w" tools:ignore="ImpliedQuantity">
+        <item quantity="one">ват</item>
+        <item quantity="other">вати</item>
+    </plurals>
+    <plurals name="math_unit_k_w" tools:ignore="ImpliedQuantity">
+        <item quantity="one">киловат</item>
+        <item quantity="other">киловати</item>
+    </plurals>
+    <plurals name="math_unit__m_w" tools:ignore="ImpliedQuantity">
+        <item quantity="one">мегават</item>
+        <item quantity="other">мегавати</item>
+    </plurals>
+    <plurals name="math_unit__pa" tools:ignore="ImpliedQuantity">
+        <item quantity="one">паскал</item>
+        <item quantity="other">паскали</item>
+    </plurals>
+    <plurals name="math_unit_k_pa" tools:ignore="ImpliedQuantity">
+        <item quantity="one">килопаскал</item>
+        <item quantity="other">килопаскали</item>
+    </plurals>
+    <plurals name="math_unit_h_pa" tools:ignore="ImpliedQuantity">
+        <item quantity="one">хектопаскал</item>
+        <item quantity="other">хектопаскали</item>
+    </plurals>
+    <plurals name="math_unit__hz" tools:ignore="ImpliedQuantity">
+        <item quantity="one">херц</item>
+        <item quantity="other">херци</item>
+    </plurals>
+    <plurals name="math_unit_k_hz" tools:ignore="ImpliedQuantity">
+        <item quantity="one">килохерц</item>
+        <item quantity="other">килохерци</item>
+    </plurals>
+    <plurals name="math_unit__m_hz" tools:ignore="ImpliedQuantity">
+        <item quantity="one">мегахерц</item>
+        <item quantity="other">мегахерци</item>
+    </plurals>
+    <plurals name="math_unit__g_hz" tools:ignore="ImpliedQuantity">
+        <item quantity="one">гигахерц</item>
+        <item quantity="other">гигахерци</item>
+    </plurals>
+    <plurals name="math_unit__v" tools:ignore="ImpliedQuantity">
+        <item quantity="one">волт</item>
+        <item quantity="other">волти</item>
+    </plurals>
+    <plurals name="math_unit_m_v" tools:ignore="ImpliedQuantity">
+        <item quantity="one">миливолт</item>
+        <item quantity="other">миливолти</item>
+    </plurals>
+    <plurals name="math_unit_k_v" tools:ignore="ImpliedQuantity">
+        <item quantity="one">киловолт</item>
+        <item quantity="other">киловолти</item>
+    </plurals>
+    <plurals name="math_unit__a" tools:ignore="ImpliedQuantity">
+        <item quantity="one">ампер</item>
+        <item quantity="other">ампери</item>
+    </plurals>
+    <plurals name="math_unit_m_a" tools:ignore="ImpliedQuantity">
+        <item quantity="one">милиампер</item>
+        <item quantity="other">милиампери</item>
+    </plurals>
+    <plurals name="math_unit_ohm" tools:ignore="ImpliedQuantity">
+        <item quantity="one">ом</item>
+        <item quantity="other">оми</item>
+    </plurals>
+    <plurals name="math_unit_kohm" tools:ignore="ImpliedQuantity">
+        <item quantity="one">килоом</item>
+        <item quantity="other">килооми</item>
+    </plurals>
+    <plurals name="math_unit_megohm" tools:ignore="ImpliedQuantity">
+        <item quantity="one">мегаом</item>
+        <item quantity="other">мегаоми</item>
+    </plurals>
+    <plurals name="math_unit__k" tools:ignore="ImpliedQuantity">
+        <item quantity="one">келвин</item>
+        <item quantity="other">келвини</item>
+    </plurals>
+    <plurals name="math_unit_degc" tools:ignore="ImpliedQuantity">
+        <item quantity="one">степен Целзиусов</item>
+        <item quantity="other">степени Целзиусови</item>
+    </plurals>
+    <plurals name="math_unit_degf" tools:ignore="ImpliedQuantity">
+        <item quantity="one">степен Фаренхајтов</item>
+        <item quantity="other">степени Фаренхајтови</item>
+    </plurals>
+    <plurals name="math_unit_mol" tools:ignore="ImpliedQuantity">
+        <item quantity="one">мол</item>
+        <item quantity="other">молови</item>
+    </plurals>
+    <plurals name="math_unit_mmol" tools:ignore="ImpliedQuantity">
+        <item quantity="one">милимол</item>
+        <item quantity="other">милимолови</item>
+    </plurals>
+    <plurals name="math_unit__l" tools:ignore="ImpliedQuantity">
+        <item quantity="one">литар</item>
+        <item quantity="other">литри</item>
+    </plurals>
+    <plurals name="math_unit_m_l" tools:ignore="ImpliedQuantity">
+        <item quantity="one">милилитар</item>
+        <item quantity="other">милилитри</item>
+    </plurals>
+    <plurals name="math_unit_e_v" tools:ignore="ImpliedQuantity">
+        <item quantity="one">електронволт</item>
+        <item quantity="other">електронволти</item>
+    </plurals>
+    <plurals name="math_unit_ke_v" tools:ignore="ImpliedQuantity">
+        <item quantity="one">килоелектронволт</item>
+        <item quantity="other">килоелектронволти</item>
+    </plurals>
+    <plurals name="math_unit__me_v" tools:ignore="ImpliedQuantity">
+        <item quantity="one">мегаелектронволт</item>
+        <item quantity="other">мегаелектронволти</item>
+    </plurals>
+    <plurals name="math_unit__c" tools:ignore="ImpliedQuantity">
+        <item quantity="one">кулон</item>
+        <item quantity="other">кулони</item>
+    </plurals>
+    <plurals name="math_unit__t" tools:ignore="ImpliedQuantity">
+        <item quantity="one">тесла</item>
+        <item quantity="other">тесли</item>
+    </plurals>
+    <plurals name="math_unit_cd" tools:ignore="ImpliedQuantity">
+        <item quantity="one">кандела</item>
+        <item quantity="other">кандели</item>
+    </plurals>
+    <plurals name="math_unit_lb" tools:ignore="ImpliedQuantity">
+        <item quantity="one">фунта</item>
+        <item quantity="other">фунти</item>
+    </plurals>
+    <plurals name="math_unit_ft" tools:ignore="ImpliedQuantity">
+        <item quantity="one">стапка</item>
+        <item quantity="other">стапки</item>
+    </plurals>
+    <plurals name="math_unit_in" tools:ignore="ImpliedQuantity">
+        <item quantity="one">инч</item>
+        <item quantity="other">инчи</item>
+    </plurals>
+    <plurals name="math_unit_mi" tools:ignore="ImpliedQuantity">
+        <item quantity="one">милја</item>
+        <item quantity="other">милји</item>
+    </plurals>
+    <plurals name="math_unit_k_wh" tools:ignore="ImpliedQuantity">
+        <item quantity="one">киловат-час</item>
+        <item quantity="other">киловат-часа</item>
+    </plurals>
+    <plurals name="math_unit__wh" tools:ignore="ImpliedQuantity">
+        <item quantity="one">ват-час</item>
+        <item quantity="other">ват-часа</item>
+    </plurals>
+    <plurals name="math_unit_d_b" tools:ignore="ImpliedQuantity">
+        <item quantity="one">децибел</item>
+        <item quantity="other">децибели</item>
+    </plurals>
+    <plurals name="math_unit_atm" tools:ignore="ImpliedQuantity">
+        <item quantity="one">атмосфера</item>
+        <item quantity="other">атмосфери</item>
+    </plurals>
+    <plurals name="math_unit_bar" tools:ignore="ImpliedQuantity">
+        <item quantity="one">бар</item>
+        <item quantity="other">бари</item>
+    </plurals>
+    <plurals name="math_unit_cal" tools:ignore="ImpliedQuantity">
+        <item quantity="one">калорија</item>
+        <item quantity="other">калории</item>
+    </plurals>
+    <plurals name="math_unit_kcal" tools:ignore="ImpliedQuantity">
+        <item quantity="one">килокалорија</item>
+        <item quantity="other">килокалории</item>
+    </plurals>
+    <string name="math_bold">задебелено %1$s</string>
+    <string name="math_script">ракописно %1$s</string>
+    <string name="math_fraktur">фрактура %1$s</string>
+    <string name="math_dot_product">скаларно</string>
+    <string name="math_cross_product">векторски</string>
+    <string name="math_magnitude">интензитет на %1$s</string>
+    <string name="math_per">во</string>
+    <string name="math_yields">дава</string>
+    <string name="math_equilibrium">е во рамнотежа со</string>
+    <string name="math_state_aq">воден раствор</string>
+    <string name="math_state_s">цврсто</string>
+    <string name="math_state_l">течно</string>
+    <string name="math_state_g">гас</string>
+    <string name="math_derivative">изводот на %1$s по %2$s</string>
+    <string name="math_second_derivative">вториот извод на %1$s по %2$s</string>
+    <string name="math_partial_derivative">парцијалниот извод на %1$s по %2$s</string>
+    <string name="math_second_partial_derivative">вториот парцијален извод на %1$s по %2$s</string>
+    <string name="math_derivative_by">изводот по %1$s на</string>
+    <string name="math_partial_derivative_by">парцијалниот извод по %1$s на</string>
+    <string name="math_bra">бра %1$s</string>
+    <string name="math_ket">кет %1$s</string>
+    <string name="math_braket">бра %1$s кет %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, атомски број %3$s</string>
+    <string name="seq_alanine">аланин</string>
+    <string name="seq_arginine">аргинин</string>
+    <string name="seq_asparagine">аспарагин</string>
+    <string name="seq_aspartic_acid">аспарагинска киселина</string>
+    <string name="seq_cysteine">цистеин</string>
+    <string name="seq_glutamic_acid">глутаминска киселина</string>
+    <string name="seq_glutamine">глутамин</string>
+    <string name="seq_glycine">глицин</string>
+    <string name="seq_histidine">хистидин</string>
+    <string name="seq_isoleucine">изолеуцин</string>
+    <string name="seq_leucine">леуцин</string>
+    <string name="seq_lysine">лизин</string>
+    <string name="seq_methionine">метионин</string>
+    <string name="seq_phenylalanine">фенилаланин</string>
+    <string name="seq_proline">пролин</string>
+    <string name="seq_serine">серин</string>
+    <string name="seq_threonine">треонин</string>
+    <string name="seq_tryptophan">триптофан</string>
+    <string name="seq_tyrosine">тирозин</string>
+    <string name="seq_valine">валин</string>
+    <string name="seq_stop">стоп</string>
+    <string name="seq_dna">ДНК-секвенца</string>
+    <string name="seq_rna">РНК-секвенца</string>
+    <string name="seq_protein">протеинска секвенца</string>
+    <string name="seq_gc">GC-содржина %1$d проценти</string>
+    <string name="seq_codon">кодон %1$d</string>
+    <string name="seq_base">база %1$d, %2$s</string>
+    <string name="seq_residue">остаток %1$d</string>
+    <string name="seq_end">крај на секвенцата</string>
+    <string name="seq_start">почеток на секвенцата</string>
+    <string name="seq_end_of_codon">крај на кодонот</string>
+    <string name="seq_start_of_codon">почеток на кодонот</string>
+    <plurals name="seq_bases">
+        <item quantity="one">%d база</item>
+        <item quantity="other">%d бази</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="one">%d кодон</item>
+        <item quantity="other">%d кодони</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="one">%d остаток</item>
+        <item quantity="other">%d остатоци</item>
+    </plurals>
+    <string name="chart_bar">столбест графикон</string>
+    <string name="chart_line">линиски графикон</string>
+    <string name="chart_pie">кружен графикон</string>
+    <string name="chart_scatter">дијаграм на расејување</string>
+    <string name="chart_chart">графикон</string>
+    <string name="chart_unnamed_series">серија</string>
+    <string name="chart_largest">најголемо %1$s, %2$d проценти</string>
+    <string name="chart_lowest">најниско %1$s, %2$s</string>
+    <string name="chart_highest">највисоко %1$s, %2$s</string>
+    <string name="chart_trend_rising">расте</string>
+    <string name="chart_trend_falling">опаѓа</string>
+    <string name="chart_trend_flat">нема јасен тренд</string>
+    <string name="chart_percent">%1$d проценти</string>
+    <string name="chart_up">нагоре %1$s</string>
+    <string name="chart_down">надолу %1$s</string>
+    <string name="chart_end">крај на серијата</string>
+    <string name="chart_start">почеток на серијата</string>
+    <string name="chart_one_series">единствена серија</string>
+    <string name="chart_last_series">последна серија</string>
+    <string name="chart_first_series">прва серија</string>
+    <string name="chart_series">серија %1$d од %2$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="one">%d серија</item>
+        <item quantity="other">%d серии</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="one">%d столб</item>
+        <item quantity="other">%d столбови</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="one">%d парче</item>
+        <item quantity="other">%d парчиња</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="one">%d точка</item>
+        <item quantity="other">%d точки</item>
+    </plurals>
+    <string name="chart_point_of">точка %1$d од %2$d</string>
 </resources>

@@ -319,7 +319,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Всегда показывать это сообщение, если субтитры доступны</string>
   <string name="bd_usb_connect_dialog_title">Дисплей Брайля подключён к USB</string>
   <string name="bd_usb_connect_dialog_message">Для зарядки дисплея Брайля используется %s.\n\nЕсли вы хотите подключиться по Bluetooth, отсоедините от дисплея кабель USB и в настройках SandFly выберите \"Дисплей Брайля\".</string>
-  <string name="bd_device">телефон</string>
+  <string name="bd_device_phone">телефон</string>
+  <string name="bd_device_tablet">планшет</string>
   <string name="bd_battery_low_dialog_title">Низкий заряд батареи %s</string>
   <string name="bd_battery_low_dialog_message">Для зарядки дисплея Брайля используется %s.\n\nЧтобы сэкономить заряд:\n\n
     1. Перейдите в настройки дисплея Брайля.\n

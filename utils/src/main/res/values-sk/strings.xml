@@ -89,4 +89,720 @@
   <string name="color_purple">fialová</string>
     <string name="granularity_sentence">Vety</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g> emoji</string>
+    <string name="math_role">vzorec</string>
+    <string name="math_squared">%1$s na druhú</string>
+    <string name="math_cubed">%1$s na tretiu</string>
+    <string name="math_power">%1$s na %2$s</string>
+    <string name="math_power_end">%1$s na %2$s, koniec mocniny</string>
+    <string name="math_sub">%1$s index %2$s</string>
+    <string name="math_sub_end">%1$s index %2$s, koniec indexu</string>
+    <string name="math_prime">%1$s čiarka</string>
+    <string name="math_double_prime">%1$s dve čiarky</string>
+    <string name="math_triple_prime">%1$s tri čiarky</string>
+    <string name="math_fraction_simple">%1$s lomeno %2$s</string>
+    <string name="math_fraction">zlomok %1$s lomeno %2$s, koniec zlomku</string>
+    <string name="math_square_root_simple">druhá odmocnina z %1$s</string>
+    <string name="math_square_root">druhá odmocnina z %1$s, koniec odmocniny</string>
+    <string name="math_cube_root_simple">tretia odmocnina z %1$s</string>
+    <string name="math_cube_root">tretia odmocnina z %1$s, koniec odmocniny</string>
+    <string name="math_root">odmocnina so stupňom %1$s z %2$s, koniec odmocniny</string>
+    <string name="math_absolute_value_simple">absolútna hodnota z %1$s</string>
+    <string name="math_absolute_value">absolútna hodnota z %1$s, koniec absolútnej hodnoty</string>
+    <string name="math_norm">norma %1$s, koniec normy</string>
+    <string name="math_floor">dolná celá časť %1$s, koniec dolnej celej časti</string>
+    <string name="math_ceiling">horná celá časť %1$s, koniec hornej celej časti</string>
+    <string name="math_from_to">%1$s od %2$s do %3$s</string>
+    <string name="math_lower_limit">%1$s cez %2$s</string>
+    <string name="math_upper_limit">%1$s po %2$s</string>
+    <string name="math_limit_as">%1$s pre %2$s</string>
+    <string name="math_approaches">idúce k</string>
+    <string name="math_bar">%1$s s pruhom</string>
+    <string name="math_hat">%1$s so strieškou</string>
+    <string name="math_vector">vektor %1$s</string>
+    <string name="math_dot_accent">%1$s s bodkou</string>
+    <string name="math_double_dot_accent">%1$s s dvoma bodkami</string>
+    <string name="math_tilde">%1$s s vlnovkou</string>
+    <string name="math_underlined">%1$s podčiarknuté</string>
+    <string name="math_with_above">%1$s, nad ním %2$s</string>
+    <string name="math_with_below">%1$s, pod ním %2$s</string>
+    <string name="math_function_of">%1$s od %2$s</string>
+    <string name="math_capital">veľké %1$s</string>
+    <string name="math_negative">mínus</string>
+    <string name="math_matrix">matica %1$d krát %2$d</string>
+    <string name="math_determinant">determinant %1$d krát %2$d</string>
+    <string name="math_table">tabuľka %1$d krát %2$d</string>
+    <string name="math_column_matrix">stĺpcová matica %1$d krát %2$d</string>
+    <string name="math_row_matrix">riadková matica %1$d krát %2$d</string>
+    <plurals name="math_cases">
+        <item quantity="one">%d prípad</item>
+        <item quantity="few">%d prípady</item>
+        <item quantity="many">%d prípadu</item>
+        <item quantity="other">%d prípadov</item>
+    </plurals>
+    <string name="math_case">prípad %1$d</string>
+    <string name="math_if">ak</string>
+    <string name="math_row">riadok %1$d</string>
+    <string name="math_column">stĺpec %1$d</string>
+    <string name="math_open_paren">ľavá zátvorka</string>
+    <string name="math_close_paren">pravá zátvorka</string>
+    <string name="math_open_bracket">ľavá hranatá zátvorka</string>
+    <string name="math_close_bracket">pravá hranatá zátvorka</string>
+    <string name="math_open_brace">ľavá zložená zátvorka</string>
+    <string name="math_close_brace">pravá zložená zátvorka</string>
+    <string name="math_open_angle">ľavá lomená zátvorka</string>
+    <string name="math_close_angle">pravá lomená zátvorka</string>
+    <string name="math_empty">prázdne</string>
+    <string name="math_in">do časti %1$s</string>
+    <string name="math_out_of">z časti %1$s</string>
+    <string name="math_end">koniec vzorca</string>
+    <string name="math_start">začiatok vzorca</string>
+    <string name="math_zoomed_in">najpodrobnejšia úroveň</string>
+    <string name="math_zoomed_out">celý vzorec</string>
+    <string name="math_numerator">čitateľ</string>
+    <string name="math_denominator">menovateľ</string>
+    <string name="math_base">základ</string>
+    <string name="math_exponent">exponent</string>
+    <string name="math_subscript">dolný index</string>
+    <string name="math_radicand">odmocnenec</string>
+    <string name="math_index">odmocniteľ</string>
+    <string name="math_lower_limit_part">dolná hranica</string>
+    <string name="math_upper_limit_part">horná hranica</string>
+    <string name="math_below">pod</string>
+    <string name="math_above">nad</string>
+    <string name="math_plus">plus</string>
+    <string name="math_minus">mínus</string>
+    <string name="math_times">krát</string>
+    <string name="math_divided_by">delené</string>
+    <string name="math_plus_or_minus">plus mínus</string>
+    <string name="math_minus_or_plus">mínus plus</string>
+    <string name="math_equals">sa rovná</string>
+    <string name="math_not_equal">sa nerovná</string>
+    <string name="math_less_than">je menšie ako</string>
+    <string name="math_greater_than">je väčšie ako</string>
+    <string name="math_less_or_equal">je menšie alebo rovné</string>
+    <string name="math_greater_or_equal">je väčšie alebo rovné</string>
+    <string name="math_approximately">sa približne rovná</string>
+    <string name="math_identical">je identické s</string>
+    <string name="math_similar">je podobné</string>
+    <string name="math_congruent">je zhodné s</string>
+    <string name="math_proportional">je úmerné</string>
+    <string name="math_much_less">je oveľa menšie ako</string>
+    <string name="math_much_greater">je oveľa väčšie ako</string>
+    <string name="math_defined_as">je definované ako</string>
+    <string name="math_infinity">nekonečno</string>
+    <string name="math_partial">parciálne</string>
+    <string name="math_del">nabla</string>
+    <string name="math_element_of">patrí do</string>
+    <string name="math_not_element_of">nepatrí do</string>
+    <string name="math_contains">obsahuje</string>
+    <string name="math_subset">je podmnožinou</string>
+    <string name="math_subset_or_equal">je podmnožinou alebo sa rovná</string>
+    <string name="math_superset">je nadmnožinou</string>
+    <string name="math_superset_or_equal">je nadmnožinou alebo sa rovná</string>
+    <string name="math_union">zjednotenie</string>
+    <string name="math_intersection">prienik</string>
+    <string name="math_set_minus">bez</string>
+    <string name="math_empty_set">prázdna množina</string>
+    <string name="math_for_all">pre všetky</string>
+    <string name="math_there_exists">existuje</string>
+    <string name="math_there_does_not_exist">neexistuje</string>
+    <string name="math_not">nie</string>
+    <string name="math_and">a</string>
+    <string name="math_or">alebo</string>
+    <string name="math_right_arrow">šípka doprava</string>
+    <string name="math_left_arrow">šípka doľava</string>
+    <string name="math_left_right_arrow">obojsmerná šípka</string>
+    <string name="math_implies">implikuje</string>
+    <string name="math_implied_by">vyplýva z</string>
+    <string name="math_if_and_only_if">práve vtedy, keď</string>
+    <string name="math_maps_to">sa zobrazí na</string>
+    <string name="math_up_arrow">šípka nahor</string>
+    <string name="math_down_arrow">šípka nadol</string>
+    <string name="math_ellipsis">tri bodky</string>
+    <string name="math_vertical_ellipsis">zvislé bodky</string>
+    <string name="math_diagonal_ellipsis">šikmé bodky</string>
+    <string name="math_composed_with">zložené s</string>
+    <string name="math_degrees">stupňov</string>
+    <string name="math_angle">uhol</string>
+    <string name="math_measured_angle">meraný uhol</string>
+    <string name="math_perpendicular">je kolmé na</string>
+    <string name="math_parallel">je rovnobežné s</string>
+    <string name="math_triangle">trojuholník</string>
+    <string name="math_divides">delí</string>
+    <string name="math_therefore">teda</string>
+    <string name="math_because">pretože</string>
+    <string name="math_factorial">faktoriál</string>
+    <string name="math_percent">percent</string>
+    <string name="math_direct_sum">priamy súčet</string>
+    <string name="math_tensor_product">tenzorový súčin</string>
+    <string name="math_slash">lomeno</string>
+    <string name="math_sum">suma</string>
+    <string name="math_product">súčin</string>
+    <string name="math_coproduct">kosúčin</string>
+    <string name="math_integral">integrál</string>
+    <string name="math_double_integral">dvojný integrál</string>
+    <string name="math_triple_integral">trojný integrál</string>
+    <string name="math_contour_integral">krivkový integrál</string>
+    <string name="math_big_union">zjednotenie</string>
+    <string name="math_big_intersection">prienik</string>
+    <string name="math_sine">sínus</string>
+    <string name="math_cosine">kosínus</string>
+    <string name="math_tangent">tangens</string>
+    <string name="math_cotangent">kotangens</string>
+    <string name="math_secant">sekans</string>
+    <string name="math_cosecant">kosekans</string>
+    <string name="math_arcsine">arkus sínus</string>
+    <string name="math_arccosine">arkus kosínus</string>
+    <string name="math_arctangent">arkus tangens</string>
+    <string name="math_hyperbolic_sine">hyperbolický sínus</string>
+    <string name="math_hyperbolic_cosine">hyperbolický kosínus</string>
+    <string name="math_hyperbolic_tangent">hyperbolický tangens</string>
+    <string name="math_hyperbolic_cotangent">hyperbolický kotangens</string>
+    <string name="math_log">logaritmus</string>
+    <string name="math_natural_log">prirodzený logaritmus</string>
+    <string name="math_exponential">exp</string>
+    <string name="math_limit">limita</string>
+    <string name="math_limit_inferior">limes inferior</string>
+    <string name="math_limit_superior">limes superior</string>
+    <string name="math_maximum">max</string>
+    <string name="math_minimum">min</string>
+    <string name="math_supremum">suprémum</string>
+    <string name="math_infimum">infimum</string>
+    <string name="math_determinant_function">determinant</string>
+    <string name="math_dimension">dimenzia</string>
+    <string name="math_kernel">jadro</string>
+    <string name="math_degree_function">stupeň</string>
+    <string name="math_gcd">najväčší spoločný deliteľ</string>
+    <string name="math_argument">argument</string>
+    <string name="math_probability">pravdepodobnosť</string>
+    <string name="math_modulo">modulo</string>
+    <string name="math_alpha">alfa</string>
+    <string name="math_beta">beta</string>
+    <string name="math_gamma">gama</string>
+    <string name="math_delta">delta</string>
+    <string name="math_epsilon">epsilon</string>
+    <string name="math_zeta">zéta</string>
+    <string name="math_eta">éta</string>
+    <string name="math_theta">théta</string>
+    <string name="math_iota">ióta</string>
+    <string name="math_kappa">kapa</string>
+    <string name="math_lambda">lambda</string>
+    <string name="math_mu">mí</string>
+    <string name="math_nu">ný</string>
+    <string name="math_xi">ksí</string>
+    <string name="math_omicron">omikron</string>
+    <string name="math_pi">pí</string>
+    <string name="math_rho">ró</string>
+    <string name="math_sigma">sigma</string>
+    <string name="math_tau">tau</string>
+    <string name="math_upsilon">ypsilon</string>
+    <string name="math_phi">fí</string>
+    <string name="math_chi">chí</string>
+    <string name="math_psi">psí</string>
+    <string name="math_omega">omega</string>
+    <string name="math_real_numbers">reálne čísla</string>
+    <string name="math_natural_numbers">prirodzené čísla</string>
+    <string name="math_integers">celé čísla</string>
+    <string name="math_rational_numbers">racionálne čísla</string>
+    <string name="math_complex_numbers">komplexné čísla</string>
+    <string name="math_script_l">písané l</string>
+    <string name="math_h_bar">h s pruhom</string>
+    <string name="math_aleph">alef</string>
+    <plurals name="math_unit_m">
+        <item quantity="one">meter</item>
+        <item quantity="few">metre</item>
+        <item quantity="many">metra</item>
+        <item quantity="other">metrov</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="one">centimeter</item>
+        <item quantity="few">centimetre</item>
+        <item quantity="many">centimetra</item>
+        <item quantity="other">centimetrov</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="one">milimeter</item>
+        <item quantity="few">milimetre</item>
+        <item quantity="many">milimetra</item>
+        <item quantity="other">milimetrov</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="one">kilometer</item>
+        <item quantity="few">kilometre</item>
+        <item quantity="many">kilometra</item>
+        <item quantity="other">kilometrov</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="one">mikrometer</item>
+        <item quantity="few">mikrometre</item>
+        <item quantity="many">mikrometra</item>
+        <item quantity="other">mikrometrov</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="one">nanometer</item>
+        <item quantity="few">nanometre</item>
+        <item quantity="many">nanometra</item>
+        <item quantity="other">nanometrov</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="one">sekunda</item>
+        <item quantity="few">sekundy</item>
+        <item quantity="many">sekundy</item>
+        <item quantity="other">sekúnd</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="one">milisekunda</item>
+        <item quantity="few">milisekundy</item>
+        <item quantity="many">milisekundy</item>
+        <item quantity="other">milisekúnd</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="one">mikrosekunda</item>
+        <item quantity="few">mikrosekundy</item>
+        <item quantity="many">mikrosekundy</item>
+        <item quantity="other">mikrosekúnd</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="one">nanosekunda</item>
+        <item quantity="few">nanosekundy</item>
+        <item quantity="many">nanosekundy</item>
+        <item quantity="other">nanosekúnd</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="one">minúta</item>
+        <item quantity="few">minúty</item>
+        <item quantity="many">minúty</item>
+        <item quantity="other">minút</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="one">hodina</item>
+        <item quantity="few">hodiny</item>
+        <item quantity="many">hodiny</item>
+        <item quantity="other">hodín</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="one">gram</item>
+        <item quantity="few">gramy</item>
+        <item quantity="many">gramu</item>
+        <item quantity="other">gramov</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="one">kilogram</item>
+        <item quantity="few">kilogramy</item>
+        <item quantity="many">kilogramu</item>
+        <item quantity="other">kilogramov</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="one">miligram</item>
+        <item quantity="few">miligramy</item>
+        <item quantity="many">miligramu</item>
+        <item quantity="other">miligramov</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="one">mikrogram</item>
+        <item quantity="few">mikrogramy</item>
+        <item quantity="many">mikrogramu</item>
+        <item quantity="other">mikrogramov</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="one">newton</item>
+        <item quantity="few">newtony</item>
+        <item quantity="many">newtonu</item>
+        <item quantity="other">newtonov</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="one">kilonewton</item>
+        <item quantity="few">kilonewtony</item>
+        <item quantity="many">kilonewtonu</item>
+        <item quantity="other">kilonewtonov</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="one">joule</item>
+        <item quantity="few">jouly</item>
+        <item quantity="many">joulu</item>
+        <item quantity="other">joulov</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="one">kilojoule</item>
+        <item quantity="few">kilojouly</item>
+        <item quantity="many">kilojoulu</item>
+        <item quantity="other">kilojoulov</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="one">megajoule</item>
+        <item quantity="few">megajouly</item>
+        <item quantity="many">megajoulu</item>
+        <item quantity="other">megajoulov</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="one">watt</item>
+        <item quantity="few">watty</item>
+        <item quantity="many">wattu</item>
+        <item quantity="other">wattov</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="one">kilowatt</item>
+        <item quantity="few">kilowatty</item>
+        <item quantity="many">kilowattu</item>
+        <item quantity="other">kilowattov</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="one">megawatt</item>
+        <item quantity="few">megawatty</item>
+        <item quantity="many">megawattu</item>
+        <item quantity="other">megawattov</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="one">pascal</item>
+        <item quantity="few">pascaly</item>
+        <item quantity="many">pascalu</item>
+        <item quantity="other">pascalov</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="one">kilopascal</item>
+        <item quantity="few">kilopascaly</item>
+        <item quantity="many">kilopascalu</item>
+        <item quantity="other">kilopascalov</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="one">hektopascal</item>
+        <item quantity="few">hektopascaly</item>
+        <item quantity="many">hektopascalu</item>
+        <item quantity="other">hektopascalov</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="one">hertz</item>
+        <item quantity="few">hertze</item>
+        <item quantity="many">hertzu</item>
+        <item quantity="other">hertzov</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="one">kilohertz</item>
+        <item quantity="few">kilohertze</item>
+        <item quantity="many">kilohertzu</item>
+        <item quantity="other">kilohertzov</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="one">megahertz</item>
+        <item quantity="few">megahertze</item>
+        <item quantity="many">megahertzu</item>
+        <item quantity="other">megahertzov</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="one">gigahertz</item>
+        <item quantity="few">gigahertze</item>
+        <item quantity="many">gigahertzu</item>
+        <item quantity="other">gigahertzov</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="one">volt</item>
+        <item quantity="few">volty</item>
+        <item quantity="many">voltu</item>
+        <item quantity="other">voltov</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="one">milivolt</item>
+        <item quantity="few">milivolty</item>
+        <item quantity="many">milivoltu</item>
+        <item quantity="other">milivoltov</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="one">kilovolt</item>
+        <item quantity="few">kilovolty</item>
+        <item quantity="many">kilovoltu</item>
+        <item quantity="other">kilovoltov</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="one">ampér</item>
+        <item quantity="few">ampéry</item>
+        <item quantity="many">ampéra</item>
+        <item quantity="other">ampérov</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="one">miliampér</item>
+        <item quantity="few">miliampéry</item>
+        <item quantity="many">miliampéra</item>
+        <item quantity="other">miliampérov</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="one">ohm</item>
+        <item quantity="few">ohmy</item>
+        <item quantity="many">ohmu</item>
+        <item quantity="other">ohmov</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="one">kiloohm</item>
+        <item quantity="few">kiloohmy</item>
+        <item quantity="many">kiloohmu</item>
+        <item quantity="other">kiloohmov</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="one">megaohm</item>
+        <item quantity="few">megaohmy</item>
+        <item quantity="many">megaohmu</item>
+        <item quantity="other">megaohmov</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="one">kelvin</item>
+        <item quantity="few">kelviny</item>
+        <item quantity="many">kelvina</item>
+        <item quantity="other">kelvinov</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="one">stupeň Celzia</item>
+        <item quantity="few">stupne Celzia</item>
+        <item quantity="many">stupňa Celzia</item>
+        <item quantity="other">stupňov Celzia</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="one">stupeň Fahrenheita</item>
+        <item quantity="few">stupne Fahrenheita</item>
+        <item quantity="many">stupňa Fahrenheita</item>
+        <item quantity="other">stupňov Fahrenheita</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="one">mol</item>
+        <item quantity="few">moly</item>
+        <item quantity="many">molu</item>
+        <item quantity="other">molov</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="one">milimol</item>
+        <item quantity="few">milimoly</item>
+        <item quantity="many">milimolu</item>
+        <item quantity="other">milimolov</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="one">liter</item>
+        <item quantity="few">litre</item>
+        <item quantity="many">litra</item>
+        <item quantity="other">litrov</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="one">mililiter</item>
+        <item quantity="few">mililitre</item>
+        <item quantity="many">mililitra</item>
+        <item quantity="other">mililitrov</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="one">elektrónvolt</item>
+        <item quantity="few">elektrónvolty</item>
+        <item quantity="many">elektrónvoltu</item>
+        <item quantity="other">elektrónvoltov</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="one">kiloelektrónvolt</item>
+        <item quantity="few">kiloelektrónvolty</item>
+        <item quantity="many">kiloelektrónvoltu</item>
+        <item quantity="other">kiloelektrónvoltov</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="one">megaelektrónvolt</item>
+        <item quantity="few">megaelektrónvolty</item>
+        <item quantity="many">megaelektrónvoltu</item>
+        <item quantity="other">megaelektrónvoltov</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="one">coulomb</item>
+        <item quantity="few">coulomby</item>
+        <item quantity="many">coulombu</item>
+        <item quantity="other">coulombov</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="one">tesla</item>
+        <item quantity="few">tesly</item>
+        <item quantity="many">tesly</item>
+        <item quantity="other">tesla</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="one">kandela</item>
+        <item quantity="few">kandely</item>
+        <item quantity="many">kandely</item>
+        <item quantity="other">kandel</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="one">libra</item>
+        <item quantity="few">libry</item>
+        <item quantity="many">libry</item>
+        <item quantity="other">libier</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="one">stopa</item>
+        <item quantity="few">stopy</item>
+        <item quantity="many">stopy</item>
+        <item quantity="other">stôp</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="one">palec</item>
+        <item quantity="few">palce</item>
+        <item quantity="many">palca</item>
+        <item quantity="other">palcov</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="one">míľa</item>
+        <item quantity="few">míle</item>
+        <item quantity="many">míle</item>
+        <item quantity="other">míľ</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="one">kilowatthodina</item>
+        <item quantity="few">kilowatthodiny</item>
+        <item quantity="many">kilowatthodiny</item>
+        <item quantity="other">kilowatthodín</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="one">watthodina</item>
+        <item quantity="few">watthodiny</item>
+        <item quantity="many">watthodiny</item>
+        <item quantity="other">watthodín</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="one">decibel</item>
+        <item quantity="few">decibely</item>
+        <item quantity="many">decibelu</item>
+        <item quantity="other">decibelov</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="one">atmosféra</item>
+        <item quantity="few">atmosféry</item>
+        <item quantity="many">atmosféry</item>
+        <item quantity="other">atmosfér</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="one">bar</item>
+        <item quantity="few">bary</item>
+        <item quantity="many">baru</item>
+        <item quantity="other">barov</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="one">kalória</item>
+        <item quantity="few">kalórie</item>
+        <item quantity="many">kalórie</item>
+        <item quantity="other">kalórií</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="one">kilokalória</item>
+        <item quantity="few">kilokalórie</item>
+        <item quantity="many">kilokalórie</item>
+        <item quantity="other">kilokalórií</item>
+    </plurals>
+    <string name="math_bold">tučné %1$s</string>
+    <string name="math_script">písané %1$s</string>
+    <string name="math_fraktur">fraktúrové %1$s</string>
+    <string name="math_dot_product">skalárne krát</string>
+    <string name="math_cross_product">vektorovo krát</string>
+    <string name="math_magnitude">veľkosť %1$s</string>
+    <string name="math_per">za</string>
+    <string name="math_yields">dáva</string>
+    <string name="math_equilibrium">je v rovnováhe s</string>
+    <string name="math_state_aq">vodný roztok</string>
+    <string name="math_state_s">pevná látka</string>
+    <string name="math_state_l">kvapalina</string>
+    <string name="math_state_g">plyn</string>
+    <string name="math_derivative">derivácia %1$s podľa %2$s</string>
+    <string name="math_second_derivative">druhá derivácia %1$s podľa %2$s</string>
+    <string name="math_partial_derivative">parciálna derivácia %1$s podľa %2$s</string>
+    <string name="math_second_partial_derivative">druhá parciálna derivácia %1$s podľa %2$s</string>
+    <string name="math_derivative_by">derivácia podľa %1$s z</string>
+    <string name="math_partial_derivative_by">parciálna derivácia podľa %1$s z</string>
+    <string name="math_bra">bra %1$s</string>
+    <string name="math_ket">ket %1$s</string>
+    <string name="math_braket">bra %1$s ket %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, protónové číslo %3$s</string>
+    <string name="seq_alanine">alanín</string>
+    <string name="seq_arginine">arginín</string>
+    <string name="seq_asparagine">asparagín</string>
+    <string name="seq_aspartic_acid">kyselina asparágová</string>
+    <string name="seq_cysteine">cysteín</string>
+    <string name="seq_glutamic_acid">kyselina glutámová</string>
+    <string name="seq_glutamine">glutamín</string>
+    <string name="seq_glycine">glycín</string>
+    <string name="seq_histidine">histidín</string>
+    <string name="seq_isoleucine">izoleucín</string>
+    <string name="seq_leucine">leucín</string>
+    <string name="seq_lysine">lyzín</string>
+    <string name="seq_methionine">metionín</string>
+    <string name="seq_phenylalanine">fenylalanín</string>
+    <string name="seq_proline">prolín</string>
+    <string name="seq_serine">serín</string>
+    <string name="seq_threonine">treonín</string>
+    <string name="seq_tryptophan">tryptofán</string>
+    <string name="seq_tyrosine">tyrozín</string>
+    <string name="seq_valine">valín</string>
+    <string name="seq_stop">stop</string>
+    <string name="seq_dna">sekvencia DNA</string>
+    <string name="seq_rna">sekvencia RNA</string>
+    <string name="seq_protein">proteínová sekvencia</string>
+    <string name="seq_gc">obsah GC %1$d percent</string>
+    <string name="seq_codon">kodón %1$d</string>
+    <string name="seq_base">báza %1$d, %2$s</string>
+    <string name="seq_residue">zvyšok %1$d</string>
+    <string name="seq_end">koniec sekvencie</string>
+    <string name="seq_start">začiatok sekvencie</string>
+    <string name="seq_end_of_codon">koniec kodónu</string>
+    <string name="seq_start_of_codon">začiatok kodónu</string>
+    <plurals name="seq_bases">
+        <item quantity="one">%d báza</item>
+        <item quantity="few">%d bázy</item>
+        <item quantity="many">%d bázy</item>
+        <item quantity="other">%d báz</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="one">%d kodón</item>
+        <item quantity="few">%d kodóny</item>
+        <item quantity="many">%d kodónu</item>
+        <item quantity="other">%d kodónov</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="one">%d zvyšok</item>
+        <item quantity="few">%d zvyšky</item>
+        <item quantity="many">%d zvyšku</item>
+        <item quantity="other">%d zvyškov</item>
+    </plurals>
+    <string name="chart_bar">stĺpcový graf</string>
+    <string name="chart_line">čiarový graf</string>
+    <string name="chart_pie">koláčový graf</string>
+    <string name="chart_scatter">bodový graf</string>
+    <string name="chart_chart">graf</string>
+    <string name="chart_unnamed_series">rad</string>
+    <string name="chart_largest">najväčší %1$s, %2$d percent</string>
+    <string name="chart_lowest">najnižší %1$s, %2$s</string>
+    <string name="chart_highest">najvyšší %1$s, %2$s</string>
+    <string name="chart_trend_rising">stúpajúci</string>
+    <string name="chart_trend_falling">klesajúci</string>
+    <string name="chart_trend_flat">bez jasného trendu</string>
+    <string name="chart_percent">%1$d percent</string>
+    <string name="chart_up">hore o %1$s</string>
+    <string name="chart_down">dole o %1$s</string>
+    <string name="chart_end">koniec radu</string>
+    <string name="chart_start">začiatok radu</string>
+    <string name="chart_one_series">jediný rad</string>
+    <string name="chart_last_series">posledný rad</string>
+    <string name="chart_first_series">prvý rad</string>
+    <string name="chart_series">rad %1$d z %2$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="one">%d rad</item>
+        <item quantity="few">%d rady</item>
+        <item quantity="many">%d radu</item>
+        <item quantity="other">%d radov</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="one">%d stĺpec</item>
+        <item quantity="few">%d stĺpce</item>
+        <item quantity="many">%d stĺpca</item>
+        <item quantity="other">%d stĺpcov</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="one">%d výsek</item>
+        <item quantity="few">%d výseky</item>
+        <item quantity="many">%d výseku</item>
+        <item quantity="other">%d výsekov</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="one">%d bod</item>
+        <item quantity="few">%d body</item>
+        <item quantity="many">%d bodu</item>
+        <item quantity="other">%d bodov</item>
+    </plurals>
+    <string name="chart_point_of">bod %1$d z %2$d</string>
 </resources>

@@ -26,14 +26,15 @@ import android.os.Looper
 import android.view.accessibility.AccessibilityEvent
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.HomeScreenPages
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * The swipe Scroll left and Scroll right send to a pager that has no scroll actions, such as the
  * folder tabs of Solid Explorer (report 540), sent to the app as it is; see [SyntheticTouches].
- * Only a pager around the focus gets it: a sideways swipe elsewhere could dismiss or archive a list
- * item.
+ * Only a pager gets it, the one around the focus or else the only one in the window: a sideways
+ * swipe elsewhere could dismiss or archive a list item.
  */
 object SidewaysSwipe {
   private const val TAG = "SidewaysSwipe"
@@ -141,12 +142,7 @@ object SidewaysSwipe {
     while (parent != null && depth < MAX_DEPTH) {
       parent.getBoundsInScreen(parentBounds)
       child.getBoundsInScreen(childBounds)
-      if (
-        !parentBounds.isEmpty &&
-          childBounds.width() * 10 >= parentBounds.width() * 9 &&
-          childBounds.height() * 10 >= parentBounds.height() * 9 &&
-          holdsHiddenPage(parent, child)
-      ) {
+      if (fills(childBounds, parentBounds) && holdsHiddenPage(parent, child)) {
         return parent
       }
       child = parent
@@ -155,6 +151,79 @@ object SidewaysSwipe {
     }
     return null
   }
+
+  /**
+   * The only pager in the window of [root] that has no scroll actions, as [pagerHolding] tells a
+   * pager: for Scroll left and Scroll right while the focus is in no pager, such as when nothing
+   * has focus yet after an app opens (report 1212). A pager with scroll actions here is one that
+   * moves up and down, such as a video feed. Null when there is none or more than one, or when the
+   * window has more nodes than are read.
+   */
+  @JvmStatic
+  fun onlyPagerUnder(root: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
+    var found: AccessibilityNodeInfoCompat? = null
+    val pending = ArrayDeque<AccessibilityNodeInfoCompat>()
+    pending.add(root)
+    var nodesLeft = MAX_WINDOW_NODES
+    val parentBounds = Rect()
+    val childBounds = Rect()
+    while (pending.isNotEmpty()) {
+      if (nodesLeft-- <= 0) {
+        LogUtils.d(TAG, "No pager looked for: the window has more than %d nodes", MAX_WINDOW_NODES)
+        return null
+      }
+      val node = pending.removeFirst()
+      // The pages off the screen are not read.
+      if (!node.isVisibleToUser) continue
+      val count = node.childCount
+      if (count >= 2) {
+        node.getBoundsInScreen(parentBounds)
+        val page =
+          (0 until minOf(count, MAX_PAGES)).firstNotNullOfOrNull { i ->
+            node.getChild(i)?.takeIf {
+              it.isVisibleToUser &&
+                fills(childBounds.also { bounds -> it.getBoundsInScreen(bounds) }, parentBounds)
+            }
+          }
+        if (page != null && holdsHiddenPage(node, page) && !hasScrollActions(node)) {
+          if (found != null) {
+            LogUtils.d(TAG, "No pager swiped: the window has more than one")
+            return null
+          }
+          found = node
+        }
+      }
+      for (i in 0 until count) {
+        node.getChild(i)?.let(pending::add)
+      }
+    }
+    return found
+  }
+
+  /** Whether [child] fills nine tenths or more of the width and height of [parent]. */
+  private fun fills(child: Rect, parent: Rect): Boolean =
+    !parent.isEmpty &&
+      child.width() * 10 >= parent.width() * 9 &&
+      child.height() * 10 >= parent.height() * 9
+
+  private fun hasScrollActions(node: AccessibilityNodeInfoCompat): Boolean =
+    node.isScrollable || node.actionList.any { it.id in SCROLL_ACTION_IDS }
+
+  private val SCROLL_ACTION_IDS =
+    listOf(
+        AccessibilityActionCompat.ACTION_SCROLL_FORWARD,
+        AccessibilityActionCompat.ACTION_SCROLL_BACKWARD,
+        AccessibilityActionCompat.ACTION_SCROLL_UP,
+        AccessibilityActionCompat.ACTION_SCROLL_DOWN,
+        AccessibilityActionCompat.ACTION_SCROLL_LEFT,
+        AccessibilityActionCompat.ACTION_SCROLL_RIGHT,
+        AccessibilityActionCompat.ACTION_PAGE_UP,
+        AccessibilityActionCompat.ACTION_PAGE_DOWN,
+        AccessibilityActionCompat.ACTION_PAGE_LEFT,
+        AccessibilityActionCompat.ACTION_PAGE_RIGHT,
+      )
+      .map { it.id }
+      .toSet()
 
   private fun holdsHiddenPage(
     parent: AccessibilityNodeInfoCompat,
@@ -191,6 +260,9 @@ object SidewaysSwipe {
 
   /** How many children of a pager are looked at for another page. */
   private const val MAX_PAGES = 30
+
+  /** How many nodes of a window are read to find its only pager. */
+  private const val MAX_WINDOW_NODES = 500
 
   /** The part of the screen width on each side the swipe stays out of, for system gestures. */
   private const val EDGE_FRACTION = 0.08f

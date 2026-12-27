@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">Pantailako zerrenda</string>
     <string name="macro_insert_value">Txertatu balioa</string>
     <string name="macro_value_clipboard">Arbela</string>
+    <string name="macro_do_ask_ai">Galdetu AAri</string>
+    <string name="macro_add_folder">Gehitu karpeta</string>
+    <string name="macro_folders">Karpetak</string>
+    <string name="macro_folder">Karpeta</string>
+    <string name="macro_no_folder">Karpetarik ez</string>
+    <string name="macro_delete_folder">Ezabatu karpeta</string>
+    <string name="macro_folder_menu_show_as">Erakutsi menua honela</string>
+    <string name="macro_delete_folder_confirm"><xliff:g id="name" example="Messages">%1$s</xliff:g> karpeta ezabatu nahi duzu? Haren makroak karpetatik kanpora eramango dira.</string>
+    <string name="macro_silent_stop">Gelditu isilean Ez da aurkitu edo Denbora-muga amaitu da gertatzean</string>
+    <string name="macro_folders_full">Ez da gehitu: <xliff:g id="count" example="1000">%1$d</xliff:g> karpeta daude</string>
+    <string name="macro_folder_command"><xliff:g id="name" example="Messages">%1$s</xliff:g> makro-karpeta</string>
+    <string name="macro_app_folder_command"><xliff:g id="name" example="Messages">%1$s</xliff:g> makro-karpeta, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Exekutatu audio-gailu bat konektatzean</string>
+    <string name="macro_on_disconnect">Exekutatu audio-gailu bat deskonektatzean</string>
+    <string name="macro_value_audio">Konektatutako audio-gailuak</string>
 </resources>

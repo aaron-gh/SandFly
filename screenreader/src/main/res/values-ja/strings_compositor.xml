@@ -54,6 +54,14 @@
   <string name="value_pager_page">ページ</string>
   <string name="value_progress_bar">進行状況バー</string>
   <string name="value_webview">ウェブ表示</string>
+  <string name="value_main_content">メイン</string>
+  <string name="value_navigation">ナビゲーション</string>
+  <string name="value_search">検索</string>
+  <string name="value_form">フォーム</string>
+  <string name="value_banner">バナー</string>
+  <string name="value_content_information">コンテンツ情報</string>
+  <string name="value_complementary">補足</string>
+  <string name="value_article">記事</string>
   <string name="value_password">パスワード</string>
   <string name="value_sliding_drawer_opened">ドロワーを開きました</string>
   <string name="value_options_menu_open">オプション</string>

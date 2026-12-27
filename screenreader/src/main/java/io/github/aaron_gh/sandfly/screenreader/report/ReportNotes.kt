@@ -16,6 +16,7 @@
 package io.github.aaron_gh.sandfly.screenreader.report
 
 import androidx.annotation.VisibleForTesting
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils
 import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils
 import io.github.aaron_gh.sandfly.utils.Performance
@@ -170,6 +171,22 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
     @JvmField val sendButton = ReportNotes(MAX_ENTRIES)
 
     /**
+     * Each scroll that SandFly makes, such as for a swipe past the end of a list or to show an
+     * item: the action, the scrolled view by its class, view ID and app, and why. Without text.
+     */
+    @JvmField val scrolls = ReportNotes(MAX_ENTRIES)
+
+    /** [node] by its class, view ID and app, without its text, for the notes. */
+    @JvmStatic
+    fun nodeName(node: AccessibilityNodeInfoCompat?): String {
+      if (node == null) return "none"
+      val name = StringBuilder(node.className?.toString()?.substringAfterLast('.') ?: "view")
+      node.viewIdResourceName?.let { name.append(' ').append(it.substringAfter(":id/")) }
+      node.packageName?.let { name.append(" in ").append(it) }
+      return name.toString()
+    }
+
+    /**
      * Each time the screen turns off: what SandFly was speaking, whether that speech keeps the
      * screen on, whether it was reading continuously and whether the window that keeps the screen
      * on was shown, as screen off stops speech.
@@ -301,6 +318,14 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
      * on, and the log of a report sent after a call often no longer reaches back to the call.
      */
     @JvmField val calls = ReportNotes(MAX_ENTRIES)
+
+    /**
+     * Automatic translation, without texts: its settings when they change, and for each utterance
+     * the language found, why it was left untranslated, or the service's result.
+     */
+    @JvmField val translation = ReportNotes(MAX_TRANSLATION_ENTRIES)
+
+    private const val MAX_TRANSLATION_ENTRIES = 60
 
     /**
      * A [shortcutDialog] note for the key down of [keyName] with [metaState], from SandFly's

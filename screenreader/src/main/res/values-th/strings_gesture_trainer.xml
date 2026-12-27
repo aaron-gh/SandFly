@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">การขัด</string>
     <string name="gesture_trainer_try_gesture">ลองท่าทางสัมผัส</string>
     <string name="gesture_trainer_advice_tap_hold">นิ้วยกขึ้นเร็วเกินไปในการแตะครั้งสุดท้าย <xliff:g id="setting">%1$s</xliff:g> ที่สั้นลงจะยอมให้ค้างสั้นลงได้</string>
+    <string name="gesture_trainer_finding_tap_both_halves">นิ้วแตะในทั้งสองครึ่งของหน้าจอ</string>
+    <string name="gesture_trainer_group_hold_zones">กดค้างในครึ่งหรือส่วนหนึ่งในสี่ แล้วทำท่าทางสัมผัส</string>
+    <string name="gesture_trainer_zone_top_half">ครึ่งบน</string>
+    <string name="gesture_trainer_zone_bottom_half">ครึ่งล่าง</string>
+    <string name="gesture_trainer_zone_left_half">ครึ่งซ้าย</string>
+    <string name="gesture_trainer_zone_right_half">ครึ่งขวา</string>
+    <string name="gesture_trainer_zone_top_left_quarter">ส่วนบนซ้าย</string>
+    <string name="gesture_trainer_zone_top_right_quarter">ส่วนบนขวา</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">ส่วนล่างซ้าย</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">ส่วนล่างขวา</string>
+    <string name="gesture_trainer_how_hold_start">วางนิ้วเดียวค้างไว้นิ่งๆ บนหน้าจอ ห่างจากขอบ หลังจากอย่างน้อย <xliff:g id="ms">%1$d</xliff:g> ms ขณะที่นิ้วนั้นยังวางอยู่ ให้ทำท่าทางสัมผัสส่วนที่เหลือด้วยนิ้วอื่น</string>
+    <string name="gesture_trainer_how_hold_start_zone">วางนิ้วเดียวค้างไว้นิ่งๆ ใน<xliff:g id="zone">%1$s</xliff:g>ของหน้าจอ ห่างจากขอบ หลังจากอย่างน้อย <xliff:g id="ms">%2$d</xliff:g> ms ขณะที่นิ้วนั้นยังวางอยู่ ให้ทำท่าทางสัมผัสส่วนที่เหลือด้วยนิ้วอื่น</string>
+    <string name="gesture_trainer_how_hold_end">ยกนิ้วที่กดค้างไว้เป็นนิ้วสุดท้าย</string>
+    <string name="gesture_trainer_how_hold_swipe">ใช้<xliff:g id="fingers">%1$s</xliff:g>เลื่อน<xliff:g id="direction">%2$s</xliff:g>เป็นเส้นตรงอย่างน้อย <xliff:g id="mm">%3$d</xliff:g> มม แล้วยกนิ้ว</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">ใช้<xliff:g id="fingers">%1$s</xliff:g>เลื่อน<xliff:g id="first">%2$s</xliff:g>ประมาณ 2 ซม จากนั้นเลื่อนกลับ<xliff:g id="second">%3$s</xliff:g>ตรงๆ ประมาณ 2 ซม โดยไม่ยกนิ้ว แล้วยกนิ้ว</string>
+    <string name="gesture_trainer_how_hold_edge">ใช้นิ้วเดียวเริ่มห่างจาก<xliff:g id="edge">%1$s</xliff:g>ไม่เกิน <xliff:g id="edge_width">%2$d</xliff:g> มม แล้วเลื่อน<xliff:g id="direction">%3$s</xliff:g>เข้าไปในหน้าจออย่างน้อย <xliff:g id="mm">%4$d</xliff:g> มม แล้วยกนิ้ว</string>
+    <string name="gesture_trainer_how_hold_along">ใช้นิ้วเดียวเริ่มห่างจาก<xliff:g id="edge">%1$s</xliff:g>ไม่เกิน <xliff:g id="edge_width">%2$d</xliff:g> มม แล้วเลื่อน<xliff:g id="direction">%3$s</xliff:g>ตามขอบอย่างน้อย <xliff:g id="mm">%4$d</xliff:g> มม แล้วยกนิ้ว</string>
+    <string name="gesture_trainer_how_hold_corner">ใช้นิ้วเดียวแตะ<xliff:g id="taps">%1$s</xliff:g>ที่มุม<xliff:g id="corner">%2$s</xliff:g>ของหน้าจอ ห่างจากขอบทั้งสองไม่เกิน <xliff:g id="size">%3$d</xliff:g> มม และยกนิ้วอย่างรวดเร็ว</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">นิ้วอื่นแตะลงหลังนิ้วที่กดค้าง <xliff:g id="ms">%1$d</xliff:g> ms และต้องวางนิ้วที่กดค้างไว้ก่อนอย่างน้อย <xliff:g id="limit">%2$d</xliff:g> ms</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">วางนิ้วแรกลงแล้วรอสักครู่ก่อนที่นิ้วอื่นจะแตะหน้าจอ</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">ยกนิ้วที่กดค้างขึ้นก่อนที่นิ้วอื่นจะทำท่าทางสัมผัสเสร็จ</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">วางนิ้วแรกไว้บนหน้าจอจนกว่านิ้วอื่นจะทำท่าทางสัมผัสครบและยกขึ้นแล้ว</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">นิ้วนอกจากนิ้วที่กดค้าง: <xliff:g id="fingers">%1$d</xliff:g> แทนที่จะเป็น <xliff:g id="wanted">%2$d</xliff:g></string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">นิ้วที่กดค้างอยู่ใน<xliff:g id="zone">%1$s</xliff:g> แต่แบบฝึกหัดนี้ต้องกดค้างใน<xliff:g id="wanted">%2$s</xliff:g></string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">วางนิ้วที่กดค้างให้อยู่ด้านในของครึ่งหรือส่วนหนึ่งในสี่ที่แบบฝึกหัดระบุ ห่างจากกลางหน้าจอ</string>
+    <string name="gesture_trainer_measure_hold_first">วางนิ้วที่กดค้างก่อนนิ้วอื่น <xliff:g id="ms">%1$d</xliff:g> ms</string>
 </resources>

@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">ਰੱਦ ਕਰੋ</string>
     <string name="radial_menu_closed">ਮੀਨੂ ਬੰਦ</string>
     <string name="hint_radial_menu">ਸਕ੍ਰੀਨ ਦੇ ਮੱਧ ਨੂੰ ਛੋਹਵੋ ਅਤੇ ਕਿਸੇ ਆਈਟਮ ਵੱਲ ਸਲਾਈਡ ਕਰੋ, ਫਿਰ ਇਸਨੂੰ ਚੁਣਨ ਲਈ ਚੁੱਕੋ। ਬੰਦ ਕਰਨ ਲਈ ਮੱਧ ਵਿੱਚ ਚੁੱਕੋ.</string>
+    <string name="hint_radial_menu_at_touch">ਜਿੱਥੇ ਮੀਨੂ ਖੁੱਲ੍ਹਿਆ ਉੱਥੇ ਛੋਹੋ ਅਤੇ ਕਿਸੇ ਆਈਟਮ ਵੱਲ ਸਲਾਈਡ ਕਰੋ, ਫਿਰ ਉਸਨੂੰ ਚੁਣਨ ਲਈ ਉਂਗਲ ਚੁੱਕੋ। ਬੰਦ ਕਰਨ ਲਈ ਵਿਚਕਾਰ ਉਂਗਲ ਚੁੱਕੋ।</string>
 </resources>

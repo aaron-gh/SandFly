@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Kanselleer</string>
     <string name="radial_menu_closed">Kieslys toegemaak</string>
     <string name="hint_radial_menu">Raak die middel van die skerm en gly na ’n item, en lig dan op om dit te kies. Lig in die middel op om toe te maak.</string>
+    <string name="hint_radial_menu_at_touch">Raak waar die kieslys oopgegaan het en skuif na ’n item, lig dan op om dit te kies. Lig in die middel op om toe te maak.</string>
 </resources>

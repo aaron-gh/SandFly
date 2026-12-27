@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Frecări</string>
     <string name="gesture_trainer_try_gesture">Încearcă gestul</string>
     <string name="gesture_trainer_advice_tap_hold">Degetele se ridică prea devreme la ultima atingere. O valoare mai mică pentru „<xliff:g id="setting">%1$s</xliff:g>” permite o menținere mai scurtă.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Degetele au atins ambele jumătăți ale ecranului.</string>
+    <string name="gesture_trainer_group_hold_zones">Ține apăsat într-o jumătate sau un sfert și fă un gest</string>
+    <string name="gesture_trainer_zone_top_half">jumătatea de sus</string>
+    <string name="gesture_trainer_zone_bottom_half">jumătatea de jos</string>
+    <string name="gesture_trainer_zone_left_half">jumătatea din stânga</string>
+    <string name="gesture_trainer_zone_right_half">jumătatea din dreapta</string>
+    <string name="gesture_trainer_zone_top_left_quarter">sfertul din stânga sus</string>
+    <string name="gesture_trainer_zone_top_right_quarter">sfertul din dreapta sus</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">sfertul din stânga jos</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">sfertul din dreapta jos</string>
+    <string name="gesture_trainer_how_hold_start">Ține un deget pe ecran, departe de margini, nemișcat. După cel puțin <xliff:g id="ms">%1$d</xliff:g> ms, cu degetul încă pe ecran, fă restul gestului cu alte degete.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Ține un deget pe ecran, în <xliff:g id="zone">%1$s</xliff:g>, departe de margini, nemișcat. După cel puțin <xliff:g id="ms">%2$d</xliff:g> ms, cu degetul încă pe ecran, fă restul gestului cu alte degete.</string>
+    <string name="gesture_trainer_how_hold_end">Ridică degetul ținut la sfârșit.</string>
+    <string name="gesture_trainer_how_hold_swipe">Cu <xliff:g id="fingers">%1$s</xliff:g>, glisează <xliff:g id="direction">%2$s</xliff:g> în linie dreaptă cel puțin <xliff:g id="mm">%3$d</xliff:g> mm, apoi ridică.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Cu <xliff:g id="fingers">%1$s</xliff:g>, glisează <xliff:g id="first">%2$s</xliff:g> aproximativ 2 cm, apoi fără să ridici întoarce-te direct <xliff:g id="second">%3$s</xliff:g> aproximativ 2 cm și ridică.</string>
+    <string name="gesture_trainer_how_hold_edge">Cu un deget, pornește în apropierea <xliff:g id="edge">%1$s</xliff:g>, la cel mult <xliff:g id="edge_width">%2$d</xliff:g> mm de ea, și glisează <xliff:g id="direction">%3$s</xliff:g> spre interiorul ecranului cel puțin <xliff:g id="mm">%4$d</xliff:g> mm, apoi ridică.</string>
+    <string name="gesture_trainer_how_hold_along">Cu un deget, pornește în apropierea <xliff:g id="edge">%1$s</xliff:g>, la cel mult <xliff:g id="edge_width">%2$d</xliff:g> mm de ea, și glisează <xliff:g id="direction">%3$s</xliff:g> de-a lungul ei cel puțin <xliff:g id="mm">%4$d</xliff:g> mm, apoi ridică.</string>
+    <string name="gesture_trainer_how_hold_corner">Atinge <xliff:g id="taps">%1$s</xliff:g> cu un deget în colțul <xliff:g id="corner">%2$s</xliff:g> al ecranului, la cel mult <xliff:g id="size">%3$d</xliff:g> mm de ambele margini, și ridică rapid.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Celelalte degete au atins ecranul la <xliff:g id="ms">%1$d</xliff:g> ms după degetul ținut, iar degetul ținut trebuie să fie mai întâi pe ecran cel puțin <xliff:g id="limit">%2$d</xliff:g> ms.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Pune primul deget pe ecran și așteaptă puțin înainte ca celelalte degete să atingă ecranul.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Degetul ținut s-a ridicat înainte ca celelalte degete să termine gestul.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Ține primul deget pe ecran până când celelalte degete au făcut tot gestul și s-au ridicat.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Degete în afară de cel ținut: <xliff:g id="fingers">%1$d</xliff:g> în loc de <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Degetul ținut a fost în <xliff:g id="zone">%1$s</xliff:g>, iar acest exercițiu îl ține în <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Pune degetul ținut bine în interiorul jumătății sau sfertului numit de exercițiu, departe de mijlocul ecranului.</string>
+    <string name="gesture_trainer_measure_hold_first">degetul ținut pe ecran cu <xliff:g id="ms">%1$d</xliff:g> ms înaintea celorlalte</string>
 </resources>

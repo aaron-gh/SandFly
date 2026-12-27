@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Hech narsa</string>
     <string name="value_locked_touch_sound">Tovush</string>
     <string name="value_locked_touch_vibration">Tebranish</string>
+    <string name="value_lock_touch_proximity_in_call">Qoʻngʻiroq paytida yaqinlik sensori yopiq boʻlganda</string>
 </resources>

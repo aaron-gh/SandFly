@@ -173,4 +173,6 @@
     <string name="bk_gesture_previous_field_suggestion">Мурунку автотолтуруу сунушу</string>
     <string name="bk_gesture_next_field_suggestion">Кийинки автотолтуруу сунушу</string>
     <string name="bk_gesture_choose_field_suggestion">Автотолтуруу сунушун тандоо</string>
+    <string name="code_user_facing_name_georgian">Грузинче</string>
+    <string name="braille_imported_tables_title">Импорттолгон таблицалар</string>
 </resources>

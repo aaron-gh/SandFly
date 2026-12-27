@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Következő 5. címsor</string>
   <string name="shortcut_previous_heading_6">Előző 6. címsor</string>
   <string name="shortcut_next_heading_6">Következő 6. címsor</string>
+    <string name="shortcut_text_start">Szöveg eleje</string>
+    <string name="shortcut_text_end">Szöveg vége</string>
 </resources>

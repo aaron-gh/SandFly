@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">திரையில் உள்ள பட்டியல்</string>
     <string name="macro_insert_value">மதிப்பைச் செருகு</string>
     <string name="macro_value_clipboard">கிளிப்போர்டு</string>
+    <string name="macro_do_ask_ai">AI இடம் கேள்</string>
+    <string name="macro_add_folder">கோப்புறையைச் சேர்</string>
+    <string name="macro_folders">கோப்புறைகள்</string>
+    <string name="macro_folder">கோப்புறை</string>
+    <string name="macro_no_folder">கோப்புறை இல்லை</string>
+    <string name="macro_delete_folder">கோப்புறையை நீக்கு</string>
+    <string name="macro_folder_menu_show_as">மெனுவை இவ்வாறு காட்டு</string>
+    <string name="macro_delete_folder_confirm"><xliff:g id="name" example="Messages">%1$s</xliff:g> கோப்புறையை நீக்கவா? அதிலுள்ள மேக்ரோக்கள் கோப்புறைக்கு வெளியே நகர்த்தப்படும்.</string>
+    <string name="macro_silent_stop">காணப்படவில்லை அல்லது நேரம் முடிந்தால் சத்தமின்றி நிறுத்து</string>
+    <string name="macro_folders_full">சேர்க்கப்படவில்லை: <xliff:g id="count" example="1000">%1$d</xliff:g> கோப்புறைகள் உள்ளன</string>
+    <string name="macro_folder_command">மேக்ரோ கோப்புறை <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">மேக்ரோ கோப்புறை <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">ஆடியோ சாதனம் இணைக்கப்படும்போது இயக்கு</string>
+    <string name="macro_on_disconnect">ஆடியோ சாதனம் துண்டிக்கப்படும்போது இயக்கு</string>
+    <string name="macro_value_audio">இணைக்கப்பட்ட ஆடியோ சாதனங்கள்</string>
 </resources>

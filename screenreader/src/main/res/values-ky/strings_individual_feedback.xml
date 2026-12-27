@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Экран көрсөтүлдү</string>
     <string name="individual_sound_full_charge">Толук кубатталды</string>
     <string name="individual_sound_emoji">Эмодзи</string>
+    <string name="individual_sound_unlock">Кулпудан чыгаруу</string>
+    <string name="individual_vibration_braille_space_or_cursor">Брайль баскычтобу: боштук же курсорду жылдыруу</string>
+    <string name="individual_vibration_braille_delete">Брайль баскычтобу: символду өчүрүү</string>
 </resources>

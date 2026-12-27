@@ -412,4 +412,5 @@
     <string name="notification_stream_notification">알림 볼륨</string>
     <string name="notification_stream_alarm">알람 볼륨</string>
     <string name="notification_history_tile_label">알림 내역</string>
+    <string name="notification_summary_lock_screen_title">화면이 켜질 때 잠금 화면 알림 읽기</string>
 </resources>

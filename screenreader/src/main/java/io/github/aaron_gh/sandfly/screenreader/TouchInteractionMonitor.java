@@ -125,6 +125,8 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.GboardPopupNotes;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureController;
 import io.github.aaron_gh.sandfly.screenreader.gesture.NearbyItemLookup;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SingleTapZone;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffer;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SwipeReportDelay;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLog;
 import io.github.aaron_gh.sandfly.screenreader.gesture.HeldTouchExplores;
@@ -186,6 +188,7 @@ import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Locale;
 import java.util.Queue;
 import java.util.Set;
@@ -487,6 +490,17 @@ public class TouchInteractionMonitor
   private @Nullable AccessibilityNodeInfoCompat gboardRoot;
   // Whether this touch is being explored here instead of by touch exploration.
   private boolean exploringKeyboard;
+
+  // Whether this touch explores a window with a web page itself, from its motion events, instead
+  // of by touch exploration's hover events: the page's buffer, the window and its root, and what
+  // the finger touched last, if anything yet, with its bounds off the page.
+  private boolean exploringWeb;
+  private @Nullable BrowseBuffer webBuffer;
+  private int webWindowId = -1;
+  private @Nullable AccessibilityNodeInfoCompat webWindowRoot;
+  private boolean webTouchedYet;
+  private @Nullable AccessibilityNodeInfoCompat lastWebNode;
+  private final Rect lastWebNodeBounds = new Rect();
   // Whether a second finger typed the explored key during this touch on the keyboard.
   private boolean splitTappedKeyboard;
   // The popup that Gboard opened during this touch, such as its popup of alternative characters.
@@ -653,6 +667,27 @@ public class TouchInteractionMonitor
   public void newItemFocused(
       AccessibilityNodeInfo nodeInfo, Interpretation.AccessibilityFocused axFocused) {
     noteFocusForSingleTap(nodeInfo, axFocused);
+    // Browse mode goes on from the item focused now, on the page or off it.
+    @Nullable AccessibilityNodeInfoCompat focusedNow =
+        nodeInfo == null ? null : AccessibilityNodeInfoCompat.wrap(nodeInfo);
+    if (focusedNow == null) {
+      // The page removed the focused node before its focus event came: the event doesn't say
+      // where focus is, so browse mode keeps its place.
+      LogUtils.d(LOG_TAG, "Focus event without its node, browse mode stays");
+    } else if (focusedNow.equals(BrowseBuffers.getFocusedItem())) {
+      // The focus event of browse mode's own item keeps its place, also when the page has drawn the
+      // item again since, so that its node is on no page any more.
+      BrowseBuffers.isLateFocusEvent(focusedNow);
+    } else if (!BrowseBuffers.isWeb(focusedNow)) {
+      BrowseBuffers.noteFocused(null);
+    } else if (BrowseBuffers.isLateFocusEvent(focusedNow)) {
+      // The event of a move before the last one, which the page reported late.
+      LogUtils.d(LOG_TAG, "Late focus event, browse mode stays: %s", focusedNow);
+    } else if (!BrowseBuffers.isPageItselfOverItem(focusedNow)) {
+      // The page itself takes focus when an item on it is clicked, such as a paragraph: browse
+      // mode goes on from that item.
+      BrowseBuffers.noteFocused(focusedNow);
+    }
     FocusActionInfo info = axFocused == null ? null : axFocused.focusActionInfo();
     doubleTapAfterSwipe.onFocused(
         info == null ? FocusActionInfo.UNKNOWN : info.sourceAction,
@@ -1355,6 +1390,10 @@ public class TouchInteractionMonitor
       exploreKeyboard(event);
       return;
     }
+    if (exploringWeb) {
+      exploreWeb(event);
+      return;
+    }
     if (followingHeldTouch) {
       followHeldTouch(event);
       return;
@@ -1955,6 +1994,7 @@ public class TouchInteractionMonitor
       KeyboardHover.exit();
     }
     exploringKeyboard = false;
+    endWebExploration();
     gboardPopup = null;
     gboardPopupKeys = ImmutableList.of();
     gboardPopupFetches = 0;
@@ -2809,6 +2849,7 @@ public class TouchInteractionMonitor
    * the double-tap command unless another item is at the touch ({@link #isOtherItemAt}).
    */
   private boolean isInSingleTapZone(long downTime, float x, float y) {
+    takeWebFocusForSingleTap();
     Rect focused = focusedBounds;
     if (!singleTapActivation() || focused == null || isLiftToType || downOnKeyboard) {
       return false;
@@ -2905,6 +2946,17 @@ public class TouchInteractionMonitor
     AccessibilityNodeInfoCompat focused = focusedNode;
     if (focused == null) {
       return false;
+    }
+    // On a web page, the browse buffer tells the items apart, as touch exploration there goes by it.
+    @Nullable BrowseBuffer buffer =
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.R ? BrowseBuffers.bufferFor(focused) : null;
+    if (buffer != null && buffer.getSize() > 0) {
+      int under = buffer.itemAt(x, y, /* distancePx= */ 0f, 0, 0);
+      boolean other = under >= 0 && under != buffer.indexOf(focused);
+      if (other && GestureLog.getEnabled()) {
+        Log.d(DEBUG_GESTURE_TAG, "Other web item at the touch, no single tap: " + under);
+      }
+      return other;
     }
     try {
       AccessibilityNodeInfoCompat other = nearbyItemLookup.otherItemAt(focused, (int) x, (int) y);
@@ -3043,6 +3095,22 @@ public class TouchInteractionMonitor
     fresh.getBoundsInScreen(bounds);
     focusedBounds = bounds;
     return true;
+  }
+
+  /**
+   * Takes the page item that browse mode focused as the item single taps act on, when it isn't
+   * already: browse mode moves and touches don't wait for the page's focus events.
+   */
+  private void takeWebFocusForSingleTap() {
+    @Nullable AccessibilityNodeInfoCompat item = BrowseBuffers.getFocusedItem();
+    if (item == null || item.equals(focusedNode)) {
+      return;
+    }
+    Rect bounds = new Rect();
+    item.getBoundsInScreen(bounds);
+    focusedNode = item;
+    focusedBounds = bounds;
+    focusedFingerprint = null;
   }
 
   /** Forgets where the focused item is, when content moved, as in a scroll. */
@@ -4253,6 +4321,9 @@ public class TouchInteractionMonitor
       startExploringKeyboard(caller);
       return;
     }
+    if (state == STATE_TOUCH_INTERACTING && startExploringWeb(caller)) {
+      return;
+    }
     if (stationaryTouch != StationaryTouch.NONE) {
       return;
     }
@@ -4297,6 +4368,142 @@ public class TouchInteractionMonitor
       throw packExceptionWithCallerInfo(e);
     }
     stateChangeRequested = true;
+  }
+
+  /**
+   * Explores a touch in a window with a web page here, from the touch's motion events, instead of
+   * requesting touch exploration, whose hover events the page reports late, for another node, or
+   * not at all: on the page by its browse buffer, and elsewhere in the window, such as on a
+   * browser's toolbar, by the window's nodes. A tap whose finger already lifted touches what is
+   * where it lifted. Returns false, leaving the touch to touch exploration, outside such windows.
+   */
+  private boolean startExploringWeb(String caller) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R
+        || isOnKeyboard(lastFingerX, lastFingerY)
+        || receivedPointerTracker.getReceivedPointerDownCount() > 1) {
+      return false;
+    }
+    @Nullable AccessibilityWindowInfo window =
+        KeyboardExploration.appWindowAt(service, windows(), lastFingerX, lastFingerY);
+    if (window == null) {
+      return false;
+    }
+    @Nullable BrowseBuffer buffer = BrowseBuffers.bufferIn(window);
+    if (buffer == null || buffer.getSize() == 0) {
+      return false;
+    }
+    @Nullable AccessibilityNodeInfo root = window.getRoot();
+    twoStrokeSwipes.flush();
+    keepMonitorTouchExplore = false;
+    requestTouchExplorationDelayed.cancel();
+    gestureDetector.clear();
+    webBuffer = buffer;
+    webWindowId = window.getId();
+    webWindowRoot = root == null ? null : AccessibilityNodeInfoCompat.wrap(root);
+    webTouchedYet = false;
+    lastWebNode = null;
+    lastWebNodeBounds.setEmpty();
+    @Nullable AccessibilityNodeInfoCompat target = webTargetAt(lastFingerX, lastFingerY);
+    if (!fingerDown) {
+      LogUtils.v(LOG_TAG, "Web page window tapped, instead of %s: %s", caller, target);
+      noteWebFocus(target);
+      service.onWebItemTapped(target);
+      clearGestureDetectorOnNextDown = true;
+      endWebExploration();
+      return true;
+    }
+    LogUtils.v(LOG_TAG, "Exploring the web page's window, instead of %s", caller);
+    exploringWeb = true;
+    touchWebTarget(target);
+    return true;
+  }
+
+  private void exploreWeb(MotionEvent event) {
+    switch (event.getActionMasked()) {
+      case ACTION_MOVE -> {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+          return;
+        }
+        @Nullable AccessibilityWindowInfo window =
+            KeyboardExploration.appWindowAt(service, windows(), lastFingerX, lastFingerY);
+        if (window == null || window.getId() != webWindowId) {
+          // Out of the window, such as onto the navigation bar: touch exploration finds what is
+          // there.
+          LogUtils.v(LOG_TAG, "The finger left the web page's window: touch exploration");
+          endWebExploration();
+          service.onKeyboardTouchLeft();
+          requestTouchExploration("leftWebPageWindow");
+          return;
+        }
+        touchWebTarget(webTargetAt(lastFingerX, lastFingerY));
+      }
+      // A second finger activates what the finger explores: split tap.
+      case MotionEvent.ACTION_POINTER_DOWN -> {
+        if (event.getPointerCount() == 2 && lastWebNode != null) {
+          service.onKeyboardSplitTap();
+        }
+      }
+      case MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+        if (event.getActionMasked() == MotionEvent.ACTION_UP) {
+          service.onKeyboardTouchEnded();
+        }
+        endWebExploration();
+      }
+      default -> {}
+    }
+  }
+
+  private void endWebExploration() {
+    exploringWeb = false;
+    webBuffer = null;
+    webWindowRoot = null;
+    lastWebNode = null;
+  }
+
+  /**
+   * What the finger at {@code x}, {@code y} touches in the web page's window: the browse buffer's
+   * item on the page, or the window's node elsewhere. Null for nothing.
+   */
+  private @Nullable AccessibilityNodeInfoCompat webTargetAt(float x, float y) {
+    @Nullable BrowseBuffer buffer = webBuffer;
+    if (buffer != null && buffer.contains(x, y)) {
+      display.getRealSize(screenSize);
+      int index = buffer.itemAt(x, y, singleTapDistancePx, screenSize.x, screenSize.y);
+      return index < 0 ? null : buffer.getItems().get(index).getNode();
+    }
+    if (lastWebNode != null && lastWebNodeBounds.contains((int) x, (int) y)) {
+      // Still on the node looked up last: no lookup, which reads the window's nodes.
+      return lastWebNode;
+    }
+    @Nullable AccessibilityNodeInfoCompat root = webWindowRoot;
+    return root == null ? null : KeyboardExploration.nodeUnder(root, x, y);
+  }
+
+  private void touchWebTarget(@Nullable AccessibilityNodeInfoCompat target) {
+    if (webTouchedYet && Objects.equals(target, lastWebNode)) {
+      return;
+    }
+    webTouchedYet = true;
+    lastWebNode = target;
+    lastWebNodeBounds.setEmpty();
+    if (target == null) {
+      // Empty space between the page's items.
+      service.onWebNothingTouched();
+      return;
+    }
+    @Nullable BrowseBuffer buffer = webBuffer;
+    if (buffer == null || !buffer.contains(lastFingerX, lastFingerY)) {
+      target.getBoundsInScreen(lastWebNodeBounds);
+    }
+    noteWebFocus(target);
+    service.onKeyboardNodeTouched(target);
+  }
+
+  /** Notes {@code target} as browse mode's focused item if it is on the page. */
+  private void noteWebFocus(@Nullable AccessibilityNodeInfoCompat target) {
+    @Nullable BrowseBuffer buffer = webBuffer;
+    BrowseBuffers.noteFocused(
+        target != null && buffer != null && buffer.indexOf(target) >= 0 ? target : null);
   }
 
   /**

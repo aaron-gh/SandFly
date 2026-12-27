@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Дадаць каманду</string>
     <string name="script_builder_triggers">Трыгеры</string>
     <string name="script_builder_add_trigger">Дадаць трыгер</string>
+    <string name="script_builder_steps">Крокі</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d крок</item>
         <item quantity="few">%1$d крокі</item>
@@ -296,4 +297,10 @@
     <string name="script_builder_rule_for_row">Кожны радок, падобны да таго, у якім ён знаходзіцца</string>
     <string name="script_builder_rule_for_item_choice">Кожны элемент, падобны да даследаванага элемента</string>
     <string name="script_builder_setting_command">Каманда</string>
+    <string name="script_builder_recording_item_not_pressed">Элемент правіла не быў націснуты. Націсканні да яго не запісваюцца.</string>
+    <string name="script_builder_when_audio_connect">Калі падключаецца аўдыяпрылада</string>
+    <string name="script_builder_when_audio_disconnect">Калі адключаецца аўдыяпрылада</string>
+    <string name="script_builder_when_audio_connect_value">Калі падключаецца аўдыяпрылада: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Калі адключаецца аўдыяпрылада: %1$s</string>
+    <string name="script_builder_device_name">Назва прылады</string>
 </resources>

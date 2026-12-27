@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">ການຂັດ</string>
     <string name="gesture_trainer_try_gesture">ລອງທ່າທາງ</string>
     <string name="gesture_trainer_advice_tap_hold">ນິ້ວຍົກຂຶ້ນໄວເກີນໄປໃນການແຕະຄັ້ງສຸດທ້າຍ. <xliff:g id="setting">%1$s</xliff:g> ທີ່ສັ້ນລົງຈະອະນຸຍາດໃຫ້ຄ້າງໄວ້ສັ້ນລົງໄດ້.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">ນິ້ວແຕະໃນທັງສອງເຄິ່ງຂອງໜ້າຈໍ.</string>
+    <string name="gesture_trainer_group_hold_zones">ກົດຄ້າງໄວ້ໃນເຄິ່ງ ຫຼື ສ່ວນສີ່, ຈາກນັ້ນທ່າທາງ</string>
+    <string name="gesture_trainer_zone_top_half">ເຄິ່ງເທິງ</string>
+    <string name="gesture_trainer_zone_bottom_half">ເຄິ່ງລຸ່ມ</string>
+    <string name="gesture_trainer_zone_left_half">ເຄິ່ງຊ້າຍ</string>
+    <string name="gesture_trainer_zone_right_half">ເຄິ່ງຂວາ</string>
+    <string name="gesture_trainer_zone_top_left_quarter">ສ່ວນສີ່ເທິງຊ້າຍ</string>
+    <string name="gesture_trainer_zone_top_right_quarter">ສ່ວນສີ່ເທິງຂວາ</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">ສ່ວນສີ່ລຸ່ມຊ້າຍ</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">ສ່ວນສີ່ລຸ່ມຂວາ</string>
+    <string name="gesture_trainer_how_hold_start">ວາງນິ້ວໜຶ່ງຄ້າງໄວ້ເທິງໜ້າຈໍ, ຫ່າງຈາກຂອບ, ແລະ ບໍ່ໃຫ້ເຄື່ອນ. ຫຼັງຈາກຢ່າງໜ້ອຍ <xliff:g id="ms">%1$d</xliff:g> ms, ໃນຂະນະທີ່ມັນຍັງຄ້າງຢູ່, ເຮັດສ່ວນທີ່ເຫຼືອຂອງທ່າທາງດ້ວຍນິ້ວອື່ນ.</string>
+    <string name="gesture_trainer_how_hold_start_zone">ວາງນິ້ວໜຶ່ງຄ້າງໄວ້ໃນ<xliff:g id="zone">%1$s</xliff:g>ຂອງໜ້າຈໍ, ຫ່າງຈາກຂອບ, ແລະ ບໍ່ໃຫ້ເຄື່ອນ. ຫຼັງຈາກຢ່າງໜ້ອຍ <xliff:g id="ms">%2$d</xliff:g> ms, ໃນຂະນະທີ່ມັນຍັງຄ້າງຢູ່, ເຮັດສ່ວນທີ່ເຫຼືອຂອງທ່າທາງດ້ວຍນິ້ວອື່ນ.</string>
+    <string name="gesture_trainer_how_hold_end">ຍົກນິ້ວທີ່ຄ້າງໄວ້ເປັນອັນສຸດທ້າຍ.</string>
+    <string name="gesture_trainer_how_hold_swipe">ດ້ວຍ<xliff:g id="fingers">%1$s</xliff:g>, ເລື່ອນ<xliff:g id="direction">%2$s</xliff:g>ເປັນເສັ້ນຊື່ຢ່າງໜ້ອຍ <xliff:g id="mm">%3$d</xliff:g> ມມ, ແລ້ວຍົກຂຶ້ນ.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">ດ້ວຍ<xliff:g id="fingers">%1$s</xliff:g>, ເລື່ອນ<xliff:g id="first">%2$s</xliff:g>ປະມານ 2 ຊມ, ແລ້ວໂດຍບໍ່ຍົກ, ກັບຄືນຊື່ໆ<xliff:g id="second">%3$s</xliff:g>ປະມານ 2 ຊມ, ແລະ ຍົກຂຶ້ນ.</string>
+    <string name="gesture_trainer_how_hold_edge">ດ້ວຍນິ້ວດຽວ, ເລີ່ມຫ່າງຈາກ<xliff:g id="edge">%1$s</xliff:g>ບໍ່ເກີນ <xliff:g id="edge_width">%2$d</xliff:g> ມມ ແລະ ເລື່ອນ<xliff:g id="direction">%3$s</xliff:g>ເຂົ້າໄປໃນໜ້າຈໍຢ່າງໜ້ອຍ <xliff:g id="mm">%4$d</xliff:g> ມມ, ແລ້ວຍົກຂຶ້ນ.</string>
+    <string name="gesture_trainer_how_hold_along">ດ້ວຍນິ້ວດຽວ, ເລີ່ມຫ່າງຈາກ<xliff:g id="edge">%1$s</xliff:g>ບໍ່ເກີນ <xliff:g id="edge_width">%2$d</xliff:g> ມມ ແລະ ເລື່ອນ<xliff:g id="direction">%3$s</xliff:g>ຕາມມັນຢ່າງໜ້ອຍ <xliff:g id="mm">%4$d</xliff:g> ມມ, ແລ້ວຍົກຂຶ້ນ.</string>
+    <string name="gesture_trainer_how_hold_corner">ແຕະ<xliff:g id="taps">%1$s</xliff:g>ດ້ວຍນິ້ວດຽວທີ່ມຸມ<xliff:g id="corner">%2$s</xliff:g>ຂອງໜ້າຈໍ, ຫ່າງຈາກທັງສອງຂອບບໍ່ເກີນ <xliff:g id="size">%3$d</xliff:g> ມມ, ແລະ ຍົກຂຶ້ນຢ່າງໄວ.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">ນິ້ວອື່ນລົງຫຼັງຈາກນິ້ວທີ່ຄ້າງໄວ້ <xliff:g id="ms">%1$d</xliff:g> ms, ແລະ ນິ້ວທີ່ຄ້າງໄວ້ຕ້ອງຢູ່ລົງກ່ອນຢ່າງໜ້ອຍ <xliff:g id="limit">%2$d</xliff:g> ms.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">ວາງນິ້ວທຳອິດລົງ ແລະ ລໍຖ້າຈັກໜ້ອຍກ່ອນທີ່ນິ້ວອື່ນຈະແຕະໜ້າຈໍ.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">ນິ້ວທີ່ຄ້າງໄວ້ຍົກຂຶ້ນກ່ອນທີ່ນິ້ວອື່ນຈະເຮັດທ່າທາງສຳເລັດ.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">ຄ້າງນິ້ວທຳອິດໄວ້ເທິງໜ້າຈໍຈົນກວ່ານິ້ວອື່ນເຮັດທ່າທາງທັງໝົດ ແລະ ຍົກຂຶ້ນແລ້ວ.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">ນິ້ວນອກຈາກນິ້ວທີ່ຄ້າງໄວ້: <xliff:g id="fingers">%1$d</xliff:g> ແທນທີ່ຈະເປັນ <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">ນິ້ວທີ່ຄ້າງໄວ້ຢູ່ໃນ<xliff:g id="zone">%1$s</xliff:g>, ແລະ ແບບຝຶກຫັດນີ້ຄ້າງມັນໄວ້ໃນ<xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">ວາງນິ້ວທີ່ຄ້າງໄວ້ໃຫ້ຢູ່ພາຍໃນເຄິ່ງ ຫຼື ສ່ວນສີ່ທີ່ແບບຝຶກຫັດລະບຸ, ຫ່າງຈາກກາງໜ້າຈໍ.</string>
+    <string name="gesture_trainer_measure_hold_first">ນິ້ວທີ່ຄ້າງໄວ້ລົງກ່ອນນິ້ວອື່ນ <xliff:g id="ms">%1$d</xliff:g> ms</string>
 </resources>

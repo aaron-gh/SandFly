@@ -24,7 +24,7 @@ class DefaultScrollDeltaTest {
     var reads = 0
     var deliveries = 0
     val interpreter = object : ScrollEventInterpreter(null, TouchMonitor(), false) {
-      override fun readSource(e: AccessibilityEvent, navigation: Boolean): AccessibilityNodeInfo? {
+      override fun readSource(e: AccessibilityEvent): AccessibilityNodeInfo? {
         reads++
         return null
       }

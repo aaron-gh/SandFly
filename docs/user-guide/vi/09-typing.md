@@ -10,9 +10,10 @@ Bàn phím chữ nổi được mô tả trong [](#braille), còn bàn phím v�
 
 - **Đọc ký tự bàn phím**: những gì SandFly đọc khi bạn nhập bằng từng loại bàn phím. Xem [](#typing-keyboard-echo).
 - **Nhấn đúp để chuyển con trỏ đến đầu hoặc cuối**. Xem [](#typing-double-tap-cursor).
-- **Bàn phím ảo**: **Phương thức nhập**, **Vuốt từ phím này sang phím khác với mọi phương thức nhập**, **Độ trễ của thao tác chạm và giữ khi nhập**, **Giữ phím sau độ trễ của thao tác chạm và giữ**, **Độ trễ tiêu điểm khi nhập** và **Thông báo các phím trên bàn phím nhanh hơn**. Xem [](#typing-on-screen-keyboard).
+- **Bàn phím ảo**: **Phương thức nhập** (với **Nhập trên bàn phím số PIN**), **Vuốt từ phím này sang phím khác với mọi phương thức nhập**, **Độ trễ của thao tác chạm và giữ khi nhập**, **Giữ phím sau độ trễ của thao tác chạm và giữ**, **Độ trễ tiêu điểm khi nhập** và **Thông báo các phím trên bàn phím nhanh hơn**. Xem [](#typing-on-screen-keyboard).
 - **Bàn phím thực**: chỉ xuất hiện khi bàn phím vật lý đang kết nối. Xem [](#typing-physical-keyboard).
-- **Cách nhập khác**: **Nhập bằng giọng nói**, **Bàn phím viết tay**, **Thời gian chờ sau khi viết** và **Handwriting keyboard gestures**. Xem [](#typing-dictation) và [](#typing-handwriting).
+- **Chính tả**: **Trình kiểm tra chính tả**, **Ngôn ngữ kiểm tra chính tả**, và **Tải từ điển xuống** hoặc **Xoá từ điển**. Xem [](#keyboards-word-suggestions).
+- **Cách nhập khác**: **Nhập bằng giọng nói**, **Bàn phím viết tay**, **Thời gian chờ sau khi viết** và **Cử chỉ của bàn phím viết tay**. Xem [](#typing-dictation) và [](#typing-handwriting).
 
 ### Nhập trên bàn phím ảo {#typing-on-screen-keyboard}
 
@@ -31,6 +32,12 @@ Chạm vào bàn phím và trượt ngón tay qua các phím. SandFly đọc t�
    - **Nhấn hoặc nhấc ngón tay trên phím bất kỳ để nhập, không dùng khám phá bằng cách chạm trên bàn phím**: bàn phím nhận thao tác chạm trực tiếp, như khi SandFly tắt. Nhấn vào một phím sẽ nhập phím đó, và nhấc ngón tay trên một phím sau khi trượt đến phím đó cũng vậy. Các phím dưới ngón tay không được đọc; ký tự đã nhập được đọc theo chế độ cài đặt trong **Nhập** > **Đọc ký tự bàn phím**. Cử chỉ và khám phá bằng cách chạm hoạt động trên phần còn lại của màn hình. Các bàn phím riêng của SandFly vẫn giữ khám phá bằng cách chạm. Phương thức này có sẵn trên Android 11 trở lên.
 
 Với mọi phương thức, bạn cũng có thể dùng nhấn tách: giữ một ngón tay trên một phím, và nhấn vào màn hình bằng ngón tay khác để nhập phím đó.
+
+**Nhập** > **Phương thức nhập** > **Nhập trên bàn phím số PIN** đặt cách nhập các phím của bàn phím số PIN nằm ngoài bàn phím, chẳng hạn như bàn phím số PIN của màn hình khoá:
+
+- **Giống bàn phím**: nhấc ngón tay sẽ nhập phím, trừ khi dùng phương thức nhập **Giữ ngón tay để chọn phím bất kỳ rồi nhấn đúp**, khi đó phím cần nhấn đúp. Đây là tùy chọn mặc định.
+- **Nhấc ngón tay để nhập**: nhấc ngón tay sẽ nhập phím, bất kể phương thức nhập.
+- **Nhấn đúp**: phím cần nhấn đúp, bất kể phương thức nhập.
 
 Các bàn phím được xây dựng dựa trên bàn phím mã nguồn mở của Android, chẳng hạn như HeliBoard, OpenBoard, FUTO Keyboard và Simple Keyboard, tự nhập phím dưới ngón tay khi bạn nhấc ngón tay, bất kể phương thức nhập. Với các bàn phím này, SandFly không nhập lại phím khi nhấc ngón tay.
 
@@ -56,7 +63,7 @@ Các phiên bản Gboard và Pixelboard trước 18.8 chỉ phát phản hồi p
 
 #### Thay đổi độ trễ tiêu điểm khi nhập {#typing-focus-delay}
 
-**Nhập** > **Độ trễ tiêu điểm khi nhập** đặt thời gian SandFly đọc một phím sau khi bạn chạm vào bàn phím: 0,15, 0,2, 0,25 hoặc 0,3 giây. Mặc định là 0,3 giây. Độ trễ ngắn hơn đọc phím sớm hơn. Chế độ cài đặt này có sẵn trên Android 13 trở lên.
+**Nhập** > **Độ trễ tiêu điểm khi nhập** đặt thời gian SandFly đọc một phím sau khi bạn chạm vào bàn phím: **Không trễ (0,01 giây)**, 0,025, 0,05, 0,1, 0,15, 0,2, 0,25 hoặc 0,3 giây. Mặc định là 0,3 giây. Độ trễ ngắn hơn đọc phím sớm hơn. Khi một phím có tiêu điểm, thao tác vuốt bắt đầu di chuyển sau độ trễ sẽ là khám phá bằng cách chạm, nên các độ trễ ngắn nhất dành cho việc nhập không dùng thao tác vuốt. Chế độ cài đặt này có sẵn trên Android 13 trở lên.
 
 Bạn cũng có thể thay đổi độ trễ trong khi nhập bằng chế độ điều khiển chức năng đọc **Độ trễ tiêu điểm khi nhập**, trong nhóm **Chạm** của **Chế độ điều khiển chức năng đọc**. Xem [](#commands).
 
@@ -82,6 +89,8 @@ Mỗi chế độ cài đặt đọc ký tự cũng là một chế độ điề
 
 Phím tắt **Chuyển đổi tuần tự mức phản hồi âm thanh khi gõ phím** chuyển **Bàn phím thực** sang lựa chọn tiếp theo. Xem [](#appendix-keyboard-shortcuts).
 
+**Lời nói** > **Giọng cho phản hồi âm thanh của bàn phím** đặt hồ sơ giọng nói mà tính năng đọc ký tự bàn phím dùng. Xem [](#speech-keyboard-echo).
+
 ### Di chuyển con trỏ {#typing-move-cursor}
 
 Khi tiêu điểm ở trên một trường văn bản, các chế độ điều khiển chức năng đọc **Ký tự**, **Từ**, **Dòng**, **Câu** và **Đoạn văn** di chuyển con trỏ qua văn bản, và SandFly đọc văn bản mà con trỏ đi qua. Với các cử chỉ mặc định:
@@ -89,7 +98,7 @@ Khi tiêu điểm ở trên một trường văn bản, các chế độ điều
 1. Vuốt lên rồi vuốt xuống, hoặc vuốt xuống rồi vuốt lên, để chọn chế độ điều khiển chức năng đọc. Bạn cũng có thể vuốt lên hoặc xuống bằng ba ngón tay.
 2. Vuốt xuống để di chuyển con trỏ về phía trước, hoặc vuốt lên để di chuyển con trỏ về phía sau.
 
-Các lệnh **Di chuyển con trỏ về đầu** và **Di chuyển con trỏ đến cuối** trong nhóm **Chỉnh sửa văn bản** của **Lệnh** di chuyển con trỏ đến đầu hoặc cuối văn bản. Các lệnh này cũng có trong thao tác của trường văn bản. Xem [](#typing-editing-actions).
+Các lệnh **Đầu văn bản** và **Cuối văn bản** trong nhóm **Di chuyển theo văn bản** của **Lệnh** di chuyển con trỏ đến đầu hoặc cuối văn bản. **Di chuyển con trỏ về đầu** và **Di chuyển con trỏ đến cuối** trong thao tác của trường văn bản cũng làm như vậy. Xem [](#typing-editing-actions).
 
 Để xem các cử chỉ mặc định, xem [](#appendix-gestures). Để biết về chế độ điều khiển chức năng đọc, xem [](#commands).
 
@@ -100,7 +109,9 @@ Khi **Nhập** > **Nhấn đúp để chuyển con trỏ đến đầu hoặc cu
 - Khi con trỏ không ở đầu, nhấn đúp sẽ di chuyển con trỏ đến đầu văn bản, và SandFly thông báo "Phần đầu của trường".
 - Khi con trỏ ở đầu, nhấn đúp sẽ di chuyển con trỏ đến cuối, và SandFly thông báo "Phần cuối của trường".
 
-Lệnh **Kích hoạt** cũng làm như vậy khi chạy từ cử chỉ khác, lệnh thoại, lệnh chữ nổi hoặc tập lệnh.
+Lệnh **Kích hoạt** cũng làm như vậy khi chạy từ cử chỉ khác, phím tắt, lệnh thoại, màn hình chữ nổi hoặc tập lệnh.
+
+Khi chế độ điều khiển chức năng đọc **Thao tác** được chọn, tính năng này hoạt động khi thao tác được chọn là **Kích hoạt**; nếu thao tác được chọn là thao tác khác, thao tác đó chạy thay vào đó.
 
 Trong mọi chế độ điều khiển khác, hoặc trong trường văn bản không có tiêu điểm nhập và bàn phím đang hiển thị, nhấn đúp kích hoạt mục như thường lệ. Chế độ cài đặt này tắt theo mặc định và có sẵn trên Android 13 trở lên.
 
@@ -117,6 +128,8 @@ Trong sơ đồ phím NVDA, **Bắt đầu hoặc kết thúc chế độ lựa 
 
 **Chọn tất cả** chọn toàn bộ văn bản trong trường, và **Xoá lựa chọn** bỏ lựa chọn.
 
+**Đầu văn bản** và **Cuối văn bản** cũng di chuyển đến đầu hoặc cuối văn bản của mục được đặt tiêu điểm không phải là trường văn bản, chẳng hạn như tin nhắn, nếu không thì của trường văn bản có tiêu điểm nhập hoặc trường văn bản đầu tiên trên màn hình. Trong chế độ lựa chọn, các lệnh này chọn văn bản đến vị trí đó.
+
 Chế độ lựa chọn cũng hoạt động trong văn bản không nằm trong trường văn bản, chẳng hạn như tin nhắn hoặc trang web, và trên nhiều mục. SandFly tự giữ lựa chọn này: chỉ văn bản mà con trỏ đi qua được chọn, và di chuyển đến mục khác sẽ bắt đầu một phạm vi khác tại đó. Khi đó, **Sao chép** sao chép mọi phạm vi, mỗi phạm vi một dòng.
 
 #### Sao chép, cắt và dán {#typing-copy-cut-paste}
@@ -130,7 +143,7 @@ Theo mặc định, nhấn đúp và giữ bằng ba ngón tay sẽ chạy **C�
 
 #### Thao tác chỉnh sửa và trình đơn chỉnh sửa {#typing-editing-actions}
 
-Khi tiêu điểm ở trên một trường văn bản, chế độ điều khiển chức năng đọc **Thao tác** và mục **Thao tác** của Trình đơn SandFly bao gồm các thao tác chỉnh sửa: **Di chuyển con trỏ về đầu**, **Di chuyển con trỏ đến cuối**, **Bắt đầu hoặc kết thúc chế độ lựa chọn**, **Cắt**, **Sao chép**, **Dán**, **Chọn tất cả** và **Chỉnh sửa từng phần**. **Chỉnh sửa từng phần** không có trong trường mật khẩu.
+Khi tiêu điểm ở trên một trường văn bản, chế độ điều khiển chức năng đọc **Thao tác** và mục **Thao tác** của Trình đơn SandFly bao gồm các thao tác chỉnh sửa: **Di chuyển con trỏ về đầu**, **Di chuyển con trỏ đến cuối**, **Cắt**, **Sao chép**, **Dán**, **Chọn tất cả**, **Chỉnh sửa từng phần**, **Chèn công thức toán** và **Bắt đầu hoặc kết thúc chế độ lựa chọn**, thao tác này là **Kết thúc chế độ chọn** khi chế độ lựa chọn đang bật. **Chỉnh sửa từng phần** và **Chèn công thức toán** không có trong trường mật khẩu.
 
 Lệnh **Trình đơn chỉnh sửa** mở trình đơn gồm **Nhật ký khay nhớ tạm**, **Sao chép**, **Thêm vào khay nhớ tạm**, **Cắt**, **Dán**, **Xóa văn bản**, **Chọn tất cả** và **Bắt đầu hoặc kết thúc chế độ lựa chọn**.
 
@@ -145,18 +158,19 @@ Nhóm **Chỉnh sửa văn bản** của **Lệnh** còn có:
 - **Xóa đến đầu tài liệu** và **Xóa đến cuối tài liệu**: xoá văn bản từ con trỏ đến đầu hoặc cuối văn bản trong trường văn bản, và SandFly đọc văn bản đã xoá. Các lệnh này chỉ hoạt động trong trường đang được nhập; trong trường khác, hoặc trường không có con trỏ, SandFly đọc "Không có con trỏ trong trường này". Bốn lệnh này không hoạt động trong trường mật khẩu, và khi con trỏ đã ở đầu hoặc cuối, SandFly đọc "Phần đầu của trường" hoặc "Phần cuối của trường". Các lệnh thoại "copy to the start" và "delete to the end" cũng làm như vậy. Xem [](#voice-commands-editing).
 - **Số ký tự**: đọc độ dài của văn bản, chẳng hạn như "12 ký tự, 3 từ". Trong trường mật khẩu, chỉ đếm ký tự.
 - **Đọc trường văn bản**: đọc toàn bộ văn bản của trường văn bản, hoặc "Trống" và gợi ý khi trường không có văn bản.
-- **Gợi ý về chính tả/ngữ pháp**: mở các gợi ý cho lỗi chính tả tại vị trí con trỏ. Chế độ điều khiển chức năng đọc **Hiệu đính** di chuyển giữa các lỗi chính tả. **Nhập** > **Spelling** đặt trình kiểm tra chính tả dùng để tìm lỗi; xem [](#keyboards-word-suggestions).
+- **Dịch trường văn bản**: thay văn bản của trường văn bản, hoặc văn bản đã chọn, bằng bản dịch của văn bản đó. Xem [](#translation-text-field).
+- **Gợi ý về chính tả/ngữ pháp**: mở các gợi ý cho lỗi chính tả tại vị trí con trỏ. Chế độ điều khiển chức năng đọc **Hiệu đính** di chuyển giữa các lỗi chính tả. **Nhập** > **Chính tả** đặt trình kiểm tra chính tả dùng để tìm lỗi; xem [](#keyboards-word-suggestions).
 - **Nhập bằng giọng nói**: xem [](#typing-dictate).
 - **Bắt đầu chỉnh sửa bằng giọng nói**: ghi âm lần lượt các lệnh thoại cho trường văn bản. Xem [](#voice-commands-editing).
 - **Chuyển bàn phím**: chuyển sang bàn phím tiếp theo. Các phương thức nhập bằng giọng nói, chẳng hạn như Nhập bằng giọng nói của Google, bị bỏ qua. Có sẵn trên Android 11 trở lên.
 - **Bàn phím trước**: chuyển sang bàn phím trước bàn phím hiện tại, theo chiều ngược với **Chuyển bàn phím**. Có sẵn trên Android 11 trở lên.
-- **Tìm biểu tượng cảm xúc**, **Chọn ký hiệu**, **Bật hoặc tắt chế độ chỉnh sửa**, **Đánh vần trường mật khẩu**, **Gợi ý từ tiếp theo**, **Gợi ý từ trước** và **Nhập gợi ý từ**: các lệnh của Bàn phím SandFly. Xem [](#keyboards).
+- **Tìm biểu tượng cảm xúc**, **Chọn ký hiệu**, **Bật hoặc tắt chế độ chỉnh sửa**, **Đánh vần trường mật khẩu**, **Bật hoặc tắt nhập chữ nổi**, **Gợi ý từ tiếp theo**, **Gợi ý từ trước**, **Nhập gợi ý từ**, **Ngôn ngữ bàn phím tiếp theo** và **Ngôn ngữ bàn phím trước**: các lệnh của Bàn phím SandFly. Xem [](#keyboards).
 
 Theo mặc định, không lệnh nào trong số này có cử chỉ. Để gán cử chỉ cho một lệnh, xem [](#commands).
 
 #### Lệnh khi tiêu điểm ở ngoài trường văn bản {#typing-editing-no-field}
 
-Khi tiêu điểm không ở trên trường văn bản, **Dán**, **Cắt**, **Xóa văn bản**, **Dòng mới**, **Di chuyển con trỏ về đầu**, **Di chuyển con trỏ đến cuối**, **Sao chép đến đầu tài liệu**, **Sao chép đến cuối tài liệu**, **Xóa đến đầu tài liệu**, **Xóa đến cuối tài liệu**, **Số ký tự** và **Đọc trường văn bản** tác động lên trường văn bản có tiêu điểm nhập, nếu không thì lên trường văn bản đầu tiên của cửa sổ hiện tại theo thứ tự đọc. Tiêu điểm không di chuyển. Khi không có trường văn bản nào trên màn hình, SandFly đọc "Không thể chỉnh sửa".
+Khi tiêu điểm không ở trên trường văn bản, **Dán**, **Cắt**, **Xóa văn bản**, **Dòng mới**, **Sao chép đến đầu tài liệu**, **Sao chép đến cuối tài liệu**, **Xóa đến đầu tài liệu**, **Xóa đến cuối tài liệu**, **Số ký tự**, **Đọc trường văn bản** và **Nhập bằng giọng nói** tác động lên trường văn bản có tiêu điểm nhập, nếu không thì lên trường văn bản đầu tiên của cửa sổ hiện tại theo thứ tự đọc. Tiêu điểm không di chuyển. Khi không có trường văn bản nào trên màn hình, SandFly đọc "Không thể chỉnh sửa".
 
 ### Nhật ký khay nhớ tạm {#typing-clipboard-history}
 
@@ -167,9 +181,9 @@ SandFly giữ nhật ký các văn bản đã sao chép, mới nhất ở đầu
 - Trường tìm kiếm ở đầu chỉ liệt kê các văn bản chứa nội dung được nhập vào trường, không phân biệt chữ hoa chữ thường, và SandFly đọc số văn bản tìm thấy. Xoá nội dung trường để liệt kê lại mọi văn bản. Trong khi tìm kiếm, **Chọn** và **Xuất ra tệp** dùng các văn bản tìm thấy, và **Xóa nhật ký** không xuất hiện.
 - Nhấn đúp vào một văn bản để dán văn bản đó vào trường văn bản mà từ đó nhật ký được mở. Khi nhật ký được mở mà không có trường văn bản, nhấn đúp sẽ mở các thao tác của văn bản.
 - Nhấn đúp và giữ một văn bản để mở các thao tác: **Dán**, **Sao chép** lại, **Thêm vào khay nhớ tạm**, **Chỉnh sửa** văn bản, **Xuất ra tệp** hoặc **Xoá** văn bản. Các thao tác này cũng có trong **Thao tác** của mỗi văn bản.
-- **Chọn** hiển thị các văn bản dưới dạng hộp kiểm. Nhấn đúp vào các văn bản để đánh dấu, sau đó chọn **Xoá** hoặc **Xuất ra tệp** cho các văn bản đã đánh dấu.
+- **Chọn** hiển thị các văn bản dưới dạng hộp kiểm. Nhấn đúp vào các văn bản để đánh dấu, sau đó chọn **Xoá** hoặc **Xuất ra tệp** cho các văn bản đã đánh dấu. Khi có nhiều văn bản được đánh dấu, **Xoá** yêu cầu xác nhận trước.
 - **Xuất ra tệp** lưu toàn bộ nhật ký thành tệp văn bản. Các văn bản được phân tách bằng một dòng gồm ba dấu gạch nối giữa các dòng trống.
-- **Xóa nhật ký** xoá mọi văn bản.
+- **Xóa nhật ký** xoá mọi văn bản, sau khi bạn xác nhận nếu có nhiều văn bản.
 - **Cài đặt** đặt **Số văn bản tối đa**, từ 1 đến 5000, và **Số ngày lưu giữ**. Các văn bản được sao chép cách đây nhiều ngày hơn số ngày đó sẽ bị xoá, kể cả khi nhật ký chứa ít văn bản hơn mức tối đa. Sao chép lại một văn bản sẽ tính lại số ngày của văn bản đó. Để trống **Số ngày lưu giữ** để giữ văn bản cho đến khi bị xoá. Khi có Shizuku hoặc root, **Cài đặt** cũng có **Thêm nội dung sao chép từ ứng dụng khác**. **Lưu** áp dụng các thay đổi.
 
 Để dán mà không mở nhật ký, thêm chế độ điều khiển chức năng đọc **Nhật ký khay nhớ tạm**, trong nhóm **Thao tác cho mục hiện tại** của **Chế độ điều khiển chức năng đọc**. Trong trường văn bản, vuốt lên hoặc xuống để duyệt qua các văn bản trong nhật ký, và nhấn đúp để dán văn bản mà SandFly đọc gần nhất. Chế độ điều khiển chức năng đọc này tắt theo mặc định. Xem [](#commands).
@@ -182,7 +196,7 @@ Các lệnh sau nằm trong nhóm **Chỉnh sửa văn bản** của **Lệnh**:
 - **Thêm cụm từ được nói gần đây nhất vào khay nhớ tạm**: thêm văn bản gần nhất mà SandFly đọc vào cuối văn bản trong khay nhớ tạm, trên một dòng mới, như **Thêm vào khay nhớ tạm**.
 - **Chọn cụm từ đọc gần nhất theo từng từ**: mở danh sách các từ của cụm từ gần nhất để đánh dấu các từ cần sao chép.
 - **Sao chép văn bản từ màn hình**: mở danh sách văn bản trên màn hình, được chia thành địa chỉ và số, ký tự, từ hoặc đoạn văn, để đánh dấu các phần cần sao chép. Xem [](#reading-copy-text).
-- **Sao chép liên tục**: di chuyển tiêu điểm từ mục được đặt tiêu điểm qua mọi mục phía sau, không đọc, cuộn danh sách và trang trên đường đi, và thu thập văn bản của từng mục. Chạm vào màn hình, nhấn một phím hoặc chạy lệnh khác để dừng. Khi kết thúc, các văn bản được hiển thị, mỗi văn bản có một hộp kiểm; đánh dấu các văn bản cần sao chép và chọn **Lưu**. Sao chép liên tục dừng sau 2.000 mục hoặc 10 phút.
+- **Sao chép liên tục**: di chuyển tiêu điểm từ mục được đặt tiêu điểm qua mọi mục phía sau, không đọc, cuộn danh sách và trang trên đường đi, và thu thập văn bản của từng mục. SandFly đọc "Đang sao chép" khi bắt đầu và phát âm thanh cuộn cho mỗi lần cuộn. Chạm vào màn hình, nhấn một phím hoặc chạy lệnh khác để dừng; khi đó, tiêu đề cửa sổ bắt đầu bằng "Đã dừng sao chép". Khi kết thúc, các văn bản được hiển thị, mỗi văn bản có một hộp kiểm; đánh dấu các văn bản cần sao chép và chọn **Lưu**. Tiêu đề hiển thị số văn bản được đánh dấu, và **Lưu** hiển thị số ký tự được sao chép. **Hộp đánh dấu thay đổi** đặt những gì một hộp kiểm thay đổi: **Mục này**, **Mục này và tất cả các mục bên dưới**, hoặc **Tất cả các mục thuộc loại này**, tức là các mục có cùng loại điều khiển và ID chế độ xem trong ứng dụng, chẳng hạn như các tin nhắn của một cuộc trò chuyện. **Chọn thêm** đóng cửa sổ và tiếp tục thu thập từ mục sau văn bản cuối cùng, như lệnh này làm; khi đó cửa sổ hiển thị văn bản của cả hai lần, các văn bản trước vẫn được đánh dấu như cũ. Sao chép liên tục dừng sau 2.000 mục hoặc 10 phút.
 
 Trong các danh sách này, thao tác **Bắt đầu chọn** và **Kết thúc chọn** của một mục sẽ đánh dấu mọi mục giữa hai mục. Nhấn đúp và giữ một mục cũng làm như vậy.
 
@@ -201,13 +215,31 @@ Chỉnh sửa từng phần mở văn bản của trường văn bản được 
 
 Văn bản không nằm trong trường văn bản, chẳng hạn như tin nhắn, có thể được chỉnh sửa và sao chép nhưng không lưu được.
 
+### Chèn công thức toán {#typing-math}
+
+**Chèn công thức toán** viết công thức toán vào trường văn bản được đặt tiêu điểm, dưới dạng LaTeX hoặc dạng khác, mà không cần biết LaTeX. Chọn **Chèn công thức toán** trong thao tác của trường văn bản, hoặc dùng lệnh **Chèn công thức toán** từ nhóm **Chỉnh sửa văn bản** của **Lệnh**. Văn bản đã chọn trong trường được mở để chỉnh sửa và được thay thế.
+
+Viết công thức toán trong trường **Công thức toán**, bằng cách nhập, nhập bằng giọng nói hoặc nhập chữ nổi, theo một trong các dạng sau:
+
+- **Từ ngữ**: "x squared plus 2 x plus 1 equals 0", "a over b", "x to the power of n", "x sub 1", "square root of x", "cube root of 8", "absolute value of x", "f of x", "sine of x", "natural log of x", "sum from i equals 1 to n of i squared", "integral from 0 to 1 of x d x", "limit as x approaches 0 of …", "plus or minus", "is less than or equal to", "pi", "infinity", tên chữ cái Hy Lạp như "theta", và "capital delta".
+- **Từ ngữ khoa học**: đơn vị sau một số, chẳng hạn như "9.8 meters per second squared" hoặc "9.8 m/s^2"; "vector v", "bold v", "unit vector i" hoặc "i hat", "cross" và "dot" giữa các vectơ, và "magnitude of v". Ký hiệu đơn vị một chữ cái, chẳng hạn như m, cần một dấu cách sau số: "2 m" là 2 mét, "2m" là 2 nhân m.
+- **Ký hiệu**: `x^2 + 1`, `(x+1)/2`, `sqrt(x)`, `x_1`, `<=`, `>=`, `!=`, `+-`, `->`, và các ký tự toán học như ² và √.
+- **LaTeX**, bao gồm `\ce{…}` cho hoá học và `\SI{…}{…}` cho đơn vị.
+- **Chữ nổi Nemeth**: bật **Nhập chữ nổi Nemeth** và nhập trên bàn phím chữ nổi SandFly, bàn phím này nhập ô chữ nổi trong trường này bất kể bảng chữ nổi của bàn phím. Các dấu so sánh như dấu bằng cần một dấu cách ở mỗi bên.
+
+**over** và `/` lấy một phần tử ở mỗi bên: "1 over 2 x" là một nửa của x. Với các phần dài hơn, dùng dấu ngoặc, dấu ngoặc không được viết ra khi chứa toàn bộ tử số, mẫu số, số mũ hoặc căn, hoặc dùng "fraction … over … end fraction". **to the power of**, **sub**, **square root of** và **absolute value of** lấy một phần tử, hoặc mọi thứ cho đến **end power**, **end sub**, **end root** hoặc **end absolute value**.
+
+**Cách đọc** hiển thị cách SandFly đọc công thức toán, và **Văn bản cần chèn** hiển thị văn bản mà **Chèn** viết. **Viết dưới dạng** chọn dạng: **LaTeX giữa dấu $** (mặc định), **LaTeX giữa dấu $$**, **LaTeX giữa \( và \)**, **LaTeX không có dấu phân cách**, **Văn bản thuần tuý**, chẳng hạn như x² + √2, **Chữ nổi Nemeth** hoặc **Chữ nổi UEB**. SandFly giữ lựa chọn gần nhất của bạn.
+
+**Chèn** viết văn bản tại vị trí con trỏ của trường văn bản và đóng màn hình. Nếu trường văn bản không còn, văn bản được sao chép thay vào đó. **Sao chép** sao chép văn bản. Khi được mở lúc tiêu điểm không ở trên trường văn bản, màn hình không có **Chèn**.
+
 ### Nhập bằng giọng nói {#typing-dictation}
 
 #### Nhập bằng giọng nói vào trường văn bản {#typing-dictate}
 
-Lệnh **Nhập bằng giọng nói** nhập nội dung bạn nói vào trường văn bản được đặt tiêu điểm, tại vị trí con trỏ.
+Lệnh **Nhập bằng giọng nói** nhập nội dung bạn nói vào trường văn bản được đặt tiêu điểm, tại vị trí con trỏ. Khi tiêu điểm không ở trên trường văn bản, lệnh này nhập vào trường văn bản có tiêu điểm nhập, nếu không thì vào trường văn bản đầu tiên của cửa sổ hiện tại theo thứ tự đọc, như **Dán**; xem [](#typing-editing-no-field). Trong trường văn bản không có tiêu điểm nhập, văn bản được đặt tại vị trí con trỏ của trường, hoặc ở đầu văn bản khi trường không có con trỏ.
 
-1. Di chuyển tiêu điểm đến một trường văn bản.
+1. Di chuyển tiêu điểm đến một trường văn bản, hoặc đến bất kỳ mục nào của màn hình có trường văn bản.
 2. Chạy **Nhập bằng giọng nói**. Một âm báo phát và quá trình ghi âm bắt đầu. Lời nói bị tắt tiếng trong khi SandFly ghi âm.
 3. Nói. Quá trình ghi âm tiếp tục qua các khoảng ngắt.
 4. Chạy lại **Nhập bằng giọng nói**. Âm báo thứ hai phát, và SandFly nhập văn bản.
@@ -224,18 +256,19 @@ Trên điện thoại có phím tắt tiếng, chẳng hạn như Zinwa Q25, gi�
 
 Chuyển đến **Nhập** > **Nhập bằng giọng nói** > **Nhận dạng giọng nói**, và chọn một trong các mục sau:
 
-- **Tự động**: tùy chọn mặc định. SandFly dùng Nhận dạng giọng nói của Google trên thiết bị khi tính năng này được cài đặt và có ngôn ngữ của điện thoại; nếu không thì dùng Rambler, khi có khoá Gemini API và Rambler hỗ trợ ngôn ngữ đó; nếu không thì dùng GigaAM, cho tiếng Nga khi đã tải một mô hình GigaAM xuống; nếu không thì dùng Whisper, khi đã tải một mô hình xuống; nếu không thì dùng Nhận dạng giọng nói của Android. Màn hình hiển thị cách đang được dùng, chẳng hạn như "Tự động: Rambler".
+- **Tự động**: tùy chọn mặc định. SandFly dùng Nhận dạng giọng nói của Google trên thiết bị khi tính năng này được cài đặt và có ngôn ngữ của điện thoại; nếu không thì dùng Rambler, khi có khoá Gemini API và Rambler hỗ trợ ngôn ngữ đó; nếu không thì dùng GigaAM, cho tiếng Nga khi đã tải một mô hình GigaAM xuống; nếu không thì dùng Parakeet, cho các ngôn ngữ của Parakeet khi đã tải một mô hình Parakeet xuống; nếu không thì dùng Whisper, khi đã tải một mô hình xuống; nếu không thì dùng Nhận dạng giọng nói của Android. Màn hình hiển thị cách đang được dùng, chẳng hạn như "Tự động: Rambler".
 - **Nhận dạng giọng nói của Google trên thiết bị**: trình nhận dạng của ứng dụng Speech Recognition & Synthesis, với các gói ngôn ngữ ngoại tuyến, theo ngôn ngữ của điện thoại. Trên Android 13 trở lên, trình nhận dạng này thêm dấu câu và chữ cái viết hoa khi **Tự động thêm dấu câu** bật. Khi ngôn ngữ của điện thoại không có gói ngôn ngữ, hàng **Tải** (ngôn ngữ) **xuống để nhận dạng trên thiết bị** mở màn hình tải xuống của Speech Recognition & Synthesis.
 - **Rambler (Gemini API)**: mô hình Gemini 3.5 Transcribe, qua khoá Gemini API được đặt trong Dịch vụ AI. Mô hình này bỏ các từ đệm, xử lý các lần tự sửa lời, và định dạng dấu câu, số và danh sách. Để biết về khoá Gemini API, xem [](#descriptions).
 - **Whisper**: nhận dạng trên điện thoại, với một mô hình Whisper đã tải xuống. Xem [](#typing-whisper-models).
-- **GigaAM (Russian)**: nhận dạng tiếng Nga trên điện thoại, với một mô hình GigaAM đã tải xuống. Nhập bằng giọng nói bằng các ngôn ngữ khác dùng cách tiếp theo trong thứ tự của **Tự động**. Xem [](#typing-gigaam-models).
+- **GigaAM (tiếng Nga)**: nhận dạng tiếng Nga trên điện thoại, với một mô hình GigaAM đã tải xuống. Nhập bằng giọng nói bằng các ngôn ngữ khác dùng cách tiếp theo trong thứ tự của **Tự động**. Xem [](#typing-gigaam-models).
+- **Parakeet (25 ngôn ngữ)**: nhận dạng 25 ngôn ngữ châu Âu trên điện thoại, với một mô hình Parakeet đã tải xuống. Chỉ xuất hiện trên điện thoại có bộ xử lý ARM 64 bit và bộ nhớ từ 6 GB trở lên. Parakeet phát hiện ngôn ngữ nào trong các ngôn ngữ của Parakeet đang được nói. Parakeet được dùng khi ngôn ngữ của bàn phím hoặc điện thoại là một trong các ngôn ngữ của Parakeet; nhập bằng giọng nói bằng các ngôn ngữ khác dùng cách tiếp theo trong thứ tự của **Tự động**. Xem [](#typing-parakeet-models).
 - **Nhận dạng giọng nói của Android**: dịch vụ nhận dạng giọng nói được chọn trong phần cài đặt Android.
 
-Một lựa chọn không dùng được sẽ chuyển sang cùng thứ tự với **Tự động**. Nhận dạng giọng nói của Google trên thiết bị và của Android bắt đầu lại sau mỗi khoảng ngắt cho đến khi bạn dừng nhập bằng giọng nói. Nếu Rambler không phản hồi, bản ghi âm được chép lời trên điện thoại: tiếng Nga bằng GigaAM khi đã tải một mô hình GigaAM xuống, nếu không thì bằng Whisper khi đã tải một mô hình xuống.
+Một lựa chọn không dùng được sẽ chuyển sang cùng thứ tự với **Tự động**. Nhận dạng giọng nói của Android bắt đầu lại sau mỗi khoảng ngắt cho đến khi bạn dừng nhập bằng giọng nói, và có thể phát âm thanh bắt đầu mỗi lần. Nhận dạng giọng nói của Google trên thiết bị, và Nhận dạng giọng nói của Android khi dịch vụ của Google là dịch vụ được chọn trong phần cài đặt Android, tiếp tục qua các khoảng ngắt trên Android 13 trở lên và bắt đầu lại sau mỗi năm phút; trên các phiên bản cũ hơn, chúng bắt đầu lại sau mỗi khoảng ngắt. Nếu trình nhận dạng liên tục kết thúc ngay mà không có văn bản nào, quá trình nhập bằng giọng nói dừng. Nếu Rambler không phản hồi, bản ghi âm được chép lời trên điện thoại: tiếng Nga bằng GigaAM khi đã tải một mô hình GigaAM xuống, nếu không thì bằng Parakeet cho các ngôn ngữ của Parakeet khi đã tải một mô hình Parakeet xuống, nếu không thì bằng Whisper khi đã tải một mô hình xuống.
 
-**Nhập bằng giọng nói** nhận dạng ngôn ngữ của bàn phím, chẳng hạn như ngôn ngữ được chọn trong Gboard, khi ngôn ngữ này khác với ngôn ngữ của điện thoại. Khi đó, Nhận dạng giọng nói của Google trên thiết bị cần gói ngôn ngữ cho ngôn ngữ của bàn phím; nếu không có, cách nhận dạng giọng nói tiếp theo trong thứ tự của **Tự động** sẽ được dùng. Lệnh thoại và các dạng nhập bằng giọng nói khác dùng ngôn ngữ của điện thoại.
+**Nhập bằng giọng nói** nhận dạng ngôn ngữ của bàn phím, chẳng hạn như ngôn ngữ được chọn trong Gboard, khi ngôn ngữ này khác với ngôn ngữ của điện thoại. Khi đã chọn **Ngôn ngữ nhập bằng giọng nói**, ngôn ngữ bàn phím không thuộc các ngôn ngữ đó sẽ không được dùng: **Nhập bằng giọng nói** nhận dạng ngôn ngữ của điện thoại, hoặc, khi ngôn ngữ của điện thoại cũng không thuộc các ngôn ngữ đó và chỉ có một ngôn ngữ được chọn, nhận dạng ngôn ngữ đó. Khi đó, Nhận dạng giọng nói của Google trên thiết bị cần gói ngôn ngữ cho ngôn ngữ của bàn phím; nếu không có, cách nhận dạng giọng nói tiếp theo trong thứ tự của **Tự động** sẽ được dùng. Lệnh thoại và các dạng nhập bằng giọng nói khác dùng ngôn ngữ của điện thoại.
 
-Khi **Bản chép lời trực tiếp của Rambler** bật, SandFly truyền trực tuyến bản ghi âm trong khi bạn nói, và nhận văn bản của từng cụm từ khi bạn ngừng nói, nên văn bản được nhập sớm hơn sau khi bạn dừng. Nếu truyền trực tuyến không thành công, SandFly gửi toàn bộ bản ghi âm khi bạn dừng. Tùy chọn này bật theo mặc định và chỉ xuất hiện khi có khoá Gemini API.
+Khi **Bản chép lời trực tiếp của Rambler** bật, SandFly truyền trực tuyến bản ghi âm trong khi bạn nói, và nhận văn bản đến thời điểm đó mỗi khi bạn ngừng nói, nên văn bản được nhập sớm hơn sau khi bạn dừng. Nếu truyền trực tuyến không thành công, SandFly gửi toàn bộ bản ghi âm khi bạn dừng. Tùy chọn này bật theo mặc định và chỉ xuất hiện khi có khoá Gemini API.
 
 Lưu ý: Với Rambler, bản ghi âm được gửi đến Google. Với khoá Gemini API ở cấp miễn phí, Google có thể dùng âm thanh và văn bản để cải thiện sản phẩm; với khoá ở cấp trả phí, Google không làm vậy.
 
@@ -251,7 +284,7 @@ Whisper nhận dạng giọng nói trên điện thoại, nên bản ghi âm đ�
 1. Chọn một mô hình. SandFly tải mô hình xuống, sau khi bạn xác nhận nếu đang dùng dữ liệu di động.
 2. Để chuyển sang một mô hình khác đã tải xuống, chọn mô hình đó, sau đó chọn **Sử dụng**. Để xoá một mô hình, chọn mô hình đó, sau đó chọn **Xoá**.
 
-Mô hình đầu tiên bạn tải xuống sẽ được dùng. Whisper nhận dạng ngôn ngữ như mô tả trong [](#typing-speech-recognition).
+Mô hình đầu tiên bạn tải xuống sẽ được dùng. Whisper nhận dạng ngôn ngữ như mô tả trong [](#typing-speech-recognition). Khi chọn hai **Ngôn ngữ nhập bằng giọng nói** trở lên, mô hình đa ngôn ngữ phát hiện ngôn ngữ nào trong số đó đang được nói và nhận dạng ngôn ngữ đó. Các mô hình chỉ dành cho tiếng Anh nhận dạng tiếng Anh.
 
 **Tệp mô hình** thêm mô hình Whisper của riêng bạn ở định dạng whisper.cpp, chẳng hạn như mô hình được huấn luyện cho một ngôn ngữ, từ các tệp trên điện thoại, tối đa 4 GB. Sau khi thêm, bạn có thể dùng mô hình, thay mô hình bằng **Chọn tệp khác** hoặc xoá mô hình. Tệp không phải là mô hình whisper.cpp sẽ bị từ chối.
 
@@ -259,19 +292,28 @@ Mô hình đầu tiên bạn tải xuống sẽ được dùng. Whisper nhận d
 
 #### Mô hình GigaAM {#typing-gigaam-models}
 
-GigaAM v3 của Sber nhận dạng tiếng Nga trên điện thoại, với dấu câu, chữ cái viết hoa và số được viết bằng chữ số, nên bản ghi âm được giữ trên điện thoại. **Nhập** > **Nhập bằng giọng nói** > **GigaAM models (Russian)** liệt kê các mô hình để tải xuống:
+GigaAM v3 của Sber nhận dạng tiếng Nga trên điện thoại, với dấu câu, chữ cái viết hoa và số được viết bằng chữ số, nên bản ghi âm được giữ trên điện thoại. **Nhập** > **Nhập bằng giọng nói** > **Mô hình GigaAM (tiếng Nga)** liệt kê các mô hình để tải xuống:
 
 - **GigaAM v3 (8-bit)** (249 MB): chính xác nhất.
 - **GigaAM v3 (4-bit)** (154 MB): nhỏ hơn, đôi khi thiếu chữ cái viết hoa.
 
 Tải xuống, chuyển đổi và xoá mô hình như với mô hình Whisper. Mô hình đầu tiên bạn tải xuống sẽ được dùng. GigaAM chạy trên CPU và chép lời các bản ghi âm dài theo từng phần dài tối đa 20 giây, được chia tại các khoảng ngắt.
 
+#### Mô hình Parakeet {#typing-parakeet-models}
+
+Parakeet TDT v3 của NVIDIA nhận dạng giọng nói trên điện thoại bằng 25 ngôn ngữ châu Âu, với dấu câu và chữ cái viết hoa, nên bản ghi âm được giữ trên điện thoại. Parakeet phát hiện ngôn ngữ đang được nói, nên bạn có thể nhập bằng giọng nói bằng bất kỳ ngôn ngữ nào của Parakeet mà không cần thay đổi ngôn ngữ bàn phím. Các ngôn ngữ là tiếng Bulgaria, tiếng Croatia, tiếng Séc, tiếng Đan Mạch, tiếng Hà Lan, tiếng Anh, tiếng Estonia, tiếng Phần Lan, tiếng Pháp, tiếng Đức, tiếng Hy Lạp, tiếng Hungary, tiếng Ý, tiếng Latvia, tiếng Litva, tiếng Malta, tiếng Ba Lan, tiếng Bồ Đào Nha, tiếng Romania, tiếng Nga, tiếng Slovakia, tiếng Slovenia, tiếng Tây Ban Nha, tiếng Thụy Điển và tiếng Ukraina.
+
+Parakeet cần điện thoại có bộ xử lý ARM 64 bit và bộ nhớ từ 6 GB trở lên. Trên các điện thoại khác, lựa chọn Parakeet và các mô hình Parakeet không xuất hiện, và **Tự động** không dùng Parakeet.
+
+**Nhập** > **Nhập bằng giọng nói** > **Mô hình Parakeet (25 ngôn ngữ)** liệt kê **Parakeet TDT 0.6B v3 (8-bit)** (671 MB). Tải xuống và xoá mô hình này như với mô hình Whisper. Parakeet chạy trên CPU và chép lời các bản ghi âm dài theo từng phần dài tối đa 20 giây, được chia tại các khoảng ngắt.
+
 #### Sửa nội dung nhập bằng giọng nói bằng AI {#typing-dictation-correction}
 
-Khi **Nhập** > **Nhập bằng giọng nói** > **Sửa nội dung nhập bằng giọng nói bằng AI** bật, SandFly gửi văn bản từ Nhận dạng giọng nói của Google trên thiết bị, GigaAM, Whisper hoặc Nhận dạng giọng nói của Android đến một dịch vụ AI trước khi nhập, kèm tối đa 300 ký tự văn bản trước con trỏ. Dịch vụ này bỏ các từ đệm, từ lặp do nói lắp và câu bắt đầu sai, xử lý các lần tự sửa lời ("two, no, three" thành "three"), thêm dấu câu và chữ cái viết hoa, sửa các từ bị nghe nhầm, và định dạng số, ngày tháng và danh sách. Tùy chọn này bật theo mặc định. Văn bản từ Rambler không được gửi lại, và nội dung nhập bằng giọng nói vào trường mật khẩu không được gửi.
+Khi **Nhập** > **Nhập bằng giọng nói** > **Sửa nội dung nhập bằng giọng nói bằng AI** bật, SandFly gửi văn bản từ Nhận dạng giọng nói của Google trên thiết bị, GigaAM, Parakeet, Whisper hoặc Nhận dạng giọng nói của Android đến một dịch vụ AI trước khi nhập, kèm tối đa 300 ký tự văn bản trước con trỏ. Dịch vụ này bỏ các từ đệm, từ lặp do nói lắp và câu bắt đầu sai, xử lý các lần tự sửa lời ("two, no, three" thành "three"), thêm dấu câu và chữ cái viết hoa, sửa các từ bị nghe nhầm, và định dạng số, ngày tháng và danh sách. Tùy chọn này bật theo mặc định. Văn bản từ Rambler không được gửi lại, và nội dung nhập bằng giọng nói vào trường mật khẩu không được gửi.
 
 - **Dịch vụ AI cho tính năng nhập bằng giọng nói**: **Giống như Dịch vụ AI** (mặc định), bất kỳ dịch vụ AI nào đã được thiết lập, hoặc **AI trên thiết bị** khi đã tải mô hình xuống. Với AI trên thiết bị, toàn bộ quá trình nhập bằng giọng nói được giữ trên điện thoại. Xem [](#descriptions).
 - **Câu lệnh sửa lỗi**: các chỉ dẫn mà dịch vụ AI nhận được, chẳng hạn như ngôn ngữ hoặc văn phong. Trường này bắt đầu bằng câu lệnh tích hợp. Lưu trường mà không thay đổi hoặc để trống sẽ giữ câu lệnh tích hợp.
+- **Ngôn ngữ nhập bằng giọng nói**: các ngôn ngữ bạn dùng khi nhập bằng giọng nói. Các ngôn ngữ này được gửi đến Rambler và đến dịch vụ AI sửa nội dung nhập bằng giọng nói, để lời nói được viết bằng ngôn ngữ và hệ chữ viết của chính ngôn ngữ đó, chúng giới hạn ngôn ngữ bàn phím mà **Nhập bằng giọng nói** nhận dạng (xem [](#typing-dictation)), và khi chọn hai ngôn ngữ trở lên, Whisper phát hiện ngôn ngữ nào trong số đó đang được nói (xem [](#typing-whisper-models)). Theo mặc định không chọn ngôn ngữ nào: ngôn ngữ được tự động phát hiện. Nếu Rambler không hỗ trợ một trong các ngôn ngữ đã chọn, Rambler tự phát hiện ngôn ngữ. Lệnh thoại không dùng chế độ cài đặt này.
 
 Nếu dịch vụ không phản hồi trong vòng 20 giây (60 giây đối với AI trên thiết bị), hoặc trả về văn bản dài hơn nhiều so với lời nói, SandFly nhập văn bản như đã nhận dạng. Chạy **Nhập bằng giọng nói** trước khi dịch vụ phản hồi cũng làm như vậy ngay lập tức.
 
@@ -283,7 +325,7 @@ Trong **Nhập** > **Nhập bằng giọng nói**:
 - **Chặn từ ngữ xúc phạm**: tính năng nhận dạng giọng nói của Google che các từ ngữ xúc phạm. Bật theo mặc định. Xuất hiện cùng **Tự động thêm dấu câu**.
 - **Tự động dừng sau khoảng lặng**: dừng ghi âm sau 1, 2, 3, 5, 10, 15 hoặc 30 giây, hoặc 1 phút, không có lời nói. Mặc định là **Tắt**.
 - **Đọc văn bản đã nhập bằng giọng nói**: đọc văn bản sau khi SandFly nhập, trừ trong trường mật khẩu. Bật theo mặc định.
-- **Giữ mô hình nhận dạng trong bộ nhớ**: thời gian mô hình Whisper hoặc GigaAM và mô hình AI trên thiết bị được giữ trong bộ nhớ sau khi dùng: **Giải phóng sau khi dùng** (mặc định), 5, 15 hoặc 30 phút, hoặc **Cho đến khi SandFly dừng**. Mô hình được giữ trong bộ nhớ khởi động nhanh hơn và dùng bộ nhớ.
+- **Giữ mô hình nhận dạng trong bộ nhớ**: thời gian mô hình Whisper, GigaAM hoặc Parakeet và mô hình AI trên thiết bị được giữ trong bộ nhớ sau khi dùng: **Giải phóng sau khi dùng** (mặc định), 5, 15 hoặc 30 phút, hoặc **Cho đến khi SandFly dừng**. Mô hình được giữ trong bộ nhớ khởi động nhanh hơn và dùng bộ nhớ.
 - **Máy chủ tải mô hình xuống**: nơi tải mô hình xuống, **Hugging Face** (mặc định) hoặc **hf-mirror.com**.
 
 ### Bàn phím viết tay {#typing-handwriting}
@@ -306,6 +348,8 @@ Viết một chữ cái, vài chữ cái hoặc cả một từ ở bất kỳ �
 
 **Nhập** > **Thời gian chờ sau khi viết** đặt thời gian chờ, từ 0,2 đến 1 giây; mặc định là 0,6 giây. Thời gian chờ ngắn hơn nhập sớm hơn, nhưng mỗi nét của một chữ cái có nhiều nét, chẳng hạn như H, phải bắt đầu trong thời gian đó. Chế độ cài đặt này cũng áp dụng cho các lệnh **Viết chữ cái của một chế độ điều khiển chức năng đọc** và **Viết tên ứng dụng để mở ứng dụng đó**. Xem [](#commands).
 
+Một ngón tay dùng để viết. Cử chỉ bằng hai đến bốn ngón tay chạy thao tác. Đây là các cử chỉ mặc định; để thay đổi, xem [](#typing-handwriting-gestures).
+
 | Cử chỉ | Thao tác |
 | --- | --- |
 | Vuốt sang phải bằng hai ngón tay | Nhập dấu cách |
@@ -323,14 +367,24 @@ Khi bàn phím viết tay đang hiển thị, chỉ các lệnh không mở cử
 
 #### Thay đổi cử chỉ của bàn phím viết tay {#typing-handwriting-gestures}
 
-Một ngón tay dùng để viết; cử chỉ bằng hai đến bốn ngón tay chạy thao tác. **Nhập** > **Handwriting keyboard gestures** đặt thao tác của từng cử chỉ: nhấn, nhấn đúp hoặc nhấn ba lần, hoặc vuốt lên, xuống, sang trái hoặc sang phải, bằng hai, ba hoặc bốn ngón tay. Các cử chỉ không có trong bảng trên mặc định là **No action**. Bàn phím đọc các cử chỉ khi mở. Khi nhấn đúp hoặc nhấn ba lần có thao tác, một lần nhấn với cùng số ngón tay sẽ chờ lần nhấn tiếp theo trước khi chạy thao tác.
+**Nhập** > **Cử chỉ của bàn phím viết tay** đặt thao tác của từng cử chỉ: nhấn, nhấn đúp hoặc nhấn ba lần, hoặc vuốt lên, xuống, sang trái hoặc sang phải, bằng hai, ba hoặc bốn ngón tay. Các cử chỉ không có trong bảng trên mặc định là **Không có thao tác**. Bàn phím đọc các cử chỉ khi mở.
 
-Các thao tác là: **Type a space**, **Delete the character before the cursor**, **New line or field action**, **Next reading of the last writing**, **Read the text before the cursor**, **Read all text**, **Move to the next character**, **Move to the previous character**, **Move to the next word**, **Move to the previous word**, **Move to the next sentence**, **Move to the previous sentence**, **Move to the next paragraph**, **Move to the previous paragraph**, **Move to the start of the text**, **Move to the end of the text**, **Turn selection mode on or off**, **Select all**, **Cut**, **Copy**, **Paste**, **Select all and delete**, **Open the tutorial**, **Hide the keyboard**, **Next keyboard**, **Previous keyboard**.
+Khi nhấn đúp hoặc nhấn ba lần có thao tác, một lần nhấn với cùng số ngón tay sẽ chờ lần nhấn tiếp theo trước khi chạy thao tác.
 
-Khi di chuyển con trỏ, SandFly đọc ký tự, từ, câu hoặc đoạn đã đi qua, hoặc "Phần đầu của trường" hay "Phần cuối của trường". Một đoạn kết thúc ở dấu ngắt dòng. Khi chế độ chọn bật, di chuyển con trỏ sẽ chọn văn bản. Nhập, xóa, cắt, sao chép và dán sẽ tắt chế độ chọn. **Select all** bật chế độ chọn. Cắt và sao chép lưu văn bản vào nhật ký khay nhớ tạm. Xem [](#typing-clipboard-history). Hướng dẫn chỉ dạy các cử chỉ mặc định. Trong trường văn bản của SandFly, chỉ **Select all**, **Cut**, **Copy**, **Paste** và **Select all and delete** chạy, và không có gì được đọc.
+Các thao tác là:
+
+- **Nhập dấu cách**, **Xoá ký tự trước con trỏ**, **Dòng mới hoặc thao tác của trường** và **Kết quả nhận dạng tiếp theo của nét viết cuối**.
+- **Đọc văn bản trước con trỏ** và **Đọc toàn bộ văn bản**.
+- **Chuyển đến ký tự tiếp theo**, **Chuyển đến ký tự trước**, **Chuyển đến từ tiếp theo**, **Chuyển đến từ trước**, **Chuyển đến câu tiếp theo**, **Chuyển đến câu trước**, **Chuyển đến đoạn văn tiếp theo** và **Chuyển đến đoạn văn trước**. SandFly đọc ký tự, từ, câu hoặc đoạn văn đã đi qua, hoặc "Phần đầu của trường" hay "Phần cuối của trường". Một đoạn văn kết thúc ở dấu ngắt dòng.
+- **Chuyển đến đầu văn bản** và **Chuyển đến cuối văn bản**.
+- **Bật hoặc tắt chế độ chọn**. Khi chế độ chọn bật, di chuyển con trỏ sẽ chọn văn bản, và SandFly đọc văn bản được chọn hoặc bỏ chọn. Nhập, xoá, cắt, sao chép và dán sẽ tắt chế độ chọn.
+- **Chọn tất cả**, thao tác này cũng bật chế độ chọn, **Cắt**, **Sao chép**, **Dán** và **Chọn tất cả và xoá**. Cắt và sao chép lưu văn bản vào nhật ký khay nhớ tạm. Xem [](#typing-clipboard-history).
+- **Mở hướng dẫn**, **Ẩn bàn phím**, **Bàn phím tiếp theo** và **Bàn phím trước**.
+
+Phần hướng dẫn chỉ dạy các cử chỉ mặc định. Trong trường văn bản của SandFly, chỉ **Chọn tất cả**, **Cắt**, **Sao chép**, **Dán** và **Chọn tất cả và xoá** chạy, và không có gì được đọc.
 
 ### Bàn phím vật lý {#typing-physical-keyboard}
 
-Khi bàn phím vật lý đang kết nối, nhóm **Bàn phím thực** của **Nhập** có **Phím chữ nhấn các nút trên bàn phím số**, **Enter gửi tin nhắn**, **Bàn phím SandFly**, **Nhập khi giữ phím**, **Ký tự khi nhấn hai lần**, **Nhấn dấu cách hai lần để nhập dấu chấm**, **Braille input**, **Braille key presses**, **Braille keys**, **UEB contractions**, **Abbreviations**, **Tự động sửa**, **Gợi ý từ**, **Đọc gợi ý**, **Enter nhập gợi ý đã đọc**, **Ngôn ngữ danh sách từ**, **Xoá các từ đã học**, **Đọc ký tự mật khẩu** và **Cài đặt bàn phím thực của Android**. Các chế độ cài đặt này được mô tả trong [](#keyboards).
+Khi bàn phím vật lý đang kết nối, nhóm **Bàn phím thực** của **Nhập** có **Phím chữ nhấn các nút trên bàn phím số**, **Enter gửi tin nhắn**, **Bàn phím SandFly**, **Nhập khi giữ phím**, **Ký tự khi nhấn hai lần**, **Nhấn dấu cách hai lần để nhập dấu chấm**, **Nhập chữ nổi**, **Cách nhấn phím chữ nổi**, **Phím chữ nổi**, **Chữ viết tắt UEB**, **Từ viết tắt**, **Tự động sửa**, **Gợi ý từ**, **Gợi ý từ tiếp theo**, **Đọc gợi ý**, **Enter nhập gợi ý đã đọc**, **Ngôn ngữ danh sách từ**, **Ngôn ngữ bàn phím**, **Xoá các từ đã học**, **Đọc ký tự mật khẩu** và **Cài đặt bàn phím thực của Android**. Các chế độ cài đặt này được mô tả trong [](#keyboards).
 
-Nhóm **Spelling** của **Nhập** có **Spell checker**, **Spell checker language** và **Download dictionary**, dành cho Bàn phím SandFly, tính năng hiệu đính, bàn phím chữ nổi và bàn phím viết tay, dù có hay không có bàn phím vật lý. Các chế độ cài đặt này được mô tả trong [](#keyboards-word-suggestions).
+Nhóm **Chính tả** của **Nhập** có **Trình kiểm tra chính tả**, **Ngôn ngữ kiểm tra chính tả**, và **Tải từ điển xuống** hoặc **Xoá từ điển**, dành cho Bàn phím SandFly, tính năng hiệu đính, bàn phím chữ nổi và bàn phím viết tay, dù có hay không có bàn phím vật lý. Các chế độ cài đặt này được mô tả trong [](#keyboards-word-suggestions).

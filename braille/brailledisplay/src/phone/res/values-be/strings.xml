@@ -319,7 +319,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Заўсёды паказваць гэта паведамленне, калі субцітры даступныя</string>
   <string name="bd_usb_connect_dialog_title">Праз USB падключаны брайлеўскі дысплэй</string>
   <string name="bd_usb_connect_dialog_message">Акумулятар вашай прылады \"%s\" зараджае брайлеўскі дысплэй.\n\nКалі вам трэба падключыць гэты дысплэй праз Bluetooth, адключыце яго ад USB ці ад USB-канцэнтратара і перайдзіце ў \"Налады SandFly &gt; Брайлеўскі дысплэй\".</string>
-  <string name="bd_device">тэлефон</string>
+  <string name="bd_device_phone">тэлефон</string>
+  <string name="bd_device_tablet">тэлефон</string>
   <string name="bd_battery_low_dialog_title">Нізкі зарад акумулятара прылады \"%s\"</string>
   <string name="bd_battery_low_dialog_message">Акумулятар вашай прылады \"%s\" зараджае брайлеўскі дысплэй.\n\nКаб захаваць зарад, выканайце наступныя дзеянні:\n\n
     1. Адкрыйце налады брайлеўскага дысплэя.\n
@@ -349,4 +350,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Брайлеўскі вывад на экране выключаны</string>
     <string name="pref_secondary_output_code_title">Дадатковая табліца Брайля</string>
     <string name="pref_secondary_output_code_none">Няма</string>
+    <string name="bd_preference_key_learning_mode_title">Практыка каманд брайлеўскага дысплэя</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Вывучайце каманды, даступныя на вашым брайлеўскім дысплэі</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Падключыце брайлеўскі дысплэй, каб вывучаць каманды</string>
+    <string name="bd_learning_mode_instructions">Націсніце клавішу брайлеўскага дысплэя, каб даведацца яе функцыю. Каб выйсці, націсніце Ctrl + W або Escape.</string>
+    <string name="bd_learning_mode_outro_message">Спыненне рэжыму навучання</string>
+    <string name="bd_learning_mode_no_display_found">Дысплэй не знойдзены, рэжым навучання спынены. Падключыце брайлеўскі дысплэй і зноў запусціце рэжым навучання.</string>
+    <string name="display_access_channel">Праграмы, якія выкарыстоўваюць брайлеўскі дысплэй</string>
+    <string name="display_access_ask_title">Дазволіць праграме <xliff:g id="app" example="LinDeck">%1$s</xliff:g> выкарыстоўваць ваш брайлеўскі дысплэй?</string>
+    <string name="display_access_ask_text">SandFly займае дысплэй, пакуль вы не дазволіце.</string>
+    <string name="display_access_warning">Пакуль праграма <xliff:g id="app" example="LinDeck">%1$s</xliff:g> выкарыстоўвае брайлеўскі дысплэй, яна атрымлівае кожную клавішу, націснутую на дысплэі, у тым ліку тое, што вы ўводзіце, і паказвае на ячэйках тое, што выбера. SandFly у гэты час дысплэй не выкарыстоўвае. Дазваляйце толькі праграмам, якім давяраеце.</string>
+    <string name="display_access_allow">Дазволіць</string>
+    <string name="display_access_deny">Не дазваляць</string>
+    <string name="display_access_apps_title">Праграмы, якія выкарыстоўваюць брайлеўскі дысплэй</string>
+    <string name="display_access_apps_summary">Праграмы, якім вы дазволіце, могуць выкарыстоўваць брайлеўскі дысплэй праз уласны BRLTTY. Пакуль адна з іх гэта робіць, SandFly дысплэй не выкарыстоўвае, а праграма атрымлівае кожную націснутую на ім клавішу.</string>
+    <string name="display_access_apps_none">Ніводная праграма не можа выкарыстоўваць брайлеўскі дысплэй.</string>
+    <string name="pref_bd_math_code_title">Брайлеўскі код для матэматыкі</string>
+    <string name="pref_bd_latex_as_math_title">Паказваць LaTeX як матэматыку</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">Тэхнічны UEB</string>
+    <string name="pref_bd_following_items_title">Паказваць наступныя элементы на шматрадковых дысплэях</string>
+    <string name="pref_bd_graphic_area_title">Графічная вобласць Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Тэкст</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Відарыс элемента ў фокусе</string>
 </resources>

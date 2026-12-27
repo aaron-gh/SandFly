@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">画面の再表示</string>
     <string name="individual_sound_full_charge">フル充電</string>
     <string name="individual_sound_emoji">絵文字</string>
+    <string name="individual_sound_unlock">ロック解除</string>
+    <string name="individual_vibration_braille_space_or_cursor">点字キーボード: スペースまたはカーソル移動</string>
+    <string name="individual_vibration_braille_delete">点字キーボード: 文字の削除</string>
 </resources>

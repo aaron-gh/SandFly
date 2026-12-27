@@ -20,4 +20,5 @@
     <string name="update_install_canceled">အပ်ဒိတ်ကို ပယ်ဖျက်လိုက်ပါပြီ</string>
     <string name="update_allow_install">အက်ပ်များကို ထည့်သွင်းရန် SandFly ခွင့်ပြုပြီးနောက် အပ်ဒိတ်ကို ထပ်စမ်းကြည့်ပါ</string>
     <string name="update_download_failed">အပ်ဒိတ်ကို ဒေါင်းလုဒ်လုပ်၍ မရပါ</string>
+    <string name="title_pref_auto_install_updates">အပ်ဒိတ်များကို အလိုအလျောက် ထည့်သွင်းရန်</string>
 </resources>

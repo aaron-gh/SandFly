@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Ishqalashlar</string>
     <string name="gesture_trainer_try_gesture">Imo-ishorani sinash</string>
     <string name="gesture_trainer_advice_tap_hold">Oxirgi teginishda barmoqlar juda erta koʻtariladi. <xliff:g id="setting">%1$s</xliff:g> qisqaroq boʻlsa, qisqaroq ushlab turishga ruxsat beriladi.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Barmoqlar ekranning ikkala yarmiga tegdi.</string>
+    <string name="gesture_trainer_group_hold_zones">Yarmida yoki choragida ushlab turib, imo-ishora</string>
+    <string name="gesture_trainer_zone_top_half">yuqori yarmi</string>
+    <string name="gesture_trainer_zone_bottom_half">pastki yarmi</string>
+    <string name="gesture_trainer_zone_left_half">chap yarmi</string>
+    <string name="gesture_trainer_zone_right_half">oʻng yarmi</string>
+    <string name="gesture_trainer_zone_top_left_quarter">yuqori chap choragi</string>
+    <string name="gesture_trainer_zone_top_right_quarter">yuqori oʻng choragi</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">pastki chap choragi</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">pastki oʻng choragi</string>
+    <string name="gesture_trainer_how_hold_start">Bir barmoqni ekranda, chetlardan uzoqroqda qimirlatmay ushlab turing. Kamida <xliff:g id="ms">%1$d</xliff:g> ms oʻtgach, u ekranda turgan holda imo-ishoraning qolgan qismini boshqa barmoqlar bilan bajaring.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Bir barmoqni ekranning <xliff:g id="zone">%1$s</xliff:g>da, chetlardan uzoqroqda qimirlatmay ushlab turing. Kamida <xliff:g id="ms">%2$d</xliff:g> ms oʻtgach, u ekranda turgan holda imo-ishoraning qolgan qismini boshqa barmoqlar bilan bajaring.</string>
+    <string name="gesture_trainer_how_hold_end">Ushlab turilgan barmoqni oxirida koʻtaring.</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="direction">%2$s</xliff:g> toʻgʻri chiziq boʻylab kamida <xliff:g id="mm">%3$d</xliff:g> mm suring, keyin koʻtaring.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="first">%2$s</xliff:g> taxminan 2 sm suring, keyin koʻtarmasdan toʻgʻri <xliff:g id="second">%3$s</xliff:g> taxminan 2 sm qayting va koʻtaring.</string>
+    <string name="gesture_trainer_how_hold_edge">Bir barmoq bilan <xliff:g id="edge">%1$s</xliff:g>dan koʻpi bilan <xliff:g id="edge_width">%2$d</xliff:g> mm masofada boshlang va ekran ichiga <xliff:g id="direction">%3$s</xliff:g> kamida <xliff:g id="mm">%4$d</xliff:g> mm suring, keyin koʻtaring.</string>
+    <string name="gesture_trainer_how_hold_along">Bir barmoq bilan <xliff:g id="edge">%1$s</xliff:g>dan koʻpi bilan <xliff:g id="edge_width">%2$d</xliff:g> mm masofada boshlang va u boʻylab <xliff:g id="direction">%3$s</xliff:g> kamida <xliff:g id="mm">%4$d</xliff:g> mm suring, keyin koʻtaring.</string>
+    <string name="gesture_trainer_how_hold_corner">Ekranning <xliff:g id="corner">%2$s</xliff:g> burchagiga bir barmoq bilan <xliff:g id="taps">%1$s</xliff:g> teging, ikkala chetdan koʻpi bilan <xliff:g id="size">%3$d</xliff:g> mm masofada, va tez koʻtaring.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Boshqa barmoqlar ushlab turilgan barmoqdan <xliff:g id="ms">%1$d</xliff:g> ms keyin tegdi, ushlab turilgan barmoq esa avval kamida <xliff:g id="limit">%2$d</xliff:g> ms ekranda turishi kerak.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Birinchi barmoqni qoʻying va boshqa barmoqlar ekranga tegishidan oldin biroz kuting.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Ushlab turilgan barmoq boshqa barmoqlar imo-ishorani tugatishidan oldin koʻtarildi.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Boshqa barmoqlar butun imo-ishorani bajarib, koʻtarilmaguncha birinchi barmoqni ekranda ushlab turing.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Ushlab turilgandan tashqari barmoqlar: <xliff:g id="wanted">%2$d</xliff:g> oʻrniga <xliff:g id="fingers">%1$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Ushlab turilgan barmoq <xliff:g id="zone">%1$s</xliff:g>da edi, bu mashqda esa u <xliff:g id="wanted">%2$s</xliff:g>da ushlab turiladi.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Ushlab turiladigan barmoqni mashqda aytilgan yarim yoki chorakning ichkarirogʻiga, ekran oʻrtasidan uzoqroqqa qoʻying.</string>
+    <string name="gesture_trainer_measure_hold_first">ushlab turilgan barmoq boshqalardan <xliff:g id="ms">%1$d</xliff:g> ms oldin tegdi</string>
 </resources>

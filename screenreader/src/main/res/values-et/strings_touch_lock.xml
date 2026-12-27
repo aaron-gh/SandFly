@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Mitte midagi</string>
     <string name="value_locked_touch_sound">Heli</string>
     <string name="value_locked_touch_vibration">Vibreerimine</string>
+    <string name="value_lock_touch_proximity_in_call">Kui lähedusandur on kõne ajal kaetud</string>
 </resources>

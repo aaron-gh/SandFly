@@ -12,6 +12,8 @@ Przechodzenie między elementami, sterowanie czytaniem i czytanie ciągłe opisu
 
 SandFly przechodzi od jednego elementu do drugiego zgodnie z kolejnością na stronie. Gdy trzeba, prosi stronę o kolejny element. Dzięki temu elementy właśnie otwartej strony nie są pomijane.
 
+Gdy fokus przechodzi na element poza widoczną częścią strony, SandFly przewija stronę, aby ten element był widoczny.
+
 Jeśli samodzielnie przewiniesz stronę dwoma palcami lub poleceniem przewijania, a element, na którym jest fokus, zniknie z widoku, SandFly przeniesie fokus na pierwszy widoczny element. Przy przewijaniu wstecz wybierze ostatni widoczny element. Gdy strona się zmieni lub odświeży i dotychczasowy element zniknie, fokus trafi na element, który znalazł się w jego miejscu.
 
 Niektóre elementy SandFly odczytuje w następujący sposób.
@@ -19,6 +21,8 @@ Niektóre elementy SandFly odczytuje w następujący sposób.
 - Przy punkcie orientacyjnym, takim jak obszar nawigacji lub treść główna, podaje jego typ i nazwę. Zawartość możesz czytać osobno.
 - Przy polu wyboru lub przycisku opcji odczytuje jego etykietę.
 - Jeśli strona przenosi fokus na element, np. na wpis w Mastodonie po naciśnięciu J lub K, SandFly czyta tekst zawartych w nim linków, np. autora, czas i hasztagi. Pomija przyciski oraz spacje między linkami.
+- Równanie w MathML jest jednym elementem odczytywanym jako wzór, np. „x do kwadratu plus 1 równa się 0, wzór”. Aby przechodzić po jego częściach, użyj **Przeglądaj wzór**. Zobacz [](#reading-math).
+- Wykres, którego punkty mają etykiety z wartościami, tak jak wykresy Highcharts, możesz czytać punkt po punkcie poleceniem **Przeglądaj wykres**. Zobacz [](#reading-charts).
 
 Uwaga: Niektóre syntezatory, np. Gryphon, przerywają mowę tylko między przekazanymi fragmentami tekstu. Jeśli po przejściu z długiego akapitu na kolejny element mowa zaczyna się z opóźnieniem, włącz **Mowa** > **Przekazuj długi tekst do syntezatora zdanie po zdaniu**. Zobacz [](#speech-pronunciation).
 
@@ -41,13 +45,13 @@ Na ekranie **Sterowanie czytaniem**, w grupach **Nawigacja po elementach** i **P
 - **Pola edycji**.
 - **Pola wyboru** odpowiadające polom kombi, np. listom rozwijanym.
 - **Elementy możliwe do zaznaczenia**, czyli elementy, które mogą przyjąć fokus wprowadzania.
-- **Obrazy i filmy**.
+- **Obrazy i filmy**.
 - **Listy**.
 - **Pozycje na liście**.
 - **Tabele**.
 - **Kliknięte linki** do wcześniej otwartych stron.
 - **Nieotwarte linki** do stron, których jeszcze nie otwierałeś.
-- **Nagłówek 1** do **Nagłówek 6**, aby przechodzić po nagłówkach wybranego poziomu.
+- **Nagłówek 1** do **Nagłówek 6**, aby przechodzić po nagłówkach wybranego poziomu.
 
 O dodawaniu pozycji przeczytasz w [](#commands), a o wybieraniu ich podczas nawigacji w [](#reading-controls).
 
@@ -61,7 +65,7 @@ Każdy element sterowania czytaniem, gest i skrót związany z tymi elementami d
 
 | Element | W aplikacjach |
 | --- | --- |
-| **Nagłówki** oraz od **Nagłówek 1** do **Nagłówek 6** | Elementy oznaczone przez aplikację jako nagłówki. Ponieważ aplikacje nie podają poziomu nagłówka, każda z tych opcji przechodzi po wszystkich nagłówkach. |
+| **Nagłówki** oraz od **Nagłówek 1** do **Nagłówek 6** | Elementy oznaczone przez aplikację jako nagłówki. Ponieważ aplikacje nie podają poziomu nagłówka, każda z tych opcji przechodzi po wszystkich nagłówkach. |
 | **Linki** | Linki w tekście. |
 | **Kontrolki** | Przyciski, pola wyboru, przełączniki, pola tekstowe, suwaki i inne elementy, które możesz obsługiwać. |
 | **Punkty orientacyjne** | Paski narzędzi, kart, nawigacji i wyszukiwania oraz podpisane panele i kontenery. |
@@ -71,7 +75,7 @@ Każdy element sterowania czytaniem, gest i skrót związany z tymi elementami d
 | **Pola edycji** | Pola tekstowe. |
 | **Pola wyboru** (pola kombi) | Listy rozwijane. |
 | **Elementy możliwe do zaznaczenia** | Elementy, które mogą przyjąć fokus wprowadzania. |
-| **Obrazy i filmy** | Obrazy, w tym obrazy, które można aktywować. |
+| **Obrazy i filmy** | Obrazy, w tym obrazy, które można aktywować. |
 | **Listy** | Listy i inne zbiory elementów poza tabelami. |
 | **Pozycje na liście** | Wiersze listy, w której znajduje się fokus. Zobacz [](#reading-lists-tables). |
 | **Tabele** | Tabele i siatki z wierszami i kolumnami. |
@@ -86,7 +90,7 @@ Jeśli aplikacja nie udostępnia elementów, rozpoznawanie ekranu w SandFly Pro 
 
 ### Tabele na stronach internetowych {#web-tables}
 
-Na stronie pozycja **Tabele** w sterowaniu czytaniem pozwala przechodzić między tabelami. Wewnątrz tabeli użyj **Wiersze i kolumny**, **Wiersz** lub **Kolumna**, aby poruszać się między komórkami tak samo jak w aplikacjach. Zobacz [](#reading-tables).
+Na stronie pozycja **Tabele** w sterowaniu czytaniem pozwala przechodzić między tabelami. Wewnątrz tabeli użyj **Wiersze i kolumny**, **Wiersz** lub **Kolumna**, aby poruszać się między komórkami tak samo jak w aplikacjach. Zobacz [](#reading-tables).
 
 Klawiatura fizyczna udostępnia dodatkowe polecenia z grupy **Tabele**, np. przejście na początek lub koniec wiersza, kolumny albo tabeli oraz odczyt nagłówka wiersza lub kolumny. Zobacz [](#keyboards).
 
@@ -96,7 +100,7 @@ Po włączeniu **Sterowanie czytaniem** > **Automatycznie zmieniaj opcję sterow
 
 ### Tryb przeglądania {#web-browse-mode}
 
-Tryb przeglądania zmienia działanie klawiszy fizycznej klawiatury i poleceń monitora brajlowskiego. Gdy jest włączony, pojedyncze klawisze służą do przechodzenia według rodzaju elementu. Na przykład H przenosi do następnego nagłówka. Gdy wyłączysz tryb, klawisze trafiają do strony. Możesz wtedy pisać w polach tekstowych lub obsługiwać elementy klawiszami strzałek. Przy zmianie usłyszysz „Tryb przeglądania włączony” lub „Tryb przeglądania wyłączony”. W opcji **Szczegółowość** > **Announce browse mode on or off** wybierz **Odtwórz dźwięk**, aby zamiast tego odtwarzać dźwięk, lub **Wyłączone**.
+Tryb przeglądania zmienia działanie klawiszy fizycznej klawiatury i poleceń monitora brajlowskiego. Gdy jest włączony, pojedyncze klawisze służą do przechodzenia według rodzaju elementu. Na przykład H przenosi do następnego nagłówka. Gdy wyłączysz tryb, klawisze trafiają do strony. Możesz wtedy pisać w polach tekstowych lub obsługiwać elementy klawiszami strzałek. Przy zmianie usłyszysz „Tryb przeglądania włączony” lub „Tryb przeglądania wyłączony”. W opcji **Szczegółowość** > **Informuj o włączeniu lub wyłączeniu trybu przeglądania** wybierz **Odtwórz dźwięk**, aby zamiast tego odtwarzać dźwięk, lub **Wyłączone**.
 
 Polecenie **Włącz lub wyłącz tryb przeglądania** znajdziesz w grupie **Strony internetowe**. Możesz je przypisać do gestu. Każda mapa klawiszy ma też skrót do zmiany trybu. Zobacz [](#keyboards).
 
@@ -104,7 +108,7 @@ W trybie przeglądania klawisz szybkiego wyszukiwania z literą lub cyfrą przen
 
 Na ekranie **Nawigacja** znajdziesz dwie powiązane opcje.
 
-- **Inteligentny tryb przeglądania** dopasowuje tryb do elementu, na którym jest fokus. Domyślnie opcja jest włączona. SandFly włącza tryb przy wejściu na treść internetową. Wyłącza go w polach tekstowych i na elementach obsługiwanych strzałkami, takich jak suwaki, pola listy, paski menu, menu, widoki drzewa, siatki, pola kombi czy pola z przyciskami zmiany wartości. Jeśli przejdziesz do takiego elementu poleceniem klawiaturowym, przejdzie na niego też fokus wprowadzania. Jeśli ręcznie wyłączysz tryb podczas przeglądania strony, poruszanie się w obrębie treści internetowej go nie włączy. Tryb wyłącza się też, gdy fokus wprowadzania trafi do pola tekstowego lub na suwak w aplikacji.
+- **Inteligentny tryb przeglądania** dopasowuje tryb do elementu, na którym jest fokus. Domyślnie opcja jest włączona. SandFly włącza tryb przy wejściu na treść internetową. Wyłącza go w polach tekstowych i na elementach obsługiwanych strzałkami, takich jak suwaki, pola listy, paski menu, menu, widoki drzewa, siatki, pola kombi czy pola z przyciskami zmiany wartości. Jeśli przejdziesz do takiego elementu poleceniem klawiaturowym, przejdzie na niego też fokus wprowadzania. Jeśli opcja **Skróty klawiszowe** > **Działanie mapy klawiszy** > **Rozpoczynaj edycję pól tekstowych** ma wartość **Po przejściu tabulatorem lub aktywowaniu pola** lub **Po aktywowaniu pola** albo gdy jest włączona nawigacja klawiszami strzałek, pole tekstowe, do którego przejdziesz klawiaturą, nie dostaje fokusu wprowadzania. Tryb przeglądania pozostaje wtedy włączony, dopóki nie aktywujesz pola lub nie zaczniesz w nim pisać. Zobacz [](#keyboards-text-field-editing). Jeśli ręcznie wyłączysz tryb podczas przeglądania strony, poruszanie się w obrębie treści internetowej go nie włączy. Tryb wyłącza się też, gdy fokus wprowadzania trafi do pola tekstowego lub na suwak w aplikacji.
 - **Zapamiętaj tryb przeglądania w każdej aplikacji** przywraca stan, jaki ostatnio ustawiłeś w danej aplikacji. Jeśli jeszcze nie przełączałeś trybu w tej aplikacji, jest wyłączony, chyba że **Inteligentny tryb przeglądania** włączy go w treści internetowej. Zapamiętywanie jest domyślnie wyłączone.
 
 ### Listy elementów i adresy {#web-lists}
@@ -117,7 +121,7 @@ Jeśli używasz klawiatury fizycznej, polecenia z grupy **Strony internetowe** o
 - **Pokaż listę elementów sterujących**.
 - **Pokaż listę tabel**.
 
-Każde polecenie otwiera wyszukiwanie na ekranie z listą elementów danego rodzaju. Wybierz element, aby przenieść na niego fokus. Gdy podłączysz klawiaturę fizyczną, w oknie wyszukiwania dostępne są też przyciski **Wszystkie**, **Nagłówki**, **Punkty orientacyjne**, **Linki**, **Elementy sterujące** i **Tabele** do wyboru wyświetlanej listy. Zobacz [](#reading-search).
+Każde polecenie otwiera wyszukiwanie na ekranie z listą elementów danego rodzaju. Wybierz element, aby przenieść na niego fokus. Poza treścią internetową lista linków zawiera każdy link z tekstu elementu, np. linki w wiadomości czatu, podany pod jego tekstem. Wybranie linku przenosi fokus na element i otwiera link. Element, którego cały tekst jest jednym linkiem, jest na liście jako ten element. Gdy podłączysz klawiaturę fizyczną, w oknie wyszukiwania dostępne są też przyciski **Wszystkie**, **Nagłówki**, **Punkty orientacyjne**, **Linki**, **Elementy sterujące** i **Tabele** do wyboru wyświetlanej listy. Zobacz [](#reading-search).
 
 Polecenie **Odczytaj adres URL** odczytuje adres linku, na którym jest fokus. **URL strony do przeczytania na głos** odczytuje adres strony. Oba polecenia są dostępne na klawiaturze. Zobacz [](#keyboards).
 

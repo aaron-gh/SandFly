@@ -76,4 +76,6 @@
     <string name="summary_pref_on_device_ai_ignore_memory_limits">Omogoča vam, da izberete model, ki potrebuje več pomnilnika, kot ga ima ta telefon, in ga naložite brez preverjanja prostega pomnilnika, da preizkusite, kaj se zgodi, ko ga Android ustavi.</string>
     <string name="on_device_ai_not_enough_memory">Za %1$s ni dovolj prostega pomnilnika. Zaprite nekaj aplikacij ali izberite manjši model v nastavitvah »AI v napravi«.</string>
     <string name="on_device_ai_stopped">%1$s se je ustavil, verjetno zato, ker je telefonu zmanjkalo pomnilnika. Izberite manjši model v nastavitvah »AI v napravi«.</string>
+    <string name="on_device_ai_timed_out">Model %1$s ni odgovoril pravočasno. Poskusite znova ali v nastavitvah AI v napravi nastavite daljšo časovno omejitev za odgovore.</string>
+    <string name="on_device_ai_still_stopping">Model v napravi še ustavlja prejšnji odgovor. Poskusite znova čez trenutek.</string>
 </resources>

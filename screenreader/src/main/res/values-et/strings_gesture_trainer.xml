@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Hõõrumised</string>
     <string name="gesture_trainer_try_gesture">Proovi liigutust</string>
     <string name="gesture_trainer_advice_tap_hold">Sõrmed tõstetakse viimasel puudutusel liiga vara. Seade <xliff:g id="setting">%1$s</xliff:g> lühem väärtus lubab lühemat hoidmist.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Sõrmed puudutasid ekraani mõlemat poolt.</string>
+    <string name="gesture_trainer_group_hold_zones">Hoidmine pooles või veerandis, seejärel liigutus</string>
+    <string name="gesture_trainer_zone_top_half">ülemises pooles</string>
+    <string name="gesture_trainer_zone_bottom_half">alumises pooles</string>
+    <string name="gesture_trainer_zone_left_half">vasakus pooles</string>
+    <string name="gesture_trainer_zone_right_half">paremas pooles</string>
+    <string name="gesture_trainer_zone_top_left_quarter">ülemises vasakus veerandis</string>
+    <string name="gesture_trainer_zone_top_right_quarter">ülemises paremas veerandis</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">alumises vasakus veerandis</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">alumises paremas veerandis</string>
+    <string name="gesture_trainer_how_hold_start">Hoidke üht sõrme ekraanil servadest eemal ja paigal. Vähemalt <xliff:g id="ms">%1$d</xliff:g> ms pärast, kui see on endiselt ekraanil, tehke ülejäänud liigutus teiste sõrmedega.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Hoidke üht sõrme ekraani <xliff:g id="zone">%1$s</xliff:g>, servadest eemal ja paigal. Vähemalt <xliff:g id="ms">%2$d</xliff:g> ms pärast, kui see on endiselt ekraanil, tehke ülejäänud liigutus teiste sõrmedega.</string>
+    <string name="gesture_trainer_how_hold_end">Tõstke hoitud sõrm viimasena.</string>
+    <string name="gesture_trainer_how_hold_swipe">Libistage <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="direction">%2$s</xliff:g> sirgjooneliselt vähemalt <xliff:g id="mm">%3$d</xliff:g> mm, seejärel tõstke sõrmed.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Libistage <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="first">%2$s</xliff:g> umbes 2 cm, seejärel minge tõstmata otse tagasi <xliff:g id="second">%3$s</xliff:g> umbes 2 cm ja tõstke sõrmed.</string>
+    <string name="gesture_trainer_how_hold_edge">Alustage ühe sõrmega <xliff:g id="edge">%1$s</xliff:g>, servast kuni <xliff:g id="edge_width">%2$d</xliff:g> mm kaugusel, ja libistage <xliff:g id="direction">%3$s</xliff:g> ekraanile vähemalt <xliff:g id="mm">%4$d</xliff:g> mm, seejärel tõstke sõrm.</string>
+    <string name="gesture_trainer_how_hold_along">Alustage ühe sõrmega <xliff:g id="edge">%1$s</xliff:g>, servast kuni <xliff:g id="edge_width">%2$d</xliff:g> mm kaugusel, ja libistage <xliff:g id="direction">%3$s</xliff:g> mööda serva vähemalt <xliff:g id="mm">%4$d</xliff:g> mm, seejärel tõstke sõrm.</string>
+    <string name="gesture_trainer_how_hold_corner">Puudutage <xliff:g id="taps">%1$s</xliff:g> ühe sõrmega ekraani <xliff:g id="corner">%2$s</xliff:g> nurka, mõlemast servast kuni <xliff:g id="size">%3$d</xliff:g> mm kaugusel, ja tõstke sõrm kiiresti.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Teised sõrmed puudutasid ekraani <xliff:g id="ms">%1$d</xliff:g> ms pärast hoitud sõrme, aga hoitud sõrm peab enne olema ekraanil vähemalt <xliff:g id="limit">%2$d</xliff:g> ms.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Asetage esimene sõrm ekraanile ja oodake hetk, enne kui teised sõrmed ekraani puudutavad.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Hoitud sõrm tõsteti enne, kui teised sõrmed liigutuse lõpetasid.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Hoidke esimest sõrme ekraanil, kuni teised sõrmed on kogu liigutuse teinud ja tõstetud.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Sõrmi peale hoitud sõrme: <xliff:g id="fingers">%1$d</xliff:g>, mitte <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Hoitud sõrm oli ekraani <xliff:g id="zone">%1$s</xliff:g>, aga selles harjutuses hoitakse seda <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Asetage hoitud sõrm harjutuses nimetatud poole või veerandi sisse, ekraani keskosast eemale.</string>
+    <string name="gesture_trainer_measure_hold_first">hoitud sõrm ekraanil <xliff:g id="ms">%1$d</xliff:g> ms enne teisi</string>
 </resources>

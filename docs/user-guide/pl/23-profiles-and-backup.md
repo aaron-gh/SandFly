@@ -11,7 +11,7 @@ Profil przechowuje tylko te ustawienia, które w nim zmienisz. Wszystkie pozosta
 Profilu możesz używać na dwa sposoby.
 
 - **Włącz profil ręcznie** włącza profil we wszystkich aplikacjach aż do jego wyłączenia. W ten sposób można używać tylko jednego profilu naraz. Zobacz [](#profiles-use).
-- Opcje **Używaj automatycznie** i **Aplikacje** pozwalają włączyć profil podczas przeglądania treści internetowych, czytania ciągłego lub edycji tekstu, a także po otwarciu wybranej aplikacji lub klawiatury. Zobacz [](#profiles-automatic).
+- Opcje **Używaj automatycznie** i **Aplikacje** pozwalają włączyć profil podczas przeglądania treści internetowych, czytania ciągłego, edycji tekstu lub w trybie zaznaczania, a także po otwarciu wybranej aplikacji lub klawiatury. Zobacz [](#profiles-automatic).
 
 Profil może zawierać ustawienia główne SandFly oraz ustawienia klawiatury brajlowskiej i monitora brajlowskiego. Możesz w nim zapisać także gesty, skróty klawiszowe, profile gestów i wybór aktywnego profilu gestów. Poza profilem pozostają klucze API, licencja SandFly Pro, czas ostatniego sprawdzenia dostępności aktualizacji, zainstalowane skrypty i ich ustawienia oraz szkice tematów dźwiękowych. Profil nie przechowuje też informacji związanych z konkretnym telefonem, na przykład o wyświetlonych samouczkach i oknach dialogowych.
 
@@ -65,9 +65,10 @@ SandFly odczytuje nazwę wybranego profilu, np. „Profil Czytanie”, albo komu
 
 Na ekranie wybranego profilu możesz ustawić, kiedy ma się włączać.
 
-- **Używaj automatycznie** > **Treści internetowe** stosuje profil, gdy fokus znajduje się w treści internetowej.
-- **Używaj automatycznie** > **Czytanie ciągłe** stosuje profil podczas czytania ciągłego, na przykład po uruchomieniu polecenia czytania od góry.
-- **Używaj automatycznie** > **Edytowanie tekstu** stosuje profil, gdy fokus jest w polu edycji albo na klawiaturze służącej do wpisywania tekstu w tym polu.
+- **Używaj automatycznie** > **Przy fokusie w treściach internetowych** stosuje profil, gdy fokus znajduje się w treści internetowej.
+- **Używaj automatycznie** > **Podczas czytania ciągłego** stosuje profil podczas czytania ciągłego, na przykład po uruchomieniu polecenia czytania od góry.
+- **Używaj automatycznie** > **Podczas edycji tekstu** stosuje profil, gdy fokus jest w polu edycji albo na klawiaturze służącej do wpisywania tekstu w tym polu.
+- **Używaj automatycznie** > **Tryb zaznaczania tekstu** stosuje profil, gdy tryb zaznaczania jest włączony. Zobacz [](#typing-select-text).
 - **Aplikacje** > **Dodaj aplikację** stosuje profil, gdy wyświetlana jest wybrana aplikacja. Aby usunąć aplikację z listy, wybierz ją, a następnie wybierz **Usuń**.
 - **Klawiatury** > **Dodaj klawiaturę** stosuje profil, gdy wyświetlana jest wybrana klawiatura. Lista zawiera klawiatury włączone w ustawieniach Androida. Aby usunąć klawiaturę z listy, wybierz ją, a następnie wybierz **Usuń**.
 
@@ -88,7 +89,9 @@ Na ekranie profilu są także następujące opcje.
 
 ### Kopia zapasowa i przywracanie ustawień {#profiles-backup}
 
-Opcja **Kopia zapasowa i przywracanie** zapisuje wszystkie ustawienia i własną zawartość SandFly w pliku. Pozwala też zastąpić bieżące ustawienia i zawartość danymi z pliku, by na przykład tak samo skonfigurować drugi telefon. Opcje te są dostępne na telefonach.
+Opcja **Kopia zapasowa i przywracanie** zapisuje wszystkie ustawienia i własną zawartość SandFly w pliku. Pozwala też zastąpić bieżące ustawienia i zawartość danymi z pliku, by na przykład tak samo skonfigurować drugi telefon. **Eksportuj ustawienia**, **Importuj ustawienia** i **Eksportuj opis formatu plików elementów** nie są dostępne na zegarkach.
+
+W wersjach z SandFly Pro ekran **Kopia zapasowa i przywracanie** zawiera też **Synchronizacja ustawień**, która utrzymuje te same ustawienia na kilku urządzeniach. Zobacz [](#pro-sync).
 
 #### Eksportuj ustawienia {#profiles-export}
 
@@ -112,6 +115,9 @@ Poniższe dane pozostają na urządzeniu.
 - Czas ostatniego sprawdzenia dostępności aktualizacji.
 - Pobrane modele AI i rozpoznawania mowy, dzienniki oraz zgłoszenia problemów.
 - Szkice tematów dźwiękowych.
+- Zalogowanie konta SandFly.
+- Znaczniki miejsca. Zobacz [](#reading-place-markers-manage).
+- Klucz kanału NVDA Remote i certyfikaty serwerów przekazujących zaufane na tym telefonie. Zobacz [](#nvda-remote-settings).
 
 #### Importuj ustawienia {#profiles-import}
 
@@ -135,6 +141,7 @@ Na każdym z poniższych ekranów znajdziesz opcje **Eksportuj do pliku** i **Im
 | Elementy | Ekran |
 | --- | --- |
 | Makra | **Makra** |
+| Gesty | **Gesty** (eksportuje używany układ gestów jako profil gestów) |
 | Profile gestów | **Gesty** > **Profile gestów** |
 | Gesty w aplikacjach | **Gesty** > **Gesty w aplikacjach** |
 | Skróty klawiszowe w aplikacjach | **Skróty klawiszowe** > **Skróty klawiszowe w aplikacjach** |
@@ -146,7 +153,7 @@ Na każdym z poniższych ekranów znajdziesz opcje **Eksportuj do pliku** i **Im
 | Własne znaki brajlowskie | **Brajl** > **Klawiatura brajlowska** > **Własne znaki brajlowskie** |
 | Własne polecenia głosowe | **Polecenia głosowe** |
 
-Pliki pojedynczych elementów są dostępne na telefonach.
+Pliki pojedynczych elementów nie są dostępne na zegarkach.
 
 #### Eksportuj elementy do pliku {#profiles-item-export}
 
@@ -162,9 +169,28 @@ Na ekranie listy **Eksportuj do pliku** zapisuje wszystkie pozycje. Na ekranie p
 2. Wybierz **Importuj z pliku**.
 3. Wybierz plik z elementami.
 
-SandFly wczytuje wszystkie elementy zawarte w pliku bez względu na to, z którego ekranu uruchomisz import. Następnie podaje wynik, np. „Zaimportowano: 2 makra, 1 profil gestów”. Element zastępuje istniejącą pozycję tego samego rodzaju i o tej samej nazwie, bez względu na wielkość liter. Pozostałe pozycje zostają. Wpisy słownika zastępują wpisy wyszukujące ten sam tekst w tej samej aplikacji. Własne znaki brajlowskie zastępują pozycje o tym samym tekście w tej samej tablicy brajlowskiej. Własne polecenia głosowe zastępują polecenia o tym samym wyrażeniu. Zaimportowane mapy klawiszy są zawsze zapisywane jako mapy niestandardowe.
+SandFly wczytuje wszystkie elementy zawarte w pliku bez względu na to, z którego ekranu uruchomisz import, z wyjątkiem ekranu **Gesty**, gdzie profil gestów zmienia gesty używanego układu. Zobacz [](#gestures-files). Następnie podaje wynik, np. „Zaimportowano: 2 makra, 1 profil gestów”. Element zastępuje istniejącą pozycję tego samego rodzaju i o tej samej nazwie, bez względu na wielkość liter. Pozostałe pozycje zostają. Wpisy słownika zastępują wpisy wyszukujące ten sam tekst w tej samej aplikacji. Własne znaki brajlowskie zastępują pozycje o tym samym tekście w tej samej tablicy brajlowskiej. Własne polecenia głosowe zastępują polecenia o tym samym wyrażeniu. Zaimportowane mapy klawiszy są zawsze zapisywane jako mapy niestandardowe.
 
 Po imporcie SandFly wymienia pominięte pozycje, na przykład nierozpoznane polecenia, gesty, klawisze, ustawienia i odrzucone wyrażenia regularne. Jeśli wybierzesz pełną kopię, usłyszysz „To jest plik ustawień. Zaimportuj go przez Kopia zapasowa i przywracanie > Importuj ustawienia”.
+
+#### Udostępniaj elementy w katalogu SandFly {#profiles-item-directory}
+
+Makra, profile gestów, mapy klawiszy oraz gesty i skróty klawiszowe aplikacji możesz opublikować w katalogu SandFly, gdzie inni użytkownicy SandFly mogą je znaleźć i zainstalować. Publikowanie wymaga konta SandFly. Zobacz [](#sandfly-account).
+
+Żeby opublikować element, wykonaj te kroki.
+
+1. Otwórz jego ekran: makro, profil gestów, aplikację w **Gesty w aplikacjach** lub **Skróty klawiszowe w aplikacjach** albo **Skróty klawiszowe** z używaną mapą klawiszy.
+2. Wybierz **Opublikuj w katalogu SandFly**.
+3. Wpisz **Opis** lub zostaw pole puste i wybierz **OK**.
+4. Przeczytaj informację o prawie do rozpowszechniania i wybierz **Zgadzam się i publikuję**.
+
+Publikacja zawiera makra uruchamiane przez element i makra uruchamiane przez te makra. Publikacje każdego konta są rozpoznawane po rodzaju i nazwie, a publikacje aplikacji po jej pakiecie. Ponowne opublikowanie tej samej nazwy lub aplikacji tworzy następną wersję publikacji, numerowaną 1, 2 i tak dalej. Publikacja identyczna z ostatnią wersją jest odrzucana. Inne osoby mogą publikować elementy o tych samych nazwach. Każdy z nich jest osobnym elementem.
+
+Żeby zainstalować element, wybierz **Katalog SandFly** na ekranie **Makra**, **Profile gestów**, **Gesty w aplikacjach** lub **Skróty klawiszowe w aplikacjach** albo w sekcji **Mapa klawiszy** na ekranie **Skróty klawiszowe**. Na ekranie aplikacji **Katalog SandFly** pokazuje publikacje dla tej aplikacji. Wybierz element, a potem **Zainstaluj**, **Recenzje** lub **Zgłoś**. Instalacja importuje element i jego makra tak samo jak **Importuj z pliku**. Jeśli zastępuje elementy o tych samych nazwach na tym telefonie, SandFly najpierw je wymienia i prosi o potwierdzenie. Wybierz **Zastąp**, żeby zainstalować.
+
+Elementy zainstalowane z katalogu i elementy, które opublikowałeś, pokazują na liście swoją wersję. Gdy zostanie opublikowana nowsza wersja, element pojawia się w sekcji **Aktualizacje** na początku listy. Wybierz go i wybierz **Zainstaluj**, żeby go zaktualizować. Zainstalowane elementy nie są aktualizowane automatycznie.
+
+**Szukaj**, **Kategoria**, **Sortuj według**, **Pokaż więcej**, **Konto SandFly**, **Twoje publikacje** i **Powiadomienia o recenzjach** działają tak samo jak w przypadku skryptów. Zobacz [](#scripts-directory). O recenzjach przeczytasz w [](#scripts-directory-reviews).
 
 #### Przygotuj własny plik z elementami {#profiles-item-reference}
 

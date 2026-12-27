@@ -20,4 +20,5 @@
     <string name="update_ready_title">SandFly-opdatering downloadet</string>
     <string name="update_ready_text">Tryk for at installere.</string>
     <string name="update_download_failed">Opdateringen kunne ikke downloades</string>
+    <string name="title_pref_auto_install_updates">Installer opdateringer automatisk</string>
 </resources>

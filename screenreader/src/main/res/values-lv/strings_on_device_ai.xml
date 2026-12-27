@@ -74,4 +74,6 @@
     <string name="summary_pref_on_device_ai_ignore_memory_limits">Ļauj izvēlēties modeli, kuram nepieciešams vairāk atmiņas nekā šim tālrunim, un ielādē to, nepārbaudot brīvas atmiņas pieejamību, lai pārbaudītu, kas notiek, kad Android to aptur.</string>
     <string name="on_device_ai_not_enough_memory">Nepietiek brīvas atmiņas modelim %1$s. Aizveriet dažas lietotnes vai izvēlieties mazāku modeli iestatījumos “Ierīces AI”.</string>
     <string name="on_device_ai_stopped">%1$s apstājās, iespējams, tāpēc, ka tālrunim pietrūka atmiņas. Izvēlieties mazāku modeli iestatījumos “Ierīces AI”.</string>
+    <string name="on_device_ai_timed_out">%1$s atbildēja pārāk ilgi. Mēģiniet vēlreiz vai iestatiet ilgāku Atbilžu laika ierobežojumu Ierīces AI iestatījumos.</string>
+    <string name="on_device_ai_still_stopping">Ierīces modelis joprojām aptur iepriekšējo atbildi. Pēc brīža mēģiniet vēlreiz.</string>
 </resources>

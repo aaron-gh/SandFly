@@ -431,4 +431,5 @@
     <string name="notification_stream_notification">Hlasitosť upozornení</string>
     <string name="notification_stream_alarm">Hlasitosť budíka</string>
     <string name="notification_history_tile_label">História upozornení</string>
+    <string name="notification_summary_lock_screen_title">Čítať upozornenia na uzamknutej obrazovke po zapnutí obrazovky</string>
 </resources>

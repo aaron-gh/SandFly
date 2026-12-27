@@ -2,12 +2,13 @@
 
 W ustawieniach SandFly otwórz **Pomoc i opinie**, aby uzyskać dostęp do tych opcji.
 
-- **Podręcznik użytkownika** otwiera ten poradnik. Zobacz [](#getting-started-user-guide).
+- **Podręcznik użytkownika** otwiera ten poradnik. Opcja nie jest widoczna na zegarkach. Zobacz [](#getting-started-user-guide).
 - **Samouczek SandFly** uruchamia interaktywny samouczek. Zobacz [](#help-tutorial).
 - **Ćwiczenie gestów** otwiera lekcję poświęconą gestom. Zobacz [](#help-tutorial).
 - **Ćwiczenie klawiatury** włącza ćwiczenie klawiatury. SandFly odczytuje każdy naciśnięty klawisz i jego polecenie, ale niczego nie wykonuje. Opcja jest dostępna, gdy SandFly jest włączony, i nie jest widoczna na zegarkach. Zobacz [](#keyboards-practice).
 - **Trener gestów** zawiera ćwiczenia, które mierzą gesty i porównują je z limitami używanymi przez SandFly. Opcja nie jest widoczna na zegarkach i telewizorach. Zobacz [](#gestures-trainer).
 - **Prześlij opinię** pozwala zgłaszać problemy i sugestie autorowi SandFly oraz czytać odpowiedzi. Zobacz [](#help-feedback).
+- **Udostępnij dziennik** zapisuje dziennik SandFly jako plik tekstowy do wysłania przez inną aplikację. Opcja nie jest widoczna na zegarkach. Zobacz [](#help-share-log).
 - **Historia wersji** otwiera informacje o wszystkich wydaniach SandFly. Zobacz [](#help-version-history).
 - **Polityka prywatności** otwiera zasady dotyczące prywatności w SandFly. Zobacz [](#help-version-history).
 
@@ -60,11 +61,15 @@ Opcja **Dołącz informacje o urządzeniu** dodaje wersję Androida oraz nazwę 
 Opcja **Dołącz dziennik SandFly** dodaje ostatnie wpisy, które mogą pomóc autorowi znaleźć przyczynę problemu. Dziennik może zawierać tekst z ekranu. Trafiają do niego poniższe dane.
 
 - Dziennik zapisany w chwili otwarcia ekranu **Prześlij opinię**, gdy jest w nim jeszcze zgłaszany problem. W trybie podzielonego ekranu dziennik jest pobierany po wybraniu **Wyślij**, dzięki czemu najpierw możesz wywołać problem w drugiej aplikacji.
-- Ostatnie gesty rozpoznane przez SandFly.
+- Ostatnie gesty rozpoznane przez SandFly i ostatnie próby w trenerze gestów, z miejscem, w którym każdy palec dotknął ekranu i go opuścił, czasem dotyku i największą powierzchnią styku.
 - Ostatnia awaria, ostatnie wyłączenie SandFly oraz przypadki, w których aplikacja przez chwilę nie odpowiadała.
 - Lista włączonych usług ułatwień dostępu i ostatnie naciśnięcia przycisków głośności i klawisza Enter.
 - Ostatnie komunikaty, powiadomienia, wyskakujące komunikaty i nazwy okien wysłane przez aplikacje, z nazwą aplikacji i początkiem tekstu.
 - Miejsce, do którego przeszedł fokus po **Wstecz**, czas sprawdzania warunków **Pokazuj w czynnościach tylko, gdy** w makrach, informacje o tym, co odtwarza i nagrywa dźwięk, oraz wpisywanie z wyskakującego okna znaków alternatywnych Gboard.
+- Okna na ekranie przy każdym otwarciu **Prześlij opinię** z menu SandFly lub poleceniem, z liczbą elementów w oknach aplikacji, bez ich tekstu.
+- Zużycie baterii przez SandFly i sposób zakończenia ostatnich procesów SandFly.
+- Każde aktywowanie i przytrzymanie elementu z fokusem, przejścia po tekście za pomocą sterowania czytaniem, zmiany tekstu w polach edycji i mowę po nich, wpisywanie, klawisze naciśnięte w oknach skrótów klawiszowych, dotknięcia menu krawędzi, dotknięcia zakończone z opóźnieniem oraz działanie pól wyszukiwania w ustawieniach.
+- Mowę SandFly przy wyłączonym ekranie, powiadomienia o połączeniach przychodzących i komunikaty o rozmówcy oraz każde sprawdzenie, pobranie i instalację aktualizacji.
 - Dzienniki innych procesów SandFly, np. funkcji AI działających na urządzeniu.
 
 Żeby w dzienniku pozostał zapis problemu, otwórz **Prześlij opinię** zaraz po jego wystąpieniu, przed wykonaniem innych czynności.
@@ -77,7 +82,7 @@ Na ekranie **Skrzynka odbiorcza** znajdziesz wysłane zgłoszenia, stan każdego
 - **Zamknięte: zrealizowane**.
 - **Zamknięte: bez planów realizacji**.
 - **Zamknięte, duplikat**.
-- **Usunięto** oznacza, że zgłoszenia nie ma już na serwerze.
+- **Usunięte** oznacza, że zgłoszenia nie ma już na serwerze.
 
 Wybierz zgłoszenie, aby je otworzyć. Znajdziesz w nim sekcje **Stan**, **Twoje zgłoszenie** i **Wiadomości**. Przy każdej wiadomości, zarówno Twojej, jak i autora, podano nadawcę i czas wysłania. Aby odpowiedzieć, wykonaj dwa kroki.
 
@@ -92,6 +97,12 @@ Opcja **Usuń ze skrzynki odbiorczej** usuwa zgłoszenie z urządzenia i zatrzym
 
 Polecenie **Zgłoś odpowiedź AI** otwiera nowe zgłoszenie z ostatnim tekstem zwróconym przez model. Może to być opis obrazu lub ekranu, wynik rozpoznawania na żywo albo wynik zadania agenta. Skorzystaj z niego, jeśli odpowiedź jest błędna lub obraźliwa. SandFly zachowuje tylko ostatnią odpowiedź, do chwili zakończenia działania. Jeśli funkcja AI jeszcze nie zwróciła odpowiedzi, SandFly odczyta odpowiedni komunikat. Przypiszesz to polecenie do gestu lub klawisza na ekranie **Polecenia**. Zobacz [](#commands) i [](#descriptions).
 
+### Udostępnij dziennik {#help-share-log}
+
+**Pomoc i opinie** > **Udostępnij dziennik** zapisuje do pliku tekstowego dziennik, który **Dołącz dziennik SandFly** dodaje do zgłoszenia, i otwiera z nim arkusz udostępniania Androida. Użyj go, żeby wysłać dziennik komuś innemu niż autor SandFly, na przykład autorowi skryptu, przez komunikator lub pocztę e-mail. Plik zaczyna się od wersji i numeru kompilacji SandFly, wersji Androida i nazwy urządzenia.
+
+Dziennik jest odczytywany po wybraniu **Udostępnij dziennik**, a SandFly w tym czasie mówi „Przygotowywanie dziennika”. Za pierwszym razem okno dialogowe informuje, że dziennik może zawierać tekst z ekranu i wpisany tekst. Wybierz **Udostępnij**, żeby kontynuować. SandFly zachowuje tylko najnowszy plik dziennika.
+
 ### Historia wersji i polityka prywatności {#help-version-history}
 
 **Historia wersji** otwiera w przeglądarce [stronę wydań SandFly](https://github.com/aaron-gh/SandFly/releases) z opisem zmian w każdym wydaniu. **Polityka prywatności** otwiera [politykę prywatności SandFly](https://sandfly.dev/privacy). Na zegarku bez przeglądarki SandFly wyświetla sam adres.
@@ -103,7 +114,7 @@ Na ekranie **Ustawienia programisty** znajdziesz opcje przydatne przy diagnozowa
 - **Kod wersji** pokazuje wersję SandFly i jej kod. Na Androidzie 11 i starszym wersja jest widoczna pod tytułem tego ekranu.
 - **Tryb diagnostyczny** jest domyślnie wyłączony. Po jego włączeniu stuknięcie czterema palcami zapisuje zawartość ekranu do dziennika systemowego. Opcje **Pokazuj odpowiedzi głosowe na ekranie**, **Powtórz rozpoznaną mowę**, **Włącz debugowanie drzewa węzłów** i **Włączyć nakładkę rejestrowania debugowania?** działają wtedy tak, jak po włączeniu. Zmiana tych opcji i ustawienia **Poziom rejestrowania** jest w tym czasie niedostępna. Włączenie trybu wymaga potwierdzenia.
 - **Pokazuj odpowiedzi głosowe na ekranie** wyświetla odczytywany tekst. Domyślnie opcja jest wyłączona.
-- **Rozpoznawaj gesty w SandFly** jest domyślnie włączone. Przy tym ustawieniu gesty rozpoznaje SandFly, a po jego wyłączeniu rozpoznawanie gestów przejmuje Android. Wiele funkcji SandFly związanych z gestami wymaga tej opcji. Po zmianie ustawienia wyłącz i ponownie włącz SandFly. Na telewizorze ta opcja jest niedostępna.
+- **Rozpoznawaj gesty w SandFly** jest domyślnie włączone. Przy tym ustawieniu gesty rozpoznaje SandFly, a po jego wyłączeniu rozpoznawanie gestów przejmuje Android. Wiele funkcji SandFly związanych z gestami wymaga tej opcji. Po zmianie ustawienia wyłącz i ponownie włącz SandFly. Wymaga Androida 13 lub nowszego. Na telewizorze ta opcja jest niedostępna.
 - **Ignoruj limity pamięci RAM dla AI na urządzeniu** pokazuje wszystkie modele AI działające lokalnie, również te, które potrzebują więcej pamięci niż ma urządzenie. Wybrany model uruchamia się wtedy bez sprawdzania wolnej pamięci. Domyślnie opcja jest wyłączona. Zobacz [](#descriptions).
 - **Powtórz rozpoznaną mowę** odczytuje tekst rozpoznany z polecenia głosowego. Domyślnie opcja jest wyłączona. Zobacz [](#voice-commands).
 - **Włącz statystyki wydajności** zbiera pomiary czasu, które polecenie **Drukuj statystyki wydajności** zapisuje do dziennika systemowego. Zbieranie statystyk zużywa więcej pamięci i energii. Domyślnie opcja jest wyłączona, a włączenie wymaga potwierdzenia.
@@ -112,5 +123,6 @@ Na ekranie **Ustawienia programisty** znajdziesz opcje przydatne przy diagnozowa
 - **Włączyć nakładkę rejestrowania debugowania?** wyświetla dziennik SandFly na ekranie. Domyślnie opcja jest wyłączona.
 - **Poziom rejestrowania** określa ilość informacji zapisywanych do dziennika systemowego. Zakres sięga od **Brak** po rejestrowanie szczegółowe. Domyślna wartość to **Błąd**. Włączenie rejestrowania szczegółowego wymaga potwierdzenia, ponieważ w dzienniku mogą się znaleźć dane osobowe.
 - **Filtruj rejestrowanie zdarzeń ułatwiania dostępu** pozwala wybrać rodzaje zdarzeń dostępności zapisywane w dzienniku systemowym.
+- **Skompiluj z profilem ART** kompiluje SandFly z jego profilem ART (Android Runtime) i mówi „Skompilowano z profilem ART” lub „Nie udało się skompilować z profilem ART”. SandFly robi to też raz dla każdej nowej kompilacji. Opcja jest widoczna tylko z Shizuku lub rootem. Zobacz [](#updates-shizuku).
 
 Polecenia do sprawdzania pojedynczych elementów oraz kopiowania ich szczegółów lub całego drzewa ekranu znajdziesz w [](#scripts).

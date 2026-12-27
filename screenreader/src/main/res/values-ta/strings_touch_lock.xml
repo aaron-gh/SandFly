@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">எதுவுமில்லை</string>
     <string name="value_locked_touch_sound">ஒலி</string>
     <string name="value_locked_touch_vibration">அதிர்வு</string>
+    <string name="value_lock_touch_proximity_in_call">அழைப்பின்போது அருகாமை சென்சார் மறைக்கப்பட்டிருக்கும்போது</string>
 </resources>

@@ -187,4 +187,5 @@
     <string name="script_permission_files">Ler, cambiar e eliminar ficheiros no almacenamento compartido</string>
     <string name="script_files_access">Este script necesita «Acceso a todos os ficheiros» para SandFly.</string>
     <string name="script_files_access_java">Os scripts que executan código Java tamén obteñen este acceso: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">Propiedades</string>
 </resources>

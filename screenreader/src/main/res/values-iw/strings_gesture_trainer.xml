@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">שפשופים</string>
     <string name="gesture_trainer_try_gesture">ניסיון התנועה</string>
     <string name="gesture_trainer_advice_tap_hold">האצבעות מורמות מוקדם מדי בלחיצה האחרונה. ערך קצר יותר בהגדרה <xliff:g id="setting">%1$s</xliff:g> מאפשר החזקה קצרה יותר.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">האצבעות הקישו בשני חצאי המסך.</string>
+    <string name="gesture_trainer_group_hold_zones">החזקה בחצי או ברבע, ואז תנועה</string>
+    <string name="gesture_trainer_zone_top_half">החצי העליון</string>
+    <string name="gesture_trainer_zone_bottom_half">החצי התחתון</string>
+    <string name="gesture_trainer_zone_left_half">החצי השמאלי</string>
+    <string name="gesture_trainer_zone_right_half">החצי הימני</string>
+    <string name="gesture_trainer_zone_top_left_quarter">הרבע השמאלי העליון</string>
+    <string name="gesture_trainer_zone_top_right_quarter">הרבע הימני העליון</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">הרבע השמאלי התחתון</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">הרבע הימני התחתון</string>
+    <string name="gesture_trainer_how_hold_start">החזק אצבע אחת על המסך, הרחק מהקצוות, ואל תזיז אותה. אחרי <xliff:g id="ms">%1$d</xliff:g> ms לפחות, כשהיא עדיין על המסך, בצע את שאר התנועה באצבעות אחרות.</string>
+    <string name="gesture_trainer_how_hold_start_zone">החזק אצבע אחת על <xliff:g id="zone">%1$s</xliff:g> של המסך, הרחק מהקצוות, ואל תזיז אותה. אחרי <xliff:g id="ms">%2$d</xliff:g> ms לפחות, כשהיא עדיין על המסך, בצע את שאר התנועה באצבעות אחרות.</string>
+    <string name="gesture_trainer_how_hold_end">הרם את האצבע המוחזקת אחרונה.</string>
+    <string name="gesture_trainer_how_hold_swipe">החלק עם <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="direction">%2$s</xliff:g> בקו ישר לאורך <xliff:g id="mm">%3$d</xliff:g> מ״מ לפחות, ואז הרם.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">החלק עם <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="first">%2$s</xliff:g> לאורך 2 ס״מ בערך, ואז בלי להרים חזור ישר <xliff:g id="second">%3$s</xliff:g> לאורך 2 ס״מ בערך, והרם.</string>
+    <string name="gesture_trainer_how_hold_edge">התחל באצבע אחת לכל היותר <xliff:g id="edge_width">%2$d</xliff:g> מ״מ מ<xliff:g id="edge">%1$s</xliff:g> והחלק <xliff:g id="direction">%3$s</xliff:g> לתוך המסך לאורך <xliff:g id="mm">%4$d</xliff:g> מ״מ לפחות, ואז הרם.</string>
+    <string name="gesture_trainer_how_hold_along">התחל באצבע אחת לכל היותר <xliff:g id="edge_width">%2$d</xliff:g> מ״מ מ<xliff:g id="edge">%1$s</xliff:g> והחלק <xliff:g id="direction">%3$s</xliff:g> לאורכו לאורך <xliff:g id="mm">%4$d</xliff:g> מ״מ לפחות, ואז הרם.</string>
+    <string name="gesture_trainer_how_hold_corner">הקש <xliff:g id="taps">%1$s</xliff:g> באצבע אחת בפינה <xliff:g id="corner">%2$s</xliff:g> של המסך, לא יותר מ-<xliff:g id="size">%3$d</xliff:g> מ״מ משני הקצוות, והרם במהירות.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">האצבעות האחרות נגעו במסך <xliff:g id="ms">%1$d</xliff:g> ms אחרי האצבע המוחזקת, והאצבע המוחזקת צריכה להיות על המסך לפחות <xliff:g id="limit">%2$d</xliff:g> ms לפני כן.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">הנח את האצבע הראשונה וחכה רגע לפני שהאצבעות האחרות נוגעות במסך.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">האצבע המוחזקת הורמה לפני שהאצבעות האחרות סיימו את התנועה.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">השאר את האצבע הראשונה על המסך עד שהאצבעות האחרות מבצעות את כל התנועה ומורמות.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">אצבעות מלבד האצבע המוחזקת: <xliff:g id="fingers">%1$d</xliff:g> במקום <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">האצבע המוחזקת הייתה על <xliff:g id="zone">%1$s</xliff:g>, ובתרגיל הזה היא מוחזקת על <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">הנח את האצבע המוחזקת עמוק בתוך החצי או הרבע שהתרגיל מציין, הרחק ממרכז המסך.</string>
+    <string name="gesture_trainer_measure_hold_first">האצבע המוחזקת על המסך <xliff:g id="ms">%1$d</xliff:g> ms לפני האחרות</string>
 </resources>

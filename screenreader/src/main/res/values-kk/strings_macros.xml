@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">Экрандағы тізім</string>
     <string name="macro_insert_value">Мәнді кірістіру</string>
     <string name="macro_value_clipboard">Алмасу буфері</string>
+    <string name="macro_do_ask_ai">AI-дан сұрау</string>
+    <string name="macro_add_folder">Қалта қосу</string>
+    <string name="macro_folders">Қалталар</string>
+    <string name="macro_folder">Қалта</string>
+    <string name="macro_no_folder">Қалтасыз</string>
+    <string name="macro_delete_folder">Қалтаны жою</string>
+    <string name="macro_folder_menu_show_as">Мәзірді көрсету түрі</string>
+    <string name="macro_delete_folder_confirm"><xliff:g id="name" example="Messages">%1$s</xliff:g> қалтасы жойылсын ба? Оның макростары қалтадан шығарылады.</string>
+    <string name="macro_silent_stop">«Табылмады» не «Уақыт бітті» кезінде үнсіз тоқтату</string>
+    <string name="macro_folders_full">Қосылмады: <xliff:g id="count" example="1000">%1$d</xliff:g> қалта бар</string>
+    <string name="macro_folder_command">Макрос қалтасы: <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Макрос қалтасы: <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Аудио құрылғы қосылғанда орындау</string>
+    <string name="macro_on_disconnect">Аудио құрылғы ажыратылғанда орындау</string>
+    <string name="macro_value_audio">Қосылған аудио құрылғылар</string>
 </resources>

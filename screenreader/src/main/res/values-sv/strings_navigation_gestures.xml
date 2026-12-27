@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Nästa rubrik 5</string>
   <string name="shortcut_previous_heading_6">Föregående rubrik 6</string>
   <string name="shortcut_next_heading_6">Nästa rubrik 6</string>
+    <string name="shortcut_text_start">Början av texten</string>
+    <string name="shortcut_text_end">Slutet av texten</string>
 </resources>

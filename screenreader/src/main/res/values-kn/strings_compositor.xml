@@ -54,6 +54,14 @@
   <string name="value_pager_page">ಪುಟ</string>
   <string name="value_progress_bar">ಪ್ರಗತಿ ಪಟ್ಟಿ</string>
   <string name="value_webview">ವೆಬ್‌ವೀಕ್ಷಣೆ</string>
+  <string name="value_main_content">ಮುಖ್ಯ ವಿಭಾಗ</string>
+  <string name="value_navigation">ನ್ಯಾವಿಗೇಶನ್</string>
+  <string name="value_search">ಹುಡುಕಾಟ</string>
+  <string name="value_form">ಫಾರ್ಮ್</string>
+  <string name="value_banner">ಬ್ಯಾನರ್</string>
+  <string name="value_content_information">ವಿಷಯದ ಮಾಹಿತಿ</string>
+  <string name="value_complementary">ಪೂರಕ ವಿಷಯ</string>
+  <string name="value_article">ಲೇಖನ</string>
   <string name="value_password">ಪಾಸ್‌ವರ್ಡ್</string>
   <string name="value_sliding_drawer_opened">ಸ್ಲೈಡಿಂಗ್ ಡ್ರಾಯರ್ ತೆರೆಯಲಾಗಿದೆ</string>
   <string name="value_options_menu_open">ಆಯ್ಕೆಗಳು</string>

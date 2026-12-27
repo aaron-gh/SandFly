@@ -35,15 +35,15 @@ Bạn cũng có thể ẩn và hiện màn hình bằng:
 
 Để hộp thoại không mở mỗi lần, tắt **Luôn hiển thị cảnh báo này** trong hộp thoại. Khi đó, SandFly chỉ đọc “Đã làm mờ màn hình”, không kèm hướng dẫn hiện màn hình.
 
-Khi có quyền **Sửa đổi các tùy chọn cài đặt hệ thống**, SandFly cũng đặt độ sáng màn hình ở mức tối thiểu trong khi màn hình bị ẩn, và đặt lại khi màn hình hiện. Lần đầu bạn ẩn màn hình mà chưa cấp quyền đó, SandFly mở màn hình Android để cấp quyền.
+Khi màn hình bị ẩn, SandFly đặt màn hình ở độ sáng thấp nhất.
 
-Lưu ý: Màn hình vẫn bị ẩn sau khi SandFly khởi động lại. Không thể ẩn màn hình khi điện thoại đang khoá. Trước Android 14, tính năng mô tả hình ảnh không có sẵn khi màn hình bị ẩn.
+Lưu ý: Màn hình vẫn bị ẩn sau khi SandFly khởi động lại, trừ khi SandFly bị tắt chưa đầy 10 giây sau khi ẩn màn hình: ở lần khởi động tiếp theo, SandFly tắt Ẩn màn hình và đọc “Ẩn màn hình đang tắt. SandFly đã bị tắt ngay sau khi màn hình bị ẩn.” Không thể ẩn màn hình khi điện thoại đang khoá. Trước Android 14, tính năng mô tả hình ảnh không có sẵn khi màn hình bị ẩn.
 
 Để đổi âm thanh khi ẩn và hiện màn hình, xem [](#sound). Để SandFly đọc “Đã làm mờ màn hình” khi màn hình bật, xem [](#verbosity).
 
 ### Giữ màn hình luôn bật {#display-keep-screen-on}
 
-Lệnh **Keep screen on or allow screen timeout**, trong nhóm lệnh **SandFly**, ngăn màn hình tắt sau thời gian chờ khoá màn hình của Android, và bật lại thời gian chờ. SandFly đọc “Screen kept on” hoặc “Screen timeout allowed”. Gán lệnh này cho một cử chỉ, phím tắt, lần nhấn phím âm lượng, Quick Tasks hoặc trình đơn SandFly; xem [](#commands).
+Lệnh **Giữ màn hình luôn bật hoặc cho phép thời gian chờ khoá màn hình**, trong nhóm lệnh **SandFly**, ngăn màn hình tắt sau thời gian chờ khoá màn hình của Android, và bật lại thời gian chờ. SandFly đọc “Đã giữ màn hình luôn bật” hoặc “Đã cho phép thời gian chờ khoá màn hình”. Gán lệnh này cho một cử chỉ, phím tắt, lần nhấn phím âm lượng, Quick Tasks hoặc trình đơn SandFly; xem [](#commands).
 
 Khi màn hình được giữ luôn bật, phím nguồn vẫn tắt màn hình. Trên màn hình khoá, màn hình hết thời gian chờ như bình thường; sau khi bạn mở khoá thiết bị, màn hình lại được giữ luôn bật cho đến khi bạn chạy lại lệnh, tạm dừng SandFly hoặc tắt SandFly. Không cần cấp quyền.
 
@@ -71,7 +71,7 @@ Các chế độ cài đặt này chỉ có trên điện thoại và máy tính
 
 Chế độ tổng quan của SandFly liệt kê các ứng dụng gần đây trong một cột hoặc lưới mà SandFly đọc theo thứ tự. Chế độ này mở thay cho chế độ tổng quan của hệ thống khi bạn bật **Tổng quan** > **Dùng chế độ tổng quan của SandFly**. Chế độ cài đặt này mặc định tắt.
 
-Chế độ tổng quan của SandFly cần Shizuku hoặc quyền root để đọc và mở các ứng dụng gần đây. Xem [](#updates). Khi không có Shizuku, chế độ tổng quan của hệ thống mở, và SandFly đọc “Shizuku không chạy” hoặc “Shizuku không cho phép SandFly”. Trên màn hình khoá, chế độ tổng quan của hệ thống mở.
+Khi có Shizuku hoặc quyền root, chế độ tổng quan của SandFly liệt kê các ứng dụng gần đây của hệ thống. Xem [](#updates). Khi không có, chế độ tổng quan liệt kê 20 ứng dụng gần nhất được đưa lên phía trước kể từ khi SandFly khởi động, và mở ứng dụng bạn chọn. Các ứng dụng không có biểu tượng trên màn hình chính không có trong danh sách này, và ứng dụng trong hồ sơ công việc mở trong hồ sơ cá nhân. SandFly giữ danh sách trên thiết bị, chỉ trong bộ nhớ, và xoá danh sách khi bạn tắt SandFly. Khi danh sách có ít hơn hai ứng dụng, chế độ tổng quan của hệ thống mở, và SandFly đọc “Shizuku không chạy” hoặc “Shizuku không cho phép SandFly”. Trên màn hình khoá, chế độ tổng quan của hệ thống mở.
 
 Các chế độ cài đặt khác trong **Tổng quan**:
 
@@ -92,15 +92,23 @@ Trong chế độ tổng quan:
 - **Đóng tất cả**, ở dưới cùng bên trái, đóng tất cả ứng dụng gần đây.
 - **Tổng quan hệ thống**, ở dưới cùng bên phải, mở chế độ tổng quan của hệ thống.
 
+**Đóng**, **Chia đôi màn hình**, phím Delete và **Đóng tất cả** cần Shizuku hoặc quyền root.
+
 Chạy lại lệnh **Tổng quan** trong khi chế độ tổng quan đang mở để chuyển sang ứng dụng trước đó. Lệnh **Tổng quan hệ thống** mở chế độ tổng quan của hệ thống ngay cả khi **Dùng chế độ tổng quan của SandFly** đang bật.
 
 #### Chuyển đổi giữa các ứng dụng gần đây {#display-switch-apps}
 
 Các lệnh này nằm trong **Thao tác trên hệ thống**, mặc định chưa được gán. Xem [](#commands).
 
-- **Ứng dụng trước đó**: chuyển sang ứng dụng dùng trước ứng dụng hiện tại. SandFly đọc “Không có ứng dụng trước đó” khi không có. Khi không có Shizuku, SandFly mở chế độ tổng quan của hệ thống và chuyển sang ứng dụng trước đó tại đó.
-- **Ứng dụng cũ hơn**: mở ứng dụng cũ hơn tiếp theo trong danh sách ứng dụng gần đây. Chạy lại lệnh để lùi thêm. SandFly đọc tên của từng ứng dụng, và đọc “Không có ứng dụng cũ hơn” ở cuối danh sách. Khi không có Shizuku, Ứng dụng cũ hơn hoạt động giống Ứng dụng trước đó.
-- **Ứng dụng mới hơn**: quay lại về phía ứng dụng gần đây nhất, sau **Ứng dụng cũ hơn**. SandFly đọc “Không có ứng dụng mới hơn” ở ứng dụng gần đây nhất. Ứng dụng mới hơn cần Shizuku.
+- **Ứng dụng trước đó**: mở ứng dụng dùng trước ứng dụng hiện tại. Chạy lại lệnh để lùi thêm. SandFly đọc tên của từng ứng dụng, và đọc “Không có ứng dụng trước đó” ở cuối danh sách.
+- **Ứng dụng tiếp theo**: tiến lên lại, sau **Ứng dụng trước đó**. SandFly đọc “Không có ứng dụng tiếp theo” ở ứng dụng gần đây nhất.
+- **Chuyển đến ứng dụng dùng gần nhất**: chuyển sang ứng dụng dùng trước ứng dụng hiện tại. Chạy lại lệnh để chuyển trở lại.
+
+Thứ tự các ứng dụng được giữ nguyên cho đến khi bạn chuyển đến màn hình chính hoặc mở một ứng dụng theo cách khác. Khi đó, ứng dụng ở phía trước trở thành ứng dụng gần đây nhất.
+
+Khi không có Shizuku hoặc quyền root, các lệnh dùng danh sách ứng dụng mô tả trong [](#display-overview). Khi danh sách đó không có ứng dụng trước đó, chẳng hạn như sau khi SandFly khởi động, **Ứng dụng trước đó** và **Chuyển đến ứng dụng dùng gần nhất** mở chế độ tổng quan của hệ thống và chuyển sang ứng dụng trước đó tại đó.
+
+**Ứng dụng trước đó** có tên **Ứng dụng cũ hơn** trong một số phiên bản, và **Ứng dụng tiếp theo** có tên **Ứng dụng mới hơn**. Cử chỉ, phím tắt và lệnh thoại dùng các tên này vẫn hoạt động.
 
 Khi **Dùng chế độ tổng quan của SandFly** đang bật và Shizuku đang chạy, Alt+Tab trên bàn phím vật lý chuyển đổi ứng dụng mà không mở cửa sổ:
 
@@ -109,6 +117,8 @@ Khi **Dùng chế độ tổng quan của SandFly** đang bật và Shizuku đan
 3. Nhả Alt để chuyển sang ứng dụng SandFly vừa đọc. Để ở lại ứng dụng hiện tại, nhấn Escape trước khi nhả Alt.
 
 Không dùng được Alt+Tab khi Alt là phím SandFly. Xem [](#keyboards).
+
+Các màn hình SandFly, chẳng hạn như phần cài đặt SandFly, rời khỏi danh sách ứng dụng gần đây khi bạn chuyển đến màn hình chính sau khi dùng một ứng dụng khác. Trên nhiều điện thoại, **Đóng tất cả** trong danh sách ứng dụng gần đây của hệ thống kết thúc mọi ứng dụng mà nút này đóng, việc này sẽ kết thúc SandFly cho đến khi Android khởi động lại SandFly. Màn hình SandFly là ứng dụng dùng gần nhất vẫn được giữ, cũng như các cửa sổ do tập lệnh mở và các màn hình chỉnh sửa văn bản, chẳng hạn như câu trả lời cho một thông báo. Không áp dụng trên đồng hồ và TV.
 
 #### Chia đôi màn hình {#display-split-screen}
 

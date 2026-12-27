@@ -100,4 +100,15 @@
     <string name="command_choose_quick_task">Alege gestul pentru Sarcini rapide</string>
     <string name="command_no_quick_tasks">Niciun gest pentru Sarcini rapide</string>
     <string name="command_remove_quick_task">Elimină din Sarcini rapide</string>
+    <string name="commands_category_item_swipes">Glisări pe element</string>
+    <string name="shortcut_add_macro_for_app">Adaugă o macrocomandă pentru această aplicație</string>
+    <string name="title_pref_item_gestures">Gesturi pe elemente</string>
+    <string name="title_pref_gesture_order">Ordinea gesturilor</string>
+    <string name="shortcut_item_gestures_for_item">Gesturi pentru acest element</string>
+    <string name="item_gestures_add_rule">Adaugă o regulă</string>
+    <string name="item_gestures_applies_when">Se aplică atunci când</string>
+    <string name="item_gestures_delete_rule">Șterge regula</string>
+    <string name="item_gestures_new_name">Regula <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">Afișează ca</string>
+    <string name="list_grid_columns_automatic">Automat</string>
 </resources>

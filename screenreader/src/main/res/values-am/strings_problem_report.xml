@@ -82,4 +82,10 @@
     <string name="report_notification_reply">ለ<xliff:g id="title" example="Focus skips a row">%1$s</xliff:g> የተሰጠ መልስ</string>
     <string name="report_notification_status"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>: <xliff:g id="status" example="Closed, completed">%2$s</xliff:g></string>
     <string name="title_pref_privacy_policy">የግላዊነት መመሪያ</string>
+    <string name="title_pref_share_log">ምዝግብ ማስታወሻ አጋራ</string>
+    <string name="share_log_note">ምዝግብ ማስታወሻው ከማያ ገጹ ላይ ያለ ጽሑፍ እና የተተየበ ጽሑፍ ሊይዝ ይችላል።</string>
+    <string name="share_log_preparing">ምዝግብ ማስታወሻ በማዘጋጀት ላይ</string>
+    <string name="share_log_failed">ምዝግብ ማስታወሻ አልተጋራም።</string>
+    <string name="problem_report_missing_title">ርዕስ ያስገቡ።</string>
+    <string name="problem_report_missing_description">መግለጫ ያስገቡ።</string>
 </resources>

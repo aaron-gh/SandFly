@@ -89,4 +89,578 @@
   <string name="color_purple">morea</string>
     <string name="granularity_sentence">Esaldiak</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g> emoji</string>
+    <string name="math_role">matematika</string>
+    <string name="math_squared">%1$s karratu</string>
+    <string name="math_cubed">%1$s kubo</string>
+    <string name="math_power">%1$s ber %2$s</string>
+    <string name="math_power_end">%1$s ber %2$s, berretzailearen amaiera</string>
+    <string name="math_sub">%1$s azpi %2$s</string>
+    <string name="math_sub_end">%1$s azpi %2$s, azpiindizearen amaiera</string>
+    <string name="math_prime">%1$s prima</string>
+    <string name="math_double_prime">%1$s bi prima</string>
+    <string name="math_triple_prime">%1$s hiru prima</string>
+    <string name="math_fraction_simple">%1$s zati %2$s</string>
+    <string name="math_fraction">zatikia %1$s zati %2$s, zatikiaren amaiera</string>
+    <string name="math_square_root_simple">erro karratua %1$s</string>
+    <string name="math_square_root">erro karratua %1$s, erroaren amaiera</string>
+    <string name="math_cube_root_simple">erro kubikoa %1$s</string>
+    <string name="math_cube_root">erro kubikoa %1$s, erroaren amaiera</string>
+    <string name="math_root">%1$s indizeko erroa %2$s, erroaren amaiera</string>
+    <string name="math_absolute_value_simple">balio absolutua %1$s</string>
+    <string name="math_absolute_value">balio absolutua %1$s, balio absolutuaren amaiera</string>
+    <string name="math_norm">norma %1$s, normaren amaiera</string>
+    <string name="math_floor">beheko zati osoa %1$s, beheko zati osoaren amaiera</string>
+    <string name="math_ceiling">goiko zati osoa %1$s, goiko zati osoaren amaiera</string>
+    <string name="math_from_to">%1$s, beheko muga %2$s, goiko muga %3$s</string>
+    <string name="math_lower_limit">%1$s, %2$s gainean</string>
+    <string name="math_upper_limit">%1$s, goiko muga %2$s</string>
+    <string name="math_limit_as">%1$s, %2$s denean</string>
+    <string name="math_approaches">hurbiltzen da</string>
+    <string name="math_bar">%1$s barra</string>
+    <string name="math_hat">%1$s txapela</string>
+    <string name="math_vector">%1$s bektorea</string>
+    <string name="math_dot_accent">%1$s puntu</string>
+    <string name="math_double_dot_accent">%1$s puntu bikoitz</string>
+    <string name="math_tilde">%1$s tilde</string>
+    <string name="math_underlined">%1$s azpimarratuta</string>
+    <string name="math_with_above">%1$s, gainean %2$s</string>
+    <string name="math_with_below">%1$s, azpian %2$s</string>
+    <string name="math_function_of">%1$s %2$s</string>
+    <string name="math_capital">%1$s larria</string>
+    <string name="math_negative">minus</string>
+    <string name="math_matrix">%1$d bider %2$d matrizea</string>
+    <string name="math_determinant">%1$d bider %2$d determinantea</string>
+    <string name="math_table">%1$d bider %2$d taula</string>
+    <string name="math_column_matrix">%1$d bider %2$d zutabe-matrizea</string>
+    <string name="math_row_matrix">%1$d bider %2$d errenkada-matrizea</string>
+    <plurals name="math_cases">
+        <item quantity="one">%d kasu</item>
+        <item quantity="other">%d kasu</item>
+    </plurals>
+    <string name="math_case">%1$d. kasua</string>
+    <string name="math_if">baldin eta</string>
+    <string name="math_row">%1$d. errenkada</string>
+    <string name="math_column">%1$d. zutabea</string>
+    <string name="math_open_paren">ireki parentesia</string>
+    <string name="math_close_paren">itxi parentesia</string>
+    <string name="math_open_bracket">ireki kortxetea</string>
+    <string name="math_close_bracket">itxi kortxetea</string>
+    <string name="math_open_brace">ireki giltza</string>
+    <string name="math_close_brace">itxi giltza</string>
+    <string name="math_open_angle">ireki angelu-parentesia</string>
+    <string name="math_close_angle">itxi angelu-parentesia</string>
+    <string name="math_empty">hutsik</string>
+    <string name="math_in">barruan: %1$s</string>
+    <string name="math_out_of">kanpoan: %1$s</string>
+    <string name="math_end">matematikaren amaiera</string>
+    <string name="math_start">matematikaren hasiera</string>
+    <string name="math_zoomed_in">guztiz handituta</string>
+    <string name="math_zoomed_out">guztiz txikituta</string>
+    <string name="math_numerator">zenbakitzailea</string>
+    <string name="math_denominator">izendatzailea</string>
+    <string name="math_base">oinarria</string>
+    <string name="math_exponent">berretzailea</string>
+    <string name="math_subscript">azpiindizea</string>
+    <string name="math_radicand">errokizuna</string>
+    <string name="math_index">indizea</string>
+    <string name="math_lower_limit_part">beheko muga</string>
+    <string name="math_upper_limit_part">goiko muga</string>
+    <string name="math_below">azpian</string>
+    <string name="math_above">gainean</string>
+    <string name="math_plus">gehi</string>
+    <string name="math_minus">ken</string>
+    <string name="math_times">bider</string>
+    <string name="math_divided_by">zati</string>
+    <string name="math_plus_or_minus">gehi edo ken</string>
+    <string name="math_minus_or_plus">ken edo gehi</string>
+    <string name="math_equals">berdin</string>
+    <string name="math_not_equal">ez da berdin</string>
+    <string name="math_less_than">txikiagoa</string>
+    <string name="math_greater_than">handiagoa</string>
+    <string name="math_less_or_equal">txikiagoa edo berdina</string>
+    <string name="math_greater_or_equal">handiagoa edo berdina</string>
+    <string name="math_approximately">gutxi gorabehera berdin</string>
+    <string name="math_identical">identikoa</string>
+    <string name="math_similar">antzekoa</string>
+    <string name="math_congruent">kongruentea</string>
+    <string name="math_proportional">proportzionala</string>
+    <string name="math_much_less">askoz txikiagoa</string>
+    <string name="math_much_greater">askoz handiagoa</string>
+    <string name="math_defined_as">honela definitzen da</string>
+    <string name="math_infinity">infinitu</string>
+    <string name="math_partial">partziala</string>
+    <string name="math_del">nabla</string>
+    <string name="math_element_of">elementua da</string>
+    <string name="math_not_element_of">ez da elementua</string>
+    <string name="math_contains">barne hartzen du</string>
+    <string name="math_subset">azpimultzoa</string>
+    <string name="math_subset_or_equal">azpimultzoa edo berdina</string>
+    <string name="math_superset">gainmultzoa</string>
+    <string name="math_superset_or_equal">gainmultzoa edo berdina</string>
+    <string name="math_union">bildura</string>
+    <string name="math_intersection">ebakidura</string>
+    <string name="math_set_minus">multzo-kendura</string>
+    <string name="math_empty_set">multzo hutsa</string>
+    <string name="math_for_all">guztietarako</string>
+    <string name="math_there_exists">existitzen da</string>
+    <string name="math_there_does_not_exist">ez da existitzen</string>
+    <string name="math_not">ez</string>
+    <string name="math_and">eta</string>
+    <string name="math_or">edo</string>
+    <string name="math_right_arrow">eskuinerako gezia</string>
+    <string name="math_left_arrow">ezkerrerako gezia</string>
+    <string name="math_left_right_arrow">ezker-eskuin gezia</string>
+    <string name="math_implies">inplikatzen du</string>
+    <string name="math_implied_by">honek inplikatzen du</string>
+    <string name="math_if_and_only_if">baldin eta soilik baldin</string>
+    <string name="math_maps_to">honetara eramaten du</string>
+    <string name="math_up_arrow">gorako gezia</string>
+    <string name="math_down_arrow">beherako gezia</string>
+    <string name="math_ellipsis">puntu puntu puntu</string>
+    <string name="math_vertical_ellipsis">puntu bertikalak</string>
+    <string name="math_diagonal_ellipsis">puntu diagonalak</string>
+    <string name="math_composed_with">konposatu</string>
+    <string name="math_degrees">gradu</string>
+    <string name="math_angle">angelua</string>
+    <string name="math_measured_angle">angelu neurtua</string>
+    <string name="math_perpendicular">perpendikularra</string>
+    <string name="math_parallel">paraleloa</string>
+    <string name="math_triangle">triangelua</string>
+    <string name="math_divides">zatitzen du</string>
+    <string name="math_therefore">beraz</string>
+    <string name="math_because">izan ere</string>
+    <string name="math_factorial">faktoriala</string>
+    <string name="math_percent">ehuneko</string>
+    <string name="math_direct_sum">batura zuzena</string>
+    <string name="math_tensor_product">tentsore-biderkadura</string>
+    <string name="math_slash">zati</string>
+    <string name="math_sum">batukaria</string>
+    <string name="math_product">biderkadura</string>
+    <string name="math_coproduct">kobiderkadura</string>
+    <string name="math_integral">integrala</string>
+    <string name="math_double_integral">integral bikoitza</string>
+    <string name="math_triple_integral">integral hirukoitza</string>
+    <string name="math_contour_integral">kurba itxiko integrala</string>
+    <string name="math_big_union">bildura</string>
+    <string name="math_big_intersection">ebakidura</string>
+    <string name="math_sine">sinua</string>
+    <string name="math_cosine">kosinua</string>
+    <string name="math_tangent">tangentea</string>
+    <string name="math_cotangent">kotangentea</string>
+    <string name="math_secant">sekantea</string>
+    <string name="math_cosecant">kosekantea</string>
+    <string name="math_arcsine">arku sinua</string>
+    <string name="math_arccosine">arku kosinua</string>
+    <string name="math_arctangent">arku tangentea</string>
+    <string name="math_hyperbolic_sine">sinu hiperbolikoa</string>
+    <string name="math_hyperbolic_cosine">kosinu hiperbolikoa</string>
+    <string name="math_hyperbolic_tangent">tangente hiperbolikoa</string>
+    <string name="math_hyperbolic_cotangent">kotangente hiperbolikoa</string>
+    <string name="math_log">logaritmoa</string>
+    <string name="math_natural_log">logaritmo nepertarra</string>
+    <string name="math_exponential">esponentziala</string>
+    <string name="math_limit">limitea</string>
+    <string name="math_limit_inferior">beheko limitea</string>
+    <string name="math_limit_superior">goiko limitea</string>
+    <string name="math_maximum">maximoa</string>
+    <string name="math_minimum">minimoa</string>
+    <string name="math_supremum">supremoa</string>
+    <string name="math_infimum">infimoa</string>
+    <string name="math_determinant_function">determinantea</string>
+    <string name="math_dimension">dimentsioa</string>
+    <string name="math_kernel">nukleoa</string>
+    <string name="math_degree_function">maila</string>
+    <string name="math_gcd">zatitzaile komunetan handiena</string>
+    <string name="math_argument">argumentua</string>
+    <string name="math_probability">probabilitatea</string>
+    <string name="math_modulo">modulu</string>
+    <string name="math_alpha">alfa</string>
+    <string name="math_beta">beta</string>
+    <string name="math_gamma">gamma</string>
+    <string name="math_delta">delta</string>
+    <string name="math_epsilon">epsilon</string>
+    <string name="math_zeta">zeta</string>
+    <string name="math_eta">eta</string>
+    <string name="math_theta">teta</string>
+    <string name="math_iota">iota</string>
+    <string name="math_kappa">kappa</string>
+    <string name="math_lambda">lambda</string>
+    <string name="math_mu">mu</string>
+    <string name="math_nu">nu</string>
+    <string name="math_xi">xi</string>
+    <string name="math_omicron">omikron</string>
+    <string name="math_pi">pi</string>
+    <string name="math_rho">ro</string>
+    <string name="math_sigma">sigma</string>
+    <string name="math_tau">tau</string>
+    <string name="math_upsilon">upsilon</string>
+    <string name="math_phi">fi</string>
+    <string name="math_chi">khi</string>
+    <string name="math_psi">psi</string>
+    <string name="math_omega">omega</string>
+    <string name="math_real_numbers">zenbaki errealak</string>
+    <string name="math_natural_numbers">zenbaki arruntak</string>
+    <string name="math_integers">zenbaki osoak</string>
+    <string name="math_rational_numbers">zenbaki arrazionalak</string>
+    <string name="math_complex_numbers">zenbaki konplexuak</string>
+    <string name="math_script_l">l kaligrafikoa</string>
+    <string name="math_h_bar">h barra</string>
+    <string name="math_aleph">alef</string>
+    <plurals name="math_unit_m">
+        <item quantity="one">metro</item>
+        <item quantity="other">metro</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="one">zentimetro</item>
+        <item quantity="other">zentimetro</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="one">milimetro</item>
+        <item quantity="other">milimetro</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="one">kilometro</item>
+        <item quantity="other">kilometro</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="one">mikrometro</item>
+        <item quantity="other">mikrometro</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="one">nanometro</item>
+        <item quantity="other">nanometro</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="one">segundo</item>
+        <item quantity="other">segundo</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="one">milisegundo</item>
+        <item quantity="other">milisegundo</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="one">mikrosegundo</item>
+        <item quantity="other">mikrosegundo</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="one">nanosegundo</item>
+        <item quantity="other">nanosegundo</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="one">minutu</item>
+        <item quantity="other">minutu</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="one">ordu</item>
+        <item quantity="other">ordu</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="one">gramo</item>
+        <item quantity="other">gramo</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="one">kilogramo</item>
+        <item quantity="other">kilogramo</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="one">miligramo</item>
+        <item quantity="other">miligramo</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="one">mikrogramo</item>
+        <item quantity="other">mikrogramo</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="one">newton</item>
+        <item quantity="other">newton</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="one">kilonewton</item>
+        <item quantity="other">kilonewton</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="one">joule</item>
+        <item quantity="other">joule</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="one">kilojoule</item>
+        <item quantity="other">kilojoule</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="one">megajoule</item>
+        <item quantity="other">megajoule</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="one">watt</item>
+        <item quantity="other">watt</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="one">kilowatt</item>
+        <item quantity="other">kilowatt</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="one">megawatt</item>
+        <item quantity="other">megawatt</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="one">pascal</item>
+        <item quantity="other">pascal</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="one">kilopascal</item>
+        <item quantity="other">kilopascal</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="one">hektopascal</item>
+        <item quantity="other">hektopascal</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="one">hertz</item>
+        <item quantity="other">hertz</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="one">kilohertz</item>
+        <item quantity="other">kilohertz</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="one">megahertz</item>
+        <item quantity="other">megahertz</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="one">gigahertz</item>
+        <item quantity="other">gigahertz</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="one">volt</item>
+        <item quantity="other">volt</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="one">milivolt</item>
+        <item quantity="other">milivolt</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="one">kilovolt</item>
+        <item quantity="other">kilovolt</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="one">ampere</item>
+        <item quantity="other">ampere</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="one">miliampere</item>
+        <item quantity="other">miliampere</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="one">ohm</item>
+        <item quantity="other">ohm</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="one">kiloohm</item>
+        <item quantity="other">kiloohm</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="one">megaohm</item>
+        <item quantity="other">megaohm</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="one">kelvin</item>
+        <item quantity="other">kelvin</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="one">Celsius gradu</item>
+        <item quantity="other">Celsius gradu</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="one">Fahrenheit gradu</item>
+        <item quantity="other">Fahrenheit gradu</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="one">mol</item>
+        <item quantity="other">mol</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="one">milimol</item>
+        <item quantity="other">milimol</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="one">litro</item>
+        <item quantity="other">litro</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="one">mililitro</item>
+        <item quantity="other">mililitro</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="one">elektronvolt</item>
+        <item quantity="other">elektronvolt</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="one">kiloelektronvolt</item>
+        <item quantity="other">kiloelektronvolt</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="one">megaelektronvolt</item>
+        <item quantity="other">megaelektronvolt</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="one">coulomb</item>
+        <item quantity="other">coulomb</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="one">tesla</item>
+        <item quantity="other">tesla</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="one">kandela</item>
+        <item quantity="other">kandela</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="one">libra</item>
+        <item quantity="other">libra</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="one">oin</item>
+        <item quantity="other">oin</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="one">hazbete</item>
+        <item quantity="other">hazbete</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="one">milia</item>
+        <item quantity="other">milia</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="one">kilowatt-ordu</item>
+        <item quantity="other">kilowatt-ordu</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="one">watt-ordu</item>
+        <item quantity="other">watt-ordu</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="one">dezibel</item>
+        <item quantity="other">dezibel</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="one">atmosfera</item>
+        <item quantity="other">atmosfera</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="one">bar</item>
+        <item quantity="other">bar</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="one">kaloria</item>
+        <item quantity="other">kaloria</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="one">kilokaloria</item>
+        <item quantity="other">kilokaloria</item>
+    </plurals>
+    <string name="math_bold">%1$s lodia</string>
+    <string name="math_script">%1$s kaligrafikoa</string>
+    <string name="math_fraktur">%1$s fraktura</string>
+    <string name="math_dot_product">eskalarki</string>
+    <string name="math_cross_product">bektorialki</string>
+    <string name="math_magnitude">modulua %1$s</string>
+    <string name="math_per">zati</string>
+    <string name="math_yields">ematen du</string>
+    <string name="math_equilibrium">orekan dago honekin</string>
+    <string name="math_state_aq">urtsua</string>
+    <string name="math_state_s">solidoa</string>
+    <string name="math_state_l">likidoa</string>
+    <string name="math_state_g">gasa</string>
+    <string name="math_derivative">%1$s funtzioaren deribatua %2$s aldagaiarekiko</string>
+    <string name="math_second_derivative">%1$s funtzioaren bigarren deribatua %2$s aldagaiarekiko</string>
+    <string name="math_partial_derivative">%1$s funtzioaren deribatu partziala %2$s aldagaiarekiko</string>
+    <string name="math_second_partial_derivative">%1$s funtzioaren bigarren deribatu partziala %2$s aldagaiarekiko</string>
+    <string name="math_derivative_by">%1$s aldagaiarekiko deribatua:</string>
+    <string name="math_partial_derivative_by">%1$s aldagaiarekiko deribatu partziala:</string>
+    <string name="math_bra">bra %1$s</string>
+    <string name="math_ket">ket %1$s</string>
+    <string name="math_braket">bra %1$s ket %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, zenbaki atomikoa %3$s</string>
+    <string name="seq_alanine">alanina</string>
+    <string name="seq_arginine">arginina</string>
+    <string name="seq_asparagine">asparagina</string>
+    <string name="seq_aspartic_acid">azido aspartikoa</string>
+    <string name="seq_cysteine">zisteina</string>
+    <string name="seq_glutamic_acid">azido glutamikoa</string>
+    <string name="seq_glutamine">glutamina</string>
+    <string name="seq_glycine">glizina</string>
+    <string name="seq_histidine">histidina</string>
+    <string name="seq_isoleucine">isoleuzina</string>
+    <string name="seq_leucine">leuzina</string>
+    <string name="seq_lysine">lisina</string>
+    <string name="seq_methionine">metionina</string>
+    <string name="seq_phenylalanine">fenilalanina</string>
+    <string name="seq_proline">prolina</string>
+    <string name="seq_serine">serina</string>
+    <string name="seq_threonine">treonina</string>
+    <string name="seq_tryptophan">triptofanoa</string>
+    <string name="seq_tyrosine">tirosina</string>
+    <string name="seq_valine">balina</string>
+    <string name="seq_stop">geldialdia</string>
+    <string name="seq_dna">DNA sekuentzia</string>
+    <string name="seq_rna">RNA sekuentzia</string>
+    <string name="seq_protein">proteina-sekuentzia</string>
+    <string name="seq_gc">GC edukia: ehuneko %1$d</string>
+    <string name="seq_codon">%1$d. kodoia</string>
+    <string name="seq_base">%1$d. basea, %2$s</string>
+    <string name="seq_residue">%1$d. hondarra</string>
+    <string name="seq_end">sekuentziaren amaiera</string>
+    <string name="seq_start">sekuentziaren hasiera</string>
+    <string name="seq_end_of_codon">kodoiaren amaiera</string>
+    <string name="seq_start_of_codon">kodoiaren hasiera</string>
+    <plurals name="seq_bases">
+        <item quantity="one">%d base</item>
+        <item quantity="other">%d base</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="one">%d kodoi</item>
+        <item quantity="other">%d kodoi</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="one">%d hondar</item>
+        <item quantity="other">%d hondar</item>
+    </plurals>
+    <string name="chart_bar">barra-diagrama</string>
+    <string name="chart_line">lerro-diagrama</string>
+    <string name="chart_pie">diagrama zirkularra</string>
+    <string name="chart_scatter">sakabanatze-diagrama</string>
+    <string name="chart_chart">diagrama</string>
+    <string name="chart_unnamed_series">seriea</string>
+    <string name="chart_largest">handiena %1$s, ehuneko %2$d</string>
+    <string name="chart_lowest">baxuena %1$s, %2$s</string>
+    <string name="chart_highest">altuena %1$s, %2$s</string>
+    <string name="chart_trend_rising">gorakorra</string>
+    <string name="chart_trend_falling">beherakorra</string>
+    <string name="chart_trend_flat">joera argirik ez</string>
+    <string name="chart_percent">ehuneko %1$d</string>
+    <string name="chart_up">gora %1$s</string>
+    <string name="chart_down">behera %1$s</string>
+    <string name="chart_end">seriearen amaiera</string>
+    <string name="chart_start">seriearen hasiera</string>
+    <string name="chart_one_series">serie bakarra</string>
+    <string name="chart_last_series">azken seriea</string>
+    <string name="chart_first_series">lehen seriea</string>
+    <string name="chart_series">%1$d. seriea, %2$d serietatik, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="one">%d serie</item>
+        <item quantity="other">%d serie</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="one">%d barra</item>
+        <item quantity="other">%d barra</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="one">%d zati</item>
+        <item quantity="other">%d zati</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="one">%d puntu</item>
+        <item quantity="other">%d puntu</item>
+    </plurals>
+    <string name="chart_point_of">%1$d. puntua, %2$d puntutatik</string>
 </resources>

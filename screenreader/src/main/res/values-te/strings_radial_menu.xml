@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">రద్దు చేయండి</string>
     <string name="radial_menu_closed">మెనూ మూసివేయబడింది</string>
     <string name="hint_radial_menu">స్క్రీన్ మధ్యలో తాకి, ఒక అంశం వైపు స్లయిడ్ చేయండి, ఆపై దాన్ని ఎంచుకోవడానికి ఎత్తండి. మూసివేయడానికి మధ్యలో ఎత్తండి.</string>
+    <string name="hint_radial_menu_at_touch">మెనూ తెరిచిన చోట తాకి, ఐటెమ్ వైపు స్లైడ్ చేసి, దాన్ని ఎంచుకోవడానికి వేలిని ఎత్తండి. మూసివేయడానికి మధ్యలో వేలిని ఎత్తండి.</string>
 </resources>

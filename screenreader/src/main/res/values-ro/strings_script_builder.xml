@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Adaugă o comandă</string>
     <string name="script_builder_triggers">Declanșatoare</string>
     <string name="script_builder_add_trigger">Adaugă un declanșator</string>
+    <string name="script_builder_steps">Pași</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d pas</item>
         <item quantity="few">%1$d pași</item>
@@ -289,4 +290,10 @@
     <string name="script_builder_rule_for_row">Fiecare rând ca cel în care se află</string>
     <string name="script_builder_rule_for_item_choice">Fiecare element ca elementul inspectat</string>
     <string name="script_builder_setting_command">Comandă</string>
+    <string name="script_builder_recording_item_not_pressed">Elementul regulii nu a fost apăsat. Apăsările dinaintea lui nu sunt înregistrate.</string>
+    <string name="script_builder_when_audio_connect">Când se conectează un dispozitiv audio</string>
+    <string name="script_builder_when_audio_disconnect">Când se deconectează un dispozitiv audio</string>
+    <string name="script_builder_when_audio_connect_value">Când se conectează un dispozitiv audio: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Când se deconectează un dispozitiv audio: %1$s</string>
+    <string name="script_builder_device_name">Numele dispozitivului</string>
 </resources>

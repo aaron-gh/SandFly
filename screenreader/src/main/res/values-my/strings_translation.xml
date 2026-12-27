@@ -69,4 +69,5 @@
     <string name="translation_swapped"><xliff:g id="source" example="German">%1$s</xliff:g> မှ <xliff:g id="target" example="English">%2$s</xliff:g> သို့</string>
     <string name="translation_title">ဘာသာပြန်ခြင်း</string>
     <string name="translation_untranslated_none">မရှိ</string>
+    <string name="translation_service_ml_kit">စက်ပေါ်တွင် (ML Kit)</string>
 </resources>

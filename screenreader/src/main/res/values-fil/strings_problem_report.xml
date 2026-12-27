@@ -82,4 +82,10 @@
     <string name="report_notification_reply">Tugon sa <xliff:g id="title" example="Focus skips a row">%1$s</xliff:g></string>
     <string name="report_notification_status"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>: <xliff:g id="status" example="Closed, completed">%2$s</xliff:g></string>
     <string name="title_pref_privacy_policy">Patakaran sa privacy</string>
+    <string name="title_pref_share_log">Ibahagi ang log</string>
+    <string name="share_log_note">Puwedeng maglaman ang log ng text mula sa screen at na-type na text.</string>
+    <string name="share_log_preparing">Inihahanda ang log</string>
+    <string name="share_log_failed">Hindi naibahagi ang log.</string>
+    <string name="problem_report_missing_title">Maglagay ng pamagat.</string>
+    <string name="problem_report_missing_description">Maglagay ng paglalarawan.</string>
 </resources>

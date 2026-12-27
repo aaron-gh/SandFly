@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Ekranas rodomas</string>
     <string name="individual_sound_full_charge">Visiškai įkrauta</string>
     <string name="individual_sound_emoji">Jaustukas</string>
+    <string name="individual_sound_unlock">Atrakinimas</string>
+    <string name="individual_vibration_braille_space_or_cursor">Brailio rašmenų klaviatūra: tarpas arba žymeklio perkėlimas</string>
+    <string name="individual_vibration_braille_delete">Brailio rašmenų klaviatūra: simbolio ištrynimas</string>
 </resources>

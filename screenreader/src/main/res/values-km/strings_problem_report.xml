@@ -82,4 +82,10 @@
     <string name="report_notification_reply">ការឆ្លើយតបទៅ <xliff:g id="title" example="Focus skips a row">%1$s</xliff:g></string>
     <string name="report_notification_status"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>: <xliff:g id="status" example="Closed, completed">%2$s</xliff:g></string>
     <string name="title_pref_privacy_policy">គោលការណ៍​ឯកជនភាព</string>
+    <string name="title_pref_share_log">ចែករំលែកកំណត់ហេតុ</string>
+    <string name="share_log_note">កំណត់ហេតុអាចមានអត្ថបទពីអេក្រង់ និងអត្ថបទដែលបានវាយ។</string>
+    <string name="share_log_preparing">កំពុងរៀបចំកំណត់ហេតុ</string>
+    <string name="share_log_failed">មិនបានចែករំលែកកំណត់ហេតុទេ។</string>
+    <string name="problem_report_missing_title">បញ្ចូលចំណងជើង។</string>
+    <string name="problem_report_missing_description">បញ្ចូលការពិពណ៌នា។</string>
 </resources>

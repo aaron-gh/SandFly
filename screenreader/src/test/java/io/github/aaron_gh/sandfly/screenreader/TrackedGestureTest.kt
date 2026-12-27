@@ -1807,6 +1807,30 @@ class TrackedGestureTest {
     assertEquals(false, service.gestures.contains(AccessibilityService.GESTURE_DOUBLE_TAP))
   }
 
+  /** One finger taps twice at the middle of the screen, the first tap down 70 ms, the last [lastMs]. */
+  private fun doubleTapWithLastTap(lastMs: Long) {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 0, 160f, 240f)
+    touchAt(ACTION_UP, 70, 160f, 240f)
+    touchAt(ACTION_DOWN, 145, 160f, 240f)
+    touchAt(ACTION_UP, 145 + lastMs, 160f, 240f)
+    runUntil(145 + lastMs + 1200)
+  }
+
+  @Test
+  fun oneFingerDoubleTapWithALastTapLongerThanTheTapTimeoutIsADoubleTap() {
+    // As in Android's own gesture detection, only the taps before the last have the tap timeout.
+    doubleTapWithLastTap(ViewConfiguration.getTapTimeout() + 37L)
+    assertEquals(listOf(AccessibilityService.GESTURE_DOUBLE_TAP), service.gestures)
+  }
+
+  @Test
+  fun longestOneFingerTapAlsoLimitsTheLastTap() {
+    GestureConfiguration.setOneFingerTapTimeMs(150)
+    doubleTapWithLastTap(180)
+    assertEquals(false, service.gestures.contains(AccessibilityService.GESTURE_DOUBLE_TAP))
+  }
+
   @Test
   fun longestOneFingerTapAllowsLongerTapsInADoubleTap() {
     GestureConfiguration.setOneFingerTapTimeMs(200)

@@ -20,4 +20,5 @@
     <string name="update_ready_title">Aktualizace SandFly stažena</string>
     <string name="update_ready_text">Klepnutím nainstalujte.</string>
     <string name="update_download_failed">Aktualizaci se nepodařilo stáhnout</string>
+    <string name="title_pref_auto_install_updates">Instalovat aktualizace automaticky</string>
 </resources>

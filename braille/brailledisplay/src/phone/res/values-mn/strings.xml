@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Тайлбар боломжтой үед энэ мессежийг үргэлж харуулна уу</string>
   <string name="bd_usb_connect_dialog_title">Брайл дэлгэц USB-д холбогдсон</string>
   <string name="bd_usb_connect_dialog_message">Таны %s-н батарей таны брайл дэлгэцийг цэнэглэж байна.\n\nХэрэв та Bluetooth рүү сэлгэх шаардлагатай бол USB эсвэл USB hub-аа салгаад SandFly-н тохиргоо &gt; Брайл дэлгэц рүү очно уу.</string>
-  <string name="bd_device">утас</string>
+  <string name="bd_device_phone">утас</string>
+  <string name="bd_device_tablet">таблет</string>
   <string name="bd_battery_low_dialog_title">%s батарейн цэнэг бага байна</string>
   <string name="bd_battery_low_dialog_message">Таны %s-н батарей таны брайл дэлгэцийг цэнэглэж байна.\n\nБатарейг хэмнэхийн тулд:\n\n
     1. Брайл дэлгэцийн тохиргоо руу очно уу\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Дэлгэц дээрх брайл гаралт унтраалттай</string>
     <string name="pref_secondary_output_code_title">Хоёрдогч брайл хүснэгт</string>
     <string name="pref_secondary_output_code_none">Байхгүй</string>
+    <string name="bd_preference_key_learning_mode_title">Брайл дэлгэцийн тушаалыг дадлагажуулах</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Брайл дэлгэц дээрх боломжтой тушаалуудыг сурах</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Тушаал сурахын тулд брайл дэлгэц холбоно уу</string>
+    <string name="bd_learning_mode_instructions">Брайл дэлгэцийн товчийг дарж түүний үүргийг сурна уу. Гарахын тулд Control + W эсвэл Escape дарна уу.</string>
+    <string name="bd_learning_mode_outro_message">Сурах горимыг зогсоож байна</string>
+    <string name="bd_learning_mode_no_display_found">Дэлгэц олдсонгүй, сурах горимыг зогсоож байна. Брайл дэлгэц холбоод сурах горимыг дахин эхлүүлнэ үү.</string>
+    <string name="display_access_channel">Брайл дэлгэц ашигладаг аппууд</string>
+    <string name="display_access_ask_title"><xliff:g id="app" example="LinDeck">%1$s</xliff:g>-д брайл дэлгэцээ ашиглахыг зөвшөөрөх үү?</string>
+    <string name="display_access_ask_text">Таныг зөвшөөрөх хүртэл SandFly дэлгэцийг ашигласаар байна.</string>
+    <string name="display_access_warning"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> брайл дэлгэцийг ашиглаж байх үед дэлгэц дээр дарсан бүх товч, таны бичсэн зүйлийг оролцуулан, түүнд очих ба нүднүүд дээр өөрийн сонгосон зүйлийг харуулна. Тэр үед SandFly дэлгэцийг ашиглахгүй. Зөвхөн итгэдэг аппаа зөвшөөрнө үү.</string>
+    <string name="display_access_allow">Зөвшөөрөх</string>
+    <string name="display_access_deny">Зөвшөөрөхгүй</string>
+    <string name="display_access_apps_title">Брайл дэлгэц ашигладаг аппууд</string>
+    <string name="display_access_apps_summary">Таны зөвшөөрсөн аппууд өөрийн BRLTTY-гаар брайл дэлгэцийг ашиглаж болно. Тэдгээрийн нэг нь ашиглаж байх үед SandFly дэлгэцийг ашиглахгүй бөгөөд дэлгэц дээр дарсан бүх товч тухайн апп руу очно.</string>
+    <string name="display_access_apps_none">Брайл дэлгэц ашиглах боломжтой апп байхгүй.</string>
+    <string name="pref_bd_math_code_title">Математикийн брайл код</string>
+    <string name="pref_bd_latex_as_math_title">LaTeX-г математик байдлаар харуулах</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB техникийн</string>
+    <string name="pref_bd_following_items_title">Олон мөрт дэлгэц дээр дараагийн зүйлсийг харуулах</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad-н график хэсэг</string>
+    <string name="pref_bd_graphic_area_text_title">Текст</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Фокустай зүйлийн зураг</string>
 </resources>

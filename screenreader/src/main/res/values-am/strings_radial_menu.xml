@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">ይቅር</string>
     <string name="radial_menu_closed">ምናሌ ተዘግቷል</string>
     <string name="hint_radial_menu">የማያ ገፁን መሃል ይንኩ እና ወደ ንጥል ያንሸራትቱ፣ ከዚያ ለመምረጥ ያንሱ። ለመዝጋት መሃል ላይ ያንሱ።</string>
+    <string name="hint_radial_menu_at_touch">ምናሌው በተከፈተበት ቦታ ይንኩ እና ወደ ንጥል ያንሸራትቱ፣ ከዚያ ለመምረጥ ያንሱ። ለመዝጋት በመሃል ላይ ያንሱ።</string>
 </resources>

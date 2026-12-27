@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Järgmine 5. taseme pealkiri</string>
   <string name="shortcut_previous_heading_6">Eelmine 6. taseme pealkiri</string>
   <string name="shortcut_next_heading_6">Järgmine 6. taseme pealkiri</string>
+    <string name="shortcut_text_start">Teksti algus</string>
+    <string name="shortcut_text_end">Teksti lõpp</string>
 </resources>

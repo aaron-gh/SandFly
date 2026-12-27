@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Abbrechen</string>
     <string name="radial_menu_closed">Menü geschlossen</string>
     <string name="hint_radial_menu">Berühre die Mitte des Bildschirms, ziehe in Richtung eines Eintrags und lass los, um ihn auszuwählen. Lass in der Mitte los, um das Menü zu schließen.</string>
+    <string name="hint_radial_menu_at_touch">Berühre die Stelle, an der sich das Menü geöffnet hat, ziehe in Richtung eines Eintrags und lass los, um ihn auszuwählen. Lass in der Mitte los, um das Menü zu schließen.</string>
 </resources>

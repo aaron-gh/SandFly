@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">Raða eftir</string>
+    <string name="directory_sort_name">Heiti, A til Ö</string>
+    <string name="directory_sort_name_descending">Heiti, Ö til A</string>
+    <string name="directory_sort_added">Nýjast bætt við</string>
+    <string name="directory_sort_updated">Nýlega uppfært</string>
+    <string name="directory_sort_rating">Hæsta einkunn</string>
+    <string name="directory_sort_downloads">Mest sótt</string>
+    <string name="directory_category">Flokkur</string>
+    <string name="directory_category_of">Flokkur <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_category_all">Allir flokkar</string>
+    <string name="directory_category_none">Enginn flokkur</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> atriði</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> atriði</item>
+    </plurals>
+    <string name="directory_category_value">Flokkur: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">Velja flokk</string>
+    <string name="directory_no_categories">Engir flokkar</string>
+    <string name="directory_error_category">Þessi flokkur er ekki í boði fyrir þessa tegund atriðis.</string>
+</resources>

@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">ರದ್ದುಮಾಡಿ</string>
     <string name="radial_menu_closed">ಮೆನು ಮುಚ್ಚಲಾಗಿದೆ</string>
     <string name="hint_radial_menu">ಪರದೆಯ ಮಧ್ಯಭಾಗವನ್ನು ಸ್ಪರ್ಶಿಸಿ ಮತ್ತು ಐಟಂ ಕಡೆಗೆ ಸ್ಲೈಡ್ ಮಾಡಿ, ನಂತರ ಅದನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ಮೇಲಕ್ಕೆತ್ತಿ. ಮುಚ್ಚಲು ಮಧ್ಯದಲ್ಲಿ ಮೇಲಕ್ಕೆತ್ತಿ.</string>
+    <string name="hint_radial_menu_at_touch">ಮೆನು ತೆರೆದ ಸ್ಥಳವನ್ನು ಸ್ಪರ್ಶಿಸಿ ಮತ್ತು ಐಟಂ ಕಡೆಗೆ ಸ್ಲೈಡ್ ಮಾಡಿ, ನಂತರ ಅದನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ಬೆರಳನ್ನು ಎತ್ತಿ. ಮುಚ್ಚಲು ಮಧ್ಯದಲ್ಲಿ ಬೆರಳನ್ನು ಎತ್ತಿ.</string>
 </resources>

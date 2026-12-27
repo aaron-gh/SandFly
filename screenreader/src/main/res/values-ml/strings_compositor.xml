@@ -54,6 +54,14 @@
   <string name="value_pager_page">പേജ്</string>
   <string name="value_progress_bar">പ്രോഗ്രസ്സ് ബാർ</string>
   <string name="value_webview">വെബ് കാഴ്‌ച</string>
+  <string name="value_main_content">പ്രധാന ഭാഗം</string>
+  <string name="value_navigation">നാവിഗേഷൻ</string>
+  <string name="value_search">തിരയൽ</string>
+  <string name="value_form">ഫോം</string>
+  <string name="value_banner">ബാനർ</string>
+  <string name="value_content_information">ഉള്ളടക്ക വിവരം</string>
+  <string name="value_complementary">പൂരകം</string>
+  <string name="value_article">ലേഖനം</string>
   <string name="value_password">പാസ്‌വേഡ്</string>
   <string name="value_sliding_drawer_opened">വലിപ്പ് തുറന്നു</string>
   <string name="value_options_menu_open">ഓപ്‌ഷനുകൾ</string>

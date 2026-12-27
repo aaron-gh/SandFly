@@ -219,6 +219,22 @@
   <string name="value_progress_bar">Progress bar</string>
   <!-- Spoken description of a web view. -->
   <string name="value_webview">Webview</string>
+  <!-- Spoken description of the main region of a web page. [CHAR LIMIT=NONE] -->
+  <string name="value_main_content">Main</string>
+  <!-- Spoken description of a navigation region of a web page. [CHAR LIMIT=NONE] -->
+  <string name="value_navigation">Navigation</string>
+  <!-- Spoken description of a search region of a web page. [CHAR LIMIT=NONE] -->
+  <string name="value_search">Search</string>
+  <!-- Spoken description of a form region of a web page. [CHAR LIMIT=NONE] -->
+  <string name="value_form">Form</string>
+  <!-- Spoken description of a banner region at the top of a web page. [CHAR LIMIT=NONE] -->
+  <string name="value_banner">Banner</string>
+  <!-- Spoken description of a region with information about a web page. [CHAR LIMIT=NONE] -->
+  <string name="value_content_information">Content information</string>
+  <!-- Spoken description of a complementary region of a web page. [CHAR LIMIT=NONE] -->
+  <string name="value_complementary">Complementary</string>
+  <!-- Spoken description of an article region of a web page. [CHAR LIMIT=NONE] -->
+  <string name="value_article">Article</string>
   <!-- VALUES -->
   <!--
     Source: A value for announcing a password field.

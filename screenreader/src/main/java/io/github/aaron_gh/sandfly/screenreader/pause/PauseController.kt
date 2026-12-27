@@ -117,7 +117,17 @@ class PauseController(
       override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
           ACTION_RESUME -> resume()
-          Intent.ACTION_SCREEN_ON -> if (shouldResumeOnScreenOn()) resume()
+          Intent.ACTION_SCREEN_ON -> {
+            val resumes = shouldResumeOnScreenOn()
+            LogUtils.i(
+              TAG,
+              "Screen on while paused: Resume SandFly %s, keyguard locked %b, resuming %b",
+              resumeMode(),
+              keyguardManager?.isKeyguardLocked,
+              resumes,
+            )
+            if (resumes) resume()
+          }
         }
       }
     }

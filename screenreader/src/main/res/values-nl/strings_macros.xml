@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">Lijst op het scherm</string>
     <string name="macro_insert_value">Waarde invoegen</string>
     <string name="macro_value_clipboard">Klembord</string>
+    <string name="macro_do_ask_ai">AI vragen</string>
+    <string name="macro_add_folder">Map toevoegen</string>
+    <string name="macro_folders">Mappen</string>
+    <string name="macro_folder">Map</string>
+    <string name="macro_no_folder">Geen map</string>
+    <string name="macro_delete_folder">Map verwijderen</string>
+    <string name="macro_folder_menu_show_as">Menu tonen als</string>
+    <string name="macro_delete_folder_confirm">De map <xliff:g id="name" example="Messages">%1$s</xliff:g> verwijderen? De macro\'s worden uit de map gehaald.</string>
+    <string name="macro_silent_stop">Zonder melding stoppen bij Niet gevonden of Time-out</string>
+    <string name="macro_folders_full">Niet toegevoegd: er zijn <xliff:g id="count" example="1000">%1$d</xliff:g> mappen</string>
+    <string name="macro_folder_command">Macromap <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Macromap <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Uitvoeren als een audioapparaat verbinding maakt</string>
+    <string name="macro_on_disconnect">Uitvoeren als een audioapparaat de verbinding verbreekt</string>
+    <string name="macro_value_audio">Verbonden audioapparaten</string>
 </resources>

@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Skærm vist</string>
     <string name="individual_sound_full_charge">Fuldt opladet</string>
     <string name="individual_sound_emoji">Emoji</string>
+    <string name="individual_sound_unlock">Oplåsning</string>
+    <string name="individual_vibration_braille_space_or_cursor">Brailletastatur: mellemrum eller flytning af markøren</string>
+    <string name="individual_vibration_braille_delete">Brailletastatur: sletning af et tegn</string>
 </resources>

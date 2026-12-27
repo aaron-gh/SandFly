@@ -20,4 +20,5 @@
     <string name="update_install_canceled">Жаңарту тоқтатылды</string>
     <string name="update_allow_install">SandFly-ға қолданба орнатуға рұқсат беріп, жаңартуды қайталап көріңіз</string>
     <string name="update_download_failed">Жаңартуды жүктеу мүмкін болмады</string>
+    <string name="title_pref_auto_install_updates">Жаңартуларды автоматты орнату</string>
 </resources>

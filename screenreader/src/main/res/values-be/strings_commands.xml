@@ -101,4 +101,15 @@
     <string name="command_choose_quick_task">Выберыце жэст Хуткіх задач</string>
     <string name="command_no_quick_tasks">Няма жэстаў Хуткіх задач</string>
     <string name="command_remove_quick_task">Выдаліць з Хуткіх задач</string>
+    <string name="commands_category_item_swipes">Правядзенні па элеменце</string>
+    <string name="shortcut_add_macro_for_app">Дадаць макрас для гэтай праграмы</string>
+    <string name="title_pref_item_gestures">Жэсты на элементах</string>
+    <string name="title_pref_gesture_order">Парадак жэстаў</string>
+    <string name="shortcut_item_gestures_for_item">Жэсты для гэтага элемента</string>
+    <string name="item_gestures_add_rule">Дадаць правіла</string>
+    <string name="item_gestures_applies_when">Дзейнічае, калі</string>
+    <string name="item_gestures_delete_rule">Выдаліць правіла</string>
+    <string name="item_gestures_new_name">Правіла <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">Паказваць як</string>
+    <string name="list_grid_columns_automatic">Аўтаматычна</string>
 </resources>

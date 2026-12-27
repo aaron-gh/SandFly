@@ -54,6 +54,14 @@
   <string name="value_pager_page">Halaman</string>
   <string name="value_progress_bar">Bilah kemajuan</string>
   <string name="value_webview">Webview</string>
+  <string name="value_main_content">Utama</string>
+  <string name="value_navigation">Navigasi</string>
+  <string name="value_search">Penelusuran</string>
+  <string name="value_form">Formulir</string>
+  <string name="value_banner">Banner</string>
+  <string name="value_content_information">Informasi konten</string>
+  <string name="value_complementary">Pelengkap</string>
+  <string name="value_article">Artikel</string>
   <string name="value_password">sandi</string>
   <string name="value_sliding_drawer_opened">Panel samping geser terbuka</string>
   <string name="value_options_menu_open">Opsi</string>

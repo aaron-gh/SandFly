@@ -156,6 +156,19 @@ object KeyboardExploration {
     y: Float,
   ): AccessibilityWindowInfo? = topmostWindowIn(service, windows, x, y, withOverlays = false)
 
+  /** The app window at [x], [y], if no other window is over it there. */
+  @JvmStatic
+  @RequiresApi(Build.VERSION_CODES.R)
+  fun appWindowAt(
+    service: AccessibilityService,
+    windows: List<AccessibilityWindowInfo>,
+    x: Float,
+    y: Float,
+  ): AccessibilityWindowInfo? =
+    topmostWindowIn(service, windows, x, y, withOverlays = true)?.takeIf {
+      it.type == AccessibilityWindowInfo.TYPE_APPLICATION
+    }
+
   /** Only a touch in the app itself can wait for a move. An overlay needs Android's hover. */
   @JvmStatic
   @RequiresApi(Build.VERSION_CODES.R)

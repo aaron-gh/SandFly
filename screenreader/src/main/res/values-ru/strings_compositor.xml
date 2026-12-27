@@ -56,6 +56,14 @@
   <string name="value_pager_page">Страница</string>
   <string name="value_progress_bar">Индикатор выполнения</string>
   <string name="value_webview">Веб-представление</string>
+  <string name="value_main_content">Основная область</string>
+  <string name="value_navigation">Навигация</string>
+  <string name="value_search">Поиск</string>
+  <string name="value_form">Форма</string>
+  <string name="value_banner">Шапка страницы</string>
+  <string name="value_content_information">Сведения о содержимом</string>
+  <string name="value_complementary">Дополнительная область</string>
+  <string name="value_article">Статья</string>
   <string name="value_password">пароль.</string>
   <string name="value_sliding_drawer_opened">Выдвигающаяся панель открыта.</string>
   <string name="value_options_menu_open">Параметры</string>

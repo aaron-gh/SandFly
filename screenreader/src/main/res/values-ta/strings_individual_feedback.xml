@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">திரை காட்டப்பட்டது</string>
     <string name="individual_sound_full_charge">முழு சார்ஜ்</string>
     <string name="individual_sound_emoji">ஈமோஜி</string>
+    <string name="individual_sound_unlock">சாதனத்தைத் திறத்தல்</string>
+    <string name="individual_vibration_braille_space_or_cursor">பிரெய்லி விசைப்பலகை: இடைவெளி அல்லது கர்சரை நகர்த்துதல்</string>
+    <string name="individual_vibration_braille_delete">பிரெய்லி விசைப்பலகை: எழுத்தை நீக்குதல்</string>
 </resources>

@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">স্ক্রাব</string>
     <string name="gesture_trainer_try_gesture">জেসচার চেষ্টা করুন</string>
     <string name="gesture_trainer_advice_tap_hold">শেষ ট্যাপে আঙুল খুব তাড়াতাড়ি উঠে যায়। <xliff:g id="setting">%1$s</xliff:g> কমালে কম সময় ধরে রাখা অনুমোদিত হয়।</string>
+    <string name="gesture_trainer_finding_tap_both_halves">আঙুলগুলি স্ক্রিনের দুই অর্ধেকেই ট্যাপ করেছে।</string>
+    <string name="gesture_trainer_group_hold_zones">অর্ধেক বা চতুর্থাংশে ধরে রাখুন, তারপর জেসচার</string>
+    <string name="gesture_trainer_zone_top_half">উপরের অর্ধেক</string>
+    <string name="gesture_trainer_zone_bottom_half">নিচের অর্ধেক</string>
+    <string name="gesture_trainer_zone_left_half">বাঁ অর্ধেক</string>
+    <string name="gesture_trainer_zone_right_half">ডান অর্ধেক</string>
+    <string name="gesture_trainer_zone_top_left_quarter">উপরের বাঁ চতুর্থাংশ</string>
+    <string name="gesture_trainer_zone_top_right_quarter">উপরের ডান চতুর্থাংশ</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">নিচের বাঁ চতুর্থাংশ</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">নিচের ডান চতুর্থাংশ</string>
+    <string name="gesture_trainer_how_hold_start">স্ক্রিনে প্রান্ত থেকে দূরে একটি আঙুল রেখে স্থির ধরে রাখুন। অন্তত <xliff:g id="ms">%1$d</xliff:g> ms পরে, আঙুলটি রেখে দিয়েই, অন্য আঙুল দিয়ে জেসচারের বাকি অংশ করুন।</string>
+    <string name="gesture_trainer_how_hold_start_zone">স্ক্রিনের <xliff:g id="zone">%1$s</xliff:g>-এ প্রান্ত থেকে দূরে একটি আঙুল রেখে স্থির ধরে রাখুন। অন্তত <xliff:g id="ms">%2$d</xliff:g> ms পরে, আঙুলটি রেখে দিয়েই, অন্য আঙুল দিয়ে জেসচারের বাকি অংশ করুন।</string>
+    <string name="gesture_trainer_how_hold_end">ধরে রাখা আঙুলটি সবার শেষে তুলুন।</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g> দিয়ে সোজা লাইনে অন্তত <xliff:g id="mm">%3$d</xliff:g> মিমি <xliff:g id="direction">%2$s</xliff:g> স্লাইড করুন, তারপর তুলে নিন।</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g> দিয়ে প্রায় ২ সেমি <xliff:g id="first">%2$s</xliff:g> স্লাইড করুন, তারপর না তুলে সোজা প্রায় ২ সেমি <xliff:g id="second">%3$s</xliff:g> ফিরে আসুন এবং তুলে নিন।</string>
+    <string name="gesture_trainer_how_hold_edge">একটি আঙুল <xliff:g id="edge">%1$s</xliff:g> থেকে সর্বোচ্চ <xliff:g id="edge_width">%2$d</xliff:g> মিমি দূরে রেখে শুরু করুন এবং স্ক্রিনের ভিতরে অন্তত <xliff:g id="mm">%4$d</xliff:g> মিমি <xliff:g id="direction">%3$s</xliff:g> স্লাইড করুন, তারপর তুলে নিন।</string>
+    <string name="gesture_trainer_how_hold_along">একটি আঙুল <xliff:g id="edge">%1$s</xliff:g> থেকে সর্বোচ্চ <xliff:g id="edge_width">%2$d</xliff:g> মিমি দূরে রেখে শুরু করুন এবং এর বরাবর অন্তত <xliff:g id="mm">%4$d</xliff:g> মিমি <xliff:g id="direction">%3$s</xliff:g> স্লাইড করুন, তারপর তুলে নিন।</string>
+    <string name="gesture_trainer_how_hold_corner">স্ক্রিনের <xliff:g id="corner">%2$s</xliff:g> কোণে, দুই প্রান্ত থেকে <xliff:g id="size">%3$d</xliff:g> মিমির বেশি দূরে নয় এমনভাবে, একটি আঙুল দিয়ে <xliff:g id="taps">%1$s</xliff:g> ট্যাপ করুন এবং দ্রুত তুলে নিন।</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">অন্য আঙুলগুলি ধরে রাখা আঙুলের <xliff:g id="ms">%1$d</xliff:g> ms পরে স্ক্রিনে পড়েছে, কিন্তু ধরে রাখা আঙুলটিকে আগে অন্তত <xliff:g id="limit">%2$d</xliff:g> ms স্ক্রিনে থাকতে হবে।</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">প্রথম আঙুলটি রাখুন এবং অন্য আঙুলগুলি স্ক্রিন স্পর্শ করার আগে একটু অপেক্ষা করুন।</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">অন্য আঙুলগুলি জেসচার শেষ করার আগেই ধরে রাখা আঙুলটি তোলা হয়েছে।</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">অন্য আঙুলগুলি পুরো জেসচার করে তুলে নেওয়া পর্যন্ত প্রথম আঙুলটি স্ক্রিনে রাখুন।</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">ধরে রাখা আঙুল ছাড়া অন্য আঙুল: <xliff:g id="wanted">%2$d</xliff:g>টির বদলে <xliff:g id="fingers">%1$d</xliff:g>টি।</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">ধরে রাখা আঙুলটি <xliff:g id="zone">%1$s</xliff:g>-এ ছিল, কিন্তু এই অনুশীলনে এটি <xliff:g id="wanted">%2$s</xliff:g>-এ ধরে রাখতে হয়।</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">ধরে রাখা আঙুলটি অনুশীলনে বলা অর্ধেক বা চতুর্থাংশের ভালোভাবে ভিতরে, স্ক্রিনের মাঝখান থেকে দূরে রাখুন।</string>
+    <string name="gesture_trainer_measure_hold_first">ধরে রাখা আঙুলটি অন্যগুলির <xliff:g id="ms">%1$d</xliff:g> ms আগে স্ক্রিনে</string>
 </resources>

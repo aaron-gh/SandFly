@@ -54,6 +54,14 @@
   <string name="value_pager_page">Oldal</string>
   <string name="value_progress_bar">Folyamatjelző</string>
   <string name="value_webview">Webes nézet</string>
+  <string name="value_main_content">Fő tartalom</string>
+  <string name="value_navigation">Navigáció</string>
+  <string name="value_search">Keresés</string>
+  <string name="value_form">Űrlap</string>
+  <string name="value_banner">Szalagcím</string>
+  <string name="value_content_information">Tartalominformáció</string>
+  <string name="value_complementary">Kiegészítő tartalom</string>
+  <string name="value_article">Cikk</string>
   <string name="value_password">jelszó</string>
   <string name="value_sliding_drawer_opened">A csúszka nyitva van</string>
   <string name="value_options_menu_open">Opciók</string>

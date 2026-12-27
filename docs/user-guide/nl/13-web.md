@@ -12,6 +12,8 @@ Zie [](#reading) voor bewegen per item, leesinstellingen en doorlopend lezen. Sn
 
 SandFly haalt het volgende en vorige item uit de items van de pagina, in paginavolgorde, en vraagt het volgende item alleen op van de pagina als dat nodig is, zodat items van een pagina die net is geopend niet worden overgeslagen.
 
+Als de focus naar een item buiten het zichtbare deel van de pagina gaat, scrollt SandFly het in beeld.
+
 Als je zelf door een pagina scrolt, met twee vingers of met een scrollopdracht, en het item met focus scrolt buiten beeld, verplaatst SandFly de focus naar het eerste item in beeld, of naar het laatste item in beeld als je terugscrolt. Als een pagina verandert of opnieuw laadt en het item met focus verdwijnt, plaatst SandFly de focus op het item dat nu op die plek staat.
 
 Hoe sommige elementen worden voorgelezen:
@@ -19,6 +21,8 @@ Hoe sommige elementen worden voorgelezen:
 - Een herkenningspunt, zoals navigatie of hoofd, wordt voorgelezen met het type en de naam, niet met de hele inhoud.
 - Selectievakjes en keuzerondjes worden voorgelezen met hun labels.
 - Als een pagina de focus naar een element zoals een bericht verplaatst, zoals Mastodon doet met de toetsen J en K, leest SandFly de tekst van de links erin voor, zoals de auteur, de tijd en de hashtags, maar niet de knoppen ervan. Spaties tussen links worden niet voorgelezen.
+- Een vergelijking in MathML is één item, voorgelezen als wiskunde, zoals "x kwadraat plus 1 is gelijk aan 0, wiskunde". Gebruik **Wiskunde verkennen** om door de delen ervan te bewegen. Zie [](#reading-math).
+- Een grafiek waarvan de punten zijn gelabeld met hun waarden, zoals Highcharts-grafieken, kun je punt voor punt lezen met **Grafiek verkennen**. Zie [](#reading-charts).
 
 Opmerking: Sommige spraakengines, zoals Gryphon, stoppen alleen tussen de tekstdelen die ze ontvangen. Als de spraak van het volgende item laat begint nadat je van een lange alinea bent weggeswipet, zet je **Spraak** > **Stuur lange tekst zin voor zin** aan. Zie [](#speech-pronunciation).
 
@@ -80,7 +84,7 @@ Elke leesinstelling, elk gebaar en elke sneltoets voor elementen werkt ook in ap
 
 Als het volgende element buiten beeld is, scrollt SandFly de lijst waarin het staat, tot 10 keer.
 
-**Leesinstellingen** > **Links en Bedieningselementen alleen in webinhoud**, standaard uit, laat de leesinstellingen **Links** en **Bedieningselementen** buiten webinhoud weg uit de lijst. De gebaren en sneltoetsen werken nog steeds overal.
+**Leesinstellingen** > **Links en bedieningselementen alleen in webinhoud**, standaard uit, laat de leesinstellingen **Links** en **Bedieningselementen** buiten webinhoud weg uit de lijst. De gebaren en sneltoetsen werken nog steeds overal.
 
 Als SandFly Pro-schermherkenning de elementen toevoegt van een app die ze niet doorgeeft, worden die elementen voorgelezen, met aanraking gevonden en genavigeerd zoals de items van de app. Zie [](#pro).
 
@@ -96,7 +100,7 @@ Met **Leesinstellingen** > **Leesinstelling automatisch wijzigen** aan selecteer
 
 ### Browsemodus {#web-browse-mode}
 
-De browsemodus verandert wat de toetsen van een fysiek toetsenbord en de opdrachten van een brailleleesregel doen. Met de browsemodus aan bewegen losse toetsen per element, zoals H voor de volgende kop, in plaats van naar de pagina te gaan. Met de browsemodus uit gaan toetsen naar de pagina, om te typen in tekstvelden en voor bedieningselementen die de pijltoetsen gebruiken. SandFly zegt "Browsemodus aan" of "Browsemodus uit" als deze verandert. **Uitgebreidheidsniveau** > **Announce browse mode on or off** stelt **Geluid afspelen** in om in plaats daarvan een geluid af te spelen, of **Uit**.
+De browsemodus verandert wat de toetsen van een fysiek toetsenbord en de opdrachten van een brailleleesregel doen. Met de browsemodus aan bewegen losse toetsen per element, zoals H voor de volgende kop, in plaats van naar de pagina te gaan. Met de browsemodus uit gaan toetsen naar de pagina, om te typen in tekstvelden en voor bedieningselementen die de pijltoetsen gebruiken. SandFly zegt "Browsemodus aan" of "Browsemodus uit" als deze verandert. **Uitgebreidheidsniveau** > **Browsemodus aan of uit melden** stelt **Geluid afspelen** in om in plaats daarvan een geluid af te spelen, of **Uit**.
 
 Gebruik de opdracht **Browsemodus aan- of uitzetten**, in de categorie **Web**, om de browsemodus aan of uit te zetten; je kunt deze aan een gebaar toewijzen. Elke keymap heeft hiervoor ook een sneltoets. Zie [](#keyboards).
 
@@ -104,7 +108,7 @@ In de browsemodus gaat de toets voor snel zoeken met een letter of cijfer naar h
 
 Deze instellingen staan op het scherm **Navigatie**:
 
-- **Slimme browsemodus**: zet de browsemodus aan of uit voor het gefocuste item. Standaard aan. SandFly zet de browsemodus aan als de focus naar een item in webinhoud gaat, en uit bij tekstvelden en bij bedieningselementen die de pijltoetsen gebruiken, zoals schuifregelaars, keuzelijsten, menubalken, menu's, boomstructuren, roosters, keuzelijsten met invoervak en spinbuttons. Als een toetsenbordopdracht de SandFly-focus naar een van deze items verplaatst, gaat de invoerfocus daar ook naartoe. Als je de browsemodus zelf uitzet in webinhoud, zet het verplaatsen van de focus binnen die webinhoud hem niet weer aan. De browsemodus gaat ook uit als de invoerfocus naar een tekstveld of schuifregelaar in een app gaat.
+- **Slimme browsemodus**: zet de browsemodus aan of uit voor het gefocuste item. Standaard aan. SandFly zet de browsemodus aan als de focus naar een item in webinhoud gaat, en uit bij tekstvelden en bij bedieningselementen die de pijltoetsen gebruiken, zoals schuifregelaars, keuzelijsten, menubalken, menu's, boomstructuren, roosters, keuzelijsten met invoervak en spinbuttons. Als een toetsenbordopdracht de SandFly-focus naar een van deze items verplaatst, gaat de invoerfocus daar ook naartoe. Als **Sneltoetsen** > **Gedrag van keymap** > **Bewerken van tekstvelden starten** op **Bij Tab of activeren** of **Bij activeren** staat, of terwijl navigatie met pijltoetsen aanstaat, krijgt een tekstveld dat je met het toetsenbord bereikt geen invoerfocus, en blijft de browsemodus aan tot je het veld activeert of erin typt; zie [](#keyboards-text-field-editing). Als je de browsemodus zelf uitzet in webinhoud, zet het verplaatsen van de focus binnen die webinhoud hem niet weer aan. De browsemodus gaat ook uit als de invoerfocus naar een tekstveld of schuifregelaar in een app gaat.
 - **Browsemodus per app onthouden**: SandFly behoudt de browsemodus zoals je die voor het laatst in elke app hebt aan- of uitgezet. In een app waarin je de browsemodus niet hebt aan- of uitgezet, staat die uit, tenzij **Slimme browsemodus** hem aanzet in webinhoud. Standaard uit.
 
 ### Lijsten met elementen en adressen {#web-lists}
@@ -117,7 +121,7 @@ Met een fysiek toetsenbord tonen deze opdrachten, in de categorie **Web**, de el
 - **Lijst met bedieningselementen tonen**
 - **Lijst met tabellen tonen**
 
-Elke opdracht opent schermzoeken met de lijst van één soort element. Selecteer een element om de focus daarnaartoe te verplaatsen. Met een fysiek toetsenbord aangesloten heeft schermzoeken ook de knoppen **Alles**, **Koppen**, **Herkenningspunten**, **Links**, **Bedieningselementen** en **Tabellen**, die één soort element tonen. Zie [](#reading-search).
+Elke opdracht opent schermzoeken met de lijst van één soort element. Selecteer een element om de focus daarnaartoe te verplaatsen. Buiten webinhoud bevat de lijst met links elke link in de tekst van een item, zoals de links in een chatbericht, met de tekst van de link. Als je er een selecteert, gaat de focus naar het item en wordt de link geopend. Een item waarvan de hele tekst één link is, staat in de lijst als het item. Met een fysiek toetsenbord aangesloten heeft schermzoeken ook de knoppen **Alles**, **Koppen**, **Herkenningspunten**, **Links**, **Bedieningselementen** en **Tabellen**, die één soort element tonen. Zie [](#reading-search).
 
 **URL uitspreken** leest het adres van de link met focus voor, en **URL van pagina uitspreken** leest het adres van de pagina voor. Beide zijn toetsenbordopdrachten. Zie [](#keyboards).
 
@@ -126,6 +130,6 @@ Gebruik de leesinstelling **Adressen en nummers** om de webadressen, e-mailadres
 ### Instellingen voor webinhoud {#web-settings}
 
 - **Navigatie** > **Slimme browsemodus** en **Browsemodus per app onthouden**: zie [](#web-browse-mode).
-- **Leesinstellingen** > **Links en Bedieningselementen alleen in webinhoud**: zie [](#web-elements-in-apps).
+- **Leesinstellingen** > **Links en bedieningselementen alleen in webinhoud**: zie [](#web-elements-in-apps).
 - **Leesinstellingen** > **Leesinstelling automatisch wijzigen**: zie [](#web-actions).
 - Een instellingenprofiel kan automatisch worden gebruikt terwijl de focus in webinhoud staat, bijvoorbeeld om een andere spreeksnelheid voor webpagina's in te stellen. Zie [](#profiles).

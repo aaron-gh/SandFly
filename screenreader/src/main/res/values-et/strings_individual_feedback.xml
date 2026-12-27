@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Ekraanikuva kuvatud</string>
     <string name="individual_sound_full_charge">Täis laetud</string>
     <string name="individual_sound_emoji">Emotikonid</string>
+    <string name="individual_sound_unlock">Avamine</string>
+    <string name="individual_vibration_braille_space_or_cursor">Braille klaviatuur: tühik või kursori liigutamine</string>
+    <string name="individual_vibration_braille_delete">Braille klaviatuur: tähemärgi kustutamine</string>
 </resources>

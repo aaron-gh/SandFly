@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Niks</string>
     <string name="value_locked_touch_sound">Klank</string>
     <string name="value_locked_touch_vibration">Vibrasie</string>
+    <string name="value_lock_touch_proximity_in_call">Terwyl die nabyheidsensor tydens ’n oproep bedek is</string>
 </resources>

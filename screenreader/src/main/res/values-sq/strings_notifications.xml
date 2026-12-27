@@ -413,4 +413,5 @@
     <string name="notification_stream_notification">Volumi i njoftimeve</string>
     <string name="notification_stream_alarm">Volumi i alarmit</string>
     <string name="notification_history_tile_label">Historia e njoftimeve</string>
+    <string name="notification_summary_lock_screen_title">Lexo njoftimet e ekranit të kyçjes kur ndizet ekrani</string>
 </resources>

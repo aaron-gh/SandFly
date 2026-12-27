@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">رگڑنا</string>
     <string name="gesture_trainer_try_gesture">اشارہ آزمائیں</string>
     <string name="gesture_trainer_advice_tap_hold">آخری تھپتھپاہٹ پر انگلیاں بہت جلد اٹھ جاتی ہیں۔ چھوٹا <xliff:g id="setting">%1$s</xliff:g> کم دیر دبائے رکھنے کی اجازت دیتا ہے۔</string>
+    <string name="gesture_trainer_finding_tap_both_halves">انگلیوں نے اسکرین کے دونوں نصف میں تھپتھپایا۔</string>
+    <string name="gesture_trainer_group_hold_zones">نصف یا چوتھائی میں دبائے رکھیں، پھر اشارہ</string>
+    <string name="gesture_trainer_zone_top_half">اوپری نصف</string>
+    <string name="gesture_trainer_zone_bottom_half">نچلے نصف</string>
+    <string name="gesture_trainer_zone_left_half">بائیں نصف</string>
+    <string name="gesture_trainer_zone_right_half">دائیں نصف</string>
+    <string name="gesture_trainer_zone_top_left_quarter">اوپر بائیں چوتھائی</string>
+    <string name="gesture_trainer_zone_top_right_quarter">اوپر دائیں چوتھائی</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">نیچے بائیں چوتھائی</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">نیچے دائیں چوتھائی</string>
+    <string name="gesture_trainer_how_hold_start">ایک انگلی اسکرین پر، کناروں سے دور، رکھیں اور اسے ساکن رکھیں۔ کم از کم <xliff:g id="ms">%1$d</xliff:g> ms کے بعد، اس کے رکھے رہتے ہوئے، باقی اشارہ دوسری انگلیوں سے کریں۔</string>
+    <string name="gesture_trainer_how_hold_start_zone">ایک انگلی اسکرین کے <xliff:g id="zone">%1$s</xliff:g> میں، کناروں سے دور، رکھیں اور اسے ساکن رکھیں۔ کم از کم <xliff:g id="ms">%2$d</xliff:g> ms کے بعد، اس کے رکھے رہتے ہوئے، باقی اشارہ دوسری انگلیوں سے کریں۔</string>
+    <string name="gesture_trainer_how_hold_end">دبائی ہوئی انگلی آخر میں اٹھائیں۔</string>
+    <string name="gesture_trainer_how_hold_swipe">‏<xliff:g id="fingers">%1$s</xliff:g> سے کم از کم <xliff:g id="mm">%3$d</xliff:g> ملی میٹر سیدھی لکیر میں <xliff:g id="direction">%2$s</xliff:g> کی طرف سلائیڈ کریں، پھر اٹھا لیں۔</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">‏<xliff:g id="fingers">%1$s</xliff:g> سے تقریباً 2 سینٹی میٹر <xliff:g id="first">%2$s</xliff:g> کی طرف سلائیڈ کریں، پھر اٹھائے بغیر سیدھا تقریباً 2 سینٹی میٹر <xliff:g id="second">%3$s</xliff:g> کی طرف واپس جائیں اور اٹھا لیں۔</string>
+    <string name="gesture_trainer_how_hold_edge">ایک انگلی سے، <xliff:g id="edge">%1$s</xliff:g> سے زیادہ سے زیادہ <xliff:g id="edge_width">%2$d</xliff:g> ملی میٹر پر شروع کریں اور اسکرین کے اندر <xliff:g id="direction">%3$s</xliff:g> کی طرف کم از کم <xliff:g id="mm">%4$d</xliff:g> ملی میٹر سلائیڈ کریں، پھر اٹھا لیں۔</string>
+    <string name="gesture_trainer_how_hold_along">ایک انگلی سے، <xliff:g id="edge">%1$s</xliff:g> سے زیادہ سے زیادہ <xliff:g id="edge_width">%2$d</xliff:g> ملی میٹر پر شروع کریں اور اس کے ساتھ ساتھ <xliff:g id="direction">%3$s</xliff:g> کی طرف کم از کم <xliff:g id="mm">%4$d</xliff:g> ملی میٹر سلائیڈ کریں، پھر اٹھا لیں۔</string>
+    <string name="gesture_trainer_how_hold_corner">اسکرین کے <xliff:g id="corner">%2$s</xliff:g> کونے میں، دونوں کناروں سے <xliff:g id="size">%3$d</xliff:g> ملی میٹر سے زیادہ دور نہیں، ایک انگلی سے <xliff:g id="taps">%1$s</xliff:g> تھپتھپائیں اور تیزی سے اٹھا لیں۔</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">دوسری انگلیاں دبائی ہوئی انگلی کے <xliff:g id="ms">%1$d</xliff:g> ms بعد اسکرین پر آئیں، اور دبائی ہوئی انگلی کو پہلے کم از کم <xliff:g id="limit">%2$d</xliff:g> ms رکھا ہونا چاہیے۔</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">پہلی انگلی رکھیں اور دوسری انگلیوں کے اسکرین کو چھونے سے پہلے ذرا انتظار کریں۔</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">دوسری انگلیوں کے اشارہ مکمل کرنے سے پہلے دبائی ہوئی انگلی اٹھ گئی۔</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">پہلی انگلی اسکرین پر اس وقت تک رکھیں جب تک دوسری انگلیاں پورا اشارہ کر کے اٹھ نہ جائیں۔</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">دبائی ہوئی انگلی کے علاوہ انگلیاں: <xliff:g id="wanted">%2$d</xliff:g> کے بجائے <xliff:g id="fingers">%1$d</xliff:g>۔</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">دبائی ہوئی انگلی <xliff:g id="zone">%1$s</xliff:g> میں تھی، اور یہ مشق اسے <xliff:g id="wanted">%2$s</xliff:g> میں رکھتی ہے۔</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">دبائی ہوئی انگلی کو مشق میں بتائے گئے نصف یا چوتھائی کے اچھی طرح اندر، اسکرین کے درمیان سے دور رکھیں۔</string>
+    <string name="gesture_trainer_measure_hold_first">دبائی ہوئی انگلی دوسروں سے <xliff:g id="ms">%1$d</xliff:g> ms پہلے رکھی گئی</string>
 </resources>

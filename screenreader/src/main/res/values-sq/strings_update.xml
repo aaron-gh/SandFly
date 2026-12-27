@@ -20,4 +20,5 @@
     <string name="update_install_canceled">Përditësimi u anulua</string>
     <string name="update_allow_install">Lejo që SandFly të instalojë aplikacione, më pas provo sërish përditësimin</string>
     <string name="update_download_failed">Përditësimi nuk mund të shkarkohej</string>
+    <string name="title_pref_auto_install_updates">Instalo përditësimet automatikisht</string>
 </resources>

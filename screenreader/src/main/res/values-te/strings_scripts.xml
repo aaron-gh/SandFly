@@ -187,4 +187,5 @@
     <string name="script_permission_files">షేర్ చేసిన స్టోరేజ్‌లోని ఫైల్‌లను చదవండి, మార్చండి, తొలగించండి</string>
     <string name="script_files_access">ఈ స్క్రిప్ట్‌కు SandFly కోసం “అన్ని ఫైల్‌లకు యాక్సెస్” అవసరం.</string>
     <string name="script_files_access_java">Java కోడ్‌ను రన్ చేసే స్క్రిప్ట్‌లకు కూడా ఈ యాక్సెస్ వస్తుంది: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">లక్షణాలు</string>
 </resources>

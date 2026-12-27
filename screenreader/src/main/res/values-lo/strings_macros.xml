@@ -232,4 +232,19 @@
     <string name="macro_list_on_screen">ລາຍຊື່ໃນໜ້າຈໍ</string>
     <string name="macro_insert_value">ໃສ່ຄ່າ</string>
     <string name="macro_value_clipboard">ຄລິບບອດ</string>
+    <string name="macro_do_ask_ai">ຖາມ AI</string>
+    <string name="macro_add_folder">ເພີ່ມໂຟນເດີ</string>
+    <string name="macro_folders">ໂຟນເດີ</string>
+    <string name="macro_folder">ໂຟນເດີ</string>
+    <string name="macro_no_folder">ບໍ່ມີໂຟນເດີ</string>
+    <string name="macro_delete_folder">ລຶບໂຟນເດີ</string>
+    <string name="macro_folder_menu_show_as">ສະແດງເມນູເປັນ</string>
+    <string name="macro_delete_folder_confirm">ລຶບໂຟນເດີ <xliff:g id="name" example="Messages">%1$s</xliff:g> ບໍ? ມາໂຄຣຂອງມັນຈະຖືກຍ້າຍອອກ.</string>
+    <string name="macro_silent_stop">ຢຸດໂດຍບໍ່ມີສຽງເມື່ອບໍ່ພົບ ຫຼື ໝົດເວລາ</string>
+    <string name="macro_folders_full">ບໍ່ໄດ້ເພີ່ມ: ມີ <xliff:g id="count" example="1000">%1$d</xliff:g> ໂຟນເດີແລ້ວ</string>
+    <string name="macro_folder_command">ໂຟນເດີມາໂຄຣ <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">ໂຟນເດີມາໂຄຣ <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">ເອີ້ນໃຊ້ເມື່ອອຸປະກອນສຽງເຊື່ອມຕໍ່</string>
+    <string name="macro_on_disconnect">ເອີ້ນໃຊ້ເມື່ອອຸປະກອນສຽງຕັດການເຊື່ອມຕໍ່</string>
+    <string name="macro_value_audio">ອຸປະກອນສຽງທີ່ເຊື່ອມຕໍ່</string>
 </resources>

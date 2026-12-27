@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Екранът е показан</string>
     <string name="individual_sound_full_charge">Пълно зареждане</string>
     <string name="individual_sound_emoji">Емоджи</string>
+    <string name="individual_sound_unlock">Отключване</string>
+    <string name="individual_vibration_braille_space_or_cursor">Брайлова клавиатура: интервал или преместване на курсора</string>
+    <string name="individual_vibration_braille_delete">Брайлова клавиатура: изтриване на знак</string>
 </resources>

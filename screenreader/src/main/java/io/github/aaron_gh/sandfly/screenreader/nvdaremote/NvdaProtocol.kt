@@ -155,18 +155,29 @@ object NvdaProtocol {
     val type = json.optString("type")
     if (type.isEmpty() || type.length > 64) return null
     val origin = if (json.has("origin")) json.optInt("origin", -1).takeIf { it >= 0 } else null
-    // Another client can send any type, which the server passes on with its origin: the server's
-    // own messages count only without one. channel_joined is the exception, and RelayConnection
-    // takes it only as the reply to its join.
-    if (origin != null && type in SERVER_TYPES) return Message.Other(type)
+    // Another client can send any type, which the server passes on with its origin. Most server
+    // control messages never carry one, so an origin on them means a client forged them: drop
+    // those. client_joined and client_left are the exception: a protocol v2 relay stamps them
+    // with the joining or leaving client's own id as origin (NVDA's server send_to_others does),
+    // so they are accepted below and their origin, if any, is checked against that id instead.
+    if (origin != null && type in CONTROL_TYPES_WITHOUT_ORIGIN) return Message.Other(type)
     return when (type) {
       "channel_joined" -> Message.ChannelJoined(peersOf(json).filter { it.id != origin })
-      "client_joined" -> peerOf(json.optJSONObject("client"), json.optInt("user_id", -1))?.let {
-        Message.ClientJoined(it)
+      "client_joined" -> {
+        val peer = peerOf(json.optJSONObject("client"), json.optInt("user_id", -1)) ?: return null
+        // A v2 relay sets origin to the joining client's own id; a different origin is a spoof.
+        if (origin != null && origin != peer.id) Message.Other(type) else Message.ClientJoined(peer)
       }
       "client_left" -> {
-        val id = json.optJSONObject("client")?.optInt("id", -1) ?: json.optInt("user_id", -1)
-        if (id >= 0) Message.ClientLeft(id) else null
+        val id =
+          json.optJSONObject("client")?.optInt("id", -1)?.takeIf { it >= 0 }
+            ?: json.optInt("user_id", -1)
+        when {
+          id < 0 -> null
+          // As with client_joined, origin is the leaving client's own id; reject a mismatch.
+          origin != null && origin != id -> Message.Other(type)
+          else -> Message.ClientLeft(id)
+        }
       }
       "ping" -> Message.Ping
       "motd" ->
@@ -208,8 +219,11 @@ object NvdaProtocol {
     }
   }
 
-  private val SERVER_TYPES =
-    setOf("client_joined", "client_left", "ping", "motd", "version_mismatch")
+  // Server control messages that never legitimately carry an origin, so an origin on one of them
+  // means a client forged it. client_joined and client_left are deliberately NOT here: a protocol
+  // v2 relay does stamp them with an origin (the joining or leaving client's id), so decode accepts
+  // them and checks that origin against the client id instead of rejecting on its presence.
+  private val CONTROL_TYPES_WITHOUT_ORIGIN = setOf("ping", "motd", "version_mismatch")
 
   /**
    * The other clients in a channel_joined message: from "clients", with their roles, or from

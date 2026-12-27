@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">Kies Vinnige take-gebaar</string>
     <string name="command_no_quick_tasks">Geen Vinnige take-gebare nie</string>
     <string name="command_remove_quick_task">Verwyder uit Vinnige take</string>
+    <string name="commands_category_item_swipes">Swiepe op item</string>
+    <string name="shortcut_add_macro_for_app">Voeg makro vir hierdie app by</string>
+    <string name="title_pref_item_gestures">Gebare op items</string>
+    <string name="title_pref_gesture_order">Gebaarvolgorde</string>
+    <string name="shortcut_item_gestures_for_item">Gebare vir hierdie item</string>
+    <string name="item_gestures_add_rule">Voeg reël by</string>
+    <string name="item_gestures_applies_when">Geld wanneer</string>
+    <string name="item_gestures_delete_rule">Vee reël uit</string>
+    <string name="item_gestures_new_name">Reël <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">Wys as</string>
+    <string name="list_grid_columns_automatic">Outomaties</string>
 </resources>

@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Mos e përdor</string>
   <string name="next_keyboard">Tastiera tjetër</string>
   <string name="braille_tutorial_title">Udhëzuesi i tastierës breil</string>
-  <string name="tutorial_intro_description">Me tastierën breil, mund të trokasësh në ekran për të futur breil me 6 pika.\n\nPo përdor Unified English Braille. Për të ndryshuar gjuhën e shkrimit, shko te cilësimet e SandFly.\n\nPër të shkruar në gjuhën breil, duhet ta mbash dhe ta përdorësh telefonin tënd ndryshe.</string>
+  <string name="tutorial_intro_description_phone">Me tastierën breil, mund të trokasësh në ekran për të futur breil me 6 pika.\n\nPo përdor Unified English Braille. Për të ndryshuar gjuhën e shkrimit, shko te cilësimet e SandFly.\n\nPër të shkruar në gjuhën breil, duhet ta mbash dhe ta përdorësh telefonin tënd ndryshe.</string>
+  <string name="tutorial_intro_description_tablet">Me tastierën braille, mund të prekni ekranin për të futur shkrimin braille me 6 pika.\n\nPo përdorni Braille-in e unifikuar anglisht. Për të ndërruar gjuhën e hyrjes, shkoni te Cilësimet e SandFly.</string>
   <string name="next_step">Para</string>
   <string name="leave_keyboard">Largohu nga tastiera breil</string>
   <string name="hold_six_fingers_description">Nuk do të mund të përdorësh gjestet normale të SandFly në tastierën breil.\n\nPër të filluar, le të konfigurojmë pozicionin e 6 pikave breil kur shkruan.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Duke filluar nga tani, nuk do të mund të përdorësh gjestet e zakonshme të SandFly. SandFly nuk ofrohet kur përdor tastierën breil.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Në fillim ktheje telefonin në mënyrë të tillë që ekrani të jetë drejtuar larg vetes sate.\n\nMë pas rrotulloje telefonin horizontalisht në pozicionin e peizazhit. Duart e tua duhet të kapin anët e shkurtra të telefonit. Dora jote e djathtë duhet të mbajë fundin me portën USB. Vendos 3 gishtat e mesit në ekran dhe përdor gishtin e vogël dhe gishtin e madh për të mbështetur telefonin.\n\nKur të jesh gati, trokit dy herë në ekran për të vazhduar.\n\nPër të dalë nga tastiera breil, rrëshqit shpejt poshtë drejt dyshemesë me 3 gishta. Kjo të kthen përsëri te tastiera jote fillestare.</string>
   <string name="rotate_orientation_continue_announcement">Telefoni yt është në pozicionin vertikal. Për të vazhduar, rrotulloje telefonin horizontalisht në mënyrë që ana e gjatë të jetë poshtë. Më pas ktheje ekranin të drejtuar larg vetes sate. Kur të jesh gati, trokit dy herë në ekran për të vazhduar.</string>
-  <string name="type_letter_a_announcement">Mbaje ekranin të drejtuar larg vetes sate. Mbaje telefonin me të dyja duart, në anët e shkurtra të telefonit, në mënyrë që 3 gishtat e mesit të secilës dorë të mund të prekin ekranin.\n\nGishti tregues i dorës së majtë duhet të jetë në pikën 1. Tani trokit te pika 1 për të shkruar shkronjën “A”.</string>
+  <string name="type_letter_a_announcement_phone">Mbaje ekranin të drejtuar larg vetes sate. Mbaje telefonin me të dyja duart, në anët e shkurtra të telefonit, në mënyrë që 3 gishtat e mesit të secilës dorë të mund të prekin ekranin.\n\nGishti tregues i dorës së majtë duhet të jetë në pikën 1. Tani trokit te pika 1 për të shkruar shkronjën “A”.</string>
+  <string name="type_letter_a_announcement_tablet">Gishti tregues i majtë duhet të jetë në pikën 1. Tani, prekni pikën 1 për të shtypur shkronjën \"A\".</string>
   <string name="type_letter_a_inactive_announcement">Trokit te pika 1 me gishtin tregues të dorës së majtë për të shkruar \"A\"</string>
   <string name="type_letter_inactive_announcement">Trokit te %1$s për të shkruar shkronjën %2$s</string>
   <string name="swipe_left_announcement">Për të fshirë një shkronjë, rrëshqit shpejt majtas. Provoje tani.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Fshih tastierën. Zakonisht kjo do ta fshehë tastierën. Tastiera breil do të qëndrojë e hapur pasi je ende brenda udhëzuesit.</string>
   <string name="swipe_down_3_fingers_announcement">Për të kaluar te tastiera tjetër, rrëshqit shpejt poshtë me 3 gishta. Provoje tani.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Tastiera tjetër. Zakonisht me këtë do të kalohet te tastiera tjetër. Këtë herë po qëndron në tastierën breil pasi je ende brenda udhëzuesit.</string>
-  <string name="swipe_up_3_fingers_announcement">Mund të shkruash gjithashtu në modalitetin \"Në tavolinë\" duke e vendosur telefonin rrafsh në tavolinë. Për të përfunduar udhëzuesin, rrëshqit shpejt lart me 3 gishta dhe gjej opsionin \"përfundo udhëzuesin\"</string>
-  <string name="open_context_menu_announcement">Menyja e opsioneve është e hapur. Përmbyse telefonin përsëri që ta kesh përballë dhe mbaje normalisht. Tani mund të përdorësh gjestet e zakonshme të SandFly për të naviguar. Rrëshqit djathtas për të parë më shumë opsione.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Mund të shkruash gjithashtu në modalitetin \"Në tavolinë\" duke e vendosur telefonin rrafsh në tavolinë. Për të përfunduar udhëzuesin, rrëshqit shpejt lart me 3 gishta dhe gjej opsionin \"përfundo udhëzuesin\"</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Për të përfunduar udhëzuesin, rrëshqitni lart me 3 gishta dhe gjeni opsionin për përfundimin e udhëzuesit</string>
+  <string name="open_context_menu_announcement_phone">Menyja e opsioneve është e hapur. Përmbyse telefonin përsëri që ta kesh përballë dhe mbaje normalisht. Tani mund të përdorësh gjestet e zakonshme të SandFly për të naviguar. Rrëshqit djathtas për të parë më shumë opsione.</string>
+  <string name="open_context_menu_announcement_tablet">Menyja e opsioneve është e hapur. Tani mund të përdorni gjestet e zakonshme të SandFly për të lëvizur. Rrëshqitni djathtas për të parë më shumë opsione.</string>
   <string name="hold_six_fingers_announcement">%s\nVendose pajisjen rrafsh në tavolinë. Më pas, prek dhe mbaj ekranin me 3 gishtat e mesit të secilës dorë në një pozicion ku mund të shkruash në mënyrë komode.</string>
   <string name="hold_six_fingers_inactive_announcement">Vendose pajisjen rrafsh në tavolinë. Më pas, prek dhe mbaj ekranin me 3 gishtat e mesit të secilës dorë në një pozicion ku mund të shkruash në mënyrë komode.</string>
-  <string name="finish_tutorial_announcement">Po shfaq tastierën breil. Ktheje telefonin në mënyrë të tillë që ekrani të jetë drejtuar larg vetes sate. Rrotulloje telefonin horizontalisht në pozicionin e peizazhit. Më pas fillo të shkruash.</string>
+  <string name="finish_tutorial_announcement_phone">Po shfaq tastierën breil. Ktheje telefonin në mënyrë të tillë që ekrani të jetë drejtuar larg vetes sate. Rrotulloje telefonin horizontalisht në pozicionin e peizazhit. Më pas fillo të shkruash.</string>
+  <string name="finish_tutorial_announcement_tablet">Duke shfaqur tastierën braille.</string>
   <string name="perform_hide_keyboard_announcement">Fshih tastierën</string>
   <string name="perform_switch_keyboard_announcement">Ndërro tastierën</string>
   <string name="perform_submit_text_announcement">Dërgo tekstin</string>
@@ -263,4 +268,13 @@
         <item quantity="one">%d sugjerim i plotësimit automatik</item>
         <item quantity="other">%d sugjerime të plotësimit automatik</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Sugjerimet e fjalëve</string>
+    <string name="title_pref_braille_next_word_suggestions">Sugjerimet e fjalës së radhës</string>
+    <string name="title_pref_ignored_edges">Buzët e shpërfillura</string>
+    <string name="title_pref_ignored_edge_top">Buza e sipërme</string>
+    <string name="title_pref_ignored_edge_bottom">Buza e poshtme</string>
+    <string name="title_pref_ignored_edge_left">Buza e majtë</string>
+    <string name="title_pref_ignored_edge_right">Buza e djathtë</string>
+    <string name="value_ignored_edge_off">Joaktiv</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

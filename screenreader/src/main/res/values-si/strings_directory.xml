@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">අනුපිළිවෙළට සකසන්න</string>
+    <string name="directory_sort_name">නම, A සිට Z</string>
+    <string name="directory_sort_name_descending">නම, Z සිට A</string>
+    <string name="directory_sort_added">අලුතින්ම එක් කළ</string>
+    <string name="directory_sort_updated">මෑතදී යාවත්කාලීන කළ</string>
+    <string name="directory_sort_rating">ඉහළම ශ්‍රේණිගත කළ</string>
+    <string name="directory_sort_downloads">වැඩියෙන්ම බාගත කළ</string>
+    <string name="directory_category">කාණ්ඩය</string>
+    <string name="directory_category_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> හි කාණ්ඩය</string>
+    <string name="directory_category_all">සියලු කාණ්ඩ</string>
+    <string name="directory_category_none">කාණ්ඩයක් නැත</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, අයිතම <xliff:g id="count" example="1">%2$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, අයිතම <xliff:g id="count" example="4">%2$d</xliff:g></item>
+    </plurals>
+    <string name="directory_category_value">කාණ්ඩය: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">කාණ්ඩය තෝරන්න</string>
+    <string name="directory_no_categories">කාණ්ඩ නැත</string>
+    <string name="directory_error_category">මෙම කාණ්ඩය මෙම වර්ගයේ අයිතම සඳහා ලබා ගත නොහැක.</string>
+</resources>

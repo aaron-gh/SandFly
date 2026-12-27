@@ -18,19 +18,19 @@
   <string name="granularity_web_heading">标题</string>
   <string name="granularity_web_link">链接</string>
   <string name="granularity_web_control">控件</string>
-  <string name="granularity_web_visited_link">访问过的链接</string>
-  <string name="granularity_web_unvisited_link">未访问过的链接</string>
+  <string name="granularity_web_visited_link">已访问的链接</string>
+  <string name="granularity_web_unvisited_link">未访问的链接</string>
   <string name="granularity_web_button">按钮</string>
   <string name="granularity_web_radio">单选按钮</string>
   <string name="granularity_web_checkbox">复选框</string>
-  <string name="granularity_web_editfield">修改字段</string>
-  <string name="granularity_web_focusable">可聚焦的内容</string>
-  <string name="granularity_web_h1">1 级标题</string>
-  <string name="granularity_web_h2">2 级标题</string>
-  <string name="granularity_web_h3">3 级标题</string>
-  <string name="granularity_web_h4">4 级标题</string>
-  <string name="granularity_web_h5">5 级标题</string>
-  <string name="granularity_web_h6">6 级标题</string>
+  <string name="granularity_web_editfield">编辑字段</string>
+  <string name="granularity_web_focusable">可获得焦点的项目</string>
+  <string name="granularity_web_h1">标题 1</string>
+  <string name="granularity_web_h2">标题 2</string>
+  <string name="granularity_web_h3">标题 3</string>
+  <string name="granularity_web_h4">标题 4</string>
+  <string name="granularity_web_h5">标题 5</string>
+  <string name="granularity_web_h6">标题 6</string>
   <string name="granularity_web_graphic">图片和视频</string>
   <string name="granularity_web_listitem">列表项</string>
   <string name="granularity_web_list">列表</string>
@@ -92,4 +92,507 @@
     <!-- Label for menu button for the speech bubble overlay.[CHAR_LIMIT=NONE] -->
     <string name="granularity_sentence">句子</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g>表情符号</string>
+    <string name="math_role">数学</string>
+    <string name="math_squared">%1$s 的平方</string>
+    <string name="math_cubed">%1$s 的立方</string>
+    <string name="math_power">%1$s 的 %2$s 次方</string>
+    <string name="math_power_end">%1$s 的 %2$s 次方，指数结束</string>
+    <string name="math_sub">%1$s 下标 %2$s</string>
+    <string name="math_sub_end">%1$s 下标 %2$s，下标结束</string>
+    <string name="math_prime">%1$s 撇</string>
+    <string name="math_double_prime">%1$s 两撇</string>
+    <string name="math_triple_prime">%1$s 三撇</string>
+    <string name="math_fraction_simple">%2$s 分之 %1$s</string>
+    <string name="math_fraction">分数，%2$s 分之 %1$s，分数结束</string>
+    <string name="math_square_root_simple">根号 %1$s</string>
+    <string name="math_square_root">根号 %1$s，根号结束</string>
+    <string name="math_cube_root_simple">三次根号 %1$s</string>
+    <string name="math_cube_root">三次根号 %1$s，根号结束</string>
+    <string name="math_root">%1$s 次根号 %2$s，根号结束</string>
+    <string name="math_absolute_value_simple">%1$s 的绝对值</string>
+    <string name="math_absolute_value">绝对值 %1$s，绝对值结束</string>
+    <string name="math_norm">范数 %1$s，范数结束</string>
+    <string name="math_floor">向下取整 %1$s，向下取整结束</string>
+    <string name="math_ceiling">向上取整 %1$s，向上取整结束</string>
+    <string name="math_from_to">%1$s，从 %2$s 到 %3$s</string>
+    <string name="math_lower_limit">%1$s，下限 %2$s</string>
+    <string name="math_upper_limit">%1$s，上限 %2$s</string>
+    <string name="math_limit_as">%1$s，当 %2$s</string>
+    <string name="math_approaches">趋近于</string>
+    <string name="math_bar">%1$s 拔</string>
+    <string name="math_hat">%1$s 帽</string>
+    <string name="math_vector">向量 %1$s</string>
+    <string name="math_dot_accent">%1$s 点</string>
+    <string name="math_double_dot_accent">%1$s 双点</string>
+    <string name="math_tilde">%1$s 波浪</string>
+    <string name="math_underlined">%1$s 下划线</string>
+    <string name="math_with_above">%1$s 上方有 %2$s</string>
+    <string name="math_with_below">%1$s 下方有 %2$s</string>
+    <string name="math_function_of">%1$s %2$s</string>
+    <string name="math_capital">大写 %1$s</string>
+    <string name="math_negative">负</string>
+    <string name="math_matrix">%1$d 行 %2$d 列矩阵</string>
+    <string name="math_determinant">%1$d 行 %2$d 列行列式</string>
+    <string name="math_table">%1$d 行 %2$d 列表格</string>
+    <string name="math_column_matrix">%1$d 行 %2$d 列列矩阵</string>
+    <string name="math_row_matrix">%1$d 行 %2$d 列行矩阵</string>
+    <plurals name="math_cases">
+        <item quantity="other">%d 种情况</item>
+    </plurals>
+    <string name="math_case">情况 %1$d</string>
+    <string name="math_if">当</string>
+    <string name="math_row">第 %1$d 行</string>
+    <string name="math_column">第 %1$d 列</string>
+    <string name="math_open_paren">左括号</string>
+    <string name="math_close_paren">右括号</string>
+    <string name="math_open_bracket">左方括号</string>
+    <string name="math_close_bracket">右方括号</string>
+    <string name="math_open_brace">左花括号</string>
+    <string name="math_close_brace">右花括号</string>
+    <string name="math_open_angle">左尖括号</string>
+    <string name="math_close_angle">右尖括号</string>
+    <string name="math_empty">空</string>
+    <string name="math_in">进入%1$s</string>
+    <string name="math_out_of">离开%1$s</string>
+    <string name="math_end">数学内容末尾</string>
+    <string name="math_start">数学内容开头</string>
+    <string name="math_zoomed_in">已放大到最内层</string>
+    <string name="math_zoomed_out">已缩小到最外层</string>
+    <string name="math_numerator">分子</string>
+    <string name="math_denominator">分母</string>
+    <string name="math_base">底数</string>
+    <string name="math_exponent">指数</string>
+    <string name="math_subscript">下标</string>
+    <string name="math_radicand">被开方数</string>
+    <string name="math_index">根指数</string>
+    <string name="math_lower_limit_part">下限</string>
+    <string name="math_upper_limit_part">上限</string>
+    <string name="math_below">下方</string>
+    <string name="math_above">上方</string>
+    <string name="math_plus">加</string>
+    <string name="math_minus">减</string>
+    <string name="math_times">乘</string>
+    <string name="math_divided_by">除以</string>
+    <string name="math_plus_or_minus">正负</string>
+    <string name="math_minus_or_plus">负正</string>
+    <string name="math_equals">等于</string>
+    <string name="math_not_equal">不等于</string>
+    <string name="math_less_than">小于</string>
+    <string name="math_greater_than">大于</string>
+    <string name="math_less_or_equal">小于或等于</string>
+    <string name="math_greater_or_equal">大于或等于</string>
+    <string name="math_approximately">约等于</string>
+    <string name="math_identical">恒等于</string>
+    <string name="math_similar">相似于</string>
+    <string name="math_congruent">全等于</string>
+    <string name="math_proportional">正比于</string>
+    <string name="math_much_less">远小于</string>
+    <string name="math_much_greater">远大于</string>
+    <string name="math_defined_as">定义为</string>
+    <string name="math_infinity">无穷大</string>
+    <string name="math_partial">偏</string>
+    <string name="math_del">倒三角</string>
+    <string name="math_element_of">属于</string>
+    <string name="math_not_element_of">不属于</string>
+    <string name="math_contains">包含元素</string>
+    <string name="math_subset">包含于</string>
+    <string name="math_subset_or_equal">包含于或等于</string>
+    <string name="math_superset">包含</string>
+    <string name="math_superset_or_equal">包含或等于</string>
+    <string name="math_union">并</string>
+    <string name="math_intersection">交</string>
+    <string name="math_set_minus">差</string>
+    <string name="math_empty_set">空集</string>
+    <string name="math_for_all">对所有</string>
+    <string name="math_there_exists">存在</string>
+    <string name="math_there_does_not_exist">不存在</string>
+    <string name="math_not">非</string>
+    <string name="math_and">且</string>
+    <string name="math_or">或</string>
+    <string name="math_right_arrow">右箭头</string>
+    <string name="math_left_arrow">左箭头</string>
+    <string name="math_left_right_arrow">左右箭头</string>
+    <string name="math_implies">蕴含</string>
+    <string name="math_implied_by">被蕴含于</string>
+    <string name="math_if_and_only_if">当且仅当</string>
+    <string name="math_maps_to">映射到</string>
+    <string name="math_up_arrow">上箭头</string>
+    <string name="math_down_arrow">下箭头</string>
+    <string name="math_ellipsis">省略号</string>
+    <string name="math_vertical_ellipsis">竖直省略号</string>
+    <string name="math_diagonal_ellipsis">斜省略号</string>
+    <string name="math_composed_with">复合</string>
+    <string name="math_degrees">度</string>
+    <string name="math_angle">角</string>
+    <string name="math_measured_angle">测量角</string>
+    <string name="math_perpendicular">垂直于</string>
+    <string name="math_parallel">平行于</string>
+    <string name="math_triangle">三角形</string>
+    <string name="math_divides">整除</string>
+    <string name="math_therefore">所以</string>
+    <string name="math_because">因为</string>
+    <string name="math_factorial">阶乘</string>
+    <string name="math_percent">百分号</string>
+    <string name="math_direct_sum">直和</string>
+    <string name="math_tensor_product">张量积</string>
+    <string name="math_slash">除以</string>
+    <string name="math_sum">求和</string>
+    <string name="math_product">求积</string>
+    <string name="math_coproduct">余积</string>
+    <string name="math_integral">积分</string>
+    <string name="math_double_integral">二重积分</string>
+    <string name="math_triple_integral">三重积分</string>
+    <string name="math_contour_integral">环路积分</string>
+    <string name="math_big_union">并</string>
+    <string name="math_big_intersection">交</string>
+    <string name="math_sine">正弦</string>
+    <string name="math_cosine">余弦</string>
+    <string name="math_tangent">正切</string>
+    <string name="math_cotangent">余切</string>
+    <string name="math_secant">正割</string>
+    <string name="math_cosecant">余割</string>
+    <string name="math_arcsine">反正弦</string>
+    <string name="math_arccosine">反余弦</string>
+    <string name="math_arctangent">反正切</string>
+    <string name="math_hyperbolic_sine">双曲正弦</string>
+    <string name="math_hyperbolic_cosine">双曲余弦</string>
+    <string name="math_hyperbolic_tangent">双曲正切</string>
+    <string name="math_hyperbolic_cotangent">双曲余切</string>
+    <string name="math_log">对数</string>
+    <string name="math_natural_log">自然对数</string>
+    <string name="math_exponential">指数函数</string>
+    <string name="math_limit">极限</string>
+    <string name="math_limit_inferior">下极限</string>
+    <string name="math_limit_superior">上极限</string>
+    <string name="math_maximum">最大值</string>
+    <string name="math_minimum">最小值</string>
+    <string name="math_supremum">上确界</string>
+    <string name="math_infimum">下确界</string>
+    <string name="math_determinant_function">行列式</string>
+    <string name="math_dimension">维数</string>
+    <string name="math_kernel">核</string>
+    <string name="math_degree_function">次数</string>
+    <string name="math_gcd">最大公约数</string>
+    <string name="math_argument">辐角</string>
+    <string name="math_probability">概率</string>
+    <string name="math_modulo">模</string>
+    <string name="math_alpha">阿尔法</string>
+    <string name="math_beta">贝塔</string>
+    <string name="math_gamma">伽马</string>
+    <string name="math_delta">德尔塔</string>
+    <string name="math_epsilon">艾普西隆</string>
+    <string name="math_zeta">泽塔</string>
+    <string name="math_eta">伊塔</string>
+    <string name="math_theta">西塔</string>
+    <string name="math_iota">约塔</string>
+    <string name="math_kappa">卡帕</string>
+    <string name="math_lambda">兰姆达</string>
+    <string name="math_mu">缪</string>
+    <string name="math_nu">纽</string>
+    <string name="math_xi">克西</string>
+    <string name="math_omicron">奥密克戎</string>
+    <string name="math_pi">派</string>
+    <string name="math_rho">柔</string>
+    <string name="math_sigma">西格玛</string>
+    <string name="math_tau">陶</string>
+    <string name="math_upsilon">宇普西隆</string>
+    <string name="math_phi">斐</string>
+    <string name="math_chi">希</string>
+    <string name="math_psi">普西</string>
+    <string name="math_omega">欧米伽</string>
+    <string name="math_real_numbers">实数集</string>
+    <string name="math_natural_numbers">自然数集</string>
+    <string name="math_integers">整数集</string>
+    <string name="math_rational_numbers">有理数集</string>
+    <string name="math_complex_numbers">复数集</string>
+    <string name="math_script_l">花体 l</string>
+    <string name="math_h_bar">h 拔</string>
+    <string name="math_aleph">阿列夫</string>
+    <plurals name="math_unit_m">
+        <item quantity="other">米</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="other">厘米</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="other">毫米</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="other">千米</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="other">微米</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="other">纳米</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="other">秒</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="other">毫秒</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="other">微秒</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="other">纳秒</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="other">分钟</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="other">小时</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="other">克</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="other">千克</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="other">毫克</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="other">微克</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="other">牛顿</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="other">千牛顿</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="other">焦耳</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="other">千焦耳</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="other">兆焦耳</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="other">瓦特</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="other">千瓦</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="other">兆瓦</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="other">帕斯卡</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="other">千帕</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="other">百帕</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="other">赫兹</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="other">千赫兹</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="other">兆赫兹</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="other">吉赫兹</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="other">伏特</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="other">毫伏</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="other">千伏</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="other">安培</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="other">毫安</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="other">欧姆</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="other">千欧</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="other">兆欧</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="other">开尔文</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="other">摄氏度</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="other">华氏度</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="other">摩尔</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="other">毫摩尔</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="other">升</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="other">毫升</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="other">电子伏特</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="other">千电子伏特</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="other">兆电子伏特</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="other">库仑</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="other">特斯拉</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="other">坎德拉</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="other">磅</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="other">英尺</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="other">英寸</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="other">英里</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="other">千瓦时</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="other">瓦时</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="other">分贝</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="other">标准大气压</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="other">巴</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="other">卡路里</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="other">千卡</item>
+    </plurals>
+    <string name="math_bold">粗体 %1$s</string>
+    <string name="math_script">花体 %1$s</string>
+    <string name="math_fraktur">哥特体 %1$s</string>
+    <string name="math_dot_product">点乘</string>
+    <string name="math_cross_product">叉乘</string>
+    <string name="math_magnitude">%1$s 的模</string>
+    <string name="math_per">每</string>
+    <string name="math_yields">生成</string>
+    <string name="math_equilibrium">可逆生成</string>
+    <string name="math_state_aq">水溶液</string>
+    <string name="math_state_s">固体</string>
+    <string name="math_state_l">液体</string>
+    <string name="math_state_g">气体</string>
+    <string name="math_derivative">%1$s 对 %2$s 的导数</string>
+    <string name="math_second_derivative">%1$s 对 %2$s 的二阶导数</string>
+    <string name="math_partial_derivative">%1$s 对 %2$s 的偏导数</string>
+    <string name="math_second_partial_derivative">%1$s 对 %2$s 的二阶偏导数</string>
+    <string name="math_derivative_by">对 %1$s 求导</string>
+    <string name="math_partial_derivative_by">对 %1$s 求偏导</string>
+    <string name="math_bra">左矢 %1$s</string>
+    <string name="math_ket">右矢 %1$s</string>
+    <string name="math_braket">左矢 %1$s 右矢 %2$s</string>
+    <string name="math_nuclide">%1$s %2$s，原子序数 %3$s</string>
+    <string name="seq_alanine">丙氨酸</string>
+    <string name="seq_arginine">精氨酸</string>
+    <string name="seq_asparagine">天冬酰胺</string>
+    <string name="seq_aspartic_acid">天冬氨酸</string>
+    <string name="seq_cysteine">半胱氨酸</string>
+    <string name="seq_glutamic_acid">谷氨酸</string>
+    <string name="seq_glutamine">谷氨酰胺</string>
+    <string name="seq_glycine">甘氨酸</string>
+    <string name="seq_histidine">组氨酸</string>
+    <string name="seq_isoleucine">异亮氨酸</string>
+    <string name="seq_leucine">亮氨酸</string>
+    <string name="seq_lysine">赖氨酸</string>
+    <string name="seq_methionine">甲硫氨酸</string>
+    <string name="seq_phenylalanine">苯丙氨酸</string>
+    <string name="seq_proline">脯氨酸</string>
+    <string name="seq_serine">丝氨酸</string>
+    <string name="seq_threonine">苏氨酸</string>
+    <string name="seq_tryptophan">色氨酸</string>
+    <string name="seq_tyrosine">酪氨酸</string>
+    <string name="seq_valine">缬氨酸</string>
+    <string name="seq_stop">终止</string>
+    <string name="seq_dna">DNA 序列</string>
+    <string name="seq_rna">RNA 序列</string>
+    <string name="seq_protein">蛋白质序列</string>
+    <string name="seq_gc">GC 含量百分之 %1$d</string>
+    <string name="seq_codon">密码子 %1$d</string>
+    <string name="seq_base">碱基 %1$d，%2$s</string>
+    <string name="seq_residue">残基 %1$d</string>
+    <string name="seq_end">序列末尾</string>
+    <string name="seq_start">序列开头</string>
+    <string name="seq_end_of_codon">密码子末尾</string>
+    <string name="seq_start_of_codon">密码子开头</string>
+    <plurals name="seq_bases">
+        <item quantity="other">%d 个碱基</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="other">%d 个密码子</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="other">%d 个残基</item>
+    </plurals>
+    <string name="chart_bar">柱状图</string>
+    <string name="chart_line">折线图</string>
+    <string name="chart_pie">饼图</string>
+    <string name="chart_scatter">散点图</string>
+    <string name="chart_chart">图表</string>
+    <string name="chart_unnamed_series">系列</string>
+    <string name="chart_largest">最大 %1$s，百分之 %2$d</string>
+    <string name="chart_lowest">最低 %1$s，%2$s</string>
+    <string name="chart_highest">最高 %1$s，%2$s</string>
+    <string name="chart_trend_rising">上升</string>
+    <string name="chart_trend_falling">下降</string>
+    <string name="chart_trend_flat">无明显趋势</string>
+    <string name="chart_percent">百分之 %1$d</string>
+    <string name="chart_up">上升 %1$s</string>
+    <string name="chart_down">下降 %1$s</string>
+    <string name="chart_end">系列末尾</string>
+    <string name="chart_start">系列开头</string>
+    <string name="chart_one_series">唯一系列</string>
+    <string name="chart_last_series">最后一个系列</string>
+    <string name="chart_first_series">第一个系列</string>
+    <string name="chart_series">第 %1$d 个系列，共 %2$d 个，%3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="other">%d 个系列</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="other">%d 个柱形</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="other">%d 个扇区</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="other">%d 个点</item>
+    </plurals>
+    <string name="chart_point_of">第 %1$d 个点，共 %2$d 个</string>
 </resources>

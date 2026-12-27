@@ -319,7 +319,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Visada rodyti šį pranešimą, kai subtitrai pasiekiami</string>
   <string name="bd_usb_connect_dialog_title">Brailio rašmenų ekranas prijungtas prie USB prievado</string>
   <string name="bd_usb_connect_dialog_message">Įrenginio „%s“ akumuliatorius naudojamas Brailio rašmenų ekranui įkrauti.\n\nJei reikia perjungti į „Bluetooth“, atjunkite USB ar USB šakotuvą ir eikite į „SandFly“ nustatymus &gt; „Brailio rašmenų ekranas“.</string>
-  <string name="bd_device">telefonas</string>
+  <string name="bd_device_phone">telefonas</string>
+  <string name="bd_device_tablet">planšetinis kompiuteris</string>
   <string name="bd_battery_low_dialog_title">%s senka akumuliatorius</string>
   <string name="bd_battery_low_dialog_message">Įrenginio „%s“ akumuliatorius naudojamas Brailio rašmenų ekranui įkrauti.\n\nSiekdami tausoti energiją, atlikite toliau nurodytus veiksmus.\n\n
     1. Eikite į Brailio rašmenų ekrano nustatymų skiltį.\n
@@ -349,4 +350,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Brailio rašto išvestis ekrane išjungta</string>
     <string name="pref_secondary_output_code_title">Antrinė Brailio lentelė</string>
     <string name="pref_secondary_output_code_none">Nėra</string>
+    <string name="bd_preference_key_learning_mode_title">Praktikuoti Brailio rašmenų ekrano komandas</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Išmokite Brailio rašmenų ekrane pasiekiamas komandas</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Prijunkite Brailio rašmenų ekraną, kad išmoktumėte komandas</string>
+    <string name="bd_learning_mode_instructions">Paspauskite Brailio rašmenų ekrano klavišą, kad sužinotumėte jo funkciją. Norėdami išeiti, paspauskite Control su W arba Escape.</string>
+    <string name="bd_learning_mode_outro_message">Mokymosi režimas stabdomas</string>
+    <string name="bd_learning_mode_no_display_found">Ekranas nerastas, mokymosi režimas stabdomas. Prijunkite Brailio rašmenų ekraną ir vėl paleiskite mokymosi režimą.</string>
+    <string name="display_access_channel">Programos, naudojančios Brailio rašmenų ekraną</string>
+    <string name="display_access_ask_title">Leisti <xliff:g id="app" example="LinDeck">%1$s</xliff:g> naudoti jūsų Brailio rašmenų ekraną?</string>
+    <string name="display_access_ask_text">SandFly naudoja ekraną, kol leisite.</string>
+    <string name="display_access_warning">Kol <xliff:g id="app" example="LinDeck">%1$s</xliff:g> naudoja Brailio rašmenų ekraną, ji gauna kiekvieną ekrane paspaustą klavišą, įskaitant tai, ką įvedate, ir rodo langeliuose tai, ką pasirenka. Tuo metu SandFly ekrano nenaudoja. Leiskite tik patikimoms programoms.</string>
+    <string name="display_access_allow">Leisti</string>
+    <string name="display_access_deny">Neleisti</string>
+    <string name="display_access_apps_title">Programos, naudojančios Brailio rašmenų ekraną</string>
+    <string name="display_access_apps_summary">Programos, kurioms leidžiate, gali naudoti Brailio rašmenų ekraną su savo BRLTTY. Kol viena jų tai daro, SandFly ekrano nenaudoja, o programa gauna kiekvieną jame paspaustą klavišą.</string>
+    <string name="display_access_apps_none">Jokia programa negali naudoti Brailio rašmenų ekrano.</string>
+    <string name="pref_bd_math_code_title">Matematikos Brailio kodas</string>
+    <string name="pref_bd_latex_as_math_title">Rodyti LaTeX kaip matematiką</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB techninis</string>
+    <string name="pref_bd_following_items_title">Rodyti tolesnius elementus kelių eilučių ekranuose</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad grafinė sritis</string>
+    <string name="pref_bd_graphic_area_text_title">Tekstas</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Sufokusuoto elemento vaizdas</string>
 </resources>

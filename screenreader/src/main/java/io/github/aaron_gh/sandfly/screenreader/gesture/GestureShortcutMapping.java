@@ -106,12 +106,10 @@ import androidx.annotation.StringRes;
 import androidx.annotation.VisibleForTesting;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.backup.SettingsProfiles;
-import io.github.aaron_gh.sandfly.screenreader.utils.SandFlySharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GestureShortcutProvider;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils;
-import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
 import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 import io.github.aaron_gh.sandfly.utils.Logger;
@@ -128,8 +126,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * The class provides gesture and action mappings in TalkBack for quick access. It updates cache
@@ -7417,23 +7417,27 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
   private final List<HashMap<Integer, String>> gestureIdToActionKey = new ArrayList<>();
   private HashMap<Integer, String> fingerprintGestureIdToActionKey = new HashMap<>();
 
+  // The preference keys that the map was last loaded from.
+  private Set<String> loadedKeys = new HashSet<>();
+
   // The preference key of each gesture, which names it in the gestures of each app.
   private volatile Map<Integer, String> gestureIdToKey = new HashMap<>();
 
   /**
-   * Reloads preferences whenever their values change, except keyboard shortcuts: choosing a keymap
-   * saves each of them, and reloading the gestures for each one held the main thread for seconds.
-   * Settings profiles also write many settings at once; they are loaded once afterwards, in {@link
-   * #onSettingsProfilesApplied}.
+   * Reloads the gestures when a setting they are loaded from changes. Reloading them for every
+   * setting, such as each step of the speech rate, held the main thread for 0.1 to 0.2 seconds on
+   * some phones. Settings profiles write many settings at once; they are loaded once afterwards, in
+   * {@link #onSettingsProfilesApplied}.
    */
   private final OnSharedPreferenceChangeListener sharedPreferenceChangeListener =
       (prefs, key) -> {
-        if (SandFlySharedPreferencesUtils.isKeyComboPreference(key)
-            || SelectorController.isCurrentSettingKey(context, key)
-            || SettingsProfiles.isWriting()) {
+        if (SettingsProfiles.isWriting()) {
           return;
         }
-        loadGestureIdToActionKeyMap();
+        // The key is null when all settings are cleared.
+        if (key == null || loadedKeys.contains(key)) {
+          loadGestureIdToActionKeyMap();
+        }
         if (context.getResources().getString(R.string.pref_gesture_set_key).equals(key)) {
           currentGestureSet =
               SharedPreferencesUtils.getIntFromStringPref(
@@ -7840,6 +7844,15 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     boolean swipesBeforeLift = SwipesBeforeLift.isOn(context);
     boolean androidGestureNavigation = AndroidGestureNavigation.isOn(context);
     loadedForAndroidGestureNavigation = androidGestureNavigation;
+    Set<String> keys = new HashSet<>();
+    // The settings that decide which gestures are loaded and what they run until changed.
+    keys.add(GestureLayout.KEY);
+    keys.add(GestureLayout.TWO_FINGER_SWIPES_KEY);
+    keys.add(GestureProfiles.KEY);
+    keys.add(GestureProfiles.ACTIVE_KEY);
+    keys.add(context.getString(R.string.pref_swipes_before_lift_key));
+    keys.add(context.getString(R.string.pref_android_gesture_navigation_key));
+    keys.add(context.getString(R.string.pref_diagnosis_mode_key));
 
     HashMap<Integer, String> newFingerPrintGestureIdToActionKey = new HashMap<>();
     for (int index = 0; index < NUMBER_OF_GESTURE_SET; index++) {
@@ -7862,6 +7875,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
                   || gesture == SandFlyGesture.ONE_FINGER_DOUBLE_TAP_AND_HOLD)) {
             String baseKey = context.getString(gesture.keyId);
             String keyId = getPrefKeyWithGestureSet(GestureLayout.key(prefs, baseKey), index);
+            keys.add(keyId);
             gestureIdToActionKeyMap.put(
                 gesture.gestureId,
                 prefs.getString(
@@ -7906,6 +7920,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
             GestureLayout.defaultValue(
                 context, prefs, baseKey, context.getString(gesture.defaultActionId));
         String keyId = getPrefKeyWithGestureSet(GestureLayout.key(prefs, baseKey), index);
+        keys.add(keyId);
         String action = prefs.getString(keyId, defaultAction);
         // When diagnosis-mode is on, override a gesture to dump node-tree to logs.
         if ((gesture == SandFlyGesture.FOUR_FINGER_SINGLE_TAP)
@@ -7954,6 +7969,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
       }
     }
     fingerprintGestureIdToActionKey = newFingerPrintGestureIdToActionKey;
+    loadedKeys = keys;
   }
 
   /**

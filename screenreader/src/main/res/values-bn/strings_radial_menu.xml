@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">বাতিল করুন</string>
     <string name="radial_menu_closed">মেনু বন্ধ হয়েছে</string>
     <string name="hint_radial_menu">স্ক্রিনের মাঝখানে টাচ করে কোনও আইটেমের দিকে স্লাইড করুন, তারপর সেটি বেছে নিতে আঙুল তুলুন। বন্ধ করতে মাঝখানে আঙুল তুলুন।</string>
+    <string name="hint_radial_menu_at_touch">মেনু যেখানে খুলেছে সেখানে টাচ করে কোনও আইটেমের দিকে স্লাইড করুন, তারপর বেছে নিতে আঙুল তুলুন। বন্ধ করতে মাঝখানে আঙুল তুলুন।</string>
 </resources>

@@ -2,7 +2,7 @@
 
 SandFly leest nieuwe meldingen voor zodra ze binnenkomen, en kan de meldingen in het meldingenpaneel op verzoek of op een vast tijdstip voorlezen. **Meldingen** in Instellingen voor SandFly stelt in welke meldingen SandFly voorleest, wat het zegt, in welke stem, en wanneer. Het zet ook de meldingenlijst van SandFly aan, die de plaats van het meldingenpaneel kan innemen.
 
-Inkomende gesprekken worden altijd voorgelezen, wat de meldingsinstellingen ook zijn.
+Inkomende gesprekken worden altijd voorgelezen, wat de meldingsinstellingen ook zijn. **Uitgebreidheidsniveau** > **Beller aankondigen** stelt in of de beller één keer, twee tot vijf keer, herhaald zolang het gesprek overgaat of niet wordt uitgesproken. Zie [](#verbosity-announcements).
 
 ### Toegang tot meldingen {#notifications-access}
 
@@ -14,13 +14,17 @@ Sommige functies vereisen toegang tot meldingen voor SandFly, die de Android-ins
 - Het stoppen van een melding als die wordt gesloten of verwijderd.
 - Samenvattingen van de meldingen in het meldingenpaneel.
 - De meldingenlijst van SandFly.
-- Het beëindigen van het lopende gesprek van een app, zoals WhatsApp, met **Gesprek beëindigen**. Zie [](#commands-calls).
+- Het beëindigen van het lopende gesprek van een app, zoals WhatsApp, met **Gesprek beëindigen** of **Secundaire actie**. Zie [](#commands-calls).
+- De beller van een gesprek in een app herhalen met **Uitgebreidheidsniveau** > **Beller aankondigen**, en de beller van een telefoongesprek uitspreken terwijl de telefoon is vergrendeld als de telefoon-app de beller verbergt voor schermlezers. Zie [](#verbosity-announcements).
+- **Meldingen op vergrendelscherm voorlezen als het scherm aangaat**. Zie [](#notifications-summary).
+- **Aantal meldingen**, uitgesproken als het scherm aangaat. Zie [](#verbosity-screen-on-off).
+- **Terugspoelen** en **Vooruitspoelen** in de meeste apps. Zonder toegang tot meldingen sturen deze opdrachten de mediatoets voor terugspoelen of vooruitspoelen, die weinig apps gebruiken.
 
 Om toegang tot meldingen te geven, selecteer je **Toegang tot meldingen aanzetten** op het scherm **Wanneer voorlezen**, **Stop met lezen** of **Samenvatting en tijd**, en zet je SandFly aan in de lijst. Het item wordt alleen getoond zolang SandFly geen toegang tot meldingen heeft. SandFly maakt alleen verbinding met meldingen terwijl SandFly aanstaat.
 
 ### Het voorlezen van meldingen aan- of uitzetten {#notifications-speech-on-off}
 
-**Meldingen** > **Meldingen uitspreken** zet het voorlezen van nieuwe meldingen aan of uit. Standaard aan. Inkomende gesprekken worden voorgelezen terwijl deze instelling uitstaat.
+**Meldingen** > **Meldingen uitspreken** zet het voorlezen van nieuwe meldingen aan of uit. Standaard aan. Inkomende gesprekken worden voorgelezen terwijl deze instelling uitstaat, zoals **Uitgebreidheidsniveau** > **Beller aankondigen** instelt.
 
 Je kunt het voorlezen van meldingen ook aan of uit zetten met:
 
@@ -79,6 +83,7 @@ Onder **Meldingen** > **Meldingen voorlezen** > **Stem**:
 - **Stem**: leest meldingen voor met een van je stemprofielen, met alle instellingen daarvan, zoals een andere spraakengine, tempo en toonhoogte. De standaardinstelling is **SandFly's stem**.
 - **Stemprofielen**: opent de stemprofielen, waar je ze maakt en wijzigt. Zie [](#speech-voice-profiles).
 - **Door de spraak van SandFly heen voorlezen met een andere stem**: zie hieronder. Standaard uit.
+- **Audiokanaal voor meldingen**: het volume waarop meldingen worden voorgelezen: **Zelfde als SandFly-audiokanaal**, de standaardinstelling, **Toegankelijkheidsvolume**, **Mediavolume**, **Meldingsvolume**, **Belvolume**, **Alarmvolume** of **Gespreksvolume, oorspeaker**. **Zelfde als SandFly-audiokanaal** volgt **Audio-uitvoer** > **SandFly-audiokanaal**. Zie [](#sound-speech-volume). Met een ander volume wordt een melding in de stem van SandFly voorgelezen via een eigen verbinding met de spraakengine, na de huidige spraak, ook met **Door de spraak van SandFly heen voorlezen met een andere stem** aan. Samenvattingen, de tijd en het batterijniveau in de stem voor meldingen worden via dezelfde verbinding uitgesproken, in één wachtrij. Het voorlezen van meldingen telt niet als audio van een andere app: het stopt of dempt de spraak van SandFly niet, **Tijdens het afspelen van media** geldt er niet voor, en op het gespreksvolume werken de volumetoetsen niet zoals tijdens een gesprek. Het wordt afgespeeld op het apparaat dat Android voor dat volume gebruikt, niet op een apparaat dat in **Audio-uitvoer** is gekozen, en andere audio wordt niet zachter gezet terwijl het speelt. Het meldings-, bel- en alarmvolume volgen de stille modus en Niet storen zoals Android ze op dat volume toepast. Het geluid vóór meldingen speelt op het volume van de geluiden van SandFly.
 - **Taal detecteren**: zegt elke melding in de taal waarin die is geschreven. Vereist **Spraak** > **Automatisch van taal wisselen**. Zie [](#speech-languages). Standaard uit.
 - **Geluid vóór meldingen**: speelt een geluid af vóór elke melding. Standaard uit.
 
@@ -207,6 +212,7 @@ Alle instellingen staan standaard uit, behalve **Zakmodus** en **Ook wanneer de 
 - **Toegang tot meldingen aanzetten**: samenvattingen vereisen dit. Alleen getoond zolang SandFly geen toegang tot meldingen heeft.
 - **Meldingen nu voorlezen**: leest de meldingen in het meldingenpaneel voor. Vereist dat SandFly aanstaat.
 - **Meldingen elke dag voorlezen**: leest ze elke dag voor op **Tijdstip**, standaard 08:00.
+- **Meldingen op vergrendelscherm voorlezen als het scherm aangaat**: als het scherm aangaat terwijl de telefoon is vergrendeld, leest SandFly één keer de meldingen voor die het vergrendelscherm toont, in de volgorde van het meldingenpaneel, na de aankondiging bij scherm aan. Elke melding wordt voorgelezen als app, titel en tekst. Doorlopende meldingen worden weggelaten, en **Apps**, **Woorden en vervangingen**, **Soorten meldingen** en **Regels** zijn van toepassing. Alleen wat de instellingen voor het vergrendelscherm van Android tonen, wordt voorgelezen: niets als het vergrendelscherm geen meldingen toont, geen stille meldingen als het die verbergt, en alleen de app van een melding waarvan het de inhoud verbergt, zoals **Voorlezen van privémeldingen** instelt. Er wordt niets voorgelezen als er geen meldingen zijn of als de telefoon eerst wordt ontgrendeld. Een aanraking, een gebaar, het ontgrendelen van de telefoon of het uitgaan van het scherm stopt het voorlezen. Standaard uit.
 - **Nieuwste eerst**: leest de nieuwste melding eerst voor. Standaard uit.
 - **Jouw naam**: een naam voor de begroeting aan het begin, zoals "Goedemorgen. Sam."
 - **Pauze tussen meldingen**: van **Uit**, de standaardinstelling, tot 5 seconden.
@@ -219,6 +225,7 @@ Onder **Tijdaankondigingen**:
 - **Wekkers en herinneringen inschakelen**: opent de Android-instelling waarmee SandFly de tijd precies op tijd kan zeggen. Zonder deze instelling kan Android de aankondigingen uitstellen. Alleen getoond zolang **Zeg de tijd elke** niet op **Uit** staat en de instelling uit staat. SandFly opent deze Android-instelling ook als je een interval kiest voor **Zeg de tijd elke** of **Meldingen elke dag voorlezen** aanzet, tenzij die al aan staat.
 - **Tijdnotatie**: wat SandFly zegt, met de tijdelijke aanduidingen `{time}`, `{date}` en `{battery}`, het batterijpercentage. De standaardinstelling is "Het is {time}".
 - **Stem**: **Stem voor meldingen**, de standaardinstelling, **SandFly's stem**, of een stemprofiel.
+- **Rustige uren**: de tijd wordt niet op een interval gezegd van **Begin** tot **Einde**, standaard 22:00 en 07:00. **Einde** kan eerder zijn dan **Begin**, voor een periode over middernacht. Op **Einde** wordt de tijd nog wel gezegd. Opdrachten die de tijd zeggen, worden niet beïnvloed. Standaard uit.
 
 Samenvattingen worden voorgelezen in de stem voor meldingen.
 
@@ -229,7 +236,7 @@ Om het batterijniveau op een interval te laten zeggen, zie **Uitgebreidheidsnive
 **Meldingen** > **Meldingsgeschiedenis** toont de laatste 100 meldingen die zijn binnengekomen sinds SandFly is gestart, met de tijd waarop elke melding binnenkwam, of die is voorgelezen, waarom niet, zoals "Niet voorgelezen: Niet storen", en wat SandFly heeft gezegd. De geschiedenis wordt alleen in het geheugen bewaard.
 
 - **Meldingsgeschiedenis bewaren**: standaard aan.
-- **Geschiedenis wissen**
+- **Geschiedenis wissen**: verwijdert elke melding uit de geschiedenis, nadat je bevestigt als er meer dan één is.
 
 Selecteer een melding voor deze acties, getoond met de naam van de app, zoals Chat:
 
@@ -238,6 +245,8 @@ Selecteer een melding voor deze acties, getoond met de naam van de app, zoals Ch
 - **Lees eerst Chat**: zet de app op **Lees eerst**.
 - **Lees dit soort meldingen niet**: voegt een reguliere expressie toe die overeenkomt met meldingen zoals deze, aan **Geen meldingen voorlezen met**.
 - **Kopiëren**: kopieert de titel en tekst.
+
+Om de geschiedenis te openen vanuit de snelle instellingen van het systeem, voeg je de tegel **Meldingsgeschiedenis** toe. Terwijl de telefoon is vergrendeld, opent de tegel de geschiedenis nadat je ontgrendelt.
 
 ### Test de instellingen {#notifications-test}
 
@@ -264,6 +273,8 @@ In de lijst:
 - Elke melding heeft zijn acties en, waar de app dit aanbiedt, een antwoordveld met **Verzenden**.
 - Mediameldingen tonen **Wordt afgespeeld** of **Gepauzeerd**, met **Vorige**, **Afspelen** of **Onderbreken**, en **Volgende**.
 - Een melding zonder tekst, zoals een weermelding met een eigen opmaak, wordt voorgelezen met de tekst van de opmaak, of anders met de subtekst, infotekst of samenvattingstekst.
+- Meldingen zonder titel en zonder tekst, die alleen als app-naam en tijd zouden worden voorgelezen, staan niet in de lijst. Mediameldingen staan er wel in.
+- Meldingen die het systeempaneel verbergt, staan niet in de lijst: die van onderbroken apps, die welke Niet storen verbergt, en op Xiaomi-telefoons de meldingen van voorgrondservices van Xiaomi-systeemapps, zoals Mi Connect.
 - Tekst langer dan ongeveer 160 tekens wordt ingekort. De actie **Toon alles** leest de hele tekst voor, en **Minder tonen** kort die weer in.
 - **Sluiten** verwijdert een melding, en **Alles wissen** verwijdert alle meldingen die verwijderd kunnen worden.
 - **Snelle instellingen** opent de snelle instellingen.
@@ -274,7 +285,15 @@ Instellingen voor de lijst:
 
 - **Meldingen nieuwste eerst weergeven, zonder groepen**: elke melding is een item op zichzelf, nieuwste eerst, voorgelezen als app, tijd, titel en tekst. Standaard uit.
 - **Mediaspelers weglaten uit de meldingenlijst**: laat meldingen van mediaspelers weg. Het aantal meldingen dat wordt voorgelezen als het scherm aangaat, laat die ook weg. Standaard uit.
-- **Meldingsdetails**: welke delen van een melding de lijst voorleest, en in welke volgorde: **Titel**, **Tekst**, **App-naam**, **Tijdstip** en **Afspelen of pauzeren**. Elk deel is een selectievakje, standaard allemaal aangevinkt, en heeft de acties **Omhoog verplaatsen** en **Omlaag verplaatsen**.
+- **Meldingsdetails**: welke delen van een melding de lijst voorleest, en in welke volgorde: **Titel**, **Tekst**, **App-naam**, **Tijdstip** en **Afspelen of pauzeren**. Elk deel is een selectievakje, standaard allemaal aangevinkt, en heeft de acties **Omhoog verplaatsen**, **Omlaag verplaatsen**, **Naar boven verplaatsen**, **Naar onder verplaatsen** en **Verplaatsen vóór…**.
+
+#### Gevoelige inhoud van meldingen {#notifications-sensitive}
+
+Vanaf Android 15 verbergt Android de tekst van meldingen die het gevoelig vindt, zoals meldingen met een inlogcode, voor apps met toegang tot meldingen. Zo'n melding heeft de app-naam als titel en een tekst die meldt dat gevoelige inhoud is verborgen, op een Engelstalige telefoon "Sensitive notification content hidden".
+
+SandFly toont de hele tekst van deze meldingen in de lijst op basis van wat Android aan schermlezers doorgeeft als een melding binnenkomt. Dat werkt niet voor een melding die binnenkwam terwijl de telefoon was vergrendeld, of terwijl SandFly uitstond.
+
+Met **Meldingen** > **Gevoelige inhoud van meldingen tonen** ontvangt SandFly de hele tekst van elke melding. Als je deze instelling aanzet, wordt de app-op toegestaan via Shizuku; zie [](#updates-shizuku). Zonder Shizuku voer je de opdracht die de instelling toont uit met adb, en open je daarna de instellingen voor **Meldingen** opnieuw; het actiemenu van de instelling heeft **Opdracht kopiëren**. De instelling staat aan zolang Android het toestaat, en kan in SandFly niet worden uitgezet. Ze wordt niet getoond vóór Android 15.
 
 ### Meldingen die Android niet aankondigt {#notifications-not-announced}
 

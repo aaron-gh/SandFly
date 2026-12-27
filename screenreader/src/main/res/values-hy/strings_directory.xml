@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">Դասավորել ըստ</string>
+    <string name="directory_sort_name">Անուն, Ա-ից Ֆ</string>
+    <string name="directory_sort_name_descending">Անուն, Ֆ-ից Ա</string>
+    <string name="directory_sort_added">Վերջին ավելացվածները</string>
+    <string name="directory_sort_updated">Վերջին թարմացվածները</string>
+    <string name="directory_sort_rating">Ամենաբարձր գնահատվածները</string>
+    <string name="directory_sort_downloads">Ամենաշատ ներբեռնվածները</string>
+    <string name="directory_category">Կատեգորիա</string>
+    <string name="directory_category_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>-ի կատեգորիան</string>
+    <string name="directory_category_all">Բոլոր կատեգորիաները</string>
+    <string name="directory_category_none">Առանց կատեգորիայի</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> տարր</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> տարր</item>
+    </plurals>
+    <string name="directory_category_value">Կատեգորիա՝ <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">Ընտրել կատեգորիա</string>
+    <string name="directory_no_categories">Կատեգորիաներ չկան</string>
+    <string name="directory_error_category">Այս կատեգորիան հասանելի չէ այս տեսակի տարրի համար։</string>
+</resources>

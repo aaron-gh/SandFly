@@ -26,6 +26,7 @@ import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.GestureDescription;
 import android.accessibilityservice.GestureDescription.StrokeDescription;
 import android.accessibilityservice.TouchInteractionController;
+import android.text.TextUtils;
 import android.graphics.Path;
 import android.graphics.Rect;
 import android.os.Build;
@@ -36,6 +37,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityWindowInfoCompat;
+import com.google.common.collect.ImmutableSet;
 import io.github.aaron_gh.sandfly.screenreader.ActorStateWritable;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Interpretation;
@@ -44,7 +46,6 @@ import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService.GestureDetectionState;
 import io.github.aaron_gh.sandfly.screenreader.UserInterface.UserInputEventListener;
-import io.github.aaron_gh.sandfly.screenreader.WebActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.helper.FocusActorHelper;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
@@ -55,12 +56,15 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.Accessibil
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.AccessibilityFocusActionHistory.ActivatedItem;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord;
+import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingOverlay;
 import io.github.aaron_gh.sandfly.screenreader.macros.PassThroughTouch;
 import io.github.aaron_gh.sandfly.screenreader.macros.TouchHold;
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
 import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils;
 import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils.LinkSpan;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseRoles;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.LongItem;
 import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils;
@@ -93,7 +97,6 @@ public class FocusActor implements UserInputEventListener {
   /** Actor-state passed in from pipeline, which encapsulates {@code history}. */
   private ActorStateWritable actorState;
 
-  private final WebActor webActor;
   private final GestureDetectionState gestureDetectionState;
   private Pipeline.FeedbackReturner pipeline;
   private ListMenuManager menuManager;
@@ -118,17 +121,6 @@ public class FocusActor implements UserInputEventListener {
     focusManagerInternal =
         new FocusManagerInternal(
             service, focusFinder, screenState, history, accessibilityFocusMonitor);
-    webActor = new WebActor(service, new WebActor.UpdateFocusHistory() {
-      @Override
-      public void beforeNavigation(AccessibilityNodeInfoCompat start) {
-        focusManagerInternal.completePendingWebFocus(start);
-      }
-
-      @Override
-      public void updateHistory(AccessibilityNodeInfoCompat start, FocusActionInfo info, long actionTime) {
-        focusManagerInternal.updateFocusHistory(start, info, actionTime);
-      }
-    });
   }
 
   public void setActorState(ActorStateWritable actorState) {
@@ -139,7 +131,6 @@ public class FocusActor implements UserInputEventListener {
   public void setPipeline(Pipeline.FeedbackReturner pipeline) {
     this.pipeline = pipeline;
     focusManagerInternal.setPipeline(pipeline);
-    webActor.setPipeline(pipeline);
   }
 
   public void setFocusSetListener(FocusManagerInternal.@Nullable FocusSetListener listener) {
@@ -218,6 +209,13 @@ public class FocusActor implements UserInputEventListener {
    * Android 11 without that tap, or when the item is off the screen.
    */
   private boolean touchFocus(AccessibilityNodeInfoCompat focus, EventId eventId) {
+    Rect bounds = new Rect();
+    focus.getBoundsInScreen(bounds);
+    return touchFocus(focus, bounds, eventId);
+  }
+
+  /** Taps {@code bounds} of {@code focus}, as {@link #touchFocus(AccessibilityNodeInfoCompat, EventId)}. */
+  private boolean touchFocus(AccessibilityNodeInfoCompat focus, Rect bounds, EventId eventId) {
     if (pipeline == null) {
       return false;
     }
@@ -226,13 +224,12 @@ public class FocusActor implements UserInputEventListener {
         && PassThroughTouch.isSupported()
         && displayId == Display.DEFAULT_DISPLAY
         && !PassThroughTouch.isLockedElsewhere(sandFly)) {
-      Rect bounds = new Rect();
-      focus.getBoundsInScreen(bounds);
       if (PassThroughTouch.visibleCentre(sandFly, bounds) == null) {
         return false;
       }
       pipeline.returnFeedback(eventId, Feedback.interrupt(Feedback.HINT, /* level= */ 2));
       boolean tapped = PassThroughTouch.tap(sandFly, bounds);
+      LogUtils.d(TAG, "Tapped %s", bounds);
       noteActivation("Activate with a tap on the screen", focus, tapped);
       return tapped;
     }
@@ -245,6 +242,11 @@ public class FocusActor implements UserInputEventListener {
       return false;
     }
     pipeline.returnFeedback(eventId, Feedback.interrupt(Feedback.HINT, /* level= */ 2));
+    if (HandwritingOverlay.tapThrough(controller::performClick)) {
+      noteActivation(
+          "Activate with Android's tap on the focus through a SandFly surface", focus, true);
+      return true;
+    }
     controller.performClick();
     noteActivation("Activate with Android's tap on the focus", focus, true);
     return true;
@@ -264,6 +266,7 @@ public class FocusActor implements UserInputEventListener {
     // A tap on a caption misses its button, which the caption's click reaches.
     if (CaptionButtons.buttonOf(target) == null
         && !DoubleTapTapsApps.clicksFirst(
+            target.getPackageName(),
             target.isClickable(),
             AccessibilityNodeInfoUtils.getActionLabelById(target, ACTION_CLICK.getId()))) {
       return touchFocus(focus, eventId) || clickNode(focus, eventId);
@@ -284,6 +287,62 @@ public class FocusActor implements UserInputEventListener {
    * click action of the item around it when it is text inside an item, or the click action of the
    * button it is the caption of ({@link CaptionButtons}). Returns whether the app took the click.
    */
+  /**
+   * Opens or closes a tree item or row of a web page that can be expanded or collapsed with a tap
+   * on it, as a finger would. Chromium's click action only selects a tree item, and its expand and
+   * collapse actions don't reach the page's script, so a tree that opens its items on a click
+   * stayed closed. Returns whether it tapped.
+   */
+  private boolean toggleWebTreeItem(AccessibilityNodeInfoCompat node, EventId eventId) {
+    if (!WebInterfaceUtils.supportsWebActions(node)) {
+      return false;
+    }
+    @Nullable String role = BrowseRoles.of(node);
+    if (!TextUtils.equals(role, "treeItem") && !TextUtils.equals(role, "row")) {
+      return false;
+    }
+    if (!PerformActionUtils.isNodeSupportAction(node, AccessibilityNodeInfoCompat.ACTION_EXPAND)
+        && !PerformActionUtils.isNodeSupportAction(
+            node, AccessibilityNodeInfoCompat.ACTION_COLLAPSE)) {
+      return false;
+    }
+    return touchFocus(node, labelBounds(node), eventId);
+  }
+
+  /**
+   * Where the label of tree item {@code node} is: its children before the group of its own items,
+   * such as an icon and a name, or the whole item if it has no such children. The middle of an
+   * open item can be one of its own items.
+   */
+  /** Roles of what holds a tree item's own items. */
+  private static final ImmutableSet<String> TREE_GROUP_ROLES =
+      ImmutableSet.of("group", "list", "tree", "treeItem");
+
+  private static Rect labelBounds(AccessibilityNodeInfoCompat node) {
+    Rect label = new Rect();
+    Rect child = new Rect();
+    for (int i = 0; i < node.getChildCount(); i++) {
+      AccessibilityNodeInfoCompat item = node.getChild(i);
+      if (item == null) {
+        continue;
+      }
+      @Nullable String role = BrowseRoles.of(item);
+      if (TREE_GROUP_ROLES.contains(role)
+          || (item.getChildCount() > 0
+              && TextUtils.isEmpty(item.getText())
+              && !TextUtils.equals(role, "genericContainer"))) {
+        // The group of the item's own items. Gecko puts the icon and name in a container.
+        break;
+      }
+      item.getBoundsInScreen(child);
+      label.union(child);
+    }
+    if (label.isEmpty()) {
+      node.getBoundsInScreen(label);
+    }
+    return label;
+  }
+
   private boolean sendClick(AccessibilityNodeInfoCompat node, EventId eventId) {
     // Drop the focused item's usage hint, which would otherwise be spoken after the item is
     // activated, ahead of the next window's name.
@@ -291,6 +350,10 @@ public class FocusActor implements UserInputEventListener {
 
     if (globalVariables.supportClickableLinks() && tryClickLinks(node, eventId)) {
       noteActivation("Activate a link", node, true);
+      return true;
+    }
+
+    if (toggleWebTreeItem(node, eventId)) {
       return true;
     }
 
@@ -334,6 +397,14 @@ public class FocusActor implements UserInputEventListener {
           service.getTouchInteractionController(
               AccessibilityWindowInfoUtils.getDisplayId(node.getWindow()));
       if (controller != null) {
+        // Android's tap would land on a SandFly surface over the whole screen, such as braille
+        // commands, and not on the item.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+            && HandwritingOverlay.tapThrough(controller::performClick)) {
+          noteActivation(
+              "Activate with Android's tap on the focus through a SandFly surface", node, true);
+          return true;
+        }
         controller.performClick();
         noteActivation("Activate with Android's tap on the focus, no click action", node, true);
         return true;
@@ -486,10 +557,6 @@ public class FocusActor implements UserInputEventListener {
         node, forceRefocusIfAlreadyFocused, focusActionInfo, eventId);
   }
 
-  public WebActor getWebActor() {
-    return webActor;
-  }
-
   /**
    * Caches the current focused node especially for context menu and dialogs, which is used to
    * restore focus when context menu or dialog closes. It can work by calling {@code
@@ -555,7 +622,9 @@ public class FocusActor implements UserInputEventListener {
       return false;
     }
 
-    if (!nodeToRestoreFocus.refresh() || !nodeToRestoreFocus.isVisibleToUser()) {
+    // A web page's item off screen, as a list of the page's links chooses, is scrolled to.
+    if (!nodeToRestoreFocus.refresh()
+        || (!nodeToRestoreFocus.isVisibleToUser() && !BrowseBuffers.isItem(nodeToRestoreFocus))) {
       return false;
     }
     // Checks if the node is in the window for pane changes.

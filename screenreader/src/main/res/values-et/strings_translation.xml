@@ -71,4 +71,5 @@
     <string name="translation_swapped">Keelest <xliff:g id="source" example="German">%1$s</xliff:g> keelde <xliff:g id="target" example="English">%2$s</xliff:g></string>
     <string name="translation_title">Tõlkimine</string>
     <string name="translation_untranslated_none">Puudub</string>
+    <string name="translation_service_ml_kit">Seadmes (ML Kit)</string>
 </resources>

@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Non usar</string>
   <string name="next_keyboard">Seguinte teclado</string>
   <string name="braille_tutorial_title">Titorial sobre o teclado braille</string>
-  <string name="tutorial_intro_description">Co teclado braille, podes tocar a pantalla para acceder ao modo de braille de 6 puntos.\n\nEstás usando o braille inglés unificado. Se queres cambiar o idioma no que escribes, accede a Configuración de SandFly.\n\nPara escribir en braille, tes que suxeitar o teléfono e utilizalo dun xeito diferente.</string>
+  <string name="tutorial_intro_description_phone">Co teclado braille, podes tocar a pantalla para acceder ao modo de braille de 6 puntos.\n\nEstás usando o braille inglés unificado. Se queres cambiar o idioma no que escribes, accede a Configuración de SandFly.\n\nPara escribir en braille, tes que suxeitar o teléfono e utilizalo dun xeito diferente.</string>
+  <string name="tutorial_intro_description_tablet">Co teclado braille, podes tocar a pantalla para introducir braille de seis puntos.\n\nEstás a usar o braille inglés unificado. Para cambiar o idioma de entrada, vai á configuración de SandFly.</string>
   <string name="next_step">Seguinte</string>
   <string name="leave_keyboard">Saír do teclado braille</string>
   <string name="hold_six_fingers_description">No teclado braille non poderás utilizar os xestos habituais de SandFly.\n\nEn primeiro lugar, teremos que configurar a posición dos 6 puntos de braille que utilizarás para escribir.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">A partir de agora, non poderás utilizar xestos de SandFly normais. SandFly non está dispoñible mentres se utiliza o teclado braille.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Primeiro, xira o teléfono de xeito que a pantalla quede mirando en dirección contraria a ti.\n\nA continuación, xira o teléfono á posición horizontal. As mans deberán agarrar os extremos curtos do teléfono. Deberías estar agarrando o extremo do porto USB coa man dereita. Apoia os 3 dedos centrais na pantalla e utiliza o maimiño e o polgar para apoiar o teléfono.\n\nCando teñas todo listo, toca dúas veces a pantalla para continuar.\n\nPara saír do teclado braille, pasa 3 dedos cara abaixo. Deste xeito volverás acceder ao teclado orixinal.</string>
   <string name="rotate_orientation_continue_announcement">O teléfono está en posición vertical. Para continuar, xira o teléfono horizontalmente de xeito que o lado máis longo quede na parte inferior. A continuación, xira a pantalla de xeito que quede mirando en dirección contraria a ti. Cando teñas todo listo, toca dúas veces a pantalla para continuar.</string>
-  <string name="type_letter_a_announcement">Mantén a pantalla mirando en dirección contraria a ti. Suxeita o teléfono coas dúas mans, nos bordos máis curtos do teléfono, de xeito que os tres dedos centrais de cada man poidan tocar a pantalla.\n\nO dedo índice esquerdo debe estar situado no punto 1. Agora, toca o punto 1 para escribir a letra A.</string>
+  <string name="type_letter_a_announcement_phone">Mantén a pantalla mirando en dirección contraria a ti. Suxeita o teléfono coas dúas mans, nos bordos máis curtos do teléfono, de xeito que os tres dedos centrais de cada man poidan tocar a pantalla.\n\nO dedo índice esquerdo debe estar situado no punto 1. Agora, toca o punto 1 para escribir a letra A.</string>
+  <string name="type_letter_a_announcement_tablet">O dedo índice esquerdo debe estar no punto 1. Agora toca o punto 1 para escribir a letra «A».</string>
   <string name="type_letter_a_inactive_announcement">Toca o punto 1 co dedo índice esquerdo para escribir A</string>
   <string name="type_letter_inactive_announcement">Toca %1$s para escribir a letra %2$s</string>
   <string name="swipe_left_announcement">Pasa o dedo á esquerda para eliminar unha letra. Próbao agora.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Ocultar o teclado. Normalmente, desta maneira ocultarase o teclado. O teclado braille permanecerá aberto debido a que aínda estás no titorial.</string>
   <string name="swipe_down_3_fingers_announcement">Para cambiar ao teu outro teclado, pasa 3 dedos cara abaixo. Próbao agora.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Seguinte teclado. Normalmente, deste xeito cambiarase ao seguinte teclado. Desta vez, permanecerás no teclado braille porque aínda estás no titorial.</string>
-  <string name="swipe_up_3_fingers_announcement">Tamén podes pousar o teléfono enriba dunha mesa se queres escribir no modo encol da mesa. Para rematar o titorial, pasa tres dedos cara arriba e busca a opción Finalizar titorial</string>
-  <string name="open_context_menu_announcement">O menú de opcións está aberto. Voltea de novo o teléfono de maneira que a pantalla quede mirando cara a ti e suxéitao da maneira habitual. Agora poderás utilizar os xestos de SandFly habituais para desprazarte. Pasa o dedo cara á dereita para ver máis opcións.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Tamén podes pousar o teléfono enriba dunha mesa se queres escribir no modo encol da mesa. Para rematar o titorial, pasa tres dedos cara arriba e busca a opción Finalizar titorial</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Para rematar o titorial, pasa tres dedos cara arriba e busca a opción para rematar o titorial</string>
+  <string name="open_context_menu_announcement_phone">O menú de opcións está aberto. Voltea de novo o teléfono de maneira que a pantalla quede mirando cara a ti e suxéitao da maneira habitual. Agora poderás utilizar os xestos de SandFly habituais para desprazarte. Pasa o dedo cara á dereita para ver máis opcións.</string>
+  <string name="open_context_menu_announcement_tablet">O menú de opcións está aberto. Agora podes navegar cos xestos habituais de SandFly. Pasa o dedo cara á dereita para ver máis opcións.</string>
   <string name="hold_six_fingers_announcement">%s\nPousa o dispositivo enriba dunha mesa. Logo, mantén premida a pantalla cos dedos índice, maior e anular de cada man nunha posición que che resulte cómoda para escribir.</string>
   <string name="hold_six_fingers_inactive_announcement">Pousa o dispositivo enriba dunha mesa. Logo, mantén premida a pantalla cos dedos índice, maior e anular de cada man nunha posición que che resulte cómoda para escribir.</string>
-  <string name="finish_tutorial_announcement">Mostrando teclado braille. Voltea o teléfono de maneira que a pantalla quede de costas a ti. Xira o teléfono para poñelo en posición horizontal. Logo, comeza a escribir.</string>
+  <string name="finish_tutorial_announcement_phone">Mostrando teclado braille. Voltea o teléfono de maneira que a pantalla quede de costas a ti. Xira o teléfono para poñelo en posición horizontal. Logo, comeza a escribir.</string>
+  <string name="finish_tutorial_announcement_tablet">Amósase o teclado braille.</string>
   <string name="perform_hide_keyboard_announcement">Ocultar teclado</string>
   <string name="perform_switch_keyboard_announcement">Cambiar o teclado</string>
   <string name="perform_submit_text_announcement">Enviar o texto</string>
@@ -263,4 +268,13 @@
         <item quantity="one">%d suxestión de autocompletado</item>
         <item quantity="other">%d suxestións de autocompletado</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Suxestións de palabras</string>
+    <string name="title_pref_braille_next_word_suggestions">Suxestións da seguinte palabra</string>
+    <string name="title_pref_ignored_edges">Bordos ignorados</string>
+    <string name="title_pref_ignored_edge_top">Bordo superior</string>
+    <string name="title_pref_ignored_edge_bottom">Bordo inferior</string>
+    <string name="title_pref_ignored_edge_left">Bordo esquerdo</string>
+    <string name="title_pref_ignored_edge_right">Bordo dereito</string>
+    <string name="value_ignored_edge_off">Desactivado</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

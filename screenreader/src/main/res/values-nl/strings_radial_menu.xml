@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Annuleren</string>
     <string name="radial_menu_closed">Menu gesloten</string>
     <string name="hint_radial_menu">Raak het midden van het scherm aan en schuif naar een item. Til je vinger op om het te selecteren. Til je vinger in het midden op om te sluiten.</string>
+    <string name="hint_radial_menu_at_touch">Raak het scherm aan waar het menu is geopend en schuif naar een item. Til je vinger op om het te selecteren. Til op in het midden om te sluiten.</string>
 </resources>

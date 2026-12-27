@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Naslednji naslov 5</string>
   <string name="shortcut_previous_heading_6">Prejšnji naslov 6</string>
   <string name="shortcut_next_heading_6">Naslednji naslov 6</string>
+    <string name="shortcut_text_start">Začetek besedila</string>
+    <string name="shortcut_text_end">Konec besedila</string>
 </resources>

@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">ไม่ใช้</string>
   <string name="next_keyboard">แป้นพิมพ์ถัดไป</string>
   <string name="braille_tutorial_title">บทแนะนำแป้นพิมพ์อักษรเบรลล์</string>
-  <string name="tutorial_intro_description">แป้นพิมพ์อักษรเบรลล์ให้คุณแตะหน้าจอเพื่อป้อนอักษรเบรลล์แบบ 6 จุดได้\n\nคุณกำลังใช้ Unified English Braille หากต้องการเปลี่ยนภาษาที่พิมพ์ ให้ไปที่การตั้งค่า SandFly\n\nคุณต้องถือและใช้โทรศัพท์ด้วยวิธีที่ต่างออกไปเพื่อพิมพ์อักษรเบรลล์</string>
+  <string name="tutorial_intro_description_phone">แป้นพิมพ์อักษรเบรลล์ให้คุณแตะหน้าจอเพื่อป้อนอักษรเบรลล์แบบ 6 จุดได้\n\nคุณกำลังใช้ Unified English Braille หากต้องการเปลี่ยนภาษาที่พิมพ์ ให้ไปที่การตั้งค่า SandFly\n\nคุณต้องถือและใช้โทรศัพท์ด้วยวิธีที่ต่างออกไปเพื่อพิมพ์อักษรเบรลล์</string>
+  <string name="tutorial_intro_description_tablet">ด้วยแป้นพิมพ์อักษรเบรลล์ คุณสามารถแตะหน้าจอเพื่อป้อนอักษรเบรลล์ 6 จุดได้\n\nคุณกำลังใช้ Unified English Braille หากต้องการเปลี่ยนภาษาที่ป้อน ให้ไปที่การตั้งค่า SandFly</string>
   <string name="next_step">ถัดไป</string>
   <string name="leave_keyboard">ออกจากแป้นพิมพ์อักษรเบรลล์</string>
   <string name="hold_six_fingers_description">คุณจะใช้ท่าทางสัมผัส SandFly ตามปกติกับแป้นพิมพ์อักษรเบรลล์ไม่ได้\n\nเริ่มต้นใช้งานด้วยการตั้งค่าตำแหน่งของจุดอักษรเบรลล์ 6 จุดเมื่อคุณพิมพ์</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">เริ่มแล้ว คุณจะใช้ท่าทางสัมผัส SandFly ตามปกติไม่ได้ SandFly จะใช้ไม่ได้ขณะใช้แป้นพิมพ์อักษรเบรลล์\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">ก่อนอื่น ให้ถือโทรศัพท์โดยหันหน้าจอออกจากตัว\n\nแล้วเอียงโทรศัพท์ให้อยู่ในแนวนอน ควรใช้ทั้งสองมือจับปลายด้านซ้ายและขวาของโทรศัพท์ให้มั่นคง ควรใช้มือขวาจับปลายด้านที่มีพอร์ต USB วางนิ้วชี้ นิ้วกลาง และนิ้วนางทั้ง 3 นิ้วบนหน้าจอและใช้นิ้วก้อยและนิ้วโป้งประคองโทรศัพท์ไว้\n\nเมื่อพร้อมแล้ว ให้แตะหน้าจอสองครั้งเพื่อดำเนินการต่อ\n\nหากต้องการออกจากแป้นพิมพ์อักษรเบรลล์ ให้ใช้ 3 นิ้วปัดลงไปทางพื้นด้านล่าง วิธีนี้เป็นการเปลี่ยนกลับไปใช้แป้นพิมพ์เดิมของคุณ</string>
   <string name="rotate_orientation_continue_announcement">โทรศัพท์อยู่ในแนวตั้ง ดำเนินการต่อด้วยการเอียงโทรศัพท์ให้อยู่ในแนวนอนโดยที่ด้านยาวอยู่ด้านล่าง แล้วหันหน้าจอออกจากตัวคุณ เมื่อพร้อมแล้ว ให้แตะหน้าจอสองครั้งเพื่อดำเนินการต่อ</string>
-  <string name="type_letter_a_announcement">ให้หน้าจอหันออกจากตัว ใช้มือทั้งสองจับปลายด้านซ้ายและขวาของโทรศัพท์โดยให้นิ้วชี้ นิ้วกลาง และนิ้วนางของมือแต่ละข้างแตะหน้าจอได้\n\nนิ้วชี้ซ้ายควรอยู่ที่จุด 1 ตอนนี้ให้แตะจุด 1 เพื่อพิมพ์ตัวอักษร “A”</string>
+  <string name="type_letter_a_announcement_phone">ให้หน้าจอหันออกจากตัว ใช้มือทั้งสองจับปลายด้านซ้ายและขวาของโทรศัพท์โดยให้นิ้วชี้ นิ้วกลาง และนิ้วนางของมือแต่ละข้างแตะหน้าจอได้\n\nนิ้วชี้ซ้ายควรอยู่ที่จุด 1 ตอนนี้ให้แตะจุด 1 เพื่อพิมพ์ตัวอักษร “A”</string>
+  <string name="type_letter_a_announcement_tablet">นิ้วชี้ซ้ายของคุณควรอยู่ที่จุด 1 จากนั้นแตะจุด 1 เพื่อพิมพ์ตัวอักษร \"A\"</string>
   <string name="type_letter_a_inactive_announcement">ใช้นิ้วชี้ซ้ายแตะจุด 1 เพื่อพิมพ์ตัวอักษร “A”</string>
   <string name="type_letter_inactive_announcement">แตะ %1$s เพื่อพิมพ์ตัวอักษร %2$s</string>
   <string name="swipe_left_announcement">หากต้องการลบตัวอักษร ให้ปัดไปทางซ้าย ลองเลย</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">ซ่อนแป้นพิมพ์ โดยปกติวิธีนี้จะเป็นการซ่อนแป้นพิมพ์ แป้นพิมพ์อักษรเบรลล์จะเปิดอยู่ตามเดิมเพราะคุณยังอยู่ในบทแนะนำ</string>
   <string name="swipe_down_3_fingers_announcement">หากต้องการเปลี่ยนไปใช้แป้นพิมพ์อื่น ให้ใช้ 3 นิ้วปัดลง ลองเลย</string>
   <string name="swipe_down_3_fingers_completed_announcement">แป้นพิมพ์ถัดไป โดยปกติวิธีนี้จะเป็นการเปลี่ยนไปใช้แป้นพิมพ์ถัดไป คราวนี้คุณอยู่ในแป้นพิมพ์อักษรเบรลล์เพราะคุณยังอยู่ในบทแนะนำ</string>
-  <string name="swipe_up_3_fingers_announcement">คุณพิมพ์ในโหมดบนโต๊ะโดยวางโทรศัพท์ราบลงบนโต๊ะได้ด้วย หากต้องการจบบทแนะนำ ให้ใช้ 3 นิ้วปัดขึ้นแล้วหาตัวเลือกจบบทแนะนำ</string>
-  <string name="open_context_menu_announcement">เมนูตัวเลือกเปิดอยู่ พลิกโทรศัพท์กลับมาโดยให้หันเข้าหาตัวและถือไว้ตามปกติ ตอนนี้คุณจะใช้ท่าทางสัมผัสของ SandFly เพื่อไปยังส่วนต่างๆ ได้ตามปกติ ปัดไปทางขวาเพื่อดูตัวเลือกเพิ่มเติม</string>
+  <string name="swipe_up_3_fingers_announcement_phone">คุณพิมพ์ในโหมดบนโต๊ะโดยวางโทรศัพท์ราบลงบนโต๊ะได้ด้วย หากต้องการจบบทแนะนำ ให้ใช้ 3 นิ้วปัดขึ้นแล้วหาตัวเลือกจบบทแนะนำ</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">หากต้องการสิ้นสุดบทช่วยสอน ให้ใช้ 3 นิ้วปัดขึ้นแล้วค้นหาตัวเลือกจบบทช่วยสอน</string>
+  <string name="open_context_menu_announcement_phone">เมนูตัวเลือกเปิดอยู่ พลิกโทรศัพท์กลับมาโดยให้หันเข้าหาตัวและถือไว้ตามปกติ ตอนนี้คุณจะใช้ท่าทางสัมผัสของ SandFly เพื่อไปยังส่วนต่างๆ ได้ตามปกติ ปัดไปทางขวาเพื่อดูตัวเลือกเพิ่มเติม</string>
+  <string name="open_context_menu_announcement_tablet">เมนูตัวเลือกเปิดอยู่ ตอนนี้คุณสามารถใช้ท่าทางสัมผัส SandFly ปกติเพื่อนำทางได้แล้ว ปัดไปทางขวาเพื่อดูตัวเลือกเพิ่มเติม</string>
   <string name="hold_six_fingers_announcement">%s\nวางอุปกรณ์ราบลงบนโต๊ะ จากนั้นใช้นิ้วชี้ นิ้วกลาง และนิ้วนางของมือแต่ละข้างแตะหน้าจอค้างไว้ในตำแหน่งที่คุณพิมพ์ได้ถนัด</string>
   <string name="hold_six_fingers_inactive_announcement">วางอุปกรณ์ราบลงบนโต๊ะ จากนั้นใช้นิ้วชี้ นิ้วกลาง และนิ้วนางของมือแต่ละข้างแตะหน้าจอค้างไว้ในตำแหน่งที่คุณพิมพ์ได้ถนัด</string>
-  <string name="finish_tutorial_announcement">การแสดงแป้นพิมพ์อักษรเบรลล์ ถือโทรศัพท์โดยหันหน้าจอออกจากตัว เอียงโทรศัพท์ให้อยู่ในแนวนอน แล้วเริ่มพิมพ์</string>
+  <string name="finish_tutorial_announcement_phone">การแสดงแป้นพิมพ์อักษรเบรลล์ ถือโทรศัพท์โดยหันหน้าจอออกจากตัว เอียงโทรศัพท์ให้อยู่ในแนวนอน แล้วเริ่มพิมพ์</string>
+  <string name="finish_tutorial_announcement_tablet">กำลังแสดงแป้นพิมพ์อักษรเบรลล์</string>
   <string name="perform_hide_keyboard_announcement">ซ่อนแป้นพิมพ์</string>
   <string name="perform_switch_keyboard_announcement">เปลี่ยนแป้นพิมพ์</string>
   <string name="perform_submit_text_announcement">ส่งข้อความ</string>
@@ -262,4 +267,13 @@
     <plurals name="field_suggestions_announcement">
         <item quantity="other">คำแนะนำการเติมข้อความอัตโนมัติ %d รายการ</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">คำแนะนำคำ</string>
+    <string name="title_pref_braille_next_word_suggestions">คำแนะนำคำถัดไป</string>
+    <string name="title_pref_ignored_edges">ขอบที่ละเว้น</string>
+    <string name="title_pref_ignored_edge_top">ขอบบน</string>
+    <string name="title_pref_ignored_edge_bottom">ขอบล่าง</string>
+    <string name="title_pref_ignored_edge_left">ขอบซ้าย</string>
+    <string name="title_pref_ignored_edge_right">ขอบขวา</string>
+    <string name="value_ignored_edge_off">ปิด</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> ซม</string>
 </resources>

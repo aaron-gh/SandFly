@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">ส่วนหัว 5 ถัดไป</string>
   <string name="shortcut_previous_heading_6">ส่วนหัว 6 ก่อนหน้า</string>
   <string name="shortcut_next_heading_6">ส่วนหัว 6 ถัดไป</string>
+    <string name="shortcut_text_start">จุดเริ่มต้นของข้อความ</string>
+    <string name="shortcut_text_end">จุดสิ้นสุดของข้อความ</string>
 </resources>

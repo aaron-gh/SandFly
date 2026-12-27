@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">यानुसार क्रमवारी लावा</string>
+    <string name="directory_sort_name">नाव, A ते Z</string>
+    <string name="directory_sort_name_descending">नाव, Z ते A</string>
+    <string name="directory_sort_added">नवीन जोडलेले</string>
+    <string name="directory_sort_updated">अलीकडे अपडेट केलेले</string>
+    <string name="directory_sort_rating">सर्वाधिक रेटिंग</string>
+    <string name="directory_sort_downloads">सर्वाधिक डाउनलोड केलेले</string>
+    <string name="directory_category">श्रेणी</string>
+    <string name="directory_category_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ची श्रेणी</string>
+    <string name="directory_category_all">सर्व श्रेणी</string>
+    <string name="directory_category_none">श्रेणी नाही</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> आयटम</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> आयटम</item>
+    </plurals>
+    <string name="directory_category_value">श्रेणी: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">श्रेणी निवडा</string>
+    <string name="directory_no_categories">श्रेणी नाहीत</string>
+    <string name="directory_error_category">ही श्रेणी या प्रकारच्या आयटमसाठी उपलब्ध नाही.</string>
+</resources>

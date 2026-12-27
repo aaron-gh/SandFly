@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">ማሻሸቶች</string>
     <string name="gesture_trainer_try_gesture">የእጅ ምልክቱን ይሞክሩ</string>
     <string name="gesture_trainer_advice_tap_hold">ጣቶቹ በመጨረሻው መታ ማድረግ ላይ በጣም ቀድመው ይነሳሉ። አጠር ያለ የ<xliff:g id="setting">%1$s</xliff:g> ዋጋ አጠር ያለ መያዝን ይፈቅዳል።</string>
+    <string name="gesture_trainer_finding_tap_both_halves">ጣቶቹ በሁለቱም የማያ ገጹ ግማሾች ላይ መታ አድርገዋል።</string>
+    <string name="gesture_trainer_group_hold_zones">በግማሽ ወይም በሩብ ላይ ይያዙ፣ ከዚያ የእጅ ምልክት</string>
+    <string name="gesture_trainer_zone_top_half">ላይኛው ግማሽ</string>
+    <string name="gesture_trainer_zone_bottom_half">ታችኛው ግማሽ</string>
+    <string name="gesture_trainer_zone_left_half">ግራ ግማሽ</string>
+    <string name="gesture_trainer_zone_right_half">ቀኝ ግማሽ</string>
+    <string name="gesture_trainer_zone_top_left_quarter">ላይኛው ግራ ሩብ</string>
+    <string name="gesture_trainer_zone_top_right_quarter">ላይኛው ቀኝ ሩብ</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">ታችኛው ግራ ሩብ</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">ታችኛው ቀኝ ሩብ</string>
+    <string name="gesture_trainer_how_hold_start">አንድ ጣት ከጠርዞቹ ርቀው በማያ ገጹ ላይ ያስቀምጡ እና ሳይንቀሳቀስ ይያዙት። ቢያንስ ከ<xliff:g id="ms">%1$d</xliff:g> ms በኋላ፣ ጣቱ ተቀምጦ እያለ፣ የቀረውን የእጅ ምልክት በሌሎች ጣቶች ያድርጉ።</string>
+    <string name="gesture_trainer_how_hold_start_zone">አንድ ጣት በማያ ገጹ <xliff:g id="zone">%1$s</xliff:g> ውስጥ ከጠርዞቹ ርቀው ያስቀምጡ እና ሳይንቀሳቀስ ይያዙት። ቢያንስ ከ<xliff:g id="ms">%2$d</xliff:g> ms በኋላ፣ ጣቱ ተቀምጦ እያለ፣ የቀረውን የእጅ ምልክት በሌሎች ጣቶች ያድርጉ።</string>
+    <string name="gesture_trainer_how_hold_end">የተያዘውን ጣት በመጨረሻ ያንሱ።</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="direction">%2$s</xliff:g> በቀጥታ መስመር ቢያንስ <xliff:g id="mm">%3$d</xliff:g> ሚ.ሜ ያንሸራትቱ፣ ከዚያ ያንሱ።</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="first">%2$s</xliff:g> 2 ሴ.ሜ ገደማ ያንሸራትቱ፣ ከዚያ ሳያነሱ በቀጥታ <xliff:g id="second">%3$s</xliff:g> 2 ሴ.ሜ ገደማ ይመለሱ እና ያንሱ።</string>
+    <string name="gesture_trainer_how_hold_edge">በአንድ ጣት <xliff:g id="edge">%1$s</xliff:g>፣ ከጠርዙ ቢበዛ <xliff:g id="edge_width">%2$d</xliff:g> ሚ.ሜ ርቀት ላይ ይጀምሩ እና <xliff:g id="direction">%3$s</xliff:g> ወደ ማያ ገጹ ውስጥ ቢያንስ <xliff:g id="mm">%4$d</xliff:g> ሚ.ሜ ያንሸራትቱ፣ ከዚያ ያንሱ።</string>
+    <string name="gesture_trainer_how_hold_along">በአንድ ጣት <xliff:g id="edge">%1$s</xliff:g>፣ ከጠርዙ ቢበዛ <xliff:g id="edge_width">%2$d</xliff:g> ሚ.ሜ ርቀት ላይ ይጀምሩ እና በጠርዙ በኩል <xliff:g id="direction">%3$s</xliff:g> ቢያንስ <xliff:g id="mm">%4$d</xliff:g> ሚ.ሜ ያንሸራትቱ፣ ከዚያ ያንሱ።</string>
+    <string name="gesture_trainer_how_hold_corner">በማያ ገጹ <xliff:g id="corner">%2$s</xliff:g> ጥግ ላይ፣ ከሁለቱም ጠርዞች ከ<xliff:g id="size">%3$d</xliff:g> ሚ.ሜ ባልበለጠ ርቀት፣ በአንድ ጣት <xliff:g id="taps">%1$s</xliff:g> መታ ያድርጉ እና በፍጥነት ያንሱ።</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">ሌሎቹ ጣቶች ከተያዘው ጣት <xliff:g id="ms">%1$d</xliff:g> ms በኋላ አርፈዋል፣ የተያዘው ጣት ግን መጀመሪያ ቢያንስ ለ<xliff:g id="limit">%2$d</xliff:g> ms መቀመጥ አለበት።</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">የመጀመሪያውን ጣት ያስቀምጡ እና ሌሎቹ ጣቶች ማያ ገጹን ከመንካታቸው በፊት ለአፍታ ይጠብቁ።</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">ሌሎቹ ጣቶች የእጅ ምልክቱን ከመጨረሳቸው በፊት የተያዘው ጣት ተነስቷል።</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">ሌሎቹ ጣቶች ሙሉውን የእጅ ምልክት አድርገው እስኪነሱ ድረስ የመጀመሪያውን ጣት በማያ ገጹ ላይ ያቆዩ።</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">ከተያዘው ጣት ሌላ ያሉ ጣቶች፦ በ<xliff:g id="wanted">%2$d</xliff:g> ምትክ <xliff:g id="fingers">%1$d</xliff:g>።</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">የተያዘው ጣት በ<xliff:g id="zone">%1$s</xliff:g> ውስጥ ነበር፣ ይህ ልምምድ ግን በ<xliff:g id="wanted">%2$s</xliff:g> ውስጥ ይይዘዋል።</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">የተያዘውን ጣት ከማያ ገጹ መሃል ርቀው ልምምዱ በሚሰይመው ግማሽ ወይም ሩብ ውስጥ በደንብ ያስቀምጡ።</string>
+    <string name="gesture_trainer_measure_hold_first">የተያዘው ጣት ከሌሎቹ <xliff:g id="ms">%1$d</xliff:g> ms ቀድሞ ተቀምጧል</string>
 </resources>

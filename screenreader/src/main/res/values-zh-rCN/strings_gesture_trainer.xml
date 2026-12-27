@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">来回滑动</string>
     <string name="gesture_trainer_try_gesture">试试手势</string>
     <string name="gesture_trainer_advice_tap_hold">最后一次点击时手指抬起太早。将“<xliff:g id="setting">%1$s</xliff:g>”设得更短可允许更短的保持。</string>
+    <string name="gesture_trainer_finding_tap_both_halves">手指点击了屏幕的两个半部分。</string>
+    <string name="gesture_trainer_group_hold_zones">在半屏或四分之一屏区域按住，然后做手势</string>
+    <string name="gesture_trainer_zone_top_half">上半部分</string>
+    <string name="gesture_trainer_zone_bottom_half">下半部分</string>
+    <string name="gesture_trainer_zone_left_half">左半部分</string>
+    <string name="gesture_trainer_zone_right_half">右半部分</string>
+    <string name="gesture_trainer_zone_top_left_quarter">左上四分之一部分</string>
+    <string name="gesture_trainer_zone_top_right_quarter">右上四分之一部分</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">左下四分之一区域</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">右下四分之一区域</string>
+    <string name="gesture_trainer_how_hold_start">将一根手指按在屏幕上，避开边缘，保持不动。至少 %1$d 毫秒后，在该手指不抬起的情况下，用其他手指完成其余手势。</string>
+    <string name="gesture_trainer_how_hold_start_zone">将一根手指按在屏幕%1$s内，避开边缘，保持不动。至少 %2$d 毫秒后，在该手指不抬起的情况下，用其他手指完成其余手势。</string>
+    <string name="gesture_trainer_how_hold_end">最后抬起按住的手指。</string>
+    <string name="gesture_trainer_how_hold_swipe">用%1$s沿直线%2$s滑动至少 %3$d 毫米，然后抬起。</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">用%1$s%2$s滑动约 2 厘米，然后不抬起，沿原路%3$s滑回约 2 厘米，再抬起。</string>
+    <string name="gesture_trainer_how_hold_edge">用一根手指，从距%1$s至多 %2$d 毫米处开始，%3$s滑入屏幕至少 %4$d 毫米，然后抬起。</string>
+    <string name="gesture_trainer_how_hold_along">用一根手指，从距%1$s至多 %2$d 毫米处开始，沿该边缘%3$s滑动至少 %4$d 毫米，然后抬起。</string>
+    <string name="gesture_trainer_how_hold_corner">用一根手指在屏幕的%2$s角%1$s轻点，距两条边缘均不超过 %3$d 毫米，并快速抬起。</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">其他手指在按住的手指落下 %1$d 毫秒后落下，而按住的手指须先落下至少 %2$d 毫秒。</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">先放下第一根手指，稍等片刻，再让其他手指触摸屏幕。</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">按住的手指在其他手指完成手势之前抬起了。</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">第一根手指保持在屏幕上，直到其他手指完成整个手势并抬起。</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">除按住的手指外，手指数量为 %1$d，应为 %2$d。</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">按住的手指位于%1$s，本练习要求将其按在%2$s。</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">将按住的手指放在练习所述半区或四分之一区域内靠里的位置，远离屏幕中央。</string>
+    <string name="gesture_trainer_measure_hold_first">按住的手指比其他手指早按下 %1$d 毫秒</string>
 </resources>

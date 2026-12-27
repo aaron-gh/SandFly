@@ -80,6 +80,9 @@ android {
             excludes += ['LICENSE', 'README']
         }
         jniLibs {
+            // Compressed in the APK, which makes the download about 60 MB smaller. Android extracts
+            // them when it installs the APK, so installed SandFly takes about 40 MB more storage.
+            useLegacyPackaging = true
             // On-device AI only runs on arm64-v8a (see OnDeviceAiSettings), so its libraries would
             // never load on x86_64. LiteRT-LM has no armeabi-v7a library, so LiteRT's are unused
             // there too.

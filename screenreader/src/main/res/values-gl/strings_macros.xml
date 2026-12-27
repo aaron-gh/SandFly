@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">Lista da pantalla</string>
     <string name="macro_insert_value">Inserir valor</string>
     <string name="macro_value_clipboard">Portapapeis</string>
+    <string name="macro_do_ask_ai">Preguntar á IA</string>
+    <string name="macro_add_folder">Engadir cartafol</string>
+    <string name="macro_folders">Cartafoles</string>
+    <string name="macro_folder">Cartafol</string>
+    <string name="macro_no_folder">Sen cartafol</string>
+    <string name="macro_delete_folder">Eliminar cartafol</string>
+    <string name="macro_folder_menu_show_as">Mostrar o menú como</string>
+    <string name="macro_delete_folder_confirm">Queres eliminar o cartafol <xliff:g id="name" example="Messages">%1$s</xliff:g>? As súas macros sácanse del.</string>
+    <string name="macro_silent_stop">Deterse sen avisar en Non se atopou ou Tempo esgotado</string>
+    <string name="macro_folders_full">Non se engadiu: hai <xliff:g id="count" example="1000">%1$d</xliff:g> cartafoles</string>
+    <string name="macro_folder_command">Cartafol de macros <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Cartafol de macros <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Executar cando se conecte un dispositivo de audio</string>
+    <string name="macro_on_disconnect">Executar cando se desconecte un dispositivo de audio</string>
+    <string name="macro_value_audio">Dispositivos de audio conectados</string>
 </resources>

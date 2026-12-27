@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">අවලංගු කරන්න</string>
     <string name="radial_menu_closed">මෙනුව වසා ඇත</string>
     <string name="hint_radial_menu">තිරයේ මැද ස්පර්ශ කර අයිතමයක් දෙසට ලිස්සන්න, ඉන්පසු තේරීමට ඇඟිල්ල ඔසවන්න. වැසීමට මැද ඇඟිල්ල ඔසවන්න.</string>
+    <string name="hint_radial_menu_at_touch">මෙනුව විවෘත වූ තැන ස්පර්ශ කර අයිතමයක් දෙසට ලිස්සන්න, ඉන්පසු එය තේරීමට ඇඟිල්ල ඔසවන්න. වැසීමට මැදදී ඔසවන්න.</string>
 </resources>

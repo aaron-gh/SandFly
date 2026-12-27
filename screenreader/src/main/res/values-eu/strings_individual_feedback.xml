@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Pantaila erakutsi da</string>
     <string name="individual_sound_full_charge">Karga osatu da</string>
     <string name="individual_sound_emoji">Emojiak</string>
+    <string name="individual_sound_unlock">Desblokeatzea</string>
+    <string name="individual_vibration_braille_space_or_cursor">Braille-teklatua: zuriunea edo kurtsorea mugitzea</string>
+    <string name="individual_vibration_braille_delete">Braille-teklatua: karaktere bat ezabatzea</string>
 </resources>

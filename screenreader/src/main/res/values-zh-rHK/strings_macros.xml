@@ -232,4 +232,19 @@
     <string name="macro_list_on_screen">畫面上的清單</string>
     <string name="macro_insert_value">插入值</string>
     <string name="macro_value_clipboard">剪貼簿</string>
+    <string name="macro_do_ask_ai">詢問 AI</string>
+    <string name="macro_add_folder">新增資料夾</string>
+    <string name="macro_folders">資料夾</string>
+    <string name="macro_folder">資料夾</string>
+    <string name="macro_no_folder">沒有資料夾</string>
+    <string name="macro_delete_folder">刪除資料夾</string>
+    <string name="macro_folder_menu_show_as">選單顯示方式</string>
+    <string name="macro_delete_folder_confirm">要刪除資料夾<xliff:g id="name" example="Messages">%1$s</xliff:g>嗎？其中的巨集會移出資料夾。</string>
+    <string name="macro_silent_stop">找不到或逾時時靜默停止</string>
+    <string name="macro_folders_full">未新增：已有 <xliff:g id="count" example="1000">%1$d</xliff:g> 個資料夾</string>
+    <string name="macro_folder_command">巨集資料夾<xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">巨集資料夾<xliff:g id="name" example="Messages">%1$s</xliff:g>，<xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">音訊裝置連接時執行</string>
+    <string name="macro_on_disconnect">音訊裝置中斷連接時執行</string>
+    <string name="macro_value_audio">已連接的音訊裝置</string>
 </resources>

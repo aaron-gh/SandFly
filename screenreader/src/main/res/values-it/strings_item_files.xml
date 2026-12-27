@@ -23,38 +23,47 @@
     <string name="item_file_problem_more">Altri elementi sono stati esclusi</string>
     <plurals name="item_file_count_macros">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> macro</item>
+        <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> macro</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> macro</item>
     </plurals>
     <plurals name="item_file_count_gesture_profiles">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> profilo dei gesti</item>
+        <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> profili dei gesti</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> profili dei gesti</item>
     </plurals>
     <plurals name="item_file_count_keymaps">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> mappa dei tasti</item>
+        <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> mappe dei tasti</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> mappe dei tasti</item>
     </plurals>
     <plurals name="item_file_count_apps">
         <item quantity="one">gesti e scorciatoie da tastiera di <xliff:g id="count" example="1">%d</xliff:g> app</item>
+        <item quantity="many">gesti e scorciatoie da tastiera di <xliff:g id="count" example="2">%d</xliff:g> app</item>
         <item quantity="other">gesti e scorciatoie da tastiera di <xliff:g id="count" example="2">%d</xliff:g> app</item>
     </plurals>
     <plurals name="item_file_count_settings_profiles">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> profilo delle impostazioni</item>
+        <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> profili delle impostazioni</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> profili delle impostazioni</item>
     </plurals>
     <plurals name="item_file_count_speech_dictionary">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> voce del dizionario vocale</item>
+        <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> voci del dizionario vocale</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> voci del dizionario vocale</item>
     </plurals>
     <plurals name="item_file_count_symbol_dictionary">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> voce del dizionario dei simboli</item>
+        <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> voci del dizionario dei simboli</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> voci del dizionario dei simboli</item>
     </plurals>
     <plurals name="item_file_count_braille_dictionary">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> voce del dizionario braille</item>
+        <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> voci del dizionario braille</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> voci del dizionario braille</item>
     </plurals>
     <plurals name="item_file_count_voice_commands">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> comando vocale personalizzato</item>
+        <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> comandi vocali personalizzati</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> comandi vocali personalizzati</item>
     </plurals>
     <plurals name="item_file_count_braille_characters">
@@ -65,6 +74,7 @@
     <string name="item_file_problem_other_profiles">Profili dei gesti dopo il primo</string>
     <plurals name="item_file_count_gestures">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> gesto</item>
+        <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> gesti</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> gesti</item>
     </plurals>
 </resources>

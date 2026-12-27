@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">কেপশ্বনসমূহ উপলব্ধ হ’লে এই বাৰ্তাটো সদায় দেখুৱাওক</string>
   <string name="bd_usb_connect_dialog_title">ব্ৰেইল ডিছপ্লে’ ইউএছবিৰ সৈতে সংযোগ কৰা হৈছে</string>
   <string name="bd_usb_connect_dialog_message">আপোনাৰ %sৰ বেটাৰীটোৱে আপোনাৰ ব্ৰেইল ডিছপ্লে’ চাৰ্জ কৰি আছে।\n\nআপুনি যদি ব্লুটুথলৈ সলনি কৰিব লাগে, আপোনাৰ ইউএছবি অথবা ইউএছবি হাবৰ সংযোগ বিচ্ছিন্ন কৰক আৰু SandFlyৰ ছেটিং &gt; ব্ৰেইল ডিছপ্লে’লৈ যাওক।</string>
-  <string name="bd_device">ফ’ন</string>
+  <string name="bd_device_phone">ফ’ন</string>
+  <string name="bd_device_tablet">ফ’ন</string>
   <string name="bd_battery_low_dialog_title">%s বেটাৰী কমিছে</string>
   <string name="bd_battery_low_dialog_message">আপোনাৰ %sৰ বেটাৰীটোৱে আপোনাৰ ব্ৰেইল ডিছপ্লে’ চাৰ্জ কৰি আছে।\n\nবেটাৰী ৰাহি কৰিবলৈ:\n\n
     ১) ব্ৰেইল ডিছপ্লে’ৰ ছেটিঙলৈ যাওক\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">স্ক্ৰীনত ব্ৰেইল আউটপুট অফ</string>
     <string name="pref_secondary_output_code_title">দ্বিতীয় ব্ৰেইল তালিকা</string>
     <string name="pref_secondary_output_code_none">নাই</string>
+    <string name="bd_preference_key_learning_mode_title">ব্ৰেইল ডিছপ্লে’ৰ কামাণ্ড অনুশীলন কৰক</string>
+    <string name="bd_preference_key_learning_mode_summary_active">আপোনাৰ ব্ৰেইল ডিছপ্লে’ত উপলব্ধ কামাণ্ডসমূহ শিকক</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">কামাণ্ড শিকিবলৈ এটা ব্ৰেইল ডিছপ্লে’ সংযোগ কৰক</string>
+    <string name="bd_learning_mode_instructions">এটা ব্ৰেইল ডিছপ্লে’ৰ কীৰ কাম জানিবলৈ সেইটো টিপক। ওলাই যাবলৈ control আৰু w বা escape টিপক।</string>
+    <string name="bd_learning_mode_outro_message">শিকাৰ ম’ড বন্ধ কৰি আছে</string>
+    <string name="bd_learning_mode_no_display_found">কোনো ডিছপ্লে’ পোৱা নগ’ল, শিকাৰ ম’ড বন্ধ কৰা হৈছে। ব্ৰেইল ডিছপ্লে’ সংযোগ কৰক আৰু শিকাৰ ম’ড পুনৰ আৰম্ভ কৰক।</string>
+    <string name="display_access_channel">ব্ৰেইল ডিছপ্লে’ ব্যৱহাৰ কৰা এপ</string>
+    <string name="display_access_ask_title"><xliff:g id="app" example="LinDeck">%1$s</xliff:g>ক আপোনাৰ ব্ৰেইল ডিছপ্লে’ ব্যৱহাৰ কৰিবলৈ অনুমতি দিবনে?</string>
+    <string name="display_access_ask_text">আপুনি অনুমতি নিদিয়ালৈকে SandFlyয়ে ডিছপ্লে’টো ৰাখে।</string>
+    <string name="display_access_warning"><xliff:g id="app" example="LinDeck">%1$s</xliff:g>য়ে ব্ৰেইল ডিছপ্লে’ ব্যৱহাৰ কৰি থাকোঁতে, ই ডিছপ্লে’ত টিপা প্ৰতিটো কী লাভ কৰে, আপুনি টাইপ কৰা কথাকে ধৰি, আৰু চেলসমূহত ই বাছনি কৰা কথা দেখুৱায়। তেতিয়া SandFlyয়ে ডিছপ্লে’টো ব্যৱহাৰ নকৰে। কেৱল বিশ্বাস কৰা এপকহে অনুমতি দিয়ক।</string>
+    <string name="display_access_allow">অনুমতি দিয়ক</string>
+    <string name="display_access_deny">অনুমতি নিদিব</string>
+    <string name="display_access_apps_title">ব্ৰেইল ডিছপ্লে’ ব্যৱহাৰ কৰা এপ</string>
+    <string name="display_access_apps_summary">আপুনি অনুমতি দিয়া এপসমূহে নিজৰ BRLTTYৰে ব্ৰেইল ডিছপ্লে’ ব্যৱহাৰ কৰিব পাৰে। কোনো এটাই ব্যৱহাৰ কৰি থাকোঁতে SandFlyয়ে ডিছপ্লে’টো ব্যৱহাৰ নকৰে, আৰু এপটোৱে তাত টিপা প্ৰতিটো কী লাভ কৰে।</string>
+    <string name="display_access_apps_none">কোনো এপে ব্ৰেইল ডিছপ্লে’ ব্যৱহাৰ কৰিব নোৱাৰে।</string>
+    <string name="pref_bd_math_code_title">গণিতৰ ব্ৰেইল ক’ড</string>
+    <string name="pref_bd_latex_as_math_title">LaTeXক গণিত হিচাপে দেখুৱাওক</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB কাৰিকৰী</string>
+    <string name="pref_bd_following_items_title">বহু-শাৰীৰ ডিছপ্লে’ত পিছৰ বস্তুসমূহ দেখুৱাওক</string>
+    <string name="pref_bd_graphic_area_title">Dot Padৰ গ্ৰাফিক অঞ্চল</string>
+    <string name="pref_bd_graphic_area_text_title">পাঠ</string>
+    <string name="pref_bd_graphic_area_focused_image_title">ফ’কাছ কৰা বস্তুৰ ছবি</string>
 </resources>

@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Tajuk 5 seterusnya</string>
   <string name="shortcut_previous_heading_6">Tajuk 6 sebelumnya</string>
   <string name="shortcut_next_heading_6">Tajuk 6 seterusnya</string>
+    <string name="shortcut_text_start">Permulaan teks</string>
+    <string name="shortcut_text_end">Penghujung teks</string>
 </resources>

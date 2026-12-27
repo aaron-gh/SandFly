@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Commando toevoegen</string>
     <string name="script_builder_triggers">Triggers</string>
     <string name="script_builder_add_trigger">Trigger toevoegen</string>
+    <string name="script_builder_steps">Stappen</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d stap</item>
         <item quantity="other">%1$d stappen</item>
@@ -282,4 +283,10 @@
     <string name="script_builder_rule_for_row">Elke rij zoals die waarin het staat</string>
     <string name="script_builder_rule_for_item_choice">Elk item zoals het geïnspecteerde item</string>
     <string name="script_builder_setting_command">Opdracht</string>
+    <string name="script_builder_recording_item_not_pressed">Het item van de regel is niet ingedrukt. Drukken vóór dat item worden niet opgenomen.</string>
+    <string name="script_builder_when_audio_connect">Als een audioapparaat verbinding maakt</string>
+    <string name="script_builder_when_audio_disconnect">Als een audioapparaat de verbinding verbreekt</string>
+    <string name="script_builder_when_audio_connect_value">Als een audioapparaat verbinding maakt: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Als een audioapparaat de verbinding verbreekt: %1$s</string>
+    <string name="script_builder_device_name">Apparaatnaam</string>
 </resources>

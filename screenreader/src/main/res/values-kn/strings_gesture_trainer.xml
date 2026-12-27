@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">ಸ್ಕ್ರಬ್‌ಗಳು</string>
     <string name="gesture_trainer_try_gesture">ಜೆಸ್ಚರ್ ಪ್ರಯತ್ನಿಸಿ</string>
     <string name="gesture_trainer_advice_tap_hold">ಕೊನೆಯ ಟ್ಯಾಪ್‌ನಲ್ಲಿ ಬೆರಳುಗಳು ತುಂಬಾ ಬೇಗ ಎತ್ತಲ್ಪಡುತ್ತವೆ. <xliff:g id="setting">%1$s</xliff:g> ಅನ್ನು ಕಡಿಮೆ ಮಾಡಿದರೆ ಕಡಿಮೆ ಹಿಡಿದಿಡುವಿಕೆಗೆ ಅನುಮತಿ ಸಿಗುತ್ತದೆ.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">ಬೆರಳುಗಳು ಸ್ಕ್ರೀನ್‌ನ ಎರಡೂ ಅರ್ಧಗಳಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡಿದವು.</string>
+    <string name="gesture_trainer_group_hold_zones">ಅರ್ಧ ಅಥವಾ ಕಾಲು ಭಾಗದಲ್ಲಿ ಹಿಡಿದುಕೊಳ್ಳಿ, ನಂತರ ಜೆಸ್ಚರ್</string>
+    <string name="gesture_trainer_zone_top_half">ಮೇಲಿನ ಅರ್ಧ</string>
+    <string name="gesture_trainer_zone_bottom_half">ಕೆಳಗಿನ ಅರ್ಧ</string>
+    <string name="gesture_trainer_zone_left_half">ಎಡ ಅರ್ಧ</string>
+    <string name="gesture_trainer_zone_right_half">ಬಲ ಅರ್ಧ</string>
+    <string name="gesture_trainer_zone_top_left_quarter">ಮೇಲಿನ ಎಡ ಕಾಲು</string>
+    <string name="gesture_trainer_zone_top_right_quarter">ಮೇಲಿನ ಬಲ ಕಾಲು</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">ಕೆಳಗಿನ ಎಡ ಕಾಲು</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">ಕೆಳಗಿನ ಬಲ ಕಾಲು</string>
+    <string name="gesture_trainer_how_hold_start">ಸ್ಕ್ರೀನ್ ಮೇಲೆ, ಅಂಚುಗಳಿಂದ ದೂರದಲ್ಲಿ, ಒಂದು ಬೆರಳನ್ನು ಹಿಡಿದುಕೊಳ್ಳಿ ಮತ್ತು ಸ್ಥಿರವಾಗಿ ಇರಿಸಿ. ಕನಿಷ್ಠ <xliff:g id="ms">%1$d</xliff:g> ms ನಂತರ, ಅದು ಕೆಳಗೇ ಇರುವಾಗ, ಉಳಿದ ಜೆಸ್ಚರ್ ಅನ್ನು ಇತರ ಬೆರಳುಗಳಿಂದ ಮಾಡಿ.</string>
+    <string name="gesture_trainer_how_hold_start_zone">ಸ್ಕ್ರೀನ್‌ನ <xliff:g id="zone">%1$s</xliff:g> ಭಾಗದಲ್ಲಿ, ಅಂಚುಗಳಿಂದ ದೂರದಲ್ಲಿ, ಒಂದು ಬೆರಳನ್ನು ಹಿಡಿದುಕೊಳ್ಳಿ ಮತ್ತು ಸ್ಥಿರವಾಗಿ ಇರಿಸಿ. ಕನಿಷ್ಠ <xliff:g id="ms">%2$d</xliff:g> ms ನಂತರ, ಅದು ಕೆಳಗೇ ಇರುವಾಗ, ಉಳಿದ ಜೆಸ್ಚರ್ ಅನ್ನು ಇತರ ಬೆರಳುಗಳಿಂದ ಮಾಡಿ.</string>
+    <string name="gesture_trainer_how_hold_end">ಹಿಡಿದಿರುವ ಬೆರಳನ್ನು ಕೊನೆಯದಾಗಿ ಎತ್ತಿ.</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g>, ಕನಿಷ್ಠ <xliff:g id="mm">%3$d</xliff:g> ಮಿ.ಮೀ ನೇರ ರೇಖೆಯಲ್ಲಿ <xliff:g id="direction">%2$s</xliff:g> ಸ್ಲೈಡ್ ಮಾಡಿ, ನಂತರ ಬೆರಳು ಎತ್ತಿ.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g>, ಸುಮಾರು 2 ಸೆಂ.ಮೀ <xliff:g id="first">%2$s</xliff:g> ಸ್ಲೈಡ್ ಮಾಡಿ, ನಂತರ ಬೆರಳು ಎತ್ತದೆ ಸುಮಾರು 2 ಸೆಂ.ಮೀ ನೇರವಾಗಿ <xliff:g id="second">%3$s</xliff:g> ಹಿಂತಿರುಗಿ, ಮತ್ತು ಬೆರಳು ಎತ್ತಿ.</string>
+    <string name="gesture_trainer_how_hold_edge">ಒಂದು ಬೆರಳಿನಿಂದ, <xliff:g id="edge">%1$s</xliff:g> ಗರಿಷ್ಠ <xliff:g id="edge_width">%2$d</xliff:g> ಮಿ.ಮೀ ಒಳಗೆ ಆರಂಭಿಸಿ ಮತ್ತು ಸ್ಕ್ರೀನ್‌ನ ಒಳಕ್ಕೆ ಕನಿಷ್ಠ <xliff:g id="mm">%4$d</xliff:g> ಮಿ.ಮೀ <xliff:g id="direction">%3$s</xliff:g> ಸ್ಲೈಡ್ ಮಾಡಿ, ನಂತರ ಬೆರಳು ಎತ್ತಿ.</string>
+    <string name="gesture_trainer_how_hold_along">ಒಂದು ಬೆರಳಿನಿಂದ, <xliff:g id="edge">%1$s</xliff:g> ಗರಿಷ್ಠ <xliff:g id="edge_width">%2$d</xliff:g> ಮಿ.ಮೀ ಒಳಗೆ ಆರಂಭಿಸಿ ಮತ್ತು ಅದರ ಉದ್ದಕ್ಕೂ ಕನಿಷ್ಠ <xliff:g id="mm">%4$d</xliff:g> ಮಿ.ಮೀ <xliff:g id="direction">%3$s</xliff:g> ಸ್ಲೈಡ್ ಮಾಡಿ, ನಂತರ ಬೆರಳು ಎತ್ತಿ.</string>
+    <string name="gesture_trainer_how_hold_corner">ಸ್ಕ್ರೀನ್‌ನ <xliff:g id="corner">%2$s</xliff:g> ಮೂಲೆಯಲ್ಲಿ, ಎರಡೂ ಅಂಚುಗಳಿಂದ <xliff:g id="size">%3$d</xliff:g> ಮಿ.ಮೀ ಗಿಂತ ಹೆಚ್ಚು ದೂರವಿಲ್ಲದಂತೆ, ಒಂದು ಬೆರಳಿನಿಂದ <xliff:g id="taps">%1$s</xliff:g> ಟ್ಯಾಪ್ ಮಾಡಿ, ಮತ್ತು ವೇಗವಾಗಿ ಎತ್ತಿ.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">ಇತರ ಬೆರಳುಗಳು ಹಿಡಿದಿರುವ ಬೆರಳಿನ <xliff:g id="ms">%1$d</xliff:g> ms ನಂತರ ಸ್ಪರ್ಶಿಸಿದವು, ಮತ್ತು ಹಿಡಿದಿರುವ ಬೆರಳು ಮೊದಲು ಕನಿಷ್ಠ <xliff:g id="limit">%2$d</xliff:g> ms ಕೆಳಗೆ ಇರಬೇಕು.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">ಮೊದಲ ಬೆರಳನ್ನು ಇರಿಸಿ ಮತ್ತು ಇತರ ಬೆರಳುಗಳು ಸ್ಕ್ರೀನ್ ಸ್ಪರ್ಶಿಸುವ ಮೊದಲು ಸ್ವಲ್ಪ ಕಾಯಿರಿ.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">ಇತರ ಬೆರಳುಗಳು ಜೆಸ್ಚರ್ ಮುಗಿಸುವ ಮೊದಲೇ ಹಿಡಿದಿರುವ ಬೆರಳು ಎತ್ತಲ್ಪಟ್ಟಿತು.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">ಇತರ ಬೆರಳುಗಳು ಸಂಪೂರ್ಣ ಜೆಸ್ಚರ್ ಮಾಡಿ ಎತ್ತುವವರೆಗೆ ಮೊದಲ ಬೆರಳನ್ನು ಸ್ಕ್ರೀನ್ ಮೇಲೆ ಇರಿಸಿ.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">ಹಿಡಿದಿರುವ ಬೆರಳಲ್ಲದೆ ಇತರ ಬೆರಳುಗಳು: <xliff:g id="wanted">%2$d</xliff:g> ಬದಲಿಗೆ <xliff:g id="fingers">%1$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">ಹಿಡಿದಿರುವ ಬೆರಳು <xliff:g id="zone">%1$s</xliff:g> ಭಾಗದಲ್ಲಿತ್ತು, ಮತ್ತು ಈ ಅಭ್ಯಾಸದಲ್ಲಿ ಅದನ್ನು <xliff:g id="wanted">%2$s</xliff:g> ಭಾಗದಲ್ಲಿ ಹಿಡಿಯಬೇಕು.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">ಹಿಡಿದಿರುವ ಬೆರಳನ್ನು ಅಭ್ಯಾಸ ಹೆಸರಿಸುವ ಅರ್ಧ ಅಥವಾ ಕಾಲು ಭಾಗದ ಒಳಗೆ, ಸ್ಕ್ರೀನ್‌ನ ಮಧ್ಯದಿಂದ ದೂರದಲ್ಲಿ ಇರಿಸಿ.</string>
+    <string name="gesture_trainer_measure_hold_first">ಹಿಡಿದಿರುವ ಬೆರಳು ಇತರವುಗಳಿಗಿಂತ <xliff:g id="ms">%1$d</xliff:g> ms ಮೊದಲು ಕೆಳಗೆ</string>
 </resources>

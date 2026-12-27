@@ -20,4 +20,5 @@
     <string name="update_ready_title">SandFlyi värskendus laaditi alla</string>
     <string name="update_ready_text">Puudutage installimiseks.</string>
     <string name="update_download_failed">Värskenduse allalaadimine ebaõnnestus</string>
+    <string name="title_pref_auto_install_updates">Installi värskendused automaatselt</string>
 </resources>

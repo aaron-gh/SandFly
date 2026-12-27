@@ -449,4 +449,5 @@
     <string name="notification_stream_notification">مستوى صوت الإشعارات</string>
     <string name="notification_stream_alarm">مستوى صوت المنبّه</string>
     <string name="notification_history_tile_label">سجل الإشعارات</string>
+    <string name="notification_summary_lock_screen_title">قراءة إشعارات شاشة القفل عند تشغيل الشاشة</string>
 </resources>

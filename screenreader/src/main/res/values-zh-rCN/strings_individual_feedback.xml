@@ -78,4 +78,7 @@
     <string name="individual_sound_screen_shown">屏幕画面已显示</string>
     <string name="individual_sound_full_charge">电池已充满</string>
     <string name="individual_sound_emoji">表情符号</string>
+    <string name="individual_sound_unlock">解锁</string>
+    <string name="individual_vibration_braille_space_or_cursor">盲文键盘：空格或移动光标</string>
+    <string name="individual_vibration_braille_delete">盲文键盘：删除字符</string>
 </resources>

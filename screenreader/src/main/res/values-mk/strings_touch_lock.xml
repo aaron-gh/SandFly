@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Ништо</string>
     <string name="value_locked_touch_sound">Звук</string>
     <string name="value_locked_touch_vibration">Вибрација</string>
+    <string name="value_lock_touch_proximity_in_call">Додека сензорот за близина е покриен за време на повик</string>
 </resources>

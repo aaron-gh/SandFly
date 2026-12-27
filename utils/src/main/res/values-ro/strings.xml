@@ -89,4 +89,649 @@
   <string name="color_purple">violet</string>
     <string name="granularity_sentence">Propoziții</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g> emoji</string>
+    <string name="math_role">formulă</string>
+    <string name="math_squared">%1$s la pătrat</string>
+    <string name="math_cubed">%1$s la cub</string>
+    <string name="math_power">%1$s la puterea %2$s</string>
+    <string name="math_power_end">%1$s la puterea %2$s, sfârșit putere</string>
+    <string name="math_sub">%1$s indice %2$s</string>
+    <string name="math_sub_end">%1$s indice %2$s, sfârșit indice</string>
+    <string name="math_prime">%1$s prim</string>
+    <string name="math_double_prime">%1$s secund</string>
+    <string name="math_triple_prime">%1$s terț</string>
+    <string name="math_fraction_simple">%1$s supra %2$s</string>
+    <string name="math_fraction">fracție %1$s supra %2$s, sfârșit fracție</string>
+    <string name="math_square_root_simple">radical din %1$s</string>
+    <string name="math_square_root">radical din %1$s, sfârșit radical</string>
+    <string name="math_cube_root_simple">radical de ordinul 3 din %1$s</string>
+    <string name="math_cube_root">radical de ordinul 3 din %1$s, sfârșit radical</string>
+    <string name="math_root">radical de ordinul %1$s din %2$s, sfârșit radical</string>
+    <string name="math_absolute_value_simple">modul de %1$s</string>
+    <string name="math_absolute_value">modul de %1$s, sfârșit modul</string>
+    <string name="math_norm">norma lui %1$s, sfârșit normă</string>
+    <string name="math_floor">partea întreagă inferioară a lui %1$s, sfârșit parte întreagă inferioară</string>
+    <string name="math_ceiling">partea întreagă superioară a lui %1$s, sfârșit parte întreagă superioară</string>
+    <string name="math_from_to">%1$s de la %2$s la %3$s</string>
+    <string name="math_lower_limit">%1$s după %2$s</string>
+    <string name="math_upper_limit">%1$s până la %2$s</string>
+    <string name="math_limit_as">%1$s când %2$s</string>
+    <string name="math_approaches">tinde la</string>
+    <string name="math_bar">%1$s barat</string>
+    <string name="math_hat">%1$s căciulă</string>
+    <string name="math_vector">vectorul %1$s</string>
+    <string name="math_dot_accent">%1$s punct</string>
+    <string name="math_double_dot_accent">%1$s două puncte</string>
+    <string name="math_tilde">%1$s tildă</string>
+    <string name="math_underlined">%1$s subliniat</string>
+    <string name="math_with_above">%1$s cu %2$s deasupra</string>
+    <string name="math_with_below">%1$s cu %2$s dedesubt</string>
+    <string name="math_function_of">%1$s de %2$s</string>
+    <string name="math_capital">%1$s mare</string>
+    <string name="math_negative">minus</string>
+    <string name="math_matrix">matricea %1$d pe %2$d</string>
+    <string name="math_determinant">determinantul %1$d pe %2$d</string>
+    <string name="math_table">tabelul %1$d pe %2$d</string>
+    <string name="math_column_matrix">matricea coloană %1$d pe %2$d</string>
+    <string name="math_row_matrix">matricea linie %1$d pe %2$d</string>
+    <plurals name="math_cases">
+        <item quantity="one">%d caz</item>
+        <item quantity="few">%d cazuri</item>
+        <item quantity="other">%d de cazuri</item>
+    </plurals>
+    <string name="math_case">cazul %1$d</string>
+    <string name="math_if">dacă</string>
+    <string name="math_row">linia %1$d</string>
+    <string name="math_column">coloana %1$d</string>
+    <string name="math_open_paren">paranteză deschisă</string>
+    <string name="math_close_paren">paranteză închisă</string>
+    <string name="math_open_bracket">paranteză dreaptă deschisă</string>
+    <string name="math_close_bracket">paranteză dreaptă închisă</string>
+    <string name="math_open_brace">acoladă deschisă</string>
+    <string name="math_close_brace">acoladă închisă</string>
+    <string name="math_open_angle">paranteză unghiulară deschisă</string>
+    <string name="math_close_angle">paranteză unghiulară închisă</string>
+    <string name="math_empty">gol</string>
+    <string name="math_in">în %1$s</string>
+    <string name="math_out_of">ieșire din %1$s</string>
+    <string name="math_end">sfârșitul formulei</string>
+    <string name="math_start">începutul formulei</string>
+    <string name="math_zoomed_in">cel mai detaliat nivel</string>
+    <string name="math_zoomed_out">toată formula</string>
+    <string name="math_numerator">numărător</string>
+    <string name="math_denominator">numitor</string>
+    <string name="math_base">bază</string>
+    <string name="math_exponent">exponent</string>
+    <string name="math_subscript">indice</string>
+    <string name="math_radicand">radicand</string>
+    <string name="math_index">ordinul radicalului</string>
+    <string name="math_lower_limit_part">limita de jos</string>
+    <string name="math_upper_limit_part">limita de sus</string>
+    <string name="math_below">dedesubt</string>
+    <string name="math_above">deasupra</string>
+    <string name="math_plus">plus</string>
+    <string name="math_minus">minus</string>
+    <string name="math_times">ori</string>
+    <string name="math_divided_by">împărțit la</string>
+    <string name="math_plus_or_minus">plus sau minus</string>
+    <string name="math_minus_or_plus">minus sau plus</string>
+    <string name="math_equals">egal</string>
+    <string name="math_not_equal">diferit de</string>
+    <string name="math_less_than">mai mic decât</string>
+    <string name="math_greater_than">mai mare decât</string>
+    <string name="math_less_or_equal">mai mic sau egal cu</string>
+    <string name="math_greater_or_equal">mai mare sau egal cu</string>
+    <string name="math_approximately">aproximativ egal cu</string>
+    <string name="math_identical">identic cu</string>
+    <string name="math_similar">asemenea cu</string>
+    <string name="math_congruent">congruent cu</string>
+    <string name="math_proportional">proporțional cu</string>
+    <string name="math_much_less">mult mai mic decât</string>
+    <string name="math_much_greater">mult mai mare decât</string>
+    <string name="math_defined_as">este definit ca</string>
+    <string name="math_infinity">infinit</string>
+    <string name="math_partial">d rond</string>
+    <string name="math_del">nabla</string>
+    <string name="math_element_of">aparține lui</string>
+    <string name="math_not_element_of">nu aparține lui</string>
+    <string name="math_contains">conține</string>
+    <string name="math_subset">inclus în</string>
+    <string name="math_subset_or_equal">inclus sau egal cu</string>
+    <string name="math_superset">include</string>
+    <string name="math_superset_or_equal">include sau este egal cu</string>
+    <string name="math_union">reunit cu</string>
+    <string name="math_intersection">intersectat cu</string>
+    <string name="math_set_minus">minus</string>
+    <string name="math_empty_set">mulțimea vidă</string>
+    <string name="math_for_all">oricare ar fi</string>
+    <string name="math_there_exists">există</string>
+    <string name="math_there_does_not_exist">nu există</string>
+    <string name="math_not">non</string>
+    <string name="math_and">și</string>
+    <string name="math_or">sau</string>
+    <string name="math_right_arrow">săgeată la dreapta</string>
+    <string name="math_left_arrow">săgeată la stânga</string>
+    <string name="math_left_right_arrow">săgeată dublă</string>
+    <string name="math_implies">implică</string>
+    <string name="math_implied_by">este implicat de</string>
+    <string name="math_if_and_only_if">dacă și numai dacă</string>
+    <string name="math_maps_to">se asociază cu</string>
+    <string name="math_up_arrow">săgeată în sus</string>
+    <string name="math_down_arrow">săgeată în jos</string>
+    <string name="math_ellipsis">trei puncte</string>
+    <string name="math_vertical_ellipsis">puncte verticale</string>
+    <string name="math_diagonal_ellipsis">puncte diagonale</string>
+    <string name="math_composed_with">compus cu</string>
+    <string name="math_degrees">grade</string>
+    <string name="math_angle">unghiul</string>
+    <string name="math_measured_angle">măsura unghiului</string>
+    <string name="math_perpendicular">perpendicular pe</string>
+    <string name="math_parallel">paralel cu</string>
+    <string name="math_triangle">triunghiul</string>
+    <string name="math_divides">divide</string>
+    <string name="math_therefore">deci</string>
+    <string name="math_because">deoarece</string>
+    <string name="math_factorial">factorial</string>
+    <string name="math_percent">la sută</string>
+    <string name="math_direct_sum">sumă directă</string>
+    <string name="math_tensor_product">produs tensorial</string>
+    <string name="math_slash">supra</string>
+    <string name="math_sum">suma</string>
+    <string name="math_product">produsul</string>
+    <string name="math_coproduct">coprodusul</string>
+    <string name="math_integral">integrala</string>
+    <string name="math_double_integral">integrala dublă</string>
+    <string name="math_triple_integral">integrala triplă</string>
+    <string name="math_contour_integral">integrala pe contur</string>
+    <string name="math_big_union">reuniunea</string>
+    <string name="math_big_intersection">intersecția</string>
+    <string name="math_sine">sinus</string>
+    <string name="math_cosine">cosinus</string>
+    <string name="math_tangent">tangentă</string>
+    <string name="math_cotangent">cotangentă</string>
+    <string name="math_secant">secantă</string>
+    <string name="math_cosecant">cosecantă</string>
+    <string name="math_arcsine">arcsinus</string>
+    <string name="math_arccosine">arccosinus</string>
+    <string name="math_arctangent">arctangentă</string>
+    <string name="math_hyperbolic_sine">sinus hiperbolic</string>
+    <string name="math_hyperbolic_cosine">cosinus hiperbolic</string>
+    <string name="math_hyperbolic_tangent">tangentă hiperbolică</string>
+    <string name="math_hyperbolic_cotangent">cotangentă hiperbolică</string>
+    <string name="math_log">logaritm</string>
+    <string name="math_natural_log">logaritm natural</string>
+    <string name="math_exponential">exponențiala</string>
+    <string name="math_limit">limita</string>
+    <string name="math_limit_inferior">limita inferioară</string>
+    <string name="math_limit_superior">limita superioară</string>
+    <string name="math_maximum">max</string>
+    <string name="math_minimum">min</string>
+    <string name="math_supremum">supremum</string>
+    <string name="math_infimum">infimum</string>
+    <string name="math_determinant_function">determinant</string>
+    <string name="math_dimension">dimensiune</string>
+    <string name="math_kernel">nucleu</string>
+    <string name="math_degree_function">grad</string>
+    <string name="math_gcd">cel mai mare divizor comun</string>
+    <string name="math_argument">argument</string>
+    <string name="math_probability">probabilitate</string>
+    <string name="math_modulo">mod</string>
+    <string name="math_alpha">alfa</string>
+    <string name="math_beta">beta</string>
+    <string name="math_gamma">gama</string>
+    <string name="math_delta">delta</string>
+    <string name="math_epsilon">epsilon</string>
+    <string name="math_zeta">zeta</string>
+    <string name="math_eta">eta</string>
+    <string name="math_theta">teta</string>
+    <string name="math_iota">iota</string>
+    <string name="math_kappa">kapa</string>
+    <string name="math_lambda">lambda</string>
+    <string name="math_mu">miu</string>
+    <string name="math_nu">niu</string>
+    <string name="math_xi">csi</string>
+    <string name="math_omicron">omicron</string>
+    <string name="math_pi">pi</string>
+    <string name="math_rho">ro</string>
+    <string name="math_sigma">sigma</string>
+    <string name="math_tau">tau</string>
+    <string name="math_upsilon">upsilon</string>
+    <string name="math_phi">fi</string>
+    <string name="math_chi">hi</string>
+    <string name="math_psi">psi</string>
+    <string name="math_omega">omega</string>
+    <string name="math_real_numbers">mulțimea numerelor reale</string>
+    <string name="math_natural_numbers">mulțimea numerelor naturale</string>
+    <string name="math_integers">mulțimea numerelor întregi</string>
+    <string name="math_rational_numbers">mulțimea numerelor raționale</string>
+    <string name="math_complex_numbers">mulțimea numerelor complexe</string>
+    <string name="math_script_l">l caligrafic</string>
+    <string name="math_h_bar">h barat</string>
+    <string name="math_aleph">alef</string>
+    <plurals name="math_unit_m">
+        <item quantity="one">metru</item>
+        <item quantity="few">metri</item>
+        <item quantity="other">metri</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="one">centimetru</item>
+        <item quantity="few">centimetri</item>
+        <item quantity="other">centimetri</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="one">milimetru</item>
+        <item quantity="few">milimetri</item>
+        <item quantity="other">milimetri</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="one">kilometru</item>
+        <item quantity="few">kilometri</item>
+        <item quantity="other">kilometri</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="one">micrometru</item>
+        <item quantity="few">micrometri</item>
+        <item quantity="other">micrometri</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="one">nanometru</item>
+        <item quantity="few">nanometri</item>
+        <item quantity="other">nanometri</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="one">secundă</item>
+        <item quantity="few">secunde</item>
+        <item quantity="other">secunde</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="one">milisecundă</item>
+        <item quantity="few">milisecunde</item>
+        <item quantity="other">milisecunde</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="one">microsecundă</item>
+        <item quantity="few">microsecunde</item>
+        <item quantity="other">microsecunde</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="one">nanosecundă</item>
+        <item quantity="few">nanosecunde</item>
+        <item quantity="other">nanosecunde</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="one">minut</item>
+        <item quantity="few">minute</item>
+        <item quantity="other">minute</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="one">oră</item>
+        <item quantity="few">ore</item>
+        <item quantity="other">ore</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="one">gram</item>
+        <item quantity="few">grame</item>
+        <item quantity="other">grame</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="one">kilogram</item>
+        <item quantity="few">kilograme</item>
+        <item quantity="other">kilograme</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="one">miligram</item>
+        <item quantity="few">miligrame</item>
+        <item quantity="other">miligrame</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="one">microgram</item>
+        <item quantity="few">micrograme</item>
+        <item quantity="other">micrograme</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="one">newton</item>
+        <item quantity="few">newtoni</item>
+        <item quantity="other">newtoni</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="one">kilonewton</item>
+        <item quantity="few">kilonewtoni</item>
+        <item quantity="other">kilonewtoni</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="one">joule</item>
+        <item quantity="few">jouli</item>
+        <item quantity="other">jouli</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="one">kilojoule</item>
+        <item quantity="few">kilojouli</item>
+        <item quantity="other">kilojouli</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="one">megajoule</item>
+        <item quantity="few">megajouli</item>
+        <item quantity="other">megajouli</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="one">watt</item>
+        <item quantity="few">wați</item>
+        <item quantity="other">wați</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="one">kilowatt</item>
+        <item quantity="few">kilowați</item>
+        <item quantity="other">kilowați</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="one">megawatt</item>
+        <item quantity="few">megawați</item>
+        <item quantity="other">megawați</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="one">pascal</item>
+        <item quantity="few">pascali</item>
+        <item quantity="other">pascali</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="one">kilopascal</item>
+        <item quantity="few">kilopascali</item>
+        <item quantity="other">kilopascali</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="one">hectopascal</item>
+        <item quantity="few">hectopascali</item>
+        <item quantity="other">hectopascali</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="one">hertz</item>
+        <item quantity="few">hertzi</item>
+        <item quantity="other">hertzi</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="one">kilohertz</item>
+        <item quantity="few">kilohertzi</item>
+        <item quantity="other">kilohertzi</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="one">megahertz</item>
+        <item quantity="few">megahertzi</item>
+        <item quantity="other">megahertzi</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="one">gigahertz</item>
+        <item quantity="few">gigahertzi</item>
+        <item quantity="other">gigahertzi</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="one">volt</item>
+        <item quantity="few">volți</item>
+        <item quantity="other">volți</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="one">milivolt</item>
+        <item quantity="few">milivolți</item>
+        <item quantity="other">milivolți</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="one">kilovolt</item>
+        <item quantity="few">kilovolți</item>
+        <item quantity="other">kilovolți</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="one">amper</item>
+        <item quantity="few">amperi</item>
+        <item quantity="other">amperi</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="one">miliamper</item>
+        <item quantity="few">miliamperi</item>
+        <item quantity="other">miliamperi</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="one">ohm</item>
+        <item quantity="few">ohmi</item>
+        <item quantity="other">ohmi</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="one">kiloohm</item>
+        <item quantity="few">kiloohmi</item>
+        <item quantity="other">kiloohmi</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="one">megaohm</item>
+        <item quantity="few">megaohmi</item>
+        <item quantity="other">megaohmi</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="one">kelvin</item>
+        <item quantity="few">kelvini</item>
+        <item quantity="other">kelvini</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="one">grad Celsius</item>
+        <item quantity="few">grade Celsius</item>
+        <item quantity="other">grade Celsius</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="one">grad Fahrenheit</item>
+        <item quantity="few">grade Fahrenheit</item>
+        <item quantity="other">grade Fahrenheit</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="one">mol</item>
+        <item quantity="few">moli</item>
+        <item quantity="other">moli</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="one">milimol</item>
+        <item quantity="few">milimoli</item>
+        <item quantity="other">milimoli</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="one">litru</item>
+        <item quantity="few">litri</item>
+        <item quantity="other">litri</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="one">mililitru</item>
+        <item quantity="few">mililitri</item>
+        <item quantity="other">mililitri</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="one">electronvolt</item>
+        <item quantity="few">electronvolți</item>
+        <item quantity="other">electronvolți</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="one">kiloelectronvolt</item>
+        <item quantity="few">kiloelectronvolți</item>
+        <item quantity="other">kiloelectronvolți</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="one">megaelectronvolt</item>
+        <item quantity="few">megaelectronvolți</item>
+        <item quantity="other">megaelectronvolți</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="one">coulomb</item>
+        <item quantity="few">coulombi</item>
+        <item quantity="other">coulombi</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="one">tesla</item>
+        <item quantity="few">tesla</item>
+        <item quantity="other">tesla</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="one">candelă</item>
+        <item quantity="few">candele</item>
+        <item quantity="other">candele</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="one">livră</item>
+        <item quantity="few">livre</item>
+        <item quantity="other">livre</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="one">picior</item>
+        <item quantity="few">picioare</item>
+        <item quantity="other">picioare</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="one">țol</item>
+        <item quantity="few">țoli</item>
+        <item quantity="other">țoli</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="one">milă</item>
+        <item quantity="few">mile</item>
+        <item quantity="other">mile</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="one">kilowatt-oră</item>
+        <item quantity="few">kilowați-oră</item>
+        <item quantity="other">kilowați-oră</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="one">watt-oră</item>
+        <item quantity="few">wați-oră</item>
+        <item quantity="other">wați-oră</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="one">decibel</item>
+        <item quantity="few">decibeli</item>
+        <item quantity="other">decibeli</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="one">atmosferă</item>
+        <item quantity="few">atmosfere</item>
+        <item quantity="other">atmosfere</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="one">bar</item>
+        <item quantity="few">bari</item>
+        <item quantity="other">bari</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="one">calorie</item>
+        <item quantity="few">calorii</item>
+        <item quantity="other">calorii</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="one">kilocalorie</item>
+        <item quantity="few">kilocalorii</item>
+        <item quantity="other">kilocalorii</item>
+    </plurals>
+    <string name="math_bold">%1$s aldin</string>
+    <string name="math_script">%1$s caligrafic</string>
+    <string name="math_fraktur">%1$s gotic</string>
+    <string name="math_dot_product">scalar</string>
+    <string name="math_cross_product">vectorial</string>
+    <string name="math_magnitude">modulul lui %1$s</string>
+    <string name="math_per">pe</string>
+    <string name="math_yields">formează</string>
+    <string name="math_equilibrium">este în echilibru cu</string>
+    <string name="math_state_aq">soluție apoasă</string>
+    <string name="math_state_s">solid</string>
+    <string name="math_state_l">lichid</string>
+    <string name="math_state_g">gaz</string>
+    <string name="math_derivative">derivata lui %1$s în raport cu %2$s</string>
+    <string name="math_second_derivative">derivata a doua a lui %1$s în raport cu %2$s</string>
+    <string name="math_partial_derivative">derivata parțială a lui %1$s în raport cu %2$s</string>
+    <string name="math_second_partial_derivative">derivata parțială a doua a lui %1$s în raport cu %2$s</string>
+    <string name="math_derivative_by">derivata în raport cu %1$s a lui</string>
+    <string name="math_partial_derivative_by">derivata parțială în raport cu %1$s a lui</string>
+    <string name="math_bra">bra %1$s</string>
+    <string name="math_ket">ket %1$s</string>
+    <string name="math_braket">bra %1$s ket %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, număr atomic %3$s</string>
+    <string name="seq_alanine">alanină</string>
+    <string name="seq_arginine">arginină</string>
+    <string name="seq_asparagine">asparagină</string>
+    <string name="seq_aspartic_acid">acid aspartic</string>
+    <string name="seq_cysteine">cisteină</string>
+    <string name="seq_glutamic_acid">acid glutamic</string>
+    <string name="seq_glutamine">glutamină</string>
+    <string name="seq_glycine">glicină</string>
+    <string name="seq_histidine">histidină</string>
+    <string name="seq_isoleucine">izoleucină</string>
+    <string name="seq_leucine">leucină</string>
+    <string name="seq_lysine">lizină</string>
+    <string name="seq_methionine">metionină</string>
+    <string name="seq_phenylalanine">fenilalanină</string>
+    <string name="seq_proline">prolină</string>
+    <string name="seq_serine">serină</string>
+    <string name="seq_threonine">treonină</string>
+    <string name="seq_tryptophan">triptofan</string>
+    <string name="seq_tyrosine">tirozină</string>
+    <string name="seq_valine">valină</string>
+    <string name="seq_stop">stop</string>
+    <string name="seq_dna">secvență ADN</string>
+    <string name="seq_rna">secvență ARN</string>
+    <string name="seq_protein">secvență proteică</string>
+    <string name="seq_gc">conținut GC %1$d la sută</string>
+    <string name="seq_codon">codonul %1$d</string>
+    <string name="seq_base">baza %1$d, %2$s</string>
+    <string name="seq_residue">reziduul %1$d</string>
+    <string name="seq_end">sfârșitul secvenței</string>
+    <string name="seq_start">începutul secvenței</string>
+    <string name="seq_end_of_codon">sfârșitul codonului</string>
+    <string name="seq_start_of_codon">începutul codonului</string>
+    <plurals name="seq_bases">
+        <item quantity="one">%d bază</item>
+        <item quantity="few">%d baze</item>
+        <item quantity="other">%d de baze</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="one">%d codon</item>
+        <item quantity="few">%d codoni</item>
+        <item quantity="other">%d de codoni</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="one">%d reziduu</item>
+        <item quantity="few">%d reziduuri</item>
+        <item quantity="other">%d de reziduuri</item>
+    </plurals>
+    <string name="chart_bar">diagramă cu bare</string>
+    <string name="chart_line">diagramă liniară</string>
+    <string name="chart_pie">diagramă circulară</string>
+    <string name="chart_scatter">diagramă de dispersie</string>
+    <string name="chart_chart">diagramă</string>
+    <string name="chart_unnamed_series">serie</string>
+    <string name="chart_largest">cel mai mare %1$s, %2$d la sută</string>
+    <string name="chart_lowest">cel mai mic %1$s, %2$s</string>
+    <string name="chart_highest">cel mai mare %1$s, %2$s</string>
+    <string name="chart_trend_rising">în creștere</string>
+    <string name="chart_trend_falling">în scădere</string>
+    <string name="chart_trend_flat">nicio tendință clară</string>
+    <string name="chart_percent">%1$d la sută</string>
+    <string name="chart_up">crește cu %1$s</string>
+    <string name="chart_down">scade cu %1$s</string>
+    <string name="chart_end">sfârșitul seriei</string>
+    <string name="chart_start">începutul seriei</string>
+    <string name="chart_one_series">singura serie</string>
+    <string name="chart_last_series">ultima serie</string>
+    <string name="chart_first_series">prima serie</string>
+    <string name="chart_series">seria %1$d din %2$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="one">%d serie</item>
+        <item quantity="few">%d serii</item>
+        <item quantity="other">%d de serii</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="one">%d bară</item>
+        <item quantity="few">%d bare</item>
+        <item quantity="other">%d de bare</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="one">%d sector</item>
+        <item quantity="few">%d sectoare</item>
+        <item quantity="other">%d de sectoare</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="one">%d punct</item>
+        <item quantity="few">%d puncte</item>
+        <item quantity="other">%d de puncte</item>
+    </plurals>
+    <string name="chart_point_of">punctul %1$d din %2$d</string>
 </resources>

@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">త్వరిత టాస్క్‌ల సంజ్ఞను ఎంచుకోండి</string>
     <string name="command_no_quick_tasks">త్వరిత టాస్క్‌ల సంజ్ఞలు లేవు</string>
     <string name="command_remove_quick_task">త్వరిత టాస్క్‌ల నుండి తీసివేయండి</string>
+    <string name="commands_category_item_swipes">ఐటెమ్‌పై స్వైప్‌లు</string>
+    <string name="shortcut_add_macro_for_app">ఈ యాప్ కోసం మాక్రోను జోడించండి</string>
+    <string name="title_pref_item_gestures">ఐటెమ్‌లపై సంజ్ఞలు</string>
+    <string name="title_pref_gesture_order">సంజ్ఞల క్రమం</string>
+    <string name="shortcut_item_gestures_for_item">ఈ ఐటెమ్ కోసం సంజ్ఞలు</string>
+    <string name="item_gestures_add_rule">నియమాన్ని జోడించండి</string>
+    <string name="item_gestures_applies_when">ఎప్పుడు వర్తిస్తుంది</string>
+    <string name="item_gestures_delete_rule">నియమాన్ని తొలగించండి</string>
+    <string name="item_gestures_new_name">నియమం <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">ఇలా చూపండి</string>
+    <string name="list_grid_columns_automatic">ఆటోమేటిక్</string>
 </resources>

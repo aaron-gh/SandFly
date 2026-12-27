@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">Liste på skjermen</string>
     <string name="macro_insert_value">Sett inn verdi</string>
     <string name="macro_value_clipboard">Utklippstavle</string>
+    <string name="macro_do_ask_ai">Spør AI</string>
+    <string name="macro_add_folder">Legg til mappe</string>
+    <string name="macro_folders">Mapper</string>
+    <string name="macro_folder">Mappe</string>
+    <string name="macro_no_folder">Ingen mappe</string>
+    <string name="macro_delete_folder">Slett mappe</string>
+    <string name="macro_folder_menu_show_as">Vis menyen som</string>
+    <string name="macro_delete_folder_confirm">Vil du slette mappen <xliff:g id="name" example="Messages">%1$s</xliff:g>? Makroene i den flyttes ut av den.</string>
+    <string name="macro_silent_stop">Stopp uten tale ved Ikke funnet eller Tidsavbrudd</string>
+    <string name="macro_folders_full">Ikke lagt til: det finnes <xliff:g id="count" example="1000">%1$d</xliff:g> mapper</string>
+    <string name="macro_folder_command">Makromappe <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Makromappe <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Kjør når en lydenhet kobles til</string>
+    <string name="macro_on_disconnect">Kjør når en lydenhet kobles fra</string>
+    <string name="macro_value_audio">Tilkoblede lydenheter</string>
 </resources>

@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">Pumili ng galaw ng Quick Tasks</string>
     <string name="command_no_quick_tasks">Walang galaw ng Quick Tasks</string>
     <string name="command_remove_quick_task">Alisin sa Quick Tasks</string>
+    <string name="commands_category_item_swipes">Mga swipe sa item</string>
+    <string name="shortcut_add_macro_for_app">Magdagdag ng macro para sa app na ito</string>
+    <string name="title_pref_item_gestures">Mga galaw sa mga item</string>
+    <string name="title_pref_gesture_order">Pagkakasunod-sunod ng mga galaw</string>
+    <string name="shortcut_item_gestures_for_item">Mga galaw para sa item na ito</string>
+    <string name="item_gestures_add_rule">Magdagdag ng panuntunan</string>
+    <string name="item_gestures_applies_when">Nalalapat kapag</string>
+    <string name="item_gestures_delete_rule">I-delete ang panuntunan</string>
+    <string name="item_gestures_new_name">Panuntunan <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">Ipakita bilang</string>
+    <string name="list_grid_columns_automatic">Awtomatiko</string>
 </resources>

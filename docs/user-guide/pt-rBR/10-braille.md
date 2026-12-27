@@ -380,7 +380,7 @@ O comando **Acessar configurações da linha braille**, no grupo **Braille** de 
 
 Se as teclas já executam outro comando, uma caixa de diálogo oferece movê-las para o novo comando; o outro comando fica então sem teclas. **Redefinir** devolve a um comando suas teclas padrão, e **Redefinir todas as teclas** faz isso para todos os comandos.
 
-**Comandos do SandFly** lista, por grupo, os comandos que os gestos executam, como **Abrir o menu do SandFly**, **Notificações** ou **Ler desde o início**, para que você possa atribuir teclas da linha a cada um. Os comandos sem teclas na linha conectada aparecem com "Nenhuma tecla".
+**Comandos do SandFly** lista, por grupo, os comandos que os gestos executam, como **Abrir o menu do SandFly**, **Notificações** ou **Ler desde o início**, para que você possa atribuir teclas da linha a cada um. **Macros** e **Scripts** listam primeiro os grupos deles, como cada pasta de macros e cada app. Os comandos sem teclas na linha conectada aparecem com "Nenhuma tecla".
 
 As teclas de rolagem e de roteamento não podem ser alteradas, exceto o joystick direito para a esquerda e para a direita nas linhas EuroBraille e o direcional de navegação para a esquerda e para a direita no Orbit Reader e no Orbit Writer. As teclas sem Espaço continuam digitando seus pontos nos campos de edição. Enter e o ponto 8 sozinhos iniciam uma nova linha em campos com várias linhas, como os de mensagens; em outros campos, como os de pesquisa, eles pressionam Enter.
 

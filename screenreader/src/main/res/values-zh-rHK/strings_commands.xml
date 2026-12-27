@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">選擇快速任務手勢</string>
     <string name="command_no_quick_tasks">沒有快速任務手勢</string>
     <string name="command_remove_quick_task">從快速任務中移除</string>
+    <string name="commands_category_item_swipes">在項目上滑動</string>
+    <string name="shortcut_add_macro_for_app">為此應用程式新增巨集</string>
+    <string name="title_pref_item_gestures">項目上的手勢</string>
+    <string name="title_pref_gesture_order">手勢順序</string>
+    <string name="shortcut_item_gestures_for_item">此項目的手勢</string>
+    <string name="item_gestures_add_rule">新增規則</string>
+    <string name="item_gestures_applies_when">適用條件</string>
+    <string name="item_gestures_delete_rule">刪除規則</string>
+    <string name="item_gestures_new_name">規則 <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">顯示方式</string>
+    <string name="list_grid_columns_automatic">自動</string>
 </resources>

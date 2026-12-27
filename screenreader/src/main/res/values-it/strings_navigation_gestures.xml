@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Intestazione 5 successiva</string>
   <string name="shortcut_previous_heading_6">Intestazione 6 precedente</string>
   <string name="shortcut_next_heading_6">Intestazione 6 successiva</string>
+    <string name="shortcut_text_start">Inizio del testo</string>
+    <string name="shortcut_text_end">Fine del testo</string>
 </resources>

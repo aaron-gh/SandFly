@@ -187,4 +187,5 @@
     <string name="script_permission_files">ഷെയർ ചെയ്‌ത സ്റ്റോറേജിലെ ഫയലുകൾ വായിക്കുക, മാറ്റുക, ഇല്ലാതാക്കുക</string>
     <string name="script_files_access">ഈ സ്ക്രിപ്റ്റിന് SandFly-ക്കായി “എല്ലാ ഫയലുകളിലേക്കുമുള്ള ആക്‌സസ്” ആവശ്യമാണ്.</string>
     <string name="script_files_access_java">Java കോഡ് റൺ ചെയ്യുന്ന സ്ക്രിപ്റ്റുകൾക്കും ഈ ആക്‌സസ് ലഭിക്കും: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">പ്രോപ്പർട്ടികൾ</string>
 </resources>

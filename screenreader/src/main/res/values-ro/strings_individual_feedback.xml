@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Ecran afișat</string>
     <string name="individual_sound_full_charge">Încărcare completă</string>
     <string name="individual_sound_emoji">Emoji</string>
+    <string name="individual_sound_unlock">Deblocare</string>
+    <string name="individual_vibration_braille_space_or_cursor">Tastatură Braille: spațiu sau mutarea cursorului</string>
+    <string name="individual_vibration_braille_delete">Tastatură Braille: ștergerea unui caracter</string>
 </resources>

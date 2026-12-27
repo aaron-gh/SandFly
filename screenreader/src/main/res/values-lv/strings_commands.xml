@@ -100,4 +100,15 @@
     <string name="command_choose_quick_task">Izvēlēties Ātro uzdevumu žestu</string>
     <string name="command_no_quick_tasks">Nav Ātro uzdevumu žestu</string>
     <string name="command_remove_quick_task">Noņemt no Ātrajiem uzdevumiem</string>
+    <string name="commands_category_item_swipes">Vilkšana pa vienumu</string>
+    <string name="shortcut_add_macro_for_app">Pievienot makro šai lietotnei</string>
+    <string name="title_pref_item_gestures">Žesti vienumos</string>
+    <string name="title_pref_gesture_order">Žestu secība</string>
+    <string name="shortcut_item_gestures_for_item">Žesti šim vienumam</string>
+    <string name="item_gestures_add_rule">Pievienot noteikumu</string>
+    <string name="item_gestures_applies_when">Attiecas, kad</string>
+    <string name="item_gestures_delete_rule">Dzēst noteikumu</string>
+    <string name="item_gestures_new_name">Noteikums <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">Rādīt kā</string>
+    <string name="list_grid_columns_automatic">Automātiski</string>
 </resources>

@@ -70,6 +70,17 @@ Cuando SandFly se desactiva de cualquiera de estas formas, devuelve a Android el
 
 En un reloj, el elemento del menú de SandFly se llama **Desactivar**.
 
+### SandFly desactivado por el Administrador del teléfono {#pause-phone-manager}
+
+En los teléfonos OPPO, realme y OnePlus, el Administrador del teléfono (Phone Manager) puede desactivar SandFly cuando una ventana de SandFly cubre la pantalla, como **Ocultar pantalla**, el menú de SandFly o el menú **Acciones**. Para agregar SandFly a la lista de permitidos del Administrador del teléfono:
+
+1. Abre el **Administrador del teléfono** (Phone Manager).
+2. Ve a **Virus y riesgos** (Viruses & risks) > **Bloquear actividades sospechosas de apps** (Block suspicious app activities).
+3. Elige **Más opciones** (More options) > **Lista de permitidos** (Allowed list).
+4. Elige **SandFly** y confirma si se pide.
+
+SandFly aparece en esa lista solo después de que el Administrador del teléfono lo desactivó al menos una vez, aunque **Agregar apps** (Add apps) no esté o no esté disponible.
+
 ### Instrucciones para desactivar SandFly {#pause-exit-banner}
 
 En algunos casos, después de que SandFly se activa, por ejemplo cuando se cierran las páginas de nuevas funciones antes de la última, SandFly muestra un aviso en la parte superior de la pantalla: "Se activó SandFly. Mantén presionados 2 dedos en la pantalla durante 5 segundos para desactivarlo." Mientras se muestra el aviso, mantén presionada la pantalla con dos dedos durante 5 segundos para desactivar SandFly.

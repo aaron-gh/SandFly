@@ -12,6 +12,8 @@ Nội dung web là một trang trong trình duyệt, chẳng hạn như Chrome, 
 
 SandFly lấy mục tiếp theo và mục trước từ các mục của trang, theo thứ tự trong trang, và chỉ yêu cầu trang cung cấp mục tiếp theo khi cần, để không bỏ qua các mục của trang vừa mở.
 
+Khi tiêu điểm di chuyển đến một mục nằm ngoài phần đang hiển thị của trang, SandFly cuộn mục đó vào vùng hiển thị.
+
 Khi bạn tự cuộn trang, bằng hai ngón tay hoặc bằng lệnh cuộn, và mục được đặt tiêu điểm cuộn ra khỏi vùng hiển thị, SandFly di chuyển tiêu điểm đến mục đầu tiên trong vùng hiển thị, hoặc đến mục cuối cùng trong vùng hiển thị khi bạn cuộn ngược lại. Khi trang thay đổi hoặc tải lại và mục được đặt tiêu điểm biến mất, SandFly đặt tiêu điểm vào mục hiện ở vị trí đó.
 
 Cách đọc một số phần tử:
@@ -19,6 +21,8 @@ Cách đọc một số phần tử:
 - Một mốc, chẳng hạn như điều hướng hoặc nội dung chính, được đọc theo loại và tên, không đọc toàn bộ nội dung bên trong.
 - Hộp đánh dấu và nút chọn được đọc cùng với nhãn.
 - Khi trang di chuyển tiêu điểm đến một phần tử như bài đăng, như Mastodon làm với phím J và K, SandFly đọc văn bản của các đường liên kết trong phần tử đó, chẳng hạn như tác giả, thời gian và hashtag, nhưng không đọc các nút. Khoảng trắng giữa các đường liên kết không được đọc.
+- Một phương trình trong MathML là một mục, được đọc dưới dạng toán, chẳng hạn như "x bình phương cộng 1 bằng 0, toán". Để di chuyển qua các phần của phương trình, dùng **Khám phá công thức toán**. Xem [](#reading-math).
+- Một biểu đồ có các điểm được gắn nhãn bằng giá trị, như biểu đồ Highcharts, có thể được đọc từng điểm bằng **Khám phá biểu đồ**. Xem [](#reading-charts).
 
 Lưu ý: Một số công cụ chuyển văn bản thành lời nói, chẳng hạn như Gryphon, chỉ dừng giữa các đoạn văn bản mà công cụ nhận được. Nếu lời nói của mục tiếp theo bắt đầu muộn sau khi bạn vuốt khỏi một đoạn văn dài, hãy bật **Lời nói** > **Gửi văn bản dài theo từng câu**. Xem [](#speech-pronunciation).
 
@@ -96,7 +100,7 @@ Khi **Chế độ điều khiển chức năng đọc** > **Tự động đổi 
 
 ### Chế độ duyệt web {#web-browse-mode}
 
-Chế độ duyệt web thay đổi chức năng của các phím trên bàn phím vật lý và các lệnh của màn hình chữ nổi. Khi chế độ duyệt web bật, các phím đơn di chuyển theo phần tử, chẳng hạn như H để đến tiêu đề tiếp theo, thay vì được chuyển đến trang. Khi chế độ duyệt web tắt, các phím được chuyển đến trang, để nhập vào trường văn bản và để dùng các thành phần điều khiển dùng phím mũi tên. SandFly đọc "Chế độ duyệt web đang bật" hoặc "Chế độ duyệt web đang tắt" khi chế độ này thay đổi. **Độ chi tiết** > **Announce browse mode on or off** có **Phát âm thanh** để phát âm thanh thay vào đó, hoặc **Tắt**.
+Chế độ duyệt web thay đổi chức năng của các phím trên bàn phím vật lý và các lệnh của màn hình chữ nổi. Khi chế độ duyệt web bật, các phím đơn di chuyển theo phần tử, chẳng hạn như H để đến tiêu đề tiếp theo, thay vì được chuyển đến trang. Khi chế độ duyệt web tắt, các phím được chuyển đến trang, để nhập vào trường văn bản và để dùng các thành phần điều khiển dùng phím mũi tên. SandFly đọc "Chế độ duyệt web đang bật" hoặc "Chế độ duyệt web đang tắt" khi chế độ này thay đổi. **Độ chi tiết** > **Thông báo bật hoặc tắt chế độ duyệt** đặt thành **Phát âm thanh** để phát âm thanh thay vào đó, hoặc **Tắt**.
 
 Để bật hoặc tắt chế độ duyệt web, dùng lệnh **Bật hoặc tắt chế độ duyệt web**, trong danh mục **Web**. Bạn có thể gán lệnh này cho một cử chỉ. Mỗi sơ đồ phím cũng có một phím tắt cho lệnh này. Xem [](#keyboards).
 
@@ -104,7 +108,7 @@ Trong chế độ duyệt web, phím tìm kiếm nhanh cùng với một chữ c
 
 Các chế độ cài đặt sau nằm trên màn hình **Điều hướng**:
 
-- **Chế độ duyệt web thông minh**: bật hoặc tắt chế độ duyệt web cho mục được đặt tiêu điểm. Bật theo mặc định. SandFly bật chế độ duyệt web khi tiêu điểm di chuyển đến một mục trong nội dung web, và tắt chế độ này trên trường văn bản và trên các thành phần điều khiển dùng phím mũi tên, chẳng hạn như thanh trượt, hộp danh sách, thanh trình đơn, trình đơn, chế độ xem dạng cây, lưới, hộp kết hợp và nút xoay. Khi một lệnh bàn phím di chuyển tiêu điểm SandFly đến một trong các mục này, tiêu điểm nhập cũng di chuyển đến đó. Khi bạn tự tắt chế độ duyệt web trong nội dung web, việc di chuyển tiêu điểm trong nội dung web không bật lại chế độ này. Chế độ duyệt web cũng tắt khi tiêu điểm nhập di chuyển đến một trường văn bản hoặc thanh trượt trong ứng dụng.
+- **Chế độ duyệt web thông minh**: bật hoặc tắt chế độ duyệt web cho mục được đặt tiêu điểm. Bật theo mặc định. SandFly bật chế độ duyệt web khi tiêu điểm di chuyển đến một mục trong nội dung web, và tắt chế độ này trên trường văn bản và trên các thành phần điều khiển dùng phím mũi tên, chẳng hạn như thanh trượt, hộp danh sách, thanh trình đơn, trình đơn, chế độ xem dạng cây, lưới, hộp kết hợp và nút xoay. Khi một lệnh bàn phím di chuyển tiêu điểm SandFly đến một trong các mục này, tiêu điểm nhập cũng di chuyển đến đó. Khi **Phím tắt** > **Hoạt động của sơ đồ bàn phím** > **Bắt đầu chỉnh sửa trường văn bản** là **Khi nhấn Tab hoặc kích hoạt** hoặc **Khi kích hoạt**, hoặc khi điều hướng bằng phím mũi tên đang bật, một trường văn bản được đến bằng bàn phím không nhận tiêu điểm nhập, và chế độ duyệt web vẫn bật cho đến khi bạn kích hoạt trường hoặc nhập vào trường; xem [](#keyboards-text-field-editing). Khi bạn tự tắt chế độ duyệt web trong nội dung web, việc di chuyển tiêu điểm trong nội dung web không bật lại chế độ này. Chế độ duyệt web cũng tắt khi tiêu điểm nhập di chuyển đến một trường văn bản hoặc thanh trượt trong ứng dụng.
 - **Ghi nhớ chế độ duyệt trong từng ứng dụng**: SandFly giữ chế độ duyệt web theo lần bật hoặc tắt gần nhất của bạn trong từng ứng dụng. Trong ứng dụng mà bạn chưa bật hoặc tắt chế độ này, chế độ duyệt web tắt, trừ khi **Chế độ duyệt web thông minh** bật chế độ này trong nội dung web. Tắt theo mặc định.
 
 ### Danh sách phần tử và địa chỉ {#web-lists}
@@ -117,7 +121,7 @@ Với bàn phím vật lý, các lệnh sau trong danh mục **Web** liệt kê 
 - **Hiện danh sách nút điều khiển**
 - **Hiện danh sách bảng**
 
-Mỗi lệnh mở tính năng tìm kiếm trên màn hình với danh sách một loại phần tử. Chọn một phần tử để di chuyển tiêu điểm đến phần tử đó. Khi có bàn phím vật lý được kết nối, tính năng tìm kiếm trên màn hình cũng có các nút **Tất cả**, **Tiêu đề**, **Mốc**, **Đường liên kết**, **Các chế độ kiểm soát** và **Bảng**, mỗi nút hiển thị một loại phần tử. Xem [](#reading-search).
+Mỗi lệnh mở tính năng tìm kiếm trên màn hình với danh sách một loại phần tử. Chọn một phần tử để di chuyển tiêu điểm đến phần tử đó. Ngoài nội dung web, danh sách đường liên kết có từng đường liên kết trong văn bản của một mục, chẳng hạn như các đường liên kết trong một tin nhắn trò chuyện, được liệt kê theo văn bản của đường liên kết. Chọn một đường liên kết sẽ di chuyển tiêu điểm đến mục đó và mở đường liên kết. Một mục có toàn bộ văn bản là một đường liên kết được liệt kê là mục đó. Khi có bàn phím vật lý được kết nối, tính năng tìm kiếm trên màn hình cũng có các nút **Tất cả**, **Tiêu đề**, **Mốc**, **Đường liên kết**, **Các chế độ kiểm soát** và **Bảng**, mỗi nút hiển thị một loại phần tử. Xem [](#reading-search).
 
 **Đọc URL** đọc địa chỉ của đường liên kết được đặt tiêu điểm, và **Đọc URL trang web** đọc địa chỉ của trang. Cả hai đều là lệnh bàn phím. Xem [](#keyboards).
 

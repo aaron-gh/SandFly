@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">כותרת 5 הבאה</string>
   <string name="shortcut_previous_heading_6">כותרת 6 הקודמת</string>
   <string name="shortcut_next_heading_6">כותרת 6 הבאה</string>
+    <string name="shortcut_text_start">תחילת הטקסט</string>
+    <string name="shortcut_text_end">סוף הטקסט</string>
 </resources>

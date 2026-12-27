@@ -74,4 +74,6 @@
     <string name="summary_pref_on_device_ai_ignore_memory_limits">Permet de choisir un modèle qui nécessite plus de mémoire que ce téléphone n\'en a, et le charge sans vérifier la mémoire libre, pour tester ce qui se passe lorsqu\'Android l\'arrête.</string>
     <string name="on_device_ai_not_enough_memory">Mémoire libre insuffisante pour %1$s. Fermez des applications ou choisissez un modèle plus petit dans les paramètres IA sur l\'appareil.</string>
     <string name="on_device_ai_stopped">%1$s s\'est arrêté, probablement par manque de mémoire sur le téléphone. Choisissez un modèle plus petit dans les paramètres IA sur l\'appareil.</string>
+    <string name="on_device_ai_timed_out">%1$s a mis trop de temps à répondre. Réessayez, ou définissez un « Délai maximal des réponses » plus long dans les paramètres « IA sur l\'appareil ».</string>
+    <string name="on_device_ai_still_stopping">Le modèle sur l\'appareil n\'a pas encore arrêté la réponse précédente. Réessayez dans un instant.</string>
 </resources>

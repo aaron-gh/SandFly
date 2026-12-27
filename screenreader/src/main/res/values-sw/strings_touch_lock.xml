@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Hakuna</string>
     <string name="value_locked_touch_sound">Sauti</string>
     <string name="value_locked_touch_vibration">Mtetemo</string>
+    <string name="value_lock_touch_proximity_in_call">Kitambuzi cha ukaribu kikiwa kimefunikwa wakati wa simu</string>
 </resources>

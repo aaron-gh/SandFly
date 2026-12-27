@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">ບໍ່ມີຫຍັງ</string>
     <string name="value_locked_touch_sound">ສຽງ</string>
     <string name="value_locked_touch_vibration">ການສັ່ນ</string>
+    <string name="value_lock_touch_proximity_in_call">ໃນຂະນະທີ່ເຊັນເຊີຄວາມໃກ້ຖືກບັງລະຫວ່າງການໂທ</string>
 </resources>

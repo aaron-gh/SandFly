@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">স্ক্ৰীনৰ তালিকা</string>
     <string name="macro_insert_value">মান সন্নিবিষ্ট কৰক</string>
     <string name="macro_value_clipboard">ক্লিপব’ৰ্ড</string>
+    <string name="macro_do_ask_ai">এআইক সোধক</string>
+    <string name="macro_add_folder">ফ’ল্ডাৰ যোগ দিয়ক</string>
+    <string name="macro_folders">ফ’ল্ডাৰ</string>
+    <string name="macro_folder">ফ’ল্ডাৰ</string>
+    <string name="macro_no_folder">কোনো ফ’ল্ডাৰ নাই</string>
+    <string name="macro_delete_folder">ফ’ল্ডাৰ মচক</string>
+    <string name="macro_folder_menu_show_as">মেনু এইদৰে দেখুৱাওক</string>
+    <string name="macro_delete_folder_confirm"><xliff:g id="name" example="Messages">%1$s</xliff:g> ফ’ল্ডাৰটো মচিবনে? ইয়াৰ মেক্ৰ’সমূহ ইয়াৰ বাহিৰলৈ যাব।</string>
+    <string name="macro_silent_stop">পোৱা নগ’ল বা সময় শেষ হ’লে নিঃশব্দে বন্ধ কৰক</string>
+    <string name="macro_folders_full">যোগ দিয়া নহ’ল: <xliff:g id="count" example="1000">%1$d</xliff:g>টা ফ’ল্ডাৰ আছে</string>
+    <string name="macro_folder_command">মেক্ৰ’ ফ’ল্ডাৰ <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">মেক্ৰ’ ফ’ল্ডাৰ <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">এটা অডিঅ’ ডিভাইচ সংযোগ হ’লে চলাওক</string>
+    <string name="macro_on_disconnect">এটা অডিঅ’ ডিভাইচৰ সংযোগ বিচ্ছিন্ন হ’লে চলাওক</string>
+    <string name="macro_value_audio">সংযোগ হৈ থকা অডিঅ’ ডিভাইচ</string>
 </resources>

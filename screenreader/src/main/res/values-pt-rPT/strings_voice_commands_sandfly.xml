@@ -196,6 +196,7 @@
     <string name="title_pref_voice_editing_time_limit">Limite de tempo da edição por voz</string>
     <plurals name="voice_editing_minutes">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> minuto</item>
+        <item quantity="many"><xliff:g id="count" example="10">%d</xliff:g> minutos</item>
         <item quantity="other"><xliff:g id="count" example="10">%d</xliff:g> minutos</item>
     </plurals>
     <string-array name="voice_editing_stop_words">

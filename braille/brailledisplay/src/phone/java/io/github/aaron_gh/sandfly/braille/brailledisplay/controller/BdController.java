@@ -977,12 +977,7 @@ public class BdController implements Controller {
       AccessibilityNodeInfoCompat target = null;
       AccessibilityNodeInfoCompat current = focused;
       for (int i = 0; i < pageRows; i++) {
-        current =
-            TraversalStrategyUtils.searchFocus(
-                traversal,
-                current,
-                TraversalStrategy.SEARCH_FOCUS_BACKWARD,
-                AccessibilityNodeInfoUtils.FILTER_SHOULD_FOCUS);
+        current = PageItems.step(traversal, current, TraversalStrategy.SEARCH_FOCUS_BACKWARD);
         if (current == null) {
           break;
         }

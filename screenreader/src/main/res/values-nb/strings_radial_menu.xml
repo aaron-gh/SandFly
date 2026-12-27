@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Avbryt</string>
     <string name="radial_menu_closed">Meny lukket</string>
     <string name="hint_radial_menu">Trykk midt på skjermen og dra mot et element, og løft fingeren for å velge det. Løft fingeren i midten for å lukke.</string>
+    <string name="hint_radial_menu_at_touch">Trykk der menyen ble åpnet og dra mot et element, og løft fingeren for å velge det. Løft fingeren i midten for å lukke.</string>
 </resources>

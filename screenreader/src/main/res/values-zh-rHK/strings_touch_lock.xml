@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">無</string>
     <string name="value_locked_touch_sound">音效</string>
     <string name="value_locked_touch_vibration">震動</string>
+    <string name="value_lock_touch_proximity_in_call">通話期間近距離感應器被遮蓋時</string>
 </resources>

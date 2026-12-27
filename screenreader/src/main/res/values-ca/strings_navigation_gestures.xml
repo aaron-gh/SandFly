@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Encapçalament 5 següent</string>
   <string name="shortcut_previous_heading_6">Encapçalament 6 anterior</string>
   <string name="shortcut_next_heading_6">Encapçalament 6 següent</string>
+    <string name="shortcut_text_start">Inici del text</string>
+    <string name="shortcut_text_end">Final del text</string>
 </resources>

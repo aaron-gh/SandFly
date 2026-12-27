@@ -35,11 +35,17 @@ Je kunt het scherm ook op deze manieren verbergen en tonen:
 
 Om te voorkomen dat het dialoogvenster elke keer opent, zet je **Deze waarschuwing altijd tonen** uit in het dialoogvenster. SandFly zegt dan alleen "Scherm verborgen", zonder de instructies om het scherm weer te tonen.
 
-Met de machtiging **Systeeminstellingen wijzigen** zet SandFly de schermhelderheid ook op het minimum terwijl het scherm verborgen is, en zet deze terug zodra het scherm wordt getoond. De eerste keer dat je het scherm verbergt zonder die machtiging, opent SandFly het Android-scherm om deze toe te staan.
+Terwijl het scherm verborgen is, zet SandFly de schermhelderheid op het laagste niveau.
 
-Opmerking: Het scherm blijft verborgen nadat SandFly opnieuw start. Scherm verbergen is niet beschikbaar terwijl de telefoon is vergrendeld. Vóór Android 14 zijn afbeeldingsbeschrijvingen niet beschikbaar terwijl het scherm verborgen is.
+Opmerking: Het scherm blijft verborgen nadat SandFly opnieuw start, behalve als SandFly minder dan 10 seconden nadat het het scherm verborg werd uitgezet: bij de volgende start zet SandFly Scherm verbergen uit en zegt het "Scherm verbergen staat uit. SandFly werd uitgezet direct nadat het scherm was verborgen." Scherm verbergen is niet beschikbaar terwijl de telefoon is vergrendeld. Vóór Android 14 zijn afbeeldingsbeschrijvingen niet beschikbaar terwijl het scherm verborgen is.
 
 Om de geluiden voor het verbergen en tonen van het scherm te wijzigen, zie [](#sound). Om SandFly "Scherm verborgen" te laten zeggen wanneer het scherm wordt ingeschakeld, zie [](#verbosity).
+
+### Houd het scherm aan {#display-keep-screen-on}
+
+De opdracht **Scherm aan houden of time-out van scherm toestaan**, in de groep opdrachten **SandFly**, voorkomt dat het scherm uitgaat na de time-out van het scherm van Android, en zet de time-out weer aan. SandFly zegt "Scherm blijft aan" of "Time-out van scherm toegestaan". Wijs de opdracht toe aan een gebaar, een sneltoets, een druk op een volumetoets, Snelle taken of het SandFly-menu; zie [](#commands).
+
+Terwijl het scherm aan blijft, zet de aan/uit-knop het scherm nog steeds uit. Op het vergrendelscherm gaat het scherm zoals gewoonlijk uit na de time-out; nadat je het apparaat ontgrendelt, blijft het scherm weer aan, totdat je de opdracht opnieuw uitvoert, SandFly pauzeert of SandFly uitzet. Er is geen machtiging nodig.
 
 ### Verander de schermhelderheid {#display-brightness}
 
@@ -65,7 +71,7 @@ Deze instellingen staan alleen op telefoons en tablets.
 
 Het SandFly-overzicht toont de recente apps in een kolom of raster die SandFly in volgorde voorleest. Het opent in plaats van het systeemoverzicht wanneer je **Overzicht** > **Overzicht van SandFly gebruiken** aanzet. Deze instelling staat standaard uit.
 
-Het SandFly-overzicht heeft Shizuku, of root, nodig om de recente apps voor te lezen en te openen. Zie [](#updates). Zonder Shizuku opent het systeemoverzicht, en zegt SandFly "Shizuku draait niet" of "Shizuku staat SandFly niet toe". Op het vergrendelscherm opent het systeemoverzicht.
+Met Shizuku of root toont het SandFly-overzicht de recente apps van het systeem. Zie [](#updates). Zonder Shizuku of root toont het de laatste 20 apps die op de voorgrond kwamen sinds SandFly is gestart, en opent het de app die je kiest. Apps zonder pictogram op het startscherm staan niet in deze lijst, en een app in het werkprofiel opent in het persoonlijke profiel. SandFly bewaart de lijst op het apparaat, alleen in het geheugen, en wist die als je SandFly uitzet. Zolang er minder dan twee apps in de lijst staan, opent het systeemoverzicht, en zegt SandFly "Shizuku draait niet" of "Shizuku staat SandFly niet toe". Op het vergrendelscherm opent het systeemoverzicht.
 
 De overige instellingen in **Overzicht** zijn:
 
@@ -86,15 +92,23 @@ In het overzicht:
 - **Alles sluiten**, linksonder, sluit alle recente apps.
 - **Systeemoverzicht**, rechtsonder, opent het systeemoverzicht.
 
+**Sluiten**, **Gesplitst scherm**, de Delete-toets en **Alles sluiten** vereisen Shizuku of root.
+
 Voer de opdracht **Overzicht** opnieuw uit terwijl het overzicht open is om naar de vorige app te schakelen. De opdracht **Systeemoverzicht** opent het systeemoverzicht, ook wanneer **Overzicht van SandFly gebruiken** aan staat.
 
 #### Schakel tussen recente apps {#display-switch-apps}
 
 Deze opdrachten staan in **Systeemacties**, standaard niet toegewezen. Zie [](#commands).
 
-- **Vorige app**: schakelt naar de app die vóór de huidige is gebruikt. SandFly zegt "Geen vorige app" als er geen is. Zonder Shizuku opent SandFly het systeemoverzicht en schakelt daar naar de vorige app.
-- **Oudere app**: opent de volgende oudere app in de lijst met recente apps. Voer de opdracht opnieuw uit om verder terug te gaan. SandFly zegt de naam van elke app, en "Geen oudere app" aan het einde van de lijst. Zonder Shizuku doet Oudere app hetzelfde als Vorige app.
-- **Nieuwere app**: gaat terug naar de meest recente app, na **Oudere app**. SandFly zegt "Geen nieuwere app" bij de meest recente app. Nieuwere app heeft Shizuku nodig.
+- **Vorige app**: opent de app die vóór de huidige is gebruikt. Voer de opdracht opnieuw uit om verder terug te gaan. SandFly zegt de naam van elke app, en "Geen vorige app" aan het einde van de lijst.
+- **Volgende app**: gaat weer vooruit, na **Vorige app**. SandFly zegt "Geen volgende app" bij de meest recente app.
+- **Naar laatst gebruikte app**: schakelt naar de app die vóór de huidige is gebruikt. Voer de opdracht opnieuw uit om terug te schakelen.
+
+De volgorde van de apps blijft gelijk totdat je naar het startscherm gaat of een app op een andere manier opent. De app op de voorgrond wordt dan de meest recente.
+
+Zonder Shizuku of root gebruiken de opdrachten de lijst met apps die in [](#display-overview) is beschreven. Als die lijst geen vorige app heeft, zoals nadat SandFly is gestart, openen **Vorige app** en **Naar laatst gebruikte app** het systeemoverzicht en schakelen daar naar de vorige app.
+
+**Vorige app** heette in sommige versies **Oudere app**, en **Volgende app** heette **Nieuwere app**. Gebaren, sneltoetsen en spraakopdrachten die deze namen gebruiken, werken nog steeds.
 
 Met **Overzicht van SandFly gebruiken** aan en Shizuku actief schakelt Alt+Tab op een fysiek toetsenbord tussen apps zonder een venster te openen:
 
@@ -103,6 +117,8 @@ Met **Overzicht van SandFly gebruiken** aan en Shizuku actief schakelt Alt+Tab o
 3. Laat Alt los om naar de app te schakelen die SandFly noemde. Om in de huidige app te blijven, druk je op Escape voordat je Alt loslaat.
 
 Alt+Tab is niet beschikbaar wanneer Alt de SandFly-toets is. Zie [](#keyboards).
+
+SandFly-schermen, zoals de instellingen van SandFly, verdwijnen uit de recente apps als je naar het startscherm gaat nadat je een andere app hebt gebruikt. Op veel telefoons beëindigt **Alles sluiten** in de recente apps van het systeem elke app die het sluit, wat SandFly zou beëindigen totdat Android het opnieuw start. Een SandFly-scherm dat de laatst gebruikte app was, blijft staan, en dat geldt ook voor vensters die scripts openen en schermen waarin je tekst bewerkt, zoals een antwoord op een melding. Niet op horloges en tv's.
 
 #### Gesplitst scherm {#display-split-screen}
 

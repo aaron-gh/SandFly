@@ -25,18 +25,29 @@ Lần đầu bạn chạy **Mô tả nội dung trên màn hình**, SandFly hi�
 **Mô tả hình ảnh và màn hình** có các chế độ cài đặt sau:
 
 - **Mô tả chi tiết về hình ảnh** (mặc định tắt): **Mô tả hình ảnh** gửi hình ảnh đang được lấy tiêu điểm tới dịch vụ AI dùng cho nội dung mô tả, hoặc tới mô hình trên thiết bị, để lấy nội dung mô tả đầy đủ.
-- **AI service for descriptions**: dịch vụ AI và mô hình mô tả hình ảnh và màn hình, trả lời câu hỏi về chúng và mô tả khung cảnh camera trong Nhận dạng trực tiếp. Xem [](#descriptions-service-per-use).
+- **Dịch vụ AI cho nội dung mô tả**: dịch vụ AI và mô hình mô tả hình ảnh và màn hình, trả lời câu hỏi về chúng và mô tả khung cảnh camera trong Nhận dạng trực tiếp. Xem [](#descriptions-service-per-use).
+- **Lưu nội dung mô tả** (mặc định bật): SandFly lưu trên điện thoại các nội dung mô tả mà **Mô tả hình ảnh** và **Mô tả nội dung trên màn hình** nhận được, và đưa lại nội dung mô tả đã lưu cho cùng hình ảnh hoặc màn hình mà không gửi yêu cầu. Xem [](#descriptions-describe-image).
+- **Xoá nội dung mô tả đã lưu**: xoá mọi nội dung mô tả đã lưu.
 - **Tự động mô tả văn bản có trong hình ảnh**: SandFly đọc văn bản trong hình ảnh khi tiêu điểm chuyển đến hình ảnh đó. Chọn **Tất cả hình ảnh**, **Chỉ những hình ảnh chưa gắn nhãn** (mặc định) hoặc **Không mô tả hình ảnh**. Văn bản được nhận dạng trên điện thoại.
-- **Nhận dạng văn bản chữ Kirin**: tải xuống và xoá các mô hình nhận dạng văn bản cho những ngôn ngữ viết bằng chữ Kirin, chẳng hạn như tiếng Nga, tiếng Ukraina và tiếng Serbia. Xem [](#descriptions-text-models). Không có trên đồng hồ.
+- **Hệ chữ nhận dạng văn bản**: hệ chữ mà tính năng nhận dạng văn bản trên điện thoại đọc cho các ngôn ngữ không có mô hình nhận dạng văn bản: **Tự động** (mặc định), **Chữ Latinh**, **Chữ Devanagari**, **Chữ Trung Quốc**, **Chữ Nhật Bản** hoặc **Chữ Hàn Quốc**. Xem [](#descriptions-text-models).
+- **Mô hình nhận dạng văn bản**: tải xuống và xoá các mô hình nhận dạng văn bản cho những ngôn ngữ viết bằng chữ Kirin, chữ Ả Rập, chữ Do Thái, chữ Hy Lạp, chữ Thái và các hệ chữ khác. Xem [](#descriptions-text-models). Không có trên đồng hồ.
 - **Nhận dạng trực tiếp**: mở màn hình Nhận dạng trực tiếp. Xem [](#descriptions-live-recognition). Chỉ có trên thiết bị có camera.
-- **Chụp ảnh và mô tả** > **Framing guidance** (mặc định tắt) và **Turn on the torch when dark** (mặc định tắt): xem [](#descriptions-take-picture-framing). Chỉ có trên thiết bị có camera.
+- **Chụp ảnh và mô tả** > **Hướng dẫn căn khung hình** (mặc định tắt) và **Bật đèn pin khi trời tối** (mặc định tắt): xem [](#descriptions-take-picture-framing). Chỉ có trên thiết bị có camera.
 
-### Nhận dạng văn bản chữ Kirin {#descriptions-text-models}
+### Mô hình nhận dạng văn bản {#descriptions-text-models}
 
-Tính năng nhận dạng văn bản đọc văn bản chữ Kirin bằng một mô hình cho ngôn ngữ đó, mà bạn cần tải xuống trước. SandFly dùng mô hình của ngôn ngữ lời nói, hoặc của ngôn ngữ điện thoại đầu tiên, được viết bằng chữ Kirin. Khi không có mô hình, SandFly chỉ đọc chữ cái Latinh và thông báo một lần rằng mô hình chưa được tải xuống.
+Tính năng nhận dạng văn bản trên điện thoại đọc chữ cái Latinh, chữ Trung Quốc, chữ Nhật Bản, chữ Hàn Quốc và chữ Devanagari. Chữ Trung Quốc, Nhật Bản, Hàn Quốc hoặc Devanagari được đọc khi ngôn ngữ lời nói hoặc một ngôn ngữ điện thoại được viết bằng hệ chữ đó. Khi tất cả các ngôn ngữ này đều viết bằng chữ cái Latinh, ngôn ngữ đầu tiên trong **Lời nói** > **Giọng nói theo ngôn ngữ** hoặc của một bàn phím đã bật được viết bằng một trong bốn hệ chữ này sẽ quyết định hệ chữ, chẳng hạn như tiếng Nepal cho chữ Devanagari. Chữ cái Latinh được đọc cùng với mỗi hệ chữ đó. Để đọc một trong các hệ chữ này bất kể ngôn ngữ nào, hãy chọn hệ chữ đó trong **Mô tả hình ảnh và màn hình** > **Hệ chữ nhận dạng văn bản**; **Tự động** (mặc định) chọn hệ chữ theo ngôn ngữ. Với các hệ chữ khác, tính năng này dùng một mô hình cho ngôn ngữ đó, mà bạn cần tải xuống trước. Có mô hình cho:
 
-1. Chuyển đến **Mô tả hình ảnh và màn hình** > **Nhận dạng văn bản chữ Kirin**.
-2. Chọn ngôn ngữ. Mô hình của ngôn ngữ đó, dung lượng vài megabyte, được tải xuống, lần đầu cùng với mô hình chữ cái Latinh, để văn bản ở cả hai hệ chữ đều được đọc. Khi dùng dữ liệu di động, một hộp thoại xác nhận mở ra trước.
+- Chữ Kirin: tiếng Nga, tiếng Ukraina, tiếng Belarus, tiếng Bulgaria, tiếng Serbia, tiếng Macedonia, tiếng Kazakh, tiếng Kyrgyz, tiếng Tajik, tiếng Mông Cổ, tiếng Tatar, và tiếng Uzbek và tiếng Azerbaijan viết bằng chữ Kirin. Các ngôn ngữ khác viết bằng chữ Kirin dùng mô hình tiếng Nga.
+- Chữ Ả Rập: tiếng Ả Rập, tiếng Ba Tư, tiếng Urdu, tiếng Pashto, tiếng Sindhi và tiếng Duy Ngô Nhĩ.
+- Chữ Do Thái: tiếng Do Thái và tiếng Yiddish.
+- Các hệ chữ Nam Á và Đông Nam Á: tiếng Bangla, tiếng Assam, tiếng Punjab, tiếng Gujarat, tiếng Odia, tiếng Tamil, tiếng Telugu, tiếng Kannada, tiếng Malayalam, tiếng Sinhala, tiếng Thái, tiếng Lào, tiếng Khmer, tiếng Miến Điện, tiếng Tây Tạng, tiếng Dzongkha và tiếng Dhivehi.
+- Các hệ chữ khác: tiếng Hy Lạp, tiếng Armenia, tiếng Gruzia, tiếng Amharic, tiếng Tigrinya, tiếng Syriac, tiếng Cherokee và tiếng Inuktitut.
+
+SandFly dùng mô hình của ngôn ngữ lời nói, hoặc của ngôn ngữ điện thoại đầu tiên, được viết bằng một trong các hệ chữ này, kể cả khi **Hệ chữ nhận dạng văn bản** được đặt thành một hệ chữ. Khi không có mô hình, SandFly chỉ đọc chữ cái Latinh, hoặc hệ chữ được chọn trong **Hệ chữ nhận dạng văn bản**, và thông báo một lần rằng mô hình chưa được tải xuống.
+
+1. Chuyển đến **Mô tả hình ảnh và màn hình** > **Mô hình nhận dạng văn bản**.
+2. Chọn ngôn ngữ. Dung lượng mô hình của ngôn ngữ đó hiển thị bên dưới. Mô hình được tải xuống, lần đầu cùng với mô hình chữ cái Latinh, để văn bản ở cả hai hệ chữ đều được đọc. Khi dùng dữ liệu di động, một hộp thoại xác nhận cùng dung lượng mở ra trước.
 
 Để dừng tải xuống, chọn lại ngôn ngữ đó. Để xoá một mô hình, chọn một ngôn ngữ đã tải xuống, rồi chọn **Xoá**. Mô hình chữ cái Latinh bị xoá cùng với ngôn ngữ cuối cùng.
 
@@ -53,6 +64,12 @@ Khi không tạo được nội dung mô tả chi tiết, SandFly đọc văn b�
 
 Để nghe đọc nội dung mô tả mà không mở cửa sổ, hãy chạy **Đọc nội dung mô tả hình ảnh**.
 
+Với một dịch vụ AI hoặc SandFly Pro, **Mô tả hình ảnh**, **Đọc nội dung mô tả hình ảnh**, **Mô tả nội dung trên màn hình** và **Đọc nội dung mô tả màn hình** đọc nội dung mô tả từng câu một khi nội dung đến. Cửa sổ mở ra khi có văn bản đầu tiên và được bổ sung khi phần còn lại đến; văn bản và biểu tượng được nhận dạng trên điện thoại được thêm vào cuối. Một thao tác vuốt hoặc một lệnh dừng lời nói sẽ dừng các câu còn lại, nhưng cửa sổ vẫn nhận toàn bộ nội dung mô tả, và toàn bộ nội dung mô tả được lưu. Câu trả lời cho câu hỏi, Nhận dạng trực tiếp và AI trên thiết bị đưa ra toàn bộ câu trả lời cùng một lúc.
+
+Khi **Lưu nội dung mô tả** đang bật, SandFly lưu từng nội dung mô tả trên điện thoại. Khi bạn chạy lại **Mô tả hình ảnh**, **Đọc nội dung mô tả hình ảnh**, **Mô tả nội dung trên màn hình** hoặc **Đọc nội dung mô tả màn hình** trên chính xác cùng hình ảnh hoặc màn hình, SandFly hiện hoặc đọc ngay nội dung mô tả đã lưu, mà không gửi yêu cầu tới dịch vụ AI, SandFly Pro hoặc mô hình trên thiết bị. Một hình ảnh chỉ được coi là giống nhau khi mọi điểm ảnh đều giống nhau, nên cùng một bức ảnh hiển thị ở kích thước khác, hoặc một màn hình có thay đổi ở bất kỳ chỗ nào ngoài thanh trạng thái và thanh điều hướng, sẽ nhận nội dung mô tả mới. Nội dung mô tả đã lưu chỉ được đưa ra khi **Ngôn ngữ của câu trả lời AI** giống như lúc nội dung đó được tạo.
+
+Để nhận nội dung mô tả mới thay cho nội dung đã lưu, hãy chạy lại lệnh trong vòng 2 phút. Nội dung mô tả mới thay thế nội dung đã lưu. SandFly lưu tối đa 2.000 nội dung mô tả; khi vượt quá, SandFly xoá trước những nội dung ít được dùng nhất. Câu hỏi về hình ảnh hoặc màn hình luôn được gửi đi.
+
 ### Mô tả màn hình {#descriptions-describe-screen}
 
 Chạy **Mô tả nội dung trên màn hình**. SandFly chụp màn hình, gửi ảnh chụp cùng các mục trên màn hình, rồi mở cửa sổ **Mô tả nội dung trên màn hình** với nội dung mô tả màn hình. Bạn có thể đặt câu hỏi về màn hình trong cửa sổ này. Xem [](#descriptions-questions).
@@ -60,6 +77,29 @@ Chạy **Mô tả nội dung trên màn hình**. SandFly chụp màn hình, gử
 Để nghe đọc nội dung mô tả mà không mở cửa sổ, hãy chạy **Đọc nội dung mô tả màn hình**.
 
 **Mô tả nội dung trên màn hình** chỉ có trong những ngôn ngữ điện thoại mà lệnh này hỗ trợ. Không chụp được màn hình của các cửa sổ bảo mật, chẳng hạn như một số ứng dụng ngân hàng.
+
+### Đọc văn bản trong hình ảnh hoặc trên màn hình {#descriptions-read-text}
+
+**Đọc văn bản trong hình ảnh** đọc văn bản trong mục có tiêu điểm, và **Đọc văn bản trên màn hình** đọc văn bản trên toàn bộ màn hình. SandFly chụp màn hình, nhận dạng văn bản trên điện thoại và đọc văn bản đó, từ trên xuống dưới. Văn bản chữ Kirin, chữ Ả Rập, chữ Do Thái, chữ Hy Lạp, chữ Thái và các hệ chữ khác cần mô hình của ngôn ngữ đó. Xem [](#descriptions-text-models).
+
+Dịch vụ AI cho nội dung mô tả, SandFly Pro hoặc mô hình trên thiết bị chép lại ảnh chụp màn hình thay cho điện thoại:
+
+- khi không nhận dạng được văn bản nào trên điện thoại
+- ngay từ đầu, khi ngôn ngữ lời nói, ngôn ngữ của SandFly hoặc ngôn ngữ điện thoại được viết bằng một hệ chữ không được nhận dạng trên điện thoại: một hệ chữ có mô hình chưa được tải xuống, chẳng hạn như chữ Ả Rập trước khi tải mô hình xuống, hoặc một hệ chữ không có mô hình
+
+SandFly phát âm thanh tiến trình cho đến khi văn bản được đọc. Ảnh chụp màn hình chỉ được gửi đi sau khi bạn đã đồng ý gửi hình ảnh, với **Đọc văn bản trong hình ảnh**, hoặc ảnh chụp màn hình, với **Đọc văn bản trên màn hình**: bật **Mô tả chi tiết về hình ảnh**, hoặc chọn **Bật** trong hộp thoại **Mô tả nội dung trên màn hình**. Xem [](#descriptions-set-up). Với AI trên thiết bị, không có gì được gửi đi. Khi không có văn bản, hoặc không nguồn nào trong số này chép lại được, SandFly đọc “Không tìm thấy văn bản”.
+
+Cả hai lệnh đều cần Android 11 trở lên. Không chụp được màn hình của các cửa sổ bảo mật, chẳng hạn như một số ứng dụng ngân hàng.
+
+### Đọc phụ đề {#descriptions-subtitles}
+
+**Đọc phụ đề** bật hoặc tắt tính năng đọc phụ đề. Khi tính năng này đang bật, SandFly chụp màn hình khoảng mỗi giây một lần, nhận dạng văn bản ở một phần ba phía dưới màn hình trên điện thoại, và đọc những dòng không có trong ảnh chụp màn hình trước. Văn bản giống như trước, hoặc chỉ khác vài chữ cái, không được đọc lại. Các dòng không có chữ cái, chẳng hạn như thời gian của video, không được đọc.
+
+**Đọc phụ đề trong mục có tiêu điểm** làm việc tương tự trong mục có tiêu điểm, chẳng hạn như một trình phát video không chiếm toàn màn hình. Hãy di chuyển tiêu điểm đến mục đó trước.
+
+SandFly đọc “Đã bật đọc phụ đề” và “Đã tắt đọc phụ đề”. Tính năng đọc phụ đề dừng khi bạn chạy lại một trong hai lệnh, khi một ứng dụng khác chuyển lên phía trước hoặc khi màn hình tắt. Khi **Dịch tự động** đang bật, phụ đề được dịch. Xem [](#translation-automatic).
+
+Văn bản được nhận dạng như với **Đọc văn bản trên màn hình**, không dùng dịch vụ AI. Cả hai lệnh đều cần Android 11 trở lên. Các ứng dụng chặn ảnh chụp màn hình, chẳng hạn như một số ứng dụng phát video trực tuyến, không hiển thị văn bản. Trên Android 14 trở lên, SandFly đọc “Ứng dụng này chặn ảnh chụp màn hình nên không đọc được phụ đề của ứng dụng” khi tính năng đọc phụ đề bắt đầu trong một ứng dụng như vậy hoặc khi một màn hình của ứng dụng đó chuyển lên phía trước.
 
 ### Đặt câu hỏi về hình ảnh hoặc màn hình {#descriptions-questions}
 
@@ -87,10 +127,12 @@ Các lệnh sau có trong danh mục **Mô tả hình ảnh và màn hình** c�
 - **Chụp ảnh và mô tả**: chụp ảnh bằng camera sau và mô tả ảnh đó. Xem [](#descriptions-take-picture).
 - **Mô tả hình ảnh**, **Đọc nội dung mô tả hình ảnh** và **Hỏi về hình ảnh**: mô tả hình ảnh đang được lấy tiêu điểm trong một cửa sổ, đọc to nội dung mô tả, hoặc trả lời một câu hỏi bằng giọng nói về hình ảnh đó.
 - **Mô tả nội dung trên màn hình**, **Đọc nội dung mô tả màn hình** và **Hỏi về màn hình**: tương tự, cho toàn bộ màn hình.
+- **Đọc văn bản trong hình ảnh** và **Đọc văn bản trên màn hình**: đọc văn bản trong mục có tiêu điểm hoặc trên toàn bộ màn hình. Xem [](#descriptions-read-text).
+- **Đọc phụ đề** và **Đọc phụ đề trong mục có tiêu điểm**: bật hoặc tắt tính năng đọc phụ đề. Xem [](#descriptions-subtitles).
 - **Chia sẻ hình ảnh của mục được đặt tiêu điểm** và **Chia sẻ ảnh chụp màn hình**: chụp ảnh mục đang được lấy tiêu điểm hoặc toàn bộ màn hình, rồi mở bảng chia sẻ của Android với ảnh đó để gửi sang ứng dụng khác. Cần Android 11 trở lên. Cửa sổ bảo mật có màu đen trong ảnh chụp.
 - **Báo cáo câu trả lời của AI**: mở một báo cáo sự cố với văn bản gần nhất mà mô hình AI đưa ra, chẳng hạn như một nội dung mô tả hoặc một câu trả lời. Xem [](#help).
 
-Với SandFly Pro, danh mục này còn có các lệnh nhận dạng màn hình. Xem [](#pro-screen-recognition).
+Với SandFly Pro, danh mục này còn có các lệnh SandFly Pro: các lệnh nhận dạng màn hình, **Khám phá màn hình**, **Khám phá hình ảnh**, **Nhập tác vụ cho tác nhân AI**, **Tạo tập lệnh bằng SandFly Pro** và các lệnh điều khiển từ xa. **Bắt đầu hoặc dừng tác vụ của tác nhân AI** nằm trong danh mục **SandFly**. Xem [](#pro).
 
 Danh mục **Nhận dạng trực tiếp** có một lệnh cho mỗi chế độ Nhận dạng trực tiếp, chẳng hạn như **Nhận dạng trực tiếp: Cảnh**, và lệnh **Dừng nhận dạng trực tiếp**. Xem [](#descriptions-live-recognition).
 
@@ -98,7 +140,7 @@ Về cử chỉ và phím tắt mặc định, xem [](#appendix-gestures) và []
 
 #### Chế độ điều khiển chức năng đọc Thao tác AI {#descriptions-ai-actions}
 
-Chế độ điều khiển chức năng đọc **Thao tác AI** chạy **Mô tả nội dung trên màn hình**, **Đọc nội dung mô tả màn hình**, **Hỏi về màn hình**, **Mô tả hình ảnh**, **Đọc nội dung mô tả hình ảnh**, **Hỏi về hình ảnh**, **Chia sẻ hình ảnh của mục được đặt tiêu điểm** và **Chia sẻ ảnh chụp màn hình**, và với SandFly Pro, **Bắt đầu hoặc dừng tác vụ của tác nhân AI** và **Nhập tác vụ cho tác nhân AI**. Chế độ này cần Android 11 trở lên.
+Chế độ điều khiển chức năng đọc **Thao tác AI** chạy **Mô tả nội dung trên màn hình**, **Đọc nội dung mô tả màn hình**, **Hỏi về màn hình**, **Mô tả hình ảnh**, **Đọc nội dung mô tả hình ảnh**, **Hỏi về hình ảnh**, **Đọc văn bản trong hình ảnh**, **Đọc văn bản trên màn hình**, **Chia sẻ hình ảnh của mục được đặt tiêu điểm** và **Chia sẻ ảnh chụp màn hình**, và với SandFly Pro, **Khám phá màn hình**, **Khám phá hình ảnh**, **Bắt đầu hoặc dừng tác vụ của tác nhân AI** và **Nhập tác vụ cho tác nhân AI**. Chế độ này cần Android 11 trở lên.
 
 1. Chọn chế độ điều khiển chức năng đọc **Thao tác AI**.
 2. Vuốt lên hoặc xuống để chọn một thao tác.
@@ -116,21 +158,21 @@ Nhấn đúp chạy thao tác mà chế độ điều khiển chức năng đọ
 
 Lần đầu, SandFly yêu cầu quyền truy cập camera.
 
-#### Framing guidance {#descriptions-take-picture-framing}
+#### Hướng dẫn căn khung hình {#descriptions-take-picture-framing}
 
-Khi **Framing guidance** đang bật, trong **Mô tả hình ảnh và màn hình** > **Chụp ảnh và mô tả**, SandFly tìm văn bản trong khung cảnh camera trước khi chụp ảnh và thông báo cách di chuyển điện thoại:
+Khi **Hướng dẫn căn khung hình** đang bật, trong **Mô tả hình ảnh và màn hình** > **Chụp ảnh và mô tả**, SandFly tìm văn bản trong khung cảnh camera trước khi chụp ảnh và thông báo cách di chuyển điện thoại:
 
-1. Chạy **Chụp ảnh và mô tả**. SandFly đọc “Point the camera at the text”.
-2. Làm theo hướng dẫn: “Move left”, “Move right”, “Move up”, “Move down”, “Move closer”, “Move farther” hoặc “Hold still”. Lên và xuống là hướng về phía trên cùng và dưới cùng của màn hình. Một hướng dẫn được đọc khi hướng dẫn thay đổi, nhiều nhất mỗi 1,5 giây một lần.
+1. Chạy **Chụp ảnh và mô tả**. SandFly đọc “Hướng máy ảnh vào văn bản”.
+2. Làm theo hướng dẫn: “Di chuyển sang trái”, “Di chuyển sang phải”, “Di chuyển lên”, “Di chuyển xuống”, “Đưa lại gần hơn”, “Đưa ra xa hơn” hoặc “Giữ yên”. Lên và xuống là hướng về phía trên cùng và dưới cùng của màn hình. Một hướng dẫn được đọc khi hướng dẫn thay đổi, nhiều nhất mỗi 1,5 giây một lần.
 3. Khi văn bản nằm trong khung hình và điện thoại đứng yên khoảng một giây, SandFly phát âm thanh và chụp ảnh.
 
-**Take picture** chụp ảnh vào bất kỳ lúc nào. Khi không tìm thấy văn bản trong vòng 5 giây, SandFly đọc “No text found” một lần; sau đó ảnh chỉ được chụp bằng **Take picture**, hoặc khi tìm thấy văn bản và văn bản nằm trong khung hình.
+**Chụp ảnh** chụp ảnh vào bất kỳ lúc nào. Khi không tìm thấy văn bản trong vòng 5 giây, SandFly đọc “Không tìm thấy văn bản” một lần; sau đó ảnh chỉ được chụp bằng **Chụp ảnh**, hoặc khi tìm thấy văn bản và văn bản nằm trong khung hình.
 
-Hộp kiểm **Framing guidance**, dưới nút trên màn hình Chụp ảnh và mô tả, bật hoặc tắt chế độ cài đặt này. Khi hộp kiểm thay đổi trước lúc chụp ảnh, camera khởi động lại có hoặc không có hướng dẫn, và SandFly đọc “Point the camera at the text” hoặc “Giữ yên điện thoại”.
+Hộp kiểm **Hướng dẫn căn khung hình**, dưới nút trên màn hình Chụp ảnh và mô tả, bật hoặc tắt chế độ cài đặt này. Khi hộp kiểm thay đổi trước lúc chụp ảnh, camera khởi động lại có hoặc không có hướng dẫn, và SandFly đọc “Hướng máy ảnh vào văn bản” hoặc “Giữ yên điện thoại”.
 
 Phần hướng dẫn dùng văn bản mà tính năng nhận dạng văn bản tìm thấy trên điện thoại, vài khung hình mỗi giây; không có gì được gửi đi cho đến khi ảnh được mô tả. Phần hướng dẫn không nhận biết được mép trang giấy, hay văn bản nằm hoàn toàn ngoài khung cảnh. Khi không có tính năng nhận dạng văn bản, SandFly đọc “Giữ yên điện thoại” và chụp ảnh như khi không có hướng dẫn.
 
-**Turn on the torch when dark** hoạt động khi **Framing guidance** đang bật: khi cảm biến ánh sáng đo được dưới 10 lux, SandFly bật đèn pin. Đèn pin tắt khi ảnh được chụp hoặc khi bạn rời khỏi màn hình.
+**Bật đèn pin khi trời tối** hoạt động khi **Hướng dẫn căn khung hình** đang bật: khi cảm biến ánh sáng đo được dưới 10 lux, SandFly bật đèn pin. Đèn pin tắt khi ảnh được chụp hoặc khi bạn rời khỏi màn hình.
 
 ### Dịch vụ AI {#descriptions-ai-services}
 
@@ -140,6 +182,7 @@ Màn hình này có các mục sau:
 
 - **Dịch vụ AI**: dịch vụ đang dùng. Danh sách chỉ gồm các dịch vụ đã thiết lập, và **Không có**.
 - Một mục cài đặt cho mỗi dịch vụ: **Cài đặt SandFly Pro**, **Cài đặt Gemini**, **Cài đặt Claude**, **Cài đặt OpenAI (ChatGPT)**, **Cài đặt Mistral**, **Cài đặt Groq**, **Cài đặt OpenRouter**, **Cài đặt Ollama Cloud**, **Cài đặt Qwen**, **Cài đặt Zhipu GLM**, **Cài đặt Baichuan**, **Cài đặt DeepSeek**, **Cài đặt Kimi**, **Cài đặt Hunyuan**, **Cài đặt SiliconFlow** và **Cài đặt Dịch vụ khác**. Mục của dịch vụ đang dùng hiển thị **Đang sử dụng**; mục của dịch vụ chưa thiết lập hiển thị **Chưa thiết lập**. **Cài đặt SandFly Pro** có trong các bản dựng có SandFly Pro và mở màn hình SandFly Pro. Xem [](#pro).
+- **Ngôn ngữ của câu trả lời AI**: ngôn ngữ của nội dung mô tả, câu trả lời cho câu hỏi, kết quả Nhận dạng trực tiếp, phản hồi cho lệnh thoại và tin nhắn của tác nhân SandFly Pro. **Ngôn ngữ của thiết bị** (mặc định); **Ngôn ngữ của câu hỏi hoặc văn bản**, tức ngôn ngữ của câu hỏi, hoặc với nội dung mô tả không kèm câu hỏi, ngôn ngữ của văn bản trên màn hình hoặc trong hình ảnh, và ngôn ngữ của thiết bị khi không có văn bản; hoặc một ngôn ngữ trong danh sách. Mô hình trên thiết bị không hỗ trợ ngôn ngữ đó sẽ trả lời bằng tiếng Anh, được dịch trên điện thoại. Tính năng dịch dùng ngôn ngữ đích riêng; xem [](#translation).
 - **AI trên thiết bị**: xem [](#descriptions-on-device).
 - **Giữ mô hình nhận dạng trong bộ nhớ** và **Máy chủ tải mô hình xuống**: xem [](#descriptions-model-settings).
 
@@ -149,6 +192,8 @@ Màn hình này có các mục sau:
 2. Với **Dịch vụ khác**, chọn **Địa chỉ** rồi nhập địa chỉ của một dịch vụ có API trò chuyện tương thích với OpenAI và hỗ trợ dữ liệu đầu vào là hình ảnh. Địa chỉ phải bắt đầu bằng `https://`.
 3. Chọn mục khoá API, chẳng hạn như **Khoá API Claude**. Chọn **Lấy khoá** để mở trang web của dịch vụ và tạo khoá, nếu dịch vụ cung cấp. Dán khoá rồi chọn **Lưu**.
 4. Chọn mục mô hình, chẳng hạn như **Mô hình Claude**. SandFly lấy danh sách mô hình cho khoá của bạn. Chọn một mô hình, hoặc chọn **Nhập tên mô hình** rồi nhập tên. Khi không lấy được danh sách, SandFly hiện lý do và mở một trường để nhập tên mô hình.
+
+Trường **Tìm mô hình** phía trên danh sách, ở đây và trong **Cài đặt Gemini**, chỉ hiển thị các mô hình có tên hoặc mã chứa mọi từ bạn nhập, và SandFly đọc số mô hình tìm thấy. **Tự động**, **Không có** và **Nhập tên mô hình** chỉ có trong danh sách khi trường này trống.
 
 Danh sách chỉ gồm các mô hình trả lời yêu cầu trò chuyện và, nếu dịch vụ cho biết mô hình nào nhận hình ảnh, chỉ gồm các mô hình nhận hình ảnh. Các mô hình dùng cho lời nói, chép lời, tạo hình ảnh, embedding và kiểm duyệt không có trong danh sách. Mô hình đang dùng luôn có trong danh sách. Để dùng một mô hình không có trong danh sách, chọn **Nhập tên mô hình**.
 
@@ -171,16 +216,17 @@ Tính năng mô tả và tính năng dịch có thể dùng một dịch vụ kh
 
 1. Chuyển đến **Mô tả hình ảnh và màn hình** > **Dịch vụ AI cho nội dung mô tả**. Với tính năng dịch, chọn dịch vụ trong **Dịch** > **Dịch vụ dịch**; xem [](#translation-service).
 2. Chọn **Giống như Dịch vụ AI** (mặc định), hoặc một dịch vụ đã thiết lập.
-3. Với một dịch vụ, chọn mô hình: **Model in** _dịch vụ_ **settings**, một mô hình trong danh sách của dịch vụ, hoặc **Nhập tên mô hình**. SandFly Pro không có lựa chọn mô hình.
+3. Với một dịch vụ, chọn mô hình: **Mô hình trong cài đặt** _dịch vụ_, một mô hình trong danh sách của dịch vụ, hoặc **Nhập tên mô hình**. SandFly Pro không có lựa chọn mô hình.
 
-Khi dịch vụ đã chọn không còn được thiết lập, chế độ cài đặt hiển thị “not set up”, và dịch vụ trong **Dịch vụ AI** được dùng. Khi **Dùng AI trên thiết bị** đang bật, mô hình trên thiết bị được dùng cho tính năng mô tả, và cho tính năng dịch với **Giống như Dịch vụ AI**. Các tính năng khác, chẳng hạn như lệnh thoại dùng AI, dùng dịch vụ trong **Dịch vụ AI**. Chế độ điều khiển chức năng đọc **Dịch vụ AI** chỉ thay đổi dịch vụ trong **Dịch vụ AI**.
+Khi dịch vụ đã chọn không còn được thiết lập, chế độ cài đặt hiển thị “chưa thiết lập”, và dịch vụ trong **Dịch vụ AI** được dùng. Khi **Dùng AI trên thiết bị** đang bật, mô hình trên thiết bị được dùng cho tính năng mô tả, và cho tính năng dịch với **Giống như Dịch vụ AI**. Các tính năng khác, chẳng hạn như lệnh thoại dùng AI, dùng dịch vụ trong **Dịch vụ AI**. Chế độ điều khiển chức năng đọc **Dịch vụ AI** chỉ thay đổi dịch vụ trong **Dịch vụ AI**.
 
 #### Cài đặt Gemini {#descriptions-gemini}
 
-**Cài đặt Gemini** có hai mục:
+**Cài đặt Gemini** có ba mục:
 
 - **Khoá API Gemini**: khoá từ Google AI Studio. **Lấy khoá** mở trang tạo khoá.
-- **Mô hình Gemini**: **Tự động** (mặc định) dùng Gemini Flash, và Gemini Flash-Lite khi Flash đang bận. Bạn có thể chọn mô hình khác trong danh sách mà Google cung cấp cho khoá của bạn; SandFly gửi yêu cầu tới Flash-Lite khi mô hình đó đang bận hoặc phản hồi quá lâu. Danh sách chỉ gồm các mô hình Gemini mô tả được hình ảnh, và mô hình đang dùng.
+- **Mô hình Gemini**: **Tự động** (mặc định) dùng Gemini Flash, và **Mô hình Gemini dự phòng** khi Flash đang bận. Bạn có thể chọn mô hình khác trong danh sách mà Google cung cấp cho khoá của bạn; SandFly gửi yêu cầu tới **Mô hình Gemini dự phòng** khi mô hình đó đang bận hoặc phản hồi quá lâu. Danh sách chỉ gồm các mô hình Gemini mô tả được hình ảnh, và mô hình đang dùng.
+- **Mô hình Gemini dự phòng**: **Tự động** (mặc định) dùng Gemini Flash-Lite khi **Mô hình Gemini** đang bận, chạm đến giới hạn sử dụng hoặc phản hồi quá lâu. Chọn **Không có** để dừng sau **Mô hình Gemini**, hoặc chọn mô hình khác trong danh sách mà Google cung cấp cho khoá của bạn.
 
 Ở gói miễn phí của Gemini API, Google có thể lưu giữ nội dung nhận được và dùng nội dung đó để cải thiện sản phẩm của Google.
 
@@ -205,7 +251,11 @@ Khi **Dùng AI trên thiết bị** đang bật, **Mô tả hình ảnh**, **Mô
 
 Các mô hình chỉ dùng để dịch, chẳng hạn như **Hy-MT3 1.8B**, không có trong danh sách này. Chọn các mô hình đó trong **Dịch** > **Dịch vụ dịch**. Xem [](#translation-on-device-model).
 
-Một số mô hình chỉ hỗ trợ một số ngôn ngữ. Ví dụ: các mô hình **SmolVLM2** chỉ hỗ trợ tiếng Anh, còn **LFM2.5-VL 450M** không hỗ trợ tiếng Nga. Khi mô hình không hỗ trợ ngôn ngữ điện thoại và ngôn ngữ đó đã được tải xuống trong **Dịch** > **Ngôn ngữ trên thiết bị**, SandFly dịch câu hỏi sang tiếng Anh trên điện thoại và dịch câu trả lời về ngôn ngữ điện thoại, cho **Mô tả hình ảnh**, **Mô tả nội dung trên màn hình**, câu hỏi và Nhận dạng trực tiếp. Khi chưa tải ngôn ngữ xuống, câu hỏi và câu trả lời được gửi tới mô hình mà không dịch. Xem [](#translation-on-device).
+**LFM3-VL 2B** thay thế **LFM2.5-VL 1.6B** và **LFM2.5-VL 3B**, hai mô hình không còn trong danh sách. Khi một trong hai mô hình đó là mô hình đã chọn, **Mô hình** hiển thị **LFM3-VL 2B**, và mô hình LFM2.5-VL đã tải xuống mô tả hình ảnh cho đến khi **LFM3-VL 2B** được tải xuống. Sau đó SandFly xoá mô hình LFM2.5-VL. **LFM3-VL 2B** cần khoảng 6 GB bộ nhớ. Trên điện thoại có ít bộ nhớ hơn, **LFM2.5-VL 1.6B** đã tải xuống vẫn được dùng cho đến khi bạn xoá mô hình đó trong **Quản lý mô hình**; nếu không có mô hình đó, mô hình mặc định là mô hình lớn nhất vừa với bộ nhớ, chẳng hạn như **Qwen2-VL 2B** trên điện thoại có 4 GB và **LLaVA-OneVision 0.5B** trên điện thoại có 3 GB.
+
+**LFM2.5-VL 450M** (0,4 GB) vẫn có trong danh sách như một mô hình nhỏ hơn bên cạnh **LFM3-VL 2B**. Việc tải **LFM3-VL 2B** xuống không xoá mô hình này.
+
+Một số mô hình chỉ hỗ trợ một số ngôn ngữ. Ví dụ: các mô hình **SmolVLM2** chỉ hỗ trợ tiếng Anh, còn **LFM3-VL 2B** không hỗ trợ tiếng Hà Lan. Khi mô hình không hỗ trợ ngôn ngữ điện thoại và ngôn ngữ đó đã được tải xuống trong **Dịch** > **Ngôn ngữ trên thiết bị**, SandFly dịch câu hỏi sang tiếng Anh trên điện thoại và dịch câu trả lời về ngôn ngữ điện thoại, cho **Mô tả hình ảnh**, **Mô tả nội dung trên màn hình**, câu hỏi và Nhận dạng trực tiếp. Khi chưa tải ngôn ngữ xuống, câu hỏi và câu trả lời được gửi tới mô hình mà không dịch. Xem [](#translation-on-device).
 
 Trong khi mô hình tải xuống, mục này hiển thị tiến độ và thời gian còn lại, SandFly thông báo sau mỗi phần tư dung lượng tải xuống và đọc “Đã tải mô hình xuống” khi xong. Một thông báo hiển thị tiến độ. Nhấn vào mục này để dừng; khi bạn bắt đầu lại, quá trình tải xuống tiếp tục từ chỗ đã dừng. SandFly kiểm tra tệp đã tải xuống và xoá tệp đó nếu tệp không khớp với mô hình.
 
@@ -272,12 +322,12 @@ Khi màn hình đang mở:
 
 Kết quả được đọc bằng giọng nói của SandFly, kể cả khi âm thanh khác đang phát. Micrô chỉ được dùng bởi **Nhập câu hỏi bằng giọng nói**. Khi bạn rời khỏi màn hình, khoá điện thoại, tạm dừng SandFly hoặc tắt mọi chế độ, camera tắt.
 
-#### Torch {#descriptions-live-recognition-torch}
+#### Đèn pin {#descriptions-live-recognition-torch}
 
 Màn hình Nhận dạng trực tiếp có hai hộp kiểm cho đèn pin của camera sau. Các hộp kiểm này chỉ có trên thiết bị có đèn flash camera.
 
-- **Torch**: bật hoặc tắt đèn pin khi camera đang bật. Không đánh dấu được hộp kiểm này khi camera tắt. Đèn pin giữ nguyên trạng thái đã đặt cho đến khi camera tắt, hoặc cho đến khi **Mức ánh sáng** hoặc **Âm báo mức ánh sáng** được bật.
-- **Turn on the torch when dark** (mặc định tắt): khi camera đang bật, SandFly bật đèn pin khi cảm biến ánh sáng đo được dưới 10 lux, và tắt đèn pin khi số đo đạt 50 lux. SandFly đọc “Torch, bật” hoặc “Torch, tắt” khi thực hiện. Chọn **Torch** theo cách thủ công sẽ dừng hành vi này cho đến khi camera tắt. Đèn pin không tự bật khi **Mức ánh sáng** hoặc **Âm báo mức ánh sáng** đang bật, vì ánh sáng của đèn pin làm thay đổi kết quả đo của các chế độ này, và bật một trong hai chế độ này sẽ tắt đèn pin.
+- **Đèn pin**: bật hoặc tắt đèn pin khi camera đang bật. Không đánh dấu được hộp kiểm này khi camera tắt. Đèn pin giữ nguyên trạng thái đã đặt cho đến khi camera tắt, hoặc cho đến khi **Mức ánh sáng** hoặc **Âm báo mức ánh sáng** được bật.
+- **Bật đèn pin khi trời tối** (mặc định tắt): khi camera đang bật, SandFly bật đèn pin khi cảm biến ánh sáng đo được dưới 10 lux, và tắt đèn pin khi số đo đạt 50 lux. SandFly đọc “Đèn pin, bật” hoặc “Đèn pin, tắt” khi thực hiện. Chọn **Đèn pin** theo cách thủ công sẽ dừng hành vi này cho đến khi camera tắt. Đèn pin không tự bật khi **Mức ánh sáng** hoặc **Âm báo mức ánh sáng** đang bật, vì ánh sáng của đèn pin làm thay đổi kết quả đo của các chế độ này, và bật một trong hai chế độ này sẽ tắt đèn pin.
 
 Đèn pin tắt cùng camera: khi bạn rời khỏi màn hình, khoá điện thoại, khi SandFly tạm dừng hoặc dừng, hoặc khi mọi chế độ dùng camera đều tắt.
 

@@ -89,4 +89,507 @@
   <string name="color_purple">ม่วง</string>
     <string name="granularity_sentence">ประโยค</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g> อิโมจิ</string>
+    <string name="math_role">คณิตศาสตร์</string>
+    <string name="math_squared">%1$s กำลังสอง</string>
+    <string name="math_cubed">%1$s กำลังสาม</string>
+    <string name="math_power">%1$s ยกกำลัง %2$s</string>
+    <string name="math_power_end">%1$s ยกกำลัง %2$s, จบเลขชี้กำลัง</string>
+    <string name="math_sub">%1$s ตัวห้อย %2$s</string>
+    <string name="math_sub_end">%1$s ตัวห้อย %2$s, จบตัวห้อย</string>
+    <string name="math_prime">%1$s ไพรม์</string>
+    <string name="math_double_prime">%1$s ดับเบิลไพรม์</string>
+    <string name="math_triple_prime">%1$s ทริปเปิลไพรม์</string>
+    <string name="math_fraction_simple">%1$s ส่วน %2$s</string>
+    <string name="math_fraction">เศษส่วน %1$s ส่วน %2$s, จบเศษส่วน</string>
+    <string name="math_square_root_simple">รากที่สองของ %1$s</string>
+    <string name="math_square_root">รากที่สองของ %1$s, จบราก</string>
+    <string name="math_cube_root_simple">รากที่สามของ %1$s</string>
+    <string name="math_cube_root">รากที่สามของ %1$s, จบราก</string>
+    <string name="math_root">รากที่ %1$s ของ %2$s, จบราก</string>
+    <string name="math_absolute_value_simple">ค่าสัมบูรณ์ของ %1$s</string>
+    <string name="math_absolute_value">ค่าสัมบูรณ์ของ %1$s, จบค่าสัมบูรณ์</string>
+    <string name="math_norm">นอร์มของ %1$s, จบนอร์ม</string>
+    <string name="math_floor">ฟังก์ชันพื้นของ %1$s, จบฟังก์ชันพื้น</string>
+    <string name="math_ceiling">ฟังก์ชันเพดานของ %1$s, จบฟังก์ชันเพดาน</string>
+    <string name="math_from_to">%1$s จาก %2$s ถึง %3$s</string>
+    <string name="math_lower_limit">%1$s ตลอด %2$s</string>
+    <string name="math_upper_limit">%1$s จนถึง %2$s</string>
+    <string name="math_limit_as">%1$s เมื่อ %2$s</string>
+    <string name="math_approaches">เข้าใกล้</string>
+    <string name="math_bar">%1$s บาร์</string>
+    <string name="math_hat">%1$s แฮต</string>
+    <string name="math_vector">เวกเตอร์ %1$s</string>
+    <string name="math_dot_accent">%1$s ดอต</string>
+    <string name="math_double_dot_accent">%1$s ดับเบิลดอต</string>
+    <string name="math_tilde">%1$s ทิลเดอ</string>
+    <string name="math_underlined">%1$s ขีดเส้นใต้</string>
+    <string name="math_with_above">%1$s มี %2$s อยู่ด้านบน</string>
+    <string name="math_with_below">%1$s มี %2$s อยู่ด้านล่าง</string>
+    <string name="math_function_of">%1$s ของ %2$s</string>
+    <string name="math_capital">ตัวพิมพ์ใหญ่ %1$s</string>
+    <string name="math_negative">ลบ</string>
+    <string name="math_matrix">เมทริกซ์ %1$d คูณ %2$d</string>
+    <string name="math_determinant">ดีเทอร์มิแนนต์ %1$d คูณ %2$d</string>
+    <string name="math_table">ตาราง %1$d คูณ %2$d</string>
+    <string name="math_column_matrix">เมทริกซ์หลัก %1$d คูณ %2$d</string>
+    <string name="math_row_matrix">เมทริกซ์แถว %1$d คูณ %2$d</string>
+    <plurals name="math_cases">
+        <item quantity="other">%d กรณี</item>
+    </plurals>
+    <string name="math_case">กรณี %1$d</string>
+    <string name="math_if">ถ้า</string>
+    <string name="math_row">แถว %1$d</string>
+    <string name="math_column">หลัก %1$d</string>
+    <string name="math_open_paren">วงเล็บเปิด</string>
+    <string name="math_close_paren">วงเล็บปิด</string>
+    <string name="math_open_bracket">วงเล็บเหลี่ยมเปิด</string>
+    <string name="math_close_bracket">วงเล็บเหลี่ยมปิด</string>
+    <string name="math_open_brace">วงเล็บปีกกาเปิด</string>
+    <string name="math_close_brace">วงเล็บปีกกาปิด</string>
+    <string name="math_open_angle">วงเล็บมุมเปิด</string>
+    <string name="math_close_angle">วงเล็บมุมปิด</string>
+    <string name="math_empty">ว่าง</string>
+    <string name="math_in">ใน %1$s</string>
+    <string name="math_out_of">ออกจาก %1$s</string>
+    <string name="math_end">จบคณิตศาสตร์</string>
+    <string name="math_start">เริ่มคณิตศาสตร์</string>
+    <string name="math_zoomed_in">ซูมเข้าสุดแล้ว</string>
+    <string name="math_zoomed_out">ซูมออกสุดแล้ว</string>
+    <string name="math_numerator">ตัวเศษ</string>
+    <string name="math_denominator">ตัวส่วน</string>
+    <string name="math_base">ฐาน</string>
+    <string name="math_exponent">เลขชี้กำลัง</string>
+    <string name="math_subscript">ตัวห้อย</string>
+    <string name="math_radicand">จำนวนใต้ราก</string>
+    <string name="math_index">อันดับของราก</string>
+    <string name="math_lower_limit_part">ขอบเขตล่าง</string>
+    <string name="math_upper_limit_part">ขอบเขตบน</string>
+    <string name="math_below">ด้านล่าง</string>
+    <string name="math_above">ด้านบน</string>
+    <string name="math_plus">บวก</string>
+    <string name="math_minus">ลบ</string>
+    <string name="math_times">คูณ</string>
+    <string name="math_divided_by">หาร</string>
+    <string name="math_plus_or_minus">บวกหรือลบ</string>
+    <string name="math_minus_or_plus">ลบหรือบวก</string>
+    <string name="math_equals">เท่ากับ</string>
+    <string name="math_not_equal">ไม่เท่ากับ</string>
+    <string name="math_less_than">น้อยกว่า</string>
+    <string name="math_greater_than">มากกว่า</string>
+    <string name="math_less_or_equal">น้อยกว่าหรือเท่ากับ</string>
+    <string name="math_greater_or_equal">มากกว่าหรือเท่ากับ</string>
+    <string name="math_approximately">ประมาณเท่ากับ</string>
+    <string name="math_identical">เป็นเอกลักษณ์กับ</string>
+    <string name="math_similar">คล้ายกับ</string>
+    <string name="math_congruent">เท่ากันทุกประการกับ</string>
+    <string name="math_proportional">แปรผันตรงกับ</string>
+    <string name="math_much_less">น้อยกว่ามาก</string>
+    <string name="math_much_greater">มากกว่ามาก</string>
+    <string name="math_defined_as">นิยามว่าเป็น</string>
+    <string name="math_infinity">อนันต์</string>
+    <string name="math_partial">พาร์เชียล</string>
+    <string name="math_del">เดล</string>
+    <string name="math_element_of">เป็นสมาชิกของ</string>
+    <string name="math_not_element_of">ไม่เป็นสมาชิกของ</string>
+    <string name="math_contains">มีสมาชิก</string>
+    <string name="math_subset">เป็นสับเซตของ</string>
+    <string name="math_subset_or_equal">เป็นสับเซตของหรือเท่ากับ</string>
+    <string name="math_superset">เป็นซูเปอร์เซตของ</string>
+    <string name="math_superset_or_equal">เป็นซูเปอร์เซตของหรือเท่ากับ</string>
+    <string name="math_union">ยูเนียน</string>
+    <string name="math_intersection">อินเตอร์เซกชัน</string>
+    <string name="math_set_minus">ผลต่างของเซต</string>
+    <string name="math_empty_set">เซตว่าง</string>
+    <string name="math_for_all">สำหรับทุก</string>
+    <string name="math_there_exists">มี</string>
+    <string name="math_there_does_not_exist">ไม่มี</string>
+    <string name="math_not">นิเสธ</string>
+    <string name="math_and">และ</string>
+    <string name="math_or">หรือ</string>
+    <string name="math_right_arrow">ลูกศรขวา</string>
+    <string name="math_left_arrow">ลูกศรซ้าย</string>
+    <string name="math_left_right_arrow">ลูกศรซ้ายขวา</string>
+    <string name="math_implies">ส่งผลให้</string>
+    <string name="math_implied_by">เป็นผลจาก</string>
+    <string name="math_if_and_only_if">ก็ต่อเมื่อ</string>
+    <string name="math_maps_to">ส่งไปยัง</string>
+    <string name="math_up_arrow">ลูกศรขึ้น</string>
+    <string name="math_down_arrow">ลูกศรลง</string>
+    <string name="math_ellipsis">จุดจุดจุด</string>
+    <string name="math_vertical_ellipsis">จุดแนวตั้ง</string>
+    <string name="math_diagonal_ellipsis">จุดแนวทแยง</string>
+    <string name="math_composed_with">ประกอบกับ</string>
+    <string name="math_degrees">องศา</string>
+    <string name="math_angle">มุม</string>
+    <string name="math_measured_angle">มุมที่วัด</string>
+    <string name="math_perpendicular">ตั้งฉากกับ</string>
+    <string name="math_parallel">ขนานกับ</string>
+    <string name="math_triangle">สามเหลี่ยม</string>
+    <string name="math_divides">หารลงตัว</string>
+    <string name="math_therefore">ดังนั้น</string>
+    <string name="math_because">เพราะว่า</string>
+    <string name="math_factorial">แฟกทอเรียล</string>
+    <string name="math_percent">เปอร์เซ็นต์</string>
+    <string name="math_direct_sum">ผลบวกตรง</string>
+    <string name="math_tensor_product">ผลคูณเทนเซอร์</string>
+    <string name="math_slash">ส่วน</string>
+    <string name="math_sum">ผลรวม</string>
+    <string name="math_product">ผลคูณ</string>
+    <string name="math_coproduct">โคโปรดักต์</string>
+    <string name="math_integral">อินทิกรัล</string>
+    <string name="math_double_integral">อินทิกรัลสองชั้น</string>
+    <string name="math_triple_integral">อินทิกรัลสามชั้น</string>
+    <string name="math_contour_integral">อินทิกรัลตามเส้นโค้งปิด</string>
+    <string name="math_big_union">ยูเนียน</string>
+    <string name="math_big_intersection">อินเตอร์เซกชัน</string>
+    <string name="math_sine">ไซน์</string>
+    <string name="math_cosine">โคไซน์</string>
+    <string name="math_tangent">แทนเจนต์</string>
+    <string name="math_cotangent">โคแทนเจนต์</string>
+    <string name="math_secant">ซีแคนต์</string>
+    <string name="math_cosecant">โคซีแคนต์</string>
+    <string name="math_arcsine">อาร์กไซน์</string>
+    <string name="math_arccosine">อาร์กโคไซน์</string>
+    <string name="math_arctangent">อาร์กแทนเจนต์</string>
+    <string name="math_hyperbolic_sine">ไฮเพอร์โบลิกไซน์</string>
+    <string name="math_hyperbolic_cosine">ไฮเพอร์โบลิกโคไซน์</string>
+    <string name="math_hyperbolic_tangent">ไฮเพอร์โบลิกแทนเจนต์</string>
+    <string name="math_hyperbolic_cotangent">ไฮเพอร์โบลิกโคแทนเจนต์</string>
+    <string name="math_log">ล็อก</string>
+    <string name="math_natural_log">ลอการิทึมธรรมชาติ</string>
+    <string name="math_exponential">เอกซ์โพเนนเชียล</string>
+    <string name="math_limit">ลิมิต</string>
+    <string name="math_limit_inferior">ลิมิตอินฟีเรียร์</string>
+    <string name="math_limit_superior">ลิมิตซูพีเรียร์</string>
+    <string name="math_maximum">ค่าสูงสุด</string>
+    <string name="math_minimum">ค่าต่ำสุด</string>
+    <string name="math_supremum">ซูพรีมัม</string>
+    <string name="math_infimum">อินฟิมัม</string>
+    <string name="math_determinant_function">ดีเทอร์มิแนนต์</string>
+    <string name="math_dimension">มิติ</string>
+    <string name="math_kernel">เคอร์เนล</string>
+    <string name="math_degree_function">ดีกรี</string>
+    <string name="math_gcd">ตัวหารร่วมมาก</string>
+    <string name="math_argument">อาร์กิวเมนต์</string>
+    <string name="math_probability">ความน่าจะเป็น</string>
+    <string name="math_modulo">มอดุโล</string>
+    <string name="math_alpha">แอลฟา</string>
+    <string name="math_beta">บีตา</string>
+    <string name="math_gamma">แกมมา</string>
+    <string name="math_delta">เดลตา</string>
+    <string name="math_epsilon">เอปซิลอน</string>
+    <string name="math_zeta">ซีตา</string>
+    <string name="math_eta">อีตา</string>
+    <string name="math_theta">ทีตา</string>
+    <string name="math_iota">ไอโอตา</string>
+    <string name="math_kappa">แคปปา</string>
+    <string name="math_lambda">แลมบ์ดา</string>
+    <string name="math_mu">มิว</string>
+    <string name="math_nu">นิว</string>
+    <string name="math_xi">ไซ</string>
+    <string name="math_omicron">โอไมครอน</string>
+    <string name="math_pi">พาย</string>
+    <string name="math_rho">โร</string>
+    <string name="math_sigma">ซิกมา</string>
+    <string name="math_tau">ทาว</string>
+    <string name="math_upsilon">อิปซิลอน</string>
+    <string name="math_phi">ฟาย</string>
+    <string name="math_chi">ไค</string>
+    <string name="math_psi">พไซ</string>
+    <string name="math_omega">โอเมกา</string>
+    <string name="math_real_numbers">จำนวนจริง</string>
+    <string name="math_natural_numbers">จำนวนธรรมชาติ</string>
+    <string name="math_integers">จำนวนเต็ม</string>
+    <string name="math_rational_numbers">จำนวนตรรกยะ</string>
+    <string name="math_complex_numbers">จำนวนเชิงซ้อน</string>
+    <string name="math_script_l">สคริปต์ l</string>
+    <string name="math_h_bar">เอชบาร์</string>
+    <string name="math_aleph">อะเลฟ</string>
+    <plurals name="math_unit_m">
+        <item quantity="other">เมตร</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="other">เซนติเมตร</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="other">มิลลิเมตร</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="other">กิโลเมตร</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="other">ไมโครเมตร</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="other">นาโนเมตร</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="other">วินาที</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="other">มิลลิวินาที</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="other">ไมโครวินาที</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="other">นาโนวินาที</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="other">นาที</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="other">ชั่วโมง</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="other">กรัม</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="other">กิโลกรัม</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="other">มิลลิกรัม</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="other">ไมโครกรัม</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="other">นิวตัน</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="other">กิโลนิวตัน</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="other">จูล</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="other">กิโลจูล</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="other">เมกะจูล</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="other">วัตต์</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="other">กิโลวัตต์</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="other">เมกะวัตต์</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="other">พาสคัล</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="other">กิโลพาสคัล</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="other">เฮกโตพาสคัล</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="other">เฮิรตซ์</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="other">กิโลเฮิรตซ์</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="other">เมกะเฮิรตซ์</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="other">กิกะเฮิรตซ์</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="other">โวลต์</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="other">มิลลิโวลต์</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="other">กิโลโวลต์</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="other">แอมแปร์</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="other">มิลลิแอมแปร์</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="other">โอห์ม</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="other">กิโลโอห์ม</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="other">เมกะโอห์ม</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="other">เคลวิน</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="other">องศาเซลเซียส</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="other">องศาฟาเรนไฮต์</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="other">โมล</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="other">มิลลิโมล</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="other">ลิตร</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="other">มิลลิลิตร</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="other">อิเล็กตรอนโวลต์</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="other">กิโลอิเล็กตรอนโวลต์</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="other">เมกะอิเล็กตรอนโวลต์</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="other">คูลอมบ์</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="other">เทสลา</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="other">แคนเดลา</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="other">ปอนด์</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="other">ฟุต</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="other">นิ้ว</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="other">ไมล์</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="other">กิโลวัตต์ชั่วโมง</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="other">วัตต์ชั่วโมง</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="other">เดซิเบล</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="other">บรรยากาศ</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="other">บาร์</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="other">แคลอรี</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="other">กิโลแคลอรี</item>
+    </plurals>
+    <string name="math_bold">ตัวหนา %1$s</string>
+    <string name="math_script">สคริปต์ %1$s</string>
+    <string name="math_fraktur">แฟรกทูร์ %1$s</string>
+    <string name="math_dot_product">ดอต</string>
+    <string name="math_cross_product">ครอส</string>
+    <string name="math_magnitude">ขนาดของ %1$s</string>
+    <string name="math_per">ต่อ</string>
+    <string name="math_yields">ให้ผลเป็น</string>
+    <string name="math_equilibrium">อยู่ในสมดุลกับ</string>
+    <string name="math_state_aq">สารละลายในน้ำ</string>
+    <string name="math_state_s">ของแข็ง</string>
+    <string name="math_state_l">ของเหลว</string>
+    <string name="math_state_g">แก๊ส</string>
+    <string name="math_derivative">อนุพันธ์ของ %1$s เทียบกับ %2$s</string>
+    <string name="math_second_derivative">อนุพันธ์อันดับสองของ %1$s เทียบกับ %2$s</string>
+    <string name="math_partial_derivative">อนุพันธ์ย่อยของ %1$s เทียบกับ %2$s</string>
+    <string name="math_second_partial_derivative">อนุพันธ์ย่อยอันดับสองของ %1$s เทียบกับ %2$s</string>
+    <string name="math_derivative_by">อนุพันธ์เทียบกับ %1$s ของ</string>
+    <string name="math_partial_derivative_by">อนุพันธ์ย่อยเทียบกับ %1$s ของ</string>
+    <string name="math_bra">บรา %1$s</string>
+    <string name="math_ket">เคต %1$s</string>
+    <string name="math_braket">บรา %1$s เคต %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, เลขอะตอม %3$s</string>
+    <string name="seq_alanine">อะลานีน</string>
+    <string name="seq_arginine">อาร์จินีน</string>
+    <string name="seq_asparagine">แอสพาราจีน</string>
+    <string name="seq_aspartic_acid">กรดแอสพาร์ติก</string>
+    <string name="seq_cysteine">ซิสเทอีน</string>
+    <string name="seq_glutamic_acid">กรดกลูตามิก</string>
+    <string name="seq_glutamine">กลูตามีน</string>
+    <string name="seq_glycine">ไกลซีน</string>
+    <string name="seq_histidine">ฮิสทิดีน</string>
+    <string name="seq_isoleucine">ไอโซลิวซีน</string>
+    <string name="seq_leucine">ลิวซีน</string>
+    <string name="seq_lysine">ไลซีน</string>
+    <string name="seq_methionine">เมไทโอนีน</string>
+    <string name="seq_phenylalanine">ฟีนิลอะลานีน</string>
+    <string name="seq_proline">โพรลีน</string>
+    <string name="seq_serine">ซีรีน</string>
+    <string name="seq_threonine">ทรีโอนีน</string>
+    <string name="seq_tryptophan">ทริปโตเฟน</string>
+    <string name="seq_tyrosine">ไทโรซีน</string>
+    <string name="seq_valine">วาลีน</string>
+    <string name="seq_stop">หยุด</string>
+    <string name="seq_dna">ลำดับ DNA</string>
+    <string name="seq_rna">ลำดับ RNA</string>
+    <string name="seq_protein">ลำดับโปรตีน</string>
+    <string name="seq_gc">สัดส่วน GC %1$d เปอร์เซ็นต์</string>
+    <string name="seq_codon">โคดอน %1$d</string>
+    <string name="seq_base">เบส %1$d, %2$s</string>
+    <string name="seq_residue">เรซิดิว %1$d</string>
+    <string name="seq_end">จบลำดับ</string>
+    <string name="seq_start">เริ่มลำดับ</string>
+    <string name="seq_end_of_codon">จบโคดอน</string>
+    <string name="seq_start_of_codon">เริ่มโคดอน</string>
+    <plurals name="seq_bases">
+        <item quantity="other">%d เบส</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="other">%d โคดอน</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="other">%d เรซิดิว</item>
+    </plurals>
+    <string name="chart_bar">แผนภูมิแท่ง</string>
+    <string name="chart_line">แผนภูมิเส้น</string>
+    <string name="chart_pie">แผนภูมิวงกลม</string>
+    <string name="chart_scatter">แผนภาพการกระจาย</string>
+    <string name="chart_chart">แผนภูมิ</string>
+    <string name="chart_unnamed_series">ชุดข้อมูล</string>
+    <string name="chart_largest">มากที่สุด %1$s, %2$d เปอร์เซ็นต์</string>
+    <string name="chart_lowest">ต่ำสุด %1$s, %2$s</string>
+    <string name="chart_highest">สูงสุด %1$s, %2$s</string>
+    <string name="chart_trend_rising">เพิ่มขึ้น</string>
+    <string name="chart_trend_falling">ลดลง</string>
+    <string name="chart_trend_flat">ไม่มีแนวโน้มชัดเจน</string>
+    <string name="chart_percent">%1$d เปอร์เซ็นต์</string>
+    <string name="chart_up">ขึ้น %1$s</string>
+    <string name="chart_down">ลง %1$s</string>
+    <string name="chart_end">จบชุดข้อมูล</string>
+    <string name="chart_start">เริ่มชุดข้อมูล</string>
+    <string name="chart_one_series">มีชุดข้อมูลเดียว</string>
+    <string name="chart_last_series">ชุดข้อมูลสุดท้าย</string>
+    <string name="chart_first_series">ชุดข้อมูลแรก</string>
+    <string name="chart_series">ชุดข้อมูล %1$d จาก %2$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="other">%d ชุดข้อมูล</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="other">%d แท่ง</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="other">%d ส่วน</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="other">%d จุด</item>
+    </plurals>
+    <string name="chart_point_of">จุด %1$d จาก %2$d</string>
 </resources>

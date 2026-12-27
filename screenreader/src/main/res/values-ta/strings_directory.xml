@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">வரிசைப்படுத்து</string>
+    <string name="directory_sort_name">பெயர், A முதல் Z வரை</string>
+    <string name="directory_sort_name_descending">பெயர், Z முதல் A வரை</string>
+    <string name="directory_sort_added">புதிதாகச் சேர்க்கப்பட்டவை</string>
+    <string name="directory_sort_updated">சமீபத்தில் புதுப்பிக்கப்பட்டவை</string>
+    <string name="directory_sort_rating">அதிக மதிப்பீடு பெற்றவை</string>
+    <string name="directory_sort_downloads">அதிகம் பதிவிறக்கப்பட்டவை</string>
+    <string name="directory_category">வகை</string>
+    <string name="directory_category_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> இன் வகை</string>
+    <string name="directory_category_all">அனைத்து வகைகளும்</string>
+    <string name="directory_category_none">வகை இல்லை</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> உருப்படி</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> உருப்படிகள்</item>
+    </plurals>
+    <string name="directory_category_value">வகை: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">வகையைத் தேர்ந்தெடு</string>
+    <string name="directory_no_categories">வகைகள் இல்லை</string>
+    <string name="directory_error_category">இந்த வகை இத்தகைய உருப்படிகளுக்குக் கிடைக்காது.</string>
+</resources>

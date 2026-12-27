@@ -20,4 +20,5 @@
     <string name="update_ready_title">SandFly ዝማኔ ወርዷል</string>
     <string name="update_ready_text">ለመጫን መታ ያድርጉ።</string>
     <string name="update_download_failed">ዝመናውን ማውረድ አልተቻለም</string>
+    <string name="title_pref_auto_install_updates">ዝማኔዎችን በራስ-ሰር ጫን</string>
 </resources>

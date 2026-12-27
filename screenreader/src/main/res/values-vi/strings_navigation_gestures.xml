@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Tiêu đề 5 tiếp theo</string>
   <string name="shortcut_previous_heading_6">Tiêu đề 6 trước</string>
   <string name="shortcut_next_heading_6">Tiêu đề 6 tiếp theo</string>
+    <string name="shortcut_text_start">Đầu văn bản</string>
+    <string name="shortcut_text_end">Cuối văn bản</string>
 </resources>

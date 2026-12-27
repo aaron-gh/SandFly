@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">下一個標題 5</string>
   <string name="shortcut_previous_heading_6">上一個標題 6</string>
   <string name="shortcut_next_heading_6">下一個標題 6</string>
+    <string name="shortcut_text_start">文字開頭</string>
+    <string name="shortcut_text_end">文字結尾</string>
 </resources>

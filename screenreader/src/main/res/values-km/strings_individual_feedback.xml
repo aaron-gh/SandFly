@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">បានបង្ហាញអេក្រង់</string>
     <string name="individual_sound_full_charge">សាកថ្មពេញ</string>
     <string name="individual_sound_emoji">សញ្ញាអារម្មណ៍</string>
+    <string name="individual_sound_unlock">ដោះសោ</string>
+    <string name="individual_vibration_braille_space_or_cursor">ក្ដារចុចអក្សរស្ទាប៖ ដកឃ្លា ឬផ្លាស់ទីទស្សន៍ទ្រនិច</string>
+    <string name="individual_vibration_braille_delete">ក្ដារចុចអក្សរស្ទាប៖ លុបតួអក្សរ</string>
 </resources>

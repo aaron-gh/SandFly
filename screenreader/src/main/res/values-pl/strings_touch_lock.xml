@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Brak reakcji</string>
     <string name="value_locked_touch_sound">Dźwięk</string>
     <string name="value_locked_touch_vibration">Wibracja</string>
+    <string name="value_lock_touch_proximity_in_call">Gdy czujnik zbliżeniowy jest zasłonięty podczas połączenia</string>
 </resources>

@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">घासणे</string>
     <string name="gesture_trainer_try_gesture">जेश्चर करून पहा</string>
     <string name="gesture_trainer_advice_tap_hold">शेवटच्या टॅपवर बोटे खूप लवकर उचलली जातात. <xliff:g id="setting">%1$s</xliff:g> कमी केल्यास कमी वेळ धरणे स्वीकारले जाते.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">बोटांनी स्क्रीनच्या दोन्ही अर्ध्या भागांत टॅप केले.</string>
+    <string name="gesture_trainer_group_hold_zones">अर्ध्या किंवा चतुर्थांश भागात धरून ठेवा, नंतर जेश्चर</string>
+    <string name="gesture_trainer_zone_top_half">वरच्या अर्ध्या भागात</string>
+    <string name="gesture_trainer_zone_bottom_half">खालच्या अर्ध्या भागात</string>
+    <string name="gesture_trainer_zone_left_half">डाव्या अर्ध्या भागात</string>
+    <string name="gesture_trainer_zone_right_half">उजव्या अर्ध्या भागात</string>
+    <string name="gesture_trainer_zone_top_left_quarter">वरच्या डाव्या चतुर्थांशात</string>
+    <string name="gesture_trainer_zone_top_right_quarter">वरच्या उजव्या चतुर्थांशात</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">खालच्या डाव्या चतुर्थांशात</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">खालच्या उजव्या चतुर्थांशात</string>
+    <string name="gesture_trainer_how_hold_start">काठांपासून दूर, स्क्रीनवर एक बोट धरून ठेवा आणि ते स्थिर ठेवा. किमान <xliff:g id="ms">%1$d</xliff:g> ms नंतर, ते खाली असताना, उर्वरित जेश्चर इतर बोटांनी करा.</string>
+    <string name="gesture_trainer_how_hold_start_zone">स्क्रीनच्या <xliff:g id="zone">%1$s</xliff:g>, काठांपासून दूर, एक बोट धरून ठेवा आणि ते स्थिर ठेवा. किमान <xliff:g id="ms">%2$d</xliff:g> ms नंतर, ते खाली असताना, उर्वरित जेश्चर इतर बोटांनी करा.</string>
+    <string name="gesture_trainer_how_hold_end">धरलेले बोट शेवटी उचला.</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g> सरळ रेषेत किमान <xliff:g id="mm">%3$d</xliff:g> मिमी <xliff:g id="direction">%2$s</xliff:g> सरकवा, नंतर उचला.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g> सुमारे 2 सेमी <xliff:g id="first">%2$s</xliff:g> सरकवा, नंतर न उचलता सरळ सुमारे 2 सेमी <xliff:g id="second">%3$s</xliff:g> परत या, आणि उचला.</string>
+    <string name="gesture_trainer_how_hold_edge">एक बोट <xliff:g id="edge">%1$s</xliff:g>, काठापासून जास्तीत जास्त <xliff:g id="edge_width">%2$d</xliff:g> मिमी अंतरावर ठेवा आणि स्क्रीनमध्ये किमान <xliff:g id="mm">%4$d</xliff:g> मिमी <xliff:g id="direction">%3$s</xliff:g> सरकवा, नंतर उचला.</string>
+    <string name="gesture_trainer_how_hold_along">एक बोट <xliff:g id="edge">%1$s</xliff:g>, काठापासून जास्तीत जास्त <xliff:g id="edge_width">%2$d</xliff:g> मिमी अंतरावर ठेवा आणि काठाच्या बाजूने किमान <xliff:g id="mm">%4$d</xliff:g> मिमी <xliff:g id="direction">%3$s</xliff:g> सरकवा, नंतर उचला.</string>
+    <string name="gesture_trainer_how_hold_corner">एका बोटाने स्क्रीनच्या <xliff:g id="corner">%2$s</xliff:g> कोपऱ्यात, दोन्ही काठांपासून <xliff:g id="size">%3$d</xliff:g> मिमी पेक्षा जास्त अंतरावर नाही, <xliff:g id="taps">%1$s</xliff:g> टॅप करा आणि पटकन उचला.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">इतर बोटे धरलेल्या बोटानंतर <xliff:g id="ms">%1$d</xliff:g> ms नी स्क्रीनवर आली, आणि धरलेले बोट आधी किमान <xliff:g id="limit">%2$d</xliff:g> ms खाली असणे आवश्यक आहे.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">पहिले बोट खाली ठेवा आणि इतर बोटांनी स्क्रीनला स्पर्श करण्यापूर्वी थोडा वेळ थांबा.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">इतर बोटांनी जेश्चर पूर्ण करण्यापूर्वी धरलेले बोट उचलले गेले.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">इतर बोटांनी संपूर्ण जेश्चर करून ती उचलेपर्यंत पहिले बोट स्क्रीनवर ठेवा.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">धरलेल्या बोटाव्यतिरिक्त बोटे: <xliff:g id="wanted">%2$d</xliff:g> ऐवजी <xliff:g id="fingers">%1$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">धरलेले बोट <xliff:g id="zone">%1$s</xliff:g> होते, आणि या सरावात ते <xliff:g id="wanted">%2$s</xliff:g> धरले जाते.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">धरलेले बोट स्क्रीनच्या मध्यापासून दूर, सरावात सांगितलेल्या अर्ध्या किंवा चतुर्थांश भागाच्या चांगले आत ठेवा.</string>
+    <string name="gesture_trainer_measure_hold_first">धरलेले बोट इतरांच्या <xliff:g id="ms">%1$d</xliff:g> ms आधी खाली</string>
 </resources>

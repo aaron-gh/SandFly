@@ -315,7 +315,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Altyazılar mevcut olduğunda bu mesajı her zaman göster</string>
   <string name="bd_usb_connect_dialog_title">Braille ekran, USB\'ye bağlandı</string>
   <string name="bd_usb_connect_dialog_message">Braille ekranınız %s cihazınızın pil gücü ile şarj oluyor.\n\nBluetooth\'a geçmeniz gerekiyorsa USB\'nizin veya USB çoğaltıcınızın bağlantısını kesin ve SandFly ayarları &gt; Braille ekran bölümüne gidin.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">%s pil düzeyi düşük</string>
   <string name="bd_battery_low_dialog_message">Braille ekranınız %s cihazınızın pil gücü ile şarj oluyor.\n\nPilden tasarruf etmek için:\n\n
     1. Braille ekran ayarlarına gidin\n
@@ -345,4 +346,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Ekranda Braille çıkışı kapalı</string>
     <string name="pref_secondary_output_code_title">İkincil Braille tablosu</string>
     <string name="pref_secondary_output_code_none">Yok</string>
+    <string name="bd_preference_key_learning_mode_title">Braille ekran komutları alıştırması</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Braille ekranınızda kullanılabilen komutları öğrenin</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Komutları öğrenmek için bir Braille ekran bağlayın</string>
+    <string name="bd_learning_mode_instructions">İşlevini öğrenmek için Braille ekranda bir tuşa basın. Çıkmak için Control ile W tuşuna veya Escape tuşuna basın.</string>
+    <string name="bd_learning_mode_outro_message">Öğrenme modu durduruluyor</string>
+    <string name="bd_learning_mode_no_display_found">Ekran bulunamadı, öğrenme modu durduruluyor. Braille ekranı bağlayın ve öğrenme modunu yeniden başlatın.</string>
+    <string name="display_access_channel">Braille ekranı kullanan uygulamalar</string>
+    <string name="display_access_ask_title"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> Braille ekranınızı kullanabilsin mi?</string>
+    <string name="display_access_ask_text">Siz izin verene kadar ekranı SandFly kullanır.</string>
+    <string name="display_access_warning"><xliff:g id="app" example="LinDeck">%1$s</xliff:g> Braille ekranı kullanırken, yazdıklarınız dahil ekranda basılan her tuşu alır ve hücrelerde kendi seçtiğini gösterir. Bu sırada SandFly ekranı kullanmaz. Yalnızca güvendiğiniz uygulamalara izin verin.</string>
+    <string name="display_access_allow">İzin ver</string>
+    <string name="display_access_deny">İzin verme</string>
+    <string name="display_access_apps_title">Braille ekranı kullanan uygulamalar</string>
+    <string name="display_access_apps_summary">İzin verdiğiniz uygulamalar Braille ekranı kendi BRLTTY\'leriyle kullanabilir. Bir uygulama ekranı kullanırken SandFly ekranı kullanmaz ve uygulama ekranda basılan her tuşu alır.</string>
+    <string name="display_access_apps_none">Braille ekranı kullanabilen uygulama yok.</string>
+    <string name="pref_bd_math_code_title">Matematik Braille kodu</string>
+    <string name="pref_bd_latex_as_math_title">LaTeX\'i matematik olarak göster</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB teknik</string>
+    <string name="pref_bd_following_items_title">Çok satırlı ekranlarda sonraki öğeleri göster</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad grafik alanı</string>
+    <string name="pref_bd_graphic_area_text_title">Metin</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Odaktaki öğenin resmi</string>
 </resources>

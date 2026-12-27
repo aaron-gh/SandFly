@@ -54,6 +54,14 @@
   <string name="value_pager_page">Páxina</string>
   <string name="value_progress_bar">Barra de progreso</string>
   <string name="value_webview">Vista web</string>
+  <string name="value_main_content">Principal</string>
+  <string name="value_navigation">Navegación</string>
+  <string name="value_search">Busca</string>
+  <string name="value_form">Formulario</string>
+  <string name="value_banner">Báner</string>
+  <string name="value_content_information">Información do contido</string>
+  <string name="value_complementary">Complementario</string>
+  <string name="value_article">Artigo</string>
   <string name="value_password">contrasinal</string>
   <string name="value_sliding_drawer_opened">Panel desprazable aberto</string>
   <string name="value_options_menu_open">Opcións</string>

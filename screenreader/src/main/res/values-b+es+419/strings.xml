@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="sandfly_service_description">Si SandFly está activado, escucharás descripciones por voz para que puedas usar el dispositivo sin mirar la pantalla. Puede resultar útil para personas ciegas o con visión reducida.\n\nPara navegar usando SandFly, haz lo siguiente:\n• Desliza el dedo hacia la derecha o hacia la izquierda para moverte por los elementos.\n• Presiona dos veces un elemento para activarlo.\n• Arrastra dos dedos para desplazarte.\n\nPara desactivar SandFly, sigue estos pasos:\n• Presiona el interruptor hasta que veas un contorno. Presiona el interruptor dos veces.\n• En el mensaje de confirmación, presiona Aceptar. A continuación, presiona Aceptar dos veces.</string>
-  <string name="sandfly_service_html_description"><![CDATA[Si activas SandFly, escucharás descripciones por voz que te ayudarán a usar el dispositivo sin mirar la pantalla. Esta función se diseñó para situaciones en las que no se pueda ver la pantalla o personas con dificultades para ello.<br><br><b>Cómo usar SandFly</b><br>• Desliza el dedo hacia la derecha o izquierda para moverte por los elementos.<br>• Presiona dos veces un elemento para activarlo.<br>• Arrastra 2 dedos para desplazarte.<br><b>Cómo desactivar SandFly</b><br>1. En Configuración, presiona <b>Usar SandFly</b>. Se mostrará un contorno. Presiónalo dos veces.<br>2. En el mensaje de confirmación, presiona <b>Detener</b>. Se mostrará un contorno. Presiónalo dos veces.]]></string>
+  <string name="sandfly_service_html_description_older"><![CDATA[Si activas SandFly, escucharás descripciones por voz que te ayudarán a usar el dispositivo sin mirar la pantalla. Esta función se diseñó para situaciones en las que no se pueda ver la pantalla o personas con dificultades para ello.<br><br><b>Cómo usar SandFly</b><br>• Desliza el dedo hacia la derecha o izquierda para moverte por los elementos.<br>• Presiona dos veces un elemento para activarlo.<br>• Arrastra 2 dedos para desplazarte.<br><b>Cómo desactivar SandFly</b><br>1. En Configuración, presiona <b>Usar SandFly</b>. Se mostrará un contorno. Presiónalo dos veces.<br>2. En el mensaje de confirmación, presiona <b>Detener</b>. Se mostrará un contorno. Presiónalo dos veces.]]></string>
+  <string name="sandfly_service_html_description_v33"><![CDATA[<b>Cómo usar SandFly</b><br>• Desliza a la derecha o la izquierda para moverte entre elementos.<br>• Presiona dos veces para activar un elemento.<br>• Arrastra 2 dedos para desplazarte.<br><br><b>Cómo desactivar SandFly</b><br>1. En Configuración, presiona <b>Usar SandFly</b>. Se mostrará un contorno. Presiónalo dos veces.<br>2. En el mensaje de confirmación, presiona <b>Detener</b>. Se mostrará un contorno. Presiónalo dos veces.]]></string>
   <string name="sandfly_service_summary">Usa un lector de pantalla para escuchar los elementos en voz alta</string>
   <string name="sandfly_preferences_title">Configuración de SandFly</string>
   <string name="tts_preferences_title">Texto a voz</string>
@@ -906,7 +907,7 @@
   <string name="announcing_text_formatting_tail">Si quieres cambiar la forma en que se anuncia el texto con formato, puedes ir a %1$s.</string>
   <string name="text_formatting_options_settings_path">Configuración de SandFly &gt; Verbosidad &gt; Opciones de formato de texto</string>
   <string name="text_formatting_options_settings_path_tts">Configuración de SandFly, luego, Verbosidad y, por último, Opciones de formato de texto</string>
-  <string name="announcing_text_formatiing_sample">Este texto está en &lt;b&gt;negrita&lt;/b&gt;, cual una voz firme y segura,
+  <string name="announcing_text_formatiing_sample_light">Este texto está en &lt;b&gt;negrita&lt;/b&gt;, cual una voz firme y segura,
 &lt;br&gt;mientras que este está &lt;u&gt;subrayado&lt;/u&gt;, como imitando un eco lejano.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Las rosas son rojas&lt;/span&gt;, todo un clásico.
 &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;Las violetas son azules&lt;/span&gt;, un tono tierno y encantador.
@@ -916,6 +917,7 @@
 &lt;br&gt;
 &lt;br&gt;Los colores pueden ser llamativos,
 &lt;br&gt;desde el &lt;font color=\"#db372d\"&gt;rojo ardiente&lt;/font&gt; de una llama hasta el &lt;font color=\"#128937\"&gt;verde intenso&lt;/font&gt; de un frondoso prado.</string>
+  <string name="announcing_text_formatiing_sample_dark"><![CDATA[Este texto está en <b>negrita</b>, un grito decidido, <br>Este está <u>subrayado</u>, un susurro al oído.<br> <br><span style="background-color:#b22222;">Las rosas son rojas</span>, un clásico sin duda, <br><span style="background-color:#0000cd;">Las violetas son azules</span>, de una suave hermosura. <br> <br>Algunos son <small>pequeños</small>, como secretos escondidos, <br>Otros son <big>enormes</big>, ocupan todo el sitio. <br> <br>Los colores salpican una imagen vibrante, <br>Del <font color="#f08080">rojo ardiente</font> al <font color="#80da88">verde frondoso</font> que se mece suavemente.]]></string>
   <string name="update_welcome_sandfly_16.2">Esta actualización de SandFly introduce un nuevo \"Mapa de teclas mejorado\" para teclados físicos, compatibilidad con anuncios de formato de texto, un nuevo diseño de configuración y otras mejoras para facilitar el uso de SandFly.\n\nObtendrás más información sobre estos cambios en las siguientes pantallas.\n\nPuedes consultar esta información más adelante en la configuración de SandFly &gt; Nuevas funciones de SandFly.</string>
   <string name="update_welcome_sandfly_16.2_tts">Esta actualización de SandFly introduce un nuevo \"Mapa de teclas mejorado\" para teclados físicos, compatibilidad con anuncios de formato de texto, un nuevo diseño de configuración y otras mejoras para facilitar el uso de SandFly.\n\nObtendrás más información sobre estos cambios en las siguientes pantallas.\n\nPuedes consultar esta información más adelante en la configuración de SandFly y, luego, Nuevas funciones de SandFly.</string>
   <string name="new_settings_layout_title">Nuevo diseño de la configuración</string>
@@ -2178,6 +2180,7 @@
     <string name="title_pref_screen_on_notification_count">Número de notificaciones</string>
     <plurals name="template_screen_on_notification_count">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> notificación</item>
+        <item quantity="many"><xliff:g id="count" example="1">%d</xliff:g> notificaciones</item>
         <item quantity="other"><xliff:g id="count" example="1">%d</xliff:g> notificaciones</item>
     </plurals>
     <string name="title_pref_phonetic_letters_review">Deletrear con ejemplos al revisar</string>
@@ -2281,6 +2284,7 @@
     <string name="word_selection_list_cut_off">Lista recortada a <xliff:g id="count" example="1000">%1$d</xliff:g> elementos</string>
     <plurals name="word_selection_copied">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> elemento copiado</item>
+        <item quantity="many"><xliff:g id="count" example="1">%1$d</xliff:g> elementos copiados</item>
         <item quantity="other"><xliff:g id="count" example="1">%1$d</xliff:g> elementos copiados</item>
     </plurals>
     <string name="title_share_focused_image">Compartir imagen del elemento enfocado</string>
@@ -3698,6 +3702,7 @@
     <string name="shortcut_title_app_tiles">Mosaicos de aplicaciones</string>
     <string name="shortcut_title_system_tiles">Mosaicos del sistema</string>
     <string name="app_shortcut_needs_shizuku">El acceso directo de app requiere Shizuku iniciado mediante adb o depuración inalámbrica</string>
+    <string name="accessibility_shortcut_needs_shizuku">%1$s requiere Shizuku iniciado mediante adb o depuración inalámbrica</string>
     <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g> usa nombres obsoletos de la API de SandFly</string>
     <string name="deprecated_api_replace">Reemplaza <xliff:g id="deprecated_name" example="fyi.quin.backtalk.action.SPEAK">%1$s</xliff:g> por <xliff:g id="name" example="io.github.aaron_gh.sandfly.action.SPEAK">%2$s</xliff:g>.</string>
   <string name="title_pref_text_recognition_script">Sistema de escritura para reconocimiento de texto</string>
@@ -4311,6 +4316,7 @@
     <string name="directory_error_removed">SandFly retiró este elemento del directorio.</string>
     <string name="directory_error_version">La versión debe ser posterior a <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
     <string name="directory_error_duplicate">Igual que <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> del directorio.</string>
+    <string name="directory_error_rights">No se subió. Las subidas deben cumplir las condiciones de subida: debes ser propietario de cada archivo de una subida, y esta contiene archivos que no son tuyos. Se agregó una advertencia a esta cuenta.</string>
     <string name="directory_error_large">El archivo es demasiado grande.</string>
     <string name="directory_error_invalid">No se puede subir: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
     <string name="directory_search">Buscar</string>
@@ -4420,4 +4426,5 @@
     <string name="shortcut_return_from_marker">Volver desde el marcador</string>
     <string name="place_marker_no_return_position">No hay ninguna posición a la que volver en esta pantalla</string>
     <string name="place_marker_return_position_not_found">No se encontró la posición a la que volver</string>
+  <string name="sandfly_service_intro">SandFly brinda descripciones por voz para que puedas usar el dispositivo sin mirar la pantalla. Puede resultar útil para personas que no logran ver la pantalla.</string>
 </resources>

@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Следећи наслов 5. реда</string>
   <string name="shortcut_previous_heading_6">Претходни наслов 6. реда</string>
   <string name="shortcut_next_heading_6">Следећи наслов 6. реда</string>
+    <string name="shortcut_text_start">Почетак текста</string>
+    <string name="shortcut_text_end">Крај текста</string>
 </resources>

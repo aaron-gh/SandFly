@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">מיון לפי</string>
+    <string name="directory_sort_name">שם, א׳ עד ת׳</string>
+    <string name="directory_sort_name_descending">שם, ת׳ עד א׳</string>
+    <string name="directory_sort_added">הנוספים לאחרונה</string>
+    <string name="directory_sort_updated">העדכניים ביותר</string>
+    <string name="directory_sort_rating">הדירוג הגבוה ביותר</string>
+    <string name="directory_sort_downloads">ההורדות הרבות ביותר</string>
+    <string name="directory_category">קטגוריה</string>
+    <string name="directory_category_of">הקטגוריה של <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_category_all">כל הקטגוריות</string>
+    <string name="directory_category_none">ללא קטגוריה</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> פריט</item>
+        <item quantity="two"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> פריטים</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> פריטים</item>
+    </plurals>
+    <string name="directory_category_value">קטגוריה: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">בחירת קטגוריה</string>
+    <string name="directory_no_categories">אין קטגוריות</string>
+    <string name="directory_error_category">הקטגוריה הזו לא זמינה לסוג הפריט הזה.</string>
+</resources>

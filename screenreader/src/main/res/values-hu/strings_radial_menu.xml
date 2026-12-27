@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Mégse</string>
     <string name="radial_menu_closed">Menü bezárva</string>
     <string name="hint_radial_menu">Érintse meg a képernyő közepét, csúsztassa az ujját egy elem felé, majd emelje fel a kiválasztáshoz. A bezáráshoz emelje fel a közepén.</string>
+    <string name="hint_radial_menu_at_touch">Érintse meg a képernyőt ott, ahol a menü megnyílt, csúsztassa az ujját egy elem felé, majd emelje fel a kiválasztáshoz. A bezáráshoz emelje fel középen.</string>
 </resources>

@@ -13,24 +13,28 @@ De groep **Items** bepaalt wat SandFly over elk item zegt:
 - **Gebruikstips uitspreken**: zegt, na het beschrijven van een item, hoe je het gebruikt, zoals "Dubbeltik om te activeren". Standaard aan.
 - **Elementtype uitspreken**: zegt het type van een item, zoals "Knop" of "Keuzevakje". Standaard aan.
 - **Itemtype uitspreken zonder pauze**: voegt de naam en het type van een item samen met een spatie in plaats van een pauze. Standaard uit.
-- **Acties beschikbaar**: voor een item met acties van de app, zoals Beantwoorden bij een chatbericht: **Geluid afspelen bij focus**, de standaardwaarde, **Geluid afspelen na spraak**, **Uitspreken** of **Uit**. **Uitspreken** zegt "Acties beschikbaar" na het item, zonder het geluid. Werkt met **Gebruikstips uitspreken** aan of uit; met gebruikstips aan geeft de tip dan alleen het gebaar dat de acties toont, zoals "Gebruik tik met 2 vingers om acties te bekijken". Zie [](#sound-actions-available).
+- **Uit te spreken elementtypen**: de typen die **Elementtype uitspreken** zegt, zoals **Knop**, **Link**, **Kop** en **Tabblad**. Het type van een item waarvan het type niet is aangevinkt, wordt niet uitgesproken; de naam, status en gebruikstip wel. **Andere typen** is voor typen die apps aan items geven en die niet in de lijst staan. Standaard zijn alle typen aangevinkt. Beschikbaar terwijl **Elementtype uitspreken** aan staat.
+- **Acties beschikbaar**: voor een item met acties van de app, zoals Beantwoorden bij een chatbericht: **Geluid afspelen bij focus**, de standaardwaarde, **Geluid afspelen na spraak**, **Uitspreken** of **Uit**. **Uitspreken** zegt "Acties beschikbaar" na het item, zonder het geluid. Met **Geluid afspelen bij focus** of **Geluid afspelen na spraak** wordt "Acties beschikbaar" ook uitgesproken als het geluid niet wordt afgespeeld: met **Geluidsfeedback** uit, met het geluid uitgezet in **Afzonderlijke geluiden en trillingen**, of als het geluidsthema er geen bestand voor heeft. Dit werkt met **Gebruikstips uitspreken** aan of uit; met gebruikstips aan geeft de tip dan alleen het gebaar dat de acties toont, zoals "Gebruik tik met 2 vingers om acties te bekijken". Zie [](#sound-actions-available).
+- **Invoegpunt uitspreken**: zegt waar de cursor staat wanneer een tekstveld invoerfocus krijgt of wordt geactiveerd: "Invoegpunt aan begin", "Invoegpunt aan einde" of "Invoegpunt vóór" het volgende woord of teken. In een wachtwoordveld wordt in plaats daarvan het tekennummer gezegd, zoals "Invoegpunt bij teken 3 van 8". Standaard uit.
 - **Lijstinformatie uitspreken**: zegt lijstposities en lijstdetails. Standaard aan.
 - **Raster- en tabelinformatie uitspreken**: zegt rijen en kolommen in rasters, tabellen en pagineringen die in rijen en kolommen zijn ingedeeld, zoals een map op een startscherm. Standaard aan. De instellingen van **Tabellen** gelden alleen terwijl dit aan staat. Zie [](#verbosity-tables).
-- **Volgorde van itemgegevens**: de volgorde van de naam, het type en de status van een item. Zie [](#verbosity-item-order).
+- **Volgorde van itemgegevens**: de volgorde van de naam, de beschrijving, het type en de status van een item. Zie [](#verbosity-item-order).
 - **Element-ID's voorlezen**: zegt de ID van knoppen zonder label. Standaard uit.
 
 #### Verander de volgorde van itemgegevens {#verbosity-item-order}
 
-**Uitgebreidheidsniveau** > **Volgorde van itemgegevens** toont **Status**, **Naam** en **Type** in de volgorde waarin SandFly ze uitspreekt. De standaardwaarde is **Status, naam, type**.
+**Uitgebreidheidsniveau** > **Volgorde van itemgegevens** toont **Status**, **Naam**, **Beschrijving** en **Type** in de volgorde waarin SandFly ze uitspreekt. De standaardwaarde is **Status, naam, beschrijving, type**.
 
 Om een detail te verplaatsen, doe je een van de volgende dingen:
 
 - Tik op het detail en houd vast, en sleep het omhoog of omlaag. Met SandFly aan, dubbeltik je op het detail en houd je vast, en sleep je het.
-- Gebruik de acties **Omhoog verplaatsen** en **Omlaag verplaatsen** van het detail.
+- Gebruik de acties **Omhoog verplaatsen**, **Omlaag verplaatsen**, **Naar boven verplaatsen**, **Naar onder verplaatsen** en **Verplaatsen vóór…** van het detail. **Verplaatsen vóór…** vermeldt de andere details en verplaatst het detail direct vóór het detail dat je kiest.
 
 SandFly kondigt de positie van het detail aan terwijl je het oppakt, verplaatst en neerzet.
 
 De volgorde geldt ook voor rijen waarvan het keuzevakje of de schakelaar geen eigen tekst heeft, die SandFly als één bedieningselement voorleest met de tekst van de rij als naam, en voor knoppen en tabbladen waarvan het label een los item erbinnen is.
+
+**Beschrijving** is de tekst van zo'n rij, knop of tabblad na de eerste tekst, zoals de samenvatting onder de titel van een instellingenrij; de eerste tekst is de naam. Met **Naam, status, beschrijving, type** wordt een instellingenschakelaar bijvoorbeeld voorgelezen als de titel, de status, de samenvatting en dan "schakelaar". Andere items, en items op webpagina's, worden voorgelezen met de beschrijving als deel van de naam.
 
 ### Tekst en symbolen {#verbosity-text}
 
@@ -38,9 +42,10 @@ De groep **Tekst en symbolen** bepaalt hoe tekst, interpunctie, hoofdletters en 
 
 - **Interpunctie en symbolen uitspreken**: **Alle** zegt elk leesteken en symbool. **De meeste** zegt de meeste symbolen, zoals & en @, maar laat gewone interpunctie, zoals komma's en apostroffen, aan de spraakengine over. **Sommige**, de standaardwaarde, laat interpunctie en symbolen aan de spraakengine over. **Geen** laat interpunctie en symbolen weg uit spraak, behalve een teken dat los wordt voorgelezen, zoals bij het verplaatsen per teken. Apostroffen en koppeltekens binnen woorden, scheidingstekens binnen getallen en interpunctie die een woord afsluit, worden aan de spraakengine overgelaten. **Meer informatie**, in de lijst, opent een webpagina over interpunctieniveaus.
 - **Symbolen uitspreken die de betekenis veranderen**, getoond terwijl **Interpunctie en symbolen uitspreken** op **Geen** staat: laat deze aan de spraakengine over: een plus- of minteken direct voor een getal, graden-, procent-, promille- en valutatekens, en + − × ÷ = < > tussen getallen. Standaard uit.
-- **Hoofdletters**: wat SandFly doet bij een hoofdletter: **Niets doen**, **Zeg 'hoofdletter'**, de standaardwaarde, **Toonhoogte wijzigen**, of **Geluid afspelen**. Met een andere keuze dan **Zeg 'hoofdletter'** stuurt SandFly een losse hoofdletter als kleine letter naar de spraakengine.
-- **Emoji**, **Tel herhaalde emoji** en **‘Emoji’ uitspreken na emojinamen**: zie [](#verbosity-emoji).
-- **Aantal herhaalde symbolen**: zegt hoe vaak een symbool zich herhaalt wanneer dit 4 keer of vaker gebeurt. Standaard aan.
+- **LaTeX als wiskunde voorlezen**: leest LaTeX in tekst voor als wiskunde, zoals `$x^2$` als "x kwadraat". Standaard aan. Zie [](#reading-math).
+- **Hoofdletters**: wat SandFly doet bij een hoofdletter: **Niets doen**, **Zeg 'hoofdletter'**, de standaardwaarde, **Toonhoogte wijzigen**, of **Geluid afspelen**. Met een andere keuze dan **Zeg 'hoofdletter'** stuurt SandFly een losse hoofdletter als kleine letter naar de spraakengine. **Laatst uitgesproken woordgroep spellen** geeft de toonhoogte of het geluid aan elke hoofdletter die het spelt, en niet aan de andere letters.
+- **Emoji**, **Tel herhaalde emoji** en **Na emojinamen**: zie [](#verbosity-emoji).
+- **Aantal herhaalde symbolen**: hoe vaak een symbool zich moet herhalen voordat SandFly het aantal zegt in plaats van elk symbool: **Uit**, **2 of meer**, **3 of meer**, **4 of meer**, de standaardwaarde, of **5 of meer**.
 - **Tekstopmaak voorlezen** en **Opties voor tekstopmaak**: zie [](#verbosity-text-formatting).
 
 De leesinstelling **Interpunctie en symbolen uitspreken** en de sneltoets **Interpunctieniveau doorlopen** veranderen het interpunctieniveau. Om symbolen te vervangen door je eigen woorden, gebruik je **Spraak** > **Symbolenwoordenboek**. Zie [](#speech-symbol-dictionary).
@@ -50,7 +55,7 @@ De leesinstelling **Interpunctie en symbolen uitspreken** en de sneltoets **Inte
 Sommige spraakengines lezen emoji slecht voor, gebruiken eigen namen, of lezen ze niet voor. **Uitgebreidheidsniveau** > **Emoji** bepaalt hoe SandFly ze uitspreekt:
 
 - **Gelezen door spraakengine**: de standaardwaarde. De spraakengine krijgt de emoji zoals ze zijn.
-- **Voorgelezen door SandFly**: vervangt elke emoji door zijn naam uit de Unicode CLDR, in de taal waarin de tekst wordt gesproken. Een huidskleur, een familie, een vlag of een keycap is één emoji met één naam. Emoji waarvoor SandFly geen naam heeft, worden aan de spraakengine overgelaten, en emoji zonder naam in de taal worden in het Engels uitgesproken.
+- **Voorgelezen door SandFly**: vervangt elke emoji door zijn naam uit de Unicode CLDR, in de taal waarin de tekst wordt gesproken: de taal die de app markeert, die SandFly herkent of die je in SandFly kiest, als de spraakengine een stem voor die taal heeft; anders de taal van de spraakengine. Een huidskleur, een familie, een vlag of een keycap is één emoji met één naam. Emoji waarvoor SandFly geen naam heeft, worden aan de spraakengine overgelaten, en emoji zonder naam in de taal worden in het Engels uitgesproken.
 - **Geen**: laat emoji weg, behalve in tekst die alleen uit emoji bestaat, zoals een reactieknop, die nog wel wordt benoemd.
 
 Nog twee instellingen zijn afhankelijk van **Emoji**:
@@ -81,24 +86,39 @@ De leesinstelling en opdracht **Tekstopmaak voorlezen** zetten de instelling aan
 De groep **Tabellen** geldt alleen terwijl **Raster- en tabelinformatie uitspreken** aan staat:
 
 - **Rij- en kolomnummers uitspreken**: zegt rij- en kolomnummers voor tabelcellen. Standaard aan. Zet dit uit om alleen benoemde koppen te horen.
-- **Kolomkoppen voorlezen**: **Na celgegevens**, de standaardwaarde, zegt de inhoud van een cel, daarna de rij- en kolomkoppen of -nummers. **Vóór celgegevens** zegt de koppen of nummers eerst, met "Kolomkop" of "Rijkop" voor een kopcel. Dit geldt ook voor rasters, zoals bij tabellen, dus een item in een rasters met foto's zegt eerst zijn rij en kolom. **Niet voorlezen** laat kolomkoppen weg, en zegt kolomnummers alleen terwijl **Rij- en kolomnummers uitspreken** aan staat.
+- **Kolomkoppen voorlezen**: **Na celgegevens**, de standaardwaarde, zegt de inhoud van een cel, daarna de rij- en kolomkoppen of -nummers. **Vóór celgegevens** zegt de koppen of nummers eerst, met "Kolomkop" of "Kop van rij" voor een kopcel. Dit geldt ook voor rasters, zoals bij tabellen, dus een item in een raster met foto's zegt eerst zijn rij en kolom. **Niet voorlezen** laat kolomkoppen weg, en zegt kolomnummers alleen terwijl **Rij- en kolomnummers uitspreken** aan staat.
 
 ### Aankondigingen {#verbosity-announcements}
 
 De groep **Aankondigingen** bepaalt wat SandFly zegt wanneer er iets verandert:
 
 - **Vensternamen**: wanneer SandFly de naam van een venster zegt. **Altijd** zegt deze wanneer een venster opent en wanneer focus er vanuit een ander venster naartoe gaat, voordat het eerste item wordt genoemd. **Altijd, onderbroken door het eerste item**, de standaardwaarde, doet hetzelfde, maar het eerste item met focus in een nieuw venster stopt de naam. **Alleen als er een venster opengaat** zegt de naam niet wanneer focus naar een venster gaat. **Nooit** zegt geen vensternamen.
-- **Aantal lijstitems altijd uitspreken**: zegt welke items zichtbaar zijn na elke scroll. Standaard uit. Met dit uit, zegt SandFly geen lijstpositie wanneer een lijst scrolt.
+- **Vensternamen alleen bij wisselen van app**: een vensternaam wordt niet gezegd wanneer het venster van dezelfde app is als de laatste vensternaam, zoals bij het wisselen tussen de eigen schermen van een app.
+- **Aantal lijstitems altijd uitspreken**: zegt welke items zichtbaar zijn na elke scroll. Standaard uit. Met dit uit zegt SandFly geen lijstpositie wanneer een lijst scrolt.
+- **Nieuwe items in lijsten voorlezen**: de lijsten waarvan SandFly de nieuwe items voorleest zodra ze worden toegevoegd. Zie [](#reading-new-list-items).
 - **Volledig opgeladen batterij melden**: eenmaal wanneer de batterij vol is terwijl de oplader is aangesloten, speelt **Geluid afspelen** het geluid **Volledig opgeladen** af en zegt **Uitspreken** "Batterij volledig opgeladen". Standaard **Uit**.
-- **Batterijniveau**: zegt het batterijniveau, of de batterij nu oplaadt of niet, elke keer dat het een veelvoud van 5% of 10% bereikt, of elke 15 minuten, 30 minuten of uur. Er wordt niets gezegd terwijl het scherm uit is: een niveau dat is bereikt of een interval dat is verstreken terwijl het scherm uit was, wordt gezegd wanneer het scherm aangaat. Standaard uit.
+- **Batterijniveau**: zegt het batterijniveau, of de batterij nu oplaadt of niet, elke keer dat het een veelvoud van 5% of 10% bereikt, elke 15 minuten, 30 minuten of uur, of, met **Bij gekozen niveaus**, elke keer dat het een van de niveaus bereikt die zijn gekozen in **Aan te kondigen batterijniveaus**. Er wordt niets gezegd terwijl het scherm uit is: een niveau dat is bereikt of een interval dat is verstreken terwijl het scherm uit was, wordt gezegd wanneer het scherm aangaat. Standaard uit.
+- **Aan te kondigen batterijniveaus**: getoond terwijl **Batterijniveau** op **Bij gekozen niveaus** staat. De niveaus, van 5% tot 95% in stappen van 5%, waarop het batterijniveau wordt gezegd, bij het leeglopen en tijdens het opladen. Standaard is er geen gekozen.
 - **Stem voor batterijniveau**: de stem voor **Batterijniveau**: **Stem voor meldingen**, **SandFly's stem**, de standaardwaarde, of een stemprofiel. Zie [](#notifications-voice).
+- **Beller aankondigen**: hoe vaak SandFly de beller zegt wanneer een telefoongesprek of een gesprek van een app, zoals een WhatsApp-gesprek, begint over te gaan. **Eén keer**, de standaardwaarde, zegt de beller wanneer de gespreksmelding binnenkomt. **Twee keer**, **Drie keer**, **Vier keer** en **Vijf keer** zeggen de beller in totaal zo vaak, de gespreksmelding meegerekend. **Herhalen tijdens overgaan** zegt de beller opnieuw zolang het gesprek overgaat. Herhalingen volgen elkaar met 5 seconden tussenruimte op, na lopende spraak, en stoppen wanneer het gesprek wordt beantwoord, geweigerd of eindigt. Voor de gesprekken van apps hebben herhalingen toegang tot meldingen voor SandFly nodig. Zie [](#notifications-access). **Uit** laat de gespreksmelding ongelezen, en de opdracht **Beller uitspreken** zegt de beller op verzoek. Zie [](#commands-calls).
+- **Stem voor beller**: de stem die de beller zegt: **SandFly's stem**, de standaardwaarde, of een stemprofiel. Dit geldt voor de aankondiging wanneer de gespreksmelding binnenkomt, voor de herhalingen terwijl het gesprek overgaat en voor de opdracht **Beller uitspreken**. Spraak die uit of gedempt is, het spraakfilter, het woordenboek en de spraakgeschiedenis gelden. Met **SandFly's stem**, terwijl het profiel een melding voorleest, en wanneer het het profiel is waarmee SandFly spreekt, wordt **Beller uitspreken** uitgesproken met de stem die is ingesteld in **Spraak** > **Stem voor feedback van opdrachten en tekstbewerking**, en de aankondiging en de herhalingen met de stem van SandFly. **Audiokanaal voor beller** geldt bij elke stem. Zie [](#speech-voice-profiles) en [](#speech-command-feedback).
+- **Audiokanaal voor beller**: het volume waarop de beller wordt gezegd, met de stem van SandFly en met een stemprofiel: **Zelfde als SandFly-audiokanaal**, de standaardwaarde, of het toegankelijkheids-, media- of belvolume. Met het belvolume hoor je de beller even luid als de beltoon, ook met spraak zacht ingesteld; Android kan het dempen terwijl de telefoon op stil of trillen staat. Dit geldt ook wanneer de stem van SandFly de beller zegt in plaats van het profiel, zoals wanneer het profiel een melding voorleest of niet op tijd start. Tijdens een gesprek, ook bij **Beller uitspreken** en een gespreksmelding die tijdens een gesprek binnenkomt, wordt de beller gezegd op **SandFly-audiokanaal**.
 - **Gespreksduur melden**: wanneer een telefoongesprek eindigt, zegt hoelang het duurde, vanaf het moment dat het gesprek werd opgenomen of gebeld. Gesprekken die niet zijn opgenomen worden niet aangekondigd. Standaard uit.
-- **Melden wanneer het toetsenbord wordt getoond of verborgen**: **Geluid afspelen** speelt de geluiden **Toetsenbord geopend** en **Toetsenbord gesloten** af; **Uitspreken**, de standaardwaarde, zegt de naam van het toetsenbord met "wordt getoond", of "toetsenbord verborgen".
+- **Melden wanneer het toetsenbord wordt getoond of verborgen**: **Geluid afspelen** speelt de geluiden **Toetsenbord geopend** en **Toetsenbord gesloten** af; **Uitspreken**, de standaardwaarde, zegt de naam van het toetsenbord met "wordt getoond", of "Toetsenbord verborgen".
+- **Getoond toetsenbord onderbreekt spraak**: de naam van het toetsenbord met "wordt getoond" onderbreekt lopende spraak, zoals de beschrijving van het tekstveld waarop je net hebt gedubbeltikt, in plaats van erna te worden gezegd. "Toetsenbord verborgen" verandert niet. Beschikbaar met **Melden wanneer het toetsenbord wordt getoond of verborgen** op **Uitspreken**. Standaard uit.
+- **Browsemodus aan of uit melden**: wanneer browsemodus aan- of uitgaat, door **Slimme browsemodus**, door **Browsemodus aan- of uitzetten** en wanneer Escape het bewerken van een tekstveld of het gebruik van een bedieningselement in webinhoud stopt. **Geluid afspelen** speelt de geluiden **Browsemodus aan** en **Browsemodus uit** af; **Uitspreken**, de standaardwaarde, zegt "Browsemodus aan" en "Browsemodus uit". Zie [](#keyboards-browse-mode).
 - **Scherm aan en uit**: wat SandFly zegt wanneer het scherm uit- of aangaat en wanneer de telefoon wordt ontgrendeld. Zie [](#verbosity-screen-on-off).
 - **Tijdnotatie**: **Tijdsindeling van apparaat gebruiken**, de standaardwaarde, **12-uurs** of **24-uurs**, voor de tijd die SandFly zegt.
 - **Seconden in de tijd opnemen**: standaard uit.
 - **Seconden opnemen als het scherm aangaat**: met **Seconden in de tijd opnemen** aan, neemt de seconden op in de tijd die wordt gezegd wanneer het scherm aangaat. Standaard aan.
 - **Status voorlezen**: de items van de opdracht **Status uitspreken**. Zie [](#verbosity-status-readout).
+
+Met **Geluid afspelen** wordt de aankondiging ook uitgesproken als het geluid ervan niet wordt afgespeeld: met **Geluidsfeedback** uit, met het geluid uitgezet in **Afzonderlijke geluiden en trillingen**, of als het geluidsthema er geen bestand voor heeft.
+
+Onder **Huidige datum en tijd voorlezen** staan de instellingen van de opdracht met die naam:
+
+- **Tekst vóór de tijd** en **Tekst na de tijd**: tekst die SandFly vóór en na de tijd en datum zegt, zoals "Het is". Standaard leeg.
+- **Geluid**: het geluid dat met de tijd en datum wordt afgespeeld: **Geen**, de standaardwaarde, of een van de geluiden in **Geluid en trillen** > **Afzonderlijke geluiden en trillingen**. Een geluid kiezen speelt het af. Het geluidsthema en de schakelaar van het geluid daar gelden.
 
 #### Scherm aan en uit {#verbosity-screen-on-off}
 
@@ -106,7 +126,7 @@ De groep **Aankondigingen** bepaalt wat SandFly zegt wanneer er iets verandert:
 
 - **Scherm uit**: alleen in **Wanneer het scherm wordt uitgeschakeld**. **Geluid afspelen** speelt het geluid **Scherm uit** af; **Uitspreken**, de standaardwaarde, zegt "Scherm uit".
 - **Belmodus**: alleen in **Wanneer het scherm wordt uitgeschakeld**. Zegt wanneer de beltoon op trillen of stil staat. Standaard aan.
-- **Apparaat ontgrendeld**: alleen in **Wanneer de telefoon wordt ontgrendeld**. **Geluid afspelen** speelt het geluid **Unlock** af, dat alleen een geluidsthema levert; **Uitspreken**, de standaardwaarde, zegt "Apparaat ontgrendeld".
+- **Apparaat ontgrendeld**: alleen in **Wanneer de telefoon wordt ontgrendeld**. **Geluid afspelen** speelt het geluid **Ontgrendelen** af, dat alleen een geluidsthema levert; **Uitspreken**, de standaardwaarde, zegt "Apparaat ontgrendeld".
 - **Tijd**: standaard aan wanneer het scherm aangaat, uit voor de andere twee.
 - **Aantal meldingen**: standaard aan wanneer het scherm aangaat, uit voor de andere twee.
 - **Batterij**: **Uit**, de standaardwaarde, **Altijd**, of **Alleen tijdens opladen**.
@@ -117,14 +137,16 @@ De groep **Aankondigingen** bepaalt wat SandFly zegt wanneer er iets verandert:
 - **Belsignaal en Niet storen**: alleen wanneer de beltoon niet op bellen staat, of niet storen aan staat. Standaard uit.
 - **Vliegtuigmodus**: alleen wanneer vliegtuigmodus aan staat. Standaard uit.
 
+Met **Geluid afspelen** voor **Scherm uit** of **Apparaat ontgrendeld** wordt "Scherm uit" of "Apparaat ontgrendeld" ook uitgesproken als het geluid niet wordt afgespeeld: met **Geluidsfeedback** uit, met het geluid uitgezet in **Afzonderlijke geluiden en trillingen**, of als het geluidsthema er geen bestand voor heeft.
+
 **Uitspreken tijdens het afspelen van media**, boven de groepen, spreekt de aankondigingen bij scherm uit en ontgrendelen uit terwijl media worden afgespeeld. Standaard uit. De aankondiging bij scherm aan wordt altijd uitgesproken tijdens het afspelen van media.
 
 #### Status voorlezen {#verbosity-status-readout}
 
-**Uitgebreidheidsniveau** > **Status voorlezen** toont de items die de opdracht **Status uitspreken** zegt, in volgorde: **Tijd**, **Batterij**, **Wi-Fi**, **Mobiel netwerk**, **Belsignaal en Niet storen**, **Vliegtuigmodus** en **Verborgen scherm**. Allemaal standaard aan. Items in hun gewone staat, zoals de beltoon wanneer deze overgaat, worden weggelaten.
+**Uitgebreidheidsniveau** > **Status voorlezen** toont de items die de opdracht **Status uitspreken** zegt, in volgorde: **Tijd**, **Dag van de week**, **Datum**, **Weeknummer**, **Batterij**, **Wi-Fi**, **Mobiel netwerk**, **Datanetwerk**, **Belsignaal en Niet storen**, **Vliegtuigmodus** en **Verborgen scherm**. **Dag van de week**, **Datum**, **Weeknummer** en **Datanetwerk** staan standaard uit; de andere staan aan. **Weeknummer** volgt de weekregels van de taal en regio van het apparaat, zoals ISO-weken in het grootste deel van Europa. **Datanetwerk** noemt het netwerk waarover Android data verstuurt, zoals "Data via mobiele data" terwijl wifi ook verbonden is; via een VPN het netwerk eronder. Items in hun gewone staat, zoals de beltoon wanneer deze overgaat, worden weggelaten.
 
 - Om een item uit of aan te zetten, kies je het.
-- Om de volgorde te wijzigen, gebruik je de acties **Omhoog verplaatsen** en **Omlaag verplaatsen** van een item.
+- Om de volgorde te wijzigen, gebruik je de acties **Omhoog verplaatsen**, **Omlaag verplaatsen**, **Naar boven verplaatsen**, **Naar onder verplaatsen** en **Verplaatsen vóór…** van een item. **Verplaatsen vóór…** vermeldt de andere items en verplaatst het item direct vóór het item dat je kiest.
 
 **Status voorlezen** staat niet op tv's.
 
@@ -132,9 +154,9 @@ De groep **Aankondigingen** bepaalt wat SandFly zegt wanneer er iets verandert:
 
 Sommige apps en toetsenborden spreken zelf, zoals een assistent die zijn antwoord uitspreekt terwijl hij toegankelijkheidsfocus naar elk nieuw stuk tekst verplaatst, of een toetsenbord dat zijn toetsen uitspreekt. De groep **Apps met eigen spraak** laat SandFly-spraak daarvoor weg, zodat dezelfde tekst niet twee keer wordt uitgesproken. Alleen spraak wordt weggelaten: focus verplaatst nog steeds, en geluiden en trillingen spelen nog steeds. SandFly-schermen worden altijd uitgesproken.
 
-- **Alleen door de gebruiker verplaatste focus uitspreken**: **Uit**, de standaardwaarde, **In alle apps**, of **In gekozen apps**. Terwijl dit geldt, spreekt SandFly focus uit die je verplaatst met aanraking, gebaren, toetsen, een brailleleesregel of opdrachten. Het spreekt geen focus uit die de app verplaatst, aankondigingen, veranderingen in live-gebieden, vensternamen of aankondigingen van venstertwisselingen. Focus die SandFly verplaatst na een venstertwisseling, na een scroll, of om invoerfocus te volgen, telt als door de app verplaatst.
+- **Alleen door de gebruiker verplaatste focus uitspreken**: **Uit**, de standaardwaarde, **In alle apps**, of **In gekozen apps**. Terwijl dit geldt, spreekt SandFly focus uit die je verplaatst met aanraking, gebaren, toetsen, een brailleleesregel, opdrachten of macro's. Het spreekt geen focus uit die de app of een script verplaatst, aankondigingen, veranderingen in live-gebieden, vensternamen of aankondigingen van venstertwisselingen. Focus die SandFly verplaatst na een venstertwisseling, na een scroll, of om invoerfocus te volgen, telt als door de app verplaatst.
 - **Gekozen apps**: de apps voor **In gekozen apps**. Alleen beschikbaar terwijl **Alleen door de gebruiker verplaatste focus uitspreken** op **In gekozen apps** staat. Kies **App toevoegen** om er een toe te voegen, en kies een app om deze te verwijderen.
-- **Alleen door de gebruiker verplaatste focus uitspreken terwijl een assistent of gesprek audio afspeelt**: doet hetzelfde in alle apps terwijl een andere app audio afspeelt als assistent of gesprek, en terwijl een assistentvenster wordt getoond, zoals Gemini boven een app of het vergrendelscherm. De meldingen bij scherm aan en ontgrendelen worden dan ook weggelaten, en spraak stopt wanneer een assistentvenster opent. Focus die je verplaatst wordt nog steeds uitgesproken. Standaard uit.
+- **Alleen door de gebruiker verplaatste focus uitspreken terwijl een assistent of gesprek audio afspeelt**: doet hetzelfde in alle apps terwijl een andere app audio afspeelt als assistent of gesprek, en terwijl een assistentvenster wordt getoond, zoals Gemini boven een app of het vergrendelscherm. Een scherm van de standaardassistent-app, zoals Gemini in de Google-app, telt boven het vergrendelscherm, en ontgrendeld alleen terwijl het het actieve venster is en een app audio opneemt. De meldingen bij scherm aan en ontgrendelen worden dan ook weggelaten, en spraak stopt wanneer een assistentvenster opent. Focus die je verplaatst wordt nog steeds uitgesproken. Standaard uit.
 - **Toetsenborden met eigen spraak**: terwijl een toetsenbord in deze lijst wordt getoond, spreekt SandFly zijn toetsen, de getypte of verwijderde tekst, of de cursor die in het bewerkbare veld verplaatst, niet uit. Gebaren en opdrachten werken nog steeds, en het verplaatsen door tekst met leesinstellingen wordt nog steeds uitgesproken. Kies **Toetsenbord toevoegen** om er een toe te voegen.
 
 SandFly spreekt nooit de aankondigingen, veranderingen in live-gebieden, venstertwisselingen, toasts of meldingen uit van com.oplus.viewtalk, een toegankelijkheidsservice op realme- en OPPO-telefoons die afbeeldingsbeschrijvingen stuurt zoals "Afbeelding kan … bevatten".

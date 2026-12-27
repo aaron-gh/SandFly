@@ -173,4 +173,6 @@
     <string name="bk_gesture_previous_field_suggestion">পূৰ্বৱৰ্তী স্বয়ংসম্পূৰ্ণ পৰামৰ্শ</string>
     <string name="bk_gesture_next_field_suggestion">পৰৱৰ্তী স্বয়ংসম্পূৰ্ণ পৰামৰ্শ</string>
     <string name="bk_gesture_choose_field_suggestion">স্বয়ংসম্পূৰ্ণ পৰামৰ্শ বাছনি কৰক</string>
+    <string name="code_user_facing_name_georgian">জৰ্জিয়ান</string>
+    <string name="braille_imported_tables_title">আমদানি কৰা টেবুল</string>
 </resources>

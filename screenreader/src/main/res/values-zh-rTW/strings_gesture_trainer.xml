@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">來回滑動</string>
     <string name="gesture_trainer_try_gesture">試試手勢</string>
     <string name="gesture_trainer_advice_tap_hold">最後一次輕觸時手指太早放開。將「<xliff:g id="setting">%1$s</xliff:g>」設短一點可以允許較短的按住時間。</string>
+    <string name="gesture_trainer_finding_tap_both_halves">手指在螢幕的兩個半部都有輕觸。</string>
+    <string name="gesture_trainer_group_hold_zones">按住半部或四分之一區域，然後執行手勢</string>
+    <string name="gesture_trainer_zone_top_half">上半部</string>
+    <string name="gesture_trainer_zone_bottom_half">下半部</string>
+    <string name="gesture_trainer_zone_left_half">左半部</string>
+    <string name="gesture_trainer_zone_right_half">右半部</string>
+    <string name="gesture_trainer_zone_top_left_quarter">左上四分之一</string>
+    <string name="gesture_trainer_zone_top_right_quarter">右上四分之一</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">左下四分之一</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">右下四分之一</string>
+    <string name="gesture_trainer_how_hold_start">用一根手指按住螢幕上遠離邊緣的位置，並保持不動。至少 <xliff:g id="ms">%1$d</xliff:g> 毫秒後，在這根手指保持按住的同時，用其他手指完成手勢的其餘部分。</string>
+    <string name="gesture_trainer_how_hold_start_zone">用一根手指按住螢幕的<xliff:g id="zone">%1$s</xliff:g>中遠離邊緣的位置，並保持不動。至少 <xliff:g id="ms">%2$d</xliff:g> 毫秒後，在這根手指保持按住的同時，用其他手指完成手勢的其餘部分。</string>
+    <string name="gesture_trainer_how_hold_end">最後才放開按住的手指。</string>
+    <string name="gesture_trainer_how_hold_swipe">用<xliff:g id="fingers">%1$s</xliff:g>以直線向<xliff:g id="direction">%2$s</xliff:g>滑動至少 <xliff:g id="mm">%3$d</xliff:g> 公釐，然後放開。</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">用<xliff:g id="fingers">%1$s</xliff:g>向<xliff:g id="first">%2$s</xliff:g>滑動約 2 公分，接著不要放開，直接向<xliff:g id="second">%3$s</xliff:g>滑回約 2 公分，然後放開。</string>
+    <string name="gesture_trainer_how_hold_edge">用一根手指從距離<xliff:g id="edge">%1$s</xliff:g>最多 <xliff:g id="edge_width">%2$d</xliff:g> 公釐處開始，向<xliff:g id="direction">%3$s</xliff:g>滑入螢幕至少 <xliff:g id="mm">%4$d</xliff:g> 公釐，然後放開。</string>
+    <string name="gesture_trainer_how_hold_along">用一根手指從距離<xliff:g id="edge">%1$s</xliff:g>最多 <xliff:g id="edge_width">%2$d</xliff:g> 公釐處開始，沿著邊緣向<xliff:g id="direction">%3$s</xliff:g>滑動至少 <xliff:g id="mm">%4$d</xliff:g> 公釐，然後放開。</string>
+    <string name="gesture_trainer_how_hold_corner">用一根手指在螢幕<xliff:g id="corner">%2$s</xliff:g>角輕觸<xliff:g id="taps">%1$s</xliff:g>，距離兩側邊緣不超過 <xliff:g id="size">%3$d</xliff:g> 公釐，並快速放開。</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">其他手指在按住的手指之後 <xliff:g id="ms">%1$d</xliff:g> 毫秒落下，但按住的手指必須先按住至少 <xliff:g id="limit">%2$d</xliff:g> 毫秒。</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">先放下第一根手指，稍等片刻再讓其他手指觸碰螢幕。</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">按住的手指在其他手指完成手勢前就放開了。</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">讓第一根手指留在螢幕上，直到其他手指完成整個手勢並放開。</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">按住的手指以外有 <xliff:g id="fingers">%1$d</xliff:g> 根手指，而非 <xliff:g id="wanted">%2$d</xliff:g> 根。</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">按住的手指在<xliff:g id="zone">%1$s</xliff:g>，但這個練習要按住<xliff:g id="wanted">%2$s</xliff:g>。</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">將按住的手指放在練習指定的半部或四分之一區域內側，遠離螢幕中央。</string>
+    <string name="gesture_trainer_measure_hold_first">按住的手指比其他手指早 <xliff:g id="ms">%1$d</xliff:g> 毫秒落下</string>
 </resources>

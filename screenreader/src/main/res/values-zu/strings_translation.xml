@@ -71,4 +71,5 @@
     <string name="translation_swapped">Kusuka ku-<xliff:g id="source" example="German">%1$s</xliff:g> kuya ku-<xliff:g id="target" example="English">%2$s</xliff:g></string>
     <string name="translation_title">Ukuhumusha</string>
     <string name="translation_untranslated_none">Lutho</string>
+    <string name="translation_service_ml_kit">Ekudivayisi (ML Kit)</string>
 </resources>

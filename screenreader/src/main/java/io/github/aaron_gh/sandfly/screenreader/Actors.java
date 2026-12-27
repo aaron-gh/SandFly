@@ -80,7 +80,6 @@ import io.github.aaron_gh.sandfly.screenreader.Feedback.UniversalSearch;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.UpdateSpeechOverlayLayout;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.Vibration;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.VoiceRecognition;
-import io.github.aaron_gh.sandfly.screenreader.Feedback.WebAction;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService.ServiceFlagRequester;
 import io.github.aaron_gh.sandfly.screenreader.actor.AutoScrollActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.BrailleDisplayActor;
@@ -860,20 +859,6 @@ class Actors {
           }
         }
       }
-    }
-
-    // Web action
-    @Nullable WebAction webAction = part.webAction();
-    if (webAction != null) {
-      success &=
-          switch (webAction.action()) {
-            case PERFORM_ACTION -> focuser.getWebActor().performAction(webAction, eventId);
-            case HTML_DIRECTION ->
-                focuser
-                    .getWebActor()
-                    .navigateToHtmlElement(
-                        webAction.target(), webAction.navigationAction(), eventId);
-          };
     }
 
     // TalkBack UI

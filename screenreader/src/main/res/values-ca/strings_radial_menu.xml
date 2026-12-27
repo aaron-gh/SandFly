@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Cancel·la</string>
     <string name="radial_menu_closed">Menú tancat</string>
     <string name="hint_radial_menu">Toca el centre de la pantalla i llisca cap a un element; després aixeca el dit per seleccionar-lo. Aixeca el dit al centre per tancar.</string>
+    <string name="hint_radial_menu_at_touch">Toca on s\'ha obert el menú i llisca cap a un element; després aixeca el dit per seleccionar-lo. Aixeca el dit al centre per tancar-lo.</string>
 </resources>

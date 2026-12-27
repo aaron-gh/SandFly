@@ -338,6 +338,35 @@ class AttemptAnalyzerTest {
   }
 
   @Test
+  fun longLastTapOfADoubleTap_isNotHeldLongBelowTheLastTapTime() {
+    val lastTapLimits =
+      TrainerLimits(
+        pxPerCm = 100f,
+        touchSlopPx = 20f,
+        doubleTapSlopPx = 100f,
+        tapTimeoutMs = 100,
+        longPressMs = 500,
+        multiTapGapMs = 250,
+        multiFingerTapGapMs = 300,
+        swipeStartMs = 150,
+        swipeContinueMs = 350,
+        edgeZonePx = 50f,
+        edgeFirstStagePx = 100f,
+        edgeSecondStagePx = 400f,
+        cornerSizePx = 50f,
+        cornerTapMs = 100,
+        screenWidth = 1000,
+        screenHeight = 2000,
+        oneFingerLastTapMs = 500,
+      )
+    val exercise =
+      Exercise(AccessibilityService.GESTURE_DOUBLE_TAP, Shape.Taps(1, 2, hold = false))
+    val taps = listOf(touch(tap(0, 500f, 500f, 60)), touch(tap(135, 505f, 500f, 137)))
+    val report = AttemptAnalyzer(lastTapLimits).analyze(exercise, taps, emptyList())
+    assertTrue(report.problems.none { it.kind == FindingKind.TAP_HELD_LONG })
+  }
+
+  @Test
   fun shortTapAndHoldTime_threeFingerHoldWaitsPastTheTapTimeout() {
     val shortHold =
       TrainerLimits(

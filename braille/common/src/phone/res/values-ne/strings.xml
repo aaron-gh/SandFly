@@ -173,4 +173,6 @@
     <string name="bk_gesture_previous_field_suggestion">अघिल्लो स्वतः पूर्ण सुझाव</string>
     <string name="bk_gesture_next_field_suggestion">अर्को स्वतः पूर्ण सुझाव</string>
     <string name="bk_gesture_choose_field_suggestion">स्वतः पूर्ण सुझाव छान्नुहोस्</string>
+    <string name="code_user_facing_name_georgian">जर्जियाली</string>
+    <string name="braille_imported_tables_title">इम्पोर्ट गरिएका तालिकाहरू</string>
 </resources>

@@ -82,4 +82,10 @@
     <string name="report_notification_reply"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>에 대한 답장</string>
     <string name="report_notification_status"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>: <xliff:g id="status" example="Closed, completed">%2$s</xliff:g></string>
     <string name="title_pref_privacy_policy">개인정보처리방침</string>
+    <string name="title_pref_share_log">로그 공유</string>
+    <string name="share_log_note">로그에는 화면의 텍스트와 입력한 텍스트가 포함될 수 있습니다.</string>
+    <string name="share_log_preparing">로그 준비 중</string>
+    <string name="share_log_failed">로그를 공유하지 못했습니다.</string>
+    <string name="problem_report_missing_title">제목을 입력하세요.</string>
+    <string name="problem_report_missing_description">설명을 입력하세요.</string>
 </resources>

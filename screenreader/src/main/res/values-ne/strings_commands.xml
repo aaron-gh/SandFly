@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">द्रुत कार्यहरूको जेस्चर छान्नुहोस्</string>
     <string name="command_no_quick_tasks">द्रुत कार्यहरूको कुनै जेस्चर छैन</string>
     <string name="command_remove_quick_task">द्रुत कार्यहरूबाट हटाउनुहोस्</string>
+    <string name="commands_category_item_swipes">वस्तुमा स्वाइपहरू</string>
+    <string name="shortcut_add_macro_for_app">यो एपका लागि म्याक्रो थप्नुहोस्</string>
+    <string name="title_pref_item_gestures">वस्तुहरूमा जेस्चरहरू</string>
+    <string name="title_pref_gesture_order">जेस्चरको क्रम</string>
+    <string name="shortcut_item_gestures_for_item">यो वस्तुका लागि जेस्चरहरू</string>
+    <string name="item_gestures_add_rule">नियम थप्नुहोस्</string>
+    <string name="item_gestures_applies_when">लागू हुने अवस्था</string>
+    <string name="item_gestures_delete_rule">नियम मेटाउनुहोस्</string>
+    <string name="item_gestures_new_name">नियम <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">यस रूपमा देखाउनुहोस्</string>
+    <string name="list_grid_columns_automatic">स्वचालित</string>
 </resources>

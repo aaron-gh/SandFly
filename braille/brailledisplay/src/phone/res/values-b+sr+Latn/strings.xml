@@ -317,7 +317,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Uvek prikazuj ovu poruku kada su titlovi dostupni</string>
   <string name="bd_usb_connect_dialog_title">Brajev ekran je povezan na USB</string>
   <string name="bd_usb_connect_dialog_message">%s baterija puni Brajev ekran.\n\nAko treba da pređete na Bluetooth, isključite USB ili USB razdelnik i idite na Podešavanja SandFly-a &gt; Brajev ekran.</string>
-  <string name="bd_device">telefon</string>
+  <string name="bd_device_phone">telefon</string>
+  <string name="bd_device_tablet">tablet</string>
   <string name="bd_battery_low_dialog_title">%s nizak nivo baterije</string>
   <string name="bd_battery_low_dialog_message">%s baterija puni Brajev ekran.\n\nDa biste uštedeli bateriju:\n\n
     1. Idite u podešavanja Brajevog ekrana\n
@@ -347,4 +348,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Brajeva azbuka na ekranu je isključena</string>
     <string name="pref_secondary_output_code_title">Sekundarna tabela Brajevog pisma</string>
     <string name="pref_secondary_output_code_none">Ništa</string>
+    <string name="bd_preference_key_learning_mode_title">Vežbanje komandi Brajevog ekrana</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Naučite komande dostupne na Brajevom ekranu</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Povežite Brajev ekran da biste naučili komande</string>
+    <string name="bd_learning_mode_instructions">Pritisnite taster Brajevog ekrana da biste saznali njegovu funkciju. Pritisnite Control i W ili Escape da biste izašli.</string>
+    <string name="bd_learning_mode_outro_message">Zaustavljanje režima učenja</string>
+    <string name="bd_learning_mode_no_display_found">Brajev ekran nije pronađen, režim učenja se zaustavlja. Povežite Brajev ekran i ponovo pokrenite režim učenja.</string>
+    <string name="display_access_channel">Aplikacije koje koriste Brajev ekran</string>
+    <string name="display_access_ask_title">Želite da dozvolite aplikaciji <xliff:g id="app" example="LinDeck">%1$s</xliff:g> da koristi Brajev ekran?</string>
+    <string name="display_access_ask_text">SandFly zadržava ekran dok to ne dozvolite.</string>
+    <string name="display_access_warning">Dok <xliff:g id="app" example="LinDeck">%1$s</xliff:g> koristi Brajev ekran, dobija svaki taster pritisnut na ekranu, uključujući ono što kucate, i prikazuje šta izabere na ćelijama. SandFly tada ne koristi ekran. Dozvolite samo aplikacije kojima verujete.</string>
+    <string name="display_access_allow">Dozvoli</string>
+    <string name="display_access_deny">Ne dozvoli</string>
+    <string name="display_access_apps_title">Aplikacije koje koriste Brajev ekran</string>
+    <string name="display_access_apps_summary">Aplikacije kojima dozvolite mogu da koriste Brajev ekran sa sopstvenim BRLTTY-jem. Dok ga jedna koristi, SandFly ne koristi ekran, a aplikacija dobija svaki taster pritisnut na njemu.</string>
+    <string name="display_access_apps_none">Nijedna aplikacija ne može da koristi Brajev ekran.</string>
+    <string name="pref_bd_math_code_title">Brajev kod za matematiku</string>
+    <string name="pref_bd_latex_as_math_title">Prikazuj LaTeX kao matematiku</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB tehnička notacija</string>
+    <string name="pref_bd_following_items_title">Prikazuj sledeće stavke na višerednim ekranima</string>
+    <string name="pref_bd_graphic_area_title">Dot Pad grafička površina</string>
+    <string name="pref_bd_graphic_area_text_title">Tekst</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Slika fokusirane stavke</string>
 </resources>

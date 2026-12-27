@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">螢幕畫面已顯示</string>
     <string name="individual_sound_full_charge">電池已充飽</string>
     <string name="individual_sound_emoji">表情符號</string>
+    <string name="individual_sound_unlock">解鎖</string>
+    <string name="individual_vibration_braille_space_or_cursor">點字鍵盤：空格或移動游標</string>
+    <string name="individual_vibration_braille_delete">點字鍵盤：刪除字元</string>
 </resources>

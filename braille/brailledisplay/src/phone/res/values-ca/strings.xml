@@ -176,10 +176,12 @@
   <string name="bd_keyboard">teclat</string>
   <plurals name="bd_blinking_interval">
     <item quantity="one">%s segon</item>
+    <item quantity="many">%s segons</item>
     <item quantity="other">%s segons</item>
   </plurals>
   <plurals name="bd_auto_scroll_duration">
     <item quantity="one">%s segon</item>
+    <item quantity="many">%s segons</item>
     <item quantity="other">%s segons</item>
   </plurals>
   <string name="bd_commands_touch_and_hold_template">Mantén premut %s</string>
@@ -315,7 +317,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Mostra sempre aquest missatge quan els subtítols estiguin disponibles</string>
   <string name="bd_usb_connect_dialog_title">La pantalla braille està connectada a l\'USB</string>
   <string name="bd_usb_connect_dialog_message">La bateria del dispositiu (%s) està carregant la pantalla braille.\n\nSi necessites canviar a Bluetooth, desconnecta l\'USB o el hub USB i ves a la configuració de SandFly &gt; Pantalla braille.</string>
-  <string name="bd_device">telèfon</string>
+  <string name="bd_device_phone">telèfon</string>
+  <string name="bd_device_tablet">tauleta</string>
   <string name="bd_battery_low_dialog_title">Bateria baixa (%s)</string>
   <string name="bd_battery_low_dialog_message">La bateria del dispositiu (%s) està carregant la pantalla braille.\n\nPer estalviar bateria:\n\n
     1. Ves a la configuració de la pantalla braille\n
@@ -345,4 +348,27 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Text braille en pantalla desactivat</string>
     <string name="pref_secondary_output_code_title">Taula braille secundària</string>
     <string name="pref_secondary_output_code_none">Cap</string>
+    <string name="bd_preference_key_learning_mode_title">Practica les ordres de la pantalla braille</string>
+    <string name="bd_preference_key_learning_mode_summary_active">Aprèn les ordres disponibles a la pantalla braille</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">Connecta una pantalla braille per aprendre ordres</string>
+    <string name="bd_learning_mode_instructions">Prem una tecla de la pantalla braille per saber què fa. Prem Control+W o Escapada per sortir.</string>
+    <string name="bd_learning_mode_outro_message">S\'està aturant el mode d\'aprenentatge</string>
+    <string name="bd_learning_mode_no_display_found">No s\'ha trobat cap pantalla. S\'està aturant el mode d\'aprenentatge. Connecta una pantalla braille i torna a iniciar el mode d\'aprenentatge.</string>
+    <string name="display_access_channel">Aplicacions que utilitzen la pantalla braille</string>
+    <string name="display_access_ask_title">Vols permetre que <xliff:g id="app" example="LinDeck">%1$s</xliff:g> utilitzi la pantalla braille?</string>
+    <string name="display_access_ask_text">SandFly conserva la pantalla fins que ho permetis.</string>
+    <string name="display_access_warning">Mentre <xliff:g id="app" example="LinDeck">%1$s</xliff:g> utilitza la pantalla braille, rep totes les tecles que es premen a la pantalla, inclòs el que escrius, i mostra a les cel·les el que tria. Mentrestant, SandFly no utilitza la pantalla. Permet-ho només a aplicacions de confiança.</string>
+    <string name="display_access_allow">Permet</string>
+    <string name="display_access_deny">No permetis</string>
+    <string name="display_access_apps_title">Aplicacions que utilitzen la pantalla braille</string>
+    <string name="display_access_apps_summary">Les aplicacions que permetis poden utilitzar la pantalla braille amb el seu propi BRLTTY. Mentre una ho fa, SandFly no utilitza la pantalla i l\'aplicació rep totes les tecles que s\'hi premen.</string>
+    <string name="display_access_apps_none">Cap aplicació no pot utilitzar la pantalla braille.</string>
+    <string name="pref_bd_math_code_title">Codi braille matemàtic</string>
+    <string name="pref_bd_latex_as_math_title">Mostra LaTeX com a matemàtiques</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB tècnic</string>
+    <string name="pref_bd_following_items_title">Mostra els elements següents a les pantalles de diverses línies</string>
+    <string name="pref_bd_graphic_area_title">Àrea gràfica del Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Text</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Imatge de l\'element amb focus</string>
 </resources>

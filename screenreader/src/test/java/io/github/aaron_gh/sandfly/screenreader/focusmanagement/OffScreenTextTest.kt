@@ -122,6 +122,48 @@ class OffScreenTextTest {
     assertTrue(FocusProcessorForLogicalNavigation.hasTextOffScreen(row, list, bar))
   }
 
+  @Test
+  fun actionablePartAboveTheViewportAndBeforeThePivotNeedsRevealing() {
+    val row = node()
+    val top = node(row, visible = false, bounds = Rect(0, 100, 100, 60))
+      .apply { setBoundsInParent(Rect(0, 0, 100, 40)) }
+    val control = node(top, visible = false, bounds = Rect(10, 100, 60, 59))
+      .apply {
+        setBoundsInParent(Rect(0, 0, 50, 25))
+        isClickable = true
+      }
+    val pivot = node(row)
+    assertTrue(FocusProcessorForLogicalNavigation.hasClippedControlBefore(pivot, row, 100))
+    control.isClickable = false
+    assertFalse(FocusProcessorForLogicalNavigation.hasClippedControlBefore(pivot, row, 100))
+  }
+
+  @Test
+  fun actionsAfterThePivotDoNotNeedARevealWhenGoingBackToTheRow() {
+    val row = node()
+    val pivot = node(row)
+    node(row, visible = false, bounds = Rect(10, 100, 60, 59)).apply {
+      setBoundsInParent(Rect(0, 0, 50, 25))
+      isClickable = true
+    }
+    assertFalse(FocusProcessorForLogicalNavigation.hasClippedControlBefore(pivot, row, 100))
+    assertFalse(FocusProcessorForLogicalNavigation.hasClippedControlBefore(node(), row, 100))
+  }
+
+  @Test
+  fun hiddenActionsThatAreNotLaidOutAboveTheListDoNotRequestAReveal() {
+    val row = node()
+    val hidden = node(row, visible = false, bounds = Rect(10, 100, 60, 140)).apply {
+      setBoundsInParent(Rect(0, 0, 50, 40))
+      isClickable = true
+    }
+    val pivot = node(row)
+    assertFalse(FocusProcessorForLogicalNavigation.hasClippedControlBefore(pivot, row, 100))
+    hidden.setBoundsInScreen(Rect(10, 100, 60, 60))
+    hidden.setBoundsInParent(Rect())
+    assertFalse(FocusProcessorForLogicalNavigation.hasClippedControlBefore(pivot, row, 100))
+  }
+
   private fun node(
     parent: AccessibilityNodeInfoCompat? = null,
     text: String? = null,

@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">取消</string>
     <string name="radial_menu_closed">選單已關閉</string>
     <string name="hint_radial_menu">輕觸螢幕中央並向項目滑動，然後放開手指即可選取。在中央放開手指即可關閉。</string>
+    <string name="hint_radial_menu_at_touch">輕觸選單開啟的位置並向項目滑動，然後放開手指即可選取。在中央放開手指即可關閉。</string>
 </resources>

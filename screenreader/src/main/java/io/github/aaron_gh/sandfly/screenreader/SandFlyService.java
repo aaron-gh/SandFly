@@ -98,6 +98,7 @@ import androidx.annotation.VisibleForTesting;
 import androidx.core.content.ContextCompat;
 import androidx.core.os.UserManagerCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.PageItems;
 import io.github.aaron_gh.sandfly.utils.ConcurrentNodeQueries;
 import io.github.aaron_gh.sandfly.utils.Filter;
 import io.github.aaron_gh.sandfly.screenreader.actor.search.SearchScreenNodeStrategy;
@@ -235,7 +236,9 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles;
 import io.github.aaron_gh.sandfly.screenreader.gesture.ItemGestures;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
 import io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardExploration;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
 import io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardHover;
+import io.github.aaron_gh.sandfly.screenreader.gesture.OtherTouchServices;
 import io.github.aaron_gh.sandfly.screenreader.gesture.PowerCommands;
 import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SidewaysSwipe;
@@ -995,6 +998,7 @@ public class SandFlyService extends AccessibilityServiceCompat
 
   private @Nullable SpeechCacheController speechCacheController;
   private @Nullable Boolean useServiceGestureDetection;
+  private @Nullable OtherTouchServices otherTouchServices;
   private LanguageActor languageActor;
   // In general, volume key should work as pass through mode, unless the touch interaction is
   // ongoing or in continuous reading mode. isTouchInteracting denotes the occurrence of key
@@ -1232,6 +1236,7 @@ public class SandFlyService extends AccessibilityServiceCompat
       eventLatencyLogger.destroy();
     }
 
+    stopOtherTouchServices();
     if (shouldUseSandFlyGestureDetection()) {
       unregisterGestureDetection();
     }
@@ -1607,6 +1612,7 @@ public class SandFlyService extends AccessibilityServiceCompat
         touchInteractionMonitor.onTouchInteractionStart(event.getEventTime());
       }
     }
+    BrowseBuffers.onAccessibilityEvent(event);
     if (event.getEventType() == AccessibilityEvent.TYPE_VIEW_SCROLLED
         && FeatureSupport.supportGestureDetection()) {
       // The focused item may have moved, so single taps go by where it is once it is focused
@@ -1683,35 +1689,15 @@ public class SandFlyService extends AccessibilityServiceCompat
       SettingsProfiles.onFocused(AccessibilityEventUtils.sourceCompat(event));
     }
     if (eventType == AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED && pipeline != null) {
-      boolean htmlNavigation = event.getAction() == AccessibilityNodeInfo.ACTION_NEXT_HTML_ELEMENT
-          || event.getAction() == AccessibilityNodeInfo.ACTION_PREVIOUS_HTML_ELEMENT;
       AccessibilityFocusActionHistory.Reader history = pipeline.getActorState().getFocusHistory();
       FocusActionRecord record = history.getLastFocusActionRecord();
-      // Only overlap alert reads with getSource when this event was still waiting as the
-      // next move started. Otherwise let the app answer the focus read first.
-      boolean preparing =
-          htmlNavigation && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-              && processorEventQueue != null && record != null
-              && history.hasNewerPendingWebNavigation(event.getWindowId(), event.getEventTime())
-              && event.getWindowId() == record.getFocusedNode().getWindowId()
-              && WebInterfaceUtils.supportsWebActions(record.getFocusedNode());
-      if (preparing) processorEventQueue.startRegionReads(event);
-      // Other focus events retain Android's default prefetch. For browser navigation, finish
-      // only its ancestor reads before the later collection and hint listeners need them.
-      AccessibilityNodeInfo source = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && htmlNavigation
-          ? AccessibilityEventUtils.getSource(
-              event,
-              AccessibilityNodeInfo.FLAG_PREFETCH_ANCESTORS
-                  | AccessibilityNodeInfo.FLAG_PREFETCH_UNINTERRUPTIBLE)
-          : AccessibilityEventUtils.getSource(event);
+      AccessibilityNodeInfo source = AccessibilityEventUtils.getSource(event);
       if (source != null && record != null
           && source.getWindowId() == record.getFocusedNode().getWindowId()
           && WebInterfaceUtils.supportsWebActions(AccessibilityNodeInfoCompat.wrap(source))) {
         // Resolve queued alerts alongside focus metadata, before the later speech listener
         // needs their answers. No event or feedback is delivered from these worker reads.
-        if (processorEventQueue != null && !preparing) processorEventQueue.prepareWebFocus(event);
-      } else if (preparing) {
-        processorEventQueue.cancelPreparedRegions();
+        if (processorEventQueue != null) processorEventQueue.prepareWebFocus(event);
       }
     }
     // Some launchers, such as Hyperion, don't report that their home screen is shown again after
@@ -3463,6 +3449,10 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (shouldUseSandFlyGestureDetection()) {
       registerGestureDetection();
       setSupportClickableLinks(true);
+      if (VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && otherTouchServices == null) {
+        otherTouchServices = new OtherTouchServices(this, this::onOtherTouchServiceOff);
+        otherTouchServices.start();
+      }
     }
 
     Intent intent = new Intent(INTENT_SANDFLY_ENABLED);
@@ -4356,6 +4346,38 @@ public class SandFlyService extends AccessibilityServiceCompat
 
     // Add event processors. These will process incoming AccessibilityEvents
     // in the order they are added.
+    // The option that the arrow keys select in a page's combobox, which Chromium sends no event for.
+    BrowseBuffers.setActiveOptionListener(
+        text -> {
+          if (pipeline != null) {
+            pipeline
+                .getFeedbackReturner()
+                .returnFeedback(
+                    EVENT_ID_UNTRACKED,
+                    Feedback.speech(
+                        text,
+                        SpeakOptions.create()
+                            .setQueueMode(SpeechController.QUEUE_MODE_INTERRUPT)
+                            .setFlags(FeedbackItem.FLAG_FORCE_FEEDBACK)));
+          }
+        });
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+      BrowseBuffers.setCacheClearer(node -> clearCachedSubtree(node.unwrap()));
+    }
+    // A braille display's pages of a web page go by the browse buffer's items.
+    PageItems.setSource(
+        new PageItems.Source() {
+          @Override
+          public boolean handles(AccessibilityNodeInfoCompat node) {
+            return BrowseBuffers.hasWholeBuffer(node);
+          }
+
+          @Override
+          public @Nullable AccessibilityNodeInfoCompat step(
+              AccessibilityNodeInfoCompat node, boolean forward) {
+            return BrowseBuffers.step(node, forward);
+          }
+        });
     eventFilter =
         new EventFilter(this, compositor, touchMonitor, globalVariables, earlyFocusSpeech);
     eventFilter.setCallerAnnouncer(callerAnnouncer);
@@ -5343,6 +5365,8 @@ public class SandFlyService extends AccessibilityServiceCompat
 
   /** Shuts down the infrastructure in case it has been initialized. */
   protected void shutdownInfrastructure() {
+    BrowseBuffers.clear();
+    PageItems.setSource(null);
     stopNodeQueries();
     setServiceState(ServiceStateListener.SERVICE_STATE_SHUTTING_DOWN);
     if (liftCancelStrip != null) {
@@ -5510,6 +5534,31 @@ public class SandFlyService extends AccessibilityServiceCompat
     onTapExploration();
     touchExplorationInterpreter.onNodeTouched(target, EVENT_ID_UNTRACKED);
     touchExplorationInterpreter.onTouchEndedEarly(EVENT_ID_UNTRACKED);
+  }
+
+  /**
+   * Handles a tap on a web page whose item {@code node} SandFly found in the page's browse buffer
+   * where the finger lifted, or null for none, as touch exploration would: the item is touched, and
+   * the touch ends.
+   */
+  public void onWebItemTapped(@Nullable AccessibilityNodeInfoCompat node) {
+    if (touchExplorationInterpreter == null || PauseController.isPaused()) {
+      return;
+    }
+    onTapExploration();
+    if (node != null) {
+      touchExplorationInterpreter.onNodeTouched(node, EVENT_ID_UNTRACKED);
+    } else {
+      touchExplorationInterpreter.onNothingTouched(EVENT_ID_UNTRACKED);
+    }
+    touchExplorationInterpreter.onTouchEndedEarly(EVENT_ID_UNTRACKED);
+  }
+
+  /** Handles a touch that SandFly found on empty space of a web page in its browse buffer. */
+  public void onWebNothingTouched() {
+    if (touchExplorationInterpreter != null && !PauseController.isPaused()) {
+      touchExplorationInterpreter.onNothingTouched(EVENT_ID_UNTRACKED);
+    }
   }
 
   /** Types the key explored on Gboard when a second finger touches the screen: split tap. */
@@ -6741,6 +6790,7 @@ public class SandFlyService extends AccessibilityServiceCompat
   private boolean releaseTouchHandling() {
     // Android returns no service info once it has disconnected the service.
     boolean connected = getServiceInfo() != null;
+    stopOtherTouchServices();
     if (shouldUseSandFlyGestureDetection()) {
       unregisterGestureDetection();
     }
@@ -7361,6 +7411,26 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (isServiceActive() && shouldUseSandFlyGestureDetection()) {
       unregisterGestureDetection();
       registerGestureDetection();
+    }
+  }
+
+  /**
+   * Sets up gesture detection again after another service that explores by touch turned off: its
+   * release of gesture detection leaves Android detecting gestures, so gestures that only SandFly
+   * detects stop working.
+   */
+  private void onOtherTouchServiceOff() {
+    if (displayIdToTouchInteractionMonitors.size() == 0) {
+      return;
+    }
+    LogUtils.i(TAG, "Another service that explores by touch is off; setting up gestures again");
+    refreshGestureDetection();
+  }
+
+  private void stopOtherTouchServices() {
+    if (VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && otherTouchServices != null) {
+      otherTouchServices.stop();
+      otherTouchServices = null;
     }
   }
 

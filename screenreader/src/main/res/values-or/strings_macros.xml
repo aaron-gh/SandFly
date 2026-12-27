@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">ସ୍କ୍ରିନରେ ଥିବା ତାଲିକା</string>
     <string name="macro_insert_value">ମୂଲ୍ୟ ଖଞ୍ଜନ୍ତୁ</string>
     <string name="macro_value_clipboard">କ୍ଲିପବୋର୍ଡ</string>
+    <string name="macro_do_ask_ai">AIକୁ ପଚାରନ୍ତୁ</string>
+    <string name="macro_add_folder">ଫୋଲ୍ଡର ଯୋଗ କରନ୍ତୁ</string>
+    <string name="macro_folders">ଫୋଲ୍ଡର</string>
+    <string name="macro_folder">ଫୋଲ୍ଡର</string>
+    <string name="macro_no_folder">କୌଣସି ଫୋଲ୍ଡର ନାହିଁ</string>
+    <string name="macro_delete_folder">ଫୋଲ୍ଡର ଡିଲିଟ୍ କରନ୍ତୁ</string>
+    <string name="macro_folder_menu_show_as">ମେନୁ ଏହି ଭାବେ ଦେଖାନ୍ତୁ</string>
+    <string name="macro_delete_folder_confirm"><xliff:g id="name" example="Messages">%1$s</xliff:g> ଫୋଲ୍ଡର ଡିଲିଟ୍ କରିବେ? ଏହାର ମାକ୍ରୋଗୁଡ଼ିକ ଏଥିରୁ ବାହାରକୁ ଯିବ।</string>
+    <string name="macro_silent_stop">“ମିଳିଲା ନାହିଁ” କିମ୍ବା “ସମୟ ସମାପ୍ତ” ହେଲେ ନୀରବରେ ବନ୍ଦ କରନ୍ତୁ</string>
+    <string name="macro_folders_full">ଯୋଗ ହେଲା ନାହିଁ: <xliff:g id="count" example="1000">%1$d</xliff:g>ଟି ଫୋଲ୍ଡର ଅଛି</string>
+    <string name="macro_folder_command">ମାକ୍ରୋ ଫୋଲ୍ଡର <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">ମାକ୍ରୋ ଫୋଲ୍ଡର <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">ଏକ ଅଡିଓ ଡିଭାଇସ୍ କନେକ୍ଟ ହେଲେ ଚଲାନ୍ତୁ</string>
+    <string name="macro_on_disconnect">ଏକ ଅଡିଓ ଡିଭାଇସ୍ ଡିସକନେକ୍ଟ ହେଲେ ଚଲାନ୍ତୁ</string>
+    <string name="macro_value_audio">କନେକ୍ଟ ହୋଇଥିବା ଅଡିଓ ଡିଭାଇସ୍</string>
 </resources>

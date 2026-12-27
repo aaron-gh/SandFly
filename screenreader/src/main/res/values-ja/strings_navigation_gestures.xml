@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">次の見出し 5</string>
   <string name="shortcut_previous_heading_6">前の見出し 6</string>
   <string name="shortcut_next_heading_6">次の見出し 6</string>
+    <string name="shortcut_text_start">テキストの先頭</string>
+    <string name="shortcut_text_end">テキストの末尾</string>
 </resources>

@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">ব্যবহার করবেন না</string>
   <string name="next_keyboard">পরের কীবোর্ড</string>
   <string name="braille_tutorial_title">ব্রেইল কীবোর্ড টিউটোরিয়াল</string>
-  <string name="tutorial_intro_description">ব্রেইল কীবোর্ড দিয়ে স্ক্রিনে ট্যাপ করে ছয়-ডট ব্রেইল লিখতে পারেন।\n\nআপনি ইউনিফাইড ইংলিশ ব্রেইল ব্যবহার করছেন। টাইপ করার ভাষা বদলাতে SandFly সেটিংসে যান।\n\nব্রেইল টাইপ করতে ফোনটি অন্যভাবে ধরতে ও ব্যবহার করতে হবে।</string>
+  <string name="tutorial_intro_description_phone">ব্রেইল কীবোর্ড দিয়ে স্ক্রিনে ট্যাপ করে ছয়-ডট ব্রেইল লিখতে পারেন।\n\nআপনি ইউনিফাইড ইংলিশ ব্রেইল ব্যবহার করছেন। টাইপ করার ভাষা বদলাতে SandFly সেটিংসে যান।\n\nব্রেইল টাইপ করতে ফোনটি অন্যভাবে ধরতে ও ব্যবহার করতে হবে।</string>
+  <string name="tutorial_intro_description_tablet">ব্রেইল কীবোর্ড দিয়ে স্ক্রিনে ট্যাপ করে ছয়-ডট ব্রেইল লিখতে পারেন।\n\nআপনি ইউনিফাইড ইংলিশ ব্রেইল ব্যবহার করছেন। ইনপুট ভাষা বদলাতে SandFly সেটিংসে যান।</string>
   <string name="next_step">পরের</string>
   <string name="leave_keyboard">ব্রেইল কীবোর্ড থেকে বেড়িয়ে যান</string>
   <string name="hold_six_fingers_description">ব্রেইল কীবোর্ডে SandFly-এর সাধারণ জেসচার ব্যবহার করতে পারবেন না।\n\nশুরু করতে, টাইপ করার সময় ছয়টি ব্রেইল ডটের অবস্থান সেট করি।</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">এখন থেকে SandFly-এর সাধারণ জেসচার ব্যবহার করতে পারবেন না। ব্রেইল কীবোর্ড ব্যবহারের সময় SandFly উপলভ্য থাকে না।\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">প্রথমে আপনার ফোনটি ঘোরান যাতে স্ক্রিনটি আপনার থেকে দূরে সরিয়ে নিয়ে যাওয়া যায়।\n\nএরপরে, ফোনটিকে অনুভূমিকভাবে ঘুরিয়ে ল্যান্ডস্কেপ অবস্থানে নিয়ে আসুন। আপনাকে ফোনের প্রান্তগুলি ধরতে হবে। আপনার ডান হাতটি USB পোর্টের শেষে ধরে রাখা উচিত। তিনটি মাঝের আঙুল স্ক্রিনের উপর রাখুন এবং বৃদ্ধাঙ্গুষ্ঠ ও কনিষ্ঠা ব্যবহার করে ফোনটি ধরুন।\n\nআপনি প্রস্তুত হয়ে গেলে, চালিয়ে যেতে স্ক্রিনে ডবল ট্যাপ করুন।\n\nব্রেইল কীবোর্ড থেকে বেরিয়ে যেতে, ৩টি আঙুল ব্যবহার করে নিচের দিকে সোয়াইপ করুন। এটি করার ফলে আপনার আসল কীবোর্ডটি ফিরে আসবে।</string>
   <string name="rotate_orientation_continue_announcement">আপনার ফোনটি উল্লম্ব অবস্থানে রয়েছে। চালিয়ে যেতে, আপনার ফোনটিকে অনুভূমিকভাবে ঘোরান যাতে লম্বা দিকটি নিচে থাকে। তারপরে আপনার থেকে দূরে সরিয়ে নিয়ে যেতে আপনার স্ক্রিনটি ঘোরান। আপনি প্রস্তুত হয়ে গেলে, চালিয়ে যেতে স্ক্রিনে ডবল ট্যাপ করুন।</string>
-  <string name="type_letter_a_announcement">স্ক্রিনটি আপনার থেকে দূরে সরিয়ে রাখুন। ফোনের প্রান্তগুলিতে দুই হাতে আপনার ফোনটি এমন ভাবে ধরুন যাতে তিনটি মাঝের আঙুল ব্যবহার করে স্ক্রিন স্পর্শ করতে পারেন।\n\nআপনার বাঁহাতের তর্জনী ডট ১-এর উপরে থাকতে হবে। এবার, \"A\" অক্ষরটি টাইপ করতে ডট ১-এ ট্যাপ করুন।</string>
+  <string name="type_letter_a_announcement_phone">স্ক্রিনটি আপনার থেকে দূরে সরিয়ে রাখুন। ফোনের প্রান্তগুলিতে দুই হাতে আপনার ফোনটি এমন ভাবে ধরুন যাতে তিনটি মাঝের আঙুল ব্যবহার করে স্ক্রিন স্পর্শ করতে পারেন।\n\nআপনার বাঁহাতের তর্জনী ডট ১-এর উপরে থাকতে হবে। এবার, \"A\" অক্ষরটি টাইপ করতে ডট ১-এ ট্যাপ করুন।</string>
+  <string name="type_letter_a_announcement_tablet">আপনার বাঁ হাতের তর্জনী ১ নম্বর ডটে থাকা উচিত। এবার “A” অক্ষরটি লিখতে ১ নম্বর ডটে ট্যাপ করুন।</string>
   <string name="type_letter_a_inactive_announcement">\"A\" টাইপ করতে আপনার বাঁহাতের তর্জনী দিয়ে ডট ১-এ ট্যাপ করুন</string>
   <string name="type_letter_inactive_announcement">%2$s অক্ষরটি টাইপ করতে %1$s-এ ট্যাপ করুন</string>
   <string name="swipe_left_announcement">কোনও অক্ষর মুছতে, বাঁদিকে সোয়াইপ করুন। এখনই ব্যবহার করে দেখুন।</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">কীবোর্ড লুকান। সাধারণত, এটি করলেই কীবোর্ড লুকিয়ে যাবে। ব্রেইল কীবোর্ড খোলা আছে কারণ আপনি এখনও টিউটোরিয়ালে রয়েছেন।</string>
   <string name="swipe_down_3_fingers_announcement">অন্য কীবোর্ডে পাল্টাতে, ৩টি আঙুল ব্যবহার করে নিচের দিকে সোয়াইপ করুন। এখনই ব্যবহার করে দেখুন।</string>
   <string name="swipe_down_3_fingers_completed_announcement">পরের কীবোর্ড। সাধারনত, এটি করলেই পরের কীবোর্ডে পাল্টে যাবে। এই সময়, আপনি ব্রেইল কীবোর্ডে রয়েছেন কারণ আপনি এখনও টিউটোরিয়াল ব্যবহার করছেন।</string>
-  <string name="swipe_up_3_fingers_announcement">এছাড়াও আপনি টেবিলের উপর ফোনটি স্বাভাবিক অবস্থায় রেখে টেবিলটপ মোডে টাইপ করতে পারেন টিউটোরিয়াল সম্পূর্ণ করার জন্য, ৩টি আঙ্গুল দিয়ে উপরের দিকে সোয়াইপ করে \'টিউটোরিয়াল সম্পূর্ণ করুন\' বিকল্পটি খুঁজুন</string>
-  <string name="open_context_menu_announcement">বিকল্প মেনু খোলা আছে। ফোনটি উল্টে স্ক্রিন আপনার দিকে রাখুন এবং স্বাভাবিকভাবে ধরুন। এখন আপনি নেভিগেট করতে SandFly-এর সাধারণ জেসচার ব্যবহার করতে পারেন। আরও বিকল্প দেখতে ডান দিকে সোয়াইপ করুন।</string>
+  <string name="swipe_up_3_fingers_announcement_phone">এছাড়াও আপনি টেবিলের উপর ফোনটি স্বাভাবিক অবস্থায় রেখে টেবিলটপ মোডে টাইপ করতে পারেন টিউটোরিয়াল সম্পূর্ণ করার জন্য, ৩টি আঙ্গুল দিয়ে উপরের দিকে সোয়াইপ করে \'টিউটোরিয়াল সম্পূর্ণ করুন\' বিকল্পটি খুঁজুন</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">টিউটোরিয়াল শেষ করতে তিন আঙুল দিয়ে ওপরের দিকে সোয়াইপ করুন এবং টিউটোরিয়াল শেষ করার বিকল্পটি খুঁজুন</string>
+  <string name="open_context_menu_announcement_phone">বিকল্প মেনু খোলা আছে। ফোনটি উল্টে স্ক্রিন আপনার দিকে রাখুন এবং স্বাভাবিকভাবে ধরুন। এখন আপনি নেভিগেট করতে SandFly-এর সাধারণ জেসচার ব্যবহার করতে পারেন। আরও বিকল্প দেখতে ডান দিকে সোয়াইপ করুন।</string>
+  <string name="open_context_menu_announcement_tablet">বিকল্প মেনু খোলা আছে। এখন আপনি নেভিগেট করতে SandFly-এর সাধারণ অঙ্গভঙ্গি ব্যবহার করতে পারেন। আরও বিকল্প দেখতে ডান দিকে সোয়াইপ করুন।</string>
   <string name="hold_six_fingers_announcement">%s\nটেবিলের উপর আপনার ডিভাইসটি স্বাভাবিক অবস্থায় রাখুন। তারপরে, ট্যাপ করে প্রতিটি হাতের মাঝের ৩টি আঙ্গুল দিয়ে এমনভাবে স্ক্রিনটি ধরে থাকুন, যাতে আপনি সহজেই টাইপ করতে পারেন।</string>
   <string name="hold_six_fingers_inactive_announcement">টেবিলের উপর আপনার ডিভাইসটি স্বাভাবিক অবস্থায় রাখুন। তারপরে, ট্যাপ করে প্রতিটি হাতের মাঝের ৩টি আঙ্গুল দিয়ে এমনভাবে স্ক্রিনটি ধরে থাকুন, যাতে আপনি সহজেই টাইপ করতে পারেন।</string>
-  <string name="finish_tutorial_announcement">ব্রেইল কীবোর্ড দেখানো হচ্ছে। আপনার ফোনটি ঘোরান যাতে স্ক্রিনটি আপনার থেকে দূরে সরিয়ে নিয়ে যাওয়া যায়। ফোনটিকে অনুভূমিকভাবে ঘুরিয়ে ল্যান্ডস্কেপ অবস্থানে নিয়ে আসুন। তারপর টাইপ করা শুরু করুন।</string>
+  <string name="finish_tutorial_announcement_phone">ব্রেইল কীবোর্ড দেখানো হচ্ছে। আপনার ফোনটি ঘোরান যাতে স্ক্রিনটি আপনার থেকে দূরে সরিয়ে নিয়ে যাওয়া যায়। ফোনটিকে অনুভূমিকভাবে ঘুরিয়ে ল্যান্ডস্কেপ অবস্থানে নিয়ে আসুন। তারপর টাইপ করা শুরু করুন।</string>
+  <string name="finish_tutorial_announcement_tablet">ব্রেইল কীবোর্ড দেখানো হচ্ছে।</string>
   <string name="perform_hide_keyboard_announcement">কীবোর্ড লুকান</string>
   <string name="perform_switch_keyboard_announcement">কীবোর্ড পাল্টান</string>
   <string name="perform_submit_text_announcement">টেক্সট জমা দিন</string>
@@ -263,4 +268,13 @@
         <item quantity="one">%dটি অটোকমপ্লিট সাজেশন</item>
         <item quantity="other">%dটি অটোকমপ্লিট সাজেশন</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">শব্দের সাজেশন</string>
+    <string name="title_pref_braille_next_word_suggestions">পরের শব্দের সাজেশন</string>
+    <string name="title_pref_ignored_edges">উপেক্ষা করা প্রান্ত</string>
+    <string name="title_pref_ignored_edge_top">উপরের প্রান্ত</string>
+    <string name="title_pref_ignored_edge_bottom">নিচের প্রান্ত</string>
+    <string name="title_pref_ignored_edge_left">বাম প্রান্ত</string>
+    <string name="title_pref_ignored_edge_right">ডান প্রান্ত</string>
+    <string name="value_ignored_edge_off">বন্ধ</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> সেমি</string>
 </resources>

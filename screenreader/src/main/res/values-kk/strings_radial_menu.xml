@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Бас тарту</string>
     <string name="radial_menu_closed">Мәзір жабылды</string>
     <string name="hint_radial_menu">Экранның ортасын түртіп, элементке қарай сырғытыңыз, содан кейін таңдау үшін саусағыңызды көтеріңіз. Жабу үшін саусақты ортада көтеріңіз.</string>
+    <string name="hint_radial_menu_at_touch">Мәзір ашылған жерді түртіп, элементке қарай сырғытыңыз, содан кейін оны таңдау үшін саусақты көтеріңіз. Жабу үшін ортасында көтеріңіз.</string>
 </resources>

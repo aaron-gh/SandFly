@@ -27,10 +27,12 @@
     <string name="macro_step_replace_value">Sostituisci il testo con <xliff:g id="text" example="On my way">%1$s</xliff:g></string>
     <plurals name="macro_step_wait_seconds">
         <item quantity="one">Attendi <xliff:g id="count" example="1">%d</xliff:g> secondo</item>
+        <item quantity="many">Attendi <xliff:g id="count" example="2">%d</xliff:g> secondi</item>
         <item quantity="other">Attendi <xliff:g id="count" example="2">%d</xliff:g> secondi</item>
     </plurals>
     <plurals name="macro_step_wait_milliseconds">
         <item quantity="one">Attendi <xliff:g id="count" example="1">%d</xliff:g> millisecondo</item>
+        <item quantity="many">Attendi <xliff:g id="count" example="500">%d</xliff:g> millisecondi</item>
         <item quantity="other">Attendi <xliff:g id="count" example="500">%d</xliff:g> millisecondi</item>
     </plurals>
     <string name="macro_step_unavailable">Non disponibile</string>
@@ -57,6 +59,7 @@
     <string name="macro_step_wait_until_value">Attendi finché <xliff:g id="condition" example="Item on screen: Send">%1$s</xliff:g></string>
     <plurals name="macro_step_repeat_value">
         <item quantity="one">Ripeti <xliff:g id="count" example="1">%d</xliff:g> volta</item>
+        <item quantity="many">Ripeti <xliff:g id="count" example="3">%d</xliff:g> volte</item>
         <item quantity="other">Ripeti <xliff:g id="count" example="3">%d</xliff:g> volte</item>
     </plurals>
     <string name="macro_times">Volte</string>
@@ -237,4 +240,19 @@
     <string name="macro_list_on_screen">Elenco sullo schermo</string>
     <string name="macro_insert_value">Inserisci valore</string>
     <string name="macro_value_clipboard">Appunti</string>
+    <string name="macro_do_ask_ai">Chiedi all\'AI</string>
+    <string name="macro_add_folder">Aggiungi cartella</string>
+    <string name="macro_folders">Cartelle</string>
+    <string name="macro_folder">Cartella</string>
+    <string name="macro_no_folder">Nessuna cartella</string>
+    <string name="macro_delete_folder">Elimina cartella</string>
+    <string name="macro_folder_menu_show_as">Mostra il menu come</string>
+    <string name="macro_delete_folder_confirm">Eliminare la cartella <xliff:g id="name" example="Messages">%1$s</xliff:g>? Le sue macro vengono spostate fuori dalla cartella.</string>
+    <string name="macro_silent_stop">Interrompi senza annuncio in caso di Non trovato o Tempo scaduto</string>
+    <string name="macro_folders_full">Non aggiunta: ci sono <xliff:g id="count" example="1000">%1$d</xliff:g> cartelle</string>
+    <string name="macro_folder_command">Cartella di macro <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Cartella di macro <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Esegui quando si connette un dispositivo audio</string>
+    <string name="macro_on_disconnect">Esegui quando si disconnette un dispositivo audio</string>
+    <string name="macro_value_audio">Dispositivi audio connessi</string>
 </resources>

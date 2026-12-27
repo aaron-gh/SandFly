@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">မလုပ်တော့</string>
     <string name="radial_menu_closed">မီနူး ပိတ်လိုက်သည်</string>
     <string name="hint_radial_menu">ဖန်သားပြင်၏ အလယ်ကိုထိပြီး အရာတစ်ခုဆီသို့ လျှောချပြီးနောက် ၎င်းကို ရွေးချယ်ရန် မြှောက်ပါ။ ပိတ်ရန် အလယ်ကို ကြွပါ။</string>
+    <string name="hint_radial_menu_at_touch">မီနူး ပွင့်လာသည့်နေရာကို ထိပြီး အရာတစ်ခုဆီသို့ ဆွဲပါ၊ ထို့နောက် ရွေးရန် ကြွပါ။ ပိတ်ရန် အလယ်တွင် ကြွပါ။</string>
 </resources>

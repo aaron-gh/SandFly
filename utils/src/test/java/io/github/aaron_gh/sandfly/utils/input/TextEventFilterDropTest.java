@@ -19,9 +19,13 @@ package io.github.aaron_gh.sandfly.utils.input;
 import static org.junit.Assert.assertEquals;
 import static org.robolectric.Shadows.shadowOf;
 
+import android.os.SystemClock;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.EditText;
+import io.github.aaron_gh.sandfly.utils.monitor.RecentUserInput;
+import io.github.aaron_gh.sandfly.utils.monitor.VoiceActionDelegate;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.Before;
@@ -30,6 +34,7 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowSystemClock;
 
 /** Which text changes that come straight after another one are still sent on. */
 @RunWith(RobolectricTestRunner.class)
@@ -266,6 +271,48 @@ public class TextEventFilterDropTest {
   public void secondWordEndingChangeIsDropped() {
     change(START, "hello ");
     change(START + 50, "hello ");
+    assertEquals(1, sent.size());
+  }
+
+  /** Makes an app record the microphone outside a call when [recording]. */
+  private void recordOutsideCall(boolean recording) {
+    filter.setVoiceActionDelegate(
+        new VoiceActionDelegate() {
+          @Override
+          public boolean isMicrophoneActiveOutsideCall() {
+            return recording;
+          }
+        });
+  }
+
+  /** Moves the clock well past the last user input, which a test before may have marked. */
+  private static void passUserInput() {
+    long sinceInput = SystemClock.uptimeMillis() - RecentUserInput.lastInputUptimeMs();
+    ShadowSystemClock.advanceBy(Duration.ofMillis(Math.max(0, 3000 - sinceInput)));
+  }
+
+  @Test
+  public void changeWhileAnAppRecordsAndTheUserDidNothingIsDropped() {
+    recordOutsideCall(true);
+    passUserInput();
+    change(START, TextEventInterpretation.TEXT_REPLACE, "");
+    assertEquals(0, sent.size());
+  }
+
+  @Test
+  public void changeRightAfterUserInputWhileAnAppRecordsIsSent() {
+    recordOutsideCall(true);
+    passUserInput();
+    RecentUserInput.mark();
+    change(START, TextEventInterpretation.TEXT_REPLACE, "");
+    assertEquals(1, sent.size());
+  }
+
+  @Test
+  public void changeWhileNoAppRecordsIsSent() {
+    recordOutsideCall(false);
+    passUserInput();
+    change(START, TextEventInterpretation.TEXT_REPLACE, "");
     assertEquals(1, sent.size());
   }
 }

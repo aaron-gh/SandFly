@@ -11,11 +11,11 @@ Android przekazuje każdy klawisz wszystkim usługom ułatwień dostępu, które
 
 ## Ustawienia użytkownika {#what-the-user-controls}
 
-- Każda aplikacja, która deklaruje przejmowanie klawiszy albo ma poniższe uprawnienie, może przejmować klawisze, dopóki użytkownik jej nie odznaczy w **Skróty klawiszowe** > **Keyboard input to apps**. Deklaracje i żądania aplikacji nie obowiązują wtedy.
+- Każda aplikacja, która deklaruje przejmowanie klawiszy albo ma poniższe uprawnienie, może przejmować klawisze, dopóki użytkownik jej nie odznaczy w **Skróty klawiszowe** > **Przekazywanie naciśnięć klawiszy do aplikacji**. Deklaracje i żądania aplikacji nie obowiązują wtedy.
 - Skrót polecenia **Włącz lub wyłącz obsługę klawiatury przez SandFly** zostaje przy SandFly. Naciśnięty, gdy aplikacja przejmuje wszystkie klawisze, sprawia, że aplikacja nie przejmuje żadnego klawisza, dopóki nie wyśle nowego żądania, nie ustawi ponownie stanu albo znów nie znajdzie się na pierwszym planie. Naciśnięty ponownie, oddaje jej klawisze.
 - Gdy urządzenie jest zablokowane, klawisze przejmuje tylko aplikacja na pierwszym planie.
 - Gdy aplikacja zaczyna przejmować wszystkie klawisze, SandFly mówi „Przekazywanie naciśnięć klawiszy do aplikacji” i nazwę aplikacji, a gdy przestaje, mówi „Obsługa klawiatury przez SandFly włączona”. Przejęcie tylko niektórych klawiszy nie jest odczytywane.
-- Klawisze głośności zostają przy SandFly, chyba że aplikacja je wymieni. Odblokowanie dotyku przez przytrzymanie obu klawiszy głośności działa zawsze.
+- Klawisze głośności i klawisz zasilania zostają przy SandFly, chyba że aplikacja je wymieni. Odblokowanie dotyku przez przytrzymanie obu klawiszy głośności działa zawsze.
 
 ## Wybór klawiszy {#which-keys-apply}
 
@@ -57,10 +57,10 @@ W pliku `res/xml/keyboard_input.xml` każdy element `<keys>` wewnątrz `<keyboar
 
 | Atrybut | Znaczenie |
 | --- | --- |
-| `codes` | Klawisze rozdzielone spacjami lub przecinkami: nazwy w zapisie `KeyEvent`, z `KEYCODE_` lub bez, np. `F1` albo `KEYCODE_F1`, albo liczby. Bez `codes` wszystkie klawisze oprócz klawiszy głośności. Nazwa nieznana SandFly pomija regułę. |
+| `codes` | Klawisze rozdzielone spacjami lub przecinkami: nazwy w zapisie `KeyEvent`, z `KEYCODE_` lub bez, np. `F1` albo `KEYCODE_F1`, albo liczby. Bez `codes` wszystkie klawisze oprócz klawiszy głośności i klawisza zasilania. Nazwa lub liczba, która nie jest kodem klawisza, pomija regułę. |
 | `activity` | Aktywność na pierwszym planie w zapisie z manifestu: `.RemoteActivity`, `RemoteActivity` lub `com.example.remote.RemoteActivity`. `*` pasuje do każdej aktywności. |
 | `state` | Stan ostatnio ustawiony przez aplikację metodą `setState`. Reguła ze stanem nie pasuje, dopóki aplikacja go nie ustawi. |
-| `background` | `true`: reguła obowiązuje także wtedy, gdy aplikacja nie jest na pierwszym planie. Reguła z `activity` obowiązuje tylko na pierwszym planie. |
+| `background` | `true`: reguła obowiązuje także wtedy, gdy aplikacja nie jest na pierwszym planie. Reguła z `activity` obowiązuje tylko na pierwszym planie. Każda wartość inna niż `true` lub `false` pomija regułę. |
 
 Reguła bez `activity` lub `state` obowiązuje w każdej aktywności lub każdym stanie. Pasujące reguły się sumują. SandFly czyta do 64 reguł, w każdej do 256 klawiszy, i pomija nieznane elementy.
 
@@ -75,6 +75,8 @@ Zadeklaruj uprawnienie w manifeście:
 ```xml
 <uses-permission android:name="io.github.aaron_gh.sandfly.permission.KEYBOARD_INPUT" />
 ```
+
+SandFly sprawdza, czy manifest deklaruje uprawnienie, a nie to, czy Android je przyznał: Android przyznaje je tylko wtedy, gdy SandFly zainstalowano przed instalacją lub ostatnią aktualizacją Twojej aplikacji.
 
 Na Androidzie 11 i nowszym dodaj też widoczność SandFly:
 
@@ -121,11 +123,11 @@ keyboardInput.setState(client, null)
 
 | Metoda | Działanie |
 | --- | --- |
-| `requestAllKeys(client, background)` | Wszystkie klawisze oprócz klawiszy głośności. Gdy `background` ma wartość true, także wtedy, gdy aplikacja nie jest na pierwszym planie. |
-| `requestKeys(client, keyCodes, background)` | Klawisze o kodach z `keyCodes`, do 256, także klawisze głośności, jeśli są wymienione. Gdy `background` ma wartość true, także wtedy, gdy aplikacja nie jest na pierwszym planie. |
+| `requestAllKeys(client, background)` | Wszystkie klawisze oprócz klawiszy głośności i klawisza zasilania. Gdy `background` ma wartość true, także wtedy, gdy aplikacja nie jest na pierwszym planie. |
+| `requestKeys(client, keyCodes, background)` | Klawisze o kodach z `keyCodes`, do 256, także klawisze głośności i klawisz zasilania, jeśli są wymienione. Liczby, które nie są kodami klawiszy, są ignorowane. Gdy `background` ma wartość true, także wtedy, gdy aplikacja nie jest na pierwszym planie. |
 | `stop(client)` | Aplikacja nie przejmuje klawiszy, nawet jeśli deklaruje je manifest, do następnego żądania lub wywołania `reset`. |
 | `reset(client)` | Usuwa żądanie, więc znów obowiązuje deklaracja z manifestu. |
-| `setState(client, state)` | Ustawia stan, do którego pasują reguły deklaracji. `null` go czyści. |
+| `setState(client, state)` | Ustawia stan, do którego pasują reguły deklaracji. `null` lub pusty ciąg go czyści. Stany dłuższe niż 256 znaków są ignorowane. |
 
 Każde żądanie zastępuje poprzednie. Wywołania są jednokierunkowe i wracają od razu. Żądanie bez `background` obowiązuje tylko wtedy, gdy aplikacja jest na pierwszym planie. Wysłane w tle zacznie obowiązywać, gdy aplikacja przejdzie na pierwszy plan.
 

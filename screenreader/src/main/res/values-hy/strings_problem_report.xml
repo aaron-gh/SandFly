@@ -82,4 +82,10 @@
     <string name="report_notification_reply">Պատասխան <xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>-ին</string>
     <string name="report_notification_status"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>: <xliff:g id="status" example="Closed, completed">%2$s</xliff:g></string>
     <string name="title_pref_privacy_policy">Գաղտնիության քաղաքականություն</string>
+    <string name="title_pref_share_log">Կիսվել մատյանով</string>
+    <string name="share_log_note">Մատյանը կարող է պարունակել էկրանի տեքստ և մուտքագրված տեքստ։</string>
+    <string name="share_log_preparing">Մատյանը պատրաստվում է</string>
+    <string name="share_log_failed">Մատյանով չհաջողվեց կիսվել։</string>
+    <string name="problem_report_missing_title">Մուտքագրեք վերնագիր։</string>
+    <string name="problem_report_missing_description">Մուտքագրեք նկարագրություն։</string>
 </resources>

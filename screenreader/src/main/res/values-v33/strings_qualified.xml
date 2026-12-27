@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The -v33 versions of the strings in values/strings_qualified.xml. -->
+<resources>
+  <string name="sandfly_service_html_description" translatable="false">@string/sandfly_service_html_description_v33</string>
+</resources>

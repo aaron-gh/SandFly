@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">Список на екранот</string>
     <string name="macro_insert_value">Вметни вредност</string>
     <string name="macro_value_clipboard">Клипборд</string>
+    <string name="macro_do_ask_ai">Прашај ВИ</string>
+    <string name="macro_add_folder">Додај папка</string>
+    <string name="macro_folders">Папки</string>
+    <string name="macro_folder">Папка</string>
+    <string name="macro_no_folder">Без папка</string>
+    <string name="macro_delete_folder">Избриши папка</string>
+    <string name="macro_folder_menu_show_as">Прикажи го менито како</string>
+    <string name="macro_delete_folder_confirm">Да се избрише папката <xliff:g id="name" example="Messages">%1$s</xliff:g>? Нејзините макра се преместуваат надвор од неа.</string>
+    <string name="macro_silent_stop">Запри без говор при „Не е пронајдено“ или „Истече времето“</string>
+    <string name="macro_folders_full">Не е додадено: има <xliff:g id="count" example="1000">%1$d</xliff:g> папки</string>
+    <string name="macro_folder_command">Папка со макра <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Папка со макра <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Изврши кога ќе се поврзе аудиоуред</string>
+    <string name="macro_on_disconnect">Изврши кога ќе се исклучи аудиоуред</string>
+    <string name="macro_value_audio">Поврзани аудиоуреди</string>
 </resources>

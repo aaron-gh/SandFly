@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Pantalla visible</string>
     <string name="individual_sound_full_charge">Carga completa</string>
     <string name="individual_sound_emoji">Emojis</string>
+    <string name="individual_sound_unlock">Desbloqueo</string>
+    <string name="individual_vibration_braille_space_or_cursor">Teclado braille: espacio o movimiento del cursor</string>
+    <string name="individual_vibration_braille_delete">Teclado braille: borrado de un carácter</string>
 </resources>

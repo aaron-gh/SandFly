@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Agregar comando</string>
     <string name="script_builder_triggers">Activadores</string>
     <string name="script_builder_add_trigger">Agregar activador</string>
+    <string name="script_builder_steps">Pasos</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d paso</item>
         <item quantity="many">%1$d pasos</item>
@@ -271,6 +272,7 @@
     <string name="script_builder_read">Organizar lo que se lee</string>
     <plurals name="script_builder_read_parts">
         <item quantity="one">%1$d parte</item>
+        <item quantity="many">%1$d partes</item>
         <item quantity="other">%1$d partes</item>
     </plurals>
     <string name="script_builder_read_add">Agregar una parte</string>

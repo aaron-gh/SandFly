@@ -2,12 +2,13 @@
 
 **Trợ giúp và phản hồi** trong phần cài đặt SandFly có:
 
-- **Hướng dẫn sử dụng**: hướng dẫn này. Xem [](#getting-started-user-guide).
+- **Hướng dẫn sử dụng**: hướng dẫn này. Không hiển thị trên đồng hồ. Xem [](#getting-started-user-guide).
 - **Hướng dẫn về SandFly**: phần hướng dẫn tương tác. Xem [](#help-tutorial).
 - **Thực hành cử chỉ**: bài thực hành cử chỉ trong phần hướng dẫn. Xem [](#help-tutorial).
 - **Thực hành bàn phím**: bật chế độ thực hành bàn phím. SandFly đọc từng phím được nhấn và lệnh của phím đó, và không chạy lệnh nào. Dùng được khi SandFly bật; không hiển thị trên đồng hồ. Xem [](#keyboards-practice).
 - **Luyện cử chỉ**: các bài tập đo cử chỉ theo các giới hạn mà SandFly dùng. Không hiển thị trên đồng hồ và TV. Xem [](#gestures-trainer).
 - **Gửi phản hồi**: báo cáo sự cố và đề xuất gửi cho nhà phát triển SandFly, cùng các câu trả lời. Xem [](#help-feedback).
+- **Chia sẻ nhật ký**: nhật ký SandFly dưới dạng tệp văn bản, để gửi bằng ứng dụng khác. Không hiển thị trên đồng hồ. Xem [](#help-share-log).
 - **Lịch sử phiên bản**: ghi chú phát hành của mọi bản phát hành SandFly. Xem [](#help-version-history).
 - **Chính sách quyền riêng tư**: chính sách quyền riêng tư của SandFly. Xem [](#help-version-history).
 
@@ -64,7 +65,11 @@ Báo cáo luôn có các trường bạn đã điền, cùng phiên bản và s�
 - Sự cố gần nhất và lần gần nhất SandFly tắt, cùng những lần SandFly ngừng phản hồi trong giây lát.
 - Các dịch vụ hỗ trợ tiếp cận đang bật, và các lần nhấn phím âm lượng và phím Enter gần nhất.
 - Các thông báo được đọc, thông báo, thông báo ngắn và tên cửa sổ gần nhất mà ứng dụng gửi, kèm ứng dụng đã gửi và phần đầu văn bản.
+- Các cửa sổ trên màn hình mỗi lần **Gửi phản hồi** được mở từ trình đơn SandFly hoặc bằng lệnh của mục này, kèm số mục trong các cửa sổ của ứng dụng, không kèm văn bản của các mục đó.
 - Nơi tiêu điểm di chuyển đến sau Quay lại, thời gian kiểm tra các điều kiện **Chỉ hiện trong Thao tác khi** của macro, những gì phát và ghi âm thanh, và thao tác nhập từ cửa sổ bật lên ký tự thay thế của Gboard.
+- Mức sử dụng pin của SandFly, và cách các tiến trình SandFly gần nhất kết thúc.
+- Từng lần kích hoạt và nhấn giữ mục có tiêu điểm, di chuyển trong văn bản bằng chế độ điều khiển chức năng đọc, thay đổi văn bản trong trường chỉnh sửa và lời nói sau đó, thao tác nhập, các phím được nhấn trong hộp thoại phím tắt, thao tác chạm vào trình đơn cạnh, thao tác chạm kết thúc muộn, và những gì các trường tìm kiếm chế độ cài đặt đã thực hiện.
+- Những gì SandFly đọc khi màn hình tắt, thông báo cuộc gọi đến và thông báo người gọi, cùng từng lần kiểm tra, tải xuống và cài đặt bản cập nhật.
 - Nhật ký của các tiến trình SandFly khác, chẳng hạn như AI trên thiết bị.
 
 Để báo cáo sự cố ngay sau khi sự cố xảy ra, hãy mở **Gửi phản hồi** trước khi làm bất kỳ việc gì khác, để nhật ký vẫn còn ghi sự cố đó.
@@ -92,6 +97,12 @@ Khi SandFly bật, SandFly kiểm tra câu trả lời và thay đổi trạng t
 
 Lệnh **Báo cáo câu trả lời của AI** mở một báo cáo mới kèm văn bản gần nhất mà một mô hình AI đưa ra, chẳng hạn như nội dung mô tả hình ảnh hoặc màn hình, kết quả nhận dạng trực tiếp hoặc kết quả của một tác vụ agent. Dùng lệnh này để báo cáo câu trả lời sai hoặc xúc phạm. SandFly chỉ giữ câu trả lời gần nhất, cho đến khi SandFly dừng. Nếu chưa có câu trả lời nào của AI, SandFly thông báo điều đó. Hãy gán lệnh này cho một cử chỉ hoặc phím trong **Lệnh**. Xem [](#commands) và [](#descriptions).
 
+### Chia sẻ nhật ký {#help-share-log}
+
+**Trợ giúp và phản hồi** > **Chia sẻ nhật ký** ghi nhật ký mà **Bao gồm nhật ký SandFly** thêm vào báo cáo thành một tệp văn bản, rồi mở trang chia sẻ của Android với tệp đó. Dùng mục này để gửi nhật ký cho người khác ngoài nhà phát triển SandFly, chẳng hạn như tác giả của một tập lệnh, bằng ứng dụng nhắn tin hoặc email. Tệp bắt đầu bằng phiên bản và số bản dựng của SandFly, phiên bản Android và thiết bị.
+
+Nhật ký được đọc khi bạn chọn **Chia sẻ nhật ký**, và SandFly đọc “Đang chuẩn bị nhật ký” trong khi đọc nhật ký. Lần đầu tiên, một hộp thoại cho biết nhật ký có thể chứa văn bản trên màn hình và văn bản đã nhập; chọn **Chia sẻ** để tiếp tục. SandFly chỉ giữ tệp nhật ký mới nhất.
+
 ### Lịch sử phiên bản và chính sách quyền riêng tư {#help-version-history}
 
 **Lịch sử phiên bản** mở [trang phát hành SandFly](https://github.com/aaron-gh/SandFly/releases) trong trình duyệt. Trang này có ghi chú phát hành của từng bản phát hành. **Chính sách quyền riêng tư** mở [chính sách quyền riêng tư của SandFly](https://sandfly.dev/privacy). Trên đồng hồ không có trình duyệt, SandFly hiển thị địa chỉ thay thế.
@@ -103,7 +114,7 @@ Lệnh **Báo cáo câu trả lời của AI** mở một báo cáo mới kèm v
 - **Mã phiên bản**: phiên bản SandFly và mã phiên bản. Trên Android 11 trở xuống, phiên bản hiển thị dưới tiêu đề của màn hình thay thế.
 - **Chế độ chẩn đoán**: theo mặc định tắt. Thao tác nhấn bằng bốn ngón tay ghi nội dung màn hình vào nhật ký hệ thống. Khi chế độ này bật, **Hiển thị đầu ra bằng giọng nói**, **Vọng lại tiếng nói đã nhận dạng**, **Bật gỡ lỗi cây nút** và **Bật lớp phủ nhật ký gỡ lỗi** hoạt động như đang bật, và không thay đổi được các chế độ cài đặt này cùng **Mức đầu ra của nhật ký**. SandFly hiện hộp thoại xác nhận.
 - **Hiển thị đầu ra bằng giọng nói**: theo mặc định tắt. Hiển thị trên màn hình văn bản mà SandFly đọc.
-- **Điều khiển cử chỉ trong SandFly**: theo mặc định bật. SandFly tự nhận dạng cử chỉ thay vì để Android nhận dạng. Nhiều tính năng cử chỉ của SandFly cần chế độ cài đặt này. Hãy tắt rồi bật lại SandFly sau khi thay đổi. Không hiển thị trên TV.
+- **Điều khiển cử chỉ trong SandFly**: theo mặc định bật. SandFly tự nhận dạng cử chỉ thay vì để Android nhận dạng. Nhiều tính năng cử chỉ của SandFly cần chế độ cài đặt này. Hãy tắt rồi bật lại SandFly sau khi thay đổi. Yêu cầu Android 13 trở lên. Không hiển thị trên TV.
 - **Bỏ qua giới hạn bộ nhớ của AI trên thiết bị**: theo mặc định tắt. Liệt kê mọi mô hình AI trên thiết bị, kể cả mô hình cần nhiều bộ nhớ hơn bộ nhớ của thiết bị, và tải mô hình mà không kiểm tra bộ nhớ trống. Xem [](#descriptions).
 - **Vọng lại tiếng nói đã nhận dạng**: theo mặc định tắt. SandFly đọc văn bản nhận dạng được từ một lệnh thoại. Xem [](#voice-commands).
 - **Bật thống kê hiệu suất**: theo mặc định tắt. SandFly thu thập số liệu thống kê thời gian, và lệnh **In thống kê hiệu suất** ghi số liệu này vào nhật ký hệ thống. Dùng nhiều bộ nhớ và pin hơn. SandFly hiện hộp thoại xác nhận.
@@ -112,5 +123,6 @@ Lệnh **Báo cáo câu trả lời của AI** mở một báo cáo mới kèm v
 - **Bật lớp phủ nhật ký gỡ lỗi**: theo mặc định tắt. Hiển thị nhật ký của SandFly trên màn hình.
 - **Mức đầu ra của nhật ký**: lượng thông tin SandFly ghi vào nhật ký hệ thống, từ **NONE** đến **VERBOSE**. Giá trị mặc định là **ERROR**. Ghi nhật ký chi tiết có thể đưa thông tin cá nhân vào nhật ký, nên cần xác nhận.
 - **Lọc ghi sự kiện hỗ trợ tiếp cận**: các loại sự kiện hỗ trợ tiếp cận mà SandFly ghi vào nhật ký hệ thống.
+- **Biên dịch với hồ sơ ART**: biên dịch SandFly với hồ sơ ART (Android Runtime) của SandFly, và đọc “Đã biên dịch với hồ sơ ART” hoặc “Không biên dịch được với hồ sơ ART”. SandFly cũng làm việc này một lần cho mỗi bản dựng mới. Chỉ hiển thị khi có Shizuku hoặc root. Xem [](#updates-shizuku).
 
 Để kiểm tra một mục, và để sao chép thông tin chi tiết của một mục hoặc cây của màn hình, hãy dùng các lệnh mô tả trong [](#scripts).

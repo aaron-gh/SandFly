@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">إلغاء</string>
     <string name="radial_menu_closed">تم إغلاق القائمة</string>
     <string name="hint_radial_menu">المس منتصف الشاشة وحرِّك إصبعك باتجاه أحد العناصر، ثم ارفعه لاختياره. ارفع إصبعك في المنتصف لإغلاق القائمة.</string>
+    <string name="hint_radial_menu_at_touch">المس مكان فتح القائمة واسحب نحو عنصر، ثم ارفع إصبعك لاختياره. ارفع إصبعك في المنتصف للإغلاق.</string>
 </resources>

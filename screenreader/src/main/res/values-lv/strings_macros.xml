@@ -228,4 +228,19 @@
     <string name="macro_list_on_screen">Saraksts ekrānā</string>
     <string name="macro_insert_value">Ievietot vērtību</string>
     <string name="macro_value_clipboard">Starpliktuve</string>
+    <string name="macro_do_ask_ai">Jautāt AI</string>
+    <string name="macro_add_folder">Pievienot mapi</string>
+    <string name="macro_folders">Mapes</string>
+    <string name="macro_folder">Mape</string>
+    <string name="macro_no_folder">Nav mapes</string>
+    <string name="macro_delete_folder">Dzēst mapi</string>
+    <string name="macro_folder_menu_show_as">Rādīt izvēlni kā</string>
+    <string name="macro_delete_folder_confirm">Vai dzēst mapi <xliff:g id="name" example="Messages">%1$s</xliff:g>? Tās makro tiek pārvietoti ārpus tās.</string>
+    <string name="macro_silent_stop">Apturēt bez paziņojuma, ja nav atrasts vai beidzies laiks</string>
+    <string name="macro_folders_full">Nav pievienota: ir <xliff:g id="count" example="1000">%1$d</xliff:g> mapes</string>
+    <string name="macro_folder_command">Makro mape <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Makro mape <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Izpildīt, kad pievienojas audioierīce</string>
+    <string name="macro_on_disconnect">Izpildīt, kad atvienojas audioierīce</string>
+    <string name="macro_value_audio">Pievienotās audioierīces</string>
 </resources>

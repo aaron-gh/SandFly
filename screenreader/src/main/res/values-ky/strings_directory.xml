@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">Иреттөө</string>
+    <string name="directory_sort_name">Аты, А–Я</string>
+    <string name="directory_sort_name_descending">Аты, Я–А</string>
+    <string name="directory_sort_added">Жаңы кошулгандар</string>
+    <string name="directory_sort_updated">Жакында жаңыртылгандар</string>
+    <string name="directory_sort_rating">Эң жогору бааланган</string>
+    <string name="directory_sort_downloads">Эң көп жүктөлүп алынган</string>
+    <string name="directory_category">Категория</string>
+    <string name="directory_category_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> категориясы</string>
+    <string name="directory_category_all">Бардык категориялар</string>
+    <string name="directory_category_none">Категориясыз</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> элемент</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> элемент</item>
+    </plurals>
+    <string name="directory_category_value">Категория: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">Категория тандоо</string>
+    <string name="directory_no_categories">Категориялар жок</string>
+    <string name="directory_error_category">Бул категория мындай элементтер үчүн жеткиликсиз.</string>
+</resources>

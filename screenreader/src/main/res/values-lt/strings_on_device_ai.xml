@@ -76,4 +76,6 @@
     <string name="summary_pref_on_device_ai_ignore_memory_limits">Leidžia pasirinkti modelį, kuriam reikia daugiau atminties nei turi šis telefonas, ir įkelti jį netikrindami, ar yra laisvos atminties, kad patikrintumėte, kas nutinka, kai Android jį sustabdo.</string>
     <string name="on_device_ai_not_enough_memory">Nepakanka laisvos atminties %1$s. Uždarykite kelias programas arba pasirinkite mažesnį modelį „Įrenginio AI“ nustatymuose.</string>
     <string name="on_device_ai_stopped">%1$s sustojo, tikriausiai todėl, kad telefonui pritrūko atminties. Pasirinkite mažesnį modelį „Įrenginio AI“ nustatymuose.</string>
+    <string name="on_device_ai_timed_out">%1$s per ilgai neatsakė. Bandykite dar kartą arba „Įrenginio AI“ nustatymuose nustatykite ilgesnį atsakymų laiko limitą.</string>
+    <string name="on_device_ai_still_stopping">Įrenginio modelis dar stabdo ankstesnį atsakymą. Po akimirkos bandykite dar kartą.</string>
 </resources>

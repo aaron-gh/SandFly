@@ -11,7 +11,7 @@ Perintah ini ada di kategori **Membaca** di **Perintah** dan tidak memiliki gera
 1. Pindahkan fokus ke suatu item, atau biarkan SandFly membacakan sesuatu.
 2. Jalankan **Terjemahkan frasa terakhir yang diucapkan**.
 
-SandFly membacakan terjemahannya. Jika teks sudah dalam bahasa target, SandFly mengucapkan "Sudah dalam bahasa" diikuti nama bahasa. Saat tidak ada yang bisa diterjemahkan, SandFly mengucapkan "Tidak ada yang perlu diterjemahkan". Dengan **On-device (ML Kit)** dan **Deteksi bahasa**, teks dengan huruf dari dua aksara diterjemahkan dari bahasa aksara yang paling banyak hurufnya. Contohnya teks bahasa Inggris dengan peran yang diucapkan dalam bahasa Arab.
+SandFly membacakan terjemahannya. Jika teks sudah dalam bahasa target, SandFly mengucapkan "Sudah dalam bahasa" diikuti nama bahasa. Saat tidak ada yang bisa diterjemahkan, SandFly mengucapkan "Tidak ada yang perlu diterjemahkan". Dengan **Di perangkat (ML Kit)** dan **Deteksi bahasa**, teks dengan huruf dari dua aksara diterjemahkan dari bahasa aksara yang paling banyak hurufnya. Contohnya teks bahasa Inggris dengan peran yang diucapkan dalam bahasa Arab.
 
 Jika Anda menjalankan perintah ini kembali tepat setelahnya, SandFly menerjemahkan ulang teks asli, bukan hasil terjemahan. Dengan begitu, bahasa yang Anda ubah di antara kedua perintah langsung berlaku. Terjemahan disimpan hingga teks atau setelan berubah. Selama itu, menjalankan perintah kembali tidak mengirim ulang teks ke layanan.
 
@@ -40,7 +40,7 @@ Teks lebih dari 5.000 karakter tidak diterjemahkan; pilih sebagian saja. Jika te
 
 Daftar ini berisi, sesuai urutan berikut:
 
-- **On-device (ML Kit)**: menerjemahkan di ponsel menggunakan bahasa yang telah diunduh. Default di ponsel. Tidak tersedia di jam tangan. Lihat [](#translation-on-device).
+- **Di perangkat (ML Kit)**: menerjemahkan di ponsel menggunakan bahasa yang telah diunduh. Default di ponsel. Tidak tersedia di jam tangan. Lihat [](#translation-on-device).
 - Model yang hanya menerjemahkan, seperti **Hy-MT3 1.8B**, beserta ukuran dan memori yang dibutuhkan. Lihat [](#translation-on-device-model).
 - Model AI di perangkat yang sudah diunduh, seperti **Gemma 4 E2B**. Lihat [](#translation-on-device-model).
 - **Sama dengan Layanan AI**: memakai pilihan **Layanan AI**, yaitu model AI di perangkat saat **Gunakan AI di perangkat** aktif; selain itu, layanan AI yang sedang dipakai, seperti SandFly Pro, Gemini, atau Claude. Default di jam tangan. Lihat [](#descriptions-ai-services).
@@ -54,7 +54,7 @@ Daftar ini berisi, sesuai urutan berikut:
 - **Alamat**, untuk LibreTranslate: alamat server. Harus diawali dengan `https://`.
 - **Wilayah**, untuk Microsoft Translator: region Azure dari resource Translator Anda, seperti `westeurope`. Biarkan kosong untuk resource global (**Global**).
 
-Layanan yang belum siap menampilkan "belum disiapkan" setelah namanya. Layanan AI yang tidak lagi disiapkan juga menampilkan "belum disiapkan", dan SandFly memakai layanan di **Layanan AI** sebagai gantinya. Teks yang Anda terjemahkan dikirim ke layanan terpilih, kecuali saat memakai **On-device (ML Kit)**, model di perangkat, atau **Sama dengan Layanan AI** dengan AI di perangkat aktif. Kunci API tetap tersimpan di ponsel: setelan yang diekspor tidak menyertakannya.
+Layanan yang belum siap menampilkan "belum disiapkan" setelah namanya. Layanan AI yang tidak lagi disiapkan juga menampilkan "belum disiapkan", dan SandFly memakai layanan di **Layanan AI** sebagai gantinya. Teks yang Anda terjemahkan dikirim ke layanan terpilih, kecuali saat memakai **Di perangkat (ML Kit)**, model di perangkat, atau **Sama dengan Layanan AI** dengan AI di perangkat aktif. Kunci API tetap tersimpan di ponsel: setelan yang diekspor tidak menyertakannya.
 
 ### Model AI di perangkat untuk terjemahan {#translation-on-device-model}
 
@@ -64,7 +64,7 @@ Model AI di perangkat yang sudah diunduh ditampilkan dalam daftar. Unduh model d
 
 **Hy-MT3 1.8B** (1,8 GB, eksperimental) adalah model terjemahan dari Tencent untuk sekitar 100 bahasa. Model ini memerlukan memori sekitar 4 GB dan ditampilkan dalam daftar saat memori ponsel mencukupi atau model sudah diunduh. Jika Anda memilih model ini sebelum diunduh, SandFly mengunduhnya. Saat memakai data seluler, SandFly bertanya terlebih dahulu. **Layanan terjemahan** menampilkan progres unduhan, dan terjemahan menggunakan **Sama dengan Layanan AI** hingga unduhan selesai. Hapus model ini di **Layanan AI** > **AI di perangkat** > **Kelola model**.
 
-**Hy-MT3 1.8B** hanya diberi tahu bahasa target. Jika **Terjemahkan dari** disetel ke **Deteksi bahasa** dan **Terjemahkan teks dalam bahasa target ke** disetel ke suatu bahasa, SandFly mengenali bahasa teks di ponsel, seperti pada **On-device (ML Kit)**, lalu menerjemahkan teks yang sudah dalam bahasa target ke bahasa tersebut. Teks lebih dari 1.500 karakter dipotong menjadi 1.500 karakter pertama.
+**Hy-MT3 1.8B** hanya diberi tahu bahasa target. Jika **Terjemahkan dari** disetel ke **Deteksi bahasa** dan **Terjemahkan teks dalam bahasa target ke** disetel ke suatu bahasa, SandFly mengenali bahasa teks di ponsel, seperti pada **Di perangkat (ML Kit)**, lalu menerjemahkan teks yang sudah dalam bahasa target ke bahasa tersebut. Teks lebih dari 1.500 karakter dipotong menjadi 1.500 karakter pertama.
 
 Hanya satu model AI di perangkat dapat dimuat dalam satu waktu. Jika model terjemahan berbeda dari model AI di perangkat, setiap terjemahan mengeluarkan model AI di perangkat dari memori, lalu memuat model terjemahan. Permintaan berikutnya ke model AI di perangkat, seperti **Deskripsikan gambar**, kembali mengeluarkan model terjemahan dari memori. Model yang dimuat tetap berada di memori sesuai setelan **Biarkan model pengenalan tetap dimuat**. Lihat [](#descriptions-model-settings).
 
@@ -75,11 +75,11 @@ Hanya satu model AI di perangkat dapat dimuat dalam satu waktu. Jika model terje
 - **Terjemahkan teks dalam bahasa target ke**: bahasa kedua untuk teks yang sudah dalam bahasa target, atau **Jangan terjemahkan** (default). Misalnya, penutur bahasa Inggris yang membaca bahasa Jerman dan Inggris dapat memilih bahasa Jerman di sini. Hanya ditampilkan saat **Terjemahkan dari** disetel ke **Deteksi bahasa**.
 - **Tukar bahasa**: menukar bahasa pada **Terjemahkan dari** dan **Terjemahkan ke**, lalu SandFly menyebutkan pasangan bahasa yang baru. Hanya ditampilkan saat **Terjemahkan dari** disetel ke bahasa tertentu.
 
-Dengan **On-device (ML Kit)**, daftar hanya menampilkan bahasa yang didukung terjemahan di perangkat. Deteksi bahasa berjalan di ponsel. Pada kali pertama, SandFly mungkin mengucapkan "Deteksi bahasa sedang diunduh. Coba lagi sebentar lagi."
+Dengan **Di perangkat (ML Kit)**, daftar hanya menampilkan bahasa yang didukung terjemahan di perangkat. Deteksi bahasa berjalan di ponsel. Pada kali pertama, SandFly mungkin mengucapkan "Deteksi bahasa sedang diunduh. Coba lagi sebentar lagi."
 
 ### Bahasa di perangkat {#translation-on-device}
 
-Jika **On-device (ML Kit)** dipilih sebagai layanan terjemahan atau layanan terjemahan otomatis, kategori **Setelan On-device (ML Kit)** memiliki item berikut:
+Jika **Di perangkat (ML Kit)** dipilih sebagai layanan terjemahan atau layanan terjemahan otomatis, kategori **Setelan Di perangkat (ML Kit)** memiliki item berikut:
 
 - **Bahasa di perangkat**: menampilkan daftar bahasa dan bahasa mana yang sudah diunduh. Pilih bahasa yang belum diunduh untuk mengunduhnya (sekitar 30 MB), atau pilih bahasa yang sudah diunduh untuk menghapusnya.
 - **Unduh semua bahasa**: mengunduh setiap bahasa yang belum diunduh satu per satu, setelah menampilkan dialog berisi jumlah dan ukurannya. Selama pengunduhan, item ini menampilkan jumlah yang sudah selesai, dan SandFly mengumumkan setiap seperempat progres selama layar **Terjemahan** terbuka. Pengunduhan tetap berlanjut setelah Anda meninggalkan layar. Pilih item ini kembali untuk menghentikan pengunduhan.
@@ -93,7 +93,7 @@ Kategori **Terjemahan otomatis** memiliki setelan berikut:
 
 - **Terjemahan otomatis** (nonaktif secara default): ucapan dalam bahasa selain **Terjemahkan ke** diterjemahkan sebelum SandFly membacakannya, termasuk notifikasi.
 - **Terjemahkan notifikasi** (nonaktif secara default): hanya menerjemahkan notifikasi saat **Terjemahan otomatis** nonaktif.
-- **Layanan terjemahan otomatis**: **On-device (ML Kit)**, **Google Cloud Translation**, **DeepL**, **Microsoft Translator**, atau **LibreTranslate**. Model dan layanan AI tidak ditawarkan. Nilai default adalah layanan terjemahan yang dipilih, atau **On-device (ML Kit)** jika layanan terjemahan adalah model atau layanan AI.
+- **Layanan terjemahan otomatis**: **Di perangkat (ML Kit)**, **Google Cloud Translation**, **DeepL**, **Microsoft Translator**, atau **LibreTranslate**. Model dan layanan AI tidak ditawarkan. Nilai default adalah layanan terjemahan yang dipilih, atau **Di perangkat (ML Kit)** jika layanan terjemahan adalah model atau layanan AI.
 - **Bahasa yang tidak diterjemahkan**: bahasa yang dibacakan SandFly apa adanya, seperti bahasa yang Anda pahami. Kosong secara default.
 
 Dua setelan terakhir tersedia saat **Terjemahan otomatis** atau **Terjemahkan notifikasi** aktif.
@@ -106,7 +106,7 @@ SandFly mengenali bahasa setiap ucapan di ponsel. Teks berikut dibacakan apa ada
 
 Suara dan getaran sebuah ucapan langsung diputar, lalu kata-katanya menyusul setelah terjemahan siap. Jika terjemahan gagal atau memakan waktu lebih dari 3 detik, SandFly membacakan teks asli. SandFly menyimpan terjemahan terbaru, sehingga item yang Anda kunjungi kembali tidak diterjemahkan ulang.
 
-Dengan **On-device (ML Kit)**, bahasa yang belum diunduh mulai diunduh begitu SandFly yakin akan bahasa teks. Selama diunduh, ucapan dibacakan tanpa diterjemahkan. Setelah selesai diunduh, SandFly membacakan ulang item tempat Anda berada dalam bentuk terjemahan, kecuali Anda sudah berpindah. Notifikasi menunggu pengunduhan hingga 30 detik.
+Dengan **Di perangkat (ML Kit)**, bahasa yang belum diunduh mulai diunduh begitu SandFly yakin akan bahasa teks. Selama diunduh, ucapan dibacakan tanpa diterjemahkan. Setelah selesai diunduh, SandFly membacakan ulang item tempat Anda berada dalam bentuk terjemahan, kecuali Anda sudah berpindah. Notifikasi menunggu pengunduhan hingga 30 detik.
 
 Notifikasi diterjemahkan sebelum masuk antrean, sehingga urutannya tetap terjaga. Notifikasi yang dibacakan dengan profil suara tetap memakai suara profil tersebut. Notifikasi pribadi tidak diterjemahkan, sehingga teksnya tidak pernah dikirim ke layanan mana pun. Lihat [](#notifications).
 

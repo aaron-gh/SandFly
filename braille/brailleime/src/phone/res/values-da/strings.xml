@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Anvend ikke</string>
   <string name="next_keyboard">Næste tastatur</string>
   <string name="braille_tutorial_title">Vejledning til brailletastatur</string>
-  <string name="tutorial_intro_description">Med brailletastaturet kan du trykke på din skærm for at indtaste 6-punkts braille.\n\nDu bruger i øjeblikket Unified English Braille. Hvis du vil skifte dit indtastningssprog, skal du gå til SandFly-indstillinger.\n\nHvis du vil skrive braille, skal du holde og bruge din telefon på en anden måde.</string>
+  <string name="tutorial_intro_description_phone">Med brailletastaturet kan du trykke på din skærm for at indtaste 6-punkts braille.\n\nDu bruger i øjeblikket Unified English Braille. Hvis du vil skifte dit indtastningssprog, skal du gå til SandFly-indstillinger.\n\nHvis du vil skrive braille, skal du holde og bruge din telefon på en anden måde.</string>
+  <string name="tutorial_intro_description_tablet">Med brailletastaturet kan du trykke på skærmen for at indtaste sekspunktsbraille.\n\nDu bruger Unified English Braille. Gå til SandFly-indstillingerne for at skifte inputsprog.</string>
   <string name="next_step">Næste</string>
   <string name="leave_keyboard">Luk brailletastatur</string>
   <string name="hold_six_fingers_description">Du kan ikke bruge almindelige SandFly-bevægelser på braille-tastaturet.\n\nLad os starte med at konfigurere placeringen af de seks braille-punkter, når du skriver.</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">Du kan nu ikke længere bruge almindelige SandFly-bevægelser. SandFly er ikke tilgængelig, når du bruger braille-tastaturet.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Først skal du vende din telefon, så skærmen vender væk fra dig selv.\n\nDerefter skal du rotere telefonen til liggende format. Dine hænder skal holde om telefonens korte sider. Højre hånd skal holde om den ende, hvor USB-porten er. Lad dine tre midterste fingre hvile på skærmen, og brug din lillefinger og tommelfinger til at holde telefonen.\n\nNår du er klar, skal du trykke to gange på skærmen for at fortsætte.\n\nHvis du vil lukke braille-tastaturet, skal du stryge nedad mod jorden med tre fingre. Dermed skiftes der tilbage til dit oprindelige tastatur.</string>
   <string name="rotate_orientation_continue_announcement">Din telefon er i stående format. Hvis du vil fortsætte, skal du rotere din telefon til liggende format, så den lange side vender nedad. Derefter skal du vende skærmen væk fra dig selv. Når du er klar, skal du trykke to gange på skærmen for at fortsætte.</string>
-  <string name="type_letter_a_announcement">Hold skærmen væk fra dig selv. Hold din telefon med begge hænder på de korte sider, så de tre midterste fingre på hver hånd kan røre skærmen.\n\nDin venstre pegefinger skal være på punkt 1. Tryk så på punkt 1 for at skrive bogstavet \"A\".</string>
+  <string name="type_letter_a_announcement_phone">Hold skærmen væk fra dig selv. Hold din telefon med begge hænder på de korte sider, så de tre midterste fingre på hver hånd kan røre skærmen.\n\nDin venstre pegefinger skal være på punkt 1. Tryk så på punkt 1 for at skrive bogstavet \"A\".</string>
+  <string name="type_letter_a_announcement_tablet">Din venstre pegefinger skal være på punkt 1. Tryk nu på punkt 1 for at skrive bogstavet A.</string>
   <string name="type_letter_a_inactive_announcement">Tryk på punkt 1 med din venstre pegefinger for at skrive \"A\"</string>
   <string name="type_letter_inactive_announcement">Tryk på %1$s for at skrive bogstavet %2$s</string>
   <string name="swipe_left_announcement">Hvis du vil slette et bogstav, skal du stryge mod venstre. Prøv det nu.</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">Skjul tastaturet. Dette skjuler normalt tastaturet. Braille-tastaturet forbliver åbent, fordi du stadig er i vejledningen.</string>
   <string name="swipe_down_3_fingers_announcement">Hvis du vil skifte til dit andet tastatur, skal du stryge nedad med tre fingre. Prøv det nu.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Næste tastatur. Dette skifter normalt til det næste tastatur. I øjeblikket beholder du braille-tastaturet, fordi du stadig er i vejledningen.</string>
-  <string name="swipe_up_3_fingers_announcement">Du kan også skrive i tilstanden Skærm vendt op ved at placere din telefon fladt på et bord. Hvis du vil afslutte vejledningen, skal du stryge opad med tre fingre og finde muligheden for at afslutte vejledningen.</string>
-  <string name="open_context_menu_announcement">Indstillingsmenuen er åben. Vend din telefon om igen, så den er rettet mod dig, og hold den normalt. Du kan nu bruge almindelige SandFly-bevægelser til at navigere på telefonen. Stryg til højre for at se flere valgmuligheder.</string>
+  <string name="swipe_up_3_fingers_announcement_phone">Du kan også skrive i tilstanden Skærm vendt op ved at placere din telefon fladt på et bord. Hvis du vil afslutte vejledningen, skal du stryge opad med tre fingre og finde muligheden for at afslutte vejledningen.</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">Afslut vejledningen ved at stryge op med tre fingre og finde muligheden for at afslutte vejledningen</string>
+  <string name="open_context_menu_announcement_phone">Indstillingsmenuen er åben. Vend din telefon om igen, så den er rettet mod dig, og hold den normalt. Du kan nu bruge almindelige SandFly-bevægelser til at navigere på telefonen. Stryg til højre for at se flere valgmuligheder.</string>
+  <string name="open_context_menu_announcement_tablet">Menuen med valgmuligheder er åben. Du kan nu navigere med de almindelige SandFly-bevægelser. Stryg til højre for at se flere valgmuligheder.</string>
   <string name="hold_six_fingers_announcement">%s\nLæg din enhed fladt på et bord. Derefter skal du holde nede på skærmen med de tre midterste fingre på hver hånd i en position, der er behagelig for dig at skrive i.</string>
   <string name="hold_six_fingers_inactive_announcement">Læg din enhed fladt på et bord. Derefter skal du holde nede på skærmen med de tre midterste fingre på hver hånd i en position, der er behagelig for dig at skrive i.</string>
-  <string name="finish_tutorial_announcement">Viser braille-tastaturet. Vend din telefon, så skærmen vender væk fra dig. Drej telefonen vandret, så den er i liggende format. Du kan nu begynde at skrive.</string>
+  <string name="finish_tutorial_announcement_phone">Viser braille-tastaturet. Vend din telefon, så skærmen vender væk fra dig. Drej telefonen vandret, så den er i liggende format. Du kan nu begynde at skrive.</string>
+  <string name="finish_tutorial_announcement_tablet">Brailletastaturet vises.</string>
   <string name="perform_hide_keyboard_announcement">Skjul tastaturet</string>
   <string name="perform_switch_keyboard_announcement">Skift tastatur</string>
   <string name="perform_submit_text_announcement">Send tekst</string>
@@ -263,4 +268,13 @@
         <item quantity="one">%d forslag til autofuldførelse</item>
         <item quantity="other">%d forslag til autofuldførelse</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Ordforslag</string>
+    <string name="title_pref_braille_next_word_suggestions">Forslag til næste ord</string>
+    <string name="title_pref_ignored_edges">Ignorerede kanter</string>
+    <string name="title_pref_ignored_edge_top">Øverste kant</string>
+    <string name="title_pref_ignored_edge_bottom">Nederste kant</string>
+    <string name="title_pref_ignored_edge_left">Venstre kant</string>
+    <string name="title_pref_ignored_edge_right">Højre kant</string>
+    <string name="value_ignored_edge_off">Fra</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

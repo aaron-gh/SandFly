@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">මීළඟ ශීර්ෂය 5</string>
   <string name="shortcut_previous_heading_6">පෙර ශීර්ෂය 6</string>
   <string name="shortcut_next_heading_6">මීළඟ ශීර්ෂය 6</string>
+    <string name="shortcut_text_start">පෙළේ ආරම්භය</string>
+    <string name="shortcut_text_end">පෙළේ අවසානය</string>
 </resources>

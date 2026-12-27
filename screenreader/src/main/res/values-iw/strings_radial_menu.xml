@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">ביטול</string>
     <string name="radial_menu_closed">התפריט נסגר</string>
     <string name="hint_radial_menu">יש לגעת במרכז המסך ולהחליק לכיוון פריט, ואז להרים את האצבע כדי לבחור בו. הרמת האצבע במרכז סוגרת את התפריט.</string>
+    <string name="hint_radial_menu_at_touch">יש לגעת במקום שבו נפתח התפריט ולהחליק לכיוון פריט, ואז להרים את האצבע כדי לבחור בו. הרמת האצבע במרכז סוגרת את התפריט.</string>
 </resources>

@@ -413,4 +413,5 @@
     <string name="notification_stream_notification">Meldingsvolume</string>
     <string name="notification_stream_alarm">Alarmvolume</string>
     <string name="notification_history_tile_label">Meldingsgeschiedenis</string>
+    <string name="notification_summary_lock_screen_title">Meldingen op vergrendelscherm voorlezen als het scherm aangaat</string>
 </resources>

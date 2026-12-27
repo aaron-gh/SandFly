@@ -20,4 +20,5 @@
     <string name="update_ready_title">SandFly-päivitys ladattu</string>
     <string name="update_ready_text">Asenna napauttamalla.</string>
     <string name="update_download_failed">Päivityksen lataaminen epäonnistui</string>
+    <string name="title_pref_auto_install_updates">Asenna päivitykset automaattisesti</string>
 </resources>

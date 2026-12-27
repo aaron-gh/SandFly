@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">काहीही नाही</string>
     <string name="value_locked_touch_sound">आवाज</string>
     <string name="value_locked_touch_vibration">व्हायब्रेशन</string>
+    <string name="value_lock_touch_proximity_in_call">कॉल सुरू असताना प्रॉक्सिमिटी सेन्सर झाकलेला असताना</string>
 </resources>

@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">ঘঁহা</string>
     <string name="gesture_trainer_try_gesture">আঙুলিৰ স্পৰ্শৰে নিৰ্দেশ চেষ্টা কৰক</string>
     <string name="gesture_trainer_advice_tap_hold">শেষ টিপাত আঙুলিবোৰ বহুত সোনকালে উঠে। চুটি <xliff:g id="setting">%1$s</xliff:g>এ চুটি ধৰি ৰখাৰ অনুমতি দিয়ে।</string>
+    <string name="gesture_trainer_finding_tap_both_halves">আঙুলিবোৰে স্ক্ৰীনৰ দুয়োটা অৰ্ধেকত টিপিলে।</string>
+    <string name="gesture_trainer_group_hold_zones">অৰ্ধেক বা এক-চতুৰ্থাংশত ধৰি ৰাখক, তাৰ পাছত নিৰ্দেশ</string>
+    <string name="gesture_trainer_zone_top_half">ওপৰৰ অৰ্ধেক</string>
+    <string name="gesture_trainer_zone_bottom_half">তলৰ অৰ্ধেক</string>
+    <string name="gesture_trainer_zone_left_half">বাওঁফালৰ অৰ্ধেক</string>
+    <string name="gesture_trainer_zone_right_half">সোঁফালৰ অৰ্ধেক</string>
+    <string name="gesture_trainer_zone_top_left_quarter">ওপৰৰ বাওঁফালৰ এক-চতুৰ্থাংশ</string>
+    <string name="gesture_trainer_zone_top_right_quarter">ওপৰৰ সোঁফালৰ এক-চতুৰ্থাংশ</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">তলৰ বাওঁফালৰ এক-চতুৰ্থাংশ</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">তলৰ সোঁফালৰ এক-চতুৰ্থাংশ</string>
+    <string name="gesture_trainer_how_hold_start">এটা আঙুলি স্ক্ৰীনত, কাষৰ পৰা আঁতৰত, স্থিৰকৈ ধৰি ৰাখক। অতি কমেও <xliff:g id="ms">%1$d</xliff:g> ms পাছত, সেইটো স্ক্ৰীনত থাকোঁতেই আন আঙুলিৰে নিৰ্দেশৰ বাকী অংশ কৰক।</string>
+    <string name="gesture_trainer_how_hold_start_zone">এটা আঙুলি স্ক্ৰীনৰ <xliff:g id="zone">%1$s</xliff:g>ত, কাষৰ পৰা আঁতৰত, স্থিৰকৈ ধৰি ৰাখক। অতি কমেও <xliff:g id="ms">%2$d</xliff:g> ms পাছত, সেইটো স্ক্ৰীনত থাকোঁতেই আন আঙুলিৰে নিৰ্দেশৰ বাকী অংশ কৰক।</string>
+    <string name="gesture_trainer_how_hold_end">ধৰি ৰখা আঙুলিটো সকলোৰে শেষত উঠাওক।</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g> পোন ৰেখাত অতি কমেও <xliff:g id="mm">%3$d</xliff:g> মিমি <xliff:g id="direction">%2$s</xliff:g> চলাওক, তাৰ পাছত উঠাওক।</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g> প্ৰায় ২ ছেমি <xliff:g id="first">%2$s</xliff:g> চলাওক, তাৰ পাছত আঙুলি নুঠোৱাকৈ প্ৰায় ২ ছেমি পোনে পোনে <xliff:g id="second">%3$s</xliff:g> উভতি আহক আৰু উঠাওক।</string>
+    <string name="gesture_trainer_how_hold_edge">এটা আঙুলিৰে কাষৰ পৰা বেছিকৈ <xliff:g id="edge_width">%2$d</xliff:g> মিমি দূৰত আৰম্ভ কৰক (<xliff:g id="edge">%1$s</xliff:g>) আৰু স্ক্ৰীনৰ ভিতৰলৈ অতি কমেও <xliff:g id="mm">%4$d</xliff:g> মিমি <xliff:g id="direction">%3$s</xliff:g> চলাওক, তাৰ পাছত উঠাওক।</string>
+    <string name="gesture_trainer_how_hold_along">এটা আঙুলিৰে কাষৰ পৰা বেছিকৈ <xliff:g id="edge_width">%2$d</xliff:g> মিমি দূৰত আৰম্ভ কৰক আৰু <xliff:g id="edge">%1$s</xliff:g> অতি কমেও <xliff:g id="mm">%4$d</xliff:g> মিমি <xliff:g id="direction">%3$s</xliff:g> চলাওক, তাৰ পাছত উঠাওক।</string>
+    <string name="gesture_trainer_how_hold_corner">এটা আঙুলিৰে স্ক্ৰীনৰ <xliff:g id="corner">%2$s</xliff:g> চুকত <xliff:g id="taps">%1$s</xliff:g> টিপক, দুয়োটা কাষৰ পৰা <xliff:g id="size">%3$d</xliff:g> মিমিতকৈ বেছি দূৰত নহয়, আৰু দ্ৰুতভাৱে উঠাওক।</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">আন আঙুলিবোৰ ধৰি ৰখা আঙুলিটোৰ <xliff:g id="ms">%1$d</xliff:g> ms পাছত স্ক্ৰীনত পৰিল, আৰু ধৰি ৰখা আঙুলিটো প্ৰথমে অতি কমেও <xliff:g id="limit">%2$d</xliff:g> ms স্ক্ৰীনত থাকিব লাগিব।</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">প্ৰথম আঙুলিটো স্ক্ৰীনত ৰাখক আৰু আন আঙুলিবোৰে স্ক্ৰীন স্পৰ্শ কৰাৰ আগতে অলপ সময় অপেক্ষা কৰক।</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">আন আঙুলিবোৰে নিৰ্দেশ শেষ কৰাৰ আগতে ধৰি ৰখা আঙুলিটো উঠিল।</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">আন আঙুলিবোৰে সম্পূৰ্ণ নিৰ্দেশ কৰি উঠোৱালৈকে প্ৰথম আঙুলিটো স্ক্ৰীনত ৰাখক।</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">ধৰি ৰখা আঙুলিটোৰ বাহিৰে আঙুলি: <xliff:g id="wanted">%2$d</xliff:g>টাৰ সলনি <xliff:g id="fingers">%1$d</xliff:g>টা।</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">ধৰি ৰখা আঙুলিটো <xliff:g id="zone">%1$s</xliff:g>ত আছিল, আৰু এই অনুশীলনত ইয়াক <xliff:g id="wanted">%2$s</xliff:g>ত ধৰি ৰাখিব লাগে।</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">ধৰি ৰখা আঙুলিটো অনুশীলনে উল্লেখ কৰা অৰ্ধেক বা এক-চতুৰ্থাংশৰ ভালদৰে ভিতৰত, স্ক্ৰীনৰ মাজৰ পৰা আঁতৰত ৰাখক।</string>
+    <string name="gesture_trainer_measure_hold_first">ধৰি ৰখা আঙুলিটো আনবোৰতকৈ <xliff:g id="ms">%1$d</xliff:g> ms আগতে স্ক্ৰীনত</string>
 </resources>

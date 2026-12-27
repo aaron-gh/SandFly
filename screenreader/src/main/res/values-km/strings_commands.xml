@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">ជ្រើសរើសចលនាកិច្ចការរហ័ស</string>
     <string name="command_no_quick_tasks">គ្មានចលនាកិច្ចការរហ័ស</string>
     <string name="command_remove_quick_task">ដកចេញពីកិច្ចការរហ័ស</string>
+    <string name="commands_category_item_swipes">ការអូសលើធាតុ</string>
+    <string name="shortcut_add_macro_for_app">បន្ថែមម៉ាក្រូសម្រាប់កម្មវិធីនេះ</string>
+    <string name="title_pref_item_gestures">ចលនាលើធាតុ</string>
+    <string name="title_pref_gesture_order">លំដាប់ចលនា</string>
+    <string name="shortcut_item_gestures_for_item">ចលនាសម្រាប់ធាតុនេះ</string>
+    <string name="item_gestures_add_rule">បន្ថែមច្បាប់</string>
+    <string name="item_gestures_applies_when">អនុវត្តពេល</string>
+    <string name="item_gestures_delete_rule">លុបច្បាប់</string>
+    <string name="item_gestures_new_name">ច្បាប់ <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">បង្ហាញជា</string>
+    <string name="list_grid_columns_automatic">ស្វ័យប្រវត្តិ</string>
 </resources>

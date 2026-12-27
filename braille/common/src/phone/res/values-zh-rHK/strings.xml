@@ -173,4 +173,6 @@
     <string name="bk_gesture_previous_field_suggestion">上一個自動完成建議</string>
     <string name="bk_gesture_next_field_suggestion">下一個自動完成建議</string>
     <string name="bk_gesture_choose_field_suggestion">選擇自動完成建議</string>
+    <string name="code_user_facing_name_georgian">格魯吉亞文</string>
+    <string name="braille_imported_tables_title">已匯入的點字表</string>
 </resources>

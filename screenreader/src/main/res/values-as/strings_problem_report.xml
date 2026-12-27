@@ -82,4 +82,10 @@
     <string name="report_notification_reply"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>ৰ উত্তৰ</string>
     <string name="report_notification_status"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>: <xliff:g id="status" example="Closed, completed">%2$s</xliff:g></string>
     <string name="title_pref_privacy_policy">গোপনীয়তাৰ নীতি</string>
+    <string name="title_pref_share_log">লগ শ্বেয়াৰ কৰক</string>
+    <string name="share_log_note">লগত স্ক্ৰীনৰ পাঠ আৰু টাইপ কৰা পাঠ থাকিব পাৰে।</string>
+    <string name="share_log_preparing">লগ প্ৰস্তুত কৰি থকা হৈছে</string>
+    <string name="share_log_failed">লগ শ্বেয়াৰ কৰা নহ’ল।</string>
+    <string name="problem_report_missing_title">এটা শিৰোনাম দিয়ক।</string>
+    <string name="problem_report_missing_description">এটা বিৱৰণ দিয়ক।</string>
 </resources>

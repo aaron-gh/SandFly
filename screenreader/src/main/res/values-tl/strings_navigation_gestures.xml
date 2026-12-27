@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Susunod na heading 5</string>
   <string name="shortcut_previous_heading_6">Nakaraang heading 6</string>
   <string name="shortcut_next_heading_6">Susunod na heading 6</string>
+    <string name="shortcut_text_start">Simula ng text</string>
+    <string name="shortcut_text_end">Dulo ng text</string>
 </resources>

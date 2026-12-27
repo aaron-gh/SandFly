@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Odustani</string>
     <string name="radial_menu_closed">Izbornik zatvoren</string>
     <string name="hint_radial_menu">Dodirnite sredinu zaslona i kliznite prstom prema stavki, a zatim ga podignite da biste je odabrali. Podignite prst u sredini da biste zatvorili izbornik.</string>
+    <string name="hint_radial_menu_at_touch">Dodirnite mjesto gdje se izbornik otvorio i kliznite prstom prema stavki, a zatim ga podignite da biste je odabrali. Podignite prst u sredini da biste zatvorili izbornik.</string>
 </resources>

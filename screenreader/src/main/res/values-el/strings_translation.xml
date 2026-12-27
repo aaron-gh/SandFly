@@ -71,4 +71,5 @@
     <string name="translation_swapped">Από τα <xliff:g id="source" example="German">%1$s</xliff:g> στα <xliff:g id="target" example="English">%2$s</xliff:g></string>
     <string name="translation_title">Μετάφραση</string>
     <string name="translation_untranslated_none">Καμία</string>
+    <string name="translation_service_ml_kit">Στη συσκευή (ML Kit)</string>
 </resources>

@@ -83,4 +83,10 @@
     <string name="report_notification_reply">Răspuns la <xliff:g id="title" example="Focus skips a row">%1$s</xliff:g></string>
     <string name="report_notification_status"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>: <xliff:g id="status" example="Closed, completed">%2$s</xliff:g></string>
     <string name="title_pref_privacy_policy">Politica de confidențialitate</string>
+    <string name="title_pref_share_log">Trimite jurnalul</string>
+    <string name="share_log_note">Jurnalul poate conține text de pe ecran și text introdus.</string>
+    <string name="share_log_preparing">Se pregătește jurnalul</string>
+    <string name="share_log_failed">Jurnalul nu a fost trimis.</string>
+    <string name="problem_report_missing_title">Introdu un titlu.</string>
+    <string name="problem_report_missing_description">Introdu o descriere.</string>
 </resources>

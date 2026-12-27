@@ -597,9 +597,10 @@ public class AccessibilityNodeInfoUtils {
    * Filter for containers that moving to the next or previous item may scroll when no ancestor
    * passes {@link #FILTER_AUTO_SCROLL}, such as NestedScrollView, Compose scrollables and custom
    * lists. Accepts visible nodes with a scroll action whatever their role, except pagers, tab bars,
-   * pickers, seek controls, edit texts, web views, nodes that scroll only sideways and plain views
-   * that scroll with no axis, unless the position action and visible rows identify a vertical list.
-   * This keeps a swipe from switching pages or tabs or changing a value.
+   * pickers, seek controls, edit texts, web views, nodes that scroll only sideways, pagers with a
+   * renamed class and plain views that scroll with no axis, unless the position action and visible
+   * rows identify a vertical list. This keeps a swipe from switching pages or tabs or changing a
+   * value.
    */
   public static final Filter<AccessibilityNodeInfoCompat> FILTER_AUTO_SCROLL_ANY_ROLE =
       Filter.node(
@@ -620,8 +621,30 @@ public class AccessibilityNodeInfoUtils {
                 && role != Role.ROLE_EDIT_TEXT
                 && role != Role.ROLE_WEB_VIEW
                 && !scrollsOnlySideways(node)
+                && !isPagerWithRenamedClass(node)
                 && (!isPlainViewScrollingWithoutAxis(node) || hasStackedRows(node));
           });
+
+  /**
+   * Returns whether {@code node} is a pager whose class name gives no role: its view ID names a
+   * pager, and it has no collection info and no up, down, left or right scroll actions, like
+   * ViewPager. TikTok renames ViewPager to "X.05R6"; the view "viewpager" holds the video feed
+   * with the tab bar, and scrolling it from the last tab opened the video author's profile
+   * (reports 1216, 1234, 1247, 1250).
+   */
+  @VisibleForTesting
+  static boolean isPagerWithRenamedClass(@NonNull AccessibilityNodeInfoCompat node) {
+    String id = node.getViewIdResourceName();
+    if (id == null
+        || !id.substring(id.lastIndexOf('/') + 1).toLowerCase(Locale.ROOT).contains("pager")) {
+      return false;
+    }
+    return node.getCollectionInfo() == null
+        && !supportsAction(node, AccessibilityActionCompat.ACTION_SCROLL_UP.getId())
+        && !supportsAction(node, AccessibilityActionCompat.ACTION_SCROLL_DOWN.getId())
+        && !supportsAction(node, AccessibilityActionCompat.ACTION_SCROLL_LEFT.getId())
+        && !supportsAction(node, AccessibilityActionCompat.ACTION_SCROLL_RIGHT.getId());
+  }
 
   /** Only the last list. This is evidence of its axis, never a target position. */
   private record VerticalRange(AccessibilityNodeInfo list, boolean single, long time,
@@ -2735,7 +2758,7 @@ public class AccessibilityNodeInfoUtils {
     final HashSet<AccessibilityNodeInfoCompat> ancestors = new HashSet<>();
 
     ancestors.add(node);
-    node = webAncestors ? node.getParent(parentFlags) : node.getParent();
+    node = parentOf(node, webAncestors, parentFlags);
 
     while (node != null) {
       if (!ancestors.add(node)) {
@@ -2752,10 +2775,37 @@ public class AccessibilityNodeInfoUtils {
         return node;
       }
 
-      node = webAncestors ? node.getParent(parentFlags) : node.getParent();
+      node = parentOf(node, webAncestors, parentFlags);
     }
 
     return null;
+  }
+
+  /**
+   * Whether {@code e} is Android 16's failure to read a node that the app answered the request for
+   * with no node, as Firefox does for a node it has just removed: AccessibilityInteractionClient
+   * reads the size of the missing list of nodes.
+   */
+  public static boolean isNodeMissingFromAnswer(NullPointerException e) {
+    StackTraceElement[] trace = e.getStackTrace();
+    return trace.length > 0
+        && "android.view.accessibility.AccessibilityInteractionClient"
+            .equals(trace[0].getClassName());
+  }
+
+  /**
+   * The parent of {@code node}, read with {@code parentFlags} if {@code prefetch}; null if the app
+   * gives none. Android 16's AccessibilityInteractionClient throws when the app answers the parent
+   * request with no nodes, as a frozen or busy app, or Firefox, can.
+   */
+  private static @Nullable AccessibilityNodeInfoCompat parentOf(
+      AccessibilityNodeInfoCompat node, boolean prefetch, int parentFlags) {
+    try {
+      return prefetch ? node.getParent(parentFlags) : node.getParent();
+    } catch (NullPointerException e) {
+      LogUtils.w(TAG, "Could not read a parent: %s", e);
+      return null;
+    }
   }
 
   /**

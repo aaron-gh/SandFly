@@ -20,6 +20,8 @@ Opcja **Wyświetlanie** > **Wyłącz animacje** wyłącza animacje okien w cały
 
 Ukrywanie ekranu zasłania go na czarno, łącznie z paskiem nawigacji. Osoby obok nie widzą jego zawartości, a Ty nadal możesz normalnie korzystać z SandFly i aplikacji.
 
+Żeby ukryć ekran, wykonaj te kroki.
+
 1. Otwórz [menu SandFly](#commands).
 2. Wybierz **Ukryj lub pokaż ekran**.
 3. W oknie **Ukryć ekran?** wybierz **OK**.
@@ -31,13 +33,19 @@ Możesz też ukrywać i odsłaniać ekran na dwa inne sposoby.
 - Przypisz gest lub skrót do polecenia **Ukryj lub pokaż ekran** w grupie **SandFly**. Zobacz [](#commands).
 - Włącz **Ukrywanie ekranu** na ekranie **Sterowanie czytaniem**. Opcja jest domyślnie wyłączona. Po jej wybraniu przesuń palcem w górę lub w dół, żeby ukryć lub odsłonić ekran.
 
-W oknie potwierdzenia możesz wyłączyć **Zawsze pokazuj to ostrzeżenie**. Po ukryciu ekranu usłyszysz wtedy sam komunikat o ukryciu, bez instrukcji odsłonięcia.
+W oknie potwierdzenia możesz wyłączyć **Zawsze pokazuj to ostrzeżenie**. Po ukryciu ekranu usłyszysz wtedy tylko „Ekran ukryty”, bez instrukcji odsłonięcia.
 
-Jeśli przyznasz uprawnienie **Zmienianie ustawień systemowych**, SandFly przy ukrywaniu ekranu zmniejszy też jasność do minimum. Przy odsłonięciu przywróci poprzednią jasność. Jeśli uprawnienia jeszcze nie ma, przy pierwszym ukryciu SandFly otworzy odpowiedni ekran ustawień Androida.
+Gdy ekran jest ukryty, SandFly ustawia najniższą jasność wyświetlacza.
 
-Uwaga: Ekran pozostaje ukryty po ponownym uruchomieniu SandFly. Nie możesz go ukryć, gdy telefon jest zablokowany. Przed Androidem 14 opisy obrazów są niedostępne przy ukrytym ekranie.
+Uwaga: Ekran pozostaje ukryty po ponownym uruchomieniu SandFly, chyba że SandFly został wyłączony niecałe 10 sekund po ukryciu ekranu. Wtedy przy następnym uruchomieniu SandFly wyłącza ukrywanie ekranu i mówi „Ukrywanie ekranu wyłączone. SandFly został wyłączony zaraz po ukryciu ekranu.”. Nie możesz go ukryć, gdy telefon jest zablokowany. Przed Androidem 14 opisy obrazów są niedostępne przy ukrytym ekranie.
 
 Sygnały ukrycia i odsłonięcia możesz zmienić według instrukcji w [](#sound). Komunikat o ukryciu przy wybudzeniu opisano w [](#verbosity).
+
+### Nie wygaszaj ekranu {#display-keep-screen-on}
+
+Polecenie **Włącz lub wyłącz blokadę wygaszania ekranu** z grupy **SandFly** blokuje wygaszanie ekranu po czasie ustawionym w Androidzie i ponownie je przywraca. SandFly mówi „Automatyczne wygaszanie ekranu zablokowane” lub „Przywrócono automatyczne wygaszanie ekranu”. Przypisz polecenie do gestu, skrótu klawiszowego, naciśnięcia przycisku głośności, **Szybkie zadania** lub menu SandFly. Zobacz [](#commands).
+
+Gdy wygaszanie jest zablokowane, przycisk zasilania nadal wyłącza ekran. Na ekranie blokady ekran wygasa jak zwykle. Po odblokowaniu urządzenia blokada wygaszania znów działa, dopóki ponownie nie uruchomisz polecenia, nie wstrzymasz SandFly ani go nie wyłączysz. Nie jest potrzebne żadne uprawnienie.
 
 ### Zmień jasność ekranu {#display-brightness}
 
@@ -46,7 +54,7 @@ Opcja **Jasność** w sterowaniu czytaniem zmienia jasność systemową, równie
 1. Wybierz opcję sterowania czytaniem **Jasność**. Jak wybierać opcje, opisano w [](#reading-controls).
 2. Przesuń palcem w górę, żeby rozjaśnić ekran, lub w dół, żeby go przyciemnić.
 
-Każde przesunięcie zmienia jasność o 10 procent skali systemowego suwaka. SandFly podaje nowy poziom, na przykład „Jasność 40 procent”. Przy pierwszej zmianie SandFly otworzy ustawienia Androida, w których możesz przyznać uprawnienie **Zmienianie ustawień systemowych**. Przy włączonej jasności adaptacyjnej usłyszysz „Wyłącz jasność adaptacyjną, aby ustawić ją ręcznie”.
+Każde przesunięcie zmienia jasność o 10 procent skali systemowego suwaka. SandFly podaje nowy poziom, na przykład „Jasność 40 procent”. Do zmiany jasności SandFly potrzebuje uprawnienia **Zmienianie ustawień systemowych**. Przy pierwszej zmianie SandFly otworzy ustawienia Androida, w których możesz je przyznać. Przy włączonej jasności adaptacyjnej usłyszysz „Wyłącz jasność adaptacyjną, aby ustawić ją ręcznie”.
 
 ### Ustaw tapetę SandFly {#display-wallpaper}
 
@@ -63,7 +71,7 @@ Te ustawienia są dostępne na telefonach i tabletach.
 
 Przegląd SandFly pokazuje ostatnie aplikacje na liście lub w siatce. SandFly odczytuje je po kolei. Żeby otwierać ten przegląd zamiast systemowego, włącz **Przegląd SandFly** > **Używaj przeglądu SandFly**. Opcja jest domyślnie wyłączona.
 
-SandFly używa Shizuku lub roota do pobierania i otwierania ostatnich aplikacji. Zobacz [](#updates). Jeśli Shizuku nie działa lub SandFly nie ma dostępu, usłyszysz „Shizuku nie działa” albo „Shizuku nie zezwala SandFly” i otworzy się przegląd systemowy. Na ekranie blokady otwiera się przegląd systemowy.
+Z Shizuku lub rootem przegląd SandFly pokazuje ostatnie aplikacje systemu. Zobacz [](#updates). Bez nich pokazuje 20 ostatnich aplikacji, które od uruchomienia SandFly były na pierwszym planie, i otwiera wybraną aplikację. Aplikacji bez ikony na ekranie głównym nie ma na tej liście, a aplikacja z profilu służbowego otwiera się w profilu osobistym. SandFly przechowuje listę na urządzeniu, tylko w pamięci, i czyści ją po wyłączeniu SandFly. Gdy na liście są mniej niż dwie aplikacje, otwiera się przegląd systemowy, a SandFly mówi „Shizuku nie działa” albo „Shizuku nie zezwala SandFly”. Na ekranie blokady otwiera się przegląd systemowy.
 
 Na ekranie **Przegląd SandFly** znajdziesz także dwie opcje.
 
@@ -76,11 +84,15 @@ Tych ustawień nie ma na telewizorach.
 
 Przy włączonym **Używaj przeglądu SandFly** polecenie **Przegląd SandFly** w kategorii **Czynności systemowe** otworzy listę SandFly. Przegląd SandFly pojawi się też nad systemowym po użyciu gestu nawigacji Androida lub przycisku ostatnich aplikacji.
 
+W przeglądzie:
+
 - Stuknij dwukrotnie na aplikacji, żeby do niej przejść.
 - Otwórz menu **Czynności** danej aplikacji, żeby wybrać **Zamknij**, **Podziel ekran** lub **Informacje o aplikacji**. **Podziel ekran** otwiera wybraną aplikację obok tej, z której otwarto przegląd. **Informacje o aplikacji** otwiera odpowiednią stronę ustawień Androida.
 - Naciśnij Delete na klawiaturze fizycznej, żeby zamknąć aplikację, na której jest fokus.
 - U dołu po lewej wybierz **Zamknij wszystkie**, żeby zamknąć wszystkie ostatnie aplikacje.
 - U dołu po prawej wybierz **Przegląd systemowy**, żeby otworzyć systemową listę.
+
+**Zamknij**, **Podziel ekran**, klawisz Delete i **Zamknij wszystkie** wymagają Shizuku lub roota.
 
 Gdy przegląd jest otwarty, ponownie uruchom **Przegląd SandFly**, żeby przejść do poprzedniej aplikacji. Osobne polecenie **Przegląd systemowy** otwiera listę Androida także wtedy, gdy **Używaj przeglądu SandFly** jest włączone.
 
@@ -88,9 +100,15 @@ Gdy przegląd jest otwarty, ponownie uruchom **Przegląd SandFly**, żeby przej�
 
 W kategorii **Czynności systemowe** znajdziesz trzy polecenia. Domyślnie nie mają przypisań. Zobacz [](#commands).
 
-- **Poprzednia aplikacja** otwiera aplikację używaną bezpośrednio przed bieżącą. Jeśli nie ma dokąd przejść, usłyszysz „Brak poprzedniej aplikacji”. Bez Shizuku SandFly otworzy przegląd systemowy i wybierze w nim poprzednią aplikację.
-- **Wcześniej używana aplikacja** przechodzi do kolejnej starszej pozycji na liście. Wykonaj polecenie ponownie, żeby cofnąć się dalej. SandFly podaje nazwę każdej aplikacji, a na końcu listy „Brak starszej aplikacji”. Bez Shizuku polecenie działa jak **Poprzednia aplikacja**.
-- **Później używana aplikacja** przechodzi w stronę najnowszej pozycji po użyciu **Wcześniej używana aplikacja**. Przy ostatniej pozycji usłyszysz „Brak nowszej aplikacji”. Polecenie wymaga Shizuku.
+- **Poprzednia aplikacja** otwiera aplikację używaną przed bieżącą. Wykonaj polecenie ponownie, żeby cofnąć się dalej. SandFly podaje nazwę każdej aplikacji, a na końcu listy mówi „Brak poprzedniej aplikacji”.
+- **Następna aplikacja** przechodzi z powrotem do przodu po użyciu **Poprzednia aplikacja**. Przy ostatnio używanej aplikacji SandFly mówi „Brak następnej aplikacji”.
+- **Przejdź do ostatnio używanej aplikacji** przełącza na aplikację używaną przed bieżącą. Wykonaj polecenie ponownie, żeby wrócić.
+
+Kolejność aplikacji nie zmienia się, dopóki nie przejdziesz na ekran główny lub nie otworzysz aplikacji w inny sposób. Aplikacja na pierwszym planie staje się wtedy ostatnio używaną.
+
+Bez Shizuku lub roota polecenia korzystają z listy aplikacji opisanej w [](#display-overview). Gdy na tej liście nie ma poprzedniej aplikacji, na przykład po uruchomieniu SandFly, **Poprzednia aplikacja** i **Przejdź do ostatnio używanej aplikacji** otwierają przegląd systemowy i przełączają w nim na poprzednią aplikację.
+
+W niektórych wersjach **Poprzednia aplikacja** nazywała się **Wcześniej używana aplikacja**, a **Następna aplikacja** nazywała się **Później używana aplikacja**. Gesty, skróty klawiszowe i polecenia głosowe z tymi nazwami nadal działają.
 
 Gdy **Używaj przeglądu SandFly** jest włączone i Shizuku działa, możesz przełączać aplikacje z klawiatury fizycznej bez otwierania przeglądu.
 
@@ -99,6 +117,8 @@ Gdy **Używaj przeglądu SandFly** jest włączone i Shizuku działa, możesz pr
 3. Puść Alt, żeby otworzyć ostatnio odczytaną aplikację. Żeby zostać w bieżącej aplikacji, naciśnij Escape przed puszczeniem Alt.
 
 Skrót Alt + Tab jest niedostępny, jeśli Alt jest [modyfikatorem SandFly](#keyboards).
+
+Ekrany SandFly, takie jak ustawienia SandFly, znikają z listy ostatnich aplikacji, gdy po użyciu innej aplikacji przejdziesz na ekran główny. Na wielu telefonach **Zamknij wszystkie** na systemowej liście ostatnich aplikacji kończy każdą zamykaną aplikację, co zatrzymałoby SandFly, dopóki Android go ponownie nie uruchomi. Ekran SandFly, który był ostatnio używaną aplikacją, pozostaje na liście. Pozostają też okna otwierane przez skrypty i ekrany edycji tekstu, takie jak odpowiedź na powiadomienie. Nie dotyczy zegarków i telewizorów.
 
 #### Podziel ekran {#display-split-screen}
 
@@ -113,6 +133,8 @@ W panelu SandFly możesz ułożyć własną siatkę przełączników, suwaków i
 #### Korzystaj z panelu {#display-quick-settings-use}
 
 Panel otwiera polecenie **Szybkie ustawienia** z kategorii **Czynności systemowe** lub przycisk **Szybkie ustawienia** na [liście powiadomień](#notifications) SandFly. Na ekranie blokady otwierają się szybkie ustawienia systemowe.
+
+W panelu:
 
 - SandFly podaje wiersz i kolumnę elementu, jego nazwę i stan, na przykład nazwę połączonej sieci Wi-Fi.
 - Stuknij dwa razy, żeby zmienić stan przełącznika. W opcjach z kilkoma wartościami, takich jak **Tryb dźwięku** lub **Czas do wygaszenia ekranu**, dwukrotne stuknięcie wybiera następną wartość.

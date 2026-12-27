@@ -56,6 +56,14 @@
   <string name="value_pager_page">Сторінка</string>
   <string name="value_progress_bar">Панель перебігу</string>
   <string name="value_webview">Веб-показ</string>
+  <string name="value_main_content">Основна область</string>
+  <string name="value_navigation">Навігація</string>
+  <string name="value_search">Пошук</string>
+  <string name="value_form">Форма</string>
+  <string name="value_banner">Шапка сторінки</string>
+  <string name="value_content_information">Відомості про вміст</string>
+  <string name="value_complementary">Додаткова область</string>
+  <string name="value_article">Стаття</string>
   <string name="value_password">пароль</string>
   <string name="value_sliding_drawer_opened">Висувна панель відкрита</string>
   <string name="value_options_menu_open">Опції</string>

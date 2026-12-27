@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Հաջորդ վերնագիր 5</string>
   <string name="shortcut_previous_heading_6">Նախորդ վերնագիր 6</string>
   <string name="shortcut_next_heading_6">Հաջորդ վերնագիր 6</string>
+    <string name="shortcut_text_start">Տեքստի սկիզբ</string>
+    <string name="shortcut_text_end">Տեքստի վերջ</string>
 </resources>

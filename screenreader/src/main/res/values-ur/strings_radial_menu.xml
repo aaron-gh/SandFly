@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">منسوخ کریں</string>
     <string name="radial_menu_closed">مینو بند</string>
     <string name="hint_radial_menu">اسکرین کے وسط کو چھوئیں اور کسی آئٹم کی طرف سلائیڈ کریں، پھر اسے منتخب کرنے کے لیے اٹھا لیں۔ بند کرنے کے لیے درمیان میں اٹھائیں</string>
+    <string name="hint_radial_menu_at_touch">جہاں مینو کھلا وہاں ٹچ کریں اور کسی آئٹم کی طرف سلائیڈ کریں، پھر اسے منتخب کرنے کے لیے اٹھا لیں۔ بند کرنے کے لیے درمیان میں اٹھائیں۔</string>
 </resources>

@@ -13,23 +13,23 @@ Na urządzeniach z Androidem 13 lub nowszym gesty domyślnie rozpoznaje SandFly.
 Gdy gesty rozpoznaje Android, ustawienia czasu na ekranie **Gesty** są niedostępne. Przestają też działać niektóre gesty SandFly.
 
 - Pokrętło, gesty przy krawędziach i w rogach, szybki ruch dwoma palcami tam i z powrotem oraz zsuwanie i rozsuwanie palców.
-- Przesunięcia z przytrzymaniem, trzyczęściowe i dwuetapowe, stuknięcie z przesunięciem oraz gesty łamane dwoma palcami.
+- Przesunięcia z przytrzymaniem, trzyczęściowe i dwuetapowe, stuknięcie z przesunięciem, gesty z przytrzymanym palcem oraz gesty łamane dwoma palcami.
 - Trzy i cztery stuknięcia jednym palcem, cztery stuknięcia trzema palcami, dwukrotne stuknięcie dwoma palcami u góry i u dołu oraz stuknięcia czterema palcami na połowie ekranu.
 
 Gesty wykonywane co najmniej dwoma palcami wymagają Androida 11 lub nowszego.
 
 ### Stuknięcia {#gestures-taps}
 
-Stuknij dwa razy jednym palcem, aby aktywować element, na którym jest fokus. Jeśli chcesz wykonać długie naciśnięcie tego elementu, po drugim stuknięciu przytrzymaj palec na ekranie.
+Stuknij dwa razy jednym palcem, aby aktywować element, na którym jest fokus. Jeśli chcesz nacisnąć i przytrzymać ten element, po drugim stuknięciu przytrzymaj palec na ekranie. Zobacz **Kliknij dwukrotnie i przytrzymaj** w [](#gestures-timing).
 
-Na ekranie **Gesty** nie przypiszesz własnego polecenia do tych dwóch gestów ani do zwykłego pojedynczego stuknięcia jednym palcem. W kategorii **1 palec** znajdziesz też **Kliknij trzykrotnie** i **Kliknij czterokrotnie**. Oba gesty działają w dowolnym miejscu na ekranie i domyślnie nie mają przypisań. Na zegarku te gesty są niedostępne. [Stuknięcia w rogach ekranu](#gestures-corners) mają osobne przypisania.
+Na ekranie **Gesty** nie przypiszesz własnego polecenia do tych dwóch gestów ani do zwykłego pojedynczego stuknięcia jednym palcem. W kategorii **1 palec** znajdziesz też **Kliknij trzykrotnie** i **Kliknij czterokrotnie**. Oba gesty działają w dowolnym miejscu na ekranie i domyślnie nie mają przypisań. Na zegarku te gesty są niedostępne. [Stuknięcia w rogach ekranu](#gestures-corners) mają osobne przypisania.
 
 Dwoma, trzema i czterema palcami możesz stuknąć raz, dwa lub trzy razy. Po drugim stuknięciu możesz też przytrzymać palce na ekranie. Dwoma lub trzema palcami możesz zakończyć w ten sposób również trzy stuknięcia. Trzema palcami da się ponadto stuknąć raz i przytrzymać albo stuknąć cztery razy.
 
 Przy niektórych gestach możesz przypisać osobne polecenie w zależności od miejsca, w którym stukasz.
 
-- Stuknij dwukrotnie dwoma palcami, jednym w górnej części ekranu, a drugim w dolnej. Każda z tych części zajmuje jedną trzecią wysokości. W ustawieniach ten gest to **Kliknij dwukrotnie 2 palcami, u góry i u dołu**. Gdy przypiszesz mu polecenie, ma ono pierwszeństwo przed zwykłym gestem **Kliknij dwukrotnie 2 palcami**. Liczy się bieżące ułożenie ekranu, również w trybie poziomym.
-- Gesty **Kliknij 4 palcami w górnej połowie** i **Kliknij 4 palcami w dolnej połowie** możesz ustawić osobno. Przypisane w ten sposób polecenie ma na wybranej połowie pierwszeństwo przed gestem **Kliknij 4 palcami**.
+- Stuknij dwukrotnie dwoma palcami, jednym w górnej części ekranu, a drugim w dolnej. Każda z tych części zajmuje jedną trzecią wysokości. W ustawieniach ten gest to **Kliknij dwukrotnie 2 palcami, u góry i u dołu**. Gdy przypiszesz mu polecenie, ma ono pierwszeństwo przed zwykłym gestem **Kliknij dwukrotnie 2 palcami**. Górna i dolna część to końce urządzenia trzymanego pionowo: w telefonie koniec z głośnikiem do rozmów i koniec z gniazdem ładowania, także gdy ekran jest obrócony poziomo.
+- Gesty **Kliknij 4 palcami w górnej połowie** i **Kliknij 4 palcami w dolnej połowie** możesz ustawić osobno. Gdy jeden z nich ma przypisane polecenie, stuknięcie czterema palcami, przy którym wszystkie cztery palce są na tej połowie, uruchamia to polecenie zamiast gestu **Kliknij 4 palcami**. Stuknięcie czterema palcami na obu połowach to **Kliknij 4 palcami**.
 
 Przy stuknięciu kilkoma palcami polecenie zwykle uruchamia się, gdy uniesiesz palce. SandFly poczeka, jeśli do tych samych stuknięć można jeszcze dodać kolejne stuknięcie, przytrzymanie albo przesunięcie i w ten sposób wykonać inny przypisany gest. Jeśli przesuniesz choćby jeden palec, SandFly przestanie traktować dotknięcie jako stuknięcie. Cztery stuknięcia trzema palcami zawsze uruchamiają polecenie od razu.
 
@@ -64,7 +64,11 @@ Na ekranie **Gesty** rozwiń kategorię **Przesunięcia trzyczęściowe**. Jest 
 
 #### Przesunięcia z przytrzymaniem {#gestures-swipe-and-hold}
 
-Przesuń palec i zatrzymaj go na ekranie. Gdy przytrzymasz go wystarczająco długo, SandFly uruchomi polecenie, zanim uniesiesz palec. Jeżeli uniesiesz go za wcześnie, SandFly rozpozna zwykłe przesunięcie.
+Przesuń palec i zatrzymaj go na ekranie. Gdy przytrzymasz go wystarczająco długo, SandFly uruchomi polecenie, zanim uniesiesz palec. Jeżeli uniesiesz go za wcześnie, SandFly rozpozna zwykłe przesunięcie. Po wykonaniu polecenia, przy włączonym **Czytanie dotykiem po gestach wykonywanych przed uniesieniem palca**, ruch tym samym palcem eksploruje ekran, np. aplikację otwartą przez polecenie, a przy włączonym **Aktywowanie po puszczeniu** uniesienie palca aktywuje element pod nim. Jeśli polecenie otworzyło menu kołowe, palec porusza się w menu.
+
+**Wykonuj przesunięcie i przytrzymanie po uniesieniu palca** wykonuje polecenie dopiero po uniesieniu palca po czasie przytrzymania, a do tego czasu palec niczego nie eksploruje. Ruch palcem po czasie przytrzymania nie zmienia gestu. Przełącznik jest na ekranie **Gesty** oraz w każdym profilu gestów, przy każdej aplikacji w **Gesty w aplikacjach** i w każdej regule w **Gesty na elementach**, gdzie początkowo ma wartość z ekranu **Gesty**. Przesunięcie z przytrzymaniem stosuje przełącznik profilu, aplikacji lub reguły, z której pochodzi jego polecenie. Przy poleceniu z ekranu **Gesty** lub ze skryptu decyduje używany profil gestów. Domyślnie opcja jest wyłączona.
+
+**Czytanie dotykiem po gestach wykonywanych przed uniesieniem palca** dotyczy każdego gestu oprócz przesunięcia, który wykonuje polecenie, gdy palec nadal dotyka ekranu, np. przesunięcia z przytrzymaniem lub dwukrotnego stuknięcia z przytrzymaniem ustawionego na **Przypisane polecenie**. Gdy opcja jest włączona, ruch palcem po wykonaniu polecenia eksploruje ekran. Przesunięcie wykonywane przed uniesieniem palca, np. przy **Rozpoznawaj przesunięcia przed uniesieniem palca**, nigdy nie przechodzi w czytanie dotykiem. Gdy opcja jest wyłączona, reszta dotyku nic nie robi do uniesienia palca. Jeśli polecenie otworzyło menu kołowe, palec w obu przypadkach porusza się w menu. Przełącznik jest na tych samych ekranach co **Wykonuj przesunięcie i przytrzymanie po uniesieniu palca** i działa w tej samej kolejności. Domyślnie opcja jest włączona.
 
 Przytrzymaniem możesz zakończyć prosty ruch, gest tam i z powrotem albo gest po linii łamanej. Na liście znajdziesz na przykład **Przesuń w prawo i przytrzymaj** oraz **Przesuń w lewo, potem w górę i przytrzymaj**. Dłuższa pauza przed zmianą kierunku może już uruchomić polecenie przypisane do pierwszego ruchu z przytrzymaniem. Krótką pauzę SandFly potraktuje jako część całego gestu.
 
@@ -120,7 +124,7 @@ Pierwsze i drugie kliknięcie sygnalizują, że po uniesieniu palca SandFly wyko
 
 Gdy cofniesz palec z miejsca drugiego kliknięcia do miejsca pierwszego, usłyszysz ponownie dźwięk pierwszego kliknięcia i poczujesz jedną krótką wibrację. Gdy cofniesz palec aż do krawędzi, usłyszysz dźwięk początku gestu i poczujesz dwie krótkie wibracje. Unieś palec przy krawędzi, aby anulować gest.
 
-SandFly odtwarza coraz wyższe dźwięki przy dotknięciu krawędzi, przy pierwszym kliknięciu i przy drugim. Dźwięki i towarzyszące im wibracje możesz wyłączyć w **Dźwięk i wibracje** > **Poszczególne dźwięki i wibracje**. Więcej informacji znajdziesz w [rozdziale o dźwiękach i wibracjach](#sound).
+SandFly odtwarza coraz wyższe dźwięki przy dotknięciu krawędzi, przy pierwszym kliknięciu i przy drugim. Dźwięki i towarzyszące im wibracje możesz wyłączyć w **Dźwięk i wibracje** > **Poszczególne dźwięki i wibracje**. Więcej informacji znajdziesz w [rozdziale o dźwiękach i wibracjach](#sound).
 
 Zacznij przy krawędzi i przesuń palec do miejsca pierwszego kliknięcia w ciągu około pół sekundy. Jeśli zaczniesz za daleko od brzegu albo wykonasz ruch zbyt wolno, SandFly rozpozna zwykłe przesunięcie lub rozpocznie czytanie dotykiem. Czytanie dotykiem zaczyna się też wtedy, gdy przytrzymasz palec nieruchomo przy krawędzi przez 0,2 sekundy.
 
@@ -147,26 +151,51 @@ Przewijanie zastępuje przypisane gesty wzdłuż wybranej krawędzi. Polecenia w
 
 #### Menu krawędzi {#gestures-edge-menus}
 
-Na lewej i prawej krawędzi możesz umieścić własne menu poleceń. Każde mieści do 20 pozycji.
+Lewa, prawa, górna i dolna krawędź mogą być menu poleceń. Aby skonfigurować menu krawędzi:
+
+1. Otwórz **Gesty** > **Krawędzie** > **Menu lewej krawędzi**, **Menu prawej krawędzi**, **Menu górnej krawędzi** lub **Menu dolnej krawędzi**.
+2. Włącz **Używaj lewej krawędzi jako menu** lub przełącznik danej krawędzi.
+3. Wybierz **Dodaj polecenie** i wybierz polecenie z tej samej listy co dla gestów. Polecenia, które już są w menu, nie są wyświetlane. Lista pozostaje otwarta, więc możesz wybrać kolejne polecenia. Na koniec wróć. Menu mieści do 20 poleceń.
+
+Każde polecenie ma czynności **Zmień polecenie**, **Przenieś w górę**, **Przenieś w dół**, **Przenieś na początek**, **Przenieś na koniec**, **Przenieś przed…** i **Usuń**. **Przenieś przed…** wyświetla pozostałe pozycje menu i przenosi polecenie tuż przed wybraną. Po przeniesieniu SandFly podaje nową pozycję, np. „Pozycja 1 z 15”.
+
+Aby użyć menu, zacznij przy samym brzegu i przesuwaj palec wzdłuż niego: w górę lub w dół przy lewej i prawej krawędzi, w lewo lub w prawo przy górnej i dolnej. Polecenia dzielą długość krawędzi na równe części, od góry lub od lewej, więc każde polecenie jest zawsze w tym samym miejscu. Gdy palec dotrze do polecenia, SandFly odtwarza tyknięcie i odczytuje nazwę polecenia. Uniesienie palca wykonuje polecenie pod palcem. Polecenia zmieniające profil lub otwierające aplikację zaczynają się od nazwy, np. „Hiszpański, profil głosowy” lub „Gmail”, a polecenia list stron internetowych pomijają słowo „Pokaż”, np. „Lista linków”. Gdy odsuniesz palec od brzegu na więcej niż trzykrotność szerokości krawędzi i co najmniej 1,5 cm, SandFly odczytuje „Anuluj”, a uniesienie palca w tym miejscu nic nie wykonuje. Powrót do krawędzi przywraca polecenia.
+
+Menu lewej i prawej krawędzi zaczynają się z dala od rogów, które należą do górnej i dolnej krawędzi. Menu górnej i dolnej krawędzi obejmują całą ich długość, także rogi.
+
+Gdy krawędź jest menu, gesty wzdłuż niej i przewijanie wzdłuż niej nie działają. Gesty od tej krawędzi w głąb ekranu nadal działają, chyba że menu działa od krawędzi w głąb ekranu, jak opisano poniżej. Ruch rozpoczęty na klawiaturze nie otwiera menu, więc klawisze przy krawędzi działają jak zwykle, także przy menu dolnej krawędzi.
+
+Aby zamiast tego przesuwać palec od krawędzi w głąb ekranu, włącz **Przesuwaj od krawędzi w głąb ekranu** na tym samym ekranie. Możesz to zmienić także wtedy, gdy krawędź jest menu. Każda krawędź ma własny przełącznik, domyślnie wyłączony. Zacznij przy samym brzegu i przesuwaj palec w stronę środka ekranu. Menu zaczyna się w odległości pierwszego kliknięcia, a polecenia dzielą na równe części pozostałą szerokość ekranu (przy górnej i dolnej krawędzi wysokość), od odległości pierwszego kliknięcia do przeciwległej krawędzi ekranu, więc każde polecenie jest zawsze w tym samym miejscu. Cofanie palca w stronę krawędzi przechodzi z powrotem przez polecenia. Gdy przesuniesz palec w poprzek ruchu o więcej niż trzykrotność szerokości krawędzi i co najmniej 1,5 cm, SandFly odczytuje „Anuluj”, a uniesienie palca w tym miejscu nic nie wykonuje. Powrót przywraca polecenia. Menu zastępuje wtedy gesty od tej krawędzi, także od jej rogów, oraz gesty i skrypty, które ich używają, np. ekran główny i przegląd od dolnej krawędzi lub panel powiadomień od górnej. W rogu gest od bocznej krawędzi z przypisanym poleceniem ma pierwszeństwo przed menu wzdłuż górnej lub dolnej krawędzi. Gesty wzdłuż krawędzi i przewijanie wzdłuż niej znów działają. Jeśli włączono przewijanie wzdłuż tej krawędzi, ruch od krawędzi, który na początku odchyla się wzdłuż niej, przewija zawartość.
+
+#### Podziel menu bocznej krawędzi na połowy {#gestures-edge-menu-halves}
+
+Menu lewej i prawej krawędzi można podzielić na górną i dolną połowę, każdą z własnymi poleceniami:
 
 1. Otwórz **Gesty** > **Krawędzie** > **Menu lewej krawędzi** lub **Menu prawej krawędzi**.
-2. Włącz **Używaj lewej krawędzi jako menu** lub **Używaj prawej krawędzi jako menu**.
-3. Wybierz **Dodaj polecenie**.
-4. Wybierz polecenie z listy. Są tu te same polecenia co w ustawieniach gestów.
+2. Włącz **Podziel na górną i dolną połowę**. Możesz to zmienić także wtedy, gdy krawędź jest menu.
 
-Dla każdej pozycji dostępne są **Zmień polecenie**, **Przenieś w górę**, **Przenieś w dół** i **Usuń**.
+Ekran pokazuje wtedy **Górna połowa** i **Dolna połowa**, każdą z jej poleceniami i podmenu oraz pozycjami **Dodaj polecenie** i **Dodaj podmenu**. Polecenia, które menu miało wcześniej, trafiają do górnej połowy. Każda połowa mieści do 20 pozycji. Po wyłączeniu przełącznika dolna połowa zostaje zachowana, ale używana jest tylko górna.
 
-Żeby wybrać polecenie, dotknij samej krawędzi i przesuwaj palec w górę albo w dół. SandFly rozkłada pozycje na równe części krawędzi, od góry do dołu. Za każdym razem trafisz na tę samą pozycję w tym samym miejscu. Gdy palec znajdzie się nad poleceniem, usłyszysz krótki dźwięk, a następnie jego nazwę. Unieś palec, żeby je wykonać.
+Przy włączonym **Przesuwaj od krawędzi w głąb ekranu** ruch od górnej połowy krawędzi przechodzi przez polecenia górnej połowy, a ruch od dolnej połowy przez polecenia dolnej. Ruch od połowy bez poleceń jest gestem od krawędzi, np. **Przesuń palcem w prawo od lewej krawędzi, w dolnej połowie**. Przy wyłączonym **Przesuwaj od krawędzi w głąb ekranu** polecenia górnej połowy dzielą na równe części górną połowę krawędzi, a polecenia dolnej połowy dolną. Ruch wzdłuż krawędzi przechodzi z jednej połowy do drugiej.
 
-Aby anulować wybór, odsuń palec od brzegu na odległość większą niż trzykrotność ustawionej szerokości krawędzi. Po komunikacie o anulowaniu unieś palec. Możesz też wrócić do brzegu bez odrywania palca i wybrać inne polecenie.
+**Dodaj do menu krawędzi** na ekranie polecenia pokazuje połowy osobno, np. **Menu lewej krawędzi** > **Górna połowa**. Podmenu otwarte z dowolnej połowy lub z drugiej krawędzi zajmuje całą krawędź, dopóki krawędź nie wróci do własnego menu.
 
-Gdy używasz krawędzi jako menu, ruch wzdłuż niej służy do wyboru polecenia. Menu zastępuje przewijanie i pozostałe gesty wzdłuż tej krawędzi. Gest od brzegu w głąb ekranu działa także przy włączonym menu. Jeśli zaczniesz ruch na klawiaturze ekranowej, menu się nie uaktywni. Klawiszy przy krawędzi możesz używać tak jak zwykle.
+#### Podmenu krawędzi {#gestures-edge-submenus}
+
+Menu krawędzi może zawierać podmenu, a podmenu może zawierać polecenia i kolejne podmenu. Na ekranie menu wybierz **Dodaj podmenu** i wpisz nazwę. Podmenu mieści do 20 pozycji i zajmuje jedną z 20 pozycji menu, w którym się znajduje. Każde podmenu ma czynności **Otwórz**, te same czynności przenoszenia co polecenie, **Zmień nazwę** i **Usuń**. Ekran podmenu zawiera **Otwieraj na drugiej krawędzi** (domyślnie wyłączone), **Dodaj polecenie**, **Dodaj podmenu**, **Zmień nazwę** i **Usuń**.
+
+SandFly odczytuje podmenu ze słowem „Menu” przed nazwą, np. „Menu: Multimedia”. Uniesienie palca na podmenu otwiera je:
+
+- Przy wyłączonym **Otwieraj na drugiej krawędzi** pozycje podmenu zastępują pozycje na tej samej krawędzi.
+- Przy włączonym **Otwieraj na drugiej krawędzi** pozycje podmenu trafiają na przeciwległą krawędź: prawą zamiast lewej, dolną zamiast górnej i odwrotnie. Ta krawędź pokazuje je także wtedy, gdy nie jest menu. Krawędź, na której wybrano podmenu, zachowuje swoje pozycje.
+
+SandFly odczytuje wtedy podmenu i jego krawędź, np. „Menu: Multimedia, prawa krawędź”. Pozycje dzielą krawędź tak samo jak polecenia menu i działają wzdłuż krawędzi lub od krawędzi w głąb ekranu, tak jak menu, z którego otwarto podmenu. Uniesienie palca na poleceniu wykonuje je, a obie krawędzie wracają do własnych menu. Uniesienie palca tam, gdzie SandFly odczytuje „Anuluj”, przywraca na tej krawędzi poprzednie menu i odczytuje jego nazwę. Każde inne dotknięcie, np. przesunięcie lub czytanie dotykiem, zamyka wszystkie otwarte podmenu. Podmenu bez poleceń jest pomijane w menu.
 
 #### Ustawienia krawędzi {#gestures-edge-settings}
 
 W kategorii **Krawędzie** na ekranie **Gesty** możesz dostosować odległości i zdecydować, co usłyszysz przy kliknięciach.
 
-- Zmień **Szerokość strefy przy krawędzi**, jeśli chcesz rozpoczynać gest dalej od brzegu. Możesz ustawić od 0,5 do 2 cm. Domyślnie jest to 0,5 cm.
+- Zmień **Szerokość strefy przy krawędzi**, jeśli chcesz rozpoczynać gest dalej od brzegu. Możesz ustawić od 0,2 do 2 cm. Domyślnie jest to 0,5 cm.
 - **Odległość do pierwszego sygnału kliknięcia** to droga, którą musi pokonać palec od krawędzi albo wzdłuż niej. Możesz ustawić od 0,5 do 2 cm. Domyślnie jest to 1 cm.
 - **Odległość między pierwszym a drugim sygnałem kliknięcia** to droga, o którą przesuwasz palec dalej, żeby wykonać długi gest. Możesz ustawić od 1 do 5 cm. Domyślnie są to 4 cm.
 - Włącz **Odczytuj polecenie przy każdym kliknięciu**, jeśli chcesz usłyszeć, jakie polecenie uruchomi się po uniesieniu palca. Opcja jest domyślnie wyłączona.
@@ -175,20 +204,37 @@ W kategorii **Krawędzie** na ekranie **Gesty** możesz dostosować odległości
 
 Wybierz **Gesty** > **Rogi**, aby przypisać polecenia do stuknięć w rogach ekranu. W każdym rogu możesz stuknąć jednym palcem raz, dwa lub trzy razy. Po drugim albo trzecim stuknięciu możesz też przytrzymać palec. To pięć gestów na róg, w tym na przykład **Kliknij dwukrotnie lewy górny róg**. SandFly domyślnie nie przypisuje im poleceń. Włączenie opcji **Używaj gestów nawigacyjnych Androida** wyłącza i ukrywa te gesty. Zobacz [](#gestures-android-navigation).
 
-Jeśli nie przypiszesz polecenia do dwukrotnego stuknięcia w danym rogu, gest aktywuje element, na którym jest fokus. Po drugim stuknięciu SandFly czeka na następne tylko wtedy, gdy w tym rogu jest przypisane polecenie do trzech stuknięć.
+Róg bez przypisanych poleceń działa jak zwykle. W rogu z przypisanym poleceniem stuknięcia, których SandFly nie używa, są zwykłymi stuknięciami: dwukrotne stuknięcie nadal aktywuje element. Po drugim stuknięciu SandFly czeka na następne tylko wtedy, gdy w tym rogu jest przypisane polecenie do trzech stuknięć.
 
 Jeśli przesuniesz palec lub dołożysz drugi, SandFly obsłuży dotyk jak zwykle. Tak samo zareaguje, jeśli zatrzymasz palec na ekranie, a w tym rogu nie ma przypisania do gestu z przytrzymaniem. Z rogu możesz więc rozpocząć przesunięcie lub gest od krawędzi. SandFly rozpoznaje stuknięcia w rogach tylko poza obszarem klawiatury ekranowej.
 
-- **Rozmiar strefy w rogu** określa długość boku kwadratu, w którym działają gesty. Do wyboru masz od 0,5 do 2 cm. Domyślna wartość to **Jak szerokość strefy przy krawędzi**.
-- **Limit czasu kliknięcia rogu** określa, po jakim czasie SandFly uzna dotknięcie za przytrzymanie. Możesz ustawić od 0,15 do 0,5 sekundy. Wartość domyślna to **Domyślne ustawienie systemu**.
+- **Rozmiar strefy w rogu** określa długość boku kwadratu, w którym działają gesty. Do wyboru masz od 0,5 do 2 cm. Domyślna wartość to **Jak szerokość strefy przy krawędzi**, czyli co najmniej 0,5 cm.
+- **Limit czasu kliknięcia rogu** określa, po jakim czasie SandFly uzna dotknięcie za przytrzymanie. Możesz ustawić od 0,15 do 0,5 sekundy. Wartość domyślna to **Domyślne ustawienie systemu**. Stuknięcie, którego gest z przytrzymaniem ma przypisane polecenie, staje się tym przytrzymaniem po czasie z opcji **Czas przytrzymania po stuknięciu**, jeśli ten czas jest krótszy.
 
 Na zegarku te gesty są niedostępne.
 
 ### Stuknięcie, a potem przesunięcie {#gestures-tap-then-swipe}
 
-Stuknij raz, dwa albo trzy razy dwoma, trzema lub czterema palcami. Następnie przyłóż tyle samo palców do ekranu i przesuń je. Przykładem jest gest **Kliknij dwukrotnie 2 palcami, a potem przesuń nimi w górę**. Są też warianty, w których stukasz dwoma palcami, a przesuwasz tylko jeden. Do tej grupy należy **Kliknij 2 palcami, a potem przesuń 1 palcem w górę**. Aby zacząć ich używać, otwórz **Gesty** > **Kliknięcie, a potem przesunięcie** i przypisz polecenia.
+Kategoria **Kliknięcie, a potem przesunięcie** zawiera gesty, w których stukasz raz, dwa lub trzy razy dwoma, trzema lub czterema palcami, a potem przesuwasz tyle samo palców, np. **Kliknij dwukrotnie 2 palcami, a potem przesuń nimi w górę**. Są one w kategoriach **2 palce**, **3 palce** i **4 palce** wewnątrz niej. Jej kategoria **Kliknięcie 2 palcami, przesunięcie 1 palcem** zawiera gesty, w których stukasz dwoma palcami, a potem przesuwasz jednym, np. **Kliknij 2 palcami, a potem przesuń 1 palcem w górę**. Domyślnie te gesty nie mają przypisanych poleceń.
 
 Zacznij przesunięcie przy następnym dotknięciu ekranu. Masz na to 0,25 sekundy od ostatniego stuknięcia. Gdy kombinacja ma przypisane polecenie, SandFly czeka po stuknięciach, żeby sprawdzić, czy wykonasz też przesunięcie. Na zegarku te gesty są niedostępne.
+
+### Gesty z przytrzymanym palcem {#gestures-hold}
+
+W geście z przytrzymanym palcem jeden palec spoczywa na ekranie, a inne palce stukają lub przesuwają, np. **Przytrzymaj palec i przesuń 1 palcem w prawo**. Przytrzymany palec pozostaje na ekranie, więc gest można powtarzać: przytrzymaj jeden palec, przesuń drugim w prawo i jeszcze raz w prawo. Kategoria **Przytrzymanie, potem gest** zawiera te gesty w kategoriach **1 palec**, **2 palce**, **3 palce**, **Krawędzie** i **Rogi**:
+
+- 1, 2 lub 3 palcami: stuknięcie, dwukrotne i trzykrotne stuknięcie, przesunięcia w górę, w dół, w lewo i w prawo oraz przesunięcia tam i z powrotem i po linii łamanej, np. **Przytrzymaj palec i przesuń 2 palcami w górę, a potem w lewo**.
+- 2 palcami: **Przytrzymaj palec i obróć 2 palce zgodnie z ruchem wskazówek zegara** oraz **Przytrzymaj palec i obróć 2 palce przeciwnie do ruchu wskazówek zegara**. Dwa palce obracają się wokół siebie, tak jak przy pokrętle. Pierwszy krok następuje po obrocie o 20 stopni, a każdy następny po kącie z opcji **Kąt obrotu na jeden krok pokrętła**, dopóki palce dotykają ekranu.
+- Krawędzie: przesunięcie od każdej krawędzi i wzdłuż każdej krawędzi, np. **Przytrzymaj palec i przesuń palcem w górę od dolnej krawędzi** i **Przytrzymaj palec i przesuń palcem w dół wzdłuż prawej krawędzi**. Przesunięcie zaczyna się w strefie krawędzi. Zobacz [](#gestures-edge-settings).
+- Rogi: stuknięcie, dwukrotne i trzykrotne stuknięcie w każdym rogu, np. **Przytrzymaj palec i kliknij lewy górny róg**. Rozmiar rogu jest taki sam jak w gestach w rogach.
+
+Domyślnie te gesty nie mają przypisanych poleceń. SandFly rozpoznaje je tylko wtedy, gdy któryś z nich ma przypisane polecenie, i tylko wtedy, gdy przytrzymany palec dotyka ekranu poza klawiaturą, bez przesunięcia, przez czas z opcji **Maksymalny odstęp między kliknięciami jednym palcem** plus 0,05 sekundy (domyślnie 0,3 sekundy), zanim ekranu dotknie następny palec. Gest jest wykonywany, gdy jego palce się uniosą. Dopóki pozostałe palce dotykają ekranu, a po wykonaniu gestu dopóki przytrzymany palec nie przesunie się o około 1 cm, przytrzymany palec nie przenosi fokusu ułatwień dostępu, a jego uniesienie niczego nie aktywuje.
+
+Każdy z tych gestów może mieć też polecenie dla palca przytrzymanego w jednej połowie lub ćwiartce ekranu, w kategoriach **Przytrzymanie w górnej połowie, potem gest**, **Przytrzymanie w dolnej połowie, potem gest**, **Przytrzymanie w lewej połowie, potem gest**, **Przytrzymanie w prawej połowie, potem gest**, **Przytrzymanie w lewej górnej ćwiartce, potem gest**, **Przytrzymanie w prawej górnej ćwiartce, potem gest**, **Przytrzymanie w lewej dolnej ćwiartce, potem gest** i **Przytrzymanie w prawej dolnej ćwiartce, potem gest**, np. **Przytrzymaj palec w górnej połowie i przesuń 1 palcem w prawo**. Decyduje miejsce przytrzymanego palca w chwili, gdy ekranu dotkną pozostałe palce. Najpierw wykonywane jest polecenie jego ćwiartki. Jeśli go nie ma, polecenie jego górnej lub dolnej połowy, potem lewej lub prawej połowy, a na końcu polecenie z kategorii **Przytrzymanie, potem gest**.
+
+Stuknięcie jednym palcem jest stuknięciem dzielonym, które aktywuje element pod przytrzymanym palcem, chyba że **Przytrzymaj palec i kliknij 1 palcem** ma przypisane polecenie. Na zegarku te gesty są niedostępne.
+
+Aby ćwiczyć gesty z przytrzymanym palcem, użyj grup **Przytrzymanie, potem gest** i **Przytrzymanie w połowie lub ćwiartce, potem gest** w trenerze gestów albo pozycji **Wypróbuj gest** na liście poleceń gestu z przytrzymanym palcem. Zobacz [](#gestures-trainer).
 
 ### Stuknięcia w tył urządzenia {#gestures-back-tap}
 
@@ -198,11 +244,11 @@ Stuknij palcem w tył telefonu dwa, trzy lub cztery razy. Żeby ustawić, co ma 
 - **Stuknij trzykrotnie w tył urządzenia**
 - **Stuknij czterokrotnie w tył urządzenia**
 
-SandFly wykrywa stuknięcia akcelerometrem. Wystarczy przypisać polecenie do jednego z tych gestów. Wykrywanie działa przy włączonym ekranie i wyłącza się po wstrzymaniu SandFly. Gdy stukasz w obudowę, nie dotykaj ekranu. Z tych gestów możesz korzystać także przy włączonej [blokadzie dotyku](#touch). Są niedostępne na zegarkach i telewizorach.
+SandFly wykrywa stuknięcia akcelerometrem, gdy któryś z tych gestów ma przypisane polecenie lub używa go uruchomiony skrypt. Wykrywanie działa przy włączonym ekranie i wyłącza się po wstrzymaniu SandFly. Gdy stukasz w obudowę, nie dotykaj ekranu. Z tych gestów możesz korzystać także przy włączonej [blokadzie dotyku](#touch). Są niedostępne na zegarkach i telewizorach.
 
-Opcja **Czułość stuknięcia w tył urządzenia** ma domyślną wartość **Średni**. Przy wartości **Niska** trzeba stukać najmocniej, a po wybraniu **Wysoka** wystarczą najlżejsze stuknięcia. Zwiększ czułość, jeśli SandFly pomija stuknięcia. Zmniejsz ją, jeśli polecenia uruchamiają się przy odkładaniu lub przenoszeniu telefonu.
+Opcja **Czułość stuknięcia w tył urządzenia** ma domyślną wartość **Średni**. Przy wartości **Niska** trzeba stukać najmocniej, a po wybraniu **Wysoka** wystarczą najlżejsze stuknięcia. Zwiększ czułość, jeśli SandFly pomija stuknięcia. Zmniejsz ją, jeśli polecenia uruchamiają się przy odkładaniu lub przenoszeniu telefonu. To jedno ustawienie dla wszystkich stuknięć w tył urządzenia. Jest też widoczne w kategorii **Stuknięcie w tył urządzenia** każdego profilu gestów oraz na ekranie aplikacji w **Gesty w aplikacjach** lub reguły w **Gesty na elementach**, która ma stuknięcie w tył urządzenia.
 
-Po dwukrotnym stuknięciu SandFly czeka na kolejne tylko wtedy, gdy przypiszesz polecenie do trzech lub czterech stuknięć. Jeśli korzystasz tylko z dwóch stuknięć, polecenie uruchomi się szybciej, gdy pozostałe gesty zostawisz bez przypisań. Po trzech stuknięciach SandFly czeka tylko, gdy przypiszesz gest z czterema.
+Po dwukrotnym stuknięciu SandFly czeka na kolejne tylko wtedy, gdy trzy lub cztery stuknięcia mają przypisane polecenie lub używa ich uruchomiony skrypt. Jeśli korzystasz tylko z dwóch stuknięć, polecenie uruchomi się szybciej, gdy pozostałe gesty zostawisz bez przypisań. Po trzech stuknięciach SandFly czeka tylko, gdy przypiszesz gest z czterema.
 
 ### Potrząśnięcie urządzeniem {#gestures-shake}
 
@@ -210,9 +256,9 @@ Aby ustawić polecenie, przejdź do **Gesty** > **Potrząśnięcie** i wybierz g
 
 Szybko porusz telefonem tam i z powrotem. SandFly rozpozna potrząśnięcie, jeśli wykonasz przynajmniej dwa ruchy w każdą stronę w ciągu około dwóch trzecich sekundy. Dłuższe potrząsanie uruchomi polecenie tylko raz. Aby je powtórzyć, najpierw zatrzymaj telefon na chwilę.
 
-Jeśli gest ma przypisane polecenie, SandFly wykrywa ruch akcelerometrem przy włączonym ekranie. Wstrzymanie SandFly wyłącza wykrywanie. Potrząśnięcie działa także przy blokadzie dotyku. Na zegarkach i telewizorach jest niedostępne.
+Jeśli gest ma przypisane polecenie lub używa go uruchomiony skrypt, SandFly wykrywa ruch akcelerometrem przy włączonym ekranie. Wstrzymanie SandFly wyłącza wykrywanie. Potrząśnięcie działa także przy blokadzie dotyku. Na zegarkach i telewizorach jest niedostępne.
 
-Opcja **Czułość potrząśnięcia** ma domyślną wartość **Średni**. Ustawienie **Niska** wymaga najsilniejszego potrząśnięcia. Po wybraniu **Wysoka** SandFly rozpozna też lekki ruch.
+Opcja **Czułość potrząśnięcia** ma domyślną wartość **Średni**. Ustawienie **Niska** wymaga najsilniejszego potrząśnięcia. Po wybraniu **Wysoka** SandFly rozpozna też lekki ruch. To jedno ustawienie dla wszystkich potrząśnięć. Jest też widoczne w kategorii **Potrząśnięcie** każdego profilu gestów oraz na ekranie aplikacji w **Gesty w aplikacjach** lub reguły w **Gesty na elementach**, która ma gest **Potrząśnij**.
 
 ### Gesty na czytniku linii papilarnych {#gestures-fingerprint}
 
@@ -227,24 +273,41 @@ Przypisania tych gestów obowiązują we wszystkich profilach gestów.
 
 ### Ustawienia gestów {#gestures-screen}
 
-W głównych ustawieniach SandFly wybierz **Gesty**. Opcje u góry ekranu są w tej kolejności.
+Ekran **Gesty** w ustawieniach SandFly zawiera, od góry:
 
-- Wybierz **Szukaj**, żeby znaleźć gest po nazwie lub po przypisanym poleceniu. Po wybraniu wyniku zobaczysz listę poleceń dla tego gestu.
-- **Ćwiczenie gestów** pozwala [wypróbować gesty](#gestures-practice).
-- **Resetowanie ustawień gestów** [przywraca domyślne przypisania](#gestures-reset).
-- Opcja **Układ gestów** pozwala [wybrać zestaw przypisań](#gestures-layout). Przełącznik **Obsługuj przesunięcia dwoma palcami w SandFly** [zmienia działanie przesunięć](#gestures-two-finger-swipes).
-- Dalej są [ustawienia czasu](#gestures-timing) oraz opcja **Rozpoznawaj przesunięcia przed uniesieniem palca**. Zobacz [](#gestures-swipes-before-lift).
+- **Szukaj**: pole, które pozostaje u góry podczas przewijania listy. W trakcie pisania zamiast listy ekranu pokazuje gesty, które mają każde wpisane słowo w nazwie lub w nazwie przypisanego polecenia, a SandFly podaje liczbę wyników. Wybranie gestu otwiera jego listę poleceń. Wyczyść pole, aby znów zobaczyć listę ekranu. Zobacz [](#getting-started-search).
+- **Wykonaj gest** otwiera listę poleceń wykonanego gestu. Zobacz [](#gestures-perform).
+- **Ćwiczenie gestów** otwiera stronę, na której SandFly podaje działanie każdego wykonanego gestu. Zobacz [](#gestures-practice).
+- **Trener gestów**: zobacz [](#gestures-trainer).
+- **Resetowanie ustawień gestów**: zobacz [](#gestures-reset).
+- **Eksportuj do pliku** i **Importuj z pliku**: zobacz [](#gestures-files).
+- **Układ gestów** i **Obsługuj przesunięcia dwoma palcami w SandFly**: zobacz [](#gestures-layout) i [](#gestures-two-finger-swipes).
+- Ustawienia czasu: zobacz [](#gestures-timing).
+- **Rozpoznawaj przesunięcia przed uniesieniem palca**: zobacz [](#gestures-swipes-before-lift).
 - **Używaj gestów nawigacyjnych Androida**: zobacz [](#gestures-android-navigation).
-- **Gesty w aplikacjach**, **Profile gestów** i **Skróty aplikacji** otwierają ustawienia [dla poszczególnych aplikacji](#gestures-in-apps), [profili](#gestures-profiles) i [skrótów](#gestures-app-shortcuts).
+- **Gesty w aplikacjach**, **Gesty na elementach**, **Profile gestów**, **Kolejność gestów**, **Szybkie zadania** i **Skróty aplikacji**: zobacz [](#gestures-in-apps), [](#gestures-on-items), [](#gestures-profiles), [](#gestures-order), [](#gestures-quick-tasks) i [](#gestures-app-shortcuts).
+- Kategorie gestów: **1 palec**, **1 palec, tam i z powrotem**, **1 palec, linia łamana**, **Krawędzie**, **Rogi**, **2 palce**, **Gesty kątowe 2 palcami**, **3 palce**, **4 palce**, **Kliknięcie, a potem przesunięcie** (z kategoriami **2 palce**, **3 palce**, **4 palce** i **Kliknięcie 2 palcami, przesunięcie 1 palcem**), **Przytrzymanie, potem gest** i kategoria „Przytrzymanie w…, potem gest” dla każdej połowy i ćwiartki ekranu (każda z kategoriami **1 palec**, **2 palce**, **3 palce**, **Krawędzie** i **Rogi**), **Gesty związane z odciskiem palca**, **Stuknięcie w tył urządzenia**, **Potrząśnięcie**, **Przesunięcia trzyczęściowe**, **Przesunięcia dwuetapowe**, **Przesunięcia dwuetapowe zakończone gestem tam i z powrotem lub pod kątem** oraz kategoria „Przesunięcia dwuetapowe zaczynające się od…” dla każdego przesunięcia tam i z powrotem i po linii łamanej.
 
-Poniżej znajdziesz zwinięte kategorie. Rozwiń wybraną kategorię, aby zobaczyć gesty wraz z przypisanymi poleceniami.
+Kategorie są zwinięte przy każdym otwarciu ekranu. Aktywuj kategorię, aby ją rozwinąć. Przy każdym geście w kategorii widać przypisane polecenie. Po powrocie z listy poleceń gestu, także otwartej przez **Wykonaj gest**, kategoria gestu jest rozwinięta, a fokus jest na geście. Po powrocie do gestów znalezionych przez **Szukaj** fokus jest na wybranym geście.
 
-- **1 palec**, **1 palec, tam i z powrotem**, **1 palec, linia łamana**, **Krawędzie** i **Rogi**.
-- **2 palce**, **Gesty kątowe 2 palcami**, **3 palce**, **4 palce** i **Kliknięcie, a potem przesunięcie**.
-- **Gesty związane z odciskiem palca**, **Stuknięcie w tył urządzenia**, **Potrząśnięcie** i **Przesunięcia trzyczęściowe**.
-- **Przesunięcia dwuetapowe** i **Przesunięcia dwuetapowe zakończone gestem tam i z powrotem lub pod kątem**. Osobne kategorie grupują kombinacje według pierwszego ruchu. Zobacz [](#gestures-two-stroke).
+Na zegarku ekran zawiera też opcję **Zarezerwuj gesty dla funkcji Zegarek z wibracją**. Zobacz [](#devices).
 
-Na zegarku znajdziesz też opcję **Zarezerwuj gesty dla funkcji Zegarek z wibracją**. Szczegóły opisano w [rozdziale o zegarkach i telewizorach](#devices).
+#### Wybierz gest, wykonując go {#gestures-perform}
+
+**Wykonaj gest** pozwala wybrać gest przez wykonanie go zamiast szukania na liście. Ta pozycja jest na początku tych list i ekranów:
+
+- **Wybierz gest** i **Wybierz gest Szybkich zadań** na ekranie polecenia w **Polecenia**. SandFly pyta wtedy, czy przypisać gest albo zastąpić polecenie, które gest uruchamia. Zobacz [](#commands-assign).
+- **Wybierz gest** na ekranie reguły w **Gesty na elementach**. Otwiera się wtedy lista kategorii poleceń z nazwą gestu w tytule. Zobacz [](#gestures-on-items).
+- Ekran **Gesty**, ekran profilu gestów, ekran aplikacji w **Gesty w aplikacjach** oraz **Gesty** > **Szybkie zadania**. Otwiera się wtedy lista poleceń gestu.
+- **Gest** w sekcji **Domyślne przypisania po udostępnieniu** na ekranie polecenia zbudowanego skryptu. SandFly pyta wtedy, czy ustawić go jako domyślny gest. Zobacz [](#scripts-builder-commands).
+
+Po wybraniu **Wykonaj gest** otwiera się okno **Wykonaj gest**. Wykonaj gest. Jego polecenie nie jest wykonywane.
+
+Gest, którego nie ma na liście, również nie wykonuje polecenia. SandFly odczytuje „Nie można przypisać:” i nazwę gestu, po czym czeka na następny gest. Dwukrotne stuknięcie aktywuje jak zwykle, więc możesz aktywować **Anuluj**. Okno zamyka się po 10 sekundach bez gestu, a SandFly odczytuje „Brak gestu w ciągu 10 s”. Zamyka się także po wybraniu **Anuluj**, po naciśnięciu przycisku Wstecz, gdy na wierzchu pojawi się inne okno lub gdy ekran się wyłączy.
+
+Gdy okno jest otwarte, SandFly rozpoznaje każdy gest z listy, także bez przypisanego polecenia, np. gesty od krawędzi, zsuwanie palców, przesunięcia z przytrzymaniem, stuknięcia w tył urządzenia i potrząśnięcie. **Kliknij 4 palcami w górnej połowie**, **Kliknij 4 palcami w dolnej połowie** i **Kliknij dwukrotnie 2 palcami, u góry i u dołu** są rozpoznawane tylko wtedy, gdy mają przypisane polecenie. W przeciwnym razie są stuknięciem czterema palcami i dwukrotnym stuknięciem dwoma palcami. Przesunięć dwoma palcami, gdy przewijają aplikację, nie można tu wykonać. Wybierz je z listy. Gesty na czytniku linii papilarnych są rozpoznawane tylko wtedy, gdy któryś z nich ma przypisane polecenie. Na krawędzi, która jest menu krawędzi, otwiera się menu i nic nie zostaje wybrane.
+
+**Wykonaj gest** jest dostępne tylko przy włączonym SandFly.
 
 #### Układ gestów {#gestures-layout}
 
@@ -256,7 +319,7 @@ W ustawieniach **Gesty** wybierz **Układ gestów**. Dostępne są trzy zestawy 
 
 Przy pierwszym uruchomieniu SandFly wybierasz układ w oknie **Wybierz gesty**. SandFly zapisuje zmiany osobno dla każdego układu. Jeśli później wrócisz do poprzedniego, odzyskasz jego przypisania. Gesty ustawione dla aplikacji i profile gestów działają we wszystkich układach.
 
-Przełączenie układu zmienia też ustawienie **Obsługuj przesunięcia dwoma palcami w SandFly**. Układ **Gesty VoiceOver** włącza tę opcję, a **Gesty SandFly** ją wyłącza. W układach **Gesty VoiceOver** i **Gesty BlackBerry** polecenie **Ekran główny** na ekranie blokady wysyła przesunięcie w górę. Odblokowuje to telefon albo wyświetla pole kodu PIN, wzoru lub hasła.
+Przełączenie układu zmienia też ustawienie **Obsługuj przesunięcia dwoma palcami w SandFly**. Układy **Gesty VoiceOver** i **Gesty BlackBerry** włączają tę opcję, a **Gesty SandFly** ją wyłącza. W układach **Gesty VoiceOver** i **Gesty BlackBerry** polecenie **Ekran główny** na ekranie blokady wysyła przesunięcie w górę. Odblokowuje to telefon albo wyświetla pole kodu PIN, wzoru lub hasła.
 
 #### Szybkie zadania {#gestures-quick-tasks}
 
@@ -272,20 +335,27 @@ Polecenie **Szybkie zadania** działa podobnie do trybu Quick Tasks w BlackBerry
 
 Każdy z tych gestów wydłuża czas o kolejne 3 sekundy. Inny gest kończy szybkie zadania i uruchamia własne polecenie. Po upływie czasu telefon wibruje. W układzie **Gesty BlackBerry** szybkie zadania uruchamia przesunięcie w dół, a potem w prawo. W innych układach przypisz polecenie na ekranie **Gesty**. Na ekranie **Polecenia** znajdziesz je w grupie **SandFly**.
 
+**Gesty** > **Szybkie zadania** pokazuje gesty w kategoriach ekranu **Gesty** oprócz stuknięć w tył urządzenia, potrząśnięcia i gestów na czytniku linii papilarnych. Przesunięcia dwoma palcami i gesty z kategorii **Gesty kątowe 2 palcami** są widoczne także przy wyłączonym **Obsługuj przesunięcia dwoma palcami w SandFly**. Aktywuj gest, aby wybrać jego polecenie w szybkich zadaniach, albo użyj **Wykonaj gest** u góry ekranu. Zobacz [](#gestures-perform). **Poza Szybkimi zadaniami**, na początku listy, usuwa gest z szybkich zadań. **Nieprzypisany** sprawia, że gest nic nie robi, gdy działają szybkie zadania. **Przywróć domyślne Szybkie zadania** przywraca domyślne gesty. Aby wybrać gesty szybkich zadań dla jednego polecenia, użyj grupy **Szybkie zadania** na ekranie polecenia w **Polecenia**. Zobacz [](#commands-assign). Gdy działają szybkie zadania z przesunięciem dwoma palcami lub gestem z kategorii **Gesty kątowe 2 palcami**, SandFly przejmuje przesunięcia dwoma palcami, także przy wyłączonym **Obsługuj przesunięcia dwoma palcami w SandFly**. Przesunięcie dwoma palcami spoza szybkich zadań kończy je, tak jak inne gesty. Zobacz [](#gestures-two-finger-swipes).
+
 #### Obsługa przesunięć dwoma palcami w SandFly {#gestures-two-finger-swipes}
 
-Gdy wyłączysz **Obsługuj przesunięcia dwoma palcami w SandFly**, przesunięcia trafiają do aplikacji i służą do przewijania. Przy każdym z czterech kierunków na ekranie **Gesty** usłyszysz wtedy „nie można dostosować”.
+Gdy opcja **Obsługuj przesunięcia dwoma palcami w SandFly** jest wyłączona, przesunięcia dwoma palcami trafiają do aplikacji, która je przewija, a przy czterech przesunięciach dwoma palcami na ekranie **Gesty** widać „nie można dostosować”, chyba że działają szybkie zadania z przesunięciem dwoma palcami. Zobacz [](#gestures-quick-tasks). Gdy opcja jest włączona, przesunięcia dwoma palcami uruchamiają przypisane polecenia i dostępne są gesty z kategorii **Gesty kątowe 2 palcami**. Na stronach ekranu głównego **Przewiń w lewo** i **Przewiń w prawo** wysyłają do aplikacji ekranu głównego szybkie przesunięcie jednym palcem, które szybciej zmienia stronę. To ustawienie wymaga Androida 11 lub nowszego.
 
-Po włączeniu opcji przesunięcia uruchamiają przypisane polecenia SandFly. Na ekranie **Gesty** pojawia się wtedy także kategoria **Gesty kątowe 2 palcami**. Ta opcja wymaga Androida 11 lub nowszego.
+Na ekranie blokady i na ekranie głównym polecenia przewijania wysyłają przesunięcia, niezależnie od gestu, który je uruchamia. Gest polecenia **Przewiń w górę** wysyła przesunięcie w górę, które odblokowuje telefon, wyświetla pole kodu PIN, wzoru lub hasła albo otwiera listę aplikacji. Na ekranie głównym gest polecenia **Przewiń w dół** wysyła przesunięcie w dół, które otwiera panel powiadomień, jeśli aplikacja ekranu głównego to obsługuje, a **Przewiń w lewo** i **Przewiń w prawo** wysyłają przesunięcie w poprzek ekranu tam, gdzie nie ma już strony do przewinięcia, np. na stronę na lewo od pierwszej strony w One UI Home. **Przewiń do przodu** i **Przewiń wstecz** przypisane do prostego przesunięcia działają tak jak polecenie przewijania w kierunku tego przesunięcia, np. **Przewiń w górę** dla przesunięcia trzema palcami w górę w układzie **Gesty VoiceOver**. Listy w aplikacji ekranu głównego, np. lista aplikacji, lista widżetów i ustawienia, przewijają się tak jak w innych aplikacjach. Tak samo przewija się lista na ekranie blokady, np. powiadomienia, dopóki nie dojdzie do końca.
 
 #### Ustawienia czasu rozpoznawania gestów {#gestures-timing}
 
-- **Maksymalny odstęp między kliknięciami jednym palcem** daje od 0,1 do 2 sekund na kolejne stuknięcie. Domyślna wartość to 0,25 sekundy. Skróć odstęp, jeśli chcesz, żeby SandFly szybciej reagował na dwukrotne stuknięcie. Jeśli stukniesz za wolno, SandFly rozpozna dwa osobne dotknięcia. Wydłuż odstęp, jeśli potrzebujesz więcej czasu na drugie stuknięcie. SandFly poczeka wtedy dłużej także po stuknięciu w róg lub pojedynczym stuknięciu kilkoma palcami. Przy odstępie dłuższym niż 0,3 sekundy pojedyncze stuknięcie przenosi fokus na element pod palcem 0,25 sekundy po uniesieniu palca, a drugie stuknięcie w tym czasie nadal aktywuje ten element. W gestach wykonywanych kilkoma palcami masz zawsze co najmniej 0,25 sekundy na kolejne stuknięcie.
-- W opcji **Czas przytrzymania po przesunięciu** ustawiasz, jak długo trzeba trzymać palec w miejscu, by wykonać [gest z przytrzymaniem](#gestures-swipe-and-hold). Do wyboru masz od 0,1 do 0,5 sekundy. Domyślnie jest to 0,25 sekundy.
-- **Czas rozpoczęcia gestu** wyznacza, ile czasu masz na przebycie pierwszego centymetra jednym palcem. Możesz ustawić od 0,15 do 2 sekund. Domyślna wartość to 0,15 sekundy. Jeśli palec w tym czasie nie przebył centymetra, SandFly zacznie odczytywać elementy pod nim. Wydłuż czas, jeśli zdarza się to przy celowo wolniejszych przesunięciach.
+- **Maksymalny odstęp między kliknięciami jednym palcem** daje od 0,1 do 2 sekund na kolejne stuknięcie. Domyślna wartość to 0,25 sekundy. Skróć odstęp, jeśli chcesz, żeby SandFly szybciej reagował na dwukrotne stuknięcie. Jeśli stukniesz za wolno, SandFly rozpozna dwa osobne dotknięcia. Wydłuż odstęp, jeśli potrzebujesz więcej czasu na drugie stuknięcie. Dwa stuknięcia w element w tym czasie aktywują go, a SandFly poczeka dłużej także po stuknięciu w róg lub pojedynczym stuknięciu kilkoma palcami. Przy odstępie dłuższym niż 0,3 sekundy pojedyncze stuknięcie przenosi fokus na element pod palcem 0,25 sekundy po uniesieniu palca, a drugie stuknięcie w tym czasie nadal aktywuje ten element. W gestach wykonywanych kilkoma palcami masz zawsze co najmniej 0,25 sekundy na kolejne stuknięcie.
+- **Maksymalny czas stuknięcia jednym palcem** określa, jak długo palec może dotykać ekranu przy każdym stuknięciu w dwukrotnym lub trzykrotnym stuknięciu jednym palcem albo w dwukrotnym stuknięciu z przytrzymaniem: **Domyślne ustawienie systemu**, 0,15, 0,2 lub 0,25 sekundy. Wartość domyślna, **Domyślne ustawienie systemu**, to limit czasu stuknięcia w Androidzie, na większości telefonów 0,1 sekundy. Dłuższe dotknięcie nie jest stuknięciem, więc dwukrotne stuknięcie z takim dotknięciem nic nie robi. Wybierz dłuższy czas, jeśli trener gestów informuje, że przy stuknięciu palec zbyt długo dotyka ekranu. Przy dłuższym czasie nieruchomy palec zaczyna czytanie dotykiem dopiero po tym czasie, z wyjątkiem klawiatury.
+- W opcji **Czas przytrzymania po przesunięciu** ustawiasz, jak długo trzeba trzymać palec w miejscu, by wykonać [przesunięcie z przytrzymaniem](#gestures-swipe-and-hold). Do wyboru masz od 0,1 do 0,5 sekundy. Domyślnie jest to 0,25 sekundy.
+- **Wykonuj przesunięcie i przytrzymanie po uniesieniu palca** wykonuje przesunięcia z przytrzymaniem po uniesieniu palca, a nie po upływie czasu przytrzymania. Domyślnie opcja jest wyłączona. Zobacz [](#gestures-swipe-and-hold).
+- **Czytanie dotykiem po gestach wykonywanych przed uniesieniem palca** sprawia, że ruch palcem po geście wykonanym przed uniesieniem palca eksploruje ekran. Domyślnie opcja jest włączona. Zobacz [](#gestures-swipe-and-hold).
+- **Czas przytrzymania po stuknięciu** określa, jak długo musi trwać ostatnie stuknięcie gestu ze stuknięciem i przytrzymaniem, zanim gest zostanie wykonany. Dotyczy to np. dwukrotnego stuknięcia z przytrzymaniem jednym palcem, które naciska i przytrzymuje element z fokusem, gestu **Kliknij dwukrotnie i przytrzymaj 2 palcami** lub dwukrotnego stuknięcia z przytrzymaniem w rogu. Możesz ustawić od 0,2 do 2 sekund. Wartość domyślna, **Domyślne ustawienie systemu**, to czas naciśnięcia i przytrzymania w Androidzie. Przytrzymanie 2, 3 lub 4 palcami trwa co najmniej 0,25, 0,35 lub 0,45 sekundy. Ustawienie nie zmienia przytrzymania 2 palców przez 5 sekund, które wyłącza SandFly.
+- **Kliknij dwukrotnie i przytrzymaj** określa działanie dwukrotnego stuknięcia z przytrzymaniem jednym palcem. **Długie kliknięcie i przeciąganie** (domyślnie) przytrzymuje dotyk na elemencie z fokusem, dopóki palec dotyka ekranu, więc ruch palcem przeciąga element. **Przypisane polecenie** wykonuje polecenie gestu, czyli **Naciśnij i przytrzymaj**, które wykonuje długie naciśnięcie elementu bez przeciągania. Gdy zdalne sterowanie przekazuje dane wejściowe do drugiego telefonu w trybie poleceń lub ekranu, dwukrotne stuknięcie z przytrzymaniem zawsze wykonuje polecenie.
+- **Czas rozpoczęcia gestu** wyznacza, ile czasu masz na przebycie pierwszego centymetra jednym palcem (na zegarkach 8,5 mm). Możesz ustawić od 0,15 do 2 sekund. Domyślna wartość to 0,15 sekundy. Jeśli palec w tym czasie nie przebył tej odległości, SandFly zacznie odczytywać elementy pod nim. Wydłuż czas, jeśli zdarza się to przy celowo wolniejszych przesunięciach.
 - **Odstęp między częściami gestu dwuetapowego** daje 0,25, 0,5, 1, 1,5 lub 2 sekundy na rozpoczęcie drugiego ruchu. Czas biegnie od uniesienia palca po pierwszym ruchu. Przy domyślnej wartości **Wyłączone** SandFly nie rozpoznaje [gestów dwuetapowych](#gestures-two-stroke) i ukrywa ich kategorie.
 
-Ustawienia czasu działają przy włączonej opcji **Rozpoznawaj gesty w SandFly**. Zobacz [](#gestures-recognition). Na zegarku możesz zmienić tylko odstęp między stuknięciami.
+Ustawienia czasu działają przy włączonej opcji **Rozpoznawaj gesty w SandFly**. Zobacz [](#gestures-recognition). **Czas przytrzymania po przesunięciu**, **Wykonuj przesunięcie i przytrzymanie po uniesieniu palca**, **Czytanie dotykiem po gestach wykonywanych przed uniesieniem palca**, **Czas przytrzymania po stuknięciu**, **Kliknij dwukrotnie i przytrzymaj** i **Odstęp między częściami gestu dwuetapowego** są niedostępne na zegarku.
 
 #### Rozpoznawanie przesunięć przed uniesieniem palca {#gestures-swipes-before-lift}
 
@@ -299,74 +369,122 @@ Możesz włączyć lub wyłączyć tę opcję osobno dla każdego [profilu gest�
 
 #### Używaj gestów nawigacyjnych Androida {#gestures-android-navigation}
 
-Po włączeniu opcji **Używaj gestów nawigacyjnych Androida** dotknięcia rozpoczynające się w systemowych obszarach nawigacji gestami przy dolnej, lewej i prawej krawędzi ekranu trafiają bezpośrednio do Androida, z pominięciem czytania dotykiem. Gesty nawigacyjne Androida działają wtedy we wszystkich aplikacjach, także w SandFly:
+Po włączeniu opcji **Używaj gestów nawigacyjnych Androida** dotknięcia rozpoczynające się w systemowych obszarach nawigacji gestami przy dolnej, lewej i prawej krawędzi ekranu trafiają bezpośrednio do Androida, z pominięciem czytania dotykiem. Gesty nawigacyjne Androida działają wtedy we wszystkich aplikacjach, także w SandFly: przesunięcie od dolnej krawędzi w górę to **Ekran główny**, przesunięcie od dolnej krawędzi w górę z przytrzymaniem to **Ostatnie aplikacje**, a przesunięcie od lewej lub prawej krawędzi do środka ekranu to **Wstecz**. Dotknięcie w tych obszarach może aktywować element pod palcem bez wcześniejszego przenoszenia na niego fokusu. Wielkość obszarów określa Android.
 
-- Przesuń palec od dolnej krawędzi w górę, aby przejść do ekranu głównego.
-- Przesuń palec od dolnej krawędzi w górę i przytrzymaj go, aby otworzyć ostatnie aplikacje.
-- Przesuń palec od lewej lub prawej krawędzi do środka ekranu, aby cofnąć.
-
-Dotknięcie w tych obszarach może aktywować element pod palcem bez wcześniejszego przenoszenia na niego fokusu. Wielkość obszarów określa Android.
-
-Włączenie tej opcji wyłącza i ukrywa kategorie **Krawędzie** i **Rogi** oraz odpowiadające im grupy w trenerze gestów. Opcja działa tylko wtedy, gdy w Androidzie włączono nawigację gestami. Przy innych sposobach nawigacji przełącznik jest ukryty. Domyślnie opcja jest wyłączona. Wymaga Androida 11 lub nowszego i jest niedostępna na zegarkach oraz telewizorach.
+Włączenie tej opcji wyłącza i ukrywa kategorie **Krawędzie** i **Rogi** oraz grupy krawędzi i rogów w trenerze gestów. Opcja działa w każdym trybie nawigacji Androida. Przy nawigacji trzema przyciskami stuknięcia na pasku nawigacji trafiają do Androida z pominięciem czytania dotykiem. Domyślnie opcja jest wyłączona. Wymaga Androida 11 lub nowszego i jest niedostępna na zegarkach oraz telewizorach.
 
 ### Zmień polecenie przypisane do gestu {#gestures-change}
 
 1. Otwórz **Gesty**.
 2. Rozwiń kategorię, na przykład **3 palce**.
 3. Wybierz gest. Otworzy się lista poleceń.
-4. Wybierz polecenie lub ustaw **Nieprzypisany**, żeby usunąć przypisanie.
+4. Wybierz polecenie lub ustaw **Nieprzypisany**, żeby gest nic nie robił.
 
-Na początku listy poleceń znajdziesz **Szukaj** i **Nieprzypisany**. SandFly rozwija tylko kategorię z aktualnym poleceniem. Jeśli pamiętasz polecenie i chcesz ustalić, jaki gest je uruchamia, wybierz **Szukaj** na głównym ekranie **Gesty**.
+Pole **Szukaj** u góry listy znajduje polecenia według nazwy lub kategorii. Wybranie polecenia przypisuje je. Lista zaczyna się od **Wypróbuj gest** i **Nieprzypisany**, a dalej są kategorie poleceń. **Wypróbuj gest** otwiera trener gestów na ćwiczeniu danego gestu. Przycisk Wstecz wraca do listy. Ta pozycja jest widoczna tylko przy gestach, dla których trener ma ćwiczenie przy bieżących ustawieniach. Zobacz [](#gestures-trainer). Po otwarciu listy wszystkie kategorie są zwinięte oprócz kategorii z poleceniem, które gest teraz uruchamia. Ta kategoria jest rozwinięta, a fokus jest na tym poleceniu. Jeśli chcesz ustalić, jaki gest uruchamia dane polecenie, wybierz **Szukaj** na głównym ekranie **Gesty**.
 
 Możesz też najpierw wybrać polecenie na ekranie **Polecenia**, a potem przypisać do niego gest. Zobacz [rozdział o poleceniach i menu](#commands).
 
 ### Przywróć domyślne przypisania gestów {#gestures-reset}
 
-Wybierz **Gesty** > **Resetowanie ustawień gestów**. Gdy pojawi się pytanie **Zresetować gesty?**, wybierz **Resetuj**. SandFly przywróci domyślne przypisania wyłącznie w używanym układzie gestów.
+Wybierz **Gesty** > **Resetowanie ustawień gestów**. Gdy pojawi się pytanie **Zresetować gesty?**, wybierz **Resetuj**. SandFly przywróci domyślne polecenia wszystkich gestów w używanym układzie gestów. Gesty w aplikacjach, profile gestów i pozostałe ustawienia na ekranie się nie zmieniają.
+
+### Eksportuj i importuj gesty {#gestures-files}
+
+**Gesty** > **Eksportuj do pliku** zapisuje wszystkie gesty używanego układu gestów do pliku z elementami jako profil gestów nazwany tak jak układ, np. **Gesty SandFly**. Każdy gest w pliku ma swoje polecenie, więc plik można udostępnić albo zaimportować jako profil w **Gesty** > **Profile gestów**.
+
+**Gesty** > **Importuj z pliku** otwiera okno **Zastąpić przypisania gestów?**. Wybierz **Importuj z pliku**, a potem plik. Gesty pierwszego profilu gestów z pliku zastępują gesty używanego układu gestów. Gesty pominięte w pliku lub ustawione na **Domyślny** się nie zmieniają. Inne profile gestów z pliku nie są importowane, a inne elementy, np. makra, są. Zobacz [](#profiles-item-files).
 
 ### Gesty w aplikacjach {#gestures-in-apps}
 
-Ten sam gest lub skrót klawiszowy może mieć inne działanie w wybranej aplikacji. SandFly korzysta z tego przypisania, gdy aplikacja jest na pierwszym planie. Na ekranie blokady, w panelu powiadomień i w szybkich ustawieniach SandFly używa przypisań interfejsu systemowego Androida.
+Gest lub skrót klawiszowy może uruchamiać inne polecenie w jednej aplikacji, gdy jest ona na pierwszym planie. W panelu powiadomień, w szybkich ustawieniach i na ekranie blokady obowiązują gesty interfejsu systemowego Androida (System UI). Powiększenie i inne okna interfejsu systemowego nad aplikacją, które nie przyjmują danych wejściowych, nie zmieniają aplikacji na pierwszym planie.
+
+Aby dodać gesty dla aplikacji:
 
 1. Otwórz **Gesty** > **Gesty w aplikacjach**.
-2. Wybierz **Dodaj aplikację**.
-3. Wskaż aplikację z listy.
-4. W sekcji **Gesty** wybierz **Dodaj gest**. Przy każdym geście zobaczysz aktualne polecenie.
-5. Wskaż gest.
-6. Otwórz kategorię poleceń.
-7. Wybierz polecenie. Wartość **Nieprzypisany** wyłącza gest w tej aplikacji.
+2. Wybierz **Dodaj aplikację** i wskaż aplikację.
+3. Zmień wybrane gesty tak samo jak na ekranie **Gesty**. Gesty są w kategoriach ekranu **Gesty**, zwiniętych przy każdym otwarciu ekranu. **Wykonaj gest** u góry ekranu aplikacji otwiera listę poleceń wykonanego gestu. Zobacz [](#gestures-perform).
 
-Na ekranie danej aplikacji przy każdym geście zobaczysz jego polecenie. Otwórz gest i użyj **Wybierz polecenie**, żeby je zmienić, albo **Usuń**, żeby usunąć przypisanie.
+Każdy gest na ekranie aplikacji ma początkowo wartość **Domyślny** i uruchamia polecenie z ekranu **Gesty**. Gest ustawiony na polecenie uruchamia to polecenie w aplikacji. **Nieprzypisany** sprawia, że gest nic nie robi w aplikacji. Lista poleceń zaczyna się od **Domyślny**, który usuwa gest z aplikacji. Ekran aplikacji ma też przełączniki **Wykonuj przesunięcie i przytrzymanie po uniesieniu palca** i **Czytanie dotykiem po gestach wykonywanych przed uniesieniem palca** dla jej gestów. Zobacz [](#gestures-swipe-and-hold). W sekcji **Skróty klawiszowe** pozycja **Dodaj skrót klawiszowy** w ten sam sposób zapisuje klawisze dla aplikacji. Zobacz [](#keyboards). **Usuń aplikację** usuwa wszystkie gesty i skróty klawiszowe aplikacji, po potwierdzeniu, jeśli jest ich więcej niż jeden.
 
-Aby dodać skrót dla aplikacji, wybierz **Skróty klawiszowe** > **Dodaj skrót klawiszowy** i naciśnij klawisze, których chcesz używać. Sposób przypisywania poleceń opisano w [rozdziale o klawiaturach fizycznych](#keyboards). Opcja **Usuń aplikację** kasuje wszystkie ustawione dla niej przypisania gestów i skrótów.
+Polecenie **Gesty dla tej aplikacji** otwiera ekran aplikacji, która jest na pierwszym planie. Możesz tam dodać gest w trakcie korzystania z aplikacji.
 
-Polecenie **Gesty dla tej aplikacji** otwiera stronę przypisań dla aplikacji, z której właśnie korzystasz. Możesz tam dodać gest od razu.
+**Eksportuj do pliku** i **Importuj z pliku** zapisują gesty aplikacji do pliku i wczytują je z powrotem. Zobacz [](#api-item-files). **Katalog SandFly** pokazuje gesty i skróty klawiszowe aplikacji opublikowane przez użytkowników SandFly, a na ekranie aplikacji te przeznaczone dla niej. **Opublikuj w katalogu SandFly** na ekranie aplikacji publikuje jej gesty i skróty klawiszowe wraz z makrami, które uruchamiają. Zobacz [](#profiles-item-directory). Domyślnie profile gestów, skrypty i gesty na elementach mają pierwszeństwo przed gestami w aplikacjach. Zobacz [](#gestures-order).
 
-Przypisania dla aplikacji zapiszesz przy użyciu **Eksportuj do pliku**, a wczytasz przy użyciu **Importuj z pliku**. Zobacz [dodatek o formacie plików](#api-item-files). Jeśli [aktywny profil gestów](#gestures-profiles) też ma przypisanie dla danego gestu, ma ono pierwszeństwo.
+### Gesty na elementach {#gestures-on-items}
+
+Gest może uruchamiać inne polecenie, gdy element z fokusem spełnia warunek, np. przycisk z identyfikatorem zasobu, elementy listy w jednej aplikacji lub elementy panelu powiadomień. Każda reguła w **Gesty** > **Gesty na elementach** ma warunek **Obowiązuje, gdy** oraz gesty, które uruchamiają inne polecenia, gdy warunek jest spełniony. Gest, którego nie zawiera żadna reguła dla elementu z fokusem, uruchamia to samo co w aplikacji lub na ekranie **Gesty**. Domyślnie profile gestów i skrypty mają pierwszeństwo przed regułami. Zobacz [](#gestures-order).
+
+Aby dodać regułę dla elementu:
+
+1. Przenieś fokus na element.
+2. Użyj polecenia **Gesty dla tego elementu** albo otwórz menu SandFly i wybierz **Gesty dla tego elementu**. Domyślnie ta pozycja jest wyłączona w menu SandFly. Zobacz [](#commands-edit-menu).
+3. Otworzy się ekran reguły nazwany według opisu, tekstu lub identyfikatora zasobu elementu. Jeśli istnieje reguła z tym samym warunkiem, otworzy się jej ekran zamiast nowego.
+4. W sekcji **Gesty** wybierz **Dodaj gest**, a potem kategorię ekranu **Gesty** i gest z tej kategorii. Możesz też wybrać **Wykonaj gest** i wykonać gest. Zobacz [](#gestures-perform).
+5. Wybierz kategorię poleceń, a potem polecenie. **Nieprzypisany** sprawia, że gest nic nie robi na elemencie.
+
+Warunek nowej reguły zawiera te testy:
+
+- **Aplikacja na pierwszym planie** z aplikacją elementu, gdy element jest w oknie aplikacji. Elementy panelu powiadomień, paska stanu i paska nawigacji są w oknach interfejsu systemowego i nie dostają tego testu.
+- **Element z fokusem** z identyfikatorem zasobu elementu jako wyrażeniem regularnym, które pasuje tylko do tego identyfikatora. Element bez identyfikatora zasobu dostaje zamiast niego swój opis, a jeśli go nie ma, tekst.
+- **Fokus w elemencie lub jego zawartości** z identyfikatorem zasobu listy, w której jest element, jeśli ta lista ma identyfikator zasobu.
+
+Aby dodać regułę bez elementu, otwórz **Gesty** > **Gesty na elementach**, wybierz **Dodaj regułę** i wpisz nazwę albo zostaw proponowaną. Następnie wybierz **Obowiązuje, gdy** i dodaj testy.
+
+Ekran reguły zawiera:
+
+- **Obowiązuje, gdy**: warunek. Testy mogą być typu **Element z fokusem**, **Fokus w elemencie lub jego zawartości**, **Aplikacja na pierwszym planie**, **Klawiatura widoczna** i **Ekran zablokowany**. Dodajesz je i zmieniasz tak samo jak w makrach. Zobacz [](#macros-conditions). Reguła bez testów nigdzie nie obowiązuje.
+- **Zmień nazwę**, **Przenieś w górę**, **Przenieś w dół** i **Usuń regułę**.
+- **Wykonuj przesunięcie i przytrzymanie po uniesieniu palca** i **Czytanie dotykiem po gestach wykonywanych przed uniesieniem palca** dla gestów reguły. Zobacz [](#gestures-swipe-and-hold).
+- **Gesty**: **Dodaj gest** i każdy gest reguły z jego poleceniem. Aktywuj gest, aby użyć **Wybierz polecenie** lub **Usuń**.
+
+Reguł może być do 100. Gdy gest ma więcej niż jedna reguła dla elementu z fokusem, decyduje reguła wyżej na liście. Aby poznać identyfikatory zasobów elementu i elementów wokół niego, użyj **Sprawdź element z fokusem**. Zobacz [](#macros-inspect). Aby ograniczyć regułę dla przycisku paska nawigacji do tego paska, dodaj **Fokus w elemencie lub jego zawartości** z identyfikatorem zasobu paska w **Szukaj w** > **Identyfikator zasobu**.
 
 ### Profile gestów {#gestures-profiles}
 
-Profil gestów pozwala przełączyć cały zestaw przypisań naraz. Wybierz **Domyślny**, żeby wyłączyć aktywny profil.
+Profil gestów to zestaw gestów, które uruchamiają inne polecenia, gdy profil jest używany. **Domyślny** oznacza brak profilu.
+
+SandFly ma dwa profile gestów, **Nawigacja według tekstu** i **Nawigacja obiektowa**, z wyjątkiem zegarków i telewizorów. Możesz je zmienić lub usunąć. SandFly nie dodaje ponownie usuniętych profili. W obu profilach opcja **Rozpoznawaj przesunięcia przed uniesieniem palca** jest wyłączona.
+
+| Gest | Nawigacja według tekstu | Nawigacja obiektowa |
+| --- | --- | --- |
+| Przesunięcie w prawo lub w lewo | Następny lub poprzedni znak | Przejdź do pierwszego obiektu podrzędnego lub do obiektu nadrzędnego |
+| Przesunięcie w dół lub w górę | Następny lub poprzedni wiersz | Przejdź do następnego lub poprzedniego obiektu |
+| Przesunięcie w prawo, a potem w lewo lub w lewo, a potem w prawo | Następne lub poprzednie słowo | Domyślny |
+| Przesunięcie w prawo, a potem w dół lub w lewo, a potem w górę | Następny lub poprzedni akapit | Domyślny |
+| Przesunięcie w górę, a potem w dół lub w dół, a potem w górę | Początek lub koniec tekstu | Domyślny |
+| Przesunięcie w górę, a potem w prawo | Włącz lub wyłącz tryb zaznaczania | Domyślny |
+| Przesunięcie w prawo, a potem w górę | Kopiuj | Domyślny |
+| Przesunięcie w lewo, a potem w dół | Użyj profilu gestów Domyślny | Użyj profilu gestów Domyślny |
+
+W profilu gestów polecenia, które przechodzą o znak, słowo, wiersz, zdanie lub akapit, pozostają w elemencie z fokusem: za początkiem lub końcem jego tekstu każde przesunięcie odtwarza dźwięk **Zakończenie działania lub osiągnięcie końca**. Aby przejść do innego elementu, użyj innego profilu gestów lub dotknij ekranu. Tekst, po którym SandFly nie może się poruszać, przechodzi do następnego lub poprzedniego elementu, tak jak przy sterowaniu czytaniem.
+
+Aby dodać profil gestów:
 
 1. Otwórz **Gesty** > **Profile gestów**.
-2. Wybierz **Dodaj profil gestów**.
-3. Wpisz nazwę lub zaakceptuj podpowiedź.
-4. Otwórz utworzony profil.
-5. Przypisz polecenia do gestów tak samo jak na ekranie **Gesty**.
+2. Wybierz **Dodaj profil gestów** i wpisz nazwę albo zostaw proponowaną.
+3. Otwórz profil i zmień wybrane gesty tak samo jak na ekranie **Gesty**. **Wykonaj gest** u góry ekranu profilu otwiera listę poleceń wykonanego gestu. Zobacz [](#gestures-perform).
 
-W nowym profilu przy każdym geście jest ustawiona wartość **Domyślny**, pierwsza pozycja na liście poleceń. SandFly korzysta wtedy z przypisania na ekranie **Gesty**, ustawienia danej aplikacji lub skryptu. Polecenie ustawione w profilu ma pierwszeństwo przed ustawieniami aplikacji i skryptami.
+Każdy gest w profilu ma początkowo wartość **Domyślny** i uruchamia to samo co bez profilu: polecenie z ekranu **Gesty**, z **Gesty w aplikacjach**, z **Gesty na elementach** lub ze skryptu. Gest ustawiony na polecenie uruchamia to polecenie, domyślnie przed skryptami, gestami na elementach i gestami w aplikacjach. Zobacz [](#gestures-order). Lista poleceń zaczyna się od **Domyślny**.
 
-Na ekranie profilu dostępne są **Zmień nazwę**, **Przenieś w górę**, **Przenieś w dół**, **Eksportuj do pliku** i **Usuń profil gestów**. Tutaj możesz też osobno ustawić **Rozpoznawaj przesunięcia przed uniesieniem palca**. Dopóki tego nie zrobisz, obowiązuje ustawienie z ekranu **Gesty**.
+Ekran **Profile gestów** zawiera też **Importuj z pliku**, **Eksportuj do pliku**, które zapisuje wszystkie profile, oraz **Katalog SandFly** z profilami gestów opublikowanymi przez użytkowników SandFly. Zobacz [](#profiles-item-files). Ekran profilu zawiera też **Zmień nazwę**, **Przenieś w górę**, **Przenieś w dół**, **Eksportuj do pliku**, **Opublikuj w katalogu SandFly** i **Usuń profil gestów** oraz własne przełączniki **Rozpoznawaj przesunięcia przed uniesieniem palca**, **Wykonuj przesunięcie i przytrzymanie po uniesieniu palca** i **Czytanie dotykiem po gestach wykonywanych przed uniesieniem palca**, które mają wartości z ekranu **Gesty**, dopóki ich nie zmienisz.
 
-Profil możesz przełączać z ustawień, z menu lub przez przypisane polecenie.
+Aby zmienić używany profil:
 
 - Otwórz **Gesty** > **Profile gestów** > **Używany profil gestów**.
-- Po dodaniu pierwszego profilu opcja **Profil gestów** jest dostępna w sterowaniu czytaniem i w menu SandFly.
-- Użyj polecenia **Wybierz profil gestów**, **Następny profil gestów** lub **Poprzedni profil gestów**. Każdy profil, w tym **Domyślny**, ma też własne polecenie, na przykład **Użyj profilu gestów Podróż**. Możesz przypisać te działania do gestów, również w samym profilu, albo do skrótów klawiszowych.
+- Użyj pozycji **Profil gestów** w menu SandFly lub opcji **Profil gestów** w sterowaniu czytaniem. Są widoczne, gdy istnieje profil. Opcja w sterowaniu czytaniem jest domyślnie wyłączona.
+- Użyj polecenia **Wybierz profil gestów**, **Następny profil gestów** lub **Poprzedni profil gestów** albo polecenia **Użyj profilu gestów** dla każdego profilu i dla **Domyślny**. Możesz je przypisać do gestów, także w profilu, i do skrótów klawiszowych.
 
-Pozycja **Domyślny** jest pierwsza w kolejności przełączania, a za nią są profile w kolejności z ekranu **Profile gestów**. Po zmianie SandFly odczytuje nazwę używanego profilu.
+Po zmianie profilu SandFly odczytuje jego nazwę. Następny i poprzedni profil to kolejno **Domyślny**, a potem profile w kolejności z ekranu **Profile gestów**. Profile nie zmieniają gestów na czytniku linii papilarnych ani skrótów klawiszowych. Profile ustawień, które zmieniają inne ustawienia, opisano w [rozdziale o profilach ustawień i kopiach zapasowych](#profiles).
 
-Profile gestów nie zmieniają przypisań na czytniku linii papilarnych ani skrótów klawiszowych. Zestawy innych ustawień opisano w [rozdziale o profilach ustawień i kopiach zapasowych](#profiles).
+### Kolejność gestów {#gestures-order}
+
+Gdy polecenie dla gestu podaje więcej niż jedno z tych źródeł: używany profil gestów, uruchomiony skrypt, **Gesty na elementach** i **Gesty w aplikacjach**, gest uruchamia polecenie ze źródła, które jest pierwsze w **Gesty** > **Kolejność gestów**. Ekran **Gesty** jest po nich wszystkich. Domyślna kolejność to **Profile gestów**, **Skrypty**, **Gesty na elementach**, **Gesty w aplikacjach**.
+
+Każda pozycja ma czynności **Przenieś w górę**, **Przenieś w dół**, **Przenieś na początek**, **Przenieś na koniec** i **Przenieś przed…** i można ją przeciągać. Gest przypisany do **Włącz lub wyłącz wszystkie skrypty** nie jest przekazywany skryptom.
+
+### Pokaż listę gestów {#gestures-list}
+
+Polecenie **Pokaż listę gestów** otwiera listę gestów, które uruchamiają polecenie, pogrupowanych według kategorii ekranu **Gesty**, każdy z poleceniem, np. „Przesuń w górę, a potem w prawo: Czytaj od góry”. Gdy używany jest profil gestów, gesty profilu zastępują gesty z ekranu **Gesty**, a tytuł listy zawiera nazwę profilu. Polecenie **Pokaż listę gestów w tej aplikacji** pokazuje tylko gesty aplikacji na pierwszym planie z **Gesty w aplikacjach**, także gesty ustawione na **Nieprzypisany**. Gdy aplikacja nie ma gestów, SandFly odczytuje „Brak gestów przypisanych do tej aplikacji”. Aktywowanie gestu na dowolnej z tych list zamyka listę i uruchamia jego polecenie w aplikacji. Oba polecenia są w kategorii **SandFly** i domyślnie nie mają gestu.
 
 ### Skróty aplikacji {#gestures-app-shortcuts}
 
@@ -389,12 +507,16 @@ Wybierz **Ćwiczenie gestów** na ekranie **Gesty** lub użyj polecenia o tej sa
 
 ### Trener gestów {#gestures-trainer}
 
-**Pomoc i opinie** > **Trener gestów** mierzy gesty i porównuje je z limitami, których SandFly używa przy Twoich ustawieniach. Funkcja wymaga Androida 13 lub nowszego i jest niedostępna na zegarkach i telewizorach.
+**Gesty** > **Trener gestów** i **Pomoc i opinie** > **Trener gestów** mierzą gesty i porównują je z limitami, których SandFly używa przy Twoich ustawieniach. Trener wymaga Androida 13 lub nowszego i jest niedostępny na zegarkach i telewizorach.
 
 1. Wybierz grupę, na przykład **Jeden palec**, **Menu krawędzi** lub **Stuknięcie w tył urządzenia**.
 2. Przeczytaj opis gestu i wybierz **Start**.
 3. Wykonaj gest 3 razy. Po każdej próbie SandFly odczytuje wynik.
 
-Podczas prób każde dotknięcie jest próbą, a gesty nie uruchamiają poleceń. Po ostatniej próbie ekran pokazuje pomiary każdej próby, wskazówki, co zmienić, oraz ustawienia wpływające na limity, każde z przyciskiem. **Powtórz** rozpoczyna próby od nowa, **Następne ćwiczenie** przechodzi do następnego gestu, a **Spis treści** pokazuje ćwiczenia z grupy.
+Podczas prób każde dotknięcie jest próbą, a gesty nie uruchamiają poleceń. Dotknięcie, które Android anuluje przed uniesieniem palca, tak jak dotknięcie uznane za dotknięcie dłonią, nie jest gestem, co podaje wynik próby. Po ostatniej próbie ekran pokazuje pomiary każdej próby, wskazówki, co zmienić, oraz ustawienia wpływające na limity, każde z przyciskiem. **Powtórz** rozpoczyna próby od nowa, **Następne ćwiczenie** przechodzi do następnego gestu, a **Spis treści** pokazuje ćwiczenia z grupy.
 
-Grupa pomija gesty wyłączone w Twoich ustawieniach i podaje, które ustawienie je wyłącza. Krawędź bez menu krawędzi ćwiczysz na przykładowych elementach, które nie uruchamiają poleceń.
+**Statystyki**, na ekranie wyników i na liście grup, pokazują próby wykonane od otwarcia trenera według rodzaju gestu i liczby palców: liczbę prób i rozpoznanych prób oraz najkrótszy, środkowy (mediana) i najdłuższy czas od dotknięcia ekranu pierwszym palcem do uniesienia ostatniego. Przy gestach z kilkoma dotknięciami, np. dwukrotnym stuknięciu, podają też czas każdego dotknięcia. Statystyki są czyszczone po zamknięciu trenera.
+
+**Przytrzymanie, potem gest** ma ćwiczenie dla każdego gestu z palcem przytrzymanym w dowolnym miejscu. **Przytrzymanie w połowie lub ćwiartce, potem gest** ma jedno ćwiczenie dla każdej połowy i ćwiartki ekranu: stuknięcie jednym palcem, gdy drugi palec jest tam przytrzymany. **Wypróbuj gest** przy geście z palcem przytrzymanym w połowie lub ćwiartce otwiera tę grupę z tym gestem zamiast stuknięcia dla jego połowy lub ćwiartki. W trenerze SandFly rozpoznaje gest z przytrzymanym palcem z ćwiczenia bez przypisanego polecenia. Wyniki podają, czy pozostałe palce dotknęły ekranu zbyt szybko po przytrzymanym palcu, czy przytrzymany palec uniósł się, zanim pozostałe palce skończyły gest, i czy był w innej połowie lub ćwiartce.
+
+Grupa pomija gesty wyłączone w Twoich ustawieniach i podaje, które ustawienie je wyłącza. Grupa **Menu krawędzi** służy do ćwiczenia menu lewej i prawej krawędzi. Krawędź bez menu krawędzi ćwiczysz na przykładowych elementach, które nie uruchamiają poleceń. Menu krawędzi z włączonym **Przesuwaj od krawędzi w głąb ekranu** ćwiczysz, przesuwając palec od krawędzi w głąb ekranu, a grupa **Przesunięcia od krawędzi** pomija przesunięcia od tej krawędzi.

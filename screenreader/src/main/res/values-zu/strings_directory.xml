@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">Hlunga nge</string>
+    <string name="directory_sort_name">Igama, A kuya ku-Z</string>
+    <string name="directory_sort_name_descending">Igama, Z kuya ku-A</string>
+    <string name="directory_sort_added">Okwengezwe muva nje</string>
+    <string name="directory_sort_updated">Okubuyekezwe muva nje</string>
+    <string name="directory_sort_rating">Okulinganiselwe kakhulu</string>
+    <string name="directory_sort_downloads">Okulandwe kakhulu</string>
+    <string name="directory_category">Isigaba</string>
+    <string name="directory_category_of">Isigaba se-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_category_all">Zonke izigaba</string>
+    <string name="directory_category_none">Asikho isigaba</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, into e-<xliff:g id="count" example="1">%2$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, izinto ezingu-<xliff:g id="count" example="4">%2$d</xliff:g></item>
+    </plurals>
+    <string name="directory_category_value">Isigaba: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">Khetha isigaba</string>
+    <string name="directory_no_categories">Azikho izigaba</string>
+    <string name="directory_error_category">Lesi sigaba asitholakali kulolu hlobo lwento.</string>
+</resources>

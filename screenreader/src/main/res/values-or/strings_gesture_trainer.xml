@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">ସ୍କ୍ରବ୍</string>
     <string name="gesture_trainer_try_gesture">ଜେଶ୍ଚର ଚେଷ୍ଟା କରନ୍ତୁ</string>
     <string name="gesture_trainer_advice_tap_hold">ଶେଷ ଟାପରେ ଆଙ୍ଗୁଠିଗୁଡ଼ିକ ବହୁତ ଶୀଘ୍ର ଉଠେ। ଅଧିକ ଛୋଟ <xliff:g id="setting">%1$s</xliff:g> ଛୋଟ ଧରି ରଖିବାକୁ ଅନୁମତି ଦିଏ।</string>
+    <string name="gesture_trainer_finding_tap_both_halves">ଆଙ୍ଗୁଠିଗୁଡ଼ିକ ସ୍କ୍ରିନର ଉଭୟ ଅଧାରେ ଟାପ୍ କଲା।</string>
+    <string name="gesture_trainer_group_hold_zones">ଏକ ଅଧା କିମ୍ବା ଚତୁର୍ଥାଂଶରେ ଧରି ରଖନ୍ତୁ, ତା’ପରେ ଜେଶ୍ଚର</string>
+    <string name="gesture_trainer_zone_top_half">ଉପର ଅଧା</string>
+    <string name="gesture_trainer_zone_bottom_half">ତଳ ଅଧା</string>
+    <string name="gesture_trainer_zone_left_half">ବାମ ଅଧା</string>
+    <string name="gesture_trainer_zone_right_half">ଡାହାଣ ଅଧା</string>
+    <string name="gesture_trainer_zone_top_left_quarter">ଉପର ବାମ ଚତୁର୍ଥାଂଶ</string>
+    <string name="gesture_trainer_zone_top_right_quarter">ଉପର ଡାହାଣ ଚତୁର୍ଥାଂଶ</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">ତଳ ବାମ ଚତୁର୍ଥାଂଶ</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">ତଳ ଡାହାଣ ଚତୁର୍ଥାଂଶ</string>
+    <string name="gesture_trainer_how_hold_start">ସ୍କ୍ରିନରେ ଧାରଠାରୁ ଦୂରରେ ଗୋଟିଏ ଆଙ୍ଗୁଠି ରଖି ସ୍ଥିର ଧରି ରଖନ୍ତୁ। ଅତି କମରେ <xliff:g id="ms">%1$d</xliff:g> ms ପରେ, ତାହା ତଳେ ଥିବା ବେଳେ, ଅନ୍ୟ ଆଙ୍ଗୁଠିରେ ଜେଶ୍ଚରର ବାକି ଅଂଶ କରନ୍ତୁ।</string>
+    <string name="gesture_trainer_how_hold_start_zone">ସ୍କ୍ରିନର <xliff:g id="zone">%1$s</xliff:g>ରେ ଧାରଠାରୁ ଦୂରରେ ଗୋଟିଏ ଆଙ୍ଗୁଠି ରଖି ସ୍ଥିର ଧରି ରଖନ୍ତୁ। ଅତି କମରେ <xliff:g id="ms">%2$d</xliff:g> ms ପରେ, ତାହା ତଳେ ଥିବା ବେଳେ, ଅନ୍ୟ ଆଙ୍ଗୁଠିରେ ଜେଶ୍ଚରର ବାକି ଅଂଶ କରନ୍ତୁ।</string>
+    <string name="gesture_trainer_how_hold_end">ଧରି ରଖିଥିବା ଆଙ୍ଗୁଠିକୁ ଶେଷରେ ଉଠାନ୍ତୁ।</string>
+    <string name="gesture_trainer_how_hold_swipe"><xliff:g id="fingers">%1$s</xliff:g> ସହିତ ଅତି କମରେ <xliff:g id="mm">%3$d</xliff:g> ମି.ମି. ସିଧା ରେଖାରେ <xliff:g id="direction">%2$s</xliff:g> ସ୍ଲାଇଡ୍ କରନ୍ତୁ, ତା’ପରେ ଉଠାନ୍ତୁ।</string>
+    <string name="gesture_trainer_how_hold_back_and_forth"><xliff:g id="fingers">%1$s</xliff:g> ସହିତ ପ୍ରାୟ 2 ସେ.ମି. <xliff:g id="first">%2$s</xliff:g> ସ୍ଲାଇଡ୍ କରନ୍ତୁ, ତା’ପରେ ନଉଠାଇ ସିଧା ପ୍ରାୟ 2 ସେ.ମି. <xliff:g id="second">%3$s</xliff:g> ଫେରନ୍ତୁ, ଏବଂ ଉଠାନ୍ତୁ।</string>
+    <string name="gesture_trainer_how_hold_edge">ଗୋଟିଏ ଆଙ୍ଗୁଠିରେ <xliff:g id="edge">%1$s</xliff:g>ଠାରୁ ସର୍ବାଧିକ <xliff:g id="edge_width">%2$d</xliff:g> ମି.ମି. ଦୂରରୁ ଆରମ୍ଭ କରି ସ୍କ୍ରିନ୍ ଭିତରକୁ ଅତି କମରେ <xliff:g id="mm">%4$d</xliff:g> ମି.ମି. <xliff:g id="direction">%3$s</xliff:g> ସ୍ଲାଇଡ୍ କରନ୍ତୁ, ତା’ପରେ ଉଠାନ୍ତୁ।</string>
+    <string name="gesture_trainer_how_hold_along">ଗୋଟିଏ ଆଙ୍ଗୁଠିରେ <xliff:g id="edge">%1$s</xliff:g>ଠାରୁ ସର୍ବାଧିକ <xliff:g id="edge_width">%2$d</xliff:g> ମି.ମି. ଦୂରରୁ ଆରମ୍ଭ କରି ଏହା ଦେଇ ଅତି କମରେ <xliff:g id="mm">%4$d</xliff:g> ମି.ମି. <xliff:g id="direction">%3$s</xliff:g> ସ୍ଲାଇଡ୍ କରନ୍ତୁ, ତା’ପରେ ଉଠାନ୍ତୁ।</string>
+    <string name="gesture_trainer_how_hold_corner">ସ୍କ୍ରିନର <xliff:g id="corner">%2$s</xliff:g> କୋଣରେ ଉଭୟ ଧାରଠାରୁ <xliff:g id="size">%3$d</xliff:g> ମି.ମି. ଭିତରେ ଗୋଟିଏ ଆଙ୍ଗୁଠିରେ <xliff:g id="taps">%1$s</xliff:g> ଟାପ୍ କରନ୍ତୁ, ଏବଂ ଶୀଘ୍ର ଉଠାନ୍ତୁ।</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">ଅନ୍ୟ ଆଙ୍ଗୁଠିଗୁଡ଼ିକ ଧରି ରଖିଥିବା ଆଙ୍ଗୁଠିର <xliff:g id="ms">%1$d</xliff:g> ms ପରେ ପଡ଼ିଲା, ଏବଂ ଧରି ରଖିଥିବା ଆଙ୍ଗୁଠି ପ୍ରଥମେ ଅତି କମରେ <xliff:g id="limit">%2$d</xliff:g> ms ତଳେ ରହିବା ଆବଶ୍ୟକ।</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">ପ୍ରଥମ ଆଙ୍ଗୁଠି ରଖନ୍ତୁ ଏବଂ ଅନ୍ୟ ଆଙ୍ଗୁଠିଗୁଡ଼ିକ ସ୍କ୍ରିନ୍ ସ୍ପର୍ଶ କରିବା ପୂର୍ବରୁ କିଛି ସମୟ ଅପେକ୍ଷା କରନ୍ତୁ।</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">ଅନ୍ୟ ଆଙ୍ଗୁଠିଗୁଡ଼ିକ ଜେଶ୍ଚର ଶେଷ କରିବା ପୂର୍ବରୁ ଧରି ରଖିଥିବା ଆଙ୍ଗୁଠି ଉଠିଗଲା।</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">ଅନ୍ୟ ଆଙ୍ଗୁଠିଗୁଡ଼ିକ ସମ୍ପୂର୍ଣ୍ଣ ଜେଶ୍ଚର କରି ଉଠିବା ପର୍ଯ୍ୟନ୍ତ ପ୍ରଥମ ଆଙ୍ଗୁଠିକୁ ସ୍କ୍ରିନରେ ରଖନ୍ତୁ।</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">ଧରି ରଖିଥିବା ଆଙ୍ଗୁଠି ବ୍ୟତୀତ ଆଙ୍ଗୁଠି: <xliff:g id="wanted">%2$d</xliff:g> ବଦଳରେ <xliff:g id="fingers">%1$d</xliff:g>।</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">ଧରି ରଖିଥିବା ଆଙ୍ଗୁଠି <xliff:g id="zone">%1$s</xliff:g>ରେ ଥିଲା, ଏବଂ ଏହି ଅଭ୍ୟାସରେ ଏହାକୁ <xliff:g id="wanted">%2$s</xliff:g>ରେ ଧରି ରଖାଯାଏ।</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">ଧରି ରଖିଥିବା ଆଙ୍ଗୁଠିକୁ ଅଭ୍ୟାସରେ କୁହାଯାଇଥିବା ଅଧା କିମ୍ବା ଚତୁର୍ଥାଂଶର ଭଲ ଭାବେ ଭିତରେ, ସ୍କ୍ରିନର ମଝିଠାରୁ ଦୂରରେ ରଖନ୍ତୁ।</string>
+    <string name="gesture_trainer_measure_hold_first">ଧରି ରଖିଥିବା ଆଙ୍ଗୁଠି ଅନ୍ୟଗୁଡ଼ିକର <xliff:g id="ms">%1$d</xliff:g> ms ପୂର୍ବରୁ ତଳେ</string>
 </resources>

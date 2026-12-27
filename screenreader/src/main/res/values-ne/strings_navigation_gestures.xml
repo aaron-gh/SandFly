@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">अर्को शीर्षक ५</string>
   <string name="shortcut_previous_heading_6">अघिल्लो शीर्षक ६</string>
   <string name="shortcut_next_heading_6">अर्को शीर्षक ६</string>
+    <string name="shortcut_text_start">पाठको सुरु</string>
+    <string name="shortcut_text_end">पाठको अन्त्य</string>
 </resources>

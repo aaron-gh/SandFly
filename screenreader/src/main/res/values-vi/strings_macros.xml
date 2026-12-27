@@ -232,4 +232,19 @@
     <string name="macro_list_on_screen">Danh sách trên màn hình</string>
     <string name="macro_insert_value">Chèn giá trị</string>
     <string name="macro_value_clipboard">Khay nhớ tạm</string>
+    <string name="macro_do_ask_ai">Hỏi AI</string>
+    <string name="macro_add_folder">Thêm thư mục</string>
+    <string name="macro_folders">Thư mục</string>
+    <string name="macro_folder">Thư mục</string>
+    <string name="macro_no_folder">Không có thư mục</string>
+    <string name="macro_delete_folder">Xoá thư mục</string>
+    <string name="macro_folder_menu_show_as">Hiển thị trình đơn dưới dạng</string>
+    <string name="macro_delete_folder_confirm">Xoá thư mục <xliff:g id="name" example="Messages">%1$s</xliff:g>? Các macro trong thư mục sẽ được chuyển ra ngoài.</string>
+    <string name="macro_silent_stop">Dừng không thông báo khi Không tìm thấy hoặc Hết thời gian chờ</string>
+    <string name="macro_folders_full">Chưa thêm: đã có <xliff:g id="count" example="1000">%1$d</xliff:g> thư mục</string>
+    <string name="macro_folder_command">Thư mục macro <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Thư mục macro <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Chạy khi một thiết bị âm thanh kết nối</string>
+    <string name="macro_on_disconnect">Chạy khi một thiết bị âm thanh ngắt kết nối</string>
+    <string name="macro_value_audio">Thiết bị âm thanh đã kết nối</string>
 </resources>

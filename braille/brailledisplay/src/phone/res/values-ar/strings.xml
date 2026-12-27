@@ -323,7 +323,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">عرض هذه الرسالة دائمًا عند توفُّر الترجمة والشرح</string>
   <string name="bd_usb_connect_dialog_title">‏جهاز العرض بلغة برايل متصل بمنفذ USB</string>
   <string name="bd_usb_connect_dialog_message">‏تشحن بطارية %s جهاز العرض بلغة برايل.\n\nإذا أردت الانتقال إلى البلوتوث، عليك فصل وحدة USB أو موزّع USB والانتقال إلى إعدادات SandFly &gt; جهاز عرض بلغة برايل.</string>
-  <string name="bd_device">الهاتف</string>
+  <string name="bd_device_phone">الهاتف</string>
+  <string name="bd_device_tablet">جهاز لوحي</string>
   <string name="bd_battery_low_dialog_title">طاقة البطارية منخفضة في %s</string>
   <string name="bd_battery_low_dialog_message">‏تشحن بطارية %s جهاز العرض بلغة برايل.\n\nلتوفير استهلاك البطارية، اتّبِع الخطوات التالية:\n\n
     1- انتقِل إلى إعدادات جهاز العرض بلغة برايل.\n
@@ -369,4 +370,19 @@
     <string name="pref_bd_graphic_area_text_title">نص</string>
     <!-- Dot Pad graphic area: a tactile picture of the focused item, made from the screen. [CHAR_LIMIT=NONE] -->
     <string name="pref_bd_graphic_area_focused_image_title">صورة العنصر المحدّد</string>
+    <string name="bd_preference_key_learning_mode_title">التدرّب على أوامر جهاز العرض بلغة برايل</string>
+    <string name="bd_preference_key_learning_mode_summary_active">التعرّف على الأوامر المتاحة على جهاز العرض بلغة برايل</string>
+    <string name="bd_preference_key_learning_mode_summary_inactive">وصِّل جهاز عرض بلغة برايل للتعرّف على الأوامر</string>
+    <string name="bd_learning_mode_instructions">اضغط على مفتاح في جهاز العرض بلغة برايل لمعرفة وظيفته. اضغط على Control مع W أو على Escape للخروج.</string>
+    <string name="bd_learning_mode_outro_message">جارٍ إيقاف وضع التعلّم</string>
+    <string name="bd_learning_mode_no_display_found">لم يتم العثور على جهاز عرض، وجارٍ إيقاف وضع التعلّم. وصِّل جهاز العرض بلغة برايل وشغِّل وضع التعلّم مرة أخرى.</string>
+    <string name="display_access_channel">التطبيقات التي تستخدم جهاز العرض بلغة برايل</string>
+    <string name="display_access_ask_title">هل تريد السماح لـ <xliff:g id="app" example="LinDeck">%1$s</xliff:g> باستخدام جهاز العرض بلغة برايل؟</string>
+    <string name="display_access_ask_text">يحتفظ SandFly بجهاز العرض حتى تسمح بذلك.</string>
+    <string name="display_access_warning">أثناء استخدام <xliff:g id="app" example="LinDeck">%1$s</xliff:g> لجهاز العرض بلغة برايل، يتلقى كل مفتاح يُضغط على جهاز العرض، بما في ذلك ما تكتبه، ويعرض ما يختاره على الخلايا. لا يستخدم SandFly جهاز العرض حينها. لا تسمح إلا للتطبيقات التي تثق بها.</string>
+    <string name="display_access_allow">السماح</string>
+    <string name="display_access_deny">عدم السماح</string>
+    <string name="display_access_apps_title">التطبيقات التي تستخدم جهاز العرض بلغة برايل</string>
+    <string name="display_access_apps_summary">يمكن للتطبيقات التي تسمح لها استخدام جهاز العرض بلغة برايل عبر BRLTTY خاص بها. أثناء استخدام أحدها له، لا يستخدم SandFly جهاز العرض، ويتلقى التطبيق كل مفتاح يُضغط عليه.</string>
+    <string name="display_access_apps_none">لا توجد تطبيقات يمكنها استخدام جهاز العرض بلغة برايل.</string>
 </resources>

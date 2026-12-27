@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Isihloko 5 esilandelayo</string>
   <string name="shortcut_previous_heading_6">Isihloko 6 esedlule</string>
   <string name="shortcut_next_heading_6">Isihloko 6 esilandelayo</string>
+    <string name="shortcut_text_start">Ukuqala kombhalo</string>
+    <string name="shortcut_text_end">Ukuphela kombhalo</string>
 </resources>

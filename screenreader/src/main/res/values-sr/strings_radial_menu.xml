@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Откажи</string>
     <string name="radial_menu_closed">Мени је затворен</string>
     <string name="hint_radial_menu">Додирните средину екрана и превуците ка ставци, а затим подигните прст да бисте је изабрали. Подигните прст у средини да бисте затворили.</string>
+    <string name="hint_radial_menu_at_touch">Додирните место где се мени отворио и превуците према ставци, па подигните прст да бисте је изабрали. Подизање прста у средини затвара мени.</string>
 </resources>

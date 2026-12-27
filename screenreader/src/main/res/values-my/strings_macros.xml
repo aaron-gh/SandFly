@@ -232,4 +232,19 @@
     <string name="macro_list_on_screen">ဖန်သားပြင်ပေါ်ရှိ စာရင်း</string>
     <string name="macro_insert_value">တန်ဖိုး ထည့်ရန်</string>
     <string name="macro_value_clipboard">ကလစ်ဘုတ်</string>
+    <string name="macro_do_ask_ai">AI ကို မေးရန်</string>
+    <string name="macro_add_folder">ဖိုင်တွဲ ထည့်ရန်</string>
+    <string name="macro_folders">ဖိုင်တွဲများ</string>
+    <string name="macro_folder">ဖိုင်တွဲ</string>
+    <string name="macro_no_folder">ဖိုင်တွဲ မရှိ</string>
+    <string name="macro_delete_folder">ဖိုင်တွဲ ဖျက်ရန်</string>
+    <string name="macro_folder_menu_show_as">မီနူး ပြသပုံ</string>
+    <string name="macro_delete_folder_confirm"><xliff:g id="name" example="Messages">%1$s</xliff:g> ဖိုင်တွဲကို ဖျက်မလား။ ၎င်း၏ မက်ခရိုများကို ဖိုင်တွဲအပြင်သို့ ရွှေ့မည်။</string>
+    <string name="macro_silent_stop">မတွေ့ပါ သို့မဟုတ် အချိန်ကုန်သွားလျှင် အသံမထွက်ဘဲ ရပ်ရန်</string>
+    <string name="macro_folders_full">မထည့်ရပါ- ဖိုင်တွဲ <xliff:g id="count" example="1000">%1$d</xliff:g> ခု ရှိပြီး</string>
+    <string name="macro_folder_command">မက်ခရို ဖိုင်တွဲ <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">မက်ခရို ဖိုင်တွဲ <xliff:g id="name" example="Messages">%1$s</xliff:g>၊ <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">အသံကိရိယာ ချိတ်ဆက်သည့်အခါ လုပ်ဆောင်ရန်</string>
+    <string name="macro_on_disconnect">အသံကိရိယာ ချိတ်ဆက်မှု ပြတ်သည့်အခါ လုပ်ဆောင်ရန်</string>
+    <string name="macro_value_audio">ချိတ်ဆက်ထားသော အသံကိရိယာများ</string>
 </resources>

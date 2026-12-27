@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">គ្មាន</string>
     <string name="value_locked_touch_sound">សំឡេង</string>
     <string name="value_locked_touch_vibration">ការញ័រ</string>
+    <string name="value_lock_touch_proximity_in_call">ពេលឧបករណ៍ចាប់ភាពជិតត្រូវបានគ្របក្នុងពេលហៅទូរសព្ទ</string>
 </resources>

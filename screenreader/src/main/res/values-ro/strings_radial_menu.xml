@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">Anulează</string>
     <string name="radial_menu_closed">Meniu închis</string>
     <string name="hint_radial_menu">Atingeți mijlocul ecranului și glisați spre un element, apoi ridicați degetul pentru a-l selecta. Ridicați degetul în mijloc pentru a închide.</string>
+    <string name="hint_radial_menu_at_touch">Atinge locul unde s-a deschis meniul și glisează spre un element, apoi ridică degetul pentru a-l selecta. Ridică degetul în centru pentru a închide.</string>
 </resources>

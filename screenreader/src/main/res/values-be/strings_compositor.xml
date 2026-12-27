@@ -56,6 +56,14 @@
   <string name="value_pager_page">Старонка</string>
   <string name="value_progress_bar">Індыкатар стану</string>
   <string name="value_webview">Вэб-прадстаўленне</string>
+  <string name="value_main_content">Асноўная вобласць</string>
+  <string name="value_navigation">Навігацыя</string>
+  <string name="value_search">Пошук</string>
+  <string name="value_form">Форма</string>
+  <string name="value_banner">Шапка старонкі</string>
+  <string name="value_content_information">Звесткі пра змесціва</string>
+  <string name="value_complementary">Дадатковая вобласць</string>
+  <string name="value_article">Артыкул</string>
   <string name="value_password">пароль</string>
   <string name="value_sliding_drawer_opened">Высоўная панэль</string>
   <string name="value_options_menu_open">Варыянты</string>

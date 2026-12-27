@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">स्क्रिन देखाइयो</string>
     <string name="individual_sound_full_charge">पूरा चार्ज</string>
     <string name="individual_sound_emoji">इमोजी</string>
+    <string name="individual_sound_unlock">अनलक</string>
+    <string name="individual_vibration_braille_space_or_cursor">ब्रेल किबोर्ड: स्पेस वा कर्सर सार्ने</string>
+    <string name="individual_vibration_braille_delete">ब्रेल किबोर्ड: वर्ण मेटाउने</string>
 </resources>

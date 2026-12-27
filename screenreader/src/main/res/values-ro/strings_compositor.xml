@@ -55,6 +55,14 @@
   <string name="value_pager_page">Pagină</string>
   <string name="value_progress_bar">Bară de progres</string>
   <string name="value_webview">Afișare conținut web</string>
+  <string name="value_main_content">Conținut principal</string>
+  <string name="value_navigation">Navigare</string>
+  <string name="value_search">Căutare</string>
+  <string name="value_form">Formular</string>
+  <string name="value_banner">Banner</string>
+  <string name="value_content_information">Informații despre conținut</string>
+  <string name="value_complementary">Conținut complementar</string>
+  <string name="value_article">Articol</string>
   <string name="value_password">parolă</string>
   <string name="value_sliding_drawer_opened">Panou culisant deschis</string>
   <string name="value_options_menu_open">Opțiuni</string>

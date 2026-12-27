@@ -56,6 +56,14 @@
   <string name="value_pager_page">Puslapis</string>
   <string name="value_progress_bar">Eigos juosta</string>
   <string name="value_webview">Žiniatinklio rodinys</string>
+  <string name="value_main_content">Pagrindinis turinys</string>
+  <string name="value_navigation">Naršymas</string>
+  <string name="value_search">Paieška</string>
+  <string name="value_form">Forma</string>
+  <string name="value_banner">Reklamjuostė</string>
+  <string name="value_content_information">Turinio informacija</string>
+  <string name="value_complementary">Papildomas turinys</string>
+  <string name="value_article">Straipsnis</string>
   <string name="value_password">slaptažodis</string>
   <string name="value_sliding_drawer_opened">Atidaryta slankioji braižyklė</string>
   <string name="value_options_menu_open">Parinktys</string>

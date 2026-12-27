@@ -173,4 +173,6 @@
     <string name="bk_gesture_previous_field_suggestion">Cadangan autolengkap sebelumnya</string>
     <string name="bk_gesture_next_field_suggestion">Cadangan autolengkap seterusnya</string>
     <string name="bk_gesture_choose_field_suggestion">Pilih cadangan autolengkap</string>
+    <string name="code_user_facing_name_georgian">Bahasa Georgia</string>
+    <string name="braille_imported_tables_title">Jadual yang diimport</string>
 </resources>

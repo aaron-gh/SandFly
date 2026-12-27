@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">ຍົກເລີກ</string>
     <string name="radial_menu_closed">ປິດເມນູແລ້ວ</string>
     <string name="hint_radial_menu">ແຕະທີ່ກາງຂອງໜ້າຈໍ ແລະເລື່ອນໄປຫາລາຍການໃດໜຶ່ງ, ຈາກນັ້ນຍົກຂຶ້ນເພື່ອເລືອກມັນ. ຍົກຢູ່ກາງເພື່ອປິດ.</string>
+    <string name="hint_radial_menu_at_touch">ແຕະບ່ອນທີ່ເມນູເປີດ ແລະ ເລື່ອນໄປຫາລາຍການໃດໜຶ່ງ, ຈາກນັ້ນຍົກຂຶ້ນເພື່ອເລືອກມັນ. ຍົກຢູ່ກາງເພື່ອປິດ.</string>
 </resources>

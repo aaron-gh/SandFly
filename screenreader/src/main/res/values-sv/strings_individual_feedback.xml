@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Skärmen visas</string>
     <string name="individual_sound_full_charge">Fulladdat</string>
     <string name="individual_sound_emoji">Emoji</string>
+    <string name="individual_sound_unlock">Upplåsning</string>
+    <string name="individual_vibration_braille_space_or_cursor">Punktskriftstangentbord: blanksteg eller flytt av markören</string>
+    <string name="individual_vibration_braille_delete">Punktskriftstangentbord: radering av ett tecken</string>
 </resources>

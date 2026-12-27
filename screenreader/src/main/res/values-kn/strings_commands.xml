@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">ತ್ವರಿತ ಕಾರ್ಯಗಳ ಗೆಸ್ಚರ್ ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="command_no_quick_tasks">ತ್ವರಿತ ಕಾರ್ಯಗಳ ಗೆಸ್ಚರ್‌ಗಳಿಲ್ಲ</string>
     <string name="command_remove_quick_task">ತ್ವರಿತ ಕಾರ್ಯಗಳಿಂದ ತೆಗೆದುಹಾಕಿ</string>
+    <string name="commands_category_item_swipes">ಐಟಂ ಮೇಲಿನ ಸ್ವೈಪ್‌ಗಳು</string>
+    <string name="shortcut_add_macro_for_app">ಈ ಆ್ಯಪ್‌ಗೆ ಮ್ಯಾಕ್ರೋ ಸೇರಿಸಿ</string>
+    <string name="title_pref_item_gestures">ಐಟಂಗಳ ಮೇಲಿನ ಜೆಸ್ಚರ್‌ಗಳು</string>
+    <string name="title_pref_gesture_order">ಜೆಸ್ಚರ್ ಕ್ರಮ</string>
+    <string name="shortcut_item_gestures_for_item">ಈ ಐಟಂಗೆ ಜೆಸ್ಚರ್‌ಗಳು</string>
+    <string name="item_gestures_add_rule">ನಿಯಮ ಸೇರಿಸಿ</string>
+    <string name="item_gestures_applies_when">ಅನ್ವಯವಾಗುವುದು ಯಾವಾಗ</string>
+    <string name="item_gestures_delete_rule">ನಿಯಮ ಅಳಿಸಿ</string>
+    <string name="item_gestures_new_name">ನಿಯಮ <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">ಹೀಗೆ ತೋರಿಸಿ</string>
+    <string name="list_grid_columns_automatic">ಸ್ವಯಂಚಾಲಿತ</string>
 </resources>

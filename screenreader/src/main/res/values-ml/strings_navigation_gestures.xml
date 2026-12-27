@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">അടുത്ത തലക്കെട്ട് 5</string>
   <string name="shortcut_previous_heading_6">മുമ്പത്തെ തലക്കെട്ട് 6</string>
   <string name="shortcut_next_heading_6">അടുത്ത തലക്കെട്ട് 6</string>
+    <string name="shortcut_text_start">ടെക്സ്റ്റിന്റെ തുടക്കം</string>
+    <string name="shortcut_text_end">ടെക്സ്റ്റിന്റെ അവസാനം</string>
 </resources>

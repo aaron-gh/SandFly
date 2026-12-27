@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">Sắp xếp theo</string>
+    <string name="directory_sort_name">Tên, từ A đến Z</string>
+    <string name="directory_sort_name_descending">Tên, từ Z đến A</string>
+    <string name="directory_sort_added">Thêm mới nhất</string>
+    <string name="directory_sort_updated">Cập nhật gần đây</string>
+    <string name="directory_sort_rating">Xếp hạng cao nhất</string>
+    <string name="directory_sort_downloads">Tải xuống nhiều nhất</string>
+    <string name="directory_category">Danh mục</string>
+    <string name="directory_category_of">Danh mục của <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_category_all">Mọi danh mục</string>
+    <string name="directory_category_none">Không có danh mục</string>
+    <plurals name="directory_category_items">
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> mục</item>
+    </plurals>
+    <string name="directory_category_value">Danh mục: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">Chọn danh mục</string>
+    <string name="directory_no_categories">Không có danh mục</string>
+    <string name="directory_error_category">Danh mục này không dùng được cho loại mục này.</string>
+</resources>

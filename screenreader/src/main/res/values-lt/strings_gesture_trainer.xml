@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Greiti braukimai pirmyn ir atgal</string>
     <string name="gesture_trainer_try_gesture">Išbandyti gestą</string>
     <string name="gesture_trainer_advice_tap_hold">Paskutinio palietimo metu pirštai pakeliami per anksti. Trumpesnė „<xliff:g id="setting">%1$s</xliff:g>“ vertė leidžia trumpiau laikyti.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Pirštai palietė abiejose ekrano pusėse.</string>
+    <string name="gesture_trainer_group_hold_zones">Palaikymas pusėje ar ketvirtyje, po to gestas</string>
+    <string name="gesture_trainer_zone_top_half">viršutinėje pusėje</string>
+    <string name="gesture_trainer_zone_bottom_half">apatinėje pusėje</string>
+    <string name="gesture_trainer_zone_left_half">kairėje pusėje</string>
+    <string name="gesture_trainer_zone_right_half">dešinėje pusėje</string>
+    <string name="gesture_trainer_zone_top_left_quarter">viršutiniame kairiajame ketvirtyje</string>
+    <string name="gesture_trainer_zone_top_right_quarter">viršutiniame dešiniajame ketvirtyje</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">apatiniame kairiajame ketvirtyje</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">apatiniame dešiniajame ketvirtyje</string>
+    <string name="gesture_trainer_how_hold_start">Padėkite vieną pirštą ant ekrano toliau nuo kraštų ir laikykite jį nejudindami. Praėjus bent <xliff:g id="ms">%1$d</xliff:g> ms, jam liečiant ekraną, kitais pirštais atlikite likusią gesto dalį.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Padėkite vieną pirštą ekrano <xliff:g id="zone">%1$s</xliff:g>, toliau nuo kraštų, ir laikykite jį nejudindami. Praėjus bent <xliff:g id="ms">%2$d</xliff:g> ms, jam liečiant ekraną, kitais pirštais atlikite likusią gesto dalį.</string>
+    <string name="gesture_trainer_how_hold_end">Laikomą pirštą atitraukite paskutinį.</string>
+    <string name="gesture_trainer_how_hold_swipe">Braukite <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="direction">%2$s</xliff:g> tiesia linija bent <xliff:g id="mm">%3$d</xliff:g> mm, tada atitraukite.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Braukite <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="first">%2$s</xliff:g> maždaug 2 cm, tada nepakeldami grįžkite tiesiai <xliff:g id="second">%3$s</xliff:g> maždaug 2 cm ir atitraukite.</string>
+    <string name="gesture_trainer_how_hold_edge">Vienu pirštu palieskite <xliff:g id="edge">%1$s</xliff:g> ne toliau kaip <xliff:g id="edge_width">%2$d</xliff:g> mm nuo jo ir braukite <xliff:g id="direction">%3$s</xliff:g> į ekrano vidų bent <xliff:g id="mm">%4$d</xliff:g> mm, tada atitraukite.</string>
+    <string name="gesture_trainer_how_hold_along">Vienu pirštu palieskite <xliff:g id="edge">%1$s</xliff:g> ne toliau kaip <xliff:g id="edge_width">%2$d</xliff:g> mm nuo jo ir braukite <xliff:g id="direction">%3$s</xliff:g> palei jį bent <xliff:g id="mm">%4$d</xliff:g> mm, tada atitraukite.</string>
+    <string name="gesture_trainer_how_hold_corner">Vienu pirštu palieskite <xliff:g id="corner">%2$s</xliff:g> ekrano kampą <xliff:g id="taps">%1$s</xliff:g>, ne toliau kaip <xliff:g id="size">%3$d</xliff:g> mm nuo abiejų kraštų, ir greitai atitraukite.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Kiti pirštai palietė ekraną praėjus <xliff:g id="ms">%1$d</xliff:g> ms po laikomo piršto, o laikomas pirštas pirmiausia turi liesti ekraną bent <xliff:g id="limit">%2$d</xliff:g> ms.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Padėkite pirmą pirštą ir šiek tiek palaukite, prieš kitiems pirštams paliečiant ekraną.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Laikomas pirštas buvo atitrauktas, kol kiti pirštai dar nebaigė gesto.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Laikykite pirmą pirštą ant ekrano, kol kiti pirštai atliks visą gestą ir bus atitraukti.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Pirštų, be laikomo: <xliff:g id="fingers">%1$d</xliff:g>, o reikia <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Laikomas pirštas buvo <xliff:g id="zone">%1$s</xliff:g>, o šiame pratime jis laikomas <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Laikomą pirštą padėkite gerokai pratime nurodytos pusės ar ketvirčio viduje, toliau nuo ekrano vidurio.</string>
+    <string name="gesture_trainer_measure_hold_first">laikomas pirštas palietė <xliff:g id="ms">%1$d</xliff:g> ms anksčiau už kitus</string>
 </resources>

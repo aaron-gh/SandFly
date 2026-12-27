@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">ეკრანი ნაჩვენებია</string>
     <string name="individual_sound_full_charge">სრულად დატენილია</string>
     <string name="individual_sound_emoji">Emoji</string>
+    <string name="individual_sound_unlock">განბლოკვა</string>
+    <string name="individual_vibration_braille_space_or_cursor">ბრაილის კლავიატურა: ჰარი ან კურსორის გადაადგილება</string>
+    <string name="individual_vibration_braille_delete">ბრაილის კლავიატურა: სიმბოლოს წაშლა</string>
 </resources>

@@ -58,6 +58,14 @@
   <string name="value_pager_page">صفحة</string>
   <string name="value_progress_bar">شريط التقدم</string>
   <string name="value_webview">عرض الويب</string>
+  <string name="value_main_content">المحتوى الرئيسي</string>
+  <string name="value_navigation">التنقل</string>
+  <string name="value_search">البحث</string>
+  <string name="value_form">نموذج</string>
+  <string name="value_banner">لافتة</string>
+  <string name="value_content_information">معلومات المحتوى</string>
+  <string name="value_complementary">محتوى تكميلي</string>
+  <string name="value_article">مقالة</string>
   <string name="value_password">كلمة المرور</string>
   <string name="value_sliding_drawer_opened">تم فتح درج التمرير</string>
   <string name="value_options_menu_open">الخيارات</string>

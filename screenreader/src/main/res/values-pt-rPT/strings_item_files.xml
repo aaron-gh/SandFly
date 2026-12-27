@@ -23,38 +23,47 @@
     <string name="item_file_problem_more">Foram omitidos mais itens</string>
     <plurals name="item_file_count_macros">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> macro</item>
+        <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> macros</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> macros</item>
     </plurals>
     <plurals name="item_file_count_gesture_profiles">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> perfil de gestos</item>
+        <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> perfis de gestos</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> perfis de gestos</item>
     </plurals>
     <plurals name="item_file_count_keymaps">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> mapa de teclas</item>
+        <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> mapas de teclas</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> mapas de teclas</item>
     </plurals>
     <plurals name="item_file_count_apps">
         <item quantity="one">gestos e atalhos de teclado de <xliff:g id="count" example="1">%d</xliff:g> app</item>
+        <item quantity="many">gestos e atalhos de teclado de <xliff:g id="count" example="2">%d</xliff:g> apps</item>
         <item quantity="other">gestos e atalhos de teclado de <xliff:g id="count" example="2">%d</xliff:g> apps</item>
     </plurals>
     <plurals name="item_file_count_settings_profiles">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> perfil de definições</item>
+        <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> perfis de definições</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> perfis de definições</item>
     </plurals>
     <plurals name="item_file_count_speech_dictionary">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> entrada do dicionário de fala</item>
+        <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> entradas do dicionário de fala</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> entradas do dicionário de fala</item>
     </plurals>
     <plurals name="item_file_count_symbol_dictionary">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> entrada do dicionário de símbolos</item>
+        <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> entradas do dicionário de símbolos</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> entradas do dicionário de símbolos</item>
     </plurals>
     <plurals name="item_file_count_braille_dictionary">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> entrada do dicionário braille</item>
+        <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> entradas do dicionário braille</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> entradas do dicionário braille</item>
     </plurals>
     <plurals name="item_file_count_voice_commands">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> comando de voz personalizado</item>
+        <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> comandos de voz personalizados</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> comandos de voz personalizados</item>
     </plurals>
     <plurals name="item_file_count_braille_characters">
@@ -65,6 +74,7 @@
     <string name="item_file_problem_other_profiles">Perfis de gestos após o primeiro</string>
     <plurals name="item_file_count_gestures">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> gesto</item>
+        <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> gestos</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> gestos</item>
     </plurals>
 </resources>

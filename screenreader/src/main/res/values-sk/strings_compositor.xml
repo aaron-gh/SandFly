@@ -56,6 +56,14 @@
   <string name="value_pager_page">Stránka</string>
   <string name="value_progress_bar">Panel priebehu</string>
   <string name="value_webview">Webové zobrazenie</string>
+  <string name="value_main_content">Hlavný obsah</string>
+  <string name="value_navigation">Navigácia</string>
+  <string name="value_search">Vyhľadávanie</string>
+  <string name="value_form">Formulár</string>
+  <string name="value_banner">Banner</string>
+  <string name="value_content_information">Informácie o obsahu</string>
+  <string name="value_complementary">Doplnkový obsah</string>
+  <string name="value_article">Článok</string>
   <string name="value_password">heslo</string>
   <string name="value_sliding_drawer_opened">Výsuvné okno otvorené</string>
   <string name="value_options_menu_open">Možnosti</string>

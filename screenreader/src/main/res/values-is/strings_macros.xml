@@ -236,4 +236,19 @@
     <string name="macro_list_on_screen">Listi á skjánum</string>
     <string name="macro_insert_value">Setja inn gildi</string>
     <string name="macro_value_clipboard">Klippiborð</string>
+    <string name="macro_do_ask_ai">Spyrja gervigreind</string>
+    <string name="macro_add_folder">Bæta við möppu</string>
+    <string name="macro_folders">Möppur</string>
+    <string name="macro_folder">Mappa</string>
+    <string name="macro_no_folder">Engin mappa</string>
+    <string name="macro_delete_folder">Eyða möppu</string>
+    <string name="macro_folder_menu_show_as">Sýna valmynd sem</string>
+    <string name="macro_delete_folder_confirm">Eyða möppunni <xliff:g id="name" example="Messages">%1$s</xliff:g>? Fjölvarnir í henni eru færðir úr henni.</string>
+    <string name="macro_silent_stop">Stöðva hljóðlaust við Fannst ekki eða Tímamörk liðin</string>
+    <string name="macro_folders_full">Ekki bætt við: möppurnar eru <xliff:g id="count" example="1000">%1$d</xliff:g></string>
+    <string name="macro_folder_command">Fjölvamappa <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Fjölvamappa <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Keyra þegar hljóðtæki tengist</string>
+    <string name="macro_on_disconnect">Keyra þegar hljóðtæki aftengist</string>
+    <string name="macro_value_audio">Tengd hljóðtæki</string>
 </resources>

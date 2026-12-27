@@ -99,4 +99,15 @@
     <string name="command_choose_quick_task">የፈጣን ተግባራት የእጅ ምልክት ይምረጡ</string>
     <string name="command_no_quick_tasks">ምንም የፈጣን ተግባራት የእጅ ምልክቶች የሉም</string>
     <string name="command_remove_quick_task">ከፈጣን ተግባራት አስወግድ</string>
+    <string name="commands_category_item_swipes">በንጥል ላይ ማንሸራተቶች</string>
+    <string name="shortcut_add_macro_for_app">ለዚህ መተግበሪያ ማክሮ አክል</string>
+    <string name="title_pref_item_gestures">በንጥሎች ላይ ያሉ የእጅ ምልክቶች</string>
+    <string name="title_pref_gesture_order">የእጅ ምልክቶች ቅደም ተከተል</string>
+    <string name="shortcut_item_gestures_for_item">ለዚህ ንጥል የእጅ ምልክቶች</string>
+    <string name="item_gestures_add_rule">ደንብ አክል</string>
+    <string name="item_gestures_applies_when">የሚተገበረው መቼ ነው</string>
+    <string name="item_gestures_delete_rule">ደንብ ሰርዝ</string>
+    <string name="item_gestures_new_name">ደንብ <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">አሳይ እንደ</string>
+    <string name="list_grid_columns_automatic">ራስ-ሰር</string>
 </resources>

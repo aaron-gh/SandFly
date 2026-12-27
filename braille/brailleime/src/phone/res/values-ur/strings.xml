@@ -133,7 +133,8 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">استعمال نہ کریں</string>
   <string name="next_keyboard">اگلا کی بورڈ</string>
   <string name="braille_tutorial_title">بریل کی بورڈ ٹیوٹوریل</string>
-  <string name="tutorial_intro_description">‏بریل کی بورڈ کی مدد سے، 6 نقطہ بریل درج کرنے کے لیے آپ اپنی اسکرین پر تھپتھپا سکتے ہیں۔\n\nآپ یونیفائیڈ انگریزی بریل استعمال کر رہے ہیں۔ اپنی ٹائپنگ زبان کو سوئچ کرنے کیلئے، SandFly کی ترتیبات پر جائیں۔\n\nبریل ٹائپ کرنے کیلئے، آپ کو اپنے فون کو مختلف طرح سے پکڑنے اور استعمال کرنے کی ضرورت ہے۔</string>
+  <string name="tutorial_intro_description_phone">‏بریل کی بورڈ کی مدد سے، 6 نقطہ بریل درج کرنے کے لیے آپ اپنی اسکرین پر تھپتھپا سکتے ہیں۔\n\nآپ یونیفائیڈ انگریزی بریل استعمال کر رہے ہیں۔ اپنی ٹائپنگ زبان کو سوئچ کرنے کیلئے، SandFly کی ترتیبات پر جائیں۔\n\nبریل ٹائپ کرنے کیلئے، آپ کو اپنے فون کو مختلف طرح سے پکڑنے اور استعمال کرنے کی ضرورت ہے۔</string>
+  <string name="tutorial_intro_description_tablet">بریل کی بورڈ کے ساتھ، آپ 6 ڈاٹ بریل داخل کرنے کے لیے اپنی اسکرین کو تھپتھپا سکتے ہیں۔\n\nآپ یونیفائیڈ انگلش بریل استعمال کر رہے ہیں۔ اپنی ان پٹ لینگویج کو تبدیل کرنے کے لیے، SandFly سیٹنگز پر جائیں۔</string>
   <string name="next_step">آگے</string>
   <string name="leave_keyboard">بریل کی بورڈ چھوڑ دیں</string>
   <string name="hold_six_fingers_description">‏آپ بریل کی بورڈ میں SandFly کے ریگولر اشاروں کو استعمال نہیں کر سکیں گے۔\n\nشروع کرنے کے لیے، ٹائپ کرتے وقت 6 بریل ڈاٹ کی پوزیشن سیٹ اپ کریں۔</string>
@@ -158,7 +159,8 @@
   <string name="rotate_orientation_announcement">‏اب آپ عام SandFly اشارے استعمال نہیں کر سکیں گے۔ بریل کی بورڈ استعمال کرتے وقت SandFly دستیاب نہیں ہے۔\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">‏پہلے اپنے فون کا رخ موڑیں تاکہ اسکرین کا رخ آپ کے مخالف سمت میں ہو۔\n\nپھر، فون کو افقی طور پر لینڈ اسکیپ پوزیشن پر گھمائیں۔ آپ کے ہاتھ فون کے چھوٹے سروں کو گرفت میں رکھنے چاہیے۔ آپ کا دایا ہاتھ USB پورٹ کے اختتام پر پکڑے ہوئے ہونا چاہیے۔ اپنی 3 درمیانی انگلیاں اسکرین پر رکھیں، اور فون کو سپورٹ کرنے کیلئے اپنی چھوٹی انگلی اور انگوٹھے کا استعمال کریں۔\n\nجب آپ تیار ہو تو جاری رکھنے کے لیے اسکرین پر دوبار تھپتھپائیں۔\n\nبریل کی بورڈ سے باہر نکلنے کے لیے، 3 انگلیوں سے زمین کی طرف نیچے سوائپ کریں۔ یہ آپ کے اصل کی بورڈ پر واپس سوئچ کرتا ہے۔</string>
   <string name="rotate_orientation_continue_announcement">آپ کا فون عمودی پوزیشن میں ہے۔ جاری رکھنے کے لیے، اپنے فون کو افقی طور پر گھمائیں تاکہ لمبی سائیڈ نیچے کی طرف ہو۔ پھر اسکرین کو اپنے مخالف سمت میں رکھیں۔ جب آپ تیار ہو تو جاری رکھنے کے لیے اسکرین پر دوبار تھپتھپائیں۔</string>
-  <string name="type_letter_a_announcement">‏اسکرین کو اپنے مخالف سمت میں رکھیں۔ فون کے دونوں چھوٹے کناروں پر اپنے فون کو دونوں ہاتھوں میں پکڑے رکھیں، تاکہ ہر ہاتھ کی درمیانی 3 انگلیاں اسکرین کو چھو سکیں۔\n\nآپ کی بائیں شہادت کی انگلی نقطہ 1 پر ہونی چاہیے۔ اب حرف “A” ٹائپ کرنے کے لیے نقطہ 1 پر تھپتھپائیں۔</string>
+  <string name="type_letter_a_announcement_phone">‏اسکرین کو اپنے مخالف سمت میں رکھیں۔ فون کے دونوں چھوٹے کناروں پر اپنے فون کو دونوں ہاتھوں میں پکڑے رکھیں، تاکہ ہر ہاتھ کی درمیانی 3 انگلیاں اسکرین کو چھو سکیں۔\n\nآپ کی بائیں شہادت کی انگلی نقطہ 1 پر ہونی چاہیے۔ اب حرف “A” ٹائپ کرنے کے لیے نقطہ 1 پر تھپتھپائیں۔</string>
+  <string name="type_letter_a_announcement_tablet">آپ کی بائیں شہادت کی انگلی ڈاٹ 1 پر ہونی چاہیے۔ اب، حرف \"A\" ٹائپ کرنے کے لیے ڈاٹ 1 کو تھپتھپائیں۔</string>
   <string name="type_letter_a_inactive_announcement">‏“A” ٹائپ کرنے کیلئے اپنی بائیں شہادت کی انگلی سے نقطہ 1 پر تھپتھپائیں</string>
   <string name="type_letter_inactive_announcement">%2$s حرف ٹائپ کرنے کے لیے %1$s پر تھپتھپائیں</string>
   <string name="swipe_left_announcement">حرف کو حذف کرنے کے لیے بائیں سوائپ کریں۔ اسے ابھی آزمائیں۔</string>
@@ -170,11 +172,14 @@
   <string name="swipe_down_2_fingers_completed_announcement">کی بورڈ چھپائیں۔ عموماً، یہ کی بورڈ کو چھپائے گا۔ بریل کی بورڈ کھلا رہے گا کیونکہ آپ ابھی بھی ٹیوٹوریل میں ہیں۔</string>
   <string name="swipe_down_3_fingers_announcement">اپنے دوسرے کی بورڈ پر سوئچ کرنے کے لیے، 3 انگلیوں کے ساتھ نیچے سوائپ کریں۔ اسے ابھی آزمائیں۔</string>
   <string name="swipe_down_3_fingers_completed_announcement">اگلا کی بورڈ۔ عموماً، یہ اگلے کی بورڈ پر سوئچ کرے گا۔ اس بار، آپ بریل کی بورڈ میں رہ رہے ہیں کیونکہ آپ ابھی بھی ٹیوٹوریل میں ہیں۔</string>
-  <string name="swipe_up_3_fingers_announcement">آپ اپنے فون کو ٹیبل پر سیدھا رکھ کر ٹیبل ٹاپ وضع میں بھی ٹائپ کر سکتے ہیں۔ ٹیوٹوریل ختم کرنے کے لئے، 3 انگلیوں سے سوائپ کریں، اور ٹیوٹوریل ختم کریں کا اختیار تلاش کریں</string>
-  <string name="open_context_menu_announcement">‏اختیارات کا مینو کھلا ہے۔ اپنے فون کو پلٹائیں تاکہ اس کا رخ آپ کی طرف ہو اور اسے عام طریقے سے پکڑیں۔ اب آپ نیویگیٹ کرنے کیلئے ریگولر SandFly کے اشاروں کا استعمال کر سکتے ہیں۔ مزید اختیارات دیکھنے کیلئے دائیں طرف سوائپ کریں</string>
+  <string name="swipe_up_3_fingers_announcement_phone">آپ اپنے فون کو ٹیبل پر سیدھا رکھ کر ٹیبل ٹاپ وضع میں بھی ٹائپ کر سکتے ہیں۔ ٹیوٹوریل ختم کرنے کے لئے، 3 انگلیوں سے سوائپ کریں، اور ٹیوٹوریل ختم کریں کا اختیار تلاش کریں</string>
+  <string name="swipe_up_3_fingers_announcement_tablet">ٹیوٹوریل کو ختم کرنے کے لیے، 3 انگلیوں سے اوپر سوائپ کریں، اور ٹیوٹوریل ختم کرنے کا آپشن تلاش کریں</string>
+  <string name="open_context_menu_announcement_phone">‏اختیارات کا مینو کھلا ہے۔ اپنے فون کو پلٹائیں تاکہ اس کا رخ آپ کی طرف ہو اور اسے عام طریقے سے پکڑیں۔ اب آپ نیویگیٹ کرنے کیلئے ریگولر SandFly کے اشاروں کا استعمال کر سکتے ہیں۔ مزید اختیارات دیکھنے کیلئے دائیں طرف سوائپ کریں</string>
+  <string name="open_context_menu_announcement_tablet">اختیارات کا مینو کھلا ہے۔ اب آپ نیویگیٹ کرنے کے لیے باقاعدہ SandFly اشاروں کا استعمال کر سکتے ہیں۔ مزید اختیارات دیکھنے کے لیے دائیں سوائپ کریں۔</string>
   <string name="hold_six_fingers_announcement">‏%s\nاپنے آلے کو ٹیبل پر سیدھا رکھیں۔ اس کے بعد، دونوں ہاتھوں کی درمیانی 3 انگلیوں سے اسکرین کو ایسی پوزیشن میں رکھ کر ٹچ کریں اور دبائے رکھیں جس میں آپ کو ٹائپ کرنا آسان ہو۔</string>
   <string name="hold_six_fingers_inactive_announcement">اپنے آلے کو ایک ٹیبل پر سیدھا رکھیں۔ اس کے بعد، دونوں ہاتھوں کی درمیانی 3 انگلیوں سے اسکرین کو ایسی پوزیشن میں رکھ کر ٹچ کریں اور دبائے رکھیں جس میں آپ کو ٹائپ کرنا آسان ہو۔</string>
-  <string name="finish_tutorial_announcement">بریل کی بورڈ دکھایا جا رہا ہے۔ اپنے فون کا رخ موڑیں تاکہ اسکرین کا رخ آپ کی مخالف سمت میں ہو۔ فون کو افقی طور پر لینڈ اسکیپ پوزیشن پر گھمائیں۔ پھر ٹائپ کرنا کوشش کریں۔</string>
+  <string name="finish_tutorial_announcement_phone">بریل کی بورڈ دکھایا جا رہا ہے۔ اپنے فون کا رخ موڑیں تاکہ اسکرین کا رخ آپ کی مخالف سمت میں ہو۔ فون کو افقی طور پر لینڈ اسکیپ پوزیشن پر گھمائیں۔ پھر ٹائپ کرنا کوشش کریں۔</string>
+  <string name="finish_tutorial_announcement_tablet">بریل کی بورڈ دکھا رہا ہے۔</string>
   <string name="perform_hide_keyboard_announcement">کی بورڈ چھپائیں</string>
   <string name="perform_switch_keyboard_announcement">کی بورڈ سوئچ کریں</string>
   <string name="perform_submit_text_announcement">ٹیکسٹ جمع کروائیں</string>
@@ -263,4 +268,13 @@
         <item quantity="one">خودکار تکمیل کی %d تجویز</item>
         <item quantity="other">خودکار تکمیل کی %d تجاویز</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">الفاظ کی تجاویز</string>
+    <string name="title_pref_braille_next_word_suggestions">اگلے لفظ کی تجاویز</string>
+    <string name="title_pref_ignored_edges">نظر انداز کردہ کنارے</string>
+    <string name="title_pref_ignored_edge_top">اوپر کا کنارہ</string>
+    <string name="title_pref_ignored_edge_bottom">نیچے کا کنارہ</string>
+    <string name="title_pref_ignored_edge_left">بایاں کنارہ</string>
+    <string name="title_pref_ignored_edge_right">دایاں کنارہ</string>
+    <string name="value_ignored_edge_off">آف</string>
+    <string name="value_ignored_edge_cm">‏<xliff:g id="centimeters" example="0.5">%1$s</xliff:g> سینٹی میٹر</string>
 </resources>

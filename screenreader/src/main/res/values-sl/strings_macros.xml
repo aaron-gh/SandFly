@@ -244,4 +244,19 @@
     <string name="macro_list_on_screen">Seznam na zaslonu</string>
     <string name="macro_insert_value">Vstavi vrednost</string>
     <string name="macro_value_clipboard">Odložišče</string>
+    <string name="macro_do_ask_ai">Vprašaj AI</string>
+    <string name="macro_add_folder">Dodaj mapo</string>
+    <string name="macro_folders">Mape</string>
+    <string name="macro_folder">Mapa</string>
+    <string name="macro_no_folder">Brez mape</string>
+    <string name="macro_delete_folder">Izbriši mapo</string>
+    <string name="macro_folder_menu_show_as">Prikaži meni kot</string>
+    <string name="macro_delete_folder_confirm">Želite izbrisati mapo <xliff:g id="name" example="Messages">%1$s</xliff:g>? Njeni makri se premaknejo iz nje.</string>
+    <string name="macro_silent_stop">Tiha ustavitev ob Ni najdeno ali Časovna omejitev potekla</string>
+    <string name="macro_folders_full">Ni dodano: obstaja že <xliff:g id="count" example="1000">%1$d</xliff:g> map</string>
+    <string name="macro_folder_command">Mapa makrov <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Mapa makrov <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Zaženi ob povezavi zvočne naprave</string>
+    <string name="macro_on_disconnect">Zaženi ob prekinitvi povezave zvočne naprave</string>
+    <string name="macro_value_audio">Povezane zvočne naprave</string>
 </resources>

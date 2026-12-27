@@ -319,7 +319,8 @@
   <string name="bd_caption_tutorial_dialog_checkbox">Завжди показувати це повідомлення, коли доступні субтитри</string>
   <string name="bd_usb_connect_dialog_title">Брайлівський дисплей під’єднано до USB</string>
   <string name="bd_usb_connect_dialog_message">Ваш %s заряджає брайлівський дисплей від свого акумулятора.\n\nЩоб перемкнутися на Bluetooth, від’єднайте USB або USB-концентратор і виберіть «Налаштування SandFly» &gt; «Брайлівський дисплей».</string>
-  <string name="bd_device">телефон</string>
+  <string name="bd_device_phone">телефон</string>
+  <string name="bd_device_tablet">планшет</string>
   <string name="bd_battery_low_dialog_title">%s: низький заряд акумулятора</string>
   <string name="bd_battery_low_dialog_message">Ваш %s заряджає брайлівський дисплей від свого акумулятора.\n\nЩоб економити заряд акумулятора:\n\n
     1. Перейдіть у налаштування брайлівського дисплея.\n

@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Kusugua</string>
     <string name="gesture_trainer_try_gesture">Jaribu ishara</string>
     <string name="gesture_trainer_advice_tap_hold">Vidole vinainuliwa mapema mno kwenye mguso wa mwisho. Thamani fupi zaidi ya <xliff:g id="setting">%1$s</xliff:g> inaruhusu kushikilia kwa muda mfupi zaidi.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Vidole viligusa katika nusu zote mbili za skrini.</string>
+    <string name="gesture_trainer_group_hold_zones">Shikilia katika nusu au robo, kisha ishara</string>
+    <string name="gesture_trainer_zone_top_half">nusu ya juu</string>
+    <string name="gesture_trainer_zone_bottom_half">nusu ya chini</string>
+    <string name="gesture_trainer_zone_left_half">nusu ya kushoto</string>
+    <string name="gesture_trainer_zone_right_half">nusu ya kulia</string>
+    <string name="gesture_trainer_zone_top_left_quarter">robo ya juu kushoto</string>
+    <string name="gesture_trainer_zone_top_right_quarter">robo ya juu kulia</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">robo ya chini kushoto</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">robo ya chini kulia</string>
+    <string name="gesture_trainer_how_hold_start">Shikilia kidole kimoja kwenye skrini, mbali na kingo, na ukiweke bila kusogeza. Baada ya angalau ms <xliff:g id="ms">%1$d</xliff:g>, kikiwa bado kimegusa skrini, fanya sehemu iliyobaki ya ishara kwa vidole vingine.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Shikilia kidole kimoja katika <xliff:g id="zone">%1$s</xliff:g> ya skrini, mbali na kingo, na ukiweke bila kusogeza. Baada ya angalau ms <xliff:g id="ms">%2$d</xliff:g>, kikiwa bado kimegusa skrini, fanya sehemu iliyobaki ya ishara kwa vidole vingine.</string>
+    <string name="gesture_trainer_how_hold_end">Inua kidole kilichoshikiliwa mwisho.</string>
+    <string name="gesture_trainer_how_hold_swipe">Kwa <xliff:g id="fingers">%1$s</xliff:g>, telezesha <xliff:g id="direction">%2$s</xliff:g> kwa mstari ulionyooka angalau mm <xliff:g id="mm">%3$d</xliff:g>, kisha uinue.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Kwa <xliff:g id="fingers">%1$s</xliff:g>, telezesha <xliff:g id="first">%2$s</xliff:g> takriban sentimita 2, kisha bila kuinua rudi moja kwa moja <xliff:g id="second">%3$s</xliff:g> takriban sentimita 2, na uinue.</string>
+    <string name="gesture_trainer_how_hold_edge">Kwa kidole kimoja, anza si zaidi ya mm <xliff:g id="edge_width">%2$d</xliff:g> kutoka <xliff:g id="edge">%1$s</xliff:g> na utelezeshe <xliff:g id="direction">%3$s</xliff:g> kuingia kwenye skrini angalau mm <xliff:g id="mm">%4$d</xliff:g>, kisha uinue.</string>
+    <string name="gesture_trainer_how_hold_along">Kwa kidole kimoja, anza si zaidi ya mm <xliff:g id="edge_width">%2$d</xliff:g> kutoka <xliff:g id="edge">%1$s</xliff:g> na utelezeshe <xliff:g id="direction">%3$s</xliff:g> kando yake angalau mm <xliff:g id="mm">%4$d</xliff:g>, kisha uinue.</string>
+    <string name="gesture_trainer_how_hold_corner">Gusa <xliff:g id="taps">%1$s</xliff:g> kwa kidole kimoja katika pembe ya <xliff:g id="corner">%2$s</xliff:g> ya skrini, si zaidi ya mm <xliff:g id="size">%3$d</xliff:g> kutoka kingo zote mbili, na uinue haraka.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Vidole vingine vilitua ms <xliff:g id="ms">%1$d</xliff:g> baada ya kidole kilichoshikiliwa, na kidole kilichoshikiliwa lazima kiwe kimegusa skrini angalau ms <xliff:g id="limit">%2$d</xliff:g> kwanza.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Weka kidole cha kwanza chini na usubiri kidogo kabla vidole vingine havijagusa skrini.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Kidole kilichoshikiliwa kiliinuliwa kabla vidole vingine havijamaliza ishara.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Weka kidole cha kwanza kwenye skrini hadi vidole vingine vimefanya ishara yote na kuinuliwa.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Vidole kando na kile kilichoshikiliwa: <xliff:g id="fingers">%1$d</xliff:g> badala ya <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Kidole kilichoshikiliwa kilikuwa katika <xliff:g id="zone">%1$s</xliff:g>, na zoezi hili hukishikilia katika <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Weka kidole kilichoshikiliwa ndani kabisa ya nusu au robo inayotajwa na zoezi, mbali na katikati ya skrini.</string>
+    <string name="gesture_trainer_measure_hold_first">kidole kilichoshikiliwa kiligusa ms <xliff:g id="ms">%1$d</xliff:g> kabla ya vingine</string>
 </resources>

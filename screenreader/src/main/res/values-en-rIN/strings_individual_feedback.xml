@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Screen shown</string>
     <string name="individual_sound_full_charge">Full charge</string>
     <string name="individual_sound_emoji">Emoji</string>
+    <string name="individual_sound_unlock">Unlock</string>
+    <string name="individual_vibration_braille_space_or_cursor">Braille keyboard: space or moving the cursor</string>
+    <string name="individual_vibration_braille_delete">Braille keyboard: deleting a character</string>
 </resources>

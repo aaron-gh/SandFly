@@ -101,4 +101,15 @@
     <string name="command_choose_quick_task">Vyberte gesto Rychlých úloh</string>
     <string name="command_no_quick_tasks">Žádná gesta Rychlých úloh</string>
     <string name="command_remove_quick_task">Odebrat z Rychlých úloh</string>
+    <string name="commands_category_item_swipes">Přejetí na položce</string>
+    <string name="shortcut_add_macro_for_app">Přidat makro pro tuto aplikaci</string>
+    <string name="title_pref_item_gestures">Gesta na položkách</string>
+    <string name="title_pref_gesture_order">Pořadí gest</string>
+    <string name="shortcut_item_gestures_for_item">Gesta pro tuto položku</string>
+    <string name="item_gestures_add_rule">Přidat pravidlo</string>
+    <string name="item_gestures_applies_when">Platí, když</string>
+    <string name="item_gestures_delete_rule">Smazat pravidlo</string>
+    <string name="item_gestures_new_name">Pravidlo <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <string name="list_show_as">Zobrazit jako</string>
+    <string name="list_grid_columns_automatic">Automaticky</string>
 </resources>

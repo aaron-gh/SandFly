@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">Sıralama ölçütü</string>
+    <string name="directory_sort_name">Ad, A\'dan Z\'ye</string>
+    <string name="directory_sort_name_descending">Ad, Z\'den A\'ya</string>
+    <string name="directory_sort_added">En yeni eklenenler</string>
+    <string name="directory_sort_updated">Son güncellenenler</string>
+    <string name="directory_sort_rating">En yüksek puanlılar</string>
+    <string name="directory_sort_downloads">En çok indirilenler</string>
+    <string name="directory_category">Kategori</string>
+    <string name="directory_category_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> kategorisi</string>
+    <string name="directory_category_all">Tüm kategoriler</string>
+    <string name="directory_category_none">Kategori yok</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> öğe</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> öğe</item>
+    </plurals>
+    <string name="directory_category_value">Kategori: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">Kategori seç</string>
+    <string name="directory_no_categories">Kategori yok</string>
+    <string name="directory_error_category">Bu kategori bu öğe türü için kullanılamaz.</string>
+</resources>

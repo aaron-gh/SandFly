@@ -172,6 +172,17 @@ class ResumableDownloadTest {
   }
 
   @Test
+  fun aPartLeftByADroppedConnection_namesItsDownload() {
+    assertNull(ResumableDownload.storedIdentity(part))
+    drops.add(120_000)
+    assertThrows(IOException::class.java) { download().attempt(url, isApi = false) }
+    assertEquals(
+      ResumableDownload.identity(url, data.size.toLong()),
+      ResumableDownload.storedIdentity(part),
+    )
+  }
+
+  @Test
   fun aServerIgnoringTheRange_startsAgain() {
     drops.add(100_000)
     val download = download()

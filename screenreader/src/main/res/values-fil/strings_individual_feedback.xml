@@ -65,4 +65,7 @@
     <string name="individual_sound_screen_shown">Ipinapakita ang screen</string>
     <string name="individual_sound_full_charge">Puno na ang charge</string>
     <string name="individual_sound_emoji">Emoji</string>
+    <string name="individual_sound_unlock">Pag-unlock</string>
+    <string name="individual_vibration_braille_space_or_cursor">Braille keyboard: space o paglipat ng cursor</string>
+    <string name="individual_vibration_braille_delete">Braille keyboard: pag-delete ng character</string>
 </resources>

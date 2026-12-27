@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">ଏହି ଅନୁସାରେ ସଜାନ୍ତୁ</string>
+    <string name="directory_sort_name">ନାମ, A ରୁ Z</string>
+    <string name="directory_sort_name_descending">ନାମ, Z ରୁ A</string>
+    <string name="directory_sort_added">ନୂଆ ଯୋଗ ହୋଇଥିବା ପ୍ରଥମେ</string>
+    <string name="directory_sort_updated">ସମ୍ପ୍ରତି ଅପଡେଟ୍ ହୋଇଥିବା</string>
+    <string name="directory_sort_rating">ସର୍ବାଧିକ ରେଟିଂ</string>
+    <string name="directory_sort_downloads">ସର୍ବାଧିକ ଡାଉନଲୋଡ୍</string>
+    <string name="directory_category">ବର୍ଗ</string>
+    <string name="directory_category_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>ର ବର୍ଗ</string>
+    <string name="directory_category_all">ସମସ୍ତ ବର୍ଗ</string>
+    <string name="directory_category_none">କୌଣସି ବର୍ଗ ନାହିଁ</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g>ଟି ଆଇଟମ୍</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g>ଟି ଆଇଟମ୍</item>
+    </plurals>
+    <string name="directory_category_value">ବର୍ଗ: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">ବର୍ଗ ବାଛନ୍ତୁ</string>
+    <string name="directory_no_categories">କୌଣସି ବର୍ଗ ନାହିଁ</string>
+    <string name="directory_error_category">ଏହି ପ୍ରକାରର ଆଇଟମ୍ ପାଇଁ ଏହି ବର୍ଗ ଉପଲବ୍ଧ ନାହିଁ।</string>
+</resources>

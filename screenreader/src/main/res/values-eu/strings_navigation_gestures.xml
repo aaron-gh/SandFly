@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Hurrengo 5. mailako goiburua</string>
   <string name="shortcut_previous_heading_6">Aurreko 6. mailako goiburua</string>
   <string name="shortcut_next_heading_6">Hurrengo 6. mailako goiburua</string>
+    <string name="shortcut_text_start">Testuaren hasiera</string>
+    <string name="shortcut_text_end">Testuaren amaiera</string>
 </resources>

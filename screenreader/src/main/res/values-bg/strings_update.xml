@@ -20,4 +20,5 @@
     <string name="update_ready_title">Актуализацията на SandFly е изтеглена</string>
     <string name="update_ready_text">Докоснете за инсталиране.</string>
     <string name="update_download_failed">Актуализацията не можа да бъде изтеглена</string>
+    <string name="title_pref_auto_install_updates">Автоматично инсталиране на актуализации</string>
 </resources>

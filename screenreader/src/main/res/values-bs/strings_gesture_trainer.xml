@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Trljanja</string>
     <string name="gesture_trainer_try_gesture">Isprobaj pokret</string>
     <string name="gesture_trainer_advice_tap_hold">Prsti se podižu prerano pri posljednjem dodiru. Kraća vrijednost postavke <xliff:g id="setting">%1$s</xliff:g> dozvoljava kraće zadržavanje.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Prsti su dodirnuli obje polovine ekrana.</string>
+    <string name="gesture_trainer_group_hold_zones">Držanje u polovini ili četvrtini, zatim pokret</string>
+    <string name="gesture_trainer_zone_top_half">gornjoj polovini</string>
+    <string name="gesture_trainer_zone_bottom_half">donjoj polovini</string>
+    <string name="gesture_trainer_zone_left_half">lijevoj polovini</string>
+    <string name="gesture_trainer_zone_right_half">desnoj polovini</string>
+    <string name="gesture_trainer_zone_top_left_quarter">gornjoj lijevoj četvrtini</string>
+    <string name="gesture_trainer_zone_top_right_quarter">gornjoj desnoj četvrtini</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">donjoj lijevoj četvrtini</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">donjoj desnoj četvrtini</string>
+    <string name="gesture_trainer_how_hold_start">Držite jedan prst na ekranu, dalje od rubova, i ne pomjerajte ga. Nakon najmanje <xliff:g id="ms">%1$d</xliff:g> ms, dok je on i dalje na ekranu, izvedite ostatak pokreta drugim prstima.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Držite jedan prst u <xliff:g id="zone">%1$s</xliff:g> ekrana, dalje od rubova, i ne pomjerajte ga. Nakon najmanje <xliff:g id="ms">%2$d</xliff:g> ms, dok je on i dalje na ekranu, izvedite ostatak pokreta drugim prstima.</string>
+    <string name="gesture_trainer_how_hold_end">Držani prst podignite posljednji.</string>
+    <string name="gesture_trainer_how_hold_swipe">Prevucite <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="direction">%2$s</xliff:g> u ravnoj liniji najmanje <xliff:g id="mm">%3$d</xliff:g> mm, zatim podignite.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Prevucite <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="first">%2$s</xliff:g> oko 2 cm, zatim bez podizanja idite ravno nazad <xliff:g id="second">%3$s</xliff:g> oko 2 cm i podignite.</string>
+    <string name="gesture_trainer_how_hold_edge">Jednim prstom počnite najviše <xliff:g id="edge_width">%2$d</xliff:g> mm od <xliff:g id="edge">%1$s</xliff:g> i prevucite <xliff:g id="direction">%3$s</xliff:g> prema unutrašnjosti ekrana najmanje <xliff:g id="mm">%4$d</xliff:g> mm, zatim podignite.</string>
+    <string name="gesture_trainer_how_hold_along">Jednim prstom počnite najviše <xliff:g id="edge_width">%2$d</xliff:g> mm od <xliff:g id="edge">%1$s</xliff:g> i prevucite <xliff:g id="direction">%3$s</xliff:g> duž njega najmanje <xliff:g id="mm">%4$d</xliff:g> mm, zatim podignite.</string>
+    <string name="gesture_trainer_how_hold_corner">Dodirnite <xliff:g id="taps">%1$s</xliff:g> jednim prstom u <xliff:g id="corner">%2$s</xliff:g> uglu ekrana, najviše <xliff:g id="size">%3$d</xliff:g> mm od oba ruba, i brzo podignite.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Ostali prsti su dodirnuli ekran <xliff:g id="ms">%1$d</xliff:g> ms nakon držanog prsta, a držani prst mora prvo biti na ekranu najmanje <xliff:g id="limit">%2$d</xliff:g> ms.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Spustite prvi prst i sačekajte trenutak prije nego što ostali prsti dodirnu ekran.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Držani prst je podignut prije nego što su ostali prsti završili pokret.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Držite prvi prst na ekranu dok ostali prsti ne izvedu cijeli pokret i ne podignu se.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Prsti pored držanog: <xliff:g id="fingers">%1$d</xliff:g> umjesto <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Držani prst je bio u <xliff:g id="zone">%1$s</xliff:g>, a ova vježba ga drži u <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Stavite držani prst dobro unutar polovine ili četvrtine koju vježba navodi, dalje od sredine ekrana.</string>
+    <string name="gesture_trainer_measure_hold_first">držani prst na ekranu <xliff:g id="ms">%1$d</xliff:g> ms prije ostalih</string>
 </resources>

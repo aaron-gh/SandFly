@@ -179,15 +179,70 @@ object HoverlessWindows {
     }
     val x = startX.toInt()
     val y = startY.toInt()
-    val item = smallestSpeakingItemAt(root, x, y, focusable)
+    val underFinger = nodesUnder(root, x, y, focusable)
+    var item = smallestSpeakingItem(underFinger, focusable)
     if (item == null || item == focusable) {
-      LogUtils.d(TAG, "Hover entered a silent cover; no item drawn over it at %d, %d", x, y)
-      return null
+      item = pressableLayerUnder(underFinger, focusable)
+      if (item == null) {
+        LogUtils.d(TAG, "Hover entered a silent cover; no item drawn over it at %d, %d", x, y)
+        return null
+      }
+      LogUtils.d(
+        TAG,
+        "Hover entered a silent cover; the layer at %d, %d that can be long pressed is focused",
+        x,
+        y,
+      )
+    } else {
+      LogUtils.d(TAG, "Hover entered a silent cover; the item at %d, %d is focused", x, y)
     }
-    LogUtils.d(TAG, "Hover entered a silent cover; the item at %d, %d is focused", x, y)
     coverItem = item
     coverItemTimeMs = now
     return item
+  }
+
+  /**
+   * Returns the smallest of [underFinger] that can be clicked and long pressed and covers most of
+   * the window of [cover], which can't be long pressed, and that is not drawn under [cover] or is a
+   * silent layer of it in the same page of a pager, or null. Such a layer has nothing to speak
+   * either.
+   *
+   * On some TikTok videos the "Video" view of the page, which plays or pauses the video when
+   * clicked, has no label while the video plays, and a clickable frame with no label is drawn over
+   * it. A click on the frame doesn't pause the video.
+   */
+  private fun pressableLayerUnder(
+    underFinger: List<AccessibilityNodeInfoCompat>,
+    cover: AccessibilityNodeInfoCompat,
+  ): AccessibilityNodeInfoCompat? {
+    if (cover.isLongClickable) {
+      return null
+    }
+    val window = AccessibilityNodeInfoUtils.getWindow(cover) ?: return null
+    val windowBounds = Rect().also(window::getBoundsInScreen)
+    val coverPath = pathToRoot(cover)
+    val bounds = Rect()
+    var layer: AccessibilityNodeInfoCompat? = null
+    var layerArea = 0L
+    for (node in underFinger) {
+      node.getBoundsInScreen(bounds)
+      val area = bounds.width().toLong() * bounds.height()
+      // Of layers the same size, such as a page and the view that fills it, the one listed deeper
+      // in the tree, found later, is the one drawn on top.
+      if (layer != null && area > layerArea) {
+        break
+      }
+      if (
+        node.isClickable &&
+          node.isLongClickable &&
+          coversMostOf(bounds, windowBounds) &&
+          (!isDrawnUnder(node, coverPath) || isSilentLayerOf(node, coverPath))
+      ) {
+        layer = node
+        layerArea = area
+      }
+    }
+    return layer
   }
 
   /** Whether the next hover is the first of the touch, for [touchesEmptyPartOf]. */
@@ -510,7 +565,18 @@ object HoverlessWindows {
     x: Int,
     y: Int,
     cover: AccessibilityNodeInfoCompat? = null,
-  ): AccessibilityNodeInfoCompat? {
+  ): AccessibilityNodeInfoCompat? = smallestSpeakingItem(nodesUnder(root, x, y, cover), cover)
+
+  /**
+   * The visible nodes under [root] at [x], [y], other than [cover] and views that scroll, smallest
+   * first. A text field that scrolls counts.
+   */
+  private fun nodesUnder(
+    root: AccessibilityNodeInfoCompat,
+    x: Int,
+    y: Int,
+    cover: AccessibilityNodeInfoCompat?,
+  ): List<AccessibilityNodeInfoCompat> {
     val underFinger = ArrayList<Pair<AccessibilityNodeInfoCompat, Long>>()
     val bounds = Rect()
     val queue = ArrayDeque<AccessibilityNodeInfoCompat>()
@@ -536,9 +602,20 @@ object HoverlessWindows {
       }
     }
     underFinger.sortBy { it.second }
+    return underFinger.map { it.first }
+  }
+
+  /**
+   * The first of [underFinger] that would be focused, has something to speak and is not drawn
+   * under [cover], or is a silent layer of it, or null.
+   */
+  private fun smallestSpeakingItem(
+    underFinger: List<AccessibilityNodeInfoCompat>,
+    cover: AccessibilityNodeInfoCompat?,
+  ): AccessibilityNodeInfoCompat? {
     val coverPath = cover?.let(::pathToRoot)
     val cache = HashMap<AccessibilityNodeInfoCompat, Boolean>()
-    for ((node, _) in underFinger) {
+    for (node in underFinger) {
       if (
         AccessibilityNodeInfoUtils.shouldFocusNode(node, cache) &&
           AccessibilityNodeInfoUtils.isSpeakingNode(node, cache) &&

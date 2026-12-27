@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">ಏನೂ ಇಲ್ಲ</string>
     <string name="value_locked_touch_sound">ಧ್ವನಿ</string>
     <string name="value_locked_touch_vibration">ವೈಬ್ರೇಷನ್</string>
+    <string name="value_lock_touch_proximity_in_call">ಕರೆಯ ಸಮಯದಲ್ಲಿ ಸಾಮೀಪ್ಯ ಸೆನ್ಸರ್ ಮುಚ್ಚಿರುವಾಗ</string>
 </resources>

@@ -187,4 +187,5 @@
     <string name="script_permission_files">साझा भण्डारणमा रहेका फाइलहरू पढ्ने, परिवर्तन गर्ने र मेट्ने</string>
     <string name="script_files_access">यो स्क्रिप्टलाई SandFly का लागि “सबै फाइलहरूको पहुँच” चाहिन्छ।</string>
     <string name="script_files_access_java">Java कोड चलाउने स्क्रिप्टहरूले पनि यो पहुँच पाउँछन्: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">गुणहरू</string>
 </resources>

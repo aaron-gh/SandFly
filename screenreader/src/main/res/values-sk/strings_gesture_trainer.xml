@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Rýchle prejdenia tam a späť</string>
     <string name="gesture_trainer_try_gesture">Vyskúšať gesto</string>
     <string name="gesture_trainer_advice_tap_hold">Prsty sa pri poslednom klepnutí zdvíhajú príliš skoro. Kratšia hodnota <xliff:g id="setting">%1$s</xliff:g> umožní kratšie pridržanie.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Prsty klepli v oboch polovicách obrazovky.</string>
+    <string name="gesture_trainer_group_hold_zones">Pridržanie v polovici alebo štvrtine, potom gesto</string>
+    <string name="gesture_trainer_zone_top_half">hornej polovici</string>
+    <string name="gesture_trainer_zone_bottom_half">spodnej polovici</string>
+    <string name="gesture_trainer_zone_left_half">ľavej polovici</string>
+    <string name="gesture_trainer_zone_right_half">pravej polovici</string>
+    <string name="gesture_trainer_zone_top_left_quarter">ľavej hornej štvrtine</string>
+    <string name="gesture_trainer_zone_top_right_quarter">pravej hornej štvrtine</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">ľavej dolnej štvrtine</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">pravej dolnej štvrtine</string>
+    <string name="gesture_trainer_how_hold_start">Pridržte jeden prst na obrazovke, ďalej od okrajov, a nehýbte ním. Najskôr po <xliff:g id="ms">%1$d</xliff:g> ms, kým zostáva položený, urobte zvyšok gesta ďalšími prstami.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Pridržte jeden prst v <xliff:g id="zone">%1$s</xliff:g> obrazovky, ďalej od okrajov, a nehýbte ním. Najskôr po <xliff:g id="ms">%2$d</xliff:g> ms, kým zostáva položený, urobte zvyšok gesta ďalšími prstami.</string>
+    <string name="gesture_trainer_how_hold_end">Pridržaný prst zdvihnite ako posledný.</string>
+    <string name="gesture_trainer_how_hold_swipe">Potiahnite <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="direction">%2$s</xliff:g> v priamej línii aspoň <xliff:g id="mm">%3$d</xliff:g> mm a potom zdvihnite.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Potiahnite <xliff:g id="fingers">%1$s</xliff:g> <xliff:g id="first">%2$s</xliff:g> asi 2 cm, potom bez zdvihnutia choďte priamo späť <xliff:g id="second">%3$s</xliff:g> asi 2 cm a zdvihnite.</string>
+    <string name="gesture_trainer_how_hold_edge">Jedným prstom začnite najviac <xliff:g id="edge_width">%2$d</xliff:g> mm od <xliff:g id="edge">%1$s</xliff:g> a potiahnite <xliff:g id="direction">%3$s</xliff:g> do obrazovky aspoň <xliff:g id="mm">%4$d</xliff:g> mm, potom zdvihnite.</string>
+    <string name="gesture_trainer_how_hold_along">Jedným prstom začnite najviac <xliff:g id="edge_width">%2$d</xliff:g> mm od <xliff:g id="edge">%1$s</xliff:g> a potiahnite <xliff:g id="direction">%3$s</xliff:g> pozdĺž neho aspoň <xliff:g id="mm">%4$d</xliff:g> mm, potom zdvihnite.</string>
+    <string name="gesture_trainer_how_hold_corner">Klepnite <xliff:g id="taps">%1$s</xliff:g> jedným prstom do <xliff:g id="corner">%2$s</xliff:g> rohu obrazovky, najviac <xliff:g id="size">%3$d</xliff:g> mm od oboch okrajov, a rýchlo zdvihnite.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Ostatné prsty sa dotkli <xliff:g id="ms">%1$d</xliff:g> ms po pridržanom prste a pridržaný prst musí byť najprv položený aspoň <xliff:g id="limit">%2$d</xliff:g> ms.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Položte prvý prst a chvíľu počkajte, než sa ostatné prsty dotknú obrazovky.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Pridržaný prst sa zdvihol skôr, ako ostatné prsty dokončili gesto.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Nechajte prvý prst na obrazovke, kým ostatné prsty neurobia celé gesto a nezdvihnú sa.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Prsty okrem pridržaného: <xliff:g id="fingers">%1$d</xliff:g> namiesto <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Pridržaný prst bol v <xliff:g id="zone">%1$s</xliff:g> a toto cvičenie ho pridržiava v <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Položte pridržaný prst dobre dovnútra polovice alebo štvrtiny, ktorú cvičenie uvádza, ďalej od stredu obrazovky.</string>
+    <string name="gesture_trainer_measure_hold_first">pridržaný prst položený <xliff:g id="ms">%1$d</xliff:g> ms pred ostatnými</string>
 </resources>
