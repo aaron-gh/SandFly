@@ -86,6 +86,9 @@ class BrowseBuffer(
   /** Whether [node] is one of the items itself, not only inside one. */
   fun isItem(node: AccessibilityNodeInfoCompat): Boolean = indexes.containsKey(node)
 
+  /** The index of the item that is [node] itself, or -1, without reading any node. */
+  fun itemIndex(node: AccessibilityNodeInfoCompat): Int = indexes[node] ?: -1
+
   /** The nodes that hold items, below and including [root]. */
   private val holders: Set<AccessibilityNodeInfoCompat> by lazy {
     HashSet<AccessibilityNodeInfoCompat>().apply {

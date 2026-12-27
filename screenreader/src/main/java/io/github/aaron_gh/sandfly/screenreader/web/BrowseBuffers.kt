@@ -125,7 +125,78 @@ object BrowseBuffers {
   @JvmStatic
   fun noteFocused(node: AccessibilityNodeInfoCompat?) {
     focusedItem = node
+    if (node != null) notePlace(node)
     GeckoScroll.cancel()
+  }
+
+  /**
+   * Where browse mode's focused item was on its page, by its index, text and role: a page that
+   * replaces its nodes, as a long list does while it loads, is read again with new nodes, in which
+   * the item is found again by these.
+   */
+  private class Place(val root: AccessibilityNodeInfoCompat, val index: Int, val text: String, val role: String?)
+
+  private var lastPlace: Place? = null
+
+  private fun notePlace(node: AccessibilityNodeInfoCompat) {
+    val buffer = buffers[node.windowId] ?: return
+    val index = buffer.itemIndex(node)
+    if (index < 0) return
+    lastPlace = Place(buffer.root, index, buffer.items[index].text, BrowseRoles.of(node))
+  }
+
+  /** [placeIn]'s answer when the place is known but not read yet in a buffer read only in part. */
+  const val PLACE_NOT_READ_YET = -2
+
+  /**
+   * The index in [buffer] of the item browse mode was on when its node isn't in [buffer], as after
+   * the page replaced its nodes: the item with the same text and role nearest to where it was, or,
+   * with [settled] (no more of the page to come), the item at its old index. [PLACE_NOT_READ_YET]
+   * if [buffer] is in part and has no such item yet, or -1 with no place on this page.
+   */
+  @JvmStatic
+  fun placeIn(buffer: BrowseBuffer, settled: Boolean): Int {
+    val place = lastPlace ?: return -1
+    if (place.root != buffer.root || buffer.size == 0) return -1
+    if (place.text.isNotBlank()) {
+      var best = -1
+      var bestDistance = Int.MAX_VALUE
+      for (i in buffer.scope) {
+        val item = buffer.items[i]
+        if (item.text != place.text || BrowseRoles.of(item.node) != place.role) continue
+        val distance = kotlin.math.abs(i - place.index)
+        if (distance < bestDistance) {
+          best = i
+          bestDistance = distance
+        }
+      }
+      if (best >= 0) return best
+    }
+    if (!settled) return PLACE_NOT_READ_YET
+    return place.index.coerceIn(buffer.scope.first, buffer.scope.last)
+  }
+
+  /**
+   * The buffer of the page that browse mode's place is on, in window [windowId], for when its item's
+   * node is gone; null if the place is on no page there.
+   */
+  @JvmStatic
+  fun bufferOfPlace(windowId: Int): BrowseBuffer? {
+    val buffer = buffers[windowId] ?: return null
+    return if (lastPlace?.root == buffer.root && buffer.size > 0) buffer else null
+  }
+
+  /**
+   * Marks the page in window [windowId] as changed, as when an item that a move goes to is gone,
+   * and has it read again off the main thread at once, rather than after the wait that gathers a
+   * burst of changes into one read.
+   */
+  @JvmStatic
+  fun markPageChanged(windowId: Int) {
+    if (windowId !in buffers) return
+    stale.add(windowId)
+    changes[windowId] = (changes[windowId] ?: 0) + 1
+    if (reading.add(windowId)) mainHandler.post { startRead(windowId) }
   }
 
   /**
@@ -147,6 +218,7 @@ object BrowseBuffers {
     if (node == buffer.root) return
     val item = itemFor(node)
     focusedItem = if (buffer.indexOf(item) >= 0) item else null
+    focusedItem?.let(::notePlace)
     // Gecko shows no item that gets focus: its page scrolls to it, as for a list's or a place
     // marker's item. A touched item is on screen already.
     if (!byTouch && BrowseRoles.isGecko(node)) GeckoScroll.show(node, buffer.root)
@@ -434,7 +506,11 @@ object BrowseBuffers {
   @JvmStatic
   fun pivotFor(focused: AccessibilityNodeInfoCompat, buffer: BrowseBuffer): AccessibilityNodeInfoCompat {
     val item = focusedItem ?: return focused
-    return if (buffer.indexOf(item) >= 0) item else focused
+    if (buffer.indexOf(item) >= 0) return item
+    // The page drew the item again as a new node, and accessibility focus is left on the page or
+    // on no item of it: the move finds the item again by its place.
+    val placeHere = lastPlace?.root == buffer.root && item.windowId == buffer.root.windowId
+    return if (placeHere && (focused == buffer.root || buffer.indexOf(focused) < 0)) item else focused
   }
 
   /**
@@ -792,7 +868,10 @@ object BrowseBuffers {
   private fun onReadProgress(windowId: Int, page: AccessibilityNodeInfoCompat, items: List<BrowseItem>) {
     if (pendingWindow != windowId || pendingMoves.isEmpty()) return
     val current = buffers[windowId] ?: return
-    if (current.complete || current.root != page || items.size <= current.size) return
+    if (current.root != page) return
+    // A whole buffer that the page changed under, as when a move's item is gone, gives way to the
+    // new read's items as they come; a buffer in part, to more of them.
+    if (if (current.complete) windowId !in stale else items.size <= current.size) return
     buffers[windowId] = BrowseBuffer(page, items, complete = false)
     runPendingMoves(windowId, lastChance = false)
   }
@@ -883,6 +962,7 @@ object BrowseBuffers {
     readTimes.clear()
     visitedTargets.clear()
     focusEventsDue.clear()
+    lastPlace = null
     pendingMoves.clear()
     pendingWindow = -1
     mainHandler.removeCallbacksAndMessages(null)
