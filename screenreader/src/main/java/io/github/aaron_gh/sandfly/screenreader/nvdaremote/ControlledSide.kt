@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.nvdaremote
 
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.os.SystemClock
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
 import androidx.annotation.MainThread
@@ -33,8 +34,9 @@ import io.github.aaron_gh.sandfly.utils.output.SpeechController
  * as keys of a keyboard on this phone, and those SandFly doesn't take go to the focused input. What
  * SandFly speaks goes to NVDA, which speaks it.
  *
- * Keys run whatever the active keymap maps, exactly as a keyboard attached to this phone would;
- * NVDA Remote keeps no command policy of its own. Scripts don't get the keys.
+ * Commands that run from those keys, or within [REMOTE_WINDOW_MS] of one before anyone uses this
+ * phone, such as from a menu item activated with Enter, are limited to [RemoteCommandPolicy]'s.
+ * Scripts don't get the keys.
  */
 @MainThread
 internal class ControlledSide(
@@ -42,8 +44,11 @@ internal class ControlledSide(
   private val send: (line: String, droppable: Boolean) -> Unit,
   private val say: (Int) -> Unit,
 ) : RemoteSide {
+  private val policy = RemoteCommandPolicy(service)
   private val keys = RemoteKeyState()
   private val input = RemoteKeyInput(service)
+  private var lastRemoteKey = 0L
+  private var lastLocalInput = 0L
 
   private val mirror =
     object : OutputMirror.Listener {
@@ -59,17 +64,28 @@ internal class ControlledSide(
       }
     }
 
-  /** Claims the key hook for this session so another remote feature's takeover is noticed; takes no key. */
-  private val keyWatcher: (KeyEvent) -> Boolean = { false }
+  /** Notes keys of this phone's own keyboards; takes none. */
+  private val keyWatcher: (KeyEvent) -> Boolean = {
+    if (!RemoteInput.isDispatching) lastLocalInput = SystemClock.uptimeMillis()
+    false
+  }
 
-  /** Claims the event hook for this session so another remote feature's takeover is noticed. */
-  private val touchWatcher: (AccessibilityEvent) -> Unit = {}
+  /** Notes touches of this phone's screen. */
+  private val touchWatcher: (AccessibilityEvent) -> Unit = {
+    if (it.eventType == AccessibilityEvent.TYPE_TOUCH_INTERACTION_START) {
+      lastLocalInput = SystemClock.uptimeMillis()
+    }
+  }
 
-  /**
-   * Claims the command hook for this session so a takeover is noticed, but refuses nothing: NVDA
-   * Remote runs whatever the active keymap maps, exactly as a keyboard on this phone would.
-   */
-  private val commandGuard: (String) -> Boolean = { false }
+  /** Refuses the commands that NVDA may not run. */
+  private val commandGuard: (String) -> Boolean = { value ->
+    val refused = isFromRemote() && !policy.allows(value)
+    if (refused) {
+      LogUtils.i(TAG, "Refused from NVDA Remote: %s", value)
+      say(R.string.nvda_remote_command_refused)
+    }
+    refused
+  }
 
   override val hooks: List<Any> = listOf(mirror, keyWatcher, touchWatcher, commandGuard)
 
@@ -98,6 +114,7 @@ internal class ControlledSide(
   }
 
   private fun onKey(message: NvdaProtocol.Message.Key) {
+    lastRemoteKey = SystemClock.uptimeMillis()
     dispatch(keys.translate(message))
   }
 
@@ -118,6 +135,11 @@ internal class ControlledSide(
     }
   }
 
+  private fun isFromRemote(): Boolean =
+    RemoteInput.isDispatching ||
+      (lastRemoteKey > lastLocalInput &&
+        SystemClock.uptimeMillis() - lastRemoteKey < REMOTE_WINDOW_MS)
+
   private fun setClipboard(text: String) {
     val clipboard = service.getSystemService(ClipboardManager::class.java) ?: return
     try {
@@ -130,6 +152,8 @@ internal class ControlledSide(
 
   private companion object {
     const val TAG = "NvdaRemoteControlled"
+    /** How long after a key from NVDA a command still counts as NVDA's. */
+    const val REMOTE_WINDOW_MS = 2_000L
   }
 }
 
