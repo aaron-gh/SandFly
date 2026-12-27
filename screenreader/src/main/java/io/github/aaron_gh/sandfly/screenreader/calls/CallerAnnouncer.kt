@@ -102,6 +102,23 @@ constructor(
   private var countReachedFor: CharSequence? = null
   private var countReachedAt = 0L
 
+  /** A call notification from the notification listener that was not an incoming call. */
+  private class NotIncoming(
+    val packageName: CharSequence?,
+    val notification: Notification,
+    val dnd: Boolean,
+    val allowedDuringDnd: Boolean,
+    val at: Long,
+  )
+
+  /**
+   * The last call notification from the listener that was not an incoming call, posted while no
+   * call rang or was in progress, until the call state changes. Some phone apps, such as OnePlus's,
+   * post the notification of an incoming call just before the call state turns ringing; it is
+   * handled again if the call state turns ringing within [LATE_RINGING_MS].
+   */
+  private var notIncoming: NotIncoming? = null
+
   private val repeat =
     object : Runnable {
       override fun run() {
@@ -265,7 +282,25 @@ constructor(
     if (notification.category != Notification.CATEGORY_CALL) return false
     val incoming = isIncomingCall(packageName, notification)
     logCallNotification(packageName, notification, incoming)
-    if (!incoming) return false
+    if (!incoming) {
+      notIncoming =
+        if (callState.asInt == TelephonyManager.CALL_STATE_IDLE) {
+          NotIncoming(packageName, notification, dnd, allowedDuringDnd, clock())
+        } else null
+      return false
+    }
+    notIncoming = null
+    return announceFromListener(packageName, notification, dnd, allowedDuringDnd)
+  }
+
+  /** Announces the incoming call [notification] from the notification listener, as allowed. */
+  @MainThread
+  private fun announceFromListener(
+    packageName: CharSequence?,
+    notification: Notification,
+    dnd: Boolean,
+    allowedDuringDnd: Boolean,
+  ): Boolean {
     onIncomingCall(notification)
     if (dnd && !allowedDuringDnd) {
       noteNotAnnounced(NOT_ANNOUNCED_DND)
@@ -324,7 +359,25 @@ constructor(
 
   override fun onCallStateChanged(oldState: Int, newState: Int) {
     ReportNotes.calls.add("Call state $oldState to $newState, audio mode ${audioMode.asInt}")
-    if (newState == TelephonyManager.CALL_STATE_RINGING) return
+    val late = notIncoming
+    notIncoming = null
+    if (newState == TelephonyManager.CALL_STATE_RINGING) {
+      if (
+        late != null &&
+          oldState == TelephonyManager.CALL_STATE_IDLE &&
+          clock() - late.at <= LATE_RINGING_MS
+      ) {
+        ReportNotes.calls.add(
+          "Call notification of ${late.packageName} taken as incoming: call state turned ringing"
+        )
+        val announced =
+          announceFromListener(late.packageName, late.notification, late.dnd, late.allowedDuringDnd)
+        if (announced) {
+          late.packageName?.let { NotificationReader.noteCall(it.toString(), late.notification) }
+        }
+      }
+      return
+    }
     // Answered, declined or ended.
     stopRepeats()
     countReached = false
@@ -337,6 +390,7 @@ constructor(
     stopRepeats()
     countReached = false
     lastCaller = null
+    notIncoming = null
   }
 
   private fun stopRepeats() {
@@ -357,6 +411,11 @@ constructor(
     const val MAX_REPEAT_MS = 180_000L
     /** How long the caller of a call notification is kept for Say caller without the shade. */
     const val RECENT_MS = 60_000L
+    /**
+     * How long after a call notification that was not an incoming call the call state may turn
+     * ringing for it to be taken as the incoming call's.
+     */
+    const val LATE_RINGING_MS = 2_000L
 
     /** Why the caller isn't announced, for [noteNotAnnounced]. */
     const val NOT_ANNOUNCED_DND = "Do Not Disturb"

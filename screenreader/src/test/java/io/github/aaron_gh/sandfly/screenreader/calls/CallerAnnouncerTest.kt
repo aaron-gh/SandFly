@@ -579,6 +579,114 @@ class CallerAnnouncerTest {
     )
   }
 
+  private fun plainCallNotification(caller: String) =
+    Notification.Builder(context, "calls")
+      .setCategory(Notification.CATEGORY_CALL)
+      .setContentTitle(caller)
+      .setContentText("Incoming call")
+      .build()
+
+  @Test
+  fun listenerCall_postedJustBeforeTheCallStateRings_isAnnouncedWhenItRings() {
+    setMode("twice")
+    val firstSpoken = mutableListOf<String>()
+    val lateAnnouncer =
+      CallerAnnouncer(
+        context = context,
+        speak = { spoken += it.toString() },
+        callState = IntSupplier { callState },
+        isSpeaking = BooleanSupplier { speaking },
+        audioMode = IntSupplier { audioMode },
+        callerInShade = { inShade },
+        listenerConnected = BooleanSupplier { true },
+        speakFirst = { firstSpoken += it.toString() },
+      )
+    try {
+      // OnePlus's phone app posts the call's notification before the call state turns ringing.
+      assertFalse(
+        lateAnnouncer.onCallNotificationFromListener(
+          "com.android.incallui",
+          plainCallNotification("Sam"),
+          dnd = false,
+          allowedDuringDnd = true,
+        )
+      )
+      assertEquals(0, firstSpoken.size)
+      idle(300)
+      callState = CALL_STATE_RINGING
+      lateAnnouncer.onCallStateChanged(CALL_STATE_IDLE, CALL_STATE_RINGING)
+      assertEquals(1, firstSpoken.size)
+      assertTrue(firstSpoken[0].contains("Sam"))
+      assertTrue(lateAnnouncer.sayCallerText().toString().contains("Sam"))
+      idle(CallerAnnouncer.REPEAT_MS)
+      assertEquals(1, spoken.size)
+      assertTrue(spoken[0].contains("Sam"))
+    } finally {
+      lateAnnouncer.shutdown()
+    }
+  }
+
+  @Test
+  fun listenerCall_notIncoming_isLeftAloneWhenTheCallStateRingsLateOrDuringACall() {
+    val firstSpoken = mutableListOf<String>()
+    val lateAnnouncer =
+      CallerAnnouncer(
+        context = context,
+        speak = { spoken += it.toString() },
+        callState = IntSupplier { callState },
+        isSpeaking = BooleanSupplier { speaking },
+        audioMode = IntSupplier { audioMode },
+        callerInShade = { inShade },
+        listenerConnected = BooleanSupplier { true },
+        speakFirst = { firstSpoken += it.toString() },
+      )
+    try {
+      lateAnnouncer.onCallNotificationFromListener(
+        "com.android.incallui",
+        plainCallNotification("Sam"),
+        dnd = false,
+        allowedDuringDnd = true,
+      )
+      idle(CallerAnnouncer.LATE_RINGING_MS + 1)
+      callState = CALL_STATE_RINGING
+      lateAnnouncer.onCallStateChanged(CALL_STATE_IDLE, CALL_STATE_RINGING)
+      assertEquals(0, firstSpoken.size)
+
+      // A call in progress: its notification isn't taken for a call that rings while it goes on.
+      callState = CALL_STATE_OFFHOOK
+      lateAnnouncer.onCallStateChanged(CALL_STATE_RINGING, CALL_STATE_OFFHOOK)
+      lateAnnouncer.onCallNotificationFromListener(
+        "com.android.incallui",
+        Notification.Builder(context, "calls")
+          .setCategory(Notification.CATEGORY_CALL)
+          .setContentTitle("Alex")
+          .setOngoing(true)
+          .build(),
+        dnd = false,
+        allowedDuringDnd = true,
+      )
+      callState = CALL_STATE_RINGING
+      lateAnnouncer.onCallStateChanged(CALL_STATE_OFFHOOK, CALL_STATE_RINGING)
+      assertEquals(0, firstSpoken.size)
+
+      // Do Not Disturb as it was when the notification was posted.
+      callState = CALL_STATE_IDLE
+      lateAnnouncer.onCallStateChanged(CALL_STATE_RINGING, CALL_STATE_IDLE)
+      lateAnnouncer.onCallNotificationFromListener(
+        "com.android.incallui",
+        plainCallNotification("Kim"),
+        dnd = true,
+        allowedDuringDnd = false,
+      )
+      callState = CALL_STATE_RINGING
+      lateAnnouncer.onCallStateChanged(CALL_STATE_IDLE, CALL_STATE_RINGING)
+      assertEquals(0, firstSpoken.size)
+      assertTrue(lateAnnouncer.sayCallerText().toString().contains("Kim"))
+    } finally {
+      lateAnnouncer.shutdown()
+    }
+  }
+
   @Test
   fun listenerCall_isNotedInTheCallLog_withTheVolumeUsed_andNoCaller() {
     ReportNotes.calls.clear()
