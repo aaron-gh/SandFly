@@ -4712,12 +4712,33 @@ public class FocusProcessorForLogicalNavigation {
       }
       return;
     }
+    webShowCheck.removeCallbacksAndMessages(null);
     if (!WebInterfaceUtils.isOutsideWebViewport(target)) {
       return;
     }
-    boolean shown = showOnScreen(target, eventId);
-    LogUtils.i(TAG, "Web item outside the viewport, shown on screen: %s", shown);
+    // Chromium scrolls an item that gets accessibility focus into view itself, once no hover is in
+    // progress. Asking it too held up each move for the page's answer: only an item it leaves
+    // outside the viewport is shown here.
+    webShowCheck.postDelayed(
+        () -> {
+          if (!target.equals(BrowseBuffers.getFocusedItem()) || !target.refresh()) {
+            return;
+          }
+          if (!WebInterfaceUtils.isOutsideWebViewport(target)) {
+            LogUtils.d(TAG, "Web item shown by the page");
+            return;
+          }
+          boolean shown = showOnScreen(target, eventId);
+          LogUtils.i(TAG, "Web item left outside the viewport, shown on screen: %s", shown);
+        },
+        WEB_SHOW_CHECK_MS);
   }
+
+  /** Checks that the page showed the web item a move focused, after it had time to. */
+  private final Handler webShowCheck = new Handler(Looper.getMainLooper());
+
+  /** How long after a move the page has to show the item before SandFly asks it to. */
+  private static final long WEB_SHOW_CHECK_MS = 300;
 
   /** Finds the node next to the WebView that holds {@code webPivot}, in the window's order. */
   private NavigationResult findTargetOutsideWebView(
