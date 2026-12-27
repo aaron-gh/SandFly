@@ -54,6 +54,14 @@
   <string name="value_pager_page">ପୃଷ୍ଠା</string>
   <string name="value_progress_bar">ପ୍ରୋଗ୍ରେସ୍‌ ବାର୍‌</string>
   <string name="value_webview">ୱେବ୍‌ଭ୍ୟୁ</string>
+  <string name="value_main_content">ମୁଖ୍ୟ ଅଂଶ</string>
+  <string name="value_navigation">ନାଭିଗେସନ</string>
+  <string name="value_search">ସନ୍ଧାନ</string>
+  <string name="value_form">ଫର୍ମ</string>
+  <string name="value_banner">ବ୍ୟାନର</string>
+  <string name="value_content_information">ବିଷୟବସ୍ତୁ ସୂଚନା</string>
+  <string name="value_complementary">ପରିପୂରକ ବିଷୟବସ୍ତୁ</string>
+  <string name="value_article">ଲେଖା</string>
   <string name="value_password">ପାସୱାର୍ଡ</string>
   <string name="value_sliding_drawer_opened">ସ୍ଲାଇଡିଙ୍ଗ ଡ୍ରୟର୍‌ ଖୋଲାଗଲା</string>
   <string name="value_options_menu_open">ବିକଳ୍ପଗୁଡ଼ିକ</string>

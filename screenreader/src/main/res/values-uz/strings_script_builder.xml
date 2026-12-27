@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Buyruq qoʻshish</string>
     <string name="script_builder_triggers">Triggerlar</string>
     <string name="script_builder_add_trigger">Trigger qoʻshish</string>
+    <string name="script_builder_steps">Qadamlar</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d qadam</item>
         <item quantity="other">%1$d qadam</item>

@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Dodaj ukaz</string>
     <string name="script_builder_triggers">Sprožilci</string>
     <string name="script_builder_add_trigger">Dodaj sprožilec</string>
+    <string name="script_builder_steps">Koraki</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d korak</item>
         <item quantity="two">%1$d koraka</item>

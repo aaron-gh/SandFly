@@ -54,6 +54,14 @@
   <string name="value_pager_page">Síða</string>
   <string name="value_progress_bar">Framvindustika</string>
   <string name="value_webview">Vefyfirlit</string>
+  <string name="value_main_content">Meginefni</string>
+  <string name="value_navigation">Leiðsögn</string>
+  <string name="value_search">Leit</string>
+  <string name="value_form">Eyðublað</string>
+  <string name="value_banner">Borði</string>
+  <string name="value_content_information">Upplýsingar um efni</string>
+  <string name="value_complementary">Viðbótarefni</string>
+  <string name="value_article">Grein</string>
   <string name="value_password">aðgangsorð</string>
   <string name="value_sliding_drawer_opened">Renniskúffa opnuð</string>
   <string name="value_options_menu_open">Valkostir</string>

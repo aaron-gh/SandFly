@@ -54,6 +54,14 @@
   <string name="value_pager_page">Бет</string>
   <string name="value_progress_bar">Орындалу жолағы</string>
   <string name="value_webview">Веб көрінісі</string>
+  <string name="value_main_content">Негізгі мазмұн</string>
+  <string name="value_navigation">Навигация</string>
+  <string name="value_search">Іздеу</string>
+  <string name="value_form">Пішін</string>
+  <string name="value_banner">Баннер</string>
+  <string name="value_content_information">Мазмұн туралы ақпарат</string>
+  <string name="value_complementary">Қосымша мазмұн</string>
+  <string name="value_article">Мақала</string>
   <string name="value_password">құпия сөз</string>
   <string name="value_sliding_drawer_opened">Сырғитын тартпа ашылды</string>
   <string name="value_options_menu_open">Опциялар</string>

@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">ନିର୍ଦ୍ଦେଶ ଯୋଡନ୍ତୁ</string>
     <string name="script_builder_triggers">ଟ୍ରିଗର</string>
     <string name="script_builder_add_trigger">ଟ୍ରିଗର ଯୋଡନ୍ତୁ</string>
+    <string name="script_builder_steps">ଧାପଗୁଡ଼ିକ</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d ଧାପ</item>
         <item quantity="other">%1$d ଧାପ</item>

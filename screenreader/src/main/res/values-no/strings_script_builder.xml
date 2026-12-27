@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Legg til kommando</string>
     <string name="script_builder_triggers">Utløsere</string>
     <string name="script_builder_add_trigger">Legg til utløser</string>
+    <string name="script_builder_steps">Trinn</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d trinn</item>
         <item quantity="other">%1$d trinn</item>

@@ -54,6 +54,14 @@
   <string name="value_pager_page">Bladsy</string>
   <string name="value_progress_bar">Vorderingsbalk</string>
   <string name="value_webview">Webaansig</string>
+  <string name="value_main_content">Hoofinhoud</string>
+  <string name="value_navigation">Navigasie</string>
+  <string name="value_search">Soek</string>
+  <string name="value_form">Vorm</string>
+  <string name="value_banner">Banier</string>
+  <string name="value_content_information">Inhoudinligting</string>
+  <string name="value_complementary">Aanvullende inhoud</string>
+  <string name="value_article">Artikel</string>
   <string name="value_password">wagwoord</string>
   <string name="value_sliding_drawer_opened">Glylaai is oopgemaak</string>
   <string name="value_options_menu_open">Opsies</string>

@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">ਕਮਾਂਡ ਸ਼ਾਮਲ ਕਰੋ</string>
     <string name="script_builder_triggers">ਟ੍ਰਿਗਰ</string>
     <string name="script_builder_add_trigger">ਟ੍ਰਿਗਰ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="script_builder_steps">ਕਦਮ</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d ਕਦਮ</item>
         <item quantity="other">%1$d ਕਦਮ</item>

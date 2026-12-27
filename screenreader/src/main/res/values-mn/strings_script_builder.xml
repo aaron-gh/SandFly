@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Тушаал нэмэх</string>
     <string name="script_builder_triggers">Өдөөгчүүд</string>
     <string name="script_builder_add_trigger">Өдөөгч нэмэх</string>
+    <string name="script_builder_steps">Алхмууд</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d алхам</item>
         <item quantity="other">%1$d алхам</item>

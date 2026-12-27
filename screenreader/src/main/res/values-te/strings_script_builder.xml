@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">ఆదేశాన్ని జోడించండి</string>
     <string name="script_builder_triggers">ట్రిగ్గర్‌లు</string>
     <string name="script_builder_add_trigger">ట్రిగ్గర్‌ను జోడించండి</string>
+    <string name="script_builder_steps">దశలు</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d దశ</item>
         <item quantity="other">%1$d దశలు</item>

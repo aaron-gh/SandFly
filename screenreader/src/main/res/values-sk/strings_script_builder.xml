@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Pridať príkaz</string>
     <string name="script_builder_triggers">Spúšťače</string>
     <string name="script_builder_add_trigger">Pridať spúšťač</string>
+    <string name="script_builder_steps">Kroky</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d krok</item>
         <item quantity="few">%1$d kroky</item>

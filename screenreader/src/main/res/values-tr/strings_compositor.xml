@@ -54,6 +54,14 @@
   <string name="value_pager_page">Sayfa</string>
   <string name="value_progress_bar">İlerleme çubuğu</string>
   <string name="value_webview">Web görünümü</string>
+  <string name="value_main_content">Ana içerik</string>
+  <string name="value_navigation">Gezinme</string>
+  <string name="value_search">Arama</string>
+  <string name="value_form">Form</string>
+  <string name="value_banner">Banner</string>
+  <string name="value_content_information">İçerik bilgisi</string>
+  <string name="value_complementary">Tamamlayıcı içerik</string>
+  <string name="value_article">Makale</string>
   <string name="value_password">şifre</string>
   <string name="value_sliding_drawer_opened">Kayan çekmece açıldı</string>
   <string name="value_options_menu_open">Seçenekler</string>

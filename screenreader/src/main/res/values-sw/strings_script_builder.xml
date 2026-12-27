@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Ongeza amri</string>
     <string name="script_builder_triggers">Vichochezi</string>
     <string name="script_builder_add_trigger">Ongeza kichochezi</string>
+    <string name="script_builder_steps">Hatua</string>
     <plurals name="script_builder_steps">
         <item quantity="one">Hatua %1$d</item>
         <item quantity="other">Hatua %1$d</item>

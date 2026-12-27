@@ -54,6 +54,14 @@
   <string name="value_pager_page">पेज</string>
   <string name="value_progress_bar">प्रगती बार</string>
   <string name="value_webview">वेबदृश्य</string>
+  <string name="value_main_content">मुख्य भाग</string>
+  <string name="value_navigation">नेव्हिगेशन</string>
+  <string name="value_search">शोध</string>
+  <string name="value_form">फॉर्म</string>
+  <string name="value_banner">बॅनर</string>
+  <string name="value_content_information">आशयाची माहिती</string>
+  <string name="value_complementary">पूरक आशय</string>
+  <string name="value_article">लेख</string>
   <string name="value_password">पासवर्ड</string>
   <string name="value_sliding_drawer_opened">स्लाइड करण्याचे ड्रॉवर उघडले</string>
   <string name="value_options_menu_open">पर्याय</string>

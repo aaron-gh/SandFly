@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">コマンドを追加</string>
     <string name="script_builder_triggers">トリガー</string>
     <string name="script_builder_add_trigger">トリガーを追加</string>
+    <string name="script_builder_steps">ステップ</string>
     <plurals name="script_builder_steps">
         <item quantity="other">%1$d ステップ</item>
     </plurals>

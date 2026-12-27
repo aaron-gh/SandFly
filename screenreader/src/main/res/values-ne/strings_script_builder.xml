@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">आदेश थप्नुहोस्</string>
     <string name="script_builder_triggers">ट्रिगरहरू</string>
     <string name="script_builder_add_trigger">ट्रिगर थप्नुहोस्</string>
+    <string name="script_builder_steps">चरणहरू</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d चरण</item>
         <item quantity="other">%1$d चरण</item>

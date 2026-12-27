@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">បន្ថែមពាក្យបញ្ជា</string>
     <string name="script_builder_triggers">កត្តាបង្ក</string>
     <string name="script_builder_add_trigger">បន្ថែមកត្តាបង្ក</string>
+    <string name="script_builder_steps">ជំហាន</string>
     <plurals name="script_builder_steps">
         <item quantity="other">%1$d ជំហាន</item>
     </plurals>

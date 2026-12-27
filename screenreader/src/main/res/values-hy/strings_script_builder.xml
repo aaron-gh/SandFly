@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Ավելացնել հրաման</string>
     <string name="script_builder_triggers">Գործարկիչներ</string>
     <string name="script_builder_add_trigger">Ավելացնել գործարկիչ</string>
+    <string name="script_builder_steps">Քայլեր</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d քայլ</item>
         <item quantity="other">%1$d քայլ</item>

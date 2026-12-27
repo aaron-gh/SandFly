@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">הוספת פקודה</string>
     <string name="script_builder_triggers">טריגרים</string>
     <string name="script_builder_add_trigger">הוספת טריגר</string>
+    <string name="script_builder_steps">שלבים</string>
     <plurals name="script_builder_steps">
         <item quantity="one">שלב אחד</item>
         <item quantity="two">שני שלבים</item>

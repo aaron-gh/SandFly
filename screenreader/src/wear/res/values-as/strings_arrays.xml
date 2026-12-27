@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string-array name="tutorial_scrolling_item_summaries">
+        <item>অব্যাহত ৰাখিবলৈ সোঁফালে ছোৱাইপ কৰক, অথবা ২টা আঙুলিৰে ওপৰলৈ বা তললৈ স্ক্ৰল কৰক।</item>
+        <item>অব্যাহত ৰাখিবলৈ সোঁফালে ছোৱাইপ কৰক, অথবা ২টা আঙুলিৰে ওপৰলৈ বা তললৈ স্ক্ৰল কৰক।</item>
+        <item>অব্যাহত ৰাখিবলৈ সোঁফালে ছোৱাইপ কৰক, অথবা ২টা আঙুলিৰে ওপৰলৈ বা তললৈ স্ক্ৰল কৰক।</item>
+    </string-array>
+</resources>

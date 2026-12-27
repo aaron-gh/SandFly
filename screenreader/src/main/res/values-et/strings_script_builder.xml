@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Lisa käsk</string>
     <string name="script_builder_triggers">Päästikud</string>
     <string name="script_builder_add_trigger">Lisa päästik</string>
+    <string name="script_builder_steps">Sammud</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d samm</item>
         <item quantity="other">%1$d sammu</item>

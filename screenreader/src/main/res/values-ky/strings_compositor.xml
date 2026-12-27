@@ -54,6 +54,14 @@
   <string name="value_pager_page">Барак</string>
   <string name="value_progress_bar">Аткаруу көрсөткүчү</string>
   <string name="value_webview">Веб көрүнүшү</string>
+  <string name="value_main_content">Негизги мазмун</string>
+  <string name="value_navigation">Навигация</string>
+  <string name="value_search">Издөө</string>
+  <string name="value_form">Форма</string>
+  <string name="value_banner">Баннер</string>
+  <string name="value_content_information">Мазмун тууралуу маалымат</string>
+  <string name="value_complementary">Кошумча мазмун</string>
+  <string name="value_article">Макала</string>
   <string name="value_password">сырсөз</string>
   <string name="value_sliding_drawer_opened">Жылмышма суурма ачылды</string>
   <string name="value_options_menu_open">Параметрлер</string>

@@ -54,6 +54,14 @@
   <string name="value_pager_page">Σελίδα</string>
   <string name="value_progress_bar">Γραμμή προόδου</string>
   <string name="value_webview">Προβολή στον ιστό</string>
+  <string name="value_main_content">Κύριο περιεχόμενο</string>
+  <string name="value_navigation">Πλοήγηση</string>
+  <string name="value_search">Αναζήτηση</string>
+  <string name="value_form">Φόρμα</string>
+  <string name="value_banner">Πανό</string>
+  <string name="value_content_information">Πληροφορίες περιεχομένου</string>
+  <string name="value_complementary">Συμπληρωματικό περιεχόμενο</string>
+  <string name="value_article">Άρθρο</string>
   <string name="value_password">κωδικός πρόσβασης</string>
   <string name="value_sliding_drawer_opened">Το συρτάρι άνοιξε</string>
   <string name="value_options_menu_open">Επιλογές</string>

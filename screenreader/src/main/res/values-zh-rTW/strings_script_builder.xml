@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">新增命令</string>
     <string name="script_builder_triggers">觸發條件</string>
     <string name="script_builder_add_trigger">新增觸發條件</string>
+    <string name="script_builder_steps">步驟</string>
     <plurals name="script_builder_steps">
         <item quantity="other">%1$d 個步驟</item>
     </plurals>

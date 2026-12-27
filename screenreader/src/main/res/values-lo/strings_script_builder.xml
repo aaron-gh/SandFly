@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">ເພີ່ມຄໍາສັ່ງ</string>
     <string name="script_builder_triggers">ຕົວກະຕຸ້ນ</string>
     <string name="script_builder_add_trigger">ເພີ່ມຕົວກະຕຸ້ນ</string>
+    <string name="script_builder_steps">ຂັ້ນຕອນ</string>
     <plurals name="script_builder_steps">
         <item quantity="other">%1$d ຂັ້ນຕອນ</item>
     </plurals>

@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Ajouter une commande</string>
     <string name="script_builder_triggers">Déclencheurs</string>
     <string name="script_builder_add_trigger">Ajouter un déclencheur</string>
+    <string name="script_builder_steps">Étapes</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d étape</item>
         <item quantity="many">%1$d étapes</item>

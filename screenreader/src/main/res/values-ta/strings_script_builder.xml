@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">கட்டளையைச் சேர்</string>
     <string name="script_builder_triggers">தூண்டுதல்கள்</string>
     <string name="script_builder_add_trigger">தூண்டுதலைச் சேர்</string>
+    <string name="script_builder_steps">படிகள்</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d படி</item>
         <item quantity="other">%1$d படிகள்</item>

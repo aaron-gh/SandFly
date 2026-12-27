@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Adaugă o comandă</string>
     <string name="script_builder_triggers">Declanșatoare</string>
     <string name="script_builder_add_trigger">Adaugă un declanșator</string>
+    <string name="script_builder_steps">Pași</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d pas</item>
         <item quantity="few">%1$d pași</item>

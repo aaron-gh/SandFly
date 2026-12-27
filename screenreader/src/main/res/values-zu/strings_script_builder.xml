@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Engeza umyalo</string>
     <string name="script_builder_triggers">Iziqalisi</string>
     <string name="script_builder_add_trigger">Engeza isiqalisi</string>
+    <string name="script_builder_steps">Izinyathelo</string>
     <plurals name="script_builder_steps">
         <item quantity="one">isinyathelo esingu-%1$d</item>
         <item quantity="other">izinyathelo ezingu-%1$d</item>

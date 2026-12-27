@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Pievienot komandu</string>
     <string name="script_builder_triggers">Aktivizētāji</string>
     <string name="script_builder_add_trigger">Pievienot aktivizētāju</string>
+    <string name="script_builder_steps">Soļi</string>
     <plurals name="script_builder_steps">
         <item quantity="zero">%1$d soļu</item>
         <item quantity="one">%1$d solis</item>

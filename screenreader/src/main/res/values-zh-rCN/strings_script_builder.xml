@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">添加命令</string>
     <string name="script_builder_triggers">触发器</string>
     <string name="script_builder_add_trigger">添加触发器</string>
+    <string name="script_builder_steps">步骤</string>
     <plurals name="script_builder_steps">
         <item quantity="other">%1$d 个步骤</item>
     </plurals>

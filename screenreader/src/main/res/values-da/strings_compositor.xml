@@ -54,6 +54,14 @@
   <string name="value_pager_page">Side</string>
   <string name="value_progress_bar">Statuslinje</string>
   <string name="value_webview">Webvisning</string>
+  <string name="value_main_content">Hovedindhold</string>
+  <string name="value_navigation">Navigation</string>
+  <string name="value_search">Søgning</string>
+  <string name="value_form">Formular</string>
+  <string name="value_banner">Banner</string>
+  <string name="value_content_information">Indholdsoplysninger</string>
+  <string name="value_complementary">Supplerende indhold</string>
+  <string name="value_article">Artikel</string>
   <string name="value_password">adgangskode</string>
   <string name="value_sliding_drawer_opened">Glider åbnet</string>
   <string name="value_options_menu_open">Valgmuligheder</string>

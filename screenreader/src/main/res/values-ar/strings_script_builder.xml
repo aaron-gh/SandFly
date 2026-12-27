@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">إضافة أمر</string>
     <string name="script_builder_triggers">المشغِّلات</string>
     <string name="script_builder_add_trigger">إضافة مشغِّل</string>
+    <string name="script_builder_steps">الخطوات</string>
     <plurals name="script_builder_steps">
         <item quantity="zero">%1$d خطوة</item>
         <item quantity="one">خطوة واحدة</item>

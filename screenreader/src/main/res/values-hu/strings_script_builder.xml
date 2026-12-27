@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Parancs hozzáadása</string>
     <string name="script_builder_triggers">Eseményindítók</string>
     <string name="script_builder_add_trigger">Eseményindító hozzáadása</string>
+    <string name="script_builder_steps">Lépések</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d lépés</item>
         <item quantity="other">%1$d lépés</item>

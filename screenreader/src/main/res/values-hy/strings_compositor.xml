@@ -54,6 +54,14 @@
   <string name="value_pager_page">Էջ</string>
   <string name="value_progress_bar">Ընթացագոտի</string>
   <string name="value_webview">Վեբ դիտում</string>
+  <string name="value_main_content">Հիմնական բովանդակություն</string>
+  <string name="value_navigation">Նավիգացիա</string>
+  <string name="value_search">Որոնում</string>
+  <string name="value_form">Ձև</string>
+  <string name="value_banner">Բաններ</string>
+  <string name="value_content_information">Տեղեկություններ բովանդակության մասին</string>
+  <string name="value_complementary">Լրացուցիչ բովանդակություն</string>
+  <string name="value_article">Հոդված</string>
   <string name="value_password">գաղտնաբառ</string>
   <string name="value_sliding_drawer_opened">Սահող դարակը բաց է</string>
   <string name="value_options_menu_open">Տարբերակներ</string>

@@ -56,6 +56,14 @@
   <string name="value_pager_page">Stran</string>
   <string name="value_progress_bar">Vrstica napredovanja</string>
   <string name="value_webview">Spletni pogled</string>
+  <string name="value_main_content">Glavna vsebina</string>
+  <string name="value_navigation">Krmarjenje</string>
+  <string name="value_search">Iskanje</string>
+  <string name="value_form">Obrazec</string>
+  <string name="value_banner">Pasica</string>
+  <string name="value_content_information">Podatki o vsebini</string>
+  <string name="value_complementary">Dopolnilna vsebina</string>
+  <string name="value_article">Članek</string>
   <string name="value_password">geslo</string>
   <string name="value_sliding_drawer_opened">Drsni predal je odprt</string>
   <string name="value_options_menu_open">Možnosti</string>

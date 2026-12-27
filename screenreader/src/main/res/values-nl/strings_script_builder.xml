@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Commando toevoegen</string>
     <string name="script_builder_triggers">Triggers</string>
     <string name="script_builder_add_trigger">Trigger toevoegen</string>
+    <string name="script_builder_steps">Stappen</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d stap</item>
         <item quantity="other">%1$d stappen</item>

@@ -55,6 +55,14 @@
   <string name="value_pager_page">Lapa</string>
   <string name="value_progress_bar">Norises josla</string>
   <string name="value_webview">Tīmekļa skats</string>
+  <string name="value_main_content">Galvenais saturs</string>
+  <string name="value_navigation">Navigācija</string>
+  <string name="value_search">Meklēšana</string>
+  <string name="value_form">Veidlapa</string>
+  <string name="value_banner">Reklāmkarogs</string>
+  <string name="value_content_information">Satura informācija</string>
+  <string name="value_complementary">Papildu saturs</string>
+  <string name="value_article">Raksts</string>
   <string name="value_password">parole</string>
   <string name="value_sliding_drawer_opened">Bīdāmā atvilktne ir atvērta</string>
   <string name="value_options_menu_open">Iespējas</string>

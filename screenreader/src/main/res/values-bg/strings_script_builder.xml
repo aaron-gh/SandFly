@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Добавяне на команда</string>
     <string name="script_builder_triggers">Тригери</string>
     <string name="script_builder_add_trigger">Добавяне на тригер</string>
+    <string name="script_builder_steps">Стъпки</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d стъпка</item>
         <item quantity="other">%1$d стъпки</item>

@@ -54,6 +54,14 @@
   <string name="value_pager_page">பக்கம்</string>
   <string name="value_progress_bar">செயல்நிலைப் பட்டி</string>
   <string name="value_webview">வெப்வியூ</string>
+  <string name="value_main_content">முதன்மை உள்ளடக்கம்</string>
+  <string name="value_navigation">வழிசெலுத்தல்</string>
+  <string name="value_search">தேடல்</string>
+  <string name="value_form">படிவம்</string>
+  <string name="value_banner">பேனர்</string>
+  <string name="value_content_information">உள்ளடக்கத் தகவல்</string>
+  <string name="value_complementary">துணை உள்ளடக்கம்</string>
+  <string name="value_article">கட்டுரை</string>
   <string name="value_password">கடவுச்சொல்</string>
   <string name="value_sliding_drawer_opened">சறுக்கும் டிராயர் திறக்கப்பட்டது</string>
   <string name="value_options_menu_open">விருப்பங்கள்</string>
