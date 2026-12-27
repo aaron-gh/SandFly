@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Magdagdag ng command</string>
     <string name="script_builder_triggers">Mga trigger</string>
     <string name="script_builder_add_trigger">Magdagdag ng trigger</string>
+    <string name="script_builder_steps">Mga hakbang</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d hakbang</item>
         <item quantity="other">%1$d hakbang</item>

@@ -54,6 +54,14 @@
   <string name="value_pager_page">Pàgina</string>
   <string name="value_progress_bar">Barra de progrés</string>
   <string name="value_webview">Visualització web</string>
+  <string name="value_main_content">Principal</string>
+  <string name="value_navigation">Navegació</string>
+  <string name="value_search">Cerca</string>
+  <string name="value_form">Formulari</string>
+  <string name="value_banner">Bàner</string>
+  <string name="value_content_information">Informació del contingut</string>
+  <string name="value_complementary">Complementari</string>
+  <string name="value_article">Article</string>
   <string name="value_password">contrasenya</string>
   <string name="value_sliding_drawer_opened">Calaix lliscant obert</string>
   <string name="value_options_menu_open">Opcions</string>

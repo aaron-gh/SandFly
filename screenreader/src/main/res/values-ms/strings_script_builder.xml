@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Tambah perintah</string>
     <string name="script_builder_triggers">Pencetus</string>
     <string name="script_builder_add_trigger">Tambah pencetus</string>
+    <string name="script_builder_steps">Langkah</string>
     <plurals name="script_builder_steps">
         <item quantity="other">%1$d langkah</item>
     </plurals>

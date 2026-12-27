@@ -54,6 +54,14 @@
   <string name="value_pager_page">Səhifə</string>
   <string name="value_progress_bar">Gediş paneli</string>
   <string name="value_webview">Veb görünüşü</string>
+  <string name="value_main_content">Əsas məzmun</string>
+  <string name="value_navigation">Naviqasiya</string>
+  <string name="value_search">Axtarış</string>
+  <string name="value_form">Forma</string>
+  <string name="value_banner">Banner</string>
+  <string name="value_content_information">Məzmun məlumatı</string>
+  <string name="value_complementary">Əlavə məzmun</string>
+  <string name="value_article">Məqalə</string>
   <string name="value_password">parol</string>
   <string name="value_sliding_drawer_opened">Siyirtmə açıldı</string>
   <string name="value_options_menu_open">Seçimlər</string>

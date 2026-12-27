@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Voeg opdrag by</string>
     <string name="script_builder_triggers">Snellers</string>
     <string name="script_builder_add_trigger">Voeg sneller by</string>
+    <string name="script_builder_steps">Stappe</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d stap</item>
         <item quantity="other">%1$d stappe</item>

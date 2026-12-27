@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Pridėti komandą</string>
     <string name="script_builder_triggers">Paleidikliai</string>
     <string name="script_builder_add_trigger">Pridėti paleidiklį</string>
+    <string name="script_builder_steps">Veiksmai</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d veiksmas</item>
         <item quantity="few">%1$d veiksmai</item>

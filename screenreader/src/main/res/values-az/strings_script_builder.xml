@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Əmr əlavə edin</string>
     <string name="script_builder_triggers">Tətikləyicilər</string>
     <string name="script_builder_add_trigger">Tətikləyici əlavə edin</string>
+    <string name="script_builder_steps">Addımlar</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d addım</item>
         <item quantity="other">%1$d addım</item>

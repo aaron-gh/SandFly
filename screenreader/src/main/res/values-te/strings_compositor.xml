@@ -54,6 +54,14 @@
   <string name="value_pager_page">పేజీ</string>
   <string name="value_progress_bar">ప్రోగ్రెస్ బార్</string>
   <string name="value_webview">వెబ్ వీక్షణ</string>
+  <string name="value_main_content">ప్రధాన కంటెంట్</string>
+  <string name="value_navigation">నావిగేషన్</string>
+  <string name="value_search">సెర్చ్</string>
+  <string name="value_form">ఫారమ్</string>
+  <string name="value_banner">బ్యానర్</string>
+  <string name="value_content_information">కంటెంట్ సమాచారం</string>
+  <string name="value_complementary">అనుబంధ కంటెంట్</string>
+  <string name="value_article">ఆర్టికల్</string>
   <string name="value_password">పాస్‌వర్డ్</string>
   <string name="value_sliding_drawer_opened">స్లైడింగ్ డ్రాయర్ తెరవబడింది</string>
   <string name="value_options_menu_open">ఆప్షన్‌లు</string>

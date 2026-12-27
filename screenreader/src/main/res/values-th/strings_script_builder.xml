@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">เพิ่มคำสั่ง</string>
     <string name="script_builder_triggers">ทริกเกอร์</string>
     <string name="script_builder_add_trigger">เพิ่มทริกเกอร์</string>
+    <string name="script_builder_steps">ขั้นตอน</string>
     <plurals name="script_builder_steps">
         <item quantity="other">%1$d ขั้นตอน</item>
     </plurals>

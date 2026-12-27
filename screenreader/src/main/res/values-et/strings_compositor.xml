@@ -54,6 +54,14 @@
   <string name="value_pager_page">Leht</string>
   <string name="value_progress_bar">Edenemisriba</string>
   <string name="value_webview">Veebikuva</string>
+  <string name="value_main_content">Põhisisu</string>
+  <string name="value_navigation">Navigeerimine</string>
+  <string name="value_search">Otsing</string>
+  <string name="value_form">Vorm</string>
+  <string name="value_banner">Bänner</string>
+  <string name="value_content_information">Sisuteave</string>
+  <string name="value_complementary">Täiendav sisu</string>
+  <string name="value_article">Artikkel</string>
   <string name="value_password">parool</string>
   <string name="value_sliding_drawer_opened">Liugsahtel on avatud</string>
   <string name="value_options_menu_open">Valikud</string>

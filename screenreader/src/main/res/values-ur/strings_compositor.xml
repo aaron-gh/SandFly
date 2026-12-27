@@ -54,6 +54,14 @@
   <string name="value_pager_page">صفحہ</string>
   <string name="value_progress_bar">پیش رفت کا بار</string>
   <string name="value_webview">ویب منظر</string>
+  <string name="value_main_content">مرکزی مواد</string>
+  <string name="value_navigation">نیویگیشن</string>
+  <string name="value_search">تلاش</string>
+  <string name="value_form">فارم</string>
+  <string name="value_banner">بینر</string>
+  <string name="value_content_information">مواد کی معلومات</string>
+  <string name="value_complementary">تکمیلی مواد</string>
+  <string name="value_article">مضمون</string>
   <string name="value_password">پاس ورڈ</string>
   <string name="value_sliding_drawer_opened">سلائیڈ کرنے والا دراز کھول دیا گیا</string>
   <string name="value_options_menu_open">اختیارات</string>

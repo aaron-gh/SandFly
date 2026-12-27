@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Команда қосу</string>
     <string name="script_builder_triggers">Триггерлер</string>
     <string name="script_builder_add_trigger">Триггер қосу</string>
+    <string name="script_builder_steps">Қадамдар</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d қадам</item>
         <item quantity="other">%1$d қадам</item>

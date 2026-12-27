@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">විධානයක් එක් කරන්න</string>
     <string name="script_builder_triggers">ප්‍රේරක</string>
     <string name="script_builder_add_trigger">ප්‍රේරකයක් එක් කරන්න</string>
+    <string name="script_builder_steps">පියවර</string>
     <plurals name="script_builder_steps">
         <item quantity="one">පියවර %1$d</item>
         <item quantity="other">පියවර %1$d</item>

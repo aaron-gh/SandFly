@@ -54,6 +54,14 @@
   <string name="value_pager_page">Ikhasi</string>
   <string name="value_progress_bar">Ibha lokuqhubeka</string>
   <string name="value_webview">I-Webview</string>
+  <string name="value_main_content">Okuqukethwe okuyinhloko</string>
+  <string name="value_navigation">Ukuzulazula</string>
+  <string name="value_search">Ukusesha</string>
+  <string name="value_form">Ifomu</string>
+  <string name="value_banner">Isibhengezo</string>
+  <string name="value_content_information">Ulwazi lokuqukethwe</string>
+  <string name="value_complementary">Okuqukethwe okwengeziwe</string>
+  <string name="value_article">I-athikili</string>
   <string name="value_password">iphasiwedi</string>
   <string name="value_sliding_drawer_opened">Ikhabethe lokuslayida livuliwe</string>
   <string name="value_options_menu_open">Ongakukhetha</string>

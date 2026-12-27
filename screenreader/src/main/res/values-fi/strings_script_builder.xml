@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Lisää komento</string>
     <string name="script_builder_triggers">Käynnistimet</string>
     <string name="script_builder_add_trigger">Lisää käynnistin</string>
+    <string name="script_builder_steps">Vaiheet</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d vaihe</item>
         <item quantity="other">%1$d vaihetta</item>

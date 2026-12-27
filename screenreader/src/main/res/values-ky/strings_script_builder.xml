@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Команда кошуу</string>
     <string name="script_builder_triggers">Триггерлер</string>
     <string name="script_builder_add_trigger">Триггер кошуу</string>
+    <string name="script_builder_steps">Кадамдар</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d кадам</item>
         <item quantity="other">%1$d кадам</item>

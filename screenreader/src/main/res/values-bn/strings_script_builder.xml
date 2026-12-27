@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">কমান্ড যোগ করুন</string>
     <string name="script_builder_triggers">ট্রিগার</string>
     <string name="script_builder_add_trigger">ট্রিগার যোগ করুন</string>
+    <string name="script_builder_steps">ধাপগুলি</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$dটি ধাপ</item>
         <item quantity="other">%1$dটি ধাপ</item>

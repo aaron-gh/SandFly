@@ -54,6 +54,14 @@
   <string name="value_pager_page">ገፅ</string>
   <string name="value_progress_bar">የሂደት አሞሌ</string>
   <string name="value_webview">የድር ዕይታ</string>
+  <string name="value_main_content">ዋና ይዘት</string>
+  <string name="value_navigation">አሰሳ</string>
+  <string name="value_search">ፍለጋ</string>
+  <string name="value_form">ቅጽ</string>
+  <string name="value_banner">ሰንደቅ</string>
+  <string name="value_content_information">የይዘት መረጃ</string>
+  <string name="value_complementary">ተጨማሪ ይዘት</string>
+  <string name="value_article">መጣጥፍ</string>
   <string name="value_password">የይለፍ ቃል</string>
   <string name="value_sliding_drawer_opened">የተንሸራታች መሳቢያ ተከፍቷል</string>
   <string name="value_options_menu_open">አማራጮች</string>

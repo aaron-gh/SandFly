@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Додај наредба</string>
     <string name="script_builder_triggers">Активатори</string>
     <string name="script_builder_add_trigger">Додај активатор</string>
+    <string name="script_builder_steps">Чекори</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d чекор</item>
         <item quantity="other">%1$d чекори</item>

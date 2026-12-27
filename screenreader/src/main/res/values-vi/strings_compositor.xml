@@ -53,6 +53,14 @@
   <string name="value_pager_page">Trang</string>
   <string name="value_progress_bar">Thanh tiến độ</string>
   <string name="value_webview">Chế độ xem web</string>
+  <string name="value_main_content">Nội dung chính</string>
+  <string name="value_navigation">Điều hướng</string>
+  <string name="value_search">Tìm kiếm</string>
+  <string name="value_form">Biểu mẫu</string>
+  <string name="value_banner">Biểu ngữ</string>
+  <string name="value_content_information">Thông tin nội dung</string>
+  <string name="value_complementary">Nội dung bổ sung</string>
+  <string name="value_article">Bài viết</string>
   <string name="value_password">mật khẩu</string>
   <string name="value_sliding_drawer_opened">Đã mở ngăn kéo dạng trượt</string>
   <string name="value_options_menu_open">Tuỳ chọn</string>

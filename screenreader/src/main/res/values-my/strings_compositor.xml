@@ -54,6 +54,14 @@
   <string name="value_pager_page">စာမျက်နှာ</string>
   <string name="value_progress_bar">တိုးတက်မှုပြ ဘားတန်း</string>
   <string name="value_webview">ဝက်ဘ်မြင်ကွင်း</string>
+  <string name="value_main_content">အဓိက အကြောင်းအရာ</string>
+  <string name="value_navigation">လမ်းညွှန်ခြင်း</string>
+  <string name="value_search">ရှာဖွေမှု</string>
+  <string name="value_form">ဖောင်</string>
+  <string name="value_banner">နဖူးစည်း</string>
+  <string name="value_content_information">အကြောင်းအရာ အချက်အလက်</string>
+  <string name="value_complementary">ဖြည့်စွက် အကြောင်းအရာ</string>
+  <string name="value_article">ဆောင်းပါး</string>
   <string name="value_password">စကားဝှက်</string>
   <string name="value_sliding_drawer_opened">ဆွဲယူအံဆွဲ ဖွင့်ထား</string>
   <string name="value_options_menu_open">ရွေးစရာများ</string>

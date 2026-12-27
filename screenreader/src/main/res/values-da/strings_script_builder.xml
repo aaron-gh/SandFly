@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Tilføj kommando</string>
     <string name="script_builder_triggers">Udløsere</string>
     <string name="script_builder_add_trigger">Tilføj udløser</string>
+    <string name="script_builder_steps">Trin</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d trin</item>
         <item quantity="other">%1$d trin</item>

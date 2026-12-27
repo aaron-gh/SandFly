@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">ကွန်မန်း ထည့်ရန်</string>
     <string name="script_builder_triggers">လှုံ့ဆော်ချက်များ</string>
     <string name="script_builder_add_trigger">လှုံ့ဆော်ချက် ထည့်ရန်</string>
+    <string name="script_builder_steps">အဆင့်များ</string>
     <plurals name="script_builder_steps">
         <item quantity="other">အဆင့် %1$d ဆင့်</item>
     </plurals>

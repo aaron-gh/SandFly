@@ -54,6 +54,14 @@
   <string name="value_pager_page">Pagina</string>
   <string name="value_progress_bar">Voortgangsbalk</string>
   <string name="value_webview">Webweergave</string>
+  <string name="value_main_content">Hoofdinhoud</string>
+  <string name="value_navigation">Navigatie</string>
+  <string name="value_search">Zoeken</string>
+  <string name="value_form">Formulier</string>
+  <string name="value_banner">Banner</string>
+  <string name="value_content_information">Inhoudsinformatie</string>
+  <string name="value_complementary">Aanvullende inhoud</string>
+  <string name="value_article">Artikel</string>
   <string name="value_password">wachtwoord</string>
   <string name="value_sliding_drawer_opened">Schuiflade is geopend</string>
   <string name="value_options_menu_open">Opties</string>

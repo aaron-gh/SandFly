@@ -54,6 +54,14 @@
   <string name="value_pager_page">Хуудас</string>
   <string name="value_progress_bar">Явцын хэсэг</string>
   <string name="value_webview">Вебийн харагдац</string>
+  <string name="value_main_content">Үндсэн агуулга</string>
+  <string name="value_navigation">Навигаци</string>
+  <string name="value_search">Хайлт</string>
+  <string name="value_form">Маягт</string>
+  <string name="value_banner">Баннер</string>
+  <string name="value_content_information">Агуулгын мэдээлэл</string>
+  <string name="value_complementary">Нэмэлт агуулга</string>
+  <string name="value_article">Нийтлэл</string>
   <string name="value_password">нууц үг</string>
   <string name="value_sliding_drawer_opened">Гулсагч самбар нээгдэв</string>
   <string name="value_options_menu_open">Сонголтууд</string>

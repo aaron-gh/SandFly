@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Gehitu agindua</string>
     <string name="script_builder_triggers">Abiarazleak</string>
     <string name="script_builder_add_trigger">Gehitu abiarazlea</string>
+    <string name="script_builder_steps">Urratsak</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d urrats</item>
         <item quantity="other">%1$d urrats</item>

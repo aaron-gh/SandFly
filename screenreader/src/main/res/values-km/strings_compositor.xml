@@ -54,6 +54,14 @@
   <string name="value_pager_page">ទំព័រ</string>
   <string name="value_progress_bar">របារ​ដំណើរការ</string>
   <string name="value_webview">ទិដ្ឋភាព​គេហទំព័រ</string>
+  <string name="value_main_content">ខ្លឹមសារចម្បង</string>
+  <string name="value_navigation">ការរុករក</string>
+  <string name="value_search">ការស្វែងរក</string>
+  <string name="value_form">ទម្រង់</string>
+  <string name="value_banner">បដា</string>
+  <string name="value_content_information">ព័ត៌មានអំពីខ្លឹមសារ</string>
+  <string name="value_complementary">ខ្លឹមសារបន្ថែម</string>
+  <string name="value_article">អត្ថបទ</string>
   <string name="value_password">ពាក្យ​សម្ងាត់</string>
   <string name="value_sliding_drawer_opened">រុញ​​ដើម្បី​បើក</string>
   <string name="value_options_menu_open">ជម្រើស</string>

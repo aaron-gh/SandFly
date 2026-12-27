@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Shto komandë</string>
     <string name="script_builder_triggers">Nxitësit</string>
     <string name="script_builder_add_trigger">Shto nxitës</string>
+    <string name="script_builder_steps">Hapat</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d hap</item>
         <item quantity="other">%1$d hapa</item>

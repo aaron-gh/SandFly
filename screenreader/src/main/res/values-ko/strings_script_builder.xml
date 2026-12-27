@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">명령 추가</string>
     <string name="script_builder_triggers">트리거</string>
     <string name="script_builder_add_trigger">트리거 추가</string>
+    <string name="script_builder_steps">단계</string>
     <plurals name="script_builder_steps">
         <item quantity="other">%1$d단계</item>
     </plurals>

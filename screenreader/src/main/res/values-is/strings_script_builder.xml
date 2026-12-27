@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Bæta við skipun</string>
     <string name="script_builder_triggers">Ræsar</string>
     <string name="script_builder_add_trigger">Bæta við ræsi</string>
+    <string name="script_builder_steps">Skref</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d skref</item>
         <item quantity="other">%1$d skref</item>

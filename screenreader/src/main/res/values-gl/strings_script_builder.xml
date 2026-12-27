@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Engadir comando</string>
     <string name="script_builder_triggers">Activadores</string>
     <string name="script_builder_add_trigger">Engadir activador</string>
+    <string name="script_builder_steps">Pasos</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d paso</item>
         <item quantity="other">%1$d pasos</item>

@@ -54,6 +54,14 @@
   <string name="value_pager_page">Orria</string>
   <string name="value_progress_bar">Garapen-barra</string>
   <string name="value_webview">Web-ikuspegia</string>
+  <string name="value_main_content">Eduki nagusia</string>
+  <string name="value_navigation">Nabigazioa</string>
+  <string name="value_search">Bilaketa</string>
+  <string name="value_form">Formularioa</string>
+  <string name="value_banner">Banerra</string>
+  <string name="value_content_information">Edukiari buruzko informazioa</string>
+  <string name="value_complementary">Eduki osagarria</string>
+  <string name="value_article">Artikulua</string>
   <string name="value_password">pasahitza</string>
   <string name="value_sliding_drawer_opened">Panel lerrakorra ireki da</string>
   <string name="value_options_menu_open">Aukerak</string>

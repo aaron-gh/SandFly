@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">ბრძანების დამატება</string>
     <string name="script_builder_triggers">ტრიგერები</string>
     <string name="script_builder_add_trigger">ტრიგერის დამატება</string>
+    <string name="script_builder_steps">ნაბიჯები</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d ნაბიჯი</item>
         <item quantity="other">%1$d ნაბიჯი</item>

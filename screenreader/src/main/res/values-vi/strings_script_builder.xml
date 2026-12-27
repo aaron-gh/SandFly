@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Thêm lệnh</string>
     <string name="script_builder_triggers">Trình kích hoạt</string>
     <string name="script_builder_add_trigger">Thêm trình kích hoạt</string>
+    <string name="script_builder_steps">Các bước</string>
     <plurals name="script_builder_steps">
         <item quantity="other">%1$d bước</item>
     </plurals>

@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Προσθήκη εντολής</string>
     <string name="script_builder_triggers">Εναύσματα</string>
     <string name="script_builder_add_trigger">Προσθήκη εναύσματος</string>
+    <string name="script_builder_steps">Βήματα</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d βήμα</item>
         <item quantity="other">%1$d βήματα</item>

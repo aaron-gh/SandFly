@@ -54,6 +54,14 @@
   <string name="value_pager_page">Faqe</string>
   <string name="value_progress_bar">Shiriti i progresit</string>
   <string name="value_webview">Pamja e uebit</string>
+  <string name="value_main_content">Përmbajtja kryesore</string>
+  <string name="value_navigation">Navigimi</string>
+  <string name="value_search">Kërkimi</string>
+  <string name="value_form">Formulari</string>
+  <string name="value_banner">Banderola</string>
+  <string name="value_content_information">Informacione për përmbajtjen</string>
+  <string name="value_complementary">Përmbajtje plotësuese</string>
+  <string name="value_article">Artikull</string>
   <string name="value_password">fjalëkalimi</string>
   <string name="value_sliding_drawer_opened">Sirtari me rrëshqitje u hap</string>
   <string name="value_options_menu_open">Opsionet</string>

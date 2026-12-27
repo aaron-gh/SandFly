@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Додај команду</string>
     <string name="script_builder_triggers">Окидачи</string>
     <string name="script_builder_add_trigger">Додај окидач</string>
+    <string name="script_builder_steps">Кораци</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d корак</item>
         <item quantity="few">%1$d корака</item>

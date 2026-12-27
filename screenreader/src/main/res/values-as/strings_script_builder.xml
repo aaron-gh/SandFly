@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">কামাণ্ড যোগ দিয়ক</string>
     <string name="script_builder_triggers">ট্ৰিগাৰ</string>
     <string name="script_builder_add_trigger">ট্ৰিগাৰ যোগ দিয়ক</string>
+    <string name="script_builder_steps">পদক্ষেপসমূহ</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$dটা পদক্ষেপ</item>
         <item quantity="other">%1$dটা পদক্ষেপ</item>

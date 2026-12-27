@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">ಆಜ್ಞೆ ಸೇರಿಸಿ</string>
     <string name="script_builder_triggers">ಟ್ರಿಗರ್‌ಗಳು</string>
     <string name="script_builder_add_trigger">ಟ್ರಿಗರ್ ಸೇರಿಸಿ</string>
+    <string name="script_builder_steps">ಹಂತಗಳು</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d ಹಂತ</item>
         <item quantity="other">%1$d ಹಂತಗಳು</item>

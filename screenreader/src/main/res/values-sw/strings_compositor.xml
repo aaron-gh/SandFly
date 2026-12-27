@@ -54,6 +54,14 @@
   <string name="value_pager_page">Ukurasa</string>
   <string name="value_progress_bar">Upau wa kuonyesha hatua</string>
   <string name="value_webview">Mwonekano wa Wavuti</string>
+  <string name="value_main_content">Maudhui makuu</string>
+  <string name="value_navigation">Usogezaji</string>
+  <string name="value_search">Utafutaji</string>
+  <string name="value_form">Fomu</string>
+  <string name="value_banner">Bango</string>
+  <string name="value_content_information">Maelezo ya maudhui</string>
+  <string name="value_complementary">Maudhui ya ziada</string>
+  <string name="value_article">Makala</string>
   <string name="value_password">nenosiri</string>
   <string name="value_sliding_drawer_opened">Droo ya kutelezesha imefunguliwa</string>
   <string name="value_options_menu_open">Chaguo</string>

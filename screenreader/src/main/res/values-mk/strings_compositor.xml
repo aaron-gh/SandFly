@@ -54,6 +54,14 @@
   <string name="value_pager_page">Страница</string>
   <string name="value_progress_bar">Лента за напредок</string>
   <string name="value_webview">Веб-вју</string>
+  <string name="value_main_content">Главна содржина</string>
+  <string name="value_navigation">Навигација</string>
+  <string name="value_search">Пребарување</string>
+  <string name="value_form">Формулар</string>
+  <string name="value_banner">Банер</string>
+  <string name="value_content_information">Информации за содржината</string>
+  <string name="value_complementary">Дополнителна содржина</string>
+  <string name="value_article">Статија</string>
   <string name="value_password">лозинка</string>
   <string name="value_sliding_drawer_opened">Лизгачката фиока е отворена</string>
   <string name="value_options_menu_open">Опции</string>

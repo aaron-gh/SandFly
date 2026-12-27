@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Adicionar comando</string>
     <string name="script_builder_triggers">Acionadores</string>
     <string name="script_builder_add_trigger">Adicionar acionador</string>
+    <string name="script_builder_steps">Passos</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d passo</item>
         <item quantity="many">%1$d de passos</item>

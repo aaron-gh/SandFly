@@ -54,6 +54,14 @@
   <string name="value_pager_page">Sahifa</string>
   <string name="value_progress_bar">Jarayon indikatori</string>
   <string name="value_webview">Vebdagi koʻrinishi</string>
+  <string name="value_main_content">Asosiy qism</string>
+  <string name="value_navigation">Navigatsiya</string>
+  <string name="value_search">Qidiruv</string>
+  <string name="value_form">Shakl</string>
+  <string name="value_banner">Banner</string>
+  <string name="value_content_information">Kontent haqida maʼlumot</string>
+  <string name="value_complementary">Qoʻshimcha kontent</string>
+  <string name="value_article">Maqola</string>
   <string name="value_password">parol</string>
   <string name="value_sliding_drawer_opened">Tortma panel ochildi</string>
   <string name="value_options_menu_open">Parametrlar</string>

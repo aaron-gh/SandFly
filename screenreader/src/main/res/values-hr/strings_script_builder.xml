@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">Dodaj naredbu</string>
     <string name="script_builder_triggers">Okidači</string>
     <string name="script_builder_add_trigger">Dodaj okidač</string>
+    <string name="script_builder_steps">Koraci</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d korak</item>
         <item quantity="few">%1$d koraka</item>

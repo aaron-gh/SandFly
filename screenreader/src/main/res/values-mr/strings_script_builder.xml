@@ -90,6 +90,7 @@
     <string name="script_builder_add_command">कमांड जोडा</string>
     <string name="script_builder_triggers">ट्रिगर</string>
     <string name="script_builder_add_trigger">ट्रिगर जोडा</string>
+    <string name="script_builder_steps">पायऱ्या</string>
     <plurals name="script_builder_steps">
         <item quantity="one">%1$d पायरी</item>
         <item quantity="other">%1$d पायऱ्या</item>
