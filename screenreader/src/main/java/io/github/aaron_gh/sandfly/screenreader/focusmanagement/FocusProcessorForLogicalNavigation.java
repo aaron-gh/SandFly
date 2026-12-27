@@ -95,6 +95,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.SidewaysSwipe;
 import io.github.aaron_gh.sandfly.screenreader.interpreters.InputFocusInterpreter;
 import io.github.aaron_gh.sandfly.screenreader.screenelements.ScreenElements;
 import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffer;
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
 import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
 import io.github.aaron_gh.sandfly.screenreader.selector.VerticalNavigation;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenState;
@@ -7766,6 +7767,12 @@ public class FocusProcessorForLogicalNavigation {
           },
           LIST_STOPPED_MS + FRAME_MS);
     }
+    ReportNotes.scrolls.add(
+        "For a swipe from "
+            + ReportNotes.nodeName(pivot)
+            + ", attempt "
+            + navigationAction.autoScrollAttempt
+            + (scrolled ? "" : ", not scrolled"));
     if (LogUtils.shouldLog(Log.INFO)) {
       Rect listBounds = new Rect();
       scrollableNodeInfo.getNode().getBoundsInScreen(listBounds);

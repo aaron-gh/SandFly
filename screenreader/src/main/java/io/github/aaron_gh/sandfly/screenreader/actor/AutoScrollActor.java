@@ -42,6 +42,7 @@ import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord;
 import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord.AutoScrollSuccessChecker;
 import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord.UserAction;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
 
 /**
  * Scroll action performer.
@@ -188,6 +189,15 @@ public class AutoScrollActor {
           autoScrollAttempt,
           autoScrollChecker);
     }
+    ReportNotes.scrolls.add(
+        AccessibilityNodeInfoUtils.actionToString(scrollAccessibilityAction)
+            + " on "
+            + ReportNotes.nodeName(nodeCompat != null ? nodeCompat : node.getCompat())
+            + ", "
+            + ScrollActionRecord.userActionToString(userAction)
+            + ", "
+            + scrollSource
+            + (result ? "" : ", failed"));
     if (result) {
       LogUtils.d(
           TAG,
@@ -236,6 +246,14 @@ public class AutoScrollActor {
           /* autoScrollAttempt= */ 0,
           new EnsureOnScreenSuccessChecker(actionNodeCompat));
     }
+    ReportNotes.scrolls.add(
+        "ACTION_SHOW_ON_SCREEN on "
+            + ReportNotes.nodeName(actionNodeCompat)
+            + " in list "
+            + ReportNotes.nodeName(nodeCompat)
+            + ", "
+            + scrollSource
+            + (result ? "" : ", failed"));
     LogUtils.d(
         TAG,
         "Perform ACTION_SHOW_ON_SCREEN:result=%s\n"

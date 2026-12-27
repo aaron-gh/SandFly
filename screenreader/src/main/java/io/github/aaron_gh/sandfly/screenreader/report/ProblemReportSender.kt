@@ -428,6 +428,7 @@ object ProblemReportSender {
     val edgeMenu = ReportNotes.edgeMenu.read()
     val shortStalls = ReportNotes.shortStalls.read()
     val sendButton = ReportNotes.sendButton.read()
+    val scrolls = ReportNotes.scrolls.read()
     val screenOff = ReportNotes.screenOff.read()
     val shortcutDialog = ReportNotes.shortcutDialog.read()
     val gestureTrainer = ReportNotes.gestureTrainer.read()
@@ -465,6 +466,7 @@ object ProblemReportSender {
         "Short main thread stalls" to shortStalls,
         "Late touch log" to lateInput,
         "Send button log" to sendButton,
+        "Scroll log" to scrolls,
         "Screen off log" to screenOff,
         "Keyboard shortcut dialog log" to shortcutDialog,
         "Gesture trainer log" to gestureTrainer,
@@ -681,27 +683,54 @@ object ProblemReportSender {
 
   /**
    * Leaves out the Debug lines that repeat each feedback part ("Actors: act()" logs what
-   * "Pipeline: execute()" logged just before) and shortens the "Pipeline: execute()" lines, which
-   * otherwise fill most of a report's log in a few seconds of moving around.
+   * "Pipeline: execute()" logged just before) and Android's window and audio track lines in
+   * SandFly's process, and shortens each "Pipeline: execute()" line to its event and the actions
+   * of its parts. With Debug logging these filled most of a report's log in 13 seconds, so a
+   * problem met 20 seconds before the report was left out (report 1247).
    */
   @VisibleForTesting
   internal fun compact(log: String): String {
-    if (!log.contains(PIPELINE_MARKER) && !log.contains(ACTORS_MARKER)) return log
-    return log
-      .split('\n')
-      .filterNot { it.contains(ACTORS_MARKER) }
-      .joinToString("\n") {
-        if (it.length > MAX_PIPELINE_LINE && it.contains(PIPELINE_MARKER)) {
-          it.substring(0, MAX_PIPELINE_LINE) + "…"
-        } else {
-          it
-        }
-      }
+    val lines = log.split('\n')
+    if (lines.none { it.contains(PIPELINE_MARKER) || it.contains(ACTORS_MARKER) || isNoise(it) }) {
+      return log
+    }
+    return lines
+      .filterNot { it.contains(ACTORS_MARKER) || isNoise(it) }
+      .joinToString("\n") { compactPipeline(it) }
+  }
+
+  /** Android's lines in SandFly's process that say nothing about what SandFly did. */
+  private fun isNoise(line: String): Boolean = NOISE.any { line.contains(it) }
+
+  private val NOISE =
+    listOf(
+      " InsetsController: ",
+      " BLASTBufferQueue",
+      " SurfaceComposerClient: ",
+      " AudioTrack: setVolume(",
+      " VRI[",
+    )
+
+  /** A "Pipeline: execute()" line as its event and the actions of its feedback parts. */
+  private fun compactPipeline(line: String): String {
+    val at = line.indexOf(PIPELINE_MARKER)
+    if (at < 0) return line
+    val head = line.substring(0, at + PIPELINE_MARKER.length)
+    if (line.indexOf(FEEDBACK_MARKER, at) < 0) {
+      return if (line.length > MAX_PIPELINE_LINE) line.substring(0, MAX_PIPELINE_LINE) + "…" else line
+    }
+    val event = SUBTYPE.find(line, at)?.groupValues?.get(1)?.trimEnd(',') ?: "no event"
+    val actions = ACTION.findAll(line, at).map { it.groupValues[1] }.distinct().joinToString(" ")
+    val short = "$head$event: $actions".trimEnd()
+    return if (short.length < line.length) short else line
   }
 
   private const val PIPELINE_MARKER = " Pipeline: execute() "
+  private const val FEEDBACK_MARKER = "feedback="
   private const val ACTORS_MARKER = " Actors: act() "
   private const val MAX_PIPELINE_LINE = 300
+  private val SUBTYPE = Regex("""subtype:(\S+)""")
+  private val ACTION = Regex("""\baction=(\w+)""")
 
   private const val CONNECTION_TIMEOUT_MS = 30_000
 

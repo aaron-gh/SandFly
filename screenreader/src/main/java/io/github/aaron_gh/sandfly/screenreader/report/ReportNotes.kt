@@ -16,6 +16,7 @@
 package io.github.aaron_gh.sandfly.screenreader.report
 
 import androidx.annotation.VisibleForTesting
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils
 import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils
 import io.github.aaron_gh.sandfly.utils.Performance
@@ -168,6 +169,22 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
      * what the field's window had when there was none.
      */
     @JvmField val sendButton = ReportNotes(MAX_ENTRIES)
+
+    /**
+     * Each scroll that SandFly makes, such as for a swipe past the end of a list or to show an
+     * item: the action, the scrolled view by its class, view ID and app, and why. Without text.
+     */
+    @JvmField val scrolls = ReportNotes(MAX_ENTRIES)
+
+    /** [node] by its class, view ID and app, without its text, for the notes. */
+    @JvmStatic
+    fun nodeName(node: AccessibilityNodeInfoCompat?): String {
+      if (node == null) return "none"
+      val name = StringBuilder(node.className?.toString()?.substringAfterLast('.') ?: "view")
+      node.viewIdResourceName?.let { name.append(' ').append(it.substringAfter(":id/")) }
+      node.packageName?.let { name.append(" in ").append(it) }
+      return name.toString()
+    }
 
     /**
      * Each time the screen turns off: what SandFly was speaking, whether that speech keeps the
