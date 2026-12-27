@@ -548,8 +548,12 @@ object BrowseBuffers {
   fun bufferIn(window: AccessibilityWindowInfo): BrowseBuffer? {
     val windowId = window.id
     if (windowId !in buffers) {
-      searchForPage(window)
-      return null
+      val found = foundPages.remove(windowId)
+      if (found == null) {
+        searchForPage(window)
+        return null
+      }
+      quickRead(found)
     }
     return bufferIn(windowId)
   }
@@ -557,10 +561,16 @@ object BrowseBuffers {
   /** Windows whose page search is running. */
   private val searching = HashSet<Int>()
 
+  /**
+   * Pages that the search found, by window, read on the first touch there. They are not read
+   * before: a WebView read while its page loads can stay empty to accessibility services after.
+   */
+  private val foundPages = HashMap<Int, AccessibilityNodeInfoCompat>()
+
   /** Searches [window] for a page off the main thread, unless it was searched just now. */
   private fun searchForPage(window: AccessibilityWindowInfo) {
     val windowId = window.id
-    if (windowId in buffers || windowId in searching) return
+    if (windowId in buffers || windowId in foundPages || windowId in searching) return
     val searched = noPage[windowId]
     if (searched != null && SystemClock.uptimeMillis() - searched < NO_PAGE_MS) return
     searching.add(windowId)
@@ -579,9 +589,7 @@ object BrowseBuffers {
         } else if (windowId !in buffers) {
           noPage.remove(windowId)
           LogUtils.d(TAG, "Page found in window %d: %s", windowId, page)
-          // Read on the first touch or move there, as for a page known from its events.
-          buffers[windowId] = BrowseBuffer(page, emptyList())
-          stale.add(windowId)
+          foundPages[windowId] = page
         }
       }
     }
@@ -659,9 +667,11 @@ object BrowseBuffers {
       AccessibilityEvent.TYPE_WINDOWS_CHANGED -> {
         buffers.keys.toList().forEach(::markChanged)
         noPage.clear()
+        foundPages.clear()
       }
       AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> {
         noPage.remove(event.windowId)
+        foundPages.remove(event.windowId)
         // Searched now, so that the first touch on its page finds it known.
         event.source?.window?.let(::searchForPage)
       }
@@ -780,6 +790,7 @@ object BrowseBuffers {
     stale.clear()
     noPage.clear()
     searching.clear()
+    foundPages.clear()
     selectedOptions.clear()
     reading.clear()
     changes.clear()
