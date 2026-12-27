@@ -51,6 +51,7 @@ public class MediaRecorderMonitor {
   private @Nullable MicrophoneStateChangedListener listener;
   private boolean isRecording = false;
   private boolean isVoiceRecognitionActive = false;
+  private boolean isRecordingOutsideCall = false;
 
   public MediaRecorderMonitor(Context context) {
     audioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
@@ -60,6 +61,7 @@ public class MediaRecorderMonitor {
           public void onRecordingConfigChanged(List<AudioRecordingConfiguration> configs) {
             super.onRecordingConfigChanged(configs);
             isVoiceRecognitionActive = containsAudioSourceVoiceRecognition(configs);
+            isRecordingOutsideCall = recordsMicrophoneOutsideCall(configs);
             final boolean isRecording = recordsMicrophone(configs);
             LowLatencyAudio.setMicrophoneInUse(isRecording);
             if (!MediaRecorderMonitor.this.isRecording && isRecording && (listener != null)) {
@@ -80,11 +82,20 @@ public class MediaRecorderMonitor {
     return isVoiceRecognitionActive;
   }
 
+  /**
+   * Whether an app records the microphone other than for a call, as voice input that doesn't use
+   * the voice recognition source does, such as the Yandex keyboard's dictation.
+   */
+  public boolean isMicrophoneActiveOutsideCall() {
+    return isRecordingOutsideCall;
+  }
+
   public void onResumeInfrastructure() {
     if (audioManager != null) {
       List<AudioRecordingConfiguration> audioRecordingConfigurations =
           audioManager.getActiveRecordingConfigurations();
       isVoiceRecognitionActive = containsAudioSourceVoiceRecognition(audioRecordingConfigurations);
+      isRecordingOutsideCall = recordsMicrophoneOutsideCall(audioRecordingConfigurations);
       isRecording = recordsMicrophone(audioRecordingConfigurations);
       LowLatencyAudio.setMicrophoneInUse(isRecording);
       audioManager.registerAudioRecordingCallback(audioRecordingCallback, null);
@@ -141,6 +152,34 @@ public class MediaRecorderMonitor {
           true;
       default -> false;
     };
+  }
+
+  /**
+   * Whether any of the recordings in {@code configs} records the microphone, as {@link
+   * #recordsMicrophone(int, boolean)} decides, other than for a call.
+   */
+  private static boolean recordsMicrophoneOutsideCall(
+      @Nullable List<AudioRecordingConfiguration> configs) {
+    if (configs == null) {
+      return false;
+    }
+    for (AudioRecordingConfiguration config : configs) {
+      boolean silenced =
+          Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && config.isClientSilenced();
+      if (recordsMicrophoneOutsideCall(config.getClientAudioSource(), silenced)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Whether a recording from {@code source} records the microphone other than for a call, which
+   * uses the voice communication source.
+   */
+  @VisibleForTesting
+  static boolean recordsMicrophoneOutsideCall(int source, boolean silenced) {
+    return source != VOICE_COMMUNICATION && recordsMicrophone(source, silenced);
   }
 
   private static boolean containsAudioSourceVoiceRecognition(

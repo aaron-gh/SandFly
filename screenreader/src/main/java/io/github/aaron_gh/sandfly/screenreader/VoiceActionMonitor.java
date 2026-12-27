@@ -311,6 +311,11 @@ public class VoiceActionMonitor implements VoiceActionDelegate {
     return mediaRecorderMonitor.isMicrophoneActive() || speechStateMonitor.isListening();
   }
 
+  @Override
+  public boolean isMicrophoneActiveOutsideCall() {
+    return mediaRecorderMonitor.isMicrophoneActiveOutsideCall();
+  }
+
   private void interruptSandFlyAudio(@VoiceActionSource int source) {
     LogUtils.d(
         TAG, "Interrupt TalkBack audio. voice action source=%s", voiceActionSourceToString(source));

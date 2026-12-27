@@ -25,4 +25,9 @@ public interface VoiceActionDelegate {
   default boolean isMicrophoneActive() {
     return false;
   }
+
+  /** Whether an app records the microphone other than for a call. */
+  default boolean isMicrophoneActiveOutsideCall() {
+    return false;
+  }
 }
