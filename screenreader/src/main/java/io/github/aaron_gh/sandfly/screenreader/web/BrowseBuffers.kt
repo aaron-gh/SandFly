@@ -196,7 +196,7 @@ object BrowseBuffers {
     if (windowId !in buffers) return
     stale.add(windowId)
     changes[windowId] = (changes[windowId] ?: 0) + 1
-    if (reading.add(windowId)) mainHandler.post { startRead(windowId) }
+    readAtOnce(windowId)
   }
 
   /**
@@ -800,8 +800,34 @@ object BrowseBuffers {
   private fun markChanged(windowId: Int) {
     stale.add(windowId)
     changes[windowId] = (changes[windowId] ?: 0) + 1
-    if (reading.add(windowId)) {
-      mainHandler.postDelayed({ startRead(windowId) }, readDelay(windowId))
+    if (reading.add(windowId)) scheduleRead(windowId, readDelay(windowId))
+  }
+
+  /** Reads waiting for their delay to pass, by window, which a move that needs the page starts. */
+  private val scheduledReads = HashMap<Int, Runnable>()
+
+  /** Reads the page in window [windowId] again after [delayMs], unless a move starts it sooner. */
+  private fun scheduleRead(windowId: Int, delayMs: Long) {
+    val read = Runnable {
+      scheduledReads.remove(windowId)
+      startRead(windowId)
+    }
+    scheduledReads[windowId] = read
+    mainHandler.postDelayed(read, delayMs)
+  }
+
+  /**
+   * Reads the page in window [windowId] at once: starts a read that waits for its delay, which is
+   * as long as the last read of the page took, 8 seconds on a long menu (SandFly#549), or a new
+   * read if none is running. A read that is running already goes on.
+   */
+  private fun readAtOnce(windowId: Int) {
+    val scheduled = scheduledReads.remove(windowId)
+    if (scheduled != null) {
+      mainHandler.removeCallbacks(scheduled)
+      mainHandler.post { startRead(windowId) }
+    } else if (reading.add(windowId)) {
+      mainHandler.post { startRead(windowId) }
     }
   }
 
@@ -817,10 +843,7 @@ object BrowseBuffers {
     if (pendingWindow != windowId) pendingMoves.clear()
     pendingMoves.add(move)
     pendingWindow = windowId
-    if (windowId !in reading) {
-      reading.add(windowId)
-      mainHandler.post { startRead(windowId) }
-    }
+    readAtOnce(windowId)
   }
 
   /** Whether moves wait for more of a page to be read. */
@@ -940,7 +963,7 @@ object BrowseBuffers {
       stale.remove(windowId)
     } else if (reading.add(windowId)) {
       // The page changed during the read: read it again.
-      mainHandler.postDelayed({ startRead(windowId) }, readDelay(windowId))
+      scheduleRead(windowId, readDelay(windowId))
     }
   }
 
@@ -958,6 +981,7 @@ object BrowseBuffers {
     foundPages.clear()
     selectedOptions.clear()
     reading.clear()
+    scheduledReads.clear()
     changes.clear()
     readTimes.clear()
     visitedTargets.clear()
