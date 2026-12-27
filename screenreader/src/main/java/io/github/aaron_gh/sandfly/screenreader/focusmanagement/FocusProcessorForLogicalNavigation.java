@@ -4646,9 +4646,12 @@ public class FocusProcessorForLogicalNavigation {
     }
     BrowseBuffers.noteFocused(target);
     LogUtils.d(TAG, "Browse buffer item %d of %d: %s", index, buffer.getSize(), target);
-    lastLogicalDirection =
-        TraversalStrategyUtils.getLogicalDirection(
-            navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service));
+    if (!jump) {
+      // A jump to the first or last item has no direction.
+      lastLogicalDirection =
+          TraversalStrategyUtils.getLogicalDirection(
+              navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service));
+    }
     showWebItemOnScreen(target, eventId);
     return true;
   }
