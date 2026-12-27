@@ -428,6 +428,7 @@ object ProblemReportSender {
     val edgeMenu = ReportNotes.edgeMenu.read()
     val shortStalls = ReportNotes.shortStalls.read()
     val sendButton = ReportNotes.sendButton.read()
+    val scrolls = ReportNotes.scrolls.read()
     val screenOff = ReportNotes.screenOff.read()
     val shortcutDialog = ReportNotes.shortcutDialog.read()
     val gestureTrainer = ReportNotes.gestureTrainer.read()
@@ -465,6 +466,7 @@ object ProblemReportSender {
         "Short main thread stalls" to shortStalls,
         "Late touch log" to lateInput,
         "Send button log" to sendButton,
+        "Scroll log" to scrolls,
         "Screen off log" to screenOff,
         "Keyboard shortcut dialog log" to shortcutDialog,
         "Gesture trainer log" to gestureTrainer,
