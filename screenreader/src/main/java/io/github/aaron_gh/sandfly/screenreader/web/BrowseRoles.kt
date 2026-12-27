@@ -120,6 +120,21 @@ object BrowseRoles {
       "log" to "log",
     )
 
+  /**
+   * Whether [node] is text, or an element that marks text within a line, such as bold or a
+   * subscript, in Chromium or Gecko: its text is part of the words around it.
+   */
+  @JvmStatic
+  fun isTextLevel(node: AccessibilityNodeInfoCompat): Boolean = of(node) in TEXT_LEVEL_ROLES
+
+  /** Roles of text and of elements that mark text within a line. */
+  private val TEXT_LEVEL_ROLES =
+    setOf(
+      "staticText", "inlineTextBox", "strong", "emphasis", "mark", "contentDeletion",
+      "contentInsertion", "subscript", "superscript", "abbr", "code", "time", "ruby",
+      "rubyAnnotation",
+    )
+
   /** Whether Gecko, the engine of Firefox, shows [node]. */
   @JvmStatic
   fun isGecko(node: AccessibilityNodeInfoCompat): Boolean = node.extras.containsKey(GECKO_ROLE_KEY)

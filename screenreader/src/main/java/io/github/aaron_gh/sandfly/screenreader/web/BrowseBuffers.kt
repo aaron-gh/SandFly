@@ -525,6 +525,19 @@ object BrowseBuffers {
     return buffer.items[index].node
   }
 
+  /**
+   * The text of the item that [node] starts, where the item is runs of text read as one line, such
+   * as the text before a link with bold words in it; null for any other node.
+   */
+  @JvmStatic
+  fun lineOfRuns(node: AccessibilityNodeInfoCompat): String? {
+    val buffer = buffers[node.windowId] ?: return null
+    val index = buffer.itemIndex(node)
+    if (index < 0) return null
+    val item = buffer.items[index]
+    return if (item.node == node && item.runs.isNotEmpty()) item.text else null
+  }
+
   /** Whether [node] is a page itself, and browse mode's focused item is on it. */
   @JvmStatic
   fun isPageItselfOverItem(node: AccessibilityNodeInfoCompat): Boolean {
@@ -1180,7 +1193,13 @@ object BrowseBuffers {
             return
           }
           val before = items.size
-          if (depth < MAX_DEPTH) children(node, depth, ancestors + node, insideControl)
+          if (depth < MAX_DEPTH) {
+            if (!insideControl && holdsLineAroundControls(node, count)) {
+              childrenWithLines(node, depth, ancestors + node)
+            } else {
+              children(node, depth, ancestors + node, insideControl)
+            }
+          }
           // A clickable section with nothing to stop at inside is an item of its own.
           // Inside a control, it is part of the control.
           if (items.size == before && !insideControl && (hasText(node) || isActionable(node))) {
@@ -1188,6 +1207,69 @@ object BrowseBuffers {
           }
         }
       }
+    }
+
+    /**
+     * Whether [node], with [count] children, is a block whose runs of text are read as lines
+     * between the links and other items in it, as a paragraph that holds a link.
+     */
+    private fun holdsLineAroundControls(node: AccessibilityNodeInfoCompat, count: Int): Boolean {
+      // Gecko marks a label clickable, and text inside anything the page listens to clicks on:
+      // its runs are still lines.
+      if (count < 2 || count > MAX_LINE_RUNS || node.isEditable) return false
+      val role = chromeRole(node)
+      return role == null || role in LINE_ROLES
+    }
+
+    /**
+     * Visits the children of [node], a block that holds links or other items among runs of text,
+     * reading the runs between them as one item each: "This has", "bold words and a" and "inside"
+     * around a link, rather than an item for each run.
+     */
+    private fun childrenWithLines(
+      node: AccessibilityNodeInfoCompat,
+      depth: Int,
+      ancestors: List<AccessibilityNodeInfoCompat>,
+    ) {
+      val runs = ArrayList<Pair<AccessibilityNodeInfoCompat, String>>()
+      fun endLine() {
+        if (runs.isEmpty()) return
+        val texts = runs.filter { it.second.isNotBlank() }
+        if (texts.size < 2) {
+          // A single run is read as before, as the item it is.
+          runs.forEach { visit(it.first, depth + 1, ancestors, insideControl = false) }
+        } else {
+          val text = StringBuilder()
+          runs.forEach { text.append(it.second) }
+          val bounds = Rect()
+          val runBounds = Rect()
+          texts.forEach {
+            it.first.getBoundsInScreen(runBounds)
+            bounds.union(runBounds)
+          }
+          add(texts[0].first, ancestors, text.toString().trim(), texts.drop(1).map { it.first }, bounds)
+        }
+        runs.clear()
+      }
+      val count = WebTreeOrder.childCountOf(node)
+      for (i in 0 until count) {
+        if (stopped) return
+        if (reads >= MAX_NODES ||
+            (deadline != Long.MAX_VALUE && reads % 16 == 0 && SystemClock.uptimeMillis() > deadline)) {
+          stopped = true
+          return
+        }
+        val child = node.getChild(i) ?: continue
+        reads++
+        val run = runOfText(child, depth = 0)
+        if (run != null) {
+          runs.add(child to run)
+        } else {
+          endLine()
+          visit(child, depth + 1, ancestors, insideControl = false)
+        }
+      }
+      endLine()
     }
 
     /**
@@ -1224,9 +1306,13 @@ object BrowseBuffers {
      */
     private fun runOfText(node: AccessibilityNodeInfoCompat, depth: Int): String? {
       val role = chromeRole(node)
-      // Gecko marks text clickable inside anything that the page listens to clicks on; text that
-      // takes no focus of its own is still a run of text.
-      if (isActionable(node) && (role != "staticText" || node.isFocusable)) return null
+      // Gecko marks text, and elements such as bold, clickable inside anything that the page
+      // listens to clicks on, as a label, and text there focusable: they are still runs of text.
+      if (isActionable(node) &&
+          role != "staticText" &&
+          (node.isFocusable || !BrowseRoles.isTextLevel(node))) {
+        return null
+      }
       // Only runs of text within a line; a heading or paragraph is a line of its own.
       if (role != null && role !in INLINE_ROLES) return null
       val count = WebTreeOrder.childCountOf(node)
@@ -1245,6 +1331,8 @@ object BrowseBuffers {
       node: AccessibilityNodeInfoCompat,
       ancestors: List<AccessibilityNodeInfoCompat>,
       text: String = textOf(node),
+      runs: List<AccessibilityNodeInfoCompat> = emptyList(),
+      runsBounds: Rect? = null,
     ) {
       val last = items.lastOrNull()
       if (last != null &&
@@ -1256,9 +1344,10 @@ object BrowseBuffers {
         // check box's label and a link's image items of their own.
         return
       }
-      val bounds = Rect()
-      node.getBoundsInScreen(bounds)
-      items.add(BrowseItem(node, bounds, ancestors, node.isVisibleToUser && !bounds.isEmpty, text))
+      val bounds = runsBounds ?: Rect().also { node.getBoundsInScreen(it) }
+      items.add(
+        BrowseItem(node, bounds, ancestors, node.isVisibleToUser && !bounds.isEmpty, text, runs)
+      )
       val progress = onProgress ?: return
       val now = SystemClock.uptimeMillis()
       if (now - lastProgress >= READ_PROGRESS_MS) {

@@ -33,6 +33,11 @@ class BrowseItem(
   val shown: Boolean,
   /** What the item says as text, for moving through it by character or word. */
   val text: String = "",
+  /**
+   * The other runs of text read as part of the item, after [node]: the text around bold words in
+   * a paragraph that also holds a link, which is an item of its own. Empty for most items.
+   */
+  val runs: List<AccessibilityNodeInfoCompat> = emptyList(),
 ) {
   /** The heading inside the item, as in a link that holds a heading, which heading moves stop at. */
   var headingInside: AccessibilityNodeInfoCompat? = null
@@ -52,7 +57,10 @@ class BrowseBuffer(
   private val indexes = HashMap<AccessibilityNodeInfoCompat, Int>()
 
   init {
-    items.forEachIndexed { i, item -> indexes.putIfAbsent(item.node, i) }
+    items.forEachIndexed { i, item ->
+      indexes.putIfAbsent(item.node, i)
+      item.runs.forEach { indexes.putIfAbsent(it, i) }
+    }
   }
 
   /**
