@@ -914,6 +914,11 @@ public class VoiceCommandProcessor {
     if (equals((command), stringResId)) {
       return true;
     }
+    // A command word of several words, as many are in other languages, is found as a phrase.
+    String phrase = service.getString(stringResId).toLowerCase().trim();
+    if (phrase.indexOf(' ') > 0 && (" " + command + " ").contains(" " + phrase + " ")) {
+      return true;
+    }
     for (int i = 0; i < commandSplit.length; i++) {
       if (equals(commandSplit[i], stringResId)) {
         return true;
