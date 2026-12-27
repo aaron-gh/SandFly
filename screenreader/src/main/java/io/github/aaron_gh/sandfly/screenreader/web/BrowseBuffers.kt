@@ -780,8 +780,6 @@ object BrowseBuffers {
 
   private fun read(page: AccessibilityNodeInfoCompat, deadline: Long): BrowseBuffer {
     val start = SystemClock.uptimeMillis()
-    // A page node kept from before the page loaded holds none of its content.
-    page.refresh()
     clearCacheOfGeckoPage(page)
     val builder = Builder(deadline)
     builder.children(page, depth = 0, ancestors = listOf(page), insideControl = false)
