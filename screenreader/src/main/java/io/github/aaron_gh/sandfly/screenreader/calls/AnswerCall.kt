@@ -52,10 +52,10 @@ object AnswerCall {
    * Answers the ringing call and passes the result to [result], at once or once the notification
    * listener has connected. [callState] is the TelephonyManager call state SandFly follows, which stays
    * idle without READ_PHONE_STATE. A ringing phone call is answered through Telecom; else an app's
-   * ringing call through its notification; else, when the audio mode is the ringtone's, through
-   * Telecom. The self-managed calls of apps such as WhatsApp and Signal also set the call state,
-   * but Telecom ignores them: with no managed call, the notification comes first. The result is
-   * logged.
+   * ringing call through its notification; else, when a call rings, an app's call through a
+   * notification without call style ([answerRingingAppCall]), or else through Telecom. The
+   * self-managed calls of apps such as WhatsApp and Signal also set the call state, but Telecom
+   * ignores them: with no managed call, the notification comes first. The result is logged.
    */
   @JvmStatic
   @MainThread
@@ -90,10 +90,33 @@ object AnswerCall {
           Sent.SENT -> Result.DONE
           Sent.FAILED -> Result.FAILED
           Sent.NONE ->
-            if (isRinging(callState, audioMode(context))) answerByTelecom(context)
-            else Result.NO_CALL
+            if (isRinging(callState, audioMode(context))) {
+              answerRingingAppCall(context) ?: answerByTelecom(context)
+            } else Result.NO_CALL
         }
       )
+    }
+  }
+
+  /**
+   * Answers an app's ringing call whose notification has no call style, as WhatsApp's while the
+   * device is locked. Only while no call is in progress, by the audio mode, and Telecom has no
+   * managed call, so the ringing call is a self-managed one that Telecom doesn't answer. Null when
+   * that isn't so or no such notification is found.
+   */
+  @MainThread
+  private fun answerRingingAppCall(context: Context): Result? {
+    val mode = audioMode(context)
+    if (
+      (mode != AudioManager.MODE_RINGTONE && mode != AudioManager.MODE_NORMAL) ||
+        inManagedCall(context) != false
+    ) {
+      return null
+    }
+    return when (CallNotifications.answerRinging(context)) {
+      Sent.SENT -> Result.DONE
+      Sent.FAILED -> Result.FAILED
+      Sent.NONE -> null
     }
   }
 

@@ -167,6 +167,17 @@ object CallNotifications {
   }
 
   /**
+   * Answers the call [CallNotices.ringingAnswerTarget] finds, for when an app's call rings and
+   * Telecom has no managed call. Doesn't connect the notification listener.
+   */
+  @JvmStatic
+  @MainThread
+  fun answerRinging(context: Context): Sent =
+    sendChosen(context) {
+      CallNotices.ringingAnswerTarget(it.map { candidate -> candidate.notice }, context.packageName)
+    }
+
+  /**
    * Declines the newest ringing call of an app, or else, with [inProgress], hangs up its newest
    * call in progress, and passes the result to [done]. With [connect] false, the notification
    * listener is connected only to check a call from an accessibility event, as [attempt] does.
