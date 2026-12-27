@@ -312,7 +312,7 @@
   <string name="title_pref_touch_explore_timeout">Matn kiritishdagi fokusda kechikish</string>
   <string name="message_pref_touch_explore_latency">Kechikish qanchalik qisqa boʻlsa, klaviaturaga tekkaningizdan keyin SandFly shunchalik tez gapiradi.\n\nKechikishni tanlang</string>
   <string name="title_pref_touch_focus_timeout">Fokus kechikishi</string>
-  <string name="title_pref_sandfly_gesture_detection">SandFly| funksiyasida imo-ishoralarni aniqlashni yoqish</string>
+  <string name="title_pref_sandfly_gesture_detection">SandFly funksiyasida imo-ishoralarni aniqlashni yoqish</string>
   <string name="toast_pref_sandfly_gesture_detection">Oʻzgarishlar kuchga kirishi uchun SandFly funksiyasini qayta ishga tushiring.</string>
   <string name="title_pref_auto_image_captioning">Avtomatik tavsiflar</string>
   <string name="title_pref_gemini_settings">Gemini sozlamalari</string>
