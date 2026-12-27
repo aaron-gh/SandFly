@@ -25,6 +25,7 @@ import static io.github.aaron_gh.sandfly.screenreader.compositor.roledescription
 import android.accessibilityservice.AccessibilityService;
 import android.content.Context;
 import android.graphics.Rect;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.accessibility.AccessibilityEvent;
@@ -43,6 +44,7 @@ import io.github.aaron_gh.sandfly.screenreader.web.BrowseRoles;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.SpannableUtils;
 import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
 import io.github.aaron_gh.sandfly.utils.TelegramReplyQuote;
 import io.github.aaron_gh.sandfly.utils.traversal.ReorderedChildrenIterator;
@@ -506,8 +508,12 @@ public class TreeNodesDescription {
         && role != Role.ROLE_PAGER
         && isNamedByChildren(node)) {
       RoleDescription roleDescription = roleDescriptionExtractor.getRoleDescription(node);
+      boolean web = !TextUtils.isEmpty(AccessibilityNodeInfoUtils.getChromeRole(node));
       CharSequence[] nameAndDescription =
-          nameAndDescription(joinList.subList(1, joinList.size()), canSplitName(node));
+          web
+              // The texts of a web element are its name, read as one line.
+              ? new CharSequence[] {joinWebTexts(joinList.subList(1, joinList.size())), ""}
+              : nameAndDescription(joinList.subList(1, joinList.size()), canSplitName(node));
       return RoleDescriptionExtractor.joinInOrder(
           globalVariables.getDescriptionOrder(),
           globalVariables.getDescriptionPosition(),
@@ -518,6 +524,9 @@ public class TreeNodesDescription {
     }
 
     if (namelessControl == null) {
+      if (!TextUtils.isEmpty(AccessibilityNodeInfoUtils.getChromeRole(node))) {
+        return joinWebTexts(joinList);
+      }
       return CompositorUtils.joinCharSequences(
           joinList, CompositorUtils.getSeparator(), PRUNE_EMPTY);
     }
@@ -527,6 +536,40 @@ public class TreeNodesDescription {
     return describeWithNamelessControl(
         nameAndDescription[0], nameAndDescription[1], namelessControl, event);
   }
+
+  /**
+   * Joins {@code texts}, the descriptions of a web element and its children, as the words of one
+   * line where they are, such as the words around bold text: two texts that already have the space
+   * between them, or whose second starts with closing punctuation, are joined without the
+   * separator.
+   */
+  @VisibleForTesting
+  static CharSequence joinWebTexts(List<CharSequence> texts) {
+    String separator = CompositorUtils.getSeparator();
+    SpannableStringBuilder builder = new SpannableStringBuilder();
+    for (CharSequence text : texts) {
+      if (TextUtils.isEmpty(text)) {
+        continue;
+      }
+      if (builder.length() > 0) {
+        char last = builder.charAt(builder.length() - 1);
+        char first = text.charAt(0);
+        boolean sameLine =
+            Character.isWhitespace(last)
+                || Character.isWhitespace(first)
+                || CLOSING_PUNCTUATION.indexOf(first) >= 0;
+        if (!sameLine && separator != null) {
+          // A separator of its own span, as CompositorUtils.joinCharSequences adds it.
+          builder.append(SpannableUtils.wrapWithIdentifierSpan(separator));
+        }
+      }
+      builder.append(text);
+    }
+    return builder;
+  }
+
+  /** Characters that end a word, such as the full stop after bold text. */
+  private static final String CLOSING_PUNCTUATION = ".,;:!?)]}\u2019\u201d\u2026";
 
   /**
    * Returns whether the texts of the children of {@code node} can be split into its name and
