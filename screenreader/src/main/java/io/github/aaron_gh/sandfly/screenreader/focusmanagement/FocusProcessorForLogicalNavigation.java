@@ -8073,6 +8073,12 @@ public class FocusProcessorForLogicalNavigation {
     /** Whether the row structure or identity ruled out the neighboring-row search. */
     boolean rejectedTwoRows;
 
+    /**
+     * Whether, at the last look, an item past the pivot's was in the list but under a system bar,
+     * such as the navigation bar, which Android reports as not visible to the user.
+     */
+    boolean pastItemCovered;
+
     /** A read of the whole list took longer than {@link #TRACK_READ_MS} while it moved. */
     boolean listReadTooSlow;
 
@@ -8569,12 +8575,23 @@ public class FocusProcessorForLogicalNavigation {
         header.getBoundsInScreen(headerBounds);
       }
     }
+    boolean pastItemCovered = false;
     for (AccessibilityNodeInfoCompat child : children) {
       if (child.equals(track.pivotItem)) {
         continue;
       }
       AccessibilityNodeInfoCompat fresh = AccessibilityNodeInfoCompat.obtain(child);
-      if ((!itemsRead && !fresh.refresh()) || !fresh.isVisibleToUser()) {
+      if (!itemsRead && !fresh.refresh()) {
+        continue;
+      }
+      if (!fresh.isVisibleToUser()) {
+        if (!pastItemCovered && itemBounds != null) {
+          fresh.getBoundsInScreen(bounds);
+          pastItemCovered =
+              isPastItem(bounds, itemBounds, track.itemsComeBelow)
+                  && SystemBarCover.isCovered(
+                      fresh, track.listBounds, SystemBarCover.systemBarBounds(service));
+        }
         continue;
       }
       fresh.getBoundsInScreen(bounds);
@@ -8598,6 +8615,7 @@ public class FocusProcessorForLogicalNavigation {
         nearestBounds.set(bounds);
       }
     }
+    track.pastItemCovered = pastItemCovered;
     if (nearest == null) {
       return false;
     }
@@ -9969,6 +9987,20 @@ public class FocusProcessorForLogicalNavigation {
           state = LIST_STOPPED;
         }
       }
+      // The next item is still under a system bar, such as the navigation bar, and the list's
+      // scroll events show its scroll nearly ended: it takes another scroll, which needn't wait
+      // for the events to go quiet. Super Launcher's widget list shows a strip above the
+      // navigation bar and scrolls a fraction of it per scroll action: each item took several.
+      boolean slowedPastCoveredItem =
+          state == LIST_MOVING
+              && !track.pivotFillsList
+              && !continuedWhileSlowing
+              && slowedWithItemCovered(
+                  track.pastItemCovered, events, lastScrollStep, previousScrollStep);
+      if (slowedPastCoveredItem) {
+        LogUtils.d(TAG, "The next item is under a system bar and the list has slowed down.");
+        state = LIST_STOPPED;
+      }
       // The event reports the exact edge, and the refreshed node can only scroll back.
       // Continue with the usual search without waiting for other scroll events to go quiet.
       boolean reachedScrollViewEnd =
@@ -9993,7 +10025,7 @@ public class FocusProcessorForLogicalNavigation {
       }
       // A slowing row can still move a little further. Do not teach scrolling ahead a page size
       // from an unfinished page.
-      if (!continuedWhileSlowing) {
+      if (!continuedWhileSlowing && !slowedPastCoveredItem) {
         learnPage(
             track.scrollable,
             Math.abs(deltaY),
@@ -10199,6 +10231,17 @@ public class FocusProcessorForLogicalNavigation {
       return LIST_STOPPED;
     }
     return LIST_MOVING;
+  }
+
+  /**
+   * Whether a list whose item past the pivot's was in the list but under a system bar, when {@code
+   * pastItemCovered}, counts as stopped: its scroll has sent {@code events} scroll events, the last
+   * of which moved under half as far as the one before.
+   */
+  @VisibleForTesting
+  static boolean slowedWithItemCovered(
+      boolean pastItemCovered, int events, int lastStep, int previousStep) {
+    return pastItemCovered && events >= 2 && 2L * lastStep < previousStep;
   }
 
   // Lists such as Compose lazy lists jump a whole page at once and send one scroll event for it.
