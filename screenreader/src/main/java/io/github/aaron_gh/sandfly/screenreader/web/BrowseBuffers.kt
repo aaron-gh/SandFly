@@ -540,25 +540,58 @@ object BrowseBuffers {
     bufferIn(window)?.takeIf { it.contains(x, y) }
 
   /**
-   * The buffer of the page in [window], read if it hasn't been or only stale, or null if there is
-   * no page in it.
+   * The buffer of the page in [window], read if it hasn't been or only stale, or null if no page
+   * in it is known. A window not searched yet is searched off the main thread: reading its nodes
+   * here held up touches in windows without pages by up to 850 ms.
    */
   @JvmStatic
   fun bufferIn(window: AccessibilityWindowInfo): BrowseBuffer? {
     val windowId = window.id
     if (windowId !in buffers) {
-      val searched = noPage[windowId]
-      if (searched != null && SystemClock.uptimeMillis() - searched < NO_PAGE_MS) return null
-      val page = window.root?.let { findPage(AccessibilityNodeInfoCompat.wrap(it)) }
-      if (page == null) {
-        noPage[windowId] = SystemClock.uptimeMillis()
-        return null
-      }
-      noPage.remove(windowId)
-      quickRead(page)
+      searchForPage(window)
+      return null
     }
     return bufferIn(windowId)
   }
+
+  /** Windows whose page search is running. */
+  private val searching = HashSet<Int>()
+
+  /** Searches [window] for a page off the main thread, unless it was searched just now. */
+  private fun searchForPage(window: AccessibilityWindowInfo) {
+    val windowId = window.id
+    if (windowId in buffers || windowId in searching) return
+    val searched = noPage[windowId]
+    if (searched != null && SystemClock.uptimeMillis() - searched < NO_PAGE_MS) return
+    searching.add(windowId)
+    pageFinder.execute {
+      val page =
+        try {
+          window.root?.let { findPage(AccessibilityNodeInfoCompat.wrap(it)) }
+        } catch (e: RuntimeException) {
+          LogUtils.w(TAG, "Could not search for a page: %s", e)
+          null
+        }
+      mainHandler.post {
+        if (!searching.remove(windowId)) return@post // Cleared meanwhile.
+        if (page == null) {
+          noPage[windowId] = SystemClock.uptimeMillis()
+        } else if (windowId !in buffers) {
+          noPage.remove(windowId)
+          LogUtils.d(TAG, "Page found in window %d", windowId)
+          // Read on the first touch or move there, as for a page known from its events.
+          buffers[windowId] = BrowseBuffer(page, emptyList())
+          stale.add(windowId)
+        }
+      }
+    }
+  }
+
+  /** Searches windows for pages, off the main thread. */
+  private val pageFinder =
+    Executors.newSingleThreadExecutor { runnable ->
+      Thread(runnable, "BrowsePageFinder").apply { isDaemon = true }
+    }
 
   /** The outermost web view under [root], found breadth first, or null. */
   private fun findPage(root: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
@@ -627,7 +660,11 @@ object BrowseBuffers {
         buffers.keys.toList().forEach(::markChanged)
         noPage.clear()
       }
-      AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> noPage.remove(event.windowId)
+      AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> {
+        noPage.remove(event.windowId)
+        // Searched now, so that the first touch on its page finds it known.
+        event.source?.window?.let(::searchForPage)
+      }
       AccessibilityEvent.TYPE_VIEW_CLICKED ->
         // A link clicked by any means, such as Android's double tap, counts as visited.
         if (event.windowId in buffers) {
@@ -742,6 +779,7 @@ object BrowseBuffers {
     buffers.clear()
     stale.clear()
     noPage.clear()
+    searching.clear()
     selectedOptions.clear()
     reading.clear()
     changes.clear()
