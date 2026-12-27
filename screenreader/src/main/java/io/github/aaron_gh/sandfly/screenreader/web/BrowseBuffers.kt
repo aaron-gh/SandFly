@@ -435,6 +435,9 @@ object BrowseBuffers {
    */
   @JvmStatic
   fun pageOf(node: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
+    // A node of a page read already: reading every parent up to the window's root took up to
+    // 300 ms on each move in a large page.
+    buffers[node.windowId]?.let { if (it.holds(node)) return it.root }
     var page: AccessibilityNodeInfoCompat? = null
     var current: AccessibilityNodeInfoCompat? = node
     var level = 0
