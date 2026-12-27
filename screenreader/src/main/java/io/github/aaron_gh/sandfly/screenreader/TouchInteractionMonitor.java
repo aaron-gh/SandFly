@@ -672,6 +672,9 @@ public class TouchInteractionMonitor
         nodeInfo == null ? null : AccessibilityNodeInfoCompat.wrap(nodeInfo);
     if (focusedNow == null || !BrowseBuffers.isWeb(focusedNow)) {
       BrowseBuffers.noteFocused(null);
+    } else if (BrowseBuffers.isLateFocusEvent(focusedNow)) {
+      // The event of a move before the last one, which the page reported late.
+      LogUtils.d(LOG_TAG, "Late focus event, browse mode stays: %s", focusedNow);
     } else if (!BrowseBuffers.isPageItselfOverItem(focusedNow)) {
       // The page itself takes focus when an item on it is clicked, such as a paragraph: browse
       // mode goes on from that item.
