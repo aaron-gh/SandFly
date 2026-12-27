@@ -110,4 +110,42 @@ class SpellCheckLanguageTest {
     set(R.string.pref_sandfly_keyboard_spell_checker_key, "off")
     assertNull(chosen())
   }
+
+  /**
+   * Report R1252: with the system in Romanian, which has no word list, and the braille keyboard's
+   * table in English, the downloaded dictionary checked in no language. It follows the keyboard's
+   * language, with the Spell checker language where it is of that language.
+   */
+  @Test
+  fun dictionaryChecks_followTheKeyboardsLanguage() {
+    val system = Locale.getDefault()
+    Locale.setDefault(Locale.forLanguageTag("ro-RO"))
+    try {
+      assertNull(SandFlySpelling.languages(context, prefs, null))
+      assertEquals(
+        WordLanguage.EN_US to WordLanguage.EN_US,
+        SandFlySpelling.languages(context, prefs, Locale.ENGLISH),
+      )
+      assertNull(SandFlySpelling.languages(context, prefs, Locale.forLanguageTag("ro")))
+
+      set(R.string.pref_sandfly_keyboard_spell_language_key, "en_gb")
+      assertEquals(
+        WordLanguage.EN_US to WordLanguage.EN_GB,
+        SandFlySpelling.languages(context, prefs, Locale.ENGLISH),
+      )
+      assertEquals(
+        WordLanguage.DE to WordLanguage.DE,
+        SandFlySpelling.languages(context, prefs, Locale.GERMAN),
+      )
+      // Without the keyboard's language, as before.
+      assertNull(SandFlySpelling.languages(context, prefs, null))
+      set(R.string.pref_sandfly_keyboard_word_language_key, "en_us")
+      assertEquals(
+        WordLanguage.EN_US to WordLanguage.EN_GB,
+        SandFlySpelling.languages(context, prefs, null),
+      )
+    } finally {
+      Locale.setDefault(system)
+    }
+  }
 }

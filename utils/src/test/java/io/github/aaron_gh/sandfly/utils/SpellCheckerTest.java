@@ -21,12 +21,14 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
+import static org.robolectric.Shadows.shadowOf;
 
 import android.content.Context;
 import android.os.Bundle;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.SuggestionSpan;
+import android.view.inputmethod.InputMethodManager;
 import android.view.inputmethod.InputMethodSubtype;
 import android.view.textservice.SentenceSuggestionsInfo;
 import android.view.textservice.SpellCheckerSession;
@@ -206,6 +208,86 @@ public class SpellCheckerTest {
 
     SpellChecker.setLocalChecker(checked -> ImmutableList.of());
     assertEquals(1, spans(SpellChecker.getTextWithSuggestionSpans(context, text)).length);
+  }
+
+  /**
+   * Report R1252: with the braille keyboard's table in English and the system in Romanian, the
+   * downloaded dictionary checked in the Word list language, not the table's.
+   */
+  @Test
+  public void localChecks_areInTheKeyboardsLanguage() {
+    Context context = RuntimeEnvironment.getApplication();
+    InputMethodManager imm = context.getSystemService(InputMethodManager.class);
+    SpannableString text = new SpannableString("un cuvant");
+    text.setSpan(
+        new SuggestionSpan(context, new String[] {"cuvânt"}, SuggestionSpan.FLAG_MISSPELLED),
+        3,
+        9,
+        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    List<Locale> asked = new ArrayList<>();
+    SpellChecker.setLocalChecker(
+        new SpellChecker.LocalChecker() {
+          @Override
+          public List<SpellChecker.Misspelling> check(CharSequence checked) {
+            throw new AssertionError("Checked without the keyboard's language");
+          }
+
+          @Override
+          public List<SpellChecker.Misspelling> check(
+              CharSequence checked, Locale keyboardLanguage) {
+            asked.add(keyboardLanguage);
+            return ImmutableList.of();
+          }
+        });
+
+    // Robolectric's system language is English: the app's marks are in it, not the keyboard's.
+    shadowOf(imm).setCurrentInputMethodSubtype(subtype("ro"));
+    assertEquals(0, spans(SpellChecker.getTextWithSuggestionSpans(context, text)).length);
+    shadowOf(imm).setCurrentInputMethodSubtype(subtype("en-US"));
+    assertEquals(1, spans(SpellChecker.getTextWithSuggestionSpans(context, text)).length);
+
+    assertEquals(
+        ImmutableList.of(Locale.forLanguageTag("ro"), Locale.forLanguageTag("en-US")), asked);
+  }
+
+  /** A chosen language is passed as the language, not the keyboard's. */
+  @Test
+  public void localChecks_withAChosenLanguage_getNoKeyboardLanguage() {
+    Context context = RuntimeEnvironment.getApplication();
+    InputMethodManager imm = context.getSystemService(InputMethodManager.class);
+    shadowOf(imm).setCurrentInputMethodSubtype(subtype("ro"));
+    List<Locale> asked = new ArrayList<>();
+    SpellChecker.setLocalChecker(
+        new SpellChecker.LocalChecker() {
+          @Override
+          public List<SpellChecker.Misspelling> check(CharSequence checked) {
+            return null;
+          }
+
+          @Override
+          public List<SpellChecker.Misspelling> check(
+              CharSequence checked, Locale keyboardLanguage) {
+            asked.add(keyboardLanguage);
+            return ImmutableList.of();
+          }
+
+          @Override
+          public Locale language() {
+            return Locale.UK;
+          }
+        });
+
+    SpellChecker.getTextWithSuggestionSpans(context, "a wrd");
+
+    assertEquals(1, asked.size());
+    assertNull(asked.get(0));
+  }
+
+  private static InputMethodSubtype subtype(String tag) {
+    return new InputMethodSubtype.InputMethodSubtypeBuilder()
+        .setLanguageTag(tag)
+        .setSubtypeLocale(tag.replace('-', '_'))
+        .build();
   }
 
   /** A spell checker service that answers when {@link #answer} is called. */
