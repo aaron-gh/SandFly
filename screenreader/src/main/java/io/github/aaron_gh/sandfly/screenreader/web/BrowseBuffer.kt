@@ -86,6 +86,18 @@ class BrowseBuffer(
   /** Whether [node] is one of the items itself, not only inside one. */
   fun isItem(node: AccessibilityNodeInfoCompat): Boolean = indexes.containsKey(node)
 
+  /** The nodes that hold items, below and including [root]. */
+  private val holders: Set<AccessibilityNodeInfoCompat> by lazy {
+    HashSet<AccessibilityNodeInfoCompat>().apply {
+      add(root)
+      items.forEach { addAll(it.ancestors) }
+    }
+  }
+
+  /** Whether [node] is known to be on this page: an item, or a node that holds items. */
+  fun holds(node: AccessibilityNodeInfoCompat): Boolean =
+    indexes.containsKey(node) || holders.contains(node)
+
   fun indexOf(node: AccessibilityNodeInfoCompat): Int {
     indexes[node]?.let { return it }
     var parent = BrowseBuffers.parentOf(node)
