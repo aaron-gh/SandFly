@@ -40,6 +40,30 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class JumpToNextRowTest {
   @Test
+  fun aNextRowUnderTheNavigationBarEndsTheWaitOnceTheListSlows() {
+    // Super Launcher's widget list (R1248): a strip at the bottom of the screen, its next row under
+    // the navigation bar, scrolled 59 px per scroll action in steps of 52 and 7 px.
+    val list = Rect(0, 2147, 1080, 2408)
+    val bars = listOf(Rect(0, 2282, 1080, 2408))
+    val pivotRow = Rect(34, 2147, 1046, 2297)
+    val nextRow = node()
+    nextRow.unwrap().isVisibleToUser = false
+    nextRow.unwrap().setBoundsInScreen(Rect(34, 2319, 1046, 2408))
+    assertTrue(
+      FocusProcessorForLogicalNavigation.isPastItem(Rect(34, 2319, 1046, 2408), pivotRow, true)
+    )
+    assertTrue(SystemBarCover.isCovered(nextRow, list, bars))
+    assertFalse(SystemBarCover.isCovered(nextRow, list, emptyList()))
+
+    assertTrue(FocusProcessorForLogicalNavigation.slowedWithItemCovered(true, 2, 7, 52))
+    // Still moving at speed, or only one event so far: wait as before.
+    assertFalse(FocusProcessorForLogicalNavigation.slowedWithItemCovered(true, 2, 40, 52))
+    assertFalse(FocusProcessorForLogicalNavigation.slowedWithItemCovered(true, 1, 52, 0))
+    // Without a covered row the usual quiet time decides.
+    assertFalse(FocusProcessorForLogicalNavigation.slowedWithItemCovered(false, 2, 7, 52))
+  }
+
+  @Test
   fun onlyAFreshVisibleMatchCanSupplyTheClippedRowBounds() {
     val list = node()
     val pivot = node(list)

@@ -597,9 +597,10 @@ public class AccessibilityNodeInfoUtils {
    * Filter for containers that moving to the next or previous item may scroll when no ancestor
    * passes {@link #FILTER_AUTO_SCROLL}, such as NestedScrollView, Compose scrollables and custom
    * lists. Accepts visible nodes with a scroll action whatever their role, except pagers, tab bars,
-   * pickers, seek controls, edit texts, web views, nodes that scroll only sideways and plain views
-   * that scroll with no axis, unless the position action and visible rows identify a vertical list.
-   * This keeps a swipe from switching pages or tabs or changing a value.
+   * pickers, seek controls, edit texts, web views, nodes that scroll only sideways, pagers with a
+   * renamed class and plain views that scroll with no axis, unless the position action and visible
+   * rows identify a vertical list. This keeps a swipe from switching pages or tabs or changing a
+   * value.
    */
   public static final Filter<AccessibilityNodeInfoCompat> FILTER_AUTO_SCROLL_ANY_ROLE =
       Filter.node(
@@ -620,8 +621,30 @@ public class AccessibilityNodeInfoUtils {
                 && role != Role.ROLE_EDIT_TEXT
                 && role != Role.ROLE_WEB_VIEW
                 && !scrollsOnlySideways(node)
+                && !isPagerWithRenamedClass(node)
                 && (!isPlainViewScrollingWithoutAxis(node) || hasStackedRows(node));
           });
+
+  /**
+   * Returns whether {@code node} is a pager whose class name gives no role: its view ID names a
+   * pager, and it has no collection info and no up, down, left or right scroll actions, like
+   * ViewPager. TikTok renames ViewPager to "X.05R6"; the view "viewpager" holds the video feed
+   * with the tab bar, and scrolling it from the last tab opened the video author's profile
+   * (reports 1216, 1234, 1247, 1250).
+   */
+  @VisibleForTesting
+  static boolean isPagerWithRenamedClass(@NonNull AccessibilityNodeInfoCompat node) {
+    String id = node.getViewIdResourceName();
+    if (id == null
+        || !id.substring(id.lastIndexOf('/') + 1).toLowerCase(Locale.ROOT).contains("pager")) {
+      return false;
+    }
+    return node.getCollectionInfo() == null
+        && !supportsAction(node, AccessibilityActionCompat.ACTION_SCROLL_UP.getId())
+        && !supportsAction(node, AccessibilityActionCompat.ACTION_SCROLL_DOWN.getId())
+        && !supportsAction(node, AccessibilityActionCompat.ACTION_SCROLL_LEFT.getId())
+        && !supportsAction(node, AccessibilityActionCompat.ACTION_SCROLL_RIGHT.getId());
+  }
 
   /** Only the last list. This is evidence of its axis, never a target position. */
   private record VerticalRange(AccessibilityNodeInfo list, boolean single, long time,

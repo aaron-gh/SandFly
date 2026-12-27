@@ -222,6 +222,47 @@ class AnyRoleScrollableTest {
     assertTrue(AccessibilityNodeInfoUtils.isPlainViewScrollingWithoutAxis(zones))
   }
 
+  private fun renamedViewPager(viewId: String = "com.ss.android.ugc.trill:id/viewpager") =
+    Node("X.05R6", AccessibilityAction.ACTION_SCROLL_FORWARD).apply {
+      setViewIdResourceName(viewId)
+    }
+
+  @Test
+  fun aPagerWithARenamedClassIsNotScrolledFromItsLastTab() {
+    // Reports 1216, 1234, 1247 and 1250: TikTok's ViewPager, renamed X.05R6, holds the video feed
+    // and the tab bar; scrolling it from the Profile tab opened the video author's profile.
+    val profile = item()
+    val pager = renamedViewPager().add(Node("android.widget.FrameLayout").add(item(), profile))
+
+    assertNull(findAnyRole(profile, TraversalStrategy.SEARCH_FOCUS_FORWARD))
+    assertFalse(AccessibilityNodeInfoUtils.FILTER_AUTO_SCROLL_ANY_ROLE.accept(pager))
+    assertTrue(AccessibilityNodeInfoUtils.isPagerWithRenamedClass(renamedViewPager("a:id/vPager")))
+    assertTrue(AccessibilityNodeInfoUtils.isPagerWithRenamedClass(renamedViewPager("view_pager")))
+  }
+
+  @Test
+  fun aVerticalScrollerAroundARenamedPagerIsStillScrolled() {
+    val pivot = item()
+    val outer = verticalScroller().add(renamedViewPager().add(pivot))
+
+    assertEquals(outer, findAnyRole(pivot, TraversalStrategy.SEARCH_FOCUS_FORWARD)?.node)
+  }
+
+  @Test
+  fun aRenamedClassIsStillScrolledWithoutAPagerIdOrWithAnAxis() {
+    val filter = AccessibilityNodeInfoUtils.FILTER_AUTO_SCROLL_ANY_ROLE
+    assertTrue(filter.accept(renamedViewPager("com.example:id/content")))
+    assertTrue(filter.accept(Node("X.05R6", AccessibilityAction.ACTION_SCROLL_FORWARD)))
+    assertTrue(
+      filter.accept(
+        verticalScroller("X.05R6").apply { setViewIdResourceName("com.example:id/pager_list") }
+      )
+    )
+    val list = renamedViewPager()
+    list.setCollectionInfo(AccessibilityNodeInfoCompat.CollectionInfoCompat.obtain(20, 1, false))
+    assertTrue(filter.accept(list))
+  }
+
   private fun stackedView(vararg rows: Node) =
     Node(
       "android.view.View",
