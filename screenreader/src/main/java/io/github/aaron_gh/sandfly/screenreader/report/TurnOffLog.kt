@@ -91,13 +91,36 @@ object TurnOffLog {
     return head + log.takeLast(room).substringAfter('\n')
   }
 
-  /** The last turn-off, if it was in the last week, or null. */
+  /**
+   * The last turn-off, if it was in the last week, or null. Of a turn-off more than an hour ago,
+   * which the report is less likely to be about, only the end of the log comes, so that it leaves
+   * the report's room to the log of the problem the reporter just met.
+   */
   @JvmStatic
   fun read(context: Context): String? {
     val file = file(context.applicationContext)
-    if (!file.isFile || System.currentTimeMillis() - file.lastModified() > MAX_AGE_MS) return null
-    return runCatching { file.readText() }.getOrNull()?.takeIf { it.isNotBlank() }
+    val age = System.currentTimeMillis() - file.lastModified()
+    if (!file.isFile || age > MAX_AGE_MS) return null
+    val text = runCatching { file.readText() }.getOrNull()?.takeIf { it.isNotBlank() } ?: return null
+    return shorten(text, recent = age <= RECENT_MS)
   }
+
+  /** [text] of a turn-off log with its log compacted, and with only its end if not [recent]. */
+  @VisibleForTesting
+  internal fun shorten(text: String, recent: Boolean): String {
+    val split = text.indexOf("\n\n")
+    if (split < 0) return text
+    val head = text.substring(0, split + 2)
+    val log = ProblemReportSender.compact(text.substring(split + 2))
+    if (recent || log.length <= OLD_LOG_CHARS) return head + log
+    return head + log.takeLast(OLD_LOG_CHARS).substringAfter('\n')
+  }
+
+  /** How long after a turn-off its whole log comes with reports. */
+  private const val RECENT_MS = 60L * 60 * 1000
+
+  /** The most characters of the log of an older turn-off in a report. */
+  private const val OLD_LOG_CHARS = 10_000
 
   /** Forgets the last turn-off, once a report has carried it. */
   @JvmStatic
