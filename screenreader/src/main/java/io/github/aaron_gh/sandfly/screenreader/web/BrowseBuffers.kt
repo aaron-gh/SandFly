@@ -437,7 +437,7 @@ object BrowseBuffers {
   fun pageOf(node: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
     // A node of a page read already: reading every parent up to the window's root took up to
     // 300 ms on each move in a large page.
-    buffers[node.windowId]?.let { if (it.holds(node)) return it.root }
+    buffers[node.windowId]?.let { if (it.size > 0 && it.holds(node)) return it.root }
     var page: AccessibilityNodeInfoCompat? = null
     var current: AccessibilityNodeInfoCompat? = node
     var level = 0
@@ -780,6 +780,8 @@ object BrowseBuffers {
 
   private fun read(page: AccessibilityNodeInfoCompat, deadline: Long): BrowseBuffer {
     val start = SystemClock.uptimeMillis()
+    // A page node kept from before the page loaded holds none of its content.
+    page.refresh()
     clearCacheOfGeckoPage(page)
     val builder = Builder(deadline)
     builder.children(page, depth = 0, ancestors = listOf(page), insideControl = false)
