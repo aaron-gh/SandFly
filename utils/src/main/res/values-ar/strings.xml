@@ -297,7 +297,7 @@
     <string name="math_rho">رو</string>
     <string name="math_sigma">سيغما</string>
     <string name="math_tau">تاو</string>
-    <string name="math_upsilon">أبسيلون</string>
+    <string name="math_upsilon">أوبسيلون</string>
     <string name="math_phi">فاي</string>
     <string name="math_chi">كاي</string>
     <string name="math_psi">بساي</string>
@@ -309,7 +309,7 @@
     <string name="math_complex_numbers">الأعداد المركبة</string>
     <string name="math_script_l">l مخطوطة</string>
     <string name="math_h_bar">h بشرطة</string>
-    <string name="math_aleph">ألف</string>
+    <string name="math_aleph">أَلِف</string>
     <plurals name="math_unit_m">
         <item quantity="zero">متر</item>
         <item quantity="one">متر</item>
