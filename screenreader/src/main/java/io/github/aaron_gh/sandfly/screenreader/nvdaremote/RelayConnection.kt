@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.nvdaremote
 
 import android.os.Handler
 import androidx.annotation.MainThread
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Keeps this phone in a channel of a relay server: connects, sends the protocol version and joins
@@ -152,9 +153,10 @@ class RelayConnection(
         events.onMessage(message)
       }
       message is NvdaProtocol.Message.Error && message.origin == null -> {
-        // This used to stop() for good, which left an unattended phone unreachable after a transient
-        // relay error. Reconnect after the backoff instead, exactly as for a dropped connection, so
-        // the phone keeps trying; only a version mismatch and an untrusted certificate are fatal.
+        // A transient relay error must not leave an unattended phone unreachable: reconnect after
+        // the backoff, as for a dropped connection. Only a version mismatch and an untrusted
+        // certificate stop the connection.
+        LogUtils.w(TAG, "Server error %s: reconnecting", message.code)
         val old = transport
         scheduleReconnect()
         old?.close()
@@ -173,3 +175,5 @@ class RelayConnection(
     events.onStateChanged(next)
   }
 }
+
+private const val TAG = "NvdaRemoteRelay"
