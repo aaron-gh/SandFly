@@ -1303,8 +1303,8 @@
   <string name="required_state_appended">%1$s ആവശ്യമാണ്</string>
   <string name="keyboard_shortcuts_no_results">ഫലങ്ങളൊന്നുമില്ല</string>
   <string name="keyboard_shortcuts_dialog_search_hint">തിരയുക</string>
-  <string name="browse_mode_on_hint">ബ്രൗസ് മോഡ് ഓണാക്കുക</string>
-  <string name="browse_mode_off_hint">ബ്രൗസ് മോഡ് ഓഫാക്കുക</string>
+  <string name="browse_mode_on_hint">ബ്രൗസ് മോഡ് ഓൺ</string>
+  <string name="browse_mode_off_hint">ബ്രൗസ് മോഡ് ഓഫ്</string>
   <string name="browse_mode_double_trigger_modifier">%1$s %1$s</string>
   <string name="title_smart_browse_mode">സ്‌മാർട്ട് ബ്രൗസ് മോഡ്</string>
   <string name="summary_smart_browse_mode">നിങ്ങൾ ഉപയോഗിക്കുന്ന ഇനത്തിന്റെ അടിസ്ഥാനത്തിൽ ബ്രൗസ് മോഡ് സ്വയമേവ ഓണാകുകയോ ഓഫാകുകയോ ചെയ്യുന്നു. ഇത് SandFly ഫോക്കസുമായി ഇൻപുട്ട് ഫോക്കസ് സമന്വയിപ്പിക്കും.</string>
@@ -1835,7 +1835,7 @@
   <string name="title_pref_speech_dictionary">സംഭാഷണ നിഘണ്ടു</string>
   <string name="speech_dictionary_all_apps">എല്ലാ ആപ്പുകളും</string>
   <string name="speech_dictionary_not_said"><xliff:g id="text" example="#">%1$s</xliff:g> പറയില്ല</string>
-  <string name="keycombo_key_modifier_insert">ചേർക്കുക</string>
+  <string name="keycombo_key_modifier_insert">ഇൻസേർട്ട്</string>
   <string name="keycombo_key_modifier_numpad_insert">നമ്പ്പാഡ് ഇൻസേർട്ട്</string>
   <string name="keycombo_menu_navigate_next_paragraph">അടുത്ത ഖണ്ഡികയിലേക്ക് നാവിഗേറ്റ് ചെയ്യുക</string>
   <string name="keycombo_menu_navigate_previous_paragraph">മുമ്പത്തെ ഖണ്ഡികയിലേക്ക് നാവിഗേറ്റ് ചെയ്യുക</string>
