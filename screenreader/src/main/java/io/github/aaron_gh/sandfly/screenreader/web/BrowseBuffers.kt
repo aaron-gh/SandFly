@@ -60,6 +60,9 @@ object BrowseBuffers {
   /** Characters of a node's own text from which it is one item, without reading inside it. */
   private const val LONG_TEXT = 2000
 
+  /** Most nodes looked at in a block of long text for links and other controls. */
+  private const val MAX_NEAR_NODES = 24
+
   /** Deepest node read below the page. */
   private const val MAX_DEPTH = 80
 
@@ -1212,7 +1215,10 @@ object BrowseBuffers {
         if (count > 0 && depth < MAX_DEPTH) children(node, depth, ancestors + node, insideControl = true)
         return
       }
-      if (count > 0 && !isActionable(node) && (node.text?.length ?: 0) >= LONG_TEXT) {
+      if (count > 0 &&
+          !isActionable(node) &&
+          (node.text?.length ?: 0) >= LONG_TEXT &&
+          !holdsControlsNear(node, count)) {
         // A block of long text, such as a licence's in a cell, is one item with the text it has:
         // apps can take seconds to give the nodes inside it, which then time out.
         add(node, ancestors)
@@ -1283,6 +1289,30 @@ object BrowseBuffers {
           }
         }
       }
+    }
+
+    /**
+     * Whether [node], with [count] children, has a link or other control among its children or
+     * theirs, as a table cell with a topic's link and a long summary: such a block is read for its
+     * items, not as one item of long text. Looks at [MAX_NEAR_NODES] nodes at most.
+     */
+    private fun holdsControlsNear(node: AccessibilityNodeInfoCompat, count: Int): Boolean {
+      var looked = 0
+      for (i in 0 until minOf(count, MAX_NEAR_NODES)) {
+        val child = node.getChild(i) ?: continue
+        reads++
+        if (++looked > MAX_NEAR_NODES) return false
+        if (isActionable(child)) return true
+        val grandchildren = WebTreeOrder.childCountOf(child)
+        for (j in 0 until grandchildren) {
+          if (looked >= MAX_NEAR_NODES) return false
+          val grandchild = child.getChild(j) ?: continue
+          reads++
+          looked++
+          if (isActionable(grandchild)) return true
+        }
+      }
+      return false
     }
 
     /**
