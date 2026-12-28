@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">ഉള്ളടക്കം</string>
   <string name="bd_cmd_subcategory_title_headings">തലക്കെട്ടുകൾ</string>
   <string name="bd_cmd_subcategory_title_controls">നിയന്ത്രണങ്ങൾ</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">ബ്രൗസ് മോഡിൽ പ്രവേശിക്കുന്നതിനുള്ള കമാൻഡ് ഉപയോഗിച്ച്, ഇനിപ്പറയുന്ന അക്ഷര, നമ്പർ കുറുക്കുവഴികൾ ടൈപ്പ് ചെയ്ത് വെബ് പേജുകൾ വേഗത്തിൽ നാവിഗേറ്റ് ചെയ്യാം\n\nബ്രൗസ് മോഡിൽ പ്രവേശിക്കാതെയും ഈ കുറുക്കുവഴികൾ ഉപയോഗിക്കാം, എന്നാൽ \"അടുത്ത\" കമാൻഡുകളിലേക്ക് ഡോട്ട് 8 ചേർക്കേണ്ടതുണ്ട്</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">ബ്രൗസ് മോഡിൽ പ്രവേശിക്കുന്നതിനുള്ള കമാൻഡ് ഉപയോഗിച്ച്, ഇനിപ്പറയുന്ന അക്ഷര, നമ്പർ കുറുക്കുവഴികൾ ടൈപ്പ് ചെയ്ത് വെബ് പേജുകൾ വേഗത്തിൽ നാവിഗേറ്റ് ചെയ്യാം</string>
   <string name="bd_cmd_subcategory_title_web_navigation">പട്ടികയിലെ നാവിഗേഷൻ</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ ക്രമീകരണം ഓഫാക്കണോ?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">SandFly ക്രമീകരണത്തിൽ നിങ്ങൾക്ക് ഏത് സമയത്തും അത് വീണ്ടും ഓണാക്കാം</string>

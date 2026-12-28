@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">콘텐츠</string>
   <string name="bd_cmd_subcategory_title_headings">제목</string>
   <string name="bd_cmd_subcategory_title_controls">컨트롤</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">명령어를 사용하여 탐색 모드로 전환한 후 다음 문자 또는 숫자 단축키를 입력하면 웹페이지를 빠르게 탐색할 수 있습니다.\n\n이러한 단축키는 탐색 모드로 전환하지 않고도 사용할 수 있지만 \'다음\' 명령어에 \'.8\'을 추가해야 합니다.</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">명령어를 사용하여 탐색 모드로 전환한 후 다음 문자 또는 숫자 단축키를 입력하면 웹페이지를 빠르게 탐색할 수 있습니다.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">표 탐색</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">점자 디스플레이 기능을 사용 중지하시겠습니까?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">언제든지 SandFly 설정에서 다시 사용 설정할 수 있습니다.</string>

@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Content</string>
   <string name="bd_cmd_subcategory_title_headings">Mga Heading</string>
   <string name="bd_cmd_subcategory_title_controls">Mga Kontrol</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Mana-navigate mo ang mga web page gamit ang command para pumasok sa browse mode, at pag-type sa mga shortcut na titik o numero\n\nMagagamit din ang mga shortcut na ito nang hindi pumapasok sa browse mode, pero kailangan ang dot 8 sa mga command na \"next\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Mana-navigate mo ang mga web page gamit ang command para pumasok sa browse mode, at pag-type sa mga shortcut na titik o numero</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Pag-navigate sa talahanayan</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">I-off ang setting ng braille display?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Puwede mo itong i-on ulit anumang oras sa mga setting ng SandFly</string>

@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">ይዘት</string>
   <string name="bd_cmd_subcategory_title_headings">ርዕሶች</string>
   <string name="bd_cmd_subcategory_title_controls">መቆጣጠሪያዎች</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">የአሰሳ ሁነታ ውስጥ ለመግባት ትዕዛዙን በመጠቀም ከዚያ የሚከተሉትን የፊደል ወይም ቁጥር አቋራጮች በመተየብ ድረ-ገፆችን በፍጥነት ማሰስ ይችላሉ።\n\nእንዲሁም እነዚህ አቋራጮች የአሰሳ ሁነታ ውስጥ ሳይገባ ጥቅም ላይ መዋል ይችላሉ፣ ነገር ግን ወደ «ቀጣይ» ትዕዛዞቹ ነጥብ 8 ማከል ያስፈልግዎታል</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">የአሰሳ ሁነታ ውስጥ ለመግባት ትዕዛዙን በመጠቀም ከዚያ የሚከተሉትን የፊደል ወይም ቁጥር አቋራጮች በመተየብ ድረ-ገፆችን በፍጥነት ማሰስ ይችላሉ።</string>
   <string name="bd_cmd_subcategory_title_web_navigation">የሠንጠረዥ አሰሳ</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">የብሬይል ማሳያ ቅንብር ይጥፋ?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">በማንኛውም ጊዜ በSandFly ቅንብሮች ውስጥ እንደገና ሊያበሩት ይችላሉ</string>

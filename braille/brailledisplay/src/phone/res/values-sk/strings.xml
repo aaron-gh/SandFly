@@ -306,7 +306,7 @@
   <string name="bd_cmd_subcategory_title_content">Obsah</string>
   <string name="bd_cmd_subcategory_title_headings">Nadpisy</string>
   <string name="bd_cmd_subcategory_title_controls">Ovládanie</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Na webových stránkach môžete rýchlo prechádzať pomocou príkazu na prechod do režimu prehliadania a následným zadaním nasledujúcich skratiek s písmenami alebo číslicami.\n\nTieto skratky môžete používať aj bez prechodu do režimu prehliadania, ale k príkazom „ďalej“ budete musieť pridať bod osem.</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Na webových stránkach môžete rýchlo prechádzať pomocou príkazu na prechod do režimu prehliadania a následným zadaním nasledujúcich skratiek s písmenami alebo číslicami.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Navigácia v tabuľke</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Chcete vypnúť nastavenie braillovského displeja?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Môžete ho kedykoľvek znova zapnúť v nastaveniach aplikácie SandFly</string>

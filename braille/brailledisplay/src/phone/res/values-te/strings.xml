@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">కంటెంట్</string>
   <string name="bd_cmd_subcategory_title_headings">హెడింగ్‌లు</string>
   <string name="bd_cmd_subcategory_title_controls">కంట్రోల్స్</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">బ్రౌజ్ మోడ్‌లోకి ఎంటర్ కావడానికి, కమాండ్‌ను ఉపయోగించి, కింది అక్షరం లేదా నంబర్ షార్ట్‌కట్‌లను టైప్ చేయడం ద్వారా మీరు వెబ్ పేజీలను త్వరగా నావిగేట్ చేయవచ్చు\n\nఈ షార్ట్‌కట్‌లను బ్రౌజ్ మోడ్‌లోకి ప్రవేశించకుండా కూడా ఉపయోగించవచ్చు, కానీ మీరు \"తదుపరి\" కమాండ్‌లకు డాట్ 8 జోడించాలి</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">బ్రౌజ్ మోడ్‌లోకి ఎంటర్ కావడానికి, కమాండ్‌ను ఉపయోగించి, కింది అక్షరం లేదా నంబర్ షార్ట్‌కట్‌లను టైప్ చేయడం ద్వారా మీరు వెబ్ పేజీలను త్వరగా నావిగేట్ చేయవచ్చు</string>
   <string name="bd_cmd_subcategory_title_web_navigation">టేబుల్ నావిగేషన్</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">బ్రెయిలీ డిస్‌ప్లే సెట్టింగ్‌ను ఆఫ్ చేయాలా?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">మీరు SandFly సెట్టింగ్‌లలో ఎప్పుడైనా దాన్ని మళ్లీ ఆన్ చేయవచ్చు</string>

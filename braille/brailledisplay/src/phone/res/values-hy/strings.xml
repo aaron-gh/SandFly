@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Բովանդակություն</string>
   <string name="bd_cmd_subcategory_title_headings">Վերնագրեր</string>
   <string name="bd_cmd_subcategory_title_controls">Կարգավորումներ</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Արագ բացեք վեբ էջերը՝ օգտագործելով դիտարկման ռեժիմին անցնելու հրամանը, ապա մուտքագրելով ստեղնաշարի ստորև դյուրանցումները\n\nԴյուրանցումները նաև կարելի է օգտագործել՝ առանց անցնելու դիտարկման ռեժիմին, սակայն ավելացնելով կետ 8-ը «Հաջորդ» հրամաններին</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Արագ բացեք վեբ էջերը՝ օգտագործելով դիտարկման ռեժիմին անցնելու հրամանը, ապա մուտքագրելով ստեղնաշարի ստորև դյուրանցումները</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Նավիգացիան աղյուսակում</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Անջատե՞լ բրայլյան էկրանի կարգավորումը</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Ցանկացած ժամանակ կարող եք SandFly-ի կարգավորումներում այն նորից միացնել</string>

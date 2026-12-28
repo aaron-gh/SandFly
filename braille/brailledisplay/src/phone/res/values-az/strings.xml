@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Kontent</string>
   <string name="bd_cmd_subcategory_title_headings">Başlıqlar</string>
   <string name="bd_cmd_subcategory_title_controls">Nizamlayıcılar</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Veb-səhifələrdə sürətlə hərəkət etmək üçün axtarış rejiminə daxil olmaq əmrindən istifadə edə, sonra aşağıdakı hərf və ya rəqəm qısayollarını yaza bilərsiniz.\n\nBu qısayollardan axtarış rejiminə daxil olmadan da istifadə etmək mümkündür, lakin \"növbəti\" əmrlərinə nöqtə 8 düyməsini əlavə etməli olacaqsınız</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Veb-səhifələrdə sürətlə hərəkət etmək üçün axtarış rejiminə daxil olmaq əmrindən istifadə edə, sonra aşağıdakı hərf və ya rəqəm qısayollarını yaza bilərsiniz.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Cədvəl naviqasiyası</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Brayl displeyi ayarı deaktiv edilsin?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">İstənilən vaxt SandFly ayarlarında onu yenidən aktiv edə bilərsiniz</string>

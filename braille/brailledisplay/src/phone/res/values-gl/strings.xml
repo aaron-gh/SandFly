@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Contido</string>
   <string name="bd_cmd_subcategory_title_headings">Cabeceiras</string>
   <string name="bd_cmd_subcategory_title_controls">Controis</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Poderás consultar páxinas web rapidamente usando o comando para abrir o modo de navegación e despois escribindo os seguintes atallos de números ou letras\n\nEstes atallos tamén poden utilizarse sen entrar no modo de navegación, pero para iso terás que engadir o punto 8 aos comandos de \"seguinte\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Poderás consultar páxinas web rapidamente usando o comando para abrir o modo de navegación e despois escribindo os seguintes atallos de números ou letras</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Navegación por táboas</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Queres desactivar a opción de configuración da liña braille?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Poderás activala de novo cando queiras na configuración de SandFly</string>

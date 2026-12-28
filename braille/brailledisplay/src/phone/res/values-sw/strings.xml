@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Maudhui</string>
   <string name="bd_cmd_subcategory_title_headings">Vichwa</string>
   <string name="bd_cmd_subcategory_title_controls">Vidhibiti</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Unaweza kusogeza haraka kurasa za wavuti kwa kutumia amri ili kuingia kwenye hali ya kuvinjari, kisha uandike njia za mkato za herufi au namba zifuatazo\n\nNjia hizi za mkato zinaweza pia kutumika bila kuingia katika hali ya kuvinjari, lakini utahitaji kubofya nukta ya 8 pamoja na amri za \"inayofuata\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Unaweza kusogeza haraka kurasa za wavuti kwa kutumia amri ili kuingia kwenye hali ya kuvinjari, kisha uandike njia za mkato za herufi au namba zifuatazo</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Usogezaji katika jedwali</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Ungependa kuzima mipangilio ya skrini ya nukta nundu?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Unaweza kuiwasha tena kwenye mipangilio ya SandFly wakati wowote</string>

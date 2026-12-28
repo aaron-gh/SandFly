@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Contenu</string>
   <string name="bd_cmd_subcategory_title_headings">Titres</string>
   <string name="bd_cmd_subcategory_title_controls">Commandes</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Vous pouvez naviguer rapidement sur les pages Web en utilisant la commande permettant de passer en mode navigation, puis en saisissant les raccourcis clavier (sous forme de lettre ou de nombre) suivants\n\nCes raccourcis peuvent également être utilisés sans passer en mode navigation, mais vous devrez ajouter le point 8 aux commandes \"suivant\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Vous pouvez naviguer rapidement sur les pages Web en utilisant la commande permettant de passer en mode navigation, puis en saisissant les raccourcis clavier (sous forme de lettre ou de nombre) suivants</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Navigation dans le tableau</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Désactiver le paramètre de la plage braille ?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Vous pouvez le réactiver à tout moment dans les paramètres SandFly</string>

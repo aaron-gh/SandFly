@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">ಕಂಟೆಂಟ್</string>
   <string name="bd_cmd_subcategory_title_headings">ಶೀರ್ಷಿಕೆಗಳು</string>
   <string name="bd_cmd_subcategory_title_controls">ಕಂಟ್ರೋಲ್‌ಗಳು</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">ಬ್ರೌಸ್ ಮೋಡ್‌ಗೆ ಪ್ರವೇಶಿಸಲು ಕಮಾಂಡ್ ಬಳಸಿಕೊಂಡು, ನಂತರ ಕೆಳಗಿನ ಅಕ್ಷರ/ಸಂಖ್ಯೆಯ ಶಾರ್ಟ್‌ಕಟ್ ಟೈಪ್ ಮಾಡುವ ಮೂಲಕ ನೀವು ವೆಬ್ ಪುಟವನ್ನು ತ್ವರಿತವಾಗಿ ನ್ಯಾವಿಗೇಟ್ ಮಾಡಬಹುದು\n\nಈ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ಬ್ರೌಸ್ ಮೋಡ್‌ಗೆ ಪ್ರವೇಶಿಸದೆ ಬಳಸಬಹುದು, ಆದರೆ \"ಮುಂದಿನ\" ಕಮಾಂಡ್‌ಗಳಿಗೆ ಡಾಟ್ 8 ಸೇರಿಸಬೇಕು</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">ಬ್ರೌಸ್ ಮೋಡ್‌ಗೆ ಪ್ರವೇಶಿಸಲು ಕಮಾಂಡ್ ಬಳಸಿಕೊಂಡು, ನಂತರ ಕೆಳಗಿನ ಅಕ್ಷರ/ಸಂಖ್ಯೆಯ ಶಾರ್ಟ್‌ಕಟ್ ಟೈಪ್ ಮಾಡುವ ಮೂಲಕ ನೀವು ವೆಬ್ ಪುಟವನ್ನು ತ್ವರಿತವಾಗಿ ನ್ಯಾವಿಗೇಟ್ ಮಾಡಬಹುದು</string>
   <string name="bd_cmd_subcategory_title_web_navigation">ಟೇಬಲ್ ನ್ಯಾವಿಗೇಷನ್</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಆಫ್ ಮಾಡಬೇಕೆ?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">SandFly ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ನೀವು ಯಾವಾಗ ಬೇಕಾದರೂ ಅದನ್ನು ಮತ್ತೆ ಆನ್ ಮಾಡಬಹುದು</string>

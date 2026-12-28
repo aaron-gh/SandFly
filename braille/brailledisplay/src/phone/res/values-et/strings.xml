@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Sisu</string>
   <string name="bd_cmd_subcategory_title_headings">Pealkirjad</string>
   <string name="bd_cmd_subcategory_title_controls">Juhtelemendid</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Saate kiirelt veebilehtede vahel liikuda, kasutades sirvimisrežiimi sisenemise käsku ja sisestades järgmise tähe- või numbriotsetee.\n\nNeid otseteid saab kasutada ka väljaspool sirvimisrežiimi, kuid peate lisama järgmistele käskudele punkt 8.</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Saate kiirelt veebilehtede vahel liikuda, kasutades sirvimisrežiimi sisenemise käsku ja sisestades järgmise tähe- või numbriotsetee.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Tabelis navigeerimine</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Kas lülitada Braille ekraani seade välja?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Saate selle SandFlyi seadetes alati uuesti sisse lülitada</string>

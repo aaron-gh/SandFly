@@ -304,7 +304,7 @@
   <string name="bd_cmd_subcategory_title_content">Conținut</string>
   <string name="bd_cmd_subcategory_title_headings">Titluri</string>
   <string name="bd_cmd_subcategory_title_controls">Comenzi</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Poți naviga rapid în paginile web folosind comanda pentru intrarea în modul de navigare, apoi tastând următoarele comenzi rapide cu litere sau cifre\n\nAceste comenzi rapide pot fi folosite și fără a intra în modul de navigare, dar va trebui să adaugi punctul 8 la comenzile de tip Înainte</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Poți naviga rapid în paginile web folosind comanda pentru intrarea în modul de navigare, apoi tastând următoarele comenzi rapide cu litere sau cifre</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Navigare în tabel</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Dezactivezi setarea afișajului Braille?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">O poți reactiva oricând din setările SandFly</string>

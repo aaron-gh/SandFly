@@ -304,7 +304,7 @@
   <string name="bd_cmd_subcategory_title_content">Sadržaj</string>
   <string name="bd_cmd_subcategory_title_headings">Naslovi</string>
   <string name="bd_cmd_subcategory_title_controls">Kontrole</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Možete se brzo kretati web stranicama pomoću naredbe za ulazak u način rada za pregledanje, a zatim upisivanjem sljedećih prečica sa slovima i brojevima\n\nOve prečice se mogu koristiti i bez ulaska u način rada za pregledanje, ali naredbama \"naprijed\" trebate dodati tačku 8</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Možete se brzo kretati web stranicama pomoću naredbe za ulazak u način rada za pregledanje, a zatim upisivanjem sljedećih prečica sa slovima i brojevima</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Kretanje tabelom</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Isključiti postavku Brailleovog ekrana?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Možete je ponovo uključiti bilo kada u postavkama SandFlya</string>

@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Inhalte</string>
   <string name="bd_cmd_subcategory_title_headings">Überschriften</string>
   <string name="bd_cmd_subcategory_title_controls">Steuerelemente</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Du kannst Webseiten schnell bedienen, indem du den Befehl zum Starten des Browsemodus verwendest und dann die folgenden Buchstaben- oder Zahlenkürzel eingibst\n\nDiese Kürzel können auch außerhalb des Browsemodus verwendet werden, aber du musst den „Weiter“-Befehlen Punkt 8 hinzufügen</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Du kannst Webseiten schnell bedienen, indem du den Befehl zum Starten des Browsemodus verwendest und dann die folgenden Buchstaben- oder Zahlenkürzel eingibst</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Navigation in Tabellen</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Einstellung für die Braillezeile ausschalten?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Du kannst die Funktion in den SandFly-Einstellungen jederzeit wieder einschalten</string>

@@ -306,7 +306,7 @@
   <string name="bd_cmd_subcategory_title_content">Treści</string>
   <string name="bd_cmd_subcategory_title_headings">Nagłówki</string>
   <string name="bd_cmd_subcategory_title_controls">Kontrolki</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Możesz szybko poruszać się po stronach internetowych, używając polecenia przejścia do trybu przeglądania i wpisując skróty literowe lub numeryczne\n\nMożna ich też używać poza tym trybem, dodając do poleceń „dalej” punkt 8</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Możesz szybko poruszać się po stronach internetowych, używając polecenia przejścia do trybu przeglądania i wpisując skróty literowe lub numeryczne</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Nawigacja w tabeli</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Wyłączyć ustawienie monitora brajlowskiego?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Możesz je włączyć ponownie w dowolnym momencie w ustawieniach SandFly</string>

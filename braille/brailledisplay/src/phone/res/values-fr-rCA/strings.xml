@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Contenu</string>
   <string name="bd_cmd_subcategory_title_headings">Titres</string>
   <string name="bd_cmd_subcategory_title_controls">Commandes</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Naviguez sur les pages Web en passant en mode Parcourir, puis en tapant les raccourcis de lettres/chiffres\n\nCes raccourcis peuvent aussi être utilisés sans passer en mode Parcourir, mais vous devrez ajouter le point 8 aux commandes « suivantes »</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Naviguez sur les pages Web en passant en mode Parcourir, puis en tapant les raccourcis de lettres/chiffres</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Navigation dans les tableaux</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Désactiver le paramètre de l\'afficheur braille?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Vous pouvez le réactiver à tout moment dans les paramètres de SandFly</string>

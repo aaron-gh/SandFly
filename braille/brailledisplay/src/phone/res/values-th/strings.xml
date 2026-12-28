@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">เนื้อหา</string>
   <string name="bd_cmd_subcategory_title_headings">ส่วนหัว</string>
   <string name="bd_cmd_subcategory_title_controls">การควบคุม</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">ไปที่หน้าเว็บได้อย่างรวดเร็วด้วยคำสั่งเพื่อเข้าสู่โหมดอ่าน แล้วพิมพ์ตัวอักษรหรือตัวเลขต่อไปนี้บนแป้นพิมพ์ลัด\n\nรวมถึงใช้แป้นพิมพ์ลัดได้โดยไม่ต้องเข้าสู่โหมดอ่าน แต่จะต้องเพิ่มจุด 8 ลงในคำสั่ง \"ถัดไป\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">ไปที่หน้าเว็บได้อย่างรวดเร็วด้วยคำสั่งเพื่อเข้าสู่โหมดอ่าน แล้วพิมพ์ตัวอักษรหรือตัวเลขต่อไปนี้บนแป้นพิมพ์ลัด</string>
   <string name="bd_cmd_subcategory_title_web_navigation">การไปยังส่วนต่างๆ ของตาราง</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">ปิดการตั้งค่าจอแสดงผลอักษรเบรลล์ใช่ไหม</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">คุณเปิดใหม่ได้ทุกเมื่อในการตั้งค่า SandFly</string>

@@ -306,7 +306,7 @@
   <string name="bd_cmd_subcategory_title_content">Контент</string>
   <string name="bd_cmd_subcategory_title_headings">Заголовки</string>
   <string name="bd_cmd_subcategory_title_controls">Интерактивные элементы</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Чтобы быстро перемещаться по веб-странице, введите команду для перехода в режим обзора, а затем используйте буквенные и цифровые команды.\n\nЭти команды также можно использовать не в режиме обзора, но понадобится добавить точку 8 к командам перехода к следующему элементу.</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Чтобы быстро перемещаться по веб-странице, введите команду для перехода в режим обзора, а затем используйте буквенные и цифровые команды.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Навигация по таблице</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Отключить параметр дисплея Брайля?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Вы можете в любое время включить его в настройках SandFly.</string>

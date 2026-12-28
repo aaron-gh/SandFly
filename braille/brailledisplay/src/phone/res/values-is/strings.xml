@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Efni</string>
   <string name="bd_cmd_subcategory_title_headings">Fyrirsagnir</string>
   <string name="bd_cmd_subcategory_title_controls">Stýringar</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Þú getur skoðað vefsíður á fljótlegri hátt með því að nota skipunina um að fara í flettiham og slá síðan inn eftirfarandi stafa- eða talnaflýtileiðir\n\nÞú getur einnig notað þessar flýtileiðir án þess að fara í flettiham en þá þarftu að bæta punkti og 8 við skipanir um að fara áfram.</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Þú getur skoðað vefsíður á fljótlegri hátt með því að nota skipunina um að fara í flettiham og slá síðan inn eftirfarandi stafa- eða talnaflýtileiðir</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Töflufletting</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Slökkva á stillingum blindraletursskjás?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Þú getur kveikt aftur á þessu hvenær sem er í SandFly-stillingum</string>

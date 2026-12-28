@@ -304,7 +304,7 @@
   <string name="bd_cmd_subcategory_title_content">Sadržaj</string>
   <string name="bd_cmd_subcategory_title_headings">Naslovi</string>
   <string name="bd_cmd_subcategory_title_controls">Kontrole</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Možete se brzo kretati web-stranicama pomoću naredbe za ulazak u način pregledavanja, a zatim upisivanjem sljedećih prečaca sa slovima ili brojevima\n\nTi se prečaci mogu upotrebljavati i bez ulaska u način pregledavanja, ali naredbama Sljedeće trebate dodati točku 8</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Možete se brzo kretati web-stranicama pomoću naredbe za ulazak u način pregledavanja, a zatim upisivanjem sljedećih prečaca sa slovima ili brojevima</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Navigacija tablicom</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Želite li isključiti postavku brajevog retka?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Uvijek ga možete ponovo uključiti u postavkama SandFlya.</string>

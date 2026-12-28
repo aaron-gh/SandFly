@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Sisältö</string>
   <string name="bd_cmd_subcategory_title_headings">Otsikot</string>
   <string name="bd_cmd_subcategory_title_controls">Asetukset</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Siirry verkkosivuilla selaustilaan siirtymiskomennolla ja kirjoittamalla seuraavat kirjain- tai numeropikanäppäimet\n\nNe toimivat myös ilman selaustilaa (lisää piste 8 \"seuraava\"-komentoihin)</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Siirry verkkosivuilla selaustilaan siirtymiskomennolla ja kirjoittamalla seuraavat kirjain- tai numeropikanäppäimet</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Taulukossa siirtyminen</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Laitetaanko pistekirjoitusnäytön asetus pois päältä?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Voit laittaa sen päälle milloin tahansa SandFly-asetuksista</string>

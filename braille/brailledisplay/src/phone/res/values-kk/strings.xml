@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Контент</string>
   <string name="bd_cmd_subcategory_title_headings">Тақырыптар</string>
   <string name="bd_cmd_subcategory_title_controls">Басқару элементтері</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Шолу режиміне кіретін пәрменді қолданып, содан кейін келесі әріптік не сандық жылдам пәрмендерді теріп, веб-беттерді тез шарлай аласыз.\n\nБұл жылдам пәрмендерді шолу режиміне кірмей-ақ пайдалануға да болады, бірақ \"келесі\" пәрмендеріне 8-нүктені қосу қажет.</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Шолу режиміне кіретін пәрменді қолданып, содан кейін келесі әріптік не сандық жылдам пәрмендерді теріп, веб-беттерді тез шарлай аласыз.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Кесте навигациясы</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Брайль дисплейі параметрін өшіру керек пе?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Оны кез келген уақытта SandFly параметрлерінен қайта қосуға болады.</string>

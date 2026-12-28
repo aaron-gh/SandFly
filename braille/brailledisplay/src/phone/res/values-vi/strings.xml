@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Nội dung</string>
   <string name="bd_cmd_subcategory_title_headings">Tiêu đề</string>
   <string name="bd_cmd_subcategory_title_controls">Các chế độ kiểm soát</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Bạn có thể di chuyển nhanh giữa các trang web bằng cách dùng lệnh để vào chế độ duyệt web rồi nhập các phím tắt chữ cái/số sau đây\n\nBạn cũng có thể dùng các phím tắt này mà không vào chế độ duyệt web nhưng cần thêm dấu chấm 8 vào lệnh \"tiếp theo\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Bạn có thể di chuyển nhanh giữa các trang web bằng cách dùng lệnh để vào chế độ duyệt web rồi nhập các phím tắt chữ cái/số sau đây</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Thao tác trên bảng</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Tắt chế độ cài đặt màn hình chữ nổi?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Bạn có thể bật lại màn hình chữ nổi bất cứ lúc nào trong phần cài đặt SandFly</string>

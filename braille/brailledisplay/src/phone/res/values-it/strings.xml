@@ -304,7 +304,7 @@
   <string name="bd_cmd_subcategory_title_content">Contenuti</string>
   <string name="bd_cmd_subcategory_title_headings">Intestazioni</string>
   <string name="bd_cmd_subcategory_title_controls">Controlli</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Puoi navigare rapidamente nelle pagine web utilizzando il comando per attivare la modalità navigazione, quindi digitando le seguenti scorciatoie con lettere o numeri\n\nQueste scorciatoie possono essere utilizzate anche senza attivare la modalità navigazione, ma dovrai aggiungere il punto 8 ai comandi \"successivi\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Puoi navigare rapidamente nelle pagine web utilizzando il comando per attivare la modalità navigazione, quindi digitando le seguenti scorciatoie con lettere o numeri</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Navigazione nella tabella</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Disattivare le impostazioni del display braille?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Puoi riattivarlo in qualsiasi momento nelle impostazioni di SandFly</string>

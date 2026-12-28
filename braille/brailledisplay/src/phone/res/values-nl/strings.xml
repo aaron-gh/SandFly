@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Content</string>
   <string name="bd_cmd_subcategory_title_headings">Koppen</string>
   <string name="bd_cmd_subcategory_title_controls">Bediening</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Je kunt snel op webpagina\'s navigeren door de opdracht te gebruiken om de browsemodus te openen en dan de volgende letter- of cijfersneltoetsen te typen\n\nJe kunt deze sneltoetsen ook gebruiken zonder de browsemodus te openen, maar dan moet je punt 8 toevoegen aan de volgende opdrachten</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Je kunt snel op webpagina\'s navigeren door de opdracht te gebruiken om de browsemodus te openen en dan de volgende letter- of cijfersneltoetsen te typen</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Tabelnavigatie</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Instelling voor brailleleesregel uitzetten?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Je kunt deze altijd weer aanzetten via Instellingen voor SandFly</string>

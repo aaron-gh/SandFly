@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">সমল</string>
   <string name="bd_cmd_subcategory_title_headings">শিৰোনাম</string>
   <string name="bd_cmd_subcategory_title_controls">নিয়ন্ত্ৰণ</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">আপুনি ব্ৰাউজ কৰাৰ ম’ডত সোমোৱাৰ কামাণ্ডটো ব্যৱহাৰ কৰি তাৰ পাছত তলত দিয়া আখৰ বা সংখ্যাৰ শ্বৰ্টকাটটো টাইপ কৰি ৱেব পৃষ্ঠাসমূহ ক্ষিপ্ৰভাৱে নেভিগে’ট কৰিব পাৰে\n\nব্ৰাউজ কৰাৰ ম’ডটোত নোসোমোৱাকৈও এই শ্বৰ্টকাটসমূহ ব্যৱহাৰ কৰিব পাৰি কিন্তু আপুনি \"পৰৱৰ্তী\" কামাণ্ডটোত বিন্দু ৮ যোগ দিব লাগিব</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">আপুনি ব্ৰাউজ কৰাৰ ম’ডত সোমোৱাৰ কামাণ্ডটো ব্যৱহাৰ কৰি তাৰ পাছত তলত দিয়া আখৰ বা সংখ্যাৰ শ্বৰ্টকাটটো টাইপ কৰি ৱেব পৃষ্ঠাসমূহ ক্ষিপ্ৰভাৱে নেভিগে’ট কৰিব পাৰে</string>
   <string name="bd_cmd_subcategory_title_web_navigation">তালিকাৰ নেভিগে’শ্বন</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">ব্ৰেইল ডিছপ্লে’ৰ ছেটিং অফ কৰিবনে?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">আপুনি SandFlyৰ ছেটিঙত এইটো যিকোনো সময়তে পুনৰ অন কৰিব পাৰে</string>

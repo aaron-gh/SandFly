@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">內容</string>
   <string name="bd_cmd_subcategory_title_headings">標題</string>
   <string name="bd_cmd_subcategory_title_controls">控制選項</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">使用指令進入瀏覽模式後，輸入下列字母或數字快速鍵，即可快速瀏覽網頁\n\n即使不進入瀏覽模式，也可以使用這些快速鍵，但必須在「下一個」指令中加入點 8</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">使用指令進入瀏覽模式後，輸入下列字母或數字快速鍵，即可快速瀏覽網頁</string>
   <string name="bd_cmd_subcategory_title_web_navigation">表格瀏覽</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">要關閉點字顯示器設定嗎？</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">你隨時可以前往 SandFly 設定重新開啟</string>

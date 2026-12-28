@@ -306,7 +306,7 @@
   <string name="bd_cmd_subcategory_title_content">Turinys</string>
   <string name="bd_cmd_subcategory_title_headings">Antraštės</string>
   <string name="bd_cmd_subcategory_title_controls">Valdikliai</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Sparčiai naršykite tinklalapius: naudodami komandą įjunkite naršymo režimą, tada įveskite toliau nurodytus raidžių arba skaičių šaukinius.\n\nŠiuos šaukinius taip pat galima naudoti neįjungus naršymo režimo, bet prie komandų „kitas“ turėsite pridėti 8 tašką</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Sparčiai naršykite tinklalapius: naudodami komandą įjunkite naršymo režimą, tada įveskite toliau nurodytus raidžių arba skaičių šaukinius.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Lentelių naršymas</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Išjungti Brailio rašmenų ekrano nustatymą?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Bet kada galite jį vėl įjungti „SandFly“ nustatymuose</string>

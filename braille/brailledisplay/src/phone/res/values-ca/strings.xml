@@ -304,7 +304,7 @@
   <string name="bd_cmd_subcategory_title_content">Contingut</string>
   <string name="bd_cmd_subcategory_title_headings">Encapçalaments</string>
   <string name="bd_cmd_subcategory_title_controls">Controls</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Pots navegar ràpidament per les pàgines web utilitzant l\'ordre per entrar al mode de navegació i, a continuació, escrivint les dreceres de lletres o números següents.\n\nAquestes dreceres també es poden utilitzar sense entrar al mode de navegació, però hauràs d\'afegir el punt 8 a les ordres \"següents\".</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Pots navegar ràpidament per les pàgines web utilitzant l\'ordre per entrar al mode de navegació i, a continuació, escrivint les dreceres de lletres o números següents.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Navegació per taules</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Vols desactivar l\'opció de configuració de la pantalla braille?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Pots tornar a activar-la en qualsevol moment a la configuració de SandFly</string>

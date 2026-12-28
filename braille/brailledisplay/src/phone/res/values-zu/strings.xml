@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Ikhontenti</string>
   <string name="bd_cmd_subcategory_title_headings">Izihloko</string>
   <string name="bd_cmd_subcategory_title_controls">Izilawuli</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Ungasesha amakhasi ewebhu ngomyalo wokufaka imodi yokubhrawuza, thayipha izinqamuleli\n\nZingasetshenziswa ngaphandle kwemodi yokubhrawuza, kodwa uzodinga ukufaka ichashazi 8 emiyalweni \"elandelayo\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Ungasesha amakhasi ewebhu ngomyalo wokufaka imodi yokubhrawuza, thayipha izinqamuleli</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Ukufuna kwethebula</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Vala amasethingi wesibonisi se-braille?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Ungayivula futhi noma nini kumasethingi we-SandFly</string>

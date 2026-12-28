@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">कन्टेन्ट</string>
   <string name="bd_cmd_subcategory_title_headings">शीर्षकहरू</string>
   <string name="bd_cmd_subcategory_title_controls">कन्ट्रोलहरू</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">तपाईं ब्राउज मोडमा जाने कमान्ड प्रयोग गरेर अनि निम्न अक्षर वा अङ्कका सर्टकटहरू टाइप गरेर वेबपेजहरू तुरुन्तै नेभिगेट गर्न सक्नुहुन्छ\n\nयी सर्टकटहरू ब्राउज मोडमा नगइकन पनि प्रयोग गर्न सकिन्छ तर तपाईंले \"अर्का\" कमान्डहरूमा डट ८ हाल्नु पर्ने हुन्छ</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">तपाईं ब्राउज मोडमा जाने कमान्ड प्रयोग गरेर अनि निम्न अक्षर वा अङ्कका सर्टकटहरू टाइप गरेर वेबपेजहरू तुरुन्तै नेभिगेट गर्न सक्नुहुन्छ</string>
   <string name="bd_cmd_subcategory_title_web_navigation">तालिकाको नेभिगेसन</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">ब्रेल डिस्प्लेको सेटिङ अफ गर्ने हो?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">तपाईं SandFly का सेटिङमा गई जुनसुकै बेला यो सेटिङ अन गर्न सक्नुहुन्छ</string>

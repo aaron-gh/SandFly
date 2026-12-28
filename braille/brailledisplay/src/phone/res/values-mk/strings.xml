@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Содржини</string>
   <string name="bd_cmd_subcategory_title_headings">Наслови</string>
   <string name="bd_cmd_subcategory_title_controls">Контроли</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Може брзо да се префрлате од едни на други веб-страници со користење на наредбата за влегување во режим на прелистување, а потоа со внесување на следниве кратенки за букви или броеви\n\nКратенкиве може да се користат и без да се влезе во режим на прелистување, но ќе треба да ја додадете точката 8 на наредбите „следно“</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Може брзо да се префрлате од едни на други веб-страници со користење на наредбата за влегување во режим на прелистување, а потоа со внесување на следниве кратенки за букви или броеви</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Движење низ табелата</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Да се исклучи поставката за уредот за приказ на брајово писмо?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Може да ја вклучите повторно во секое време во поставките за SandFly</string>

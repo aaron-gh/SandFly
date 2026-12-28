@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">कॉन्टेंट</string>
   <string name="bd_cmd_subcategory_title_headings">हेडिंग</string>
   <string name="bd_cmd_subcategory_title_controls">कंट्रोल</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">आपके पास वेब पेजों पर तेज़ी से नेविगेट करने का विकल्प होता है. इसके लिए, \'ब्राउज़ करें\' मोड में जाने का निर्देश इस्तेमाल करें. इसके बाद, यहां दिए गए अक्षर या नंबर वाले शॉर्टकट टाइप करें\n\nइन शॉर्टकट का इस्तेमाल, \'ब्राउज़ करें\' मोड में जाए बिना भी किया जा सकता है. हालांकि, आपको \"अगले\" निर्देशों के साथ डॉट (बिंदु) 8 को भी दबाना होगा</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">आपके पास वेब पेजों पर तेज़ी से नेविगेट करने का विकल्प होता है. इसके लिए, \'ब्राउज़ करें\' मोड में जाने का निर्देश इस्तेमाल करें. इसके बाद, यहां दिए गए अक्षर या नंबर वाले शॉर्टकट टाइप करें</string>
   <string name="bd_cmd_subcategory_title_web_navigation">टेबल नेविगेशन</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">क्या आपको ब्रेल डिसप्ले की सुविधा बंद करनी है?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">SandFly की सेटिंग में जाकर, इसे कभी भी दोबारा चालू किया जा सकता है</string>

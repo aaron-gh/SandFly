@@ -306,7 +306,7 @@
   <string name="bd_cmd_subcategory_title_content">Obsah</string>
   <string name="bd_cmd_subcategory_title_headings">Nadpisy</string>
   <string name="bd_cmd_subcategory_title_controls">Ovládací prvky</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Webové stránky můžete rychle procházet tak, že pomocí příkazu přejdete do režimu procházení a pak budete zadávat následující písmenné nebo číselné zkratky\n\nTyto zkratky lze použít i bez aktivace režimu procházení, ale k příkazům „další“ budete muset přidat bod 8.</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Webové stránky můžete rychle procházet tak, že pomocí příkazu přejdete do režimu procházení a pak budete zadávat následující písmenné nebo číselné zkratky</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Navigace v tabulce</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Vypnout nastavení hmatového displeje?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Kdykoli ho můžete v nastavení funkce SandFly znovu zapnout</string>

@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Контент</string>
   <string name="bd_cmd_subcategory_title_headings">Аталыштар</string>
   <string name="bd_cmd_subcategory_title_controls">Башкаруу элементтери</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Кароо режимине өтүү буйругун колдонуп, төмөнкү тамга же сан ыкчам баскычтарын терип, веб-беттерди тез карай аласыз.\n\nБул ыкчам баскычтарды кароо режимине кирбей да колдонсо болот, бирок \"кийинки\" буйруктарга 8 чекитин кошушуңуз керек болот.</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Кароо режимине өтүү буйругун колдонуп, төмөнкү тамга же сан ыкчам баскычтарын терип, веб-беттерди тез карай аласыз.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Жадыбалдагы элементтерге өтүү</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Брайль дисплейи параметрин өчүрөсүзбү?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Аны каалаган убакта SandFly параметрлеринен кайра күйгүзсөңүз болот</string>

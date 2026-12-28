@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Innehåll</string>
   <string name="bd_cmd_subcategory_title_headings">Rubriker</string>
   <string name="bd_cmd_subcategory_title_controls">Kontroller</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Du kan snabbt navigera på webbsidor med kommandot för att aktivera läsläget och sedan skriva följande bokstavs- eller siffergenvägar\n\nDu kan även använda genvägarna utan läsläget, men då måste du lägga till punkt 8 i kommandona för nästa</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Du kan snabbt navigera på webbsidor med kommandot för att aktivera läsläget och sedan skriva följande bokstavs- eller siffergenvägar</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Tabellnavigering</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Vill du inaktivera inställningen för punktskriftsskärmen?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Du kan aktivera den igen när du vill i inställningarna för SandFly</string>

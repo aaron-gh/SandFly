@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Inhoud</string>
   <string name="bd_cmd_subcategory_title_headings">Opskrifte</string>
   <string name="bd_cmd_subcategory_title_controls">Kontroles</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Navigeer webbladsye vinnig met die opdrag om in blaaimodus te gaan. Tik dan die volgende letter- of syferkortpaaie\n\nDié kortpaaie kan ook gebruik word sonder om in blaaimodus te gaan, maar jy sal punt 8 by die “Volgende”-opdragte moet voeg</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Navigeer webbladsye vinnig met die opdrag om in blaaimodus te gaan. Tik dan die volgende letter- of syferkortpaaie</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Tabelnavigasie</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Skakel brailleskerminstelling af?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Jy kan dit enige tyd weer aanskakel in SandFly-instellings</string>

@@ -306,7 +306,7 @@
   <string name="bd_cmd_subcategory_title_content">Контент</string>
   <string name="bd_cmd_subcategory_title_headings">Заголовки</string>
   <string name="bd_cmd_subcategory_title_controls">Елементи керування</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Ви можете швидко переміщатися вебсторінками, використавши команду для переходу в режим перегляду, а потім — наведені нижче комбінації клавіш на клавіатурі.\n\nЇх також можна використовувати без переходу в режим перегляду, але до команд «Далі» потрібно додавати крапку 8.</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Ви можете швидко переміщатися вебсторінками, використавши команду для переходу в режим перегляду, а потім — наведені нижче комбінації клавіш на клавіатурі.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Навігація в таблиці</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Вимкнути налаштування брайлівського дисплея?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Ви можете будь-коли ввімкнути їх знову в налаштуваннях SandFly</string>

@@ -304,7 +304,7 @@
   <string name="bd_cmd_subcategory_title_content">Садржај</string>
   <string name="bd_cmd_subcategory_title_headings">Наслови</string>
   <string name="bd_cmd_subcategory_title_controls">Контроле</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Можете брзо да се крећете по веб-страницама помоћу команде за улазак у режим прегледања, после чега треба да унесете следеће пречице од слова или бројева\n\nОве пречице можете да користите и без уласка у режим прегледања, али морате да додате тачку 8 командама које обухватају термин „следеће“</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Можете брзо да се крећете по веб-страницама помоћу команде за улазак у режим прегледања, после чега треба да унесете следеће пречице од слова или бројева</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Кретање у табели</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Желите да искључите подешавање Брајевог екрана?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Увек можете да га поново укључите у подешавањима SandFly-а</string>

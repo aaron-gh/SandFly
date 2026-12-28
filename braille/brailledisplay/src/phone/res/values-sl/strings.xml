@@ -306,7 +306,7 @@
   <string name="bd_cmd_subcategory_title_content">Vsebina</string>
   <string name="bd_cmd_subcategory_title_headings">Naslovi</string>
   <string name="bd_cmd_subcategory_title_controls">Kontrolniki</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Po spletnih straneh se lahko hitro premikate tako, da uporabite ukaz za preklop v brskalni način in nato vnesete naslednje črkovne ali številske bližnjice.\n\nTe bližnjice lahko uporabljate tudi brez preklopa v brskalni način, vendar morate ukazom za »naprej« ali »naslednji« dodati piko 8.</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Po spletnih straneh se lahko hitro premikate tako, da uporabite ukaz za preklop v brskalni način in nato vnesete naslednje črkovne ali številske bližnjice.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Premikanje po tabeli</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Želite izklopiti nastavitev zaslona braille?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Kadar koli ga lahko znova vklopite v nastavitvah funkcije SandFly.</string>

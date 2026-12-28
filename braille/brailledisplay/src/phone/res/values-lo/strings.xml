@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">ເນື້ອຫາ</string>
   <string name="bd_cmd_subcategory_title_headings">ສ່ວນຫົວ</string>
   <string name="bd_cmd_subcategory_title_controls">ການຄວບຄຸມ</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">ທ່ານສາມາດນຳທາງໄປຫາສ່ວນຕ່າງໆຂອງໜ້າເວັບໄດ້ຢ່າງວ່ອງໄວໂດຍໃຊ້ຄຳສັ່ງເຂົ້າສູ່ໂໝດທ່ອງເວັບ, ຈາກນັ້ນພິມຕົວອັກສອນ ຫຼື ຕົວເລກທາງລັດຕໍ່ໄປນີ້\n\nທ່ານຍັງສາມາດໃຊ້ທາງລັດເຫຼົ່ານີ້ໄດ້ໂດຍບໍ່ຕ້ອງເຂົ້າສູ່ໂໝດທ່ອງເວັບ, ແຕ່ທ່ານຈະຕ້ອງເພີ່ມຈຸດ 8 ໃສ່ໃນຄຳສັ່ງ \"ຕໍ່ໄປ\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">ທ່ານສາມາດນຳທາງໄປຫາສ່ວນຕ່າງໆຂອງໜ້າເວັບໄດ້ຢ່າງວ່ອງໄວໂດຍໃຊ້ຄຳສັ່ງເຂົ້າສູ່ໂໝດທ່ອງເວັບ, ຈາກນັ້ນພິມຕົວອັກສອນ ຫຼື ຕົວເລກທາງລັດຕໍ່ໄປນີ້</string>
   <string name="bd_cmd_subcategory_title_web_navigation">ການນຳທາງຕາຕະລາງ</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">ປິດການຕັ້ງຄ່າຈໍສະແດງຜົນຕົວອັກສອນນູນບໍ?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">ທ່ານສາມາດເປີດໃຊ້ມັນຄືນໃໝ່ຕອນໃດກໍໄດ້ໃນການຕັ້ງຄ່າ SandFly</string>

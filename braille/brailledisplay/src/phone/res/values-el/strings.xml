@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Περιεχόμενο</string>
   <string name="bd_cmd_subcategory_title_headings">Επικεφαλίδες</string>
   <string name="bd_cmd_subcategory_title_controls">Στοιχεία ελέγχου</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Γρήγορη πλοήγηση σε ιστοσελίδες: Εντολή λειτουργίας περιήγησης και εισαγωγή συντομεύσεων γραμμάτων/αριθμών\n\nΧρήση συντομεύσεων και εκτός περιήγησης, αλλά απαιτείται dot 8 στις εντολές \"επόμενο\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Γρήγορη πλοήγηση σε ιστοσελίδες: Εντολή λειτουργίας περιήγησης και εισαγωγή συντομεύσεων γραμμάτων/αριθμών</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Πλοήγηση στον πίνακα</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Απενεργοποίηση ρύθμισης συσκευής μπράιγ;</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Μπορείτε να ενεργοποιήσετε ξανά την επιλογή οποιαδήποτε στιγμή στις ρυθμίσεις SandFly</string>

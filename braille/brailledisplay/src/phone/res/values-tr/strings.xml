@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">İçerik</string>
   <string name="bd_cmd_subcategory_title_headings">Başlıklar</string>
   <string name="bd_cmd_subcategory_title_controls">Denetimler</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Tarayıcı moduna girme komutunu kullandıktan sonra aşağıdaki harf veya sayı kısayollarını yazarak web sayfalarında hızlıca gezinebilirsiniz\n\nBu kısayollar, tarayıcı moduna girmeden de kullanılabilir ancak \"sonraki\" komutlarına 8. noktayı eklemeniz gerekir</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Tarayıcı moduna girme komutunu kullandıktan sonra aşağıdaki harf veya sayı kısayollarını yazarak web sayfalarında hızlıca gezinebilirsiniz</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Tabloda gezinme</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Braille ekran ayarı kapatılsın mı?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Bu ayarı istediğiniz zaman SandFly ayarlarından tekrar açabilirsiniz</string>

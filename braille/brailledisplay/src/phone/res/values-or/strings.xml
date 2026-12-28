@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">ବିଷୟବସ୍ତୁ</string>
   <string name="bd_cmd_subcategory_title_headings">ହେଡିଂ</string>
   <string name="bd_cmd_subcategory_title_controls">ନିୟନ୍ତ୍ରଣ</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">ଆପଣ ବ୍ରାଉଜ ମୋଡରେ ଏଣ୍ଟର କରିବା ପାଇଁ କମାଣ୍ଡକୁ ବ୍ୟବହାର କରି, ତା\'ପରେ ନିମ୍ନୋକ୍ତ ଅକ୍ଷର କିମ୍ବା ସଂଖ୍ୟା ସର୍ଟକଟକୁ ଟାଇପ କରି ୱେବ ପୃଷ୍ଠାଗୁଡ଼ିକୁ ଶୀଘ୍ର ନାଭିଗେଟ କରିପାରିବେ\n\nଏହି ସର୍ଟକଟଗୁଡ଼ିକୁ ବ୍ରାଉଜ ମୋଡରେ ଏଣ୍ଟର ନକରି ମଧ୍ୟ ବ୍ୟବହାର କରାଯାଇପାରିବ, କିନ୍ତୁ ଆପଣଙ୍କୁ \"ପରବର୍ତ୍ତୀ\" କମାଣ୍ଡଗୁଡ଼ିକରେ ଡଟ 8 ଯୋଗ କରିବାକୁ ହେବ</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">ଆପଣ ବ୍ରାଉଜ ମୋଡରେ ଏଣ୍ଟର କରିବା ପାଇଁ କମାଣ୍ଡକୁ ବ୍ୟବହାର କରି, ତା\'ପରେ ନିମ୍ନୋକ୍ତ ଅକ୍ଷର କିମ୍ବା ସଂଖ୍ୟା ସର୍ଟକଟକୁ ଟାଇପ କରି ୱେବ ପୃଷ୍ଠାଗୁଡ଼ିକୁ ଶୀଘ୍ର ନାଭିଗେଟ କରିପାରିବେ</string>
   <string name="bd_cmd_subcategory_title_web_navigation">ଟେବୁଲ ନାଭିଗେସନ</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">ବ୍ରେଲି ଡିସପ୍ଲେ ସେଟିଂକୁ ବନ୍ଦ କରିବେ?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">SandFly ସେଟିଂସରେ ଆପଣ ଏହାକୁ ଯେ କୌଣସି ସମୟରେ ପୁଣି ଚାଲୁ କରିପାରିବେ</string>

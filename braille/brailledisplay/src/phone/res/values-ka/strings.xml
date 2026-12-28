@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">კონტენტი</string>
   <string name="bd_cmd_subcategory_title_headings">სათაურები</string>
   <string name="bd_cmd_subcategory_title_controls">მართვის საშუალებები</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">ვებგვერდებზე სწრაფი ნავიგაცია შეგიძლიათ დათვალიერების რეჟიმში გადასვლის ბრძანებით და მომდევნო ასოების/რიცხვების მალსახმობების აკრეფით\n\nამ მალსახმობების გამოყენება დათვალიერების რეჟიმის გარეშეც შეიძლება, „შემდეგ“ ბრძანებებზე წერტილი 8-ს დამატებით</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">ვებგვერდებზე სწრაფი ნავიგაცია შეგიძლიათ დათვალიერების რეჟიმში გადასვლის ბრძანებით და მომდევნო ასოების/რიცხვების მალსახმობების აკრეფით</string>
   <string name="bd_cmd_subcategory_title_web_navigation">ცხრილის ნავიგაცია</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">გსურთ ბრაილის ეკრანის პარამეტრების გამორთვა?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">მისი ხელახლა ჩართვა ნებისმიერ დროს შეგიძლიათ SandFly-ის პარამეტრებიდან</string>

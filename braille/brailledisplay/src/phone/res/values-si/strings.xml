@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">අන්තර්ගතය</string>
   <string name="bd_cmd_subcategory_title_headings">සිරස්තල</string>
   <string name="bd_cmd_subcategory_title_controls">පාලන</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">බ්‍රව්සරය මාදිලියට ඇතුළු වීමට විධානය භාවිතා කර, පහත අකුරු හෝ අංක කෙටිමං ටයිප් කිරීමෙන් ඔබට වෙබ් පිටු ඉක්මනින් සැරිසැරීමට හැකිය\n\nමෙම කෙටිමං බ්‍රව්සරය මාදිලියට ඇතුළු නොවී ද භාවිතා කළ හැකිය, නමුත් ඔබට \"මීළඟ\" විධානවලට තිත් 8 එක් කිරීමට අවශ්‍ය වනු ඇත</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">බ්‍රව්සරය මාදිලියට ඇතුළු වීමට විධානය භාවිතා කර, පහත අකුරු හෝ අංක කෙටිමං ටයිප් කිරීමෙන් ඔබට වෙබ් පිටු ඉක්මනින් සැරිසැරීමට හැකිය</string>
   <string name="bd_cmd_subcategory_title_web_navigation">වගු සංචාලනය</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">බ්‍රේල් සංදර්ශක සැකසීම් ක්‍රියාවිරහිත කරන්නද?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">ඔබට එය SandFly සැකසීම් තුළ ඕනෑම වේලාවක නැවත ක්‍රියාත්මක කළ හැකිය</string>

@@ -304,7 +304,7 @@
   <string name="bd_cmd_subcategory_title_content">Saturs</string>
   <string name="bd_cmd_subcategory_title_headings">Virsraksti</string>
   <string name="bd_cmd_subcategory_title_controls">Vadīklas</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Tīmekļa lapās varat ātri pārvietoties starp vienumiem, izmantojot komandu pāriešanai pārlūkošanas režīmā un pēc tam ievadot tālāk norādītās burtu vai ciparu saīsnes.\n\nŠīs saīsnes var izmantot arī bez pāriešanas pārlūkošanas režīmā, taču komandām pāriešanai uz priekšu būs jāpievieno 8. punkts.</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Tīmekļa lapās varat ātri pārvietoties starp vienumiem, izmantojot komandu pāriešanai pārlūkošanas režīmā un pēc tam ievadot tālāk norādītās burtu vai ciparu saīsnes.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Navigācija tabulā</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Vai vēlaties izslēgt Braila displeja iestatīšanas dialogu?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Jebkurā laikā varēsiet to atkal ieslēgt SandFly iestatījumos</string>

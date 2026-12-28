@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">ខ្លឹមសារ</string>
   <string name="bd_cmd_subcategory_title_headings">ចំណងជើង</string>
   <string name="bd_cmd_subcategory_title_controls">ការគ្រប់គ្រង</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">អ្នកអាចរុករកទំព័របណ្ដាញយ៉ាងរហ័ស ដោយប្រើឃ្លាបញ្ជា ដើម្បីចូលមុខងាររុករក រួចវាយបញ្ចូលផ្លូវកាត់ជាអក្សរ ឬលេខខាងក្រោម\n\nផ្លូវកាត់ទាំងនេះក៏អាចប្រើដោយមិនបាច់ចូលមុខងាររុករក ប៉ុន្តែអ្នកនឹងត្រូវបញ្ចូលចំណុចលេខ 8 ទៅកាន់ឃ្លាបញ្ជា \"បន្ទាប់\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">អ្នកអាចរុករកទំព័របណ្ដាញយ៉ាងរហ័ស ដោយប្រើឃ្លាបញ្ជា ដើម្បីចូលមុខងាររុករក រួចវាយបញ្ចូលផ្លូវកាត់ជាអក្សរ ឬលេខខាងក្រោម</string>
   <string name="bd_cmd_subcategory_title_web_navigation">ការរុករកក្នុងតារាង</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">បិទការកំណត់ឧបករណ៍បង្ហាញអក្សរស្ទាបឬ?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">អ្នកអាចបើកវាម្ដងទៀតបានគ្រប់ពេលនៅក្នុងការកំណត់ SandFly</string>

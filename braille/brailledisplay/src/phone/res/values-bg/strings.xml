@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Съдържание</string>
   <string name="bd_cmd_subcategory_title_headings">Заглавия</string>
   <string name="bd_cmd_subcategory_title_controls">Контроли</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Можете бързо да навигирате в уеб страниците, като използвате командата за активиране на режима за четене и след това въведете следните клавишни комбинации с букви или цифри.\n\nТези клавишни комбинации могат да се използват и без активиране на режима за четене, но ще трябва да добавите точка 8 към командите за „напред“.</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Можете бързо да навигирате в уеб страниците, като използвате командата за активиране на режима за четене и след това въведете следните клавишни комбинации с букви или цифри.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Навигиране в таблица</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Да се изключи ли настройката за екран за брайлово писмо?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">По всяко време можете да я включите отново от настройките на SandFly</string>

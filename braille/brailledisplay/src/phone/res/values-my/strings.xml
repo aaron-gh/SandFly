@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">အကြောင်းအရာ</string>
   <string name="bd_cmd_subcategory_title_headings">ခေါင်းစီးများ</string>
   <string name="bd_cmd_subcategory_title_controls">သတ်မှတ်ချက်များ</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">ဘရောက်စ်မုဒ်ကိုဝင်ရန် ကွန်မန်းသုံးပြီးနောက် အောက်ပါစာလုံး / နံပါတ်ဖြတ်လမ်းများကို ရိုက်ခြင်းဖြင့် အင်တာနက်စာမျက်နှာများ၌ အမြန်ရွှေ့ကြည့်နိုင်သည်\n\nဖြတ်လမ်းကို ဘရောက်စ်မုဒ်သို့ မဝင်ဘဲ သုံးနိုင်သော်လည်း “ရှေ့သို့” ကွန်မန်းများ၌ ဒေါ့(တ်) ၈ ထည့်ရမည်</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">ဘရောက်စ်မုဒ်ကိုဝင်ရန် ကွန်မန်းသုံးပြီးနောက် အောက်ပါစာလုံး / နံပါတ်ဖြတ်လမ်းများကို ရိုက်ခြင်းဖြင့် အင်တာနက်စာမျက်နှာများ၌ အမြန်ရွှေ့ကြည့်နိုင်သည်</string>
   <string name="bd_cmd_subcategory_title_web_navigation">ဇယား၌ရွှေ့ကြည့်ခြင်း</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">မျက်မမြင်စာဖတ်ကိရိယာ ဆက်တင် ပိတ်မလား။</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">SandFly ဆက်တင်များတွင် ၎င်းကို အချိန်မရွေး ပြန်ဖွင့်နိုင်သည်</string>

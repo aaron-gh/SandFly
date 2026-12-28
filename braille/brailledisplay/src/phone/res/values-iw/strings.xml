@@ -304,7 +304,7 @@
   <string name="bd_cmd_subcategory_title_content">תוכן</string>
   <string name="bd_cmd_subcategory_title_headings">כותרות</string>
   <string name="bd_cmd_subcategory_title_controls">אמצעי בקרה</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">‏אפשר לנווט בדפי אינטרנט במהירות באמצעות הפקודה למעבר למצב סמן, ואז להקליד את קיצורי הדרך הבאים של אותיות או מספרים\n\nאפשר להשתמש בקיצורי הדרך האלה גם בלי להיכנס למצב סמן אם מוסיפים נקודה ואחריה את הספרה 8 לפקודות \"next\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">‏אפשר לנווט בדפי אינטרנט במהירות באמצעות הפקודה למעבר למצב סמן, ואז להקליד את קיצורי הדרך הבאים של אותיות או מספרים</string>
   <string name="bd_cmd_subcategory_title_web_navigation">ניווט בטבלאות</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">לכבות את ההגדרה של צג הברייל?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">‏תמיד אפשר להפעיל אותו בהגדרות של SandFly</string>

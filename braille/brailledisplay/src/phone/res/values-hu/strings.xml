@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Tartalom</string>
   <string name="bd_cmd_subcategory_title_headings">Címsorok</string>
   <string name="bd_cmd_subcategory_title_controls">Vezérlők</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">A böngészési módba való belépésre szolgáló parancs használatával gyorsan navigálhat a weboldalak között, majd beírhatja a következő betű- vagy számparancsokat.\n\nEzek a parancsok böngészési módba való belépés nélkül is használhatók, de a „következő” parancsokhoz hozzá kell adnia a .8-at.</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">A böngészési módba való belépésre szolgáló parancs használatával gyorsan navigálhat a weboldalak között, majd beírhatja a következő betű- vagy számparancsokat.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Táblázatban való navigáció</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Kikapcsolja a Braille-kijelző beállításait?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">A SandFly beállításaiban később bármikor bekapcsolhatja</string>

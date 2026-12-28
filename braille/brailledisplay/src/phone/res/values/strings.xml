@@ -816,7 +816,7 @@
   <!-- Title of preference category: Controls [CHAR_LIMIT=50] -->
   <string name="bd_cmd_subcategory_title_controls">Controls</string>
   <!-- Description of category Edit. [CHAR_LIMIT=200] -->
-  <string name="bd_cmd_subcategory_web_navigation_description">You can navigate web pages quickly by using the command to enter browse mode, then typing the following letter or number shortcuts\n\nThese shortcuts can also be used without entering browse mode, but you\'ll need to add dot 8 to the \"next\" commands</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">You can navigate web pages quickly by using the command to enter browse mode, then typing the following letter or number shortcuts</string>
   <!-- Title of preference category: Table navigation [CHAR_LIMIT=50] -->
   <string name="bd_cmd_subcategory_title_web_navigation">Table navigation</string>
 

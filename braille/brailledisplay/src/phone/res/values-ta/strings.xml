@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">உள்ளடக்கம்</string>
   <string name="bd_cmd_subcategory_title_headings">தலைப்புகள்</string>
   <string name="bd_cmd_subcategory_title_controls">கட்டுப்பாடுகள்</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">பிரவுசிங் மோடில் நுழைய, கட்டளையைப் பயன்படுத்தி, பின்வரும் எழுத்து/எண் ஷார்ட்கட்களை டைப் செய்து இணையப் பக்கங்களுக்கு விரைவாகச் செல்லலாம்.\n\nஇந்த ஷார்ட்கட்களை பிரவுசிங் மோடில் நுழையாமலும் பயன்படுத்தலாம், ஆனால் \"அடுத்து\" கட்டளைகளில் புள்ளி 8ஐச் சேர்க்க வேண்டும்.</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">பிரவுசிங் மோடில் நுழைய, கட்டளையைப் பயன்படுத்தி, பின்வரும் எழுத்து/எண் ஷார்ட்கட்களை டைப் செய்து இணையப் பக்கங்களுக்கு விரைவாகச் செல்லலாம்.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">அட்டவணையில் வழிசெலுத்துதல்</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">பிரெய்ல் காட்சி அமைப்பை முடக்கவா?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">இதை நீங்கள் எப்போது வேண்டுமானாலும் SandFly அமைப்புகளில் மீண்டும் இயக்கலாம்</string>

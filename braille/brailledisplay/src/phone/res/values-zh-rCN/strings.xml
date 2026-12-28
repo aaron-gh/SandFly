@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">内容</string>
   <string name="bd_cmd_subcategory_title_headings">标题</string>
   <string name="bd_cmd_subcategory_title_controls">控件</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">您可以使用命令进入浏览模式，然后按以下字母或数字快捷键来快速浏览网页\n\n即使不进入浏览模式，也可以使用这些快捷键，但需要在“下一项”命令中添加“点 8”</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">您可以使用命令进入浏览模式，然后按以下字母或数字快捷键来快速浏览网页</string>
   <string name="bd_cmd_subcategory_title_web_navigation">表格导航</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">要关闭盲文显示屏设置吗？</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">您可以随时在 SandFly 设置中再次开启此设置</string>

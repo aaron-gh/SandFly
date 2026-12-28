@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Контент</string>
   <string name="bd_cmd_subcategory_title_headings">Гарчиг</string>
   <string name="bd_cmd_subcategory_title_controls">Хяналт</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Та үзэх горимд орохын тулд тушаалыг ашиглан веб хуудаснууд руу хурдан шилжих боломжтой бөгөөд дараа нь дараах үсэг, тоон товчлолыг шивнэ\n\nЭдгээр товчлолыг мөн үзэх горимд орохгүйгээр ашиглах боломжтой боловч \"дараах\" тушаалд 8 цэг нэмэх шаардлагатай болно</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Та үзэх горимд орохын тулд тушаалыг ашиглан веб хуудаснууд руу хурдан шилжих боломжтой бөгөөд дараа нь дараах үсэг, тоон товчлолыг шивнэ</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Хүснэгтийн навигац</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Брайл дэлгэцийн тохиргоог унтраах уу?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Та үүнийг SandFly-н тохиргоо хэсэгт хүссэн үедээ дахин асаах боломжтой</string>

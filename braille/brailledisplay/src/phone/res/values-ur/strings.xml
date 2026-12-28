@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">مواد</string>
   <string name="bd_cmd_subcategory_title_headings">سرخیاں</string>
   <string name="bd_cmd_subcategory_title_controls">کنٹرولز</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">‏براؤز وضع میں داخل ہونے کیلئے، آپ کمانڈ کا استعمال کر کے، پھر مندرجہ ذیل حرف یا نمبر کے شارٹ کٹس ٹائپ کر کے ویب صفحات پر فوری طور پر نیویگیٹ کر سکتے ہیں\n\nان شارٹ کٹس کا استعمال براؤز وضع درج کئے بغیر بھی کیا جا سکتا ہے، لیکن آپ کو \"اگلا\" کمانڈ کے ساتھ ڈاٹ 8 شامل کرنا ہوگا</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">‏براؤز وضع میں داخل ہونے کیلئے، آپ کمانڈ کا استعمال کر کے، پھر مندرجہ ذیل حرف یا نمبر کے شارٹ کٹس ٹائپ کر کے ویب صفحات پر فوری طور پر نیویگیٹ کر سکتے ہیں</string>
   <string name="bd_cmd_subcategory_title_web_navigation">ٹیبل کی نیویگیشن</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">بریل ڈسپلے کی ترتیبات آف کریں؟</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">‏آپ اسے کسی بھی وقت SandFly کی ترتیبات میں دوبارہ شروع کر سکتے ہیں</string>

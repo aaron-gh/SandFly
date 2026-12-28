@@ -304,7 +304,7 @@
   <string name="bd_cmd_subcategory_title_content">Conteúdo</string>
   <string name="bd_cmd_subcategory_title_headings">Títulos</string>
   <string name="bd_cmd_subcategory_title_controls">Controles</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Para navegar pelas páginas da web, use o comando para entrar no modo de navegação e digite os atalhos a seguir, com letras ou números.\n\nEstes atalhos podem ser usados sem entrar nesse modo mas, para isso, o ponto 8 precisa ser adicionado aos comandos \"avançar\".</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Para navegar pelas páginas da web, use o comando para entrar no modo de navegação e digite os atalhos a seguir, com letras ou números.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Navegação em tabela</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Desativar a configuração da linha braille?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Ela pode ser reativada a qualquer momento nas configurações do SandFly</string>

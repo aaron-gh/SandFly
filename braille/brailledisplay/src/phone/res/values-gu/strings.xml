@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">કન્ટેન્ટ</string>
   <string name="bd_cmd_subcategory_title_headings">શીર્ષકો</string>
   <string name="bd_cmd_subcategory_title_controls">નિયંત્રણો</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">તમે બ્રાઉઝ મોડમાં દાખલ થવાના કમાન્ડનો ઉપયોગ કરીને, પછી નીચેના અક્ષર કે નંબરના શૉર્ટકટ ટાઇપ કરીને વેબપેજ ઝડપથી નૅવિગેટ કરી શકો છો\n\nબ્રાઉઝ મોડમાં દાખલ થયા વિના પણ આ શૉર્ટકટનો ઉપયોગ કરી શકાય છે, પણ તમને \"આગળ\" કમાન્ડમાં ડૉટ 8 ઉમેરવાની જરૂર પડશે</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">તમે બ્રાઉઝ મોડમાં દાખલ થવાના કમાન્ડનો ઉપયોગ કરીને, પછી નીચેના અક્ષર કે નંબરના શૉર્ટકટ ટાઇપ કરીને વેબપેજ ઝડપથી નૅવિગેટ કરી શકો છો</string>
   <string name="bd_cmd_subcategory_title_web_navigation">ટેબલ નૅવિગેશન</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">બ્રેઇલ ડિસ્પ્લેનું સેટિંગ બંધ કરીએ?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">SandFlyના સેટિંગમાં જઈને તમે તેને કોઈપણ સમયે ફરી ચાલુ કરી શકો છો</string>

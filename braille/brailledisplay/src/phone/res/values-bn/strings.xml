@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">কন্টেন্ট</string>
   <string name="bd_cmd_subcategory_title_headings">শিরোনাম</string>
   <string name="bd_cmd_subcategory_title_controls">কন্ট্রোল</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">আপনি দ্রুত ওয়েব পেজ নেভিগেট করতে পারবেন। এরজন্য ব্রাউজ মোডে যাওয়ার কমান্ড ব্যবহার করুন। তারপরে নিম্নলিখিত অক্ষর বা নম্বরের শর্টকাট টাইপ করুন\n\nএইসব শর্টকাট ব্রাউজ মোডে প্রবেশ না করেও ব্যবহার করা যেতে পারে, তবে আপনাকে \"পরবর্তী\" কমান্ডে ডট ৮ যোগ করতে হবে</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">আপনি দ্রুত ওয়েব পেজ নেভিগেট করতে পারবেন। এরজন্য ব্রাউজ মোডে যাওয়ার কমান্ড ব্যবহার করুন। তারপরে নিম্নলিখিত অক্ষর বা নম্বরের শর্টকাট টাইপ করুন</string>
   <string name="bd_cmd_subcategory_title_web_navigation">টেবিল নেভিগেশন</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">ব্রেইল ডিসপ্লে সেটিং বন্ধ করতে চান?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">SandFly সেটিংসে যেকোনো সময় এটি আবার চালু করতে পারেন</string>

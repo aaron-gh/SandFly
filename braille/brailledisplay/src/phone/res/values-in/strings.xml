@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Konten</string>
   <string name="bd_cmd_subcategory_title_headings">Judul</string>
   <string name="bd_cmd_subcategory_title_controls">Kontrol</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Jelajahi halaman web dengan cepat: masuk ke mode penjelajahan, lalu ketik pintasan huruf atau angka berikut\n\nPintasan ini juga berfungsi di luar mode penjelajahan, tetapi tambahkan titik 8 ke perintah \"berikutnya\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Jelajahi halaman web dengan cepat: masuk ke mode penjelajahan, lalu ketik pintasan huruf atau angka berikut</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Navigasi tabel</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Nonaktifkan setelan penampil braille?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Anda dapat mengaktifkannya lagi kapan saja di setelan SandFly</string>

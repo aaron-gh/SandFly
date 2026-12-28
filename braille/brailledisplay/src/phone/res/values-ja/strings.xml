@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">コンテンツ</string>
   <string name="bd_cmd_subcategory_title_headings">見出し</string>
   <string name="bd_cmd_subcategory_title_controls">コントロール</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">コマンドでブラウズモードに切り替えると、以下のショートカットを使ってウェブページ内を簡単に移動できます\n\nブラウズモードにしなくてもショートカットは使えますが、「次へ」のコマンドにはドット 8 を追加してください</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">コマンドでブラウズモードに切り替えると、以下のショートカットを使ってウェブページ内を簡単に移動できます</string>
   <string name="bd_cmd_subcategory_title_web_navigation">表内の移動</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">点字ディスプレイの設定を OFF にしますか？</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">SandFly の設定でいつでも ON に戻すことができます</string>

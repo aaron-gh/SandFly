@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Kontent</string>
   <string name="bd_cmd_subcategory_title_headings">Sarlavhalar</string>
   <string name="bd_cmd_subcategory_title_controls">Boshqaruv</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Sahifalarni tez kezishda Kezish rejimiga kirish yorligʻi va harf yoki raqamli yorliqdan foydalanish mumkin.\n\nBu yorliqni kezish rejimiga kirmasdan ham ishlatish mumkin, ammo “keyingi” buyruqlarga 8 nuqta kiritish kerak.</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Sahifalarni tez kezishda Kezish rejimiga kirish yorligʻi va harf yoki raqamli yorliqdan foydalanish mumkin.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Jadval navigatsiyasi</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Brayl ekrani sozlamasi oʻchirilsinmi?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Siz uni istalgan vaqtda SandFly sozlamalari orqali yoqishingiz mumkin</string>

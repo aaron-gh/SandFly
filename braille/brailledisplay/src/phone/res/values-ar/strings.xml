@@ -310,7 +310,7 @@
   <string name="bd_cmd_subcategory_title_content">المحتوى</string>
   <string name="bd_cmd_subcategory_title_headings">العناوين</string>
   <string name="bd_cmd_subcategory_title_controls">عناصر التحكّم</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">‏يمكنك التنقّل بين صفحات الويب بسرعة باستخدام أمر الدخول إلى \"وضع التصفّح\"، ثم كتابة اختصارات الأحرف أو الأرقام التالية\n\nيمكن أيضًا استخدام هذه الاختصارات بدون الدخول إلى \"وضع التصفّح\"، ولكن عليك إضافة النقطة 8 إلى أوامر \"التالي\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">‏يمكنك التنقّل بين صفحات الويب بسرعة باستخدام أمر الدخول إلى \"وضع التصفّح\"، ثم كتابة اختصارات الأحرف أو الأرقام التالية</string>
   <string name="bd_cmd_subcategory_title_web_navigation">التنقّل في الجدول</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">هل تريد إيقاف إعدادات جهاز العرض بلغة برايل؟</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">‏يمكنك تفعيل إعدادات جهاز العرض بلغة برايل مرة أخرى في أي وقت من خلال إعدادات SandFly.</string>

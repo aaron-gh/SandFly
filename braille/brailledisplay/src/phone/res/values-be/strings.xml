@@ -306,7 +306,7 @@
   <string name="bd_cmd_subcategory_title_content">Змесціва</string>
   <string name="bd_cmd_subcategory_title_headings">Загалоўкі</string>
   <string name="bd_cmd_subcategory_title_controls">Налады</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Вы можаце хутка перамяшчацца па вэб-старонках, увайшоўшы з дапамогай каманды ў рэжым прагляду і ўвёўшы наступныя літарныя або лічбавыя спалучэнні клавіш\n\nГэтыя спалучэнні клавіш можна выкарыстоўваць без уваходу ў рэжым прагляду, але вам трэба будзе дадаць кропку 8 да каманд \"далей\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Вы можаце хутка перамяшчацца па вэб-старонках, увайшоўшы з дапамогай каманды ў рэжым прагляду і ўвёўшы наступныя літарныя або лічбавыя спалучэнні клавіш</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Навігацыя па табліцы</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Выключыць функцыю брайлеўскага дысплэя?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Вы можаце зноў уключыць гэту функцыю ў наладах SandFly</string>

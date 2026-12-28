@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Kandungan</string>
   <string name="bd_cmd_subcategory_title_headings">Tajuk</string>
   <string name="bd_cmd_subcategory_title_controls">Kawalan</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Utk navigasi pantas kpd halaman web, masuki mod semak imbas dgn perintah, taip huruf atau nombor pintasan ini\n\nPintasan boleh digunakan tanpa memasuki mod semak imbas. Hanya tambah 8 titik pd perintah \"seterusnya\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Utk navigasi pantas kpd halaman web, masuki mod semak imbas dgn perintah, taip huruf atau nombor pintasan ini</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Navigasi jadual</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Matikan tetapan paparan braille?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Anda boleh menghidupkan ciri lagi pada bila-bila masa dalam tetapan SandFly</string>

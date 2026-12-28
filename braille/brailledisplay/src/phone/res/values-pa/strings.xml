@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">ਸਮੱਗਰੀ</string>
   <string name="bd_cmd_subcategory_title_headings">ਸਿਰਲੇਖ</string>
   <string name="bd_cmd_subcategory_title_controls">ਕੰਟਰੋਲ</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">ਤੁਸੀਂ ਬ੍ਰਾਊਜ਼ ਮੋਡ ਵਿੱਚ ਦਾਖਲ ਹੋਣ ਲਈ ਆਦੇਸ਼ ਵਰਤ ਕੇ, ਫਿਰ ਅੱਗੇ ਦਿੱਤੇ ਅੱਖਰ ਜਾਂ ਨੰਬਰ ਸ਼ਾਰਟਕੱਟ ਟਾਈਪ ਕਰ ਕੇ ਵੈੱਬ ਪੰਨਿਆਂ \'ਤੇ ਤੇਜ਼ੀ ਨਾਲ ਨੈਵੀਗੇਟ ਕਰ ਸਕਦੇ ਹੋ\n\nਬ੍ਰਾਊਜ਼ ਮੋਡ ਵਿੱਚ ਦਾਖਲ ਹੋਏ ਬਿਨਾਂ ਵੀ ਇਹ ਸ਼ਾਰਟਕੱਟ ਵਰਤੇ ਜਾ ਸਕਦੇ ਹਨ, ਪਰ ਤੁਹਾਨੂੰ \"ਅਗਲਾ\" ਆਦੇਸ਼ਾਂ ਵਿੱਚ ਬਿੰਦੂ 8 ਸ਼ਾਮਲ ਕਰਨ ਦੀ ਲੋੜ ਪਵੇਗੀ</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">ਤੁਸੀਂ ਬ੍ਰਾਊਜ਼ ਮੋਡ ਵਿੱਚ ਦਾਖਲ ਹੋਣ ਲਈ ਆਦੇਸ਼ ਵਰਤ ਕੇ, ਫਿਰ ਅੱਗੇ ਦਿੱਤੇ ਅੱਖਰ ਜਾਂ ਨੰਬਰ ਸ਼ਾਰਟਕੱਟ ਟਾਈਪ ਕਰ ਕੇ ਵੈੱਬ ਪੰਨਿਆਂ \'ਤੇ ਤੇਜ਼ੀ ਨਾਲ ਨੈਵੀਗੇਟ ਕਰ ਸਕਦੇ ਹੋ</string>
   <string name="bd_cmd_subcategory_title_web_navigation">ਸਾਰਨੀ ਨੈਵੀਗੇਸ਼ਨ</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">ਕੀ ਬਰੇਲ ਡਿਸਪਲੇ ਸੈਟਿੰਗ ਬੰਦ ਕਰਨੀ ਹੈ?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">ਤੁਸੀਂ ਇਸਨੂੰ SandFly ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਜਾ ਕੇ ਕਿਸੇ ਵੇਲੇ ਵੀ ਦੁਬਾਰਾ ਚਾਲੂ ਕਰ ਸਕਦੇ ਹੋ</string>

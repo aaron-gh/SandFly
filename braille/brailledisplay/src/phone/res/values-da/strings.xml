@@ -302,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Indhold</string>
   <string name="bd_cmd_subcategory_title_headings">Overskrifter</string>
   <string name="bd_cmd_subcategory_title_controls">Styringselementer</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Naviger hurtigt på websider ved at bruge kommandoen til at gå til browsertilstand, og indtast derefter følgende bogstavs- eller talgenveje\n\nGenvejene kan også bruges uden at gå til browsertilstand, men du skal føje punkt 8 til \"næste\"-kommandoer</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Naviger hurtigt på websider ved at bruge kommandoen til at gå til browsertilstand, og indtast derefter følgende bogstavs- eller talgenveje</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Tabelnavigation</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Vil du deaktivere indstillingen for brailleskærmen?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Du kan til enhver tid aktivere denne indstilling i SandFly-indstillingerne</string>
