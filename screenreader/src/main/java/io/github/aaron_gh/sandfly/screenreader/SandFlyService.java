@@ -227,6 +227,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.Accessibil
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
 import io.github.aaron_gh.sandfly.screenreader.gesture.AccelerometerGestures;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GboardPopupNotes;
+import io.github.aaron_gh.sandfly.screenreader.gesture.SingleTapZone;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureController;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayoutActivity;
@@ -5901,7 +5902,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     accessibilityFocusInterpreter.setSingleTapEnabled(
         useSingleTap
             && (!shouldUseSandFlyGestureDetection()
-                || TouchInteractionMonitor.singleTapByExploration(prefs, res)));
+                || SingleTapZone.singleTapByExploration(prefs, res)));
     accessibilityFocusInterpreter.setTypingMethod(
         SharedPreferencesUtils.getIntFromStringPref(
             prefs,
