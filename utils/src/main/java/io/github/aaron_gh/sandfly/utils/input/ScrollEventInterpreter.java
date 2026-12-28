@@ -71,12 +71,19 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
 
   private static int navigationWindowId = -1;
   private static long lastDirectTouchUptime = -1;
+  // The first focus action of a series of browse-buffer moves in the same window. Back-to-back
+  // flicks and delayed WebView events can overlap, so events can precede the most recent move.
+  private static long browseSeriesStart = -1;
+  private static long browseNavigationUptime = -1;
+  private static int browseNavigationWindowId = -1;
+  private static long browseSeriesEnd = Long.MAX_VALUE;
 
   /** No navigation attribution may survive service shutdown or a window replacement. */
   public static synchronized void resetNavigation() {
     navigationUptime = -1;
     navigationWindowId = -1;
     lastDirectTouchUptime = -1;
+    clearBrowseNavigation();
     AccessibilityNodeInfoUtils.clearSingleRowScroll();
     latestNativeScrollPosition = null;
   }
@@ -90,6 +97,24 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
   public static synchronized void onNavigation(int windowId) {
     navigationUptime = android.os.SystemClock.uptimeMillis();
     navigationWindowId = windowId;
+    if (browseNavigationWindowId == windowId) {
+      // An earlier WebView scroll can still be queued when the new move takes ordinary focus.
+      browseSeriesEnd = Math.min(browseSeriesEnd, navigationUptime);
+    } else {
+      clearBrowseNavigation();
+    }
+  }
+
+  /** Records a browse-buffer focus action whose scroll may arrive during the next flick. */
+  public static synchronized void onBrowseNavigation(int windowId) {
+    long now = android.os.SystemClock.uptimeMillis();
+    if (!followsNavigation(windowId, now, browseNavigationWindowId, browseNavigationUptime)) {
+      browseSeriesStart = now;
+    }
+    browseNavigationUptime = now;
+    browseNavigationWindowId = windowId;
+    browseSeriesEnd = Long.MAX_VALUE;
+    navigationUptime = -1;
   }
 
   /** Forgets the last move to the next or previous item, such as when a touch starts. */
@@ -99,7 +124,7 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
 
   /** A new one-finger touch may be the next flick, not direct scrolling of the app. */
   public static synchronized void onTouchInteractionStart() {
-    clearNavigation();
+    navigationUptime = -1;
   }
 
   /** Whether touch since this action could have scrolled the app directly. */
@@ -115,8 +140,41 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
 
   private static void clearMarkersAt(long touchTime) {
     // A queued old motion cannot clear a command that began after that motion.
-    if (navigationUptime > touchTime) return;
-    navigationUptime = -1;
+    if (navigationUptime <= touchTime) {
+      navigationUptime = -1;
+    }
+    if (browseNavigationUptime <= touchTime) {
+      clearBrowseNavigation();
+    } else if (browseSeriesStart <= touchTime) {
+      browseSeriesStart = browseNavigationUptime;
+    }
+  }
+
+  private static void clearBrowseNavigation() {
+    browseSeriesStart = -1;
+    browseNavigationUptime = -1;
+    browseNavigationWindowId = -1;
+    browseSeriesEnd = Long.MAX_VALUE;
+  }
+
+  @VisibleForTesting
+  static synchronized boolean followsBrowseNavigation(int windowId, long eventTime) {
+    return browseSeriesStart >= 0
+        && windowId == browseNavigationWindowId
+        && eventTime >= browseSeriesStart
+        && eventTime < browseSeriesEnd
+        && eventTime - browseNavigationUptime <= NAVIGATION_SCROLL_MS;
+  }
+
+  private static synchronized boolean isNavigationScroll(
+      AccessibilityEvent event, AccessibilityNodeInfo source) {
+    if (followsCurrentNavigation(event.getWindowId(), event.getEventTime())) {
+      return true;
+    }
+    return followsBrowseNavigation(event.getWindowId(), event.getEventTime())
+        && (TextUtils.equals("android.webkit.WebView", source.getClassName())
+            || !TextUtils.isEmpty(
+                AccessibilityNodeInfoUtils.getChromeRole(AccessibilityNodeInfoCompat.wrap(source))));
   }
 
   /**
@@ -591,7 +649,7 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
       } else if (wasSupersededRecyclerNavigation(event, sourceNode)) {
         userAction = ScrollActionRecord.ACTION_UNKNOWN;
         isFromNavigation = true;
-      } else if (followsCurrentNavigation(event.getWindowId(), event.getEventTime())) {
+      } else if (isNavigationScroll(event, sourceNode)) {
         // The app scrolled to show the item that moving to the next or previous item focused,
         // such as a web view showing a web element.
         userAction = ScrollActionRecord.ACTION_UNKNOWN;

@@ -549,13 +549,31 @@ object BrowseBuffers {
     val item = buffer.items.getOrNull(index) ?: return null
     if (item.path.isEmpty() || !buffer.root.refresh()) return null
     var node = buffer.root
-    for (i in item.path) {
+    for (level in 0 until item.path.size - 1) {
+      val i = item.path[level]
       if (i >= node.childCount) return null
       node = node.getChild(i) ?: return null
     }
-    if (chromeRole(node) != chromeRole(item.node) || textOf(node) != textOf(item.node)) return null
-    return node
+    // The page may have added or removed items before it, as a menu does while its sections load:
+    // the item is looked for among the nodes near its old place too.
+    val parent = node
+    val last = item.path.last()
+    val count = parent.childCount
+    for (offset in 0..MAX_SIBLINGS_AWAY) {
+      for (i in if (offset == 0) intArrayOf(last) else intArrayOf(last + offset, last - offset)) {
+        if (i < 0 || i >= count) continue
+        val candidate = parent.getChild(i) ?: continue
+        if (chromeRole(candidate) == chromeRole(item.node) &&
+            textOf(candidate) == textOf(item.node)) {
+          return candidate
+        }
+      }
+    }
+    return null
   }
+
+  /** How far from its old place among its parent's children a drawn-again item is looked for. */
+  private const val MAX_SIBLINGS_AWAY = 8
 
   /**
    * The heading that browse mode's item [node] is in or holds, where [node] isn't a heading
@@ -971,9 +989,13 @@ object BrowseBuffers {
     val current = buffers[windowId] ?: return
     if (current.root != page) return
     // A whole buffer that the page changed under, as when a move's item is gone, gives way to the
-    // new read's items as they come; a buffer in part, to more of them.
-    if (if (current.complete) windowId !in stale else items.size <= current.size) return
-    buffers[windowId] = BrowseBuffer(page, items, complete = false)
+    // new read's items once they reach browse mode's place; a buffer in part, to more of them, or
+    // to fewer that reach the place, as the page may have dropped items since.
+    if (current.complete && windowId !in stale) return
+    val read = BrowseBuffer(page, items, complete = false)
+    val reachesPlace = lastPlace?.let { placeIn(read, settled = false) >= 0 } ?: true
+    if (!reachesPlace && (current.complete || items.size <= current.size)) return
+    buffers[windowId] = read
     runPendingMoves(windowId, lastChance = false)
   }
 
