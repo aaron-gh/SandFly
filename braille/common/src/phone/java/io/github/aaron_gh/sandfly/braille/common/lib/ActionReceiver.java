@@ -41,7 +41,13 @@ public abstract class ActionReceiver<R extends ActionReceiver<R, C>, C> extends 
 
   @Override
   public void onReceive(Context context, Intent intent) {
-    onReceive(callback, intent.getAction(), intent.getExtras());
+    String action = intent.getAction();
+    if (action == null) {
+      return;
+    }
+    // A broadcast can come without extras, as CLOSE_SYSTEM_DIALOGS does on some phones.
+    Bundle extras = intent.getExtras();
+    onReceive(callback, action, extras == null ? Bundle.EMPTY : extras);
   }
 
   protected abstract void onReceive(C callback, String action, Bundle extras);
