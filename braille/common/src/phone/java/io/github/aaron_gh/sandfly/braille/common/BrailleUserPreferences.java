@@ -1420,6 +1420,20 @@ public class BrailleUserPreferences {
     FOCUSED_IMAGE
   }
 
+  /** Reads whether the braille display shows what SandFly speaks instead of the focused item. */
+  public static boolean readShowSpeech(Context context) {
+    return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .getBoolean(context.getString(R.string.pref_bd_show_speech_key), false);
+  }
+
+  /** Writes whether the braille display shows what SandFly speaks. */
+  public static void writeShowSpeech(Context context, boolean show) {
+    getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .edit()
+        .putBoolean(context.getString(R.string.pref_bd_show_speech_key), show)
+        .apply();
+  }
+
   /** Reads whether the other rows of a multi-line display show the items after the focused one. */
   public static boolean readFollowingItemsEnabled(Context context) {
     return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)

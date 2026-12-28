@@ -79,11 +79,42 @@ object OutputMirror {
    */
   @JvmStatic @Volatile var brailleSink: ((CharSequence) -> Unit)? = null
 
+  /**
+   * Shows the text that SandFly speaks on this phone's braille display, while the braille display
+   * shows speech. Null otherwise. Called on the speech thread.
+   */
+  @JvmStatic @Volatile var brailleSpeechSink: ((CharSequence) -> Unit)? = null
+
+  /** The speech shown on the braille display, and when it last changed. */
+  private val shownSpeech = StringBuilder()
+  private var shownSpeechMs = 0L
+
+  /** Queued speech this soon after the last is shown after it, rather than instead of it. */
+  private const val SPEECH_JOIN_MS = 2000L
+
   @JvmStatic
   fun speech(text: CharSequence?, queueMode: Int, flags: Int) {
     if (text.isNullOrEmpty()) return
+    brailleSpeechSink?.let { sink -> sink(speechForBraille(text, queueMode)) }
     // A copy: the caller may change its text afterwards.
     listener?.onSpeech(text.toString(), queueMode, flags)
+  }
+
+  /**
+   * Returns the speech to show for [text]: queued speech soon after the last is added to it, other
+   * speech replaces it.
+   */
+  @Synchronized
+  private fun speechForBraille(text: CharSequence, queueMode: Int): String {
+    val now = android.os.SystemClock.uptimeMillis()
+    // SpeechController.QUEUE_MODE_QUEUE is 0.
+    if (queueMode != 0 || now - shownSpeechMs > SPEECH_JOIN_MS || shownSpeech.length > 2000) {
+      shownSpeech.setLength(0)
+    }
+    if (shownSpeech.isNotEmpty()) shownSpeech.append(' ')
+    shownSpeech.append(text)
+    shownSpeechMs = now
+    return shownSpeech.toString()
   }
 
   @JvmStatic

@@ -195,6 +195,7 @@ public class BdController implements Controller {
     }
     eventManager.onActivate();
     OutputMirror.setBrailleSink(brailleSink);
+    updateShowSpeech();
     DisplayKeyCapture.setDisplayActive(true);
     if (isBrailleKeyboardActivated()) {
       getBrailleImeForBrailleDisplay().onBrailleDisplayConnected();
@@ -358,6 +359,9 @@ public class BdController implements Controller {
     if (OutputMirror.getBrailleSink() == brailleSink) {
       OutputMirror.setBrailleSink(null);
     }
+    if (OutputMirror.getBrailleSpeechSink() == brailleSpeechSink) {
+      OutputMirror.setBrailleSpeechSink(null);
+    }
     mainHandler.removeCallbacksAndMessages(null);
     DisplayKeyCapture.setDisplayActive(false);
     brailleSharedPrefs().unregisterOnSharedPreferenceChangeListener(hideScreenKeyboardListener);
@@ -404,7 +408,11 @@ public class BdController implements Controller {
       };
 
   private void onBraillePreferenceChanged(SharedPreferences prefs, String key) {
-    if (context.getString(R.string.pref_key_bd_hide_screen_keyboard).equals(key)) {
+    if (context
+        .getString(io.github.aaron_gh.sandfly.braille.common.R.string.pref_bd_show_speech_key)
+        .equals(key)) {
+      updateShowSpeech();
+    } else if (context.getString(R.string.pref_key_bd_hide_screen_keyboard).equals(key)) {
       updateScreenKeyboardShowMode();
     } else if (context
         .getString(io.github.aaron_gh.sandfly.braille.common.R.string.pref_bd_graphic_area_key)
@@ -625,6 +633,25 @@ public class BdController implements Controller {
   /** Whether any keyboard is onscreen. */
   public boolean isOnscreenKeyboardActive() {
     return sandFlyForBrailleDisplay.isOnscreenKeyboardActive();
+  }
+
+  private final kotlin.jvm.functions.Function1<CharSequence, kotlin.Unit> brailleSpeechSink =
+      text -> {
+        mainHandler.post(() -> showSpeech(text));
+        return kotlin.Unit.INSTANCE;
+      };
+
+  /** Shows what SandFly speaks, or the focused item again, as the setting says. */
+  private void updateShowSpeech() {
+    boolean show = BrailleUserPreferences.readShowSpeech(context);
+    cellsContentManager.setShowSpeech(show);
+    OutputMirror.setBrailleSpeechSink(show ? brailleSpeechSink : null);
+  }
+
+  private void showSpeech(CharSequence text) {
+    if (!destroyed && isDisplayerReady() && OutputMirror.getBrailleSpeechSink() == brailleSpeechSink) {
+      cellsContentManager.setContent(new CellsContent(text), CellsContentConsumer.Reason.SPEECH);
+    }
   }
 
   private void showMirroredText(CharSequence text) {
