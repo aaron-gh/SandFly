@@ -115,7 +115,7 @@
     <string name="new_features_27_0_f46_heading">Jäta lugemise juhtelement iga rakenduse jaoks meelde</string>
     <string name="new_features_27_0_f46">Kui fookus liigub teise rakendusse, valib SandFly selles rakenduses viimati valitud lugemise juhtelemendi. Avage Seaded, Lugemise juhtelemendid, Jäta lugemise juhtelement iga rakenduse jaoks meelde. Vaikimisi on see väljas.</string>
     <string name="new_features_27_0_f47_heading">Liuguri samm, Jäta vahele sammud, mis väärtust ei muuda ja Sisesta väärtus</string>
-    <string name="new_features_27_0_f47">Liuguri samm määrab, kui kaugele Kohandage liugurit liugurit liigutab: Nagu rakendus määrab (vaikimisi), 1% või Vahemiku väikseim samm. Jäta vahele sammud, mis väärtust ei muuda liigutab liugurit edasi, kuni öeldud väärtus muutub, kuni 200 sammu; vaikimisi on see väljas. Mõlemad asuvad jaotise Seaded, Navigeerimine rühmas Liugurid. Sisesta väärtus liuguri toimingutes määrab teie sisestatud väärtuse.</string>
+    <string name="new_features_27_0_f47" formatted="false">Liuguri samm määrab, kui kaugele Kohandage liugurit liugurit liigutab: Nagu rakendus määrab (vaikimisi), 1% või Vahemiku väikseim samm. Jäta vahele sammud, mis väärtust ei muuda liigutab liugurit edasi, kuni öeldud väärtus muutub, kuni 200 sammu; vaikimisi on see väljas. Mõlemad asuvad jaotise Seaded, Navigeerimine rühmas Liugurid. Sisesta väärtus liuguri toimingutes määrab teie sisestatud väärtuse.</string>
     <string name="new_features_27_0_f48_heading">Fokuseeri üksuste sees olevad sildita nupud</string>
     <string name="new_features_27_0_f48">Klõpsatav sildita üksus teise üksuse sees, näiteks sildita pilt klõpsataval real, saab oma fookuse. Avage Seaded, Navigeerimine, Fokuseeri üksuste sees olevad sildita nupud. Vaikimisi on see väljas.</string>
     <string name="new_features_27_0_typing_title">Sisestamine ja teksti redigeerimine</string>
@@ -187,7 +187,7 @@
     <string name="new_features_27_0_f53_heading">Tekst enne kellaaega, Tekst pärast kellaaega ja Heli</string>
     <string name="new_features_27_0_f53">Käsu Loe ette praegune kuupäev ja kellaaeg jaoks. Avage Seaded, Paljusõnalisus, Loe ette praegune kuupäev ja kellaaeg.</string>
     <string name="new_features_27_0_f54_heading">Valitud tasemetel</string>
-    <string name="new_features_27_0_f54">Seade Aku tase valik, mis ütleb taseme jaotises Teatatavad aku tasemed valitud tasemetel, 5% kuni 95%. Avage Seaded, Paljusõnalisus, Aku tase.</string>
+    <string name="new_features_27_0_f54" formatted="false">Seade Aku tase valik, mis ütleb taseme jaotises Teatatavad aku tasemed valitud tasemetel, 5% kuni 95%. Avage Seaded, Paljusõnalisus, Aku tase.</string>
     <string name="new_features_27_0_f55_heading">Ette loetavad üksuste tüübid</string>
     <string name="new_features_27_0_f55">Määrab, milliseid tüüpe Loe ette üksuse tüüp ütleb, näiteks Nupp, Link, Pealkiri ja Vahekaart. Märkimata tüübi korral öeldakse ikkagi üksuse nimi, olek ja kasutusvihje. Vaikimisi on kõik tüübid märgitud. Avage Seaded, Paljusõnalisus, Ette loetavad üksuste tüübid.</string>
     <string name="new_features_27_0_f57_heading">Akende nimed ainult rakenduse vahetumisel</string>
@@ -197,7 +197,7 @@
     <string name="new_features_27_0_f80_heading">Ringiga liikumise heli</string>
     <string name="new_features_27_0_f80">Kõlab, kui liikumine läheb viimaselt üksuselt esimesele või esimeselt viimasele ja Ringiga liikumine on sees. See asub jaotises Seaded, Heli ja vibreerimine, Üksikud helid ja vibratsioonid, Ringiga liikumine.</string>
     <string name="new_features_27_0_f81_heading">Teemahelid rohkemate sündmuste jaoks</string>
-    <string name="new_features_27_0_f81">Heliteemad saavad anda heli veel 39 sündmusele, millel pole SandFly heli: sisestatud tähemärgid, suurtähed, tühikud, uued read, parooli tähemärgid ja kustutamised; Lõika, Kopeeri, Kleebi ja kustutatud tekst; tähe, sõna, rea ja lõigu kaupa liikumine; fookus pealkirjadel, paks- ja kaldkirjas tekstil, keelatud üksustel, märgitud ja lüliti olekutel ning loendite esimesel ja viimasel üksusel; dialoogide ja hüpikakende avanemine, hüpikakende sulgumine, üksuste laienemine ja ahenemine ning edenemise jõudmine 100%-ni; SandFly, kõne, otsepuudutuse ja automaatse tõlkimise sisse- ja väljalülitumine ning tõlgitud kõne.</string>
+    <string name="new_features_27_0_f81" formatted="false">Heliteemad saavad anda heli veel 39 sündmusele, millel pole SandFly heli: sisestatud tähemärgid, suurtähed, tühikud, uued read, parooli tähemärgid ja kustutamised; Lõika, Kopeeri, Kleebi ja kustutatud tekst; tähe, sõna, rea ja lõigu kaupa liikumine; fookus pealkirjadel, paks- ja kaldkirjas tekstil, keelatud üksustel, märgitud ja lüliti olekutel ning loendite esimesel ja viimasel üksusel; dialoogide ja hüpikakende avanemine, hüpikakende sulgumine, üksuste laienemine ja ahenemine ning edenemise jõudmine 100%-ni; SandFly, kõne, otsepuudutuse ja automaatse tõlkimise sisse- ja väljalülitumine ning tõlgitud kõne.</string>
     <string name="new_features_27_0_f82_heading">Tugev klõps</string>
     <string name="new_features_27_0_f82">Seade Vibreerimise tüüp valik, mis esitab iga vibratsiooni Androidi tugeva klõpsuna. Avage Seaded, Heli ja vibreerimine, Vibreerimise tüüp. See vajab Android 10 või uuemat versiooni.</string>
     <string name="new_features_27_0_voices_title">Hääled ja kõneseaded</string>
@@ -220,9 +220,9 @@
     <string name="new_features_27_0_f72_heading">Enne esimest avamist</string>
     <string name="new_features_27_0_f72">Määrab kõnesünteesi mootori, kõne kiiruse, helikõrguse ja helitugevuse, mida kasutatakse pärast telefoni käivitumist kuni esimese avamiseni. Avage Seaded, Kõne, Enne esimest avamist. Iga seade on vaikimisi Sama mis sama nimega seade kuval Kõne.</string>
     <string name="new_features_27_0_f73_heading">Tähthaaval lugemise kiirus</string>
-    <string name="new_features_27_0_f73">Määrab käskude Viimasena kõneldud fraasi tähthaaval hääldamine ja Paroolivälja tähthaaval ettelugemine kiiruse, 25% kuni 200% kõne kiirusest. Avage Seaded, Kõne, Tähthaaval lugemise kiirus. Vaikimisi on 100%.</string>
+    <string name="new_features_27_0_f73" formatted="false">Määrab käskude Viimasena kõneldud fraasi tähthaaval hääldamine ja Paroolivälja tähthaaval ettelugemine kiiruse, 25% kuni 200% kõne kiirusest. Avage Seaded, Kõne, Tähthaaval lugemise kiirus. Vaikimisi on 100%.</string>
     <string name="new_features_27_0_f74_heading">Lähtesta kõneseaded</string>
-    <string name="new_features_27_0_f74">Määrab pärast teie kinnitust kõne kiiruse, helikõrguse ja helitugevuse väärtusele 100%, lülitab Kõne kiirenduse välja ja määrab kasutatavaks hääleks SandFlyi vaikeseade. Hääleprofiilid, hääled keelte kaupa ja kõnemootor ei muutu. Avage Seaded, Kõne, Lähtesta kõneseaded.</string>
+    <string name="new_features_27_0_f74" formatted="false">Määrab pärast teie kinnitust kõne kiiruse, helikõrguse ja helitugevuse väärtusele 100%, lülitab Kõne kiirenduse välja ja määrab kasutatavaks hääleks SandFlyi vaikeseade. Hääleprofiilid, hääled keelte kaupa ja kõnemootor ei muutu. Avage Seaded, Kõne, Lähtesta kõneseaded.</string>
     <string name="new_features_27_0_f75_heading">Kasuta kõnesõnastikku</string>
     <string name="new_features_27_0_f75">Lülitab kõnesõnastiku kirjed välja neid eemaldamata, näiteks selleks, et kuulda, kuidas kõnemootor sõna hääldab. Avage Seaded, Kõne, Kasuta kõnesõnastikku. Vaikimisi on see sees. Käsk Kõnesõnastiku sisse- või väljalülitamine asub jaotises Seaded, Käsud, Kõne. Sümbolite sõnastik kehtib ka siis, kui kõnesõnastik on väljas.</string>
     <string name="new_features_27_0_f76_heading">Kõnesõnastiku kirjed ühe mootori jaoks</string>

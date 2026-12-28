@@ -115,7 +115,7 @@
     <string name="new_features_27_0_f46_heading">在每个应用中记住朗读控件</string>
     <string name="new_features_27_0_f46">当焦点移到另一个应用时，SandFly 会选择该应用中上次选择的朗读控件。依次前往“设置”、“朗读控件”、“在每个应用中记住朗读控件”。此设置默认关闭。</string>
     <string name="new_features_27_0_f47_heading">滑块步长、跳过不改变值的步长和输入值</string>
-    <string name="new_features_27_0_f47">“滑块步长”设置“调整滑块”移动滑块的幅度：“按应用设置”（默认）、1% 或“范围的最小步长”。“跳过不改变值的步长”会持续移动滑块，直到读出的值发生变化，最多 200 步；此设置默认关闭。两者都位于“设置”、“导航”中的“滑块”下。滑块操作中的“输入值”会设置您输入的值。</string>
+    <string name="new_features_27_0_f47" formatted="false">“滑块步长”设置“调整滑块”移动滑块的幅度：“按应用设置”（默认）、1% 或“范围的最小步长”。“跳过不改变值的步长”会持续移动滑块，直到读出的值发生变化，最多 200 步；此设置默认关闭。两者都位于“设置”、“导航”中的“滑块”下。滑块操作中的“输入值”会设置您输入的值。</string>
     <string name="new_features_27_0_f48_heading">聚焦项内无标签的按钮</string>
     <string name="new_features_27_0_f48">位于另一个项目内、没有标签的可点击项目（例如可点击行中无标签的图片）会单独获得焦点。依次前往“设置”、“导航”、“聚焦项内无标签的按钮”。此设置默认关闭。</string>
     <string name="new_features_27_0_typing_title">输入和文本编辑</string>
@@ -187,7 +187,7 @@
     <string name="new_features_27_0_f53_heading">时间之前的文本、时间之后的文本和提示音</string>
     <string name="new_features_27_0_f53">用于“读出当前的日期和时间”命令。依次前往“设置”、“详细程度”、“读出当前的日期和时间”。</string>
     <string name="new_features_27_0_f54_heading">在所选电量时</string>
-    <string name="new_features_27_0_f54">“电池电量”的一个选项，在您于“要播报的电池电量”中选择的电量（5% 到 95%）时读出电量。依次前往“设置”、“详细程度”、“电池电量”。</string>
+    <string name="new_features_27_0_f54" formatted="false">“电池电量”的一个选项，在您于“要播报的电池电量”中选择的电量（5% 到 95%）时读出电量。依次前往“设置”、“详细程度”、“电池电量”。</string>
     <string name="new_features_27_0_f55_heading">要读出的元素类型</string>
     <string name="new_features_27_0_f55">设置“读出元素类型”会读出哪些类型，例如“按钮”、“链接”、“标题”和“标签页”。对于未勾选的类型，仍会读出项目的名称、状态和使用提示。默认勾选所有类型。依次前往“设置”、“详细程度”、“要读出的元素类型”。</string>
     <string name="new_features_27_0_f57_heading">仅在应用变化时朗读窗口名称</string>
@@ -197,7 +197,7 @@
     <string name="new_features_27_0_f80_heading">循环提示音</string>
     <string name="new_features_27_0_f80">开启“循环”后，移动从最后一个项目循环到第一个项目或从第一个项目循环到最后一个项目时播放。此提示音位于“设置”、“提示音和振动”、“单独的提示音和振动”、“循环”中。</string>
     <string name="new_features_27_0_f81_heading">更多事件的主题声音</string>
-    <string name="new_features_27_0_f81">声音主题可以为另外 39 个没有 SandFly 声音的事件提供声音：输入的字符、大写字母、空格、换行、密码字符和删除；剪切、复制、粘贴和删除的文本；按字符、字词、行和段落移动；焦点移到标题、粗体和斜体文本、已停用的项目、勾选和开关状态，以及列表的第一个和最后一个项目；对话框和弹出窗口打开、弹出窗口关闭、项目展开和收起，以及进度达到 100%；SandFly、语音、直接触摸和自动翻译开启和关闭，以及翻译后的语音。</string>
+    <string name="new_features_27_0_f81" formatted="false">声音主题可以为另外 39 个没有 SandFly 声音的事件提供声音：输入的字符、大写字母、空格、换行、密码字符和删除；剪切、复制、粘贴和删除的文本；按字符、字词、行和段落移动；焦点移到标题、粗体和斜体文本、已停用的项目、勾选和开关状态，以及列表的第一个和最后一个项目；对话框和弹出窗口打开、弹出窗口关闭、项目展开和收起，以及进度达到 100%；SandFly、语音、直接触摸和自动翻译开启和关闭，以及翻译后的语音。</string>
     <string name="new_features_27_0_f82_heading">强力点击</string>
     <string name="new_features_27_0_f82">“振动类型”的一个选项，将每次振动都作为 Android 强力点击播放。依次前往“设置”、“提示音和振动”、“振动类型”。需要 Android 10 或更高版本。</string>
     <string name="new_features_27_0_voices_title">语音和语音设置</string>
@@ -220,9 +220,9 @@
     <string name="new_features_27_0_f72_heading">首次解锁前</string>
     <string name="new_features_27_0_f72">设置手机启动后到首次解锁前使用的文字转语音引擎、语速、音高和音量。依次前往“设置”、“语音”、“首次解锁前”。每项设置默认与“语音”屏幕上的设置相同。</string>
     <string name="new_features_27_0_f73_heading">拼读语速</string>
-    <string name="new_features_27_0_f73">设置“拼写最后说出的词组”和“拼读密码框”的语速，范围为语速的 25% 到 200%。依次前往“设置”、“语音”、“拼读语速”。默认为 100%。</string>
+    <string name="new_features_27_0_f73" formatted="false">设置“拼写最后说出的词组”和“拼读密码框”的语速，范围为语速的 25% 到 200%。依次前往“设置”、“语音”、“拼读语速”。默认为 100%。</string>
     <string name="new_features_27_0_f74_heading">重置语音设置</string>
-    <string name="new_features_27_0_f74">在您确认后，将语速、音高和音量设为 100%，关闭“语速提升”，并将正在使用的语音设为“SandFly 默认”。语音配置、按语言设置的语音和语音引擎不变。依次前往“设置”、“语音”、“重置语音设置”。</string>
+    <string name="new_features_27_0_f74" formatted="false">在您确认后，将语速、音高和音量设为 100%，关闭“语速提升”，并将正在使用的语音设为“SandFly 默认”。语音配置、按语言设置的语音和语音引擎不变。依次前往“设置”、“语音”、“重置语音设置”。</string>
     <string name="new_features_27_0_f75_heading">使用朗读词典</string>
     <string name="new_features_27_0_f75">关闭朗读词典的条目而不删除它们，例如用于听语音引擎如何读某个字词。依次前往“设置”、“语音”、“使用朗读词典”。此设置默认开启。“开启或关闭朗读词典”命令位于“设置”、“命令”、“语音”中。朗读词典关闭时，符号词典仍然有效。</string>
     <string name="new_features_27_0_f76_heading">仅适用于一个引擎的朗读词典条目</string>

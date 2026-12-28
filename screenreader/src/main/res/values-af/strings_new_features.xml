@@ -115,7 +115,7 @@
     <string name="new_features_27_0_f46_heading">Onthou leeskontrole in elke app</string>
     <string name="new_features_27_0_f46">Wanneer fokus na \'n ander app beweeg, kies SandFly die leeskontrole wat laas in daardie app gekies is. Gaan na Instellings, Leeskontroles, Onthou leeskontrole in elke app. Dit is by verstek af.</string>
     <string name="new_features_27_0_f47_heading">Glyerstap, Slaan stappe oor wat nie die waarde verander nie en Voer waarde in</string>
-    <string name="new_features_27_0_f47">Glyerstap stel hoe ver Verstel glyer \'n glyer skuif: Soos die app dit stel (die verstek), 1% of Kleinste stap van die reeks. Slaan stappe oor wat nie die waarde verander nie skuif die glyer aan totdat die gesproke waarde verander, vir tot 200 stappe; dit is by verstek af. Albei is onder Glyers in Instellings, Navigasie. Voer waarde in, in die handelinge van \'n glyer, stel \'n waarde wat jy tik.</string>
+    <string name="new_features_27_0_f47" formatted="false">Glyerstap stel hoe ver Verstel glyer \'n glyer skuif: Soos die app dit stel (die verstek), 1% of Kleinste stap van die reeks. Slaan stappe oor wat nie die waarde verander nie skuif die glyer aan totdat die gesproke waarde verander, vir tot 200 stappe; dit is by verstek af. Albei is onder Glyers in Instellings, Navigasie. Voer waarde in, in die handelinge van \'n glyer, stel \'n waarde wat jy tik.</string>
     <string name="new_features_27_0_f48_heading">Fokus knoppies sonder etiket binne items</string>
     <string name="new_features_27_0_f48">\'n Klikbare item sonder \'n etiket binne \'n ander item, soos \'n prent sonder etiket in \'n klikbare ry, kry sy eie fokus. Gaan na Instellings, Navigasie, Fokus knoppies sonder etiket binne items. Dit is by verstek af.</string>
     <string name="new_features_27_0_typing_title">Tik en teksredigering</string>
@@ -187,7 +187,7 @@
     <string name="new_features_27_0_f53_heading">Teks voor die tyd, Teks ná die tyd en Klank</string>
     <string name="new_features_27_0_f53">Vir die opdrag Lees huidige datum en tyd hardop. Gaan na Instellings, Breedsprakigheid, Lees huidige datum en tyd hardop.</string>
     <string name="new_features_27_0_f54_heading">By gekose vlakke</string>
-    <string name="new_features_27_0_f54">\'n Keuse van Batteryvlak wat die vlak sê by die vlakke wat jy in Batteryvlakke om aan te kondig kies, van 5% tot 95%. Gaan na Instellings, Breedsprakigheid, Batteryvlak.</string>
+    <string name="new_features_27_0_f54" formatted="false">\'n Keuse van Batteryvlak wat die vlak sê by die vlakke wat jy in Batteryvlakke om aan te kondig kies, van 5% tot 95%. Gaan na Instellings, Breedsprakigheid, Batteryvlak.</string>
     <string name="new_features_27_0_f55_heading">Itemsoorte om hardop te sê</string>
     <string name="new_features_27_0_f55">Stel watter soorte Sê itemsoort hardop sê, soos Knoppie, Skakel, Opskrif en Oortjie. Vir \'n ontmerkte soort word die naam, toestand en gebruikswenk van die item steeds gesê. Alle soorte is by verstek gemerk. Gaan na Instellings, Breedsprakigheid, Itemsoorte om hardop te sê.</string>
     <string name="new_features_27_0_f57_heading">Venstername slegs wanneer die program verander</string>
@@ -197,7 +197,7 @@
     <string name="new_features_27_0_f80_heading">Omloop-klank</string>
     <string name="new_features_27_0_f80">Speel wanneer \'n beweging van die laaste item na die eerste of van die eerste na die laaste omloop, met Omloop aan. Dit is in Instellings, Klank en vibrasie, Individuele klanke en vibrasies, Omloop.</string>
     <string name="new_features_27_0_f81_heading">Temaklanke vir meer gebeure</string>
-    <string name="new_features_27_0_f81">Klanktemas kan \'n klank gee aan 39 meer gebeure wat geen SandFly-klank het nie: getikte karakters, hoofletters, spasies, nuwe reëls, wagwoordkarakters en uitvee; Knip, Kopieer, Plak en uitgevee teks; beweeg per karakter, woord, reël en paragraaf; fokus op opskrifte, vet en kursiewe teks, gedeaktiveerde items, gemerkte en skakelaartoestande, en die eerste en laaste items van lyste; dialoë en opspringers wat oopgaan, opspringers wat toegaan, items wat uitvou en invou, en vordering wat 100% bereik; SandFly, spraak, direkte aanraking en outomatiese vertaling wat aan- en afskakel, en vertaalde spraak.</string>
+    <string name="new_features_27_0_f81" formatted="false">Klanktemas kan \'n klank gee aan 39 meer gebeure wat geen SandFly-klank het nie: getikte karakters, hoofletters, spasies, nuwe reëls, wagwoordkarakters en uitvee; Knip, Kopieer, Plak en uitgevee teks; beweeg per karakter, woord, reël en paragraaf; fokus op opskrifte, vet en kursiewe teks, gedeaktiveerde items, gemerkte en skakelaartoestande, en die eerste en laaste items van lyste; dialoë en opspringers wat oopgaan, opspringers wat toegaan, items wat uitvou en invou, en vordering wat 100% bereik; SandFly, spraak, direkte aanraking en outomatiese vertaling wat aan- en afskakel, en vertaalde spraak.</string>
     <string name="new_features_27_0_f82_heading">Swaar klik</string>
     <string name="new_features_27_0_f82">\'n Vibrasietipe wat elke vibrasie as die Android-swaar klik speel. Gaan na Instellings, Klank en vibrasie, Vibrasietipe. Dit benodig Android 10 of later.</string>
     <string name="new_features_27_0_voices_title">Stemme en spraakinstellings</string>
@@ -220,9 +220,9 @@
     <string name="new_features_27_0_f72_heading">Voor eerste ontsluiting</string>
     <string name="new_features_27_0_f72">Stel die teks-na-spraak-enjin, spraaktempo, toonhoogte en volume wat gebruik word nadat die foon begin tot die eerste ontsluiting. Gaan na Instellings, Spraak, Voor eerste ontsluiting. Elke instelling is by verstek Dieselfde as die instelling op die Spraak-skerm.</string>
     <string name="new_features_27_0_f73_heading">Spraaktempo vir spel</string>
-    <string name="new_features_27_0_f73">Stel die tempo van Spel laaste gesproke frase en Spel die wagwoordveld, van 25% tot 200% van die spraaktempo. Gaan na Instellings, Spraak, Spraaktempo vir spel. Die verstek is 100%.</string>
+    <string name="new_features_27_0_f73" formatted="false">Stel die tempo van Spel laaste gesproke frase en Spel die wagwoordveld, van 25% tot 200% van die spraaktempo. Gaan na Instellings, Spraak, Spraaktempo vir spel. Die verstek is 100%.</string>
     <string name="new_features_27_0_f74_heading">Stel spraakinstellings terug</string>
-    <string name="new_features_27_0_f74">Stel die spraaktempo, toonhoogte en volume op 100%, skakel Spraaktempo-versterking af, en stel die stem in gebruik op SandFly-verstek, nadat jy bevestig. Stemprofiele, stemme per taal en die spraakenjin verander nie. Gaan na Instellings, Spraak, Stel spraakinstellings terug.</string>
+    <string name="new_features_27_0_f74" formatted="false">Stel die spraaktempo, toonhoogte en volume op 100%, skakel Spraaktempo-versterking af, en stel die stem in gebruik op SandFly-verstek, nadat jy bevestig. Stemprofiele, stemme per taal en die spraakenjin verander nie. Gaan na Instellings, Spraak, Stel spraakinstellings terug.</string>
     <string name="new_features_27_0_f75_heading">Gebruik spraakwoordeboek</string>
     <string name="new_features_27_0_f75">Skakel die inskrywings van die spraakwoordeboek af sonder om hulle te verwyder, byvoorbeeld om te hoor hoe die spraakenjin \'n woord uitspreek. Gaan na Instellings, Spraak, Gebruik spraakwoordeboek. Dit is by verstek aan. Die opdrag Skakel spraakwoordeboek aan of af is in Instellings, Opdragte, Spraak. Die simboolwoordeboek geld steeds terwyl die spraakwoordeboek af is.</string>
     <string name="new_features_27_0_f76_heading">Spraakwoordeboekinskrywings vir een enjin</string>

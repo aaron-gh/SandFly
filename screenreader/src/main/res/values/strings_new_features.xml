@@ -236,7 +236,7 @@
     <!-- Heading of a feature on a new features page: the name of the feature in the app. [CHAR_LIMIT=NONE] -->
     <string name="new_features_27_0_f47_heading">Slider step, Skip steps that don\'t change the value and Enter value</string>
     <!-- Text about a feature on a new features page. [CHAR_LIMIT=NONE] -->
-    <string name="new_features_27_0_f47">Slider step sets how far Adjust slider moves a slider: As the app sets it (the default), 1%, or Smallest step of the range. Skip steps that don\'t change the value keeps moving the slider until the spoken value changes, for up to 200 steps; it is off by default. Both are under Sliders in Settings, Navigation. Enter value, in the actions of a slider, sets a value that you type.</string>
+    <string name="new_features_27_0_f47" formatted="false">Slider step sets how far Adjust slider moves a slider: As the app sets it (the default), 1%, or Smallest step of the range. Skip steps that don\'t change the value keeps moving the slider until the spoken value changes, for up to 200 steps; it is off by default. Both are under Sliders in Settings, Navigation. Enter value, in the actions of a slider, sets a value that you type.</string>
     <!-- Heading of a feature on a new features page: the name of the feature in the app. [CHAR_LIMIT=NONE] -->
     <string name="new_features_27_0_f48_heading">Focus unlabeled buttons inside items</string>
     <!-- Text about a feature on a new features page. [CHAR_LIMIT=NONE] -->
@@ -380,7 +380,7 @@
     <!-- Heading of a feature on a new features page: the name of the feature in the app. [CHAR_LIMIT=NONE] -->
     <string name="new_features_27_0_f54_heading">At chosen levels</string>
     <!-- Text about a feature on a new features page. [CHAR_LIMIT=NONE] -->
-    <string name="new_features_27_0_f54">A Battery level choice that says the level at the levels you choose in Battery levels to announce, from 5% to 95%. Go to Settings, Verbosity, Battery level.</string>
+    <string name="new_features_27_0_f54" formatted="false">A Battery level choice that says the level at the levels you choose in Battery levels to announce, from 5% to 95%. Go to Settings, Verbosity, Battery level.</string>
     <!-- Heading of a feature on a new features page: the name of the feature in the app. [CHAR_LIMIT=NONE] -->
     <string name="new_features_27_0_f55_heading">Item types to speak</string>
     <!-- Text about a feature on a new features page. [CHAR_LIMIT=NONE] -->
@@ -400,7 +400,7 @@
     <!-- Heading of a feature on a new features page: the name of the feature in the app. [CHAR_LIMIT=NONE] -->
     <string name="new_features_27_0_f81_heading">Theme sounds for more events</string>
     <!-- Text about a feature on a new features page. [CHAR_LIMIT=NONE] -->
-    <string name="new_features_27_0_f81">Sound themes can give a sound to 39 more events that have no SandFly sound: typed characters, capital letters, spaces, new lines, password characters and deletions; Cut, Copy, Paste and deleted text; moving by character, word, line and paragraph; focus on headings, bold and italic text, disabled items, checked and switch states, and the first and last items of lists; dialogs and pop-ups opening, pop-ups closing, items expanding and collapsing, and progress reaching 100%; SandFly, speech, direct touch and automatic translation turning on and off, and translated speech.</string>
+    <string name="new_features_27_0_f81" formatted="false">Sound themes can give a sound to 39 more events that have no SandFly sound: typed characters, capital letters, spaces, new lines, password characters and deletions; Cut, Copy, Paste and deleted text; moving by character, word, line and paragraph; focus on headings, bold and italic text, disabled items, checked and switch states, and the first and last items of lists; dialogs and pop-ups opening, pop-ups closing, items expanding and collapsing, and progress reaching 100%; SandFly, speech, direct touch and automatic translation turning on and off, and translated speech.</string>
     <!-- Heading of a feature on a new features page: the name of the feature in the app. [CHAR_LIMIT=NONE] -->
     <string name="new_features_27_0_f82_heading">Heavy click</string>
     <!-- Text about a feature on a new features page. [CHAR_LIMIT=NONE] -->
@@ -446,11 +446,11 @@
     <!-- Heading of a feature on a new features page: the name of the feature in the app. [CHAR_LIMIT=NONE] -->
     <string name="new_features_27_0_f73_heading">Spelling speech rate</string>
     <!-- Text about a feature on a new features page. [CHAR_LIMIT=NONE] -->
-    <string name="new_features_27_0_f73">Sets the rate of Spell last spoken phrase and Spell the password field, from 25% to 200% of the speech rate. Go to Settings, Speech, Spelling speech rate. The default is 100%.</string>
+    <string name="new_features_27_0_f73" formatted="false">Sets the rate of Spell last spoken phrase and Spell the password field, from 25% to 200% of the speech rate. Go to Settings, Speech, Spelling speech rate. The default is 100%.</string>
     <!-- Heading of a feature on a new features page: the name of the feature in the app. [CHAR_LIMIT=NONE] -->
     <string name="new_features_27_0_f74_heading">Reset speech settings</string>
     <!-- Text about a feature on a new features page. [CHAR_LIMIT=NONE] -->
-    <string name="new_features_27_0_f74">Sets the speech rate, pitch and volume to 100%, turns Speech rate boost off, and sets the voice in use to SandFly default, after you confirm. Voice profiles, voices by language and the speech engine don\'t change. Go to Settings, Speech, Reset speech settings.</string>
+    <string name="new_features_27_0_f74" formatted="false">Sets the speech rate, pitch and volume to 100%, turns Speech rate boost off, and sets the voice in use to SandFly default, after you confirm. Voice profiles, voices by language and the speech engine don\'t change. Go to Settings, Speech, Reset speech settings.</string>
     <!-- Heading of a feature on a new features page: the name of the feature in the app. [CHAR_LIMIT=NONE] -->
     <string name="new_features_27_0_f75_heading">Use speech dictionary</string>
     <!-- Text about a feature on a new features page. [CHAR_LIMIT=NONE] -->

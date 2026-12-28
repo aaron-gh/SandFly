@@ -115,7 +115,7 @@
     <string name="new_features_27_0_f46_heading">在每個應用程式中記住朗讀控制項</string>
     <string name="new_features_27_0_f46">當焦點移至另一個應用程式時，SandFly 會選取上次在該應用程式中選取的朗讀控制項。前往設定、朗讀控制項、在每個應用程式中記住朗讀控制項。此設定預設為關閉。</string>
     <string name="new_features_27_0_f47_heading">滑桿步距、略過不會改變數值的步距和輸入數值</string>
-    <string name="new_features_27_0_f47">「滑桿步距」設定「調整滑桿」移動滑桿的幅度：「按應用程式設定」（預設）、1% 或「範圍的最小步距」。「略過不會改變數值的步距」會持續移動滑桿，直至讀出的數值改變為止，最多 200 步；此設定預設為關閉。兩者都位於設定、導覽方式中的「滑桿」下。滑桿操作中的「輸入數值」會設定您輸入的數值。</string>
+    <string name="new_features_27_0_f47" formatted="false">「滑桿步距」設定「調整滑桿」移動滑桿的幅度：「按應用程式設定」（預設）、1% 或「範圍的最小步距」。「略過不會改變數值的步距」會持續移動滑桿，直至讀出的數值改變為止，最多 200 步；此設定預設為關閉。兩者都位於設定、導覽方式中的「滑桿」下。滑桿操作中的「輸入數值」會設定您輸入的數值。</string>
     <string name="new_features_27_0_f48_heading">聚焦項目內未加標籤的按鈕</string>
     <string name="new_features_27_0_f48">另一個項目內沒有標籤的可點擊項目（例如可點擊列中未加標籤的圖片）會獲得獨立焦點。前往設定、導覽方式、聚焦項目內未加標籤的按鈕。此設定預設為關閉。</string>
     <string name="new_features_27_0_typing_title">輸入和文字編輯</string>
@@ -187,7 +187,7 @@
     <string name="new_features_27_0_f53_heading">時間前的文字、時間後的文字和音效</string>
     <string name="new_features_27_0_f53">適用於「朗讀目前的日期和時間」命令。前往設定、詳細程度、朗讀目前的日期和時間。</string>
     <string name="new_features_27_0_f54_heading">到達所選電量時</string>
-    <string name="new_features_27_0_f54">「電量」的一個選項，會在您於「要讀出的電量」中選擇的電量（5% 至 95%）時讀出電量。前往設定、詳細程度、電量。</string>
+    <string name="new_features_27_0_f54" formatted="false">「電量」的一個選項，會在您於「要讀出的電量」中選擇的電量（5% 至 95%）時讀出電量。前往設定、詳細程度、電量。</string>
     <string name="new_features_27_0_f55_heading">要讀出的元素類型</string>
     <string name="new_features_27_0_f55">設定「讀出元素類型」會讀出哪些類型，例如按鈕、連結、標題和分頁。對於未勾選的類型，仍會讀出項目的名稱、狀態和使用提示。所有類型預設為已勾選。前往設定、詳細程度、要讀出的元素類型。</string>
     <string name="new_features_27_0_f57_heading">僅在應用程式變更時朗讀視窗名稱</string>
@@ -197,7 +197,7 @@
     <string name="new_features_27_0_f80_heading">循環瀏覽音效</string>
     <string name="new_features_27_0_f80">開啟「循環瀏覽」時，當移動從最後一個項目循環至第一個項目，或從第一個項目循環至最後一個項目時播放。此音效位於設定、音效和震動、個別音效和震動、循環瀏覽。</string>
     <string name="new_features_27_0_f81_heading">更多事件的主題音效</string>
-    <string name="new_features_27_0_f81">聲音主題可以為另外 39 個沒有 SandFly 音效的事件提供音效：輸入的字元、大楷字母、空格、換行、密碼字元和刪除；剪下、複製、貼上和刪除的文字；按字元、字詞、行和段落移動；焦點移至標題、粗體和斜體文字、已停用的項目、勾選和開關狀態，以及清單的第一個和最後一個項目；對話框和彈出視窗開啟、彈出視窗關閉、項目展開和收合，以及進度達到 100%；SandFly、語音、直接觸控和自動翻譯開啟和關閉，以及已翻譯的語音。</string>
+    <string name="new_features_27_0_f81" formatted="false">聲音主題可以為另外 39 個沒有 SandFly 音效的事件提供音效：輸入的字元、大楷字母、空格、換行、密碼字元和刪除；剪下、複製、貼上和刪除的文字；按字元、字詞、行和段落移動；焦點移至標題、粗體和斜體文字、已停用的項目、勾選和開關狀態，以及清單的第一個和最後一個項目；對話框和彈出視窗開啟、彈出視窗關閉、項目展開和收合，以及進度達到 100%；SandFly、語音、直接觸控和自動翻譯開啟和關閉，以及已翻譯的語音。</string>
     <string name="new_features_27_0_f82_heading">重擊</string>
     <string name="new_features_27_0_f82">「震動類型」的一個選項，會將每次震動都以 Android 的重擊效果播放。前往設定、音效和震動、震動類型。此功能需要 Android 10 或以上版本。</string>
     <string name="new_features_27_0_voices_title">語音和語音設定</string>
@@ -220,9 +220,9 @@
     <string name="new_features_27_0_f72_heading">首次解鎖前</string>
     <string name="new_features_27_0_f72">設定手機啟動後至首次解鎖前使用的文字轉語音引擎、語速、音調和音量。前往設定、語音、首次解鎖前。每項設定預設為與「語音」畫面上的設定相同。</string>
     <string name="new_features_27_0_f73_heading">拼字語速</string>
-    <string name="new_features_27_0_f73">設定「串出系統最後讀出的詞組」和「串出密碼欄位」的語速，範圍為語速的 25% 至 200%。前往設定、語音、拼字語速。預設為 100%。</string>
+    <string name="new_features_27_0_f73" formatted="false">設定「串出系統最後讀出的詞組」和「串出密碼欄位」的語速，範圍為語速的 25% 至 200%。前往設定、語音、拼字語速。預設為 100%。</string>
     <string name="new_features_27_0_f74_heading">重設語音設定</string>
-    <string name="new_features_27_0_f74">在您確認後，將語速、音調和音量設為 100%，關閉「語速提升」，並將使用中的語音設為「SandFly 預設」。語音設定檔、各語言的語音和語音引擎不會改變。前往設定、語音、重設語音設定。</string>
+    <string name="new_features_27_0_f74" formatted="false">在您確認後，將語速、音調和音量設為 100%，關閉「語速提升」，並將使用中的語音設為「SandFly 預設」。語音設定檔、各語言的語音和語音引擎不會改變。前往設定、語音、重設語音設定。</string>
     <string name="new_features_27_0_f75_heading">使用朗讀字典</string>
     <string name="new_features_27_0_f75">關閉朗讀字典的項目而不移除它們，例如用來聆聽語音引擎如何讀出某個字詞。前往設定、語音、使用朗讀字典。此設定預設為開啟。「開啟或關閉朗讀字典」命令位於設定、命令、語音。朗讀字典關閉時，符號字典仍然適用。</string>
     <string name="new_features_27_0_f76_heading">只適用於一個引擎的朗讀字典項目</string>
