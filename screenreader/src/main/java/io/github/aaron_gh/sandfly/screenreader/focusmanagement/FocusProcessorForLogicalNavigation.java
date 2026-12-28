@@ -4731,6 +4731,10 @@ public class FocusProcessorForLogicalNavigation {
       waitForMoreOfPage(buffer, currentFocus, pivotGiven, navigationAction, eventId, steps);
       return true;
     }
+    // A move by heading to a heading of several items, such as a forum's name and its New posts
+    // link, says the whole heading, as the heading is what the move went to.
+    BrowseBuffers.sayWholeHeadingFor(
+        isHeadingTarget(targetType) ? target : null, buffer, index);
     if (!setBrowseBufferFocus(target, navigationAction, eventId)) {
       return false;
     }
@@ -4748,6 +4752,12 @@ public class FocusProcessorForLogicalNavigation {
     }
     showWebItemOnScreen(target, eventId);
     return true;
+  }
+
+  private static boolean isHeadingTarget(int targetType) {
+    return targetType == NavigationTarget.TARGET_HEADING
+        || (targetType >= NavigationTarget.TARGET_HTML_ELEMENT_HEADING_1
+            && targetType <= NavigationTarget.TARGET_HTML_ELEMENT_HEADING_6);
   }
 
   // The kind of move that waits for more of a page to be read, while one does.
