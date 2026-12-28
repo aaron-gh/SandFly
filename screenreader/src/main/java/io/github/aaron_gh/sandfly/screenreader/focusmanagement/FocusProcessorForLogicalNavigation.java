@@ -4705,6 +4705,16 @@ public class FocusProcessorForLogicalNavigation {
     }
     AccessibilityNodeInfoCompat target = buffer.getItems().get(index).getNode();
     if (!target.refresh()) {
+      // A page that draws its items again, such as a menu in Uber Eats, often puts the new node
+      // where the old one was: the move goes on to it at once, and the page is read again.
+      AccessibilityNodeInfoCompat drawnAgain = BrowseBuffers.findAgain(buffer, index);
+      if (drawnAgain != null) {
+        LogUtils.d(TAG, "Browse buffer item %d drawn again in its place", index);
+        BrowseBuffers.markPageChanged(buffer.getRoot().getWindowId());
+        target = drawnAgain;
+      }
+    }
+    if (!target.refresh()) {
       // The page changed under the buffer. Reading it again here held up the main thread for 2 s
       // on a long page: the page is read again off the main thread, and the move waits for it.
       if (!buffer.getRoot().refresh()) {
@@ -4724,8 +4734,10 @@ public class FocusProcessorForLogicalNavigation {
     if (!setAccessibilityFocusInternal(target, navigationAction, eventId)) {
       return false;
     }
-    BrowseBuffers.noteFocused(target);
+    BrowseBuffers.noteFocused(target, buffer, index);
     browseItemGoneReads = 0;
+    // The page scrolls to show the item: that is part of the move, not a scroll to sound.
+    ScrollEventInterpreter.onNavigation(target.getWindowId());
     LogUtils.d(TAG, "Browse buffer item %d of %d: %s", index, buffer.getSize(), target);
     if (!jump) {
       // A jump to the first or last item has no direction.
