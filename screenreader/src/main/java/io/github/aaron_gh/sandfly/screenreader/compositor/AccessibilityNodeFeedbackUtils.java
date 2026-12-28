@@ -307,7 +307,9 @@ public class AccessibilityNodeFeedbackUtils {
     if (!globalVariables.getSpeakRoles() && Role.getRole(node) != Role.ROLE_EDIT_TEXT) {
       return "";
     }
-    if (globalVariables.isRoleSaidBySound(node)) {
+    // A web heading that is a link's text plays the link's sound, which doesn't say it is a
+    // heading.
+    if (globalVariables.isRoleSaidBySound(node) && !"heading".equals(BrowseRoles.of(node))) {
       return "";
     }
     CharSequence landmarkName = landmarkRoleName(node, context);

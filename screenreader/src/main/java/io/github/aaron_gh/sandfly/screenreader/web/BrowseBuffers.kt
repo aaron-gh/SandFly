@@ -526,6 +526,39 @@ object BrowseBuffers {
   }
 
   /**
+   * The heading that browse mode's item [node] is in or holds, where [node] isn't a heading
+   * itself: the heading around a link, or inside a link around it. Null for any other node.
+   */
+  @JvmStatic
+  fun headingOf(node: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
+    val buffer = buffers[node.windowId]
+    val index = buffer?.itemIndex(node) ?: -1
+    if (buffer == null || index < 0) return headingOfLink(node)
+    val item = buffer.items[index]
+    if (item.node != node || headingLevel(node) >= 0) return null
+    item.headingInside?.let { return it }
+    return item.ancestors.asReversed().take(MAX_HOLDING_LEVELS).firstOrNull {
+      it != buffer.root && headingLevel(it) >= 0
+    }
+  }
+
+  /**
+   * The heading around or inside [node] if it is a link, found from its parent and children, for
+   * a page that browse mode hasn't read yet. Null otherwise.
+   */
+  private fun headingOfLink(node: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
+    if (chromeRole(node) != "link") return null
+    node.parent?.takeIf { headingLevel(it) >= 0 }?.let { return it }
+    for (i in 0 until minOf(node.childCount, MAX_LINK_CHILDREN)) {
+      node.getChild(i)?.takeIf { headingLevel(it) >= 0 }?.let { return it }
+    }
+    return null
+  }
+
+  /** Most children of a link looked at for a heading inside it. */
+  private const val MAX_LINK_CHILDREN = 3
+
+  /**
    * The text of the item that [node] starts, where the item is runs of text read as one line, such
    * as the text before a link with bold words in it; null for any other node.
    */
