@@ -7650,6 +7650,10 @@ public class FocusProcessorForLogicalNavigation {
     }
     NavigationAction supportedNavigationAction =
         NavigationAction.Builder.copy(navigationAction).setDirection(supportedDirection).build();
+    if (scrollJustDidNothing(scrollableNodeInfo.getNode(), pivot, navigationAction.searchDirection)) {
+      LogUtils.d(TAG, "The list didn't move for this scroll just now; not scrolling it again.");
+      return false;
+    }
 
     if (moveBetweenTextRows(scrollableNodeInfo, pivot, supportedNavigationAction, eventId)) {
       return true;
@@ -11249,8 +11253,39 @@ public class FocusProcessorForLogicalNavigation {
         TAG,
         "The list sent no scroll event in %d ms and the focused item didn't move; moving on.",
         SystemClock.uptimeMillis() - lastAutoScrollUptime);
+    unscrolledList = list;
+    unscrolledPivot = pivot;
+    unscrolledDirection = callback.sourceAction.searchDirection;
+    unscrolledAt = SystemClock.uptimeMillis();
+    unscrolledEventCount = scrollEventCount;
     trackedCallback = null;
     onAutoScrollFailed(scrollable);
+  }
+
+  // The list, item and direction of the last swipe's scroll that the list took without moving or
+  // sending a scroll event, such as a page already at its end, and when.
+  private @Nullable AccessibilityNodeInfoCompat unscrolledList;
+  private @Nullable AccessibilityNodeInfoCompat unscrolledPivot;
+  private int unscrolledDirection;
+  private long unscrolledAt;
+  private int unscrolledEventCount;
+
+  /** How long a list that didn't move for a swipe's scroll is taken to be at its end. */
+  private static final long UNSCROLLED_MEMORY_MS = 3000;
+
+  /**
+   * Whether a scroll of {@code list} in {@code direction} from {@code pivot} would be the one the
+   * list just took without moving: the swipe goes on without it, as the swipe waiting after the
+   * first did for another 0.5 s (report 1264).
+   */
+  private boolean scrollJustDidNothing(
+      AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat pivot, int direction) {
+    return unscrolledList != null
+        && direction == unscrolledDirection
+        && scrollEventCount == unscrolledEventCount
+        && SystemClock.uptimeMillis() - unscrolledAt < UNSCROLLED_MEMORY_MS
+        && list.equals(unscrolledList)
+        && pivot.equals(unscrolledPivot);
   }
 
   @VisibleForTesting
