@@ -23,9 +23,9 @@ import java.util.List;
 
 /**
  * SandFly's default braille display chords: the dots, pressed with or without Space, of each display
- * command. Commands run from Space with dots 1 to 6; dots without Space type, apart from dot 7
- * (Delete), dot 8 (Enter) and the letters of browse mode. BRLTTY doesn't bind these keys, so every
- * display uses this table.
+ * command. Commands run from Space with dots 1 to 6. Dots without Space type, apart from dot 7
+ * (Delete), dot 8 (Enter) and the letters of browse mode, which with dot 7 move to the previous
+ * element. BRLTTY doesn't bind these keys, so every display uses this table.
  *
  * <p>The commands are BrailleInputEvent command codes, in a module that depends on this one;
  * DisplayKeysTest checks them by name.
@@ -94,69 +94,48 @@ public final class DisplayChords {
     {1, 0x26, 24}, // Space with dots 2 3 6: TABLE_COL_PREVIOUS
     {1, 0x2C, 25}, // Space with dots 3 4 6: TABLE_COL_NEXT
     {0, 0x25, 202}, // dots 1 3 6: UNVISITED_LINK_NEXT_IN_BROWSE
-    {0, 0xA5, 201}, // dots 1 3 6 8: UNVISITED_LINK_NEXT
     {0, 0x65, 203}, // dots 1 3 6 7: UNVISITED_LINK_PREVIOUS
     {0, 0x40, 71}, // dot 7: KEY_DEL
     {0, 0x80, 70}, // dot 8: KEY_ENTER
     {0, 0x19, 142}, // dots 1 4 5: ARIA_LANDMARK_NEXT_IN_BROWSE
-    {0, 0x99, 141}, // dots 1 4 5 8: ARIA_LANDMARK_NEXT
     {0, 0x59, 143}, // dots 1 4 5 7: ARIA_LANDMARK_PREVIOUS
     {0, 0x1B, 145}, // dots 1 2 4 5: GRAPHIC_NEXT_IN_BROWSE
-    {0, 0x9B, 144}, // dots 1 2 4 5 8: GRAPHIC_NEXT
     {0, 0x5B, 146}, // dots 1 2 4 5 7: GRAPHIC_PREVIOUS
     {0, 0x07, 148}, // dots 1 2 3: LIST_NEXT_IN_BROWSE
-    {0, 0x87, 147}, // dots 1 2 3 8: LIST_NEXT
     {0, 0x47, 149}, // dots 1 2 3 7: LIST_PREVIOUS
     {0, 0x0A, 151}, // dots 2 4: LIST_ITEM_NEXT_IN_BROWSE
-    {0, 0x8A, 150}, // dots 2 4 8: LIST_ITEM_NEXT
     {0, 0x4A, 152}, // dots 2 4 7: LIST_ITEM_PREVIOUS
     {0, 0x1E, 154}, // dots 2 3 4 5: TABLE_NEXT_IN_BROWSE
-    {0, 0x9E, 153}, // dots 2 3 4 5 8: TABLE_NEXT
     {0, 0x5E, 155}, // dots 2 3 4 5 7: TABLE_PREVIOUS
     {0, 0x13, 157}, // dots 1 2 5: HEADING_NEXT_IN_BROWSE
-    {0, 0x93, 156}, // dots 1 2 5 8: HEADING_NEXT
     {0, 0x53, 158}, // dots 1 2 5 7: HEADING_PREVIOUS
     {0, 0x02, 160}, // dot 2: HEADING_1_NEXT_IN_BROWSE
-    {0, 0x82, 159}, // dots 2 8: HEADING_1_NEXT
     {0, 0x42, 161}, // dots 2 7: HEADING_1_PREVIOUS
     {0, 0x06, 163}, // dots 2 3: HEADING_2_NEXT_IN_BROWSE
-    {0, 0x86, 162}, // dots 2 3 8: HEADING_2_NEXT
     {0, 0x46, 164}, // dots 2 3 7: HEADING_2_PREVIOUS
     {0, 0x12, 166}, // dots 2 5: HEADING_3_NEXT_IN_BROWSE
-    {0, 0x92, 165}, // dots 2 5 8: HEADING_3_NEXT
     {0, 0x52, 167}, // dots 2 5 7: HEADING_3_PREVIOUS
     {0, 0x32, 169}, // dots 2 5 6: HEADING_4_NEXT_IN_BROWSE
-    {0, 0xB2, 168}, // dots 2 5 6 8: HEADING_4_NEXT
     {0, 0x72, 170}, // dots 2 5 6 7: HEADING_4_PREVIOUS
     {0, 0x22, 172}, // dots 2 6: HEADING_5_NEXT_IN_BROWSE
-    {0, 0xA2, 171}, // dots 2 6 8: HEADING_5_NEXT
     {0, 0x62, 173}, // dots 2 6 7: HEADING_5_PREVIOUS
     {0, 0x16, 175}, // dots 2 3 5: HEADING_6_NEXT_IN_BROWSE
-    {0, 0x96, 174}, // dots 2 3 5 8: HEADING_6_NEXT
     {0, 0x56, 176}, // dots 2 3 5 7: HEADING_6_PREVIOUS
     {0, 0x0B, 190}, // dots 1 2 4: CONTROL_NEXT_IN_BROWSE
-    {0, 0x8B, 189}, // dots 1 2 4 8: CONTROL_NEXT
     {0, 0x4B, 191}, // dots 1 2 4 7: CONTROL_PREVIOUS
     {0, 0x03, 178}, // dots 1 2: BUTTON_NEXT_IN_BROWSE
-    {0, 0x83, 177}, // dots 1 2 8: BUTTON_NEXT
     {0, 0x43, 179}, // dots 1 2 7: BUTTON_PREVIOUS
     {0, 0x2D, 181}, // dots 1 3 4 6: CHECKBOX_NEXT_IN_BROWSE
-    {0, 0xAD, 180}, // dots 1 3 4 6 8: CHECKBOX_NEXT
     {0, 0x6D, 182}, // dots 1 3 4 6 7: CHECKBOX_PREVIOUS
     {0, 0x17, 184}, // dots 1 2 3 5: RADIO_BUTTON_NEXT_IN_BROWSE
-    {0, 0x97, 183}, // dots 1 2 3 5 8: RADIO_BUTTON_NEXT
     {0, 0x57, 185}, // dots 1 2 3 5 7: RADIO_BUTTON_PREVIOUS
     {0, 0x09, 187}, // dots 1 4: COMBO_BOX_NEXT_IN_BROWSE
-    {0, 0x89, 186}, // dots 1 4 8: COMBO_BOX_NEXT
     {0, 0x49, 188}, // dots 1 4 7: COMBO_BOX_PREVIOUS
     {0, 0x11, 193}, // dots 1 5: EDIT_FIELD_NEXT_IN_BROWSE
-    {0, 0x91, 192}, // dots 1 5 8: EDIT_FIELD_NEXT
     {0, 0x51, 194}, // dots 1 5 7: EDIT_FIELD_PREVIOUS
     {0, 0x05, 196}, // dots 1 3: LINK_NEXT_IN_BROWSE
-    {0, 0x85, 195}, // dots 1 3 8: LINK_NEXT
     {0, 0x45, 197}, // dots 1 3 7: LINK_PREVIOUS
     {0, 0x27, 199}, // dots 1 2 3 6: VISITED_LINK_NEXT_IN_BROWSE
-    {0, 0xA7, 198}, // dots 1 2 3 6 8: VISITED_LINK_NEXT
     {0, 0x67, 200}, // dots 1 2 3 6 7: VISITED_LINK_PREVIOUS
   };
 
