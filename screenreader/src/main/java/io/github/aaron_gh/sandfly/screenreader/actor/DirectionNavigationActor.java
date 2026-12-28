@@ -143,6 +143,7 @@ public class DirectionNavigationActor implements UserInputEventListener {
 
   private final AccessibilityService service;
   private final InputModeTracker inputModeTracker;
+  private final ProcessorPhoneticLetters processorPhoneticLetters;
   private final SandFlyAnalytics analytics;
   private final CursorGranularityManager cursorGranularityManager;
   private final AccessibilityFocusMonitor accessibilityFocusMonitor;
@@ -184,6 +185,7 @@ public class DirectionNavigationActor implements UserInputEventListener {
     this.service = service;
     this.inputModeTracker = inputModeTracker;
     this.analytics = analytics;
+    this.processorPhoneticLetters = processorPhoneticLetters;
     this.accessibilityFocusMonitor = accessibilityFocusMonitor;
 
     this.cursorGranularityManager =
@@ -536,7 +538,17 @@ public class DirectionNavigationActor implements UserInputEventListener {
                       .build())
               .setForceRefocus(true));
     }
-    CharSequence text = SpeechCleanupUtils.cleanUp(service, move.getText());
+    boolean character = granularity == CursorGranularity.CHARACTER;
+    // The user can choose to hear the phonetic word with or in place of the letter, as when moving
+    // by character in a text field.
+    CharSequence spoken =
+        character
+            ? processorPhoneticLetters
+                .getPhoneticInPlaceOfLetter(
+                    /* isSandFlyPackage= */ false, move.getText(), /* typing= */ false)
+                .orElse(move.getText())
+            : move.getText();
+    CharSequence text = SpeechCleanupUtils.cleanUp(service, spoken);
     if (!TextUtils.isEmpty(text)) {
       pipeline.returnFeedback(
           eventId,
@@ -545,6 +557,10 @@ public class DirectionNavigationActor implements UserInputEventListener {
               SpeakOptions.create()
                   .setQueueMode(QUEUE_MODE_INTERRUPT)
                   .setFlags(FeedbackItem.FLAG_FORCE_FEEDBACK_ALL)));
+    }
+    if (character && !TextUtils.isEmpty(move.getText())) {
+      processorPhoneticLetters.speakPhoneticLetterForTraversedText(
+          /* isSandFlyPackage= */ false, move.getText().toString(), eventId);
     }
     inputModeTracker.setInputMode(inputMode);
     return true;
