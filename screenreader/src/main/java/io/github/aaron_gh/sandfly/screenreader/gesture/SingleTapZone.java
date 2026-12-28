@@ -16,7 +16,11 @@
 
 package io.github.aaron_gh.sandfly.screenreader.gesture;
 
+import android.content.SharedPreferences;
+import android.content.res.Resources;
 import android.graphics.Rect;
+import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 
 /**
  * The area in which a tap runs the double-tap command with Single-tap to activate: the focused
@@ -25,7 +29,34 @@ import android.graphics.Rect;
  */
 public final class SingleTapZone {
 
+  /** Focus delays below this, in applied milliseconds, use the zone. */
+  public static final int ZONE_FOCUS_DELAY_MS = 100;
+
   private SingleTapZone() {}
+
+  /**
+   * The Focus delay that applies for the stored setting {@code stored}: up to 0.3 seconds, 50 ms
+   * less, as TalkBack stores it; from 0.5 seconds, as stored.
+   */
+  public static int appliedTouchFocusDelay(int stored) {
+    return stored <= 300 ? stored - 50 : stored;
+  }
+
+  /**
+   * Whether Single-tap to activate clicks the focused item through touch exploration of a tap, as
+   * where SandFly doesn't recognize gestures, rather than through the zone: with a Focus delay of
+   * 0.1 seconds or longer, set as {@code prefs} store it. Taps then wait for a second tap, and a
+   * double-tap anywhere runs the double-tap command.
+   */
+  public static boolean singleTapByExploration(SharedPreferences prefs, Resources res) {
+    return appliedTouchFocusDelay(
+            SharedPreferencesUtils.getIntFromStringPref(
+                prefs,
+                res,
+                R.string.pref_touch_focus_time_out_key,
+                R.string.pref_touch_focus_time_out_default))
+        >= ZONE_FOCUS_DELAY_MS;
+  }
 
   /**
    * Whether a tap at ({@code x}, {@code y}) is in the zone of the focused item at {@code focused},

@@ -80,7 +80,6 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.content.res.Configuration;
-import android.content.res.Resources;
 import android.graphics.Point;
 import android.graphics.Rect;
 import android.graphics.Region;
@@ -2750,22 +2749,6 @@ public class TouchInteractionMonitor
   }
 
   /**
-   * Whether Single-tap to activate clicks the focused item through touch exploration of a tap, as
-   * where SandFly doesn't recognize gestures: with a Focus delay of 0.1 seconds or longer, set as
-   * {@code prefs} store it. Taps then wait for a second tap, and a double-tap anywhere runs the
-   * double-tap command.
-   */
-  public static boolean singleTapByExploration(SharedPreferences prefs, Resources res) {
-    return appliedTouchFocusDelay(
-            SharedPreferencesUtils.getIntFromStringPref(
-                prefs,
-                res,
-                R.string.pref_touch_focus_time_out_key,
-                R.string.pref_touch_focus_time_out_default))
-        >= SINGLE_TAP_FOCUS_DELAY_MS;
-  }
-
-  /**
    * Whether the finger down of {@code event} may be a tap that moves focus, with Tap to move focus
    * on: a one-finger touch outside the keyboard.
    */
@@ -3158,7 +3141,7 @@ public class TouchInteractionMonitor
    */
   @VisibleForTesting
   static int appliedTouchFocusDelay(int stored) {
-    return stored <= 300 ? stored - 50 : stored;
+    return SingleTapZone.appliedTouchFocusDelay(stored);
   }
 
   private boolean handleTapToActivate(MotionEvent event) {
