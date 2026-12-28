@@ -38,6 +38,7 @@ import android.os.SystemClock
 import android.view.Display
 import android.view.MotionEvent
 import android.view.View
+import io.github.aaron_gh.sandfly.screenreader.gesture.DoubleTapAndHold
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
 import io.github.aaron_gh.sandfly.screenreader.gesture.LateTouchTimers
 import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks
@@ -1386,6 +1387,81 @@ class TouchInteractionMonitorTest {
     assertEquals(listOf<Int>(), service.gestures)
     // The second tap is explored instead.
     assertEquals(1, service.tapExplorations)
+  }
+
+  /**
+   * Turns Single-tap to activate on with the stored Focus delay [focusDelay] and focuses an item at
+   * (100, 150, 300, 250), where the tests tap.
+   */
+  private fun singleTapOnFocusedItem(focusDelay: String) {
+    SharedPreferencesUtils.getSharedPreferences(service)
+      .edit()
+      .putBoolean(service.getString(R.string.pref_single_tap_key), true)
+      .putString(service.getString(R.string.pref_touch_focus_time_out_key), focusDelay)
+      .commit()
+    mainLooper.idle()
+    focusItem(Rect(100, 150, 300, 250), FocusActionInfo.LOGICAL_NAVIGATION)
+  }
+
+  @Test
+  fun singleTapOnTheFocusedItemRunsTheDoubleTapCommandOnceNoSecondTapFollows() {
+    singleTapOnFocusedItem("150")
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_MOVE, 160f, 200f, 40)
+    touchAt(ACTION_UP, 160f, 200f, 60)
+    stateChangeAt(STATE_CLEAR, 360)
+    // A second tap may still come up to 300 ms after the lift.
+    runUntil(360)
+    assertEquals(listOf<Int>(), service.gestures)
+    runUntil(800)
+
+    assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
+    assertEquals(listOf<Thread>(), reporter.requests)
+  }
+
+  @Test
+  fun doubleTapOnTheFocusedItemWithSingleTapToActivateRunsTheDoubleTapCommandOnce() {
+    FocusFeedbackMapper.setTouchStopsSpeech(false)
+    singleTapOnFocusedItem("150")
+    doubleTapAt(160f, 200f, 0)
+    runUntil(900)
+
+    assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
+    assertEquals(listOf<Thread>(), reporter.requests)
+    // Speech stops as the second finger goes down, as for any double tap.
+    assertEquals(1, service.doubleTapStarts)
+  }
+
+  @Test
+  fun doubleTapAndHoldOnTheFocusedItemWithSingleTapToActivateRunsItsCommand() {
+    SharedPreferencesUtils.getSharedPreferences(service)
+      .edit()
+      .putString(service.getString(R.string.pref_double_tap_and_hold_key), DoubleTapAndHold.COMMAND)
+      .commit()
+    singleTapOnFocusedItem("150")
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_UP, 160f, 200f, 60)
+    touchAt(ACTION_DOWN, 160f, 200f, 160)
+    for (step in 1..10) {
+      touchAt(ACTION_MOVE, 160f, 200f, 160L + 100 * step)
+    }
+    runUntil(1150)
+
+    assertEquals(listOf(GESTURE_DOUBLE_TAP_AND_HOLD), service.gestures)
+  }
+
+  @Test
+  fun singleTapOnTheFocusedItemRunsTheDoubleTapCommandAsItLiftsWithAShortFocusDelay() {
+    singleTapOnFocusedItem("60")
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_MOVE, 160f, 200f, 40)
+    touchAt(ACTION_UP, 160f, 200f, 60)
+    runUntil(61)
+
+    assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
   }
 
   /**
