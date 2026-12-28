@@ -120,7 +120,9 @@ final class OnboardingConfigs {
           .addHeading(R.string.new_features_27_0_replace_heading)
           .addText(R.string.new_features_27_0_replace)
           .addHeading(R.string.new_features_27_0_buy_heading)
-          .addText(R.string.new_features_27_0_buy);
+          .addText(R.string.new_features_27_0_buy)
+          .addHeading(R.string.new_features_27_0_also_heading)
+          .addText(R.string.new_features_27_0_pro_also);
 
   static final PageConfig.Builder sandflyWeb =
       PageConfig.builder(PAGE_ID_SANDFLY_OTHER, R.string.new_features_27_0_web_title)
@@ -129,7 +131,9 @@ final class OnboardingConfigs {
           .addHeading(R.string.new_features_27_0_math_heading)
           .addText(R.string.new_features_27_0_math)
           .addHeading(R.string.new_features_27_0_chart_heading)
-          .addText(R.string.new_features_27_0_chart);
+          .addText(R.string.new_features_27_0_chart)
+          .addHeading(R.string.new_features_27_0_also_heading)
+          .addText(R.string.new_features_27_0_web_also);
 
   static final PageConfig.Builder sandflyGestures =
       PageConfig.builder(PAGE_ID_SANDFLY_GESTURES, R.string.new_features_27_0_gestures_title)
@@ -144,7 +148,9 @@ final class OnboardingConfigs {
           .addHeading(R.string.new_features_27_0_grid_heading)
           .addText(R.string.new_features_27_0_grid)
           .addHeading(R.string.new_features_27_0_tap_heading)
-          .addText(R.string.new_features_27_0_tap);
+          .addText(R.string.new_features_27_0_tap)
+          .addHeading(R.string.new_features_27_0_also_heading)
+          .addText(R.string.new_features_27_0_gestures_also);
 
   static final PageConfig.Builder sandflyKeyboards =
       PageConfig.builder(PAGE_ID_SANDFLY_BRAILLE, R.string.new_features_27_0_keyboards_title)
@@ -157,7 +163,9 @@ final class OnboardingConfigs {
           .addHeading(R.string.new_features_27_0_multiline_heading)
           .addText(R.string.new_features_27_0_multiline)
           .addHeading(R.string.new_features_27_0_chords_heading)
-          .addText(R.string.new_features_27_0_chords);
+          .addText(R.string.new_features_27_0_chords)
+          .addHeading(R.string.new_features_27_0_also_heading)
+          .addText(R.string.new_features_27_0_keyboards_also);
 
   static final PageConfig.Builder sandflySpeech =
       PageConfig.builder(PAGE_ID_SANDFLY_SPEECH, R.string.new_features_27_0_speech_title)
@@ -174,7 +182,9 @@ final class OnboardingConfigs {
           .addHeading(R.string.new_features_27_0_new_items_heading)
           .addText(R.string.new_features_27_0_new_items)
           .addHeading(R.string.new_features_27_0_subtitles_heading)
-          .addText(R.string.new_features_27_0_subtitles);
+          .addText(R.string.new_features_27_0_subtitles)
+          .addHeading(R.string.new_features_27_0_also_heading)
+          .addText(R.string.new_features_27_0_speech_also);
 
   static final PageConfig.Builder sandflyMore =
       PageConfig.builder(PAGE_ID_SANDFLY_COMMANDS, R.string.new_features_27_0_more_title)
@@ -185,7 +195,9 @@ final class OnboardingConfigs {
           .addHeading(R.string.new_features_27_0_menu_grid_heading)
           .addText(R.string.new_features_27_0_menu_grid)
           .addHeading(R.string.new_features_27_0_updates_heading)
-          .addText(R.string.new_features_27_0_updates);
+          .addText(R.string.new_features_27_0_updates)
+          .addHeading(R.string.new_features_27_0_also_heading)
+          .addText(R.string.new_features_27_0_more_also);
 
   // For TB 16.2
   static final PageConfig.Builder updateWelcome =
