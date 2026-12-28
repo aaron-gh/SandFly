@@ -5895,10 +5895,13 @@ public class SandFlyService extends AccessibilityServiceCompat
     final boolean useSingleTap =
         getBooleanPref(R.string.pref_single_tap_key, R.bool.pref_single_tap_default);
     globalVariables.setUseSingleTap(useSingleTap);
-    // Where SandFly recognizes gestures, the touch monitor runs single taps near the focused item;
-    // otherwise a tap on the focused item clicks it.
+    // Where SandFly recognizes gestures and the Focus delay is under 0.1 seconds, the touch monitor
+    // runs single taps near the focused item; otherwise a tap that explores the focused item clicks
+    // it.
     accessibilityFocusInterpreter.setSingleTapEnabled(
-        useSingleTap && !shouldUseSandFlyGestureDetection());
+        useSingleTap
+            && (!shouldUseSandFlyGestureDetection()
+                || TouchInteractionMonitor.singleTapByExploration(prefs, res)));
     accessibilityFocusInterpreter.setTypingMethod(
         SharedPreferencesUtils.getIntFromStringPref(
             prefs,

@@ -25,6 +25,7 @@ import androidx.preference.Preference;
 import androidx.preference.TwoStatePreference;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
+import io.github.aaron_gh.sandfly.screenreader.TouchInteractionMonitor;
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuGrants;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 
@@ -114,6 +115,22 @@ public class TouchActivationFragment extends SandFlyLatencyReductionPreferenceFr
               .apply();
           return true;
         });
+    // Single taps near the focused item, and these settings, apply only with a Focus delay under
+    // 0.1 seconds.
+    boolean byExploration =
+        TouchInteractionMonitor.singleTapByExploration(
+            SharedPreferencesUtils.getSharedPreferences(context), getResources());
+    for (int key :
+        new int[] {
+          R.string.pref_single_tap_distance_key,
+          R.string.pref_single_tap_within_tap_time_key,
+          R.string.pref_double_tap_after_swipe_key
+        }) {
+      Preference preference = findPreference(getString(key));
+      if (preference != null) {
+        preference.setEnabled(!byExploration);
+      }
+    }
     Preference afterSwipe = findPreference(getString(R.string.pref_double_tap_after_swipe_key));
     if (afterSwipe instanceof TwoStatePreference) {
       ((TwoStatePreference) afterSwipe)

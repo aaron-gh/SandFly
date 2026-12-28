@@ -178,6 +178,10 @@ class TouchInteractionMonitorTest {
   private var start = 0L
   private var downTime = 0L
 
+  // A stored Focus delay just under 0.1 seconds applied (0.09 seconds), where a tap on or near the
+  // focused item runs the double-tap command as it lifts, and a tap lifts before touch exploration.
+  private val ZONE_FOCUS_DELAY = "140"
+
   // Where an item focused by a swipe is, away from where the tests tap.
   private val swipedItem = Rect(20, 400, 120, 440)
 
@@ -1159,6 +1163,7 @@ class TouchInteractionMonitorTest {
     SharedPreferencesUtils.getSharedPreferences(service)
       .edit()
       .putBoolean(service.getString(R.string.pref_single_tap_key), true)
+      .putString(service.getString(R.string.pref_touch_focus_time_out_key), ZONE_FOCUS_DELAY)
       .commit()
     stateChangeAt(STATE_TOUCH_INTERACTING, 0)
     touchAt(ACTION_DOWN, 160f, 200f, 0)
@@ -1236,6 +1241,7 @@ class TouchInteractionMonitorTest {
     SharedPreferencesUtils.getSharedPreferences(service)
       .edit()
       .putBoolean(service.getString(R.string.pref_single_tap_key), true)
+      .putString(service.getString(R.string.pref_touch_focus_time_out_key), ZONE_FOCUS_DELAY)
       .commit()
     mainLooper.idle()
     focusNode(focusedRow)
@@ -1404,17 +1410,26 @@ class TouchInteractionMonitorTest {
   }
 
   @Test
-  fun singleTapOnTheFocusedItemRunsTheDoubleTapCommandOnceNoSecondTapFollows() {
+  fun singleTapOnTheFocusedItemIsExploredAfterTheTimeBetweenTapsWithAFocusDelayOfATenthOfASecond() {
     singleTapOnFocusedItem("150")
     stateChangeAt(STATE_TOUCH_INTERACTING, 0)
     touchAt(ACTION_DOWN, 160f, 200f, 0)
     touchAt(ACTION_MOVE, 160f, 200f, 40)
     touchAt(ACTION_UP, 160f, 200f, 60)
-    stateChangeAt(STATE_CLEAR, 360)
-    // A second tap may still come up to 300 ms after the lift.
-    runUntil(360)
-    assertEquals(listOf<Int>(), service.gestures)
+    runUntil(299)
+    assertEquals(listOf<Thread>(), reporter.requests)
     runUntil(800)
+
+    // Touch exploration of the tap clicks the focused item; the touch monitor runs no command.
+    assertEquals(listOf<Int>(), service.gestures)
+    assertEquals(1, service.tapExplorations)
+  }
+
+  @Test
+  fun doubleTapAwayFromTheFocusedItemWithSingleTapToActivateRunsTheDoubleTapCommand() {
+    singleTapOnFocusedItem("150")
+    doubleTapAt(600f, 900f, 0)
+    runUntil(900)
 
     assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
     assertEquals(listOf<Thread>(), reporter.requests)
@@ -1468,7 +1483,10 @@ class TouchInteractionMonitorTest {
    * Turns Single-tap to activate on, with Double-tap after a swipe set to [afterSwipe], and focuses
    * an item away from where the tests tap.
    */
-  private fun singleTapToActivateAfterASwipe(afterSwipe: Boolean = true, focusDelay: String? = null) {
+  private fun singleTapToActivateAfterASwipe(
+    afterSwipe: Boolean = true,
+    focusDelay: String? = ZONE_FOCUS_DELAY,
+  ) {
     SharedPreferencesUtils.getSharedPreferences(service)
       .edit()
       .putBoolean(service.getString(R.string.pref_single_tap_key), true)
