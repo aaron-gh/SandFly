@@ -175,8 +175,10 @@ public class BrlttyEncoder implements Encoder, TableLoader {
         tracker.checkLongPress(now);
         int result = tracker.poll();
         if (result >= 0) {
-          if (tracker.hasResults()) {
-            callback.readAfterDelay(1);
+          long delay = tracker.hasResults() ? 1 : tracker.longPressDelay(now);
+          if (delay >= 0) {
+            // More results, or held keys that repeat.
+            callback.readAfterDelay((int) Math.max(1, delay));
           }
           return result;
         }

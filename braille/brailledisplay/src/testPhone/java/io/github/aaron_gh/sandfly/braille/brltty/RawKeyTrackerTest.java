@@ -115,4 +115,32 @@ public class RawKeyTrackerTest {
     assertEquals("LeftRockerUp+Space", KeyCombinations.keysOf(argument(result)));
     assertEquals(-1, KeyCombinations.defaultCommandOf(argument(result)));
   }
+
+  @Test
+  public void heldDotsAndLineKeysRepeat() {
+    press(0, DOT1);
+    assertEquals(RawKeyTracker.LONG_PRESS_MS, tracker.longPressDelay(0));
+    tracker.checkLongPress(RawKeyTracker.LONG_PRESS_MS);
+    assertEquals(1 << 16 | BrailleInputEvent.CMD_BRAILLE_KEY, tracker.poll());
+    long next = RawKeyTracker.LONG_PRESS_MS + RawKeyTracker.REPEAT_INTERVAL_MS;
+    assertEquals(RawKeyTracker.REPEAT_INTERVAL_MS, tracker.longPressDelay(RawKeyTracker.LONG_PRESS_MS));
+    tracker.checkLongPress(next);
+    assertEquals(1 << 16 | BrailleInputEvent.CMD_BRAILLE_KEY, tracker.poll());
+    release(next + 10, DOT1);
+    assertEquals(-1, tracker.poll());
+
+    press(1000, ROCKER);
+    tracker.checkLongPress(1000 + RawKeyTracker.LONG_PRESS_MS);
+    assertEquals(BrailleInputEvent.CMD_KEY_COMBINATION, command(tracker.poll()));
+    release(1600, ROCKER);
+    assertEquals(-1, tracker.poll());
+  }
+
+  @Test
+  public void chordsDoNotRepeat() {
+    press(0, SPACE, DOT4);
+    assertEquals(-1, tracker.longPressDelay(0));
+    release(2000, DOT4, SPACE);
+    assertEquals(BrailleInputEvent.CMD_BRAILLE_KEY, command(tracker.poll()));
+  }
 }

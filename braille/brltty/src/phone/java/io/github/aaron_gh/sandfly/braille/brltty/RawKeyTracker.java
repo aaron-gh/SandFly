@@ -43,13 +43,33 @@ import java.util.TreeSet;
  * <p>Results are encoded as {@code (argument << 16) | command}, as BRLTTY's commands are.
  */
 final class RawKeyTracker {
-  /** How long a group key is held for its long-press command. */
-  static final long LONG_PRESS_MS = 600;
+  /** How long a group key is held for its long-press command, and keys for their first repeat. */
+  static final long LONG_PRESS_MS = 500;
+
+  /** How often held keys repeat after the first repeat. */
+  static final long REPEAT_INTERVAL_MS = 100;
+
+  /** Key map commands that repeat while their keys are held, as BRLTTY's autorepeat did. */
+  private static final Set<Integer> REPEATED_COMMANDS =
+      new java.util.HashSet<>(
+          java.util.Arrays.asList(
+              BrailleInputEvent.CMD_NAV_LINE_PREVIOUS,
+              BrailleInputEvent.CMD_NAV_LINE_NEXT,
+              BrailleInputEvent.CMD_NAV_ITEM_PREVIOUS,
+              BrailleInputEvent.CMD_NAV_ITEM_NEXT,
+              BrailleInputEvent.CMD_NAV_CHARACTER_PREVIOUS,
+              BrailleInputEvent.CMD_NAV_CHARACTER_NEXT,
+              BrailleInputEvent.CMD_NAV_WORD_PREVIOUS,
+              BrailleInputEvent.CMD_NAV_WORD_NEXT,
+              BrailleInputEvent.CMD_KEY_DEL,
+              BrailleInputEvent.CMD_KEY_DEL_SEPARATE_KEY));
 
   private static final int GROUP = 0xFF;
   private static final int DOTS = 0xFF;
   private static final int SPACE = BrailleInputEvent.DOTS_WITH_SPACE;
   private static final int BACKSPACE = BrailleInputEvent.DOTS_WITH_BACKSPACE;
+  /** Enter, which doesn't repeat. */
+  private static final int DOT8 = 0x80;
 
   /** Names of single keys, by key value (group << 8 | number). */
   private final Map<Integer, String> keyNames = new HashMap<>();
@@ -66,6 +86,8 @@ final class RawKeyTracker {
   private final Set<Integer> combination = new TreeSet<>();
   private long firstPressMs;
   private boolean longPressDone;
+  /** When the held keys repeat next; 0 before the first repeat. */
+  private long nextRepeatMs;
   private final ArrayDeque<Integer> results = new ArrayDeque<>();
 
   /**
@@ -111,6 +133,7 @@ final class RawKeyTracker {
       if (pressed.isEmpty()) {
         combination.clear();
         longPressDone = false;
+        nextRepeatMs = 0;
         firstPressMs = now;
       }
       pressed.add(value);
@@ -127,22 +150,52 @@ final class RawKeyTracker {
   }
 
   /**
-   * Returns how long after {@code now} the held keys run their long-press command, or -1 when they
-   * have none.
+   * Returns how long after {@code now} the held keys run their long-press command or repeat, or -1
+   * when they do neither.
    */
   long longPressDelay(long now) {
-    if (pressed.isEmpty() || longPressDone || longPressCommandOfHeld() < 0) {
+    if (pressed.isEmpty() || pressed.size() != combination.size()) {
       return -1;
     }
-    return Math.max(0, firstPressMs + LONG_PRESS_MS - now);
+    if (!longPressDone && longPressCommandOfHeld() >= 0) {
+      return Math.max(0, firstPressMs + LONG_PRESS_MS - now);
+    }
+    if (repeats()) {
+      long due = nextRepeatMs == 0 ? firstPressMs + LONG_PRESS_MS : nextRepeatMs;
+      return Math.max(0, due - now);
+    }
+    return -1;
   }
 
-  /** Runs the long-press command of the held keys once they have been held long enough. */
+  /** Runs the long-press command of the held keys, or repeats them, once it is time. */
   void checkLongPress(long now) {
-    if (longPressDelay(now) == 0) {
-      finish(/* longPress= */ true);
-      longPressDone = true;
+    if (longPressDelay(now) != 0) {
+      return;
     }
+    if (!longPressDone && longPressCommandOfHeld() >= 0) {
+      finish(/* longPress= */ true);
+    } else {
+      finish(/* longPress= */ false);
+      nextRepeatMs = now + REPEAT_INTERVAL_MS;
+    }
+    longPressDone = true;
+  }
+
+  /** Returns whether the held keys repeat: dots that type, and keys whose command repeats. */
+  private boolean repeats() {
+    int result = resultOf(/* longPress= */ false);
+    if (result < 0) {
+      return false;
+    }
+    int command = result & 0xFFFF;
+    int argument = result >>> 16;
+    if (command == BrailleInputEvent.CMD_BRAILLE_KEY) {
+      return (argument & DOTS) != 0 && (argument & (SPACE | BACKSPACE | DOT8)) == 0;
+    }
+    if (command == BrailleInputEvent.CMD_KEY_COMBINATION) {
+      return REPEATED_COMMANDS.contains(KeyCombinations.defaultCommandOf(argument));
+    }
+    return false;
   }
 
   /** Returns the next result, or -1. */
@@ -169,6 +222,14 @@ final class RawKeyTracker {
   }
 
   private void finish(boolean longPress) {
+    int result = resultOf(longPress);
+    if (result >= 0) {
+      results.add(result);
+    }
+  }
+
+  /** Returns what the combination runs, encoded as results are, or -1 for nothing. */
+  private int resultOf(boolean longPress) {
     int bits = 0;
     boolean allKeyboard = true;
     List<String> names = new ArrayList<>();
@@ -188,52 +249,48 @@ final class RawKeyTracker {
         }
       }
       if (name == null) {
-        return;
+        return -1;
       }
       names.add(name);
     }
     if (allKeyboard && (bits & DOTS) != 0) {
-      add(BrailleInputEvent.CMD_BRAILLE_KEY, bits & (DOTS | SPACE | BACKSPACE));
-      return;
+      return encode(BrailleInputEvent.CMD_BRAILLE_KEY, bits & (DOTS | SPACE | BACKSPACE));
     }
     String keys = KeyCombinations.join(names);
     if (combination.size() == 1 && groupNumber >= 0) {
       Integer command = (longPress ? longPressCommands : commands).get(keys);
-      if (command != null) {
-        addGroupCommand(command, groupNumber);
-      }
-      return;
+      return command == null ? -1 : groupCommand(command, groupNumber);
     }
     if (!commands.containsKey(keys) && allKeyboard) {
-      if (bits == SPACE) {
-        add(BrailleInputEvent.CMD_BRAILLE_KEY, 0);
-      }
-      return;
+      return bits == SPACE ? encode(BrailleInputEvent.CMD_BRAILLE_KEY, 0) : -1;
     }
     Integer command = commands.get(keys);
-    add(
+    return encode(
         BrailleInputEvent.CMD_KEY_COMBINATION,
         KeyCombinations.indexOf(keys, groupNumber, command == null ? -1 : command));
   }
 
-  /** Adds the command of a group key: past the text cells, a routing key acts on the current item. */
-  private void addGroupCommand(int command, int number) {
+  /** Returns the command of a group key: past the text cells, a routing key acts on the current item. */
+  private static int groupCommand(int command, int number, int textCells) {
     if (number >= textCells) {
       if (command == BrailleInputEvent.CMD_ROUTE) {
-        add(BrailleInputEvent.CMD_ACTIVATE_CURRENT, 0);
-        return;
+        return encode(BrailleInputEvent.CMD_ACTIVATE_CURRENT, 0);
       }
       if (command == BrailleInputEvent.CMD_LONG_PRESS_ROUTE) {
-        add(BrailleInputEvent.CMD_LONG_PRESS_ROUTE_CURRENT, 0);
-        return;
+        return encode(BrailleInputEvent.CMD_LONG_PRESS_ROUTE_CURRENT, 0);
       }
     }
-    add(command, BrailleInputEvent.argumentType(command) == BrailleInputEvent.ARGUMENT_POSITION
-        ? number : 0);
+    return encode(
+        command,
+        BrailleInputEvent.argumentType(command) == BrailleInputEvent.ARGUMENT_POSITION ? number : 0);
   }
 
-  private void add(int command, int argument) {
-    results.add((argument & 0xFFFF) << 16 | command);
+  private int groupCommand(int command, int number) {
+    return groupCommand(command, number, textCells);
+  }
+
+  private static int encode(int command, int argument) {
+    return (argument & 0xFFFF) << 16 | command;
   }
 
   @Nullable
