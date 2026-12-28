@@ -43,7 +43,13 @@ public final class DisplayKeyOverrides {
   /** Target of a key that runs nothing. */
   public static final String NONE = "-";
 
-  private static final String VERSION = "v1";
+  private static final String VERSION = "v2";
+
+  /**
+   * Version 1, before Space chords had default commands: the key of a display command stood for all
+   * the keys that ran it, so reading it also gives that command's Space chords the same target.
+   */
+  private static final String VERSION_1 = "v1";
   private static final char ENTRY_SEPARATOR = ';';
   private static final char KEY_SEPARATOR = '=';
   private static final String COMMAND_PREFIX = "c";
@@ -155,7 +161,11 @@ public final class DisplayKeyOverrides {
   /** Returns what {@code key} runs when nothing overrides it. */
   public static String defaultTarget(String key) {
     int command = commandOf(key);
-    return command >= 0 ? commandTarget(defaultCommandOf(command)) : NONE;
+    if (command >= 0) {
+      return commandTarget(defaultCommandOf(command));
+    }
+    int chordCommand = DisplayChords.commandOf(/* space= */ true, chordDotsOf(key));
+    return chordCommand >= 0 ? commandTarget(chordCommand) : NONE;
   }
 
   /** Reads the overrides saved by {@link #serialize}, skipping malformed entries. */
@@ -165,7 +175,8 @@ public final class DisplayKeyOverrides {
       return result;
     }
     String[] entries = saved.split(String.valueOf(ENTRY_SEPARATOR));
-    if (entries.length == 0 || !VERSION.equals(entries[0])) {
+    if (entries.length == 0
+        || !(VERSION.equals(entries[0]) || VERSION_1.equals(entries[0]))) {
       return result;
     }
     for (int i = 1; i < entries.length && result.overrides.size() < MAX_ENTRIES; i++) {
@@ -180,7 +191,29 @@ public final class DisplayKeyOverrides {
         result.set(key, target);
       }
     }
+    if (VERSION_1.equals(entries[0])) {
+      result.giveSpaceChordsCommandTargets();
+    }
     return result;
+  }
+
+  /**
+   * Gives the Space chords of each display command whose keys were assigned elsewhere in version 1
+   * the same target, unless the chord has a target of its own.
+   */
+  private void giveSpaceChordsCommandTargets() {
+    for (Map.Entry<String, String> entry : new ArrayList<>(overrides.entrySet())) {
+      int command = commandOf(entry.getKey());
+      if (command < 0) {
+        continue;
+      }
+      for (int dots : DisplayChords.spaceChordsOf(command)) {
+        String chord = chordKey(dots);
+        if (!overrides.containsKey(chord)) {
+          set(chord, entry.getValue());
+        }
+      }
+    }
   }
 
   /** Returns the text to save, which {@link #parse} reads back. */
@@ -299,7 +332,7 @@ public final class DisplayKeyOverrides {
 
   /**
    * Returns the keys that run {@code target} when nothing is overridden: the key of its display
-   * command, and the separate keys that stand in for that command.
+   * command, its Space chords, and the separate keys that stand in for that command.
    */
   private static List<String> defaultKeysFor(String target) {
     List<String> keys = new ArrayList<>();
@@ -309,6 +342,9 @@ public final class DisplayKeyOverrides {
     }
     if (defaultCommandOf(command) == command) {
       keys.add(commandKey(command));
+    }
+    for (int dots : DisplayChords.spaceChordsOf(command)) {
+      keys.add(chordKey(dots));
     }
     for (int[] entry : SEPARATE_KEY_COMMANDS) {
       if (entry[1] == command) {

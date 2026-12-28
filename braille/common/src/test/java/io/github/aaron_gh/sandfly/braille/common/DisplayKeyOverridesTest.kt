@@ -29,8 +29,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class DisplayKeyOverridesTest {
-  private val back = 90
-  private val home = 91
+  // Commands without Space chords in DisplayChords.
+  private val back = 800
+  private val home = 801
 
   // BrailleInputEvent commands, and the separate keys that stand in for some of them.
   // DisplayKeysTest checks the separate keys against BrailleInputEvent.
@@ -49,7 +50,7 @@ class DisplayKeyOverridesTest {
     val overrides = DisplayKeyOverrides.parse(null)
     assertTrue(overrides.isEmpty)
     assertEquals(commandTarget(back), overrides.resolve(commandKey(back)))
-    assertEquals(NONE, overrides.resolve(chordKey(0b111)))
+    assertEquals(NONE, overrides.resolve(chordKey(0b100001)))
     assertNull(overrides.get(commandKey(back)))
     assertEquals(listOf(commandKey(back)), overrides.keysFor(commandTarget(back)))
     assertFalse(overrides.isChanged(commandTarget(back)))
@@ -58,11 +59,11 @@ class DisplayKeyOverridesTest {
   @Test
   fun assigningAChordMovesTheCommandOffItsOwnKey() {
     val overrides = DisplayKeyOverrides.parse(null)
-    overrides.assign(commandTarget(back), chordKey(0b11))
+    overrides.assign(commandTarget(back), chordKey(0b10010))
 
-    assertEquals(commandTarget(back), overrides.resolve(chordKey(0b11)))
+    assertEquals(commandTarget(back), overrides.resolve(chordKey(0b10010)))
     assertEquals(NONE, overrides.resolve(commandKey(back)))
-    assertEquals(listOf(chordKey(0b11)), overrides.keysFor(commandTarget(back)))
+    assertEquals(listOf(chordKey(0b10010)), overrides.keysFor(commandTarget(back)))
     assertTrue(overrides.isChanged(commandTarget(back)))
   }
 
@@ -79,11 +80,11 @@ class DisplayKeyOverridesTest {
   @Test
   fun assigningTheOwnKeyBackRemovesTheOverride() {
     val overrides = DisplayKeyOverrides.parse(null)
-    overrides.assign(commandTarget(back), chordKey(5))
+    overrides.assign(commandTarget(back), chordKey(0b11000))
     overrides.assign(commandTarget(back), commandKey(back))
 
     assertEquals(commandTarget(back), overrides.resolve(commandKey(back)))
-    assertEquals(NONE, overrides.resolve(chordKey(5)))
+    assertEquals(NONE, overrides.resolve(chordKey(0b11000)))
     assertTrue(overrides.isEmpty)
   }
 
@@ -105,26 +106,26 @@ class DisplayKeyOverridesTest {
   fun resetGivesBackTheOwnKeyAndReleasesAssignedKeys() {
     val overrides = DisplayKeyOverrides.parse(null)
     overrides.assign(commandTarget(back), commandKey(home))
-    overrides.assign(commandTarget(home), chordKey(9))
+    overrides.assign(commandTarget(home), chordKey(0b1011))
 
     overrides.reset(commandTarget(back))
 
     assertEquals(commandTarget(back), overrides.resolve(commandKey(back)))
     assertEquals(commandTarget(home), overrides.resolve(commandKey(home)))
-    assertEquals(commandTarget(home), overrides.resolve(chordKey(9)))
+    assertEquals(commandTarget(home), overrides.resolve(chordKey(0b1011)))
   }
 
   @Test
   fun resetTakesTheOwnKeyBackFromTheCommandItWasMovedTo() {
     val overrides = DisplayKeyOverrides.parse(null)
-    overrides.assign(commandTarget(back), chordKey(3))
+    overrides.assign(commandTarget(back), chordKey(0b100100))
     overrides.assign(commandTarget(home), commandKey(back))
 
     assertEquals(commandTarget(home), overrides.targetLosingKeyOnReset(commandTarget(back)))
     overrides.reset(commandTarget(back))
 
     assertEquals(commandTarget(back), overrides.resolve(commandKey(back)))
-    assertEquals(NONE, overrides.resolve(chordKey(3)))
+    assertEquals(NONE, overrides.resolve(chordKey(0b100100)))
     assertEquals(emptyList<String>(), overrides.keysFor(commandTarget(home)))
   }
 
@@ -133,7 +134,7 @@ class DisplayKeyOverridesTest {
     val overrides = DisplayKeyOverrides.parse(null)
     assertNull(overrides.targetLosingKeyOnReset(commandTarget(back)))
 
-    overrides.assign(commandTarget(back), chordKey(3))
+    overrides.assign(commandTarget(back), chordKey(0b100100))
     assertNull(overrides.targetLosingKeyOnReset(commandTarget(back)))
 
     val menu = screenReaderTarget("KEYCOMBO:open_menu")
@@ -174,7 +175,7 @@ class DisplayKeyOverridesTest {
 
   @Test
   fun otherVersionsAndOversizedTextAreIgnored() {
-    assertTrue(DisplayKeyOverrides.parse("v2;s9=c91").isEmpty)
+    assertTrue(DisplayKeyOverrides.parse("v3;s9=c91").isEmpty)
     assertTrue(DisplayKeyOverrides.parse("s9=c91").isEmpty)
     assertTrue(DisplayKeyOverrides.parse("").isEmpty)
     assertTrue(
@@ -212,13 +213,13 @@ class DisplayKeyOverridesTest {
     assertEquals(NONE, overrides.resolve(backspaceChordKey(0b11)))
     assertEquals(0b11, DisplayKeyOverrides.backspaceChordDotsOf(backspaceChordKey(0b11)))
     assertEquals(0, DisplayKeyOverrides.chordDotsOf(backspaceChordKey(0b11)))
-    assertEquals(0, DisplayKeyOverrides.backspaceChordDotsOf(chordKey(0b11)))
+    assertEquals(0, DisplayKeyOverrides.backspaceChordDotsOf(chordKey(0b10010)))
 
     overrides.assign(commandTarget(back), backspaceChordKey(0b11))
     val read = DisplayKeyOverrides.parse(overrides.serialize())
 
     assertEquals(commandTarget(back), read.resolve(backspaceChordKey(0b11)))
-    assertEquals(NONE, read.resolve(chordKey(0b11)))
+    assertEquals(NONE, read.resolve(chordKey(0b10010)))
     assertEquals(listOf(backspaceChordKey(0b11)), read.keysFor(commandTarget(back)))
   }
 
@@ -279,5 +280,28 @@ class DisplayKeyOverridesTest {
     assertNull(overrides.get(commandKey(deleteKey)))
     // Assigning makes the key the only key of the command.
     assertEquals(NONE, overrides.resolve(commandKey(delete)))
+  }
+
+  @Test
+  fun spaceChordsRunTheirDefaultCommands() {
+    // Space with dots 1 2 runs Back (BrailleInputEvent.CMD_GLOBAL_BACK, 90).
+    val overrides = DisplayKeyOverrides.parse(null)
+    assertEquals(commandTarget(90), overrides.resolve(chordKey(0b11)))
+    assertEquals(listOf(commandKey(90), chordKey(0b11)), overrides.keysFor(commandTarget(90)))
+
+    overrides.assign(commandTarget(91), chordKey(0b11))
+    assertEquals(commandTarget(91), overrides.resolve(chordKey(0b11)))
+    assertEquals(listOf(commandKey(90)), overrides.keysFor(commandTarget(90)))
+    overrides.reset(commandTarget(90))
+    assertEquals(commandTarget(90), overrides.resolve(chordKey(0b11)))
+  }
+
+  @Test
+  fun version1KeysOfACommandGiveItsSpaceChordsTheSameTarget() {
+    val read = DisplayKeyOverrides.parse("v1;c90=c91;c4=-;s8=c90")
+    assertEquals(commandTarget(91), read.resolve(chordKey(0b11)))
+    // Space with dot 4 had a target of its own.
+    assertEquals(commandTarget(90), read.resolve(chordKey(0b1000)))
+    assertTrue(read.serialize().startsWith("v2;"))
   }
 }

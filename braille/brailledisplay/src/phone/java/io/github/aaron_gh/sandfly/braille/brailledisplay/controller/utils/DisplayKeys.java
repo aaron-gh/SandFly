@@ -26,6 +26,7 @@ import io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand;
 import io.github.aaron_gh.sandfly.braille.brltty.BrailleDisplayProperties;
 import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
 import io.github.aaron_gh.sandfly.braille.brltty.BrailleKeyBinding;
+import io.github.aaron_gh.sandfly.braille.common.DisplayChords;
 import io.github.aaron_gh.sandfly.braille.common.DisplayKeyOverrides;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderCommands;
@@ -60,6 +61,25 @@ public final class DisplayKeys {
       return null;
     }
     return DisplayKeyOverrides.commandKey(command);
+  }
+
+  /**
+   * Returns the event of the display command that dots pressed without Space or Backspace run by
+   * default, such as Delete for dot 7, or {@code event} when they type.
+   */
+  public static BrailleInputEvent withDefaultCommand(BrailleInputEvent event) {
+    if (event.getCommand() != BrailleInputEvent.CMD_BRAILLE_KEY) {
+      return event;
+    }
+    int argument = event.getArgument();
+    if ((argument & (BrailleInputEvent.DOTS_WITH_SPACE | BrailleInputEvent.DOTS_WITH_BACKSPACE))
+        != 0) {
+      return event;
+    }
+    int command = DisplayChords.commandOf(/* space= */ false, argument & DOTS_MASK);
+    return command == DisplayChords.NO_COMMAND
+        ? event
+        : new BrailleInputEvent(command, /* argument= */ 0, event.getEventTime());
   }
 
   /** Returns whether an unbound Space or Backspace chord produced the input event. */
@@ -172,7 +192,7 @@ public final class DisplayKeys {
       Resources resources = context.getResources();
       int dots = DisplayKeyOverrides.chordDotsOf(key);
       if (dots > 0) {
-        return describeChord(resources, R.string.bd_key_space, dots);
+        return hasBrailleKeyboard() ? describeChord(resources, R.string.bd_key_space, dots) : "";
       }
       dots = DisplayKeyOverrides.backspaceChordDotsOf(key);
       if (dots > 0) {
@@ -182,16 +202,35 @@ public final class DisplayKeys {
       if (command < 0) {
         return "";
       }
+      // Space chords are keys of their own. Dots without Space, such as dot 7 for Delete, are
+      // described with the display's other keys of the command.
+      SupportedCommand supportedCommand = find(SupportedCommand.getAllCommands(context), command);
+      String dotKeys =
+          supportedCommand != null
+                  && DisplayChords.hasChord(command)
+                  && !DisplayChords.isSpaceChord(command)
+                  && hasBrailleKeyboard()
+              ? supportedCommand.getKeyDescription(resources)
+              : "";
       if (props != null && sortedBindings != null) {
         BrailleKeyBinding binding =
             BrailleKeyBindingUtils.getBrailleKeyBindingForCommand(command, sortedBindings);
-        return binding == null
-            ? ""
-            : BrailleKeyBindingUtils.getFriendlyKeyNamesForCommand(
-                binding, props.getFriendlyKeyNames(), context);
+        return join(
+            dotKeys,
+            binding == null
+                ? ""
+                : BrailleKeyBindingUtils.getFriendlyKeyNamesForCommand(
+                    binding, props.getFriendlyKeyNames(), context));
       }
-      SupportedCommand supportedCommand = find(SupportedCommand.getAllCommands(context), command);
-      return supportedCommand == null ? "" : supportedCommand.getKeyDescription(resources);
+      if (supportedCommand == null) {
+        return "";
+      }
+      return DisplayChords.hasChord(command) ? dotKeys : supportedCommand.getKeyDescription(resources);
+    }
+
+    /** Returns whether the connected display, or any display when none is, has braille keys. */
+    private boolean hasBrailleKeyboard() {
+      return props == null || props.hasBrailleKeyboard();
     }
 
     /** Returns how to press the keys that run {@code target}, or an empty string for none. */

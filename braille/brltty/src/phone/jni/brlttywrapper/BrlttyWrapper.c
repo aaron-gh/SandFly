@@ -297,6 +297,10 @@ jint JNIMETHOD(getStatusCellsNative)(JNIEnv* env, jobject thiz) {
   return brltty_getStatusCells();
 }
 
+jboolean JNIMETHOD(hasBrailleKeyboardNative)(JNIEnv* env, jobject thiz) {
+  return brltty_hasBrailleKeyboard() ? JNI_TRUE : JNI_FALSE;
+}
+
 jint JNIMETHOD(getTextRowsNative)(JNIEnv* env, jobject thiz) {
   return brltty_getTextRows();
 }

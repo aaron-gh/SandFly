@@ -44,6 +44,7 @@ import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.analytics.BrailleDisplayAnalytics;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.CellsContentManager.Cursor;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.CellsContentManager.OnDisplayContentChangeListener;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.utils.DisplayKeys;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.Controller;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.DisplayerInterface;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.PersistentStorage;
@@ -222,11 +223,13 @@ public class BdController implements Controller {
   }
 
   @Override
-  public void onBrailleInputEvent(BrailleInputEvent brailleInputEvent) {
-    BrailleDisplayLog.v(TAG, "onBrailleInputEvent: " + brailleInputEvent);
+  public void onBrailleInputEvent(BrailleInputEvent rawInputEvent) {
+    BrailleDisplayLog.v(TAG, "onBrailleInputEvent: " + rawInputEvent);
     if (!isAvailable()) {
       return;
     }
+    // BRLTTY reports braille keyboard keys as dots; SandFly gives them their commands.
+    BrailleInputEvent brailleInputEvent = DisplayKeys.withDefaultCommand(rawInputEvent);
     if (DisplayKeyCapture.offer(brailleInputEvent)) {
       return;
     }

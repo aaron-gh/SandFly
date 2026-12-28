@@ -35,8 +35,6 @@ import android.os.UserManager;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.core.content.ContextCompat;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
-import io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand;
-import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.utils.BrailleKeyBindingUtils;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.Controller;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.DisplayerInterface;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.external.ExternalDisplayApps.State;
@@ -362,17 +360,13 @@ public final class ExternalBrailleDisplays {
   }
 
   /**
-   * Braille keys run the command they are bound to, as on any display, or else type. Space with
-   * dots bound to nothing is reported for commands the user assigned to it.
+   * Braille keys are reported as dots, as BRLTTY reports them; SandFly gives them their commands,
+   * as on any display.
    */
   private BrailleInputEvent brailleKeysEvent(int dots, boolean space) {
     long time = SystemClock.uptimeMillis();
     if (dots == 0) {
       return space ? new BrailleInputEvent(BrailleInputEvent.CMD_BRAILLE_KEY, 0, time) : null;
-    }
-    SupportedCommand command = BrailleKeyBindingUtils.convertToCommand(context, space, dots);
-    if (command != null) {
-      return new BrailleInputEvent(command.getCommand(), 0, time);
     }
     return new BrailleInputEvent(
         BrailleInputEvent.CMD_BRAILLE_KEY,

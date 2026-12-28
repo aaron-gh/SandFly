@@ -109,6 +109,12 @@ brltty_getStatusCells(void);
 int
 brltty_getTextRows(void);
 
+/*
+ * Returns non-zero when the display has braille keyboard keys: keys mapped to dots.
+ */
+int
+brltty_hasBrailleKeyboard(void);
+
 // Returns the number of text cells in each row.
 int
 brltty_getTextColumns(void);

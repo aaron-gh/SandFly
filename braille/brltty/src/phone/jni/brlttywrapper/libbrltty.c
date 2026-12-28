@@ -416,6 +416,24 @@ getKeyTablePath(const char *tablesDir) {
 }
 
 int
+brltty_hasBrailleKeyboard(void) {
+  KeyTable* keyTable = brailleDisplay.keyTable;
+  if (keyTable == NULL) {
+    return 0;
+  }
+  const KeyContext *context = getKeyContext(keyTable, KTB_CTX_DEFAULT);
+  if (context == NULL || context->mappedKeys.table == NULL) {
+    return 0;
+  }
+  for (unsigned int i = 0; i < context->mappedKeys.count; ++i) {
+    if (context->mappedKeys.table[i].keyboardFunction->bit & BRL_ALL_DOTS) {
+      return 1;
+    }
+  }
+  return 0;
+}
+
+int
 brltty_listKeyMap(KeyMapEntryCallback callback, void* data) {
   KeyTable* keyTable = brailleDisplay.keyTable;
   if (keyTable == NULL) {
@@ -454,6 +472,13 @@ listKeyBinding(const KeyBinding *binding, const KeyTable *keyTable,
   const char *keys[MAX_MODIFIERS_PER_COMBINATION + 2];
   int i;
   const KeyCombination *combination = &binding->keyCombination;
+  // SandFly: braille keyboard combinations aren't bound in the key table, so they aren't listed.
+  if (isBrailleKeyboardCombination(
+          (KeyTable *) keyTable, KTB_CTX_DEFAULT, combination->modifierKeys,
+          combination->modifierCount,
+          (combination->flags & KCF_IMMEDIATE_KEY) ? &combination->immediateKey : NULL)) {
+    return 1;
+  }
   for (i = 0; i < combination->modifierCount; ++i) {
     // Key values are sorted in this list for quick comparison,
     // the modifierPositions array is ordered according to how the

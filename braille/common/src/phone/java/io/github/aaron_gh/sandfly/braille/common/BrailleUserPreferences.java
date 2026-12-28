@@ -63,6 +63,8 @@ public class BrailleUserPreferences {
   private static final int AAS13_1_SHARED_PREFS_VERSION = 3;
   private static final int AAS14_1_SHARED_PREFS_VERSION = 4;
   private static final int AAS16_2_SHARED_PREFS_VERSION = 5;
+  /** SandFly 27.1: braille display commands moved to Space chords. */
+  private static final int SANDFLY_27_1_SHARED_PREFS_VERSION = 6;
   private static int currentVersion = -1;
 
   private static final boolean CONTRACTED_MODE_DEFAULT = false;
@@ -813,7 +815,7 @@ public class BrailleUserPreferences {
     // Since we did not record the version number in older builds, it is difficult to determine if
     // this is the first time the application has been launched. Therefore, the command change
     // dialog will be displayed regardless.
-    if (currentVersion < AAS16_2_SHARED_PREFS_VERSION) {
+    if (currentVersion < SANDFLY_27_1_SHARED_PREFS_VERSION) {
       writeShowCommandChangeDialog(context, /* showDialog= */ true);
     }
     // 1. Rename released key names to new names.
@@ -1008,6 +1010,14 @@ public class BrailleUserPreferences {
       brailleKeyboardSharedPreferencesEditor.putInt(
           SHARED_PREFS_VERSION, AAS16_2_SHARED_PREFS_VERSION);
       currentVersion = AAS16_2_SHARED_PREFS_VERSION;
+
+      brailleKeyboardSharedPreferencesEditor.apply();
+    }
+    // Show the command change dialog for the Space chords.
+    if (currentVersion < SANDFLY_27_1_SHARED_PREFS_VERSION) {
+      brailleKeyboardSharedPreferencesEditor.putInt(
+          SHARED_PREFS_VERSION, SANDFLY_27_1_SHARED_PREFS_VERSION);
+      currentVersion = SANDFLY_27_1_SHARED_PREFS_VERSION;
 
       brailleKeyboardSharedPreferencesEditor.apply();
     }

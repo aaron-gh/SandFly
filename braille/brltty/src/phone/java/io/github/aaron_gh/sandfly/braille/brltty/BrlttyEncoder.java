@@ -107,7 +107,8 @@ public class BrlttyEncoder implements Encoder, TableLoader {
               getTextRowsNative(),
               getTextColumnsNative(),
               getGraphicWidthNative(),
-              getGraphicHeightNative()));
+              getGraphicHeightNative(),
+              hasBrailleKeyboardNative()));
     } else {
       return Optional.empty();
     }
@@ -287,6 +288,8 @@ public class BrlttyEncoder implements Encoder, TableLoader {
   private native int getStatusCellsNative();
 
   private native int getTextRowsNative();
+
+  private native boolean hasBrailleKeyboardNative();
 
   private native int getTextColumnsNative();
 
