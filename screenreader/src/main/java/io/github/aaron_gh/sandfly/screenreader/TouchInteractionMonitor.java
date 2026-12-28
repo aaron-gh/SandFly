@@ -80,6 +80,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.graphics.Point;
 import android.graphics.Rect;
 import android.graphics.Region;
@@ -535,8 +536,11 @@ public class TouchInteractionMonitor
   private boolean liftedExplorationRequested;
 
   // Single-tap to activate: whether it is on, how far around the focused item a tap counts, and
-  // whether a tap counts only within the time between taps after the touch before it.
-  private boolean singleTapActivation;
+  // whether a tap counts only within the time between taps after the touch before it. The touch
+  // monitor runs single taps only with a Focus delay under 0.1 seconds (singleTapActivation());
+  // from 0.1 seconds, touch exploration of a tap clicks the focused item, and a double-tap anywhere
+  // runs the double-tap command.
+  private boolean singleTapSetting;
   private float singleTapDistancePx;
   private boolean singleTapWithinTapTime;
 
@@ -595,16 +599,6 @@ public class TouchInteractionMonitor
   // Runs the double-tap-and-hold command for a finger held still in the single-tap zone for
   // Android's long-press time.
   private final Runnable singleTapHold = this::onSingleTapHold;
-
-  // With a Focus delay of 0.1 seconds or longer, a tap in the single-tap zone waits the time between
-  // one-finger taps for a second tap: whether one is waiting, and what runs the double-tap command
-  // when none comes.
-  private boolean singleTapWaiting;
-  private final Runnable singleTapWaitEnd = this::onSingleTapWaitEnd;
-
-  // Whether this touch went down while a tap in the single-tap zone waited, so that it can make a
-  // double tap, a double tap and hold or more taps with it.
-  private boolean touchAfterWaitingSingleTap;
 
   // Where the first finger of this touch went down.
   private float touchDownX;
@@ -997,7 +991,6 @@ public class TouchInteractionMonitor
     holdGestureTracker.clear();
     mainHandler.removeCallbacks(holdTapTimeout);
     mainHandler.removeCallbacks(edgeSwipeStallCheck);
-    cancelSingleTapWait();
     edgeSpeechStage++;
     context.unregisterComponentCallbacks(this);
     if (typingFocusTimeout || touchFocusTimeout) {
@@ -1354,7 +1347,6 @@ public class TouchInteractionMonitor
       return;
     }
     if (event.getActionMasked() == ACTION_DOWN) {
-      noteTouchAfterWaitingSingleTap();
       touchDownTimeMs = event.getDownTime();
       touchDownX = event.getX(0);
       touchDownY = event.getY(0);
@@ -1567,10 +1559,8 @@ public class TouchInteractionMonitor
           requestTouchExplorationDelayed.cancel();
         }
         requestTouchExplorationDelayed.post(event.getEventTime());
-        // A touch after a tap that waits for a second tap goes to the gesture matchers with it.
         boolean inSingleTapZone =
-            !touchAfterWaitingSingleTap
-                && isInSingleTapZone(event.getEventTime(), event.getX(0), event.getY(0));
+            isInSingleTapZone(event.getEventTime(), event.getX(0), event.getY(0));
         singleTapCandidate = inSingleTapZone && !isOtherItemAt(event.getX(0), event.getY(0));
         touchOnOtherItem = inSingleTapZone && !singleTapCandidate;
         tapMoveCandidate = !singleTapCandidate && isTapMoveCandidate(event);
@@ -1586,7 +1576,8 @@ public class TouchInteractionMonitor
           // A tap moves focus instead of being explored: a finger held still is explored only once
           // it can no longer lift as a tap.
           requestTouchExplorationDelayed.extendTo((int) maxTapMs() + LONG_TAP_EXPLORE_MARGIN_MS);
-        } else if (doubleTapAfterSwipe.waits(event.getEventTime())
+        } else if (singleTapActivation()
+            && doubleTapAfterSwipe.waits(event.getEventTime())
             && !isLiftToType
             && !downOnKeyboard) {
           // The first tap of a double tap, if it lifts as one, must not be explored before.
@@ -2299,8 +2290,6 @@ public class TouchInteractionMonitor
     keepMonitorTouchExplore = false;
     // A gesture, such as a double tap, ends the tap that would move focus.
     tapMoveLifted = false;
-    // A waiting tap in the single-tap zone was part of this gesture, or this is its single tap.
-    cancelSingleTapWait();
     if (dropsGestures()) {
       // Gestures are expected when controller's state is either interacting or touch exploring.
       LogUtils.w(
@@ -2353,7 +2342,6 @@ public class TouchInteractionMonitor
     } else if (gestureId == AccessibilityService.GESTURE_DOUBLE_TAP
         && singleTapActivation()
         && !completingSingleTap
-        && !isDoubleTapOnWaitingSingleTap()
         && !isDoubleTapAfterSwipe()
         && !isSecondTapOnFocusedItem()) {
       // With Single-tap to activate, a tap on the focused item runs the double-tap command, and
@@ -2361,7 +2349,7 @@ public class TouchInteractionMonitor
       exploreSecondTap();
     } else if (gestureId == AccessibilityService.GESTURE_DOUBLE_TAP
         && touchFocusUserIntentTimeout < SINGLE_TAP_FOCUS_DELAY_MS
-        && !singleTapActivation
+        && !singleTapSetting
         && !TapToMoveFocus.isOn()
         && service.shouldUseSandFlyGestureDetection()
         && !isOnKeyboard(touchDownX, touchDownY)
@@ -2435,8 +2423,8 @@ public class TouchInteractionMonitor
       return true;
     }
     boolean afterSwipe = doubleTapAfterSwipe.firstTapWaits();
-    if (singleTapActivation) {
-      return afterSwipe || touchAfterWaitingSingleTap;
+    if (singleTapActivation()) {
+      return afterSwipe;
     }
     return touchFocusUserIntentTimeout >= SINGLE_TAP_FOCUS_DELAY_MS
         || !service.shouldUseSandFlyGestureDetection()
@@ -2720,22 +2708,6 @@ public class TouchInteractionMonitor
     }
     keepMonitorTouchExplore = false;
     requestTouchExplorationDelayed.cancel();
-    if (singleTapWaitsForSecondTap()) {
-      // The gesture matchers take the lift, as a possible first tap of a double tap; the double-tap
-      // command runs as no second tap comes.
-      if (GestureLog.getEnabled()) {
-        Log.d(DEBUG_GESTURE_TAG, "Single tap on the focused item: waiting for a second tap");
-      }
-      singleTapWaiting = true;
-      mainHandler.removeCallbacks(singleTapWaitEnd);
-      mainHandler.postAtTime(
-          singleTapWaitEnd,
-          lateTouchTimers.runTime(
-              event.getEventTime()
-                  + GestureConfiguration.getMultiTapCompletionTimeoutMs()
-                  + SINGLE_TAP_WAIT_MARGIN_MS));
-      return false;
-    }
     gestureDetector.clear();
     if (event.getDownTime() - lastSingleTapTime <= GestureConfiguration.getMultiTapTimeoutMs()) {
       if (GestureLog.getEnabled()) {
@@ -2768,73 +2740,29 @@ public class TouchInteractionMonitor
   }
 
   /**
-   * Whether a tap in the single-tap zone waits the time between one-finger taps for a second tap
-   * before it runs the double-tap command, so that double taps, double taps and hold and more taps
-   * still work: with a Focus delay of 0.1 seconds or longer.
+   * Whether the touch monitor runs single taps on or near the focused item: Single-tap to activate
+   * is on, the Focus delay is under 0.1 seconds, and Tap to move focus is off.
    */
-  private boolean singleTapWaitsForSecondTap() {
-    return touchFocusUserIntentTimeout >= SINGLE_TAP_FOCUS_DELAY_MS;
-  }
-
-  /**
-   * At the first finger of a touch, notes whether a tap in the single-tap zone is waiting for it,
-   * and stops that tap from running the double-tap command by itself: the gesture matchers decide
-   * what the two make. A touch that is no tap drops the waiting tap.
-   */
-  private void noteTouchAfterWaitingSingleTap() {
-    touchAfterWaitingSingleTap = singleTapWaiting;
-    cancelSingleTapWait();
-  }
-
-  private void cancelSingleTapWait() {
-    singleTapWaiting = false;
-    mainHandler.removeCallbacks(singleTapWaitEnd);
-  }
-
-  /** Runs the double-tap command for a tap in the single-tap zone that no second tap followed. */
-  private void onSingleTapWaitEnd() {
-    if (!singleTapWaiting) {
-      return;
-    }
-    singleTapWaiting = false;
-    if (fingerDown || dropsGestures()) {
-      return;
-    }
-    if (GestureLog.getEnabled()) {
-      Log.d(DEBUG_GESTURE_TAG, "Single tap on the focused item: no second tap");
-    }
-    // The command can change what the item says, as a Play button that becomes Pause.
-    focusedFingerprint = null;
-    gestureDetector.clear();
-    service.onGestureDetectionStarted();
-    completingSingleTap = true;
-    try {
-      onGestureCompleted(
-          new AccessibilityGestureEvent(
-              AccessibilityService.GESTURE_DOUBLE_TAP, displayId, new ArrayList<MotionEvent>()));
-    } finally {
-      completingSingleTap = false;
-    }
-  }
-
-  /**
-   * Whether a double tap runs the double-tap command with Single-tap to activate, as its first tap
-   * was in the single-tap zone and waited for it.
-   */
-  private boolean isDoubleTapOnWaitingSingleTap() {
-    if (!touchAfterWaitingSingleTap) {
-      return false;
-    }
-    if (GestureLog.getEnabled()) {
-      Log.d(DEBUG_GESTURE_TAG, "Double tap on the focused item");
-    }
-    focusedFingerprint = null;
-    return true;
-  }
-
-  /** Whether Single-tap to activate applies: it is on, and Tap to move focus is off. */
   private boolean singleTapActivation() {
-    return singleTapActivation && !TapToMoveFocus.isOn();
+    return singleTapSetting
+        && touchFocusUserIntentTimeout < SINGLE_TAP_FOCUS_DELAY_MS
+        && !TapToMoveFocus.isOn();
+  }
+
+  /**
+   * Whether Single-tap to activate clicks the focused item through touch exploration of a tap, as
+   * where SandFly doesn't recognize gestures: with a Focus delay of 0.1 seconds or longer, set as
+   * {@code prefs} store it. Taps then wait for a second tap, and a double-tap anywhere runs the
+   * double-tap command.
+   */
+  public static boolean singleTapByExploration(SharedPreferences prefs, Resources res) {
+    return appliedTouchFocusDelay(
+            SharedPreferencesUtils.getIntFromStringPref(
+                prefs,
+                res,
+                R.string.pref_touch_focus_time_out_key,
+                R.string.pref_touch_focus_time_out_default))
+        >= SINGLE_TAP_FOCUS_DELAY_MS;
   }
 
   /**
@@ -3077,7 +3005,7 @@ public class TouchInteractionMonitor
   }
 
   private void readSingleTapSettings(SharedPreferences prefs) {
-    singleTapActivation =
+    singleTapSetting =
         service.shouldUseSandFlyGestureDetection()
             && SharedPreferencesUtils.getBooleanPref(
                 prefs,
@@ -3099,7 +3027,7 @@ public class TouchInteractionMonitor
             R.string.pref_single_tap_within_tap_time_key,
             R.bool.pref_single_tap_within_tap_time_default);
     doubleTapAfterSwipe.configure(
-        singleTapActivation
+        singleTapSetting
             && SharedPreferencesUtils.getBooleanPref(
                 prefs,
                 context.getResources(),
@@ -4305,12 +4233,6 @@ public class TouchInteractionMonitor
     if (gestureId != GESTURE_DOUBLE_TAP) {
       return;
     }
-    if (singleTapWaiting) {
-      // A tap in the single-tap zone runs the double-tap command if no second tap follows: it isn't
-      // explored.
-      requestTouchExplorationDelayed.cancel();
-      return;
-    }
     if (singleTapActivation()
         && !doubleTapAfterSwipe.onFirstTap(touchDownTimeMs)
         && !isLiftToType
@@ -5012,11 +4934,7 @@ public class TouchInteractionMonitor
   // so a movement of EARLY_SWIPE_MOVE_CM already waits for the swipe.
   private static final int SHORTEST_SLOP_SAFE_FOCUS_DELAY_MS = 50;
   // Focus delays below this, in applied milliseconds, turn on Single-tap to activate when chosen.
-  // From this delay on, a tap in the single-tap zone waits for a second tap.
   private static final int SINGLE_TAP_FOCUS_DELAY_MS = 100;
-  // How long after the gesture matchers stop waiting for another tap a tap in the single-tap zone
-  // runs the double-tap command, so that a double tap they complete then comes first.
-  private static final int SINGLE_TAP_WAIT_MARGIN_MS = 30;
   // How long after touch exploration of a tap starts the focus event of an item it finds is
   // expected to have come.
   private static final int FOCUS_EVENT_WAIT_MS = 150;
