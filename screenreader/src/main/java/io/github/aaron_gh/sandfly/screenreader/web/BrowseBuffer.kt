@@ -38,6 +38,11 @@ class BrowseItem(
    * a paragraph that also holds a link, which is an item of its own. Empty for most items.
    */
   val runs: List<AccessibilityNodeInfoCompat> = emptyList(),
+  /**
+   * The child indexes from the page down to [node], with which the node that the page draws in its
+   * place is found again.
+   */
+  val path: IntArray = IntArray(0),
 ) {
   /** The heading inside the item, as in a link that holds a heading, which heading moves stop at. */
   var headingInside: AccessibilityNodeInfoCompat? = null

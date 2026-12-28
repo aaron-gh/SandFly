@@ -130,6 +130,17 @@ object BrowseBuffers {
   }
 
   /**
+   * As [noteFocused], for [node], the item at [index] of [buffer] or the node the page drew in its
+   * place, which isn't in [buffer].
+   */
+  @JvmStatic
+  fun noteFocused(node: AccessibilityNodeInfoCompat, buffer: BrowseBuffer, index: Int) {
+    noteFocused(node)
+    val item = buffer.items.getOrNull(index) ?: return
+    lastPlace = Place(buffer.root, index, item.text, BrowseRoles.of(item.node))
+  }
+
+  /**
    * Where browse mode's focused item was on its page, by its index, text and role: a page that
    * replaces its nodes, as a long list does while it loads, is read again with new nodes, in which
    * the item is found again by these.
@@ -523,6 +534,24 @@ object BrowseBuffers {
     val index = buffer.indexOf(node)
     if (index < 0 || !buffer.isAtOrInside(node, index)) return node
     return buffer.items[index].node
+  }
+
+  /**
+   * The node that the page now draws in place of the item at [index] of [buffer], which is gone
+   * from the page: the node at the item's place in the page's tree, if it has the item's role and
+   * text. Null if there is none, as where the page has changed more than its nodes.
+   */
+  @JvmStatic
+  fun findAgain(buffer: BrowseBuffer, index: Int): AccessibilityNodeInfoCompat? {
+    val item = buffer.items.getOrNull(index) ?: return null
+    if (item.path.isEmpty() || !buffer.root.refresh()) return null
+    var node = buffer.root
+    for (i in item.path) {
+      if (i >= node.childCount) return null
+      node = node.getChild(i) ?: return null
+    }
+    if (chromeRole(node) != chromeRole(item.node) || textOf(node) != textOf(item.node)) return null
+    return node
   }
 
   /**
@@ -974,7 +1003,9 @@ object BrowseBuffers {
       val took = SystemClock.uptimeMillis() - started
       mainHandler.post {
         readTimes[windowId] = took
-        finishRead(windowId, page, builder?.items, builder?.stopped == false, changesAtStart)
+        // A read that lost nodes of a page that changed meanwhile has only part of it.
+        val cut = builder?.lost == true && (changes[windowId] ?: 0) != changesAtStart
+        finishRead(windowId, page, builder?.items, builder?.stopped == false && !cut, changesAtStart)
       }
     }
   }
@@ -1125,6 +1156,12 @@ object BrowseBuffers {
     /** Whether the read stopped before the end of the page, at [MAX_NODES] or [deadline]. */
     var stopped = false
 
+    /** Whether nodes were gone from the page as it was read, as when it draws its items again. */
+    var lost = false
+
+    /** The child indexes from the page down to the node being visited. */
+    private val path = ArrayList<Int>()
+
     fun children(
       node: AccessibilityNodeInfoCompat,
       depth: Int,
@@ -1139,9 +1176,15 @@ object BrowseBuffers {
           stopped = true
           return
         }
-        val child = node.getChild(i) ?: continue
+        val child = node.getChild(i)
+        if (child == null) {
+          lost = true
+          continue
+        }
         reads++
+        path.add(i)
         visit(child, depth + 1, ancestors, insideControl)
+        path.removeAt(path.size - 1)
       }
     }
 
@@ -1265,12 +1308,17 @@ object BrowseBuffers {
       ancestors: List<AccessibilityNodeInfoCompat>,
     ) {
       val runs = ArrayList<Pair<AccessibilityNodeInfoCompat, String>>()
+      val runIndexes = ArrayList<Int>()
       fun endLine() {
         if (runs.isEmpty()) return
         val texts = runs.filter { it.second.isNotBlank() }
         if (texts.size < 2) {
           // A single run is read as before, as the item it is.
-          runs.forEach { visit(it.first, depth + 1, ancestors, insideControl = false) }
+          runs.forEachIndexed { r, run ->
+            path.add(runIndexes[r])
+            visit(run.first, depth + 1, ancestors, insideControl = false)
+            path.removeAt(path.size - 1)
+          }
         } else {
           val text = StringBuilder()
           runs.forEach { text.append(it.second) }
@@ -1280,9 +1328,12 @@ object BrowseBuffers {
             it.first.getBoundsInScreen(runBounds)
             bounds.union(runBounds)
           }
+          path.add(runIndexes[runs.indexOf(texts[0])])
           add(texts[0].first, ancestors, text.toString().trim(), texts.drop(1).map { it.first }, bounds)
+          path.removeAt(path.size - 1)
         }
         runs.clear()
+        runIndexes.clear()
       }
       val count = WebTreeOrder.childCountOf(node)
       for (i in 0 until count) {
@@ -1292,14 +1343,21 @@ object BrowseBuffers {
           stopped = true
           return
         }
-        val child = node.getChild(i) ?: continue
+        val child = node.getChild(i)
+        if (child == null) {
+          lost = true
+          continue
+        }
         reads++
         val run = runOfText(child, depth = 0)
         if (run != null) {
           runs.add(child to run)
+          runIndexes.add(i)
         } else {
           endLine()
+          path.add(i)
           visit(child, depth + 1, ancestors, insideControl = false)
+          path.removeAt(path.size - 1)
         }
       }
       endLine()
@@ -1379,7 +1437,15 @@ object BrowseBuffers {
       }
       val bounds = runsBounds ?: Rect().also { node.getBoundsInScreen(it) }
       items.add(
-        BrowseItem(node, bounds, ancestors, node.isVisibleToUser && !bounds.isEmpty, text, runs)
+        BrowseItem(
+          node,
+          bounds,
+          ancestors,
+          node.isVisibleToUser && !bounds.isEmpty,
+          text,
+          runs,
+          path.toIntArray(),
+        )
       )
       val progress = onProgress ?: return
       val now = SystemClock.uptimeMillis()
