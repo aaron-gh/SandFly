@@ -4505,7 +4505,7 @@ public class FocusProcessorForLogicalNavigation {
     }
     AccessibilityNodeInfoCompat target = buffer.getItems().get(buffer.getScope().getLast()).getNode();
     LogUtils.d(TAG, "Last web item from the browse buffer: %s", target);
-    if (!setAccessibilityFocusInternal(target, navigationAction, eventId)) {
+    if (!setBrowseBufferFocus(target, navigationAction, eventId)) {
       return false;
     }
     showWebItemOnScreen(target, eventId);
@@ -4731,13 +4731,14 @@ public class FocusProcessorForLogicalNavigation {
       waitForMoreOfPage(buffer, currentFocus, pivotGiven, navigationAction, eventId, steps);
       return true;
     }
-    if (!setAccessibilityFocusInternal(target, navigationAction, eventId)) {
+    if (!setBrowseBufferFocus(target, navigationAction, eventId)) {
       return false;
     }
     BrowseBuffers.noteFocused(target, buffer, index);
     browseItemGoneReads = 0;
-    // The page scrolls to show the item: that is part of the move, not a scroll to sound.
-    ScrollEventInterpreter.onNavigation(target.getWindowId());
+    if (BrowseRoles.isGecko(target)) {
+      ScrollEventInterpreter.onNavigation(target.getWindowId());
+    }
     LogUtils.d(TAG, "Browse buffer item %d of %d: %s", index, buffer.getSize(), target);
     if (!jump) {
       // A jump to the first or last item has no direction.
@@ -4823,6 +4824,15 @@ public class FocusProcessorForLogicalNavigation {
         || targetType == NavigationTarget.TARGET_LINK
         || (NavigationTarget.isWebOnlyTarget(targetType)
             && !NavigationTarget.supportsTableNavigation(targetType));
+  }
+
+  private boolean setBrowseBufferFocus(
+      AccessibilityNodeInfoCompat target, NavigationAction action, EventId eventId) {
+    // Browse-buffer moves return before the usual navigation marks its automatic scrolls.
+    if (!BrowseRoles.isGecko(target)) {
+      ScrollEventInterpreter.onBrowseNavigation(target.getWindowId());
+    }
+    return setAccessibilityFocusInternal(target, action, eventId);
   }
 
   private void showWebItemOnScreen(AccessibilityNodeInfoCompat target, EventId eventId) {
