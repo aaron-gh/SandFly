@@ -139,7 +139,38 @@ public final class DisplayChords {
     {0, 0x67, 200}, // dots 1 2 3 6 7: VISITED_LINK_PREVIOUS
   };
 
+  /**
+   * Space chords that run screen reader commands by default: {dots, command value}. The values are
+   * SandFly command values from the screen reader's donottranslate.xml.
+   */
+  private static final Object[][] SPACE_CHORD_SCREEN_READER_COMMANDS = {
+    {0x18, "PRESS_KEY:TAB"}, // Space with dots 4 5
+    {0x1A, "PRESS_KEY:SHIFT+TAB"}, // Space with dots 2 4 5
+  };
+
   private DisplayChords() {}
+
+  /** Returns the screen reader command value that Space with {@code dots} runs, or null. */
+  @Nullable
+  public static String screenReaderCommandOf(int dots) {
+    for (Object[] chord : SPACE_CHORD_SCREEN_READER_COMMANDS) {
+      if ((Integer) chord[0] == dots) {
+        return (String) chord[1];
+      }
+    }
+    return null;
+  }
+
+  /** Returns the dots of the Space chords that run screen reader command {@code value}. */
+  public static List<Integer> spaceChordsOfScreenReaderCommand(String value) {
+    List<Integer> result = new ArrayList<>();
+    for (Object[] chord : SPACE_CHORD_SCREEN_READER_COMMANDS) {
+      if (chord[1].equals(value)) {
+        result.add((Integer) chord[0]);
+      }
+    }
+    return result;
+  }
 
   /** Returns the command of {@code dots}, pressed with Space or without, or {@link #NO_COMMAND}. */
   public static int commandOf(boolean space, int dots) {

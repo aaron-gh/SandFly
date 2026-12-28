@@ -57,6 +57,7 @@ import io.github.aaron_gh.sandfly.braille.common.BraillePreferenceUtils;
 import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
 import io.github.aaron_gh.sandfly.braille.common.DisplayKeyOverrides;
 import io.github.aaron_gh.sandfly.braille.common.FeedbackManager;
+import io.github.aaron_gh.sandfly.braille.common.LatchedKeyModifiers;
 import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker.AnnounceType;
 import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleExplorerKeys;
@@ -78,6 +79,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 /** Holds the business logic for the braille display feature. */
 public class BdController implements Controller {
+  /** Value prefix of the screen reader commands that press a key, as in KeyPresses. */
+  private static final String PRESS_KEY_PREFIX = "PRESS_KEY:";
+
   private static final String TAG = "BdController";
   private static final int ANNOUNCE_DELAY_MS =
       200; // Delay, so that it will not be replaced by edit box focus announcement.
@@ -233,6 +237,9 @@ public class BdController implements Controller {
     if (DisplayKeyCapture.offer(brailleInputEvent)) {
       return;
     }
+    if (pressLetterWithLatchedModifiers(rawInputEvent)) {
+      return;
+    }
     String target = keyRemapper.targetFor(brailleInputEvent, behaviorIme.acceptInput());
     if (DisplayKeyOverrides.NONE.equals(target)) {
       return;
@@ -260,6 +267,29 @@ public class BdController implements Controller {
     } else {
       performAssignedCommand(target, brailleInputEvent.getEventTime());
     }
+  }
+
+  /**
+   * While Control, Alt or Shift is on for the next key, presses the letter that the dots of a typed
+   * cell write, such as Control+C, instead of typing it. Dot 7 adds Shift.
+   */
+  private boolean pressLetterWithLatchedModifiers(BrailleInputEvent event) {
+    if (LatchedKeyModifiers.get() == 0
+        || event.getCommand() != BrailleInputEvent.CMD_BRAILLE_KEY
+        || (event.getArgument()
+                & (BrailleInputEvent.DOTS_WITH_SPACE | BrailleInputEvent.DOTS_WITH_BACKSPACE))
+            != 0) {
+      return false;
+    }
+    String letter = LatchedKeyModifiers.letterOf(event.getArgument() & 0xFF);
+    if (letter == null) {
+      return false;
+    }
+    String key = (LatchedKeyModifiers.isCapital(event.getArgument()) ? "SHIFT+" : "") + letter;
+    if (!sandFlyForBrailleDisplay.performCommand(PRESS_KEY_PREFIX + key)) {
+      feedbackManager.emitFeedback(FeedbackManager.Type.COMMAND_FAILED);
+    }
+    return true;
   }
 
   /**

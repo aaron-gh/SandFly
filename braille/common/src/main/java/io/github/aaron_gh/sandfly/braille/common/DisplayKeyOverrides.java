@@ -164,8 +164,13 @@ public final class DisplayKeyOverrides {
     if (command >= 0) {
       return commandTarget(defaultCommandOf(command));
     }
-    int chordCommand = DisplayChords.commandOf(/* space= */ true, chordDotsOf(key));
-    return chordCommand >= 0 ? commandTarget(chordCommand) : NONE;
+    int dots = chordDotsOf(key);
+    int chordCommand = DisplayChords.commandOf(/* space= */ true, dots);
+    if (chordCommand >= 0) {
+      return commandTarget(chordCommand);
+    }
+    String value = dots > 0 ? DisplayChords.screenReaderCommandOf(dots) : null;
+    return value != null ? screenReaderTarget(value) : NONE;
   }
 
   /** Reads the overrides saved by {@link #serialize}, skipping malformed entries. */
@@ -336,6 +341,13 @@ public final class DisplayKeyOverrides {
    */
   private static List<String> defaultKeysFor(String target) {
     List<String> keys = new ArrayList<>();
+    String value = screenReaderValueOf(target);
+    if (value != null) {
+      for (int dots : DisplayChords.spaceChordsOfScreenReaderCommand(value)) {
+        keys.add(chordKey(dots));
+      }
+      return keys;
+    }
     int command = commandOf(target);
     if (command < 0) {
       return keys;

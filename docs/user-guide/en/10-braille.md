@@ -261,10 +261,12 @@ The default cells are the Space chords of a braille display without Space, so a 
 | Dots 1 2 | **Back** |
 | Dots 1 6 | **Find previous text** |
 | Dots 2 3 | **Previous reading control** |
+| Dots 2 5 | **Find next text** |
 | Dots 2 6 | **Move reading control down or forward** |
 | Dots 3 4 | **Screen search** |
 | Dots 3 5 | **Move reading control up or backward** |
 | Dots 3 6 | **Activate** |
+| Dots 4 5 | **Press Tab** |
 | Dots 5 6 | **Next reading control** |
 | Dots 1 2 3 | **Focus on first item on screen** |
 | Dots 1 2 4 | **Find text** |
@@ -273,7 +275,7 @@ The default cells are the Space chords of a braille display without Space, so a 
 | Dots 1 3 5 | **Scroll forward** |
 | Dots 1 5 6 | **Play or pause media** |
 | Dots 2 3 4 | **Turn speech on or off** |
-| Dots 2 4 5 | **Find next text** |
+| Dots 2 4 5 | **Press Shift+Tab** |
 | Dots 2 4 6 | **Scroll back** |
 | Dots 3 5 6 | **Touch and hold** |
 | Dots 4 5 6 | **Focus on last item on screen** |
@@ -409,6 +411,7 @@ The default commands are:
 | Space with dots 2 6 | **Move navigation focus forward or adjust reading control up** |
 | Space with dots 3 4 | **Open screen search** |
 | Space with dots 3 5 | **Move navigation focus backward or adjust reading control down** |
+| Space with dots 4 5 | **Press Tab** |
 | Space with dots 4 6 | **Next line** |
 | Space with dots 5 6 | **Next reading control** |
 | Space with dots 1 2 3 | **Top of page or beginning of text** |
@@ -423,6 +426,7 @@ The default commands are:
 | Space with dots 2 3 4 | **Turn SandFly speech on or off** |
 | Space with dots 2 3 5 | **Select previous character** |
 | Space with dots 2 3 6 | **Previous column** |
+| Space with dots 2 4 5 | **Press Shift+Tab** |
 | Space with dots 2 4 6 | **Scroll backward** |
 | Space with dots 2 5 6 | **Select next character** |
 | Space with dots 3 4 5 | **Next row** |
@@ -452,7 +456,7 @@ The default commands are:
 | Space with dots 2 3 4 5 6 | **Select next word** |
 | Space with dots 1 2 3 4 5 6 | **Turn off braille display** |
 
-Space with dots 1 6, 2 5, 3 6, 4 5, 1 2 4 and 2 4 5 run nothing until you assign them a command. To change the keys of any command, see [](#braille-displays-keys).
+Space with dots 4 5 presses Tab, and Space with dots 2 4 5 presses Shift+Tab. See [](#commands-keyboard-keys) for the other keys, and for Control, Alt and Shift. Space with dots 1 6, 2 5, 3 6 and 1 2 4 run nothing until you assign them a command. To change the keys of any command, see [](#braille-displays-keys).
 
 #### Choose the keys of a command {#braille-displays-keys}
 

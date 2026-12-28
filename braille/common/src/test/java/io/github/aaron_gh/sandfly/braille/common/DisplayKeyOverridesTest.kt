@@ -80,11 +80,11 @@ class DisplayKeyOverridesTest {
   @Test
   fun assigningTheOwnKeyBackRemovesTheOverride() {
     val overrides = DisplayKeyOverrides.parse(null)
-    overrides.assign(commandTarget(back), chordKey(0b11000))
+    overrides.assign(commandTarget(back), chordKey(0x41))
     overrides.assign(commandTarget(back), commandKey(back))
 
     assertEquals(commandTarget(back), overrides.resolve(commandKey(back)))
-    assertEquals(NONE, overrides.resolve(chordKey(0b11000)))
+    assertEquals(NONE, overrides.resolve(chordKey(0x41)))
     assertTrue(overrides.isEmpty)
   }
 
@@ -303,5 +303,18 @@ class DisplayKeyOverridesTest {
     // Space with dot 4 had a target of its own.
     assertEquals(commandTarget(90), read.resolve(chordKey(0b1000)))
     assertTrue(read.serialize().startsWith("v2;"))
+  }
+
+  @Test
+  fun spaceChordsCanRunScreenReaderCommandsByDefault() {
+    // Space with dots 4 5 presses Tab.
+    val tab = screenReaderTarget("PRESS_KEY:TAB")
+    val overrides = DisplayKeyOverrides.parse(null)
+    assertEquals(tab, overrides.resolve(chordKey(0b11000)))
+    assertEquals(listOf(chordKey(0b11000)), overrides.keysFor(tab))
+    overrides.assign(commandTarget(back), chordKey(0b11000))
+    assertEquals(emptyList<String>(), overrides.keysFor(tab))
+    overrides.reset(tab)
+    assertEquals(tab, overrides.resolve(chordKey(0b11000)))
   }
 }

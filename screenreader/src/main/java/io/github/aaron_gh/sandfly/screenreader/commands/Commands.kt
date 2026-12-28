@@ -413,6 +413,7 @@ object Commands {
       descriptions()
       liveRecognition()
       braille()
+      keyboardKeys()
       sandFly()
       developer()
       settingValues()
@@ -1373,6 +1374,26 @@ object Commands {
             keyboardAction = null,
           )
         )
+      }
+
+    private fun keyboardKeys() =
+      category(R.string.shortcut_title_keyboard_keys) {
+        gesture(R.string.shortcut_value_press_key_tab, R.string.shortcut_press_key_tab, available = !wear)
+        gesture(R.string.shortcut_value_press_key_shift_tab, R.string.shortcut_press_key_shift_tab, available = !wear)
+        gesture(R.string.shortcut_value_press_key_escape, R.string.shortcut_press_key_escape, available = !wear)
+        gesture(R.string.shortcut_value_press_key_enter, R.string.shortcut_press_key_enter, available = !wear)
+        gesture(R.string.shortcut_value_press_key_up, R.string.shortcut_press_key_up, available = !wear)
+        gesture(R.string.shortcut_value_press_key_down, R.string.shortcut_press_key_down, available = !wear)
+        gesture(R.string.shortcut_value_press_key_left, R.string.shortcut_press_key_left, available = !wear)
+        gesture(R.string.shortcut_value_press_key_right, R.string.shortcut_press_key_right, available = !wear)
+        gesture(R.string.shortcut_value_press_key_home, R.string.shortcut_press_key_home, available = !wear)
+        gesture(R.string.shortcut_value_press_key_end, R.string.shortcut_press_key_end, available = !wear)
+        gesture(R.string.shortcut_value_press_key_page_up, R.string.shortcut_press_key_page_up, available = !wear)
+        gesture(R.string.shortcut_value_press_key_page_down, R.string.shortcut_press_key_page_down, available = !wear)
+        gesture(R.string.shortcut_value_press_key_forward_delete, R.string.shortcut_press_key_forward_delete, available = !wear)
+        gesture(R.string.shortcut_value_key_modifier_control, R.string.shortcut_key_modifier_control, available = !wear)
+        gesture(R.string.shortcut_value_key_modifier_alt, R.string.shortcut_key_modifier_alt, available = !wear)
+        gesture(R.string.shortcut_value_key_modifier_shift, R.string.shortcut_key_modifier_shift, available = !wear)
       }
 
     private fun braille() =

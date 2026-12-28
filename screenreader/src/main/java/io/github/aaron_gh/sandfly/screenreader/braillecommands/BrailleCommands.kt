@@ -100,7 +100,9 @@ object BrailleCommands {
       "234" to value(R.string.shortcut_value_toggle_voice_feedback),
       "156" to value(R.string.shortcut_value_media_control),
       "124" to value(R.string.shortcut_value_braille_find_text),
-      "245" to value(R.string.shortcut_value_braille_find_next_text),
+      "25" to value(R.string.shortcut_value_braille_find_next_text),
+      "45" to value(R.string.shortcut_value_press_key_tab),
+      "245" to value(R.string.shortcut_value_press_key_shift_tab),
       "16" to value(R.string.shortcut_value_braille_find_previous_text),
     )
   }

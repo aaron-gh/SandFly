@@ -231,6 +231,11 @@ public class DisplayKeysTest {
       }
       assertTrue("keys used twice", keys.add(chord[0] << 8 | chord[1]));
     }
+    for (int dots = 1; dots <= 0x3F; dots++) {
+      if (DisplayChords.screenReaderCommandOf(dots) != null) {
+        assertTrue("keys used twice", keys.add(1 << 8 | dots));
+      }
+    }
   }
 
   @Test

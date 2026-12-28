@@ -58,7 +58,7 @@ class BrailleCommandsTest {
     )
     assertEquals(
       context.getString(R.string.shortcut_value_braille_find_next_text),
-      BrailleCommands.action(context, prefs, "245", null),
+      BrailleCommands.action(context, prefs, "25", null),
     )
     assertEquals(
       context.getString(R.string.shortcut_value_braille_find_previous_text),
