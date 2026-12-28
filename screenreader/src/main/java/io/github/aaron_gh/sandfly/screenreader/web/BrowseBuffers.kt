@@ -608,6 +608,53 @@ object BrowseBuffers {
   /** Most children of a link looked at for a heading inside it. */
   private const val MAX_LINK_CHILDREN = 3
 
+  /** The item a move by heading just went to, and the whole text of its heading, to say. */
+  private var wholeHeadingItem: AccessibilityNodeInfoCompat? = null
+  private var wholeHeadingText: String? = null
+  private var wholeHeadingUntil = 0L
+
+  /**
+   * Notes that the move about to focus [node], the item at [index] of [buffer], went there by
+   * heading: where the heading holds other items too, such as links beside its text, [node] says
+   * the text of the whole heading. Null [node] forgets it.
+   */
+  @JvmStatic
+  fun sayWholeHeadingFor(node: AccessibilityNodeInfoCompat?, buffer: BrowseBuffer, index: Int) {
+    wholeHeadingItem = null
+    wholeHeadingText = null
+    if (node == null) return
+    val item = buffer.items.getOrNull(index) ?: return
+    if (headingLevel(item.node) >= 0) return
+    val heading =
+      item.headingInside
+        ?: item.ancestors.asReversed().take(MAX_HOLDING_LEVELS).firstOrNull {
+          it != buffer.root && headingLevel(it) >= 0
+        }
+        ?: return
+    if (heading == item.headingInside) return
+    val parts = ArrayList<String>()
+    for (i in index until buffer.items.size) {
+      val other = buffer.items[i]
+      if (other.node != heading && !other.ancestors.contains(heading)) break
+      if (other.text.isNotBlank()) parts.add(other.text.trim())
+    }
+    if (parts.size < 2) return
+    wholeHeadingItem = node
+    wholeHeadingText = parts.joinToString(" ")
+    wholeHeadingUntil = SystemClock.uptimeMillis() + WHOLE_HEADING_MS
+  }
+
+  /** The whole text of the heading that a move by heading just went to [node] in, or null. */
+  @JvmStatic
+  fun wholeHeadingOf(node: AccessibilityNodeInfoCompat): String? {
+    val item = wholeHeadingItem ?: return null
+    if (SystemClock.uptimeMillis() > wholeHeadingUntil || item != node) return null
+    return wholeHeadingText
+  }
+
+  /** How long after a move by heading its item says the whole heading. */
+  private const val WHOLE_HEADING_MS = 3000L
+
   /**
    * The text of the item that [node] starts, where the item is runs of text read as one line, such
    * as the text before a link with bold words in it; null for any other node.
@@ -1364,7 +1411,9 @@ object BrowseBuffers {
       fun endLine() {
         if (runs.isEmpty()) return
         val texts = runs.filter { it.second.isNotBlank() }
-        if (texts.size < 2) {
+        if (texts.size == 1 && texts[0].second.none { it.isLetterOrDigit() }) {
+          // Punctuation between links, such as the brackets around a New posts link, is no stop.
+        } else if (texts.size < 2) {
           // A single run is read as before, as the item it is.
           runs.forEachIndexed { r, run ->
             path.add(runIndexes[r])

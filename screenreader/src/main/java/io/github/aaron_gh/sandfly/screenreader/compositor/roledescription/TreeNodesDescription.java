@@ -129,6 +129,11 @@ public class TreeNodesDescription {
       LogUtils.w(TAG, "aggregateNodeTreeDescription: node is null");
       return "";
     }
+    // A move by heading says the whole heading it went to, with its links.
+    CharSequence wholeHeading = BrowseBuffers.wholeHeadingOf(node);
+    if (wholeHeading != null) {
+      return withHeadingOf(node, wholeHeading);
+    }
     // Browse mode reads the runs of text around a link with bold words in them as one item.
     CharSequence lineOfRuns = BrowseBuffers.lineOfRuns(node);
     if (lineOfRuns != null) {
@@ -309,6 +314,12 @@ public class TreeNodesDescription {
               StringBuilderUtils.optionalText("tooltip", tooltip)));
     }
 
+    if (!node.isEditable() && isWebElement(node)) {
+      // A web element's hint is its title, such as "Go to alice's profile" on a link named "alice":
+      // its name comes first.
+      return CompositorUtils.joinCharSequences(
+          accessibilityNodeError, treeDescription, accessibilityNodeHint, tooltip);
+    }
     return CompositorUtils.joinCharSequences(
         accessibilityNodeError, accessibilityNodeHint, treeDescription, tooltip);
   }
