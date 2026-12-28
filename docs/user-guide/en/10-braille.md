@@ -465,7 +465,7 @@ Space with dots 4 5 presses Tab, and Space with dots 2 4 5 presses Shift+Tab. Se
 3. Choose a group, then a command.
 4. Choose **Change keys**, and press the new keys on the display: one of its keys, Space with dots, or on EuroBraille displays, Backspace with dots.
 
-If the keys already run another command, a dialog offers to move them to the new command; the other command then has no keys. Each Space chord is a key of its own, so giving it another command leaves the other keys of its command, such as a joystick, as they are. **Reset** gives a command its default keys back, and **Reset all keys** does so for every command.
+If the keys already run another command, a dialog offers to move them to the new command; the other command then has no keys. Each Space chord, and each key or set of keys of the display, such as a rocker bar or a joystick direction, is a key of its own, so giving it another command leaves the other keys of its command as they are. **Reset** gives a command its default keys back, and **Reset all keys** does so for every command.
 
 **SandFly commands** lists the commands that gestures run, such as **Open SandFly menu**, **Notifications** or **Read from top**, by group, so that you can give each one display keys. **Macros** and **Scripts** list their groups first, such as each folder of macros and each app. Commands without keys on the connected display are listed with "No keys".
 

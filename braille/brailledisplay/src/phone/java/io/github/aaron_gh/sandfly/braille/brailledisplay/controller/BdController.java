@@ -234,11 +234,27 @@ public class BdController implements Controller {
     }
     // BRLTTY reports braille keyboard keys as dots; SandFly gives them their commands.
     BrailleInputEvent brailleInputEvent = DisplayKeys.withDefaultCommand(rawInputEvent);
+    if (brailleInputEvent.getCommand() == BrailleInputEvent.CMD_KEY_COMBINATION) {
+      // Panning keys keep their command, also while keys are captured, as routing keys do.
+      BrailleInputEvent keyMapCommand = DisplayKeys.defaultCommandOf(brailleInputEvent);
+      if (keyMapCommand != null && DisplayKeys.passesCapture(keyMapCommand.getCommand())) {
+        brailleInputEvent = keyMapCommand;
+      }
+    }
     if (DisplayKeyCapture.offer(brailleInputEvent)) {
       return;
     }
     if (pressLetterWithLatchedModifiers(rawInputEvent)) {
       return;
+    }
+    if (brailleInputEvent.getCommand() == BrailleInputEvent.CMD_KEY_COMBINATION
+        && !keyRemapper.isAssigned(brailleInputEvent)) {
+      // Keys that aren't assigned run the command of the display's key map.
+      BrailleInputEvent keyMapCommand = DisplayKeys.defaultCommandOf(brailleInputEvent);
+      if (keyMapCommand == null) {
+        return;
+      }
+      brailleInputEvent = keyMapCommand;
     }
     String target = keyRemapper.targetFor(brailleInputEvent, behaviorIme.acceptInput());
     if (DisplayKeyOverrides.NONE.equals(target)) {

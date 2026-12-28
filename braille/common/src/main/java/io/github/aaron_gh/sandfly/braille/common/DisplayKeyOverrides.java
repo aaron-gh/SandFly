@@ -55,6 +55,9 @@ public final class DisplayKeyOverrides {
   private static final String COMMAND_PREFIX = "c";
   private static final String CHORD_PREFIX = "s";
   private static final String BACKSPACE_CHORD_PREFIX = "b";
+  /** Keys of a display other than braille keyboard keys, by name, such as "kLeftRockerUp". */
+  private static final String NAMED_PREFIX = "k";
+  private static final int MAX_NAMED_LENGTH = 200;
   private static final String SCREEN_READER_PREFIX = "a:";
 
   /** Longest saved text that is read. */
@@ -93,6 +96,33 @@ public final class DisplayKeyOverrides {
   /** Returns the key of Backspace pressed with {@code dots}, a bit mask with dot 1 as bit 0. */
   public static String backspaceChordKey(int dots) {
     return BACKSPACE_CHORD_PREFIX + dots;
+  }
+
+  /**
+   * Returns the key of display keys pressed together that aren't braille keyboard keys, named as
+   * BRLTTY names them and joined with "+" in sorted order, such as "LeftRockerUp".
+   */
+  public static String namedKey(String keys) {
+    return NAMED_PREFIX + keys;
+  }
+
+  /** Returns the key names of a named key, or null. */
+  @Nullable
+  public static String namedKeysOf(@Nullable String key) {
+    if (key == null
+        || !key.startsWith(NAMED_PREFIX)
+        || key.length() == NAMED_PREFIX.length()
+        || key.length() > NAMED_PREFIX.length() + MAX_NAMED_LENGTH) {
+      return null;
+    }
+    String keys = key.substring(NAMED_PREFIX.length());
+    for (int i = 0; i < keys.length(); i++) {
+      char c = keys.charAt(i);
+      if (!(Character.isLetterOrDigit(c) || c == '+' || c == '_' || c == '-')) {
+        return null;
+      }
+    }
+    return keys;
   }
 
   /** Returns the target that runs a display command. */
@@ -150,7 +180,10 @@ public final class DisplayKeyOverrides {
 
   /** Returns whether {@code key} is a valid key. */
   public static boolean isKey(@Nullable String key) {
-    return commandOf(key) >= 0 || chordDotsOf(key) > 0 || backspaceChordDotsOf(key) > 0;
+    return commandOf(key) >= 0
+        || chordDotsOf(key) > 0
+        || backspaceChordDotsOf(key) > 0
+        || namedKeysOf(key) != null;
   }
 
   /** Returns whether {@code target} is a valid target. */

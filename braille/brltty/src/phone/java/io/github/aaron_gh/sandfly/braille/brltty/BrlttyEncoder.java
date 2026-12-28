@@ -21,6 +21,7 @@ import static io.github.aaron_gh.sandfly.utils.BuildVersionUtils.isRobolectric;
 import android.content.Context;
 import android.os.SystemClock;
 import android.util.Log;
+import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.content.ContextCompat;
 import io.github.aaron_gh.sandfly.braille.translate.TableLoader;
@@ -59,6 +60,8 @@ public class BrlttyEncoder implements Encoder, TableLoader {
   private final File tablesDir;
   private final ExecutorService ioExecutor;
   private volatile FileState dataFileState = FileState.FILES_NOT_EXTRACTED;
+  /** Gives the display's keys their commands; null until the display starts. */
+  @Nullable private volatile RawKeyTracker rawKeys;
 
   private BrlttyEncoder(Context context, Callback callback) {
     this.context = context;
@@ -96,6 +99,7 @@ public class BrlttyEncoder implements Encoder, TableLoader {
     Log.d(TAG, "brltty start took " + elapsed + " ms, driver: " + driverCode);
 
     if (success) {
+      rawKeys = new RawKeyTracker(getKeyNamesNative(), getKeyMapNative(), getTextCellsNative());
       BrailleKeyBinding[] keyBindings = getFilteredKeyMap(deviceInfo.friendlyKeyNames());
       return Optional.of(
           new BrailleDisplayProperties(
@@ -116,6 +120,7 @@ public class BrlttyEncoder implements Encoder, TableLoader {
 
   @Override
   public void stop() {
+    rawKeys = null;
     if (!isExtracted()) {
       return;
     }
@@ -163,7 +168,36 @@ public class BrlttyEncoder implements Encoder, TableLoader {
     if (!isExtracted()) {
       return -1;
     }
-    return readCommandNative();
+    RawKeyTracker tracker = rawKeys;
+    while (true) {
+      long now = SystemClock.uptimeMillis();
+      if (tracker != null) {
+        tracker.checkLongPress(now);
+        int result = tracker.poll();
+        if (result >= 0) {
+          if (tracker.hasResults()) {
+            callback.readAfterDelay(1);
+          }
+          return result;
+        }
+      }
+      int command = readCommandNative();
+      if (command < 0) {
+        long delay = tracker == null ? -1 : tracker.longPressDelay(now);
+        if (delay >= 0) {
+          callback.readAfterDelay((int) Math.max(1, delay));
+        }
+        return -1;
+      }
+      int code = command & 0xFFFF;
+      if (code != BrailleInputEvent.CMD_RAW_KEY_PRESS
+          && code != BrailleInputEvent.CMD_RAW_KEY_RELEASE) {
+        return command;
+      }
+      if (tracker != null) {
+        tracker.onKey(command >>> 16, code == BrailleInputEvent.CMD_RAW_KEY_PRESS, now);
+      }
+    }
   }
 
   @Override
@@ -290,6 +324,8 @@ public class BrlttyEncoder implements Encoder, TableLoader {
   private native int getTextRowsNative();
 
   private native boolean hasBrailleKeyboardNative();
+
+  private native String[] getKeyNamesNative();
 
   private native int getTextColumnsNative();
 

@@ -72,6 +72,12 @@ final class DisplayKeyRemapper {
     return target;
   }
 
+  /** Returns whether the keys of {@code event} were assigned a target of their own. */
+  boolean isAssigned(BrailleInputEvent event) {
+    String key = DisplayKeys.keyOf(event.getCommand(), event.getArgument());
+    return key != null && current().get(key) != null;
+  }
+
   private DisplayKeyOverrides current() {
     String text = BrailleUserPreferences.readDisplayKeyOverridesText(context);
     if (!Objects.equals(text, savedText)) {

@@ -26,18 +26,40 @@ import io.github.aaron_gh.sandfly.braille.brailledisplay.SupportedCommand;
 import io.github.aaron_gh.sandfly.braille.brltty.BrailleDisplayProperties;
 import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
 import io.github.aaron_gh.sandfly.braille.brltty.BrailleKeyBinding;
+import io.github.aaron_gh.sandfly.braille.brltty.KeyCombinations;
 import io.github.aaron_gh.sandfly.braille.common.DisplayChords;
 import io.github.aaron_gh.sandfly.braille.common.DisplayKeyOverrides;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderCommands;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /** Braille display keys that can be assigned to commands, and their descriptions. */
 public final class DisplayKeys {
   private static final int DOTS_MASK = 0xFF;
 
+  /** Commands of the display's key map, by the names of keys seen pressed together. */
+  private static final java.util.Map<String, Integer> KEY_MAP_COMMANDS =
+      new java.util.concurrent.ConcurrentHashMap<>();
+
   private DisplayKeys() {}
+
+  /**
+   * Returns what {@code key} runs: its own target, or for keys named by the display that have none,
+   * what the keys of their key map command run.
+   */
+  public static String targetOf(DisplayKeyOverrides overrides, String key) {
+    String target = overrides.resolve(key);
+    String names = DisplayKeyOverrides.namedKeysOf(key);
+    if (names == null || overrides.get(key) != null) {
+      return target;
+    }
+    Integer command = KEY_MAP_COMMANDS.get(names);
+    return command == null
+        ? DisplayKeyOverrides.NONE
+        : overrides.resolve(DisplayKeyOverrides.commandKey(command));
+  }
 
   /**
    * Returns the {@link DisplayKeyOverrides} key of an input event, or null when the keys that
@@ -57,10 +79,41 @@ public final class DisplayKeys {
           ? DisplayKeyOverrides.chordKey(dots)
           : DisplayKeyOverrides.backspaceChordKey(dots);
     }
+    if (command == BrailleInputEvent.CMD_KEY_COMBINATION) {
+      String keys = KeyCombinations.keysOf(argument);
+      if (keys == null) {
+        return null;
+      }
+      int keyMapCommand = KeyCombinations.defaultCommandOf(argument);
+      if (keyMapCommand >= 0) {
+        KEY_MAP_COMMANDS.put(keys, keyMapCommand);
+      }
+      return DisplayKeyOverrides.namedKey(keys);
+    }
     if (command < 0 || passesCapture(command)) {
       return null;
     }
     return DisplayKeyOverrides.commandKey(command);
+  }
+
+  /**
+   * Returns the event of the command that the display's key map gives a {@link
+   * BrailleInputEvent#CMD_KEY_COMBINATION}, with the number of its routing key as argument where the
+   * command takes a position, or null when the key map gives it none.
+   */
+  @Nullable
+  public static BrailleInputEvent defaultCommandOf(BrailleInputEvent event) {
+    int command = KeyCombinations.defaultCommandOf(event.getArgument());
+    if (command < 0) {
+      return null;
+    }
+    int number = KeyCombinations.numberOf(event.getArgument());
+    int argument =
+        BrailleInputEvent.argumentType(command) == BrailleInputEvent.ARGUMENT_POSITION
+                && number >= 0
+            ? number
+            : 0;
+    return new BrailleInputEvent(command, argument, event.getEventTime());
   }
 
   /**
@@ -132,7 +185,8 @@ public final class DisplayKeys {
    */
   public static boolean isAssignableKey(Context context, String key) {
     if (DisplayKeyOverrides.chordDotsOf(key) > 0
-        || DisplayKeyOverrides.backspaceChordDotsOf(key) > 0) {
+        || DisplayKeyOverrides.backspaceChordDotsOf(key) > 0
+        || DisplayKeyOverrides.namedKeysOf(key) != null) {
       return true;
     }
     int command = DisplayKeyOverrides.commandOf(key);
@@ -179,6 +233,8 @@ public final class DisplayKeys {
     private final Context context;
     @Nullable private final BrailleDisplayProperties props;
     @Nullable private final ArrayList<BrailleKeyBinding> sortedBindings;
+    /** The overrides while {@link #describeKeysFor} runs, to leave out reassigned keys. */
+    @Nullable private DisplayKeyOverrides overrides;
 
     public Describer(Context context, @Nullable BrailleDisplayProperties props) {
       this.context = context;
@@ -198,6 +254,10 @@ public final class DisplayKeys {
       if (dots > 0) {
         return describeChord(resources, R.string.bd_key_backspace, dots);
       }
+      String named = DisplayKeyOverrides.namedKeysOf(key);
+      if (named != null) {
+        return describeNames(Arrays.asList(named.split("\\+")));
+      }
       int command = DisplayKeyOverrides.commandOf(key);
       if (command < 0) {
         return "";
@@ -213,14 +273,24 @@ public final class DisplayKeys {
               ? supportedCommand.getKeyDescription(resources)
               : "";
       if (props != null && sortedBindings != null) {
-        BrailleKeyBinding binding =
-            BrailleKeyBindingUtils.getBrailleKeyBindingForCommand(command, sortedBindings);
-        return join(
-            dotKeys,
-            binding == null
-                ? ""
-                : BrailleKeyBindingUtils.getFriendlyKeyNamesForCommand(
-                    binding, props.getFriendlyKeyNames(), context));
+        String result = dotKeys;
+        for (BrailleKeyBinding binding : sortedBindings) {
+          if (binding.getCommand() != command
+              || binding.isLongPress()
+              || (overrides != null
+                  && overrides.get(
+                          DisplayKeyOverrides.namedKey(
+                              KeyCombinations.join(Arrays.asList(binding.getKeyNames()))))
+                      != null)) {
+            continue;
+          }
+          result =
+              join(
+                  result,
+                  BrailleKeyBindingUtils.getFriendlyKeyNamesForCommand(
+                      binding, props.getFriendlyKeyNames(), context));
+        }
+        return result;
       }
       if (supportedCommand == null) {
         return "";
@@ -235,7 +305,22 @@ public final class DisplayKeys {
 
     /** Returns how to press the keys that run {@code target}, or an empty string for none. */
     public String describeKeysFor(DisplayKeyOverrides overrides, String target) {
-      return describeAll(overrides.keysFor(target));
+      this.overrides = overrides;
+      try {
+        return describeAll(overrides.keysFor(target));
+      } finally {
+        this.overrides = null;
+      }
+    }
+
+    /** Describes display keys by their names, pressed together. */
+    private String describeNames(java.util.List<String> names) {
+      BrailleKeyBinding binding =
+          new BrailleKeyBinding(0, names.toArray(new String[0]), false, false);
+      return BrailleKeyBindingUtils.getFriendlyKeyNamesForCommand(
+          binding,
+          props == null ? java.util.Collections.emptyMap() : props.getFriendlyKeyNames(),
+          context);
     }
 
     /**

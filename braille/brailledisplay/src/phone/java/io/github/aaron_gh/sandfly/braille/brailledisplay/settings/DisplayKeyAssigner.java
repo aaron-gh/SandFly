@@ -204,7 +204,8 @@ final class DisplayKeyAssigner {
   /** Assigns {@code key}, first asking to move it when another command runs it. */
   private static void confirmAndAssign(
       Context context, String target, String label, String key, Runnable onChanged) {
-    String current = BrailleUserPreferences.readDisplayKeyOverrides(context).resolve(key);
+    String current =
+        DisplayKeys.targetOf(BrailleUserPreferences.readDisplayKeyOverrides(context), key);
     if (current.equals(DisplayKeyOverrides.NONE) || current.equals(target)) {
       assign(context, target, key, onChanged);
       return;
