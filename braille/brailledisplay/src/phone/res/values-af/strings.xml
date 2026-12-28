@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Jy sal van die versteksleutelkaart na die verbeterde sleutelkaart moet oorskakel om blaaimodus te gebruik. Hierdie verandering sal sommige van jou brailleskermopdragte verander</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Instellings</string>
   <string name="bd_command_change_dialog_title">Sommige opdragte is opgedateer</string>
-  <string name="bd_command_change_dialog_message">Hierdie brailleskermopdragte is in dié weergawe van SandFly opgedateer:\n\n• Vorige item: Druk punte 1, 7\n\n• Volgende item: Druk punte 4, 8\n\n• Vorige leeskontrole: Druk punte 2, 3, 7, 8\n\n• Volgende leeskontrole: Druk punte 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">Verkorte braille</string>
   <string name="bd_preference_braille_uncontracted">Onverkorte braille</string>
   <string name="bd_braille_grade_tips">Wissel vinnig tussen die gebruik van verkorte en onverkorte brailleskerm: Druk spasie en knoppies 1, 2, 4 en 5.\n\nHierdie opdrag werk as jy ’n taal met albei braillegrade gebruik.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Wys toestelboodskappe</string>
   <string name="bd_preference_popup_announcement_summary">Wys toestelboodskappe, soos appkennisgewings en inkomende oproepe, op die brailleskerm</string>
   <string name="bd_preference_popup_announcement_history_title">Stoor toestelboodskappe</string>
-  <string name="bd_preference_popup_announcement_history_summary">Druk spasiebalk en knoppies 1, 3, 4, 5, 7, 8 om ’n lys van onlangse oproepe, appkennisgewings en meer te kry</string>
+  <string name="bd_preference_popup_announcement_history_summary">Druk spasiebalk en knoppies 1, 3, 4, 5, 6 om ’n lys van onlangse oproepe, appkennisgewings en meer te kry</string>
   <string name="bd_preference_caption_title">Wys onderskrifte op brailleskerm</string>
   <string name="bd_preference_caption_summary">Vir video’s en ander media</string>
   <string name="bd_bt_connection_with_device_failed_message">Kan nie aan %s koppel nie. Probeer weer.</string>

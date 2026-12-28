@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Per usare la modalità navigazione, devi passare dalla mappa dei tasti predefinita a quella avanzata. Questa modifica aggiornerà alcuni comandi del display braille</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Impostazioni</string>
   <string name="bd_command_change_dialog_title">Alcuni comandi sono stati aggiornati</string>
-  <string name="bd_command_change_dialog_message">In questa versione di SandFly sono stati aggiornati i seguenti comandi del display braille:\n\n• Elemento precedente: premi i punti 1, 7\n\n• Elemento successivo: premi i punti 4, 8\n\n• Controllo di lettura precedente: premi i punti 2, 3, 7, 8\n\n• Controllo di lettura successivo: premi i punti 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">Braille contratto</string>
   <string name="bd_preference_braille_uncontracted">Braille non contratto</string>
   <string name="bd_braille_grade_tips">Per spostarti rapidamente tra il braille contratto ed esteso tramite un display braille, premi la barra spaziatrice e i punti 1, 2, 4 e 5.\n\nQuesto comando funziona se usi una lingua con entrambi i gradi braille.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Mostra messaggi del dispositivo</string>
   <string name="bd_preference_popup_announcement_summary">Mostra i messaggi del dispositivo, come le notifiche delle app e le chiamate in arrivo, sul display braille</string>
   <string name="bd_preference_popup_announcement_history_title">Salva messaggi del dispositivo</string>
-  <string name="bd_preference_popup_announcement_history_summary">Premi la barra spaziatrice e i punti 1, 3, 4, 5, 7, 8 per visualizzare un elenco di chiamate recenti, notifiche di app e altro ancora</string>
+  <string name="bd_preference_popup_announcement_history_summary">Premi la barra spaziatrice e i punti 1, 3, 4, 5, 6 per visualizzare un elenco di chiamate recenti, notifiche di app e altro ancora</string>
   <string name="bd_preference_caption_title">Mostra sottotitoli codificati sul display braille</string>
   <string name="bd_preference_caption_summary">Per video e altri contenuti multimediali</string>
   <string name="bd_bt_connection_with_device_failed_message">Impossibile connettersi al dispositivo %s. Riprova.</string>

@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Per utilitzar el mode de navegació, hauràs de canviar del mapa de teclat predeterminat al mapa de teclat millorat. Aquest canvi actualitzarà algunes de les ordres de la pantalla braille.</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Configuració</string>
   <string name="bd_command_change_dialog_title">S\'han actualitzat algunes ordres</string>
-  <string name="bd_command_change_dialog_message">En aquesta versió de SandFly s\'han actualitzat les ordres de la pantalla braille:\n\n• Element anterior: prem els punts 1 i 7.\n\n• Element següent: prem els punts 4 i 8.\n\n• Control de lectura anterior: prem els punts 2, 3, 7 i 8.\n\n• Control de lectura següent: prem els punts 5, 6, 7 i 8.</string>
   <string name="bd_preference_braille_contracted">Braille abreviat</string>
   <string name="bd_preference_braille_uncontracted">Braille no abreviat</string>
   <string name="bd_braille_grade_tips">Per canviar ràpidament entre braille abreviat i no abreviat utilitzant una pantalla braille, prem la barra espaiadora i els punts 1, 2, 4 i 5.\n\nAquesta ordre funciona si utilitzes un idioma amb els dos nivells de braille.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Mostra els missatges del dispositiu</string>
   <string name="bd_preference_popup_announcement_summary">Mostra els missatges del dispositiu, com ara les notificacions d\'aplicacions i les trucades entrants, a la pantalla braille</string>
   <string name="bd_preference_popup_announcement_history_title">Desa els missatges del dispositiu</string>
-  <string name="bd_preference_popup_announcement_history_summary">Prem la barra espaiadora i els punts 1, 3, 4, 5, 7 i 8 per obtenir una llista de les trucades recents, les notificacions d\'aplicacions i més</string>
+  <string name="bd_preference_popup_announcement_history_summary">Prem la barra espaiadora i els punts 1, 3, 4, 5 i 6 per obtenir una llista de les trucades recents, les notificacions d\'aplicacions i més</string>
   <string name="bd_preference_caption_title">Mostra subtítols a la pantalla braille</string>
   <string name="bd_preference_caption_summary">Per a vídeos i altre contingut multimèdia</string>
   <string name="bd_bt_connection_with_device_failed_message">No es pot connectar a %s. Torna-ho a provar.</string>

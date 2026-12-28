@@ -1597,11 +1597,15 @@ Hold dots 4, 5 and 6 and swipe left to switch from braille commands to app searc
 
 For these settings, see the user guide chapter [Braille](docs/user-guide/en/10-braille.md).
 
+### Braille display commands on Space chords
+
+TalkBack runs many braille display commands from dots with dot 7 or dot 8, such as dots 4 and 8 for the next item, and dots 2, 3, 7 and 8 for the previous reading control. SandFly runs every command from Space with dots 1 to 6, as VoiceOver does, such as Space with dot 4 for the next item and Space with dots 2 and 3 for the previous reading control. Dots without Space type, apart from dot 7, which deletes, dot 8, which presses Enter, and the letters of browse mode. SandFly, not BRLTTY, gives braille keyboard keys their commands, so the commands are the same on every display, and each Space chord can be given another command apart from the other keys of its command. See [Braille display commands](docs/user-guide/en/10-braille.md#braille-displays-commands).
+
 ### EuroBraille b.note and b.book
 
 The EuroBraille driver of SandFly is from a newer brltty than the driver of TalkBack, so that it also supports the b.note, b.note 2, b.book and b.book 2, with their keypads and navigation keys. Over USB, they are found by their USB IDs.
 
-On EuroBraille displays, Space chords and Dot 8 run the same commands as on other displays, and can be assigned in **Braille display commands**. Space with dot 2, 3, 5 or 6 is the exception: these chords run nothing until assigned, so that they can have commands different from the left joystick. This includes the chords that EuroBraille uses for Tab, Shift+Tab, Page Up, Page Down, Insert, Delete and Shift (Space with dots 2 5 6, 2 3 6, 1 3, 4 6, 1 3 5, 3 6 and 7). Backspace with dots runs nothing until assigned. The cursor routing keys move the cursor and activate items. Pressing the right joystick activates, like Dot 8, and left and right on it pan; on the left joystick, left and right move by character and up and down by word. Right joystick left and right, and Backspace, which deletes as Dot 7 does, can be assigned apart from the other keys of their commands.
+On EuroBraille displays, Space chords and Dot 8 run the same commands as on other displays, and can be assigned in **Braille display commands**. Each Space chord is a key of its own, so Space with dot 2, 3, 5 or 6 can have a command different from the left joystick. Backspace with dots runs nothing until assigned. The cursor routing keys move the cursor and activate items. Pressing the right joystick activates, like Dot 8, and left and right on it pan; on the left joystick, left and right move by character and up and down by word. Right joystick left and right, and Backspace, which deletes as Dot 7 does, can be assigned apart from the other keys of their commands.
 
 ### Orbit Reader and Orbit Writer
 

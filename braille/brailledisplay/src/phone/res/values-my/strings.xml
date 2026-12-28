@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">ဘရောက်စ်မုဒ်သုံးရန် မူရင်းကီးမြေပုံမှ အရည်အသွေးမြှင့်တင်ထားသော ကီးမြေပုံသို့ ပြောင်းရပါမည်။ ဤအပြောင်းအလဲသည် သင်၏ မျက်မမြင်စာဖတ်ကိရိယာ ကွန်မန်းအချို့ကို အပ်ဒိတ်လုပ်ပါမည်</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">ဆက်တင်များ</string>
   <string name="bd_command_change_dialog_title">ကွန်မန်းအချို့ကို အပ်ဒိတ်လုပ်ထားသည်</string>
-  <string name="bd_command_change_dialog_message">ဤ SandFly ဗားရှင်း၌ မျက်မမြင်စာဖတ်ကိရိယာကွန်မန်း အပ်ဒိတ်ရှိ-\n\n• ယခင်တစ်ခု- ဒေါ့(တ်) ၁၊ ၇ ကိုနှိပ်\n\n• နောက်တစ်ခု- ဒေါ့(တ်) ၄၊ ၈ ကိုနှိပ်\n\n• ယခင် စာဖတ်ခြင်းထိန်းချုပ်မှု- ဒေါ့(တ်) ၂၊ ၃၊ ၇၊ ၈ ကိုနှိပ်\n\n• နောက်ထပ် စာဖတ်ခြင်းထိန်းချုပ်မှု- ဒေါ့(တ်) ၅၊ ၆၊ ၇၊ ၈ ကိုနှိပ်</string>
   <string name="bd_preference_braille_contracted">ချုံ့ထားသော မျက်မမြင်စာရေးစနစ်</string>
   <string name="bd_preference_braille_uncontracted">မျက်မမြင်စာရေးစနစ် အရှည်</string>
   <string name="bd_braille_grade_tips">ချုံ့ထားသောနှင့် ချုံ့မထားသော မျက်မမြင်စာရေးစနစ်အကြား မျက်မမြင်စာဖတ်ကိရိယာသုံး၍ အမြန်ပြောင်းရန် နေရာခြားခလုတ် နှင့် အစက် ၁၊ ၂၊ ၄၊ ၅ နှိပ်ပါ။\n\nသင်သည် မျက်မမြင်စာရေးစနစ် အဆင့်နှစ်ဆင့်လုံးပါသည့် ဘာသာစကားကို အသုံးပြုပါက ဤကွန်မန်းသည် အလုပ်လုပ်သည်။</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">စက်မက်ဆေ့ဂျ်များ ပြပါ</string>
   <string name="bd_preference_popup_announcement_summary">မျက်မမြင်စာဖတ်ကိရိယာတွင် အက်ပ်အကြောင်းကြားချက်နှင့် အဝင်ခေါ်ဆိုမှုများကဲ့သို့သော စက်မက်ဆေ့ဂျ်များ ပြပါ</string>
   <string name="bd_preference_popup_announcement_history_title">စက်မက်ဆေ့ဂျ်များ သိမ်းရန်</string>
-  <string name="bd_preference_popup_announcement_history_summary">လတ်တလော ဖုန်းခေါ်ဆိုမှုများ၊ အက်ပ်အကြောင်းကြားချက်များစာရင်း စသည်တို့ကို ရယူရန် နေရာခြားခလုတ်နှင့် ဒေါ့(တ်) ၁၊ ၃၊ ၄၊ ၅၊ ၇၊ ၈ နှိပ်ပါ</string>
+  <string name="bd_preference_popup_announcement_history_summary">လတ်တလော ဖုန်းခေါ်ဆိုမှုများ၊ အက်ပ်အကြောင်းကြားချက်များစာရင်း စသည်တို့ကို ရယူရန် နေရာခြားခလုတ်နှင့် ဒေါ့(တ်) ၁၊ ၃၊ ၄၊ ၅၊ ၆ နှိပ်ပါ</string>
   <string name="bd_preference_caption_title">မျက်မမြင်စာဖတ်ကိရိယာတွင် စာတန်းများ ပြပါ</string>
   <string name="bd_preference_caption_summary">ဗီဒီယိုနှင့် အခြားမီဒီယာအတွက်</string>
   <string name="bd_bt_connection_with_device_failed_message">%s ကို ချိတ်ဆက်၍မရပါ။ ထပ်စမ်းကြည့်ပါ။</string>

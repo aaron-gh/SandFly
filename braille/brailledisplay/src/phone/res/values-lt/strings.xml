@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Jei norite naudoti naršymo režimą, turėsite perjungti iš numatytosios klavišų schemos į patobulintą. Šiuo pakeitimu bus atnaujintos kai kurios Brailio rašmenų ekrano komandos</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Nustatymai</string>
   <string name="bd_command_change_dialog_title">Kai kurios komandos atnaujintos</string>
-  <string name="bd_command_change_dialog_message">Toliau nurodytos Brailio rašmenų ekrano komandos buvo atnaujintos šioje „SandFly“ versijoje.\n\n• Ankstesnis elementas: paspauskite taškus Nr. 1, 7\n\n• Kitas elementas: paspauskite taškus Nr. 4, 8\n\n• Ankstesnis skaitymo valdiklis: paspauskite taškus Nr. 2, 3, 7, 8\n\n• Kitas skaitymo valdiklis: paspauskite taškus Nr. 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">Sutraukta Brailio rašmenų forma</string>
   <string name="bd_preference_braille_uncontracted">Nesutraukta Brailio rašmenų forma</string>
   <string name="bd_braille_grade_tips">Jei norite sparčiai perjungti sutrauktą ir nesutrauktą formas naudodami Brailio rašmenų ekraną, paspauskite tarpo klavišą ir 1, 2, 4, 5 taškus.\n\nŠi komanda veikia, jei naudojate kalbą su abiem Brailio rašto laipsniais.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Rodyti įrenginio pranešimus</string>
   <string name="bd_preference_popup_announcement_summary">Rodyti įrenginio pranešimus, pvz., programų pranešimus ir gaunamuosius skambučius, Brailio rašmenų ekrane</string>
   <string name="bd_preference_popup_announcement_history_title">Išsaugoti įrenginio pranešimus</string>
-  <string name="bd_preference_popup_announcement_history_summary">Paspauskite tarpo klavišą ir 1, 3, 4, 5, 7, 8 taškus, kad gautumėte neseniai skambinusiųjų, programų pranešimų ir kt. sąrašą</string>
+  <string name="bd_preference_popup_announcement_history_summary">Paspauskite tarpo klavišą ir 1, 3, 4, 5, 6 taškus, kad gautumėte neseniai skambinusiųjų, programų pranešimų ir kt. sąrašą</string>
   <string name="bd_preference_caption_title">Rodyti subtitrus Brailio rašmenų ekrane</string>
   <string name="bd_preference_caption_summary">Vaizdo įrašams ir kitai medijai</string>
   <string name="bd_bt_connection_with_device_failed_message">Nepavyksta prisijungti prie „%s“. Bandykite dar kartą.</string>

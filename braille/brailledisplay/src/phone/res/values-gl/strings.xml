@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Para usar o modo de navegación, terás que cambiar do mapa de teclas predeterminado ao mellorado. Ao facer o cambio, actualizaranse algúns dos comandos da liña braille</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Configuración</string>
   <string name="bd_command_change_dialog_title">Actualizáronse algúns comandos</string>
-  <string name="bd_command_change_dialog_message">Nesta versión de SandFly actualizáronse comandos da liña braille:\n\n• Elemento anterior: Puntos 1, 7\n\n• Seguinte elemento: Puntos 4, 8\n\n• Control de lectura anterior: Puntos 2, 3, 7, 8\n\n• Control de lectura seguinte: Puntos 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">braille contraído</string>
   <string name="bd_preference_braille_uncontracted">Braille sen contraer</string>
   <string name="bd_braille_grade_tips">Para cambiar de xeito rápido entre o braille contraído e sen contraer cunha liña braille, preme a tecla de espazo e os puntos 1, 2, 4 e 5.\n\nEste comando funciona se usas un idioma cos dous graos de braille.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Mostrar mensaxes do dispositivo</string>
   <string name="bd_preference_popup_announcement_summary">Mostrar mensaxes do dispositivo, como notificacións das aplicacións e chamadas entrantes, na liña braille</string>
   <string name="bd_preference_popup_announcement_history_title">Gardar mensaxes do dispositivo</string>
-  <string name="bd_preference_popup_announcement_history_summary">Preme espazo e os puntos 1, 3, 4, 5, 7, 8 para obter unha lista das mensaxes recentes, notificacións das aplicacións e moito máis</string>
+  <string name="bd_preference_popup_announcement_history_summary">Preme espazo e os puntos 1, 3, 4, 5, 6 para obter unha lista das mensaxes recentes, notificacións das aplicacións e moito máis</string>
   <string name="bd_preference_caption_title">Mostrar subtítulos na liña braille</string>
   <string name="bd_preference_caption_summary">Para vídeos e outro contido multimedia</string>
   <string name="bd_bt_connection_with_device_failed_message">Non se puido establecer conexión co dispositivo (%s). Téntao de novo.</string>

@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Tarayıcı modunu kullanmak için varsayılan tuş eşlemeden gelişmiş tuş eşlemeye geçmeniz gerekir. Bu değişiklik, Braille ekran komutlarınızdan bazılarını günceller.</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Ayarlar</string>
   <string name="bd_command_change_dialog_title">Bazı komutlar güncellendi</string>
-  <string name="bd_command_change_dialog_message">Bu SandFly sürümünde güncellenen Braille ekran komutları:\n\n• Önceki öğe: 1, 7. noktalara basın\n\n• Sonraki öğe: 4, 8. noktalara basın\n\n• Önceki okuma kontrolü: 2, 3, 7, 8. noktalara basın\n\n• Sonraki okuma kontrolü: 5, 6, 7, 8. noktalara basın</string>
   <string name="bd_preference_braille_contracted">Kısaltmalı braille</string>
   <string name="bd_preference_braille_uncontracted">Kısaltılmamış Braille</string>
   <string name="bd_braille_grade_tips">Bir braille ekran kullanarak, kısaltmalı braille ile kısaltmasız braille arasında hızlıca geçiş yapmak için boşluğa ve 1, 2, 4 ve 5 noktalarına basın.\n\nHer iki braille derecesini içeren bir dil kullanıyorsanız bu komut çalışır.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Cihaz mesajlarını göster</string>
   <string name="bd_preference_popup_announcement_summary">Uygulama bildirimleri ve gelen aramalar gibi cihaz mesajlarını Braille ekranda göster</string>
   <string name="bd_preference_popup_announcement_history_title">Cihaz mesajlarını kaydet</string>
-  <string name="bd_preference_popup_announcement_history_summary">Son aramaları, uygulama bildirimlerini ve daha fazlasını içeren listeyi görmek için boşluğa ve 1, 3, 4, 5, 7, 8 noktalarına basın</string>
+  <string name="bd_preference_popup_announcement_history_summary">Son aramaları, uygulama bildirimlerini ve daha fazlasını içeren listeyi görmek için boşluğa ve 1, 3, 4, 5, 6 noktalarına basın</string>
   <string name="bd_preference_caption_title">Braille ekranda altyazı göster</string>
   <string name="bd_preference_caption_summary">Videolar ve diğer medyalar için</string>
   <string name="bd_bt_connection_with_device_failed_message">%s cihazına bağlanılamıyor. Tekrar deneyin.</string>

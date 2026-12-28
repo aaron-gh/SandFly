@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Če želite uporabljati brskalni način, morate s privzete razporeditve tipk preklopiti na izboljšano razporeditev tipk. S to spremembo bodo posodobljeni nekateri ukazi za zaslon braille.</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Nastavitve</string>
   <string name="bd_command_change_dialog_title">Nekateri ukazi so bili posodobljeni</string>
-  <string name="bd_command_change_dialog_message">Ti ukazi za zaslon braille so bili posodobljeni v tej različici funkcije SandFly:\n\n• Prejšnji element: Pritisnite piki 1, 7\n\n• Naslednji element: Pritisnite piki 4, 8\n\n• Prejšnji kontrolnik za branje: Pritisnite pike 2, 3, 7, 8\n\n• Naslednji kontrolnik za branje: Pritisnite pike 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">Skrčena braillova pisava</string>
   <string name="bd_preference_braille_uncontracted">Neskrčena braillova pisava</string>
   <string name="bd_braille_grade_tips">Če želite hitro preklopiti med skrčeno in neskrčeno pisavo na zaslonu braille, pritisnite preslednico ter pike 1, 2, 4 in 5.\n\nTa ukaz deluje, če uporabljate jezik z obema stopnjama braillove pisave.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Pokaži sporočila naprave</string>
   <string name="bd_preference_popup_announcement_summary">Prikaz sporočil naprave, kot so obvestila aplikacij in dohodni klici, na zaslonu braille</string>
   <string name="bd_preference_popup_announcement_history_title">Shrani sporočila naprave</string>
-  <string name="bd_preference_popup_announcement_history_summary">Pritisnite preslednico in pike 1, 3, 4, 5, 7, 8 za priklic seznama nedavnih klicev, obvestil aplikacij in drugega.</string>
+  <string name="bd_preference_popup_announcement_history_summary">Pritisnite preslednico in pike 1, 3, 4, 5, 6 za priklic seznama nedavnih klicev, obvestil aplikacij in drugega.</string>
   <string name="bd_preference_caption_title">Pokaži podnapise na zaslonu braille</string>
   <string name="bd_preference_caption_summary">Za videoposnetke in drugo predstavnost</string>
   <string name="bd_bt_connection_with_device_failed_message">Povezava z napravo %s ni mogoča. Poskusite znova.</string>

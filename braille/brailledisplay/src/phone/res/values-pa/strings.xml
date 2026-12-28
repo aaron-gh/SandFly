@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">ਬ੍ਰਾਊਜ਼ ਮੋਡ ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ, ਤੁਹਾਨੂੰ ਪੂਰਵ-ਨਿਰਧਾਰਿਤ ਕੀਮੈਪ ਤੋਂ ਬਿਹਤਰ ਬਣਾਏ ਗਏ ਕੀਮੈਪ \'ਤੇ ਸਵਿੱਚ ਕਰਨਾ ਪਵੇਗਾ। ਇਸ ਤਬਦੀਲੀ ਨਾਲ ਤੁਹਾਡੇ ਕੁਝ ਬਰੇਲ ਡਿਸਪਲੇ ਸੰਬੰਧੀ ਆਦੇਸ਼ ਅੱਪਡੇਟ ਹੋ ਜਾਣਗੇ</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">ਸੈਟਿੰਗਾਂ</string>
   <string name="bd_command_change_dialog_title">ਕੁਝ ਆਦੇਸ਼ਾਂ ਨੂੰ ਅੱਪਡੇਟ ਕੀਤਾ ਗਿਆ ਹੈ</string>
-  <string name="bd_command_change_dialog_message">ਇਸ SandFly ਵਰਜਨ ਵਿੱਚ ਬਰੇਲ ਡਿਸਪਲੇ ਆਦੇਸ਼ਾਂ ਨੂੰ ਅੱਪਡੇਟ ਕੀਤਾ ਗਿਆ ਸੀ:\n\n• ਪਿਛਲੀ ਆਈਟਮ: ਬਿੰਦੂ 1, 7 ਦਬਾਓ\n\n• ਅਗਲੀ ਆਈਟਮ: ਬਿੰਦੂ 4, 8 ਦਬਾਓ\n\n• ਪਿਛਲਾ ਪੜ੍ਹਨ ਸੰਬੰਧੀ ਕੰਟਰੋਲ: ਬਿੰਦੂ 2, 3, 7, 8 ਦਬਾਓ\n\n• ਅਗਲਾ ਪੜ੍ਹਨ ਸੰਬੰਧੀ ਕੰਟਰੋਲ: ਬਿੰਦੂ 5, 6, 7, 8 ਦਬਾਓ</string>
   <string name="bd_preference_braille_contracted">ਸੰਕੁਚਿਤ ਬਰੇਲ</string>
   <string name="bd_preference_braille_uncontracted">ਅਸੰਕੁਚਿਤ ਬਰੇਲ</string>
   <string name="bd_braille_grade_tips">ਬਰੇਲ ਡਿਸਪਲੇ ਵਰਤ ਕੇ ਸੰਕੁਚਿਤ ਅਤੇ ਅਸੰਕੁਚਿਤ ਮੋਡ ਵਿੱਚ ਤੇਜ਼ੀ ਨਾਲ ਸਵਿੱਚ ਕਰਨ ਲਈ, ਸਪੇਸ ਕੁੰਜੀ ਅਤੇ 1, 2, 4, 5 ਬਿੰਦੂਆਂ ਨੂੰ ਦਬਾਓ।\n\nਜੇ ਤੁਸੀਂ ਦੋਵਾਂ ਬਰੇਲ ਗ੍ਰੇਡਾਂ ਵਾਲੀ ਕਿਸੇ ਭਾਸ਼ਾ ਦੀ ਵਰਤੋਂ ਕਰ ਰਹੇ ਹੋ, ਤਾਂ ਇਹ ਆਦੇਸ਼ ਕੰਮ ਕਰਦਾ ਹੈ।</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">ਡੀਵਾਈਸ ਸੁਨੇਹੇ ਦਿਖਾਓ</string>
   <string name="bd_preference_popup_announcement_summary">ਬਰੇਲ ਡਿਸਪਲੇ \'ਤੇ ਡੀਵਾਈਸ ਸੁਨੇਹੇ ਦਿਖਾਓ ਜਿਵੇਂ ਕਿ ਐਪ ਸੂਚਨਾਵਾਂ ਅਤੇ ਇਨਕਮਿੰਗ ਕਾਲਾਂ</string>
   <string name="bd_preference_popup_announcement_history_title">ਡੀਵਾਈਸ ਸੁਨੇਹੇ ਰੱਖਿਅਤ ਕਰੋ</string>
-  <string name="bd_preference_popup_announcement_history_summary">ਹਾਲੀਆ ਕਾਲਾਂ, ਐਪ ਸੂਚਨਾਵਾਂ ਅਤੇ ਹੋਰ ਚੀਜ਼ਾਂ ਦੀ ਸੂਚੀ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ, Space ਅਤੇ ਬਿੰਦੂ 1, 3, 4, 5, 7, 8 ਦਬਾਓ</string>
+  <string name="bd_preference_popup_announcement_history_summary">ਹਾਲੀਆ ਕਾਲਾਂ, ਐਪ ਸੂਚਨਾਵਾਂ ਅਤੇ ਹੋਰ ਚੀਜ਼ਾਂ ਦੀ ਸੂਚੀ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ, Space ਅਤੇ ਬਿੰਦੂ 1, 3, 4, 5, 6 ਦਬਾਓ</string>
   <string name="bd_preference_caption_title">ਬਰੇਲ ਡਿਸਪਲੇ \'ਤੇ ਸੁਰਖੀਆਂ ਦਿਖਾਓ</string>
   <string name="bd_preference_caption_summary">ਵੀਡੀਓ ਅਤੇ ਹੋਰ ਮੀਡੀਆ ਲਈ</string>
   <string name="bd_bt_connection_with_device_failed_message">%s ਨਾਲ ਕਨੈਕਟ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>

@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">如要使用瀏覽模式，請從預設按鍵對應配置切換到強化版。部分點字顯示器指令會隨之更新</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">設定</string>
   <string name="bd_command_change_dialog_title">部分指令已更新</string>
-  <string name="bd_command_change_dialog_message">這個版本的 SandFly 更新了下列點字顯示器指令：\n\n• 上一個項目：按下點 1、7\n\n• 下一個項目：按下點 4、8\n\n• 上一個朗讀控制項：按下點 2、3、7、8\n\n• 下一個朗讀控制項：按下點 5、6、7、8</string>
   <string name="bd_preference_braille_contracted">二級點字</string>
   <string name="bd_preference_braille_uncontracted">一級點字</string>
   <string name="bd_braille_grade_tips">如要在點字顯示器上快速切換二級和一級點字，請按下空白鍵和點 1、2、4、5。\n\n如果使用的語言支援這兩種點字級別，就可以使用這個指令。</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">顯示裝置訊息</string>
   <string name="bd_preference_popup_announcement_summary">在點字顯示器上顯示裝置訊息，例如應用程式通知和來電</string>
   <string name="bd_preference_popup_announcement_history_title">儲存裝置訊息</string>
-  <string name="bd_preference_popup_announcement_history_summary">按下空格鍵和點 1、3、4、5、7、8，即可查看最近通話、應用程式通知等資訊的清單</string>
+  <string name="bd_preference_popup_announcement_history_summary">按下空格鍵和點 1、3、4、5、6，即可查看最近通話、應用程式通知等資訊的清單</string>
   <string name="bd_preference_caption_title">在點字顯示器上顯示字幕</string>
   <string name="bd_preference_caption_summary">適用於影片和其他媒體</string>
   <string name="bd_bt_connection_with_device_failed_message">無法連上「%s」，請再試一次。</string>

@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">ដើម្បីប្រើមុខងាររុករក អ្នកនឹងត្រូវប្ដូរពីផែនទីគ្រាប់ចុចលំនាំដើមទៅផែនទីគ្រាប់ចុចដែលប្រសើរឡើង។ ការផ្លាស់ប្ដូរនេះនឹងធ្វើបច្ចុប្បន្នភាពឃ្លាបញ្ជាមួយចំនួននៃឧបករណ៍បង្ហាញអក្សរស្ទាបរបស់អ្នក</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">ការកំណត់</string>
   <string name="bd_command_change_dialog_title">ឃ្លាបញ្ជាមួយចំនួនត្រូវបានធ្វើបច្ចុប្បន្នភាព</string>
-  <string name="bd_command_change_dialog_message">ឃ្លាបញ្ជាឧបករណ៍បង្ហាញអក្សរស្ទាបទាំងនេះត្រូវបានធ្វើបច្ចុប្បន្នភាពក្នុងកំណែ SandFly នេះ៖\n\n• ធាតុពីមុន៖ ចុចចំណុច 1, 7\n\n• ធាតុបន្ទាប់៖ ចុចចំណុច 4, 8\n\n• ការគ្រប់គ្រងការអានមុន៖ ចុចចំណុច 2, 3, 7, 8\n\n• ការគ្រប់គ្រងការអានបន្ទាប់៖ ចុចចំណុច 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">អក្សរស្ទាបកម្រិតកាត់</string>
   <string name="bd_preference_braille_uncontracted">អក្សរស្ទាបទម្រង់ពេញ</string>
   <string name="bd_braille_grade_tips">ដើម្បីប្ដូរយ៉ាងរហ័យរវាងអក្សរស្ទាបកម្រិតកាត់ និងកម្រិតពេញដោយឧបករណ៍បង្ហាញអក្សរស្ទាប សូមចុចដកឃ្លា និងចុច 1, 2, 4, 5។\n\nឃ្លាបញ្ជានេះដំណើរការ ប្រសិនបើអ្នកកំពុងប្រើភាសាដែលមានកម្រិតអក្សរស្ទាបទាំងពីរ។</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">បង្ហាញសារឧបករណ៍</string>
   <string name="bd_preference_popup_announcement_summary">បង្ហាញសារឧបករណ៍ ដូចជាការជូនដំណឹងពីកម្មវិធី និងការហៅចូល នៅលើឧបករណ៍បង្ហាញអក្សរស្ទាប</string>
   <string name="bd_preference_popup_announcement_history_title">រក្សាទុកសារនៅលើឧបករណ៍</string>
-  <string name="bd_preference_popup_announcement_history_summary">ចុចដកឃ្លា និងចុច 1, 3, 4, 5, 7, 8 ដើម្បីទទួលបានបញ្ជីការហៅទូរសព្ទថ្មីៗ ការជូនដំណឹងពីកម្មវិធី និងអ្វីៗជាច្រើនទៀត</string>
+  <string name="bd_preference_popup_announcement_history_summary">ចុចដកឃ្លា និងចុច 1, 3, 4, 5, 6 ដើម្បីទទួលបានបញ្ជីការហៅទូរសព្ទថ្មីៗ ការជូនដំណឹងពីកម្មវិធី និងអ្វីៗជាច្រើនទៀត</string>
   <string name="bd_preference_caption_title">បង្ហាញអក្សររត់នៅ​លើ​ឧបករណ៍បង្ហាញអក្សរស្ទាប</string>
   <string name="bd_preference_caption_summary">សម្រាប់វីដេអូ និងមេឌៀផ្សេងទៀត</string>
   <string name="bd_bt_connection_with_device_failed_message">មិនអាច​ភ្ជាប់​ %s បានទេ។ សូមព្យាយាមម្ដងទៀត។</string>

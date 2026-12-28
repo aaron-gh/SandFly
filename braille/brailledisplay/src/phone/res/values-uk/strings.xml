@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Щоб використовувати режим перегляду, переключіться зі стандартної розкладки на розширену. Після цього деякі команди брайлівського дисплея буде змінено.</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Налаштування</string>
   <string name="bd_command_change_dialog_title">Деякі команди оновлено</string>
-  <string name="bd_command_change_dialog_message">У цій версії SandFly оновлено вказані нижче команди брайлівського дисплея.\n\n• Попередній об’єкт: натисніть крапки 1, 7\n\n• Наступний об’єкт: натисніть крапки 4, 8\n\n• Попередній елемент керування читанням: натисніть крапки 2, 3, 7, 8\n\n• Наступний елемент керування читанням: натисніть крапки 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">Шрифт Брайля зі скороченнями</string>
   <string name="bd_preference_braille_uncontracted">Шрифт Брайля без скорочень</string>
   <string name="bd_braille_grade_tips">Щоб швидко перемикатися між скороченою і розширеною розкладкою за допомогою брайлівського дисплея, натисніть пробіл і крапки 1, 2, 4 й 5.\n\nЦя команда працює, якщо ви використовуєте мову з обома рівнями шрифту Брайля.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Показувати повідомлення пристрою</string>
   <string name="bd_preference_popup_announcement_summary">Показувати на брайлівському дисплеї повідомлення пристрою, зокрема сповіщення додатків і вхідні виклики</string>
   <string name="bd_preference_popup_announcement_history_title">Зберігати повідомлення пристрою</string>
-  <string name="bd_preference_popup_announcement_history_summary">Щоб переглянути список останніх викликів, сповіщень додатків тощо, натисніть пробіл і крапки 1, 3, 4, 5, 7 і 8</string>
+  <string name="bd_preference_popup_announcement_history_summary">Щоб переглянути список останніх викликів, сповіщень додатків тощо, натисніть пробіл і крапки 1, 3, 4, 5 і 6</string>
   <string name="bd_preference_caption_title">Показувати субтитри на брайлівському дисплеї</string>
   <string name="bd_preference_caption_summary">Для відео й інших медіафайлів</string>
   <string name="bd_bt_connection_with_device_failed_message">Не вдалося підключитися до %s Повторіть спробу.</string>

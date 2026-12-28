@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Aby korzystać z trybu przeglądania, musisz przełączyć domyślną mapę klawiszy na rozszerzoną. Ta zmiana spowoduje zaktualizowanie niektórych poleceń monitora brajlowskiego.</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Ustawienia</string>
   <string name="bd_command_change_dialog_title">Niektóre polecenia zostały zaktualizowane</string>
-  <string name="bd_command_change_dialog_message">W tej wersji SandFly zaktualizowano te polecenia do obsługi monitora brajlowskiego:\n\n• Poprzedni element: naciśnij punkty 1, 7\n\n• Następny element: naciśnij punkty 4, 8\n\n• Poprzedni element sterowania czytaniem: naciśnij punkty 2, 3, 7, 8\n\n• Następny element sterowania czytaniem: naciśnij punkty 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">Brajl skrótowy</string>
   <string name="bd_preference_braille_uncontracted">Brajl integralny</string>
   <string name="bd_braille_grade_tips">Aby szybko przełączać się między brajlem skrótowym i integralnym na monitorze brajlowskim, naciśnij spację oraz punkty 1, 2, 4 i 5.\n\nTo polecenie działa w przypadku języków umożliwiających stosowanie obydwu trybów.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Pokaż wiadomości z urządzenia</string>
   <string name="bd_preference_popup_announcement_summary">Pokaż na monitorze brajlowskim wiadomości z urządzenia, w tym powiadomienia o połączeniach i z aplikacji</string>
   <string name="bd_preference_popup_announcement_history_title">Zapisz wiadomości na urządzeniu</string>
-  <string name="bd_preference_popup_announcement_history_summary">Naciśnij spację i punkty 1, 3, 4, 5, 7, 8, żeby otrzymać listę ostatnich połączeń, powiadomień z aplikacji i inne informacje</string>
+  <string name="bd_preference_popup_announcement_history_summary">Naciśnij spację i punkty 1, 3, 4, 5, 6, żeby otrzymać listę ostatnich połączeń, powiadomień z aplikacji i inne informacje</string>
   <string name="bd_preference_caption_title">Pokaż napisy na monitorze brajlowskim</string>
   <string name="bd_preference_caption_summary">Do filmów i innych multimediów</string>
   <string name="bd_bt_connection_with_device_failed_message">Nie można połączyć się z urządzeniem %s. Spróbuj ponownie.</string>

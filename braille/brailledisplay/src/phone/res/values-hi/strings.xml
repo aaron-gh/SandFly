@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">\'ब्राउज़ करें\' मोड का इस्तेमाल करने के लिए, आपको डिफ़ॉल्ट कीमैप से बेहतर कीमैप पर स्विच करना होगा. इस बदलाव से, ब्रेल डिसप्ले के कुछ निर्देश अपडेट हो जाएंगे</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">सेटिंग</string>
   <string name="bd_command_change_dialog_title">कुछ निर्देश अपडेट किए गए हैं</string>
-  <string name="bd_command_change_dialog_message">SandFly के इस वर्शन में, ब्रेल डिसप्ले के इन निर्देशों को अपडेट किया गया है:\n\n• पिछला आइटम: बिंदु 1, 7 दबाएं\n\n• अगला आइटम: बिंदु 4, 8 दबाएं\n\n• पिछला टेक्स्ट पढ़ने से जुड़ा कंट्रोल: बिंदु 2, 3, 7, 8 दबाएं\n\n• अगला टेक्स्ट पढ़ने से जुड़ा कंट्रोल: बिंदु 5, 6, 7, 8 दबाएं</string>
   <string name="bd_preference_braille_contracted">कॉन्ट्रैक्टेड ब्रेल</string>
   <string name="bd_preference_braille_uncontracted">अनकॉन्ट्रैक्टेड ब्रेल</string>
   <string name="bd_braille_grade_tips">ब्रेल डिसप्ले की मदद से कॉन्ट्रैक्टेड और अनकॉन्ट्रैक्टेड ब्रेल के बीच स्विच करने के लिए, स्पेस के साथ बिंदु 1, 2, 4, और 5 दबाएं.\n\nयह निर्देश तब काम करता है, जब दोनों ब्रेल ग्रेड के लिए एक भाषा इस्तेमाल की जा रही हो.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">डिवाइस में मिले मैसेज दिखाएं</string>
   <string name="bd_preference_popup_announcement_summary">ब्रेल डिसप्ले पर, डिवाइस में मिले मैसेज दिखाएं, जैसे कि ऐप्लिकेशन की सूचनाएं और इनकमिंग कॉल</string>
   <string name="bd_preference_popup_announcement_history_title">डिवाइस में मिले मैसेज सेव करें</string>
-  <string name="bd_preference_popup_announcement_history_summary">हाल ही में आए या किए गए कॉल, ऐप्लिकेशन की सूचनाओं वगैरह की सूची देखने के लिए, Space + बिंदु 1, 3, 4, 5, 7, और 8 दबाएं</string>
+  <string name="bd_preference_popup_announcement_history_summary">हाल ही में आए या किए गए कॉल, ऐप्लिकेशन की सूचनाओं वगैरह की सूची देखने के लिए, Space + बिंदु 1, 3, 4, 5, और 6 दबाएं</string>
   <string name="bd_preference_caption_title">ब्रेल डिसप्ले पर कैप्शन दिखाएं</string>
   <string name="bd_preference_caption_summary">वीडियो और अन्य मीडिया के लिए</string>
   <string name="bd_bt_connection_with_device_failed_message">%s से कनेक्ट नहीं किया जा सका. फिर से कोशिश करें.</string>

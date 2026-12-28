@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">ಬ್ರೌಸ್ ಮೋಡ್ ಅನ್ನು ಬಳಸಲು, ನೀವು ಡೀಫಾಲ್ಟ್ ಕೀಮ್ಯಾಪ್‌ನಿಂದ ವರ್ಧಿತ ಕೀಮ್ಯಾಪ್‌ಗೆ ಬದಲಾಯಿಸಬೇಕಾಗುತ್ತದೆ. ಈ ಬದಲಾವಣೆಯು ನಿಮ್ಮ ಕೆಲವು ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಕಮಾಂಡ್‌ಗಳನ್ನು ಅಪ್‌ಡೇಟ್‌ ಮಾಡುತ್ತದೆ</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
   <string name="bd_command_change_dialog_title">ಕೆಲವು ಕಮಾಂಡ್‌ಗಳನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಲಾಗಿದೆ</string>
-  <string name="bd_command_change_dialog_message">SandFly ನ ಈ ಆವೃತ್ತಿಯಲ್ಲಿ ಈ ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಕಮಾಂಡ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಲಾಗಿದೆ:\n\n• ಹಿಂದಿನ ಐಟಂ: ಡಾಟ್ 1, 7 ಒತ್ತಿ\n\n• ಮುಂದಿನ ಐಟಂ: ಡಾಟ್ 4, 8 ಒತ್ತಿ\n\n• ಹಿಂದಿನ ಓದುವಿಕೆಯ ನಿಯಂತ್ರಣ: ಡಾಟ್ 2, 3, 7, 8 ಒತ್ತಿ\n\n• ಮುಂದಿನ ಓದುವಿಕೆಯ ನಿಯಂತ್ರಣ: ಡಾಟ್ 5, 6, 7, 8 ಒತ್ತಿ</string>
   <string name="bd_preference_braille_contracted">ಸಂಕ್ಷೇಪಿಸಿದ ಬ್ರೈಲ್</string>
   <string name="bd_preference_braille_uncontracted">ಸಂಕ್ಷೇಪಿಸಿರದ ಬ್ರೈಲ್</string>
   <string name="bd_braille_grade_tips">ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇಯನ್ನು ಬಳಸಿಕೊಂಡು ಸಂಕ್ಷೇಪಿಸಿದ ಮತ್ತು ಸಂಕ್ಷೇಪಿಸಿರದ ಬ್ರೈಲ್‌ಗಳ ನಡುವೆ ತ್ವರಿತವಾಗಿ ಬದಲಾಯಿಸಲು, ಸ್ಪೇಸ್ ಮತ್ತು 1, 2, 4, 5 ಡಾಟ್‌ಗಳನ್ನು ಒತ್ತಿರಿ.\n\nನೀವು ಎರಡೂ ಬ್ರೈಲ್ ಗ್ರೇಡ್‌ಗಳಲ್ಲಿ ಭಾಷೆಯನ್ನು ಬಳಸುತ್ತಿದ್ದರೆ ಈ ಕಮಾಂಡ್ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">ಸಾಧನ ಸಂದೇಶಗಳನ್ನು ತೋರಿಸಿ</string>
   <string name="bd_preference_popup_announcement_summary">ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇಯಲ್ಲಿ ಆ್ಯಪ್ ನೋಟಿಫಿಕೇಶನ್‌ಗಳು ಮತ್ತು ಒಳಬರುವ ಕರೆಗಳಂತಹ ಸಾಧನ ಸಂದೇಶಗಳನ್ನು ತೋರಿಸಿ</string>
   <string name="bd_preference_popup_announcement_history_title">ಸಾಧನದ ಸಂದೇಶಗಳನ್ನು ಸೇವ್ ಮಾಡಿ</string>
-  <string name="bd_preference_popup_announcement_history_summary">ಇತ್ತೀಚಿನ ಕರೆಗಳು, ಆ್ಯಪ್ ನೋಟಿಫಿಕೇಶನ್‌ಗಳು ಮತ್ತು ಇನ್ನೂ ಹೆಚ್ಚಿನವುಗಳ ಪಟ್ಟಿಯನ್ನು ಪಡೆಯಲು ಸ್ಪೇಸ್ ಮತ್ತು 1, 3, 4, 5, 7, 8 ಡಾಟ್‌ಗಳನ್ನು ಒತ್ತಿರಿ</string>
+  <string name="bd_preference_popup_announcement_history_summary">ಇತ್ತೀಚಿನ ಕರೆಗಳು, ಆ್ಯಪ್ ನೋಟಿಫಿಕೇಶನ್‌ಗಳು ಮತ್ತು ಇನ್ನೂ ಹೆಚ್ಚಿನವುಗಳ ಪಟ್ಟಿಯನ್ನು ಪಡೆಯಲು ಸ್ಪೇಸ್ ಮತ್ತು 1, 3, 4, 5, 6 ಡಾಟ್‌ಗಳನ್ನು ಒತ್ತಿರಿ</string>
   <string name="bd_preference_caption_title">ಬ್ರೈಲ್‌ ಡಿಸ್‌ಪ್ಲೇ ಮೇಲಿರುವ ಕ್ಯಾಪ್ಶನ್‌ಗಳನ್ನು ತೋರಿಸಿ</string>
   <string name="bd_preference_caption_summary">ವೀಡಿಯೊಗಳು ಮತ್ತು ಇತರ ಮಾಧ್ಯಮಕ್ಕಾಗಿ</string>
   <string name="bd_bt_connection_with_device_failed_message">%s ಗೆ ಕನೆಕ್ಟ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ಪುನಃ ಪ್ರಯತ್ನಿಸಿ.</string>

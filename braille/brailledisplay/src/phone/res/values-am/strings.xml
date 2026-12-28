@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">የአሰሳ ሁነታን ለመጠቀም ከነባሪው የቁልፍ ካርታ ወደ የተሻሻለው የቁልፍ ካርታ መቀየር ያስፈልግዎታል። ይህ ለውጥ አንዳንድ የብሬይል ማሳያ ትዕዛዞችዎን ያዘምናል</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">ቅንብሮች</string>
   <string name="bd_command_change_dialog_title">አንዳንድ ትዕዛዞች ተዘምነዋል</string>
-  <string name="bd_command_change_dialog_message">እነዚህ የብሬይል ማሳያ ትዕዛዞች በዚህ የSandFly ሥሪት ውስጥ ተዘምነዋል፦\n\n• ቀዳሚ ንጥል፦ ነጥቦች 1፣ 7ን ይጫኑ\n\n• ቀጣይ ንጥል፦ ነጥቦች 4፣ 8ን ይጫኑ\n\n• ቀዳሚ የንባብ መቆጣጠሪያ፦ ነጥቦች 2፣ 3፣ 7፣ 8ን ይጫኑ\n\n• ቀጣይ የንባብ መቆጣጠሪያ፦ ነጥቦች 5፣ 6፣ 7፣ 8ን ይጫኑ</string>
   <string name="bd_preference_braille_contracted">ውል ያለው ብሬይል</string>
   <string name="bd_preference_braille_uncontracted">ውል የሌለው ብሬይል</string>
   <string name="bd_braille_grade_tips">የብሬይል ማሳያን በመጠቀም ውል ባለው እና ውል በሌለው መካከል በፍጥነት ለመቀያየር ክፍተትን እና 1፣ 2፣ 4፣ 5 ነጥቦችን ይጫኑ።\n\nይህ ትዕዛዝ ሁለቱም የብሬይል ደረጃዎች ያሉት ቋንቋ የሚጠቀሙ ከሆነ ይህ ትዕዛዝ ይሰራል።</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">የመሣሪያ መልዕክቶች አሳይ</string>
   <string name="bd_preference_popup_announcement_summary">የብሬይል ማሳያው ላይ እንደ የመተግበሪያ ማሳወቂያዎች እና ገቢ ጥሪዎች ያሉ የመሣሪያ መልዕክቶችን አሳይ</string>
   <string name="bd_preference_popup_announcement_history_title">የመሣሪያ መልዕክቶችን አስቀምጥ</string>
-  <string name="bd_preference_popup_announcement_history_summary">የቅርብ ጊዜ ጥሪዎች፣ የመተግበሪያ ማሳወቂያዎች እና ሌሎችንም ለማግኘት ክፍተት እና ነጥቦች 1፣ 3፣ 4፣ 5፣ 7፣ 8ን ይጫኑ</string>
+  <string name="bd_preference_popup_announcement_history_summary">የቅርብ ጊዜ ጥሪዎች፣ የመተግበሪያ ማሳወቂያዎች እና ሌሎችንም ለማግኘት ክፍተት እና ነጥቦች 1፣ 3፣ 4፣ 5፣ 6ን ይጫኑ</string>
   <string name="bd_preference_caption_title">የብሬይል ማሳያ ላይ መግለጫ ጽሑፎችን አሳይ</string>
   <string name="bd_preference_caption_summary">ለቪድዮዎች እና ሌላ ሚዲያ</string>
   <string name="bd_bt_connection_with_device_failed_message">ከ%s ጋር መገናኘት አልተቻለም። እንደገና ይሞክሩ።</string>

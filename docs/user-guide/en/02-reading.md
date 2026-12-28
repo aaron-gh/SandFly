@@ -374,7 +374,7 @@ Only these keys without Ctrl, Alt or the SandFly key are taken; keyboard shortcu
 - Next line and previous line: into the current part, or back out.
 - Top and bottom: the first or last part on the same level.
 - Activate (dot 8 by default): what double-tap does.
-- Long press (Space with dot 8 by default): where the part is.
+- Long press (Space with dots 3 5 6 by default): where the part is.
 - A routing key: moves to the part of the equation under it.
 - Back: ends the explorer.
 

@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Кароо режимин колдонуу үчүн баскычтардын демейки айкалыш конфигурациясынан жакшыртылган конфигурацияга өтүшүңүщз керек болот. Ушуну менен брайль дисплейинин айрым буйруктары жаңырат</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Параметрлер</string>
   <string name="bd_command_change_dialog_title">Айрым буйруктар жаңыртылды</string>
-  <string name="bd_command_change_dialog_message">SandFly\'тин ушул версиясында брайль дисплейинин буйруктары жаңыртылды:\n\n• Мурунку нерсе: 1, 7 чекиттерин басыңыз\n\n• Кийинки нерсе: 4, 8 чекиттерин басыңыз\n\n• Окууну башкаруучу мурунку элемент: 2, 3, 7, 8 чекиттерин басыңыз\n\n• Окууну башкаруучу кийинки элемент: 5, 6, 7, 8 чекиттерин басыңыз</string>
   <string name="bd_preference_braille_contracted">Стенограммалык брайль</string>
   <string name="bd_preference_braille_uncontracted">Стенограммалык эмес брайль</string>
   <string name="bd_braille_grade_tips">Брайль баскычтобу же дисплей менен кыскартылган режимден кыскартылбаган режимге которулуу үчүн боштукту жана 1, 2, 4, 5 чекиттерин басыңыз.\n\nБул буйрук тилди эки брайль арибинде колдонгонуңузда иштейт.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Түзмөктөгү билдирүүлөрдү көрсөтүү</string>
   <string name="bd_preference_popup_announcement_summary">Түзмөктөгү колдонмонун билдирмелери жана кирүүчү чалуулар сыяктуу билдирүүлөрдү брайль дисплейинде көрсөтүү</string>
   <string name="bd_preference_popup_announcement_history_title">Түзмөктөгү билдирмелерди сактоо</string>
-  <string name="bd_preference_popup_announcement_history_summary">Акыркы чалуулардын тизмесин, колдонмонун билдирмелерин жана башкаларды алуу үчүн боштукту жана 1, 3, 4, 5, 7, 8 чекиттерин басыңыз</string>
+  <string name="bd_preference_popup_announcement_history_summary">Акыркы чалуулардын тизмесин, колдонмонун билдирмелерин жана башкаларды алуу үчүн боштукту жана 1, 3, 4, 5, 6 чекиттерин басыңыз</string>
   <string name="bd_preference_caption_title">Коштомо жазууларды брайль дисплейинде көрсөтүү</string>
   <string name="bd_preference_caption_summary">Видеолор жана башка медиа үчүн</string>
   <string name="bd_bt_connection_with_device_failed_message">%s түзмөгүнө туташпай койду. Кайра аракет кылыңыз.</string>

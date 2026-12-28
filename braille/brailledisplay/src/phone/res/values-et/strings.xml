@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Sirvimisrežiimi kasutamiseks peate vaikeklahvitabelilt lülituma täiustatud klahvitabelile. See muudatus värskendab mõnda teie Braille ekraani käsku.</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Seaded</string>
   <string name="bd_command_change_dialog_title">Mõnda käsku on värskendatud</string>
-  <string name="bd_command_change_dialog_message">Selles SandFlyi versioonis värskendati järgmisi Braille ekraani käske.\n\n• Eelmine üksus: vajutage punkte 1, 7\n\n• Järgmine üksus: vajutage punkte 4, 8\n\n• Eelmine lugemise juhtelement: vajutage punkte 2, 3, 7, 8\n\n• Järgmine lugemise juhtelement: vajutage punkte 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">Lühendatud Braille</string>
   <string name="bd_preference_braille_uncontracted">Lühendamata Braille</string>
   <string name="bd_braille_grade_tips">Braille ekraani abil kiiresti lühendatud ja lühendamata Braille vahel vahetamiseks vajutage tühikut ning punkte 1, 2, 4 ja 5.\n\nSee käsk töötab, kui kasutate mõlema Braille klassiga keelt.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Seadme sõnumite kuvamine</string>
   <string name="bd_preference_popup_announcement_summary">Seadme sõnumite, nt rakenduse märguannete ja sissetulevate kõnede kuvamine Braille ekraanil</string>
   <string name="bd_preference_popup_announcement_history_title">Seadme sõnumite salvestamine</string>
-  <string name="bd_preference_popup_announcement_history_summary">Hiljutiste kõnede loendi, rakenduse märguannete ja muu vaatamiseks vajutage tühikut ning punkte 1, 3, 4, 5, 7, 8.</string>
+  <string name="bd_preference_popup_announcement_history_summary">Hiljutiste kõnede loendi, rakenduse märguannete ja muu vaatamiseks vajutage tühikut ning punkte 1, 3, 4, 5, 6.</string>
   <string name="bd_preference_caption_title">Subtiitrite kuvamine Braille ekraanil</string>
   <string name="bd_preference_caption_summary">Videote ja muu meedia puhul</string>
   <string name="bd_bt_connection_with_device_failed_message">Seadmega %s ei õnnestu ühendada. Proovige uuesti.</string>

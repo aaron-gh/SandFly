@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">બ્રાઉઝ મોડનો ઉપયોગ કરવા માટે, તમારે ડિફૉલ્ટ કીમૅપ પરથી બહેતર બનાવેલા કીમૅપ પર સ્વિચ કરવું જરૂરી રહેશે. આ ફેરફારથી બ્રેઇલ ડિસ્પ્લેના તમારા અમુક આદેશો અપડેટ થશે</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">સેટિંગ</string>
   <string name="bd_command_change_dialog_title">કેટલાક આદેશો અપડેટ કરવામાં આવ્યા છે</string>
-  <string name="bd_command_change_dialog_message">SandFlyના આ વર્ઝનમાં બ્રેઇલ ડિસ્પ્લેના આદેશો અપડેટ કરવામાં આવ્યા હતા:\n\n• પહેલાંની આઇટમ: ડૉટ 1, 7 દબાવો\n\n• આગલી આઇટમ: ડૉટ 4, 8 દબાવો\n\n• વાંચનનું પાછલું નિયંત્રણ: ડૉટ 2, 3, 7, 8 દબાવો\n\n• વાંચનનું આગલું નિયંત્રણ: ડૉટ 5, 6, 7, 8 દબાવો</string>
   <string name="bd_preference_braille_contracted">કોન્ટ્રાક્ટેડ બ્રેઇલ</string>
   <string name="bd_preference_braille_uncontracted">અનકોન્ટ્રાક્ટેડ બ્રેઇલ</string>
   <string name="bd_braille_grade_tips">બ્રેઇલ ડિસ્પ્લેનો ઉપયોગ કરીને કોન્ટ્રાક્ટેડ અને અનકોન્ટ્રાક્ટેડ વચ્ચે ઝડપથી સ્વિચ કરવા માટે, સ્પેસબાર અને ડૉટ 1, 2, 4, 5 દબાવો.\n\nજો તમે બન્ને બ્રેઇલ ગ્રેડ સાથેની ભાષાનો ઉપયોગ કરો છો, તો આ આદેશ કામ કરે છે.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">ડિવાઇસ મેસેજ બતાવો</string>
   <string name="bd_preference_popup_announcement_summary">બ્રેઇલ ડિસ્પ્લે પર ડિવાઇસ મેસેજ બતાવો, જેમ કે ઍપ નોટિફિકેશન અને ઇનકમિંગ કૉલ</string>
   <string name="bd_preference_popup_announcement_history_title">ડિવાઇસ મેસેજ સાચવો</string>
-  <string name="bd_preference_popup_announcement_history_summary">તાજેતરના કૉલ અને ઍપ નોટિફિકેશન જેવા બીજા ઘણાની કોઈ સૂચિ મેળવવા માટે, સ્પેસબાર અને ડૉટ 1, 3, 4, 5, 7, 8 દબાવો</string>
+  <string name="bd_preference_popup_announcement_history_summary">તાજેતરના કૉલ અને ઍપ નોટિફિકેશન જેવા બીજા ઘણાની કોઈ સૂચિ મેળવવા માટે, સ્પેસબાર અને ડૉટ 1, 3, 4, 5, 6 દબાવો</string>
   <string name="bd_preference_caption_title">બ્રેઇલ ડિસ્પ્લે પર કૅપ્શન બતાવો</string>
   <string name="bd_preference_caption_summary">વીડિયો અને અન્ય મીડિયા માટે</string>
   <string name="bd_bt_connection_with_device_failed_message">%s સાથે કનેક્ટ કરી શકાતું નથી. ફરી પ્રયાસ કરો.</string>

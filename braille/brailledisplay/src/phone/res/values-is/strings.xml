@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Til að nota flettiham þarftu að skipta úr sjálfgefna flýtilyklakortinu yfir í aukna flýtilyklakortið. Þessi breyting mun uppfæra einhverjar skipanir blindraletursskjásins þíns</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Stillingar</string>
   <string name="bd_command_change_dialog_title">Sumar skipanir hafa verið uppfærðar</string>
-  <string name="bd_command_change_dialog_message">Þessar skipanir fyrir blindraletursskjá voru uppfærðar í þessari útgáfu af SandFly:\n\n• Fyrra atriði: Ýttu á punkta 1, 7\n\n• Næsta atriði: Ýttu á punkta 4, 8\n\n• Fyrri lesstýring: Ýttu á punkta 2, 3, 7, 8\n\n• Næsta lesstýring: Ýttu á punkta 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">Stytt blindraletur</string>
   <string name="bd_preference_braille_uncontracted">Óstytt blindraletur</string>
   <string name="bd_braille_grade_tips">Ýttu á bilslána og punkta 1, 2, 4 og 5 til að skipta hratt á milli þess að nota stytt og óstytt blindraletur á blindraletursskjá.\n\nÞessi skipun virkar ef nú notar tungumál með báðum útgáfum blindraleturs.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Sýna tækjaskilaboð</string>
   <string name="bd_preference_popup_announcement_summary">Sýna tækjaskilaboð eins og forritatilkynningar og móttekin símtöl á blindraletursskjánum</string>
   <string name="bd_preference_popup_announcement_history_title">Vista tækjaskilaboð</string>
-  <string name="bd_preference_popup_announcement_history_summary">Ýttu á bil og punkta 1, 3, 4, 5, 7, 8 til að fá lista yfir nýleg símtöl, forritatilkynningar og fleira</string>
+  <string name="bd_preference_popup_announcement_history_summary">Ýttu á bil og punkta 1, 3, 4, 5, 6 til að fá lista yfir nýleg símtöl, forritatilkynningar og fleira</string>
   <string name="bd_preference_caption_title">Sýna skjátexta á blindraletursskjá</string>
   <string name="bd_preference_caption_summary">Fyrir vídeó og aðra miðla</string>
   <string name="bd_bt_connection_with_device_failed_message">Ekki er hægt að tengjast %s. Reyndu aftur.</string>

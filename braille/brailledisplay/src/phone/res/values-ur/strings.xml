@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">براؤز وضع استعمال کرنے کیلئے، آپ کو ڈیفالٹ کی میپ سے بہتر کردہ کی میپ پر سوئچ کرنا ہوگا۔ اس تبدیلی سے آپ کی کچھ بریل ڈسپلے کی کمانڈز اپ ڈیٹ ہو جائیں گی</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">ترتیبات</string>
   <string name="bd_command_change_dialog_title">کچھ کمانڈز کو اپ ڈیٹ کر دیا گیا ہے</string>
-  <string name="bd_command_change_dialog_message">‏بریل ڈسپلے کے ان کمانڈز کو SandFly کے اس ورژن میں اپ ڈیٹ کیا گیا ہے:\n\n• پچھلا آئٹم: ڈاٹس 1، 7 دبائیں\n\n• اگلا آئٹم: ڈاٹس 4، 8 دبائیں\n\n• پچھلا ریڈنگ کنٹرول: ڈاٹس 2، 3، 7، 8 دبائیں\n\n• اگلا ریڈنگ کنٹرول: ڈاٹس 5، 6، 7، 8 دبائیں</string>
   <string name="bd_preference_braille_contracted">معاہدہ کردہ بریل</string>
   <string name="bd_preference_braille_uncontracted">غیر مخفف بریل</string>
   <string name="bd_braille_grade_tips">‏بریل ڈسپلے کا استعمال کرتے ہوئے کنٹریکٹ شدہ اور غیر کنٹریکٹ شدہ کے درمیان فوری طور پر سوئچ کرنے کے لیے، اسپیس اور ڈاٹ 1‎, 2, 4, 5 کو دبائیں۔\n\nیہ کمانڈ تب کام کرتی ہے جب آپ دونوں بریل گریڈز والی زبان استعمال کر رہے ہیں۔</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">آلہ کے پیغامات دکھائیں</string>
   <string name="bd_preference_popup_announcement_summary">بریل ڈسپلے پر آلہ کے پیغامات، جیسے کہ ایپ کی اطلاعات اور اِن کمنگ کالز دکھائیں</string>
   <string name="bd_preference_popup_announcement_history_title">آلہ کے پیغامات محفوظ کریں</string>
-  <string name="bd_preference_popup_announcement_history_summary">‏حالیہ کالز، ایپ کی اطلاعات اور مزید کی فہرست حاصل کرنے کے لیے اسپیس اور نقطے ‎1, 3, 4, 5, 7, 8 دبائیں</string>
+  <string name="bd_preference_popup_announcement_history_summary">‏حالیہ کالز، ایپ کی اطلاعات اور مزید کی فہرست حاصل کرنے کے لیے اسپیس اور نقطے ‎1, 3, 4, 5, 6 دبائیں</string>
   <string name="bd_preference_caption_title">بریل ڈسپلے پر کیپشنز دکھائیں</string>
   <string name="bd_preference_caption_summary">ویڈیوز اور دیگر میڈیا کے لیے</string>
   <string name="bd_bt_connection_with_device_failed_message">%s سے منسلک نہیں کیا جا سکا۔ دوبارہ کوشش کریں۔</string>

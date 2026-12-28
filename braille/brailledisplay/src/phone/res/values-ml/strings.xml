@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">ബ്രൗസ് മോഡ് ഉപയോഗിക്കാൻ, നിങ്ങൾ ഡിഫോൾട്ട് കീമാപ്പിൽ നിന്ന് മെച്ചപ്പെടുത്തിയ കീമാപ്പിലേക്ക് മാറേണ്ടതുണ്ട്. ഈ മാറ്റം നിങ്ങളുടെ ചില ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ കമാൻഡുകൾ അപ്ഡേറ്റ് ചെയ്യും</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">ക്രമീകരണം</string>
   <string name="bd_command_change_dialog_title">ചില കമാൻഡുകൾ അപ്‌ഡേറ്റ് ചെയ്തു</string>
-  <string name="bd_command_change_dialog_message">SandFly-ന്റെ ഈ പതിപ്പിൽ ഈ ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ കമാൻഡുകൾ അപ്‌ഡേറ്റ് ചെയ്‌തു:\n\n• മുമ്പത്തെ ഇനം: 1, 7 ഡോട്ടുകൾ അമർത്തൂ\n\n• അടുത്ത ഇനം: 4, 8 ഡോട്ടുകൾ അമർത്തൂ\n\n• മുമ്പത്തെ വായനാ നിയന്ത്രണം: 2, 3, 7, 8 ഡോട്ടുകൾ അമർത്തൂ\n\n• അടുത്ത വായനാ നിയന്ത്രണം: 5, 6, 7, 8 ഡോട്ടുകൾ അമർത്തൂ</string>
   <string name="bd_preference_braille_contracted">കോൺ‌ട്രാക്‌റ്റഡ് ബ്രെയ്‌ലി</string>
   <string name="bd_preference_braille_uncontracted">അൺകോൺട്രാക്‌റ്റഡ് ബ്രെയ്‌ലി</string>
   <string name="bd_braille_grade_tips">ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ ഉപയോഗിച്ച് കോൺട്രാക്‌റ്റഡ്, അൺകോൺട്രാക്‌റ്റഡ് ബ്രെയ്‌ലികൾ തമ്മിൽ പെട്ടെന്ന് മാറുന്നതിന് സ്‌പെയ്‌സും 1, 2, 4, 5 ഡോട്ടുകളും അമർത്തുക.\n\nരണ്ട് ബ്രെയ്‌ലി ഗ്രേഡുകളുമുള്ള ഭാഷയാണ് നിങ്ങൾ ഉപയോഗിക്കുന്നതെങ്കിൽ, ഈ കമാൻഡ് പ്രവർത്തിക്കും.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">ഉപകരണ സന്ദേശങ്ങൾ കാണിക്കുക</string>
   <string name="bd_preference_popup_announcement_summary">ആപ്പ് അറിയിപ്പുകൾ, ഇൻകമിംഗ് കോളുകൾ എന്നിവ പോലുള്ള ഉപകരണ സന്ദേശങ്ങൾ ബ്രെയ്‌ലി ഡിസ്‌പ്ലേയിൽ കാണിക്കുക</string>
   <string name="bd_preference_popup_announcement_history_title">ഉപകരണ സന്ദേശങ്ങൾ സംരക്ഷിക്കുക</string>
-  <string name="bd_preference_popup_announcement_history_summary">സമീപകാല കോളുകളുടെയും ആപ്പ് അറിയിപ്പുകളുടെയും മറ്റും ലിസ്‌റ്റ് നേടാൻ സ്‌പെയ്‌സും 1, 3, 4, 5, 7, 8 എന്ന ഡോട്ടുകളും അമർത്തുക</string>
+  <string name="bd_preference_popup_announcement_history_summary">സമീപകാല കോളുകളുടെയും ആപ്പ് അറിയിപ്പുകളുടെയും മറ്റും ലിസ്‌റ്റ് നേടാൻ സ്‌പെയ്‌സും 1, 3, 4, 5, 6 എന്ന ഡോട്ടുകളും അമർത്തുക</string>
   <string name="bd_preference_caption_title">ബ്രെയ്‌ലി ഡിസ്‌പ്ലേയിൽ സബ്‌ടൈറ്റിലുകൾ കാണിക്കുക</string>
   <string name="bd_preference_caption_summary">വീഡിയോകൾക്കും മറ്റ് മീഡിയയ്ക്കും</string>
   <string name="bd_bt_connection_with_device_failed_message">%s എന്ന ഉപകരണത്തിലേക്ക് കണക്‌റ്റ് ചെയ്യാനാകുന്നില്ല. വീണ്ടും ശ്രമിക്കുക.</string>

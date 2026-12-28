@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Wenn du den Browsemodus verwenden möchtest, musst du von der Standardtastaturbelegung zur erweiterten Tastaturbelegung wechseln. Durch diese Änderung werden einige Braillezeilenbefehle aktualisiert.</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Einstellungen</string>
   <string name="bd_command_change_dialog_title">Einige Befehle wurden aktualisiert</string>
-  <string name="bd_command_change_dialog_message">Folgende Befehle für die Braillezeile wurden in dieser Version von SandFly aktualisiert:\n\n• Vorheriges Element: Punkte 1 und 7 drücken\n\n• Nächstes Element: Punkte 4 und 8 drücken\n\n• Vorherige Vorleseoption: Punkte 2, 3, 7 und 8 drücken\n\n• Nächste Vorleseoption: Punkte 5, 6, 7 und 8 drücken</string>
   <string name="bd_preference_braille_contracted">Braille-Kurzschrift</string>
   <string name="bd_preference_braille_uncontracted">Braille-Basisschrift</string>
   <string name="bd_braille_grade_tips">Um auf einer Braillezeile schnell zwischen Braille-Kurzschrift und Braille-Basisschrift zu wechseln, drücke die Leertaste und die Punkte 1, 2, 4 und 5.\n\nDieser Befehl funktioniert, wenn du eine Sprache mit beiden Kürzungsgraden verwendest.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Gerätenachrichten anzeigen</string>
   <string name="bd_preference_popup_announcement_summary">Gerätenachrichten werden auf der Braillezeile dargestellt, etwa App-Benachrichtigungen und Benachrichtigungen über eingehende Anrufe</string>
   <string name="bd_preference_popup_announcement_history_title">Gerätenachrichten speichern</string>
-  <string name="bd_preference_popup_announcement_history_summary">Drücke die Leertaste und die Punkte 1, 3, 4, 5, 7 und 8, um eine Liste der letzten Anrufe, App-Benachrichtigungen und mehr aufzurufen</string>
+  <string name="bd_preference_popup_announcement_history_summary">Drücke die Leertaste und die Punkte 1, 3, 4, 5 und 6, um eine Liste der letzten Anrufe, App-Benachrichtigungen und mehr aufzurufen</string>
   <string name="bd_preference_caption_title">Untertitel auf der Braillezeile darstellen</string>
   <string name="bd_preference_caption_summary">Für Videos und andere Medien</string>
   <string name="bd_bt_connection_with_device_failed_message">Verbindung mit %s nicht möglich. Versuche es noch einmal.</string>

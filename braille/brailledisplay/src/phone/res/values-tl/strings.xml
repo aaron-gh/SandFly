@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Para gamitin ang browse mode, kailangan mong lumipat sa pinahusay na keymap mula sa default na keymap. Maa-update ng pagbabagong ito ang ilan sa iyong mga command sa braille display</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Mga Setting</string>
   <string name="bd_command_change_dialog_title">May ilang command na na-update</string>
-  <string name="bd_command_change_dialog_message">Na-update ang mga command sa braille display na ito sa bersyong ito ng SandFly:\n\n• Nakaraang item: Pindutin ang dot 1, 7\n\n• Susunod na item: Pindutin ang dot 4, 8\n\n• Nakaraang kontrol sa pagbabasa: Pindutin ang dot 2, 3, 7, 8\n\n• Susunod na kontrol sa pagbabasa: Pindutin ang dot 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">Contracted na braille</string>
   <string name="bd_preference_braille_uncontracted">Uncontracted na braille</string>
   <string name="bd_braille_grade_tips">Para mabilis na magpalipat-lipat sa naka-contrat at hindi naka-contract gamit ang braille display, pindutin ang space at dot 1, 2, 4, at 5.\n\nGumagana ang command na ito kung gumagamit ka ng wikang mayroon ng parehong grade ng braille.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Ipakita ang mga mensahe ng device</string>
   <string name="bd_preference_popup_announcement_summary">Ipakita ang mga mensahe ng device, tulad ng mga notification ng app at incoming na tawag, sa braille display</string>
   <string name="bd_preference_popup_announcement_history_title">I-save ang mga mensahe ng device</string>
-  <string name="bd_preference_popup_announcement_history_summary">Pindutin ang space at dot 1, 3, 4, 5, 7, 8 para makakuha ng listahan ng mga kamakailang tawag, notification ng app, at higit pa</string>
+  <string name="bd_preference_popup_announcement_history_summary">Pindutin ang space at dot 1, 3, 4, 5, 6 para makakuha ng listahan ng mga kamakailang tawag, notification ng app, at higit pa</string>
   <string name="bd_preference_caption_title">Ipakita ang mga caption sa braille display</string>
   <string name="bd_preference_caption_summary">Para sa mga video at iba pang media</string>
   <string name="bd_bt_connection_with_device_failed_message">Hindi makakonekta sa %s. Subukan ulit.</string>

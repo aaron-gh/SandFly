@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Үзэх горимыг ашиглахын тулд та өгөгдмөл гарын зургаас сайжруулсан гарын зураг руу сэлгэх хэрэгтэй. Энэ өөрчлөлт таны брайл дэлгэцийн зарим тушаалыг шинэчилнэ</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Тохиргоо</string>
   <string name="bd_command_change_dialog_title">Зарим тушаалыг шинэчилсэн байна</string>
-  <string name="bd_command_change_dialog_message">Брайл дэлгэцийн эдгээр тушаалыг SandFly-н энэ хувилбарт шинэчилсэн:\n\n• Өмнөх зүйл: 1, 7-р цэгийг дарна уу\n\n• Дараагийн зүйл: 4, 8-р цэгийг дарна уу\n\n• Өмнөх уншилтын хяналт: 2, 3, 7, 8-р цэгийг дарна уу\n\n• Дараагийн уншилтын хяналт: 5, 6, 7, 8-р цэгийг дарна уу</string>
   <string name="bd_preference_braille_contracted">Бичиглэлтэй брайл</string>
   <string name="bd_preference_braille_uncontracted">Бичиглэлгүй брайл</string>
   <string name="bd_braille_grade_tips">Брайл дэлгэц ашиглан бичиглэлтэй ба бичиглэлгүй брайл хооронд шуурхай сэлгэхийн тулд зай болон 1, 2, 4, 5-р цэгийг дарна уу.\n\nХэрэв та брайлын аль аль зэрэглэлтэй хэлийг ашиглаж байвал энэ тушаал ажиллана.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Төхөөрөмжийн мессежийг харуулах</string>
   <string name="bd_preference_popup_announcement_summary">Аппын мэдэгдэл, ирсэн дуудлага зэрэг төхөөрөмжийн мессежийг брайл дэлгэц дээр харуулах</string>
   <string name="bd_preference_popup_announcement_history_title">Төхөөрөмжийн мессежийг хадгалах</string>
-  <string name="bd_preference_popup_announcement_history_summary">Саяхны дуудлагын жагсаалт, аппын мэдэгдэл болон бусад зүйлийг авахын тулд зай авах товч, 1, 3, 4, 5, 7, 8-р цэгийг дарна уу</string>
+  <string name="bd_preference_popup_announcement_history_summary">Саяхны дуудлагын жагсаалт, аппын мэдэгдэл болон бусад зүйлийг авахын тулд зай авах товч, 1, 3, 4, 5, 6-р цэгийг дарна уу</string>
   <string name="bd_preference_caption_title">Брайл дэлгэц дээр тайлбар харуулах</string>
   <string name="bd_preference_caption_summary">Видео болон бусад медиагийн хувьд</string>
   <string name="bd_bt_connection_with_device_failed_message">%s-д холбогдох боломжгүй байна. Дахин оролдоно уу.</string>

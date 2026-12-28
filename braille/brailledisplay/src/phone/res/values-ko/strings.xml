@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">탐색 모드를 사용하려면 기본 키맵에서 향상된 키맵으로 전환해야 합니다. 이 변경사항은 일부 점자 디스플레이 명령어를 업데이트합니다.</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">설정</string>
   <string name="bd_command_change_dialog_title">일부 명령어가 업데이트되었습니다</string>
-  <string name="bd_command_change_dialog_message">이 SandFly 버전에서 다음 점자 디스플레이 명령어가 업데이트되었습니다.\n\n• 이전 항목: 점 1, 7 누르기\n\n• 다음 항목: 점 4, 8 누르기\n\n• 이전 읽기 제어 설정: 점 2, 3, 7, 8 누르기\n\n• 다음 읽기 제어 설정: 점 5, 6, 7, 8 누르기</string>
   <string name="bd_preference_braille_contracted">축약 점자</string>
   <string name="bd_preference_braille_uncontracted">정자 점자</string>
   <string name="bd_braille_grade_tips">점자 디스플레이를 사용해 축약 점자 모드 및 비축약 점자 모드를 빠르게 전환하려면 스페이스바와 점 1, 2, 4, 5를 누르세요.\n\n이 명령어는 두 가지 점자 급수를 모두 가진 언어를 사용하고 있을 때 작동합니다.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">기기 메시지 표시</string>
   <string name="bd_preference_popup_announcement_summary">앱 알림, 수신 전화와 같은 기기 메시지를 점자 디스플레이에 표시합니다.</string>
   <string name="bd_preference_popup_announcement_history_title">기기 메시지 저장</string>
-  <string name="bd_preference_popup_announcement_history_summary">스페이스바와 점 1, 3, 4, 5, 7, 8을 눌러 최근 통화, 앱 알림 등의 목록을 확인하세요.</string>
+  <string name="bd_preference_popup_announcement_history_summary">스페이스바와 점 1, 3, 4, 5, 6을 눌러 최근 통화, 앱 알림 등의 목록을 확인하세요.</string>
   <string name="bd_preference_caption_title">점자 디스플레이에 자막 표시</string>
   <string name="bd_preference_caption_summary">동영상 및 기타 미디어</string>
   <string name="bd_bt_connection_with_device_failed_message">%s에 연결할 수 없습니다. 다시 시도해 주세요.</string>

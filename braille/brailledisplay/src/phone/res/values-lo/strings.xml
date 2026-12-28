@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">ເພື່ອໃຊ້ໂໝດທ່ອງເວັບ, ທ່ານຈະຕ້ອງສະຫຼັບຈາກແຜນທີ່ປຸ່ມເລີ່ມຕົ້ນໄປເປັນແຜນທີ່ປຸ່ມທີ່ປັບປຸງໃຫ້ດີຂຶ້ນ. ການປ່ຽນແປງນີ້ຈະອັບເດດຄຳສັ່ງຂອງຈໍສະແດງຜົນຕົວອັກສອນນູນບາງຢ່າງຂອງທ່ານ</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">ການຕັ້ງຄ່າ</string>
   <string name="bd_command_change_dialog_title">ມີການອັບເດດຄຳສັ່ງບາງລາຍການ</string>
-  <string name="bd_command_change_dialog_message">ຄຳສັ່ງຈໍສະແດງຜົນຕົວອັກສອນນູນເຫຼົ່ານີ້ໄດ້ຮັບການອັບເດດໃນ SandFly ເວີຊັນນີ້:\n\n• ລາຍການຜ່ານມາ: ກົດຈຸດ 1, 7\n\n• ລາຍການຕໍ່ໄປ: ກົດຈຸດ 4, 8\n\n• ຕົວຄວບຄຸມການອ່ານກ່ອນໜ້າ: ກົດຈຸດ 2, 3, 7, 8\n\n• ຕົວຄວບຄຸມການອ່ານຕໍ່ໄປ: ກົດຈຸດ 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">ອັກສອນນູນແບບຫຍໍ້</string>
   <string name="bd_preference_braille_uncontracted">ອັກສອນນູນແບບເຕັມ</string>
   <string name="bd_braille_grade_tips">ເພື່ອສະຫຼັບໄປມາລະຫວ່າງແບບຫຍໍ້ ແລະ ແບບເຕັມຢ່າງວ່ອງໄວໂດຍໃຊ້ຈໍສະແດງຜົນຕົວອັກສອນນູນ, ໃຫ້ກົດ ຍະຫວ່າງ ແລະ ດັອດ 1, 2, 4 ແລະ 5.\n\nຄຳສັ່ງນີ້ຈະໃຊ້ໄດ້ຫາກທ່ານກຳລັງໃຊ້ພາສາທີ່ມີອັກສອນນູນທັງສອງລະດັບ.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">ສະແດງຂໍ້ຄວາມອຸປະກອນ</string>
   <string name="bd_preference_popup_announcement_summary">ສະແດງຂໍ້ຄວາມອຸປະກອນ, ເຊັ່ນ: ການແຈ້ງເຕືອນແອັບ ແລະ ສາຍໂທເຂົ້າຢູ່ຈໍສະແດງຜົນຕົວອັກສອນນູນ</string>
   <string name="bd_preference_popup_announcement_history_title">ບັນທຶກຂໍ້ຄວາມອຸປະກອນ</string>
-  <string name="bd_preference_popup_announcement_history_summary">ກົດຍະຫວ່າງ ແລະ ຈຸດ 1, 3, 4, 5, 7, 8 ເພື່ອຮັບລາຍຊື່ການໂທຫຼ້າສຸດ, ການແຈ້ງເຕືອນແອັບ ແລະ ອື່ນໆ</string>
+  <string name="bd_preference_popup_announcement_history_summary">ກົດຍະຫວ່າງ ແລະ ຈຸດ 1, 3, 4, 5, 6 ເພື່ອຮັບລາຍຊື່ການໂທຫຼ້າສຸດ, ການແຈ້ງເຕືອນແອັບ ແລະ ອື່ນໆ</string>
   <string name="bd_preference_caption_title">ສະແດງຄຳບັນຍາຍຢູ່ຈໍສະແດງຜົນຕົວອັກສອນນູນ</string>
   <string name="bd_preference_caption_summary">ສຳລັບວິດີໂອ ແລະ ສື່ອື່ນໆ</string>
   <string name="bd_bt_connection_with_device_failed_message">ບໍ່ສາມາດເຊື່ອມຕໍ່ຫາ %s ໄດ້. ກະລຸນາລອງໃໝ່.</string>

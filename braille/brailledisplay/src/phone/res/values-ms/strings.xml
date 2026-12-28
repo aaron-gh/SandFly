@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Untuk menggunakan mod semak imbas, anda perlu menukar daripada peta kekunci lalai kepada peta kekunci dipertingkatkan. Perubahan ini akan mengemaskinikan beberapa perintah pada paparan braille anda</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Tetapan</string>
   <string name="bd_command_change_dialog_title">Beberapa perintah telah dikemaskinikan</string>
-  <string name="bd_command_change_dialog_message">Perintah paparan braille ini telah dikemaskinikan dalam versi SandFly ini:\n\n• Item sebelumnya: Tekan titik 1, 7\n\n• Item seterusnya: Tekan titik 4, 8\n\n• Kawalan bacaan sebelumnya: Tekan titik 2, 3, 7, 8\n\n• Kawalan bacaan seterusnya: Tekan titik 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">Braille singkat</string>
   <string name="bd_preference_braille_uncontracted">Braille tidak singkat</string>
   <string name="bd_braille_grade_tips">Untuk segera beralih antara mod singkat dengan mod tidak singkat menggunakan paparan braille, tekan jarak dan titik 1, 2, 4, 5.\n\nPerintah ini berhasil jika anda menggunakan bahasa dengan kedua-dua gred braille.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Paparkan mesej peranti</string>
   <string name="bd_preference_popup_announcement_summary">Paparkan mesej peranti, seperti pemberitahuan apl dan panggilan masuk, pada paparan braille</string>
   <string name="bd_preference_popup_announcement_history_title">Simpan mesej peranti</string>
-  <string name="bd_preference_popup_announcement_history_summary">Tekan ruang dan titik 1, 3, 4, 5, 7, 8 untuk mendapatkan senarai panggilan terbaharu, pemberitahuan apl dan pelbagai lagi</string>
+  <string name="bd_preference_popup_announcement_history_summary">Tekan ruang dan titik 1, 3, 4, 5, 6 untuk mendapatkan senarai panggilan terbaharu, pemberitahuan apl dan pelbagai lagi</string>
   <string name="bd_preference_caption_title">Paparkan sari kata pada paparan braille</string>
   <string name="bd_preference_caption_summary">Untuk video dan media lain</string>
   <string name="bd_bt_connection_with_device_failed_message">Tidak dapat menyambung kepada %s. Cuba lagi.</string>

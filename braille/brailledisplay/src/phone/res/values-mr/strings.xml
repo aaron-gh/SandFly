@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">ब्राउझ मोड वापरण्यासाठी, तुम्हाला डीफॉल्ट कीमॅपवरून वर्धित कीमॅपवर स्विच करावे लागेल. या बदलामुळे तुमच्या काही ब्रेल डिस्प्लेशी संबंधित कमांड अपडेट होतील</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">सेटिंग्ज</string>
   <string name="bd_command_change_dialog_title">काही कमांड अपडेट केल्या गेल्या आहेत</string>
-  <string name="bd_command_change_dialog_message">SandFly च्या या आवृत्तीमध्ये या ब्रेल डिस्प्ले कमांड अपडेट केल्या आहेत:\n\n• मागील आयटम: बिंदू १, ७ प्रेस करा\n\n• पुढील आयटम: बिंदू ४, ८ प्रेस करा\n\n• मागील वाचन नियंत्रण: बिंदू २, ३, ७, ८ प्रेस करा\n\n• पुढील वाचन नियंत्रण: बिंदू ५, ६, ७, ८ प्रेस करा</string>
   <string name="bd_preference_braille_contracted">काँट्रॅक्टेड ब्रेल</string>
   <string name="bd_preference_braille_uncontracted">अनकाँट्रॅक्टेड ब्रेल</string>
   <string name="bd_braille_grade_tips">ब्रेल डिस्प्ले वापरून काँट्रॅक्टेड आणि अनकाँट्रॅक्टेड यांदरम्यान स्विच करण्यासाठी, स्पेस व बिंदू १, २, ४, ५ प्रेस करा.\n\nतुम्ही दोन्ही ब्रेल ग्रेडसह भाषा वापरत असल्यास, ही कमांड काम करते.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">डिव्‍हाइसवरील मेसेज दाखवा</string>
   <string name="bd_preference_popup_announcement_summary">ब्रेल डिस्प्लेवर ॲप नोटिफिकेशन आणि इनकमिंग कॉल यांसारखे डिव्हाइसवरील मेसेज दाखवा</string>
   <string name="bd_preference_popup_announcement_history_title">डिव्‍हाइसवरील मेसेज सेव्ह करा</string>
-  <string name="bd_preference_popup_announcement_history_summary">अलीकडील कॉल, अ‍ॅप, नोटिफिकेशन आणि आणखी बऱ्याच गोष्टींची सूची मिळवण्यासाठी space आणि बिंदू १, ३, ४, ५, ७, ८ प्रेस करा</string>
+  <string name="bd_preference_popup_announcement_history_summary">अलीकडील कॉल, अ‍ॅप, नोटिफिकेशन आणि आणखी बऱ्याच गोष्टींची सूची मिळवण्यासाठी space आणि बिंदू १, ३, ४, ५, ६ प्रेस करा</string>
   <string name="bd_preference_caption_title">ब्रेल डिस्प्लेवर कॅप्शन दाखवा</string>
   <string name="bd_preference_caption_summary">व्हिडिओ आणि इतर मीडियासाठी</string>
   <string name="bd_bt_connection_with_device_failed_message">%s शी कनेक्ट करू शकत नाही. पुन्हा प्रयत्न करा.</string>

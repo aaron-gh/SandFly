@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Kezish rejimini ishlatish uchun birlamchi terilmadan yaxshilangan terilmaga almashishi kerak. Bunda ayrim brayl yozuvidagi displey buyruqlari yangilanadi</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Sozlamalar</string>
   <string name="bd_command_change_dialog_title">Ayrim buyruqlar yangilandi</string>
-  <string name="bd_command_change_dialog_message">Bu Brayl ekrani buyruqlari SandFly ilovasining ushbu versiyasida yangilangan:\n\n• Avvalgi element: 1, 7 nuqtalarni bosing\n\n• Keyingi element: 4, 8 nuqtalarni bosing\n\n• Avvalgi oʻqish boshqaruvi elementi: 2, 3, 7, 8 nuqtalarni bosing\n\n• Keyingi oʻqish boshqaruvi elementi: 5, 6, 7, 8 nuqtalarni bosing</string>
   <string name="bd_preference_braille_contracted">Qisqartirilgan brayl</string>
   <string name="bd_preference_braille_uncontracted">Qisqartirilmagan brayl</string>
   <string name="bd_braille_grade_tips">Brayl ekrani yordamida qisqartirilgan va qisqartirilmagan orasida tezkor almashtirish uchun boʻsh joy va 1, 2, 4, 5 nuqtalarini bosing.\n\nAgar ikkala brayl darajasiga ega tildan foydalansangiz, bu buyruq ishlaydi.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Qurilma xabarlarini chiqarish</string>
   <string name="bd_preference_popup_announcement_summary">Brayl ekranida ilova bildirishnomalari va kiruvchi chaqiruvlar kabi qurilma xabarlarini chiqarish</string>
   <string name="bd_preference_popup_announcement_history_title">Qurilmadagi xabarlarni saqlash</string>
-  <string name="bd_preference_popup_announcement_history_summary">Oxirgi chaqiruvlar roʻyxati, ilova bildirishnomalari va boshqalarni olish uchun boʻsh joy va 1, 3, 4, 5, 7, 8 nuqtalarini bosing</string>
+  <string name="bd_preference_popup_announcement_history_summary">Oxirgi chaqiruvlar roʻyxati, ilova bildirishnomalari va boshqalarni olish uchun boʻsh joy va 1, 3, 4, 5, 6 nuqtalarini bosing</string>
   <string name="bd_preference_caption_title">Brayl ekranida tagyozuvlarni chiqarish</string>
   <string name="bd_preference_caption_summary">Videolar va boshqa media uchun</string>
   <string name="bd_bt_connection_with_device_failed_message">“%s” nomli tarmoqqa ulanmadi. Qayta urining.</string>

@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Чтобы использовать режим обзора, переключитесь со стандартной раскладки на улучшенную. Некоторые сочетания клавиш для дисплея Брайля будут изменены.</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Настройки</string>
   <string name="bd_command_change_dialog_title">Некоторые команды были изменены</string>
-  <string name="bd_command_change_dialog_message">В этой версии SandFly обновлены следующие команды для дисплея Брайля:\n\n• Предыдущий объект: нажмите точки 1 и 7.\n\n• Следующий объект: нажмите точки 4 и 8.\n\n• Предыдущий элемент управления чтением: нажмите точки 2, 3, 7 и 8.\n\n• Следующий элемент управления чтением: нажмите точки 5, 6, 7 и 8.</string>
   <string name="bd_preference_braille_contracted">Шрифт с сокращениями</string>
   <string name="bd_preference_braille_uncontracted">Шрифт без сокращений</string>
   <string name="bd_braille_grade_tips">Чтобы быстро переключиться на шрифт с сокращениями или без них, нажмите Пробел и точки 1, 2, 4 и 5.\n\nЭта команда доступна, если вы используете язык с обоими типами шрифта.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Показывать сообщения с устройства</string>
   <string name="bd_preference_popup_announcement_summary">Передавать на дисплей Брайля сообщения с устройства, например уведомления приложений и информацию о входящих вызовах</string>
   <string name="bd_preference_popup_announcement_history_title">Сохранять сообщения с устройства</string>
-  <string name="bd_preference_popup_announcement_history_summary">Чтобы посмотреть недавние вызовы, уведомления приложений и другую информацию, нажмите Пробел и точки 1, 3, 4, 5, 7, 8</string>
+  <string name="bd_preference_popup_announcement_history_summary">Чтобы посмотреть недавние вызовы, уведомления приложений и другую информацию, нажмите Пробел и точки 1, 3, 4, 5, 6</string>
   <string name="bd_preference_caption_title">Передавать субтитры на дисплей Брайля</string>
   <string name="bd_preference_caption_summary">Для видео и других медиафайлов</string>
   <string name="bd_bt_connection_with_device_failed_message">Не удаётся подключиться к устройству \"%s\". Повторите попытку.</string>

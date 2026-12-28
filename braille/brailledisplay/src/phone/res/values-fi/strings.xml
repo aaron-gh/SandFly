@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Jos haluat käyttää selaustilaa, sinun on vaihdettava oletusnäppäinkartta parannettuun näppäinkarttaan. Tämä muutos päivittää joitakin pistekirjoitusnäytön komentoja</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Asetukset</string>
   <string name="bd_command_change_dialog_title">Osa komennoista on päivitetty</string>
-  <string name="bd_command_change_dialog_message">Nämä pistekirjoitusnäytön komennot päivitettiin tässä SandFlyn versiossa:\n\n• Edellinen kohde: Paina pisteitä 1 ja 7\n\n• Seuraava kohde: Paina pisteitä 4 ja 8\n\n• Edellinen lukuasetus: Paina pisteitä 2, 3, 7 ja 8\n\n• Seuraava lukuasetus: Paina pisteitä 5, 6, 7 ja 8</string>
   <string name="bd_preference_braille_contracted">Lyhennetty pistekirjoitus</string>
   <string name="bd_preference_braille_uncontracted">Lyhentämätön pistekirjoitus</string>
   <string name="bd_braille_grade_tips">Voit vaihtaa nopeasti lyhennetyn ja lyhentämättömän pistekirjoitustilan välillä painamalla välilyöntiä ja pisteitä 1, 2, 4, 5.\n\nKomento toimii, jos käytät kieltä, jossa on molemmat pistekirjoitustasot.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Näytä laitteen viestit</string>
   <string name="bd_preference_popup_announcement_summary">Näytä pistekirjoitusnäytöllä laitteen viestit, kuten sovellusilmoitukset ja saapuvat puhelut</string>
   <string name="bd_preference_popup_announcement_history_title">Tallenna laitteen viestit</string>
-  <string name="bd_preference_popup_announcement_history_summary">Paina välilyöntiä ja pisteitä 1, 3, 4, 5, 7 ja 8, niin saat listan viimeaikaisista puheluista, sovellusilmoituksista ja muista</string>
+  <string name="bd_preference_popup_announcement_history_summary">Paina välilyöntiä ja pisteitä 1, 3, 4, 5 ja 6, niin saat listan viimeaikaisista puheluista, sovellusilmoituksista ja muista</string>
   <string name="bd_preference_caption_title">Näytä tekstitykset pistekirjoitusnäytöllä</string>
   <string name="bd_preference_caption_summary">Videoille ja muulle medialle</string>
   <string name="bd_bt_connection_with_device_failed_message">Yhdistäminen ei onnistu: %s. Yritä uudelleen.</string>

@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Da biste koristili režim pregledanja, morate da pređete sa podrazumevanog na poboljšani raspored tastera. Ova promena će ažurirati neke komande Brajevog ekrana</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Podešavanja</string>
   <string name="bd_command_change_dialog_title">Neke komande su ažurirane</string>
-  <string name="bd_command_change_dialog_message">Ove komande za Brajev ekran ažurirane su u ovoj verziji SandFly-a:\n\n• Prethodna stavka: pritisnite tačke 1, 7\n\n• Sledeća stavka: pritisnite tačke 4, 8\n\n• Prethodna kontrola čitanja: pritisnite tačke 2, 3, 7, 8\n\n• Sledeća kontrola čitanja: pritisnite tačke 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">Brajeva azbuka sa skraćenicama</string>
   <string name="bd_preference_braille_uncontracted">Brajeva azbuka sa celim rečima</string>
   <string name="bd_braille_grade_tips">Da biste brzo prelazili između Brajeve azbuke sa skraćenicama i one sa celim rečima na Brajevom ekranu, pritisnite razmak i tačke 1, 2, 4, 5.\n\nOva komanda funkcioniše ako koristite jezik sa oba tipa Brajeve azbuke.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Prikaži poruke sa uređaja</string>
   <string name="bd_preference_popup_announcement_summary">Prikazujte poruke sa uređaja, kao što su obaveštenja aplikacija i dolazni pozivi, na Brajevom ekranu</string>
   <string name="bd_preference_popup_announcement_history_title">Čuvaj poruke sa uređaja</string>
-  <string name="bd_preference_popup_announcement_history_summary">Pritisnite razmak i tačke 1, 3, 4, 5, 7, 8 da biste videli listu nedavnih poziva, obaveštenja aplikacija i drugo</string>
+  <string name="bd_preference_popup_announcement_history_summary">Pritisnite razmak i tačke 1, 3, 4, 5, 6 da biste videli listu nedavnih poziva, obaveštenja aplikacija i drugo</string>
   <string name="bd_preference_caption_title">Prikaži titlove na Brajevom ekranu</string>
   <string name="bd_preference_caption_summary">Za video snimke i druge medije</string>
   <string name="bd_bt_connection_with_device_failed_message">Povezivanje sa uređajem %s nije uspelo. Probajte ponovo.</string>

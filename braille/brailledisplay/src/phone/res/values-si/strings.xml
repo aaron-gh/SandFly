@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">බ්‍රවුස් මාදිලිය භාවිත කිරීමට, ඔබ පෙරනිමි යතුරු සිතියමේ සිට වැඩිදියුණු කළ යතුරු සිතියම වෙත මාරු විය යුතුය. මෙම වෙනස ඔබේ බ්‍රේල් සංදර්ශක විධාන කිහිපයක් යාවත්කාලීන කරනු ඇත</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">සැකසීම්</string>
   <string name="bd_command_change_dialog_title">සමහර විධාන යාවත්කාලීන කර ඇත</string>
-  <string name="bd_command_change_dialog_message">මෙම SandFly අනුවාදයේ මෙම බ්‍රේල් සංදර්ශක විධාන යාවත්කාලීන කරන ලදි:\n\n• පසුගිය අයිතමය: තිත් 1, 7 ඔබන්න\n\n• ඊළඟ අයිතමය: තිත් 4, 8 ඔබන්න\n\n• පෙර කියවීම් පාලනය: තිත් 2, 3, 7, 8 ඔබන්න\n\n• ඊළඟ කියවීම් පාලනය: තිත් 5, 6, 7, 8 ඔබන්න</string>
   <string name="bd_preference_braille_contracted">කොන්ත්‍රාත් බ්‍රේල්</string>
   <string name="bd_preference_braille_uncontracted">කොන්ත්‍රාත් රහිත බ්‍රේල්</string>
   <string name="bd_braille_grade_tips">බ්‍රේල් සංදර්ශකයක් භාවිතයෙන් ලොප් වූ සහ ලොප් නොවූ අතර ඉක්මනින් මාරු වීමට නම්, අවකාශය සහ තිත් 1, 2, 4, 5 ඔබන්න.\n\nඔබ බ්‍රේල් ශ්‍රේණි දෙකම සහිත භාෂාවක් භාවිතා කරන්නේ නම් මෙම විධානය ක්‍රියා කරයි.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">උපාංග පණිවිඩ පෙන්වන්න</string>
   <string name="bd_preference_popup_announcement_summary">යෙදුම් දැනුම්දීම් සහ පැමිණෙන ඇමතුම් වැනි උපාංග පණිවිඩ බ්‍රේල් සංදර්ශකය මත පෙන්වන්න</string>
   <string name="bd_preference_popup_announcement_history_title">උපාංග පණිවිඩ සුරකින්න</string>
-  <string name="bd_preference_popup_announcement_history_summary">මෑත කාලීන ඇමතුම්, යෙදුම් දැනුම්දීම් සහ තවත් දේ ලැයිස්තුවක් ලබා ගැනීමට ඉඩ සහ තිත් 1, 3, 4, 5, 7, 8 ඔබන්න</string>
+  <string name="bd_preference_popup_announcement_history_summary">මෑත කාලීන ඇමතුම්, යෙදුම් දැනුම්දීම් සහ තවත් දේ ලැයිස්තුවක් ලබා ගැනීමට ඉඩ සහ තිත් 1, 3, 4, 5, 6 ඔබන්න</string>
   <string name="bd_preference_caption_title">බ්‍රේල් සංදර්ශකය මත සිරස්තල පෙන්වන්න</string>
   <string name="bd_preference_caption_summary">වීඩියෝ සහ අනෙකුත් මාධ්‍ය සඳහා</string>
   <string name="bd_bt_connection_with_device_failed_message">%s වෙත සම්බන්ධ විය නොහැකිය. නැවත උත්සාහ කරන්න.</string>
