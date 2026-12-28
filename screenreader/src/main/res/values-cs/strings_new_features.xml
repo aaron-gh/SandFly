@@ -115,7 +115,7 @@
     <string name="new_features_27_0_f46_heading">Pamatovat si ovládání čtení v každé aplikaci</string>
     <string name="new_features_27_0_f46">Když se fokus přesune do jiné aplikace, SandFly vybere ovládání čtení, které bylo v této aplikaci vybráno naposledy. Přejděte do Nastavení, Ovládání čtení, Pamatovat si ovládání čtení v každé aplikaci. Ve výchozím nastavení je vypnuto.</string>
     <string name="new_features_27_0_f47_heading">Krok posuvníku, Přeskakovat kroky, které nemění hodnotu, a Zadat hodnotu</string>
-    <string name="new_features_27_0_f47">Krok posuvníku nastavuje, o kolik Upravit posuvník posune posuvník: Podle aplikace (výchozí), 1 % nebo Nejmenší krok rozsahu. Přeskakovat kroky, které nemění hodnotu, posouvá posuvník dál, dokud se vyslovená hodnota nezmění, nejvýše o 200 kroků; ve výchozím nastavení je vypnuto. Obě nastavení jsou v části Posuvníky v Nastavení, Navigace. Zadat hodnotu v akcích posuvníku nastaví hodnotu, kterou napíšete.</string>
+    <string name="new_features_27_0_f47" formatted="false">Krok posuvníku nastavuje, o kolik Upravit posuvník posune posuvník: Podle aplikace (výchozí), 1 % nebo Nejmenší krok rozsahu. Přeskakovat kroky, které nemění hodnotu, posouvá posuvník dál, dokud se vyslovená hodnota nezmění, nejvýše o 200 kroků; ve výchozím nastavení je vypnuto. Obě nastavení jsou v části Posuvníky v Nastavení, Navigace. Zadat hodnotu v akcích posuvníku nastaví hodnotu, kterou napíšete.</string>
     <string name="new_features_27_0_f48_heading">Zaměřovat tlačítka bez štítku uvnitř položek</string>
     <string name="new_features_27_0_f48">Klikatelná položka bez štítku uvnitř jiné položky, například neoznačený obrázek v klikatelném řádku, dostane vlastní fokus. Přejděte do Nastavení, Navigace, Zaměřovat tlačítka bez štítku uvnitř položek. Ve výchozím nastavení je vypnuto.</string>
     <string name="new_features_27_0_typing_title">Psaní a úprava textu</string>
@@ -187,7 +187,7 @@
     <string name="new_features_27_0_f53_heading">Text před časem, Text po čase a Zvuk</string>
     <string name="new_features_27_0_f53">Pro příkaz Vyslovovat aktuální datum a čas. Přejděte do Nastavení, Míra popisnosti, Vyslovovat aktuální datum a čas.</string>
     <string name="new_features_27_0_f54_heading">Na zvolených úrovních</string>
-    <string name="new_features_27_0_f54">Volba Stav baterie, která oznamuje stav baterie na úrovních, které vyberete v Oznamované úrovně baterie, od 5 % do 95 %. Přejděte do Nastavení, Míra popisnosti, Stav baterie.</string>
+    <string name="new_features_27_0_f54" formatted="false">Volba Stav baterie, která oznamuje stav baterie na úrovních, které vyberete v Oznamované úrovně baterie, od 5 % do 95 %. Přejděte do Nastavení, Míra popisnosti, Stav baterie.</string>
     <string name="new_features_27_0_f55_heading">Čtené typy položek</string>
     <string name="new_features_27_0_f55">Nastavuje, které typy říká Číst typ položky, například Tlačítko, Odkaz, Nadpis a Karta. U nezaškrtnutého typu se název, stav a nápověda k použití položky stále vyslovují. Ve výchozím nastavení jsou zaškrtnuté všechny typy. Přejděte do Nastavení, Míra popisnosti, Čtené typy položek.</string>
     <string name="new_features_27_0_f57_heading">Názvy oken jen při změně aplikace</string>
@@ -197,7 +197,7 @@
     <string name="new_features_27_0_f80_heading">Zvuk přecházení přes okraj</string>
     <string name="new_features_27_0_f80">Přehraje se, když pohyb přejde z poslední položky na první nebo z první na poslední, když je zapnuto Přecházet přes okraj. Je v Nastavení, Zvuk a vibrace, Jednotlivé zvuky a vibrace, Přecházet přes okraj.</string>
     <string name="new_features_27_0_f81_heading">Zvuky motivu pro další události</string>
-    <string name="new_features_27_0_f81">Zvukové motivy mohou dát zvuk 39 dalším událostem, které nemají zvuk SandFly: napsané znaky, velká písmena, mezery, nové řádky, znaky hesla a mazání; Vyjmout, Kopírovat, Vložit a smazaný text; pohyb po znacích, slovech, řádcích a odstavcích; fokus na nadpisech, tučném a kurzívním textu, zakázaných položkách, zaškrtnutých stavech a stavech přepínačů a na první a poslední položce seznamů; otevření dialogů a vyskakovacích oken, zavření vyskakovacích oken, rozbalení a sbalení položek a průběh dosahující 100 %; zapnutí a vypnutí SandFly, řeči, přímého dotyku a automatického překladu a přeložená řeč.</string>
+    <string name="new_features_27_0_f81" formatted="false">Zvukové motivy mohou dát zvuk 39 dalším událostem, které nemají zvuk SandFly: napsané znaky, velká písmena, mezery, nové řádky, znaky hesla a mazání; Vyjmout, Kopírovat, Vložit a smazaný text; pohyb po znacích, slovech, řádcích a odstavcích; fokus na nadpisech, tučném a kurzívním textu, zakázaných položkách, zaškrtnutých stavech a stavech přepínačů a na první a poslední položce seznamů; otevření dialogů a vyskakovacích oken, zavření vyskakovacích oken, rozbalení a sbalení položek a průběh dosahující 100 %; zapnutí a vypnutí SandFly, řeči, přímého dotyku a automatického překladu a přeložená řeč.</string>
     <string name="new_features_27_0_f82_heading">Silné cvaknutí</string>
     <string name="new_features_27_0_f82">Typ vibrací, který přehraje každou vibraci jako silné cvaknutí Androidu. Přejděte do Nastavení, Zvuk a vibrace, Typ vibrací. Vyžaduje Android 10 nebo novější.</string>
     <string name="new_features_27_0_voices_title">Hlasy a nastavení řeči</string>
@@ -220,9 +220,9 @@
     <string name="new_features_27_0_f72_heading">Před prvním odemknutím</string>
     <string name="new_features_27_0_f72">Nastavuje modul převodu textu na řeč, rychlost řeči, výšku a hlasitost používané po spuštění telefonu až do prvního odemknutí. Přejděte do Nastavení, Řeč, Před prvním odemknutím. Každé nastavení je ve výchozím stavu Stejné jako nastavení na obrazovce Řeč.</string>
     <string name="new_features_27_0_f73_heading">Rychlost řeči při hláskování</string>
-    <string name="new_features_27_0_f73">Nastavuje rychlost příkazů Hláskovat poslední vyslovenou větu a Hláskovat pole hesla, od 25 % do 200 % rychlosti řeči. Přejděte do Nastavení, Řeč, Rychlost řeči při hláskování. Výchozí hodnota je 100 %.</string>
+    <string name="new_features_27_0_f73" formatted="false">Nastavuje rychlost příkazů Hláskovat poslední vyslovenou větu a Hláskovat pole hesla, od 25 % do 200 % rychlosti řeči. Přejděte do Nastavení, Řeč, Rychlost řeči při hláskování. Výchozí hodnota je 100 %.</string>
     <string name="new_features_27_0_f74_heading">Obnovit nastavení řeči</string>
-    <string name="new_features_27_0_f74">Po potvrzení nastaví rychlost řeči, výšku a hlasitost na 100 %, vypne Zrychlení řeči a nastaví používaný hlas na Výchozí nastavení SandFly. Hlasové profily, hlasy podle jazyka a modul řeči se nemění. Přejděte do Nastavení, Řeč, Obnovit nastavení řeči.</string>
+    <string name="new_features_27_0_f74" formatted="false">Po potvrzení nastaví rychlost řeči, výšku a hlasitost na 100 %, vypne Zrychlení řeči a nastaví používaný hlas na Výchozí nastavení SandFly. Hlasové profily, hlasy podle jazyka a modul řeči se nemění. Přejděte do Nastavení, Řeč, Obnovit nastavení řeči.</string>
     <string name="new_features_27_0_f75_heading">Používat slovník řeči</string>
     <string name="new_features_27_0_f75">Vypne položky slovníku řeči, aniž by je odstranil, například abyste slyšeli, jak modul řeči vyslovuje slovo. Přejděte do Nastavení, Řeč, Používat slovník řeči. Ve výchozím nastavení je zapnuto. Příkaz Zapnout nebo vypnout slovník řeči je v Nastavení, Příkazy, Řeč. Slovník symbolů platí i tehdy, když je slovník řeči vypnutý.</string>
     <string name="new_features_27_0_f76_heading">Položky slovníku řeči pro jeden modul</string>

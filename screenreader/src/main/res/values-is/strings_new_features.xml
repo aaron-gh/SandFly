@@ -115,7 +115,7 @@
     <string name="new_features_27_0_f46_heading">Muna lesstýringu í hverju forriti</string>
     <string name="new_features_27_0_f46">Þegar fókus færist í annað forrit velur SandFly lesstýringuna sem síðast var valin í því forriti. Farðu í Stillingar, Lesstýringar, Muna lesstýringu í hverju forriti. Sjálfgefið er slökkt á þessu.</string>
     <string name="new_features_27_0_f47_heading">Skref sleða, Sleppa skrefum sem breyta ekki gildinu og Slá inn gildi</string>
-    <string name="new_features_27_0_f47">„Skref sleða“ stillir hve langt „Breyta sleða“ færir sleða: Eins og forritið stillir (sjálfgefið), 1% eða Minnsta skref sviðsins. „Sleppa skrefum sem breyta ekki gildinu“ heldur áfram að færa sleðann þar til gildið sem er lesið upp breytist, í allt að 200 skref; sjálfgefið er slökkt á því. Bæði eru undir Sleðar í Stillingar, Leiðsögn. „Slá inn gildi“, í aðgerðum sleða, stillir gildi sem þú slærð inn.</string>
+    <string name="new_features_27_0_f47" formatted="false">„Skref sleða“ stillir hve langt „Breyta sleða“ færir sleða: Eins og forritið stillir (sjálfgefið), 1% eða Minnsta skref sviðsins. „Sleppa skrefum sem breyta ekki gildinu“ heldur áfram að færa sleðann þar til gildið sem er lesið upp breytist, í allt að 200 skref; sjálfgefið er slökkt á því. Bæði eru undir Sleðar í Stillingar, Leiðsögn. „Slá inn gildi“, í aðgerðum sleða, stillir gildi sem þú slærð inn.</string>
     <string name="new_features_27_0_f48_heading">Setja fókus á hnappa án heitis inni í atriðum</string>
     <string name="new_features_27_0_f48">Smellanlegt atriði án heitis inni í öðru atriði, til dæmis mynd án heitis í smellanlegri röð, fær sinn eigin fókus. Farðu í Stillingar, Leiðsögn, Setja fókus á hnappa án heitis inni í atriðum. Sjálfgefið er slökkt á þessu.</string>
     <string name="new_features_27_0_typing_title">Innsláttur og textabreytingar</string>
@@ -187,7 +187,7 @@
     <string name="new_features_27_0_f53_heading">Texti á undan tímanum, Texti á eftir tímanum og Hljóð</string>
     <string name="new_features_27_0_f53">Fyrir skipunina „Segja núverandi dagsetningu og tíma upphátt“. Farðu í Stillingar, Nákvæmni, Segja núverandi dagsetningu og tíma upphátt.</string>
     <string name="new_features_27_0_f54_heading">Við valin gildi</string>
-    <string name="new_features_27_0_f54">Valkostur í Hleðslustaða rafhlöðu sem segir hleðslustöðuna við gildin sem þú velur í „Hleðslustöður sem eru tilkynntar“, frá 5% til 95%. Farðu í Stillingar, Nákvæmni, Hleðslustaða rafhlöðu.</string>
+    <string name="new_features_27_0_f54" formatted="false">Valkostur í Hleðslustaða rafhlöðu sem segir hleðslustöðuna við gildin sem þú velur í „Hleðslustöður sem eru tilkynntar“, frá 5% til 95%. Farðu í Stillingar, Nákvæmni, Hleðslustaða rafhlöðu.</string>
     <string name="new_features_27_0_f55_heading">Einingartegundir sem eru lesnar upp</string>
     <string name="new_features_27_0_f55">Stillir hvaða tegundir „Lesa upp einingartegund“ segir, til dæmis Hnappur, Tengill, Fyrirsögn og Flipi. Fyrir tegund sem ekki er hakað við eru heiti, staða og notkunarábending atriðisins samt lesin upp. Sjálfgefið er hakað við allar tegundir. Farðu í Stillingar, Nákvæmni, Einingartegundir sem eru lesnar upp.</string>
     <string name="new_features_27_0_f57_heading">Glugganöfn aðeins þegar skipt er um forrit</string>
@@ -197,7 +197,7 @@
     <string name="new_features_27_0_f80_heading">Hljóð fyrir Hringferð</string>
     <string name="new_features_27_0_f80">Spilast þegar færsla fer hringinn frá síðasta atriði í það fyrsta eða frá því fyrsta í það síðasta, þegar kveikt er á Hringferð. Það er í Stillingar, Hljóð og titringur, Einstök hljóð og titringur, Hringferð.</string>
     <string name="new_features_27_0_f81_heading">Þemahljóð fyrir fleiri atburði</string>
-    <string name="new_features_27_0_f81">Hljóðþemu geta gefið 39 fleiri atburðum hljóð sem hafa ekkert SandFly-hljóð: slegna stafi, hástafi, bil, nýjar línur, stafi aðgangsorða og eyðingar; Klippa, Afrita, Líma og eyddan texta; færslu eftir stöfum, orðum, línum og efnisgreinum; fókus á fyrirsögnum, feitletruðum og skáletruðum texta, óvirkum atriðum, stöðu gátreita og rofa og fyrstu og síðustu atriðum lista; opnun glugga og sprettiglugga, lokun sprettiglugga, útvíkkun og samdrátt atriða og framvindu sem nær 100%; þegar kveikt og slökkt er á SandFly, tali, beinni snertingu og sjálfvirkri þýðingu, og þýtt tal.</string>
+    <string name="new_features_27_0_f81" formatted="false">Hljóðþemu geta gefið 39 fleiri atburðum hljóð sem hafa ekkert SandFly-hljóð: slegna stafi, hástafi, bil, nýjar línur, stafi aðgangsorða og eyðingar; Klippa, Afrita, Líma og eyddan texta; færslu eftir stöfum, orðum, línum og efnisgreinum; fókus á fyrirsögnum, feitletruðum og skáletruðum texta, óvirkum atriðum, stöðu gátreita og rofa og fyrstu og síðustu atriðum lista; opnun glugga og sprettiglugga, lokun sprettiglugga, útvíkkun og samdrátt atriða og framvindu sem nær 100%; þegar kveikt og slökkt er á SandFly, tali, beinni snertingu og sjálfvirkri þýðingu, og þýtt tal.</string>
     <string name="new_features_27_0_f82_heading">Þungur smellur</string>
     <string name="new_features_27_0_f82">Tegund titrings sem spilar allan titring sem þungan smell Android. Farðu í Stillingar, Hljóð og titringur, Tegund titrings. Það krefst Android 10 eða nýrri útgáfu.</string>
     <string name="new_features_27_0_voices_title">Raddir og talstillingar</string>
@@ -220,9 +220,9 @@
     <string name="new_features_27_0_f72_heading">Fyrir fyrstu aflæsingu</string>
     <string name="new_features_27_0_f72">Stillir upplestrarvél, talhraða, tónhæð og hljóðstyrk sem eru notuð eftir að síminn ræsist þar til hann er tekinn úr lás í fyrsta sinn. Farðu í Stillingar, Tal, Fyrir fyrstu aflæsingu. Hver stilling er sjálfgefið sú sama og stillingin á skjánum Tal.</string>
     <string name="new_features_27_0_f73_heading">Talhraði stöfunar</string>
-    <string name="new_features_27_0_f73">Stillir hraða „Stafa síðustu setningu sem var sögð“ og „Stafa aðgangsorðsreitinn“, frá 25% til 200% af talhraðanum. Farðu í Stillingar, Tal, Talhraði stöfunar. Sjálfgefið er 100%.</string>
+    <string name="new_features_27_0_f73" formatted="false">Stillir hraða „Stafa síðustu setningu sem var sögð“ og „Stafa aðgangsorðsreitinn“, frá 25% til 200% af talhraðanum. Farðu í Stillingar, Tal, Talhraði stöfunar. Sjálfgefið er 100%.</string>
     <string name="new_features_27_0_f74_heading">Endurstilla talstillingar</string>
-    <string name="new_features_27_0_f74">Stillir talhraða, tónhæð og hljóðstyrk á 100%, slekkur á Aukinn talhraði og stillir röddina sem er í notkun á Sjálfgefið í SandFly, eftir að þú staðfestir. Raddsnið, raddir eftir tungumáli og talvélin breytast ekki. Farðu í Stillingar, Tal, Endurstilla talstillingar.</string>
+    <string name="new_features_27_0_f74" formatted="false">Stillir talhraða, tónhæð og hljóðstyrk á 100%, slekkur á Aukinn talhraði og stillir röddina sem er í notkun á Sjálfgefið í SandFly, eftir að þú staðfestir. Raddsnið, raddir eftir tungumáli og talvélin breytast ekki. Farðu í Stillingar, Tal, Endurstilla talstillingar.</string>
     <string name="new_features_27_0_f75_heading">Nota talorðabók</string>
     <string name="new_features_27_0_f75">Slekkur á færslum talorðabókarinnar án þess að fjarlægja þær, til dæmis til að heyra hvernig talvélin ber fram orð. Farðu í Stillingar, Tal, Nota talorðabók. Sjálfgefið er kveikt á þessu. Skipunin „Kveikja eða slökkva á talorðabók“ er í Stillingar, Skipanir, Tal. Táknaorðabókin gildir áfram á meðan slökkt er á talorðabókinni.</string>
     <string name="new_features_27_0_f76_heading">Færslur í talorðabók fyrir eina vél</string>
