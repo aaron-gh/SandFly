@@ -128,6 +128,28 @@ public final class PageConfigMapperImpl implements PageConfigMapper {
         return OnboardingConfigs.sandflyPro.build();
       case PAGE_ID_SANDFLY_BRAILLE:
         return OnboardingConfigs.sandflyKeyboards.build();
+      case PAGE_ID_SANDFLY_EDGES:
+        return OnboardingConfigs.sandflyEdges.build();
+      case PAGE_ID_SANDFLY_GESTURE_TOOLS:
+        return OnboardingConfigs.sandflyGestureTools.build();
+      case PAGE_ID_SANDFLY_TYPING:
+        return OnboardingConfigs.sandflyTyping.build();
+      case PAGE_ID_SANDFLY_PHYSICAL_KEYBOARDS:
+        return OnboardingConfigs.sandflyPhysicalKeyboards.build();
+      case PAGE_ID_SANDFLY_BRAILLE_KEYBOARD:
+        return OnboardingConfigs.sandflyBraille.build();
+      case PAGE_ID_SANDFLY_ANNOUNCEMENTS:
+        return OnboardingConfigs.sandflyAnnouncements.build();
+      case PAGE_ID_SANDFLY_VOICES:
+        return OnboardingConfigs.sandflyVoices.build();
+      case PAGE_ID_SANDFLY_RECOGNITION:
+        return OnboardingConfigs.sandflyRecognition.build();
+      case PAGE_ID_SANDFLY_CALLS:
+        return OnboardingConfigs.sandflyCalls.build();
+      case PAGE_ID_SANDFLY_MACROS:
+        return OnboardingConfigs.sandflyMacros.build();
+      case PAGE_ID_SANDFLY_SCRIPTS:
+        return OnboardingConfigs.sandflyScripts.build();
       case PAGE_ID_UPDATE_WELCOME:
         return OnboardingConfigs.updateWelcome.build();
       case PAGE_ID_NEW_SETTINGS_LAYOUT:

@@ -350,6 +350,17 @@ public abstract class PageConfig {
     PAGE_ID_XR_ENABLE_GBOARD,
     PAGE_ID_XR_SET_VOICE_TYPING_AS_DEFAULT,
     PAGE_ID_XR_SWIPE,
+    PAGE_ID_SANDFLY_EDGES,
+    PAGE_ID_SANDFLY_GESTURE_TOOLS,
+    PAGE_ID_SANDFLY_TYPING,
+    PAGE_ID_SANDFLY_PHYSICAL_KEYBOARDS,
+    PAGE_ID_SANDFLY_BRAILLE_KEYBOARD,
+    PAGE_ID_SANDFLY_ANNOUNCEMENTS,
+    PAGE_ID_SANDFLY_VOICES,
+    PAGE_ID_SANDFLY_RECOGNITION,
+    PAGE_ID_SANDFLY_CALLS,
+    PAGE_ID_SANDFLY_MACROS,
+    PAGE_ID_SANDFLY_SCRIPTS,
   }
 
   // LINT.ThenChange(//depot/google3/java/io/github/aaron_gh/sandfly/screenreader/overlay/google/analytics/ClearcutAnalyticsHelper.java:training_page,
