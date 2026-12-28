@@ -36,6 +36,7 @@ import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.compositor.AccessibilityNodeFeedbackUtils;
 import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
+import io.github.aaron_gh.sandfly.screenreader.compositor.ItemTypes;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.SystemBarCover;
 import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageContents;
 import io.github.aaron_gh.sandfly.screenreader.math.MathReading;
@@ -131,7 +132,7 @@ public class TreeNodesDescription {
     // Browse mode reads the runs of text around a link with bold words in them as one item.
     CharSequence lineOfRuns = BrowseBuffers.lineOfRuns(node);
     if (lineOfRuns != null) {
-      return lineOfRuns;
+      return withHeadingOf(node, lineOfRuns);
     }
     int descriptionOrder = globalVariables.getDescriptionOrder();
     CharSequence treeDescription = treeDescriptionWithLabel(node, event, shouldIterateChildren);
@@ -162,12 +163,59 @@ public class TreeNodesDescription {
     }
 
     // Disabled and read only state announcement should always be a postfix.
-    return isStateBeforeName(descriptionOrder)
-        ? CompositorUtils.joinCharSequences(
-            selectedState, treeDescription, disabledStateOrReadOnlyState)
-        : CompositorUtils.joinCharSequences(
-            treeDescription, selectedState, disabledStateOrReadOnlyState);
+    return withHeadingOf(
+        node,
+        isStateBeforeName(descriptionOrder)
+            ? CompositorUtils.joinCharSequences(
+                selectedState, treeDescription, disabledStateOrReadOnlyState)
+            : CompositorUtils.joinCharSequences(
+                treeDescription, selectedState, disabledStateOrReadOnlyState));
   }
+
+  /**
+   * {@code description}, the description of {@code node}, followed by the role of the heading
+   * that browse mode's item {@code node} is in or holds, such as "heading 2" for a link that is a
+   * heading's text, where headings are spoken.
+   */
+  private CharSequence withHeadingOf(AccessibilityNodeInfoCompat node, CharSequence description) {
+    if (!globalVariables.getSpeakRoles() || !globalVariables.isItemTypeSpoken(ItemTypes.HEADING)) {
+      return description;
+    }
+    AccessibilityNodeInfoCompat heading = BrowseBuffers.headingOf(node);
+    if (heading == null) {
+      return description;
+    }
+    int level = BrowseBuffers.headingLevel(heading);
+    CharSequence ownRole = node.getRoleDescription();
+    if (level > 0
+        && ownRole != null
+        && ownRole.toString().contains(Integer.toString(level))
+        && !TextUtils.isEmpty(
+            AccessibilityNodeFeedbackUtils.defaultRoleDescription(node, context, globalVariables))) {
+      // Chromium names the heading in the role of a link that is its text, "heading 2 link", and
+      // that role is said.
+      return description;
+    }
+    CharSequence headingRole = heading.getRoleDescription();
+    if (TextUtils.isEmpty(headingRole) || TextUtils.equals(headingRole, ownRole)) {
+      // Chromium gives such a heading the link's role too.
+      headingRole =
+          level >= 1 && level <= HEADING_NAMES.length
+              ? context.getString(HEADING_NAMES[level - 1])
+              : context.getString(R.string.heading_template);
+    }
+    return CompositorUtils.joinCharSequences(description, headingRole);
+  }
+
+  /** The names of headings by level, from heading 1 to heading 6. */
+  private static final int[] HEADING_NAMES = {
+    R.string.display_name_heading_1,
+    R.string.display_name_heading_2,
+    R.string.display_name_heading_3,
+    R.string.display_name_heading_4,
+    R.string.display_name_heading_5,
+    R.string.display_name_heading_6,
+  };
 
   /**
    * Returns the node tree description appended label information if it has the label information.
