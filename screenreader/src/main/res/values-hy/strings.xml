@@ -3539,8 +3539,8 @@
     <string name="shortcut_next_keyboard_language">Ստեղնաշարի հաջորդ լեզուն</string>
     <string name="shortcut_previous_keyboard_language">Ստեղնաշարի նախորդ լեզուն</string>
     <string name="sandfly_keyboard_fewer_languages">Ընտրված է ստեղնաշարի երկուսից պակաս լեզու</string>
-    <string name="action_move_to_top">Տեղափոխել վերև</string>
-    <string name="action_move_to_bottom">Տեղափոխել ներքև</string>
+    <string name="action_move_to_top">Տեղափոխել ամենավերև</string>
+    <string name="action_move_to_bottom">Տեղափոխել ամենաներքև</string>
     <string name="action_move_before">Տեղափոխել առաջ…</string>
     <string name="focus_text_inside_items_not_in_label">Միայն տարրի պիտակում չեղած տեքստը</string>
     <string name="focus_text_inside_items_now_not_in_label">Առանձին ֆոկուսավորել տարրերի ներսի տեքստը․ միայն տարրի պիտակում չեղած տեքստը</string>
