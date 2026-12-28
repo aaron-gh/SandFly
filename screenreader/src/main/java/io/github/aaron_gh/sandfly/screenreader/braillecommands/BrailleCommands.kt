@@ -66,7 +66,11 @@ object BrailleCommands {
     val profiles: List<Profile>,
   )
 
-  /** Default's cells before they are changed, by dot numbers. */
+  /**
+   * Default's cells before they are changed, by dot numbers. A cell runs what Space with the same
+   * dots runs on a braille display, as in VoiceOver's command mode; Find text, Find next text,
+   * Find previous text and Activate use cells that run nothing on a display.
+   */
   @JvmStatic
   fun builtIn(context: Context): Map<String, String> {
     fun value(id: Int) = context.getString(id)
@@ -75,19 +79,29 @@ object BrailleCommands {
       "1" to value(R.string.shortcut_value_previous),
       "56" to value(R.string.shortcut_value_select_next_setting),
       "23" to value(R.string.shortcut_value_select_previous_setting),
-      "5" to value(R.string.shortcut_value_selected_setting_next_action),
-      "2" to value(R.string.shortcut_value_selected_setting_previous_action),
+      "26" to value(R.string.shortcut_value_selected_setting_next_action),
+      "35" to value(R.string.shortcut_value_selected_setting_previous_action),
       "36" to value(R.string.shortcut_value_perform_click_action),
+      "356" to value(R.string.shortcut_value_perform_long_click_action),
       "12" to value(R.string.shortcut_value_back),
       "125" to value(R.string.shortcut_value_home),
-      "124" to value(R.string.shortcut_value_braille_find_text),
-      "1246" to value(R.string.shortcut_value_braille_find_next_text),
-      "1345" to value(R.string.shortcut_value_braille_find_previous_text),
       "1235" to value(R.string.shortcut_value_overview),
+      "1234" to value(R.string.shortcut_value_all_apps),
+      "1345" to value(R.string.shortcut_value_notifications),
       "12345" to value(R.string.shortcut_value_quick_settings),
-      "2345" to value(R.string.shortcut_value_first_in_screen),
-      "15" to value(R.string.shortcut_value_last_in_screen),
+      "123" to value(R.string.shortcut_value_first_in_screen),
+      "456" to value(R.string.shortcut_value_last_in_screen),
+      "135" to value(R.string.shortcut_value_scroll_forward),
+      "246" to value(R.string.shortcut_value_scroll_back),
+      "2345" to value(R.string.shortcut_value_next_window),
+      "1256" to value(R.string.shortcut_value_previous_window),
       "134" to value(R.string.shortcut_value_sandfly_breakout),
+      "34" to value(R.string.shortcut_value_screen_search),
+      "234" to value(R.string.shortcut_value_toggle_voice_feedback),
+      "156" to value(R.string.shortcut_value_media_control),
+      "124" to value(R.string.shortcut_value_braille_find_text),
+      "245" to value(R.string.shortcut_value_braille_find_next_text),
+      "16" to value(R.string.shortcut_value_braille_find_previous_text),
     )
   }
 

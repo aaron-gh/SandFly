@@ -252,27 +252,39 @@ Braille commands stay open after each command, until you swipe down with two fin
 
 Hold dots 4, 5 and 6 and swipe left to change to the next mode: from braille commands to app search, then to the braille keyboard when a text field is being edited, otherwise back to braille commands. When you open a text field from braille commands, the braille keyboard opens, and braille commands show again when it closes.
 
-The default cells are:
+The default cells are the Space chords of a braille display without Space, so a cell runs what Space with the same dots runs on a display. See [](#braille-displays-commands). The default cells are:
 
 | Cell | Command |
 | --- | --- |
-| Dot 4 | **Next item** |
 | Dot 1 | **Previous item** |
-| Dots 5 6 | **Next reading control** |
-| Dots 2 3 | **Previous reading control** |
-| Dot 5 | **Move reading control down or forward** |
-| Dot 2 | **Move reading control up or backward** |
-| Dots 3 6 | **Activate** |
+| Dot 4 | **Next item** |
 | Dots 1 2 | **Back** |
-| Dots 1 2 5 | **Home** |
+| Dots 1 6 | **Find previous text** |
+| Dots 2 3 | **Previous reading control** |
+| Dots 2 6 | **Move reading control down or forward** |
+| Dots 3 4 | **Screen search** |
+| Dots 3 5 | **Move reading control up or backward** |
+| Dots 3 6 | **Activate** |
+| Dots 5 6 | **Next reading control** |
+| Dots 1 2 3 | **Focus on first item on screen** |
 | Dots 1 2 4 | **Find text** |
-| Dots 1 2 4 6 | **Find next text** |
-| Dots 1 3 4 5 | **Find previous text** |
-| Dots 1 2 3 5 | **Overview** |
-| Dots 1 2 3 4 5 | **Quick Settings** |
-| Dots 2 3 4 5 | **Focus on first item on screen** |
-| Dots 1 5 | **Focus on last item on screen** |
+| Dots 1 2 5 | **Home** |
 | Dots 1 3 4 | **Open SandFly menu** |
+| Dots 1 3 5 | **Scroll forward** |
+| Dots 1 5 6 | **Play or pause media** |
+| Dots 2 3 4 | **Turn speech on or off** |
+| Dots 2 4 5 | **Find next text** |
+| Dots 2 4 6 | **Scroll back** |
+| Dots 3 5 6 | **Touch and hold** |
+| Dots 4 5 6 | **Focus on last item on screen** |
+| Dots 1 2 3 4 | **All apps** |
+| Dots 1 2 3 5 | **Overview** |
+| Dots 1 2 5 6 | **Previous window** |
+| Dots 1 3 4 5 | **Notifications** |
+| Dots 2 3 4 5 | **Next window** |
+| Dots 1 2 3 4 5 | **Quick Settings** |
+
+**Find text**, **Find next text**, **Find previous text** and **Activate** use cells that run nothing on a braille display.
 
 #### Search for an app {#braille-commands-apps}
 
@@ -376,7 +388,7 @@ The **Navigate to braille display settings** command, in the **Braille** group o
 Commands run from Space with dots 1 to 6. The commands are the same on every display with a braille keyboard. Dots without Space type in text fields. Outside text fields:
 
 - Dot 7 deletes, and dot 8 presses Enter or activates the item.
-- In browse mode, a letter moves to the next element of its type, such as dots 1 2 5 for the next heading. With dot 7 it moves to the previous one, and with dot 8 it moves to the next one outside browse mode.
+- In browse mode, a letter moves to the next element of its type, such as dots 1 2 5 for the next heading. With dot 7 it moves to the previous one.
 
 The default commands are:
 
