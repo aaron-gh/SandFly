@@ -618,7 +618,7 @@
   <string name="gesture_name_touch_explore">Ukuhlola kokuthinta</string>
   <string name="gesture_name_double_tap">Thepha kabili</string>
   <string name="gesture_name_double_tap_xr">Ukuncinza kabili</string>
-  <string name="gesture_name_double_tap_and_hold">Thepha futhi ubambe</string>
+  <string name="gesture_name_double_tap_and_hold">Thepha kabili futhi ubambe</string>
   <string name="gesture_name_double_tap_and_hold_xr">Ukuncinza ungadedeli</string>
   <string name="gesture_name_2finger_tap_hold">Thepha futhi ubambe ngeminwe emi-2</string>
   <string name="gesture_name_3finger_tap_hold">Thepha futhi ubambe ngeminwe emi-3</string>

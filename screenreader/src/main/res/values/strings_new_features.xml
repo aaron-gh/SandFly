@@ -646,7 +646,7 @@
     <!-- Heading of a feature on a new features page: the name of the feature in the app. [CHAR_LIMIT=NONE] -->
     <string name="new_features_27_0_f150_heading">Script API version 10</string>
     <!-- Text about a feature on a new features page. [CHAR_LIMIT=NONE] -->
-    <string name="new_features_27_0_f150">Sf.onFocus and sf.onActions take a filter, { id, idContains }, so that the function is called only for items with a matching resource ID, and scripts with filters no longer slow down every swipe. Items given to hooks read each field only when the script uses it: rawget and next give only the fields used so far. Script rules are checked with fewer calls to apps.</string>
+    <string name="new_features_27_0_f150">sf.onFocus and sf.onActions take a filter, { id, idContains }, so that the function is called only for items with a matching resource ID, and scripts with filters no longer slow down every swipe. Items given to hooks read each field only when the script uses it: rawget and next give only the fields used so far. Script rules are checked with fewer calls to apps.</string>
     <!-- Heading of a feature on a new features page: the name of the feature in the app. [CHAR_LIMIT=NONE] -->
     <string name="new_features_27_0_f151_heading">Share</string>
     <!-- Text about a feature on a new features page. [CHAR_LIMIT=NONE] -->

@@ -618,7 +618,7 @@
   <string name="gesture_name_touch_explore">Atinge Explorează</string>
   <string name="gesture_name_double_tap">Atinge de două ori</string>
   <string name="gesture_name_double_tap_xr">Ciupește de două ori</string>
-  <string name="gesture_name_double_tap_and_hold">Atinge lung</string>
+  <string name="gesture_name_double_tap_and_hold">Atinge de două ori și menține</string>
   <string name="gesture_name_double_tap_and_hold_xr">Ciupește lung</string>
   <string name="gesture_name_2finger_tap_hold">Atingeți lung cu două degete</string>
   <string name="gesture_name_3finger_tap_hold">Atinge lung cu trei degete</string>
