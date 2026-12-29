@@ -1,0 +1,70 @@
+/*
+ * Copyright 2026 SandFly contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package io.github.aaron_gh.sandfly.screenreader
+
+import android.view.accessibility.AccessibilityNodeInfo
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import io.github.aaron_gh.sandfly.utils.output.CopySelection
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** Words the framework's own word rule cannot reach, in text the framework moves through. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class CombiningMarkWordTest {
+  private fun editText(nodeText: String) =
+    AccessibilityNodeInfoCompat.wrap(AccessibilityNodeInfo.obtain()).apply {
+      className = "android.widget.EditText"
+      packageName = "example.app"
+      text = nodeText
+      isEditable = true
+      isFocused = true
+    }
+
+  private fun traversal() = GranularityTraversal(null, CopySelection(), null)
+
+  @Test
+  fun aMalayalamWordIsMovedOverBackwards() {
+    assertTrue(
+      traversal().traverseWordEndingInCombiningMark(editText("ഞാൻ ഇവിടെ ഉണ്ട്"), false, null)
+    )
+  }
+
+  @Test
+  fun aWordEndingInALetterOrDigitIsLeftToTheFramework() {
+    assertFalse(traversal().traverseWordEndingInCombiningMark(editText("one two"), false, null))
+  }
+
+  @Test
+  fun aMoveForwardIsLeftToTheFramework() {
+    assertFalse(
+      traversal().traverseWordEndingInCombiningMark(editText("ഞാൻ ഇവിടെ ഉണ്ട്"), true, null)
+    )
+  }
+
+  @Test
+  fun onlyASegmentWithALetterThatEndsInAMarkCounts() {
+    assertTrue(GranularityTraversal.endsInCombiningMark("ഇവിടെ", 0, 5))
+    assertFalse(GranularityTraversal.endsInCombiningMark("two", 0, 3))
+    // An emoji is not one of these words, so the framework's own emoji handling stays in charge.
+    assertFalse(GranularityTraversal.endsInCombiningMark("\uD83D\uDE00", 0, 2))
+  }
+}

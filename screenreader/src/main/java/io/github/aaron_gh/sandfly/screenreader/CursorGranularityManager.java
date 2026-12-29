@@ -752,6 +752,19 @@ public class CursorGranularityManager {
         frameworkTextMoves.onCursorSet(currentNode);
         noteMove(requestedGranularity, forward, currentNode, count, "SandFly over an emoji", true);
         return SUCCESS;
+      } else if (requestedGranularity == CursorGranularity.WORD
+          && !isSelectionModeActive()
+          && granularityTraversal.traverseWordEndingInCombiningMark(
+              currentNode, forward, eventId)) {
+        frameworkTextMoves.onCursorSet(currentNode);
+        noteMove(
+            requestedGranularity,
+            forward,
+            currentNode,
+            count,
+            "SandFly over a word ending in a mark",
+            true);
+        return SUCCESS;
       } else {
         showWebTextOnScreen(currentNode, eventId);
         FrameworkTextMoves.@Nullable Move spoken =

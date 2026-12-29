@@ -452,6 +452,93 @@ public final class GranularityTraversal {
   }
 
   /**
+   * Moves the cursor of text the framework moves through, a focused edit text or selectable text,
+   * back over the previous word when the framework's own word rule cannot reach it. The framework
+   * takes a word only when a letter or a digit is the character before its end; in Malayalam and
+   * the other Indic scripts a word ends in a vowel sign, a virama or an anusvara, which is neither,
+   * so the framework goes back past the word. Every other word, a move forward, which reaches such
+   * a word, and other granularities are left to the framework, so its cursor stays the only one.
+   *
+   * @return {@code true} if the cursor moved back over such a word.
+   */
+  public boolean traverseWordEndingInCombiningMark(
+      AccessibilityNodeInfoCompat node, boolean forward, EventId eventId) {
+    if (forward) {
+      return false;
+    }
+    boolean editing = Role.getRole(node) == Role.ROLE_EDIT_TEXT && node.isFocused();
+    if (!(editing || AccessibilityNodeInfoUtils.isNonEditableSelectableText(node))
+        || !node.refresh()) {
+      return false;
+    }
+    CharSequence text = getIterableTextForAccessibility(node);
+    if (TextUtils.isEmpty(text)) {
+      return false;
+    }
+    int current = node.getTextSelectionStart();
+    if (current < 0) {
+      // No cursor yet: the framework starts from the end the move goes away from.
+      current = text.length();
+    }
+    if (current > text.length()) {
+      return false;
+    }
+    TextSegmentIterator iterator =
+        GranularityIterator.getIteratorForGranularity(text, CursorGranularity.WORD.value);
+    int[] range = iterator.preceding(current);
+    if (range == null || !endsInCombiningMark(text, range[0], range[1])) {
+      return false;
+    }
+    int cursor = range[0];
+    if (editing) {
+      pipelineReturner.ifPresent(
+          feedbackReturner ->
+              feedbackReturner.returnFeedback(
+                  Feedback.create(
+                      eventId,
+                      Feedback.part()
+                          .setEdit(Feedback.edit(node, MOVE_CURSOR).setCursorIndex(cursor).build())
+                          .build())));
+    } else {
+      // Selectable text keeps its traversal cursor as its selection, as the framework does.
+      Bundle args = new Bundle();
+      args.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_START_INT, cursor);
+      args.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_END_INT, cursor);
+      pipelineReturner.ifPresent(
+          feedbackReturner ->
+              feedbackReturner.returnFeedback(
+                  eventId,
+                  Feedback.nodeAction(
+                      node, AccessibilityNodeInfoCompat.ACTION_SET_SELECTION, args)));
+    }
+    sendViewTextTraversedAtGranularityEvent(
+        range[0], range[1], false, text, CursorGranularity.WORD.value, node, eventId);
+    return true;
+  }
+
+  /**
+   * Whether the word from {@code start} to {@code end} has a letter or a digit in it and ends in a
+   * character that is neither, as Malayalam and the other Indic scripts write their words. A
+   * segment with no letter or digit, such as an emoji, is not one of these words.
+   */
+  static boolean endsInCombiningMark(CharSequence text, int start, int end) {
+    if (start < 0 || end <= start || end > text.length()) {
+      return false;
+    }
+    if (Character.isLetterOrDigit(Character.codePointBefore(text, end))) {
+      return false;
+    }
+    for (int i = start; i < end; ) {
+      int codePoint = Character.codePointAt(text, i);
+      if (Character.isLetterOrDigit(codePoint)) {
+        return true;
+      }
+      i += Character.charCount(codePoint);
+    }
+    return false;
+  }
+
+  /**
    * Gets the iterator for granularity traversal. Talkback can handle character, word, line and
    * paragraph granularity movements. If the granularity is not supported by Talkback, it returns
    * {@code null}.
