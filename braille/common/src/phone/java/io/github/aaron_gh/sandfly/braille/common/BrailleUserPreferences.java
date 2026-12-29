@@ -1342,6 +1342,14 @@ public class BrailleUserPreferences {
             context.getResources().getBoolean(R.bool.pref_bd_uncontracted_word_at_cursor_default));
   }
 
+  /** Reads where the status cell of a braille display is: "off", "left" or "right". */
+  public static String readStatusCell(Context context) {
+    return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .getString(
+            context.getString(R.string.pref_bd_status_cell_key),
+            context.getString(R.string.pref_bd_status_cell_default));
+  }
+
   public static boolean readCursorOnNonEditable(Context context) {
     return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
         .getBoolean(

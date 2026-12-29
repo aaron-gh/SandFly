@@ -236,6 +236,17 @@ public class ContentHelper {
     return result;
   }
 
+  /** Whether the content continues before the shown part. */
+  public boolean hasTextBefore() {
+    return currentTranslationResult != null && wrapStrategyRetriever.getWrapStrategy().canPanUp();
+  }
+
+  /** Whether the content continues after the shown part. */
+  public boolean hasTextAfter() {
+    return currentTranslationResult != null
+        && wrapStrategyRetriever.getWrapStrategy().canPanDown();
+  }
+
   /** The cells of a range of the content, with dots for cursors and selections. */
   public byte[] overlaidCells(int start, int end) {
     return overlaidBrailleContent.subword(start, end).toByteArray();

@@ -677,6 +677,18 @@ public class CellsContentManager implements CellsContentConsumer {
     return type;
   }
 
+  /** Whether the shown content continues before the display. */
+  public boolean hasTextBefore() {
+    DisplayInfoWrapper wrapper = getCurrentDisplayInfoWrapper();
+    return wrapper.hasDisplayInfo() && wrapper.getContentHelper().hasTextBefore();
+  }
+
+  /** Whether the shown content continues after the display. */
+  public boolean hasTextAfter() {
+    DisplayInfoWrapper wrapper = getCurrentDisplayInfoWrapper();
+    return wrapper.hasDisplayInfo() && wrapper.getContentHelper().hasTextAfter();
+  }
+
   private DisplayInfoWrapper getCurrentDisplayInfoWrapper() {
     // Timed message has higher priority than common message.
     if (timedMessagePopupWrapper.hasDisplayInfo()) {
