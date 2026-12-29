@@ -77,6 +77,20 @@ public class ContentHelper {
   /** Whether the content is the review cursor's line, whose cursor has the review cursor dots. */
   private boolean reviewCursor;
 
+  /** The rows after the line of a multi-line display that pages, and their width; 0 otherwise. */
+  private int pageRows;
+
+  private int pageRowWidth;
+
+  /** The source of the content shown before, to keep a text field's page while typing in it. */
+  @Nullable private Source lastSource;
+
+  /** Sets the rows of a multi-line display that pages, or 0 for a single line. */
+  public void setPage(int rowWidth, int rows) {
+    pageRowWidth = rowWidth;
+    pageRows = rows;
+  }
+
   /** Rows of a multi-line display after the shown line, as cell ranges, for routing keys. */
   private List<int[]> rowsAfterWindow = new ArrayList<>();
 
@@ -175,6 +189,18 @@ public class ContentHelper {
       boolean reviewCursor) {
     this.reviewCursor = reviewCursor;
     WrapStrategy wrapStrategy = wrapStrategyRetriever.getWrapStrategy();
+    // A text field's page on a multi-line display, kept while its cursor stays on it.
+    int keptPageStart = -1;
+    byte[] cellsBeforePage = null;
+    if (pageRows > 0
+        && source == Source.IME
+        && lastSource == Source.IME
+        && currentTranslationResult != null) {
+      keptPageStart = wrapStrategy.getDisplayStart();
+      cellsBeforePage =
+          brailleContent.subword(0, min(keptPageStart, brailleContent.size())).toByteArray();
+    }
+    lastSource = source;
     int newPanPosition =
         getPanPosition(
             panStrategy,
@@ -196,6 +222,9 @@ public class ContentHelper {
       wrapStrategy.panTo(newPanPosition, /* fix= */ false);
     } else {
       wrapStrategy.panTo(selection.end, /* fix= */ true);
+      if (cellsBeforePage != null) {
+        keepPage(wrapStrategy, keptPageStart, cellsBeforePage, selection.end);
+      }
     }
     return getDisplayInfo(
         translationResult.text(),
@@ -290,6 +319,28 @@ public class ContentHelper {
     return end;
   }
 
+  /**
+   * Shows the page from {@code pageStart} again if the content before it is unchanged and the
+   * cursor at {@code cursor} is still on it, so that typing doesn't move the line to the top.
+   */
+  private void keepPage(
+      WrapStrategy wrapStrategy, int pageStart, byte[] cellsBeforePage, int cursor) {
+    if (pageStart > brailleContent.size()
+        || !java.util.Arrays.equals(
+            cellsBeforePage, brailleContent.subword(0, pageStart).toByteArray())) {
+      return;
+    }
+    int cursorLine = wrapStrategy.getDisplayStart();
+    wrapStrategy.panToLineStart(pageStart);
+    int start = wrapStrategy.getDisplayStart();
+    int end = pageEnd(pageRowWidth, pageRows);
+    boolean onPage =
+        cursor >= start && (cursor < end || (cursor == end && end >= brailleContent.size() - 1));
+    if (!onPage) {
+      wrapStrategy.panTo(cursorLine, /* fix= */ true);
+    }
+  }
+
   /** The first cell of the shown line. */
   public int displayStart() {
     return currentTranslationResult == null
@@ -304,7 +355,7 @@ public class ContentHelper {
       return null;
     }
     WrapStrategy wrapStrategy = wrapStrategyRetriever.getWrapStrategy();
-    wrapStrategy.panTo(position, /* fix= */ false);
+    wrapStrategy.panToLineStart(position);
     return getDisplayInfo(
         currentTranslationResult.text(),
         wrapStrategy.getDisplayStart(),

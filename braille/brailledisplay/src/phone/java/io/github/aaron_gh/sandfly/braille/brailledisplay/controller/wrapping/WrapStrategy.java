@@ -312,6 +312,52 @@ public abstract class WrapStrategy {
     displayEnd = lineBreaks.keyAt(index + 1);
   }
 
+  /**
+   * Shows the line that starts at {@code position}, with the lines laid out again from there, so
+   * that the line is as full as the width allows. A page of a multi-line display starts so.
+   */
+  public void panToLineStart(int position) {
+    if (!isValid) {
+      return;
+    }
+    position = clampPosition(position);
+    lineBreaks.clear();
+    calculateLineBreaks(position);
+    // The line from here is as full as words allow, whatever breaks the content's own layout has
+    // inside it, such as an editor's, which are measured from the start of the text.
+    int lineEnd = wordWrapEnd(position);
+    int next = lineBreaks.indexOfKey(position) + 1;
+    while (next > 0 && next < lineBreaks.size() && lineBreaks.keyAt(next) < lineEnd) {
+      lineBreaks.removeAt(next);
+    }
+    lineBreaks.put(lineEnd, LINE_BREAK);
+    int index = lineBreaks.indexOfKey(position);
+    if (index < 0 || index >= lineBreaks.size() - 1) {
+      return;
+    }
+    displayStart = lineBreaks.keyAt(index);
+    displayEnd = lineBreaks.keyAt(index + 1);
+  }
+
+  /** The end of a line from {@code start}: the last word that fits, or a line break before it. */
+  private int wordWrapEnd(int start) {
+    int size = translation.cells().size();
+    int limit = Math.min(start + displayWidth, size);
+    int split = findRightLimit(splitPoints, start);
+    if (split > start && split <= limit) {
+      return split;
+    }
+    if (limit >= size || translation.cells().get(limit).isEmpty()) {
+      return limit;
+    }
+    for (int i = limit - 1; i > start; i--) {
+      if (translation.cells().get(i).isEmpty()) {
+        return i;
+      }
+    }
+    return limit;
+  }
+
   /** Whether {@link #panUp} would move to earlier content. */
   public boolean canPanUp() {
     if (!isValid) {

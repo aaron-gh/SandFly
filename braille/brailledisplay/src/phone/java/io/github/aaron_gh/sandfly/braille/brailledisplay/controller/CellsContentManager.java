@@ -186,6 +186,9 @@ public class CellsContentManager implements CellsContentConsumer {
                 wrapStrategyRetriever,
                 () -> new BrailleCharacter(BrailleUserPreferences.readCursorDots(context)),
                 () -> new BrailleCharacter(BrailleUserPreferences.readReviewCursorDots(context))));
+    if (this.pageMode) {
+      commonDisplayInfoWrapper.getContentHelper().setPage(rowWidth, this.rowsAfterLine);
+    }
     timedMessagePopupWrapper =
         new DisplayInfoWrapper(
             new ContentHelper(translatorManager, new WordWrapStrategy(numTextCells)));
