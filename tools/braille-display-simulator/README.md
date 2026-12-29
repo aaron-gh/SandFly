@@ -64,3 +64,19 @@ printf 'chord 4 space\nquit\n' | nc 127.0.0.1 35556
 Entry keys are `dot1` to `dot8` (or `1` to `8`), `space` (B9), `b10`, `b11`, `b12` and `f1` to `f4`. `--identity "SuperVario 40"` makes a display with display and routing keys only.
 
 For SandFly's log, set its log level to verbose and `adb shell setprop log.tag.BrlttyEncoder VERBOSE`: each key press and release is logged with its name, and `BdController` logs the event each combination gives.
+
+## USB HID braille display
+
+`hid_sim.py` is a display that uses the HID braille standard: 40 cells, dots 1 to 8, Space, pan left and right, and 40 routing keys. It is a USB HID gadget on the dummy USB controller of the emulator's kernel (Android 16 images have it), made with `hid_gadget.sh` and the report descriptor in `hid_report_desc.bin`. Android sees a USB device, 1209:7A00 "Virtual HID Braille 40", and SandFly connects to it through Android's braille HID support.
+
+```sh
+adb root
+adb push hid_report_desc.bin /data/local/tmp/report_desc.bin
+adb push hid_gadget.sh /data/local/tmp/
+adb shell sh /data/local/tmp/hid_gadget.sh        # plugs the display in
+python3 hid_sim.py --serial emulator-5580 --control 127.0.0.1:35558
+```
+
+`echo "" > /config/usb_gadget/braille/UDC` unplugs it, and `echo dummy_udc.0 > /config/usb_gadget/braille/UDC` plugs it in again. Stop `hid_sim.py` before unplugging: `/dev/hidg0` held open across an unplug can't be opened again until the next plug. Without `hid_sim.py` reading `/dev/hidg0`, Android's first write of cells times out and the connection ends.
+
+The control port takes the commands of `baum_sim.py`; the keys are `1` to `8`, `space`, `panleft` and `panright`.

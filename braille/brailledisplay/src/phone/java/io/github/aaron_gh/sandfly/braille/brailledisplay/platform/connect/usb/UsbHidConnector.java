@@ -49,11 +49,18 @@ public class UsbHidConnector extends HidConnector {
       BrailleDisplayLog.w(TAG, "BrailleDisplayController already connected");
       return;
     }
-    getBrailleDisplayController()
-        .connect(
-            ((ConnectableUsbDevice) getDevice()).usbDevice(),
-            new BrailleDisplayCallback(
-                getBrailleDisplayController(), getConnectorCallback(), getDevice()));
+    try {
+      getBrailleDisplayController()
+          .connect(
+              ((ConnectableUsbDevice) getDevice()).usbDevice(),
+              new BrailleDisplayCallback(
+                  getBrailleDisplayController(), getConnectorCallback(), getDevice()));
+    } catch (SecurityException | IllegalArgumentException | IllegalStateException e) {
+      // Android refuses the device, such as one without USB permission or that isn't a braille
+      // display.
+      BrailleDisplayLog.w(TAG, "BrailleDisplayController refused the device", e);
+      getConnectorCallback().onConnectFailure(getDevice(), e);
+    }
   }
 
   @Override

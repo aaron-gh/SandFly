@@ -63,7 +63,13 @@ public class BtHidConnector extends HidConnector {
     callback =
         new BtBrailleDisplayCallback(
             getBrailleDisplayController(), getConnectorCallback(), getDevice());
-    getBrailleDisplayController().connect(device, callback);
+    try {
+      getBrailleDisplayController().connect(device, callback);
+    } catch (SecurityException | IllegalArgumentException | IllegalStateException e) {
+      // Android refuses the device, such as one that isn't a braille display.
+      BrailleDisplayLog.w(TAG, "BrailleDisplayController refused the device", e);
+      getConnectorCallback().onConnectFailure(getDevice(), e);
+    }
   }
 
   @Override

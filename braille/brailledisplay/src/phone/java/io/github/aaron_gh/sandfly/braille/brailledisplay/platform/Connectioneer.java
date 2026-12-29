@@ -37,6 +37,8 @@ import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.Connec
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.ConnectManagerProxy;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.D2dConnection;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableDevice;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.usb.UsbConnectManager;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableUsbDevice;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.usb.UsbAttachedReceiver;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.lib.SetupWizardFinishReceiver;
 import io.github.aaron_gh.sandfly.braille.brltty.BrailleDisplayProperties;
@@ -666,8 +668,19 @@ public class Connectioneer {
           BrailleDisplayLog.d(TAG, "onUsbAttached");
           // TODO: Disable it in SUW util we can prevent USB users going to restore
           // process.
-          if (!shouldUseUsbConnection() || !SettingsUtils.allowLinksOutOfSettings(context)) {
+          if (!SettingsUtils.allowLinksOutOfSettings(context)) {
             return;
+          }
+          if (!shouldUseUsbConnection()) {
+            // A device whose IDs aren't known can still be a display that uses HID braille. It
+            // connects only while braille display is on and no display is connected, so that
+            // plugging in another HID device, such as a game controller, turns nothing on.
+            if (!(device instanceof ConnectableUsbDevice usbDevice)
+                || !isBrailleDisplayEnabled()
+                || isConnectingOrConnected()
+                || !UsbConnectManager.mayBeHidBrailleDisplay(context, usbDevice.usbDevice())) {
+              return;
+            }
           }
           if (!isBrailleDisplayEnabled()) {
             enableBrailleDisplay();

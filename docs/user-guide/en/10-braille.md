@@ -344,7 +344,7 @@ SandFly shows text on refreshable braille displays and takes commands and typing
 
 A display in the list is **Active** when connected, **Saved, available** or **Available** when it can connect, or **Saved** when it is out of range. Choose a saved display to **Disconnect** or **Forget** it. With **Auto-connect** on, saved displays connect when nearby. It's on by default.
 
-On Android 15 and later, SandFly also connects to displays that use the HID braille standard over Bluetooth. The list shows every Bluetooth device that offers HID, so other HID devices, such as keyboards, can appear in it; connecting checks that the device is a braille display.
+On Android 15 and later, SandFly also connects to displays that use the HID braille standard, over Bluetooth or USB. The list shows every Bluetooth device that offers HID, so other HID devices, such as keyboards, can appear in it; connecting checks that the device is a braille display. A USB device that SandFly doesn't know, but that could be a HID braille display, connects when it is plugged in while **Use braille display** is on and no display is connected; Android asks to allow SandFly to use it. Keyboards and mice aren't tried.
 
 EuroBraille displays are supported, including the b.note, b.note 2, b.book and b.book 2, with their keypads and navigation keys.
 
