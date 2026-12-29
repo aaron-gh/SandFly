@@ -1334,6 +1334,14 @@ public class BrailleUserPreferences {
             context.getResources().getBoolean(R.bool.pref_bd_word_wrap_default));
   }
 
+  /** Reads whether a braille display shows the word at the cursor of a text field uncontracted. */
+  public static boolean readUncontractedWordAtCursor(Context context) {
+    return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .getBoolean(
+            context.getString(R.string.pref_bd_uncontracted_word_at_cursor_key),
+            context.getResources().getBoolean(R.bool.pref_bd_uncontracted_word_at_cursor_default));
+  }
+
   public static boolean readCursorOnNonEditable(Context context) {
     return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
         .getBoolean(
