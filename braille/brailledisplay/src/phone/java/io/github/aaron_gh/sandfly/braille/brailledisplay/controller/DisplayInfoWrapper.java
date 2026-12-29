@@ -98,6 +98,20 @@ public class DisplayInfoWrapper {
     }
   }
 
+  /** Shows the line that starts at cell {@code position}. Returns whether there is content. */
+  public boolean panTo(int position) {
+    if (!hasDisplayInfo()) {
+      return false;
+    }
+    DisplayInfo newDisplayInfo = contentHelper.panTo(position, displayInfo.source());
+    if (newDisplayInfo == null) {
+      return false;
+    }
+    displayInfo = newDisplayInfo;
+    reset();
+    return true;
+  }
+
   /** Retranslates the content. */
   public void retranslate() {
     if (hasDisplayInfo() && displayInfo.source() == DisplayInfo.Source.DEFAULT) {

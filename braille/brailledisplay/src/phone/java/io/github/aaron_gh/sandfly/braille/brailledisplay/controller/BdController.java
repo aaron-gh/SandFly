@@ -599,6 +599,22 @@ public class BdController implements Controller {
         }
 
         @Override
+        public void showList(CharSequence item, List<FollowingItem> following) {
+          CellsContent content = new CellsContent(item);
+          content.setFollowingItems(following);
+          cellsContentManager.setContent(content, CellsContentConsumer.Reason.BRAILLE_WORKSPACE);
+        }
+
+        @Nullable
+        @Override
+        public FollowingItem itemOnRow(int routingPosition) {
+          if (layout == null || !layout.pageMode) {
+            return null;
+          }
+          return cellsContentManager.getItemOnRow(layout.rowAfterLine(pagePosition(routingPosition)));
+        }
+
+        @Override
         public void showEditor(ResultForDisplay result) {
           updateDisplay(result);
         }
