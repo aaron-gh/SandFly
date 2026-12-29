@@ -20,7 +20,17 @@ public class SupportedDeviceBm extends SupportedDevice {
   private static final ImmutableSet<Pair<Integer, Integer>> VENDOR_PROD_IDS =
       ImmutableSet.of(
           // Baum [Refreshabraille 18 (18 cells)]
-          new Pair<>(0X0904, 0X3000));
+          new Pair<>(0X0904, 0X3000),
+          // Baum [Vario 40 (40 cells)]
+          new Pair<>(0X0403, 0XFE70),
+          // Baum [PocketVario (24 cells)]
+          new Pair<>(0X0403, 0XFE71),
+          // Baum [SuperVario 40 (40 cells)]
+          new Pair<>(0X0403, 0XFE72),
+          // Baum [SuperVario 32 (32 cells)]
+          new Pair<>(0X0403, 0XFE73),
+          // Baum [SuperVario 64 (64 cells)]
+          new Pair<>(0X0403, 0XFE74));
 
   @Override
   public String driverCode() {
