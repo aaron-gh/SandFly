@@ -197,7 +197,12 @@ public class BrlttyEncoder implements Encoder, TableLoader {
         return command;
       }
       if (tracker != null) {
-        tracker.onKey(command >>> 16, code == BrailleInputEvent.CMD_RAW_KEY_PRESS, now);
+        int value = command >>> 16;
+        boolean press = code == BrailleInputEvent.CMD_RAW_KEY_PRESS;
+        if (Log.isLoggable(TAG, Log.VERBOSE)) {
+          Log.v(TAG, (press ? "press " : "release ") + value + " " + tracker.nameOf(value));
+        }
+        tracker.onKey(value, press, now);
       }
     }
   }
