@@ -467,7 +467,35 @@ final class BrailleWorkspace {
     return stopwatchElapsed + (stopwatchStart == 0 ? 0 : SystemClock.uptimeMillis() - stopwatchStart);
   }
 
+  /** The timer and stopwatch list while it shows, kept up to date each second. */
+  @Nullable private List<Item> timerItems;
+
+  private final Runnable timerTick = this::tickTimers;
+
   private void showTimers(int selected) {
+    timerItems = timerItems(selected);
+    showList(timerItems, selected, () -> showMenu(MENU_TIMER));
+    timerHandler.removeCallbacks(timerTick);
+    timerHandler.postDelayed(timerTick, TIMER_TICK_MS);
+  }
+
+  /** Shows the time of the timer and stopwatch again, while their list shows, without speech. */
+  private void tickTimers() {
+    if (!active || timerItems == null || items != timerItems || prompt != null
+        || (field != null && !listOverField)) {
+      timerItems = null;
+      return;
+    }
+    timerItems = timerItems(index);
+    items = timerItems;
+    index = Math.min(index, items.size() - 1);
+    host.showText(items.get(index).text());
+    timerHandler.postDelayed(timerTick, TIMER_TICK_MS);
+  }
+
+  private static final long TIMER_TICK_MS = 1000;
+
+  private List<Item> timerItems(int selected) {
     List<Item> list = new ArrayList<>();
     if (timerEnd > 0) {
       String left = duration(timerEnd - SystemClock.uptimeMillis());
@@ -525,7 +553,7 @@ final class BrailleWorkspace {
                 }));
       }
     }
-    showList(list, selected, () -> showMenu(MENU_TIMER));
+    return list;
   }
 
   /** Starts a timer for the minutes typed, which can be a calculation such as 90/60. */
