@@ -578,10 +578,10 @@ For developers, the API is described in [Using the braille display from another 
 Braille notes are text notes kept in SandFly, to write and read with a braille display or the braille keyboard. Go to **Braille** > **Braille notes** in SandFly settings, or run **Open braille notes**: a SandFly command in the **Braille** group of **Commands**, and a braille display command in the **Basic controls** group. Both have no gesture or keys until you assign them.
 
 - **New note** opens an empty note.
-- **Open a file** makes a note from a text file or a BRF file of up to 2 MB. A BRF file shows on the braille display as its cells, without translation.
+- **Open a file** makes a note from a text file or a BRF file of up to 2 MB. A BRF file shows on the braille display as its cells, without translation. Its lines are joined where they were broken only to fit its line length, so that the text wraps to the cells of your display; paragraphs, blank lines and indented lines stay as they are, and page breaks are dropped.
 - Each note is listed by its first line, with the time it last changed.
 
-A note is a text field, saved when you leave it. A note left empty is deleted. The **More options** menu has **Share**, which sends the text to another app, **Share as BRF**, which sends it as a BRF file in the reading language and braille grade of the braille display, 40 cells a line and 25 lines a page, and **Delete**.
+A note is a text field, saved when you leave it. A note left empty is deleted. The **More options** menu has **Share**, which sends the text to another app, **Share as BRF**, which sends it as a BRF file in the reading language and braille grade of the braille display, and **Delete**. **Share as BRF** asks for **Cells per line** and **Lines per page** (0 for no page breaks), 40 and 25 the first time, then the numbers you chose last; lines break between words.
 
 ### Braille dictionary and symbol dictionary {#braille-dictionaries}
 

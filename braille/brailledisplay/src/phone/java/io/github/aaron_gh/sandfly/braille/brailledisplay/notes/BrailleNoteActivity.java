@@ -17,13 +17,18 @@ package io.github.aaron_gh.sandfly.braille.brailledisplay.notes;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -54,6 +59,9 @@ public class BrailleNoteActivity extends AppCompatActivity {
   private static final int MENU_SHARE = 1;
   private static final int MENU_DELETE = 2;
   private static final int MENU_SHARE_BRF = 3;
+  private static final String BRF_PREFS = "braille_notes";
+  private static final String PREF_CELLS = "brf_line_cells";
+  private static final String PREF_LINES = "brf_page_lines";
   private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
   private File note;
@@ -92,10 +100,15 @@ public class BrailleNoteActivity extends AppCompatActivity {
     if (savedInstanceState == null) {
       text.setText(savedText);
     }
-    setContentView(
+    // Without fitting the system windows, Android 15 and later draw the first lines under the
+    // action bar.
+    FrameLayout root = new FrameLayout(this);
+    root.setFitsSystemWindows(true);
+    root.addView(
         text,
         new ViewGroup.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    setContentView(root);
     if (getSupportActionBar() != null) {
       getSupportActionBar().setDisplayHomeAsUpEnabled(true);
     }
@@ -159,7 +172,7 @@ public class BrailleNoteActivity extends AppCompatActivity {
       return true;
     }
     if (item.getItemId() == MENU_SHARE_BRF) {
-      shareBrf(text.getText().toString());
+      askBrfLayout(text.getText().toString());
       return true;
     }
     if (item.getItemId() == MENU_DELETE) {
@@ -188,8 +201,59 @@ public class BrailleNoteActivity extends AppCompatActivity {
     super.onDestroy();
   }
 
+  /** Asks for the cells per line and lines per page of the BRF file, then shares it. */
+  private void askBrfLayout(String content) {
+    SharedPreferences prefs = getSharedPreferences(BRF_PREFS, MODE_PRIVATE);
+    int padding = Math.round(24 * getResources().getDisplayMetrics().density);
+    LinearLayout layout = new LinearLayout(this);
+    layout.setOrientation(LinearLayout.VERTICAL);
+    layout.setPadding(padding, padding / 2, padding, 0);
+    EditText cells =
+        numberField(layout, R.string.braille_notes_brf_line_cells, prefs.getInt(PREF_CELLS, 40));
+    EditText lines =
+        numberField(layout, R.string.braille_notes_brf_page_lines, prefs.getInt(PREF_LINES, 25));
+    new AlertDialog.Builder(this)
+        .setTitle(R.string.braille_notes_share_brf)
+        .setView(layout)
+        .setPositiveButton(
+            R.string.braille_notes_share,
+            (dialog, which) -> {
+              int lineCells = clamp(parse(cells, 40), 10, 200);
+              int pageLines = clamp(parse(lines, 25), 0, 200);
+              prefs.edit().putInt(PREF_CELLS, lineCells).putInt(PREF_LINES, pageLines).apply();
+              shareBrf(content, lineCells, pageLines);
+            })
+        .setNegativeButton(android.R.string.cancel, null)
+        .show();
+  }
+
+  private EditText numberField(LinearLayout layout, int label, int value) {
+    TextView title = new TextView(this);
+    title.setText(label);
+    EditText field = new EditText(this);
+    field.setId(View.generateViewId());
+    field.setInputType(InputType.TYPE_CLASS_NUMBER);
+    field.setText(String.valueOf(value));
+    title.setLabelFor(field.getId());
+    layout.addView(title);
+    layout.addView(field);
+    return field;
+  }
+
+  private static int parse(EditText field, int fallback) {
+    try {
+      return Integer.parseInt(field.getText().toString().trim());
+    } catch (NumberFormatException e) {
+      return fallback;
+    }
+  }
+
+  private static int clamp(int value, int min, int max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
   /** Shares the note as a BRF file, in the reading language and braille grade of the display. */
-  private void shareBrf(String content) {
+  private void shareBrf(String content, int lineCells, int pageLines) {
     Context context = getApplicationContext();
     String title = BrailleNotes.titleOf(content);
     executor.execute(
@@ -209,8 +273,7 @@ public class BrailleNoteActivity extends AppCompatActivity {
               paragraphs.add(result == null ? new byte[0] : result.cells().toByteArray());
             }
             String brf =
-                BrailleNotes.brfOf(
-                    paragraphs, BrailleNotes.BRF_LINE_CELLS, BrailleNotes.BRF_PAGE_LINES);
+                BrailleNotes.brfOf(paragraphs, lineCells, pageLines);
             File directory = new File(context.getCacheDir(), "shared_notes");
             if (!directory.isDirectory() && !directory.mkdirs()) {
               throw new IOException("Can't make " + directory);

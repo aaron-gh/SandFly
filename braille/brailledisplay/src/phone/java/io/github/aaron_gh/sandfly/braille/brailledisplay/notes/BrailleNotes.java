@@ -134,7 +134,7 @@ public final class BrailleNotes {
       return null;
     }
     if (name != null && name.toLowerCase(Locale.ROOT).endsWith(".brf")) {
-      text = brfToUnicode(text);
+      text = brfToUnicode(reflowBrf(text));
     }
     try {
       File note = create(context);
@@ -173,14 +173,10 @@ public final class BrailleNotes {
     return null;
   }
 
-  /** Cells in a line and lines in a page of a BRF file. */
-  static final int BRF_LINE_CELLS = 40;
-
-  static final int BRF_PAGE_LINES = 25;
-
   /**
    * Makes a BRF file from the cells of each paragraph: lines of at most {@code width} cells, broken
-   * after a blank cell where one fits, and a form feed after every {@code height} lines. Dots 7 and 8
+   * after a blank cell where one fits, and a form feed after every {@code height} lines, or none
+   * when it is 0. Dots 7 and 8
    * are left out, as ASCII braille has six dots.
    */
   @VisibleForTesting
@@ -215,7 +211,7 @@ public final class BrailleNotes {
         }
       } while (start < cells.length);
       for (String row : rows) {
-        if (line == height) {
+        if (height > 0 && line == height) {
           out.append('\f');
           line = 0;
         }
@@ -224,6 +220,45 @@ public final class BrailleNotes {
       }
     }
     return out.toString();
+  }
+
+  /**
+   * Joins the lines of a BRF file that were broken only to fit its line length, so that the text
+   * wraps to the cells of the braille display instead. The line length is that of the longest line.
+   * A line stays apart from the next when it fills less than half the line length, when the next one
+   * is blank or starts with a space, such as an indented paragraph, a centred heading or a list, or
+   * when the first word of the next line would have fitted on it. Page breaks are dropped, so that a paragraph goes on across them.
+   */
+  @VisibleForTesting
+  static String reflowBrf(String brf) {
+    // A page break follows the end of the last line of its page; a paragraph can go on after it.
+    String[] lines =
+        brf.replace("\r", "").replace("\n\f", "\n").replace('\f', '\n').split("\n", -1);
+    int width = 0;
+    for (String line : lines) {
+      width = Math.max(width, line.stripTrailing().length());
+    }
+    StringBuilder out = new StringBuilder(brf.length());
+    for (int i = 0; i < lines.length; i++) {
+      String line = lines[i].stripTrailing();
+      out.append(line);
+      if (i + 1 == lines.length) {
+        break;
+      }
+      String next = lines[i + 1];
+      boolean join =
+          line.length() * 2 >= width
+              && !next.isBlank()
+              && next.charAt(0) != ' '
+              && line.length() + 1 + firstWordLength(next) > width;
+      out.append(join ? ' ' : '\n');
+    }
+    return out.toString();
+  }
+
+  private static int firstWordLength(String line) {
+    int end = line.indexOf(' ');
+    return end < 0 ? line.length() : end;
   }
 
   /** Converts North American ASCII braille, as in a BRF file, to Unicode braille. */

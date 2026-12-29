@@ -50,4 +50,22 @@ public class BrailleNotesTest {
   public void brfEmptyParagraphIsAnEmptyLine() {
     assertEquals("\r\n", BrailleNotes.brfOf(Collections.singletonList(new byte[0]), 40, 25));
   }
+
+  @Test
+  public void reflowJoinsLinesBrokenToFit() {
+    // Ten cells a line: "IS" would have fitted after "BB CC", so that break stays.
+    String brf = "AAAA BBBB\r\nCCCC DDDD\r\nEE\r\n  FFF GG\r\nHH\r\n\r\nII";
+    assertEquals("AAAA BBBB CCCC DDDD EE\n  FFF GG HH\n\nII", BrailleNotes.reflowBrf(brf));
+  }
+
+  @Test
+  public void reflowKeepsShortLinesApart() {
+    // Ten cells a line: "CD" would have fitted after "AB".
+    assertEquals("AB\nCD\nEFGHIJKLMN", BrailleNotes.reflowBrf("AB\r\nCD\r\nEFGHIJKLMN"));
+  }
+
+  @Test
+  public void reflowGoesOnAcrossPageBreaks() {
+    assertEquals("AAAA BBBB CCCC", BrailleNotes.reflowBrf("AAAA BBBB\r\n\fCCCC"));
+  }
 }
