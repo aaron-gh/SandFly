@@ -37,6 +37,7 @@ import android.text.format.DateUtils;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import androidx.annotation.Nullable;
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.notes.BrailleNotes;
@@ -134,10 +135,32 @@ final class BrailleWorkspace {
 
     /** The time pinned to the braille line changed, or was pinned or unpinned. */
     void onPinnedChanged();
+
+    /**
+     * The items of the window with accessibility focus, in reading order, and the index of the
+     * focused one, or -1.
+     */
+    ScreenItems screenItems();
+
+    /** Moves accessibility focus to an item of {@link #screenItems}. */
+    boolean focusScreenItem(AccessibilityNodeInfoCompat node);
   }
 
-  /** An item of a list, and what choosing it does, if anything. */
-  private record Item(String text, @Nullable Runnable choose) {}
+  /** An item of the screen: its braille text, its spoken text and its node. */
+  record ScreenItem(String braille, String spoken, AccessibilityNodeInfoCompat node) {}
+
+  /** The items of the screen and the index of the focused one, or -1. */
+  record ScreenItems(List<ScreenItem> items, int focused) {}
+
+  /**
+   * An item of a list, and what choosing it does, if anything. {@code spoken}, if not null, is
+   * spoken instead of the text.
+   */
+  private record Item(String text, @Nullable Runnable choose, @Nullable String spoken) {
+    Item(String text, @Nullable Runnable choose) {
+      this(text, choose, null);
+    }
+  }
 
   /** A bookmark in a note: a span that moves with the text around it. */
   private static final class Bookmark {}
@@ -434,9 +457,9 @@ final class BrailleWorkspace {
   private List<FollowingItem> rowItems = new ArrayList<>();
 
   private void showItem() {
-    String item = items.get(index).text();
+    Item item = items.get(index);
     showListOnDisplay();
-    host.speak(item);
+    host.speak(item.spoken() != null ? item.spoken() : item.text());
   }
 
   /** Shows the current item, and the items after it on the rows of a multi-line display. */
@@ -457,6 +480,7 @@ final class BrailleWorkspace {
     menu.add(new Item(string(R.string.braille_workspace_clipboard), this::showClipboard));
     menu.add(new Item(string(R.string.braille_workspace_time_battery), this::showTimeAndBattery));
     menu.add(new Item(string(R.string.braille_workspace_timer), () -> showTimers(0)));
+    menu.add(new Item(string(R.string.braille_workspace_screen_items), this::showScreenItems));
     menu.add(new Item(string(R.string.braille_workspace_apps), this::showApps));
     menu.add(new Item(string(R.string.braille_workspace_close), this::close));
     showList(menu, selected, this::close);
@@ -466,7 +490,8 @@ final class BrailleWorkspace {
   private static final int MENU_CLIPBOARD = 4;
   private static final int MENU_TIME_AND_BATTERY = 5;
   private static final int MENU_TIMER = 6;
-  private static final int MENU_APPS = 7;
+  private static final int MENU_SCREEN_ITEMS = 7;
+  private static final int MENU_APPS = 8;
 
   // The timer and the stopwatch, which go on while the workspace is closed.
   private final Handler timerHandler = new Handler(Looper.getMainLooper());
@@ -897,6 +922,27 @@ final class BrailleWorkspace {
       return;
     }
     showList(list, 0, () -> showMenu(MENU_APPS));
+  }
+
+  /** Lists the items of the screen; choosing one closes the workspace and moves focus to it. */
+  private void showScreenItems() {
+    ScreenItems screen = host.screenItems();
+    if (screen.items().isEmpty()) {
+      host.commandFailed();
+      return;
+    }
+    List<Item> list = new ArrayList<>();
+    for (ScreenItem item : screen.items()) {
+      list.add(new Item(item.braille(), () -> focusScreenItem(item.node()), item.spoken()));
+    }
+    showList(list, Math.max(0, screen.focused()), () -> showMenu(MENU_SCREEN_ITEMS));
+  }
+
+  private void focusScreenItem(AccessibilityNodeInfoCompat node) {
+    close();
+    if (!host.focusScreenItem(node)) {
+      host.commandFailed();
+    }
   }
 
   /** Opens an app on the screen; the display shows the screen again. */
