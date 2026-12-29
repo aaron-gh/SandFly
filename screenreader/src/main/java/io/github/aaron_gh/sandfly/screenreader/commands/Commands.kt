@@ -16,6 +16,7 @@
 
 package io.github.aaron_gh.sandfly.screenreader.commands
 
+import io.github.aaron_gh.sandfly.screenreader.keypresses.KeyPresses
 import android.content.Context
 import android.os.Build
 import androidx.annotation.StringRes
@@ -1391,6 +1392,17 @@ object Commands {
         gesture(R.string.shortcut_value_press_key_page_up, R.string.shortcut_press_key_page_up, available = !wear)
         gesture(R.string.shortcut_value_press_key_page_down, R.string.shortcut_press_key_page_down, available = !wear)
         gesture(R.string.shortcut_value_press_key_forward_delete, R.string.shortcut_press_key_forward_delete, available = !wear)
+        if (!wear) {
+          for (number in 1..12) {
+            commands.add(
+              Command(
+                KeyPresses.PRESS_PREFIX + "F" + number,
+                context.getString(R.string.shortcut_press_key_function, number),
+                keyboardAction = null,
+              )
+            )
+          }
+        }
         gesture(R.string.shortcut_value_key_modifier_control, R.string.shortcut_key_modifier_control, available = !wear)
         gesture(R.string.shortcut_value_key_modifier_alt, R.string.shortcut_key_modifier_alt, available = !wear)
         gesture(R.string.shortcut_value_key_modifier_shift, R.string.shortcut_key_modifier_shift, available = !wear)
