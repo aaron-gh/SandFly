@@ -637,6 +637,8 @@
   <string name="bd_cmd_key_del">Delete</string>
   <!-- Braille input command: Delete a word backward when editing text. [CHAR_LIMIT=100]-->
   <string name="bd_cmd_del_word">Delete a word</string>
+  <!-- Braille display command that translates the contracted braille typed so far [CHAR_LIMIT=NONE] -->
+  <string name="bd_cmd_translate_now">Translate typed braille now</string>
   <!-- Braille input command: Activate the enter key when editing text. [CHAR_LIMIT=100]-->
   <string name="bd_cmd_key_enter">Activate enter key when editing text</string>
   <!-- Web navigation -->

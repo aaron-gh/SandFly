@@ -82,6 +82,7 @@ class EditorConsumer implements EventConsumer {
     return switch (command) {
       case BrailleInputEvent.CMD_KEY_DEL,
           BrailleInputEvent.CMD_DEL_WORD,
+          BrailleInputEvent.CMD_TRANSLATE_NOW,
           BrailleInputEvent.CMD_BRAILLE_KEY,
           BrailleInputEvent.CMD_NAV_TOP_OR_KEY_ACTIVATE,
           BrailleInputEvent.CMD_NAV_TOP,
@@ -141,6 +142,11 @@ class EditorConsumer implements EventConsumer {
               behaviorIme.performImeAction(BrailleImeAction.DELETE_CHARACTER_OR_PREVIOUS_ITEM);
       case BrailleInputEvent.CMD_DEL_WORD ->
           success = behaviorIme.performImeAction(BrailleImeAction.DELETE_WORD);
+      case BrailleInputEvent.CMD_TRANSLATE_NOW -> {
+        behaviorIme.commitHoldings();
+        behaviorIme.triggerUpdateDisplay();
+        success = true;
+      }
       case BrailleInputEvent.CMD_BRAILLE_KEY ->
           success = behaviorIme.sendBrailleDots(event.getArgument());
       case BrailleInputEvent.CMD_NAV_TOP_OR_KEY_ACTIVATE, BrailleInputEvent.CMD_NAV_TOP ->

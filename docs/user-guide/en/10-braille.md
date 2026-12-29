@@ -457,7 +457,9 @@ The default commands are:
 | Space with dots 2 3 4 5 6 | **Select next word** |
 | Space with dots 1 2 3 4 5 6 | **Turn off braille display** |
 
-Space with dots 4 5 presses Tab, and Space with dots 2 4 5 presses Shift+Tab. See [](#commands-keyboard-keys) for the other keys, and for Control, Alt and Shift. Space with dots 1 6, 2 5, 3 6 and 1 2 4 run nothing until you assign them a command. To change the keys of any command, see [](#braille-displays-keys).
+Space with dots 4 5 presses Tab, and Space with dots 2 4 5 presses Shift+Tab. See [](#commands-keyboard-keys) for the other keys, and for Control, Alt and Shift. Space with dots 1 6, 2 5, 3 6 and 1 2 4 run nothing until you assign them a command.
+
+In contracted braille, a word is translated when you type Space. **Translate typed braille now**, in the **Text editing** group, translates what you typed so far without typing Space. It has no keys until you assign them. To change the keys of any command, see [](#braille-displays-keys).
 
 #### Choose the keys of a command {#braille-displays-keys}
 
