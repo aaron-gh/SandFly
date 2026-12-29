@@ -104,6 +104,9 @@ object TouchLock {
   @Volatile private var byUser = false
   @Volatile private var byLockScreen = false
   @Volatile private var byProximity = false
+
+  /** Locked while a braille display is connected, as its setting says. */
+  @Volatile private var byBrailleDisplay = false
   @Volatile private var script: ScriptLock? = null
   private var applied = false
 
@@ -141,6 +144,7 @@ object TouchLock {
     byUser = false
     byLockScreen = false
     byProximity = false
+    byBrailleDisplay = false
     inCall = false
     script = null
     swallowUps.clear()
@@ -156,7 +160,18 @@ object TouchLock {
 
   /** Whether touches and gestures on the screen are ignored now. */
   @JvmStatic
-  fun isLocked(): Boolean = byUser || byLockScreen || byProximity || scriptLock() != null
+  fun isLocked(): Boolean =
+    byUser || byLockScreen || byProximity || byBrailleDisplay || scriptLock() != null
+
+  /** Locks touch while a braille display is connected, or unlocks it when it disconnects. */
+  @JvmStatic
+  @MainThread
+  fun setBrailleDisplayLock(locked: Boolean) {
+    val wanted = locked && canLock()
+    if (wanted == byBrailleDisplay) return
+    byBrailleDisplay = wanted
+    update("braille display")
+  }
 
   /** Whether touch can lock: only where SandFly's own gesture detection sees touches first. */
   private fun canLock(): Boolean = host?.isAvailable() == true
@@ -200,6 +215,7 @@ object TouchLock {
     byUser = false
     byLockScreen = false
     byProximity = false
+    byBrailleDisplay = false
     script = null
     handler.removeCallbacks(scriptExpiry)
     update(why)

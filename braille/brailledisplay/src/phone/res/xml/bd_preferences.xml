@@ -112,6 +112,16 @@
 
     <SwitchPreference
         android:defaultValue="false"
+        android:key="@string/pref_bd_mute_speech_key"
+        android:title="@string/bd_preference_mute_speech_title" />
+
+    <SwitchPreference
+        android:defaultValue="false"
+        android:key="@string/pref_bd_lock_touch_key"
+        android:title="@string/bd_preference_lock_touch_title" />
+
+    <SwitchPreference
+        android:defaultValue="false"
         android:key="@string/pref_bd_speak_character_at_routing_key"
         android:title="@string/bd_preference_speak_character_at_routing_title" />
 

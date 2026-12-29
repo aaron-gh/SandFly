@@ -239,6 +239,7 @@ public class BdController implements Controller {
     eventManager.onActivate();
     OutputMirror.setBrailleSink(brailleSink);
     updateShowSpeech();
+    updateDisplayActive(/* active= */ true);
     DisplayKeyCapture.setDisplayActive(true);
     if (isBrailleKeyboardActivated()) {
       getBrailleImeForBrailleDisplay().onBrailleDisplayConnected();
@@ -1107,6 +1108,7 @@ public class BdController implements Controller {
     if (OutputMirror.getBrailleSpeechSink() == brailleSpeechSink) {
       OutputMirror.setBrailleSpeechSink(null);
     }
+    updateDisplayActive(/* active= */ false);
     mainHandler.removeCallbacksAndMessages(null);
     DisplayKeyCapture.setDisplayActive(false);
     brailleSharedPrefs().unregisterOnSharedPreferenceChangeListener(hideScreenKeyboardListener);
@@ -1210,6 +1212,17 @@ public class BdController implements Controller {
         .getString(io.github.aaron_gh.sandfly.braille.common.R.string.pref_bd_status_cell_key)
         .equals(key)) {
       restartCells();
+      return;
+    }
+    if (context
+            .getString(io.github.aaron_gh.sandfly.braille.common.R.string.pref_bd_mute_speech_key)
+            .equals(key)
+        || context
+            .getString(io.github.aaron_gh.sandfly.braille.common.R.string.pref_bd_lock_touch_key)
+            .equals(key)) {
+      if (isDisplayerReady()) {
+        updateDisplayActive(/* active= */ true);
+      }
       return;
     }
     if (context
@@ -1454,6 +1467,14 @@ public class BdController implements Controller {
   /** Whether any keyboard is onscreen. */
   public boolean isOnscreenKeyboardActive() {
     return sandFlyForBrailleDisplay.isOnscreenKeyboardActive();
+  }
+
+  /** Turns speech off and locks touch while the display is connected, as the settings say. */
+  private void updateDisplayActive(boolean active) {
+    sandFlyForBrailleDisplay.onBrailleDisplayActive(
+        active,
+        BrailleUserPreferences.readMuteSpeechWithDisplay(context),
+        BrailleUserPreferences.readLockTouchWithDisplay(context));
   }
 
   private final kotlin.jvm.functions.Function1<CharSequence, kotlin.Unit> brailleSpeechSink =
