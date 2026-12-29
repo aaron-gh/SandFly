@@ -91,6 +91,11 @@ public class AutoScrollInterpreter implements ScrollEventHandler {
       FocusProcessorForLogicalNavigation.onManualScrollDuringIndexedNavigation(event);
     }
 
+    if (event.getEventType() == AccessibilityEvent.TYPE_VIEW_SCROLLED
+        && interpretation.scrollInstanceId != UNKNOWN_SCROLL_INSTANCE_ID) {
+      FocusProcessorForLogicalNavigation.onEarlyReadScrollEvent(event, interpretation.scrollInstanceId);
+    }
+
     if ((interpretation.scrollInstanceId != UNKNOWN_SCROLL_INSTANCE_ID)
         && (autoScrollRecordId() == interpretation.scrollInstanceId)
         && (event.getEventType() == AccessibilityEvent.TYPE_VIEW_SCROLLED)) {
