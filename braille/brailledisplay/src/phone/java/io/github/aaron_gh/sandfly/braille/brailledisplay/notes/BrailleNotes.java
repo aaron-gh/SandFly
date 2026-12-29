@@ -49,7 +49,7 @@ public final class BrailleNotes {
 
   private BrailleNotes() {}
 
-  static File directory(Context context) {
+  public static File directory(Context context) {
     File directory = new File(context.getFilesDir(), "braille-notes");
     if (!directory.isDirectory()) {
       directory.mkdirs();
@@ -58,7 +58,7 @@ public final class BrailleNotes {
   }
 
   /** The notes, most recently changed first. */
-  static List<File> list(Context context) {
+  public static List<File> list(Context context) {
     File[] files = directory(context).listFiles((dir, name) -> name.endsWith(".txt"));
     List<File> notes = new ArrayList<>(files == null ? List.of() : Arrays.asList(files));
     notes.sort((a, b) -> Long.compare(b.lastModified(), a.lastModified()));
@@ -66,7 +66,7 @@ public final class BrailleNotes {
   }
 
   /** A new empty note. */
-  static File create(Context context) throws IOException {
+  public static File create(Context context) throws IOException {
     long name = System.currentTimeMillis();
     File note = new File(directory(context), name + ".txt");
     while (!note.createNewFile()) {
@@ -86,13 +86,28 @@ public final class BrailleNotes {
     }
   }
 
-  static String read(File note) throws IOException {
+  public static String read(File note) throws IOException {
     try (InputStream in = new FileInputStream(note)) {
       return readText(in);
     }
   }
 
-  static void write(File note, String text) throws IOException {
+  /** The title of a note, from its first 4 KB, or null if it has no text there. */
+  @Nullable
+  public static String readTitle(File note) throws IOException {
+    try (InputStream in = new FileInputStream(note)) {
+      byte[] buffer = new byte[4096];
+      int length = 0;
+      int read;
+      while (length < buffer.length
+          && (read = in.read(buffer, length, buffer.length - length)) != -1) {
+        length += read;
+      }
+      return titleOf(new String(buffer, 0, length, StandardCharsets.UTF_8));
+    }
+  }
+
+  public static void write(File note, String text) throws IOException {
     File temp = new File(note.getParentFile(), note.getName() + ".tmp");
     try (OutputStream out = new FileOutputStream(temp)) {
       out.write(text.getBytes(StandardCharsets.UTF_8));
@@ -146,7 +161,7 @@ public final class BrailleNotes {
 
   /** The title of a note: its first line that isn't blank, or null. */
   @Nullable
-  static String titleOf(String text) {
+  public static String titleOf(String text) {
     for (String line : text.split("\n", 50)) {
       String trimmed = line.trim();
       if (!trimmed.isEmpty()) {

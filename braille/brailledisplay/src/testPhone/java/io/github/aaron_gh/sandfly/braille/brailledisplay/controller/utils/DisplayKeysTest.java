@@ -112,6 +112,7 @@ public class DisplayKeysTest {
       {1, 0x04, BrailleInputEvent.CMD_NAV_CHARACTER_PREVIOUS},
       {1, 0x20, BrailleInputEvent.CMD_NAV_CHARACTER_NEXT},
       {1, 0x03, BrailleInputEvent.CMD_GLOBAL_BACK},
+      {1, 0xC0, BrailleInputEvent.CMD_BRAILLE_ACCESS},
       {1, 0x0C, BrailleInputEvent.CMD_TOGGLE_SCREEN_SEARCH},
       {1, 0x07, BrailleInputEvent.CMD_NAV_TOP},
       {1, 0x38, BrailleInputEvent.CMD_NAV_BOTTOM},
@@ -222,13 +223,10 @@ public class DisplayKeysTest {
   }
 
   @Test
-  public void spaceChordsUseDotsOneToSixAndEachKeysRunOneCommand() {
+  public void eachKeysRunOneCommand() {
     Set<Integer> keys = new HashSet<>();
     for (int[] chord : DisplayChords.table()) {
       assertTrue(chord[1] > 0 && chord[1] <= 0xFF);
-      if (chord[0] == 1) {
-        assertEquals("dots 7 and 8 type", 0, chord[1] & 0xC0);
-      }
       assertTrue("keys used twice", keys.add(chord[0] << 8 | chord[1]));
     }
     for (int dots = 1; dots <= 0x3F; dots++) {

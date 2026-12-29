@@ -103,6 +103,9 @@ public class BdController implements Controller {
   /** Whether the keys of the display run nothing but Lock or unlock braille display keys. */
   private boolean keysLocked;
 
+  /** Notes and a calculator on the display alone; see {@link BrailleAccess}. */
+  private BrailleAccess brailleAccess;
+
   /** Where the status cell is, from the Status cell setting and the display. */
   private StatusCell.Position statusPosition = StatusCell.Position.OFF;
 
@@ -231,6 +234,10 @@ public class BdController implements Controller {
       BrailleDisplayLog.v(TAG, "Event: " + accessibilityEvent);
       BrailleDisplayLog.v(TAG, "Node:  " + accessibilityEvent.getSource());
     }
+    if (isBrailleAccessOpen()) {
+      // The display shows braille access; the screen reader keeps working on the screen.
+      return;
+    }
     eventManager.onAccessibilityEvent(accessibilityEvent);
   }
 
@@ -340,6 +347,9 @@ public class BdController implements Controller {
     if (handleKeyLock(brailleInputEvent)) {
       return;
     }
+    if (handleBrailleAccess(rawInputEvent, brailleInputEvent)) {
+      return;
+    }
     if (pressLetterWithLatchedModifiers(rawInputEvent)) {
       return;
     }
@@ -410,20 +420,114 @@ public class BdController implements Controller {
 
   /** Whether the keys of the event run {@code command}, by default or as assigned. */
   private boolean runsCommand(BrailleInputEvent event, int command) {
+    BrailleInputEvent effective = effectiveEvent(event);
+    return effective != null && effective.getCommand() == command;
+  }
+
+  /**
+   * The display command that the keys of the event run, by default or as assigned, or null for
+   * none or a screen reader command.
+   */
+  @Nullable
+  private BrailleInputEvent effectiveEvent(BrailleInputEvent event) {
     BrailleInputEvent mapped = event;
     if (event.getCommand() == BrailleInputEvent.CMD_KEY_COMBINATION
         && !keyRemapper.isAssigned(event)) {
       mapped = DisplayKeys.defaultCommandOf(event);
       if (mapped == null) {
-        return false;
+        return null;
       }
     }
     String target = keyRemapper.targetFor(mapped, behaviorIme.acceptInput());
     if (target == null) {
-      return mapped.getCommand() == command;
+      return mapped;
     }
-    return DisplayKeyOverrides.commandOf(target) == command;
+    int command = DisplayKeyOverrides.commandOf(target);
+    return command >= 0
+        ? new BrailleInputEvent(command, mapped.getArgument(), mapped.getEventTime())
+        : null;
   }
+
+  private boolean isBrailleAccessOpen() {
+    return brailleAccess != null && brailleAccess.isActive();
+  }
+
+  /**
+   * Opens braille access, or while it is open, gives it every key. Returns whether the keys are
+   * used up.
+   */
+  private boolean handleBrailleAccess(BrailleInputEvent raw, BrailleInputEvent event) {
+    BrailleInputEvent effective = effectiveEvent(event);
+    if (!isBrailleAccessOpen()) {
+      if (effective == null || effective.getCommand() != BrailleInputEvent.CMD_BRAILLE_ACCESS) {
+        return false;
+      }
+      if (brailleAccess == null) {
+        brailleAccess = new BrailleAccess(context, brailleAccessHost);
+      }
+      cellsContentManager.setBrailleAccess(true);
+      brailleAccess.open();
+      return true;
+    }
+    brailleAccess.onInput(raw, effective != null ? effective : event);
+    return true;
+  }
+
+  private final BrailleAccess.Host brailleAccessHost =
+      new BrailleAccess.Host() {
+        @Override
+        public void showText(CharSequence text) {
+          cellsContentManager.setContent(
+              new CellsContent(text), CellsContentConsumer.Reason.BRAILLE_ACCESS);
+        }
+
+        @Override
+        public void showEditor(ResultForDisplay result) {
+          updateDisplay(result);
+        }
+
+        @Nullable
+        @Override
+        public Cursor map(int routingPosition) {
+          try {
+            return cellsContentManager.map(routingPosition);
+          } catch (ExecutionException e) {
+            return null;
+          }
+        }
+
+        @Override
+        public boolean panUp() {
+          return cellsContentManager.panUp();
+        }
+
+        @Override
+        public boolean panDown() {
+          return cellsContentManager.panDown();
+        }
+
+        @Override
+        public void speak(CharSequence text) {
+          BrailleCommonSandFlySpeaker.getInstance()
+              .speak(text.toString(), AnnounceType.INTERRUPT);
+        }
+
+        @Override
+        public void commandFailed() {
+          feedbackManager.emitFeedback(FeedbackManager.Type.COMMAND_FAILED);
+        }
+
+        @Override
+        public void onClosed() {
+          cellsContentManager.setBrailleAccess(false);
+          if (isBrailleKeyboardActivated()) {
+            // A text field on the screen has the braille keyboard: show it again.
+            behaviorIme.triggerUpdateDisplay();
+          } else {
+            eventManager.onActivate();
+          }
+        }
+      };
 
   /**
    * While Control, Alt or Shift is on for the next key, presses the letter that the dots of a typed
@@ -565,6 +669,10 @@ public class BdController implements Controller {
   @Override
   public void onStop() {
     BrailleDisplayLog.v(TAG, "onStop");
+    if (brailleAccess != null) {
+      brailleAccess.closeQuietly();
+      cellsContentManager.setBrailleAccess(false);
+    }
     if (OutputMirror.getBrailleSink() == brailleSink) {
       OutputMirror.setBrailleSink(null);
     }
@@ -972,7 +1080,7 @@ public class BdController implements Controller {
 
         @Override
         public void showOnDisplay(ResultForDisplay resultForDisplay) {
-          if (!isDisplayerReady()) {
+          if (!isDisplayerReady() || isBrailleAccessOpen()) {
             return;
           }
           updateDisplay(resultForDisplay);
@@ -1036,7 +1144,8 @@ public class BdController implements Controller {
 
     @Override
     public boolean isImeOpen() {
-      return isBrailleKeyboardActivated();
+      return isBrailleKeyboardActivated()
+          || (brailleAccess != null && brailleAccess.isEditing());
     }
   }
 
