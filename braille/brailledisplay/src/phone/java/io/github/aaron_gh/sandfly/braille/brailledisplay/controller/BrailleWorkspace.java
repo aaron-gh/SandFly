@@ -121,6 +121,9 @@ final class BrailleWorkspace {
 
     /** Speaks and shows a message, also while the workspace is closed, such as for a timer. */
     void alert(String message);
+
+    /** The time pinned to the braille line changed, or was pinned or unpinned. */
+    void onPinnedChanged();
   }
 
   /** An item of a list, and what choosing it does, if anything. */
@@ -451,6 +454,7 @@ final class BrailleWorkspace {
   private void onTimerDone() {
     timerEnd = 0;
     host.alert(string(R.string.braille_workspace_timer_done));
+    pinnedChanged();
   }
 
   /** When the stopwatch started, in uptime milliseconds, or 0 while it is stopped. */
@@ -497,16 +501,35 @@ final class BrailleWorkspace {
 
   private List<Item> timerItems(int selected) {
     List<Item> list = new ArrayList<>();
-    if (timerEnd > 0) {
-      String left = duration(timerEnd - SystemClock.uptimeMillis());
-      list.add(new Item(context.getString(R.string.braille_workspace_timer_left, left), null));
+    if (timerEnd > 0 || timerPaused > 0) {
+      String left = duration(timerLeft());
+      list.add(
+          new Item(
+              context.getString(
+                  timerPaused > 0
+                      ? R.string.braille_workspace_timer_paused_left
+                      : R.string.braille_workspace_timer_left,
+                  left),
+              null));
+      list.add(
+          new Item(
+              string(
+                  timerPaused > 0
+                      ? R.string.braille_workspace_resume_timer
+                      : R.string.braille_workspace_pause_timer),
+              () -> {
+                pauseOrResumeTimer();
+                showTimers(1);
+              }));
       list.add(
           new Item(
               string(R.string.braille_workspace_cancel_timer),
               () -> {
                 timerHandler.removeCallbacks(timerDone);
                 timerEnd = 0;
+                timerPaused = 0;
                 host.speak(string(R.string.braille_workspace_timer_cancelled));
+                pinnedChanged();
                 showTimers(0);
               }));
     } else {
@@ -520,16 +543,16 @@ final class BrailleWorkspace {
                       this::startTimer,
                       () -> showTimers(0))));
     }
+    int stopwatchIndex = list.size();
     if (stopwatchStart != 0) {
       list.add(
           new Item(
               context.getString(
                   R.string.braille_workspace_stop_stopwatch, duration(stopwatchTime())),
               () -> {
-                stopwatchElapsed = stopwatchTime();
-                stopwatchStart = 0;
-                host.speak(duration(stopwatchElapsed));
-                showTimers(list.size() - 1);
+                stopOrResumeStopwatch();
+                pinnedChanged();
+                showTimers(stopwatchIndex);
               }));
     } else {
       list.add(
@@ -539,9 +562,9 @@ final class BrailleWorkspace {
                   : context.getString(
                       R.string.braille_workspace_resume_stopwatch, duration(stopwatchElapsed)),
               () -> {
-                stopwatchStart = SystemClock.uptimeMillis();
-                host.speak(string(R.string.braille_workspace_stopwatch_started));
-                showTimers(list.size() - 1);
+                stopOrResumeStopwatch();
+                pinnedChanged();
+                showTimers(stopwatchIndex);
               }));
       if (stopwatchElapsed > 0) {
         list.add(
@@ -549,11 +572,155 @@ final class BrailleWorkspace {
                 string(R.string.braille_workspace_reset_stopwatch),
                 () -> {
                   stopwatchElapsed = 0;
-                  showTimers(list.size() - 2);
+                  pinnedChanged();
+                  showTimers(stopwatchIndex);
                 }));
       }
     }
+    list.add(pinItem(PIN_TIMER, R.string.braille_workspace_pin_timer, () -> showTimers(0)));
+    list.add(pinItem(PIN_STOPWATCH, R.string.braille_workspace_pin_stopwatch, () -> showTimers(0)));
     return list;
+  }
+
+  // A time pinned to an end of the braille line: the time, the timer or the stopwatch.
+
+  private static final int PIN_NONE = 0;
+  private static final int PIN_TIME = 1;
+  private static final int PIN_TIMER = 2;
+  private static final int PIN_STOPWATCH = 3;
+
+  private int pinned = PIN_NONE;
+  private boolean pinLeft;
+  @Nullable private String lastPinnedText;
+  private final Runnable pinTick = this::tickPinned;
+
+  /** Whether the pinned time is at the left end of the line. */
+  boolean isPinnedLeft() {
+    return pinLeft;
+  }
+
+  /** The text of the pinned time now, or null when nothing is pinned or it has no time. */
+  @Nullable
+  String pinnedText() {
+    return switch (pinned) {
+      case PIN_TIME -> DateFormat.getTimeFormat(context).format(new Date());
+      case PIN_TIMER -> timerEnd > 0 || timerPaused > 0 ? duration(timerLeft()) : null;
+      case PIN_STOPWATCH -> duration(stopwatchTime());
+      default -> null;
+    };
+  }
+
+  /** A routing key on the pinned time: pauses or resumes it, or for the time, says it. */
+  void togglePinned() {
+    switch (pinned) {
+      case PIN_TIME ->
+          host.speak(
+              DateFormat.getTimeFormat(context).format(new Date())
+                  + ", "
+                  + DateUtils.formatDateTime(
+                      context,
+                      System.currentTimeMillis(),
+                      DateUtils.FORMAT_SHOW_WEEKDAY | DateUtils.FORMAT_SHOW_DATE));
+      case PIN_TIMER -> pauseOrResumeTimer();
+      case PIN_STOPWATCH -> stopOrResumeStopwatch();
+      default -> {}
+    }
+    pinnedChanged();
+  }
+
+  /** The item that pins {@code what} to an end of the line, or unpins it. */
+  private Item pinItem(int what, int title, Runnable back) {
+    if (pinned == what) {
+      return new Item(
+          string(R.string.braille_workspace_unpin),
+          () -> {
+            pinned = PIN_NONE;
+            pinnedChanged();
+            back.run();
+          });
+    }
+    return new Item(
+        string(title),
+        () -> {
+          List<Item> sides = new ArrayList<>();
+          sides.add(new Item(string(R.string.status_cell_left), () -> pin(what, true, back)));
+          sides.add(new Item(string(R.string.status_cell_right), () -> pin(what, false, back)));
+          showList(sides, 0, back);
+        });
+  }
+
+  private void pin(int what, boolean left, Runnable back) {
+    pinned = what;
+    pinLeft = left;
+    pinnedChanged();
+    back.run();
+  }
+
+  /** Tells the display about a change of the pinned time, and keeps it up to date each second. */
+  private void pinnedChanged() {
+    timerHandler.removeCallbacks(pinTick);
+    lastPinnedText = pinnedText();
+    host.onPinnedChanged();
+    if (pinned != PIN_NONE) {
+      timerHandler.postDelayed(pinTick, TIMER_TICK_MS);
+    }
+  }
+
+  private void tickPinned() {
+    if (pinned == PIN_NONE) {
+      return;
+    }
+    String text = pinnedText();
+    if (!java.util.Objects.equals(text, lastPinnedText)) {
+      lastPinnedText = text;
+      host.onPinnedChanged();
+    }
+    timerHandler.postDelayed(pinTick, TIMER_TICK_MS);
+  }
+
+  /** Shows what the workspace showed, after the display's cells were set up again. */
+  void showAgain() {
+    if (prompt != null) {
+      showFind();
+    } else if (field != null && !listOverField) {
+      showField();
+    } else if (!items.isEmpty()) {
+      host.showText(items.get(Math.min(index, items.size() - 1)).text());
+    }
+  }
+
+  // The timer's pause.
+
+  /** The time left on the timer while it is paused, or 0. */
+  private long timerPaused;
+
+  private long timerLeft() {
+    return timerPaused > 0 ? timerPaused : Math.max(0, timerEnd - SystemClock.uptimeMillis());
+  }
+
+  private void pauseOrResumeTimer() {
+    if (timerPaused > 0) {
+      timerEnd = SystemClock.uptimeMillis() + timerPaused;
+      timerPaused = 0;
+      timerHandler.postAtTime(timerDone, timerEnd);
+      host.speak(string(R.string.braille_workspace_timer_resumed));
+    } else if (timerEnd > 0) {
+      timerPaused = Math.max(1, timerEnd - SystemClock.uptimeMillis());
+      timerEnd = 0;
+      timerHandler.removeCallbacks(timerDone);
+      host.speak(string(R.string.braille_workspace_timer_paused));
+    }
+  }
+
+  private void stopOrResumeStopwatch() {
+    if (stopwatchStart != 0) {
+      stopwatchElapsed = stopwatchTime();
+      stopwatchStart = 0;
+      host.speak(duration(stopwatchElapsed));
+    } else {
+      stopwatchStart = SystemClock.uptimeMillis();
+      host.speak(string(R.string.braille_workspace_stopwatch_started));
+    }
   }
 
   /** Starts a timer for the minutes typed, which can be a calculation such as 90/60. */
@@ -573,8 +740,10 @@ final class BrailleWorkspace {
     long millis = Math.round(value * 60_000);
     timerHandler.removeCallbacks(timerDone);
     timerEnd = SystemClock.uptimeMillis() + millis;
+    timerPaused = 0;
     timerHandler.postAtTime(timerDone, timerEnd);
     host.speak(context.getString(R.string.braille_workspace_timer_set, duration(millis)));
+    pinnedChanged();
     showTimers(0);
   }
 
@@ -677,6 +846,7 @@ final class BrailleWorkspace {
                 null));
       }
     }
+    list.add(pinItem(PIN_TIME, R.string.braille_workspace_pin_time, this::showTimeAndBattery));
     showList(list, 0, () -> showMenu(MENU_TIME_AND_BATTERY));
   }
 
