@@ -178,6 +178,8 @@ class ScriptRulesFastPathTest {
     assertTrue(query("""{"inside":{"textContains":"a"}}""").usesTextOrDescription)
     assertFalse(query("""{"contains":"row","field":"id"}""").usesTextOrDescription)
     assertFalse(query("""{"className":"Button","checked":true,"has":{"id":"icon"}}""").usesTextOrDescription)
+    // The role the app named is read from the node itself, like role and className.
+    assertFalse(query("""{"roleDescription":"main"}""").usesTextOrDescription)
   }
 
   private fun query(json: String): NodeQuery = NodeQuery.of(JSONObject(json))
