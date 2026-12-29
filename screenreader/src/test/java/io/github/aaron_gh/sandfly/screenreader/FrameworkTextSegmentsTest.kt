@@ -44,6 +44,23 @@ class FrameworkTextSegmentsTest {
   private fun previous(text: String, granularity: Int, cursor: Int) =
     move(text, granularity, false, cursor)
 
+  /** The words of [text] in order, moved over from its start or from its end. */
+  private fun words(text: String, forward: Boolean): List<String> {
+    val found = mutableListOf<String>()
+    var cursor = -1
+    while (true) {
+      val segment = move(text, MOVEMENT_GRANULARITY_WORD, forward, cursor) ?: break
+      if (forward) {
+        found.add(text.substring(segment[0], segment[1]))
+        cursor = segment[1]
+      } else {
+        found.add(0, text.substring(segment[0], segment[1]))
+        cursor = segment[0]
+      }
+    }
+    return found
+  }
+
   @Test
   fun charactersForwardFromNoPositionStartAtTheStart() {
     val text = "ab"
@@ -124,6 +141,22 @@ class FrameworkTextSegmentsTest {
   fun wordsWithDigits() {
     val text = "Call 555 now"
     assertArrayEquals(intArrayOf(5, 8), next(text, MOVEMENT_GRANULARITY_WORD, 4))
+  }
+
+  @Test
+  fun malayalamWordsEndInCombiningMarks() {
+    // A Malayalam word ends in a vowel sign, a virama or an anusvara, none of which is a letter or
+    // a digit, so a word is found by the whole segment and not by the character at its edge.
+    val lines =
+      mapOf(
+        "ഞാൻ ഇവിടെ ഉണ്ട്" to listOf("ഞാൻ", "ഇവിടെ", "ഉണ്ട്"),
+        "മലയാളം ഭാഷ ഞാൻ കേരളത്തിൽ" to listOf("മലയാളം", "ഭാഷ", "ഞാൻ", "കേരളത്തിൽ"),
+        "ഇത് ഒരു വാക്യമാണ്. അടുത്തത്!" to listOf("ഇത്", "ഒരു", "വാക്യമാണ്", "അടുത്തത്"),
+      )
+    for ((text, expected) in lines) {
+      assertEquals(text, expected, words(text, forward = true))
+      assertEquals(text, expected, words(text, forward = false))
+    }
   }
 
   @Test
