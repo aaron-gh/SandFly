@@ -411,6 +411,8 @@ The **Navigate to braille display settings** command, in the **Braille** group o
 
 The routing key of the status cell speaks what its dots mean.
 
+**Split braille**, in **Advanced settings**, shows other text on part of the display while the rest shows the screen: **Speech**, what SandFly speaks, or **Live Caption**, the end of Live Caption's captions as they change. It takes the right half of the braille line, after a cell with dots 4 5 6 8, or the last row of a multi-line display. A routing key on it shows the next part of the text, and after the end, its start. Off by default.
+
 #### Braille workspace {#braille-workspace}
 
 The braille workspace has notes, a calculator, device messages, speech history, the clipboard, the time and battery, a timer and stopwatch, the items on the screen, Live Caption's captions, and apps, on the braille display alone. While it is open, the display shows the workspace and its keys work in it; the screen, touch gestures and speech work as usual. Space with dots 7 and 8 opens and closes it, from anywhere.

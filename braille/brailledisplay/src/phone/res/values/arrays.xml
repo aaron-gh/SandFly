@@ -24,6 +24,16 @@
     <item>left</item>
     <item>right</item>
   </string-array>
+  <string-array name="split_braille_entries" translatable="false">
+    <item>@string/status_cell_off</item>
+    <item>@string/split_braille_speech</item>
+    <item>@string/split_braille_live_caption</item>
+  </string-array>
+  <string-array name="split_braille_entry_values" translatable="false">
+    <item>off</item>
+    <item>speech</item>
+    <item>live_caption</item>
+  </string-array>
   <string-array name="cursor_dots_entries" translatable="false">
     <item>@string/cursor_dots_7_8</item>
     <item>@string/cursor_dots_8</item>

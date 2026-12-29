@@ -467,6 +467,12 @@
   <string name="bd_preference_word_wrap_title">Word wrap</string>
   <!-- Setting for a cell of the braille display that shows the state of SandFly in its dots [CHAR_LIMIT=NONE] -->
   <string name="bd_preference_status_cell_title">Status cell</string>
+  <!-- Title of a braille display setting that shows other text on part of the display: the right part of the braille line, or the last row of a multi-line display. [CHAR_LIMIT=40] -->
+  <string name="bd_preference_split_braille_title">Split braille</string>
+  <!-- Choice of the Split braille setting: the split part shows what SandFly speaks. [CHAR_LIMIT=40] -->
+  <string name="split_braille_speech">Speech</string>
+  <!-- Choice of the Split braille setting: the split part shows the captions of Android's Live Caption. Use the name of Live Caption in Android's settings. [CHAR_LIMIT=40] -->
+  <string name="split_braille_live_caption">Live Caption</string>
   <!-- Status cell: none [CHAR_LIMIT=30] -->
   <string name="status_cell_off">Off</string>
   <!-- Status cell: the first cell of the display [CHAR_LIMIT=30] -->

@@ -1350,6 +1350,20 @@ public class BrailleUserPreferences {
             context.getString(R.string.pref_bd_status_cell_default));
   }
 
+  /** Split braille shows what SandFly speaks. */
+  public static final String SPLIT_BRAILLE_SPEECH = "speech";
+
+  /** Split braille shows Live Caption's captions. */
+  public static final String SPLIT_BRAILLE_LIVE_CAPTION = "live_caption";
+
+  /** Reads what the split part of a braille display shows: "off", "speech" or "live_caption". */
+  public static String readSplitBraille(Context context) {
+    return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .getString(
+            context.getString(R.string.pref_bd_split_braille_key),
+            context.getString(R.string.pref_bd_split_braille_default));
+  }
+
   /** Reads whether a routing key in a text field speaks the character it moves the cursor to. */
   public static boolean readSpeakCharacterAtRouting(Context context) {
     return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)

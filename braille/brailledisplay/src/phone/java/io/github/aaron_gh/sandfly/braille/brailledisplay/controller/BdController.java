@@ -135,6 +135,27 @@ public class BdController implements Controller {
   // On a page-mode display, the braille line and the rows after it, written together.
   private byte[] lastLine = new byte[0];
   private byte[] lastRows = new byte[0];
+
+  // Split braille: speech or captions on part of the display.
+
+  /** What split braille shows: off, speech or Live Caption, as the setting said at the start. */
+  private String splitMode = "off";
+
+  /** Whether split braille has the last row of a multi-line display, rather than part of the line. */
+  private boolean splitRow;
+
+  private final SplitRegion splitRegion = new SplitRegion();
+
+  /** How long changes of the captions are gathered before split braille shows them. */
+  private static final long SPLIT_CAPTIONS_DELAY_MS = 150;
+
+  private boolean splitCaptionsPending;
+
+  private final Runnable splitCaptionsUpdate =
+      () -> {
+        splitCaptionsPending = false;
+        showSplitCaptions();
+      };
   private DisplayerInterface displayer;
   private BehaviorIme behaviorIme;
   private AlertDialog someBrailleCommandUnavailableDialog;
@@ -249,6 +270,13 @@ public class BdController implements Controller {
     if (isBrailleWorkspaceOpen()) {
       brailleWorkspace.onAccessibilityEvent(accessibilityEvent);
     }
+    if (BrailleUserPreferences.SPLIT_BRAILLE_LIVE_CAPTION.equals(splitMode)
+        && accessibilityEvent.getPackageName() != null
+        && BrailleWorkspace.LIVE_CAPTION_PACKAGE.contentEquals(accessibilityEvent.getPackageName())
+        && !splitCaptionsPending) {
+      splitCaptionsPending = true;
+      mainHandler.postDelayed(splitCaptionsUpdate, SPLIT_CAPTIONS_DELAY_MS);
+    }
     if (isBrailleWorkspaceOpen()
         && accessibilityEvent.getEventType() != AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED
         && accessibilityEvent.getEventType() != AccessibilityEvent.TYPE_ANNOUNCEMENT) {
@@ -267,7 +295,9 @@ public class BdController implements Controller {
     }
     rawInputEvent = toTextCellRouting(rawInputEvent);
     if (rawInputEvent == null) {
-      if (endHit == LineEnds.PINNED && brailleWorkspace != null) {
+      if (endHit == LineEnds.REGION) {
+        advanceSplit();
+      } else if (endHit == LineEnds.PINNED && brailleWorkspace != null) {
         brailleWorkspace.togglePinned();
       } else {
         speakStatus();
@@ -288,17 +318,26 @@ public class BdController implements Controller {
    */
   private BrailleInputEvent toTextCellRouting(BrailleInputEvent event) {
     if (layout == null
-        || lineEnds.isEmpty()
         || BrailleInputEvent.argumentType(event.getCommand())
             != BrailleInputEvent.ARGUMENT_POSITION) {
       return event;
     }
     int routing = event.getArgument();
+    if (splitRow
+        && routing >= layout.lineCells + (layout.rowsAfterLine - 1) * layout.rowWidth) {
+      endHit = LineEnds.REGION;
+      return null;
+    }
+    if (lineEnds.isEmpty()) {
+      return event;
+    }
     int position =
         layout.pageMode && routing >= layout.lineCells
             ? routing - layout.lineCells + lineEnds.textCells()
             : lineEnds.toTextPosition(routing);
-    if (position == LineEnds.STATUS || position == LineEnds.PINNED) {
+    if (position == LineEnds.STATUS
+        || position == LineEnds.PINNED
+        || position == LineEnds.REGION) {
       endHit = position;
       return null;
     }
@@ -416,7 +455,12 @@ public class BdController implements Controller {
       status[0] = lastStatus;
       displayer.writeStatusDots(status);
     }
-    byte[] line = lineEnds.compose(textCells, lastStatus, pinnedCells());
+    byte[] line =
+        lineEnds.compose(
+            textCells,
+            lastStatus,
+            pinnedCells(),
+            splitRegion.cells(lineEnds.regionTextCells()));
     if (layout != null && layout.pageMode) {
       lastLine = line;
       writePage();
@@ -427,10 +471,56 @@ public class BdController implements Controller {
 
   /** Writes the braille line and the rows after it as one window. */
   private void writePage() {
-    byte[] page = new byte[layout.lineCells + lastRows.length];
+    int splitCells = splitRow ? layout.rowWidth : 0;
+    byte[] page = new byte[layout.lineCells + lastRows.length + splitCells];
     System.arraycopy(lastLine, 0, page, 0, Math.min(lastLine.length, layout.lineCells));
     System.arraycopy(lastRows, 0, page, layout.lineCells, lastRows.length);
+    if (splitRow) {
+      // The last row of the display, after the rows that the content has.
+      byte[] region = splitRegion.cells(layout.rowWidth);
+      int start = layout.lineCells + (layout.rowsAfterLine - 1) * layout.rowWidth;
+      page = java.util.Arrays.copyOf(page, Math.max(page.length, start + layout.rowWidth));
+      System.arraycopy(region, 0, page, start, region.length);
+    }
     displayer.writeBrailleDots(page);
+  }
+
+  private boolean isSplit() {
+    return BrailleUserPreferences.SPLIT_BRAILLE_SPEECH.equals(splitMode)
+        || BrailleUserPreferences.SPLIT_BRAILLE_LIVE_CAPTION.equals(splitMode);
+  }
+
+  /** The cells of split braille's text. */
+  private int splitTextCells() {
+    return splitRow ? layout.rowWidth : lineEnds.regionTextCells();
+  }
+
+  /** Shows split braille's text again. */
+  private void refreshSplit() {
+    if (!isDisplayerReady() || layout == null || !isSplit()) {
+      return;
+    }
+    showLine(lastTextCells);
+  }
+
+  private void setSplitText(CharSequence text, boolean followEnd) {
+    TranslationResult result = translatorManager.getOutputTranslator().translate(text, -1);
+    splitRegion.setText(result == null ? new BrailleWord() : result.cells(), followEnd);
+    refreshSplit();
+  }
+
+  private void showSplitCaptions() {
+    if (!BrailleUserPreferences.SPLIT_BRAILLE_LIVE_CAPTION.equals(splitMode)) {
+      return;
+    }
+    CharSequence captions = liveCaptionText();
+    setSplitText(captions == null ? "" : captions.toString().trim(), /* followEnd= */ true);
+  }
+
+  /** A routing key on split braille shows its next part, or its start after the end. */
+  private void advanceSplit() {
+    splitRegion.advance(splitTextCells());
+    refreshSplit();
   }
 
   /** Speaks what the dots of the status cell mean. */
@@ -1071,6 +1161,10 @@ public class BdController implements Controller {
             displayer.getDeviceProperties().getNumStatusCells());
     lastTextCells = new byte[0];
     lastStatus = 0;
+    splitMode =
+        layout.lineOnStatusCells ? "off" : BrailleUserPreferences.readSplitBraille(context);
+    boolean split = isSplit();
+    splitRow = split && layout.pageMode && layout.rowsAfterLine >= 1;
     lineEnds =
         new LineEnds(
             layout.lineCells,
@@ -1078,15 +1172,19 @@ public class BdController implements Controller {
                 ? StatusCell.Position.OFF
                 : statusPosition,
             brailleWorkspace == null || brailleWorkspace.isPinnedLeft(),
-            pinnedCells().length);
+            pinnedCells().length,
+            split && !splitRow ? layout.lineCells / 2 : 0);
     int textCells = lineEnds.textCells();
     overlayDisplay.start(textCells);
     cellsContentManager.start(
         textCells,
-        layout.rowsAfterLine,
+        layout.rowsAfterLine - (splitRow ? 1 : 0),
         layout.rowWidth,
         layout.pageMode,
         layout.steadyCursor);
+    if (BrailleUserPreferences.SPLIT_BRAILLE_LIVE_CAPTION.equals(splitMode)) {
+      showSplitCaptions();
+    }
     if (layout.hasGraphicArea()) {
       cellsContentManager.addOnDisplayContentChangeListener(graphicArea::onContentChanged);
     }
@@ -1111,6 +1209,14 @@ public class BdController implements Controller {
     if (context
         .getString(io.github.aaron_gh.sandfly.braille.common.R.string.pref_bd_status_cell_key)
         .equals(key)) {
+      restartCells();
+      return;
+    }
+    if (context
+        .getString(io.github.aaron_gh.sandfly.braille.common.R.string.pref_bd_split_braille_key)
+        .equals(key)) {
+      splitRegion.setText(new BrailleWord(), /* followEnd= */ false);
+      updateShowSpeech();
       restartCells();
       return;
     }
@@ -1356,15 +1462,27 @@ public class BdController implements Controller {
         return kotlin.Unit.INSTANCE;
       };
 
-  /** Shows what SandFly speaks, or the focused item again, as the setting says. */
+  /**
+   * Shows what SandFly speaks, or the focused item again, as the setting says, and takes speech
+   * for split braille.
+   */
   private void updateShowSpeech() {
     boolean show = BrailleUserPreferences.readShowSpeech(context);
     cellsContentManager.setShowSpeech(show);
-    OutputMirror.setBrailleSpeechSink(show ? brailleSpeechSink : null);
+    boolean splitSpeech =
+        BrailleUserPreferences.SPLIT_BRAILLE_SPEECH.equals(
+            BrailleUserPreferences.readSplitBraille(context));
+    OutputMirror.setBrailleSpeechSink(show || splitSpeech ? brailleSpeechSink : null);
   }
 
   private void showSpeech(CharSequence text) {
-    if (!destroyed && isDisplayerReady() && OutputMirror.getBrailleSpeechSink() == brailleSpeechSink) {
+    if (destroyed || !isDisplayerReady() || OutputMirror.getBrailleSpeechSink() != brailleSpeechSink) {
+      return;
+    }
+    if (BrailleUserPreferences.SPLIT_BRAILLE_SPEECH.equals(splitMode)) {
+      setSplitText(text, /* followEnd= */ false);
+    }
+    if (BrailleUserPreferences.readShowSpeech(context)) {
       cellsContentManager.setContent(new CellsContent(text), CellsContentConsumer.Reason.SPEECH);
     }
   }
