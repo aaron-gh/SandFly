@@ -381,6 +381,7 @@ The **General** group has:
 - **Auto-connect**: see [](#braille-displays-connect).
 - **Hide the on-screen keyboard**: keeps other on-screen keyboards hidden while a braille display is connected. The braille keyboard still shows its strip, since typing on the display goes into text fields through it. Off by default.
 - **Show speech on the braille display**: the display shows what SandFly speaks instead of the focused item, also while speech is turned off. Speech queued within 2 seconds is added to what is shown; other speech replaces it. Text fields still show their text while you type in them. The command **Show speech on the braille display on or off**, in the **Braille** group of **Commands**, turns it on and off. Off by default.
+- **Braille follows**: what the braille focus, the item that the display shows, moves with. See [](#braille-displays-object-navigation).
 - **Turn off speech while a braille display is connected**: SandFly speech turns off when a display connects, and on again when it disconnects, unless you turned speech on meanwhile. Off by default.
 - **Lock touch while a braille display is connected**: touch locks when a display connects and unlocks when it disconnects, on Android 13 and later; see [](#touch-lock). The **Lock or unlock touch** command and both volume keys unlock it until the display connects again. Off by default.
 - **Build cells one dot at a time**: each press of dot keys adds its dots to a cell, or takes them away when pressed again, and SandFly says the dots, such as "Dots 1 4". Space types the cell. Dot 7 clears a cell being built; with no dots, dot 7 deletes and dot 8 presses Enter as usual. Space with dots runs its command as usual. Off by default.
@@ -414,6 +415,18 @@ The **Navigate to braille display settings** command, in the **Braille** group o
 The routing key of the status cell speaks what its dots mean.
 
 **Split braille**, in **Advanced settings**, shows other text on part of the display while the rest shows the screen: **Speech**, what SandFly speaks, or **Live Caption**, the end of Live Caption's captions as they change. It takes the right half of the braille line, after a cell with dots 4 5 6 8, or the last row of a multi-line display. A routing key on it shows the next part of the text, and after the end, its start. Off by default.
+
+#### Braille focus and object navigation {#braille-displays-object-navigation}
+
+The object navigation commands move through the items as the app arranges them, including containers that SandFly focus otherwise skips: **Move to previous object** (Space with dots 1 7), **Move to next object** (Space with dots 4 7), **Move to containing object** (Space with dots 3 7) and **Move to first contained object** (Space with dots 6 7). A container without text shows as "Group" with its number of items.
+
+**Braille follows**, in **Braille display** settings, sets what the braille focus moves with:
+
+- **SandFly focus**, the default: the display shows SandFly focus, and the object navigation commands move SandFly focus.
+- **Object navigation**: the object navigation commands move the braille focus without moving SandFly focus. When SandFly focus moves, the braille focus moves to it.
+- **Nothing**: the braille focus moves only with braille display commands. It starts where SandFly focus is; touch, gestures and speech commands move SandFly focus without changing the display. **Previous item**, **Next item**, panning past an item and routing keys on other items move the braille focus.
+
+While the braille focus is apart from SandFly focus, dot 8 activates the item that the display shows, and **Touch and hold current item** touches and holds it. **Move SandFly focus to braille focus** and **Move braille focus to SandFly focus**, in the **Object navigation** group of braille display commands, have no keys until you assign them.
 
 #### Braille workspace {#braille-workspace}
 
@@ -533,6 +546,10 @@ The default commands are:
 | Space with dots 2 3 4 5 6 | **Select next word** |
 | Space with dots 1 2 3 4 5 6 | **Turn off braille display** |
 | Space with dots 7 8 | **Open or close the braille workspace** |
+| Space with dots 1 7 | **Move to previous object** |
+| Space with dots 4 7 | **Move to next object** |
+| Space with dots 3 7 | **Move to containing object** |
+| Space with dots 6 7 | **Move to first contained object** |
 
 Space with dots 4 5 presses Tab, and Space with dots 2 4 5 presses Shift+Tab. See [](#commands-keyboard-keys) for the other keys, and for Control, Alt and Shift. Space with dots 1 6, 2 5, 3 6 and 1 2 4 run nothing until you assign them a command.
 

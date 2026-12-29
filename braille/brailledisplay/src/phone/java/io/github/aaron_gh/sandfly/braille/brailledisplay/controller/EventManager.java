@@ -198,6 +198,16 @@ public class EventManager implements EventConsumer {
     }
   }
 
+  /** Moves to an item that the display shows: the braille focus, or SandFly focus. */
+  public boolean focusItem(AccessibilityNodeInfoCompat node) {
+    return defaultConsumer.focusItem(node);
+  }
+
+  /** Moves to the next or previous item: the braille focus, or SandFly focus. */
+  public boolean moveItem(boolean forward) {
+    return defaultConsumer.moveItem(forward);
+  }
+
   @Override
   @CanIgnoreReturnValue
   public boolean onMappedInputEvent(BrailleInputEvent event) {
@@ -509,8 +519,13 @@ public class EventManager implements EventConsumer {
     boolean success;
     switch (event.getCommand()) {
       case BrailleInputEvent.CMD_LONG_PRESS_CURRENT,
-          BrailleInputEvent.CMD_LONG_PRESS_ROUTE_CURRENT ->
-          success = behaviorScreenReader.performAction(ScreenReaderAction.LONG_CLICK_CURRENT);
+          BrailleInputEvent.CMD_LONG_PRESS_ROUTE_CURRENT -> {
+        AccessibilityNodeInfoCompat node = defaultConsumer.brailleFocusNode();
+        success =
+            node != null
+                ? behaviorScreenReader.performAction(ScreenReaderAction.LONG_CLICK_NODE, node)
+                : behaviorScreenReader.performAction(ScreenReaderAction.LONG_CLICK_CURRENT);
+      }
       case BrailleInputEvent.CMD_LONG_PRESS_ROUTE -> {
         AccessibilityNodeInfoCompat node =
             cellsContentConsumer.getAccessibilityNode(event.getArgument());

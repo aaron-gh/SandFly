@@ -24,6 +24,16 @@
     <item>left</item>
     <item>right</item>
   </string-array>
+  <string-array name="braille_follows_entries" translatable="false">
+    <item>@string/braille_follows_focus</item>
+    <item>@string/braille_follows_object_navigation</item>
+    <item>@string/braille_follows_nothing</item>
+  </string-array>
+  <string-array name="braille_follows_entry_values" translatable="false">
+    <item>sandfly_focus</item>
+    <item>object_navigation</item>
+    <item>nothing</item>
+  </string-array>
   <string-array name="split_braille_entries" translatable="false">
     <item>@string/status_cell_off</item>
     <item>@string/split_braille_speech</item>

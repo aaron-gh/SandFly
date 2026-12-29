@@ -80,6 +80,8 @@
   <string name="pref_bd_one_dot_at_a_time_key" translatable="false">pref_bd_one_dot_at_a_time</string>
   <string name="pref_bd_status_cell_default" translatable="false">off</string>
   <string name="pref_bd_split_braille_key" translatable="false">pref_bd_split_braille</string>
+  <string name="pref_bd_braille_follows_key" translatable="false">pref_bd_braille_follows</string>
+  <string name="pref_bd_braille_follows_default" translatable="false">sandfly_focus</string>
   <string name="pref_bd_split_braille_default" translatable="false">off</string>
   <string name="pref_bd_uncontracted_word_at_cursor_key" translatable="false">pref_bd_uncontracted_word_at_cursor</string>
   <bool name="pref_bd_uncontracted_word_at_cursor_default">false</bool>

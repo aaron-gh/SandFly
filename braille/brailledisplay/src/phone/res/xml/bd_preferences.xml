@@ -110,6 +110,14 @@
         android:key="@string/pref_bd_show_speech_key"
         android:title="@string/bd_preference_show_speech_title" />
 
+    <ListPreference
+        android:defaultValue="@string/pref_bd_braille_follows_default"
+        android:entries="@array/braille_follows_entries"
+        android:entryValues="@array/braille_follows_entry_values"
+        android:key="@string/pref_bd_braille_follows_key"
+        android:summary="%s"
+        android:title="@string/bd_preference_braille_follows_title" />
+
     <SwitchPreference
         android:defaultValue="false"
         android:key="@string/pref_bd_mute_speech_key"

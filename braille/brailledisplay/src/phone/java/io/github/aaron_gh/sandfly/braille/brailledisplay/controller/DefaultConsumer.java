@@ -17,6 +17,12 @@
 package io.github.aaron_gh.sandfly.braille.brailledisplay.controller;
 
 import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_ACTIVATE_CURRENT;
+import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_BRAILLE_FOCUS_TO_FOCUS;
+import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_FOCUS_TO_BRAILLE_FOCUS;
+import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_OBJECT_FIRST_CHILD;
+import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_OBJECT_NEXT;
+import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_OBJECT_PARENT;
+import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_OBJECT_PREVIOUS;
 import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_ARIA_LANDMARK_NEXT;
 import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_ARIA_LANDMARK_NEXT_IN_BROWSE;
 import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_ARIA_LANDMARK_PREVIOUS;
@@ -124,6 +130,7 @@ import android.os.Handler;
 import android.os.Message;
 import androidx.appcompat.app.AlertDialog;
 import android.text.TextUtils;
+import androidx.annotation.Nullable;
 import android.text.style.ClickableSpan;
 import android.text.style.URLSpan;
 import android.view.WindowManager;
@@ -179,6 +186,12 @@ class DefaultConsumer implements EventConsumer {
   private final BehaviorDisplayer behaviorDisplayer;
   private final BehaviorIme behaviorIme;
   private final AccessibilityNodeInfoRef lastFocusedNode = new AccessibilityNodeInfoRef();
+
+  /**
+   * The braille focus while it is apart from SandFly focus, as Braille follows allows, or empty
+   * while the display shows SandFly focus.
+   */
+  private final AccessibilityNodeInfoRef brailleFocus = new AccessibilityNodeInfoRef();
   private final Handler loggingHandler;
   private AlertDialog turnOffBdDialog;
   private AlertDialog browseModeDialog;
@@ -204,15 +217,168 @@ class DefaultConsumer implements EventConsumer {
   }
 
   private boolean itemPrevious() {
+    if (followsNothing()) {
+      return feedbackManager.emitOnFailure(
+          moveBrailleFocusByItem(/* forward= */ false), FeedbackManager.Type.NAVIGATE_OUT_OF_BOUNDS);
+    }
     return feedbackManager.emitOnFailure(
         behaviorScreenReaderAction.performAction(ScreenReaderAction.PREVIOUS_ITEM),
         FeedbackManager.Type.NAVIGATE_OUT_OF_BOUNDS);
   }
 
   private boolean itemNext() {
+    if (followsNothing()) {
+      return feedbackManager.emitOnFailure(
+          moveBrailleFocusByItem(/* forward= */ true), FeedbackManager.Type.NAVIGATE_OUT_OF_BOUNDS);
+    }
     return feedbackManager.emitOnFailure(
         behaviorScreenReaderAction.performAction(ScreenReaderAction.NEXT_ITEM),
         FeedbackManager.Type.NAVIGATE_OUT_OF_BOUNDS);
+  }
+
+  // The braille focus.
+
+  private String follows() {
+    return BrailleUserPreferences.readBrailleFollows(context);
+  }
+
+  private boolean followsNothing() {
+    return BrailleUserPreferences.BRAILLE_FOLLOWS_NOTHING.equals(follows());
+  }
+
+  /**
+   * The braille focus while it is apart from SandFly focus and still on the screen, or null while
+   * the display shows SandFly focus.
+   */
+  @Nullable
+  AccessibilityNodeInfoCompat brailleFocusNode() {
+    if (BrailleUserPreferences.BRAILLE_FOLLOWS_FOCUS.equals(follows())) {
+      brailleFocus.clear();
+      return null;
+    }
+    AccessibilityNodeInfoCompat node = brailleFocus.get();
+    if (node == null) {
+      return null;
+    }
+    if (!node.refresh() || !node.isVisibleToUser()) {
+      brailleFocus.clear();
+      return null;
+    }
+    return node;
+  }
+
+  /**
+   * Moves to an item that the display shows, such as on a row of a multi-line display: the braille
+   * focus while it is apart from SandFly focus, otherwise SandFly focus.
+   */
+  boolean focusItem(AccessibilityNodeInfoCompat node) {
+    if (followsNothing() || brailleFocusNode() != null) {
+      return showBrailleFocus(node);
+    }
+    return behaviorScreenReaderAction.performAction(ScreenReaderAction.ACCESSIBILITY_FOCUS, node);
+  }
+
+  /** Moves to the next or previous item, as panning past an item's end or start does. */
+  boolean moveItem(boolean forward) {
+    if (followsNothing()) {
+      return moveBrailleFocusByItem(forward);
+    }
+    return behaviorScreenReaderAction.performAction(
+        forward ? ScreenReaderAction.NEXT_ITEM : ScreenReaderAction.PREVIOUS_ITEM);
+  }
+
+  /** Shows {@code node} as the braille focus, apart from SandFly focus, and speaks it. */
+  private boolean showBrailleFocus(AccessibilityNodeInfoCompat node) {
+    brailleFocus.reset(node);
+    CellsContent content = brailleFocusContent(node);
+    cellsContentConsumer.setContent(content, Reason.NAVIGATE_TO_NEW_NODE);
+    lastFocusedNode.reset(node);
+    CharSequence spoken = AccessibilityNodeInfoUtils.getNodeText(node);
+    if (TextUtils.isEmpty(spoken)) {
+      spoken = content.getText();
+    }
+    if (!TextUtils.isEmpty(spoken)) {
+      BrailleCommonSandFlySpeaker.getInstance().speak(spoken.toString(), AnnounceType.INTERRUPT);
+    }
+    return true;
+  }
+
+  /**
+   * The braille of the braille focus, from the node alone: events of other items, such as content
+   * changes elsewhere, don't change it. A container without text shows as a group of its items.
+   */
+  private CellsContent brailleFocusContent(AccessibilityNodeInfoCompat node) {
+    CellsContent content = nodeBrailler.brailleNodeAndEvent(node, /* event= */ null);
+    if (TextUtils.isEmpty(content.getText())) {
+      content =
+          new CellsContent(
+              context
+                  .getResources()
+                  .getQuantityString(
+                      R.plurals.bd_object_group, node.getChildCount(), node.getChildCount()));
+    }
+    content.setFollowingItems(followingItems(node));
+    return content;
+  }
+
+  /** Moves the braille focus to the next or previous item on the screen. */
+  private boolean moveBrailleFocusByItem(boolean forward) {
+    AccessibilityNodeInfoCompat current = getFocusedNode(/* fallbackOnRoot= */ false);
+    AccessibilityNodeInfoCompat root =
+        current == null ? null : AccessibilityNodeInfoUtils.getRoot(current);
+    if (root == null) {
+      return false;
+    }
+    int direction =
+        forward ? TraversalStrategy.SEARCH_FOCUS_FORWARD : TraversalStrategy.SEARCH_FOCUS_BACKWARD;
+    TraversalStrategy traversal =
+        TraversalStrategyUtils.getTraversalStrategy(
+            root, behaviorFocus.createFocusFinder(), direction);
+    AccessibilityNodeInfoCompat next = PageItems.step(traversal, current, direction);
+    return next != null && showBrailleFocus(next);
+  }
+
+  /**
+   * Moves by object navigation, through the items as the app arranges them: the braille focus
+   * while it is apart from SandFly focus, otherwise SandFly focus.
+   */
+  private boolean moveByObject(int command) {
+    AccessibilityNodeInfoCompat current = getFocusedNode(/* fallbackOnRoot= */ true);
+    if (current == null) {
+      return false;
+    }
+    AccessibilityNodeInfoRef ref = AccessibilityNodeInfoRef.obtain(current);
+    boolean moved =
+        switch (command) {
+          case CMD_OBJECT_PARENT -> ref.parent();
+          case CMD_OBJECT_NEXT -> ref.nextSibling();
+          case CMD_OBJECT_PREVIOUS -> ref.previousSibling();
+          default -> moveToFirstChild(ref);
+        };
+    AccessibilityNodeInfoCompat target = ref.get();
+    if (!moved || target == null) {
+      return false;
+    }
+    if (BrailleUserPreferences.BRAILLE_FOLLOWS_FOCUS.equals(follows())) {
+      return behaviorScreenReaderAction.performAction(
+          ScreenReaderAction.ACCESSIBILITY_FOCUS, target);
+    }
+    return showBrailleFocus(target);
+  }
+
+  private static boolean moveToFirstChild(AccessibilityNodeInfoRef ref) {
+    AccessibilityNodeInfoCompat node = ref.get();
+    if (node == null) {
+      return false;
+    }
+    for (int i = 0; i < node.getChildCount(); i++) {
+      AccessibilityNodeInfoCompat child = node.getChild(i);
+      if (child != null && AccessibilityNodeInfoUtils.isVisible(child)) {
+        ref.reset(child);
+        return true;
+      }
+    }
+    return false;
   }
 
   @CanIgnoreReturnValue
@@ -231,6 +397,26 @@ class DefaultConsumer implements EventConsumer {
             success = behaviorFocus.handleBrailleKeyWithoutKeyboardOpen(event.getArgument());
         case CMD_NAV_ITEM_PREVIOUS -> success = itemPrevious();
         case CMD_NAV_ITEM_NEXT -> success = itemNext();
+        case CMD_OBJECT_PARENT, CMD_OBJECT_NEXT, CMD_OBJECT_PREVIOUS, CMD_OBJECT_FIRST_CHILD ->
+            success =
+                feedbackManager.emitOnFailure(
+                    moveByObject(event.getCommand()), FeedbackManager.Type.NAVIGATE_OUT_OF_BOUNDS);
+        case CMD_FOCUS_TO_BRAILLE_FOCUS -> {
+          AccessibilityNodeInfoCompat node = brailleFocusNode();
+          success =
+              node != null
+                  && behaviorScreenReaderAction.performAction(
+                      ScreenReaderAction.ACCESSIBILITY_FOCUS, node);
+        }
+        case CMD_BRAILLE_FOCUS_TO_FOCUS -> {
+          brailleFocus.clear();
+          AccessibilityNodeInfoCompat focused =
+              behaviorFocus.getAccessibilityFocusNode(/* fallbackOnRoot= */ false);
+          if (focused != null && !BrailleUserPreferences.BRAILLE_FOLLOWS_FOCUS.equals(follows())) {
+            brailleFocus.reset(focused);
+          }
+          success = brailleFocusedNodeAndEvent(Reason.NAVIGATE_TO_NEW_NODE, /* event= */ null);
+        }
         case CMD_NAV_LINE_PREVIOUS ->
             success =
                 behaviorScreenReaderAction.performAction(ScreenReaderAction.FOCUS_PREVIOUS_LINE);
@@ -249,8 +435,13 @@ class DefaultConsumer implements EventConsumer {
         case CMD_NAV_TOP_OR_KEY_ACTIVATE,
             CMD_NAV_BOTTOM_OR_KEY_ACTIVATE,
             CMD_KEY_ENTER,
-            CMD_ACTIVATE_CURRENT ->
-            success = behaviorScreenReaderAction.performAction(ScreenReaderAction.CLICK_CURRENT);
+            CMD_ACTIVATE_CURRENT -> {
+          AccessibilityNodeInfoCompat node = brailleFocusNode();
+          success =
+              node != null
+                  ? behaviorScreenReaderAction.performAction(ScreenReaderAction.CLICK_NODE, node)
+                  : behaviorScreenReaderAction.performAction(ScreenReaderAction.CLICK_CURRENT);
+        }
         case CMD_ROUTE -> {
           Optional<ClickableSpan[]> clickableSpans =
               cellsContentConsumer.getClickableSpans(event.getArgument());
@@ -664,8 +855,25 @@ class DefaultConsumer implements EventConsumer {
   public void onAccessibilityEvent(AccessibilityEvent event) {
     BrailleDisplayLog.v(TAG, "onAccessibilityEvent");
     switch (event.getEventType()) {
-      case AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED ->
-          brailleFocusedNodeAndEvent(Reason.NAVIGATE_TO_NEW_NODE, event);
+      case AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED -> {
+        String follows = follows();
+        if (BrailleUserPreferences.BRAILLE_FOLLOWS_NOTHING.equals(follows)) {
+          if (brailleFocusNode() != null) {
+            // The braille focus moves only by braille commands.
+            return;
+          }
+          // The braille focus starts where SandFly focus is.
+          AccessibilityNodeInfoCompat focused =
+              behaviorFocus.getAccessibilityFocusNode(/* fallbackOnRoot= */ false);
+          if (focused != null) {
+            brailleFocus.reset(focused);
+          }
+        } else {
+          // Object navigation starts again from SandFly focus when it moves.
+          brailleFocus.clear();
+        }
+        brailleFocusedNodeAndEvent(Reason.NAVIGATE_TO_NEW_NODE, event);
+      }
       case AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED -> {
         // Update content state changes that only related to the focused node.
         brailleFocusedEventTimedMessage(event);
@@ -778,7 +986,8 @@ class DefaultConsumer implements EventConsumer {
   }
 
   private AccessibilityNodeInfoCompat getFocusedNode(boolean fallbackOnRoot) {
-    return behaviorFocus.getAccessibilityFocusNode(fallbackOnRoot);
+    AccessibilityNodeInfoCompat node = brailleFocusNode();
+    return node != null ? node : behaviorFocus.getAccessibilityFocusNode(fallbackOnRoot);
   }
 
   /**
@@ -807,10 +1016,16 @@ class DefaultConsumer implements EventConsumer {
 
   @CanIgnoreReturnValue
   private boolean brailleFocusedNodeAndEvent(Reason reason, AccessibilityEvent event) {
+    AccessibilityNodeInfoCompat apart = brailleFocusNode();
     AccessibilityNodeInfoCompat focused = getFocusedNode(/* fallbackOnRoot= */ false);
     if (focused != null) {
-      CellsContent content = nodeBrailler.brailleNodeAndEvent(focused, event);
-      content.setFollowingItems(followingItems(focused));
+      CellsContent content;
+      if (apart != null) {
+        content = brailleFocusContent(apart);
+      } else {
+        content = nodeBrailler.brailleNodeAndEvent(focused, event);
+        content.setFollowingItems(followingItems(focused));
+      }
       if (focused.equals(lastFocusedNode.get())
           && (content.getPanStrategy() == CellsContent.PAN_RESET)) {
         content.setPanStrategy(CellsContent.PAN_KEEP);
