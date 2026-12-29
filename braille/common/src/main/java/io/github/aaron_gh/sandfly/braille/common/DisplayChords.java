@@ -23,9 +23,9 @@ import java.util.List;
 
 /**
  * SandFly's default braille display chords: the dots, pressed with or without Space, of each display
- * command. Commands run from Space with dots 1 to 6. Dots without Space type, apart from dot 7
- * (Delete), dot 8 (Enter) and the letters of browse mode, which with dot 7 move to the previous
- * element. BRLTTY doesn't bind these keys, so every display uses this table.
+ * command. Commands run from Space with dots, which can include dots 7 and 8. Dots without Space
+ * type, apart from dot 7 (Delete), dot 8 (Enter) and the letters of browse mode, which with dot 7
+ * move to the previous element. BRLTTY doesn't bind these keys, so every display uses this table.
  *
  * <p>The commands are BrailleInputEvent command codes, in a module that depends on this one;
  * DisplayKeysTest checks them by name.
@@ -41,6 +41,7 @@ public final class DisplayChords {
     {1, 0x04, 9}, // Space with dot 3: NAV_CHARACTER_PREVIOUS
     {1, 0x20, 10}, // Space with dot 6: NAV_CHARACTER_NEXT
     {1, 0x03, 90}, // Space with dots 1 2: GLOBAL_BACK
+    {1, 0xC0, 216}, // Space with dots 7 8: BRAILLE_ACCESS
     {1, 0x0C, 116}, // Space with dots 3 4: TOGGLE_SCREEN_SEARCH
     {1, 0x07, 7}, // Space with dots 1 2 3: NAV_TOP
     {1, 0x38, 8}, // Space with dots 4 5 6: NAV_BOTTOM

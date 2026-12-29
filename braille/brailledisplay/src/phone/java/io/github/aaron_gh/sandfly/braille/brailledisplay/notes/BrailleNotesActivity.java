@@ -125,7 +125,7 @@ public class BrailleNotesActivity extends PreferencesActivity {
     private static String titleOf(Context context, File note) {
       String title = null;
       try {
-        title = BrailleNotes.titleOf(BrailleNotes.read(note));
+        title = BrailleNotes.readTitle(note);
       } catch (IOException e) {
         // Listed as an empty note.
       }

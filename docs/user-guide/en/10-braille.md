@@ -410,9 +410,22 @@ The **Navigate to braille display settings** command, in the **Braille** group o
 
 The routing key of the status cell speaks what its dots mean.
 
+#### Braille access {#braille-access}
+
+Braille access is a note taker on the braille display alone: while it is open, the display shows braille access and its keys work in it, and the screen, touch gestures and speech work as usual. Space with dots 7 and 8 opens and closes it, from anywhere.
+
+Braille access opens on a menu: **Notes**, **Calculator** and **Close braille access**.
+
+- Space with dot 4 and Space with dot 1, or panning, move to the next and previous item. Dot 8 or a routing key chooses the item. Space with dots 1 2 or dot 7 goes back.
+- **Notes** lists **New note** and the braille notes, the same notes as in **Braille** > **Braille notes** (see [](#braille-notes)). A note opens for editing.
+- In a note, dots type as in a text field, in your typing language, contracted or not; dot 7 deletes and dot 8 starts a new line. Space with dot 3 or dot 6, dot 2 or dot 5, and dots 1 3 or dots 4 6 move the cursor by character, word or line; Space with dots 1 2 3 and Space with dots 4 5 6 move to the beginning and end. Routing keys move the cursor. Space with dots 1 4 copies the note, or its selected text, and Space with dots 1 2 3 6 pastes. Space with dots 1 2 saves the note and goes back to the list. A note left empty is deleted.
+- **Calculator** works out the line you type when you press dot 8, such as `12*4+3`, and shows and speaks the result after an equals sign: `+`, `-`, `*` or `x`, `/`, `^` for powers, `%`, and parentheses. Calculations stay until braille access closes.
+
+Braille access speaks each item it shows. Closing it, or disconnecting the display, saves the note being edited.
+
 #### Braille display commands {#braille-displays-commands}
 
-Commands run from Space with dots 1 to 6. The commands are the same on every display with a braille keyboard. Dots without Space type in text fields. Outside text fields:
+Commands run from Space with dots, which can include dots 7 and 8. The commands are the same on every display with a braille keyboard. Dots without Space type in text fields. Outside text fields:
 
 - Dot 7 deletes, and dot 8 presses Enter or activates the item.
 - In browse mode, a letter moves to the next element of its type, such as dots 1 2 5 for the next heading. With dot 7 it moves to the previous one.
@@ -480,6 +493,7 @@ The default commands are:
 | Space with dots 1 3 4 5 6 | **Show recent device messages** |
 | Space with dots 2 3 4 5 6 | **Select next word** |
 | Space with dots 1 2 3 4 5 6 | **Turn off braille display** |
+| Space with dots 7 8 | **Open or close braille access** |
 
 Space with dots 4 5 presses Tab, and Space with dots 2 4 5 presses Shift+Tab. See [](#commands-keyboard-keys) for the other keys, and for Control, Alt and Shift. Space with dots 1 6, 2 5, 3 6 and 1 2 4 run nothing until you assign them a command.
 
