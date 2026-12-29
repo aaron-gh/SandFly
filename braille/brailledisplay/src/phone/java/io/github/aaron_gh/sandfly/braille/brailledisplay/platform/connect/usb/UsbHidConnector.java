@@ -19,6 +19,8 @@ import static android.os.Build.VERSION_CODES.VANILLA_ICE_CREAM;
 
 import android.accessibilityservice.BrailleDisplayController;
 import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
 import androidx.annotation.RequiresApi;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.Connector;
@@ -30,6 +32,11 @@ import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.hid.Hi
 @RequiresApi(api = VANILLA_ICE_CREAM)
 public class UsbHidConnector extends HidConnector {
   private static final String TAG = "UsbHidConnector";
+  /** How long after Android refuses the device to try once more. */
+  private static final long RETRY_DELAY_MS = 1000;
+
+  private final Handler handler = new Handler(Looper.getMainLooper());
+  private boolean retried;
 
   public UsbHidConnector(
       Context context,
@@ -55,9 +62,18 @@ public class UsbHidConnector extends HidConnector {
               ((ConnectableUsbDevice) getDevice()).usbDevice(),
               new BrailleDisplayCallback(
                   getBrailleDisplayController(), getConnectorCallback(), getDevice()));
-    } catch (SecurityException | IllegalArgumentException | IllegalStateException e) {
-      // Android refuses the device, such as one without USB permission or that isn't a braille
-      // display.
+    } catch (SecurityException e) {
+      // Just after the user allows the device, Android can still refuse it for a moment.
+      if (!retried) {
+        retried = true;
+        BrailleDisplayLog.w(TAG, "BrailleDisplayController refused the device; retrying", e);
+        handler.postDelayed(this::connect, RETRY_DELAY_MS);
+        return;
+      }
+      BrailleDisplayLog.w(TAG, "BrailleDisplayController refused the device", e);
+      getConnectorCallback().onConnectFailure(getDevice(), e);
+    } catch (IllegalArgumentException | IllegalStateException e) {
+      // Android refuses the device, such as one that isn't a braille display.
       BrailleDisplayLog.w(TAG, "BrailleDisplayController refused the device", e);
       getConnectorCallback().onConnectFailure(getDevice(), e);
     }
@@ -65,6 +81,7 @@ public class UsbHidConnector extends HidConnector {
 
   @Override
   public void disconnect() {
+    handler.removeCallbacksAndMessages(null);
     if (!isAvailable()) {
       BrailleDisplayLog.w(TAG, "Braille HID is not supported.");
       return;
