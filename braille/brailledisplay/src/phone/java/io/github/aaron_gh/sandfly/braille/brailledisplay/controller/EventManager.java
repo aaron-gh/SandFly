@@ -364,6 +364,14 @@ public class EventManager implements EventConsumer {
     behaviorDisplayer.displayTimedMessage(timedMessage);
   }
 
+  /**
+   * Starts or stops auto scroll, or while it runs, changes its speed or stops it, for the braille
+   * workspace. Returns whether the key is used up.
+   */
+  public boolean handleAutoScroll(BrailleInputEvent event) {
+    return handleAutoscrollCommands(event);
+  }
+
   /** Handles the auto-scroll commands. */
   private boolean handleAutoscrollCommands(BrailleInputEvent event) {
     if (autoScrollManager.isActive()) {
