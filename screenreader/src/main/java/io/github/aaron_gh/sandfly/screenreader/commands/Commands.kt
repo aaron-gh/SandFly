@@ -822,6 +822,19 @@ object Commands {
           Key.ANNOUNCE_RICH_TEXT_DESCRIPTION,
           available = FeatureFlagReader.enableTextFormattingSummary(context),
         )
+        gesture(
+          R.string.shortcut_value_speak_formatting_at_cursor,
+          R.string.shortcut_speak_formatting_at_cursor,
+        )
+        gesture(R.string.shortcut_value_speak_font_at_cursor, R.string.shortcut_speak_font_at_cursor)
+        gesture(
+          R.string.shortcut_value_speak_color_at_cursor,
+          R.string.shortcut_speak_color_at_cursor,
+        )
+        gesture(
+          R.string.shortcut_value_speak_style_at_cursor,
+          R.string.shortcut_speak_style_at_cursor,
+        )
         gesture(R.string.shortcut_value_announce_status, R.string.shortcut_announce_status)
         gesture(R.string.shortcut_value_speak_position, R.string.shortcut_speak_position)
         gesture(R.string.shortcut_value_speak_coordinates, R.string.shortcut_speak_coordinates)

@@ -375,7 +375,7 @@ public class CursorGranularityManager {
     if (cursor < 0 || TextUtils.isEmpty(text) || cursor > text.length()) {
       return null;
     }
-    return new TextCursor(text, cursor);
+    return new TextCursor(text, cursor, granularityTraversal.wasMovedForward(current));
   }
 
   /**

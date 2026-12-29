@@ -178,6 +178,34 @@ class BrowseBuffersTest {
   }
 
   @Test
+  fun thePlaceInALineOfRunsIsInTheRunThatShowsIt() {
+    val plain = text("Plain ")
+    val bold = text("bold", "strong")
+    val end = text(" text")
+    val page = pageOf(block("paragraph", plain, bold, end))
+    fun check(offset: Int, node: AccessibilityNodeInfo, index: Int) {
+      val place = BrowseTextCursor.placeIn(page, 0, offset)
+      assertEquals(wrap(node), place?.node)
+      assertEquals(index, place?.index)
+      assertEquals(page.items[0].text[offset], place!!.text[place.index])
+    }
+    check(0, plain, 0)
+    // The spaces belong to the runs that have them.
+    check(5, plain, 5)
+    check(6, bold, 0)
+    check(9, bold, 3)
+    check(10, end, 0)
+    check(14, end, 4)
+  }
+
+  @Test
+  fun thePlaceInALinkIsInTheTextInsideIt() {
+    val place = BrowseTextCursor.placeIn(buffer, 2, 4)
+    assertEquals(wrap(linkText), place?.node)
+    assertEquals(4, place?.index)
+  }
+
+  @Test
   fun aBlockWithAHeadingIsNotOneLine() {
     val heading = text("Post 1", "heading")
     val body = text("Body", "paragraph")

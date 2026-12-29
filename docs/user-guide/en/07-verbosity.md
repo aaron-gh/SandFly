@@ -79,7 +79,7 @@ The **Emoji** reading control and the **Emoji** command change this setting. The
 - **Announcement style**: **Speech and sound**, the default, **Speech only**, or **Sound only**. With speech, SandFly says announcements such as "start bold, headline, end bold".
 - **Text formatting announcements**: the formatting to announce. **Bold**, **Italic**, **Underline**, **Strikethrough**, **Text color name**, **Text size** and **Font family** are on by default. **Text color hex value** is off by default.
 
-The **Speak text formatting** reading control and command turn the setting on or off. The **Describe text formatting** command, in the **Reading** group of commands, describes the formatting of the focused text.
+The **Speak text formatting** reading control and command turn the setting on or off. The **Describe text formatting** command, in the **Reading** group of commands, describes the formatting of the focused text. To hear only the formatting at the cursor, see [](#commands-cursor-formatting).
 
 ### Tables {#verbosity-tables}
 

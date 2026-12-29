@@ -315,6 +315,7 @@ public class GestureController {
   // For Speak position. Set once the service has made them.
   private @Nullable ScrollEventInterpreter scrollEventInterpreter;
   private @Nullable TextTraversalTracker textTraversalTracker;
+  private @Nullable CaretDirectionTracker caretDirectionTracker;
 
   private final @NonNull Map<Integer, Integer> captureGestureIdToAnnouncements = new HashMap<>();
   // Whether an open training page, such as Practice gestures, takes back-and-forth or angle
@@ -699,6 +700,10 @@ public class GestureController {
     R.string.shortcut_value_control_telling_time,
     R.string.shortcut_value_control_text_formatting,
     R.string.shortcut_value_describe_text_formatting,
+    R.string.shortcut_value_speak_formatting_at_cursor,
+    R.string.shortcut_value_speak_font_at_cursor,
+    R.string.shortcut_value_speak_color_at_cursor,
+    R.string.shortcut_value_speak_style_at_cursor,
     R.string.shortcut_value_announce_current_time_and_date,
     R.string.shortcut_value_speak_current_time,
     R.string.shortcut_value_announce_battery_state,
@@ -1983,6 +1988,12 @@ public class GestureController {
           pipeline.returnFeedback(
               eventId,
               Feedback.requestedSpeech(describePosition()));
+    } else if (CursorFormatting.Part.of(service, action) != null) {
+      result =
+          pipeline.returnFeedback(
+              eventId,
+              Feedback.requestedSpeech(
+                  describeCursorFormatting(CursorFormatting.Part.of(service, action))));
     } else if (action.equals(service.getString(R.string.shortcut_value_toggle_list_reading))) {
       ListReading.toggleAround(
           service, accessibilityFocusMonitor.getAccessibilityFocus(false), pipeline);
@@ -2483,11 +2494,35 @@ public class GestureController {
     onTrainingOpen(/* open= */ true);
   }
 
-  /** Sets where Speak position finds scroll positions and the cursor in text that apps move. */
+  /**
+   * Sets where Speak position finds scroll positions and the cursor in text that apps move, and
+   * where the commands for formatting at the cursor find which way the cursor went.
+   */
   public void setPositionSources(
-      ScrollEventInterpreter scrollEventInterpreter, TextTraversalTracker textTraversalTracker) {
+      ScrollEventInterpreter scrollEventInterpreter,
+      TextTraversalTracker textTraversalTracker,
+      CaretDirectionTracker caretDirectionTracker) {
     this.scrollEventInterpreter = scrollEventInterpreter;
     this.textTraversalTracker = textTraversalTracker;
+    this.caretDirectionTracker = caretDirectionTracker;
+  }
+
+  /** Returns the formatting at the cursor, in the text field being typed in or the focused item. */
+  private CharSequence describeCursorFormatting(CursorFormatting.Part part) {
+    @Nullable AccessibilityNodeInfoCompat focus =
+        accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ true);
+    @Nullable AccessibilityNodeInfoCompat editing =
+        accessibilityFocusMonitor.getEditingNodeFromFocusedKeyboard(focus);
+    @Nullable AccessibilityNodeInfoCompat node = editing != null ? editing : focus;
+    @Nullable TextTraversalTracker traversals = textTraversalTracker;
+    @Nullable CaretDirectionTracker caret = caretDirectionTracker;
+    return CursorFormatting.describe(
+        service,
+        node,
+        actorState.getDirectionNavigation().ownTextCursor(node),
+        traversals == null ? null : traversals.cursor(),
+        caret != null && caret.getWentForward(),
+        part);
   }
 
   /** Returns the position of the focused item for Speak position. */

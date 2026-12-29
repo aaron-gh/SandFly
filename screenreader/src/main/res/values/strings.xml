@@ -8727,6 +8727,18 @@
 
   <!-- The title of menu item to provide text formatting information from a text. [CHAR_LIMIT=60] -->
   <string name="title_text_formatting_menu">Describe text formatting</string>
+  <!-- Command: speaks the font, size, style and colors of the character at the cursor. [CHAR_LIMIT=40] -->
+  <string name="shortcut_speak_formatting_at_cursor">Speak formatting at cursor</string>
+  <!-- Command: speaks the font name and text size of the character at the cursor. [CHAR_LIMIT=40] -->
+  <string name="shortcut_speak_font_at_cursor">Speak font at cursor</string>
+  <!-- Command: speaks the text color and background color of the character at the cursor. [CHAR_LIMIT=40] -->
+  <string name="shortcut_speak_color_at_cursor">Speak text color at cursor</string>
+  <!-- Command: speaks the style of the character at the cursor, such as bold, italic or underline. [CHAR_LIMIT=40] -->
+  <string name="shortcut_speak_style_at_cursor">Speak text style at cursor</string>
+  <!-- Spoken by the commands for formatting at the cursor when the app gives no such formatting with its text. It doesn't mean that the text has none. [CHAR_LIMIT=NONE] -->
+  <string name="cursor_formatting_none">No formatting reported by the app</string>
+  <!-- Spoken by the commands for formatting at the cursor when the focused item or text field has no text. [CHAR_LIMIT=NONE] -->
+  <string name="cursor_formatting_no_text">No text</string>
   <!-- The summary of menu item to provide text formatting information from a text. [CHAR_LIMIT=NONE] -->
   <string name="summary_text_formatting_menu">For changes like bold, italic, underline, and more</string>
   <!-- The title of settings to provide text formatting information from a text. [CHAR_LIMIT=60] -->
