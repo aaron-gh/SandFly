@@ -525,6 +525,8 @@ SandFly uses a display from an app only after you allow it. When SandFly finds s
 
 A display connected through Bluetooth or USB comes first. SandFly uses a display from an app only while no other display is connected.
 
+**Mirror the display in use**, at the top of **Displays from other apps**, shows the cells of the display in use on every other display from an app at the same time, and their keys work too. Each shows as many cells as it has; panning follows the display in use. Off by default. SandFly connects one display through Bluetooth or USB at a time.
+
 For developers, the API is described in [](#api-braille-display).
 
 #### Apps that use the braille display {#braille-display-for-apps}

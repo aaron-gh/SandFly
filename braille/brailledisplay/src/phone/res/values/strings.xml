@@ -683,6 +683,8 @@
   <string name="bd_cmd_toggle_item_overview">Turn item overview on or off</string>
   <!-- Braille display command that opens the braille notes [CHAR_LIMIT=NONE] -->
   <string name="bd_cmd_open_braille_notes">Open braille notes</string>
+  <!-- Switch: displays from other apps show the same cells as the braille display in use, and their keys work [CHAR_LIMIT=NONE] -->
+  <string name="external_displays_mirror_title">Mirror the display in use</string>
   <!-- Title of the screen with the list of braille notes [CHAR_LIMIT=NONE] -->
   <string name="braille_notes_title">Braille notes</string>
   <!-- Makes a new braille note [CHAR_LIMIT=NONE] -->

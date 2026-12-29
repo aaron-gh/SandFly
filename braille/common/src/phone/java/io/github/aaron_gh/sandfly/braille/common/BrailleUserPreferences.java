@@ -1390,6 +1390,23 @@ public class BrailleUserPreferences {
     return cells == 0;
   }
 
+  /** Reads whether displays from other apps show the cells of the braille display in use. */
+  public static boolean readMirrorDisplays(Context context) {
+    return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .getBoolean(context.getString(R.string.pref_bd_mirror_displays_key), false);
+  }
+
+  public static void writeMirrorDisplays(Context context, boolean mirror) {
+    getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .edit()
+        .putBoolean(context.getString(R.string.pref_bd_mirror_displays_key), mirror)
+        .apply();
+  }
+
+  public static boolean isMirrorDisplaysKey(Context context, String key) {
+    return context.getString(R.string.pref_bd_mirror_displays_key).equals(key);
+  }
+
   public static boolean readCursorOnNonEditable(Context context) {
     return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
         .getBoolean(
