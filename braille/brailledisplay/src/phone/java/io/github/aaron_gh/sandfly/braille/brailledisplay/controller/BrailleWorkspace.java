@@ -83,6 +83,9 @@ final class BrailleWorkspace {
   /** Most steps that can be undone. */
   private static final int MAX_UNDO = 100;
 
+  /** Most characters kept for undo and redo together, so that a long note keeps fewer steps. */
+  private static final int MAX_UNDO_CHARS = 2_000_000;
+
   /** What the braille workspace needs from the braille display controller. */
   interface Host {
     /** Shows a line of text, such as a list item. */
@@ -165,13 +168,25 @@ final class BrailleWorkspace {
      */
     void remember(boolean typing) {
       if (!typing || newStep) {
-        undo.push(new State(text.toString(), cursor()));
-        if (undo.size() > MAX_UNDO) {
-          undo.removeLast();
-        }
         redo.clear();
+        undo.push(new State(text.toString(), cursor()));
+        trimUndo();
       }
       newStep = !typing;
+    }
+
+    /** Drops the oldest steps beyond {@link #MAX_UNDO} or {@link #MAX_UNDO_CHARS}. */
+    void trimUndo() {
+      long chars = 0;
+      for (State state : undo) {
+        chars += state.text().length();
+      }
+      for (State state : redo) {
+        chars += state.text().length();
+      }
+      while (undo.size() > 1 && (undo.size() > MAX_UNDO || chars > MAX_UNDO_CHARS)) {
+        chars -= undo.removeLast().text().length();
+      }
     }
 
     /** Moves the text back to the step before, or on to the step after, if there is one. */
@@ -184,6 +199,7 @@ final class BrailleWorkspace {
         return false;
       }
       to.push(new State(text.toString(), cursor()));
+      trimUndo();
       List<Integer> marks = bookmarks();
       text.replace(0, text.length(), state.text());
       setBookmarks(marks);
