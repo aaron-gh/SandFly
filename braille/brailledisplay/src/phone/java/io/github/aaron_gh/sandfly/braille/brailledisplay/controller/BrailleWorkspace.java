@@ -28,6 +28,7 @@ import android.text.Editable;
 import android.text.InputType;
 import android.text.Selection;
 import android.text.SpannableStringBuilder;
+import android.text.Spanned;
 import android.text.format.DateFormat;
 import android.text.format.DateUtils;
 import android.view.View;
@@ -46,6 +47,7 @@ import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code
 import io.github.aaron_gh.sandfly.braille.common.translate.EditBuffer;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay;
+import io.github.aaron_gh.sandfly.braille.interfaces.SelectionRange;
 import io.github.aaron_gh.sandfly.utils.output.SpeechHistory;
 import java.io.File;
 import java.io.IOException;
@@ -114,6 +116,9 @@ final class BrailleWorkspace {
   /** An item of a list, and what choosing it does, if anything. */
   private record Item(String text, @Nullable Runnable choose) {}
 
+  /** A bookmark in a note: a span that moves with the text around it. */
+  private static final class Bookmark {}
+
   /** A state of a text, to undo or redo to. */
   private record State(String text, int cursor) {}
 
@@ -179,7 +184,9 @@ final class BrailleWorkspace {
         return false;
       }
       to.push(new State(text.toString(), cursor()));
+      List<Integer> marks = bookmarks();
       text.replace(0, text.length(), state.text());
+      setBookmarks(marks);
       Selection.setSelection(text, Math.min(state.cursor(), text.length()));
       newStep = true;
       return true;
@@ -189,17 +196,91 @@ final class BrailleWorkspace {
       editBuffer.commit(imeConnection);
     }
 
+    /** The pages of the text, and the one the cursor is on, as last shown. */
+    List<Integer> pageStarts = List.of(0);
+
+    int page;
+    int pageStart;
+    int lastShownPage = -1;
+
+    /** Works out the pages and the page of the cursor. */
+    void updatePage() {
+      pageStarts =
+          text.length() > TextPages.PAGE_CHARS
+              ? TextPages.starts(text, TextPages.PAGE_CHARS)
+              : List.of(0);
+      page = TextPages.pageOf(pageStarts, cursor());
+      pageStart = pageStarts.get(page);
+    }
+
+    int pageCount() {
+      return pageStarts.size();
+    }
+
+    /** The page of the text that the cursor is on, as the braille display shows it. */
     ResultForDisplay result(String hint) {
+      updatePage();
+      int pageEnd = TextPages.endOf(pageStarts, page, text.length());
+      if (page + 1 < pageStarts.size() && pageEnd > pageStart && text.charAt(pageEnd - 1) == '\n') {
+        // The line break that ends a page would show as an empty line before the next page.
+        pageEnd--;
+      }
+      int start = inputConnection.selectionStart() - pageStart;
+      int end = inputConnection.selectionEnd() - pageStart;
+      int pageLength = pageEnd - pageStart;
       return ResultForDisplay.builder()
           .setHoldingsInfo(editBuffer.getHoldingsInfo(imeConnection))
-          .setOnScreenText(text.toString())
-          .setTextSelection(BrailleCommonUtils.getTextSelection(inputConnection))
+          .setOnScreenText(text.subSequence(pageStart, pageEnd).toString())
+          .setTextSelection(
+              new SelectionRange(
+                  Math.max(0, Math.min(start, pageLength)), Math.max(0, Math.min(end, pageLength))))
           .setIsMultiLine(true)
           .setHint(hint)
           .setAction("")
           .setTextMasked(false)
           .setRetranslate(false)
           .build();
+    }
+
+    /** The positions of the bookmarks, in order. */
+    List<Integer> bookmarks() {
+      Bookmark[] marks = text.getSpans(0, text.length(), Bookmark.class);
+      List<Integer> positions = new ArrayList<>();
+      for (Bookmark mark : marks) {
+        positions.add(text.getSpanStart(mark));
+      }
+      positions.sort(null);
+      return positions;
+    }
+
+    void setBookmarks(List<Integer> positions) {
+      for (Bookmark mark : text.getSpans(0, text.length(), Bookmark.class)) {
+        text.removeSpan(mark);
+      }
+      for (int position : positions) {
+        addBookmark(position);
+      }
+    }
+
+    void addBookmark(int position) {
+      int at = Math.max(0, Math.min(position, text.length()));
+      // A mark stays before text typed at its place, so a bookmark at a line start stays there.
+      text.setSpan(new Bookmark(), at, at, Spanned.SPAN_MARK_MARK);
+    }
+
+    /** The bookmark on the line of {@code position}, or null. */
+    @Nullable
+    Bookmark bookmarkOnLine(int position) {
+      int start = TextMoves.lineStart(text, position);
+      int end = TextMoves.lineEnd(text, position);
+      Bookmark[] marks = text.getSpans(start, end, Bookmark.class);
+      for (Bookmark mark : marks) {
+        int at = text.getSpanStart(mark);
+        if (at >= start && at <= end) {
+          return mark;
+        }
+      }
+      return null;
     }
 
     /** Types the dots of a key without Space: dot 7 deletes, others type. */
@@ -227,6 +308,9 @@ final class BrailleWorkspace {
   private boolean calculator;
   private Runnable leaveField = () -> {};
 
+  /** Whether a list, such as the note menu, shows over the note being edited. */
+  private boolean listOverField;
+
   // The text to find, while it is typed, or null.
   @Nullable private Field find;
   private String lastFind = "";
@@ -245,7 +329,7 @@ final class BrailleWorkspace {
 
   /** Whether the display shows text being edited. */
   boolean isEditing() {
-    return active && (field != null || find != null);
+    return active && (find != null || (field != null && !listOverField));
   }
 
   void open() {
@@ -271,6 +355,7 @@ final class BrailleWorkspace {
     }
     SpeechHistory.INSTANCE.setPaused(false);
     find = null;
+    listOverField = false;
     saveField();
     field = null;
     active = false;
@@ -287,7 +372,7 @@ final class BrailleWorkspace {
       close();
     } else if (find != null) {
       onFindInput(raw, event);
-    } else if (field != null) {
+    } else if (field != null && !listOverField) {
       onFieldInput(raw, event);
     } else {
       onListInput(raw, event);
@@ -558,6 +643,15 @@ final class BrailleWorkspace {
     note = file;
     calculator = false;
     field = new Field(new SpannableStringBuilder(content), /* multiLine= */ true);
+    if (file != null) {
+      field.setBookmarks(BrailleNotes.readBookmarks(file));
+      // Opens where the cursor was left, or at the start of a long note.
+      int position = BrailleNotes.readPosition(file);
+      if (position < 0) {
+        position = content.length() > TextPages.PAGE_CHARS ? 0 : content.length();
+      }
+      Selection.setSelection(field.text, Math.min(position, content.length()));
+    }
     // A saved note is the most recently changed one, first after New note.
     leaveField = () -> showNotes(note != null && note.exists() ? 1 : 0);
     host.speak(file == null ? string(R.string.braille_notes_new) : titleOf(file));
@@ -588,12 +682,16 @@ final class BrailleWorkspace {
         if (note != null && !note.delete()) {
           BrailleDisplayLog.w(TAG, "can't delete " + note.getName());
         }
+        if (note != null) {
+          BrailleNotes.writeBookmarks(note, List.of(), -1);
+        }
         return;
       }
       if (note == null) {
         note = BrailleNotes.create(context);
       }
       BrailleNotes.write(note, content);
+      BrailleNotes.writeBookmarks(note, field.bookmarks(), field.cursor());
     } catch (IOException e) {
       host.speak(string(R.string.braille_notes_save_failed));
     }
@@ -601,6 +699,50 @@ final class BrailleWorkspace {
 
   private void showField() {
     host.showEditor(field.result(""));
+    if (field.pageCount() > 1 && field.page != field.lastShownPage) {
+      host.speak(
+          context.getString(
+              R.string.braille_workspace_page, field.page + 1, field.pageCount()));
+    }
+    field.lastShownPage = field.page;
+  }
+
+  /** Pans forward, and at the end of a page, goes on to the next page. */
+  boolean panForward() {
+    if (field == null || listOverField || find != null) {
+      return host.panDown();
+    }
+    if (host.panDown()) {
+      return true;
+    }
+    return goToPage(field.page + 1, /* atEnd= */ false);
+  }
+
+  /** Pans back, and at the start of a page, goes back to the end of the page before. */
+  private boolean panBack() {
+    if (host.panUp()) {
+      return true;
+    }
+    return goToPage(field.page - 1, /* atEnd= */ true);
+  }
+
+  /** Moves the cursor to the start, or the end, of page {@code page}, if there is one. */
+  private boolean goToPage(int page, boolean atEnd) {
+    field.updatePage();
+    if (page < 0 || page >= field.pageCount()) {
+      return false;
+    }
+    field.commit();
+    int position =
+        atEnd
+            ? Math.max(
+                field.pageStarts.get(page),
+                TextPages.endOf(field.pageStarts, page, field.text.length()) - 1)
+            : field.pageStarts.get(page);
+    field.editBuffer.moveTextFieldCursor(field.imeConnection, position);
+    field.newStep = true;
+    showField();
+    return true;
   }
 
   private void onFieldInput(BrailleInputEvent raw, BrailleInputEvent event) {
@@ -682,14 +824,30 @@ final class BrailleWorkspace {
       case CMD_NAV_TOP, CMD_NAV_TOP_OR_KEY_ACTIVATE -> moveTo(0);
       case CMD_NAV_BOTTOM, CMD_NAV_BOTTOM_OR_KEY_ACTIVATE -> moveTo(text.length());
       case CMD_NAV_PAN_UP, CMD_NAV_PAN_UP_SEPARATE_KEY -> {
-        if (!host.panUp()) {
+        if (!panBack()) {
           host.commandFailed();
         }
         return;
       }
       case CMD_NAV_PAN_DOWN, CMD_NAV_PAN_DOWN_SEPARATE_KEY -> {
-        if (!host.panDown()) {
+        if (!panForward()) {
           host.commandFailed();
+        }
+        return;
+      }
+      case CMD_SCROLL_FORWARD, CMD_SCROLL_BACKWARD -> {
+        field.updatePage();
+        int page = field.page + (event.getCommand() == CMD_SCROLL_FORWARD ? 1 : -1);
+        if (!goToPage(page, /* atEnd= */ false)) {
+          host.commandFailed();
+        }
+        return;
+      }
+      case CMD_OPEN_SANDFLY_MENU -> {
+        if (calculator) {
+          host.commandFailed();
+        } else {
+          showNoteMenu();
         }
         return;
       }
@@ -739,9 +897,89 @@ final class BrailleWorkspace {
     switch (cursor.type()) {
       case HOLDINGS -> field.editBuffer.moveHoldingsCursor(field.imeConnection, cursor.position());
       case TEXT_FIELD ->
-          field.editBuffer.moveTextFieldCursor(field.imeConnection, cursor.position());
+          field.editBuffer.moveTextFieldCursor(
+              field.imeConnection, field.pageStart + cursor.position());
       case ACTION -> {}
     }
+  }
+
+  // The note menu, over the note being edited.
+
+  private void showNoteMenu() {
+    field.commit();
+    field.updatePage();
+    List<Item> menu = new ArrayList<>();
+    Bookmark here = field.bookmarkOnLine(field.cursor());
+    if (here == null) {
+      menu.add(
+          new Item(
+              string(R.string.braille_workspace_add_bookmark),
+              () -> {
+                field.addBookmark(field.cursor());
+                host.speak(string(R.string.braille_workspace_bookmark_added));
+                backToField();
+              }));
+    } else {
+      menu.add(
+          new Item(
+              string(R.string.braille_workspace_remove_bookmark),
+              () -> {
+                field.text.removeSpan(here);
+                host.speak(string(R.string.braille_workspace_bookmark_removed));
+                backToField();
+              }));
+    }
+    if (!field.bookmarks().isEmpty()) {
+      menu.add(new Item(string(R.string.braille_workspace_bookmarks), this::showBookmarks));
+    }
+    if (field.pageCount() > 1) {
+      menu.add(new Item(string(R.string.braille_workspace_go_to_page), this::showPages));
+    }
+    listOverField = true;
+    showList(menu, 0, this::backToField);
+  }
+
+  private void showBookmarks() {
+    List<Item> list = new ArrayList<>();
+    field.updatePage();
+    for (int position : field.bookmarks()) {
+      list.add(new Item(lineLabel(position), () -> jumpTo(position)));
+    }
+    showList(list, 0, this::showNoteMenu);
+  }
+
+  private void showPages() {
+    List<Item> list = new ArrayList<>();
+    List<Integer> starts = field.pageStarts;
+    for (int page = 0; page < starts.size(); page++) {
+      int start = starts.get(page);
+      list.add(new Item(lineLabel(start), () -> jumpTo(start)));
+    }
+    showList(list, field.page, this::showNoteMenu);
+  }
+
+  /** The page of {@code position} and the start of its line, for a list item. */
+  private String lineLabel(int position) {
+    Editable text = field.text;
+    int start = TextMoves.lineStart(text, position);
+    int end = Math.min(TextMoves.lineEnd(text, position), start + 60);
+    return context.getString(
+        R.string.braille_workspace_page_line,
+        TextPages.pageOf(field.pageStarts, position) + 1,
+        text.subSequence(start, end).toString().trim());
+  }
+
+  private void jumpTo(int position) {
+    listOverField = false;
+    field.editBuffer.moveTextFieldCursor(
+        field.imeConnection, Math.max(0, Math.min(position, field.text.length())));
+    field.newStep = true;
+    showField();
+  }
+
+  private void backToField() {
+    listOverField = false;
+    showField();
   }
 
   /** In a note, a new line; in the calculator, the result of the line. */
