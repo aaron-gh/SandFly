@@ -3478,6 +3478,44 @@ public class AccessibilityNodeInfoUtils {
     return null;
   }
 
+  /**
+   * As {@link #searchFromBfs(AccessibilityNodeInfoCompat, Filter)}, but gives up, returning null,
+   * after {@code maxNodes} nodes or {@code maxMillis} milliseconds: each child is a call to the
+   * app, and a large web page can have thousands.
+   */
+  public static @Nullable AccessibilityNodeInfoCompat searchFromBfs(
+      AccessibilityNodeInfoCompat node,
+      Filter<AccessibilityNodeInfoCompat> filter,
+      int maxNodes,
+      long maxMillis) {
+    if (node == null) {
+      return null;
+    }
+    long end = android.os.SystemClock.uptimeMillis() + maxMillis;
+    ArrayDeque<AccessibilityNodeInfoCompat> queue = new ArrayDeque<>();
+    Set<AccessibilityNodeInfoCompat> visitedNodes = new HashSet<>();
+    queue.add(node);
+    int visited = 0;
+    while (!queue.isEmpty()) {
+      if (++visited > maxNodes || android.os.SystemClock.uptimeMillis() > end) {
+        return null;
+      }
+      AccessibilityNodeInfoCompat item = queue.removeFirst();
+      visitedNodes.add(item);
+      if (filter.accept(item)) {
+        return item;
+      }
+      int childCount = item.getChildCount();
+      for (int i = 0; i < childCount; i++) {
+        AccessibilityNodeInfoCompat child = item.getChild(i);
+        if (child != null && !visitedNodes.contains(child)) {
+          queue.addLast(child);
+        }
+      }
+    }
+    return null;
+  }
+
   /** Safely obtains a copy of node. */
   @Deprecated
   public static @Nullable AccessibilityNodeInfoCompat obtain(AccessibilityNodeInfoCompat node) {
