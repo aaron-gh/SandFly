@@ -57,7 +57,7 @@ import io.github.aaron_gh.sandfly.braille.common.BraillePreferenceUtils;
 import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
 import io.github.aaron_gh.sandfly.braille.common.DisplayKeyOverrides;
 import io.github.aaron_gh.sandfly.braille.common.FeedbackManager;
-import io.github.aaron_gh.sandfly.braille.common.LatchedKeyModifiers;
+import io.github.aaron_gh.sandfly.utils.input.LatchedKeyModifiers;
 import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker.AnnounceType;
 import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleExplorerKeys;

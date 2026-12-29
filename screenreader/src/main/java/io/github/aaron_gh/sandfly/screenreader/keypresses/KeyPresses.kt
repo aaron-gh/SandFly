@@ -22,7 +22,7 @@ import android.os.SystemClock
 import android.view.InputDevice
 import android.view.KeyCharacterMap
 import android.view.KeyEvent
-import io.github.aaron_gh.sandfly.braille.common.LatchedKeyModifiers
+import io.github.aaron_gh.sandfly.utils.input.LatchedKeyModifiers
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils

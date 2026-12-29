@@ -16,7 +16,7 @@
 package io.github.aaron_gh.sandfly.screenreader.keypresses
 
 import android.view.KeyEvent
-import io.github.aaron_gh.sandfly.braille.common.LatchedKeyModifiers
+import io.github.aaron_gh.sandfly.utils.input.LatchedKeyModifiers
 import io.github.aaron_gh.sandfly.screenreader.R
 import org.junit.After
 import org.junit.Assert.assertEquals

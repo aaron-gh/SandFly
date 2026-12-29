@@ -14,7 +14,7 @@
  * the License.
  */
 
-package io.github.aaron_gh.sandfly.braille.common;
+package io.github.aaron_gh.sandfly.utils.input;
 
 import androidx.annotation.Nullable;
 
