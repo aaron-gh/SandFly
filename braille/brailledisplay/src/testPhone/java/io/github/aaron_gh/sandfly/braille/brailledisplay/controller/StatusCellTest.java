@@ -35,7 +35,8 @@ public class StatusCellTest {
     assertEquals(Position.LEFT, StatusCell.positionFor("left", oneLine, 0));
     assertEquals(Position.RIGHT, StatusCell.positionFor("right", oneLine, 0));
     assertEquals(Position.STATUS_CELLS, StatusCell.positionFor("left", oneLine, 4));
-    assertEquals(Position.OFF, StatusCell.positionFor("left", layout("cn", 0, 9, 40), 0));
+    // A multi-line display has the status cell on its first row.
+    assertEquals(Position.LEFT, StatusCell.positionFor("left", layout("cn", 0, 9, 40), 0));
   }
 
   @Test

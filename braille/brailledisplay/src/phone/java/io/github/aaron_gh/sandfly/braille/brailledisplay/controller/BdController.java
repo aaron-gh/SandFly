@@ -64,6 +64,7 @@ import io.github.aaron_gh.sandfly.utils.input.LatchedKeyModifiers;
 import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker.AnnounceType;
 import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
+import io.github.aaron_gh.sandfly.braille.translate.TranslationResult;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleExplorerKeys;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme;
@@ -114,6 +115,12 @@ public class BdController implements Controller {
   private byte[] lastTextCells = new byte[0];
 
   private byte lastStatus;
+
+  /** The status cell and the pinned time at the ends of the braille line. */
+  private LineEnds lineEnds = new LineEnds(0, StatusCell.Position.OFF, true, 0);
+
+  /** What the last routing key on an end of the line was on: STATUS, PINNED or 0. */
+  private int endHit;
   private final BehaviorFocus behaviorFocus = new BehaviorFocus();
   private BehaviorDisplayer behaviorDisplayer = new BehaviorDisplayer();
   private TranslatorManager translatorManager;
@@ -253,7 +260,11 @@ public class BdController implements Controller {
     }
     rawInputEvent = toTextCellRouting(rawInputEvent);
     if (rawInputEvent == null) {
-      speakStatus();
+      if (endHit == LineEnds.PINNED && brailleWorkspace != null) {
+        brailleWorkspace.togglePinned();
+      } else {
+        speakStatus();
+      }
       return;
     }
     rawInputEvent = typeOneDotAtATime(rawInputEvent);
@@ -265,25 +276,35 @@ public class BdController implements Controller {
   }
 
   /**
-   * Converts a routing key on the braille line to its text cell, or returns null for the routing
-   * key of the status cell.
+   * Converts a routing key to its text cell, past the status cell and the pinned time at the ends
+   * of the braille line, or returns null for a routing key on those, with {@link #endHit} set.
    */
   private BrailleInputEvent toTextCellRouting(BrailleInputEvent event) {
     if (layout == null
-        || (statusPosition != StatusCell.Position.LEFT
-            && statusPosition != StatusCell.Position.RIGHT)
+        || lineEnds.isEmpty()
         || BrailleInputEvent.argumentType(event.getCommand())
             != BrailleInputEvent.ARGUMENT_POSITION) {
       return event;
     }
+    int routing = event.getArgument();
     int position =
-        StatusCell.toTextPosition(event.getArgument(), statusPosition, layout.lineCells);
-    if (position == StatusCell.STATUS_CELL) {
+        layout.pageMode && routing >= layout.lineCells
+            ? routing - layout.lineCells + lineEnds.textCells()
+            : lineEnds.toTextPosition(routing);
+    if (position == LineEnds.STATUS || position == LineEnds.PINNED) {
+      endHit = position;
       return null;
     }
-    return position == event.getArgument()
+    return position == routing
         ? event
         : new BrailleInputEvent(event.getCommand(), position, event.getEventTime());
+  }
+
+  /** The routing position on the whole page of a text position, for the rows of the page. */
+  private int pagePosition(int textPosition) {
+    return layout.pageMode && textPosition >= lineEnds.textCells()
+        ? textPosition - lineEnds.textCells() + layout.lineCells
+        : textPosition;
   }
 
   /**
@@ -337,33 +358,72 @@ public class BdController implements Controller {
         LatchedKeyModifiers.get() != 0);
   }
 
-  /** Shows the status cell again if its dots changed. */
+  /** Shows the status cell and the pinned time again if they changed. */
   private void updateStatusCell() {
-    if (statusPosition == StatusCell.Position.OFF || !isDisplayerReady()) {
+    if (!isDisplayerReady() || layout == null) {
       return;
     }
-    if (statusDots() != lastStatus) {
-      writeLine(lastTextCells);
+    if (pinnedCellsChanged()) {
+      restartCells();
+      return;
     }
+    if (lineEnds.isEmpty() && statusPosition != StatusCell.Position.STATUS_CELLS) {
+      return;
+    }
+    showLine(lastTextCells);
+  }
+
+  /** Whether the pinned time came, went, moved or needs more cells than it has. */
+  private boolean pinnedCellsChanged() {
+    int cells = pinnedCells().length;
+    boolean left = brailleWorkspace == null || brailleWorkspace.isPinnedLeft();
+    return (cells > 0) != (lineEnds.pinCells > 0)
+        || cells > lineEnds.pinCells
+        || (cells > 0 && left != lineEnds.pinLeft);
+  }
+
+  /** The cells of the time pinned to the braille line, such as the timer's, or none. */
+  private byte[] pinnedCells() {
+    if (brailleWorkspace == null || layout == null || layout.lineOnStatusCells) {
+      return new byte[0];
+    }
+    String time = brailleWorkspace.pinnedText();
+    if (time == null) {
+      return new byte[0];
+    }
+    TranslationResult result = translatorManager.getOutputTranslator().translate(time, -1);
+    return result == null ? new byte[0] : result.cells().toByteArray();
   }
 
   /** Writes the text cells of the braille line with the status cell. */
   private void writeLine(byte[] textCells) {
+    showLine(textCells);
+  }
+
+  /** Writes the braille line: the text cells, with the status cell and pinned time at its ends. */
+  private void showLine(byte[] textCells) {
     lastTextCells = textCells;
-    if (statusPosition == StatusCell.Position.OFF) {
-      displayer.writeBrailleDots(textCells);
-      return;
-    }
-    lastStatus = statusDots();
+    lastStatus = statusPosition == StatusCell.Position.OFF ? 0 : statusDots();
     if (statusPosition == StatusCell.Position.STATUS_CELLS) {
-      displayer.writeBrailleDots(textCells);
       byte[] status = new byte[displayer.getDeviceProperties().getNumStatusCells()];
       status[0] = lastStatus;
       displayer.writeStatusDots(status);
-      return;
     }
-    displayer.writeBrailleDots(
-        StatusCell.lineWithStatus(textCells, lastStatus, statusPosition, layout.lineCells));
+    byte[] line = lineEnds.compose(textCells, lastStatus, pinnedCells());
+    if (layout != null && layout.pageMode) {
+      lastLine = line;
+      writePage();
+    } else {
+      displayer.writeBrailleDots(line);
+    }
+  }
+
+  /** Writes the braille line and the rows after it as one window. */
+  private void writePage() {
+    byte[] page = new byte[layout.lineCells + lastRows.length];
+    System.arraycopy(lastLine, 0, page, 0, Math.min(lastLine.length, layout.lineCells));
+    System.arraycopy(lastRows, 0, page, layout.lineCells, lastRows.length);
+    displayer.writeBrailleDots(page);
   }
 
   /** Speaks what the dots of the status cell mean. */
@@ -555,12 +615,22 @@ public class BdController implements Controller {
 
         @Override
         public boolean panUp() {
-          return cellsContentManager.panUp();
+          // A multi-line display moves by its page of rows.
+          return cellsContentManager.isPageMode()
+              ? cellsContentManager.panUpPage()
+              : cellsContentManager.panUp();
         }
 
         @Override
         public boolean panDown() {
-          return cellsContentManager.panDown();
+          return cellsContentManager.isPageMode()
+              ? cellsContentManager.panDownPage()
+              : cellsContentManager.panDown();
+        }
+
+        @Override
+        public void onPinnedChanged() {
+          updateStatusCell();
         }
 
         @Override
@@ -695,7 +765,7 @@ public class BdController implements Controller {
       row = event.getArgument() - 1;
     } else if (command == BrailleInputEvent.CMD_ROUTE
         || command == BrailleInputEvent.CMD_LONG_PRESS_ROUTE) {
-      row = layout.rowAfterLine(event.getArgument());
+      row = layout.rowAfterLine(pagePosition(event.getArgument()));
     } else {
       return false;
     }
@@ -719,9 +789,12 @@ public class BdController implements Controller {
     if (event.getCommand() != BrailleInputEvent.CMD_ROUTE_LINE || layout == null) {
       return event;
     }
-    int width = layout.pageMode ? layout.rowWidth : layout.lineCells;
-    return new BrailleInputEvent(
-        BrailleInputEvent.CMD_ROUTE, event.getArgument() * width, event.getEventTime());
+    int row = event.getArgument();
+    int position =
+        layout.pageMode && row > 0
+            ? lineEnds.textCells() + (row - 1) * layout.rowWidth
+            : row * lineEnds.textCells();
+    return new BrailleInputEvent(BrailleInputEvent.CMD_ROUTE, position, event.getEventTime());
   }
 
   /** Runs the command that the user assigned to the keys pressed. */
@@ -810,7 +883,15 @@ public class BdController implements Controller {
             displayer.getDeviceProperties().getNumStatusCells());
     lastTextCells = new byte[0];
     lastStatus = 0;
-    int textCells = StatusCell.textCells(statusPosition, layout.lineCells);
+    lineEnds =
+        new LineEnds(
+            layout.lineCells,
+            statusPosition == StatusCell.Position.STATUS_CELLS
+                ? StatusCell.Position.OFF
+                : statusPosition,
+            brailleWorkspace == null || brailleWorkspace.isPinnedLeft(),
+            pinnedCells().length);
+    int textCells = lineEnds.textCells();
     overlayDisplay.start(textCells);
     cellsContentManager.start(
         textCells,
@@ -831,7 +912,11 @@ public class BdController implements Controller {
     overlayDisplay.shutdown();
     cellsContentManager.shutdown();
     startCells();
-    eventManager.onActivate();
+    if (isBrailleWorkspaceOpen()) {
+      brailleWorkspace.showAgain();
+    } else {
+      eventManager.onActivate();
+    }
   }
 
   private void onBraillePreferenceChanged(SharedPreferences prefs, String key) {
@@ -1186,11 +1271,8 @@ public class BdController implements Controller {
       }
       if (layout != null && layout.lineOnStatusCells) {
         displayer.writeStatusDots(patterns);
-      } else if (layout != null && layout.pageMode) {
-        lastLine = patterns;
-        writePage();
       } else {
-        writeLine(patterns);
+        showLine(patterns);
       }
       overlayDisplay.displayDots(patterns, text, brailleToTextPositions);
     }
@@ -1208,13 +1290,6 @@ public class BdController implements Controller {
       }
     }
 
-    /** Writes the braille line and the rows after it as one window. */
-    private void writePage() {
-      byte[] page = new byte[layout.lineCells + lastRows.length];
-      System.arraycopy(lastLine, 0, page, 0, Math.min(lastLine.length, layout.lineCells));
-      System.arraycopy(lastRows, 0, page, layout.lineCells, lastRows.length);
-      displayer.writeBrailleDots(page);
-    }
   }
 
   private class ImeStatusProvider implements CellsContentManager.ImeStatusProvider {
@@ -1535,7 +1610,7 @@ public class BdController implements Controller {
 
     public int getMaxDisplayCells() {
       return layout != null
-          ? StatusCell.textCells(statusPosition, layout.lineCells)
+          ? lineEnds.textCells()
           : displayer.getDeviceProperties().getNumTextCells();
     }
 

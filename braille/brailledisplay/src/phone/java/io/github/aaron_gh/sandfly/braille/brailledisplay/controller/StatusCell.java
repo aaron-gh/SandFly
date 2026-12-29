@@ -58,13 +58,14 @@ final class StatusCell {
 
   /**
    * The position for the setting value ("off", "left" or "right"). A display with status cells
-   * uses them; a multi-line display or a Dot Pad has no status cell.
+   * uses them; on a multi-line display the status cell is on the first row; a Dot Pad, whose text
+   * line is its status cells, has none.
    */
   static Position positionFor(String setting, DisplayLayout layout, int numStatusCells) {
     if (setting == null || "off".equals(setting)) {
       return Position.OFF;
     }
-    if (layout.lineOnStatusCells || layout.rowsAfterLine > 0 || layout.lineCells < 2) {
+    if (layout.lineOnStatusCells || layout.lineCells < 2) {
       return Position.OFF;
     }
     if (numStatusCells > 0) {

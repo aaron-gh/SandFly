@@ -398,7 +398,7 @@ The **Navigate to braille display settings** command, in the **Braille** group o
 
 #### Status cell {#braille-displays-status-cell}
 
-**Status cell**, in **Advanced settings**, shows the state of SandFly in one cell: **Left end** or **Right end** of the braille line, which then has one cell less for text. On a display with status cells, SandFly uses the first status cell instead. Multi-line displays have no status cell. Its dots:
+**Status cell**, in **Advanced settings**, shows the state of SandFly in one cell: **Left end** or **Right end** of the braille line, which then has one cell less for text. On a display with status cells, SandFly uses the first status cell instead. On a multi-line display, the status cell is on the first row. Its dots:
 
 | Dot | Meaning |
 | --- | --- |
@@ -444,7 +444,9 @@ The workspace opens on a menu: **Notes**, **Calculator**, **Device messages**, *
 
 **Time and battery** shows the time, the date and the battery level.
 
-**Timer and stopwatch** has **Set a timer**: type the minutes, such as 5, 1.5 or 90/60, and press dot 8. While the timer runs, the list shows the time left, counting down each second, and **Cancel the timer**. When it ends, SandFly says "Timer done" and shows it on the display, also with the workspace closed. **Start the stopwatch**, **Stop the stopwatch**, **Resume the stopwatch** and **Reset the stopwatch** time something; the list shows the stopwatch's time, counting up each second. Both keep running while the workspace is closed.
+**Timer and stopwatch** has **Set a timer**: type the minutes, such as 5, 1.5 or 90/60, and press dot 8. While the timer runs, the list shows the time left, counting down each second, **Pause the timer** (or **Resume the timer**) and **Cancel the timer**. When it ends, SandFly says "Timer done" and shows it on the display, also with the workspace closed. **Start the stopwatch**, **Stop the stopwatch**, **Resume the stopwatch** and **Reset the stopwatch** time something; the list shows the stopwatch's time, counting up each second. Both keep running while the workspace is closed.
+
+**Pin the time**, in **Time and battery**, and **Pin the timer** and **Pin the stopwatch**, in **Timer and stopwatch**, keep that time at the **Left end** or **Right end** of the braille line, with a blank cell between it and the text, also while the workspace is closed, until you choose **Unpin** or SandFly stops. One time is pinned at a time, and it updates as it changes; the timer shows only while it is set. A routing key over the pinned time pauses or resumes the timer or the stopwatch, or says the time and date. On a multi-line display, it is on the first row, as is the status cell.
 
 **Apps** lists the apps. Choosing one closes the workspace and opens the app on the screen.
 
