@@ -527,7 +527,7 @@ public class CellsContentManager implements CellsContentConsumer {
 
   /** Whether the braille line shows item overview now: the focused item, outside text fields. */
   private boolean overviewActive() {
-    if (overviewCellsPerItem() <= 0) {
+    if (brailleWorkspace || overviewCellsPerItem() <= 0) {
       return false;
     }
     DisplayInfoWrapper wrapper = getCurrentDisplayInfoWrapper();
