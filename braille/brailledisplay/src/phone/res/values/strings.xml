@@ -649,6 +649,12 @@
   <string name="bd_cmd_del_word">Delete a word</string>
   <!-- Braille display command that translates the contracted braille typed so far [CHAR_LIMIT=NONE] -->
   <string name="bd_cmd_translate_now">Translate typed braille now</string>
+  <!-- Braille display command that locks the keys of the display, so that only this command runs, or unlocks them [CHAR_LIMIT=NONE] -->
+  <string name="bd_cmd_toggle_key_lock">Lock or unlock braille display keys</string>
+  <!-- Spoken and shown on a braille display when its keys are locked [CHAR_LIMIT=NONE] -->
+  <string name="bd_keys_locked">Braille display keys locked</string>
+  <!-- Spoken and shown on a braille display when its keys are unlocked [CHAR_LIMIT=NONE] -->
+  <string name="bd_keys_unlocked">Braille display keys unlocked</string>
   <!-- Braille input command: Activate the enter key when editing text. [CHAR_LIMIT=100]-->
   <string name="bd_cmd_key_enter">Activate enter key when editing text</string>
   <!-- Web navigation -->

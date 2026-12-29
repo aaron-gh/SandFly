@@ -461,7 +461,11 @@ The default commands are:
 
 Space with dots 4 5 presses Tab, and Space with dots 2 4 5 presses Shift+Tab. See [](#commands-keyboard-keys) for the other keys, and for Control, Alt and Shift. Space with dots 1 6, 2 5, 3 6 and 1 2 4 run nothing until you assign them a command.
 
-In contracted braille, a word is translated when you type Space. **Translate typed braille now**, in the **Text editing** group, translates what you typed so far without typing Space. It has no keys until you assign them. To change the keys of any command, see [](#braille-displays-keys).
+In contracted braille, a word is translated when you type Space. **Translate typed braille now**, in the **Text editing** group, translates what you typed so far without typing Space. It has no keys until you assign them.
+
+**Lock or unlock braille display keys**, in the **Basic controls** group, locks the keys of the display, so that they run nothing until you run the command again, for example while you carry the display. The keys unlock when the display connects again. The command has no keys until you assign them.
+
+To change the keys of any command, see [](#braille-displays-keys).
 
 #### Choose the keys of a command {#braille-displays-keys}
 
