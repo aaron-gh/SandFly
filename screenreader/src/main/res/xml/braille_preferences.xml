@@ -15,6 +15,14 @@
         android:targetClass="io.github.aaron_gh.sandfly.brailleime.settings.BrailleImePreferencesActivity" />
   </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference>
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:key="pref_braille_notes_screen"
+      android:persistent="false"
+      android:title="@string/title_pref_braille_notes">
+    <intent
+        android:targetPackage="@string/app_id"
+        android:targetClass="io.github.aaron_gh.sandfly.braille.brailledisplay.notes.BrailleNotesActivity" />
+  </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference>
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:fragment="io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommandsFragment"
       android:key="pref_braille_commands_screen"
       android:persistent="false"

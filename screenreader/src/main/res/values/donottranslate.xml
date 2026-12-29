@@ -4885,6 +4885,7 @@
   <string name="shortcut_value_all_apps" translatable="false">ALL_APPS</string>
   <string name="shortcut_value_braille_keyboard" translatable="false">BRAILLE_KEYBOARD</string>
   <string name="shortcut_value_braille_display_settings" translatable="false">BRAILLE_DISPLAY_SETTINGS</string>
+  <string name="shortcut_value_braille_notes" translatable="false">BRAILLE_NOTES</string>
   <string name="shortcut_value_tutorial" translatable="false">TUTORIAL</string>
   <string name="shortcut_value_row_up" translatable="false">ROW_UP</string>
   <string name="shortcut_value_row_down" translatable="false">ROW_DOWN</string>

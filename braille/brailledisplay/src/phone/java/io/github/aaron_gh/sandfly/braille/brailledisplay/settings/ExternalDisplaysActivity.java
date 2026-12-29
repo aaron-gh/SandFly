@@ -25,6 +25,7 @@ import androidx.preference.SwitchPreference;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.external.ExternalDisplayApproval;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.external.ExternalDisplayApps;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
 import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity;
 import java.util.ArrayList;
 import java.util.List;
@@ -64,6 +65,18 @@ public class ExternalDisplaysActivity extends PreferencesActivity {
       about.setSelectable(false);
       about.setIconSpaceReserved(false);
       screen.addPreference(about);
+
+      SwitchPreference mirror = new SwitchPreference(context);
+      mirror.setPersistent(false);
+      mirror.setIconSpaceReserved(false);
+      mirror.setTitle(R.string.external_displays_mirror_title);
+      mirror.setChecked(BrailleUserPreferences.readMirrorDisplays(context));
+      mirror.setOnPreferenceChangeListener(
+          (preference, newValue) -> {
+            BrailleUserPreferences.writeMirrorDisplays(context, (Boolean) newValue);
+            return true;
+          });
+      screen.addPreference(mirror);
 
       List<String> apps = new ArrayList<>(ExternalDisplayApps.displayServices(context, 0).keySet());
       apps.sort(

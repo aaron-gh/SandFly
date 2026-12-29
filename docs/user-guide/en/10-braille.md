@@ -6,6 +6,7 @@ To open the braille settings, go to **Braille** in SandFly settings. The screen 
 
 - **Braille display**: see [](#braille-displays).
 - **Braille keyboard**: see [](#braille-keyboard). If the device can't track five or more fingers at once, the item is unavailable, with the summary "Your device doesn’t support braille keyboard", unless a braille display is connected.
+- **Braille notes**: see [](#braille-notes).
 - **Braille commands**: see [](#braille-commands).
 - **Braille dictionary** and **Symbol dictionary**: see [](#braille-dictionaries).
 
@@ -524,6 +525,8 @@ SandFly uses a display from an app only after you allow it. When SandFly finds s
 
 A display connected through Bluetooth or USB comes first. SandFly uses a display from an app only while no other display is connected.
 
+**Mirror the display in use**, at the top of **Displays from other apps**, shows the cells of the display in use on every other display from an app at the same time, and their keys work too. Each shows as many cells as it has; panning follows the display in use. Off by default. SandFly connects one display through Bluetooth or USB at a time.
+
 For developers, the API is described in [](#api-braille-display).
 
 #### Apps that use the braille display {#braille-display-for-apps}
@@ -535,6 +538,16 @@ SandFly lends the display to an app only after you allow it. The first time an a
 SandFly takes the display back when the app gives it back or stops, and while the device is locked.
 
 For developers, the API is described in [Using the braille display from another app](https://github.com/aaron-gh/SandFly/blob/master/docs/braille-display-access-api.md).
+
+### Braille notes {#braille-notes}
+
+Braille notes are text notes kept in SandFly, to write and read with a braille display or the braille keyboard. Go to **Braille** > **Braille notes** in SandFly settings, or run **Open braille notes**: a SandFly command in the **Braille** group of **Commands**, and a braille display command in the **Basic controls** group. Both have no gesture or keys until you assign them.
+
+- **New note** opens an empty note.
+- **Open a file** makes a note from a text file or a BRF file of up to 2 MB. A BRF file shows on the braille display as its cells, without translation.
+- Each note is listed by its first line, with the time it last changed.
+
+A note is a text field, saved when you leave it. A note left empty is deleted. The **More options** menu has **Share**, which sends the text to another app, and **Delete**.
 
 ### Braille dictionary and symbol dictionary {#braille-dictionaries}
 

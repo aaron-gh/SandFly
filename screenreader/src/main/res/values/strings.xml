@@ -3475,6 +3475,10 @@
     <string name="shortcut_braille_keyboard">Switch to braille keyboard</string>
     <!-- Label for the shortcut that perform navigate to braille display settings action. [CHAR_LIMIT=40]-->
     <string name="shortcut_braille_display_settings">Navigate to braille display settings</string>
+    <!-- Command that opens the braille notes, text notes for braille displays and the braille keyboard [CHAR_LIMIT=NONE] -->
+    <string name="shortcut_braille_notes">Open braille notes</string>
+    <!-- Title of the setting that opens the braille notes [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_braille_notes">Braille notes</string>
     <!-- Label for the shortcut that launch TalkBack tutorial action. [CHAR_LIMIT=40]-->
     <string name="shortcut_tutorial">Open tutorial</string>
     <!-- Label for the shortcut of turning speaking time on or off. [CHAR_LIMIT=120]-->

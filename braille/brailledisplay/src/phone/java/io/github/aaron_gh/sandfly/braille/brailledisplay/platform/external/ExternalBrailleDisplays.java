@@ -39,6 +39,7 @@ import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.Controller;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.DisplayerInterface;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.external.ExternalDisplayApps.State;
 import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
 import io.github.aaron_gh.sandfly.utils.DeprecatedApiNames;
 import io.github.aaron_gh.sandfly.braille.IBrailleDisplay;
 import io.github.aaron_gh.sandfly.braille.IBrailleDisplayHost;
@@ -79,6 +80,11 @@ public final class ExternalBrailleDisplays {
   private boolean started;
   // A display connected through BRLTTY is in use, so no display from an app can be.
   private boolean brlttyStarted;
+  // The display in use, from BRLTTY or an app, with the displays from apps that mirror it.
+  private MirroringDisplayer inUse;
+  private final SharedPreferences braillePrefs;
+  private final OnSharedPreferenceChangeListener mirrorChanged =
+      (prefs, key) -> onBraillePreferenceChanged(key);
   private final SharedPreferences approvals;
   // Whatever the user allows or stops allowing takes effect at once.
   private final OnSharedPreferenceChangeListener approvalsChanged =
@@ -116,6 +122,9 @@ public final class ExternalBrailleDisplays {
     this.context = context;
     this.controller = controller;
     this.approvals = ExternalDisplayApps.prefs(context);
+    this.braillePrefs =
+        BrailleUserPreferences.getSharedPreferences(
+            context, BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME);
   }
 
   /**
@@ -132,13 +141,17 @@ public final class ExternalBrailleDisplays {
           active.waiting = true;
           stopActive();
         }
-        controller.onStart(displayer);
+        inUse = new MirroringDisplayer(displayer);
+        controller.onStart(inUse);
+        updateMirrors();
       }
 
       @Override
       public void onStop() {
         if (brlttyStarted) {
           brlttyStarted = false;
+          clearMirrors();
+          inUse = null;
           controller.onStop();
           activateWaiting();
         } else if (active == null) {
@@ -195,6 +208,7 @@ public final class ExternalBrailleDisplays {
         new IntentFilter(Intent.ACTION_USER_UNLOCKED),
         ContextCompat.RECEIVER_NOT_EXPORTED);
     approvals.registerOnSharedPreferenceChangeListener(approvalsChanged);
+    braillePrefs.registerOnSharedPreferenceChangeListener(mirrorChanged);
     // Any app can send this: requiring the permission would drop it from a display app that
     // declares the permission but wasn't granted it; see ApiPermissions. It only makes SandFly look
     // again, and asks about each app once.
@@ -214,6 +228,7 @@ public final class ExternalBrailleDisplays {
     mainHandler.removeCallbacks(refreshWhenUnlocked);
     context.unregisterReceiver(displaysChanged);
     approvals.unregisterOnSharedPreferenceChangeListener(approvalsChanged);
+    braillePrefs.unregisterOnSharedPreferenceChangeListener(mirrorChanged);
     for (Connection connection : connections.values()) {
       connection.unbind();
     }
@@ -314,16 +329,19 @@ public final class ExternalBrailleDisplays {
     // From another app: no display has more cells, and each is drawn on the overlay.
     connection.cellCount = Math.max(0, Math.min(cellCount, MAX_CELLS));
     connection.waiting = true;
+    removeMirror(connection);
     if (active == connection) {
       stopActive();
     }
     if (active == null) {
       activateWaiting();
     }
+    updateMirrors();
   }
 
   private void stopDisplay(Connection connection) {
     connection.waiting = false;
+    removeMirror(connection);
     if (active == connection) {
       stopActive();
       activateWaiting();
@@ -338,8 +356,13 @@ public final class ExternalBrailleDisplays {
     for (Connection waiting : connections.values()) {
       if (waiting.waiting && waiting.display != null) {
         active = waiting;
+        removeMirror(waiting);
         ExternalDisplayApproval.showInUse(context, waiting.component.getPackageName());
-        controller.onStart(new ExternalDisplayer(waiting.name, waiting.cellCount, waiting.display));
+        inUse =
+            new MirroringDisplayer(
+                new ExternalDisplayer(waiting.name, waiting.cellCount, waiting.display));
+        controller.onStart(inUse);
+        updateMirrors();
         return;
       }
     }
@@ -348,13 +371,58 @@ public final class ExternalBrailleDisplays {
   private void stopActive() {
     if (active != null) {
       active = null;
+      clearMirrors();
+      inUse = null;
       ExternalDisplayApproval.hideInUse(context);
       controller.onStop();
     }
   }
 
+  /**
+   * With Mirror the display in use on, shows the cells of the display in use on each other display
+   * from an app that has started; with it off, on none of them.
+   */
+  private void updateMirrors() {
+    if (inUse == null) {
+      return;
+    }
+    boolean on = BrailleUserPreferences.readMirrorDisplays(context);
+    for (Connection connection : connections.values()) {
+      boolean mirrors =
+          on && connection != active && connection.waiting && connection.display != null;
+      if (mirrors && connection.mirror == null) {
+        connection.mirror =
+            new ExternalDisplayer(connection.name, connection.cellCount, connection.display);
+        inUse.addMirror(connection.mirror);
+      } else if (!mirrors) {
+        removeMirror(connection);
+      }
+    }
+  }
+
+  private void onBraillePreferenceChanged(String key) {
+    if (BrailleUserPreferences.isMirrorDisplaysKey(context, key)) {
+      updateMirrors();
+    }
+  }
+
+  private void removeMirror(Connection connection) {
+    if (connection.mirror != null) {
+      if (inUse != null) {
+        inUse.removeMirror(connection.mirror);
+      }
+      connection.mirror = null;
+    }
+  }
+
+  private void clearMirrors() {
+    for (Connection connection : connections.values()) {
+      removeMirror(connection);
+    }
+  }
+
   private void input(Connection connection, BrailleInputEvent event) {
-    if (active == connection && event != null) {
+    if ((active == connection || connection.mirror != null) && event != null) {
       controller.onBrailleInputEvent(event);
     }
   }
@@ -412,6 +480,8 @@ public final class ExternalBrailleDisplays {
     // The app's service has only the deprecated action and interface.
     final boolean legacy;
     ExternalDisplayer.Cells display;
+    // While this display mirrors the display in use, its displayer.
+    ExternalDisplayer mirror;
     String name;
     int cellCount;
     // Started by its app, whether or not it is the display in use.
@@ -444,6 +514,7 @@ public final class ExternalBrailleDisplays {
     }
 
     void unbind() {
+      removeMirror(this);
       if (bound) {
         bound = false;
         context.unbindService(this);

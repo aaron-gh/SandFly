@@ -1450,6 +1450,7 @@ object Commands {
           R.string.shortcut_braille_display_settings,
           available = display,
         )
+        gesture(R.string.shortcut_value_braille_notes, R.string.shortcut_braille_notes, available = !wear)
         keyboard(Key.TOGGLE_BRAILLE_CONTRACTED_MODE, available = display)
         keyboard(Key.TOGGLE_BRAILLE_ON_SCREEN_OVERLAY, available = display)
       }
