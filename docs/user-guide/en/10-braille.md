@@ -444,7 +444,7 @@ The workspace opens on a menu: **Notes**, **Calculator**, **Device messages**, *
 
 **Time and battery** shows the time, the date and the battery level.
 
-**Timer and stopwatch** has **Set a timer**: type the minutes, such as 5, 1.5 or 90/60, and press dot 8. While the timer runs, the list shows the time left and **Cancel the timer**. When it ends, SandFly says "Timer done" and shows it on the display, also with the workspace closed. **Start the stopwatch**, **Stop the stopwatch**, **Resume the stopwatch** and **Reset the stopwatch** time something; the list shows the stopwatch's time. Both keep running while the workspace is closed.
+**Timer and stopwatch** has **Set a timer**: type the minutes, such as 5, 1.5 or 90/60, and press dot 8. While the timer runs, the list shows the time left, counting down each second, and **Cancel the timer**. When it ends, SandFly says "Timer done" and shows it on the display, also with the workspace closed. **Start the stopwatch**, **Stop the stopwatch**, **Resume the stopwatch** and **Reset the stopwatch** time something; the list shows the stopwatch's time, counting up each second. Both keep running while the workspace is closed.
 
 **Apps** lists the apps. Choosing one closes the workspace and opens the app on the screen.
 
