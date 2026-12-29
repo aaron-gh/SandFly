@@ -721,6 +721,10 @@
   <string name="braille_workspace_find">Find</string>
   <!-- Spoken when the text to find isn't in the note [CHAR_LIMIT=NONE] -->
   <string name="braille_workspace_not_found">Not found</string>
+  <!-- Spoken when a change in a note of the braille workspace is undone [CHAR_LIMIT=NONE] -->
+  <string name="braille_workspace_undo">Undo</string>
+  <!-- Spoken when an undone change in a note of the braille workspace is made again [CHAR_LIMIT=NONE] -->
+  <string name="braille_workspace_redo">Redo</string>
   <!-- Spoken when the line typed in the braille workspace calculator isn't a calculation [CHAR_LIMIT=NONE] -->
   <string name="braille_workspace_not_a_calculation">Not a calculation</string>
   <!-- Spoken when the braille workspace copies text to the clipboard [CHAR_LIMIT=NONE] -->
