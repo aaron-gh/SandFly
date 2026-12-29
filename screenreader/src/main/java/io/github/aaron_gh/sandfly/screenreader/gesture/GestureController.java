@@ -550,7 +550,8 @@ public class GestureController {
         || GestureProfiles.isAction(action)
         || VoiceProfileNames.isCommand(action)
         || PlaceMarkerCommands.opensNoWindow(action)
-        || BrailleCommands.isAction(action);
+        || BrailleCommands.isAction(action)
+        || KeyPresses.handles(action);
   }
 
   /**

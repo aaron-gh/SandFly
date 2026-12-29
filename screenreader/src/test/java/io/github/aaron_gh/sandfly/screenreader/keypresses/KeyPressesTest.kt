@@ -77,6 +77,9 @@ class KeyPressesTest {
       assertTrue(value, KeyPresses.parse(value.removePrefix(KeyPresses.PRESS_PREFIX)) != null)
     }
     assertTrue(KeyPresses.handles(context.getString(R.string.shortcut_value_key_modifier_control)))
+    for (number in 1..12) {
+      assertTrue(KeyPresses.parse("F$number") != null)
+    }
   }
 
   @Test

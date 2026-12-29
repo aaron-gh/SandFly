@@ -3004,6 +3004,8 @@
     <string name="shortcut_press_key_page_up">Press Page Up</string>
     <!-- Command: presses the keyboard key or keys named, as a keyboard would. [CHAR LIMIT=NONE] -->
     <string name="shortcut_press_key_page_down">Press Page Down</string>
+    <!-- Keyboard keys command that presses a function key, such as F1 to F12. %1$d is the number of the key. [CHAR_LIMIT=NONE] -->
+    <string name="shortcut_press_key_function">Press F%1$d</string>
     <!-- Command: presses the keyboard key or keys named, as a keyboard would. [CHAR LIMIT=NONE] -->
     <string name="shortcut_press_key_forward_delete">Press Forward Delete</string>
     <!-- Command: holds the modifier key named for the next key that a command presses, or the next letter typed on a braille display. Running it again turns it off. [CHAR LIMIT=NONE] -->
