@@ -24,6 +24,9 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.os.BatteryManager;
+import android.os.SystemClock;
+import android.os.Looper;
+import android.os.Handler;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.Selection;
@@ -115,6 +118,9 @@ final class BrailleWorkspace {
 
     /** The braille workspace closed: the display shows the screen again. */
     void onClosed();
+
+    /** Speaks and shows a message, also while the workspace is closed, such as for a timer. */
+    void alert(String message);
   }
 
   /** An item of a list, and what choosing it does, if anything. */
@@ -126,7 +132,7 @@ final class BrailleWorkspace {
   /** A state of a text, to undo or redo to. */
   private record State(String text, int cursor) {}
 
-  /** A text being edited: a note, the calculator, or the text to find. */
+  /** A text being edited: a note, the calculator, or a typed line such as the text to find. */
   private final class Field {
     final Editable text;
     final ArrayDeque<State> undo = new ArrayDeque<>();
@@ -328,8 +334,11 @@ final class BrailleWorkspace {
   /** Whether a list, such as the note menu, shows over the note being edited. */
   private boolean listOverField;
 
-  // The text to find, while it is typed, or null.
-  @Nullable private Field find;
+  // A line typed for something, such as the text to find, or null.
+  @Nullable private Field prompt;
+  private String promptHint = "";
+  private java.util.function.Consumer<String> promptDone = text -> {};
+  private Runnable promptCancel = () -> {};
   private String lastFind = "";
 
   /** The calculations, kept while the braille workspace stays open. */
@@ -346,7 +355,7 @@ final class BrailleWorkspace {
 
   /** Whether the display shows text being edited. */
   boolean isEditing() {
-    return active && (find != null || (field != null && !listOverField));
+    return active && (prompt != null || (field != null && !listOverField));
   }
 
   void open() {
@@ -371,7 +380,7 @@ final class BrailleWorkspace {
       return;
     }
     SpeechHistory.INSTANCE.setPaused(false);
-    find = null;
+    prompt = null;
     listOverField = false;
     saveField();
     field = null;
@@ -387,7 +396,7 @@ final class BrailleWorkspace {
   void onInput(BrailleInputEvent raw, BrailleInputEvent event) {
     if (event.getCommand() == CMD_BRAILLE_WORKSPACE) {
       close();
-    } else if (find != null) {
+    } else if (prompt != null) {
       onFindInput(raw, event);
     } else if (field != null && !listOverField) {
       onFieldInput(raw, event);
@@ -419,6 +428,7 @@ final class BrailleWorkspace {
     menu.add(new Item(string(R.string.braille_workspace_speech_history), this::showSpeechHistory));
     menu.add(new Item(string(R.string.braille_workspace_clipboard), this::showClipboard));
     menu.add(new Item(string(R.string.braille_workspace_time_battery), this::showTimeAndBattery));
+    menu.add(new Item(string(R.string.braille_workspace_timer), () -> showTimers(0)));
     menu.add(new Item(string(R.string.braille_workspace_apps), this::showApps));
     menu.add(new Item(string(R.string.braille_workspace_close), this::close));
     showList(menu, selected, this::close);
@@ -427,7 +437,118 @@ final class BrailleWorkspace {
   private static final int MENU_SPEECH_HISTORY = 3;
   private static final int MENU_CLIPBOARD = 4;
   private static final int MENU_TIME_AND_BATTERY = 5;
-  private static final int MENU_APPS = 6;
+  private static final int MENU_TIMER = 6;
+  private static final int MENU_APPS = 7;
+
+  // The timer and the stopwatch, which go on while the workspace is closed.
+  private final Handler timerHandler = new Handler(Looper.getMainLooper());
+
+  /** When the timer ends, in uptime milliseconds, or 0 with no timer. */
+  private long timerEnd;
+
+  private final Runnable timerDone = this::onTimerDone;
+
+  private void onTimerDone() {
+    timerEnd = 0;
+    host.alert(string(R.string.braille_workspace_timer_done));
+  }
+
+  /** When the stopwatch started, in uptime milliseconds, or 0 while it is stopped. */
+  private long stopwatchStart;
+
+  /** The time on the stopwatch before it last started. */
+  private long stopwatchElapsed;
+
+  private static String duration(long millis) {
+    return DateUtils.formatElapsedTime(Math.max(0, (millis + 999) / 1000));
+  }
+
+  private long stopwatchTime() {
+    return stopwatchElapsed + (stopwatchStart == 0 ? 0 : SystemClock.uptimeMillis() - stopwatchStart);
+  }
+
+  private void showTimers(int selected) {
+    List<Item> list = new ArrayList<>();
+    if (timerEnd > 0) {
+      String left = duration(timerEnd - SystemClock.uptimeMillis());
+      list.add(new Item(context.getString(R.string.braille_workspace_timer_left, left), null));
+      list.add(
+          new Item(
+              string(R.string.braille_workspace_cancel_timer),
+              () -> {
+                timerHandler.removeCallbacks(timerDone);
+                timerEnd = 0;
+                host.speak(string(R.string.braille_workspace_timer_cancelled));
+                showTimers(0);
+              }));
+    } else {
+      list.add(
+          new Item(
+              string(R.string.braille_workspace_set_timer),
+              () ->
+                  openPrompt(
+                      string(R.string.braille_workspace_timer_minutes),
+                      "",
+                      this::startTimer,
+                      () -> showTimers(0))));
+    }
+    if (stopwatchStart != 0) {
+      list.add(
+          new Item(
+              context.getString(
+                  R.string.braille_workspace_stop_stopwatch, duration(stopwatchTime())),
+              () -> {
+                stopwatchElapsed = stopwatchTime();
+                stopwatchStart = 0;
+                host.speak(duration(stopwatchElapsed));
+                showTimers(list.size() - 1);
+              }));
+    } else {
+      list.add(
+          new Item(
+              stopwatchElapsed == 0
+                  ? string(R.string.braille_workspace_start_stopwatch)
+                  : context.getString(
+                      R.string.braille_workspace_resume_stopwatch, duration(stopwatchElapsed)),
+              () -> {
+                stopwatchStart = SystemClock.uptimeMillis();
+                host.speak(string(R.string.braille_workspace_stopwatch_started));
+                showTimers(list.size() - 1);
+              }));
+      if (stopwatchElapsed > 0) {
+        list.add(
+            new Item(
+                string(R.string.braille_workspace_reset_stopwatch),
+                () -> {
+                  stopwatchElapsed = 0;
+                  showTimers(list.size() - 2);
+                }));
+      }
+    }
+    showList(list, selected, () -> showMenu(MENU_TIMER));
+  }
+
+  /** Starts a timer for the minutes typed, which can be a calculation such as 90/60. */
+  private void startTimer(String typed) {
+    String minutes = Calculator.evaluate(typed.trim());
+    double value;
+    try {
+      value = minutes == null ? -1 : Double.parseDouble(minutes);
+    } catch (NumberFormatException e) {
+      value = -1;
+    }
+    if (value <= 0 || value > 24 * 60) {
+      host.speak(string(R.string.braille_workspace_not_minutes));
+      showTimers(0);
+      return;
+    }
+    long millis = Math.round(value * 60_000);
+    timerHandler.removeCallbacks(timerDone);
+    timerEnd = SystemClock.uptimeMillis() + millis;
+    timerHandler.postAtTime(timerDone, timerEnd);
+    host.speak(context.getString(R.string.braille_workspace_timer_set, duration(millis)));
+    showTimers(0);
+  }
 
   /** The clipboard history, newest first; choosing an entry copies it again. */
   private void showClipboard() {
@@ -771,7 +892,7 @@ final class BrailleWorkspace {
 
   /** Pans forward, and at the end of a page, goes on to the next page. */
   boolean panForward() {
-    if (field == null || listOverField || find != null) {
+    if (field == null || listOverField || prompt != null) {
       return host.panDown();
     }
     if (host.panDown()) {
@@ -842,9 +963,15 @@ final class BrailleWorkspace {
     int chord = unassignedSpaceChord(raw, event);
     if (!calculator && chord == FIND) {
       field.commit();
-      find = new Field(new SpannableStringBuilder(lastFind), /* multiLine= */ false);
-      host.speak(string(R.string.braille_workspace_find));
-      showFind();
+      openPrompt(
+          string(R.string.braille_workspace_find),
+          lastFind,
+          text -> {
+            lastFind = text;
+            findText(lastFind, /* forward= */ true);
+            showField();
+          },
+          this::showField);
       return;
     }
     if (!calculator && (chord == FIND_NEXT || chord == FIND_PREVIOUS)) {
@@ -1011,7 +1138,7 @@ final class BrailleWorkspace {
 
   /** Deletes the note being edited, with its bookmarks, and shows the notes. */
   private void deleteNote() {
-    find = null;
+    prompt = null;
     listOverField = false;
     if (note != null) {
       BrailleNotes.writeBookmarks(note, List.of(), -1);
@@ -1132,8 +1259,22 @@ final class BrailleWorkspace {
 
   // Finding text in a note.
 
+  /** Asks for a line of text, labelled {@code hint}; dot 8 gives it to {@code done}. */
+  private void openPrompt(
+      String hint,
+      String text,
+      java.util.function.Consumer<String> done,
+      Runnable cancel) {
+    prompt = new Field(new SpannableStringBuilder(text), /* multiLine= */ false);
+    promptHint = hint;
+    promptDone = done;
+    promptCancel = cancel;
+    host.speak(hint);
+    showFind();
+  }
+
   private void showFind() {
-    host.showEditor(find.result(string(R.string.braille_workspace_find)));
+    host.showEditor(prompt.result(promptHint));
   }
 
   private void onFindInput(BrailleInputEvent raw, BrailleInputEvent event) {
@@ -1141,24 +1282,23 @@ final class BrailleWorkspace {
     if (dots == 0x80
         || event.getCommand() == CMD_KEY_ENTER
         || event.getCommand() == CMD_KEY_ENTER_SEPARATE_KEY) {
-      find.commit();
-      lastFind = find.text.toString();
-      find = null;
-      findText(lastFind, /* forward= */ true);
-      showField();
+      prompt.commit();
+      String text = prompt.text.toString();
+      prompt = null;
+      promptDone.accept(text);
       return;
     }
     if (event.getCommand() == CMD_GLOBAL_BACK) {
-      find = null;
-      showField();
+      prompt = null;
+      promptCancel.run();
       return;
     }
     if (dots != 0) {
-      find.type(dots);
+      prompt.type(dots);
     } else if (isSpace(raw)) {
-      find.editBuffer.appendSpace(find.imeConnection);
+      prompt.editBuffer.appendSpace(prompt.imeConnection);
     } else if (event.getCommand() == CMD_KEY_DEL || event.getCommand() == CMD_KEY_DEL_SEPARATE_KEY) {
-      find.editBuffer.deleteCharacterBackward(find.imeConnection);
+      prompt.editBuffer.deleteCharacterBackward(prompt.imeConnection);
     } else {
       host.commandFailed();
       return;

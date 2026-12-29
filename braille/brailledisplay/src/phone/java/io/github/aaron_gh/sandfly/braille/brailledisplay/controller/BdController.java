@@ -575,6 +575,12 @@ public class BdController implements Controller {
         }
 
         @Override
+        public void alert(String message) {
+          BrailleCommonSandFlySpeaker.getInstance().speak(message, AnnounceType.INTERRUPT);
+          displayTimedMessage(message);
+        }
+
+        @Override
         public List<String> deviceMessages() {
           return eventManager.recentDeviceMessages();
         }
