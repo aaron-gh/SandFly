@@ -185,6 +185,11 @@ class ReviewCursor(val text: ReviewText, line: Int = 0, offset: Int = 0) {
     offset = 0
   }
 
+  /** Moves to [target] in the line, within its text. */
+  fun moveToOffset(target: Int) {
+    offset = target.coerceIn(0, ((currentLine?.text?.length ?: 0) - 1).coerceAtLeast(0))
+  }
+
   fun moveToLineEnd() {
     offset = ((currentLine?.text?.length ?: 0) - 1).coerceAtLeast(0)
   }

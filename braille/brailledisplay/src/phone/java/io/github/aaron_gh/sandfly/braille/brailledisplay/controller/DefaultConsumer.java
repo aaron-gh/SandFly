@@ -17,6 +17,11 @@
 package io.github.aaron_gh.sandfly.braille.brailledisplay.controller;
 
 import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_ACTIVATE_CURRENT;
+import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_LONG_PRESS_CURRENT;
+import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_NAV_CHARACTER_NEXT;
+import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_NAV_CHARACTER_PREVIOUS;
+import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_NAV_WORD_NEXT;
+import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_NAV_WORD_PREVIOUS;
 import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_BRAILLE_FOCUS_TO_FOCUS;
 import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_FOCUS_TO_BRAILLE_FOCUS;
 import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_OBJECT_FIRST_CHILD;
@@ -127,8 +132,10 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.os.Message;
 import androidx.appcompat.app.AlertDialog;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import androidx.annotation.Nullable;
 import android.text.style.ClickableSpan;
@@ -153,6 +160,7 @@ import io.github.aaron_gh.sandfly.braille.brailledisplay.settings.KeyBindingsAct
 import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
 import io.github.aaron_gh.sandfly.braille.common.BrailleCommonSandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleReview;
 import io.github.aaron_gh.sandfly.braille.common.FeedbackManager;
 import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker.AnnounceType;
 import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code;
@@ -236,6 +244,77 @@ class DefaultConsumer implements EventConsumer {
         FeedbackManager.Type.NAVIGATE_OUT_OF_BOUNDS);
   }
 
+  // The review cursor, while the display follows it.
+
+  private final Handler reviewHandler = new Handler(Looper.getMainLooper());
+
+  private final Runnable showReviewLine = this::showReviewLine;
+
+  private boolean followsReview() {
+    return BrailleUserPreferences.BRAILLE_FOLLOWS_REVIEW.equals(follows())
+        && BrailleReview.source() != null;
+  }
+
+  /** Shows the review cursor's line, with the cursor on its character. */
+  private void showReviewLine() {
+    BrailleReview.Source source = BrailleReview.source();
+    if (source == null || !followsReview()) {
+      return;
+    }
+    BrailleReview.Line line = source.line();
+    String text = line == null || line.text.isEmpty() ? " " : line.text;
+    SpannableStringBuilder shown = new SpannableStringBuilder(text);
+    int offset = line == null ? 0 : Math.max(0, Math.min(line.offset, text.length()));
+    DisplaySpans.addSelection(shown, offset, offset);
+    DisplaySpans.markReviewCursor(shown);
+    cellsContentConsumer.setContent(
+        new CellsContent(shown).setPanStrategy(CellsContent.PAN_CURSOR),
+        Reason.NAVIGATE_TO_NEW_NODE);
+  }
+
+  /** Shows the review cursor's line after the review cursor has seen the same event. */
+  private void showReviewLineSoon() {
+    reviewHandler.removeCallbacks(showReviewLine);
+    reviewHandler.post(showReviewLine);
+  }
+
+  /**
+   * Runs a command on the review cursor while the display follows it. Returns false for commands
+   * it doesn't take.
+   */
+  boolean handleReviewCommand(BrailleInputEvent event) {
+    if (!followsReview()) {
+      return false;
+    }
+    BrailleReview.Source source = BrailleReview.source();
+    BrailleReview.Action action =
+        switch (event.getCommand()) {
+          case CMD_NAV_LINE_PREVIOUS, CMD_NAV_ITEM_PREVIOUS -> BrailleReview.Action.PREVIOUS_LINE;
+          case CMD_NAV_LINE_NEXT, CMD_NAV_ITEM_NEXT -> BrailleReview.Action.NEXT_LINE;
+          case CMD_NAV_WORD_PREVIOUS -> BrailleReview.Action.PREVIOUS_WORD;
+          case CMD_NAV_WORD_NEXT -> BrailleReview.Action.NEXT_WORD;
+          case CMD_NAV_CHARACTER_PREVIOUS -> BrailleReview.Action.PREVIOUS_CHARACTER;
+          case CMD_NAV_CHARACTER_NEXT -> BrailleReview.Action.NEXT_CHARACTER;
+          case CMD_NAV_TOP -> BrailleReview.Action.TOP;
+          case CMD_NAV_BOTTOM -> BrailleReview.Action.BOTTOM;
+          case CMD_KEY_ENTER, CMD_ACTIVATE_CURRENT -> BrailleReview.Action.CLICK;
+          case CMD_LONG_PRESS_CURRENT -> BrailleReview.Action.LONG_CLICK;
+          default -> null;
+        };
+    if (action != null) {
+      source.perform(action);
+      return true;
+    }
+    if (event.getCommand() == CMD_ROUTE) {
+      int index = cellsContentConsumer.getTextIndexInWhole(event.getArgument());
+      if (index != NO_CURSOR && index >= 0) {
+        source.moveToOffset(index);
+      }
+      return true;
+    }
+    return false;
+  }
+
   // The braille focus.
 
   private String follows() {
@@ -280,6 +359,11 @@ class DefaultConsumer implements EventConsumer {
 
   /** Moves to the next or previous item, as panning past an item's end or start does. */
   boolean moveItem(boolean forward) {
+    BrailleReview.Source source = BrailleReview.source();
+    if (followsReview() && source != null) {
+      source.perform(forward ? BrailleReview.Action.NEXT_LINE : BrailleReview.Action.PREVIOUS_LINE);
+      return true;
+    }
     if (followsNothing()) {
       return moveBrailleFocusByItem(forward);
     }
@@ -822,6 +906,11 @@ class DefaultConsumer implements EventConsumer {
 
   @Override
   public void onActivate() {
+    BrailleReview.setListener(this::showReviewLineSoon);
+    if (followsReview()) {
+      showReviewLine();
+      return;
+    }
     lastFocusedNode.clear();
     // Braille the focused node, or if that fails, braille
     // the first focusable node.
@@ -842,6 +931,8 @@ class DefaultConsumer implements EventConsumer {
 
   @Override
   public void onDeactivate() {
+    BrailleReview.setListener(null);
+    reviewHandler.removeCallbacks(showReviewLine);
     if (turnOffBdDialog != null) {
       turnOffBdDialog.dismiss();
     }
@@ -854,6 +945,17 @@ class DefaultConsumer implements EventConsumer {
   @SuppressLint("SwitchIntDef") // pre-existing logic
   public void onAccessibilityEvent(AccessibilityEvent event) {
     BrailleDisplayLog.v(TAG, "onAccessibilityEvent");
+    if (followsReview()) {
+      // The review cursor starts again at SandFly focus when it moves, and reads a new window.
+      switch (event.getEventType()) {
+        case AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED,
+            AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED,
+            AccessibilityEvent.TYPE_WINDOWS_CHANGED ->
+            showReviewLineSoon();
+        default -> {}
+      }
+      return;
+    }
     switch (event.getEventType()) {
       case AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED -> {
         String follows = follows();

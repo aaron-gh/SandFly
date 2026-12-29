@@ -15,6 +15,7 @@
  */
 package io.github.aaron_gh.sandfly.screenreader.review
 
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleReview
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
 import android.graphics.Bitmap
@@ -68,6 +69,43 @@ class ScreenReview(
   private val focusMonitor: AccessibilityFocusMonitor,
 ) {
   private val handler = Handler(Looper.getMainLooper())
+
+  /** The review cursor for a braille display that follows it. */
+  private val brailleSource =
+    object : BrailleReview.Source {
+      override fun line(): BrailleReview.Line? {
+        val cursor = currentCursor(quiet = true) ?: return null
+        return BrailleReview.Line(cursor.currentLine?.text?.toString() ?: "", cursor.offset)
+      }
+
+      override fun perform(action: BrailleReview.Action) {
+        perform(
+          when (action) {
+            BrailleReview.Action.PREVIOUS_LINE -> Key.REVIEW_PREVIOUS_LINE
+            BrailleReview.Action.NEXT_LINE -> Key.REVIEW_NEXT_LINE
+            BrailleReview.Action.PREVIOUS_WORD -> Key.REVIEW_PREVIOUS_WORD
+            BrailleReview.Action.NEXT_WORD -> Key.REVIEW_NEXT_WORD
+            BrailleReview.Action.PREVIOUS_CHARACTER -> Key.REVIEW_PREVIOUS_CHARACTER
+            BrailleReview.Action.NEXT_CHARACTER -> Key.REVIEW_NEXT_CHARACTER
+            BrailleReview.Action.TOP -> Key.REVIEW_TOP
+            BrailleReview.Action.BOTTOM -> Key.REVIEW_BOTTOM
+            BrailleReview.Action.CLICK -> Key.REVIEW_CLICK
+            BrailleReview.Action.LONG_CLICK -> Key.REVIEW_LONG_CLICK
+          }
+        )
+      }
+
+      override fun moveToOffset(offset: Int) {
+        val cursor = currentCursor() ?: return
+        cursor.moveToOffset(offset)
+        speak(cursor, Spoken.CHARACTER)
+        BrailleReview.changed()
+      }
+    }
+
+  init {
+    BrailleReview.setSource(brailleSource)
+  }
   private var recognizer: LanguageTextRecognizer? = null
 
   private var cursor: ReviewCursor? = null
@@ -123,6 +161,12 @@ class ScreenReview(
 
   /** Runs a screen review keyboard action. Returns false for actions it doesn't have. */
   fun perform(action: SandFlyPhysicalKeyboardShortcut): Boolean {
+    if (!performAction(action)) return false
+    BrailleReview.changed()
+    return true
+  }
+
+  private fun performAction(action: SandFlyPhysicalKeyboardShortcut): Boolean {
     when (action) {
       Key.REVIEW_PREVIOUS_LINE -> move(Spoken.LINE, forward = false) { it.moveLine(-1) }
       Key.REVIEW_CURRENT_LINE -> speakCurrent(Spoken.LINE)
@@ -221,6 +265,7 @@ class ScreenReview(
   }
 
   fun shutdown() {
+    if (BrailleReview.source() === brailleSource) BrailleReview.setSource(null)
     handler.removeCallbacksAndMessages(null)
     if (tapping) {
       pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.passThroughMode(LOCK_PASS_THROUGH, null))
@@ -271,7 +316,7 @@ class ScreenReview(
    * now, at SandFly focus when it starts there, or near where the cursor was. Says so and returns
    * null when there is no text.
    */
-  private fun currentCursor(): ReviewCursor? {
+  private fun currentCursor(quiet: Boolean = false): ReviewCursor? {
     val old = cursor
     if (recognized && old != null) {
       return old
@@ -288,7 +333,7 @@ class ScreenReview(
     val text = ReviewText(screenItems())
     if (text.isEmpty) {
       cursor = null
-      speak(service.getString(R.string.review_no_text))
+      if (!quiet) speak(service.getString(R.string.review_no_text))
       return null
     }
     val fresh = ReviewCursor(text)
@@ -610,6 +655,7 @@ class ScreenReview(
           return@addOnSuccessListener
         }
         cursor = ReviewCursor(text)
+        BrailleReview.changed()
         recognized = true
         recognizedPackage = service.rootInActiveWindow?.packageName
         isCursorOn = true

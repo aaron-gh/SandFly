@@ -399,6 +399,8 @@
   <string name="bd_preference_braille_follows_title">Braille follows</string>
   <!-- Choice of Braille follows: the braille display shows the item with SandFly focus. [CHAR_LIMIT=60] -->
   <string name="braille_follows_focus">SandFly focus</string>
+  <!-- Choice of Braille follows: the braille display shows the line of the review cursor, which reads the screen by line, word and character, and its commands move the review cursor. [CHAR_LIMIT=60] -->
+  <string name="braille_follows_review">Review cursor</string>
   <!-- Choice of Braille follows: the braille display shows the object that braille object navigation commands moved to, and moves to SandFly focus when it moves. [CHAR_LIMIT=60] -->
   <string name="braille_follows_object_navigation">Object navigation</string>
   <!-- Choice of Braille follows: the braille display's focus moves only with braille display commands. [CHAR_LIMIT=60] -->
@@ -526,6 +528,8 @@
   <string name="bd_status_none">No status</string>
   <!-- Setting for the dots that show the cursor on a braille display [CHAR_LIMIT=NONE] -->
   <string name="bd_preference_cursor_dots_title">Cursor dots</string>
+  <!-- Title of a braille display setting: the dots that show the review cursor when the display follows it. [CHAR_LIMIT=40] -->
+  <string name="bd_preference_review_cursor_dots_title">Review cursor dots</string>
   <!-- Cursor dots: dots 7 and 8 [CHAR_LIMIT=30] -->
   <string name="cursor_dots_7_8">Dots 7 and 8</string>
   <!-- Cursor dots: dot 8 [CHAR_LIMIT=30] -->
