@@ -747,6 +747,10 @@
   <string name="braille_notes_delete">Delete</string>
   <!-- Menu item that shares a braille note as a BRF file, translated to braille in the reading language [CHAR_LIMIT=30] -->
   <string name="braille_notes_share_brf">Share as BRF</string>
+  <!-- Label of the number of braille cells in each line of a BRF file [CHAR_LIMIT=NONE] -->
+  <string name="braille_notes_brf_line_cells">Cells per line</string>
+  <!-- Label of the number of lines in each page of a BRF file; 0 makes no pages [CHAR_LIMIT=NONE] -->
+  <string name="braille_notes_brf_page_lines">Lines per page (0 for no pages)</string>
   <!-- Asks before a braille note is deleted [CHAR_LIMIT=NONE] -->
   <string name="braille_notes_delete_confirm">Delete this note?</string>
   <!-- Shown when a braille note can't be saved [CHAR_LIMIT=NONE] -->
