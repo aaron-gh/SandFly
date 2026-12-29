@@ -143,4 +143,46 @@ public class RawKeyTrackerTest {
     release(2000, DOT4, SPACE);
     assertEquals(BrailleInputEvent.CMD_BRAILLE_KEY, command(tracker.poll()));
   }
+
+  @Test
+  public void papenmeierSwitchesAreModesOfTheBars() {
+    RawKeyTracker papenmeier =
+        new RawKeyTracker(
+            new String[] {"2 0 0 BarUp1", "3 0 0 LeftSwitchRear", "3 3 0 RightSwitchFront"},
+            new BrailleKeyBinding[] {
+              new BrailleKeyBinding(
+                  BrailleInputEvent.CMD_NAV_LINE_PREVIOUS, new String[] {"BarUp1"}, false, false),
+            },
+            /* textCells= */ 40);
+    int bar = 2 << 8;
+    int leftRear = 3 << 8;
+    int rightFront = 3 << 8 | 3;
+
+    // A switch held away from the centre doesn't keep the bar from running.
+    papenmeier.onKey(leftRear, true, 0);
+    papenmeier.onKey(bar, true, 10);
+    papenmeier.onKey(bar, false, 20);
+    int result = papenmeier.poll();
+    assertEquals(BrailleInputEvent.CMD_KEY_COMBINATION, command(result));
+    assertEquals("BarUp1+LeftSwitchRear", KeyCombinations.keysOf(argument(result)));
+    assertEquals(
+        BrailleInputEvent.CMD_NAVIGATE_BY_READING_GRANULARITY_OR_ADJUST_READING_CONTROL_BACKWARD,
+        KeyCombinations.defaultCommandOf(argument(result)));
+
+    papenmeier.onKey(leftRear, false, 30);
+    papenmeier.onKey(rightFront, true, 40);
+    papenmeier.onKey(bar, true, 50);
+    papenmeier.onKey(bar, false, 60);
+    result = papenmeier.poll();
+    assertEquals("PRESS_KEY:DPAD_UP", KeyCombinations.defaultValueOf(argument(result)));
+
+    // Centred, the bar runs its own command.
+    papenmeier.onKey(rightFront, false, 70);
+    papenmeier.onKey(bar, true, 80);
+    papenmeier.onKey(bar, false, 90);
+    result = papenmeier.poll();
+    assertEquals("BarUp1", KeyCombinations.keysOf(argument(result)));
+    assertEquals(
+        BrailleInputEvent.CMD_NAV_LINE_PREVIOUS, KeyCombinations.defaultCommandOf(argument(result)));
+  }
 }

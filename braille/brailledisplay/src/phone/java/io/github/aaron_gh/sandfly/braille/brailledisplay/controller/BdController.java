@@ -249,7 +249,13 @@ public class BdController implements Controller {
     }
     if (brailleInputEvent.getCommand() == BrailleInputEvent.CMD_KEY_COMBINATION
         && !keyRemapper.isAssigned(brailleInputEvent)) {
-      // Keys that aren't assigned run the command of the display's key map.
+      // Keys that aren't assigned run their default: a screen reader command, or the command of
+      // the display's key map.
+      String defaultTarget = DisplayKeys.defaultScreenReaderTargetOf(brailleInputEvent);
+      if (defaultTarget != null) {
+        performAssignedCommand(defaultTarget, brailleInputEvent.getEventTime());
+        return;
+      }
       BrailleInputEvent keyMapCommand = DisplayKeys.defaultCommandOf(brailleInputEvent);
       if (keyMapCommand == null) {
         return;

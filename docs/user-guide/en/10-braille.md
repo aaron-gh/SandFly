@@ -473,6 +473,17 @@ Panning and routing keys can't be changed, except right joystick left and right 
 
 On EuroBraille displays, Backspace with dots runs nothing until you assign it a command. The cursor routing keys move the cursor and activate items. Pressing the right joystick activates, and left and right on it pan. On the left joystick, left and right move by character, and up and down by word.
 
+On Papenmeier BRAILLEX displays with switches, such as the EL and Elba models, connected through USB, the left and right switches set what the bar does while a switch is pushed to the rear or the front. With both switches in the centre, or both pushed away from it, the bar keeps its usual commands.
+
+| Switch | Bar up and down 1 | Bar up and down 2 | Bar left and right 1 | Bar left and right 2 |
+| --- | --- | --- | --- | --- |
+| Left switch rear | **Move navigation focus backward or adjust reading control down** and forward | **Previous reading control** and **Next reading control** | Previous and next heading | Previous and next control |
+| Left switch front | **Open screen search** and **Show recent device messages** | **Open braille display commands** and **Open braille display settings** | **Previous character** and **Next character** | **Previous word** and **Next word** |
+| Right switch rear | **Previous line** and **Next line** | **Scroll backward** and **Scroll forward** | **Previous window** and **Next window** | **Top of page or beginning of text** and **Bottom of page or end of text** |
+| Right switch front | **Press Up arrow** and **Press Down arrow** | **Press Page Up** and **Press Page Down** | **Press Left arrow** and **Press Right arrow** | **Press Home** and **Press End** |
+
+Each bar position with a switch is a key of its own in **Braille display commands**, such as "BarUp1+LeftSwitchRear".
+
 On the Orbit Reader and Orbit Writer, the center of the navigation pad activates, left and right pan, and up and down move by line. Each of the five keys can be assigned apart from the other keys of its command.
 
 #### Displays from other apps {#braille-displays-other-apps}

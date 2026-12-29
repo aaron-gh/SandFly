@@ -49,6 +49,17 @@ final class RawKeyTracker {
   /** How often held keys repeat after the first repeat. */
   static final long REPEAT_INTERVAL_MS = 100;
 
+  /** Keyboard keys that repeat while the display keys that press them are held. */
+  private static final Set<String> REPEATED_KEYS =
+      new java.util.HashSet<>(
+          java.util.Arrays.asList(
+              "PRESS_KEY:DPAD_UP",
+              "PRESS_KEY:DPAD_DOWN",
+              "PRESS_KEY:DPAD_LEFT",
+              "PRESS_KEY:DPAD_RIGHT",
+              "PRESS_KEY:PAGE_UP",
+              "PRESS_KEY:PAGE_DOWN"));
+
   /** Key map commands that repeat while their keys are held, as BRLTTY's autorepeat did. */
   private static final Set<Integer> REPEATED_COMMANDS =
       new java.util.HashSet<>(
@@ -83,6 +94,8 @@ final class RawKeyTracker {
   private final int textCells;
 
   private final Set<Integer> pressed = new LinkedHashSet<>();
+  /** Papenmeier switches away from the centre, by name: a mode, not keys of a combination. */
+  private final Set<String> switches = new TreeSet<>();
   private final Set<Integer> combination = new TreeSet<>();
   private long firstPressMs;
   private boolean longPressDone;
@@ -129,6 +142,15 @@ final class RawKeyTracker {
 
   /** Takes a key press or release of key value {@code value} at {@code now}. */
   void onKey(int value, boolean press, long now) {
+    String name = keyNames.get(value);
+    if (name != null && SwitchModes.SWITCHES.contains(name)) {
+      if (press) {
+        switches.add(name);
+      } else {
+        switches.remove(name);
+      }
+      return;
+    }
     if (press) {
       if (pressed.isEmpty()) {
         combination.clear();
@@ -193,7 +215,9 @@ final class RawKeyTracker {
       return (argument & DOTS) != 0 && (argument & (SPACE | BACKSPACE | DOT8)) == 0;
     }
     if (command == BrailleInputEvent.CMD_KEY_COMBINATION) {
-      return REPEATED_COMMANDS.contains(KeyCombinations.defaultCommandOf(argument));
+      String value = KeyCombinations.defaultValueOf(argument);
+      return REPEATED_COMMANDS.contains(KeyCombinations.defaultCommandOf(argument))
+          || (value != null && REPEATED_KEYS.contains(value));
     }
     return false;
   }
@@ -265,6 +289,22 @@ final class RawKeyTracker {
       return bits == SPACE ? encode(BrailleInputEvent.CMD_BRAILLE_KEY, 0) : -1;
     }
     Integer command = commands.get(keys);
+    if (!switches.isEmpty()) {
+      // A switch away from the centre is a mode: the keys run its command, or else their own.
+      SwitchModes.Default modeDefault =
+          switches.size() == 1 ? SwitchModes.defaultOf(switches.iterator().next(), keys) : null;
+      List<String> withSwitches = new ArrayList<>(names);
+      withSwitches.addAll(switches);
+      String modeKeys = KeyCombinations.join(withSwitches);
+      if (modeDefault != null) {
+        return encode(
+            BrailleInputEvent.CMD_KEY_COMBINATION,
+            KeyCombinations.indexOf(modeKeys, groupNumber, modeDefault.command, modeDefault.value));
+      }
+      return encode(
+          BrailleInputEvent.CMD_KEY_COMBINATION,
+          KeyCombinations.indexOf(modeKeys, groupNumber, command == null ? -1 : command));
+    }
     return encode(
         BrailleInputEvent.CMD_KEY_COMBINATION,
         KeyCombinations.indexOf(keys, groupNumber, command == null ? -1 : command));

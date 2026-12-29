@@ -1607,6 +1607,10 @@ The EuroBraille driver of SandFly is from a newer brltty than the driver of Talk
 
 On EuroBraille displays, Space chords and Dot 8 run the same commands as on other displays, and can be assigned in **Braille display commands**. Each Space chord is a key of its own, so Space with dot 2, 3, 5 or 6 can have a command different from the left joystick. Backspace with dots runs nothing until assigned. The cursor routing keys move the cursor and activate items. Pressing the right joystick activates, like Dot 8, and left and right on it pan; on the left joystick, left and right move by character and up and down by word. Right joystick left and right, and Backspace, which deletes as Dot 7 does, can be assigned apart from the other keys of their commands.
 
+### Papenmeier BRAILLEX
+
+SandFly connects to Papenmeier BRAILLEX displays through USB as well as the BRAILLEX Trio through Bluetooth; TalkBack connects only to the Trio. On models with switches, such as the EL and Elba displays, each switch pushed to the rear or the front gives the bar other commands: reading controls, search and text, lines and scrolling, or keyboard keys. See [Braille displays](docs/user-guide/en/10-braille.md#braille-displays-keys).
+
 ### Orbit Reader and Orbit Writer
 
 On the Orbit Reader and Orbit Writer, the center of the navigation pad activates the current item, as Dot 8 does. In TalkBack, it does nothing. Navigation pad left and right pan, and they and the center can be assigned in **Braille display commands** apart from the other keys of their commands.

@@ -27,6 +27,7 @@ import io.github.aaron_gh.sandfly.braille.brltty.BrailleDisplayProperties;
 import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
 import io.github.aaron_gh.sandfly.braille.brltty.BrailleKeyBinding;
 import io.github.aaron_gh.sandfly.braille.brltty.KeyCombinations;
+import io.github.aaron_gh.sandfly.braille.brltty.SwitchModes;
 import io.github.aaron_gh.sandfly.braille.common.DisplayChords;
 import io.github.aaron_gh.sandfly.braille.common.DisplayKeyOverrides;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
@@ -43,6 +44,10 @@ public final class DisplayKeys {
   private static final java.util.Map<String, Integer> KEY_MAP_COMMANDS =
       new java.util.concurrent.ConcurrentHashMap<>();
 
+  /** Screen reader commands that keys seen pressed together run by default, by their names. */
+  private static final java.util.Map<String, String> DEFAULT_VALUES =
+      new java.util.concurrent.ConcurrentHashMap<>();
+
   private DisplayKeys() {}
 
   /**
@@ -54,6 +59,10 @@ public final class DisplayKeys {
     String names = DisplayKeyOverrides.namedKeysOf(key);
     if (names == null || overrides.get(key) != null) {
       return target;
+    }
+    String value = DEFAULT_VALUES.get(names);
+    if (value != null) {
+      return DisplayKeyOverrides.screenReaderTarget(value);
     }
     Integer command = KEY_MAP_COMMANDS.get(names);
     return command == null
@@ -85,7 +94,10 @@ public final class DisplayKeys {
         return null;
       }
       int keyMapCommand = KeyCombinations.defaultCommandOf(argument);
-      if (keyMapCommand >= 0) {
+      String defaultValue = KeyCombinations.defaultValueOf(argument);
+      if (defaultValue != null) {
+        DEFAULT_VALUES.put(keys, defaultValue);
+      } else if (keyMapCommand >= 0) {
         KEY_MAP_COMMANDS.put(keys, keyMapCommand);
       }
       return DisplayKeyOverrides.namedKey(keys);
@@ -101,6 +113,16 @@ public final class DisplayKeys {
    * BrailleInputEvent#CMD_KEY_COMBINATION}, with the number of its routing key as argument where the
    * command takes a position, or null when the key map gives it none.
    */
+  /**
+   * Returns the target of the screen reader command that a {@link
+   * BrailleInputEvent#CMD_KEY_COMBINATION} runs by default, or null.
+   */
+  @Nullable
+  public static String defaultScreenReaderTargetOf(BrailleInputEvent event) {
+    String value = KeyCombinations.defaultValueOf(event.getArgument());
+    return value == null ? null : DisplayKeyOverrides.screenReaderTarget(value);
+  }
+
   @Nullable
   public static BrailleInputEvent defaultCommandOf(BrailleInputEvent event) {
     int command = KeyCombinations.defaultCommandOf(event.getArgument());
@@ -307,7 +329,23 @@ public final class DisplayKeys {
     public String describeKeysFor(DisplayKeyOverrides overrides, String target) {
       this.overrides = overrides;
       try {
-        return describeAll(overrides.keysFor(target));
+        List<String> keys = new ArrayList<>(overrides.keysFor(target));
+        if (props != null && SwitchModes.DRIVER_CODE.equals(props.getDriverCode())) {
+          // Keys of a Papenmeier switch mode that run the target by default.
+          int command = DisplayKeyOverrides.commandOf(target);
+          String value = DisplayKeyOverrides.screenReaderValueOf(target);
+          List<String> modeKeys =
+              command >= 0
+                  ? SwitchModes.keysFor(command)
+                  : value != null ? SwitchModes.keysFor(value) : new ArrayList<>();
+          for (String combination : modeKeys) {
+            String key = DisplayKeyOverrides.namedKey(combination);
+            if (overrides.get(key) == null && !keys.contains(key)) {
+              keys.add(key);
+            }
+          }
+        }
+        return describeAll(keys);
       } finally {
         this.overrides = null;
       }

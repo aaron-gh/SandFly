@@ -52,7 +52,8 @@ public class SupportedDevicePm extends SupportedDevice {
 
   @Override
   public Set<Pair<Integer, Integer>> vendorProdIds() {
-    return ImmutableSet.of();
+    // Every Papenmeier BRAILLEX model, such as the EL and Elba displays, over USB.
+    return ImmutableSet.of(new Pair<>(0x0403, 0xF208));
   }
 
   @Override

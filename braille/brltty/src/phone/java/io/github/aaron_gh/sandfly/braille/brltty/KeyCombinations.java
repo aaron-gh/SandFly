@@ -35,6 +35,7 @@ public final class KeyCombinations {
   private static final List<String> keys = new ArrayList<>();
   private static final List<Integer> numbers = new ArrayList<>();
   private static final List<Integer> defaultCommands = new ArrayList<>();
+  private static final List<String> defaultValues = new ArrayList<>();
   private static final Map<String, Integer> indexes = new HashMap<>();
 
   private KeyCombinations() {}
@@ -43,8 +44,17 @@ public final class KeyCombinations {
    * Returns the index of {@code keys} with group key number {@code number} (-1 for none), whose
    * key map command is {@code defaultCommand} (-1 for none).
    */
-  public static synchronized int indexOf(String keys, int number, int defaultCommand) {
-    String id = keys + "#" + number + "#" + defaultCommand;
+  public static int indexOf(String keys, int number, int defaultCommand) {
+    return indexOf(keys, number, defaultCommand, null);
+  }
+
+  /**
+   * Returns the index of {@code keys} as {@link #indexOf(String, int, int)} does, whose default is
+   * the screen reader command {@code defaultValue} when it isn't null.
+   */
+  public static synchronized int indexOf(
+      String keys, int number, int defaultCommand, @Nullable String defaultValue) {
+    String id = keys + "#" + number + "#" + defaultCommand + "#" + defaultValue;
     Integer index = indexes.get(id);
     if (index != null) {
       return index;
@@ -53,12 +63,14 @@ public final class KeyCombinations {
       KeyCombinations.keys.clear();
       numbers.clear();
       defaultCommands.clear();
+      defaultValues.clear();
       indexes.clear();
     }
     index = KeyCombinations.keys.size();
     KeyCombinations.keys.add(keys);
     numbers.add(number);
     defaultCommands.add(defaultCommand);
+    defaultValues.add(defaultValue);
     indexes.put(id, index);
     return index;
   }
@@ -77,6 +89,12 @@ public final class KeyCombinations {
   /** Returns the command the display's key map gives combination {@code index}, or -1. */
   public static synchronized int defaultCommandOf(int index) {
     return index >= 0 && index < defaultCommands.size() ? defaultCommands.get(index) : -1;
+  }
+
+  /** Returns the screen reader command value that combination {@code index} runs by default, or null. */
+  @Nullable
+  public static synchronized String defaultValueOf(int index) {
+    return index >= 0 && index < defaultValues.size() ? defaultValues.get(index) : null;
   }
 
   /** Joins key names into the text of a combination: sorted, joined with "+". */
