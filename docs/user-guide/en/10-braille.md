@@ -413,11 +413,11 @@ The routing key of the status cell speaks what its dots mean.
 
 #### Braille workspace {#braille-workspace}
 
-The braille workspace has notes, a calculator, device messages, speech history, the time and battery, and apps, on the braille display alone. While it is open, the display shows the workspace and its keys work in it; the screen, touch gestures and speech work as usual. Space with dots 7 and 8 opens and closes it, from anywhere.
+The braille workspace has notes, a calculator, device messages, speech history, the clipboard, the time and battery, and apps, on the braille display alone. While it is open, the display shows the workspace and its keys work in it; the screen, touch gestures and speech work as usual. Space with dots 7 and 8 opens and closes it, from anywhere.
 
-The workspace opens on a menu: **Notes**, **Calculator**, **Device messages**, **Speech history**, **Time and battery**, **Apps** and **Close the braille workspace**. In the menu and its lists:
+The workspace opens on a menu: **Notes**, **Calculator**, **Device messages**, **Speech history**, **Clipboard**, **Time and battery**, **Apps** and **Close the braille workspace**. In the menu and its lists:
 
-- Space with dot 4 and Space with dot 1, or panning, move to the next and previous item; Space with dots 1 2 3 and Space with dots 4 5 6 move to the first and last item.
+- Space with dot 4 and Space with dot 1 move to the next and previous item. Panning moves through a long item, such as a message, and then to the next or previous item; Space with dots 1 2 3 and Space with dots 4 5 6 move to the first and last item.
 - A letter moves to the next item that starts with it.
 - Dot 8 or a routing key chooses the item. Space with dots 1 2 or dot 7 goes back.
 
@@ -430,7 +430,7 @@ The workspace opens on a menu: **Notes**, **Calculator**, **Device messages**, *
 - Space with dots 1 2 4 5 6 turns auto-scroll on, which pans through the note and stops at its end; any key stops it.
 - Space with dots 1 3 5 6 undoes the last change, such as the last word typed or a deletion, and Space with dots 2 3 4 6 redoes it.
 - A long note shows one page at a time, of about 1,000 characters, broken at the end of a line; SandFly says "Page 2 of 12" when another page shows. Panning past the end or the start of a page goes on to the next or previous page, and Space with dots 1 3 5 and Space with dots 2 4 6 move a page forward and back.
-- Space with dots 1 3 4 opens the note menu: **Add bookmark** (or **Remove bookmark** on a line with one), **Bookmarks**, which lists them by page and line to move to, and **Go to page**, which lists the pages by their first line. Bookmarks move with the text as you edit it.
+- Space with dots 1 3 4 opens the note menu: **Add bookmark** (or **Remove bookmark** on a line with one), **Bookmarks**, which lists them by page and line to move to, and **Go to page**, which lists the pages by their first line, and **Delete note**, which asks for **Keep the note** or **Delete the note**. Bookmarks move with the text as you edit it.
 - A note opens where its cursor was when you last left it, or at its start when it is long and new to the workspace.
 - Space with dots 1 2 saves the note and goes back to the list. A note left empty is deleted.
 
@@ -439,6 +439,8 @@ The workspace opens on a menu: **Notes**, **Calculator**, **Device messages**, *
 **Device messages** lists the device messages of the last hour, most recent first, when **Save device messages** is on. Messages that arrive while the workspace is open show on the display when **Show device messages** is on; a key dismisses them.
 
 **Speech history** lists the last 100 things SandFly spoke, most recent first, apart from password fields. What the workspace speaks while the list shows isn't added.
+
+**Clipboard** lists the clipboard history, most recent first; choosing an entry copies it again, to paste into a note with Space with dots 1 2 3 6.
 
 **Time and battery** shows the time, the date and the battery level.
 

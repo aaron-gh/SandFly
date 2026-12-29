@@ -48,6 +48,7 @@ import io.github.aaron_gh.sandfly.braille.common.translate.EditBuffer;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay;
 import io.github.aaron_gh.sandfly.braille.interfaces.SelectionRange;
+import io.github.aaron_gh.sandfly.utils.ClipboardHistory;
 import io.github.aaron_gh.sandfly.utils.output.SpeechHistory;
 import java.io.File;
 import java.io.IOException;
@@ -416,6 +417,7 @@ final class BrailleWorkspace {
     menu.add(new Item(string(R.string.braille_workspace_calculator), this::openCalculator));
     menu.add(new Item(string(R.string.braille_workspace_messages), this::showMessages));
     menu.add(new Item(string(R.string.braille_workspace_speech_history), this::showSpeechHistory));
+    menu.add(new Item(string(R.string.braille_workspace_clipboard), this::showClipboard));
     menu.add(new Item(string(R.string.braille_workspace_time_battery), this::showTimeAndBattery));
     menu.add(new Item(string(R.string.braille_workspace_apps), this::showApps));
     menu.add(new Item(string(R.string.braille_workspace_close), this::close));
@@ -423,8 +425,30 @@ final class BrailleWorkspace {
   }
 
   private static final int MENU_SPEECH_HISTORY = 3;
-  private static final int MENU_TIME_AND_BATTERY = 4;
-  private static final int MENU_APPS = 5;
+  private static final int MENU_CLIPBOARD = 4;
+  private static final int MENU_TIME_AND_BATTERY = 5;
+  private static final int MENU_APPS = 6;
+
+  /** The clipboard history, newest first; choosing an entry copies it again. */
+  private void showClipboard() {
+    List<Item> list = new ArrayList<>();
+    for (String text : ClipboardHistory.entries(context)) {
+      list.add(
+          new Item(
+              text,
+              () -> {
+                if (ClipboardHistory.copy(context, text)) {
+                  host.speak(string(R.string.braille_workspace_copied));
+                } else {
+                  host.commandFailed();
+                }
+              }));
+    }
+    if (list.isEmpty()) {
+      list.add(new Item(string(R.string.braille_workspace_no_clipboard), null));
+    }
+    showList(list, 0, () -> showMenu(MENU_CLIPBOARD));
+  }
 
   private void showNotes(int selected) {
     List<Item> list = new ArrayList<>();
@@ -548,7 +572,11 @@ final class BrailleWorkspace {
       return;
     }
     switch (event.getCommand()) {
-      case CMD_NAV_ITEM_NEXT, CMD_NAV_LINE_NEXT, CMD_NAV_PAN_DOWN, CMD_NAV_PAN_DOWN_SEPARATE_KEY -> {
+      case CMD_NAV_PAN_DOWN, CMD_NAV_PAN_DOWN_SEPARATE_KEY -> {
+        // A long item, such as a message, is read to its end before the next.
+        if (host.panDown()) {
+          return;
+        }
         if (index + 1 < items.size()) {
           index++;
           showItem();
@@ -556,8 +584,26 @@ final class BrailleWorkspace {
           host.commandFailed();
         }
       }
-      case CMD_NAV_ITEM_PREVIOUS, CMD_NAV_LINE_PREVIOUS, CMD_NAV_PAN_UP,
-          CMD_NAV_PAN_UP_SEPARATE_KEY -> {
+      case CMD_NAV_PAN_UP, CMD_NAV_PAN_UP_SEPARATE_KEY -> {
+        if (host.panUp()) {
+          return;
+        }
+        if (index > 0) {
+          index--;
+          showItem();
+        } else {
+          host.commandFailed();
+        }
+      }
+      case CMD_NAV_ITEM_NEXT, CMD_NAV_LINE_NEXT -> {
+        if (index + 1 < items.size()) {
+          index++;
+          showItem();
+        } else {
+          host.commandFailed();
+        }
+      }
+      case CMD_NAV_ITEM_PREVIOUS, CMD_NAV_LINE_PREVIOUS -> {
         if (index > 0) {
           index--;
           showItem();
@@ -951,8 +997,34 @@ final class BrailleWorkspace {
     if (field.pageCount() > 1) {
       menu.add(new Item(string(R.string.braille_workspace_go_to_page), this::showPages));
     }
+    menu.add(new Item(string(R.string.braille_workspace_delete_note), this::confirmDeleteNote));
     listOverField = true;
     showList(menu, 0, this::backToField);
+  }
+
+  private void confirmDeleteNote() {
+    List<Item> list = new ArrayList<>();
+    list.add(new Item(string(R.string.braille_workspace_keep_note), this::showNoteMenu));
+    list.add(new Item(string(R.string.braille_workspace_delete_note_confirm), this::deleteNote));
+    showList(list, 0, this::showNoteMenu);
+  }
+
+  /** Deletes the note being edited, with its bookmarks, and shows the notes. */
+  private void deleteNote() {
+    find = null;
+    listOverField = false;
+    if (note != null) {
+      BrailleNotes.writeBookmarks(note, List.of(), -1);
+      if (!note.delete()) {
+        host.speak(string(R.string.braille_notes_delete_failed));
+        showField();
+        return;
+      }
+    }
+    field = null;
+    note = null;
+    host.speak(string(R.string.braille_workspace_note_deleted));
+    showNotes(0);
   }
 
   private void showBookmarks() {
@@ -1033,12 +1105,10 @@ final class BrailleWorkspace {
     int end = Math.max(field.inputConnection.selectionStart(), field.inputConnection.selectionEnd());
     CharSequence copied =
         start == end ? field.text.toString() : field.text.subSequence(start, end).toString();
-    ClipboardManager clipboard = context.getSystemService(ClipboardManager.class);
-    if (clipboard == null) {
+    if (!ClipboardHistory.copy(context, copied)) {
       host.commandFailed();
       return;
     }
-    clipboard.setPrimaryClip(ClipData.newPlainText(null, copied));
     host.speak(string(R.string.braille_workspace_copied));
   }
 
