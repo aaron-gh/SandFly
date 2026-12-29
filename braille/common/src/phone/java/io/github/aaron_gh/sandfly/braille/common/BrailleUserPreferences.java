@@ -120,6 +120,9 @@ public class BrailleUserPreferences {
   private static final int MILLIS_PER_SECOND = 1000;
   private static final int MINIMUM_TIMED_MESSAGE_DURATION_MILLISECOND = 3000;
 
+  /** Timed message duration of messages that stay until a key is pressed. */
+  public static final int TIMED_MESSAGE_UNTIL_DISMISSED = -1;
+
   private static final String DEPRECATED_UEB_1 = "UEB_1";
   private static final String DEPRECATED_UEB_2 = "UEB_2";
   private static final String DEPRECATED_SINHALA_IN = "SINHALA_IN";
@@ -1250,12 +1253,16 @@ public class BrailleUserPreferences {
   }
 
   /**
-   * Calculates the timed message duration in millisecond. Minimum is 3 seconds.
+   * Calculates the timed message duration in millisecond. Minimum is 3 seconds. Returns {@link
+   * #TIMED_MESSAGE_UNTIL_DISMISSED} when messages stay until a key is pressed.
    *
    * <p>Equation: (amount of characters) / 5 * fraction seconds.
    */
   public static int getTimedMessageDurationInMillisecond(Context context, int amountOfCharacter) {
     float fraction = Float.parseFloat(readTimedMessageDurationFraction(context));
+    if (fraction <= 0) {
+      return TIMED_MESSAGE_UNTIL_DISMISSED;
+    }
     return Math.max(
         Math.round(
             amountOfCharacter / ((float) READ_CHARACTER_PER_SECOND) * fraction * MILLIS_PER_SECOND),

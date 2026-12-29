@@ -453,6 +453,8 @@
   <string name="duration_medium">Medium</string>
   <!-- Timed message duration: long [CHAR_LIMIT=20] -->
   <string name="duration_long">Long</string>
+  <!-- Timed message duration: the message stays until a key is pressed [CHAR_LIMIT=20] -->
+  <string name="duration_until_dismissed">Until dismissed</string>
   <!-- Voice feedback statue: mute [CHAR_LIMIT=20] -->
   <string name="bd_voice_feedback_mute">Mute</string>
   <!-- Voice feedback statue: unmute [CHAR_LIMIT=20] -->

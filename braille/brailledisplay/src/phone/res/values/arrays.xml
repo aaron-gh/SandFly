@@ -4,11 +4,13 @@
     <item>@string/duration_short</item>
     <item>@string/duration_medium</item>
     <item>@string/duration_long</item>
+    <item>@string/duration_until_dismissed</item>
   </string-array>
   <string-array name="timed_message_duration_fraction_entry_values" translatable="false">
     <item>0.5</item>
     <item>1</item>
     <item>2</item>
+    <item>0</item>
   </string-array>
     <string-array name="pref_bd_math_code_entries">
         <item>@string/pref_bd_math_code_nemeth_title</item>
