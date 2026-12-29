@@ -30,7 +30,9 @@ import android.os.Build.VERSION;
 import android.os.Build.VERSION_CODES;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.provider.Settings;
+import android.text.TextUtils;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import android.view.WindowManager;
@@ -667,6 +669,17 @@ public class BdController implements Controller {
         }
 
         @Override
+        public BrailleWorkspace.ScreenItems screenItems() {
+          return BdController.this.screenItems();
+        }
+
+        @Override
+        public boolean focusScreenItem(AccessibilityNodeInfoCompat node) {
+          return sandFlyForBrailleDisplay.performAction(
+              ScreenReaderAction.ACCESSIBILITY_FOCUS, node);
+        }
+
+        @Override
         public List<String> deviceMessages() {
           return eventManager.recentDeviceMessages();
         }
@@ -798,6 +811,66 @@ public class BdController implements Controller {
     }
     return sandFlyForBrailleDisplay.performAction(
         ScreenReaderAction.ACCESSIBILITY_FOCUS, item.node());
+  }
+
+  /** Most time and items read for the braille workspace's list of screen items. */
+  private static final long SCREEN_ITEMS_TIME_MS = 500;
+
+  private static final int MAX_SCREEN_ITEMS = 500;
+
+  /** The items of the window with accessibility focus, in reading order, for the workspace. */
+  private BrailleWorkspace.ScreenItems screenItems() {
+    List<BrailleWorkspace.ScreenItem> items = new ArrayList<>();
+    AccessibilityNodeInfoCompat focused = behaviorFocus.getAccessibilityFocusNode(false);
+    AccessibilityNodeInfoCompat start =
+        focused != null ? focused : behaviorFocus.getAccessibilityFocusNode(true);
+    AccessibilityNodeInfoCompat root =
+        start == null ? null : AccessibilityNodeInfoUtils.getRoot(start);
+    if (root == null) {
+      return new BrailleWorkspace.ScreenItems(items, -1);
+    }
+    TraversalStrategy traversal =
+        TraversalStrategyUtils.getTraversalStrategy(
+            root, behaviorFocus.createFocusFinder(), TraversalStrategy.SEARCH_FOCUS_FORWARD);
+    long deadline = SystemClock.uptimeMillis() + SCREEN_ITEMS_TIME_MS;
+    int focusedIndex = -1;
+    AccessibilityNodeInfoCompat current = root;
+    if (AccessibilityNodeInfoUtils.FILTER_SHOULD_FOCUS.accept(root)) {
+      focusedIndex = addScreenItem(items, root, focused, focusedIndex);
+    }
+    while (items.size() < MAX_SCREEN_ITEMS && SystemClock.uptimeMillis() < deadline) {
+      AccessibilityNodeInfoCompat next =
+          PageItems.step(traversal, current, TraversalStrategy.SEARCH_FOCUS_FORWARD);
+      // Traversal can come back to where it started, as in a list that wraps.
+      if (next == null || next.equals(root) || next.equals(current)) {
+        break;
+      }
+      current = next;
+      focusedIndex = addScreenItem(items, current, focused, focusedIndex);
+    }
+    return new BrailleWorkspace.ScreenItems(items, focusedIndex);
+  }
+
+  /** Adds an item with text, and returns the index of the focused item. */
+  private int addScreenItem(
+      List<BrailleWorkspace.ScreenItem> items,
+      AccessibilityNodeInfoCompat node,
+      @Nullable AccessibilityNodeInfoCompat focused,
+      int focusedIndex) {
+    CharSequence braille = pageNodeBrailler.brailleNode(node).getText();
+    if (TextUtils.isEmpty(braille)) {
+      return focusedIndex;
+    }
+    CharSequence spoken = AccessibilityNodeInfoUtils.getNodeText(node);
+    if (focusedIndex < 0 && node.equals(focused)) {
+      focusedIndex = items.size();
+    }
+    items.add(
+        new BrailleWorkspace.ScreenItem(
+            braille.toString(),
+            TextUtils.isEmpty(spoken) ? braille.toString() : spoken.toString(),
+            node));
+    return focusedIndex;
   }
 
   /** A row selection key routes to the start of its row. */

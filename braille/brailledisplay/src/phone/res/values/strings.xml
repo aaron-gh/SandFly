@@ -774,6 +774,8 @@
   <!-- Battery level in the braille workspace, in percent, while the device charges [CHAR_LIMIT=NONE] -->
   <string name="braille_workspace_battery_charging">Battery %1$d%%, charging</string>
   <!-- Item of the braille workspace menu that lists the apps, to open one on the screen [CHAR_LIMIT=NONE] -->
+  <!-- Braille workspace menu item that lists the items of the screen to move focus to. [CHAR_LIMIT=40] -->
+  <string name="braille_workspace_screen_items">Items on screen</string>
   <string name="braille_workspace_apps">Apps</string>
   <!-- Label of the text to find in a note of the braille workspace [CHAR_LIMIT=30] -->
   <string name="braille_workspace_find">Find</string>
