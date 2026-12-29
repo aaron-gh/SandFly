@@ -20,7 +20,9 @@ import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_NA
 import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.CMD_NAV_PAN_UP;
 
 import android.accessibilityservice.AccessibilityService;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import io.github.aaron_gh.sandfly.utils.output.OutputMirror;
 import android.database.ContentObserver;
@@ -45,6 +47,7 @@ import io.github.aaron_gh.sandfly.braille.brailledisplay.analytics.BrailleDispla
 import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.CellsContentManager.Cursor;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.CellsContentManager.OnDisplayContentChangeListener;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.utils.DisplayKeys;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.notes.BrailleNotesActivity;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.Controller;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.DisplayerInterface;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.PersistentStorage;
@@ -449,17 +452,36 @@ public class BdController implements Controller {
    * Handles a key on a row after the braille line that shows a following item: it moves focus to
    * that item, or long-presses it.
    */
+  /** Runs Open braille notes and Turn item overview on or off. Returns whether it ran one. */
+  private boolean handleControllerCommand(BrailleInputEvent event) {
+    int command = event.getCommand();
+    if (command == BrailleInputEvent.CMD_OPEN_BRAILLE_NOTES) {
+      try {
+        context.startActivity(
+            BrailleNotesActivity.intent(context)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP));
+      } catch (ActivityNotFoundException e) {
+        feedbackManager.emitFeedback(FeedbackManager.Type.COMMAND_FAILED);
+      }
+      return true;
+    }
+    if (command == BrailleInputEvent.CMD_TOGGLE_ITEM_OVERVIEW) {
+      boolean on = BrailleUserPreferences.toggleItemOverview(context);
+      String feedback =
+          context.getString(on ? R.string.bd_item_overview_on : R.string.bd_item_overview_off);
+      BrailleCommonSandFlySpeaker.getInstance().speak(feedback, AnnounceType.INTERRUPT);
+      return true;
+    }
+    return false;
+  }
+
   /**
    * Handles a command of item overview: turning it on or off, or a routing key on an item after the
    * focused one, which moves focus to that item or long-presses it.
    */
   private boolean handleOverviewInput(BrailleInputEvent event) {
     int command = event.getCommand();
-    if (command == BrailleInputEvent.CMD_TOGGLE_ITEM_OVERVIEW) {
-      boolean on = BrailleUserPreferences.toggleItemOverview(context);
-      String feedback =
-          context.getString(on ? R.string.bd_item_overview_on : R.string.bd_item_overview_off);
-      BrailleCommonSandFlySpeaker.getInstance().speak(feedback, AnnounceType.INTERRUPT);
+    if (handleControllerCommand(event)) {
       return true;
     }
     if (command != BrailleInputEvent.CMD_ROUTE
@@ -525,8 +547,10 @@ public class BdController implements Controller {
   private void performAssignedCommand(String target, long eventTime) {
     int command = DisplayKeyOverrides.commandOf(target);
     if (command >= 0) {
-      eventManager.onMappedInputEvent(
-          new BrailleInputEvent(command, /* argument= */ 0, eventTime));
+      BrailleInputEvent event = new BrailleInputEvent(command, /* argument= */ 0, eventTime);
+      if (!handleControllerCommand(event)) {
+        eventManager.onMappedInputEvent(event);
+      }
       return;
     }
     if (eventManager.stopAutoScrollOrDismissTimedMessage()) {

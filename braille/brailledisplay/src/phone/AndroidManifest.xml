@@ -110,6 +110,20 @@
     </activity>
 
     <activity
+        android:name="io.github.aaron_gh.sandfly.braille.brailledisplay.notes.BrailleNotesActivity"
+        android:label="@string/braille_notes_title"
+        android:configChanges="keyboard|keyboardHidden"
+        android:exported="false"
+        android:theme="@style/BrailleSettingsTheme" />
+
+    <activity
+        android:name="io.github.aaron_gh.sandfly.braille.brailledisplay.notes.BrailleNoteActivity"
+        android:configChanges="keyboard|keyboardHidden"
+        android:exported="false"
+        android:windowSoftInputMode="adjustResize"
+        android:theme="@style/BrailleSettingsTheme" />
+
+    <activity
         android:name="io.github.aaron_gh.sandfly.braille.brailledisplay.settings.BrailleLearningModeActivity"
         android:label="@string/bd_preference_key_learning_mode_title"
         android:exported="false"

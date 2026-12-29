@@ -1,0 +1,198 @@
+/*
+ * Copyright 2026 SandFly contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+package io.github.aaron_gh.sandfly.braille.brailledisplay.notes;
+
+import android.content.Context;
+import android.net.Uri;
+import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+
+/** Braille notes: text files in the app's storage, and files opened from elsewhere as notes. */
+public final class BrailleNotes {
+
+  /** Largest note or opened file, in bytes. */
+  static final int MAX_BYTES = 2 * 1024 * 1024;
+
+  private static final int MAX_TITLE_LENGTH = 60;
+
+  /**
+   * North American ASCII braille: the character at index n is the cell whose dots are the bits of
+   * n, dot 1 the lowest.
+   */
+  private static final String ASCII_BRAILLE =
+      " A1B'K2L@CIF/MSP\"E3H9O6R^DJG>NTQ,*5<-U8V.%[$+X!&;:4\\0Z7(_?W]#Y)=";
+
+  private BrailleNotes() {}
+
+  static File directory(Context context) {
+    File directory = new File(context.getFilesDir(), "braille-notes");
+    if (!directory.isDirectory()) {
+      directory.mkdirs();
+    }
+    return directory;
+  }
+
+  /** The notes, most recently changed first. */
+  static List<File> list(Context context) {
+    File[] files = directory(context).listFiles((dir, name) -> name.endsWith(".txt"));
+    List<File> notes = new ArrayList<>(files == null ? List.of() : Arrays.asList(files));
+    notes.sort((a, b) -> Long.compare(b.lastModified(), a.lastModified()));
+    return notes;
+  }
+
+  /** A new empty note. */
+  static File create(Context context) throws IOException {
+    long name = System.currentTimeMillis();
+    File note = new File(directory(context), name + ".txt");
+    while (!note.createNewFile()) {
+      name++;
+      note = new File(directory(context), name + ".txt");
+    }
+    return note;
+  }
+
+  /** Whether {@code file} is a note, in the notes directory. */
+  static boolean isNote(Context context, File file) {
+    try {
+      return file.getCanonicalFile().getParentFile().equals(directory(context).getCanonicalFile())
+          && file.getName().endsWith(".txt");
+    } catch (IOException e) {
+      return false;
+    }
+  }
+
+  static String read(File note) throws IOException {
+    try (InputStream in = new FileInputStream(note)) {
+      return readText(in);
+    }
+  }
+
+  static void write(File note, String text) throws IOException {
+    File temp = new File(note.getParentFile(), note.getName() + ".tmp");
+    try (OutputStream out = new FileOutputStream(temp)) {
+      out.write(text.getBytes(StandardCharsets.UTF_8));
+    }
+    if (!temp.renameTo(note)) {
+      temp.delete();
+      throw new IOException("Can't save " + note);
+    }
+  }
+
+  /**
+   * Makes a note from a file: a BRF file becomes Unicode braille, which the braille display shows
+   * as its cells. Returns null if the file can't be read or is too large.
+   */
+  @Nullable
+  static File importFile(Context context, Uri uri, @Nullable String name) {
+    String text;
+    try (InputStream in = context.getContentResolver().openInputStream(uri)) {
+      if (in == null) {
+        return null;
+      }
+      text = readText(in);
+    } catch (IOException | SecurityException | IllegalArgumentException e) {
+      return null;
+    }
+    if (name != null && name.toLowerCase(Locale.ROOT).endsWith(".brf")) {
+      text = brfToUnicode(text);
+    }
+    try {
+      File note = create(context);
+      write(note, text);
+      return note;
+    } catch (IOException e) {
+      return null;
+    }
+  }
+
+  /** Reads UTF-8 text of at most {@link #MAX_BYTES}. */
+  private static String readText(InputStream in) throws IOException {
+    ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+    byte[] buffer = new byte[8192];
+    int read;
+    while ((read = in.read(buffer)) != -1) {
+      if (bytes.size() + read > MAX_BYTES) {
+        throw new IOException("File too large");
+      }
+      bytes.write(buffer, 0, read);
+    }
+    return bytes.toString(StandardCharsets.UTF_8.name());
+  }
+
+  /** The title of a note: its first line that isn't blank, or null. */
+  @Nullable
+  static String titleOf(String text) {
+    for (String line : text.split("\n", 50)) {
+      String trimmed = line.trim();
+      if (!trimmed.isEmpty()) {
+        return trimmed.length() > MAX_TITLE_LENGTH
+            ? trimmed.substring(0, MAX_TITLE_LENGTH)
+            : trimmed;
+      }
+    }
+    return null;
+  }
+
+  /** Converts North American ASCII braille, as in a BRF file, to Unicode braille. */
+  @VisibleForTesting
+  static String brfToUnicode(String brf) {
+    StringBuilder out = new StringBuilder(brf.length());
+    for (int i = 0; i < brf.length(); i++) {
+      char c = brf.charAt(i);
+      if (c == '\f') {
+        // A new page starts on a new line.
+        out.append('\n');
+        continue;
+      }
+      if (c == '\r') {
+        continue;
+      }
+      if (c == ' ' || c == '\n') {
+        // Spaces stay spaces, so that words and lines are found as in any text.
+        out.append(c);
+        continue;
+      }
+      if (c >= 'a' && c <= 'z') {
+        c = Character.toUpperCase(c);
+      } else if (c == '`') {
+        c = '@';
+      } else if (c == '{') {
+        c = '[';
+      } else if (c == '|') {
+        c = '\\';
+      } else if (c == '}') {
+        c = ']';
+      } else if (c == '~') {
+        c = '^';
+      }
+      int dots = ASCII_BRAILLE.indexOf(c);
+      out.append(dots >= 0 ? (char) (0x2800 + dots) : c);
+    }
+    return out.toString();
+  }
+}

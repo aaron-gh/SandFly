@@ -92,6 +92,7 @@ import static io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARC
 
 import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.FingerprintGestureController;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -272,6 +273,9 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 public class GestureController {
 
   private static final String LOG_TAG = "GestureController";
+
+  private static final String BRAILLE_NOTES_ACTIVITY =
+      "io.github.aaron_gh.sandfly.braille.brailledisplay.notes.BrailleNotesActivity";
 
   ////////////////////////////////////////////////////////////////////////////////////////////////
   // Member variables
@@ -1762,6 +1766,15 @@ public class GestureController {
                 eventId,
                 Feedback.speech(
                     service.getString(R.string.switch_to_braille_keyboard_failure_msg)));
+      }
+    } else if (action.equals(service.getString(R.string.shortcut_value_braille_notes))) {
+      try {
+        service.startActivity(
+            new Intent()
+                .setClassName(service, BRAILLE_NOTES_ACTIVITY)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP));
+      } catch (ActivityNotFoundException e) {
+        result = false;
       }
     } else if (action.equals(service.getString(R.string.shortcut_value_braille_display_settings))) {
       pipeline.returnFeedback(
