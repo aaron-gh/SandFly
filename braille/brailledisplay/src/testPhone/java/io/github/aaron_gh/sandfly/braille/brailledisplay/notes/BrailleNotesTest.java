@@ -68,4 +68,17 @@ public class BrailleNotesTest {
   public void reflowGoesOnAcrossPageBreaks() {
     assertEquals("AAAA BBBB CCCC", BrailleNotes.reflowBrf("AAAA BBBB\r\n\fCCCC"));
   }
+
+  @Test
+  public void bookmarksAndPositionAreSavedBesideTheNote() throws Exception {
+    java.io.File dir = java.nio.file.Files.createTempDirectory("notes").toFile();
+    java.io.File note = new java.io.File(dir, "1.txt");
+    BrailleNotes.write(note, "text");
+    BrailleNotes.writeBookmarks(note, Arrays.asList(3, 10), 7);
+    assertEquals(Arrays.asList(3, 10), BrailleNotes.readBookmarks(note));
+    assertEquals(7, BrailleNotes.readPosition(note));
+    BrailleNotes.writeBookmarks(note, Collections.emptyList(), -1);
+    assertEquals(-1, BrailleNotes.readPosition(note));
+    assertEquals(Collections.emptyList(), BrailleNotes.readBookmarks(note));
+  }
 }

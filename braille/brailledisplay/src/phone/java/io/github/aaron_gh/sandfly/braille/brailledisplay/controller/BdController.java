@@ -1494,7 +1494,7 @@ public class BdController implements Controller {
     private boolean handlePanDown(boolean isAutoScrollEnable) {
       if (isBrailleWorkspaceOpen()) {
         // The workspace ends at the end of its text, not at the next item on the screen.
-        return cellsContentManager.panDown();
+        return brailleWorkspace.panForward();
       }
       if (cellsContentManager.isPageMode()) {
         if (cellsContentManager.panDownPage()) {

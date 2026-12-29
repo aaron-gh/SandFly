@@ -92,6 +92,73 @@ public final class BrailleNotes {
     }
   }
 
+  /** The file of the bookmarks of a note, beside it. */
+  static File bookmarksFile(File note) {
+    return new File(note.getParentFile(), note.getName() + ".bookmarks");
+  }
+
+  /** The bookmarks of a note: positions in its text. None if it has none or they can't be read. */
+  public static List<Integer> readBookmarks(File note) {
+    List<Integer> positions = new ArrayList<>();
+    File file = bookmarksFile(note);
+    if (!file.isFile() || file.length() > 100_000) {
+      return positions;
+    }
+    try {
+      for (String line : read(file).split("\n")) {
+        String trimmed = line.trim();
+        if (!trimmed.isEmpty() && !trimmed.startsWith("@") && positions.size() < 1000) {
+          positions.add(Math.max(0, Integer.parseInt(trimmed)));
+        }
+      }
+    } catch (IOException | NumberFormatException e) {
+      positions.clear();
+    }
+    return positions;
+  }
+
+  /** Where the cursor was when the note was last left in the braille workspace, or -1. */
+  public static int readPosition(File note) {
+    File file = bookmarksFile(note);
+    if (!file.isFile() || file.length() > 100_000) {
+      return -1;
+    }
+    try {
+      for (String line : read(file).split("\n")) {
+        if (line.startsWith("@")) {
+          return Math.max(0, Integer.parseInt(line.substring(1).trim()));
+        }
+      }
+    } catch (IOException | NumberFormatException e) {
+      return -1;
+    }
+    return -1;
+  }
+
+  /**
+   * Saves the bookmarks of a note and where its cursor is, beside it; with neither, deletes the
+   * file.
+   */
+  public static void writeBookmarks(File note, List<Integer> positions, int cursor) {
+    File file = bookmarksFile(note);
+    if (positions.isEmpty() && cursor < 0) {
+      file.delete();
+      return;
+    }
+    StringBuilder out = new StringBuilder();
+    if (cursor >= 0) {
+      out.append('@').append(cursor).append('\n');
+    }
+    for (int position : positions) {
+      out.append(position).append('\n');
+    }
+    try {
+      write(file, out.toString());
+    } catch (IOException e) {
+      // The note is saved; its bookmarks are lost.
+    }
+  }
+
   /** The title of a note, from its first 4 KB, or null if it has no text there. */
   @Nullable
   public static String readTitle(File note) throws IOException {

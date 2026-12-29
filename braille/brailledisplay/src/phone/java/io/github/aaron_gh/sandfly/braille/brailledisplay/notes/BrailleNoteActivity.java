@@ -182,6 +182,7 @@ public class BrailleNoteActivity extends AppCompatActivity {
               R.string.braille_notes_delete,
               (dialog, which) -> {
                 deleted = true;
+                BrailleNotes.writeBookmarks(note, List.of(), -1);
                 if (!note.delete()) {
                   Toast.makeText(this, R.string.braille_notes_delete_failed, Toast.LENGTH_SHORT)
                       .show();
