@@ -236,6 +236,47 @@ public class ContentHelper {
     return result;
   }
 
+  /**
+   * The first cell of the content after a page of a multi-line display: the shown line, then
+   * {@code maxRows} rows of {@code width} cells. Blank cells after the page are skipped.
+   */
+  public int pageEnd(int width, int maxRows) {
+    if (currentTranslationResult == null) {
+      return 0;
+    }
+    int start = wrapStrategyRetriever.getWrapStrategy().getNextLineStart();
+    RowWrapper.Result result =
+        RowWrapper.wrap(brailleContent, forcedBreaks(), start, width, maxRows);
+    int end = result.rows.isEmpty() ? start : result.rows.get(result.rows.size() - 1)[1];
+    while (end < brailleContent.size() && brailleContent.get(end).isEmpty()) {
+      end++;
+    }
+    return end;
+  }
+
+  /** The first cell of the shown line. */
+  public int displayStart() {
+    return currentTranslationResult == null
+        ? 0
+        : wrapStrategyRetriever.getWrapStrategy().getDisplayStart();
+  }
+
+  /** Shows the line that starts at cell {@code position}, or returns null if there is no content. */
+  @Nullable
+  public DisplayInfo panTo(int position, Source source) {
+    if (currentTranslationResult == null) {
+      return null;
+    }
+    WrapStrategy wrapStrategy = wrapStrategyRetriever.getWrapStrategy();
+    wrapStrategy.panTo(position, /* fix= */ false);
+    return getDisplayInfo(
+        currentTranslationResult.text(),
+        wrapStrategy.getDisplayStart(),
+        wrapStrategy.getDisplayEnd(),
+        currentTranslationResult.brailleToTextPositions(),
+        source);
+  }
+
   /** Whether the content continues before the shown part. */
   public boolean hasTextBefore() {
     return currentTranslationResult != null && wrapStrategyRetriever.getWrapStrategy().canPanUp();

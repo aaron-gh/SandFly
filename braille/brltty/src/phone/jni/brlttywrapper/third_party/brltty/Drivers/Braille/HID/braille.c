@@ -77,6 +77,8 @@ static int probeHidDisplay(BrailleDisplay *brl, HidItemsDescriptor *items) {
   //   The Usages in this stack, stored as a list of individual usages.
   uint32_t usages[MAX_USAGE_COUNT];
   uint32_t usageIndex = 0;
+  //   The number of usages of the main item being read.
+  uint32_t usageCount = 0;
   //   The Usages in this stack, stored as a minimum and maximum value.
   uint32_t usageMin = 0;
   uint32_t usageMax = 0;
@@ -153,6 +155,7 @@ static int probeHidDisplay(BrailleDisplay *brl, HidItemsDescriptor *items) {
     if (item.tag == HID_ITM_Input || item.tag == HID_ITM_Output ||
         item.tag == HID_ITM_Feature) {
       // Reset the usage index now that we're going to process the usages array.
+      usageCount = usageIndex;
       usageIndex = 0;
     }
     // Set the BD input and output report IDs to the current reportId. Input
@@ -199,7 +202,7 @@ static int probeHidDisplay(BrailleDisplay *brl, HidItemsDescriptor *items) {
         // does not currently respect that request and always uses all Braille
         // cells indicated by the OUTPUT report.
         if (usagePage == HID_UPG_Braille &&
-          usages[0] == HID_USG_BRL_CellCount) {
+          usageCount > 0 && usages[0] == HID_USG_BRL_CellCount) {
           addBits(inputReportBit, reportSize, reportCount);
           continue;
         }
@@ -227,8 +230,11 @@ static int probeHidDisplay(BrailleDisplay *brl, HidItemsDescriptor *items) {
             brl->data->reportInfo.inputReportUsages[(*inputReportBit)++] =
                 usageMin++;
           } else {
+            // With fewer usages than fields, such as one Router Key usage for
+            // every routing key, the last usage applies to the rest.
             brl->data->reportInfo.inputReportUsages[(*inputReportBit)++] =
-                usages[i];
+                usageCount == 0 ? 0
+                                : usages[i < usageCount ? i : usageCount - 1];
           }
         }
       }
@@ -268,6 +274,10 @@ static int probeHidDisplay(BrailleDisplay *brl, HidItemsDescriptor *items) {
   }
   if (brl->textColumns == -1) {
     logMessage(LOG_ERR, "Could not find the Braille Display output cell count");
+    return 0;
+  }
+  if ((uint64_t)brl->textColumns * brl->textRows > MAX_OUTPUT_SIZE) {
+    logMessage(LOG_ERR, "More than %u cells", MAX_OUTPUT_SIZE);
     return 0;
   }
   // Each input bit has an entry in inputReportUsages and inputReportKeys, padding bits too.
@@ -377,11 +387,14 @@ static void handlePressedKeysArray(BrailleDisplay *brl, unsigned char *keys) {
       if (bitNum >= MAX_INPUT_SIZE) {
         return;
       }
-      char key;
+      unsigned char key;
       if (brl->data->reportInfo.inputReportUsages[bitNum] ==
           HID_USG_BRL_RouterKey) {
         int routingKeyNum = bitNum - brl->data->reportInfo.inputRoutingFirstBit;
-        key = HID_KEY_ROUTING + routingKeyNum;
+        // Routing keys past the last key value are ignored.
+        key = routingKeyNum <= MAXIMUM_KEY_VALUE - HID_KEY_ROUTING
+                  ? HID_KEY_ROUTING + routingKeyNum
+                  : 0;
       } else {
         key = brl->data->reportInfo.inputReportKeys[bitNum];
       }
@@ -400,10 +413,10 @@ static void handlePressedKeysArray(BrailleDisplay *brl, unsigned char *keys) {
 }
 
 static int writeHidCells(BrailleDisplay *brl, const unsigned char *cells,
-                         unsigned char cellCount) {
+                         size_t cellCount) {
   // HIDRAW expects the report ID in the first byte, followed by the
   // output report.
-  int bufferSize = cellCount + 1;
+  size_t bufferSize = cellCount + 1;
   unsigned char buffer[bufferSize];
   buffer[0] = brl->data->reportInfo.outputReportId;
   memcpy(buffer + 1, cells, cellCount);
@@ -460,8 +473,9 @@ static void brl_destruct(BrailleDisplay *brl) {
 }
 
 // Called by brltty when it wants to write output to the Braille display.
+// The output report has the cells of every row, one row after another.
 static int brl_writeWindow(BrailleDisplay *brl, const wchar_t *text) {
-  const size_t count = brl->textColumns;
+  const size_t count = (size_t)brl->textColumns * brl->textRows;
   if (cellsHaveChanged(brl->data->text.cells, brl->buffer, count, NULL, NULL,
                        &brl->data->text.rewrite)) {
     unsigned char cells[count];

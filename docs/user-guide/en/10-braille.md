@@ -420,6 +420,7 @@ The workspace opens on a menu: **Notes**, **Calculator**, **Device messages**, *
 - Space with dot 4 and Space with dot 1 move to the next and previous item. Panning moves through a long item, such as a message, and then to the next or previous item; Space with dots 1 2 3 and Space with dots 4 5 6 move to the first and last item.
 - A letter moves to the next item that starts with it.
 - Dot 8 or a routing key chooses the item. Space with dots 1 2 or dot 7 goes back.
+- On a multi-line display, the first row shows the current item and each row under it the next item. A routing key on a row chooses the item on that row.
 
 **Notes** lists **New note** and the braille notes, the same notes as in **Braille** > **Braille notes** (see [](#braille-notes)). A note opens for editing:
 
@@ -431,6 +432,7 @@ The workspace opens on a menu: **Notes**, **Calculator**, **Device messages**, *
 - Space with dots 1 3 5 6 undoes the last change, such as the last word typed or a deletion, and Space with dots 2 3 4 6 redoes it.
 - A long note shows one page at a time, of about 1,000 characters, broken at the end of a line; SandFly says "Page 2 of 12" when another page shows. Panning past the end or the start of a page goes on to the next or previous page, and Space with dots 1 3 5 and Space with dots 2 4 6 move a page forward and back.
 - Space with dots 1 3 4 opens the note menu: **Add bookmark** (or **Remove bookmark** on a line with one), **Bookmarks**, which lists them by page and line to move to, and **Go to page**, which lists the pages by their first line, and **Delete note**, which asks for **Keep the note** or **Delete the note**. Bookmarks move with the text as you edit it.
+- On a multi-line display, the note fills every row, and panning moves by the rows shown.
 - A note opens where its cursor was when you last left it, or at its start when it is long and new to the workspace.
 - Space with dots 1 2 saves the note and goes back to the list. A note left empty is deleted.
 

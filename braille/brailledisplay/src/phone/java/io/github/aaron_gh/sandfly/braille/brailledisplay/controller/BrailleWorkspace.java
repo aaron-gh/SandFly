@@ -95,6 +95,16 @@ final class BrailleWorkspace {
     /** Shows a line of text, such as a list item. */
     void showText(CharSequence text);
 
+    /**
+     * Shows a list item, and on a multi-line display the items after it on the rows after the
+     * braille line.
+     */
+    void showList(CharSequence item, List<FollowingItem> following);
+
+    /** The item on the row of a routing key of a multi-line display, as given to showList. */
+    @Nullable
+    FollowingItem itemOnRow(int routingPosition);
+
     /** Shows text being edited, with its cursor. */
     void showEditor(ResultForDisplay result);
 
@@ -417,10 +427,25 @@ final class BrailleWorkspace {
     showItem();
   }
 
+  /** Most items after the current one given to the rows of a multi-line display. */
+  private static final int MAX_ROW_ITEMS = 40;
+
+  /** The items after the current one shown on the rows, in order. */
+  private List<FollowingItem> rowItems = new ArrayList<>();
+
   private void showItem() {
     String item = items.get(index).text();
-    host.showText(item);
+    showListOnDisplay();
     host.speak(item);
+  }
+
+  /** Shows the current item, and the items after it on the rows of a multi-line display. */
+  private void showListOnDisplay() {
+    rowItems = new ArrayList<>();
+    for (int i = index + 1; i < items.size() && rowItems.size() < MAX_ROW_ITEMS; i++) {
+      rowItems.add(new FollowingItem(items.get(i).text(), /* node= */ null));
+    }
+    host.showList(items.get(index).text(), rowItems);
   }
 
   private void showMenu(int selected) {
@@ -493,7 +518,7 @@ final class BrailleWorkspace {
     timerItems = timerItems(index);
     items = timerItems;
     index = Math.min(index, items.size() - 1);
-    host.showText(items.get(index).text());
+    showListOnDisplay();
     timerHandler.postDelayed(timerTick, TIMER_TICK_MS);
   }
 
@@ -685,7 +710,8 @@ final class BrailleWorkspace {
     } else if (field != null && !listOverField) {
       showField();
     } else if (!items.isEmpty()) {
-      host.showText(items.get(Math.min(index, items.size() - 1)).text());
+      index = Math.min(index, items.size() - 1);
+      showListOnDisplay();
     }
   }
 
@@ -939,6 +965,17 @@ final class BrailleWorkspace {
         showItem();
       }
       case CMD_KEY_ENTER, CMD_KEY_ENTER_SEPARATE_KEY, CMD_ACTIVATE_CURRENT, CMD_ROUTE -> {
+        if (event.getCommand() == CMD_ROUTE) {
+          // On a multi-line display, a routing key on a row chooses that row's item.
+          int row = rowItems.indexOf(host.itemOnRow(event.getArgument()));
+          if (row >= 0) {
+            index = index + 1 + row;
+            showItem();
+            if (items.get(index).choose() == null) {
+              return;
+            }
+          }
+        }
         Runnable choose = items.get(index).choose();
         if (choose != null) {
           choose.run();

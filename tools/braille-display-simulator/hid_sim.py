@@ -9,11 +9,14 @@ adb, and takes key commands on a control port as baum_sim.py does:
 
     python3 hid_sim.py --serial emulator-5580 --control 127.0.0.1:35558
 
+For a display of several rows, make the descriptor with make_hid_descriptor.py --rows N, run
+hid_gadget.sh N, and start this script with --rows N. Routing keys are numbered across the rows.
+
     chord 4 space     dots and Space together; names: 1 to 8, space
     key panright      panleft or panright
     route 7           routing key 7 (0-based)
     hold dots 7 800   any of them, held for 800 ms
-    cells             the cells shown, as Unicode braille
+    cells             the cells shown, as Unicode braille, rows separated by /
 """
 
 import argparse
@@ -23,7 +26,7 @@ import sys
 import threading
 import time
 
-CELLS = 40
+COLUMNS = 40
 KEYS_REPORT = 1
 CELLS_REPORT = 2
 
@@ -34,9 +37,11 @@ KEY_BITS.update({"space": 8, "panleft": 9, "panright": 10})
 
 
 class Display:
-  def __init__(self, adb):
+  def __init__(self, adb, rows):
     self.adb = adb
-    self.cells = bytearray(CELLS)
+    self.rows = rows
+    self.count = COLUMNS * rows
+    self.cells = bytearray(self.count)
     self.writer = subprocess.Popen(adb + ["exec-in", "sh", "-c", "cat > /dev/hidg0"],
                                    stdin=subprocess.PIPE)
     self.lock = threading.Lock()
@@ -48,12 +53,12 @@ class Display:
       self.writer.stdin.flush()
 
   def press(self, keys=0, routing=(), hold_ms=60):
-    bits = bytearray(CELLS // 8)
+    bits = bytearray(self.count // 8)
     for key in routing:
       bits[key // 8] |= 1 << (key % 8)
     self.report(keys, bits)
     time.sleep(hold_ms / 1000)
-    self.report(0, bytearray(CELLS // 8))
+    self.report(0, bytearray(self.count // 8))
     time.sleep(0.05)
 
   def read_cells(self):
@@ -65,13 +70,17 @@ class Display:
         print("display: reading stopped", flush=True)
         return
       buffer += chunk
-      while len(buffer) >= 1 + CELLS:
+      while len(buffer) >= 1 + self.count:
         if buffer[0] != CELLS_REPORT:
           del buffer[0]
           continue
-        self.cells[:] = buffer[1:1 + CELLS]
-        del buffer[:1 + CELLS]
-        print("cells: " + "".join(chr(0x2800 + b) for b in self.cells), flush=True)
+        self.cells[:] = buffer[1:1 + self.count]
+        del buffer[:1 + self.count]
+        print("cells: " + self.text(), flush=True)
+
+  def text(self):
+    return "/".join("".join(chr(0x2800 + b) for b in self.cells[r * COLUMNS:(r + 1) * COLUMNS])
+                    for r in range(self.rows))
 
   def command(self, line):
     words = line.lower().split()
@@ -92,7 +101,7 @@ class Display:
     elif verb == "route":
       self.press(routing=[int(a) for a in args], hold_ms=hold)
     elif verb == "cells":
-      return "".join(chr(0x2800 + b) for b in self.cells)
+      return self.text()
     else:
       return "error: unknown command " + verb
     return "ok"
@@ -122,9 +131,10 @@ def main():
   parser.add_argument("--adb", default="adb")
   parser.add_argument("--serial", default=None)
   parser.add_argument("--control", default="127.0.0.1:35558")
+  parser.add_argument("--rows", type=int, default=1)
   args = parser.parse_args()
   adb = [args.adb] + (["-s", args.serial] if args.serial else [])
-  display = Display(adb)
+  display = Display(adb, args.rows)
   host, port = args.control.rsplit(":", 1)
   threading.Thread(target=control_server, args=(display, host, int(port)), daemon=True).start()
   display.read_cells()

@@ -601,13 +601,47 @@ public class CellsContentManager implements CellsContentConsumer {
     if (!pageContentContinues) {
       return isTimedMessageDisplaying() && panDown();
     }
-    return panLines(pageContentRows + 1, /* down= */ true);
+    // The next page starts where the last row ends. The line can be narrower than the rows, so
+    // panning by a number of lines could show part of the page again.
+    DisplayInfoWrapper wrapper = getCurrentDisplayInfoWrapper();
+    ContentHelper helper = wrapper.getContentHelper();
+    int next = helper.pageEnd(rowWidth, rowsAfterLine);
+    if (next <= helper.displayStart() || !wrapper.panTo(next)) {
+      return panLines(pageContentRows + 1, /* down= */ true);
+    }
+    refresh();
+    cellOnDisplayContentChanged();
+    return true;
   }
 
-  /** Pans up a page. Returns {@code false} if the start of the content is already shown. */
+  /**
+   * Pans up a page: to the earliest line whose page still reaches the start of the shown one.
+   * Returns {@code false} if the start of the content is already shown.
+   */
   @CanIgnoreReturnValue
   public boolean panUpPage() {
-    return panLines(rowsAfterLine + 1, /* down= */ false);
+    DisplayInfoWrapper wrapper = getCurrentDisplayInfoWrapper();
+    if (!wrapper.hasDisplayInfo() || rowWidth <= 0) {
+      return panLines(rowsAfterLine + 1, /* down= */ false);
+    }
+    ContentHelper helper = wrapper.getContentHelper();
+    int shownStart = helper.displayStart();
+    int previous = shownStart;
+    boolean moved = false;
+    while (wrapper.panUp()) {
+      moved = true;
+      if (helper.pageEnd(rowWidth, rowsAfterLine) < shownStart) {
+        wrapper.panTo(previous);
+        break;
+      }
+      previous = helper.displayStart();
+    }
+    if (!moved) {
+      return panUp();
+    }
+    refresh();
+    cellOnDisplayContentChanged();
+    return true;
   }
 
   private boolean panLines(int count, boolean down) {

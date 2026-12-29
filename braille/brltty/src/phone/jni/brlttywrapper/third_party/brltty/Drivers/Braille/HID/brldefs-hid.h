@@ -5,7 +5,8 @@
 #include "third_party/brltty/Headers/ktb_types.h"
 
 #define MAX_INPUT_SIZE 0XFF
-#define MAX_OUTPUT_SIZE 0XFF
+// Cells of all the rows together.
+#define MAX_OUTPUT_SIZE 0X400
 #define MAX_USAGE_COUNT 0xFF
 #define MAXIMUM_KEY_VALUE 0XFF
 #define KEYS_BITMASK(name) BITMASK(name, (MAXIMUM_KEY_VALUE + 1), int)
