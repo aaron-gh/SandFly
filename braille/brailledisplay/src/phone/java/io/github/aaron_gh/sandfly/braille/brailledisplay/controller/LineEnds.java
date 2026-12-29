@@ -16,8 +16,9 @@
 package io.github.aaron_gh.sandfly.braille.brailledisplay.controller;
 
 /**
- * The cells at the ends of the braille line that don't show text: the status cell, and a time
- * pinned to one end, such as the timer's, with a blank cell between it and the text.
+ * The cells at the ends of the braille line that don't show text: the status cell, a time pinned
+ * to one end, such as the timer's, with a blank cell between it and the text, and the split braille
+ * region on the right, after a separator cell.
  */
 final class LineEnds {
   /** Routing position of the status cell, from {@link #toTextPosition}. */
@@ -26,6 +27,12 @@ final class LineEnds {
   /** Routing position of the pinned time, from {@link #toTextPosition}. */
   static final int PINNED = -3;
 
+  /** Routing position of the split braille region and its separator, from {@link #toTextPosition}. */
+  static final int REGION = -4;
+
+  /** The separator before the split braille region: dots 4 5 6 8, a line down its left side. */
+  static final byte SEPARATOR = (byte) 0xB8;
+
   final int lineCells;
   final StatusCell.Position status;
   final boolean pinLeft;
@@ -33,13 +40,32 @@ final class LineEnds {
   /** Cells for the pinned time, or 0 with nothing pinned. */
   final int pinCells;
 
+  /** Cells of the split braille region with its separator, or 0 without one. */
+  final int regionCells;
+
   LineEnds(int lineCells, StatusCell.Position status, boolean pinLeft, int pinCells) {
+    this(lineCells, status, pinLeft, pinCells, 0);
+  }
+
+  LineEnds(
+      int lineCells, StatusCell.Position status, boolean pinLeft, int pinCells, int regionCells) {
     this.lineCells = lineCells;
     this.status = status;
     this.pinLeft = pinLeft;
     // The text keeps at least a cell.
     int statusCells = (status == StatusCell.Position.LEFT || status == StatusCell.Position.RIGHT) ? 1 : 0;
     this.pinCells = pinCells > 0 && lineCells - statusCells - pinCells - 1 >= 1 ? pinCells : 0;
+    int pinWithBlank = this.pinCells > 0 ? this.pinCells + 1 : 0;
+    // A region needs its separator and a cell.
+    this.regionCells =
+        regionCells >= 2 && lineCells - statusCells - pinWithBlank - regionCells >= 1
+            ? regionCells
+            : 0;
+  }
+
+  /** Cells of the split braille region's text. */
+  int regionTextCells() {
+    return regionCells > 0 ? regionCells - 1 : 0;
   }
 
   private boolean statusLeft() {
@@ -60,7 +86,7 @@ final class LineEnds {
   }
 
   int rightCells() {
-    return (statusRight() ? 1 : 0) + (pinLeft ? 0 : pinWithBlank());
+    return (statusRight() ? 1 : 0) + (pinLeft ? 0 : pinWithBlank()) + regionCells;
   }
 
   int textCells() {
@@ -73,6 +99,11 @@ final class LineEnds {
 
   /** The braille line: the text cells with the status cell and the pinned time at their ends. */
   byte[] compose(byte[] text, byte statusDots, byte[] pinned) {
+    return compose(text, statusDots, pinned, new byte[0]);
+  }
+
+  /** The braille line, with the split braille region's cells after the text. */
+  byte[] compose(byte[] text, byte statusDots, byte[] pinned, byte[] region) {
     if (isEmpty()) {
       return text;
     }
@@ -94,6 +125,13 @@ final class LineEnds {
       // Right-aligned, so that the time ends at the end of the line.
       int length = Math.min(pinned.length, pinCells);
       System.arraycopy(pinned, 0, line, end - length, length);
+      end -= pinWithBlank();
+    }
+    if (regionCells > 0) {
+      int regionStart = end - regionCells;
+      line[regionStart] = SEPARATOR;
+      System.arraycopy(
+          region, 0, line, regionStart + 1, Math.min(region.length, regionTextCells()));
     }
     return line;
   }
@@ -120,8 +158,14 @@ final class LineEnds {
       }
       right--;
     }
-    if (!pinLeft && pinCells > 0 && routing >= right - pinWithBlank()) {
-      return PINNED;
+    if (!pinLeft && pinCells > 0) {
+      if (routing >= right - pinWithBlank()) {
+        return PINNED;
+      }
+      right -= pinWithBlank();
+    }
+    if (regionCells > 0 && routing >= right - regionCells) {
+      return REGION;
     }
     return routing - leftCells();
   }

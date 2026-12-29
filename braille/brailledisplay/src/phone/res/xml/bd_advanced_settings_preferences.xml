@@ -29,6 +29,14 @@
         android:summary="%s"
         android:title="@string/bd_preference_status_cell_title" />
 
+    <ListPreference
+        android:defaultValue="@string/pref_bd_split_braille_default"
+        android:entries="@array/split_braille_entries"
+        android:entryValues="@array/split_braille_entry_values"
+        android:key="@string/pref_bd_split_braille_key"
+        android:summary="%s"
+        android:title="@string/bd_preference_split_braille_title" />
+
     <SwitchPreference
         android:defaultValue="@bool/pref_bd_word_wrap_default"
         android:key="@string/pref_bd_word_wrap_key"

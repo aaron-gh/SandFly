@@ -47,4 +47,26 @@ public class LineEndsTest {
     assertEquals(0, ends.pinCells);
     assertEquals(4, ends.textCells());
   }
+
+  @Test
+  public void regionAfterTheText() {
+    LineEnds ends = new LineEnds(10, Position.RIGHT, false, 2, 4);
+    assertEquals(2, ends.textCells());
+    assertEquals(3, ends.regionTextCells());
+    assertArrayEquals(
+        new byte[] {1, 2, LineEnds.SEPARATOR, 30, 31, 32, 0, 20, 21, 9},
+        ends.compose(TEXT, (byte) 9, PIN, new byte[] {30, 31, 32}));
+    assertEquals(1, ends.toTextPosition(1));
+    assertEquals(LineEnds.REGION, ends.toTextPosition(2));
+    assertEquals(LineEnds.REGION, ends.toTextPosition(5));
+    assertEquals(LineEnds.PINNED, ends.toTextPosition(6));
+    assertEquals(LineEnds.STATUS, ends.toTextPosition(9));
+  }
+
+  @Test
+  public void noRoomForARegion() {
+    LineEnds ends = new LineEnds(4, Position.OFF, true, 0, 4);
+    assertEquals(0, ends.regionCells);
+    assertEquals(4, ends.textCells());
+  }
 }
