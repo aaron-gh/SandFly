@@ -28,6 +28,23 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
+import android.net.Uri;
+import android.os.SystemClock;
+import androidx.annotation.Nullable;
+import androidx.core.content.FileProvider;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code;
+import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
+import io.github.aaron_gh.sandfly.braille.translate.TranslationResult;
+import io.github.aaron_gh.sandfly.braille.translate.liblouis.LiblouisLoader;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.io.File;
 import java.io.IOException;
 
@@ -36,6 +53,8 @@ public class BrailleNoteActivity extends AppCompatActivity {
   private static final String EXTRA_NOTE = "note";
   private static final int MENU_SHARE = 1;
   private static final int MENU_DELETE = 2;
+  private static final int MENU_SHARE_BRF = 3;
+  private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
   private File note;
   private EditText text;
@@ -120,6 +139,7 @@ public class BrailleNoteActivity extends AppCompatActivity {
   @Override
   public boolean onCreateOptionsMenu(Menu menu) {
     menu.add(Menu.NONE, MENU_SHARE, Menu.NONE, R.string.braille_notes_share);
+    menu.add(Menu.NONE, MENU_SHARE_BRF, Menu.NONE, R.string.braille_notes_share_brf);
     menu.add(Menu.NONE, MENU_DELETE, Menu.NONE, R.string.braille_notes_delete);
     return true;
   }
@@ -136,6 +156,10 @@ public class BrailleNoteActivity extends AppCompatActivity {
               .setType("text/plain")
               .putExtra(Intent.EXTRA_TEXT, text.getText().toString());
       startActivity(Intent.createChooser(send, null));
+      return true;
+    }
+    if (item.getItemId() == MENU_SHARE_BRF) {
+      shareBrf(text.getText().toString());
       return true;
     }
     if (item.getItemId() == MENU_DELETE) {
@@ -156,5 +180,91 @@ public class BrailleNoteActivity extends AppCompatActivity {
       return true;
     }
     return super.onOptionsItemSelected(item);
+  }
+
+  @Override
+  protected void onDestroy() {
+    executor.shutdown();
+    super.onDestroy();
+  }
+
+  /** Shares the note as a BRF file, in the reading language and braille grade of the display. */
+  private void shareBrf(String content) {
+    Context context = getApplicationContext();
+    String title = BrailleNotes.titleOf(content);
+    executor.execute(
+        () -> {
+          Uri uri = null;
+          try {
+            awaitBrailleTables(context);
+            Code code = BrailleUserPreferences.readCurrentActiveOutputCodeAndCorrect(context);
+            BrailleTranslator translator =
+                BrailleUserPreferences.readTranslatorFactory(context)
+                    .create(
+                        context, code.name(), BrailleUserPreferences.readContractedMode(context));
+            List<byte[]> paragraphs = new ArrayList<>();
+            for (String paragraph : content.split("\n", -1)) {
+              TranslationResult result =
+                  paragraph.isEmpty() ? null : translator.translate(paragraph, -1);
+              paragraphs.add(result == null ? new byte[0] : result.cells().toByteArray());
+            }
+            String brf =
+                BrailleNotes.brfOf(
+                    paragraphs, BrailleNotes.BRF_LINE_CELLS, BrailleNotes.BRF_PAGE_LINES);
+            File directory = new File(context.getCacheDir(), "shared_notes");
+            if (!directory.isDirectory() && !directory.mkdirs()) {
+              throw new IOException("Can't make " + directory);
+            }
+            File file = new File(directory, fileNameOf(title) + ".brf");
+            try (OutputStream out = new FileOutputStream(file)) {
+              out.write(brf.getBytes(StandardCharsets.US_ASCII));
+            }
+            uri =
+                FileProvider.getUriForFile(
+                    context, context.getPackageName() + ".providers.FileProvider", file);
+          } catch (IOException | RuntimeException e) {
+            BrailleDisplayLog.w("BrailleNoteActivity", "can't make a BRF file", e);
+          }
+          Uri shared = uri;
+          runOnUiThread(
+              () -> {
+                if (isFinishing() || isDestroyed()) {
+                  return;
+                }
+                if (shared == null) {
+                  Toast.makeText(this, R.string.braille_notes_save_failed, Toast.LENGTH_SHORT)
+                      .show();
+                  return;
+                }
+                Intent send =
+                    new Intent(Intent.ACTION_SEND)
+                        .setType("application/octet-stream")
+                        .putExtra(Intent.EXTRA_STREAM, shared)
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                startActivity(Intent.createChooser(send, null));
+              });
+        });
+  }
+
+  /**
+   * Waits up to 10 seconds for the braille tables, which are extracted when the app starts, so
+   * that a note isn't translated before they are there.
+   */
+  private static void awaitBrailleTables(Context context) {
+    LiblouisLoader loader = LiblouisLoader.getInstance(context.getApplicationContext());
+    loader.ensureDataFiles();
+    long end = SystemClock.uptimeMillis() + 10_000;
+    while (!loader.isExtracted() && SystemClock.uptimeMillis() < end) {
+      SystemClock.sleep(100);
+    }
+  }
+
+  /** A file name from the title of a note: letters, digits, spaces and hyphens. */
+  private static String fileNameOf(@Nullable String title) {
+    String name = title == null ? "" : title.replaceAll("[^\\p{L}\\p{N} -]", "").trim();
+    if (name.length() > 40) {
+      name = name.substring(0, 40).trim();
+    }
+    return name.isEmpty() ? "note" : name;
   }
 }
