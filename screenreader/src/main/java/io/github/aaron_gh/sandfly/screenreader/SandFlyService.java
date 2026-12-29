@@ -3419,11 +3419,12 @@ public class SandFlyService extends AccessibilityServiceCompat
         if (shouldAskGestureLayout()) {
           // The tutorial teaches the gestures chosen, so it opens after the choice.
           GestureLayout.markAskPending(prefs);
-          startActivity(
+          startFirstRunActivity(
               GestureLayoutActivity.intent(
                   this, TutorialInitiator.createFirstRunTutorialIntent(getApplicationContext())));
         } else {
-          showTutorial();
+          startFirstRunActivity(
+              TutorialInitiator.createFirstRunTutorialIntent(getApplicationContext()));
         }
       }
     } else {
@@ -6676,6 +6677,21 @@ public class SandFlyService extends AccessibilityServiceCompat
     startActivity(TutorialInitiator.createFirstRunTutorialIntent(getApplicationContext()));
   }
 
+  /** The first-run screen to open once the user unlocks, when SandFly started before that. */
+  @Nullable private Intent firstRunIntentAfterUnlock;
+
+  /**
+   * Opens a first-run screen, such as the gesture choice or the tutorial, or opens it once the user
+   * unlocks: before the first unlock after a restart, its activity can't start.
+   */
+  private void startFirstRunActivity(Intent intent) {
+    if (UserManagerCompat.isUserUnlocked(this)) {
+      startActivity(intent);
+    } else {
+      firstRunIntentAfterUnlock = intent;
+    }
+  }
+
   /**
    * Whether to ask, before the tutorial the first time SandFly starts on a touch screen, for
    * SandFly's gestures or VoiceOver's, or again when the dialog was left without a choice.
@@ -6938,6 +6954,11 @@ public class SandFlyService extends AccessibilityServiceCompat
     }
     unlockedBootCompleted = true;
     unlockedBootHandler.removeCallbacks(checkUnlockedBoot);
+    if (firstRunIntentAfterUnlock != null) {
+      Intent firstRun = firstRunIntentAfterUnlock;
+      firstRunIntentAfterUnlock = null;
+      startActivity(firstRun);
+    }
     // Update TTS and allow announcement.
     // If the TTS changes here, it is probably a non-FBE TTS that is available after the user
     // unlocks their phone. In this case, the user heard Google TTS at the lock screen, so we
