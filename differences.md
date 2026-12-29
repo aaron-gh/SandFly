@@ -1601,6 +1601,10 @@ For these settings, see the user guide chapter [Braille](docs/user-guide/en/10-b
 
 TalkBack runs many braille display commands from dots with dot 7 or dot 8, such as dots 4 and 8 for the next item, and dots 2, 3, 7 and 8 for the previous reading control. SandFly runs every command from Space with dots 1 to 6, as VoiceOver does, such as Space with dot 4 for the next item and Space with dots 2 and 3 for the previous reading control. Dots without Space type, apart from dot 7, which deletes, dot 8, which presses Enter, and the letters of browse mode. SandFly, not BRLTTY, gives the keys of a display their commands: BRLTTY's drivers report which keys are pressed, and SandFly runs the command of each combination, so the braille keyboard commands are the same on every display, and each Space chord and each other key of the display can be given another command apart from the other keys of its command. The other keys start with the commands of TalkBack's key tables for the display. See [Braille display commands](docs/user-guide/en/10-braille.md#braille-displays-commands).
 
+### Speech on the braille display
+
+**Braille** > **Braille display** > **Show speech on the braille display** makes the display show what SandFly speaks instead of the focused item, as NVDA's speech output braille mode and JAWS's Speech Output mode do, also while speech is turned off. TalkBack has no such mode.
+
 ### EuroBraille b.note and b.book
 
 The EuroBraille driver of SandFly is from a newer brltty than the driver of TalkBack, so that it also supports the b.note, b.note 2, b.book and b.book 2, with their keypads and navigation keys. Over USB, they are found by their USB IDs.

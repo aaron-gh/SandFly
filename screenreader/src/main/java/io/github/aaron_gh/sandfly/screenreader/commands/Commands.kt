@@ -1421,6 +1421,11 @@ object Commands {
           available = !wear,
         )
         gesture(
+          R.string.shortcut_value_toggle_braille_speech,
+          R.string.shortcut_toggle_braille_speech,
+          available = display,
+        )
+        gesture(
           R.string.shortcut_value_braille_command_profiles,
           R.string.shortcut_braille_command_profiles,
           available = !wear,

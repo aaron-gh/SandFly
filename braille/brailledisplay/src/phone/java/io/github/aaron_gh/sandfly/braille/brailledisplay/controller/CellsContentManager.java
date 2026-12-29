@@ -195,12 +195,24 @@ public class CellsContentManager implements CellsContentConsumer {
     onDisplayContentChangeListeners.clear();
   }
 
+  /** Whether the display shows what SandFly speaks instead of the focused item. */
+  private boolean showSpeech;
+
+  /** Makes the display show what SandFly speaks, or the focused item again. */
+  public void setShowSpeech(boolean showSpeech) {
+    this.showSpeech = showSpeech;
+  }
+
   /**
    * Updates the display to reflect {@code content}. The {@code content} must not be modified after
    * this function is called.
    */
   @Override
   public void setContent(CellsContent content, Reason reason) {
+    if (showSpeech && reason != Reason.SPEECH && reason != Reason.SCREEN_OFF) {
+      // The display shows what SandFly speaks instead of the focused item.
+      return;
+    }
     Preconditions.checkNotNull(content, "content can't be null");
     Preconditions.checkNotNull(content.getText(), "content text is null");
     content.setText(BrailleTextFilter.apply(content.getText()));

@@ -4734,6 +4734,7 @@
   <string name="shortcut_value_key_modifier_control" translatable="false">KEY_MODIFIER:CTRL</string>
   <string name="shortcut_value_key_modifier_alt" translatable="false">KEY_MODIFIER:ALT</string>
   <string name="shortcut_value_key_modifier_shift" translatable="false">KEY_MODIFIER:SHIFT</string>
+  <string name="shortcut_value_toggle_braille_speech" translatable="false">TOGGLE_BRAILLE_SPEECH</string>
   <string name="pref_handwriting_keyboard_key" translatable="false">pref_handwriting_keyboard</string>
   <!-- How long handwriting waits after a stroke for the next one, in milliseconds. -->
   <string name="pref_handwriting_wait_key" translatable="false">pref_handwriting_wait</string>

@@ -190,6 +190,7 @@ import io.github.aaron_gh.sandfly.screenreader.granularediting.GranularEditing;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.BrailleScreenInput;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.BrailleScreenInputHost;
 import io.github.aaron_gh.sandfly.screenreader.braille.SandFlyForBrailleUtils;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
 import io.github.aaron_gh.sandfly.screenreader.keypresses.KeyPresses;
 import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommands;
 import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingAppLauncher;
@@ -638,6 +639,7 @@ public class GestureController {
     R.string.shortcut_value_key_modifier_control,
     R.string.shortcut_value_key_modifier_alt,
     R.string.shortcut_value_key_modifier_shift,
+    R.string.shortcut_value_toggle_braille_speech,
     R.string.shortcut_value_dictate_or_media_control,
     R.string.shortcut_value_dictate,
     R.string.shortcut_value_voice_editing,
@@ -975,6 +977,17 @@ public class GestureController {
         keyboardAppSearch.show();
         result = true;
       }
+    } else if (action.equals(service.getString(R.string.shortcut_value_toggle_braille_speech))) {
+      boolean show = !BrailleUserPreferences.readShowSpeech(service);
+      BrailleUserPreferences.writeShowSpeech(service, show);
+      result =
+          pipeline.returnFeedback(
+              eventId,
+              Feedback.speech(
+                  service.getString(
+                      show
+                          ? R.string.braille_display_shows_speech
+                          : R.string.braille_display_shows_focus)));
     } else if (KeyPresses.handles(action)) {
       result =
           KeyPresses.run(

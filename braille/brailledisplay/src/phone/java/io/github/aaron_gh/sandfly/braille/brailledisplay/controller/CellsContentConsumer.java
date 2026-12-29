@@ -29,6 +29,8 @@ public interface CellsContentConsumer {
     NAVIGATE_TO_NEW_NODE,
     WINDOW_CHANGED,
     SCREEN_OFF,
+    /** What SandFly speaks, while the display shows speech. */
+    SPEECH,
   }
 
   /** Sets common content. */
