@@ -46,6 +46,7 @@ import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code
 import io.github.aaron_gh.sandfly.braille.common.translate.EditBuffer;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay;
+import io.github.aaron_gh.sandfly.utils.output.SpeechHistory;
 import java.io.File;
 import java.io.IOException;
 import java.text.Collator;
@@ -220,6 +221,7 @@ final class BrailleWorkspace {
     if (!active) {
       return;
     }
+    SpeechHistory.INSTANCE.setPaused(false);
     find = null;
     saveField();
     field = null;
@@ -264,11 +266,16 @@ final class BrailleWorkspace {
     menu.add(new Item(string(R.string.braille_workspace_notes), () -> showNotes(0)));
     menu.add(new Item(string(R.string.braille_workspace_calculator), this::openCalculator));
     menu.add(new Item(string(R.string.braille_workspace_messages), this::showMessages));
+    menu.add(new Item(string(R.string.braille_workspace_speech_history), this::showSpeechHistory));
     menu.add(new Item(string(R.string.braille_workspace_time_battery), this::showTimeAndBattery));
     menu.add(new Item(string(R.string.braille_workspace_apps), this::showApps));
     menu.add(new Item(string(R.string.braille_workspace_close), this::close));
     showList(menu, selected, this::close);
   }
+
+  private static final int MENU_SPEECH_HISTORY = 3;
+  private static final int MENU_TIME_AND_BATTERY = 4;
+  private static final int MENU_APPS = 5;
 
   private void showNotes(int selected) {
     List<Item> list = new ArrayList<>();
@@ -302,6 +309,25 @@ final class BrailleWorkspace {
     showList(list, 0, () -> showMenu(2));
   }
 
+  /** What SandFly spoke, newest first. The workspace's own speech isn't added while it shows. */
+  private void showSpeechHistory() {
+    List<Item> list = new ArrayList<>();
+    for (String text : SpeechHistory.entries()) {
+      list.add(new Item(text, null));
+    }
+    if (list.isEmpty()) {
+      list.add(new Item(string(R.string.braille_workspace_no_speech), null));
+    }
+    SpeechHistory.INSTANCE.setPaused(true);
+    showList(
+        list,
+        0,
+        () -> {
+          SpeechHistory.INSTANCE.setPaused(false);
+          showMenu(MENU_SPEECH_HISTORY);
+        });
+  }
+
   private void showTimeAndBattery() {
     long now = System.currentTimeMillis();
     List<Item> list = new ArrayList<>();
@@ -329,7 +355,7 @@ final class BrailleWorkspace {
                 null));
       }
     }
-    showList(list, 0, () -> showMenu(3));
+    showList(list, 0, () -> showMenu(MENU_TIME_AND_BATTERY));
   }
 
   private void showApps() {
@@ -352,7 +378,7 @@ final class BrailleWorkspace {
       host.commandFailed();
       return;
     }
-    showList(list, 0, () -> showMenu(4));
+    showList(list, 0, () -> showMenu(MENU_APPS));
   }
 
   /** Opens an app on the screen; the display shows the screen again. */

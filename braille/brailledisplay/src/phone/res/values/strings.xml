@@ -385,6 +385,12 @@
   <string name="bd_preference_popup_announcement_title">Show device messages</string>
   <!-- Setting: a routing key in a text field speaks the character it moves the cursor to [CHAR_LIMIT=NONE] -->
   <string name="bd_preference_speak_character_at_routing_title">Speak the character at the routing key</string>
+  <!-- Setting: the dots of a cell are typed on the braille display one key press at a time, and Space enters the cell [CHAR_LIMIT=NONE] -->
+  <string name="bd_preference_one_dot_at_a_time_title">Build cells one dot at a time</string>
+  <!-- Spoken while a cell is typed one dot at a time: the dots so far, such as "Dots 1 2" [CHAR_LIMIT=NONE] -->
+  <string name="bd_one_dot_at_a_time_dots">Dots %1$s</string>
+  <!-- Spoken when dot 7 clears the cell being built one dot at a time, which has no dots then [CHAR_LIMIT=NONE] -->
+  <string name="bd_one_dot_at_a_time_cleared">No dots</string>
   <!-- Switch: the braille display shows the text that SandFly speaks instead of the focused item. [CHAR_LIMIT=NONE] -->
   <string name="bd_preference_show_speech_title">Show speech on the braille display</string>
   <!-- Label for the popup announcement preference. [CHAR_LIMIT=200] -->
@@ -699,6 +705,10 @@
   <string name="braille_workspace_messages">Device messages</string>
   <!-- Shown in the braille workspace when there are no recent device messages [CHAR_LIMIT=NONE] -->
   <string name="braille_workspace_no_messages">No device messages</string>
+  <!-- Item of the braille workspace menu that lists what SandFly spoke, newest first [CHAR_LIMIT=NONE] -->
+  <string name="braille_workspace_speech_history">Speech history</string>
+  <!-- Shown in the braille workspace when SandFly has spoken nothing yet [CHAR_LIMIT=NONE] -->
+  <string name="braille_workspace_no_speech">No speech</string>
   <!-- Item of the braille workspace menu that shows the time, date and battery level [CHAR_LIMIT=NONE] -->
   <string name="braille_workspace_time_battery">Time and battery</string>
   <!-- Battery level in the braille workspace, in percent [CHAR_LIMIT=NONE] -->

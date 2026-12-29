@@ -77,6 +77,7 @@
   <string name="pref_bd_item_overview_default" translatable="false">0</string>
   <string name="pref_bd_item_overview_last_key" translatable="false">pref_bd_item_overview_last</string>
   <string name="pref_bd_speak_character_at_routing_key" translatable="false">pref_bd_speak_character_at_routing</string>
+  <string name="pref_bd_one_dot_at_a_time_key" translatable="false">pref_bd_one_dot_at_a_time</string>
   <string name="pref_bd_status_cell_default" translatable="false">off</string>
   <string name="pref_bd_uncontracted_word_at_cursor_key" translatable="false">pref_bd_uncontracted_word_at_cursor</string>
   <bool name="pref_bd_uncontracted_word_at_cursor_default">false</bool>

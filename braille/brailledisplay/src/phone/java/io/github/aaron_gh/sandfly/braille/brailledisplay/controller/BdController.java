@@ -256,6 +256,10 @@ public class BdController implements Controller {
       speakStatus();
       return;
     }
+    rawInputEvent = typeOneDotAtATime(rawInputEvent);
+    if (rawInputEvent == null) {
+      return;
+    }
     handleBrailleInputEvent(rawInputEvent);
     updateStatusCell();
   }
@@ -281,6 +285,46 @@ public class BdController implements Controller {
         ? event
         : new BrailleInputEvent(event.getCommand(), position, event.getEventTime());
   }
+
+  /**
+   * With Type one dot at a time on, adds the dots of a key press to the cell being typed, and
+   * returns the cell when Space enters it. Returns null when the press is used up.
+   */
+  @Nullable
+  private BrailleInputEvent typeOneDotAtATime(BrailleInputEvent event) {
+    if (!BrailleUserPreferences.readDisplayOneDotAtATime(context)) {
+      oneDotAtATime.clear();
+      return event;
+    }
+    switch (oneDotAtATime.onKey(event)) {
+      case ADDED -> {
+        StringBuilder dots = new StringBuilder();
+        for (int dot = 0; dot < 8; dot++) {
+          if ((oneDotAtATime.pending() & (1 << dot)) != 0) {
+            dots.append(dots.length() == 0 ? "" : " ").append(dot + 1);
+          }
+        }
+        BrailleCommonSandFlySpeaker.getInstance()
+            .speak(
+                context.getString(R.string.bd_one_dot_at_a_time_dots, dots),
+                AnnounceType.INTERRUPT);
+        return null;
+      }
+      case CLEARED -> {
+        BrailleCommonSandFlySpeaker.getInstance()
+            .speak(context.getString(R.string.bd_one_dot_at_a_time_cleared), AnnounceType.INTERRUPT);
+        return null;
+      }
+      case ENTER -> {
+        return oneDotAtATime.take(event.getEventTime());
+      }
+      default -> {
+        return event;
+      }
+    }
+  }
+
+  private final OneDotAtATime oneDotAtATime = new OneDotAtATime();
 
   /** The dots of the status cell now. */
   private byte statusDots() {

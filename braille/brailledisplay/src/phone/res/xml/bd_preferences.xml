@@ -115,6 +115,11 @@
         android:key="@string/pref_bd_speak_character_at_routing_key"
         android:title="@string/bd_preference_speak_character_at_routing_title" />
 
+    <SwitchPreference
+        android:defaultValue="false"
+        android:key="@string/pref_bd_one_dot_at_a_time_key"
+        android:title="@string/bd_preference_one_dot_at_a_time_title" />
+
     <ListPreference
         android:defaultValue="@string/pref_bd_item_overview_default"
         android:entryValues="@array/item_overview_values"
