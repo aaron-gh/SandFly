@@ -215,4 +215,13 @@ class PassThroughModeActorTest {
     assertTrue(actor.state.isPassThroughModeActive)
     assertEquals(listOf(fullScreen), service.regions)
   }
+
+  @Test
+  fun theLockedRegionIsGivenAgainAfterAndroidDroppedIt() {
+    actor.lockTouchExplorePassThrough(Region(fullScreen))
+    assertEquals(listOf(fullScreen), service.regions)
+
+    actor.reapplyRegion()
+    assertEquals(listOf(fullScreen, fullScreen), service.regions)
+  }
 }
