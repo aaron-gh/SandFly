@@ -59,6 +59,7 @@ import io.github.aaron_gh.sandfly.braille.interfaces.BrailleExplorerKeys;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.ClassLoadingCache;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
+import java.util.List;
 
 /** A class that transfers events to responding event consumers. */
 public class EventManager implements EventConsumer {
@@ -266,6 +267,11 @@ public class EventManager implements EventConsumer {
       default -> action = BrailleExplorerKeys.Action.OTHER;
     }
     return BrailleExplorerKeys.offer(action, index);
+  }
+
+  /** The device messages of the last hour, most recent first. */
+  public List<String> recentDeviceMessages() {
+    return popUpHistory.recentMessages();
   }
 
   /**

@@ -217,8 +217,8 @@ public class CellsContentManager implements CellsContentConsumer {
   /** Whether the display shows what SandFly speaks instead of the focused item. */
   private boolean showSpeech;
 
-  /** Whether braille access is open, which the display shows alone. */
-  private boolean brailleAccess;
+  /** Whether braille workspace is open, which the display shows alone. */
+  private boolean brailleWorkspace;
 
   /** Makes the display show what SandFly speaks, or the focused item again. */
   public void setShowSpeech(boolean showSpeech) {
@@ -229,20 +229,20 @@ public class CellsContentManager implements CellsContentConsumer {
    * Updates the display to reflect {@code content}. The {@code content} must not be modified after
    * this function is called.
    */
-  /** While braille access is open, only it shows content on the display. */
-  public void setBrailleAccess(boolean open) {
-    brailleAccess = open;
+  /** While braille workspace is open, only it shows content on the display. */
+  public void setBrailleWorkspace(boolean open) {
+    brailleWorkspace = open;
   }
 
   @Override
   public void setContent(CellsContent content, Reason reason) {
-    if (brailleAccess != (reason == Reason.BRAILLE_ACCESS)) {
+    if (brailleWorkspace != (reason == Reason.BRAILLE_WORKSPACE)) {
       return;
     }
     if (showSpeech
         && reason != Reason.SPEECH
         && reason != Reason.SCREEN_OFF
-        && reason != Reason.BRAILLE_ACCESS) {
+        && reason != Reason.BRAILLE_WORKSPACE) {
       // The display shows what SandFly speaks instead of the focused item.
       return;
     }

@@ -1,0 +1,746 @@
+/*
+ * Copyright 2026 SandFly contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+package io.github.aaron_gh.sandfly.braille.brailledisplay.controller;
+
+import static io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent.*;
+
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.os.BatteryManager;
+import android.text.Editable;
+import android.text.InputType;
+import android.text.Selection;
+import android.text.SpannableStringBuilder;
+import android.text.format.DateFormat;
+import android.text.format.DateUtils;
+import android.view.View;
+import android.view.inputmethod.EditorInfo;
+import androidx.annotation.Nullable;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.notes.BrailleNotes;
+import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonSandFlySpeaker;
+import io.github.aaron_gh.sandfly.braille.common.BrailleCommonUtils;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
+import io.github.aaron_gh.sandfly.braille.common.ImeConnection;
+import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages;
+import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code;
+import io.github.aaron_gh.sandfly.braille.common.translate.EditBuffer;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay;
+import java.io.File;
+import java.io.IOException;
+import java.text.Collator;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * The braille workspace: notes, a calculator, device messages, the time and battery, and apps, on
+ * the braille display alone. While it is open, the keys and cells of the display belong to it, and
+ * the screen and its screen reader work as usual.
+ */
+final class BrailleWorkspace {
+  private static final String TAG = "BrailleWorkspace";
+
+  /** Largest text of a note or the calculator, in characters. */
+  private static final int MAX_TEXT = 500_000;
+
+  /** Space chords that run nothing on the display; in a note they find text. */
+  private static final int FIND = 0x0B; // dots 1 2 4
+
+  private static final int FIND_NEXT = 0x12; // dots 2 5
+  private static final int FIND_PREVIOUS = 0x21; // dots 1 6
+
+  /** What the braille workspace needs from the braille display controller. */
+  interface Host {
+    /** Shows a line of text, such as a list item. */
+    void showText(CharSequence text);
+
+    /** Shows text being edited, with its cursor. */
+    void showEditor(ResultForDisplay result);
+
+    /** The position in the edited text of a routing key, or null. */
+    @Nullable
+    CellsContentManager.Cursor map(int routingPosition);
+
+    boolean panUp();
+
+    boolean panDown();
+
+    void speak(CharSequence text);
+
+    void commandFailed();
+
+    /** The device messages, most recent first. */
+    List<String> deviceMessages();
+
+    /** The print of one cell typed in the typing language, such as "a" for dot 1. */
+    String printOf(int dots);
+
+    /** The braille workspace closed: the display shows the screen again. */
+    void onClosed();
+  }
+
+  /** An item of a list, and what choosing it does, if anything. */
+  private record Item(String text, @Nullable Runnable choose) {}
+
+  /** A text being edited: a note, the calculator, or the text to find. */
+  private final class Field {
+    final Editable text;
+    final EditableInputConnection inputConnection;
+    final ImeConnection imeConnection;
+    final EditBuffer editBuffer;
+
+    Field(Editable text, boolean multiLine) {
+      this.text = text;
+      Selection.setSelection(text, text.length());
+      inputConnection = new EditableInputConnection(new View(context), text);
+      EditorInfo editorInfo = new EditorInfo();
+      editorInfo.inputType =
+          InputType.TYPE_CLASS_TEXT | (multiLine ? InputType.TYPE_TEXT_FLAG_MULTI_LINE : 0);
+      imeConnection =
+          new ImeConnection(inputConnection, editorInfo, ImeConnection.AnnounceType.NORMAL);
+      Code code = BrailleUserPreferences.readCurrentActiveInputCodeAndCorrect(context);
+      boolean contracted =
+          BrailleUserPreferences.readContractedMode(context) && code.isSupportsContracted(context);
+      editBuffer =
+          BrailleLanguages.createEditBuffer(
+              context,
+              BrailleCommonSandFlySpeaker.getInstance(),
+              code,
+              BrailleUserPreferences.readTranslatorFactory(context),
+              contracted);
+    }
+
+    int cursor() {
+      return inputConnection.selectionEnd();
+    }
+
+    void commit() {
+      editBuffer.commit(imeConnection);
+    }
+
+    ResultForDisplay result(String hint) {
+      return ResultForDisplay.builder()
+          .setHoldingsInfo(editBuffer.getHoldingsInfo(imeConnection))
+          .setOnScreenText(text.toString())
+          .setTextSelection(BrailleCommonUtils.getTextSelection(inputConnection))
+          .setIsMultiLine(true)
+          .setHint(hint)
+          .setAction("")
+          .setTextMasked(false)
+          .setRetranslate(false)
+          .build();
+    }
+
+    /** Types the dots of a key without Space: dot 7 deletes, others type. */
+    void type(int dots) {
+      if (dots == 0x40) {
+        editBuffer.deleteCharacterBackward(imeConnection);
+      } else if (dots != 0) {
+        editBuffer.appendBraille(imeConnection, new BrailleCharacter((byte) dots));
+      }
+    }
+  }
+
+  private final Context context;
+  private final Host host;
+  private boolean active;
+
+  // The list shown, when no field is.
+  private List<Item> items = new ArrayList<>();
+  private int index;
+  private Runnable back = this::close;
+
+  // The note or calculator being edited, or null.
+  @Nullable private Field field;
+  @Nullable private File note;
+  private boolean calculator;
+  private Runnable leaveField = () -> {};
+
+  // The text to find, while it is typed, or null.
+  @Nullable private Field find;
+  private String lastFind = "";
+
+  /** The calculations, kept while the braille workspace stays open. */
+  private final Editable calculations = new SpannableStringBuilder();
+
+  BrailleWorkspace(Context context, Host host) {
+    this.context = context;
+    this.host = host;
+  }
+
+  boolean isActive() {
+    return active;
+  }
+
+  /** Whether the display shows text being edited. */
+  boolean isEditing() {
+    return active && (field != null || find != null);
+  }
+
+  void open() {
+    active = true;
+    host.speak(context.getString(R.string.braille_workspace_title));
+    showMenu(0);
+  }
+
+  /** Closes the braille workspace, saving the note being edited. */
+  void close() {
+    if (!active) {
+      return;
+    }
+    closeQuietly();
+    host.speak(context.getString(R.string.braille_workspace_closed));
+    host.onClosed();
+  }
+
+  /** Closes without showing or speaking anything, for a display that disconnected. */
+  void closeQuietly() {
+    if (!active) {
+      return;
+    }
+    find = null;
+    saveField();
+    field = null;
+    active = false;
+    calculations.clear();
+    lastFind = "";
+  }
+
+  /**
+   * Handles a key while the braille workspace is open. {@code raw} is the event of the keys,
+   * {@code event} the command they run.
+   */
+  void onInput(BrailleInputEvent raw, BrailleInputEvent event) {
+    if (event.getCommand() == CMD_BRAILLE_WORKSPACE) {
+      close();
+    } else if (find != null) {
+      onFindInput(raw, event);
+    } else if (field != null) {
+      onFieldInput(raw, event);
+    } else {
+      onListInput(raw, event);
+    }
+  }
+
+  // Lists.
+
+  private void showList(List<Item> newItems, int selected, Runnable onBack) {
+    items = newItems;
+    index = Math.max(0, Math.min(selected, items.size() - 1));
+    back = onBack;
+    showItem();
+  }
+
+  private void showItem() {
+    String item = items.get(index).text();
+    host.showText(item);
+    host.speak(item);
+  }
+
+  private void showMenu(int selected) {
+    List<Item> menu = new ArrayList<>();
+    menu.add(new Item(string(R.string.braille_workspace_notes), () -> showNotes(0)));
+    menu.add(new Item(string(R.string.braille_workspace_calculator), this::openCalculator));
+    menu.add(new Item(string(R.string.braille_workspace_messages), this::showMessages));
+    menu.add(new Item(string(R.string.braille_workspace_time_battery), this::showTimeAndBattery));
+    menu.add(new Item(string(R.string.braille_workspace_apps), this::showApps));
+    menu.add(new Item(string(R.string.braille_workspace_close), this::close));
+    showList(menu, selected, this::close);
+  }
+
+  private void showNotes(int selected) {
+    List<Item> list = new ArrayList<>();
+    list.add(new Item(string(R.string.braille_notes_new), () -> openNote(null, 0)));
+    List<File> files = BrailleNotes.list(context);
+    for (int i = 0; i < files.size(); i++) {
+      File file = files.get(i);
+      int position = i + 1;
+      list.add(new Item(titleOf(file), () -> openNote(file, position)));
+    }
+    showList(list, selected, () -> showMenu(0));
+  }
+
+  private String titleOf(File file) {
+    String title = null;
+    try {
+      title = BrailleNotes.readTitle(file);
+    } catch (IOException e) {
+      BrailleDisplayLog.w(TAG, "can't read " + file.getName(), e);
+    }
+    return title != null ? title : string(R.string.braille_notes_empty);
+  }
+
+  private void showMessages() {
+    List<Item> list = new ArrayList<>();
+    for (String message : host.deviceMessages()) {
+      list.add(new Item(message, null));
+    }
+    if (list.isEmpty()) {
+      list.add(new Item(string(R.string.braille_workspace_no_messages), null));
+    }
+    showList(list, 0, () -> showMenu(2));
+  }
+
+  private void showTimeAndBattery() {
+    long now = System.currentTimeMillis();
+    List<Item> list = new ArrayList<>();
+    list.add(new Item(DateFormat.getTimeFormat(context).format(new Date(now)), null));
+    list.add(
+        new Item(
+            DateUtils.formatDateTime(
+                context,
+                now,
+                DateUtils.FORMAT_SHOW_WEEKDAY
+                    | DateUtils.FORMAT_SHOW_DATE
+                    | DateUtils.FORMAT_SHOW_YEAR),
+            null));
+    BatteryManager battery = context.getSystemService(BatteryManager.class);
+    if (battery != null) {
+      int level = battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY);
+      if (level >= 0 && level <= 100) {
+        list.add(
+            new Item(
+                context.getString(
+                    battery.isCharging()
+                        ? R.string.braille_workspace_battery_charging
+                        : R.string.braille_workspace_battery,
+                    level),
+                null));
+      }
+    }
+    showList(list, 0, () -> showMenu(3));
+  }
+
+  private void showApps() {
+    PackageManager packageManager = context.getPackageManager();
+    Intent launcher = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
+    List<ResolveInfo> activities = packageManager.queryIntentActivities(launcher, 0);
+    List<Item> list = new ArrayList<>();
+    for (ResolveInfo info : activities) {
+      String label = info.loadLabel(packageManager).toString();
+      Intent intent =
+          new Intent(Intent.ACTION_MAIN)
+              .addCategory(Intent.CATEGORY_LAUNCHER)
+              .setClassName(info.activityInfo.packageName, info.activityInfo.name)
+              .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+      list.add(new Item(label, () -> openApp(intent)));
+    }
+    Collator collator = Collator.getInstance();
+    list.sort((a, b) -> collator.compare(a.text(), b.text()));
+    if (list.isEmpty()) {
+      host.commandFailed();
+      return;
+    }
+    showList(list, 0, () -> showMenu(4));
+  }
+
+  /** Opens an app on the screen; the display shows the screen again. */
+  private void openApp(Intent intent) {
+    close();
+    try {
+      context.startActivity(intent);
+    } catch (RuntimeException e) {
+      BrailleDisplayLog.w(TAG, "can't open " + intent.getComponent(), e);
+      host.commandFailed();
+    }
+  }
+
+  private void onListInput(BrailleInputEvent raw, BrailleInputEvent event) {
+    int dots = typedDots(raw);
+    if (dots != 0 && dots != 0x40 && dots != 0x80) {
+      jumpToLetter(dots & 0x3F);
+      return;
+    }
+    switch (event.getCommand()) {
+      case CMD_NAV_ITEM_NEXT, CMD_NAV_LINE_NEXT, CMD_NAV_PAN_DOWN, CMD_NAV_PAN_DOWN_SEPARATE_KEY -> {
+        if (index + 1 < items.size()) {
+          index++;
+          showItem();
+        } else {
+          host.commandFailed();
+        }
+      }
+      case CMD_NAV_ITEM_PREVIOUS, CMD_NAV_LINE_PREVIOUS, CMD_NAV_PAN_UP,
+          CMD_NAV_PAN_UP_SEPARATE_KEY -> {
+        if (index > 0) {
+          index--;
+          showItem();
+        } else {
+          host.commandFailed();
+        }
+      }
+      case CMD_NAV_TOP, CMD_NAV_TOP_OR_KEY_ACTIVATE -> {
+        index = 0;
+        showItem();
+      }
+      case CMD_NAV_BOTTOM, CMD_NAV_BOTTOM_OR_KEY_ACTIVATE -> {
+        index = items.size() - 1;
+        showItem();
+      }
+      case CMD_KEY_ENTER, CMD_KEY_ENTER_SEPARATE_KEY, CMD_ACTIVATE_CURRENT, CMD_ROUTE -> {
+        Runnable choose = items.get(index).choose();
+        if (choose != null) {
+          choose.run();
+        } else {
+          host.speak(items.get(index).text());
+        }
+      }
+      case CMD_GLOBAL_BACK, CMD_KEY_DEL, CMD_KEY_DEL_SEPARATE_KEY -> back.run();
+      default -> host.commandFailed();
+    }
+  }
+
+  /** Moves to the next item that starts with the letter of {@code dots}. */
+  private void jumpToLetter(int dots) {
+    if (dots == 0) {
+      return;
+    }
+    String print = host.printOf(dots);
+    if (print.isEmpty()) {
+      host.commandFailed();
+      return;
+    }
+    String letter = print.substring(0, 1).toLowerCase(Locale.getDefault());
+    for (int step = 1; step <= items.size(); step++) {
+      int i = (index + step) % items.size();
+      if (items.get(i).text().toLowerCase(Locale.getDefault()).startsWith(letter)) {
+        index = i;
+        showItem();
+        return;
+      }
+    }
+    host.commandFailed();
+  }
+
+  /** The dots of a key without Space or Backspace, or 0. */
+  private static int typedDots(BrailleInputEvent raw) {
+    if (raw.getCommand() != CMD_BRAILLE_KEY
+        || (raw.getArgument() & (DOTS_WITH_SPACE | DOTS_WITH_BACKSPACE)) != 0) {
+      return 0;
+    }
+    return raw.getArgument() & 0xFF;
+  }
+
+  /** The dots of a Space chord that runs no command, or 0. */
+  private static int unassignedSpaceChord(BrailleInputEvent raw, BrailleInputEvent event) {
+    if (event.getCommand() != CMD_BRAILLE_KEY
+        || raw.getCommand() != CMD_BRAILLE_KEY
+        || (raw.getArgument() & DOTS_WITH_SPACE) == 0) {
+      return 0;
+    }
+    return raw.getArgument() & 0xFF;
+  }
+
+  // Notes and the calculator.
+
+  private void openNote(@Nullable File file, int position) {
+    String content = "";
+    if (file != null) {
+      try {
+        content = BrailleNotes.read(file);
+      } catch (IOException e) {
+        host.speak(string(R.string.braille_notes_open_failed));
+        return;
+      }
+    }
+    note = file;
+    calculator = false;
+    field = new Field(new SpannableStringBuilder(content), /* multiLine= */ true);
+    leaveField = () -> showNotes(position);
+    host.speak(file == null ? string(R.string.braille_notes_new) : titleOf(file));
+    showField();
+  }
+
+  private void openCalculator() {
+    note = null;
+    calculator = true;
+    field = new Field(calculations, /* multiLine= */ true);
+    leaveField = () -> showMenu(1);
+    host.speak(string(R.string.braille_workspace_calculator));
+    showField();
+  }
+
+  /** Saves the note being edited, if any. */
+  private void saveField() {
+    if (field == null) {
+      return;
+    }
+    field.commit();
+    if (calculator) {
+      return;
+    }
+    String content = field.text.toString();
+    try {
+      if (content.trim().isEmpty()) {
+        if (note != null && !note.delete()) {
+          BrailleDisplayLog.w(TAG, "can't delete " + note.getName());
+        }
+        return;
+      }
+      if (note == null) {
+        note = BrailleNotes.create(context);
+      }
+      BrailleNotes.write(note, content);
+    } catch (IOException e) {
+      host.speak(string(R.string.braille_notes_save_failed));
+    }
+  }
+
+  private void showField() {
+    host.showEditor(field.result(""));
+  }
+
+  private void onFieldInput(BrailleInputEvent raw, BrailleInputEvent event) {
+    int dots = typedDots(raw);
+    if (dots == 0x80) {
+      enter();
+      showField();
+      return;
+    }
+    if (dots != 0) {
+      field.type(dots);
+      showField();
+      return;
+    }
+    if (raw.getCommand() == CMD_BRAILLE_KEY && raw.getArgument() == DOTS_WITH_SPACE) {
+      field.editBuffer.appendSpace(field.imeConnection);
+      showField();
+      return;
+    }
+    int chord = unassignedSpaceChord(raw, event);
+    if (!calculator && chord == FIND) {
+      field.commit();
+      find = new Field(new SpannableStringBuilder(lastFind), /* multiLine= */ false);
+      host.speak(string(R.string.braille_workspace_find));
+      showFind();
+      return;
+    }
+    if (!calculator && (chord == FIND_NEXT || chord == FIND_PREVIOUS)) {
+      findText(lastFind, chord == FIND_NEXT);
+      showField();
+      return;
+    }
+    EditBuffer editBuffer = field.editBuffer;
+    ImeConnection imeConnection = field.imeConnection;
+    Editable text = field.text;
+    switch (event.getCommand()) {
+      case CMD_KEY_DEL, CMD_KEY_DEL_SEPARATE_KEY ->
+          editBuffer.deleteCharacterBackward(imeConnection);
+      case CMD_DEL_WORD -> editBuffer.deleteWord(imeConnection);
+      case CMD_KEY_ENTER, CMD_KEY_ENTER_SEPARATE_KEY, CMD_ACTIVATE_CURRENT -> enter();
+      case CMD_TRANSLATE_NOW -> field.commit();
+      case CMD_NAV_CHARACTER_NEXT -> {
+        if (!editBuffer.moveCursorForward(imeConnection)) {
+          host.commandFailed();
+        }
+      }
+      case CMD_NAV_CHARACTER_PREVIOUS -> {
+        if (!editBuffer.moveCursorBackward(imeConnection)) {
+          host.commandFailed();
+        }
+      }
+      case CMD_NAV_WORD_NEXT -> moveTo(TextMoves.nextWord(text, field.cursor()));
+      case CMD_NAV_WORD_PREVIOUS -> moveTo(TextMoves.previousWord(text, field.cursor()));
+      case CMD_NAV_LINE_NEXT -> moveTo(TextMoves.nextLine(text, field.cursor()));
+      case CMD_NAV_LINE_PREVIOUS -> moveTo(TextMoves.previousLine(text, field.cursor()));
+      case CMD_NAV_TOP, CMD_NAV_TOP_OR_KEY_ACTIVATE -> moveTo(0);
+      case CMD_NAV_BOTTOM, CMD_NAV_BOTTOM_OR_KEY_ACTIVATE -> moveTo(text.length());
+      case CMD_NAV_PAN_UP, CMD_NAV_PAN_UP_SEPARATE_KEY -> {
+        if (!host.panUp()) {
+          host.commandFailed();
+        }
+        return;
+      }
+      case CMD_NAV_PAN_DOWN, CMD_NAV_PAN_DOWN_SEPARATE_KEY -> {
+        if (!host.panDown()) {
+          host.commandFailed();
+        }
+        return;
+      }
+      case CMD_ROUTE -> route(event.getArgument());
+      case CMD_SELECTION_COPY -> copy();
+      case CMD_SELECTION_PASTE -> paste();
+      case CMD_GLOBAL_BACK -> {
+        saveField();
+        field = null;
+        leaveField.run();
+        return;
+      }
+      default -> {
+        host.commandFailed();
+        return;
+      }
+    }
+    showField();
+  }
+
+  private void moveTo(int position) {
+    field.commit();
+    if (position < 0) {
+      host.commandFailed();
+      return;
+    }
+    field.editBuffer.moveTextFieldCursor(field.imeConnection, position);
+    speakLineAt(position);
+  }
+
+  private void speakLineAt(int position) {
+    Editable text = field.text;
+    int end = Math.min(TextMoves.lineEnd(text, position), text.length());
+    host.speak(text.subSequence(position, Math.max(position, end)));
+  }
+
+  private void route(int routingPosition) {
+    CellsContentManager.Cursor cursor = host.map(routingPosition);
+    if (cursor == null) {
+      host.commandFailed();
+      return;
+    }
+    switch (cursor.type()) {
+      case HOLDINGS -> field.editBuffer.moveHoldingsCursor(field.imeConnection, cursor.position());
+      case TEXT_FIELD ->
+          field.editBuffer.moveTextFieldCursor(field.imeConnection, cursor.position());
+      case ACTION -> {}
+    }
+  }
+
+  /** In a note, a new line; in the calculator, the result of the line. */
+  private void enter() {
+    field.commit();
+    if (!calculator) {
+      field.editBuffer.appendNewline(field.imeConnection);
+      return;
+    }
+    Editable text = field.text;
+    int position = field.cursor();
+    int start = TextMoves.lineStart(text, position);
+    int end = TextMoves.lineEnd(text, position);
+    String line = text.subSequence(start, end).toString();
+    int equals = line.indexOf('=');
+    String expression = (equals >= 0 ? line.substring(0, equals) : line).trim();
+    String result = Calculator.evaluate(expression);
+    if (result == null) {
+      host.speak(string(R.string.braille_workspace_not_a_calculation));
+      return;
+    }
+    String answer = expression + " = " + result;
+    text.replace(start, end, answer);
+    int lineEnd = start + answer.length();
+    if (lineEnd == text.length()) {
+      text.append('\n');
+    }
+    Selection.setSelection(text, Math.min(text.length(), lineEnd + 1));
+    host.speak(result);
+  }
+
+  private void copy() {
+    field.commit();
+    int start = Math.min(field.inputConnection.selectionStart(), field.inputConnection.selectionEnd());
+    int end = Math.max(field.inputConnection.selectionStart(), field.inputConnection.selectionEnd());
+    CharSequence copied =
+        start == end ? field.text.toString() : field.text.subSequence(start, end).toString();
+    ClipboardManager clipboard = context.getSystemService(ClipboardManager.class);
+    if (clipboard == null) {
+      host.commandFailed();
+      return;
+    }
+    clipboard.setPrimaryClip(ClipData.newPlainText(null, copied));
+    host.speak(string(R.string.braille_workspace_copied));
+  }
+
+  private void paste() {
+    field.commit();
+    ClipboardManager clipboard = context.getSystemService(ClipboardManager.class);
+    ClipData clip = clipboard == null ? null : clipboard.getPrimaryClip();
+    if (clip == null || clip.getItemCount() == 0) {
+      host.commandFailed();
+      return;
+    }
+    CharSequence pasted = clip.getItemAt(0).coerceToText(context);
+    if (pasted == null
+        || pasted.length() == 0
+        || field.text.length() + pasted.length() > MAX_TEXT) {
+      host.commandFailed();
+      return;
+    }
+    field.inputConnection.commitText(pasted.toString(), 1);
+  }
+
+  // Finding text in a note.
+
+  private void showFind() {
+    host.showEditor(find.result(string(R.string.braille_workspace_find)));
+  }
+
+  private void onFindInput(BrailleInputEvent raw, BrailleInputEvent event) {
+    int dots = typedDots(raw);
+    if (dots == 0x80
+        || event.getCommand() == CMD_KEY_ENTER
+        || event.getCommand() == CMD_KEY_ENTER_SEPARATE_KEY) {
+      find.commit();
+      lastFind = find.text.toString();
+      find = null;
+      findText(lastFind, /* forward= */ true);
+      showField();
+      return;
+    }
+    if (event.getCommand() == CMD_GLOBAL_BACK) {
+      find = null;
+      showField();
+      return;
+    }
+    if (dots != 0) {
+      find.type(dots);
+    } else if (raw.getCommand() == CMD_BRAILLE_KEY && raw.getArgument() == DOTS_WITH_SPACE) {
+      find.editBuffer.appendSpace(find.imeConnection);
+    } else if (event.getCommand() == CMD_KEY_DEL || event.getCommand() == CMD_KEY_DEL_SEPARATE_KEY) {
+      find.editBuffer.deleteCharacterBackward(find.imeConnection);
+    } else {
+      host.commandFailed();
+      return;
+    }
+    showFind();
+  }
+
+  /** Moves the cursor to the next or previous place of {@code wanted}, from the cursor. */
+  private void findText(String wanted, boolean forward) {
+    if (wanted.isEmpty()) {
+      host.commandFailed();
+      return;
+    }
+    int position =
+        TextSearch.find(field.text.toString(), wanted, field.cursor(), forward);
+    if (position < 0) {
+      host.speak(string(R.string.braille_workspace_not_found));
+      return;
+    }
+    field.editBuffer.moveTextFieldCursor(field.imeConnection, position);
+    speakLineAt(position);
+  }
+
+  private String string(int id) {
+    return context.getString(id);
+  }
+}

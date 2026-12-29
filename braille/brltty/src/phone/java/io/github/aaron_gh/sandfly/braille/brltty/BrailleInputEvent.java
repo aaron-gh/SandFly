@@ -543,8 +543,8 @@ public class BrailleInputEvent implements Parcelable {
   /** Keyboard command: Opens the braille notes. */
   public static final int CMD_OPEN_BRAILLE_NOTES = 215;
 
-  /** Keyboard command: Opens or closes braille access, notes and a calculator on the display. */
-  public static final int CMD_BRAILLE_ACCESS = 216;
+  /** Keyboard command: Opens or closes braille workspace, notes and a calculator on the display. */
+  public static final int CMD_BRAILLE_WORKSPACE = 216;
 
   // Meanings of the argument to a command.
 

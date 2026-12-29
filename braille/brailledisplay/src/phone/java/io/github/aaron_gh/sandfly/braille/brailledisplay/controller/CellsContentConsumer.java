@@ -25,8 +25,8 @@ public interface CellsContentConsumer {
 
   /** Reason for update {@link CellsContent}. */
   enum Reason {
-    /** Braille access, which the display shows alone while it is open. */
-    BRAILLE_ACCESS,
+    /** Braille workspace, which the display shows alone while it is open. */
+    BRAILLE_WORKSPACE,
     START_UP,
     NAVIGATE_TO_NEW_NODE,
     WINDOW_CHANGED,
