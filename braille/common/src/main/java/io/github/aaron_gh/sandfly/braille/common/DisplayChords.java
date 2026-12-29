@@ -41,7 +41,7 @@ public final class DisplayChords {
     {1, 0x04, 9}, // Space with dot 3: NAV_CHARACTER_PREVIOUS
     {1, 0x20, 10}, // Space with dot 6: NAV_CHARACTER_NEXT
     {1, 0x03, 90}, // Space with dots 1 2: GLOBAL_BACK
-    {1, 0xC0, 216}, // Space with dots 7 8: BRAILLE_ACCESS
+    {1, 0xC0, 216}, // Space with dots 7 8: BRAILLE_WORKSPACE
     {1, 0x0C, 116}, // Space with dots 3 4: TOGGLE_SCREEN_SEARCH
     {1, 0x07, 7}, // Space with dots 1 2 3: NAV_TOP
     {1, 0x38, 8}, // Space with dots 4 5 6: NAV_BOTTOM

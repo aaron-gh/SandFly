@@ -63,6 +63,7 @@ import io.github.aaron_gh.sandfly.braille.common.FeedbackManager;
 import io.github.aaron_gh.sandfly.utils.input.LatchedKeyModifiers;
 import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker.AnnounceType;
 import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleExplorerKeys;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme;
@@ -103,8 +104,8 @@ public class BdController implements Controller {
   /** Whether the keys of the display run nothing but Lock or unlock braille display keys. */
   private boolean keysLocked;
 
-  /** Notes and a calculator on the display alone; see {@link BrailleAccess}. */
-  private BrailleAccess brailleAccess;
+  /** Notes and a calculator on the display alone; see {@link BrailleWorkspace}. */
+  private BrailleWorkspace brailleWorkspace;
 
   /** Where the status cell is, from the Status cell setting and the display. */
   private StatusCell.Position statusPosition = StatusCell.Position.OFF;
@@ -234,8 +235,11 @@ public class BdController implements Controller {
       BrailleDisplayLog.v(TAG, "Event: " + accessibilityEvent);
       BrailleDisplayLog.v(TAG, "Node:  " + accessibilityEvent.getSource());
     }
-    if (isBrailleAccessOpen()) {
-      // The display shows braille access; the screen reader keeps working on the screen.
+    if (isBrailleWorkspaceOpen()
+        && accessibilityEvent.getEventType() != AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED
+        && accessibilityEvent.getEventType() != AccessibilityEvent.TYPE_ANNOUNCEMENT) {
+      // The display shows the braille workspace; the screen reader keeps working on the screen.
+      // Device messages still show and are kept.
       return;
     }
     eventManager.onAccessibilityEvent(accessibilityEvent);
@@ -347,7 +351,7 @@ public class BdController implements Controller {
     if (handleKeyLock(brailleInputEvent)) {
       return;
     }
-    if (handleBrailleAccess(rawInputEvent, brailleInputEvent)) {
+    if (handleBrailleWorkspace(rawInputEvent, brailleInputEvent)) {
       return;
     }
     if (pressLetterWithLatchedModifiers(rawInputEvent)) {
@@ -448,37 +452,41 @@ public class BdController implements Controller {
         : null;
   }
 
-  private boolean isBrailleAccessOpen() {
-    return brailleAccess != null && brailleAccess.isActive();
+  private boolean isBrailleWorkspaceOpen() {
+    return brailleWorkspace != null && brailleWorkspace.isActive();
   }
 
   /**
-   * Opens braille access, or while it is open, gives it every key. Returns whether the keys are
+   * Opens braille workspace, or while it is open, gives it every key. Returns whether the keys are
    * used up.
    */
-  private boolean handleBrailleAccess(BrailleInputEvent raw, BrailleInputEvent event) {
+  private boolean handleBrailleWorkspace(BrailleInputEvent raw, BrailleInputEvent event) {
     BrailleInputEvent effective = effectiveEvent(event);
-    if (!isBrailleAccessOpen()) {
-      if (effective == null || effective.getCommand() != BrailleInputEvent.CMD_BRAILLE_ACCESS) {
+    if (!isBrailleWorkspaceOpen()) {
+      if (effective == null || effective.getCommand() != BrailleInputEvent.CMD_BRAILLE_WORKSPACE) {
         return false;
       }
-      if (brailleAccess == null) {
-        brailleAccess = new BrailleAccess(context, brailleAccessHost);
+      if (brailleWorkspace == null) {
+        brailleWorkspace = new BrailleWorkspace(context, brailleWorkspaceHost);
       }
-      cellsContentManager.setBrailleAccess(true);
-      brailleAccess.open();
+      cellsContentManager.setBrailleWorkspace(true);
+      brailleWorkspace.open();
       return true;
     }
-    brailleAccess.onInput(raw, effective != null ? effective : event);
+    if (eventManager.stopAutoScrollOrDismissTimedMessage()) {
+      // The key dismissed a device message shown over the workspace.
+      return true;
+    }
+    brailleWorkspace.onInput(raw, effective != null ? effective : event);
     return true;
   }
 
-  private final BrailleAccess.Host brailleAccessHost =
-      new BrailleAccess.Host() {
+  private final BrailleWorkspace.Host brailleWorkspaceHost =
+      new BrailleWorkspace.Host() {
         @Override
         public void showText(CharSequence text) {
           cellsContentManager.setContent(
-              new CellsContent(text), CellsContentConsumer.Reason.BRAILLE_ACCESS);
+              new CellsContent(text), CellsContentConsumer.Reason.BRAILLE_WORKSPACE);
         }
 
         @Override
@@ -518,8 +526,22 @@ public class BdController implements Controller {
         }
 
         @Override
+        public List<String> deviceMessages() {
+          return eventManager.recentDeviceMessages();
+        }
+
+        @Override
+        public String printOf(int dots) {
+          String print =
+              translatorManager
+                  .getInputTranslator()
+                  .translateToPrint(new BrailleWord(new byte[] {(byte) dots}));
+          return print == null ? "" : print;
+        }
+
+        @Override
         public void onClosed() {
-          cellsContentManager.setBrailleAccess(false);
+          cellsContentManager.setBrailleWorkspace(false);
           if (isBrailleKeyboardActivated()) {
             // A text field on the screen has the braille keyboard: show it again.
             behaviorIme.triggerUpdateDisplay();
@@ -669,9 +691,9 @@ public class BdController implements Controller {
   @Override
   public void onStop() {
     BrailleDisplayLog.v(TAG, "onStop");
-    if (brailleAccess != null) {
-      brailleAccess.closeQuietly();
-      cellsContentManager.setBrailleAccess(false);
+    if (brailleWorkspace != null) {
+      brailleWorkspace.closeQuietly();
+      cellsContentManager.setBrailleWorkspace(false);
     }
     if (OutputMirror.getBrailleSink() == brailleSink) {
       OutputMirror.setBrailleSink(null);
@@ -1080,7 +1102,7 @@ public class BdController implements Controller {
 
         @Override
         public void showOnDisplay(ResultForDisplay resultForDisplay) {
-          if (!isDisplayerReady() || isBrailleAccessOpen()) {
+          if (!isDisplayerReady() || isBrailleWorkspaceOpen()) {
             return;
           }
           updateDisplay(resultForDisplay);
@@ -1145,7 +1167,7 @@ public class BdController implements Controller {
     @Override
     public boolean isImeOpen() {
       return isBrailleKeyboardActivated()
-          || (brailleAccess != null && brailleAccess.isEditing());
+          || (brailleWorkspace != null && brailleWorkspace.isEditing());
     }
   }
 

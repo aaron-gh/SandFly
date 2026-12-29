@@ -535,8 +535,8 @@ public class SupportedCommand {
                   FeatureFlagReader.usePopupMessage(context)))
           .add(
               new SupportedCommand(
-                  BrailleInputEvent.CMD_BRAILLE_ACCESS,
-                  R.string.bd_cmd_braille_access,
+                  BrailleInputEvent.CMD_BRAILLE_WORKSPACE,
+                  R.string.bd_cmd_braille_workspace,
                   Category.BASIC,
                   KeyDescriptor.builder().build()))
           .add(

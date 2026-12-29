@@ -62,6 +62,16 @@ public class PopUpHistory {
     historyDialog.show();
   }
 
+  /** The device messages of the last hour, most recent first. */
+  public List<String> recentMessages() {
+    refreshAnnouncementHistoryList();
+    List<String> messages = new ArrayList<>();
+    for (int i = announcementHistoryList.size() - 1; i >= 0; i--) {
+      messages.add(announcementHistoryList.get(i).output());
+    }
+    return messages;
+  }
+
   private void refreshAnnouncementHistoryList() {
     for (int i = announcementHistoryList.size() - 1; i >= 0; i--) {
       if (Instant.now().minusMillis(announcementHistoryList.get(i).timestamp()).isAfter(ONE_HOUR)) {
