@@ -35,6 +35,7 @@ import android.text.Spanned;
 import android.text.format.DateFormat;
 import android.text.format.DateUtils;
 import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
 import android.view.inputmethod.EditorInfo;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
@@ -144,6 +145,13 @@ final class BrailleWorkspace {
 
     /** Moves accessibility focus to an item of {@link #screenItems}. */
     boolean focusScreenItem(AccessibilityNodeInfoCompat node);
+
+    /** The text of the captions that Live Caption shows, or null if it shows none. */
+    @Nullable
+    CharSequence liveCaptionText();
+
+    /** The end of {@code text}, from the start of a word, that the display shows in full. */
+    CharSequence endThatFits(CharSequence text);
   }
 
   /** An item of the screen: its braille text, its spoken text and its node. */
@@ -416,6 +424,7 @@ final class BrailleWorkspace {
       return;
     }
     SpeechHistory.INSTANCE.setPaused(false);
+    stopCaptions();
     prompt = null;
     listOverField = false;
     saveField();
@@ -432,6 +441,8 @@ final class BrailleWorkspace {
   void onInput(BrailleInputEvent raw, BrailleInputEvent event) {
     if (event.getCommand() == CMD_BRAILLE_WORKSPACE) {
       close();
+    } else if (captions) {
+      onCaptionsInput(event);
     } else if (prompt != null) {
       onFindInput(raw, event);
     } else if (field != null && !listOverField) {
@@ -481,6 +492,7 @@ final class BrailleWorkspace {
     menu.add(new Item(string(R.string.braille_workspace_time_battery), this::showTimeAndBattery));
     menu.add(new Item(string(R.string.braille_workspace_timer), () -> showTimers(0)));
     menu.add(new Item(string(R.string.braille_workspace_screen_items), this::showScreenItems));
+    menu.add(new Item(string(R.string.braille_workspace_live_caption), this::showCaptions));
     menu.add(new Item(string(R.string.braille_workspace_apps), this::showApps));
     menu.add(new Item(string(R.string.braille_workspace_close), this::close));
     showList(menu, selected, this::close);
@@ -491,7 +503,8 @@ final class BrailleWorkspace {
   private static final int MENU_TIME_AND_BATTERY = 5;
   private static final int MENU_TIMER = 6;
   private static final int MENU_SCREEN_ITEMS = 7;
-  private static final int MENU_APPS = 8;
+  private static final int MENU_LIVE_CAPTION = 8;
+  private static final int MENU_APPS = 9;
 
   // The timer and the stopwatch, which go on while the workspace is closed.
   private final Handler timerHandler = new Handler(Looper.getMainLooper());
@@ -535,7 +548,7 @@ final class BrailleWorkspace {
 
   /** Shows the time of the timer and stopwatch again, while their list shows, without speech. */
   private void tickTimers() {
-    if (!active || timerItems == null || items != timerItems || prompt != null
+    if (!active || captions || timerItems == null || items != timerItems || prompt != null
         || (field != null && !listOverField)) {
       timerItems = null;
       return;
@@ -730,7 +743,10 @@ final class BrailleWorkspace {
 
   /** Shows what the workspace showed, after the display's cells were set up again. */
   void showAgain() {
-    if (prompt != null) {
+    if (captions) {
+      captionsShown = null;
+      showCaptionText();
+    } else if (prompt != null) {
       showFind();
     } else if (field != null && !listOverField) {
       showField();
@@ -942,6 +958,94 @@ final class BrailleWorkspace {
     close();
     if (!host.focusScreenItem(node)) {
       host.commandFailed();
+    }
+  }
+
+  // Live Caption.
+
+  /** The package of Live Caption, which shows captions of media in a window of its own. */
+  static final String LIVE_CAPTION_PACKAGE = "com.google.android.as";
+
+  /** How long changes of the captions are gathered before the display shows them. */
+  private static final long CAPTIONS_DELAY_MS = 150;
+
+  /** Whether the display shows Live Caption's captions. */
+  private boolean captions;
+
+  /** The captions shown, so that the same text isn't shown again. */
+  @Nullable private String captionsShown;
+
+  /** Whether the display shows the captions again soon. */
+  private boolean captionsUpdatePending;
+
+  private final Runnable captionsUpdate = this::updateCaptions;
+
+  private void updateCaptions() {
+    captionsUpdatePending = false;
+    showCaptionText();
+  }
+
+  private void showCaptions() {
+    captions = true;
+    captionsShown = null;
+    host.speak(string(R.string.braille_workspace_live_caption));
+    showCaptionText();
+  }
+
+  private void showCaptionText() {
+    if (!captions) {
+      return;
+    }
+    CharSequence text = host.liveCaptionText();
+    String shown =
+        text == null || text.toString().trim().isEmpty()
+            ? string(R.string.braille_workspace_no_captions)
+            : host.endThatFits(text.toString().trim()).toString();
+    if (!shown.equals(captionsShown)) {
+      captionsShown = shown;
+      host.showText(shown);
+    }
+  }
+
+  private void stopCaptions() {
+    captions = false;
+    captionsShown = null;
+    captionsUpdatePending = false;
+    timerHandler.removeCallbacks(captionsUpdate);
+  }
+
+  /** An accessibility event while the workspace is open: Live Caption's captions may change. */
+  void onAccessibilityEvent(AccessibilityEvent event) {
+    if (!captions || !LIVE_CAPTION_PACKAGE.contentEquals(nullToEmpty(event.getPackageName()))) {
+      return;
+    }
+    if (!captionsUpdatePending) {
+      captionsUpdatePending = true;
+      timerHandler.postDelayed(captionsUpdate, CAPTIONS_DELAY_MS);
+    }
+  }
+
+  private static CharSequence nullToEmpty(@Nullable CharSequence text) {
+    return text == null ? "" : text;
+  }
+
+  private void onCaptionsInput(BrailleInputEvent event) {
+    switch (event.getCommand()) {
+      case CMD_GLOBAL_BACK, CMD_KEY_DEL, CMD_KEY_DEL_SEPARATE_KEY -> {
+        stopCaptions();
+        showMenu(MENU_LIVE_CAPTION);
+      }
+      case CMD_NAV_PAN_UP, CMD_NAV_PAN_UP_SEPARATE_KEY -> {
+        if (!host.panUp()) {
+          host.commandFailed();
+        }
+      }
+      case CMD_NAV_PAN_DOWN, CMD_NAV_PAN_DOWN_SEPARATE_KEY -> {
+        if (!host.panDown()) {
+          host.commandFailed();
+        }
+      }
+      default -> host.commandFailed();
     }
   }
 
