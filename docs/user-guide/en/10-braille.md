@@ -369,6 +369,7 @@ In **Braille** > **Braille display**, the **Languages and commands** group has:
 - **Preferred braille grade**: **Contracted braille** or **Uncontracted braille**.
 - **Math braille code**: **Nemeth** or **UEB technical**, for equations and LaTeX on the display. **Nemeth** by default when the device language is English (United States), else **UEB technical**. See [](#reading-math). To move through an equation with the keys of the display, see [](#reading-math-explore).
 - **Show LaTeX as math**: shows LaTeX in items that aren't text fields as math braille, Nemeth between the opening and closing Nemeth Code indicators. On by default; off shows the LaTeX characters.
+- **Show styled letters as plain letters**: shows letters and digits styled with Unicode characters, such as mathematical bold, italic, script or double-struck letters (𝐁, 𝑥, ℝ), fullwidth letters, circled letters and ligatures such as ﬁ, as the plain letters. Braille tables have no cells for these characters. On by default. Text fields show their text as it is.
 - **Braille display commands**: the keys of each command. See [](#braille-displays-keys).
 - **Braille elements**: the abbreviations that the display shows for elements on the screen, such as "btn" for a button or "lnk" for a link.
 - **Practice braille display commands**: with a display connected, press a key to hear its command.

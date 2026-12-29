@@ -1306,6 +1306,14 @@ public class BrailleUserPreferences {
             context.getResources().getBoolean(R.bool.pref_bd_latex_as_math_default));
   }
 
+  /** Reads whether styled letters, such as mathematical bold letters, show as plain letters. */
+  public static boolean readPlainStyledLetters(Context context) {
+    return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .getBoolean(
+            context.getString(R.string.pref_bd_plain_styled_letters_key),
+            context.getResources().getBoolean(R.bool.pref_bd_plain_styled_letters_default));
+  }
+
   public static boolean readCursorOnNonEditable(Context context) {
     return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
         .getBoolean(

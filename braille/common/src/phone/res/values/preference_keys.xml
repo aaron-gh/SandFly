@@ -68,6 +68,8 @@
   <string name="pref_bd_math_code_key" translatable="false">pref_bd_math_code</string>
   <string name="pref_bd_latex_as_math_key" translatable="false">pref_bd_latex_as_math</string>
   <bool name="pref_bd_latex_as_math_default">true</bool>
+  <string name="pref_bd_plain_styled_letters_key" translatable="false">pref_bd_plain_styled_letters</string>
+  <bool name="pref_bd_plain_styled_letters_default">true</bool>
   <string name="pref_bd_math_code_nemeth" translatable="false">nemeth</string>
   <string name="pref_bd_math_code_ueb" translatable="false">ueb</string>
   <!-- Nemeth for the United States, where it is the math code taught with UEB; UEB elsewhere. -->

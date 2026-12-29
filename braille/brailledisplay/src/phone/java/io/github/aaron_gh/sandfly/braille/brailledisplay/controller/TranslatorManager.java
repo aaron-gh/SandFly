@@ -24,6 +24,7 @@ import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
 import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
 import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code;
 import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
+import io.github.aaron_gh.sandfly.braille.translate.PlainLettersTranslator;
 import io.github.aaron_gh.sandfly.braille.translate.SplitTranslator;
 import io.github.aaron_gh.sandfly.braille.translate.TranslatorFactory;
 import com.google.common.base.Preconditions;
@@ -135,6 +136,8 @@ public class TranslatorManager implements SharedPreferences.OnSharedPreferenceCh
       }
     } else if (context.getString(R.string.pref_brailleime_translator_code).equals(key)) {
       updateInputTranslator();
+    } else if (context.getString(R.string.pref_bd_plain_styled_letters_key).equals(key)) {
+      updateOutputTranslators();
     } else if (context.getString(R.string.pref_braille_contracted_mode).equals(key)) {
       updateOutputTranslators();
       updateInputTranslator();
@@ -155,6 +158,9 @@ public class TranslatorManager implements SharedPreferences.OnSharedPreferenceCh
             code.name(),
             contracted,
             secondaryCode == null ? null : secondaryCode.name());
+    if (BrailleUserPreferences.readPlainStyledLetters(context)) {
+      newTranslator = new PlainLettersTranslator(newTranslator);
+    }
     boolean changed = !newTranslator.equals(outputTranslator);
     outputTranslator = newTranslator;
     if (changed) {
