@@ -50,6 +50,7 @@ import io.github.aaron_gh.sandfly.utils.output.SpeechHistory;
 import java.io.File;
 import java.io.IOException;
 import java.text.Collator;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -71,6 +72,14 @@ final class BrailleWorkspace {
 
   private static final int FIND_NEXT = 0x12; // dots 2 5
   private static final int FIND_PREVIOUS = 0x21; // dots 1 6
+
+  /** Space chords that undo and redo in a note, in place of their commands on the screen. */
+  private static final int UNDO = 0x35; // dots 1 3 5 6
+
+  private static final int REDO = 0x2E; // dots 2 3 4 6
+
+  /** Most steps that can be undone. */
+  private static final int MAX_UNDO = 100;
 
   /** What the braille workspace needs from the braille display controller. */
   interface Host {
@@ -105,9 +114,17 @@ final class BrailleWorkspace {
   /** An item of a list, and what choosing it does, if anything. */
   private record Item(String text, @Nullable Runnable choose) {}
 
+  /** A state of a text, to undo or redo to. */
+  private record State(String text, int cursor) {}
+
   /** A text being edited: a note, the calculator, or the text to find. */
   private final class Field {
     final Editable text;
+    final ArrayDeque<State> undo = new ArrayDeque<>();
+    final ArrayDeque<State> redo = new ArrayDeque<>();
+
+    /** Whether the next typing starts a new step to undo: after anything but typing in a word. */
+    boolean newStep = true;
     final EditableInputConnection inputConnection;
     final ImeConnection imeConnection;
     final EditBuffer editBuffer;
@@ -135,6 +152,37 @@ final class BrailleWorkspace {
 
     int cursor() {
       return inputConnection.selectionEnd();
+    }
+
+    /**
+     * Remembers the text before a change, as a step to undo. Typing within a word is one step; a
+     * space, a deletion or a new line ends it.
+     */
+    void remember(boolean typing) {
+      if (!typing || newStep) {
+        undo.push(new State(text.toString(), cursor()));
+        if (undo.size() > MAX_UNDO) {
+          undo.removeLast();
+        }
+        redo.clear();
+      }
+      newStep = !typing;
+    }
+
+    /** Moves the text back to the step before, or on to the step after, if there is one. */
+    boolean undoOrRedo(boolean isUndo) {
+      commit();
+      ArrayDeque<State> from = isUndo ? undo : redo;
+      ArrayDeque<State> to = isUndo ? redo : undo;
+      State state = from.poll();
+      if (state == null) {
+        return false;
+      }
+      to.push(new State(text.toString(), cursor()));
+      text.replace(0, text.length(), state.text());
+      Selection.setSelection(text, Math.min(state.cursor(), text.length()));
+      newStep = true;
+      return true;
     }
 
     void commit() {
@@ -475,6 +523,16 @@ final class BrailleWorkspace {
         && (raw.getArgument() & DOTS_WITH_BACKSPACE) == 0;
   }
 
+  /** The dots of a Space chord, whatever it runs, or 0. */
+  private static int spaceChordDots(BrailleInputEvent raw) {
+    if (raw.getCommand() != CMD_BRAILLE_KEY
+        || (raw.getArgument() & DOTS_WITH_SPACE) == 0
+        || (raw.getArgument() & DOTS_WITH_BACKSPACE) != 0) {
+      return 0;
+    }
+    return raw.getArgument() & 0xFF;
+  }
+
   /** The dots of a Space chord that runs no command, or 0. */
   private static int unassignedSpaceChord(BrailleInputEvent raw, BrailleInputEvent event) {
     if (event.getCommand() != CMD_BRAILLE_KEY
@@ -548,18 +606,33 @@ final class BrailleWorkspace {
   private void onFieldInput(BrailleInputEvent raw, BrailleInputEvent event) {
     int dots = typedDots(raw);
     if (dots == 0x80) {
+      field.remember(/* typing= */ false);
       enter();
       showField();
       return;
     }
     if (dots != 0) {
+      field.remember(/* typing= */ dots != 0x40);
       field.type(dots);
       showField();
       return;
     }
     if (isSpace(raw)) {
+      field.remember(/* typing= */ true);
       field.editBuffer.appendSpace(field.imeConnection);
+      // The next word is a step of its own.
+      field.newStep = true;
       showField();
+      return;
+    }
+    int spaceChord = spaceChordDots(raw);
+    if (!calculator && (spaceChord == UNDO || spaceChord == REDO)) {
+      if (field.undoOrRedo(spaceChord == UNDO)) {
+        host.speak(string(spaceChord == UNDO ? R.string.braille_workspace_undo : R.string.braille_workspace_redo));
+        showField();
+      } else {
+        host.commandFailed();
+      }
       return;
     }
     int chord = unassignedSpaceChord(raw, event);
@@ -579,10 +652,18 @@ final class BrailleWorkspace {
     ImeConnection imeConnection = field.imeConnection;
     Editable text = field.text;
     switch (event.getCommand()) {
-      case CMD_KEY_DEL, CMD_KEY_DEL_SEPARATE_KEY ->
-          editBuffer.deleteCharacterBackward(imeConnection);
-      case CMD_DEL_WORD -> editBuffer.deleteWord(imeConnection);
-      case CMD_KEY_ENTER, CMD_KEY_ENTER_SEPARATE_KEY, CMD_ACTIVATE_CURRENT -> enter();
+      case CMD_KEY_DEL, CMD_KEY_DEL_SEPARATE_KEY -> {
+        field.remember(/* typing= */ false);
+        editBuffer.deleteCharacterBackward(imeConnection);
+      }
+      case CMD_DEL_WORD -> {
+        field.remember(/* typing= */ false);
+        editBuffer.deleteWord(imeConnection);
+      }
+      case CMD_KEY_ENTER, CMD_KEY_ENTER_SEPARATE_KEY, CMD_ACTIVATE_CURRENT -> {
+        field.remember(/* typing= */ false);
+        enter();
+      }
       case CMD_TRANSLATE_NOW -> field.commit();
       case CMD_NAV_CHARACTER_NEXT -> {
         if (!editBuffer.moveCursorForward(imeConnection)) {
@@ -614,7 +695,10 @@ final class BrailleWorkspace {
       }
       case CMD_ROUTE -> route(event.getArgument());
       case CMD_SELECTION_COPY -> copy();
-      case CMD_SELECTION_PASTE -> paste();
+      case CMD_SELECTION_PASTE -> {
+        field.remember(/* typing= */ false);
+        paste();
+      }
       case CMD_GLOBAL_BACK -> {
         saveField();
         field = null;
@@ -631,6 +715,7 @@ final class BrailleWorkspace {
 
   private void moveTo(int position) {
     field.commit();
+    field.newStep = true;
     if (position < 0) {
       host.commandFailed();
       return;
