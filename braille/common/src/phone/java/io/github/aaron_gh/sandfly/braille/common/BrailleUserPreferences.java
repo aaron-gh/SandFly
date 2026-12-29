@@ -1326,6 +1326,14 @@ public class BrailleUserPreferences {
         : dots;
   }
 
+  /** Reads whether a braille display keeps words whole when it moves to the next line. */
+  public static boolean readWordWrap(Context context) {
+    return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .getBoolean(
+            context.getString(R.string.pref_bd_word_wrap_key),
+            context.getResources().getBoolean(R.bool.pref_bd_word_wrap_default));
+  }
+
   public static boolean readCursorOnNonEditable(Context context) {
     return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
         .getBoolean(

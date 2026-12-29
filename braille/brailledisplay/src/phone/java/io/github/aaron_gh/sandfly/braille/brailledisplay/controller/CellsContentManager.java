@@ -37,6 +37,7 @@ import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.DisplayInfo.
 import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.TranslatorManager.OutputCodeChangedListener;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.wrapping.EditorWordWrapStrategy;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.wrapping.RowWrapper;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.wrapping.SimpleWrapStrategy;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.wrapping.WordWrapStrategy;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.wrapping.WrapStrategy;
 import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
@@ -170,7 +171,7 @@ public class CellsContentManager implements CellsContentConsumer {
     this.pageMode = pageMode && this.rowsAfterLine > 0;
     this.steadyCursor = steadyCursor;
     rowItems = new FollowingItem[this.rowsAfterLine];
-    preferredWrapStrategy = new WordWrapStrategy(numTextCells);
+    preferredWrapStrategy = readingWrapStrategy(numTextCells);
     editingWrapStrategy = new EditorWordWrapStrategy(numTextCells);
     commonDisplayInfoWrapper =
         new DisplayInfoWrapper(
@@ -190,6 +191,13 @@ public class CellsContentManager implements CellsContentConsumer {
     translatorManager.addOnOutputTablesChangedListener(outputCodeChangedListener);
     BrailleUserPreferences.getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
         .registerOnSharedPreferenceChangeListener(onSharedPreferenceChangeListener);
+  }
+
+  /** The wrap strategy outside text fields, with whole words or a filled line. */
+  private WrapStrategy readingWrapStrategy(int numTextCells) {
+    return BrailleUserPreferences.readWordWrap(context)
+        ? new WordWrapStrategy(numTextCells)
+        : new SimpleWrapStrategy(numTextCells);
   }
 
   public void shutdown() {
@@ -734,7 +742,13 @@ public class CellsContentManager implements CellsContentConsumer {
       new OnSharedPreferenceChangeListener() {
         @Override
         public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
-          if (context.getString(R.string.pref_bd_blinking_interval_key).equals(key)
+          if (context.getString(R.string.pref_bd_word_wrap_key).equals(key)
+              || context.getString(R.string.pref_bd_cursor_dots_key).equals(key)) {
+            preferredWrapStrategy = readingWrapStrategy(lineCells);
+            commonDisplayInfoWrapper.retranslate();
+            refresh();
+            cellOnDisplayContentChanged();
+          } else if (context.getString(R.string.pref_bd_blinking_interval_key).equals(key)
               || context.getString(R.string.pref_bd_following_items_key).equals(key)) {
             refresh();
           } else if (context.getString(R.string.pref_bd_caption_key).equals(key)) {
