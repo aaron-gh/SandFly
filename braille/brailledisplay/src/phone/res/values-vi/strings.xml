@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Để dùng chế độ duyệt web, bạn cần chuyển từ sơ đồ bàn phím mặc định sang sơ đồ bàn phím nâng cao. Thay đổi này sẽ cập nhật một số lệnh trên màn hình chữ nổi</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Cài đặt</string>
   <string name="bd_command_change_dialog_title">Một số lệnh đã được cập nhật</string>
-  <string name="bd_command_change_dialog_message">Các lệnh sau đây trên màn hình chữ nổi đã được cập nhật trong phiên bản SandFly này:\n\n• Mục trước: Nhấn các dấu chấm 1, 7\n\n• Mục tiếp theo: Nhấn các dấu chấm 4, 8\n\n• Chế độ điều khiển chức năng đọc trước đó: Nhấn các dấu chấm 2, 3, 7, 8\n\n• Chế độ điều khiển chức năng đọc tiếp theo: Nhấn các dấu chấm 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">Chữ nổi rút gọn</string>
   <string name="bd_preference_braille_uncontracted">Chữ nổi không rút gọn</string>
   <string name="bd_braille_grade_tips">Để chuyển đổi nhanh giữa chế độ rút gọn và không rút gọn bằng màn hình chữ nổi, hãy nhấn dấu cách và các dấu chấm 1, 2, 4, 5.\n\nLệnh này hoạt động nếu bạn đang dùng ngôn ngữ có cả hai cấp chữ nổi.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Hiện thông báo trên thiết bị</string>
   <string name="bd_preference_popup_announcement_summary">Hiện thông báo trên thiết bị (chẳng hạn như thông báo của ứng dụng và cuộc gọi đến) trên màn hình chữ nổi</string>
   <string name="bd_preference_popup_announcement_history_title">Lưu thông báo trên thiết bị</string>
-  <string name="bd_preference_popup_announcement_history_summary">Nhấn phím cách và các dấu chấm 1, 3, 4, 5, 7, 8 để xem danh sách các cuộc gọi gần đây, thông báo của ứng dụng và nhiều thông tin khác</string>
+  <string name="bd_preference_popup_announcement_history_summary">Nhấn phím cách và các dấu chấm 1, 3, 4, 5, 6 để xem danh sách các cuộc gọi gần đây, thông báo của ứng dụng và nhiều thông tin khác</string>
   <string name="bd_preference_caption_title">Hiện phụ đề trên màn hình chữ nổi</string>
   <string name="bd_preference_caption_summary">Đối với video và nội dung nghe nhìn khác</string>
   <string name="bd_bt_connection_with_device_failed_message">Không kết nối được với %s. Hãy thử lại.</string>
@@ -303,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Nội dung</string>
   <string name="bd_cmd_subcategory_title_headings">Tiêu đề</string>
   <string name="bd_cmd_subcategory_title_controls">Các chế độ kiểm soát</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Bạn có thể di chuyển nhanh giữa các trang web bằng cách dùng lệnh để vào chế độ duyệt web rồi nhập các phím tắt chữ cái/số sau đây\n\nBạn cũng có thể dùng các phím tắt này mà không vào chế độ duyệt web nhưng cần thêm dấu chấm 8 vào lệnh \"tiếp theo\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Bạn có thể di chuyển nhanh giữa các trang web bằng cách dùng lệnh để vào chế độ duyệt web rồi nhập các phím tắt chữ cái/số sau đây</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Thao tác trên bảng</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Tắt chế độ cài đặt màn hình chữ nổi?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Bạn có thể bật lại màn hình chữ nổi bất cứ lúc nào trong phần cài đặt SandFly</string>

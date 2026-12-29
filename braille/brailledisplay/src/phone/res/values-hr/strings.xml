@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Da biste upotrebljavali pregledavanje, trebate se prebaciti sa zadane konfiguracije prečaca na poboljšanu konfiguraciju prečaca. Ova će promjena ažurirati neke od vaših naredbi za brajev redak</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Postavke</string>
   <string name="bd_command_change_dialog_title">Neke su naredbe ažurirane</string>
-  <string name="bd_command_change_dialog_message">Sljedeće naredbe za brajev redak ažurirane su u ovoj verziji SandFlya:\n\n• Prethodna stavka: pritisnite točke 1 i 7\n\n• Sljedeća stavka: pritisnite točke 4 i 8\n\n• Prethodna kontrola za čitanje: pritisnite točke 2, 3, 7 i 8\n\n• Sljedeća kontrola za čitanje: pritisnite točke 5, 6, 7 i 8</string>
   <string name="bd_preference_braille_contracted">Kratkopis</string>
   <string name="bd_preference_braille_uncontracted">Puno pismo</string>
   <string name="bd_braille_grade_tips">Za brzo prebacivanje sa stenobrajice na puno brajevo pismo i obratno, pritisnite razmaknicu i točke 1, 2, 4 i 5.\n\nTa naredba funkcionira ako upotrebljavate jezik s oba stupnja brajice.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Prikaži poruke uređaja</string>
   <string name="bd_preference_popup_announcement_summary">Prikaži poruke uređaja na brajevom retku, kao što su obavijesti aplikacija i dolazni pozivi</string>
   <string name="bd_preference_popup_announcement_history_title">Spremaj poruke uređaja</string>
-  <string name="bd_preference_popup_announcement_history_summary">Pritisnite razmaknicu i točke 1, 3, 4, 5, 7 i 8 za prikaz popisa nedavnih poziva, obavijesti aplikacija itd.</string>
+  <string name="bd_preference_popup_announcement_history_summary">Pritisnite razmaknicu i točke 1, 3, 4, 5 i 6 za prikaz popisa nedavnih poziva, obavijesti aplikacija itd.</string>
   <string name="bd_preference_caption_title">Prikaži titlove na brajevom retku</string>
   <string name="bd_preference_caption_summary">Za videozapise i druge medije</string>
   <string name="bd_bt_connection_with_device_failed_message">Povezivanje s uređajem %s nije uspjelo. Pokušajte ponovo.</string>
@@ -305,7 +304,7 @@
   <string name="bd_cmd_subcategory_title_content">Sadržaj</string>
   <string name="bd_cmd_subcategory_title_headings">Naslovi</string>
   <string name="bd_cmd_subcategory_title_controls">Kontrole</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Možete se brzo kretati web-stranicama pomoću naredbe za ulazak u način pregledavanja, a zatim upisivanjem sljedećih prečaca sa slovima ili brojevima\n\nTi se prečaci mogu upotrebljavati i bez ulaska u način pregledavanja, ali naredbama Sljedeće trebate dodati točku 8</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Možete se brzo kretati web-stranicama pomoću naredbe za ulazak u način pregledavanja, a zatim upisivanjem sljedećih prečaca sa slovima ili brojevima</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Navigacija tablicom</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Želite li isključiti postavku brajevog retka?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Uvijek ga možete ponovo uključiti u postavkama SandFlya.</string>

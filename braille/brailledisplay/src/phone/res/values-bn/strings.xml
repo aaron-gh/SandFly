@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">ব্রাউজ মোড ব্যবহার করতে, আপনাকে ডিফল্ট কী-ম্যাপ থেকে উন্নত কী-ম্যাপে পাল্টে নিতে হবে। এই পরিবর্তনের ফলে আপনার ব্রেইল ডিসপ্লের কিছু কমান্ড আপডেট হয়ে যাবে</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">সেটিংস</string>
   <string name="bd_command_change_dialog_title">কিছু কমান্ড আপডেট করা হয়েছে</string>
-  <string name="bd_command_change_dialog_message">এই SandFly সংস্করণে ব্রেইল ডিসপ্লের কমান্ডগুলো আপডেট করা হয়েছে:\n\n• আগের আইটেম: ১, ৭ নম্বর ডট চাপুন\n\n• পরের আইটেম: ৪, ৮ নম্বর ডট চাপুন\n\n• আগের রিডিং কন্ট্রোল: ২, ৩, ৭, ৮ নম্বর ডট চাপুন\n\n• পরবর্তী রিডিং কন্ট্রোল: ৫, ৬, ৭, ৮ নম্বর ডট চাপুন</string>
   <string name="bd_preference_braille_contracted">কনট্র্যাক্টেড ব্রেইল</string>
   <string name="bd_preference_braille_uncontracted">আনকনট্র্যাক্টেড ব্রেইল</string>
   <string name="bd_braille_grade_tips">ব্রেইল ডিসপ্লে ব্যবহার করে কনট্র্যাক্টেড এবং আনকন্ট্র্যাক্টেড বিকল্পের মধ্যে অদলবদল করতে প্রেস করুন স্পেস এবং ডট ১, ২, ৪ এবং ৫।\n\nআপনি উভয় ব্রেইল গ্রেডের ভাষা ব্যবহার করলে এই কমান্ড কাজ করে।</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">ডিভাইসের মেসেজ দেখুন</string>
   <string name="bd_preference_popup_announcement_summary">ব্রেইল ডিসপ্লেতে অ্যাপ সম্পর্কিত বিজ্ঞপ্তি ও ইনকামিং কলের মতো ডিভাইসের মেসেজ দেখুন</string>
   <string name="bd_preference_popup_announcement_history_title">ডিভাইসের মেসেজ সেভ করুন</string>
-  <string name="bd_preference_popup_announcement_history_summary">সাম্প্রতিক কলের তালিকা, অ্যাপ সম্পর্কিত বিজ্ঞপ্তি আরও অনেক কিছু পেতে স্পেস ও ১, ৩, ৪, ৫, ৭, ৮ ডট প্রেস করুন</string>
+  <string name="bd_preference_popup_announcement_history_summary">সাম্প্রতিক কলের তালিকা, অ্যাপ সম্পর্কিত বিজ্ঞপ্তি আরও অনেক কিছু পেতে স্পেস ও ১, ৩, ৪, ৫, ৬ ডট প্রেস করুন</string>
   <string name="bd_preference_caption_title">ব্রেইল ডিসপ্লেতে ক্যাপশন দেখুন</string>
   <string name="bd_preference_caption_summary">ভিডিও অন্যান্য মিডিয়া</string>
   <string name="bd_bt_connection_with_device_failed_message">%s-এ কানেক্ট করা যাচ্ছে না। আবার চেষ্টা করুন।</string>
@@ -303,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">কন্টেন্ট</string>
   <string name="bd_cmd_subcategory_title_headings">শিরোনাম</string>
   <string name="bd_cmd_subcategory_title_controls">কন্ট্রোল</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">আপনি দ্রুত ওয়েব পেজ নেভিগেট করতে পারবেন। এরজন্য ব্রাউজ মোডে যাওয়ার কমান্ড ব্যবহার করুন। তারপরে নিম্নলিখিত অক্ষর বা নম্বরের শর্টকাট টাইপ করুন\n\nএইসব শর্টকাট ব্রাউজ মোডে প্রবেশ না করেও ব্যবহার করা যেতে পারে, তবে আপনাকে \"পরবর্তী\" কমান্ডে ডট ৮ যোগ করতে হবে</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">আপনি দ্রুত ওয়েব পেজ নেভিগেট করতে পারবেন। এরজন্য ব্রাউজ মোডে যাওয়ার কমান্ড ব্যবহার করুন। তারপরে নিম্নলিখিত অক্ষর বা নম্বরের শর্টকাট টাইপ করুন</string>
   <string name="bd_cmd_subcategory_title_web_navigation">টেবিল নেভিগেশন</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">ব্রেইল ডিসপ্লে সেটিং বন্ধ করতে চান?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">SandFly সেটিংসে যেকোনো সময় এটি আবার চালু করতে পারেন</string>

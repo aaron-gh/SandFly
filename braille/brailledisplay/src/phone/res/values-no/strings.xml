@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">For å bruke surfemodus må du bytte fra standard tastaturoppsett til det utvidede tastaturoppsettet. Denne endringen oppdaterer noen av kommandoene for leselisten</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Innstillinger</string>
   <string name="bd_command_change_dialog_title">Noen kommandoer er oppdatert</string>
-  <string name="bd_command_change_dialog_message">Disse leselistkommandoene er oppdatert i denne SandFly-versjonen:\n\n• Forrige element: Trykk på punktene 1 og 7\n\n• Neste element: Trykk på punktene 4 og 8\n\n• Forrige lesekontroll: Trykk på punktene 2, 3, 7 og 8\n\n• Neste lesekontroll: Trykk på punktene 5, 6, 7 og 8</string>
   <string name="bd_preference_braille_contracted">Forkortet punktskrift</string>
   <string name="bd_preference_braille_uncontracted">Uforkortet punktskrift</string>
   <string name="bd_braille_grade_tips">For å bytte raskt mellom forkortet og uforkortet ved hjelp av en leselist, trykk på mellomrom og punkt 1, 2, 4 og 5.\n\nDenne kommandoen fungerer hvis du bruker et språk med begge punktskriftgradene.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Vis enhetsmeldinger</string>
   <string name="bd_preference_popup_announcement_summary">Vis enhetsmeldinger, for eksempel appvarsler og innkommende anrop, på leselisten</string>
   <string name="bd_preference_popup_announcement_history_title">Lagre enhetsmeldinger</string>
-  <string name="bd_preference_popup_announcement_history_summary">Trykk på mellomrom og punkt 1, 3, 4, 5, 7 og 8 for å få en liste over nylige anrop, appvarsler med mer</string>
+  <string name="bd_preference_popup_announcement_history_summary">Trykk på mellomrom og punkt 1, 3, 4, 5 og 6 for å få en liste over nylige anrop, appvarsler med mer</string>
   <string name="bd_preference_caption_title">Vis teksting på leselisten</string>
   <string name="bd_preference_caption_summary">For videoer og annet medieinnhold</string>
   <string name="bd_bt_connection_with_device_failed_message">Kan ikke koble til %s. Prøv på nytt.</string>
@@ -303,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Innhold</string>
   <string name="bd_cmd_subcategory_title_headings">Overskrifter</string>
   <string name="bd_cmd_subcategory_title_controls">Kontroller</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Du kan navigere raskt på nettsider med kommandoen for å gå til surfemodus og deretter skrive inn følgende bokstav- eller tallsnarveier\n\nDisse snarveiene kan også brukes uten å gå til surfemodus, men du må legge til punkt 8 i «neste»-kommandoene</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Du kan navigere raskt på nettsider med kommandoen for å gå til surfemodus og deretter skrive inn følgende bokstav- eller tallsnarveier</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Tabellnavigering</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Vil du slå av innstillingen for leselisten?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Du kan når som helst slå den på igjen i SandFly-innstillingene</string>

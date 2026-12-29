@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Arakatze modua erabiltzeko, teklen mapa lehenetsitik teklen mapa hobetura aldatu beharko zara. Braille-pantailetarako agindu batzuk eguneratuko dira aldaketa honen ondorioz.</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Ezarpenak</string>
   <string name="bd_command_change_dialog_title">Agindu batzuk eguneratu dira</string>
-  <string name="bd_command_change_dialog_message">Braille-pantailetarako agindu hauek eguneratu dira SandFly-en bertsio honetan:\n\n• Aurreko elementua: sakatu 1. eta 7. puntuak.\n\n• Hurrengo elementua: sakatu 4. eta 8. puntuak.\n\n• Irakurketa kontrolatzeko aurreko aukera: sakatu 2., 3., 7. eta 8. puntuak.\n\n• Irakurketa kontrolatzeko hurrengo aukera: sakatu 5., 6., 7. eta 8. puntuak.</string>
   <string name="bd_preference_braille_contracted">Braille laburtua</string>
   <string name="bd_preference_braille_uncontracted">Oinarrizko braillea</string>
   <string name="bd_braille_grade_tips">Braille laburtutik laburtu gabeko braillera (eta alderantziz) aldatzeko braille-pantaila bat erabilita, sakatu zuriune-tekla eta 1, 2, 4 eta 5 puntuak.\n\nBi braille-mailekin funtzionatzen duen hizkuntza bat badarabilzu funtzionatzen du agindu horrek.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Erakutsi gailuko mezuak</string>
   <string name="bd_preference_popup_announcement_summary">Erakutsi gailuko mezuak (adibidez, aplikazioen jakinarazpenak eta sarrerako deiak) braille-pantailan</string>
   <string name="bd_preference_popup_announcement_history_title">Gorde gailuko mezuak</string>
-  <string name="bd_preference_popup_announcement_history_summary">Sakatu zuriune-barra eta 1, 3, 4, 5, 7 eta 8 puntuak azkenaldiko deien, aplikazioen jakinarazpenen eta abarren zerrenda bat lortzeko</string>
+  <string name="bd_preference_popup_announcement_history_summary">Sakatu zuriune-barra eta 1, 3, 4, 5 eta 6 puntuak azkenaldiko deien, aplikazioen jakinarazpenen eta abarren zerrenda bat lortzeko</string>
   <string name="bd_preference_caption_title">Erakutsi azpitituluak braille-pantailan</string>
   <string name="bd_preference_caption_summary">Bideoetarako eta beste multimedia-edukietarako</string>
   <string name="bd_bt_connection_with_device_failed_message">Ezin da konektatu %s gailura. Saiatu berriro.</string>
@@ -303,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Edukia</string>
   <string name="bd_cmd_subcategory_title_headings">Goiburuak</string>
   <string name="bd_cmd_subcategory_title_controls">Kontrolatzeko aukerak</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Bizkor nabiga dezakezu web-orrietan: erabili arakatze moduan sartzeko agindua eta idatzi letra edo zenbaki bidezko lasterbide hauek.\n\nArakatze moduan sartu gabe ere erabil ditzakezu lasterbideok, baina 8 puntua gehitu beharko duzu hurrengo aginduetan.</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Bizkor nabiga dezakezu web-orrietan: erabili arakatze moduan sartzeko agindua eta idatzi letra edo zenbaki bidezko lasterbide hauek.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Taula-nabigazioa</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Braille-pantailaren ezarpena desaktibatu nahi duzu?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Berriro aktibatzeko, joan SandFly-en ezarpenetara</string>

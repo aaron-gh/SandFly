@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Untuk menggunakan mode penjelajahan, Anda harus beralih dari peta tombol default ke peta tombol yang ditingkatkan. Perubahan ini akan memperbarui beberapa perintah penampil braille Anda</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Setelan</string>
   <string name="bd_command_change_dialog_title">Beberapa perintah telah diperbarui</string>
-  <string name="bd_command_change_dialog_message">Perintah penampil braille ini telah diperbarui dalam versi SandFly ini:\n\n• Item sebelumnya: Tekan titik 1, 7\n\n• Item berikutnya: Tekan titik 4, 8\n\n• Kontrol pembacaan sebelumnya: Tekan titik 2, 3, 7, 8\n\n• Kontrol pembacaan berikutnya: Tekan titik 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">Braille singkat</string>
   <string name="bd_preference_braille_uncontracted">Braille tidak singkat</string>
   <string name="bd_braille_grade_tips">Untuk beralih dengan cepat antara braille singkat dan tidak singkat menggunakan penampil braille, tekan spasi dan titik 1, 2, 4, dan 5.\n\nPerintah ini berfungsi jika Anda menggunakan bahasa dengan kedua tingkat braille.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Tampilkan pesan perangkat</string>
   <string name="bd_preference_popup_announcement_summary">Tampilkan pesan perangkat, seperti notifikasi aplikasi dan panggilan masuk, di penampil braille</string>
   <string name="bd_preference_popup_announcement_history_title">Simpan pesan perangkat</string>
-  <string name="bd_preference_popup_announcement_history_summary">Tekan spasi dan titik 1, 3, 4, 5, 7, 8 untuk mendapatkan daftar panggilan terbaru, notifikasi aplikasi, dan lainnya</string>
+  <string name="bd_preference_popup_announcement_history_summary">Tekan spasi dan titik 1, 3, 4, 5, 6 untuk mendapatkan daftar panggilan terbaru, notifikasi aplikasi, dan lainnya</string>
   <string name="bd_preference_caption_title">Tampilkan subtitel pada penampil braille</string>
   <string name="bd_preference_caption_summary">Untuk video dan media lainnya</string>
   <string name="bd_bt_connection_with_device_failed_message">Tidak dapat terhubung ke %s. Coba lagi.</string>
@@ -303,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Konten</string>
   <string name="bd_cmd_subcategory_title_headings">Judul</string>
   <string name="bd_cmd_subcategory_title_controls">Kontrol</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Jelajahi halaman web dengan cepat: masuk ke mode penjelajahan, lalu ketik pintasan huruf atau angka berikut\n\nPintasan ini juga berfungsi di luar mode penjelajahan, tetapi tambahkan titik 8 ke perintah \"berikutnya\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Jelajahi halaman web dengan cepat: masuk ke mode penjelajahan, lalu ketik pintasan huruf atau angka berikut</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Navigasi tabel</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Nonaktifkan setelan penampil braille?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Anda dapat mengaktifkannya lagi kapan saja di setelan SandFly</string>

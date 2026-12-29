@@ -202,6 +202,40 @@ findMappedKeyEntry (const KeyContext *ctx, const KeyValue *keyValue) {
                  sizeof(*ctx->mappedKeys.table), searchMappedKeyEntry);
 }
 
+#ifdef __ANDROID__
+/* SandFly: whether the keys are braille keyboard keys (dots, Space, Backspace) with at least one
+ * dot. The key table doesn't bind such combinations: they reach SandFly as dots, and SandFly gives
+ * them their commands. */
+int
+isBrailleKeyboardCombination (KeyTable *table, unsigned char context,
+                              const KeyValue *keys, unsigned int count,
+                              const KeyValue *extraKey) {
+  const KeyContext *ctx = getKeyContext(table, context);
+  const KeyContext *defaultCtx = getKeyContext(table, KTB_CTX_DEFAULT);
+  int bits = 0;
+  unsigned int total = count + (extraKey? 1: 0);
+
+  if (!total) return 0;
+
+  for (unsigned int index=0; index<total; index+=1) {
+    const KeyValue *keyValue = (index < count)? &keys[index]: extraKey;
+    const MappedKeyEntry *map = findMappedKeyEntry(ctx, keyValue);
+
+    if (!map && (defaultCtx != ctx)) map = findMappedKeyEntry(defaultCtx, keyValue);
+    if (!map) return 0;
+
+    {
+      int bit = map->keyboardFunction->bit;
+
+      if (!(bit & (BRL_ALL_DOTS | BRL_DOTC | KTB_DOTB))) return 0;
+      bits |= bit;
+    }
+  }
+
+  return (bits & BRL_ALL_DOTS) != 0;
+}
+#endif /* __ANDROID__ */
+
 static int
 makeKeyboardCommand (KeyTable *table, unsigned char context, int allowChords) {
   const KeyContext *ctx;
@@ -504,6 +538,8 @@ isRepeatableCommand (int command) {
 #ifdef __ANDROID__
         /* SandFly: a Space + dots or Backspace + dots chord runs once, when released. */
         if (command & (BRL_DOTC | KTB_DOTB)) return 0;
+        /* SandFly: dot 8 is Enter, which must not repeat while held. */
+        if (command & BRL_DOT8) return 0;
 #endif
         /* fall through */
       case BRL_CMD_BLK(PASSCHAR):
@@ -565,6 +601,15 @@ getPressedKeysCommand (
   const KeyBinding **binding, int *wasInserted,
   int *isIncomplete, int *isImmediate
 ) {
+#ifdef __ANDROID__
+  if (isBrailleKeyboardCombination(table, context, table->pressedKeys.table,
+                                   table->pressedKeys.count, key)) {
+    *binding = NULL;
+    *wasInserted = insertPressedKey(table, key, position);
+    return EOF;
+  }
+#endif /* __ANDROID__ */
+
   *binding = findKeyBinding(table, context, key, isIncomplete);
   *wasInserted = insertPressedKey(table, key, position);
 

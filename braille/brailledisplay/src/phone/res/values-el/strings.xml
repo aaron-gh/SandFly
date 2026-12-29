@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Για να χρησιμοποιήσετε τη λειτουργία περιήγησης, θα πρέπει να κάνετε εναλλαγή από την προεπιλεγμένη αντιστοίχιση πλήκτρων στη βελτιωμένη αντιστοίχιση πλήκτρων. Αυτή η αλλαγή θα ενημερώσει ορισμένες από τις εντολές της συσκευής μπράιγ</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Ρυθμίσεις</string>
   <string name="bd_command_change_dialog_title">Ορισμένες εντολές ενημερώθηκαν</string>
-  <string name="bd_command_change_dialog_message">Αυτές οι εντολές της συσκευής μπράιγ ενημερώθηκαν σε αυτή την έκδοση του SandFly:\n\n• Προηγούμενο στοιχείο: Πατήστε τις κουκκίδες 1, 7\n\n• Επόμενο στοιχείο: Πατήστε τις κουκκίδες 4, 8\n\n• Προηγούμενο στοιχείο ελέγχου ανάγνωσης: Πατήστε τις κουκκίδες 2, 3, 7, 8\n\n• Επόμενο στοιχείο ελέγχου ανάγνωσης: Πατήστε τις κουκκίδες 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">Συμπτυγμένο μπράιγ</string>
   <string name="bd_preference_braille_uncontracted">Μη συμπτυγμένο μπράιγ</string>
   <string name="bd_braille_grade_tips">Για γρήγορη εναλλαγή μεταξύ συμπτυγμένου και μη συμπτυγμένου μπράιγ με τη χρήση μιας συσκευής μπράιγ, πατήστε το πλήκτρο διαστήματος και τις κουκκίδες 1, 2, 4, 5.\n\nΑυτή η εντολή λειτουργεί αν χρησιμοποιείτε μια γλώσσα και με τις δύο βαθμίδες μπράιγ.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Εμφάνιση μηνυμάτων συσκευής</string>
   <string name="bd_preference_popup_announcement_summary">Εμφάνιση μηνυμάτων συσκευής στη συσκευή μπράιγ, όπως ειδοποιήσεις εφαρμογών και εισερχόμενες κλήσεις</string>
   <string name="bd_preference_popup_announcement_history_title">Αποθήκευση μηνυμάτων συσκευής</string>
-  <string name="bd_preference_popup_announcement_history_summary">Πατήστε το πλήκτρο διαστήματος και τις κουκκίδες 1, 3, 4, 5, 7, 8, για να λάβετε μια λίστα με πρόσφατες κλήσεις, ειδοποιήσεις εφαρμογών και άλλα</string>
+  <string name="bd_preference_popup_announcement_history_summary">Πατήστε το πλήκτρο διαστήματος και τις κουκκίδες 1, 3, 4, 5, 6, για να λάβετε μια λίστα με πρόσφατες κλήσεις, ειδοποιήσεις εφαρμογών και άλλα</string>
   <string name="bd_preference_caption_title">Εμφάνιση υποτίτλων σε συσκευή μπράιγ</string>
   <string name="bd_preference_caption_summary">Για βίντεο και άλλα μέσα</string>
   <string name="bd_bt_connection_with_device_failed_message">Δεν είναι δυνατή η σύνδεση με %s. Δοκιμάστε ξανά.</string>
@@ -303,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Περιεχόμενο</string>
   <string name="bd_cmd_subcategory_title_headings">Επικεφαλίδες</string>
   <string name="bd_cmd_subcategory_title_controls">Στοιχεία ελέγχου</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Γρήγορη πλοήγηση σε ιστοσελίδες: Εντολή λειτουργίας περιήγησης και εισαγωγή συντομεύσεων γραμμάτων/αριθμών\n\nΧρήση συντομεύσεων και εκτός περιήγησης, αλλά απαιτείται dot 8 στις εντολές \"επόμενο\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Γρήγορη πλοήγηση σε ιστοσελίδες: Εντολή λειτουργίας περιήγησης και εισαγωγή συντομεύσεων γραμμάτων/αριθμών</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Πλοήγηση στον πίνακα</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Απενεργοποίηση ρύθμισης συσκευής μπράιγ;</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Μπορείτε να ενεργοποιήσετε ξανά την επιλογή οποιαδήποτε στιγμή στις ρυθμίσεις SandFly</string>

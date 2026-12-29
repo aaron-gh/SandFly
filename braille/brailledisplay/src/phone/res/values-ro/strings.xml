@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Pentru a folosi modul de navigare, va trebui să treci de la configurarea de taste prestabilită la cea îmbunătățită. Această modificare va actualiza unele dintre comenzile afișajului Braille</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Setări</string>
   <string name="bd_command_change_dialog_title">Unele comenzi au fost actualizate</string>
-  <string name="bd_command_change_dialog_message">Următoarele comenzi pentru afișajul Braille au fost actualizate în această versiune SandFly:\n\n• Elementul anterior: apasă pe punctele 1 și 7;\n\n• Elementul următor: apasă pe punctele 4 și 8;\n\n• Comanda pentru citire anterioară: apasă pe punctele 2, 3, 7 și 8;\n\n• Următoarea comandă pentru citire: apasă pe punctele 5, 6, 7 și 8.</string>
   <string name="bd_preference_braille_contracted">Braille contractat</string>
   <string name="bd_preference_braille_uncontracted">Braille necontractat</string>
   <string name="bd_braille_grade_tips">Ca să comuți rapid între varianta contractată și cea necontractată pe un afișaj Braille, apasă tasta de spațiu și punctele 1, 2, 4, 5.\n\nAceastă comandă funcționează dacă folosești o limbă cu ambele grade Braille.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Afișează mesajele de pe dispozitiv</string>
   <string name="bd_preference_popup_announcement_summary">Afișează mesajele de pe dispozitiv, cum ar fi notificările de la aplicații și apelurile primite, pe afișajul Braille</string>
   <string name="bd_preference_popup_announcement_history_title">Salvează mesajele de pe dispozitiv</string>
-  <string name="bd_preference_popup_announcement_history_summary">Apasă pe tasta de spațiu și pe punctele 1, 3, 4, 5, 7, 8 pentru a vedea o listă cu apelurile recente, notificările de la aplicații și multe altele</string>
+  <string name="bd_preference_popup_announcement_history_summary">Apasă pe tasta de spațiu și pe punctele 1, 3, 4, 5, 6 pentru a vedea o listă cu apelurile recente, notificările de la aplicații și multe altele</string>
   <string name="bd_preference_caption_title">Afișează subtitrări pe afișajul Braille</string>
   <string name="bd_preference_caption_summary">Pentru videoclipuri și alt conținut media</string>
   <string name="bd_bt_connection_with_device_failed_message">Nu se poate conecta la %s. Încearcă din nou.</string>
@@ -305,7 +304,7 @@
   <string name="bd_cmd_subcategory_title_content">Conținut</string>
   <string name="bd_cmd_subcategory_title_headings">Titluri</string>
   <string name="bd_cmd_subcategory_title_controls">Comenzi</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Poți naviga rapid în paginile web folosind comanda pentru intrarea în modul de navigare, apoi tastând următoarele comenzi rapide cu litere sau cifre\n\nAceste comenzi rapide pot fi folosite și fără a intra în modul de navigare, dar va trebui să adaugi punctul 8 la comenzile de tip Înainte</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Poți naviga rapid în paginile web folosind comanda pentru intrarea în modul de navigare, apoi tastând următoarele comenzi rapide cu litere sau cifre</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Navigare în tabel</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Dezactivezi setarea afișajului Braille?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">O poți reactiva oricând din setările SandFly</string>

@@ -190,6 +190,7 @@ import io.github.aaron_gh.sandfly.screenreader.granularediting.GranularEditing;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.BrailleScreenInput;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.BrailleScreenInputHost;
 import io.github.aaron_gh.sandfly.screenreader.braille.SandFlyForBrailleUtils;
+import io.github.aaron_gh.sandfly.screenreader.keypresses.KeyPresses;
 import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommands;
 import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingAppLauncher;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.KeyboardAppSearch;
@@ -621,6 +622,22 @@ public class GestureController {
     R.string.shortcut_value_answer_call,
     R.string.shortcut_value_end_call,
     R.string.shortcut_value_media_control,
+    R.string.shortcut_value_press_key_tab,
+    R.string.shortcut_value_press_key_shift_tab,
+    R.string.shortcut_value_press_key_escape,
+    R.string.shortcut_value_press_key_enter,
+    R.string.shortcut_value_press_key_up,
+    R.string.shortcut_value_press_key_down,
+    R.string.shortcut_value_press_key_left,
+    R.string.shortcut_value_press_key_right,
+    R.string.shortcut_value_press_key_home,
+    R.string.shortcut_value_press_key_end,
+    R.string.shortcut_value_press_key_page_up,
+    R.string.shortcut_value_press_key_page_down,
+    R.string.shortcut_value_press_key_forward_delete,
+    R.string.shortcut_value_key_modifier_control,
+    R.string.shortcut_value_key_modifier_alt,
+    R.string.shortcut_value_key_modifier_shift,
     R.string.shortcut_value_dictate_or_media_control,
     R.string.shortcut_value_dictate,
     R.string.shortcut_value_voice_editing,
@@ -958,6 +975,10 @@ public class GestureController {
         keyboardAppSearch.show();
         result = true;
       }
+    } else if (KeyPresses.handles(action)) {
+      result =
+          KeyPresses.run(
+              service, action, said -> pipeline.returnFeedback(eventId, Feedback.speech(said)));
     } else if (action.equals(service.getString(R.string.shortcut_value_braille_commands))) {
       brailleScreenInput.showCommands();
       result = true;

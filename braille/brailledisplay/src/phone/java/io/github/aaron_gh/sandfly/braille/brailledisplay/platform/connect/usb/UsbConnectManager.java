@@ -24,11 +24,13 @@ import android.content.Context;
 import android.content.Intent;
 import android.hardware.usb.UsbConstants;
 import android.hardware.usb.UsbDevice;
+import android.hardware.usb.UsbInterface;
 import android.hardware.usb.UsbManager;
 import android.os.BatteryManager;
 import android.view.WindowManager;
 import androidx.annotation.VisibleForTesting;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.R;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.ConnectStage;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.ConnectManager;
@@ -276,6 +278,38 @@ public class UsbConnectManager extends ConnectManager {
       return Optional.of(usbConnector.getDevice());
     }
     return Optional.ofNullable(deviceConnection).map(D2dConnection::getDevice);
+  }
+
+  @Override
+  public boolean mayBeHidBrailleDisplay(ConnectableDevice device) {
+    return device instanceof ConnectableUsbDevice usbDevice
+        && mayBeHidBrailleDisplay(context, usbDevice.usbDevice());
+  }
+
+  /**
+   * Returns whether a USB device could be a braille display that uses HID, whatever its IDs: each
+   * of its interfaces is HID, and none is a boot keyboard or mouse. Connecting checks whether it
+   * really is one.
+   */
+  public static boolean mayBeHidBrailleDisplay(Context context, UsbDevice device) {
+    if (!BuildVersionUtils.isAtLeastV()
+        || !FeatureFlagReader.isBdHidSupported(context)
+        || device.getInterfaceCount() == 0) {
+      return false;
+    }
+    for (int i = 0; i < device.getInterfaceCount(); i++) {
+      UsbInterface usbInterface = device.getInterface(i);
+      if (usbInterface.getInterfaceClass() != UsbConstants.USB_CLASS_HID) {
+        return false;
+      }
+      // Subclass 1 is the boot interface; protocols 1 and 2 are keyboards and mice.
+      if (usbInterface.getInterfaceSubclass() == 1
+          && (usbInterface.getInterfaceProtocol() == 1
+              || usbInterface.getInterfaceProtocol() == 2)) {
+        return false;
+      }
+    }
+    return true;
   }
 
   @Override

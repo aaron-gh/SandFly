@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Para usar o modo de navegação, troque o mapa de teclado padrão pelo aprimorado. Essa mudança vai atualizar alguns dos comandos da sua linha braille</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Configurações</string>
   <string name="bd_command_change_dialog_title">Alguns comandos foram atualizados</string>
-  <string name="bd_command_change_dialog_message">Estes comandos da linha braille foram atualizados nesta versão do SandFly:\n\n• Item anterior: pressione os pontos 1 e 7\n\n• Próximo item: pressione os pontos 4 e 8\n\n• Controle de leitura anterior: pressione os pontos 2, 3, 7 e 8\n\n• Próximo controle de leitura: pressione os pontos 5, 6, 7 e 8</string>
   <string name="bd_preference_braille_contracted">Braille abreviado</string>
   <string name="bd_preference_braille_uncontracted">Braille integral</string>
   <string name="bd_braille_grade_tips">Para alternar rapidamente o braille abreviado com o integral usando uma linha braille, pressione a barra de espaço e os pontos 1, 2, 4 e 5.\n\nEsse comando funciona caso você esteja usando um idioma com os dois graus.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Mostrar mensagens do dispositivo</string>
   <string name="bd_preference_popup_announcement_summary">Mostrar mensagens do dispositivo, como notificações de apps e ligações recebidas, na linha braille</string>
   <string name="bd_preference_popup_announcement_history_title">Salvar mensagens do dispositivo</string>
-  <string name="bd_preference_popup_announcement_history_summary">Pressione a barra de espaço e os pontos 1, 3, 4, 5, 7 e 8 para ver uma lista de ligações recentes, notificações de apps e muito mais</string>
+  <string name="bd_preference_popup_announcement_history_summary">Pressione a barra de espaço e os pontos 1, 3, 4, 5 e 6 para ver uma lista de ligações recentes, notificações de apps e muito mais</string>
   <string name="bd_preference_caption_title">Mostrar legendas na linha braille</string>
   <string name="bd_preference_caption_summary">Para vídeos e outras mídias</string>
   <string name="bd_bt_connection_with_device_failed_message">Não foi possível se conectar ao dispositivo %s. Tente novamente.</string>
@@ -305,7 +304,7 @@
   <string name="bd_cmd_subcategory_title_content">Conteúdo</string>
   <string name="bd_cmd_subcategory_title_headings">Títulos</string>
   <string name="bd_cmd_subcategory_title_controls">Controles</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Para navegar pelas páginas da web, use o comando para entrar no modo de navegação e digite os atalhos a seguir, com letras ou números.\n\nEstes atalhos podem ser usados sem entrar nesse modo mas, para isso, o ponto 8 precisa ser adicionado aos comandos \"avançar\".</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Para navegar pelas páginas da web, use o comando para entrar no modo de navegação e digite os atalhos a seguir, com letras ou números.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Navegação em tabela</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Desativar a configuração da linha braille?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Ela pode ser reativada a qualquer momento nas configurações do SandFly</string>

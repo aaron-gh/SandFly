@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">To use browse mode, you\'ll need to switch from the default keymap to the enhanced keymap. This change will update some of your braille display commands</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Settings</string>
   <string name="bd_command_change_dialog_title">Some commands have been updated</string>
-  <string name="bd_command_change_dialog_message">These braille display commands were updated in this version of SandFly:\n\n• Previous item: Press dots 1, 7\n\n• Next item: Press dots 4, 8\n\n• Previous reading control: Press dots 2, 3, 7, 8\n\n• Next reading control: Press dots 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">Contracted braille</string>
   <string name="bd_preference_braille_uncontracted">Uncontracted braille</string>
   <string name="bd_braille_grade_tips">To quickly switch between contracted and uncontracted using a braille display, press space and dots 1, 2, 4, 5.\n\nThis command works if you’re using a language with both braille grades.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Show device messages</string>
   <string name="bd_preference_popup_announcement_summary">Show device messages, like app notifications and incoming calls, on the braille display</string>
   <string name="bd_preference_popup_announcement_history_title">Save device messages</string>
-  <string name="bd_preference_popup_announcement_history_summary">Press space and dots 1, 3, 4, 5, 7, 8 to get a list of recent calls, app notifications and more</string>
+  <string name="bd_preference_popup_announcement_history_summary">Press space and dots 1, 3, 4, 5, 6 to get a list of recent calls, app notifications and more</string>
   <string name="bd_preference_caption_title">Show captions on braille display</string>
   <string name="bd_preference_caption_summary">For videos and other media</string>
   <string name="bd_bt_connection_with_device_failed_message">Can’t connect to %s. Try again.</string>
@@ -303,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Content</string>
   <string name="bd_cmd_subcategory_title_headings">Headings</string>
   <string name="bd_cmd_subcategory_title_controls">Controls</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">You can navigate web pages quickly by using the command to enter browse mode, then typing the following letter or number shortcuts\n\nThese shortcuts can also be used without entering browse mode, but you\'ll need to add dot 8 to the \'next\' commands</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">You can navigate web pages quickly by using the command to enter browse mode, then typing the following letter or number shortcuts</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Table navigation</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Turn off braille display setting?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">You can turn it on again at any time in SandFly settings</string>

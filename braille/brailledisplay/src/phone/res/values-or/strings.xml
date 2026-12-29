@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">ବ୍ରାଉଜ ମୋଡ ବ୍ୟବହାର କରିବା ପାଇଁ ଆପଣଙ୍କୁ ଡିଫଲ୍ଟ କୀ\'ମେପରୁ ଉନ୍ନତ କୀ\'ମେପକୁ ସ୍ୱିଚ କରିବାକୁ ହେବ। ଏହି ପରିବର୍ତ୍ତନ ଆପଣଙ୍କର କିଛି ବ୍ରେଲି ଡିସପ୍ଲେ କମାଣ୍ଡଗୁଡ଼ିକୁ ଅପଡେଟ କରିବ</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">ସେଟିଂସ</string>
   <string name="bd_command_change_dialog_title">କିଛି କମାଣ୍ଡକୁ ଅପଡେଟ କରାଯାଇଛି</string>
-  <string name="bd_command_change_dialog_message">SandFlyର ଏହି ଭର୍ସନରେ ଏହି ବ୍ରେଲି ଡିସପ୍ଲେ କମାଣ୍ଡଗୁଡ଼ିକୁ ଅପଡେଟ କରାଯାଇଛି:\n\n• ପୂର୍ବବର୍ତ୍ତୀ ଆଇଟମ୍‌: ଡଟ 1, 7କୁ ଦବାନ୍ତୁ\n\n• ପରବର୍ତ୍ତୀ ଆଇଟମ୍‌: ଡଟ 4, 8କୁ ଦବାନ୍ତୁ\n\n• ପୂର୍ବବର୍ତ୍ତୀ ପଢ଼ିବା ନିୟନ୍ତ୍ରଣ: ଡଟ 2, 3, 7, 8କୁ ଦବାନ୍ତୁ\n\n• ପରବର୍ତ୍ତୀ ପଢ଼ିବା ନିୟନ୍ତ୍ରଣ: ଡଟ 5, 6, 7, 8କୁ ଦବାନ୍ତୁ</string>
   <string name="bd_preference_braille_contracted">କଣ୍ଟ୍ରାକ୍ଟେଡ ବ୍ରେଲି</string>
   <string name="bd_preference_braille_uncontracted">ଅନକଣ୍ଟ୍ରାକ୍ଟେଡ ବ୍ରେଲି</string>
   <string name="bd_braille_grade_tips">ଏକ ବ୍ରେଲି ଡିସପ୍ଲେ ବ୍ୟବହାର କରି କଣ୍ଟ୍ରାକ୍ଟେଡ ଏବଂ ଅନକଣ୍ଟ୍ରାକ୍ଟେଡ ମଧ୍ୟରେ ଶୀଘ୍ର ସୁଇଚ କରିବାକୁ, ସ୍ପେସ ଓ ଡଟ 1, 2, 4, 5 ଦବାନ୍ତୁ।\n\nଯଦି ଆପଣ ଉଭୟ ବ୍ରେଲି ଗ୍ରେଡ ସହ ଏକ ଭାଷା ବ୍ୟବହାର କରୁଛନ୍ତି, ତେବେ ଏହି କମାଣ୍ଡ କାମ କରେ।</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">ଡିଭାଇସ ମେସେଜଗୁଡ଼ିକୁ ଦେଖାନ୍ତୁ</string>
   <string name="bd_preference_popup_announcement_summary">ବ୍ରେଲି ଡିସପ୍ଲେରେ ଆପ ବିଜ୍ଞପ୍ତି ଏବଂ ଇନକମିଂ କଲଗୁଡ଼ିକ ପରି ଡିଭାଇସ ମେସେଜଗୁଡ଼ିକୁ ଦେଖାନ୍ତୁ</string>
   <string name="bd_preference_popup_announcement_history_title">ଡିଭାଇସ ମେସେଜଗୁଡ଼ିକୁ ସେଭ କରନ୍ତୁ</string>
-  <string name="bd_preference_popup_announcement_history_summary">ବର୍ତ୍ତମାନର କଲ, ଆପ ବିଜ୍ଞପ୍ତି ଏବଂ ଆହୁରି ଅନେକ କିଛିର ଏକ ତାଲିକା ପାଇବାକୁ ସ୍ପେସ ଏବଂ ଡଟ 1, 3, 4, 5, 7, 8 ଦବାନ୍ତୁ</string>
+  <string name="bd_preference_popup_announcement_history_summary">ବର୍ତ୍ତମାନର କଲ, ଆପ ବିଜ୍ଞପ୍ତି ଏବଂ ଆହୁରି ଅନେକ କିଛିର ଏକ ତାଲିକା ପାଇବାକୁ ସ୍ପେସ ଏବଂ ଡଟ 1, 3, 4, 5, 6 ଦବାନ୍ତୁ</string>
   <string name="bd_preference_caption_title">ବ୍ରେଲି ଡିସପ୍ଲେରେ କେପ୍ସନଗୁଡ଼ିକୁ ଦେଖାନ୍ତୁ</string>
   <string name="bd_preference_caption_summary">ଭିଡିଓ ଏବଂ ଅନ୍ୟ ମିଡିଆ ପାଇଁ</string>
   <string name="bd_bt_connection_with_device_failed_message">%s ସହ ସଂଯୋଗ କରାଯାଇପାରିବ ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
@@ -303,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">ବିଷୟବସ୍ତୁ</string>
   <string name="bd_cmd_subcategory_title_headings">ହେଡିଂ</string>
   <string name="bd_cmd_subcategory_title_controls">ନିୟନ୍ତ୍ରଣ</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">ଆପଣ ବ୍ରାଉଜ ମୋଡରେ ଏଣ୍ଟର କରିବା ପାଇଁ କମାଣ୍ଡକୁ ବ୍ୟବହାର କରି, ତା\'ପରେ ନିମ୍ନୋକ୍ତ ଅକ୍ଷର କିମ୍ବା ସଂଖ୍ୟା ସର୍ଟକଟକୁ ଟାଇପ କରି ୱେବ ପୃଷ୍ଠାଗୁଡ଼ିକୁ ଶୀଘ୍ର ନାଭିଗେଟ କରିପାରିବେ\n\nଏହି ସର୍ଟକଟଗୁଡ଼ିକୁ ବ୍ରାଉଜ ମୋଡରେ ଏଣ୍ଟର ନକରି ମଧ୍ୟ ବ୍ୟବହାର କରାଯାଇପାରିବ, କିନ୍ତୁ ଆପଣଙ୍କୁ \"ପରବର୍ତ୍ତୀ\" କମାଣ୍ଡଗୁଡ଼ିକରେ ଡଟ 8 ଯୋଗ କରିବାକୁ ହେବ</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">ଆପଣ ବ୍ରାଉଜ ମୋଡରେ ଏଣ୍ଟର କରିବା ପାଇଁ କମାଣ୍ଡକୁ ବ୍ୟବହାର କରି, ତା\'ପରେ ନିମ୍ନୋକ୍ତ ଅକ୍ଷର କିମ୍ବା ସଂଖ୍ୟା ସର୍ଟକଟକୁ ଟାଇପ କରି ୱେବ ପୃଷ୍ଠାଗୁଡ଼ିକୁ ଶୀଘ୍ର ନାଭିଗେଟ କରିପାରିବେ</string>
   <string name="bd_cmd_subcategory_title_web_navigation">ଟେବୁଲ ନାଭିଗେସନ</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">ବ୍ରେଲି ଡିସପ୍ଲେ ସେଟିଂକୁ ବନ୍ଦ କରିବେ?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">SandFly ସେଟିଂସରେ ଆପଣ ଏହାକୁ ଯେ କୌଣସି ସମୟରେ ପୁଣି ଚାଲୁ କରିପାରିବେ</string>

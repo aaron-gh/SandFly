@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">ব্ৰাউজাৰ ম’ড ব্যৱহাৰ কৰিবলৈ আপুনি ডিফ’ল্ট কীমেপৰ পৰা বৰ্ধিত কীমেপলৈ সলনি কৰিব লাগিব। এই সালসলনিটোৱে আপোনাৰ কিছুসংখ্যক ব্ৰেইল ডিছপ্লে’ৰ মন্তব্য আপডে’ট কৰিব</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">ছেটিং</string>
   <string name="bd_command_change_dialog_title">কিছুমান নিৰ্দেশ আপডে’ট কৰা হৈছে</string>
-  <string name="bd_command_change_dialog_message">SandFlyৰ এই সংস্কৰণটোত এই ব্ৰেইল ডিছপ্লে’ৰ নিৰ্দেশসমূহ আপডে’ট কৰা হৈছে:\n\n• পূৰ্বৱৰ্তী বস্তু: বিন্দু ১, ৭ত টিপক\n\n• পৰৱৰ্তী বস্তু: বিন্দু ৪, ৮ত টিপক\n\n• পঢ়াৰ পূৰ্বৱৰ্তী নিয়ন্ত্ৰণ: বিন্দু ২, ৩, ৭, ৮ত টিপক\n\n• পঢ়াৰ পৰৱৰ্তী নিয়ন্ত্ৰণ: বিন্দু ৫, ৬, ৭, ৮ত টিপক</string>
   <string name="bd_preference_braille_contracted">সংকুচিত কৰা ব্ৰেইল</string>
   <string name="bd_preference_braille_uncontracted">সংকুচিত নকৰা ব্ৰেইল</string>
   <string name="bd_braille_grade_tips">এখন ব্ৰেইল ডিছপ্লে’ ব্যৱহাৰ কৰি সংকুচিত কৰা আৰু সংকুচিত নকৰাৰ মাজত দ্ৰুতভাৱে সালসলনি কৰিবলৈ, স্পেচ আৰু বিন্দু ১, ২, ৪ আৰু ৫ টিপক।\n\nযদি আপুনি দুয়োটা ব্ৰেইল গ্ৰে’ডৰ জৰিয়তে এটা ভাষা ব্যৱহাৰ কৰি আছে, তেন্তে এই নিৰ্দেশটোৱে কাম কৰে।</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">ডিভাইচ বাৰ্তাসমূহ দেখুৱাওক</string>
   <string name="bd_preference_popup_announcement_summary">ব্ৰেইল ডিছপ্লে’ত এপৰ জাননী আৰু অন্তৰ্গামী কলৰ দৰে ডিভাইচ বাৰ্তাসমূহ দেখুৱাওক</string>
   <string name="bd_preference_popup_announcement_history_title">ডিভাইচ বাৰ্তাসমূহ ছেভ কৰক</string>
-  <string name="bd_preference_popup_announcement_history_summary">শেহতীয়া কল, এপৰ জাননীৰ সূচী আৰু বহুতো পাবলৈ, স্পে’চ আৰু ১, ৩, ৪, ৫, ৭, ৮ বিন্দুকেইটাত টিপক</string>
+  <string name="bd_preference_popup_announcement_history_summary">শেহতীয়া কল, এপৰ জাননীৰ সূচী আৰু বহুতো পাবলৈ, স্পে’চ আৰু ১, ৩, ৪, ৫, ৬ বিন্দুকেইটাত টিপক</string>
   <string name="bd_preference_caption_title">ব্ৰেইল ডিছপ্লে’ত কেপশ্বনসমূহ দেখুৱাওক</string>
   <string name="bd_preference_caption_summary">ভিডিঅ’ আৰু অন্যান্য মিডিয়াৰ বাবে</string>
   <string name="bd_bt_connection_with_device_failed_message">%sৰ সৈতে সংযোগ কৰিব নোৱাৰি। পুনৰ চেষ্টা কৰক।</string>
@@ -303,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">সমল</string>
   <string name="bd_cmd_subcategory_title_headings">শিৰোনাম</string>
   <string name="bd_cmd_subcategory_title_controls">নিয়ন্ত্ৰণ</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">আপুনি ব্ৰাউজ কৰাৰ ম’ডত সোমোৱাৰ কামাণ্ডটো ব্যৱহাৰ কৰি তাৰ পাছত তলত দিয়া আখৰ বা সংখ্যাৰ শ্বৰ্টকাটটো টাইপ কৰি ৱেব পৃষ্ঠাসমূহ ক্ষিপ্ৰভাৱে নেভিগে’ট কৰিব পাৰে\n\nব্ৰাউজ কৰাৰ ম’ডটোত নোসোমোৱাকৈও এই শ্বৰ্টকাটসমূহ ব্যৱহাৰ কৰিব পাৰি কিন্তু আপুনি \"পৰৱৰ্তী\" কামাণ্ডটোত বিন্দু ৮ যোগ দিব লাগিব</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">আপুনি ব্ৰাউজ কৰাৰ ম’ডত সোমোৱাৰ কামাণ্ডটো ব্যৱহাৰ কৰি তাৰ পাছত তলত দিয়া আখৰ বা সংখ্যাৰ শ্বৰ্টকাটটো টাইপ কৰি ৱেব পৃষ্ঠাসমূহ ক্ষিপ্ৰভাৱে নেভিগে’ট কৰিব পাৰে</string>
   <string name="bd_cmd_subcategory_title_web_navigation">তালিকাৰ নেভিগে’শ্বন</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">ব্ৰেইল ডিছপ্লে’ৰ ছেটিং অফ কৰিবনে?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">আপুনি SandFlyৰ ছেটিঙত এইটো যিকোনো সময়তে পুনৰ অন কৰিব পাৰে</string>

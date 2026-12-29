@@ -252,27 +252,41 @@ Braille commands stay open after each command, until you swipe down with two fin
 
 Hold dots 4, 5 and 6 and swipe left to change to the next mode: from braille commands to app search, then to the braille keyboard when a text field is being edited, otherwise back to braille commands. When you open a text field from braille commands, the braille keyboard opens, and braille commands show again when it closes.
 
-The default cells are:
+The default cells are the Space chords of a braille display without Space, so a cell runs what Space with the same dots runs on a display. See [](#braille-displays-commands). The default cells are:
 
 | Cell | Command |
 | --- | --- |
-| Dot 4 | **Next item** |
 | Dot 1 | **Previous item** |
-| Dots 5 6 | **Next reading control** |
-| Dots 2 3 | **Previous reading control** |
-| Dot 5 | **Move reading control down or forward** |
-| Dot 2 | **Move reading control up or backward** |
-| Dots 3 6 | **Activate** |
+| Dot 4 | **Next item** |
 | Dots 1 2 | **Back** |
-| Dots 1 2 5 | **Home** |
+| Dots 1 6 | **Find previous text** |
+| Dots 2 3 | **Previous reading control** |
+| Dots 2 5 | **Find next text** |
+| Dots 2 6 | **Move reading control down or forward** |
+| Dots 3 4 | **Screen search** |
+| Dots 3 5 | **Move reading control up or backward** |
+| Dots 3 6 | **Activate** |
+| Dots 4 5 | **Press Tab** |
+| Dots 5 6 | **Next reading control** |
+| Dots 1 2 3 | **Focus on first item on screen** |
 | Dots 1 2 4 | **Find text** |
-| Dots 1 2 4 6 | **Find next text** |
-| Dots 1 3 4 5 | **Find previous text** |
-| Dots 1 2 3 5 | **Overview** |
-| Dots 1 2 3 4 5 | **Quick Settings** |
-| Dots 2 3 4 5 | **Focus on first item on screen** |
-| Dots 1 5 | **Focus on last item on screen** |
+| Dots 1 2 5 | **Home** |
 | Dots 1 3 4 | **Open SandFly menu** |
+| Dots 1 3 5 | **Scroll forward** |
+| Dots 1 5 6 | **Play or pause media** |
+| Dots 2 3 4 | **Turn speech on or off** |
+| Dots 2 4 5 | **Press Shift+Tab** |
+| Dots 2 4 6 | **Scroll back** |
+| Dots 3 5 6 | **Touch and hold** |
+| Dots 4 5 6 | **Focus on last item on screen** |
+| Dots 1 2 3 4 | **All apps** |
+| Dots 1 2 3 5 | **Overview** |
+| Dots 1 2 5 6 | **Previous window** |
+| Dots 1 3 4 5 | **Notifications** |
+| Dots 2 3 4 5 | **Next window** |
+| Dots 1 2 3 4 5 | **Quick Settings** |
+
+**Find text**, **Find next text**, **Find previous text** and **Activate** use cells that run nothing on a braille display.
 
 #### Search for an app {#braille-commands-apps}
 
@@ -330,7 +344,7 @@ SandFly shows text on refreshable braille displays and takes commands and typing
 
 A display in the list is **Active** when connected, **Saved, available** or **Available** when it can connect, or **Saved** when it is out of range. Choose a saved display to **Disconnect** or **Forget** it. With **Auto-connect** on, saved displays connect when nearby. It's on by default.
 
-On Android 15 and later, SandFly also connects to displays that use the HID braille standard over Bluetooth. The list shows every Bluetooth device that offers HID, so other HID devices, such as keyboards, can appear in it; connecting checks that the device is a braille display.
+On Android 15 and later, SandFly also connects to displays that use the HID braille standard, over Bluetooth or USB. The list shows every Bluetooth device that offers HID, so other HID devices, such as keyboards, can appear in it; connecting checks that the device is a braille display. A USB device that SandFly doesn't know, but that could be a HID braille display, connects when it is plugged in while **Use braille display** is on and no display is connected; Android asks to allow SandFly to use it. Keyboards and mice aren't tried.
 
 EuroBraille displays are supported, including the b.note, b.note 2, b.book and b.book 2, with their keypads and navigation keys.
 
@@ -367,9 +381,82 @@ The **General** group has:
 - **Auto-scroll**: advances the display at a set speed. Press Space with dots 1, 2, 4, 5 and 6 to turn it on or off, and dot 4 or dot 1 to make the duration longer or shorter. **Automatically adjust display duration** changes the duration with the length of the text, and **Default display duration** sets it.
 - **Displays from other apps**: see [](#braille-displays-other-apps).
 - **Apps that use the braille display**: see [](#braille-display-for-apps).
-- **Advanced settings**: **Reverse pan up and pan down buttons**, **Show braille output on screen**, **Message duration** (**Short**, **Medium** or **Long**), **Cursor blinks every** (from **Never** to 2 seconds; the default is 0.75 seconds), **Show cursor on non-editable items** (on by default), **Show device messages**, which shows messages such as notifications and incoming calls on the display, and **Save device messages**, which keeps a list of them to open with Space and dots 1, 3, 4, 5, 7 and 8.
+- **Advanced settings**: **Reverse pan up and pan down buttons**, **Show braille output on screen**, **Message duration** (**Short**, **Medium** or **Long**), **Cursor blinks every** (from **Never** to 2 seconds; the default is 0.75 seconds), **Show cursor on non-editable items** (on by default), **Show device messages**, which shows messages such as notifications and incoming calls on the display, and **Save device messages**, which keeps a list of them to open with Space and dots 1, 3, 4, 5 and 6.
 
 The **Navigate to braille display settings** command, in the **Braille** group of **Commands**, opens these settings. The keyboard shortcuts **Switch between contracted (grade 2) and uncontracted (grade 1)** and **Show or hide on-screen braille for connected braille displays** change the braille grade and **Show braille output on screen** from a physical keyboard. See [](#appendix-keyboard-shortcuts).
+
+#### Braille display commands {#braille-displays-commands}
+
+Commands run from Space with dots 1 to 6. The commands are the same on every display with a braille keyboard. Dots without Space type in text fields. Outside text fields:
+
+- Dot 7 deletes, and dot 8 presses Enter or activates the item.
+- In browse mode, a letter moves to the next element of its type, such as dots 1 2 5 for the next heading. With dot 7 it moves to the previous one.
+
+The default commands are:
+
+| Keys | Command |
+| --- | --- |
+| Space with dot 1 | **Previous item** |
+| Space with dot 2 | **Previous word** |
+| Space with dot 3 | **Previous character** |
+| Space with dot 4 | **Next item** |
+| Space with dot 5 | **Next word** |
+| Space with dot 6 | **Next character** |
+| Space with dots 1 2 | **Go back** |
+| Space with dots 1 3 | **Previous line** |
+| Space with dots 1 4 | **Copy text** |
+| Space with dots 1 5 | **Stop reading** |
+| Space with dots 2 3 | **Previous reading control** |
+| Space with dots 2 4 | **Switch to the next typing language** |
+| Space with dots 2 6 | **Move navigation focus forward or adjust reading control up** |
+| Space with dots 3 4 | **Open screen search** |
+| Space with dots 3 5 | **Move navigation focus backward or adjust reading control down** |
+| Space with dots 4 5 | **Press Tab** |
+| Space with dots 4 6 | **Next line** |
+| Space with dots 5 6 | **Next reading control** |
+| Space with dots 1 2 3 | **Top of page or beginning of text** |
+| Space with dots 1 2 5 | **Go home** |
+| Space with dots 1 2 6 | **Previous row** |
+| Space with dots 1 3 4 | **Open SandFly menu** |
+| Space with dots 1 3 5 | **Scroll forward** |
+| Space with dots 1 3 6 | **Cut text** |
+| Space with dots 1 4 5 | **Delete a word** |
+| Space with dots 1 4 6 | **Switch to next keyboard** |
+| Space with dots 1 5 6 | **Play or pause media** |
+| Space with dots 2 3 4 | **Turn SandFly speech on or off** |
+| Space with dots 2 3 5 | **Select previous character** |
+| Space with dots 2 3 6 | **Previous column** |
+| Space with dots 2 4 5 | **Press Shift+Tab** |
+| Space with dots 2 4 6 | **Scroll backward** |
+| Space with dots 2 5 6 | **Select next character** |
+| Space with dots 3 4 5 | **Next row** |
+| Space with dots 3 4 6 | **Next column** |
+| Space with dots 3 5 6 | **Touch and hold current item** |
+| Space with dots 4 5 6 | **Bottom of page or end of text** |
+| Space with dots 1 2 3 4 | **Open all apps** |
+| Space with dots 1 2 3 5 | **Open recent apps** |
+| Space with dots 1 2 3 6 | **Paste text** |
+| Space with dots 1 2 4 5 | **Switch between contracted and uncontracted** |
+| Space with dots 1 2 4 6 | **Open braille display settings** |
+| Space with dots 1 2 5 6 | **Previous window** |
+| Space with dots 1 3 4 5 | **Open notifications** |
+| Space with dots 1 3 4 6 | **Enter or exit browse mode** |
+| Space with dots 1 3 5 6 | **Switch to the next reading language** |
+| Space with dots 1 4 5 6 | **Open braille display commands** |
+| Space with dots 2 3 4 5 | **Next window** |
+| Space with dots 2 3 4 6 | **Open SandFly settings** |
+| Space with dots 2 3 5 6 | **Select all text** |
+| Space with dots 2 4 5 6 | **Select from cursor to end of text box** |
+| Space with dots 3 4 5 6 | **Select from cursor to beginning of text box** |
+| Space with dots 1 2 3 4 5 | **Open Quick Settings** |
+| Space with dots 1 2 3 4 6 | **Edit custom label** |
+| Space with dots 1 2 3 5 6 | **Select previous word** |
+| Space with dots 1 2 4 5 6 | **Turn auto-scroll on or off** |
+| Space with dots 1 3 4 5 6 | **Show recent device messages** |
+| Space with dots 2 3 4 5 6 | **Select next word** |
+| Space with dots 1 2 3 4 5 6 | **Turn off braille display** |
+
+Space with dots 4 5 presses Tab, and Space with dots 2 4 5 presses Shift+Tab. See [](#commands-keyboard-keys) for the other keys, and for Control, Alt and Shift. Space with dots 1 6, 2 5, 3 6 and 1 2 4 run nothing until you assign them a command. To change the keys of any command, see [](#braille-displays-keys).
 
 #### Choose the keys of a command {#braille-displays-keys}
 
@@ -378,13 +465,24 @@ The **Navigate to braille display settings** command, in the **Braille** group o
 3. Choose a group, then a command.
 4. Choose **Change keys**, and press the new keys on the display: one of its keys, Space with dots, or on EuroBraille displays, Backspace with dots.
 
-If the keys already run another command, a dialog offers to move them to the new command; the other command then has no keys. **Reset** gives a command its default keys back, and **Reset all keys** does so for every command.
+If the keys already run another command, a dialog offers to move them to the new command; the other command then has no keys. Each Space chord, and each key or set of keys of the display, such as a rocker bar or a joystick direction, is a key of its own, so giving it another command leaves the other keys of its command as they are. **Reset** gives a command its default keys back, and **Reset all keys** does so for every command.
 
 **SandFly commands** lists the commands that gestures run, such as **Open SandFly menu**, **Notifications** or **Read from top**, by group, so that you can give each one display keys. **Macros** and **Scripts** list their groups first, such as each folder of macros and each app. Commands without keys on the connected display are listed with "No keys".
 
 Panning and routing keys can't be changed, except right joystick left and right on EuroBraille displays, and navigation pad left and right on the Orbit Reader and Orbit Writer. Keys without Space still type their dots in text fields. Enter and dot 8 alone start a new line in fields with several lines, such as message fields; in other fields, such as search fields, they press Enter.
 
-On EuroBraille displays, Space with dot 2, 3, 5 or 6, and Backspace with dots, run nothing until you assign them a command. The cursor routing keys move the cursor and activate items. Pressing the right joystick activates, and left and right on it pan. On the left joystick, left and right move by character, and up and down by word.
+On EuroBraille displays, Backspace with dots runs nothing until you assign it a command. The cursor routing keys move the cursor and activate items. Pressing the right joystick activates, and left and right on it pan. On the left joystick, left and right move by character, and up and down by word.
+
+On Papenmeier BRAILLEX displays with switches, such as the EL and Elba models, connected through USB, the left and right switches set what the bar does while a switch is pushed to the rear or the front. With both switches in the centre, or both pushed away from it, the bar keeps its usual commands.
+
+| Switch | Bar up and down 1 | Bar up and down 2 | Bar left and right 1 | Bar left and right 2 |
+| --- | --- | --- | --- | --- |
+| Left switch rear | **Move navigation focus backward or adjust reading control down** and forward | **Previous reading control** and **Next reading control** | Previous and next heading | Previous and next control |
+| Left switch front | **Open screen search** and **Show recent device messages** | **Open braille display commands** and **Open braille display settings** | **Previous character** and **Next character** | **Previous word** and **Next word** |
+| Right switch rear | **Previous line** and **Next line** | **Scroll backward** and **Scroll forward** | **Previous window** and **Next window** | **Top of page or beginning of text** and **Bottom of page or end of text** |
+| Right switch front | **Press Up arrow** and **Press Down arrow** | **Press Page Up** and **Press Page Down** | **Press Left arrow** and **Press Right arrow** | **Press Home** and **Press End** |
+
+Each bar position with a switch is a key of its own in **Braille display commands**, such as "BarUp1+LeftSwitchRear".
 
 On the Orbit Reader and Orbit Writer, the center of the navigation pad activates, left and right pan, and up and down move by line. Each of the five keys can be assigned apart from the other keys of its command.
 

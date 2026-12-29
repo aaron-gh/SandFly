@@ -34,6 +34,10 @@ include joystick.kti
 # BrailleBack Bindings #
 ########################
 
+# SandFly: B9 and B10 are Space keys, for Space chords.
+map B9 SPACE
+map B10 SPACE
+
 assign chord B9
 include ../android-chords.kti
 

@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Каб выкарыстоўваць рэжым прагляду, трэба пераключыцца са стандартнай раскладкі спалучэнняў клавіш на пашыраную. Гэта прывядзе да змянення некаторых каманд для брайлеўскага дысплэя.</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Налады</string>
   <string name="bd_command_change_dialog_title">Некаторыя каманды абноўлены</string>
-  <string name="bd_command_change_dialog_message">У гэтай версіі SandFly абноўлены наступныя каманды для брайлеўскага дысплэя:\n\n• Папярэдні элемент – націсніце кропкі 1, 7.\n\n• Наступны элемент – націсніце кропкі 4, 8.\n\n• Папярэдні элемент кіравання чытаннем – націсніце кропкі 2, 3, 7, 8.\n\n• Наступны элемент кіравання чытаннем – націсніце кропкі 5, 6, 7, 8.</string>
   <string name="bd_preference_braille_contracted">Скарочаная версія</string>
   <string name="bd_preference_braille_uncontracted">Поўная версія</string>
   <string name="bd_braille_grade_tips">Для хуткага пераключэння паміж скарочанай і поўнай версіямі брайлеўскага дысплэя трэба націснуць прабел і кропкі 1, 2, 4 і 5.\n\nГэта каманда дзейнічае, калі выкарыстоўваецца мова з дзвюма версіямі шрыфту.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Паказваць паведамленні прылады</string>
   <string name="bd_preference_popup_announcement_summary">Паказваць на брайлеўскім дысплэі паведамленні прылады, у прыватнасці апавяшчэнні праграм і паведамленні пра ўваходныя выклікі</string>
   <string name="bd_preference_popup_announcement_history_title">Захоўваць паведамленні прылады</string>
-  <string name="bd_preference_popup_announcement_history_summary">Каб паглядзець спіс нядаўніх выклікаў, апавяшчэнняў праграм і іншых паведамленняў, націсніце прабел разам з кропкамі 1, 3, 4, 5, 7, 8</string>
+  <string name="bd_preference_popup_announcement_history_summary">Каб паглядзець спіс нядаўніх выклікаў, апавяшчэнняў праграм і іншых паведамленняў, націсніце прабел разам з кропкамі 1, 3, 4, 5, 6</string>
   <string name="bd_preference_caption_title">Паказваць субцітры на брайлеўскім дысплэі</string>
   <string name="bd_preference_caption_summary">Для відэа і іншых мультымедыя</string>
   <string name="bd_bt_connection_with_device_failed_message">Не ўдалося падключыцца да прылады \"%s\". Паўтарыце спробу.</string>
@@ -307,7 +306,7 @@
   <string name="bd_cmd_subcategory_title_content">Змесціва</string>
   <string name="bd_cmd_subcategory_title_headings">Загалоўкі</string>
   <string name="bd_cmd_subcategory_title_controls">Налады</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Вы можаце хутка перамяшчацца па вэб-старонках, увайшоўшы з дапамогай каманды ў рэжым прагляду і ўвёўшы наступныя літарныя або лічбавыя спалучэнні клавіш\n\nГэтыя спалучэнні клавіш можна выкарыстоўваць без уваходу ў рэжым прагляду, але вам трэба будзе дадаць кропку 8 да каманд \"далей\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Вы можаце хутка перамяшчацца па вэб-старонках, увайшоўшы з дапамогай каманды ў рэжым прагляду і ўвёўшы наступныя літарныя або лічбавыя спалучэнні клавіш</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Навігацыя па табліцы</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Выключыць функцыю брайлеўскага дысплэя?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Вы можаце зноў уключыць гэту функцыю ў наладах SandFly</string>

@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Als je de browsemodus wilt gebruiken, moet je overschakelen van de standaard keymap naar de uitgebreide keymap. Met deze wijziging wordt er voor sommige van je opdrachten voor de brailleleesregel een update gedaan.</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Instellingen</string>
   <string name="bd_command_change_dialog_title">Er is voor sommige opdrachten een update gedaan</string>
-  <string name="bd_command_change_dialog_message">Deze opdrachten voor de brailleleesregel zijn gewijzigd in deze versie van SandFly:\n\n• Vorig item: druk op punten 1, 7\n\n• Volgend item: druk op punten 4, 8\n\n• Vorige leesinstelling: druk op punten 2, 3, 7, 8\n\n• Volgende leesinstelling: druk op punten 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">Kortschrift</string>
   <string name="bd_preference_braille_uncontracted">Volledige braille</string>
   <string name="bd_braille_grade_tips">Als je snel wilt schakelen tussen kortschrift en volledige braille met een brailleleesregel, druk je op de spatiebalk en de punten 1, 2, 4, 5.\n\nDeze opdracht werkt als je een taal met beide brailleniveaus gebruikt.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Apparaatberichten tonen</string>
   <string name="bd_preference_popup_announcement_summary">Apparaatberichten, zoals app-meldingen en inkomende gesprekken, op de brailleleesregel tonen</string>
   <string name="bd_preference_popup_announcement_history_title">Apparaatberichten opslaan</string>
-  <string name="bd_preference_popup_announcement_history_summary">Druk op de spatiebalk en de punten 1, 3, 4, 5, 7, 8 om een lijst met onder andere recente gesprekken en app-meldingen te krijgen</string>
+  <string name="bd_preference_popup_announcement_history_summary">Druk op de spatiebalk en de punten 1, 3, 4, 5, 6 om een lijst met onder andere recente gesprekken en app-meldingen te krijgen</string>
   <string name="bd_preference_caption_title">Ondertiteling tonen op brailleleesregel</string>
   <string name="bd_preference_caption_summary">Voor video\'s en andere media</string>
   <string name="bd_bt_connection_with_device_failed_message">Kan geen verbinding maken met %s. Probeer het opnieuw.</string>
@@ -303,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Content</string>
   <string name="bd_cmd_subcategory_title_headings">Koppen</string>
   <string name="bd_cmd_subcategory_title_controls">Bediening</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Je kunt snel op webpagina\'s navigeren door de opdracht te gebruiken om de browsemodus te openen en dan de volgende letter- of cijfersneltoetsen te typen\n\nJe kunt deze sneltoetsen ook gebruiken zonder de browsemodus te openen, maar dan moet je punt 8 toevoegen aan de volgende opdrachten</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Je kunt snel op webpagina\'s navigeren door de opdracht te gebruiken om de browsemodus te openen en dan de volgende letter- of cijfersneltoetsen te typen</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Tabelnavigatie</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Instelling voor brailleleesregel uitzetten?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Je kunt deze altijd weer aanzetten via Instellingen voor SandFly</string>

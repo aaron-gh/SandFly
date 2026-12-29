@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">பிரவுசிங் பயன்முறையைப் பயன்படுத்த, இயல்பு கீ-மேப்பிலிருந்து மேம்பட்ட கீ-மேப்புக்கு மாற வேண்டும். இந்த மாற்றம் உங்கள் பிரெய்ல் காட்சி கட்டளைகளில் சிலவற்றைப் புதுப்பிக்கும்.</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">அமைப்புகள்</string>
   <string name="bd_command_change_dialog_title">சில கட்டளைகள் புதுப்பிக்கப்பட்டுள்ளன</string>
-  <string name="bd_command_change_dialog_message">இந்த SandFly பதிப்பில் இந்த பிரெய்ல் காட்சிக் கட்டளைகள் மாற்றப்பட்டுள்ளன:\n\n• முந்தையது: 1, 7 புள்ளிகளை அழுத்தவும்\n\n• அடுத்தது: 4, 8 புள்ளிகளை அழுத்தவும்\n\n• முந்தைய வாசிப்புக் கட்டுப்பாடு: 2, 3, 7, 8 புள்ளிகளை அழுத்தவும்\n\n• அடுத்த வாசிப்புக் கட்டுப்பாடு: 5, 6, 7, 8 புள்ளிகளை அழுத்தவும்</string>
   <string name="bd_preference_braille_contracted">சுருக்க வடிவப் பிரெய்ல்</string>
   <string name="bd_preference_braille_uncontracted">வழக்கமான வடிவப் பிரெய்ல்</string>
   <string name="bd_braille_grade_tips">பிரெய்ல் காட்சியைப் பயன்படுத்தி சுருக்க வடிவ மற்றும் வழக்கமான வடிவத்திற்கு இடையே விரைவாக மாற்ற, ஸ்பேஸ் பட்டனையும் 1, 2, 4, 5 ஆகிய புள்ளிகளையும் அழுத்துங்கள்.\n\nஇரண்டு பிரெய்ல் கிரேடுகளிலும் உள்ள மொழியைப் பயன்படுத்தினால் இந்தக் கட்டளை வேலை செய்யும்.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">சாதன மெசேஜ்களைக் காட்டுதல்</string>
   <string name="bd_preference_popup_announcement_summary">பிரெய்ல் காட்சியில் ஆப்ஸ் அறிவிப்புகள், உள்வரும் அழைப்புகள் போன்ற சாதன மெசேஜ்களைக் காட்டும்</string>
   <string name="bd_preference_popup_announcement_history_title">சாதன மெசேஜ்களைச் சேமித்தல்</string>
-  <string name="bd_preference_popup_announcement_history_summary">சமீபத்திய அழைப்புகள், ஆப்ஸ் அறிவிப்புகள் மற்றும் பலவற்றின் பட்டியலைப் பெற space பட்டனையும் 1, 3, 4, 5, 7, 8 புள்ளிகளையும் அழுத்துங்கள்</string>
+  <string name="bd_preference_popup_announcement_history_summary">சமீபத்திய அழைப்புகள், ஆப்ஸ் அறிவிப்புகள் மற்றும் பலவற்றின் பட்டியலைப் பெற space பட்டனையும் 1, 3, 4, 5, 6 புள்ளிகளையும் அழுத்துங்கள்</string>
   <string name="bd_preference_caption_title">பிரெய்ல் காட்சியில் வசனங்களைக் காட்டுதல்</string>
   <string name="bd_preference_caption_summary">வீடியோக்களுக்கும் பிற மீடியாக்களுக்கும்</string>
   <string name="bd_bt_connection_with_device_failed_message">%s சாதனத்துடன் இணைக்க முடியவில்லை. மீண்டும் முயலவும்.</string>
@@ -303,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">உள்ளடக்கம்</string>
   <string name="bd_cmd_subcategory_title_headings">தலைப்புகள்</string>
   <string name="bd_cmd_subcategory_title_controls">கட்டுப்பாடுகள்</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">பிரவுசிங் மோடில் நுழைய, கட்டளையைப் பயன்படுத்தி, பின்வரும் எழுத்து/எண் ஷார்ட்கட்களை டைப் செய்து இணையப் பக்கங்களுக்கு விரைவாகச் செல்லலாம்.\n\nஇந்த ஷார்ட்கட்களை பிரவுசிங் மோடில் நுழையாமலும் பயன்படுத்தலாம், ஆனால் \"அடுத்து\" கட்டளைகளில் புள்ளி 8ஐச் சேர்க்க வேண்டும்.</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">பிரவுசிங் மோடில் நுழைய, கட்டளையைப் பயன்படுத்தி, பின்வரும் எழுத்து/எண் ஷார்ட்கட்களை டைப் செய்து இணையப் பக்கங்களுக்கு விரைவாகச் செல்லலாம்.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">அட்டவணையில் வழிசெலுத்துதல்</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">பிரெய்ல் காட்சி அமைப்பை முடக்கவா?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">இதை நீங்கள் எப்போது வேண்டுமானாலும் SandFly அமைப்புகளில் மீண்டும் இயக்கலாம்</string>

@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">כדי להשתמש במצב סמן, צריך להחליף את מפת המקשים שמוגדרת כברירת מחדל במפת המקשים המשופרת. השינוי הזה יעדכן חלק מהפקודות של צג הברייל</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">הגדרות</string>
   <string name="bd_command_change_dialog_title">חלק מהפקודות עודכנו</string>
-  <string name="bd_command_change_dialog_message">‏הפקודות של צג הברייל שעודכנו בגרסה הזו של SandFly:‏\n\n• הפריט הקודם: לוחצים על הנקודות 1 ו-7\n\n• הפריט הבא: לוחצים על הנקודות 4 ו-8\n\n• כפתור ההקראה הקודם: לוחצים על הנקודות 2, 3, 7 ו-8\n\n• כפתור ההקראה הבא: לוחצים על הנקודות 5, 6, 7 ו-8</string>
   <string name="bd_preference_braille_contracted">ברייל מכווץ</string>
   <string name="bd_preference_braille_uncontracted">ברייל לא מכווץ</string>
   <string name="bd_braille_grade_tips">‏כדי לעבור במהירות בין מצב ברייל מכווץ למצב ברייל לא מכווץ באמצעות צג ברייל, לוחצים על מקש הרווח ועל הנקודות 1, 2, 4 ו-5.\n\nהפקודה הזו פועלת כשמשתמשים בשפה עם שתי רמות ברייל.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">קבלת הודעות מהמכשיר</string>
   <string name="bd_preference_popup_announcement_summary">בצג הברייל יתקבלו הודעות מהמכשיר, כמו התראות מאפליקציות ושיחות נכנסות</string>
   <string name="bd_preference_popup_announcement_history_title">שמירת הודעות מהמכשיר</string>
-  <string name="bd_preference_popup_announcement_history_summary">כדי לקבל רשימה של שיחות אחרונות, התראות מאפליקציות ועוד, מקישים על מקש הרווח ועל הנקודות 1, 3, 4, 5, 7 ו-8</string>
+  <string name="bd_preference_popup_announcement_history_summary">כדי לקבל רשימה של שיחות אחרונות, התראות מאפליקציות ועוד, מקישים על מקש הרווח ועל הנקודות 1, 3, 4, 5 ו-6</string>
   <string name="bd_preference_caption_title">קבלת כתוביות בצג הברייל</string>
   <string name="bd_preference_caption_summary">לסרטונים ולסוגי מדיה אחרים</string>
   <string name="bd_bt_connection_with_device_failed_message">לא ניתן להתחבר אל %s. אפשר לנסות שוב.</string>
@@ -305,7 +304,7 @@
   <string name="bd_cmd_subcategory_title_content">תוכן</string>
   <string name="bd_cmd_subcategory_title_headings">כותרות</string>
   <string name="bd_cmd_subcategory_title_controls">אמצעי בקרה</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">‏אפשר לנווט בדפי אינטרנט במהירות באמצעות הפקודה למעבר למצב סמן, ואז להקליד את קיצורי הדרך הבאים של אותיות או מספרים\n\nאפשר להשתמש בקיצורי הדרך האלה גם בלי להיכנס למצב סמן אם מוסיפים נקודה ואחריה את הספרה 8 לפקודות \"next\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">‏אפשר לנווט בדפי אינטרנט במהירות באמצעות הפקודה למעבר למצב סמן, ואז להקליד את קיצורי הדרך הבאים של אותיות או מספרים</string>
   <string name="bd_cmd_subcategory_title_web_navigation">ניווט בטבלאות</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">לכבות את ההגדרה של צג הברייל?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">‏תמיד אפשר להפעיל אותו בהגדרות של SandFly</string>

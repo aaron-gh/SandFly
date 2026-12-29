@@ -33,6 +33,7 @@ public class BrailleDisplayProperties implements Parcelable {
   private final int textColumns;
   private final int graphicWidth;
   private final int graphicHeight;
+  private final boolean brailleKeyboard;
 
   public BrailleDisplayProperties(
       String driverCode,
@@ -49,7 +50,8 @@ public class BrailleDisplayProperties implements Parcelable {
         /* textRows= */ 1,
         /* textColumns= */ numTextCells,
         /* graphicWidth= */ 0,
-        /* graphicHeight= */ 0);
+        /* graphicHeight= */ 0,
+        /* brailleKeyboard= */ true);
   }
 
   /**
@@ -65,7 +67,9 @@ public class BrailleDisplayProperties implements Parcelable {
       int textRows,
       int textColumns,
       int graphicWidth,
-      int graphicHeight) {
+      int graphicHeight,
+      boolean brailleKeyboard) {
+    this.brailleKeyboard = brailleKeyboard;
     this.textRows = Math.max(1, textRows);
     this.textColumns = textColumns > 0 ? textColumns : numTextCells;
     this.graphicWidth = graphicWidth;
@@ -92,6 +96,7 @@ public class BrailleDisplayProperties implements Parcelable {
     textColumns = in.readInt();
     graphicWidth = in.readInt();
     graphicHeight = in.readInt();
+    brailleKeyboard = in.readInt() != 0;
   }
 
   /**
@@ -130,6 +135,11 @@ public class BrailleDisplayProperties implements Parcelable {
   }
 
   /** Returns the list of key bindings for this display. */
+  /** Returns whether the display has braille keyboard keys, which run the Space chords. */
+  public boolean hasBrailleKeyboard() {
+    return brailleKeyboard;
+  }
+
   public BrailleKeyBinding[] getKeyBindings() {
     return keyBindings;
   }
@@ -197,5 +207,6 @@ public class BrailleDisplayProperties implements Parcelable {
     out.writeInt(textColumns);
     out.writeInt(graphicWidth);
     out.writeInt(graphicHeight);
+    out.writeInt(brailleKeyboard ? 1 : 0);
   }
 }

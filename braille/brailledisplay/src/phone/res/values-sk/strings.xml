@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Ak chcete používať režim prehliadania, musíte prepnúť z predvolenej na rozšírenú mapu klávesov. Táto zmena aktualizuje aj niektoré príkazy braillovského displeja.</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Nastavenia</string>
   <string name="bd_command_change_dialog_title">Niektoré príkazy boli aktualizované</string>
-  <string name="bd_command_change_dialog_message">Tieto príkazy braillovského displeja boli v tejto verzii aplikácie SandFly aktualizované:\n\n• Predchádzajúca položka: stlačte body 1 a 7.\n\n• Ďalšia položka: stlačte body 4 a 8.\n\n• Predchádzajúci ovládací prvok čítania: stlačte body 2, 3, 7 a 8.\n\n• Ďalší ovládací prvok čítania: stlačte body 5, 6, 7 a 8.</string>
   <string name="bd_preference_braille_contracted">Skrátená forma</string>
   <string name="bd_preference_braille_uncontracted">Neskrátená forma</string>
   <string name="bd_braille_grade_tips">Ak chcete rýchlo prepnúť medzi skrátenou a neskrátenou formou pomocou braillovského displeja, stlačte medzerník a body 1, 2, 4, 5.\n\nTento príkaz funguje, ak používate jazyk s oboma formami Braillovho písma.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Zobrazovať správy zo zariadenia</string>
   <string name="bd_preference_popup_announcement_summary">Zobrazujte si správy zo zariadenia, napríklad upozornenia aplikácií a prichádzajúce hovory, na braillovskom displeji</string>
   <string name="bd_preference_popup_announcement_history_title">Ukladať správy v zariadení</string>
-  <string name="bd_preference_popup_announcement_history_summary">Stlačením medzerníka a bodov 1, 3, 4, 5, 7 a 8 zobrazíte zoznam nedávnych hovorov, upozornení aplikácií a ďalších položiek</string>
+  <string name="bd_preference_popup_announcement_history_summary">Stlačením medzerníka a bodov 1, 3, 4, 5 a 6 zobrazíte zoznam nedávnych hovorov, upozornení aplikácií a ďalších položiek</string>
   <string name="bd_preference_caption_title">Zobrazujte si titulky na braillovskom displeji</string>
   <string name="bd_preference_caption_summary">V prípade videí a ďalších médií</string>
   <string name="bd_bt_connection_with_device_failed_message">K zariadeniu %s sa nedá pripojiť. Skúste to znova.</string>
@@ -307,7 +306,7 @@
   <string name="bd_cmd_subcategory_title_content">Obsah</string>
   <string name="bd_cmd_subcategory_title_headings">Nadpisy</string>
   <string name="bd_cmd_subcategory_title_controls">Ovládanie</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Na webových stránkach môžete rýchlo prechádzať pomocou príkazu na prechod do režimu prehliadania a následným zadaním nasledujúcich skratiek s písmenami alebo číslicami.\n\nTieto skratky môžete používať aj bez prechodu do režimu prehliadania, ale k príkazom „ďalej“ budete musieť pridať bod osem.</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Na webových stránkach môžete rýchlo prechádzať pomocou príkazu na prechod do režimu prehliadania a následným zadaním nasledujúcich skratiek s písmenami alebo číslicami.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Navigácia v tabuľke</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Chcete vypnúť nastavenie braillovského displeja?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Môžete ho kedykoľvek znova zapnúť v nastaveniach aplikácie SandFly</string>

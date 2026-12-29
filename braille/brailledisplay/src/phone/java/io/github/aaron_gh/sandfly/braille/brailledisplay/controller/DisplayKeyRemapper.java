@@ -50,11 +50,11 @@ final class DisplayKeyRemapper {
     }
     String target = current().get(key);
     if (target == null) {
-      // Unassigned, a chord runs nothing, a separate key runs the command it stands in for, and
-      // other keys run their own command.
+      // Unassigned, a chord runs its default command or nothing, a separate key runs the command
+      // it stands in for, and other keys run their own command.
       int command = DisplayKeyOverrides.commandOf(key);
       if (command < 0) {
-        return DisplayKeyOverrides.NONE;
+        return DisplayKeyOverrides.defaultTarget(key);
       }
       int defaultCommand = DisplayKeyOverrides.defaultCommandOf(command);
       return defaultCommand == command ? null : DisplayKeyOverrides.commandTarget(defaultCommand);
@@ -70,6 +70,12 @@ final class DisplayKeyRemapper {
       }
     }
     return target;
+  }
+
+  /** Returns whether the keys of {@code event} were assigned a target of their own. */
+  boolean isAssigned(BrailleInputEvent event) {
+    String key = DisplayKeys.keyOf(event.getCommand(), event.getArgument());
+    return key != null && current().get(key) != null;
   }
 
   private DisplayKeyOverrides current() {

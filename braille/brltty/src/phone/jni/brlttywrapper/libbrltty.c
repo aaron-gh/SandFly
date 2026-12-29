@@ -114,6 +114,33 @@ findKeyName(const KeyTable* keyTable, const KeyValue* value);
 static void
 deallocateCommandQueueItem (void *item, void *data);
 
+typedef struct {
+  int command;
+} CommandQueueItem;
+
+// SandFly: key presses and releases, before the key table, for SandFly to give keys their
+// commands. Each item is encoded as (press << 16) | (group << 8) | number.
+extern int (*sandflyKeyEventHandler) (KeyGroup group, KeyNumber number, int press);
+static Queue *rawKeyQueue = NULL;
+
+static int
+queueRawKeyEvent(KeyGroup group, KeyNumber number, int press) {
+  if (!rawKeyQueue) {
+    return 0;
+  }
+  CommandQueueItem *item = malloc(sizeof(CommandQueueItem));
+  if (!item) {
+    logMallocError();
+    return 0;
+  }
+  item->command = ((press ? 1 : 0) << 16) | ((group & 0XFF) << 8) | (number & 0XFF);
+  if (!enqueueItem(rawKeyQueue, item)) {
+    free(item);
+    return 0;
+  }
+  return 1;
+}
+
 int
 brltty_initialize (const char* driverCode, const char* brailleDevice,
                    const char* tablesDir) {
@@ -178,6 +205,8 @@ brltty_initialize (const char* driverCode, const char* brailleDevice,
   brltty_handleCommand, NULL /* destroy handler */, NULL /* data */);
 
   commandQueue = newQueue(deallocateCommandQueueItem, /* compareItems= */NULL);
+  rawKeyQueue = newQueue(deallocateCommandQueueItem, /* compareItems= */NULL);
+  sandflyKeyEventHandler = queueRawKeyEvent;
 
   setAutorepeatProperties(&brailleDisplay, prefs.autorepeatEnabled,
                           PREFS2MSECS(prefs.longPressTime),
@@ -217,6 +246,11 @@ brltty_destroy(void) {
 
   deallocateQueue(commandQueue);
   commandQueue = NULL;
+  sandflyKeyEventHandler = NULL;
+  if (rawKeyQueue) {
+    deallocateQueue(rawKeyQueue);
+    rawKeyQueue = NULL;
+  }
 
   popCommandHandler();
   endCommandQueue();
@@ -254,9 +288,6 @@ brltty_readCommand(int *readDelayMillis) {
   return brltty_popCommand();
 }
 
-typedef struct {
-  int command;
-} CommandQueueItem;
 
 int
 brltty_handleCommand(int command, void *data) {
@@ -277,6 +308,20 @@ brltty_handleCommand(int command, void *data) {
   }
 
   return 0;
+}
+
+int
+brltty_popRawKey(void) {
+  if (!rawKeyQueue) {
+    return EOF;
+  }
+  CommandQueueItem *item = dequeueItem(rawKeyQueue);
+  if (!item) {
+    return EOF;
+  }
+  int value = item->command;
+  free(item);
+  return value;
 }
 
 int
@@ -416,6 +461,63 @@ getKeyTablePath(const char *tablesDir) {
 }
 
 int
+brltty_countKeyNames(void) {
+  KeyTable* keyTable = brailleDisplay.keyTable;
+  return keyTable == NULL ? 0 : keyTable->keyNames.count;
+}
+
+int
+brltty_listKeyNames(KeyNameCallback callback, void *data) {
+  KeyTable* keyTable = brailleDisplay.keyTable;
+  if (keyTable == NULL) {
+    return 0;
+  }
+  const KeyContext *context = getKeyContext(keyTable, KTB_CTX_DEFAULT);
+  for (unsigned int i = 0; i < keyTable->keyNames.count; ++i) {
+    const KeyNameEntry *entry = keyTable->keyNames.table[i];
+    int bits = 0;
+    if (context != NULL && context->mappedKeys.table != NULL) {
+      for (unsigned int m = 0; m < context->mappedKeys.count; ++m) {
+        const MappedKeyEntry *map = &context->mappedKeys.table[m];
+        if (map->keyValue.group == entry->value.group
+            && map->keyValue.number == entry->value.number) {
+          // As SandFly's BrailleInputEvent has them: dots 1 to 8 in bits 0 to 7, Space in
+          // bit 8 and Backspace in bit 9. BRLTTY keeps Space and Backspace in the extension
+          // field of a command.
+          int bit = map->keyboardFunction->bit;
+          bits = (bit & BRL_ALL_DOTS)
+              | ((bit & BRL_DOTC) ? 0X100 : 0)
+              | ((bit & KTB_DOTB) ? 0X200 : 0);
+          break;
+        }
+      }
+    }
+    if (!callback(entry->value.group, entry->value.number, bits, entry->name, data)) {
+      return 0;
+    }
+  }
+  return 1;
+}
+
+int
+brltty_hasBrailleKeyboard(void) {
+  KeyTable* keyTable = brailleDisplay.keyTable;
+  if (keyTable == NULL) {
+    return 0;
+  }
+  const KeyContext *context = getKeyContext(keyTable, KTB_CTX_DEFAULT);
+  if (context == NULL || context->mappedKeys.table == NULL) {
+    return 0;
+  }
+  for (unsigned int i = 0; i < context->mappedKeys.count; ++i) {
+    if (context->mappedKeys.table[i].keyboardFunction->bit & BRL_ALL_DOTS) {
+      return 1;
+    }
+  }
+  return 0;
+}
+
+int
 brltty_listKeyMap(KeyMapEntryCallback callback, void* data) {
   KeyTable* keyTable = brailleDisplay.keyTable;
   if (keyTable == NULL) {
@@ -454,6 +556,13 @@ listKeyBinding(const KeyBinding *binding, const KeyTable *keyTable,
   const char *keys[MAX_MODIFIERS_PER_COMBINATION + 2];
   int i;
   const KeyCombination *combination = &binding->keyCombination;
+  // SandFly: braille keyboard combinations aren't bound in the key table, so they aren't listed.
+  if (isBrailleKeyboardCombination(
+          (KeyTable *) keyTable, KTB_CTX_DEFAULT, combination->modifierKeys,
+          combination->modifierCount,
+          (combination->flags & KCF_IMMEDIATE_KEY) ? &combination->immediateKey : NULL)) {
+    return 1;
+  }
   for (i = 0; i < combination->modifierCount; ++i) {
     // Key values are sorted in this list for quick comparison,
     // the modifierPositions array is ordered according to how the

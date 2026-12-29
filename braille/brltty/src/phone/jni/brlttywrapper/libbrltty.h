@@ -109,6 +109,35 @@ brltty_getStatusCells(void);
 int
 brltty_getTextRows(void);
 
+/*
+ * Returns non-zero when the display has braille keyboard keys: keys mapped to dots.
+ */
+int
+brltty_hasBrailleKeyboard(void);
+
+/*
+ * Returns the next key press or release of the display, encoded as
+ * (press << 16) | (group << 8) | number, or EOF when there is none.
+ */
+int
+brltty_popRawKey(void);
+
+/*
+ * Callback for brltty_listKeyNames: the key value, the dots, Space and Backspace that the key is
+ * mapped to (dots 1 to 8 in bits 0 to 7, Space in bit 8, Backspace in bit 9), and its name.
+ * Returns non-zero to go on.
+ */
+typedef int (*KeyNameCallback)(int group, int number, int keyboardBits, const char *name,
+                               void *data);
+
+/* Returns how many key names the display's key table has. */
+int
+brltty_countKeyNames(void);
+
+/* Lists the key names of the display's key table. */
+int
+brltty_listKeyNames(KeyNameCallback callback, void *data);
+
 // Returns the number of text cells in each row.
 int
 brltty_getTextColumns(void);

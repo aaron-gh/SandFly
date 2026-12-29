@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Դիտարկման ռեժիմն օգտագործելու համար ձեզ անհրաժեշտ է ստեղների կանխադրված շարվածքից անցնել բարելավված շարվածքին։ Բրայլյան էկրանի համար որոշ հրամաններ կփոփոխվեն։</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Կարգավորումներ</string>
   <string name="bd_command_change_dialog_title">Որոշ հրամաններ թարմացվել են</string>
-  <string name="bd_command_change_dialog_message">Բրայլյան էկրանի այս հրամանները թարմացվել են SandFly-ի այս տարբերակում․\n\n• Նախորդ տարրը՝ սեղմեք կետ 1-ը և 7-ը\n\n• Հաջորդ տարրը՝ սեղմեք կետ 4-ը և 8-ը\n\n• Ընթերցման կառավարման նախորդ տարրը՝ սեղմեք կետ 2-ը, 3-ը, 7-ը և 8-ը\n\n• Ընթերցման կառավարման հաջորդ տարրը՝ սեղմեք կետ 5-ը, 6-ը, 7-ը և 8-ը</string>
   <string name="bd_preference_braille_contracted">Կրճատված տառատեսակ</string>
   <string name="bd_preference_braille_uncontracted">Չկրճատված տառատեսակ</string>
   <string name="bd_braille_grade_tips">Բրայլյան էկրանի միջոցով բրայլյան գրերի կրճատված ռեժիմը միացնելու կամ անջատելու համար սեղմեք բացատը և 1, 2, 4, 5 կետերը։\n\nԱյս հրամանը կաշխատի, եթե դուք օգտագործում եք լեզու, որը բրայլյան երկու տառատեսակներն էլ ունի։</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Ցույց տալ սարքի հաղորդագրությունները</string>
   <string name="bd_preference_popup_announcement_summary">Ցույց տալ սարքում հաղորդագրությունները, օրինակ՝ հավելվածների ծանուցումները և մուտքային զանգերը բրայլյան էկրանին</string>
   <string name="bd_preference_popup_announcement_history_title">Պահել սարքի հաղորդագրությունները</string>
-  <string name="bd_preference_popup_announcement_history_summary">Վերջին զանգերը, հավելվածների ծանուցումները և այլ բաներ ստանալու համար սեղմեք բացատ + 1, 3, 4, 5, 7 և 8 կետերը։</string>
+  <string name="bd_preference_popup_announcement_history_summary">Վերջին զանգերը, հավելվածների ծանուցումները և այլ բաներ ստանալու համար սեղմեք բացատ + 1, 3, 4, 5 և 6 կետերը։</string>
   <string name="bd_preference_caption_title">Ցույց տալ ենթագրերը բրայլյան էկրանին</string>
   <string name="bd_preference_caption_summary">Տեսանյութերի և այլ մեդիա նյութերի համար</string>
   <string name="bd_bt_connection_with_device_failed_message">Չհաջողվեց կապ հաստատել սարքի հետ (%s)։ Նորից փորձեք։</string>
@@ -303,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Բովանդակություն</string>
   <string name="bd_cmd_subcategory_title_headings">Վերնագրեր</string>
   <string name="bd_cmd_subcategory_title_controls">Կարգավորումներ</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Արագ բացեք վեբ էջերը՝ օգտագործելով դիտարկման ռեժիմին անցնելու հրամանը, ապա մուտքագրելով ստեղնաշարի ստորև դյուրանցումները\n\nԴյուրանցումները նաև կարելի է օգտագործել՝ առանց անցնելու դիտարկման ռեժիմին, սակայն ավելացնելով կետ 8-ը «Հաջորդ» հրամաններին</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Արագ բացեք վեբ էջերը՝ օգտագործելով դիտարկման ռեժիմին անցնելու հրամանը, ապա մուտքագրելով ստեղնաշարի ստորև դյուրանցումները</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Նավիգացիան աղյուսակում</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Անջատե՞լ բրայլյան էկրանի կարգավորումը</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Ցանկացած ժամանակ կարող եք SandFly-ի կարգավորումներում այն նորից միացնել</string>

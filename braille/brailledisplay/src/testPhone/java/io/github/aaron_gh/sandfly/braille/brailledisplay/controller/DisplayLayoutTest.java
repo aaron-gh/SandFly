@@ -22,7 +22,8 @@ public class DisplayLayoutTest {
         rows,
         columns,
         graphicWidth,
-        graphicHeight);
+        graphicHeight,
+        /* brailleKeyboard= */ true);
   }
 
   @Test

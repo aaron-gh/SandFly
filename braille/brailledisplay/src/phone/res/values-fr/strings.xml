@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Pour utiliser le mode navigation, passez du jeu de raccourcis clavier par défaut au jeu de raccourcis clavier amélioré. Cela mettra à jour certaines commandes de votre plage braille.</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Paramètres</string>
   <string name="bd_command_change_dialog_title">Certaines commandes ont été mises à jour</string>
-  <string name="bd_command_change_dialog_message">Les commandes de plage braille suivantes ont été mises à jour dans cette version de SandFly :\n\n• Élément précédent : appuyer sur les points 1 et 7\n\n• Élément suivant : appuyer sur les points 4 et 8\n\n• Contrôle de lecture précédent : appuyer sur les points 2, 3, 7 et 8\n\n• Contrôle de lecture suivant : appuyer sur les points 5, 6, 7 et 8</string>
   <string name="bd_preference_braille_contracted">Braille abrégé</string>
   <string name="bd_preference_braille_uncontracted">Braille intégral</string>
   <string name="bd_braille_grade_tips">Pour basculer rapidement entre le braille abrégé et le braille intégral avec une plage braille, appuyez sur la barre d\'espacement et sur les points 1, 2, 4 et 5.\n\nCette commande fonctionne si vous utilisez une langue qui emploie ces deux niveaux de braille.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Afficher les messages de l\'appareil</string>
   <string name="bd_preference_popup_announcement_summary">Afficher les messages de l\'appareil, comme les notifications d\'applis et les appels entrants, sur la plage braille</string>
   <string name="bd_preference_popup_announcement_history_title">Enregistrer les messages de l\'appareil</string>
-  <string name="bd_preference_popup_announcement_history_summary">Appuyer sur Espace et sur les points 1, 3, 4, 5, 7 et 8 pour obtenir une liste des appels récents, des notifications d\'applis et d\'autres informations</string>
+  <string name="bd_preference_popup_announcement_history_summary">Appuyer sur Espace et sur les points 1, 3, 4, 5 et 6 pour obtenir une liste des appels récents, des notifications d\'applis et d\'autres informations</string>
   <string name="bd_preference_caption_title">Afficher les sous-titres sur la plage braille</string>
   <string name="bd_preference_caption_summary">Pour les vidéos et autres contenus multimédias</string>
   <string name="bd_bt_connection_with_device_failed_message">Impossible de se connecter à %s. Réessayez.</string>
@@ -303,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Contenu</string>
   <string name="bd_cmd_subcategory_title_headings">Titres</string>
   <string name="bd_cmd_subcategory_title_controls">Commandes</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Vous pouvez naviguer rapidement sur les pages Web en utilisant la commande permettant de passer en mode navigation, puis en saisissant les raccourcis clavier (sous forme de lettre ou de nombre) suivants\n\nCes raccourcis peuvent également être utilisés sans passer en mode navigation, mais vous devrez ajouter le point 8 aux commandes \"suivant\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Vous pouvez naviguer rapidement sur les pages Web en utilisant la commande permettant de passer en mode navigation, puis en saisissant les raccourcis clavier (sous forme de lettre ou de nombre) suivants</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Navigation dans le tableau</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Désactiver le paramètre de la plage braille ?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Vous pouvez le réactiver à tout moment dans les paramètres SandFly</string>

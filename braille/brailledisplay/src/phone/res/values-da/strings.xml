@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Hvis du vil bruge browsertilstand, skal du skifte fra standardtastaturoversigten til den forbedrede tastaturoversigt. Denne ændring opdaterer nogle af dine kommandoer for brailleskærme</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Indstillinger</string>
   <string name="bd_command_change_dialog_title">Nogle kommandoer er blevet opdateret</string>
-  <string name="bd_command_change_dialog_message">Disse kommandoer til brailleskærmen er opdateret i denne version af SandFly:\n\n• Forrige element: Tryk på punkt 1 og 7\n\n• Næste element: Tryk på punkt 4 og 8\n\n• Forrige indstilling for oplæsning: Tryk på punkt 2, 3, 7 og 8\n\n• Næste indstilling for oplæsning: Tryk på punkt 5, 6, 7 og 8</string>
   <string name="bd_preference_braille_contracted">Forkortet braille</string>
   <string name="bd_preference_braille_uncontracted">Uforkortet braille</string>
   <string name="bd_braille_grade_tips">Hvis du hurtigt vil skifte mellem forkortet og uforkortet braille på en brailleskærm, skal du trykke på mellemrumstasten samt punkt 1, 2, 4 og 5.\n\nDenne kommando fungerer, hvis du bruger et sprog med begge forkortelsesgrader.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Vis enhedsmeddelelser</string>
   <string name="bd_preference_popup_announcement_summary">Vis enhedsmeddelelser, f.eks. appnotifikationer og indgående opkald, på brailleskærmen</string>
   <string name="bd_preference_popup_announcement_history_title">Gem enhedsmeddelelser</string>
-  <string name="bd_preference_popup_announcement_history_summary">Tryk på mellemrumstasten og punkt 1, 3, 4, 5, 7 og 8 for at se en liste over seneste opkald, appnotifikationer m.m.</string>
+  <string name="bd_preference_popup_announcement_history_summary">Tryk på mellemrumstasten og punkt 1, 3, 4, 5 og 6 for at se en liste over seneste opkald, appnotifikationer m.m.</string>
   <string name="bd_preference_caption_title">Vis undertekster på brailleskærm</string>
   <string name="bd_preference_caption_summary">Til videoer og andre medier</string>
   <string name="bd_bt_connection_with_device_failed_message">Der kan ikke oprettes forbindelse til %s. Prøv igen.</string>
@@ -303,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Indhold</string>
   <string name="bd_cmd_subcategory_title_headings">Overskrifter</string>
   <string name="bd_cmd_subcategory_title_controls">Styringselementer</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Naviger hurtigt på websider ved at bruge kommandoen til at gå til browsertilstand, og indtast derefter følgende bogstavs- eller talgenveje\n\nGenvejene kan også bruges uden at gå til browsertilstand, men du skal føje punkt 8 til \"næste\"-kommandoer</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Naviger hurtigt på websider ved at bruge kommandoen til at gå til browsertilstand, og indtast derefter følgende bogstavs- eller talgenveje</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Tabelnavigation</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Vil du deaktivere indstillingen for brailleskærmen?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Du kan til enhver tid aktivere denne indstilling i SandFly-indstillingerne</string>

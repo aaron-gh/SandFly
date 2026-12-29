@@ -224,6 +224,14 @@ extern int compareKeyBindings (const KeyBinding *binding1, const KeyBinding *bin
 extern int compareHotkeyEntries (const HotkeyEntry *hotkey1, const HotkeyEntry *hotkey2);
 extern int compareMappedKeyEntries (const MappedKeyEntry *map1, const MappedKeyEntry *map2);
 
+#ifdef __ANDROID__
+extern int isBrailleKeyboardCombination (
+  KeyTable *table, unsigned char context,
+  const KeyValue *keys, unsigned int count,
+  const KeyValue *extraKey
+);
+#endif /* __ANDROID__ */
+
 extern STR_DECLARE_FORMATTER(formatKeyName, KeyTable *table, const KeyValue *value);
 extern STR_DECLARE_FORMATTER(formatKeyCombination, KeyTable *table, const KeyCombination *combination);
 

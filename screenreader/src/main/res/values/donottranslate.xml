@@ -4718,6 +4718,22 @@
   <string name="shortcut_value_braille_command_profiles" translatable="false">BRAILLE_COMMAND_PROFILES</string>
   <string name="shortcut_value_next_braille_command_profile" translatable="false">NEXT_BRAILLE_COMMAND_PROFILE</string>
   <string name="shortcut_value_previous_braille_command_profile" translatable="false">PREVIOUS_BRAILLE_COMMAND_PROFILE</string>
+  <string name="shortcut_value_press_key_tab" translatable="false">PRESS_KEY:TAB</string>
+  <string name="shortcut_value_press_key_shift_tab" translatable="false">PRESS_KEY:SHIFT+TAB</string>
+  <string name="shortcut_value_press_key_escape" translatable="false">PRESS_KEY:ESCAPE</string>
+  <string name="shortcut_value_press_key_enter" translatable="false">PRESS_KEY:ENTER</string>
+  <string name="shortcut_value_press_key_up" translatable="false">PRESS_KEY:DPAD_UP</string>
+  <string name="shortcut_value_press_key_down" translatable="false">PRESS_KEY:DPAD_DOWN</string>
+  <string name="shortcut_value_press_key_left" translatable="false">PRESS_KEY:DPAD_LEFT</string>
+  <string name="shortcut_value_press_key_right" translatable="false">PRESS_KEY:DPAD_RIGHT</string>
+  <string name="shortcut_value_press_key_home" translatable="false">PRESS_KEY:MOVE_HOME</string>
+  <string name="shortcut_value_press_key_end" translatable="false">PRESS_KEY:MOVE_END</string>
+  <string name="shortcut_value_press_key_page_up" translatable="false">PRESS_KEY:PAGE_UP</string>
+  <string name="shortcut_value_press_key_page_down" translatable="false">PRESS_KEY:PAGE_DOWN</string>
+  <string name="shortcut_value_press_key_forward_delete" translatable="false">PRESS_KEY:FORWARD_DEL</string>
+  <string name="shortcut_value_key_modifier_control" translatable="false">KEY_MODIFIER:CTRL</string>
+  <string name="shortcut_value_key_modifier_alt" translatable="false">KEY_MODIFIER:ALT</string>
+  <string name="shortcut_value_key_modifier_shift" translatable="false">KEY_MODIFIER:SHIFT</string>
   <string name="pref_handwriting_keyboard_key" translatable="false">pref_handwriting_keyboard</string>
   <!-- How long handwriting waits after a stroke for the next one, in milliseconds. -->
   <string name="pref_handwriting_wait_key" translatable="false">pref_handwriting_wait</string>

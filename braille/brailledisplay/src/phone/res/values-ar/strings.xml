@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">لاستخدام \"وضع التصفّح\"، عليك التبديل من خريطة المفاتيح التلقائية إلى خريطة المفاتيح المحسّنة. وسيؤدي هذا التغيير إلى تعديل بعض أوامر جهاز العرض بلغة برايل.</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">الإعدادات</string>
   <string name="bd_command_change_dialog_title">تم تعديل بعض الأوامر</string>
-  <string name="bd_command_change_dialog_message">‏تم تعديل أوامر أجهزة العرض بلغة برايل التالية في إصدار SandFly هذا:\n\n• العنصر السابق: اضغط على النقاط 1 و7\n\n• العنصر التالي: اضغط على 4 و8\n\n• العنصر السابق للتحكّم في القراءة: اضغط على 2 و3 و7 و8\n\n• العنصر التالي للتحكّم في القراءة: اضغط على 5 و6 و7 و8</string>
   <string name="bd_preference_braille_contracted">لغة برايل المختصرة</string>
   <string name="bd_preference_braille_uncontracted">لغة برايل غير المختصرة</string>
   <string name="bd_braille_grade_tips">‏للتبديل سريعًا بين لغة برايل المختصرة ولغة برايل غير المختصرة باستخدام جهاز عرض بلغة برايل، اضغط على مفتاح المسافة والنقاط 1 و2 و4 و5.\n\nيعمل هذا الأمر إذا كنت تستخدم لغة تتضمّن كلتا درجتَي لغة برايل.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">عرض رسائل الجهاز</string>
   <string name="bd_preference_popup_announcement_summary">عرض رسائل الجهاز، مثل إشعارات التطبيقات والمكالمات الواردة، على جهاز العرض بلغة برايل</string>
   <string name="bd_preference_popup_announcement_history_title">حفظ رسائل الجهاز</string>
-  <string name="bd_preference_popup_announcement_history_summary">يُرجى الضغط على مفتاح المسافة والنقاط 1 و3 و4 و5 و7 و8 للحصول على قائمة بالمكالمات الأخيرة وإشعارات التطبيقات والمزيد</string>
+  <string name="bd_preference_popup_announcement_history_summary">يُرجى الضغط على مفتاح المسافة والنقاط 1 و3 و4 و5 و6 للحصول على قائمة بالمكالمات الأخيرة وإشعارات التطبيقات والمزيد</string>
   <string name="bd_preference_caption_title">عرض الترجمة والشرح على جهاز العرض بلغة برايل</string>
   <string name="bd_preference_caption_summary">للفيديوهات والوسائط الأخرى</string>
   <string name="bd_bt_connection_with_device_failed_message">يتعذّر الاتصال بالجهاز %s. يُرجى إعادة المحاولة.</string>
@@ -311,7 +310,7 @@
   <string name="bd_cmd_subcategory_title_content">المحتوى</string>
   <string name="bd_cmd_subcategory_title_headings">العناوين</string>
   <string name="bd_cmd_subcategory_title_controls">عناصر التحكّم</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">‏يمكنك التنقّل بين صفحات الويب بسرعة باستخدام أمر الدخول إلى \"وضع التصفّح\"، ثم كتابة اختصارات الأحرف أو الأرقام التالية\n\nيمكن أيضًا استخدام هذه الاختصارات بدون الدخول إلى \"وضع التصفّح\"، ولكن عليك إضافة النقطة 8 إلى أوامر \"التالي\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">‏يمكنك التنقّل بين صفحات الويب بسرعة باستخدام أمر الدخول إلى \"وضع التصفّح\"، ثم كتابة اختصارات الأحرف أو الأرقام التالية</string>
   <string name="bd_cmd_subcategory_title_web_navigation">التنقّل في الجدول</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">هل تريد إيقاف إعدادات جهاز العرض بلغة برايل؟</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">‏يمكنك تفعيل إعدادات جهاز العرض بلغة برايل مرة أخرى في أي وقت من خلال إعدادات SandFly.</string>

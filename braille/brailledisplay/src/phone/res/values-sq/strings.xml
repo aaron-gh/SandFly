@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Për të përdorur modalitetin e shfletimit, do të të duhet të kalosh nga harta e parazgjedhur e tasteve në hartën e përmirësuar të tasteve. Ky ndryshim do të përditësojë disa nga komandat e ekranit breil</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Cilësimet</string>
   <string name="bd_command_change_dialog_title">Disa komanda janë përditësuar</string>
-  <string name="bd_command_change_dialog_message">Këto komanda për ekranin breil janë përditësuar në këtë version të SandFly:\n\n• Artikulli i mëparshëm: Shtyp pikat 1, 7\n\n• Artikulli tjetër: Shtyp pikat 4, 8\n\n• Kontrolli i mëparshëm i leximit: Shtyp pikat 2, 3, 7, 8\n\n• Kontrolli tjetër i leximit: Shtyp pikat 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">Forma e shkurtuar e shkrimit breil</string>
   <string name="bd_preference_braille_uncontracted">Forma e pashkurtuar e shkrimit breil</string>
   <string name="bd_braille_grade_tips">Për të ndërruar me shpejtësi mes formës së shkurtuar dhe të pashkurtuar duke përdorur një ekran breil, shtyp tastin e hapësirës dhe pikat 1, 2, 4, 5.\n\nKjo komandë funksionon nëse po përdor një gjuhë me të dyja format e shkrimit breil.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Shfaq mesazhet e pajisjes</string>
   <string name="bd_preference_popup_announcement_summary">Shfaq mesazhet e pajisjes, si p.sh. njoftimet e aplikacioneve dhe telefonatat hyrëse, në ekranin breil</string>
   <string name="bd_preference_popup_announcement_history_title">Ruaj mesazhet e pajisjes</string>
-  <string name="bd_preference_popup_announcement_history_summary">Shtyp tastin e hapësirës dhe pikat 1, 3, 4, 5, 7, 8 për të marrë një listë të telefonatave të fundit, njoftimeve të aplikacioneve etj.</string>
+  <string name="bd_preference_popup_announcement_history_summary">Shtyp tastin e hapësirës dhe pikat 1, 3, 4, 5, 6 për të marrë një listë të telefonatave të fundit, njoftimeve të aplikacioneve etj.</string>
   <string name="bd_preference_caption_title">Shfaq titrat në ekranin breil</string>
   <string name="bd_preference_caption_summary">Për videot dhe media të tjera</string>
   <string name="bd_bt_connection_with_device_failed_message">Nuk mund të lidhet me %s. Provo sërish.</string>
@@ -303,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Përmbajtja</string>
   <string name="bd_cmd_subcategory_title_headings">Titujt</string>
   <string name="bd_cmd_subcategory_title_controls">Kontrollet</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Mund të navigosh me shpejtësi në faqet e uebit duke përdorur komandën për të hyrë në modalitetin e shfletimit dhe duke shkruar më pas shkurtoret e mëposhtme me shkronja ose numra\n\nKëto shkurtore mund të përdoren edhe pa hyrë në modalitetin e shfletimit, por do të duhet të shtosh pikën 8 te komandat \"para\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Mund të navigosh me shpejtësi në faqet e uebit duke përdorur komandën për të hyrë në modalitetin e shfletimit dhe duke shkruar më pas shkurtoret e mëposhtme me shkronja ose numra</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Navigimi në tabelë</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Të çaktivizohet cilësimi i ekranit breil?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Mund ta aktivizosh sërish në çdo kohë te Cilësimet e SandFly</string>

@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Lai izmantotu pārlūkošanas režīmu, jums būs jāpārslēdzas no noklusējuma taustiņu piesaistes uz uzlaboto taustiņu piesaisti. Veicot šīs izmaiņas, tiks atjauninātas dažas jūsu Braila displeja komandas.</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Iestatījumi</string>
   <string name="bd_command_change_dialog_title">Dažas komandas ir atjauninātas</string>
-  <string name="bd_command_change_dialog_message">Šajā SandFly versijā tika atjauninātas tālāk norādītās Braila displeja komandas.\n\n• Iepriekšējais vienums: nospiediet 1., 7. punktu.\n\n• Nākamais vienums: nospiediet 4., 8. punktu.\n\n• Iepriekšējā lasīšanas vadīkla: nospiediet 2., 3., 7., 8. punktu.\n\n• Nākamā lasīšanas vadīkla: nospiediet 5., 6., 7., 8. punktu.</string>
   <string name="bd_preference_braille_contracted">Saīsinātais Braila raksts</string>
   <string name="bd_preference_braille_uncontracted">Nesaīsinātais Braila raksts</string>
   <string name="bd_braille_grade_tips">Lai ātri pārietu no saīsināta raksta uz nesaīsinātu vai otrādi, izmantojot Braila displeju, nospiediet atstarpes taustiņu un pirmo, otro, ceturto un piekto punktu.\n\nŠī komanda darbojas, ja izmantojat valodu, kurā ir pieejamas abas Braila raksta pakāpes.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Rādīt ierīces ziņojumus</string>
   <string name="bd_preference_popup_announcement_summary">Rādīt Braila displejā ierīces ziņojumus, piemēram, lietotņu paziņojumus un ienākošos zvanus</string>
   <string name="bd_preference_popup_announcement_history_title">Saglabāt ierīces ziņojumus</string>
-  <string name="bd_preference_popup_announcement_history_summary">Nospiežot atstarpi un 1., 3.–5., 7.–8. punktu, tiek parādīts saraksts ar nesenajiem zvaniem, lietotņu paziņojumiem un citu informāciju</string>
+  <string name="bd_preference_popup_announcement_history_summary">Nospiežot atstarpi un 1., 3.–5.–6. punktu, tiek parādīts saraksts ar nesenajiem zvaniem, lietotņu paziņojumiem un citu informāciju</string>
   <string name="bd_preference_caption_title">Rādīt subtitrus Braila displejā</string>
   <string name="bd_preference_caption_summary">Videoklipiem un citam multivides saturam</string>
   <string name="bd_bt_connection_with_device_failed_message">Nevar izveidot savienojumu ar šo ierīci: %s. Mēģiniet vēlreiz.</string>
@@ -305,7 +304,7 @@
   <string name="bd_cmd_subcategory_title_content">Saturs</string>
   <string name="bd_cmd_subcategory_title_headings">Virsraksti</string>
   <string name="bd_cmd_subcategory_title_controls">Vadīklas</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Tīmekļa lapās varat ātri pārvietoties starp vienumiem, izmantojot komandu pāriešanai pārlūkošanas režīmā un pēc tam ievadot tālāk norādītās burtu vai ciparu saīsnes.\n\nŠīs saīsnes var izmantot arī bez pāriešanas pārlūkošanas režīmā, taču komandām pāriešanai uz priekšu būs jāpievieno 8. punkts.</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Tīmekļa lapās varat ātri pārvietoties starp vienumiem, izmantojot komandu pāriešanai pārlūkošanas režīmā un pēc tam ievadot tālāk norādītās burtu vai ciparu saīsnes.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Navigācija tabulā</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Vai vēlaties izslēgt Braila displeja iestatīšanas dialogu?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Jebkurā laikā varēsiet to atkal ieslēgt SandFly iestatījumos</string>

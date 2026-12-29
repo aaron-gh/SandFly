@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">برای استفاده از «حالت مرور»، باید از نقشه‌کلید پیش‌فرض به نقشه‌کلید بهبودیافته بروید. این تغییر باعث به‌روز شدن برخی‌از فرمان‌های نمایشگر بریل خواهد شد</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">تنظیمات</string>
   <string name="bd_command_change_dialog_title">برخی‌از فرمان‌ها به‌روز شده‌اند</string>
-  <string name="bd_command_change_dialog_message">‏این فرمان‌های نمایشگر بریل در این نسخه SandFly به‌روز شده‌اند:\n\n• مورد قبلی: نقطه‌های ۱، ۷ را فشار دهید\n\n• مورد بعدی: نقطه‌های ۴، ۸ را فشار دهید\n\n• کنترل خواندن قبلی: نقطه‌های ۲، ۳، ۷، ۸ را فشار دهید\n\n• کنترل خواندن بعدی: نقطه‌های ۵، ۶، ۷، ۸ را فشار دهید</string>
   <string name="bd_preference_braille_contracted">بریل اختصاری</string>
   <string name="bd_preference_braille_uncontracted">بریل غیراختصاری</string>
   <string name="bd_braille_grade_tips">‏برای جابه‌جایی سریع بین استفاده اختصاری و غیراختصاری از نمایشگر بریل، کلید فاصله و نقطه‌های ۱، ۲، ۴، و ۵ را فشار دهید.\n\nاگر از زبانی با هر دو درجه بریل استفاده می‌کنید، این فرمان کار می‌کند.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">نمایش پیام‌های دستگاه</string>
   <string name="bd_preference_popup_announcement_summary">نمایش پیام‌های دستگاه، مانند اعلان‌های برنامه و تماس‌های ورودی، در نمایشگر بریل</string>
   <string name="bd_preference_popup_announcement_history_title">ذخیره پیام‌های دستگاه</string>
-  <string name="bd_preference_popup_announcement_history_summary">برای دریافت فهرستی از تماس‌های اخیر، اعلان‌های برنامه، و موارد بیشتر، فاصله و نقطه‌های ۱، ۳، ۴، ۵، ۷، ۸ را فشار دهید</string>
+  <string name="bd_preference_popup_announcement_history_summary">برای دریافت فهرستی از تماس‌های اخیر، اعلان‌های برنامه، و موارد بیشتر، فاصله و نقطه‌های ۱، ۳، ۴، ۵، ۶ را فشار دهید</string>
   <string name="bd_preference_caption_title">نمایش زیرنویس ناشنوایان در نمایشگر بریل</string>
   <string name="bd_preference_caption_summary">برای ویدیوها و سایر رسانه‌ها</string>
   <string name="bd_bt_connection_with_device_failed_message">برقراری اتصال به %s ممکن نیست. دوباره امتحان کنید.</string>
@@ -303,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">محتوا</string>
   <string name="bd_cmd_subcategory_title_headings">عنوان‌ها</string>
   <string name="bd_cmd_subcategory_title_controls">کنترل‌ها</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">‏بااستفاده از فرمان برای وارد شدن به حالت مرور، می‌توانید صفحات وب را به‌سرعت پیمایش کنید، سپس میان‌برهای حرفی یا عددی زیر را تایپ کنید\n\nاین میان‌برها را می‌توان بدون وارد شدن به حالت مرور نیز استفاده کرد، اما باید نقطه ۸ را به فرمان‌های «بعدی» اضافه کنید</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">‏بااستفاده از فرمان برای وارد شدن به حالت مرور، می‌توانید صفحات وب را به‌سرعت پیمایش کنید، سپس میان‌برهای حرفی یا عددی زیر را تایپ کنید</string>
   <string name="bd_cmd_subcategory_title_web_navigation">پیمایش جدول</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">تنظیم نمایشگر بریل خاموش شود؟</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">‏هروقت بخواهید می‌توانید این ویژگی را در تنظیمات SandFly دوباره روشن کنید</string>

@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">బ్రౌజింగ్ మోడ్‌ను ఉపయోగించడానికి, మీరు ఆటోమేటిక్‌గా సెట్ చేయబడిన కీ-మ్యాప్ నుండి మెరుగుపరచబడిన కీ-మ్యాప్‌కు స్విచ్ అవ్వాలి. ఈ మార్పు మీ బ్రెయిలీ డిస్‌ప్లే కమాండ్‌లలో కొన్నింటిని అప్‌డేట్ చేస్తుంది</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">సెట్టింగ్‌లు</string>
   <string name="bd_command_change_dialog_title">కొన్ని కమాండ్‌లు అప్‌డేట్ అయ్యాయి</string>
-  <string name="bd_command_change_dialog_message">SandFly ఈ వెర్షన్‌లో ఈ బ్రెయిలీ డిస్‌ప్లే కమాండ్‌లు అప్‌డేట్ చేయబడ్డాయి:\n\n• మునుపటి అంశం: డాట్స్ 1, 7ను నొక్కండి\n\n• తర్వాత అంశం: డాట్స్ 4, 8ను నొక్కండి\n\n• మునుపటి రీడింగ్ కంట్రోల్: డాట్స్ 2, 3, 7, 8ను నొక్కండి\n\n• తర్వాతి రీడింగ్ కంట్రోల్: డాట్స్ 5, 6, 7, 8ను నొక్కండి</string>
   <string name="bd_preference_braille_contracted">కాంట్రాక్టెడ్ బ్రెయిలీ</string>
   <string name="bd_preference_braille_uncontracted">అన్‌కాంట్రాక్టెడ్ బ్రెయిలీ</string>
   <string name="bd_braille_grade_tips">బ్రెయిలీ డిస్‌ప్లేను ఉపయోగించి కాంట్రాక్టెడ్, అన్‌కాంట్రాక్టెడ్ మధ్య త్వరగా మారడానికి, spaceను, 1, 2, 4, 5 డాట్‌లను నొక్కండి.\n\nమీరు రెండూ బ్రెయిలీ గ్రేడ్‌లు ఉన్న భాషను ఉపయోగిస్తుంటే, ఈ కమాండ్ పని చేస్తుంది.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">డివైజ్ మెసేజ్‌లను చూపండి</string>
   <string name="bd_preference_popup_announcement_summary">యాప్ నోటిఫికేషన్‌లు, ఇన్‌కమింగ్ కాల్స్ వంటి డివైజ్ మెసేజ్‌లను బ్రెయిలీ డిస్‌ప్లేలో చూపండి</string>
   <string name="bd_preference_popup_announcement_history_title">డివైజ్ మెసేజ్‌లను సేవ్ చేయండి</string>
-  <string name="bd_preference_popup_announcement_history_summary">ఇటీవలి కాల్స్, యాప్ నోటిఫికేషన్‌లు, మరిన్ని కలిగిన లిస్ట్‌ను పొందడానికి స్పేస్‌ను, 1, 3, 4, 5, 7, 8 డాట్స్‌ను నొక్కండి</string>
+  <string name="bd_preference_popup_announcement_history_summary">ఇటీవలి కాల్స్, యాప్ నోటిఫికేషన్‌లు, మరిన్ని కలిగిన లిస్ట్‌ను పొందడానికి స్పేస్‌ను, 1, 3, 4, 5, 6 డాట్స్‌ను నొక్కండి</string>
   <string name="bd_preference_caption_title">బ్రెయిలీ డిస్‌ప్లేలో క్యాప్షన్‌లు చూపండి</string>
   <string name="bd_preference_caption_summary">వీడియోలు, ఇతర మీడియా కోసం</string>
   <string name="bd_bt_connection_with_device_failed_message">%sకు కనెక్ట్ చేయడం సాధ్యపడదు. మళ్లీ ట్రై చేయండి.</string>
@@ -303,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">కంటెంట్</string>
   <string name="bd_cmd_subcategory_title_headings">హెడింగ్‌లు</string>
   <string name="bd_cmd_subcategory_title_controls">కంట్రోల్స్</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">బ్రౌజ్ మోడ్‌లోకి ఎంటర్ కావడానికి, కమాండ్‌ను ఉపయోగించి, కింది అక్షరం లేదా నంబర్ షార్ట్‌కట్‌లను టైప్ చేయడం ద్వారా మీరు వెబ్ పేజీలను త్వరగా నావిగేట్ చేయవచ్చు\n\nఈ షార్ట్‌కట్‌లను బ్రౌజ్ మోడ్‌లోకి ప్రవేశించకుండా కూడా ఉపయోగించవచ్చు, కానీ మీరు \"తదుపరి\" కమాండ్‌లకు డాట్ 8 జోడించాలి</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">బ్రౌజ్ మోడ్‌లోకి ఎంటర్ కావడానికి, కమాండ్‌ను ఉపయోగించి, కింది అక్షరం లేదా నంబర్ షార్ట్‌కట్‌లను టైప్ చేయడం ద్వారా మీరు వెబ్ పేజీలను త్వరగా నావిగేట్ చేయవచ్చు</string>
   <string name="bd_cmd_subcategory_title_web_navigation">టేబుల్ నావిగేషన్</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">బ్రెయిలీ డిస్‌ప్లే సెట్టింగ్‌ను ఆఫ్ చేయాలా?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">మీరు SandFly సెట్టింగ్‌లలో ఎప్పుడైనా దాన్ని మళ్లీ ఆన్ చేయవచ్చు</string>

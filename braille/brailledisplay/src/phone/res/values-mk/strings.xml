@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">За да го користите режимот на прелистување, треба да се префрлите од стандардниот распоред на копчиња на подобрениот распоред на копчиња. Променава ќе ажурира некои од вашите наредби на уредот за приказ на брајово писмо.</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Поставки</string>
   <string name="bd_command_change_dialog_title">Некои наредби се ажурирани</string>
-  <string name="bd_command_change_dialog_message">Наредбиве за уред за приказ на брајово писмо се ажурирани во оваа верзија на SandFly:\n\n• Претходна ставка: Притиснете ги точките 1, 7\n\n• Следна ставка: Притиснете ги точките 4, 8\n\n• Претходна контрола за читање: Притиснете ги точките 2, 3, 7, 8\n\n• Следна контрола за читање: Притиснете ги точките 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">Скратено брајово писмо</string>
   <string name="bd_preference_braille_uncontracted">Нескратено брајово писмо</string>
   <string name="bd_braille_grade_tips">За брзо префрлање меѓу скратено и нескратено писмо на уред за приказ на брајово писмо, притиснете space и точките 1, 2, 4, 5.\n\nОваа наредба функционира само ако користите јазик со двете нивоа на брајово писмо.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Прикажување пораки од уредот</string>
   <string name="bd_preference_popup_announcement_summary">Прикажувај пораки од уредот, како што се известувањата за апликации и дојдовните повици, на уредот за приказ на брајово писмо</string>
   <string name="bd_preference_popup_announcement_history_title">Зачувување пораки на уредот</string>
-  <string name="bd_preference_popup_announcement_history_summary">Притиснете Space и точките 1, 3, 4, 5, 7, 8 за да добиете список со неодамнешните повици, известувањата за апликации и друго</string>
+  <string name="bd_preference_popup_announcement_history_summary">Притиснете Space и точките 1, 3, 4, 5, 6 за да добиете список со неодамнешните повици, известувањата за апликации и друго</string>
   <string name="bd_preference_caption_title">Прикажувај титлови на уредот за приказ на брајово писмо</string>
   <string name="bd_preference_caption_summary">За видеа и други аудиовизуелни содржини</string>
   <string name="bd_bt_connection_with_device_failed_message">Не може да се поврзе со %s. Обидете се повторно.</string>
@@ -303,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Содржини</string>
   <string name="bd_cmd_subcategory_title_headings">Наслови</string>
   <string name="bd_cmd_subcategory_title_controls">Контроли</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Може брзо да се префрлате од едни на други веб-страници со користење на наредбата за влегување во режим на прелистување, а потоа со внесување на следниве кратенки за букви или броеви\n\nКратенкиве може да се користат и без да се влезе во режим на прелистување, но ќе треба да ја додадете точката 8 на наредбите „следно“</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Може брзо да се префрлате од едни на други веб-страници со користење на наредбата за влегување во режим на прелистување, а потоа со внесување на следниве кратенки за букви или броеви</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Движење низ табелата</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Да се исклучи поставката за уредот за приказ на брајово писмо?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Може да ја вклучите повторно во секое време во поставките за SandFly</string>

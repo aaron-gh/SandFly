@@ -515,6 +515,22 @@ public class BrailleInputEvent implements Parcelable {
    */
   public static final int CMD_ROUTE_LINE = 208;
 
+  /**
+   * A key of the display was pressed, before SandFly gives it a command. The argument is
+   * (group << 8) | number, the BRLTTY key value. Only {@link BrlttyEncoder} sees it.
+   */
+  public static final int CMD_RAW_KEY_PRESS = 209;
+
+  /** A key of the display was released; see {@link #CMD_RAW_KEY_PRESS}. */
+  public static final int CMD_RAW_KEY_RELEASE = 210;
+
+  /**
+   * Keys of the display that aren't braille keyboard keys were pressed together, such as a rocker
+   * bar or a joystick direction. The argument is an index for {@link KeyCombinations}, which has
+   * the names of the keys and the routing key among them.
+   */
+  public static final int CMD_KEY_COMBINATION = 211;
+
   // Meanings of the argument to a command.
 
   /** This command doesn't have an argument. */

@@ -104,6 +104,9 @@ static jint cmdLongPressRouteCurrent = -1;
 static jint cmdRoute = -1;
 static jint cmdLongPressRoute = -1;
 static jint cmdRouteLine = -1;
+// SandFly: key presses and releases before SandFly gives keys their commands.
+static jint cmdRawKeyPress = -1;
+static jint cmdRawKeyRelease = -1;
 static jlong nativeData;
 
 static jclass class_BrlttyWrapper;
@@ -297,6 +300,52 @@ jint JNIMETHOD(getStatusCellsNative)(JNIEnv* env, jobject thiz) {
   return brltty_getStatusCells();
 }
 
+typedef struct {
+  JNIEnv *env;
+  jobjectArray array;
+  int count;
+  int capacity;
+} KeyNamesData;
+
+static int
+reportKeyName(int group, int number, int keyboardBits, const char *name, void *data) {
+  KeyNamesData *knd = data;
+  if (knd->count >= knd->capacity) {
+    return 1;
+  }
+  char line[160];
+  snprintf(line, sizeof(line), "%d %d %d %s", group, number, keyboardBits, name);
+  jstring text = (*knd->env)->NewStringUTF(knd->env, line);
+  if (text == NULL) {
+    return 0;
+  }
+  (*knd->env)->SetObjectArrayElement(knd->env, knd->array, knd->count++, text);
+  (*knd->env)->DeleteLocalRef(knd->env, text);
+  return 1;
+}
+
+// SandFly: the display's key names, each as "group number keyboardBits name"; number 255 names a
+// group of keys, such as the routing keys. keyboardBits are the dots, Space and Backspace that the
+// key is mapped to.
+jobjectArray JNIMETHOD(getKeyNamesNative)(JNIEnv* env, jobject thiz) {
+  int count = brltty_countKeyNames();
+  KeyNamesData knd = {
+    .env = env,
+    .array = (*env)->NewObjectArray(env, count, class_String, NULL),
+    .count = 0,
+    .capacity = count,
+  };
+  if (knd.array == NULL) {
+    return NULL;
+  }
+  brltty_listKeyNames(reportKeyName, &knd);
+  return knd.array;
+}
+
+jboolean JNIMETHOD(hasBrailleKeyboardNative)(JNIEnv* env, jobject thiz) {
+  return brltty_hasBrailleKeyboard() ? JNI_TRUE : JNI_FALSE;
+}
+
 jint JNIMETHOD(getTextRowsNative)(JNIEnv* env, jobject thiz) {
   return brltty_getTextRows();
 }
@@ -397,12 +446,31 @@ out:
   return ret;
 }
 
+// SandFly: returns the next key press or release as a command, or -1.
+static int
+popRawKeyCommand(void) {
+  int raw = brltty_popRawKey();
+  if (raw == EOF) {
+    return -1;
+  }
+  int command = (raw >> 16) ? cmdRawKeyPress : cmdRawKeyRelease;
+  return ((raw & 0XFFFF) << 16) | command;
+}
+
 jint JNIMETHOD(readCommandNative)(JNIEnv* env, jobject thiz) {
-  int ret = -1;
+  int ret = popRawKeyCommand();
   int readDelayMillis = -1;
   while (ret < 0) {
     int innerDelayMillis = -1;
     int brlttyCommand = brltty_readCommand(&innerDelayMillis);
+    ret = popRawKeyCommand();
+    if (ret >= 0) {
+      // The command read with it, if any, waits in BRLTTY's queue for the next read.
+      if (brlttyCommand != EOF && brlttyCommand != BRL_CMD_RESTARTBRL) {
+        brltty_handleCommand(brlttyCommand, NULL);
+      }
+      break;
+    }
     if (readDelayMillis < 0 ||
         (innerDelayMillis > 0 && innerDelayMillis < readDelayMillis)) {
       readDelayMillis = innerDelayMillis;
@@ -824,6 +892,14 @@ initCommandTables(JNIEnv* env) {
     goto cleanup;
   }
   cmdRouteLine = getStaticIntField(env, cls, "CMD_ROUTE_LINE");
+  if ((*env)->ExceptionCheck(env)) {
+    goto cleanup;
+  }
+  cmdRawKeyPress = getStaticIntField(env, cls, "CMD_RAW_KEY_PRESS");
+  if ((*env)->ExceptionCheck(env)) {
+    goto cleanup;
+  }
+  cmdRawKeyRelease = getStaticIntField(env, cls, "CMD_RAW_KEY_RELEASE");
   if ((*env)->ExceptionCheck(env)) {
     goto cleanup;
   }

@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">A böngészés mód használatához az alapértelmezett billentyűzetkiosztásról a továbbfejlesztett billentyűzetkiosztásra kell váltania. Ez a váltás módosítja a Braille-kijelző egyes parancsait</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Beállítások</string>
   <string name="bd_command_change_dialog_title">Egyes parancsok frissültek</string>
-  <string name="bd_command_change_dialog_message">A SandFly ezen verziójában frissítettük a következő Braille-kijelzőparancsokat:\n\n• Előző elem: nyomja meg az 1-es és a 7-es pontot\n\n• Következő elem: nyomja meg a 4-es és a 8-as pontot\n\n• Előző felolvasásvezérlő: nyomja meg a 2-es, a 3-as, a 7-es és a 8-as pontot\n\n• Következő felolvasásvezérlő: nyomja meg az 5-ös, a 6-os, a 7-es és a 8-as pontot</string>
   <string name="bd_preference_braille_contracted">Rövidített Braille-írás</string>
   <string name="bd_preference_braille_uncontracted">Rövidítés nélküli Braille-írás</string>
   <string name="bd_braille_grade_tips">A rövidített és a rövidítés nélküli Braille-írás közötti Braille-kijelzővel történő gyors váltáshoz nyomja meg a szóközt és az 1, 2, 4, 5 pontot.\n\nEz a parancs akkor működik, ha mindkét Braille-fokozatot használó nyelv van beállítva.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Eszközüzenetek megjelenítése</string>
   <string name="bd_preference_popup_announcement_summary">Eszközüzenetek (például alkalmazásértesítések és bejövő hívások) megjelenítése a Braille-kijelzőn</string>
   <string name="bd_preference_popup_announcement_history_title">Eszközüzenetek mentése</string>
-  <string name="bd_preference_popup_announcement_history_summary">Nyomja meg a szóközt és az 1-es, 3-as, 4-es, 5-ös, 7-es és 8-as pontot a legutóbbi hívások, alkalmazásértesítések és egyebek listájának megjelenítéséhez</string>
+  <string name="bd_preference_popup_announcement_history_summary">Nyomja meg a szóközt és az 1-es, 3-as, 4-es, 5-ös és 6-os pontot a legutóbbi hívások, alkalmazásértesítések és egyebek listájának megjelenítéséhez</string>
   <string name="bd_preference_caption_title">Feliratok megjelenítése Braille-kijelzőn</string>
   <string name="bd_preference_caption_summary">Videókhoz és egyéb médiatartalmakhoz</string>
   <string name="bd_bt_connection_with_device_failed_message">Nem lehet csatlakozni a következőhöz: %s. Próbálja újra.</string>
@@ -303,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Tartalom</string>
   <string name="bd_cmd_subcategory_title_headings">Címsorok</string>
   <string name="bd_cmd_subcategory_title_controls">Vezérlők</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">A böngészési módba való belépésre szolgáló parancs használatával gyorsan navigálhat a weboldalak között, majd beírhatja a következő betű- vagy számparancsokat.\n\nEzek a parancsok böngészési módba való belépés nélkül is használhatók, de a „következő” parancsokhoz hozzá kell adnia a .8-at.</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">A böngészési módba való belépésre szolgáló parancs használatával gyorsan navigálhat a weboldalak között, majd beírhatja a következő betű- vagy számparancsokat.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Táblázatban való navigáció</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Kikapcsolja a Braille-kijelző beállításait?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">A SandFly beállításaiban később bármikor bekapcsolhatja</string>

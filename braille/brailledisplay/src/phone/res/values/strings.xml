@@ -144,8 +144,8 @@
   <!-- Commands changed dialog. -->
   <!-- Dialog title for commands changed. [CHAR_LIMIT=200] -->
   <string name="bd_command_change_dialog_title">Some commands have been updated</string>
-  <!-- Dialog message for commands changed. [CHAR_LIMIT=200] -->
-  <string name="bd_command_change_dialog_message">These braille display commands were updated in this version of SandFly:\n\n• Previous item: Press dots 1, 7\n\n• Next item: Press dots 4, 8\n\n• Previous reading control: Press dots 2, 3, 7, 8\n\n• Next reading control: Press dots 5, 6, 7, 8</string>
+  <!-- Dialog message for commands changed. [CHAR_LIMIT=1000] -->
+  <string name="bd_command_change_dialog_message">Braille display commands use Space with dots. Dots without Space type, apart from dot 7, which deletes, and dot 8, which presses Enter.\n\n• Previous or next item: Space with dot 1 or dot 4\n\n• Previous or next line: Space with dots 1 3 or dots 4 6\n\n• Previous or next reading control: Space with dots 2 3 or dots 5 6\n\n• Move navigation focus backward or forward, or adjust reading control: Space with dots 3 5 or dots 2 6\n\n• Stop reading: Space with dots 1 5\n\n• Open braille display commands: Space with dots 1 4 5 6\n\nBraille display commands lists every command and its keys.</string>
 
   <!-- Preferred braille grade page -->
   <!-- Radio button for the contracted braille preference. [CHAR_LIMIT=45] -->
@@ -388,7 +388,7 @@
   <!-- Label for the popup announcement history preference title. [CHAR_LIMIT=45] -->
   <string name="bd_preference_popup_announcement_history_title">Save device messages</string>
   <!-- Label for the popup announcement history preference summary. [CHAR_LIMIT=200] -->
-  <string name="bd_preference_popup_announcement_history_summary">Press space and dots 1, 3, 4, 5, 7, 8 to get a list of recent calls, app notifications, and more</string>
+  <string name="bd_preference_popup_announcement_history_summary">Press space and dots 1, 3, 4, 5, 6 to get a list of recent calls, app notifications, and more</string>
   <!-- Label for the caption preference. [CHAR_LIMIT=60] -->
   <string name="bd_preference_caption_title">Show captions on braille display</string>
   <!-- Label for the captions preference summary. [CHAR_LIMIT=100] -->
@@ -816,7 +816,7 @@
   <!-- Title of preference category: Controls [CHAR_LIMIT=50] -->
   <string name="bd_cmd_subcategory_title_controls">Controls</string>
   <!-- Description of category Edit. [CHAR_LIMIT=200] -->
-  <string name="bd_cmd_subcategory_web_navigation_description">You can navigate web pages quickly by using the command to enter browse mode, then typing the following letter or number shortcuts\n\nThese shortcuts can also be used without entering browse mode, but you\'ll need to add dot 8 to the \"next\" commands</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">You can navigate web pages quickly by using the command to enter browse mode, then typing the following letter or number shortcuts</string>
   <!-- Title of preference category: Table navigation [CHAR_LIMIT=50] -->
   <string name="bd_cmd_subcategory_title_web_navigation">Table navigation</string>
 

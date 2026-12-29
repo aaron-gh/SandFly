@@ -648,12 +648,21 @@ makeKeyNumberSet (KEY_NAME_TABLES_REFERENCE keys, KeyGroup group) {
   return ikn.set;
 }
 
+#ifdef __ANDROID__
+/* SandFly: receives every key press and release of the display before the key table does. When it
+ * returns non-zero, the key table doesn't see the event: SandFly gives keys their commands. */
+int (*sandflyKeyEventHandler) (KeyGroup group, KeyNumber number, int press) = NULL;
+#endif /* __ANDROID__ */
+
 int
 enqueueKeyEvent (
   BrailleDisplay *brl,
   KeyGroup group, KeyNumber number, int press
 ) {
   report(REPORT_BRAILLE_KEY_EVENT, NULL);
+#ifdef __ANDROID__
+  if (sandflyKeyEventHandler && sandflyKeyEventHandler(group, number, press)) return 1;
+#endif /* __ANDROID__ */
   if (api.handleKeyEvent(group, number, press)) return 1;
 
   if (brl->keyTable) {

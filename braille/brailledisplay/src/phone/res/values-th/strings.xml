@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">หากต้องการใช้โหมดอ่าน คุณจะต้องเปลี่ยนจากคีย์แมปเริ่มต้นเป็นคีย์แมปที่ปรับปรุงแล้ว การเปลี่ยนแปลงนี้จะอัปเดตคำสั่งบางอย่างของจอแสดงผลอักษรเบรลล์</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">การตั้งค่า</string>
   <string name="bd_command_change_dialog_title">มีการอัปเดตคำสั่งบางรายการ</string>
-  <string name="bd_command_change_dialog_message">คำสั่งจอแสดงผลอักษรเบรลล์ต่อไปนี้ได้รับการอัปเดตใน SandFly เวอร์ชันนี้\n\n• รายการก่อนหน้า: กดจุด 1, 7\n\n• รายการถัดไป: กดจุด 4, 8\n\n• การควบคุมการอ่านก่อนหน้า: กดจุด 2, 3, 7, 8\n\n• การควบคุมการอ่านถัดไป: กดจุด 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">อักษรเบรลล์แบบย่อ</string>
   <string name="bd_preference_braille_uncontracted">อักษรเบรลล์แบบไม่ย่อ</string>
   <string name="bd_braille_grade_tips">หากต้องการสลับระหว่างอักษรเบรลล์แบบย่อกับแบบไม่ย่ออย่างรวดเร็วโดยใช้จอแสดงผลอักษรเบรลล์ ให้กด Space และจุด 1, 2, 4, 5\n\nคำสั่งนี้จะใช้ได้ หากคุณใช้ภาษาที่มีอักษรเบรลล์ทั้งสองเกรด</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">แสดงข้อความของอุปกรณ์</string>
   <string name="bd_preference_popup_announcement_summary">แสดงข้อความของอุปกรณ์ เช่น การแจ้งเตือนของแอปและสายเรียกเข้าบนจอแสดงผลอักษรเบรลล์</string>
   <string name="bd_preference_popup_announcement_history_title">บันทึกข้อความของอุปกรณ์</string>
-  <string name="bd_preference_popup_announcement_history_summary">กด Space และจุด 1, 3, 4, 5, 7, 8 เพื่อดูรายการการโทรล่าสุด การแจ้งเตือนของแอป และอื่นๆ</string>
+  <string name="bd_preference_popup_announcement_history_summary">กด Space และจุด 1, 3, 4, 5, 6 เพื่อดูรายการการโทรล่าสุด การแจ้งเตือนของแอป และอื่นๆ</string>
   <string name="bd_preference_caption_title">แสดงคำบรรยายแทนเสียงบนจอแสดงผลอักษรเบรลล์</string>
   <string name="bd_preference_caption_summary">สำหรับวิดีโอและสื่ออื่นๆ</string>
   <string name="bd_bt_connection_with_device_failed_message">เชื่อมต่อ %s ไม่ได้ ลองใหม่</string>
@@ -303,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">เนื้อหา</string>
   <string name="bd_cmd_subcategory_title_headings">ส่วนหัว</string>
   <string name="bd_cmd_subcategory_title_controls">การควบคุม</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">ไปที่หน้าเว็บได้อย่างรวดเร็วด้วยคำสั่งเพื่อเข้าสู่โหมดอ่าน แล้วพิมพ์ตัวอักษรหรือตัวเลขต่อไปนี้บนแป้นพิมพ์ลัด\n\nรวมถึงใช้แป้นพิมพ์ลัดได้โดยไม่ต้องเข้าสู่โหมดอ่าน แต่จะต้องเพิ่มจุด 8 ลงในคำสั่ง \"ถัดไป\"</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">ไปที่หน้าเว็บได้อย่างรวดเร็วด้วยคำสั่งเพื่อเข้าสู่โหมดอ่าน แล้วพิมพ์ตัวอักษรหรือตัวเลขต่อไปนี้บนแป้นพิมพ์ลัด</string>
   <string name="bd_cmd_subcategory_title_web_navigation">การไปยังส่วนต่างๆ ของตาราง</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">ปิดการตั้งค่าจอแสดงผลอักษรเบรลล์ใช่ไหม</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">คุณเปิดใหม่ได้ทุกเมื่อในการตั้งค่า SandFly</string>

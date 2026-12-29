@@ -19,6 +19,8 @@
 note B9 and B10 are the keys immediately to the left and right of the joystick.
 
 map B9 SPACE
+# SandFly: B10 is a Space key too, for Space chords.
+map B10 SPACE
 assign space B10
 include joystick.kti
 bind B9+RoutingKey SETLEFT

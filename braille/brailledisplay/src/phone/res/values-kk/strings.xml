@@ -58,7 +58,6 @@
   <string name="bd_enhanced_keymap_dialog_message">Шолу режимін пайдалану үшін әдепкі пернетақта схемасынан жақсартылғанына ауысуыңыз қажет. Бұл жағдайда Брайль дисплейі пәрмендерінің кейбіреуі өзгереді.</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Параметрлер</string>
   <string name="bd_command_change_dialog_title">Кейбір пәрмендер жаңартылды</string>
-  <string name="bd_command_change_dialog_message">Брайль дисплейі пәрмендері SandFly-тің осы нұсқасында жаңартылды:\n\n• Алдыңғы элемент: 1, 7 нүктелерін басыңыз.\n\n• Келесі элемент: 4, 8 нүктелерін басыңыз.\n\n• Алдыңғы оқуды басқару элементі: 2, 3, 7, 8 нүктелерін басыңыз.\n\n• Келесі оқуды басқару элементі: 5, 6, 7, 8 нүктелерін басыңыз.</string>
   <string name="bd_preference_braille_contracted">Қысқартылған Брайль режимі</string>
   <string name="bd_preference_braille_uncontracted">Қысқартылмаған Брайль режимі</string>
   <string name="bd_braille_grade_tips">Қысқартылған және қысқартылмаған Брайль дисплейі арасында жылдам ауысу үшін бос орын және 1, 2, 4, 5 нүктелерін басыңыз.\n\nБұл пәрмен тіл екі режимде пайдаланылса да істейді.</string>
@@ -158,7 +157,7 @@
   <string name="bd_preference_popup_announcement_title">Құрылғыдағы хабарларды көрсету</string>
   <string name="bd_preference_popup_announcement_summary">Қолданба хабарландырулары мен кіріс қоңыраулар сияқты құрылғыдағы хабарларды Брайль дисплейінде көрсету</string>
   <string name="bd_preference_popup_announcement_history_title">Құрылғыдағы хабарларды сақтау</string>
-  <string name="bd_preference_popup_announcement_history_summary">Бос орын пернесі мен 1, 3, 4, 5, 7, 8 нүктелерін басып, соңғы қоңыраулар тізімін, қолданба хабарландырулары мен т.б. көруге болады.</string>
+  <string name="bd_preference_popup_announcement_history_summary">Бос орын пернесі мен 1, 3, 4, 5, 6 нүктелерін басып, соңғы қоңыраулар тізімін, қолданба хабарландырулары мен т.б. көруге болады.</string>
   <string name="bd_preference_caption_title">Брайль дисплейінде субтитрлерді көрсету</string>
   <string name="bd_preference_caption_summary">Бейнелер мен басқа медиафайлдарға арналған</string>
   <string name="bd_bt_connection_with_device_failed_message">%s құрылғысына қосылу мүмкін емес. Қайталап көріңіз.</string>
@@ -303,7 +302,7 @@
   <string name="bd_cmd_subcategory_title_content">Контент</string>
   <string name="bd_cmd_subcategory_title_headings">Тақырыптар</string>
   <string name="bd_cmd_subcategory_title_controls">Басқару элементтері</string>
-  <string name="bd_cmd_subcategory_web_navigation_description">Шолу режиміне кіретін пәрменді қолданып, содан кейін келесі әріптік не сандық жылдам пәрмендерді теріп, веб-беттерді тез шарлай аласыз.\n\nБұл жылдам пәрмендерді шолу режиміне кірмей-ақ пайдалануға да болады, бірақ \"келесі\" пәрмендеріне 8-нүктені қосу қажет.</string>
+  <string name="bd_cmd_subcategory_web_navigation_description">Шолу режиміне кіретін пәрменді қолданып, содан кейін келесі әріптік не сандық жылдам пәрмендерді теріп, веб-беттерді тез шарлай аласыз.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Кесте навигациясы</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Брайль дисплейі параметрін өшіру керек пе?</string>
   <string name="bd_turn_off_bd_confirm_dialog_message">Оны кез келген уақытта SandFly параметрлерінен қайта қосуға болады.</string>
