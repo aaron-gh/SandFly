@@ -687,8 +687,14 @@ public class SearchScreenOverlay implements SearchObserver {
     if (rootNode == null) {
       return null;
     }
-    return rootNode.searchFromBfs(getScrollFilter(action));
+    // A large web page can take seconds to search in full, on the main thread.
+    return rootNode.searchFromBfs(getScrollFilter(action), SCROLL_SEARCH_MAX_NODES, SCROLL_SEARCH_MAX_MS);
   }
+
+  /** Most nodes and time spent looking for something to scroll, for the scroll buttons. */
+  private static final int SCROLL_SEARCH_MAX_NODES = 500;
+
+  private static final long SCROLL_SEARCH_MAX_MS = 250;
 
   // Clear search result adapter and notify UI element.
   private void clearSearchResult() {

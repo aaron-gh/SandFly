@@ -204,6 +204,15 @@ public class PassThroughModeActor {
   }
 
   /**
+   * Gives the system the region again, after Android 11 dropped it: there, changing the service
+   * info starts touch exploration again with no region, such as when a reading control makes
+   * SandFly handle double-tap, and braille commands or the braille keyboard would get no touches.
+   */
+  public void reapplyRegion() {
+    applyRegion(Display.DEFAULT_DISPLAY);
+  }
+
+  /**
    * Gives the system the region that applies now. It is set again even when unchanged, because
    * other services can replace the shared one.
    */

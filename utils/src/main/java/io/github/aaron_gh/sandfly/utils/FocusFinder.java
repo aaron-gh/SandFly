@@ -50,6 +50,11 @@ public class FocusFinder {
     this.service = service;
   }
 
+  /** The package of the service, whose own windows answer on its main thread. */
+  public String packageName() {
+    return service.getPackageName();
+  }
+
   /** Returns the view that has accessibility-focus. */
   public @Nullable AccessibilityNodeInfoCompat findAccessibilityFocus() {
     return getAccessibilityFocusNode(service, false);

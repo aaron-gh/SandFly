@@ -5038,7 +5038,7 @@ public class SandFlyService extends AccessibilityServiceCompat
       info.flags &= ~FLAG_SERVICE_HANDLES_DOUBLE_TAP;
 
       LogUtils.v(TAG, "Accessibility Service flag set: 0x%X", info.flags);
-      setServiceInfo(info);
+      setServiceInfoKeepingPassthrough(info);
       forgetTouchInteraction("service flags set");
     }
 
@@ -6591,6 +6591,17 @@ public class SandFlyService extends AccessibilityServiceCompat
   }
 
   /**
+   * Sets the service info. On Android 11, that starts touch exploration again without the
+   * passthrough region, so the region SandFly holds is given back.
+   */
+  private void setServiceInfoKeepingPassthrough(AccessibilityServiceInfo info) {
+    setServiceInfo(info);
+    if (VERSION.SDK_INT == Build.VERSION_CODES.R && passThroughModeActor != null) {
+      passThroughModeActor.reapplyRegion();
+    }
+  }
+
+  /**
    * Attempts to change the service info flag.
    *
    * @param flags to specify the service flags to change.
@@ -6623,7 +6634,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     }
 
     LogUtils.v(TAG, "Accessibility Service flag changed: 0x%X", info.flags);
-    setServiceInfo(info);
+    setServiceInfoKeepingPassthrough(info);
     if ((flags & TOUCH_EXPLORATION_SETUP_FLAGS) != 0) {
       forgetTouchInteraction("touch exploration set up again");
     }
@@ -7288,7 +7299,7 @@ public class SandFlyService extends AccessibilityServiceCompat
       // interaction controller will be affected.
       boolean changed = (info.flags & FLAG_SERVICE_HANDLES_DOUBLE_TAP) == 0;
       info.flags |= FLAG_SERVICE_HANDLES_DOUBLE_TAP;
-      setServiceInfo(info);
+      setServiceInfoKeepingPassthrough(info);
       if (changed) {
         forgetTouchInteraction("touch exploration set up again");
       }

@@ -440,6 +440,13 @@ public class AccessibilityNode {
     return AccessibilityNodeInfoUtils.isAccessibilityFocusable(getCompat());
   }
 
+  /** As {@link #searchFromBfs(Filter)}, giving up after {@code maxNodes} nodes or {@code maxMillis}. */
+  public @Nullable AccessibilityNode searchFromBfs(
+      Filter<AccessibilityNodeInfoCompat> filter, int maxNodes, long maxMillis) {
+    return AccessibilityNode.takeOwnership(
+        AccessibilityNodeInfoUtils.searchFromBfs(getCompat(), filter, maxNodes, maxMillis));
+  }
+
   /**
    * Returns the result of applying a filter using breadth-first traversal from current node.
    *
