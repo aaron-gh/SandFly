@@ -1350,6 +1350,12 @@ public class BrailleUserPreferences {
             context.getString(R.string.pref_bd_status_cell_default));
   }
 
+  /** Reads whether a routing key in a text field speaks the character it moves the cursor to. */
+  public static boolean readSpeakCharacterAtRouting(Context context) {
+    return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .getBoolean(context.getString(R.string.pref_bd_speak_character_at_routing_key), false);
+  }
+
   public static boolean readCursorOnNonEditable(Context context) {
     return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
         .getBoolean(

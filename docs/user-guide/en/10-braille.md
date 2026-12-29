@@ -380,6 +380,7 @@ The **General** group has:
 - **Auto-connect**: see [](#braille-displays-connect).
 - **Hide the on-screen keyboard**: keeps other on-screen keyboards hidden while a braille display is connected. The braille keyboard still shows its strip, since typing on the display goes into text fields through it. Off by default.
 - **Show speech on the braille display**: the display shows what SandFly speaks instead of the focused item, also while speech is turned off. Speech queued within 2 seconds is added to what is shown; other speech replaces it. Text fields still show their text while you type in them. The command **Show speech on the braille display on or off**, in the **Braille** group of **Commands**, turns it on and off. Off by default.
+- **Speak the character at the routing key**: in a text field, a routing key speaks the character that it moves the cursor to. Off by default; password fields are never spoken.
 - **Show following items on multi-line displays** and **Dot Pad graphic area**: see [](#braille-displays-multi-line).
 - **Auto-scroll**: advances the display at a set speed. Press Space with dots 1, 2, 4, 5 and 6 to turn it on or off, and dot 4 or dot 1 to make the duration longer or shorter. **Automatically adjust display duration** changes the duration with the length of the text, and **Default display duration** sets it.
 - **Displays from other apps**: see [](#braille-displays-other-apps).

@@ -111,6 +111,11 @@
         android:title="@string/bd_preference_show_speech_title" />
 
     <SwitchPreference
+        android:defaultValue="false"
+        android:key="@string/pref_bd_speak_character_at_routing_key"
+        android:title="@string/bd_preference_speak_character_at_routing_title" />
+
+    <SwitchPreference
         android:defaultValue="true"
         android:key="@string/pref_bd_following_items_key"
         android:title="@string/pref_bd_following_items_title" />

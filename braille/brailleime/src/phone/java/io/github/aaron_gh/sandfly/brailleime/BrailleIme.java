@@ -2747,9 +2747,28 @@ public class BrailleIme extends InputMethodService {
         public boolean moveTextFieldCursor(int toIndex) {
           boolean result = editBuffer.moveTextFieldCursor(getImeConnection(), toIndex);
           if (result) {
+            speakCharacterAtRouting(toIndex);
             showOnBrailleDisplay();
           }
           return result;
+        }
+
+        /** Speaks the character that a routing key moved the cursor to, when turned on. */
+        private void speakCharacterAtRouting(int index) {
+          if (!BrailleUserPreferences.readSpeakCharacterAtRouting(BrailleIme.this)
+              || BrailleCommonUtils.isPasswordField(getCurrentInputEditorInfo())
+              || getCurrentInputConnection() == null) {
+            return;
+          }
+          String text = EditBufferUtils.getTextFieldText(getCurrentInputConnection());
+          if (index < 0 || index >= text.length()) {
+            return;
+          }
+          int end = index + Character.charCount(text.codePointAt(index));
+          EditBufferUtils.speak(
+              BrailleIme.this,
+              BrailleCommonSandFlySpeaker.getInstance(),
+              text.substring(index, end));
         }
 
         @Override
