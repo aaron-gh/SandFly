@@ -517,8 +517,9 @@ public class BdController implements Controller {
       brailleWorkspace.open();
       return true;
     }
-    if (eventManager.stopAutoScrollOrDismissTimedMessage()) {
-      // The key dismissed a device message shown over the workspace.
+    if (cellsContentManager.isTimedMessageDisplaying()) {
+      // The key only dismisses the device message shown over the workspace.
+      eventManager.stopAutoScrollOrDismissTimedMessage();
       return true;
     }
     brailleWorkspace.onInput(raw, effective != null ? effective : event);
