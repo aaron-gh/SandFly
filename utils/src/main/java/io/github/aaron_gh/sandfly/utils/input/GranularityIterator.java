@@ -303,18 +303,22 @@ public final class GranularityIterator {
       if (start < 0) {
         start = 0;
       }
-      while (!isLetterOrDigit(start) && emojiEnd(start) < 0) {
-        start = breakIterator.following(start);
-        if (start == BreakIterator.DONE) {
-          return null;
-        }
-      }
       int end = breakIterator.following(start);
-      // An emoji is one word, even where the break rules split it.
-      end = Math.max(end, emojiEnd(start));
+      // A word is a segment with a letter or a digit in it, not one that starts or ends with
+      // either. In Malayalam and the other Indic scripts a word ends with a vowel sign, a virama
+      // or an anusvara, which is neither, so the word before the cursor was skipped going back
+      // over it.
+      while (end != BreakIterator.DONE
+          && !containsLetterOrDigit(start, end)
+          && emojiEnd(start) < 0) {
+        start = end;
+        end = breakIterator.following(start);
+      }
       if (end == BreakIterator.DONE) {
         return null;
       }
+      // An emoji is one word, even where the break rules split it.
+      end = Math.max(end, emojiEnd(start));
       return getRange(start, end);
     }
 
@@ -332,13 +336,13 @@ public final class GranularityIterator {
       if (end > textLegth) {
         end = textLegth;
       }
-      while (end > 0 && !isLetterOrDigit(end - 1) && !emojiEndsAt(end)) {
-        end = breakIterator.preceding(end);
-        if (end == BreakIterator.DONE) {
-          return null;
-        }
-      }
       int start = breakIterator.preceding(end);
+      while (start != BreakIterator.DONE
+          && !containsLetterOrDigit(start, end)
+          && !emojiEndsAt(end)) {
+        end = start;
+        start = breakIterator.preceding(end);
+      }
       if (start == BreakIterator.DONE) {
         return null;
       }
@@ -372,10 +376,14 @@ public final class GranularityIterator {
       return start != BreakIterator.DONE && emojiEnd(start) == end;
     }
 
-    private boolean isLetterOrDigit(int index) {
-      if (index >= 0 && index < getIteratorText().length()) {
-        final int codePoint = getIteratorText().codePointAt(index);
-        return Character.isLetterOrDigit(codePoint);
+    /** Whether the segment from {@code start} to {@code end} has a letter or a digit in it. */
+    private boolean containsLetterOrDigit(int start, int end) {
+      for (int i = Math.max(start, 0); i < end && i < getIteratorText().length(); ) {
+        final int codePoint = getIteratorText().codePointAt(i);
+        if (Character.isLetterOrDigit(codePoint)) {
+          return true;
+        }
+        i += Character.charCount(codePoint);
       }
       return false;
     }

@@ -27,6 +27,12 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * rules of {@code android.view.AccessibilityIterators}, which View, TextView and Jetpack Compose
  * use. Unlike {@link io.github.aaron_gh.sandfly.utils.input.GranularityIterator}, a word is
  * letters and digits only, as in Android, so emoji are not words.
+ *
+ * <p>One rule differs from {@code android.view.AccessibilityIterators} on purpose: a word is a
+ * segment with a letter or a digit in it, where Android asks for one at the segment's edge. In
+ * Malayalam and the other Indic scripts a word ends in a vowel sign, a virama or an anusvara, which
+ * is neither, so Android's edge test skips every word that ends in one. Character and paragraph
+ * movement follow Android's rules.
  */
 final class FrameworkTextSegments {
 
@@ -114,17 +120,15 @@ final class FrameworkTextSegments {
       return null;
     }
     int start = Math.max(offset, 0);
-    while (!isLetterOrDigit(text, start) && !isWordStart(text, start)) {
-      start = words.following(start);
-      if (start == BreakIterator.DONE) {
-        return null;
-      }
-    }
     int end = words.following(start);
-    if (end == BreakIterator.DONE || !isWordEnd(text, end)) {
-      return null;
+    // A word is a segment with a letter or a digit in it, not one that starts or ends with either.
+    // In Malayalam and the other Indic scripts a word ends with a vowel sign, a virama or an
+    // anusvara, which is neither.
+    while (end != BreakIterator.DONE && !hasLetterOrDigit(text, start, end)) {
+      start = end;
+      end = words.following(start);
     }
-    return range(start, end);
+    return (end == BreakIterator.DONE) ? null : range(start, end);
   }
 
   private static int @Nullable [] precedingWord(BreakIterator words, String text, int offset) {
@@ -132,32 +136,24 @@ final class FrameworkTextSegments {
       return null;
     }
     int end = Math.min(offset, text.length());
-    while (end > 0 && !isLetterOrDigit(text, end - 1) && !isWordEnd(text, end)) {
-      end = words.preceding(end);
-      if (end == BreakIterator.DONE) {
-        return null;
-      }
-    }
     int start = words.preceding(end);
-    if (start == BreakIterator.DONE || !isWordStart(text, start)) {
-      return null;
+    while (start != BreakIterator.DONE && !hasLetterOrDigit(text, start, end)) {
+      end = start;
+      start = words.preceding(end);
     }
-    return range(start, end);
+    return (start == BreakIterator.DONE) ? null : range(start, end);
   }
 
-  private static boolean isWordStart(String text, int index) {
-    return isLetterOrDigit(text, index) && (index == 0 || !isLetterOrDigit(text, index - 1));
-  }
-
-  private static boolean isWordEnd(String text, int index) {
-    return (index > 0 && isLetterOrDigit(text, index - 1))
-        && (index == text.length() || !isLetterOrDigit(text, index));
-  }
-
-  private static boolean isLetterOrDigit(String text, int index) {
-    return index >= 0
-        && index < text.length()
-        && Character.isLetterOrDigit(text.codePointAt(index));
+  /** Whether the segment from {@code start} to {@code end} has a letter or a digit in it. */
+  private static boolean hasLetterOrDigit(String text, int start, int end) {
+    for (int i = Math.max(start, 0); i < end && i < text.length(); ) {
+      int codePoint = text.codePointAt(i);
+      if (Character.isLetterOrDigit(codePoint)) {
+        return true;
+      }
+      i += Character.charCount(codePoint);
+    }
+    return false;
   }
 
   private static int @Nullable [] followingParagraph(String text, int offset) {
