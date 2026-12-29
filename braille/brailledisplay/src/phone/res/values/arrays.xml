@@ -6,6 +6,14 @@
     <item>@string/duration_long</item>
     <item>@string/duration_until_dismissed</item>
   </string-array>
+  <string-array name="item_overview_values" translatable="false">
+    <item>0</item>
+    <item>6</item>
+    <item>8</item>
+    <item>10</item>
+    <item>15</item>
+    <item>20</item>
+  </string-array>
   <string-array name="status_cell_entries" translatable="false">
     <item>@string/status_cell_off</item>
     <item>@string/status_cell_left</item>

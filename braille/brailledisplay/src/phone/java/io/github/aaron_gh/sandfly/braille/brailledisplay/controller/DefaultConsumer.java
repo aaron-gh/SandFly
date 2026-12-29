@@ -855,7 +855,9 @@ class DefaultConsumer implements EventConsumer {
    */
   private List<FollowingItem> followingItems(AccessibilityNodeInfoCompat node) {
     List<FollowingItem> items = new ArrayList<>();
-    int count = cellsContentConsumer.getRowsAfterLine();
+    int count =
+        Math.max(
+            cellsContentConsumer.getRowsAfterLine(), cellsContentConsumer.getOverviewItemCount());
     if (count <= 0) {
       return items;
     }

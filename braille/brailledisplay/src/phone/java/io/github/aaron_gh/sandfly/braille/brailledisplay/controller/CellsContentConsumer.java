@@ -61,6 +61,11 @@ public interface CellsContentConsumer {
   boolean isCaptionShowing();
 
   /** Number of rows after the braille line on a multi-line display. */
+  /** Items after the focused one that item overview can show, or 0 when it is off. */
+  default int getOverviewItemCount() {
+    return 0;
+  }
+
   default int getRowsAfterLine() {
     return 0;
   }

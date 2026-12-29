@@ -376,7 +376,7 @@ public class BdController implements Controller {
       getBrailleImeForBrailleDisplay().onBrailleDisplayConnected();
       putAccessibilityFocusOnInputFocus();
     } else if (target == null) {
-      if (!handleRowInput(brailleInputEvent)) {
+      if (!handleOverviewInput(brailleInputEvent) && !handleRowInput(brailleInputEvent)) {
         eventManager.onMappedInputEvent(toLineInput(brailleInputEvent));
       }
     } else {
@@ -449,6 +449,39 @@ public class BdController implements Controller {
    * Handles a key on a row after the braille line that shows a following item: it moves focus to
    * that item, or long-presses it.
    */
+  /**
+   * Handles a command of item overview: turning it on or off, or a routing key on an item after the
+   * focused one, which moves focus to that item or long-presses it.
+   */
+  private boolean handleOverviewInput(BrailleInputEvent event) {
+    int command = event.getCommand();
+    if (command == BrailleInputEvent.CMD_TOGGLE_ITEM_OVERVIEW) {
+      boolean on = BrailleUserPreferences.toggleItemOverview(context);
+      String feedback =
+          context.getString(on ? R.string.bd_item_overview_on : R.string.bd_item_overview_off);
+      BrailleCommonSandFlySpeaker.getInstance().speak(feedback, AnnounceType.INTERRUPT);
+      return true;
+    }
+    if (command != BrailleInputEvent.CMD_ROUTE
+        && command != BrailleInputEvent.CMD_LONG_PRESS_ROUTE) {
+      return false;
+    }
+    if (cellsContentManager.isOverviewFocusedCell(event.getArgument())) {
+      return false;
+    }
+    FollowingItem item = cellsContentManager.getOverviewItemAt(event.getArgument());
+    if (item == null || item.node() == null) {
+      // A blank cell between items.
+      return true;
+    }
+    if (command == BrailleInputEvent.CMD_LONG_PRESS_ROUTE) {
+      return sandFlyForBrailleDisplay.performAction(
+          ScreenReaderAction.LONG_CLICK_NODE, item.node());
+    }
+    return sandFlyForBrailleDisplay.performAction(
+        ScreenReaderAction.ACCESSIBILITY_FOCUS, item.node());
+  }
+
   private boolean handleRowInput(BrailleInputEvent event) {
     if (layout == null || !layout.pageMode) {
       return false;
@@ -597,6 +630,15 @@ public class BdController implements Controller {
         .getString(io.github.aaron_gh.sandfly.braille.common.R.string.pref_bd_status_cell_key)
         .equals(key)) {
       restartCells();
+      return;
+    }
+    if (context
+        .getString(io.github.aaron_gh.sandfly.braille.common.R.string.pref_bd_item_overview_key)
+        .equals(key)) {
+      // The focused item is shown again, with the items after it that item overview needs.
+      if (isDisplayerReady()) {
+        eventManager.onActivate();
+      }
       return;
     }
     if (context

@@ -1356,6 +1356,40 @@ public class BrailleUserPreferences {
         .getBoolean(context.getString(R.string.pref_bd_speak_character_at_routing_key), false);
   }
 
+  /** Reads the cells per item of item overview on a braille display, or 0 when it is off. */
+  public static int readItemOverviewCells(Context context) {
+    String value =
+        getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+            .getString(
+                context.getString(R.string.pref_bd_item_overview_key),
+                context.getString(R.string.pref_bd_item_overview_default));
+    try {
+      return Math.max(0, Integer.parseInt(value));
+    } catch (NumberFormatException e) {
+      return 0;
+    }
+  }
+
+  /**
+   * Turns item overview on with the cells per item it last had, 10 the first time, or off.
+   * Returns whether it is on.
+   */
+  public static boolean toggleItemOverview(Context context) {
+    SharedPreferences prefs = getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME);
+    int cells = readItemOverviewCells(context);
+    SharedPreferences.Editor editor = prefs.edit();
+    if (cells > 0) {
+      editor.putString(context.getString(R.string.pref_bd_item_overview_last_key), "" + cells);
+      editor.putString(context.getString(R.string.pref_bd_item_overview_key), "0");
+    } else {
+      editor.putString(
+          context.getString(R.string.pref_bd_item_overview_key),
+          prefs.getString(context.getString(R.string.pref_bd_item_overview_last_key), "10"));
+    }
+    editor.apply();
+    return cells == 0;
+  }
+
   public static boolean readCursorOnNonEditable(Context context) {
     return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
         .getBoolean(
