@@ -481,7 +481,13 @@ brltty_listKeyNames(KeyNameCallback callback, void *data) {
         const MappedKeyEntry *map = &context->mappedKeys.table[m];
         if (map->keyValue.group == entry->value.group
             && map->keyValue.number == entry->value.number) {
-          bits = map->keyboardFunction->bit & (BRL_ALL_DOTS | BRL_DOTC | KTB_DOTB);
+          // As SandFly's BrailleInputEvent has them: dots 1 to 8 in bits 0 to 7, Space in
+          // bit 8 and Backspace in bit 9. BRLTTY keeps Space and Backspace in the extension
+          // field of a command.
+          int bit = map->keyboardFunction->bit;
+          bits = (bit & BRL_ALL_DOTS)
+              | ((bit & BRL_DOTC) ? 0X100 : 0)
+              | ((bit & KTB_DOTB) ? 0X200 : 0);
           break;
         }
       }

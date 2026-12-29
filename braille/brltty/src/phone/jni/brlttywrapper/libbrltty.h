@@ -123,9 +123,9 @@ int
 brltty_popRawKey(void);
 
 /*
- * Callback for brltty_listKeyNames: the key value, the dots, Space and Backspace bits the key is
- * mapped to (BRL_DOT1 to BRL_DOT8, BRL_DOTC, and SandFly's Backspace bit), and its name. Returns
- * non-zero to go on.
+ * Callback for brltty_listKeyNames: the key value, the dots, Space and Backspace that the key is
+ * mapped to (dots 1 to 8 in bits 0 to 7, Space in bit 8, Backspace in bit 9), and its name.
+ * Returns non-zero to go on.
  */
 typedef int (*KeyNameCallback)(int group, int number, int keyboardBits, const char *name,
                                void *data);
