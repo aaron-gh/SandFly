@@ -72,6 +72,10 @@ public class ContentHelper {
   private final TranslatorManager translatorManager;
   private final WrapStrategyRetriever wrapStrategyRetriever;
   private final Supplier<BrailleCharacter> cursorDots;
+  private final Supplier<BrailleCharacter> reviewCursorDots;
+
+  /** Whether the content is the review cursor's line, whose cursor has the review cursor dots. */
+  private boolean reviewCursor;
 
   /** Rows of a multi-line display after the shown line, as cell ranges, for routing keys. */
   private List<int[]> rowsAfterWindow = new ArrayList<>();
@@ -96,9 +100,19 @@ public class ContentHelper {
       TranslatorManager translatorManager,
       WrapStrategyRetriever wrapStrategyRetriever,
       Supplier<BrailleCharacter> cursorDots) {
+    this(translatorManager, wrapStrategyRetriever, cursorDots, cursorDots);
+  }
+
+  /** {@code reviewCursorDots} gives the dots of the review cursor. */
+  public ContentHelper(
+      TranslatorManager translatorManager,
+      WrapStrategyRetriever wrapStrategyRetriever,
+      Supplier<BrailleCharacter> cursorDots,
+      Supplier<BrailleCharacter> reviewCursorDots) {
     this.translatorManager = translatorManager;
     this.wrapStrategyRetriever = wrapStrategyRetriever;
     this.cursorDots = cursorDots;
+    this.reviewCursorDots = reviewCursorDots;
   }
 
   public ContentHelper(TranslatorManager translatorManager, WrapStrategy wrapStrategy) {
@@ -125,7 +139,8 @@ public class ContentHelper {
         /* endOfInput= */ 0,
         isSplitParagraphs,
         translationResult,
-        Source.DEFAULT);
+        Source.DEFAULT,
+        DisplaySpans.isReviewCursor(text));
   }
 
   /** Generates display info needed by a displayer. */
@@ -138,6 +153,27 @@ public class ContentHelper {
       boolean isSplitParagraphs,
       TranslationResult translationResult,
       Source source) {
+    return generateDisplayInfo(
+        panStrategy,
+        selection,
+        beginningOfInput,
+        endOfInput,
+        isSplitParagraphs,
+        translationResult,
+        source,
+        /* reviewCursor= */ false);
+  }
+
+  private DisplayInfo generateDisplayInfo(
+      int panStrategy,
+      SelectionRange selection,
+      int beginningOfInput,
+      int endOfInput,
+      boolean isSplitParagraphs,
+      TranslationResult translationResult,
+      Source source,
+      boolean reviewCursor) {
+    this.reviewCursor = reviewCursor;
     WrapStrategy wrapStrategy = wrapStrategyRetriever.getWrapStrategy();
     int newPanPosition =
         getPanPosition(
@@ -494,7 +530,10 @@ public class ContentHelper {
     }
     if (start == end) {
       overlaidBrailleContent.set(
-          start, overlaidBrailleContent.get(start).union(cursorDots.get()));
+          start,
+          overlaidBrailleContent
+              .get(start)
+              .union(reviewCursor ? reviewCursorDots.get() : cursorDots.get()));
     } else {
       for (int i = min(start, end); i < max(start, end) && i < overlaidBrailleContent.size(); ++i) {
         brailleContent.set(i, brailleContent.get(i).union(SELECTION_DOTS));

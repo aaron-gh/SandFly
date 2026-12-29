@@ -35,6 +35,21 @@ public class DisplaySpans {
   /** Marks a progress bar on the display. */
   private static class ProgressBarSpan extends DisplaySpans {}
 
+  /** Marks text whose cursor is the review cursor, shown with its own dots. */
+  private static class ReviewCursorSpan extends DisplaySpans {}
+
+  /** Marks {@code spannable} as the review cursor's line, whose cursor has the review cursor dots. */
+  public static void markReviewCursor(Spannable spannable) {
+    spannable.setSpan(
+        new ReviewCursorSpan(), 0, spannable.length(), Spanned.SPAN_INCLUSIVE_INCLUSIVE);
+  }
+
+  /** Whether {@code text} is the review cursor's line. */
+  public static boolean isReviewCursor(CharSequence text) {
+    return text instanceof Spanned spanned
+        && spanned.getSpans(0, spanned.length(), ReviewCursorSpan.class).length > 0;
+  }
+
   /**
    * Marks a portion of {@code spannable} as containing text selection. If {@code start} and {@code
    * end} are equal, then then added span marks a cursor.

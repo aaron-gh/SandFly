@@ -50,6 +50,14 @@
         android:summary="%s"
         android:title="@string/bd_preference_cursor_dots_title" />
 
+    <ListPreference
+        android:defaultValue="@string/pref_bd_review_cursor_dots_default"
+        android:entries="@array/cursor_dots_entries"
+        android:entryValues="@array/cursor_dots_entry_values"
+        android:key="@string/pref_bd_review_cursor_dots_key"
+        android:summary="%s"
+        android:title="@string/bd_preference_review_cursor_dots_title" />
+
     <SwitchPreference
         android:key="@string/pref_bd_cursor_on_non_editable_key"
         android:defaultValue="true"

@@ -1326,6 +1326,18 @@ public class BrailleUserPreferences {
         : dots;
   }
 
+  /** Reads the dots that show the review cursor on a braille display that follows it. */
+  public static String readReviewCursorDots(Context context) {
+    String dots =
+        getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+            .getString(
+                context.getString(R.string.pref_bd_review_cursor_dots_key),
+                context.getString(R.string.pref_bd_review_cursor_dots_default));
+    return dots == null || !dots.matches("[1-8]+")
+        ? context.getString(R.string.pref_bd_review_cursor_dots_default)
+        : dots;
+  }
+
   /** Reads whether a braille display keeps words whole when it moves to the next line. */
   public static boolean readWordWrap(Context context) {
     return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
@@ -1368,10 +1380,16 @@ public class BrailleUserPreferences {
   /** The braille display shows the object that braille object navigation moved to, or focus. */
   public static final String BRAILLE_FOLLOWS_OBJECT_NAVIGATION = "object_navigation";
 
+  /** The braille display shows the review cursor's line. */
+  public static final String BRAILLE_FOLLOWS_REVIEW = "review_cursor";
+
   /** The braille display's focus moves only by braille commands. */
   public static final String BRAILLE_FOLLOWS_NOTHING = "nothing";
 
-  /** Reads what the braille focus follows: "sandfly_focus", "object_navigation" or "nothing". */
+  /**
+   * Reads what the braille focus follows: "sandfly_focus", "review_cursor", "object_navigation" or
+   * "nothing".
+   */
   public static String readBrailleFollows(Context context) {
     return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
         .getString(

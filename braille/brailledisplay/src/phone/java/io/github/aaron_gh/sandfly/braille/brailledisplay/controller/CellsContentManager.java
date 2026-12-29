@@ -184,7 +184,8 @@ public class CellsContentManager implements CellsContentConsumer {
             new ContentHelper(
                 translatorManager,
                 wrapStrategyRetriever,
-                () -> new BrailleCharacter(BrailleUserPreferences.readCursorDots(context))));
+                () -> new BrailleCharacter(BrailleUserPreferences.readCursorDots(context)),
+                () -> new BrailleCharacter(BrailleUserPreferences.readReviewCursorDots(context))));
     timedMessagePopupWrapper =
         new DisplayInfoWrapper(
             new ContentHelper(translatorManager, new WordWrapStrategy(numTextCells)));
@@ -914,7 +915,8 @@ public class CellsContentManager implements CellsContentConsumer {
         @Override
         public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
           if (context.getString(R.string.pref_bd_word_wrap_key).equals(key)
-              || context.getString(R.string.pref_bd_cursor_dots_key).equals(key)) {
+              || context.getString(R.string.pref_bd_cursor_dots_key).equals(key)
+              || context.getString(R.string.pref_bd_review_cursor_dots_key).equals(key)) {
             preferredWrapStrategy = readingWrapStrategy(lineCells);
             commonDisplayInfoWrapper.retranslate();
             refresh();

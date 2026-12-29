@@ -236,6 +236,11 @@ public class EventManager implements EventConsumer {
       if (handleHigherPriorityCommands(event)) {
         return true;
       }
+      // A display that follows the review cursor moves it, outside text fields.
+      updateConsumer(/* event= */ null);
+      if (currentConsumer == defaultConsumer && defaultConsumer.handleReviewCommand(event)) {
+        return true;
+      }
       // Global commands can't be overridden.
       if (handleGlobalCommands(event)) {
         return true;
