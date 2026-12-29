@@ -427,6 +427,7 @@ The workspace opens on a menu: **Notes**, **Calculator**, **Device messages**, *
 - Space with dot 3 or dot 6, dot 2 or dot 5, and dots 1 3 or dots 4 6 move the cursor by character, word or line, which is spoken. Space with dots 1 2 3 and Space with dots 4 5 6 move to the beginning and end. Routing keys move the cursor.
 - Space with dots 1 2 4 finds text: type it and press dot 8. Space with dots 2 5 and Space with dots 1 6 find it again after and before the cursor.
 - Space with dots 1 4 copies the note, or its selected text, and Space with dots 1 2 3 6 pastes.
+- Space with dots 1 2 4 5 6 turns auto-scroll on, which pans through the note and stops at its end; any key stops it.
 - Space with dots 1 3 5 6 undoes the last change, such as the last word typed or a deletion, and Space with dots 2 3 4 6 redoes it.
 - Space with dots 1 2 saves the note and goes back to the list. A note left empty is deleted.
 

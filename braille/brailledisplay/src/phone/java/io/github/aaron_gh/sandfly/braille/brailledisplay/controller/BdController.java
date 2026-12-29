@@ -522,6 +522,10 @@ public class BdController implements Controller {
       eventManager.stopAutoScrollOrDismissTimedMessage();
       return true;
     }
+    if (eventManager.handleAutoScroll(effective != null ? effective : event)) {
+      // Auto scroll reads the workspace too; a key stops it.
+      return true;
+    }
     brailleWorkspace.onInput(raw, effective != null ? effective : event);
     return true;
   }
@@ -1488,6 +1492,10 @@ public class BdController implements Controller {
     }
 
     private boolean handlePanDown(boolean isAutoScrollEnable) {
+      if (isBrailleWorkspaceOpen()) {
+        // The workspace ends at the end of its text, not at the next item on the screen.
+        return cellsContentManager.panDown();
+      }
       if (cellsContentManager.isPageMode()) {
         if (cellsContentManager.panDownPage()) {
           return true;
