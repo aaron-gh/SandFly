@@ -80,11 +80,11 @@ class DisplayKeyOverridesTest {
   @Test
   fun assigningTheOwnKeyBackRemovesTheOverride() {
     val overrides = DisplayKeyOverrides.parse(null)
-    overrides.assign(commandTarget(back), chordKey(0x41))
+    overrides.assign(commandTarget(back), chordKey(0x42))
     overrides.assign(commandTarget(back), commandKey(back))
 
     assertEquals(commandTarget(back), overrides.resolve(commandKey(back)))
-    assertEquals(NONE, overrides.resolve(chordKey(0x41)))
+    assertEquals(NONE, overrides.resolve(chordKey(0x42)))
     assertTrue(overrides.isEmpty)
   }
 

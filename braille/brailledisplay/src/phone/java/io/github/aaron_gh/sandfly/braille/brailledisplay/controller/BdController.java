@@ -887,8 +887,7 @@ public class BdController implements Controller {
       return sandFlyForBrailleDisplay.performAction(
           ScreenReaderAction.LONG_CLICK_NODE, item.node());
     }
-    return sandFlyForBrailleDisplay.performAction(
-        ScreenReaderAction.ACCESSIBILITY_FOCUS, item.node());
+    return eventManager.focusItem(item.node());
   }
 
   private boolean handleRowInput(BrailleInputEvent event) {
@@ -916,8 +915,7 @@ public class BdController implements Controller {
       return sandFlyForBrailleDisplay.performAction(
           ScreenReaderAction.LONG_CLICK_NODE, item.node());
     }
-    return sandFlyForBrailleDisplay.performAction(
-        ScreenReaderAction.ACCESSIBILITY_FOCUS, item.node());
+    return eventManager.focusItem(item.node());
   }
 
   /** Most time and items read for the braille workspace's list of screen items. */
@@ -1848,16 +1846,15 @@ public class BdController implements Controller {
         }
         AccessibilityNodeInfoCompat previousPage = previousPageItem();
         if (previousPage != null
-            && sandFlyForBrailleDisplay.performAction(
-                ScreenReaderAction.ACCESSIBILITY_FOCUS, previousPage)) {
+            && eventManager.focusItem(previousPage)) {
           return true;
         }
-        return sandFlyForBrailleDisplay.performAction(ScreenReaderAction.PREVIOUS_ITEM);
+        return eventManager.moveItem(/* forward= */ false);
       }
       if (cellsContentManager.panUp()) {
         return true;
       }
-      return sandFlyForBrailleDisplay.performAction(ScreenReaderAction.PREVIOUS_ITEM);
+      return eventManager.moveItem(/* forward= */ false);
     }
 
     /**
@@ -1911,8 +1908,7 @@ public class BdController implements Controller {
         AccessibilityNodeInfoCompat nextPage = cellsContentManager.getNextPageItem();
         if (nextPage != null
             && !(isAutoScrollEnable && isOnscreenKeyboardActive())
-            && sandFlyForBrailleDisplay.performAction(
-                ScreenReaderAction.ACCESSIBILITY_FOCUS, nextPage)) {
+            && eventManager.focusItem(nextPage)) {
           return true;
         }
       } else if (cellsContentManager.panDown()) {
@@ -1921,7 +1917,7 @@ public class BdController implements Controller {
       if (isAutoScrollEnable && isOnscreenKeyboardActive()) {
         return false;
       }
-      return sandFlyForBrailleDisplay.performAction(ScreenReaderAction.NEXT_ITEM);
+      return eventManager.moveItem(/* forward= */ true);
     }
   }
 

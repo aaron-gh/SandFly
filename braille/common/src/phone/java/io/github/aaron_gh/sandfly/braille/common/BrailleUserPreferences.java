@@ -1362,6 +1362,23 @@ public class BrailleUserPreferences {
         .getBoolean(context.getString(R.string.pref_bd_lock_touch_key), false);
   }
 
+  /** The braille display shows SandFly focus. */
+  public static final String BRAILLE_FOLLOWS_FOCUS = "sandfly_focus";
+
+  /** The braille display shows the object that braille object navigation moved to, or focus. */
+  public static final String BRAILLE_FOLLOWS_OBJECT_NAVIGATION = "object_navigation";
+
+  /** The braille display's focus moves only by braille commands. */
+  public static final String BRAILLE_FOLLOWS_NOTHING = "nothing";
+
+  /** Reads what the braille focus follows: "sandfly_focus", "object_navigation" or "nothing". */
+  public static String readBrailleFollows(Context context) {
+    return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .getString(
+            context.getString(R.string.pref_bd_braille_follows_key),
+            context.getString(R.string.pref_bd_braille_follows_default));
+  }
+
   /** Split braille shows what SandFly speaks. */
   public static final String SPLIT_BRAILLE_SPEECH = "speech";
 
