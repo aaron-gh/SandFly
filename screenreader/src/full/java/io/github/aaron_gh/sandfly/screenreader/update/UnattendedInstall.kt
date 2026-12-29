@@ -26,7 +26,6 @@ import androidx.annotation.VisibleForTesting
 import androidx.annotation.WorkerThread
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.migration.AppIdMove
-import io.github.aaron_gh.sandfly.screenreader.shizuku.PlayInstaller
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
@@ -36,8 +35,8 @@ import java.util.concurrent.TimeUnit
  * Install updates automatically: while the device is charging and idle with the screen off, and
  * only then, checks for an update, whether or not the automatic check ran already, and installs it
  * without the system prompt. That needs Android 12 or later with SandFly as its own installer of
- * record, or the shell through Shizuku with Appear installed from Google Play. Otherwise, or when
- * Android asks the user anyway, the update's notification stays as after an automatic check.
+ * record, or the shell through Shizuku. Otherwise, or when Android asks the user anyway, the
+ * update's notification stays as after an automatic check.
  *
  * Runs as a periodic job while the service runs and the setting is on.
  */
@@ -107,7 +106,7 @@ object UnattendedInstall {
 
   /** Whether Android installs an update of SandFly without asking the user. */
   private fun installsWithoutUser(context: Context): Boolean {
-    if (PlayInstaller.isEnabled(context) && ShizukuShell.isAllowed()) {
+    if (ShizukuShell.isAllowed()) {
       return true
     }
     return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
