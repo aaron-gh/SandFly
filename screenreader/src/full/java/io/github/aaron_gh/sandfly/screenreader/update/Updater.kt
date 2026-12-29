@@ -443,9 +443,9 @@ object Updater {
     sha256: String? = null,
   ) {
     val appContext = context.applicationContext
-    // With the Play-installer setting on and Shizuku, the shell installs the update, so SandFly
-    // doesn't need permission to install apps itself.
-    val throughShizuku = PlayInstaller.isEnabled(appContext) && ShizukuShell.isAllowed()
+    // With Shizuku, the shell installs the update, so SandFly doesn't need permission to install
+    // apps itself.
+    val throughShizuku = ShizukuShell.isAllowed()
     if (!throughShizuku && !appContext.packageManager.canRequestPackageInstalls()) {
       val intent =
         Intent(
@@ -820,15 +820,14 @@ object Updater {
       }
       AppIdMove.InstallKind.UPDATE -> {}
     }
-    // An update to this app, with the Play-installer setting on and Shizuku, is installed by the
-    // shell so that it keeps recording Google Play as the installer. If that fails, fall back to
-    // the normal install.
-    if (kind == AppIdMove.InstallKind.UPDATE &&
-      PlayInstaller.isEnabled(context) &&
-      ShizukuShell.isAllowed()) {
+    // An update to this app, with Shizuku, is installed by the shell: Android's developer
+    // verification refuses SandFly's own install of it in some countries, and doesn't check adb
+    // installs. It also keeps Google Play as the installer while the Play-installer setting is on.
+    // If that fails, fall back to the normal install.
+    if (kind == AppIdMove.InstallKind.UPDATE && ShizukuShell.isAllowed()) {
       val installed = CountDownLatch(1)
       val worked = AtomicBoolean(false)
-      PlayInstaller.installUpdateAsPlay(
+      PlayInstaller.installUpdate(
         context,
         apk,
         { ok ->

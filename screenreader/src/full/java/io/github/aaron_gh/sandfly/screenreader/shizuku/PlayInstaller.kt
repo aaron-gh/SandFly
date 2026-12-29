@@ -38,8 +38,9 @@ import java.io.File
  * Android only lets the installer be recorded when an app is installed, and only by the shell or
  * the system, so SandFly reinstalls its own APK through Shizuku, naming Google Play. The app is the
  * same one the user installed; only what apps are told about where it came from changes. Reinstall-
- * ing restarts SandFly, so speech stops for a moment. The in-app updater does the same install
- * through Shizuku while this is on, so an update keeps the recorded installer.
+ * ing restarts SandFly, so speech stops for a moment. The in-app updater installs updates through
+ * Shizuku whenever Shizuku allows SandFly, naming Google Play while this is on, so an update keeps
+ * the recorded installer.
  */
 object PlayInstaller {
   private const val TAG = "PlayInstaller"
@@ -174,11 +175,13 @@ object PlayInstaller {
   }
 
   /**
-   * Installs a downloaded [apk] through Shizuku, recording Google Play as the installer, so that
-   * an in-app update keeps the recorded installer while the setting is on. [onDone] gets whether
-   * it worked. Used only when [isEnabled] and Shizuku allows SandFly.
+   * Installs a downloaded update [apk] through Shizuku. The shell's install is an adb install, which
+   * Android's developer verification doesn't check, so an update installs where SandFly's own
+   * install would be refused. Records Google Play as the installer while the setting is on, and
+   * otherwise the installer recorded now. [onDone] gets whether it worked. Used only when Shizuku
+   * allows SandFly.
    */
-  fun installUpdateAsPlay(context: Context, apk: File, onDone: Consumer<Boolean>) {
+  fun installUpdate(context: Context, apk: File, onDone: Consumer<Boolean>) {
     val appContext = context.applicationContext
     val descriptor =
       try {
@@ -192,8 +195,20 @@ object PlayInstaller {
       listOf(descriptor),
       listOf(apk.length()),
       appContext.packageName,
-      PLAY,
+      updateInstaller(appContext),
     ) { worked -> onDone.accept(worked) }
+  }
+
+  /**
+   * The installer an update through Shizuku records: Google Play while the setting is on, and
+   * otherwise the one recorded now, or SandFly itself, as its own install records, when there is
+   * none or it is Google Play.
+   */
+  private fun updateInstaller(context: Context): String {
+    if (isEnabled(context)) {
+      return PLAY
+    }
+    return installer(context)?.takeIf { it.isNotEmpty() && it != PLAY } ?: context.packageName
   }
 
   /**

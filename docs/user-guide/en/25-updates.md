@@ -40,7 +40,7 @@ Turn off **Automatically check for updates** to check only with **Check for upda
 
 **Updates and installation** > **Install updates automatically** downloads and installs new builds without the **SandFly update available** notification. It is off by default. While SandFly is on, it checks for a new build at most once an hour while the device is charging and idle, with the screen off and on an unmetered network such as Wi-Fi, and installs it while the screen stays off. **Development builds** applies as for the other checks.
 
-A build installs this way only when Android installs it without the install prompt: on Android 12 and later after SandFly has installed one of its own updates, or with **Appear installed from Google Play** on and Shizuku running. Otherwise SandFly shows the **SandFly update available** notification, as after an automatic check.
+A build installs this way only when Android installs it without the install prompt: on Android 12 and later after SandFly has installed one of its own updates, or with Shizuku running. Otherwise SandFly shows the **SandFly update available** notification, as after an automatic check.
 
 ### Install an update {#updates-install}
 
@@ -48,6 +48,8 @@ A build installs this way only when Android installs it without the install prom
 2. The first time, Android opens the setting that allows SandFly to install apps, and SandFly shows "Allow SandFly to install apps, then try the update again". Turn on the setting, go back, and repeat step 1.
 3. SandFly shows "Downloading update" and the progress of the download in a notification: the percentage, and after a few seconds the time left, such as "40%, 1 minute, 20 seconds left".
 4. When the download is complete, the Android install prompt opens. Choose **Update** or **Install**. On Android 12 and later, once SandFly has installed one of its own updates, later updates install without the prompt.
+
+With Shizuku running and allowing SandFly, SandFly installs the update through Shizuku, without steps 2 and 4. This also works where Android refuses to install or update apps from unverified developers. If the install through Shizuku fails, SandFly installs as above.
 
 SandFly restarts with the new build, with the same settings. If the install prompt doesn't open, such as when the screen turned off during the download, tap the notification **SandFly update downloaded**. The notification goes away after 10 minutes.
 
