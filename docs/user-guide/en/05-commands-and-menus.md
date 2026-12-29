@@ -26,7 +26,7 @@ Commands and SandFly menu items that open a settings screen, such as **Speech hi
 - **Tables**: next and previous row and column, the start and end of rows, columns and tables, and row and column headers.
 - **Place markers**: next and previous marker, **Return from marker**, **Set marker**, **Delete marker**, **Delete all markers on this screen**, **Manage place markers**, and **Go to marker** and **Set marker** for each number from 1 to 10. See [](#reading-place-markers).
 - **Web**: **Turn browse mode on or off**, lists of headings, landmarks, links, controls and tables, and the address of a link or page. See [](#web).
-- **Reading**: **Read from top**, **Read from focused item**, **Read from focused item by reading control**, repeat, spell and translate the last spoken phrase, **Speech history**, **Automatic translation**, **Speak letters with phonetic pronunciation for focused item**, **Describe text formatting**, **Speak status**, **Speak position**, **Speak coordinates**, **Read new items in this list**, **Explore math**, **Explore chart**, **Math and science**, **Turn monitoring of the focused item on or off**, the date and time, **Speak current time**, the battery level, **Speak Bluetooth battery percentage**, **Say caller** and the window title.
+- **Reading**: **Read from top**, **Read from focused item**, **Read from focused item by reading control**, repeat, spell and translate the last spoken phrase, **Speech history**, **Automatic translation**, **Speak letters with phonetic pronunciation for focused item**, **Describe text formatting**, **Speak formatting at cursor**, **Speak font at cursor**, **Speak text color at cursor**, **Speak text style at cursor**, **Speak status**, **Speak position**, **Speak coordinates**, **Read new items in this list**, **Explore math**, **Explore chart**, **Math and science**, **Turn monitoring of the focused item on or off**, the date and time, **Speak current time**, the battery level, **Speak Bluetooth battery percentage**, **Say caller** and the window title.
 - **Speech**: **Pause or resume speech**, **Turn speech on or off**, speech rate, pitch and volume, **Reset speech rate and pitch**, spoken language, **Switch language automatically**, **Identify languages from words**, voice profiles, punctuation, **Emoji**, **Speak text formatting**, keyboard echo, **Turn speech dictionary on or off**, **Speech on earpiece**, **Use voice effects**, **Audio ducking**, **Vibration feedback**, sound feedback and **Open text-to-speech settings**.
 - **Reading controls**: next and previous reading control, **First reading control**, **Move reading control down or forward** and **Move reading control up or backward**, **Write the letter of a reading control**, next and previous reading control list, and a **Set reading control to** command for each reading control in the list. See [](#commands-reading-controls).
 - **Text editing**: **Start or end selection mode**, **Select all**, **Clear selection**, copy, cut, paste, **Add to clipboard**, **Clipboard history**, **Editing menu**, **Submit text**, **New line**, **Clear text**, **Copy to start of document**, **Copy to end of document**, **Delete to start of document**, **Delete to end of document**, **Character count**, **Read text field**, **Translate text field**, **Copy last spoken phrase**, **Add last spoken phrase to clipboard**, **Select last spoken phrase word by word**, **Copy text from screen**, **Continuous copy**, **Granular editing**, **Insert math**, **Spelling / grammar suggestions**, **Search emoji**, **Choose a symbol**, **Turn editing mode on or off**, **Spell the password field**, **Turn braille input on or off**, **Next word suggestion**, **Previous word suggestion**, **Type word suggestion**, **Next keyboard language**, **Previous keyboard language**, **Dictate**, **Start voice editing**, **Switch keyboard** and **Previous keyboard**. See [](#typing).
@@ -78,6 +78,22 @@ On a braille display, Space with dots 4 5 presses Tab, and Space with dots 2 4 5
 - In a list, page or other view that scrolls: how far it is scrolled, such as "Scroll position 40%". At the start it is 0% and at the end 100%. In between, the percentage is from the last scroll of the view since the window opened; before the view has scrolled, it is left out.
 
 When none of these applies, SandFly says "No position". With VoiceOver gestures, a three-finger tap runs it.
+
+#### Formatting at the cursor {#commands-cursor-formatting}
+
+These commands, in the **Reading** category, speak the formatting of the character at the cursor. They have no gesture, keyboard shortcut or braille display keys until you assign them.
+
+- **Speak formatting at cursor**: the font name, text size, style, text color and background color.
+- **Speak font at cursor**: the font name and text size.
+- **Speak text color at cursor**: the text color and background color, each with its hex value.
+- **Speak text style at cursor**: bold, italic, underline, strikethrough, superscript and subscript.
+
+The character is the one that you last heard or typed:
+
+- In a text field that you are typing in, it is the character before the cursor after you type or move forward, and the one after the cursor after you move back. With text selected, it is the first selected character.
+- In other text, in apps, on web pages and in browse mode, it is the place reached by moving through the text with **Characters**, **Words**, **Lines**, **Sentences** or **Paragraphs**. For an item that you haven't moved through, it is its first character.
+
+SandFly can only speak the formatting that the app or browser gives with its text. When it gives none, SandFly says so, such as "No style reported by the app", which doesn't mean that the text is plain. On Android 11 and later, many apps give the text size even for text without other formatting. The commands don't follow the review cursor.
 
 #### Primary action and Secondary action {#commands-button-commands}
 

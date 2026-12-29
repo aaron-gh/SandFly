@@ -65,6 +65,15 @@ class TextPositionResetTest {
   }
 
   @Test
+  fun theCursorKnowsWhichWayItWasMoved() {
+    nextWord()
+    nextWord()
+    assertEquals(true, manager.ownTextCursor(item)?.forward)
+    manager.navigate(AccessibilityNodeInfoCompat.ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, null)
+    assertEquals(false, manager.ownTextCursor(item)?.forward)
+  }
+
+  @Test
   fun movesStartAgainAfterFocusWasElsewhere() {
     nextWord()
     nextWord()

@@ -907,6 +907,8 @@ TalkBack ignores the order for a row whose checkbox or switch has no text of its
 
 TalkBack speaks text formatting, such as bold, underline and text color, by default. In SandFly, **Verbosity** > **Speak text formatting** is off by default.
 
+**Speak formatting at cursor**, **Speak font at cursor**, **Speak text color at cursor** and **Speak text style at cursor**, in the **Reading** category of the commands, speak the formatting of the character last heard or typed, in text fields, apps and web pages. They have no gesture by default.
+
 ### Punctuation left out
 
 **Verbosity** > **Speak punctuation and symbols** has **None** besides **All**, **Most** and **Some**. **None** leaves punctuation and symbols out of speech, except a character read on its own, such as when moving by character. Apostrophes and hyphens inside words, separators inside numbers, and punctuation that ends a word are left to the speech engine. **Say symbols that change meaning**, shown while the setting is **None** and off by default, also leaves to the speech engine a plus or minus sign directly before a number, degree, percent, per mille and currency signs, and + − × ÷ = < > between numbers.

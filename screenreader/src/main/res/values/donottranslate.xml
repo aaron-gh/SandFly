@@ -4984,6 +4984,10 @@
   <string name="shortcut_value_announce_phonetic_pronunciation" translatable="false">ANNOUNCE_PHONETIC_PRONUNCIATION</string>
   <string name="shortcut_value_control_text_formatting">CONTROL_TEXT_FORMATTING</string>
   <string name="shortcut_value_describe_text_formatting">DESCRIBE_TEXT_FORMATTING</string>
+  <string name="shortcut_value_speak_formatting_at_cursor" translatable="false">SPEAK_FORMATTING_AT_CURSOR</string>
+  <string name="shortcut_value_speak_font_at_cursor" translatable="false">SPEAK_FONT_AT_CURSOR</string>
+  <string name="shortcut_value_speak_color_at_cursor" translatable="false">SPEAK_COLOR_AT_CURSOR</string>
+  <string name="shortcut_value_speak_style_at_cursor" translatable="false">SPEAK_STYLE_AT_CURSOR</string>
 
   <!-- Array of selector gestures-->
     <string-array name="initial_selector_gestures" translatable="false">

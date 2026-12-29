@@ -28,9 +28,12 @@ import io.github.aaron_gh.sandfly.utils.Role
 /**
  * A place in [text]: [offset] is a cursor between characters, from 0 before the first character to
  * the length of the text after the last. After a move forward the cursor is after the text moved
- * over, and after a move back before it, as in an edit field.
+ * over, and after a move back before it, as in an edit field. [forward] is whether the last move
+ * went forward, so that the text moved over is before the cursor.
  */
-data class TextCursor(val text: CharSequence, val offset: Int)
+data class TextCursor
+@JvmOverloads
+constructor(val text: CharSequence, val offset: Int, val forward: Boolean = false)
 
 /** The text part of the Speak position command: where the cursor is in the focused text. */
 object TextPosition {
@@ -47,10 +50,7 @@ object TextPosition {
     traversed: TextCursor?,
   ): TextCursor? {
     focused ?: return null
-    if (
-      (focused.isEditable || Role.getRole(focused) == Role.ROLE_EDIT_TEXT) &&
-        focused.isFocused
-    ) {
+    if (isBeingEdited(focused)) {
       val text = focused.text
       if (text == null || text.isEmpty() || focused.isShowingHintText) {
         return null
@@ -60,6 +60,11 @@ object TextPosition {
     }
     return own ?: traversed
   }
+
+  /** Whether [node] is an edit field with input focus, whose cursor is the field's own. */
+  @JvmStatic
+  fun isBeingEdited(node: AccessibilityNodeInfoCompat): Boolean =
+    (node.isEditable || Role.getRole(node) == Role.ROLE_EDIT_TEXT) && node.isFocused
 
   /**
    * Returns the position of [cursor] to speak, such as "Character 120 of 800, paragraph 2 of 5,
@@ -143,7 +148,7 @@ class TextTraversalTracker : AccessibilityEventListener {
       return
     }
     val back = event.action == AccessibilityNodeInfoCompat.ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY
-    last = TextCursor(text, if (back) from else to)
+    last = TextCursor(text, if (back) from else to, forward = !back)
   }
 
   /** Returns the cursor after the last move through text since focus moved, or null. */

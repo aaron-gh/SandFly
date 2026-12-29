@@ -81,6 +81,12 @@ public final class GranularityTraversal {
   private final Map<AccessibilityNodeInfoCompat, Integer> cache = new ConcurrentHashMap<>();
 
   /**
+   * The nodes whose cursor in {@link #cache} was last moved forward, so that the text moved over is
+   * before it. Dropped with the cursor cache.
+   */
+  private final Set<AccessibilityNodeInfoCompat> movedForward = ConcurrentHashMap.newKeySet();
+
+  /**
    * Web text whose start or end was moved to, which is moved through here from then on: browsers
    * don't move their position to it. Dropped with the cursor cache.
    */
@@ -120,6 +126,7 @@ public final class GranularityTraversal {
    */
   void clearAllCursors() {
     cache.clear();
+    movedForward.clear();
     webTexts.clear();
     sentences = null;
   }
@@ -535,6 +542,12 @@ public final class GranularityTraversal {
   /** Stores the cursor position for each node in the map. */
   private void setCursorPosition(AccessibilityNodeInfoCompat node, int index) {
     cache.put(node, index);
+    movedForward.remove(node);
+  }
+
+  /** Whether the cursor of {@code node} was last moved forward, over the text before it. */
+  boolean wasMovedForward(AccessibilityNodeInfoCompat node) {
+    return movedForward.contains(node);
   }
 
   /** Sets the cursor position for granularity traversal */
@@ -543,6 +556,7 @@ public final class GranularityTraversal {
     if (forward && end <= length) {
       LogUtils.v(TAG, "Setting accessibility cursor at end position: " + end);
       setCursorPosition(node, end);
+      movedForward.add(node);
     } else if (!forward && start >= 0) {
       LogUtils.v(TAG, "Setting accessibility cursor at start position: " + start);
       setCursorPosition(node, start);

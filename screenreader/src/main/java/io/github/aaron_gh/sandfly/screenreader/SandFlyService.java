@@ -245,6 +245,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SidewaysSwipe;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SyntheticTouches;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TapToMoveFocus;
+import io.github.aaron_gh.sandfly.screenreader.gesture.CaretDirectionTracker;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TextTraversalTracker;
 import io.github.aaron_gh.sandfly.screenreader.touchlock.TouchLock;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TwoFingerRotationTracker;
@@ -4305,7 +4306,10 @@ public class SandFlyService extends AccessibilityServiceCompat
 
     TextTraversalTracker textTraversalTracker = new TextTraversalTracker();
     addEventListener(textTraversalTracker);
-    gestureController.setPositionSources(scrollEventInterpreter, textTraversalTracker);
+    CaretDirectionTracker caretDirectionTracker = new CaretDirectionTracker();
+    addEventListener(caretDirectionTracker);
+    gestureController.setPositionSources(
+        scrollEventInterpreter, textTraversalTracker, caretDirectionTracker);
 
     keyComboManager.setCommandPerformer(gestureController::performAction);
 

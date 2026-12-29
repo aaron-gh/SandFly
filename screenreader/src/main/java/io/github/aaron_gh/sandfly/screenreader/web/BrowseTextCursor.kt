@@ -19,6 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.web
 import androidx.annotation.MainThread
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import io.github.aaron_gh.sandfly.screenreader.gesture.CursorFormatting
 import java.text.BreakIterator
 
 /**
@@ -65,6 +66,64 @@ object BrowseTextCursor {
     val text = textOf(buffer, item).subSequence(place.start, place.end)
     return Move(text, if (item != start) buffer.items[item].node else null)
   }
+
+  /**
+   * Returns the character at the cursor, in the text of the node that shows it, if the cursor is in
+   * the item of a page that [focused] is. An item can join the text of several nodes, as a paragraph
+   * with bold text does; they are found one after the other in the item's text.
+   */
+  @JvmStatic
+  fun placeIn(focused: AccessibilityNodeInfoCompat): CursorFormatting.Place? {
+    if (root == null) return null
+    val buffer = BrowseBuffers.bufferFor(focused) ?: return null
+    // As for moves: accessibility focus can lag behind the item that the last move went to.
+    val current = buffer.indexOf(BrowseBuffers.pivotFor(focused, buffer))
+    if (root != buffer.root || item != current) return null
+    return placeIn(buffer, item, offset)
+  }
+
+  @VisibleForTesting
+  internal fun placeIn(buffer: BrowseBuffer, index: Int, offset: Int): CursorFormatting.Place? {
+    val item = buffer.items.getOrNull(index) ?: return null
+    val texts = ArrayList<AccessibilityNodeInfoCompat>()
+    addTexts(item.node, texts, depth = 0)
+    item.runs.forEach { addTexts(it, texts, depth = 0) }
+    var from = 0
+    for (node in texts) {
+      val text = node.text
+      val trimmed = text.trim().toString()
+      val start = item.text.indexOf(trimmed, from)
+      if (start < 0) continue
+      from = start + trimmed.length
+      // The item's text has the spaces around the node's text too, except at the item's ends.
+      val leading = text.indexOfFirst { !it.isWhitespace() }
+      val trailing = text.length - leading - trimmed.length
+      if (offset < from + trailing) {
+        return CursorFormatting.Place(text, maxOf(leading + offset - start, 0), node)
+      }
+    }
+    return null
+  }
+
+  /** Adds the nodes with text of [node] and those inside it to [texts], in order. */
+  private fun addTexts(
+    node: AccessibilityNodeInfoCompat,
+    texts: MutableList<AccessibilityNodeInfoCompat>,
+    depth: Int,
+  ) {
+    if (texts.size >= MAX_TEXTS) return
+    if (!node.text.isNullOrBlank()) {
+      texts.add(node)
+      return
+    }
+    if (depth >= MAX_TEXT_DEPTH) return
+    for (i in 0 until node.childCount) {
+      node.getChild(i)?.let { addTexts(it, texts, depth + 1) }
+    }
+  }
+
+  private const val MAX_TEXTS = 100
+  private const val MAX_TEXT_DEPTH = 6
 
   /** Forgets the cursor, so that the next move starts at the start of the focused item. */
   @JvmStatic
