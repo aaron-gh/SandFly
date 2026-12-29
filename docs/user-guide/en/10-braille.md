@@ -380,13 +380,34 @@ The **General** group has:
 - **Auto-connect**: see [](#braille-displays-connect).
 - **Hide the on-screen keyboard**: keeps other on-screen keyboards hidden while a braille display is connected. The braille keyboard still shows its strip, since typing on the display goes into text fields through it. Off by default.
 - **Show speech on the braille display**: the display shows what SandFly speaks instead of the focused item, also while speech is turned off. Speech queued within 2 seconds is added to what is shown; other speech replaces it. Text fields still show their text while you type in them. The command **Show speech on the braille display on or off**, in the **Braille** group of **Commands**, turns it on and off. Off by default.
+- **Speak the character at the routing key**: in a text field, a routing key speaks the character that it moves the cursor to. Off by default; password fields are never spoken.
+- **Item overview**: see [](#braille-displays-item-overview).
 - **Show following items on multi-line displays** and **Dot Pad graphic area**: see [](#braille-displays-multi-line).
 - **Auto-scroll**: advances the display at a set speed. Press Space with dots 1, 2, 4, 5 and 6 to turn it on or off, and dot 4 or dot 1 to make the duration longer or shorter. **Automatically adjust display duration** changes the duration with the length of the text, and **Default display duration** sets it.
 - **Displays from other apps**: see [](#braille-displays-other-apps).
 - **Apps that use the braille display**: see [](#braille-display-for-apps).
-- **Advanced settings**: **Reverse pan up and pan down buttons**, **Show braille output on screen**, **Message duration** (**Short**, **Medium**, **Long** or **Until dismissed**, which keeps a message on the display until you press a key), **Cursor blinks every** (from **Never** to 2 seconds; the default is 0.75 seconds), **Word wrap**, on by default, which ends a line before a word that doesn't fit, and when off fills the display, with the rest of the word on the next line (text fields always keep words whole), **Cursor dots** (**Dots 7 and 8**, **Dot 8** or **All dots**), **Show cursor on non-editable items** (on by default), **Show device messages**, which shows messages such as notifications and incoming calls on the display, and **Save device messages**, which keeps a list of them to open with Space and dots 1, 3, 4, 5 and 6.
+- **Advanced settings**: **Reverse pan up and pan down buttons**, **Show braille output on screen**, **Message duration** (**Short**, **Medium**, **Long** or **Until dismissed**, which keeps a message on the display until you press a key), **Cursor blinks every** (from **Never** to 2 seconds; the default is 0.75 seconds), **Status cell** (see [](#braille-displays-status-cell)), **Word wrap**, on by default, which ends a line before a word that doesn't fit, and when off fills the display, with the rest of the word on the next line (text fields always keep words whole), **Cursor dots** (**Dots 7 and 8**, **Dot 8** or **All dots**), **Show cursor on non-editable items** (on by default), **Show device messages**, which shows messages such as notifications and incoming calls on the display, and **Save device messages**, which keeps a list of them to open with Space and dots 1, 3, 4, 5 and 6.
 
 The **Navigate to braille display settings** command, in the **Braille** group of **Commands**, opens these settings. The keyboard shortcuts **Switch between contracted (grade 2) and uncontracted (grade 1)** and **Show or hide on-screen braille for connected braille displays** change the braille grade and **Show braille output on screen** from a physical keyboard. See [](#appendix-keyboard-shortcuts).
+
+#### Item overview {#braille-displays-item-overview}
+
+**Item overview** shows the focused item and the items after it on the braille line, each in the number of cells that you choose, from **6 cells per item** to **20 cells per item**, with a blank cell between items. Panning moves to the previous or next item. A routing key on another item moves focus to it; held, it touches and holds the item. Text fields and messages show as usual. Multi-line displays show the following items on their rows instead. **Turn item overview on or off**, in the **Braille settings** group of braille display commands, turns it on with the last number of cells; it has no keys until you assign them. Off by default.
+
+#### Status cell {#braille-displays-status-cell}
+
+**Status cell**, in **Advanced settings**, shows the state of SandFly in one cell: **Left end** or **Right end** of the braille line, which then has one cell less for text. On a display with status cells, SandFly uses the first status cell instead. Multi-line displays have no status cell. Its dots:
+
+| Dot | Meaning |
+| --- | --- |
+| 1 | More text before: panning back shows more of the item |
+| 4 | More text after: panning forward shows more of the item |
+| 2 | Browse mode is on |
+| 5 | Contracted braille |
+| 7 | SandFly speech is off |
+| 8 | Control, Alt or Shift is on for the next key |
+
+The routing key of the status cell speaks what its dots mean.
 
 #### Braille display commands {#braille-displays-commands}
 

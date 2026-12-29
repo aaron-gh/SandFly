@@ -312,6 +312,24 @@ public abstract class WrapStrategy {
     displayEnd = lineBreaks.keyAt(index + 1);
   }
 
+  /** Whether {@link #panUp} would move to earlier content. */
+  public boolean canPanUp() {
+    if (!isValid) {
+      return false;
+    }
+    int index = lineBreaks.indexOfKey(displayStart);
+    return index > 0 && index < lineBreaks.size();
+  }
+
+  /** Whether {@link #panDown} would move to later content. */
+  public boolean canPanDown() {
+    if (!isValid) {
+      return false;
+    }
+    int index = lineBreaks.indexOfKey(displayEnd);
+    return index >= 0 && index < lineBreaks.size() - 1;
+  }
+
   /**
    * Moves the display starting and ending positions to the left of the current content.
    *

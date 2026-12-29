@@ -111,6 +111,18 @@
         android:title="@string/bd_preference_show_speech_title" />
 
     <SwitchPreference
+        android:defaultValue="false"
+        android:key="@string/pref_bd_speak_character_at_routing_key"
+        android:title="@string/bd_preference_speak_character_at_routing_title" />
+
+    <ListPreference
+        android:defaultValue="@string/pref_bd_item_overview_default"
+        android:entryValues="@array/item_overview_values"
+        android:key="@string/pref_bd_item_overview_key"
+        android:summary="%s"
+        android:title="@string/pref_bd_item_overview_title" />
+
+    <SwitchPreference
         android:defaultValue="true"
         android:key="@string/pref_bd_following_items_key"
         android:title="@string/pref_bd_following_items_title" />

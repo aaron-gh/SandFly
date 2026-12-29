@@ -537,6 +537,9 @@ public class BrailleInputEvent implements Parcelable {
   /** Keyboard command: Locks the keys of the display, so that only this command runs, or unlocks. */
   public static final int CMD_TOGGLE_KEY_LOCK = 213;
 
+  /** Keyboard command: Turns item overview on or off. */
+  public static final int CMD_TOGGLE_ITEM_OVERVIEW = 214;
+
   // Meanings of the argument to a command.
 
   /** This command doesn't have an argument. */

@@ -308,6 +308,12 @@ public class SupportedCommand {
                   KeyDescriptor.builder().build()))
           .add(
               new SupportedCommand(
+                  BrailleInputEvent.CMD_TOGGLE_ITEM_OVERVIEW,
+                  R.string.bd_cmd_toggle_item_overview,
+                  Category.BRAILLE_SETTINGS,
+                  KeyDescriptor.builder().build()))
+          .add(
+              new SupportedCommand(
                   BrailleInputEvent.CMD_TOGGLE_BRAILLE_GRADE,
                   R.string.bd_cmd_toggle_contracted_mode,
                   Category.BRAILLE_SETTINGS,

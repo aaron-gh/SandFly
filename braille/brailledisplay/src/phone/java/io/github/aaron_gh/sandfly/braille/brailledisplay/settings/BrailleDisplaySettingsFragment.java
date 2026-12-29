@@ -126,6 +126,7 @@ import androidx.preference.PreferenceFragmentCompat;
   public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
     getPreferenceManager().setSharedPreferencesName(BRAILLE_SHARED_PREFS_FILENAME);
     PreferenceSettingsUtils.addPreferencesFromResource(this, R.xml.bd_preferences);
+    setItemOverviewEntries();
 
     bannerMessagePreference = findPreference(getString(R.string.pref_key_bd_banner));
 
@@ -976,4 +977,22 @@ import androidx.preference.PreferenceFragmentCompat;
           }
         }
       };
+
+  /** Names the item overview values: Off, or the cells per item. */
+  private void setItemOverviewEntries() {
+    ListPreference itemOverview = findPreference(getString(R.string.pref_bd_item_overview_key));
+    if (itemOverview == null) {
+      return;
+    }
+    CharSequence[] values = itemOverview.getEntryValues();
+    CharSequence[] entries = new CharSequence[values.length];
+    for (int i = 0; i < values.length; i++) {
+      int cells = Integer.parseInt(values[i].toString());
+      entries[i] =
+          cells == 0
+              ? getString(R.string.item_overview_off)
+              : getString(R.string.item_overview_cells, cells);
+    }
+    itemOverview.setEntries(entries);
+  }
 }

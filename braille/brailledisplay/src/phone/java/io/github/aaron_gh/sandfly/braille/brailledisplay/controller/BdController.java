@@ -74,6 +74,8 @@ import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy;
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategyUtils;
 import io.github.aaron_gh.sandfly.utils.FocusFinder;
 import io.github.aaron_gh.sandfly.utils.monitor.CollectionState;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -97,6 +99,14 @@ public class BdController implements Controller {
   private final AtomicBoolean suspended = new AtomicBoolean();
   /** Whether the keys of the display run nothing but Lock or unlock braille display keys. */
   private boolean keysLocked;
+
+  /** Where the status cell is, from the Status cell setting and the display. */
+  private StatusCell.Position statusPosition = StatusCell.Position.OFF;
+
+  /** The text cells last shown, without the status cell. */
+  private byte[] lastTextCells = new byte[0];
+
+  private byte lastStatus;
   private final BehaviorFocus behaviorFocus = new BehaviorFocus();
   private BehaviorDisplayer behaviorDisplayer = new BehaviorDisplayer();
   private TranslatorManager translatorManager;
@@ -186,16 +196,7 @@ public class BdController implements Controller {
     if (layout.lineOnStatusCells) {
       graphicArea.start(displayer, layout);
     }
-    overlayDisplay.start(layout.lineCells);
-    cellsContentManager.start(
-        layout.lineCells,
-        layout.rowsAfterLine,
-        layout.rowWidth,
-        layout.pageMode,
-        layout.steadyCursor);
-    if (layout.hasGraphicArea()) {
-      cellsContentManager.addOnDisplayContentChangeListener(graphicArea::onContentChanged);
-    }
+    startCells();
     eventManager.onActivate();
     OutputMirror.setBrailleSink(brailleSink);
     updateShowSpeech();
@@ -236,6 +237,91 @@ public class BdController implements Controller {
     if (!isAvailable()) {
       return;
     }
+    rawInputEvent = toTextCellRouting(rawInputEvent);
+    if (rawInputEvent == null) {
+      speakStatus();
+      return;
+    }
+    handleBrailleInputEvent(rawInputEvent);
+    updateStatusCell();
+  }
+
+  /**
+   * Converts a routing key on the braille line to its text cell, or returns null for the routing
+   * key of the status cell.
+   */
+  private BrailleInputEvent toTextCellRouting(BrailleInputEvent event) {
+    if (layout == null
+        || (statusPosition != StatusCell.Position.LEFT
+            && statusPosition != StatusCell.Position.RIGHT)
+        || BrailleInputEvent.argumentType(event.getCommand())
+            != BrailleInputEvent.ARGUMENT_POSITION) {
+      return event;
+    }
+    int position =
+        StatusCell.toTextPosition(event.getArgument(), statusPosition, layout.lineCells);
+    if (position == StatusCell.STATUS_CELL) {
+      return null;
+    }
+    return position == event.getArgument()
+        ? event
+        : new BrailleInputEvent(event.getCommand(), position, event.getEventTime());
+  }
+
+  /** The dots of the status cell now. */
+  private byte statusDots() {
+    return StatusCell.dots(
+        cellsContentManager.hasTextBefore(),
+        cellsContentManager.hasTextAfter(),
+        sandFlyForBrailleDisplay.isBrowseMode(),
+        BrailleUserPreferences.readContractedMode(context),
+        !sandFlyForBrailleDisplay.getVoiceFeedbackEnabled(),
+        LatchedKeyModifiers.get() != 0);
+  }
+
+  /** Shows the status cell again if its dots changed. */
+  private void updateStatusCell() {
+    if (statusPosition == StatusCell.Position.OFF || !isDisplayerReady()) {
+      return;
+    }
+    if (statusDots() != lastStatus) {
+      writeLine(lastTextCells);
+    }
+  }
+
+  /** Writes the text cells of the braille line with the status cell. */
+  private void writeLine(byte[] textCells) {
+    lastTextCells = textCells;
+    if (statusPosition == StatusCell.Position.OFF) {
+      displayer.writeBrailleDots(textCells);
+      return;
+    }
+    lastStatus = statusDots();
+    if (statusPosition == StatusCell.Position.STATUS_CELLS) {
+      displayer.writeBrailleDots(textCells);
+      byte[] status = new byte[displayer.getDeviceProperties().getNumStatusCells()];
+      status[0] = lastStatus;
+      displayer.writeStatusDots(status);
+      return;
+    }
+    displayer.writeBrailleDots(
+        StatusCell.lineWithStatus(textCells, lastStatus, statusPosition, layout.lineCells));
+  }
+
+  /** Speaks what the dots of the status cell mean. */
+  private void speakStatus() {
+    List<String> parts = new ArrayList<>();
+    for (int description : StatusCell.descriptionsOf(statusDots())) {
+      parts.add(context.getString(description));
+    }
+    String status =
+        parts.isEmpty()
+            ? context.getString(R.string.bd_status_none)
+            : String.join(", ", parts);
+    BrailleCommonSandFlySpeaker.getInstance().speak(status, AnnounceType.INTERRUPT);
+  }
+
+  private void handleBrailleInputEvent(BrailleInputEvent rawInputEvent) {
     // BRLTTY reports braille keyboard keys as dots; SandFly gives them their commands.
     BrailleInputEvent brailleInputEvent = DisplayKeys.withDefaultCommand(rawInputEvent);
     if (brailleInputEvent.getCommand() == BrailleInputEvent.CMD_KEY_COMBINATION) {
@@ -290,7 +376,7 @@ public class BdController implements Controller {
       getBrailleImeForBrailleDisplay().onBrailleDisplayConnected();
       putAccessibilityFocusOnInputFocus();
     } else if (target == null) {
-      if (!handleRowInput(brailleInputEvent)) {
+      if (!handleOverviewInput(brailleInputEvent) && !handleRowInput(brailleInputEvent)) {
         eventManager.onMappedInputEvent(toLineInput(brailleInputEvent));
       }
     } else {
@@ -363,6 +449,39 @@ public class BdController implements Controller {
    * Handles a key on a row after the braille line that shows a following item: it moves focus to
    * that item, or long-presses it.
    */
+  /**
+   * Handles a command of item overview: turning it on or off, or a routing key on an item after the
+   * focused one, which moves focus to that item or long-presses it.
+   */
+  private boolean handleOverviewInput(BrailleInputEvent event) {
+    int command = event.getCommand();
+    if (command == BrailleInputEvent.CMD_TOGGLE_ITEM_OVERVIEW) {
+      boolean on = BrailleUserPreferences.toggleItemOverview(context);
+      String feedback =
+          context.getString(on ? R.string.bd_item_overview_on : R.string.bd_item_overview_off);
+      BrailleCommonSandFlySpeaker.getInstance().speak(feedback, AnnounceType.INTERRUPT);
+      return true;
+    }
+    if (command != BrailleInputEvent.CMD_ROUTE
+        && command != BrailleInputEvent.CMD_LONG_PRESS_ROUTE) {
+      return false;
+    }
+    if (cellsContentManager.isOverviewFocusedCell(event.getArgument())) {
+      return false;
+    }
+    FollowingItem item = cellsContentManager.getOverviewItemAt(event.getArgument());
+    if (item == null || item.node() == null) {
+      // A blank cell between items.
+      return true;
+    }
+    if (command == BrailleInputEvent.CMD_LONG_PRESS_ROUTE) {
+      return sandFlyForBrailleDisplay.performAction(
+          ScreenReaderAction.LONG_CLICK_NODE, item.node());
+    }
+    return sandFlyForBrailleDisplay.performAction(
+        ScreenReaderAction.ACCESSIBILITY_FOCUS, item.node());
+  }
+
   private boolean handleRowInput(BrailleInputEvent event) {
     if (layout == null || !layout.pageMode) {
       return false;
@@ -473,7 +592,55 @@ public class BdController implements Controller {
         }
       };
 
+  /** Starts the braille line and rows of the layout, with the status cell. */
+  private void startCells() {
+    statusPosition =
+        StatusCell.positionFor(
+            BrailleUserPreferences.readStatusCell(context),
+            layout,
+            displayer.getDeviceProperties().getNumStatusCells());
+    lastTextCells = new byte[0];
+    lastStatus = 0;
+    int textCells = StatusCell.textCells(statusPosition, layout.lineCells);
+    overlayDisplay.start(textCells);
+    cellsContentManager.start(
+        textCells,
+        layout.rowsAfterLine,
+        layout.rowWidth,
+        layout.pageMode,
+        layout.steadyCursor);
+    if (layout.hasGraphicArea()) {
+      cellsContentManager.addOnDisplayContentChangeListener(graphicArea::onContentChanged);
+    }
+  }
+
+  /** Starts the cells again when the Status cell setting changes, and shows the focus. */
+  private void restartCells() {
+    if (!isDisplayerReady() || layout == null) {
+      return;
+    }
+    overlayDisplay.shutdown();
+    cellsContentManager.shutdown();
+    startCells();
+    eventManager.onActivate();
+  }
+
   private void onBraillePreferenceChanged(SharedPreferences prefs, String key) {
+    if (context
+        .getString(io.github.aaron_gh.sandfly.braille.common.R.string.pref_bd_status_cell_key)
+        .equals(key)) {
+      restartCells();
+      return;
+    }
+    if (context
+        .getString(io.github.aaron_gh.sandfly.braille.common.R.string.pref_bd_item_overview_key)
+        .equals(key)) {
+      // The focused item is shown again, with the items after it that item overview needs.
+      if (isDisplayerReady()) {
+        eventManager.onActivate();
+      }
+      return;
+    }
     if (context
         .getString(io.github.aaron_gh.sandfly.braille.common.R.string.pref_bd_show_speech_key)
         .equals(key)) {
@@ -814,7 +981,7 @@ public class BdController implements Controller {
         lastLine = patterns;
         writePage();
       } else {
-        displayer.writeBrailleDots(patterns);
+        writeLine(patterns);
       }
       overlayDisplay.displayDots(patterns, text, brailleToTextPositions);
     }
@@ -1153,7 +1320,9 @@ public class BdController implements Controller {
     }
 
     public int getMaxDisplayCells() {
-      return layout != null ? layout.lineCells : displayer.getDeviceProperties().getNumTextCells();
+      return layout != null
+          ? StatusCell.textCells(statusPosition, layout.lineCells)
+          : displayer.getDeviceProperties().getNumTextCells();
     }
 
     /** Rows that a pan moves past: more than one on a page-mode display. */
