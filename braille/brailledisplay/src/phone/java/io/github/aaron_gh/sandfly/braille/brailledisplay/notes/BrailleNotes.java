@@ -173,6 +173,59 @@ public final class BrailleNotes {
     return null;
   }
 
+  /** Cells in a line and lines in a page of a BRF file. */
+  static final int BRF_LINE_CELLS = 40;
+
+  static final int BRF_PAGE_LINES = 25;
+
+  /**
+   * Makes a BRF file from the cells of each paragraph: lines of at most {@code width} cells, broken
+   * after a blank cell where one fits, and a form feed after every {@code height} lines. Dots 7 and 8
+   * are left out, as ASCII braille has six dots.
+   */
+  @VisibleForTesting
+  static String brfOf(List<byte[]> paragraphs, int width, int height) {
+    StringBuilder out = new StringBuilder();
+    int line = 0;
+    for (byte[] cells : paragraphs) {
+      List<String> rows = new ArrayList<>();
+      int start = 0;
+      do {
+        int end = Math.min(start + width, cells.length);
+        if (end < cells.length) {
+          int blank = -1;
+          for (int i = end; i > start; i--) {
+            if ((cells[i] & 0x3F) == 0) {
+              blank = i;
+              break;
+            }
+          }
+          if (blank > start) {
+            end = blank;
+          }
+        }
+        StringBuilder row = new StringBuilder(end - start);
+        for (int i = start; i < end; i++) {
+          row.append(ASCII_BRAILLE.charAt(cells[i] & 0x3F));
+        }
+        rows.add(row.toString().stripTrailing());
+        start = end;
+        while (start < cells.length && (cells[start] & 0x3F) == 0) {
+          start++;
+        }
+      } while (start < cells.length);
+      for (String row : rows) {
+        if (line == height) {
+          out.append('\f');
+          line = 0;
+        }
+        out.append(row).append("\r\n");
+        line++;
+      }
+    }
+    return out.toString();
+  }
+
   /** Converts North American ASCII braille, as in a BRF file, to Unicode braille. */
   @VisibleForTesting
   static String brfToUnicode(String brf) {

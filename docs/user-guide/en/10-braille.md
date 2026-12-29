@@ -581,7 +581,7 @@ Braille notes are text notes kept in SandFly, to write and read with a braille d
 - **Open a file** makes a note from a text file or a BRF file of up to 2 MB. A BRF file shows on the braille display as its cells, without translation.
 - Each note is listed by its first line, with the time it last changed.
 
-A note is a text field, saved when you leave it. A note left empty is deleted. The **More options** menu has **Share**, which sends the text to another app, and **Delete**.
+A note is a text field, saved when you leave it. A note left empty is deleted. The **More options** menu has **Share**, which sends the text to another app, **Share as BRF**, which sends it as a BRF file in the reading language and braille grade of the braille display, 40 cells a line and 25 lines a page, and **Delete**.
 
 ### Braille dictionary and symbol dictionary {#braille-dictionaries}
 
