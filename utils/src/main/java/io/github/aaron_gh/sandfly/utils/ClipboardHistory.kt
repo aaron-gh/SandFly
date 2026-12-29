@@ -21,6 +21,10 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.SharedPreferences
 import android.os.UserManager
+import androidx.annotation.VisibleForTesting
+import java.util.concurrent.LinkedBlockingQueue
+import java.util.concurrent.ThreadPoolExecutor
+import java.util.concurrent.TimeUnit
 import org.json.JSONArray
 import org.json.JSONException
 
@@ -301,39 +305,102 @@ object ClipboardHistory {
   }
 
   /**
+   * The entries last read or written, with the stored texts they were read from or written as, or
+   * [pending] while their write is still to land in the file.
+   */
+  private class Cached(
+    val entries: List<Entry>,
+    var entriesJson: String?,
+    var timesJson: String?,
+    var pending: Boolean,
+  )
+
+  // Guarded by this object.
+  private var cached: Cached? = null
+
+  /** Writes the history's file, one write at a time, in the order they were made. */
+  private val writer =
+    ThreadPoolExecutor(1, 1, 5, TimeUnit.SECONDS, LinkedBlockingQueue()) { runnable ->
+        Thread(runnable, "ClipboardHistory")
+      }
+      .apply { allowCoreThreadTimeOut(true) }
+
+  /**
    * The entries within the limits. Deletes the others from the file, and gives the time now to
-   * entries stored without a time, by versions that kept no times.
+   * entries stored without a time, by versions that kept no times. The file is parsed again only
+   * when it was changed other than by [write]. Called while holding this object's lock.
    */
   private fun read(context: Context): List<Entry> {
     val prefs = prefs(context) ?: return emptyList()
-    val json = prefs.getString(KEY, null) ?: return emptyList()
+    val json = prefs.getString(KEY, null)
+    val timesJson = prefs.getString(KEY_TIMES, null)
+    val last = cached
     val stored =
-      try {
-        val array = JSONArray(json)
-        val times = prefs.getString(KEY_TIMES, null)?.let(::JSONArray)
-        val missingTime = now()
-        (0 until array.length()).mapNotNull { index ->
-          array.optString(index).takeIf(String::isNotEmpty)?.let {
-            Entry(it, times?.optLong(index, missingTime) ?: missingTime)
-          }
-        }
-      } catch (e: JSONException) {
+      if (
+        last != null &&
+          (last.pending || (last.entriesJson === json && last.timesJson === timesJson))
+      ) {
+        last.entries
+      } else if (json == null) {
         emptyList()
+      } else {
+        try {
+          val array = JSONArray(json)
+          val times = timesJson?.let(::JSONArray)
+          val missingTime = now()
+          (0 until array.length()).mapNotNull { index ->
+            array.optString(index).takeIf(String::isNotEmpty)?.let {
+              Entry(it, times?.optLong(index, missingTime) ?: missingTime)
+            }
+          }
+        } catch (e: JSONException) {
+          emptyList()
+        }
       }
     val kept = withinLimits(context, stored)
-    if (kept.size != stored.size || !prefs.contains(KEY_TIMES)) write(context, kept)
+    if (kept.size != stored.size || (json != null && timesJson == null)) {
+      write(context, kept)
+    } else if (stored !== last?.entries) {
+      cached = Cached(kept, json, timesJson, pending = false)
+    }
     return kept
   }
 
+  /**
+   * Keeps [entries] within the limits as the history, and writes them to the file on [writer], so
+   * that a copy on the main thread does not wait for up to [MAX_TOTAL_LENGTH] characters to be
+   * turned into JSON. Called while holding this object's lock.
+   */
   private fun write(context: Context, entries: List<Entry>) {
     val prefs = prefs(context) ?: return
-    val kept = withinLimits(context, entries)
-    prefs
-      .edit()
-      .putString(KEY, JSONArray(kept.map { it.text }).toString())
-      .putString(KEY_TIMES, JSONArray(kept.map { it.time }).toString())
-      .apply()
+    val written = Cached(withinLimits(context, entries), null, null, pending = true)
+    cached = written
+    writer.execute {
+      try {
+        // A later write in the queue replaces this one.
+        if (synchronized(this) { cached !== written }) return@execute
+        val entriesJson = JSONArray(written.entries.map { it.text }).toString()
+        val timesJson = JSONArray(written.entries.map { it.time }).toString()
+        synchronized(this) {
+          if (cached !== written) return@execute
+          prefs.edit().putString(KEY, entriesJson).putString(KEY_TIMES, timesJson).apply()
+          written.entriesJson = entriesJson
+          written.timesJson = timesJson
+          written.pending = false
+        }
+      } catch (e: Throwable) {
+        // Out of memory for the JSON: the history stays as it is in memory, and the file as it was.
+        android.util.Log.w("ClipboardHistory", "History not written", e)
+      }
+    }
     val copy = synchronized(listeners) { listeners.toList() }
     android.os.Handler(android.os.Looper.getMainLooper()).post { copy.forEach { it() } }
+  }
+
+  /** Waits until every write made so far is in the file. */
+  @VisibleForTesting
+  @JvmStatic
+  fun awaitWrites() {
+    writer.submit {}.get()
   }
 }
