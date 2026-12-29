@@ -1314,6 +1314,18 @@ public class BrailleUserPreferences {
             context.getResources().getBoolean(R.bool.pref_bd_plain_styled_letters_default));
   }
 
+  /** Reads the dots of the cursor on a braille display, such as "78" for dots 7 and 8. */
+  public static String readCursorDots(Context context) {
+    String dots =
+        getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+            .getString(
+                context.getString(R.string.pref_bd_cursor_dots_key),
+                context.getString(R.string.pref_bd_cursor_dots_default));
+    return dots == null || !dots.matches("[1-8]+")
+        ? context.getString(R.string.pref_bd_cursor_dots_default)
+        : dots;
+  }
+
   public static boolean readCursorOnNonEditable(Context context) {
     return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
         .getBoolean(
