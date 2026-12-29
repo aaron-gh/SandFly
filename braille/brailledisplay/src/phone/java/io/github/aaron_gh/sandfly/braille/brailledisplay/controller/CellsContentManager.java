@@ -41,6 +41,7 @@ import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.wrapping.Wor
 import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.wrapping.WrapStrategy;
 import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
 import io.github.aaron_gh.sandfly.braille.common.R;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
 import io.github.aaron_gh.sandfly.braille.interfaces.SelectionRange;
 import io.github.aaron_gh.sandfly.braille.translate.TranslationResult;
@@ -172,7 +173,11 @@ public class CellsContentManager implements CellsContentConsumer {
     preferredWrapStrategy = new WordWrapStrategy(numTextCells);
     editingWrapStrategy = new EditorWordWrapStrategy(numTextCells);
     commonDisplayInfoWrapper =
-        new DisplayInfoWrapper(new ContentHelper(translatorManager, wrapStrategyRetriever));
+        new DisplayInfoWrapper(
+            new ContentHelper(
+                translatorManager,
+                wrapStrategyRetriever,
+                () -> new BrailleCharacter(BrailleUserPreferences.readCursorDots(context))));
     timedMessagePopupWrapper =
         new DisplayInfoWrapper(
             new ContentHelper(translatorManager, new WordWrapStrategy(numTextCells)));

@@ -44,9 +44,11 @@ public class TimedMessager {
     POPUP
   }
 
-  public static final int UNLIMITED_DURATION = -1;
+  public static final int UNLIMITED_DURATION =
+      BrailleUserPreferences.TIMED_MESSAGE_UNTIL_DISMISSED;
   public static final String INDICATOR_START_OR_END = "⠿";
   private static final String TAG = "TimedMessager";
+  private static final int END_INDICATOR_DURATION_MS = 3000;
   private final ArrayDeque<CellsContent> captionBuffer = new ArrayDeque<>();
   private final Context context;
   private final Handler handler;
@@ -108,8 +110,7 @@ public class TimedMessager {
           setTimedMessage(
               Type.POPUP,
               new CellsContent(INDICATOR_START_OR_END),
-              BrailleUserPreferences.getTimedMessageDurationInMillisecond(
-                  context, INDICATOR_START_OR_END.length()));
+              endIndicatorDuration());
         } else {
           setTimedMessage(Type.CAPTION, captionBuffer.remove(), UNLIMITED_DURATION);
         }
@@ -142,6 +143,14 @@ public class TimedMessager {
       return true;
     }
     return false;
+  }
+
+  /** The end-of-caption indicator goes away by itself, also with messages until dismissed. */
+  private int endIndicatorDuration() {
+    int duration =
+        BrailleUserPreferences.getTimedMessageDurationInMillisecond(
+            context, INDICATOR_START_OR_END.length());
+    return duration == UNLIMITED_DURATION ? END_INDICATOR_DURATION_MS : duration;
   }
 
   private void dismissTimedMessage(Type type) {

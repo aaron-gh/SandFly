@@ -453,6 +453,16 @@
   <string name="duration_medium">Medium</string>
   <!-- Timed message duration: long [CHAR_LIMIT=20] -->
   <string name="duration_long">Long</string>
+  <!-- Timed message duration: the message stays until a key is pressed [CHAR_LIMIT=20] -->
+  <string name="duration_until_dismissed">Until dismissed</string>
+  <!-- Setting for the dots that show the cursor on a braille display [CHAR_LIMIT=NONE] -->
+  <string name="bd_preference_cursor_dots_title">Cursor dots</string>
+  <!-- Cursor dots: dots 7 and 8 [CHAR_LIMIT=30] -->
+  <string name="cursor_dots_7_8">Dots 7 and 8</string>
+  <!-- Cursor dots: dot 8 [CHAR_LIMIT=30] -->
+  <string name="cursor_dots_8">Dot 8</string>
+  <!-- Cursor dots: all eight dots [CHAR_LIMIT=30] -->
+  <string name="cursor_dots_all">All dots</string>
   <!-- Voice feedback statue: mute [CHAR_LIMIT=20] -->
   <string name="bd_voice_feedback_mute">Mute</string>
   <!-- Voice feedback statue: unmute [CHAR_LIMIT=20] -->
@@ -635,6 +645,8 @@
   <string name="bd_cmd_key_del">Delete</string>
   <!-- Braille input command: Delete a word backward when editing text. [CHAR_LIMIT=100]-->
   <string name="bd_cmd_del_word">Delete a word</string>
+  <!-- Braille display command that translates the contracted braille typed so far [CHAR_LIMIT=NONE] -->
+  <string name="bd_cmd_translate_now">Translate typed braille now</string>
   <!-- Braille input command: Activate the enter key when editing text. [CHAR_LIMIT=100]-->
   <string name="bd_cmd_key_enter">Activate enter key when editing text</string>
   <!-- Web navigation -->
@@ -944,6 +956,8 @@
     <string name="pref_bd_math_code_title">Math braille code</string>
     <!-- Title of the switch that shows LaTeX in items, such as $x^2$ in a message, as math braille instead of its characters. [CHAR_LIMIT=NONE] -->
     <string name="pref_bd_latex_as_math_title">Show LaTeX as math</string>
+    <!-- Setting that shows styled letters, such as mathematical bold or italic letters, as plain letters on a braille display [CHAR_LIMIT=NONE] -->
+    <string name="pref_bd_plain_styled_letters_title">Show styled letters as plain letters</string>
     <!-- Math braille code: Nemeth Code. [CHAR_LIMIT=NONE] -->
     <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
     <!-- Math braille code: Unified English Braille technical notation. [CHAR_LIMIT=NONE] -->

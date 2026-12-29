@@ -120,6 +120,9 @@ public class BrailleUserPreferences {
   private static final int MILLIS_PER_SECOND = 1000;
   private static final int MINIMUM_TIMED_MESSAGE_DURATION_MILLISECOND = 3000;
 
+  /** Timed message duration of messages that stay until a key is pressed. */
+  public static final int TIMED_MESSAGE_UNTIL_DISMISSED = -1;
+
   private static final String DEPRECATED_UEB_1 = "UEB_1";
   private static final String DEPRECATED_UEB_2 = "UEB_2";
   private static final String DEPRECATED_SINHALA_IN = "SINHALA_IN";
@@ -1250,12 +1253,16 @@ public class BrailleUserPreferences {
   }
 
   /**
-   * Calculates the timed message duration in millisecond. Minimum is 3 seconds.
+   * Calculates the timed message duration in millisecond. Minimum is 3 seconds. Returns {@link
+   * #TIMED_MESSAGE_UNTIL_DISMISSED} when messages stay until a key is pressed.
    *
    * <p>Equation: (amount of characters) / 5 * fraction seconds.
    */
   public static int getTimedMessageDurationInMillisecond(Context context, int amountOfCharacter) {
     float fraction = Float.parseFloat(readTimedMessageDurationFraction(context));
+    if (fraction <= 0) {
+      return TIMED_MESSAGE_UNTIL_DISMISSED;
+    }
     return Math.max(
         Math.round(
             amountOfCharacter / ((float) READ_CHARACTER_PER_SECOND) * fraction * MILLIS_PER_SECOND),
@@ -1297,6 +1304,26 @@ public class BrailleUserPreferences {
         .getBoolean(
             context.getString(R.string.pref_bd_latex_as_math_key),
             context.getResources().getBoolean(R.bool.pref_bd_latex_as_math_default));
+  }
+
+  /** Reads whether styled letters, such as mathematical bold letters, show as plain letters. */
+  public static boolean readPlainStyledLetters(Context context) {
+    return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .getBoolean(
+            context.getString(R.string.pref_bd_plain_styled_letters_key),
+            context.getResources().getBoolean(R.bool.pref_bd_plain_styled_letters_default));
+  }
+
+  /** Reads the dots of the cursor on a braille display, such as "78" for dots 7 and 8. */
+  public static String readCursorDots(Context context) {
+    String dots =
+        getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+            .getString(
+                context.getString(R.string.pref_bd_cursor_dots_key),
+                context.getString(R.string.pref_bd_cursor_dots_default));
+    return dots == null || !dots.matches("[1-8]+")
+        ? context.getString(R.string.pref_bd_cursor_dots_default)
+        : dots;
   }
 
   public static boolean readCursorOnNonEditable(Context context) {

@@ -507,6 +507,13 @@ public class SupportedCommand {
                       .build()))
           .add(
               new SupportedCommand(
+                  BrailleInputEvent.CMD_TRANSLATE_NOW,
+                  R.string.bd_cmd_translate_now,
+                  Category.EDITING,
+                  Subcategory.EDIT,
+                  KeyDescriptor.builder().build()))
+          .add(
+              new SupportedCommand(
                   BrailleInputEvent.CMD_KEY_ENTER,
                   R.string.bd_cmd_key_enter,
                   Category.EDITING,

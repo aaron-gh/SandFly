@@ -45,6 +45,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 // TODO: Make this class more readable.
@@ -70,6 +71,7 @@ public class ContentHelper {
   private boolean isSplitParagraphs;
   private final TranslatorManager translatorManager;
   private final WrapStrategyRetriever wrapStrategyRetriever;
+  private final Supplier<BrailleCharacter> cursorDots;
 
   /** Rows of a multi-line display after the shown line, as cell ranges, for routing keys. */
   private List<int[]> rowsAfterWindow = new ArrayList<>();
@@ -86,8 +88,17 @@ public class ContentHelper {
 
   public ContentHelper(
       TranslatorManager translatorManager, WrapStrategyRetriever wrapStrategyRetriever) {
+    this(translatorManager, wrapStrategyRetriever, () -> SELECTION_DOTS);
+  }
+
+  /** {@code cursorDots} gives the dots that show a cursor, as opposed to a selection. */
+  public ContentHelper(
+      TranslatorManager translatorManager,
+      WrapStrategyRetriever wrapStrategyRetriever,
+      Supplier<BrailleCharacter> cursorDots) {
     this.translatorManager = translatorManager;
     this.wrapStrategyRetriever = wrapStrategyRetriever;
+    this.cursorDots = cursorDots;
   }
 
   public ContentHelper(TranslatorManager translatorManager, WrapStrategy wrapStrategy) {
@@ -430,7 +441,8 @@ public class ContentHelper {
       return;
     }
     if (start == end) {
-      overlaidBrailleContent.set(start, overlaidBrailleContent.get(start).union(SELECTION_DOTS));
+      overlaidBrailleContent.set(
+          start, overlaidBrailleContent.get(start).union(cursorDots.get()));
     } else {
       for (int i = min(start, end); i < max(start, end) && i < overlaidBrailleContent.size(); ++i) {
         brailleContent.set(i, brailleContent.get(i).union(SELECTION_DOTS));

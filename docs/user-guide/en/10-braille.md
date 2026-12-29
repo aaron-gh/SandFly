@@ -369,6 +369,7 @@ In **Braille** > **Braille display**, the **Languages and commands** group has:
 - **Preferred braille grade**: **Contracted braille** or **Uncontracted braille**.
 - **Math braille code**: **Nemeth** or **UEB technical**, for equations and LaTeX on the display. **Nemeth** by default when the device language is English (United States), else **UEB technical**. See [](#reading-math). To move through an equation with the keys of the display, see [](#reading-math-explore).
 - **Show LaTeX as math**: shows LaTeX in items that aren't text fields as math braille, Nemeth between the opening and closing Nemeth Code indicators. On by default; off shows the LaTeX characters.
+- **Show styled letters as plain letters**: shows letters and digits styled with Unicode characters, such as mathematical bold, italic, script or double-struck letters (𝐁, 𝑥, ℝ), fullwidth letters, circled letters and ligatures such as ﬁ, as the plain letters. Braille tables have no cells for these characters. On by default. Text fields show their text as it is.
 - **Braille display commands**: the keys of each command. See [](#braille-displays-keys).
 - **Braille elements**: the abbreviations that the display shows for elements on the screen, such as "btn" for a button or "lnk" for a link.
 - **Practice braille display commands**: with a display connected, press a key to hear its command.
@@ -382,7 +383,7 @@ The **General** group has:
 - **Auto-scroll**: advances the display at a set speed. Press Space with dots 1, 2, 4, 5 and 6 to turn it on or off, and dot 4 or dot 1 to make the duration longer or shorter. **Automatically adjust display duration** changes the duration with the length of the text, and **Default display duration** sets it.
 - **Displays from other apps**: see [](#braille-displays-other-apps).
 - **Apps that use the braille display**: see [](#braille-display-for-apps).
-- **Advanced settings**: **Reverse pan up and pan down buttons**, **Show braille output on screen**, **Message duration** (**Short**, **Medium** or **Long**), **Cursor blinks every** (from **Never** to 2 seconds; the default is 0.75 seconds), **Show cursor on non-editable items** (on by default), **Show device messages**, which shows messages such as notifications and incoming calls on the display, and **Save device messages**, which keeps a list of them to open with Space and dots 1, 3, 4, 5 and 6.
+- **Advanced settings**: **Reverse pan up and pan down buttons**, **Show braille output on screen**, **Message duration** (**Short**, **Medium**, **Long** or **Until dismissed**, which keeps a message on the display until you press a key), **Cursor blinks every** (from **Never** to 2 seconds; the default is 0.75 seconds), **Cursor dots** (**Dots 7 and 8**, **Dot 8** or **All dots**), **Show cursor on non-editable items** (on by default), **Show device messages**, which shows messages such as notifications and incoming calls on the display, and **Save device messages**, which keeps a list of them to open with Space and dots 1, 3, 4, 5 and 6.
 
 The **Navigate to braille display settings** command, in the **Braille** group of **Commands**, opens these settings. The keyboard shortcuts **Switch between contracted (grade 2) and uncontracted (grade 1)** and **Show or hide on-screen braille for connected braille displays** change the braille grade and **Show braille output on screen** from a physical keyboard. See [](#appendix-keyboard-shortcuts).
 
@@ -457,7 +458,9 @@ The default commands are:
 | Space with dots 2 3 4 5 6 | **Select next word** |
 | Space with dots 1 2 3 4 5 6 | **Turn off braille display** |
 
-Space with dots 4 5 presses Tab, and Space with dots 2 4 5 presses Shift+Tab. See [](#commands-keyboard-keys) for the other keys, and for Control, Alt and Shift. Space with dots 1 6, 2 5, 3 6 and 1 2 4 run nothing until you assign them a command. To change the keys of any command, see [](#braille-displays-keys).
+Space with dots 4 5 presses Tab, and Space with dots 2 4 5 presses Shift+Tab. See [](#commands-keyboard-keys) for the other keys, and for Control, Alt and Shift. Space with dots 1 6, 2 5, 3 6 and 1 2 4 run nothing until you assign them a command.
+
+In contracted braille, a word is translated when you type Space. **Translate typed braille now**, in the **Text editing** group, translates what you typed so far without typing Space. It has no keys until you assign them. To change the keys of any command, see [](#braille-displays-keys).
 
 #### Choose the keys of a command {#braille-displays-keys}
 

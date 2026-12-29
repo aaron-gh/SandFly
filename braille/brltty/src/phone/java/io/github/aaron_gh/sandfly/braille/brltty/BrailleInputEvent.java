@@ -531,6 +531,9 @@ public class BrailleInputEvent implements Parcelable {
    */
   public static final int CMD_KEY_COMBINATION = 211;
 
+  /** Keyboard command: Translates the contracted braille typed so far, before the word ends. */
+  public static final int CMD_TRANSLATE_NOW = 212;
+
   // Meanings of the argument to a command.
 
   /** This command doesn't have an argument. */

@@ -4,11 +4,23 @@
     <item>@string/duration_short</item>
     <item>@string/duration_medium</item>
     <item>@string/duration_long</item>
+    <item>@string/duration_until_dismissed</item>
+  </string-array>
+  <string-array name="cursor_dots_entries" translatable="false">
+    <item>@string/cursor_dots_7_8</item>
+    <item>@string/cursor_dots_8</item>
+    <item>@string/cursor_dots_all</item>
+  </string-array>
+  <string-array name="cursor_dots_entry_values" translatable="false">
+    <item>78</item>
+    <item>8</item>
+    <item>12345678</item>
   </string-array>
   <string-array name="timed_message_duration_fraction_entry_values" translatable="false">
     <item>0.5</item>
     <item>1</item>
     <item>2</item>
+    <item>0</item>
   </string-array>
     <string-array name="pref_bd_math_code_entries">
         <item>@string/pref_bd_math_code_nemeth_title</item>
