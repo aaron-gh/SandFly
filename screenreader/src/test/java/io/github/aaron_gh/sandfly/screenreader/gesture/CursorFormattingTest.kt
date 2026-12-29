@@ -26,6 +26,8 @@ import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
 import android.text.style.StrikethroughSpan
 import android.text.style.StyleSpan
+import android.text.style.SubscriptSpan
+import android.text.style.SuperscriptSpan
 import android.text.style.TypefaceSpan
 import android.text.style.UnderlineSpan
 import android.view.View
@@ -130,6 +132,18 @@ class CursorFormattingTest {
   }
 
   @Test
+  fun superscriptAndSubscriptAreStyles() {
+    val formula =
+      SpannableString("x2H2").apply {
+        set(SuperscriptSpan(), 1, 2)
+        set(SubscriptSpan(), 3, 4)
+      }
+    assertNull(say(formula, 0, Part.STYLE))
+    assertEquals("superscript", say(formula, 1, Part.STYLE))
+    assertEquals("subscript", say(formula, 3, Part.ALL))
+  }
+
+  @Test
   fun composingUnderlineAndTransparentBackgroundAreNotFormatting() {
     val typed =
       SpannableString("word").apply {
@@ -206,9 +220,16 @@ class CursorFormattingTest {
   @Test
   fun saysWhenTheAppGivesNoFormatting() {
     val item = node(TextView::class.java.name, "plain")
-    for (part in Part.entries) {
+    val messages =
+      mapOf(
+        Part.ALL to "No formatting reported by the app",
+        Part.FONT to "No font reported by the app",
+        Part.COLOR to "No color reported by the app",
+        Part.STYLE to "No style reported by the app",
+      )
+    for ((part, message) in messages) {
       assertEquals(
-        "No formatting reported by the app",
+        message,
         CursorFormatting.describe(context, item, null, null, false, part).toString(),
       )
     }

@@ -86,14 +86,14 @@ These commands, in the **Reading** category, speak the formatting of the charact
 - **Speak formatting at cursor**: the font name, text size, style, text color and background color.
 - **Speak font at cursor**: the font name and text size.
 - **Speak text color at cursor**: the text color and background color, each with its hex value.
-- **Speak text style at cursor**: bold, italic, underline and strikethrough.
+- **Speak text style at cursor**: bold, italic, underline, strikethrough, superscript and subscript.
 
 The character is the one that you last heard or typed:
 
 - In a text field that you are typing in, it is the character before the cursor after you type or move forward, and the one after the cursor after you move back. With text selected, it is the first selected character.
 - In other text, in apps, on web pages and in browse mode, it is the place reached by moving through the text with **Characters**, **Words**, **Lines**, **Sentences** or **Paragraphs**. For an item that you haven't moved through, it is its first character.
 
-SandFly can only speak the formatting that the app or browser gives with its text. When it gives none, SandFly says "No formatting reported by the app", which doesn't mean that the text is plain. On Android 11 and later, many apps give the text size even for text without other formatting. The commands don't follow the review cursor.
+SandFly can only speak the formatting that the app or browser gives with its text. When it gives none, SandFly says so, such as "No style reported by the app", which doesn't mean that the text is plain. On Android 11 and later, many apps give the text size even for text without other formatting. The commands don't follow the review cursor.
 
 #### Primary action and Secondary action {#commands-button-commands}
 

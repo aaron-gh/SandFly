@@ -30,6 +30,8 @@ import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
 import android.text.style.StrikethroughSpan
 import android.text.style.StyleSpan
+import android.text.style.SubscriptSpan
+import android.text.style.SuperscriptSpan
 import android.text.style.TextAppearanceSpan
 import android.text.style.TypefaceSpan
 import android.text.style.UnderlineSpan
@@ -61,6 +63,8 @@ data class CharacterFormatting(
   val italic: Boolean = false,
   val underline: Boolean = false,
   val strikethrough: Boolean = false,
+  val superscript: Boolean = false,
+  val subscript: Boolean = false,
   val color: Int? = null,
   val background: Int? = null,
 ) {
@@ -77,6 +81,8 @@ data class CharacterFormatting(
       var style = Typeface.NORMAL
       var underline = false
       var strikethrough = false
+      var superscript = false
+      var subscript = false
       var color: Int? = null
       var background: Int? = null
       for (span in spansAt(text, index)) {
@@ -84,6 +90,8 @@ data class CharacterFormatting(
           is StyleSpan -> style = style or span.style
           is UnderlineSpan -> underline = true
           is StrikethroughSpan -> strikethrough = true
+          is SuperscriptSpan -> superscript = true
+          is SubscriptSpan -> subscript = true
           is ForegroundColorSpan -> color = span.foregroundColor
           is BackgroundColorSpan -> background = span.backgroundColor
           is RelativeSizeSpan -> {
@@ -123,6 +131,8 @@ data class CharacterFormatting(
         italic = style and Typeface.ITALIC != 0,
         underline,
         strikethrough,
+        superscript,
+        subscript,
         color,
         // A transparent background shows no color.
         background?.takeIf { Color.alpha(it) != 0 },
@@ -155,11 +165,15 @@ data class CharacterFormatting(
 object CursorFormatting {
 
   /** What a command speaks. */
-  enum class Part(@StringRes private val command: Int) {
-    ALL(R.string.shortcut_value_speak_formatting_at_cursor),
-    FONT(R.string.shortcut_value_speak_font_at_cursor),
-    COLOR(R.string.shortcut_value_speak_color_at_cursor),
-    STYLE(R.string.shortcut_value_speak_style_at_cursor);
+  enum class Part(
+    @StringRes private val command: Int,
+    /** Spoken when the app gives none of it. */
+    @StringRes val none: Int,
+  ) {
+    ALL(R.string.shortcut_value_speak_formatting_at_cursor, R.string.cursor_formatting_none),
+    FONT(R.string.shortcut_value_speak_font_at_cursor, R.string.cursor_formatting_no_font),
+    COLOR(R.string.shortcut_value_speak_color_at_cursor, R.string.cursor_formatting_no_color),
+    STYLE(R.string.shortcut_value_speak_style_at_cursor, R.string.cursor_formatting_no_style);
 
     companion object {
       /** Returns what the command saved as [action] speaks, or null for other commands. */
@@ -192,7 +206,7 @@ object CursorFormatting {
     // The size takes a call to the app, so it is only asked for when it is spoken.
     val size = if (part == Part.ALL || part == Part.FONT) textSizePx(place.node) else null
     return describe(context, CharacterFormatting.at(context, place.text, place.index, size), part)
-      ?: context.getString(R.string.cursor_formatting_none)
+      ?: context.getString(part.none)
   }
 
   /** Returns [part] of [formatting] as speech, or null when the app gives none of it. */
@@ -216,6 +230,8 @@ object CursorFormatting {
       }
       if (formatting.underline) said.add(context.getString(R.string.format_underline))
       if (formatting.strikethrough) said.add(context.getString(R.string.format_strikethrough))
+      if (formatting.superscript) said.add(context.getString(R.string.cursor_formatting_superscript))
+      if (formatting.subscript) said.add(context.getString(R.string.cursor_formatting_subscript))
     }
     if (part == Part.ALL || part == Part.COLOR) {
       // The hex value only where the color was asked for on its own.
