@@ -47,6 +47,7 @@ class ClipboardHistoryTest {
 
   /** Sets when each entry, newest first, was copied, as stored in the history's file. */
   private fun setTimes(vararg times: Long) {
+    ClipboardHistory.awaitWrites()
     historyFile().edit().putString("times", JSONArray(times.toList()).toString()).commit()
   }
 
@@ -126,6 +127,7 @@ class ClipboardHistoryTest {
 
   @Test
   fun entriesStoredWithoutTimesAreKeptFromNow() {
+    ClipboardHistory.awaitWrites()
     historyFile()
       .edit()
       .putString("entries", JSONArray(listOf("b", "a")).toString())
@@ -133,7 +135,29 @@ class ClipboardHistoryTest {
       .commit()
     ClipboardHistory.setLimits(context, ClipboardHistory.DEFAULT_MAX_ENTRIES, 1)
     assertEquals(listOf("b", "a"), ClipboardHistory.entries(context))
+    ClipboardHistory.awaitWrites()
     assertEquals(2, JSONArray(historyFile().getString("times", null)).length())
+  }
+
+  @Test
+  fun copiesAreWrittenToTheFile() {
+    ClipboardHistory.copy(context, "one")
+    ClipboardHistory.copy(context, "two")
+    ClipboardHistory.awaitWrites()
+    assertEquals("[\"two\",\"one\"]", historyFile().getString("entries", null))
+    assertEquals(2, JSONArray(historyFile().getString("times", null)).length())
+  }
+
+  @Test
+  fun historyChangedInTheFileIsReadAgain() {
+    ClipboardHistory.record(context, "a")
+    ClipboardHistory.awaitWrites()
+    historyFile()
+      .edit()
+      .putString("entries", JSONArray(listOf("c", "b")).toString())
+      .remove("times")
+      .commit()
+    assertEquals(listOf("c", "b"), ClipboardHistory.entries(context))
   }
 
   @Test
