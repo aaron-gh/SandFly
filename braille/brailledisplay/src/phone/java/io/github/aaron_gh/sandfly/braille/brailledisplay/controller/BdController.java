@@ -95,6 +95,8 @@ public class BdController implements Controller {
   // While in 'suspended' mode, we ignore any input from the display and we render a static message
   // on the braille display; then when suspended mode gets exited, we return to normal operation.
   private final AtomicBoolean suspended = new AtomicBoolean();
+  /** Whether the keys of the display run nothing but Lock or unlock braille display keys. */
+  private boolean keysLocked;
   private final BehaviorFocus behaviorFocus = new BehaviorFocus();
   private BehaviorDisplayer behaviorDisplayer = new BehaviorDisplayer();
   private TranslatorManager translatorManager;
@@ -167,6 +169,7 @@ public class BdController implements Controller {
 
   @Override
   public void onStart(DisplayerInterface displayer) {
+    keysLocked = false;
     BrailleDisplayLog.v(TAG, "onStart");
     if (destroyed) {
       BrailleDisplayLog.v(TAG, "Don't call after destroy");
@@ -245,6 +248,9 @@ public class BdController implements Controller {
     if (DisplayKeyCapture.offer(brailleInputEvent)) {
       return;
     }
+    if (handleKeyLock(brailleInputEvent)) {
+      return;
+    }
     if (pressLetterWithLatchedModifiers(rawInputEvent)) {
       return;
     }
@@ -290,6 +296,44 @@ public class BdController implements Controller {
     } else {
       performAssignedCommand(target, brailleInputEvent.getEventTime());
     }
+  }
+
+  /**
+   * Runs Lock or unlock braille display keys, and while the keys are locked, drops every other key.
+   * Returns whether the key is used up.
+   */
+  private boolean handleKeyLock(BrailleInputEvent event) {
+    boolean lockKey = runsCommand(event, BrailleInputEvent.CMD_TOGGLE_KEY_LOCK);
+    if (lockKey) {
+      keysLocked = !keysLocked;
+      String feedback =
+          context.getString(keysLocked ? R.string.bd_keys_locked : R.string.bd_keys_unlocked);
+      BrailleCommonSandFlySpeaker.getInstance().speak(feedback, AnnounceType.INTERRUPT);
+      displayTimedMessage(feedback);
+      return true;
+    }
+    if (keysLocked) {
+      displayTimedMessage(context.getString(R.string.bd_keys_locked));
+      return true;
+    }
+    return false;
+  }
+
+  /** Whether the keys of the event run {@code command}, by default or as assigned. */
+  private boolean runsCommand(BrailleInputEvent event, int command) {
+    BrailleInputEvent mapped = event;
+    if (event.getCommand() == BrailleInputEvent.CMD_KEY_COMBINATION
+        && !keyRemapper.isAssigned(event)) {
+      mapped = DisplayKeys.defaultCommandOf(event);
+      if (mapped == null) {
+        return false;
+      }
+    }
+    String target = keyRemapper.targetFor(mapped, behaviorIme.acceptInput());
+    if (target == null) {
+      return mapped.getCommand() == command;
+    }
+    return DisplayKeyOverrides.commandOf(target) == command;
   }
 
   /**

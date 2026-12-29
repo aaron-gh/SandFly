@@ -27,6 +27,7 @@ import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
 import io.github.aaron_gh.sandfly.braille.translate.PlainLettersTranslator;
 import io.github.aaron_gh.sandfly.braille.translate.SplitTranslator;
 import io.github.aaron_gh.sandfly.braille.translate.TranslatorFactory;
+import io.github.aaron_gh.sandfly.braille.translate.UncontractedWordAtCursorTranslator;
 import com.google.common.base.Preconditions;
 import java.util.ArrayList;
 import java.util.List;
@@ -134,7 +135,8 @@ public class TranslatorManager implements SharedPreferences.OnSharedPreferenceCh
       if (BrailleUserPreferences.readCurrentActiveInputCodeAndCorrect(context).isInputOnly()) {
         updateInputTranslator();
       }
-    } else if (context.getString(R.string.pref_brailleime_translator_code).equals(key)) {
+    } else if (context.getString(R.string.pref_brailleime_translator_code).equals(key)
+        || context.getString(R.string.pref_bd_uncontracted_word_at_cursor_key).equals(key)) {
       updateInputTranslator();
     } else if (context.getString(R.string.pref_bd_plain_styled_letters_key).equals(key)) {
       updateOutputTranslators();
@@ -171,14 +173,11 @@ public class TranslatorManager implements SharedPreferences.OnSharedPreferenceCh
   private void updateInputTranslator() {
     Code code = BrailleUserPreferences.readCurrentActiveInputCodeAndCorrect(context);
     boolean contracted = BrailleUserPreferences.readContractedMode(context);
-    BrailleTranslator newTranslator = translatorFactory.create(context, code.name(), contracted);
-    if (code.isInputOnly()) {
-      // A typing-only table, such as Unicode braille, has no braille for the text of the field,
-      // which is shown in the reading table instead.
-      Code outputCode = BrailleUserPreferences.readCurrentActiveOutputCodeAndCorrect(context);
+    BrailleTranslator newTranslator = createInputTranslator(code, contracted);
+    if (contracted && BrailleUserPreferences.readUncontractedWordAtCursor(context)) {
       newTranslator =
-          new SplitTranslator(
-              newTranslator, translatorFactory.create(context, outputCode.name(), contracted));
+          new UncontractedWordAtCursorTranslator(
+              newTranslator, createInputTranslator(code, /* contracted= */ false));
     }
     boolean changed = !newTranslator.equals(inputTranslator);
     inputTranslator = newTranslator;
@@ -191,6 +190,19 @@ public class TranslatorManager implements SharedPreferences.OnSharedPreferenceCh
     for (OutputCodeChangedListener listener : outputCodeChangedListeners) {
       listener.onOutputCodeChanged();
     }
+  }
+
+  private BrailleTranslator createInputTranslator(Code code, boolean contracted) {
+    BrailleTranslator translator = translatorFactory.create(context, code.name(), contracted);
+    if (code.isInputOnly()) {
+      // A typing-only table, such as Unicode braille, has no braille for the text of the field,
+      // which is shown in the reading table instead.
+      Code outputCode = BrailleUserPreferences.readCurrentActiveOutputCodeAndCorrect(context);
+      translator =
+          new SplitTranslator(
+              translator, translatorFactory.create(context, outputCode.name(), contracted));
+    }
+    return translator;
   }
 
   private void callOnInputCodeChangedListeners() {

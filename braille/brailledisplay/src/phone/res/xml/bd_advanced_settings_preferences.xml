@@ -21,6 +21,11 @@
         android:summary="%s"
         android:title="@string/bd_preference_blinking_interval_title" />
 
+    <SwitchPreference
+        android:defaultValue="@bool/pref_bd_word_wrap_default"
+        android:key="@string/pref_bd_word_wrap_key"
+        android:title="@string/bd_preference_word_wrap_title" />
+
     <ListPreference
         android:defaultValue="@string/pref_bd_cursor_dots_default"
         android:entries="@array/cursor_dots_entries"

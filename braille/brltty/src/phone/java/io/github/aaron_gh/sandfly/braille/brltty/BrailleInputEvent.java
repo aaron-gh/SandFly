@@ -534,6 +534,9 @@ public class BrailleInputEvent implements Parcelable {
   /** Keyboard command: Translates the contracted braille typed so far, before the word ends. */
   public static final int CMD_TRANSLATE_NOW = 212;
 
+  /** Keyboard command: Locks the keys of the display, so that only this command runs, or unlocks. */
+  public static final int CMD_TOGGLE_KEY_LOCK = 213;
+
   // Meanings of the argument to a command.
 
   /** This command doesn't have an argument. */

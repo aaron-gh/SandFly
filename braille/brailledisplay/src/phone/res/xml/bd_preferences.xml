@@ -50,6 +50,11 @@
         android:key="@string/pref_braille_contracted_mode"
         android:title="@string/pref_preferred_braille_grade_title"/>
 
+    <SwitchPreference
+        android:defaultValue="@bool/pref_bd_uncontracted_word_at_cursor_default"
+        android:key="@string/pref_bd_uncontracted_word_at_cursor_key"
+        android:title="@string/pref_bd_uncontracted_word_at_cursor_title" />
+
     <ListPreference
         android:defaultValue="@string/pref_bd_math_code_default"
         android:entries="@array/pref_bd_math_code_entries"
