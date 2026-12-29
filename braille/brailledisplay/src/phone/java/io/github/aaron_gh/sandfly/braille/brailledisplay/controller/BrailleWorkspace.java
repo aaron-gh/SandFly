@@ -54,6 +54,11 @@ import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay;
 import io.github.aaron_gh.sandfly.braille.interfaces.SelectionRange;
 import io.github.aaron_gh.sandfly.utils.ClipboardHistory;
+import io.github.aaron_gh.sandfly.utils.math.LinearMathParser;
+import io.github.aaron_gh.sandfly.utils.math.MathEvaluator;
+import io.github.aaron_gh.sandfly.utils.math.MathNode;
+import io.github.aaron_gh.sandfly.utils.math.NemethReader;
+import io.github.aaron_gh.sandfly.utils.math.NemethWriter;
 import io.github.aaron_gh.sandfly.utils.output.SpeechHistory;
 import java.io.File;
 import java.io.IOException;
@@ -352,6 +357,10 @@ final class BrailleWorkspace {
 
     /** Types the dots of a key without Space: dot 7 deletes, others type. */
     void type(int dots) {
+      if (nemethCalculator) {
+        typeCell(dots);
+        return;
+      }
       if (dots == 0x40) {
         editBuffer.deleteCharacterBackward(imeConnection);
       } else if (dots != 0) {
@@ -360,9 +369,30 @@ final class BrailleWorkspace {
     }
   }
 
+  /**
+   * Types a cell of the Nemeth calculator as it is, or with dot 7 deletes the one before the
+   * cursor; 0 types a blank cell.
+   */
+  private void typeCell(int dots) {
+    Field current = field;
+    int cursor = current.cursor();
+    if (dots == 0x40) {
+      if (cursor > 0) {
+        current.text.delete(cursor - 1, cursor);
+      } else {
+        host.commandFailed();
+      }
+      return;
+    }
+    current.text.insert(cursor, String.valueOf((char) (0x2800 + (dots & 0x3F))));
+  }
+
   private final Context context;
   private final Host host;
   private boolean active;
+
+  /** Whether the calculator takes and shows Nemeth Code, as the math braille code is Nemeth. */
+  private boolean nemethCalculator;
 
   // The list shown, when no field is.
   private List<Item> items = new ArrayList<>();
@@ -1229,6 +1259,7 @@ final class BrailleWorkspace {
   private void openCalculator() {
     note = null;
     calculator = true;
+    nemethCalculator = BrailleUserPreferences.readMathCodeIsNemeth(context);
     field = new Field(calculations, /* multiLine= */ true);
     leaveField = () -> showMenu(1);
     host.speak(string(R.string.braille_workspace_calculator));
@@ -1324,6 +1355,12 @@ final class BrailleWorkspace {
     if (dots != 0) {
       field.remember(/* typing= */ dots != 0x40);
       field.type(dots);
+      showField();
+      return;
+    }
+    if (isSpace(raw) && calculator && nemethCalculator) {
+      field.remember(/* typing= */ true);
+      typeCell(0);
       showField();
       return;
     }
@@ -1594,14 +1631,35 @@ final class BrailleWorkspace {
     int start = TextMoves.lineStart(text, position);
     int end = TextMoves.lineEnd(text, position);
     String line = text.subSequence(start, end).toString();
-    int equals = line.indexOf('=');
-    String expression = (equals >= 0 ? line.substring(0, equals) : line).trim();
-    String result = Calculator.evaluate(expression);
-    if (result == null) {
+    String result;
+    String answer;
+    if (nemethCalculator) {
+      // The equals sign of Nemeth Code, with the space that it needs on each side.
+      int equals = line.indexOf(NEMETH_EQUALS);
+      String expression = (equals >= 0 ? line.substring(0, equals) : line).trim();
+      MathNode node = NemethReader.INSTANCE.parse(expression.replace('\u2800', ' ').trim());
+      Double value = MathEvaluator.evaluate(node);
+      result = value == null ? null : Calculator.format(value);
+      answer =
+          result == null
+              ? null
+              : NemethWriter.INSTANCE.write(
+                  MathNode.Companion.row(List.of(node, new MathNode.Op("="), numberNode(result))));
+    } else {
+      int equals = line.indexOf('=');
+      String expression = (equals >= 0 ? line.substring(0, equals) : line).trim();
+      result = Calculator.evaluate(expression);
+      if (result == null) {
+        // Fractions, roots, π and the like, as typed math.
+        Double value = MathEvaluator.evaluate(LinearMathParser.INSTANCE.parse(expression));
+        result = value == null ? null : Calculator.format(value);
+      }
+      answer = result == null ? null : expression + " = " + result;
+    }
+    if (answer == null) {
       host.speak(string(R.string.braille_workspace_not_a_calculation));
       return;
     }
-    String answer = expression + " = " + result;
     text.replace(start, end, answer);
     int lineEnd = start + answer.length();
     if (lineEnd == text.length()) {
@@ -1609,6 +1667,17 @@ final class BrailleWorkspace {
     }
     Selection.setSelection(text, Math.min(text.length(), lineEnd + 1));
     host.speak(result);
+  }
+
+  /** Nemeth Code's equals sign between spaces. */
+  private static final String NEMETH_EQUALS = "\u2800\u2828\u2805\u2800";
+
+  /** A number, with a minus sign before it if it is negative. */
+  private static MathNode numberNode(String number) {
+    return number.startsWith("-")
+        ? MathNode.Companion.row(
+            List.of(new MathNode.Op("\u2212"), new MathNode.Num(number.substring(1))))
+        : new MathNode.Num(number);
   }
 
   private void copy() {

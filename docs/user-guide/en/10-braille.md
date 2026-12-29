@@ -436,7 +436,7 @@ The workspace opens on a menu: **Notes**, **Calculator**, **Device messages**, *
 - A note opens where its cursor was when you last left it, or at its start when it is long and new to the workspace.
 - Space with dots 1 2 saves the note and goes back to the list. A note left empty is deleted.
 
-**Calculator** works out the line you type when you press dot 8, such as `12*4+3`, and shows and speaks the result after an equals sign: `+`, `-`, `*` or `x`, `/`, `^` for powers, `%`, and parentheses. Calculations stay until the workspace closes.
+**Calculator** works out the line you type when you press dot 8, such as `12*4+3`, and shows and speaks the result after an equals sign: `+`, `-`, `*` or `x`, `/`, `^` for powers, `%`, `!`, parentheses, fractions, square roots, π and e. When **Math braille code** is **Nemeth**, you type the calculation in Nemeth Code, and the line and its result show in Nemeth; comparison signs need a space on each side. Calculations stay until the workspace closes.
 
 **Device messages** lists the device messages of the last hour, most recent first, when **Save device messages** is on. Messages that arrive while the workspace is open show on the display when **Show device messages** is on; a key dismisses them.
 
