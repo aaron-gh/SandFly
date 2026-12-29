@@ -272,12 +272,11 @@ final class BrailleWorkspace {
 
   private void showNotes(int selected) {
     List<Item> list = new ArrayList<>();
-    list.add(new Item(string(R.string.braille_notes_new), () -> openNote(null, 0)));
+    list.add(new Item(string(R.string.braille_notes_new), () -> openNote(null)));
     List<File> files = BrailleNotes.list(context);
     for (int i = 0; i < files.size(); i++) {
       File file = files.get(i);
-      int position = i + 1;
-      list.add(new Item(titleOf(file), () -> openNote(file, position)));
+      list.add(new Item(titleOf(file), () -> openNote(file)));
     }
     showList(list, selected, () -> showMenu(0));
   }
@@ -443,6 +442,13 @@ final class BrailleWorkspace {
     return raw.getArgument() & 0xFF;
   }
 
+  /** Whether the keys are Space alone, which some displays report with no dots. */
+  private static boolean isSpace(BrailleInputEvent raw) {
+    return raw.getCommand() == CMD_BRAILLE_KEY
+        && (raw.getArgument() & 0xFF) == 0
+        && (raw.getArgument() & DOTS_WITH_BACKSPACE) == 0;
+  }
+
   /** The dots of a Space chord that runs no command, or 0. */
   private static int unassignedSpaceChord(BrailleInputEvent raw, BrailleInputEvent event) {
     if (event.getCommand() != CMD_BRAILLE_KEY
@@ -455,7 +461,7 @@ final class BrailleWorkspace {
 
   // Notes and the calculator.
 
-  private void openNote(@Nullable File file, int position) {
+  private void openNote(@Nullable File file) {
     String content = "";
     if (file != null) {
       try {
@@ -468,7 +474,8 @@ final class BrailleWorkspace {
     note = file;
     calculator = false;
     field = new Field(new SpannableStringBuilder(content), /* multiLine= */ true);
-    leaveField = () -> showNotes(position);
+    // A saved note is the most recently changed one, first after New note.
+    leaveField = () -> showNotes(note != null && note.exists() ? 1 : 0);
     host.speak(file == null ? string(R.string.braille_notes_new) : titleOf(file));
     showField();
   }
@@ -524,7 +531,7 @@ final class BrailleWorkspace {
       showField();
       return;
     }
-    if (raw.getCommand() == CMD_BRAILLE_KEY && raw.getArgument() == DOTS_WITH_SPACE) {
+    if (isSpace(raw)) {
       field.editBuffer.appendSpace(field.imeConnection);
       showField();
       return;
@@ -713,7 +720,7 @@ final class BrailleWorkspace {
     }
     if (dots != 0) {
       find.type(dots);
-    } else if (raw.getCommand() == CMD_BRAILLE_KEY && raw.getArgument() == DOTS_WITH_SPACE) {
+    } else if (isSpace(raw)) {
       find.editBuffer.appendSpace(find.imeConnection);
     } else if (event.getCommand() == CMD_KEY_DEL || event.getCommand() == CMD_KEY_DEL_SEPARATE_KEY) {
       find.editBuffer.deleteCharacterBackward(find.imeConnection);
