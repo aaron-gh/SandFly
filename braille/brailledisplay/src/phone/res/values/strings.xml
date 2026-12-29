@@ -393,6 +393,10 @@
   <string name="bd_one_dot_at_a_time_cleared">No dots</string>
   <!-- Switch: the braille display shows the text that SandFly speaks instead of the focused item. [CHAR_LIMIT=NONE] -->
   <string name="bd_preference_show_speech_title">Show speech on the braille display</string>
+  <!-- Title of a braille display setting that turns SandFly speech off while a braille display is connected, and on again when it disconnects. [CHAR_LIMIT=NONE] -->
+  <string name="bd_preference_mute_speech_title">Turn off speech while a braille display is connected</string>
+  <!-- Title of a braille display setting that locks touch, so that touches on the screen do nothing, while a braille display is connected. [CHAR_LIMIT=NONE] -->
+  <string name="bd_preference_lock_touch_title">Lock touch while a braille display is connected</string>
   <!-- Label for the popup announcement preference. [CHAR_LIMIT=200] -->
   <string name="bd_preference_popup_announcement_summary">Show device messages, like app notifications and incoming calls, on the braille display</string>
   <!-- Label for the popup announcement history preference title. [CHAR_LIMIT=45] -->

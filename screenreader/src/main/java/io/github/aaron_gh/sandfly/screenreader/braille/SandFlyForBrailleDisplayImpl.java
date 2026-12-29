@@ -18,6 +18,7 @@ import io.github.aaron_gh.sandfly.screenreader.preference.SettingsScreenLauncher
 import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer;
 import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
 import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleDisplay;
+import io.github.aaron_gh.sandfly.screenreader.touchlock.TouchLock;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
@@ -76,6 +77,24 @@ public class SandFlyForBrailleDisplayImpl implements SandFlyForBrailleDisplay {
   @Override
   public boolean getVoiceFeedbackEnabled() {
     return !speechController.isMute();
+  }
+
+  /** Whether speech was turned off because a braille display connected. */
+  private boolean mutedForBrailleDisplay;
+
+  @Override
+  public void onBrailleDisplayActive(boolean active, boolean muteSpeech, boolean lockTouch) {
+    boolean mute = active && muteSpeech;
+    if (mute && !mutedForBrailleDisplay && !speechController.isMute()) {
+      mutedForBrailleDisplay = performAction(ScreenReaderAction.TOGGLE_VOICE_FEEDBACK);
+    } else if (!mute && mutedForBrailleDisplay) {
+      // Speech that was turned on again meanwhile stays on.
+      if (speechController.isMute()) {
+        performAction(ScreenReaderAction.TOGGLE_VOICE_FEEDBACK);
+      }
+      mutedForBrailleDisplay = false;
+    }
+    TouchLock.setBrailleDisplayLock(active && lockTouch);
   }
 
   @Override

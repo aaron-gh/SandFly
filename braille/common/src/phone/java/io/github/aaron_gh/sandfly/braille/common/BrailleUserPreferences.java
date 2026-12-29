@@ -1350,6 +1350,18 @@ public class BrailleUserPreferences {
             context.getString(R.string.pref_bd_status_cell_default));
   }
 
+  /** Reads whether SandFly speech is turned off while a braille display is connected. */
+  public static boolean readMuteSpeechWithDisplay(Context context) {
+    return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .getBoolean(context.getString(R.string.pref_bd_mute_speech_key), false);
+  }
+
+  /** Reads whether touch is locked while a braille display is connected. */
+  public static boolean readLockTouchWithDisplay(Context context) {
+    return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .getBoolean(context.getString(R.string.pref_bd_lock_touch_key), false);
+  }
+
   /** Split braille shows what SandFly speaks. */
   public static final String SPLIT_BRAILLE_SPEECH = "speech";
 

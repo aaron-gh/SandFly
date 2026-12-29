@@ -38,6 +38,13 @@ public interface SandFlyForBrailleDisplay {
   /** Gets voice feedback enabled status. */
   boolean getVoiceFeedbackEnabled();
 
+  /**
+   * A braille display connected or disconnected, or its settings changed while it is connected:
+   * while {@code active}, turns speech off with {@code muteSpeech} and locks touch with {@code
+   * lockTouch}; otherwise undoes them.
+   */
+  default void onBrailleDisplayActive(boolean active, boolean muteSpeech, boolean lockTouch) {}
+
   /** Gets accessibility focus node. */
   AccessibilityNodeInfoCompat getAccessibilityFocusNode(boolean fallbackOnRoot);
 
