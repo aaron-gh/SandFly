@@ -413,9 +413,9 @@ The routing key of the status cell speaks what its dots mean.
 
 #### Braille workspace {#braille-workspace}
 
-The braille workspace has notes, a calculator, device messages, speech history, the clipboard, the time and battery, a timer and stopwatch, the items on the screen, and apps, on the braille display alone. While it is open, the display shows the workspace and its keys work in it; the screen, touch gestures and speech work as usual. Space with dots 7 and 8 opens and closes it, from anywhere.
+The braille workspace has notes, a calculator, device messages, speech history, the clipboard, the time and battery, a timer and stopwatch, the items on the screen, Live Caption's captions, and apps, on the braille display alone. While it is open, the display shows the workspace and its keys work in it; the screen, touch gestures and speech work as usual. Space with dots 7 and 8 opens and closes it, from anywhere.
 
-The workspace opens on a menu: **Notes**, **Calculator**, **Device messages**, **Speech history**, **Clipboard**, **Time and battery**, **Timer and stopwatch**, **Items on screen**, **Apps** and **Close the braille workspace**. In the menu and its lists:
+The workspace opens on a menu: **Notes**, **Calculator**, **Device messages**, **Speech history**, **Clipboard**, **Time and battery**, **Timer and stopwatch**, **Items on screen**, **Live Caption**, **Apps** and **Close the braille workspace**. In the menu and its lists:
 
 - Space with dot 4 and Space with dot 1 move to the next and previous item. Panning moves through a long item, such as a message, and then to the next or previous item; Space with dots 1 2 3 and Space with dots 4 5 6 move to the first and last item.
 - A letter moves to the next item that starts with it.
@@ -449,6 +449,8 @@ The workspace opens on a menu: **Notes**, **Calculator**, **Device messages**, *
 **Timer and stopwatch** has **Set a timer**: type the minutes, such as 5, 1.5 or 90/60, and press dot 8. While the timer runs, the list shows the time left, counting down each second, **Pause the timer** (or **Resume the timer**) and **Cancel the timer**. When it ends, SandFly says "Timer done" and shows it on the display, also with the workspace closed. **Start the stopwatch**, **Stop the stopwatch**, **Resume the stopwatch** and **Reset the stopwatch** time something; the list shows the stopwatch's time, counting up each second. Both keep running while the workspace is closed.
 
 **Items on screen** lists the items of the screen in reading order, from the item with focus. Choosing one closes the workspace and moves focus to it.
+
+**Live Caption** shows the captions of Android's Live Caption as they change: the end of the captions that fits the display, on every row of a multi-line display. Turn on Live Caption in Android's settings, or with the Live Caption button under the volume controls. The captions aren't spoken. Space with dots 1 2 or dot 7 goes back.
 
 **Pin the time**, in **Time and battery**, and **Pin the timer** and **Pin the stopwatch**, in **Timer and stopwatch**, keep that time at the **Left end** or **Right end** of the braille line, with a blank cell between it and the text, also while the workspace is closed, until you choose **Unpin** or SandFly stops. One time is pinned at a time, and it updates as it changes; the timer shows only while it is set. A routing key over the pinned time pauses or resumes the timer or the stopwatch, or says the time and date. On a multi-line display, it is on the first row, as is the status cell.
 

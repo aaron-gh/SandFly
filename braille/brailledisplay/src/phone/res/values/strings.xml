@@ -777,6 +777,10 @@
   <!-- Braille workspace menu item that lists the items of the screen to move focus to. [CHAR_LIMIT=40] -->
   <string name="braille_workspace_screen_items">Items on screen</string>
   <string name="braille_workspace_apps">Apps</string>
+  <!-- Braille workspace menu item that shows the captions of Android's Live Caption feature on the braille display. Use the name of Live Caption in Android's settings. [CHAR_LIMIT=40] -->
+  <string name="braille_workspace_live_caption">Live Caption</string>
+  <!-- Shown on the braille display when Live Caption shows no captions. [CHAR_LIMIT=40] -->
+  <string name="braille_workspace_no_captions">No captions</string>
   <!-- Label of the text to find in a note of the braille workspace [CHAR_LIMIT=30] -->
   <string name="braille_workspace_find">Find</string>
   <!-- Spoken when the text to find isn't in the note [CHAR_LIMIT=NONE] -->

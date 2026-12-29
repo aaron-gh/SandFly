@@ -38,6 +38,7 @@ import androidx.appcompat.app.AlertDialog;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.accessibility.AccessibilityWindowInfo;
 import android.widget.EditText;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
@@ -81,6 +82,7 @@ import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy;
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategyUtils;
 import io.github.aaron_gh.sandfly.utils.FocusFinder;
 import io.github.aaron_gh.sandfly.utils.monitor.CollectionState;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
@@ -243,6 +245,9 @@ public class BdController implements Controller {
       // The log is too long. Separate them into different lines.
       BrailleDisplayLog.v(TAG, "Event: " + accessibilityEvent);
       BrailleDisplayLog.v(TAG, "Node:  " + accessibilityEvent.getSource());
+    }
+    if (isBrailleWorkspaceOpen()) {
+      brailleWorkspace.onAccessibilityEvent(accessibilityEvent);
     }
     if (isBrailleWorkspaceOpen()
         && accessibilityEvent.getEventType() != AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED
@@ -673,6 +678,17 @@ public class BdController implements Controller {
           return BdController.this.screenItems();
         }
 
+        @Nullable
+        @Override
+        public CharSequence liveCaptionText() {
+          return BdController.this.liveCaptionText();
+        }
+
+        @Override
+        public CharSequence endThatFits(CharSequence text) {
+          return BdController.this.endThatFits(text);
+        }
+
         @Override
         public boolean focusScreenItem(AccessibilityNodeInfoCompat node) {
           return sandFlyForBrailleDisplay.performAction(
@@ -849,6 +865,89 @@ public class BdController implements Controller {
       focusedIndex = addScreenItem(items, current, focused, focusedIndex);
     }
     return new BrailleWorkspace.ScreenItems(items, focusedIndex);
+  }
+
+  /** Most nodes of Live Caption's window read for its captions. */
+  private static final int MAX_CAPTION_NODES = 200;
+
+  /** The text of the captions in Live Caption's window, or null if it has no window. */
+  @Nullable
+  private CharSequence liveCaptionText() {
+    AccessibilityService service = sandFlyForBrailleDisplay.getAccessibilityService();
+    if (service == null) {
+      return null;
+    }
+    List<AccessibilityWindowInfo> windows;
+    try {
+      windows = service.getWindows();
+    } catch (RuntimeException e) {
+      return null;
+    }
+    for (AccessibilityWindowInfo window : windows) {
+      AccessibilityNodeInfo root = window.getRoot();
+      if (root == null
+          || root.getPackageName() == null
+          || !BrailleWorkspace.LIVE_CAPTION_PACKAGE.contentEquals(root.getPackageName())) {
+        continue;
+      }
+      StringBuilder text = new StringBuilder();
+      ArrayDeque<AccessibilityNodeInfo> nodes = new ArrayDeque<>();
+      nodes.push(root);
+      int read = 0;
+      while (!nodes.isEmpty() && read < MAX_CAPTION_NODES) {
+        AccessibilityNodeInfo node = nodes.pop();
+        read++;
+        CharSequence nodeText = node.getText();
+        if (!TextUtils.isEmpty(nodeText) && node.isVisibleToUser()) {
+          if (text.length() > 0) {
+            text.append(' ');
+          }
+          text.append(nodeText);
+        }
+        // Children in reverse, so that they come off the stack in order.
+        for (int i = node.getChildCount() - 1; i >= 0; i--) {
+          AccessibilityNodeInfo child = node.getChild(i);
+          if (child != null) {
+            nodes.push(child);
+          }
+        }
+      }
+      if (text.length() > 0) {
+        return text;
+      }
+    }
+    return null;
+  }
+
+  /**
+   * The end of {@code text}, from the start of a word, whose braille fits the text cells of the
+   * display: the braille line and, on a multi-line display, its rows.
+   */
+  private CharSequence endThatFits(CharSequence text) {
+    int cells = lineEnds.textCells();
+    if (layout != null && layout.pageMode) {
+      // Rows break at words, so some of their cells stay blank.
+      cells += layout.rowsAfterLine * layout.rowWidth * 3 / 4;
+    }
+    TranslationResult result = translatorManager.getOutputTranslator().translate(text, -1);
+    if (result == null || result.cells().size() <= cells) {
+      return text;
+    }
+    List<Integer> textToBraille = result.textToBraillePositions();
+    int total = result.cells().size();
+    for (int i = 1; i < text.length() && i < textToBraille.size(); i++) {
+      boolean wordStart =
+          Character.isWhitespace(text.charAt(i - 1)) && !Character.isWhitespace(text.charAt(i));
+      if (wordStart && total - textToBraille.get(i) <= cells) {
+        return text.subSequence(i, text.length());
+      }
+    }
+    // One word longer than the display: its end.
+    int start = text.length();
+    while (start > 0 && !Character.isWhitespace(text.charAt(start - 1))) {
+      start--;
+    }
+    return text.subSequence(start, text.length());
   }
 
   /** Adds an item with text, and returns the index of the focused item. */
