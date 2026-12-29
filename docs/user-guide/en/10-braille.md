@@ -381,6 +381,7 @@ The **General** group has:
 - **Auto-connect**: see [](#braille-displays-connect).
 - **Hide the on-screen keyboard**: keeps other on-screen keyboards hidden while a braille display is connected. The braille keyboard still shows its strip, since typing on the display goes into text fields through it. Off by default.
 - **Show speech on the braille display**: the display shows what SandFly speaks instead of the focused item, also while speech is turned off. Speech queued within 2 seconds is added to what is shown; other speech replaces it. Text fields still show their text while you type in them. The command **Show speech on the braille display on or off**, in the **Braille** group of **Commands**, turns it on and off. Off by default.
+- **Build cells one dot at a time**: each press of dot keys adds its dots to a cell, or takes them away when pressed again, and SandFly says the dots, such as "Dots 1 4". Space types the cell. Dot 7 clears a cell being built; with no dots, dot 7 deletes and dot 8 presses Enter as usual. Space with dots runs its command as usual. Off by default.
 - **Speak the character at the routing key**: in a text field, a routing key speaks the character that it moves the cursor to. Off by default; password fields are never spoken.
 - **Item overview**: see [](#braille-displays-item-overview).
 - **Show following items on multi-line displays** and **Dot Pad graphic area**: see [](#braille-displays-multi-line).
@@ -412,9 +413,9 @@ The routing key of the status cell speaks what its dots mean.
 
 #### Braille workspace {#braille-workspace}
 
-The braille workspace has notes, a calculator, device messages, the time and battery, and apps, on the braille display alone. While it is open, the display shows the workspace and its keys work in it; the screen, touch gestures and speech work as usual. Space with dots 7 and 8 opens and closes it, from anywhere.
+The braille workspace has notes, a calculator, device messages, speech history, the time and battery, and apps, on the braille display alone. While it is open, the display shows the workspace and its keys work in it; the screen, touch gestures and speech work as usual. Space with dots 7 and 8 opens and closes it, from anywhere.
 
-The workspace opens on a menu: **Notes**, **Calculator**, **Device messages**, **Time and battery**, **Apps** and **Close the braille workspace**. In the menu and its lists:
+The workspace opens on a menu: **Notes**, **Calculator**, **Device messages**, **Speech history**, **Time and battery**, **Apps** and **Close the braille workspace**. In the menu and its lists:
 
 - Space with dot 4 and Space with dot 1, or panning, move to the next and previous item; Space with dots 1 2 3 and Space with dots 4 5 6 move to the first and last item.
 - A letter moves to the next item that starts with it.
@@ -431,6 +432,8 @@ The workspace opens on a menu: **Notes**, **Calculator**, **Device messages**, *
 **Calculator** works out the line you type when you press dot 8, such as `12*4+3`, and shows and speaks the result after an equals sign: `+`, `-`, `*` or `x`, `/`, `^` for powers, `%`, and parentheses. Calculations stay until the workspace closes.
 
 **Device messages** lists the device messages of the last hour, most recent first, when **Save device messages** is on. Messages that arrive while the workspace is open show on the display when **Show device messages** is on; a key dismisses them.
+
+**Speech history** lists the last 100 things SandFly spoke, most recent first, apart from password fields. What the workspace speaks while the list shows isn't added.
 
 **Time and battery** shows the time, the date and the battery level.
 

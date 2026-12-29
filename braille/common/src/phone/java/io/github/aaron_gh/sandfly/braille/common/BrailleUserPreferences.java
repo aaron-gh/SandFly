@@ -1407,6 +1407,12 @@ public class BrailleUserPreferences {
     return context.getString(R.string.pref_bd_mirror_displays_key).equals(key);
   }
 
+  /** Reads whether the dots of a cell are typed one key press at a time on a braille display. */
+  public static boolean readDisplayOneDotAtATime(Context context) {
+    return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .getBoolean(context.getString(R.string.pref_bd_one_dot_at_a_time_key), false);
+  }
+
   public static boolean readCursorOnNonEditable(Context context) {
     return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
         .getBoolean(
