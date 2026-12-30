@@ -138,6 +138,31 @@ class CombiningMarkNavigationTest {
   }
 
   @Test
+  fun theSelectionKeepsGrowingAcrossAWordBoundary() {
+    val traversal = traversal()
+    val text = "ഞാൻ അവിടെ"
+    val node = editText(text, selection = 0)
+    var end = 0
+    val ends = mutableListOf<Int>()
+    while (true) {
+      node.setTextSelection(0, end)
+      val range =
+        traversal.traverseCharacterInFrameworkText(
+          node,
+          true,
+          /* selectionMode= */ true,
+          null,
+        ) ?: break
+      end = range[1]
+      ends += end
+    }
+    // Every stop moves the end of the selection on, across the space between the words too, so the
+    // selection grows rather than being cleared at the word boundary.
+    assertTrue(ends.zipWithNext().all { (first, second) -> second > first })
+    assertEquals(text.length, ends.last())
+  }
+
+  @Test
   fun everyMoveBackwardWalksTheSameSentence() {
     val traversal = traversal()
     val sentence = "ഞാൻ അവിടെ പോയിരുന്നു"

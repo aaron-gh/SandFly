@@ -759,8 +759,12 @@ public class CursorGranularityManager {
                   granularityTraversal.traverseWordInFrameworkText(
                       currentNode, forward, isSelectionModeActive(), eventId))
               != null) {
-        frameworkTextMoves.onCursorMovedSpoken(
-            currentNode, forward, CursorGranularity.WORD.value, range[0], range[1]);
+        if (!isSelectionModeActive()) {
+          // In copying mode the app's event for the move is what says the selection grew, so it is
+          // left to be spoken.
+          frameworkTextMoves.onCursorMovedSpoken(
+              currentNode, forward, CursorGranularity.WORD.value, range[0], range[1]);
+        }
         noteMove(requestedGranularity, forward, currentNode, count, "SandFly over a word", true);
         return SUCCESS;
       } else if (requestedGranularity == CursorGranularity.CHARACTER
@@ -768,8 +772,10 @@ public class CursorGranularityManager {
                   granularityTraversal.traverseCharacterInFrameworkText(
                       currentNode, forward, isSelectionModeActive(), eventId))
               != null) {
-        frameworkTextMoves.onCursorMovedSpoken(
-            currentNode, forward, CursorGranularity.CHARACTER.value, range[0], range[1]);
+        if (!isSelectionModeActive()) {
+          frameworkTextMoves.onCursorMovedSpoken(
+              currentNode, forward, CursorGranularity.CHARACTER.value, range[0], range[1]);
+        }
         noteMove(
             requestedGranularity, forward, currentNode, count, "SandFly inside a letter", true);
         return SUCCESS;

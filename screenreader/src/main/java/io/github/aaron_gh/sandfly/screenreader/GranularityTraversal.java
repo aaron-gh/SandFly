@@ -569,7 +569,12 @@ public final class GranularityTraversal {
     if (current > text.length()) {
       return null;
     }
-    int[] range = characterInsideCluster(text, current, forward);
+    // Copying mode moves over every character here: a move the app makes at a word boundary clears
+    // the selection instead of growing it, so the selection would never pass a space.
+    int[] range =
+        selectionMode
+            ? characterInFrameworkText(text, current, forward)
+            : characterInsideCluster(text, current, forward);
     if (range == null) {
       return null;
     }
@@ -585,6 +590,13 @@ public final class GranularityTraversal {
         forward,
         eventId);
     return range;
+  }
+
+  /** The character to move over from {@code current} in {@code text}, whoever would move it. */
+  int[] characterInFrameworkText(CharSequence text, int current, boolean forward) {
+    TextSegmentIterator iterator =
+        GranularityIterator.getIteratorForGranularity(text, CursorGranularity.CHARACTER.value);
+    return forward ? iterator.following(current) : iterator.preceding(current);
   }
 
   /**
