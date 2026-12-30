@@ -34,6 +34,7 @@ import android.text.Spanned;
 import android.text.method.LinkMovementMethod;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.widget.TextView;
 import androidx.annotation.VisibleForTesting;
 import androidx.preference.ListPreference;
@@ -478,6 +479,8 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
       configureIgnoredEdgePref(R.string.pref_brailleime_ignored_edge_left);
       configureIgnoredEdgePref(R.string.pref_brailleime_ignored_edge_right);
 
+      configureDotHoldDelayPref();
+
       // Preferred braille grade
       updateBrailleGradeSummary();
     }
@@ -533,6 +536,34 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
             mm == 0
                 ? getString(R.string.value_ignored_edge_off)
                 : getString(R.string.value_ignored_edge_cm, centimeters.format(mm / 10.0));
+      }
+      pref.setEntryValues(values);
+      pref.setEntries(entries);
+      if (pref.findIndexOfValue(pref.getValue()) < 0) {
+        pref.setValue("0");
+      }
+      pref.setSummaryProvider(preference -> ((ListPreference) preference).getEntry());
+    }
+
+    /** Sets up how long dots are held before they count as held dots, stored in milliseconds. */
+    private void configureDotHoldDelayPref() {
+      ListPreference pref = findPreference(getString(R.string.pref_brailleime_dot_hold_delay));
+      if (pref == null) {
+        return;
+      }
+      NumberFormat milliseconds = NumberFormat.getIntegerInstance();
+      int[] choices = BrailleUserPreferences.DOT_HOLD_DELAY_CHOICES_MS;
+      CharSequence[] values = new CharSequence[choices.length];
+      CharSequence[] entries = new CharSequence[choices.length];
+      for (int i = 0; i < choices.length; i++) {
+        int ms = choices[i];
+        values[i] = String.valueOf(ms);
+        entries[i] =
+            ms == 0
+                ? getString(
+                    R.string.value_dot_hold_delay_system,
+                    milliseconds.format(ViewConfiguration.getLongPressTimeout()))
+                : getString(R.string.value_dot_hold_delay_ms, milliseconds.format(ms));
       }
       pref.setEntryValues(values);
       pref.setEntries(entries);

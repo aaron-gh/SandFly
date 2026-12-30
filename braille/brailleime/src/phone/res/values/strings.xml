@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <!-- User-facing name of the Soft Braille IME. [CHAR_LIMIT=50] -->
   <string name="braille_ime_service_name">SandFly braille keyboard</string>
   <!-- User-facing name of the Soft Braille IME when connecting to a braille display. [CHAR_LIMIT=60] -->
@@ -225,6 +225,12 @@
   <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
   <!-- Braille keyboard setting: a chord whose fingers go down before the previous chord's fingers have all lifted is typed as a character of its own, as soon as the previous chord's last finger lifts. [CHAR_LIMIT=60] -->
   <string name="title_pref_overlapping_chords">Separate overlapping chords</string>
+  <!-- Braille keyboard setting: how long one to three dots are held, with no finger added or lifted, before they count as held dots for gestures such as holding dot 4 and swiping; held dots type nothing. "Delay" as in Android's "Touch & hold delay". [CHAR_LIMIT=60] -->
+  <string name="title_pref_dot_hold_delay" tools:ignore="MissingTranslation">Dot hold delay</string>
+  <!-- Value of the Dot hold delay setting of the braille keyboard that uses Android's touch and hold delay. %1$s is that delay in milliseconds, such as "400". [CHAR_LIMIT=60] -->
+  <string name="value_dot_hold_delay_system" tools:ignore="MissingTranslation">System default (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <!-- Value of the Dot hold delay setting of the braille keyboard, in milliseconds, such as "300 ms". %1$s is the number. [CHAR_LIMIT=40] -->
+  <string name="value_dot_hold_delay_ms" tools:ignore="MissingTranslation"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
   <!-- Braille keyboard setting: each tap adds its dots to a cell, a second tap of a dot takes it away, and the space gesture types the cell. -->
   <string name="title_pref_one_dot_at_a_time">Build cells one dot at a time</string>
   <!-- Braille keyboard setting: the gestures used with the slate and stylus layouts and with Build cells one dot at a time, where one hand is on the screen; also the title of their screen. -->

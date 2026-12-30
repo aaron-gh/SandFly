@@ -488,6 +488,7 @@ public abstract class BrailleInputPlane {
     if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
       // Once per gesture, after the view has decided which way the layout faces.
       updateIgnoredEdges();
+      multitouchHandler.setHoldDelayMillis(BrailleUserPreferences.readDotHoldDelayMs(context));
     }
     boolean result = multitouchHandler.onTouchEvent(event);
     currentlyPressedDots = matchTouchToTargets(multitouchHandler.getActivePoints());

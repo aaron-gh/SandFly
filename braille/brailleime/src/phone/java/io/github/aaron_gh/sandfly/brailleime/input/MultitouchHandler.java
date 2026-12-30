@@ -147,6 +147,12 @@ class MultitouchHandler {
 
   private long longHoldDurationMinMillis;
 
+  /**
+   * How long fingers stay down, with none added or lifted, before they are held for a hold-and-swipe
+   * gesture, in milliseconds.
+   */
+  private long holdDelayMillis = ViewConfiguration.getLongPressTimeout();
+
   /** Where a finger that goes down is ignored until it lifts, or null to ignore none. */
   @Nullable private IgnoredArea ignoredArea;
 
@@ -247,6 +253,16 @@ class MultitouchHandler {
     this.dotFinder = dotFinder;
   }
 
+  /**
+   * Sets how long fingers stay down, with none added or lifted, before they are held for a
+   * hold-and-swipe gesture, in milliseconds; 0 or less uses the touch and hold delay of the system.
+   * Change it only at the start of a gesture, as the first finger goes down.
+   */
+  void setHoldDelayMillis(long holdDelayMillis) {
+    this.holdDelayMillis =
+        holdDelayMillis > 0 ? holdDelayMillis : ViewConfiguration.getLongPressTimeout();
+  }
+
   /** Gets the accumulation mode. */
   boolean isAccumulationMode() {
     return isAccumulationMode;
@@ -308,7 +324,7 @@ class MultitouchHandler {
             }
             Optional<PointerWithHistory> inactivePointHistory =
                 getLastRecentlyInactivatedPointsHistory(
-                    SystemClock.uptimeMillis() - ViewConfiguration.getLongPressTimeout());
+                    SystemClock.uptimeMillis() - holdDelayMillis);
             if (inactivePointHistory.isPresent()
                 && !inactivePointHistory.get().isHoldInProgress
                 && !holdRecognizer.isHoldRecognized(getActivePoints().size() + 1)) {
@@ -449,7 +465,7 @@ class MultitouchHandler {
       if (!closingChordIds.isEmpty()) {
         nextChord.add(pointerWithHistory);
       }
-      handler.postDelayed(holdRunnable, ViewConfiguration.getLongPressTimeout());
+      handler.postDelayed(holdRunnable, holdDelayMillis);
       handler.postDelayed(longHoldRunnable, longHoldDurationMinMillis);
       if (isQuickCalibrationTiming()) {
         handler.postDelayed(quickCalibrationRunnable, QuickCalibration.SETTLE_MS);
@@ -461,7 +477,7 @@ class MultitouchHandler {
       // ACTION_POINTER_UP: non-final pointer was released.
       transferPointerToInactive(actionPointerId, eventTime);
       handler.removeCallbacksAndMessages(null);
-      handler.postDelayed(holdRunnable, ViewConfiguration.getLongPressTimeout());
+      handler.postDelayed(holdRunnable, holdDelayMillis);
       handler.postDelayed(longHoldRunnable, longHoldDurationMinMillis);
       if (closingChordIds.remove(actionPointerId)) {
         if (closingChordIds.isEmpty()) {
