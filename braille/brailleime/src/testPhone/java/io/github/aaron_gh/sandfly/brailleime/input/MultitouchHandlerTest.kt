@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.brailleime.input
 
 import android.os.Looper
 import android.os.SystemClock
+import android.util.TypedValue
 import android.view.MotionEvent
 import android.view.MotionEvent.PointerCoords
 import android.view.MotionEvent.PointerProperties
@@ -389,5 +390,87 @@ class MultitouchHandlerTest {
     }
     val swipes = holdResults.filter { it.type == MultitouchResult.TYPE_HOLD_AND_SWIPE }
     assertEquals(listOf(Swipe.Direction.RIGHT), swipes.map { it.swipe!!.direction })
+  }
+
+  private fun mm(mm: Float) =
+    TypedValue.applyDimension(
+      TypedValue.COMPLEX_UNIT_MM,
+      mm,
+      RuntimeEnvironment.getApplication().resources.displayMetrics,
+    )
+
+  private fun swipes() =
+    results
+      .filter { it.type == MultitouchResult.TYPE_SWIPE }
+      .map { it.swipe!!.direction to it.swipe!!.touchCount }
+
+  @Test
+  fun shortQuickSwipe_isASwipe() {
+    gesture(
+      Triple(0L, MotionEvent.ACTION_DOWN, listOf(0 to 100f)),
+      Triple(20L, MotionEvent.ACTION_MOVE, listOf(0 to 100f + mm(3f))),
+      Triple(40L, MotionEvent.ACTION_MOVE, listOf(0 to 100f + mm(6f))),
+      Triple(40L, MotionEvent.ACTION_UP, listOf(0 to 100f + mm(6f))),
+    )
+    assertEquals(listOf(Swipe.Direction.RIGHT to 1), swipes())
+  }
+
+  @Test
+  fun swipeLiftedAfterTheNextChordWentDown_isTypedBeforeIt() {
+    val end = 100f + mm(15f)
+    gesture(
+      Triple(0L, MotionEvent.ACTION_DOWN, listOf(0 to 100f)),
+      Triple(20L, MotionEvent.ACTION_MOVE, listOf(0 to 100f + mm(8f))),
+      Triple(40L, MotionEvent.ACTION_MOVE, listOf(0 to end)),
+      Triple(60L, down(1), listOf(0 to end, 1 to 600f)),
+      Triple(70L, up(0), listOf(0 to end, 1 to 600f)),
+    )
+    assertEquals(listOf(Swipe.Direction.RIGHT to 1), swipes())
+    gesture(Triple(130L, MotionEvent.ACTION_UP, listOf(1 to 600f)))
+    assertEquals(listOf(MultitouchResult.TYPE_SWIPE, MultitouchResult.TYPE_TAP), results.map { it.type })
+    assertEquals(listOf(600f), results[1].releasedPoints!!.map { it.x })
+  }
+
+  @Test
+  fun swipeLiftedAfterTheNextChordLifted_isTypedBeforeIt() {
+    val end = 100f + mm(15f)
+    gesture(
+      Triple(0L, MotionEvent.ACTION_DOWN, listOf(0 to 100f)),
+      Triple(20L, MotionEvent.ACTION_MOVE, listOf(0 to 100f + mm(8f))),
+      Triple(40L, MotionEvent.ACTION_MOVE, listOf(0 to end)),
+      Triple(50L, down(1), listOf(0 to end, 1 to 600f)),
+      Triple(90L, up(1), listOf(0 to end, 1 to 600f)),
+      Triple(110L, MotionEvent.ACTION_UP, listOf(0 to end)),
+    )
+    assertEquals(listOf(MultitouchResult.TYPE_SWIPE, MultitouchResult.TYPE_TAP), results.map { it.type })
+    assertEquals(Swipe.Direction.RIGHT to 1, swipes().single())
+    assertEquals(listOf(600f), results[1].releasedPoints!!.map { it.x })
+  }
+
+  @Test
+  fun twoFingerSwipe_staysOneSwipe() {
+    gesture(
+      Triple(0L, MotionEvent.ACTION_DOWN, listOf(0 to 100f)),
+      Triple(30L, down(1), listOf(0 to 100f, 1 to 300f)),
+      Triple(50L, MotionEvent.ACTION_MOVE, listOf(0 to 100f + mm(15f), 1 to 300f + mm(10f))),
+      Triple(70L, up(0), listOf(0 to 100f + mm(15f), 1 to 300f + mm(15f))),
+      Triple(80L, MotionEvent.ACTION_UP, listOf(1 to 300f + mm(15f))),
+    )
+    assertEquals(listOf(Swipe.Direction.RIGHT to 2), swipes())
+    assertEquals(1, results.size)
+  }
+
+  @Test
+  fun fingerDownBeforeTheSwipeMoved_isNotSeparated() {
+    // A second finger that went down before the first moved further than a tap is the same gesture.
+    val end = 100f + mm(15f)
+    gesture(
+      Triple(0L, MotionEvent.ACTION_DOWN, listOf(0 to 100f)),
+      Triple(10L, down(1), listOf(0 to 100f, 1 to 600f)),
+      Triple(40L, MotionEvent.ACTION_MOVE, listOf(0 to end, 1 to 600f)),
+      Triple(60L, up(0), listOf(0 to end, 1 to 600f)),
+      Triple(80L, MotionEvent.ACTION_UP, listOf(1 to 600f)),
+    )
+    assertEquals(listOf(MultitouchResult.TYPE_INVALID), results.map { it.type })
   }
 }
