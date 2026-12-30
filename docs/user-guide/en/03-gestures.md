@@ -390,18 +390,20 @@ There can be up to 100 rules. When more than one rule for the focused item has a
 
 A gesture profile is a set of gestures that run other commands while the profile is in use. **Default** is no profile.
 
-SandFly comes with two gesture profiles, **Navigate by text** and **Object navigation**, except on watches and TVs. You can change or delete them; SandFly doesn't add deleted ones again. Both have **Recognize swipes before lifting** turned off.
+SandFly comes with three gesture profiles, **Navigate by text**, **Object navigation** and **Reading controls**, except on watches and TVs. You can change or delete them; SandFly doesn't add deleted ones again. All three have **Recognize swipes before lifting** turned off.
 
-| Gesture | Navigate by text | Object navigation |
-| --- | --- | --- |
-| Swipe right or left | Next or previous character | Move to first contained object, or to containing object |
-| Swipe down or up | Next or previous line | Move to next or previous object |
-| Swipe right then left, or left then right | Next or previous word | Default |
-| Swipe right then down, or left then up | Next or previous paragraph | Default |
-| Swipe up then down, or down then up | Start or end of text | Default |
-| Swipe up then right | Start or end selection mode | Default |
-| Swipe right then up | Copy | Default |
-| Swipe left then down | Use gesture profile Default | Use gesture profile Default |
+| Gesture | Navigate by text | Object navigation | Reading controls |
+| --- | --- | --- | --- |
+| Swipe right or left | Next or previous character | Move to first contained object, or to containing object | Move reading control down or forward, or up or backward |
+| Swipe down or up | Next or previous line | Move to next or previous object | Next or previous reading control |
+| Swipe right then left, or left then right | Next or previous word | Default | Default |
+| Swipe right then down, or left then up | Next or previous paragraph | Default | Default |
+| Swipe up then down, or down then up | Start or end of text | Default | Default |
+| Swipe up then right | Start or end selection mode | Default | Default |
+| Swipe right then up | Copy | Default | Default |
+| Swipe left then down | Use gesture profile Default | Use gesture profile Default | Use gesture profile Default |
+
+With **Reading controls**, swipe down or up to select a reading control, such as **Characters** or **Speech rate**, then swipe right or left to move by it or change it. A swipe right increases a value and a swipe left decreases it; see [](#reading-controls). To move by item in this profile, add **Default navigation** to the reading controls; see [](#reading-kinds).
 
 In a gesture profile, the commands that move by character, word, line, sentence or paragraph stay in the focused item: past the start or end of its text, each swipe plays the **Action done or end reached** sound. To move to another item, use another gesture profile or touch the screen. Text that SandFly can't move through goes on to the next or previous item, as with the reading controls.
 
