@@ -197,14 +197,33 @@ class FrameworkTextMovesTest {
   }
 
   @Test
-  fun theSelectionEventOfAMoveOutsideAnEditBoxIsNotSaidAgainEither() {
+  fun theAppEventForAMoveSandFlyMadeIsNotSaidAgainWhateverShapeItComesIn() {
+    // A field that reports the move as a selection over the word, rather than a cursor at its end,
+    // as a Telegram client's own text editor does.
     val records = FrameworkTextMoves.Records<String>({ 0L })
     records.onSpoken(
-      "text",
+      "box",
       FrameworkTextMoves.Records.Pending(
-        "text", /* editing= */ false, /* forward= */ true, MOVEMENT_GRANULARITY_WORD, 3, 9, 9, 0L),
+        "box", /* editing= */ true, /* forward= */ true, MOVEMENT_GRANULARITY_WORD, 3, 9, 9, 0L),
     )
-    assertEquals(FrameworkTextMoves.Records.Verdict.SPOKEN, records.onSelection("text", 9, 9))
+    records.expectEcho("box")
+    assertEquals(FrameworkTextMoves.Records.Verdict.SPOKEN, records.onSelection("box", 3, 9))
+  }
+
+  @Test
+  fun aTraversalEventForAMoveSandFlyMadeIsNotSaidAgain() {
+    // A field that reports the move as a traversal at another granularity than the one asked for.
+    val records = FrameworkTextMoves.Records<String>({ 0L })
+    records.onSpoken(
+      "box",
+      FrameworkTextMoves.Records.Pending(
+        "box", /* editing= */ false, /* forward= */ true, MOVEMENT_GRANULARITY_WORD, 3, 9, 9, 0L),
+    )
+    records.expectEcho("box")
+    assertEquals(
+      FrameworkTextMoves.Records.Verdict.SPOKEN,
+      records.onTraversed("box", /* forward= */ true, MOVEMENT_GRANULARITY_CHARACTER, 3, 9),
+    )
   }
 
   @Test

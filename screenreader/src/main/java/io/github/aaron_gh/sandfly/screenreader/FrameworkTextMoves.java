@@ -130,6 +130,8 @@ public final class FrameworkTextMoves {
             end,
             forward ? end : start,
             SystemClock.uptimeMillis()));
+    // The app's next text event for this node is this move, in whatever shape it reports it.
+    records.expectEcho(node);
   }
 
   /**
@@ -474,6 +476,9 @@ public final class FrameworkTextMoves {
     private static final class Place {
       int position = UNKNOWN;
 
+      /** How many of the app's next text events for this text report moves SandFly made itself. */
+      int echoes;
+
       /** Moves not spoken first whose traversal events have not arrived. */
       int unconfirmed;
 
@@ -540,6 +545,27 @@ public final class FrameworkTextMoves {
       place.learning = false;
     }
 
+    /**
+     * The app's next text event for {@code node} reports the move SandFly made itself, whatever
+     * shape it comes in. Some apps report the move with another range, another action or another
+     * granularity than the one SandFly asked for, and the word was said twice when the event was
+     * only recognised by its range.
+     */
+    void expectEcho(N node) {
+      // A field can report one move as more than one event, such as a selection and a traversal.
+      place(node).echoes = 2;
+    }
+
+    /** Takes the echo of a move SandFly made, if the event is one. */
+    private boolean takeEcho(N node) {
+      Place place = places.get(node);
+      if (place == null || place.echoes <= 0) {
+        return false;
+      }
+      place.echoes--;
+      return true;
+    }
+
     /** A move through {@code node} that was not spoken first was made. */
     void onUnspokenMove(N node) {
       Place place = place(node);
@@ -581,6 +607,9 @@ public final class FrameworkTextMoves {
     /** The app reported a move over {@code start} to {@code end} of {@code node}. */
     Verdict onTraversed(N node, boolean forward, int granularity, int start, int end) {
       prune();
+      if (takeEcho(node)) {
+        return Verdict.SPOKEN;
+      }
       boolean any = false;
       Pending<N> match = null;
       for (Pending<N> move : pending) {
@@ -630,17 +659,17 @@ public final class FrameworkTextMoves {
     /** The app reported the selection of {@code node} as {@code from} to {@code to}. */
     Verdict onSelection(N node, int from, int to) {
       prune();
+      if (takeEcho(node)) {
+        return Verdict.SPOKEN;
+      }
       for (Pending<N> move : pending) {
-        if (!move.node.equals(node) || move.selectionSeen) {
-          continue;
-        }
-        if (from == to && to == move.cursorAfter) {
-          // The app's own event for a move SandFly made and spoke itself, in an edit box and in
-          // other text alike, so it is not spoken again.
-          move.selectionSeen = true;
-          return Verdict.SPOKEN;
-        }
-        if (move.editing) {
+        // A selection event echoes a move spoken first only in an edit box. Other text reports its
+        // moves as traversal events, which onTraversed() matches.
+        if (move.node.equals(node) && move.editing && !move.selectionSeen) {
+          if (from == to && to == move.cursorAfter) {
+            move.selectionSeen = true;
+            return Verdict.SPOKEN;
+          }
           turnOff(node);
           return Verdict.CORRECTED;
         }
