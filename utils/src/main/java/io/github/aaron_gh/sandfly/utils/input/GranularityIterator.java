@@ -230,11 +230,13 @@ public final class GranularityIterator {
       if (start < 0) {
         start = 0;
       }
-      start = CharacterSegments.followingStart(getIteratorText(), breakIterator, start);
-      if (start == BreakIterator.DONE) {
-        return null;
+      while (!breakIterator.isBoundary(start)) {
+        start = breakIterator.following(start);
+        if (start == BreakIterator.DONE) {
+          return null;
+        }
       }
-      final int end = CharacterSegments.end(getIteratorText(), breakIterator, start);
+      final int end = breakIterator.following(start);
       if (end == BreakIterator.DONE) {
         return null;
       }
@@ -255,11 +257,13 @@ public final class GranularityIterator {
       if (end > textLegth) {
         end = textLegth;
       }
-      end = CharacterSegments.precedingEnd(getIteratorText(), breakIterator, end);
-      if (end == BreakIterator.DONE) {
-        return null;
+      while (!breakIterator.isBoundary(end)) {
+        end = breakIterator.preceding(end);
+        if (end == BreakIterator.DONE) {
+          return null;
+        }
       }
-      final int start = CharacterSegments.start(getIteratorText(), breakIterator, end);
+      final int start = breakIterator.preceding(end);
       if (start == BreakIterator.DONE) {
         return null;
       }
