@@ -30,11 +30,18 @@ The commands **Connect or disconnect NVDA Remote**, **Switch NVDA Remote input b
 - **Port**: the port of the relay server. The default is 6837.
 - **Channel key**: the key of the channel, the same as in NVDA. The key is kept on this phone only: exported settings, settings sync and settings profiles leave it out.
 - **Mode**: **Computer controls this phone** or **This phone controls the computer**. The default is **Computer controls this phone**.
+- **Connection profiles**: saved connections, each with its own relay server, port, channel key and mode. See [](#nvda-remote-profiles).
 - **Use gesture keys**: turns gesture keys on or off while this phone controls a computer. See [](#nvda-remote-gesture-keys).
 - **Gesture keys**: the key that each gesture sends to the computer while gesture keys are on.
 - **Connect when SandFly starts**: connects when SandFly starts, with a channel key set. Off by default.
 
 Changes to the connection settings apply the next time NVDA Remote connects.
+
+### Connection profiles {#nvda-remote-profiles}
+
+Connection profiles keep the settings of several computers or servers. In **NVDA Remote** > **Connection profiles**, **Add connection profile** adds a profile with the relay server, port, channel key and mode of the **NVDA Remote** screen. Choose a profile to change its **Relay server**, **Port**, **Channel key** and **Mode**, to **Rename** or **Delete** it, or to **Connect** with it.
+
+With connection profiles, **Connect** on the **NVDA Remote** screen asks which connection to make: **Default**, the settings of the **NVDA Remote** screen, or a profile. **Connect** shows the connection chosen last. **Connect or disconnect NVDA Remote** and **Connect when SandFly starts** use it too. The channel keys of profiles are kept on this phone only, as the channel key of the **NVDA Remote** screen is: exported settings, settings sync and settings profiles have the profiles without their keys.
 
 ### Security {#nvda-remote-security}
 

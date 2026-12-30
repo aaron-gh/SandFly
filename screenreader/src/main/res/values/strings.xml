@@ -9376,6 +9376,14 @@
     <string name="nvda_remote_gesture_key_modifiers" tools:ignore="MissingTranslation">Modifier keys</string>
     <!-- Name of the Applications key of a Windows keyboard, which opens the context menu, in the list of keys of NVDA Remote > Gesture keys. [CHAR_LIMIT=NONE] -->
     <string name="nvda_remote_key_applications" tools:ignore="MissingTranslation">Applications</string>
+    <!-- Setting on the NVDA Remote screen, and title of its screen: saved connections, each with its own relay server, port, channel key and mode. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_nvda_remote_profiles" tools:ignore="MissingTranslation">Connection profiles</string>
+    <!-- Action on the Connection profiles screen of NVDA Remote that adds a profile with the settings of the NVDA Remote screen. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_add_nvda_remote_profile" tools:ignore="MissingTranslation">Add connection profile</string>
+    <!-- Suggested name of a new NVDA Remote connection profile. [CHAR_LIMIT=NONE] -->
+    <string name="nvda_remote_profile_new_name" tools:ignore="MissingTranslation">Connection profile <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <!-- Error when an NVDA Remote connection profile gets the name of another one. [CHAR_LIMIT=NONE] -->
+    <string name="nvda_remote_profile_name_taken" tools:ignore="MissingTranslation">A connection profile is already called <xliff:g id="name" example="Office">%1$s</xliff:g></string>
   <!-- Talkback service detail intro for Android T and above. [CHAR_LIMIT=NONE] -->
   <string name="sandfly_service_intro">SandFly provides spoken feedback so that you can use your device without looking at the screen. SandFly can be helpful for people who have difficulty seeing the screen.</string>
 </resources>
