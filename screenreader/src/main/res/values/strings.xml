@@ -8904,7 +8904,7 @@
   <!-- Dictation settings category listing the Parakeet speech recognition models that can be downloaded, which recognize 25 European languages. Parakeet is a product name. [CHAR_LIMIT=NONE] -->
   <string name="title_pref_parakeet_models">Parakeet models (25 languages)</string>
   <!-- Dictation settings category listing the Whisper speech recognition models that can be downloaded. Whisper is a product name. [CHAR_LIMIT=NONE] -->
-  <!-- Setting: a Whisper model file in whisper.cpp's format that the user chooses on the phone, for dictation. -->
+  <!-- Setting: a Whisper model file in whisper.cpp's format, or a GigaAM model file in GGUF format, that the user chooses on the phone, for dictation. -->
   <string name="title_pref_whisper_custom_model">Model file</string>
   <!-- Summary of the model file setting while there is none. -->
   <string name="whisper_custom_model_choose">Choose a whisper.cpp model file</string>
@@ -8914,6 +8914,10 @@
   <string name="whisper_custom_model_not_whisper">Not a whisper.cpp model file</string>
   <!-- Summary of the model file setting while the chosen file is copied. -->
   <string name="whisper_custom_model_copying">Copying</string>
+  <!-- Summary of the model file setting of the GigaAM models while there is none: the user can add a GigaAM v3 model in GGUF format, the format of CrispASR. GigaAM and GGUF are names. [CHAR_LIMIT=NONE] -->
+  <string name="gigaam_custom_model_choose" tools:ignore="MissingTranslation">Choose a GigaAM v3 model file in GGUF format</string>
+  <!-- Error: the chosen file isn't a GigaAM v3 model in GGUF format that SandFly can load. GigaAM and GGUF are names. [CHAR_LIMIT=NONE] -->
+  <string name="gigaam_custom_model_not_gigaam" tools:ignore="MissingTranslation">Not a GigaAM v3 model file in GGUF format</string>
   <string name="title_pref_whisper_models">Whisper models</string>
   <!-- Action on a downloaded Whisper model: dictation uses this model. [CHAR_LIMIT=30] -->
   <string name="dictation_whisper_use">Use</string>

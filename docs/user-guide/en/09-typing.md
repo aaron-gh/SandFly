@@ -256,11 +256,11 @@ On phones with a mute key, such as the Zinwa Q25, hold the mute key in a text fi
 
 Go to **Typing** > **Dictation** > **Speech recognition**, and choose one of the following:
 
-- **Automatic**: the default. SandFly uses Google on-device speech recognition when it is installed and has the language of the phone; otherwise Rambler, when there is a Gemini API key and Rambler supports the language; otherwise GigaAM, for Russian when a GigaAM model is downloaded; otherwise Parakeet, for its languages when a Parakeet model is downloaded; otherwise Whisper, when a model is downloaded; otherwise Android speech recognition. The screen shows which one is in use, such as "Automatic: Rambler".
+- **Automatic**: the default. SandFly uses Google on-device speech recognition when it is installed and has the language of the phone; otherwise Rambler, when there is a Gemini API key and Rambler supports the language; otherwise GigaAM, for Russian when a GigaAM model is downloaded or added as a model file; otherwise Parakeet, for its languages when a Parakeet model is downloaded; otherwise Whisper, when a model is downloaded; otherwise Android speech recognition. The screen shows which one is in use, such as "Automatic: Rambler".
 - **Google on-device speech recognition**: the recognizer of the Speech Recognition & Synthesis app, with its offline language packs, in the language of the phone. On Android 13 and later, it adds punctuation and capital letters while **Automatic punctuation** is on. When the language of the phone has no language pack, the row **Download** (language) **for on-device recognition** opens the download screen of Speech Recognition & Synthesis.
 - **Rambler (Gemini API)**: the Gemini 3.5 Transcribe model, through the Gemini API key set in AI services. It removes filler words, resolves self-corrections, and formats punctuation, numbers and lists. See [](#descriptions) for the Gemini API key.
 - **Whisper**: recognition on the phone, with a downloaded Whisper model. See [](#typing-whisper-models).
-- **GigaAM (Russian)**: recognition of Russian on the phone, with a downloaded GigaAM model. Dictation in other languages uses the next way in the **Automatic** order. See [](#typing-gigaam-models).
+- **GigaAM (Russian)**: recognition of Russian on the phone, with a downloaded GigaAM model or a GigaAM model file. Dictation in other languages uses the next way in the **Automatic** order. See [](#typing-gigaam-models).
 - **Parakeet (25 languages)**: recognition of 25 European languages on the phone, with a downloaded Parakeet model. Shown only on phones with a 64-bit ARM processor and 6 GB of memory or more. Parakeet detects which of its languages is spoken. It is used when the language of the keyboard or phone is one of its languages; dictation in other languages uses the next way in the **Automatic** order. See [](#typing-parakeet-models).
 - **Android speech recognition**: the speech recognition service chosen in Android settings.
 
@@ -298,6 +298,8 @@ GigaAM v3 by Sber recognizes Russian on the phone, with punctuation, capital let
 - **GigaAM v3 (4-bit)** (154 MB): smaller, with an occasional missing capital letter.
 
 Download, change and delete models as with Whisper models. The first model that you download is used. GigaAM runs on the CPU and transcribes long recordings in parts of up to 20 seconds, split at pauses.
+
+**Model file** adds a GigaAM v3 model of your own in the GGUF format of CrispASR, such as another quantization or the version without punctuation, from the files on the phone, up to 4 GB. Once added, you can use it, replace it with **Choose another file**, or delete it. A file that GigaAM can't load is refused, such as a GigaAM v4 model.
 
 #### Parakeet models {#typing-parakeet-models}
 

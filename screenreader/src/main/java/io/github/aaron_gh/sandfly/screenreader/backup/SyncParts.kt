@@ -160,6 +160,7 @@ object SyncParts {
       "pref_dictation_parakeet_model",
       "pref_dictation_whisper_gpu",
       "pref_whisper_custom_model_name",
+      "pref_gigaam_custom_model_name",
       "pref_external_displays_allowed",
       "pref_external_displays_denied",
       "pref_external_displays_signers",
