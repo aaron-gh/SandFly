@@ -463,10 +463,13 @@ public final class GranularityTraversal {
    * without such a word, and the other granularities, are left to the framework, so its cursor
    * stays the only one.
    *
+   * <p>In copying mode the selection is extended over the word rather than a cursor moved, and
+   * the move is made here too: the app's own word rule is the one that cannot reach these words.
+   *
    * @return the range the cursor moved over, or null if it was left to the framework.
    */
   public int[] traverseWordInFrameworkText(
-      AccessibilityNodeInfoCompat node, boolean forward, EventId eventId) {
+      AccessibilityNodeInfoCompat node, boolean forward, boolean selectionMode, EventId eventId) {
     boolean editing = Role.getRole(node) == Role.ROLE_EDIT_TEXT && node.isFocused();
     if (!(editing || AccessibilityNodeInfoUtils.isNonEditableSelectableText(node))
         || !node.refresh()) {
@@ -490,7 +493,15 @@ public final class GranularityTraversal {
     }
     int cursor = forward ? range[1] : range[0];
     moveCursorInFrameworkText(
-        node, editing, cursor, range, text, CursorGranularity.WORD.value, forward, eventId);
+        node,
+        editing,
+        selectionMode,
+        cursor,
+        range,
+        text,
+        CursorGranularity.WORD.value,
+        forward,
+        eventId);
     return range;
   }
 
@@ -540,7 +551,7 @@ public final class GranularityTraversal {
    * @return the range the cursor moved over, or null if it was left to the framework.
    */
   public int[] traverseCharacterInFrameworkText(
-      AccessibilityNodeInfoCompat node, boolean forward, EventId eventId) {
+      AccessibilityNodeInfoCompat node, boolean forward, boolean selectionMode, EventId eventId) {
     boolean editing = Role.getRole(node) == Role.ROLE_EDIT_TEXT && node.isFocused();
     if (!(editing || AccessibilityNodeInfoUtils.isNonEditableSelectableText(node))
         || !node.refresh()) {
@@ -564,7 +575,15 @@ public final class GranularityTraversal {
     }
     int cursor = forward ? range[1] : range[0];
     moveCursorInFrameworkText(
-        node, editing, cursor, range, text, CursorGranularity.CHARACTER.value, forward, eventId);
+        node,
+        editing,
+        selectionMode,
+        cursor,
+        range,
+        text,
+        CursorGranularity.CHARACTER.value,
+        forward,
+        eventId);
     return range;
   }
 
@@ -595,13 +614,14 @@ public final class GranularityTraversal {
   private void moveCursorInFrameworkText(
       AccessibilityNodeInfoCompat node,
       boolean editing,
+      boolean selectionMode,
       int cursor,
       int[] range,
       CharSequence text,
       int granularity,
       boolean forward,
       EventId eventId) {
-    if (editing) {
+    if (editing && !selectionMode) {
       pipelineReturner.ifPresent(
           feedbackReturner ->
               feedbackReturner.returnFeedback(
@@ -611,10 +631,22 @@ public final class GranularityTraversal {
                           .setEdit(Feedback.edit(node, MOVE_CURSOR).setCursorIndex(cursor).build())
                           .build())));
     } else {
-      // Selectable text keeps its traversal cursor as its selection, as the framework does.
+      // Selectable text keeps its traversal cursor as its selection, as the framework does. In
+      // copying mode the selection is extended from where it began, which is the end the move goes
+      // away from, as the app's own move extends it.
+      int start = cursor;
+      int end = cursor;
+      if (selectionMode) {
+        int anchor = forward ? node.getTextSelectionStart() : node.getTextSelectionEnd();
+        if (anchor < 0) {
+          anchor = forward ? 0 : text.length();
+        }
+        start = Math.min(anchor, cursor);
+        end = Math.max(anchor, cursor);
+      }
       Bundle args = new Bundle();
-      args.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_START_INT, cursor);
-      args.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_END_INT, cursor);
+      args.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_START_INT, start);
+      args.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_END_INT, end);
       pipelineReturner.ifPresent(
           feedbackReturner ->
               feedbackReturner.returnFeedback(

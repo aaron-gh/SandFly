@@ -75,20 +75,20 @@ class CombiningMarkNavigationTest {
 
   @Test
   fun aMalayalamWordIsMovedOverBackwards() {
-    assertNotNull(
-      traversal().traverseWordInFrameworkText(editText("ഞാൻ ഇവിടെ ഉണ്ട്"), false, null)
-    )
+    val node = editText("ഞാൻ ഇവിടെ ഉണ്ട്")
+    assertNotNull(traversal().traverseWordInFrameworkText(node, false, false, null))
   }
 
   @Test
   fun aMalayalamWordIsMovedOverForwards() {
-    assertNotNull(traversal().traverseWordInFrameworkText(editText("ഞാൻ ഇവിടെ ഉണ്ട്"), true, null))
+    val node = editText("ഞാൻ ഇവിടെ ഉണ്ട്")
+    assertNotNull(traversal().traverseWordInFrameworkText(node, true, false, null))
   }
 
   @Test
   fun wordsThatEndInALetterOrDigitAreLeftToTheFramework() {
-    assertNull(traversal().traverseWordInFrameworkText(editText("one two"), false, null))
-    assertNull(traversal().traverseWordInFrameworkText(editText("one two"), true, null))
+    assertNull(traversal().traverseWordInFrameworkText(editText("one two"), false, false, null))
+    assertNull(traversal().traverseWordInFrameworkText(editText("one two"), true, false, null))
   }
 
   @Test
@@ -107,7 +107,30 @@ class CombiningMarkNavigationTest {
     var cursor = 0
     while (true) {
       node.setTextSelection(cursor, cursor)
-      val range = traversal.traverseWordInFrameworkText(node, true, null) ?: break
+      val range = traversal.traverseWordInFrameworkText(node, true, false, null) ?: break
+      words += threeSentences.substring(range[0], range[1])
+      cursor = range[1]
+    }
+    assertEquals(threeSentencesWords, words)
+  }
+
+  @Test
+  fun everyWordOfThreeSentencesIsMovedOverOnceInAnEditBoxWhileSelecting() {
+    // Copying mode: the selection is extended over each word rather than a cursor moved, and it
+    // must extend over every word of the sentence the same way.
+    val traversal = traversal()
+    val node = editText(threeSentences, selection = 0)
+    val words = mutableListOf<String>()
+    var cursor = 0
+    while (true) {
+      node.setTextSelection(0, cursor)
+      val range =
+        traversal.traverseWordInFrameworkText(
+          node,
+          true,
+          /* selectionMode= */ true,
+          null,
+        ) ?: break
       words += threeSentences.substring(range[0], range[1])
       cursor = range[1]
     }
@@ -156,7 +179,7 @@ class CombiningMarkNavigationTest {
     val traversal = traversal()
     assertNull(traversal.characterInsideCluster("ab", 0, true))
     assertNull(traversal.characterInsideCluster("a\uD83D\uDE00b", 1, true))
-    assertNull(traversal().traverseCharacterInFrameworkText(editText("ab"), true, null))
+    assertNull(traversal().traverseCharacterInFrameworkText(editText("ab"), true, false, null))
   }
 
   /** Walks [text] forward word by word, as a swipe does, and returns what each move went over. */

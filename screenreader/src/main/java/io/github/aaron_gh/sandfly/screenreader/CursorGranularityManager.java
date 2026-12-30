@@ -755,19 +755,18 @@ public class CursorGranularityManager {
         noteMove(requestedGranularity, forward, currentNode, count, "SandFly over an emoji", true);
         return SUCCESS;
       } else if (requestedGranularity == CursorGranularity.WORD
-          && !isSelectionModeActive()
           && (range =
-                  granularityTraversal.traverseWordInFrameworkText(currentNode, forward, eventId))
+                  granularityTraversal.traverseWordInFrameworkText(
+                      currentNode, forward, isSelectionModeActive(), eventId))
               != null) {
         frameworkTextMoves.onCursorMovedSpoken(
             currentNode, forward, CursorGranularity.WORD.value, range[0], range[1]);
         noteMove(requestedGranularity, forward, currentNode, count, "SandFly over a word", true);
         return SUCCESS;
       } else if (requestedGranularity == CursorGranularity.CHARACTER
-          && !isSelectionModeActive()
           && (range =
                   granularityTraversal.traverseCharacterInFrameworkText(
-                      currentNode, forward, eventId))
+                      currentNode, forward, isSelectionModeActive(), eventId))
               != null) {
         frameworkTextMoves.onCursorMovedSpoken(
             currentNode, forward, CursorGranularity.CHARACTER.value, range[0], range[1]);
