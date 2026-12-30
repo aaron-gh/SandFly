@@ -34,6 +34,8 @@ The **Macros** screen has:
 
 The list of an app has **Add macro**, **Add folder**, **Export to file**, the folders of the macros of that app, and its macros that aren't in a folder.
 
+Each macro in a list has the accessibility actions **Move up**, **Move down**, **Move to top**, **Move to bottom** and **Move before…**, which move it in that list. **Move before…** lists the other macros of the list and moves the macro right before the one you choose. A moved macro goes right before or after the macro it passes, also in the **Actions** menu, the menu of its folder and the **Macros** category of **Commands**.
+
 Macros are also saved in settings backups. See [](#profiles).
 
 #### Folders {#macros-folders}
