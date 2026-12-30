@@ -2962,7 +2962,9 @@ public class TouchInteractionMonitor
     // On a web page, the browse buffer tells the items apart, as touch exploration there goes by it.
     @Nullable BrowseBuffer buffer =
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.R ? BrowseBuffers.bufferFor(focused) : null;
-    if (buffer != null && buffer.getSize() > 0) {
+    if (buffer != null
+        && buffer.getSize() > 0
+        && BrowseBuffers.isPlaceCurrent(focused.getWindowId(), buffer, x, y)) {
       int under = buffer.itemAt(x, y, /* distancePx= */ 0f, 0, 0);
       boolean other = under >= 0 && under != buffer.indexOf(focused);
       if (other && GestureLog.getEnabled()) {
@@ -4402,6 +4404,12 @@ public class TouchInteractionMonitor
     }
     @Nullable BrowseBuffer buffer = BrowseBuffers.bufferIn(window);
     if (buffer == null || buffer.getSize() == 0) {
+      return false;
+    }
+    if (!BrowseBuffers.isPlaceCurrent(window.getId(), buffer, lastFingerX, lastFingerY)) {
+      // The page scrolled since it was read: the buffer has its items where they were, and the
+      // touch would find another item than the one under the finger.
+      LogUtils.v(LOG_TAG, "Web page scrolled since it was read: touch exploration, %s", caller);
       return false;
     }
     @Nullable AccessibilityNodeInfo root = window.getRoot();

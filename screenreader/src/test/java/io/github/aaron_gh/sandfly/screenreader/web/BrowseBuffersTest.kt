@@ -3,6 +3,7 @@ package io.github.aaron_gh.sandfly.screenreader.web
 
 import android.graphics.Rect
 import android.view.View
+import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget
@@ -337,6 +338,27 @@ class BrowseBuffersTest {
       }
     val page = pageOf(link)
     assertEquals(1, BrowseBuffers.listOf(page, NavigationTarget.TARGET_LINK).size)
+  }
+
+  @Test
+  fun afterThePageScrolls_aTouchGoesByTheBufferOnlyWhereItsItemIsStillThere() {
+    shadowOf(link).setRefreshReturnValue(true)
+    assertTrue(BrowseBuffers.isPlaceCurrent(page.windowId, buffer, 300f, 625f))
+    BrowseBuffers.onAccessibilityEvent(
+      AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_SCROLLED).apply {
+        shadowOf(this).setWindowId(page.windowId)
+      }
+    )
+    // Not moved, as when only a part of the page scrolled.
+    assertTrue(BrowseBuffers.isPlaceCurrent(page.windowId, buffer, 300f, 625f))
+    // The page scrolled: the link is higher up, and the buffer has it where it was.
+    link.setBoundsInScreen(Rect(100, 300, 500, 350))
+    assertFalse(BrowseBuffers.isPlaceCurrent(page.windowId, buffer, 300f, 625f))
+    // Nothing there in the buffer is no place to go by either.
+    assertFalse(BrowseBuffers.isPlaceCurrent(page.windowId, buffer, 300f, 720f))
+    // Read again: the buffer has the link where it is.
+    val again = BrowseBuffers.build(wrap(page))
+    assertTrue(BrowseBuffers.isPlaceCurrent(page.windowId, again, 300f, 325f))
   }
 
   private companion object {
