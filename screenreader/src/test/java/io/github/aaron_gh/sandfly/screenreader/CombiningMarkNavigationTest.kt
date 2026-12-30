@@ -85,6 +85,8 @@ class CombiningMarkNavigationTest {
       className = "android.widget.TextView"
       packageName = "example.app"
       text = nodeText
+      isVisibleToUser = true
+      isEnabled = true
       addAction(AccessibilityNodeInfoCompat.ACTION_NEXT_HTML_ELEMENT)
       movementGranularities = AccessibilityNodeInfoCompat.MOVEMENT_GRANULARITY_WORD
     }
