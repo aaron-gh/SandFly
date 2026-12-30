@@ -687,6 +687,113 @@ class CallerAnnouncerTest {
     }
   }
 
+  private fun announcerWithFirst(firstSpoken: MutableList<String>) =
+    CallerAnnouncer(
+      context = context,
+      speak = { spoken += it.toString() },
+      callState = IntSupplier { callState },
+      isSpeaking = BooleanSupplier { speaking },
+      audioMode = IntSupplier { audioMode },
+      callerInShade = { inShade },
+      listenerConnected = BooleanSupplier { true },
+      speakFirst = { firstSpoken += it.toString() },
+    )
+
+  @Test
+  fun eventCall_spokenJustBeforeTheCallStateRings_isRepeatedWhileItRings() {
+    setMode("repeat")
+    val firstSpoken = mutableListOf<String>()
+    val lateAnnouncer = announcerWithFirst(firstSpoken)
+    try {
+      // OnePlus's phone app posts the call's notification before the call state turns ringing; its
+      // accessibility event was announced as a call notification.
+      lateAnnouncer.onNotIncomingCallEvent("com.android.incallui", plainCallNotification("Sam"), spoken = true)
+      idle(600)
+      callState = CALL_STATE_RINGING
+      lateAnnouncer.onCallStateChanged(CALL_STATE_IDLE, CALL_STATE_RINGING)
+      // Said already with the notification, not again at once.
+      assertEquals(0, firstSpoken.size)
+      assertTrue(lateAnnouncer.sayCallerText().toString().contains("Sam"))
+      idle(CallerAnnouncer.REPEAT_MS)
+      assertEquals(1, spoken.size)
+      assertTrue(spoken[0].contains("Sam"))
+      idle(CallerAnnouncer.REPEAT_MS)
+      assertEquals(2, spoken.size)
+      // Answered: no more repeats.
+      callState = CALL_STATE_OFFHOOK
+      lateAnnouncer.onCallStateChanged(CALL_STATE_RINGING, CALL_STATE_OFFHOOK)
+      idle(CallerAnnouncer.REPEAT_MS * 2)
+      assertEquals(2, spoken.size)
+    } finally {
+      lateAnnouncer.shutdown()
+    }
+  }
+
+  @Test
+  fun eventCall_notSpoken_isSaidWhenTheCallStateRings() {
+    val firstSpoken = mutableListOf<String>()
+    val lateAnnouncer = announcerWithFirst(firstSpoken)
+    try {
+      lateAnnouncer.onNotIncomingCallEvent("com.android.incallui", plainCallNotification("Sam"), spoken = false)
+      idle(300)
+      callState = CALL_STATE_RINGING
+      lateAnnouncer.onCallStateChanged(CALL_STATE_IDLE, CALL_STATE_RINGING)
+      assertEquals(1, firstSpoken.size)
+      assertTrue(firstSpoken[0].contains("Sam"))
+    } finally {
+      lateAnnouncer.shutdown()
+    }
+  }
+
+  @Test
+  fun eventCall_ringingLateOrDuringACall_isLeftAlone() {
+    setMode("repeat")
+    val firstSpoken = mutableListOf<String>()
+    val lateAnnouncer = announcerWithFirst(firstSpoken)
+    try {
+      lateAnnouncer.onNotIncomingCallEvent("com.android.incallui", plainCallNotification("Sam"), spoken = true)
+      idle(CallerAnnouncer.LATE_RINGING_MS + 1)
+      callState = CALL_STATE_RINGING
+      lateAnnouncer.onCallStateChanged(CALL_STATE_IDLE, CALL_STATE_RINGING)
+      idle(CallerAnnouncer.REPEAT_MS * 2)
+      assertEquals(0, firstSpoken.size)
+      assertEquals(0, spoken.size)
+
+      // Posted during a call: not taken for a call that rings after it.
+      callState = CALL_STATE_OFFHOOK
+      lateAnnouncer.onCallStateChanged(CALL_STATE_RINGING, CALL_STATE_OFFHOOK)
+      lateAnnouncer.onNotIncomingCallEvent("com.android.incallui", plainCallNotification("Alex"), spoken = true)
+      callState = CALL_STATE_RINGING
+      lateAnnouncer.onCallStateChanged(CALL_STATE_OFFHOOK, CALL_STATE_RINGING)
+      idle(CallerAnnouncer.REPEAT_MS * 2)
+      assertEquals(0, spoken.size)
+    } finally {
+      lateAnnouncer.shutdown()
+    }
+  }
+
+  @Test
+  fun eventCall_followedByTheIncomingCallNotification_countsOnce() {
+    setMode("twice")
+    val firstSpoken = mutableListOf<String>()
+    val lateAnnouncer = announcerWithFirst(firstSpoken)
+    try {
+      lateAnnouncer.onNotIncomingCallEvent("com.android.incallui", plainCallNotification("Sam"), spoken = true)
+      // The app's next notification for the call is an incoming call, announced as one.
+      lateAnnouncer.onIncomingCall(plainCallNotification("Sam"))
+      assertTrue(lateAnnouncer.onIncomingCallAnnounced())
+      callState = CALL_STATE_RINGING
+      lateAnnouncer.onCallStateChanged(CALL_STATE_IDLE, CALL_STATE_RINGING)
+      // The second of two announcements.
+      idle(CallerAnnouncer.REPEAT_MS)
+      assertEquals(1, spoken.size)
+      idle(CallerAnnouncer.REPEAT_MS * 2)
+      assertEquals(1, spoken.size)
+    } finally {
+      lateAnnouncer.shutdown()
+    }
+  }
+
   @Test
   fun listenerCall_isNotedInTheCallLog_withTheVolumeUsed_andNoCaller() {
     ReportNotes.calls.clear()
