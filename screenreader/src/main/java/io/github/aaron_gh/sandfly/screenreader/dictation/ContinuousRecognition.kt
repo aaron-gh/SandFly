@@ -62,6 +62,11 @@ internal class ContinuousRecognition(
    * the recognizer chosen in Android's settings uses its own language.
    */
   private val language: Locale? = null,
+  /**
+   * The languages, as language tags with [language]'s first, that [service] may switch among while
+   * it recognizes speech, or empty for none. Used on Android 14 and later.
+   */
+  private val switchLanguages: List<String> = emptyList(),
 ) : RecognitionListener {
   private var recognizer: SpeechRecognizer? = null
   private val parts = mutableListOf<String>()
@@ -87,6 +92,7 @@ internal class ContinuousRecognition(
         LogUtils.w(TAG, "No speech recognizer: %s", e)
         return false
       }.also { it.setRecognitionListener(this) }
+    if (switchesLanguages()) LogUtils.i(TAG, "Language switch among %s", switchLanguages)
     listen(newPart = false)
     return true
   }
@@ -121,6 +127,18 @@ internal class ContinuousRecognition(
         }
         intent.putExtra(RecognizerIntent.EXTRA_MASK_OFFENSIVE_WORDS, blockOffensiveWords)
       }
+      if (switchesLanguages()) {
+        // Google's recognizer switches only on the phone, with EXTRA_PREFER_OFFLINE.
+        intent
+          .putExtra(
+            RecognizerIntent.EXTRA_ENABLE_LANGUAGE_SWITCH,
+            RecognizerIntent.LANGUAGE_SWITCH_BALANCED,
+          )
+          .putStringArrayListExtra(
+            RecognizerIntent.EXTRA_LANGUAGE_SWITCH_ALLOWED_LANGUAGES,
+            ArrayList(switchLanguages),
+          )
+      }
     } else if (language != null) {
       intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, language.toLanguageTag())
     }
@@ -144,6 +162,12 @@ internal class ContinuousRecognition(
     }
     recognizer?.startListening(intent)
   }
+
+  /** Whether [service] is asked to switch among [switchLanguages]. */
+  private fun switchesLanguages(): Boolean =
+    service != null &&
+      switchLanguages.size > 1 &&
+      Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
 
   /** Ends recognition; [onDone] follows once the part spoken last is recognized. */
   fun stop() {

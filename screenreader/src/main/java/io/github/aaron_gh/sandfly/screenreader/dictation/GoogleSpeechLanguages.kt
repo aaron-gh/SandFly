@@ -49,6 +49,9 @@ object GoogleSpeechLanguages {
   /** Whether [locale]'s language is downloaded, or null when that isn't known. */
   fun hasLanguage(locale: Locale): Boolean? = installed?.let { matches(it, locale) }
 
+  /** The downloaded languages, as language tags such as en-US, or null when not known. */
+  fun installedLanguages(): List<String>? = installed
+
   /** Whether [languages], language tags such as en-US, include [locale]'s language. */
   fun matches(languages: List<String>, locale: Locale): Boolean =
     languages.any { Locale.forLanguageTag(it).language == locale.language }

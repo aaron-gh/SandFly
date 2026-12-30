@@ -356,6 +356,22 @@ class AiDictation(
   }
 
   /**
+   * The languages Google on-device speech recognition switches among, from Dictation languages and
+   * its downloaded language packs. Voice commands get none, as they are in the phone's language.
+   */
+  private fun googleSwitchLanguages(): List<String> {
+    if (onText != null && !listenCorrects) return emptyList()
+    val installed = GoogleSpeechLanguages.installedLanguages() ?: return emptyList()
+    val locales = service.resources.configuration.locales
+    return DictationLanguages.googleSwitchLanguages(
+      DictationSettings.languages(prefs),
+      installed,
+      spokenLanguage(),
+      List(locales.size()) { locales[it] },
+    )
+  }
+
+  /**
    * The languages Whisper detects the speech's language among, from Dictation languages. Voice
    * commands get none, as they are in the phone's language.
    */
@@ -395,6 +411,7 @@ class AiDictation(
           punctuation = DictationSettings.punctuation(prefs),
           blockOffensiveWords = DictationSettings.blocksOffensiveWords(prefs),
           language = language,
+          switchLanguages = if (used == Recognition.GOOGLE) googleSwitchLanguages() else emptyList(),
         )
       if (!recognizer.start()) return false
       continuous = recognizer
