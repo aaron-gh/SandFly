@@ -83,6 +83,8 @@ Holding dots 5 and 6 and swiping moves through the autocomplete suggestions of t
 
 Each gesture with held dots also works with the matching dots of the other hand, such as dots 1, 2 and 3 for dots 4, 5 and 6. A swipe counts when it goes up to about 35 degrees off the horizontal or vertical.
 
+One to three dots count as held when they stay down, with no finger added or lifted, for the time set in **Braille** > **Braille keyboard** > **Dot hold delay**, from 250 ms to 1500 ms. Held dots vibrate and type nothing. With a shorter delay, gestures with held dots start sooner, but a dot that you press for longer than the delay is held instead of typed. The default, **System default**, is the **Touch & hold delay** of Android's accessibility settings.
+
 The three-finger swipe up opens **Braille keyboard options**: **Switch to next language**, **Switch to** contracted or uncontracted **braille**, **Update dot positions**, **Review gestures**, **Open tutorial** and **Settings**.
 
 In fields with no action of their own or a send action, such as the message fields of Telegram, WhatsApp and Messages, Submit text presses the send button next to the field, and, with **Keep the keyboard open after sending** on, the braille keyboard stays open for the next message. In other fields, or when there is no send button, Submit text carries out the action of the field, such as search or next, or presses Enter, and hides the braille keyboard, so that focus can move on.
