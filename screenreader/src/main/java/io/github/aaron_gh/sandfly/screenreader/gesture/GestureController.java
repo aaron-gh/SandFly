@@ -897,10 +897,10 @@ public class GestureController {
       AccessibilityShortcutActions.run(
           service,
           action,
-          result -> {
-            if (result != AccessibilityShortcutActions.Result.RAN) {
+          outcome -> {
+            if (outcome != AccessibilityShortcutActions.Result.RAN) {
               @Nullable String why =
-                  switch (result) {
+                  switch (outcome) {
                     case NEEDS_SHIZUKU ->
                         service.getString(
                             R.string.accessibility_shortcut_needs_shizuku,
@@ -2665,10 +2665,7 @@ public class GestureController {
         };
     // While this phone controls a computer through NVDA Remote with gesture keys on, a gesture with
     // a key sends it to the computer, unless it runs an NVDA Remote command.
-    if (GestureKeys.isActive()
-        && GestureKeys.onGesture(
-            gestureShortcutMapping.getGestureKey(gestureId),
-            gestureShortcutMapping.getActionKeyFromGestureId(gestureId))) {
+    if (GestureKeys.isActive() && GestureKeys.onGesture(key, action)) {
       return;
     }
     // Scripts take the gesture unless a source before them in Gestures > Gesture order gives it a
