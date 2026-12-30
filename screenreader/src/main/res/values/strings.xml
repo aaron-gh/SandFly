@@ -6804,6 +6804,10 @@
     <string name="title_pref_volume_keys_move_cursor">Volume keys move the cursor</string>
     <!-- Summary of the switch that makes the volume keys move the cursor in the focused text field. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_volume_keys_move_cursor">When a text field has focus, volume up moves the cursor back a character and volume down moves it on</string>
+    <!-- Title of the switch that makes the volume keys move to the previous and next character, word, line, sentence or paragraph, instead of changing the volume, while the reading control is one of those. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_volume_keys_text_navigation" tools:ignore="MissingTranslation">Volume keys move through text</string>
+    <!-- Summary of the switch that makes the volume keys move through text while the reading control is Characters, Words, Lines, Sentences or Paragraphs. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_volume_keys_text_navigation" tools:ignore="MissingTranslation">While the reading control is Characters, Words, Lines, Sentences or Paragraphs, volume up moves to the previous one and volume down to the next</string>
     <!-- Title of the setting that chooses the feedback given when the volume changes: nothing, a short tone, an announcement of the new volume, or both. [CHAR LIMIT=NONE] -->
     <string name="title_pref_volume_change_feedback">Volume change feedback</string>
     <!-- Entry of the Volume change feedback setting: no feedback. [CHAR LIMIT=NONE] -->

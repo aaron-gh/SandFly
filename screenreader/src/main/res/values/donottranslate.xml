@@ -695,6 +695,7 @@
     <string name="pref_volume_keys_adjust_sliders_key" translatable="false">pref_volume_keys_adjust_sliders_key</string>
     <string name="pref_volume_keys_screen_off_key" translatable="false">pref_volume_keys_screen_off</string>
     <string name="pref_volume_keys_move_cursor_key" translatable="false">pref_volume_keys_move_cursor</string>
+    <string name="pref_volume_keys_text_navigation_key" translatable="false">pref_volume_keys_text_navigation</string>
     <string name="pref_volume_change_feedback_key" translatable="false">pref_volume_change_feedback</string>
     <string name="pref_volume_change_feedback_default" translatable="false">spoken</string>
     <string name="value_volume_change_feedback_off" translatable="false">off</string>
@@ -5415,6 +5416,7 @@
     <bool name="pref_slider_skip_unchanged_default">false</bool>
     <bool name="pref_volume_keys_adjust_sliders_default">false</bool>
     <bool name="pref_volume_keys_move_cursor_default">false</bool>
+    <bool name="pref_volume_keys_text_navigation_default">false</bool>
     <bool name="pref_volume_change_tone_during_media_default">false</bool>
     <bool name="pref_volume_change_speech_during_media_default">false</bool>
     <bool name="pref_volume_change_interrupts_speech_default">true</bool>
