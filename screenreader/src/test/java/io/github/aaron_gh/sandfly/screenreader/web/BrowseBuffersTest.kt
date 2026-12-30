@@ -223,6 +223,28 @@ class BrowseBuffersTest {
   }
 
   @Test
+  fun runsSideBySideWithAGapAreItemsOfTheirOwn() {
+    // Two stat cards in a row: the second card's label is beside the first card's number.
+    val cards =
+      block(
+        "genericContainer",
+        text("Category A", bounds = Rect(0, 300, 400, 340)),
+        text("1", bounds = Rect(0, 340, 100, 380)),
+        text("Category B", bounds = Rect(540, 300, 940, 340)),
+        text("16", bounds = Rect(540, 340, 640, 380)),
+      )
+    assertEquals(listOf("Category A", "1", "Category B", "16"), pageOf(cards).items.map { it.text })
+    // A flex row with a name at one end and a status at the other.
+    val row =
+      block("paragraph", text("Item Name", bounds = Rect(0, 300, 300, 340)), text("Available", bounds = Rect(800, 300, 1000, 340)))
+    assertEquals(listOf("Item Name", "Available"), pageOf(row).items.map { it.text })
+    // Right to left: the next run is to the left of the one before.
+    val rtl =
+      block("paragraph", text("مشکل", bounds = Rect(700, 300, 1000, 340)), text("حل شد", bounds = Rect(0, 300, 300, 340)))
+    assertEquals(listOf("مشکل", "حل شد"), pageOf(rtl).items.map { it.text })
+  }
+
+  @Test
   fun runsOfOneLineAndTextThatWrapsStayOneItem() {
     val sameLine =
       block("paragraph", text("foo", bounds = Rect(0, 300, 100, 340)), text("bar", "strong", Rect(100, 300, 200, 340)))
