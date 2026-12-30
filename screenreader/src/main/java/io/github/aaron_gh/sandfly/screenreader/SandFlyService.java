@@ -330,6 +330,7 @@ import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptServices;
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.SelectorEventNotifier;
+import io.github.aaron_gh.sandfly.screenreader.nvdaremote.GestureKeys;
 import io.github.aaron_gh.sandfly.screenreader.nvdaremote.NvdaRemote;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.ProHooks;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi;
@@ -7263,11 +7264,17 @@ public class SandFlyService extends AccessibilityServiceCompat
   }
 
   /**
-   * Gives two-finger swipes to SandFly while Quick Tasks with a two-finger swipe are on, and back
-   * to the app when they end, where Handle two-finger swipes in SandFly is off and Android detects
-   * the gestures. SandFly's own gesture detection switches at the first finger of each touch.
+   * Gives two-finger swipes to SandFly while Quick Tasks or NVDA Remote gesture keys with a
+   * two-finger swipe are on, and back to the app when they end, where Handle two-finger swipes in
+   * SandFly is off and Android detects the gestures. SandFly's own gesture detection switches at
+   * the first finger of each touch. Main thread.
    */
+  public void updateTwoFingerSwipesTaken() {
+    onQuickTasksTakeTwoFingerSwipes(QuickTasks.takesTwoFingerSwipes());
+  }
+
   private void onQuickTasksTakeTwoFingerSwipes(boolean taking) {
+    taking = taking || GestureKeys.takesTwoFingerSwipes();
     if (prefs == null
         || !FeatureSupport.isMultiFingerGestureSupported()
         || shouldUseSandFlyGestureDetection()
