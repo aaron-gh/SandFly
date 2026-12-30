@@ -4568,6 +4568,11 @@ public class FocusProcessorForLogicalNavigation {
       // Another move, such as one back, replaces the moves waiting for more of the page.
       BrowseBuffers.dropPendingMove();
     }
+    if (!runningWaitingMove) {
+      // A new move: its waits for an item that is gone count from now.
+      browseItemGoneReads = 0;
+      browseItemGoneSince = 0;
+    }
     @Nullable BrowseBuffer buffer = BrowseBuffers.bufferFor(currentFocus);
     if (buffer == null && currentFocus.equals(BrowseBuffers.getFocusedItem())) {
       // Browse mode's item is gone from the page, so it is on no page by its parents.
@@ -4711,16 +4716,38 @@ public class FocusProcessorForLogicalNavigation {
       if (!buffer.getRoot().refresh()) {
         return false;
       }
-      if (movingAfterWholeRead && ++browseItemGoneReads > MAX_BROWSE_ITEM_GONE_READS) {
-        // A page that keeps drawing its items again while it is read.
+      long now = SystemClock.uptimeMillis();
+      boolean waitedLong =
+          browseItemGoneSince != 0 && now - browseItemGoneSince >= MAX_BROWSE_ITEM_GONE_MS;
+      if (browseItemGoneSince == 0) {
+        browseItemGoneSince = now;
+      }
+      // A page that keeps drawing its items again while it is read.
+      boolean readsUsedUp =
+          movingAfterWholeRead && ++browseItemGoneReads > MAX_BROWSE_ITEM_GONE_READS;
+      // A page read in part gives the move the same nodes on each step of its read, which stay
+      // gone until the read ends, 5 s on a long menu (SandFly#553): after a while, the move goes
+      // on to the next item still on the page.
+      int live =
+          (waitedLong || readsUsedUp) && !jump && targetType == NavigationTarget.TARGET_DEFAULT
+              ? liveItemAfter(buffer, index, !backward)
+              : -1;
+      if (live >= 0) {
+        LogUtils.d(TAG, "Browse buffer item %d gone: going on to item %d", index, live);
+        BrowseBuffers.markPageChanged(buffer.getRoot().getWindowId());
+        index = live;
+        target = buffer.getItems().get(live).getNode();
+      } else if (readsUsedUp) {
         LogUtils.d(TAG, "Browse buffer item gone after the page was read again");
         browseItemGoneReads = 0;
+        browseItemGoneSince = 0;
         return false;
+      } else {
+        LogUtils.d(TAG, "Browse buffer item gone: waiting for the page to be read again");
+        BrowseBuffers.markPageChanged(buffer.getRoot().getWindowId());
+        waitForMoreOfPage(buffer, currentFocus, pivotGiven, navigationAction, eventId, steps);
+        return true;
       }
-      LogUtils.d(TAG, "Browse buffer item gone: waiting for the page to be read again");
-      BrowseBuffers.markPageChanged(buffer.getRoot().getWindowId());
-      waitForMoreOfPage(buffer, currentFocus, pivotGiven, navigationAction, eventId, steps);
-      return true;
     }
     // A move by heading to a heading of several items, such as a forum's name and its New posts
     // link, says the whole heading, as the heading is what the move went to.
@@ -4733,6 +4760,7 @@ public class FocusProcessorForLogicalNavigation {
     // Moves by character and word start again at the start or end of the item moved to.
     BrowseTextCursor.reset();
     browseItemGoneReads = 0;
+    browseItemGoneSince = 0;
     if (BrowseRoles.isGecko(target)) {
       ScrollEventInterpreter.onNavigation(target.getWindowId());
     }
@@ -4784,6 +4812,18 @@ public class FocusProcessorForLogicalNavigation {
   // Most reads a move waits for while the page keeps drawing its item again.
   private static final int MAX_BROWSE_ITEM_GONE_READS = 3;
 
+  // When a move first found its item gone, in SystemClock.uptimeMillis(), or 0.
+  private long browseItemGoneSince;
+
+  // How long a move waits for an item that is gone before it goes on to the next item still there.
+  @VisibleForTesting static final long MAX_BROWSE_ITEM_GONE_MS = 1000;
+
+  // Most items after one that is gone that a move tries before it waits for the page again.
+  private static final int MAX_LIVE_ITEM_TRIES = 4;
+
+  // Whether a move that waited for more of the page is running.
+  private boolean runningWaitingMove;
+
   /**
    * Has the move of {@code steps} items from {@code pivot} wait for more of the page of {@code
    * buffer} to be read, as it is read and once it is read whole. Further moves of the same kind add
@@ -4805,10 +4845,12 @@ public class FocusProcessorForLogicalNavigation {
           int waitingSteps = Math.max(1, waitingBrowseSteps);
           waitingBrowseSteps = 0;
           movingAfterWholeRead = lastChance;
+          runningWaitingMove = true;
           try {
             navigateInBrowseBuffer(pivot, navigationAction, eventId, waitingSteps, pivotGiven);
           } finally {
             movingAfterWholeRead = false;
+            runningWaitingMove = false;
           }
         });
   }
@@ -4819,6 +4861,26 @@ public class FocusProcessorForLogicalNavigation {
         && a.actionType == b.actionType
         && a.targetType == b.targetType
         && a.searchDirection == b.searchDirection;
+  }
+
+  /**
+   * The index of the first item after the item at {@code index} of {@code buffer}, going {@code
+   * forward} or back, whose node is still on the page, of at most {@link #MAX_LIVE_ITEM_TRIES}
+   * items; -1 if there is none.
+   */
+  @VisibleForTesting
+  static int liveItemAfter(BrowseBuffer buffer, int index, boolean forward) {
+    int at = index;
+    for (int tries = 0; tries < MAX_LIVE_ITEM_TRIES; tries++) {
+      at = buffer.next(at, forward, i -> true);
+      if (at < 0) {
+        return -1;
+      }
+      if (buffer.getItems().get(at).getNode().refresh()) {
+        return at;
+      }
+    }
+    return -1;
   }
 
   // Whether a browse buffer move goes on after waiting for the whole page to be read.
