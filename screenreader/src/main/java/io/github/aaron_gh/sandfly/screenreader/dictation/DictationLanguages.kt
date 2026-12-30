@@ -76,6 +76,35 @@ object DictationLanguages {
   fun includes(languages: Set<String>, locale: Locale): Boolean =
     (TranslationLanguages.normalize(locale.toLanguageTag()) ?: locale.language) in languages
 
+  /**
+   * The languages, as tags of the downloaded language packs [installed], that Google's on-device
+   * recognizer may switch among while it recognizes [primary]: [primary]'s first, then one for each
+   * of [languages], in the region of [primary] or of one of the phone's languages, [phone], where
+   * there is a choice. Empty, so that it doesn't switch, when [primary] has no language pack or
+   * none of the other [languages] has one.
+   */
+  fun googleSwitchLanguages(
+    languages: Set<String>,
+    installed: List<String>,
+    primary: Locale,
+    phone: List<Locale>,
+  ): List<String> {
+    if (languages.isEmpty()) return emptyList()
+    val regions = (listOf(primary.country) + phone.map { it.country }).filter { it.isNotEmpty() }
+    val tagFor = { code: String ->
+      val packs = installed.filter { TranslationLanguages.normalize(it) == code }
+      regions.firstNotNullOfOrNull { region ->
+        packs.firstOrNull { Locale.forLanguageTag(it).country == region }
+      } ?: packs.firstOrNull()
+    }
+    val primaryCode = TranslationLanguages.normalize(primary.toLanguageTag()) ?: return emptyList()
+    val primaryTag = tagFor(primaryCode) ?: return emptyList()
+    val tags =
+      (listOf(primaryTag) + languages.sorted().filter { it != primaryCode }.mapNotNull(tagFor))
+        .distinct()
+    return if (tags.size > 1) tags else emptyList()
+  }
+
   /** What the prompt of AI correction says about [languages], or empty for none. */
   fun correctionNote(languages: Set<String>): String {
     if (languages.isEmpty()) return ""
