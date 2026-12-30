@@ -21,6 +21,7 @@ import androidx.annotation.StringRes
 import androidx.preference.PreferenceGroup
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
+import io.github.aaron_gh.sandfly.screenreader.trainer.GestureTrainerActivity
 
 /**
  * A screen with gestures that run other commands than on the Gestures screen, each named by its
@@ -63,7 +64,7 @@ abstract class GestureCommandsFragment(@StringRes title: Int) : NotificationCode
         group,
         slot.name,
         value,
-        { chooseCommand { save(gestures + (slot.baseKey to it)) } },
+        { chooseCommand(gestureKey = slot.baseKey) { save(gestures + (slot.baseKey to it)) } },
       ) {
         save(gestures - slot.baseKey)
       }
@@ -115,7 +116,7 @@ abstract class GestureCommandsFragment(@StringRes title: Int) : NotificationCode
         PerformGesture.start(this, slots.map { it.baseKey }) { baseKey ->
           slots.firstOrNull { it.baseKey == baseKey }?.let { slot ->
             // Named by the gesture performed, to choose its command or cancel.
-            chooseCommand(slot.name) { assign(slot, it) }
+            chooseCommand(slot.name, slot.baseKey) { assign(slot, it) }
           }
         }
         return@choose
@@ -123,27 +124,39 @@ abstract class GestureCommandsFragment(@StringRes title: Int) : NotificationCode
       val (title, gestures) = groups[if (perform) index - 1 else index]
       choose(title, gestures.map { "${it.name}: ${label(it.value(context, prefs))}" }) { gesture ->
         val slot = gestures[gesture]
-        chooseCommand { assign(slot, it) }
+        chooseCommand(gestureKey = slot.baseKey) { assign(slot, it) }
       }
     }
   }
 
   /**
    * Asks for a command, first its group in a list titled [title], and gives its value to [then].
+   * For the gesture with preference key [gestureKey], the list starts with Try gesture, which opens
+   * the gesture trainer at the gesture's exercise and leaves the list open under it.
    */
   protected fun chooseCommand(
     title: CharSequence = getString(R.string.app_gestures_choose_command),
+    gestureKey: String? = null,
     then: (String) -> Unit,
   ) {
     val context = requireContext()
     val categories = Commands.categories(context)
-    val groups = listOf(getString(R.string.keycombo_unassigned)) + categories.map { getString(it.titleRes) }
+    val tryGesture = gestureKey?.let { GestureTrainerActivity.tryGestureIntent(context, it) }
+    val first = if (tryGesture != null) 1 else 0
+    val groups =
+      listOfNotNull(tryGesture?.let { getString(R.string.gesture_trainer_try_gesture) }) +
+        getString(R.string.keycombo_unassigned) +
+        categories.map { getString(it.titleRes) }
     choose(title, groups) { group ->
-      if (group == 0) {
-        then(getString(R.string.shortcut_value_unassigned))
-        return@choose
+      when {
+        group < first -> {
+          // The list is back when the trainer closes, as on the Gestures screen.
+          chooseCommand(title, gestureKey, then)
+          startActivity(tryGesture!!)
+        }
+        group == first -> then(getString(R.string.shortcut_value_unassigned))
+        else -> chooseCommandIn(categories[group - first - 1], groups[group]) { then(it.value) }
       }
-      chooseCommandIn(categories[group - 1], groups[group]) { then(it.value) }
     }
   }
 }
