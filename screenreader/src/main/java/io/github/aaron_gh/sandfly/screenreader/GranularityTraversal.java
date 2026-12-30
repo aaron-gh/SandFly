@@ -44,7 +44,9 @@ import io.github.aaron_gh.sandfly.utils.SpannableUtils;
 import io.github.aaron_gh.sandfly.utils.output.CopySelection;
 import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import java.text.BreakIterator;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -490,6 +492,72 @@ public final class GranularityTraversal {
       return false;
     }
     int cursor = range[0];
+    moveCursorInFrameworkText(
+        node, editing, cursor, range, text, CursorGranularity.WORD.value, false, eventId);
+    return true;
+  }
+
+  /**
+   * Moves the cursor of text the framework moves through, a focused edit text or selectable text,
+   * over one character of a letter that the framework moves over whole. The framework stops on a
+   * grapheme cluster, so a Malayalam letter and the vowel sign, virama or anusvara after it are one
+   * character to it; here a letter and its marks are a character each, as they are when moving by
+   * character through text SandFly moves through itself. A cluster that is one character to both,
+   * such as an emoji, is left to the framework.
+   *
+   * @return {@code true} if the cursor moved inside such a cluster.
+   */
+  public boolean traverseCharacterInFrameworkText(
+      AccessibilityNodeInfoCompat node, boolean forward, EventId eventId) {
+    boolean editing = Role.getRole(node) == Role.ROLE_EDIT_TEXT && node.isFocused();
+    if (!(editing || AccessibilityNodeInfoUtils.isNonEditableSelectableText(node))
+        || !node.refresh()) {
+      return false;
+    }
+    CharSequence text = getIterableTextForAccessibility(node);
+    if (TextUtils.isEmpty(text)) {
+      return false;
+    }
+    int current = forward ? node.getTextSelectionEnd() : node.getTextSelectionStart();
+    if (current < 0) {
+      // No cursor yet: the framework starts from the end the move goes away from.
+      current = forward ? 0 : text.length();
+    }
+    if (current > text.length()) {
+      return false;
+    }
+    TextSegmentIterator iterator =
+        GranularityIterator.getIteratorForGranularity(
+            text, CursorGranularity.CHARACTER.value);
+    int[] range = forward ? iterator.following(current) : iterator.preceding(current);
+    if (range == null) {
+      return false;
+    }
+    BreakIterator clusters = BreakIterator.getCharacterInstance(Locale.getDefault());
+    clusters.setText(text.toString());
+    if (clusters.isBoundary(range[0]) && clusters.isBoundary(range[1])) {
+      // One character to the framework too, so its own move goes over the same text.
+      return false;
+    }
+    int cursor = forward ? range[1] : range[0];
+    moveCursorInFrameworkText(
+        node, editing, cursor, range, text, CursorGranularity.CHARACTER.value, forward, eventId);
+    return true;
+  }
+
+  /**
+   * Moves the cursor of text the framework moves through to {@code cursor}, and speaks the move
+   * over the range that {@code cursor} is at the end of.
+   */
+  private void moveCursorInFrameworkText(
+      AccessibilityNodeInfoCompat node,
+      boolean editing,
+      int cursor,
+      int[] range,
+      CharSequence text,
+      int granularity,
+      boolean forward,
+      EventId eventId) {
     if (editing) {
       pipelineReturner.ifPresent(
           feedbackReturner ->
@@ -512,8 +580,7 @@ public final class GranularityTraversal {
                       node, AccessibilityNodeInfoCompat.ACTION_SET_SELECTION, args)));
     }
     sendViewTextTraversedAtGranularityEvent(
-        range[0], range[1], false, text, CursorGranularity.WORD.value, node, eventId);
-    return true;
+        range[0], range[1], forward, text, granularity, node, eventId);
   }
 
   /**

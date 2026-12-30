@@ -26,10 +26,12 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** Words the framework's own word rule cannot reach, in text the framework moves through. */
+/**
+ * Words and characters the framework's own rule cannot reach, in text the framework moves through.
+ */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
-class CombiningMarkWordTest {
+class CombiningMarkNavigationTest {
   private fun editText(nodeText: String) =
     AccessibilityNodeInfoCompat.wrap(AccessibilityNodeInfo.obtain()).apply {
       className = "android.widget.EditText"
@@ -66,5 +68,20 @@ class CombiningMarkWordTest {
     assertFalse(GranularityTraversal.endsInCombiningMark("two", 0, 3))
     // An emoji is not one of these words, so the framework's own emoji handling stays in charge.
     assertFalse(GranularityTraversal.endsInCombiningMark("\uD83D\uDE00", 0, 2))
+  }
+
+  @Test
+  fun aCharacterInsideALetterIsMovedOver() {
+    // The framework moves over സു and ഖം; each of the four is a character of its own.
+    assertTrue(traversal().traverseCharacterInFrameworkText(editText("സുഖം"), false, null))
+    assertTrue(traversal().traverseCharacterInFrameworkText(editText("സുഖം"), true, null))
+  }
+
+  @Test
+  fun aCharacterTheFrameworkMovesOverWholeIsLeftToIt() {
+    assertFalse(traversal().traverseCharacterInFrameworkText(editText("ab"), true, null))
+    assertFalse(
+      traversal().traverseCharacterInFrameworkText(editText("a\uD83D\uDE00b"), true, null)
+    )
   }
 }

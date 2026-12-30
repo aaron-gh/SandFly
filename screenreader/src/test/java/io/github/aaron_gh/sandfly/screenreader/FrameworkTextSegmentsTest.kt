@@ -61,6 +61,23 @@ class FrameworkTextSegmentsTest {
     return found
   }
 
+  /** The characters of [text] in order, moved over from its start or from its end. */
+  private fun characters(text: String, forward: Boolean): List<String> {
+    val found = mutableListOf<String>()
+    var cursor = -1
+    while (true) {
+      val segment = move(text, MOVEMENT_GRANULARITY_CHARACTER, forward, cursor) ?: break
+      if (forward) {
+        found.add(text.substring(segment[0], segment[1]))
+        cursor = segment[1]
+      } else {
+        found.add(0, text.substring(segment[0], segment[1]))
+        cursor = segment[0]
+      }
+    }
+    return found
+  }
+
   @Test
   fun charactersForwardFromNoPositionStartAtTheStart() {
     val text = "ab"
@@ -157,6 +174,14 @@ class FrameworkTextSegmentsTest {
       assertEquals(text, expected, words(text, forward = true))
       assertEquals(text, expected, words(text, forward = false))
     }
+  }
+
+  @Test
+  fun malayalamLettersAndTheirMarksAreCharactersEach() {
+    // The framework stops on സു and ഖം; here a letter and each mark after it are a stop.
+    val text = "സുഖം"
+    assertEquals(listOf("സ", "ു", "ഖ", "ം"), characters(text, forward = true))
+    assertEquals(listOf("സ", "ു", "ഖ", "ം"), characters(text, forward = false))
   }
 
   @Test

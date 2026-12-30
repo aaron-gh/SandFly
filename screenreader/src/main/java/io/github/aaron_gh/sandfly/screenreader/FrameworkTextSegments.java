@@ -17,6 +17,7 @@
 package io.github.aaron_gh.sandfly.screenreader;
 
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import io.github.aaron_gh.sandfly.utils.input.CharacterSegments;
 import java.text.BreakIterator;
 import java.util.Locale;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -89,13 +90,11 @@ final class FrameworkTextSegments {
       return null;
     }
     int start = Math.max(offset, 0);
-    while (!characters.isBoundary(start)) {
-      start = characters.following(start);
-      if (start == BreakIterator.DONE) {
-        return null;
-      }
+    start = CharacterSegments.followingStart(text, characters, start);
+    if (start == BreakIterator.DONE) {
+      return null;
     }
-    int end = characters.following(start);
+    int end = CharacterSegments.end(text, characters, start);
     return (end == BreakIterator.DONE) ? null : range(start, end);
   }
 
@@ -104,14 +103,11 @@ final class FrameworkTextSegments {
     if (offset <= 0) {
       return null;
     }
-    int end = Math.min(offset, text.length());
-    while (!characters.isBoundary(end)) {
-      end = characters.preceding(end);
-      if (end == BreakIterator.DONE) {
-        return null;
-      }
+    int end = CharacterSegments.precedingEnd(text, characters, Math.min(offset, text.length()));
+    if (end == BreakIterator.DONE) {
+      return null;
     }
-    int start = characters.preceding(end);
+    int start = CharacterSegments.start(text, characters, end);
     return (start == BreakIterator.DONE) ? null : range(start, end);
   }
 

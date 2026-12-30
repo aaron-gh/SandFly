@@ -765,6 +765,14 @@ public class CursorGranularityManager {
             "SandFly over a word ending in a mark",
             true);
         return SUCCESS;
+      } else if (requestedGranularity == CursorGranularity.CHARACTER
+          && !isSelectionModeActive()
+          && granularityTraversal.traverseCharacterInFrameworkText(
+              currentNode, forward, eventId)) {
+        frameworkTextMoves.onCursorSet(currentNode);
+        noteMove(
+            requestedGranularity, forward, currentNode, count, "SandFly inside a letter", true);
+        return SUCCESS;
       } else {
         showWebTextOnScreen(currentNode, eventId);
         FrameworkTextMoves.@Nullable Move spoken =
