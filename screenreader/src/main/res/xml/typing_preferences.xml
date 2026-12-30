@@ -43,6 +43,10 @@
         android:title="@string/title_pref_cache_keyboard_keys"
         android:summary="@string/summary_cache_keyboard_keys"
         android:key="@string/pref_cache_keyboard_keys" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_keyboard_typing_sounds_default"
+        android:key="@string/pref_keyboard_typing_sounds_key"
+        android:title="@string/title_pref_keyboard_typing_sounds" />
   </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
       android:key="pref_typing_category_physical_keyboard"

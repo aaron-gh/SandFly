@@ -10,7 +10,7 @@ To open the typing settings, go to **Typing** in SandFly settings. The screen ha
 
 - **Keyboard echo**: what SandFly reads as you type with each kind of keyboard. See [](#typing-keyboard-echo).
 - **Double-tap moves cursor to start or end**. See [](#typing-double-tap-cursor).
-- **On-screen keyboard**: **Typing method** (with **PIN pad typing**), **Swipe from key to key with every typing method**, **Touch and hold delay when typing**, **Hold keys down after the touch and hold delay**, **Typing focus delay** and **Announce keyboard keys faster**. See [](#typing-on-screen-keyboard).
+- **On-screen keyboard**: **Typing method** (with **PIN pad typing**), **Swipe from key to key with every typing method**, **Touch and hold delay when typing**, **Hold keys down after the touch and hold delay**, **Typing focus delay**, **Announce keyboard keys faster** and **Typing sounds**. See [](#typing-on-screen-keyboard).
 - **Physical keyboard**: shown only while a physical keyboard is connected. See [](#typing-physical-keyboard).
 - **Spelling**: **Spell checker**, **Spell checker language**, and **Download dictionary** or **Delete dictionary**. See [](#keyboards-word-suggestions).
 - **Other ways to type**: **Dictation**, **Handwriting keyboard**, **Wait after writing** and **Handwriting keyboard gestures**. See [](#typing-dictation) and [](#typing-handwriting).
@@ -29,7 +29,7 @@ Touch the keyboard and slide your finger over the keys. SandFly reads each key u
    - **Hold finger to select any key, then lift. Double-tap for Enter, Done, or Send.**: lifting your finger types any key except the key that sends or submits, such as Enter, Done, Send, Search or Go, which needs a double-tap. SandFly recognizes this key in Gboard. In other keyboards, every key types when you lift your finger.
    - **Tap any key to type it, or hold finger to select any key, then lift**: a quick tap on a key types it at once, so quick double letters type twice. Holding a finger on the keyboard explores the keys, and lifting types the key under the finger. This method is available on Android 13 and later.
    - **Tap or lift on any key to type it, without gestures on the keyboard**: a touch that starts on the keyboard is never a gesture, so SandFly reads the key under your finger as soon as it touches the screen, without waiting for **Typing focus delay**. Lifting your finger types the key, so a tap types it too. Split-tap still types. Swipes and double-taps that start on the keyboard do nothing. This method is available on Android 13 and later.
-   - **Tap or lift on any key to type it, without touch exploration on the keyboard**: the keyboard gets touches directly, as with SandFly off. A tap on a key types it, and so does lifting your finger on a key after sliding to it. Keys under your finger aren't read; typed characters are spoken as set in **Typing** > **Keyboard echo**. Gestures and touch exploration work on the rest of the screen. SandFly's own keyboards keep touch exploration. This method is available on Android 11 and later.
+   - **Tap or lift on any key to type it, without touch exploration on the keyboard**: the keyboard gets touches directly, as with SandFly off. A tap on a key types it, and so does lifting your finger on a key after sliding to it. Keys under your finger aren't read; typed characters are spoken as set in **Typing** > **Keyboard echo**, and **Typing** > **Typing sounds** plays a sound for each (see [](#typing-sounds)). Gestures and touch exploration work on the rest of the screen. SandFly's own keyboards keep touch exploration. This method is available on Android 11 and later.
 
 With any method, you can also use split-tap: hold one finger on a key, and tap the screen with another finger to type it.
 
@@ -70,6 +70,10 @@ You can also change the delay while you type with the **Typing focus delay** rea
 #### Announce keyboard keys faster {#typing-faster-keys}
 
 **Typing** > **Announce keyboard keys faster** prepares the speech of the keyboard keys in advance, to reduce the delay before a key is read. It's off by default, and is available only when Google Text-to-Speech is the speech engine.
+
+#### Typing sounds {#typing-sounds}
+
+With **Typing** > **Typing sounds** on, SandFly plays a sound for each character that you type or delete while an on-screen keyboard is shown, with every typing method: the braille keyboard's typing sounds for a character, a space, a new line and a deleted character. This is useful with **Tap or lift on any key to type it, without touch exploration on the keyboard**, where SandFly doesn't read the keys under your finger. A word that the keyboard replaces, such as a correction or a suggestion, plays no sound. The sounds play while sound feedback is on, at the SandFly sound volume, and a sound theme can replace them. A sound that the theme gives **Character typed** or another typing sound in **Sounds for more events** plays in its place (see [](#sound-themes-event-sounds)). The braille keyboard has its own **Typing sounds** setting. It's off by default. Not on watches.
 
 #### Swipes and the keyboard {#typing-swipes-keyboard}
 
