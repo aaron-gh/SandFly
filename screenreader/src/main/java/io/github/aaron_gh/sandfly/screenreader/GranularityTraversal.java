@@ -463,18 +463,18 @@ public final class GranularityTraversal {
    * without such a word, and the other granularities, are left to the framework, so its cursor
    * stays the only one.
    *
-   * @return {@code true} if the cursor moved over the word.
+   * @return the range the cursor moved over, or null if it was left to the framework.
    */
-  public boolean traverseWordInFrameworkText(
+  public int[] traverseWordInFrameworkText(
       AccessibilityNodeInfoCompat node, boolean forward, EventId eventId) {
     boolean editing = Role.getRole(node) == Role.ROLE_EDIT_TEXT && node.isFocused();
     if (!(editing || AccessibilityNodeInfoUtils.isNonEditableSelectableText(node))
         || !node.refresh()) {
-      return false;
+      return null;
     }
     CharSequence text = getIterableTextForAccessibility(node);
     if (TextUtils.isEmpty(text)) {
-      return false;
+      return null;
     }
     int current = forward ? node.getTextSelectionEnd() : node.getTextSelectionStart();
     if (current < 0) {
@@ -482,16 +482,16 @@ public final class GranularityTraversal {
       current = forward ? 0 : text.length();
     }
     if (current > text.length()) {
-      return false;
+      return null;
     }
     int[] range = wordInFrameworkText(text, current, forward);
     if (range == null) {
-      return false;
+      return null;
     }
     int cursor = forward ? range[1] : range[0];
     moveCursorInFrameworkText(
         node, editing, cursor, range, text, CursorGranularity.WORD.value, forward, eventId);
-    return true;
+    return range;
   }
 
   /**
@@ -537,18 +537,18 @@ public final class GranularityTraversal {
    * character through text SandFly moves through itself. A cluster that is one character to both,
    * such as an emoji, is left to the framework.
    *
-   * @return {@code true} if the cursor moved inside such a cluster.
+   * @return the range the cursor moved over, or null if it was left to the framework.
    */
-  public boolean traverseCharacterInFrameworkText(
+  public int[] traverseCharacterInFrameworkText(
       AccessibilityNodeInfoCompat node, boolean forward, EventId eventId) {
     boolean editing = Role.getRole(node) == Role.ROLE_EDIT_TEXT && node.isFocused();
     if (!(editing || AccessibilityNodeInfoUtils.isNonEditableSelectableText(node))
         || !node.refresh()) {
-      return false;
+      return null;
     }
     CharSequence text = getIterableTextForAccessibility(node);
     if (TextUtils.isEmpty(text)) {
-      return false;
+      return null;
     }
     int current = forward ? node.getTextSelectionEnd() : node.getTextSelectionStart();
     if (current < 0) {
@@ -556,16 +556,16 @@ public final class GranularityTraversal {
       current = forward ? 0 : text.length();
     }
     if (current > text.length()) {
-      return false;
+      return null;
     }
     int[] range = characterInsideCluster(text, current, forward);
     if (range == null) {
-      return false;
+      return null;
     }
     int cursor = forward ? range[1] : range[0];
     moveCursorInFrameworkText(
         node, editing, cursor, range, text, CursorGranularity.CHARACTER.value, forward, eventId);
-    return true;
+    return range;
   }
 
   /**

@@ -113,6 +113,26 @@ public final class FrameworkTextMoves {
   }
 
   /**
+   * Told that SandFly moved the cursor of {@code node} itself, over the range from {@code start} to
+   * {@code end} which it has already spoken, so that the app's own event for the move is not spoken
+   * again. Without it a word was said twice: once by SandFly, and once more from the app's event.
+   */
+  void onCursorMovedSpoken(
+      AccessibilityNodeInfoCompat node, boolean forward, int granularity, int start, int end) {
+    records.onSpoken(
+        node,
+        new Records.Pending<>(
+            node,
+            isEditing(node),
+            forward,
+            granularity,
+            start,
+            end,
+            forward ? end : start,
+            SystemClock.uptimeMillis()));
+  }
+
+  /**
    * The app's position in {@code node}, text other than an edit text, where its last move ended, or
    * -1 if that isn't known.
    */

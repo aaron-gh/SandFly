@@ -698,6 +698,8 @@ public class CursorGranularityManager {
 
     // increase coverage to check edge and play earcon.
     while ((currentNodeIndex >= -1) && (currentNodeIndex <= count)) {
+      // The range a move over text the app moves through went over, when SandFly made it.
+      int[] range = null;
       if (currentNodeIndex == -1 || currentNodeIndex == count) {
         if (isEditing || stopsAtEdge) {
           // REFERTO: For editbox, to reach this point, it could be the
@@ -754,15 +756,21 @@ public class CursorGranularityManager {
         return SUCCESS;
       } else if (requestedGranularity == CursorGranularity.WORD
           && !isSelectionModeActive()
-          && granularityTraversal.traverseWordInFrameworkText(currentNode, forward, eventId)) {
-        frameworkTextMoves.onCursorSet(currentNode);
+          && (range =
+                  granularityTraversal.traverseWordInFrameworkText(currentNode, forward, eventId))
+              != null) {
+        frameworkTextMoves.onCursorMovedSpoken(
+            currentNode, forward, CursorGranularity.WORD.value, range[0], range[1]);
         noteMove(requestedGranularity, forward, currentNode, count, "SandFly over a word", true);
         return SUCCESS;
       } else if (requestedGranularity == CursorGranularity.CHARACTER
           && !isSelectionModeActive()
-          && granularityTraversal.traverseCharacterInFrameworkText(
-              currentNode, forward, eventId)) {
-        frameworkTextMoves.onCursorSet(currentNode);
+          && (range =
+                  granularityTraversal.traverseCharacterInFrameworkText(
+                      currentNode, forward, eventId))
+              != null) {
+        frameworkTextMoves.onCursorMovedSpoken(
+            currentNode, forward, CursorGranularity.CHARACTER.value, range[0], range[1]);
         noteMove(
             requestedGranularity, forward, currentNode, count, "SandFly inside a letter", true);
         return SUCCESS;

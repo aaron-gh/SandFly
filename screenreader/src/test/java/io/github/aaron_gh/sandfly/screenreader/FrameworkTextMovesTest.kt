@@ -177,6 +177,15 @@ class FrameworkTextMovesTest {
   }
 
   @Test
+  fun aMoveSandFlyMadeItselfLeavesThePositionItMovedTo() {
+    // SandFly moved the cursor over the word and said it, so the app's event for the move is not
+    // said again, and the next word is worked out from the end of this one.
+    val node = textView("ഞാൻ അവിടെ")
+    moves.onCursorMovedSpoken(node, /* forward= */ true, MOVEMENT_GRANULARITY_WORD, 0, 3)
+    assertEquals(3, moves.position(node))
+  }
+
+  @Test
   fun aMoveNotSpokenFirstLeavesThePositionUnknownUntilItsEvent() {
     val node = clearedTextView("one two")
     moves.onCursorSet(node)

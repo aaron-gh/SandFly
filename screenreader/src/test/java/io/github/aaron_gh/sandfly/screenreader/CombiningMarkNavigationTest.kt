@@ -48,18 +48,54 @@ class CombiningMarkNavigationTest {
 
   @Test
   fun aMalayalamWordIsMovedOverBackwards() {
-    assertTrue(traversal().traverseWordInFrameworkText(editText("ഞാൻ ഇവിടെ ഉണ്ട്"), false, null))
+    assertNotNull(
+      traversal().traverseWordInFrameworkText(editText("ഞാൻ ഇവിടെ ഉണ്ട്"), false, null)
+    )
   }
 
   @Test
   fun aMalayalamWordIsMovedOverForwards() {
-    assertTrue(traversal().traverseWordInFrameworkText(editText("ഞാൻ ഇവിടെ ഉണ്ട്"), true, null))
+    assertNotNull(traversal().traverseWordInFrameworkText(editText("ഞാൻ ഇവിടെ ഉണ്ട്"), true, null))
   }
 
   @Test
   fun wordsThatEndInALetterOrDigitAreLeftToTheFramework() {
-    assertFalse(traversal().traverseWordInFrameworkText(editText("one two"), false, null))
-    assertFalse(traversal().traverseWordInFrameworkText(editText("one two"), true, null))
+    assertNull(traversal().traverseWordInFrameworkText(editText("one two"), false, null))
+    assertNull(traversal().traverseWordInFrameworkText(editText("one two"), true, null))
+  }
+
+  @Test
+  fun everyWordOfThreeSentencesIsMovedOverOnceGoingForward() {
+    val traversal = traversal()
+    val text =
+      "ഞാൻ അവിടെ പോയിരുന്നു. ഇത് മലയാളത്തിന്റെ ടൈപ്പിംഗ് ടെസ്റ്റിംഗിന്റെ ഭാഗമായി ചെയ്യുന്ന ഒരു എഴുത്താണ്. എന്തൊക്കെയുണ്ട് സുഹൃത്തുക്കളെ പുതിയ വിശേഷങ്ങൾ."
+    val expected =
+      listOf(
+        "ഞാൻ",
+        "അവിടെ",
+        "പോയിരുന്നു",
+        "ഇത്",
+        "മലയാളത്തിന്റെ",
+        "ടൈപ്പിംഗ്",
+        "ടെസ്റ്റിംഗിന്റെ",
+        "ഭാഗമായി",
+        "ചെയ്യുന്ന",
+        "ഒരു",
+        "എഴുത്താണ്",
+        "എന്തൊക്കെയുണ്ട്",
+        "സുഹൃത്തുക്കളെ",
+        "പുതിയ",
+        "വിശേഷങ്ങൾ",
+      )
+    val words = mutableListOf<String>()
+    var cursor = 0
+    while (true) {
+      val range = traversal.wordInFrameworkText(text, cursor, true) ?: break
+      words += text.substring(range[0], range[1])
+      cursor = range[1]
+    }
+    // Each word once, in order: nothing repeated and nothing skipped.
+    assertEquals(expected, words)
   }
 
   @Test
@@ -118,6 +154,6 @@ class CombiningMarkNavigationTest {
     val traversal = traversal()
     assertNull(traversal.characterInsideCluster("ab", 0, true))
     assertNull(traversal.characterInsideCluster("a\uD83D\uDE00b", 1, true))
-    assertFalse(traversal().traverseCharacterInFrameworkText(editText("ab"), true, null))
+    assertNull(traversal().traverseCharacterInFrameworkText(editText("ab"), true, null))
   }
 }
