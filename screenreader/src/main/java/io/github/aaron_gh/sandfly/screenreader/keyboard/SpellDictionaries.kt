@@ -63,12 +63,13 @@ object SpellDictionaries {
    * The context models, in the same bucket. A new version of a dictionary or model goes under a
    * new directory, so that files once published never change.
    */
-  private const val LANGUAGE_DATA = "https://data.sandfly.dev/context/1"
+  private const val LANGUAGE_DATA = "https://data.sandfly.dev/context"
 
   /** The context model of each language: its size and SHA-256, gzipped. */
   private val contextModels: Map<WordLanguage, Part> =
     CONTEXT_MODELS.associate { (code, size, sha256) ->
-      WordLanguage.fromCode(code)!! to Part("$LANGUAGE_DATA/$code.sfcm.gz", size, sha256)
+      val version = CONTEXT_MODEL_VERSIONS[code] ?: 1
+      WordLanguage.fromCode(code)!! to Part("$LANGUAGE_DATA/$version/$code.sfcm.gz", size, sha256)
     }
 
   private fun dictionary(
@@ -331,5 +332,11 @@ private val CONTEXT_MODELS: List<Triple<String, Long, String>> =
     Triple("tr", 1362399L, "66aac5789753bc310cda92afc34fe72f44e84c2b2856989b977a8f169ef1b676"),
     Triple("ru", 1371051L, "447caad670b6f1796bd57a20a9a1df778fee8a3e54232c92fdafa78d5d18bd13"),
     Triple("uk", 1077702L, "f6d6a4a1061598ac5517835e86d81f8cec46a0851396186e2752472c0913985c"),
-    Triple("ar", 2004441L, "31dd469e4f4a521d0f4e461f005c7cde3fb4c5d3fe6e3cd3d112373166d79297"),
+    Triple("ar", 1945021L, "e76743591006e25657e18d43f8f5fa82ac06a2f58629c00df0b66d3c80e7c4b2"),
   )
+
+/**
+ * The directory of each context model that isn't in context/1: a model built again for a changed
+ * word list goes under a new directory.
+ */
+private val CONTEXT_MODEL_VERSIONS: Map<String, Int> = mapOf("ar" to 2)
