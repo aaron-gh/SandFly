@@ -295,12 +295,13 @@ class CombiningMarkNavigationTest {
       traversal.traverseAtGranularity(
         node, AccessibilityNodeInfoCompat.MOVEMENT_GRANULARITY_WORD, /* forward= */ true, null)
     )
-    assertEquals(text.indexOf("അവിടെ"), traversal.getCursorPosition(node))
+    // The cursor is at the end of the word the move went over: ഞാൻ, then അവിടെ.
+    assertEquals("ഞാൻ".length, traversal.getCursorPosition(node))
     assertTrue(
       traversal.traverseAtGranularity(
         node, AccessibilityNodeInfoCompat.MOVEMENT_GRANULARITY_WORD, /* forward= */ true, null)
     )
-    assertEquals(text.length, traversal.getCursorPosition(node))
+    assertEquals("ഞാൻ അവിടെ".length, traversal.getCursorPosition(node))
   }
 
   @Test
