@@ -150,6 +150,10 @@ public class AccessibilityNodeFeedbackUtils {
     if (lynxCardLabel != null) {
       return lynxCardLabel;
     }
+    CharSequence dialpadDigit = DialpadKeys.label(node, globalVariables.getDialpadDigitsOnly());
+    if (dialpadDigit != null) {
+      return dialpadDigit;
+    }
     CharSequence contentAndSupplementalDescription =
         getNodeContentAndSupplementalDescription(node, context, globalVariables);
     if (!TextUtils.isEmpty(contentAndSupplementalDescription)) {

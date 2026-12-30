@@ -262,6 +262,7 @@
     <string name="pref_time_seconds_key">pref_time_seconds_key</string>
     <string name="pref_time_seconds_screen_on_key">pref_time_seconds_screen_on_key</string>
     <string name="pref_speak_element_ids_key">pref_element_ids_key</string>
+    <string name="pref_dialpad_digits_only_key" translatable="false">pref_dialpad_digits_only</string>
     <string name="pref_speak_notifications_key">pref_speak_notifications</string>
     <string name="pref_sandfly_wallpaper_key" translatable="false">pref_sandfly_wallpaper</string>
     <string name="pref_sandfly_wallpaper_image_key" translatable="false">pref_sandfly_wallpaper_image</string>
@@ -5374,6 +5375,7 @@
     <string name="pref_node_desc_order_default">pref_node_desc_order_value_state_name_role_pos</string>
     <string name="pref_time_feedback_format_default">pref_time_feedback_format_values_undefined</string>
     <bool name="pref_speak_element_ids_default">false</bool>
+    <bool name="pref_dialpad_digits_only_default">false</bool>
     <bool name="pref_speak_notifications_default">true</bool>
     <bool name="pref_diagnosis_mode_default">false</bool>
     <bool name="pref_tts_overlay_default">false</bool>

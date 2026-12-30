@@ -60,6 +60,10 @@
         android:key="@string/pref_speak_element_ids_key"
         android:summary="@string/summary_pref_speak_element_ids"
         android:title="@string/title_pref_speak_element_ids" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_dialpad_digits_only_default"
+        android:key="@string/pref_dialpad_digits_only_key"
+        android:title="@string/title_pref_dialpad_digits_only" />
   </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
       android:key="pref_verbosity_category_text"
