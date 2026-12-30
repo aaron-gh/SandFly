@@ -395,6 +395,29 @@ object EventSounds {
   }
 
   /**
+   * The name of SandFly's own sound for the typing sound [id], which Typing sounds plays where the
+   * sound theme gives [id] no sound: the braille keyboard's typing sounds. Null for sounds other
+   * than one character typed or deleted.
+   */
+  @JvmStatic
+  fun keyboardTypingSoundName(id: Int): String? =
+    when (id) {
+      R.id.typed_character,
+      R.id.typed_capital,
+      R.id.typed_password -> "braille_keyboard_character"
+      R.id.typed_space -> "braille_keyboard_space"
+      R.id.typed_new_line -> "braille_keyboard_new_line"
+      R.id.typed_delete -> "braille_keyboard_delete"
+      else -> null
+    }
+
+  /** Plays SandFly's own sound [resId], such as a typing sound, without a vibration. */
+  @JvmStatic
+  fun playOwn(resId: Int) {
+    if (resId != 0) player?.play(resId)
+  }
+
+  /**
    * Whether the text change [event] of a password field is one character typed whose sound plays,
    * so that the sound is heard in place of "bullet". [addedText] is the text the change added,
    * which must be password dots only, not a character the field shows. Not with the braille

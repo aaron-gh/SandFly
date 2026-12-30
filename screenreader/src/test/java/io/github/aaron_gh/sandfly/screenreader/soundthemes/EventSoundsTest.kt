@@ -25,6 +25,7 @@ import android.text.style.StyleSpan
 import android.view.accessibility.AccessibilityEvent
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.individualfeedback.IndividualFeedbackSettings
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.input.CursorGranularity
 import io.github.aaron_gh.sandfly.utils.output.OutputMute
 import java.io.File
@@ -371,6 +372,76 @@ class EventSoundsTest {
       )
     }
 
+  private fun keyboardSoundsMonitor(keyboardShown: Boolean = true): EventSoundsMonitor {
+    // No edit of SandFly's own left from another test.
+    EventSounds.takeEdit(Long.MAX_VALUE)
+    EventSounds.setPlayer { played += it }
+    return EventSoundsMonitor(
+      context,
+      { null },
+      { null },
+      keyboardShown = { keyboardShown },
+      ownSound = { name -> OWN_SOUNDS.getValue(name) },
+    )
+  }
+
+  private fun setKeyboardTypingSounds(on: Boolean) {
+    SharedPreferencesUtils.getSharedPreferences(context)
+      .edit()
+      .putBoolean(context.getString(R.string.pref_keyboard_typing_sounds_key), on)
+      .commit()
+  }
+
+  private fun textChanged(before: String, after: String, from: Int, removed: Int, added: Int) =
+    AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED).apply {
+      fromIndex = from
+      removedCount = removed
+      addedCount = added
+      beforeText = before
+      text.add(after)
+    }
+
+  @Test
+  fun keyboardTypingSounds_playTheBrailleKeyboardSoundForEachKey() {
+    setKeyboardTypingSounds(true)
+    val monitor = keyboardSoundsMonitor()
+    monitor.onAccessibilityEvent(textChanged("", "a", 0, 0, 1), null)
+    monitor.onAccessibilityEvent(textChanged("a", "aB", 1, 0, 1), null)
+    monitor.onAccessibilityEvent(textChanged("aB", "aB ", 2, 0, 1), null)
+    monitor.onAccessibilityEvent(textChanged("aB ", "aB \n", 3, 0, 1), null)
+    monitor.onAccessibilityEvent(textChanged("aB \n", "aB ", 3, 1, 0), null)
+    assertEquals(listOf(CHARACTER, CHARACTER, SPACE, NEW_LINE, DELETE), played)
+  }
+
+  @Test
+  fun keyboardTypingSounds_noSoundForWordsOrTextDeletedOrWithoutTheSwitch() {
+    val monitor = keyboardSoundsMonitor()
+    monitor.onAccessibilityEvent(textChanged("", "a", 0, 0, 1), null)
+    setKeyboardTypingSounds(true)
+    // A word pasted or replaced, and text deleted at once.
+    monitor.onAccessibilityEvent(textChanged("", "hello", 0, 0, 5), null)
+    monitor.onAccessibilityEvent(textChanged("hello", "", 0, 5, 0), null)
+    assertEquals(emptyList<Int>(), played)
+  }
+
+  @Test
+  fun keyboardTypingSounds_onlyWhileAnOnScreenKeyboardShows() {
+    setKeyboardTypingSounds(true)
+    keyboardSoundsMonitor(keyboardShown = false)
+      .onAccessibilityEvent(textChanged("", "a", 0, 0, 1), null)
+    assertEquals(emptyList<Int>(), played)
+  }
+
+  @Test
+  fun keyboardTypingSounds_theThemeSoundPlaysInstead() {
+    setKeyboardTypingSounds(true)
+    EventSounds.update(mapOf("typed_space" to "/sounds/space.wav"), soundFeedbackOn = true)
+    val monitor = keyboardSoundsMonitor()
+    monitor.onAccessibilityEvent(textChanged("a", "a ", 1, 0, 1), null)
+    monitor.onAccessibilityEvent(textChanged("a ", "a b", 2, 0, 1), null)
+    assertEquals(listOf(R.id.typed_space, CHARACTER), played)
+  }
+
   private fun passwordEvent(
     addedCount: Int,
     removedCount: Int = 0,
@@ -387,4 +458,18 @@ class EventSoundsTest {
 
   private fun typed(before: String, after: String, from: Int, removed: Int, added: Int): Int =
     EventSounds.typingSound(before, after, from, removed, added, password = false)
+
+  private companion object {
+    const val CHARACTER = 101
+    const val SPACE = 102
+    const val NEW_LINE = 103
+    const val DELETE = 104
+    val OWN_SOUNDS =
+      mapOf(
+        "braille_keyboard_character" to CHARACTER,
+        "braille_keyboard_space" to SPACE,
+        "braille_keyboard_new_line" to NEW_LINE,
+        "braille_keyboard_delete" to DELETE,
+      )
+  }
 }
