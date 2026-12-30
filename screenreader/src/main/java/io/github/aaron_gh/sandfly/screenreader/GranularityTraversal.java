@@ -158,7 +158,10 @@ public final class GranularityTraversal {
     if (editing || AccessibilityNodeInfoUtils.isNonEditableSelectableText(node)) {
       return false;
     }
-    return hasWordTheAppCannotReach(getIterableTextForAccessibility(node));
+    // The node's own text, which is what the app's word rule is applied to, rather than the text
+    // read out for it, which a node the app moves through need not give.
+    CharSequence text = AccessibilityNodeInfoUtils.getText(node);
+    return !TextUtils.isEmpty(text) && hasWordTheAppCannotReach(text);
   }
 
   /**
