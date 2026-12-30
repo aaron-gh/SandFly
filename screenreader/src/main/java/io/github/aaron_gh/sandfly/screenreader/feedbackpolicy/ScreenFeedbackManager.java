@@ -160,17 +160,17 @@ public class ScreenFeedbackManager
 
   /**
    * Sets Announce keyboard shown or hidden, a {@link SoundOrSpeech} value. Speech reports an
-   * on-screen keyboard being shown or hidden with {@link SoundOrSpeech#SPEECH}, and with {@link
-   * SoundOrSpeech#SOUND} when the sound doesn't play.
+   * on-screen keyboard being shown or hidden with {@link SoundOrSpeech#SPEECH} and {@link
+   * SoundOrSpeech#SOUND_AND_SPEECH}, and with {@link SoundOrSpeech#SOUND} when the sound doesn't
+   * play.
    */
   public static void setKeyboardShownOrHidden(String mode) {
     keyboardShownOrHidden = mode;
   }
 
   private static boolean keyboardShownOrHiddenSpoken(boolean shown) {
-    return SoundOrSpeech.withFallback(
-            keyboardShownOrHidden, shown ? R.raw.keyboard_opened : R.raw.keyboard_closed)
-        .equals(SoundOrSpeech.SPEECH);
+    return SoundOrSpeech.modeSpeaks(
+        keyboardShownOrHidden, shown ? R.raw.keyboard_opened : R.raw.keyboard_closed);
   }
 
   private static volatile boolean keyboardShownInterrupts;

@@ -47,9 +47,78 @@ class SoundOrSpeechTest {
   @Test
   fun offStaysOffWhenTheSoundDoesNotPlay() {
     SoundOrSpeech.setPlayable { false }
-    assertEquals(SoundOrSpeech.OFF, SoundOrSpeech.withFallback(SoundOrSpeech.OFF, 1))
-    assertEquals(SoundOrSpeech.SPEECH, SoundOrSpeech.withFallback(SoundOrSpeech.SPEECH, 1))
-    assertEquals(SoundOrSpeech.SPEECH, SoundOrSpeech.withFallback(SoundOrSpeech.SOUND, 1))
+    assertFalse(SoundOrSpeech.modeSpeaks(SoundOrSpeech.OFF, 1))
+    assertFalse(SoundOrSpeech.modePlaysSound(SoundOrSpeech.OFF))
+    assertTrue(SoundOrSpeech.modeSpeaks(SoundOrSpeech.SPEECH, 1))
+    assertFalse(SoundOrSpeech.modePlaysSound(SoundOrSpeech.SPEECH))
+    assertTrue(SoundOrSpeech.modeSpeaks(SoundOrSpeech.SOUND, 1))
+  }
+
+  @Test
+  fun soundAndSpeechPlaysTheSoundAndSpeaks() {
+    val prefs = FakeSharedPreferences()
+    val all = SoundOrSpeech.ALL + SoundOrSpeech.CHARGING + SoundOrSpeech.DRAG_AND_DROP
+    for (setting in all) {
+      prefs.edit().putString(setting.key, SoundOrSpeech.SOUND_AND_SPEECH).apply()
+      assertEquals(setting.key, SoundOrSpeech.SOUND_AND_SPEECH, setting.read(prefs))
+      assertTrue(setting.key, setting.playsSound(prefs))
+      assertTrue(setting.key, setting.speaks(prefs, 1))
+    }
+    // Also when the sound doesn't play; the sound is still requested, for its vibration.
+    SoundOrSpeech.setPlayable { false }
+    assertTrue(SoundOrSpeech.SCREEN_OFF.playsSound(prefs))
+    assertTrue(SoundOrSpeech.SCREEN_OFF.speaks(prefs, 1))
+  }
+
+  @Test
+  fun playSoundSpeaksOnlyWhenTheSoundDoesNotPlay() {
+    val prefs = FakeSharedPreferences()
+    prefs.edit().putString(SoundOrSpeech.UNLOCKED.key, SoundOrSpeech.SOUND).apply()
+    assertTrue(SoundOrSpeech.UNLOCKED.playsSound(prefs))
+    assertFalse(SoundOrSpeech.UNLOCKED.speaks(prefs, 1))
+    SoundOrSpeech.setPlayable { false }
+    assertTrue(SoundOrSpeech.UNLOCKED.speaks(prefs, 1))
+  }
+
+  @Test
+  fun theListValuesAreTheConstants() {
+    // Unit tests run in the module directory.
+    val arrays =
+      DocumentBuilderFactory.newInstance()
+        .newDocumentBuilder()
+        .parse(File("src/main/res/values/donottranslate.xml"))
+        .getElementsByTagName("string-array")
+    val values = mutableListOf<String>()
+    val entries = mutableListOf<String>()
+    for (i in 0 until arrays.length) {
+      val array = arrays.item(i) as Element
+      val target =
+        when (array.getAttribute("name")) {
+          "pref_sound_or_speech_values" -> values
+          "pref_sound_or_speech_entries" -> entries
+          else -> continue
+        }
+      val items = array.getElementsByTagName("item")
+      for (j in 0 until items.length) target += items.item(j).textContent.trim()
+    }
+    assertEquals(
+      listOf(
+        SoundOrSpeech.SOUND,
+        SoundOrSpeech.SPEECH,
+        SoundOrSpeech.SOUND_AND_SPEECH,
+        SoundOrSpeech.OFF,
+      ),
+      values,
+    )
+    assertEquals(
+      listOf(
+        "@string/value_sound_or_speech_sound",
+        "@string/value_sound_or_speech_speech",
+        "@string/value_sound_or_speech_sound_and_speech",
+        "@string/value_sound_or_speech_off",
+      ),
+      entries,
+    )
   }
 
   @Test

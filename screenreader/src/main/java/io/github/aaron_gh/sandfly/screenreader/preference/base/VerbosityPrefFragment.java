@@ -232,12 +232,16 @@ public class VerbosityPrefFragment extends SandFlyBaseFragment {
     if (!(announcement instanceof ListPreference list) || interrupts == null) {
       return;
     }
-    interrupts.setEnabled(SoundOrSpeech.SPEECH.equals(list.getValue()));
+    interrupts.setEnabled(speaksKeyboardShownOrHidden(list.getValue()));
     announcement.setOnPreferenceChangeListener(
         (preference, newValue) -> {
-          interrupts.setEnabled(SoundOrSpeech.SPEECH.equals(newValue));
+          interrupts.setEnabled(speaksKeyboardShownOrHidden(newValue));
           return true;
         });
+  }
+
+  private static boolean speaksKeyboardShownOrHidden(@Nullable Object value) {
+    return SoundOrSpeech.SPEECH.equals(value) || SoundOrSpeech.SOUND_AND_SPEECH.equals(value);
   }
 
   /**

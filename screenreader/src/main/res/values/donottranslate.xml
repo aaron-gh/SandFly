@@ -6985,11 +6985,13 @@
     <string-array name="pref_sound_or_speech_entries" translatable="false">
         <item>@string/value_sound_or_speech_sound</item>
         <item>@string/value_sound_or_speech_speech</item>
+        <item>@string/value_sound_or_speech_sound_and_speech</item>
         <item>@string/value_sound_or_speech_off</item>
     </string-array>
     <string-array name="pref_sound_or_speech_values" translatable="false">
         <item>sound</item>
         <item>speech</item>
+        <item>sound_and_speech</item>
         <item>off</item>
     </string-array>
 

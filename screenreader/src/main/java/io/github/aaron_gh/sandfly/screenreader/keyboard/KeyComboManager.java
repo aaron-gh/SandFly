@@ -2058,20 +2058,16 @@ public class KeyComboManager
 
   /**
    * The feedback of browse mode turning on or off, by Announce browse mode on or off: its sound,
-   * {@code announcement} or nothing. The announcement is also spoken when the sound doesn't play.
+   * {@code announcement}, both or nothing. The announcement is also spoken when the sound doesn't
+   * play.
    */
   static Feedback.Part.Builder browseModeFeedback(
       Context context, int soundResId, CharSequence announcement, SpeakOptions speakOptions) {
-    Feedback.Part.Builder feedback = Feedback.part();
-    String mode =
-        SoundOrSpeech.BROWSE_MODE.read(SharedPreferencesUtils.getSharedPreferences(context));
-    if (mode.equals(SoundOrSpeech.SOUND)) {
-      feedback.sound(soundResId);
-    }
-    if (SoundOrSpeech.withFallback(mode, soundResId).equals(SoundOrSpeech.SPEECH)) {
-      feedback.speech(announcement, speakOptions);
-    }
-    return feedback;
+    return SoundOrSpeech.feedback(
+        SoundOrSpeech.BROWSE_MODE.read(SharedPreferencesUtils.getSharedPreferences(context)),
+        soundResId,
+        announcement,
+        speakOptions);
   }
 
   /**

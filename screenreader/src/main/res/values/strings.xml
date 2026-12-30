@@ -2434,6 +2434,8 @@
     <string name="value_sound_or_speech_speech">Speak</string>
     <!-- Announcement lists, such as Announce full charge: neither the sound nor the speech. [CHAR_LIMIT=NONE] -->
     <string name="value_sound_or_speech_off">Off</string>
+    <!-- Announcement lists, such as Announce full charge: the announcement's sound plays and the announcement is spoken. [CHAR_LIMIT=NONE] -->
+    <string name="value_sound_or_speech_sound_and_speech" tools:ignore="MissingTranslation">Play sound and speak</string>
     <!--
       Source: Preference for whether to provide sound feedback in response to system events.
       Description: The user can check or not check this. [CHAR LIMIT=25]
