@@ -2119,6 +2119,10 @@ local sf = {
   clipboard = {
     get = function() return call('clipboard.get') end,
     set = function(text) send('clipboard.set', { text = tostring(text) }) end,
+    save = function() return call('clipboard.save') end,
+    restore = function(saved)
+      return call('clipboard.restore', saved ~= nil and { saved = saved } or nil)
+    end,
   },
   system = system,
   ui = ui,

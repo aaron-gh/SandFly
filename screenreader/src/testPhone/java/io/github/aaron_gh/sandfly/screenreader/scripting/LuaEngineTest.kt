@@ -177,6 +177,29 @@ class LuaEngineTest {
   }
 
   @Test
+  fun aSavedClipboardGoesBackAsItWasGiven() {
+    host.answers["clipboard.save"] = { """{"text":"answer","html":"<b>answer</b>"}""" }
+    host.answers["clipboard.restore"] = { "true" }
+    run("sf.speak(tostring(sf.clipboard.restore(sf.clipboard.save())))")
+    val restore = host.calls.single { it.first == "clipboard.restore" }.second!!
+    val saved = restore.getJSONObject("saved")
+    assertEquals("answer", saved.getString("text"))
+    assertEquals("<b>answer</b>", saved.getString("html"))
+    assertEquals(listOf("true"), host.spoken())
+  }
+
+  @Test
+  fun aClipboardThatCouldNotBeSavedIsNotPutBack() {
+    host.answers["clipboard.restore"] = { "false" }
+    run("sf.speak(tostring(sf.clipboard.restore(sf.clipboard.save())))")
+    assertEquals(1, host.calls.count { it.first == "clipboard.save" })
+    // nil goes to SandFly as no saved clipboard at all, which it leaves as it is.
+    val restore = host.calls.single { it.first == "clipboard.restore" }.second
+    assertTrue(restore == null || !restore.has("saved"))
+    assertEquals(listOf("false"), host.spoken())
+  }
+
+  @Test
   fun mathAndScienceGoThroughTheHost() {
     host.answers["math.parse"] = { args ->
       """{"latex":"x^2","speech":"x squared","nemeth":"\u282d\u2818\u2806","ueb":"","text":"x\u00b2"}"""
