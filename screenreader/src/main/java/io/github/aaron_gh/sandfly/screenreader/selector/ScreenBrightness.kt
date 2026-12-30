@@ -21,6 +21,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
+import io.github.aaron_gh.sandfly.screenreader.actor.BrightnessWhileOff
 import io.github.aaron_gh.sandfly.screenreader.quicksettings.BrightnessCurve
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import kotlin.math.abs
@@ -69,12 +70,18 @@ internal object ScreenBrightness {
    */
   @JvmStatic
   fun adjust(context: Context, increase: Boolean): Boolean {
-    val newSetting = nextSetting(getSetting(context), increase, deviceCurve) ?: return false
-    return Settings.System.putInt(
-      context.contentResolver,
-      Settings.System.SCREEN_BRIGHTNESS,
-      newSetting,
-    )
+    val oldSetting = getSetting(context)
+    val newSetting = nextSetting(oldSetting, increase, deviceCurve) ?: return false
+    if (!Settings.System.putInt(
+        context.contentResolver,
+        Settings.System.SCREEN_BRIGHTNESS,
+        newSetting,
+      )
+    ) {
+      return false
+    }
+    BrightnessWhileOff.onChangedBySandFly(context, oldSetting, newSetting)
+    return true
   }
 
   /**

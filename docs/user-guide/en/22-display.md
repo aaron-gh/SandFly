@@ -1,6 +1,6 @@
 ## Display, overview and quick settings {#display}
 
-**Display** in SandFly settings sets the focus indicator, screen animations and the SandFly wallpaper. This chapter also covers hiding the screen, the screen brightness, the SandFly overview of recent apps (**Overview**), split screen, and the SandFly quick settings panel (**Quick settings**).
+**Display** in SandFly settings sets the focus indicator, screen animations, the screen brightness while SandFly is off and the SandFly wallpaper. This chapter also covers hiding the screen, the screen brightness, the SandFly overview of recent apps (**Overview**), split screen, and the SandFly quick settings panel (**Quick settings**).
 
 ### Change the focus indicator {#display-focus-indicator}
 
@@ -55,6 +55,8 @@ The **Brightness** reading control changes the system screen brightness, even wh
 2. Swipe up to make the screen brighter, or swipe down to make it dimmer.
 
 Each step changes the brightness by 10 percent of the system brightness slider, and SandFly says the new level, such as "Brightness 40 percent." SandFly needs the **Modify system settings** permission to change the brightness, and opens the Android screen to allow it the first time. While adaptive brightness is on, SandFly says "Turn off adaptive brightness to change brightness."
+
+When the brightness is below 10 percent, SandFly raises it as you turn SandFly off or pause it, so that the screen can be seen, and sets it back when SandFly runs again. The raised level is the level the screen had before the **Brightness** reading control or the brightness slider of the SandFly quick settings last lowered it, or else half of the system brightness slider. If you change the brightness while SandFly is off, SandFly leaves your level. To keep the brightness as it is, turn off **Display** > **Raise brightness while SandFly is off or paused**. It is on by default. Nothing changes while adaptive brightness is on, or without the **Modify system settings** permission.
 
 ### Use SandFly as the wallpaper {#display-wallpaper}
 

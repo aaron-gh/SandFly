@@ -271,6 +271,7 @@
     <string name="pref_echo_recognized_text_speech_key">pref_echo_recognized_text_speech_key</string>
     <string name="pref_tree_debug_key">pref_tree_debug</string>
     <string name="pref_reduce_window_delay_key">pref_reduce_window_delay_key</string>
+    <string name="pref_raise_brightness_while_off_key" translatable="false">pref_raise_brightness_while_off_key</string>
     <string name="pref_scripts_key" translatable="false">pref_scripts_key</string>
     <string name="pref_auto_enter_table_navigation_key">pref_auto_enter_table_navigation_key</string>
     <string name="pref_tree_debug_reflect_key">pref_tree_debug_reflect</string>
@@ -5384,6 +5385,7 @@
     <bool name="pref_android_gesture_navigation_default">false</bool>
     <bool name="pref_echo_recognized_text_default">false</bool>
     <bool name="pref_reduce_window_delay_default">true</bool>
+    <bool name="pref_raise_brightness_while_off_default">true</bool>
     <bool name="pref_wrap_around_default">true</bool>
     <bool name="pref_stop_before_wrap_default">true</bool>
     <bool name="pref_fix_stuck_touch_exploration_default">true</bool>
