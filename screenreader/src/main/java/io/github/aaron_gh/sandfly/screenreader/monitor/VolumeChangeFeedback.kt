@@ -32,6 +32,7 @@ import io.github.aaron_gh.sandfly.screenreader.pause.PauseController
 import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemeManifest
 import io.github.aaron_gh.sandfly.utils.FeatureSupport
 import io.github.aaron_gh.sandfly.utils.monitor.OwnPlayback
+import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
 import io.github.aaron_gh.sandfly.utils.output.FeedbackController
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
@@ -62,6 +63,7 @@ class VolumeChangeFeedback(private val context: Context) {
   private var speaksVolume = false
   private var toneDuringMedia = true
   private var speechDuringMedia = true
+  private var speechWhenLocked = true
 
   /** Whether the announcement of the new volume stops the speech already playing. */
   var interruptsSpeech = true
@@ -95,6 +97,11 @@ class VolumeChangeFeedback(private val context: Context) {
       !prefs.getBoolean(
         context.getString(R.string.pref_volume_change_speech_during_media_key),
         context.resources.getBoolean(R.bool.pref_volume_change_speech_during_media_default),
+      )
+    speechWhenLocked =
+      prefs.getBoolean(
+        context.getString(R.string.pref_volume_change_speech_locked_key),
+        context.resources.getBoolean(R.bool.pref_volume_change_speech_locked_default),
       )
     interruptsSpeech =
       prefs.getBoolean(
@@ -153,7 +160,8 @@ class VolumeChangeFeedback(private val context: Context) {
    * neither a phone call, [phoneCallActive], nor an app call is going on. Returns whether this
    * change is to be announced. Media playback silences the tone or the announcement when the user
    * has chosen so, and Change speech volume silently while speaking the announcement of a speech
-   * volume change made with the volume keys while SandFly speaks.
+   * volume change made with the volume keys while SandFly speaks. With Speak volume changes while
+   * the screen is locked off, changes while the lock screen shows aren't announced.
    */
   fun onVolumeChanged(stream: Int, value: Int, prevValue: Int, phoneCallActive: Boolean): Boolean {
     if (!playsTone && !speaksVolume) {
@@ -174,7 +182,8 @@ class VolumeChangeFeedback(private val context: Context) {
     return speaksVolume &&
       (speechDuringMedia || !media) &&
       (kind == VolumeChangeFilter.Kind.STEP || kind == VolumeChangeFilter.Kind.REPEAT) &&
-      !silentSpeechVolume.isSilent(stream, speechVolumeStream(), SystemClock.uptimeMillis())
+      !silentSpeechVolume.isSilent(stream, speechVolumeStream(), SystemClock.uptimeMillis()) &&
+      (speechWhenLocked || !ScreenMonitor.isDeviceLocked(context))
   }
 
   private fun speechVolumeStream(): Int =

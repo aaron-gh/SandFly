@@ -51,6 +51,10 @@
       android:key="@string/pref_volume_change_speech_during_media_key"
       android:title="@string/title_pref_volume_change_speech_during_media" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+      android:defaultValue="@bool/pref_volume_change_speech_locked_default"
+      android:key="@string/pref_volume_change_speech_locked_key"
+      android:title="@string/title_pref_volume_change_speech_locked" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
       android:defaultValue="@bool/pref_volume_change_interrupts_speech_default"
       android:key="@string/pref_volume_change_interrupts_speech_key"
       android:title="@string/title_pref_volume_change_interrupts_speech" />
