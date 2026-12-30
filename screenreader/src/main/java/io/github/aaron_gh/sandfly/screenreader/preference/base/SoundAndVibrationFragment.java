@@ -46,6 +46,7 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake;
 import io.github.aaron_gh.sandfly.utils.output.CapturePolicy;
 import io.github.aaron_gh.sandfly.utils.output.HapticPatternParser;
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -327,6 +328,28 @@ public class SoundAndVibrationFragment extends SandFlyBaseFragment {
     }
     setUpVibrationType(vibrator);
     updateKeepAwakeNoisePreference();
+    setUpAudioDuckingLevel();
+  }
+
+  /** Names the Audio ducking level choices: System default, then the media volume kept. */
+  private void setUpAudioDuckingLevel() {
+    if (!(findPreference(getString(R.string.pref_audio_ducking_level_key))
+        instanceof ListPreference level)) {
+      return;
+    }
+    CharSequence[] values = level.getEntryValues();
+    CharSequence[] entries = new CharSequence[values.length];
+    NumberFormat percent = NumberFormat.getPercentInstance();
+    for (int i = 0; i < values.length; i++) {
+      String value = values[i].toString();
+      entries[i] =
+          value.equals(getString(R.string.pref_audio_ducking_level_default))
+              ? getString(R.string.value_audio_output_device_default)
+              : getString(
+                  R.string.value_audio_ducking_level_media_volume,
+                  percent.format(Integer.parseInt(value) / 100.0));
+    }
+    level.setEntries(entries);
   }
 
   /** Shows Keep-awake noise level only while Keep Bluetooth devices awake isn't off. */

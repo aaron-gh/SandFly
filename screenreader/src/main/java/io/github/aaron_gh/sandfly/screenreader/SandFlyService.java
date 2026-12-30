@@ -445,6 +445,7 @@ import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech;
 import io.github.aaron_gh.sandfly.utils.output.FeedbackController;
+import io.github.aaron_gh.sandfly.utils.output.MediaVolumeDucking;
 import io.github.aaron_gh.sandfly.utils.output.FeedbackProcessingUtils;
 import io.github.aaron_gh.sandfly.utils.output.LowLatencyAudio;
 import io.github.aaron_gh.sandfly.utils.output.NumberSpeech;
@@ -4028,6 +4029,14 @@ public class SandFlyService extends AccessibilityServiceCompat
     volumeMonitor = new VolumeMonitor(pipeline.getFeedbackReturner(), this, callStateMonitor);
     volumeChangeFeedback = new VolumeChangeFeedback(this);
     volumeMonitor.setVolumeChangeFeedback(volumeChangeFeedback);
+    // Audio ducking level lowers and sets back the media volume, which gets no announcement.
+    speechController.setBeforeMediaVolumeChange(
+        volume -> {
+          if (volumeMonitor != null) {
+            volumeMonitor.ignoreSelfAdjustment(AudioManager.STREAM_MUSIC, volume);
+          }
+        });
+    speechController.restoreLoweredMediaVolume();
     selectorController =
         new SelectorController(
             this,
@@ -6133,6 +6142,11 @@ public class SandFlyService extends AccessibilityServiceCompat
     boolean useAudioFocus =
         getBooleanPref(R.string.pref_use_audio_focus_key, R.bool.pref_use_audio_focus_default);
     pipeline.setUseAudioFocus(useAudioFocus);
+    if (speechController != null) {
+      speechController.setAudioDuckingPercent(
+          MediaVolumeDucking.percentOf(
+              prefs.getString(getString(R.string.pref_audio_ducking_level_key), null)));
+    }
 
     pipeline.setSpeechVolume(userSpeechVolume());
 

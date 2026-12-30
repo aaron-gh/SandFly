@@ -148,6 +148,22 @@
     <string name="pref_talkback_prefer_locale_key">pref_talkback_prefer_locale</string>
     <string name="pref_soundback_key">pref_soundback</string>
     <string name="pref_use_audio_focus_key">pref_use_audio_focus</string>
+    <string name="pref_audio_ducking_level_key" translatable="false">pref_audio_ducking_level</string>
+    <string name="pref_audio_ducking_level_default" translatable="false">system</string>
+    <!-- Audio ducking level: System default, then the percentage of the media volume kept while SandFly speaks. -->
+    <string-array name="pref_audio_ducking_level_values" translatable="false">
+        <item>system</item>
+        <item>90</item>
+        <item>80</item>
+        <item>70</item>
+        <item>60</item>
+        <item>50</item>
+        <item>40</item>
+        <item>30</item>
+        <item>20</item>
+        <item>10</item>
+        <item>5</item>
+    </string-array>
     <string name="pref_category_developer_key">pref_category_developer</string>
     <string name="pref_soundback_volume_key">pref_soundback_volume</string>
     <string name="pref_soundback_volume_seekbar_key_int" translatable="false">pref_soundback_volume_seekbar_int</string>

@@ -267,6 +267,7 @@ Control sounds play from the position of the control on the screen: from the lef
 - **Reset accessibility audio after calls**: see [](#sound-calls).
 - **SandFly audio channel**: the volume that speech and sounds play at. See [](#sound-speech-volume).
 - **Audio ducking**: see [](#sound-ducking).
+- **Audio ducking level**: see [](#sound-ducking).
 - **Keep Bluetooth devices awake** and **Keep-awake noise level**: see [](#sound-bluetooth-keep-awake).
 - **Low-latency audio**: see [](#sound-low-latency).
 
@@ -318,6 +319,13 @@ The **Speech on earpiece** command, in the **Speech** category of commands, swit
 ### Lower other audio while SandFly speaks {#sound-ducking}
 
 **Audio output** > **Audio ducking** lowers the volume of other audio, such as music, while SandFly speaks. It's on by default. The **Audio ducking** reading control and the **Audio ducking** command, in the **Speech** group of commands, turn it on and off.
+
+**Audio output** > **Audio ducking level** sets how far other audio is lowered:
+
+- **System default**, the default: Android lowers other audio by its own fixed amount. Some apps pause instead.
+- **Media volume 90%** to **Media volume 5%**: while media plays and SandFly speaks, SandFly lowers the media volume to that percentage of its volume, and sets it back 0.5 seconds after speech ends. The media volume stays at least one step. If you or an app change the media volume while it is lowered, the new volume stays. If SandFly stops while the volume is lowered, it sets the volume back the next time it starts, unless the volume changed. While **SandFly audio channel** is **Media volume**, Android's ducking is used instead, because lowering the media volume would lower speech too. See [](#sound-speech-volume).
+
+To keep other audio at its volume, turn off **Audio ducking**.
 
 Other audio keeps its volume while SandFly speech plays on another output, such as speech on the phone speaker while music plays on a Bluetooth speaker. See [](#sound-output-device) and [](#sound-speaker-devices).
 
