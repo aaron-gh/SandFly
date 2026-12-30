@@ -894,15 +894,20 @@ public class GestureController {
       AccessibilityShortcutActions.run(
           service,
           action,
-          ran -> {
-            if (!ran) {
-              if (AccessibilityShortcutActions.needsShizuku(service, action)) {
-                pipeline.returnFeedback(
-                    EVENT_ID_UNTRACKED,
-                    Feedback.requestedSpeech(
+          result -> {
+            if (result != AccessibilityShortcutActions.Result.RAN) {
+              @Nullable String why =
+                  switch (result) {
+                    case NEEDS_SHIZUKU ->
                         service.getString(
                             R.string.accessibility_shortcut_needs_shizuku,
-                            AccessibilityShortcutActions.label(service, action))));
+                            AccessibilityShortcutActions.label(service, action));
+                    case SHIZUKU_SERVICE_NOT_STARTED ->
+                        service.getString(R.string.shizuku_service_not_started);
+                    default -> null;
+                  };
+              if (why != null) {
+                pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.requestedSpeech(why));
               }
               pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.complete));
             }
