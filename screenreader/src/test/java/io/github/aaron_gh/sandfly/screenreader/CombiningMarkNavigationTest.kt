@@ -22,7 +22,6 @@ import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticL
 import io.github.aaron_gh.sandfly.utils.Performance
 import io.github.aaron_gh.sandfly.utils.output.CopySelection
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -176,32 +175,6 @@ class CombiningMarkNavigationTest {
   }
 
   @Test
-  fun theSelectionKeepsGrowingAcrossAWordBoundary() {
-    val text = "ഞാൻ അവിടെ"
-    val node = editText(text, selection = 0)
-    val selections = mutableListOf<Pair<Int, Int>>()
-    val traversal = copyingTraversal(node, selections)
-    var cursor = 0
-    while (true) {
-      node.setTextSelection(0, cursor)
-      val range =
-        traversal.traverseCharacterInFrameworkText(
-          node,
-          true,
-          /* selectionMode= */ true,
-          null,
-        ) ?: break
-      cursor = range[1]
-    }
-    // The selection keeps its start and its end grows at every stop, across the space between the
-    // two words, so it grows rather than being cleared at the word boundary.
-    assertTrue(selections.isNotEmpty())
-    assertTrue(selections.all { (start, _) -> start == 0 })
-    assertTrue(selections.zipWithNext().all { (first, second) -> second.second > first.second })
-    assertEquals(text.length, selections.last().second)
-  }
-
-  @Test
   fun goingBackOneWordShrinksTheSelectionByOneWord() {
     val text = "ഞാൻ അവിടെ പോയിരുന്നു ഇത് ഒരു"
     val node = editText(text, selection = 0)
@@ -225,26 +198,6 @@ class CombiningMarkNavigationTest {
   }
 
   @Test
-  fun goingBackOneCharacterShrinksTheSelectionByOneCharacter() {
-    val text = "ഞാൻ അവിടെ"
-    val node = editText(text, selection = 0)
-    val selections = mutableListOf<Pair<Int, Int>>()
-    val traversal = copyingTraversal(node, selections)
-    var end = 0
-    repeat(4) {
-      node.setTextSelection(0, end)
-      end = traversal.traverseCharacterInFrameworkText(node, true, true, null)!![1]
-    }
-    val beforeTheLast = end
-    node.setTextSelection(0, end)
-    val last = traversal.traverseCharacterInFrameworkText(node, true, true, null)!!
-    node.setTextSelection(0, last[1])
-    val back = traversal.traverseCharacterInFrameworkText(node, false, true, null)!!
-    assertEquals(beforeTheLast, back[0])
-    assertEquals(0 to beforeTheLast, selections.last())
-  }
-
-  @Test
   fun everyMoveBackwardWalksTheSameSentence() {
     val traversal = traversal()
     val sentence = "ഞാൻ അവിടെ പോയിരുന്നു"
@@ -259,34 +212,55 @@ class CombiningMarkNavigationTest {
   }
 
   @Test
-  fun onlyTextWithACombiningMarkIsMovedOverHere() {
-    assertTrue(GranularityTraversal.hasWordsEndingInCombiningMark("ഞാൻ അവിടെ"))
-    assertFalse(GranularityTraversal.hasWordsEndingInCombiningMark("one two"))
-    // An emoji has no combining mark, so the framework's own emoji handling stays in charge.
-    assertFalse(GranularityTraversal.hasWordsEndingInCombiningMark("\uD83D\uDE00"))
+  fun aWordWithAMarkInsideItIsLeftToTheFramework() {
+    // NFD e is a letter and its mark, and the framework's own move reaches the word, so nothing is
+    // taken over here.
+    assertNull(traversal().wordInFrameworkText("e\u0301", 0, true))
+  }
+
+  @Test
+  fun textWithAnEmojiIsMovedOverOnlyWhereTheFrameworkGoesElsewhere() {
+    // VS16 is a mark, and text with one is not moved over here for that reason alone: the framework
+    // reaches the words, and its own emoji handling covers the emoji.
+    assertNull(traversal().wordInFrameworkText("one \u2764\uFE0F two", 0, true))
+  }
+
+  @Test
+  fun goingBackFromACollapsedCursorSelectsOneMoreWordAtEachStep() {
+    val text = "ഞാൻ അവിടെ പോയിരുന്നു ഇത്"
+    val node = editText(text, selection = text.length)
+    val selections = mutableListOf<Pair<Int, Int>>()
+    val traversal = copyingTraversal(node, selections)
+    repeat(3) {
+      assertNotNull(traversal.traverseWordInFrameworkText(node, false, true, null))
+    }
+    // Each step back keeps the end of the selection and takes in the word before it, instead of
+    // starting again from the same end and collapsing the selection.
+    assertEquals(
+      listOf("ഇത്", "പോയിരുന്നു ഇത്", "അവിടെ പോയിരുന്നു ഇത്"),
+      selections.map { (start, end) -> text.substring(start, end) },
+    )
+    assertTrue(selections.all { (_, end) -> end == text.length })
+  }
+
+  @Test
+  fun goingBackPastTheAnchorLeavesNothingSelectedAndStartsAgain() {
+    val text = "ഞാൻ അവിടെ"
+    val node = editText(text, selection = 0)
+    val selections = mutableListOf<Pair<Int, Int>>()
+    val traversal = copyingTraversal(node, selections)
+    assertNotNull(traversal.traverseWordInFrameworkText(node, true, true, null))
+    // Back over the word just added leaves the selection at nothing, where it began.
+    assertNotNull(traversal.traverseWordInFrameworkText(node, false, true, null))
+    assertEquals(0 to 0, selections.last())
+    // There is nothing before the start, and the move is left at the edge.
+    assertNull(traversal.traverseWordInFrameworkText(node, false, true, null))
   }
 
   @Test
   fun textOfADictionaryScriptIsLeftToTheFramework() {
     // Japanese is broken into words by a dictionary, and the framework is the one that does it.
     assertNull(traversal().wordInFrameworkText("\u304B\u3099\u304F", 0, true))
-  }
-
-  @Test
-  fun aCharacterInsideALetterIsMovedOver() {
-    val traversal = traversal()
-    // സു is one cluster to the framework, and the letter is a character of its own here.
-    assertNotNull(traversal.characterInsideCluster("സുഖം", 0, true))
-    // The vowel sign after a letter is a character of its own too.
-    assertNotNull(traversal.characterInsideCluster("കു", 2, false))
-  }
-
-  @Test
-  fun aCharacterTheFrameworkMovesOverWholeIsLeftToIt() {
-    val traversal = traversal()
-    assertNull(traversal.characterInsideCluster("ab", 0, true))
-    assertNull(traversal.characterInsideCluster("a\uD83D\uDE00b", 1, true))
-    assertNull(traversal().traverseCharacterInFrameworkText(editText("ab"), true, false, null))
   }
 
   /** Walks [text] forward word by word, as a swipe does, and returns what each move went over. */

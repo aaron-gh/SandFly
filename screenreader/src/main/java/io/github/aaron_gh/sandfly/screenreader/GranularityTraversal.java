@@ -22,7 +22,6 @@ import android.content.Context;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.accessibility.AccessibilityNodeInfo;
-import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline.SyntheticEvent;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.LocalTraversalOrder;
@@ -44,13 +43,13 @@ import io.github.aaron_gh.sandfly.utils.SpannableUtils;
 import io.github.aaron_gh.sandfly.utils.output.CopySelection;
 import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
-import java.text.BreakIterator;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
  * Performs granularity traversal within Talkback. Supports character, word, line and paragraph
@@ -88,6 +87,13 @@ public final class GranularityTraversal {
    */
   private final Set<AccessibilityNodeInfoCompat> webTexts = new HashSet<>();
 
+  /**
+   * The end of the selection that stays put while copying mode moves through a text, kept until the
+   * selection is collapsed or copying mode ends.
+   */
+  private final Map<AccessibilityNodeInfoCompat, Integer> selectionAnchors =
+      new ConcurrentHashMap<>();
+
   /** The sentences of the item last moved through by sentence. Dropped with the cursor cache. */
   @Nullable private SentenceSegmentIterator sentences;
 
@@ -123,7 +129,13 @@ public final class GranularityTraversal {
   void clearAllCursors() {
     cache.clear();
     webTexts.clear();
+    selectionAnchors.clear();
     sentences = null;
+  }
+
+  /** Told that copying mode ended: the next selection starts afresh rather than growing. */
+  void clearSelectionAnchors() {
+    selectionAnchors.clear();
   }
 
   /**
@@ -455,38 +467,42 @@ public final class GranularityTraversal {
 
   /**
    * Moves the cursor of text the framework moves through, a focused edit text or selectable text,
-   * over the next or the previous word when the text is written with words the framework's own
-   * word rule cannot move over. The framework takes a word only when a letter or a digit is the
-   * character before its end; in Malayalam and the other Indic scripts a word ends in a vowel sign,
-   * a virama or an anusvara, which is neither. Going back it goes past such a word, and going
-   * forward its move can leave the cursor where it was, so a word is never reached again. Text
-   * without such a word, and the other granularities, are left to the framework, so its cursor
-   * stays the only one.
+   * over the next or the previous word when the framework's own word rule goes over a different
+   * text from SandFly's: in Malayalam and the other Indic scripts a word ends in a vowel sign, a
+   * virama or an anusvara, and the framework takes a word only when a letter or a digit is the
+   * character before its end. Going back it goes past such a word, and going forward its move can
+   * leave the cursor where it was, so a word is never reached again. Every other move is left to
+   * the framework, so its cursor stays the only one.
    *
-   * <p>In copying mode the selection is extended over the word rather than a cursor moved, and
-   * the move is made here too: the app's own word rule is the one that cannot reach these words.
+   * <p>In copying mode the selection is extended over the word rather than a cursor moved, and the
+   * move is made here too, for the same reason.
    *
    * @return the range the cursor moved over, or null if it was left to the framework.
    */
-  public int[] traverseWordInFrameworkText(
+  public int @Nullable [] traverseWordInFrameworkText(
       AccessibilityNodeInfoCompat node, boolean forward, boolean selectionMode, EventId eventId) {
     boolean editing = Role.getRole(node) == Role.ROLE_EDIT_TEXT && node.isFocused();
     if (!(editing || AccessibilityNodeInfoUtils.isNonEditableSelectableText(node))
-        || !node.refresh()) {
+        || node.isPassword()
+        || node.isShowingHintText()) {
       return null;
     }
+    // The text is read before the refresh, which is a call into the app: a text the app moves over
+    // correctly costs no more than this, and most texts are its own.
     CharSequence text = getIterableTextForAccessibility(node);
+    if (TextUtils.isEmpty(text)
+        || wordInFrameworkText(text, movingEnd(node, text, forward, selectionMode), forward)
+            == null) {
+      return null;
+    }
+    if (!node.refresh()) {
+      return null;
+    }
+    text = getIterableTextForAccessibility(node);
     if (TextUtils.isEmpty(text)) {
       return null;
     }
-    // Copying mode moves the end of the selection whichever way it goes, and keeps its start, so a
-    // move backward shrinks the selection by one stop instead of starting a new one.
-    int current =
-        selectionMode || forward ? node.getTextSelectionEnd() : node.getTextSelectionStart();
-    if (current < 0) {
-      // No cursor yet: the framework starts from the end the move goes away from.
-      current = forward ? 0 : text.length();
-    }
+    int current = movingEnd(node, text, forward, selectionMode);
     if (current > text.length()) {
       return null;
     }
@@ -509,117 +525,67 @@ public final class GranularityTraversal {
   }
 
   /**
+   * The position the next move starts from. Outside copying mode it is the end of the selection the
+   * app moves. In copying mode the anchor stays put and the other end of the selection moves, so
+   * that going back shrinks the selection by one stop rather than starting a new one.
+   */
+  private int movingEnd(
+      AccessibilityNodeInfoCompat node, CharSequence text, boolean forward, boolean selectionMode) {
+    int start = node.getTextSelectionStart();
+    int end = node.getTextSelectionEnd();
+    if (start < 0 || end < 0) {
+      // No cursor yet: the framework starts from the end the move goes away from.
+      return forward ? 0 : text.length();
+    }
+    if (!selectionMode) {
+      return forward ? end : start;
+    }
+    Integer anchor = selectionAnchors.get(node);
+    if (anchor != null) {
+      if (start == anchor) {
+        return end;
+      }
+      if (end == anchor) {
+        return start;
+      }
+    }
+    return start == end ? start : end;
+  }
+
+  /**
+   * The end of the selection that stays put while copying mode moves through {@code node}. It is
+   * the start of the selection, which is where a selection made here begins, kept for as long as
+   * the selection lasts.
+   */
+  private int selectionAnchor(
+      AccessibilityNodeInfoCompat node, CharSequence text, boolean forward) {
+    Integer kept = selectionAnchors.get(node);
+    if (kept != null) {
+      return kept;
+    }
+    int start = node.getTextSelectionStart();
+    return start < 0 ? (forward ? 0 : text.length()) : start;
+  }
+
+  /**
    * The word to move over from {@code current} in {@code text}, or null when the framework's own
-   * move is the right one: text whose words all end in a letter or a digit, where its rule reaches
-   * every word; text of a script whose words are found in a dictionary, which the framework breaks
-   * into words; and the edge of the text, where its move fails as it did before.
+   * move goes over the same word, which is the only case where the move is left to it.
    */
   int[] wordInFrameworkText(CharSequence text, int current, boolean forward) {
-    if (!hasWordsEndingInCombiningMark(text)
-        || FrameworkTextSegments.hasDictionaryWords(text.toString())) {
-      return null;
-    }
     TextSegmentIterator iterator =
         GranularityIterator.getIteratorForGranularity(text, CursorGranularity.WORD.value);
-    return forward ? iterator.following(current) : iterator.preceding(current);
-  }
-
-  /**
-   * Whether {@code text} has a word that ends in a character that is neither a letter nor a digit,
-   * as Malayalam and the other Indic scripts write their words. A text with no combining mark at
-   * all, such as English, has none of these words, so its words are left to the framework.
-   */
-  static boolean hasWordsEndingInCombiningMark(CharSequence text) {
-    for (int i = 0; i < text.length(); ) {
-      int codePoint = Character.codePointAt(text, i);
-      int type = Character.getType(codePoint);
-      if (type == Character.NON_SPACING_MARK
-          || type == Character.COMBINING_SPACING_MARK
-          || type == Character.ENCLOSING_MARK) {
-        return true;
-      }
-      i += Character.charCount(codePoint);
-    }
-    return false;
-  }
-
-  /**
-   * Moves the cursor of text the framework moves through, a focused edit text or selectable text,
-   * over one character of a letter that the framework moves over whole. The framework stops on a
-   * grapheme cluster, so a Malayalam letter and the vowel sign, virama or anusvara after it are one
-   * character to it; here a letter and its marks are a character each, as they are when moving by
-   * character through text SandFly moves through itself. A cluster that is one character to both,
-   * such as an emoji, is left to the framework.
-   *
-   * @return the range the cursor moved over, or null if it was left to the framework.
-   */
-  public int[] traverseCharacterInFrameworkText(
-      AccessibilityNodeInfoCompat node, boolean forward, boolean selectionMode, EventId eventId) {
-    boolean editing = Role.getRole(node) == Role.ROLE_EDIT_TEXT && node.isFocused();
-    if (!(editing || AccessibilityNodeInfoUtils.isNonEditableSelectableText(node))
-        || !node.refresh()) {
-      return null;
-    }
-    CharSequence text = getIterableTextForAccessibility(node);
-    if (TextUtils.isEmpty(text)) {
-      return null;
-    }
-    // Copying mode moves the end of the selection whichever way it goes, and keeps its start, so a
-    // move backward shrinks the selection by one stop instead of starting a new one.
-    int current =
-        selectionMode || forward ? node.getTextSelectionEnd() : node.getTextSelectionStart();
-    if (current < 0) {
-      // No cursor yet: the framework starts from the end the move goes away from.
-      current = forward ? 0 : text.length();
-    }
-    if (current > text.length()) {
-      return null;
-    }
-    // Copying mode moves over every character here: a move the app makes at a word boundary clears
-    // the selection instead of growing it, so the selection would never pass a space.
-    int[] range =
-        selectionMode
-            ? characterInFrameworkText(text, current, forward)
-            : characterInsideCluster(text, current, forward);
-    if (range == null) {
-      return null;
-    }
-    int cursor = forward ? range[1] : range[0];
-    moveCursorInFrameworkText(
-        node,
-        editing,
-        selectionMode,
-        cursor,
-        range,
-        text,
-        CursorGranularity.CHARACTER.value,
-        forward,
-        eventId);
-    return range;
-  }
-
-  /** The character to move over from {@code current} in {@code text}, whoever would move it. */
-  int[] characterInFrameworkText(CharSequence text, int current, boolean forward) {
-    TextSegmentIterator iterator =
-        GranularityIterator.getIteratorForGranularity(text, CursorGranularity.CHARACTER.value);
-    return forward ? iterator.following(current) : iterator.preceding(current);
-  }
-
-  /**
-   * The character to move over from {@code current} in {@code text}, or null when the framework's
-   * own move goes over the same text, because the character is a whole cluster to it.
-   */
-  int[] characterInsideCluster(CharSequence text, int current, boolean forward) {
-    TextSegmentIterator iterator =
-        GranularityIterator.getIteratorForGranularity(text, CursorGranularity.CHARACTER.value);
     int[] range = forward ? iterator.following(current) : iterator.preceding(current);
     if (range == null) {
       return null;
     }
-    BreakIterator clusters = BreakIterator.getCharacterInstance(Locale.getDefault());
-    clusters.setText(text.toString());
-    if (clusters.isBoundary(range[0]) && clusters.isBoundary(range[1])) {
-      // One character to the framework too, so its own move goes over the same text.
+    int[] appRange =
+        FrameworkTextSegments.move(
+            text.toString(),
+            AccessibilityNodeInfoCompat.MOVEMENT_GRANULARITY_WORD,
+            forward,
+            current,
+            Locale.getDefault());
+    if (appRange != null && appRange[0] == range[0] && appRange[1] == range[1]) {
       return null;
     }
     return range;
@@ -650,19 +616,20 @@ public final class GranularityTraversal {
                           .build())));
     } else {
       // Selectable text keeps its traversal cursor as its selection, as the framework does. In
-      // copying mode the selection is extended from where it began, which is the end the move goes
-      // away from, as the app's own move extends it.
+      // copying mode the anchor stays put and the other end moves, so a forward move grows the
+      // selection and a backward move shrinks it by one stop, keeping everything before it.
       int start = cursor;
       int end = cursor;
       if (selectionMode) {
-        // The start of the selection stays put in both directions: forward grows the end, backward
-        // shrinks it, so going back one stop keeps everything selected before it.
-        int anchor = node.getTextSelectionStart();
-        if (anchor < 0) {
-          anchor = forward ? 0 : text.length();
-        }
+        int anchor = selectionAnchor(node, text, forward);
         start = Math.min(anchor, cursor);
         end = Math.max(anchor, cursor);
+        if (start == end) {
+          // Nothing is left selected, so the next move starts a new selection where it is.
+          selectionAnchors.remove(node);
+        } else {
+          selectionAnchors.put(node, anchor);
+        }
       }
       Bundle args = new Bundle();
       args.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_START_INT, start);
@@ -674,8 +641,12 @@ public final class GranularityTraversal {
                   Feedback.nodeAction(
                       node, AccessibilityNodeInfoCompat.ACTION_SET_SELECTION, args)));
     }
-    sendViewTextTraversedAtGranularityEvent(
-        range[0], range[1], forward, text, granularity, node, eventId);
+    if (!selectionMode) {
+      // In copying mode the app's own selection event says what is selected, and the traversed text
+      // would say the same move a second time.
+      sendViewTextTraversedAtGranularityEvent(
+          range[0], range[1], forward, text, granularity, node, eventId);
+    }
   }
 
   /**
