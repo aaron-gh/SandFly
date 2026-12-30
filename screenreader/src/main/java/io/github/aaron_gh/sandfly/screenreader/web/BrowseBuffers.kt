@@ -140,15 +140,19 @@ object BrowseBuffers {
   fun noteFocused(node: AccessibilityNodeInfoCompat, buffer: BrowseBuffer, index: Int) {
     noteFocused(node)
     val item = buffer.items.getOrNull(index) ?: return
-    lastPlace = Place(buffer.root, index, item.text, BrowseRoles.of(item.node))
+    lastPlace = Place(buffer.root, index, item, BrowseRoles.of(item.node))
   }
 
   /**
-   * Where browse mode's focused item was on its page, by its index, text and role: a page that
-   * replaces its nodes, as a long list does while it loads, is read again with new nodes, in which
-   * the item is found again by these.
+   * Keep the focused item, including its already read ancestors, to find its place after the
+   * page replaces its nodes. No need to read the list from the app on each move.
    */
-  private class Place(val root: AccessibilityNodeInfoCompat, val index: Int, val text: String, val role: String?)
+  private class Place(
+    val root: AccessibilityNodeInfoCompat,
+    val index: Int,
+    val item: BrowseItem,
+    val role: String?,
+  )
 
   private var lastPlace: Place? = null
 
@@ -156,35 +160,50 @@ object BrowseBuffers {
     val buffer = buffers[node.windowId] ?: return
     val index = buffer.itemIndex(node)
     if (index < 0) return
-    lastPlace = Place(buffer.root, index, buffer.items[index].text, BrowseRoles.of(node))
+    lastPlace = Place(buffer.root, index, buffer.items[index], BrowseRoles.of(node))
   }
+
+  private fun BrowseItem.enclosingList() = ancestors.lastOrNull { chromeRole(it) == "list" }
 
   /** [placeIn]'s answer when the place is known but not read yet in a buffer read only in part. */
   const val PLACE_NOT_READ_YET = -2
 
   /**
    * The index in [buffer] of the item browse mode was on when its node isn't in [buffer], as after
-   * the page replaced its nodes: the item with the same text and role nearest to where it was, or,
-   * with [settled] (no more of the page to come), the item at its old index. [PLACE_NOT_READ_YET]
-   * if [buffer] is in part and has no such item yet, or -1 with no place on this page.
+   * the page replaced its nodes: the nearest match by text and role in the same list. If none
+   * matches there, return [PLACE_NOT_READ_YET] until [settled], then use the nearest match on
+   * the page or the old index. Return -1 with no place on this page.
    */
   @JvmStatic
   fun placeIn(buffer: BrowseBuffer, settled: Boolean): Int {
     val place = lastPlace ?: return -1
     if (place.root != buffer.root || buffer.size == 0) return -1
-    if (place.text.isNotBlank()) {
+    if (place.item.text.isNotBlank()) {
+      // A prefix can already contain "Add" from another list before it reaches this one.
+      // Compare the ancestors saved in the buffer, without asking the page for any nodes.
+      val list = place.item.enclosingList()
+      var inList = -1
       var best = -1
       var bestDistance = Int.MAX_VALUE
       for (i in buffer.scope) {
         val item = buffer.items[i]
-        if (item.text != place.text || BrowseRoles.of(item.node) != place.role) continue
+        if (item.text != place.item.text || BrowseRoles.of(item.node) != place.role) continue
         val distance = kotlin.math.abs(i - place.index)
+        if (list != null) {
+          if (item.node == focusedItem) return i
+          if ((inList < 0 || distance < kotlin.math.abs(inList - place.index)) &&
+              item.enclosingList() == list) {
+            inList = i
+          }
+        }
         if (distance < bestDistance) {
           best = i
           bestDistance = distance
         }
       }
-      if (best >= 0) return best
+      if (inList >= 0) return inList
+      // If the page replaced the list itself, a finished read still uses the nearest match.
+      if (best >= 0 && (list == null || settled)) return best
     }
     if (!settled) return PLACE_NOT_READ_YET
     return place.index.coerceIn(buffer.scope.first, buffer.scope.last)
