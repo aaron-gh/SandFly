@@ -174,7 +174,9 @@ object SyncParts {
   private val KEYS_OF: Map<Part, (String) -> Boolean> =
     mapOf(
       Part.GESTURE_PROFILES to { key ->
-        key == GestureProfiles.KEY || key == DefaultGestureProfiles.ADDED_KEY
+        key == GestureProfiles.KEY ||
+          key == DefaultGestureProfiles.ADDED_KEY ||
+          key == DefaultGestureProfiles.READING_CONTROLS_ADDED_KEY
       },
       // Gestures in apps, Keyboard shortcuts in apps and Gestures on items.
       Part.APP_GESTURES to { key -> key == AppGestures.KEY || key == ItemGestures.KEY },
