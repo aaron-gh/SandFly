@@ -57,6 +57,23 @@ class BrowseModeAnnouncementTest {
   }
 
   @Test
+  fun soundAndSpeechPlaysTheSoundAndSpeaks() {
+    setAnnouncement(SoundOrSpeech.SOUND_AND_SPEECH)
+    val part = feedback()
+    assertEquals("Browse mode off", part.speech()?.text().toString())
+    assertEquals(R.raw.browse_mode_off_v4_2, part.sound()?.resourceId())
+  }
+
+  @Test
+  fun soundAndSpeechSpeaksOnceWhenTheSoundDoesNotPlay() {
+    setAnnouncement(SoundOrSpeech.SOUND_AND_SPEECH)
+    SoundOrSpeech.setPlayable { it != R.raw.browse_mode_off_v4_2 }
+    val part = feedback()
+    assertEquals("Browse mode off", part.speech()?.text().toString())
+    assertEquals(R.raw.browse_mode_off_v4_2, part.sound()?.resourceId())
+  }
+
+  @Test
   fun offPlaysNothing() {
     setAnnouncement(SoundOrSpeech.OFF)
     val part = feedback()

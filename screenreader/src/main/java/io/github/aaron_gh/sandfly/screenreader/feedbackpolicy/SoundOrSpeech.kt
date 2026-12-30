@@ -17,13 +17,16 @@
 package io.github.aaron_gh.sandfly.screenreader.feedbackpolicy
 
 import android.content.SharedPreferences
+import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.compositor.ActionsAvailable
+import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
 import java.util.function.IntPredicate
 
 /**
- * An announcement that plays a sound ([SOUND]), is spoken ([SPEECH]) or is [OFF]. Each replaced
- * an on/off switch for the speech, [oldSwitch], whose on is [SPEECH]. With the switch on, the sound
- * also played; with it off, the sound played alone if [offWasSound] and otherwise nothing did.
+ * An announcement that plays a sound ([SOUND]), is spoken ([SPEECH]), both ([SOUND_AND_SPEECH]) or
+ * is [OFF]. Each replaced an on/off switch for the speech, [oldSwitch], whose on is [SPEECH]. With
+ * the switch on, the sound also played; with it off, the sound played alone if [offWasSound] and
+ * otherwise nothing did.
  *
  * [SOUND] is also spoken when its sound doesn't play: sound feedback is off, the sound is turned off
  * in Individual sounds and vibrations, or the sound theme has no file for it. The sound is still
@@ -42,11 +45,14 @@ private constructor(
     prefs.getString(key, null)?.takeIf { it in VALUES }
       ?: oldValue(prefs.getBoolean(oldSwitch, oldSwitchDefault))
 
-  fun playsSound(prefs: SharedPreferences): Boolean = read(prefs) == SOUND
+  fun playsSound(prefs: SharedPreferences): Boolean = modePlaysSound(read(prefs))
 
-  /** Whether the announcement is spoken: [SPEECH], or [SOUND] when [soundResId] doesn't play. */
+  /**
+   * Whether the announcement is spoken: [SPEECH] and [SOUND_AND_SPEECH], or [SOUND] when
+   * [soundResId] doesn't play.
+   */
   fun speaks(prefs: SharedPreferences, soundResId: Int): Boolean =
-    withFallback(read(prefs), soundResId) == SPEECH
+    modeSpeaks(read(prefs), soundResId)
 
   /** The list's value for the old switch [on]. */
   fun oldValue(on: Boolean): String =
@@ -70,7 +76,8 @@ private constructor(
     const val SOUND = "sound"
     const val SPEECH = "speech"
     const val OFF = "off"
-    private val VALUES = setOf(SOUND, SPEECH, OFF)
+    const val SOUND_AND_SPEECH = "sound_and_speech"
+    private val VALUES = setOf(SOUND, SPEECH, OFF, SOUND_AND_SPEECH)
 
     /** Whether a sound plays, by its resource ID; null while the screen reader is off. */
     @Volatile private var playable: IntPredicate? = null
@@ -84,10 +91,33 @@ private constructor(
     /** Whether the sound [soundResId] plays. */
     @JvmStatic fun soundPlays(soundResId: Int): Boolean = playable?.test(soundResId) ?: true
 
-    /** [mode], or [SPEECH] if it is [SOUND] and the sound [soundResId] doesn't play. */
+    /** Whether the list value [mode] plays the sound: [SOUND] and [SOUND_AND_SPEECH]. */
+    @JvmStatic fun modePlaysSound(mode: String): Boolean = mode == SOUND || mode == SOUND_AND_SPEECH
+
+    /**
+     * Whether the list value [mode] speaks the announcement: [SPEECH] and [SOUND_AND_SPEECH], or
+     * [SOUND] when the sound [soundResId] doesn't play.
+     */
     @JvmStatic
-    fun withFallback(mode: String, soundResId: Int): String =
-      if (mode == SOUND && !soundPlays(soundResId)) SPEECH else mode
+    fun modeSpeaks(mode: String, soundResId: Int): Boolean =
+      mode == SPEECH || mode == SOUND_AND_SPEECH || (mode == SOUND && !soundPlays(soundResId))
+
+    /**
+     * The sound [soundResId] and [announcement] that the list value [mode] plays and speaks. Sounds
+     * mix with speech, so the speech doesn't stop the sound.
+     */
+    @JvmStatic
+    fun feedback(
+      mode: String,
+      soundResId: Int,
+      announcement: CharSequence,
+      speakOptions: SpeakOptions?,
+    ): Feedback.Part.Builder {
+      val feedback = Feedback.part()
+      if (modePlaysSound(mode)) feedback.sound(soundResId)
+      if (modeSpeaks(mode, soundResId)) feedback.speech(announcement, speakOptions)
+      return feedback
+    }
 
     /** "Battery fully charged" and the Full charge sound. */
     @JvmField

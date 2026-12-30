@@ -397,18 +397,18 @@ public final class EventTypeWindowContentChangedFeedbackRule {
 
   /**
    * Whether the drag and drop change {@code contentChangeType} is spoken: Verbosity > Announce drag
-   * and drop is Speak, or Play sound while its sound doesn't play.
+   * and drop is Speak or Play sound and speak, or Play sound while its sound doesn't play.
    */
   private static boolean dragSpoken(Context context, int contentChangeType) {
     String mode =
         SoundOrSpeech.DRAG_AND_DROP.read(SharedPreferencesUtils.getSharedPreferences(context));
-    return SoundOrSpeech.withFallback(mode, dragSound(contentChangeType))
-        .equals(SoundOrSpeech.SPEECH);
+    return SoundOrSpeech.modeSpeaks(mode, dragSound(contentChangeType));
   }
 
   /**
    * The sound that plays for {@code event} if it is a drag and drop change, with Verbosity >
-   * Announce drag and drop set to Play sound and the sound able to play, or -1.
+   * Announce drag and drop set to Play sound or Play sound and speak and the sound able to play,
+   * or -1.
    */
   private static int dragSoundPlayed(AccessibilityEvent event, Context context) {
     int sound = dragSound(getContentChangeType(event.getContentChangeTypes()));
@@ -417,7 +417,7 @@ public final class EventTypeWindowContentChangedFeedbackRule {
     }
     String mode =
         SoundOrSpeech.DRAG_AND_DROP.read(SharedPreferencesUtils.getSharedPreferences(context));
-    return SoundOrSpeech.withFallback(mode, sound).equals(SoundOrSpeech.SOUND) ? sound : -1;
+    return SoundOrSpeech.modePlaysSound(mode) && SoundOrSpeech.soundPlays(sound) ? sound : -1;
   }
 
   private static CharSequence computeWindowContentChangedStateText(

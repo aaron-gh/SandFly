@@ -49,7 +49,7 @@ The sounds, by the names shown in **Individual sounds and vibrations** and in th
 | **Touching an empty area** | Your finger touches a part of the screen with no item. |
 | **Click** | An item is activated. Keys of on-screen keyboards play no click sound or vibration. |
 | **Long press** | An item is touched and held. |
-| **Drag started**, **Dragged item dropped** and **Drag cancelled** | An app starts, drops or cancels a drag, with **Verbosity** > **Announce drag and drop** set to **Play sound**. Only apps that use Android's drag and drop report it, on Android 12L and later. No built-in vibration. |
+| **Drag started**, **Dragged item dropped** and **Drag cancelled** | An app starts, drops or cancels a drag, with **Verbosity** > **Announce drag and drop** set to **Play sound** or **Play sound and speak**. Only apps that use Android's drag and drop report it, on Android 12L and later. No built-in vibration. |
 | **Scroll** | A list scrolls. |
 | **Progress changed** | A progress bar that SandFly follows, such as the focused one, moves on. Its pitch rises with the progress. It plays at most every 250 ms. No built-in vibration. |
 | **Entering a list** and **Leaving a list** | Focus moves into or out of a list. |
@@ -67,17 +67,17 @@ The sounds, by the names shown in **Individual sounds and vibrations** and in th
 | **Password field** | Focus moves to a password field. It plays with the focus sound. No built-in vibration. |
 | **Required field** | Focus moves to a field that the app marks as required, on Android 16 and later. It plays with the focus sound. No built-in vibration. |
 | **Emoji** | After an emoji, with **Verbosity** > **After emoji names** set to **Play a sound**. No built-in vibration; a sound theme can give it one. See [](#verbosity-emoji). |
-| **Screen off** and **Screen on** | The screen turns off or on, in every ringer mode. **Screen off** plays with **Verbosity** > **Screen on and off** > **Screen off** set to **Play sound**. **Screen on** plays when the screen turns on, before the phone is unlocked. Not on watches. See [](#verbosity-screen-on-off). |
-| **Unlock** | The phone is unlocked, with **Verbosity** > **Screen on and off** > **Device unlocked** set to **Play sound**. No built-in sound or vibration; a sound theme can give it both. Not on watches. |
+| **Screen off** and **Screen on** | The screen turns off or on, in every ringer mode. **Screen off** plays with **Verbosity** > **Screen on and off** > **Screen off** set to **Play sound** or **Play sound and speak**. **Screen on** plays when the screen turns on, before the phone is unlocked. Not on watches. See [](#verbosity-screen-on-off). |
+| **Unlock** | The phone is unlocked, with **Verbosity** > **Screen on and off** > **Device unlocked** set to **Play sound** or **Play sound and speak**. No built-in sound or vibration; a sound theme can give it both. Not on watches. |
 | **Screen hidden** and **Screen shown** | The screen is hidden, or shown again. See [](#display). |
 | **Loading** | A description or other result is loading. |
 | **On-device AI model loading** | The on-device AI model is loading. |
-| **Browse mode on** and **Browse mode off** | Browse mode turns on or off, with **Verbosity** > **Announce browse mode on or off** set to **Play sound**. See [](#web). |
-| **Keyboard opened** and **Keyboard closed** | An on-screen keyboard opens or closes, with **Verbosity** > **Announce keyboard shown or hidden** set to **Play sound**. |
+| **Browse mode on** and **Browse mode off** | Browse mode turns on or off, with **Verbosity** > **Announce browse mode on or off** set to **Play sound** or **Play sound and speak**. See [](#web). |
+| **Keyboard opened** and **Keyboard closed** | An on-screen keyboard opens or closes, with **Verbosity** > **Announce keyboard shown or hidden** set to **Play sound** or **Play sound and speak**. |
 | **SandFly notification** | SandFly posts a notification on a notification channel without a sound. |
 | **Notification dismissed** and **All notifications cleared** | You dismiss a notification, or all of them with **Clear all** in the notification shade. Needs notification access for SandFly. Notifications that their app or a tap removes play nothing. No built-in vibration. |
-| **Full charge** | The battery is fully charged, with **Verbosity** > **Announce full charge** set to **Play sound**. See [](#verbosity-announcements). |
-| **Charging started** and **Charging stopped** | A charger is connected or disconnected, with **Verbosity** > **Announce charging started or stopped** set to **Play sound**. No built-in vibration. See [](#verbosity-announcements). |
+| **Full charge** | The battery is fully charged, with **Verbosity** > **Announce full charge** set to **Play sound** or **Play sound and speak**. See [](#verbosity-announcements). |
+| **Charging started** and **Charging stopped** | A charger is connected or disconnected, with **Verbosity** > **Announce charging started or stopped** set to **Play sound** or **Play sound and speak**. No built-in vibration. See [](#verbosity-announcements). |
 | **Battery low** | The battery level falls to the low battery warning of the phone. No built-in vibration. |
 | **Quick Tasks ended** | Quick Tasks end because no Quick Tasks gesture was made in time. It plays with the click vibration. See [](#gestures-quick-tasks). |
 | **Circle menu** | The items of the circle menu, eight notes. |
