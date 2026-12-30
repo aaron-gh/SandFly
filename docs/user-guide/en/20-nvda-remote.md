@@ -21,7 +21,7 @@ A computer that runs its own server in NVDA works the same way: set **Relay serv
 
 When the relay server sends a message, SandFly speaks it after "Server message", once for each new message from that server, or each time the server marks the message to be shown every time.
 
-The commands **Connect or disconnect NVDA Remote** and **Switch NVDA Remote input between phone and computer** are in the **SandFly** category in **Commands**. They have no gestures or keys by default. See [](#commands).
+The commands **Connect or disconnect NVDA Remote**, **Switch NVDA Remote input between phone and computer** and **Turn NVDA Remote gesture keys on or off** are in the **SandFly** category in **Commands**. They have no gestures or keys by default. See [](#commands).
 
 ### NVDA Remote settings {#nvda-remote-settings}
 
@@ -30,9 +30,11 @@ The commands **Connect or disconnect NVDA Remote** and **Switch NVDA Remote inpu
 - **Port**: the port of the relay server. The default is 6837.
 - **Channel key**: the key of the channel, the same as in NVDA. The key is kept on this phone only: exported settings, settings sync and settings profiles leave it out.
 - **Mode**: **Computer controls this phone** or **This phone controls the computer**. The default is **Computer controls this phone**.
+- **Use gesture keys**: turns gesture keys on or off while this phone controls a computer. See [](#nvda-remote-gesture-keys).
+- **Gesture keys**: the key that each gesture sends to the computer while gesture keys are on.
 - **Connect when SandFly starts**: connects when SandFly starts, with a channel key set. Off by default.
 
-Changes apply the next time NVDA Remote connects.
+Changes to the connection settings apply the next time NVDA Remote connects.
 
 ### Security {#nvda-remote-security}
 
@@ -97,12 +99,33 @@ What NVDA speaks, SandFly speaks. Where NVDA changes the language, SandFly speak
 
 **Switch NVDA Remote input between phone and computer** keeps keys and gestures on the phone, or sends them to the computer again, and SandFly says "Input to the phone" or "Input to the computer". Keys held down on the computer are released when input switches to the phone. The keyboard shortcut of an NVDA Remote command stays on the phone, and so does the SandFly key when one of those shortcuts uses it. In the other mode, the command says "Only available while this phone controls a computer".
 
+#### Gesture keys {#nvda-remote-gesture-keys}
+
+With gesture keys on, gestures send keys to the computer, so that NVDA can be used without a keyboard. Each gesture with a key in **NVDA Remote** > **Gesture keys** sends that key instead of running its command. Gestures without a key run their commands as before. By default:
+
+| Gesture | Keys |
+| --- | --- |
+| Swipe right | Right Arrow |
+| Swipe left | Left Arrow |
+| Swipe up | Up Arrow |
+| Swipe down | Down Arrow |
+| Double-tap | Enter |
+| Two-finger swipe right | Tab |
+| Two-finger swipe left | Shift+Tab |
+| Two-finger tap | Escape |
+
+To turn gesture keys on or off, run **Turn NVDA Remote gesture keys on or off**, or choose **Use gesture keys** in **NVDA Remote**. SandFly says "Gesture keys on" or "Gesture keys off". Turning gesture keys on also sends input to the computer. While input goes to the phone, gestures run their commands on the phone. Gesture keys turn off when the computer leaves the channel, when the connection drops and when NVDA Remote disconnects.
+
+A gesture that runs an NVDA Remote command always runs it on the phone, also with a key in **Gesture keys**. To turn gesture keys off with a gesture, assign a gesture to **Turn NVDA Remote gesture keys on or off** before turning them on. Without a gesture for an NVDA Remote command, gesture keys stay off, and SandFly says "Assign a gesture to Turn NVDA Remote gesture keys on or off first".
+
+**Gesture keys** lists the gestures in the categories of the **Gestures** screen, except back taps, shake and fingerprint gestures. Choose a gesture, then a key, then the modifier keys pressed with it: **NVDA**, **Ctrl**, **Alt**, **Shift** and **Windows**. For example, **NVDA** with **Arrow Down** is NVDA's say all in the desktop layout. **NVDA** is sent as Insert. Numpad keys are sent as with Num Lock off, as NVDA's desktop layout uses them. **Unassigned** takes the key away from the gesture. **Perform gesture** opens the gesture that you perform, and **Reset gesture keys** gives the gestures their default keys again. While gesture keys are on, two-finger swipes with a key are taken from the app, also where **Handle two-finger swipes in SandFly** is off.
+
 ### Limitations {#nvda-remote-limitations}
 
 - NVDA Remote and SandFly Pro remote control don't run at once. During remote control, NVDA Remote doesn't connect and SandFly says "Not available while remote control runs". When remote control starts, NVDA Remote disconnects.
 - Braille isn't sent: NVDA's braille display text doesn't reach the phone, and SandFly's doesn't reach NVDA.
 - SandFly's sounds and vibrations aren't sent to NVDA. NVDA's sound files, such as the sound of browse mode, don't play on the phone.
-- Touches on the screen of the phone aren't sent to the computer.
+- Touches on the screen of the phone aren't sent to the computer as touches. Gestures send keys only through the commands above and gesture keys.
 - Pausing speech on the computer stops speech on the phone.
 - Ctrl+Alt+Delete from NVDA does nothing on the phone.
 - The phone doesn't run a relay server itself.

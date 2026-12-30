@@ -197,6 +197,7 @@ import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommands;
 import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingAppLauncher;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.KeyboardAppSearch;
 import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingCommand;
+import io.github.aaron_gh.sandfly.screenreader.nvdaremote.GestureKeys;
 import io.github.aaron_gh.sandfly.screenreader.nvdaremote.NvdaRemote;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.ProHooks;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi;
@@ -2024,6 +2025,9 @@ public class GestureController {
       NvdaRemote.toggleConnection();
     } else if (action.equals(service.getString(R.string.shortcut_value_nvda_remote_switch))) {
       NvdaRemote.switchInput();
+    } else if (action.equals(
+        service.getString(R.string.shortcut_value_nvda_remote_gesture_keys))) {
+      NvdaRemote.toggleGestureKeys();
     } else if (action.equals(service.getString(R.string.shortcut_value_toggle_scripts))) {
       @Nullable Boolean scriptsOn = Scripts.toggleAll();
       int message =
@@ -2192,6 +2196,14 @@ public class GestureController {
     if (quickTask != null) {
       stopSpeechForGesture(quickTask, eventId);
       performGestureAction(quickTask, eventId, gestureId);
+      return;
+    }
+    // While this phone controls a computer through NVDA Remote with gesture keys on, a gesture with
+    // a key sends it to the computer, unless it runs an NVDA Remote command.
+    if (GestureKeys.isActive()
+        && GestureKeys.onGesture(
+            gestureShortcutMapping.getGestureKey(gestureId),
+            gestureShortcutMapping.getActionKeyFromGestureId(gestureId))) {
       return;
     }
     // Scripts take the gesture unless a source before them in Gestures > Gesture order gives it a
@@ -2622,6 +2634,14 @@ public class GestureController {
           pipeline.returnFeedback(eventId, Feedback.part().setInterruptGentle(true));
           performAction(action, eventId);
         };
+    // While this phone controls a computer through NVDA Remote with gesture keys on, a gesture with
+    // a key sends it to the computer, unless it runs an NVDA Remote command.
+    if (GestureKeys.isActive()
+        && GestureKeys.onGesture(
+            gestureShortcutMapping.getGestureKey(gestureId),
+            gestureShortcutMapping.getActionKeyFromGestureId(gestureId))) {
+      return;
+    }
     // Scripts take the gesture unless a source before them in Gestures > Gesture order gives it a
     // command.
     GestureOrder.@Nullable Source source = gestureShortcutMapping.getActionSourceFromPrefKey(key);

@@ -99,6 +99,25 @@ object NvdaRemote {
     }
   }
 
+  /**
+   * The command Turn NVDA Remote gesture keys on or off, while this phone controls a computer. Also
+   * the Use gesture keys switch of the NVDA Remote screen.
+   */
+  @JvmStatic
+  fun toggleGestureKeys() {
+    val side = session?.side() as? ControllingSide
+    if (side != null) {
+      side.toggleGestureKeys()
+      changed()
+    } else {
+      service?.let { say(it, R.string.nvda_remote_switch_unavailable) }
+    }
+  }
+
+  /** Whether gesture keys are on, or null while this phone controls no computer. */
+  @JvmStatic
+  fun gestureKeysOn(): Boolean? = (session?.side() as? ControllingSide)?.gestureKeysOn
+
   /** Called on the main thread when a session starts, connects, finds a computer or ends. */
   fun addListener(listener: () -> Unit) {
     listeners += listener

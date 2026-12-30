@@ -4924,6 +4924,11 @@
   <string name="shortcut_value_toggle_scripts" translatable="false">TOGGLE_SCRIPTS</string>
   <string name="shortcut_value_nvda_remote_connect" translatable="false">NVDA_REMOTE_CONNECT</string>
   <string name="shortcut_value_nvda_remote_switch" translatable="false">NVDA_REMOTE_SWITCH</string>
+  <string name="shortcut_value_nvda_remote_gesture_keys" translatable="false">NVDA_REMOTE_GESTURE_KEYS</string>
+  <!-- Name of the NVDA modifier key in NVDA Remote > Gesture keys. -->
+  <string name="nvda_remote_key_nvda" translatable="false">NVDA</string>
+  <!-- Name of the Windows key in NVDA Remote > Gesture keys. -->
+  <string name="nvda_remote_key_windows" translatable="false">Windows</string>
   <string-array name="pref_nvda_remote_mode_entries" translatable="false">
     <item>@string/nvda_remote_mode_controlled</item>
     <item>@string/nvda_remote_mode_controls</item>

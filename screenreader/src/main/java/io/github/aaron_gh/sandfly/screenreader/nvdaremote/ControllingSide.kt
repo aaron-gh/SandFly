@@ -21,9 +21,11 @@ import android.view.KeyEvent
 import androidx.annotation.MainThread
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
 import io.github.aaron_gh.sandfly.screenreader.nvdaremote.WindowsKeys.WinKey
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.ProHooks
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
 import io.github.aaron_gh.sandfly.utils.output.SpeechController
 
@@ -36,6 +38,9 @@ import io.github.aaron_gh.sandfly.utils.output.SpeechController
  * The keyboard shortcuts of NVDA Remote's own commands stay on this phone, and so does the
  * SandFly key when one of them uses it. Keys of the phone itself, such as the volume keys, Back and
  * Home, always stay.
+ *
+ * With gesture keys on, gestures with a key in [GestureKeys] send that key instead, before their
+ * commands are run.
  */
 @MainThread
 internal class ControllingSide(
@@ -48,6 +53,7 @@ internal class ControllingSide(
     setOf(
       service.getString(R.string.shortcut_value_nvda_remote_connect),
       service.getString(R.string.shortcut_value_nvda_remote_switch),
+      service.getString(R.string.shortcut_value_nvda_remote_gesture_keys),
     )
   private val gestureKeys = gestureKeys(service)
 
@@ -56,6 +62,13 @@ internal class ControllingSide(
 
   /** Whether keys and gestures go to the computer. */
   var toComputer = true
+    private set
+
+  /**
+   * Whether gestures with a key in NVDA Remote > Gesture keys send it to the computer, while input
+   * goes there.
+   */
+  var gestureKeysOn = false
     private set
 
   private val keyHook: (KeyEvent) -> Boolean = { onKey(it) }
@@ -79,6 +92,10 @@ internal class ControllingSide(
   }
 
   override fun release() {
+    if (gestureKeysOn) {
+      gestureKeysOn = false
+      applyGestureKeys()
+    }
     releaseKeys()
     tones.release()
     if (ProHooks.keyInterceptor === keyHook) ProHooks.keyInterceptor = null
@@ -89,7 +106,47 @@ internal class ControllingSide(
   fun switchInput() {
     toComputer = !toComputer
     if (!toComputer) releaseKeys()
+    applyGestureKeys()
     say(if (toComputer) R.string.nvda_remote_input_computer else R.string.nvda_remote_input_phone)
+  }
+
+  /**
+   * The command Turn NVDA Remote gesture keys on or off. Turning them on sends input to the
+   * computer. They stay off while no gesture runs one of NVDA Remote's commands, the gestures that
+   * keep running them on the phone, so that they can be turned off again.
+   */
+  fun toggleGestureKeys() {
+    if (!gestureKeysOn && !hasOwnCommandGesture()) {
+      say(R.string.nvda_remote_gesture_keys_no_gesture)
+      return
+    }
+    gestureKeysOn = !gestureKeysOn
+    if (gestureKeysOn) toComputer = true
+    applyGestureKeys()
+    say(if (gestureKeysOn) R.string.nvda_remote_gesture_keys_on else R.string.nvda_remote_gesture_keys_off)
+  }
+
+  /** Whether a gesture of the gesture set in use runs one of NVDA Remote's commands. */
+  private fun hasOwnCommandGesture(): Boolean {
+    val mapping = service.gestureShortcutMapping ?: return false
+    return ownCommands.any { mapping.getGestureFromActionKey(it) != null }
+  }
+
+  /** Starts or stops sending the keys of gestures, as gesture keys and input have it now. */
+  private fun applyGestureKeys() {
+    if (gestureKeysOn && toComputer) {
+      GestureKeys.start(
+        this,
+        GestureKeys.read(service, SharedPreferencesUtils.getSharedPreferences(service)),
+        ownCommands,
+        GestureShortcutMapping.twoFingerSwipeKeys(service),
+      ) { keys ->
+        pressKeys(keys)
+      }
+    } else {
+      GestureKeys.stop(this)
+    }
+    service.updateTwoFingerSwipesTaken()
   }
 
   private fun speak(message: NvdaProtocol.Message.Speak) {
@@ -149,9 +206,14 @@ internal class ControllingSide(
   private fun onCommand(value: String): Boolean {
     if (!toComputer || value in ownCommands || ProHooks.isAutomatedCommand()) return false
     val keys = gestureKeys[value] ?: return false
+    pressKeys(keys)
+    return true
+  }
+
+  /** Presses [keys] on the computer together, in order, and releases them in reverse. */
+  private fun pressKeys(keys: List<WinKey>) {
     for (key in keys) sendKey(key, pressed = true)
     for (key in keys.asReversed()) sendKey(key, pressed = false)
-    return true
   }
 
   private fun releaseKeys() {

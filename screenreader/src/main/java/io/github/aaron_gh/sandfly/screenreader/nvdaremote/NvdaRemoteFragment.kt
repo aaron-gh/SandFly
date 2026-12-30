@@ -20,12 +20,13 @@ import android.os.Bundle
 import android.text.InputType
 import androidx.preference.EditTextPreference
 import androidx.preference.Preference
+import androidx.preference.TwoStatePreference
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 
 /**
  * NVDA Remote settings: Connect or Disconnect, the relay server, port and channel key, the mode,
- * and Connect when SandFly starts. Changes apply the next time NVDA Remote connects.
+ * Use gesture keys and Gesture keys, and Connect when SandFly starts. Changes apply the next time NVDA Remote connects.
  */
 class NvdaRemoteFragment : SandFlyBaseFragment(R.xml.nvda_remote_preferences) {
   private val onChange: () -> Unit = { updateConnect() }
@@ -49,6 +50,11 @@ class NvdaRemoteFragment : SandFlyBaseFragment(R.xml.nvda_remote_preferences) {
       setSummaryProvider { NvdaRemotePrefs(requireContext()).port.toString() }
       setOnBindEditTextListener { it.inputType = InputType.TYPE_CLASS_NUMBER }
       setOnPreferenceChangeListener { _, value -> NvdaRemotePrefs.parsePort(value as? String) != null }
+    }
+    (findPreference<Preference>(KEY_GESTURE_KEYS) as? TwoStatePreference)?.setOnPreferenceChangeListener { _, _ ->
+      NvdaRemote.toggleGestureKeys()
+      updateConnect()
+      false
     }
     // The key is kept in NVDA Remote's own file, which backups leave out, not in this preference.
     findPreference<EditTextPreference>(KEY_CHANNEL)?.apply {
@@ -78,10 +84,17 @@ class NvdaRemoteFragment : SandFlyBaseFragment(R.xml.nvda_remote_preferences) {
     findPreference<Preference>(KEY_CONNECT)?.setTitle(
       if (NvdaRemote.isActive()) R.string.nvda_remote_disconnect else R.string.nvda_remote_connect
     )
+    // Gesture keys work while this phone controls a computer, and end with the connection.
+    (findPreference<Preference>(KEY_GESTURE_KEYS) as? TwoStatePreference)?.apply {
+      val on = NvdaRemote.gestureKeysOn()
+      isEnabled = on != null
+      isChecked = on == true
+    }
   }
 
   private companion object {
     const val KEY_CONNECT = "pref_nvda_remote_connect_action"
     const val KEY_CHANNEL = "pref_nvda_remote_channel_key_entry"
+    const val KEY_GESTURE_KEYS = "pref_nvda_remote_use_gesture_keys"
   }
 }

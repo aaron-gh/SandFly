@@ -140,6 +140,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardHover;
 import io.github.aaron_gh.sandfly.screenreader.gesture.LateTouchTimers;
 import io.github.aaron_gh.sandfly.screenreader.gesture.PinchTracker;
 import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks;
+import io.github.aaron_gh.sandfly.screenreader.nvdaremote.GestureKeys;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SwipeHoldOnLift;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SyntheticTouches;
@@ -3753,14 +3754,16 @@ public class TouchInteractionMonitor
   }
 
   /**
-   * Returns whether the gesture runs a command, is a gesture of Quick Tasks while they are on, a
-   * running script binds it, or the gesture trainer or Perform gesture takes it.
+   * Returns whether the gesture runs a command, is a gesture of Quick Tasks while they are on or has
+   * a key while NVDA Remote gesture keys are on, a running script binds it, or the gesture trainer
+   * or Perform gesture takes it.
    */
   private boolean isGestureAssigned(int gestureId) {
     GestureShortcutMapping mapping = service.getGestureShortcutMapping();
     return (mapping != null
             && (mapping.isAssigned(gestureId)
-                || QuickTasks.takesGesture(mapping.getGestureKey(gestureId))))
+                || QuickTasks.takesGesture(mapping.getGestureKey(gestureId))
+                || GestureKeys.takesGesture(mapping.getGestureKey(gestureId))))
         || Scripts.bindsGesture(gestureId)
         || GestureTrainerHooks.recognizes(gestureId);
   }
@@ -4279,13 +4282,14 @@ public class TouchInteractionMonitor
   }
 
   /**
-   * At the first finger of a touch, gives two-finger swipes to SandFly while Quick Tasks with a
-   * two-finger swipe are on, and back to the app otherwise, where Handle two-finger swipes in
+   * At the first finger of a touch, gives two-finger swipes to SandFly while Quick Tasks or NVDA
+   * Remote gesture keys with a two-finger swipe are on, and back to the app otherwise, where Handle two-finger swipes in
    * SandFly is off.
    */
   private void applyTwoFingerPassthrough() {
     if (twoFingerPassthroughSetting) {
-      gestureDetector.setTwoFingerPassthroughEnabled(!QuickTasks.takesTwoFingerSwipes());
+      gestureDetector.setTwoFingerPassthroughEnabled(
+          !QuickTasks.takesTwoFingerSwipes() && !GestureKeys.takesTwoFingerSwipes());
     }
   }
 
