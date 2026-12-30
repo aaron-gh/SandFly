@@ -105,7 +105,8 @@ object GeminiModel {
       connection.setRequestProperty(API_KEY_HEADER, apiKey)
       val code = connection.responseCode
       if (code != HttpURLConnection.HTTP_OK) {
-        throw IOException(GeminiFailure.httpReason(code, errorBody(connection)))
+        val error = errorBody(connection).orEmpty()
+        throw GeminiFailure.HttpStatusException(code, error, GeminiFailure.httpReason(code, error))
       }
       val body =
         connection.inputStream.use { input ->

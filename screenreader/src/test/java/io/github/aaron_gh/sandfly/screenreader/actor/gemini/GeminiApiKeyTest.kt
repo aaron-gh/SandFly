@@ -59,7 +59,8 @@ class GeminiApiKeyTest {
   fun aStoredKeyIsCleanedWhenRead() {
     val prefs = FakeSharedPreferences()
     prefs.edit().putString(GeminiApiKey.PREF_KEY, "ab\r\ncd").apply()
-    assertEquals("abcd", GeminiApiKey.userKey(prefs))
+    assertEquals(listOf("ab", "cd"), GeminiApiKey.userKeys(prefs))
+    assertEquals("ab", GeminiApiKey.userKey(prefs))
   }
 
   @Test
@@ -69,5 +70,46 @@ class GeminiApiKeyTest {
     GeminiApiKey.setUserKey(prefs, "   ")
     assertFalse(prefs.contains(GeminiApiKey.PREF_KEY))
     assertEquals("built-in", GeminiApiKey.effectiveKey(prefs, "built-in"))
+  }
+
+  @Test
+  fun parseKeysSplitsOnNewlinesAndDeduplicates() {
+    assertEquals(
+      listOf("key-one", "key-two", "short"),
+      GeminiApiKey.parseKeys("  key-one \n\n key-two\r\nshort\nkey-one  "),
+    )
+  }
+
+  @Test
+  fun parseKeysPreservesCommasAndSemicolonsInsideSingleKey() {
+    assertEquals(listOf("abc;def,ghi"), GeminiApiKey.parseKeys("abc;def,ghi"))
+    assertEquals(listOf("abc;def", "sk-short"), GeminiApiKey.parseKeys("abc;def\nsk-short"))
+  }
+
+  @Test
+  fun storageRoundTripsShortAndLongKeys() {
+    val prefs = FakeSharedPreferences()
+    GeminiApiKey.setUserKeys(prefs, listOf("sk-local", "AIzaSyD1234567890abcdef", "abc;def"))
+    assertEquals(
+      listOf("sk-local", "AIzaSyD1234567890abcdef", "abc;def"),
+      GeminiApiKey.userKeys(prefs),
+    )
+    assertEquals("sk-local", GeminiApiKey.userKey(prefs))
+    assertEquals(
+      GeminiApiKey.userKeys(prefs),
+      GeminiApiKey.parseKeys(GeminiApiKey.joinKeys(GeminiApiKey.userKeys(prefs))),
+    )
+  }
+
+  @Test
+  fun aiProviderStoresAndReadsMultipleKeysOnePerLine() {
+    val prefs = FakeSharedPreferences()
+    AiProvider.OPENAI.setApiKeys(prefs, listOf("sk-1", "sk-2", "sk-1"))
+    assertEquals(listOf("sk-1", "sk-2"), AiProvider.OPENAI.apiKeys(prefs))
+    assertEquals("sk-1", AiProvider.OPENAI.apiKey(prefs))
+
+    AiProvider.OPENAI.setApiKeys(prefs, listOf("   ", ""))
+    assertEquals(emptyList<String>(), AiProvider.OPENAI.apiKeys(prefs))
+    assertEquals("", AiProvider.OPENAI.apiKey(prefs))
   }
 }

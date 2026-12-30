@@ -1,0 +1,131 @@
+/*
+ * Copyright 2026 SandFly contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package io.github.aaron_gh.sandfly.screenreader.actor.gemini
+
+import android.content.Context
+import android.text.Editable
+import android.text.InputType
+import android.text.TextWatcher
+import android.view.View
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
+
+/**
+ * Dialog editor showing one labeled single-line edit box per saved API key plus one trailing empty
+ * box. Typing a key into the last box appends a new empty box below; clearing an earlier box
+ * removes it and its label after focus leaves that box so the boxes below move up and renumber.
+ * Line breaks and invisible characters are stripped on save.
+ */
+internal class ApiKeyBoxes private constructor(
+  private val context: Context,
+  val view: View,
+  private val container: LinearLayout,
+) {
+  private data class Entry(val label: TextView, val box: KeyboardSafeEditText)
+
+  private val entries = mutableListOf<Entry>()
+  private var updating = false
+
+  fun keys(): List<String> =
+    entries.map { GeminiApiKey.clean(it.box.text?.toString()) }.filter { it.isNotEmpty() }.distinct()
+
+  private fun populate(savedKeys: List<String>) {
+    savedKeys.forEach { addBox(it, focus = false) }
+    addBox("", focus = savedKeys.isEmpty())
+    if (savedKeys.isNotEmpty()) {
+      entries.firstOrNull()?.box?.let { first -> first.post { first.requestFocus() } }
+    }
+  }
+
+  private fun renumberLabels() {
+    entries.forEachIndexed { index, entry ->
+      entry.label.text = context.getString(R.string.gemini_api_key_hint_numbered, index + 1)
+    }
+  }
+
+  private fun addBox(initialText: String, focus: Boolean) {
+    val box =
+      KeyboardSafeEditText(context).apply {
+        id = View.generateViewId()
+        inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+        isSingleLine = true
+        setText(initialText)
+        if (focus) {
+          post { requestFocus() }
+        }
+      }
+    val label = TextView(context).apply { labelFor = box.id }
+    val entry = Entry(label, box)
+    box.addTextChangedListener(
+      object : TextWatcher {
+        override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+
+        override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
+
+        override fun afterTextChanged(s: Editable?) {
+          if (updating) return
+          updating = true
+          try {
+            val cleaned = GeminiApiKey.clean(s?.toString())
+            val index = entries.indexOf(entry)
+            if (index != -1 && cleaned.isNotEmpty() && index == entries.lastIndex) {
+              addBox("", focus = false)
+            }
+          } finally {
+            updating = false
+          }
+        }
+      }
+    )
+    box.setOnFocusChangeListener { _, hasFocus ->
+      if (hasFocus || updating) return@setOnFocusChangeListener
+      box.post {
+        if (updating || box.isFocused) return@post
+        val index = entries.indexOf(entry)
+        if (index != -1 && index < entries.lastIndex && entries.size > 1) {
+          val cleaned = GeminiApiKey.clean(box.text?.toString())
+          if (cleaned.isEmpty()) {
+            entries.removeAt(index)
+            container.removeView(entry.label)
+            container.removeView(entry.box)
+            renumberLabels()
+          }
+        }
+      }
+    }
+    entries.add(entry)
+    container.addView(label)
+    container.addView(box)
+    renumberLabels()
+  }
+
+  companion object {
+    fun create(context: Context, savedKeys: List<String>): ApiKeyBoxes {
+      val padding = (24 * context.resources.displayMetrics.density).toInt()
+      val container =
+        LinearLayout(context).apply {
+          orientation = LinearLayout.VERTICAL
+          setPadding(padding, 0, padding, 0)
+        }
+      val scrollView = ScrollView(context).apply { addView(container) }
+      return ApiKeyBoxes(context, scrollView, container).apply { populate(savedKeys) }
+    }
+  }
+}

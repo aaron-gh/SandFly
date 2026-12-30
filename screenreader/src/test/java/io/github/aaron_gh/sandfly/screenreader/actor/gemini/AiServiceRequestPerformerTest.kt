@@ -27,12 +27,14 @@ import com.android.volley.ServerError
 import com.android.volley.toolbox.NoCache
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.DataFieldUtils.GeminiResponse
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiRestRequestPerformer.GeminiRestResponseCallback
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.time.Duration
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -45,6 +47,11 @@ import org.robolectric.util.ReflectionHelpers.ClassParameter
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class AiServiceRequestPerformerTest {
+  @Before
+  fun setUp() {
+    ApiKeyPool.clearAll()
+  }
+
   private val validRequest =
     JSONObject()
       .put(
@@ -57,7 +64,7 @@ class AiServiceRequestPerformerTest {
     val failures = mutableListOf<GeminiFailure>()
     val callback = recordingCallback(failures)
     AiServiceRequestPerformer(RuntimeEnvironment.getApplication())
-      .performRequest("http://example.com", "model", "key", JSONObject(), callback)
+      .performRequest("http://example.com", "model", listOf("key"), JSONObject(), callback)
     // The caller starts its progress tone here, which the failure has to stop.
     assertTrue(failures.isEmpty())
     shadowOf(Looper.getMainLooper()).idle()
@@ -73,7 +80,7 @@ class AiServiceRequestPerformerTest {
     performer.performRequest(
       "https://example.com",
       "model",
-      "key",
+      listOf("key"),
       validRequest,
       recordingCallback(failures),
     )
@@ -100,7 +107,7 @@ class AiServiceRequestPerformerTest {
     performer.performRequest(
       "https://example.com",
       "model",
-      "key",
+      listOf("key"),
       validRequest,
       recordingCallback(failures, responses),
     )
@@ -129,7 +136,7 @@ class AiServiceRequestPerformerTest {
     performer.performRequest(
       "https://example.com",
       "model",
-      "key",
+      listOf("key"),
       validRequest,
       recordingCallback(failures),
     )
@@ -157,7 +164,7 @@ class AiServiceRequestPerformerTest {
     performer.performRequest(
       "https://example.com",
       "model",
-      "key",
+      listOf("key"),
       validRequest,
       recordingCallback(failures, responses),
     )
@@ -180,7 +187,7 @@ class AiServiceRequestPerformerTest {
     performer.performRequest(
       "https://example.com",
       "model",
-      "key",
+      listOf("key"),
       validRequest,
       recordingCallback(failures, responses),
     )
@@ -202,7 +209,7 @@ class AiServiceRequestPerformerTest {
     performer.performRequest(
       "https://example.com",
       "model",
-      "key",
+      listOf("key"),
       validRequest,
       recordingCallback(failures),
     )
@@ -226,7 +233,7 @@ class AiServiceRequestPerformerTest {
     performer.performRequest(
       "https://example.com",
       "model",
-      "key",
+      listOf("key"),
       validRequest,
       recordingCallback(failures),
     )
@@ -250,7 +257,7 @@ class AiServiceRequestPerformerTest {
     performer.performRequest(
       "https://example.com",
       "model",
-      "key",
+      listOf("key"),
       validRequest,
       recordingCallback(failures),
     )
@@ -294,7 +301,7 @@ class AiServiceRequestPerformerTest {
     performer.performRequest(
       "https://example.com",
       "model",
-      "key",
+      listOf("key"),
       validRequest,
       recordingCallback(failures),
     )
@@ -320,7 +327,7 @@ class AiServiceRequestPerformerTest {
     performer.performRequest(
       "https://example.com",
       "model",
-      "key",
+      listOf("key"),
       validRequest,
       recordingCallback(failures),
     )
@@ -345,6 +352,183 @@ class AiServiceRequestPerformerTest {
     assertEquals(2, queue.requests.size)
     assertEquals(1, failures.size)
     assertEquals(503, failures.single().statusCode)
+  }
+
+  @Test
+  fun rotatesToSecondKeyOn429() {
+    val queue = RecordingRequestQueue()
+    val performer =
+      AiServiceRequestPerformer(RuntimeEnvironment.getApplication(), queueOverride = queue)
+    val responses = mutableListOf<GeminiResponse>()
+    val failures = mutableListOf<GeminiFailure>()
+
+    performer.performRequest(
+      "https://example.com",
+      "model",
+      listOf("key-1", "key-2"),
+      validRequest,
+      recordingCallback(failures, responses),
+    )
+
+    assertEquals(1, queue.requests.size)
+    assertEquals("Bearer key-1", queue.requests[0].headers["Authorization"])
+
+    queue.requests[0].deliverError(
+      ClientError(NetworkResponse(429, ByteArray(0), false, 0L, emptyList()))
+    )
+    shadowOf(Looper.getMainLooper()).idle()
+
+    assertEquals(2, queue.requests.size)
+    assertEquals("Bearer key-2", queue.requests[1].headers["Authorization"])
+
+    ReflectionHelpers.callInstanceMethod<Any>(
+      queue.requests[1],
+      "deliverResponse",
+      ClassParameter.from(Any::class.java, chatSuccessJson()),
+    )
+    shadowOf(Looper.getMainLooper()).idle()
+
+    assertEquals(1, responses.size)
+    assertTrue(failures.isEmpty())
+  }
+
+  @Test
+  fun doesNotRotateOn401Or403() {
+    val queue = RecordingRequestQueue()
+    val performer =
+      AiServiceRequestPerformer(RuntimeEnvironment.getApplication(), queueOverride = queue)
+    val failures = mutableListOf<GeminiFailure>()
+
+    performer.performRequest(
+      "https://example.com",
+      "model",
+      listOf("key-1", "key-2"),
+      validRequest,
+      recordingCallback(failures),
+    )
+    queue.requests[0].deliverError(
+      ClientError(NetworkResponse(401, ByteArray(0), false, 0L, emptyList()))
+    )
+    shadowOf(Looper.getMainLooper()).idle()
+
+    assertEquals(1, queue.requests.size)
+    assertEquals(1, failures.size)
+    assertEquals(401, failures.single().statusCode)
+
+    performer.performRequest(
+      "https://example.com",
+      "model",
+      listOf("key-1", "key-2"),
+      validRequest,
+      recordingCallback(failures),
+    )
+    queue.requests[1].deliverError(
+      ClientError(NetworkResponse(403, ByteArray(0), false, 0L, emptyList()))
+    )
+    shadowOf(Looper.getMainLooper()).idle()
+
+    assertEquals(2, queue.requests.size)
+    assertEquals(2, failures.size)
+    assertEquals(403, failures.last().statusCode)
+  }
+
+  @Test
+  fun cancelStopsRotationBeforeSecondKey() {
+    val queue = RecordingRequestQueue()
+    val performer =
+      AiServiceRequestPerformer(RuntimeEnvironment.getApplication(), queueOverride = queue)
+    val failures = mutableListOf<GeminiFailure>()
+
+    performer.performRequest(
+      "https://example.com",
+      "model",
+      listOf("key-1", "key-2"),
+      validRequest,
+      recordingCallback(failures),
+    )
+    performer.cancel()
+    queue.requests.single().deliverError(
+      ClientError(NetworkResponse(429, ByteArray(0), false, 0L, emptyList()))
+    )
+    shadowOf(Looper.getMainLooper()).idle()
+
+    assertEquals(1, queue.requests.size)
+    assertTrue(failures.isEmpty())
+  }
+
+  @Test
+  fun localGemmaRequestPerformerRotatesAiServiceKeysOn429() {
+    val context = RuntimeEnvironment.getApplication()
+    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    prefs.edit().clear().putString(AiProvider.PREF_ACTIVE, AiProvider.CLAUDE.id).commit()
+    AiProvider.CLAUDE.setModel(prefs, "claude-test")
+    AiProvider.CLAUDE.setApiKeys(prefs, listOf("key-1", "key-2"))
+
+    val queue = RecordingRequestQueue()
+    val aiService = AiServiceRequestPerformer(context, queueOverride = queue, use = AiUse.DESCRIPTIONS)
+    val performer = LocalGemmaRequestPerformer(context, aiService, queue, AiUse.DESCRIPTIONS)
+    val failures = mutableListOf<GeminiFailure>()
+
+    performer.performRequest(
+      emptyList(),
+      "",
+      validRequest,
+      recordingCallback(failures),
+    )
+
+    assertEquals(1, queue.requests.size)
+    assertEquals("Bearer key-1", queue.requests[0].headers["x-api-key"] ?: queue.requests[0].headers["Authorization"])
+    queue.requests[0].deliverError(
+      ClientError(NetworkResponse(429, ByteArray(0), false, 0L, emptyList()))
+    )
+    shadowOf(Looper.getMainLooper()).idle()
+
+    assertEquals(2, queue.requests.size)
+    assertEquals("Bearer key-2", queue.requests[1].headers["x-api-key"] ?: queue.requests[1].headers["Authorization"])
+    assertTrue(failures.isEmpty())
+  }
+
+  @Test
+  fun streamingRotatesToNextApiKeyOn429BeforeAnyChunk() {
+    val keysUsed = mutableListOf<String>()
+    val transport =
+      AiServiceRequestPerformer.StreamTransport { _, apiKey, _, _, _, listener ->
+        keysUsed += apiKey
+        if (apiKey == "key-1") {
+          listener.onFailure(GeminiFailure.fromResponse(429, """{"error":{"message":"Rate limit"}}"""), null, false)
+        } else {
+          listener.onComplete(AiService.parseChatResponse(chatSuccessJson(), false))
+        }
+        OnlineAiStream.Cancellable {}
+      }
+    val performer =
+      AiServiceRequestPerformer(
+        RuntimeEnvironment.getApplication(),
+        queueOverride = RecordingRequestQueue(),
+        streamTransport = transport,
+      )
+    val responses = mutableListOf<GeminiResponse>()
+    val failures = mutableListOf<GeminiFailure>()
+    val streamingCallback =
+      object : GeminiRestResponseCallback {
+        override fun streams() = true
+        override fun onResponse(response: GeminiResponse) { responses += response }
+        override fun onFailure(failure: GeminiFailure) { failures += failure }
+        override fun onCancelled() {}
+      }
+
+    performer.performRequest(
+      "https://example.com",
+      "gpt-4o",
+      listOf("key-1", "key-2"),
+      validRequest,
+      streamingCallback,
+    )
+    shadowOf(Looper.getMainLooper()).idle()
+
+    assertEquals(listOf("key-1", "key-2"), keysUsed)
+    assertTrue(failures.isEmpty())
+    assertEquals("ok", responses.single().text())
   }
 
   private fun chatSuccessJson(): JSONObject =

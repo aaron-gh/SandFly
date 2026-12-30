@@ -119,6 +119,21 @@ class GeminiLiveSessionTest {
       R.string.live_recognition_session_ended), failures)
   }
 
+  @Test fun setupCompleteRecordsWorkingKeyForPreferredKey() {
+    io.github.aaron_gh.sandfly.screenreader.actor.gemini.ApiKeyPool.clearAll()
+    val now = System.currentTimeMillis()
+    io.github.aaron_gh.sandfly.screenreader.actor.gemini.ApiKeyPool.noteQuotaFailure(
+      "gemini", "old-key", GeminiLiveProtocol.MODEL, "Too Many Requests", now)
+    val session = connect()
+    receive("""{"setupComplete":{}}""")
+    assertEquals(
+      "test-key",
+      io.github.aaron_gh.sandfly.screenreader.actor.gemini.ApiKeyPool.preferredKey(
+        "gemini", listOf("old-key", "test-key"), GeminiLiveProtocol.MODEL, now + 20_000L))
+    session.close()
+    io.github.aaron_gh.sandfly.screenreader.actor.gemini.ApiKeyPool.clearAll()
+  }
+
   @Test fun closingCancelsCaptureTrafficAndDiscardsLateCallbacks() {
     val session = connect()
     session.close()

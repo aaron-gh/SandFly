@@ -67,8 +67,10 @@ import androidx.lifecycle.LiveData
 import io.github.aaron_gh.sandfly.screenreader.BuildConfig
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiProvider
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiService
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiUse
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ApiKeyPool
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiConfiguration
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiApiKey
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager
@@ -717,7 +719,11 @@ class LiveRecognitionActivity : ComponentActivity() {
       AiBackend.GEMINI -> {
         status.setText(R.string.live_recognition_connecting)
         GeminiLiveSession(
-          GeminiApiKey.effectiveKey(prefs, BuildConfig.GEMINI_API_KEY),
+          ApiKeyPool.preferredKey(
+            AiProvider.GEMINI.id,
+            GeminiApiKey.effectiveKeys(prefs, BuildConfig.GEMINI_API_KEY),
+            GeminiLiveProtocol.MODEL,
+          ),
           language,
           onReady = { if (generation == token) status.setText(R.string.live_recognition_camera_on) },
           onResult = onResult,

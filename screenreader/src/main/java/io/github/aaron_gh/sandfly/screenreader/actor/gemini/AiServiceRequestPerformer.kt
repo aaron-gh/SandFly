@@ -23,6 +23,7 @@ import android.os.SystemClock
 import com.android.volley.DefaultRetryPolicy
 import com.android.volley.Request
 import com.android.volley.RequestQueue
+import com.android.volley.Response
 import com.android.volley.toolbox.JsonObjectRequest
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiRestRequestPerformer.GeminiRestResponseCallback
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi
@@ -87,7 +88,7 @@ constructor(
   fun performRequest(
     address: String,
     model: String,
-    apiKey: String,
+    apiKeys: List<String>,
     geminiRequest: JSONObject,
     callback: GeminiRestResponseCallback,
   ) {
@@ -98,7 +99,8 @@ constructor(
       return
     }
     val prefs = SharedPreferencesUtils.getSharedPreferences(appContext)
-    val sandflyPro = use.provider(prefs) == AiProvider.SANDFLY_PRO
+    val provider = use.provider(prefs)
+    val sandflyPro = provider == AiProvider.SANDFLY_PRO
     if (sandflyPro) {
       SandflyAi.features?.aiServiceUnavailable(appContext)?.let {
         failLater(callback, GeminiFailure.spoken(it), gen)
@@ -113,6 +115,9 @@ constructor(
         return
       }
     val wantsJson = AiService.wantsJson(geminiRequest)
+    val scope = provider.id
+    val keysToTry =
+      if (apiKeys.isEmpty()) listOf("") else ApiKeyPool.availableKeys(scope, apiKeys, model)
     // A service that refused stream once is sent requests as one from then on. SandFly Pro before
     // streaming ignores stream and answers as one, which is read as such.
     if (callback.streams() && !endpointsWithoutStreaming.contains(endpointKey(address, model))) {
@@ -120,7 +125,10 @@ constructor(
       sendStreaming(
         address,
         model,
-        apiKey,
+        scope,
+        keysToTry,
+        apiKeys.size,
+        0,
         chatRequest,
         wantsJson,
         sandflyPro,
@@ -135,7 +143,10 @@ constructor(
     send(
       address,
       model,
-      apiKey,
+      scope,
+      keysToTry,
+      apiKeys.size,
+      0,
       chatRequest,
       wantsJson,
       sandflyPro,
@@ -155,7 +166,10 @@ constructor(
   private fun sendStreaming(
     address: String,
     model: String,
-    apiKey: String,
+    scope: String,
+    keysToTry: List<String>,
+    totalKeys: Int,
+    keyIndex: Int,
     chatRequest: JSONObject,
     wantsJson: Boolean,
     sandflyPro: Boolean,
@@ -166,6 +180,7 @@ constructor(
     retryGen: Long,
   ) {
     if (gen != cancelGeneration.get()) return
+    val apiKey = keysToTry[keyIndex]
     var call: OnlineAiStream.Cancellable? = null
     val listener =
       object : OnlineAiStream.Listener {
@@ -176,7 +191,10 @@ constructor(
         override fun onComplete(response: DataFieldUtils.GeminiResponse) {
           mainHandler.post {
             call?.let { activeStreams.remove(it) }
-            if (gen == cancelGeneration.get()) callback.onResponse(response)
+            if (gen == cancelGeneration.get()) {
+              if (!sandflyPro) ApiKeyPool.noteSuccess(scope, apiKey)
+              callback.onResponse(response)
+            }
           }
         }
 
@@ -195,7 +213,10 @@ constructor(
               send(
                 address,
                 model,
-                apiKey,
+                scope,
+                keysToTry,
+                totalKeys,
+                keyIndex,
                 chatRequest,
                 wantsJson,
                 sandflyPro,
@@ -208,6 +229,31 @@ constructor(
               return@post
             }
             val reported = failure(failure.fromAiService(), sandflyPro)
+            if (
+              !emittedAnyChunk &&
+                !sandflyPro &&
+                ApiKeyPool.onFailure(scope, apiKey, model, reported, totalKeys) &&
+                keyIndex + 1 < keysToTry.size
+            ) {
+              LogUtils.w(TAG, "AI service quota reached, trying next API key: %s", reported.logMessage)
+              sendStreaming(
+                address,
+                model,
+                scope,
+                keysToTry,
+                totalKeys,
+                keyIndex + 1,
+                chatRequest,
+                wantsJson,
+                false,
+                callback,
+                round,
+                firstAt,
+                gen,
+                retryGen,
+              )
+              return@post
+            }
             val delayMs =
               if (emittedAnyChunk) -1L
               else retryDelayMs(reported, headers, round, firstAt, retryGen, sandflyPro)
@@ -222,7 +268,10 @@ constructor(
                   sendStreaming(
                     address,
                     model,
-                    apiKey,
+                    scope,
+                    keysToTry,
+                    totalKeys,
+                    keyIndex,
                     chatRequest,
                     wantsJson,
                     sandflyPro,
@@ -255,7 +304,10 @@ constructor(
   private fun send(
     address: String,
     model: String,
-    apiKey: String,
+    scope: String,
+    keysToTry: List<String>,
+    totalKeys: Int,
+    keyIndex: Int,
     chatRequest: JSONObject,
     wantsJson: Boolean,
     sandflyPro: Boolean,
@@ -266,6 +318,7 @@ constructor(
     retryGen: Long,
   ) {
     if (gen != cancelGeneration.get()) return
+    val apiKey = keysToTry[keyIndex]
     val request =
       object :
         JsonObjectRequest(
@@ -275,16 +328,42 @@ constructor(
           { response ->
             if (gen == cancelGeneration.get()) {
               try {
-                callback.onResponse(AiService.parseChatResponse(response, wantsJson))
+                val parsed = AiService.parseChatResponse(response, wantsJson)
+                ApiKeyPool.noteSuccess(scope, apiKey)
+                callback.onResponse(parsed)
               } catch (e: JSONException) {
                 callback.onFailure(GeminiFailure.other("Could not read the answer: $e"))
               }
             }
           },
-          { error ->
+          Response.ErrorListener { error ->
             if (gen == cancelGeneration.get()) {
               val failure =
                 failure(GeminiFailure.fromVolleyError(error).fromAiService(), sandflyPro)
+              if (
+                !sandflyPro &&
+                  ApiKeyPool.onFailure(scope, apiKey, model, failure, totalKeys) &&
+                  keyIndex + 1 < keysToTry.size
+              ) {
+                LogUtils.w(TAG, "AI service quota reached, trying next API key: %s", failure.logMessage)
+                send(
+                  address,
+                  model,
+                  scope,
+                  keysToTry,
+                  totalKeys,
+                  keyIndex + 1,
+                  chatRequest,
+                  wantsJson,
+                  false,
+                  callback,
+                  round,
+                  firstAt,
+                  gen,
+                  retryGen,
+                )
+                return@ErrorListener
+              }
               val headers = error.networkResponse?.headers
               val delayMs = retryDelayMs(failure, headers, round, firstAt, retryGen, sandflyPro)
               if (delayMs >= 0) {
@@ -295,7 +374,10 @@ constructor(
                       send(
                         address,
                         model,
-                        apiKey,
+                        scope,
+                        keysToTry,
+                        totalKeys,
+                        keyIndex,
                         chatRequest,
                         wantsJson,
                         false,
