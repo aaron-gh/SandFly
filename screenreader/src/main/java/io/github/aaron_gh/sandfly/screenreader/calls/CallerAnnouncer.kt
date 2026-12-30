@@ -102,20 +102,25 @@ constructor(
   private var countReachedFor: CharSequence? = null
   private var countReachedAt = 0L
 
-  /** A call notification from the notification listener that was not an incoming call. */
+  /**
+   * A call notification from the notification listener or an accessibility event that was not an
+   * incoming call. [spoken] is whether its announcement was said as it arrived, which only
+   * notifications from accessibility events are.
+   */
   private class NotIncoming(
     val packageName: CharSequence?,
     val notification: Notification,
     val dnd: Boolean,
     val allowedDuringDnd: Boolean,
     val at: Long,
+    val spoken: Boolean = false,
   )
 
   /**
-   * The last call notification from the listener that was not an incoming call, posted while no
-   * call rang or was in progress, until the call state changes. Some phone apps, such as OnePlus's,
-   * post the notification of an incoming call just before the call state turns ringing; it is
-   * handled again if the call state turns ringing within [LATE_RINGING_MS].
+   * The last call notification that was not an incoming call, posted while no call rang or was in
+   * progress, until the call state changes. Some phone apps, such as OnePlus's, post the
+   * notification of an incoming call just before the call state turns ringing; it is handled again
+   * if the call state turns ringing within [LATE_RINGING_MS].
    */
   private var notIncoming: NotIncoming? = null
 
@@ -159,6 +164,8 @@ constructor(
   /** Notes the notification of an incoming call, from an accessibility event. */
   @MainThread
   fun onIncomingCall(notification: Notification) {
+    // A call notification before it, which wasn't an incoming call, is this call's.
+    notIncoming = null
     val caller = callerText(context, notification)
     if (caller.isBlank()) return
     lastCaller = caller
@@ -293,6 +300,40 @@ constructor(
     return announceFromListener(packageName, notification, dnd, allowedDuringDnd)
   }
 
+  /**
+   * Notes a call notification of [packageName] from an accessibility event that was not an incoming
+   * call, unless a call rings or is in progress. [spoken] is whether its announcement is said, which
+   * Do Not Disturb has allowed; the call state turning ringing within [LATE_RINGING_MS] then repeats
+   * it as Announce caller says, or says it if it wasn't said.
+   */
+  @MainThread
+  fun onNotIncomingCallEvent(packageName: CharSequence?, notification: Notification, spoken: Boolean) {
+    notIncoming =
+      if (callState.asInt == TelephonyManager.CALL_STATE_IDLE) {
+        NotIncoming(packageName, notification, dnd = false, allowedDuringDnd = true, at = clock(), spoken = spoken)
+      } else null
+  }
+
+  /**
+   * Takes [late], whose announcement was said as it arrived, as the incoming call's: that
+   * announcement counts as the first, and the caller is repeated as Announce caller says. Returns
+   * false when Announce caller is off or the number of announcements chosen was said already.
+   */
+  @MainThread
+  private fun takeSpokenAsIncoming(late: NotIncoming): Boolean {
+    onIncomingCall(late.notification)
+    if (!announcesIncomingCalls()) {
+      noteNotAnnounced(NOT_ANNOUNCED_OFF)
+      return false
+    }
+    if (!onIncomingCallAnnounced()) {
+      noteNotAnnounced(NOT_ANNOUNCED_COUNT)
+      return false
+    }
+    ReportNotes.calls.add("Caller announced with the call notification: ${volumeNote(context)}")
+    return true
+  }
+
   /** Announces the incoming call [notification] from the notification listener, as allowed. */
   @MainThread
   private fun announceFromListener(
@@ -371,7 +412,11 @@ constructor(
           "Call notification of ${late.packageName} taken as incoming: call state turned ringing"
         )
         val announced =
-          announceFromListener(late.packageName, late.notification, late.dnd, late.allowedDuringDnd)
+          if (late.spoken) {
+            takeSpokenAsIncoming(late)
+          } else {
+            announceFromListener(late.packageName, late.notification, late.dnd, late.allowedDuringDnd)
+          }
         if (announced) {
           late.packageName?.let { NotificationReader.noteCall(it.toString(), late.notification) }
         }

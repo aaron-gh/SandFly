@@ -105,6 +105,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActio
 import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils;
 import io.github.aaron_gh.sandfly.screenreader.utils.SandFlyFeatureSupport;
 import io.github.aaron_gh.sandfly.screenreader.web.BrowseRoles;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseTextCursor;
 import io.github.aaron_gh.sandfly.screenreader.web.GeckoScroll;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
@@ -4567,6 +4568,11 @@ public class FocusProcessorForLogicalNavigation {
       // Another move, such as one back, replaces the moves waiting for more of the page.
       BrowseBuffers.dropPendingMove();
     }
+    if (!runningWaitingMove) {
+      // A new move: its waits for an item that is gone count from now.
+      browseItemGoneReads = 0;
+      browseItemGoneSince = 0;
+    }
     @Nullable BrowseBuffer buffer = BrowseBuffers.bufferFor(currentFocus);
     if (buffer == null && currentFocus.equals(BrowseBuffers.getFocusedItem())) {
       // Browse mode's item is gone from the page, so it is on no page by its parents.
@@ -4703,33 +4709,45 @@ public class FocusProcessorForLogicalNavigation {
       }
       return true;
     }
-    AccessibilityNodeInfoCompat target = buffer.getItems().get(index).getNode();
-    if (!target.refresh()) {
-      // A page that draws its items again, such as a menu in Uber Eats, often puts the new node
-      // where the old one was: the move goes on to it at once, and the page is read again.
-      AccessibilityNodeInfoCompat drawnAgain = BrowseBuffers.findAgain(buffer, index);
-      if (drawnAgain != null) {
-        LogUtils.d(TAG, "Browse buffer item %d drawn again in its place", index);
-        BrowseBuffers.markPageChanged(buffer.getRoot().getWindowId());
-        target = drawnAgain;
-      }
-    }
-    if (!target.refresh()) {
+    @Nullable AccessibilityNodeInfoCompat target = refreshedBrowseTarget(buffer, index);
+    if (target == null) {
       // The page changed under the buffer. Reading it again here held up the main thread for 2 s
       // on a long page: the page is read again off the main thread, and the move waits for it.
       if (!buffer.getRoot().refresh()) {
         return false;
       }
-      if (movingAfterWholeRead && ++browseItemGoneReads > MAX_BROWSE_ITEM_GONE_READS) {
-        // A page that keeps drawing its items again while it is read.
+      long now = SystemClock.uptimeMillis();
+      boolean waitedLong =
+          browseItemGoneSince != 0 && now - browseItemGoneSince >= MAX_BROWSE_ITEM_GONE_MS;
+      if (browseItemGoneSince == 0) {
+        browseItemGoneSince = now;
+      }
+      // A page that keeps drawing its items again while it is read.
+      boolean readsUsedUp =
+          movingAfterWholeRead && ++browseItemGoneReads > MAX_BROWSE_ITEM_GONE_READS;
+      // A page read in part gives the move the same nodes on each step of its read, which stay
+      // gone until the read ends, 5 s on a long menu (SandFly#553): after a while, the move goes
+      // on to the next item still on the page.
+      int live =
+          (waitedLong || readsUsedUp) && !jump && targetType == NavigationTarget.TARGET_DEFAULT
+              ? liveItemAfter(buffer, index, !backward)
+              : -1;
+      if (live >= 0) {
+        LogUtils.d(TAG, "Browse buffer item %d gone: going on to item %d", index, live);
+        BrowseBuffers.markPageChanged(buffer.getRoot().getWindowId());
+        index = live;
+        target = buffer.getItems().get(live).getNode();
+      } else if (readsUsedUp) {
         LogUtils.d(TAG, "Browse buffer item gone after the page was read again");
         browseItemGoneReads = 0;
+        browseItemGoneSince = 0;
         return false;
+      } else {
+        LogUtils.d(TAG, "Browse buffer item gone: waiting for the page to be read again");
+        BrowseBuffers.markPageChanged(buffer.getRoot().getWindowId());
+        waitForMoreOfPage(buffer, currentFocus, pivotGiven, navigationAction, eventId, steps);
+        return true;
       }
-      LogUtils.d(TAG, "Browse buffer item gone: waiting for the page to be read again");
-      BrowseBuffers.markPageChanged(buffer.getRoot().getWindowId());
-      waitForMoreOfPage(buffer, currentFocus, pivotGiven, navigationAction, eventId, steps);
-      return true;
     }
     // A move by heading to a heading of several items, such as a forum's name and its New posts
     // link, says the whole heading, as the heading is what the move went to.
@@ -4739,7 +4757,10 @@ public class FocusProcessorForLogicalNavigation {
       return false;
     }
     BrowseBuffers.noteFocused(target, buffer, index);
+    // Moves by character and word start again at the start or end of the item moved to.
+    BrowseTextCursor.reset();
     browseItemGoneReads = 0;
+    browseItemGoneSince = 0;
     if (BrowseRoles.isGecko(target)) {
       ScrollEventInterpreter.onNavigation(target.getWindowId());
     }
@@ -4752,6 +4773,25 @@ public class FocusProcessorForLogicalNavigation {
     }
     showWebItemOnScreen(target, eventId);
     return true;
+  }
+
+  /** A live buffer item needs only one read from the app before the focus action. */
+  @VisibleForTesting
+  static @Nullable AccessibilityNodeInfoCompat refreshedBrowseTarget(BrowseBuffer buffer, int index) {
+    AccessibilityNodeInfoCompat target = buffer.getItems().get(index).getNode();
+    if (target.refresh()) {
+      return target;
+    }
+    // A page that draws its items again, such as a menu in Uber Eats, often puts the new node
+    // where the old one was: the move goes on to it at once, and the page is read again.
+    AccessibilityNodeInfoCompat drawnAgain = BrowseBuffers.findAgain(buffer, index);
+    if (drawnAgain != null) {
+      LogUtils.d(TAG, "Browse buffer item %d drawn again in its place", index);
+      BrowseBuffers.markPageChanged(buffer.getRoot().getWindowId());
+      target = drawnAgain;
+    }
+    // Check the replacement, or retry the original node if the page gave none.
+    return target.refresh() ? target : null;
   }
 
   private static boolean isHeadingTarget(int targetType) {
@@ -4771,6 +4811,18 @@ public class FocusProcessorForLogicalNavigation {
 
   // Most reads a move waits for while the page keeps drawing its item again.
   private static final int MAX_BROWSE_ITEM_GONE_READS = 3;
+
+  // When a move first found its item gone, in SystemClock.uptimeMillis(), or 0.
+  private long browseItemGoneSince;
+
+  // How long a move waits for an item that is gone before it goes on to the next item still there.
+  @VisibleForTesting static final long MAX_BROWSE_ITEM_GONE_MS = 1000;
+
+  // Most items after one that is gone that a move tries before it waits for the page again.
+  private static final int MAX_LIVE_ITEM_TRIES = 4;
+
+  // Whether a move that waited for more of the page is running.
+  private boolean runningWaitingMove;
 
   /**
    * Has the move of {@code steps} items from {@code pivot} wait for more of the page of {@code
@@ -4793,10 +4845,12 @@ public class FocusProcessorForLogicalNavigation {
           int waitingSteps = Math.max(1, waitingBrowseSteps);
           waitingBrowseSteps = 0;
           movingAfterWholeRead = lastChance;
+          runningWaitingMove = true;
           try {
             navigateInBrowseBuffer(pivot, navigationAction, eventId, waitingSteps, pivotGiven);
           } finally {
             movingAfterWholeRead = false;
+            runningWaitingMove = false;
           }
         });
   }
@@ -4807,6 +4861,26 @@ public class FocusProcessorForLogicalNavigation {
         && a.actionType == b.actionType
         && a.targetType == b.targetType
         && a.searchDirection == b.searchDirection;
+  }
+
+  /**
+   * The index of the first item after the item at {@code index} of {@code buffer}, going {@code
+   * forward} or back, whose node is still on the page, of at most {@link #MAX_LIVE_ITEM_TRIES}
+   * items; -1 if there is none.
+   */
+  @VisibleForTesting
+  static int liveItemAfter(BrowseBuffer buffer, int index, boolean forward) {
+    int at = index;
+    for (int tries = 0; tries < MAX_LIVE_ITEM_TRIES; tries++) {
+      at = buffer.next(at, forward, i -> true);
+      if (at < 0) {
+        return -1;
+      }
+      if (buffer.getItems().get(at).getNode().refresh()) {
+        return at;
+      }
+    }
+    return -1;
   }
 
   // Whether a browse buffer move goes on after waiting for the whole page to be read.
@@ -7770,6 +7844,9 @@ public class FocusProcessorForLogicalNavigation {
             && isPlainVerticalScrollView(scrollable);
     @Nullable NativeScrollFinish finish =
         watchScrollViewEnd ? nativeScrollFinish(scrollable, pivot, contentUp) : null;
+    // Read before the scroll action, which moves the offset it starts from.
+    @Nullable NativePageScroll page =
+        watchScrollViewEnd && finish == null ? nativePageScroll(scrollable, contentUp) : null;
     // The next scroll callback resets lastScrollWasJump. Check the original swipe first.
     boolean finishRecoveredPage = lastScrollWasJump
         && followsPageRecovery(navigationAction.autoScrollAttempt, navigationSerial,
@@ -7883,6 +7960,10 @@ public class FocusProcessorForLogicalNavigation {
             if (finish != null) {
               track.scrollViewEnd.expectedY = finish.targetY();
               track.scrollViewEnd.expectedDeltaY = finish.targetY() - finish.startY();
+            } else if (page != null && track.quietAtStart) {
+              // A view still moving when the action came starts its page from another offset.
+              track.scrollViewEnd.pageTargetY = page.targetY();
+              track.scrollViewEnd.expectedDeltaY = page.targetY() - page.startY();
             }
             watchedScrollViewEnd = track.scrollViewEnd;
           }
@@ -7996,6 +8077,51 @@ public class FocusProcessorForLogicalNavigation {
     return new NativeScrollFinish(drawing.top, targetY, viewport, shown, scrollable.getChildCount());
   }
 
+  /** Where the page scroll action of a native ScrollView starts and ends. */
+  private record NativePageScroll(int startY, int targetY) {}
+
+  /**
+   * The offsets of the page scroll that the action of a native ScrollView makes from its current
+   * offset, or null when its end can't be told before the action.
+   */
+  @SuppressWarnings("deprecation") // The drawing rect of a native View includes its scroll offset.
+  private static @Nullable NativePageScroll nativePageScroll(
+      AccessibilityNodeInfoCompat scrollable, boolean towardBottom) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+      return null;
+    }
+    Rect drawing = new Rect();
+    scrollable.getBoundsInParent(drawing);
+    if (drawing.left != 0) {
+      return null;
+    }
+    int maxY = ScrollEventInterpreter.measuredVerticalScrollMax(scrollable.unwrap(), drawing.top);
+    int targetY = nativePageTargetY(drawing.top, drawing.height(), maxY, towardBottom);
+    return targetY < 0 ? null : new NativePageScroll(drawing.top, targetY);
+  }
+
+  /**
+   * Where a page scroll action of a native ScrollView without vertical padding ends: one view
+   * height from {@code scrollY}, as ScrollView and NestedScrollView move. Returns -1 when the page
+   * reaches or passes a limit, which {@link #isVerticalScrollLimit} confirms instead, or when the
+   * values are not a valid offset in a known range. With vertical padding the page is shorter, so
+   * the view never stops at this offset.
+   */
+  @VisibleForTesting
+  static int nativePageTargetY(int scrollY, int height, int maxScrollY, boolean towardBottom) {
+    if (maxScrollY <= 0 || height <= 0 || scrollY < 0 || scrollY > maxScrollY) {
+      return -1;
+    }
+    int targetY = towardBottom ? scrollY + height : scrollY - height;
+    return targetY > 0 && targetY < maxScrollY ? targetY : -1;
+  }
+
+  /** Whether a scroll event of the view reports it at the page target {@code targetY}. */
+  @VisibleForTesting
+  static boolean isPageTargetEvent(int scrollY, int maxScrollY, int targetY) {
+    return targetY > 0 && scrollY == targetY && maxScrollY > targetY;
+  }
+
   @SuppressWarnings("deprecation") // The view must still be at the original offset.
   private void finishShortNativeScroll(
       AccessibilityNodeInfoCompat scrollable, AccessibilityNodeInfoCompat pivot,
@@ -8032,6 +8158,12 @@ public class FocusProcessorForLogicalNavigation {
     int eventCount = -1;
     int expectedY = -1;
     int expectedDeltaY;
+    /** Where the page scroll of the action ends, or -1 when that isn't known. */
+    int pageTargetY = -1;
+    /** {@link #scrollEventCount} at the last event at {@link #pageTargetY}, or -1. */
+    private int pageEventCount = -1;
+    /** Whether the view was confirmed at the page target rather than at its limit. */
+    boolean confirmedPage;
 
     ScrollViewEnd(AccessibilityNodeInfoCompat node, long startedAt, boolean towardBottom) {
       this.node = node;
@@ -8041,21 +8173,43 @@ public class FocusProcessorForLogicalNavigation {
 
     void noteEvent(AccessibilityEvent event) {
       long elapsed = event.getEventTime() - startedAt;
-      if (elapsed >= 0
+      boolean limit =
+          isVerticalScrollLimit(event.getScrollY(), event.getMaxScrollY(), towardBottom);
+      boolean page = isPageTargetEvent(event.getScrollY(), event.getMaxScrollY(), pageTargetY);
+      if ((limit || page)
+          && elapsed >= 0
           && elapsed < WATCH_MAX_MS
           && event.getWindowId() == node.getWindowId()
-          && isVerticalScrollLimit(event.getScrollY(), event.getMaxScrollY(), towardBottom)
           && TextUtils.equals(event.getClassName(), node.getClassName())
           && node.unwrap().equals(
               Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
                   ? event.getSource(0)
                   : event.getSource())) {
-        eventCount = scrollEventCount;
+        if (limit) {
+          eventCount = scrollEventCount;
+        }
+        if (page) {
+          pageEventCount = scrollEventCount;
+        }
       }
     }
 
     @SuppressWarnings("deprecation") // The drawing rect confirms the immediate move.
     boolean isConfirmed() {
+      if (pageEventCount >= 0) {
+        // The scroll ends at the page target, so an event there with no event after it shows the
+        // view stopped. The refreshed offset must still be the target; otherwise it moved on.
+        boolean latest = pageEventCount == scrollEventCount;
+        pageEventCount = -1;
+        Rect drawing = new Rect();
+        if (latest && node.refresh()) {
+          node.getBoundsInParent(drawing);
+          if (drawing.left == 0 && drawing.top == pageTargetY) {
+            confirmedPage = true;
+            return true;
+          }
+        }
+      }
       if (expectedY >= 0) {
         int y = expectedY;
         expectedY = -1;
@@ -10376,6 +10530,8 @@ public class FocusProcessorForLogicalNavigation {
         }
         return;
       }
+      boolean reachedPageTarget =
+          reachedScrollViewEnd && scrollViewEnd != null && scrollViewEnd.confirmedPage;
       int deltaY = scrollDeltaSumY - scrollStartDeltaSumY;
       if (deltaY == 0 && reachedScrollViewEnd) {
         deltaY = scrollViewEnd.expectedDeltaY;
@@ -10399,11 +10555,13 @@ public class FocusProcessorForLogicalNavigation {
       learnOneEventList(track.scrollable, events, uptime - lastScrollEventUptime, deltaY);
       LogUtils.d(
           TAG,
-          "List stopped %d ms after the scroll: %d events, deltaY=%d, exact ScrollView end=%s.",
+          "List stopped %d ms after the scroll: %d events, deltaY=%d, exact ScrollView end=%s,"
+              + " page=%s.",
           elapsed,
           events,
           deltaY,
-          reachedScrollViewEnd);
+          reachedScrollViewEnd && !reachedPageTarget,
+          reachedPageTarget);
       listSettled = !finishedAfterFailedRead;
       if (!reachedScrollViewEnd) {
         track.scrollable.refresh();

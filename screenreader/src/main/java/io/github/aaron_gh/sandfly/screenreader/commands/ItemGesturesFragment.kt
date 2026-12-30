@@ -26,6 +26,7 @@ import androidx.preference.PreferenceGroup
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.gesture.ItemGestures
 import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift
+import io.github.aaron_gh.sandfly.screenreader.gesture.TwoFingerSwipes
 import io.github.aaron_gh.sandfly.screenreader.macros.ConditionEditorFragment
 import io.github.aaron_gh.sandfly.screenreader.macros.Macros
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
@@ -91,6 +92,9 @@ class ItemGestureRuleFragment : GestureCommandsFragment(R.string.title_pref_item
   private val rule: ItemGestures.Rule?
     get() = ItemGestures.read(prefs).firstOrNull { it.id == id }
 
+  override fun handlesTwoFingerSwipes(): Boolean =
+    TwoFingerSwipes.isOnIn(requireContext(), rule?.twoFingerSwipes)
+
   override fun getTitle(): CharSequence = rule?.name ?: getText(R.string.title_pref_item_gestures)
 
   override fun build(screen: PreferenceGroup) {
@@ -131,6 +135,13 @@ class ItemGestureRuleFragment : GestureCommandsFragment(R.string.title_pref_item
       screen.addPreference(
         HeldTouchExploresSwitch.create(requireContext(), rule.heldTouchExplores) { value ->
           update { it.copy(heldTouchExplores = value) }
+        }
+      )
+    }
+    if (TwoFingerSwipes.isSupported()) {
+      screen.addPreference(
+        TwoFingerSwipesSwitch.create(requireContext(), rule.twoFingerSwipes) { value ->
+          update { it.copy(twoFingerSwipes = value) }
         }
       )
     }

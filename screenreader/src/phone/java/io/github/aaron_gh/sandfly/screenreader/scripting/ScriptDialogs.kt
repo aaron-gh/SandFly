@@ -240,7 +240,7 @@ class ScriptDialogs(private val context: Context) {
   }
 
   fun add(owner: String, id: Int, item: JSONObject, after: String?) = onMain {
-    formOf(owner, id)?.takeIf { it.size < MAX_ITEMS }?.add(item, after)
+    formOf(owner, id)?.takeIf { it.size + ScriptForm.count(item) <= MAX_ITEMS }?.add(item, after)
   }
 
   fun remove(owner: String, id: Int, item: String) = onMain { formOf(owner, id)?.remove(item) }

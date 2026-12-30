@@ -485,6 +485,23 @@ public class BrailleUserPreferences {
   }
 
   /**
+   * Reads whether a space or new line typed on the braille keyboard after an abbreviation of the
+   * Abbreviations list puts its text in its place. Off by default.
+   */
+  public static boolean readExpandAbbreviations(Context context) {
+    return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .getBoolean(context.getString(R.string.pref_brailleime_expand_abbreviations), false);
+  }
+
+  /** Writes whether the braille keyboard expands abbreviations. */
+  public static void writeExpandAbbreviations(Context context, boolean on) {
+    getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .edit()
+        .putBoolean(context.getString(R.string.pref_brailleime_expand_abbreviations), on)
+        .apply();
+  }
+
+  /**
    * Reads whether the braille keyboard changes back to the previous keyboard when it's hidden or
    * its text field is left.
    */
@@ -528,6 +545,45 @@ public class BrailleUserPreferences {
         .edit()
         .putBoolean(context.getString(R.string.pref_brailleime_quick_calibration), quickCalibration)
         .apply();
+  }
+
+  /**
+   * The dot hold delays offered for the braille keyboard, in milliseconds; 0 is the touch and hold
+   * delay of the system. Shorter delays would turn dots that a typist presses slowly into holds,
+   * which type nothing.
+   */
+  public static final int[] DOT_HOLD_DELAY_CHOICES_MS = {
+    0, 250, 300, 350, 400, 500, 600, 800, 1000, 1500
+  };
+
+  /** The shortest dot hold delay of the braille keyboard, in milliseconds. */
+  public static final int DOT_HOLD_DELAY_MIN_MS = 250;
+
+  /** The longest dot hold delay of the braille keyboard, in milliseconds. */
+  public static final int DOT_HOLD_DELAY_MAX_MS = 1500;
+
+  /**
+   * Reads how long dots of the braille keyboard are held, without fingers added or lifted, before
+   * they count as held dots for gestures such as hold and swipe, in milliseconds. 0 uses the touch
+   * and hold delay of the system.
+   */
+  public static int readDotHoldDelayMs(Context context) {
+    String value =
+        getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+            .getString(context.getString(R.string.pref_brailleime_dot_hold_delay), "0");
+    return dotHoldDelayMs(value);
+  }
+
+  /** The dot hold delay that a stored {@code value} gives: 0, or within the offered range. */
+  @VisibleForTesting
+  static int dotHoldDelayMs(@Nullable String value) {
+    int ms;
+    try {
+      ms = value == null ? 0 : Integer.parseInt(value);
+    } catch (NumberFormatException e) {
+      return 0;
+    }
+    return ms <= 0 ? 0 : Math.max(DOT_HOLD_DELAY_MIN_MS, Math.min(DOT_HOLD_DELAY_MAX_MS, ms));
   }
 
   /** The largest ignored edge of the braille keyboard, in millimeters. */

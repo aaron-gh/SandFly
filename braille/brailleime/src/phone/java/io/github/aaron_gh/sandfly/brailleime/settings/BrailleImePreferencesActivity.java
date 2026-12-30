@@ -34,6 +34,7 @@ import android.text.Spanned;
 import android.text.method.LinkMovementMethod;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.widget.TextView;
 import androidx.annotation.VisibleForTesting;
 import androidx.preference.ListPreference;
@@ -123,6 +124,8 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
         "io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity";
     private static final String CUSTOM_CHARACTERS_FRAGMENT =
         "io.github.aaron_gh.sandfly.screenreader.braille.CustomBrailleCharactersFragment";
+    private static final String ABBREVIATIONS_FRAGMENT =
+        "io.github.aaron_gh.sandfly.screenreader.keyboard.AbbreviationsFragment";
     /** The widths offered for each ignored edge of the keyboard, in millimeters; 0 is off. */
     private static final int[] IGNORED_EDGE_CHOICES_MM = {0, 2, 4, 6, 8, 10, 15, 20, 30};
     private Preference brailleGradePreference;
@@ -389,6 +392,26 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
       }
 
       {
+        SwitchPreferenceCompat expandAbbreviationsPref =
+            findPreference(getString(R.string.pref_brailleime_expand_abbreviations));
+        expandAbbreviationsPref.setChecked(
+            BrailleUserPreferences.readExpandAbbreviations(getContext()));
+        expandAbbreviationsPref.setOnPreferenceClickListener(
+            preference -> {
+              BrailleUserPreferences.writeExpandAbbreviations(
+                  getContext(), ((SwitchPreferenceCompat) preference).isChecked());
+              return true;
+            });
+        // The Abbreviations list of the SandFly keyboard, a screen of SandFly's settings.
+        Preference abbreviationsPref =
+            findPreference(getString(R.string.pref_brailleime_abbreviations));
+        abbreviationsPref.setIntent(
+            new Intent()
+                .setClassName(getContext(), SANDFLY_SETTINGS_ACTIVITY)
+                .putExtra(PreferencesActivity.FRAGMENT_NAME, ABBREVIATIONS_FRAGMENT));
+      }
+
+      {
         SwitchPreferenceCompat returnToPreviousKeyboardPref =
             findPreference(getString(R.string.pref_brailleime_return_to_previous_keyboard));
         returnToPreviousKeyboardPref.setChecked(
@@ -478,6 +501,8 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
       configureIgnoredEdgePref(R.string.pref_brailleime_ignored_edge_left);
       configureIgnoredEdgePref(R.string.pref_brailleime_ignored_edge_right);
 
+      configureDotHoldDelayPref();
+
       // Preferred braille grade
       updateBrailleGradeSummary();
     }
@@ -533,6 +558,34 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
             mm == 0
                 ? getString(R.string.value_ignored_edge_off)
                 : getString(R.string.value_ignored_edge_cm, centimeters.format(mm / 10.0));
+      }
+      pref.setEntryValues(values);
+      pref.setEntries(entries);
+      if (pref.findIndexOfValue(pref.getValue()) < 0) {
+        pref.setValue("0");
+      }
+      pref.setSummaryProvider(preference -> ((ListPreference) preference).getEntry());
+    }
+
+    /** Sets up how long dots are held before they count as held dots, stored in milliseconds. */
+    private void configureDotHoldDelayPref() {
+      ListPreference pref = findPreference(getString(R.string.pref_brailleime_dot_hold_delay));
+      if (pref == null) {
+        return;
+      }
+      NumberFormat milliseconds = NumberFormat.getIntegerInstance();
+      int[] choices = BrailleUserPreferences.DOT_HOLD_DELAY_CHOICES_MS;
+      CharSequence[] values = new CharSequence[choices.length];
+      CharSequence[] entries = new CharSequence[choices.length];
+      for (int i = 0; i < choices.length; i++) {
+        int ms = choices[i];
+        values[i] = String.valueOf(ms);
+        entries[i] =
+            ms == 0
+                ? getString(
+                    R.string.value_dot_hold_delay_system,
+                    milliseconds.format(ViewConfiguration.getLongPressTimeout()))
+                : getString(R.string.value_dot_hold_delay_ms, milliseconds.format(ms));
       }
       pref.setEntryValues(values);
       pref.setEntries(entries);

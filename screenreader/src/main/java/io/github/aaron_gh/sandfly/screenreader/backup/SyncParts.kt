@@ -160,6 +160,7 @@ object SyncParts {
       "pref_dictation_parakeet_model",
       "pref_dictation_whisper_gpu",
       "pref_whisper_custom_model_name",
+      "pref_gigaam_custom_model_name",
       "pref_external_displays_allowed",
       "pref_external_displays_denied",
       "pref_external_displays_signers",
@@ -174,7 +175,9 @@ object SyncParts {
   private val KEYS_OF: Map<Part, (String) -> Boolean> =
     mapOf(
       Part.GESTURE_PROFILES to { key ->
-        key == GestureProfiles.KEY || key == DefaultGestureProfiles.ADDED_KEY
+        key == GestureProfiles.KEY ||
+          key == DefaultGestureProfiles.ADDED_KEY ||
+          key == DefaultGestureProfiles.READING_CONTROLS_ADDED_KEY
       },
       // Gestures in apps, Keyboard shortcuts in apps and Gestures on items.
       Part.APP_GESTURES to { key -> key == AppGestures.KEY || key == ItemGestures.KEY },

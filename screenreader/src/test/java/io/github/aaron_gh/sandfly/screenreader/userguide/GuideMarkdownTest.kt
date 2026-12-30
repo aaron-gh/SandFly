@@ -237,6 +237,26 @@ class GuideMarkdownTest {
   }
 
   @Test
+  fun firstHeadingIsTheTitleOfTheGuideOrTheHeadingOfASection() {
+    val chapters =
+      listOf(GuideMarkdown.Chapter("01-a.md", "## Get started {#start}\n### Install & `set up` {#start-install}\nText.", "en"))
+    val whole = GuideMarkdown.render(chapters, Files(), strings, lang = "en", rtl = false, dark = false)
+    assertEquals("SandFly User Guide", GuideMarkdown.firstHeading(whole))
+    val section =
+      GuideMarkdown.render(
+        chapters,
+        Files(),
+        strings,
+        lang = "en",
+        rtl = false,
+        dark = false,
+        section = "start-install",
+      )
+    assertEquals("1.1 Install & set up", GuideMarkdown.firstHeading(section))
+    assertEquals(null, GuideMarkdown.firstHeading("<p>No heading</p>"))
+  }
+
+  @Test
   fun sectionPageHasOnlyTheSectionAndLinksOutToOthers() {
     val chapters =
       listOf(

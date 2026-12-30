@@ -88,6 +88,7 @@ import java.util.PriorityQueue;
 import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.IntConsumer;
 import org.checkerframework.checker.initialization.qual.UnknownInitialization;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -312,10 +313,14 @@ public class SpeechControllerImpl implements SpeechController {
    */
   private boolean audioFocusRequested = false;
 
+  /** Lowers the media volume while speaking, when Audio ducking level isn't the system's. */
+  private final MediaVolumeDucking mediaVolumeDucking;
+
   /**
    * How long audio focus is kept after speech ends. Speech that starts again in that time, as when
    * moving to the next item, keeps it, rather than abandoning and requesting it again, which are
-   * calls to Android each time. Media stays ducked for up to this long after speech.
+   * calls to Android each time. Media stays ducked for up to this long after speech. The media
+   * volume lowered by Audio ducking level is set back after this long too.
    */
   private static final long AUDIO_FOCUS_KEEP_MS = 500;
 
@@ -557,6 +562,7 @@ public class SpeechControllerImpl implements SpeechController {
 
     FormFactorUtils.initialize(mContext);
     audioManager = (AudioManager) mContext.getSystemService(Context.AUDIO_SERVICE);
+    mediaVolumeDucking = MediaVolumeDucking.create(mContext, audioManager);
 
     failoverTts = failOverTts;
     failoverTtsListener = createFailoverTtsListener();
@@ -683,6 +689,7 @@ public class SpeechControllerImpl implements SpeechController {
     if (!this.useAudioFocus) {
       LogUtils.v(TAG, "Abandon Audio Focus.");
       mHandler.removeCallbacks(abandonAudioFocus);
+      mediaVolumeDucking.restore();
       audioFocusHeld = false;
       audioFocusRequested = false;
       if (BuildVersionUtils.isAtLeastO()) {
@@ -693,9 +700,40 @@ public class SpeechControllerImpl implements SpeechController {
     }
   }
 
-  /** Abandons audio focus, if the request is in the focus stack, held or lost for a time. */
+  /**
+   * Sets the percentage of the media volume kept while speaking, or {@link
+   * MediaVolumeDucking#SYSTEM} for Android's ducking. A media volume lowered now is set back.
+   */
+  public void setAudioDuckingPercent(int percent) {
+    if (!mediaVolumeDucking.setPercent(percent)) {
+      return;
+    }
+    if (mediaVolumeDucking.isEnabled() && audioFocusRequested) {
+      // Audio focus would duck media as well.
+      abandonAudioFocus();
+    }
+  }
+
+  /** Sets what is told each media volume that Audio ducking level is about to set. */
+  public void setBeforeMediaVolumeChange(@Nullable IntConsumer beforeChange) {
+    mediaVolumeDucking.setBeforeChange(beforeChange);
+  }
+
+  /**
+   * Sets back a media volume that Audio ducking level left lowered when SandFly stopped before
+   * speech ended, unless it changed since.
+   */
+  public void restoreLoweredMediaVolume() {
+    mediaVolumeDucking.restoreSaved();
+  }
+
+  /**
+   * Abandons audio focus, if the request is in the focus stack, held or lost for a time, and sets
+   * back the media volume lowered while speaking.
+   */
   private void abandonAudioFocus() {
     mHandler.removeCallbacks(abandonAudioFocus);
+    mediaVolumeDucking.restore();
     if (!audioFocusRequested) {
       return;
     }
@@ -2476,6 +2514,22 @@ public class SpeechControllerImpl implements SpeechController {
     return false;
   }
 
+  /**
+   * Returns {@code true} if the earcons of {@code item} are left out with its speech, which an
+   * app's recording would pick up: during a held recording, or while Quiet while recording leaves
+   * the speech out. Speech left out for other reasons, such as voice input, keeps its earcons.
+   */
+  @SuppressWarnings("deprecation")
+  private boolean shouldSilenceEarconsWhileRecording(FeedbackItem item) {
+    if (item.hasFlag(FeedbackItem.FLAG_FORCE_FEEDBACK)) {
+      return false;
+    }
+    if (mDelegate.isHeldRecordingQuiet()) {
+      return true;
+    }
+    return shouldSilenceSpeechWhenMicrophoneActive(item) && mDelegate.isRecordingQuiet();
+  }
+
   /** Returns {@code true} if speech should be silenced if audio is playing. */
   @SuppressWarnings("deprecation")
   private boolean shouldSilenceSpeechWhenAudioPlaybackActive(FeedbackItem item) {
@@ -2596,7 +2650,11 @@ public class SpeechControllerImpl implements SpeechController {
     // The rest of a fragment, such as when paused speech resumes, played its earcons and haptics
     // when it started, so they are not played again.
     if (!iterator.nextIsContinuation()) {
-      playEarconsFromFragment(fragment, eventId);
+      if (shouldSilenceEarconsWhileRecording(feedbackItem)) {
+        playEarconVibrationsFromFragment(fragment, eventId);
+      } else {
+        playEarconsFromFragment(fragment, eventId);
+      }
       playHapticsFromFragment(fragment, eventId);
     }
 
@@ -2985,6 +3043,18 @@ public class SpeechControllerImpl implements SpeechController {
     playEarcons(fragment.getEarcons(), fragment.getNonSpeechParams(), eventId);
   }
 
+  /** Plays the vibrations of the earcons of {@code fragment}, whose sounds are left out. */
+  private void playEarconVibrationsFromFragment(
+      FeedbackFragment fragment, @Nullable EventId eventId) {
+    if (feedbackController == null
+        || !fragment.getNonSpeechParams().getBoolean(Utterance.KEY_METADATA_EARCON_VIBRATES, true)) {
+      return;
+    }
+    for (int keyResId : fragment.getEarcons()) {
+      feedbackController.playSoundVibration(keyResId, eventId);
+    }
+  }
+
   private void playEarcons(
       Set<Integer> earcons, Bundle nonSpeechParams, @Nullable EventId eventId) {
     final float earconRate = nonSpeechParams.getFloat(Utterance.KEY_METADATA_EARCON_RATE, 1.0f);
@@ -3053,7 +3123,8 @@ public class SpeechControllerImpl implements SpeechController {
     // Focus kept from the speech just before is held still, unless another app took it, which
     // the focus listener notes.
     mHandler.removeCallbacks(abandonAudioFocus);
-    boolean useAudioFocus = this.useAudioFocus && !audioFocusHeld;
+    boolean useAudioFocus =
+        this.useAudioFocus && !audioFocusHeld && !mediaVolumeDucking.isLowered();
     if (useAudioFocus) {
       List<AudioRecordingConfiguration> recordConfigurations =
           audioManager.getActiveRecordingConfigurations();
@@ -3072,6 +3143,15 @@ public class SpeechControllerImpl implements SpeechController {
         && speechApartFromMedia != null
         && speechApartFromMedia.getAsBoolean()) {
       LogUtils.v(TAG, "Speech plays apart from media, no audio focus.");
+      useAudioFocus = false;
+    }
+
+    // Speech on the media volume would be lowered with it; Android's ducking lowers only other
+    // audio.
+    if (useAudioFocus
+        && mediaVolumeDucking.isEnabled()
+        && FailoverTextToSpeech.getSpeechAudioStream(mContext) != AudioManager.STREAM_MUSIC) {
+      mediaVolumeDucking.lower();
       useAudioFocus = false;
     }
 
@@ -3139,7 +3219,7 @@ public class SpeechControllerImpl implements SpeechController {
       }
     }
 
-    if (audioFocusRequested) {
+    if (audioFocusRequested || mediaVolumeDucking.isLowered()) {
       // Kept for speech that starts again shortly.
       mHandler.removeCallbacks(abandonAudioFocus);
       mHandler.postDelayed(abandonAudioFocus, AUDIO_FOCUS_KEEP_MS);

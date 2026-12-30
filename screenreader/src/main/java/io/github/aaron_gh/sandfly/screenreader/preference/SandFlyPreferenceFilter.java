@@ -153,6 +153,7 @@ public class SandFlyPreferenceFilter {
     // Sound and vibration.
     A11Y_VOLUME(R.string.pref_a11y_volume_key, HIDE_NO_ACCESSIBILITY_AUDIO_STREAM),
     AUDIO_DUCKING(R.string.pref_use_audio_focus_key, HIDDEN_ON_TV),
+    AUDIO_DUCKING_LEVEL(R.string.pref_audio_ducking_level_key, HIDDEN_ON_TV),
     VIBRATION_FEEDBACK(R.string.pref_vibration_key, HIDDEN_NO_VIBRATION),
     SPEECH_FOOTER(
         R.string.pref_speech_footer_key, HIDE_NO_ACCESSIBILITY_AUDIO_STREAM | HIDDEN_ON_XR),
@@ -182,6 +183,9 @@ public class SandFlyPreferenceFilter {
     TYPING_CONFIRMATION(R.string.pref_typing_confirmation_key, HIDDEN_ON_TV),
     TYPING_LONG_PRESS_DURATION(R.string.pref_typing_long_press_duration_key, HIDDEN_ON_TV),
     TYPING_HOLD_KEYS_DOWN(R.string.pref_typing_hold_keys_down_key, HIDDEN_ON_TV),
+    // The typing sounds are the braille keyboard's, which watches don't have.
+    KEYBOARD_TYPING_SOUNDS(
+        R.string.pref_keyboard_typing_sounds_key, HIDDEN_ON_TV | HIDDEN_ON_WATCH),
     PIN_PAD_TYPING(R.string.pref_pin_pad_typing_key, HIDDEN_ON_TV),
     TYPING_LATENCY_SETTINGS(
         R.string.pref_typing_focus_time_out_key, HIDDEN_ON_TV | HIDDEN_TYPING_LATENCY_SETTING),
@@ -208,6 +212,8 @@ public class SandFlyPreferenceFilter {
     SWIPES_BEFORE_LIFT(
         R.string.pref_swipes_before_lift_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | SHOW_IF_SERVICE_GESTURE_DETECTION),
+    // TVs have no swipes on a screen.
+    MIRROR_GESTURES_RTL(R.string.pref_mirror_gestures_rtl_key, HIDDEN_ON_TV),
     SWIPE_HOLD_ON_LIFT(
         R.string.pref_swipe_hold_on_lift_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | SHOW_IF_SERVICE_GESTURE_DETECTION),

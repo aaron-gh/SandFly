@@ -18,9 +18,11 @@ package io.github.aaron_gh.sandfly.screenreader.nvdaremote
 
 import android.os.Handler
 import android.os.Looper
+import android.view.accessibility.AccessibilityNodeInfo
 import androidx.annotation.MainThread
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
+import io.github.aaron_gh.sandfly.utils.ClipboardHistory
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
 import io.github.aaron_gh.sandfly.utils.output.SpeechController
@@ -54,12 +56,21 @@ object NvdaRemote {
   /** Whether a session runs, connected or not. */
   @JvmStatic fun isActive(): Boolean = session != null
 
-  /** Connects with the settings of the NVDA Remote screen, unless a session runs. */
+  /**
+   * Connects with the connection profile in use, or the settings of the NVDA Remote screen, unless a
+   * session runs.
+   */
   @JvmStatic
   fun connect() {
     val s = service ?: return
     if (session != null) return
-    val connection = NvdaRemotePrefs(s).connection()
+    connectWith(NvdaRemotePrefs(s).connection())
+  }
+
+  /** Connects with [connection], unless a session runs; null says there is no channel key. */
+  internal fun connectWith(connection: NvdaRemotePrefs.Connection?) {
+    val s = service ?: return
+    if (session != null) return
     if (connection == null) {
       say(s, R.string.nvda_remote_no_key)
       return
@@ -72,6 +83,55 @@ object NvdaRemote {
     session = created
     created.start()
     changed()
+  }
+
+  /**
+   * The command Connect with NVDA Remote link: connects with the first NVDA Remote link in the text
+   * of the focused item, or else on the clipboard, after ending a running session. Before a link
+   * that lets the computer control this phone connects, a dialog asks to allow it.
+   */
+  @JvmStatic
+  fun connectWithLink() {
+    val s = service ?: return
+    val connection = NvdaRemoteLink.find(focusedText(s)) ?: NvdaRemoteLink.find(ClipboardHistory.current(s))
+    if (connection == null) {
+      say(s, R.string.nvda_remote_no_link)
+      return
+    }
+    if (connection.role == NvdaProtocol.Role.CONTROLLED) {
+      AllowControlDialog(s, connection.host) {
+        session?.disconnect(announce = false)
+        connectWith(connection)
+      }.showDialog()
+    } else {
+      session?.disconnect(announce = false)
+      connectWith(connection)
+    }
+  }
+
+  /** The text of the item with SandFly focus and of the items in it, a few levels down. */
+  private fun focusedText(service: SandFlyService): String {
+    val text = StringBuilder()
+    try {
+      val root = service.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY) ?: return ""
+      val queue = ArrayDeque<Pair<AccessibilityNodeInfo, Int>>()
+      queue.add(root to 0)
+      var visited = 0
+      while (queue.isNotEmpty() && visited < MAX_FOCUSED_NODES) {
+        val (node, depth) = queue.removeFirst()
+        visited++
+        node.text?.let { text.append(it).append('\n') }
+        node.contentDescription?.let { text.append(it).append('\n') }
+        if (depth < MAX_FOCUSED_DEPTH) {
+          for (i in 0 until minOf(node.childCount, MAX_FOCUSED_NODES)) {
+            node.getChild(i)?.let { queue.add(it to depth + 1) }
+          }
+        }
+      }
+    } catch (e: RuntimeException) {
+      // The window changed while it was read.
+    }
+    return text.toString()
   }
 
   @JvmStatic
@@ -99,6 +159,25 @@ object NvdaRemote {
     }
   }
 
+  /**
+   * The command Turn NVDA Remote gesture keys on or off, while this phone controls a computer. Also
+   * the Use gesture keys switch of the NVDA Remote screen.
+   */
+  @JvmStatic
+  fun toggleGestureKeys() {
+    val side = session?.side() as? ControllingSide
+    if (side != null) {
+      side.toggleGestureKeys()
+      changed()
+    } else {
+      service?.let { say(it, R.string.nvda_remote_switch_unavailable) }
+    }
+  }
+
+  /** Whether gesture keys are on, or null while this phone controls no computer. */
+  @JvmStatic
+  fun gestureKeysOn(): Boolean? = (session?.side() as? ControllingSide)?.gestureKeysOn
+
   /** Called on the main thread when a session starts, connects, finds a computer or ends. */
   fun addListener(listener: () -> Unit) {
     listeners += listener
@@ -111,6 +190,9 @@ object NvdaRemote {
   internal fun changed() {
     main.post { listeners.toList().forEach { it() } }
   }
+
+  private const val MAX_FOCUSED_NODES = 50
+  private const val MAX_FOCUSED_DEPTH = 3
 
   private fun say(service: SandFlyService, text: Int) {
     service.speechController.speak(

@@ -177,6 +177,29 @@ class LuaEngineTest {
   }
 
   @Test
+  fun aSavedClipboardGoesBackAsItWasGiven() {
+    host.answers["clipboard.save"] = { """{"text":"answer","html":"<b>answer</b>"}""" }
+    host.answers["clipboard.restore"] = { "true" }
+    run("sf.speak(tostring(sf.clipboard.restore(sf.clipboard.save())))")
+    val restore = host.calls.single { it.first == "clipboard.restore" }.second!!
+    val saved = restore.getJSONObject("saved")
+    assertEquals("answer", saved.getString("text"))
+    assertEquals("<b>answer</b>", saved.getString("html"))
+    assertEquals(listOf("true"), host.spoken())
+  }
+
+  @Test
+  fun aClipboardThatCouldNotBeSavedIsNotPutBack() {
+    host.answers["clipboard.restore"] = { "false" }
+    run("sf.speak(tostring(sf.clipboard.restore(sf.clipboard.save())))")
+    assertEquals(1, host.calls.count { it.first == "clipboard.save" })
+    // nil goes to SandFly as no saved clipboard at all, which it leaves as it is.
+    val restore = host.calls.single { it.first == "clipboard.restore" }.second
+    assertTrue(restore == null || !restore.has("saved"))
+    assertEquals(listOf("false"), host.spoken())
+  }
+
+  @Test
   fun mathAndScienceGoThroughTheHost() {
     host.answers["math.parse"] = { args ->
       """{"latex":"x^2","speech":"x squared","nemeth":"\u282d\u2818\u2806","ueb":"","text":"x\u00b2"}"""
@@ -1059,6 +1082,38 @@ class LuaEngineTest {
       JSONObject().put("dialog", id).put("item", added).put("event", "click"),
     )
     assertEquals(listOf(added, "b"), host.spoken())
+  }
+
+  @Test
+  fun theItemsOfARowReachTheScriptByTheirIds() {
+    run(
+      """
+      local function open()
+        return sf.ui.dialog({ items = {
+          { type = 'row', id = 'controls', items = {
+            { type = 'button', id = 'play', label = 'Play', onClick = function() sf.speak('play') end },
+            { type = 'switch', label = 'Loop', value = true },
+          } },
+        } })
+      end
+      local kept, removed = open(), open()
+      sf.speak(tostring(kept:get('controls_2')))
+      removed:remove('controls')
+      sf.speak(tostring(removed:get('controls_2')))
+      """
+    )
+    val dialogs = host.calls.filter { it.first == "ui.dialog" }.map { it.second!! }
+    val children = dialogs[0].getJSONArray("items").getJSONObject(0).getJSONArray("items")
+    assertEquals("play", children.getJSONObject(0).getString("id"))
+    assertEquals("controls_2", children.getJSONObject(1).getString("id"))
+    fun click(dialog: JSONObject) =
+      dispatch(
+        "dialogEvent",
+        JSONObject().put("dialog", dialog.getInt("dialog")).put("item", "play").put("event", "click"),
+      )
+    click(dialogs[0])
+    click(dialogs[1])
+    assertEquals(listOf("true", "nil", "play"), host.spoken())
   }
 
   @Test

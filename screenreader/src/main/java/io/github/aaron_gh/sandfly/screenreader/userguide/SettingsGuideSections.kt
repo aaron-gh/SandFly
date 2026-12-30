@@ -208,6 +208,9 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$SANDFLY.textrecognition.TextRecognitionModelsFragment" to "descriptions-text-models",
       // NVDA Remote.
       "$SANDFLY.nvdaremote.NvdaRemoteFragment" to "nvda-remote",
+      "$SANDFLY.nvdaremote.GestureKeysFragment" to "nvda-remote-gesture-keys",
+      "$SANDFLY.nvdaremote.ConnectionProfilesFragment" to "nvda-remote-profiles",
+      "$SANDFLY.nvdaremote.ConnectionProfileFragment" to "nvda-remote-profiles",
       // Scripts and custom labels.
       "$SANDFLY.scripting.ScriptsFragment" to "scripts",
       "$SANDFLY.scripting.ScriptSourcesFragment" to "scripts-sources",

@@ -114,7 +114,6 @@ import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 import io.github.aaron_gh.sandfly.utils.Logger;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
-import io.github.aaron_gh.sandfly.utils.WindowUtils;
 import io.github.aaron_gh.sandfly.utils.gestures.GestureConfiguration;
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold;
 import io.github.aaron_gh.sandfly.utils.gestures.HoldGestureIds;
@@ -7438,6 +7437,10 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         if (key == null || loadedKeys.contains(key)) {
           loadGestureIdToActionKeyMap();
         }
+        // Which gesture each key belongs to swaps with the switch.
+        if (context.getString(R.string.pref_mirror_gestures_rtl_key).equals(key)) {
+          loadGestureKeys();
+        }
         if (context.getResources().getString(R.string.pref_gesture_set_key).equals(key)) {
           currentGestureSet =
               SharedPreferencesUtils.getIntFromStringPref(
@@ -7503,6 +7506,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     }
     loadGestureSet();
     loadGestureIdToActionKeyMap();
+    loadGestureKeys();
   }
 
   public void onConfigurationChanged(Configuration newConfig) {
@@ -7852,7 +7856,16 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     keys.add(GestureProfiles.ACTIVE_KEY);
     keys.add(context.getString(R.string.pref_swipes_before_lift_key));
     keys.add(context.getString(R.string.pref_android_gesture_navigation_key));
+    keys.add(context.getString(R.string.pref_mirror_gestures_rtl_key));
     keys.add(context.getString(R.string.pref_diagnosis_mode_key));
+    // With VoiceOver's or BlackBerry's gestures, two-finger swipes have the layout's commands only
+    // where SandFly handles them: on the Gestures screen, or in a profile, app or rule.
+    boolean skipTwoFingerSwipes =
+        GestureLayout.isOtherScreenReader(prefs) && !TwoFingerSwipes.isOnAnywhere(prefs);
+    if (GestureLayout.isOtherScreenReader(prefs) && !GestureLayout.handlesTwoFingerSwipes(prefs)) {
+      keys.add(AppGestures.KEY);
+      keys.add(ItemGestures.KEY);
+    }
 
     HashMap<Integer, String> newFingerPrintGestureIdToActionKey = new HashMap<>();
     for (int index = 0; index < NUMBER_OF_GESTURE_SET; index++) {
@@ -7886,11 +7899,9 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
           continue;
         }
 
-        // With VoiceOver's or BlackBerry's gestures, two-finger swipes that scroll in the app run
-        // nothing here.
-        if (isTwoFingerSwipe(gesture)
-            && GestureLayout.isOtherScreenReader(prefs)
-            && !GestureLayout.handlesTwoFingerSwipes(prefs)) {
+        // With VoiceOver's or BlackBerry's gestures, two-finger swipes that scroll in the app
+        // everywhere run nothing here.
+        if (isTwoFingerSwipe(gesture) && skipTwoFingerSwipes) {
           continue;
         }
 
@@ -8001,7 +8012,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
       return false;
     }
 
-    if (WindowUtils.isScreenLayoutRTL(context)) {
+    if (GestureMirroring.isOn(context)) {
       // Skip LTR gestures.
       if (gesture.rtlType == LTR_GESTURE) {
         return true;
@@ -8090,7 +8101,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
    */
   @Nullable
   public static String getGestureBaseKey(Context context, int gestureId, boolean fingerprint) {
-    boolean rtl = WindowUtils.isScreenLayoutRTL(context);
+    boolean rtl = GestureMirroring.isOn(context);
     for (SandFlyGesture gesture : SandFlyGesture.values()) {
       if (gesture.gestureId != gestureId || (gesture.gestureType == FINGERPRINT) != fingerprint) {
         continue;

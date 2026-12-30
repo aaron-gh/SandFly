@@ -31,6 +31,7 @@ import io.github.aaron_gh.sandfly.screenreader.backup.ItemFiles
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
 import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift
+import io.github.aaron_gh.sandfly.screenreader.gesture.TwoFingerSwipes
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader
@@ -116,6 +117,9 @@ class AppGestureFragment : GestureCommandsFragment(R.string.title_pref_app_gestu
   override fun getTitle(): CharSequence =
     app?.name ?: NotificationReader.appName(requireContext(), packageName)
 
+  override fun handlesTwoFingerSwipes(): Boolean =
+    TwoFingerSwipes.isOnIn(requireContext(), app?.twoFingerSwipes)
+
   override fun build(screen: PreferenceGroup) {
     val gestures = app?.gestures.orEmpty()
     // Opens the row of the gesture performed.
@@ -139,6 +143,19 @@ class AppGestureFragment : GestureCommandsFragment(R.string.title_pref_app_gestu
             all[packageName]?.copy(heldTouchExplores = value)
               ?: AppGestures.App(getTitle().toString(), emptyMap(), heldTouchExplores = value)
           AppGestures.write(prefs, all + (packageName to changed))
+        }
+      )
+    }
+    if (TwoFingerSwipes.isSupported()) {
+      screen.addPreference(
+        TwoFingerSwipesSwitch.create(requireContext(), app?.twoFingerSwipes) { value ->
+          val all = AppGestures.read(prefs)
+          val changed =
+            all[packageName]?.copy(twoFingerSwipes = value)
+              ?: AppGestures.App(getTitle().toString(), emptyMap(), twoFingerSwipes = value)
+          AppGestures.write(prefs, all + (packageName to changed))
+          // The two-finger swipes are listed only while SandFly handles them.
+          rebuild()
         }
       )
     }

@@ -1,6 +1,6 @@
 ## Volume keys and sensors {#buttons}
 
-**Volume keys** in SandFly settings sets what the volume keys do while SandFly is on: adjust sliders, move the cursor, run commands, and the feedback for volume changes. The last section of this chapter lists the features that use the sensors of the phone.
+**Volume keys** in SandFly settings sets what the volume keys do while SandFly is on: adjust sliders, move the cursor, move through text, run commands, and the feedback for volume changes. The last section of this chapter lists the features that use the sensors of the phone.
 
 ### Volume keys and speech volume {#buttons-speech-volume}
 
@@ -12,8 +12,11 @@ Pressing both volume keys together unlocks touch while touch is locked; see [](#
 
 - **Volume keys adjust sliders**: when a slider has focus, volume up and volume down change its value instead of the volume, and SandFly speaks the new value. Hold a key to keep changing the value. Off by default.
 - **Volume keys move the cursor**: when a text field has focus, volume up moves the cursor back a character and volume down moves it on, and SandFly speaks the character. Off by default.
+- **Volume keys move through text**: while the reading control is **Characters**, **Words**, **Lines**, **Sentences** or **Paragraphs**, volume up moves to the previous character, word, line, sentence or paragraph and volume down to the next, as swiping up and down does with that reading control. In a text field, this moves the cursor. The same applies while you move through the text of an item by the navigation setting, such as with **Next by navigation setting** on a keyboard. With any other reading control, the volume keys change the volume. Off by default.
 
-When a key also has a command for one of its presses (see [](#buttons-commands)), its presses run their commands, and a press that runs no command adjusts the slider or moves the cursor once it ends, in place of changing the volume.
+When a slider has focus, **Volume keys adjust sliders** comes first; in a text field, **Volume keys move through text** comes before **Volume keys move the cursor**.
+
+When a key also has a command for one of its presses (see [](#buttons-commands)), its presses run their commands, and a press that runs no command adjusts the slider, moves through text or moves the cursor once it ends, in place of changing the volume.
 
 When focus is on anything else, or the screen is off, the volume keys change the volume as usual. With a finger on the screen or during continuous reading, they still change the speech volume.
 
@@ -60,7 +63,7 @@ Both settings leave the keys to Android while the screen is off, during a phone 
 
 ### Ignore volume keys in apps {#buttons-ignored-apps}
 
-**Ignore volume keys in apps** lists the apps, each with a check box. While a checked app is in front, SandFly leaves every volume key press and release to Android. The presses run no commands, don't change the speech volume, even with a finger on the screen, and don't adjust sliders or move the cursor. **SandFly handles every volume key press** and **Hide volume panel** don't apply. Use it for apps that use the volume keys themselves, such as another screen reader. Pressing both volume keys still unlocks touch while touch is locked (see [](#touch-lock)), and **Volume key press to resume** still resumes SandFly while it is paused (see [](#pause-resume)). No apps are checked by default.
+**Ignore volume keys in apps** lists the apps, each with a check box. While a checked app is in front, SandFly leaves every volume key press and release to Android. The presses run no commands, don't change the speech volume, even with a finger on the screen, and don't adjust sliders, move through text or move the cursor. **SandFly handles every volume key press** and **Hide volume panel** don't apply. Use it for apps that use the volume keys themselves, such as another screen reader. Pressing both volume keys still unlocks touch while touch is locked (see [](#touch-lock)), and **Volume key press to resume** still resumes SandFly while it is paused (see [](#pause-resume)). No apps are checked by default.
 
 ### Volume key shortcuts with the screen off {#buttons-screen-off}
 
@@ -89,14 +92,16 @@ Samsung phones, and some other phones, change the speech volume when you press a
 
 - **Off**.
 - **Tone**: a short tone on each volume step, at the volume being changed.
-- **Speech**: the volume that changed and the new level, such as "Media volume set to 60 percent", after the last step. This is the default.
+- **Speech**: the new level and the volume that changed, such as "60 percent, Music volume", after the last step. This is the default. When the same volume changes again within 3 seconds, only the level is said, such as "50 percent". The name is said again for another volume or after a pause.
 - **Tone and speech**.
 
 With a tone, **Silence tone during media playback** turns off the tone while an app plays media. With speech, **Silence speech during media playback** turns off the announcement while an app plays media, and **Interrupt speech to announce the volume** stops the speech that is playing to announce the volume. The two media switches are off by default, and **Interrupt speech to announce the volume** is on.
 
+With speech, **Speak volume changes while the screen is locked** announces the volume while the lock screen shows. When it's off, volume changes on the lock screen aren't announced; the tone still plays if chosen. On by default.
+
 With speech, **Change speech volume silently while speaking** leaves out the announcement when the volume keys change the speech volume while SandFly speaks or has speech queued, so speech continues at the new volume. Presses that follow each other within a second count as one series, which stays silent after speech ends. The tone still plays if chosen. Presses while a finger is on the screen, presses while SandFly is silent, and changes from the volume panel or apps are announced. Outside continuous reading, the keys change the speech volume while SandFly speaks only with **Volume keys change speech volume while speaking** on. Off by default.
 
-Volume changes that SandFly makes, such as with a volume command, get no feedback. Volume changes that other apps make do. There's no tone during a call or while SandFly is paused.
+Volume changes that SandFly makes, such as with a volume command, get no feedback. Volume changes that other apps make do. During a phone call, and while a call rings, there's no tone and no announcement. There's no tone during an app call or while SandFly is paused.
 
 ### Sensors {#buttons-sensors}
 

@@ -34,6 +34,7 @@ import io.github.aaron_gh.sandfly.screenreader.speech.SpellingRate
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.output.EmojiSearch
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
+import io.github.aaron_gh.sandfly.utils.output.LanguageSwitch
 import io.github.aaron_gh.sandfly.utils.output.SpeechController
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.Locale
@@ -227,9 +228,19 @@ open class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard 
       ) ?: return false
     LogUtils.i(TAG, "Keyboard language %s", language.code)
     words.useLanguage(language)
+    followTypingLanguage()
     SandFlyKeyboardHost.speak(language.displayName)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) subtypes?.select(language)
     return true
+  }
+
+  /**
+   * Gives speech the Keyboard language typed in, which keyboard echo is said in, while a text field
+   * is edited.
+   */
+  private fun followTypingLanguage() {
+    val language = if (editing) KeyboardLanguages.typingLanguage(this, prefs) else null
+    LanguageSwitch.setKeyboardLanguage(this, language?.locale)
   }
 
   /**
@@ -244,7 +255,10 @@ open class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard 
     if (chosen.size < 2) return
     val current = SpellingSettings.wordListLanguage(this, prefs)
     val language = if (current != null && current in chosen) current else chosen.first()
-    if (language != current) words.useLanguage(language)
+    if (language != current) {
+      words.useLanguage(language)
+      followTypingLanguage()
+    }
     subtypes.select(language)
   }
 
@@ -261,6 +275,7 @@ open class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard 
     if (language !in KeyboardLanguages.chosen(this, prefs)) return
     LogUtils.i(TAG, "Keyboard language %s from the input method subtype", language.code)
     words.useLanguage(language)
+    followTypingLanguage()
     if (typing) SandFlyKeyboardHost.speak(language.displayName)
   }
 
@@ -295,6 +310,7 @@ open class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard 
     if (SandFlyKeyboardHost.keyboard === this) {
       SandFlyKeyboardHost.keyboard = null
     }
+    LanguageSwitch.clearKeyboardLanguage(this)
     if (subtypes != null) prefs.unregisterOnSharedPreferenceChangeListener(languagesListener)
     super.onDestroy()
   }
@@ -328,10 +344,12 @@ open class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard 
       subtypesChecked = true
       updateSubtypes()
     }
+    followTypingLanguage()
   }
 
   override fun onFinishInput() {
     editing = false
+    LanguageSwitch.clearKeyboardLanguage(this)
     braille.onFinishInput()
     words.onFinishInput()
     passwordEcho.stop()

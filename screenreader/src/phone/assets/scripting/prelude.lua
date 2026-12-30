@@ -1355,17 +1355,24 @@ end
 local forms = {}
 local next_form = 1
 
-local function form_item(item, index)
+local form_item
+function form_item(item, index, default_id)
   local sent = {}
   for k, v in pairs(item) do
     if k ~= 'onClick' and k ~= 'onChange' and type(v) ~= 'function' then
       sent[k] = v
     end
   end
-  sent.id = tostring(item.id or ('item' .. index))
+  sent.id = tostring(item.id or default_id or ('item' .. index))
   sent.notify = type(item.onChange) == 'function'
   sent.submit = type(item.onSubmit) == 'function'
-  if type(item.items) == 'table' then
+  if item.type == 'row' and type(item.items) == 'table' then
+    -- Items side by side, each with an id of its own.
+    sent.items = {}
+    for j, child in ipairs(item.items) do
+      sent.items[j] = type(child) == 'table' and form_item(child, j, sent.id .. '_' .. j) or child
+    end
+  elseif type(item.items) == 'table' then
     sent.items = options_of(item.items)
   end
   return sent
@@ -1381,17 +1388,31 @@ end
 
 local function open_form(spec, full_screen)
   spec = spec or {}
+  -- Keeps the item and its value by id, and those of the items in a row. Gives the ids of those.
+  local function register_item(sent, item, by_id, values)
+    by_id[sent.id] = item
+    if sent.value ~= nil then
+      values[sent.id] = sent.value
+    end
+    local children = {}
+    if item.type == 'row' and type(item.items) == 'table' then
+      for j, child in ipairs(item.items) do
+        if type(child) == 'table' then
+          register_item(sent.items[j], child, by_id, values)
+          children[#children + 1] = sent.items[j].id
+        end
+      end
+    end
+    return children
+  end
   local id = next_form
   next_form = next_form + 1
   local items = spec.items or {}
-  local sent, by_id, values = {}, {}, {}
+  local sent, by_id, values, in_row = {}, {}, {}, {}
   for i, item in ipairs(items) do
     local s = form_item(item, i)
     sent[i] = s
-    by_id[s.id] = item
-    if s.value ~= nil then
-      values[s.id] = s.value
-    end
+    in_row[s.id] = register_item(s, item, by_id, values)
   end
   local form = { closed = false }
   local added = 0
@@ -1418,15 +1439,17 @@ local function open_form(spec, full_screen)
   function form:add(item, opts)
     added = added + 1
     local s = form_item(item, 'added' .. added)
-    by_id[s.id] = item
-    if s.value ~= nil then
-      values[s.id] = s.value
-    end
+    in_row[s.id] = register_item(s, item, by_id, values)
     send('ui.add', { dialog = id, item = s, after = text_or_nil((opts or {}).after) })
     return s.id
   end
   function form:remove(item)
     item = tostring(item)
+    for _, child in ipairs(in_row[item] or {}) do
+      by_id[child] = nil
+      values[child] = nil
+    end
+    in_row[item] = nil
     by_id[item] = nil
     values[item] = nil
     send('ui.remove', { dialog = id, item = item })
@@ -2119,6 +2142,10 @@ local sf = {
   clipboard = {
     get = function() return call('clipboard.get') end,
     set = function(text) send('clipboard.set', { text = tostring(text) }) end,
+    save = function() return call('clipboard.save') end,
+    restore = function(saved)
+      return call('clipboard.restore', saved ~= nil and { saved = saved } or nil)
+    end,
   },
   system = system,
   ui = ui,

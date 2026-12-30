@@ -21,6 +21,7 @@ import static io.github.aaron_gh.sandfly.screenreader.preference.base.GestureLis
 import static io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference.TYPE_TITLE;
 
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Parcelable;
 import androidx.fragment.app.FragmentActivity;
@@ -48,8 +49,6 @@ import io.github.aaron_gh.sandfly.screenreader.preference.search.LiveSearch;
 import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch;
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptRuntime;
 import io.github.aaron_gh.sandfly.screenreader.trainer.GestureTrainerActivity;
-import io.github.aaron_gh.sandfly.screenreader.trainer.TrainerExercises;
-import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
@@ -401,11 +400,11 @@ public class GesturePreferenceFragmentCompat extends SandFlyBaseFragment {
    */
   @Nullable
   private Preference createTryGesture(Context context) {
-    if (resultKey != null
-        || gestureKey == null
-        || FormFactorUtils.isAndroidWear()
-        || FormFactorUtils.isAndroidTv()
-        || TrainerExercises.INSTANCE.find(context, gestureKey) == null) {
+    if (resultKey != null || gestureKey == null) {
+      return null;
+    }
+    @Nullable Intent intent = GestureTrainerActivity.tryGestureIntent(context, gestureKey);
+    if (intent == null) {
       return null;
     }
     Preference preference = new AccessibilitySuitePreference(context);
@@ -414,7 +413,7 @@ public class GesturePreferenceFragmentCompat extends SandFlyBaseFragment {
     preference.setSingleLineTitle(false);
     // Before the commands, whose orders are their places in the list.
     preference.setOrder(-1);
-    preference.setIntent(GestureTrainerActivity.intent(context, gestureKey));
+    preference.setIntent(intent);
     return preference;
   }
 

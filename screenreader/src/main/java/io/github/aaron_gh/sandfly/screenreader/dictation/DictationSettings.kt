@@ -27,6 +27,7 @@ import androidx.core.content.edit
 import io.github.aaron_gh.sandfly.screenreader.BuildConfig
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiProvider
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ApiKeyPool
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiApiKey
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
@@ -117,7 +118,11 @@ object DictationSettings {
 
   /** The Gemini API key Rambler uses, or empty when there is none. */
   fun ramblerKey(prefs: SharedPreferences): String =
-    GeminiApiKey.effectiveKey(prefs, BuildConfig.GEMINI_API_KEY)
+    ApiKeyPool.preferredKey(
+      AiProvider.GEMINI.id,
+      GeminiApiKey.effectiveKeys(prefs, BuildConfig.GEMINI_API_KEY),
+      RamblerLive.MODEL,
+    )
 
   /** Whether Rambler transcribes while the user speaks, so that the text is ready sooner. */
   fun ramblerLive(prefs: SharedPreferences): Boolean = prefs.getBoolean(PREF_RAMBLER_LIVE, true)
@@ -237,7 +242,7 @@ object DictationSettings {
             googleInstalled(context) && GoogleSpeechLanguages.hasLanguage(language) != false
           Recognition.RAMBLER -> ramblerKey(prefs).isNotEmpty()
           Recognition.WHISPER -> WhisperModels.get(context).activeWhisper() != null
-          Recognition.GIGAAM -> gigaamModel(context, language) != null
+          Recognition.GIGAAM -> gigaamFile(context, language) != null
           Recognition.PARAKEET -> parakeetModel(context, language) != null
           Recognition.ANDROID -> true
           Recognition.AUTOMATIC -> false
@@ -255,9 +260,12 @@ object DictationSettings {
     }
   }
 
-  /** The GigaAM model that recognizes [language], when it is Russian and a model is downloaded. */
-  fun gigaamModel(context: Context, language: Locale): WhisperModels.Model? =
-    if (language.language == GIGAAM_LANGUAGE) WhisperModels.get(context).activeGigaam() else null
+  /**
+   * The GigaAM model file that recognizes [language], when it is Russian and a model is downloaded
+   * or the user's own model file is added.
+   */
+  fun gigaamFile(context: Context, language: Locale): java.io.File? =
+    if (language.language == GIGAAM_LANGUAGE) WhisperModels.get(context).activeGigaamFile() else null
 
   /** The language of GigaAM's models. */
   private const val GIGAAM_LANGUAGE = "ru"

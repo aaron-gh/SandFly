@@ -139,6 +139,22 @@ private constructor(
         offWasSound = true,
       )
 
+    /**
+     * A list that replaced no switch: [SPEECH] until it is set, as the announcement was spoken
+     * before it had a list. Its old switch is a name never stored, so [migrate] does nothing.
+     */
+    private fun withoutOldSwitch(key: String) =
+      SoundOrSpeech(key, "$key$NO_OLD_SWITCH", oldSwitchDefault = true, offWasSound = false)
+
+    private const val NO_OLD_SWITCH = ".no_old_switch"
+
+    /** "Charging started" or "Charging stopped" and the Charging started and stopped sounds. */
+    @JvmField val CHARGING = withoutOldSwitch("pref_charging_announcement")
+
+    /** "Drag started", "Dragged item dropped" or "Drag cancelled" and the drag sounds. */
+    @JvmField val DRAG_AND_DROP = withoutOldSwitch("pref_drag_and_drop_announcement")
+
+    /** The lists that replaced a switch, which [migrateAll] and settings files carry over. */
     @JvmField
     val ALL: List<SoundOrSpeech> =
       listOf(FULL_CHARGE, KEYBOARD_SHOWN_HIDDEN, BROWSE_MODE, SCREEN_OFF, UNLOCKED)

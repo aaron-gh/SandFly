@@ -259,6 +259,10 @@ The first time SandFly starts, the **Choose gestures** dialog offers **SandFly g
 
 In TalkBack, two-finger swipes go to the app, which scrolls with them. With **Gestures** > **Handle two-finger swipes in SandFly** on, two-finger swipes run the commands assigned to them, by default **Scroll up**, **Scroll down**, **Scroll left** and **Scroll right**, and the **2 finger angle** gestures are available. TalkBack's Scroll up and Scroll down can change a slider that doesn't have focus when no list on the screen scrolls; SandFly changes sliders, number pickers, date pickers and time pickers only when these have focus. Where nothing on the screen scrolls sideways, **Scroll left** and **Scroll right** send a one-finger swipe to the pager around the focused item, such as the folder tabs in Solid Explorer. On the pages of the home screen, such as in Nova Launcher and crDroid Home, **Scroll left** and **Scroll right** send a one-finger fling to the home app instead of the page action, which these launchers animate for about 650 ms. In a PDF view of the Android PDF viewer library, which offers no scroll actions, such as in Google Drive, the scroll commands send a one-finger swipe over the view, where TalkBack's do nothing. Choosing a gesture layout turns the setting on for **VoiceOver gestures** and **BlackBerry gestures** and off for **SandFly gestures**. It needs Android 11 or later.
 
+### Gestures in right-to-left languages
+
+TalkBack always swaps the commands of swipe left and swipe right, and of the other left and right swipes, with a right-to-left language such as Hebrew or Arabic. In SandFly, **Gestures** > **Mirror gestures in right-to-left languages**, on by default, does this; with it off, each gesture runs its own command, as with left-to-right languages.
+
 ### Rotor
 
 Turn two fingers on the screen like a dial to choose a reading control: clockwise for the next one, and counterclockwise for the previous one. Then swipe up or down to change it.
@@ -379,7 +383,7 @@ The **List gestures** command, in the **SandFly** category, lists the gestures t
 
 A gesture profile is a set of gestures that run other commands while the profile is in use. To add one, go to **Gestures** > **Gesture profiles** and choose **Add gesture profile**. Each gesture in a profile is **Default** at first, and runs what it runs without the profile: its command on the **Gestures** screen, in **Gestures in apps**, or in a script. A gesture set to a command runs that command, before gestures in apps and scripts. While the reading control is **Rows and columns**, swipe left and swipe right still move by column. Profiles also have **Rename**, **Move up**, **Move down**, **Export to file** and **Delete gesture profile**, and a **Recognize swipes before lifting** switch of their own.
 
-SandFly comes with two profiles, which can be changed or deleted. **Navigate by text** moves by character, line, word and paragraph, and selects and copies text. **Object navigation** moves to the containing object, the first contained object, and the next and previous object. In both, swipe left then down goes back to **Default**. In a gesture profile, moves by character, word, line, sentence or paragraph stop at the start and end of the focused item's text, with the end sound on each swipe past it, as in a text field being edited; TalkBack's moves go on to the next item. Text that no move went through goes on to the next item as in TalkBack.
+SandFly comes with three profiles, which can be changed or deleted. **Navigate by text** moves by character, line, word and paragraph, and selects and copies text. **Object navigation** moves to the containing object, the first contained object, and the next and previous object. In **Reading controls**, swipe down and up select the next and previous reading control, and swipe right and left move by it. In all three, swipe left then down goes back to **Default**. In a gesture profile, moves by character, word, line, sentence or paragraph stop at the start and end of the focused item's text, with the end sound on each swipe past it, as in a text field being edited; TalkBack's moves go on to the next item. Text that no move went through goes on to the next item as in TalkBack.
 
 **Default** uses no profile. To change the profile in use:
 
@@ -546,7 +550,7 @@ When focus moves onto an item with actions, a slider, a table or a spelling mist
 
 ### Scroll reading control direction
 
-In TalkBack, with the **Scroll** reading control, **Move reading control up or backward** scrolls forward and **Move reading control down or forward** scrolls back, whichever gesture runs them. In SandFly, a straight swipe sets the direction, whichever of the two commands it runs: a swipe up or right scrolls forward, a swipe down or left scrolls back. With a right-to-left language, a swipe left scrolls forward. Keyboard shortcuts, braille display commands and other gestures keep the TalkBack direction.
+In TalkBack, with the **Scroll** reading control, **Move reading control up or backward** scrolls forward and **Move reading control down or forward** scrolls back, whichever gesture runs them. In SandFly, a straight swipe sets the direction, whichever of the two commands it runs: a swipe up or right scrolls forward, a swipe down or left scrolls back. With a right-to-left language, a swipe left scrolls forward, unless **Gestures** > **Mirror gestures in right-to-left languages** is off. Keyboard shortcuts, braille display commands and other gestures keep the TalkBack direction.
 
 ### Double tap with the actions reading control on Android 11
 
@@ -1678,7 +1682,7 @@ Android doesn't pass the volume keys to screen readers while the display is off.
 
 - **Off**.
 - **Tone** plays a 50 ms tone at 1 kHz on each volume step, at the volume being changed. A step that comes while a tone still plays gets no tone, so that tones never queue.
-- **Speech**, the default, speaks which volume changed and the new level, such as "Media volume set to 60 percent", about 0.6 seconds after the last step.
+- **Speech**, the default, speaks the new level and which volume changed, such as "60 percent, Music volume", about 0.6 seconds after the last step. A change of the same volume within 3 seconds of its last announcement says only the level.
 - **Tone and speech** does both.
 
 **Silence tone during media playback** and **Silence speech during media playback**, off by default, turn the tone or the announcement off while an app plays media. **Interrupt speech to announce the volume**, on by default, stops the current speech to announce the volume. **Change speech volume silently while speaking**, off by default, leaves out the announcement when the volume keys change the speech volume while SandFly speaks or has speech queued, so that speech goes on at the new volume; presses within a second of each other count as one series, which stays silent after speech ends. Volume changes that SandFly makes, such as with a volume command or a script, get no feedback; volume changes that other apps make do. There's no tone during a phone call, during a call in an app, or while SandFly is paused. A press at the highest or lowest volume changes nothing and gets no feedback.
@@ -2089,7 +2093,7 @@ A settings profile is a named set of settings that replace the SandFly settings 
 
 - **Use now** uses the profile everywhere, until **Stop using**. One profile at a time is used this way.
 - **Change settings** opens the settings with the profile applied, and every setting changed there goes to the profile until the screen of the profile is shown again or another app opens; SandFly announces "Changes go to" and "Changes saved to" with the name of the profile.
-- **Use automatically** has **Web content**, **Continuous reading**, **Text editing** and **Text selection mode**: the profile is used while focus is in web content, during continuous reading such as **Read from top**, while focus is in an edit field or on the keyboard, and while selection mode is on.
+- **Use automatically** has **Web content**, **Continuous reading**, **Text editing**, **Text selection mode** and **Braille commands**: the profile is used while focus is in web content, during continuous reading such as **Read from top**, while focus is in an edit field or on the keyboard, while selection mode is on, and while braille commands are shown.
 - **Apps** and **Keyboards**: the profile is used while one of the apps or keyboards listed there is shown.
 - **Settings in this profile** lists the settings that the profile sets, by their titles; choosing one removes it from the profile.
 - **Rename**, **Move up**, **Move down**, **Export to file** and **Delete**.

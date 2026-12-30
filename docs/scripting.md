@@ -1,6 +1,6 @@
 # Writing SandFly scripts
 
-This document is the reference for the SandFly script API, version 10. A script is a Lua program that changes how SandFly works in one app or in every app, or adds commands to SandFly. To install and manage scripts, or to make one without code in the script builder, see the [Scripts and custom labels](user-guide/en/21-scripts.md) chapter of the SandFly User Guide.
+This document is the reference for the SandFly script API, version 12. A script is a Lua program that changes how SandFly works in one app or in every app, or adds commands to SandFly. To install and manage scripts, or to make one without code in the script builder, see the [Scripts and custom labels](user-guide/en/21-scripts.md) chapter of the SandFly User Guide.
 
 ## Overview
 
@@ -27,7 +27,7 @@ Scripts run on phones and tablets. Watches and TVs don't run scripts.
 
 ### API versions
 
-This document describes script API version 10. `sf.apiVersion` gives the version of the SandFly a script runs in. Items added after version 1 are marked with the version that added them, such as *Version 2*. Set `minApiVersion` in the manifest to the highest version marked on anything the script uses. Versions 2 to 10 only add to version 1; nothing a version 1 script uses has changed.
+This document describes script API version 12. `sf.apiVersion` gives the version of the SandFly a script runs in. Items added after version 1 are marked with the version that added them, such as *Version 2*. Set `minApiVersion` in the manifest to the highest version marked on anything the script uses. Versions 2 to 12 only add to version 1; nothing a version 1 script uses has changed, except that from version 11, `sf.clipboard.get()` gives a script for specific apps what other apps copied, as [Clipboard](#clipboard) says, and gives `nil` for a clip marked as sensitive without the `passwords` permission, and for a clip that can't be read, where it raised an error.
 
 ## Write your first script
 
@@ -196,10 +196,10 @@ A call that needs a permission the script doesn't have raises the error "This sc
 | `screen` | Reading the screen: `sf.screen`, the methods of [items](#items) that read the screen, `sf.speech.last()`, recognizing text, `sf.chart.explore`, and the items given to hooks, commands and actions (without it they are `nil`). The hooks `onFocus`, `onAnnouncement`, `onTextChange`, `onContentChange`, `onScroll`, `onSelectionChange`, `onClick`, `onLongClick` and `onInputFocus`. A script for all apps also needs it to learn which app is in front: `sf.app()`, `onAppEnter`, `onAppLeave` and `onWindowChange`. Rule actions that speak the text of an item. |
 | `actions` | Acting on the screen: the actions of items, `item:focus()`, `item:setText()`, `item:tap()` and the other touches, `sf.screen.click`, `sf.touch`, `sf.keys.type`, `sf.keys.press`, and rule actions other than speaking, and `buttonActions`. |
 | `speech` | `sf.speak`, `sf.message`, `sf.speech.stop`, `sf.braille.show`, `sf.feedback.mute`, rules that change an item, `sf.rules`, changing speech from a speech hook, and the `onSpeech` hook. |
-| `passwords` | The text of password fields, in items and events. Without it, that text is `nil`. |
+| `passwords` | The text of password fields, in items and events, and *Version 11:* of clips marked as sensitive, such as a copied password, in `sf.clipboard`. Without it, that text is `nil`. |
 | `input` | Commands with their own `gesture`, `keys`, `menu` or `control`, `sf.bind`, `sf.unbind`, `navigation`, `readingControls`, `sf.commands.run`, `sf.keys.passAll`, the `onActions` hook, and actions in rules. *Version 6:* commands without their own assignments need no permission; before, every command needed `input`. |
 | `network` | `sf.fetch` and `sf.translate`. |
-| `clipboard` | `sf.clipboard`. |
+| `clipboard` | `sf.clipboard`. *Version 11:* a script for specific apps also gets what other apps copied, while one of its apps is in front. |
 | `system` | `sf.system`, `sf.resume`, `sf.device.setVolume`, `sf.device.setRingerMode`, `sf.device.set` and `sf.device.media`. |
 | `notifications` | The `onNotification` hook, which gets the notifications of every app. |
 | `events` | The `onEvent` hook, which gets every accessibility event in every app, including typing. |
@@ -967,7 +967,7 @@ sf.ui.window({
 
 ### Forms
 
-A form is `{ title, items, onClose, activity }`. `items` is a list of 1 to 50 items; `onClose` is called with the values when the form closes; `activity` is described in [Windows in an activity](#windows-in-an-activity). Each item has a `type`, an `id` (unique in the form; `item1`, `item2` and so on if left out), and usually a `label`. Any item can have `enabled = false` or `visible = false`.
+A form is `{ title, items, onClose, activity }`. `items` is a list of 1 to 50 items, where a `row` counts as one item and each item in it as one more; `onClose` is called with the values when the form closes; `activity` is described in [Windows in an activity](#windows-in-an-activity). Each item has a `type`, an `id` (unique in the form; `item1`, `item2` and so on if left out), and usually a `label`. Any item can have `enabled = false` or `visible = false`.
 
 | Type | Other fields |
 |---|---|
@@ -979,6 +979,7 @@ A form is `{ title, items, onClose, activity }`. `items` is a list of 1 to 50 it
 | `items` | *Version 2.* Rows to open, such as the notes of a notepad: `items`, up to 5,000 values or `{ value, label }` (500 before SandFly 27.0); `empty`, the text shown when there are none; and `actions`, names of actions on each row, in the SandFly **Actions** menu. `onSelect` is called with the value of a row when it is double-tapped, `onLongPress` when it is long-pressed, and `onAction` with the action and the value of the row. |
 | `slider` | *Version 2.* `min`, `max` and `step`, 0, 100 and 1 if left out, up to 10,000 steps; `value`, `min` if left out; `onChange`. |
 | `button` | `onClick`; `close = true` closes the form after it. |
+| `row` | *Version 12.* `items`, 2 to 5 items of the types `button`, `label`, `edit` and `switch`, shown side by side in one row. Each has its own `id` (*row id*`_1`, *row id*`_2` and so on if left out) for `form:get`, `form:set` and `form:focus`, and its own functions. Swiping moves through them from left to right, then to the next row. `enabled` and `visible` of the row apply to all its items. |
 
 A `list` or `items` item higher than the form scrolls inside it.
 
@@ -990,8 +991,8 @@ A form has these methods:
 *   `form:set(id, changes)` changes an item: any of `value`, `label`, `hint`, `items`, `actions`, `empty`, `min`, `max`, `step`, `enabled` and `visible`.
 *   `form:close()` closes the form. `form.closed` is `true` once it has closed.
 *   `form:wait()` [waits](#waiting) until the form closes, and gives the values.
-*   `form:add(item, options)` *Version 2* adds an item at the end, or after the item with the id `options.after`, and gives its id. A form that has 50 items adds none.
-*   `form:remove(id)` *Version 2* removes an item.
+*   `form:add(item, options)` *Version 2* adds an item at the end, or after the item with the id `options.after`, and gives its id. A form adds none when it would have more than 50 items. After an item in a row, it adds the item after the row.
+*   `form:remove(id)` *Version 2* removes an item, and a `row` with its items.
 *   `form:focus(id)` *Version 2* moves SandFly focus to an item, or to the first row of an `items` list.
 *   `form:setTitle(title)` *Version 2* changes the title.
 
@@ -1007,14 +1008,43 @@ local form = sf.ui.dialog({
 local values = form:wait()
 ```
 
+```lua
+-- Version 12: playback buttons in one row, with functions defined before.
+sf.ui.window({
+  title = 'Player',
+  items = {
+    { type = 'row', id = 'controls', items = {
+      { type = 'button', id = 'previous', label = 'Previous', onClick = previousTrack },
+      { type = 'button', id = 'play', label = 'Play', onClick = play },
+      { type = 'button', id = 'next', label = 'Next', onClick = nextTrack },
+    } },
+  },
+})
+```
+
 [examples/notepad.lua](scripting/examples/notepad.lua) is a notepad: a window lists the notes, double-tapping one opens it in a window of its own, and the Actions menu copies or deletes one.
 
 ## Clipboard
 
 These need the `clipboard` permission.
 
-*   **`sf.clipboard.get()`** gives the text on the clipboard, or `nil`.
-*   **`sf.clipboard.set(text)`** puts text on the clipboard. An empty text empties the clipboard.
+*   **`sf.clipboard.get()`** gives the text on the clipboard, or `nil`. From Android 10, Android lets SandFly read the clipboard only while one of its windows has focus or its keyboard is in use, and `get()` gives `nil` otherwise. *Version 11:* a script for specific apps, with one of them in front, also gets the text of the last copy since SandFly or Shizuku started, up to 10,000 characters and not if it is marked as sensitive, while the phone is unlocked and the clipboard history adds copies from other apps (**Add copies from other apps** in its **Settings**, which needs Shizuku). Right after an app's Copy button is pressed, this can still be the copy before. *Version 11:* without the `passwords` permission, `get()` gives `nil` for a clip marked as sensitive, such as a copied password.
+*   **`sf.clipboard.set(text)`** puts text on the clipboard and adds it to the clipboard history. An empty text empties the clipboard.
+*   **`sf.clipboard.save()`** *Version 11.* gives what is on the clipboard, for `restore`, without adding it to the clipboard history: its text and HTML formatting, or that it is empty. With another app in front, and for an empty clipboard, it needs what `get()` needs with another app in front, and leaves out formatting longer than 10,000 characters. It gives `nil` when it can't tell what is on the clipboard, and for a clip that is more than a text, such as a picture, or longer than `get()` gives. Without the `passwords` permission, a clip marked as sensitive comes without its text; SandFly keeps the 16 newest for `restore`.
+*   **`sf.clipboard.restore(saved)`** *Version 11.* puts back what `save()` gave, without adding it to the clipboard history, and gives `true`. It leaves the clipboard as it is and gives `false` for `nil`, for a clip marked as sensitive that SandFly no longer keeps, and for an empty clipboard when nothing was copied or put on it since `save()`. Anything else raises an error.
+
+```lua
+local copy = sf.screen.find({ contentDescription = 'Copy' })
+if copy then
+  local saved = sf.clipboard.save()
+  copy:click()
+  sf.sleep(500)
+  sf.speak(sf.clipboard.get() or 'Nothing copied')
+  sf.clipboard.restore(saved)
+end
+```
+
+The Google Play build reads copies in other apps through the SandFly add-on. With an older add-on, until it is updated, `get()` and `save()` give `nil` with another app in front, and the clipboard history adds the clip `restore()` puts back.
 
 ## System
 

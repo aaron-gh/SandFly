@@ -457,10 +457,17 @@ public class EventFilter {
       } else if (!isCall && (notification != null)) {
         NotificationReader.playOwnNotificationSound(event, notification, dnd);
       }
+      // A call notification that isn't an incoming call yet can be one whose call state turns
+      // ringing just after it, as on OnePlus phones; CallerAnnouncer then takes it as the call's.
+      boolean callBeforeRinging = isCall && !isIncomingCall && (callerAnnouncer != null);
       // Incoming calls are still announced, so that the user hears who is calling.
       if ((notification != null) && !isIncomingCall && !globalVariables.getSpeakNotifications()) {
         LogUtils.d(TAG, "Do not announce notification: disabled in settings");
         NotificationReader.noteUnread(event, notification, Outcome.SPEECH_OFF);
+        if (callBeforeRinging) {
+          callerAnnouncer.onNotIncomingCallEvent(
+              event.getPackageName(), notification, /* spoken= */ false);
+        }
         return;
       }
       // Notifications are read as the notification settings say, Do Not Disturb included, and
@@ -471,7 +478,16 @@ public class EventFilter {
       }
       if ((notification != null) && ((touching && !isIncomingCall) || (dnd && !isCall))) {
         LogUtils.d(TAG, "Do not announce notification: DND is enabled or the screen is touched");
+        if (callBeforeRinging) {
+          callerAnnouncer.onNotIncomingCallEvent(
+              event.getPackageName(), notification, /* spoken= */ false);
+        }
         return;
+      }
+      if (callBeforeRinging) {
+        // Announced below as a call notification.
+        callerAnnouncer.onNotIncomingCallEvent(
+            event.getPackageName(), notification, /* spoken= */ true);
       }
       if ((voiceActionDelegate != null)
           && voiceActionDelegate.isVoiceRecognitionActive()

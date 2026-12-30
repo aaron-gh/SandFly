@@ -29,6 +29,7 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener
 import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils
 import io.github.aaron_gh.sandfly.utils.ClassLoadingCache
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.Performance.EventId
 
 /**
@@ -36,8 +37,11 @@ import io.github.aaron_gh.sandfly.utils.Performance.EventId
  * the events of apps. Each event returns at once while its sounds have no file.
  *
  * Typing sounds play for every keyboard, on-screen or not, but the braille keyboard, which has
- * typing sounds of its own. A dialog is told by the class the app names in its window state event,
- * such as android.app.AlertDialog. The window of an on-screen keyboard is a Dialog subclass, but
+ * typing sounds of its own. With Typing > Typing sounds on, a character typed or deleted while an
+ * on-screen keyboard shows plays the braille keyboard's typing sound where the theme gives none.
+ *
+ * A dialog is told by the class the app names in its window state event, such as
+ * android.app.AlertDialog. The window of an on-screen keyboard is a Dialog subclass, but
  * plays Keyboard opened, not Dialog opened. A pop-up is a new window with Android's title for a
  * pop-up window, which every android.widget.PopupWindow has, such as a pop-up menu or a drop-down
  * list, or a window state event whose class names a pop-up, such as the options of an app on the
@@ -52,6 +56,10 @@ internal constructor(
   private val windowTitle: (Int) -> CharSequence?,
   /** The package of the content of the window with an ID, or null. */
   private val windowPackage: (Int) -> CharSequence?,
+  /** Whether an on-screen keyboard shows. */
+  private val keyboardShown: () -> Boolean = { false },
+  /** The raw resource of SandFly's sound with a name, or 0 when there is none, as on watches. */
+  private val ownSound: (String) -> Int = { 0 },
 ) : AccessibilityEventListener {
   constructor(
     service: AccessibilityService
@@ -59,6 +67,8 @@ internal constructor(
     service,
     { id -> windowOf(service, id)?.title },
     { id -> windowOf(service, id)?.root?.packageName },
+    { AccessibilityServiceCompatUtils.isInputWindowOnScreen(service) },
+    ownSoundsOf(service),
   )
 
   /** The window of the last dialog that played its sound, and when, so that it plays once. */
@@ -83,7 +93,8 @@ internal constructor(
   }
 
   private fun onTextChanged(event: AccessibilityEvent) {
-    if (!EventSounds.anySet(*EventSounds.TYPING_IDS)) return
+    val keyboardSounds = keyboardTypingSounds()
+    if (!keyboardSounds && !EventSounds.anySet(*EventSounds.TYPING_IDS)) return
     // SandFly's own edit, such as Cut, played its own sound.
     if (EventSounds.takeEdit(SystemClock.uptimeMillis())) return
     if (EventSounds.brailleKeyboardCurrent(context)) return
@@ -96,8 +107,24 @@ internal constructor(
         event.addedCount,
         event.isPassword,
       )
-    if (sound != 0) EventSounds.play(sound)
+    if (sound == 0) return
+    if (EventSounds.isSet(sound)) {
+      EventSounds.play(sound)
+      return
+    }
+    if (!keyboardSounds || !keyboardShown()) return
+    val name = EventSounds.keyboardTypingSoundName(sound) ?: return
+    EventSounds.playOwn(ownSound(name))
   }
+
+  /** Whether Typing > Typing sounds is on. */
+  private fun keyboardTypingSounds(): Boolean =
+    SharedPreferencesUtils.getBooleanPref(
+      SharedPreferencesUtils.getSharedPreferences(context),
+      context.resources,
+      R.string.pref_keyboard_typing_sounds_key,
+      R.bool.pref_keyboard_typing_sounds_default,
+    )
 
   private fun onWindowStateChanged(event: AccessibilityEvent) {
     // A change inside a window, such as its title, isn't a new window.
@@ -113,13 +140,13 @@ internal constructor(
         if (!popup || isRepeat(window, popupWindow, popupAt, now)) return
         popupWindow = window
         popupAt = now
-        EventSounds.play(R.id.popup_opened)
+        EventSounds.playWindowSound(R.id.popup_opened)
       }
       Kind.DIALOG -> {
         if (!dialog || isRepeat(window, dialogWindow, dialogAt, now)) return
         dialogWindow = window
         dialogAt = now
-        EventSounds.play(R.id.dialog_opened)
+        EventSounds.playWindowSound(R.id.dialog_opened)
       }
       Kind.OTHER -> {}
     }
@@ -136,7 +163,7 @@ internal constructor(
     if (window == dialogWindow) dialogWindow = NO_WINDOW
     if (window == popupWindow) {
       popupWindow = NO_WINDOW
-      EventSounds.play(R.id.popup_closed)
+      EventSounds.playWindowSound(R.id.popup_closed)
     }
   }
 
@@ -151,7 +178,7 @@ internal constructor(
     if (isRepeat(window, popupWindow, popupAt, now)) return
     popupWindow = window
     popupAt = now
-    EventSounds.play(R.id.popup_opened)
+    EventSounds.playWindowSound(R.id.popup_opened)
   }
 
   /** The package of the on-screen keyboard in use, or null. */
@@ -176,6 +203,19 @@ internal constructor(
 
   internal companion object {
     private const val NO_WINDOW = -1
+
+    /**
+     * Finds SandFly's sounds by name, once each: the braille keyboard's typing sounds are in a
+     * module whose R class this one can't see, and only on phones. Used on the main thread.
+     */
+    @Suppress("DiscouragedApi") // The braille module's R class isn't visible here.
+    private fun ownSoundsOf(context: Context): (String) -> Int {
+      val ids = HashMap<String, Int>()
+      return { name ->
+        ids.getOrPut(name) { context.resources.getIdentifier(name, "raw", context.packageName) }
+      }
+    }
+
     // A window state event of a window that played its sound this recently is the same window.
     private const val SAME_WINDOW_MS = 1_000L
     // The window of every on-screen keyboard, a subclass of Dialog.

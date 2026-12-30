@@ -46,6 +46,10 @@ object AiService {
   fun apiKey(prefs: SharedPreferences, use: AiUse = AiUse.GENERAL): String =
     use.provider(prefs).apiKey(prefs)
 
+  @JvmOverloads
+  fun apiKeys(prefs: SharedPreferences, use: AiUse = AiUse.GENERAL): List<String> =
+    use.provider(prefs).apiKeys(prefs)
+
   /** The host of the address of the service for [use], to name it to the user. */
   @JvmOverloads
   fun host(prefs: SharedPreferences, use: AiUse = AiUse.GENERAL): String {

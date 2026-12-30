@@ -41,13 +41,25 @@ object ShizukuShell {
 
   /**
    * A call to the service, which runs on [executor], or [slowExecutor] when [slow], and reports
-   * back on the main thread itself.
+   * back on the main thread itself. [onNotStarted] runs when the service doesn't start.
    */
   private class Pending(
     val call: (IShizukuGrants) -> Unit,
-    val onFailed: () -> Unit,
+    val onNotStarted: () -> Unit,
     val slow: Boolean,
   )
+
+  /** How a command through [runFor] ended. */
+  enum class Outcome {
+    /** The command ran. */
+    RAN,
+    /** The command failed, or Shizuku doesn't allow SandFly. */
+    FAILED,
+    /** Shizuku isn't running, and Use root instead of Shizuku is off. */
+    NOT_RUNNING,
+    /** Shizuku, or su in root mode, didn't start SandFly's service. */
+    NOT_STARTED,
+  }
 
   private val mainHandler = Handler(Looper.getMainLooper())
   /** Runs one command at a time, and ends its thread when idle. */
@@ -130,15 +142,19 @@ object ShizukuShell {
    * Runs [command] with [argument], asking the user to allow SandFly in Shizuku first if needed.
    * [onDone] gets whether it worked, and false at once without Shizuku.
    */
-  fun run(context: Context, command: ShizukuCommand, argument: String, onDone: (Boolean) -> Unit) {
+  fun run(context: Context, command: ShizukuCommand, argument: String, onDone: (Boolean) -> Unit) =
+    runFor(context, command, argument) { outcome -> onDone(outcome == Outcome.RAN) }
+
+  /** [run], which gives [onOutcome] why the command didn't run. */
+  fun runFor(context: Context, command: ShizukuCommand, argument: String, onOutcome: (Outcome) -> Unit) {
     if (!ShizukuGrants.isReady()) {
-      onDone(false)
+      onOutcome(Outcome.NOT_RUNNING)
       return
     }
     val appContext = context.applicationContext
     ShizukuGrants.withShizukuPermission { allowed ->
       if (!allowed) {
-        onDone(false)
+        onOutcome(Outcome.FAILED)
         return@withShizukuPermission
       }
       call(
@@ -151,8 +167,9 @@ object ShizukuShell {
           error == null
         },
         slow = command == ShizukuCommand.COMPILE_SPEED_PROFILE,
+        onNotStarted = { onOutcome(Outcome.NOT_STARTED) },
       ) { worked ->
-        onDone(worked == true)
+        onOutcome(if (worked == true) Outcome.RAN else Outcome.FAILED)
       }
     }
   }
@@ -181,17 +198,19 @@ object ShizukuShell {
 
   /**
    * Calls [work] on the service on [executor], connecting first if needed, and gives its result to
-   * [onResult] on the main thread: null if the call failed or the service didn't start.
+   * [onResult] on the main thread: null if the call failed or the service didn't start. With
+   * [onNotStarted], that gets a service that didn't start instead of [onResult].
    */
   internal fun <T> call(
     context: Context,
     work: (IShizukuGrants) -> T?,
     slow: Boolean = false,
+    onNotStarted: (() -> Unit)? = null,
     onResult: (T?) -> Unit,
   ) {
     // The connection's state is the main thread's; scripts and the updater call from their own.
     if (Looper.myLooper() != Looper.getMainLooper()) {
-      mainHandler.post { call(context, work, slow, onResult) }
+      mainHandler.post { call(context, work, slow, onNotStarted, onResult) }
       return
     }
     val request =
@@ -210,7 +229,7 @@ object ShizukuShell {
             unbindIfIdle()
           }
         },
-        onFailed = { onResult(null) },
+        onNotStarted = onNotStarted ?: { onResult(null) },
         slow = slow,
       )
     val connected = service
@@ -310,9 +329,10 @@ object ShizukuShell {
     }
   }
 
+  /** Fails the calls waiting for the service, which didn't start or went away before they ran. */
   private fun failPending() {
     val requests = ArrayList(pending)
     pending.clear()
-    requests.forEach { it.onFailed() }
+    requests.forEach { it.onNotStarted() }
   }
 }

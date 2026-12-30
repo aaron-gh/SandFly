@@ -170,6 +170,35 @@ object CommandBindings {
     }
   }
 
+  /**
+   * Returns [categories] without the two-finger swipes and 2 finger angle gestures, for a gesture
+   * profile, app or rule whose Handle two-finger swipes in SandFly is off.
+   */
+  @JvmStatic
+  fun withoutTwoFingerSwipes(context: Context, categories: List<GestureCategory>): List<GestureCategory> =
+    withoutGestures(
+      categories,
+      GestureShortcutMapping.twoFingerSwipeKeys(context),
+      context.getString(R.string.pref_category_2finger_angle_shortcuts_key),
+    )
+
+  private fun withoutGestures(
+    categories: List<GestureCategory>,
+    keys: Set<String>,
+    categoryKey: String,
+  ): List<GestureCategory> =
+    categories
+      .filter { it.key != categoryKey }
+      .map { category ->
+        GestureCategory(
+          category.key,
+          category.title,
+          category.gestures.filter { it.baseKey !in keys },
+          withoutGestures(category.subcategories, keys, categoryKey),
+        )
+      }
+      .filter { it.gestures.isNotEmpty() || it.subcategories.isNotEmpty() }
+
   /** Returns the gestures of [categories] and the categories inside them, in order. */
   @JvmStatic
   fun gesturesOf(categories: List<GestureCategory>): List<GestureSlot> =

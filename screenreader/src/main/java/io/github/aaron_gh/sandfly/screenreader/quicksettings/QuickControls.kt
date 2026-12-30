@@ -32,6 +32,7 @@ import android.net.ConnectivityManager
 import android.os.Process
 import android.provider.AlarmClock
 import android.text.format.DateFormat
+import io.github.aaron_gh.sandfly.screenreader.actor.BrightnessWhileOff
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationList
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationReplyActivity
@@ -550,12 +551,18 @@ class QuickControls(private val context: Context) {
       return Change.DONE
     }
     return when (control) {
-      QuickControl.BRIGHTNESS ->
-        writeSystem(
-          Settings.System.SCREEN_BRIGHTNESS,
-          brightnessCurve.toSetting(value.toDouble() / BRIGHTNESS_POSITIONS),
-          onFailed,
-        )
+      QuickControl.BRIGHTNESS -> {
+        val oldSetting = system(Settings.System.SCREEN_BRIGHTNESS)
+        val newSetting = brightnessCurve.toSetting(value.toDouble() / BRIGHTNESS_POSITIONS)
+        val onDone = {
+          if (oldSetting != null) {
+            BrightnessWhileOff.onChangedBySandFly(context, oldSetting, newSetting)
+          }
+        }
+        writeSystem(Settings.System.SCREEN_BRIGHTNESS, newSetting, onFailed, onDone).also {
+          if (it == Change.DONE) onDone()
+        }
+      }
       QuickControl.FLASHLIGHT_BRIGHTNESS -> {
         val id = torchCamera ?: return Change.FAILED
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return Change.FAILED

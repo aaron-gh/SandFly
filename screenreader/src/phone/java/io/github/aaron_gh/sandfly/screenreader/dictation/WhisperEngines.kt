@@ -271,6 +271,22 @@ object WhisperEngines {
       }
     }
 
+  /**
+   * Whether GigaAM loads the model in [file], which is then closed again; null when it can't be
+   * told, such as without the native library.
+   */
+  fun loadsGigaam(file: File): Boolean? =
+    try {
+      GigaamModel.load(file).close()
+      true
+    } catch (e: IOException) {
+      LogUtils.w(TAG, "Not a GigaAM model: %s", e)
+      false
+    } catch (e: LinkageError) {
+      LogUtils.e(TAG, "No GigaAM in the native library: %s", e)
+      null
+    }
+
   /** Closes the model kept loaded after a transcription, if any, or only the one of [file]. */
   fun releaseKept(file: File? = null) {
     LoadedModel.closeNow(file)

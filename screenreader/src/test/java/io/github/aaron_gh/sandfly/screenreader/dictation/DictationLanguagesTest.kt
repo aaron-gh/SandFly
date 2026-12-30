@@ -73,4 +73,40 @@ class DictationLanguagesTest {
     assertTrue(prompt.contains("Bangla, English") || prompt.contains("Bengali, English"))
     assertFalse(AiDictation.prompt("", "hi").contains("languages:"))
   }
+
+  private fun switch(
+    vararg languages: String,
+    installed: List<String> = listOf("en-US", "en-GB", "fil-PH", "de-DE"),
+    primary: String = "en-US",
+    phone: String = "en-US",
+  ) =
+    DictationLanguages.googleSwitchLanguages(
+      languages.toSet(),
+      installed,
+      Locale.forLanguageTag(primary),
+      listOf(Locale.forLanguageTag(phone)),
+    )
+
+  @Test
+  fun googleSwitch_primaryFirstThenTheOtherDownloadedLanguages() {
+    assertEquals(listOf("en-US", "fil-PH"), switch("en", "fil"))
+    assertEquals(listOf("fil-PH", "en-US"), switch("en", "fil", primary = "fil-PH"))
+    assertEquals(listOf("en-US", "de-DE", "fil-PH"), switch("fil", "de"))
+  }
+
+  @Test
+  fun googleSwitch_choosesThePackOfTheRegionInUse() {
+    assertEquals(listOf("fil-PH", "en-GB"), switch("en", "fil", primary = "fil-PH", phone = "en-GB"))
+    assertEquals(listOf("en-GB", "fil-PH"), switch("fil", primary = "en-GB"))
+  }
+
+  @Test
+  fun googleSwitch_noneWithoutTwoDownloadedLanguages() {
+    assertEquals(emptyList<String>(), switch())
+    assertEquals(emptyList<String>(), switch("en"))
+    assertEquals(emptyList<String>(), switch("en", "ja"))
+    assertEquals(emptyList<String>(), switch("en", "fil", installed = listOf("en-US")))
+    // The language recognized has no language pack.
+    assertEquals(emptyList<String>(), switch("fil", "de", primary = "ja-JP"))
+  }
 }

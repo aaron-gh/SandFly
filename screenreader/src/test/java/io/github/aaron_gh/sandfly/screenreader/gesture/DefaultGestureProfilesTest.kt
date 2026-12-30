@@ -75,9 +75,45 @@ class DefaultGestureProfilesTest {
     val own = GestureProfiles.Profile("b", context.getString(R.string.commands_category_object_navigation), emptyMap())
     GestureProfiles.write(prefs, listOf(own))
     DefaultGestureProfiles.add(context, prefs)
+    val defaults = DefaultGestureProfiles.profiles(context)
+    assertEquals(listOf(own, defaults[0], defaults[2]), GestureProfiles.read(prefs))
+  }
+
+  @Test
+  fun readingControlsIsAddedWhereTheOthersWere() {
+    // A phone that had the first two profiles, one of them deleted.
+    val text = DefaultGestureProfiles.profiles(context).first()
+    GestureProfiles.write(prefs, listOf(driving, text))
+    prefs.edit().putBoolean(DefaultGestureProfiles.ADDED_KEY, true).apply()
+    DefaultGestureProfiles.add(context, prefs)
     assertEquals(
-      listOf(own, DefaultGestureProfiles.profiles(context).first()),
+      listOf(driving, text, DefaultGestureProfiles.profiles(context).last()),
       GestureProfiles.read(prefs),
+    )
+    // Only phones that get the first profiles now have the reading control turned on.
+    assertFalse(prefs.contains(readingControl))
+    assertTrue(prefs.getBoolean(DefaultGestureProfiles.READING_CONTROLS_ADDED_KEY, false))
+
+    GestureProfiles.write(prefs, listOf(driving))
+    DefaultGestureProfiles.add(context, prefs)
+    assertEquals(listOf(driving), GestureProfiles.read(prefs))
+  }
+
+  @Test
+  fun readingControlsChoosesAndMovesByTheReadingControl() {
+    val readingControls = DefaultGestureProfiles.profiles(context).last()
+    assertEquals(context.getString(R.string.title_pref_category_selector_menu), readingControls.name)
+    val gestures = readingControls.gestures
+    fun of(key: Int) = gestures[context.getString(key)]
+    assertEquals(context.getString(R.string.shortcut_value_select_next_setting), of(R.string.pref_shortcut_down_key))
+    assertEquals(context.getString(R.string.shortcut_value_select_previous_setting), of(R.string.pref_shortcut_up_key))
+    assertEquals(
+      context.getString(R.string.shortcut_value_selected_setting_next_action),
+      of(R.string.pref_shortcut_right_key),
+    )
+    assertEquals(
+      context.getString(R.string.shortcut_value_selected_setting_previous_action),
+      of(R.string.pref_shortcut_left_key),
     )
   }
 

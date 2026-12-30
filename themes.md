@@ -154,7 +154,11 @@ play is left out when the theme is installed, and SandFly says so.
 | `view_entered` | Touching an empty area |
 | `tick` | Click |
 | `long_clicked` | Long press |
+| `drag_started` | An app starts a drag, with Announce drag and drop set to Play sound |
+| `drag_dropped` | A dragged item is dropped, with Announce drag and drop set to Play sound |
+| `drag_cancelled` | A drag is cancelled, with Announce drag and drop set to Play sound |
 | `scroll_tone` | Scroll |
+| `progress_changed` | A progress bar that SandFly follows, such as the focused one, moves on |
 | `chime_up` | Entering a list |
 | `chime_down` | Leaving a list |
 | `complete` | Action done or end reached |
@@ -176,6 +180,8 @@ play is left out when the theme is installed, and SandFly says so.
 | `typo` | Spelling error |
 | `hyperlink` | Link |
 | `formatting` | Formatted text |
+| `password_field` | Focus on a password field |
+| `required_field` | Focus on a field that the app marks as required |
 | `emoji` | Emoji, after an emoji name, with **Verbosity** > **After emoji names** set to **Play a sound** |
 | `screen_off` | Screen off, with Screen off set to Play sound |
 | `screen_on` | Screen on |
@@ -189,7 +195,13 @@ play is left out when the theme is installed, and SandFly says so.
 | `keyboard_opened` | An on-screen keyboard opens, with Announce keyboard shown or hidden set to Play sound |
 | `keyboard_closed` | An on-screen keyboard closes, with Announce keyboard shown or hidden set to Play sound |
 | `sandfly_notification` | SandFly posts a notification on a notification channel without a sound |
+| `notification_removed` | The user dismisses a notification. Needs notification access |
+| `notifications_cleared` | The user dismisses all notifications with Clear all. Needs notification access |
 | `full_charge` | The battery is fully charged, with Announce full charge set to Play sound |
+| `charging_started` | A charger is connected, with Announce charging started or stopped set to Play sound |
+| `charging_stopped` | A charger is disconnected, with Announce charging started or stopped set to Play sound |
+| `battery_low` | The battery level falls to the low battery warning |
+| `quick_tasks_ended` | Quick Tasks end because no Quick Tasks gesture was made in time |
 | `radial_menu` | Circle menu (all eight notes play this one sound) |
 | `display_connected` | Braille display connected |
 | `display_disconnected` | Braille display disconnected |
@@ -203,6 +215,7 @@ play is left out when the theme is installed, and SandFly says so.
 | `control_edit_text` | Control sound: edit field |
 | `control_combo_box` | Control sound: drop-down list |
 | `control_slider` | Control sound: slider |
+| `control_progress_bar` | Control sound: progress bar |
 | `control_link` | Control sound: link on a web page |
 | `control_image` | Control sound: image |
 | `control_clock` | Control sound: clock |

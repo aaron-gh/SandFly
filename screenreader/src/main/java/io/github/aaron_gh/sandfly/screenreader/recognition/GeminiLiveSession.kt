@@ -21,6 +21,8 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiProvider
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ApiKeyPool
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.concurrent.TimeUnit
 import okhttp3.OkHttpClient
@@ -36,7 +38,7 @@ import org.json.JSONObject
  * thread. Nothing is recorded: Gemini's audio answer is dropped and its transcript spoken.
  */
 internal class GeminiLiveSession(
-  apiKey: String,
+  private val apiKey: String,
   language: String,
   private val onReady: () -> Unit,
   private val onResult: (String) -> Unit,
@@ -80,10 +82,21 @@ internal class GeminiLiveSession(
       override fun onMessage(webSocket: WebSocket, bytes: ByteString) { receive(bytes.utf8()) }
       override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {
         LogUtils.w(TAG, "Connection failed: %s, HTTP %s", t.javaClass.simpleName, response?.code)
+        if (response?.code == 429) {
+          ApiKeyPool.noteQuotaFailure(
+            AiProvider.GEMINI.id,
+            apiKey,
+            GeminiLiveProtocol.MODEL,
+            response.message.ifEmpty { "HTTP 429" },
+          )
+        }
         handler.post { fail(failureMessage(response?.code)) }
       }
       override fun onClosing(webSocket: WebSocket, code: Int, reason: String) {
         LogUtils.w(TAG, "Closed by Gemini: %d %s", code, reason)
+        if (code != NORMAL_CLOSURE && reason.contains("quota", ignoreCase = true)) {
+          ApiKeyPool.noteQuotaFailure(AiProvider.GEMINI.id, apiKey, GeminiLiveProtocol.MODEL, reason)
+        }
         webSocket.close(code, null)
         handler.post { fail(closeMessage(code, reason)) }
       }
@@ -137,6 +150,7 @@ internal class GeminiLiveSession(
           fail(R.string.live_recognition_session_ended)
         } else if (json.has("setupComplete")) {
           LogUtils.i(TAG, "Setup complete")
+          ApiKeyPool.noteSuccess(AiProvider.GEMINI.id, apiKey)
           handler.removeCallbacks(timeout)
           ready = true
           onReady()

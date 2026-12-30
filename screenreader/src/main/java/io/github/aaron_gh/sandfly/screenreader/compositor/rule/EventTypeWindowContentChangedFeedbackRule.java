@@ -53,11 +53,13 @@ import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.screenreader.compositor.WindowContentChangeAnnouncementFilter;
 import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor;
 import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.TreeNodesDescription;
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.SoundOrSpeech;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.Map;
 import java.util.Optional;
@@ -198,6 +200,7 @@ public final class EventTypeWindowContentChangedFeedbackRule {
       }
     }
     int stateSound = stateSound(event, node, ttsOutput);
+    int dragSound = dragSoundPlayed(event, context);
     boolean forcedFeedback = true;
     // List the event type that shouldn't be announced when microphone or SSB is active.
     if (TextUtils.isEmpty(ttsOutput)
@@ -238,7 +241,7 @@ public final class EventTypeWindowContentChangedFeedbackRule {
                 event, node, globalVariables.getPreferredLocaleByNode(node)))
         .setEarconRate(EarconFeedbackUtils.getProgressBarChangeEarconRate(event, node))
         .setEarconVolume(EarconFeedbackUtils.getProgressBarChangeEarconVolume(event, node))
-        .setExtraEarcons(stateSound == -1 ? ImmutableList.of() : ImmutableList.of(stateSound))
+        .setExtraEarcons(extraEarcons(stateSound, dragSound))
         // The progress bar tone, as in TalkBack, and a state's sound have no vibration.
         .setEarconVibrates(false)
         .build();
@@ -356,6 +359,67 @@ public final class EventTypeWindowContentChangedFeedbackRule {
     return -1;
   }
 
+  /** The sounds besides the earcon: a state's sound and a drag sound, each -1 for none. */
+  private static ImmutableList<Integer> extraEarcons(int stateSound, int dragSound) {
+    ImmutableList.Builder<Integer> earcons = ImmutableList.builder();
+    if (stateSound != -1) {
+      earcons.add(stateSound);
+    }
+    if (dragSound != -1) {
+      earcons.add(dragSound);
+    }
+    return earcons.build();
+  }
+
+  /** What is said for the drag and drop change {@code contentChangeType}. */
+  private static CharSequence dragText(Context context, int contentChangeType) {
+    return context.getString(
+        switch (contentChangeType) {
+          case CONTENT_CHANGE_TYPE_DRAG_STARTED -> R.string.drag_started;
+          case CONTENT_CHANGE_TYPE_DRAG_DROPPED -> R.string.drag_dropped;
+          default -> R.string.drag_cancelled;
+        });
+  }
+
+  /**
+   * The sound of the drag and drop change {@code contentChangeType}, or -1 if it isn't one: drag
+   * started, dropped or cancelled.
+   */
+  @VisibleForTesting
+  static int dragSound(int contentChangeType) {
+    return switch (contentChangeType) {
+      case CONTENT_CHANGE_TYPE_DRAG_STARTED -> R.raw.drag_started;
+      case CONTENT_CHANGE_TYPE_DRAG_DROPPED -> R.raw.drag_dropped;
+      case CONTENT_CHANGE_TYPE_DRAG_CANCELLED -> R.raw.drag_cancelled;
+      default -> -1;
+    };
+  }
+
+  /**
+   * Whether the drag and drop change {@code contentChangeType} is spoken: Verbosity > Announce drag
+   * and drop is Speak, or Play sound while its sound doesn't play.
+   */
+  private static boolean dragSpoken(Context context, int contentChangeType) {
+    String mode =
+        SoundOrSpeech.DRAG_AND_DROP.read(SharedPreferencesUtils.getSharedPreferences(context));
+    return SoundOrSpeech.withFallback(mode, dragSound(contentChangeType))
+        .equals(SoundOrSpeech.SPEECH);
+  }
+
+  /**
+   * The sound that plays for {@code event} if it is a drag and drop change, with Verbosity >
+   * Announce drag and drop set to Play sound and the sound able to play, or -1.
+   */
+  private static int dragSoundPlayed(AccessibilityEvent event, Context context) {
+    int sound = dragSound(getContentChangeType(event.getContentChangeTypes()));
+    if (sound == -1) {
+      return -1;
+    }
+    String mode =
+        SoundOrSpeech.DRAG_AND_DROP.read(SharedPreferencesUtils.getSharedPreferences(context));
+    return SoundOrSpeech.withFallback(mode, sound).equals(SoundOrSpeech.SOUND) ? sound : -1;
+  }
+
   private static CharSequence computeWindowContentChangedStateText(
       AccessibilityNodeInfoCompat node,
       AccessibilityEvent event,
@@ -426,14 +490,10 @@ public final class EventTypeWindowContentChangedFeedbackRule {
         return AccessibilityNodeFeedbackUtils.getNodeStateDescription(
             node, context, globalVariables);
       }
-      case CONTENT_CHANGE_TYPE_DRAG_STARTED -> {
-        return context.getString(R.string.drag_started);
-      }
-      case CONTENT_CHANGE_TYPE_DRAG_DROPPED -> {
-        return context.getString(R.string.drag_dropped);
-      }
-      case CONTENT_CHANGE_TYPE_DRAG_CANCELLED -> {
-        return context.getString(R.string.drag_cancelled);
+      case CONTENT_CHANGE_TYPE_DRAG_STARTED,
+          CONTENT_CHANGE_TYPE_DRAG_DROPPED,
+          CONTENT_CHANGE_TYPE_DRAG_CANCELLED -> {
+        return dragSpoken(context, contentChangeType) ? dragText(context, contentChangeType) : "";
       }
       case CONTENT_CHANGE_TYPE_UNDEFINED, CONTENT_CHANGE_TYPE_ERROR -> {
         // When an error should be displayed, send

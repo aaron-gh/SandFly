@@ -74,6 +74,13 @@ object BrowseBuffers {
   private val buffers = HashMap<Int, BrowseBuffer>()
   private val stale = HashSet<Int>()
 
+  /**
+   * The windows whose page scrolled after the read of its buffer began, with the count of changes
+   * at the scroll: where the buffer has its items on the screen is out of date until a read that
+   * began after the scroll ends.
+   */
+  private val scrolledAt = HashMap<Int, Int>()
+
   /** How long after a change in a page its buffer is read again, so that a burst of changes is one read. */
   private const val READ_DELAY_MS = 150L
 
@@ -166,7 +173,9 @@ object BrowseBuffers {
    * The index in [buffer] of the item browse mode was on when its node isn't in [buffer], as after
    * the page replaced its nodes: the item with the same text and role nearest to where it was, or,
    * with [settled] (no more of the page to come), the item at its old index. [PLACE_NOT_READ_YET]
-   * if [buffer] is in part and has no such item yet, or -1 with no place on this page.
+   * if [buffer] is in part and has no such item yet, or an item not read yet could be nearer than
+   * the one found, as when a menu lists an item early on and again further down. -1 with no place
+   * on this page.
    */
   @JvmStatic
   fun placeIn(buffer: BrowseBuffer, settled: Boolean): Int {
@@ -184,11 +193,20 @@ object BrowseBuffers {
           bestDistance = distance
         }
       }
-      if (best >= 0) return best
+      // A read in part holds the items before the place first: an earlier copy of the item, such
+      // as one listed under a menu's featured items, is taken only once no item still to be read
+      // can be nearer to the place (SandFly#553).
+      if (best >= 0) {
+        val nearest = settled || bestDistance <= unreadDistance(buffer.size, place.index)
+        return if (nearest) best else PLACE_NOT_READ_YET
+      }
     }
     if (!settled) return PLACE_NOT_READ_YET
     return place.index.coerceIn(buffer.scope.first, buffer.scope.last)
   }
+
+  /** The least distance from [index] of an item not read yet, after the first [read] items. */
+  private fun unreadDistance(read: Int, index: Int): Int = maxOf(0, read - index)
 
   /**
    * The buffer of the page that browse mode's place is on, in window [windowId], for when its item's
@@ -353,8 +371,11 @@ object BrowseBuffers {
    * Where [node] is now on the screen, unclipped: Chromium clips an item outside the page's view to
    * the view's edge and reports where it is in extras; Gecko reports where it is.
    */
-  private fun placeOf(node: AccessibilityNodeInfoCompat): Rect? {
-    if (!node.refresh()) return null
+  private fun placeOf(node: AccessibilityNodeInfoCompat): Rect? =
+    if (node.refresh()) unclippedBoundsOf(node) else null
+
+  /** Where [node] was on the screen when it was read, unclipped as [placeOf] says. */
+  private fun unclippedBoundsOf(node: AccessibilityNodeInfoCompat): Rect {
     val place = Rect()
     node.getBoundsInScreen(place)
     val extras = node.extras
@@ -364,6 +385,61 @@ object BrowseBuffers {
     }
     return place
   }
+
+  /**
+   * Whether [run], the text of [node], starts a line of its own after [before], the text of the
+   * runs before it on its line, the last of which with text is [last]: it is below [last] on the
+   * screen, with no space between their texts, as the lines of an email in blocks of their own
+   * are. Bold words and other runs of one line are not, nor is text that wraps onto the next line,
+   * which wraps at a space, or anywhere in scripts written without spaces, such as Chinese.
+   */
+  private fun startsLine(
+    before: CharSequence,
+    last: AccessibilityNodeInfoCompat?,
+    run: String,
+    node: AccessibilityNodeInfoCompat,
+  ): Boolean {
+    if (last == null || before.isEmpty() || run.isEmpty()) return false
+    val end = Character.codePointBefore(before, before.length)
+    val start = Character.codePointAt(run, 0)
+    if (isSpace(end) || isSpace(start) || end in WRAP_AFTER) return false
+    if (wrapsAnywhere(end) || wrapsAnywhere(start)) return false
+    val above = unclippedBoundsOf(last)
+    val below = unclippedBoundsOf(node)
+    // A node outside the page's view that the page gives no unclipped place for has no height.
+    if (above.height() <= 0 || below.height() <= 0) return false
+    return below.top >= above.bottom - SAME_LINE_OVERLAP_PX
+  }
+
+  private fun isSpace(codePoint: Int): Boolean =
+    Character.isWhitespace(codePoint) || Character.isSpaceChar(codePoint)
+
+  /** Characters after which text can wrap onto the next line with no space. */
+  private val WRAP_AFTER = setOf('-'.code, '/'.code, 0x00AD, 0x2010, 0x2013, 0x2014)
+
+  /** Whether text wraps anywhere around [codePoint], as in scripts written without spaces. */
+  private fun wrapsAnywhere(codePoint: Int): Boolean =
+    try {
+      Character.UnicodeScript.of(codePoint) in NO_SPACE_SCRIPTS
+    } catch (e: IllegalArgumentException) {
+      false
+    }
+
+  private val NO_SPACE_SCRIPTS =
+    setOf(
+      Character.UnicodeScript.HAN,
+      Character.UnicodeScript.HIRAGANA,
+      Character.UnicodeScript.KATAKANA,
+      Character.UnicodeScript.BOPOMOFO,
+      Character.UnicodeScript.THAI,
+      Character.UnicodeScript.LAO,
+      Character.UnicodeScript.KHMER,
+      Character.UnicodeScript.MYANMAR,
+      Character.UnicodeScript.TIBETAN,
+    )
+
+  /** How far a run can reach into the line below the run before it and still be on its line. */
+  private const val SAME_LINE_OVERLAP_PX = 4
 
   private const val UNCLIPPED_TOP_KEY = "AccessibilityNodeInfo.unclippedTop"
   private const val UNCLIPPED_BOTTOM_KEY = "AccessibilityNodeInfo.unclippedBottom"
@@ -880,6 +956,34 @@ object BrowseBuffers {
   fun bufferAt(windowId: Int, x: Float, y: Float): BrowseBuffer? =
     bufferIn(windowId)?.takeIf { it.contains(x, y) }
 
+  /**
+   * Whether [buffer], of the page in window [windowId], has the item at [x], [y] where the page
+   * shows it now, so that a touch there can go by the buffer. After the page scrolled, such as to
+   * a heading that a link on it goes to, the buffer has its items where they were until the page is
+   * read again, which takes seconds on a long page: the item that the buffer has at [x], [y] is
+   * read from the page, and must be where it was. Nothing there counts as out of date.
+   */
+  @JvmStatic
+  fun isPlaceCurrent(windowId: Int, buffer: BrowseBuffer, x: Float, y: Float): Boolean {
+    if (windowId !in scrolledAt) return true
+    // The read that the scroll started begins now, rather than after its wait.
+    readAtOnce(windowId)
+    val index = buffer.itemAt(x, y, /* distancePx= */ 0f, 0, 0)
+    if (index < 0) return false
+    val item = buffer.items[index]
+    // An item of several runs of text has their bounds together, which no node of it has.
+    if (item.runs.isNotEmpty()) return false
+    return try {
+      if (!item.node.refresh()) return false
+      val now = Rect()
+      item.node.getBoundsInScreen(now)
+      now == item.bounds
+    } catch (e: RuntimeException) {
+      LogUtils.w(TAG, "Could not read a web item again: %s", e)
+      false
+    }
+  }
+
   private fun bufferIn(windowId: Int): BrowseBuffer? {
     val buffer = buffers[windowId] ?: return null
     val current =
@@ -887,6 +991,7 @@ object BrowseBuffers {
         if (!buffer.root.refresh()) {
           buffers.remove(windowId)
           stale.remove(windowId)
+          scrolledAt.remove(windowId)
           return null
         }
         quickRead(buffer.root)
@@ -912,6 +1017,9 @@ object BrowseBuffers {
         val windowId = event.windowId
         if (windowId in buffers) {
           markChanged(windowId)
+          if (event.eventType == AccessibilityEvent.TYPE_VIEW_SCROLLED) {
+            scrolledAt[windowId] = changes[windowId] ?: 0
+          }
         } else if (WEB_VIEW_CLASS.contentEquals(event.className)) {
           val source = event.source ?: return
           val page = pageOf(AccessibilityNodeInfoCompat.wrap(source)) ?: return
@@ -1040,7 +1148,9 @@ object BrowseBuffers {
     // to fewer that reach the place, as the page may have dropped items since.
     if (current.complete && windowId !in stale) return
     val read = BrowseBuffer(page, items, complete = false)
-    val reachesPlace = lastPlace?.let { placeIn(read, settled = false) >= 0 } ?: true
+    val reachesPlace =
+      focusedItem?.let { read.itemIndex(it) >= 0 } == true ||
+        (lastPlace?.let { placeIn(read, settled = false) >= 0 } ?: true)
     if (!reachesPlace && (current.complete || items.size <= current.size)) return
     buffers[windowId] = read
     runPendingMoves(windowId, lastChance = false)
@@ -1095,6 +1205,7 @@ object BrowseBuffers {
       // The page is gone: the next move or touch finds what is there now.
       buffers.remove(windowId)
       stale.remove(windowId)
+      scrolledAt.remove(windowId)
       if (pendingWindow == windowId) {
         pendingMoves.clear()
         pendingWindow = -1
@@ -1103,6 +1214,8 @@ object BrowseBuffers {
     }
     val buffer = BrowseBuffer(page, items, complete)
     buffers[windowId] = buffer
+    // Read after the page last scrolled: its items are where the buffer has them.
+    scrolledAt[windowId]?.let { if (changesAtStart >= it) scrolledAt.remove(windowId) }
     // The moves past the part read before go on, by the whole page.
     runPendingMoves(windowId, lastChance = true)
     noteSelectedOption(windowId, buffer)
@@ -1125,6 +1238,7 @@ object BrowseBuffers {
     GeckoScroll.cancel()
     buffers.clear()
     stale.clear()
+    scrolledAt.clear()
     noPage.clear()
     searching.clear()
     foundPages.clear()
@@ -1173,6 +1287,8 @@ object BrowseBuffers {
     val buffer = BrowseBuffer(page, builder.items, complete = !builder.stopped)
     buffers[page.windowId] = buffer
     if (buffer.complete) stale.remove(page.windowId)
+    // The items read are where the page shows them now.
+    scrolledAt.remove(page.windowId)
     dump(buffer.items)
     LogUtils.d(
       TAG,
@@ -1269,7 +1385,7 @@ object BrowseBuffers {
       val count = WebTreeOrder.childCountOf(node)
       // A list's bullet is no stop of its own, even where Gecko lets it be clicked, as inside a
       // tree item; a number, as in an ordered list, is.
-      if (count == 0 && (isBullet(node) || isIcon(node))) return
+      if (count == 0 && (isBullet(node) || isIcon(node) || isEmptyText(node))) return
       if (insideControl &&
           !node.isFocusable &&
           !node.isEditable &&
@@ -1312,7 +1428,7 @@ object BrowseBuffers {
       if (count > 0 && role == "heading" && !insideControl) {
         // A heading is one item, as Chromium's are, with the text that Gecko puts in it.
         // A heading that a page can move focus to, as to a section's start, is one too.
-        val line = lineOfText(node, count, minimumRuns = 1, focusable = true)
+        val line = lineOfText(node, count, minimumRuns = 1, focusable = true, splitLines = false)
         if (line != null) {
           add(node, ancestors, line)
           return
@@ -1353,7 +1469,10 @@ object BrowseBuffers {
           }
           // A clickable section with nothing to stop at inside is an item of its own.
           // Inside a control, it is part of the control.
-          if (items.size == before && !insideControl && (hasText(node) || isActionable(node))) {
+          if (items.size == before &&
+              !insideControl &&
+              (hasText(node) || isActionable(node)) &&
+              !isEmptyText(node)) {
             add(node, ancestors)
           }
         }
@@ -1408,21 +1527,22 @@ object BrowseBuffers {
     ) {
       val runs = ArrayList<Pair<AccessibilityNodeInfoCompat, String>>()
       val runIndexes = ArrayList<Int>()
-      fun endLine() {
-        if (runs.isEmpty()) return
-        val texts = runs.filter { it.second.isNotBlank() }
+      /** Adds the runs from [from] until [until] as the items of one line. */
+      fun addLine(from: Int, until: Int) {
+        val line = runs.subList(from, until)
+        val texts = line.filter { it.second.isNotBlank() }
         if (texts.size == 1 && texts[0].second.none { it.isLetterOrDigit() }) {
           // Punctuation between links, such as the brackets around a New posts link, is no stop.
         } else if (texts.size < 2) {
           // A single run is read as before, as the item it is.
-          runs.forEachIndexed { r, run ->
+          for (r in from until until) {
             path.add(runIndexes[r])
-            visit(run.first, depth + 1, ancestors, insideControl = false)
+            visit(runs[r].first, depth + 1, ancestors, insideControl = false)
             path.removeAt(path.size - 1)
           }
         } else {
           val text = StringBuilder()
-          runs.forEach { text.append(it.second) }
+          line.forEach { text.append(it.second) }
           val bounds = Rect()
           val runBounds = Rect()
           texts.forEach {
@@ -1433,6 +1553,25 @@ object BrowseBuffers {
           add(texts[0].first, ancestors, text.toString().trim(), texts.drop(1).map { it.first }, bounds)
           path.removeAt(path.size - 1)
         }
+      }
+      fun endLine() {
+        if (runs.isEmpty()) return
+        // Runs that start lines of their own, such as the lines of an email, are items of their
+        // own, rather than words joined with no space between them.
+        var from = 0
+        val text = StringBuilder()
+        var last: AccessibilityNodeInfoCompat? = null
+        for (r in runs.indices) {
+          val (runNode, run) = runs[r]
+          if (startsLine(text, last, run, runNode)) {
+            addLine(from, r)
+            from = r
+            text.setLength(0)
+          }
+          text.append(run)
+          if (run.isNotBlank()) last = runNode
+        }
+        addLine(from, runs.size)
         runs.clear()
         runIndexes.clear()
       }
@@ -1450,7 +1589,7 @@ object BrowseBuffers {
           continue
         }
         reads++
-        val run = runOfText(child, depth = 0)
+        val run = runOfText(child, depth = 0, splitLines = true)
         if (run != null) {
           runs.add(child to run)
           runIndexes.add(i)
@@ -1467,13 +1606,16 @@ object BrowseBuffers {
     /**
      * The text of [node], with [count] children, if it is a block of text runs: a paragraph-like
      * node whose children are at least two runs of text, with no children of their own and nothing
-     * to act on among them, such as a paragraph with bold text in it. Null otherwise.
+     * to act on among them, such as a paragraph with bold text in it. Null otherwise, and, with
+     * [splitLines], if a run starts a line of its own, whose lines are items of their own; without,
+     * such a run is joined to the text before it with a space.
      */
     private fun lineOfText(
       node: AccessibilityNodeInfoCompat,
       count: Int,
       minimumRuns: Int = 2,
       focusable: Boolean = false,
+      splitLines: Boolean = true,
     ): String? {
       if (count < minimumRuns || count > MAX_LINE_RUNS || node.isEditable) return null
       if (!focusable && isActionable(node)) return null
@@ -1481,11 +1623,19 @@ object BrowseBuffers {
       if (role != null && role !in LINE_ROLES) return null
       var texts = 0
       val text = StringBuilder()
+      var last: AccessibilityNodeInfoCompat? = null
       for (i in 0 until count) {
         val child = node.getChild(i) ?: return null
         reads++
-        val run = runOfText(child, depth = 0) ?: return null
-        if (run.isNotBlank()) texts++
+        val run = runOfText(child, depth = 0, splitLines) ?: return null
+        if (startsLine(text, last, run, child)) {
+          if (splitLines) return null
+          text.append(' ')
+        }
+        if (run.isNotBlank()) {
+          texts++
+          last = child
+        }
         text.append(run)
       }
       return if (texts >= minimumRuns) text.toString().trim() else null
@@ -1494,9 +1644,10 @@ object BrowseBuffers {
     /**
      * The text of [node] if it is a run of text within a line: text, or an inline element such as
      * bold text, which Gecko gives runs of text of its own. Null for anything else, such as a
-     * heading, a paragraph or something to act on.
+     * heading, a paragraph or something to act on, and, with [splitLines], for an element whose
+     * runs are on lines of their own, as [lineOfText] says.
      */
-    private fun runOfText(node: AccessibilityNodeInfoCompat, depth: Int): String? {
+    private fun runOfText(node: AccessibilityNodeInfoCompat, depth: Int, splitLines: Boolean): String? {
       val role = chromeRole(node)
       // Gecko marks text, and elements such as bold, clickable inside anything that the page
       // listens to clicks on, as a label, and text there focusable: they are still runs of text.
@@ -1511,10 +1662,17 @@ object BrowseBuffers {
       if (count == 0) return textOf(node)
       if (depth >= MAX_RUN_DEPTH || count > MAX_LINE_RUNS) return null
       val text = StringBuilder()
+      var last: AccessibilityNodeInfoCompat? = null
       for (i in 0 until count) {
         val child = node.getChild(i) ?: return null
         reads++
-        text.append(runOfText(child, depth + 1) ?: return null)
+        val run = runOfText(child, depth + 1, splitLines) ?: return null
+        if (startsLine(text, last, run, child)) {
+          if (splitLines) return null
+          text.append(' ')
+        }
+        if (run.isNotBlank()) last = child
+        text.append(run)
       }
       return text.toString()
     }
@@ -1588,6 +1746,19 @@ object BrowseBuffers {
     }
     return icons > 0
   }
+
+  /**
+   * Whether [node] is a paragraph or run of text with no text, which takes no focus: Gecko marks
+   * everything inside an element that the page listens to clicks on clickable, and a page's HTML
+   * can leave empty paragraphs, as a heading inside a paragraph does, which are then read as
+   * unlabelled.
+   */
+  private fun isEmptyText(node: AccessibilityNodeInfoCompat): Boolean =
+    !hasText(node) &&
+      !node.isFocusable &&
+      !node.isEditable &&
+      !node.isCheckable &&
+      (chromeRole(node) == "paragraph" || BrowseRoles.isTextLevel(node))
 
   /** Chromium roles of runs of text within a line. */
   private val INLINE_ROLES =

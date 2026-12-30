@@ -162,7 +162,8 @@ internal class NvdaRemoteSession(
     if (ended) return
     end(null)
     CertificateDialog(service, settings.host, settings.port, fingerprint) {
-      NvdaRemote.connect()
+      // The same connection again, also one from a link.
+      NvdaRemote.connectWith(settings)
     }.showDialog()
   }
 

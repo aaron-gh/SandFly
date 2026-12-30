@@ -925,4 +925,35 @@ class MacrosTest {
     assertEquals("abc-1", Macros.storedFolders(prefs)[0].id)
     assertEquals("A", Macros.findFolder(prefs, "abc-1")!!.name)
   }
+
+  @Test
+  fun macrosMoveInTheirList() {
+    val whatsapp = "com.whatsapp"
+    Macros.write(
+      prefs,
+      listOf(
+        Macro("a", "A", emptyList(), app = whatsapp, inActions = true),
+        Macro("x", "X", emptyList()),
+        Macro("b", "B", emptyList(), app = whatsapp, inActions = true, folder = "F"),
+        Macro("c", "C", emptyList(), app = whatsapp, inActions = true),
+        Macro("d", "D", emptyList(), app = whatsapp, inActions = true),
+      ),
+    )
+    // The list of the app's macros outside folders: a, c, d.
+    val listed = listOf("a", "c", "d")
+    assertTrue(Macros.move(prefs, listed, 2, -2))
+    assertEquals(listOf("d", "a", "x", "b", "c"), Macros.read(prefs).map { it.id })
+    assertEquals(listOf("d", "a", "b", "c"), Macros.inActionsOf(prefs, whatsapp).map { it.id })
+    // Moving down places it right after the macro it passes; the others keep their order.
+    assertTrue(Macros.move(prefs, listOf("d", "a", "c"), 0, 1))
+    assertEquals(listOf("a", "d", "x", "b", "c"), Macros.read(prefs).map { it.id })
+    assertTrue(Macros.move(prefs, listOf("a", "d", "c"), 0, 2))
+    assertEquals(listOf("d", "x", "b", "c", "a"), Macros.read(prefs).map { it.id })
+    // Out of the list, or not moving.
+    assertFalse(Macros.move(prefs, listOf("d", "c", "a"), 0, -1))
+    assertFalse(Macros.move(prefs, listOf("d", "c", "a"), 2, 1))
+    assertFalse(Macros.move(prefs, listOf("d", "c", "a"), 1, 0))
+    assertFalse(Macros.move(prefs, listOf("gone", "c"), 0, 1))
+    assertEquals(listOf("d", "x", "b", "c", "a"), Macros.read(prefs).map { it.id })
+  }
 }

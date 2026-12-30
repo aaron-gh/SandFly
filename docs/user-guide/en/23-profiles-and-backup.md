@@ -11,7 +11,7 @@ A settings profile holds only the settings changed in it. Every other setting st
 A profile can be used in two ways:
 
 - **Use now** uses the profile everywhere, until you stop it. One profile at a time is used this way. See [](#profiles-use).
-- **Use automatically** and **Apps** use the profile in web content, during continuous reading, while editing text, in selection mode, in the apps you choose, or while a keyboard you choose is shown. See [](#profiles-automatic).
+- **Use automatically** and **Apps** use the profile in web content, during continuous reading, while editing text, in selection mode, while braille commands are shown, in the apps you choose, or while a keyboard you choose is shown. See [](#profiles-automatic).
 
 A profile can hold the main SandFly settings, the braille keyboard settings and the braille display settings, including gestures, keyboard shortcuts, gesture profiles and the gesture profile in use. A profile doesn't hold API keys, the SandFly Pro license, the time of the last update check, installed scripts and their settings, sound theme drafts, or the state of this phone, such as which tutorials and dialogs were shown.
 
@@ -69,6 +69,7 @@ On the screen of a profile:
 - **Use automatically** > **Continuous reading**: uses the profile during continuous reading, such as Read from top.
 - **Use automatically** > **Text editing**: uses the profile while focus is in an edit field, or on the keyboard that types in it.
 - **Use automatically** > **Text selection mode**: uses the profile while selection mode is on. See [](#typing-select-text).
+- **Use automatically** > **Braille commands**: uses the profile while braille commands are shown on the screen, including app search and **Find text** started from them. It stops when braille commands close, also when they close for the braille keyboard. Needs Android 11 or later. See [](#braille-commands).
 - **Apps** > **Add app**: uses the profile while the app you choose is shown. To remove an app, select it, then select **Remove**.
 - **Keyboards** > **Add keyboard**: uses the profile while the keyboard you choose is shown. The list has the keyboards turned on in Android settings. To remove a keyboard, select it, then select **Remove**.
 
@@ -169,9 +170,9 @@ Item files aren't available on watches.
 2. Select **Import from file**.
 3. Choose the item file.
 
-SandFly imports every item in the file, whichever screen you import it from, except on the **Gestures** screen, where a gesture profile changes the gestures of the layout in use; see [](#gestures-files). SandFly says what it imported, such as "Imported 2 macros, 1 gesture profile". An imported item replaces the item of the same kind with the same name, ignoring case. Other items stay. Dictionary entries replace entries with the same text to find in the same app. Custom braille characters replace those with the same text in the same braille table. Custom voice commands replace those with the same phrase. Imported keymaps are always custom keymaps.
+SandFly imports every item in the file, whichever screen you import it from, except on the **Gestures** screen, where a gesture profile changes the gestures of the layout in use; see [](#gestures-files). SandFly says what it imported, such as "Imported 2 macros, 1 gesture profile". An imported item replaces the item of the same kind with the same name, ignoring case. Other items stay. Dictionary entries replace entries with the same text to find in the same app and text-to-speech engine. When such an entry has another replacement, SandFly asks first: **Replace** imports the entries of the file in their place, and **Keep existing** keeps the entries on this phone and imports only the other entries. Custom braille characters replace those with the same text in the same braille table. Custom voice commands replace those with the same phrase. Imported keymaps are always custom keymaps.
 
-After an import, SandFly lists what it left out, such as unknown commands, gestures, keys and settings, and regular expressions it refuses. If the file is a settings file, SandFly says "This is a settings file. Import it with Back up and restore > Import settings".
+After an import, SandFly lists what it left out, such as unknown commands, gestures, keys and settings, and regular expressions it refuses. If the file is a settings file, SandFly says "This is a settings file. Import it with Back up and restore > Import settings". Item files are UTF-8 text; SandFly doesn't import a file in another encoding, and says "This file is not UTF-8 text and was not imported". Messages about a file that wasn't imported, or about items left out, show in a dialog.
 
 #### Share items in the SandFly directory {#profiles-item-directory}
 

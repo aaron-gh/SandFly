@@ -41,6 +41,9 @@ class UserGuideActivity : AppCompatActivity() {
 
   private var webView: WebView? = null
 
+  /** What is said once the guide has loaded, its first heading, until it is said. */
+  private var loadedAnnouncement: String? = null
+
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     setTitle(R.string.title_pref_user_guide)
@@ -65,6 +68,14 @@ class UserGuideActivity : AppCompatActivity() {
     }
     web.webViewClient =
       object : WebViewClient() {
+        override fun onPageFinished(view: WebView, url: String?) {
+          // The guide loads off the window's start, which was said with nothing on it yet: its
+          // first heading says that it has loaded, and which page it is.
+          val text = loadedAnnouncement ?: return
+          loadedAnnouncement = null
+          view.announceForAccessibility(text)
+        }
+
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
           val url = request.url
           // Links to headings stay on the page.
@@ -109,6 +120,7 @@ class UserGuideActivity : AppCompatActivity() {
           LogUtils.e(TAG, "User guide failed: %s", e)
           null
         }
+      val firstHeading = html?.let(GuideMarkdown::firstHeading)
       runOnUiThread {
         if (isDestroyed) return@runOnUiThread
         if (html == null) {
@@ -116,6 +128,7 @@ class UserGuideActivity : AppCompatActivity() {
           finish()
           return@runOnUiThread
         }
+        loadedAnnouncement = firstHeading
         web.loadDataWithBaseURL(BASE_URL, html, "text/html", "utf-8", null)
       }
     }

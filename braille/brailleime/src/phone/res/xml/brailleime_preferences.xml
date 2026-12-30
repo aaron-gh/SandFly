@@ -60,6 +60,11 @@
         android:key="@string/pref_brailleime_overlapping_chords"
         android:title="@string/title_pref_overlapping_chords" />
 
+    <ListPreference
+        android:defaultValue="0"
+        android:key="@string/pref_brailleime_dot_hold_delay"
+        android:title="@string/title_pref_dot_hold_delay" />
+
     <SwitchPreferenceCompat
         android:key="@string/pref_brailleime_one_dot_at_a_time"
         android:title="@string/title_pref_one_dot_at_a_time" />
@@ -114,6 +119,16 @@
         android:defaultValue="false"
         android:key="@string/pref_brailleime_next_word_suggestions"
         android:title="@string/title_pref_braille_next_word_suggestions" />
+
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="@string/pref_brailleime_expand_abbreviations"
+        android:title="@string/title_pref_braille_expand_abbreviations" />
+
+    <Preference
+        android:key="@string/pref_brailleime_abbreviations"
+        android:persistent="false"
+        android:title="@string/title_pref_braille_abbreviations" />
 
     <SwitchPreferenceCompat
         android:key="@string/pref_brailleime_return_to_previous_keyboard"

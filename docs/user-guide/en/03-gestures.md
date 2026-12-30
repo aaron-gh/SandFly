@@ -228,6 +228,7 @@ On phones whose fingerprint sensor reports swipes, the **Fingerprint gestures** 
 - The timing settings: see [](#gestures-timing).
 - **Recognize swipes before lifting**: see [](#gestures-swipes-before-lift).
 - **Use Android navigation gestures**: see [](#gestures-android-navigation).
+- **Mirror gestures in right-to-left languages**: see [](#gestures-mirror-rtl).
 - **Gestures in apps**, **Gestures on items**, **Gesture profiles**, **Gesture order**, **Quick Tasks** and **App shortcuts**: see [](#gestures-in-apps), [](#gestures-on-items), [](#gestures-profiles), [](#gestures-order), [](#gestures-quick-tasks) and [](#gestures-app-shortcuts).
 - The gesture categories: **1 finger**, **1 finger back-and-forth**, **1 finger angle**, **Edges**, **Corners**, **2 fingers**, **2 finger angle**, **3 fingers**, **4 fingers**, **Tap, then swipe** (with **2 fingers**, **3 fingers**, **4 fingers** and **2-finger tap, 1-finger swipe** inside it), **Hold, then gesture** and a **Hold in …, then gesture** category for each half and quarter of the screen (each with **1 finger**, **2 fingers**, **3 fingers**, **Edges** and **Corners** inside it), **Fingerprint gestures**, **Back tap**, **Shake**, **Three-part swipes**, **Two-stroke swipes**, **Two-stroke swipes ending with back-and-forth or angle** and a **Two-stroke swipes starting with** category for each back-and-forth and angle swipe.
 
@@ -274,13 +275,15 @@ The first time SandFly starts, it opens the **Choose gestures** dialog, where yo
 | Two-finger swipe down | Spell last spoken phrase |
 | Two-finger tap | Hide or show screen |
 
-Each of these gestures gives another 3 seconds. Any other gesture ends Quick Tasks and runs its own command. When the time runs out, the phone vibrates. In the BlackBerry layout, Quick Tasks is swipe down then right. In other layouts, assign it on the **Gestures** screen; it's under **SandFly** on the **Commands** screen.
+Each of these gestures gives another 3 seconds. Any other gesture ends Quick Tasks and runs its own command. When the time runs out, SandFly plays the **Quick Tasks ended** sound and the phone vibrates. In the BlackBerry layout, Quick Tasks is swipe down then right. In other layouts, assign it on the **Gestures** screen; it's under **SandFly** on the **Commands** screen.
 
 **Gestures** > **Quick Tasks** lists the gestures in the categories of the **Gestures** screen, except back taps, shake and fingerprint gestures. The two-finger swipes and the **2 finger angle** gestures are listed also with **Handle two-finger swipes in SandFly** off. Activate a gesture to choose its command in Quick Tasks, or use **Perform gesture** at the top of the screen; see [](#gestures-perform). **Not in Quick Tasks**, at the top of the list, takes the gesture out of Quick Tasks. **Unassigned** makes it do nothing while Quick Tasks are on. **Reset Quick Tasks** sets the default gestures back. To choose the Quick Tasks gestures of one command, use the **Quick Tasks** group of the command on the **Commands** screen; see [](#commands-assign). While Quick Tasks with a two-finger swipe or a 2 finger angle gesture are on, SandFly takes two-finger swipes, also with **Handle two-finger swipes in SandFly** off; a two-finger swipe that isn't one of the Quick Tasks ends them, as other gestures do. See [](#gestures-two-finger-swipes).
 
 #### Handle two-finger swipes in SandFly {#gestures-two-finger-swipes}
 
 With **Handle two-finger swipes in SandFly** off, two-finger swipes go to the app, which scrolls with them, and the four two-finger swipes on the **Gestures** screen show "not customizable", except while Quick Tasks with a two-finger swipe are on; see [](#gestures-quick-tasks). With it on, two-finger swipes run the commands assigned to them, and the **2 finger angle** gestures are available. On the pages of the home screen, **Scroll left** and **Scroll right** send a one-finger fling to the home app, which moves the page faster. This setting needs Android 11 or later.
+
+Each gesture profile, each app in **Gestures in apps** and each rule of **Gestures on items** also has **Handle two-finger swipes in SandFly**, which starts as the **Gestures** screen has it. SandFly decides as each touch starts: the first of the gesture profile in use, a rule whose condition the focused item meets and the app shown, in the order of **Gesture order**, whose switch is set the other way from the **Gestures** screen decides; see [](#gestures-order). The screen of a profile, app or rule lists the two-finger swipes and the **2 finger angle** gestures while its switch is on. These switches need gesture recognition by SandFly; see [](#gestures-recognition). With Android's gesture recognition, the switch on the **Gestures** screen applies everywhere.
 
 On the lock screen and the home screen, the scroll commands send swipes, whatever gesture runs them. The gesture for **Scroll up** sends a swipe up, which unlocks the phone or shows the PIN, pattern or password, or opens the apps list. On the home screen, the gesture for **Scroll down** sends a swipe down, which opens the notification panel where the home app does that, and **Scroll left** and **Scroll right** send a swipe across the screen where no page is left to scroll to, such as the page to the left of the first page in One UI Home. **Scroll forward** and **Scroll back** on a straight swipe do the same as the scroll command for the direction of that swipe, such as **Scroll up** for the three-finger swipe up of the VoiceOver gesture layout. Lists in the home app, such as its apps list, widget list and settings, scroll as in other apps, and so does a list on the lock screen, such as the notifications, until it reaches its end.
 
@@ -312,6 +315,10 @@ With **Use Android navigation gestures** on, touches that start in Android's ges
 
 The setting turns off and hides the **Edges** and **Corners** categories, and the edge and corner groups of the gesture trainer. It applies whatever navigation mode Android uses; with three-button navigation, taps on the navigation bar go to Android without touch exploration. It's off by default. Needs Android 11 or later. Not on watches or TVs.
 
+#### Mirror gestures in right-to-left languages {#gestures-mirror-rtl}
+
+With a right-to-left language, such as Hebrew or Arabic, SandFly mirrors gestures as the screen is mirrored: swipe left runs the command of **Swipe right** on the **Gestures** screen, swipe right runs that of **Swipe left**, and the same applies to swipe left then right, swipe right then left, and the swipe and hold of each. Swipe left then increases a value and scrolls forward; see [](#reading-controls). Turn off **Gestures** > **Mirror gestures in right-to-left languages** to have each gesture run its own command, as with left-to-right languages. It's on by default and changes nothing with left-to-right languages. Not on TVs.
+
 ### Change what a gesture does {#gestures-change}
 
 1. Go to **Gestures**.
@@ -319,7 +326,7 @@ The setting turns off and hides the **Edges** and **Corners** categories, and th
 3. Activate the gesture. A list of commands opens.
 4. Choose a command. **Unassigned** makes the gesture do nothing.
 
-The **Search** field at the top finds commands by name or category; choosing one assigns it. The list starts with **Try gesture** and **Unassigned**, followed by the categories of commands. **Try gesture** opens the gesture trainer at the exercise of the gesture; Back returns to the list. It's shown only for gestures that the trainer has an exercise for with the settings in use; see [](#gestures-trainer). Each category is collapsed when the list opens, except the one with the command that the gesture runs now, which is expanded with focus on that command. To find a gesture by the command it runs, use **Search** at the top of the **Gestures** screen.
+The **Search** field at the top finds commands by name or category; choosing one assigns it. The list starts with **Try gesture** and **Unassigned**, followed by the categories of commands. **Try gesture** opens the gesture trainer at the exercise of the gesture; Back returns to the list. It's shown only for gestures that the trainer has an exercise for with the settings in use; see [](#gestures-trainer). The lists of commands of gesture profiles, of apps in **Gestures in apps**, of **Quick Tasks** and of rules of **Gestures on items** start with **Try gesture** too. Each category is collapsed when the list opens, except the one with the command that the gesture runs now, which is expanded with focus on that command. To find a gesture by the command it runs, use **Search** at the top of the **Gestures** screen.
 
 You can also give a command a gesture from the **Commands** screen; see [](#commands).
 
@@ -343,7 +350,7 @@ To add gestures for an app:
 2. Choose **Add app**, and choose the app.
 3. Change the gestures you want, as on the **Gestures** screen. The gestures are in the categories of the **Gestures** screen, collapsed each time the screen opens. **Perform gesture**, at the top of the screen of the app, opens the list of commands of the gesture you make; see [](#gestures-perform).
 
-Each gesture on the screen of the app is **Default** at first, and runs its command on the **Gestures** screen. A gesture set to a command runs that command in the app; **Unassigned** makes it do nothing in the app. The list of commands has **Default** first, which takes the gesture out of the app. The screen of the app also has **Run swipe and hold after lifting** and **Explore after gestures that run before lifting** for its gestures; see [](#gestures-swipe-and-hold). Under **Keyboard shortcuts**, **Add keyboard shortcut** records keys for the app in the same way; see [](#keyboards). **Remove app** removes all the gestures and keyboard shortcuts of the app, after you confirm when there is more than one.
+Each gesture on the screen of the app is **Default** at first, and runs its command on the **Gestures** screen. A gesture set to a command runs that command in the app; **Unassigned** makes it do nothing in the app. The list of commands has **Default** first, which takes the gesture out of the app. The screen of the app also has **Run swipe and hold after lifting** and **Explore after gestures that run before lifting** for its gestures, see [](#gestures-swipe-and-hold), and **Handle two-finger swipes in SandFly** for the app, see [](#gestures-two-finger-swipes). Under **Keyboard shortcuts**, **Add keyboard shortcut** records keys for the app in the same way; see [](#keyboards). **Remove app** removes all the gestures and keyboard shortcuts of the app, after you confirm when there is more than one.
 
 The **Gestures for this app** command opens the screen of the app in front, so you can add a gesture while you use the app.
 
@@ -359,7 +366,7 @@ To add a rule for an item:
 2. Run the **Gestures for this item** command, or open the SandFly menu and choose **Gestures for this item**. It is off in the SandFly menu by default; see [](#commands-edit-menu).
 3. The screen of the rule opens, named after the description, text or resource ID of the item. If a rule has the same condition, its screen opens instead of a new one.
 4. Under **Gestures**, choose **Add gesture**, then choose a category of the **Gestures** screen and a gesture in it, or choose **Perform gesture** and make the gesture. See [](#gestures-perform).
-5. Choose a category of commands, then a command. **Unassigned** makes the gesture do nothing on the item.
+5. Choose a category of commands, then a command. **Unassigned** makes the gesture do nothing on the item. **Try gesture**, at the top, opens the gesture trainer at the exercise of the gesture; Back returns to the list.
 
 The condition of the new rule has these tests:
 
@@ -374,6 +381,7 @@ The screen of a rule has:
 - **Applies when**: the condition. Its tests can be **Focused item**, **Focus is inside an item**, **App in front**, **Keyboard shown** and **Screen locked**, and are added and changed as in macros. See [](#macros-conditions). A rule without tests applies nowhere.
 - **Rename**, **Move up**, **Move down** and **Delete rule**.
 - **Run swipe and hold after lifting** and **Explore after gestures that run before lifting** for the gestures of the rule. See [](#gestures-swipe-and-hold).
+- **Handle two-finger swipes in SandFly** while the condition is met. See [](#gestures-two-finger-swipes).
 - **Gestures**: **Add gesture**, and each gesture of the rule with its command. Activate a gesture for **Choose command** and **Remove**.
 
 There can be up to 100 rules. When more than one rule for the focused item has a gesture, the rule higher in the list decides. To find the resource IDs of an item and of the items around it, use **Inspect focused item**; see [](#macros-inspect). To limit a rule for a button of the navigation bar to the navigation bar, add **Focus is inside an item** with the resource ID of the bar, in **Match in** > **Resource ID**.
@@ -382,18 +390,20 @@ There can be up to 100 rules. When more than one rule for the focused item has a
 
 A gesture profile is a set of gestures that run other commands while the profile is in use. **Default** is no profile.
 
-SandFly comes with two gesture profiles, **Navigate by text** and **Object navigation**, except on watches and TVs. You can change or delete them; SandFly doesn't add deleted ones again. Both have **Recognize swipes before lifting** turned off.
+SandFly comes with three gesture profiles, **Navigate by text**, **Object navigation** and **Reading controls**, except on watches and TVs. You can change or delete them; SandFly doesn't add deleted ones again. All three have **Recognize swipes before lifting** turned off.
 
-| Gesture | Navigate by text | Object navigation |
-| --- | --- | --- |
-| Swipe right or left | Next or previous character | Move to first contained object, or to containing object |
-| Swipe down or up | Next or previous line | Move to next or previous object |
-| Swipe right then left, or left then right | Next or previous word | Default |
-| Swipe right then down, or left then up | Next or previous paragraph | Default |
-| Swipe up then down, or down then up | Start or end of text | Default |
-| Swipe up then right | Start or end selection mode | Default |
-| Swipe right then up | Copy | Default |
-| Swipe left then down | Use gesture profile Default | Use gesture profile Default |
+| Gesture | Navigate by text | Object navigation | Reading controls |
+| --- | --- | --- | --- |
+| Swipe right or left | Next or previous character | Move to first contained object, or to containing object | Move reading control down or forward, or up or backward |
+| Swipe down or up | Next or previous line | Move to next or previous object | Next or previous reading control |
+| Swipe right then left, or left then right | Next or previous word | Default | Default |
+| Swipe right then down, or left then up | Next or previous paragraph | Default | Default |
+| Swipe up then down, or down then up | Start or end of text | Default | Default |
+| Swipe up then right | Start or end selection mode | Default | Default |
+| Swipe right then up | Copy | Default | Default |
+| Swipe left then down | Use gesture profile Default | Use gesture profile Default | Use gesture profile Default |
+
+With **Reading controls**, swipe down or up to select a reading control, such as **Characters** or **Speech rate**, then swipe right or left to move by it or change it. A swipe right increases a value and a swipe left decreases it; see [](#reading-controls). To move by item in this profile, add **Default navigation** to the reading controls; see [](#reading-kinds).
 
 In a gesture profile, the commands that move by character, word, line, sentence or paragraph stay in the focused item: past the start or end of its text, each swipe plays the **Action done or end reached** sound. To move to another item, use another gesture profile or touch the screen. Text that SandFly can't move through goes on to the next or previous item, as with the reading controls.
 
@@ -405,7 +415,7 @@ To add a gesture profile:
 
 Each gesture in a profile is **Default** at first, and runs what it runs without the profile: its command on the **Gestures** screen, in **Gestures in apps**, in **Gestures on items** or in a script. A gesture set to a command runs that command, by default before scripts, gestures on items and gestures in apps; see [](#gestures-order). The list of commands has **Default** first.
 
-The **Gesture profiles** screen also has **Import from file**, **Export to file**, which saves all profiles, and **SandFly directory**, with gesture profiles that SandFly users uploaded. See [](#profiles-item-files). The screen of a profile also has **Rename**, **Move up**, **Move down**, **Export to file**, **Upload to the SandFly directory** and **Delete gesture profile**, and its own **Recognize swipes before lifting**, **Run swipe and hold after lifting** and **Explore after gestures that run before lifting** switches, which follow the **Gestures** screen until you change them.
+The **Gesture profiles** screen also has **Import from file**, **Export to file**, which saves all profiles, and **SandFly directory**, with gesture profiles that SandFly users uploaded. See [](#profiles-item-files). The screen of a profile also has **Rename**, **Move up**, **Move down**, **Export to file**, **Upload to the SandFly directory** and **Delete gesture profile**, and its own **Recognize swipes before lifting**, **Run swipe and hold after lifting**, **Explore after gestures that run before lifting** and **Handle two-finger swipes in SandFly** switches, which follow the **Gestures** screen until you change them.
 
 To change the profile in use:
 

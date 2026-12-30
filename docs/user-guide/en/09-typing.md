@@ -10,7 +10,7 @@ To open the typing settings, go to **Typing** in SandFly settings. The screen ha
 
 - **Keyboard echo**: what SandFly reads as you type with each kind of keyboard. See [](#typing-keyboard-echo).
 - **Double-tap moves cursor to start or end**. See [](#typing-double-tap-cursor).
-- **On-screen keyboard**: **Typing method** (with **PIN pad typing**), **Swipe from key to key with every typing method**, **Touch and hold delay when typing**, **Hold keys down after the touch and hold delay**, **Typing focus delay** and **Announce keyboard keys faster**. See [](#typing-on-screen-keyboard).
+- **On-screen keyboard**: **Typing method** (with **PIN pad typing**), **Swipe from key to key with every typing method**, **Touch and hold delay when typing**, **Hold keys down after the touch and hold delay**, **Typing focus delay**, **Announce keyboard keys faster** and **Typing sounds**. See [](#typing-on-screen-keyboard).
 - **Physical keyboard**: shown only while a physical keyboard is connected. See [](#typing-physical-keyboard).
 - **Spelling**: **Spell checker**, **Spell checker language**, and **Download dictionary** or **Delete dictionary**. See [](#keyboards-word-suggestions).
 - **Other ways to type**: **Dictation**, **Handwriting keyboard**, **Wait after writing** and **Handwriting keyboard gestures**. See [](#typing-dictation) and [](#typing-handwriting).
@@ -29,7 +29,7 @@ Touch the keyboard and slide your finger over the keys. SandFly reads each key u
    - **Hold finger to select any key, then lift. Double-tap for Enter, Done, or Send.**: lifting your finger types any key except the key that sends or submits, such as Enter, Done, Send, Search or Go, which needs a double-tap. SandFly recognizes this key in Gboard. In other keyboards, every key types when you lift your finger.
    - **Tap any key to type it, or hold finger to select any key, then lift**: a quick tap on a key types it at once, so quick double letters type twice. Holding a finger on the keyboard explores the keys, and lifting types the key under the finger. This method is available on Android 13 and later.
    - **Tap or lift on any key to type it, without gestures on the keyboard**: a touch that starts on the keyboard is never a gesture, so SandFly reads the key under your finger as soon as it touches the screen, without waiting for **Typing focus delay**. Lifting your finger types the key, so a tap types it too. Split-tap still types. Swipes and double-taps that start on the keyboard do nothing. This method is available on Android 13 and later.
-   - **Tap or lift on any key to type it, without touch exploration on the keyboard**: the keyboard gets touches directly, as with SandFly off. A tap on a key types it, and so does lifting your finger on a key after sliding to it. Keys under your finger aren't read; typed characters are spoken as set in **Typing** > **Keyboard echo**. Gestures and touch exploration work on the rest of the screen. SandFly's own keyboards keep touch exploration. This method is available on Android 11 and later.
+   - **Tap or lift on any key to type it, without touch exploration on the keyboard**: the keyboard gets touches directly, as with SandFly off. A tap on a key types it, and so does lifting your finger on a key after sliding to it. Keys under your finger aren't read; typed characters are spoken as set in **Typing** > **Keyboard echo**, and **Typing** > **Typing sounds** plays a sound for each (see [](#typing-sounds)). Gestures and touch exploration work on the rest of the screen. SandFly's own keyboards keep touch exploration. This method is available on Android 11 and later.
 
 With any method, you can also use split-tap: hold one finger on a key, and tap the screen with another finger to type it.
 
@@ -70,6 +70,10 @@ You can also change the delay while you type with the **Typing focus delay** rea
 #### Announce keyboard keys faster {#typing-faster-keys}
 
 **Typing** > **Announce keyboard keys faster** prepares the speech of the keyboard keys in advance, to reduce the delay before a key is read. It's off by default, and is available only when Google Text-to-Speech is the speech engine.
+
+#### Typing sounds {#typing-sounds}
+
+With **Typing** > **Typing sounds** on, SandFly plays a sound for each character that you type or delete while an on-screen keyboard is shown, with every typing method: the braille keyboard's typing sounds for a character, a space, a new line and a deleted character. This is useful with **Tap or lift on any key to type it, without touch exploration on the keyboard**, where SandFly doesn't read the keys under your finger. A word that the keyboard replaces, such as a correction or a suggestion, plays no sound. The sounds play while sound feedback is on, at the SandFly sound volume, and a sound theme can replace them. A sound that the theme gives **Character typed** or another typing sound in **Sounds for more events** plays in its place (see [](#sound-themes-event-sounds)). The braille keyboard has its own **Typing sounds** setting. It's off by default. Not on watches.
 
 #### Swipes and the keyboard {#typing-swipes-keyboard}
 
@@ -156,7 +160,8 @@ The **Text editing** group of **Commands** also has:
 - **Clear text**: deletes all the text in the text field.
 - **Copy to start of document** and **Copy to end of document**: copy the text from the cursor to the start or the end of the text in the text field, without the spaces and new lines at its ends. With text selected, from the start or the end of the selection.
 - **Delete to start of document** and **Delete to end of document**: delete the text from the cursor to the start or the end of the text in the text field, and SandFly says the text deleted. They work only in the field being typed in; in another field, or one without a cursor, SandFly says "No cursor in this field". These four commands don't work in password fields, and at the start or end already SandFly says "Beginning of field" or "End of field". The voice commands "copy to the start" and "delete to the end" do the same. See [](#voice-commands-editing).
-- **Character count**: reads the length of the text, such as "12 characters, 3 words". In a password field, only the characters are counted.
+- **Character count**: reads the length of the text, such as "12 characters, 3 words". In a password field, only the characters are counted. With text selected, SandFly also says how many characters are selected, such as "120 characters, 20 words, 5 selected".
+- **Character count of focused item**: reads the length of the text of the focused item, such as a message in a list, as **Character count** does. An item without text of its own, such as a row of a list, counts the texts of the items in it. On a text field, or on a key of the keyboard, it counts the text field. With no focused item, SandFly says "No item has focus". To add it to the SandFly menu, see [](#commands-edit-menu).
 - **Read text field**: reads the whole text of the text field, or "Empty" and the hint when it has no text.
 - **Translate text field**: replaces the text of the text field, or the selected text, with its translation. See [](#translation-text-field).
 - **Spelling / grammar suggestions**: opens the suggestions for the typo at the cursor. The **Proofread** reading control moves between typos. **Typing** > **Spelling** sets which spell checker finds them; see [](#keyboards-word-suggestions).
@@ -256,17 +261,17 @@ On phones with a mute key, such as the Zinwa Q25, hold the mute key in a text fi
 
 Go to **Typing** > **Dictation** > **Speech recognition**, and choose one of the following:
 
-- **Automatic**: the default. SandFly uses Google on-device speech recognition when it is installed and has the language of the phone; otherwise Rambler, when there is a Gemini API key and Rambler supports the language; otherwise GigaAM, for Russian when a GigaAM model is downloaded; otherwise Parakeet, for its languages when a Parakeet model is downloaded; otherwise Whisper, when a model is downloaded; otherwise Android speech recognition. The screen shows which one is in use, such as "Automatic: Rambler".
+- **Automatic**: the default. SandFly uses Google on-device speech recognition when it is installed and has the language of the phone; otherwise Rambler, when there is a Gemini API key and Rambler supports the language; otherwise GigaAM, for Russian when a GigaAM model is downloaded or added as a model file; otherwise Parakeet, for its languages when a Parakeet model is downloaded; otherwise Whisper, when a model is downloaded; otherwise Android speech recognition. The screen shows which one is in use, such as "Automatic: Rambler".
 - **Google on-device speech recognition**: the recognizer of the Speech Recognition & Synthesis app, with its offline language packs, in the language of the phone. On Android 13 and later, it adds punctuation and capital letters while **Automatic punctuation** is on. When the language of the phone has no language pack, the row **Download** (language) **for on-device recognition** opens the download screen of Speech Recognition & Synthesis.
 - **Rambler (Gemini API)**: the Gemini 3.5 Transcribe model, through the Gemini API key set in AI services. It removes filler words, resolves self-corrections, and formats punctuation, numbers and lists. See [](#descriptions) for the Gemini API key.
 - **Whisper**: recognition on the phone, with a downloaded Whisper model. See [](#typing-whisper-models).
-- **GigaAM (Russian)**: recognition of Russian on the phone, with a downloaded GigaAM model. Dictation in other languages uses the next way in the **Automatic** order. See [](#typing-gigaam-models).
+- **GigaAM (Russian)**: recognition of Russian on the phone, with a downloaded GigaAM model or a GigaAM model file. Dictation in other languages uses the next way in the **Automatic** order. See [](#typing-gigaam-models).
 - **Parakeet (25 languages)**: recognition of 25 European languages on the phone, with a downloaded Parakeet model. Shown only on phones with a 64-bit ARM processor and 6 GB of memory or more. Parakeet detects which of its languages is spoken. It is used when the language of the keyboard or phone is one of its languages; dictation in other languages uses the next way in the **Automatic** order. See [](#typing-parakeet-models).
 - **Android speech recognition**: the speech recognition service chosen in Android settings.
 
 A choice that can't be used falls back to the same order as **Automatic**. Android speech recognition starts again after each pause until you stop dictation, and can play its start sound each time. Google on-device speech recognition, and Android speech recognition when Google's service is the one chosen in Android settings, go on through pauses on Android 13 and later, and start again every five minutes; on earlier versions they start again after each pause. If the recognizer keeps ending at once without any text, dictation stops. If Rambler doesn't respond, the recording is transcribed on the phone: Russian with GigaAM when a GigaAM model is downloaded, otherwise with Parakeet for its languages when a Parakeet model is downloaded, otherwise with Whisper when a model is downloaded.
 
-**Dictate** recognizes the language of the keyboard, such as the language chosen in Gboard, when it differs from the language of the phone. With **Dictation languages** chosen, a keyboard language that isn't one of them is not used: **Dictate** recognizes the language of the phone, or, when that isn't one of them either and only one is chosen, that language. Google on-device speech recognition then needs a language pack for the language of the keyboard; without one, the next way of recognizing speech in the **Automatic** order is used. Voice commands and other voice input use the language of the phone.
+**Dictate** recognizes the language of the keyboard, such as the language chosen in Gboard, when it differs from the language of the phone. With **Dictation languages** chosen, a keyboard language that isn't one of them is not used: **Dictate** recognizes the language of the phone, or, when that isn't one of them either and only one is chosen, that language. Google on-device speech recognition then needs a language pack for the language of the keyboard; without one, the next way of recognizing speech in the **Automatic** order is used. With two or more **Dictation languages** chosen, Google on-device speech recognition switches between that language and the other chosen languages that have a language pack, on Android 14 and later. Voice commands and other voice input use the language of the phone.
 
 With **Rambler live transcription** on, SandFly streams the recording while you speak, and receives the text so far each time you pause, so the text is typed sooner after you stop. If the stream fails, SandFly sends the whole recording when you stop. It's on by default, and shown only when there is a Gemini API key.
 
@@ -292,12 +297,15 @@ The first model that you download is used. Whisper recognizes the language descr
 
 #### GigaAM models {#typing-gigaam-models}
 
-GigaAM v3 by Sber recognizes Russian on the phone, with punctuation, capital letters and numbers as digits, so the recording stays on the phone. **Typing** > **Dictation** > **GigaAM models (Russian)** lists the models to download:
+GigaAM by Sber recognizes Russian on the phone, with punctuation, capital letters and numbers as digits, so the recording stays on the phone. **Typing** > **Dictation** > **GigaAM models (Russian)** lists the models to download:
 
-- **GigaAM v3 (8-bit)** (249 MB): the most accurate.
+- **GigaAM v4 (8-bit)** (263 MB): the newest version, which also recognizes English words.
+- **GigaAM v3 (8-bit)** (249 MB): more accurate than the 4-bit version.
 - **GigaAM v3 (4-bit)** (154 MB): smaller, with an occasional missing capital letter.
 
 Download, change and delete models as with Whisper models. The first model that you download is used. GigaAM runs on the CPU and transcribes long recordings in parts of up to 20 seconds, split at pauses.
+
+**Model file** adds a GigaAM v3 or v4 model of your own in the GGUF format of CrispASR, such as another quantization or a version without punctuation, from the files on the phone, up to 4 GB. Once added, you can use it, replace it with **Choose another file**, or delete it. A file that GigaAM can't load is refused.
 
 #### Parakeet models {#typing-parakeet-models}
 
@@ -309,11 +317,11 @@ Parakeet needs a phone with a 64-bit ARM processor and 6 GB of memory or more. O
 
 #### Correct dictation with AI {#typing-dictation-correction}
 
-With **Typing** > **Dictation** > **Correct dictation with AI** on, SandFly sends the text from Google on-device, GigaAM, Parakeet, Whisper or Android speech recognition to an AI service before typing it, with up to 300 characters of the text before the cursor. The service removes filler words, stutters and false starts, resolves self-corrections ("two, no, three" becomes "three"), adds punctuation and capital letters, corrects misheard words, and formats numbers, dates and lists. It's on by default. Text from Rambler isn't sent again, and dictation into a password field isn't sent.
+With **Typing** > **Dictation** > **Correct dictation with AI** on, SandFly sends the text from Google on-device, GigaAM, Parakeet, Whisper or Android speech recognition to an AI service before typing it, with up to 300 characters of the text before the cursor. The service removes filler words, stutters and false starts, resolves self-corrections ("two, no, three" becomes "three"), adds punctuation and capital letters, corrects misheard words, and formats numbers, dates and lists. It's on by default. Text from Rambler isn't sent again, so the **Correction prompt** doesn't apply to it, and dictation into a password field isn't sent.
 
 - **AI service for dictation**: **Same as AI services** (the default), any AI service that is set up, or **On-device AI** when its model is downloaded. With On-device AI, all of dictation stays on the phone. See [](#descriptions).
-- **Correction prompt**: the instructions that the AI service receives, such as a language or style. The field starts with the built-in prompt. Saving it unchanged or empty keeps the built-in prompt.
-- **Dictation languages**: the languages you dictate in. They are sent to Rambler and to the AI service that corrects dictation, so that speech is written in its own language and script, they limit the keyboard language that **Dictate** recognizes (see [](#typing-dictation)), and with two or more chosen, Whisper detects which of them is spoken (see [](#typing-whisper-models)). None by default: the language is detected. If Rambler doesn't support one of the chosen languages, it detects the language. Voice commands don't use this setting.
+- **Correction prompt**: the instructions that the AI service receives, such as a language or style. The field starts with the built-in prompt. Saving it unchanged or empty keeps the built-in prompt. The prompt replaces the built-in one; it is followed by the text before the cursor, after "Text already in the field before the cursor, for context only:", and the recognized speech, after "Recognized speech:", each between triple quotes ("""). A prompt that refers to the text by other markers, such as tags, needs to refer to these instead.
+- **Dictation languages**: the languages you dictate in. They are sent to Rambler and to the AI service that corrects dictation, so that speech is written in its own language and script, they limit the keyboard language that **Dictate** recognizes (see [](#typing-dictation)), with two or more chosen, Whisper detects which of them is spoken (see [](#typing-whisper-models)), and on Android 14 and later, Google on-device speech recognition switches among those that have a language pack while you speak, so that you can mix them in one dictation. None by default: the language is detected. If Rambler doesn't support one of the chosen languages, it detects the language. Voice commands don't use this setting.
 
 If the service doesn't respond within 20 seconds (60 seconds for On-device AI), or returns text much longer than the speech, SandFly types the text as recognized. Running **Dictate** before the service responds does the same at once.
 

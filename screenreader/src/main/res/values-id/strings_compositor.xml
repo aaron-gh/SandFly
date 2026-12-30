@@ -179,8 +179,6 @@
   <string name="template_partial_magnification_scale_changed">Pembesaran sebagian %1$d%%</string>
   <string name="magnification_off">Pembesaran nonaktif</string>
   <string name="template_speech_rate_change">Kecepatan bicara %1$d%%</string>
-  <string name="template_accessibility_volume_change_increase">Volume aksesibilitas dinaikkan ke %1$d persen.</string>
-  <string name="template_accessibility_volume_change_decrease">Volume aksesibilitas diturunkan ke %1$d persen.</string>
   <string name="template_touch_latency_reach_maximum">Maksimum</string>
   <string name="template_touch_latency_reach_minimum">Minimum</string>
   <string name="template_volume_change_maximum">Maksimum</string>

@@ -19,9 +19,11 @@ import static android.view.View.ACCESSIBILITY_LIVE_REGION_NONE;
 import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_SELECTED;
 import static android.view.accessibility.AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED;
 
+import android.os.SystemClock;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.Nullable;
 import androidx.annotation.RawRes;
+import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.RangeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.R;
@@ -36,6 +38,15 @@ import java.util.Locale;
  * {@link EventFeedback}
  */
 public final class EarconFeedbackUtils {
+
+  /**
+   * Least time between two Progress changed sounds. Apps that report every step of a fast bar,
+   * such as a web page's, would otherwise play a stream of them.
+   */
+  @VisibleForTesting static final long PROGRESS_SOUND_INTERVAL_MS = 250;
+
+  /** When the Progress changed sound last played, in uptime, or 0. Main thread. */
+  private static long progressSoundAt = 0;
 
   /**
    * Returns the progress bar earcon when the progress bar values changes.
@@ -68,9 +79,24 @@ public final class EarconFeedbackUtils {
       if (EventSounds.isSet(R.id.progress_complete)) {
         EventSounds.progressChanged(srcNode.hashCode(), progressPercent(event, srcNode));
       }
-      return R.raw.scroll_tone;
+      return progressSound(SystemClock.uptimeMillis());
     }
     return -1;
+  }
+
+  /**
+   * The Progress changed sound for a change of a progress bar at {@code now}, or -1 if it played
+   * less than {@link #PROGRESS_SOUND_INTERVAL_MS} before.
+   */
+  @VisibleForTesting
+  static int progressSound(long now) {
+    if (progressSoundAt != 0
+        && now >= progressSoundAt
+        && now - progressSoundAt < PROGRESS_SOUND_INTERVAL_MS) {
+      return -1;
+    }
+    progressSoundAt = now;
+    return R.raw.progress_changed;
   }
 
   /** How far the progress bar {@code srcNode} has got, in percent, or NaN if it can't be told. */

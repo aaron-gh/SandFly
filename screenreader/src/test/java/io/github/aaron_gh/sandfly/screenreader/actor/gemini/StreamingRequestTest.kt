@@ -172,7 +172,7 @@ class StreamingRequestTest {
     val sent = mutableListOf<Sent>()
     val callback = Recorder()
     aiService(sent, RecordingRequestQueue())
-      .performRequest("https://streams.example.com/v1", "model", "key", request, callback)
+      .performRequest("https://streams.example.com/v1", "model", listOf("key"), request, callback)
     assertEquals("https://streams.example.com/v1/chat/completions", sent.single().url)
     assertTrue(sent.single().body.getBoolean("stream"))
     sent[0].listener.onChunk("A cat")
@@ -187,7 +187,7 @@ class StreamingRequestTest {
     val sent = mutableListOf<Sent>()
     val queue = RecordingRequestQueue()
     val performer = aiService(sent, queue)
-    performer.performRequest("https://nostream.example.com/v1", "model", "key", request, Recorder())
+    performer.performRequest("https://nostream.example.com/v1", "model", listOf("key"), request, Recorder())
     sent[0].listener.onFailure(
       GeminiFailure.fromResponse(400, "{\"error\":{\"message\":\"stream is not supported\"}}"),
       null,
@@ -197,7 +197,7 @@ class StreamingRequestTest {
     assertEquals(1, queue.requests.size)
     assertFalse(String(queue.requests[0].body).contains("\"stream\""))
 
-    performer.performRequest("https://nostream.example.com/v1", "model", "key", request, Recorder())
+    performer.performRequest("https://nostream.example.com/v1", "model", listOf("key"), request, Recorder())
     assertEquals(1, sent.size)
     assertEquals(2, queue.requests.size)
   }

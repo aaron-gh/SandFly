@@ -34,6 +34,7 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiProvider
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiService
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ApiKeyPool
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiApiKey
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiModel
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager
@@ -356,6 +357,22 @@ class AiDictation(
   }
 
   /**
+   * The languages Google on-device speech recognition switches among, from Dictation languages and
+   * its downloaded language packs. Voice commands get none, as they are in the phone's language.
+   */
+  private fun googleSwitchLanguages(): List<String> {
+    if (onText != null && !listenCorrects) return emptyList()
+    val installed = GoogleSpeechLanguages.installedLanguages() ?: return emptyList()
+    val locales = service.resources.configuration.locales
+    return DictationLanguages.googleSwitchLanguages(
+      DictationSettings.languages(prefs),
+      installed,
+      spokenLanguage(),
+      List(locales.size()) { locales[it] },
+    )
+  }
+
+  /**
    * The languages Whisper detects the speech's language among, from Dictation languages. Voice
    * commands get none, as they are in the phone's language.
    */
@@ -395,6 +412,7 @@ class AiDictation(
           punctuation = DictationSettings.punctuation(prefs),
           blockOffensiveWords = DictationSettings.blocksOffensiveWords(prefs),
           language = language,
+          switchLanguages = if (used == Recognition.GOOGLE) googleSwitchLanguages() else emptyList(),
         )
       if (!recognizer.start()) return false
       continuous = recognizer
@@ -583,11 +601,15 @@ class AiDictation(
   ): Pair<String, Boolean>? {
     if (used == Recognition.RAMBLER) {
       try {
-        return DictationRequests.transcribe(
-          DictationSettings.ramblerKey(prefs),
-          AudioCapture.toWav(pcm),
-          hints,
-        ) to true
+        val keys = GeminiApiKey.effectiveKeys(prefs, BuildConfig.GEMINI_API_KEY)
+        return ApiKeyPool.runWithKeys(
+          AiProvider.GEMINI.id,
+          keys,
+          DictationRequests.RAMBLER_MODEL,
+          ::rateLimitBody,
+        ) { key ->
+          DictationRequests.transcribe(key, AudioCapture.toWav(pcm), hints)
+        } to true
       } catch (e: IOException) {
         LogUtils.w(TAG, "Rambler failed: %s", e)
       }
@@ -599,14 +621,14 @@ class AiDictation(
     val models = WhisperModels.get(service)
     val gigaam =
       if (used == Recognition.WHISPER || used == Recognition.PARAKEET) null
-      else DictationSettings.gigaamModel(service, locale)
+      else DictationSettings.gigaamFile(service, locale)
     val parakeet =
       if (used == Recognition.WHISPER || gigaam != null) null
       else DictationSettings.parakeetModel(service, locale)
     val keepMs = ModelRetention.keepLoadedMs(prefs)
     val engine =
       (if (gigaam != null) {
-        WhisperEngines.gigaamTranscriber(service, models.file(gigaam), keepMs)
+        WhisperEngines.gigaamTranscriber(service, gigaam, keepMs)
       } else if (parakeet != null) {
         WhisperEngines.parakeetTranscriber(service, models.parakeetFiles(parakeet), keepMs)
       } else {
@@ -774,6 +796,9 @@ class AiDictation(
     }
   }
 
+  private fun rateLimitBody(error: Throwable): String? =
+    (error as? DictationRequests.HttpException)?.takeIf { it.code == HTTP_TOO_MANY_REQUESTS }?.errorBody
+
   /** Asks [corrector], an [AiProvider] id or [DictationSettings.AI_DEVICE], to answer [prompt]. */
   private fun correct(corrector: String, prompt: String): String? {
     if (corrector == DictationSettings.AI_DEVICE) {
@@ -783,12 +808,17 @@ class AiDictation(
     // SandFly Pro without a licence: the text stays as recognized.
     if (provider == AiProvider.SANDFLY_PRO && provider.apiKey(prefs).isEmpty()) return null
     if (provider == AiProvider.GEMINI) {
-      val key = GeminiApiKey.effectiveKey(prefs, BuildConfig.GEMINI_API_KEY)
+      val keys = GeminiApiKey.effectiveKeys(prefs, BuildConfig.GEMINI_API_KEY)
       var failure: IOException? = null
       // The next model is asked when one is busy or slow, as for descriptions.
       for (model in GeminiModel.chain(prefs)) {
         try {
-          return DictationRequests.askGemini(key, model, prompt, GEMINI_TIMEOUT_MS)
+          return ApiKeyPool.runWithKeys(
+            AiProvider.GEMINI.id,
+            keys,
+            model,
+            ::rateLimitBody,
+          ) { key -> DictationRequests.askGemini(key, model, prompt, GEMINI_TIMEOUT_MS) }
         } catch (e: DictationRequests.HttpException) {
           if (e.code != HTTP_TOO_MANY_REQUESTS && e.code != HTTP_UNAVAILABLE) throw e
           failure = e
@@ -799,12 +829,14 @@ class AiDictation(
       }
       throw failure ?: IOException("No Gemini model")
     }
-    return DictationRequests.askChat(
-      AiService.chatUrl(provider.addressOf(prefs)),
-      provider.apiKey(prefs),
-      provider.model(prefs),
-      prompt,
-    )
+    val model = provider.model(prefs)
+    val address = AiService.chatUrl(provider.addressOf(prefs))
+    return ApiKeyPool.runWithKeys(
+      provider.id,
+      provider.apiKeys(prefs),
+      model,
+      ::rateLimitBody,
+    ) { key -> DictationRequests.askChat(address, key, model, prompt) }
   }
 
   private fun correctionTimeoutMs(corrector: String): Long =

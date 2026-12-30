@@ -117,6 +117,10 @@
       android:key="@string/pref_android_gesture_navigation_key"
       android:summary="@string/summary_pref_android_gesture_navigation"
       android:title="@string/title_pref_android_gesture_navigation" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+      android:defaultValue="@bool/pref_mirror_gestures_rtl_default"
+      android:key="@string/pref_mirror_gestures_rtl_key"
+      android:title="@string/title_pref_mirror_gestures_rtl" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:fragment="io.github.aaron_gh.sandfly.screenreader.commands.AppGesturesFragment"
       android:key="pref_app_gestures_screen"

@@ -87,11 +87,14 @@ public class VolumeMonitor extends SameThreadBroadcastReceiver {
   /** The number of times to speak the accessibility volume control hint. */
   private static final int A11Y_VOLUME_CONTROL_HINT_TIMES = 3;
 
-  /** Keep track of adjustments made by this class. */
+  /** Volumes SandFly sets, by stream, which are not announced for a moment. */
   private final SparseIntArray selfAdjustments = new SparseIntArray(10);
 
   /** When SandFly's own volume changes stop being ignored, by stream. */
   private final SparseLongArray selfAdjustedUntil = new SparseLongArray(10);
+
+  /** When the volumes in {@link #selfAdjustments} stop being ignored, by stream. */
+  private final SparseLongArray selfAdjustmentValueUntil = new SparseLongArray(10);
 
   private static final long SELF_ADJUSTMENT_MS = 1000;
 
@@ -173,15 +176,22 @@ public class VolumeMonitor extends SameThreadBroadcastReceiver {
     selfAdjustedUntil.put(streamType, SystemClock.uptimeMillis() + SELF_ADJUSTMENT_MS);
   }
 
-  private boolean isSelfAdjusted(int streamType, int volume) {
-    if (selfAdjustments.indexOfKey(streamType) < 0) {
-      return false;
-    } else if (selfAdjustments.get(streamType) == volume) {
-      selfAdjustments.put(streamType, -1);
-      return true;
-    }
+  /**
+   * Keeps changes of {@code streamType} to {@code volume} for a moment from being announced or
+   * getting Volume change feedback, because SandFly sets that volume itself, as Audio ducking level
+   * does while speaking. A change to another volume, such as one the user makes meanwhile, is
+   * announced as usual. Android can report one change more than once, for the streams that share a
+   * volume.
+   */
+  public void ignoreSelfAdjustment(int streamType, int volume) {
+    selfAdjustments.put(streamType, volume);
+    selfAdjustmentValueUntil.put(streamType, SystemClock.uptimeMillis() + SELF_ADJUSTMENT_MS);
+  }
 
-    return false;
+  private boolean isSelfAdjusted(int streamType, int volume) {
+    return selfAdjustments.indexOfKey(streamType) >= 0
+        && selfAdjustments.get(streamType) == volume
+        && SystemClock.uptimeMillis() < selfAdjustmentValueUntil.get(streamType, 0);
   }
 
   /**
@@ -249,16 +259,18 @@ public class VolumeMonitor extends SameThreadBroadcastReceiver {
       return;
     }
 
-    String text;
-    if (mutedState) {
-      text = context.getString(R.string.template_stream_muted_set, getStreamName(streamType));
-    } else {
-      text = getAnnouncementForStreamType(R.string.template_stream_volume_set, streamType);
-    }
-
     if (!shouldAnnounceStream(streamType)) {
       handler.post(this::releaseControl);
       return;
+    }
+
+    // Checked first, as the announcement of the volume records that its name was said.
+    String text;
+    if (mutedState) {
+      VolumeNames.shared.forget();
+      text = context.getString(R.string.template_stream_muted_set, getStreamName(streamType));
+    } else {
+      text = getAnnouncementForStreamType(R.string.template_stream_volume_set, streamType);
     }
     speakWithCompletion(text, streamType, utteranceCompleteRunnable, EVENT_ID_UNTRACKED);
   }
@@ -358,9 +370,11 @@ public class VolumeMonitor extends SameThreadBroadcastReceiver {
     if (streamType == AudioManager.STREAM_RING) {
       switch (audioManager.getRingerMode()) {
         case AudioManager.RINGER_MODE_VIBRATE -> {
+          VolumeNames.shared.forget();
           return context.getString(R.string.value_ringer_vibrate);
         }
         case AudioManager.RINGER_MODE_SILENT -> {
+          VolumeNames.shared.forget();
           return context.getString(R.string.value_ringer_silent);
         }
         default -> {}
@@ -370,7 +384,9 @@ public class VolumeMonitor extends SameThreadBroadcastReceiver {
     final String streamName = getStreamName(streamType);
     final int volume = getStreamVolume(streamType);
 
-    return context.getString(templateResId, streamName, volume);
+    // Consecutive announcements of one volume say its name only first.
+    return VolumeNames.announcement(
+        context, streamType, volume, context.getString(templateResId, streamName, volume));
   }
 
   /**

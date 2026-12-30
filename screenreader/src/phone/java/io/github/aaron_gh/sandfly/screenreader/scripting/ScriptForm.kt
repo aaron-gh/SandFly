@@ -90,18 +90,45 @@ class ScriptForm(
 
   fun update(id: String, props: JSONObject) = controls[id]?.update(props)
 
-  /** Adds an item after the one with id [after], or at the end. Ignores an id already used. */
+  /**
+   * Adds an item after the one with id [after], or at the end; after an item in a row, after the
+   * row. Ignores an id already used, also for the items of a row.
+   */
   fun add(spec: JSONObject, after: String?) {
     val control = controlOf(spec)
     if (control.id in controls) return
-    val index = after?.let { controls[it] }?.let { column.indexOfChild(it.view) + 1 } ?: -1
+    val index =
+      after?.let { controls[it] }?.let { column.indexOfChild(inColumn(it.view)) + 1 } ?: -1
     controls[control.id] = control
     column.addView(control.view, index)
+    if (control is Group) {
+      for (childSpec in spec.optJSONArray("items").items().filterIsInstance<JSONObject>()) {
+        val child = controlOf(childSpec)
+        if (child.id in controls) continue
+        controls[child.id] = child
+        control.add(child)
+        child.update(childSpec)
+      }
+    }
     control.update(spec)
   }
 
+  /** Removes an item; a row with its items. */
   fun remove(id: String) {
-    controls.remove(id)?.let { column.removeView(it.view) }
+    val control = controls.remove(id) ?: return
+    (control.view.parent as? ViewGroup)?.removeView(control.view)
+    if (control is Group) control.children.forEach { controls.remove(it.id) }
+    controls.values.filterIsInstance<Group>().forEach { it.children.remove(control) }
+  }
+
+  /** [view], or the row that holds it: the view that is a child of the column. */
+  private fun inColumn(view: View): View {
+    var current = view
+    while (true) {
+      val parent = current.parent as? View ?: return current
+      if (parent === column) return current
+      current = parent
+    }
   }
 
   /** Moves SandFly's focus to the item, or to its first row. */
@@ -123,6 +150,7 @@ class ScriptForm(
       "edit" -> Edit(id, spec)
       "switch" -> Switch(id)
       "button" -> Action(id, spec.optBoolean("close"))
+      "row" -> Group(id)
       else -> Choices(id, spec.has("value") || spec.optBoolean("notify"))
     }
   }
@@ -497,6 +525,28 @@ class ScriptForm(
     }
   }
 
+  /** Items side by side in one row, read from left to right before the next row. */
+  private inner class Group(id: String) : Control(id) {
+    val children = ArrayList<Control>()
+    override val view =
+      LinearLayout(context).apply {
+        orientation = LinearLayout.HORIZONTAL
+        setPadding(0, dp(GAP_DP), 0, dp(GAP_DP))
+      }
+
+    fun add(child: Control) {
+      val params = LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f)
+      if (children.isNotEmpty()) params.marginStart = dp(GAP_DP)
+      children += child
+      view.addView(child.view, params)
+    }
+
+    override fun focusTarget(): View =
+      children.firstOrNull { it.view.isVisible }?.focusTarget() ?: view
+
+    override fun apply(props: JSONObject) {}
+  }
+
   private inner class Choices(id: String, private val selectable: Boolean) : RowList(id) {
     private var selected: String? = null
 
@@ -549,13 +599,19 @@ class ScriptForm(
     private const val MAX_STEPS = 10_000
     private const val MIN_LIST_DP = 200
     const val MAX_ROWS = 5000
-    private val TYPES = setOf("label", "heading", "edit", "switch", "button", "list", "items", "slider")
+    const val MIN_IN_ROW = 2
+    const val MAX_IN_ROW = 5
+    private val TYPES =
+      setOf("label", "heading", "edit", "switch", "button", "list", "items", "slider", "row")
+    private val ROW_TYPES = setOf("label", "edit", "switch", "button")
 
     fun check(items: JSONArray?) {
       val ids = HashSet<String>()
       for (item in items.items()) {
         checkItem(item)
-        apiCheck(ids.add((item as JSONObject).optString("id"))) { "Dialog item ids must be unique" }
+        for (id in idsOf(item as JSONObject)) {
+          apiCheck(ids.add(id)) { "Dialog item ids must be unique" }
+        }
       }
     }
 
@@ -566,7 +622,35 @@ class ScriptForm(
       apiCheck(item.optJSONArray("items").items().size <= MAX_ROWS) {
         "A list has at most $MAX_ROWS items"
       }
+      if (type != "row") return
+      val children = item.optJSONArray("items").items()
+      apiCheck(children.size in MIN_IN_ROW..MAX_IN_ROW) {
+        "A row has $MIN_IN_ROW to $MAX_IN_ROW items"
+      }
+      for (child in children) {
+        apiCheck(child is JSONObject) { "Each item in a row is an object" }
+        val childType = (child as JSONObject).optString("type")
+        apiCheck(childType in ROW_TYPES) {
+          "Unknown type $childType in a row. Types: ${ROW_TYPES.joinToString()}"
+        }
+      }
+      val ids = idsOf(item)
+      apiCheck(ids.toSet().size == ids.size) { "Dialog item ids must be unique" }
     }
+
+    /** The number of items [item] takes of the limit of a form: a row and each item in it. */
+    fun count(item: JSONObject): Int = idsOf(item).size
+
+    fun count(items: JSONArray?): Int =
+      items.items().sumOf { (it as? JSONObject)?.let(::count) ?: 1 }
+
+    private fun idsOf(item: JSONObject): List<String> =
+      listOf(item.optString("id")) +
+        if (item.optString("type") == "row") {
+          item.optJSONArray("items").items().map { (it as? JSONObject)?.optString("id").orEmpty() }
+        } else {
+          emptyList()
+        }
 
     private fun JSONObject.text(key: String): String? =
       if (has(key) && !isNull(key)) get(key).toString() else null

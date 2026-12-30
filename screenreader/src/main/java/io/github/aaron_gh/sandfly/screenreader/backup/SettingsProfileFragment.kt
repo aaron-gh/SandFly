@@ -26,6 +26,8 @@ import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsIndex
 import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch
+import io.github.aaron_gh.sandfly.utils.FeatureSupport
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 
 /**
  * One settings profile: Use now or Stop using, Change settings, when it is used automatically, in
@@ -116,6 +118,12 @@ class SettingsProfileFragment : NotificationCodeFragment(R.string.title_pref_set
     }
     automatic.switch(getString(R.string.settings_profile_selection_mode), triggers.selection) {
       setTriggers(profile, triggers.copy(selection = it))
+    }
+    // Braille commands show on phones and tablets from Android 11.
+    if (FeatureSupport.supportPassthrough() && !FormFactorUtils.isAndroidWear()) {
+      automatic.switch(getString(R.string.title_braille_commands), triggers.brailleCommands) {
+        setTriggers(profile, triggers.copy(brailleCommands = it))
+      }
     }
 
     val apps = screen.category(R.string.settings_profile_apps)

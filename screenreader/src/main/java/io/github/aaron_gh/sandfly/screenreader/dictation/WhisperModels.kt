@@ -39,6 +39,9 @@ private const val FUTO = "https://voiceinput.futo.org/VoiceInput/"
 /** CrispASR's GGUF files of GigaAM v3, at a fixed revision so that the hashes stay valid. */
 private const val GIGAAM =
   "https://huggingface.co/cstr/gigaam-v3-GGUF/resolve/5df03d88f87f66ab6afc17c615370d20cda93669/"
+/** CrispASR's GGUF files of GigaAM v4, at a fixed revision so that the hashes stay valid. */
+private const val GIGAAM_V4 =
+  "https://huggingface.co/cstr/gigaam-v4-GGUF/resolve/e871032515f71694ac45ee2cc9e1790ec58a718f/"
 /** The sherpa-onnx files of Parakeet TDT 0.6B v3, at a fixed revision so the hashes stay valid. */
 private const val PARAKEET =
   "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/" +
@@ -55,7 +58,7 @@ class WhisperModels private constructor(context: Context) {
   enum class Engine(val directory: String) {
     /** whisper.cpp. */
     WHISPER("whisper"),
-    /** GigaAM v3 on ggml, for Russian only. */
+    /** GigaAM v3 or v4 on ggml, used for Russian only. */
     GIGAAM("gigaam"),
     /** Parakeet TDT v3 on sherpa-onnx, for 25 European languages, which it tells apart itself. */
     PARAKEET("parakeet"),
@@ -68,8 +71,8 @@ class WhisperModels private constructor(context: Context) {
    * A model: Whisper's in whisper.cpp's format, OpenAI's from Hugging Face, which know 99
    * languages, and FUTO's, fine-tuned to encode only the spoken audio rather than 30 seconds
    * ([shortContext]), which is much faster for short dictation, where the English ones know only
-   * English; and GigaAM v3 for Russian, the end-to-end RNN-T version, which adds punctuation and
-   * capital letters; and Parakeet TDT 0.6B v3, 8-bit, for 25 European languages with punctuation
+   * English; and GigaAM v4 and v3 for Russian, the end-to-end RNN-T versions, which add punctuation
+   * and capital letters, where v4 also knows English words; and Parakeet TDT 0.6B v3, 8-bit, for 25 European languages with punctuation
    * and capital letters, whose main file is its encoder, with [extraFiles] beside it.
    */
   enum class Model(
@@ -164,6 +167,15 @@ class WhisperModels private constructor(context: Context) {
       "15ef255465a6dc582ecf1ec651a4618c7ee2c18c05570bbe46493d248d465ac4",
       FUTO,
       shortContext = true,
+    ),
+    GIGAAM_V4_Q8(
+      "gigaam-v4-e2e-rnnt-q8",
+      "GigaAM v4 (8-bit)",
+      "gigaam-v4-e2e-rnnt-q8_0.gguf",
+      263_234_720,
+      "9347ba5afa046e1080f8bed334ac11a5bc1283bfcba81fe4b3cfe79cff59623a",
+      GIGAAM_V4,
+      engine = Engine.GIGAAM,
     ),
     GIGAAM_Q8(
       "gigaam-v3-e2e-rnnt-q8",
@@ -290,10 +302,27 @@ class WhisperModels private constructor(context: Context) {
     return active(Engine.WHISPER, chosenId)
   }
 
-  /** The GigaAM model Dictate uses for Russian: the chosen one if downloaded, else the first. */
+  /**
+   * The listed GigaAM model Dictate uses for Russian: the chosen one if downloaded, else the first.
+   * Null while the user's own GigaAM model file is in use; see [activeGigaamFile].
+   */
   fun activeGigaam(): Model? {
     if (!WhisperEngines.isAvailable()) return null
-    return active(Engine.GIGAAM, prefs.getString(DictationSettings.PREF_GIGAAM_MODEL, null))
+    val chosenId = prefs.getString(DictationSettings.PREF_GIGAAM_MODEL, null)
+    if (chosenId == CUSTOM_ID && hasCustom(Engine.GIGAAM)) return null
+    return active(Engine.GIGAAM, chosenId)
+  }
+
+  /**
+   * The GigaAM model file Dictate uses for Russian: a listed model, or the user's own file, or null
+   * for none.
+   */
+  fun activeGigaamFile(): File? {
+    if (!WhisperEngines.isAvailable()) return null
+    activeGigaam()?.let {
+      return file(it)
+    }
+    return if (hasCustom(Engine.GIGAAM)) customFile(Engine.GIGAAM) else null
   }
 
   /**
@@ -356,19 +385,30 @@ class WhisperModels private constructor(context: Context) {
     return if (hasCustom()) Active(customFile(), shortContext = false) else null
   }
 
-  /** The user's own model file, in whisper.cpp's format. */
-  fun customFile() = File(directory, CUSTOM_FILE)
+  /**
+   * The user's own model file of [engine]: Whisper's in whisper.cpp's format, or GigaAM's in the
+   * GGUF format of CrispASR. Parakeet has none.
+   */
+  fun customFile(engine: Engine = Engine.WHISPER) =
+    if (engine == Engine.GIGAAM) File(File(filesDir, Engine.GIGAAM.directory), CUSTOM_GIGAAM_FILE)
+    else File(directory, CUSTOM_FILE)
 
-  fun hasCustom() = customFile().isFile
+  fun hasCustom(engine: Engine = Engine.WHISPER) = customFile(engine).isFile
 
-  /** The name of the user's own model file as they chose it, or null for none. */
-  fun customName(): String? =
-    if (hasCustom()) prefs.getString(PREF_CUSTOM_NAME, null) ?: CUSTOM_FILE else null
+  /** The setting that holds the name of the user's own model file of [engine]. */
+  private fun customNameKey(engine: Engine) =
+    if (engine == Engine.GIGAAM) PREF_CUSTOM_GIGAAM_NAME else PREF_CUSTOM_NAME
 
-  fun isCustomActive() = hasCustom() && activeModel() == null
+  /** The name of the user's own model file of [engine] as they chose it, or null for none. */
+  fun customName(engine: Engine = Engine.WHISPER): String? =
+    if (hasCustom(engine)) prefs.getString(customNameKey(engine), null) ?: customFile(engine).name
+    else null
 
-  fun useCustom() {
-    prefs.edit { putString(DictationSettings.PREF_WHISPER_MODEL, CUSTOM_ID) }
+  fun isCustomActive(engine: Engine = Engine.WHISPER) =
+    hasCustom(engine) && (if (engine == Engine.GIGAAM) activeGigaam() else activeModel()) == null
+
+  fun useCustom(engine: Engine = Engine.WHISPER) {
+    prefs.edit { putString(choiceKey(engine), CUSTOM_ID) }
     notifyListeners()
   }
 
@@ -380,18 +420,26 @@ class WhisperModels private constructor(context: Context) {
   }
 
   /**
-   * Copies the model file at [uri], named [name], into SandFly and uses it, and calls [onDone] on
-   * the main thread with null, or why it failed. A file that doesn't start as whisper.cpp's models
-   * do is refused, and so is one larger than [MAX_CUSTOM_BYTES].
+   * Copies the model file of [engine] at [uri], named [name], into SandFly and uses it, and calls
+   * [onDone] on the main thread with null, or why it failed. A file that doesn't start as the
+   * models of [engine] do is refused, and so is one larger than [MAX_CUSTOM_BYTES]. A GigaAM file
+   * is also refused when GigaAM can't load it.
    */
-  fun importCustom(context: Context, uri: Uri, name: String, size: Long, onDone: (ImportFailure?) -> Unit) {
+  fun importCustom(
+    context: Context,
+    uri: Uri,
+    name: String,
+    size: Long,
+    engine: Engine = Engine.WHISPER,
+    onDone: (ImportFailure?) -> Unit,
+  ) {
     val resolver = context.applicationContext.contentResolver
     worker.execute {
-      val failure = copyCustom(resolver, uri, size)
+      val failure = copyCustom(resolver, uri, size, engine)
       if (failure == null) {
         prefs.edit {
-          putString(PREF_CUSTOM_NAME, name)
-          putString(DictationSettings.PREF_WHISPER_MODEL, CUSTOM_ID)
+          putString(customNameKey(engine), name)
+          putString(choiceKey(engine), CUSTOM_ID)
         }
       }
       main.post { onDone(failure) }
@@ -404,18 +452,22 @@ class WhisperModels private constructor(context: Context) {
     resolver: android.content.ContentResolver,
     uri: Uri,
     size: Long,
+    engine: Engine = Engine.WHISPER,
   ): ImportFailure? {
-    directory.mkdirs()
+    val target = customFile(engine)
+    val folder = target.parentFile!!
+    folder.mkdirs()
     if (size > MAX_CUSTOM_BYTES) return ImportFailure.NOT_A_MODEL
-    if (size > 0 && StatFs(directory.path).availableBytes < size + size / 10) {
+    if (size > 0 && StatFs(folder.path).availableBytes < size + size / 10) {
       return ImportFailure.LOW_SPACE
     }
-    val part = File(directory, "$CUSTOM_FILE.part")
+    val expected = if (engine == Engine.GIGAAM) GGUF_MAGIC else GGML_MAGIC
+    val part = File(folder, "${target.name}.part")
     try {
       val input = resolver.openInputStream(uri) ?: return ImportFailure.STORAGE
       input.use { stream ->
-        val magic = ByteArray(GGML_MAGIC.size)
-        if (stream.readNBytesCompat(magic) != magic.size || !magic.contentEquals(GGML_MAGIC)) {
+        val magic = ByteArray(expected.size)
+        if (stream.readNBytesCompat(magic) != magic.size || !magic.contentEquals(expected)) {
           return ImportFailure.NOT_A_MODEL
         }
         part.outputStream().use { out ->
@@ -431,7 +483,14 @@ class WhisperModels private constructor(context: Context) {
           }
         }
       }
-      if (!FileReplace.replace(part, customFile())) return ImportFailure.STORAGE
+      // Loaded once here, so that a file of another GigaAM version is refused now rather than when
+      // dictating. Unknown, such as without the native library, counts as loadable.
+      if (engine == Engine.GIGAAM && WhisperEngines.loadsGigaam(part) == false) {
+        return ImportFailure.NOT_A_MODEL
+      }
+      // A GigaAM model kept loaded maps the file it replaces.
+      WhisperEngines.releaseKept(target)
+      if (!FileReplace.replace(part, target)) return ImportFailure.STORAGE
       return null
     } catch (e: java.io.IOException) {
       return ImportFailure.STORAGE
@@ -452,10 +511,12 @@ class WhisperModels private constructor(context: Context) {
     return read
   }
 
-  fun deleteCustom() {
+  fun deleteCustom(engine: Engine = Engine.WHISPER) {
     worker.execute {
-      customFile().delete()
-      prefs.edit { remove(PREF_CUSTOM_NAME) }
+      // A GigaAM model kept loaded maps its file, whose space is freed only once it is closed.
+      WhisperEngines.releaseKept(customFile(engine))
+      customFile(engine).delete()
+      prefs.edit { remove(customNameKey(engine)) }
       setState(State.Idle)
     }
   }
@@ -519,13 +580,13 @@ class WhisperModels private constructor(context: Context) {
 
   /**
    * A downloaded model is used unless another chosen one of its engine is downloaded, or the user's
-   * own model file is chosen.
+   * own model file of its engine is chosen.
    */
   @androidx.annotation.VisibleForTesting
   internal fun chooseDownloaded(model: Model) {
     val key = choiceKey(model.engine)
     val chosenId = prefs.getString(key, null)
-    if (model.engine == Engine.WHISPER && chosenId == CUSTOM_ID && hasCustom()) return
+    if (model.engine != Engine.PARAKEET && chosenId == CUSTOM_ID && hasCustom(model.engine)) return
     val chosen = Model.of(chosenId)?.takeIf { it.engine == model.engine }
     if (chosen == null || !isInstalled(chosen)) prefs.edit { putString(key, model.id) }
   }
@@ -590,10 +651,14 @@ class WhisperModels private constructor(context: Context) {
     private const val CUSTOM_ID = "custom"
     private const val CUSTOM_FILE = "custom-model.bin"
     private const val PREF_CUSTOM_NAME = "pref_whisper_custom_model_name"
+    private const val CUSTOM_GIGAAM_FILE = "custom-model.gguf"
+    private const val PREF_CUSTOM_GIGAAM_NAME = "pref_gigaam_custom_model_name"
     /** Larger than Whisper Large v3 unquantized, about 3.1 GB. */
     const val MAX_CUSTOM_BYTES = 4L * 1024 * 1024 * 1024
     /** How whisper.cpp's model files start: "ggml" as a little-endian number. */
     private val GGML_MAGIC = byteArrayOf(0x6c, 0x6d, 0x67, 0x67)
+    /** How GGUF files, such as GigaAM's models, start: "GGUF". */
+    private val GGUF_MAGIC = byteArrayOf(0x47, 0x47, 0x55, 0x46)
 
     @Volatile private var instance: WhisperModels? = null
 

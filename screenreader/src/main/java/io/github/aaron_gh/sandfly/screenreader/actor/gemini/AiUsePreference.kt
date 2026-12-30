@@ -124,17 +124,24 @@ object AiUsePreference {
     val context = fragment.requireContext().applicationContext
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     val address = service.addressOf(prefs)
-    val key =
+    val keys =
       if (service == AiProvider.GEMINI) {
-        GeminiApiKey.effectiveKey(prefs, BuildConfig.GEMINI_API_KEY)
+        GeminiApiKey.effectiveKeys(prefs, BuildConfig.GEMINI_API_KEY)
       } else {
-        service.apiKey(prefs)
+        service.apiKeys(prefs)
       }
     Toast.makeText(context, R.string.gemini_model_loading, Toast.LENGTH_SHORT).show()
     executor.execute {
       val result = runCatching {
-        if (service == AiProvider.GEMINI) GeminiModel.list(key)
-        else AiModels.list(service, address, key, images = use != AiUse.TRANSLATION)
+        ApiKeyPool.runWithKeys(
+          service.id,
+          keys,
+          "",
+          GeminiFailure::rateLimitBody,
+        ) { k ->
+          if (service == AiProvider.GEMINI) GeminiModel.list(k)
+          else AiModels.list(service, address, k, images = use != AiUse.TRANSLATION)
+        }
       }
       main.post {
         if (!fragment.isAdded) return@post

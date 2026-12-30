@@ -117,6 +117,21 @@ class SoundOrSpeechTest {
       }
     }
     val prefs = FakeSharedPreferences()
-    assertEquals(SoundOrSpeech.ALL.associate { it.key to it.read(prefs) }, lists)
+    val all = SoundOrSpeech.ALL + SoundOrSpeech.CHARGING + SoundOrSpeech.DRAG_AND_DROP
+    assertEquals(all.associate { it.key to it.read(prefs) }, lists)
+  }
+
+  @Test
+  fun listsThatReplacedNoSwitchSpeakAsBeforeUntilSet() {
+    val prefs = FakeSharedPreferences()
+    for (setting in listOf(SoundOrSpeech.CHARGING, SoundOrSpeech.DRAG_AND_DROP)) {
+      assertEquals(setting.key, SoundOrSpeech.SPEECH, setting.read(prefs))
+      setting.migrate(prefs)
+      assertFalse(setting.key, prefs.contains(setting.key))
+      prefs.edit().putString(setting.key, SoundOrSpeech.SOUND).apply()
+      assertTrue(setting.key, setting.playsSound(prefs))
+      prefs.edit().putString(setting.key, SoundOrSpeech.OFF).apply()
+      assertEquals(setting.key, SoundOrSpeech.OFF, setting.read(prefs))
+    }
   }
 }

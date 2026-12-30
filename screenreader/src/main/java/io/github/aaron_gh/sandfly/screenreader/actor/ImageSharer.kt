@@ -19,14 +19,17 @@ package io.github.aaron_gh.sandfly.screenreader.actor
 import android.accessibilityservice.AccessibilityService
 import android.content.ActivityNotFoundException
 import android.content.ClipData
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Rect
 import android.net.Uri
 import android.os.Build
+import android.os.Environment
 import android.os.Handler
 import android.os.Looper
+import android.provider.MediaStore
 import androidx.annotation.RequiresApi
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.FileProvider
@@ -52,7 +55,8 @@ import java.util.function.Consumer
 /**
  * Share image of focused item and Share screenshot: takes a screenshot of the screen, crops it to
  * the focused item for the first, saves it as a PNG file in the cache and opens the Android share
- * sheet with it. Only the latest [KEPT_FILES] files are kept.
+ * sheet with it. Only the latest [KEPT_FILES] files are kept. Save screenshot of focused item
+ * saves the cropped image in Pictures/Screenshots instead, see [saveToPictures].
  *
  * [capture] takes the screenshot for other commands, such as Read text in image.
  *
@@ -71,6 +75,9 @@ object ImageSharer {
   private const val FILE_PREFIX = "SandFly-"
   private const val FILE_SUFFIX = ".png"
   private const val AUTHORITY = BuildConfig.APPLICATION_ID + ".providers.FileProvider"
+
+  /** Where Save screenshot of focused item saves, beside the screenshots of Android. */
+  private val SCREENSHOTS_PATH = Environment.DIRECTORY_PICTURES + "/Screenshots"
 
   // How long the app on screen gets to redraw without the focus indicator or overlays.
   private const val REDRAW_MS = 150L
@@ -110,6 +117,154 @@ object ImageSharer {
   ): Boolean =
     capture(service, node, wholeScreen, speak) { screenshot, bounds ->
       save(service, bounds, speak, screenshot)
+    }
+
+  /**
+   * Save screenshot of focused item: saves a screenshot of [node] as a PNG file in
+   * Pictures/Screenshots, through the media store, which needs no storage permission. From Android
+   * 14, a window that blocks screenshots is reported instead of saving a black image. [speak] says
+   * "Screenshot saved" or why it can't. Returns false when nothing is saved.
+   */
+  @JvmStatic
+  fun saveToPictures(
+    service: AccessibilityService,
+    node: AccessibilityNodeInfoCompat?,
+    speak: Consumer<String>,
+  ): Boolean {
+    val store =
+      BiConsumer<Bitmap, Rect?> { screenshot, bounds ->
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+          storeInPictures(service, bounds, speak, screenshot)
+        } else {
+          // Not reached: screenshots need Android 11.
+          screenshot.recycle()
+        }
+      }
+    if (
+      Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE &&
+        node != null &&
+        current == null
+    ) {
+      return checkWindowThenCapture(service, node, speak, store)
+    }
+    return capture(service, node, /* wholeScreen= */ false, speak, store)
+  }
+
+  /**
+   * Takes a screenshot of the window of [node] first, as only that says whether the app blocks
+   * screenshots; a screenshot of the display shows such a window black.
+   */
+  @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+  private fun checkWindowThenCapture(
+    service: AccessibilityService,
+    node: AccessibilityNodeInfoCompat,
+    speak: Consumer<String>,
+    store: BiConsumer<Bitmap, Rect?>,
+  ): Boolean {
+    val callback =
+      object : AccessibilityService.TakeScreenshotCallback {
+        override fun onSuccess(result: AccessibilityService.ScreenshotResult) {
+          result.hardwareBuffer.close()
+          capture(service, node, /* wholeScreen= */ false, speak, store)
+        }
+
+        override fun onFailure(errorCode: Int) {
+          if (errorCode == AccessibilityService.ERROR_TAKE_SCREENSHOT_SECURE_WINDOW) {
+            speak.accept(service.getString(R.string.screenshot_secure_window))
+          } else {
+            // Such as too soon after another screenshot, which the screenshot itself retries.
+            capture(service, node, /* wholeScreen= */ false, speak, store)
+          }
+        }
+      }
+    try {
+      service.takeScreenshotOfWindow(node.windowId, service.mainExecutor, callback)
+    } catch (e: RuntimeException) {
+      LogUtils.w(TAG, "Window not checked for screenshots: %s", e)
+      return capture(service, node, /* wholeScreen= */ false, speak, store)
+    }
+    return true
+  }
+
+  /** Writes the image to Pictures/Screenshots on its own thread, and says whether it is saved. */
+  @RequiresApi(Build.VERSION_CODES.Q)
+  private fun storeInPictures(
+    service: AccessibilityService,
+    bounds: Rect?,
+    speak: Consumer<String>,
+    bitmap: Bitmap,
+  ) {
+    val context = service.applicationContext
+    Thread(
+        {
+          val saved =
+            try {
+              writeToPictures(context, bitmap, bounds)
+            } finally {
+              bitmap.recycle()
+            }
+          handler.post {
+            val message = if (saved) R.string.screenshot_saved else R.string.share_image_failed
+            speak.accept(context.getString(message))
+          }
+        },
+        TAG,
+      )
+      .start()
+  }
+
+  @RequiresApi(Build.VERSION_CODES.Q)
+  private fun writeToPictures(context: Context, screenshot: Bitmap, bounds: Rect?): Boolean {
+    val resolver = context.contentResolver
+    var uri: Uri? = null
+    var image: Bitmap? = null
+    try {
+      val cropped = crop(screenshot, bounds) ?: return false
+      image = cropped
+      val values = pictureValues(fileName(System.currentTimeMillis(), TimeZone.getDefault()))
+      val inserted =
+        resolver.insert(
+          MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY),
+          values,
+        ) ?: throw IOException("No media store entry")
+      uri = inserted
+      val out = resolver.openOutputStream(inserted) ?: throw IOException("No output stream")
+      out.use {
+        if (!cropped.compress(Bitmap.CompressFormat.PNG, /* quality= */ 100, it)) {
+          throw IOException("PNG compression failed")
+        }
+      }
+      val done = ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }
+      resolver.update(inserted, done, null, null)
+      uri = null
+      return true
+    } catch (e: IOException) {
+      LogUtils.w(TAG, "Could not save the screenshot: %s", e)
+    } catch (e: RuntimeException) {
+      // Such as shared storage that isn't mounted.
+      LogUtils.w(TAG, "Could not save the screenshot: %s", e)
+    } catch (e: OutOfMemoryError) {
+      LogUtils.w(TAG, "No memory for the screenshot")
+    } finally {
+      if (image != null && image !== screenshot) {
+        image.recycle()
+      }
+      // A failed file is removed, so that no empty or partial image is left.
+      uri?.let { runCatching { resolver.delete(it, null, null) } }
+    }
+    return false
+  }
+
+  /** The media store entry of a PNG image named [name] in Pictures/Screenshots, still pending. */
+  @VisibleForTesting
+  @RequiresApi(Build.VERSION_CODES.Q)
+  fun pictureValues(name: String): ContentValues =
+    ContentValues().apply {
+      put(MediaStore.MediaColumns.DISPLAY_NAME, name)
+      put(MediaStore.MediaColumns.MIME_TYPE, "image/png")
+      put(MediaStore.MediaColumns.RELATIVE_PATH, SCREENSHOTS_PATH)
+      // Hidden from other apps until it is written.
+      put(MediaStore.MediaColumns.IS_PENDING, 1)
     }
 
   /** Whether a screenshot is being taken, so that a request now would be ignored. */

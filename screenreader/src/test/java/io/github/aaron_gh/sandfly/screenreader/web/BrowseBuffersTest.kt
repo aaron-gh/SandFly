@@ -3,6 +3,7 @@ package io.github.aaron_gh.sandfly.screenreader.web
 
 import android.graphics.Rect
 import android.view.View
+import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget
@@ -133,19 +134,38 @@ class BrowseBuffersTest {
   fun charactersAndWordsMoveThroughTheTextOfItemAfterItem() {
     BrowseTextCursor.reset()
     val headingItem = wrap(heading)
-    assertEquals("e", BrowseTextCursor.move(buffer, headingItem, byCharacter = true, forward = true)!!.text)
+    assertEquals("D", BrowseTextCursor.move(buffer, headingItem, byCharacter = true, forward = true)!!.text)
     BrowseTextCursor.reset()
-    val first = BrowseTextCursor.move(buffer, headingItem, byCharacter = false, forward = true)!!
+    // The first move forward in an item reads its first word.
+    val own = BrowseTextCursor.move(buffer, headingItem, byCharacter = false, forward = true)!!
+    assertEquals("Developers", own.text)
+    assertEquals(null, own.item)
     // "Developers" is the heading's only word: the next is the paragraph's first.
+    val first = BrowseTextCursor.move(buffer, headingItem, byCharacter = false, forward = true)!!
     assertEquals("Share", first.text)
     assertEquals(wrap(paragraph), first.item)
     val second = BrowseTextCursor.move(buffer, wrap(paragraph), byCharacter = false, forward = true)!!
     assertEquals("code", second.text)
     assertEquals(null, second.item)
-    BrowseTextCursor.reset()
-    val back = BrowseTextCursor.move(buffer, wrap(paragraph), byCharacter = true, forward = false)!!
-    assertEquals("s", back.text)
+    // A move back reads the word just read again, as in a text field.
+    val again = BrowseTextCursor.move(buffer, wrap(paragraph), byCharacter = false, forward = false)!!
+    assertEquals("code", again.text)
+    assertEquals(null, again.item)
+    assertEquals("Share", BrowseTextCursor.move(buffer, wrap(paragraph), byCharacter = false, forward = false)!!.text)
+    val back = BrowseTextCursor.move(buffer, wrap(paragraph), byCharacter = false, forward = false)!!
+    assertEquals("Developers", back.text)
     assertEquals(wrap(heading), back.item)
+    BrowseTextCursor.reset()
+    // The first move back in an item reads its last character or word.
+    val last = BrowseTextCursor.move(buffer, wrap(paragraph), byCharacter = true, forward = false)!!
+    assertEquals(".", last.text)
+    assertEquals(null, last.item)
+    BrowseTextCursor.reset()
+    assertEquals("developers", BrowseTextCursor.move(buffer, wrap(paragraph), byCharacter = false, forward = false)!!.text)
+    BrowseTextCursor.reset()
+    val previous = BrowseTextCursor.move(buffer, headingItem, byCharacter = true, forward = false)!!
+    assertEquals("s", previous.text)
+    assertEquals(null, previous.item)
   }
 
   @Test
@@ -178,6 +198,60 @@ class BrowseBuffersTest {
   }
 
   @Test
+  fun runsOnLinesOfTheirOwnAreItemsOfTheirOwn() {
+    // The lines of an email and a contact's name and status, in blocks of their own with no space
+    // between their texts.
+    val email =
+      block(
+        "genericContainer",
+        text("Thank you ", bounds = Rect(0, 300, 600, 340)),
+        text("very much", "strong", Rect(600, 300, 1000, 340)),
+        text("The problem is solved", bounds = Rect(0, 340, 1000, 380)),
+        linkTo("Reply", "https://example.com/reply"),
+      )
+    assertEquals(
+      listOf("Thank you very much", "The problem is solved", "Reply"),
+      pageOf(email).items.map { it.text },
+    )
+    val contact =
+      block(
+        "paragraph",
+        text("John Doe", bounds = Rect(0, 300, 500, 340)),
+        text("Available", bounds = Rect(0, 340, 500, 380)),
+      )
+    assertEquals(listOf("John Doe", "Available"), pageOf(contact).items.map { it.text })
+  }
+
+  @Test
+  fun runsOfOneLineAndTextThatWrapsStayOneItem() {
+    val sameLine =
+      block("paragraph", text("foo", bounds = Rect(0, 300, 100, 340)), text("bar", "strong", Rect(100, 300, 200, 340)))
+    assertEquals(listOf("foobar"), pageOf(sameLine).items.map { it.text })
+    // Bold words that wrap onto the next line, after a space.
+    val wrapped =
+      block(
+        "paragraph",
+        text("A long line of ", bounds = Rect(0, 300, 1000, 340)),
+        text("bold", "strong", Rect(0, 340, 100, 380)),
+        text(" text", bounds = Rect(100, 340, 300, 380)),
+      )
+    assertEquals(listOf("A long line of bold text"), pageOf(wrapped).items.map { it.text })
+    // Chinese wraps anywhere, with no space.
+    val chinese =
+      block("paragraph", text("中文文本", bounds = Rect(0, 300, 1000, 340)), text("粗体", "strong", Rect(0, 340, 100, 380)))
+    assertEquals(listOf("中文文本粗体"), pageOf(chinese).items.map { it.text })
+  }
+
+  @Test
+  fun aHeadingWithRunsOnLinesOfTheirOwnIsOneItemWithASpaceBetweenThem() {
+    val heading =
+      block("heading", text("Title", bounds = Rect(0, 300, 500, 340)), text("Subtitle", bounds = Rect(0, 340, 500, 380)))
+    val page = pageOf(heading)
+    assertEquals(listOf(wrap(heading)), page.items.map { it.node })
+    assertEquals("Title Subtitle", page.items[0].text)
+  }
+
+  @Test
   fun aBlockWithAHeadingIsNotOneLine() {
     val heading = text("Post 1", "heading")
     val body = text("Body", "paragraph")
@@ -190,6 +264,24 @@ class BrowseBuffersTest {
   fun bulletsAreNoStopsButNumbersAre() {
     val page = pageOf(text("•", "listMarker"), text("One"), text("3.", "listMarker"), text("Three"))
     assertEquals(listOf("One", "3.", "Three"), page.items.map { it.text })
+  }
+
+  @Test
+  fun emptyParagraphsInsideWhatThePageListensToClicksOnAreNoItems() {
+    // Gecko marks everything inside an element with a click listener clickable. A heading inside a
+    // paragraph leaves empty paragraphs around it.
+    fun clickable(node: AccessibilityNodeInfo) = node.apply { isClickable = true }
+    val unlabelledButton = clickable(node(Rect(0, 500, 100, 540), "button"))
+    val page =
+      pageOf(
+        clickable(block("paragraph", clickable(node(Rect(0, 300, 0, 300), "strong")))),
+        clickable(text("Free or paid:", "heading")),
+        clickable(node(Rect(0, 400, 1000, 400), "paragraph")),
+        clickable(text("Free")),
+        unlabelledButton,
+      )
+    assertEquals(listOf("Free or paid:", "Free", ""), page.items.map { it.text })
+    assertEquals(wrap(unlabelledButton), page.items.last().node)
   }
 
   @Test
@@ -337,6 +429,65 @@ class BrowseBuffersTest {
       }
     val page = pageOf(link)
     assertEquals(1, BrowseBuffers.listOf(page, NavigationTarget.TARGET_LINK).size)
+  }
+
+  @Test
+  fun aPlaceInAReadInPartIsNotAnEarlierCopyOfItsItem() {
+    BrowseBuffers.clear()
+    val root = wrap(node(Rect(0, 200, 1080, 2300), "rootWebArea"))
+    fun item(text: String): BrowseItem {
+      val button = wrap(node(Rect(0, 300, 500, 340), "button").apply { this.text = text })
+      return BrowseItem(button, Rect(), listOf(root), true, text)
+    }
+    fun read(vararg texts: String) = BrowseBuffer(root, texts.map(::item), complete = false)
+    val whole = BrowseBuffer(root, listOf("Menu", "Burger", "Fries", "Drinks", "Burger").map(::item))
+    BrowseBuffers.noteFocused(whole.items[4].node, whole, 4)
+
+    // The page drew its items again: a new read reaches the featured Burger first.
+    assertEquals(BrowseBuffers.PLACE_NOT_READ_YET, BrowseBuffers.placeIn(read("Menu", "Burger", "Fries"), false))
+    assertEquals(
+      BrowseBuffers.PLACE_NOT_READ_YET,
+      BrowseBuffers.placeIn(read("Menu", "Burger", "Fries", "Drinks"), false),
+    )
+    assertEquals(4, BrowseBuffers.placeIn(read("Menu", "Burger", "Fries", "Drinks", "Burger"), false))
+    // Read to its end, the page has only the earlier one.
+    assertEquals(1, BrowseBuffers.placeIn(read("Menu", "Burger", "Fries"), true))
+    // The page dropped an item before the place: found once no item to come can be nearer.
+    assertEquals(
+      BrowseBuffers.PLACE_NOT_READ_YET,
+      BrowseBuffers.placeIn(read("Burger", "Fries", "Drinks", "Burger"), false),
+    )
+    assertEquals(3, BrowseBuffers.placeIn(read("Burger", "Fries", "Drinks", "Burger", "Salad"), false))
+  }
+
+  @Test
+  fun afterThePageScrolls_aTouchGoesByTheBufferOnlyWhereItsItemIsStillThere() {
+    // The buffer keeps its own copy of the link's node, as a read from the page gives.
+    val bufferedLink = buffer.items[2].node.unwrap()
+    shadowOf(bufferedLink).setRefreshReturnValue(true)
+    assertTrue(BrowseBuffers.isPlaceCurrent(page.windowId, buffer, 300f, 625f))
+    BrowseBuffers.onAccessibilityEvent(
+      AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_SCROLLED).apply {
+        shadowOf(this).setWindowId(page.windowId)
+      }
+    )
+    // Not moved, as when only a part of the page scrolled.
+    assertTrue(BrowseBuffers.isPlaceCurrent(page.windowId, buffer, 300f, 625f))
+    // The page scrolled: the link is higher up, and the buffer has it where it was. (The read
+    // that the first scroll started may already have finished.)
+    link.setBoundsInScreen(Rect(100, 300, 500, 350))
+    bufferedLink.setBoundsInScreen(Rect(100, 300, 500, 350))
+    BrowseBuffers.onAccessibilityEvent(
+      AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_SCROLLED).apply {
+        shadowOf(this).setWindowId(page.windowId)
+      }
+    )
+    assertFalse(BrowseBuffers.isPlaceCurrent(page.windowId, buffer, 300f, 625f))
+    // Nothing there in the buffer is no place to go by either.
+    assertFalse(BrowseBuffers.isPlaceCurrent(page.windowId, buffer, 300f, 720f))
+    // Read again: the buffer has the link where it is.
+    val again = BrowseBuffers.build(wrap(page))
+    assertTrue(BrowseBuffers.isPlaceCurrent(page.windowId, again, 300f, 325f))
   }
 
   private companion object {

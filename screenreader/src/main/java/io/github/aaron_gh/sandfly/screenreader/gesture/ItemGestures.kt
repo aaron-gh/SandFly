@@ -45,11 +45,14 @@ object ItemGestures {
 
   private const val HELD_TOUCH_EXPLORES = "heldTouchExplores"
 
+  private const val TWO_FINGER_SWIPES = "twoFingerSwipes"
+
   /**
    * A rule: its [gestures] run their commands while [condition] is met. A rule without tests
    * applies nowhere. [swipeHoldOnLift] is whether its swipe and hold gestures run after the finger
    * lifts, and [heldTouchExplores] whether the rest of the touch explores after its gestures that
-   * run before lifting; null follows Default.
+   * run before lifting, and [twoFingerSwipes] whether SandFly handles two-finger swipes while its
+   * condition is met; null follows Default.
    */
   data class Rule(
     val id: String,
@@ -58,6 +61,7 @@ object ItemGestures {
     val gestures: Map<String, String> = emptyMap(),
     val swipeHoldOnLift: Boolean? = null,
     val heldTouchExplores: Boolean? = null,
+    val twoFingerSwipes: Boolean? = null,
   )
 
   /** What the prefilled condition of a rule for an item is made from. */
@@ -76,6 +80,10 @@ object ItemGestures {
   // The gestures that some rule assigns, so that other gestures check no condition.
   @Volatile private var used: Set<String> = emptySet()
 
+  // Whether any rule sets Handle two-finger swipes in SandFly, so that touches check no condition
+  // otherwise.
+  @Volatile private var anyTwoFingerSwipes = false
+
   // Checks a test of a condition, set while the screen reader runs.
   @Volatile private var check: ((Macros.Test) -> Boolean)? = null
 
@@ -90,6 +98,7 @@ object ItemGestures {
     val read = read(prefs)
     rules = read
     used = read.flatMapTo(HashSet()) { it.gestures.keys }
+    anyTwoFingerSwipes = read.any { it.twoFingerSwipes != null }
   }
 
   /**
@@ -115,19 +124,45 @@ object ItemGestures {
   @JvmStatic
   fun heldTouchExplores(gestureKey: String?): Boolean? = ruleFor(gestureKey)?.heldTouchExplores
 
+  /**
+   * Whether SandFly handles two-finger swipes on the focused item, as the first rule whose condition
+   * is met and that sets it has it, or null when no such rule does.
+   */
+  @JvmStatic
+  fun twoFingerSwipes(): Boolean? {
+    if (!anyTwoFingerSwipes) return null
+    val check = check ?: return null
+    return twoFingerSwipesFor(rules) { test -> safeCheck(check, test) }
+  }
+
+  /**
+   * The value of Handle two-finger swipes in SandFly in the first of [rules] that sets it and whose
+   * condition is met, checking each distinct test with [check] at most once, or null.
+   */
+  internal fun twoFingerSwipesFor(rules: List<Rule>, check: (Macros.Test) -> Boolean): Boolean? {
+    val results = HashMap<Macros.Test, Boolean>()
+    for (rule in rules) {
+      val value = rule.twoFingerSwipes ?: continue
+      if (rule.condition.clauses.isEmpty()) continue
+      if (rule.condition.isMet { test -> results.getOrPut(test) { check(test) } }) return value
+    }
+    return null
+  }
+
   /** The rule that gives the gesture of [gestureKey] its command on the focused item, or null. */
   private fun ruleFor(gestureKey: String?): Rule? {
     if (gestureKey == null || gestureKey !in used) return null
     val check = check ?: return null
-    return ruleFor(rules, gestureKey) { test ->
-      try {
-        check(test)
-      } catch (e: RuntimeException) {
-        // A window or item that went away; the rule doesn't apply.
-        false
-      }
-    }
+    return ruleFor(rules, gestureKey) { test -> safeCheck(check, test) }
   }
+
+  private fun safeCheck(check: (Macros.Test) -> Boolean, test: Macros.Test): Boolean =
+    try {
+      check(test)
+    } catch (e: RuntimeException) {
+      // A window or item that went away; the rule doesn't apply.
+      false
+    }
 
   /**
    * The command of [gestureKey] in the first of [rules] that assigns it and whose condition is met,
@@ -226,6 +261,7 @@ object ItemGestures {
             gestures.keys().asSequence().associateWith { gestures.getString(it) },
             if (item.has(SWIPE_HOLD_ON_LIFT)) item.optBoolean(SWIPE_HOLD_ON_LIFT) else null,
             if (item.has(HELD_TOUCH_EXPLORES)) item.optBoolean(HELD_TOUCH_EXPLORES) else null,
+            if (item.has(TWO_FINGER_SWIPES)) item.optBoolean(TWO_FINGER_SWIPES) else null,
           )
         }
         .distinctBy { it.id }
@@ -248,6 +284,7 @@ object ItemGestures {
           .put("gestures", gestures)
       rule.swipeHoldOnLift?.let { json.put(SWIPE_HOLD_ON_LIFT, it) }
       rule.heldTouchExplores?.let { json.put(HELD_TOUCH_EXPLORES, it) }
+      rule.twoFingerSwipes?.let { json.put(TWO_FINGER_SWIPES, it) }
       array.put(json)
     }
     return array.toString()

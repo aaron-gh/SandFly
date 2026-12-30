@@ -541,6 +541,8 @@ To undo an expansion, press Backspace straight after it. The abbreviation comes 
 
 With **Speak suggestion** on, the keyboard says the text of an abbreviation while you type it. **Auto-correct** leaves abbreviations as typed. Abbreviations aren't used in password, email address, web address and number fields, nor in fields marked for no suggestions.
 
+With **Braille** > **Braille keyboard** > **Expand abbreviations** on, the on-screen braille keyboard expands your abbreviations too, without the UEB contractions. See [](#braille-keyboard-abbreviations).
+
 #### Search emoji and choose symbols {#keyboards-emoji}
 
 **Search emoji** and **Choose a symbol** open a list in the text field being edited:
@@ -611,7 +613,7 @@ Without arrow keys, use the commands **Next word suggestion**, **Previous word s
 
 To type in more than one language with the SandFly keyboard, check two or more languages in **Typing** > **Physical keyboard** > **Keyboard languages**. The languages are those of the word lists.
 
-While the SandFly keyboard types in a text field, Ctrl + Space switches to the next of these languages, and Ctrl + Shift + Space to the previous one. SandFly says the name of the language, such as "Español". The language becomes the **Word list language**, so auto-correct and word suggestions use its words, and so does the spell checker while **Spell checker language** is **Word list language**.
+While the SandFly keyboard types in a text field, Ctrl + Space switches to the next of these languages, and Ctrl + Shift + Space to the previous one. SandFly says the name of the language, such as "Español". The language becomes the **Word list language**, so auto-correct and word suggestions use its words, and so does the spell checker while **Spell checker language** is **Word list language**. Keyboard echo of the characters and words that you type and delete is read in the voice of the language, when the language is in **Speech** > **Voices by language** and **Switch language automatically** is on. See [](#speech-voices-by-language).
 
 On Android 14 and later, the SandFly keyboard has one entry for each of these languages in the keyboard switcher of Android, and the physical keyboard layout changes with the language. A **Word list language** that isn't checked changes to the first language checked. For a keyboard without a layout of its own, Android chooses the layout of the language, such as Spanish for Español. To choose another, open **Typing** > **Physical keyboard** > **Android physical keyboard settings**, select the keyboard, and choose a layout for each language of the SandFly keyboard. Choosing a language of the SandFly keyboard in the keyboard switcher of Android changes the language too. On earlier versions of Android, the layout set in Android settings stays the same for every language.
 

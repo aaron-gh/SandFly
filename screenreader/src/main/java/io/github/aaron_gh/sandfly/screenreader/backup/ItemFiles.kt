@@ -134,6 +134,9 @@ object ItemFiles {
     /** The file is of a later version of the format. */
     data object Newer : Result()
 
+    /** The file is not UTF-8 text. */
+    data object NotUtf8 : Result()
+
     /**
      * How many items of each kind were added or replaced, how many gestures of the Gestures screen
      * were changed, and what was left out.
@@ -188,6 +191,9 @@ object ItemFiles {
   /** The field of a gesture profile or an app for Explore after gestures that run before lifting. */
   private const val HELD_TOUCH_EXPLORES = "heldTouchExplores"
 
+  /** The field of a gesture profile or an app for Handle two-finger swipes in SandFly. */
+  private const val TWO_FINGER_SWIPES = "twoFingerSwipes"
+
   /** The boolean [field] of [item], or null when it is missing or null. */
   private fun optionalBoolean(item: JSONObject, field: String): Boolean? =
     if (item.has(field) && !item.isNull(field)) item.optBoolean(field) else null
@@ -201,6 +207,7 @@ object ItemFiles {
       profile.swipesBeforeLift?.let { item.put("swipesBeforeLift", it) }
       profile.swipeHoldOnLift?.let { item.put(SWIPE_HOLD_ON_LIFT, it) }
       profile.heldTouchExplores?.let { item.put(HELD_TOUCH_EXPLORES, it) }
+      profile.twoFingerSwipes?.let { item.put(TWO_FINGER_SWIPES, it) }
       item.put("gestures", JSONObject(profile.gestures.toSortedMap()))
       array.put(item)
     }
@@ -269,6 +276,7 @@ object ItemFiles {
           .put("keys", keys)
       app.swipeHoldOnLift?.let { item.put(SWIPE_HOLD_ON_LIFT, it) }
       app.heldTouchExplores?.let { item.put(HELD_TOUCH_EXPLORES, it) }
+      app.twoFingerSwipes?.let { item.put(TWO_FINGER_SWIPES, it) }
       array.put(item)
     }
     val values = apps.values.flatMap { it.gestures.values + it.keys.values }
@@ -304,18 +312,15 @@ object ItemFiles {
     return withMacros(context, newFile().put(Kind.KEYMAPS.key, JSONArray().put(item)), values)
   }
 
-  /** Returns a file of the dictionary [kind]. */
-  fun exportDictionary(context: Context, kind: Kind): String {
-    val prefs = prefs(context)
-    val entries =
-      when (kind) {
-        Kind.SPEECH_DICTIONARY -> SpeechDictionary.read(prefs)
-        Kind.SYMBOL_DICTIONARY -> SymbolDictionary.read(prefs)
-        Kind.BRAILLE_DICTIONARY -> BrailleDictionary.read(prefs)
-        else -> throw IllegalArgumentException("Not a dictionary: $kind")
-      }
+  /**
+   * Returns a file of the dictionary [kind], or with [app], of its entries for that app only, empty
+   * for the entries for all apps.
+   */
+  @JvmOverloads
+  fun exportDictionary(context: Context, kind: Kind, app: String? = null): String {
     val array = JSONArray()
-    for (entry in entries) {
+    for (entry in dictionary(prefs(context), kind)) {
+      if (app != null && entry.app != app) continue
       val item = JSONObject().put("find", entry.replacement.find).put("replace", entry.replacement.replace)
       if (kind != Kind.SYMBOL_DICTIONARY) {
         item.put("regex", entry.replacement.regex).put("wholeWord", entry.replacement.wholeWord)
@@ -326,6 +331,14 @@ object ItemFiles {
     }
     return newFile().put(kind.key, array).toString(2)
   }
+
+  private fun dictionary(prefs: SharedPreferences, kind: Kind): List<DictionaryEntry> =
+    when (kind) {
+      Kind.SPEECH_DICTIONARY -> SpeechDictionary.read(prefs)
+      Kind.SYMBOL_DICTIONARY -> SymbolDictionary.read(prefs)
+      Kind.BRAILLE_DICTIONARY -> BrailleDictionary.read(prefs)
+      else -> throw IllegalArgumentException("Not a dictionary: $kind")
+    }
 
   /** Returns a file of the custom braille characters. */
   fun exportBrailleCharacters(context: Context): String {
@@ -366,6 +379,7 @@ object ItemFiles {
           .put("reading", triggers.reading)
           .put("editing", triggers.editing)
           .put("selection", triggers.selection)
+          .put("brailleCommands", triggers.brailleCommands)
           .put("keyboards", JSONArray(triggers.keyboards.sorted()))
           .put("settings", values)
       )
@@ -464,26 +478,69 @@ object ItemFiles {
    * after the last "}", such as the code fence around a file an AI chat wrote, is ignored. With
    * [intoGestureLayout], the gestures of the file's first gesture profile are given to the Gestures
    * screen, in the gesture layout and set in use, instead of being added as a profile; gestures the
-   * profile leaves out keep their commands.
+   * profile leaves out keep their commands. With [keepDictionaryEntries], dictionary entries of the
+   * file for a text that already has an entry in the same app and engine are left out, instead of
+   * replacing it.
    */
   @WorkerThread
   @JvmOverloads
-  fun import(context: Context, text: String, intoGestureLayout: Boolean = false): Result {
-    val start = text.indexOf('{')
-    val end = text.lastIndexOf('}')
-    if (start < 0 || end <= start) return Result.NotRead
-    val root =
-      try {
-        JSONObject(text.substring(start, end + 1))
-      } catch (e: JSONException) {
-        return Result.NotRead
-      }
+  fun import(
+    context: Context,
+    text: String,
+    intoGestureLayout: Boolean = false,
+    keepDictionaryEntries: Boolean = false,
+  ): Result {
+    val root = rootOf(text) ?: return Result.NotRead
     val format = root.optString("format")
     if (format == SETTINGS_FORMAT || root.has("stores")) return Result.SettingsFile
     if (format.isNotEmpty() && format != FORMAT) return Result.NotRead
     if (Kind.entries.none { root.has(it.key) }) return Result.NotRead
     if (root.optInt("version", VERSION) > VERSION) return Result.Newer
-    return Importer(context, root, intoGestureLayout).run()
+    return Importer(context, root, intoGestureLayout, keepDictionaryEntries).run()
+  }
+
+  /**
+   * The object of an items file in [text], without text before the first "{" and after the last
+   * "}", or null if there is none.
+   */
+  private fun rootOf(text: String): JSONObject? {
+    val start = text.indexOf('{')
+    val end = text.lastIndexOf('}')
+    if (start < 0 || end <= start) return null
+    return try {
+      JSONObject(text.substring(start, end + 1))
+    } catch (e: JSONException) {
+      null
+    }
+  }
+
+  /**
+   * How many dictionary entries of the file in [text] are for a text that already has an entry in
+   * the same dictionary, app and engine, with another replacement or other options.
+   */
+  @WorkerThread
+  fun dictionaryConflicts(context: Context, text: String): Int {
+    val root = rootOf(text) ?: return 0
+    val prefs = prefs(context)
+    var conflicts = 0
+    for (kind in listOf(Kind.SPEECH_DICTIONARY, Kind.SYMBOL_DICTIONARY, Kind.BRAILLE_DICTIONARY)) {
+      val array = root.optJSONArray(kind.key) ?: continue
+      val symbols = kind == Kind.SYMBOL_DICTIONARY
+      val existing =
+        dictionary(prefs, kind).associateBy { Triple(it.replacement.find, it.app, it.engine) }
+      for (index in 0 until minOf(array.length(), MAX_ITEMS)) {
+        val item = array.optJSONObject(index) ?: continue
+        val engine = if (kind == Kind.SPEECH_DICTIONARY) item.optString("engine").trim() else ""
+        val old = existing[Triple(item.optString("find"), item.optString("app").trim(), engine)] ?: continue
+        val changed =
+          old.replacement.replace != item.optString("replace") ||
+            (!symbols &&
+              (old.replacement.regex != item.optBoolean("regex", false) ||
+                old.replacement.wholeWord != item.optBoolean("wholeWord", item.optBoolean("word", true))))
+        if (changed) conflicts++
+      }
+    }
+    return conflicts
   }
 
   /**
@@ -491,15 +548,7 @@ object ItemFiles {
    * would replace, as [import] matches them: by name, and apps by package.
    */
   fun replaced(context: Context, text: String): List<String> {
-    val start = text.indexOf('{')
-    val end = text.lastIndexOf('}')
-    if (start < 0 || end <= start) return emptyList()
-    val root =
-      try {
-        JSONObject(text.substring(start, end + 1))
-      } catch (e: JSONException) {
-        return emptyList()
-      }
+    val root = rootOf(text) ?: return emptyList()
     fun listed(kind: Kind, field: String = "name"): List<String> {
       val array = root.optJSONArray(kind.key) ?: return emptyList()
       return (0 until minOf(array.length(), MAX_ITEMS)).mapNotNull { array.optJSONObject(it)?.optString(field)?.trim()?.take(MAX_NAME) }
@@ -559,6 +608,7 @@ object ItemFiles {
     private val context: Context,
     private val root: JSONObject,
     private val intoGestureLayout: Boolean,
+    private val keepDictionaryEntries: Boolean,
   ) {
     private val prefs = prefs(context)
     private val counts = LinkedHashMap<Kind, Int>()
@@ -812,6 +862,7 @@ object ItemFiles {
             swipes,
             optionalBoolean(item, SWIPE_HOLD_ON_LIFT),
             optionalBoolean(item, HELD_TOUCH_EXPLORES),
+            optionalBoolean(item, TWO_FINGER_SWIPES),
           )
         val index = all.indexOfFirst { it.id == id }
         if (index >= 0) all[index] = profile else all += profile
@@ -927,6 +978,7 @@ object ItemFiles {
             keys,
             optionalBoolean(item, SWIPE_HOLD_ON_LIFT),
             optionalBoolean(item, HELD_TOUCH_EXPLORES),
+            optionalBoolean(item, TWO_FINGER_SWIPES),
           )
         count++
       }
@@ -962,12 +1014,7 @@ object ItemFiles {
       val items = items(kind)
       if (items.isEmpty()) return
       val symbols = kind == Kind.SYMBOL_DICTIONARY
-      val all =
-        when (kind) {
-          Kind.SPEECH_DICTIONARY -> SpeechDictionary.read(prefs)
-          Kind.SYMBOL_DICTIONARY -> SymbolDictionary.read(prefs)
-          else -> BrailleDictionary.read(prefs)
-        }.toMutableList()
+      val all = dictionary(prefs, kind).toMutableList()
       val max = if (symbols) SymbolDictionary.MAX_ENTRIES else MAX_DICTIONARY_ENTRIES
       val title = context.getString(kind.title)
       var count = 0
@@ -1004,6 +1051,7 @@ object ItemFiles {
         val entry = DictionaryEntry(replacement, app, itemName(item, "appName").ifEmpty { app }, engine)
         val index = all.indexOfFirst { it.replacement.find == find && it.app == app && it.engine == engine }
         if (index >= 0) {
+          if (keepDictionaryEntries) continue
           all[index] = entry
         } else if (all.size < max) {
           all += entry
@@ -1089,6 +1137,7 @@ object ItemFiles {
             item.optBoolean("editing", false),
             keyboards,
             item.optBoolean("selection", false),
+            item.optBoolean("brailleCommands", false),
           )
         if (SettingsProfiles.importProfile(context, name, triggers, settings)) {
           count++
@@ -1113,6 +1162,7 @@ object ItemFiles {
       Result.NotRead -> context.getString(R.string.item_file_not_read)
       Result.SettingsFile -> context.getString(R.string.item_file_settings_file)
       Result.Newer -> context.getString(R.string.item_file_newer)
+      Result.NotUtf8 -> context.getString(R.string.item_file_not_utf8)
       is Result.Imported -> {
         val parts =
           (if (result.gestures > 0) {

@@ -29,6 +29,7 @@ import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline.InterpretationReceiver;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.SoundOrSpeech;
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.broadcast.SameThreadBroadcastReceiver;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -70,6 +71,7 @@ public class BatteryMonitor extends SameThreadBroadcastReceiver {
     intentFilter.addAction(Intent.ACTION_BATTERY_CHANGED);
     intentFilter.addAction(Intent.ACTION_POWER_DISCONNECTED);
     intentFilter.addAction(Intent.ACTION_POWER_CONNECTED);
+    intentFilter.addAction(Intent.ACTION_BATTERY_LOW);
     intentFilter.addAction(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED);
     return intentFilter;
   }
@@ -108,6 +110,8 @@ public class BatteryMonitor extends SameThreadBroadcastReceiver {
                 /* connected= */ powerConnected, batteryLevel, /* powerSaveMode= */ powerSaveMode));
       }
       case PowerManager.ACTION_POWER_SAVE_MODE_CHANGED -> powerSaveMode = getPowerSaveModeState();
+      // Android sends it once, when the level falls to the low battery warning.
+      case Intent.ACTION_BATTERY_LOW -> EventSounds.playSound(R.raw.battery_low);
       default -> {
         // Do nothing.
       }

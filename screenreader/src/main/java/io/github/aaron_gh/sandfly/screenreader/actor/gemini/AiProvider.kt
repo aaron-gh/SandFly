@@ -115,12 +115,14 @@ enum class AiProvider(
   val modelPref: String
     get() = "pref_ai_${id}_model"
 
-  fun apiKey(prefs: SharedPreferences): String =
+  fun apiKeys(prefs: SharedPreferences): List<String> =
     when (this) {
-      GEMINI -> GeminiApiKey.userKey(prefs)
-      NONE -> ""
-      else -> GeminiApiKey.clean(prefs.getString(keyPref, null))
+      GEMINI -> GeminiApiKey.userKeys(prefs)
+      NONE -> emptyList()
+      else -> GeminiApiKey.parseKeys(prefs.getString(keyPref, null))
     }
+
+  fun apiKey(prefs: SharedPreferences): String = apiKeys(prefs).firstOrNull().orEmpty()
 
   fun model(prefs: SharedPreferences): String =
     when (this) {
@@ -137,8 +139,15 @@ enum class AiProvider(
   fun addressOf(prefs: SharedPreferences): String =
     if (this == OTHER) prefs.getString(PREF_OTHER_ADDRESS, null)?.trim().orEmpty() else address
 
-  fun setApiKey(prefs: SharedPreferences, key: String) {
-    if (this == GEMINI) GeminiApiKey.setUserKey(prefs, key) else prefs.putOrRemove(keyPref, GeminiApiKey.clean(key))
+  fun setApiKey(prefs: SharedPreferences, key: String) = setApiKeys(prefs, listOf(key))
+
+  fun setApiKeys(prefs: SharedPreferences, keys: List<String>) {
+    if (this == GEMINI) {
+      GeminiApiKey.setUserKeys(prefs, keys)
+    } else {
+      prefs.putOrRemove(keyPref, GeminiApiKey.joinKeys(keys))
+      ApiKeyPool.clearScope(id)
+    }
   }
 
   fun setModel(prefs: SharedPreferences, model: String) {

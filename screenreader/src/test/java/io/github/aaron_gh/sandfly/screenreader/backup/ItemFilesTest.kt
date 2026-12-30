@@ -156,6 +156,23 @@ class ItemFilesTest {
   }
 
   @Test
+  fun profilesAndAppsKeepHandleTwoFingerSwipesInSandFly() {
+    imported(
+      """{"gestureProfiles":[{"name":"Reading","twoFingerSwipes":true,"gestures":{}}],
+         "apps":[{"package":"org.telegram.messenger","name":"Telegram","twoFingerSwipes":false,"gestures":{}}]}"""
+    )
+    val profileFile = ItemFiles.exportGestureProfiles(context)
+    val appFile = ItemFiles.exportApps(context)
+    prefs.edit().clear().commit()
+    imported(profileFile)
+    imported(appFile)
+    assertEquals(true, GestureProfiles.read(prefs).single().twoFingerSwipes)
+    val app = AppGestures.read(prefs).getValue("org.telegram.messenger")
+    assertEquals(false, app.twoFingerSwipes)
+    assertEquals(null, app.heldTouchExplores)
+  }
+
+  @Test
   fun importsAppsWithKeys() {
     val result =
       imported(
@@ -261,6 +278,48 @@ class ItemFilesTest {
   }
 
   @Test
+  fun theDictionaryOfOneAppExportsAlone() {
+    SpeechDictionary.write(
+      prefs,
+      SpeechDictionary.fromJson(
+        """[{"find":"ok","replace":"okay"},{"find":"ok","replace":"fine","app":"org.telegram.messenger","appName":"Telegram"},
+            {"find":"مرحبا","replace":"أهلاً"}]"""
+      ),
+    )
+    fun exported(app: String) =
+      JSONObject(ItemFiles.exportDictionary(context, ItemFiles.Kind.SPEECH_DICTIONARY, app)).getJSONArray("speechDictionary")
+
+    val telegram = exported("org.telegram.messenger")
+    assertEquals(1, telegram.length())
+    assertEquals("fine", telegram.getJSONObject(0).getString("replace"))
+    val allApps = exported("")
+    assertEquals(2, allApps.length())
+    assertEquals("أهلاً", allApps.getJSONObject(1).getString("replace"))
+  }
+
+  @Test
+  fun dictionaryEntriesWithAnotherReplacementAreConflictsAndCanBeKept() {
+    SpeechDictionary.write(
+      prefs,
+      SpeechDictionary.fromJson("""[{"find":"btw","replace":"by the way"},{"find":"afk","replace":"away"}]"""),
+    )
+    val file =
+      """{"speechDictionary":[{"find":"btw","replace":"BTW"},{"find":"afk","replace":"away"},
+          {"find":"brb","replace":"be right back"}],
+         "brailleDictionary":[{"find":"btw","replace":"b"}]}"""
+
+    // The same entry again isn't a conflict, and the braille dictionary has no btw yet.
+    assertEquals(1, ItemFiles.dictionaryConflicts(context, file))
+    val result = ItemFiles.import(context, file, keepDictionaryEntries = true) as ItemFiles.Result.Imported
+    assertEquals(1, result.counts[ItemFiles.Kind.SPEECH_DICTIONARY])
+    assertEquals(
+      listOf("by the way", "away", "be right back"),
+      SpeechDictionary.read(prefs).map { it.replacement.replace },
+    )
+    assertEquals(0, ItemFiles.dictionaryConflicts(context, "not json"))
+  }
+
+  @Test
   fun brailleCharactersReplaceTheSameTextInTheSameTableAndExport() {
     val braillePrefs = CustomBrailleCharacters.prefs(context)
     CustomBrailleCharacters.write(
@@ -342,6 +401,19 @@ class ItemFilesTest {
     val byName = (0 until exported.length()).map { exported.getJSONObject(it) }.associateBy { it.getString("name") }
     assertTrue(byName.getValue("Selecting").getBoolean("selection"))
     assertFalse(byName.getValue("Older").getBoolean("selection"))
+  }
+
+  @Test
+  fun settingsProfileBrailleCommandsAreImportedAndExported() {
+    imported("""{"settingsProfiles":[{"name":"Braille","brailleCommands":true,"settings":{}},
+          {"name":"Older","settings":{}}]}""")
+    val profiles = SettingsProfiles.ready(context).profiles().associateBy { it.name }
+    assertTrue(profiles.getValue("Braille").triggers.brailleCommands)
+    assertFalse(profiles.getValue("Older").triggers.brailleCommands)
+    val exported = JSONObject(ItemFiles.exportSettingsProfiles(context)).getJSONArray("settingsProfiles")
+    val byName = (0 until exported.length()).map { exported.getJSONObject(it) }.associateBy { it.getString("name") }
+    assertTrue(byName.getValue("Braille").getBoolean("brailleCommands"))
+    assertFalse(byName.getValue("Older").getBoolean("brailleCommands"))
   }
 
   @Test

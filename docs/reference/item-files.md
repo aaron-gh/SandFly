@@ -2,6 +2,8 @@
 
 An item file holds SandFly items: macros, gesture profiles, keymaps, gestures and keyboard shortcuts in apps, settings profiles, dictionary entries, custom braille characters and custom voice commands. Item files can be exported, shared, edited, written by hand or written by an AI chat, and imported on any phone with SandFly.
 
+An item file is UTF-8 text; a file in another encoding is not imported.
+
 An item file is not a settings file. Back up and restore > Export settings writes every setting; an item file holds only the items in it.
 
 ## Export and import
@@ -23,7 +25,7 @@ Each screen of items has Export to file and Import from file. Export to file on 
 | Custom braille characters | Settings > Braille > Braille keyboard > Custom braille characters |
 | Custom voice commands | Settings > Voice commands |
 
-Import from file on any of these screens imports everything in the file. An imported item replaces the item of the same kind with the same name, ignoring case; other items stay. Dictionary entries replace entries with the same text to find in the same app. Custom braille characters replace those with the same text in the same braille table. Custom voice commands replace those with the same phrase.
+Import from file on any of these screens imports everything in the file. An imported item replaces the item of the same kind with the same name, ignoring case; other items stay. Dictionary entries replace entries with the same text to find in the same app and text-to-speech engine; when such an entry has another replacement, SandFly asks first whether to replace it or keep it. Custom braille characters replace those with the same text in the same braille table. Custom voice commands replace those with the same phrase.
 
 After an import, SandFly lists what it left out: unknown commands, gestures, keys and settings, entries without a name, and regular expressions it refuses.
 
@@ -180,7 +182,7 @@ A value name is 1 to 64 letters, digits, dots, dashes or underscores. In the tex
 }
 ```
 
-A gesture left out of `gestures` runs what it runs without the profile. `swipesBeforeLift` is optional: Recognize swipes before lifting in this profile. `swipeHoldOnLift` and `heldTouchExplores` are optional too: Run swipe and hold after lifting and Explore after gestures that run before lifting in this profile. A gesture set to `"DEFAULT"` or `""` is left out. The name Default is taken.
+A gesture left out of `gestures` runs what it runs without the profile. `swipesBeforeLift` is optional: Recognize swipes before lifting in this profile. `swipeHoldOnLift`, `heldTouchExplores` and `twoFingerSwipes` are optional too: Run swipe and hold after lifting, Explore after gestures that run before lifting and Handle two-finger swipes in SandFly in this profile. A gesture set to `"DEFAULT"` or `""` is left out. The name Default is taken.
 
 Export to file on the Gestures screen writes the gesture layout in use as one gesture profile, named after the layout, with every gesture. Import from file on the Gestures screen gives the gestures of the file's first gesture profile to the gesture layout in use, instead of adding a profile; gestures left out keep their commands, and `swipesBeforeLift` and the other profiles are not read.
 
@@ -227,7 +229,7 @@ An imported keymap is a custom keymap; choose it in Settings > Keyboard shortcut
 }
 ```
 
-Each item is one app, by its package name, and replaces what that app had. In `keys`, keys without `SandFly` work without the SandFly key. `swipeHoldOnLift` and `heldTouchExplores` are optional, as in gesture profiles, for that app.
+Each item is one app, by its package name, and replaces what that app had. In `keys`, keys without `SandFly` work without the SandFly key. `swipeHoldOnLift`, `heldTouchExplores` and `twoFingerSwipes` are optional, as in gesture profiles, for that app.
 
 ## Settings profiles
 
@@ -239,6 +241,7 @@ Each item is one app, by its package name, and replaces what that app had. In `k
   "reading": true,
   "editing": false,
   "selection": false,
+  "brailleCommands": false,
   "keyboards": ["com.example.keyboard/.KeyboardService"],
   "settings": {
     "pref_vibration": false,
@@ -247,7 +250,7 @@ Each item is one app, by its package name, and replaces what that app had. In `k
 }
 ```
 
-`apps`, `web`, `reading`, `editing`, `selection` and `keyboards` are when the profile is used without being chosen: in those apps, in web content, during continuous reading, while text is edited, while selection mode is on and while one of those keyboards is shown. Keyboards are input method IDs, as the list of keyboards of this phone shows them.
+`apps`, `web`, `reading`, `editing`, `selection`, `brailleCommands` and `keyboards` are when the profile is used without being chosen: in those apps, in web content, during continuous reading, while text is edited, while selection mode is on, while braille commands are shown and while one of those keyboards is shown. Keyboards are input method IDs, as the list of keyboards of this phone shows them.
 
 `settings` holds each setting the profile sets, by its key, with a value of the type the file format reference shows for it now: `true` or `false`, a number, text in quotes, or a list of texts. A setting saved as text, such as a choice in a list, takes text: `"1.5"`, not `1.5`. `null` sets a setting back to its default while the profile is used. Settings of the braille keyboard and braille display have their file before the key, as the reference shows them: `"braille_keyboard/key"`.
 

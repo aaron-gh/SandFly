@@ -512,6 +512,9 @@ class ScriptManager(
 
   fun appInfo(): JSONObject = activation.appInfo
 
+  /** The package of the app in front now. */
+  fun frontPackage(): String? = activation.frontPackage()
+
   val isClosed: Boolean
     get() = closed
 

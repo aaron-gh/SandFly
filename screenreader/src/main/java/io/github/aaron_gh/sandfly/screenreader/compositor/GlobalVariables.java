@@ -232,6 +232,7 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
   @DescriptionOrder private int descriptionOrder = DESC_ORDER_ROLE_NAME_STATE_POSITION;
   @DescriptionPosition private int descriptionPosition = DESCRIPTION_AFTER_NAME;
   private boolean speakElementIds = false;
+  private boolean dialpadDigitsOnly = false;
   private boolean countRepeatedSymbols = false;
   private boolean speakWindowNamesOnFocusMove = true;
   private boolean textChangeRateUnlimited = false;
@@ -958,6 +959,16 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
   /** Sets if TalkBack speaks element IDs. */
   public void setSpeakElementIds(boolean value) {
     speakElementIds = value;
+  }
+
+  /** Returns whether dialpad keys are read as their digit, without their letters. */
+  public boolean getDialpadDigitsOnly() {
+    return dialpadDigitsOnly;
+  }
+
+  /** Sets whether dialpad keys are read as their digit, without their letters. */
+  public void setDialpadDigitsOnly(boolean value) {
+    dialpadDigitsOnly = value;
   }
 
   /** Returns if TalkBack speech counts repeated symbols. */

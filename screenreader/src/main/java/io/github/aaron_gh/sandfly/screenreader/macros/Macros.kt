@@ -1050,6 +1050,34 @@ object Macros {
     }
   }
 
+  /**
+   * Returns [macros] with the macro at [index] of a list of them, [listed] (their IDs in the order
+   * the list shows them), moved by [offset] in that list: right before the macro it moves above, or
+   * right after the one it moves below. The other macros keep their order. Null when it can't move.
+   */
+  internal fun movedIn(macros: List<Macro>, listed: List<String>, index: Int, offset: Int): List<Macro>? {
+    val target = index + offset
+    if (offset == 0 || index !in listed.indices || target !in listed.indices) return null
+    val result = macros.toMutableList()
+    val from = result.indexOfFirst { it.id == listed[index] }
+    if (from < 0) return null
+    val macro = result.removeAt(from)
+    val anchor = result.indexOfFirst { it.id == listed[target] }
+    if (anchor < 0) return null
+    result.add(if (offset < 0) anchor else anchor + 1, macro)
+    return result
+  }
+
+  /**
+   * Moves the macro at [index] of the list [listed] by [offset], as [movedIn] does, and keeps the
+   * order. Returns false when it can't move.
+   */
+  fun move(prefs: SharedPreferences, listed: List<String>, index: Int, offset: Int): Boolean {
+    val moved = movedIn(read(prefs), listed, index, offset) ?: return false
+    write(prefs, moved)
+    return true
+  }
+
   /** Returns [steps] with the step at [index] moved by [offset], or null when it can't move. */
   @JvmStatic
   fun moved(steps: List<Step>, index: Int, offset: Int): List<Step>? {

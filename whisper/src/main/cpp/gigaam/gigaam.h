@@ -1,8 +1,9 @@
-// GigaAM v3 speech recognition (Russian) on ggml, for Dictate.
+// GigaAM v3 and v4 speech recognition on ggml, for Dictate.
 //
 // Adapted from src/gigaam.h and src/gigaam.cpp of CrispASR
-// (https://github.com/CrispStrobe/CrispASR, commit f5f0e210), MIT License, in LICENSE beside this
-// file. Reads the GGUF files of https://huggingface.co/cstr/gigaam-v3-GGUF: a rotary Conformer
+// (https://github.com/CrispStrobe/CrispASR, commits f5f0e210 and fe9de1e0), MIT License, in
+// LICENSE beside this file. Reads the GGUF files of https://huggingface.co/cstr/gigaam-v3-GGUF
+// and https://huggingface.co/cstr/gigaam-v4-GGUF: a rotary Conformer (v3) or Zapformer (v4)
 // encoder with a CTC or RNN-T head, and a character or SentencePiece vocabulary.
 
 #pragma once

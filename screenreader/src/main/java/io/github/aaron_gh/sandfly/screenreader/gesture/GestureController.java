@@ -163,6 +163,7 @@ import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryMonitor;
 import io.github.aaron_gh.sandfly.screenreader.monitor.BluetoothBattery;
 import io.github.aaron_gh.sandfly.screenreader.monitor.VolumeMonitor;
 import io.github.aaron_gh.sandfly.screenreader.monitor.VolumeMonitor.VolumeChangedListener;
+import io.github.aaron_gh.sandfly.screenreader.monitor.VolumeNames;
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader;
 import io.github.aaron_gh.sandfly.screenreader.notifications.SpokenSchedules;
 import io.github.aaron_gh.sandfly.screenreader.quicksettings.TileCommands;
@@ -197,6 +198,7 @@ import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommands;
 import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingAppLauncher;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.KeyboardAppSearch;
 import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingCommand;
+import io.github.aaron_gh.sandfly.screenreader.nvdaremote.GestureKeys;
 import io.github.aaron_gh.sandfly.screenreader.nvdaremote.NvdaRemote;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.ProHooks;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi;
@@ -681,6 +683,7 @@ public class GestureController {
     R.string.shortcut_value_delete_to_start_of_document,
     R.string.shortcut_value_delete_to_end_of_document,
     R.string.shortcut_value_character_count,
+    R.string.shortcut_value_character_count_of_focused_item,
     R.string.shortcut_value_read_text_field,
     R.string.shortcut_value_split_typing,
     // Dictation types through the braille keyboard while it is shown.
@@ -894,15 +897,20 @@ public class GestureController {
       AccessibilityShortcutActions.run(
           service,
           action,
-          ran -> {
-            if (!ran) {
-              if (AccessibilityShortcutActions.needsShizuku(service, action)) {
-                pipeline.returnFeedback(
-                    EVENT_ID_UNTRACKED,
-                    Feedback.requestedSpeech(
+          outcome -> {
+            if (outcome != AccessibilityShortcutActions.Result.RAN) {
+              @Nullable String why =
+                  switch (outcome) {
+                    case NEEDS_SHIZUKU ->
                         service.getString(
                             R.string.accessibility_shortcut_needs_shizuku,
-                            AccessibilityShortcutActions.label(service, action))));
+                            AccessibilityShortcutActions.label(service, action));
+                    case SHIZUKU_SERVICE_NOT_STARTED ->
+                        service.getString(R.string.shizuku_service_not_started);
+                    default -> null;
+                  };
+              if (why != null) {
+                pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.requestedSpeech(why));
               }
               pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.complete));
             }
@@ -1342,7 +1350,9 @@ public class GestureController {
           service,
           () ->
               pipeline.returnFeedback(
-                  EVENT_ID_UNTRACKED, Feedback.vibration(R.array.view_clicked_pattern)));
+                  EVENT_ID_UNTRACKED,
+                  Feedback.sound(R.raw.quick_tasks_ended)
+                      .vibration(R.array.view_clicked_pattern)));
       speak(service.getString(R.string.shortcut_quick_tasks));
     } else if (action.equals(service.getString(R.string.shortcut_value_toggle_blackberry_mode))) {
       // Turning it off is at once; turning it on asks first, as its gestures are unfamiliar to
@@ -1677,6 +1687,18 @@ public class GestureController {
       } else {
         speak(CharacterCount.describe(service, node));
       }
+    } else if (action.equals(
+        service.getString(R.string.shortcut_value_character_count_of_focused_item))) {
+      AccessibilityNodeInfoCompat node =
+          accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ true);
+      if (node == null) {
+        speak(service.getString(R.string.continuous_copy_no_focus));
+        result = false;
+      } else {
+        // On a key of the keyboard, the text field that it types into.
+        AccessibilityNodeInfoCompat field = accessibilityFocusMonitor.getNodeForEditingActions(node);
+        speak(CharacterCount.describeItem(service, field != null ? field : node));
+      }
     } else if (action.equals(service.getString(R.string.shortcut_value_translate_text_field))) {
       AccessibilityNodeInfoCompat field = dictationTarget();
       if (!AccessibilityNodeInfoUtils.isEditField(field)) {
@@ -1863,6 +1885,12 @@ public class GestureController {
               /* wholeScreen= */ action.equals(
                   service.getString(R.string.shortcut_value_share_screenshot)),
               message -> pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.speech(message)));
+    } else if (action.equals(service.getString(R.string.shortcut_value_save_focused_image))) {
+      result =
+          ImageSharer.saveToPictures(
+              service,
+              accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false),
+              message -> pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.speech(message)));
     } else if (action.equals(service.getString(R.string.shortcut_value_ask_about_screen))
         || action.equals(service.getString(R.string.shortcut_value_ask_about_image))) {
       result =
@@ -2022,8 +2050,14 @@ public class GestureController {
               pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.requestedSpeech(message)));
     } else if (action.equals(service.getString(R.string.shortcut_value_nvda_remote_connect))) {
       NvdaRemote.toggleConnection();
+    } else if (action.equals(
+        service.getString(R.string.shortcut_value_nvda_remote_connect_link))) {
+      NvdaRemote.connectWithLink();
     } else if (action.equals(service.getString(R.string.shortcut_value_nvda_remote_switch))) {
       NvdaRemote.switchInput();
+    } else if (action.equals(
+        service.getString(R.string.shortcut_value_nvda_remote_gesture_keys))) {
+      NvdaRemote.toggleGestureKeys();
     } else if (action.equals(service.getString(R.string.shortcut_value_toggle_scripts))) {
       @Nullable Boolean scriptsOn = Scripts.toggleAll();
       int message =
@@ -2192,6 +2226,14 @@ public class GestureController {
     if (quickTask != null) {
       stopSpeechForGesture(quickTask, eventId);
       performGestureAction(quickTask, eventId, gestureId);
+      return;
+    }
+    // While this phone controls a computer through NVDA Remote with gesture keys on, a gesture with
+    // a key sends it to the computer, unless it runs an NVDA Remote command.
+    if (GestureKeys.isActive()
+        && GestureKeys.onGesture(
+            gestureShortcutMapping.getGestureKey(gestureId),
+            gestureShortcutMapping.getActionKeyFromGestureId(gestureId))) {
       return;
     }
     // Scripts take the gesture unless a source before them in Gestures > Gesture order gives it a
@@ -2463,8 +2505,7 @@ public class GestureController {
     if (performingGestureId == NO_GESTURE) {
       return null;
     }
-    return SwipeValueDirection.increases(
-        performingGestureId, WindowUtils.isScreenLayoutRTL(service));
+    return SwipeValueDirection.increases(performingGestureId, GestureMirroring.isOn(service));
   }
 
   public void setCaptureGestureIdToAnnouncements(
@@ -2622,6 +2663,11 @@ public class GestureController {
           pipeline.returnFeedback(eventId, Feedback.part().setInterruptGentle(true));
           performAction(action, eventId);
         };
+    // While this phone controls a computer through NVDA Remote with gesture keys on, a gesture with
+    // a key sends it to the computer, unless it runs an NVDA Remote command.
+    if (GestureKeys.isActive() && GestureKeys.onGesture(key, action)) {
+      return;
+    }
     // Scripts take the gesture unless a source before them in Gestures > Gesture order gives it a
     // command.
     GestureOrder.@Nullable Source source = gestureShortcutMapping.getActionSourceFromPrefKey(key);
@@ -2917,12 +2963,17 @@ public class GestureController {
             return;
           }
 
+          // Consecutive changes of the accessibility volume say its name only first.
           String volumeText =
-              service.getString(
-                  value < prevValue
-                      ? R.string.template_accessibility_volume_change_decrease
-                      : R.string.template_accessibility_volume_change_increase,
-                  percent);
+              VolumeNames.announcement(
+                  service,
+                  type,
+                  percent,
+                  service.getString(
+                      value < prevValue
+                          ? R.string.template_accessibility_volume_change_decrease
+                          : R.string.template_accessibility_volume_change_increase,
+                      percent));
           SandFlyUI.Item item =
               value < prevValue
                   ? Item.ITEM_ACCESSIBILITY_VOLUME_DECREASE
@@ -2978,11 +3029,17 @@ public class GestureController {
       audioManager.adjustStreamVolume(
           stream, decrease ? AudioManager.ADJUST_LOWER : AudioManager.ADJUST_RAISE, 0);
       volume = audioManager.getStreamVolume(stream);
+      int percent = Math.round(100f * (volume - min) / (max - min));
+      // Consecutive changes of the media volume say its name only first.
       volumeText =
-          service.getString(
-              R.string.template_stream_volume_set,
-              service.getString(R.string.value_stream_music),
-              Math.round(100f * (volume - min) / (max - min)));
+          VolumeNames.announcement(
+              service,
+              stream,
+              percent,
+              service.getString(
+                  R.string.template_stream_volume_set,
+                  service.getString(R.string.value_stream_music),
+                  percent));
     }
     announceChangedAccessibilityVolume(
         eventId,

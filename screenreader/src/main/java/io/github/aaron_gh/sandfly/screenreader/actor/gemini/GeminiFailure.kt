@@ -21,6 +21,7 @@ import com.android.volley.NetworkError
 import com.android.volley.TimeoutError
 import com.android.volley.VolleyError
 import io.github.aaron_gh.sandfly.screenreader.R
+import java.io.IOException
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -40,6 +41,8 @@ class GeminiFailure(
   val message: String = "",
   /** Whether the request went to the other AI service the user set up, rather than to Gemini. */
   val aiService: Boolean = false,
+  /** Whether a quota failure indicates the daily quota limit was exceeded. */
+  val isDailyQuota: Boolean = false,
 ) {
   enum class Kind {
     /** The phone could not reach Google. */
@@ -69,7 +72,7 @@ class GeminiFailure(
       }
 
   /** The same failure, from the other AI service the user set up. */
-  fun fromAiService(): GeminiFailure = GeminiFailure(kind, statusCode, status, message, true)
+  fun fromAiService(): GeminiFailure = GeminiFailure(kind, statusCode, status, message, true, isDailyQuota)
 
   /** What to tell the user. */
   fun userMessage(context: Context): String =
@@ -160,7 +163,8 @@ class GeminiFailure(
           statusCode == 429 -> Kind.QUOTA
           else -> Kind.OTHER
         }
-      return GeminiFailure(kind, statusCode, status, message)
+      val isDailyQuota = kind == Kind.QUOTA && isDailyQuotaResponse(error, message)
+      return GeminiFailure(kind, statusCode, status, message, isDailyQuota = isDailyQuota)
     }
 
     /** Whether [headers] includes a non-blank `Retry-After` HTTP header. */
@@ -240,6 +244,26 @@ class GeminiFailure(
         message.contains("overloaded", ignoreCase = true) ||
         message.contains("temporarily unavailable", ignoreCase = true)
 
+    private fun isDailyQuotaResponse(error: JSONObject?, message: String): Boolean {
+      if (ApiKeyPool.isDailyQuotaMessage(message)) return true
+      val code = error?.optString("code").orEmpty()
+      val type = error?.optString("type").orEmpty()
+      if (ApiKeyPool.isDailyQuotaMessage(code) || ApiKeyPool.isDailyQuotaMessage(type)) return true
+      val details = error?.optJSONArray("details") ?: return false
+      for (i in 0 until details.length()) {
+        val item = details.optJSONObject(i) ?: continue
+        if (!item.optString("@type").contains("QuotaFailure", ignoreCase = true)) continue
+        val violations = item.optJSONArray("violations") ?: continue
+        for (j in 0 until violations.length()) {
+          val quotaId = violations.optJSONObject(j)?.optString("quotaId")?.lowercase().orEmpty()
+          if ("perday" in quotaId || "requestsperday" in quotaId || "daily" in quotaId) {
+            return true
+          }
+        }
+      }
+      return false
+    }
+
     /** Google sends {"error": {...}}, and sometimes a list holding that object. */
     private fun errorObject(body: String?): JSONObject? {
       val text = body?.trim().orEmpty()
@@ -265,5 +289,13 @@ class GeminiFailure(
       return if (text.length > MAX_SPOKEN_DETAILS) text.take(MAX_SPOKEN_DETAILS).trimEnd() + "…"
       else text
     }
+
+    /** Returns the bounded error body when [error] is an HTTP 429 [HttpStatusException]. */
+    fun rateLimitBody(error: Throwable): String? =
+      (error as? HttpStatusException)?.takeIf { it.code == 429 }?.errorBody
   }
+
+  /** An HTTP failure carrying [code] and the bounded [errorBody] alongside the user [message]. */
+  class HttpStatusException(val code: Int, val errorBody: String, message: String) :
+    IOException(message)
 }

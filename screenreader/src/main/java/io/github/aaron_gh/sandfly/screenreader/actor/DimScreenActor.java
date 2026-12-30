@@ -442,6 +442,7 @@ public class DimScreenActor implements OnConfigurationChangedListener {
   }
 
   public void resume() {
+    BrightnessWhileOff.restore(service);
     if (prefs.getBoolean(PREF_HIDDEN_UNCONFIRMED, false)) {
       clearHiddenUnconfirmed();
       if (isDimmingEnabled()) {
@@ -471,6 +472,7 @@ public class DimScreenActor implements OnConfigurationChangedListener {
    * "resumed".
    */
   public void resumeAfterPause() {
+    BrightnessWhileOff.restore(service);
     if (isDimmingEnabled()) {
       makeScreenDim(SpeechController.QUEUE_MODE_QUEUE);
     }
@@ -486,11 +488,13 @@ public class DimScreenActor implements OnConfigurationChangedListener {
     suspend();
   }
 
+  /** Shows the screen as SandFly pauses or turns off, and raises a brightness too low to see. */
   public void suspend() {
     makeScreenBright();
     if (dimScreenDialog != null) {
       dimScreenDialog.cancelDialog();
     }
+    BrightnessWhileOff.raise(service);
   }
 
   public void shutdown() {

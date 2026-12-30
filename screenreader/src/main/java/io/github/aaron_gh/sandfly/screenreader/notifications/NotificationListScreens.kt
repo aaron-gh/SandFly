@@ -253,13 +253,15 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : San
       addPreference(it)
     }
 
+  /** Adds a row that opens [screen] with [arguments], with [actions] as its accessibility actions. */
   protected fun PreferenceGroup.link(
     title: CharSequence,
     summary: CharSequence?,
     screen: Class<out Fragment>,
+    actions: List<RowAction> = emptyList(),
     arguments: Bundle.() -> Unit,
   ): Preference =
-    Preference(context).also {
+    (if (actions.isEmpty()) Preference(context) else ActionRow(context).also { it.actions = actions }).also {
       it.title = title
       it.summary = summary
       it.isPersistent = false
@@ -439,19 +441,20 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : San
       }
     if (insert?.inSecond == true && second != null) addInsertButton(layout, insert, second)
     if (pick != null) {
+      // The name and the value are one item, as "App: WhatsApp".
+      fun shown(value: CharSequence): String = getString(R.string.dialog_label_value, pick.label, value)
       val button =
         Button(context).apply {
           id = View.generateViewId()
           isAllCaps = false
-          this.text = pick.value
+          this.text = shown(pick.value)
         }
       button.setOnClickListener {
         pick.pick { value ->
           pick.value = value
-          button.text = value
+          button.text = shown(value)
         }
       }
-      addLabel(layout, pick.label, button)
       layout.addView(button, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
     }
     for (list in listOfNotNull(choice, secondChoice)) {
@@ -459,9 +462,18 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : San
         Spinner(context).apply {
           id = View.generateViewId()
           adapter =
-            ArrayAdapter(context, android.R.layout.simple_spinner_item, list.items).apply {
-              setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-            }
+            object : ArrayAdapter<CharSequence>(context, android.R.layout.simple_spinner_item, list.items) {
+                // With labelInValue, the chosen item shows as "Name: value"; the open list shows
+                // the values alone.
+                override fun getView(position: Int, convertView: View?, parent: ViewGroup): View =
+                  super.getView(position, convertView, parent).also { view ->
+                    if (list.labelInValue) {
+                      (view as? TextView)?.text =
+                        getString(R.string.dialog_label_value, list.label, list.items[position])
+                    }
+                  }
+              }
+              .apply { setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
           setSelection(list.selected.coerceIn(0, (list.items.size - 1).coerceAtLeast(0)))
           onItemSelectedListener =
             object : AdapterView.OnItemSelectedListener {
@@ -472,7 +484,7 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : San
               override fun onNothingSelected(parent: AdapterView<*>?) {}
             }
         }
-      addLabel(layout, list.label, spinner)
+      if (!list.labelInValue) addLabel(layout, list.label, spinner)
       layout.addView(spinner, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
     }
     val boxes =
@@ -586,8 +598,8 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : San
   )
 
   /**
-   * A button in a text dialog, named [label], that shows [value], and when pressed runs [pick], which
-   * asks for a new value and gives it to its argument.
+   * A button in a text dialog that shows its [label] and [value] as one item, and when pressed runs
+   * [pick], which asks for a new value and gives it to its argument.
    */
   class DialogPick(
     val label: CharSequence,
@@ -595,8 +607,17 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : San
     val pick: (set: (CharSequence) -> Unit) -> Unit,
   )
 
-  /** A list in a text dialog, named [label], of which [selected] is the item chosen. */
-  class DialogChoice(val label: CharSequence, val items: List<CharSequence>, var selected: Int = 0)
+  /**
+   * A list in a text dialog, named [label], of which [selected] is the item chosen. With
+   * [labelInValue], the list shows its name and the chosen item as one item, instead of a label
+   * above it.
+   */
+  class DialogChoice(
+    val label: CharSequence,
+    val items: List<CharSequence>,
+    var selected: Int = 0,
+    val labelInValue: Boolean = false,
+  )
 
   protected fun confirm(message: CharSequence, @StringRes button: Int, onYes: () -> Unit) {
     dialog()

@@ -60,6 +60,10 @@
         android:key="@string/pref_speak_element_ids_key"
         android:summary="@string/summary_pref_speak_element_ids"
         android:title="@string/title_pref_speak_element_ids" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_dialpad_digits_only_default"
+        android:key="@string/pref_dialpad_digits_only_key"
+        android:title="@string/title_pref_dialpad_digits_only" />
   </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
       android:key="pref_verbosity_category_text"
@@ -183,6 +187,15 @@
         android:key="pref_full_charge_announcement"
         android:summary="%s"
         android:title="@string/title_pref_announce_full_charge" />
+    <!-- Key and values match SoundOrSpeech.CHARGING. -->
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+        android:defaultValue="speech"
+        android:dialogTitle="@string/title_pref_announce_charging"
+        android:entries="@array/pref_sound_or_speech_entries"
+        android:entryValues="@array/pref_sound_or_speech_values"
+        android:key="pref_charging_announcement"
+        android:summary="%s"
+        android:title="@string/title_pref_announce_charging" />
     <!-- Keys and values match BatteryLevelAnnouncements. VerbosityPrefFragment lists the voices. -->
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
         android:defaultValue="off"
@@ -244,6 +257,15 @@
         android:defaultValue="@bool/pref_keyboard_shown_interrupts_default"
         android:key="@string/pref_keyboard_shown_interrupts_key"
         android:title="@string/title_pref_keyboard_shown_interrupts" />
+    <!-- Key and values match SoundOrSpeech.DRAG_AND_DROP. -->
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+        android:defaultValue="speech"
+        android:dialogTitle="@string/title_pref_announce_drag_and_drop"
+        android:entries="@array/pref_sound_or_speech_entries"
+        android:entryValues="@array/pref_sound_or_speech_values"
+        android:key="pref_drag_and_drop_announcement"
+        android:summary="%s"
+        android:title="@string/title_pref_announce_drag_and_drop" />
     <!-- Key and values match SoundOrSpeech.BROWSE_MODE. -->
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
         android:defaultValue="speech"

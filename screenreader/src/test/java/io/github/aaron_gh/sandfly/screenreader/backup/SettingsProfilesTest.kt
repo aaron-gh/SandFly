@@ -268,6 +268,39 @@ class SettingsProfilesTest {
   }
 
   @Test
+  fun brailleCommandsUseTheirProfileUntilTheyClose() {
+    val braille = profile("Braille commands", mapOf(rate to 70), SettingsProfileStore.Triggers())
+    SettingsProfiles.setTriggers(
+      context,
+      braille.id,
+      SettingsProfileStore.Triggers(brailleCommands = true),
+    )
+    inApp(app)
+
+    SettingsProfiles.onBrailleCommands(true)
+    SettingsProfiles.applyNow(context)
+    assertEquals(70, prefs.getInt("rate", 0))
+    assertEquals(listOf(braille.id), SettingsProfiles.inUse())
+
+    SettingsProfiles.onBrailleCommands(false)
+    SettingsProfiles.applyNow(context)
+    assertEquals(1, prefs.getInt("rate", 0))
+    assertTrue(SettingsProfiles.inUse().isEmpty())
+  }
+
+  @Test
+  fun brailleCommandsTakeTheOrderOfTheProfiles() {
+    // Higher in the list wins, as for the other contexts.
+    profile("Selecting", mapOf(rate to 60), SettingsProfileStore.Triggers(selection = true))
+    profile("Braille", mapOf(rate to 70, other to 3), SettingsProfileStore.Triggers(brailleCommands = true))
+
+    SettingsProfiles.setContext(app, selection = true, brailleCommands = true)
+    SettingsProfiles.applyNow(context)
+    assertEquals(60, prefs.getInt("rate", 0))
+    assertEquals(3, prefs.getInt("other", 0))
+  }
+
+  @Test
   fun aKeyboardUsesItsProfileWhileItIsShown() {
     val braille = profile("Braille", mapOf(rate to 50), SettingsProfileStore.Triggers())
     // Through SettingsProfiles, which then follows the keyboard shown.

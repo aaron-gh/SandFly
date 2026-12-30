@@ -148,6 +148,22 @@
     <string name="pref_talkback_prefer_locale_key">pref_talkback_prefer_locale</string>
     <string name="pref_soundback_key">pref_soundback</string>
     <string name="pref_use_audio_focus_key">pref_use_audio_focus</string>
+    <string name="pref_audio_ducking_level_key" translatable="false">pref_audio_ducking_level</string>
+    <string name="pref_audio_ducking_level_default" translatable="false">system</string>
+    <!-- Audio ducking level: System default, then the percentage of the media volume kept while SandFly speaks. -->
+    <string-array name="pref_audio_ducking_level_values" translatable="false">
+        <item>system</item>
+        <item>90</item>
+        <item>80</item>
+        <item>70</item>
+        <item>60</item>
+        <item>50</item>
+        <item>40</item>
+        <item>30</item>
+        <item>20</item>
+        <item>10</item>
+        <item>5</item>
+    </string-array>
     <string name="pref_category_developer_key">pref_category_developer</string>
     <string name="pref_soundback_volume_key">pref_soundback_volume</string>
     <string name="pref_soundback_volume_seekbar_key_int" translatable="false">pref_soundback_volume_seekbar_int</string>
@@ -262,6 +278,7 @@
     <string name="pref_time_seconds_key">pref_time_seconds_key</string>
     <string name="pref_time_seconds_screen_on_key">pref_time_seconds_screen_on_key</string>
     <string name="pref_speak_element_ids_key">pref_element_ids_key</string>
+    <string name="pref_dialpad_digits_only_key" translatable="false">pref_dialpad_digits_only</string>
     <string name="pref_speak_notifications_key">pref_speak_notifications</string>
     <string name="pref_sandfly_wallpaper_key" translatable="false">pref_sandfly_wallpaper</string>
     <string name="pref_sandfly_wallpaper_image_key" translatable="false">pref_sandfly_wallpaper_image</string>
@@ -271,6 +288,7 @@
     <string name="pref_echo_recognized_text_speech_key">pref_echo_recognized_text_speech_key</string>
     <string name="pref_tree_debug_key">pref_tree_debug</string>
     <string name="pref_reduce_window_delay_key">pref_reduce_window_delay_key</string>
+    <string name="pref_raise_brightness_while_off_key" translatable="false">pref_raise_brightness_while_off_key</string>
     <string name="pref_scripts_key" translatable="false">pref_scripts_key</string>
     <string name="pref_auto_enter_table_navigation_key">pref_auto_enter_table_navigation_key</string>
     <string name="pref_tree_debug_reflect_key">pref_tree_debug_reflect</string>
@@ -507,6 +525,7 @@
     <string name="pref_swipe_hold_on_lift_key" translatable="false">pref_swipe_hold_on_lift</string>
     <string name="pref_held_touch_explores_key" translatable="false">pref_held_touch_explores</string>
     <string name="pref_android_gesture_navigation_key" translatable="false">pref_android_gesture_navigation</string>
+    <string name="pref_mirror_gestures_rtl_key" translatable="false">pref_mirror_gestures_rtl</string>
     <string name="pref_two_stroke_swipe_time_key" translatable="false">pref_two_stroke_swipe_time</string>
     <string name="pref_typing_focus_time_out_key" translatable="false">pref_typing_focus_time_out_key</string>
     <string name="pref_typing_focus_time_out_first_update_key" translatable="false">pref_typing_focus_time_out_first_update_key</string>
@@ -559,6 +578,7 @@
     <string name="pref_category_controls_key" translatable="false">pref_category_controls_key</string>
     <string name="pref_category_others_key" translatable="false">pref_category_others_key</string>
     <string name="pref_cache_keyboard_keys" translatable="false">pref_cache_keyboard_keys</string>
+    <string name="pref_keyboard_typing_sounds_key" translatable="false">pref_keyboard_typing_sounds</string>
     <!-- Whether double-tapping a text field that is being edited moves the cursor to the start or end of its text. -->
     <string name="pref_double_tap_moves_cursor_key" translatable="false">pref_double_tap_moves_cursor</string>
     <string name="pref_survey_setting_entry_point_key" translatable="false">pref_survey_setting_entry_point_key</string>
@@ -679,6 +699,7 @@
     <string name="pref_volume_keys_adjust_sliders_key" translatable="false">pref_volume_keys_adjust_sliders_key</string>
     <string name="pref_volume_keys_screen_off_key" translatable="false">pref_volume_keys_screen_off</string>
     <string name="pref_volume_keys_move_cursor_key" translatable="false">pref_volume_keys_move_cursor</string>
+    <string name="pref_volume_keys_text_navigation_key" translatable="false">pref_volume_keys_text_navigation</string>
     <string name="pref_volume_change_feedback_key" translatable="false">pref_volume_change_feedback</string>
     <string name="pref_volume_change_feedback_default" translatable="false">spoken</string>
     <string name="value_volume_change_feedback_off" translatable="false">off</string>
@@ -693,6 +714,7 @@
     </string-array>
     <string name="pref_volume_change_tone_during_media_key" translatable="false">pref_volume_change_tone_during_media</string>
     <string name="pref_volume_change_speech_during_media_key" translatable="false">pref_volume_change_speech_during_media</string>
+    <string name="pref_volume_change_speech_locked_key" translatable="false">pref_volume_change_speech_locked</string>
     <string name="pref_volume_change_interrupts_speech_key" translatable="false">pref_volume_change_interrupts_speech</string>
     <string name="pref_volume_change_silent_while_speaking_key" translatable="false">pref_volume_change_silent_while_speaking</string>
     <string name="pref_volume_keys_speech_volume_while_speaking_key" translatable="false">pref_volume_keys_speech_volume_while_speaking</string>
@@ -4879,6 +4901,7 @@
   <string name="shortcut_value_switch_keyboard" translatable="false">SWITCH_KEYBOARD</string>
   <string name="shortcut_value_previous_keyboard" translatable="false">PREVIOUS_KEYBOARD</string>
   <string name="shortcut_value_character_count" translatable="false">CHARACTER_COUNT</string>
+  <string name="shortcut_value_character_count_of_focused_item" translatable="false">CHARACTER_COUNT_OF_FOCUSED_ITEM</string>
   <string name="shortcut_value_read_text_field" translatable="false">READ_TEXT_FIELD</string>
   <string name="shortcut_value_translate_text_field" translatable="false">TRANSLATE_TEXT_FIELD</string>
   <string name="shortcut_value_pause_or_resume_feedback">PAUSE_FEEDBACK</string>
@@ -4905,6 +4928,7 @@
   <string name="shortcut_value_ask_about_image" translatable="false">ASK_ABOUT_IMAGE</string>
   <string name="shortcut_value_share_focused_image" translatable="false">SHARE_FOCUSED_IMAGE</string>
   <string name="shortcut_value_share_screenshot" translatable="false">SHARE_SCREENSHOT</string>
+  <string name="shortcut_value_save_focused_image" translatable="false">SAVE_FOCUSED_IMAGE</string>
   <string name="shortcut_value_read_text_in_image" translatable="false">READ_TEXT_IN_IMAGE</string>
   <string name="shortcut_value_read_text_on_screen" translatable="false">READ_TEXT_ON_SCREEN</string>
   <string name="shortcut_value_read_subtitles" translatable="false">READ_SUBTITLES</string>
@@ -4924,6 +4948,12 @@
   <string name="shortcut_value_toggle_scripts" translatable="false">TOGGLE_SCRIPTS</string>
   <string name="shortcut_value_nvda_remote_connect" translatable="false">NVDA_REMOTE_CONNECT</string>
   <string name="shortcut_value_nvda_remote_switch" translatable="false">NVDA_REMOTE_SWITCH</string>
+  <string name="shortcut_value_nvda_remote_gesture_keys" translatable="false">NVDA_REMOTE_GESTURE_KEYS</string>
+  <string name="shortcut_value_nvda_remote_connect_link" translatable="false">NVDA_REMOTE_CONNECT_LINK</string>
+  <!-- Name of the NVDA modifier key in NVDA Remote > Gesture keys. -->
+  <string name="nvda_remote_key_nvda" translatable="false">NVDA</string>
+  <!-- Name of the Windows key in NVDA Remote > Gesture keys. -->
+  <string name="nvda_remote_key_windows" translatable="false">Windows</string>
   <string-array name="pref_nvda_remote_mode_entries" translatable="false">
     <item>@string/nvda_remote_mode_controlled</item>
     <item>@string/nvda_remote_mode_controls</item>
@@ -5353,6 +5383,7 @@
     <bool name="pref_overview_newest_last_default">false</bool>
     <bool name="pref_cache_keyboard_keys_default">false</bool>
     <bool name="pref_typing_hold_keys_down_default">false</bool>
+    <bool name="pref_keyboard_typing_sounds_default">false</bool>
     <bool name="pref_typing_swipes_through_keys_default">false</bool>
     <bool name="pref_keypad_letter_keys_default">true</bool>
     <bool name="pref_enter_sends_messages_default">false</bool>
@@ -5374,6 +5405,7 @@
     <string name="pref_node_desc_order_default">pref_node_desc_order_value_state_name_role_pos</string>
     <string name="pref_time_feedback_format_default">pref_time_feedback_format_values_undefined</string>
     <bool name="pref_speak_element_ids_default">false</bool>
+    <bool name="pref_dialpad_digits_only_default">false</bool>
     <bool name="pref_speak_notifications_default">true</bool>
     <bool name="pref_diagnosis_mode_default">false</bool>
     <bool name="pref_tts_overlay_default">false</bool>
@@ -5382,8 +5414,10 @@
     <bool name="pref_swipe_hold_on_lift_default">false</bool>
     <bool name="pref_held_touch_explores_default">true</bool>
     <bool name="pref_android_gesture_navigation_default">false</bool>
+    <bool name="pref_mirror_gestures_rtl_default">true</bool>
     <bool name="pref_echo_recognized_text_default">false</bool>
     <bool name="pref_reduce_window_delay_default">true</bool>
+    <bool name="pref_raise_brightness_while_off_default">true</bool>
     <bool name="pref_wrap_around_default">true</bool>
     <bool name="pref_stop_before_wrap_default">true</bool>
     <bool name="pref_fix_stuck_touch_exploration_default">true</bool>
@@ -5393,8 +5427,10 @@
     <bool name="pref_slider_skip_unchanged_default">false</bool>
     <bool name="pref_volume_keys_adjust_sliders_default">false</bool>
     <bool name="pref_volume_keys_move_cursor_default">false</bool>
+    <bool name="pref_volume_keys_text_navigation_default">false</bool>
     <bool name="pref_volume_change_tone_during_media_default">false</bool>
     <bool name="pref_volume_change_speech_during_media_default">false</bool>
+    <bool name="pref_volume_change_speech_locked_default">true</bool>
     <bool name="pref_volume_change_interrupts_speech_default">true</bool>
     <bool name="pref_volume_change_silent_while_speaking_default">false</bool>
     <bool name="pref_volume_keys_speech_volume_while_speaking_default">false</bool>

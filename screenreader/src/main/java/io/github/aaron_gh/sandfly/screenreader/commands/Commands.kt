@@ -1061,6 +1061,10 @@ object Commands {
           R.string.shortcut_delete_to_end_of_document,
         )
         gesture(R.string.shortcut_value_character_count, R.string.shortcut_character_count)
+        gesture(
+          R.string.shortcut_value_character_count_of_focused_item,
+          R.string.shortcut_character_count_of_focused_item,
+        )
         gesture(R.string.shortcut_value_read_text_field, R.string.shortcut_read_text_field)
         gesture(
           R.string.shortcut_value_translate_text_field,
@@ -1339,6 +1343,11 @@ object Commands {
           R.string.title_share_screenshot,
           available = screenshots,
         )
+        gesture(
+          R.string.shortcut_value_save_focused_image,
+          R.string.title_save_focused_image,
+          available = screenshots,
+        )
         // Every AI response can be reported, whichever feature gave it.
         gesture(R.string.shortcut_value_report_ai_response, R.string.shortcut_report_ai_response)
         // SandFly Pro's screen recognition commands, named by the module.
@@ -1550,8 +1559,18 @@ object Commands {
           available = !wear,
         )
         gesture(
+          R.string.shortcut_value_nvda_remote_connect_link,
+          R.string.shortcut_nvda_remote_connect_link,
+          available = !wear,
+        )
+        gesture(
           R.string.shortcut_value_nvda_remote_switch,
           R.string.shortcut_nvda_remote_switch,
+          available = !wear,
+        )
+        gesture(
+          R.string.shortcut_value_nvda_remote_gesture_keys,
+          R.string.shortcut_nvda_remote_gesture_keys,
           available = !wear,
         )
         gesture(R.string.shortcut_value_script_commands, R.string.shortcut_script_commands)

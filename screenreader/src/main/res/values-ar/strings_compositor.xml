@@ -203,8 +203,6 @@
   <string name="template_partial_magnification_scale_changed">التكبير الجزئي بنسبة %1$d%%</string>
   <string name="magnification_off">تم إيقاف ميزة التكبير.</string>
   <string name="template_speech_rate_change">معدل سرعة الكلام %1$d%%</string>
-  <string name="template_accessibility_volume_change_increase">تم رفع مستوى صوت ميزة تسهيل الاستخدام إلى %1$d بالمئة.</string>
-  <string name="template_accessibility_volume_change_decrease">تم خفض مستوى صوت ميزة تسهيل الاستخدام إلى %1$d بالمائة.</string>
   <string name="template_touch_latency_reach_maximum">الحد الأقصى</string>
   <string name="template_touch_latency_reach_minimum">الحد الأدنى</string>
   <string name="template_volume_change_maximum">الحد الأقصى</string>

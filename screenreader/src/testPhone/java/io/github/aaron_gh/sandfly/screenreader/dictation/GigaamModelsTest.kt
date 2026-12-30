@@ -16,12 +16,14 @@
 
 package io.github.aaron_gh.sandfly.screenreader.dictation
 
+import android.net.Uri
 import androidx.core.content.edit
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelServer
 import io.github.aaron_gh.sandfly.screenreader.dictation.DictationSettings.Recognition
 import io.github.aaron_gh.sandfly.screenreader.dictation.WhisperModels.Engine
 import io.github.aaron_gh.sandfly.screenreader.dictation.WhisperModels.Model
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import java.io.File
 import java.util.Locale
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -57,6 +59,7 @@ class GigaamModelsTest {
   private fun removeFiles() {
     Model.entries.forEach { models.file(it).delete() }
     models.customFile().delete()
+    models.customFile(Engine.GIGAAM).delete()
   }
 
   private fun install(model: Model) {
@@ -65,17 +68,29 @@ class GigaamModelsTest {
 
   @Test
   fun gigaamModelsAreGgufFilesAtAFixedRevision() {
-    assertEquals(2, gigaam.size)
+    assertEquals(3, gigaam.size)
     for (model in gigaam) {
+      val version = if (model == Model.GIGAAM_V4_Q8) "v4" else "v3"
       assertTrue(model.fileName.endsWith(".gguf"))
-      assertTrue(model.fileName.startsWith("gigaam-v3-e2e-rnnt-"))
-      assertTrue(model.url.startsWith("https://huggingface.co/cstr/gigaam-v3-GGUF/resolve/"))
+      assertTrue(model.fileName.startsWith("gigaam-$version-e2e-rnnt-"))
+      assertTrue(model.label.startsWith("GigaAM $version "))
+      assertTrue(model.url.startsWith("https://huggingface.co/cstr/gigaam-$version-GGUF/resolve/"))
       assertFalse(model.url.contains("/resolve/main/"))
       assertTrue(model.url.endsWith("/" + model.fileName))
       assertTrue(model.sha256.matches(Regex("[0-9a-f]{64}")))
       assertTrue(model.sizeBytes in 100_000_000L..300_000_000L)
       assertFalse(model.shortContext)
     }
+  }
+
+  @Test
+  fun gigaamV4IsPinnedToItsRevision() {
+    assertEquals(
+      "https://huggingface.co/cstr/gigaam-v4-GGUF/resolve/e871032515f71694ac45ee2cc9e1790ec58a718f/" +
+        "gigaam-v4-e2e-rnnt-q8_0.gguf",
+      Model.GIGAAM_V4_Q8.url,
+    )
+    assertEquals(263_234_720L, Model.GIGAAM_V4_Q8.sizeBytes)
   }
 
   @Test
@@ -156,7 +171,7 @@ class GigaamModelsTest {
       Recognition.GIGAAM,
       DictationSettings.effectiveRecognition(context, prefs, language = Locale.ENGLISH),
     )
-    assertNull(DictationSettings.gigaamModel(context, Locale.ENGLISH))
+    assertNull(DictationSettings.gigaamFile(context, Locale.ENGLISH))
   }
 
   @Test
@@ -181,5 +196,72 @@ class GigaamModelsTest {
       Recognition.WHISPER,
       DictationSettings.effectiveRecognition(context, prefs, skip, Locale.GERMAN),
     )
+  }
+
+  private fun uri(bytes: ByteArray): Uri =
+    Uri.fromFile(File.createTempFile("model", ".gguf", context.cacheDir).apply { writeBytes(bytes) })
+
+  private fun addCustomGigaam() {
+    models.customFile(Engine.GIGAAM).apply { parentFile!!.mkdirs() }.writeBytes(ByteArray(10))
+  }
+
+  @Test
+  fun aGgufFileIsCopiedInAsTheGigaamModelFile() {
+    val bytes = "GGUF".toByteArray() + ByteArray(1000) { it.toByte() }
+    // Without the native library in tests, whether GigaAM loads it can't be told, so it is kept.
+    assertNull(models.copyCustom(context.contentResolver, uri(bytes), -1L, Engine.GIGAAM))
+    assertTrue(models.hasCustom(Engine.GIGAAM))
+    assertFalse(models.hasCustom())
+    assertEquals(bytes.toList(), models.customFile(Engine.GIGAAM).readBytes().toList())
+  }
+
+  @Test
+  fun aWhisperFileIsNotAGigaamModelFile() {
+    val bytes = byteArrayOf(0x6c, 0x6d, 0x67, 0x67) + ByteArray(1000)
+    assertEquals(
+      WhisperModels.ImportFailure.NOT_A_MODEL,
+      models.copyCustom(context.contentResolver, uri(bytes), -1L, Engine.GIGAAM),
+    )
+    assertFalse(models.hasCustom(Engine.GIGAAM))
+  }
+
+  @Test
+  fun theGigaamModelFileIsKeptApartFromWhisperAndTheListedModels() {
+    assertNotEquals(models.customFile(), models.customFile(Engine.GIGAAM))
+    assertEquals(models.file(Model.GIGAAM_Q8).parentFile, models.customFile(Engine.GIGAAM).parentFile)
+    assertTrue(gigaam.none { models.file(it) == models.customFile(Engine.GIGAAM) })
+  }
+
+  @Test
+  fun theChosenGigaamModelFileIsUsed() {
+    install(Model.GIGAAM_Q8)
+    addCustomGigaam()
+    assertEquals(models.file(Model.GIGAAM_Q8), models.activeGigaamFile())
+    models.useCustom(Engine.GIGAAM)
+    assertNull(models.activeGigaam())
+    assertEquals(models.customFile(Engine.GIGAAM), models.activeGigaamFile())
+    assertTrue(models.isCustomActive(Engine.GIGAAM))
+    assertFalse(models.isActive(Model.GIGAAM_Q8))
+    assertNull(models.chosenId())
+    // A model downloaded later doesn't replace it.
+    install(Model.GIGAAM_Q4)
+    models.chooseDownloaded(Model.GIGAAM_Q4)
+    assertEquals(models.customFile(Engine.GIGAAM), models.activeGigaamFile())
+    models.setActive(Model.GIGAAM_Q4)
+    assertEquals(models.file(Model.GIGAAM_Q4), models.activeGigaamFile())
+    assertFalse(models.isCustomActive(Engine.GIGAAM))
+  }
+
+  @Test
+  fun theGigaamModelFileAloneRecognizesRussian() {
+    addCustomGigaam()
+    assertEquals(models.customFile(Engine.GIGAAM), models.activeGigaamFile())
+    DictationSettings.setRecognition(prefs, Recognition.GIGAAM)
+    assertEquals(
+      Recognition.GIGAAM,
+      DictationSettings.effectiveRecognition(context, prefs, language = russian),
+    )
+    assertEquals(models.customFile(Engine.GIGAAM), DictationSettings.gigaamFile(context, russian))
+    assertNull(models.activeWhisper())
   }
 }

@@ -179,8 +179,6 @@
   <string name="template_partial_magnification_scale_changed">Naka-magnify nang %1$d%% ang bahagi ng screen</string>
   <string name="magnification_off">Naka-off ang pag-magnify</string>
   <string name="template_speech_rate_change">Bilis ng pagsasalita %1$d%%</string>
-  <string name="template_accessibility_volume_change_increase">Pataasin sa %1$d (na) porsyento ang volume ng accessibility.</string>
-  <string name="template_accessibility_volume_change_decrease">Pababain sa %1$d (na) porsyento ang volume ng accessibility.</string>
   <string name="template_touch_latency_reach_maximum">Maximum</string>
   <string name="template_touch_latency_reach_minimum">Minimum</string>
   <string name="template_volume_change_maximum">Maximum</string>

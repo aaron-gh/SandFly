@@ -206,6 +206,12 @@
     <string name="title_share_focused_image">Share image of focused item</string>
     <!-- Command: takes a screenshot of the whole screen and opens the Android share sheet with it. -->
     <string name="title_share_screenshot">Share screenshot</string>
+    <!-- Command: takes a screenshot of the focused item and saves it as an image file in Pictures/Screenshots. -->
+    <string name="title_save_focused_image" tools:ignore="MissingTranslation">Save screenshot of focused item</string>
+    <!-- Spoken when Save screenshot of focused item has saved the image file. -->
+    <string name="screenshot_saved" tools:ignore="MissingTranslation">Screenshot saved</string>
+    <!-- Spoken when Save screenshot of focused item is used in an app window that blocks screenshots, which would show black. -->
+    <string name="screenshot_secure_window" tools:ignore="MissingTranslation">This app blocks screenshots</string>
     <!-- Command: takes a screenshot of the focused item and speaks the text recognized in it. -->
     <string name="title_read_text_in_image">Read text in image</string>
     <!-- Command: takes a screenshot of the screen and speaks the text recognized in it. -->
@@ -222,7 +228,7 @@
     <string name="subtitle_reading_off">Subtitle reading off</string>
     <!-- Spoken after Subtitle reading on when the app in front blocks screenshots, so its subtitles appear black in them and can't be recognized. -->
     <string name="subtitle_reading_secure_app">This app blocks screenshots, so its subtitles can\'t be read</string>
-    <!-- Spoken when Share image of focused item or Share screenshot can't take or save the screenshot. -->
+    <!-- Spoken when Share image of focused item, Share screenshot or Save screenshot of focused item can't take or save the screenshot. -->
     <string name="share_image_failed">Screenshot failed</string>
     <!-- Spoken when Read text in image, Read text on screen, Share image of focused item, Share screenshot or Recognize screen text is used while Hide screen is on, on Android versions before 14, where the screenshot would show only the black curtain. -->
     <string name="screenshot_screen_hidden">Can\'t take a screenshot while the screen is hidden</string>
@@ -553,6 +559,13 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> entry</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> entries</item>
     </plurals>
+    <!-- Question before Delete, an action of All apps or of an app on the speech, braille or symbol dictionary screen, deletes its entries. %1$d is the number of entries, %2$s All apps or the name of the app. [CHAR LIMIT=NONE] -->
+    <plurals name="speech_dictionary_delete_entries" tools:ignore="MissingTranslation">
+        <item quantity="one">Delete <xliff:g id="count" example="1">%1$d</xliff:g> entry of <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+        <item quantity="other">Delete all <xliff:g id="count" example="12">%1$d</xliff:g> entries of <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+    </plurals>
+    <!-- A control in a dialog that shows its name and its value as one item, such as "App: WhatsApp" or "Text-to-speech engine: Speech Services by Google" in the dialog of a speech dictionary entry. %1$s is the name, %2$s the value. [CHAR LIMIT=NONE] -->
+    <string name="dialog_label_value" tools:ignore="MissingTranslation"><xliff:g id="name" example="App">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
     <!-- A speech dictionary entry that leaves a text out of speech. [CHAR LIMIT=NONE] -->
     <!-- Setting: text that a braille display shows differently, such as a symbol as a word. -->
     <string name="title_pref_braille_dictionary">Braille dictionary</string>
@@ -579,7 +592,7 @@
     <!-- Title of the setting that keeps speech the user did not ask for, such as notifications, quiet while another app records with the microphone. [CHAR LIMIT=NONE] -->
     <string name="title_pref_mute_speech_while_recording">Quiet while recording</string>
     <!-- Summary of the setting that keeps speech the user did not ask for quiet while another app records with the microphone. [CHAR LIMIT=NONE] -->
-    <string name="summary_pref_mute_speech_while_recording">While an app records without headphones connected, SandFly only speaks in answer to your gestures, keys and typing, and stays quiet for things such as notifications, so that they are not recorded.</string>
+    <string name="summary_pref_mute_speech_while_recording">While an app records without headphones connected, SandFly only speaks and plays sounds in answer to your gestures, keys and typing, and stays quiet for things such as notifications, so that they are not recorded.</string>
     <!--
       Source: Title for the "switch languages" toggle.
       Description: When on, text that an app marks as another language is spoken in that language. [CHAR LIMIT=NONE]
@@ -690,6 +703,12 @@
     <string name="template_charging_lite">Charging <xliff:g id="changing_status" example="Started">%1$s</xliff:g></string>
     <!-- Switch: SandFly says when the battery is fully charged while the charger is connected. -->
     <string name="title_pref_announce_full_charge">Announce full charge</string>
+    <!-- List: whether SandFly says "Charging started" and "Charging stopped" when a charger is connected or disconnected, plays a sound in place of the speech, or does neither. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_announce_charging" tools:ignore="MissingTranslation">Announce charging started or stopped</string>
+    <!-- List: whether SandFly says "Drag started", "Dragged item dropped" and "Drag cancelled" when an app starts, drops or cancels a drag, plays a sound in place of the speech, or does neither. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_announce_drag_and_drop" tools:ignore="MissingTranslation">Announce drag and drop</string>
+    <!-- Switch in Sound and vibration: when the sound theme plays its Dialog opened, Pop-up opened or Pop-up closed sound for a window change, the Window change sound doesn't play for it. "Window change" is the name of the sound in Individual sounds and vibrations. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_dialog_sounds_replace_window_sound" tools:ignore="MissingTranslation">Dialog and pop-up sounds replace Window change</string>
     <!-- List: how often SandFly says the battery level while the screen is on, charging or not. [CHAR LIMIT=NONE] -->
     <string name="title_pref_battery_level_interval">Battery level</string>
     <!-- Choice in the Battery level list: say the battery level each time it reaches a multiple of 5 percent. [CHAR LIMIT=40] -->
@@ -1219,6 +1238,8 @@
       Description: The user can check or not check this. [CHAR LIMIT=NONE]
     -->
     <string name="title_pref_speak_element_ids">Speak element IDs</string>
+    <!-- Verbosity > Items: switch that reads the dialpad keys of phone apps, labelled such as "2 ABC", as the digit alone. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_dialpad_digits_only" tools:ignore="MissingTranslation">Speak only the digit on dialpad keys</string>
     <!--
       Source: Summary subtext for the element ID announcement setting.
       Description: Explains that element IDs will be spoken for unlabeled buttons. [CHAR LIMIT=NONE]
@@ -2423,6 +2444,10 @@
       Description: The user can check or not check this. [CHAR LIMIT=35]
      -->
     <string name="title_pref_use_audio_focus">Audio ducking</string>
+    <!-- Title of the setting that chooses how far other audio is lowered while SandFly speaks: System default, Android's own ducking, or a percentage of the media volume that is kept, such as "Media volume 20%". [CHAR LIMIT=NONE] -->
+    <string name="title_pref_audio_ducking_level" tools:ignore="MissingTranslation">Audio ducking level</string>
+    <!-- Choice of the Audio ducking level setting: while SandFly speaks, the media volume is lowered to this percentage of what it was, such as "Media volume 20%". [CHAR LIMIT=NONE] -->
+    <string name="value_audio_ducking_level_media_volume" tools:ignore="MissingTranslation">Media volume <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
     <!--
       Source: Preference for changing the volume of sound feedback.
       Description: Contains a list of volume settings. [CHAR LIMIT=25]
@@ -2516,6 +2541,8 @@
     <string name="pref_reduce_window_delay_title">Turn off animations</string>
     <!-- Summary of the setting that turns off animations so that SandFly reads new screens faster. [CHAR LIMIT=NONE] -->
     <string name="pref_reduce_window_delay_summary">SandFly reads new screens faster when animations are off. This turns off animations for the whole phone.</string>
+    <!-- Title of the Display setting that raises the system screen brightness when it is too low to see while SandFly is turned off or paused, and sets it back when SandFly runs again. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_raise_brightness_while_off" tools:ignore="MissingTranslation">Raise brightness while SandFly is off or paused</string>
 
     <!--
       Source: Preference title.
@@ -2864,6 +2891,8 @@
     <string name="app_shortcut_needs_shizuku">App shortcut needs Shizuku started through adb or wireless debugging</string>
     <!-- Said when a command runs a feature's accessibility shortcut that only Android's own shortcut can start, such as Gemini's Guided Vision, while Shizuku isn't available. %1$s is the feature's name. [CHAR_LIMIT=NONE] -->
     <string name="accessibility_shortcut_needs_shizuku">%1$s needs Shizuku started through adb or wireless debugging</string>
+    <!-- Said when Shizuku runs and allows SandFly, but doesn't start the service of SandFly's that runs a command, as with Shizuku 13.6.0 on some MediaTek and Transsion phones. [CHAR_LIMIT=NONE] -->
+    <string name="shizuku_service_not_started" tools:ignore="MissingTranslation">Shizuku couldn\'t start SandFly\'s service</string>
 
     <!-- Label for a shortcut that is not assigned and does nothing. [CHAR_LIMIT=40] -->
     <string name="shortcut_unassigned">Unassigned</string>
@@ -3615,6 +3644,8 @@
     <string name="document_edge_edit_no_cursor">No cursor in this field</string>
     <!-- Label for the command that says how many characters and words the text in the focused edit box has. [CHAR LIMIT=NONE] -->
     <string name="shortcut_character_count">Character count</string>
+    <!-- Label for the command that says how many characters and words the text of the focused item has, such as a message in a list, or of the focused edit box. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_character_count_of_focused_item" tools:ignore="MissingTranslation">Character count of focused item</string>
     <!-- Spoken by the Character count command: the length of the text in the focused edit box. %1$s is the number of characters, such as "12 characters", %2$s the number of words, such as "3 words". [CHAR LIMIT=NONE] -->
     <string name="character_count_template"><xliff:g id="characters" example="12 characters">%1$s</xliff:g>, <xliff:g id="words" example="3 words">%2$s</xliff:g></string>
     <!-- Label for the command that says the whole text of the text field being typed in, or of the focused text field. [CHAR LIMIT=NONE] -->
@@ -3630,6 +3661,11 @@
     <plurals name="character_count_words">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> word</item>
         <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> words</item>
+    </plurals>
+    <!-- Number of characters selected in the focused edit box, spoken by the Character count command after the characters and words, such as "120 characters, 20 words, 5 selected". [CHAR LIMIT=NONE] -->
+    <plurals name="character_count_selected" tools:ignore="MissingTranslation">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> selected</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> selected</item>
     </plurals>
     <!-- Label for the command that switches to the next on-screen keyboard (input method) turned on in Android's keyboard settings. [CHAR LIMIT=NONE] -->
     <string name="shortcut_switch_keyboard">Switch keyboard</string>
@@ -6494,6 +6530,8 @@
     <string name="title_pref_android_gesture_navigation">Use Android navigation gestures</string>
     <!-- Summary of the switch that passes swipes from the screen edges to Android's gesture navigation: what it does and the gestures that it turns off. [CHAR_LIMIT=NONE] -->
     <string name="summary_pref_android_gesture_navigation">Passes swipes from the bottom, left and right edges to Android. Turns off edge and corner gestures.</string>
+    <!-- Title of the switch that, with a right-to-left language such as Hebrew or Arabic, swaps the commands of swipes left and right, and of the other gestures that go left and right, as the screen is mirrored. Off, swipe right runs the command of swipe right as in left-to-right languages. [CHAR_LIMIT=60] -->
+    <string name="title_pref_mirror_gestures_rtl" tools:ignore="MissingTranslation">Mirror gestures in right-to-left languages</string>
     <!-- Title of the setting for how long after a one-finger swipe a second swipe may start, for a gesture of two swipes with the finger lifted between them. [CHAR_LIMIT=60] -->
     <string name="title_pref_two_stroke_swipe_time">Time between two-stroke swipes</string>
     <!-- Value of the setting Time between two-stroke swipes that turns two-stroke swipes off. [CHAR_LIMIT=30] -->
@@ -6791,6 +6829,10 @@
     <string name="title_pref_volume_keys_move_cursor">Volume keys move the cursor</string>
     <!-- Summary of the switch that makes the volume keys move the cursor in the focused text field. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_volume_keys_move_cursor">When a text field has focus, volume up moves the cursor back a character and volume down moves it on</string>
+    <!-- Title of the switch that makes the volume keys move to the previous and next character, word, line, sentence or paragraph, instead of changing the volume, while the reading control is one of those. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_volume_keys_text_navigation" tools:ignore="MissingTranslation">Volume keys move through text</string>
+    <!-- Summary of the switch that makes the volume keys move through text while the reading control is Characters, Words, Lines, Sentences or Paragraphs. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_volume_keys_text_navigation" tools:ignore="MissingTranslation">While the reading control is Characters, Words, Lines, Sentences or Paragraphs, volume up moves to the previous one and volume down to the next</string>
     <!-- Title of the setting that chooses the feedback given when the volume changes: nothing, a short tone, an announcement of the new volume, or both. [CHAR LIMIT=NONE] -->
     <string name="title_pref_volume_change_feedback">Volume change feedback</string>
     <!-- Entry of the Volume change feedback setting: no feedback. [CHAR LIMIT=NONE] -->
@@ -6811,6 +6853,8 @@
     <string name="title_pref_volume_change_tone_during_media">Silence tone during media playback</string>
     <!-- Title of the switch that turns off the spoken announcement of the new volume while an app plays media, such as music or a video. [CHAR LIMIT=NONE] -->
     <string name="title_pref_volume_change_speech_during_media">Silence speech during media playback</string>
+    <!-- Title of the switch that speaks the announcement of the new volume while the lock screen shows. When off, volume changes are not spoken while the screen is locked. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_volume_change_speech_locked" tools:ignore="MissingTranslation">Speak volume changes while the screen is locked</string>
     <!-- Title of the switch that makes the spoken announcement of the new volume stop the speech already playing instead of waiting for it to end. [CHAR LIMIT=NONE] -->
     <string name="title_pref_volume_change_interrupts_speech">Interrupt speech to announce the volume</string>
     <!-- Title of the switch that leaves out the spoken announcement of the new speech volume when the volume keys change it while SandFly is speaking, so speech continues at the new volume. The tone still plays if chosen. [CHAR LIMIT=NONE] -->
@@ -7507,6 +7551,8 @@
   Description: The user can switch it. [CHAR+LIMIT="NONE"]
   -->
   <string name="title_pref_cache_keyboard_keys">Announce keyboard keys faster</string>
+  <!-- Typing > On-screen keyboard: switch that plays a sound for each character typed or deleted with an on-screen keyboard, the sounds of SandFly's braille keyboard. [CHAR_LIMIT=60] -->
+  <string name="title_pref_keyboard_typing_sounds" tools:ignore="MissingTranslation">Typing sounds</string>
   <!-- Title of the switch that speaks a list item a swipe moves to before the list has scrolled it into view. [CHAR LIMIT=NONE] -->
   <string name="title_pref_speak_items_before_scroll">Speak items before they scroll into view</string>
   <!-- Switch on the Navigation screen: when on, while the focused item is the last one of a list on screen, SandFly scrolls the list forward so that the next item is on screen before the next swipe, keeping part of the focused item on screen. [CHAR_LIMIT=NONE] -->
@@ -8904,7 +8950,7 @@
   <!-- Dictation settings category listing the Parakeet speech recognition models that can be downloaded, which recognize 25 European languages. Parakeet is a product name. [CHAR_LIMIT=NONE] -->
   <string name="title_pref_parakeet_models">Parakeet models (25 languages)</string>
   <!-- Dictation settings category listing the Whisper speech recognition models that can be downloaded. Whisper is a product name. [CHAR_LIMIT=NONE] -->
-  <!-- Setting: a Whisper model file in whisper.cpp's format that the user chooses on the phone, for dictation. -->
+  <!-- Setting: a Whisper model file in whisper.cpp's format, or a GigaAM model file in GGUF format, that the user chooses on the phone, for dictation. -->
   <string name="title_pref_whisper_custom_model">Model file</string>
   <!-- Summary of the model file setting while there is none. -->
   <string name="whisper_custom_model_choose">Choose a whisper.cpp model file</string>
@@ -8914,6 +8960,10 @@
   <string name="whisper_custom_model_not_whisper">Not a whisper.cpp model file</string>
   <!-- Summary of the model file setting while the chosen file is copied. -->
   <string name="whisper_custom_model_copying">Copying</string>
+  <!-- Summary of the model file setting of the GigaAM models while there is none: the user can add a GigaAM v3 or v4 model in GGUF format, the format of CrispASR. GigaAM and GGUF are names. [CHAR_LIMIT=NONE] -->
+  <string name="gigaam_custom_model_choose" tools:ignore="MissingTranslation">Choose a GigaAM v3 or v4 model file in GGUF format</string>
+  <!-- Error: the chosen file isn't a GigaAM v3 or v4 model in GGUF format that SandFly can load. GigaAM and GGUF are names. [CHAR_LIMIT=NONE] -->
+  <string name="gigaam_custom_model_not_gigaam" tools:ignore="MissingTranslation">Not a GigaAM v3 or v4 model file in GGUF format</string>
   <string name="title_pref_whisper_models">Whisper models</string>
   <!-- Action on a downloaded Whisper model: dictation uses this model. [CHAR_LIMIT=30] -->
   <string name="dictation_whisper_use">Use</string>
@@ -9356,6 +9406,40 @@
     <string name="shortcut_nvda_remote_connect">Connect or disconnect NVDA Remote</string>
     <!-- Command that sends this phone's keys and gestures to the computer, or keeps them on the phone, during an NVDA Remote session. [CHAR_LIMIT=NONE] -->
     <string name="shortcut_nvda_remote_switch">Switch NVDA Remote input between phone and computer</string>
+    <!-- Command that turns NVDA Remote gesture keys on or off: while on, gestures send the keys set in NVDA Remote > Gesture keys to the computer. [CHAR_LIMIT=NONE] -->
+    <string name="shortcut_nvda_remote_gesture_keys" tools:ignore="MissingTranslation">Turn NVDA Remote gesture keys on or off</string>
+    <!-- Spoken when NVDA Remote gesture keys are turned on: gestures send keys to the computer. [CHAR_LIMIT=NONE] -->
+    <string name="nvda_remote_gesture_keys_on" tools:ignore="MissingTranslation">Gesture keys on</string>
+    <!-- Spoken when NVDA Remote gesture keys are turned off: gestures run their commands on the phone. [CHAR_LIMIT=NONE] -->
+    <string name="nvda_remote_gesture_keys_off" tools:ignore="MissingTranslation">Gesture keys off</string>
+    <!-- Spoken when gesture keys can't be turned on because no gesture runs an NVDA Remote command, which is the gesture that turns them off again. "Turn NVDA Remote gesture keys on or off" is the name of the command. [CHAR_LIMIT=NONE] -->
+    <string name="nvda_remote_gesture_keys_no_gesture" tools:ignore="MissingTranslation">Assign a gesture to Turn NVDA Remote gesture keys on or off first</string>
+    <!-- Switch on the NVDA Remote screen that turns gesture keys on or off; it works while this phone controls a computer. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_nvda_remote_use_gesture_keys" tools:ignore="MissingTranslation">Use gesture keys</string>
+    <!-- Setting on the NVDA Remote screen, and title of its screen, that sets the key or key combination each gesture sends to the computer while gesture keys are on. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_nvda_remote_gesture_keys" tools:ignore="MissingTranslation">Gesture keys</string>
+    <!-- Action on the Gesture keys screen of NVDA Remote that gives the gestures their default keys again. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_reset_nvda_remote_gesture_keys" tools:ignore="MissingTranslation">Reset gesture keys</string>
+    <!-- Confirmation of Reset gesture keys on the Gesture keys screen of NVDA Remote. [CHAR_LIMIT=NONE] -->
+    <string name="nvda_remote_gesture_keys_reset_confirm" tools:ignore="MissingTranslation">Reset gesture keys to the default keys?</string>
+    <!-- Title of the list of modifier keys, such as NVDA, Ctrl and Shift, pressed with the key a gesture sends, on the Gesture keys screen of NVDA Remote. [CHAR_LIMIT=NONE] -->
+    <string name="nvda_remote_gesture_key_modifiers" tools:ignore="MissingTranslation">Modifier keys</string>
+    <!-- Name of the Applications key of a Windows keyboard, which opens the context menu, in the list of keys of NVDA Remote > Gesture keys. [CHAR_LIMIT=NONE] -->
+    <string name="nvda_remote_key_applications" tools:ignore="MissingTranslation">Applications</string>
+    <!-- Setting on the NVDA Remote screen, and title of its screen: saved connections, each with its own relay server, port, channel key and mode. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_nvda_remote_profiles" tools:ignore="MissingTranslation">Connection profiles</string>
+    <!-- Action on the Connection profiles screen of NVDA Remote that adds a profile with the settings of the NVDA Remote screen. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_add_nvda_remote_profile" tools:ignore="MissingTranslation">Add connection profile</string>
+    <!-- Suggested name of a new NVDA Remote connection profile. [CHAR_LIMIT=NONE] -->
+    <string name="nvda_remote_profile_new_name" tools:ignore="MissingTranslation">Connection profile <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <!-- Error when an NVDA Remote connection profile gets the name of another one. [CHAR_LIMIT=NONE] -->
+    <string name="nvda_remote_profile_name_taken" tools:ignore="MissingTranslation">A connection profile is already called <xliff:g id="name" example="Office">%1$s</xliff:g></string>
+    <!-- Command that connects NVDA Remote with the NVDA Remote link (nvdaremote://...) in the text of the focused item or on the clipboard. [CHAR_LIMIT=NONE] -->
+    <string name="shortcut_nvda_remote_connect_link" tools:ignore="MissingTranslation">Connect with NVDA Remote link</string>
+    <!-- Spoken when Connect with NVDA Remote link finds no valid NVDA Remote link. [CHAR_LIMIT=NONE] -->
+    <string name="nvda_remote_no_link" tools:ignore="MissingTranslation">No NVDA Remote link in the focused item or on the clipboard</string>
+    <!-- Question before an NVDA Remote link connects in the mode where the computer controls this phone. The placeholder is the relay server of the link. Buttons: Yes, No. [CHAR_LIMIT=NONE] -->
+    <string name="nvda_remote_allow_control" tools:ignore="MissingTranslation">Allow <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> to control this phone?</string>
   <!-- Talkback service detail intro for Android T and above. [CHAR_LIMIT=NONE] -->
   <string name="sandfly_service_intro">SandFly provides spoken feedback so that you can use your device without looking at the screen. SandFly can be helpful for people who have difficulty seeing the screen.</string>
 </resources>

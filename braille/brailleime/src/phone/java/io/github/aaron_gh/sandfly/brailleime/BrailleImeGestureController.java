@@ -142,7 +142,7 @@ public class BrailleImeGestureController {
         (action == BrailleImeAction.DELETE_CHARACTER_OR_PREVIOUS_ITEM
                 || action == BrailleImeAction.DELETE_WORD)
             && brailleImeActor.isNothingToDelete();
-    boolean result = brailleImeActor.performAction(action);
+    boolean result = brailleImeActor.performKeyboardAction(action);
     performFeedback(action, nothingToDelete);
     performLogging(action, currentActions.equals(defaultActions));
     return result;
