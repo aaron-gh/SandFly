@@ -83,7 +83,7 @@ To record the installer as a normal install again, run `adb install -r sandfly.a
 
 ### Shizuku {#updates-shizuku}
 
-[Shizuku](https://shizuku.rikka.app) is an app that runs commands for other apps with the permissions of adb. With Shizuku running and allowing SandFly, SandFly grants itself permissions that Android gives only through adb, and runs commands that only adb can run. SandFly needs Shizuku version 11 or later.
+[Shizuku](https://shizuku.rikka.app) is an app that runs commands for other apps with the permissions of adb. With Shizuku running and allowing SandFly, SandFly grants itself permissions that Android gives only through adb, and runs commands that only adb can run. SandFly needs Shizuku version 11 or later. Shizuku 13.6.0 can't start SandFly's service on some MediaTek and Transsion phones, and SandFly then says "Shizuku couldn't start SandFly's service"; Shizuku 13.5.4 works on them.
 
 #### Set up Shizuku {#updates-shizuku-setup}
 
@@ -107,7 +107,7 @@ Without Shizuku or root, these features are unavailable or work in a limited way
 - The switches of the SandFly quick settings panel, such as Wi-Fi, Bluetooth, mobile data and airplane mode, and its brightness, auto-rotate, night light, extra dim, color and display size controls. Without Shizuku or root, some switches open the settings of the system instead. See [](#display).
 - The clipboard history adds text copied in other apps only through Shizuku or root, with **Add copies from other apps** in **Settings** of the history. See [](#typing).
 - Gboard plays its own key feedback, such as **Vibrate on keypress**, while you explore its keys only through Shizuku or root. See [](#typing).
-- Commands that run the accessibility shortcut of another accessibility service. See [](#commands).
+- Commands that run the accessibility shortcut of another accessibility service. An accessibility service that doesn't use the accessibility button, such as TalkBack, is turned on and off without Shizuku once SandFly has the permission to change secure settings. See [](#commands).
 - The **App tiles** and **System tiles** commands, and **Add system tile** in the quick settings panel settings. Without Shizuku or root, a tile works only if it is in the system quick settings, and **Add system tile** looks through the system quick settings to find the tiles. See [](#commands-categories) and [](#display-quick-settings).
 - App shortcuts that an app adds while it runs, and shortcuts that only the home screen app may open, are listed only through Shizuku or root. See [](#gestures-app-shortcuts).
 - Scripts and macros that press keys, or type text where there is no text field, and macro steps that change the quick settings controls listed above. See [](#scripts) and [](#macros).
@@ -144,7 +144,7 @@ The commands are:
   adb shell appops set io.github.aaron_gh.sandfly RECEIVE_SENSITIVE_NOTIFICATIONS allow
   ```
 
-- For moving accessibility shortcuts from Backtalk Aaron. See [](#getting-started-backtalk).
+- For moving accessibility shortcuts from Backtalk Aaron, see [](#getting-started-backtalk), and for turning accessibility services on and off without Shizuku:
 
   ```
   adb shell pm grant io.github.aaron_gh.sandfly android.permission.WRITE_SECURE_SETTINGS

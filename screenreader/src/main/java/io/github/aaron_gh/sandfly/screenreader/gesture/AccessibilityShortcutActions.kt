@@ -7,16 +7,20 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import android.provider.Settings
 import android.util.Log
 import android.view.accessibility.AccessibilityManager
+import io.github.aaron_gh.sandfly.screenreader.migration.ComponentLists
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuCommand
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuGrants
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
 
 /**
  * Actions that run another feature's accessibility shortcut, such as Reading mode or Gemini's
  * Guided Vision, as Android's accessibility button or volume keys would, without the feature taking
  * one of those shortcuts. A feature that is an activity is started; one that is an accessibility
- * service needs Shizuku, which runs the shortcut as the shell user.
+ * service needs Shizuku, which runs the shortcut as the shell user. A service that doesn't ask for
+ * the accessibility button is turned on or off by SandFly itself when it may change secure settings.
  */
 object AccessibilityShortcutActions {
   private const val TAG = "A11yShortcutActions"
@@ -39,6 +43,16 @@ object AccessibilityShortcutActions {
 
   /** A feature that has an accessibility shortcut, and the action that runs it. */
   data class Target(val label: String, val value: String)
+
+  /** How running an accessibility shortcut ended. */
+  enum class Result {
+    RAN,
+    FAILED,
+    /** It runs only through Shizuku, which isn't running or isn't in this build. */
+    NEEDS_SHIZUKU,
+    /** Shizuku runs, but didn't start SandFly's service, which runs the shortcut. */
+    SHIZUKU_SERVICE_NOT_STARTED,
+  }
 
   /** Returns whether [value] is an action that runs an accessibility shortcut. */
   @JvmStatic fun isAction(value: String?): Boolean = component(value) != null
@@ -85,14 +99,6 @@ object AccessibilityShortcutActions {
   private fun services(context: Context): List<AccessibilityServiceInfo> =
     context.getSystemService(AccessibilityManager::class.java)?.installedAccessibilityServiceList.orEmpty()
 
-  /**
-   * Returns whether the action saved as [value] can't run because its feature accepts only
-   * Android's shortcut, which SandFly runs through Shizuku, and Shizuku isn't available.
-   */
-  @JvmStatic
-  fun needsShizuku(context: Context, value: String?): Boolean =
-    component(value) in ANDROID_ONLY && !ShizukuShell.isAvailable(context)
-
   /** Returns the feature's name, or null when [value] isn't one of these actions. */
   @JvmStatic
   fun label(context: Context, value: String?): String? {
@@ -109,14 +115,15 @@ object AccessibilityShortcutActions {
   }
 
   /**
-   * Runs the accessibility shortcut of the action saved as [value]. [onDone] gets whether it ran,
-   * at once for an activity, or when Shizuku has run it.
+   * Runs the accessibility shortcut of the action saved as [value]. [onDone] gets how it ended, at
+   * once for an activity or a service turned on or off by SandFly itself, or when Shizuku has run
+   * it.
    */
   @JvmStatic
-  fun run(context: Context, value: String, onDone: (Boolean) -> Unit) {
+  fun run(context: Context, value: String, onDone: (Result) -> Unit) {
     val component = component(value)
     if (component == null) {
-      onDone(false)
+      onDone(Result.FAILED)
       return
     }
     val service = service(context, component)
@@ -126,9 +133,13 @@ object AccessibilityShortcutActions {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
           service.flags and AccessibilityServiceInfo.FLAG_REQUEST_ACCESSIBILITY_BUTTON != 0 &&
           service.resolveInfo.serviceInfo.applicationInfo.targetSdkVersion > Build.VERSION_CODES.Q
+      if (!opens && turnOnOrOff(context, component)) {
+        onDone(Result.RAN)
+        return
+      }
       val argument = component.flattenToString() + if (opens) ShizukuCommand.BUTTON else ""
       Log.i(TAG, "Accessibility service shortcut $argument through Shizuku")
-      ShizukuShell.run(
+      ShizukuShell.runFor(
         context,
         ShizukuCommand.ACCESSIBILITY_SHORTCUT,
         argument,
@@ -138,7 +149,7 @@ object AccessibilityShortcutActions {
     }
     if (component in ANDROID_ONLY) {
       Log.i(TAG, "Accessibility shortcut activity $component through Shizuku")
-      ShizukuShell.run(
+      ShizukuShell.runFor(
         context,
         ShizukuCommand.START_SHORTCUT_ACTIVITY,
         component.flattenToString(),
@@ -151,14 +162,14 @@ object AccessibilityShortcutActions {
       context.startActivity(
         shortcutIntent().setComponent(component).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
       )
-      onDone(true)
+      onDone(Result.RAN)
     } catch (e: ActivityNotFoundException) {
       Log.w(TAG, "No accessibility shortcut activity $component", e)
-      onDone(false)
+      onDone(Result.FAILED)
     } catch (e: SecurityException) {
       // Activities that only Android starts can be started as the shell user.
       Log.w(TAG, "Accessibility shortcut activity $component refused, trying Shizuku: $e")
-      ShizukuShell.run(
+      ShizukuShell.runFor(
         context,
         ShizukuCommand.START_SHORTCUT_ACTIVITY,
         component.flattenToString(),
@@ -167,9 +178,53 @@ object AccessibilityShortcutActions {
     }
   }
 
-  private fun logged(target: String, onDone: (Boolean) -> Unit): (Boolean) -> Unit = { ran ->
-    Log.i(TAG, "Shizuku accessibility shortcut $target: ${if (ran) "ran" else "failed"}")
-    onDone(ran)
+  private fun logged(target: String, onDone: (Result) -> Unit): (ShizukuShell.Outcome) -> Unit = { outcome ->
+    Log.i(TAG, "Shizuku accessibility shortcut $target: $outcome")
+    onDone(
+      when (outcome) {
+        ShizukuShell.Outcome.RAN -> Result.RAN
+        ShizukuShell.Outcome.FAILED -> Result.FAILED
+        ShizukuShell.Outcome.NOT_RUNNING -> Result.NEEDS_SHIZUKU
+        // In root mode, su started nothing: not a matter of Shizuku.
+        ShizukuShell.Outcome.NOT_STARTED ->
+          if (ShizukuShell.usesRoot()) Result.FAILED else Result.SHIZUKU_SERVICE_NOT_STARTED
+      }
+    )
+  }
+
+  /**
+   * Turns the accessibility service [component] on or off as Android's settings do, by writing the
+   * enabled services, when SandFly may change secure settings: granted with adb, or by SandFly
+   * through Shizuku before. Returns false when it can't, and Shizuku runs the shortcut instead.
+   * SandFly's own service is never changed here.
+   */
+  private fun turnOnOrOff(context: Context, component: ComponentName): Boolean {
+    if (component.packageName == context.packageName ||
+      !ShizukuGrants.Grant.WRITE_SECURE_SETTINGS.isGranted(context)
+    ) {
+      return false
+    }
+    val resolver = context.contentResolver
+    val name = component.flattenToString()
+    return try {
+      val enabled = Settings.Secure.getString(resolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
+      val without = ComponentLists.remove(enabled, name)
+      if (without != null) {
+        Log.i(TAG, "Turning off accessibility service $name")
+        Settings.Secure.putString(resolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, without)
+      } else {
+        Log.i(TAG, "Turning on accessibility service $name")
+        val added = (enabled.orEmpty().split(':').filter { it.isNotEmpty() } + name).joinToString(":")
+        val written = Settings.Secure.putString(resolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, added)
+        // On already while SandFly runs; set as Android's settings set it.
+        if (written) Settings.Secure.putInt(resolver, Settings.Secure.ACCESSIBILITY_ENABLED, 1)
+        written
+      }
+    } catch (e: RuntimeException) {
+      // SecurityException if the permission was taken back.
+      Log.w(TAG, "Could not turn accessibility service $name on or off: $e")
+      false
+    }
   }
 
   /** Describes the activity for the log: whether it's exported and enabled, and its permission. */
