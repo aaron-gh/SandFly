@@ -125,6 +125,24 @@ class ContinuousRecognitionTest {
   }
 
   @Test
+  fun google_sessionUsesTheDictationModel() {
+    val intent = startIntent(DictationSettings.GOOGLE_SERVICE)
+    assertEquals(
+      ContinuousRecognition.GOOGLE_DICTATION_MODEL,
+      intent.getStringExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL),
+    )
+  }
+
+  @Test
+  fun google_onceUsesTheFreeFormModel() {
+    val intent = startIntent(DictationSettings.GOOGLE_SERVICE, once = true)
+    assertEquals(
+      RecognizerIntent.LANGUAGE_MODEL_FREE_FORM,
+      intent.getStringExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL),
+    )
+  }
+
+  @Test
   fun google_getsASessionItAcceptsAsTheServiceChosenInAndroid() {
     val length = RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS
     val resolver = RuntimeEnvironment.getApplication().contentResolver
@@ -136,9 +154,19 @@ class ContinuousRecognitionTest {
     )
     val chosen = "voice_recognition_service"
     Settings.Secure.putString(resolver, chosen, DictationSettings.GOOGLE_SERVICE.flattenToString())
-    assertEquals(5 * 60_000, startIntent(null).getIntExtra(length, 0))
+    val google = startIntent(null)
+    assertEquals(5 * 60_000, google.getIntExtra(length, 0))
+    assertEquals(
+      ContinuousRecognition.GOOGLE_DICTATION_MODEL,
+      google.getStringExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL),
+    )
     Settings.Secure.putString(resolver, chosen, "com.example/.Recognizer")
-    assertEquals(0, startIntent(null).getIntExtra(length, 0))
+    val other = startIntent(null)
+    assertEquals(0, other.getIntExtra(length, 0))
+    assertEquals(
+      RecognizerIntent.LANGUAGE_MODEL_FREE_FORM,
+      other.getStringExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL),
+    )
   }
 
   @Test
