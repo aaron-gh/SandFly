@@ -18,6 +18,8 @@ package io.github.aaron_gh.sandfly.screenreader
 
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters
+import io.github.aaron_gh.sandfly.utils.Performance
 import io.github.aaron_gh.sandfly.utils.output.CopySelection
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -137,15 +139,51 @@ class CombiningMarkNavigationTest {
     assertEquals(threeSentencesWords, words)
   }
 
+  /** Says no phonetic letters, so a test walks only the selection. */
+  private class SilentPhoneticLetters : ProcessorPhoneticLetters(null, null) {
+    override fun speakPhoneticLetterForTraversedText(
+      isSandFlyPackage: Boolean,
+      letter: String,
+      eventId: Performance.EventId?,
+    ) {}
+  }
+
+  /**
+   * A traversal in copying mode that records the selection it asks the app for, and applies it to
+   * the node as the app does, so a move can be walked on.
+   */
+  private fun copyingTraversal(
+    node: AccessibilityNodeInfoCompat,
+    selections: MutableList<Pair<Int, Int>>,
+  ): GranularityTraversal {
+    val traversal =
+      GranularityTraversal(SilentPhoneticLetters(), CopySelection(), /* context= */ null)
+    traversal.setPipelineFeedbackReturner { feedback ->
+      for (part in feedback.failovers()) {
+        val action = part.nodeAction() ?: continue
+        if (action.actionId() != AccessibilityNodeInfoCompat.ACTION_SET_SELECTION) {
+          continue
+        }
+        val args = action.args()!!
+        val start = args.getInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_START_INT)
+        val end = args.getInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_END_INT)
+        selections += start to end
+        node.setTextSelection(start, end)
+      }
+      true
+    }
+    return traversal
+  }
+
   @Test
   fun theSelectionKeepsGrowingAcrossAWordBoundary() {
-    val traversal = traversal()
     val text = "ഞാൻ അവിടെ"
     val node = editText(text, selection = 0)
-    var end = 0
-    val ends = mutableListOf<Int>()
+    val selections = mutableListOf<Pair<Int, Int>>()
+    val traversal = copyingTraversal(node, selections)
+    var cursor = 0
     while (true) {
-      node.setTextSelection(0, end)
+      node.setTextSelection(0, cursor)
       val range =
         traversal.traverseCharacterInFrameworkText(
           node,
@@ -153,13 +191,14 @@ class CombiningMarkNavigationTest {
           /* selectionMode= */ true,
           null,
         ) ?: break
-      end = range[1]
-      ends += end
+      cursor = range[1]
     }
-    // Every stop moves the end of the selection on, across the space between the words too, so the
-    // selection grows rather than being cleared at the word boundary.
-    assertTrue(ends.zipWithNext().all { (first, second) -> second > first })
-    assertEquals(text.length, ends.last())
+    // The selection keeps its start and its end grows at every stop, across the space between the
+    // two words, so it grows rather than being cleared at the word boundary.
+    assertTrue(selections.isNotEmpty())
+    assertTrue(selections.all { (start, _) -> start == 0 })
+    assertTrue(selections.zipWithNext().all { (first, second) -> second.second > first.second })
+    assertEquals(text.length, selections.last().second)
   }
 
   @Test
