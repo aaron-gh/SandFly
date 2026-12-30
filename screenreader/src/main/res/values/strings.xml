@@ -2527,6 +2527,8 @@
     <string name="pref_reduce_window_delay_title">Turn off animations</string>
     <!-- Summary of the setting that turns off animations so that SandFly reads new screens faster. [CHAR LIMIT=NONE] -->
     <string name="pref_reduce_window_delay_summary">SandFly reads new screens faster when animations are off. This turns off animations for the whole phone.</string>
+    <!-- Title of the Display setting that raises the system screen brightness when it is too low to see while SandFly is turned off or paused, and sets it back when SandFly runs again. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_raise_brightness_while_off" tools:ignore="MissingTranslation">Raise brightness while SandFly is off or paused</string>
 
     <!--
       Source: Preference title.

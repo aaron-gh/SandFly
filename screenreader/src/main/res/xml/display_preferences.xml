@@ -9,6 +9,10 @@
       android:key="@string/pref_reduce_window_delay_key"
       android:summary="@string/pref_reduce_window_delay_summary"
       android:title="@string/pref_reduce_window_delay_title"/>
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+      android:defaultValue="@bool/pref_raise_brightness_while_off_default"
+      android:key="@string/pref_raise_brightness_while_off_key"
+      android:title="@string/title_pref_raise_brightness_while_off"/>
   <io.github.aaron_gh.sandfly.screenreader.wallpaper.SandFlyWallpaperPreference
       android:key="@string/pref_sandfly_wallpaper_key"
       android:persistent="false"
