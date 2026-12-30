@@ -20,6 +20,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters
 import io.github.aaron_gh.sandfly.utils.Performance
+import io.github.aaron_gh.sandfly.utils.input.CursorGranularity
 import io.github.aaron_gh.sandfly.utils.output.CopySelection
 import java.util.Locale
 import org.junit.Assert.assertEquals
@@ -77,6 +78,16 @@ class CombiningMarkNavigationTest {
     }
 
   private fun traversal() = GranularityTraversal(null, CopySelection(), null)
+
+  /** Text an app moves through itself, as the text of a page in a news app is. */
+  private fun webText(nodeText: String) =
+    AccessibilityNodeInfoCompat.wrap(AccessibilityNodeInfo.obtain()).apply {
+      className = "android.widget.TextView"
+      packageName = "example.app"
+      text = nodeText
+      addAction(AccessibilityNodeInfoCompat.ACTION_NEXT_HTML_ELEMENT)
+      movementGranularities = AccessibilityNodeInfoCompat.MOVEMENT_GRANULARITY_WORD
+    }
 
   /** The app's own move, the one the framework makes where SandFly leaves the move to it. */
   private fun appMove(text: String, forward: Boolean, cursor: Int): IntArray? =
@@ -257,6 +268,18 @@ class CombiningMarkNavigationTest {
     assertEquals(listOf("അവിടെ", "പോയിരുന്നു", "ഇത്"), words)
     // Every move was SandFly's, and each one grew the selection by a word.
     assertEquals(3, selections.size)
+  }
+
+  @Test
+  fun aWordMoveOverStaticTextTheAppCannotWalkIsMadeHere() {
+    // The app moves through this text itself, and its own rule stops at the first word that ends in
+    // a vowel sign, so the text would never be read past it.
+    val node = webText("ഞാൻ അവിടെ പോയിരുന്നു")
+    assertFalse(GranularityTraversal.shouldHandleGranularityTraversalInSandFly(node))
+    assertTrue(traversal().handlesWordTheAppCannotMove(node, CursorGranularity.WORD))
+    // Another granularity, and text whose words the app reaches, are left to the app.
+    assertFalse(traversal().handlesWordTheAppCannotMove(node, CursorGranularity.LINE))
+    assertFalse(traversal().handlesWordTheAppCannotMove(webText("one two"), CursorGranularity.WORD))
   }
 
   @Test

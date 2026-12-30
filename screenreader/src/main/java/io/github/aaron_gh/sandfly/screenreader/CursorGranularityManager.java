@@ -735,7 +735,8 @@ public class CursorGranularityManager {
         if (moved) {
           return SUCCESS;
         }
-      } else if (granularityTraversal.handles(currentNode)) {
+      } else if (granularityTraversal.handles(currentNode)
+          || granularityTraversal.handlesWordTheAppCannotMove(currentNode, requestedGranularity)) {
         boolean moved =
             granularityTraversal.traverseAtGranularity(
                 currentNode, requestedGranularity.value, forward, eventId);

@@ -140,6 +140,28 @@ public final class GranularityTraversal {
   }
 
   /**
+   * Whether a word move over {@code node} is made by SandFly's own traversal even though the app
+   * moves through the text. The app's word rule stops at a word that ends in a character that is
+   * neither a letter nor a digit, so a text it moves through would never be read past the first
+   * such word: on the static text of a news page that is the first word, and then nothing, in
+   * reading and in copying mode alike.
+   *
+   * <p>A text whose words the app reaches is left to the app. Edit text and selectable text are
+   * moved through by the word takeover instead, which is not this.
+   */
+  boolean handlesWordTheAppCannotMove(
+      AccessibilityNodeInfoCompat node, CursorGranularity granularity) {
+    if (granularity != CursorGranularity.WORD || shouldHandleGranularityTraversalInSandFly(node)) {
+      return false;
+    }
+    boolean editing = Role.getRole(node) == Role.ROLE_EDIT_TEXT && node.isFocused();
+    if (editing || AccessibilityNodeInfoUtils.isNonEditableSelectableText(node)) {
+      return false;
+    }
+    return hasWordTheAppCannotReach(getIterableTextForAccessibility(node));
+  }
+
+  /**
    * Returns {@code true} if talkback should handle granularity traversal.
    *
    * <p>Following cases are handled within Talkback:
