@@ -74,6 +74,13 @@ object BrowseBuffers {
   private val buffers = HashMap<Int, BrowseBuffer>()
   private val stale = HashSet<Int>()
 
+  /**
+   * The windows whose page scrolled after the read of its buffer began, with the count of changes
+   * at the scroll: where the buffer has its items on the screen is out of date until a read that
+   * began after the scroll ends.
+   */
+  private val scrolledAt = HashMap<Int, Int>()
+
   /** How long after a change in a page its buffer is read again, so that a burst of changes is one read. */
   private const val READ_DELAY_MS = 150L
 
@@ -949,6 +956,34 @@ object BrowseBuffers {
   fun bufferAt(windowId: Int, x: Float, y: Float): BrowseBuffer? =
     bufferIn(windowId)?.takeIf { it.contains(x, y) }
 
+  /**
+   * Whether [buffer], of the page in window [windowId], has the item at [x], [y] where the page
+   * shows it now, so that a touch there can go by the buffer. After the page scrolled, such as to
+   * a heading that a link on it goes to, the buffer has its items where they were until the page is
+   * read again, which takes seconds on a long page: the item that the buffer has at [x], [y] is
+   * read from the page, and must be where it was. Nothing there counts as out of date.
+   */
+  @JvmStatic
+  fun isPlaceCurrent(windowId: Int, buffer: BrowseBuffer, x: Float, y: Float): Boolean {
+    if (windowId !in scrolledAt) return true
+    // The read that the scroll started begins now, rather than after its wait.
+    readAtOnce(windowId)
+    val index = buffer.itemAt(x, y, /* distancePx= */ 0f, 0, 0)
+    if (index < 0) return false
+    val item = buffer.items[index]
+    // An item of several runs of text has their bounds together, which no node of it has.
+    if (item.runs.isNotEmpty()) return false
+    return try {
+      if (!item.node.refresh()) return false
+      val now = Rect()
+      item.node.getBoundsInScreen(now)
+      now == item.bounds
+    } catch (e: RuntimeException) {
+      LogUtils.w(TAG, "Could not read a web item again: %s", e)
+      false
+    }
+  }
+
   private fun bufferIn(windowId: Int): BrowseBuffer? {
     val buffer = buffers[windowId] ?: return null
     val current =
@@ -956,6 +991,7 @@ object BrowseBuffers {
         if (!buffer.root.refresh()) {
           buffers.remove(windowId)
           stale.remove(windowId)
+          scrolledAt.remove(windowId)
           return null
         }
         quickRead(buffer.root)
@@ -981,6 +1017,9 @@ object BrowseBuffers {
         val windowId = event.windowId
         if (windowId in buffers) {
           markChanged(windowId)
+          if (event.eventType == AccessibilityEvent.TYPE_VIEW_SCROLLED) {
+            scrolledAt[windowId] = changes[windowId] ?: 0
+          }
         } else if (WEB_VIEW_CLASS.contentEquals(event.className)) {
           val source = event.source ?: return
           val page = pageOf(AccessibilityNodeInfoCompat.wrap(source)) ?: return
@@ -1166,6 +1205,7 @@ object BrowseBuffers {
       // The page is gone: the next move or touch finds what is there now.
       buffers.remove(windowId)
       stale.remove(windowId)
+      scrolledAt.remove(windowId)
       if (pendingWindow == windowId) {
         pendingMoves.clear()
         pendingWindow = -1
@@ -1174,6 +1214,8 @@ object BrowseBuffers {
     }
     val buffer = BrowseBuffer(page, items, complete)
     buffers[windowId] = buffer
+    // Read after the page last scrolled: its items are where the buffer has them.
+    scrolledAt[windowId]?.let { if (changesAtStart >= it) scrolledAt.remove(windowId) }
     // The moves past the part read before go on, by the whole page.
     runPendingMoves(windowId, lastChance = true)
     noteSelectedOption(windowId, buffer)
@@ -1196,6 +1238,7 @@ object BrowseBuffers {
     GeckoScroll.cancel()
     buffers.clear()
     stale.clear()
+    scrolledAt.clear()
     noPage.clear()
     searching.clear()
     foundPages.clear()
@@ -1244,6 +1287,8 @@ object BrowseBuffers {
     val buffer = BrowseBuffer(page, builder.items, complete = !builder.stopped)
     buffers[page.windowId] = buffer
     if (buffer.complete) stale.remove(page.windowId)
+    // The items read are where the page shows them now.
+    scrolledAt.remove(page.windowId)
     dump(buffer.items)
     LogUtils.d(
       TAG,
