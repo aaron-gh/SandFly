@@ -54,6 +54,7 @@ internal class ControllingSide(
       service.getString(R.string.shortcut_value_nvda_remote_connect),
       service.getString(R.string.shortcut_value_nvda_remote_switch),
       service.getString(R.string.shortcut_value_nvda_remote_gesture_keys),
+      service.getString(R.string.shortcut_value_nvda_remote_connect_link),
     )
   private val gestureKeys = gestureKeys(service)
 

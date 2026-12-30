@@ -4925,6 +4925,7 @@
   <string name="shortcut_value_nvda_remote_connect" translatable="false">NVDA_REMOTE_CONNECT</string>
   <string name="shortcut_value_nvda_remote_switch" translatable="false">NVDA_REMOTE_SWITCH</string>
   <string name="shortcut_value_nvda_remote_gesture_keys" translatable="false">NVDA_REMOTE_GESTURE_KEYS</string>
+  <string name="shortcut_value_nvda_remote_connect_link" translatable="false">NVDA_REMOTE_CONNECT_LINK</string>
   <!-- Name of the NVDA modifier key in NVDA Remote > Gesture keys. -->
   <string name="nvda_remote_key_nvda" translatable="false">NVDA</string>
   <!-- Name of the Windows key in NVDA Remote > Gesture keys. -->

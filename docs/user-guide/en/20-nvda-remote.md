@@ -21,7 +21,13 @@ A computer that runs its own server in NVDA works the same way: set **Relay serv
 
 When the relay server sends a message, SandFly speaks it after "Server message", once for each new message from that server, or each time the server marks the message to be shown every time.
 
-The commands **Connect or disconnect NVDA Remote**, **Switch NVDA Remote input between phone and computer** and **Turn NVDA Remote gesture keys on or off** are in the **SandFly** category in **Commands**. They have no gestures or keys by default. See [](#commands).
+The commands **Connect or disconnect NVDA Remote**, **Connect with NVDA Remote link**, **Switch NVDA Remote input between phone and computer** and **Turn NVDA Remote gesture keys on or off** are in the **SandFly** category in **Commands**. They have no gestures or keys by default. See [](#commands).
+
+### Connect with a link {#nvda-remote-link}
+
+NVDA can copy a link to its connection, such as `nvdaremote://nvdaremote.com:6837?key=abc&mode=follower`, to send to the person who connects. **Connect with NVDA Remote link** finds such a link in the text of the focused item, such as a message, or else on the clipboard, and connects with its relay server, port, channel key and mode. The link isn't saved: the settings of **NVDA Remote** stay as they are. A session that runs ends first. Without a valid link, SandFly says "No NVDA Remote link in the focused item or on the clipboard".
+
+When the link's mode lets the computer control this phone, SandFly asks "Allow" with the relay server, "to control this phone?" first. **Yes** connects; **No** connects nothing. A link that lets this phone control the computer connects without asking.
 
 ### NVDA Remote settings {#nvda-remote-settings}
 

@@ -9384,6 +9384,12 @@
     <string name="nvda_remote_profile_new_name" tools:ignore="MissingTranslation">Connection profile <xliff:g id="number" example="2">%1$d</xliff:g></string>
     <!-- Error when an NVDA Remote connection profile gets the name of another one. [CHAR_LIMIT=NONE] -->
     <string name="nvda_remote_profile_name_taken" tools:ignore="MissingTranslation">A connection profile is already called <xliff:g id="name" example="Office">%1$s</xliff:g></string>
+    <!-- Command that connects NVDA Remote with the NVDA Remote link (nvdaremote://...) in the text of the focused item or on the clipboard. [CHAR_LIMIT=NONE] -->
+    <string name="shortcut_nvda_remote_connect_link" tools:ignore="MissingTranslation">Connect with NVDA Remote link</string>
+    <!-- Spoken when Connect with NVDA Remote link finds no valid NVDA Remote link. [CHAR_LIMIT=NONE] -->
+    <string name="nvda_remote_no_link" tools:ignore="MissingTranslation">No NVDA Remote link in the focused item or on the clipboard</string>
+    <!-- Question before an NVDA Remote link connects in the mode where the computer controls this phone. The placeholder is the relay server of the link. Buttons: Yes, No. [CHAR_LIMIT=NONE] -->
+    <string name="nvda_remote_allow_control" tools:ignore="MissingTranslation">Allow <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> to control this phone?</string>
   <!-- Talkback service detail intro for Android T and above. [CHAR_LIMIT=NONE] -->
   <string name="sandfly_service_intro">SandFly provides spoken feedback so that you can use your device without looking at the screen. SandFly can be helpful for people who have difficulty seeing the screen.</string>
 </resources>

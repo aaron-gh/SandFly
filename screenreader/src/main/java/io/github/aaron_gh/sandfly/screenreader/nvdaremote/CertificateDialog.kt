@@ -56,3 +56,28 @@ internal class CertificateDialog(
 
   override fun handleDialogDismiss() {}
 }
+
+/**
+ * Asks to allow the computer at [host], from an NVDA Remote link, to control this phone. Yes runs
+ * [onAllowed]; No connects nothing.
+ */
+internal class AllowControlDialog(
+  service: SandFlyService,
+  private val host: String,
+  private val onAllowed: () -> Unit,
+) : BaseDialog(service, R.string.nvda_remote_title, null) {
+  init {
+    setPositiveButtonStringRes(R.string.script_builder_yes)
+    setNegativeButtonStringRes(R.string.script_builder_no)
+  }
+
+  override fun getMessageString(): String = context.getString(R.string.nvda_remote_allow_control, host)
+
+  override fun getCustomizedView(inflater: LayoutInflater): View? = null
+
+  override fun handleDialogClick(buttonClicked: Int) {
+    if (buttonClicked == DialogInterface.BUTTON_POSITIVE) onAllowed()
+  }
+
+  override fun handleDialogDismiss() {}
+}

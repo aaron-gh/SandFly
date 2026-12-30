@@ -1550,6 +1550,11 @@ object Commands {
           available = !wear,
         )
         gesture(
+          R.string.shortcut_value_nvda_remote_connect_link,
+          R.string.shortcut_nvda_remote_connect_link,
+          available = !wear,
+        )
+        gesture(
           R.string.shortcut_value_nvda_remote_switch,
           R.string.shortcut_nvda_remote_switch,
           available = !wear,

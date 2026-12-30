@@ -2023,6 +2023,9 @@ public class GestureController {
               pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.requestedSpeech(message)));
     } else if (action.equals(service.getString(R.string.shortcut_value_nvda_remote_connect))) {
       NvdaRemote.toggleConnection();
+    } else if (action.equals(
+        service.getString(R.string.shortcut_value_nvda_remote_connect_link))) {
+      NvdaRemote.connectWithLink();
     } else if (action.equals(service.getString(R.string.shortcut_value_nvda_remote_switch))) {
       NvdaRemote.switchInput();
     } else if (action.equals(
