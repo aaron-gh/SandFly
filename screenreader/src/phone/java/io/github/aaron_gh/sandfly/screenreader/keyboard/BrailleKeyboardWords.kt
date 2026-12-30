@@ -104,6 +104,16 @@ internal object BrailleKeyboardWords : BrailleWordSource {
     return true
   }
 
+  override fun expandAbbreviation(
+    context: Context,
+    connection: InputConnection,
+    info: EditorInfo,
+    ending: Char,
+  ): String? = BrailleKeyboardAbbreviations.expand(context, connection, info, ending)
+
+  override fun undoAbbreviationExpansion(context: Context, connection: InputConnection): String? =
+    BrailleKeyboardAbbreviations.undo(context, connection)
+
   /**
    * The word list language for [locale]: the Word list language where it is of the same language
    * or no locale is given, else the word list of [locale], or null without one.

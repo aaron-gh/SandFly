@@ -219,6 +219,14 @@ When the number of suggestions changes while you type, SandFly announces it, suc
 
 SandFly takes as suggestions a popup window over the app, such as a dropdown list, or else the first list after the text field in its window. Only the suggestions on the screen can be reached; the number announced can include ones further down the list. To change the gestures, go to **Braille** > **Braille keyboard** > **Gestures** > **Basic controls**.
 
+#### Abbreviations {#braille-keyboard-abbreviations}
+
+With **Braille** > **Braille keyboard** > **Expand abbreviations** on, a space or new line typed after an abbreviation puts the text it stands for in its place, and SandFly says the text. The abbreviation is compared with the text that the braille was translated to, not with the cells, so it works in uncontracted and contracted braille with any braille table. Punctuation can come between: almt. followed by a space types the text followed by ". ". **Expand abbreviations** is off by default.
+
+To undo an expansion, swipe left, the default delete gesture, straight after it. The abbreviation comes back as typed, with the space or new line, and SandFly says "almt, expansion undone". **Submit text** leaves an abbreviation at the end of the text as typed.
+
+**Braille** > **Braille keyboard** > **Abbreviations** opens the list of abbreviations of the SandFly keyboard, also in **Typing** > **Physical keyboard** > **Abbreviations**: the abbreviations that you add there work with both keyboards. They expand as on the SandFly keyboard, including the rules for capitals; see [](#keyboards-abbreviations). The UEB contractions of the SandFly keyboard aren't used, as the braille tables have their own. Abbreviations aren't used in password, email address, web address and number fields, nor in fields marked for no suggestions.
+
 #### Other braille keyboard settings {#braille-keyboard-settings}
 
 In **Braille** > **Braille keyboard**:
@@ -231,6 +239,8 @@ In **Braille** > **Braille keyboard**:
 - **Announce autocomplete suggestions**: announces the number of autocomplete suggestions of the app when it changes. On by default. See [](#braille-keyboard-suggestions).
 - **Word suggestions**: the autocomplete suggestion gestures go through corrections and longer words for the word typed where the app shows no suggestions. Off by default. See [](#braille-keyboard-suggestions).
 - **Next word suggestions**: with **Word suggestions** on, the gestures go through the words likely to come next after a word and a space. Off by default. See [](#braille-keyboard-suggestions).
+- **Expand abbreviations**: a space or new line after an abbreviation of **Abbreviations** puts the text it stands for in its place. Off by default. See [](#braille-keyboard-abbreviations).
+- **Abbreviations**: the abbreviations and the text each stands for, the same list as in **Typing** > **Physical keyboard**. See [](#braille-keyboard-abbreviations).
 - **Return to the previous keyboard**: when you hide the braille keyboard with **Hide keyboard**, or leave its text field, SandFly changes back to the keyboard you used before it. **Switch to next keyboard** changes back to it too. Submit text, turning the screen off and rotating the screen don't change the keyboard. Open the braille keyboard again with **Switch to braille keyboard**. It doesn't apply while a braille display is connected. Off by default.
 - **Capitalize sentences**: types the first letter of a sentence as a capital, at the start of a field, after a new line, and after a full stop, question mark or exclamation mark followed by a space. It doesn't change password, email address, web address or number fields. Off by default.
 

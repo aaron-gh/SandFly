@@ -15,6 +15,8 @@
 
   <!-- Opens Custom braille characters. -->
   <string name="pref_brailleime_custom_characters" translatable="false">pref_brailleime_custom_characters</string>
+  <!-- Opens the Abbreviations list of Typing > Physical keyboard. -->
+  <string name="pref_brailleime_abbreviations" translatable="false">pref_brailleime_abbreviations</string>
 
   <!-- Category key -->
   <string name="pref_brailleime_preferences_category" translatable="false">pref_brailleime_preferences_category</string>

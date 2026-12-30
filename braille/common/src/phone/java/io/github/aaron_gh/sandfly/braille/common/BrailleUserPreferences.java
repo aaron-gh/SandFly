@@ -485,6 +485,23 @@ public class BrailleUserPreferences {
   }
 
   /**
+   * Reads whether a space or new line typed on the braille keyboard after an abbreviation of the
+   * Abbreviations list puts its text in its place. Off by default.
+   */
+  public static boolean readExpandAbbreviations(Context context) {
+    return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .getBoolean(context.getString(R.string.pref_brailleime_expand_abbreviations), false);
+  }
+
+  /** Writes whether the braille keyboard expands abbreviations. */
+  public static void writeExpandAbbreviations(Context context, boolean on) {
+    getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .edit()
+        .putBoolean(context.getString(R.string.pref_brailleime_expand_abbreviations), on)
+        .apply();
+  }
+
+  /**
    * Reads whether the braille keyboard changes back to the previous keyboard when it's hidden or
    * its text field is left.
    */
