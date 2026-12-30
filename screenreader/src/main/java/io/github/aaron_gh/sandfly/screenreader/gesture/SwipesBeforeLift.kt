@@ -88,7 +88,25 @@ object SwipesBeforeLift {
    * scroll in the app, as SandFly recognizes them only while it handles two-finger swipes.
    */
   @JvmStatic
-  fun hidesCategory(context: Context, key: String?, swipesBeforeLift: Boolean): Boolean {
+  fun hidesCategory(context: Context, key: String?, swipesBeforeLift: Boolean): Boolean =
+    hidesCategory(
+      context,
+      key,
+      swipesBeforeLift,
+      GestureLayout.handlesTwoFingerSwipes(SharedPreferencesUtils.getSharedPreferences(context)),
+    )
+
+  /**
+   * Returns whether the Gestures screen category with [key] is hidden, as [hidesCategory] does,
+   * with [twoFingerSwipes] whether SandFly handles two-finger swipes, such as in a gesture profile.
+   */
+  @JvmStatic
+  fun hidesCategory(
+    context: Context,
+    key: String?,
+    swipesBeforeLift: Boolean,
+    twoFingerSwipes: Boolean,
+  ): Boolean {
     if (key == null || key !in categoryKeys(context)) return false
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     if (key in twoStrokeCategoryKeys(context) && !twoStrokeSwipesOn(context, prefs)) return true
@@ -98,7 +116,7 @@ object SwipesBeforeLift {
     }
     if (swipesBeforeLift) return true
     return key == context.getString(R.string.pref_category_2finger_angle_shortcuts_key) &&
-      !GestureLayout.handlesTwoFingerSwipes(prefs)
+      !twoFingerSwipes
   }
 
   /**

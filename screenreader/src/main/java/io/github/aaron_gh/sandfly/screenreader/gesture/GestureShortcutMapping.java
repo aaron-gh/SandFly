@@ -7853,6 +7853,14 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     keys.add(context.getString(R.string.pref_swipes_before_lift_key));
     keys.add(context.getString(R.string.pref_android_gesture_navigation_key));
     keys.add(context.getString(R.string.pref_diagnosis_mode_key));
+    // With VoiceOver's or BlackBerry's gestures, two-finger swipes have the layout's commands only
+    // where SandFly handles them: on the Gestures screen, or in a profile, app or rule.
+    boolean skipTwoFingerSwipes =
+        GestureLayout.isOtherScreenReader(prefs) && !TwoFingerSwipes.isOnAnywhere(prefs);
+    if (GestureLayout.isOtherScreenReader(prefs) && !GestureLayout.handlesTwoFingerSwipes(prefs)) {
+      keys.add(AppGestures.KEY);
+      keys.add(ItemGestures.KEY);
+    }
 
     HashMap<Integer, String> newFingerPrintGestureIdToActionKey = new HashMap<>();
     for (int index = 0; index < NUMBER_OF_GESTURE_SET; index++) {
@@ -7886,11 +7894,9 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
           continue;
         }
 
-        // With VoiceOver's or BlackBerry's gestures, two-finger swipes that scroll in the app run
-        // nothing here.
-        if (isTwoFingerSwipe(gesture)
-            && GestureLayout.isOtherScreenReader(prefs)
-            && !GestureLayout.handlesTwoFingerSwipes(prefs)) {
+        // With VoiceOver's or BlackBerry's gestures, two-finger swipes that scroll in the app
+        // everywhere run nothing here.
+        if (isTwoFingerSwipe(gesture) && skipTwoFingerSwipes) {
           continue;
         }
 

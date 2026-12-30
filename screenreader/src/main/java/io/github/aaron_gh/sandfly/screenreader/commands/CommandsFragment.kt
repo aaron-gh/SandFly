@@ -228,11 +228,13 @@ internal fun readQuickTaskCategories(
 internal fun readGestureCategories(
   fragment: SandFlyBaseFragment,
   swipesBeforeLift: Boolean = SwipesBeforeLift.isOnByDefault(fragment.requireContext()),
+  twoFingerSwipes: Boolean = false,
 ): List<CommandBindings.GestureCategory> {
   fragment.addPreferencesFromResource(R.xml.gesture_preferences)
   return CommandBindings.gestureCategories(
     fragment.requireContext(),
     fragment.preferenceScreen,
     swipesBeforeLift,
+    twoFingerSwipes,
   )
 }

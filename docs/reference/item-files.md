@@ -182,7 +182,7 @@ A value name is 1 to 64 letters, digits, dots, dashes or underscores. In the tex
 }
 ```
 
-A gesture left out of `gestures` runs what it runs without the profile. `swipesBeforeLift` is optional: Recognize swipes before lifting in this profile. `swipeHoldOnLift` and `heldTouchExplores` are optional too: Run swipe and hold after lifting and Explore after gestures that run before lifting in this profile. A gesture set to `"DEFAULT"` or `""` is left out. The name Default is taken.
+A gesture left out of `gestures` runs what it runs without the profile. `swipesBeforeLift` is optional: Recognize swipes before lifting in this profile. `swipeHoldOnLift`, `heldTouchExplores` and `twoFingerSwipes` are optional too: Run swipe and hold after lifting, Explore after gestures that run before lifting and Handle two-finger swipes in SandFly in this profile. A gesture set to `"DEFAULT"` or `""` is left out. The name Default is taken.
 
 Export to file on the Gestures screen writes the gesture layout in use as one gesture profile, named after the layout, with every gesture. Import from file on the Gestures screen gives the gestures of the file's first gesture profile to the gesture layout in use, instead of adding a profile; gestures left out keep their commands, and `swipesBeforeLift` and the other profiles are not read.
 
@@ -229,7 +229,7 @@ An imported keymap is a custom keymap; choose it in Settings > Keyboard shortcut
 }
 ```
 
-Each item is one app, by its package name, and replaces what that app had. In `keys`, keys without `SandFly` work without the SandFly key. `swipeHoldOnLift` and `heldTouchExplores` are optional, as in gesture profiles, for that app.
+Each item is one app, by its package name, and replaces what that app had. In `keys`, keys without `SandFly` work without the SandFly key. `swipeHoldOnLift`, `heldTouchExplores` and `twoFingerSwipes` are optional, as in gesture profiles, for that app.
 
 ## Settings profiles
 

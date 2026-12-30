@@ -20,6 +20,8 @@ import android.os.Bundle
 import androidx.annotation.StringRes
 import androidx.preference.PreferenceGroup
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
+import io.github.aaron_gh.sandfly.screenreader.gesture.TwoFingerSwipes
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 
 /**
@@ -29,19 +31,43 @@ import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFra
  */
 abstract class GestureCommandsFragment(@StringRes title: Int) : NotificationCodeFragment(title) {
 
-  // The gestures that can be assigned, named and in order as on the Gestures screen.
-  protected var slots: List<CommandBindings.GestureSlot> = emptyList()
-    private set
+  // The gestures that can be assigned, named and in order as on the Gestures screen, with the
+  // two-finger swipes and 2 finger angle gestures.
+  private var allSlots: List<CommandBindings.GestureSlot> = emptyList()
 
   // The same gestures, in the categories of the Gestures screen.
-  protected var categories: List<CommandBindings.GestureCategory> = emptyList()
-    private set
+  private var allCategories: List<CommandBindings.GestureCategory> = emptyList()
+
+  // The two-finger swipes and 2 finger angle gestures, by preference key.
+  private var twoFingerKeys: Set<String> = emptySet()
+
+  /**
+   * Whether SandFly handles two-finger swipes where this screen's gestures run, so that they can be
+   * assigned here.
+   */
+  protected open fun handlesTwoFingerSwipes(): Boolean =
+    TwoFingerSwipes.isOnIn(requireContext(), null)
+
+  // The gestures that can be assigned, named and in order as on the Gestures screen.
+  protected val slots: List<CommandBindings.GestureSlot>
+    get() = if (handlesTwoFingerSwipes()) allSlots else allSlots.filter { it.baseKey !in twoFingerKeys }
+
+  // The same gestures, in the categories of the Gestures screen.
+  protected val categories: List<CommandBindings.GestureCategory>
+    get() =
+      if (handlesTwoFingerSwipes()) allCategories
+      else CommandBindings.withoutTwoFingerSwipes(requireContext(), allCategories)
 
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     preferenceManager.setStorageDeviceProtected()
-    // Read from the Gestures screen, which the screen built in code then replaces.
-    slots = readGestures(this)
-    categories = CommandBindings.gestureCategories(requireContext(), preferenceScreen)
+    // Read from the Gestures screen, which the screen built in code then replaces. Two-finger
+    // swipes are read also while Handle two-finger swipes in SandFly is off on the Gestures screen,
+    // since this screen's own switch decides whether they are shown.
+    addPreferencesFromResource(R.xml.gesture_preferences)
+    allCategories =
+      CommandBindings.gestureCategories(requireContext(), preferenceScreen, twoFingerSwipes = true)
+    allSlots = CommandBindings.gesturesOf(allCategories)
+    twoFingerKeys = GestureShortcutMapping.twoFingerSwipeKeys(requireContext())
     super.onCreatePreferences(savedInstanceState, rootKey)
   }
 

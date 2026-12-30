@@ -23,6 +23,7 @@ import androidx.preference.PreferenceManager
 import androidx.preference.PreferenceScreen
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
 import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks
 import io.github.aaron_gh.sandfly.utils.FeatureSupport
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
@@ -87,6 +88,28 @@ class QuickTaskSlotsTest {
         CommandBindings.quickTaskCategories(context, gesturesScreen(), false)
       )
     assertTrue(quickTasks.any { it.baseKey == swipeUp })
+  }
+
+  @Test
+  fun profilesAppsAndRulesListTwoFingerSwipesOnlyWhileTheyHandleThem() {
+    assumeTrue(FeatureSupport.isMultiFingerGestureSupported())
+    setHandlesTwoFingerSwipes(false)
+    val swipeUp = s(R.string.pref_shortcut_2finger_swipe_up_key)
+    val angles = s(R.string.pref_category_2finger_angle_shortcuts_key)
+    val all =
+      CommandBindings.gestureCategories(context, gesturesScreen(), false, twoFingerSwipes = true)
+    assertTrue(CommandBindings.gesturesOf(all).any { it.baseKey == swipeUp })
+
+    val without = CommandBindings.withoutTwoFingerSwipes(context, all)
+    val left = CommandBindings.gesturesOf(without)
+    assertFalse(left.any { it.baseKey == swipeUp })
+    assertFalse(without.any { it.key == angles })
+    // Every other gesture stays.
+    val twoFinger = GestureShortcutMapping.twoFingerSwipeKeys(context)
+    assertEquals(
+      CommandBindings.gesturesOf(all).map { it.baseKey }.filter { it !in twoFinger },
+      left.map { it.baseKey },
+    )
   }
 
   @Test
