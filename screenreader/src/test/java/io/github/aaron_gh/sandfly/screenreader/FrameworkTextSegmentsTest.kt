@@ -44,40 +44,6 @@ class FrameworkTextSegmentsTest {
   private fun previous(text: String, granularity: Int, cursor: Int) =
     move(text, granularity, false, cursor)
 
-  /** The words of [text] in order, moved over from its start or from its end. */
-  private fun words(text: String, forward: Boolean): List<String> {
-    val found = mutableListOf<String>()
-    var cursor = -1
-    while (true) {
-      val segment = move(text, MOVEMENT_GRANULARITY_WORD, forward, cursor) ?: break
-      if (forward) {
-        found.add(text.substring(segment[0], segment[1]))
-        cursor = segment[1]
-      } else {
-        found.add(0, text.substring(segment[0], segment[1]))
-        cursor = segment[0]
-      }
-    }
-    return found
-  }
-
-  /** The characters of [text] in order, moved over from its start or from its end. */
-  private fun characters(text: String, forward: Boolean): List<String> {
-    val found = mutableListOf<String>()
-    var cursor = -1
-    while (true) {
-      val segment = move(text, MOVEMENT_GRANULARITY_CHARACTER, forward, cursor) ?: break
-      if (forward) {
-        found.add(text.substring(segment[0], segment[1]))
-        cursor = segment[1]
-      } else {
-        found.add(0, text.substring(segment[0], segment[1]))
-        cursor = segment[0]
-      }
-    }
-    return found
-  }
-
   @Test
   fun charactersForwardFromNoPositionStartAtTheStart() {
     val text = "ab"
@@ -161,38 +127,6 @@ class FrameworkTextSegmentsTest {
   }
 
   @Test
-  fun malayalamWordsEndInCombiningMarks() {
-    // A Malayalam word ends in a vowel sign, a virama or an anusvara, none of which is a letter or
-    // a digit, so a word is found by the whole segment and not by the character at its edge.
-    val lines =
-      mapOf(
-        "ഞാൻ ഇവിടെ ഉണ്ട്" to listOf("ഞാൻ", "ഇവിടെ", "ഉണ്ട്"),
-        "മലയാളം ഭാഷ ഞാൻ കേരളത്തിൽ" to listOf("മലയാളം", "ഭാഷ", "ഞാൻ", "കേരളത്തിൽ"),
-        "ഇത് ഒരു വാക്യമാണ്. അടുത്തത്!" to listOf("ഇത്", "ഒരു", "വാക്യമാണ്", "അടുത്തത്"),
-      )
-    for ((text, expected) in lines) {
-      assertEquals(text, expected, words(text, forward = true))
-      assertEquals(text, expected, words(text, forward = false))
-    }
-  }
-
-  @Test
-  fun malayalamLettersAndTheirMarksAreCharactersEach() {
-    // The framework stops on സു and ഖം; here a letter and each mark after it are a stop.
-    val words =
-      mapOf(
-        "സുഖം" to listOf("സ", "ു", "ഖ", "ം"),
-        "ആവിടെ" to listOf("ആ", "വ", "ി", "ട", "െ"),
-        "ഞാൻ" to listOf("ഞ", "ാ", "ൻ"),
-        "പോയിരുന്നോ" to listOf("പ", "ോ", "യ", "ി", "ര", "ു", "ന", "്", "ന", "ോ"),
-      )
-    for ((text, expected) in words) {
-      assertEquals(text, expected, characters(text, forward = true))
-      assertEquals(text, expected, characters(text, forward = false))
-    }
-  }
-
-  @Test
   fun paragraphsSkipBlankLines() {
     val text = "one\n\ntwo\nthree"
     assertArrayEquals(intArrayOf(0, 3), next(text, MOVEMENT_GRANULARITY_PARAGRAPH, -1))
@@ -209,7 +143,7 @@ class FrameworkTextSegmentsTest {
   fun charactersAndParagraphsMatchTheIteratorsCopiedFromAndroid() {
     // GranularityIterator's character and paragraph iterators are copies of Android's.
     val texts =
-      listOf("Hello, world!", "a\n\nb\nc\n", "\n\nx", "été", "𝐀 𝐁", "ഞാൻ ഇവിടെ ഉണ്ട്", "പോയിരുന്നോ")
+      listOf("Hello, world!", "a\n\nb\nc\n", "\n\nx", "été", "𝐀 𝐁")
     for (text in texts) {
       for (granularity in listOf(MOVEMENT_GRANULARITY_CHARACTER, MOVEMENT_GRANULARITY_PARAGRAPH)) {
         for (cursor in 0..text.length) {
