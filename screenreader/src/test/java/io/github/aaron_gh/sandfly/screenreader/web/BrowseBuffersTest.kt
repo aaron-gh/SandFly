@@ -266,6 +266,24 @@ class BrowseBuffersTest {
   }
 
   @Test
+  fun emptyParagraphsInsideWhatThePageListensToClicksOnAreNoItems() {
+    // Gecko marks everything inside an element with a click listener clickable. A heading inside a
+    // paragraph leaves empty paragraphs around it.
+    fun clickable(node: AccessibilityNodeInfo) = node.apply { isClickable = true }
+    val unlabelledButton = clickable(node(Rect(0, 500, 100, 540), "button"))
+    val page =
+      pageOf(
+        clickable(block("paragraph", clickable(node(Rect(0, 300, 0, 300), "strong")))),
+        clickable(text("Free or paid:", "heading")),
+        clickable(node(Rect(0, 400, 1000, 400), "paragraph")),
+        clickable(text("Free")),
+        unlabelledButton,
+      )
+    assertEquals(listOf("Free or paid:", "Free", ""), page.items.map { it.text })
+    assertEquals(wrap(unlabelledButton), page.items.last().node)
+  }
+
+  @Test
   fun anEditableRegionIsOneItem() {
     val editor =
       block("textField", text("Editable"), text(" text")).apply {

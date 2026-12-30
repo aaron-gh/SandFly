@@ -1340,7 +1340,7 @@ object BrowseBuffers {
       val count = WebTreeOrder.childCountOf(node)
       // A list's bullet is no stop of its own, even where Gecko lets it be clicked, as inside a
       // tree item; a number, as in an ordered list, is.
-      if (count == 0 && (isBullet(node) || isIcon(node))) return
+      if (count == 0 && (isBullet(node) || isIcon(node) || isEmptyText(node))) return
       if (insideControl &&
           !node.isFocusable &&
           !node.isEditable &&
@@ -1424,7 +1424,10 @@ object BrowseBuffers {
           }
           // A clickable section with nothing to stop at inside is an item of its own.
           // Inside a control, it is part of the control.
-          if (items.size == before && !insideControl && (hasText(node) || isActionable(node))) {
+          if (items.size == before &&
+              !insideControl &&
+              (hasText(node) || isActionable(node)) &&
+              !isEmptyText(node)) {
             add(node, ancestors)
           }
         }
@@ -1698,6 +1701,19 @@ object BrowseBuffers {
     }
     return icons > 0
   }
+
+  /**
+   * Whether [node] is a paragraph or run of text with no text, which takes no focus: Gecko marks
+   * everything inside an element that the page listens to clicks on clickable, and a page's HTML
+   * can leave empty paragraphs, as a heading inside a paragraph does, which are then read as
+   * unlabelled.
+   */
+  private fun isEmptyText(node: AccessibilityNodeInfoCompat): Boolean =
+    !hasText(node) &&
+      !node.isFocusable &&
+      !node.isEditable &&
+      !node.isCheckable &&
+      (chromeRole(node) == "paragraph" || BrowseRoles.isTextLevel(node))
 
   /** Chromium roles of runs of text within a line. */
   private val INLINE_ROLES =
