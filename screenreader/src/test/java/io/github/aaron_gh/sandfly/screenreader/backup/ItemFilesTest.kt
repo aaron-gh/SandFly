@@ -156,6 +156,23 @@ class ItemFilesTest {
   }
 
   @Test
+  fun profilesAndAppsKeepHandleTwoFingerSwipesInSandFly() {
+    imported(
+      """{"gestureProfiles":[{"name":"Reading","twoFingerSwipes":true,"gestures":{}}],
+         "apps":[{"package":"org.telegram.messenger","name":"Telegram","twoFingerSwipes":false,"gestures":{}}]}"""
+    )
+    val profileFile = ItemFiles.exportGestureProfiles(context)
+    val appFile = ItemFiles.exportApps(context)
+    prefs.edit().clear().commit()
+    imported(profileFile)
+    imported(appFile)
+    assertEquals(true, GestureProfiles.read(prefs).single().twoFingerSwipes)
+    val app = AppGestures.read(prefs).getValue("org.telegram.messenger")
+    assertEquals(false, app.twoFingerSwipes)
+    assertEquals(null, app.heldTouchExplores)
+  }
+
+  @Test
   fun importsAppsWithKeys() {
     val result =
       imported(

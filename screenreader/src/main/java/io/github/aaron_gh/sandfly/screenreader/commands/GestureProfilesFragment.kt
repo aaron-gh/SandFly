@@ -28,6 +28,7 @@ import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemFiles
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
 import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift
+import io.github.aaron_gh.sandfly.screenreader.gesture.TwoFingerSwipes
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 import io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference
 import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryKind
@@ -103,8 +104,9 @@ class GestureProfileFragment : NotificationCodeFragment(R.string.title_pref_gest
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     preferenceManager.setStorageDeviceProtected()
     // Read from the Gestures screen, which the screen built in code then replaces. All of them,
-    // since the profile's own Recognize swipes before lifting decides which are shown.
-    categories = readGestureCategories(this, swipesBeforeLift = false)
+    // since the profile's own Recognize swipes before lifting and Handle two-finger swipes in
+    // SandFly decide which are shown.
+    categories = readGestureCategories(this, swipesBeforeLift = false, twoFingerSwipes = true)
     super.onCreatePreferences(savedInstanceState, rootKey)
   }
 
@@ -183,11 +185,23 @@ class GestureProfileFragment : NotificationCodeFragment(R.string.title_pref_gest
         }
       )
     }
+    if (TwoFingerSwipes.isSupported()) {
+      screen.addPreference(
+        TwoFingerSwipesSwitch.create(context, profile.twoFingerSwipes) { value ->
+          update { it.copy(twoFingerSwipes = value) }
+        }
+      )
+    }
 
     // The categories and rows of the Gestures screen, with the list of commands it opens.
-    for (category in categories) {
+    val twoFingerSwipes = TwoFingerSwipes.isOnIn(context, profile.twoFingerSwipes)
+    val shown =
+      if (twoFingerSwipes) categories else CommandBindings.withoutTwoFingerSwipes(context, categories)
+    for (category in shown) {
       // Back-and-forth and angle gestures are off while swipes run before the finger lifts.
-      if (SwipesBeforeLift.hidesCategory(context, category.key, swipesBeforeLift)) continue
+      if (SwipesBeforeLift.hidesCategory(context, category.key, swipesBeforeLift, twoFingerSwipes)) {
+        continue
+      }
       addCategory(screen, category)
     }
     collapseCategories(screen)

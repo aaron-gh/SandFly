@@ -163,6 +163,16 @@ class SwipesBeforeLiftProfilesTest {
   }
 
   @Test
+  fun twoFingerAngleGesturesFollowTheSwitchOfAProfile() {
+    setDefault(false)
+    setHandlesTwoFingerSwipes(false)
+    assertFalse(SwipesBeforeLift.hidesCategory(context, twoFingerAngles, false, true))
+    assertTrue(SwipesBeforeLift.hidesCategory(context, twoFingerAngles, true, true))
+    setHandlesTwoFingerSwipes(true)
+    assertTrue(SwipesBeforeLift.hidesCategory(context, twoFingerAngles, false, false))
+  }
+
+  @Test
   fun twoFingerAngleGestureHasNoCommandWhileSwipesRunBeforeTheLift() {
     setHandlesTwoFingerSwipes(true)
     prefs

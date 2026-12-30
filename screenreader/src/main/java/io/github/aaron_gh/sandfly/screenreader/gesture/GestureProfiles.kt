@@ -58,12 +58,14 @@ object GestureProfiles {
 
   private const val HELD_TOUCH_EXPLORES = "heldTouchExplores"
 
+  private const val TWO_FINGER_SWIPES = "twoFingerSwipes"
+
   /** A gesture profile: its name and what each of its gestures runs. */
   /**
    * A gesture profile. [swipesBeforeLift] is whether swipes run before the finger lifts, and
    * [swipeHoldOnLift] whether its swipe and hold gestures run after the finger lifts, and
    * [heldTouchExplores] whether the rest of the touch explores after its gestures that run before
-   * lifting; null follows Default.
+   * lifting, and [twoFingerSwipes] whether SandFly handles two-finger swipes; null follows Default.
    */
   data class Profile(
     val id: String,
@@ -72,6 +74,7 @@ object GestureProfiles {
     val swipesBeforeLift: Boolean? = null,
     val swipeHoldOnLift: Boolean? = null,
     val heldTouchExplores: Boolean? = null,
+    val twoFingerSwipes: Boolean? = null,
   )
 
   @Volatile private var profiles: List<Profile> = emptyList()
@@ -87,6 +90,9 @@ object GestureProfiles {
   // use, or null when Default decides.
   @Volatile private var activeHeldTouchExplores: Boolean? = null
 
+  // Whether SandFly handles two-finger swipes in the profile in use, or null when Default decides.
+  @Volatile private var activeTwoFingerSwipes: Boolean? = null
+
   @JvmStatic
   fun load(prefs: SharedPreferences) {
     val read = read(prefs)
@@ -96,6 +102,7 @@ object GestureProfiles {
     active = profile?.gestures
     activeSwipeHoldOnLift = profile?.swipeHoldOnLift
     activeHeldTouchExplores = profile?.heldTouchExplores
+    activeTwoFingerSwipes = profile?.twoFingerSwipes
   }
 
   /**
@@ -109,6 +116,12 @@ object GestureProfiles {
    * use, or null when Default's switch decides, also for Default itself.
    */
   @JvmStatic fun activeHeldTouchExplores(): Boolean? = activeHeldTouchExplores
+
+  /**
+   * Whether SandFly handles two-finger swipes in the profile in use, or null when Default's switch
+   * decides, also for Default itself.
+   */
+  @JvmStatic fun activeTwoFingerSwipes(): Boolean? = activeTwoFingerSwipes
 
   /**
    * Returns the command that the gesture of preference key [gestureKey] runs in the profile in
@@ -286,6 +299,7 @@ object GestureProfiles {
           if (profile.has(SWIPES_BEFORE_LIFT)) profile.optBoolean(SWIPES_BEFORE_LIFT) else null,
           if (profile.has(SWIPE_HOLD_ON_LIFT)) profile.optBoolean(SWIPE_HOLD_ON_LIFT) else null,
           if (profile.has(HELD_TOUCH_EXPLORES)) profile.optBoolean(HELD_TOUCH_EXPLORES) else null,
+          if (profile.has(TWO_FINGER_SWIPES)) profile.optBoolean(TWO_FINGER_SWIPES) else null,
         )
       }
     } catch (e: JSONException) {
@@ -303,6 +317,7 @@ object GestureProfiles {
       profile.swipesBeforeLift?.let { json.put(SWIPES_BEFORE_LIFT, it) }
       profile.swipeHoldOnLift?.let { json.put(SWIPE_HOLD_ON_LIFT, it) }
       profile.heldTouchExplores?.let { json.put(HELD_TOUCH_EXPLORES, it) }
+      profile.twoFingerSwipes?.let { json.put(TWO_FINGER_SWIPES, it) }
       array.put(json)
     }
     return array.toString()
