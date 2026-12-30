@@ -49,6 +49,7 @@ import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.PackageManagerUtils;
 import io.github.aaron_gh.sandfly.utils.SpannableUtils;
 import io.github.aaron_gh.sandfly.utils.input.TextEventInterpretation;
+import io.github.aaron_gh.sandfly.utils.output.LanguageSwitch;
 import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
@@ -178,10 +179,13 @@ public final class InputTextFeedbackRules {
         AccessibilityInterpretationFeedbackUtils.safeTextInterpretation(
             eventOptions.eventInterpretation);
     boolean isCutAction = textEventInterpretation.getIsCutAction();
+    // Deleted text is said in the language of SandFly's keyboard in use, as typed text is.
     CharSequence removedText =
         refineInputText(
             context,
-            textEventInterpretation.getRemovedText(),
+            isCutAction
+                ? textEventInterpretation.getRemovedText()
+                : LanguageSwitch.markKeyboardLanguage(textEventInterpretation.getRemovedText()),
             globalVariables.getCountRepeatedSymbols());
     // The user can choose to hear the phonetic word with or in place of a letter they delete.
     AccessibilityEvent event = eventOptions.eventObject;
@@ -254,7 +258,8 @@ public final class InputTextFeedbackRules {
     if (phoneticInPlaceOfLetter.isPresent()) {
       return phoneticInPlaceOfLetter.get();
     }
-    CharSequence refined = refineInputText(context, addedText);
+    // Said in the language of SandFly's keyboard in use, where speech has a voice for it.
+    CharSequence refined = refineInputText(context, LanguageSwitch.markKeyboardLanguage(addedText));
     return globalVariables.getGlobalSayCapital()
         ? CompositorUtils.prependCapital(refined, context)
         : refined;
@@ -269,11 +274,17 @@ public final class InputTextFeedbackRules {
     TextEventInterpretation textEventInterpretation =
         AccessibilityInterpretationFeedbackUtils.safeTextInterpretation(
             eventOptions.eventInterpretation);
-    CharSequence initialWord = refineInputText(context, textEventInterpretation.getInitialWord());
+    boolean isPasteAction = textEventInterpretation.getIsPasteAction();
+    // A word typed is said in the language of SandFly's keyboard in use; pasted text isn't typed.
+    CharSequence initialWord =
+        refineInputText(
+            context,
+            isPasteAction
+                ? textEventInterpretation.getInitialWord()
+                : LanguageSwitch.markKeyboardLanguage(textEventInterpretation.getInitialWord()));
     CharSequence interpretationAddedText =
         refineInputText(context, textEventInterpretation.getAddedText());
 
-    boolean isPasteAction = textEventInterpretation.getIsPasteAction();
     boolean isInitialWordEmpty = TextUtils.isEmpty(initialWord);
 
     logString
@@ -371,23 +382,29 @@ public final class InputTextFeedbackRules {
     TextEventInterpretation textEventInterpretation =
         AccessibilityInterpretationFeedbackUtils.safeTextInterpretation(
             eventOptions.eventInterpretation);
-    CharSequence addedText =
-        refineInputText(
-            context,
-            textEventInterpretation.getAddedText(),
-            globalVariables.getCountRepeatedSymbols());
-    CharSequence removedText =
-        refineInputText(
-            context,
-            textEventInterpretation.getRemovedText(),
-            globalVariables.getCountRepeatedSymbols());
-    CharSequence changedText =
-        SpannableUtils.getSpannedFormattedString(
-            context.getString(R.string.template_text_replaced), addedText, removedText);
     boolean isPasteAction =
         AccessibilityInterpretationFeedbackUtils.safeTextInterpretation(
                 eventOptions.eventInterpretation)
             .getIsPasteAction();
+    // A word replaced while typing, such as by a correction, is said in the language of SandFly's
+    // keyboard in use.
+    CharSequence addedText =
+        refineInputText(
+            context,
+            isPasteAction
+                ? textEventInterpretation.getAddedText()
+                : LanguageSwitch.markKeyboardLanguage(textEventInterpretation.getAddedText()),
+            globalVariables.getCountRepeatedSymbols());
+    CharSequence removedText =
+        refineInputText(
+            context,
+            isPasteAction
+                ? textEventInterpretation.getRemovedText()
+                : LanguageSwitch.markKeyboardLanguage(textEventInterpretation.getRemovedText()),
+            globalVariables.getCountRepeatedSymbols());
+    CharSequence changedText =
+        SpannableUtils.getSpannedFormattedString(
+            context.getString(R.string.template_text_replaced), addedText, removedText);
     CharSequence spellingTextAddedState = isPasteAction ? "" : spelling(addedText, context);
     CharSequence notifyMaxLengthReachedState =
         AccessibilityNodeFeedbackUtils.notifyMaxLengthReachedStateText(

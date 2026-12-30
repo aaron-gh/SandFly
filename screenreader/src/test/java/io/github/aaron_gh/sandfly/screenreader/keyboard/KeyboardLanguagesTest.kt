@@ -135,6 +135,18 @@ class KeyboardLanguagesTest {
   }
 
   @Test
+  fun typingLanguage_isTheWordListLanguageWhereItIsChosen() {
+    assertNull(KeyboardLanguages.typingLanguage(context, prefs))
+    choose("en_us", "es")
+    setWordList("es")
+    assertEquals(WordLanguage.ES, KeyboardLanguages.typingLanguage(context, prefs))
+    KeyboardLanguages.switchLanguage(context, prefs, next = true)
+    assertEquals(WordLanguage.EN_US, KeyboardLanguages.typingLanguage(context, prefs))
+    setWordList("de")
+    assertNull(KeyboardLanguages.typingLanguage(context, prefs))
+  }
+
+  @Test
   fun switchLanguage_withOneLanguage_changesNothing() {
     choose("es")
     setWordList("en_us")

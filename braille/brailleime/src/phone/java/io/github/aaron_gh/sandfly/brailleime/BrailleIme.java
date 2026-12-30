@@ -119,6 +119,7 @@ import io.github.aaron_gh.sandfly.utils.math.NemethReader;
 import io.github.aaron_gh.sandfly.utils.OwnKeyboards;
 import io.github.aaron_gh.sandfly.utils.Performance;
 import io.github.aaron_gh.sandfly.utils.output.FeedbackController;
+import io.github.aaron_gh.sandfly.utils.output.LanguageSwitch;
 import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils.Constants;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.monitor.RecentUserInput;
@@ -358,6 +359,9 @@ public class BrailleIme extends InputMethodService {
       };
   // Set while the Switch to next braille table gesture changes the language, which it says itself.
   private boolean switchingBrailleTable;
+
+  /** Whether the keyboard is shown in a field, so that keyboard echo is in the table's language. */
+  private boolean typingInField;
   private int orientation;
   private boolean isVisible;
   private boolean activeSoundPlayed;
@@ -507,6 +511,8 @@ public class BrailleIme extends InputMethodService {
       if (shown) {
         returnToPreviousKeyboardOnFinishInput = true;
         useSubtypeOfTable();
+        typingInField = true;
+        followTypingLanguage();
         // Into or out of a field that takes braille cells: type cells there, text elsewhere.
         if (editBuffer != null && takesBrailleCells(info) != editBufferForCells) {
           editBuffer.commit(getImeConnection());
@@ -657,6 +663,8 @@ public class BrailleIme extends InputMethodService {
     super.onFinishInputView(finishingInput);
     // Of the teardown methods, this is the most reliable, so we use it to deactivate.
     BrailleImeLog.d(TAG, "onFinishInputView");
+    typingInField = false;
+    LanguageSwitch.clearKeyboardLanguage(this);
     playActiveSound(false);
     dismissDialogs();
     if (!keyboardView.isViewContainerCreated()) {
@@ -696,6 +704,8 @@ public class BrailleIme extends InputMethodService {
     super.onDestroy();
     BrailleImeLog.d(TAG, "onDestroy");
     cancelRestoreAfterSystem();
+    typingInField = false;
+    LanguageSwitch.clearKeyboardLanguage(this);
     instance = null;
     mainHandler.removeCallbacks(returnToPreviousKeyboardAfterFinishInput);
     escapeReminder.cancelTimer();
@@ -2000,6 +2010,15 @@ public class BrailleIme extends InputMethodService {
     }
   }
 
+  /**
+   * Gives speech the language of the braille table in use, which keyboard echo is said in where
+   * speech has a voice for it. A table of no language, such as Unicode braille, gives none.
+   */
+  private void followTypingLanguage() {
+    Code code = BrailleUserPreferences.readCurrentActiveInputCodeAndCorrect(this);
+    LanguageSwitch.setKeyboardLanguage(this, code.hasNoLanguage() ? null : code.getLocale());
+  }
+
   /** Whether the language tag {@code tag} is the language of the braille table {@code code}. */
   private static boolean isLanguageOf(String tag, Code code) {
     if (tag.isEmpty() || code.getLocale() == null) {
@@ -2470,6 +2489,9 @@ public class BrailleIme extends InputMethodService {
             }
             refreshEditBufferAndBrailleDisplay();
             useSubtypeOfTable();
+            if (typingInField) {
+              followTypingLanguage();
+            }
           } else if (key.equals(getString(R.string.pref_brailleime_layout_mode))) {
             // A slate layout, or back from one.
             if (keyboardView != null && keyboardView.isInputViewCreated()) {
