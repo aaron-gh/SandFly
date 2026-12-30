@@ -20,6 +20,7 @@ import android.graphics.Rect
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -221,6 +222,52 @@ class OffscreenNothingAheadTest {
     assertFalse(FocusProcessorForLogicalNavigation.isVerticalScrollLimit(0, 0, false))
     assertFalse(FocusProcessorForLogicalNavigation.isVerticalScrollLimit(-1, -1, true))
     assertFalse(FocusProcessorForLogicalNavigation.isVerticalScrollLimit(100, 100, false))
+  }
+
+  @Test
+  fun pageTarget_isOneViewHeightAwayInsideTheRange() {
+    // #562: a 1658 px ScrollView with a range of 2686 px scrolls from 0 to 1658.
+    assertEquals(1658, FocusProcessorForLogicalNavigation.nativePageTargetY(0, 1658, 2686, true))
+    assertEquals(342, FocusProcessorForLogicalNavigation.nativePageTargetY(2000, 1658, 2686, false))
+  }
+
+  @Test
+  fun pageTarget_atOrPastALimit_isLeftToTheLimitCheck() {
+    assertEquals(-1, FocusProcessorForLogicalNavigation.nativePageTargetY(1658, 1658, 2686, true))
+    assertEquals(-1, FocusProcessorForLogicalNavigation.nativePageTargetY(1028, 1658, 2686, true))
+    assertEquals(-1, FocusProcessorForLogicalNavigation.nativePageTargetY(1658, 1658, 2686, false))
+    assertEquals(-1, FocusProcessorForLogicalNavigation.nativePageTargetY(1000, 1658, 2686, false))
+  }
+
+  @Test
+  fun pageTarget_unknownRangeOrOffset_isNotGuessed() {
+    assertEquals(-1, FocusProcessorForLogicalNavigation.nativePageTargetY(0, 1658, -1, true))
+    assertEquals(-1, FocusProcessorForLogicalNavigation.nativePageTargetY(0, 1658, 0, true))
+    assertEquals(-1, FocusProcessorForLogicalNavigation.nativePageTargetY(0, 0, 2686, true))
+    assertEquals(-1, FocusProcessorForLogicalNavigation.nativePageTargetY(-1, 1658, 2686, true))
+    assertEquals(-1, FocusProcessorForLogicalNavigation.nativePageTargetY(2700, 1658, 2686, false))
+  }
+
+  @Test
+  fun pageTargetEvent_onlyWhereTheScrollLanded() {
+    val target = FocusProcessorForLogicalNavigation.nativePageTargetY(0, 1658, 2686, true)
+    assertTrue(FocusProcessorForLogicalNavigation.isPageTargetEvent(1658, 2686, target))
+    // Events of the scroll on its way to the target.
+    assertFalse(FocusProcessorForLogicalNavigation.isPageTargetEvent(1592, 2686, target))
+    assertFalse(FocusProcessorForLogicalNavigation.isPageTargetEvent(1657, 2686, target))
+    // The range shrank to the target: the limit check decides.
+    assertFalse(FocusProcessorForLogicalNavigation.isPageTargetEvent(1658, 1658, target))
+    // No known target.
+    assertFalse(FocusProcessorForLogicalNavigation.isPageTargetEvent(0, 2686, -1))
+  }
+
+  @Test
+  fun pageTargetEvent_viewWithVerticalPadding_neverMatches() {
+    // With 20 px of padding at the top and bottom, ScrollView pages by 1618 px and stops there.
+    val target = FocusProcessorForLogicalNavigation.nativePageTargetY(0, 1658, 2686, true)
+    assertFalse(FocusProcessorForLogicalNavigation.isPageTargetEvent(1618, 2686, target))
+    val back = FocusProcessorForLogicalNavigation.nativePageTargetY(2000, 1658, 2686, false)
+    assertFalse(FocusProcessorForLogicalNavigation.isPageTargetEvent(2000 - 1618, 2686, back))
   }
 
   @Test

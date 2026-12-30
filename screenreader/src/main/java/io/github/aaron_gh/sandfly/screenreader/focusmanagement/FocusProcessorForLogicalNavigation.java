@@ -7844,6 +7844,9 @@ public class FocusProcessorForLogicalNavigation {
             && isPlainVerticalScrollView(scrollable);
     @Nullable NativeScrollFinish finish =
         watchScrollViewEnd ? nativeScrollFinish(scrollable, pivot, contentUp) : null;
+    // Read before the scroll action, which moves the offset it starts from.
+    @Nullable NativePageScroll page =
+        watchScrollViewEnd && finish == null ? nativePageScroll(scrollable, contentUp) : null;
     // The next scroll callback resets lastScrollWasJump. Check the original swipe first.
     boolean finishRecoveredPage = lastScrollWasJump
         && followsPageRecovery(navigationAction.autoScrollAttempt, navigationSerial,
@@ -7957,6 +7960,10 @@ public class FocusProcessorForLogicalNavigation {
             if (finish != null) {
               track.scrollViewEnd.expectedY = finish.targetY();
               track.scrollViewEnd.expectedDeltaY = finish.targetY() - finish.startY();
+            } else if (page != null && track.quietAtStart) {
+              // A view still moving when the action came starts its page from another offset.
+              track.scrollViewEnd.pageTargetY = page.targetY();
+              track.scrollViewEnd.expectedDeltaY = page.targetY() - page.startY();
             }
             watchedScrollViewEnd = track.scrollViewEnd;
           }
@@ -8070,6 +8077,51 @@ public class FocusProcessorForLogicalNavigation {
     return new NativeScrollFinish(drawing.top, targetY, viewport, shown, scrollable.getChildCount());
   }
 
+  /** Where the page scroll action of a native ScrollView starts and ends. */
+  private record NativePageScroll(int startY, int targetY) {}
+
+  /**
+   * The offsets of the page scroll that the action of a native ScrollView makes from its current
+   * offset, or null when its end can't be told before the action.
+   */
+  @SuppressWarnings("deprecation") // The drawing rect of a native View includes its scroll offset.
+  private static @Nullable NativePageScroll nativePageScroll(
+      AccessibilityNodeInfoCompat scrollable, boolean towardBottom) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+      return null;
+    }
+    Rect drawing = new Rect();
+    scrollable.getBoundsInParent(drawing);
+    if (drawing.left != 0) {
+      return null;
+    }
+    int maxY = ScrollEventInterpreter.measuredVerticalScrollMax(scrollable.unwrap(), drawing.top);
+    int targetY = nativePageTargetY(drawing.top, drawing.height(), maxY, towardBottom);
+    return targetY < 0 ? null : new NativePageScroll(drawing.top, targetY);
+  }
+
+  /**
+   * Where a page scroll action of a native ScrollView without vertical padding ends: one view
+   * height from {@code scrollY}, as ScrollView and NestedScrollView move. Returns -1 when the page
+   * reaches or passes a limit, which {@link #isVerticalScrollLimit} confirms instead, or when the
+   * values are not a valid offset in a known range. With vertical padding the page is shorter, so
+   * the view never stops at this offset.
+   */
+  @VisibleForTesting
+  static int nativePageTargetY(int scrollY, int height, int maxScrollY, boolean towardBottom) {
+    if (maxScrollY <= 0 || height <= 0 || scrollY < 0 || scrollY > maxScrollY) {
+      return -1;
+    }
+    int targetY = towardBottom ? scrollY + height : scrollY - height;
+    return targetY > 0 && targetY < maxScrollY ? targetY : -1;
+  }
+
+  /** Whether a scroll event of the view reports it at the page target {@code targetY}. */
+  @VisibleForTesting
+  static boolean isPageTargetEvent(int scrollY, int maxScrollY, int targetY) {
+    return targetY > 0 && scrollY == targetY && maxScrollY > targetY;
+  }
+
   @SuppressWarnings("deprecation") // The view must still be at the original offset.
   private void finishShortNativeScroll(
       AccessibilityNodeInfoCompat scrollable, AccessibilityNodeInfoCompat pivot,
@@ -8106,6 +8158,12 @@ public class FocusProcessorForLogicalNavigation {
     int eventCount = -1;
     int expectedY = -1;
     int expectedDeltaY;
+    /** Where the page scroll of the action ends, or -1 when that isn't known. */
+    int pageTargetY = -1;
+    /** {@link #scrollEventCount} at the last event at {@link #pageTargetY}, or -1. */
+    private int pageEventCount = -1;
+    /** Whether the view was confirmed at the page target rather than at its limit. */
+    boolean confirmedPage;
 
     ScrollViewEnd(AccessibilityNodeInfoCompat node, long startedAt, boolean towardBottom) {
       this.node = node;
@@ -8115,21 +8173,43 @@ public class FocusProcessorForLogicalNavigation {
 
     void noteEvent(AccessibilityEvent event) {
       long elapsed = event.getEventTime() - startedAt;
-      if (elapsed >= 0
+      boolean limit =
+          isVerticalScrollLimit(event.getScrollY(), event.getMaxScrollY(), towardBottom);
+      boolean page = isPageTargetEvent(event.getScrollY(), event.getMaxScrollY(), pageTargetY);
+      if ((limit || page)
+          && elapsed >= 0
           && elapsed < WATCH_MAX_MS
           && event.getWindowId() == node.getWindowId()
-          && isVerticalScrollLimit(event.getScrollY(), event.getMaxScrollY(), towardBottom)
           && TextUtils.equals(event.getClassName(), node.getClassName())
           && node.unwrap().equals(
               Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
                   ? event.getSource(0)
                   : event.getSource())) {
-        eventCount = scrollEventCount;
+        if (limit) {
+          eventCount = scrollEventCount;
+        }
+        if (page) {
+          pageEventCount = scrollEventCount;
+        }
       }
     }
 
     @SuppressWarnings("deprecation") // The drawing rect confirms the immediate move.
     boolean isConfirmed() {
+      if (pageEventCount >= 0) {
+        // The scroll ends at the page target, so an event there with no event after it shows the
+        // view stopped. The refreshed offset must still be the target; otherwise it moved on.
+        boolean latest = pageEventCount == scrollEventCount;
+        pageEventCount = -1;
+        Rect drawing = new Rect();
+        if (latest && node.refresh()) {
+          node.getBoundsInParent(drawing);
+          if (drawing.left == 0 && drawing.top == pageTargetY) {
+            confirmedPage = true;
+            return true;
+          }
+        }
+      }
       if (expectedY >= 0) {
         int y = expectedY;
         expectedY = -1;
@@ -10450,6 +10530,8 @@ public class FocusProcessorForLogicalNavigation {
         }
         return;
       }
+      boolean reachedPageTarget =
+          reachedScrollViewEnd && scrollViewEnd != null && scrollViewEnd.confirmedPage;
       int deltaY = scrollDeltaSumY - scrollStartDeltaSumY;
       if (deltaY == 0 && reachedScrollViewEnd) {
         deltaY = scrollViewEnd.expectedDeltaY;
@@ -10473,11 +10555,13 @@ public class FocusProcessorForLogicalNavigation {
       learnOneEventList(track.scrollable, events, uptime - lastScrollEventUptime, deltaY);
       LogUtils.d(
           TAG,
-          "List stopped %d ms after the scroll: %d events, deltaY=%d, exact ScrollView end=%s.",
+          "List stopped %d ms after the scroll: %d events, deltaY=%d, exact ScrollView end=%s,"
+              + " page=%s.",
           elapsed,
           events,
           deltaY,
-          reachedScrollViewEnd);
+          reachedScrollViewEnd && !reachedPageTarget,
+          reachedPageTarget);
       listSettled = !finishedAfterFailedRead;
       if (!reachedScrollViewEnd) {
         track.scrollable.refresh();
