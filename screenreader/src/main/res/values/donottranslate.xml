@@ -4897,6 +4897,7 @@
   <string name="shortcut_value_switch_keyboard" translatable="false">SWITCH_KEYBOARD</string>
   <string name="shortcut_value_previous_keyboard" translatable="false">PREVIOUS_KEYBOARD</string>
   <string name="shortcut_value_character_count" translatable="false">CHARACTER_COUNT</string>
+  <string name="shortcut_value_character_count_of_focused_item" translatable="false">CHARACTER_COUNT_OF_FOCUSED_ITEM</string>
   <string name="shortcut_value_read_text_field" translatable="false">READ_TEXT_FIELD</string>
   <string name="shortcut_value_translate_text_field" translatable="false">TRANSLATE_TEXT_FIELD</string>
   <string name="shortcut_value_pause_or_resume_feedback">PAUSE_FEEDBACK</string>

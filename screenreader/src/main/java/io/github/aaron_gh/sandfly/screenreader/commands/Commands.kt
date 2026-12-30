@@ -1061,6 +1061,10 @@ object Commands {
           R.string.shortcut_delete_to_end_of_document,
         )
         gesture(R.string.shortcut_value_character_count, R.string.shortcut_character_count)
+        gesture(
+          R.string.shortcut_value_character_count_of_focused_item,
+          R.string.shortcut_character_count_of_focused_item,
+        )
         gesture(R.string.shortcut_value_read_text_field, R.string.shortcut_read_text_field)
         gesture(
           R.string.shortcut_value_translate_text_field,
