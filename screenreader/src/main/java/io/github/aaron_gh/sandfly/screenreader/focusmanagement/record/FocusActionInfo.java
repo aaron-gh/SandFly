@@ -107,6 +107,9 @@ public class FocusActionInfo {
   @InitialFocusType public final int initialFocusType;
   public final boolean forceMuteFeedback;
 
+  /** The current browse move refreshed its destination just before asking for focus. */
+  public final boolean browseTargetRefreshed;
+
   /** Whether the focus moved to another row of a grid, one of the {@code ColumnWrap} values. */
   public final int columnWrap;
 
@@ -187,6 +190,7 @@ public class FocusActionInfo {
     private @Nullable NavigationAction navigationAction = null;
     @InitialFocusType private int initialFocusType = UNDEFINED;
     private boolean forceMuteFeedback = false;
+    private boolean browseTargetRefreshed;
     private int focusedLinkIndex = -1;
     private int columnWrap = ColumnWrap.NONE;
 
@@ -200,6 +204,7 @@ public class FocusActionInfo {
       forceMuteFeedback = focusActionInfo.forceMuteFeedback;
       focusedLinkIndex = focusActionInfo.focusedLinkIndex;
       columnWrap = focusActionInfo.columnWrap;
+      // A copy for another focus action cannot vouch for the previous action's read.
     }
 
     public FocusActionInfo build() {
@@ -239,6 +244,12 @@ public class FocusActionInfo {
     @CanIgnoreReturnValue
     public Builder setFocusedLinkIndex(int focusedLinkIndex) {
       this.focusedLinkIndex = focusedLinkIndex;
+      return this;
+    }
+
+    @CanIgnoreReturnValue
+    public Builder setBrowseTargetRefreshed(boolean refreshed) {
+      browseTargetRefreshed = refreshed;
       return this;
     }
 
@@ -297,6 +308,7 @@ public class FocusActionInfo {
     forceMuteFeedback = builder.forceMuteFeedback;
     focusedLinkIndex = builder.focusedLinkIndex;
     columnWrap = builder.columnWrap;
+    browseTargetRefreshed = builder.browseTargetRefreshed;
   }
 
   /** Modifies accepted {@link FocusActionInfo}. */

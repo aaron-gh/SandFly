@@ -567,8 +567,10 @@ public class EventFilter {
     AccessibilityNodeInfoCompat node;
     if (prepared != null) {
       node = prepared.getNode();
-    } else if (touch || TraversalTreeCache.holdsCurrent(focusedNode)) {
-      // A touched item was read from the app as the finger reached it.
+    } else if (touch
+        || canUseBrowseRead(focusedNode, info)
+        || TraversalTreeCache.holdsCurrent(focusedNode)) {
+      // A touched item or a browse destination was read on the way to this action.
       node = focusedNode;
     } else {
       // Read the node again from the app, as after the action. Before the action, the app has no
@@ -631,6 +633,14 @@ public class EventFilter {
     spokenFirst =
         new SpokenFirst(focusedNode, node, saved, spoken, feedback.ttsOutput().orElse(null));
     return true;
+  }
+
+  // If the item already had focus, clearing it before the action can change the node.
+  @VisibleForTesting
+  static boolean canUseBrowseRead(AccessibilityNodeInfoCompat node, FocusActionInfo info) {
+    return info.browseTargetRefreshed
+        && info.sourceAction == FocusActionInfo.LOGICAL_NAVIGATION
+        && !node.isAccessibilityFocused();
   }
 
   /**
