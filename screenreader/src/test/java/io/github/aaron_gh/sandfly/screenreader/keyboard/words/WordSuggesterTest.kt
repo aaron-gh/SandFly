@@ -22,7 +22,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Corrections and suggestions from the real English (US) and German word lists. */
+/** Corrections and suggestions from the real English (US), German and Arabic word lists. */
 class WordSuggesterTest {
 
   private fun suggester(learned: LearnedWords = LearnedWords()) =
@@ -214,6 +214,32 @@ class WordSuggesterTest {
     val suggester = WordSuggester(WordLanguage.DE, list, LearnedWords())
     assertEquals("für", suggester.correction("fur", sentenceStart = false))
     assertTrue(suggester.suggestions("mochte").contains("möchte"))
+  }
+
+  /** GitHub #556: the Arabic list has no misspelled letter forms, so auto-correct fixes them. */
+  @Test
+  fun correctsArabicLetterForms() {
+    val list = javaClass.listFile("ar.txt")
+    val suggester = WordSuggester(WordLanguage.AR, list, LearnedWords())
+    val forms =
+      mapOf(
+        "انا" to "أنا",
+        "الذى" to "الذي",
+        "السياره" to "السيارة",
+        "الليله" to "الليلة",
+        "هذة" to "هذه",
+        "إسم" to "اسم",
+      )
+    val wrong =
+      forms.mapNotNull { (typed, expected) ->
+        val got = suggester.correction(typed, sentenceStart = false)
+        if (got == expected) null else "$typed -> $got (expected $expected)"
+      }
+    assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
+    // Spoken Arabic is left as typed.
+    for (word in listOf("ايه", "باي", "ابي")) {
+      assertNull(word, suggester.correction(word, sentenceStart = false))
+    }
   }
 
   @Test
