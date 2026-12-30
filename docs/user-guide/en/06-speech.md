@@ -273,6 +273,8 @@ An entry for one text-to-speech engine applies only to text that engine says: as
 
 **Import from file** and **Export to file** load and save the entries as a file, with the app and the text-to-speech engine of each entry. See [](#api-item-files).
 
+**Ignore Arabic diacritics and letter forms**, off by default, makes entries without **Regular expression** match Arabic text without its diacritics (tashkeel) and tatweel, with أ, إ, آ and ٱ as ا, and ى as ي. One entry then covers every way the word is written, such as أحمد, احمد and أَحْمَد. The diacritics of the last letter of a match are replaced with it; the text around it keeps its diacritics. The setting is on the **Speech dictionary** screen when SandFly or the device is in Arabic, or when an entry has Arabic text.
+
 To speak text without the entries, such as to hear how the speech engine pronounces a word, turn off **Speech** > **Use speech dictionary**. The entries are kept. The **Turn speech dictionary on or off** command, in the **Speech** category, turns the setting on or off and announces "Speech dictionary on" or "Speech dictionary off". The symbol dictionary still applies while the speech dictionary is off.
 
 The braille dictionary, for braille displays, is in braille settings. See [](#braille).

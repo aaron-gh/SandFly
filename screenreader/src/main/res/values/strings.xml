@@ -540,6 +540,10 @@
     <string name="title_pref_speech_dictionary">Speech dictionary</string>
     <!-- Setting: when off, the entries of the speech dictionary don't change speech. [CHAR LIMIT=NONE] -->
     <string name="title_pref_speech_dictionary_on">Use speech dictionary</string>
+    <!-- Setting on the Speech dictionary screen, shown for Arabic: entries without Regular expression match Arabic text without its diacritics (tashkeel) and tatweel, with the alef forms as one letter and alef maqsura as ya. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_speech_dictionary_arabic_forms" tools:ignore="MissingTranslation">Ignore Arabic diacritics and letter forms</string>
+    <!-- Summary of Ignore Arabic diacritics and letter forms: the letters that match each other. Keep the Arabic letters as they are. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_speech_dictionary_arabic_forms" tools:ignore="MissingTranslation">أ, إ, آ and ٱ match ا; ى matches ي</string>
     <!-- Command that turns the Use speech dictionary setting on or off. [CHAR LIMIT=NONE] -->
     <string name="shortcut_toggle_speech_dictionary">Turn speech dictionary on or off</string>
     <!-- Command that switches Audio output > SandFly audio channel to Call volume, earpiece, and back to the volume chosen before. [CHAR LIMIT=NONE] -->

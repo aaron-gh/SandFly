@@ -20,6 +20,7 @@ import android.content.Context
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.LocaleSpan
+import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.notifications.Replacement
 import java.util.Locale
 import org.junit.Assert.assertEquals
@@ -245,6 +246,121 @@ class SpeechDictionaryTest {
       assertNull(SpeechDictionary.apply("gif"))
       assertEquals("gift", SpeechDictionary.applyForEngine("gif", ESPEAK)?.toString())
       assertEquals("jif", SpeechDictionary.applyForEngine("gif", GOOGLE)?.toString())
+    } finally {
+      prefs.edit().clear().commit()
+      SpeechDictionary.load(context, prefs)
+      SpeechDictionary.onWindowShown("")
+    }
+  }
+
+  private fun sayArabic(text: CharSequence, vararg entries: DictionaryEntry, engine: String? = null) =
+    SpeechDictionary.apply(text, entries.toList(), "", engine, ignoreArabicForms = true)?.toString()
+
+  @Test
+  fun arabicFormsAreDistinctWithTheSettingOff() {
+    assertNull(say("أَحْمَد", entry("احمد", "Ahmad")))
+    assertNull(say("مستشفي", entry("مستشفى", "hospital")))
+  }
+
+  @Test
+  fun arabicEntryMatchesTextWithDiacritics() {
+    assertEquals("Ahmad", sayArabic("أَحْمَد", entry("احمد", "Ahmad")))
+    // Diacritics in the entry are ignored too.
+    assertEquals("Ahmad", sayArabic("احمد", entry("أَحْمَد", "Ahmad")))
+  }
+
+  @Test
+  fun alefFormsAreOneLetter() {
+    val entry = entry("أحمد", "Ahmad")
+    for (text in listOf("أحمد", "احمد", "إحمد", "آحمد", "ٱحمد")) {
+      assertEquals(text, "Ahmad", sayArabic(text, entry))
+    }
+    // Decomposed alef with hamza above (U+0627 U+0654).
+    assertEquals("Ahmad", sayArabic("\u0627\u0654حمد", entry))
+  }
+
+  @Test
+  fun alefMaqsuraAndYaAreOneLetter() {
+    assertEquals("hospital", sayArabic("مستشفي", entry("مستشفى", "hospital")))
+    assertEquals("hospital", sayArabic("مستشفى", entry("مستشفي", "hospital")))
+  }
+
+  @Test
+  fun tatweelIsIgnored() {
+    assertEquals("book", sayArabic("كتـــاب", entry("كتاب", "book")))
+  }
+
+  @Test
+  fun textAroundAnArabicMatchKeepsItsDiacritics() {
+    // The damma after the last letter of the match is part of it; the words around keep theirs.
+    assertEquals(
+      "قَالَ Ahmad شُكْرًا",
+      sayArabic("قَالَ أَحْمَدُ شُكْرًا", entry("احمد", "Ahmad")),
+    )
+    assertEquals("Ahmad، Ahmad.", sayArabic("أَحْمَدُ، إِحْمَدَ.", entry("احمد", "Ahmad")))
+  }
+
+  @Test
+  fun arabicEntryStillMatchesWholeWordsOnly() {
+    assertNull(sayArabic("الأحمدي", entry("احمد", "Ahmad")))
+    assertEquals("الAhmadي", sayArabic("الأَحمدي", entry("احمد", "Ahmad", wholeWord = false)))
+  }
+
+  @Test
+  fun arabicEntriesApplyInOrderToTheChangedText() {
+    assertEquals(
+      "Ahmad hospital",
+      sayArabic("أَحْمَد مُسْتَشْفَى", entry("احمد", "Ahmad"), entry("مستشفي", "hospital")),
+    )
+    assertEquals("c", sayArabic("أَ", entry("ا", "ب"), entry("ب", "c")))
+  }
+
+  @Test
+  fun regularExpressionsAndOtherTextAreMatchedAsWritten() {
+    assertNull(sayArabic("أحمد", entry("احمد", "Ahmad", regex = true)))
+    assertEquals("laughing out loud أَحْمَد", sayArabic("lol أَحْمَد", entry("lol", "laughing out loud")))
+  }
+
+  @Test
+  fun arabicEntryOfDiacriticsOnlyIsFoundAsWritten() {
+    assertEquals("ب", sayArabic("بّ", entry("ّ", "", wholeWord = false)))
+  }
+
+  @Test
+  fun spansAfterAnArabicMatchKeepTheirPlace() {
+    val text = SpannableString("أَحْمَدُ two")
+    text.setSpan(LocaleSpan(Locale.FRENCH), 9, 12, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    val said =
+      SpeechDictionary.apply(text, listOf(entry("احمد", "Ahmad")), "", ignoreArabicForms = true) as Spanned
+    assertEquals("Ahmad two", said.toString())
+    val span = said.getSpans(0, said.length, LocaleSpan::class.java).single()
+    assertEquals("two", said.subSequence(said.getSpanStart(span), said.getSpanEnd(span)).toString())
+  }
+
+  @Test
+  fun arabicEntryForAnEngineReplacesAnotherFormForAllEngines() {
+    val all = entry("أحمد", "Ahmed")
+    val forEspeak = entry("احمد", "Ahmad", engine = ESPEAK)
+    val first = sayArabic("إِحْمَد", all, forEspeak)
+    assertNull(first)
+    assertEquals("Ahmad", sayArabic("إِحْمَد", all, forEspeak, engine = ESPEAK))
+    assertEquals("Ahmed", sayArabic("إِحْمَد", all, forEspeak, engine = GOOGLE))
+  }
+
+  @Test
+  fun settingIsReadOnLoad() {
+    val context = RuntimeEnvironment.getApplication()
+    val prefs = context.getSharedPreferences("speech-dictionary-arabic", Context.MODE_PRIVATE)
+    try {
+      SpeechDictionary.write(prefs, listOf(entry("احمد", "Ahmad")))
+      SpeechDictionary.load(context, prefs)
+      SpeechDictionary.onWindowShown("com.example")
+      assertFalse(SpeechDictionary.ignoresArabicForms(context, prefs))
+      assertNull(SpeechDictionary.apply("أَحْمَد"))
+
+      prefs.edit().putBoolean(context.getString(R.string.pref_speech_dictionary_arabic_forms_key), true).commit()
+      SpeechDictionary.load(context, prefs)
+      assertEquals("Ahmad", SpeechDictionary.apply("أَحْمَد")?.toString())
     } finally {
       prefs.edit().clear().commit()
       SpeechDictionary.load(context, prefs)
