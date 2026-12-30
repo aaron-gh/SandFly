@@ -186,6 +186,28 @@ class FrameworkTextMovesTest {
   }
 
   @Test
+  fun theSelectionEventOfAMoveInAnEditBoxIsNotSaidAgain() {
+    val records = FrameworkTextMoves.Records<String>({ 0L })
+    records.onSpoken(
+      "box",
+      FrameworkTextMoves.Records.Pending(
+        "box", /* editing= */ true, /* forward= */ true, MOVEMENT_GRANULARITY_WORD, 3, 9, 9, 0L),
+    )
+    assertEquals(FrameworkTextMoves.Records.Verdict.SPOKEN, records.onSelection("box", 9, 9))
+  }
+
+  @Test
+  fun theSelectionEventOfAMoveOutsideAnEditBoxIsNotSaidAgainEither() {
+    val records = FrameworkTextMoves.Records<String>({ 0L })
+    records.onSpoken(
+      "text",
+      FrameworkTextMoves.Records.Pending(
+        "text", /* editing= */ false, /* forward= */ true, MOVEMENT_GRANULARITY_WORD, 3, 9, 9, 0L),
+    )
+    assertEquals(FrameworkTextMoves.Records.Verdict.SPOKEN, records.onSelection("text", 9, 9))
+  }
+
+  @Test
   fun aMoveNotSpokenFirstLeavesThePositionUnknownUntilItsEvent() {
     val node = clearedTextView("one two")
     moves.onCursorSet(node)

@@ -1,17 +1,17 @@
 /*
  * Copyright 2026 SandFly contributors
  *
- * Licensed under the Apache License, Version 2.0 (the "License"); you may not
- * use this file except in compliance with the License. You may obtain a copy of
- * the License at
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
  * http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
- * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
- * License for the specific language governing permissions and limitations under
- * the License.
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  */
 
 package io.github.aaron_gh.sandfly.screenreader
@@ -35,13 +35,40 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class CombiningMarkNavigationTest {
-  private fun editText(nodeText: String) =
+  /** Three sentences with the clusters a Malayalam word is written with: ന്റ, chillus, ക്ക, ത്ത. */
+  private val threeSentences =
+    "ഞാൻ അവിടെ പോയിരുന്നു. ഇത് മലയാളത്തിന്റെ ടൈപ്പിംഗ് ടെസ്റ്റിംഗിന്റെ ഭാഗമായി ചെയ്യുന്ന ഒരു എഴുത്താണ്. എന്തൊക്കെയുണ്ട് സുഹൃത്തുക്കളെ പുതിയ വിശേഷങ്ങൾ."
+
+  /** Every word of [threeSentences], in order, once each. */
+  private val threeSentencesWords =
+    listOf(
+      "ഞാൻ",
+      "അവിടെ",
+      "പോയിരുന്നു",
+      "ഇത്",
+      "മലയാളത്തിന്റെ",
+      "ടൈപ്പിംഗ്",
+      "ടെസ്റ്റിംഗിന്റെ",
+      "ഭാഗമായി",
+      "ചെയ്യുന്ന",
+      "ഒരു",
+      "എഴുത്താണ്",
+      "എന്തൊക്കെയുണ്ട്",
+      "സുഹൃത്തുക്കളെ",
+      "പുതിയ",
+      "വിശേഷങ്ങൾ",
+    )
+
+  private fun editText(nodeText: String, selection: Int = -1) =
     AccessibilityNodeInfoCompat.wrap(AccessibilityNodeInfo.obtain()).apply {
       className = "android.widget.EditText"
       packageName = "example.app"
       text = nodeText
       isEditable = true
       isFocused = true
+      if (selection >= 0) {
+        setTextSelection(selection, selection)
+      }
     }
 
   private fun traversal() = GranularityTraversal(null, CopySelection(), null)
@@ -67,49 +94,24 @@ class CombiningMarkNavigationTest {
   @Test
   fun everyWordOfThreeSentencesIsMovedOverOnceGoingForward() {
     val traversal = traversal()
-    val text =
-      "ഞാൻ അവിടെ പോയിരുന്നു. ഇത് മലയാളത്തിന്റെ ടൈപ്പിംഗ് ടെസ്റ്റിംഗിന്റെ ഭാഗമായി ചെയ്യുന്ന ഒരു എഴുത്താണ്. എന്തൊക്കെയുണ്ട് സുഹൃത്തുക്കളെ പുതിയ വിശേഷങ്ങൾ."
-    val expected =
-      listOf(
-        "ഞാൻ",
-        "അവിടെ",
-        "പോയിരുന്നു",
-        "ഇത്",
-        "മലയാളത്തിന്റെ",
-        "ടൈപ്പിംഗ്",
-        "ടെസ്റ്റിംഗിന്റെ",
-        "ഭാഗമായി",
-        "ചെയ്യുന്ന",
-        "ഒരു",
-        "എഴുത്താണ്",
-        "എന്തൊക്കെയുണ്ട്",
-        "സുഹൃത്തുക്കളെ",
-        "പുതിയ",
-        "വിശേഷങ്ങൾ",
-      )
-    val words = mutableListOf<String>()
-    var cursor = 0
-    while (true) {
-      val range = traversal.wordInFrameworkText(text, cursor, true) ?: break
-      words += text.substring(range[0], range[1])
-      cursor = range[1]
-    }
-    // Each word once, in order: nothing repeated and nothing skipped.
-    assertEquals(expected, words)
+    assertEquals(threeSentencesWords, wordsForward(traversal, threeSentences))
   }
 
   @Test
-  fun everyMoveForwardAdvancesAcrossAMalayalamSentence() {
+  fun everyWordOfThreeSentencesIsMovedOverOnceInAnEditBox() {
+    // An edit box is where the words repeated: the app answers every cursor move with a selection
+    // event of its own, which must not be spoken on top of the word SandFly spoke.
     val traversal = traversal()
-    val sentence = "ഞാൻ അവിടെ പോയിരുന്നു"
+    val node = editText(threeSentences, selection = 0)
     val words = mutableListOf<String>()
     var cursor = 0
     while (true) {
-      val range = traversal.wordInFrameworkText(sentence, cursor, true) ?: break
-      words += sentence.substring(range[0], range[1])
+      node.setTextSelection(cursor, cursor)
+      val range = traversal.traverseWordInFrameworkText(node, true, null) ?: break
+      words += threeSentences.substring(range[0], range[1])
       cursor = range[1]
     }
-    assertEquals(listOf("ഞാൻ", "അവിടെ", "പോയിരുന്നു"), words)
+    assertEquals(threeSentencesWords, words)
   }
 
   @Test
@@ -155,5 +157,17 @@ class CombiningMarkNavigationTest {
     assertNull(traversal.characterInsideCluster("ab", 0, true))
     assertNull(traversal.characterInsideCluster("a\uD83D\uDE00b", 1, true))
     assertNull(traversal().traverseCharacterInFrameworkText(editText("ab"), true, null))
+  }
+
+  /** Walks [text] forward word by word, as a swipe does, and returns what each move went over. */
+  private fun wordsForward(traversal: GranularityTraversal, text: String): List<String> {
+    val words = mutableListOf<String>()
+    var cursor = 0
+    while (true) {
+      val range = traversal.wordInFrameworkText(text, cursor, true) ?: break
+      words += text.substring(range[0], range[1])
+      cursor = range[1]
+    }
+    return words
   }
 }

@@ -631,11 +631,16 @@ public final class FrameworkTextMoves {
     Verdict onSelection(N node, int from, int to) {
       prune();
       for (Pending<N> move : pending) {
-        if (move.node.equals(node) && move.editing && !move.selectionSeen) {
-          if (from == to && to == move.cursorAfter) {
-            move.selectionSeen = true;
-            return Verdict.SPOKEN;
-          }
+        if (!move.node.equals(node) || move.selectionSeen) {
+          continue;
+        }
+        if (from == to && to == move.cursorAfter) {
+          // The app's own event for a move SandFly made and spoke itself, in an edit box and in
+          // other text alike, so it is not spoken again.
+          move.selectionSeen = true;
+          return Verdict.SPOKEN;
+        }
+        if (move.editing) {
           turnOff(node);
           return Verdict.CORRECTED;
         }
