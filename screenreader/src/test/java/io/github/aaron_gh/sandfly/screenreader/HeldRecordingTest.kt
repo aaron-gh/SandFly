@@ -102,9 +102,24 @@ class HeldRecordingTest {
   }
 
   @Test
+  fun holdIsDownUntilTheFirstLift() {
+    holdAndStartRecording()
+    assertTrue(recording.isHoldDown())
+    lift()
+    assertFalse(recording.isHoldDown())
+  }
+
+  @Test
+  fun recordingStartedWithoutAHoldIsNotHeldDown() {
+    recording.onRecordingStarted(touchPassedToApp = false)
+    assertFalse(recording.isHoldDown())
+  }
+
+  @Test
   fun stoppedRecordingIsNotQuiet() {
     holdAndStartRecording()
     recording.onRecordingStopped()
     assertFalse(recording.isQuiet())
+    assertFalse(recording.isHoldDown())
   }
 }

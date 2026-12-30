@@ -195,6 +195,15 @@ public interface SpeechController {
       return false;
     }
 
+    /**
+     * Whether the sounds of speech left out because an app records are left out too: during a held
+     * recording, as {@link #isHeldRecordingQuiet}, or while Quiet while recording leaves speech
+     * out.
+     */
+    default boolean isRecordingQuiet() {
+      return false;
+    }
+
     boolean isSsbActive();
 
     boolean isPhoneCallActive();

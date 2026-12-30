@@ -411,6 +411,13 @@ public class FeedbackController {
     playSound(resId, rate, volume, ignoreVolumeAdjustment, /* evenIfSoundsOff= */ false, eventId);
   }
 
+  /** Plays only the vibration that goes with a sound, for a sound that is left out. */
+  public void playSoundVibration(int resId, @Nullable EventId eventId) {
+    if (resId != 0) {
+      playSoundHaptic(resId, eventId);
+    }
+  }
+
   /**
    * Plays a sound without the vibration that goes with it, for sounds that should not be felt,
    * such as repeating progress tones, or whose vibration is someone else's, such as braille.
