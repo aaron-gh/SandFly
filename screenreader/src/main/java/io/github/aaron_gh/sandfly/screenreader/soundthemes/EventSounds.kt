@@ -17,6 +17,7 @@
 package io.github.aaron_gh.sandfly.screenreader.soundthemes
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.graphics.Typeface
 import android.media.AudioAttributes
 import android.media.MediaPlayer
@@ -32,6 +33,7 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.individualfeedback.FeedbackItem
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.Role
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.input.CursorGranularity
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
 import io.github.aaron_gh.sandfly.utils.output.OutputMute
@@ -188,6 +190,79 @@ object EventSounds {
   fun play(id: Int) {
     if (isSet(id)) player?.play(id)
   }
+
+  /**
+   * Plays one of SandFly's own sounds, by its raw resource ID, with its vibration. For sounds of
+   * device events that come outside the feedback pipeline, such as a notification dismissed.
+   */
+  @Volatile private var soundPlayer: Player? = null
+
+  /** Sets what plays the sounds for [playSound], or null when the screen reader stops. */
+  @JvmStatic
+  fun setSoundPlayer(player: Player?) {
+    soundPlayer = player
+  }
+
+  /** Plays SandFly's sound [rawId], or the theme's sound in its place, with its vibration. */
+  @JvmStatic
+  fun playSound(rawId: Int) {
+    soundPlayer?.play(rawId)
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Window sounds
+
+  /**
+   * The switch in Sound and vibration that leaves out the Window change sound of a window change
+   * for which Dialog opened, Pop-up opened or Pop-up closed played.
+   */
+  const val PREF_REPLACE_WINDOW_SOUND = "pref_dialog_sounds_replace_window_sound"
+
+  /** When Dialog opened, Pop-up opened or Pop-up closed last played, in uptime, or 0. */
+  @Volatile private var windowSoundAt = 0L
+
+  /** How long after a dialog or pop-up sound the window change it played for is announced. */
+  private const val WINDOW_SOUND_MS = 2_000L
+
+  /** How much earlier than the window change's first event its dialog or pop-up sound can be. */
+  private const val WINDOW_SOUND_EARLY_MS = 300L
+
+  /** Plays the dialog or pop-up sound [id], if it has one, and notes when it played. */
+  @JvmStatic
+  fun playWindowSound(id: Int) {
+    if (!isSet(id) || player == null) return
+    windowSoundAt = SystemClock.uptimeMillis()
+    player?.play(id)
+  }
+
+  /**
+   * Whether the Window change sound is left out of the announcement, at [now], of a window change
+   * that started at [changeStart], or 0 if unknown: a dialog or pop-up sound played for it, and
+   * the switch [PREF_REPLACE_WINDOW_SOUND] is on.
+   */
+  @JvmStatic
+  fun replacesWindowSound(prefs: SharedPreferences, changeStart: Long, now: Long): Boolean =
+    isWindowSoundOf(windowSoundAt, changeStart, now) &&
+      prefs.getBoolean(PREF_REPLACE_WINDOW_SOUND, false)
+
+  /** [replacesWindowSound] with the preferences of [context], read only after such a sound. */
+  @JvmStatic
+  fun replacesWindowSound(context: Context, changeStart: Long, now: Long): Boolean =
+    isWindowSoundOf(windowSoundAt, changeStart, now) &&
+      SharedPreferencesUtils.getSharedPreferences(context)
+        .getBoolean(PREF_REPLACE_WINDOW_SOUND, false)
+
+  /**
+   * Whether a dialog or pop-up sound that played at [at] belongs to the window change that started
+   * at [changeStart], or 0 if unknown, and is announced at [now].
+   */
+  @VisibleForTesting
+  @JvmStatic
+  fun isWindowSoundOf(at: Long, changeStart: Long, now: Long): Boolean =
+    at > 0L &&
+      at <= now &&
+      now - at <= WINDOW_SOUND_MS &&
+      (changeStart <= 0L || at >= changeStart - WINDOW_SOUND_EARLY_MS)
 
   /** When SandFly last played the sound of an edit it made, in uptime, or 0. */
   @Volatile private var editedAt = 0L
@@ -421,6 +496,21 @@ object EventSounds {
       R.id.focus_switch_on,
       R.id.focus_switch_off,
     )
+
+  /**
+   * SandFly's own sounds of the kind of field [node] is, by raw resource ID: Password field for a
+   * password field, and Required field for a field that must be filled in, as the app marks it.
+   */
+  @JvmStatic
+  fun fieldSounds(node: AccessibilityNodeInfoCompat): List<Int> {
+    val password = node.isPassword
+    val required = node.isFieldRequired
+    if (!password && !required) return emptyList()
+    val sounds = ArrayList<Int>(2)
+    if (password) sounds += R.raw.password_field
+    if (required) sounds += R.raw.required_field
+    return sounds
+  }
 
   /** Whether the first or last item sound has a file, so that the list position is wanted. */
   @JvmStatic

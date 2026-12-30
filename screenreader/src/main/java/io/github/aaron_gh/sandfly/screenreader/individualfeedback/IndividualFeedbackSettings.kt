@@ -48,6 +48,40 @@ object IndividualFeedbackSettings {
    */
   const val UNLOCK = "unlock"
 
+  private const val SCROLL_SOUND = "scroll_tone"
+
+  /** Focus on a password field. */
+  const val PASSWORD_FIELD = "password_field"
+
+  /** Focus on a field that must be filled in. */
+  const val REQUIRED_FIELD = "required_field"
+
+  /** A progress bar that SandFly follows moved on. */
+  const val PROGRESS_CHANGED = "progress_changed"
+
+  /** A notification dismissed by the user, and all of them dismissed with Clear all. */
+  const val NOTIFICATION_REMOVED = "notification_removed"
+  const val NOTIFICATIONS_CLEARED = "notifications_cleared"
+
+  /**
+   * A charger connected or disconnected, with Verbosity > Announce charging started or stopped set
+   * to Play sound, and the battery becoming low.
+   */
+  const val CHARGING_STARTED = "charging_started"
+  const val CHARGING_STOPPED = "charging_stopped"
+  const val BATTERY_LOW = "battery_low"
+
+  /** Quick Tasks ended by running out of time. */
+  const val QUICK_TASKS_ENDED = "quick_tasks_ended"
+
+  /** Drag and drop, with Verbosity > Announce drag and drop set to Play sound. */
+  val DRAG_SOUNDS =
+    listOf(
+      FeedbackItem("drag_started", R.string.individual_sound_drag_started),
+      FeedbackItem("drag_dropped", R.string.individual_sound_drag_dropped),
+      FeedbackItem("drag_cancelled", R.string.individual_sound_drag_cancelled),
+    )
+
   /** Sounds without a file of SandFly's own, which play only when the sound theme gives them one. */
   @JvmField val NO_BUILT_IN_SOUND: Set<String> = setOf(UNLOCK)
 
@@ -78,7 +112,9 @@ object IndividualFeedbackSettings {
       FeedbackItem("view_entered", R.string.individual_sound_view_entered),
       FeedbackItem("tick", R.string.individual_sound_tick),
       FeedbackItem("long_clicked", R.string.individual_sound_long_clicked),
+      *DRAG_SOUNDS.toTypedArray(),
       FeedbackItem("scroll_tone", R.string.individual_sound_scroll_tone),
+      FeedbackItem(PROGRESS_CHANGED, R.string.individual_sound_progress_changed),
       FeedbackItem("chime_up", R.string.individual_sound_chime_up),
       FeedbackItem("chime_down", R.string.individual_sound_chime_down),
       FeedbackItem("complete", R.string.individual_sound_complete),
@@ -99,6 +135,8 @@ object IndividualFeedbackSettings {
       FeedbackItem("typo", R.string.individual_sound_typo),
       FeedbackItem("hyperlink", R.string.individual_sound_hyperlink),
       FeedbackItem("formatting", R.string.individual_sound_formatting),
+      FeedbackItem(PASSWORD_FIELD, R.string.individual_sound_password_field),
+      FeedbackItem(REQUIRED_FIELD, R.string.individual_sound_required_field),
       FeedbackItem(EMOJI, R.string.individual_sound_emoji),
       FeedbackItem("screen_off", R.string.individual_sound_screen_off),
       FeedbackItem("screen_on", R.string.individual_sound_screen_on),
@@ -112,7 +150,13 @@ object IndividualFeedbackSettings {
       FeedbackItem("keyboard_opened", R.string.individual_sound_keyboard_opened),
       FeedbackItem("keyboard_closed", R.string.individual_sound_keyboard_closed),
       FeedbackItem("sandfly_notification", R.string.individual_sound_sandfly_notification),
+      FeedbackItem(NOTIFICATION_REMOVED, R.string.individual_sound_notification_removed),
+      FeedbackItem(NOTIFICATIONS_CLEARED, R.string.individual_sound_notifications_cleared),
       FeedbackItem("full_charge", R.string.individual_sound_full_charge),
+      FeedbackItem(CHARGING_STARTED, R.string.individual_sound_charging_started),
+      FeedbackItem(CHARGING_STOPPED, R.string.individual_sound_charging_stopped),
+      FeedbackItem(BATTERY_LOW, R.string.individual_sound_battery_low),
+      FeedbackItem(QUICK_TASKS_ENDED, R.string.individual_sound_quick_tasks_ended),
       FeedbackItem(
         "radial_menu",
         R.string.individual_sound_radial_menu,
@@ -130,6 +174,7 @@ object IndividualFeedbackSettings {
       FeedbackItem("control_edit_text", R.string.individual_sound_control_edit_text),
       FeedbackItem("control_combo_box", R.string.individual_sound_control_combo_box),
       FeedbackItem("control_slider", R.string.individual_sound_control_slider),
+      FeedbackItem("control_progress_bar", R.string.individual_sound_control_progress_bar),
       FeedbackItem("control_link", R.string.individual_sound_control_link),
       FeedbackItem("control_image", R.string.individual_sound_control_image),
       FeedbackItem("control_clock", R.string.individual_sound_control_clock),
@@ -192,11 +237,13 @@ object IndividualFeedbackSettings {
       FeedbackItem("view_entered_pattern", R.string.individual_sound_view_entered),
       FeedbackItem("view_clicked_pattern", R.string.individual_vibration_clicked),
       FeedbackItem("view_long_clicked_pattern", R.string.individual_vibration_long_clicked),
+      *DRAG_SOUNDS.map { FeedbackItem("${it.key}_pattern", it.title) }.toTypedArray(),
       FeedbackItem(
         "scroll_pattern",
         R.string.individual_sound_scroll_tone,
         listOf("scroll_pattern", "scroll_item_pattern"),
       ),
+      FeedbackItem("${PROGRESS_CHANGED}_pattern", R.string.individual_sound_progress_changed),
       FeedbackItem("list_entered_pattern", R.string.individual_sound_chime_up),
       FeedbackItem("list_exited_pattern", R.string.individual_sound_chime_down),
       FeedbackItem("complete_pattern", R.string.individual_sound_complete),
@@ -221,6 +268,8 @@ object IndividualFeedbackSettings {
       FeedbackItem("typo_pattern", R.string.individual_vibration_typo),
       FeedbackItem("hyperlink_pattern", R.string.individual_sound_hyperlink),
       FeedbackItem("formatting_pattern", R.string.individual_sound_formatting),
+      FeedbackItem("${PASSWORD_FIELD}_pattern", R.string.individual_sound_password_field),
+      FeedbackItem("${REQUIRED_FIELD}_pattern", R.string.individual_sound_required_field),
       FeedbackItem("${EMOJI}_pattern", R.string.individual_sound_emoji),
       FeedbackItem("screen_off_pattern", R.string.individual_sound_screen_off),
       FeedbackItem("screen_on_pattern", R.string.individual_sound_screen_on),
@@ -237,7 +286,19 @@ object IndividualFeedbackSettings {
         "sandfly_notification_pattern",
         R.string.individual_sound_sandfly_notification,
       ),
+      FeedbackItem(
+        "${NOTIFICATION_REMOVED}_pattern",
+        R.string.individual_sound_notification_removed,
+      ),
+      FeedbackItem(
+        "${NOTIFICATIONS_CLEARED}_pattern",
+        R.string.individual_sound_notifications_cleared,
+      ),
       FeedbackItem("full_charge_pattern", R.string.individual_sound_full_charge),
+      FeedbackItem("${CHARGING_STARTED}_pattern", R.string.individual_sound_charging_started),
+      FeedbackItem("${CHARGING_STOPPED}_pattern", R.string.individual_sound_charging_stopped),
+      FeedbackItem("${BATTERY_LOW}_pattern", R.string.individual_sound_battery_low),
+      FeedbackItem("${QUICK_TASKS_ENDED}_pattern", R.string.individual_sound_quick_tasks_ended),
       FeedbackItem(
         "radial_menu_pattern",
         R.string.individual_sound_radial_menu,
@@ -258,6 +319,10 @@ object IndividualFeedbackSettings {
       FeedbackItem("control_edit_text_pattern", R.string.individual_sound_control_edit_text),
       FeedbackItem("control_combo_box_pattern", R.string.individual_sound_control_combo_box),
       FeedbackItem("control_slider_pattern", R.string.individual_sound_control_slider),
+      FeedbackItem(
+        "control_progress_bar_pattern",
+        R.string.individual_sound_control_progress_bar,
+      ),
       FeedbackItem("control_image_pattern", R.string.individual_sound_control_image),
       FeedbackItem("control_clock_pattern", R.string.individual_sound_control_clock),
       FeedbackItem("control_tab_pattern", R.string.individual_sound_control_tab),
@@ -309,12 +374,18 @@ object IndividualFeedbackSettings {
   private const val PREF_BRAILLE_DELETE_SPLIT = "pref_individual_braille_delete_split"
 
   /**
+   * Progress bars played the Scroll sound before they had Progress changed. Set once Progress
+   * changed has been given the Scroll switch's state.
+   */
+  private const val PREF_PROGRESS_SPLIT = "pref_individual_progress_split"
+
+  /**
    * Carries over switches that no longer exist, once: if Selection was turned off, the vibration
    * selection now plays is turned off instead. If Volume change was turned off, which only
    * silenced screen off, Screen off is turned off instead. If Edge gestures was turned off, the
    * vibrations of the edge gesture sounds are turned off too. And the edge gesture switches of their
    * first names are renamed. If the braille keyboard's space vibration was turned off, its delete
-   * vibration is turned off too.
+   * vibration is turned off too. If the Scroll sound was turned off, Progress changed is too.
    */
   fun migrate(prefs: SharedPreferences) {
     val muted = stringSet(prefs, PREF_MUTED_VIBRATIONS)
@@ -390,6 +461,17 @@ object IndividualFeedbackSettings {
           },
         )
         .putBoolean(PREF_BRAILLE_DELETE_SPLIT, true)
+        .apply()
+    }
+    if (!prefs.getBoolean(PREF_PROGRESS_SPLIT, false)) {
+      val mutedSounds = stringSet(prefs, PREF_MUTED_SOUNDS)
+      prefs
+        .edit()
+        .putStringSet(
+          PREF_MUTED_SOUNDS,
+          if (SCROLL_SOUND in mutedSounds) mutedSounds + PROGRESS_CHANGED else mutedSounds,
+        )
+        .putBoolean(PREF_PROGRESS_SPLIT, true)
         .apply()
     }
   }

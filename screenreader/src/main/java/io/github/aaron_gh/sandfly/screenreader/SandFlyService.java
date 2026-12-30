@@ -1261,6 +1261,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     AutomaticTranslation.stop();
     WordLanguageGuesser.stop();
     EventSounds.setPlayer(null);
+    EventSounds.setSoundPlayer(null);
     SoundOrSpeech.setPlayable(null);
 
     if (keyboardWindowSounds != null) {
@@ -3614,6 +3615,13 @@ public class SandFlyService extends AccessibilityServiceCompat
         soundId -> {
           if (feedbackController != null && isServiceActive() && !PauseController.isPaused()) {
             feedbackController.playAuditoryWithoutHaptic(soundId, EVENT_ID_UNTRACKED);
+          }
+        });
+    // SandFly's own sounds of device events, such as a notification dismissed, with vibrations.
+    EventSounds.setSoundPlayer(
+        soundId -> {
+          if (feedbackController != null && isServiceActive() && !PauseController.isPaused()) {
+            feedbackController.playAuditory(soundId, EVENT_ID_UNTRACKED);
           }
         });
     audioDeviceRouter = new AudioDeviceRouter(this);

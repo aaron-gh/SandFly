@@ -195,6 +195,26 @@ class IndividualFeedbackSettingsTest {
   }
 
   @Test
+  fun progressChangedTakesTheScrollSwitchOnceSinceProgressBarsPlayedTheScrollSound() {
+    val scroll = IndividualFeedbackSettings.SOUNDS.first { it.key == "scroll_tone" }
+    val progress = IndividualFeedbackSettings.SOUNDS.first { it.key == "progress_changed" }
+    IndividualFeedbackSettings.setSoundOn(prefs, scroll, false)
+    IndividualFeedbackSettings.migrate(prefs)
+    assertFalse(IndividualFeedbackSettings.isSoundOn(prefs, progress))
+    // Once only: turning it back on stays.
+    IndividualFeedbackSettings.setSoundOn(prefs, progress, true)
+    IndividualFeedbackSettings.migrate(prefs)
+    assertTrue(IndividualFeedbackSettings.isSoundOn(prefs, progress))
+  }
+
+  @Test
+  fun progressChangedStaysOnWithTheScrollSoundOn() {
+    val progress = IndividualFeedbackSettings.SOUNDS.first { it.key == "progress_changed" }
+    IndividualFeedbackSettings.migrate(prefs)
+    assertTrue(IndividualFeedbackSettings.isSoundOn(prefs, progress))
+  }
+
+  @Test
   fun keysAreUnique() {
     assertEquals(
       IndividualFeedbackSettings.SOUNDS.size,

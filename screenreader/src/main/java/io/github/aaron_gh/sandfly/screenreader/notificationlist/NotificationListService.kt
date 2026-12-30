@@ -37,6 +37,7 @@ import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationInfo
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationSettings
 import io.github.aaron_gh.sandfly.screenreader.notifications.SpokenSchedules
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /**
@@ -212,6 +213,10 @@ open class NotificationListService : NotificationListenerService() {
     reason: Int,
   ) {
     onNotificationRemoved(notification, ranking)
+    // Notification dismissed and All notifications cleared, while SandFly is on.
+    DismissedNotificationSounds.soundFor(reason, SystemClock.uptimeMillis()).let {
+      if (it != 0) EventSounds.playSound(it)
+    }
     val title =
       notification.notification.extras?.getCharSequence(Notification.EXTRA_TITLE)?.toString()?.trim()
     NotificationReader.onNotificationRemoved(

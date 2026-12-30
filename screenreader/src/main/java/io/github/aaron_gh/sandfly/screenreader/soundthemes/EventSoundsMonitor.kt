@@ -113,13 +113,13 @@ internal constructor(
         if (!popup || isRepeat(window, popupWindow, popupAt, now)) return
         popupWindow = window
         popupAt = now
-        EventSounds.play(R.id.popup_opened)
+        EventSounds.playWindowSound(R.id.popup_opened)
       }
       Kind.DIALOG -> {
         if (!dialog || isRepeat(window, dialogWindow, dialogAt, now)) return
         dialogWindow = window
         dialogAt = now
-        EventSounds.play(R.id.dialog_opened)
+        EventSounds.playWindowSound(R.id.dialog_opened)
       }
       Kind.OTHER -> {}
     }
@@ -136,7 +136,7 @@ internal constructor(
     if (window == dialogWindow) dialogWindow = NO_WINDOW
     if (window == popupWindow) {
       popupWindow = NO_WINDOW
-      EventSounds.play(R.id.popup_closed)
+      EventSounds.playWindowSound(R.id.popup_closed)
     }
   }
 
@@ -151,7 +151,7 @@ internal constructor(
     if (isRepeat(window, popupWindow, popupAt, now)) return
     popupWindow = window
     popupAt = now
-    EventSounds.play(R.id.popup_opened)
+    EventSounds.playWindowSound(R.id.popup_opened)
   }
 
   /** The package of the on-screen keyboard in use, or null. */

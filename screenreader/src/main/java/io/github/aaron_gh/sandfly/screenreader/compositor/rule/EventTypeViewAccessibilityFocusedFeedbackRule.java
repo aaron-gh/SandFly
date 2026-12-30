@@ -194,18 +194,21 @@ public final class EventTypeViewAccessibilityFocusedFeedbackRule {
             ? R.raw.actions_available
             : -1;
 
-    // The sounds a theme gives to the kind and state of the item, such as a heading or a switch
-    // that is on, and to the first and last items of a list. Not when focus stayed at the end of a
-    // grid.
+    // The sounds of a password field and of a field that must be filled in, and the sounds a theme
+    // gives to the kind and state of the item, such as a heading or a switch that is on, and to the
+    // first and last items of a list. Not when focus stayed at the end of a grid.
     ImmutableList<Integer> extraEarcons =
         columnWrap == ColumnWrap.EDGE
             ? ImmutableList.of()
-            : ImmutableList.copyOf(
-                EventSounds.focusSounds(
-                    srcNode,
-                    EventSounds.listSoundsSet()
-                        ? globalVariables.listEndPosition()
-                        : EventSounds.NOT_AT_LIST_END));
+            : ImmutableList.<Integer>builder()
+                .addAll(EventSounds.fieldSounds(srcNode))
+                .addAll(
+                    EventSounds.focusSounds(
+                        srcNode,
+                        EventSounds.listSoundsSet()
+                            ? globalVariables.listEndPosition()
+                            : EventSounds.NOT_AT_LIST_END))
+                .build();
 
     // TYPE_VIEW_HOVER_ENTER handled the feedback in this case.
     CharSequence ttsOutput;

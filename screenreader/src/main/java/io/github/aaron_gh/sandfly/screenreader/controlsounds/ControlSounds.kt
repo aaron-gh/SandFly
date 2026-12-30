@@ -48,6 +48,7 @@ object ControlSounds {
       "control_edit_text" to R.raw.control_edit_text,
       "control_combo_box" to R.raw.control_combo_box,
       "control_slider" to R.raw.control_slider,
+      "control_progress_bar" to R.raw.control_progress_bar,
       "control_link" to R.raw.control_link,
       "control_image" to R.raw.control_image,
       "control_clock" to R.raw.control_clock,
@@ -80,6 +81,8 @@ object ControlSounds {
       "textFieldWithComboBox" to R.raw.control_combo_box,
       "slider" to R.raw.control_slider,
       "spinButton" to R.raw.control_slider,
+      "progressIndicator" to R.raw.control_progress_bar,
+      "meter" to R.raw.control_progress_bar,
       "link" to R.raw.control_link,
       "image" to R.raw.control_image,
       "svgRoot" to R.raw.control_image,
@@ -147,6 +150,7 @@ object ControlSounds {
         Role.ROLE_DROP_DOWN_LIST -> R.raw.control_combo_box
         Role.ROLE_SEEK_CONTROL,
         Role.ROLE_NUMBER_PICKER -> R.raw.control_slider
+        Role.ROLE_PROGRESS_BAR -> R.raw.control_progress_bar
         Role.ROLE_IMAGE -> R.raw.control_image
         else -> 0
       }
@@ -217,7 +221,8 @@ object ControlSounds {
    * Searches the children that are read as part of [node], in reading order, for a control. The
    * descriptions only include children when the node has no content description of its own, and
    * never inside a web view. Images are skipped, because rows often start with an icon before
-   * their control.
+   * their control, and so are progress bars, which show something about the row, such as a
+   * download, rather than being what it does.
    */
   private fun soundOfChildren(node: AccessibilityNodeInfoCompat, budget: IntArray): Int {
     if (Role.getRole(node) == Role.ROLE_WEB_VIEW ||
@@ -235,7 +240,7 @@ object ControlSounds {
         continue
       }
       val own = controlSound(child)
-      if (own != 0 && own != R.raw.control_image) return own
+      if (own != 0 && own != R.raw.control_image && own != R.raw.control_progress_bar) return own
       val sound = soundOfChildren(child, budget)
       if (sound != 0) return sound
     }

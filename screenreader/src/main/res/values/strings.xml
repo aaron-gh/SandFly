@@ -690,6 +690,12 @@
     <string name="template_charging_lite">Charging <xliff:g id="changing_status" example="Started">%1$s</xliff:g></string>
     <!-- Switch: SandFly says when the battery is fully charged while the charger is connected. -->
     <string name="title_pref_announce_full_charge">Announce full charge</string>
+    <!-- List: whether SandFly says "Charging started" and "Charging stopped" when a charger is connected or disconnected, plays a sound in place of the speech, or does neither. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_announce_charging" tools:ignore="MissingTranslation">Announce charging started or stopped</string>
+    <!-- List: whether SandFly says "Drag started", "Dragged item dropped" and "Drag cancelled" when an app starts, drops or cancels a drag, plays a sound in place of the speech, or does neither. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_announce_drag_and_drop" tools:ignore="MissingTranslation">Announce drag and drop</string>
+    <!-- Switch in Sound and vibration: when the sound theme plays its Dialog opened, Pop-up opened or Pop-up closed sound for a window change, the Window change sound doesn't play for it. "Window change" is the name of the sound in Individual sounds and vibrations. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_dialog_sounds_replace_window_sound" tools:ignore="MissingTranslation">Dialog and pop-up sounds replace Window change</string>
     <!-- List: how often SandFly says the battery level while the screen is on, charging or not. [CHAR LIMIT=NONE] -->
     <string name="title_pref_battery_level_interval">Battery level</string>
     <!-- Choice in the Battery level list: say the battery level each time it reaches a multiple of 5 percent. [CHAR LIMIT=40] -->
