@@ -179,8 +179,6 @@
   <string name="template_partial_magnification_scale_changed">Förstoring av en del av skärmen till %1$d %%</string>
   <string name="magnification_off">Förstoring har inaktiverats</string>
   <string name="template_speech_rate_change">Talhastighet %1$d %%</string>
-  <string name="template_accessibility_volume_change_increase">Höj volymen för tillgänglighetsfunktioner till %1$d procent.</string>
-  <string name="template_accessibility_volume_change_decrease">Sänk volymen för tillgänglighetsfunktioner till %1$d procent.</string>
   <string name="template_touch_latency_reach_maximum">Högsta</string>
   <string name="template_touch_latency_reach_minimum">Lägsta</string>
   <string name="template_volume_change_maximum">Högsta</string>

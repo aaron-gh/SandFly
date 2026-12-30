@@ -191,8 +191,6 @@
   <string name="template_partial_magnification_scale_changed">Масштаб частичного увеличения: %1$d%%</string>
   <string name="magnification_off">Увеличение выключено</string>
   <string name="template_speech_rate_change">Скорость речи %1$d%%</string>
-  <string name="template_accessibility_volume_change_increase">Увеличить громкость подсказок до %1$d %%.</string>
-  <string name="template_accessibility_volume_change_decrease">Уменьшить громкость подсказок до %1$d %%.</string>
   <string name="template_touch_latency_reach_maximum">Максимум</string>
   <string name="template_touch_latency_reach_minimum">Минимум</string>
   <string name="template_volume_change_maximum">Максимум</string>

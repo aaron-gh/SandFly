@@ -89,7 +89,7 @@ Samsung phones, and some other phones, change the speech volume when you press a
 
 - **Off**.
 - **Tone**: a short tone on each volume step, at the volume being changed.
-- **Speech**: the volume that changed and the new level, such as "Media volume set to 60 percent", after the last step. This is the default.
+- **Speech**: the new level and the volume that changed, such as "60 percent, Music volume", after the last step. This is the default. When the same volume changes again within 3 seconds, only the level is said, such as "50 percent". The name is said again for another volume or after a pause.
 - **Tone and speech**.
 
 With a tone, **Silence tone during media playback** turns off the tone while an app plays media. With speech, **Silence speech during media playback** turns off the announcement while an app plays media, and **Interrupt speech to announce the volume** stops the speech that is playing to announce the volume. The two media switches are off by default, and **Interrupt speech to announce the volume** is on.

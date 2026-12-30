@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.selector
 
 import android.media.AudioManager
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.monitor.VolumeNames
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
@@ -39,6 +40,7 @@ class StreamVolumeControlTest {
     shadowOf(audio).setStreamMaxVolume(10)
     audio.setStreamVolume(AudioManager.STREAM_ALARM, 4, 0)
     audio.setStreamVolume(AudioManager.STREAM_MUSIC, 4, 0)
+    VolumeNames.shared.forget()
   }
 
   @Test
@@ -77,6 +79,38 @@ class StreamVolumeControlTest {
       StreamVolumeControl.change(context, AudioManager.STREAM_ALARM, /* lower= */ false),
     )
     assertEquals(10, audio.getStreamVolume(AudioManager.STREAM_ALARM))
+  }
+
+  @Test
+  fun announcements_sayTheValueFirst() {
+    assertEquals(
+      "50 percent, Alarm volume",
+      StreamVolumeControl.change(context, AudioManager.STREAM_ALARM, /* lower= */ false),
+    )
+    assertEquals(
+      "60 percent, accessibility volume increased",
+      context.getString(R.string.template_accessibility_volume_change_increase, 60),
+    )
+    assertEquals(
+      "50 percent, accessibility volume decreased",
+      context.getString(R.string.template_accessibility_volume_change_decrease, 50),
+    )
+  }
+
+  @Test
+  fun consecutiveChanges_sayTheNameOnlyFirst() {
+    assertEquals(
+      setText(R.string.value_stream_alarm, 50),
+      StreamVolumeControl.change(context, AudioManager.STREAM_ALARM, /* lower= */ false),
+    )
+    assertEquals(
+      context.getString(R.string.tb_template_percent, "60"),
+      StreamVolumeControl.change(context, AudioManager.STREAM_ALARM, /* lower= */ false),
+    )
+    assertEquals(
+      setText(R.string.value_stream_music, 30),
+      StreamVolumeControl.change(context, AudioManager.STREAM_MUSIC, /* lower= */ true),
+    )
   }
 
   @Test

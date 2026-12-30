@@ -179,8 +179,6 @@
   <string name="template_partial_magnification_scale_changed">Kipengele cha ukuzaji wa skrini kiasi kwa %1$d%%</string>
   <string name="magnification_off">Kipengele cha ukuzaji wa skrini kimezimwa</string>
   <string name="template_speech_rate_change">Kasi ya matamshi %1$d%%</string>
-  <string name="template_accessibility_volume_change_increase">Ongeza kiwango cha sauti ya ufikivu hadi asilimia %1$d.</string>
-  <string name="template_accessibility_volume_change_decrease">Punguza kiwango cha sauti ya ufikivu hadi asilimia %1$d.</string>
   <string name="template_touch_latency_reach_maximum">Kiwango cha juu zaidi</string>
   <string name="template_touch_latency_reach_minimum">Kiwango cha chini zaidi</string>
   <string name="template_volume_change_maximum">Kiwango cha Juu</string>

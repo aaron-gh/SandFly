@@ -163,6 +163,7 @@ import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryMonitor;
 import io.github.aaron_gh.sandfly.screenreader.monitor.BluetoothBattery;
 import io.github.aaron_gh.sandfly.screenreader.monitor.VolumeMonitor;
 import io.github.aaron_gh.sandfly.screenreader.monitor.VolumeMonitor.VolumeChangedListener;
+import io.github.aaron_gh.sandfly.screenreader.monitor.VolumeNames;
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader;
 import io.github.aaron_gh.sandfly.screenreader.notifications.SpokenSchedules;
 import io.github.aaron_gh.sandfly.screenreader.quicksettings.TileCommands;
@@ -2922,12 +2923,17 @@ public class GestureController {
             return;
           }
 
+          // Consecutive changes of the accessibility volume say its name only first.
           String volumeText =
-              service.getString(
-                  value < prevValue
-                      ? R.string.template_accessibility_volume_change_decrease
-                      : R.string.template_accessibility_volume_change_increase,
-                  percent);
+              VolumeNames.announcement(
+                  service,
+                  type,
+                  percent,
+                  service.getString(
+                      value < prevValue
+                          ? R.string.template_accessibility_volume_change_decrease
+                          : R.string.template_accessibility_volume_change_increase,
+                      percent));
           SandFlyUI.Item item =
               value < prevValue
                   ? Item.ITEM_ACCESSIBILITY_VOLUME_DECREASE
@@ -2983,11 +2989,17 @@ public class GestureController {
       audioManager.adjustStreamVolume(
           stream, decrease ? AudioManager.ADJUST_LOWER : AudioManager.ADJUST_RAISE, 0);
       volume = audioManager.getStreamVolume(stream);
+      int percent = Math.round(100f * (volume - min) / (max - min));
+      // Consecutive changes of the media volume say its name only first.
       volumeText =
-          service.getString(
-              R.string.template_stream_volume_set,
-              service.getString(R.string.value_stream_music),
-              Math.round(100f * (volume - min) / (max - min)));
+          VolumeNames.announcement(
+              service,
+              stream,
+              percent,
+              service.getString(
+                  R.string.template_stream_volume_set,
+                  service.getString(R.string.value_stream_music),
+                  percent));
     }
     announceChangedAccessibilityVolume(
         eventId,

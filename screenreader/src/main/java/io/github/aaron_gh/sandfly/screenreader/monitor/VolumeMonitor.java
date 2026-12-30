@@ -249,16 +249,18 @@ public class VolumeMonitor extends SameThreadBroadcastReceiver {
       return;
     }
 
-    String text;
-    if (mutedState) {
-      text = context.getString(R.string.template_stream_muted_set, getStreamName(streamType));
-    } else {
-      text = getAnnouncementForStreamType(R.string.template_stream_volume_set, streamType);
-    }
-
     if (!shouldAnnounceStream(streamType)) {
       handler.post(this::releaseControl);
       return;
+    }
+
+    // Checked first, as the announcement of the volume records that its name was said.
+    String text;
+    if (mutedState) {
+      VolumeNames.shared.forget();
+      text = context.getString(R.string.template_stream_muted_set, getStreamName(streamType));
+    } else {
+      text = getAnnouncementForStreamType(R.string.template_stream_volume_set, streamType);
     }
     speakWithCompletion(text, streamType, utteranceCompleteRunnable, EVENT_ID_UNTRACKED);
   }
@@ -358,9 +360,11 @@ public class VolumeMonitor extends SameThreadBroadcastReceiver {
     if (streamType == AudioManager.STREAM_RING) {
       switch (audioManager.getRingerMode()) {
         case AudioManager.RINGER_MODE_VIBRATE -> {
+          VolumeNames.shared.forget();
           return context.getString(R.string.value_ringer_vibrate);
         }
         case AudioManager.RINGER_MODE_SILENT -> {
+          VolumeNames.shared.forget();
           return context.getString(R.string.value_ringer_silent);
         }
         default -> {}
@@ -370,7 +374,9 @@ public class VolumeMonitor extends SameThreadBroadcastReceiver {
     final String streamName = getStreamName(streamType);
     final int volume = getStreamVolume(streamType);
 
-    return context.getString(templateResId, streamName, volume);
+    // Consecutive announcements of one volume say its name only first.
+    return VolumeNames.announcement(
+        context, streamType, volume, context.getString(templateResId, streamName, volume));
   }
 
   /**

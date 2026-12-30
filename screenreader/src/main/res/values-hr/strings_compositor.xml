@@ -185,8 +185,6 @@
   <string name="template_partial_magnification_scale_changed">Djelomično povećavanje %1$d%%</string>
   <string name="magnification_off">Povećavanje isključeno</string>
   <string name="template_speech_rate_change">Brzina govora %1$d%%</string>
-  <string name="template_accessibility_volume_change_increase">Povećajte glasnoću značajki pristupačnosti na %1$d posto.</string>
-  <string name="template_accessibility_volume_change_decrease">Smanjite glasnoću značajki pristupačnosti na %1$d posto.</string>
   <string name="template_touch_latency_reach_maximum">Maksimalno</string>
   <string name="template_touch_latency_reach_minimum">Minimalno</string>
   <string name="template_volume_change_maximum">Maksimalno</string>

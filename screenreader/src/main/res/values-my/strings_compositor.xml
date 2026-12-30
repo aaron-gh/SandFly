@@ -179,8 +179,6 @@
   <string name="template_partial_magnification_scale_changed">%1$d%% တစ်ဝက်တစ်ပျက်ချဲ့ခြင်း</string>
   <string name="magnification_off">ချဲ့ခြင်းကို ပိတ်ထားသည်</string>
   <string name="template_speech_rate_change">စကားပြောနှုန်း %1$d%%</string>
-  <string name="template_accessibility_volume_change_increase">အများသုံးနိုင်မှုအသံကို %1$d ရာခိုင်နှုန်းအထိ ချဲ့လိုက်သည်။</string>
-  <string name="template_accessibility_volume_change_decrease">အများသုံးနိုင်မှုအသံကို %1$d ရာခိုင်နှုန်းအထိ တိုးလိုက်သည်။</string>
   <string name="template_touch_latency_reach_maximum">အများဆုံး</string>
   <string name="template_touch_latency_reach_minimum">အနည်းဆုံး</string>
   <string name="template_volume_change_maximum">အကျယ်ဆုံး</string>
