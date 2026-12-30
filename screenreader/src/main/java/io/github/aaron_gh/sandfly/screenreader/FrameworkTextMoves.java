@@ -130,8 +130,8 @@ public final class FrameworkTextMoves {
             end,
             forward ? end : start,
             SystemClock.uptimeMillis()));
-    // The app's next text event for this node is this move, in whatever shape it reports it.
-    records.expectEcho(node);
+    // The app's event for this move, in whatever shape it reports it, is the echo of it.
+    records.expectEcho(node, start, end, forward ? end : start, SystemClock.uptimeMillis());
   }
 
   /**
@@ -472,12 +472,27 @@ public final class FrameworkTextMoves {
       }
     }
 
+    /** The app's event that reports a move SandFly made itself, and when that move was made. */
+    static final class Echo {
+      final int start;
+      final int end;
+      final int cursorAfter;
+      final long time;
+
+      Echo(int start, int end, int cursorAfter, long time) {
+        this.start = start;
+        this.end = end;
+        this.cursorAfter = cursorAfter;
+        this.time = time;
+      }
+    }
+
     /** The app's position in one text that is not an edit text. */
     private static final class Place {
       int position = UNKNOWN;
 
-      /** How many of the app's next text events for this text report moves SandFly made itself. */
-      int echoes;
+      /** The app's event that reports a move SandFly made itself, until it arrives or expires. */
+      @Nullable Echo echo;
 
       /** Moves not spoken first whose traversal events have not arrived. */
       int unconfirmed;
@@ -509,6 +524,7 @@ public final class FrameworkTextMoves {
     }
 
     boolean isEmpty() {
+      prune();
       return places.isEmpty() && pending.isEmpty();
     }
 
@@ -546,24 +562,34 @@ public final class FrameworkTextMoves {
     }
 
     /**
-     * The app's next text event for {@code node} reports the move SandFly made itself, whatever
-     * shape it comes in. Some apps report the move with another range, another action or another
-     * granularity than the one SandFly asked for, and the word was said twice when the event was
-     * only recognised by its range.
+     * The app's event for the move SandFly made itself over {@code start} to {@code end} of {@code
+     * node}, whose cursor is at {@code cursorAfter}, is not to be spoken again. Some apps report
+     * the move with another range, another action or another granularity than the one SandFly asked
+     * for, so the event is recognised by what it reports of this move, and only for as long as that
+     * move's events can take to arrive. One event is taken: an app that reports a move as two, or
+     * that ignores it and reports none, must not leave an event of the user's own unspoken later.
      */
-    void expectEcho(N node) {
-      // A field can report one move as more than one event, such as a selection and a traversal.
-      place(node).echoes = 2;
+    void expectEcho(N node, int start, int end, int cursorAfter, long time) {
+      place(node).echo = new Echo(start, end, cursorAfter, time);
     }
 
-    /** Takes the echo of a move SandFly made, if the event is one. */
-    private boolean takeEcho(N node) {
+    /** Takes the echo of a move SandFly made, if the event is one, and drops it either way. */
+    private boolean takeEcho(N node, boolean selection, int from, int to) {
       Place place = places.get(node);
-      if (place == null || place.echoes <= 0) {
+      if (place == null || place.echo == null) {
         return false;
       }
-      place.echoes--;
-      return true;
+      Echo echo = place.echo;
+      place.echo = null;
+      if (clock.getAsLong() - echo.time > MAX_PENDING_AGE_MS) {
+        return false;
+      }
+      if (selection) {
+        // The cursor at the end of the move, or the selection over the range it went over.
+        return (from == to && to == echo.cursorAfter) || (from == echo.start && to == echo.end);
+      }
+      // A traversal of the text the move went over, at any granularity or in any direction.
+      return from >= echo.start && to <= echo.end;
     }
 
     /** A move through {@code node} that was not spoken first was made. */
@@ -607,7 +633,7 @@ public final class FrameworkTextMoves {
     /** The app reported a move over {@code start} to {@code end} of {@code node}. */
     Verdict onTraversed(N node, boolean forward, int granularity, int start, int end) {
       prune();
-      if (takeEcho(node)) {
+      if (takeEcho(node, false, start, end)) {
         return Verdict.SPOKEN;
       }
       boolean any = false;
@@ -659,7 +685,7 @@ public final class FrameworkTextMoves {
     /** The app reported the selection of {@code node} as {@code from} to {@code to}. */
     Verdict onSelection(N node, int from, int to) {
       prune();
-      if (takeEcho(node)) {
+      if (takeEcho(node, true, from, to)) {
         return Verdict.SPOKEN;
       }
       for (Pending<N> move : pending) {
@@ -681,6 +707,21 @@ public final class FrameworkTextMoves {
       long now = clock.getAsLong();
       while (!pending.isEmpty() && now - pending.peekFirst().time > MAX_PENDING_AGE_MS) {
         pending.removeFirst();
+      }
+      // An echo that was never answered is not waited for, and does not keep a text known.
+      Iterator<Map.Entry<N, Place>> texts = places.entrySet().iterator();
+      while (texts.hasNext()) {
+        Map.Entry<N, Place> text = texts.next();
+        Place place = text.getValue();
+        if (place.echo != null && now - place.echo.time > MAX_PENDING_AGE_MS) {
+          place.echo = null;
+        }
+        if (place.echo == null
+            && place.position == UNKNOWN
+            && !place.off
+            && place.unconfirmed == 0) {
+          texts.remove();
+        }
       }
     }
   }
