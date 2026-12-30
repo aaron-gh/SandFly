@@ -72,9 +72,10 @@ class CombiningMarkNavigationTest {
 
   @Test
   fun aCharacterInsideALetterIsMovedOver() {
-    // The framework moves over സു and ഖം; each of the four is a character of its own.
-    assertTrue(traversal().traverseCharacterInFrameworkText(editText("സുഖം"), false, null))
+    // സു is one cluster to the framework, and the letter is a character of its own here.
     assertTrue(traversal().traverseCharacterInFrameworkText(editText("സുഖം"), true, null))
+    // The vowel sign after a letter is a character of its own too.
+    assertTrue(traversal().traverseCharacterInFrameworkText(editText("കു"), false, null))
   }
 
   @Test

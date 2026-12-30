@@ -17,6 +17,7 @@
 package io.github.aaron_gh.sandfly.utils.input;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.utils.input.GranularityIterator.TextSegmentIterator;
@@ -74,13 +75,14 @@ public class GranularityIteratorCharacterTest {
 
   @Test
   public void anEmojiIsNotSplitIntoItsSurrogateHalves() {
-    // The thumb and its skin tone are one cluster on Android and two on the JVM. Neither is a
-    // letter, so neither is split further, and a surrogate pair stays whole.
+    // The thumb and its skin tone are one cluster on some platforms and two on others, and neither
+    // is a letter, so neither is split further. What must never happen is half a surrogate pair.
     List<String> found = characters("a\uD83D\uDC4D\uD83C\uDFFBb", true);
     assertEquals("a", found.get(0));
     assertEquals("b", found.get(found.size() - 1));
     for (String character : found) {
-      assertEquals(character, 1, character.codePointCount(0, character.length()));
+      assertFalse(
+          character, character.length() == 1 && Character.isSurrogate(character.charAt(0)));
     }
   }
 }
