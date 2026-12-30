@@ -339,6 +339,35 @@ class BrowseBuffersTest {
     assertEquals(1, BrowseBuffers.listOf(page, NavigationTarget.TARGET_LINK).size)
   }
 
+  @Test
+  fun aPlaceInAReadInPartIsNotAnEarlierCopyOfItsItem() {
+    BrowseBuffers.clear()
+    val root = wrap(node(Rect(0, 200, 1080, 2300), "rootWebArea"))
+    fun item(text: String): BrowseItem {
+      val button = wrap(node(Rect(0, 300, 500, 340), "button").apply { this.text = text })
+      return BrowseItem(button, Rect(), listOf(root), true, text)
+    }
+    fun read(vararg texts: String) = BrowseBuffer(root, texts.map(::item), complete = false)
+    val whole = BrowseBuffer(root, listOf("Menu", "Burger", "Fries", "Drinks", "Burger").map(::item))
+    BrowseBuffers.noteFocused(whole.items[4].node, whole, 4)
+
+    // The page drew its items again: a new read reaches the featured Burger first.
+    assertEquals(BrowseBuffers.PLACE_NOT_READ_YET, BrowseBuffers.placeIn(read("Menu", "Burger", "Fries"), false))
+    assertEquals(
+      BrowseBuffers.PLACE_NOT_READ_YET,
+      BrowseBuffers.placeIn(read("Menu", "Burger", "Fries", "Drinks"), false),
+    )
+    assertEquals(4, BrowseBuffers.placeIn(read("Menu", "Burger", "Fries", "Drinks", "Burger"), false))
+    // Read to its end, the page has only the earlier one.
+    assertEquals(1, BrowseBuffers.placeIn(read("Menu", "Burger", "Fries"), true))
+    // The page dropped an item before the place: found once no item to come can be nearer.
+    assertEquals(
+      BrowseBuffers.PLACE_NOT_READ_YET,
+      BrowseBuffers.placeIn(read("Burger", "Fries", "Drinks", "Burger"), false),
+    )
+    assertEquals(3, BrowseBuffers.placeIn(read("Burger", "Fries", "Drinks", "Burger", "Salad"), false))
+  }
+
   private companion object {
     const val SCREEN_WIDTH = 1080
     const val SCREEN_HEIGHT = 2400

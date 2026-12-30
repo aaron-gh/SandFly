@@ -166,7 +166,9 @@ object BrowseBuffers {
    * The index in [buffer] of the item browse mode was on when its node isn't in [buffer], as after
    * the page replaced its nodes: the item with the same text and role nearest to where it was, or,
    * with [settled] (no more of the page to come), the item at its old index. [PLACE_NOT_READ_YET]
-   * if [buffer] is in part and has no such item yet, or -1 with no place on this page.
+   * if [buffer] is in part and has no such item yet, or an item not read yet could be nearer than
+   * the one found, as when a menu lists an item early on and again further down. -1 with no place
+   * on this page.
    */
   @JvmStatic
   fun placeIn(buffer: BrowseBuffer, settled: Boolean): Int {
@@ -184,11 +186,20 @@ object BrowseBuffers {
           bestDistance = distance
         }
       }
-      if (best >= 0) return best
+      // A read in part holds the items before the place first: an earlier copy of the item, such
+      // as one listed under a menu's featured items, is taken only once no item still to be read
+      // can be nearer to the place (SandFly#553).
+      if (best >= 0) {
+        val nearest = settled || bestDistance <= unreadDistance(buffer.size, place.index)
+        return if (nearest) best else PLACE_NOT_READ_YET
+      }
     }
     if (!settled) return PLACE_NOT_READ_YET
     return place.index.coerceIn(buffer.scope.first, buffer.scope.last)
   }
+
+  /** The least distance from [index] of an item not read yet, after the first [read] items. */
+  private fun unreadDistance(read: Int, index: Int): Int = maxOf(0, read - index)
 
   /**
    * The buffer of the page that browse mode's place is on, in window [windowId], for when its item's
@@ -1040,7 +1051,9 @@ object BrowseBuffers {
     // to fewer that reach the place, as the page may have dropped items since.
     if (current.complete && windowId !in stale) return
     val read = BrowseBuffer(page, items, complete = false)
-    val reachesPlace = lastPlace?.let { placeIn(read, settled = false) >= 0 } ?: true
+    val reachesPlace =
+      focusedItem?.let { read.itemIndex(it) >= 0 } == true ||
+        (lastPlace?.let { placeIn(read, settled = false) >= 0 } ?: true)
     if (!reachesPlace && (current.complete || items.size <= current.size)) return
     buffers[windowId] = read
     runPendingMoves(windowId, lastChance = false)
