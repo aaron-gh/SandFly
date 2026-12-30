@@ -23,6 +23,7 @@ import io.github.aaron_gh.sandfly.utils.Performance
 import io.github.aaron_gh.sandfly.utils.output.CopySelection
 import java.util.Locale
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -237,6 +238,36 @@ class CombiningMarkNavigationTest {
   }
 
   @Test
+  fun copyingModeMakesEveryWordMoveOverASentenceTheAppCannotWalk() {
+    // The words end in vowel signs, and the app's own move cannot cross them. In copying mode every
+    // move must be SandFly's: a move left to the app leaves the selection at the first word, which
+    // is what a build with the range comparison deciding copying mode did on a phone.
+    val text = "അവിടെ പോയിരുന്നു ഇത്"
+    val node = editText(text, selection = 0)
+    val selections = mutableListOf<Pair<Int, Int>>()
+    val traversal = copyingTraversal(node, selections)
+    val words = mutableListOf<String>()
+    var cursor = 0
+    while (cursor < text.length) {
+      node.setTextSelection(0, cursor)
+      val range = traversal.traverseWordInFrameworkText(node, true, true, null) ?: break
+      words += text.substring(range[0], range[1])
+      cursor = range[1]
+    }
+    assertEquals(listOf("അവിടെ", "പോയിരുന്നു", "ഇത്"), words)
+    // Every move was SandFly's, and each one grew the selection by a word.
+    assertEquals(3, selections.size)
+  }
+
+  @Test
+  fun aTextWithAWordTheAppCannotReachIsWalkedHereInCopyingMode() {
+    assertTrue(GranularityTraversal.hasWordTheAppCannotReach("ഞാൻ അവിടെ"))
+    // A text whose words the app reaches has none of these words, so copying mode is the app's.
+    assertFalse(GranularityTraversal.hasWordTheAppCannotReach("one two"))
+    assertFalse(GranularityTraversal.hasWordTheAppCannotReach("one \u2764\uFE0F two"))
+  }
+
+  @Test
   fun onlyTheWordTheAppCannotReachIsMovedOverHere() {
     // The app reaches "one" and not the word that ends in a combining acute.
     val text = "cafe\u0301 one"
@@ -283,9 +314,10 @@ class CombiningMarkNavigationTest {
     var cursor = 0
     while (cursor < text.length) {
       node.setTextSelection(if (selectionMode) 0 else cursor, cursor)
-      val range =
-        traversal.traverseWordInFrameworkText(node, true, selectionMode, null)
-          ?: appMove(text, true, cursor)
+      val sandFly = traversal.traverseWordInFrameworkText(node, true, selectionMode, null)
+      // Copying mode makes every word move itself: an app that ignores the selection it is given
+      // would leave the second word unreached, so there is no app move to fall back on there.
+      val range = if (sandFly != null) sandFly else if (selectionMode) null else appMove(text, true, cursor)
       if (range == null) {
         break
       }

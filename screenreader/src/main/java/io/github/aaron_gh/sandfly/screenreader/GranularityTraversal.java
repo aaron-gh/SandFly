@@ -43,6 +43,7 @@ import io.github.aaron_gh.sandfly.utils.SpannableUtils;
 import io.github.aaron_gh.sandfly.utils.output.CopySelection;
 import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import java.text.BreakIterator;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
@@ -488,11 +489,12 @@ public final class GranularityTraversal {
       return null;
     }
     // The text is read before the refresh, which is a call into the app: a text the app moves over
-    // correctly costs no more than this, and most texts are its own.
+    // correctly costs no more than this, and most texts are its own. A node the last move left
+    // stale reports no text, and is refreshed rather than given up on.
     CharSequence text = getIterableTextForAccessibility(node);
-    if (TextUtils.isEmpty(text)
-        || wordInFrameworkText(text, movingEnd(node, text, forward, selectionMode), forward)
-            == null) {
+    if (!TextUtils.isEmpty(text)
+        && !takesOverWordMove(
+            text, movingEnd(node, text, forward, selectionMode), forward, selectionMode)) {
       return null;
     }
     if (!node.refresh()) {
@@ -506,7 +508,10 @@ public final class GranularityTraversal {
     if (current > text.length()) {
       return null;
     }
-    int[] range = wordInFrameworkText(text, current, forward);
+    int[] range =
+        selectionMode
+            ? sandFlyWord(text, current, forward)
+            : wordInFrameworkText(text, current, forward);
     if (range == null) {
       return null;
     }
@@ -568,13 +573,68 @@ public final class GranularityTraversal {
   }
 
   /**
+   * Whether the word move from {@code current} is made here rather than by the app. Outside copying
+   * mode it is made here only where the app's own move goes over a different text. In copying mode
+   * the app's move is a selection extension that an app may ignore, leaving the selection where it
+   * was and the second word never reached, so every word move over text with a word the app cannot
+   * reach is made here.
+   */
+  private boolean takesOverWordMove(
+      CharSequence text, int current, boolean forward, boolean selectionMode) {
+    if (selectionMode) {
+      return hasWordTheAppCannotReach(text);
+    }
+    return wordInFrameworkText(text, current, forward) != null;
+  }
+
+  /** The word to move over from {@code current} in {@code text}, whoever moves it. */
+  int[] sandFlyWord(CharSequence text, int current, boolean forward) {
+    TextSegmentIterator iterator =
+        GranularityIterator.getIteratorForGranularity(text, CursorGranularity.WORD.value);
+    return forward ? iterator.following(current) : iterator.preceding(current);
+  }
+
+  /**
+   * Whether {@code text} has a word the app's own word rule cannot move over: a word that ends in a
+   * character that is neither a letter nor a digit, as Malayalam and the other Indic scripts write
+   * their words. The app takes a word only when a letter or a digit is the character before its
+   * end. A text with no such word, such as English, has none of them.
+   */
+  static boolean hasWordTheAppCannotReach(CharSequence text) {
+    String string = text.toString();
+    BreakIterator words = BreakIterator.getWordInstance(Locale.getDefault());
+    words.setText(string);
+    for (int start = words.first(), end = words.next();
+        end != BreakIterator.DONE;
+        start = end, end = words.next()) {
+      if (!hasLetterOrDigit(string, start, end)) {
+        continue;
+      }
+      if (!Character.isLetterOrDigit(Character.codePointBefore(string, end))) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /** Whether the segment from {@code start} to {@code end} has a letter or a digit in it. */
+  private static boolean hasLetterOrDigit(CharSequence text, int start, int end) {
+    for (int i = Math.max(start, 0); i < end && i < text.length(); ) {
+      int codePoint = Character.codePointAt(text, i);
+      if (Character.isLetterOrDigit(codePoint)) {
+        return true;
+      }
+      i += Character.charCount(codePoint);
+    }
+    return false;
+  }
+
+  /**
    * The word to move over from {@code current} in {@code text}, or null when the framework's own
    * move goes over the same word, which is the only case where the move is left to it.
    */
   int[] wordInFrameworkText(CharSequence text, int current, boolean forward) {
-    TextSegmentIterator iterator =
-        GranularityIterator.getIteratorForGranularity(text, CursorGranularity.WORD.value);
-    int[] range = forward ? iterator.following(current) : iterator.preceding(current);
+    int[] range = sandFlyWord(text, current, forward);
     if (range == null) {
       return null;
     }
