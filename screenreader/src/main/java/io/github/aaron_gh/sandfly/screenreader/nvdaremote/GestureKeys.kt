@@ -169,7 +169,25 @@ object GestureKeys {
   @JvmStatic
   fun format(combo: Combo): String {
     val parts = MODIFIER_NAMES.filter { combo.modifiers and it.first != 0 }.map { it.second }
-    return (parts + KeyEvent.keyCodeToString(combo.keyCode).removePrefix("KEYCODE_")).joinToString("+")
+    return (parts + (KEY_NAMES[combo.keyCode] ?: combo.keyCode.toString())).joinToString("+")
+  }
+
+  /**
+   * The names of [KEYS] without "KEYCODE_", from the constants of [KeyEvent], so that saved keys
+   * read the same on every device and don't depend on the framework's own name lookup.
+   */
+  private val KEY_NAMES: Map<Int, String> by lazy {
+    KeyEvent::class.java.fields
+      .filter {
+        it.name.startsWith("KEYCODE_") &&
+          it.type == Int::class.javaPrimitiveType &&
+          java.lang.reflect.Modifier.isStatic(it.modifiers)
+      }
+      .mapNotNull { field ->
+        val code = field.getInt(null)
+        if (code in KEY_SET) code to field.name.removePrefix("KEYCODE_") else null
+      }
+      .toMap()
   }
 
   /** The combination saved as [text], or null when it isn't one of [KEYS] with known modifiers. */
@@ -181,7 +199,12 @@ object GestureKeys {
     for (name in parts.dropLast(1)) {
       modifiers = modifiers or (MODIFIER_NAMES.firstOrNull { it.second == name }?.first ?: return null)
     }
-    val keyCode = KeyEvent.keyCodeFromString("KEYCODE_" + parts.last())
+    val last = parts.last()
+    // Digit keys are named by their digit, so a name comes before a number.
+    val keyCode =
+      KEY_NAMES.entries.firstOrNull { it.value == last }?.key
+        ?: last.takeIf { it.isNotEmpty() && it.all { c -> c in '0'..'9' } }?.toIntOrNull()
+        ?: return null
     return if (keyCode in KEY_SET) Combo(modifiers, keyCode) else null
   }
 

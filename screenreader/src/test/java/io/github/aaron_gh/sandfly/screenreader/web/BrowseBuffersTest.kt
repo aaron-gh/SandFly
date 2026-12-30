@@ -462,7 +462,9 @@ class BrowseBuffersTest {
 
   @Test
   fun afterThePageScrolls_aTouchGoesByTheBufferOnlyWhereItsItemIsStillThere() {
-    shadowOf(link).setRefreshReturnValue(true)
+    // The buffer keeps its own copy of the link's node, as a read from the page gives.
+    val bufferedLink = buffer.items[2].node.unwrap()
+    shadowOf(bufferedLink).setRefreshReturnValue(true)
     assertTrue(BrowseBuffers.isPlaceCurrent(page.windowId, buffer, 300f, 625f))
     BrowseBuffers.onAccessibilityEvent(
       AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_SCROLLED).apply {
@@ -471,8 +473,15 @@ class BrowseBuffersTest {
     )
     // Not moved, as when only a part of the page scrolled.
     assertTrue(BrowseBuffers.isPlaceCurrent(page.windowId, buffer, 300f, 625f))
-    // The page scrolled: the link is higher up, and the buffer has it where it was.
+    // The page scrolled: the link is higher up, and the buffer has it where it was. (The read
+    // that the first scroll started may already have finished.)
     link.setBoundsInScreen(Rect(100, 300, 500, 350))
+    bufferedLink.setBoundsInScreen(Rect(100, 300, 500, 350))
+    BrowseBuffers.onAccessibilityEvent(
+      AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_SCROLLED).apply {
+        shadowOf(this).setWindowId(page.windowId)
+      }
+    )
     assertFalse(BrowseBuffers.isPlaceCurrent(page.windowId, buffer, 300f, 625f))
     // Nothing there in the buffer is no place to go by either.
     assertFalse(BrowseBuffers.isPlaceCurrent(page.windowId, buffer, 300f, 720f))

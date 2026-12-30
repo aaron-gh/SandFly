@@ -107,6 +107,8 @@ class StreamVolumeControlTest {
       context.getString(R.string.tb_template_percent, "60"),
       StreamVolumeControl.change(context, AudioManager.STREAM_ALARM, /* lower= */ false),
     )
+    // Robolectric's audio manager may keep one volume for several streams.
+    audio.setStreamVolume(AudioManager.STREAM_MUSIC, 4, 0)
     assertEquals(
       setText(R.string.value_stream_music, 30),
       StreamVolumeControl.change(context, AudioManager.STREAM_MUSIC, /* lower= */ true),

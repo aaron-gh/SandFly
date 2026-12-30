@@ -36,7 +36,7 @@ import org.robolectric.annotation.Config
 
 /** Checks Mirror gestures in right-to-left languages, in a right-to-left layout. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "ldrtl")
+@Config(sdk = [34], qualifiers = "ar-ldrtl")
 class GestureMirroringTest {
 
   private val context = RuntimeEnvironment.getApplication()

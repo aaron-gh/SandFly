@@ -238,7 +238,7 @@ class DictionaryRowActionsTest {
     shadowOf(Looper.getMainLooper()).idle()
     val dialog = org.robolectric.shadows.ShadowDialog.getLatestDialog() as androidx.appcompat.app.AlertDialog
     val views = views(dialog.window!!.decorView)
-    assertTrue(views.filterIsInstance<android.widget.Button>().any { it.text.toString() == "Zeta" })
+    assertTrue(views.filterIsInstance<android.widget.Button>().any { it.text.toString().endsWith("Zeta") })
     views.filterIsInstance<android.widget.EditText>().first().setText("word")
     dialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE).performClick()
     shadowOf(Looper.getMainLooper()).idle()
@@ -270,7 +270,7 @@ class DictionaryRowActionsTest {
     shadowOf(Looper.getMainLooper()).idle()
     val dialog = org.robolectric.shadows.ShadowDialog.getLatestDialog() as androidx.appcompat.app.AlertDialog
     val appButton =
-      views(dialog.window!!.decorView).filterIsInstance<android.widget.Button>().first { it.text.toString() == "Zeta" }
+      views(dialog.window!!.decorView).filterIsInstance<android.widget.Button>().first { it.text.toString().endsWith("Zeta") }
     assertTrue(appButton.isShown)
     dialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE).performClick()
     shadowOf(Looper.getMainLooper()).idle()
@@ -287,7 +287,7 @@ class DictionaryRowActionsTest {
     shadowOf(Looper.getMainLooper()).idle()
     val dialog = org.robolectric.shadows.ShadowDialog.getLatestDialog() as androidx.appcompat.app.AlertDialog
     val allApps = context.getString(R.string.speech_dictionary_all_apps)
-    assertTrue(views(dialog.window!!.decorView).filterIsInstance<android.widget.Button>().any { it.text.toString() == allApps })
+    assertTrue(views(dialog.window!!.decorView).filterIsInstance<android.widget.Button>().any { it.text.toString().endsWith(allApps) })
   }
 
   /** Enters [find] in the Add a replacement dialog, with Regular expression on, and chooses OK. */

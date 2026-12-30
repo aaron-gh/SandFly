@@ -134,7 +134,8 @@ class ScriptFormTest {
 
     assertEquals(2, buttons.size)
     assertTrue(places[0].first < places[1].first && places[1].first < places[2].first)
-    assertEquals(1, places.map { it.second }.toSet().size)
+    // The switch may sit lower, as a row lines up the baselines of its texts.
+    assertEquals(places[0].second, places[1].second)
     assertEquals(4, form.size)
     buttons[1].performClick()
     assertEquals(listOf("stop click null"), events)

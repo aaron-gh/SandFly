@@ -1378,24 +1378,6 @@ function form_item(item, index, default_id)
   return sent
 end
 
--- Keeps the item and its value by id, and those of the items in a row. Gives the ids of those.
-local function register_item(sent, item, by_id, values)
-  by_id[sent.id] = item
-  if sent.value ~= nil then
-    values[sent.id] = sent.value
-  end
-  local children = {}
-  if item.type == 'row' and type(item.items) == 'table' then
-    for j, child in ipairs(item.items) do
-      if type(child) == 'table' then
-        register_item(sent.items[j], child, by_id, values)
-        children[#children + 1] = sent.items[j].id
-      end
-    end
-  end
-  return children
-end
-
 local function copy(t)
   local result = {}
   for k, v in pairs(t) do
@@ -1406,6 +1388,23 @@ end
 
 local function open_form(spec, full_screen)
   spec = spec or {}
+  -- Keeps the item and its value by id, and those of the items in a row. Gives the ids of those.
+  local function register_item(sent, item, by_id, values)
+    by_id[sent.id] = item
+    if sent.value ~= nil then
+      values[sent.id] = sent.value
+    end
+    local children = {}
+    if item.type == 'row' and type(item.items) == 'table' then
+      for j, child in ipairs(item.items) do
+        if type(child) == 'table' then
+          register_item(sent.items[j], child, by_id, values)
+          children[#children + 1] = sent.items[j].id
+        end
+      end
+    end
+    return children
+  end
   local id = next_form
   next_form = next_form + 1
   local items = spec.items or {}
