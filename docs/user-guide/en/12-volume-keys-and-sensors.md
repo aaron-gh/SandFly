@@ -1,6 +1,6 @@
 ## Volume keys and sensors {#buttons}
 
-**Volume keys** in SandFly settings sets what the volume keys do while SandFly is on: adjust sliders, move the cursor, run commands, and the feedback for volume changes. The last section of this chapter lists the features that use the sensors of the phone.
+**Volume keys** in SandFly settings sets what the volume keys do while SandFly is on: adjust sliders, move the cursor, move through text, run commands, and the feedback for volume changes. The last section of this chapter lists the features that use the sensors of the phone.
 
 ### Volume keys and speech volume {#buttons-speech-volume}
 
@@ -12,8 +12,11 @@ Pressing both volume keys together unlocks touch while touch is locked; see [](#
 
 - **Volume keys adjust sliders**: when a slider has focus, volume up and volume down change its value instead of the volume, and SandFly speaks the new value. Hold a key to keep changing the value. Off by default.
 - **Volume keys move the cursor**: when a text field has focus, volume up moves the cursor back a character and volume down moves it on, and SandFly speaks the character. Off by default.
+- **Volume keys move through text**: while the reading control is **Characters**, **Words**, **Lines**, **Sentences** or **Paragraphs**, volume up moves to the previous character, word, line, sentence or paragraph and volume down to the next, as swiping up and down does with that reading control. In a text field, this moves the cursor. The same applies while you move through the text of an item by the navigation setting, such as with **Next by navigation setting** on a keyboard. With any other reading control, the volume keys change the volume. Off by default.
 
-When a key also has a command for one of its presses (see [](#buttons-commands)), its presses run their commands, and a press that runs no command adjusts the slider or moves the cursor once it ends, in place of changing the volume.
+When a slider has focus, **Volume keys adjust sliders** comes first; in a text field, **Volume keys move through text** comes before **Volume keys move the cursor**.
+
+When a key also has a command for one of its presses (see [](#buttons-commands)), its presses run their commands, and a press that runs no command adjusts the slider, moves through text or moves the cursor once it ends, in place of changing the volume.
 
 When focus is on anything else, or the screen is off, the volume keys change the volume as usual. With a finger on the screen or during continuous reading, they still change the speech volume.
 
@@ -60,7 +63,7 @@ Both settings leave the keys to Android while the screen is off, during a phone 
 
 ### Ignore volume keys in apps {#buttons-ignored-apps}
 
-**Ignore volume keys in apps** lists the apps, each with a check box. While a checked app is in front, SandFly leaves every volume key press and release to Android. The presses run no commands, don't change the speech volume, even with a finger on the screen, and don't adjust sliders or move the cursor. **SandFly handles every volume key press** and **Hide volume panel** don't apply. Use it for apps that use the volume keys themselves, such as another screen reader. Pressing both volume keys still unlocks touch while touch is locked (see [](#touch-lock)), and **Volume key press to resume** still resumes SandFly while it is paused (see [](#pause-resume)). No apps are checked by default.
+**Ignore volume keys in apps** lists the apps, each with a check box. While a checked app is in front, SandFly leaves every volume key press and release to Android. The presses run no commands, don't change the speech volume, even with a finger on the screen, and don't adjust sliders, move through text or move the cursor. **SandFly handles every volume key press** and **Hide volume panel** don't apply. Use it for apps that use the volume keys themselves, such as another screen reader. Pressing both volume keys still unlocks touch while touch is locked (see [](#touch-lock)), and **Volume key press to resume** still resumes SandFly while it is paused (see [](#pause-resume)). No apps are checked by default.
 
 ### Volume key shortcuts with the screen off {#buttons-screen-off}
 

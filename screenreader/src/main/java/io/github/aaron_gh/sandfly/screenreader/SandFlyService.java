@@ -202,6 +202,7 @@ import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorVolumeStr
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorVolumeStream.TouchInteractingIndicator;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyCommands;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyIgnoredApps;
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyTextMoves;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyPresses;
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.AppSpeechFilter;
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.ScreenFeedbackManager;
@@ -1029,6 +1030,8 @@ public class SandFlyService extends AccessibilityServiceCompat
   private static final int VOLUME_KEY_CHANGES_VOLUME = 0;
   private static final int VOLUME_KEY_ADJUSTS_SLIDER = 1;
   private static final int VOLUME_KEY_MOVES_CURSOR = 2;
+  private static final int VOLUME_KEY_MOVES_BY_READING_CONTROL = 3;
+  private static final int VOLUME_KEY_MOVES_BY_NAVIGATION_SETTING = 4;
   private int volumeUpKeyUse = VOLUME_KEY_CHANGES_VOLUME;
   private int volumeDownKeyUse = VOLUME_KEY_CHANGES_VOLUME;
   // What the presses of VolumeUp or VolumeDown being counted by volumeKeyCommands do when they run
@@ -1042,6 +1045,9 @@ public class SandFlyService extends AccessibilityServiceCompat
 
   /** "Volume keys move the cursor" setting. */
   private boolean volumeKeysMoveCursor = false;
+
+  /** "Volume keys move through text" setting. */
+  private boolean volumeKeysTextNavigation = false;
 
   /** Volume keys > double, triple and long presses of each volume key. */
   @Nullable private VolumeKeyCommands volumeKeyCommands;
@@ -2655,9 +2661,10 @@ public class SandFlyService extends AccessibilityServiceCompat
   }
 
   /**
-   * Adjusts the focused slider, or moves the cursor a character in the focused text field, with
-   * the volume keys, when the setting is on, and returns whether the key was consumed. Volume up
-   * moves the cursor back and volume down moves it on. Volume keys pressed while touching the
+   * Adjusts the focused slider, moves by the reading control or navigation setting while it moves
+   * through text, or moves the cursor a character in the focused text field, with the volume keys,
+   * when the setting is on, and returns whether the key was consumed. Volume up moves back and
+   * volume down moves on, as swiping up and down does. Volume keys pressed while touching the
    * screen, with the keyboard shortcut modifier, or during continuous reading keep adjusting speech
    * volume. The key up that ends a press which adjusted the slider or moved the cursor is consumed
    * too. A key with a press command is left to volumeKeyCommands, which moves the cursor or adjusts
@@ -2682,7 +2689,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (keyEvent.getRepeatCount() == 0) {
       int use = VOLUME_KEY_CHANGES_VOLUME;
       boolean canUse =
-          (volumeKeysAdjustSliders || volumeKeysMoveCursor)
+          (volumeKeysAdjustSliders || volumeKeysMoveCursor || volumeKeysTextNavigation)
               && isServiceActive()
               && !isTouchInteracting
               && !triggerModifierPressed
@@ -2695,6 +2702,10 @@ public class SandFlyService extends AccessibilityServiceCompat
           && Role.getRole(accessibilityFocusMonitor.getSupportedAdjustableNode())
               == Role.ROLE_SEEK_CONTROL) {
         use = VOLUME_KEY_ADJUSTS_SLIDER;
+      } else if (canUse && volumeKeysTextNavigation && isTextReadingControl()) {
+        use = VOLUME_KEY_MOVES_BY_READING_CONTROL;
+      } else if (canUse && volumeKeysTextNavigation && isTextNavigationSetting()) {
+        use = VOLUME_KEY_MOVES_BY_NAVIGATION_SETTING;
       } else if (canUse && volumeKeysMoveCursor) {
         AccessibilityNodeInfoCompat focus =
             accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
@@ -2756,8 +2767,46 @@ public class SandFlyService extends AccessibilityServiceCompat
     return true;
   }
 
-  /** Moves the cursor by a character, or adjusts the slider, as a volume key press does. */
+  /**
+   * Whether the reading control moves through text: Characters, Words, Lines, Sentences or
+   * Paragraphs, and an item has focus.
+   */
+  private boolean isTextReadingControl() {
+    return VolumeKeyTextMoves.isTextReadingControl(SelectorController.getCurrentSetting(this))
+        && accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ true)
+            != null;
+  }
+
+  /**
+   * Whether the navigation setting moves through the text of the focused item now: Characters,
+   * Words, Lines, Sentences or Paragraphs, chosen on that item, such as with the keyboard.
+   */
+  private boolean isTextNavigationSetting() {
+    DirectionNavigationActor.StateReader navigation =
+        pipeline.getActorState().getDirectionNavigation();
+    CursorGranularity granularity = navigation.getCurrentGranularity();
+    if (granularity == null || !granularity.isMicroGranularity()) {
+      return false;
+    }
+    AccessibilityNodeInfoCompat focus =
+        accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ true);
+    return focus != null && navigation.getGranularityAt(focus) == granularity;
+  }
+
+  /**
+   * Moves the cursor by a character, moves by the reading control or navigation setting in text,
+   * or adjusts the slider, as a volume key press does.
+   */
   private void moveCursorOrAdjustSlider(boolean isUp, int use) {
+    if (use == VOLUME_KEY_MOVES_BY_READING_CONTROL
+        || use == VOLUME_KEY_MOVES_BY_NAVIGATION_SETTING) {
+      if (gestureController != null) {
+        int command =
+            VolumeKeyTextMoves.command(isUp, use == VOLUME_KEY_MOVES_BY_READING_CONTROL);
+        gestureController.performAction(getString(command), Performance.EVENT_ID_UNTRACKED);
+      }
+      return;
+    }
     if (use == VOLUME_KEY_MOVES_CURSOR) {
       pipeline
           .getFeedbackReturner()
@@ -6105,6 +6154,10 @@ public class SandFlyService extends AccessibilityServiceCompat
     volumeKeysMoveCursor =
         getBooleanPref(
             R.string.pref_volume_keys_move_cursor_key, R.bool.pref_volume_keys_move_cursor_default);
+    volumeKeysTextNavigation =
+        getBooleanPref(
+            R.string.pref_volume_keys_text_navigation_key,
+            R.bool.pref_volume_keys_text_navigation_default);
     TelegramReplyQuote.setReadWithMessage(
         getBooleanPref(
             R.string.pref_telegram_reply_quotes_key, R.bool.pref_telegram_reply_quotes_default));
