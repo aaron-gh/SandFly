@@ -389,8 +389,8 @@ object BrowseBuffers {
   /**
    * Whether [run], the text of [node], starts a line of its own after [before], the text of the
    * runs before it on its line, the last of which with text is [last]: it is below [last] on the
-   * screen, with no space between their texts, as the lines of an email in blocks of their own
-   * are. Bold words and other runs of one line are not, nor is text that wraps onto the next line,
+   * screen, or beside it with a gap, with no space between their texts, as the lines of an email
+   * in blocks of their own and cards in a row are. Bold words and other runs of one line are not, nor is text that wraps onto the next line,
    * which wraps at a space, or anywhere in scripts written without spaces, such as Chinese.
    */
   private fun startsLine(
@@ -408,6 +408,10 @@ object BrowseBuffers {
     val below = unclippedBoundsOf(node)
     // A node outside the page's view that the page gives no unclipped place for has no height.
     if (above.height() <= 0 || below.height() <= 0) return false
+    // Side by side with a gap wider than half a line between them, as cards in a row or the two
+    // ends of a flex row are, in either direction. Runs of one line touch.
+    val gap = maxOf(below.left - above.right, above.left - below.right)
+    if (gap > maxOf(above.height(), below.height()) / 2) return true
     return below.top >= above.bottom - SAME_LINE_OVERLAP_PX
   }
 
