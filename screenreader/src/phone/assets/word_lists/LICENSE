@@ -15,5 +15,7 @@ de.txt, es.txt, fr.txt, pt_br.txt, pt_pt.txt, hu.txt, tr.txt, ru.txt, uk.txt, ar
   (https://creativecommons.org/licenses/by-sa/4.0/). Changed: the 50,000 most
   frequent words kept, tokens with characters outside the language's alphabet
   dropped, apostrophes normalized, Arabic vowel marks stripped, Russian text
-  removed from the Ukrainian list, and place names and common first names
-  capitalized. These files are under the same license.
+  removed from the Ukrainian list, place names and common first names
+  capitalized, and Arabic words misspelled with another letter form (انا for
+  أنا, الذى for الذي) left out, checked with the Ayaspell Hunspell dictionary
+  by tools/filter_arabic_word_list.py. These files are under the same license.
