@@ -179,9 +179,17 @@ class FrameworkTextSegmentsTest {
   @Test
   fun malayalamLettersAndTheirMarksAreCharactersEach() {
     // The framework stops on സു and ഖം; here a letter and each mark after it are a stop.
-    val text = "സുഖം"
-    assertEquals(listOf("സ", "ു", "ഖ", "ം"), characters(text, forward = true))
-    assertEquals(listOf("സ", "ു", "ഖ", "ം"), characters(text, forward = false))
+    val words =
+      mapOf(
+        "സുഖം" to listOf("സ", "ു", "ഖ", "ം"),
+        "ആവിടെ" to listOf("ആ", "വ", "ി", "ട", "െ"),
+        "ഞാൻ" to listOf("ഞ", "ാ", "ൻ"),
+        "പോയിരുന്നോ" to listOf("പ", "ോ", "യ", "ി", "ര", "ു", "ന", "്", "ന", "ോ"),
+      )
+    for ((text, expected) in words) {
+      assertEquals(text, expected, characters(text, forward = true))
+      assertEquals(text, expected, characters(text, forward = false))
+    }
   }
 
   @Test
@@ -201,7 +209,7 @@ class FrameworkTextSegmentsTest {
   fun charactersAndParagraphsMatchTheIteratorsCopiedFromAndroid() {
     // GranularityIterator's character and paragraph iterators are copies of Android's.
     val texts =
-      listOf("Hello, world!", "a\n\nb\nc\n", "\n\nx", "été", "𝐀 𝐁")
+      listOf("Hello, world!", "a\n\nb\nc\n", "\n\nx", "été", "𝐀 𝐁", "ഞാൻ ഇവിടെ ഉണ്ട്", "പോയിരുന്നോ")
     for (text in texts) {
       for (granularity in listOf(MOVEMENT_GRANULARITY_CHARACTER, MOVEMENT_GRANULARITY_PARAGRAPH)) {
         for (cursor in 0..text.length) {

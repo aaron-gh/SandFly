@@ -52,25 +52,53 @@ public class GranularityIteratorCharacterTest {
     return found;
   }
 
+  private static void assertCharacters(String text, List<String> expected) {
+    assertEquals(text, expected, characters(text, true));
+    assertEquals(text, expected, characters(text, false));
+  }
+
   @Test
   public void aLetterAndItsMarksAreACharacterEach() {
     // സ, the vowel sign ു, ഖ and the anusvara ം: two clusters, four characters.
-    List<String> expected = Arrays.asList("സ", "ു", "ഖ", "ം");
-    assertEquals(expected, characters("സുഖം", true));
-    assertEquals(expected, characters("സുഖം", false));
+    assertCharacters("സുഖം", Arrays.asList("സ", "ു", "ഖ", "ം"));
+  }
+
+  @Test
+  public void aVowelSignIsACharacterOfItsOwn() {
+    // ആ, വ, the vowel sign ി, ട and the vowel sign െ.
+    assertCharacters("ആവിടെ", Arrays.asList("ആ", "വ", "ി", "ട", "െ"));
+  }
+
+  @Test
+  public void aChilluIsACharacterOfItsOwn() {
+    // ഞ, the vowel sign ാ and the chillu ൻ.
+    assertCharacters("ഞാൻ", Arrays.asList("ഞ", "ാ", "ൻ"));
+  }
+
+  @Test
+  public void everyElementOfALongerWordIsACharacter() {
+    // പ, ോ, യ, ി, ര, ു, ന, the virama ്, ന and ോ again.
+    assertCharacters(
+        "പോയിരുന്നോ",
+        Arrays.asList("പ", "ോ", "യ", "ി", "ര", "ു", "ന", "്", "ന", "ോ"));
   }
 
   @Test
   public void aViramaIsACharacterOfItsOwn() {
     // ക, the virama ്, and the ക it joins: three characters.
-    List<String> expected = Arrays.asList("ക", "്", "ക");
-    assertEquals(expected, characters("ക്ക", true));
-    assertEquals(expected, characters("ക്ക", false));
+    assertCharacters("ക്ക", Arrays.asList("ക", "്", "ക"));
+  }
+
+  @Test
+  public void aTwoPartVowelIsOneCharacter() {
+    // ോ is one code point, and the same sign written as േ and ാ is one character too.
+    assertCharacters("പോ", Arrays.asList("പ", "ോ"));
+    assertCharacters("പോ", Arrays.asList("പ", "ോ"));
   }
 
   @Test
   public void latinLettersAreACharacterEach() {
-    assertEquals(Arrays.asList("a", "b"), characters("ab", true));
+    assertCharacters("ab", Arrays.asList("a", "b"));
   }
 
   @Test

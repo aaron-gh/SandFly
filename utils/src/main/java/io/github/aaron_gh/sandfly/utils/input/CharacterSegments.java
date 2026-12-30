@@ -17,14 +17,17 @@
 package io.github.aaron_gh.sandfly.utils.input;
 
 import java.text.BreakIterator;
+import java.text.Normalizer;
 
 /**
  * The characters that moving by character stops on.
  *
  * <p>A letter and the marks after it, as Malayalam and the other Indic scripts write a word, are a
  * character each: a vowel sign, a virama and an anusvara are stops of their own, so that editing
- * lands on each of them. A grapheme cluster that is not a letter with marks, such as an emoji, a
- * digit with its marks or a surrogate pair, stays one character, as it is for the app.
+ * lands on each of them. Two code points that are one character once composed, such as the two
+ * parts of a two-part vowel sign, are one character, so that a mark that is written in two parts is
+ * one stop either way. A grapheme cluster that is not a letter with marks, such as an emoji, a digit
+ * with its marks or a surrogate pair, stays one character, as it is for the app.
  */
 public final class CharacterSegments {
 
@@ -32,78 +35,75 @@ public final class CharacterSegments {
 
   /** The start of the character at or after {@code index}, or {@link BreakIterator#DONE}. */
   public static int followingStart(CharSequence text, BreakIterator clusters, int index) {
-    int clusterStart = clusters.isBoundary(index) ? index : clusters.preceding(index);
-    if (clusterStart == BreakIterator.DONE) {
+    int length = text.length();
+    if (length <= 0) {
       return BreakIterator.DONE;
     }
-    if (index <= clusterStart) {
-      return clusterStart;
+    int start = Math.max(index, 0);
+    while (start < length && !isBoundary(text, clusters, start)) {
+      start = Character.offsetByCodePoints(text, start, 1);
     }
-    int clusterEnd = clusters.following(clusterStart);
-    if (clusterEnd == BreakIterator.DONE || !splits(text, clusterStart, clusterEnd)) {
-      return clusterEnd;
-    }
-    // Inside a letter and its marks: the code point boundary at or after the index.
-    int start = clusterStart;
-    while (start < index) {
-      int next = Character.offsetByCodePoints(text, start, 1);
-      if (next > index) {
-        return next;
-      }
-      start = next;
-    }
-    return start;
+    return start < length ? start : BreakIterator.DONE;
   }
 
   /** The end of the character at or before {@code index}, or {@link BreakIterator#DONE}. */
   public static int precedingEnd(CharSequence text, BreakIterator clusters, int index) {
-    int clusterStart = clusters.isBoundary(index) ? index : clusters.preceding(index);
-    if (clusterStart == BreakIterator.DONE) {
-      return BreakIterator.DONE;
+    int end = Math.min(index, text.length());
+    while (end > 0 && !isBoundary(text, clusters, end)) {
+      end = Character.offsetByCodePoints(text, end, -1);
     }
-    if (index == clusterStart) {
-      return index;
-    }
-    int clusterEnd = clusters.following(clusterStart);
-    if (clusterEnd == BreakIterator.DONE || !splits(text, clusterStart, clusterEnd)) {
-      return clusterStart;
-    }
-    // Inside a letter and its marks: the code point boundary at or before the index.
-    int end = clusterStart;
-    while (end < index) {
-      int next = Character.offsetByCodePoints(text, end, 1);
-      if (next > index) {
-        return end;
-      }
-      end = next;
-    }
-    return end;
+    return end > 0 ? end : BreakIterator.DONE;
   }
 
   /** The end of the character that starts at {@code start}, or {@link BreakIterator#DONE}. */
   public static int end(CharSequence text, BreakIterator clusters, int start) {
-    int clusterStart = clusters.isBoundary(start) ? start : clusters.preceding(start);
-    int clusterEnd = clusters.following(clusterStart);
-    if (clusterEnd == BreakIterator.DONE) {
+    if (start < 0 || start >= text.length()) {
       return BreakIterator.DONE;
     }
-    if (!splits(text, clusterStart, clusterEnd)) {
-      return clusterEnd;
-    }
-    return Character.offsetByCodePoints(text, start, 1);
+    int end = start;
+    do {
+      end = Character.offsetByCodePoints(text, end, 1);
+    } while (end < text.length() && !isBoundary(text, clusters, end));
+    return end;
   }
 
   /** The start of the character that ends at {@code end}, or {@link BreakIterator#DONE}. */
   public static int start(CharSequence text, BreakIterator clusters, int end) {
-    int clusterStart = clusters.preceding(end);
-    if (clusterStart == BreakIterator.DONE) {
+    if (end <= 0 || end > text.length()) {
       return BreakIterator.DONE;
     }
-    int clusterEnd = clusters.following(clusterStart);
-    if (clusterEnd == BreakIterator.DONE || !splits(text, clusterStart, clusterEnd)) {
-      return clusterStart;
+    int start = end;
+    do {
+      start = Character.offsetByCodePoints(text, start, -1);
+    } while (start > 0 && !isBoundary(text, clusters, start));
+    return start;
+  }
+
+  /**
+   * Whether a character starts at {@code index}: it is not inside a surrogate pair, not inside a
+   * cluster that the app moves over whole, and not where the code points either side are one
+   * character once composed.
+   */
+  private static boolean isBoundary(CharSequence text, BreakIterator clusters, int index) {
+    if (index <= 0 || index >= text.length()) {
+      return true;
     }
-    return Character.offsetByCodePoints(text, end, -1);
+    if (Character.isLowSurrogate(text.charAt(index))
+        && Character.isHighSurrogate(text.charAt(index - 1))) {
+      return false;
+    }
+    int clusterStart = clusters.isBoundary(index) ? index : clusters.preceding(index);
+    int clusterEnd = clusters.following(clusterStart);
+    if (clusterEnd != BreakIterator.DONE
+        && index > clusterStart
+        && index < clusterEnd
+        && !splits(text, clusterStart, clusterEnd)) {
+      return false;
+    }
+    return !composes(
+        text,
+        Character.offsetByCodePoints(text, index, -1),
+        Character.offsetByCodePoints(text, index, 1));
   }
 
   /**
@@ -117,5 +117,18 @@ public final class CharacterSegments {
     }
     int first = Character.codePointAt(text, start);
     return Character.isLetter(first) && start + Character.charCount(first) < end;
+  }
+
+  /**
+   * Whether the code points from {@code start} to {@code end} are one code point once composed, as
+   * the two parts of a two-part vowel sign are.
+   */
+  private static boolean composes(CharSequence text, int start, int end) {
+    if (end <= start || end > text.length()) {
+      return false;
+    }
+    String piece = text.subSequence(start, end).toString();
+    String composed = Normalizer.normalize(piece, Normalizer.Form.NFC);
+    return composed.codePointCount(0, composed.length()) == 1;
   }
 }
