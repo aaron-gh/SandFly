@@ -1870,6 +1870,12 @@ public class GestureController {
               /* wholeScreen= */ action.equals(
                   service.getString(R.string.shortcut_value_share_screenshot)),
               message -> pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.speech(message)));
+    } else if (action.equals(service.getString(R.string.shortcut_value_save_focused_image))) {
+      result =
+          ImageSharer.saveToPictures(
+              service,
+              accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false),
+              message -> pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.speech(message)));
     } else if (action.equals(service.getString(R.string.shortcut_value_ask_about_screen))
         || action.equals(service.getString(R.string.shortcut_value_ask_about_image))) {
       result =

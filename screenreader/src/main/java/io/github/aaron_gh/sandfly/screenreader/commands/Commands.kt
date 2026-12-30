@@ -1339,6 +1339,11 @@ object Commands {
           R.string.title_share_screenshot,
           available = screenshots,
         )
+        gesture(
+          R.string.shortcut_value_save_focused_image,
+          R.string.title_save_focused_image,
+          available = screenshots,
+        )
         // Every AI response can be reported, whichever feature gave it.
         gesture(R.string.shortcut_value_report_ai_response, R.string.shortcut_report_ai_response)
         // SandFly Pro's screen recognition commands, named by the module.
