@@ -273,6 +273,22 @@ public final class Mappers {
         }
         return Feedback.create(eventId, part.build());
       }
+      if (!((Interpretation.Power) interpretation).fullyCharged) {
+        // Verbosity > Announce charging started or stopped.
+        String mode =
+            SoundOrSpeech.CHARGING.read(SharedPreferencesUtils.getSharedPreferences(context));
+        if (mode.equals(SoundOrSpeech.OFF)) {
+          return null;
+        }
+        if (mode.equals(SoundOrSpeech.SOUND)) {
+          int sound = powerConnected ? R.raw.charging_started : R.raw.charging_stopped;
+          Feedback.Part.Builder part = Feedback.Part.builder().sound(sound);
+          if (!SoundOrSpeech.soundPlays(sound)) {
+            part.speech(announcement, speakOptions);
+          }
+          return Feedback.create(eventId, part.build());
+        }
+      }
       return Feedback.create(
           eventId, Feedback.Part.builder().speech(announcement, speakOptions).build());
     } else if (interpretation instanceof Interpretation.VoiceCommand) {

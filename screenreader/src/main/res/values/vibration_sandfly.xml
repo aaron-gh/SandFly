@@ -1625,6 +1625,28 @@
         <item>10</item><!-- delayMs -->
     </integer-array>
 
+    <!-- Progress bar: two light taps, the second firmer. -->
+    <integer-array name="control_progress_bar_pattern">
+        <item>0</item>
+        <item>10</item>
+        <item>25</item>
+        <item>10</item>
+        <item>-9998</item><!-- AMPLITUDES: ms, amplitude -->
+        <item>6</item>
+        <item>90</item>
+        <item>25</item>
+        <item>0</item>
+        <item>6</item>
+        <item>140</item>
+        <item>-9999</item><!-- SENTINEL SEPARATOR -->
+        <item>7</item><!-- TICK -->
+        <item>110</item><!-- scale -->
+        <item>0</item><!-- delayMs -->
+        <item>7</item><!-- TICK -->
+        <item>180</item><!-- scale -->
+        <item>25</item><!-- delayMs -->
+    </integer-array>
+
     <!-- Image: a short fall. -->
     <integer-array name="control_image_pattern">
         <item>0</item>

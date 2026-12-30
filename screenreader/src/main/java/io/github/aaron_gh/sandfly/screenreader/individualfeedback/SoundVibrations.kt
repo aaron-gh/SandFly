@@ -83,7 +83,25 @@ object SoundVibrations {
       "${IndividualFeedbackSettings.ACTIONS_AVAILABLE}_pattern",
       "${IndividualFeedbackSettings.EMOJI}_pattern",
       "${IndividualFeedbackSettings.UNLOCK}_pattern",
-    )
+    ) + THEME_ONLY_SOUNDS.map { "${it}_pattern" }
+
+  /**
+   * Sounds of device and screen events without a vibration of SandFly's own: most play with speech
+   * or with another sound that vibrates, such as the focus sound. A sound theme can give them one.
+   */
+  private val THEME_ONLY_SOUNDS: List<String>
+    get() =
+      listOf(
+        IndividualFeedbackSettings.PROGRESS_CHANGED,
+        IndividualFeedbackSettings.PASSWORD_FIELD,
+        IndividualFeedbackSettings.REQUIRED_FIELD,
+        IndividualFeedbackSettings.NOTIFICATION_REMOVED,
+        IndividualFeedbackSettings.NOTIFICATIONS_CLEARED,
+        IndividualFeedbackSettings.CHARGING_STARTED,
+        IndividualFeedbackSettings.CHARGING_STOPPED,
+        IndividualFeedbackSettings.BATTERY_LOW,
+        IndividualFeedbackSettings.QUICK_TASKS_ENDED,
+      ) + IndividualFeedbackSettings.DRAG_SOUNDS.map { it.key }
 
   /** The names of every vibration a sound theme can replace, as theme.json names them. */
   @JvmStatic
@@ -172,6 +190,8 @@ object SoundVibrations {
       "turn_off" to "turn_off_pattern",
       "calibration_done" to "calibration_done_pattern",
     ) +
+      // In THEME_ONLY_PATTERNS.
+      THEME_ONLY_SOUNDS.associateWith { "${it}_pattern" } +
       (1..8).associate { "radial_menu_$it" to "radial_menu_${it}_pattern" } +
       NavigationSounds.PATTERNS +
       AgentSounds.NAMES.associateWith { "${it}_pattern" } +

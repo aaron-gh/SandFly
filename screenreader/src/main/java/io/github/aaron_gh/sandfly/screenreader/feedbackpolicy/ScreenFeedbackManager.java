@@ -48,6 +48,7 @@ import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureHints;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
@@ -351,7 +352,8 @@ public class ScreenFeedbackManager
       boolean forceFeedbackEvenIfSsbActive,
       boolean sourceIsVolumeControl,
       boolean windowName,
-      int queueMode) {
+      int queueMode,
+      boolean windowSound) {
     if ((hint != null)) {
       pipeline.returnFeedback(
           eventId, ProcessorAccessibilityHints.screenEventToHint(hint, service, compositor));
@@ -372,11 +374,13 @@ public class ScreenFeedbackManager
 
     SpeechController.SpeakOptions speakOptions = speakOptions(queueMode, flags, windowName);
 
-    pipeline.returnFeedback(
-        eventId,
+    io.github.aaron_gh.sandfly.screenreader.Feedback.Part.Builder part =
         io.github.aaron_gh.sandfly.screenreader.Feedback.speech(utterance, speakOptions)
-            .sound(io.github.aaron_gh.sandfly.utils.R.raw.window_state)
-            .vibration(io.github.aaron_gh.sandfly.utils.R.array.window_state_pattern));
+            .vibration(io.github.aaron_gh.sandfly.utils.R.array.window_state_pattern);
+    if (windowSound) {
+      part = part.sound(io.github.aaron_gh.sandfly.utils.R.raw.window_state);
+    }
+    pipeline.returnFeedback(eventId, part);
   }
 
   /**
@@ -475,6 +479,13 @@ public class ScreenFeedbackManager
     boolean interruptFirstPart = keyboardShownInterrupts && hasKeyboardShown(feedback);
     // Worked out at the first part it applies to, as finding the windows' apps can ask the apps.
     @Nullable Boolean appSpeechLeftUnsaid = null;
+    // The theme's Dialog opened or Pop-up sound for this change can stand in for the window sound.
+    boolean windowSound =
+        !EventSounds.replacesWindowSound(
+            service, interpretation.getEventStartTime(), SystemClock.uptimeMillis());
+    if (!windowSound) {
+      LogUtils.d(TAG, "Window change sound left out: a dialog or pop-up sound played for it");
+    }
     for (FeedbackPart feedbackPart : feedback.getParts()) {
       if (!windowNamesSpoken && feedbackPart.isWindowName()) {
         droppedWindowName = true;
@@ -520,7 +531,8 @@ public class ScreenFeedbackManager
           feedbackPart.getForceFeedbackEvenIfSsbActive(),
           sourceIsVolumeControl,
           feedbackPart.isWindowName(),
-          queueMode);
+          queueMode,
+          windowSound);
       if (feedbackPart.isWindowName()) {
         SpokenWindowName.spoken(
             windowSpeechWindowId(interpretation),
@@ -534,9 +546,12 @@ public class ScreenFeedbackManager
     if (droppedWindowName && firstPart) {
       pipeline.returnFeedback(
           eventId,
-          io.github.aaron_gh.sandfly.screenreader.Feedback.sound(
-                  io.github.aaron_gh.sandfly.utils.R.raw.window_state)
-              .vibration(io.github.aaron_gh.sandfly.utils.R.array.window_state_pattern));
+          windowSound
+              ? io.github.aaron_gh.sandfly.screenreader.Feedback.sound(
+                      io.github.aaron_gh.sandfly.utils.R.raw.window_state)
+                  .vibration(io.github.aaron_gh.sandfly.utils.R.array.window_state_pattern)
+              : io.github.aaron_gh.sandfly.screenreader.Feedback.vibration(
+                  io.github.aaron_gh.sandfly.utils.R.array.window_state_pattern));
     }
   }
 

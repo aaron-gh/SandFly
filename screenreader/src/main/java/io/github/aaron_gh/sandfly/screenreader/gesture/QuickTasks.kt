@@ -34,8 +34,9 @@ import org.json.JSONObject
  * default, one finger up and down changes the speech volume, right and left the speech rate; two
  * fingers up repeat the last thing spoken, down spell it; a two-finger tap hides or shows the
  * screen. Each of them gives another [TIMEOUT_MS]. Any other gesture ends Quick Tasks and runs its
- * own command; running out of time ends them with a vibration. Two-finger swipes among them are
- * taken while Quick Tasks are on, also where Handle two-finger swipes in SandFly is off.
+ * own command; running out of time ends them with the Quick Tasks ended sound and a vibration.
+ * Two-finger swipes among them are taken while Quick Tasks are on, also where Handle two-finger
+ * swipes in SandFly is off.
  */
 object QuickTasks {
 

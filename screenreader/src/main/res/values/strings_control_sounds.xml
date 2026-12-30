@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Sound themes: switch that gives each kind of control its own sound, from where it is on the screen, and its own vibration, from the sound theme. [CHAR LIMIT=40] -->
     <string name="title_pref_control_sounds">Control sounds and vibrations</string>
     <!-- Sound and vibration settings: switch that keeps saying the kind of control, like "button", when its control sound plays. [CHAR LIMIT=60] -->
@@ -40,6 +40,8 @@
     <string name="individual_sound_control_combo_box">Control sound: drop-down list</string>
     <!-- Individual sounds and vibrations: control sound for sliders and number pickers. [CHAR LIMIT=60] -->
     <string name="individual_sound_control_slider">Control sound: slider</string>
+    <!-- Individual sounds and vibrations: control sound for progress bars. [CHAR LIMIT=60] -->
+    <string name="individual_sound_control_progress_bar" tools:ignore="MissingTranslation">Control sound: progress bar</string>
     <!-- Individual sounds and vibrations: control sound for links on web pages. [CHAR LIMIT=60] -->
     <string name="individual_sound_control_link">Control sound: link</string>
     <!-- Individual sounds and vibrations: control sound for images. [CHAR LIMIT=60] -->

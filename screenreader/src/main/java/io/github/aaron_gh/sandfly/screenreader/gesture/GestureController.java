@@ -1350,7 +1350,9 @@ public class GestureController {
           service,
           () ->
               pipeline.returnFeedback(
-                  EVENT_ID_UNTRACKED, Feedback.vibration(R.array.view_clicked_pattern)));
+                  EVENT_ID_UNTRACKED,
+                  Feedback.sound(R.raw.quick_tasks_ended)
+                      .vibration(R.array.view_clicked_pattern)));
       speak(service.getString(R.string.shortcut_quick_tasks));
     } else if (action.equals(service.getString(R.string.shortcut_value_toggle_blackberry_mode))) {
       // Turning it off is at once; turning it on asks first, as its gestures are unfamiliar to

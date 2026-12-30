@@ -1,8 +1,10 @@
 # Synthesises all of SandFly's built-in sounds and writes them where the app reads them: focus,
 # clicks, scrolling, windows, list chimes, links, formatting, typos, browse mode, loading, volume,
 # screen off and on, the screen hidden and shown, the circle menu, reading controls, cursor moves,
-# row wraps, wrap around, edge gestures, control sounds, SandFly's notifications, full charge and
-# the agent in talkback and utils, and the braille display and braille keyboard sounds in braille/common.
+# row wraps, wrap around, edge gestures, control sounds, SandFly's notifications, full charge,
+# charging, low battery, password and required fields, progress, drag and drop, dismissed
+# notifications, the end of Quick Tasks and the agent in talkback and utils, and the braille
+# display and braille keyboard sounds in braille/common.
 #
 # Each sound is a 48 kHz, 16-bit mono WAV, peak-normalised to its own level and dithered. WAV is
 # lossless, and Android plays it everywhere; ffmpeg's built-in Vorbis encoder, used before, added
@@ -271,6 +273,53 @@ def sounds():
                                      note(E5, 0.08, 0.2, 0.07, partials=WARM),
                                      note(G5, 0.16, 0.2, 0.07, partials=WARM),
                                      note(C6, 0.24, 0.6, 0.2, partials=WARM)], 0.84, -7)
+
+    # A charger was connected, with Announce charging set to Play sound: two warm notes, rising.
+    # Disconnected: the same notes, falling. Shorter than the full charge chord.
+    for name in ("charging_started", "charging_stopped"):
+        run = (C5, G5) if name == "charging_started" else (G5, C5)
+        s[name] = ([TALKBACK], [note(run[0], 0, 0.14, 0.05, partials=WARM),
+                                note(run[1], 0.09, 0.3, 0.1, partials=WARM)], 0.4, -7)
+    # The battery became low: three warm notes falling, lower than the charging notes.
+    s["battery_low"] = ([TALKBACK], [note(E5, 0, 0.16, 0.06, partials=WARM),
+                                     note(C5, 0.12, 0.16, 0.06, partials=WARM),
+                                     note(A4, 0.24, 0.4, 0.13, partials=WARM)], 0.66, -6)
+
+    # Focus on a password field: two low, muted knocks, like a latch.
+    s["password_field"] = ([TALKBACK], [click(0, 0.025, 0.004, 0.4, cutoff_hz=1800, seed=30),
+                                        note(G4, 0, 0.05, 0.012, partials=HOLLOW),
+                                        click(0.05, 0.025, 0.004, 0.4, cutoff_hz=1800, seed=31),
+                                        note(D5, 0.05, 0.06, 0.014, partials=HOLLOW)], 0.12, -9)
+    # Focus on a field that must be filled in: two quick, bright notes of the same pitch.
+    s["required_field"] = ([TALKBACK], [note(B5, 0, 0.04, 0.012, partials=PURE),
+                                        note(B5, 0.06, 0.05, 0.014, partials=PURE)], 0.12, -11)
+    # A progress bar moved on: the scroll tone, played faster or slower for how far it has got.
+    s["progress_changed"] = ([TALKBACK], [note(980, 0, 0.07, 0.02, partials=((1, 1.0), (2, 0.25)))],
+                             0.08, -8)
+    # Something was picked up to be dragged: a short rising slide over a soft tap. Dropped: a
+    # falling slide onto a low knock. Cancelled: two low knocks.
+    s["drag_started"] = ([TALKBACK], [click(0, 0.02, 0.003, 0.4, cutoff_hz=2500, seed=32),
+                                      note(450, 0, 0.09, 0.03, glide=700, partials=PURE)], 0.1, -8)
+    s["drag_dropped"] = ([TALKBACK], [note(700, 0, 0.08, 0.03, glide=450, partials=PURE),
+                                      click(0.07, 0.03, 0.005, 0.5, cutoff_hz=1500, seed=33),
+                                      note(G4, 0.07, 0.07, 0.02, partials=HOLLOW)], 0.15, -8)
+    s["drag_cancelled"] = ([TALKBACK], [note(G4, 0, 0.06, 0.015, partials=HOLLOW),
+                                        note(G4, 0.08, 0.06, 0.015, partials=HOLLOW)], 0.15, -8)
+    # A notification was dismissed: a short falling slide with a breath of noise. All of them,
+    # with Clear all: a longer, lower one.
+    s["notification_removed"] = ([TALKBACK], [
+        note(900, 0, 0.12, 0.05, glide=520, partials=((1, 1.0), (2, 0.15))),
+        click(0, 0.1, 0.03, 0.15, cutoff_hz=2500, seed=34)], 0.13, -8)
+    s["notifications_cleared"] = ([TALKBACK], [
+        note(900, 0, 0.3, 0.12, glide=330, partials=((1, 1.0), (2, 0.15))),
+        click(0, 0.25, 0.08, 0.2, cutoff_hz=2000, seed=35)], 0.32, -7)
+    # Quick Tasks ended by running out of time: two low knocks, falling.
+    s["quick_tasks_ended"] = ([TALKBACK], [note(D5, 0, 0.06, 0.016, partials=HOLLOW),
+                                           note(G4, 0.07, 0.08, 0.02, partials=HOLLOW)], 0.16, -9)
+    # Focus on a progress bar, with Control sounds on.
+    s["control_progress_bar"] = ([TALKBACK], [note(500, 0, 0.03, 0.01, partials=PURE),
+                                              note(650, 0.035, 0.035, 0.012, partials=PURE)],
+                                 0.075, -8)
 
     # The SandFly Pro agent: start, done, a question, a safety stop and a failure.
     s["agentic_interaction_start"] = ([TALKBACK], [note(G5, 0, 0.3, 0.1, attack=0.006),
