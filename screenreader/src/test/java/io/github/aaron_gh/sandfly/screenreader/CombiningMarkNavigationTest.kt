@@ -202,6 +202,48 @@ class CombiningMarkNavigationTest {
   }
 
   @Test
+  fun goingBackOneWordShrinksTheSelectionByOneWord() {
+    val text = "ഞാൻ അവിടെ പോയിരുന്നു ഇത് ഒരു"
+    val node = editText(text, selection = 0)
+    val selections = mutableListOf<Pair<Int, Int>>()
+    val traversal = copyingTraversal(node, selections)
+    var end = 0
+    repeat(3) {
+      node.setTextSelection(0, end)
+      end = traversal.traverseWordInFrameworkText(node, true, true, null)!![1]
+    }
+    val beforeTheFourth = end
+    node.setTextSelection(0, end)
+    val fourth = traversal.traverseWordInFrameworkText(node, true, true, null)!!
+    assertEquals(beforeTheFourth, fourth[0])
+    node.setTextSelection(0, fourth[1])
+    val back = traversal.traverseWordInFrameworkText(node, false, true, null)!!
+    assertEquals(beforeTheFourth, back[0])
+    // One step back drops only the word that was added, and the selection keeps its start.
+    assertEquals(0 to beforeTheFourth, selections.last())
+  }
+
+  @Test
+  fun goingBackOneCharacterShrinksTheSelectionByOneCharacter() {
+    val text = "ഞാൻ അവിടെ"
+    val node = editText(text, selection = 0)
+    val selections = mutableListOf<Pair<Int, Int>>()
+    val traversal = copyingTraversal(node, selections)
+    var end = 0
+    repeat(4) {
+      node.setTextSelection(0, end)
+      end = traversal.traverseCharacterInFrameworkText(node, true, true, null)!![1]
+    }
+    val beforeTheLast = end
+    node.setTextSelection(0, end)
+    val last = traversal.traverseCharacterInFrameworkText(node, true, true, null)!!
+    node.setTextSelection(0, last[1])
+    val back = traversal.traverseCharacterInFrameworkText(node, false, true, null)!!
+    assertEquals(beforeTheLast, back[0])
+    assertEquals(0 to beforeTheLast, selections.last())
+  }
+
+  @Test
   fun everyMoveBackwardWalksTheSameSentence() {
     val traversal = traversal()
     val sentence = "ഞാൻ അവിടെ പോയിരുന്നു"

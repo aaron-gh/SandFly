@@ -479,7 +479,10 @@ public final class GranularityTraversal {
     if (TextUtils.isEmpty(text)) {
       return null;
     }
-    int current = forward ? node.getTextSelectionEnd() : node.getTextSelectionStart();
+    // Copying mode moves the end of the selection whichever way it goes, and keeps its start, so a
+    // move backward shrinks the selection by one stop instead of starting a new one.
+    int current =
+        selectionMode || forward ? node.getTextSelectionEnd() : node.getTextSelectionStart();
     if (current < 0) {
       // No cursor yet: the framework starts from the end the move goes away from.
       current = forward ? 0 : text.length();
@@ -561,7 +564,10 @@ public final class GranularityTraversal {
     if (TextUtils.isEmpty(text)) {
       return null;
     }
-    int current = forward ? node.getTextSelectionEnd() : node.getTextSelectionStart();
+    // Copying mode moves the end of the selection whichever way it goes, and keeps its start, so a
+    // move backward shrinks the selection by one stop instead of starting a new one.
+    int current =
+        selectionMode || forward ? node.getTextSelectionEnd() : node.getTextSelectionStart();
     if (current < 0) {
       // No cursor yet: the framework starts from the end the move goes away from.
       current = forward ? 0 : text.length();
@@ -649,7 +655,9 @@ public final class GranularityTraversal {
       int start = cursor;
       int end = cursor;
       if (selectionMode) {
-        int anchor = forward ? node.getTextSelectionStart() : node.getTextSelectionEnd();
+        // The start of the selection stays put in both directions: forward grows the end, backward
+        // shrinks it, so going back one stop keeps everything selected before it.
+        int anchor = node.getTextSelectionStart();
         if (anchor < 0) {
           anchor = forward ? 0 : text.length();
         }
