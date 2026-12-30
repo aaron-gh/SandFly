@@ -16,6 +16,7 @@
 
 package io.github.aaron_gh.sandfly.screenreader.speechdictionary
 
+import android.content.res.Resources
 import androidx.annotation.StringRes
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
@@ -29,6 +30,7 @@ import io.github.aaron_gh.sandfly.screenreader.notifications.RowAction
 import io.github.aaron_gh.sandfly.screenreader.notifications.TextMatch
 import io.github.aaron_gh.sandfly.screenreader.preference.base.focusAfterLayout
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
+import java.util.Locale
 
 /** Speech > Speech dictionary: the entries, each with the app and the speech engine it is used with. */
 class SpeechDictionaryFragment :
@@ -41,6 +43,30 @@ class SpeechDictionaryFragment :
   override fun read(): List<DictionaryEntry> = SpeechDictionary.read(prefs)
 
   override fun write(entries: List<DictionaryEntry>) = SpeechDictionary.write(prefs, entries)
+
+  /**
+   * Ignore Arabic diacritics and letter forms, shown when the app or the device is in Arabic, when
+   * an entry has Arabic text, or while it is on.
+   */
+  override fun addOptions(screen: PreferenceGroup, entries: List<DictionaryEntry>) {
+    val context = requireContext()
+    val key = getString(R.string.pref_speech_dictionary_arabic_forms_key)
+    val on = SpeechDictionary.ignoresArabicForms(context, prefs)
+    val arabic =
+      on ||
+        isArabic(context.resources.configuration.locales[0]) ||
+        isArabic(Resources.getSystem().configuration.locales[0]) ||
+        entries.any { ArabicMatching.hasArabic(it.replacement.find) }
+    if (!arabic) return
+    screen.switch(getString(R.string.title_pref_speech_dictionary_arabic_forms), on) {
+      prefs.edit().putBoolean(key, it).apply()
+    }.also {
+      it.key = key
+      it.summary = getString(R.string.summary_pref_speech_dictionary_arabic_forms)
+    }
+  }
+
+  private fun isArabic(locale: Locale?): Boolean = locale?.language == "ar"
 }
 
 /** Braille > Braille dictionary: the entries, each with the app it is used in. */
@@ -101,6 +127,9 @@ abstract class DictionaryFragment(
 
   protected abstract fun write(entries: List<DictionaryEntry>)
 
+  /** Adds the dictionary's own settings to its screen, which lists [entries]. */
+  protected open fun addOptions(screen: PreferenceGroup, entries: List<DictionaryEntry>) {}
+
   // The entries and their editors are read as written.
   override fun onStart() {
     super.onStart()
@@ -146,6 +175,7 @@ abstract class DictionaryFragment(
         }
       }
     }
+    addOptions(screen, entries)
     val byApp = entries.groupBy { it.app }
     val apps =
       byApp.filterKeys { it.isNotEmpty() }.map { (app, group) -> Triple(app, appTitle(group), group.size) }

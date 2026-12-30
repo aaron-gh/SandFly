@@ -77,7 +77,12 @@ object SpeechDictionary {
   // that one that takes long on it can't hold up speech.
   private const val MAX_REGEX_SUBJECT = 5000
 
+  private const val MAX_ARABIC_REPLACEMENTS = 2000
+
   @Volatile private var entries: List<DictionaryEntry> = emptyList()
+
+  // Ignore Arabic diacritics and letter forms.
+  @Volatile private var ignoreArabicForms: Boolean = false
 
   // The package of the window shown last.
   @Volatile private var app: String = ""
@@ -119,6 +124,8 @@ object SpeechDictionary {
   fun load(context: Context, prefs: SharedPreferences) {
     ownPackage = context.packageName
     entries = if (isOn(context, prefs)) read(prefs) else emptyList()
+    ignoreArabicForms = ignoresArabicForms(context, prefs)
+    arabicReplacements.clear()
     replacedCharacters.clear()
     val empty = entries.isEmpty() && SymbolDictionary.isEmpty
     SpeechControllerImpl.setDictionaryFilter(
@@ -155,6 +162,14 @@ object SpeechDictionary {
     load(context, prefs)
     return on
   }
+
+  /** Returns whether Ignore Arabic diacritics and letter forms is on. */
+  @JvmStatic
+  fun ignoresArabicForms(context: Context, prefs: SharedPreferences): Boolean =
+    prefs.getBoolean(
+      context.getString(R.string.pref_speech_dictionary_arabic_forms_key),
+      context.resources.getBoolean(R.bool.pref_speech_dictionary_arabic_forms_default),
+    )
 
   fun write(prefs: SharedPreferences, list: List<DictionaryEntry>) {
     prefs.edit().putString(KEY, toJson(list)).apply()
@@ -194,7 +209,8 @@ object SpeechDictionary {
    * that an entry for one engine replaces are left for [applyForEngine].
    */
   @JvmStatic
-  fun apply(text: CharSequence): CharSequence? = applyInCurrentApp(text, entries, forSpeech = true)
+  fun apply(text: CharSequence): CharSequence? =
+    applyInCurrentApp(text, entries, forSpeech = true, ignoreArabicForms = ignoreArabicForms)
 
   /**
    * Returns [text], about to be said by speech engine [engine], with the entries for that engine
@@ -205,22 +221,24 @@ object SpeechDictionary {
   fun applyForEngine(text: CharSequence, engine: String): CharSequence? {
     val app = app
     if (!appliesIn(app, ownPackage, dictionaryScreenShown)) return null
-    return apply(text, entries, app, engine)
+    return apply(text, entries, app, engine, ignoreArabicForms)
   }
 
   /**
    * Returns [text] with [entries], such as the braille dictionary's, and then the symbol dictionary
    * applied for the app shown last, or null when none changed it. Text in SandFly's own windows is
-   * left as it is while a dictionary screen is shown.
+   * left as it is while a dictionary screen is shown. With [ignoreArabicForms], entries match Arabic
+   * text as [ArabicMatching] normalizes it.
    */
   fun applyInCurrentApp(
     text: CharSequence,
     entries: List<DictionaryEntry>,
     forSpeech: Boolean = false,
+    ignoreArabicForms: Boolean = false,
   ): CharSequence? {
     val app = app
     if (!appliesIn(app, ownPackage, dictionaryScreenShown)) return null
-    val changed = apply(text, entries, app)
+    val changed = apply(text, entries, app, ignoreArabicForms = ignoreArabicForms)
     return SymbolDictionary.apply(changed ?: text, app, forSpeech) ?: changed
   }
 
@@ -231,30 +249,39 @@ object SpeechDictionary {
    * except those that an entry for some engine replaces. With an [engine], the text is about to be
    * said by it: its own entries apply, and those for all engines that an entry for another engine
    * replaced, unless one of its own replaces them too.
+   *
+   * With [ignoreArabicForms], an entry without Regular expression whose text has Arabic letters
+   * matches the text with diacritics and tatweel left out and the alef and ya forms as one letter.
+   * Text outside each match stays as it was; a match includes the removed characters right after
+   * it, such as the diacritics of its last letter.
    */
   internal fun apply(
     text: CharSequence,
     entries: List<DictionaryEntry>,
     app: String,
     engine: String? = null,
+    ignoreArabicForms: Boolean = false,
   ): CharSequence? {
+    fun key(entry: DictionaryEntry) = findKey(entry, ignoreArabicForms)
     val inApp = entries.filter { it.app.isEmpty() || it.app == app }
     // What the entries for one engine find, so that the entries for all engines that find the
     // same are replaced. Most dictionaries have none.
     val forSomeEngine: Set<String> =
       if (inApp.none { it.engine.isNotEmpty() }) emptySet()
-      else inApp.filter { it.engine.isNotEmpty() }.mapTo(HashSet()) { findKey(it) }
+      else inApp.filter { it.engine.isNotEmpty() }.mapTo(HashSet()) { key(it) }
     if (engine != null && forSomeEngine.isEmpty()) return null
     val forThisEngine: Set<String> =
       if (engine == null) emptySet()
-      else inApp.filter { it.engine == engine }.mapTo(HashSet()) { findKey(it) }
+      else inApp.filter { it.engine == engine }.mapTo(HashSet()) { key(it) }
     var builder: SpannableStringBuilder? = null
+    // The text normalized for Arabic matching, for as long as no entry changes it.
+    var normalized: ArabicMatching.Normalized? = null
     for (entry in inApp) {
       val used =
         if (engine == null) {
-          entry.engine.isEmpty() && (forSomeEngine.isEmpty() || findKey(entry) !in forSomeEngine)
+          entry.engine.isEmpty() && (forSomeEngine.isEmpty() || key(entry) !in forSomeEngine)
         } else if (entry.engine.isEmpty()) {
-          findKey(entry) in forSomeEngine && findKey(entry) !in forThisEngine
+          key(entry) in forSomeEngine && key(entry) !in forThisEngine
         } else {
           entry.engine == engine
         }
@@ -263,8 +290,18 @@ object SpeechDictionary {
       if (replacement.find.isEmpty()) continue
       val current = builder ?: text
       if (replacement.regex && current.length > MAX_REGEX_SUBJECT) continue
-      val changes = matches(current.toString(), replacement)
+      val arabic = if (ignoreArabicForms && !replacement.regex) arabicReplacement(replacement) else null
+      val changes =
+        if (arabic != null) {
+          val subject = normalized ?: ArabicMatching.normalize(current.toString()).also { normalized = it }
+          matches(subject.text, arabic).map {
+            Change(subject.originalStart(it.start), subject.originalEnd(it.end), it.text)
+          }
+        } else {
+          matches(current.toString(), replacement)
+        }
       if (changes.isEmpty()) continue
+      normalized = null
       val target = builder ?: SpannableStringBuilder(text).also { builder = it }
       // From the end, so that earlier positions stay where they were.
       for (change in changes.asReversed()) {
@@ -289,10 +326,32 @@ object SpeechDictionary {
    * What [entry] finds: its regular expression as written, or its text in any case, as text is
    * found in any case.
    */
-  private fun findKey(entry: DictionaryEntry): String {
+  private fun findKey(entry: DictionaryEntry, ignoreArabicForms: Boolean = false): String {
     val replacement = entry.replacement
-    return if (replacement.regex) "regex:" + replacement.find
-    else "text:" + replacement.find.lowercase(Locale.ROOT)
+    if (replacement.regex) return "regex:" + replacement.find
+    val text = replacement.find.lowercase(Locale.ROOT)
+    return "text:" + if (ignoreArabicForms) ArabicMatching.normalized(text).ifEmpty { text } else text
+  }
+
+  // Each entry's text normalized for Arabic matching, so that its expression is made once.
+  private val arabicReplacements = ConcurrentHashMap<Replacement, ArabicReplacement>()
+
+  /** An entry with its text normalized, or null when its text has no Arabic letter to normalize. */
+  private class ArabicReplacement(val replacement: Replacement?)
+
+  /**
+   * [replacement], an entry without Regular expression, with its text normalized, or null when its
+   * text has no Arabic letter to normalize.
+   */
+  private fun arabicReplacement(replacement: Replacement): Replacement? {
+    arabicReplacements[replacement]?.let { return it.replacement }
+    // The map is cleared when the dictionary is loaded; this keeps other lists from growing it.
+    if (arabicReplacements.size >= MAX_ARABIC_REPLACEMENTS) arabicReplacements.clear()
+    val normalized = ArabicMatching.normalized(replacement.find)
+    // Text of diacritics or tatweel only is found as written.
+    val made = if (ArabicMatching.hasArabic(normalized)) replacement.copy(find = normalized) else null
+    arabicReplacements[replacement] = ArabicReplacement(made)
+    return made
   }
 
   private class Change(val start: Int, val end: Int, val text: String)
