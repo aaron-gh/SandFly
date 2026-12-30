@@ -1238,6 +1238,8 @@
       Description: The user can check or not check this. [CHAR LIMIT=NONE]
     -->
     <string name="title_pref_speak_element_ids">Speak element IDs</string>
+    <!-- Verbosity > Items: switch that reads the dialpad keys of phone apps, labelled such as "2 ABC", as the digit alone. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_dialpad_digits_only" tools:ignore="MissingTranslation">Speak only the digit on dialpad keys</string>
     <!--
       Source: Summary subtext for the element ID announcement setting.
       Description: Explains that element IDs will be spoken for unlabeled buttons. [CHAR LIMIT=NONE]

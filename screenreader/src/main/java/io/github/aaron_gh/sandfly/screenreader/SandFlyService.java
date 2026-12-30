@@ -6402,6 +6402,11 @@ public class SandFlyService extends AccessibilityServiceCompat
               R.string.pref_speak_element_ids_key, R.bool.pref_speak_element_ids_default);
       globalVariables.setSpeakElementIds(speakElementIds);
 
+      // Update preference: speak only the digit on dialpad keys.
+      globalVariables.setDialpadDigitsOnly(
+          getBooleanPref(
+              R.string.pref_dialpad_digits_only_key, R.bool.pref_dialpad_digits_only_default));
+
       // Update preference: speak usage hints.
       boolean speakUsageHints =
           VerbosityPreferences.getPreferenceValueBool(

@@ -20,6 +20,7 @@ The **Items** group sets what SandFly says about each item:
 - **Speak grid and table information**: says rows and columns in grids, tables, and pagers laid out in rows and columns, such as a folder on a home screen. On by default. The **Tables** settings apply only while it's on. See [](#verbosity-tables).
 - **Order of item details**: the order of the name, description, type and state of an item. See [](#verbosity-item-order).
 - **Speak element IDs**: says the ID of buttons that have no label. Off by default.
+- **Speak only the digit on dialpad keys**: reads the dialpad keys of the Samsung and Google Phone apps, also during calls, as the digit alone, such as "2" for a key labelled "2 ABC". Off by default.
 
 #### Change the order of item details {#verbosity-item-order}
 
