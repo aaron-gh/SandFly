@@ -181,12 +181,12 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
     val outside = macros.filter { it.folder == null }
     if (app != null) {
       val list = if (folders.isNotEmpty() && outside.isNotEmpty()) screen.category(R.string.title_pref_macros) else screen
-      for (macro in outside) list.macroLink(macro)
+      list.macroLinks(outside)
       return
     }
     if (outside.isNotEmpty()) {
       val general = screen.category(R.string.macro_all_apps)
-      for (macro in outside) general.macroLink(macro)
+      general.macroLinks(outside)
     }
     val context = requireContext()
     val counts = all.mapNotNull { it.app }.groupingBy { it }.eachCount()
@@ -244,7 +244,7 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
     }
     if (macros.isNotEmpty()) {
       val list = screen.category(R.string.title_pref_macros)
-      for (macro in macros) list.macroLink(macro)
+      list.macroLinks(macros)
     }
   }
 
@@ -281,8 +281,49 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
     }
   }
 
-  private fun PreferenceGroup.macroLink(macro: Macros.Macro) {
-    link(macro.name, null, MacroFragment::class.java) { putString(MacroFragment.ARG_MACRO, macro.id) }
+  /**
+   * Adds a row for each of [macros], in their order, that opens the macro and moves it in this list
+   * from its accessibility actions.
+   */
+  private fun PreferenceGroup.macroLinks(macros: List<Macros.Macro>) {
+    val ids = macros.map { it.id }
+    val names: List<CharSequence> = macros.map { it.name }
+    macros.forEachIndexed { index, macro -> addPreference(MacroRow(context, macro, ids, names, index)) }
+  }
+
+  /** Moves the macro at [index] of the list [ids] by [offset], and keeps focus on it. */
+  private fun moveMacro(ids: List<String>, index: Int, offset: Int): Boolean {
+    if (!Macros.move(prefs, ids, index, offset)) return false
+    rebuild()
+    listView?.let { focusAfterLayout(it, findPreference(macroKey(ids[index])), positionText(it, index + offset, ids.size)) }
+    return true
+  }
+
+  private fun macroKey(id: String): String = "macro_$id"
+
+  /** The macro at [index] of the list [ids], whose names are [names]: it opens the macro. */
+  private inner class MacroRow(
+    context: Context,
+    macro: Macros.Macro,
+    private val ids: List<String>,
+    private val names: List<CharSequence>,
+    private val index: Int,
+  ) : Preference(context) {
+    init {
+      key = macroKey(macro.id)
+      title = macro.name
+      isPersistent = false
+      isIconSpaceReserved = false
+      layoutResource = R.layout.listitem_2texts
+      fragment = MacroFragment::class.java.name
+      extras.putString(MacroFragment.ARG_MACRO, macro.id)
+    }
+
+    override fun onBindViewHolder(holder: PreferenceViewHolder) {
+      super.onBindViewHolder(holder)
+      // Rows are reused for other macros, so every bind replaces the actions.
+      setMoveActions(holder.itemView, index, ids.size, { names }) { moveMacro(ids, index, it) }
+    }
   }
 
   /** Asks for an app and opens the list of its macros. */
