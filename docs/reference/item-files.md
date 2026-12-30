@@ -2,6 +2,8 @@
 
 An item file holds SandFly items: macros, gesture profiles, keymaps, gestures and keyboard shortcuts in apps, settings profiles, dictionary entries, custom braille characters and custom voice commands. Item files can be exported, shared, edited, written by hand or written by an AI chat, and imported on any phone with SandFly.
 
+An item file is UTF-8 text; a file in another encoding is not imported.
+
 An item file is not a settings file. Back up and restore > Export settings writes every setting; an item file holds only the items in it.
 
 ## Export and import
@@ -23,7 +25,7 @@ Each screen of items has Export to file and Import from file. Export to file on 
 | Custom braille characters | Settings > Braille > Braille keyboard > Custom braille characters |
 | Custom voice commands | Settings > Voice commands |
 
-Import from file on any of these screens imports everything in the file. An imported item replaces the item of the same kind with the same name, ignoring case; other items stay. Dictionary entries replace entries with the same text to find in the same app. Custom braille characters replace those with the same text in the same braille table. Custom voice commands replace those with the same phrase.
+Import from file on any of these screens imports everything in the file. An imported item replaces the item of the same kind with the same name, ignoring case; other items stay. Dictionary entries replace entries with the same text to find in the same app and text-to-speech engine; when such an entry has another replacement, SandFly asks first whether to replace it or keep it. Custom braille characters replace those with the same text in the same braille table. Custom voice commands replace those with the same phrase.
 
 After an import, SandFly lists what it left out: unknown commands, gestures, keys and settings, entries without a name, and regular expressions it refuses.
 
