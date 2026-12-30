@@ -130,6 +130,7 @@ These commands are in the **Image and screen descriptions** category in **Comman
 - **Read text in image** and **Read text on screen**: read the text in the focused item or on the whole screen. See [](#descriptions-read-text).
 - **Read subtitles** and **Read subtitles in focused item**: turn subtitle reading on or off. See [](#descriptions-subtitles).
 - **Share image of focused item** and **Share screenshot**: take a screenshot of the focused item or the whole screen and open the Android share sheet with it, to send it to another app. Needs Android 11 or later. Secure windows are black in the screenshot.
+- **Save screenshot of focused item**: saves a screenshot of the focused item as a PNG image in Pictures/Screenshots, where the gallery shows it with other screenshots. SandFly says "Screenshot saved", or "Screenshot failed". Needs Android 11 or later. On Android 14 and later, SandFly says "This app blocks screenshots" instead of saving the image of a secure window; before Android 14, secure windows are black in the image.
 - **Report AI response**: opens a problem report with the last text an AI model gave, such as a description or an answer. See [](#help).
 
 With SandFly Pro, the category also has the SandFly Pro commands: the screen recognition commands, **Explore screen**, **Explore image**, **Type AI agent task**, **Build a script with SandFly Pro** and the remote control commands. **Start or stop AI agent task** is in the **SandFly** category. See [](#pro).

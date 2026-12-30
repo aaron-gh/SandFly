@@ -206,6 +206,12 @@
     <string name="title_share_focused_image">Share image of focused item</string>
     <!-- Command: takes a screenshot of the whole screen and opens the Android share sheet with it. -->
     <string name="title_share_screenshot">Share screenshot</string>
+    <!-- Command: takes a screenshot of the focused item and saves it as an image file in Pictures/Screenshots. -->
+    <string name="title_save_focused_image" tools:ignore="MissingTranslation">Save screenshot of focused item</string>
+    <!-- Spoken when Save screenshot of focused item has saved the image file. -->
+    <string name="screenshot_saved" tools:ignore="MissingTranslation">Screenshot saved</string>
+    <!-- Spoken when Save screenshot of focused item is used in an app window that blocks screenshots, which would show black. -->
+    <string name="screenshot_secure_window" tools:ignore="MissingTranslation">This app blocks screenshots</string>
     <!-- Command: takes a screenshot of the focused item and speaks the text recognized in it. -->
     <string name="title_read_text_in_image">Read text in image</string>
     <!-- Command: takes a screenshot of the screen and speaks the text recognized in it. -->
@@ -222,7 +228,7 @@
     <string name="subtitle_reading_off">Subtitle reading off</string>
     <!-- Spoken after Subtitle reading on when the app in front blocks screenshots, so its subtitles appear black in them and can't be recognized. -->
     <string name="subtitle_reading_secure_app">This app blocks screenshots, so its subtitles can\'t be read</string>
-    <!-- Spoken when Share image of focused item or Share screenshot can't take or save the screenshot. -->
+    <!-- Spoken when Share image of focused item, Share screenshot or Save screenshot of focused item can't take or save the screenshot. -->
     <string name="share_image_failed">Screenshot failed</string>
     <!-- Spoken when Read text in image, Read text on screen, Share image of focused item, Share screenshot or Recognize screen text is used while Hide screen is on, on Android versions before 14, where the screenshot would show only the black curtain. -->
     <string name="screenshot_screen_hidden">Can\'t take a screenshot while the screen is hidden</string>

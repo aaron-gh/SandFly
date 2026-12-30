@@ -113,6 +113,7 @@ class CommandsTest {
         R.string.shortcut_value_select_first_setting,
         R.string.shortcut_value_share_focused_image,
         R.string.shortcut_value_share_screenshot,
+        R.string.shortcut_value_save_focused_image,
         R.string.shortcut_value_read_text_in_image,
         R.string.shortcut_value_read_text_on_screen,
         R.string.shortcut_value_read_subtitles,

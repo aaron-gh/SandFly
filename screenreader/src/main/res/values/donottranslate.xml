@@ -4905,6 +4905,7 @@
   <string name="shortcut_value_ask_about_image" translatable="false">ASK_ABOUT_IMAGE</string>
   <string name="shortcut_value_share_focused_image" translatable="false">SHARE_FOCUSED_IMAGE</string>
   <string name="shortcut_value_share_screenshot" translatable="false">SHARE_SCREENSHOT</string>
+  <string name="shortcut_value_save_focused_image" translatable="false">SAVE_FOCUSED_IMAGE</string>
   <string name="shortcut_value_read_text_in_image" translatable="false">READ_TEXT_IN_IMAGE</string>
   <string name="shortcut_value_read_text_on_screen" translatable="false">READ_TEXT_ON_SCREEN</string>
   <string name="shortcut_value_read_subtitles" translatable="false">READ_SUBTITLES</string>
