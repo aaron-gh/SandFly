@@ -455,19 +455,18 @@ public final class GranularityTraversal {
 
   /**
    * Moves the cursor of text the framework moves through, a focused edit text or selectable text,
-   * back over the previous word when the framework's own word rule cannot reach it. The framework
-   * takes a word only when a letter or a digit is the character before its end; in Malayalam and
-   * the other Indic scripts a word ends in a vowel sign, a virama or an anusvara, which is neither,
-   * so the framework goes back past the word. Every other word, a move forward, which reaches such
-   * a word, and other granularities are left to the framework, so its cursor stays the only one.
+   * over the next or the previous word when the text is written with words the framework's own
+   * word rule cannot move over. The framework takes a word only when a letter or a digit is the
+   * character before its end; in Malayalam and the other Indic scripts a word ends in a vowel sign,
+   * a virama or an anusvara, which is neither. Going back it goes past such a word, and going
+   * forward its move can leave the cursor where it was, so a word is never reached again. Text
+   * without such a word, and the other granularities, are left to the framework, so its cursor
+   * stays the only one.
    *
-   * @return {@code true} if the cursor moved back over such a word.
+   * @return {@code true} if the cursor moved over the word.
    */
-  public boolean traverseWordEndingInCombiningMark(
+  public boolean traverseWordInFrameworkText(
       AccessibilityNodeInfoCompat node, boolean forward, EventId eventId) {
-    if (forward) {
-      return false;
-    }
     boolean editing = Role.getRole(node) == Role.ROLE_EDIT_TEXT && node.isFocused();
     if (!(editing || AccessibilityNodeInfoUtils.isNonEditableSelectableText(node))
         || !node.refresh()) {
@@ -477,24 +476,57 @@ public final class GranularityTraversal {
     if (TextUtils.isEmpty(text)) {
       return false;
     }
-    int current = node.getTextSelectionStart();
+    int current = forward ? node.getTextSelectionEnd() : node.getTextSelectionStart();
     if (current < 0) {
       // No cursor yet: the framework starts from the end the move goes away from.
-      current = text.length();
+      current = forward ? 0 : text.length();
     }
     if (current > text.length()) {
       return false;
     }
-    TextSegmentIterator iterator =
-        GranularityIterator.getIteratorForGranularity(text, CursorGranularity.WORD.value);
-    int[] range = iterator.preceding(current);
-    if (range == null || !endsInCombiningMark(text, range[0], range[1])) {
+    int[] range = wordInFrameworkText(text, current, forward);
+    if (range == null) {
       return false;
     }
-    int cursor = range[0];
+    int cursor = forward ? range[1] : range[0];
     moveCursorInFrameworkText(
-        node, editing, cursor, range, text, CursorGranularity.WORD.value, false, eventId);
+        node, editing, cursor, range, text, CursorGranularity.WORD.value, forward, eventId);
     return true;
+  }
+
+  /**
+   * The word to move over from {@code current} in {@code text}, or null when the framework's own
+   * move is the right one: text whose words all end in a letter or a digit, where its rule reaches
+   * every word; text of a script whose words are found in a dictionary, which the framework breaks
+   * into words; and the edge of the text, where its move fails as it did before.
+   */
+  int[] wordInFrameworkText(CharSequence text, int current, boolean forward) {
+    if (!hasWordsEndingInCombiningMark(text)
+        || FrameworkTextSegments.hasDictionaryWords(text.toString())) {
+      return null;
+    }
+    TextSegmentIterator iterator =
+        GranularityIterator.getIteratorForGranularity(text, CursorGranularity.WORD.value);
+    return forward ? iterator.following(current) : iterator.preceding(current);
+  }
+
+  /**
+   * Whether {@code text} has a word that ends in a character that is neither a letter nor a digit,
+   * as Malayalam and the other Indic scripts write their words. A text with no combining mark at
+   * all, such as English, has none of these words, so its words are left to the framework.
+   */
+  static boolean hasWordsEndingInCombiningMark(CharSequence text) {
+    for (int i = 0; i < text.length(); ) {
+      int codePoint = Character.codePointAt(text, i);
+      int type = Character.getType(codePoint);
+      if (type == Character.NON_SPACING_MARK
+          || type == Character.COMBINING_SPACING_MARK
+          || type == Character.ENCLOSING_MARK) {
+        return true;
+      }
+      i += Character.charCount(codePoint);
+    }
+    return false;
   }
 
   /**
@@ -592,28 +624,6 @@ public final class GranularityTraversal {
     }
     sendViewTextTraversedAtGranularityEvent(
         range[0], range[1], forward, text, granularity, node, eventId);
-  }
-
-  /**
-   * Whether the word from {@code start} to {@code end} has a letter or a digit in it and ends in a
-   * character that is neither, as Malayalam and the other Indic scripts write their words. A
-   * segment with no letter or digit, such as an emoji, is not one of these words.
-   */
-  static boolean endsInCombiningMark(CharSequence text, int start, int end) {
-    if (start < 0 || end <= start || end > text.length()) {
-      return false;
-    }
-    if (Character.isLetterOrDigit(Character.codePointBefore(text, end))) {
-      return false;
-    }
-    for (int i = start; i < end; ) {
-      int codePoint = Character.codePointAt(text, i);
-      if (Character.isLetterOrDigit(codePoint)) {
-        return true;
-      }
-      i += Character.charCount(codePoint);
-    }
-    return false;
   }
 
   /**

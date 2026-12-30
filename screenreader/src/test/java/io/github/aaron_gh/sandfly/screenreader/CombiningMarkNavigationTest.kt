@@ -19,6 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.utils.output.CopySelection
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -47,29 +48,60 @@ class CombiningMarkNavigationTest {
 
   @Test
   fun aMalayalamWordIsMovedOverBackwards() {
-    assertTrue(
-      traversal().traverseWordEndingInCombiningMark(editText("ഞാൻ ഇവിടെ ഉണ്ട്"), false, null)
-    )
+    assertTrue(traversal().traverseWordInFrameworkText(editText("ഞാൻ ഇവിടെ ഉണ്ട്"), false, null))
   }
 
   @Test
-  fun aWordEndingInALetterOrDigitIsLeftToTheFramework() {
-    assertFalse(traversal().traverseWordEndingInCombiningMark(editText("one two"), false, null))
+  fun aMalayalamWordIsMovedOverForwards() {
+    assertTrue(traversal().traverseWordInFrameworkText(editText("ഞാൻ ഇവിടെ ഉണ്ട്"), true, null))
   }
 
   @Test
-  fun aMoveForwardIsLeftToTheFramework() {
-    assertFalse(
-      traversal().traverseWordEndingInCombiningMark(editText("ഞാൻ ഇവിടെ ഉണ്ട്"), true, null)
-    )
+  fun wordsThatEndInALetterOrDigitAreLeftToTheFramework() {
+    assertFalse(traversal().traverseWordInFrameworkText(editText("one two"), false, null))
+    assertFalse(traversal().traverseWordInFrameworkText(editText("one two"), true, null))
   }
 
   @Test
-  fun onlyASegmentWithALetterThatEndsInAMarkCounts() {
-    assertTrue(GranularityTraversal.endsInCombiningMark("ഇവിടെ", 0, 5))
-    assertFalse(GranularityTraversal.endsInCombiningMark("two", 0, 3))
-    // An emoji is not one of these words, so the framework's own emoji handling stays in charge.
-    assertFalse(GranularityTraversal.endsInCombiningMark("\uD83D\uDE00", 0, 2))
+  fun everyMoveForwardAdvancesAcrossAMalayalamSentence() {
+    val traversal = traversal()
+    val sentence = "ഞാൻ അവിടെ പോയിരുന്നു"
+    val words = mutableListOf<String>()
+    var cursor = 0
+    while (true) {
+      val range = traversal.wordInFrameworkText(sentence, cursor, true) ?: break
+      words += sentence.substring(range[0], range[1])
+      cursor = range[1]
+    }
+    assertEquals(listOf("ഞാൻ", "അവിടെ", "പോയിരുന്നു"), words)
+  }
+
+  @Test
+  fun everyMoveBackwardWalksTheSameSentence() {
+    val traversal = traversal()
+    val sentence = "ഞാൻ അവിടെ പോയിരുന്നു"
+    val words = mutableListOf<String>()
+    var cursor = sentence.length
+    while (true) {
+      val range = traversal.wordInFrameworkText(sentence, cursor, false) ?: break
+      words.add(0, sentence.substring(range[0], range[1]))
+      cursor = range[0]
+    }
+    assertEquals(listOf("ഞാൻ", "അവിടെ", "പോയിരുന്നു"), words)
+  }
+
+  @Test
+  fun onlyTextWithACombiningMarkIsMovedOverHere() {
+    assertTrue(GranularityTraversal.hasWordsEndingInCombiningMark("ഞാൻ അവിടെ"))
+    assertFalse(GranularityTraversal.hasWordsEndingInCombiningMark("one two"))
+    // An emoji has no combining mark, so the framework's own emoji handling stays in charge.
+    assertFalse(GranularityTraversal.hasWordsEndingInCombiningMark("\uD83D\uDE00"))
+  }
+
+  @Test
+  fun textOfADictionaryScriptIsLeftToTheFramework() {
+    // Japanese is broken into words by a dictionary, and the framework is the one that does it.
+    assertNull(traversal().wordInFrameworkText("\u304B\u3099\u304F", 0, true))
   }
 
   @Test

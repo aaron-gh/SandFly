@@ -754,16 +754,9 @@ public class CursorGranularityManager {
         return SUCCESS;
       } else if (requestedGranularity == CursorGranularity.WORD
           && !isSelectionModeActive()
-          && granularityTraversal.traverseWordEndingInCombiningMark(
-              currentNode, forward, eventId)) {
+          && granularityTraversal.traverseWordInFrameworkText(currentNode, forward, eventId)) {
         frameworkTextMoves.onCursorSet(currentNode);
-        noteMove(
-            requestedGranularity,
-            forward,
-            currentNode,
-            count,
-            "SandFly over a word ending in a mark",
-            true);
+        noteMove(requestedGranularity, forward, currentNode, count, "SandFly over a word", true);
         return SUCCESS;
       } else if (requestedGranularity == CursorGranularity.CHARACTER
           && !isSelectionModeActive()
