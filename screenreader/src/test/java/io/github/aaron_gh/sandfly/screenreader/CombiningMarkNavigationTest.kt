@@ -184,14 +184,16 @@ class CombiningMarkNavigationTest {
   }
 
   @Test
-  fun goingBackOverEveryWordLeavesNothingSelectedAndStops() {
-    val text = "ഞാൻ അവിടെ"
+  fun goingBackOverEveryWordKeepsTheStartOfTheSelection() {
+    val text = "അവിടെ പോയിരുന്നു ഇത്"
     val node = editText(text, selection = text.length)
     val selections = mutableListOf<Pair<Int, Int>>()
     val traversal = copyingTraversal(node, selections)
-    // The last word, then the word before it, with the end of the selection where it started.
-    assertNotNull(traversal.traverseWordInFrameworkText(node, false, true, null))
-    assertNotNull(traversal.traverseWordInFrameworkText(node, false, true, null))
+    // Every word of the text ends in a mark, so every step back is one SandFly makes, and the
+    // selection keeps the end it began at.
+    repeat(3) {
+      assertNotNull(traversal.traverseWordInFrameworkText(node, false, true, null))
+    }
     assertEquals(0 to text.length, selections.last())
     // There is nothing before the start of the text, so the move is left at the edge.
     assertNull(traversal.traverseWordInFrameworkText(node, false, true, null))
@@ -215,8 +217,8 @@ class CombiningMarkNavigationTest {
     node.setTextSelection(0, cursor)
     val back = traversal.traverseWordInFrameworkText(node, false, true, null)!!
     // One step back drops only the word that was added last, and the selection keeps its start.
-    assertTrue(back[1] < beforeTheLast)
-    assertEquals(0 to back[1], selections.last())
+    assertTrue(back[0] < beforeTheLast)
+    assertEquals(0 to back[0], selections.last())
   }
 
   @Test
