@@ -1062,6 +1062,38 @@ class LuaEngineTest {
   }
 
   @Test
+  fun theItemsOfARowReachTheScriptByTheirIds() {
+    run(
+      """
+      local function open()
+        return sf.ui.dialog({ items = {
+          { type = 'row', id = 'controls', items = {
+            { type = 'button', id = 'play', label = 'Play', onClick = function() sf.speak('play') end },
+            { type = 'switch', label = 'Loop', value = true },
+          } },
+        } })
+      end
+      local kept, removed = open(), open()
+      sf.speak(tostring(kept:get('controls_2')))
+      removed:remove('controls')
+      sf.speak(tostring(removed:get('controls_2')))
+      """
+    )
+    val dialogs = host.calls.filter { it.first == "ui.dialog" }.map { it.second!! }
+    val children = dialogs[0].getJSONArray("items").getJSONObject(0).getJSONArray("items")
+    assertEquals("play", children.getJSONObject(0).getString("id"))
+    assertEquals("controls_2", children.getJSONObject(1).getString("id"))
+    fun click(dialog: JSONObject) =
+      dispatch(
+        "dialogEvent",
+        JSONObject().put("dialog", dialog.getInt("dialog")).put("item", "play").put("event", "click"),
+      )
+    click(dialogs[0])
+    click(dialogs[1])
+    assertEquals(listOf("true", "nil", "play"), host.spoken())
+  }
+
+  @Test
   fun theNotepadExampleReadsAndOpens() {
     val source = File("../docs/scripting/examples/notepad.lua").readText()
     // Parsing the keys needs Android, so the manifest goes to the script as read.
