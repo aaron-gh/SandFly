@@ -70,6 +70,85 @@ public final class LanguageSwitch {
     return marked;
   }
 
+  /** The keyboard that set {@link #keyboardLanguage}, so that only it clears it. */
+  private static @Nullable Object keyboardOwner;
+
+  /**
+   * The language that SandFly's own keyboard in use types in while it types in a text field, such
+   * as the SandFly keyboard's Keyboard language or the braille keyboard's table, or null.
+   */
+  private static volatile @Nullable Locale keyboardLanguage;
+
+  /**
+   * Sets the language that {@code keyboard}, one of SandFly's keyboards, types in, or null while it
+   * types in no language or no text field.
+   */
+  public static synchronized void setKeyboardLanguage(Object keyboard, @Nullable Locale language) {
+    keyboardOwner = keyboard;
+    keyboardLanguage = language;
+  }
+
+  /**
+   * Clears the language that {@code keyboard} set, as it finishes typing, unless another keyboard
+   * set its own since.
+   */
+  public static synchronized void clearKeyboardLanguage(Object keyboard) {
+    if (keyboardOwner == keyboard) {
+      keyboardOwner = null;
+      keyboardLanguage = null;
+    }
+  }
+
+  /**
+   * Returns {@code typed}, text typed into or deleted from a field, marked as being in the language
+   * of SandFly's keyboard in use where it has no language mark, so that keyboard echo is said in
+   * that language. Returns {@code typed} itself without such a keyboard, or when its language isn't
+   * one of the languages added in Voices by language, or is the language that unmarked text is
+   * spoken in. The mark is an app's mark: the language switches and voice profiles apply to it, and
+   * text in a script the language isn't written in is said in the language found, but the language
+   * set for a shared script doesn't replace it.
+   */
+  public static @Nullable CharSequence markKeyboardLanguage(@Nullable CharSequence typed) {
+    @Nullable Locale keyboard = keyboardLanguage;
+    if (keyboard == null || typed == null || typed.length() == 0) {
+      return typed;
+    }
+    @Nullable Locale language =
+        keyboardLanguageToMark(keyboard, voiceLanguage(), LanguageVoices.state().languages);
+    if (language == null) {
+      return typed;
+    }
+    SpannableString marked = new SpannableString(typed);
+    int length = marked.length();
+    for (int start = 0, end; start < length; start = end) {
+      end = marked.nextSpanTransition(start, length, LocaleSpan.class);
+      if (marked.getSpans(start, end, LocaleSpan.class).length == 0) {
+        marked.setSpan(new LocaleSpan(language), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+      }
+    }
+    return marked;
+  }
+
+  /**
+   * Returns the language that the keyboard echo of a keyboard typing in {@code keyboard} is marked
+   * as: the form of that language added in Voices by language, among {@code languages}, unless it
+   * is the language of {@code own}, which unmarked text is spoken in. Null to leave it unmarked.
+   */
+  @VisibleForTesting
+  static @Nullable Locale keyboardLanguageToMark(
+      Locale keyboard, Locale own, List<Locale> languages) {
+    String code = LanguageVoices.languageCode(keyboard.getLanguage());
+    if (code.isEmpty() || code.equals(LanguageVoices.languageCode(own.getLanguage()))) {
+      return null;
+    }
+    for (Locale language : languages) {
+      if (LanguageVoices.languageCode(language.getLanguage()).equals(code)) {
+        return language;
+      }
+    }
+    return null;
+  }
+
   private static volatile boolean switchLanguages = true;
   private static volatile boolean switchDialects = true;
 

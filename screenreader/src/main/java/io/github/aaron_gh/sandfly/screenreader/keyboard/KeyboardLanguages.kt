@@ -66,6 +66,16 @@ object KeyboardLanguages {
     return language
   }
 
+  /**
+   * The language the keyboard types in, which keyboard echo is said in: the Word list language
+   * where it is one of the chosen Keyboard languages, else null.
+   */
+  @JvmStatic
+  fun typingLanguage(context: Context, prefs: SharedPreferences): WordLanguage? {
+    val current = SpellingSettings.wordListLanguage(context, prefs) ?: return null
+    return current.takeIf { it in chosen(context, prefs) }
+  }
+
   /** Makes [language] the Word list language. */
   @JvmStatic
   fun setCurrent(context: Context, prefs: SharedPreferences, language: WordLanguage) {

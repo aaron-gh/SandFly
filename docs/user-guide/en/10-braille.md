@@ -156,7 +156,7 @@ Widths that together cover the whole width or the whole height of the keyboard a
 - **Preferred typing language**: the table that the keyboard starts with.
 - **Preferred braille grade**: **Contracted braille** or **Uncontracted braille**. The default is uncontracted.
 
-To change to the next language while you type, hold dots 4, 5 and 6 and swipe down. SandFly turns contracted braille on or off as it was when you last used that language, and announces the language and the grade. Speech changes to your first voice profile in that language, if you have one, and back to **SandFly default** when the new language has none. Unicode braille keeps the voice in use. See [](#speech).
+To change to the next language while you type, hold dots 4, 5 and 6 and swipe down. SandFly turns contracted braille on or off as it was when you last used that language, and announces the language and the grade. Speech changes to your first voice profile in that language, if you have one, and back to **SandFly default** when the new language has none. Unicode braille keeps the voice in use. See [](#speech). Keyboard echo of the characters that you type and delete is read in the voice of the table's language, when the language is in **Speech** > **Voices by language** and **Switch language automatically** is on. See [](#speech-voices-by-language).
 
 **Braille** > **Braille keyboard** > **Languages** > **Imported tables** lists liblouis braille tables that you imported from files, and the files they include. Each table is a language of the braille keyboard and braille displays.
 
