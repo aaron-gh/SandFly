@@ -42,7 +42,8 @@ class SettingsProfileStore(
 
   /**
    * When a profile is used without being chosen: in [apps], in the contexts switched on, and while
-   * one of [keyboards], by input method ID, is shown.
+   * one of [keyboards], by input method ID, is shown. [brailleCommands] is while braille commands
+   * are shown on the screen.
    */
   data class Triggers(
     val apps: Set<String> = emptySet(),
@@ -51,9 +52,16 @@ class SettingsProfileStore(
     val editing: Boolean = false,
     val keyboards: Set<String> = emptySet(),
     val selection: Boolean = false,
+    val brailleCommands: Boolean = false,
   ) {
     fun isEmpty(): Boolean =
-      apps.isEmpty() && !web && !reading && !editing && keyboards.isEmpty() && !selection
+      apps.isEmpty() &&
+        !web &&
+        !reading &&
+        !editing &&
+        keyboards.isEmpty() &&
+        !selection &&
+        !brailleCommands
   }
 
   /** A settings profile. */
@@ -465,6 +473,7 @@ class SettingsProfileStore(
       if (triggers.reading) item.put("reading", true)
       if (triggers.editing) item.put("editing", true)
       if (triggers.selection) item.put("selection", true)
+      if (triggers.brailleCommands) item.put("brailleCommands", true)
       if (triggers.keyboards.isNotEmpty()) {
         item.put("keyboards", JSONArray(triggers.keyboards.sorted()))
       }
@@ -478,6 +487,7 @@ class SettingsProfileStore(
         item.optBoolean("editing"),
         texts(item, "keyboards"),
         item.optBoolean("selection"),
+        item.optBoolean("brailleCommands"),
       )
 
     /** The texts in the array [name] of [item], empty when it has none. */

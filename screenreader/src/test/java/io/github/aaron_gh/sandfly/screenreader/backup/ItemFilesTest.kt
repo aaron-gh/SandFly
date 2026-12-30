@@ -345,6 +345,19 @@ class ItemFilesTest {
   }
 
   @Test
+  fun settingsProfileBrailleCommandsAreImportedAndExported() {
+    imported("""{"settingsProfiles":[{"name":"Braille","brailleCommands":true,"settings":{}},
+          {"name":"Older","settings":{}}]}""")
+    val profiles = SettingsProfiles.ready(context).profiles().associateBy { it.name }
+    assertTrue(profiles.getValue("Braille").triggers.brailleCommands)
+    assertFalse(profiles.getValue("Older").triggers.brailleCommands)
+    val exported = JSONObject(ItemFiles.exportSettingsProfiles(context)).getJSONArray("settingsProfiles")
+    val byName = (0 until exported.length()).map { exported.getJSONObject(it) }.associateBy { it.getString("name") }
+    assertTrue(byName.getValue("Braille").getBoolean("brailleCommands"))
+    assertFalse(byName.getValue("Older").getBoolean("brailleCommands"))
+  }
+
+  @Test
   fun recognizesOtherFiles() {
     assertEquals(ItemFiles.Result.NotRead, ItemFiles.import(context, "not json"))
     assertEquals(ItemFiles.Result.NotRead, ItemFiles.import(context, """{"format":"other","macros":[]}"""))

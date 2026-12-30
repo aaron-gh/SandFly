@@ -41,7 +41,7 @@ import java.util.function.Consumer
 /**
  * Settings profiles: named sets of settings that replace the settings while a profile is used. A
  * profile is used when it is chosen to be used everywhere, or in its apps and contexts: web content,
- * continuous reading, text editing, selection mode and while one of its keyboards is shown. When profiles in use
+ * continuous reading, text editing, selection mode, braille commands and while one of its keyboards is shown. When profiles in use
  * set the same setting, the chosen one wins, then the one higher in the list. Profiles with triggers aren't used in SandFly's own app,
  * so that its settings show the settings without them.
  *
@@ -75,6 +75,7 @@ object SettingsProfiles {
   @Volatile private var inEditing = false
   @Volatile private var inReading = false
   @Volatile private var inSelection = false
+  @Volatile private var inBrailleCommands = false
   /** The input method ID of the keyboard shown, or empty when none is. */
   @Volatile private var keyboard = ""
 
@@ -83,6 +84,7 @@ object SettingsProfiles {
   @Volatile private var watchesFocus = false
   @Volatile private var watchesReading = false
   @Volatile private var watchesSelection = false
+  @Volatile private var watchesBrailleCommands = false
   @Volatile private var watchesKeyboards = false
 
   /** The profile whose settings are being changed, or null. */
@@ -230,6 +232,7 @@ object SettingsProfiles {
     watchesFocus = profiles.any { it.triggers.web || it.triggers.editing }
     watchesReading = profiles.any { it.triggers.reading }
     watchesSelection = profiles.any { it.triggers.selection }
+    watchesBrailleCommands = profiles.any { it.triggers.brailleCommands }
     watchesKeyboards = profiles.any { it.triggers.keyboards.isNotEmpty() }
     // Not followed, so not known.
     if (!watchesKeyboards) keyboard = ""
@@ -318,6 +321,14 @@ object SettingsProfiles {
     if (watchesSelection) appContext?.let { scheduleApply(it) }
   }
 
+  /** Notes that braille commands were shown on the screen or closed. */
+  @JvmStatic
+  fun onBrailleCommands(active: Boolean) {
+    if (active == inBrailleCommands) return
+    inBrailleCommands = active
+    if (watchesBrailleCommands) appContext?.let { scheduleApply(it) }
+  }
+
   /** Forgets where the user was, once SandFly stops, so that only the chosen profile applies. */
   @JvmStatic
   fun onServiceStopped(context: Context) {
@@ -326,6 +337,7 @@ object SettingsProfiles {
     inEditing = false
     inReading = false
     inSelection = false
+    inBrailleCommands = false
     keyboard = ""
     scheduleApply(context.applicationContext)
   }
@@ -359,6 +371,7 @@ object SettingsProfiles {
       (triggers.reading && inReading) ||
       (triggers.editing && inEditing) ||
       (triggers.selection && inSelection) ||
+      (triggers.brailleCommands && inBrailleCommands) ||
       (keyboard.isNotEmpty() && keyboard in triggers.keyboards)
 
   /**
@@ -749,6 +762,7 @@ object SettingsProfiles {
     inEditing = false
     inReading = false
     inSelection = false
+    inBrailleCommands = false
     keyboard = ""
     // Tests don't run the main thread's posts that count a write as reloaded.
     writesInProgress.set(0)
@@ -763,12 +777,14 @@ object SettingsProfiles {
     reading: Boolean = false,
     keyboard: String = "",
     selection: Boolean = false,
+    brailleCommands: Boolean = false,
   ) {
     this.app = app
     inWeb = web
     inEditing = editing
     inReading = reading
     inSelection = selection
+    inBrailleCommands = brailleCommands
     this.keyboard = keyboard
   }
 }
