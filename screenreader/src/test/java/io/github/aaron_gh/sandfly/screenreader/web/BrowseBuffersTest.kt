@@ -169,6 +169,80 @@ class BrowseBuffersTest {
   private fun block(role: String, vararg children: AccessibilityNodeInfo) =
     node(Rect(0, 300, 1000, 400), role).apply { for (child in children) shadowOf(this).addChild(child) }
 
+  private fun stopIn(group: AccessibilityNodeInfo, label: String = "Add", role: String = "button") =
+    BrowseItem(wrap(text(label, role)), Rect(), listOf(wrap(page), wrap(group)), true, label)
+
+  private fun remember(items: List<BrowseItem>, index: Int) {
+    BrowseBuffers.noteFocused(items[index].node, BrowseBuffer(wrap(page), items), index)
+  }
+
+  @Test
+  fun aPrefixWithTheSameButtonInAnEarlierListHasNotReachedThePlace() {
+    val first = stopIn(block("list"))
+    val later = block("list")
+    remember(listOf(first, stopIn(later)), 1)
+    val part = BrowseBuffer(wrap(page), listOf(first), complete = false)
+
+    assertEquals(BrowseBuffers.PLACE_NOT_READ_YET, BrowseBuffers.placeIn(part, settled = false))
+    // The item in the original list moved farther away than the label in the first list.
+    val more = listOf(first, stopIn(later, "Details"), stopIn(later, role = "link"), stopIn(later))
+    assertEquals(3, BrowseBuffers.placeIn(BrowseBuffer(wrap(page), more, false), false))
+    assertEquals(3, BrowseBuffers.placeIn(BrowseBuffer(wrap(page), more), true))
+  }
+
+  @Test
+  fun theFocusedNodeWinsEvenIfAnotherCopyHasItsOldIndex() {
+    val list = block("list")
+    val original = stopIn(list)
+    remember(listOf(original), 0)
+
+    val partial = BrowseBuffer(wrap(page), listOf(stopIn(list), original), false)
+    assertEquals(1, BrowseBuffers.placeIn(partial, false))
+  }
+
+  @Test
+  fun whenTheListIsReplacedAFinishedReadCanStillFindTheItem() {
+    val old = block("list")
+    remember(listOf(stopIn(old, "Before"), stopIn(old)), 1)
+    val replacement = block("list")
+    val read = BrowseBuffer(wrap(page), listOf(stopIn(replacement), stopIn(replacement, "After")))
+
+    assertEquals(0, BrowseBuffers.placeIn(read, settled = true))
+  }
+
+  @Test
+  fun outsideListsAPartialReadStillUsesTheNearestMatchByTextAndRole() {
+    val old = block("genericContainer")
+    remember(listOf(stopIn(old, "Before"), stopIn(old)), 1)
+    val group = block("genericContainer")
+    val read = BrowseBuffer(wrap(page), listOf(stopIn(group), stopIn(group), stopIn(group, "Next")), false)
+
+    assertEquals(1, BrowseBuffers.placeIn(read, settled = false))
+  }
+
+  @Test
+  fun aButtonInANestedListIsNotAButtonOfItsParentList() {
+    val outer = block("list")
+    remember(listOf(stopIn(outer)), 0)
+    val path = listOf(wrap(page), wrap(outer), wrap(block("listItem")), wrap(block("list")))
+    val nested = BrowseItem(wrap(text("Add", "button")), Rect(), path, true, "Add")
+    val partial = BrowseBuffer(wrap(page), listOf(nested), complete = false)
+
+    assertEquals(BrowseBuffers.PLACE_NOT_READ_YET, BrowseBuffers.placeIn(partial, false))
+    // Completion still permits the old fallback if the only copy left is elsewhere.
+    assertEquals(0, BrowseBuffers.placeIn(partial, true))
+    val more = BrowseBuffer(wrap(page), listOf(nested, stopIn(outer)), complete = false)
+    assertEquals(1, BrowseBuffers.placeIn(more, false))
+  }
+
+  @Test
+  fun anotherPageCannotResumeThePlaceOfAList() {
+    val group = block("list")
+    remember(listOf(stopIn(group)), 0)
+    val different = BrowseBuffer(wrap(block("webArea")), listOf(stopIn(group)), false)
+    assertEquals(-1, BrowseBuffers.placeIn(different, false))
+  }
+
   @Test
   fun aParagraphOfTextRunsIsOneItemWithTheirText() {
     val paragraph = block("paragraph", text("Plain "), text("bold", "strong"), text(" text"))
