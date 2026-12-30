@@ -8,8 +8,8 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
@@ -21,6 +21,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters
 import io.github.aaron_gh.sandfly.utils.Performance
 import io.github.aaron_gh.sandfly.utils.output.CopySelection
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -31,7 +32,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * Words and characters the framework's own rule cannot reach, in text the framework moves through.
+ * Words the framework's own rule cannot reach, in text the framework moves through. A move is made
+ * here only where the app's own move goes over different text, so a walk over a text is SandFly's
+ * moves and the app's, one after the other.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -74,16 +77,29 @@ class CombiningMarkNavigationTest {
 
   private fun traversal() = GranularityTraversal(null, CopySelection(), null)
 
+  /** The app's own move, the one the framework makes where SandFly leaves the move to it. */
+  private fun appMove(text: String, forward: Boolean, cursor: Int): IntArray? =
+    FrameworkTextSegments.move(
+      text,
+      AccessibilityNodeInfoCompat.MOVEMENT_GRANULARITY_WORD,
+      forward,
+      cursor,
+      Locale.getDefault(),
+    )
+
+  @Test
+  fun aWordTheAppCannotReachIsMovedOverHere() {
+    // The framework's move stops at a word that ends in a vowel sign, so the word after it is
+    // reached here.
+    val text = "ഞാൻ ഇവിടെ ഉണ്ട്"
+    assertNull(traversal().wordInFrameworkText(text, 0, true))
+    assertNotNull(traversal().wordInFrameworkText(text, 3, true))
+  }
+
   @Test
   fun aMalayalamWordIsMovedOverBackwards() {
     val node = editText("ഞാൻ ഇവിടെ ഉണ്ട്")
     assertNotNull(traversal().traverseWordInFrameworkText(node, false, false, null))
-  }
-
-  @Test
-  fun aMalayalamWordIsMovedOverForwards() {
-    val node = editText("ഞാൻ ഇവിടെ ഉണ്ട്")
-    assertNotNull(traversal().traverseWordInFrameworkText(node, true, false, null))
   }
 
   @Test
@@ -94,25 +110,14 @@ class CombiningMarkNavigationTest {
 
   @Test
   fun everyWordOfThreeSentencesIsMovedOverOnceGoingForward() {
-    val traversal = traversal()
-    assertEquals(threeSentencesWords, wordsForward(traversal, threeSentences))
+    assertEquals(threeSentencesWords, wordsForward(threeSentences))
   }
 
   @Test
   fun everyWordOfThreeSentencesIsMovedOverOnceInAnEditBox() {
-    // An edit box is where the words repeated: the app answers every cursor move with a selection
-    // event of its own, which must not be spoken on top of the word SandFly spoke.
     val traversal = traversal()
     val node = editText(threeSentences, selection = 0)
-    val words = mutableListOf<String>()
-    var cursor = 0
-    while (true) {
-      node.setTextSelection(cursor, cursor)
-      val range = traversal.traverseWordInFrameworkText(node, true, false, null) ?: break
-      words += threeSentences.substring(range[0], range[1])
-      cursor = range[1]
-    }
-    assertEquals(threeSentencesWords, words)
+    assertEquals(threeSentencesWords, wordsInAnEditBox(traversal, node, threeSentences, false))
   }
 
   @Test
@@ -121,21 +126,7 @@ class CombiningMarkNavigationTest {
     // must extend over every word of the sentence the same way.
     val traversal = traversal()
     val node = editText(threeSentences, selection = 0)
-    val words = mutableListOf<String>()
-    var cursor = 0
-    while (true) {
-      node.setTextSelection(0, cursor)
-      val range =
-        traversal.traverseWordInFrameworkText(
-          node,
-          true,
-          /* selectionMode= */ true,
-          null,
-        ) ?: break
-      words += threeSentences.substring(range[0], range[1])
-      cursor = range[1]
-    }
-    assertEquals(threeSentencesWords, words)
+    assertEquals(threeSentencesWords, wordsInAnEditBox(traversal, node, threeSentences, true))
   }
 
   /** Says no phonetic letters, so a test walks only the selection. */
@@ -175,57 +166,6 @@ class CombiningMarkNavigationTest {
   }
 
   @Test
-  fun goingBackOneWordShrinksTheSelectionByOneWord() {
-    val text = "ഞാൻ അവിടെ പോയിരുന്നു ഇത് ഒരു"
-    val node = editText(text, selection = 0)
-    val selections = mutableListOf<Pair<Int, Int>>()
-    val traversal = copyingTraversal(node, selections)
-    var end = 0
-    repeat(3) {
-      node.setTextSelection(0, end)
-      end = traversal.traverseWordInFrameworkText(node, true, true, null)!![1]
-    }
-    val beforeTheFourth = end
-    node.setTextSelection(0, end)
-    val fourth = traversal.traverseWordInFrameworkText(node, true, true, null)!!
-    assertTrue(fourth[0] > beforeTheFourth)
-    node.setTextSelection(0, fourth[1])
-    val back = traversal.traverseWordInFrameworkText(node, false, true, null)!!
-    assertEquals(fourth[0], back[0])
-    // One step back drops only the word that was added, and the selection keeps its start.
-    assertEquals(0 to fourth[0], selections.last())
-    assertTrue(selections.last().second < fourth[1])
-  }
-
-  @Test
-  fun everyMoveBackwardWalksTheSameSentence() {
-    val traversal = traversal()
-    val sentence = "ഞാൻ അവിടെ പോയിരുന്നു"
-    val words = mutableListOf<String>()
-    var cursor = sentence.length
-    while (true) {
-      val range = traversal.wordInFrameworkText(sentence, cursor, false) ?: break
-      words.add(0, sentence.substring(range[0], range[1]))
-      cursor = range[0]
-    }
-    assertEquals(listOf("ഞാൻ", "അവിടെ", "പോയിരുന്നു"), words)
-  }
-
-  @Test
-  fun aWordWithAMarkInsideItIsLeftToTheFramework() {
-    // NFD e is a letter and its mark, and the framework's own move reaches the word, so nothing is
-    // taken over here.
-    assertNull(traversal().wordInFrameworkText("e\u0301", 0, true))
-  }
-
-  @Test
-  fun textWithAnEmojiIsMovedOverOnlyWhereTheFrameworkGoesElsewhere() {
-    // VS16 is a mark, and text with one is not moved over here for that reason alone: the framework
-    // reaches the words, and its own emoji handling covers the emoji.
-    assertNull(traversal().wordInFrameworkText("one \u2764\uFE0F two", 0, true))
-  }
-
-  @Test
   fun goingBackFromACollapsedCursorSelectsOneMoreWordAtEachStep() {
     val text = "ഞാൻ അവിടെ പോയിരുന്നു ഇത്"
     val node = editText(text, selection = text.length)
@@ -244,17 +184,69 @@ class CombiningMarkNavigationTest {
   }
 
   @Test
-  fun goingBackPastTheAnchorLeavesNothingSelectedAndStartsAgain() {
+  fun goingBackOverEveryWordLeavesNothingSelectedAndStops() {
     val text = "ഞാൻ അവിടെ"
+    val node = editText(text, selection = text.length)
+    val selections = mutableListOf<Pair<Int, Int>>()
+    val traversal = copyingTraversal(node, selections)
+    // The last word, then the word before it, with the end of the selection where it started.
+    assertNotNull(traversal.traverseWordInFrameworkText(node, false, true, null))
+    assertNotNull(traversal.traverseWordInFrameworkText(node, false, true, null))
+    assertEquals(0 to text.length, selections.last())
+    // There is nothing before the start of the text, so the move is left at the edge.
+    assertNull(traversal.traverseWordInFrameworkText(node, false, true, null))
+  }
+
+  @Test
+  fun goingBackOneWordShrinksTheSelectionByOneWord() {
+    val text = "ഞാൻ അവിടെ പോയിരുന്നു ഇത്"
     val node = editText(text, selection = 0)
     val selections = mutableListOf<Pair<Int, Int>>()
     val traversal = copyingTraversal(node, selections)
-    assertNotNull(traversal.traverseWordInFrameworkText(node, true, true, null))
-    // Back over the word just added leaves the selection at nothing, where it began.
-    assertNotNull(traversal.traverseWordInFrameworkText(node, false, true, null))
-    assertEquals(0 to 0, selections.last())
-    // There is nothing before the start, and the move is left at the edge.
-    assertNull(traversal.traverseWordInFrameworkText(node, false, true, null))
+    var cursor = 0
+    repeat(2) {
+      node.setTextSelection(0, cursor)
+      val range =
+        traversal.traverseWordInFrameworkText(node, true, true, null)
+          ?: appMove(text, true, cursor)!!
+      cursor = range[1]
+    }
+    val beforeTheLast = cursor
+    node.setTextSelection(0, cursor)
+    val back = traversal.traverseWordInFrameworkText(node, false, true, null)!!
+    // One step back drops only the word that was added last, and the selection keeps its start.
+    assertTrue(back[1] < beforeTheLast)
+    assertEquals(0 to back[1], selections.last())
+  }
+
+  @Test
+  fun everyMoveBackwardWalksTheSameSentence() {
+    val sentence = "ഞാൻ അവിടെ പോയിരുന്നു"
+    val words = mutableListOf<String>()
+    var cursor = sentence.length
+    while (true) {
+      val range =
+        traversal().wordInFrameworkText(sentence, cursor, false)
+          ?: appMove(sentence, false, cursor) ?: break
+      words.add(0, sentence.substring(range[0], range[1]))
+      cursor = range[0]
+    }
+    assertEquals(listOf("ഞാൻ", "അവിടെ", "പോയിരുന്നു"), words)
+  }
+
+  @Test
+  fun onlyTheWordTheAppCannotReachIsMovedOverHere() {
+    // The app reaches "one" and not the word that ends in a combining acute.
+    val text = "cafe\u0301 one"
+    assertNotNull(traversal().wordInFrameworkText(text, 0, true))
+    assertNull(traversal().wordInFrameworkText(text, 5, true))
+  }
+
+  @Test
+  fun textWithAnEmojiIsMovedOverOnlyWhereTheFrameworkGoesElsewhere() {
+    // VS16 is a mark, and text with one is not moved over here for that reason alone: the framework
+    // reaches the words, and its own emoji handling covers the emoji.
+    assertNull(traversal().wordInFrameworkText("one \u2764\uFE0F two", 0, true))
   }
 
   @Test
@@ -264,11 +256,37 @@ class CombiningMarkNavigationTest {
   }
 
   /** Walks [text] forward word by word, as a swipe does, and returns what each move went over. */
-  private fun wordsForward(traversal: GranularityTraversal, text: String): List<String> {
+  private fun wordsForward(text: String): List<String> {
     val words = mutableListOf<String>()
     var cursor = 0
-    while (true) {
-      val range = traversal.wordInFrameworkText(text, cursor, true) ?: break
+    while (cursor < text.length) {
+      val range = traversal().wordInFrameworkText(text, cursor, true) ?: appMove(text, true, cursor)
+      if (range == null) {
+        break
+      }
+      words += text.substring(range[0], range[1])
+      cursor = range[1]
+    }
+    return words
+  }
+
+  /** Walks [text] forward in an edit box, SandFly's move where it makes it and the app's otherwise. */
+  private fun wordsInAnEditBox(
+    traversal: GranularityTraversal,
+    node: AccessibilityNodeInfoCompat,
+    text: String,
+    selectionMode: Boolean,
+  ): List<String> {
+    val words = mutableListOf<String>()
+    var cursor = 0
+    while (cursor < text.length) {
+      node.setTextSelection(if (selectionMode) 0 else cursor, cursor)
+      val range =
+        traversal.traverseWordInFrameworkText(node, true, selectionMode, null)
+          ?: appMove(text, true, cursor)
+      if (range == null) {
+        break
+      }
       words += text.substring(range[0], range[1])
       cursor = range[1]
     }
