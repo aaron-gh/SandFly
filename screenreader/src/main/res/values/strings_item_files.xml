@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools">
     <string name="pref_export_item_file_reference_key" translatable="false">pref_export_item_file_reference</string>
 
     <!-- Action on screens of items, such as Macros and Gesture profiles, that imports the items in a file: macros, gesture profiles, keymaps, gestures in apps, settings profiles, dictionary entries and custom voice commands. Also the title of the dialog that lists what an import left out. [CHAR_LIMIT=NONE] -->
@@ -20,6 +20,17 @@
     <string name="item_file_settings_file">This is a settings file. Import it with Back up and restore &gt; Import settings</string>
     <!-- Message when an item file is of a later version of the format than this SandFly reads. [CHAR_LIMIT=NONE] -->
     <string name="item_file_newer">This file is from a newer version of SandFly</string>
+    <!-- Message when a file chosen for Import from file is not UTF-8 text, such as a file saved in another encoding. [CHAR_LIMIT=NONE] -->
+    <string name="item_file_not_utf8" tools:ignore="MissingTranslation">This file is not UTF-8 text and was not imported</string>
+    <!-- Question before Import from file imports dictionary entries for texts that already have an entry in the same dictionary, app and speech engine, with another replacement. [CHAR_LIMIT=NONE] -->
+    <plurals name="item_file_dictionary_conflicts" tools:ignore="MissingTranslation">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> dictionary entry in the file is for a text that already has an entry with another replacement.</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> dictionary entries in the file are for texts that already have an entry with another replacement.</item>
+    </plurals>
+    <!-- Button of the question before importing dictionary entries for texts that already have an entry: the entries of the file replace them. [CHAR_LIMIT=30] -->
+    <string name="item_file_replace_entries" tools:ignore="MissingTranslation">Replace</string>
+    <!-- Button of the question before importing dictionary entries for texts that already have an entry: the entries on the phone stay, and only the other entries of the file are imported. [CHAR_LIMIT=30] -->
+    <string name="item_file_keep_entries" tools:ignore="MissingTranslation">Keep existing</string>
     <!-- Message when an item file had nothing that could be imported. [CHAR_LIMIT=NONE] -->
     <string name="item_file_nothing_imported">Nothing imported</string>
     <!-- Message after an import. %1$s lists what was imported, such as "2 macros, 1 gesture profile". [CHAR_LIMIT=NONE] -->
