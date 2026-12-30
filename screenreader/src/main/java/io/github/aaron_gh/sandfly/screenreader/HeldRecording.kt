@@ -52,6 +52,9 @@ internal class HeldRecording {
     holdDown = false
   }
 
+  /** Whether a held recording goes on and the touch that started it is still down. */
+  fun isHoldDown(): Boolean = held && holdDown
+
   /** Whether a held recording goes on and the user has done nothing since the hold. */
   fun isQuiet(): Boolean = held && !RecentUserInput.isRecentAfter(holdInputUntilMs)
 }

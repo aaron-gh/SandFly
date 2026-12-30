@@ -35,6 +35,7 @@ import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 import io.github.aaron_gh.sandfly.utils.Supplier;
 import io.github.aaron_gh.sandfly.utils.monitor.AudioPlaybackMonitor;
 import io.github.aaron_gh.sandfly.utils.monitor.TouchMonitor;
+import io.github.aaron_gh.sandfly.utils.monitor.VoiceActionDelegate;
 import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord;
 import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord.UserAction;
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy;
@@ -416,6 +417,7 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
   private Supplier<ScrollActionRecord> supersededScrollRecord = () -> null;
   private final @Nullable AudioPlaybackMonitor audioPlaybackMonitor;
   private final @NonNull TouchMonitor touchMonitor;
+  private @Nullable VoiceActionDelegate voiceActionDelegate;
 
   /** Maps from scrollable node id to scroll position information. */
   private final HashMap<NodeIdentifier, PositionInfo> cachedPositionInfo = new HashMap<>();
@@ -455,6 +457,11 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
 
   public void setScrollActorState(Supplier<ScrollActionRecord> scrollActorState) {
     this.scrollActorState = scrollActorState;
+  }
+
+  /** Sets where to find whether an app records from the microphone. */
+  public void setVoiceActionDelegate(@Nullable VoiceActionDelegate voiceActionDelegate) {
+    this.voiceActionDelegate = voiceActionDelegate;
   }
 
   public void addListener(ScrollEventHandler listener) {
@@ -574,7 +581,9 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
     if (event.getEventType() == TYPE_VIEW_SCROLLED) {
       AccessibilityNodeInfoUtils.noteSingleRowScroll(source, event);
     }
-    boolean mediaScroll = isAutomaticMediaScrollEvent(event, source);
+    boolean finger = event.getEventType() == TYPE_VIEW_SCROLLED && isFingerScroll(event, source);
+    boolean mediaScroll = isAutomaticMediaScrollEvent(event, finger);
+    boolean duringAppAudio = isScrollDuringAppAudio(event, finger);
     if (Build.VERSION.SDK_INT >= VERSION_CODES.UPSIDE_DOWN_CAKE
         && source != null
         && event.getEventType() == AccessibilityEvent.TYPE_VIEW_SCROLLED
@@ -586,7 +595,8 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
       latestNativeScrollPosition =
           new NativeScrollPosition(source, event.getScrollY(), event.getMaxScrollY());
     }
-    ScrollEventInterpretation interpretation = interpret(event, source, mediaScroll);
+    ScrollEventInterpretation interpretation =
+        interpret(event, source, mediaScroll, duringAppAudio);
     if (interpretation == null) return;
     if (source != null && interpretation.hasValidIndex) {
       NodeIdentifier key = new NodeIdentifier(source);
@@ -602,7 +612,7 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
 
   @Nullable
   private ScrollEventInterpretation interpret(AccessibilityEvent event,
-      AccessibilityNodeInfo sourceNode, boolean mediaScroll) {
+      AccessibilityNodeInfo sourceNode, boolean mediaScroll, boolean duringAppAudio) {
     if (sourceNode == null) {
       return ScrollEventInterpretation.DEFAULT_INTERPRETATION;
     }
@@ -627,9 +637,10 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
     boolean isFromFinishedScrollCommand = false;
 
     @Nullable ScrollActionRecord autoScrollRecord = getAutoScrollRecordIfAvailable(event);
+    @Nullable ScrollActionRecord finished =
+        autoScrollRecord == null ? getFinishedAutoScrollRecord(event) : null;
     if (autoScrollRecord == null) {
       scrollInstanceId = SCROLL_INSTANCE_ID_UNDEFINED;
-      @Nullable ScrollActionRecord finished = getFinishedAutoScrollRecord(event);
       // Note that TYPE_WINDOW_CONTENT_CHANGED events can also be interpreted as manual scroll
       // action. TYPE_VIEW_SCROLLED events are filed at very coarse granularity. If we rely only on
       // TYPE_VIEW_SCROLLED events to detect manual scroll action, it happens when the user slightly
@@ -677,7 +688,9 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
 
     final boolean hasValidIndex = hasValidIndex(event);
     final boolean isDuplicateEvent = hasValidIndex && isDuplicateEvent(sourceNodeIdentifier, event);
-    final boolean isMediaPlayerAutoScroll = mediaScroll;
+    // A scroll of SandFly's own keeps its sound during the app's audio, unlike one during media.
+    final boolean isMediaPlayerAutoScroll =
+        mediaScroll || (duringAppAudio && autoScrollRecord == null && finished == null);
     final boolean isFromScrollable = event.getEventType() == TYPE_VIEW_SCROLLED && sourceNode.isScrollable();
 
     ScrollEventInterpretation interpretation =
@@ -889,12 +902,11 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
    * Earcons should not play for these events because they don't provide useful information and are
    * distracting.
    */
-  private boolean isAutomaticMediaScrollEvent(
-      @NonNull AccessibilityEvent event, @Nullable AccessibilityNodeInfo source) {
+  private boolean isAutomaticMediaScrollEvent(@NonNull AccessibilityEvent event, boolean finger) {
     if (event.getEventType() != TYPE_VIEW_SCROLLED) {
       return false;
     }
-    if (isFingerScroll(event, source)) {
+    if (finger) {
       return false;
     }
     // TODO: Investigate a more accurate way to determine whether a scroll event was
@@ -902,6 +914,26 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
     return audioPlaybackMonitor != null
         && audioPlaybackMonitor.isPlaybackSourceActive(
             AudioPlaybackMonitor.PlaybackSource.USAGE_MEDIA);
+  }
+
+  /**
+   * Whether the scroll event came while an app records from the microphone other than for a call,
+   * or while an app plays a voice message or other audio that {@link
+   * AudioPlaybackMonitor#isVoicePlaybackActive} counts, and no finger scrolled. Some apps scroll
+   * once a second then, and the scroll sound would be recorded or play over the message (report
+   * 1267). {@code finger} is whether {@link #isFingerScroll} took it for the user's fingers; the
+   * finger that holds down a record button, as for a voice message, doesn't count.
+   */
+  private boolean isScrollDuringAppAudio(@NonNull AccessibilityEvent event, boolean finger) {
+    if (event.getEventType() != TYPE_VIEW_SCROLLED) {
+      return false;
+    }
+    @Nullable VoiceActionDelegate voice = voiceActionDelegate;
+    if (finger) {
+      return voice != null && voice.isRecordingHeldDown();
+    }
+    return (voice != null && voice.isMicrophoneActiveOutsideCall())
+        || (audioPlaybackMonitor != null && audioPlaybackMonitor.isVoicePlaybackActive());
   }
 
   /**

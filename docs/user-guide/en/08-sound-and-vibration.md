@@ -101,6 +101,8 @@ The sound has no built-in vibration; a sound theme can give it one.
 
 While you scroll a list with two fingers, SandFly plays a light tick for each item that scrolls past, so a slow drag ticks slowly and a fast drag ticks quickly. In lists that don't report their items, a tick plays for every 48 dp of scrolling. The first tick plays as soon as the drag reaches the app. The scroll sound plays with the ticks, at most every 250 ms, and its pitch rises from the top of the list to the bottom. Scrolls that SandFly makes itself play the scroll sound only.
 
+While media plays, scrolls that no finger makes play no scroll sound. While an app plays other audio, such as a voice message, or records from the microphone outside a call, scrolls that the app makes by itself play no scroll sound; scrolls of SandFly commands still play it. While a button that started a recording is held down with a double tap and hold, scrolls play no sound.
+
 ### Turn off individual sounds and vibrations {#sound-individual}
 
 **Sound and vibration** > **Individual sounds and vibrations** has a switch for each sound, under **Sounds**, and for each vibration, under **Vibrations**. All switches are on by default. Turning off a sound keeps its vibration, and turning off a vibration keeps its sound. **Sound feedback** and **Vibration feedback** still turn off all sounds or all vibrations at once.

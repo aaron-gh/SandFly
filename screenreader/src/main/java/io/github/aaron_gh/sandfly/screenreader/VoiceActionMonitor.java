@@ -239,6 +239,19 @@ public class VoiceActionMonitor implements VoiceActionDelegate {
     return heldRecording.isQuiet() && mediaRecorderMonitor.isMicrophoneActive() && !isHeadphoneOn();
   }
 
+  /**
+   * Returns {@code true} if speech left out for an app's recording has its sounds left out too:
+   * during a held recording, see {@link #isHeldRecordingQuiet}, or while an app records without
+   * headphones and Quiet while recording is on, unless the speech answers the user. Voice input
+   * alone, such as dictation, leaves the sounds in.
+   */
+  public boolean isRecordingQuiet() {
+    if (isHeadphoneOn() || !mediaRecorderMonitor.isMicrophoneActive()) {
+      return false;
+    }
+    return heldRecording.isQuiet() || (quietsSpeechWhileRecording() && !RecentUserInput.isRecent());
+  }
+
   /** A touch has ended, after it was marked as user input. */
   public void onTouchInteractionEnd() {
     heldRecording.onTouchInteractionEnded();
@@ -314,6 +327,11 @@ public class VoiceActionMonitor implements VoiceActionDelegate {
   @Override
   public boolean isMicrophoneActiveOutsideCall() {
     return mediaRecorderMonitor.isMicrophoneActiveOutsideCall();
+  }
+
+  @Override
+  public boolean isRecordingHeldDown() {
+    return heldRecording.isHoldDown() && mediaRecorderMonitor.isMicrophoneActive();
   }
 
   private void interruptSandFlyAudio(@VoiceActionSource int source) {

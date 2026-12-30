@@ -347,7 +347,7 @@ The **Stopping speech** group sets what stops speech:
 - **Interrupt speech when typing**: when a character typed on a physical keyboard stops speech. **Always**, the default, **In edit fields**, or **On keyboard echo**, only when the keyboard echo speaks the character or the word it ends. Not on watches.
 - **Interrupt speech on Enter**: Enter on a physical keyboard stops speech. On by default. Not on watches.
 - **Cover proximity sensor to stop speech**: covering the proximity sensor stops speech. Off by default. Not shown on TVs or on devices without a proximity sensor.
-- **Quiet while recording**: while an app records without headphones connected, SandFly speaks only within 2 seconds of a touch, gesture, key or braille input, and is quiet for other speech, such as notifications, so that it isn't recorded. Off by default.
+- **Quiet while recording**: while an app records without headphones connected, SandFly speaks only within 2 seconds of a touch, gesture, key or braille input, and is quiet for other speech, such as notifications, and its sounds, so that they aren't recorded. Vibrations still play. Off by default.
 
 On a physical keyboard, every key except modifier keys, lock keys and the volume keys stops speech, and so do all shortcuts with Ctrl, Alt or Meta. Typed characters and Enter follow the settings above. Space outside an edit field always stops speech.
 
@@ -355,7 +355,7 @@ While another app records from the microphone and during calls, SandFly still sp
 
 Without headphones, SandFly stops speaking when an app has recorded voice input, such as dictation or a voice assistant, for half a second.
 
-Without headphones, when an app starts recording while you hold a button down with a double tap and hold, such as the voice message button in WhatsApp, SandFly stops speaking and says nothing more until you touch the screen, make a gesture or press a key again, whatever the **Quiet while recording** setting. Lifting the finger from the button, which locks the recording in WhatsApp, doesn't count.
+Without headphones, when an app starts recording while you hold a button down with a double tap and hold, such as the voice message button in WhatsApp, SandFly stops speaking and says nothing more, and plays no sounds for what it leaves out, until you touch the screen, make a gesture or press a key again, whatever the **Quiet while recording** setting. Lifting the finger from the button, which locks the recording in WhatsApp, doesn't count.
 
 The screen doesn't time out while SandFly speaks, and the screen timeout starts again when speech ends. On the lock screen, only speech of the focused item and image descriptions keep the screen on, and notification readouts never do. Turning the screen off, with the power key or when it times out, stops speech.
 

@@ -30,4 +30,12 @@ public interface VoiceActionDelegate {
   default boolean isMicrophoneActiveOutsideCall() {
     return false;
   }
+
+  /**
+   * Whether an app records a recording that started while a touch was passed to it, such as a
+   * voice message held down with a double tap and hold, and that touch is still down.
+   */
+  default boolean isRecordingHeldDown() {
+    return false;
+  }
 }

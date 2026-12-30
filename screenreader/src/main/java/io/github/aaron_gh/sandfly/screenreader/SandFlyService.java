@@ -3169,6 +3169,11 @@ public class SandFlyService extends AccessibilityServiceCompat
   }
 
   @Override
+  public boolean isRecordingQuiet() {
+    return voiceActionMonitor != null && voiceActionMonitor.isRecordingQuiet();
+  }
+
+  @Override
   public boolean isSsbActive() {
     return voiceActionMonitor.isSsbActive();
   }
@@ -4076,6 +4081,7 @@ public class SandFlyService extends AccessibilityServiceCompat
 
     voiceActionMonitor = new VoiceActionMonitor(this, callStateMonitor, speechStateMonitor);
     accessibilityEventProcessor.setVoiceActionMonitor(voiceActionMonitor);
+    scrollEventInterpreter.setVoiceActionDelegate(voiceActionMonitor);
 
     keyEventListeners.add(inputModeTracker);
 

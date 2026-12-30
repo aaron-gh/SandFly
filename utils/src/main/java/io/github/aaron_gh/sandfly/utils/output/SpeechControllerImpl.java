@@ -2476,6 +2476,22 @@ public class SpeechControllerImpl implements SpeechController {
     return false;
   }
 
+  /**
+   * Returns {@code true} if the earcons of {@code item} are left out with its speech, which an
+   * app's recording would pick up: during a held recording, or while Quiet while recording leaves
+   * the speech out. Speech left out for other reasons, such as voice input, keeps its earcons.
+   */
+  @SuppressWarnings("deprecation")
+  private boolean shouldSilenceEarconsWhileRecording(FeedbackItem item) {
+    if (item.hasFlag(FeedbackItem.FLAG_FORCE_FEEDBACK)) {
+      return false;
+    }
+    if (mDelegate.isHeldRecordingQuiet()) {
+      return true;
+    }
+    return shouldSilenceSpeechWhenMicrophoneActive(item) && mDelegate.isRecordingQuiet();
+  }
+
   /** Returns {@code true} if speech should be silenced if audio is playing. */
   @SuppressWarnings("deprecation")
   private boolean shouldSilenceSpeechWhenAudioPlaybackActive(FeedbackItem item) {
@@ -2596,7 +2612,11 @@ public class SpeechControllerImpl implements SpeechController {
     // The rest of a fragment, such as when paused speech resumes, played its earcons and haptics
     // when it started, so they are not played again.
     if (!iterator.nextIsContinuation()) {
-      playEarconsFromFragment(fragment, eventId);
+      if (shouldSilenceEarconsWhileRecording(feedbackItem)) {
+        playEarconVibrationsFromFragment(fragment, eventId);
+      } else {
+        playEarconsFromFragment(fragment, eventId);
+      }
       playHapticsFromFragment(fragment, eventId);
     }
 
@@ -2983,6 +3003,18 @@ public class SpeechControllerImpl implements SpeechController {
    */
   private void playEarconsFromFragment(FeedbackFragment fragment, @Nullable EventId eventId) {
     playEarcons(fragment.getEarcons(), fragment.getNonSpeechParams(), eventId);
+  }
+
+  /** Plays the vibrations of the earcons of {@code fragment}, whose sounds are left out. */
+  private void playEarconVibrationsFromFragment(
+      FeedbackFragment fragment, @Nullable EventId eventId) {
+    if (feedbackController == null
+        || !fragment.getNonSpeechParams().getBoolean(Utterance.KEY_METADATA_EARCON_VIBRATES, true)) {
+      return;
+    }
+    for (int keyResId : fragment.getEarcons()) {
+      feedbackController.playSoundVibration(keyResId, eventId);
+    }
   }
 
   private void playEarcons(
