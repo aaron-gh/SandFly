@@ -321,7 +321,7 @@ The setting turns off and hides the **Edges** and **Corners** categories, and th
 3. Activate the gesture. A list of commands opens.
 4. Choose a command. **Unassigned** makes the gesture do nothing.
 
-The **Search** field at the top finds commands by name or category; choosing one assigns it. The list starts with **Try gesture** and **Unassigned**, followed by the categories of commands. **Try gesture** opens the gesture trainer at the exercise of the gesture; Back returns to the list. It's shown only for gestures that the trainer has an exercise for with the settings in use; see [](#gestures-trainer). Each category is collapsed when the list opens, except the one with the command that the gesture runs now, which is expanded with focus on that command. To find a gesture by the command it runs, use **Search** at the top of the **Gestures** screen.
+The **Search** field at the top finds commands by name or category; choosing one assigns it. The list starts with **Try gesture** and **Unassigned**, followed by the categories of commands. **Try gesture** opens the gesture trainer at the exercise of the gesture; Back returns to the list. It's shown only for gestures that the trainer has an exercise for with the settings in use; see [](#gestures-trainer). The lists of commands of gesture profiles, of apps in **Gestures in apps**, of **Quick Tasks** and of rules of **Gestures on items** start with **Try gesture** too. Each category is collapsed when the list opens, except the one with the command that the gesture runs now, which is expanded with focus on that command. To find a gesture by the command it runs, use **Search** at the top of the **Gestures** screen.
 
 You can also give a command a gesture from the **Commands** screen; see [](#commands).
 
@@ -361,7 +361,7 @@ To add a rule for an item:
 2. Run the **Gestures for this item** command, or open the SandFly menu and choose **Gestures for this item**. It is off in the SandFly menu by default; see [](#commands-edit-menu).
 3. The screen of the rule opens, named after the description, text or resource ID of the item. If a rule has the same condition, its screen opens instead of a new one.
 4. Under **Gestures**, choose **Add gesture**, then choose a category of the **Gestures** screen and a gesture in it, or choose **Perform gesture** and make the gesture. See [](#gestures-perform).
-5. Choose a category of commands, then a command. **Unassigned** makes the gesture do nothing on the item.
+5. Choose a category of commands, then a command. **Unassigned** makes the gesture do nothing on the item. **Try gesture**, at the top, opens the gesture trainer at the exercise of the gesture; Back returns to the list.
 
 The condition of the new rule has these tests:
 

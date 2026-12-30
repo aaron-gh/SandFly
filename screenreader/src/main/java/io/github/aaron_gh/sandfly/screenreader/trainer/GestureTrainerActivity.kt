@@ -59,6 +59,7 @@ import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import io.github.aaron_gh.sandfly.screenreader.tutorial.TutorialHooks
 import io.github.aaron_gh.sandfly.utils.FeatureSupport
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.gestures.GestureConfiguration
 import io.github.aaron_gh.sandfly.utils.gestures.HoldGestureIds
@@ -1820,5 +1821,22 @@ class GestureTrainerActivity : AppCompatActivity() {
     @JvmStatic
     fun intent(context: Context, gestureKey: String): Intent =
       intent(context).putExtra(EXTRA_GESTURE, gestureKey)
+
+    /**
+     * Returns the intent of Try gesture for the gesture with preference key [gestureKey], which
+     * opens the trainer at its exercise, or null on watches and TVs, which have no trainer, and for
+     * a gesture the trainer has no exercise for with the settings in use.
+     */
+    @JvmStatic
+    fun tryGestureIntent(context: Context, gestureKey: String): Intent? =
+      if (
+        FormFactorUtils.isAndroidWear() ||
+          FormFactorUtils.isAndroidTv() ||
+          TrainerExercises.find(context, gestureKey) == null
+      ) {
+        null
+      } else {
+        intent(context, gestureKey)
+      }
   }
 }

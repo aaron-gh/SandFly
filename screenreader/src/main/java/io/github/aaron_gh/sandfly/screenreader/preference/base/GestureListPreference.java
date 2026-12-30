@@ -234,11 +234,18 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
 
   /**
    * Returns the gesture's preference key without a gesture layout, set or profile, also for a row
-   * of a gesture profile's screen.
+   * of a gesture profile's screen, of an app's screen in Gestures in apps or of Quick Tasks.
    */
   public String getGestureKey() {
-    @Nullable String profileGesture = GestureProfiles.rowGestureKey(getKey());
-    return profileGesture != null ? profileGesture : getBaseKey();
+    String key = getKey();
+    @Nullable String rowGesture = GestureProfiles.rowGestureKey(key);
+    if (rowGesture == null) {
+      rowGesture = AppGestures.rowGestureKey(key);
+    }
+    if (rowGesture == null) {
+      rowGesture = QuickTasks.rowGestureKey(key);
+    }
+    return TextUtils.isEmpty(rowGesture) ? getBaseKey() : rowGesture;
   }
 
   /** Returns the command the gesture runs until changed with SandFly's gestures. */

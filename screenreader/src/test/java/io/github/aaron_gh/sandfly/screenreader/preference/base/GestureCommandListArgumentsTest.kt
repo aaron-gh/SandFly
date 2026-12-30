@@ -18,9 +18,14 @@ package io.github.aaron_gh.sandfly.screenreader.preference.base
 
 import android.os.Parcel
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
+import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks
+import io.github.aaron_gh.sandfly.screenreader.trainer.GestureTrainerActivity
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -80,5 +85,25 @@ class GestureCommandListArgumentsTest {
     assertEquals(defaultText, items[0].text)
     assertEquals(GestureProfiles.DEFAULT_VALUE, items[0].value)
     assertEquals(context.getString(R.string.shortcut_unassigned), items[1].text)
+  }
+
+  @Test
+  fun rowsOfProfilesAppsAndQuickTasksNameTheirGestureForTryGesture() {
+    val up = "pref_shortcut_up"
+    for (key in
+      listOf(
+        up,
+        GestureProfiles.rowKey("b", up),
+        AppGestures.rowKey("com.example.mail", up),
+        QuickTasks.rowKey(up),
+      )) {
+      assertEquals(key, up, GestureListPreference(context, key, "Swipe up", "UNASSIGNED").gestureKey)
+    }
+  }
+
+  @Test
+  fun tryGestureOpensTheTrainerOnlyForGesturesWithAnExercise() {
+    assertNotNull(GestureTrainerActivity.tryGestureIntent(context, "pref_shortcut_up"))
+    assertNull(GestureTrainerActivity.tryGestureIntent(context, "pref_no_such_gesture"))
   }
 }
