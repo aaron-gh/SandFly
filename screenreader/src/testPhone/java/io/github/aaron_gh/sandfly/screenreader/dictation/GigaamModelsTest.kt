@@ -68,17 +68,29 @@ class GigaamModelsTest {
 
   @Test
   fun gigaamModelsAreGgufFilesAtAFixedRevision() {
-    assertEquals(2, gigaam.size)
+    assertEquals(3, gigaam.size)
     for (model in gigaam) {
+      val version = if (model == Model.GIGAAM_V4_Q8) "v4" else "v3"
       assertTrue(model.fileName.endsWith(".gguf"))
-      assertTrue(model.fileName.startsWith("gigaam-v3-e2e-rnnt-"))
-      assertTrue(model.url.startsWith("https://huggingface.co/cstr/gigaam-v3-GGUF/resolve/"))
+      assertTrue(model.fileName.startsWith("gigaam-$version-e2e-rnnt-"))
+      assertTrue(model.label.startsWith("GigaAM $version "))
+      assertTrue(model.url.startsWith("https://huggingface.co/cstr/gigaam-$version-GGUF/resolve/"))
       assertFalse(model.url.contains("/resolve/main/"))
       assertTrue(model.url.endsWith("/" + model.fileName))
       assertTrue(model.sha256.matches(Regex("[0-9a-f]{64}")))
       assertTrue(model.sizeBytes in 100_000_000L..300_000_000L)
       assertFalse(model.shortContext)
     }
+  }
+
+  @Test
+  fun gigaamV4IsPinnedToItsRevision() {
+    assertEquals(
+      "https://huggingface.co/cstr/gigaam-v4-GGUF/resolve/e871032515f71694ac45ee2cc9e1790ec58a718f/" +
+        "gigaam-v4-e2e-rnnt-q8_0.gguf",
+      Model.GIGAAM_V4_Q8.url,
+    )
+    assertEquals(263_234_720L, Model.GIGAAM_V4_Q8.sizeBytes)
   }
 
   @Test

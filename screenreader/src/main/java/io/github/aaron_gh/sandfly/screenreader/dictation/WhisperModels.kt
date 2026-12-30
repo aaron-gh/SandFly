@@ -39,6 +39,9 @@ private const val FUTO = "https://voiceinput.futo.org/VoiceInput/"
 /** CrispASR's GGUF files of GigaAM v3, at a fixed revision so that the hashes stay valid. */
 private const val GIGAAM =
   "https://huggingface.co/cstr/gigaam-v3-GGUF/resolve/5df03d88f87f66ab6afc17c615370d20cda93669/"
+/** CrispASR's GGUF files of GigaAM v4, at a fixed revision so that the hashes stay valid. */
+private const val GIGAAM_V4 =
+  "https://huggingface.co/cstr/gigaam-v4-GGUF/resolve/e871032515f71694ac45ee2cc9e1790ec58a718f/"
 /** The sherpa-onnx files of Parakeet TDT 0.6B v3, at a fixed revision so the hashes stay valid. */
 private const val PARAKEET =
   "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/" +
@@ -55,7 +58,7 @@ class WhisperModels private constructor(context: Context) {
   enum class Engine(val directory: String) {
     /** whisper.cpp. */
     WHISPER("whisper"),
-    /** GigaAM v3 on ggml, for Russian only. */
+    /** GigaAM v3 or v4 on ggml, used for Russian only. */
     GIGAAM("gigaam"),
     /** Parakeet TDT v3 on sherpa-onnx, for 25 European languages, which it tells apart itself. */
     PARAKEET("parakeet"),
@@ -68,8 +71,8 @@ class WhisperModels private constructor(context: Context) {
    * A model: Whisper's in whisper.cpp's format, OpenAI's from Hugging Face, which know 99
    * languages, and FUTO's, fine-tuned to encode only the spoken audio rather than 30 seconds
    * ([shortContext]), which is much faster for short dictation, where the English ones know only
-   * English; and GigaAM v3 for Russian, the end-to-end RNN-T version, which adds punctuation and
-   * capital letters; and Parakeet TDT 0.6B v3, 8-bit, for 25 European languages with punctuation
+   * English; and GigaAM v4 and v3 for Russian, the end-to-end RNN-T versions, which add punctuation
+   * and capital letters, where v4 also knows English words; and Parakeet TDT 0.6B v3, 8-bit, for 25 European languages with punctuation
    * and capital letters, whose main file is its encoder, with [extraFiles] beside it.
    */
   enum class Model(
@@ -164,6 +167,15 @@ class WhisperModels private constructor(context: Context) {
       "15ef255465a6dc582ecf1ec651a4618c7ee2c18c05570bbe46493d248d465ac4",
       FUTO,
       shortContext = true,
+    ),
+    GIGAAM_V4_Q8(
+      "gigaam-v4-e2e-rnnt-q8",
+      "GigaAM v4 (8-bit)",
+      "gigaam-v4-e2e-rnnt-q8_0.gguf",
+      263_234_720,
+      "9347ba5afa046e1080f8bed334ac11a5bc1283bfcba81fe4b3cfe79cff59623a",
+      GIGAAM_V4,
+      engine = Engine.GIGAAM,
     ),
     GIGAAM_Q8(
       "gigaam-v3-e2e-rnnt-q8",

@@ -292,14 +292,15 @@ The first model that you download is used. Whisper recognizes the language descr
 
 #### GigaAM models {#typing-gigaam-models}
 
-GigaAM v3 by Sber recognizes Russian on the phone, with punctuation, capital letters and numbers as digits, so the recording stays on the phone. **Typing** > **Dictation** > **GigaAM models (Russian)** lists the models to download:
+GigaAM by Sber recognizes Russian on the phone, with punctuation, capital letters and numbers as digits, so the recording stays on the phone. **Typing** > **Dictation** > **GigaAM models (Russian)** lists the models to download:
 
-- **GigaAM v3 (8-bit)** (249 MB): the most accurate.
+- **GigaAM v4 (8-bit)** (263 MB): the newest version, which also recognizes English words.
+- **GigaAM v3 (8-bit)** (249 MB): more accurate than the 4-bit version.
 - **GigaAM v3 (4-bit)** (154 MB): smaller, with an occasional missing capital letter.
 
 Download, change and delete models as with Whisper models. The first model that you download is used. GigaAM runs on the CPU and transcribes long recordings in parts of up to 20 seconds, split at pauses.
 
-**Model file** adds a GigaAM v3 model of your own in the GGUF format of CrispASR, such as another quantization or the version without punctuation, from the files on the phone, up to 4 GB. Once added, you can use it, replace it with **Choose another file**, or delete it. A file that GigaAM can't load is refused, such as a GigaAM v4 model.
+**Model file** adds a GigaAM v3 or v4 model of your own in the GGUF format of CrispASR, such as another quantization or a version without punctuation, from the files on the phone, up to 4 GB. Once added, you can use it, replace it with **Choose another file**, or delete it. A file that GigaAM can't load is refused.
 
 #### Parakeet models {#typing-parakeet-models}
 
