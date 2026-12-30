@@ -233,6 +233,14 @@ public final class GranularityTraversal {
         webTexts.contains(node)
             ? AccessibilityNodeInfoUtils.getText(node)
             : getIterableTextForAccessibility(node);
+    if (TextUtils.isEmpty(text)) {
+      // A text the app moves through need not give the text it would read out, and a move here goes
+      // over the node's own text. The node is then walked from that text for the moves after it.
+      text = AccessibilityNodeInfoUtils.getText(node);
+      if (!TextUtils.isEmpty(text)) {
+        webTexts.add(node);
+      }
+    }
     LogUtils.d(TAG, "Text to be traversed: " + text);
     if (text == null || text.length() == 0) {
       return false;

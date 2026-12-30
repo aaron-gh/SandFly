@@ -283,6 +283,25 @@ class CombiningMarkNavigationTest {
   }
 
   @Test
+  fun aWordMoveOverStaticTextMovesOverTheFirstWordAndThenTheSecond() {
+    // A text the app moves through gives no text to read out, and SandFly's own traversal walks the
+    // node's own text from there: the first word, and then the next one, not the first again.
+    val text = "ഞാൻ അവിടെ പോയിരുന്നു"
+    val node = webText(text)
+    val traversal = traversal()
+    assertTrue(
+      traversal.traverseAtGranularity(
+        node, AccessibilityNodeInfoCompat.MOVEMENT_GRANULARITY_WORD, /* forward= */ true, null)
+    )
+    assertEquals(text.indexOf("അവിടെ"), traversal.getCursorPosition(node))
+    assertTrue(
+      traversal.traverseAtGranularity(
+        node, AccessibilityNodeInfoCompat.MOVEMENT_GRANULARITY_WORD, /* forward= */ true, null)
+    )
+    assertEquals(text.length, traversal.getCursorPosition(node))
+  }
+
+  @Test
   fun aTextWithAWordTheAppCannotReachIsWalkedHereInCopyingMode() {
     assertTrue(GranularityTraversal.hasWordTheAppCannotReach("ഞാൻ അവിടെ"))
     // A text whose words the app reaches has none of these words, so copying mode is the app's.
