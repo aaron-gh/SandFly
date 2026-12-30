@@ -526,23 +526,34 @@ public final class GranularityTraversal {
     if (current > text.length()) {
       return false;
     }
-    TextSegmentIterator iterator =
-        GranularityIterator.getIteratorForGranularity(
-            text, CursorGranularity.CHARACTER.value);
-    int[] range = forward ? iterator.following(current) : iterator.preceding(current);
+    int[] range = characterInsideCluster(text, current, forward);
     if (range == null) {
-      return false;
-    }
-    BreakIterator clusters = BreakIterator.getCharacterInstance(Locale.getDefault());
-    clusters.setText(text.toString());
-    if (clusters.isBoundary(range[0]) && clusters.isBoundary(range[1])) {
-      // One character to the framework too, so its own move goes over the same text.
       return false;
     }
     int cursor = forward ? range[1] : range[0];
     moveCursorInFrameworkText(
         node, editing, cursor, range, text, CursorGranularity.CHARACTER.value, forward, eventId);
     return true;
+  }
+
+  /**
+   * The character to move over from {@code current} in {@code text}, or null when the framework's
+   * own move goes over the same text, because the character is a whole cluster to it.
+   */
+  int[] characterInsideCluster(CharSequence text, int current, boolean forward) {
+    TextSegmentIterator iterator =
+        GranularityIterator.getIteratorForGranularity(text, CursorGranularity.CHARACTER.value);
+    int[] range = forward ? iterator.following(current) : iterator.preceding(current);
+    if (range == null) {
+      return null;
+    }
+    BreakIterator clusters = BreakIterator.getCharacterInstance(Locale.getDefault());
+    clusters.setText(text.toString());
+    if (clusters.isBoundary(range[0]) && clusters.isBoundary(range[1])) {
+      // One character to the framework too, so its own move goes over the same text.
+      return null;
+    }
+    return range;
   }
 
   /**

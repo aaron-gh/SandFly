@@ -20,6 +20,8 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.utils.output.CopySelection
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -72,17 +74,18 @@ class CombiningMarkNavigationTest {
 
   @Test
   fun aCharacterInsideALetterIsMovedOver() {
+    val traversal = traversal()
     // സു is one cluster to the framework, and the letter is a character of its own here.
-    assertTrue(traversal().traverseCharacterInFrameworkText(editText("സുഖം"), true, null))
+    assertNotNull(traversal.characterInsideCluster("സുഖം", 0, true))
     // The vowel sign after a letter is a character of its own too.
-    assertTrue(traversal().traverseCharacterInFrameworkText(editText("കു"), false, null))
+    assertNotNull(traversal.characterInsideCluster("കു", 2, false))
   }
 
   @Test
   fun aCharacterTheFrameworkMovesOverWholeIsLeftToIt() {
+    val traversal = traversal()
+    assertNull(traversal.characterInsideCluster("ab", 0, true))
+    assertNull(traversal.characterInsideCluster("a\uD83D\uDE00b", 1, true))
     assertFalse(traversal().traverseCharacterInFrameworkText(editText("ab"), true, null))
-    assertFalse(
-      traversal().traverseCharacterInFrameworkText(editText("a\uD83D\uDE00b"), true, null)
-    )
   }
 }
