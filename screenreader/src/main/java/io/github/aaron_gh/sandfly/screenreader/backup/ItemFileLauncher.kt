@@ -29,6 +29,7 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import java.io.IOException
+import java.nio.charset.CharacterCodingException
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.ThreadPoolExecutor
 import java.util.concurrent.TimeUnit
@@ -75,33 +76,89 @@ constructor(
     open.launch(MIME_TYPES)
   }
 
+  /**
+   * Reads the file at [uri] and imports it. When dictionary entries of the file would replace
+   * entries with other replacements, asks first whether they replace them or are left out.
+   */
   private fun read(context: Context, uri: Uri) {
     executor.execute {
-      val result =
+      val text =
         try {
-          readText(context, uri, ItemFiles.MAX_BYTES)?.let { ItemFiles.import(context, it, intoGestureLayout) }
-            ?: ItemFiles.Result.NotRead
-        } catch (e: Throwable) {
-          ItemFiles.Result.NotRead
+          readText(context, uri, ItemFiles.MAX_BYTES)
+        } catch (e: CharacterCodingException) {
+          return@execute show(context, ItemFiles.Result.NotUtf8)
+        } catch (e: RuntimeException) {
+          // Such as a provider that doesn't know the URI.
+          null
+        } ?: return@execute show(context, ItemFiles.Result.NotRead)
+      val conflicts =
+        try {
+          ItemFiles.dictionaryConflicts(context, text)
+        } catch (e: RuntimeException) {
+          0
         }
-      val text = ItemFiles.describe(context, result)
-      mainHandler.post {
-        if (result is ItemFiles.Result.Imported && result.keyboardChanged) {
-          // The keyboard shortcuts are read once, when the key combo model is built.
-          SandFlyService.getInstance()?.keyComboManager?.refreshKeyComboModel()
-        }
-        val activity = fragment.activity
-        if (result is ItemFiles.Result.Imported && result.problems.isNotEmpty() && fragment.isAdded && activity != null) {
-          AlertDialog.Builder(activity)
-            .setTitle(R.string.item_file_import)
-            .setMessage(text)
-            .setPositiveButton(android.R.string.ok, null)
-            .show()
-        } else {
-          Toast.makeText(context, text, Toast.LENGTH_LONG).show()
-        }
-        if (fragment.isAdded) onImported()
+      if (conflicts == 0) {
+        importText(context, text, keepDictionaryEntries = false)
+      } else {
+        mainHandler.post { askAboutConflicts(context, text, conflicts) }
       }
+    }
+  }
+
+  /** Asks whether the [conflicts] dictionary entries of the file in [text] replace those on the phone. */
+  private fun askAboutConflicts(context: Context, text: String, conflicts: Int) {
+    val activity = fragment.activity
+    if (!fragment.isAdded || activity == null) {
+      executor.execute { importText(context, text, keepDictionaryEntries = false) }
+      return
+    }
+    AlertDialog.Builder(activity)
+      .setTitle(R.string.item_file_import)
+      .setMessage(context.resources.getQuantityString(R.plurals.item_file_dictionary_conflicts, conflicts, conflicts))
+      .setPositiveButton(R.string.item_file_replace_entries) { _, _ ->
+        executor.execute { importText(context, text, keepDictionaryEntries = false) }
+      }
+      .setNegativeButton(R.string.item_file_keep_entries) { _, _ ->
+        executor.execute { importText(context, text, keepDictionaryEntries = true) }
+      }
+      .setNeutralButton(android.R.string.cancel, null)
+      .show()
+  }
+
+  /** Off the main thread: imports the items file in [text] and says what was imported. */
+  private fun importText(context: Context, text: String, keepDictionaryEntries: Boolean) {
+    val result =
+      try {
+        ItemFiles.import(context, text, intoGestureLayout, keepDictionaryEntries)
+      } catch (e: Throwable) {
+        ItemFiles.Result.NotRead
+      }
+    show(context, result)
+  }
+
+  /**
+   * Says what [result] imported: in a dialog when something was left out or nothing was read,
+   * otherwise in a toast.
+   */
+  private fun show(context: Context, result: ItemFiles.Result) {
+    val text = ItemFiles.describe(context, result)
+    mainHandler.post {
+      if (result is ItemFiles.Result.Imported && result.keyboardChanged) {
+        // The keyboard shortcuts are read once, when the key combo model is built.
+        SandFlyService.getInstance()?.keyComboManager?.refreshKeyComboModel()
+      }
+      val activity = fragment.activity
+      val failed = result !is ItemFiles.Result.Imported || result.problems.isNotEmpty()
+      if (failed && fragment.isAdded && activity != null) {
+        AlertDialog.Builder(activity)
+          .setTitle(R.string.item_file_import)
+          .setMessage(text)
+          .setPositiveButton(android.R.string.ok, null)
+          .show()
+      } else {
+        Toast.makeText(context, text, Toast.LENGTH_LONG).show()
+      }
+      if (fragment.isAdded) onImported()
     }
   }
 
@@ -131,7 +188,10 @@ constructor(
       return "$safe.json"
     }
 
-    /** Reads the text of [uri], or null when it is larger than [max] bytes or can't be opened. */
+    /**
+     * Reads the text of [uri], or null when it is larger than [max] bytes or can't be opened.
+     * Throws [CharacterCodingException] when it isn't UTF-8.
+     */
     private fun readText(context: Context, uri: Uri, max: Int): String? =
       try {
         context.contentResolver.openInputStream(uri)?.use { input ->
@@ -142,8 +202,11 @@ constructor(
             if (count < 0) break
             length += count
           }
-          if (length > max) null else buffer.decodeToString(0, length)
+          // Strictly UTF-8: text in another encoding would be imported with its letters changed.
+          if (length > max) null else buffer.decodeToString(0, length, throwOnInvalidSequence = true)
         }
+      } catch (e: CharacterCodingException) {
+        throw e
       } catch (e: IOException) {
         null
       } catch (e: SecurityException) {
@@ -158,7 +221,7 @@ constructor(
         val written =
           try {
             val text = build(app)
-            app.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray()) } != null
+            app.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } != null
           } catch (e: IOException) {
             false
           } catch (e: SecurityException) {

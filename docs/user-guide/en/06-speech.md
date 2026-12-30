@@ -258,12 +258,14 @@ To add an entry:
 1. Go to **Speech** > **Speech dictionary**.
 2. Choose **Add a replacement**.
 3. In **Text**, enter the text to find. In **Say as**, enter what to say instead. Leave **Say as** empty to leave the text out.
-4. To use the entry in one app only, choose **All apps** under **App**, then the app.
-5. In **Text-to-speech engine**, choose **All engines**, or the engine the entry is for.
+4. To use the entry in one app only, choose **App: All apps**, then the app.
+5. In **Text-to-speech engine: All engines**, choose **All engines**, or the engine the entry is for.
 6. Choose **Whole words only**, on by default, to match only whole words, and **Regular expression** to match a regular expression. See [](#speech-regular-expressions).
 7. Choose **OK**.
 
 The screen lists **All apps**, then each app that has entries, by name, with the number of entries. Choose one to open its entries. **Add a replacement** on that screen adds an entry for that app, or for **All apps**.
+
+**All apps** and each app have the accessibility actions **Delete**, which deletes their entries after asking, and **Export to file**, which saves only their entries. **All apps** also has **Import from file**. After **Delete** on an app, focus moves to the next app, or to the one before when it was the last.
 
 Choose an entry for **Edit**, **Choose an app** and **Remove**. **Choose an app** limits the entry to one app, or **All apps**. An entry for one app applies while a window of that app is the last window shown. Entries apply in the order they were added, whichever app they are for.
 

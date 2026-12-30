@@ -553,6 +553,13 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> entry</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> entries</item>
     </plurals>
+    <!-- Question before Delete, an action of All apps or of an app on the speech, braille or symbol dictionary screen, deletes its entries. %1$d is the number of entries, %2$s All apps or the name of the app. [CHAR LIMIT=NONE] -->
+    <plurals name="speech_dictionary_delete_entries" tools:ignore="MissingTranslation">
+        <item quantity="one">Delete <xliff:g id="count" example="1">%1$d</xliff:g> entry of <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+        <item quantity="other">Delete all <xliff:g id="count" example="12">%1$d</xliff:g> entries of <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+    </plurals>
+    <!-- A control in a dialog that shows its name and its value as one item, such as "App: WhatsApp" or "Text-to-speech engine: Speech Services by Google" in the dialog of a speech dictionary entry. %1$s is the name, %2$s the value. [CHAR LIMIT=NONE] -->
+    <string name="dialog_label_value" tools:ignore="MissingTranslation"><xliff:g id="name" example="App">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
     <!-- A speech dictionary entry that leaves a text out of speech. [CHAR LIMIT=NONE] -->
     <!-- Setting: text that a braille display shows differently, such as a symbol as a word. -->
     <string name="title_pref_braille_dictionary">Braille dictionary</string>

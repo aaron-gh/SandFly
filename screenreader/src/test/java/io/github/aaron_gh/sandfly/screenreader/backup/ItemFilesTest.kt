@@ -261,6 +261,48 @@ class ItemFilesTest {
   }
 
   @Test
+  fun theDictionaryOfOneAppExportsAlone() {
+    SpeechDictionary.write(
+      prefs,
+      SpeechDictionary.fromJson(
+        """[{"find":"ok","replace":"okay"},{"find":"ok","replace":"fine","app":"org.telegram.messenger","appName":"Telegram"},
+            {"find":"مرحبا","replace":"أهلاً"}]"""
+      ),
+    )
+    fun exported(app: String) =
+      JSONObject(ItemFiles.exportDictionary(context, ItemFiles.Kind.SPEECH_DICTIONARY, app)).getJSONArray("speechDictionary")
+
+    val telegram = exported("org.telegram.messenger")
+    assertEquals(1, telegram.length())
+    assertEquals("fine", telegram.getJSONObject(0).getString("replace"))
+    val allApps = exported("")
+    assertEquals(2, allApps.length())
+    assertEquals("أهلاً", allApps.getJSONObject(1).getString("replace"))
+  }
+
+  @Test
+  fun dictionaryEntriesWithAnotherReplacementAreConflictsAndCanBeKept() {
+    SpeechDictionary.write(
+      prefs,
+      SpeechDictionary.fromJson("""[{"find":"btw","replace":"by the way"},{"find":"afk","replace":"away"}]"""),
+    )
+    val file =
+      """{"speechDictionary":[{"find":"btw","replace":"BTW"},{"find":"afk","replace":"away"},
+          {"find":"brb","replace":"be right back"}],
+         "brailleDictionary":[{"find":"btw","replace":"b"}]}"""
+
+    // The same entry again isn't a conflict, and the braille dictionary has no btw yet.
+    assertEquals(1, ItemFiles.dictionaryConflicts(context, file))
+    val result = ItemFiles.import(context, file, keepDictionaryEntries = true) as ItemFiles.Result.Imported
+    assertEquals(1, result.counts[ItemFiles.Kind.SPEECH_DICTIONARY])
+    assertEquals(
+      listOf("by the way", "away", "be right back"),
+      SpeechDictionary.read(prefs).map { it.replacement.replace },
+    )
+    assertEquals(0, ItemFiles.dictionaryConflicts(context, "not json"))
+  }
+
+  @Test
   fun brailleCharactersReplaceTheSameTextInTheSameTableAndExport() {
     val braillePrefs = CustomBrailleCharacters.prefs(context)
     CustomBrailleCharacters.write(
