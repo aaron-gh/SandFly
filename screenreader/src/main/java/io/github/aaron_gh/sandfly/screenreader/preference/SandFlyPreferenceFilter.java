@@ -209,6 +209,8 @@ public class SandFlyPreferenceFilter {
     SWIPES_BEFORE_LIFT(
         R.string.pref_swipes_before_lift_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | SHOW_IF_SERVICE_GESTURE_DETECTION),
+    // TVs have no swipes on a screen.
+    MIRROR_GESTURES_RTL(R.string.pref_mirror_gestures_rtl_key, HIDDEN_ON_TV),
     SWIPE_HOLD_ON_LIFT(
         R.string.pref_swipe_hold_on_lift_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | SHOW_IF_SERVICE_GESTURE_DETECTION),

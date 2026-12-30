@@ -228,6 +228,7 @@ On phones whose fingerprint sensor reports swipes, the **Fingerprint gestures** 
 - The timing settings: see [](#gestures-timing).
 - **Recognize swipes before lifting**: see [](#gestures-swipes-before-lift).
 - **Use Android navigation gestures**: see [](#gestures-android-navigation).
+- **Mirror gestures in right-to-left languages**: see [](#gestures-mirror-rtl).
 - **Gestures in apps**, **Gestures on items**, **Gesture profiles**, **Gesture order**, **Quick Tasks** and **App shortcuts**: see [](#gestures-in-apps), [](#gestures-on-items), [](#gestures-profiles), [](#gestures-order), [](#gestures-quick-tasks) and [](#gestures-app-shortcuts).
 - The gesture categories: **1 finger**, **1 finger back-and-forth**, **1 finger angle**, **Edges**, **Corners**, **2 fingers**, **2 finger angle**, **3 fingers**, **4 fingers**, **Tap, then swipe** (with **2 fingers**, **3 fingers**, **4 fingers** and **2-finger tap, 1-finger swipe** inside it), **Hold, then gesture** and a **Hold in …, then gesture** category for each half and quarter of the screen (each with **1 finger**, **2 fingers**, **3 fingers**, **Edges** and **Corners** inside it), **Fingerprint gestures**, **Back tap**, **Shake**, **Three-part swipes**, **Two-stroke swipes**, **Two-stroke swipes ending with back-and-forth or angle** and a **Two-stroke swipes starting with** category for each back-and-forth and angle swipe.
 
@@ -313,6 +314,10 @@ Each gesture profile can turn this setting on or off for itself; see [](#gesture
 With **Use Android navigation gestures** on, touches that start in Android's gesture navigation areas at the bottom, left and right edges of the screen go to Android without touch exploration. Android's navigation gestures then work in every app, SandFly included: swipe up from the bottom for **Home**, swipe up from the bottom and hold for **Recent apps**, and swipe in from the left or right edge for **Back**. A tap in these areas can activate what is under the finger without focusing it first. Android sets the size of the areas.
 
 The setting turns off and hides the **Edges** and **Corners** categories, and the edge and corner groups of the gesture trainer. It applies whatever navigation mode Android uses; with three-button navigation, taps on the navigation bar go to Android without touch exploration. It's off by default. Needs Android 11 or later. Not on watches or TVs.
+
+#### Mirror gestures in right-to-left languages {#gestures-mirror-rtl}
+
+With a right-to-left language, such as Hebrew or Arabic, SandFly mirrors gestures as the screen is mirrored: swipe left runs the command of **Swipe right** on the **Gestures** screen, swipe right runs that of **Swipe left**, and the same applies to swipe left then right, swipe right then left, and the swipe and hold of each. Swipe left then increases a value and scrolls forward; see [](#reading-controls). Turn off **Gestures** > **Mirror gestures in right-to-left languages** to have each gesture run its own command, as with left-to-right languages. It's on by default and changes nothing with left-to-right languages. Not on TVs.
 
 ### Change what a gesture does {#gestures-change}
 

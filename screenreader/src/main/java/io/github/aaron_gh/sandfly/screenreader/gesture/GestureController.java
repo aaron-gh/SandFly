@@ -2505,8 +2505,7 @@ public class GestureController {
     if (performingGestureId == NO_GESTURE) {
       return null;
     }
-    return SwipeValueDirection.increases(
-        performingGestureId, WindowUtils.isScreenLayoutRTL(service));
+    return SwipeValueDirection.increases(performingGestureId, GestureMirroring.isOn(service));
   }
 
   public void setCaptureGestureIdToAnnouncements(

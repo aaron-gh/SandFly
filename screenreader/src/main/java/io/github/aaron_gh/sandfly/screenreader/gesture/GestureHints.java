@@ -23,7 +23,6 @@ import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.utils.FeatureSupport;
-import io.github.aaron_gh.sandfly.utils.WindowUtils;
 import java.util.Locale;
 
 /**
@@ -41,13 +40,14 @@ public final class GestureHints {
    */
   public static boolean isAssigned(
       Context context, GestureShortcutMapping mapping, int gestureId, String action) {
-    int laidOut = asLaidOut(gestureId, WindowUtils.isScreenLayoutRTL(context));
+    int laidOut = asLaidOut(gestureId, GestureMirroring.isOn(context));
     return TextUtils.equals(mapping.getActionKeyFromGestureId(laidOut), action);
   }
 
   /**
    * Returns the gesture that does what {@code gestureId} does in a left-to-right layout. In a
-   * right-to-left layout, the left and right swipes swap settings, and the texts swap them too.
+   * right-to-left layout with Mirror gestures in right-to-left languages on, {@code isRtl}, the left
+   * and right swipes swap settings, and the texts swap them too.
    */
   public static int asLaidOut(int gestureId, boolean isRtl) {
     if (!isRtl) {

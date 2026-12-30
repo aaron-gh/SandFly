@@ -524,6 +524,7 @@
     <string name="pref_swipe_hold_on_lift_key" translatable="false">pref_swipe_hold_on_lift</string>
     <string name="pref_held_touch_explores_key" translatable="false">pref_held_touch_explores</string>
     <string name="pref_android_gesture_navigation_key" translatable="false">pref_android_gesture_navigation</string>
+    <string name="pref_mirror_gestures_rtl_key" translatable="false">pref_mirror_gestures_rtl</string>
     <string name="pref_two_stroke_swipe_time_key" translatable="false">pref_two_stroke_swipe_time</string>
     <string name="pref_typing_focus_time_out_key" translatable="false">pref_typing_focus_time_out_key</string>
     <string name="pref_typing_focus_time_out_first_update_key" translatable="false">pref_typing_focus_time_out_first_update_key</string>
@@ -5408,6 +5409,7 @@
     <bool name="pref_swipe_hold_on_lift_default">false</bool>
     <bool name="pref_held_touch_explores_default">true</bool>
     <bool name="pref_android_gesture_navigation_default">false</bool>
+    <bool name="pref_mirror_gestures_rtl_default">true</bool>
     <bool name="pref_echo_recognized_text_default">false</bool>
     <bool name="pref_reduce_window_delay_default">true</bool>
     <bool name="pref_raise_brightness_while_off_default">true</bool>

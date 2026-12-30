@@ -259,6 +259,10 @@ The first time SandFly starts, the **Choose gestures** dialog offers **SandFly g
 
 In TalkBack, two-finger swipes go to the app, which scrolls with them. With **Gestures** > **Handle two-finger swipes in SandFly** on, two-finger swipes run the commands assigned to them, by default **Scroll up**, **Scroll down**, **Scroll left** and **Scroll right**, and the **2 finger angle** gestures are available. TalkBack's Scroll up and Scroll down can change a slider that doesn't have focus when no list on the screen scrolls; SandFly changes sliders, number pickers, date pickers and time pickers only when these have focus. Where nothing on the screen scrolls sideways, **Scroll left** and **Scroll right** send a one-finger swipe to the pager around the focused item, such as the folder tabs in Solid Explorer. On the pages of the home screen, such as in Nova Launcher and crDroid Home, **Scroll left** and **Scroll right** send a one-finger fling to the home app instead of the page action, which these launchers animate for about 650 ms. In a PDF view of the Android PDF viewer library, which offers no scroll actions, such as in Google Drive, the scroll commands send a one-finger swipe over the view, where TalkBack's do nothing. Choosing a gesture layout turns the setting on for **VoiceOver gestures** and **BlackBerry gestures** and off for **SandFly gestures**. It needs Android 11 or later.
 
+### Gestures in right-to-left languages
+
+TalkBack always swaps the commands of swipe left and swipe right, and of the other left and right swipes, with a right-to-left language such as Hebrew or Arabic. In SandFly, **Gestures** > **Mirror gestures in right-to-left languages**, on by default, does this; with it off, each gesture runs its own command, as with left-to-right languages.
+
 ### Rotor
 
 Turn two fingers on the screen like a dial to choose a reading control: clockwise for the next one, and counterclockwise for the previous one. Then swipe up or down to change it.
@@ -546,7 +550,7 @@ When focus moves onto an item with actions, a slider, a table or a spelling mist
 
 ### Scroll reading control direction
 
-In TalkBack, with the **Scroll** reading control, **Move reading control up or backward** scrolls forward and **Move reading control down or forward** scrolls back, whichever gesture runs them. In SandFly, a straight swipe sets the direction, whichever of the two commands it runs: a swipe up or right scrolls forward, a swipe down or left scrolls back. With a right-to-left language, a swipe left scrolls forward. Keyboard shortcuts, braille display commands and other gestures keep the TalkBack direction.
+In TalkBack, with the **Scroll** reading control, **Move reading control up or backward** scrolls forward and **Move reading control down or forward** scrolls back, whichever gesture runs them. In SandFly, a straight swipe sets the direction, whichever of the two commands it runs: a swipe up or right scrolls forward, a swipe down or left scrolls back. With a right-to-left language, a swipe left scrolls forward, unless **Gestures** > **Mirror gestures in right-to-left languages** is off. Keyboard shortcuts, braille display commands and other gestures keep the TalkBack direction.
 
 ### Double tap with the actions reading control on Android 11
 
