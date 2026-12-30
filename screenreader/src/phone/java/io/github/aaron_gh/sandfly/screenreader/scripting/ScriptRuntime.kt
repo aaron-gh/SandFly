@@ -693,8 +693,8 @@ class ScriptRuntime(
     }
     on("ui.dialog", DIALOGS) { args ->
       val items = args.optJSONArray("items")
-      apiCheck(items.items().size in 1..MAX_DIALOG_ITEMS) {
-        "A dialog has 1 to $MAX_DIALOG_ITEMS items"
+      apiCheck(items.items().isNotEmpty() && ScriptForm.count(items) <= MAX_DIALOG_ITEMS) {
+        "A dialog has 1 to $MAX_DIALOG_ITEMS items, counting each row and the items in it"
       }
       ScriptForm.check(items)
       val emit = { event: JSONObject ->
