@@ -2430,6 +2430,10 @@
       Description: The user can check or not check this. [CHAR LIMIT=35]
      -->
     <string name="title_pref_use_audio_focus">Audio ducking</string>
+    <!-- Title of the setting that chooses how far other audio is lowered while SandFly speaks: System default, Android's own ducking, or a percentage of the media volume that is kept, such as "Media volume 20%". [CHAR LIMIT=NONE] -->
+    <string name="title_pref_audio_ducking_level" tools:ignore="MissingTranslation">Audio ducking level</string>
+    <!-- Choice of the Audio ducking level setting: while SandFly speaks, the media volume is lowered to this percentage of what it was, such as "Media volume 20%". [CHAR LIMIT=NONE] -->
+    <string name="value_audio_ducking_level_media_volume" tools:ignore="MissingTranslation">Media volume <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
     <!--
       Source: Preference for changing the volume of sound feedback.
       Description: Contains a list of volume settings. [CHAR LIMIT=25]

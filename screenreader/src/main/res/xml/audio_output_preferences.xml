@@ -44,6 +44,13 @@
       android:title="@string/title_pref_use_audio_focus"
       android:summary="@string/summary_audio_ducking" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+      android:defaultValue="@string/pref_audio_ducking_level_default"
+      android:dependency="@string/pref_use_audio_focus_key"
+      android:entryValues="@array/pref_audio_ducking_level_values"
+      android:key="@string/pref_audio_ducking_level_key"
+      android:summary="%s"
+      android:title="@string/title_pref_audio_ducking_level" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
       android:defaultValue="0"
       android:entries="@array/pref_bluetooth_keep_awake_entries"
       android:entryValues="@array/pref_bluetooth_keep_awake_values"
