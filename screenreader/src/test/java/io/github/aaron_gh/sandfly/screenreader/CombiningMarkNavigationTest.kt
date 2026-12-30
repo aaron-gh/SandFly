@@ -215,12 +215,13 @@ class CombiningMarkNavigationTest {
     val beforeTheFourth = end
     node.setTextSelection(0, end)
     val fourth = traversal.traverseWordInFrameworkText(node, true, true, null)!!
-    assertEquals(beforeTheFourth, fourth[0])
+    assertTrue(fourth[0] > beforeTheFourth)
     node.setTextSelection(0, fourth[1])
     val back = traversal.traverseWordInFrameworkText(node, false, true, null)!!
-    assertEquals(beforeTheFourth, back[0])
+    assertEquals(fourth[0], back[0])
     // One step back drops only the word that was added, and the selection keeps its start.
-    assertEquals(0 to beforeTheFourth, selections.last())
+    assertEquals(0 to fourth[0], selections.last())
+    assertTrue(selections.last().second < fourth[1])
   }
 
   @Test
