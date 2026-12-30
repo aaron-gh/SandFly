@@ -541,6 +541,8 @@ To undo an expansion, press Backspace straight after it. The abbreviation comes 
 
 With **Speak suggestion** on, the keyboard says the text of an abbreviation while you type it. **Auto-correct** leaves abbreviations as typed. Abbreviations aren't used in password, email address, web address and number fields, nor in fields marked for no suggestions.
 
+With **Braille** > **Braille keyboard** > **Expand abbreviations** on, the on-screen braille keyboard expands your abbreviations too, without the UEB contractions. See [](#braille-keyboard-abbreviations).
+
 #### Search emoji and choose symbols {#keyboards-emoji}
 
 **Search emoji** and **Choose a symbol** open a list in the text field being edited:

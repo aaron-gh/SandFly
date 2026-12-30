@@ -123,6 +123,8 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
         "io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity";
     private static final String CUSTOM_CHARACTERS_FRAGMENT =
         "io.github.aaron_gh.sandfly.screenreader.braille.CustomBrailleCharactersFragment";
+    private static final String ABBREVIATIONS_FRAGMENT =
+        "io.github.aaron_gh.sandfly.screenreader.keyboard.AbbreviationsFragment";
     /** The widths offered for each ignored edge of the keyboard, in millimeters; 0 is off. */
     private static final int[] IGNORED_EDGE_CHOICES_MM = {0, 2, 4, 6, 8, 10, 15, 20, 30};
     private Preference brailleGradePreference;
@@ -386,6 +388,26 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
                   getContext(), ((SwitchPreferenceCompat) preference).isChecked());
               return true;
             });
+      }
+
+      {
+        SwitchPreferenceCompat expandAbbreviationsPref =
+            findPreference(getString(R.string.pref_brailleime_expand_abbreviations));
+        expandAbbreviationsPref.setChecked(
+            BrailleUserPreferences.readExpandAbbreviations(getContext()));
+        expandAbbreviationsPref.setOnPreferenceClickListener(
+            preference -> {
+              BrailleUserPreferences.writeExpandAbbreviations(
+                  getContext(), ((SwitchPreferenceCompat) preference).isChecked());
+              return true;
+            });
+        // The Abbreviations list of the SandFly keyboard, a screen of SandFly's settings.
+        Preference abbreviationsPref =
+            findPreference(getString(R.string.pref_brailleime_abbreviations));
+        abbreviationsPref.setIntent(
+            new Intent()
+                .setClassName(getContext(), SANDFLY_SETTINGS_ACTIVITY)
+                .putExtra(PreferencesActivity.FRAGMENT_NAME, ABBREVIATIONS_FRAGMENT));
       }
 
       {

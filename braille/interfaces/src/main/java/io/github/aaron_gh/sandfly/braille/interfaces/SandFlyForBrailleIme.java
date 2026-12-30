@@ -188,4 +188,27 @@ public interface SandFlyForBrailleIme {
   default boolean typeWordSuggestion(InputConnection connection, String word) {
     return false;
   }
+
+  /**
+   * Where the text before the cursor of {@code connection} ends with an abbreviation of the
+   * Abbreviations list and {@code ending}, the space or new line just typed, puts the text of the
+   * abbreviation in its place, followed by {@code ending}, an edit that the screen reader doesn't
+   * speak. Not in the fields of {@code editorInfo} that take no word suggestions. Returns the text
+   * put in place of the abbreviation, to be spoken, or null where nothing was expanded.
+   */
+  @Nullable
+  default String expandAbbreviation(
+      InputConnection connection, EditorInfo editorInfo, char ending) {
+    return null;
+  }
+
+  /**
+   * Puts back the abbreviation last expanded by {@link #expandAbbreviation}, with the character
+   * that expanded it, where the cursor of {@code connection} is still at the end of its expansion.
+   * Returns what to speak, such as "td, expansion undone", or null where nothing was put back.
+   */
+  @Nullable
+  default String undoAbbreviationExpansion(InputConnection connection) {
+    return null;
+  }
 }

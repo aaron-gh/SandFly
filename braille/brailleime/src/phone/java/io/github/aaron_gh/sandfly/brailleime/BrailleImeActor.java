@@ -77,6 +77,12 @@ public class BrailleImeActor {
 
   @Nullable private String wordSuggestionsKey;
 
+  /**
+   * Whether the last action expanded an abbreviation, which a delete right after it puts back. Any
+   * other typing or action forgets it.
+   */
+  private boolean abbreviationExpandedLast;
+
   /** Callback for actions which request InputMethodService. */
   public interface Callback {
     void hideBrailleKeyboard();
@@ -146,6 +152,7 @@ public class BrailleImeActor {
    */
   @Nullable
   public String performTyping(BrailleCharacter brailleChar, Runnable feedback) {
+    abbreviationExpandedLast = false;
     if (!callback.isConnectionValid()) {
       return null;
     }
@@ -158,6 +165,20 @@ public class BrailleImeActor {
   }
 
   public boolean performAction(BrailleImeAction action) {
+    return performAction(action, /* fromKeyboard= */ false);
+  }
+
+  /**
+   * Performs {@code action} of a gesture on the on-screen keyboard, where a space or new line also
+   * expands the abbreviation before it, with Expand abbreviations on.
+   */
+  public boolean performKeyboardAction(BrailleImeAction action) {
+    return performAction(action, /* fromKeyboard= */ true);
+  }
+
+  private boolean performAction(BrailleImeAction action, boolean fromKeyboard) {
+    boolean expandedLast = abbreviationExpandedLast;
+    abbreviationExpandedLast = false;
     if (action == null || !callback.isConnectionValid()) {
       return false;
     }
@@ -203,6 +224,9 @@ public class BrailleImeActor {
           }
         } else {
           callback.getEditBuffer().appendSpace(imeConnection);
+          if (fromKeyboard) {
+            expandAbbreviation(imeConnection, ' ');
+          }
         }
       }
       case ADD_NEWLINE -> {
@@ -213,6 +237,9 @@ public class BrailleImeActor {
           }
         } else {
           callback.getEditBuffer().appendNewline(imeConnection);
+          if (fromKeyboard) {
+            expandAbbreviation(imeConnection, '\n');
+          }
         }
       }
       case DELETE_CHARACTER_OR_PREVIOUS_ITEM -> {
@@ -225,7 +252,7 @@ public class BrailleImeActor {
                             ? R.string.no_grammar_suggestion_available_announcement
                             : R.string.no_spelling_suggestion_available_announcement));
           }
-        } else {
+        } else if (!(expandedLast && undoAbbreviationExpansion(imeConnection))) {
           callback.getEditBuffer().deleteCharacterBackward(imeConnection);
         }
       }
@@ -330,6 +357,42 @@ public class BrailleImeActor {
   public void resetFieldSuggestion() {
     fieldSuggestionCursor.reset();
     forgetWordSuggestions();
+    abbreviationExpandedLast = false;
+  }
+
+  /**
+   * With Expand abbreviations on, puts the text of the abbreviation before {@code ending}, the
+   * space or new line just typed, in its place, and says it.
+   */
+  private void expandAbbreviation(ImeConnection imeConnection, char ending) {
+    if (!BrailleUserPreferences.readExpandAbbreviations(context)
+        || !callback.isConnectionValid()) {
+      return;
+    }
+    String text =
+        sandFlyForBrailleIme.expandAbbreviation(
+            imeConnection.inputConnection, imeConnection.editorInfo, ending);
+    if (text != null) {
+      abbreviationExpandedLast = true;
+      BrailleCommonSandFlySpeaker.getInstance().speak(text, AnnounceType.INTERRUPT);
+    }
+  }
+
+  /**
+   * Puts back the abbreviation expanded by the last action, and says so. Returns false where it
+   * can't, and the delete goes on as usual.
+   */
+  private boolean undoAbbreviationExpansion(ImeConnection imeConnection) {
+    EditBuffer editBuffer = callback.getEditBuffer();
+    if (editBuffer != null && editBuffer.hasHoldings(imeConnection)) {
+      return false;
+    }
+    String said = sandFlyForBrailleIme.undoAbbreviationExpansion(imeConnection.inputConnection);
+    if (said == null) {
+      return false;
+    }
+    BrailleCommonSandFlySpeaker.getInstance().speak(said, AnnounceType.INTERRUPT);
+    return true;
   }
 
   /**

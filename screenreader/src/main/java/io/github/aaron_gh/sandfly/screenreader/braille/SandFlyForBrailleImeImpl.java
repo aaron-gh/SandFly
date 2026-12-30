@@ -485,6 +485,21 @@ public class SandFlyForBrailleImeImpl implements SandFlyForBrailleIme {
     return source != null && source.type(connection, word);
   }
 
+  @Override
+  public @Nullable String expandAbbreviation(
+      InputConnection connection, EditorInfo editorInfo, char ending) {
+    BrailleWordSource source = BrailleWordSource.getInstance();
+    return source == null
+        ? null
+        : source.expandAbbreviation(service, connection, editorInfo, ending);
+  }
+
+  @Override
+  public @Nullable String undoAbbreviationExpansion(InputConnection connection) {
+    BrailleWordSource source = BrailleWordSource.getInstance();
+    return source == null ? null : source.undoAbbreviationExpansion(service, connection);
+  }
+
   /**
    * Looks for autocomplete suggestions after windows or the text change, while the braille keyboard
    * is shown.

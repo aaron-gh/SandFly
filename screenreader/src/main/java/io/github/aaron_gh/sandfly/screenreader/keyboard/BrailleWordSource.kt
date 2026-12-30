@@ -21,8 +21,9 @@ import android.view.inputmethod.InputConnection
 import java.util.Locale
 
 /**
- * Word suggestions of the SandFly keyboard's word lists for the on-screen braille keyboard. The
- * phone app sets [instance]; without word lists, as on watches, it is null. Main thread.
+ * Word suggestions of the SandFly keyboard's word lists, and its abbreviations, for the on-screen
+ * braille keyboard. The phone app sets [instance]; without word lists, as on watches, it is null.
+ * Main thread.
  */
 interface BrailleWordSource {
   /**
@@ -51,6 +52,25 @@ interface BrailleWordSource {
    * neither.
    */
   fun type(connection: InputConnection, word: String): Boolean
+
+  /**
+   * Puts the text of the abbreviation that the text before the cursor of [connection] ends with,
+   * before [ending], the space or new line just typed, in its place, followed by [ending]. Not in
+   * fields of [info] that take no suggestions. Returns the text put in place of the abbreviation, or
+   * null where there is none.
+   */
+  fun expandAbbreviation(
+    context: Context,
+    connection: InputConnection,
+    info: EditorInfo,
+    ending: Char,
+  ): String?
+
+  /**
+   * Puts back the abbreviation last expanded where the cursor of [connection] is still at the end
+   * of its expansion. Returns what to say, or null where nothing was put back.
+   */
+  fun undoAbbreviationExpansion(context: Context, connection: InputConnection): String?
 
   companion object {
     @JvmStatic @Volatile var instance: BrailleWordSource? = null
