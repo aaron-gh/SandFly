@@ -178,6 +178,60 @@ class BrowseBuffersTest {
   }
 
   @Test
+  fun runsOnLinesOfTheirOwnAreItemsOfTheirOwn() {
+    // The lines of an email and a contact's name and status, in blocks of their own with no space
+    // between their texts.
+    val email =
+      block(
+        "genericContainer",
+        text("Thank you ", bounds = Rect(0, 300, 600, 340)),
+        text("very much", "strong", Rect(600, 300, 1000, 340)),
+        text("The problem is solved", bounds = Rect(0, 340, 1000, 380)),
+        linkTo("Reply", "https://example.com/reply"),
+      )
+    assertEquals(
+      listOf("Thank you very much", "The problem is solved", "Reply"),
+      pageOf(email).items.map { it.text },
+    )
+    val contact =
+      block(
+        "paragraph",
+        text("John Doe", bounds = Rect(0, 300, 500, 340)),
+        text("Available", bounds = Rect(0, 340, 500, 380)),
+      )
+    assertEquals(listOf("John Doe", "Available"), pageOf(contact).items.map { it.text })
+  }
+
+  @Test
+  fun runsOfOneLineAndTextThatWrapsStayOneItem() {
+    val sameLine =
+      block("paragraph", text("foo", bounds = Rect(0, 300, 100, 340)), text("bar", "strong", Rect(100, 300, 200, 340)))
+    assertEquals(listOf("foobar"), pageOf(sameLine).items.map { it.text })
+    // Bold words that wrap onto the next line, after a space.
+    val wrapped =
+      block(
+        "paragraph",
+        text("A long line of ", bounds = Rect(0, 300, 1000, 340)),
+        text("bold", "strong", Rect(0, 340, 100, 380)),
+        text(" text", bounds = Rect(100, 340, 300, 380)),
+      )
+    assertEquals(listOf("A long line of bold text"), pageOf(wrapped).items.map { it.text })
+    // Chinese wraps anywhere, with no space.
+    val chinese =
+      block("paragraph", text("中文文本", bounds = Rect(0, 300, 1000, 340)), text("粗体", "strong", Rect(0, 340, 100, 380)))
+    assertEquals(listOf("中文文本粗体"), pageOf(chinese).items.map { it.text })
+  }
+
+  @Test
+  fun aHeadingWithRunsOnLinesOfTheirOwnIsOneItemWithASpaceBetweenThem() {
+    val heading =
+      block("heading", text("Title", bounds = Rect(0, 300, 500, 340)), text("Subtitle", bounds = Rect(0, 340, 500, 380)))
+    val page = pageOf(heading)
+    assertEquals(listOf(wrap(heading)), page.items.map { it.node })
+    assertEquals("Title Subtitle", page.items[0].text)
+  }
+
+  @Test
   fun aBlockWithAHeadingIsNotOneLine() {
     val heading = text("Post 1", "heading")
     val body = text("Body", "paragraph")
