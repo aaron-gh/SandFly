@@ -23,6 +23,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.annotation.VisibleForTesting;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureHints;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureMirroring;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyCombo;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager;
@@ -30,7 +31,6 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.Keymap;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.NewKeyComboModel;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyKey;
-import io.github.aaron_gh.sandfly.utils.WindowUtils;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.collect.ImmutableSet;
 import java.util.HashMap;
@@ -153,7 +153,7 @@ public final class TutorialShortcuts {
     if (gestureIdToAction.isEmpty()) {
       return true;
     }
-    int laidOut = GestureHints.asLaidOut(gestureId, WindowUtils.isScreenLayoutRTL(context));
+    int laidOut = GestureHints.asLaidOut(gestureId, GestureMirroring.isOn(context));
     return TextUtils.equals(gestureIdToAction.get(laidOut), context.getString(actionKey));
   }
 

@@ -6494,6 +6494,8 @@
     <string name="title_pref_android_gesture_navigation">Use Android navigation gestures</string>
     <!-- Summary of the switch that passes swipes from the screen edges to Android's gesture navigation: what it does and the gestures that it turns off. [CHAR_LIMIT=NONE] -->
     <string name="summary_pref_android_gesture_navigation">Passes swipes from the bottom, left and right edges to Android. Turns off edge and corner gestures.</string>
+    <!-- Title of the switch that, with a right-to-left language such as Hebrew or Arabic, swaps the commands of swipes left and right, and of the other gestures that go left and right, as the screen is mirrored. Off, swipe right runs the command of swipe right as in left-to-right languages. [CHAR_LIMIT=60] -->
+    <string name="title_pref_mirror_gestures_rtl" tools:ignore="MissingTranslation">Mirror gestures in right-to-left languages</string>
     <!-- Title of the setting for how long after a one-finger swipe a second swipe may start, for a gesture of two swipes with the finger lifted between them. [CHAR_LIMIT=60] -->
     <string name="title_pref_two_stroke_swipe_time">Time between two-stroke swipes</string>
     <!-- Value of the setting Time between two-stroke swipes that turns two-stroke swipes off. [CHAR_LIMIT=30] -->
