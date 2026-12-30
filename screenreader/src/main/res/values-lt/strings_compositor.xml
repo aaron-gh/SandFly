@@ -191,8 +191,6 @@
   <string name="template_partial_magnification_scale_changed">%1$d %% dalinis didinimas</string>
   <string name="magnification_off">Didinimas išjungtas</string>
   <string name="template_speech_rate_change">Kalbėjimo sparta: %1$d %%</string>
-  <string name="template_accessibility_volume_change_increase">Padidinkite pritaikomumo garsumą iki %1$d proc.</string>
-  <string name="template_accessibility_volume_change_decrease">Sumažinkite pritaikomumo garsumą iki %1$d proc.</string>
   <string name="template_touch_latency_reach_maximum">Maksimalus</string>
   <string name="template_touch_latency_reach_minimum">Minimalus</string>
   <string name="template_volume_change_maximum">Maksimalus</string>

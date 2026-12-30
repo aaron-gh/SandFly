@@ -179,8 +179,6 @@
   <string name="template_partial_magnification_scale_changed">Ampliación parcial do %1$d %%</string>
   <string name="magnification_off">Desactivouse a ampliación</string>
   <string name="template_speech_rate_change">Velocidade da fala dun %1$d %%</string>
-  <string name="template_accessibility_volume_change_increase">Aumenta o volume de accesibilidade ao %1$d por cento.</string>
-  <string name="template_accessibility_volume_change_decrease">Reduce o volume de accesibilidade ao %1$d por cento.</string>
   <string name="template_touch_latency_reach_maximum">Máximo</string>
   <string name="template_touch_latency_reach_minimum">Mínimo</string>
   <string name="template_volume_change_maximum">Máximo</string>

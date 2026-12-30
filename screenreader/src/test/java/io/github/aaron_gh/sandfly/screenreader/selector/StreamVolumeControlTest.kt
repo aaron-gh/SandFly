@@ -80,6 +80,22 @@ class StreamVolumeControlTest {
   }
 
   @Test
+  fun announcements_sayTheValueFirst() {
+    assertEquals(
+      "50 percent, Alarm volume",
+      StreamVolumeControl.change(context, AudioManager.STREAM_ALARM, /* lower= */ false),
+    )
+    assertEquals(
+      "60 percent, accessibility volume increased",
+      context.getString(R.string.template_accessibility_volume_change_increase, 60),
+    )
+    assertEquals(
+      "50 percent, accessibility volume decreased",
+      context.getString(R.string.template_accessibility_volume_change_decrease, 50),
+    )
+  }
+
+  @Test
   fun percentText_isTheVolumeAsAPercentageOfItsRange() {
     assertEquals(
       context.getString(R.string.tb_template_percent, "40"),

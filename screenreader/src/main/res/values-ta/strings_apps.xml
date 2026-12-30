@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="template_stream_volume_set">%1$s ஒலியளவு %2$d சதவீதத்திற்கு அமைக்கப்பட்டது.</string>
   <string name="template_stream_muted_set">%1$s ஒலியடக்கப்பட்டது.</string>
   <string name="hint_a11y_volume_control">அணுகல்தன்மை ஒலியளவை மாற்ற, 1 விரலால் திரையை அழுத்திப் பிடித்து, ஒலியளவை அதிகரிக்கும்/குறைக்கும் பட்டனை அழுத்துங்கள்.</string>
   <string name="value_stream_voice_call">ஃபோன் அழைப்பு</string>

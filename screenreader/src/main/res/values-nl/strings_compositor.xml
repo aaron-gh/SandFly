@@ -179,8 +179,6 @@
   <string name="template_partial_magnification_scale_changed">Gedeeltelijke vergroting %1$d%%</string>
   <string name="magnification_off">Vergroting uit</string>
   <string name="template_speech_rate_change">Spreeksnelheid %1$d%%</string>
-  <string name="template_accessibility_volume_change_increase">Verhoog het toegankelijkheidsvolume naar %1$d procent.</string>
-  <string name="template_accessibility_volume_change_decrease">Verlaag het toegankelijkheidsvolume naar %1$d procent.</string>
   <string name="template_touch_latency_reach_maximum">Maximum</string>
   <string name="template_touch_latency_reach_minimum">Minimum</string>
   <string name="template_volume_change_maximum">Maximum</string>

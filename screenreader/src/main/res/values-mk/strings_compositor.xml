@@ -179,8 +179,6 @@
   <string name="template_partial_magnification_scale_changed">Делумно зголемување: %1$d%%</string>
   <string name="magnification_off">Зголемувањето е исклучено</string>
   <string name="template_speech_rate_change">Брзина на говорот %1$d%%</string>
-  <string name="template_accessibility_volume_change_increase">Зголемете ја јачината на звук на пристапноста на %1$d проценти.</string>
-  <string name="template_accessibility_volume_change_decrease">Намалете ја јачината на звук на пристапноста на %1$d проценти.</string>
   <string name="template_touch_latency_reach_maximum">Максимум</string>
   <string name="template_touch_latency_reach_minimum">Минимум</string>
   <string name="template_volume_change_maximum">Максимум</string>

@@ -191,8 +191,6 @@
   <string name="template_partial_magnification_scale_changed">Částečně zvětšení %1$d %%</string>
   <string name="magnification_off">Zvětšení je vypnuto</string>
   <string name="template_speech_rate_change">Rychlost řeči %1$d %%</string>
-  <string name="template_accessibility_volume_change_increase">Zvýšit hlasitost funkcí přístupnosti na %1$d procent.</string>
-  <string name="template_accessibility_volume_change_decrease">Snížit hlasitost funkcí přístupnosti na %1$d procent.</string>
   <string name="template_touch_latency_reach_maximum">Maximum</string>
   <string name="template_touch_latency_reach_minimum">Minimum</string>
   <string name="template_volume_change_maximum">Maximum</string>

@@ -185,8 +185,6 @@
   <string name="template_partial_magnification_scale_changed">Daļējs palielinājums: %1$d%%</string>
   <string name="magnification_off">Palielinājums ir izslēgts</string>
   <string name="template_speech_rate_change">Runas ātrums: %1$d%%</string>
-  <string name="template_accessibility_volume_change_increase">Palielināt pieejamības paziņojumu skaļumu procentos līdz šādam: %1$d.</string>
-  <string name="template_accessibility_volume_change_decrease">Samazināt pieejamības paziņojumu skaļumu procentos līdz šādam: %1$d.</string>
   <string name="template_touch_latency_reach_maximum">Maksimālā vērtība</string>
   <string name="template_touch_latency_reach_minimum">Minimālā vērtība</string>
   <string name="template_volume_change_maximum">Maksimālā vērtība</string>
