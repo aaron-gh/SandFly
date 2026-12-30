@@ -60,9 +60,10 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
   private var downloading: Model? = null
 
   private val listener: () -> Unit = { if (isAdded) refresh() }
-  private var customModelPref: Preference? = null
-  // Whether the user's model file is being copied in.
-  private var copyingCustom = false
+  // The rows of the user's own model files, by engine.
+  private val customModelPrefs = mutableMapOf<WhisperModels.Engine, Preference>()
+  // The engines whose model file of the user's is being copied in.
+  private val copyingCustom = mutableSetOf<WhisperModels.Engine>()
 
   public override fun getTitle(): CharSequence = getText(R.string.title_pref_dictation)
 
@@ -123,17 +124,12 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
       }.addPreference(row)
       modelPrefs[model] = row
     }
-    customModelPref =
-      AccessibilitySuitePreference(context).apply {
-        key = "pref_dictation_whisper_custom"
-        isPersistent = false
-        setTitle(R.string.title_pref_whisper_custom_model)
-        setOnPreferenceClickListener {
-          onCustomModelClicked()
-          true
-        }
-      }
-    category.addPreference(customModelPref!!)
+    category.addPreference(
+      customModelRow(context, WhisperModels.Engine.WHISPER, "pref_dictation_whisper_custom")
+    )
+    gigaamCategory.addPreference(
+      customModelRow(context, WhisperModels.Engine.GIGAAM, "pref_dictation_gigaam_custom")
+    )
     // Only phones whose GPU Whisper can use have a choice.
     if (WhisperEngines.gpuAvailable()) {
       whisperProcessorPref =
@@ -177,41 +173,60 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
     }
   }
 
-  /** Chooses a model file of the user's own, or offers to use, replace or delete it. */
-  private fun onCustomModelClicked() {
-    if (copyingCustom) return
-    val name = models.customName()
+  /** The row of the user's own model file of [engine]. */
+  private fun customModelRow(context: Context, engine: WhisperModels.Engine, rowKey: String): Preference =
+    AccessibilitySuitePreference(context)
+      .apply {
+        key = rowKey
+        isPersistent = false
+        setTitle(R.string.title_pref_whisper_custom_model)
+        setOnPreferenceClickListener {
+          onCustomModelClicked(engine)
+          true
+        }
+      }
+      .also { customModelPrefs[engine] = it }
+
+  /** Chooses a model file of the user's own for [engine], or offers to use, replace or delete it. */
+  private fun onCustomModelClicked(engine: WhisperModels.Engine) {
+    if (engine in copyingCustom) return
+    val name = models.customName(engine)
     if (name == null) {
-      chooseCustomModel()
+      chooseCustomModel(engine)
       return
     }
     val use = getString(R.string.dictation_whisper_use)
     val replace = getString(R.string.whisper_custom_model_replace)
     val delete = getString(R.string.manage_models_delete)
     val actions =
-      if (models.isCustomActive()) arrayOf(replace, delete) else arrayOf(use, replace, delete)
+      if (models.isCustomActive(engine)) arrayOf(replace, delete) else arrayOf(use, replace, delete)
     AlertDialog.Builder(requireContext())
       .setTitle(name)
       .setItems(actions) { _, which ->
         when (actions[which]) {
-          use -> models.useCustom()
-          replace -> chooseCustomModel()
-          else -> models.deleteCustom()
+          use -> models.useCustom(engine)
+          replace -> chooseCustomModel(engine)
+          else -> models.deleteCustom(engine)
         }
       }
       .setNegativeButton(R.string.on_device_ai_cancel, null)
       .show()
   }
 
-  private fun chooseCustomModel() {
+  private fun chooseCustomModel(engine: WhisperModels.Engine) {
     try {
-      pickCustomModel.launch(arrayOf("*/*"))
+      val picker = if (engine == WhisperModels.Engine.GIGAAM) pickCustomGigaam else pickCustomModel
+      picker.launch(arrayOf("*/*"))
     } catch (e: android.content.ActivityNotFoundException) {
       toast(getString(R.string.on_device_ai_error_storage))
     }
   }
 
-  private val pickCustomModel =
+  private val pickCustomModel = customModelPicker(WhisperModels.Engine.WHISPER)
+  private val pickCustomGigaam = customModelPicker(WhisperModels.Engine.GIGAAM)
+
+  /** Copies in the file the user picks as their own model file of [engine]. */
+  private fun customModelPicker(engine: WhisperModels.Engine) =
     registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
       if (uri == null || !isAdded) return@registerForActivityResult
       val context = requireContext()
@@ -229,17 +244,19 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
       } catch (e: RuntimeException) {
         // The name and size are only for the list and the space check.
       }
-      copyingCustom = true
+      copyingCustom += engine
       refresh()
-      models.importCustom(context, uri, name, size) { failure ->
-        copyingCustom = false
+      models.importCustom(context, uri, name, size, engine) { failure ->
+        copyingCustom -= engine
         if (!isAdded) return@importCustom
         refresh()
         failure?.let {
           toast(
             getString(
               when (it) {
-                WhisperModels.ImportFailure.NOT_A_MODEL -> R.string.whisper_custom_model_not_whisper
+                WhisperModels.ImportFailure.NOT_A_MODEL ->
+                  if (engine == WhisperModels.Engine.GIGAAM) R.string.gigaam_custom_model_not_gigaam
+                  else R.string.whisper_custom_model_not_whisper
                 WhisperModels.ImportFailure.LOW_SPACE -> R.string.on_device_ai_error_low_space
                 WhisperModels.ImportFailure.STORAGE -> R.string.on_device_ai_error_storage
               }
@@ -309,16 +326,20 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
           else -> size(model)
         }
     }
-    customModelPref?.summary =
-      when {
-        copyingCustom -> getString(R.string.whisper_custom_model_copying)
-        models.customName() == null -> getString(R.string.whisper_custom_model_choose)
-        models.isCustomActive() ->
-          "${models.customName()}, ${getString(R.string.ai_provider_in_use)}"
-        else ->
-          "${models.customName()}, " +
-            Formatter.formatShortFileSize(context, models.customFile().length())
-      }
+    for ((engine, row) in customModelPrefs) {
+      val name = models.customName(engine)
+      row.summary =
+        when {
+          engine in copyingCustom -> getString(R.string.whisper_custom_model_copying)
+          name == null ->
+            getString(
+              if (engine == WhisperModels.Engine.GIGAAM) R.string.gigaam_custom_model_choose
+              else R.string.whisper_custom_model_choose
+            )
+          models.isCustomActive(engine) -> "$name, ${getString(R.string.ai_provider_in_use)}"
+          else -> "$name, " + Formatter.formatShortFileSize(context, models.customFile(engine).length())
+        }
+    }
     aiServicePref.summary = aiServiceSummary(context)
     val languages = DictationSettings.languages(prefs)
     languagesPref.summary =
@@ -340,7 +361,7 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
       chosen == effective -> recognitionLabel(chosen)
       // Only Russian uses it, which may not be the phone's language.
       chosen == Recognition.GIGAAM ->
-        if (models.activeGigaam() != null) {
+        if (models.activeGigaamFile() != null) {
           recognitionLabel(chosen)
         } else {
           getString(R.string.dictation_gigaam_needs_model)

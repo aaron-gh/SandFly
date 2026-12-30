@@ -44,7 +44,7 @@ internal object GigaamNative {
 }
 
 /**
- * A GigaAM v3 speech recognition model for Russian, in the GGUF format of CrispASR, loaded from a
+ * A GigaAM v3 or v4 speech recognition model, in the GGUF format of CrispASR, loaded from a
  * file. Loading and [transcribe] block, so call them off the main thread; [cancel] can be called
  * from any thread.
  */

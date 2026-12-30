@@ -616,14 +616,14 @@ class AiDictation(
     val models = WhisperModels.get(service)
     val gigaam =
       if (used == Recognition.WHISPER || used == Recognition.PARAKEET) null
-      else DictationSettings.gigaamModel(service, locale)
+      else DictationSettings.gigaamFile(service, locale)
     val parakeet =
       if (used == Recognition.WHISPER || gigaam != null) null
       else DictationSettings.parakeetModel(service, locale)
     val keepMs = ModelRetention.keepLoadedMs(prefs)
     val engine =
       (if (gigaam != null) {
-        WhisperEngines.gigaamTranscriber(service, models.file(gigaam), keepMs)
+        WhisperEngines.gigaamTranscriber(service, gigaam, keepMs)
       } else if (parakeet != null) {
         WhisperEngines.parakeetTranscriber(service, models.parakeetFiles(parakeet), keepMs)
       } else {

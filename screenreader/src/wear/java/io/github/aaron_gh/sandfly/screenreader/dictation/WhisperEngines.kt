@@ -42,6 +42,8 @@ object WhisperEngines {
     keepLoadedMs: Long,
   ): SpeechTranscriber? = null
 
+  fun loadsGigaam(file: File): Boolean? = null
+
   fun releaseKept(file: File? = null) {}
 
   fun setServiceRunning(running: Boolean) {}
