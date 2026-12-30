@@ -133,19 +133,38 @@ class BrowseBuffersTest {
   fun charactersAndWordsMoveThroughTheTextOfItemAfterItem() {
     BrowseTextCursor.reset()
     val headingItem = wrap(heading)
-    assertEquals("e", BrowseTextCursor.move(buffer, headingItem, byCharacter = true, forward = true)!!.text)
+    assertEquals("D", BrowseTextCursor.move(buffer, headingItem, byCharacter = true, forward = true)!!.text)
     BrowseTextCursor.reset()
-    val first = BrowseTextCursor.move(buffer, headingItem, byCharacter = false, forward = true)!!
+    // The first move forward in an item reads its first word.
+    val own = BrowseTextCursor.move(buffer, headingItem, byCharacter = false, forward = true)!!
+    assertEquals("Developers", own.text)
+    assertEquals(null, own.item)
     // "Developers" is the heading's only word: the next is the paragraph's first.
+    val first = BrowseTextCursor.move(buffer, headingItem, byCharacter = false, forward = true)!!
     assertEquals("Share", first.text)
     assertEquals(wrap(paragraph), first.item)
     val second = BrowseTextCursor.move(buffer, wrap(paragraph), byCharacter = false, forward = true)!!
     assertEquals("code", second.text)
     assertEquals(null, second.item)
-    BrowseTextCursor.reset()
-    val back = BrowseTextCursor.move(buffer, wrap(paragraph), byCharacter = true, forward = false)!!
-    assertEquals("s", back.text)
+    // A move back reads the word just read again, as in a text field.
+    val again = BrowseTextCursor.move(buffer, wrap(paragraph), byCharacter = false, forward = false)!!
+    assertEquals("code", again.text)
+    assertEquals(null, again.item)
+    assertEquals("Share", BrowseTextCursor.move(buffer, wrap(paragraph), byCharacter = false, forward = false)!!.text)
+    val back = BrowseTextCursor.move(buffer, wrap(paragraph), byCharacter = false, forward = false)!!
+    assertEquals("Developers", back.text)
     assertEquals(wrap(heading), back.item)
+    BrowseTextCursor.reset()
+    // The first move back in an item reads its last character or word.
+    val last = BrowseTextCursor.move(buffer, wrap(paragraph), byCharacter = true, forward = false)!!
+    assertEquals(".", last.text)
+    assertEquals(null, last.item)
+    BrowseTextCursor.reset()
+    assertEquals("developers", BrowseTextCursor.move(buffer, wrap(paragraph), byCharacter = false, forward = false)!!.text)
+    BrowseTextCursor.reset()
+    val previous = BrowseTextCursor.move(buffer, headingItem, byCharacter = true, forward = false)!!
+    assertEquals("s", previous.text)
+    assertEquals(null, previous.item)
   }
 
   @Test

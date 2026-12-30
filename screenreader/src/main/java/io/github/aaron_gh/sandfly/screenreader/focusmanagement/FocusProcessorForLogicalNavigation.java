@@ -105,6 +105,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActio
 import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils;
 import io.github.aaron_gh.sandfly.screenreader.utils.SandFlyFeatureSupport;
 import io.github.aaron_gh.sandfly.screenreader.web.BrowseRoles;
+import io.github.aaron_gh.sandfly.screenreader.web.BrowseTextCursor;
 import io.github.aaron_gh.sandfly.screenreader.web.GeckoScroll;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
@@ -4739,6 +4740,8 @@ public class FocusProcessorForLogicalNavigation {
       return false;
     }
     BrowseBuffers.noteFocused(target, buffer, index);
+    // Moves by character and word start again at the start or end of the item moved to.
+    BrowseTextCursor.reset();
     browseItemGoneReads = 0;
     if (BrowseRoles.isGecko(target)) {
       ScrollEventInterpreter.onNavigation(target.getWindowId());
