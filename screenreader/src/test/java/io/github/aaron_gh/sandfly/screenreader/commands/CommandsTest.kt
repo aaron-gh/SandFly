@@ -94,6 +94,7 @@ class CommandsTest {
         R.string.shortcut_value_toggle_time_announcements,
         R.string.shortcut_value_speech_history,
         R.string.shortcut_value_character_count,
+        R.string.shortcut_value_character_count_of_focused_item,
         R.string.shortcut_value_read_text_field,
         R.string.shortcut_value_translate_text_field,
         R.string.shortcut_value_new_line,

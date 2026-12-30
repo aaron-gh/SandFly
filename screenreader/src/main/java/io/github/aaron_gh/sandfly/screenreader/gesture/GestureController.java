@@ -681,6 +681,7 @@ public class GestureController {
     R.string.shortcut_value_delete_to_start_of_document,
     R.string.shortcut_value_delete_to_end_of_document,
     R.string.shortcut_value_character_count,
+    R.string.shortcut_value_character_count_of_focused_item,
     R.string.shortcut_value_read_text_field,
     R.string.shortcut_value_split_typing,
     // Dictation types through the braille keyboard while it is shown.
@@ -1676,6 +1677,18 @@ public class GestureController {
         result = false;
       } else {
         speak(CharacterCount.describe(service, node));
+      }
+    } else if (action.equals(
+        service.getString(R.string.shortcut_value_character_count_of_focused_item))) {
+      AccessibilityNodeInfoCompat node =
+          accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ true);
+      if (node == null) {
+        speak(service.getString(R.string.continuous_copy_no_focus));
+        result = false;
+      } else {
+        // On a key of the keyboard, the text field that it types into.
+        AccessibilityNodeInfoCompat field = accessibilityFocusMonitor.getNodeForEditingActions(node);
+        speak(CharacterCount.describeItem(service, field != null ? field : node));
       }
     } else if (action.equals(service.getString(R.string.shortcut_value_translate_text_field))) {
       AccessibilityNodeInfoCompat field = dictationTarget();
