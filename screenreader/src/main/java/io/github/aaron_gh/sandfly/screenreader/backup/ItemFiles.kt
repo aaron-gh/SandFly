@@ -379,6 +379,7 @@ object ItemFiles {
           .put("reading", triggers.reading)
           .put("editing", triggers.editing)
           .put("selection", triggers.selection)
+          .put("brailleCommands", triggers.brailleCommands)
           .put("keyboards", JSONArray(triggers.keyboards.sorted()))
           .put("settings", values)
       )
@@ -1136,6 +1137,7 @@ object ItemFiles {
             item.optBoolean("editing", false),
             keyboards,
             item.optBoolean("selection", false),
+            item.optBoolean("brailleCommands", false),
           )
         if (SettingsProfiles.importProfile(context, name, triggers, settings)) {
           count++

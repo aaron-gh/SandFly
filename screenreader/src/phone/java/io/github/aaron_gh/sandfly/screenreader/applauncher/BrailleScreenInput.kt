@@ -56,6 +56,7 @@ import io.github.aaron_gh.sandfly.screenreader.ActorState
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.backup.SettingsProfiles
 import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommands
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandAssignments
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
@@ -113,6 +114,16 @@ class BrailleScreenInput(
   private var enabledOrientationMonitor = false
 
   private var mode = Mode.COMMANDS
+  /**
+   * Whether braille commands showed since the surface showed, including app search and Find text
+   * entered from them, for settings profiles used with braille commands.
+   */
+  private var commandsShown = false
+    set(value) {
+      if (field == value) return
+      field = value
+      SettingsProfiles.onBrailleCommands(value)
+    }
   /** Gets the cell recorded, or null when recording ends without one. */
   private var onRecorded: ((String?) -> Unit)? = null
   /** The app in front when the surface showed, whose braille commands apply. */
@@ -443,6 +454,7 @@ class BrailleScreenInput(
   private fun enter(newMode: Mode, quiet: Boolean = false) {
     val previous = mode
     mode = newMode
+    if (newMode == Mode.COMMANDS) commandsShown = true
     cells.clear()
     findWords.clear()
     handler.removeCallbacks(closeIdle)
@@ -546,6 +558,7 @@ class BrailleScreenInput(
     search.stop()
     overlay.remove(releasePassthrough)
     mode = Mode.COMMANDS
+    commandsShown = false
     onRecorded?.let {
       onRecorded = null
       it(null)
