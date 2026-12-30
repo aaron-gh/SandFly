@@ -22,6 +22,7 @@ import android.os.Build
 import androidx.annotation.StringRes
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
+import io.github.aaron_gh.sandfly.screenreader.monitor.VolumeNames
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import kotlin.math.roundToInt
 
@@ -79,12 +80,20 @@ internal object StreamVolumeControl {
     } catch (e: SecurityException) {
       // Changing the ring or notification volume to or from silent changes Do Not Disturb.
       LogUtils.w(TAG, "Cannot change the volume of stream %d: %s", stream, e)
+      VolumeNames.shared.forget()
       return context.getString(R.string.stream_volume_needs_access)
     }
-    return context.getString(
-      R.string.template_stream_volume_set,
-      context.getString(STREAM_NAMES[stream] ?: R.string.value_stream_music),
-      percent(audio, stream),
+    val percent = percent(audio, stream)
+    // Consecutive changes of one volume say its name only first.
+    return VolumeNames.announcement(
+      context,
+      stream,
+      percent,
+      context.getString(
+        R.string.template_stream_volume_set,
+        context.getString(STREAM_NAMES[stream] ?: R.string.value_stream_music),
+        percent,
+      ),
     )
   }
 

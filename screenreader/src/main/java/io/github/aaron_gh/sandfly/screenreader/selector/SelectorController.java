@@ -120,6 +120,7 @@ import io.github.aaron_gh.sandfly.screenreader.menurules.NodeMenuRuleCreator;
 import io.github.aaron_gh.sandfly.screenreader.menurules.TextEntityMenu;
 import io.github.aaron_gh.sandfly.screenreader.monitor.VolumeMonitor;
 import io.github.aaron_gh.sandfly.screenreader.monitor.VolumeMonitor.VolumeChangedListener;
+import io.github.aaron_gh.sandfly.screenreader.monitor.VolumeNames;
 import io.github.aaron_gh.sandfly.screenreader.preference.base.FocusDelayPrefFragment;
 import io.github.aaron_gh.sandfly.screenreader.preference.base.TypingFocusDelayPrefFragment;
 import io.github.aaron_gh.sandfly.screenreader.recognition.LiveRecognition;
@@ -4296,12 +4297,17 @@ public class SelectorController implements UserInputEventListener {
             return;
           }
 
+          // Consecutive changes of the accessibility volume say its name only first.
           String displayText =
-              context.getString(
-                  value < prevValue
-                      ? R.string.template_accessibility_volume_change_decrease
-                      : R.string.template_accessibility_volume_change_increase,
-                  percent);
+              VolumeNames.announcement(
+                  context,
+                  type,
+                  percent,
+                  context.getString(
+                      value < prevValue
+                          ? R.string.template_accessibility_volume_change_decrease
+                          : R.string.template_accessibility_volume_change_increase,
+                      percent));
           announceSetting(lastChangeAccessibilityEventId, displayText, getAdjustSelectedSettingGestures());
           SandFlyUI.Item item =
               value < prevValue

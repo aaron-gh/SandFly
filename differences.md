@@ -1678,7 +1678,7 @@ Android doesn't pass the volume keys to screen readers while the display is off.
 
 - **Off**.
 - **Tone** plays a 50 ms tone at 1 kHz on each volume step, at the volume being changed. A step that comes while a tone still plays gets no tone, so that tones never queue.
-- **Speech**, the default, speaks the new level and which volume changed, such as "60 percent, Music volume", about 0.6 seconds after the last step.
+- **Speech**, the default, speaks the new level and which volume changed, such as "60 percent, Music volume", about 0.6 seconds after the last step. A change of the same volume within 3 seconds of its last announcement says only the level.
 - **Tone and speech** does both.
 
 **Silence tone during media playback** and **Silence speech during media playback**, off by default, turn the tone or the announcement off while an app plays media. **Interrupt speech to announce the volume**, on by default, stops the current speech to announce the volume. **Change speech volume silently while speaking**, off by default, leaves out the announcement when the volume keys change the speech volume while SandFly speaks or has speech queued, so that speech goes on at the new volume; presses within a second of each other count as one series, which stays silent after speech ends. Volume changes that SandFly makes, such as with a volume command or a script, get no feedback; volume changes that other apps make do. There's no tone during a phone call, during a call in an app, or while SandFly is paused. A press at the highest or lowest volume changes nothing and gets no feedback.
