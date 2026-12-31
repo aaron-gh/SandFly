@@ -23,6 +23,8 @@ import java.io.File
 object WhisperEngines {
   @JvmStatic fun isAvailable(): Boolean = false
 
+  @JvmStatic fun tinyAsrAvailable(): Boolean = false
+
   fun gpuAvailable(): Boolean = false
 
   fun transcriber(
@@ -43,6 +45,12 @@ object WhisperEngines {
   ): SpeechTranscriber? = null
 
   fun loadsGigaam(file: File): Boolean? = null
+
+  fun tinyAsrTranscriber(
+    context: Context,
+    files: WhisperModels.TinyAsrFiles,
+    keepLoadedMs: Long,
+  ): SpeechTranscriber? = null
 
   fun releaseKept(file: File? = null) {}
 

@@ -105,8 +105,17 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
     // Only on phones that can run Parakeet.
     val parakeet = ParakeetSupport.isSupported(context)
     if (parakeet) preferenceScreen.addPreference(parakeetCategory)
+    val tinyAsrCategory =
+      AccessibilitySuitePreferenceCategory(context).apply {
+        key = "pref_dictation_tinyasr_models"
+        order = 3
+        setTitle(R.string.title_pref_tinyasr_models)
+      }
+    val tinyAsr = WhisperEngines.tinyAsrAvailable()
+    if (tinyAsr) preferenceScreen.addPreference(tinyAsrCategory)
     for (model in Model.entries) {
       if (model.engine == WhisperModels.Engine.PARAKEET && !parakeet) continue
+      if (model.engine == WhisperModels.Engine.TINYASR && !tinyAsr) continue
       val row =
         AccessibilitySuitePreference(context).apply {
           key = "pref_dictation_whisper_${model.id}"
@@ -121,6 +130,7 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
         WhisperModels.Engine.WHISPER -> category
         WhisperModels.Engine.GIGAAM -> gigaamCategory
         WhisperModels.Engine.PARAKEET -> parakeetCategory
+        WhisperModels.Engine.TINYASR -> tinyAsrCategory
       }.addPreference(row)
       modelPrefs[model] = row
     }
@@ -376,6 +386,14 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
         } else {
           getString(R.string.dictation_parakeet_needs_model)
         }
+      chosen == Recognition.TINYASR && !WhisperEngines.tinyAsrAvailable() ->
+        getString(R.string.dictation_recognition_automatic_using, recognitionLabel(effective))
+      chosen == Recognition.TINYASR ->
+        if (models.activeTinyAsr() != null) {
+          recognitionLabel(chosen)
+        } else {
+          getString(R.string.dictation_tinyasr_needs_model)
+        }
       chosen == Recognition.GOOGLE -> getString(R.string.dictation_google_unavailable)
       chosen == Recognition.RAMBLER -> getString(R.string.dictation_rambler_needs_key)
       else -> getString(R.string.dictation_whisper_needs_model)
@@ -391,17 +409,21 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
         Recognition.WHISPER -> R.string.dictation_recognition_whisper
         Recognition.GIGAAM -> R.string.dictation_recognition_gigaam
         Recognition.PARAKEET -> R.string.dictation_recognition_parakeet
+        Recognition.TINYASR -> R.string.dictation_recognition_tinyasr
         Recognition.ANDROID -> R.string.dictation_recognition_android
       }
     )
 
   private fun chooseRecognition() {
-    val onPhone = setOf(Recognition.WHISPER, Recognition.GIGAAM, Recognition.PARAKEET)
+    val onPhone =
+      setOf(Recognition.WHISPER, Recognition.GIGAAM, Recognition.PARAKEET, Recognition.TINYASR)
     val parakeet = ParakeetSupport.isSupported(requireContext())
+    val tinyAsr = WhisperEngines.tinyAsrAvailable()
     val choices =
       Recognition.entries.filter {
         (it !in onPhone || WhisperEngines.isAvailable()) &&
-          (it != Recognition.PARAKEET || parakeet)
+          (it != Recognition.PARAKEET || parakeet) &&
+          (it != Recognition.TINYASR || tinyAsr)
       }
     AlertDialog.Builder(requireContext())
       .setTitle(R.string.title_pref_dictation_recognition)

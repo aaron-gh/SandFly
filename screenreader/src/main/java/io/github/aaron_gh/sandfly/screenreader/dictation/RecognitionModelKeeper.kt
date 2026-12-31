@@ -150,6 +150,7 @@ class RecognitionModelKeeper(context: Context) {
         DictationSettings.PREF_WHISPER_GPU,
         DictationSettings.PREF_GIGAAM_MODEL,
         DictationSettings.PREF_PARAKEET_MODEL,
+        DictationSettings.PREF_TINYASR_MODEL,
       )
 
     /** After SandFly starts, so that loading does not slow down the start. */

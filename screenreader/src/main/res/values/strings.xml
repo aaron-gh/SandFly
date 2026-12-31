@@ -9005,6 +9005,12 @@
   <string name="dictation_parakeet_needs_model">Parakeet, needs a downloaded model</string>
   <!-- Dictation settings category listing the Parakeet speech recognition models that can be downloaded, which recognize 25 European languages. Parakeet is a product name. [CHAR_LIMIT=NONE] -->
   <string name="title_pref_parakeet_models">Parakeet models (25 languages)</string>
+  <!-- Speech recognition choice: Telegram's TinyASR on the phone. TinyASR is a product name. [CHAR_LIMIT=NONE] -->
+  <string name="dictation_recognition_tinyasr">TinyASR</string>
+  <!-- Summary of Speech recognition when TinyASR is chosen but no TinyASR model is downloaded. TinyASR is a product name. [CHAR_LIMIT=NONE] -->
+  <string name="dictation_tinyasr_needs_model">TinyASR, needs a downloaded model</string>
+  <!-- Dictation settings category listing the TinyASR speech recognition models that can be downloaded. TinyASR is a product name. [CHAR_LIMIT=NONE] -->
+  <string name="title_pref_tinyasr_models">TinyASR models</string>
   <!-- Dictation settings category listing the Whisper speech recognition models that can be downloaded. Whisper is a product name. [CHAR_LIMIT=NONE] -->
   <!-- Setting: a Whisper model file in whisper.cpp's format, or a GigaAM model file in GGUF format, that the user chooses on the phone, for dictation. -->
   <string name="title_pref_whisper_custom_model">Model file</string>

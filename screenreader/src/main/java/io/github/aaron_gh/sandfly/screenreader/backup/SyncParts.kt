@@ -158,6 +158,7 @@ object SyncParts {
       "pref_dictation_whisper_model",
       "pref_dictation_gigaam_model",
       "pref_dictation_parakeet_model",
+      "pref_dictation_tinyasr_model",
       "pref_dictation_whisper_gpu",
       "pref_whisper_custom_model_name",
       "pref_gigaam_custom_model_name",
