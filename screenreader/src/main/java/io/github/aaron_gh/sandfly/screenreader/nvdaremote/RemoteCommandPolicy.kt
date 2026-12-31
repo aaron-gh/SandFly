@@ -25,7 +25,8 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardS
  * The SandFly commands that keys from NVDA on a computer may run on this phone: the commands of
  * the categories that navigate, read, activate, scroll, edit text and use the system, media and
  * notifications, and Pause or resume speech, but not those of them that change settings, record
- * audio, turn the phone off or restart it, lock the screen or open other accessibility features.
+ * audio, run typed voice commands, turn the phone off or restart it, lock the screen or open other
+ * accessibility features.
  * Every other command is refused: scripts, macros, custom menus, profiles, settings, Shizuku's
  * Quick Settings tiles and app shortcuts, descriptions, braille, developer commands and NVDA
  * Remote's own.
@@ -72,7 +73,10 @@ class RemoteCommandPolicy(context: Context) {
 
     val ALSO_ALLOWED = intArrayOf(R.string.shortcut_value_pause_or_resume_feedback)
 
-    /** Commands of the allowed categories that change settings, record or lock the phone. */
+    /**
+     * Commands of the allowed categories that change settings, record, run voice commands or lock
+     * the phone.
+     */
     val DENIED =
       intArrayOf(
         R.string.shortcut_value_toggle_focus_text_inside_items,
@@ -99,6 +103,8 @@ class RemoteCommandPolicy(context: Context) {
         R.string.shortcut_value_a11y_button,
         R.string.shortcut_value_a11y_button_long_press,
         R.string.shortcut_value_voice_commands,
+        R.string.shortcut_value_braille_command_line,
+        R.string.shortcut_value_keyboard_command_line,
         R.string.shortcut_value_dictate_or_media_control,
         R.string.shortcut_value_toggle_notification_speech,
         R.string.shortcut_value_toggle_time_announcements,

@@ -2995,6 +2995,29 @@ public class SandFlyService extends AccessibilityServiceCompat
     return gestureShortcutMapping;
   }
 
+  /**
+   * Runs [text], typed in braille or on a physical keyboard, as a voice command, or says that voice
+   * commands aren't available while the screen is locked.
+   */
+  public void runTypedCommand(String text) {
+    if (voiceCommandActor != null && !sayIfVoiceCommandsLocked()) {
+      voiceCommandActor.runTypedCommand(text);
+    }
+  }
+
+  /**
+   * Says that voice commands aren't available while the screen is locked, when it is, and returns
+   * whether it is.
+   */
+  public boolean sayIfVoiceCommandsLocked() {
+    if (voiceCommandActor == null) {
+      return false;
+    }
+    @Nullable CharSequence menuGesture =
+        gestureShortcutMapping != null ? gestureShortcutMapping.nodeMenuShortcut() : null;
+    return voiceCommandActor.sayIfScreenLocked(menuGesture != null ? menuGesture.toString() : "");
+  }
+
   public SpeechControllerImpl getSpeechController() {
     if (speechController == null) {
       throw new IllegalStateException("mSpeechController has not been initialized");
@@ -4333,7 +4356,8 @@ public class SandFlyService extends AccessibilityServiceCompat
               @Nullable SandFlyKey sandFlyKey = keyComboManager.getSandFlyKey();
               return (sandFlyKey != null && sandFlyKey.isKey(event))
                   || keyComboManager.isSandFlyKeyPressed(event);
-            });
+            },
+            this::runTypedCommand);
 
     accelerometerGestures =
         new AccelerometerGestures(

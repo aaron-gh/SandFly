@@ -56,6 +56,8 @@ import io.github.aaron_gh.sandfly.screenreader.ActorState
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.voicecommands.TypedCommandHistory
+import io.github.aaron_gh.sandfly.screenreader.actor.voicecommands.TypedCommandRecall
 import io.github.aaron_gh.sandfly.screenreader.backup.SettingsProfiles
 import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommands
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandAssignments
@@ -77,8 +79,11 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
  * - Find: the cells are read as uncontracted braille, as in app search, and form the text that Find
  *   text, Find next text and Find previous text look for on the screen. Right with one finger
  *   types a space, left deletes, up or right with two fingers finds.
- *   In app search and Find, the braille keyboard's Switch to next braille table gesture changes the
- *   language.
+ * - Command line: the cells are read as uncontracted braille, as in Find, and form a voice command,
+ *   which up or right with two fingers runs as the same text said would. Up and down with one finger
+ *   go to older and newer commands typed before.
+ *   In app search, Find and the command line, the braille keyboard's Switch to next braille table
+ *   gesture changes the language.
  * - Recording one cell for the Braille commands screen.
  *
  * The braille keyboard's Next braille mode gesture goes from braille commands to app search, then
@@ -95,6 +100,7 @@ class BrailleScreenInput(
     COMMANDS,
     APPS,
     FIND,
+    COMMAND_LINE,
     RECORD,
   }
 
@@ -104,7 +110,13 @@ class BrailleScreenInput(
   private val search = AppNameSearch(service, pipeline, R.string.braille_app_prompt, ::closeForApp)
   /** Whether app search was entered from braille commands, which show again once an app opens. */
   private var appsFromCommands = false
-  private val closeIdle = Runnable { if (mode == Mode.FIND) cancelFind() else cancel() }
+  private val closeIdle = Runnable {
+    when (mode) {
+      Mode.FIND -> cancelFind()
+      Mode.COMMAND_LINE -> cancelCommandLine()
+      else -> cancel()
+    }
+  }
   private var orientator: LayoutOrientator? = null
   private var inputView: BrailleInputView? = null
   private var translator: BrailleTranslator? = null
@@ -154,8 +166,11 @@ class BrailleScreenInput(
   private var findWrap = false
   /** Whether the surface showed only for the text to find, and closes once it is found. */
   private var closeAfterFind = false
-  /** The words of the text to find typed before the one in [cells]. */
+  /** The words of the text to find, or of the command, typed before the one in [cells]. */
   private val findWords = mutableListOf<BrailleWord>()
+  /** Whether the surface showed only for the command line, and closes once the command runs. */
+  private var closeAfterCommand = false
+  private val recall = TypedCommandRecall()
 
   /** Lays the dots out again when the screen turns, or a foldable folds or unfolds. */
   private val configurationCallbacks =
@@ -267,6 +282,18 @@ class BrailleScreenInput(
     // Asked again while typing the text, the surface still closes after the search if it would have.
     if (!isShowing) closeAfterFind = true else if (mode != Mode.FIND) closeAfterFind = false
     if (!show(Mode.FIND)) closeAfterFind = false
+  }
+
+  /**
+   * Shows the command line, which runs a voice command typed in braille, or changes to it. Once the
+   * command runs or the command line closes, braille commands show again when the command line was
+   * entered from them; otherwise the surface closes.
+   */
+  fun showCommandLine() {
+    if (isShowing && mode == Mode.RECORD) return
+    if (!isShowing) closeAfterCommand = true
+    else if (mode != Mode.COMMAND_LINE) closeAfterCommand = false
+    if (!show(Mode.COMMAND_LINE)) closeAfterCommand = false
   }
 
   /**
@@ -478,6 +505,11 @@ class BrailleScreenInput(
         speak(service.getString(R.string.braille_find_prompt))
         restartIdleTimer()
       }
+      Mode.COMMAND_LINE -> {
+        recall.reset()
+        speak(service.getString(R.string.typed_command_prompt))
+        restartIdleTimer()
+      }
       Mode.RECORD -> {
         speak(service.getString(R.string.braille_command_record_prompt))
         restartIdleTimer()
@@ -494,6 +526,7 @@ class BrailleScreenInput(
       }
       Mode.APPS -> if (!typeOnBrailleKeyboard()) enter(Mode.COMMANDS)
       Mode.FIND -> cancelFind()
+      Mode.COMMAND_LINE -> cancelCommandLine()
       Mode.RECORD -> {}
     }
   }
@@ -519,6 +552,7 @@ class BrailleScreenInput(
       when (closed) {
         Mode.APPS -> service.getString(R.string.braille_app_closed)
         Mode.COMMANDS -> service.getString(R.string.braille_commands_closed)
+        Mode.COMMAND_LINE -> service.getString(R.string.typed_command_closed)
         Mode.FIND,
         Mode.RECORD -> null
       }
@@ -553,6 +587,7 @@ class BrailleScreenInput(
     appShown = null
     findText = null
     closeAfterFind = false
+    closeAfterCommand = false
     findWords.clear()
     cells.clear()
     search.stop()
@@ -611,8 +646,12 @@ class BrailleScreenInput(
       }
     }
 
-  /** Whether the cells are read as text in the braille keyboard's language: app search and Find. */
-  private fun typesText(): Boolean = mode == Mode.APPS || mode == Mode.FIND
+  /**
+   * Whether the cells are read as text in the braille keyboard's language: app search, Find and the
+   * command line.
+   */
+  private fun typesText(): Boolean =
+    mode == Mode.APPS || mode == Mode.FIND || mode == Mode.COMMAND_LINE
 
   /** Whether [gesture] is the braille keyboard's Next braille mode gesture. */
   private fun isNextModeGesture(gesture: Gesture): Boolean =
@@ -631,7 +670,8 @@ class BrailleScreenInput(
             search.whenLoaded { addCell(brailleCharacter) }
           }
           Mode.COMMANDS -> runCell(brailleCharacter)
-          Mode.FIND -> {
+          Mode.FIND,
+          Mode.COMMAND_LINE -> {
             restartIdleTimer()
             addFindCell(brailleCharacter)
           }
@@ -652,6 +692,7 @@ class BrailleScreenInput(
           return true
         }
         if (mode == Mode.FIND) return onFindSwipe(swipe)
+        if (mode == Mode.COMMAND_LINE) return onCommandLineSwipe(swipe)
         if (swipe.touchCount == 2 && swipe.direction == Swipe.Direction.DOWN) {
           cancel()
           return true
@@ -706,14 +747,116 @@ class BrailleScreenInput(
     return true
   }
 
-  /** The text to find typed so far. */
+  /** Types, deletes, recalls or runs the command, or leaves the command line. */
+  private fun onCommandLineSwipe(swipe: Swipe): Boolean {
+    restartIdleTimer()
+    when (swipe.touchCount to swipe.direction) {
+      2 to Swipe.Direction.DOWN -> cancelCommandLine()
+      1 to Swipe.Direction.RIGHT -> addFindSpace()
+      1 to Swipe.Direction.LEFT -> deleteFindCell()
+      2 to Swipe.Direction.LEFT -> clearFind()
+      1 to Swipe.Direction.UP -> {
+        val earlier = recall.previous()
+        if (earlier == null) speak(service.getString(R.string.typed_command_no_history))
+        else showRecalled(earlier)
+      }
+      1 to Swipe.Direction.DOWN -> showRecalled(recall.next())
+      2 to Swipe.Direction.UP,
+      2 to Swipe.Direction.RIGHT -> runCommandLine()
+      else -> return isNextModeGesture(swipe).also { if (it) cancelCommandLine() }
+    }
+    return true
+  }
+
+  /**
+   * Puts [text], a command typed before, in place of the cells typed, as uncontracted braille, and
+   * says it. With null, the cells stay as they are and are said again.
+   */
+  private fun showRecalled(text: String?) {
+    if (text != null) {
+      val words = toWords(text)
+      if (words == null) {
+        LogUtils.w(TAG, "Cannot translate a typed command to braille")
+      } else {
+        findWords.clear()
+        cells.clear()
+        if (words.isNotEmpty()) {
+          cells.append(words.last())
+          findWords.addAll(words.dropLast(1))
+        }
+      }
+    }
+    speak(typedFindText().ifEmpty { service.getString(R.string.handwriting_empty) })
+  }
+
+  /** The words of [text] in uncontracted braille, or null when they can't be translated. */
+  private fun toWords(text: String): List<BrailleWord>? {
+    val translator = translator ?: return null
+    val words = mutableListOf<BrailleWord>()
+    for (word in text.split(' ')) {
+      if (word.isEmpty()) continue
+      val result =
+        try {
+          translator.translate(word, 0)
+        } catch (e: RuntimeException) {
+          LogUtils.w(TAG, "Cannot translate to braille: %s", e)
+          null
+        } ?: return null
+      val wordCells = result.cells()
+      if (!wordCells.isEmpty) words += BrailleWord(wordCells)
+    }
+    return words
+  }
+
+  /**
+   * Runs the command typed as a voice command, after going back to braille commands or closing the
+   * surface, or asks for it again when none is typed.
+   */
+  private fun runCommandLine() {
+    val text = typedFindText()
+    if (text.isBlank()) {
+      speak(service.getString(R.string.typed_command_prompt))
+      return
+    }
+    TypedCommandHistory.add(text)
+    if (closeAfterCommand) dismiss() else enter(Mode.COMMANDS, quiet = true)
+    overlaysBefore = otherOverlays()
+    host.runTypedCommand(text)
+    // A command that shows a menu or dialog over braille commands leaves them to touch.
+    if (isShowing && mode == Mode.COMMANDS) {
+      handler.removeCallbacks(coveredCheck)
+      handler.postDelayed(coveredCheck, COVERED_CHECK_MS)
+    }
+  }
+
+  /** Leaves the command line without running a command. */
+  private fun cancelCommandLine() {
+    if (closeAfterCommand) {
+      dismiss()
+      pipeline.returnFeedback(
+        EVENT_ID_UNTRACKED,
+        Feedback.speech(
+            service.getString(R.string.typed_command_closed),
+            AppNameSearch.speakOptions(SpeechController.QUEUE_MODE_INTERRUPT),
+          )
+          .sound(R.raw.chime_down),
+      )
+    } else {
+      enter(Mode.COMMANDS)
+    }
+  }
+
+  /** The text to find, or the command, typed so far. */
   private fun typedFindText(): String =
     (findWords + cells).map { print(it) }.filter { it.isNotBlank() }.joinToString(" ")
 
   private fun findCellCount(): Int = findWords.sumOf { it.size() } + cells.size()
 
+  /** How many cells the text to find or the command can have. */
+  private fun maxTextCells(): Int = if (mode == Mode.COMMAND_LINE) MAX_COMMAND_CELLS else MAX_CELLS
+
   private fun addFindCell(cell: BrailleCharacter) {
-    if (findCellCount() >= MAX_CELLS) return
+    if (findCellCount() >= maxTextCells()) return
     val before = print(cells)
     cells.append(cell)
     val after = print(cells)
@@ -723,7 +866,7 @@ class BrailleScreenInput(
   }
 
   private fun addFindSpace() {
-    if (cells.isEmpty || findCellCount() >= MAX_CELLS) return
+    if (cells.isEmpty || findCellCount() >= maxTextCells()) return
     findWords.add(BrailleWord(cells))
     cells.clear()
     BrailleImeTypingSounds.play(service, BrailleImeTypingSounds.Key.SPACE)
@@ -916,7 +1059,11 @@ class BrailleScreenInput(
   private fun updateAssigned() {
     val overrides = BrailleUserPreferences.readDisplayKeyOverrides(service)
     HeldOrientationTracker.setLauncherAssigned(
-      listOf(R.string.shortcut_value_braille_app_name, R.string.shortcut_value_braille_commands)
+      listOf(
+          R.string.shortcut_value_braille_app_name,
+          R.string.shortcut_value_braille_commands,
+          R.string.shortcut_value_braille_command_line,
+        )
         .map { service.getString(it) }
         .any { value ->
           CommandAssignments.isAssigned(prefs.all, value) ||
@@ -946,5 +1093,6 @@ class BrailleScreenInput(
     /** How long after a command the surface looks for a window the command showed over it. */
     const val COVERED_CHECK_MS = 700L
     const val MAX_CELLS = 100
+    const val MAX_COMMAND_CELLS = 500
   }
 }

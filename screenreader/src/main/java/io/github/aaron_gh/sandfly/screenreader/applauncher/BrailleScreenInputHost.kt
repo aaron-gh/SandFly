@@ -20,6 +20,9 @@ interface BrailleScreenInputHost {
   /** Runs the command saved as [value], as a gesture assigned to it would. */
   fun runCommand(value: String)
 
+  /** Runs [text], typed in braille, as a voice command. */
+  fun runTypedCommand(text: String)
+
   /** Whether the braille keyboard is shown, or a text field is being edited. */
   fun canType(): Boolean
 

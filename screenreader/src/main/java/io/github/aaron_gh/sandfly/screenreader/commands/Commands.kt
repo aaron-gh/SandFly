@@ -1225,6 +1225,12 @@ object Commands {
         gesture(R.string.shortcut_value_braille_app_name, R.string.shortcut_braille_app_name)
         gesture(R.string.shortcut_value_keyboard_app_name, R.string.shortcut_keyboard_app_name)
         gesture(
+          R.string.shortcut_value_braille_command_line,
+          R.string.shortcut_braille_command_line,
+          available = !wear,
+        )
+        gesture(R.string.shortcut_value_keyboard_command_line, R.string.shortcut_keyboard_command_line)
+        gesture(
           R.string.shortcut_value_voice_commands,
           R.string.shortcut_voice_commands,
           Key.OPEN_VOICE_COMMANDS,

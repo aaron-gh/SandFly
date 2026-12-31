@@ -998,6 +998,20 @@ public class GestureController {
         keyboardAppSearch.show();
         result = true;
       }
+    } else if (action.equals(service.getString(R.string.shortcut_value_braille_command_line))) {
+      // Typed commands run as voice commands, which aren't available while the screen is locked.
+      if (!service.sayIfVoiceCommandsLocked()) {
+        brailleScreenInput.showCommandLine();
+      }
+      result = true;
+    } else if (action.equals(service.getString(R.string.shortcut_value_keyboard_command_line))) {
+      @Nullable KeyboardAppSearch keyboardAppSearch = service.getKeyboardAppSearch();
+      if (keyboardAppSearch != null) {
+        if (!service.sayIfVoiceCommandsLocked()) {
+          keyboardAppSearch.showCommandLine();
+        }
+        result = true;
+      }
     } else if (action.equals(service.getString(R.string.shortcut_value_toggle_braille_speech))) {
       @Nullable Boolean show = BrailleSpeechOutput.toggle(service);
       if (show != null) {
@@ -2894,6 +2908,11 @@ public class GestureController {
       } finally {
         runningBrailleCommand = outer;
       }
+    }
+
+    @Override
+    public void runTypedCommand(String text) {
+      service.runTypedCommand(text);
     }
 
     @Override
