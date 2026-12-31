@@ -4506,7 +4506,7 @@ public class FocusProcessorForLogicalNavigation {
     }
     AccessibilityNodeInfoCompat target = buffer.getItems().get(buffer.getScope().getLast()).getNode();
     LogUtils.d(TAG, "Last web item from the browse buffer: %s", target);
-    if (!setBrowseBufferFocus(target, navigationAction, eventId)) {
+    if (!setBrowseBufferFocus(target, navigationAction, eventId, /* refreshed= */ false)) {
       return false;
     }
     showWebItemOnScreen(target, eventId);
@@ -4753,7 +4753,7 @@ public class FocusProcessorForLogicalNavigation {
     // link, says the whole heading, as the heading is what the move went to.
     BrowseBuffers.sayWholeHeadingFor(
         isHeadingTarget(targetType) ? target : null, buffer, index);
-    if (!setBrowseBufferFocus(target, navigationAction, eventId)) {
+    if (!setBrowseBufferFocus(target, navigationAction, eventId, /* refreshed= */ true)) {
       return false;
     }
     BrowseBuffers.noteFocused(target, buffer, index);
@@ -4911,12 +4911,16 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   private boolean setBrowseBufferFocus(
-      AccessibilityNodeInfoCompat target, NavigationAction action, EventId eventId) {
+      AccessibilityNodeInfoCompat target,
+      NavigationAction action,
+      EventId eventId,
+      boolean refreshed) {
     // Browse-buffer moves return before the usual navigation marks its automatic scrolls.
     if (!BrowseRoles.isGecko(target)) {
       ScrollEventInterpreter.onBrowseNavigation(target.getWindowId());
     }
-    return setAccessibilityFocusInternal(target, action, eventId);
+    return setAccessibilityFocusInternal(
+        target, action, /* linkIndex= */ -1, ColumnWrap.NONE, eventId, refreshed);
   }
 
   private void showWebItemOnScreen(AccessibilityNodeInfoCompat target, EventId eventId) {
@@ -6032,7 +6036,18 @@ public class FocusProcessorForLogicalNavigation {
       int linkIndex,
       int columnWrap,
       EventId eventId) {
-    target = firstItemOfPageEntered(target, navigationAction);
+    return setAccessibilityFocusInternal(
+        target, navigationAction, linkIndex, columnWrap, eventId, /* refreshed= */ false);
+  }
+
+  private boolean setAccessibilityFocusInternal(
+      AccessibilityNodeInfoCompat requested,
+      NavigationAction navigationAction,
+      int linkIndex,
+      int columnWrap,
+      EventId eventId,
+      boolean refreshed) {
+    AccessibilityNodeInfoCompat target = firstItemOfPageEntered(requested, navigationAction);
     // Clear the "reachEdge" flag.
     reachEdge = false;
     resetLastScrolledNodeForNativeMacroGranularity();
@@ -6055,6 +6070,7 @@ public class FocusProcessorForLogicalNavigation {
                         // Mute the a11y focused feedback if we are focusing a link.
                         .setForceMuteFeedback(linkIndex >= 0)
                         .setColumnWrap(columnWrap)
+                        .setBrowseTargetRefreshed(refreshed && target == requested)
                         .build())
                 .setForceRefocus(true));
     if (focused) {
