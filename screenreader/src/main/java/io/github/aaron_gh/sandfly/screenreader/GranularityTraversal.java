@@ -755,19 +755,34 @@ public final class GranularityTraversal {
       Bundle args = new Bundle();
       args.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_START_INT, start);
       args.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_END_INT, end);
-      pipelineReturner.ifPresent(
-          feedbackReturner ->
-              feedbackReturner.returnFeedback(
-                  eventId,
-                  Feedback.nodeAction(
-                      node, AccessibilityNodeInfoCompat.ACTION_SET_SELECTION, args)));
+      boolean selectionSet = false;
+      if (pipelineReturner.isPresent()) {
+        selectionSet =
+            pipelineReturner
+                .get()
+                .returnFeedback(
+                    eventId,
+                    Feedback.nodeAction(
+                        node, AccessibilityNodeInfoCompat.ACTION_SET_SELECTION, args));
+      }
+      if (selectionMode && appMovesThroughText(node)) {
+        // Whether the app took a range set in its own text: a page that refuses one selects
+        // nothing, and its moves are left to it from then on.
+        LogUtils.d(
+            TAG,
+            "Selection set at %d-%d in text the app moves through: accepted=%s",
+            start,
+            end,
+            selectionSet);
+      }
       if (selectionMode && editing) {
         // A field's own event is what says a selection, and it says nothing for a selection grown
         // towards the start.
         armSelectionAnnouncement(node, text, start, end, forward);
-      } else if (selectionMode && appMovesThroughText(node)) {
+      } else if (selectionMode && appMovesThroughText(node) && selectionSet) {
         // A text the app moves through says nothing here, and its copy bookkeeping is the app's:
         // what the move selected is worked out from the ranges alone, and never recorded there.
+        // A range the app did not take selected nothing, so there is nothing to say for it.
         armTextSelectionAnnouncement(node, text, start, end, previousStart, previousEnd);
       }
     }
@@ -949,15 +964,48 @@ public final class GranularityTraversal {
         || previousStart > text.length()
         || previousEnd > text.length()) {
       // No selection to grow from yet: the move itself is what was selected.
-      announceAfterDelay(node, text.subSequence(start, end), "");
+      announceAfterDelay(node, text.subSequence(start, end), "", /* appSaysIt= */ true);
       return;
     }
-    int oldStart = Math.min(previousStart, previousEnd);
-    int oldEnd = Math.max(previousStart, previousEnd);
+    CharSequence[] change =
+        difference(text, previousStart, previousEnd, start, end);
+    announceAfterDelay(node, change[0], change[1], /* appSaysIt= */ true);
+  }
+
+  /**
+   * Says what a move the app made itself in copying mode selected or deselected. A text the app
+   * moves through says a selection it grew forward with an event of its own and says nothing for
+   * one grown towards the start, so the change is said here.
+   */
+  void announceAppMove(AccessibilityNodeInfoCompat node, int previousStart, int previousEnd) {
+    if (!node.refresh()) {
+      return;
+    }
+    CharSequence text = AccessibilityNodeInfoUtils.getText(node);
+    if (TextUtils.isEmpty(text)) {
+      return;
+    }
+    int start = node.getTextSelectionStart();
+    int end = node.getTextSelectionEnd();
+    if (start < 0 || end < 0 || start > text.length() || end > text.length()) {
+      return;
+    }
+    CharSequence[] change = difference(text, previousStart, previousEnd, start, end);
+    announceAfterDelay(node, change[0], change[1], /* appSaysIt= */ false);
+  }
+
+  /**
+   * What a selection from {@code previousStart} to {@code previousEnd} became when it grew to
+   * {@code start} and {@code end}: the text selected first, then the text no longer selected.
+   */
+  private static CharSequence[] difference(
+      CharSequence text, int previousStart, int previousEnd, int start, int end) {
+    int oldStart = Math.max(0, Math.min(previousStart, previousEnd));
+    int oldEnd = Math.min(text.length(), Math.max(previousStart, previousEnd));
     CharSequence selected = "";
     CharSequence deselected = "";
     if (end > oldEnd) {
-      selected = text.subSequence(oldEnd, end);
+      selected = text.subSequence(oldEnd, Math.min(end, text.length()));
     } else if (oldEnd > end) {
       deselected = text.subSequence(end, oldEnd);
     }
@@ -966,21 +1014,21 @@ public final class GranularityTraversal {
     } else if (oldStart < start) {
       deselected = CompositorUtils.joinCharSequences(text.subSequence(oldStart, start), deselected);
     }
-    if (TextUtils.isEmpty(selected) && TextUtils.isEmpty(deselected)) {
-      return;
-    }
-    announceAfterDelay(node, selected, deselected);
+    return new CharSequence[] {selected, deselected};
   }
 
   /** Keeps a change to be said here unless the app says it first, and says it if it does not. */
   private void announceAfterDelay(
-      AccessibilityNodeInfoCompat node, CharSequence selected, CharSequence deselected) {
+      AccessibilityNodeInfoCompat node,
+      CharSequence selected,
+      CharSequence deselected,
+      boolean appSaysIt) {
     if (TextUtils.isEmpty(selected) && TextUtils.isEmpty(deselected)) {
       return;
     }
     cancelSelectionAnnouncement(node);
     final SelectionAnnouncement announcement =
-        new SelectionAnnouncement(node, selected, deselected, /* appSaysIt= */ true);
+        new SelectionAnnouncement(node, selected, deselected, appSaysIt);
     pendingSelectionAnnouncement = announcement;
     mainHandler.postDelayed(
         () -> {
