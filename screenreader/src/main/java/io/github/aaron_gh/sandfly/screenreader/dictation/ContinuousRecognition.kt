@@ -154,10 +154,9 @@ internal class ContinuousRecognition(
           RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS,
           GOOGLE_SESSION_MS,
         )
-        // In a session, Google's recognizer uses its continuous transcription model for the free
-        // form model, which types spoken punctuation such as "comma" as words. Its dictation model,
-        // the one Gboard's voice typing uses, turns them into the marks.
-        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, GOOGLE_DICTATION_MODEL)
+        // In a session, Google's recognizer uses its continuous model instead of the one-shot one,
+        // and that model types spoken punctuation such as "comma" as words (R1281). It reads
+        // EXTRA_LANGUAGE_MODEL, such as Gboard's "smart_dictation", only from Google's own apps.
       } else {
         // Not an int: the Google app then passes the session on to Google's recognizer, but not the
         // session's results, so the text would be lost.
@@ -373,11 +372,6 @@ internal class ContinuousRecognition(
      * longer time, and then ends after each pause. When the time is over, it ends at the next pause.
      */
     private const val GOOGLE_SESSION_MS = 5 * 60 * 1000
-    /**
-     * The language model that has Google's recognizer use its dictation model in a session, which
-     * otherwise uses its continuous transcription model.
-     */
-    const val GOOGLE_DICTATION_MODEL = "smart_dictation"
     private const val STOP_WAIT_MS = 5_000L
     private const val RETRY_DELAY_MS = 300L
     private const val MAX_ERRORS = 5
