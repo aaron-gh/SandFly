@@ -212,6 +212,8 @@ import io.github.aaron_gh.sandfly.screenreader.translation.TranslateCommand;
 import io.github.aaron_gh.sandfly.screenreader.translation.TranslateFieldCommand;
 import io.github.aaron_gh.sandfly.screenreader.selector.ReadingControlCommands;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
+import io.github.aaron_gh.sandfly.screenreader.selector.TypingMethodControl;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TypingMethodPrefFragment.TypingMethodPref;
 import io.github.aaron_gh.sandfly.screenreader.speech.VoiceProfileNames;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.AnnounceType;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting;
@@ -1655,6 +1657,8 @@ public class GestureController {
       result = dictation.start(dictationField());
     } else if (action.equals(service.getString(R.string.shortcut_value_voice_editing))) {
       result = VoiceEditing.toggle(dictationTarget());
+    } else if (action.equals(service.getString(R.string.shortcut_value_typing_method_menu))) {
+      result = showTypingMethodMenu(eventId);
     } else if (action.equals(service.getString(R.string.shortcut_value_switch_keyboard))) {
       result = NextKeyboard.switchKeyboard(service, said -> speak(said.toString()));
     } else if (action.equals(service.getString(R.string.shortcut_value_previous_keyboard))) {
@@ -3001,6 +3005,28 @@ public class GestureController {
   }
 
   /** voice feedback function */
+  /**
+   * Opens the menu of Typing > Typing methods to switch between. The method chosen becomes Typing >
+   * Typing method, and its name is spoken.
+   */
+  private boolean showTypingMethodMenu(EventId eventId) {
+    SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(service);
+    List<TypingMethodPref> methods = TypingMethodControl.listed(service, prefs);
+    if (methods.isEmpty()) {
+      speak(service.getString(R.string.typing_methods_listed_none));
+      return false;
+    }
+    return menuManager.showChoices(
+        service.getString(R.string.title_pref_typing_confirmation),
+        TypingMethodControl.menuItems(service, prefs, methods),
+        index -> {
+          TypingMethodPref method = methods.get(index);
+          TypingMethodControl.use(service, prefs, method);
+          speak(service.getString(method.getTitleId()));
+        },
+        eventId);
+  }
+
   private void speak(String text) {
     SpeakOptions speakOptions =
         SpeakOptions.create()

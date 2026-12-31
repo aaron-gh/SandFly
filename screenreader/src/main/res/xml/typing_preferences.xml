@@ -17,6 +17,12 @@
         android:key="@string/pref_typing_confirmation_key"
         android:title="@string/title_pref_typing_confirmation"
         app:summary="%s" />
+    <!-- Entries set by TypingFragment: the methods this device has. -->
+    <MultiSelectListPreference
+        android:defaultValue="@array/pref_typing_types_talkback_values"
+        android:dialogTitle="@string/title_pref_typing_methods_listed"
+        android:key="@string/pref_typing_methods_listed_key"
+        android:title="@string/title_pref_typing_methods_listed" />
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="@bool/pref_typing_swipes_through_keys_default"
         android:key="@string/pref_typing_swipes_through_keys_key"

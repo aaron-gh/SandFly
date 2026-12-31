@@ -23,6 +23,7 @@ import android.os.Bundle;
 import android.provider.Settings;
 import android.text.format.Formatter;
 import android.widget.Toast;
+import androidx.preference.MultiSelectListPreference;
 import androidx.preference.Preference;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeypadKeys;
@@ -31,12 +32,15 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.SpeakPasswordSetting;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SpellDictionaries;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SpellingSettings;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordLanguage;
+import io.github.aaron_gh.sandfly.screenreader.preference.base.TypingMethodPrefFragment.TypingMethodPref;
+import io.github.aaron_gh.sandfly.screenreader.selector.TypingMethodControl;
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuGrants;
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 import io.github.aaron_gh.sandfly.utils.monitor.InputDeviceMonitor;
+import java.util.List;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
 
@@ -61,6 +65,19 @@ public class TypingFragment extends SandFlyLatencyReductionPreferenceFragment {
   @Override
   public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
     super.onCreatePreferences(savedInstanceState, rootKey);
+    MultiSelectListPreference typingMethods =
+        (MultiSelectListPreference) findPreferenceByResId(R.string.pref_typing_methods_listed_key);
+    if (typingMethods != null) {
+      List<TypingMethodPref> supported = TypingMethodControl.supported(getResources());
+      CharSequence[] entries = new CharSequence[supported.size()];
+      CharSequence[] values = new CharSequence[supported.size()];
+      for (int i = 0; i < supported.size(); i++) {
+        entries[i] = getString(supported.get(i).getTitleId());
+        values[i] = String.valueOf(supported.get(i).getMethod());
+      }
+      typingMethods.setEntries(entries);
+      typingMethods.setEntryValues(values);
+    }
     Preference deleteLearned =
         findPreferenceByResId(R.string.pref_sandfly_keyboard_delete_learned_words_key);
     if (deleteLearned != null) {

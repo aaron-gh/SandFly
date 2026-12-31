@@ -10,7 +10,7 @@ To open the typing settings, go to **Typing** in SandFly settings. The screen ha
 
 - **Keyboard echo**: what SandFly reads as you type with each kind of keyboard. See [](#typing-keyboard-echo).
 - **Double-tap moves cursor to start or end**. See [](#typing-double-tap-cursor).
-- **On-screen keyboard**: **Typing method** (with **PIN pad typing**), **Swipe from key to key with every typing method**, **Touch and hold delay when typing**, **Hold keys down after the touch and hold delay**, **Typing focus delay**, **Announce keyboard keys faster**, **Typing sounds** and **Speak password keys without headphones**. See [](#typing-on-screen-keyboard).
+- **On-screen keyboard**: **Typing method** (with **PIN pad typing**), **Typing methods to switch between**, **Swipe from key to key with every typing method**, **Touch and hold delay when typing**, **Hold keys down after the touch and hold delay**, **Typing focus delay**, **Announce keyboard keys faster**, **Typing sounds** and **Speak password keys without headphones**. See [](#typing-on-screen-keyboard).
 - **Physical keyboard**: shown only while a physical keyboard is connected. See [](#typing-physical-keyboard).
 - **Spelling**: **Spell checker**, **Spell checker language**, and **Download dictionary** or **Delete dictionary**. See [](#keyboards-word-suggestions).
 - **Other ways to type**: **Dictation**, **Handwriting keyboard**, **Wait after writing** and **Handwriting keyboard gestures**. See [](#typing-dictation) and [](#typing-handwriting).
@@ -42,6 +42,13 @@ With any method, you can also use split-tap: hold one finger on a key, and tap t
 Some keyboards built on older versions of Android's open-source keyboard, such as HeliBoard and OpenBoard, type the key under your finger themselves when you lift it, whatever the typing method. With these keyboards, SandFly doesn't type the key again on lift.
 
 On Android 13 and later, choosing **Hold finger to select any key, then lift**, **Hold finger to select any key, then lift. Double-tap for Enter, Done, or Send.** or **Tap any key to type it, or hold finger to select any key, then lift** sets **Typing focus delay** to 0.15 seconds. See [](#typing-focus-delay).
+
+#### Switch typing methods {#typing-method-switch}
+
+**Typing** > **Typing methods to switch between** chooses the typing methods that the **Typing method menu** command and the **Typing method** reading control offer, in the order of **Typing** > **Typing method**. All methods are included by default.
+
+- **Typing method menu**, in the **Text editing** group of **Commands**, opens a menu of these methods, with ", in use" after the method in use. Choosing one sets **Typing** > **Typing method**, and SandFly says its name. It has no gesture until you assign one.
+- The **Typing method** reading control, off by default, sets the next or previous of these methods with a swipe up or down, and SandFly says its name. With fewer than two methods, SandFly says "Only one typing method to switch between" or "No typing methods to switch between" and the setting stays. Add it in **Reading controls**; see [](#commands). The **Typing method: next value** and **Typing method: previous value** commands, in **Setting values**, do the same without selecting the reading control.
 
 #### Touch and hold a key {#typing-touch-and-hold}
 
