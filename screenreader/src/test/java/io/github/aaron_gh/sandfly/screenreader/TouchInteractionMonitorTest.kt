@@ -1480,6 +1480,72 @@ class TouchInteractionMonitorTest {
   }
 
   /**
+   * Turns Single-tap to activate and Double-tap after a swipe on with No delay, and focuses an item
+   * at (100, 150, 300, 250), where the tests tap, as a swipe does.
+   */
+  private fun itemFocusedBySwipeUnderTheTaps() {
+    SharedPreferencesUtils.getSharedPreferences(service)
+      .edit()
+      .putBoolean(service.getString(R.string.pref_single_tap_key), true)
+      .putBoolean(service.getString(R.string.pref_double_tap_after_swipe_key), true)
+      .putString(service.getString(R.string.pref_touch_focus_time_out_key), "60")
+      .commit()
+    mainLooper.idle()
+    focusItem(Rect(100, 150, 300, 250), FocusActionInfo.LOGICAL_NAVIGATION)
+  }
+
+  @Test
+  fun singleTapOnTheItemASwipeFocusedWaitsForASecondTapWithDoubleTapAfterASwipe() {
+    itemFocusedBySwipeUnderTheTaps()
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_MOVE, 160f, 200f, 40)
+    touchAt(ACTION_UP, 160f, 200f, 60)
+    runUntil(61)
+    assertEquals(listOf<Int>(), service.gestures)
+    assertEquals(listOf<Thread>(), reporter.requests)
+    runUntil(900)
+
+    // No second tap: the tap is explored, and nothing is activated.
+    assertEquals(listOf<Int>(), service.gestures)
+    assertEquals(1, reporter.requests.size)
+  }
+
+  @Test
+  fun doubleTapOnTheItemASwipeFocusedRunsTheDoubleTapCommandOnceWithDoubleTapAfterASwipe() {
+    itemFocusedBySwipeUnderTheTaps()
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_MOVE, 160f, 200f, 40)
+    touchAt(ACTION_UP, 160f, 200f, 60)
+    touchAt(ACTION_DOWN, 160f, 200f, 160)
+    touchAt(ACTION_MOVE, 160f, 200f, 200)
+    touchAt(ACTION_UP, 160f, 200f, 220)
+    runUntil(900)
+
+    assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
+    assertEquals(listOf<Thread>(), reporter.requests)
+  }
+
+  @Test
+  fun fingerHeldOnTheItemASwipeFocusedRunsTheDoubleTapAndHoldCommandWithDoubleTapAfterASwipe() {
+    SharedPreferencesUtils.getSharedPreferences(service)
+      .edit()
+      .putString(service.getString(R.string.pref_double_tap_and_hold_key), DoubleTapAndHold.COMMAND)
+      .commit()
+    itemFocusedBySwipeUnderTheTaps()
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    val holdMs = ViewConfiguration.getLongPressTimeout().toLong()
+    for (step in 1..(holdMs / 100 + 1)) {
+      touchAt(ACTION_MOVE, 160f, 200f, 100 * step)
+    }
+    runUntil(holdMs + 150)
+
+    assertEquals(listOf(GESTURE_DOUBLE_TAP_AND_HOLD), service.gestures)
+  }
+
+  /**
    * Turns Single-tap to activate on, with Double-tap after a swipe set to [afterSwipe], and focuses
    * an item away from where the tests tap.
    */

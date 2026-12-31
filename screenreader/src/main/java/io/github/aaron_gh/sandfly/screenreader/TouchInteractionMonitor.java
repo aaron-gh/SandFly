@@ -2709,6 +2709,15 @@ public class TouchInteractionMonitor
       requestTouchExploration("singleTapHeld");
       return true;
     }
+    if (doubleTapAfterSwipe.waits(event.getDownTime())) {
+      // Double-tap after a swipe: a tap on the item that the swipe focused waits for a second tap,
+      // as a tap anywhere else does, so the gesture matchers get its lift. A finger held still
+      // there still runs the double-tap-and-hold command.
+      if (GestureLog.getEnabled()) {
+        Log.d(DEBUG_GESTURE_TAG, "Tap on the focused item waits for a double tap after a swipe");
+      }
+      return false;
+    }
     keepMonitorTouchExplore = false;
     requestTouchExplorationDelayed.cancel();
     gestureDetector.clear();
