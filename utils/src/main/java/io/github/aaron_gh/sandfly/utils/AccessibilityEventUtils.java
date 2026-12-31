@@ -21,6 +21,7 @@ import static io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils.WIND
 
 import android.app.Notification;
 import android.os.Build;
+import android.os.Looper;
 import android.os.Parcelable;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
@@ -76,6 +77,16 @@ public class AccessibilityEventUtils {
     if (event == null) {
       return null;
     }
+    return SourceLookups.INSTANCE.lookUp(
+        event,
+        event.getWindowId(),
+        event.getEventType(),
+        Looper.myLooper() == Looper.getMainLooper(),
+        AccessibilityEventUtils::askForSource,
+        AccessibilityEventUtils::detach);
+  }
+
+  private static @Nullable AccessibilityNodeInfo askForSource(AccessibilityEvent event) {
     try {
       return event.getSource();
     } catch (IllegalStateException | SecurityException e) {
@@ -94,11 +105,30 @@ public class AccessibilityEventUtils {
     if (event == null) {
       return null;
     }
-    try {
-      return event.getSource(prefetchingStrategy);
-    } catch (IllegalStateException | SecurityException | NullPointerException e) {
-      return null;
-    }
+    return SourceLookups.INSTANCE.lookUp(
+        event,
+        event.getWindowId(),
+        event.getEventType(),
+        Looper.myLooper() == Looper.getMainLooper(),
+        record -> {
+          try {
+            return record.getSource(prefetchingStrategy);
+          } catch (IllegalStateException | SecurityException | NullPointerException e) {
+            return null;
+          }
+        },
+        AccessibilityEventUtils::detach);
+  }
+
+  /**
+   * A copy of the event to look its source up on another thread: before Android 13 the event is
+   * recycled once it is handled.
+   */
+  @SuppressWarnings("deprecation")
+  private static AccessibilityEvent detach(AccessibilityEvent event) {
+    return Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+        ? new AccessibilityEvent(event)
+        : AccessibilityEvent.obtain(event);
   }
 
   /** Returns window id from event, or WINDOW_ID_NONE. */

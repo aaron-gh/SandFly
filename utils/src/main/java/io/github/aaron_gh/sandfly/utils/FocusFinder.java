@@ -22,6 +22,7 @@ import static android.view.accessibility.AccessibilityNodeInfo.FOCUS_INPUT;
 import android.accessibilityservice.AccessibilityService;
 import android.os.Build;
 import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.annotation.IntDef;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
@@ -53,6 +54,19 @@ public class FocusFinder {
   /** The package of the service, whose own windows answer on its main thread. */
   public String packageName() {
     return service.getPackageName();
+  }
+
+  /**
+   * Returns the id of the window with input focus, from Android's list of windows, which asks no
+   * app, or {@link AccessibilityWindowInfoUtils#WINDOW_ID_NONE}.
+   */
+  public int inputFocusWindowId() {
+    for (AccessibilityWindowInfo window : AccessibilityServiceCompatUtils.getWindows(service)) {
+      if (window.isFocused()) {
+        return window.getId();
+      }
+    }
+    return AccessibilityWindowInfoUtils.WINDOW_ID_NONE;
   }
 
   /** Returns the view that has accessibility-focus. */
