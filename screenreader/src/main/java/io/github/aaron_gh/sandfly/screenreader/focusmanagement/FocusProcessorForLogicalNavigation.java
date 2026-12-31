@@ -4504,8 +4504,36 @@ public class FocusProcessorForLogicalNavigation {
     if (buffer == null || buffer.getSize() == 0) {
       return false;
     }
-    AccessibilityNodeInfoCompat target = buffer.getItems().get(buffer.getScope().getLast()).getNode();
-    LogUtils.d(TAG, "Last web item from the browse buffer: %s", target);
+    // A move can arrive between focusing the end of the page and Android reporting it. The
+    // old focus after the WebView would send the move to the end of the page a second time.
+    AccessibilityNodeInfoCompat entered = BrowseBuffers.unreportedBackwardPivot(buffer);
+    if (entered != null) {
+      LogUtils.d(TAG, "Web page already has focus before its event");
+      return navigateInBrowseBuffer(entered, navigationAction, eventId);
+    }
+    if (!buffer.getComplete()) {
+      // The end of the part read so far changes as the reader goes on. More swipes back
+      // count from the end of the page, just as moves past a partial read count forward.
+      waitingBrowseMove = navigationAction;
+      waitingBrowseSteps = 1;
+      BrowseBuffers.afterPageEnd(
+          buffer.getRoot(),
+          page -> {
+            int steps = Math.max(1, waitingBrowseSteps);
+            waitingBrowseSteps = 0;
+            if (isInActiveWindow(page.getRoot())) {
+              focusFromPageEnd(page, steps, navigationAction, eventId);
+            }
+          });
+      return true;
+    }
+    return focusFromPageEnd(buffer, 1, navigationAction, eventId);
+  }
+
+  private boolean focusFromPageEnd(
+      BrowseBuffer buffer, int steps, NavigationAction navigationAction, EventId eventId) {
+    AccessibilityNodeInfoCompat target = buffer.fromEnd(steps);
+    LogUtils.d(TAG, "Moving back %d from the end of the browse buffer: %s", steps, target);
     if (!setBrowseBufferFocus(target, navigationAction, eventId)) {
       return false;
     }

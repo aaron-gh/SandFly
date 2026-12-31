@@ -74,6 +74,10 @@ class BrowseBuffer(
    */
   val scope: IntRange = dialogScope()
 
+  /** A backward entry counts as the first step, with any further steps kept inside the dialog. */
+  fun fromEnd(steps: Int): AccessibilityNodeInfoCompat =
+    items[(scope.last - (steps - 1)).coerceAtLeast(scope.first)].node
+
   private fun dialogScope(): IntRange {
     for (i in items.indices.reversed()) {
       if (!items[i].shown) continue

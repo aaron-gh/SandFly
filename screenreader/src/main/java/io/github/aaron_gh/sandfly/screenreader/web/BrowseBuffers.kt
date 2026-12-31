@@ -31,6 +31,7 @@ import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.Role
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.concurrent.Executors
+import java.util.function.Consumer
 
 /**
  * The browse buffers of the web pages on the screen, one per window, built from each page's node
@@ -265,6 +266,17 @@ object BrowseBuffers {
     if (!focusEventsDue.remove(node)) return false
     val current = focusedItem ?: return false
     return itemFor(node) != current
+  }
+
+  /** The page item just focused, if its event is still on the way and the app confirms focus. */
+  @JvmStatic
+  fun unreportedBackwardPivot(buffer: BrowseBuffer): AccessibilityNodeInfoCompat? {
+    val item = focusedItem ?: return null
+    if (item !in focusEventsDue) return null
+    // At the first item the move should wrap as usual.
+    val index = buffer.itemIndex(item)
+    if (index !in buffer.scope || index == buffer.scope.first) return null
+    return item.takeIf { it.refresh() && it.isAccessibilityFocused }
   }
 
   /** Whether [node] is an item of a page's browse buffer itself, not only inside one. */
@@ -1101,6 +1113,22 @@ object BrowseBuffers {
     readAtOnce(windowId)
   }
 
+  /** Backward entry needs the end of this page. A longer prefix still has no known last item. */
+  @JvmStatic
+  fun afterPageEnd(page: AccessibilityNodeInfoCompat, move: Consumer<BrowseBuffer>) {
+    afterWholeRead(page.windowId, PageEnd(page, move))
+  }
+
+  private class PageEnd(
+    val page: AccessibilityNodeInfoCompat,
+    val move: Consumer<BrowseBuffer>,
+  ) : PendingMove {
+    override fun run(lastChance: Boolean) {
+      val buffer = buffers[page.windowId] ?: return
+      if (buffer.root == page && buffer.complete && buffer.size > 0) move.accept(buffer)
+    }
+  }
+
   /** Whether moves wait for more of a page to be read. */
   @JvmStatic
   fun hasPendingMoves(): Boolean = pendingMoves.isNotEmpty()
@@ -1143,8 +1171,10 @@ object BrowseBuffers {
    * Gives the moves waiting in window [windowId] the [items] read so far of [page], while its read
    * goes on: those whose item is read go on at once.
    */
-  private fun onReadProgress(windowId: Int, page: AccessibilityNodeInfoCompat, items: List<BrowseItem>) {
+  @VisibleForTesting
+  internal fun onReadProgress(windowId: Int, page: AccessibilityNodeInfoCompat, items: List<BrowseItem>) {
     if (pendingWindow != windowId || pendingMoves.isEmpty()) return
+    if (pendingMoves.first() is PageEnd) return
     val current = buffers[windowId] ?: return
     if (current.root != page) return
     // A whole buffer that the page changed under, as when a move's item is gone, gives way to the
@@ -1196,7 +1226,8 @@ object BrowseBuffers {
     }
   }
 
-  private fun finishRead(
+  @VisibleForTesting
+  internal fun finishRead(
     windowId: Int,
     page: AccessibilityNodeInfoCompat,
     items: List<BrowseItem>?,
