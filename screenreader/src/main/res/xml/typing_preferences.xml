@@ -47,6 +47,12 @@
         android:defaultValue="@bool/pref_keyboard_typing_sounds_default"
         android:key="@string/pref_keyboard_typing_sounds_key"
         android:title="@string/title_pref_keyboard_typing_sounds" />
+    <!-- Not stored: on while Android's secure setting speak_password is on. -->
+    <io.github.aaron_gh.sandfly.screenreader.preference.base.CommandSwitchPreference
+        android:defaultValue="false"
+        android:key="@string/pref_speak_password_keys_key"
+        android:persistent="false"
+        android:title="@string/title_pref_speak_password_keys" />
   </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
       android:key="pref_typing_category_physical_keyboard"

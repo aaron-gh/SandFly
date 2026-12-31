@@ -187,6 +187,7 @@ public class SandFlyPreferenceFilter {
     KEYBOARD_TYPING_SOUNDS(
         R.string.pref_keyboard_typing_sounds_key, HIDDEN_ON_TV | HIDDEN_ON_WATCH),
     PIN_PAD_TYPING(R.string.pref_pin_pad_typing_key, HIDDEN_ON_TV),
+    SPEAK_PASSWORD_KEYS(R.string.pref_speak_password_keys_key, HIDDEN_ON_TV),
     TYPING_LATENCY_SETTINGS(
         R.string.pref_typing_focus_time_out_key, HIDDEN_ON_TV | HIDDEN_TYPING_LATENCY_SETTING),
     TOUCH_LATENCY_SETTINGS(

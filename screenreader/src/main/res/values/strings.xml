@@ -7559,6 +7559,8 @@
   <string name="title_pref_cache_keyboard_keys">Announce keyboard keys faster</string>
   <!-- Typing > On-screen keyboard: switch that plays a sound for each character typed or deleted with an on-screen keyboard, the sounds of SandFly's braille keyboard. [CHAR_LIMIT=60] -->
   <string name="title_pref_keyboard_typing_sounds" tools:ignore="MissingTranslation">Typing sounds</string>
+  <!-- Typing > On-screen keyboard: switch that turns on Android's "speak passwords" setting, so that on-screen keyboards, such as those built on the Android open-source keyboard, give the keys of a password field their names instead of "Dot" while no headphones are connected. [CHAR_LIMIT=NONE] -->
+  <string name="title_pref_speak_password_keys" tools:ignore="MissingTranslation">Speak password keys without headphones</string>
   <!-- Title of the switch that speaks a list item a swipe moves to before the list has scrolled it into view. [CHAR LIMIT=NONE] -->
   <string name="title_pref_speak_items_before_scroll">Speak items before they scroll into view</string>
   <!-- Switch on the Navigation screen: when on, while the focused item is the last one of a list on screen, SandFly scrolls the list forward so that the next item is on screen before the next swipe, keeping part of the focused item on screen. [CHAR_LIMIT=NONE] -->
