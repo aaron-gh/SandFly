@@ -746,7 +746,9 @@ public final class GranularityTraversal {
                   eventId,
                   Feedback.nodeAction(
                       node, AccessibilityNodeInfoCompat.ACTION_SET_SELECTION, args)));
-      if (selectionMode) {
+      if (selectionMode && editing) {
+        // Only a field: its own event is what says a selection, and it says nothing for a selection
+        // grown towards the start. Text the app moves through is left alone here.
         armSelectionAnnouncement(node, text, start, end, forward);
       }
     }
