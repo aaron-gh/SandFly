@@ -344,6 +344,11 @@ public class CursorGranularityManager {
     return copySelection;
   }
 
+  /** Says what a copying mode move selected and deselected, for a move made outside the traversal. */
+  public void announceCopyChange(CharSequence selected, CharSequence deselected) {
+    granularityTraversal.announceCopyChange(selected, deselected);
+  }
+
   private List<CharSequence> navigableTexts() {
     List<CharSequence> texts = new ArrayList<>();
     for (AccessibilityNodeInfoCompat navigable : navigableNodes) {
