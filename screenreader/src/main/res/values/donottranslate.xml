@@ -580,6 +580,8 @@
     <string name="pref_category_others_key" translatable="false">pref_category_others_key</string>
     <string name="pref_cache_keyboard_keys" translatable="false">pref_cache_keyboard_keys</string>
     <string name="pref_keyboard_typing_sounds_key" translatable="false">pref_keyboard_typing_sounds</string>
+    <!-- Not stored: the switch shows Android's secure setting speak_password (SpeakPasswordSetting). -->
+    <string name="pref_speak_password_keys_key" translatable="false">pref_speak_password_keys</string>
     <!-- Whether double-tapping a text field that is being edited moves the cursor to the start or end of its text. -->
     <string name="pref_double_tap_moves_cursor_key" translatable="false">pref_double_tap_moves_cursor</string>
     <string name="pref_survey_setting_entry_point_key" translatable="false">pref_survey_setting_entry_point_key</string>
