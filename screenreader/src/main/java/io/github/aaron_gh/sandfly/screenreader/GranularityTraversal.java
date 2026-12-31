@@ -734,10 +734,9 @@ public final class GranularityTraversal {
                   Feedback.nodeAction(
                       node, AccessibilityNodeInfoCompat.ACTION_SET_SELECTION, args)));
     }
-    if (!selectionMode || appMovesThroughText(node)) {
+    if (!selectionMode) {
       // In copying mode the app's own selection event says what is selected, and the traversed text
-      // would say the same move a second time. Text the app moves through sends no event for a move
-      // made here, so what it selected is said here instead, as a line of web text already is.
+      // would say the same move a second time.
       sendViewTextTraversedAtGranularityEvent(
           range[0], range[1], forward, text, granularity, node, eventId);
     }
