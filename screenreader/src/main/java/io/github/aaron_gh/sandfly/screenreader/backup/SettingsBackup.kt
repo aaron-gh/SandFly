@@ -32,6 +32,7 @@ import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferen
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.actor.voicecommands.NotUnderstoodPhrases
+import io.github.aaron_gh.sandfly.screenreader.appwidgets.AppWidgetStore
 import io.github.aaron_gh.sandfly.screenreader.commands.RemovedCommands
 import io.github.aaron_gh.sandfly.screenreader.compositor.ActionsAvailable
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.RepeatedSymbols
@@ -120,6 +121,8 @@ object SettingsBackup {
       SandflyAccount.PREFS,
       SoundThemeOrigins.PREFS,
       PlaceMarkerStore.FILE,
+      // Widget ids, which belong to this phone's widget host.
+      AppWidgetStore.FILE,
       // The NVDA Remote channel key and the certificates trusted on this phone.
       NvdaRemotePrefs.SECRETS,
     )

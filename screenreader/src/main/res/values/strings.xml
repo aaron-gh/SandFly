@@ -9450,6 +9450,36 @@
     <string name="nvda_remote_no_link" tools:ignore="MissingTranslation">No NVDA Remote link in the focused item or on the clipboard</string>
     <!-- Question before an NVDA Remote link connects in the mode where the computer controls this phone. The placeholder is the relay server of the link. Buttons: Yes, No. [CHAR_LIMIT=NONE] -->
     <string name="nvda_remote_allow_control" tools:ignore="MissingTranslation">Allow <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> to control this phone?</string>
+    <!-- Title of the SandFly settings screen that adds widgets of other apps for SandFly to read, of the category of their commands in Commands, and of the item of the status readout that reads them. [CHAR_LIMIT=NONE] -->
+    <string name="title_app_widgets" tools:ignore="MissingTranslation">App widgets</string>
+    <!-- Item at the top of App widgets that lists the apps with widgets, to add one. Also the title of that list. [CHAR_LIMIT=NONE] -->
+    <string name="app_widgets_add" tools:ignore="MissingTranslation">Add widget</string>
+    <!-- Name of the command that speaks the text of a widget added in App widgets. %1$s is the name of the widget. [CHAR_LIMIT=NONE] -->
+    <string name="shortcut_read_app_widget" tools:ignore="MissingTranslation">Read widget: <xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g></string>
+    <!-- Spoken by Read widget, and the summary of a widget in App widgets, when the widget was removed by its app, the app was uninstalled, or the widget can't be shown. [CHAR_LIMIT=NONE] -->
+    <string name="app_widget_not_available" tools:ignore="MissingTranslation">Widget not available</string>
+    <!-- Spoken by Read widget when the widget shows no text. [CHAR_LIMIT=NONE] -->
+    <string name="app_widget_no_text" tools:ignore="MissingTranslation">No text in widget</string>
+    <!-- Action of a widget in App widgets that shows its text in a dialog. [CHAR_LIMIT=NONE] -->
+    <string name="app_widget_show_text" tools:ignore="MissingTranslation">Show text</string>
+    <!-- Action of a widget in App widgets that opens the widget's own settings, such as the city of a weather widget. [CHAR_LIMIT=NONE] -->
+    <string name="app_widget_configure" tools:ignore="MissingTranslation">Widget settings</string>
+    <!-- Action of a widget in App widgets that changes its name. Also the title of the dialog. [CHAR_LIMIT=NONE] -->
+    <string name="app_widget_rename" tools:ignore="MissingTranslation">Rename</string>
+    <!-- Action of a widget in App widgets that removes it, and the button that confirms it. [CHAR_LIMIT=NONE] -->
+    <string name="app_widget_remove" tools:ignore="MissingTranslation">Remove</string>
+    <!-- Title of the dialog that confirms removing a widget from App widgets. %1$s is the name of the widget. Buttons: Remove, Cancel. [CHAR_LIMIT=NONE] -->
+    <string name="app_widget_remove_title" tools:ignore="MissingTranslation">Remove <xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g>?</string>
+    <!-- Message when adding a widget was refused or cancelled, or its app was uninstalled meanwhile. [CHAR_LIMIT=NONE] -->
+    <string name="app_widget_not_added" tools:ignore="MissingTranslation">Widget not added</string>
+    <!-- Message when Add widget is chosen with the most widgets that can be added, 20, added already. [CHAR_LIMIT=NONE] -->
+    <string name="app_widgets_full" tools:ignore="MissingTranslation">Widget limit reached</string>
+    <!-- Message when Add widget is chosen and no app has widgets. [CHAR_LIMIT=NONE] -->
+    <string name="app_widgets_none_installed" tools:ignore="MissingTranslation">No apps with widgets</string>
+    <!-- A name and a text as one item: the name of a widget, made of the app's name and the widget's name, such as "Weather: Forecast", and a widget's name and its text in the status readout, such as "Bus: 12:05". [CHAR_LIMIT=NONE] -->
+    <string name="app_widget_label_value" tools:ignore="MissingTranslation"><xliff:g id="name" example="Weather">%1$s</xliff:g>: <xliff:g id="value" example="Forecast">%2$s</xliff:g></string>
+    <!-- Setting in Verbosity > Status readout, right after the App widgets item: chooses which of the widgets added in App widgets the status readout reads. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_status_app_widgets" tools:ignore="MissingTranslation">Widgets in status readout</string>
   <!-- Talkback service detail intro for Android T and above. [CHAR_LIMIT=NONE] -->
   <string name="sandfly_service_intro">SandFly provides spoken feedback so that you can use your device without looking at the screen. SandFly can be helpful for people who have difficulty seeing the screen.</string>
 </resources>

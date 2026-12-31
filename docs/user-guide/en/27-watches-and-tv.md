@@ -53,7 +53,7 @@ On watches:
 - **Version history** and **Privacy policy** show the address of the page when the watch has no browser.
 - Macros don't offer the steps **Open settings page**, **Set volume**, **Set ringer mode**, **Press keys**, **Show message**, **Fetch link**, **Translate text** and **Share text**. See [](#macros).
 
-These features aren't available on watches, and their settings aren't shown: scripts, place markers, the screen grid, NVDA Remote, direct touch, **Double tap taps the screen**, back tap, shake, edge and corner gesture settings, **Hold, then gesture** and **Tap, then swipe** gestures, the braille keyboard, the handwriting keyboard, the SandFly keyboard, on-device AI, **Use SandFly as the wallpaper**, **Speaker when away from your ear**, **Reset accessibility audio after calls**, **Volume key shortcuts with the screen off**, and **Show instructions for turning off SandFly**.
+These features aren't available on watches, and their settings aren't shown: scripts, place markers, app widgets, the screen grid, NVDA Remote, direct touch, **Double tap taps the screen**, back tap, shake, edge and corner gesture settings, **Hold, then gesture** and **Tap, then swipe** gestures, the braille keyboard, the handwriting keyboard, the SandFly keyboard, on-device AI, **Use SandFly as the wallpaper**, **Speaker when away from your ear**, **Reset accessibility audio after calls**, **Volume key shortcuts with the screen off**, and **Show instructions for turning off SandFly**.
 
 For notifications on Samsung watches, see [](#notifications).
 
@@ -97,7 +97,7 @@ SandFly doesn't handle the arrow and select buttons while the on-screen keyboard
 
 On TVs:
 
-- Settings for features that need a touch screen or a phone aren't shown, such as **Gestures**, **Practice gestures**, **Gesture trainer**, **Direct touch**, **Screen grid**, **Status readout**, **Use SandFly's overview**, **Use SandFly's notification list**, **Speaker when away from your ear** and **Image and screen descriptions**. The **SandFly menu** and **Reading controls** settings screens aren't shown either.
+- Settings for features that need a touch screen or a phone aren't shown, such as **Gestures**, **Practice gestures**, **Gesture trainer**, **Direct touch**, **Screen grid**, **App widgets**, **Status readout**, **Use SandFly's overview**, **Use SandFly's notification list**, **Speaker when away from your ear** and **Image and screen descriptions**. The **SandFly menu** and **Reading controls** settings screens aren't shown either.
 - Pause SandFly isn't available, and **Resume SandFly** isn't shown. See [](#pause).
 - **Help & feedback** > **SandFly tutorial** opens the TV tutorial where the TV has one. Otherwise the item is named **Help**.
 - **New features in SandFly** isn't shown.

@@ -2139,6 +2139,10 @@ local sf = {
       send('settings.setSummary', keyed(key, { text = text ~= nil and tostring(text) or nil }))
     end,
   },
+  widgets = {
+    list = function() return call('widgets.list') or {} end,
+    text = function(id) return await(call('widgets.text', { id = tonumber(id) or 0 })) end,
+  },
   clipboard = {
     get = function() return call('clipboard.get') end,
     set = function(text) send('clipboard.set', { text = tostring(text) }) end,

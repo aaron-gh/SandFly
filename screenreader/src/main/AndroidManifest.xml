@@ -401,6 +401,14 @@
             </intent-filter>
         </activity-alias>
 
+        <!-- Adds a widget to SandFly's widget host: Android's dialog to allow creating widgets and
+             the widget's settings show over it. -->
+        <activity
+            android:name="io.github.aaron_gh.sandfly.screenreader.appwidgets.AppWidgetAddActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@style/BlankActivityTheme" />
+
         <!-- Runs the macro of a home screen shortcut. Not exported: the launcher starts pinned
              shortcuts as SandFly through LauncherApps.startShortcut. -->
         <activity
