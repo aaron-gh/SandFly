@@ -249,7 +249,7 @@ public class EditBufferUeb2WithPartial implements EditBuffer {
     }
     String currentTranslation =
         SentenceCapitalization.apply(
-            SentenceCapitalization.shouldCapitalize(context, imeConnection),
+            SentenceCapitalization.capitalizationLocale(context, imeConnection),
             translator.translateToPrint(holdings));
     imeConnection.inputConnection.commitText(currentTranslation, 1);
 

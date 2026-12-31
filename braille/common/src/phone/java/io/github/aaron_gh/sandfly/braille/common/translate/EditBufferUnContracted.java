@@ -25,6 +25,7 @@ import android.content.res.Resources;
 import android.text.TextUtils;
 import android.view.KeyEvent;
 import android.view.inputmethod.InputConnection;
+import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import io.github.aaron_gh.sandfly.braille.common.BrailleCommonUtils;
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection;
@@ -37,6 +38,7 @@ import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
 import io.github.aaron_gh.sandfly.utils.input.HiddenFieldEcho;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.nio.ByteBuffer;
+import java.util.Locale;
 import java.util.Optional;
 
 /**
@@ -76,7 +78,8 @@ public class EditBufferUnContracted implements EditBuffer {
   protected final BrailleWord holdings = new BrailleWord();
   protected int lastCommitIndexOfHoldings = NO_CURSOR;
   /** Whether the word in holdings starts a sentence and so gets a capital first letter. */
-  private boolean capitalizeHoldings;
+  /** The language to capitalize the holdings in, at the start of a sentence; null for none. */
+  @Nullable private Locale capitalizeHoldings;
   private boolean numberSignAddedAutomatically;
   private final StringBuilder typedIntoFieldThatHidesText = new StringBuilder();
 
@@ -92,7 +95,7 @@ public class EditBufferUnContracted implements EditBuffer {
   public String appendBraille(ImeConnection imeConnection, BrailleCharacter brailleCharacter) {
     String result = "";
     if (holdings.isEmpty()) {
-      capitalizeHoldings = SentenceCapitalization.shouldCapitalize(context, imeConnection);
+      capitalizeHoldings = SentenceCapitalization.capitalizationLocale(context, imeConnection);
       startWordInNumbersInNumberField(imeConnection, brailleCharacter);
     }
     String previousTranslation =
