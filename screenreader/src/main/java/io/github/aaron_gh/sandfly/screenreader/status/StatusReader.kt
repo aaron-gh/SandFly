@@ -59,6 +59,7 @@ enum class StatusItem(@StringRes val title: Int, @StringRes val summary: Int = 0
   RINGER(R.string.status_item_ringer, R.string.status_item_ringer_summary),
   AIRPLANE_MODE(R.string.status_item_airplane_mode, R.string.status_item_airplane_mode_summary),
   HIDDEN_SCREEN(R.string.status_item_hidden_screen, R.string.status_item_hidden_screen_summary),
+  APP_WIDGETS(R.string.title_app_widgets),
 }
 
 /**
@@ -165,17 +166,22 @@ class StatusReader(private val context: Context, private val batteryMonitor: Bat
   /**
    * Describes the items turned on in the status readout settings, in their order. Without
    * [askForLocation], it never asks for the location permission that the Wi-Fi name needs, for when
-   * the user did not just ask for the status.
+   * the user did not just ask for the status. [appWidgets] are the texts of the App widgets item,
+   * which the caller reads first, as reading widgets can take a while.
    */
   @JvmOverloads
   fun describe(
     items: List<StatusItem> =
       StatusSettings.enabledItems(SharedPreferencesUtils.getSharedPreferences(context)),
     askForLocation: Boolean = true,
+    appWidgets: List<String> = emptyList(),
   ): String =
-    items.mapNotNull { describe(it, askForLocation) }.filter { it.isNotBlank() }.joinToString(", ")
+    items
+      .mapNotNull { describe(it, askForLocation, appWidgets) }
+      .filter { it.isNotBlank() }
+      .joinToString(", ")
 
-  private fun describe(item: StatusItem, askForLocation: Boolean): String? =
+  private fun describe(item: StatusItem, askForLocation: Boolean, appWidgets: List<String>): String? =
     when (item) {
       StatusItem.TIME -> DateTimeUtils.getCurrentTime(context)
       StatusItem.DAY_OF_WEEK -> DateTimeUtils.getCurrentDayOfWeek(context)
@@ -191,6 +197,7 @@ class StatusReader(private val context: Context, private val batteryMonitor: Bat
         if (isAirplaneModeOn()) context.getString(R.string.status_airplane_mode) else null
       StatusItem.HIDDEN_SCREEN ->
         if (screenHidden.asBoolean) context.getString(R.string.screen_dimmed) else null
+      StatusItem.APP_WIDGETS -> appWidgets.joinToString(", ").ifEmpty { null }
     }
 
   @Suppress("DEPRECATION") // connectionInfo is the only way to get the name without a callback.
@@ -444,6 +451,7 @@ class StatusReader(private val context: Context, private val batteryMonitor: Bat
         StatusItem.RINGER,
         StatusItem.AIRPLANE_MODE,
         StatusItem.HIDDEN_SCREEN,
+        StatusItem.APP_WIDGETS,
       )
   }
 }

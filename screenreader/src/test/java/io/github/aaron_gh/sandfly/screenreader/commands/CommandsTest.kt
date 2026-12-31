@@ -124,6 +124,8 @@ class CommandsTest {
         R.string.shortcut_value_toggle_item_monitoring,
         R.string.shortcut_value_toggle_tap_to_move_focus,
         R.string.shortcut_value_keyboard_app_name,
+        R.string.shortcut_value_braille_command_line,
+        R.string.shortcut_value_keyboard_command_line,
         R.string.shortcut_value_toggle_do_not_disturb,
         R.string.shortcut_value_toggle_explore_by_touch,
         R.string.shortcut_value_toggle_keep_screen_on,

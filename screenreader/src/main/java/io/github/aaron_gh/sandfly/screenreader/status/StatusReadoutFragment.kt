@@ -22,8 +22,12 @@ import android.os.Bundle
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.preference.CheckBoxPreference
+import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.appwidgets.AppWidgetReader
+import io.github.aaron_gh.sandfly.screenreader.appwidgets.AppWidgetStore
 import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.screenreader.preference.base.announce
 import io.github.aaron_gh.sandfly.screenreader.preference.base.positionText
@@ -32,28 +36,84 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /**
  * Chooses which items the status gesture speaks, and their order. Each item has Move up and Move
- * down accessibility actions, which screen reader users reach from the actions menu.
+ * down accessibility actions, which screen reader users reach from the actions menu. Right after
+ * App widgets, while it is on, Widgets in status readout chooses the widgets it reads.
  */
 class StatusReadoutFragment : SandFlyBaseFragment() {
   private lateinit var prefs: SharedPreferences
+  private lateinit var widgetsRow: Preference
+
+  /** Items this device doesn't have, which aren't shown. */
+  private var hidden: Set<StatusItem> = emptySet()
 
   public override fun getTitle(): CharSequence = getText(R.string.title_pref_status_readout)
 
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     val context = requireContext()
     prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    hidden = if (AppWidgetReader.isSupported(context)) emptySet() else setOf(StatusItem.APP_WIDGETS)
     val screen = preferenceManager.createPreferenceScreen(context)
-    StatusSettings.order(prefs).forEachIndexed { index, item ->
-      screen.addPreference(StatusItemPreference(context, item).apply { order = index })
+    shownOrder().forEachIndexed { index, item ->
+      screen.addPreference(StatusItemPreference(context, item).apply { order = index * 2 })
     }
+    widgetsRow =
+      Preference(context).apply {
+        key = KEY_WIDGETS_ROW
+        isPersistent = false
+        isIconSpaceReserved = false
+        layoutResource = R.layout.listitem_2texts
+        setTitle(R.string.title_pref_status_app_widgets)
+        setOnPreferenceClickListener {
+          chooseWidgets()
+          true
+        }
+      }
+    screen.addPreference(widgetsRow)
     preferenceScreen = screen
+    placeWidgetsRow()
+  }
+
+  override fun onResume() {
+    super.onResume()
+    // Widgets can have been added or removed in App widgets.
+    placeWidgetsRow()
+  }
+
+  private fun shownOrder(): List<StatusItem> = StatusSettings.order(prefs).filter { it !in hidden }
+
+  /** Puts Widgets in status readout right after App widgets, shown while it is on and has widgets. */
+  private fun placeWidgetsRow() {
+    val index = shownOrder().indexOf(StatusItem.APP_WIDGETS)
+    widgetsRow.order = index * 2 + 1
+    widgetsRow.isVisible =
+      index >= 0 &&
+        StatusSettings.isEnabled(prefs, StatusItem.APP_WIDGETS) &&
+        AppWidgetStore.read(requireContext()).isNotEmpty()
+  }
+
+  /** Asks which widgets the status readout reads, and saves each change at once. */
+  private fun chooseWidgets() {
+    val context = requireContext()
+    val widgets = AppWidgetStore.read(context)
+    if (widgets.isEmpty()) return
+    MaterialAlertDialogBuilder(requireActivity())
+      .setTitle(R.string.title_pref_status_app_widgets)
+      .setMultiChoiceItems(
+        widgets.map { it.name }.toTypedArray<CharSequence>(),
+        widgets.map { it.inStatus }.toBooleanArray(),
+      ) { _, which, checked ->
+        AppWidgetStore.setInStatus(context, widgets[which].id, checked)
+      }
+      .setPositiveButton(android.R.string.ok, null)
+      .show()
   }
 
   private fun move(item: StatusItem, offset: Int): Boolean {
-    val newIndex = StatusSettings.move(prefs, item, offset) ?: return false
-    StatusSettings.order(prefs).forEachIndexed { index, it ->
-      findPreference<StatusItemPreference>(it.name)?.order = index
+    val newIndex = StatusSettings.move(prefs, item, offset, hidden) ?: return false
+    shownOrder().forEachIndexed { index, it ->
+      findPreference<StatusItemPreference>(it.name)?.order = index * 2
     }
+    placeWidgetsRow()
     focusAfterMove(newIndex)
     return true
   }
@@ -65,7 +125,10 @@ class StatusReadoutFragment : SandFlyBaseFragment() {
    */
   private fun focusAfterMove(index: Int) {
     val list = listView ?: return
-    val count = preferenceScreen.preferenceCount
+    val count = shownOrder().size
+    // Widgets in status readout is a row of its own, after App widgets, when it is shown.
+    val widgetsIndex = shownOrder().indexOf(StatusItem.APP_WIDGETS)
+    val position = if (widgetsRow.isVisible && widgetsIndex in 0 until index) index + 1 else index
     list.post {
       list.addOnLayoutChangeListener(
         object : View.OnLayoutChangeListener {
@@ -81,8 +144,8 @@ class StatusReadoutFragment : SandFlyBaseFragment() {
             oldBottom: Int,
           ) {
             list.removeOnLayoutChangeListener(this)
-            list.scrollToPosition(index)
-            val row = list.findViewHolderForAdapterPosition(index)?.itemView ?: return
+            list.scrollToPosition(position)
+            val row = list.findViewHolderForAdapterPosition(position)?.itemView ?: return
             row.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
             announce(row, positionText(row, index, count))
           }
@@ -104,6 +167,10 @@ class StatusReadoutFragment : SandFlyBaseFragment() {
       isChecked = StatusSettings.isEnabled(prefs, item)
       setOnPreferenceChangeListener { _, newValue ->
         StatusSettings.setEnabled(prefs, item, newValue as Boolean)
+        if (item == StatusItem.APP_WIDGETS) {
+          // After the click is handled, as showing the row changes the list.
+          listView?.post { if (isAdded) placeWidgetsRow() }
+        }
         true
       }
     }
@@ -111,11 +178,15 @@ class StatusReadoutFragment : SandFlyBaseFragment() {
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
       super.onBindViewHolder(holder)
       // Rows are reused for other items, so every bind replaces the actions.
-      val order = StatusSettings.order(prefs)
+      val order = shownOrder()
       val index = order.indexOf(item)
       setMoveActions(holder.itemView, index, order.size, { order.map { context.getString(it.title) } }) {
         move(item, it)
       }
     }
+  }
+
+  private companion object {
+    const val KEY_WIDGETS_ROW = "status_app_widgets"
   }
 }

@@ -165,6 +165,8 @@ public class SandFlyPreferenceFilter {
     SCRIPTS(R.string.pref_scripts_key, HIDDEN_ON_WATCH),
     // Place markers are on phones only; the watch build hides their reading control and commands.
     PLACE_MARKERS(R.string.pref_place_markers_key, HIDDEN_ON_WATCH),
+    // Watches have no app widgets, and TVs have none to read.
+    APP_WIDGETS(R.string.pref_app_widgets_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
     // The screen grid taps with dispatched gestures, on phones and tablets only.
     SCREEN_GRID(R.string.pref_screen_grid_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
     // Only phones and tablets have SandFly's wallpaper.
@@ -187,6 +189,7 @@ public class SandFlyPreferenceFilter {
     KEYBOARD_TYPING_SOUNDS(
         R.string.pref_keyboard_typing_sounds_key, HIDDEN_ON_TV | HIDDEN_ON_WATCH),
     PIN_PAD_TYPING(R.string.pref_pin_pad_typing_key, HIDDEN_ON_TV),
+    SPEAK_PASSWORD_KEYS(R.string.pref_speak_password_keys_key, HIDDEN_ON_TV),
     TYPING_LATENCY_SETTINGS(
         R.string.pref_typing_focus_time_out_key, HIDDEN_ON_TV | HIDDEN_TYPING_LATENCY_SETTING),
     TOUCH_LATENCY_SETTINGS(

@@ -10,7 +10,7 @@ To open the typing settings, go to **Typing** in SandFly settings. The screen ha
 
 - **Keyboard echo**: what SandFly reads as you type with each kind of keyboard. See [](#typing-keyboard-echo).
 - **Double-tap moves cursor to start or end**. See [](#typing-double-tap-cursor).
-- **On-screen keyboard**: **Typing method** (with **PIN pad typing**), **Swipe from key to key with every typing method**, **Touch and hold delay when typing**, **Hold keys down after the touch and hold delay**, **Typing focus delay**, **Announce keyboard keys faster** and **Typing sounds**. See [](#typing-on-screen-keyboard).
+- **On-screen keyboard**: **Typing method** (with **PIN pad typing**), **Swipe from key to key with every typing method**, **Touch and hold delay when typing**, **Hold keys down after the touch and hold delay**, **Typing focus delay**, **Announce keyboard keys faster**, **Typing sounds** and **Speak password keys without headphones**. See [](#typing-on-screen-keyboard).
 - **Physical keyboard**: shown only while a physical keyboard is connected. See [](#typing-physical-keyboard).
 - **Spelling**: **Spell checker**, **Spell checker language**, and **Download dictionary** or **Delete dictionary**. See [](#keyboards-word-suggestions).
 - **Other ways to type**: **Dictation**, **Handwriting keyboard**, **Wait after writing** and **Handwriting keyboard gestures**. See [](#typing-dictation) and [](#typing-handwriting).
@@ -39,7 +39,7 @@ With any method, you can also use split-tap: hold one finger on a key, and tap t
 - **Lift to type**: lifting your finger types a key, whatever the typing method.
 - **Double-tap**: a key needs a double-tap, whatever the typing method.
 
-Keyboards built on Android's open-source keyboard, such as HeliBoard, OpenBoard, FUTO Keyboard and Simple Keyboard, type the key under your finger themselves when you lift it, whatever the typing method. With these keyboards, SandFly doesn't type the key again on lift.
+Some keyboards built on older versions of Android's open-source keyboard, such as HeliBoard and OpenBoard, type the key under your finger themselves when you lift it, whatever the typing method. With these keyboards, SandFly doesn't type the key again on lift.
 
 On Android 13 and later, choosing **Hold finger to select any key, then lift**, **Hold finger to select any key, then lift. Double-tap for Enter, Done, or Send.** or **Tap any key to type it, or hold finger to select any key, then lift** sets **Typing focus delay** to 0.15 seconds. See [](#typing-focus-delay).
 
@@ -74,6 +74,12 @@ You can also change the delay while you type with the **Typing focus delay** rea
 #### Typing sounds {#typing-sounds}
 
 With **Typing** > **Typing sounds** on, SandFly plays a sound for each character that you type or delete while an on-screen keyboard is shown, with every typing method: the braille keyboard's typing sounds for a character, a space, a new line and a deleted character. This is useful with **Tap or lift on any key to type it, without touch exploration on the keyboard**, where SandFly doesn't read the keys under your finger. A word that the keyboard replaces, such as a correction or a suggestion, plays no sound. The sounds play while sound feedback is on, at the SandFly sound volume, and a sound theme can replace them. A sound that the theme gives **Character typed** or another typing sound in **Sounds for more events** plays in its place (see [](#sound-themes-event-sounds)). The braille keyboard has its own **Typing sounds** setting. It's off by default. Not on watches.
+
+#### Speak password keys without headphones {#typing-password-keys}
+
+In a password field, the AOSP keyboard and other keyboards built on it name every key "Dot" while no headphones are connected, so SandFly says "Dot" for each key that you explore. **Typing** > **Speak password keys without headphones** turns on the Android setting that makes these keyboards name the keys, as they do with headphones, also through the phone speaker. Turning it off sets the Android setting off again. Keyboards that don't read the Android setting aren't affected. It's off by default.
+
+The setting needs the permission to change secure settings. With Shizuku running, turning the switch on grants it. Without Shizuku, the switch is unavailable, and its description has the adb command that grants the permission. See [](#updates-adb).
 
 #### Swipes and the keyboard {#typing-swipes-keyboard}
 

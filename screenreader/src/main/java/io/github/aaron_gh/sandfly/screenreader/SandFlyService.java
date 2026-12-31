@@ -1710,6 +1710,11 @@ public class SandFlyService extends AccessibilityServiceCompat
         if (processorEventQueue != null) processorEventQueue.prepareWebFocus(event);
       }
     }
+    if (eventType == AccessibilityEvent.TYPE_VIEW_CLICKED && focuser != null) {
+      // Where Android runs the double tap, the click is all that shows the focused item activated,
+      // for focus to return to it after Back.
+      focuser.onViewClicked(event);
+    }
     // Some launchers, such as Hyperion, don't report that their home screen is shown again after
     // the apps list, so Android's copy of its nodes keeps them hidden, and only the dock can be
     // reached until the copy is cleared.
@@ -2988,6 +2993,29 @@ public class SandFlyService extends AccessibilityServiceCompat
   /** The gesture settings, or null before the service has connected. */
   public @Nullable GestureShortcutMapping getGestureShortcutMapping() {
     return gestureShortcutMapping;
+  }
+
+  /**
+   * Runs [text], typed in braille or on a physical keyboard, as a voice command, or says that voice
+   * commands aren't available while the screen is locked.
+   */
+  public void runTypedCommand(String text) {
+    if (voiceCommandActor != null && !sayIfVoiceCommandsLocked()) {
+      voiceCommandActor.runTypedCommand(text);
+    }
+  }
+
+  /**
+   * Says that voice commands aren't available while the screen is locked, when it is, and returns
+   * whether it is.
+   */
+  public boolean sayIfVoiceCommandsLocked() {
+    if (voiceCommandActor == null) {
+      return false;
+    }
+    @Nullable CharSequence menuGesture =
+        gestureShortcutMapping != null ? gestureShortcutMapping.nodeMenuShortcut() : null;
+    return voiceCommandActor.sayIfScreenLocked(menuGesture != null ? menuGesture.toString() : "");
   }
 
   public SpeechControllerImpl getSpeechController() {
@@ -4328,7 +4356,8 @@ public class SandFlyService extends AccessibilityServiceCompat
               @Nullable SandFlyKey sandFlyKey = keyComboManager.getSandFlyKey();
               return (sandFlyKey != null && sandFlyKey.isKey(event))
                   || keyComboManager.isSandFlyKeyPressed(event);
-            });
+            },
+            this::runTypedCommand);
 
     accelerometerGestures =
         new AccelerometerGestures(

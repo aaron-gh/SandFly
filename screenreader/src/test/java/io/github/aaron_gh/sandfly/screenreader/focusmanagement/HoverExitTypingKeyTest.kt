@@ -16,6 +16,8 @@
 
 package io.github.aaron_gh.sandfly.screenreader.focusmanagement
 
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration.isLatinImeKeyClass
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration.typesOnHoverExit
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -24,27 +26,58 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** Keys of keyboards built on LatinIME type themselves when touch exploration's hover exits. */
+/**
+ * Keys of keyboards forked from LatinIME before 2019 type themselves when touch exploration's hover
+ * exits; keys that LatinIME marks as text entry keys type only on a click.
+ */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class HoverExitTypingKeyTest {
+  private fun key(className: String?, textEntryKey: Boolean): AccessibilityNodeInfoCompat =
+    AccessibilityNodeInfoCompat.obtain().apply {
+      this.className = className
+      isTextEntryKey = textEntryKey
+    }
+
   @Test
-  fun latinImeKeyboardKeysTypeOnHoverExit() {
-    assertTrue(typesOnHoverExit("helium314.keyboard.keyboard.Key"))
-    assertTrue(typesOnHoverExit("helium314.keyboard.keyboard.Key\$Spacer"))
-    assertTrue(typesOnHoverExit("com.android.inputmethod.keyboard.Key"))
-    assertTrue(typesOnHoverExit("org.dslul.openboard.inputmethod.keyboard.Key"))
-    assertTrue(typesOnHoverExit("org.futo.inputmethod.keyboard.Key"))
-    assertTrue(typesOnHoverExit("rkr.simplekeyboard.inputmethod.keyboard.Key"))
+  fun latinImeKeyClasses() {
+    assertTrue(isLatinImeKeyClass("helium314.keyboard.keyboard.Key"))
+    assertTrue(isLatinImeKeyClass("helium314.keyboard.keyboard.Key\$Spacer"))
+    assertTrue(isLatinImeKeyClass("com.android.inputmethod.keyboard.Key"))
+    assertTrue(isLatinImeKeyClass("org.dslul.openboard.inputmethod.keyboard.Key"))
   }
 
   @Test
-  fun otherKeysDoNot() {
+  fun otherClassesAreNotLatinImeKeys() {
+    assertFalse(isLatinImeKeyClass(null))
+    assertFalse(isLatinImeKeyClass("android.widget.Button"))
+    assertFalse(isLatinImeKeyClass("android.view.View"))
+    assertFalse(isLatinImeKeyClass("android.inputmethodservice.Keyboard\$Key"))
+    assertFalse(isLatinImeKeyClass("com.example.keyboard.KeyView"))
+    assertFalse(isLatinImeKeyClass("Key"))
+  }
+
+  @Test
+  fun unmarkedLatinImeKeys_typeOnHoverExit() {
+    // HeliBoard and OpenBoard.
+    assertTrue(typesOnHoverExit(key("helium314.keyboard.keyboard.Key", textEntryKey = false)))
+    assertTrue(
+      typesOnHoverExit(key("org.dslul.openboard.inputmethod.keyboard.Key", textEntryKey = false))
+    )
+  }
+
+  @Test
+  fun textEntryLatinImeKeys_typeOnlyOnClick() {
+    // The AOSP and GrapheneOS keyboards.
+    assertFalse(typesOnHoverExit(key("com.android.inputmethod.keyboard.Key", textEntryKey = true)))
+  }
+
+  @Test
+  fun otherKeys_doNotTypeOnHoverExit() {
     assertFalse(typesOnHoverExit(null))
-    assertFalse(typesOnHoverExit("android.widget.Button"))
-    assertFalse(typesOnHoverExit("android.view.View"))
-    assertFalse(typesOnHoverExit("android.inputmethodservice.Keyboard\$Key"))
-    assertFalse(typesOnHoverExit("com.example.keyboard.KeyView"))
-    assertFalse(typesOnHoverExit("Key"))
+    assertFalse(typesOnHoverExit(key("android.widget.Button", textEntryKey = false)))
+    assertFalse(
+      typesOnHoverExit(key("android.inputmethodservice.Keyboard\$Key", textEntryKey = true))
+    )
   }
 }

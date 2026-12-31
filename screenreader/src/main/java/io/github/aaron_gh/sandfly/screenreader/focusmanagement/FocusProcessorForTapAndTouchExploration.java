@@ -162,24 +162,34 @@ public class FocusProcessorForTapAndTouchExploration {
 
   /**
    * The class of the keys of keyboards built on Android's open-source keyboard (LatinIME), such as
-   * HeliBoard, OpenBoard, FUTO Keyboard and Simple Keyboard: {@code <package>.keyboard.Key}, or a
+   * the AOSP and GrapheneOS keyboards, HeliBoard and OpenBoard: {@code <package>.keyboard.Key}, or a
    * class nested in it, such as {@code Key$Spacer}.
    */
-  private static final Pattern HOVER_EXIT_TYPING_KEY_CLASS =
+  private static final Pattern LATIN_IME_KEY_CLASS =
       Pattern.compile("(?:\\w+\\.)+keyboard\\.Key(?:\\$\\w+)?");
 
   /**
-   * Returns whether {@code className} is the class of a key of a keyboard that types the key under
-   * touch exploration's hover itself when the hover exits, as the finger lifts. A click from SandFly
-   * on lift would type that key a second time.
+   * Returns whether {@code className} is the class of a key of a keyboard built on Android's
+   * open-source keyboard (LatinIME).
    */
-  public static boolean typesOnHoverExit(@Nullable CharSequence className) {
-    return className != null && HOVER_EXIT_TYPING_KEY_CLASS.matcher(className).matches();
+  public static boolean isLatinImeKeyClass(@Nullable CharSequence className) {
+    return className != null && LATIN_IME_KEY_CLASS.matcher(className).matches();
   }
 
-  /** {@link #typesOnHoverExit(CharSequence)} for the class of {@code node}. */
-  private static boolean typesOnHoverExit(@Nullable AccessibilityNodeInfoCompat node) {
-    return node != null && typesOnHoverExit(node.getClassName());
+  /**
+   * Returns whether {@code node} is a key of a keyboard that types the key under touch
+   * exploration's hover itself when the hover exits, as the finger lifts. A click from SandFly on
+   * lift would type that key a second time.
+   *
+   * <p>LatinIME typed on hover exit until 2019, when it marked its keys as text entry keys and left
+   * lift to type to the screen reader (AOSP LatinIME commit 389e849a4). Keyboards forked from it
+   * before then, such as HeliBoard and OpenBoard, still type on hover exit and don't mark their
+   * keys. The AOSP keyboard and the keyboards built on it since, such as the GrapheneOS keyboard,
+   * mark their keys and type them only on a click.
+   */
+  @VisibleForTesting
+  static boolean typesOnHoverExit(@Nullable AccessibilityNodeInfoCompat node) {
+    return node != null && !node.isTextEntryKey() && isLatinImeKeyClass(node.getClassName());
   }
 
   /** The timeout after which an event is no longer considered a tap. */

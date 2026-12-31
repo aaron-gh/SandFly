@@ -323,6 +323,18 @@ App search closes after 15 seconds without a touch. To open app search directly,
 
 **Find text** goes on from the top of the screen when it reaches the bottom, and SandFly announces "Wrapped". **Find next text** and **Find previous text** look for the same text again, after or before the focused item, without wrapping. When no text has been found yet, they start as **Find text** does. Swipe down with two fingers to leave without finding. SandFly keeps the text until braille commands close.
 
+#### Type a command {#braille-commands-command-line}
+
+**Type a command in braille**, in the **System actions** group of **Commands**, runs a voice command typed in braille. It has no gesture by default, and you can give it a braille cell. See [](#braille-commands-cells).
+
+1. Run **Type a command in braille**. SandFly announces "Type a command".
+2. Type the command in uncontracted braille, such as "call Anna" or the name of a macro. Swipe right for a space, swipe left to delete, and swipe left with two fingers to clear. Hold dots 4, 5 and 6 and swipe down to change to the next braille keyboard language, which clears the text typed so far.
+3. Swipe up or right with two fingers. The command runs as the same words said as a voice command do. See [](#voice-commands-typed).
+
+Swipe up with one finger for the command typed before, and again for older ones, and swipe down for newer ones. SandFly keeps the last 20 commands typed in braille or on a keyboard until SandFly stops.
+
+Swipe down with two fingers to close without running a command, and SandFly announces "Command entry closed". When you started from braille commands, braille commands show again instead, also after the command runs. The command line closes after 15 seconds without a touch.
+
 #### Change the cells {#braille-commands-cells}
 
 Go to **Braille** > **Braille commands**. The screen lists each cell with its command, such as "Dots 1 2 5: Home".

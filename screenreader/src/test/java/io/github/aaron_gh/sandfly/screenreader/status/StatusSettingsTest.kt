@@ -34,7 +34,10 @@ class StatusSettingsTest {
   @Test
   fun dateItemsAreOffByDefault() {
     val enabled = StatusSettings.enabledItems(prefs)
-    assertEquals(StatusReader.DEFAULT_ITEMS - dateItems.toSet() - StatusItem.DATA_NETWORK, enabled)
+    assertEquals(
+      StatusReader.DEFAULT_ITEMS - dateItems.toSet() - StatusItem.DATA_NETWORK - StatusItem.APP_WIDGETS,
+      enabled,
+    )
     dateItems.forEach { assertFalse(StatusSettings.isEnabled(prefs, it)) }
   }
 
@@ -95,9 +98,30 @@ class StatusSettingsTest {
         StatusItem.RINGER,
         StatusItem.AIRPLANE_MODE,
         StatusItem.HIDDEN_SCREEN,
+        StatusItem.APP_WIDGETS,
       ),
       StatusSettings.order(prefs),
     )
+  }
+
+  @Test
+  fun appWidgetsAreOffByDefaultAndTurnOn() {
+    assertFalse(StatusSettings.isEnabled(prefs, StatusItem.APP_WIDGETS))
+    StatusSettings.setEnabled(prefs, StatusItem.APP_WIDGETS, true)
+    assertEquals(StatusItem.APP_WIDGETS, StatusSettings.enabledItems(prefs).last())
+  }
+
+  @Test
+  fun itemsMoveAmongShownItemsAndHiddenItemsKeepTheirPlaces() {
+    val hidden = setOf(StatusItem.APP_WIDGETS)
+    // Hidden Screen is the last item shown; App widgets after it isn't shown.
+    assertEquals(null, StatusSettings.move(prefs, StatusItem.HIDDEN_SCREEN, 1, hidden))
+    assertEquals(null, StatusSettings.move(prefs, StatusItem.APP_WIDGETS, -1, hidden))
+    val last = StatusReader.DEFAULT_ITEMS.size - 2
+    assertEquals(last, StatusSettings.move(prefs, StatusItem.TIME, last, hidden))
+    val order = StatusSettings.order(prefs)
+    assertEquals(listOf(StatusItem.HIDDEN_SCREEN, StatusItem.TIME, StatusItem.APP_WIDGETS), order.takeLast(3))
+    assertEquals(StatusReader.DEFAULT_ITEMS.size, order.size)
   }
 
   @Test

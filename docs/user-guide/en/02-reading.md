@@ -422,6 +422,22 @@ The window lists the text on the screen. When the screen has a list or page that
 
 The window holds at most 1,000 pieces; when the text is longer, it reads "List cut off at" and the number of pieces. For other ways to copy text, see [](#typing).
 
+### Read app widgets {#reading-app-widgets}
+
+**App widgets**, in SandFly settings, adds widgets of other apps, such as a weather forecast, the next departures from a stop or the progress of a download, so that SandFly reads their text without going to the home screen. The widgets aren't shown on the screen.
+
+- **Add widget** lists the apps that have widgets, then the widgets of the app you choose. The first time, Android asks whether to allow SandFly to create widgets and access their data. A widget with settings, such as the city of a weather widget, opens them before it is added.
+- Each widget is named after its app and the widget, such as "Weather: Forecast". It has the actions **Show text**, which shows its text in a dialog, **Widget settings**, for widgets whose settings can be changed after they are added, **Rename** and **Remove**. Choosing a widget lists the same actions.
+- "Widget not available" under a widget means that its app doesn't show it now. A widget whose app is uninstalled leaves the list.
+
+Each widget has a **Read widget** command, such as **Read widget: Weather: Forecast**, in the **App widgets** category, without a gesture or keyboard shortcut until you assign one. It reads the text the widget shows, in the order of the widget's views, such as "Stop A, 12:05, Line 4", and the description of icons without text. A list in a widget is read up to its first 30 items. A widget with a list that its app loads can take up to 2.5 seconds. When the widget shows no text, SandFly says "No text in widget"; when it can't be read, "Widget not available".
+
+To add widgets to **Speak status**, turn on **App widgets** in **Verbosity** > **Status readout**. See [](#verbosity-status-readout).
+
+Scripts read widgets with `sf.widgets`. See [](#api-scripting).
+
+A widget shows what its app sent last; an app that updates its widget only now and then shows older information there too. **App widgets** isn't shown on watches and TVs.
+
 ### Navigation settings {#reading-navigation-settings}
 
 The **Navigation** screen in SandFly settings has these settings:

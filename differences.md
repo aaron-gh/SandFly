@@ -1219,7 +1219,7 @@ On Android 11 and later, **Typing** > **Typing method** has **Tap or lift on any
 
 ### Keyboards that type on lift
 
-Keyboards built on Android's open-source keyboard (LatinIME), such as HeliBoard, OpenBoard, FUTO Keyboard and Simple Keyboard, type the key under touch exploration when the finger lifts. SandFly recognizes their keys by class name and activates nothing on lift there, with any typing method or **Lift to activate**, so each key is typed once.
+Keyboards forked from Android's open-source keyboard (LatinIME) before 2019, such as HeliBoard and OpenBoard, type the key under touch exploration when the finger lifts. SandFly recognizes their keys by class name and by their not being marked as text entry keys, and activates nothing on lift there, with any typing method or **Lift to activate**, so each key is typed once. The AOSP keyboard and keyboards built on it since 2019, such as the GrapheneOS keyboard, mark their keys as text entry keys and type them only on a click, which SandFly sends on lift.
 
 ### Keys held down after the touch and hold delay
 

@@ -204,17 +204,36 @@ public class VoiceCommandActor implements SpeechRecognizerRequester {
   }
 
   public void startListeningIfScreenNotLocked(boolean checkDialog, String nodeMenuShortcut) {
-    if (ScreenMonitor.isDeviceLocked(sandflyContext)) {
-      // Names where to assign a gesture when none opens the Backtalk menu.
-      String menuGesture =
-          TextUtils.isEmpty(nodeMenuShortcut)
-              ? GestureHints.gestureSettingsPath(sandflyContext)
-              : GestureHints.lowerCaseFirst(sandflyContext, nodeMenuShortcut);
-      speak(sandflyContext.getString(R.string.voice_command_screen_locked_hint, menuGesture));
-    } else {
+    if (!sayIfScreenLocked(nodeMenuShortcut)) {
       pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.speech(SAVE_LAST));
       getSpeechPermissionAndListen(checkDialog);
     }
+  }
+
+  /**
+   * Says that voice commands aren't available while the screen is locked, with the gesture of the
+   * SandFly menu, [nodeMenuShortcut], when it is locked, and returns whether it is.
+   */
+  public boolean sayIfScreenLocked(String nodeMenuShortcut) {
+    if (!ScreenMonitor.isDeviceLocked(sandflyContext)) {
+      return false;
+    }
+    // Names where to assign a gesture when none opens the Backtalk menu.
+    String menuGesture =
+        TextUtils.isEmpty(nodeMenuShortcut)
+            ? GestureHints.gestureSettingsPath(sandflyContext)
+            : GestureHints.lowerCaseFirst(sandflyContext, nodeMenuShortcut);
+    speak(sandflyContext.getString(R.string.voice_command_screen_locked_hint, menuGesture));
+    return true;
+  }
+
+  /**
+   * Runs [text], typed in braille or on a physical keyboard, as the same text said as a voice
+   * command runs, with the same spoken feedback.
+   */
+  public void runTypedCommand(String text) {
+    LogUtils.d(TAG, "Typed voice command");
+    onResult(text, /* isPartialResult= */ false);
   }
 
   /** Stops speech recognition. */

@@ -34,7 +34,13 @@ object StatusSettings {
   /** Items that are off until turned on. They are stored in [PREF_ENABLED]. */
   @JvmField
   val OFF_BY_DEFAULT: Set<StatusItem> =
-    setOf(StatusItem.DAY_OF_WEEK, StatusItem.DATE, StatusItem.WEEK_NUMBER, StatusItem.DATA_NETWORK)
+    setOf(
+      StatusItem.DAY_OF_WEEK,
+      StatusItem.DATE,
+      StatusItem.WEEK_NUMBER,
+      StatusItem.DATA_NETWORK,
+      StatusItem.APP_WIDGETS,
+    )
 
   fun order(prefs: SharedPreferences): List<StatusItem> {
     val order = parse(prefs.getString(PREF_ORDER, null)).toMutableList()
@@ -48,6 +54,7 @@ object StatusSettings {
     return order
   }
 
+  @JvmStatic
   fun enabledItems(prefs: SharedPreferences): List<StatusItem> {
     val disabled = parse(prefs.getString(PREF_DISABLED, null))
     val enabled = parse(prefs.getString(PREF_ENABLED, null))
@@ -77,15 +84,27 @@ object StatusSettings {
     prefs.edit().putString(key, format(items)).apply()
   }
 
-  /** Moves an item by [offset] places. Returns its new index, or null if it cannot move. */
-  fun move(prefs: SharedPreferences, item: StatusItem, offset: Int): Int? {
-    val order = order(prefs).toMutableList()
-    val newIndex = order.indexOf(item) + offset
-    if (newIndex !in order.indices) {
+  /**
+   * Moves an item by [offset] places among the items not in [hidden], which a device doesn't show.
+   * Hidden items keep their places. Returns the item's new index among the shown items, or null if
+   * it cannot move.
+   */
+  fun move(
+    prefs: SharedPreferences,
+    item: StatusItem,
+    offset: Int,
+    hidden: Set<StatusItem> = emptySet(),
+  ): Int? {
+    val full = order(prefs)
+    val shown = full.filter { it !in hidden }.toMutableList()
+    val newIndex = shown.indexOf(item) + offset
+    if (item in hidden || newIndex !in shown.indices) {
       return null
     }
-    order.remove(item)
-    order.add(newIndex, item)
+    shown.remove(item)
+    shown.add(newIndex, item)
+    val order = shown.toMutableList()
+    full.forEachIndexed { index, it -> if (it in hidden) order.add(minOf(index, order.size), it) }
     prefs.edit().putString(PREF_ORDER, format(order)).apply()
     return newIndex
   }

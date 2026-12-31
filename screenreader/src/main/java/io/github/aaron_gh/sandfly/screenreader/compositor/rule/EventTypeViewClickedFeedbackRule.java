@@ -102,7 +102,7 @@ public final class EventTypeViewClickedFeedbackRule {
   static boolean isKey(@RoleName int role, @Nullable CharSequence className, boolean liftsToType) {
     return role == Role.ROLE_TEXT_ENTRY_KEY
         || role == Role.ROLE_KEYBOARD_KEY
-        || FocusProcessorForTapAndTouchExploration.typesOnHoverExit(className)
+        || FocusProcessorForTapAndTouchExploration.isLatinImeKeyClass(className)
         || liftsToType;
   }
 

@@ -42,6 +42,10 @@ class BrailleScreenInput(
     notAvailable()
   }
 
+  fun showCommandLine() {
+    notAvailable()
+  }
+
   fun recordCell(onCell: (String?) -> Unit): Boolean = false
 
   fun find(forward: Boolean, wrap: Boolean, newText: Boolean) {

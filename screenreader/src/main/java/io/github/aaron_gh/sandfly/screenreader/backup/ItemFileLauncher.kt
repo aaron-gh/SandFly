@@ -175,15 +175,15 @@ constructor(
     val isAvailable: Boolean
       get() = !FormFactorUtils.isAndroidWear()
 
-    private val MIME_TYPES = arrayOf("application/json", "text/*", "application/octet-stream")
+    internal val MIME_TYPES = arrayOf("application/json", "text/*", "application/octet-stream")
 
-    private val mainHandler by lazy { Handler(Looper.getMainLooper()) }
+    internal val mainHandler by lazy { Handler(Looper.getMainLooper()) }
 
     /** Files can be on a cloud provider, which downloads or uploads before the stream returns. */
-    private val executor = ThreadPoolExecutor(0, 1, 30, TimeUnit.SECONDS, LinkedBlockingQueue<Runnable>())
+    internal val executor = ThreadPoolExecutor(0, 1, 30, TimeUnit.SECONDS, LinkedBlockingQueue<Runnable>())
 
     /** [name] as a file name, without characters that file systems refuse. */
-    private fun fileName(name: String): String {
+    internal fun fileName(name: String): String {
       val safe = name.replace(Regex("[\\\\/:*?\"<>|\\p{Cntrl}]"), " ").trim().take(80).ifEmpty { "SandFly" }
       return "$safe.json"
     }
@@ -192,7 +192,7 @@ constructor(
      * Reads the text of [uri], or null when it is larger than [max] bytes or can't be opened.
      * Throws [CharacterCodingException] when it isn't UTF-8.
      */
-    private fun readText(context: Context, uri: Uri, max: Int): String? =
+    internal fun readText(context: Context, uri: Uri, max: Int): String? =
       try {
         context.contentResolver.openInputStream(uri)?.use { input ->
           val buffer = ByteArray(max + 1)
@@ -241,7 +241,7 @@ constructor(
      * Deletes the empty file created for an export whose contents were lost, and says that the
      * export failed.
      */
-    private fun discard(context: Context, uri: Uri) {
+    internal fun discard(context: Context, uri: Uri) {
       val app = context.applicationContext
       executor.execute {
         try {
@@ -253,7 +253,7 @@ constructor(
       }
     }
 
-    private fun toast(context: Context, text: String) {
+    internal fun toast(context: Context, text: String) {
       mainHandler.post { Toast.makeText(context, text, Toast.LENGTH_LONG).show() }
     }
   }

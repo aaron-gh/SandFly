@@ -222,6 +222,8 @@ While app search is open, keys don't reach the app on the screen. Keys pressed w
 
 For app search in braille, see [](#braille-commands-apps).
 
+To type a voice command on the keyboard, see [](#voice-commands-typed).
+
 ### Keyboard practice {#keyboards-practice}
 
 While keyboard practice is on, SandFly says each key that you press and the command that it runs, and runs nothing. Keys don't reach apps. Use it to learn the keys of a keyboard and the shortcuts of your keymap.

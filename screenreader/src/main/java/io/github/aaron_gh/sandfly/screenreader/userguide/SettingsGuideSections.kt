@@ -133,6 +133,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       // Navigation.
       "$SANDFLY.preference.base.NavigationPrefFragment" to "reading-navigation-settings",
       "$SANDFLY.placemarkers.PlaceMarkersFragment" to "reading-place-markers-manage",
+      "$SANDFLY.appwidgets.AppWidgetsFragment" to "reading-app-widgets",
       "$SANDFLY.screengrid.ScreenGridFragment" to "touch-screen-grid-settings",
       "$SANDFLY.screengrid.ScreenGridPointsFragment" to "touch-screen-grid-saved-points",
       "$SANDFLY.placemarkers.PlaceMarkerScreenFragment" to "reading-place-markers-manage",

@@ -24,6 +24,8 @@ import android.os.Handler
 import android.os.SystemClock
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.appwidgets.AppWidgetReader
+import io.github.aaron_gh.sandfly.screenreader.appwidgets.AppWidgetStore
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppShortcutActions
 import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
@@ -111,6 +113,7 @@ class ScriptRuntime(
   private val watchedProxies = ConcurrentHashMap<Int, Runnable>()
   private val nextWatchedProxy = AtomicInteger(1)
   private var recognizing = 0
+  private var readingWidgets = 0
   @Volatile private var askingForFiles = false
   // Set on the main thread by the answers to dialogs.
   @Volatile private var lastUserAction = Long.MIN_VALUE / 2
@@ -644,6 +647,26 @@ class ScriptRuntime(
       promise { settle -> manager.feedback.focus(node) { settle(true, it) } }
     }
     on("fetch", NETWORK) { args -> fetch(args) }
+    on("widgets.list", SCREEN) { widgetList() }
+    on("widgets.text", SCREEN) { args ->
+      val widgetId = args.optInt("id", 0)
+      apiCheck(AppWidgetStore.find(manager.service, widgetId) != null) {
+        "No widget $widgetId. sf.widgets.list() gives the widgets."
+      }
+      // Each read makes the widget's views on the main thread.
+      apiCheck(readingWidgets < MAX_WIDGET_READS) {
+        "A script can read $MAX_WIDGET_READS widgets at once"
+      }
+      readingWidgets++
+      promise { settle ->
+        manager.feedback.onMain {
+          AppWidgetReader.read(manager.service, widgetId) { result ->
+            handler.post { readingWidgets-- }
+            settle(true, (result as? AppWidgetReader.Result.Text)?.parts?.joinToString("\n"))
+          }
+        }
+      }
+    }
     on("clipboard.get", CLIPBOARD) { clipboard.text() ?: JSONObject.NULL }
     on("clipboard.set", CLIPBOARD) {
       clipboard.set(it.optString("text")) { text ->
@@ -840,6 +863,22 @@ class ScriptRuntime(
     if (listed() || Commands.isUnlisted(manager.service, value)) return true
     commandListCache = null
     return listed()
+  }
+
+  /** The widgets added in App widgets, in their order, for sf.widgets.list. */
+  private fun widgetList(): JSONArray {
+    val context = manager.service
+    val supported = AppWidgetReader.isSupported(context)
+    return JSONArray(
+      AppWidgetStore.read(context).map {
+        jsonObject(
+          "id" to it.id,
+          "name" to it.name,
+          "package" to it.provider.packageName,
+          "available" to (supported && AppWidgetReader.providerInfo(context, it.id) != null),
+        )
+      }
+    )
   }
 
   private fun translate(args: JSONObject): JSONObject {
@@ -1064,6 +1103,7 @@ class ScriptRuntime(
     private const val MAX_SPEECH_SCALE = 4f
     private const val MAX_BRAILLE_CHARS = 1000
     private const val MAX_RECOGNITIONS = 2
+    private const val MAX_WIDGET_READS = 4
     private const val MAX_FILE_BYTES = 1024L * 1024
     private const val MAX_TEXT_EDIT = 10_000
     // A script passes keys with sf.keys.passAll, which ends when the script unloads.

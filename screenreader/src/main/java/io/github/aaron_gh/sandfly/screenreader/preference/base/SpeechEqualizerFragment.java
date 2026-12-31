@@ -42,6 +42,7 @@ import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPref
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference;
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference;
 import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech;
 import io.github.aaron_gh.sandfly.utils.output.SessionEqualizer;
@@ -65,10 +66,10 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * The voice effects of SandFly default or of one voice profile: a switch, a list of outputs and
  * Bluetooth devices with a switch that gives the chosen one effects of its own, a preset list,
  * buttons that save the
- * bands and effects as a preset and rename or delete saved presets, a list per effect, and a slider
- * per equalizer band. The presets, effects and bands are those of the chosen output or device, and
- * are hidden while it has none of its own. Saved presets are shared by SandFly default and every voice
- * profile.
+ * bands and effects as a preset and rename or delete saved presets, Export to file and Import from
+ * file, a list per effect, and a slider per equalizer band. The presets, files, effects and bands
+ * are those of the chosen output or device, and are hidden while it has none of its own. Saved
+ * presets are shared by SandFly default and every voice profile.
  */
 public class SpeechEqualizerFragment extends SandFlyBaseFragment {
 
@@ -100,6 +101,11 @@ public class SpeechEqualizerFragment extends SandFlyBaseFragment {
   private final List<ListPreference> effects = new ArrayList<>();
   // Set while this screen saves the gains, whose sliders already show them.
   private boolean saving;
+
+  // Export to file writes the effects of the chosen output or device; Import from file replaces
+  // them. Registered while the screen is created.
+  private final VoiceEffectsFileLauncher files =
+      new VoiceEffectsFileLauncher(this, () -> id, () -> target);
 
   @Override
   public CharSequence getTitle() {
@@ -223,6 +229,38 @@ public class SpeechEqualizerFragment extends SandFlyBaseFragment {
           return true;
         });
     screen.addPreference(savedPresetsPref);
+
+    if (ItemFileLauncher.isAvailable()) {
+      Preference exportPref = new AccessibilitySuitePreference(context);
+      exportPref.setKey("speech_equalizer_export");
+      exportPref.setPersistent(false);
+      exportPref.setTitle(R.string.item_file_export);
+      exportPref.setIconSpaceReserved(false);
+      exportPref.setOnPreferenceClickListener(
+          preference -> {
+            files.export(
+                getString(R.string.title_pref_speech_equalizer)
+                    + " - "
+                    + targetName(requireContext(), target),
+                SpeechEqualizer.readValues(prefs, id, target));
+            return true;
+          });
+      screen.addPreference(exportPref);
+      outputEffects.add(exportPref);
+
+      Preference importPref = new AccessibilitySuitePreference(context);
+      importPref.setKey("speech_equalizer_import");
+      importPref.setPersistent(false);
+      importPref.setTitle(R.string.item_file_import);
+      importPref.setIconSpaceReserved(false);
+      importPref.setOnPreferenceClickListener(
+          preference -> {
+            files.importFile();
+            return true;
+          });
+      screen.addPreference(importPref);
+      outputEffects.add(importPref);
+    }
 
     int[] effectTitles = {
       R.string.title_pref_speech_effect_bass_compression,
@@ -361,6 +399,12 @@ public class SpeechEqualizerFragment extends SandFlyBaseFragment {
           case BLUETOOTH -> R.string.speech_equalizer_output_bluetooth;
         };
     return context.getString(resId);
+  }
+
+  /** The name of {@code target}: its Bluetooth device's, or its output's. */
+  private static String targetName(Context context, Target target) {
+    String device = target.getDevice();
+    return (device == null) ? outputName(context, target.getOutput()) : device;
   }
 
   /**

@@ -46,6 +46,8 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import android.os.Handler;
 import android.os.Looper;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -70,7 +72,10 @@ public class InputFocusInterpreter
     implements AccessibilityEventListener, ScreenStateChangeListener {
   private static final String TAG = "InputFocusInterpreter";
   private static final int EVENT_MASK =
-      AccessibilityEvent.TYPE_VIEW_FOCUSED | AccessibilityEvent.TYPE_VIEW_SELECTED;
+      AccessibilityEvent.TYPE_VIEW_FOCUSED
+          | AccessibilityEvent.TYPE_VIEW_SELECTED
+          // Only to learn which windows are SandFly's.
+          | AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED;
 
   /**
    * Timeout to determine whether an input focus event could be resulted from the last input focus
@@ -163,8 +168,15 @@ public class InputFocusInterpreter
   @Override
   public void onAccessibilityEvent(AccessibilityEvent event, EventId eventId) {
     CharSequence eventPackage = event.getPackageName();
-    lastEventFromSandFly =
+    boolean fromSandFly =
         eventPackage != null && focusFinder.packageName().contentEquals(eventPackage);
+    if (fromSandFly) {
+      rememberOwnWindow(event.getWindowId());
+    }
+    if (event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+      return;
+    }
+    lastEventFromSandFly = fromSandFly;
     switch (event.getEventType()) {
       case AccessibilityEvent.TYPE_VIEW_FOCUSED -> handleViewInputFocusedEvent(event, eventId);
       case AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED ->
@@ -205,8 +217,9 @@ public class InputFocusInterpreter
     // large web page building its nodes. The lookup runs on its own thread; a quick answer is
     // used at once, as before, and a late one when it comes, unless newer focus came first.
     int generation = ++inputFocusGeneration;
-    if (lastEventFromSandFly) {
-      // SandFly's own windows answer on this thread, so a lookup on another would wait for it.
+    if (lastEventFromSandFly || ownWindowIds.contains(focusFinder.inputFocusWindowId())) {
+      // SandFly's own windows answer on this thread, so a lookup on another would wait for it,
+      // such as when SandFly's menu or settings have input focus after an app's focus event.
       applyInputFocus(focusFinder.findFocusCompat(FOCUS_INPUT));
       return;
     }
@@ -269,6 +282,23 @@ public class InputFocusInterpreter
 
   /** Whether the last event came from SandFly's own windows. */
   private boolean lastEventFromSandFly;
+
+  /** Windows that SandFly's events came from, newest last. Main thread only. */
+  private final LinkedHashSet<Integer> ownWindowIds = new LinkedHashSet<>();
+
+  /** SandFly's windows remembered at once; window ids aren't reused. */
+  private static final int MAX_OWN_WINDOWS = 16;
+
+  private void rememberOwnWindow(int windowId) {
+    if (windowId == AccessibilityWindowInfoUtils.WINDOW_ID_NONE || !ownWindowIds.add(windowId)) {
+      return;
+    }
+    Iterator<Integer> oldest = ownWindowIds.iterator();
+    while (ownWindowIds.size() > MAX_OWN_WINDOWS && oldest.hasNext()) {
+      oldest.next();
+      oldest.remove();
+    }
+  }
 
   /** Returns whether the node with input focus, as last seen, is an edit field. */
   public boolean isInputFocusEditable() {

@@ -24,8 +24,10 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.util.Locale
 
 class SentenceCapitalizationTest {
+  private fun capitalize(text: String) = capitalizeFirstLetter(text, Locale.ENGLISH)
 
   @Test
   fun emptyField_startsSentence() {
@@ -121,33 +123,41 @@ class SentenceCapitalizationTest {
 
   @Test
   fun capitalizeFirstLetter_changesOnlyFirstLetter() {
-    assertEquals("Hello", capitalizeFirstLetter("hello"))
-    assertEquals("Knowledge", capitalizeFirstLetter("knowledge"))
-    assertEquals("A", capitalizeFirstLetter("a"))
-    assertEquals("\u00C9t\u00E9", capitalizeFirstLetter("\u00E9t\u00E9"))
-    assertEquals("\u0416\u0443\u043A", capitalizeFirstLetter("\u0436\u0443\u043A"))
+    assertEquals("Hello", capitalize("hello"))
+    assertEquals("Knowledge", capitalize("knowledge"))
+    assertEquals("A", capitalize("a"))
+    assertEquals("\u00C9t\u00E9", capitalize("\u00E9t\u00E9"))
+    assertEquals("\u0416\u0443\u043A", capitalize("\u0436\u0443\u043A"))
   }
 
   @Test
   fun capitalizeFirstLetter_skipsOpeningQuotesAndBrackets() {
-    assertEquals("\"Yes", capitalizeFirstLetter("\"yes"))
-    assertEquals("(Maybe", capitalizeFirstLetter("(maybe"))
-    assertEquals("\u00BFQu\u00E9", capitalizeFirstLetter("\u00BFqu\u00E9"))
+    assertEquals("\"Yes", capitalize("\"yes"))
+    assertEquals("(Maybe", capitalize("(maybe"))
+    assertEquals("\u00BFQu\u00E9", capitalize("\u00BFqu\u00E9"))
   }
 
   @Test
   fun capitalizeFirstLetter_leavesCapitalsDigitsAndUncasedTextUnchanged() {
-    assertEquals("Hello", capitalizeFirstLetter("Hello"))
-    assertEquals("IPHONE", capitalizeFirstLetter("IPHONE"))
-    assertEquals("3rd", capitalizeFirstLetter("3rd"))
-    assertEquals("\uD55C\uAE00", capitalizeFirstLetter("\uD55C\uAE00"))
-    assertEquals("", capitalizeFirstLetter(""))
-    assertEquals("\"", capitalizeFirstLetter("\""))
+    assertEquals("Hello", capitalize("Hello"))
+    assertEquals("IPHONE", capitalize("IPHONE"))
+    assertEquals("3rd", capitalize("3rd"))
+    assertEquals("\uD55C\uAE00", capitalize("\uD55C\uAE00"))
+    assertEquals("", capitalize(""))
+    assertEquals("\"", capitalize("\""))
+  }
+
+  @Test
+  fun capitalizeFirstLetter_usesDottedCapitalIInTurkishAndAzerbaijani() {
+    assertEquals("\u0130stanbul", capitalizeFirstLetter("istanbul", Locale.forLanguageTag("tr")))
+    assertEquals("\u0130l", capitalizeFirstLetter("il", Locale.forLanguageTag("az")))
+    assertEquals("Is\u0131k", capitalizeFirstLetter("\u0131s\u0131k", Locale.forLanguageTag("tr")))
+    assertEquals("Istanbul", capitalizeFirstLetter("istanbul", Locale.ENGLISH))
   }
 
   @Test
   fun apply_onlyWhenAsked() {
-    assertEquals("hello", SentenceCapitalization.apply(false, "hello"))
-    assertEquals("Hello", SentenceCapitalization.apply(true, "hello"))
+    assertEquals("hello", SentenceCapitalization.apply(null, "hello"))
+    assertEquals("Hello", SentenceCapitalization.apply(Locale.ENGLISH, "hello"))
   }
 }

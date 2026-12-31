@@ -41,6 +41,7 @@ import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
 import java.nio.ByteBuffer;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 /** Basement abstraction class for contracted braille languages. */
@@ -317,11 +318,12 @@ public abstract class EditBufferContracted implements EditBuffer {
     String holdingsAfterCursor =
         translator.translateToPrint(
             holdings.subword(holdingPosition, holdings.size()), "", wordAfter);
-    if (SentenceCapitalization.shouldCapitalize(context, imeConnection)) {
+    Locale capitalizeIn = SentenceCapitalization.capitalizationLocale(context, imeConnection);
+    if (capitalizeIn != null) {
       if (holdingsBeforeCursor.isEmpty()) {
-        holdingsAfterCursor = SentenceCapitalization.apply(true, holdingsAfterCursor);
+        holdingsAfterCursor = SentenceCapitalization.apply(capitalizeIn, holdingsAfterCursor);
       } else {
-        holdingsBeforeCursor = SentenceCapitalization.apply(true, holdingsBeforeCursor);
+        holdingsBeforeCursor = SentenceCapitalization.apply(capitalizeIn, holdingsBeforeCursor);
       }
     }
 

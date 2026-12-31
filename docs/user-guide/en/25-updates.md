@@ -112,6 +112,7 @@ Without Shizuku or root, these features are unavailable or work in a limited way
 - App shortcuts that an app adds while it runs, and shortcuts that only the home screen app may open, are listed only through Shizuku or root. See [](#gestures-app-shortcuts).
 - Scripts and macros that press keys, or type text where there is no text field, and macro steps that change the quick settings controls listed above. See [](#scripts) and [](#macros).
 - **Notifications** > **Show sensitive notification content**. Requires Android 15 or later. See [](#notifications-sensitive).
+- **Typing** > **Speak password keys without headphones** needs the permission to change secure settings. See [](#typing-password-keys).
 - The **Restart phone** and **Power off phone** commands. Without Shizuku or root, they open the power menu. See [](#commands-categories).
 - Touch mode of SandFly Pro remote control sends touches to the screen of the controlled phone, with all of its audio and the microphone, only with Shizuku or root on that phone. See [](#pro-remote).
 - The SandFly Pro agent types in apps without a text field, and presses keys other than Back, Home and Enter, only through Shizuku. See [](#pro-agent-limits).
@@ -144,7 +145,7 @@ The commands are:
   adb shell appops set io.github.aaron_gh.sandfly RECEIVE_SENSITIVE_NOTIFICATIONS allow
   ```
 
-- For moving accessibility shortcuts from Backtalk Aaron, see [](#getting-started-backtalk), and for turning accessibility services on and off without Shizuku:
+- For **Speak password keys without headphones**, for moving accessibility shortcuts from Backtalk Aaron, see [](#getting-started-backtalk), and for turning accessibility services on and off without Shizuku:
 
   ```
   adb shell pm grant io.github.aaron_gh.sandfly android.permission.WRITE_SECURE_SETTINGS
