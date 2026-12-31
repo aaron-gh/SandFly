@@ -33,6 +33,7 @@ import android.os.Build;
 import android.text.style.URLSpan;
 import android.view.Display;
 import android.view.ViewConfiguration;
+import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
@@ -65,6 +66,7 @@ import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils;
 import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils.LinkSpan;
 import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
 import io.github.aaron_gh.sandfly.screenreader.web.BrowseRoles;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.LongItem;
 import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils;
@@ -180,6 +182,27 @@ public class FocusActor implements UserInputEventListener {
       focusManagerInternal.onItemActivated(item);
     }
     return activated;
+  }
+
+  /**
+   * Keeps the list item that {@code event}, a {@link AccessibilityEvent#TYPE_VIEW_CLICKED}, comes
+   * from, for focus to return to it after Back, when it is the item SandFly last focused and Android
+   * runs the double tap itself: where SandFly doesn't detect gestures, such as before Android 13,
+   * the double tap never reaches {@link #clickCurrentFocus}.
+   */
+  public void onViewClicked(AccessibilityEvent event) {
+    if (gestureDetectionState.gestureDetector()) {
+      return;
+    }
+    AccessibilityNodeInfoCompat source = AccessibilityEventUtils.sourceCompat(event);
+    FocusActionRecord record = history.getLastFocusActionRecord();
+    if (source == null || record == null || !source.equals(record.getFocusedNode())) {
+      return;
+    }
+    ActivatedItem item = focusManagerInternal.describeActivatedItem(source);
+    if (item != null) {
+      focusManagerInternal.onItemActivated(item);
+    }
   }
 
   /**
