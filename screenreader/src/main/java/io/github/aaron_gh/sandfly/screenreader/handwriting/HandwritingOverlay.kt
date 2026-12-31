@@ -33,6 +33,7 @@ import io.github.aaron_gh.sandfly.screenreader.ActorState
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.Feedback.PassThroughMode.Action.LOCK_PASS_THROUGH
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.screenreader.actor.DimScreenActor
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
@@ -75,6 +76,10 @@ class HandwritingOverlay(
           }
         }
     surface.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+    // Nothing drawn above the curtain, such as the dots of braille commands.
+    if (actorState.dimScreen.hidesOwnWindows()) {
+      DimScreenActor.hideOwnView(surface)
+    }
     val params =
       WindowManager.LayoutParams().apply {
         type = WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
