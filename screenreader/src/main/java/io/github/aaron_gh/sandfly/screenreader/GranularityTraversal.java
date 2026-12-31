@@ -945,9 +945,10 @@ public final class GranularityTraversal {
 
   /**
    * Keeps what the move selected or deselected to be said here unless the app says it first. The app
-   * answers a move in a field with a selection event of its own. It says the selection where the
-   * selection grew forward, and says nothing for one grown towards the start, so only the forward
-   * move is left to the app's event.
+   * answers a move in a field with a selection event of its own. It says the move where the start of
+   * the selection stays put and its end moves, which is how its event is read; where the start moves
+   * instead, as a selection grown towards the start or one given up from its start, it says nothing,
+   * so those moves are said here.
    *
    * <p>The ranges are worked out here rather than taken from the selection of copying mode: a field
    * keeps the app's own selection, so copying mode never records one for it, and the change would
@@ -970,7 +971,10 @@ public final class GranularityTraversal {
       return;
     }
     CharSequence[] change = difference(text, previousStart, previousEnd, start, end);
-    announceAfterDelay(node, change[0], change[1], forward);
+    // The field says a move whose selection keeps its start and moves its end, growing or giving up
+    // text alike. A move that moves the start is not one its event reads, so it is said here.
+    boolean appSaysIt = Math.min(previousStart, previousEnd) == start;
+    announceAfterDelay(node, change[0], change[1], appSaysIt);
   }
 
   /**
