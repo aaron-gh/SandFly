@@ -97,6 +97,9 @@ public final class GranularityTraversal {
   private final Map<AccessibilityNodeInfoCompat, Integer> selectionAnchors =
       new ConcurrentHashMap<>();
 
+  /** Where SandFly's own selection in text the app will not select goes from, per node. */
+  private final Map<AccessibilityNodeInfoCompat, Integer> ownCursors = new ConcurrentHashMap<>();
+
   /** The sentences of the item last moved through by sentence. Dropped with the cursor cache. */
   @Nullable private SentenceSegmentIterator sentences;
 
@@ -542,6 +545,14 @@ public final class GranularityTraversal {
   public int @Nullable [] traverseWordInFrameworkText(
       AccessibilityNodeInfoCompat node, boolean forward, boolean selectionMode, EventId eventId) {
     boolean editing = Role.getRole(node) == Role.ROLE_EDIT_TEXT && node.isFocused();
+    boolean appText =
+        !editing
+            && !node.isEditable()
+            && (WebInterfaceUtils.isWebContainer(node) || appMovesThroughText(node));
+    if (selectionMode && appText && refusesRangeInItsText(node)) {
+      // The app does not take a range set in its own text, so the selection is kept here.
+      return moveOwnSelection(node, forward, CursorGranularity.WORD.value);
+    }
     if (!(editing || AccessibilityNodeInfoUtils.isNonEditableSelectableText(node))
         || node.isPassword()
         || node.isShowingHintText()) {
@@ -779,11 +790,23 @@ public final class GranularityTraversal {
         // A field's own event is what says a selection, and it says nothing for a selection grown
         // towards the start.
         armSelectionAnnouncement(node, text, start, end, forward);
-      } else if (selectionMode && appMovesThroughText(node) && selectionSet) {
-        // A text the app moves through says nothing here, and its copy bookkeeping is the app's:
-        // what the move selected is worked out from the ranges alone, and never recorded there.
-        // A range the app did not take selected nothing, so there is nothing to say for it.
-        armTextSelectionAnnouncement(node, text, start, end, previousStart, previousEnd);
+      } else if (selectionMode && appMovesThroughText(node)) {
+        if (selectionSet) {
+          // A text the app moves through says nothing here, and its copy bookkeeping is the app's:
+          // what the move selected is worked out from the ranges alone, and never recorded there.
+          armTextSelectionAnnouncement(node, text, start, end, previousStart, previousEnd);
+        } else {
+          // The app refused the range, so it keeps no selection here at all. The selection is kept
+          // here instead, from this same stop on, and the copy comes from it.
+          textsLeftToTheApp.add(node);
+          cursorsAskedInAppText.remove(node);
+          ownCursors.put(node, forward ? end : start);
+          CopySelection.Change change = copySelection.move(node, text, start, end, forward);
+          if (change != null
+              && !(TextUtils.isEmpty(change.selected) && TextUtils.isEmpty(change.deselected))) {
+            announceCopyChange(change.selected, change.deselected);
+          }
+        }
       }
     }
     if (!selectionMode) {
@@ -970,6 +993,60 @@ public final class GranularityTraversal {
     CharSequence[] change =
         difference(text, previousStart, previousEnd, start, end);
     announceAfterDelay(node, change[0], change[1], /* appSaysIt= */ true);
+  }
+
+  /**
+   * Moves SandFly's own selection through text the app will not select, one stop at {@code
+   * granularity}, and says what it selected. The copy comes from this selection, not from the app,
+   * which keeps no selection of its own here.
+   *
+   * @return the range the selection grew over, or null if there is nothing to move over.
+   */
+  private int @Nullable [] moveOwnSelection(
+      AccessibilityNodeInfoCompat node, boolean forward, int granularity) {
+    if (!node.refresh()) {
+      return null;
+    }
+    CharSequence text = AccessibilityNodeInfoUtils.getText(node);
+    if (TextUtils.isEmpty(text)) {
+      return null;
+    }
+    int current = ownCursor(node, text, forward);
+    int[] range =
+        granularity == CursorGranularity.CHARACTER.value
+            ? sandFlyCharacter(text, current, forward)
+            : sandFlyWord(text, current, forward);
+    if (range == null) {
+      return null;
+    }
+    ownCursors.put(node, forward ? range[1] : range[0]);
+    CopySelection.Change change = copySelection.move(node, text, range[0], range[1], forward);
+    if (change != null
+        && !(TextUtils.isEmpty(change.selected) && TextUtils.isEmpty(change.deselected))) {
+      announceCopyChange(change.selected, change.deselected);
+    }
+    return range;
+  }
+
+  /** Where SandFly's own move through {@code node} starts. */
+  private int ownCursor(AccessibilityNodeInfoCompat node, CharSequence text, boolean forward) {
+    Integer kept = ownCursors.get(node);
+    if (kept != null) {
+      return Math.max(0, Math.min(kept, text.length()));
+    }
+    int start = node.getTextSelectionStart();
+    int end = node.getTextSelectionEnd();
+    if (start >= 0 && end >= 0 && start <= text.length() && end <= text.length() && start != end) {
+      // A selection the app does have, such as one the user made before copying mode: carry on
+      // from the end the move goes from.
+      return forward ? end : start;
+    }
+    return forward ? 0 : text.length();
+  }
+
+  /** Whether the app did not take a range set in its own text, so the selection is kept here. */
+  private boolean refusesRangeInItsText(AccessibilityNodeInfoCompat node) {
+    return textsLeftToTheApp.contains(node);
   }
 
   /**
