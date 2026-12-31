@@ -115,6 +115,10 @@
       android:title="@string/title_place_markers"
       android:fragment="io.github.aaron_gh.sandfly.screenreader.placemarkers.PlaceMarkersFragment" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_app_widgets_key"
+      android:title="@string/title_app_widgets"
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.appwidgets.AppWidgetsFragment" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:key="@string/pref_screen_grid_key"
       android:title="@string/screen_grid_title"
       android:fragment="io.github.aaron_gh.sandfly.screenreader.screengrid.ScreenGridFragment" />

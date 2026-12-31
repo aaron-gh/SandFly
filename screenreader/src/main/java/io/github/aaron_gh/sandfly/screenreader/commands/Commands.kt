@@ -25,6 +25,7 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.actor.GestureReporter
 import io.github.aaron_gh.sandfly.screenreader.actor.ImageCaptioner
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiConfiguration
+import io.github.aaron_gh.sandfly.screenreader.appwidgets.AppWidgetCommands
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader
 import io.github.aaron_gh.sandfly.screenreader.gesture.AccessibilityShortcutActions
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppShortcutActions
@@ -203,14 +204,16 @@ object Commands {
 
   /**
    * Returns the commands available on this device, by category, ending with Scripts, Custom menus,
-   * Macros, Gesture profiles, Voice profiles, Open app, App shortcuts and Accessibility shortcuts.
+   * Macros, App widgets, Gesture profiles, Voice profiles, Open app, App shortcuts and
+   * Accessibility shortcuts.
    */
   @JvmStatic
   fun categories(context: Context): List<Category> = Builder(context, withApps = true).build()
 
   /**
    * Returns the commands available on this device, by category, without Scripts, Custom menus,
-   * Macros, Gesture profiles, Voice profiles, Open app, App shortcuts and Accessibility shortcuts.
+   * Macros, App widgets, Gesture profiles, Voice profiles, Open app, App shortcuts and
+   * Accessibility shortcuts.
    */
   private fun categoriesWithoutApps(context: Context): List<Category> =
     Builder(context, withApps = false).build()
@@ -251,6 +254,9 @@ object Commands {
       return Command(value, it, keyboardAction = null)
     }
     macroLabel(context, value)?.let {
+      return Command(value, it, keyboardAction = null)
+    }
+    AppWidgetCommands.label(context, value)?.let {
       return Command(value, it, keyboardAction = null)
     }
     scriptCommandLabel(context, value)?.let {
@@ -321,6 +327,7 @@ object Commands {
       ?: readingControlListLabel(context, value)
       ?: customMenuLabel(context, value)
       ?: macroLabel(context, value)
+      ?: AppWidgetCommands.label(context, value)
       ?: scriptCommandLabel(context, value)
       ?: ReadingControlCommands.selectionLabel(context, value)
       ?: voiceProfileLabel(context, value)
@@ -422,6 +429,7 @@ object Commands {
         scripts()
         customMenus()
         macros()
+        appWidgets()
         gestureProfiles()
         brailleCommandProfiles()
         readingControlLists()
@@ -1719,6 +1727,10 @@ object Commands {
           Command(Macros.RECORD_COMMAND, context.getString(R.string.macro_record_new), keyboardAction = null, group = others)
         )
       }
+
+    /** The Read widget command of each widget added in App widgets. */
+    private fun appWidgets() =
+      category(R.string.title_app_widgets) { commands.addAll(AppWidgetCommands.commands(context)) }
 
     private fun gestureProfiles() =
       category(R.string.title_pref_gesture_profiles) {

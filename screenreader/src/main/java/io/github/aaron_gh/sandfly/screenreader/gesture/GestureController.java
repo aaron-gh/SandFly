@@ -126,6 +126,10 @@ import io.github.aaron_gh.sandfly.screenreader.screengrid.ScreenGrid;
 import io.github.aaron_gh.sandfly.screenreader.commands.RemovedCommands;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.ContinuousCopy;
+import io.github.aaron_gh.sandfly.screenreader.appwidgets.AppWidgetCommands;
+import io.github.aaron_gh.sandfly.screenreader.appwidgets.AppWidgetReader;
+import io.github.aaron_gh.sandfly.screenreader.appwidgets.AppWidgetStore;
+import io.github.aaron_gh.sandfly.screenreader.appwidgets.SavedWidget;
 import io.github.aaron_gh.sandfly.screenreader.actor.DocumentEdgeEdit;
 import io.github.aaron_gh.sandfly.screenreader.actor.ImageSharer;
 import io.github.aaron_gh.sandfly.screenreader.actor.ScreenTextReader;
@@ -212,7 +216,9 @@ import io.github.aaron_gh.sandfly.screenreader.speech.VoiceProfileNames;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.AnnounceType;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting;
 import io.github.aaron_gh.sandfly.screenreader.selector.SwipeValueDirection;
+import io.github.aaron_gh.sandfly.screenreader.status.StatusItem;
 import io.github.aaron_gh.sandfly.screenreader.status.StatusReader;
+import io.github.aaron_gh.sandfly.screenreader.status.StatusSettings;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivity;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.TutorialGestureUses;
 import io.github.aaron_gh.sandfly.screenreader.trainer.GestureTrainerHooks;
@@ -259,6 +265,7 @@ import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
 import io.github.aaron_gh.sandfly.utils.output.SpeechControllerImpl;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.collect.ImmutableMap;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -552,6 +559,7 @@ public class GestureController {
         || GestureProfiles.isAction(action)
         || VoiceProfileNames.isCommand(action)
         || PlaceMarkerCommands.opensNoWindow(action)
+        || AppWidgetCommands.isCommand(action)
         || BrailleCommands.isAction(action)
         || KeyPresses.handles(action);
   }
@@ -2004,8 +2012,7 @@ public class GestureController {
                                   | FeedbackItem.FLAG_COMMAND_FEEDBACK
                                   | FeedbackItem.FLAG_CALLER_FEEDBACK)));
     } else if (action.equals(service.getString(R.string.shortcut_value_announce_status))) {
-      result =
-          pipeline.returnFeedback(eventId, Feedback.requestedSpeech(statusReader.describe()));
+      result = announceStatus(eventId);
     } else if (action.equals(service.getString(R.string.shortcut_value_speak_position))) {
       result =
           pipeline.returnFeedback(
@@ -2126,6 +2133,12 @@ public class GestureController {
       result = LiveRecognition.runCommand(service, action);
     } else if (PlaceMarkerCommands.isCommand(action)) {
       result = selectorController.runPlaceMarkerCommand(eventId, action);
+    } else if (AppWidgetCommands.isCommand(action)) {
+      AppWidgetReader.readForSpeech(
+          service,
+          AppWidgetCommands.idOf(action),
+          text -> pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.requestedSpeech(text)));
+      result = true;
     } else if (action.equals(service.getString(R.string.shortcut_value_text_entities))) {
       result = menuManager.showMenu(TEXT_ENTITIES, eventId);
     } else if (action.equals(service.getString(R.string.shortcut_value_toggle_auto_translation))) {
@@ -2939,6 +2952,32 @@ public class GestureController {
     if (!pipeline.returnFeedback(eventId, Feedback.focus(CLICK_NODE).setTarget(button))) {
       pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete));
     }
+    return true;
+  }
+
+  /**
+   * Speaks the status readout. With the App widgets item on, the widgets in it are read first,
+   * which takes up to {@link AppWidgetReader#WAIT_MS} for widgets with lists that load their items.
+   */
+  private boolean announceStatus(EventId eventId) {
+    List<StatusItem> items =
+        StatusSettings.enabledItems(SharedPreferencesUtils.getSharedPreferences(service));
+    List<SavedWidget> widgets =
+        items.contains(StatusItem.APP_WIDGETS) && AppWidgetReader.isSupported(service)
+            ? AppWidgetStore.inStatus(service)
+            : Collections.emptyList();
+    if (widgets.isEmpty()) {
+      return pipeline.returnFeedback(
+          eventId, Feedback.requestedSpeech(statusReader.describe(items)));
+    }
+    AppWidgetReader.readForStatus(
+        service,
+        widgets,
+        texts ->
+            pipeline.returnFeedback(
+                EVENT_ID_UNTRACKED,
+                Feedback.requestedSpeech(
+                    statusReader.describe(items, /* askForLocation= */ true, texts))));
     return true;
   }
 

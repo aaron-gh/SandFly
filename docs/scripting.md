@@ -1,6 +1,6 @@
 # Writing SandFly scripts
 
-This document is the reference for the SandFly script API, version 12. A script is a Lua program that changes how SandFly works in one app or in every app, or adds commands to SandFly. To install and manage scripts, or to make one without code in the script builder, see the [Scripts and custom labels](user-guide/en/21-scripts.md) chapter of the SandFly User Guide.
+This document is the reference for the SandFly script API, version 13. A script is a Lua program that changes how SandFly works in one app or in every app, or adds commands to SandFly. To install and manage scripts, or to make one without code in the script builder, see the [Scripts and custom labels](user-guide/en/21-scripts.md) chapter of the SandFly User Guide.
 
 ## Overview
 
@@ -12,7 +12,7 @@ Scripts run on phones and tablets. Watches and TVs don't run scripts.
 *   Change what SandFly says for an item, an announcement, a notification or all speech, with [speech hooks](#speech-hooks).
 *   Run code when something happens: an app opens, focus moves, text changes, a list scrolls, a notification arrives. See [Hooks](#hooks).
 *   Add [commands](#commands) that run from a gesture, keyboard shortcut, the SandFly menu or a reading control, [reading controls](#navigation) that move between items of a kind, and [reading controls with actions](#reading-controls-with-actions) for the focused item.
-*   Read the screen and act on it: find items, click, scroll, type, touch the screen, press keys, recognize text in a part of the screen.
+*   Read the screen and act on it: find items, click, scroll, type, touch the screen, press keys, recognize text in a part of the screen, read the text of [app widgets](#widgets).
 *   Speak, play sounds and tones, vibrate, show text on a braille display.
 *   Show dialogs and full-screen windows, keep data and settings, fetch from the internet, translate text, run macros and SandFly commands, open apps, links and settings pages, and change device settings such as Wi-Fi or the volume.
 
@@ -27,7 +27,7 @@ Scripts run on phones and tablets. Watches and TVs don't run scripts.
 
 ### API versions
 
-This document describes script API version 12. `sf.apiVersion` gives the version of the SandFly a script runs in. Items added after version 1 are marked with the version that added them, such as *Version 2*. Set `minApiVersion` in the manifest to the highest version marked on anything the script uses. Versions 2 to 12 only add to version 1; nothing a version 1 script uses has changed, except that from version 11, `sf.clipboard.get()` gives a script for specific apps what other apps copied, as [Clipboard](#clipboard) says, and gives `nil` for a clip marked as sensitive without the `passwords` permission, and for a clip that can't be read, where it raised an error.
+This document describes script API version 13. `sf.apiVersion` gives the version of the SandFly a script runs in. Items added after version 1 are marked with the version that added them, such as *Version 2*. Set `minApiVersion` in the manifest to the highest version marked on anything the script uses. Versions 2 to 13 only add to version 1; nothing a version 1 script uses has changed, except that from version 11, `sf.clipboard.get()` gives a script for specific apps what other apps copied, as [Clipboard](#clipboard) says, and gives `nil` for a clip marked as sensitive without the `passwords` permission, and for a clip that can't be read, where it raised an error.
 
 ## Write your first script
 
@@ -193,7 +193,7 @@ A call that needs a permission the script doesn't have raises the error "This sc
 
 | Permission | What it allows |
 |---|---|
-| `screen` | Reading the screen: `sf.screen`, the methods of [items](#items) that read the screen, `sf.speech.last()`, recognizing text, `sf.chart.explore`, and the items given to hooks, commands and actions (without it they are `nil`). The hooks `onFocus`, `onAnnouncement`, `onTextChange`, `onContentChange`, `onScroll`, `onSelectionChange`, `onClick`, `onLongClick` and `onInputFocus`. A script for all apps also needs it to learn which app is in front: `sf.app()`, `onAppEnter`, `onAppLeave` and `onWindowChange`. Rule actions that speak the text of an item. |
+| `screen` | Reading the screen: `sf.screen`, the methods of [items](#items) that read the screen, `sf.speech.last()`, recognizing text, `sf.chart.explore`, *Version 13:* `sf.widgets`, and the items given to hooks, commands and actions (without it they are `nil`). The hooks `onFocus`, `onAnnouncement`, `onTextChange`, `onContentChange`, `onScroll`, `onSelectionChange`, `onClick`, `onLongClick` and `onInputFocus`. A script for all apps also needs it to learn which app is in front: `sf.app()`, `onAppEnter`, `onAppLeave` and `onWindowChange`. Rule actions that speak the text of an item. |
 | `actions` | Acting on the screen: the actions of items, `item:focus()`, `item:setText()`, `item:tap()` and the other touches, `sf.screen.click`, `sf.touch`, `sf.keys.type`, `sf.keys.press`, and rule actions other than speaking, and `buttonActions`. |
 | `speech` | `sf.speak`, `sf.message`, `sf.speech.stop`, `sf.braille.show`, `sf.feedback.mute`, rules that change an item, `sf.rules`, changing speech from a speech hook, and the `onSpeech` hook. |
 | `passwords` | The text of password fields, in items and events, and *Version 11:* of clips marked as sensitive, such as a copied password, in `sf.clipboard`. Without it, that text is `nil`. |
@@ -437,7 +437,7 @@ SandFly keeps the 500 items a script used last. Using an older one raises the er
 
 ## Waiting
 
-Some calls wait for an answer: dialogs, `sf.fetch`, `sf.sleep`, the actions of items, touches and keys, `sf.commands.run`, `sf.screen.waitFor`, recognizing text, `sf.translate`, `sf.speech.last`, `sf.device.set`, `sf.system.openApp`, the system actions, `sf.playSound` and `sf.speak` with `wait`.
+Some calls wait for an answer: dialogs, `sf.fetch`, `sf.sleep`, the actions of items, touches and keys, `sf.commands.run`, `sf.screen.waitFor`, recognizing text, `sf.translate`, `sf.speech.last`, `sf.widgets.text`, `sf.device.set`, `sf.system.openApp`, the system actions, `sf.playSound` and `sf.speak` with `wait`.
 
 A script waits only where SandFly runs it as a task: the main file, hooks other than the four speech hooks, `onActions` itself, commands, actions, timers, dialog callbacks, and functions given to `sf.run`. While one task waits, other tasks of the script run. Coroutines the script makes can wait too, inside a task.
 
@@ -1046,6 +1046,27 @@ end
 
 The Google Play build reads copies in other apps through the SandFly add-on. With an older add-on, until it is updated, `get()` and `save()` give `nil` with another app in front, and the clipboard history adds the clip `restore()` puts back.
 
+## Widgets
+
+*Version 13.* These need the `screen` permission. They read the widgets added in **App widgets** in SandFly settings, which a script can't add or remove. See the [Explore and read the screen](user-guide/en/02-reading.md) chapter of the SandFly User Guide.
+
+*   **`sf.widgets.list()`** gives a list of the widgets, in the order of **App widgets**: `{ id, name, package, available }`. `name` is the name the widget has in **App widgets**, `package` the package name of its app, and `available` is `false` when the widget can't be read now, such as when its app doesn't show it.
+*   **`sf.widgets.text(id)`** [waits](#waiting) and gives the text the widget shows, one line for each text in the order of its views, an empty text when it shows none, or `nil` when it can't be read. A list in a widget gives its first 30 items. The text is cut at 3,000 characters. A widget with a list that its app loads can take up to 2.5 seconds. An `id` that isn't in `sf.widgets.list()` raises an error.
+
+A widget shows what its app sent last, which can be older than what the app shows.
+
+```lua
+sf.onCommand('nextBus', function()
+  for _, widget in ipairs(sf.widgets.list()) do
+    if widget.package == 'com.example.transit' then
+      local text = sf.widgets.text(widget.id)
+      sf.speak(text and text:match('[^\n]+') or 'No departures')
+      return
+    end
+  end
+end)
+```
+
 ## System
 
 These need the `system` permission.
@@ -1316,7 +1337,7 @@ SandFly turns a script off after 5 errors in a minute, or after it runs out of t
 *   A script can use 32 MB of memory. `string.rep` can make text up to 8 MB.
 *   SandFly checks the time and memory every 10,000 Lua instructions, and stops the call with an error that `pcall` can't catch. A single library call, such as a pattern match on long text with several `.-` or `.*`, runs to its end, so keep patterns simple on long text.
 *   A manifest can have up to 500 rules, 100 of them with `match`, 50 commands, 20 navigation entries and 20 reading controls. A rule can have up to 10 actions, an action up to 10 steps, and `read` up to 12 parts.
-*   A script can add 200 rules, have 100 timers, 8 requests, 8 dialogs and windows, and 2 text recognitions at once, and keep 524,288 characters in storage.
+*   A script can add 200 rules, have 100 timers, 8 requests, 8 dialogs and windows, 2 text recognitions and 4 widget reads at once, and keep 524,288 characters in storage.
 *   Text for speech and dialogs is cut at 20,000 characters, braille text at 1,000, log messages at 4,000, and texts for `sf.text` at 10,000. Keys in `sf.storage` are 1 to 200 characters; keys of settings and ids of commands up to 64.
 *   A `.lua` file is up to 1 MB; a `.zip` file up to 5 MB, 5 MB unpacked, and 200 files. `sf.readFile`, `sf.files` and macro files read up to 1 MB.
 

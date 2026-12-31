@@ -961,6 +961,7 @@
     <string name="pref_selector_vertical_navigation_key" translatable="false">pref_selector_vertical_navigation_key</string>
     <string name="pref_selector_place_markers_key" translatable="false">pref_selector_place_markers_key</string>
     <string name="pref_place_markers_key" translatable="false">pref_place_markers_screen</string>
+    <string name="pref_app_widgets_key" translatable="false">pref_app_widgets_screen</string>
     <string name="pref_selector_voice_profile_key" translatable="false">pref_selector_voice_profile_key</string>
     <string name="pref_selector_gesture_profile_key" translatable="false">pref_selector_gesture_profile_key</string>
     <string name="pref_selector_voice_profile_moved_key" translatable="false">pref_selector_voice_profile_moved</string>

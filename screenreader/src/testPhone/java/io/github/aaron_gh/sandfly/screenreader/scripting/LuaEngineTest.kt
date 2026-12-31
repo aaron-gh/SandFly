@@ -189,6 +189,29 @@ class LuaEngineTest {
   }
 
   @Test
+  fun widgetsAreListedAndTheirTextWaitedFor() {
+    host.answers["widgets.list"] = { """[{"id":7,"name":"Bus","package":"com.example.bus","available":true}]""" }
+    host.answers["widgets.text"] = { """{"promise":4}""" }
+    run(
+      """
+      local widget = sf.widgets.list()[1]
+      sf.speak(widget.name .. ' ' .. tostring(widget.available))
+      sf.speak(sf.widgets.text(widget.id) or 'nothing')
+      """
+    )
+    assertEquals(7, host.calls.single { it.first == "widgets.text" }.second!!.getInt("id"))
+    assertEquals(listOf("Bus true"), host.spoken())
+    dispatch("settle", JSONObject().put("id", 4).put("ok", true).put("value", "12:05\nLine 4"))
+    assertEquals(listOf("Bus true", "12:05\nLine 4"), host.spoken())
+  }
+
+  @Test
+  fun noWidgetsIsAnEmptyList() {
+    run("sf.speak(tostring(#sf.widgets.list()))")
+    assertEquals(listOf("0"), host.spoken())
+  }
+
+  @Test
   fun aClipboardThatCouldNotBeSavedIsNotPutBack() {
     host.answers["clipboard.restore"] = { "false" }
     run("sf.speak(tostring(sf.clipboard.restore(sf.clipboard.save())))")
