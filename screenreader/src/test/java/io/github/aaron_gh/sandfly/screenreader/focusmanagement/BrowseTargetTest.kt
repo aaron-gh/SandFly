@@ -40,6 +40,54 @@ class BrowseTargetTest {
     return FocusProcessorForLogicalNavigation.refreshedBrowseTarget(BrowseBuffer(page, listOf(item)), 0)
   }
 
+  private fun withAnotherItem(
+    replacement: Node,
+    otherFirst: Boolean,
+    inRun: Boolean = false,
+    original: Node = Node(false, false),
+  ): AccessibilityNodeInfoCompat? {
+    val page = Node(true).apply { child = replacement }
+    val gone = BrowseItem(original, Rect(), listOf(page), true, "Details", path = intArrayOf(0))
+    val other =
+      BrowseItem(
+        if (inRun) Node() else replacement,
+        Rect(),
+        listOf(page),
+        true,
+        "Details",
+        runs = if (inRun) listOf(replacement) else emptyList(),
+      )
+    val items = if (otherFirst) listOf(other, gone) else listOf(gone, other)
+    return FocusProcessorForLogicalNavigation.refreshedBrowseTarget(
+      BrowseBuffer(page, items), if (otherFirst) 1 else 0)
+  }
+
+  @Test
+  fun aButtonFromEarlierInTheBufferCannotReplaceTheNextButtonWithTheSameLabel() {
+    val earlier = Node(true)
+    assertNull(withAnotherItem(earlier, otherFirst = true))
+    assertEquals(0, earlier.reads)
+  }
+
+  @Test
+  fun aButtonFromLaterInTheBufferCannotReplaceThePreviousButtonWithTheSameLabel() {
+    val later = Node(true)
+    assertNull(withAnotherItem(later, otherFirst = false))
+    assertEquals(0, later.reads)
+  }
+
+  @Test
+  fun aRunOfAnotherItemCannotReplaceTheMissingNode() {
+    assertNull(withAnotherItem(Node(true), otherFirst = false, inRun = true))
+  }
+
+  @Test
+  fun theOriginalMayReturnAfterAnotherItemWasRejected() {
+    val original = Node(false, true)
+    assertSame(original, withAnotherItem(Node(true), otherFirst = false, original = original))
+    assertEquals(2, original.reads)
+  }
+
   @Test
   fun aLiveTargetIsReadOnce() {
     val live = Node(true)
