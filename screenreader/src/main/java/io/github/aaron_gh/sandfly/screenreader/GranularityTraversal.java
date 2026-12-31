@@ -426,6 +426,9 @@ public final class GranularityTraversal {
                       Feedback.part()
                           .setEdit(Feedback.edit(node, MOVE_CURSOR).setCursorIndex(cursor).build())
                           .build())));
+      // The app answers a cursor move in a field with a selection event of its own. It is the echo
+      // of this move, and must not cancel the letter said for it.
+      processorPhoneticLetters.expectOwnCursorEcho();
     } else {
       setAccessibilityCursor(node, range[1], range[0], text.length(), forward);
     }
