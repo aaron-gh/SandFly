@@ -116,12 +116,18 @@ public final class AccessibilityTextInput {
 
   /** The start of the composing text kept by the connection, or -1. */
   public static int composingStart() {
-    return adapter == null ? -1 : adapter.composingStart();
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || adapter == null) {
+      return -1;
+    }
+    return adapter.composingStart();
   }
 
   /** The end of the composing text kept by the connection, or -1. */
   public static int composingEnd() {
-    return adapter == null ? -1 : adapter.composingEnd();
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || adapter == null) {
+      return -1;
+    }
+    return adapter.composingEnd();
   }
 
   @Nullable
