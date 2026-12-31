@@ -378,7 +378,24 @@ public class UsbConnectManager extends ConnectManager {
             (context, checked) ->
                 BrailleUserPreferences.writeShowUsbConnectDialog(context, !checked));
     usbConnectDialog.getWindow().setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY);
-    usbConnectDialog.show();
+    if (!showOverlayDialog(usbConnectDialog)) {
+      usbConnectDialog = null;
+    }
+  }
+
+  /**
+   * Shows {@code dialog} as an accessibility overlay. The USB permission can be granted while the
+   * screen reader starts or stops, when its window token isn't valid; the dialog is then left out
+   * instead of the screen reader crashing. Returns whether it shows.
+   */
+  private static boolean showOverlayDialog(Dialog dialog) {
+    try {
+      dialog.show();
+      return true;
+    } catch (WindowManager.BadTokenException e) {
+      BrailleDisplayLog.w(TAG, "Dialog not shown, no valid window token: " + e);
+      return false;
+    }
   }
 
   private void showBatteryLowDialog() {
@@ -425,7 +442,9 @@ public class UsbConnectManager extends ConnectManager {
                   })
               .create();
       batteryLowDialog.getWindow().setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY);
-      batteryLowDialog.show();
+      if (!showOverlayDialog(batteryLowDialog)) {
+        batteryLowDialog = null;
+      }
     }
   }
 
