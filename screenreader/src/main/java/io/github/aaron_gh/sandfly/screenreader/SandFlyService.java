@@ -106,6 +106,7 @@ import io.github.aaron_gh.sandfly.screenreader.applauncher.BrailleScreenInput;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord;
 import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplay;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForBrailleDisplay;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForSandFly;
 import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer;
 import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleCommon;
@@ -277,6 +278,7 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.BackspaceAtStart;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.FastSearch;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyFocusSync;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.AccessibilityBrailleKeys;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyKeyboardHost;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyKey;
 import io.github.aaron_gh.sandfly.screenreader.keyboardinput.KeyboardInputController;
@@ -415,6 +417,7 @@ import io.github.aaron_gh.sandfly.utils.WindowUtils;
 import io.github.aaron_gh.sandfly.utils.gestures.GestureAnalyticsEvent;
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.TapToTouchExploreAnalyticsEvent;
 import io.github.aaron_gh.sandfly.utils.gestures.MultiTap.MultiTapAnalyticsEvent;
+import io.github.aaron_gh.sandfly.utils.input.AccessibilityTextInput;
 import io.github.aaron_gh.sandfly.utils.input.CursorGranularity;
 import io.github.aaron_gh.sandfly.utils.input.HeadsUpNotificationEventInterpreter;
 import io.github.aaron_gh.sandfly.utils.input.HiddenFieldEcho;
@@ -2328,6 +2331,11 @@ public class SandFlyService extends AccessibilityServiceCompat
       return true;
     }
 
+    // Braille keys of a physical keyboard in a text field, with any keyboard in use.
+    if (AccessibilityBrailleKeys.onKeyEvent(keyEvent)) {
+      return true;
+    }
+
     // Back and Escape close the clipboard history, which doesn't take input focus when it is
     // opened for an edit box: the keys would otherwise go to the screen under it.
     if (ClipboardHistoryOverlay.onKeyEvent(keyEvent)) {
@@ -3391,9 +3399,17 @@ public class SandFlyService extends AccessibilityServiceCompat
   }
 
   @Override
+  @RequiresApi(api = Build.VERSION_CODES.TIRAMISU)
+  public android.accessibilityservice.InputMethod onCreateInputMethod() {
+    return AccessibilityTextInput.createInputMethod(this);
+  }
+
+  @Override
   protected void onServiceConnected() {
     ExitAfterTurnOff.cancel();
     super.onServiceConnected();
+    AccessibilityTextInput.setService(this);
+    AccessibilityBrailleKeys.start(this);
     // A report sent after the screen reader is turned off, from a new process, includes its log.
     ProblemReportSender.rememberProcess(this, "screen reader");
     StallLog.start(this);
@@ -4612,6 +4628,9 @@ public class SandFlyService extends AccessibilityServiceCompat
         });
     textEventFilter.setBrailleInputReader(
         () -> {
+          if (BrailleIme.isAccessibilityTypingEdit(SystemClock.uptimeMillis())) {
+            return TypingInput.BRAILLE_DISPLAY;
+          }
           BrailleImeForSandFly brailleIme = getBrailleImeForSandFly();
           if (brailleIme == null) {
             return null;
@@ -4809,10 +4828,7 @@ public class SandFlyService extends AccessibilityServiceCompat
                 screenReaderActionPerformer,
                 speechController),
             sandFlyForBrailleCommon,
-            () ->
-                getBrailleImeForSandFly() == null
-                    ? null
-                    : getBrailleImeForSandFly().getBrailleImeForBrailleDisplay());
+            this::getBrailleImeForBrailleDisplay);
 
     HandwritingKeyboardHost.setFeedback(pipeline.getFeedbackReturner());
     SandFlyKeyboardHost.setFeedback(pipeline.getFeedbackReturner());
@@ -4913,6 +4929,25 @@ public class SandFlyService extends AccessibilityServiceCompat
           }
         }
       };
+
+  /**
+   * Where braille typed on a braille display goes: the braille keyboard while it is open, else the
+   * focused field through SandFly's own input connection (Android 13+).
+   */
+  @Nullable
+  private BrailleImeForBrailleDisplay getBrailleImeForBrailleDisplay() {
+    BrailleImeForSandFly brailleIme = getBrailleImeForSandFly();
+    BrailleImeForBrailleDisplay keyboard =
+        brailleIme == null ? null : brailleIme.getBrailleImeForBrailleDisplay();
+    if (keyboard != null && keyboard.isBrailleKeyboardActivated()) {
+      return keyboard;
+    }
+    BrailleImeForBrailleDisplay typing = BrailleIme.accessibilityTypingForBrailleDisplay();
+    if (typing != null && typing.isBrailleKeyboardActivated()) {
+      return typing;
+    }
+    return keyboard;
+  }
 
   private BrailleImeForSandFly getBrailleImeForSandFly() {
     return brailleImeForSandFlyProvider.getBrailleImeForSandFly();
@@ -5575,6 +5610,8 @@ public class SandFlyService extends AccessibilityServiceCompat
       analytics.onSandFlyServiceStopped();
     }
     BrailleIme.shutdown();
+    AccessibilityBrailleKeys.stop();
+    AccessibilityTextInput.setService(null);
   }
 
   /** Called on any thread when a two-finger drag is passed to the app. */

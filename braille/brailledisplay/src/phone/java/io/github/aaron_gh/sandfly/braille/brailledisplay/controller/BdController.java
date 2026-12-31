@@ -24,6 +24,7 @@ import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import io.github.aaron_gh.sandfly.utils.input.AccessibilityTextInput;
 import io.github.aaron_gh.sandfly.utils.output.OutputMirror;
 import android.database.ContentObserver;
 import android.os.Build.VERSION;
@@ -226,7 +227,10 @@ public class BdController implements Controller {
     }
     feedbackManager.emitFeedback(FeedbackManager.Type.DISPLAY_CONNECTED);
     translatorManager.start();
-    sandFlyForBrailleDisplay.switchInputMethodToBrailleKeyboard();
+    // From Android 13, the display types through SandFly's own input connection, with any keyboard.
+    if (!AccessibilityTextInput.isSupported()) {
+      sandFlyForBrailleDisplay.switchInputMethodToBrailleKeyboard();
+    }
     this.displayer = displayer;
     layout = DisplayLayout.of(displayer.getDeviceProperties());
     BrailleDisplayLog.d(TAG, "properties: " + displayer.getDeviceProperties());
@@ -1448,9 +1452,9 @@ public class BdController implements Controller {
     if (accessibilityFocused == null) {
       return false;
     }
-    return (accessibilityFocused != null
-        && accessibilityFocused.isFocused()
-        && AccessibilityNodeInfoUtils.nodeMatchesClassByType(accessibilityFocused, EditText.class));
+    return accessibilityFocused.isFocused()
+        && (AccessibilityNodeInfoUtils.nodeMatchesClassByType(accessibilityFocused, EditText.class)
+            || accessibilityFocused.isEditable());
   }
 
   /** Returns whether to resume braille display when keys run {@code command}. */
@@ -1742,7 +1746,7 @@ public class BdController implements Controller {
       if (isSomeBrailleCommandUnavailableDialogShowing()) {
         someBrailleCommandUnavailableDialog.dismiss();
       }
-      if (isBrailleKeyboardActivated()) {
+      if (isBrailleKeyboardActivated() && BrailleCommonUtils.isBrailleKeyboardDefault(context)) {
         // Don't call the other one because we still need to well-handle holding.
         return getBrailleImeForBrailleDisplay().performImeAction(BrailleImeAction.SWITCH_KEYBOARD);
       } else if (isOnscreenKeyboardActive()) {
