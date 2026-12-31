@@ -21,6 +21,7 @@ import android.text.InputType;
 import androidx.annotation.Nullable;
 import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection;
+import java.util.Locale;
 
 /**
  * Capitalizes the first letter typed at the start of a sentence, for the "Capitalize sentences"
@@ -48,9 +49,24 @@ public final class SentenceCapitalization {
         imeConnection.inputConnection.getTextBeforeCursor(CONTEXT_LENGTH, /* flags= */ 0));
   }
 
-  /** Returns the text with its first letter capitalized if {@code capitalize} is set. */
-  public static String apply(boolean capitalize, String text) {
-    return capitalize ? capitalizeFirstLetter(text) : text;
+  /**
+   * Returns the language of the braille input table if text typed now starts a sentence, as {@link
+   * #shouldCapitalize} says, for the capital letters of that language; null otherwise.
+   */
+  @Nullable
+  public static Locale capitalizationLocale(Context context, ImeConnection imeConnection) {
+    if (!shouldCapitalize(context, imeConnection)) {
+      return null;
+    }
+    return BrailleUserPreferences.readCurrentActiveInputCodeAndCorrect(context).getLocale();
+  }
+
+  /**
+   * Returns the text with its first letter capitalized in the language {@code capitalizeIn}, or
+   * unchanged if {@code capitalizeIn} is null.
+   */
+  public static String apply(@Nullable Locale capitalizeIn, String text) {
+    return capitalizeIn != null ? capitalizeFirstLetter(text, capitalizeIn) : text;
   }
 
   /**
@@ -110,10 +126,11 @@ public final class SentenceCapitalization {
   }
 
   /**
-   * Returns {@code text} with its first letter changed to a capital, skipping opening quotes and
-   * brackets. Text that starts with anything else than a lowercase letter is returned unchanged.
+   * Returns {@code text} with its first letter changed to a capital in {@code locale}, skipping
+   * opening quotes and brackets. Text that starts with anything else than a lowercase letter is
+   * returned unchanged.
    */
-  static String capitalizeFirstLetter(String text) {
+  static String capitalizeFirstLetter(String text, Locale locale) {
     int index = 0;
     while (index < text.length() && isOpeningPunctuation(text.charAt(index))) {
       index++;
@@ -125,7 +142,10 @@ public final class SentenceCapitalization {
     if (!Character.isLowerCase(codePoint)) {
       return text;
     }
-    int capital = Character.toTitleCase(codePoint);
+    int capital =
+        codePoint == 'i' && hasDottedCapitalI(locale)
+            ? '\u0130' // Latin capital letter I with dot above.
+            : Character.toTitleCase(codePoint);
     if (capital == codePoint || Character.charCount(capital) != Character.charCount(codePoint)) {
       return text;
     }
@@ -134,6 +154,15 @@ public final class SentenceCapitalization {
         .appendCodePoint(capital)
         .append(text, index + Character.charCount(codePoint), text.length())
         .toString();
+  }
+
+  /**
+   * Returns whether the capital of i is İ in the language of {@code locale}, as in Turkish and
+   * Azerbaijani, where I is the capital of dotless ı.
+   */
+  private static boolean hasDottedCapitalI(Locale locale) {
+    String language = locale.getLanguage();
+    return language.equals("tr") || language.equals("az");
   }
 
   private static boolean isLineBreak(char c) {
