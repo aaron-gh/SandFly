@@ -724,6 +724,8 @@ public final class GranularityTraversal {
       // Selectable text keeps its traversal cursor as its selection, as the framework does. In
       // copying mode the anchor stays put and the other end moves, so a forward move grows the
       // selection and a backward move shrinks it by one stop, keeping everything before it.
+      int previousStart = node.getTextSelectionStart();
+      int previousEnd = node.getTextSelectionEnd();
       int start = cursor;
       int end = cursor;
       if (selectionMode) {
@@ -747,9 +749,13 @@ public final class GranularityTraversal {
                   Feedback.nodeAction(
                       node, AccessibilityNodeInfoCompat.ACTION_SET_SELECTION, args)));
       if (selectionMode && editing) {
-        // Only a field: its own event is what says a selection, and it says nothing for a selection
-        // grown towards the start. Text the app moves through is left alone here.
+        // A field's own event is what says a selection, and it says nothing for a selection grown
+        // towards the start.
         armSelectionAnnouncement(node, text, start, end, forward);
+      } else if (selectionMode && appMovesThroughText(node)) {
+        // A text the app moves through says nothing here, and its copy bookkeeping is the app's:
+        // what the move selected is worked out from the ranges alone, and never recorded there.
+        armTextSelectionAnnouncement(node, text, start, end, previousStart, previousEnd);
       }
     }
     if (!selectionMode) {
@@ -902,6 +908,55 @@ public final class GranularityTraversal {
     cancelSelectionAnnouncement(node);
     final SelectionAnnouncement announcement =
         new SelectionAnnouncement(node, change.selected, change.deselected);
+    pendingSelectionAnnouncement = announcement;
+    mainHandler.postDelayed(
+        () -> {
+          if (pendingSelectionAnnouncement == announcement) {
+            pendingSelectionAnnouncement = null;
+            announceCopyChange(announcement.selected, announcement.deselected);
+          }
+        },
+        SELECTION_ANNOUNCEMENT_DELAY_MS);
+  }
+
+  /**
+   * Keeps what a copy-mode move selected or deselected in text the app moves through, to be said
+   * here unless the app says it first. The ranges are read from the text itself: the copy
+   * bookkeeping belongs to the app's own selection and is not touched.
+   */
+  private void armTextSelectionAnnouncement(
+      AccessibilityNodeInfoCompat node,
+      CharSequence text,
+      int start,
+      int end,
+      int previousStart,
+      int previousEnd) {
+    if (previousStart < 0
+        || previousEnd < 0
+        || previousStart > text.length()
+        || previousEnd > text.length()) {
+      return;
+    }
+    int oldStart = Math.min(previousStart, previousEnd);
+    int oldEnd = Math.max(previousStart, previousEnd);
+    CharSequence selected = "";
+    CharSequence deselected = "";
+    if (end > oldEnd) {
+      selected = text.subSequence(oldEnd, end);
+    } else if (oldEnd > end) {
+      deselected = text.subSequence(end, oldEnd);
+    }
+    if (start < oldStart) {
+      selected = CompositorUtils.joinCharSequences(text.subSequence(start, oldStart), selected);
+    } else if (oldStart < start) {
+      deselected = CompositorUtils.joinCharSequences(text.subSequence(oldStart, start), deselected);
+    }
+    if (TextUtils.isEmpty(selected) && TextUtils.isEmpty(deselected)) {
+      return;
+    }
+    cancelSelectionAnnouncement(node);
+    final SelectionAnnouncement announcement =
+        new SelectionAnnouncement(node, selected, deselected);
     pendingSelectionAnnouncement = announcement;
     mainHandler.postDelayed(
         () -> {
