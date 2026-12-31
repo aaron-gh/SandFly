@@ -482,6 +482,350 @@ class BrowseBuffersTest {
     assertEquals(3, BrowseBuffers.placeIn(read("Burger", "Fries", "Drinks", "Burger", "Salad"), false))
   }
 
+  // Robolectric implements getChild(index) only. Asking for a batch returns the same child.
+  @org.robolectric.annotation.Implements(AccessibilityNodeInfo::class)
+  class ListChildren : org.robolectric.shadows.ShadowAccessibilityNodeInfo() {
+    @org.robolectric.annotation.Implementation(minSdk = 33)
+    protected fun getChild(index: Int, flags: Int): AccessibilityNodeInfo? = getChild(index)
+  }
+
+  private fun row(name: String) = block("listItem", text(name, "button"))
+
+  private fun menu(vararg rows: AccessibilityNodeInfo): BrowseBuffer =
+    pageOf(text("Before"), block("list", *rows), text("After"))
+
+  @Test
+  @Config(sdk = [32, 34], shadows = [ListChildren::class])
+  fun aPartReadUsesThePageBuilderAndKeepsTheRestOfThePage() {
+    val page = menu(row("Tea"), row("Water"), row("Coffee"))
+    val read = BrowseBuffers.partForMove(page, 2, 1, page.items[2].node)!!
+    val fresh = read.read(page.root)!!
+    assertEquals(listOf("Tea", "Water", "Coffee"), fresh.map { it.text })
+    assertEquals(page.items[1].path.toList(), fresh.first().path.toList())
+    assertEquals(page.items[2].ancestors, fresh[1].ancestors)
+    val result = read.replace(fresh)!!
+    assertEquals(page.items.map { it.text }, result.items.map { it.text })
+    assertTrue(result.items.first() === page.items.first())
+    assertTrue(result.items.last() === page.items.last())
+    assertTrue(result.items[1] === fresh.first())
+    assertTrue(result.complete)
+  }
+
+  @Test
+  fun aNewNodeAtThePivotDoesNotMatchByItsNameEvenInTheSamePlace() {
+    val page = menu(row("Add"), row("Add"), row("Add"))
+    val read = BrowseBuffers.partForMove(page, 2, 3, page.items[2].node)!!
+    val fresh = page.items.subList(1, 4)
+    assertTrue(read.replace(listOf(fresh[0], fresh[2])) == null)
+    assertTrue(read.replace(listOf(fresh[0], fresh[1])) == null)
+    assertTrue(read.replace(fresh) != null)
+  }
+
+  @Test
+  fun aFocusRecoveredByPlaceDoesNotStartAReadOfTheOldList() {
+    val page = menu(row("Tea"), row("Water"), row("Coffee"))
+    val other = menu(row("Tea"), row("Water"), row("More")).items[2].node
+    assertTrue(BrowseBuffers.partForMove(page, 2, 3, other) == null)
+    val part = BrowseBuffer(page.root, page.items, complete = false)
+    assertTrue(BrowseBuffers.partForMove(part, 2, 1, other) == null)
+  }
+
+  @Test
+  fun aFocusThatChangedTextDuringTheReadCannotSupplyTheMove() {
+    val page = menu(row("Tea"), row("Water"), row("Coffee"))
+    val item = page.items[2]
+    val read = BrowseBuffers.partForMove(page, 2, 3, item.node)!!
+    val changed = BrowseItem(item.node, Rect(), item.ancestors, true, "Juice")
+    assertTrue(read.replace(listOf(page.items[1], changed, page.items[3])) == null)
+  }
+
+  @Test
+  fun doNotReadAcrossListsOrForAnOutsideItemOrADialog() {
+    val page = pageOf(block("list", row("A"), row("B")), block("list", row("C")))
+    assertTrue(BrowseBuffers.partForMove(page, 1, 2, page.items[1].node) == null)
+    assertTrue(BrowseBuffers.partForMove(page, -1, 0, page.root) == null)
+    assertTrue(BrowseBuffers.partForMove(page, 1, 3, page.items[1].node) == null)
+    assertTrue(BrowseBuffers.partForMove(buffer, 1, 2, buffer.items[1].node) == null)
+    val modal = pageOf(text("Outside"), block("dialog", block("list", row("B"), row("C"))))
+    assertTrue(BrowseBuffers.partForMove(modal, 1, 2, modal.items[1].node) == null)
+  }
+
+  @Test
+  fun aListThatMovedOrBecameAnotherListCannotSupplyTheMove() {
+    val page = menu(row("A"), row("B"))
+    val read = BrowseBuffers.partForMove(page, 1, 2, page.items[1].node)!!
+    val other = menu(row("A"), row("B"))
+    assertTrue(read.read(other.root) == null)
+  }
+
+  @Test
+  fun aLargeListWaitsForThePageRead() {
+    val page = menu(*Array(49) { row("Row $it") })
+    assertTrue(BrowseBuffers.partForMove(page, 2, 1, page.items[2].node) == null)
+  }
+
+  @Test
+  @Config(shadows = [ListChildren::class])
+  fun aListWithTooManyDescendantsCannotBeUsedInPart() {
+    val page = menu(*Array(16) { i -> block("listItem", *Array(20) { text("$i $it", "button") }) })
+    val read = BrowseBuffers.partForMove(page, 2, 1, page.items[2].node)!!
+    assertTrue(read.read(page.root) == null)
+  }
+
+  private fun deliver(read: BrowseBuffers.PartRead, items: List<BrowseItem>) {
+    val result = read.replace(items) ?: return
+    BrowseBuffers.onPartRead(read, result, items.size)
+  }
+
+  private fun waitForList(page: BrowseBuffer, onMove: () -> Unit): BrowseBuffers.PartRead {
+    val pivot = page.items[1].node
+    BrowseBuffers.noteFocused(pivot, page, 1)
+    BrowseBuffers.afterWholeRead(page.root.windowId) { last ->
+      assertFalse(last)
+      onMove()
+    }
+    BrowseBuffers.readForMove(page, 1, 2, pivot)
+    return checkNotNull(BrowseBuffers.waitingPart)
+  }
+
+  @Test
+  @Config(shadows = [ListChildren::class])
+  fun aPartReadReleasesTheMoveOnlyOnce() {
+    val page = menu(row("Tea"), row("Water"))
+    var calls = 0
+    val read = waitForList(page) { calls++ }
+    val fresh = read.read(page.root)!!
+    deliver(read, fresh)
+    deliver(read, fresh)
+    assertEquals(1, calls)
+    assertFalse(BrowseBuffers.hasPendingMoves())
+    assertTrue(BrowseBuffers.bufferOfPlace(page.root.windowId)!!.items[2] === fresh[1])
+  }
+
+  @Test
+  @Config(shadows = [ListChildren::class])
+  fun aDiscardedMoveCannotSupplyALaterMoveOnTheSamePage() {
+    val page = menu(row("Tea"), row("Water"))
+    var calls = 0
+    val old = waitForList(page) { calls++ }
+    BrowseBuffers.dropPendingMove()
+    val next = waitForList(page) { calls++ }
+    deliver(old, old.read(page.root)!!)
+    assertEquals(0, calls)
+    assertTrue(BrowseBuffers.hasPendingMoves())
+    deliver(next, next.read(page.root)!!)
+    assertEquals(1, calls)
+  }
+
+  @Test
+  @Config(shadows = [ListChildren::class])
+  fun aTouchElsewhereDropsThePartReadAndItsMove() {
+    val page = menu(row("Tea"), row("Water"))
+    val old = waitForList(page) { error("A touch dropped this move") }
+    BrowseBuffers.onFocusSet(page.items[3].node, byTouch = true)
+    deliver(old, old.read(page.root)!!)
+    assertFalse(BrowseBuffers.hasPendingMoves())
+    assertEquals(page.items[3].node, BrowseBuffers.focusedItem)
+    assertTrue(page === BrowseBuffers.bufferOfPlace(page.root.windowId))
+  }
+
+  @Test
+  fun aListMissingTheFocusLeavesTheMoveWaitingForTheWholePage() {
+    val page = menu(row("Tea"), row("Water"))
+    val read = waitForList(page) { error("The move should still be waiting") }
+    deliver(read, listOf(page.items[2]))
+    assertTrue(BrowseBuffers.hasPendingMoves())
+    assertTrue(page === BrowseBuffers.bufferOfPlace(page.root.windowId))
+  }
+
+  @Test
+  fun aListCanBeReadOnceOnlyBeforeThePageReachesTheMove() {
+    val page = menu(row("Tea"), row("Water"))
+    val first = BrowseBuffers.partForMove(page, 1, 2, page.items[1].node)!!
+    assertFalse(first.start(buffer.root, emptyList()))
+    assertTrue(first.start(page.root, page.items.take(1)))
+    assertFalse(first.start(page.root, page.items.take(1)))
+    val other = BrowseBuffers.partForMove(page, 1, 2, page.items[1].node)!!
+    assertFalse(other.start(page.root, page.items.take(2)))
+  }
+
+  @Test
+  fun aNewBufferSupersedesAnOlderPartReadEvenInTheSameWindow() {
+    val page = menu(row("Tea"), row("Water"))
+    val read = waitForList(page) { error("The page has changed") }
+    val newer = BrowseBuffers.build(page.root)
+    deliver(read, page.items.subList(1, 3))
+    assertTrue(newer === BrowseBuffers.bufferOfPlace(page.root.windowId))
+    assertTrue(BrowseBuffers.hasPendingMoves())
+  }
+
+  @Test
+  fun aPartReadLeavesAPartialPagePartial() {
+    val page = menu(row("Tea"), row("Water"))
+    val part = BrowseBuffer(page.root, page.items.take(3), complete = false)
+    val read = BrowseBuffers.partForMove(part, 1, 2, page.items[1].node)!!
+    val result = read.replace(page.items.subList(1, 3))!!
+    assertFalse(result.complete)
+    assertEquals(listOf("Before", "Tea", "Water"), result.items.map { it.text })
+  }
+
+  private fun pageWithTabs(): BrowseBuffer {
+    val page =
+      pageOf(
+        block("group", text("A", "button"), block("tabList", text("Tab", "tab"))),
+        text("Pivot", "button"),
+        text("After", "button"),
+        text("Last", "button"),
+      )
+    assertEquals(listOf("A", "Tab", "Pivot", "After", "Last"), page.items.map { it.text })
+    return BrowseBuffer(page.root, page.items, complete = false)
+  }
+
+  @Test
+  @Config(shadows = [ListChildren::class])
+  fun onlyAnotherCopyOfTheSameMissingItemNeedsTheStartReadAgain() {
+    val part = pageWithTabs()
+    val pivot = part.items[2].node
+    val read = BrowseBuffers.partForMove(part, 2, 1, pivot)!!
+    assertFalse(read.start(part.root, emptyList()))
+    val other = BrowseBuffers.build(part.root)
+    assertFalse(read.start(part.root, other.items))
+    assertTrue(read.start(part.root, ArrayList(part.items)))
+    assertFalse(read.start(part.root, part.items))
+    val fresh = read.read(part.root)!!
+    assertEquals(listOf("A", "Tab", "Pivot", "After"), fresh.map { it.text })
+    val updated = read.replace(fresh.filter { it.text != "Tab" })!!
+    assertEquals(listOf("A", "Pivot", "After"), updated.items.map { it.text })
+    assertTrue(updated.items.last() === fresh.last())
+    assertEquals(1, updated.itemIndex(pivot))
+    assertFalse(updated.complete)
+  }
+
+  @Test
+  fun theStartIsNotReadForAWholePageAForwardMoveOrADifferentPivot() {
+    val part = pageWithTabs()
+    val pivot = part.items[2].node
+    val all = BrowseBuffer(part.root, part.items)
+    assertTrue(BrowseBuffers.partForMove(all, 2, 1, pivot) == null)
+    assertTrue(BrowseBuffers.partForMove(part, 2, 3, pivot) == null)
+    assertTrue(BrowseBuffers.partForMove(part, 2, 1, part.root) == null)
+  }
+
+  @Test
+  fun aMovedPivotCannotBringBackTheOldSuffix() {
+    val part = pageWithTabs()
+    val item = part.items[2]
+    val read = BrowseBuffers.partForMove(part, 2, 1, item.node)!!
+    val moved =
+      BrowseItem(item.node, Rect(), item.ancestors, true, item.text, path = intArrayOf(21))
+    val newStart = read.replace(listOf(part.items.first(), moved))!!
+    assertEquals(2, newStart.size)
+    assertFalse(newStart.complete)
+    assertEquals(-1, newStart.itemIndex(part.items.last().node))
+    assertTrue(read.replace(listOf(item)) == null)
+    assertTrue(read.replace(part.items.take(2)) == null)
+    assertTrue(read.replace(listOf(part.items.first(), item, moved, part.items.last())) == null)
+  }
+
+  @Test
+  fun ignoreTheResultIfAnotherNodeNowHasFocus() {
+    val page = menu(row("Tea"), row("Water"))
+    val read = waitForList(page) { error("Another window has focus") }
+    BrowseBuffers.noteFocused(buffer.root)
+    deliver(read, page.items.subList(1, 3))
+    assertTrue(page === BrowseBuffers.bufferOfPlace(page.root.windowId))
+    assertTrue(BrowseBuffers.hasPendingMoves())
+  }
+
+  @Test
+  fun doNotJoinItemsFromDifferentLists() {
+    val page = pageOf(block("list", row("A"), row("B")), block("list", row("C")))
+    val read = BrowseBuffers.partForMove(page, 0, 1, page.items.first().node)!!
+    assertTrue(read.replace(page.items) == null)
+    val change = read.replace(page.items.take(2))!!
+    assertEquals(3, change.size)
+    assertTrue(change.items[2] === page.items[2])
+    assertTrue(read.replace(listOf(page.items.first())) == null)
+  }
+
+  @Test
+  fun aListReadIsNotRequestedForAnotherFocusOrWithoutAWaitingMove() {
+    val page = menu(row("Tea"), row("Water"))
+    val first = page.items[1].node
+    BrowseBuffers.noteFocused(first, page, 1)
+    BrowseBuffers.readForMove(page, 1, 2, first)
+    assertTrue(BrowseBuffers.waitingPart == null)
+    BrowseBuffers.afterWholeRead(page.root.windowId) { error("Still waiting") }
+    BrowseBuffers.readForMove(page, 2, 1, page.items[2].node)
+    assertTrue(BrowseBuffers.waitingPart == null)
+    BrowseBuffers.readForMove(page, 1, 2, first)
+    assertTrue(BrowseBuffers.waitingPart != null)
+    BrowseBuffers.dropPendingMove()
+    assertTrue(BrowseBuffers.waitingPart == null)
+  }
+
+  @Test
+  fun geckoKeepsItsOwnPageRead() {
+    val page = menu(row("Tea"), row("Water"))
+    val first = page.items[1].node
+    first.extras.putCharSequence("AccessibilityNodeInfo.geckoRole", "button")
+    assertTrue(BrowseBuffers.partForMove(page, 1, 2, first) == null)
+  }
+
+  @Test
+  fun anItemMovedHereFromAnotherListCannotAppearTwice() {
+    val page = pageOf(block("list", row("A"), row("B")), block("list", row("C")))
+    val read = BrowseBuffers.partForMove(page, 0, 1, page.items[0].node)!!
+    val moved = BrowseItem(page.items[2].node, Rect(), page.items[1].ancestors, true, "C")
+    assertTrue(read.replace(listOf(page.items[0], moved)) == null)
+    val line =
+      BrowseItem(page.items[1].node, Rect(), page.items[1].ancestors, true, "BC", listOf(moved.node))
+    assertTrue(read.replace(listOf(page.items[0], line)) == null)
+    assertTrue(read.replace(page.items.take(2)) != null)
+  }
+
+  @Test
+  fun progressAlreadyPostedCannotCancelAReadOfTheSameMissingItem() {
+    val page = pageWithTabs()
+    val pivot = page.items[2].node
+    val copy = ArrayList(page.items)
+    assertTrue(BrowseBuffers.canUseProgress(null, copy))
+    BrowseBuffers.noteFocused(pivot, page, 2)
+    BrowseBuffers.afterWholeRead(page.root.windowId) { error("Still waiting") }
+    BrowseBuffers.readForMove(page, 2, 1, pivot)
+    val read = checkNotNull(BrowseBuffers.waitingPart)
+    assertFalse(BrowseBuffers.canUseProgress(null, copy))
+    assertTrue(BrowseBuffers.canUseProgress(null, BrowseBuffers.build(page.root).items))
+    assertTrue(BrowseBuffers.canUseProgress(read, copy))
+    BrowseBuffers.dropPendingMove()
+    assertTrue(BrowseBuffers.canUseProgress(null, copy))
+  }
+
+  @Test
+  fun theReaderMustHaveSeenThisRequestEvenWhenTheNextSwipeNeedsTheSameItem() {
+    val page = menu(row("Tea"), row("Water"))
+    val first = waitForList(page) { error("Superseded") }
+    BrowseBuffers.dropPendingMove()
+    val second = waitForList(page) { error("Still waiting") }
+    assertFalse(BrowseBuffers.canUseProgress(first, page.items))
+    assertTrue(BrowseBuffers.canUseProgress(first, page.items.take(2)))
+    assertTrue(BrowseBuffers.canUseProgress(second, page.items))
+    BrowseBuffers.dropPendingMove()
+  }
+
+  @Test
+  fun aListReadCannotStartAgainWhileThePendingMoveRuns() {
+    val page = menu(row("Tea"), row("Water"))
+    val read =
+      waitForList(page) {
+        BrowseBuffers.afterWholeRead(page.root.windowId) { error("Second wait") }
+        BrowseBuffers.readForMove(page, 1, 2, page.items[1].node)
+      }
+    deliver(read, page.items.subList(1, 3))
+    assertTrue(BrowseBuffers.hasPendingMoves())
+    assertTrue(BrowseBuffers.waitingPart == null)
+  }
+
   @Test
   fun afterThePageScrolls_aTouchGoesByTheBufferOnlyWhereItsItemIsStillThere() {
     // The buffer keeps its own copy of the link's node, as a read from the page gives.
