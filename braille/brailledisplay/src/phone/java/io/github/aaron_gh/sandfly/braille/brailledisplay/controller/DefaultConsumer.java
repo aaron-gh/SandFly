@@ -165,6 +165,7 @@ import io.github.aaron_gh.sandfly.braille.common.FeedbackManager;
 import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker.AnnounceType;
 import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code;
 import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
+import io.github.aaron_gh.sandfly.utils.input.AccessibilityTextInput;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoRef;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
@@ -471,7 +472,8 @@ class DefaultConsumer implements EventConsumer {
     BrailleDisplayLog.v(TAG, "onMappedInputEvent: " + event.getCommand());
     // Switch to the braille display keyboard when typing on the braille display and braille
     // keyboard is not default anytime.
-    if (isTriggerImeSwitchCommands(event)) {
+    // From Android 13, typing goes into the field through SandFly's own input connection.
+    if (isTriggerImeSwitchCommands(event) && !AccessibilityTextInput.isSupported()) {
       trySwitchIme();
     }
     boolean success = false;

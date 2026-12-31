@@ -360,6 +360,8 @@ The commands **Choose braille command profile**, **Next braille command profile*
 
 SandFly shows text on refreshable braille displays and takes commands and typing from their keys. It supports displays connected through Bluetooth or USB, and displays provided by other apps.
 
+On Android 13 and later, what you type on the display goes into the focused text field with any keyboard in use, and connecting a display doesn't change the keyboard. On Android 12 and earlier, typing on the display needs the braille keyboard, and SandFly changes to it when a display connects.
+
 #### Connect a braille display {#braille-displays-connect}
 
 1. Go to **Braille** > **Braille display**.
@@ -403,7 +405,7 @@ In **Braille** > **Braille display**, the **Languages and commands** group has:
 The **General** group has:
 
 - **Auto-connect**: see [](#braille-displays-connect).
-- **Hide the on-screen keyboard**: keeps other on-screen keyboards hidden while a braille display is connected. The braille keyboard still shows its strip, since typing on the display goes into text fields through it. Off by default.
+- **Hide the on-screen keyboard**: keeps other on-screen keyboards hidden while a braille display is connected. On Android 12 and earlier, the braille keyboard still shows its strip, since typing on the display goes into text fields through it. Off by default.
 - **Show speech on the braille display**: the display shows what SandFly speaks instead of the focused item, also while speech is turned off. Speech queued within 2 seconds is added to what is shown; other speech replaces it. Text fields still show their text while you type in them. The command **Show speech on the braille display on or off**, in the **Braille** group of **Commands**, turns it on and off. Off by default.
 - **Braille follows**: what the braille focus, the item that the display shows, moves with. See [](#braille-displays-object-navigation).
 - **Turn off speech while a braille display is connected**: SandFly speech turns off when a display connects, and on again when it disconnects, unless you turned speech on meanwhile. Off by default.

@@ -115,6 +115,7 @@ import io.github.aaron_gh.sandfly.brailleime.settings.BrailleImeGestureCommandAc
 import io.github.aaron_gh.sandfly.brailleime.settings.BrailleImePreferencesActivity;
 import io.github.aaron_gh.sandfly.brailleime.tutorial.TutorialView.TutorialCallback;
 import io.github.aaron_gh.sandfly.brailleime.tutorial.TutorialView.TutorialState.State;
+import io.github.aaron_gh.sandfly.utils.input.AccessibilityTextInput;
 import io.github.aaron_gh.sandfly.utils.math.NemethReader;
 import io.github.aaron_gh.sandfly.utils.OwnKeyboards;
 import io.github.aaron_gh.sandfly.utils.Performance;
@@ -372,6 +373,8 @@ public class BrailleIme extends InputMethodService {
     void onOrientationChanged(int orientation, Size screenSize);
   }
 
+  @Nullable private static AccessibilityBrailleTyping accessibilityTyping;
+
   /** TalkBack invokes this to provide us with the SandFlyForBrailleIme instance. */
   public static void initialize(
       Context context,
@@ -394,6 +397,35 @@ public class BrailleIme extends InputMethodService {
     BrailleImePreferencesActivity.initialize(sandFlyForBrailleIme);
     BrailleImeGestureCommandActivity.initialize(sandFlyForBrailleIme);
     Utils.setComponentEnabled(context, Constants.BRAILLE_KEYBOARD, true);
+    if (accessibilityTyping != null) {
+      accessibilityTyping.shutdown();
+      accessibilityTyping = null;
+    }
+    if (AccessibilityTextInput.isSupported()
+        && sandFlyForBrailleIme != null
+        && sandFlyForBrailleCommon != null
+        && brailleDisplayForBrailleIme != null) {
+      accessibilityTyping =
+          new AccessibilityBrailleTyping(
+              context,
+              sandFlyForBrailleIme,
+              brailleDisplayForBrailleIme,
+              new FeedbackManager(sandFlyForBrailleCommon.getFeedBackController()));
+    }
+  }
+
+  /**
+   * Typing from a braille display into the focused field without this keyboard (Android 13+), or
+   * null.
+   */
+  @Nullable
+  public static BrailleImeForBrailleDisplay accessibilityTypingForBrailleDisplay() {
+    return accessibilityTyping;
+  }
+
+  /** Whether the text change at {@code eventTime} comes from braille display typing without it. */
+  public static boolean isAccessibilityTypingEdit(long eventTime) {
+    return accessibilityTyping != null && accessibilityTyping.isRecentEdit(eventTime);
   }
 
   /** SandFly's sound and vibration feedback, or null before SandFly starts the keyboard. */
@@ -406,6 +438,10 @@ public class BrailleIme extends InputMethodService {
   /** Releases what {@link #initialize} started, when TalkBack shuts down. */
   public static void shutdown() {
     HeldOrientationTracker.stop();
+    if (accessibilityTyping != null) {
+      accessibilityTyping.shutdown();
+      accessibilityTyping = null;
+    }
   }
 
   @Override
@@ -931,7 +967,7 @@ public class BrailleIme extends InputMethodService {
    */
   private boolean editBufferForCells;
 
-  private static boolean takesBrailleCells(@Nullable EditorInfo info) {
+  static boolean takesBrailleCells(@Nullable EditorInfo info) {
     return info != null
         && info.privateImeOptions != null
         && info.privateImeOptions.contains(NemethReader.BRAILLE_CELLS_IME_OPTION);

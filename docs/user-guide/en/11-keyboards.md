@@ -453,7 +453,7 @@ With Sym as the SandFly key, the symbol layer of the keyboard isn't available fr
 - **Held keys type**: what a key held down types with the SandFly keyboard.
 - **Double-press characters**: what a key pressed twice types with the SandFly keyboard. See [](#keyboards-double-press).
 - **Double space types a period**: with the SandFly keyboard, Space pressed twice after a word types a period and a space. Off by default.
-- **Braille input**, **Braille key presses** and **Braille keys**: with the SandFly keyboard, six keys type braille cells. **Braille input** is off by default. See [](#keyboards-braille-input).
+- **Braille input**, **Braille key presses** and **Braille keys**: six keys type braille cells. **Braille input** is off by default. See [](#keyboards-braille-input).
 - **UEB contractions** and **Abbreviations**: with the SandFly keyboard, Space or Enter after an abbreviation types the text it stands for, such as today for td. **UEB contractions** is off by default. See [](#keyboards-abbreviations).
 - **Auto-correct**, **Word suggestions**, **Next word suggestions**, **Speak suggestion**, **Enter types the spoken suggestion**, **Word list language** and **Delete learned words**: corrections and suggestions for the word being typed with the SandFly keyboard, and the words likely to come next. **Auto-correct**, **Word suggestions** and **Next word suggestions** are off by default. See [](#keyboards-word-suggestions).
 - **Keyboard languages**: the languages that Ctrl + Space switches between with the SandFly keyboard. None by default. See [](#keyboards-languages).
@@ -509,7 +509,7 @@ Double presses don't apply in password fields.
 
 #### Braille input {#keyboards-braille-input}
 
-With **Typing** > **Physical keyboard** > **Braille input** on, six keys of the physical keyboard are braille keys, and the SandFly keyboard types braille with them. The cells go through the braille table and grade of the braille keyboard, so contracted braille works as on the screen. See [](#braille-keyboard-languages). Braille input is off by default.
+With **Typing** > **Physical keyboard** > **Braille input** on, six keys of the physical keyboard are braille keys that type braille in text fields. On Android 13 and later, this works with any keyboard in use; on Android 12 and earlier, it needs the SandFly keyboard. The cells go through the braille table and grade of the braille keyboard, so contracted braille works as on the screen. See [](#braille-keyboard-languages). Braille input is off by default.
 
 **Braille keys** sets which keys are the dots:
 
