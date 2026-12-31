@@ -1217,6 +1217,10 @@ On Android 13 and later, **Typing** > **Typing method** has **Tap or lift on any
 
 On Android 11 and later, **Typing** > **Typing method** has **Tap or lift on any key to type it, without touch exploration on the keyboard**. The keyboard window is in the touch exploration passthrough region while it is shown, so the keyboard gets touches as with the screen reader off: a tap types a key, and lifting the finger on a key after sliding to it types it. Keys under the finger aren't spoken; typed characters are spoken by **Keyboard echo**. Gestures and touch exploration work on the rest of the screen. SandFly's own keyboards are left out.
 
+### Typing method menu and reading control
+
+**Typing** > **Typing methods to switch between** chooses the typing methods that the **Typing method menu** command and the **Typing method** reading control offer; all are included by default. **Typing method menu**, in the **Text editing** group of **Commands**, opens a menu of them, and choosing one sets **Typing** > **Typing method**. The **Typing method** reading control, off by default, sets the next or previous method with a swipe up or down. **Typing method: next value** and **Typing method: previous value** in **Commands** do the same.
+
 ### Keyboards that type on lift
 
 Keyboards forked from Android's open-source keyboard (LatinIME) before 2019, such as HeliBoard and OpenBoard, type the key under touch exploration when the finger lifts. SandFly recognizes their keys by class name and by their not being marked as text entry keys, and activates nothing on lift there, with any typing method or **Lift to activate**, so each key is typed once. The AOSP keyboard and keyboards built on it since 2019, such as the GrapheneOS keyboard, mark their keys as text entry keys and type them only on a click, which SandFly sends on lift.

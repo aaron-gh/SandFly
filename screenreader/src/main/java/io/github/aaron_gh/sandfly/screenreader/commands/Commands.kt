@@ -1153,6 +1153,11 @@ object Commands {
         gesture(R.string.shortcut_value_dictate, R.string.shortcut_dictate)
         gesture(R.string.shortcut_value_voice_editing, R.string.shortcut_voice_editing)
         gesture(
+          R.string.shortcut_value_typing_method_menu,
+          R.string.shortcut_typing_method_menu,
+          available = !FormFactorUtils.isAndroidTv(),
+        )
+        gesture(
           R.string.shortcut_value_switch_keyboard,
           R.string.shortcut_switch_keyboard,
           available = FeatureSupport.supportSwitchToInputMethod(),

@@ -183,6 +183,7 @@ public class SandFlyPreferenceFilter {
     PLAY_PAUSE_MEDIA(R.string.keycombo_shortcut_global_play_pause_media, HIDDEN_NO_MEDIA_CONTROL),
     // The delay settings work on watches as on phones, so watches show them too.
     TYPING_CONFIRMATION(R.string.pref_typing_confirmation_key, HIDDEN_ON_TV),
+    TYPING_METHODS_LISTED(R.string.pref_typing_methods_listed_key, HIDDEN_ON_TV),
     TYPING_LONG_PRESS_DURATION(R.string.pref_typing_long_press_duration_key, HIDDEN_ON_TV),
     TYPING_HOLD_KEYS_DOWN(R.string.pref_typing_hold_keys_down_key, HIDDEN_ON_TV),
     // The typing sounds are the braille keyboard's, which watches don't have.

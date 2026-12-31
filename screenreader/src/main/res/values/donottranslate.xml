@@ -304,6 +304,7 @@
     <!-- Using for showing version information. [CHAR_LIMIT=NONE] -->
     <string name="pref_developer_version_code_key">pref_developer_version_code</string>
     <string name="pref_typing_confirmation_key" translatable="false">pref_typing_confirmation</string>
+    <string name="pref_typing_methods_listed_key" translatable="false">pref_typing_methods_listed</string>
     <string name="pref_typing_long_press_duration_key" translatable="false">pref_typing_long_press_duration</string>
     <string name="pref_typing_hold_keys_down_key" translatable="false">pref_typing_hold_keys_down</string>
     <string name="pref_pin_pad_typing_key" translatable="false">pref_pin_pad_typing</string>
@@ -941,6 +942,7 @@
     <string name="pref_selector_audio_output_key" translatable="false">pref_selector_audio_output_key</string>
     <string name="pref_selector_speech_rate_boost_key" translatable="false">pref_selector_speech_rate_boost_key</string>
     <string name="pref_selector_ai_service_key" translatable="false">pref_selector_ai_service_key</string>
+    <string name="pref_selector_typing_method_key" translatable="false">pref_selector_typing_method_key</string>
     <string name="pref_selector_sound_mode_key" translatable="false">pref_selector_sound_mode_key</string>
     <string name="pref_selector_media_volume_key" translatable="false">pref_selector_media_volume_key</string>
     <string name="pref_selector_call_volume_key" translatable="false">pref_selector_call_volume_key</string>
@@ -4914,6 +4916,7 @@
   <string name="shortcut_value_character_count_of_focused_item" translatable="false">CHARACTER_COUNT_OF_FOCUSED_ITEM</string>
   <string name="shortcut_value_read_text_field" translatable="false">READ_TEXT_FIELD</string>
   <string name="shortcut_value_translate_text_field" translatable="false">TRANSLATE_TEXT_FIELD</string>
+  <string name="shortcut_value_typing_method_menu" translatable="false">TYPING_METHOD_MENU</string>
   <string name="shortcut_value_pause_or_resume_feedback">PAUSE_FEEDBACK</string>
   <string name="shortcut_value_all_apps" translatable="false">ALL_APPS</string>
   <string name="shortcut_value_braille_keyboard" translatable="false">BRAILLE_KEYBOARD</string>
@@ -5567,6 +5570,7 @@
     <bool name="pref_selector_audio_output_default">false</bool>
     <bool name="pref_selector_speech_rate_boost_default">false</bool>
     <bool name="pref_selector_ai_service_default">false</bool>
+    <bool name="pref_selector_typing_method_default">false</bool>
     <bool name="pref_selector_sound_mode_default">false</bool>
     <bool name="pref_selector_stream_volume_default">false</bool>
     <bool name="pref_selector_equalizer_default">false</bool>
@@ -7109,6 +7113,7 @@
     <string name="selector_audio_output" translatable="false">SELECTOR_AUDIO_OUTPUT</string>
     <string name="selector_speech_rate_boost" translatable="false">SELECTOR_SPEECH_RATE_BOOST</string>
     <string name="selector_ai_service" translatable="false">SELECTOR_AI_SERVICE</string>
+    <string name="selector_typing_method" translatable="false">SELECTOR_TYPING_METHOD</string>
     <string name="selector_sound_mode" translatable="false">SELECTOR_SOUND_MODE</string>
     <string name="selector_media_volume" translatable="false">SELECTOR_MEDIA_VOLUME</string>
     <string name="selector_call_volume" translatable="false">SELECTOR_CALL_VOLUME</string>

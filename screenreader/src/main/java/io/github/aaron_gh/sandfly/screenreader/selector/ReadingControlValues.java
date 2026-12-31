@@ -199,6 +199,9 @@ final class ReadingControlValues {
       case AI_SERVICE -> {
         return AiServiceControl.current(context, prefs);
       }
+      case TYPING_METHOD -> {
+        return TypingMethodControl.currentName(context, prefs);
+      }
       case SWITCH_VOICE_PROFILE -> {
         return VoiceProfileNames.nameOf(context, prefs, VoiceProfiles.activeId(prefs));
       }

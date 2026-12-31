@@ -62,6 +62,7 @@ object ReadingControlCommands {
       Entry(Setting.CHANGE_BRIGHTNESS, R.string.title_pref_brightness),
       Entry(Setting.CHANGE_TOUCH_FOCUS_LATENCY, R.string.title_pref_touch_focus_latency),
       Entry(Setting.CHANGE_TYPING_FOCUS_LATENCY, R.string.title_pref_touch_explore_latency),
+      Entry(Setting.TYPING_METHOD, R.string.title_pref_typing_confirmation),
       Entry(Setting.CHANGE_LIFT_TO_ACTIVATE, R.string.title_pref_lift_to_activate),
       Entry(Setting.WRAP_AROUND, R.string.title_pref_wrap_around, toggle = true),
       Entry(Setting.TABLET_HELD_UP_FACES_AWAY, R.string.title_selector_tablet_held_up_faces_away, toggle = true),
