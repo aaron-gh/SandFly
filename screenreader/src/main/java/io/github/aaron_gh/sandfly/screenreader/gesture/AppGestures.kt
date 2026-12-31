@@ -261,6 +261,31 @@ object AppGestures {
     }
   }
 
+  /**
+   * The gestures of [gestureKeys] that run [command] while [app] is in front, in their order: those
+   * [app] gives [command], and those it leaves out whose command elsewhere, which [elsewhere] gives
+   * by gesture key, is [command].
+   */
+  @JvmStatic
+  fun gesturesRunning(
+    app: App?,
+    gestureKeys: List<String>,
+    command: String,
+    elsewhere: (String) -> String,
+  ): List<String> = gestureKeys.filter { (app?.gestures?.get(it) ?: elsewhere(it)) == command }
+
+  /**
+   * The names, as [keyName] gives them, of the keyboard shortcuts that run [command] while [app] is
+   * in front: those [app] gives [command], then [elsewhere], the shortcut of [command] everywhere,
+   * unless [app] gives those keys a command of its own.
+   */
+  @JvmStatic
+  fun keysRunning(app: App?, command: String, elsewhere: String?): List<String> {
+    val keys = app?.keys.orEmpty()
+    val own = keys.filterValues { it == command }.keys.toList()
+    return if (elsewhere == null || elsewhere in keys) own else own + elsewhere
+  }
+
   /** Whether any app gives the gesture of preference key [gestureKey] a command of its own. */
   @JvmStatic
   fun usesGesture(gestureKey: String): Boolean = apps.values.any { gestureKey in it.gestures }
