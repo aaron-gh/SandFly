@@ -1710,6 +1710,11 @@ public class SandFlyService extends AccessibilityServiceCompat
         if (processorEventQueue != null) processorEventQueue.prepareWebFocus(event);
       }
     }
+    if (eventType == AccessibilityEvent.TYPE_VIEW_CLICKED && focuser != null) {
+      // Where Android runs the double tap, the click is all that shows the focused item activated,
+      // for focus to return to it after Back.
+      focuser.onViewClicked(event);
+    }
     // Some launchers, such as Hyperion, don't report that their home screen is shown again after
     // the apps list, so Android's copy of its nodes keeps them hidden, and only the dock can be
     // reached until the copy is cleared.
