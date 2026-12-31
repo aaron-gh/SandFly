@@ -70,7 +70,7 @@ zxing-core = "com.google.zxing:core:3.5.4"
 sherpa-onnx = "k2-fsa:sherpa-onnx-static-link-onnxruntime:2.0.3"
 
 # On-device AI
-litertlm = "com.google.ai.edge.litertlm:litertlm-android:0.20.1"
+litertlm = "com.google.ai.edge.litertlm:litertlm-android:0.21.0"
 
 # Cloud services
 volley = "com.android.volley:volley:1.2.1"
