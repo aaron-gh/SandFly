@@ -50,6 +50,7 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.HashMap;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -1230,4 +1231,30 @@ public final class GranularityTraversal {
           isSandFlyPackage, traversedText.toString(), eventId);
     }
   }
+
+  /** Whether the app itself moves through the text of {@code node}. */
+  private boolean appMovesThroughText(AccessibilityNodeInfoCompat node) {
+    return node.getMovementGranularities() != 0
+        && !TextUtils.isEmpty(AccessibilityNodeInfoUtils.getText(node))
+        && TextUtils.isEmpty(getIterableTextForAccessibility(node));
+  }
+
+  /** Whether the move through {@code node} is the app's own, text it moves through itself. */
+  boolean movesThroughTextItself(AccessibilityNodeInfoCompat node) {
+    return appMovesThroughText(node);
+  }
+
+  /** The character to move over from {@code current} in {@code text}, whoever moves it. */
+  int[] sandFlyCharacter(CharSequence text, int current, boolean forward) {
+    TextSegmentIterator iterator =
+        GranularityIterator.getIteratorForGranularity(text, CursorGranularity.CHARACTER.value);
+    return forward ? iterator.following(current) : iterator.preceding(current);
+  }
+
+  /** Texts whose own text the app moves through and whose selection was left to it. */
+  private final Set<AccessibilityNodeInfoCompat> textsLeftToTheApp = new HashSet<>();
+
+  /** The cursors asked for in those texts, so that a cursor not taken is noticed. */
+  private final Map<AccessibilityNodeInfoCompat, int[]> cursorsAskedInAppText = new HashMap<>();
+
 }
