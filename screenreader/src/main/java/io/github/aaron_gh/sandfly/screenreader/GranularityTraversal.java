@@ -20,6 +20,8 @@ import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.M
 
 import android.content.Context;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
 import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
@@ -99,6 +101,14 @@ public final class GranularityTraversal {
   @Nullable private SentenceSegmentIterator sentences;
 
   private final CopySelection copySelection;
+
+  /** How long a copying mode change waits for the app to say it before it is said here. */
+  private static final int SELECTION_ANNOUNCEMENT_DELAY_MS = 200;
+
+  /** A change made here in copying mode, said unless the app's own event says it first. */
+  @Nullable private SelectionAnnouncement pendingSelectionAnnouncement;
+
+  private final Handler mainHandler = new Handler(Looper.getMainLooper());
   private final Context context;
 
   GranularityTraversal(
@@ -736,6 +746,9 @@ public final class GranularityTraversal {
                   eventId,
                   Feedback.nodeAction(
                       node, AccessibilityNodeInfoCompat.ACTION_SET_SELECTION, args)));
+      if (selectionMode) {
+        armSelectionAnnouncement(node, text, start, end, forward);
+      }
     }
     if (!selectionMode) {
       // In copying mode the app's own selection event says what is selected, and the traversed text
@@ -869,6 +882,55 @@ public final class GranularityTraversal {
                     CompositorUtils.refineInputText(context, selectedText),
                     byCharacter));
     return CompositorUtils.joinCharSequences(deselected, selected);
+  }
+
+  /**
+   * Keeps what the move selected or deselected to be said here unless the app says it first. The app
+   * answers a move in a field with a selection event of its own, and it is the app's to say when it
+   * does; where it does not, as a field does not for a selection grown towards the start, the change
+   * would otherwise be silent.
+   */
+  private void armSelectionAnnouncement(
+      AccessibilityNodeInfoCompat node, CharSequence text, int start, int end, boolean forward) {
+    CopySelection.Change change = copySelection.move(node, text, start, end, forward);
+    if (change == null
+        || (TextUtils.isEmpty(change.selected) && TextUtils.isEmpty(change.deselected))) {
+      return;
+    }
+    cancelSelectionAnnouncement(node);
+    final SelectionAnnouncement announcement =
+        new SelectionAnnouncement(node, change.selected, change.deselected);
+    pendingSelectionAnnouncement = announcement;
+    mainHandler.postDelayed(
+        () -> {
+          if (pendingSelectionAnnouncement == announcement) {
+            pendingSelectionAnnouncement = null;
+            announceCopyChange(announcement.selected, announcement.deselected);
+          }
+        },
+        SELECTION_ANNOUNCEMENT_DELAY_MS);
+  }
+
+  /** Told that the app said the selection of {@code node} itself, so it is not said here. */
+  void cancelSelectionAnnouncement(AccessibilityNodeInfoCompat node) {
+    SelectionAnnouncement pending = pendingSelectionAnnouncement;
+    if (pending != null && pending.node.equals(node)) {
+      pendingSelectionAnnouncement = null;
+    }
+  }
+
+  /** A change made here in copying mode that the app may say first. */
+  private static final class SelectionAnnouncement {
+    final AccessibilityNodeInfoCompat node;
+    final CharSequence selected;
+    final CharSequence deselected;
+
+    SelectionAnnouncement(
+        AccessibilityNodeInfoCompat node, CharSequence selected, CharSequence deselected) {
+      this.node = node;
+      this.selected = selected;
+      this.deselected = deselected;
+    }
   }
 
   /** Says what copying mode selected and deselected, for a change not made by moving a cursor. */

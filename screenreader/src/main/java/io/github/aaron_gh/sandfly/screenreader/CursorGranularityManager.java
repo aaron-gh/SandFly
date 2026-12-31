@@ -38,6 +38,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocu
 import io.github.aaron_gh.sandfly.screenreader.gesture.TextCursor;
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
 import io.github.aaron_gh.sandfly.screenreader.report.TextMoveNotes;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.Filter;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
@@ -163,6 +164,13 @@ public class CursorGranularityManager {
 
   /** Tells whether an app's text selection or traversal event reports a move already spoken. */
   public boolean isSpokenFirst(AccessibilityEvent event) {
+    if (event.getEventType() == AccessibilityEvent.TYPE_VIEW_TEXT_SELECTION_CHANGED) {
+      AccessibilityNodeInfoCompat source = AccessibilityEventUtils.sourceCompat(event);
+      if (source != null) {
+        // The app says the selection itself, so what was kept to be said here is dropped.
+        granularityTraversal.cancelSelectionAnnouncement(source);
+      }
+    }
     return frameworkTextMoves.isSpokenFirst(event);
   }
 
