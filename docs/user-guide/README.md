@@ -33,7 +33,8 @@ The SandFly User Guide opens from **Help & feedback** > **User guide** in SandFl
 - `` `code` `` marks text to type, file names, and code.
 - Blocks of code start and end with a line of three backticks.
 - A paragraph that starts with `Note: ` is shown as a note.
-- `<!-- generate: name -->` on a line of its own inserts a list that SandFly makes from its own defaults, in the language of the guide: `gestures` or `keyboard-shortcuts`.
+- `<!-- generate: name -->` on a line of its own inserts a list that SandFly makes from its own defaults, in the language of the guide: `gestures` or `keyboard-shortcuts`. On GitHub the line shows nothing, so the English lists are also in `en/generated/`, and the line after it links there: `On GitHub, the lists are in [Default gestures](generated/gestures.md).` SandFly leaves out the first line after a `generate` line that links to `generated/<name>.md`. Translations link to `../en/generated/<name>.md`.
+- To write the files in `en/generated/` again, run `./gradlew :screenreader:testPhoneFullDebugUnitTest -PguideLists --tests '*UserGuideListsTest'`. Do this before each release and commit the changed files.
 - `<!-- include: file.md -->` on a line of its own inserts a document from `docs/`, such as `scripting.md`. Its title is left out and its headings move one level down. Links inside it to its own headings and to the other included documents keep working. Documents that can be included are listed in the `userGuideAssets` task in `screenreader/build.gradle`.
 - A language folder can supply a translation of an included document under the same file name. Add `{#original-anchor}` to each translated heading so that it keeps the original link target. Use `#original-anchor` in links within the document.
 - Other HTML is shown as text.

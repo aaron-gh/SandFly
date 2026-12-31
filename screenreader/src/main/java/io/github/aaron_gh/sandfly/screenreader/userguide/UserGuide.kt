@@ -63,12 +63,7 @@ object UserGuide {
         override fun include(name: String): String? =
           read(context, folders.filter { it != ENGLISH }, name)?.second ?: asset(context, "$ROOT/$API/$name")
 
-        override fun generate(name: String): String? =
-          when (name) {
-            "gestures" -> gestures(context)
-            "keyboard-shortcuts" -> keyboardShortcuts(context, keyComboManager)
-            else -> null
-          }
+        override fun generate(name: String): String? = UserGuide.generate(context, keyComboManager, name)
       }
     val strings =
       GuideMarkdown.Strings(
@@ -125,6 +120,18 @@ object UserGuide {
 
   // -----------------------------------------------------------------------------------------------
   // Generated lists.
+
+  /**
+   * Returns the list that a `generate` line names, in the language of [context]: `gestures` or
+   * `keyboard-shortcuts`. Null for other names. `UserGuideListsTest` writes the English lists to
+   * docs/user-guide/en/generated/.
+   */
+  internal fun generate(context: Context, keyComboManager: KeyComboManager, name: String): String? =
+    when (name) {
+      "gestures" -> gestures(context)
+      "keyboard-shortcuts" -> keyboardShortcuts(context, keyComboManager)
+      else -> null
+    }
 
   /** The default gestures of each gesture layout, by the groups of the Gestures screen. */
   private fun gestures(context: Context): String {
