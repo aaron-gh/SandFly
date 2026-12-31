@@ -5850,6 +5850,16 @@ public class SandFlyService extends AccessibilityServiceCompat
     }
   }
 
+  /**
+   * Notes the tap that Tap to type sent to the keyboard, so that a click the keyboard reports for
+   * the key is only echoed, as with a key typed with the click action.
+   */
+  public void onKeyTapSent() {
+    if (globalVariables != null) {
+      globalVariables.noteTapToType(SystemClock.uptimeMillis());
+    }
+  }
+
   public void onTapToType() {
     if (accessibilityFocusInterpreter != null) {
       accessibilityFocusInterpreter.onTapToType();

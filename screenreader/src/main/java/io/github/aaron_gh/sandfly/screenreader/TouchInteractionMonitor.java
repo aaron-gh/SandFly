@@ -143,6 +143,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks;
 import io.github.aaron_gh.sandfly.screenreader.nvdaremote.GestureKeys;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SwipeHoldOnLift;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift;
+import io.github.aaron_gh.sandfly.screenreader.gesture.KeyTap;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SyntheticTouches;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TwoFingerSwipes;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TapToMoveFocus;
@@ -2661,7 +2662,19 @@ public class TouchInteractionMonitor
     keepMonitorTouchExplore = false;
     requestTouchExplorationDelayed.cancel();
     gestureDetector.clear();
-    // Touch exploration of where the finger lifted finds the key.
+    // The keyboard gets a tap where the finger touched, which its typing corrections use.
+    if (KeyTap.send(
+        service,
+        displayId,
+        touchDownX,
+        touchDownY,
+        event.getX(),
+        event.getY(),
+        event.getEventTime() - event.getDownTime())) {
+      service.onKeyTapSent();
+      return true;
+    }
+    // Touch exploration of where the finger lifted finds the key, which is clicked.
     service.onTapToType();
     requestTouchExploration("handleTapToType");
     return true;

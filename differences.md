@@ -1211,7 +1211,7 @@ In **Typing** > **Typing method**, **Hold finger to select any key, then lift. D
 
 ### Typing by tapping
 
-On Android 13 and later, **Typing** > **Typing method** has **Tap any key to type it, or hold finger to select any key, then lift**. A quick tap on a key types it at once, as direct touch typing does in VoiceOver, so that quick double letters type twice. Holding a finger on the keyboard explores the keys, and lifting types the key under the finger.
+On Android 13 and later, **Typing** > **Typing method** has **Tap any key to type it, or hold finger to select any key, then lift**. A quick tap on a key types it at once, as direct touch typing does in VoiceOver, so that quick double letters type twice. The tap is sent to the keyboard where the finger touched, as with the screen reader off, so the keyboard's typing corrections use the position of the tap. Holding a finger on the keyboard explores the keys, and lifting types the key under the finger.
 
 On Android 13 and later, **Typing** > **Typing method** has **Tap or lift on any key to type it, without gestures on the keyboard**. SandFly recognizes no gestures in a touch that starts on the keyboard and starts touch exploration as the finger goes down, without the typing focus delay, so the key under the finger is read at once and lifting types it. Split-tap still types.
 
