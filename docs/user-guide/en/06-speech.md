@@ -182,6 +182,8 @@ The **Voice effects** screen has:
 - **Preset**: **Flat**, **Clarity**, **Bass boost**, **Bass cut**, **Treble boost**, **Treble cut**, **Warm**, **Reduce harshness**, **Reduce sibilance**, **Small speaker** or **Deep bass**, then your saved presets. A preset sets the bands and the effects. The bands start flat and the effects off. Changing a band or an effect sets **Preset** to **Custom**.
 - **Save as preset**: saves the bands and effects as a preset with a name. Saved presets are listed for **SandFly default** and for every voice profile. You can save up to 50 presets.
 - **Saved presets**: renames or deletes a saved preset. Deleting a preset doesn't change voice effects set to it.
+- **Export to file**: saves the bands and effects of the chosen output or device as a file, to use on another phone or with another voice.
+- **Import from file**: replaces the bands and effects of the chosen output or device with those of a file saved with **Export to file**. **Use voice effects** and **Separate effects for this output** don't change.
 - **Bass compression**, **Voice compression** and **Treble compression**: **Off**, **Low**, **Medium** or **High**. Each compresses speech in its range, below 200 Hz, 200 Hz to 4 kHz, or above 4 kHz, and raises its level, so that quiet parts of the range are louder. **Deep bass** uses **Bass compression** at **Medium**.
 - **Equalizer**: a slider for each band: 64 Hz, 125 Hz, 250 Hz, 500 Hz, 1 kHz, 2 kHz, 3 kHz, 4 kHz, 6 kHz, 8 kHz and 16 kHz, each from -12 dB to +12 dB.
 

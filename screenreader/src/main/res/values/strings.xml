@@ -435,6 +435,10 @@
     <string name="speech_equalizer_preset_delete_confirm">Delete <xliff:g id="name" example="Podcast">%1$s</xliff:g>?</string>
     <!-- Said after a saved equalizer preset is deleted. [CHAR LIMIT=NONE] -->
     <string name="speech_equalizer_preset_deleted"><xliff:g id="name" example="Podcast">%1$s</xliff:g> deleted</string>
+    <!-- Shown after Import from file on the Voice effects screen gave the chosen output the equalizer bands and effects of a file. [CHAR LIMIT=NONE] -->
+    <string name="speech_equalizer_imported" tools:ignore="MissingTranslation">Voice effects imported</string>
+    <!-- Shown after Import from file on the Voice effects screen when the chosen file isn't a voice effects file exported by SandFly, is damaged, or can't be opened. [CHAR LIMIT=NONE] -->
+    <string name="speech_equalizer_file_not_read" tools:ignore="MissingTranslation">This file is not a SandFly voice effects file, or could not be read</string>
     <!-- Title for the button that adds a voice profile. [CHAR LIMIT=NONE] -->
     <string name="title_pref_add_voice_profile">Add voice profile</string>
     <!-- Name given to a new voice profile, with a number to tell it apart. [CHAR LIMIT=NONE] -->
