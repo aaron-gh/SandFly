@@ -35,6 +35,7 @@ import io.github.aaron_gh.sandfly.utils.PackageManagerUtils;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 import io.github.aaron_gh.sandfly.utils.Role;
 import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
+import io.github.aaron_gh.sandfly.utils.input.CharacterSegments;
 import io.github.aaron_gh.sandfly.utils.input.CursorGranularity;
 import io.github.aaron_gh.sandfly.utils.input.GranularityIterator;
 import io.github.aaron_gh.sandfly.utils.input.GranularityIterator.TextSegmentIterator;
@@ -50,7 +51,6 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
-import java.util.HashMap;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -92,6 +92,16 @@ public final class GranularityTraversal {
   private final Set<AccessibilityNodeInfoCompat> webTexts = new HashSet<>();
 
   /**
+   * Web text whose character moves were asked for here, and whose cursor the web view then put
+   * somewhere else, which is left to it from then on: the worst case is the move it made before.
+   */
+  private final Set<AccessibilityNodeInfoCompat> textsLeftToTheApp = new HashSet<>();
+
+  /** The cursor last asked for in a web text, until the next move shows whether it was taken. */
+  private final Map<AccessibilityNodeInfoCompat, int[]> cursorsAskedInAppText =
+      new ConcurrentHashMap<>();
+
+  /**
    * The end of the selection that stays put while copying mode moves through a text, kept until the
    * selection is collapsed or copying mode ends.
    */
@@ -114,6 +124,9 @@ public final class GranularityTraversal {
 
   /** Where a copying mode change is said, for tests; null says it through the pipeline. */
   @Nullable private ChangeSink changeSink;
+
+  /** Why the last character move was left to the app, for the move note; null when it was made here. */
+  @Nullable private String characterMoveDeclined;
 
   private final Handler mainHandler = new Handler(Looper.getMainLooper());
   private final Context context;
@@ -157,7 +170,10 @@ public final class GranularityTraversal {
   void clearAllCursors() {
     cache.clear();
     webTexts.clear();
+    textsLeftToTheApp.clear();
+    cursorsAskedInAppText.clear();
     selectionAnchors.clear();
+    ownCursors.clear();
     sentences = null;
   }
 
@@ -723,6 +739,226 @@ public final class GranularityTraversal {
   }
 
   /**
+   * Moves the cursor of text the framework moves through, a focused edit text or selectable text,
+   * over one character when the app's own character goes over a different text: a letter of a
+   * Brahmic script and the marks after it are a character each here, where the app stops on the
+   * whole cluster. Every other move is left to the app, so its cursor stays the only one.
+   *
+   * <p>In copying mode the selection is extended over the character rather than a cursor moved.
+   *
+   * @return the range the cursor moved over, or null if it was left to the framework.
+   */
+  public int @Nullable [] traverseCharacterInFrameworkText(
+      AccessibilityNodeInfoCompat node, boolean forward, boolean selectionMode, EventId eventId) {
+    characterMoveDeclined = null;
+    boolean editing = Role.getRole(node) == Role.ROLE_EDIT_TEXT && node.isFocused();
+    boolean appText =
+        !editing
+            && !node.isEditable()
+            && (WebInterfaceUtils.isWebContainer(node) || appMovesThroughText(node));
+    if (!(editing || appText || AccessibilityNodeInfoUtils.isNonEditableSelectableText(node))
+        || node.isPassword()
+        || node.isShowingHintText()) {
+      characterMoveDeclined = "not a text SandFly moves through";
+      return null;
+    }
+    if (selectionMode && appText && refusesRangeInItsText(node)) {
+      // The app does not take a range set in its own text, so the selection is kept here, as a
+      // screen reader that selects in a page keeps it, and the copy comes from it.
+      return moveOwnSelection(node, forward, CursorGranularity.CHARACTER.value);
+    }
+    if (appText && !takesOverAppCharacterMove(node, selectionMode)) {
+      characterMoveDeclined = "the app's own text moves itself";
+      return null;
+    }
+    // A text the app moves through gives that text as its own text, not as its description.
+    CharSequence text =
+        appText
+            ? AccessibilityNodeInfoUtils.getText(node)
+            : getIterableTextForAccessibility(node);
+    if (!TextUtils.isEmpty(text)
+        && !takesOverCharacterMove(
+            text, movingEnd(node, text, forward, selectionMode), forward, selectionMode)) {
+      characterMoveDeclined = "the app's own character goes over the same text";
+      return null;
+    }
+    if (!node.refresh()) {
+      characterMoveDeclined = "the text could not be read again";
+      return null;
+    }
+    text =
+        appText
+            ? AccessibilityNodeInfoUtils.getText(node)
+            : getIterableTextForAccessibility(node);
+    if (TextUtils.isEmpty(text)) {
+      return null;
+    }
+    int current = movingEnd(node, text, forward, selectionMode);
+    if (current > text.length()) {
+      characterMoveDeclined = "the position " + current + " is past the text of " + text.length();
+      return null;
+    }
+    int[] range =
+        selectionMode || hasCharacterTheAppCannotReach(text)
+            ? sandFlyCharacter(text, current, forward)
+            : characterInFrameworkText(text, current, forward);
+    if (range == null) {
+      characterMoveDeclined = "there is no character at " + current;
+      return null;
+    }
+    int cursor = forward ? range[1] : range[0];
+    if (appText) {
+      cursorsAskedInAppText.put(node, new int[] {range[0], range[1]});
+    }
+    moveCursorInFrameworkText(
+        node,
+        editing,
+        selectionMode,
+        cursor,
+        range,
+        text,
+        CursorGranularity.CHARACTER.value,
+        forward,
+        eventId);
+    return range;
+  }
+
+  /**
+   * Whether the character move from {@code current} is made here rather than by the app. Outside
+   * copying mode it is made here only where the app's own character goes over a different text. In
+   * copying mode the app's move is a selection extension that an app may ignore, and it clears the
+   * selection at a space, so every character of a text with a word the app cannot reach is moved
+   * here.
+   */
+  /**
+   * Whether a text the app moves through itself, in a web page or a plain view, has a character the
+   * app cannot reach, which is the only reason to take its character moves over.
+   */
+  /** Why the last character move was left to the app, or an empty string when it was made here. */
+  String characterMoveDeclined() {
+    String declined = characterMoveDeclined;
+    return declined == null ? "" : declined;
+  }
+
+  /** Whether {@code node} is text the app moves through itself, in a web page or a plain view. */
+  boolean movesThroughTextItself(AccessibilityNodeInfoCompat node) {
+    return appMovesThroughText(node);
+  }
+
+  private boolean appMovesThroughText(AccessibilityNodeInfoCompat node) {
+    return node.getMovementGranularities() != 0
+        && !TextUtils.isEmpty(AccessibilityNodeInfoUtils.getText(node))
+        && TextUtils.isEmpty(getIterableTextForAccessibility(node));
+  }
+
+  /**
+   * Whether a character move in text the app moves through is made here. The app moves that text by
+   * cluster, so a mark is never a stop of its own. The move is made here only for text with such a
+   * character, and only until the app shows that it did not take a cursor set here: from then on
+   * its text is left to it, so the worst case is the move it made before.
+   */
+  private boolean takesOverAppCharacterMove(
+      AccessibilityNodeInfoCompat node, boolean selectionMode) {
+    if (textsLeftToTheApp.contains(node)) {
+      return false;
+    }
+    int[] asked = cursorsAskedInAppText.get(node);
+    if (asked != null) {
+      int start = node.getTextSelectionStart();
+      int end = node.getTextSelectionEnd();
+      // In copying mode a range was set here, and in reading mode a cursor. Only the one asked for
+      // counts: a page that refuses the range leaves a collapsed cursor where it was, which is not
+      // the app moving through its own text.
+      boolean taken =
+          selectionMode
+              ? start == asked[0] && end == asked[1]
+              : start == end && (end == asked[0] || end == asked[1]);
+      if (!taken) {
+        textsLeftToTheApp.add(node);
+        cursorsAskedInAppText.remove(node);
+        LogUtils.i(
+            TAG,
+            "The app did not take the cursor set here, so its text is left to it:"
+                + " asked=%d-%d, selection=%d-%d",
+            asked[0],
+            asked[1],
+            start,
+            end);
+        return false;
+      }
+    }
+    CharSequence text = AccessibilityNodeInfoUtils.getText(node);
+    return !TextUtils.isEmpty(text) && hasCharacterTheAppCannotReach(text);
+  }
+
+  private boolean takesOverCharacterMove(
+      CharSequence text, int current, boolean forward, boolean selectionMode) {
+    if (hasCharacterTheAppCannotReach(text)) {
+      // The app's own character need not be the framework's. A Compose field in BlindGram moved
+      // over four characters at a time, at positions where the framework's rule agrees with
+      // SandFly's and would leave the move to it. Where the text has a character the app cannot
+      // reach, every character move here is SandFly's, so its cursor stays the only one.
+      LogUtils.v(TAG, "Character move made here: the text has a mark the app cannot reach");
+      return true;
+    }
+    if (selectionMode) {
+      return hasWordTheAppCannotReach(text);
+    }
+    return characterInFrameworkText(text, current, forward) != null;
+  }
+
+  /**
+   * Whether {@code text} has a character the app's own character rule cannot reach: a letter of a
+   * Brahmic script and a mark after it, which the app moves over as one cluster. A text with no
+   * such character, such as English, has none of them.
+   */
+  static boolean hasCharacterTheAppCannotReach(CharSequence text) {
+    String string = text.toString();
+    BreakIterator clusters = BreakIterator.getCharacterInstance(Locale.getDefault());
+    clusters.setText(string);
+    int start = clusters.first();
+    int end = clusters.following(start);
+    while (end != BreakIterator.DONE) {
+      int sandFlyEnd = CharacterSegments.end(string, clusters, start);
+      if (sandFlyEnd != BreakIterator.DONE && sandFlyEnd < end) {
+        return true;
+      }
+      start = end;
+      end = clusters.following(start);
+    }
+    return false;
+  }
+
+  /** The character to move over from {@code current} in {@code text}, whoever moves it. */
+  int[] sandFlyCharacter(CharSequence text, int current, boolean forward) {
+    TextSegmentIterator iterator =
+        GranularityIterator.getIteratorForGranularity(text, CursorGranularity.CHARACTER.value);
+    return forward ? iterator.following(current) : iterator.preceding(current);
+  }
+
+  /**
+   * The character to move over from {@code current} in {@code text}, or null when the app's own
+   * character goes over the same text.
+   */
+  int[] characterInFrameworkText(CharSequence text, int current, boolean forward) {
+    int[] range = sandFlyCharacter(text, current, forward);
+    if (range == null) {
+      return null;
+    }
+    int[] appRange =
+        FrameworkTextSegments.move(
+            text.toString(),
+            AccessibilityNodeInfoCompat.MOVEMENT_GRANULARITY_CHARACTER,
+            forward,
+            current,
+            Locale.getDefault());
+    if (appRange != null && appRange[0] == range[0] && appRange[1] == range[1]) {
+      return null;
+    }
+    return range;
+  }
+
+  /**
    * Moves the cursor of text the framework moves through to {@code cursor}, and speaks the move
    * over the range that {@code cursor} is at the end of.
    */
@@ -1231,30 +1467,4 @@ public final class GranularityTraversal {
           isSandFlyPackage, traversedText.toString(), eventId);
     }
   }
-
-  /** Whether the app itself moves through the text of {@code node}. */
-  private boolean appMovesThroughText(AccessibilityNodeInfoCompat node) {
-    return node.getMovementGranularities() != 0
-        && !TextUtils.isEmpty(AccessibilityNodeInfoUtils.getText(node))
-        && TextUtils.isEmpty(getIterableTextForAccessibility(node));
-  }
-
-  /** Whether the move through {@code node} is the app's own, text it moves through itself. */
-  boolean movesThroughTextItself(AccessibilityNodeInfoCompat node) {
-    return appMovesThroughText(node);
-  }
-
-  /** The character to move over from {@code current} in {@code text}, whoever moves it. */
-  int[] sandFlyCharacter(CharSequence text, int current, boolean forward) {
-    TextSegmentIterator iterator =
-        GranularityIterator.getIteratorForGranularity(text, CursorGranularity.CHARACTER.value);
-    return forward ? iterator.following(current) : iterator.preceding(current);
-  }
-
-  /** Texts whose own text the app moves through and whose selection was left to it. */
-  private final Set<AccessibilityNodeInfoCompat> textsLeftToTheApp = new HashSet<>();
-
-  /** The cursors asked for in those texts, so that a cursor not taken is noticed. */
-  private final Map<AccessibilityNodeInfoCompat, int[]> cursorsAskedInAppText = new HashMap<>();
-
 }
