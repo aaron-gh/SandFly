@@ -50,7 +50,7 @@ class AppWidgetsFragment : NotificationCodeFragment(R.string.title_app_widgets) 
           add(RowAction(getString(R.string.app_widget_configure)) { AppWidgetAddActivity.configure(context, widget.id) })
         }
         add(RowAction(getString(R.string.app_widget_rename)) { rename(widget) })
-        add(RowAction(getString(R.string.app_widget_remove)) { remove(widget) })
+        add(RowAction(getString(R.string.app_widget_remove)) { removeWidget(widget) })
       }
       val summary = if (info == null) getString(R.string.app_widget_not_available) else null
       val row =
@@ -86,7 +86,7 @@ class AppWidgetsFragment : NotificationCodeFragment(R.string.title_app_widgets) 
     }
   }
 
-  private fun remove(widget: SavedWidget) {
+  private fun removeWidget(widget: SavedWidget) {
     dialog()
       .setTitle(getString(R.string.app_widget_remove_title, widget.name))
       .setPositiveButton(R.string.app_widget_remove) { _, _ ->
