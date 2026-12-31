@@ -131,5 +131,6 @@
   <string name="pref_bd_show_caption_tutorial_dialog_again" translatable="false">pref_bd_show_caption_tutorial_dialog_again</string>
   <string name="pref_bd_show_caption_tutorial_dialog_timestamp" translatable="false">pref_bd_show_caption_tutorial_dialog_timestamp</string>
   <string name="pref_bd_gesture_action_key" translatable="false">pref_bd_gesture_action_key</string>
+  <string name="pref_brailleime_gesture_commands_key" translatable="false">pref_brailleime_gesture_commands</string>
   <string name="pref_bd_show_command_change_dialog" translatable="false">pref_bd_show_command_change_dialog</string>
 </resources>

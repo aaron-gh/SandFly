@@ -41,7 +41,11 @@ public class BrailleIme {
     return null;
   }
 
-  public static boolean isAccessibilityTypingEdit(long eventTime) {
-    return false;
+  public static final int TYPING_NONE = 0;
+  public static final int TYPING_FROM_SCREEN = 1;
+  public static final int TYPING_FROM_DISPLAY = 2;
+
+  public static int accessibilityTypingInput(long eventTime) {
+    return TYPING_NONE;
   }
 }

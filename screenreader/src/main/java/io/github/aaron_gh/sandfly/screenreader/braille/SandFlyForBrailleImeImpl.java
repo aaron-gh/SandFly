@@ -1,5 +1,12 @@
 package io.github.aaron_gh.sandfly.screenreader.braille;
 
+import android.app.Activity;
+import java.util.function.Consumer;
+import java.util.ArrayList;
+import io.github.aaron_gh.sandfly.screenreader.commands.CommandPicker;
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import kotlin.Unit;
 import static android.view.accessibility.AccessibilityNodeInfo.FOCUS_ACCESSIBILITY;
 import static android.view.accessibility.AccessibilityNodeInfo.FOCUS_INPUT;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.PassThroughMode.Action.LOCK_PASS_THROUGH;
@@ -432,6 +439,49 @@ public class SandFlyForBrailleImeImpl implements SandFlyForBrailleIme {
   @Override
   public void toggleDictation() {
     service.dictateFromBrailleKeyboard();
+  }
+
+  @Override
+  public boolean runCommand(String value) {
+    return service.runBrailleCommand(value);
+  }
+
+  @Override
+  public void chooseCommand(Activity activity, Consumer<String> then) {
+    List<Commands.Category> categories = Commands.categories(activity);
+    List<CharSequence> groups = new ArrayList<>();
+    for (Commands.Category category : categories) {
+      groups.add(activity.getString(category.getTitleRes()));
+    }
+    CommandPicker.Chooser chooser =
+        (title, items, onChoose) ->
+            new MaterialAlertDialogBuilder(activity)
+                .setTitle(title)
+                .setItems(
+                    items.toArray(new CharSequence[0]), (dialog, which) -> onChoose.invoke(which))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    chooser.choose(
+        activity.getString(R.string.app_gestures_choose_command),
+        groups,
+        index -> {
+          Commands.Category category = categories.get(index);
+          CommandPicker.INSTANCE.choose(
+              category,
+              groups.get(index),
+              chooser,
+              command -> {
+                then.accept(command.getValue());
+                return Unit.INSTANCE;
+              });
+          return Unit.INSTANCE;
+        });
+  }
+
+  @Override
+  public String commandLabel(String value) {
+    String label = Commands.label(service, value);
+    return label == null ? value : label;
   }
 
   @Override

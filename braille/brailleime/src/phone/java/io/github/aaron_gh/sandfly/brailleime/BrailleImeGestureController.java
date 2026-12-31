@@ -17,6 +17,7 @@
 package io.github.aaron_gh.sandfly.brailleime;
 
 import android.content.Context;
+import androidx.annotation.Nullable;
 import io.github.aaron_gh.sandfly.braille.common.BrailleCommonSandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.common.BrailleImeAction;
 import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
@@ -47,10 +48,23 @@ public class BrailleImeGestureController {
    */
   private BrailleCharacter pendingCell = BrailleCharacter.EMPTY_CELL;
 
+  /** Runs the SandFly command given to a gesture. */
+  public interface CommandRunner {
+    /** Runs the command saved as {@code value}; returns whether it ran. */
+    boolean runCommand(String value);
+  }
+
+  @Nullable private CommandRunner commandRunner;
+
   public BrailleImeGestureController(Context context, BrailleImeActor brailleImeActor) {
     this.context = context;
     this.brailleImeActor = brailleImeActor;
     brailleImeAnalytics = BrailleImeAnalytics.getInstance(context);
+  }
+
+  /** Sets what runs the SandFly commands given to gestures; without one, they run nothing. */
+  public void setCommandRunner(@Nullable CommandRunner commandRunner) {
+    this.commandRunner = commandRunner;
   }
 
   /** Receives gesture swipe to perform action. */
@@ -109,6 +123,17 @@ public class BrailleImeGestureController {
   private boolean performAction(Gesture gesture) {
     // With a slate layout or cells built one dot at a time, one hand is on the screen.
     boolean oneHanded = BrailleUserPreferences.readOneHandedGestures(context);
+    String command = BrailleImeGestureAction.getCommand(context, gesture, oneHanded);
+    if (command != null && commandRunner != null) {
+      // The cell being built is typed first, as before other actions.
+      if (!pendingCell.isEmpty()) {
+        BrailleCharacter cell = pendingCell;
+        pendingCell = BrailleCharacter.EMPTY_CELL;
+        typeCell(cell);
+      }
+      BrailleImeVibrator.getInstance(context).vibrate(VibrationType.OTHER_GESTURES);
+      return commandRunner.runCommand(command);
+    }
     List<BrailleImeAction> currentActions =
         BrailleImeGestureAction.getAction(context, gesture, oneHanded);
     List<BrailleImeAction> defaultActions =

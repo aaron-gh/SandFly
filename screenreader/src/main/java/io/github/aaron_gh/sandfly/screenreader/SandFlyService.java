@@ -418,6 +418,7 @@ import io.github.aaron_gh.sandfly.utils.gestures.GestureAnalyticsEvent;
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.TapToTouchExploreAnalyticsEvent;
 import io.github.aaron_gh.sandfly.utils.gestures.MultiTap.MultiTapAnalyticsEvent;
 import io.github.aaron_gh.sandfly.utils.input.AccessibilityTextInput;
+import io.github.aaron_gh.sandfly.utils.input.SoftKeyboardHiding;
 import io.github.aaron_gh.sandfly.utils.input.CursorGranularity;
 import io.github.aaron_gh.sandfly.utils.input.HeadsUpNotificationEventInterpreter;
 import io.github.aaron_gh.sandfly.utils.input.HiddenFieldEcho;
@@ -4628,8 +4629,14 @@ public class SandFlyService extends AccessibilityServiceCompat
         });
     textEventFilter.setBrailleInputReader(
         () -> {
-          if (BrailleIme.isAccessibilityTypingEdit(SystemClock.uptimeMillis())) {
-            return TypingInput.BRAILLE_DISPLAY;
+          switch (BrailleIme.accessibilityTypingInput(SystemClock.uptimeMillis())) {
+            case BrailleIme.TYPING_FROM_SCREEN -> {
+              return TypingInput.BRAILLE_KEYBOARD;
+            }
+            case BrailleIme.TYPING_FROM_DISPLAY -> {
+              return TypingInput.BRAILLE_DISPLAY;
+            }
+            default -> {}
           }
           BrailleImeForSandFly brailleIme = getBrailleImeForSandFly();
           if (brailleIme == null) {
@@ -5044,6 +5051,15 @@ public class SandFlyService extends AccessibilityServiceCompat
    * Braille commands, app search and recording of braille cells on the screen, or null while
    * SandFly is off.
    */
+  /** Runs the command saved as {@code value} for a braille gesture; returns whether it ran. */
+  public boolean runBrailleCommand(String value) {
+    if (gestureController == null) {
+      return false;
+    }
+    gestureController.runBrailleCommand(value);
+    return true;
+  }
+
   public @Nullable BrailleScreenInput getBrailleScreenInput() {
     return gestureController == null ? null : gestureController.getBrailleScreenInput();
   }
@@ -5612,6 +5628,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     BrailleIme.shutdown();
     AccessibilityBrailleKeys.stop();
     AccessibilityTextInput.setService(null);
+    SoftKeyboardHiding.clear();
   }
 
   /** Called on any thread when a two-finger drag is passed to the app. */

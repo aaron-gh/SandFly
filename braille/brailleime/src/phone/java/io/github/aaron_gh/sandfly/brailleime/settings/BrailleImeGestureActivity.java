@@ -47,6 +47,8 @@ public class BrailleImeGestureActivity extends PreferencesActivity {
    * one dot at a time.
    */
   public static final String ONE_HANDED = "one_handed";
+  /** Opens the screen of SandFly commands given to gestures. */
+  public static final String COMMANDS = "commands";
 
   @Override
   protected PreferenceFragmentCompat createPreferenceFragment() {
@@ -71,6 +73,13 @@ public class BrailleImeGestureActivity extends PreferencesActivity {
       setIntentForClickEvent(
           R.string.pref_key_brailleime_text_selection_and_editing, TEXT_SELECTION_AND_EDITING);
       setIntentForClickEvent(R.string.pref_key_brailleime_spell_check, SPELL_CHECK);
+      Preference commands =
+          findPreference(getString(R.string.pref_key_brailleime_sandfly_commands));
+      commands.setVisible(FeatureFlagReader.useGestureCustomization(getContext()));
+      commands.setIntent(
+          new Intent(getContext(), BrailleImeGestureCommandActivity.class)
+              .putExtra(COMMANDS, true)
+              .putExtra(ONE_HANDED, oneHanded));
       Preference preference =
           findPreference(getString(R.string.pref_key_brailleime_reset_all_gestures));
       preference.setVisible(FeatureFlagReader.useGestureCustomization(getContext()));

@@ -37,6 +37,13 @@
     </Preference>
 
     <Preference
+        app:key="@string/pref_key_brailleime_sandfly_commands"
+        app:title="@string/braille_keyboard_sandfly_commands"
+        app:icon="@drawable/gs_navigation_vd_theme_24"
+        app:layout="@layout/braille_common_category" >
+    </Preference>
+
+    <Preference
         app:key="@string/pref_key_brailleime_reset_all_gestures"
         app:title="@string/braille_keyboard_reset_all"
         app:layout="@layout/braille_common_button">

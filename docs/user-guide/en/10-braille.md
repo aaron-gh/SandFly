@@ -99,7 +99,14 @@ When you swipe to another control before the braille keyboard opens, SandFly mov
 4. For **Change gesture**, the braille keyboard opens. Perform the new gesture, then perform it again to confirm. To cancel, swipe down with two fingers.
 5. A dialog offers the mirrored gesture for the action too. Choose **Use mirrored gesture** or **Skip**.
 
-If the gesture runs another action, SandFly announces the action; perform the gesture again to replace it. **Reset all gestures** gives every action its default gesture back.
+If the gesture runs another action, SandFly announces the action; perform the gesture again to replace it. **Reset all gestures** gives every action its default gesture back, and takes the SandFly commands off the gestures.
+
+Any swipe of one to four fingers, or swipe of one to three fingers while holding dots of the other hand, can also run any SandFly command, on the braille keyboard and on braille commands. Give a command a gesture in either place:
+
+- **Braille** > **Braille keyboard** > **Gestures** > **SandFly commands**: choose **Add command**, choose the command, then perform the gesture twice. Choose a command in the list to change its gesture or command, or to remove it.
+- **Commands** > a command > **Braille gestures**: choose **Add braille gesture** and perform the gesture on braille commands, which open for it. See [](#commands).
+
+A gesture given a command no longer runs the braille keyboard action it had. With a slate layout or **Build cells one dot at a time** on, the one-handed gestures have commands of their own.
 
 #### Update dot positions {#braille-keyboard-dot-positions}
 
@@ -250,7 +257,7 @@ While the braille keyboard is shown, gestures run only commands that open no win
 
 ### Braille commands {#braille-commands}
 
-Braille commands let you run SandFly commands by typing braille cells on the screen, as on the braille keyboard. From braille commands you can also search for an app by name, find text on the screen, and change to the braille keyboard. Braille commands require Android 11 or later, and aren't available on watches.
+Braille commands let you run SandFly commands by typing braille cells on the screen, as on the braille keyboard. From braille commands you can also search for an app by name, find text on the screen, and type in text fields. Braille commands require Android 11 or later, and aren't available on watches.
 
 #### Use braille commands {#braille-commands-use}
 
@@ -263,7 +270,13 @@ A chime plays, and SandFly announces "Braille commands", with the name of the br
 
 Braille commands stay open after each command, until you swipe down with two fingers or the screen turns off. A command that opens a menu or dialog of SandFly over them closes them. They don't show over the lock screen.
 
-Hold dots 4, 5 and 6 and swipe left to change to the next mode: from braille commands to app search, then to the braille keyboard when a text field is being edited, otherwise back to braille commands. When you open a text field from braille commands, the braille keyboard opens, and braille commands show again when it closes.
+Hold dots 4, 5 and 6 and swipe left to change to the next mode: from braille commands to app search, then to typing when a text field is being edited, otherwise back to braille commands.
+
+On Android 13 and later, the dots stay on the screen for typing. When a text field takes input, such as after you activate it with dots 3 6, SandFly announces "Typing", and cells type in the field with the braille table and grade of the braille keyboard. The gestures are those of the braille keyboard, and gestures given SandFly commands run them; see [](#braille-keyboard-gestures). When the field no longer takes input, braille commands show again. Other on-screen keyboards stay hidden while the dots show, and the keyboard in use doesn't change.
+
+On Android 12 and earlier, typing changes to the braille keyboard, and braille commands show again when it closes.
+
+In braille commands, swipe right and left move to the next and previous item, swipe up and down move by the reading control, three-finger swipes right and left choose the reading control, and the three-finger swipe up opens the SandFly menu, following the braille keyboard gestures for space, delete, the cursor, granularity and options.
 
 The default cells are the Space chords of a braille display without Space, so a cell runs what Space with the same dots runs on a display. See [](#braille-displays-commands). The default cells are:
 

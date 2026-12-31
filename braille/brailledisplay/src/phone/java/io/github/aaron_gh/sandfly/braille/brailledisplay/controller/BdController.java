@@ -25,6 +25,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import io.github.aaron_gh.sandfly.utils.input.AccessibilityTextInput;
+import io.github.aaron_gh.sandfly.utils.input.SoftKeyboardHiding;
 import io.github.aaron_gh.sandfly.utils.output.OutputMirror;
 import android.database.ContentObserver;
 import android.os.Build.VERSION;
@@ -1283,20 +1284,8 @@ public class BdController implements Controller {
     if (service == null) {
       return;
     }
-    try {
-      boolean changed =
-          service
-              .getSoftKeyboardController()
-              .setShowMode(
-                  hidden
-                      ? AccessibilityService.SHOW_MODE_HIDDEN
-                      : AccessibilityService.SHOW_MODE_AUTO);
-      if (changed) {
-        screenKeyboardHidden = hidden;
-      }
-    } catch (RuntimeException e) {
-      BrailleDisplayLog.w(TAG, "Cannot change the on-screen keyboard show mode: " + e);
-    }
+    SoftKeyboardHiding.set(service, "braille display", hidden);
+    screenKeyboardHidden = hidden;
   }
 
   @Override

@@ -423,9 +423,35 @@ public class BrailleIme extends InputMethodService {
     return accessibilityTyping;
   }
 
-  /** Whether the text change at {@code eventTime} comes from braille display typing without it. */
-  public static boolean isAccessibilityTypingEdit(long eventTime) {
-    return accessibilityTyping != null && accessibilityTyping.isRecentEdit(eventTime);
+  /**
+   * Braille typed on a braille display or on the screen, into the focused field without this
+   * keyboard (Android 13+), or null.
+   */
+  @Nullable
+  public static AccessibilityBrailleTyping accessibilityTyping() {
+    return accessibilityTyping;
+  }
+
+  /** Text change at a time with no braille typed without this keyboard just before. */
+  public static final int TYPING_NONE = 0;
+
+  /** Text change from braille typed on the screen without this keyboard. */
+  public static final int TYPING_FROM_SCREEN = 1;
+
+  /** Text change from braille typed on a braille display without this keyboard. */
+  public static final int TYPING_FROM_DISPLAY = 2;
+
+  /**
+   * Where the text change at {@code eventTime} comes from, when braille was typed without this
+   * keyboard just before it: {@link #TYPING_FROM_SCREEN}, {@link #TYPING_FROM_DISPLAY} or {@link
+   * #TYPING_NONE}.
+   */
+  public static int accessibilityTypingInput(long eventTime) {
+    AccessibilityBrailleTyping typing = accessibilityTyping;
+    if (typing == null || !typing.isRecentEdit(eventTime)) {
+      return TYPING_NONE;
+    }
+    return typing.isLastEditFromScreen() ? TYPING_FROM_SCREEN : TYPING_FROM_DISPLAY;
   }
 
   /** SandFly's sound and vibration feedback, or null before SandFly starts the keyboard. */
@@ -807,6 +833,8 @@ public class BrailleIme extends InputMethodService {
             sandFlyForBrailleIme,
             feedbackManager);
     brailleImeGestureController = new BrailleImeGestureController(BrailleIme.this, brailleImeActor);
+    brailleImeGestureController.setCommandRunner(
+        value -> sandFlyForBrailleIme != null && sandFlyForBrailleIme.runCommand(value));
     return true;
   }
 

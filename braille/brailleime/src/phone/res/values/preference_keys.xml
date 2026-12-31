@@ -10,6 +10,7 @@
   <string name="pref_key_brailleime_cursor_movement" translatable="false">pref_key_brailleime_cursor_movement</string>
   <string name="pref_key_brailleime_text_selection_and_editing" translatable="false">pref_key_brailleime_text_selection_and_editing</string>
   <string name="pref_key_brailleime_spell_check" translatable="false">pref_key_brailleime_spell_check</string>
+  <string name="pref_key_brailleime_sandfly_commands" translatable="false">pref_key_brailleime_sandfly_commands</string>
   <string name="pref_key_brailleime_reset_all_gestures" translatable="false">pref_key_brailleime_reset_all_gestures</string>
   <!-- END: These keys should be renamed to be pref_brailleime_xxx -->
 

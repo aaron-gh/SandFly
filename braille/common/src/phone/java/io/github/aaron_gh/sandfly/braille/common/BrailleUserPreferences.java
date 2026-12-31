@@ -47,6 +47,7 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -1776,12 +1777,54 @@ public class BrailleUserPreferences {
     resetAllGestureActionMap(context, /* oneHanded= */ false);
   }
 
-  /** Resets all gesture action map, of the one-handed gestures with {@code oneHanded}. */
+  /**
+   * Resets all gesture action map, of the one-handed gestures with {@code oneHanded}, and takes the
+   * SandFly commands off the gestures.
+   */
   public static void resetAllGestureActionMap(Context context, boolean oneHanded) {
     getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
         .edit()
         .remove(gestureActionKey(context, oneHanded))
+        .remove(gestureCommandKey(context, oneHanded))
         .apply();
+  }
+
+  /**
+   * The SandFly commands given to braille gestures, by gesture ID, of the one-handed gestures with
+   * {@code oneHanded}. The values are command values, as for touch gestures.
+   */
+  public static Map<String, String> readGestureCommandMap(Context context, boolean oneHanded) {
+    String raw =
+        getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+            .getString(gestureCommandKey(context, oneHanded), "");
+    Map<String, String> map = null;
+    try {
+      Type type = new TypeToken<LinkedHashMap<String, String>>() {}.getType();
+      map = new Gson().fromJson(raw, type);
+    } catch (RuntimeException e) {
+      android.util.Log.w("BrailleUserPreferences", "Unreadable braille gesture commands: " + e);
+    }
+    return map == null ? new LinkedHashMap<>() : map;
+  }
+
+  /** Gives the gesture {@code gestureId} the SandFly command {@code value}, or none with null. */
+  public static void writeGestureCommand(
+      Context context, String gestureId, @Nullable String value, boolean oneHanded) {
+    Map<String, String> map = readGestureCommandMap(context, oneHanded);
+    if (value == null) {
+      map.remove(gestureId);
+    } else {
+      map.put(gestureId, value);
+    }
+    getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .edit()
+        .putString(gestureCommandKey(context, oneHanded), new Gson().toJson(map))
+        .apply();
+  }
+
+  private static String gestureCommandKey(Context context, boolean oneHanded) {
+    String key = context.getString(R.string.pref_brailleime_gesture_commands_key);
+    return oneHanded ? key + "_one_handed" : key;
   }
 
   /** Reads gesture action map. */
