@@ -35,6 +35,13 @@ class KeyboardAppSearchTest {
     isSystemKey: Boolean = false,
   ) = KeyboardAppSearch.classify(keyCode, char, withShortcutKey, isSystemKey)
 
+  private fun classifyCommandLine(
+    keyCode: Int,
+    char: Int = 0,
+    withShortcutKey: Boolean = false,
+    isSystemKey: Boolean = false,
+  ) = KeyboardAppSearch.classifyCommandLine(keyCode, char, withShortcutKey, isSystemKey)
+
   @Test
   fun lettersAndDigitsAreTyped() {
     assertEquals(Key.Letter('g'), classify(KeyEvent.KEYCODE_G, 'g'.code))
@@ -76,5 +83,30 @@ class KeyboardAppSearchTest {
     assertEquals(Key.Pass, classify(KeyEvent.KEYCODE_ALT_RIGHT))
     assertEquals(Key.Pass, classify(KeyEvent.KEYCODE_VOLUME_UP, isSystemKey = true))
     assertEquals(Key.Close, classify(KeyEvent.KEYCODE_BACK, withShortcutKey = true, isSystemKey = true))
+  }
+
+  @Test
+  fun commandLineTypesSpacesAndPunctuation() {
+    assertEquals(Key.Letter('c'), classifyCommandLine(KeyEvent.KEYCODE_C, 'c'.code))
+    assertEquals(Key.Letter(' '), classifyCommandLine(KeyEvent.KEYCODE_SPACE, ' '.code))
+    assertEquals(Key.Letter('.'), classifyCommandLine(KeyEvent.KEYCODE_PERIOD, '.'.code))
+    assertEquals(Key.Letter('?'), classifyCommandLine(KeyEvent.KEYCODE_SLASH, '?'.code))
+    assertEquals(
+      Key.Ignore,
+      classifyCommandLine(KeyEvent.KEYCODE_GRAVE, 0x0300 or KeyCharacterMap.COMBINING_ACCENT),
+    )
+    assertEquals(Key.Ignore, classifyCommandLine(KeyEvent.KEYCODE_TAB, '\t'.code))
+    assertEquals(Key.Ignore, classifyCommandLine(KeyEvent.KEYCODE_DPAD_LEFT))
+  }
+
+  @Test
+  fun commandLineKeys() {
+    assertEquals(Key.Previous, classifyCommandLine(KeyEvent.KEYCODE_DPAD_UP))
+    assertEquals(Key.Next, classifyCommandLine(KeyEvent.KEYCODE_DPAD_DOWN))
+    assertEquals(Key.Open, classifyCommandLine(KeyEvent.KEYCODE_ENTER, '\n'.code))
+    assertEquals(Key.Delete, classifyCommandLine(KeyEvent.KEYCODE_DEL))
+    assertEquals(Key.Close, classifyCommandLine(KeyEvent.KEYCODE_ESCAPE))
+    assertEquals(Key.Pass, classifyCommandLine(KeyEvent.KEYCODE_C, 'c'.code, withShortcutKey = true))
+    assertEquals(Key.Pass, classifyCommandLine(KeyEvent.KEYCODE_VOLUME_UP, isSystemKey = true))
   }
 }

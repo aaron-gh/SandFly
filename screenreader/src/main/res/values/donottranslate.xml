@@ -4490,6 +4490,8 @@
         <item>@string/shortcut_write_app_name</item>
         <item>@string/shortcut_braille_app_name</item>
         <item>@string/shortcut_keyboard_app_name</item>
+        <item>@string/shortcut_braille_command_line</item>
+        <item>@string/shortcut_keyboard_command_line</item>
     </string-array>
 
     <!-- Shortcut preference value of system actions -->
@@ -4514,6 +4516,8 @@
         <item>@string/shortcut_value_write_app_name</item>
         <item>@string/shortcut_value_braille_app_name</item>
         <item>@string/shortcut_value_keyboard_app_name</item>
+        <item>@string/shortcut_value_braille_command_line</item>
+        <item>@string/shortcut_value_keyboard_command_line</item>
     </string-array>
 
     <!-- Shortcut preference of reading control -->
@@ -4734,6 +4738,8 @@
   <string name="shortcut_value_write_app_name">WRITE_APP_NAME</string>
   <string name="shortcut_value_braille_app_name">BRAILLE_APP_NAME</string>
   <string name="shortcut_value_keyboard_app_name" translatable="false">KEYBOARD_APP_NAME</string>
+  <string name="shortcut_value_braille_command_line" translatable="false">BRAILLE_COMMAND_LINE</string>
+  <string name="shortcut_value_keyboard_command_line" translatable="false">KEYBOARD_COMMAND_LINE</string>
   <string name="shortcut_value_braille_commands" translatable="false">BRAILLE_COMMANDS</string>
   <string name="shortcut_value_braille_find_text" translatable="false">BRAILLE_FIND_TEXT</string>
   <string name="shortcut_value_braille_find_next_text" translatable="false">BRAILLE_FIND_NEXT_TEXT</string>

@@ -19,6 +19,15 @@ To list the commands, say "Help" or "What can I say". SandFly opens **Voice comm
 
 The **Start voice command** command is also in the **System actions** category, so a keyboard shortcut or a menu item can run it. To add it to the SandFly menu, see [](#commands-edit-menu).
 
+### Type a command {#voice-commands-typed}
+
+**Type a command in braille** and **Type a command on the keyboard**, in the **System actions** group of **Commands**, take a voice command as text instead of speech. Neither has a gesture or keyboard shortcut by default. The text runs as the same words said do, with the same spoken feedback: command names, the names of macros, custom menus and script commands, custom voice commands, phrase patterns such as "call Anna" or "open Telegram", chains, and the AI service when **Understand voice commands with AI** is on. See [](#voice-commands-phrases). Typed commands don't need the microphone, and aren't available while the screen is locked.
+
+- **Type a command in braille** shows the braille surface on the whole screen. See [](#braille-commands-command-line).
+- **Type a command on the keyboard** opens a field at the top of the screen for a physical keyboard. SandFly announces each character typed. Backspace deletes the last character, Up Arrow and Down Arrow go to older and newer commands typed before, and Enter runs the command. Escape closes the field without running it, and SandFly announces "Command entry closed". While the field is open, keys don't reach the app on the screen, except keys pressed with the SandFly key, Ctrl, Meta or Left Alt. Touching the screen, another app opening and the screen turning off close the field.
+
+SandFly keeps the last 20 commands typed in braille or on a keyboard until SandFly stops. They aren't saved.
+
 ### What you can say {#voice-commands-phrases}
 
 SandFly reads what you say in this order:

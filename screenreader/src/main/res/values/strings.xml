@@ -2996,6 +2996,16 @@
     <string name="keyboard_app_prompt">Type an app\'s name</string>
     <!-- Spoken when app search for a physical keyboard closes without opening an app. [CHAR LIMIT=NONE] -->
     <string name="keyboard_app_closed">App search closed</string>
+    <!-- Command: the user types a voice command in braille on the screen, as on the braille keyboard, and it runs as if it was said. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_braille_command_line" tools:ignore="MissingTranslation">Type a command in braille</string>
+    <!-- Command: the user types a voice command on a physical keyboard, and it runs as if it was said. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_keyboard_command_line" tools:ignore="MissingTranslation">Type a command on the keyboard</string>
+    <!-- Spoken when the screen or a physical keyboard is ready for typing a voice command; also the hint of its field. [CHAR LIMIT=NONE] -->
+    <string name="typed_command_prompt" tools:ignore="MissingTranslation">Type a command</string>
+    <!-- Spoken when typing a voice command in braille or on a physical keyboard ends without running it. [CHAR LIMIT=NONE] -->
+    <string name="typed_command_closed" tools:ignore="MissingTranslation">Command entry closed</string>
+    <!-- Spoken when the user asks for an earlier typed voice command and none was typed since SandFly started. [CHAR LIMIT=NONE] -->
+    <string name="typed_command_no_history" tools:ignore="MissingTranslation">No typed commands</string>
     <!--
       Title of the Braille commands screen and of the braille surface on the whole screen on which
       each braille cell typed runs a SandFly command. Also spoken when the surface shows. [CHAR LIMIT=NONE]
