@@ -531,6 +531,53 @@ class BrowseBuffersTest {
   }
 
   @Test
+  fun onlyTheButtonActuallyFocusedAsAReplacementCanAnchorTheFreshList() {
+    val page = menu(row("Tea"), row("Water"), row("Coffee"))
+    val part = page.items.subList(1, 4)
+    val tea = page.items[1]
+    val replacement = wrap(text("Tea", "button"))
+    val fresh = BrowseItem(replacement, Rect(), tea.ancestors, true, tea.text)
+    val other = wrap(text("Tea", "button"))
+    BrowseBuffers.noteFocused(replacement, page, 1)
+    val read = checkNotNull(BrowseBuffers.partForMove(page, 1, 2, replacement))
+    assertTrue(BrowseBuffers.partForMove(page, 1, 2, other) == null)
+    assertTrue(read.replace(part) == null)
+    val result = checkNotNull(read.replace(listOf(fresh) + part.drop(1)))
+    assertEquals(1, result.itemIndex(replacement))
+    assertEquals(-1, result.itemIndex(tea.node))
+  }
+
+  @Test
+  fun aDifferentLabelRoleOrKnownStopCannotBeTreatedAsAReplacement() {
+    val page = menu(row("Tea"), row("Water"), row("Tea"))
+    for (node in listOf(wrap(text("Coffee", "button")), wrap(text("Tea", "link")), page.items[3].node)) {
+      BrowseBuffers.noteFocused(node, page, 1)
+      assertTrue(BrowseBuffers.partForMove(page, 1, 2, node) == null)
+    }
+  }
+
+  @Test
+  fun aReplacementDoesNotStartAReadOfTheBeginningOrOfAnotherList() {
+    val tabs = pageWithTabs()
+    val pivot = wrap(text("Pivot", "button"))
+    BrowseBuffers.noteFocused(pivot, tabs, 2)
+    assertTrue(BrowseBuffers.partForMove(tabs, 2, 1, pivot) == null)
+    val page = pageOf(block("list", row("Tea")), block("list", row("Coffee")))
+    val tea = wrap(text("Tea", "button"))
+    BrowseBuffers.noteFocused(tea, page, 0)
+    assertTrue(BrowseBuffers.partForMove(page, 0, 1, tea) == null)
+  }
+
+  @Test
+  fun readingPastTheOldIndexIsNotEnoughAfterRowsMoved() {
+    val page = menu(row("Tea"), row("Water"), row("Coffee"))
+    val read = checkNotNull(BrowseBuffers.partForMove(page, 2, 1, page.items[2].node))
+    val shifted = listOf(page.items.first()) + page.items.take(2)
+    assertTrue(read.start(page.root, shifted))
+    assertFalse(read.start(page.root, shifted))
+  }
+
+  @Test
   fun aFocusThatChangedTextDuringTheReadCannotSupplyTheMove() {
     val page = menu(row("Tea"), row("Water"), row("Coffee"))
     val item = page.items[2]
@@ -799,6 +846,30 @@ class BrowseBuffersTest {
     assertTrue(BrowseBuffers.canUseProgress(read, copy))
     BrowseBuffers.dropPendingMove()
     assertTrue(BrowseBuffers.canUseProgress(null, copy))
+  }
+
+  @Test
+  fun olderProgressFromADifferentRowCannotDisplaceAListRead() {
+    val page = menu(row("Tea"), row("Water"))
+    val read = waitForList(page) { error("Still waiting") }
+    val shifted = listOf(page.items.first()) + page.items
+    assertFalse(BrowseBuffers.canUseProgress(null, shifted))
+    assertTrue(read.start(page.root, shifted))
+    // A failed attempt still releases the next progress update.
+    assertTrue(BrowseBuffers.canUseProgress(read, shifted))
+    assertFalse(read.start(page.root, shifted))
+    BrowseBuffers.dropPendingMove()
+    assertTrue(BrowseBuffers.canUseProgress(null, shifted))
+  }
+
+  @Test
+  fun progressAlreadyAtTheRightRowDoesNotWaitForANewRead() {
+    val page = menu(row("Tea"), row("Water"))
+    val read = waitForList(page) { error("Still waiting") }
+    val fresh = page.items.take(2) + page.items.last()
+    assertTrue(BrowseBuffers.canUseProgress(null, fresh))
+    assertFalse(read.start(page.root, fresh))
+    BrowseBuffers.dropPendingMove()
   }
 
   @Test

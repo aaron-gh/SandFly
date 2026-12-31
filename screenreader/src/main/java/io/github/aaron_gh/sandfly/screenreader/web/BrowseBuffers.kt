@@ -148,7 +148,8 @@ object BrowseBuffers {
   fun noteFocused(node: AccessibilityNodeInfoCompat, buffer: BrowseBuffer, index: Int) {
     noteFocused(node)
     val item = buffer.items.getOrNull(index) ?: return
-    lastPlace = Place(buffer.root, index, item.text, BrowseRoles.of(item.node))
+    lastPlace =
+      Place(buffer.root, index, item.text, BrowseRoles.of(item.node), node.takeUnless { it == item.node })
   }
 
   /**
@@ -156,7 +157,13 @@ object BrowseBuffers {
    * replaces its nodes, as a long list does while it loads, is read again with new nodes, in which
    * the item is found again by these.
    */
-  private class Place(val root: AccessibilityNodeInfoCompat, val index: Int, val text: String, val role: String?)
+  private class Place(
+    val root: AccessibilityNodeInfoCompat,
+    val index: Int,
+    val text: String,
+    val role: String?,
+    val replacement: AccessibilityNodeInfoCompat? = null,
+  )
 
   private var lastPlace: Place? = null
 
@@ -1190,34 +1197,43 @@ object BrowseBuffers {
     if (from == to || from !in buffer.scope || to !in buffer.scope) return null
     if (buffer.scope != buffer.items.indices || BrowseRoles.isGecko(pivot)) return null
     val item = buffer.items[from]
-    // A move may have found a replacement for the focus by its place alone. The old
-    // path and list need not belong to that node. Leave it to the ordinary page read.
-    if (item.node != pivot) return null
+    // A button found again at its old place isn't in the old buffer. Only use the
+    // replacement we actually focused. It must turn up in the same list below.
+    val replaced = item.node != pivot
+    if (replaced) {
+      val place = lastPlace ?: return null
+      if (
+        place.root != buffer.root || place.index != from || place.replacement != pivot ||
+          buffer.itemIndex(pivot) >= 0 || item.text.isBlank() || item.text != textOf(pivot) ||
+          chromeRole(item.node) != chromeRole(pivot)
+      ) {
+        return null
+      }
+    }
     val depth = item.ancestors.indexOfLast { chromeRole(it) == "list" }
     if (depth in 1 until item.path.size) {
       val list = item.ancestors[depth]
       if (list == buffer.items[to].ancestors.getOrNull(depth)) {
         if (list.childCount !in 1..MAX_LIST_CHILDREN) return null
-        return PartRead(buffer, from, to, depth)
+        return PartRead(buffer, from, to, depth, pivot)
       }
     }
     // A move back into an earlier part of the very same read. If more of that read
     // would just give it the same missing item, read from the start to the focus again.
-    if (!buffer.complete && to < from && from < MAX_PART_NODES) {
+    if (!replaced && !buffer.complete && to < from && from < MAX_PART_NODES) {
       return PartRead(buffer, from, to, 0)
     }
     return null
   }
 
   // Limit both the number of rows and the work inside them. Use the existing progress
-  // interval as a time budget. A single call to the app can still take longer.
+  // interval for a prefix and two for a list. A single call can still take longer.
   private const val MAX_LIST_CHILDREN = 48
   private const val MAX_PART_NODES = 240
 
-  // Request the children together, as in LocalTraversalOrder, only for this small read.
+  // Ask for descendants in the order the small read visits them.
   private const val PART_CHILDREN =
-    AccessibilityNodeInfoCompat.FLAG_PREFETCH_SIBLINGS or
-      AccessibilityNodeInfoCompat.FLAG_PREFETCH_DESCENDANTS_HYBRID or
+    AccessibilityNodeInfoCompat.FLAG_PREFETCH_DESCENDANTS_DEPTH_FIRST or
       AccessibilityNodeInfoCompat.FLAG_PREFETCH_UNINTERRUPTIBLE
 
   internal class PartRead(
@@ -1225,18 +1241,19 @@ object BrowseBuffers {
     private val from: Int,
     private val to: Int,
     private val depth: Int,
+    val pivot: AccessibilityNodeInfoCompat = buffer.items[from].node,
   ) {
-    val pivot = buffer.items[from].node
-
     // Only the page reader sets this. One attempt per move, including a failed read.
     private var started = false
 
-    // Progress reports copy the list of items but share the items themselves.
-    fun repeatsTarget(progress: List<BrowseItem>) = progress.getOrNull(to) === buffer.items[to]
+    // Progress can repeat the very item that failed. In a list it can also
+    // reach the old index with a different row, after rows were added or removed.
+    fun needsRead(progress: List<BrowseItem>) =
+      progress.getOrNull(to) === buffer.items[to] ||
+        (depth > 0 && progress.getOrNull(from)?.node != pivot)
 
     fun start(page: AccessibilityNodeInfoCompat, progress: List<BrowseItem>): Boolean {
-      if (started || page != buffer.root) return false
-      if (!repeatsTarget(progress) && (depth == 0 || progress.size > from)) return false
+      if (started || page != buffer.root || !needsRead(progress)) return false
       started = true
       return true
     }
@@ -1244,7 +1261,7 @@ object BrowseBuffers {
     /** Follow the same path from the page. A different list at this index is no match. */
     fun read(page: AccessibilityNodeInfoCompat): List<BrowseItem>? {
       val old = buffer.items[from]
-      val deadline = SystemClock.uptimeMillis() + READ_PROGRESS_MS
+      val deadline = SystemClock.uptimeMillis() + if (depth == 0) READ_PROGRESS_MS else 2 * READ_PROGRESS_MS
       if (depth == 0) {
         @Suppress("DEPRECATION")
         val root = AccessibilityNodeInfoCompat.obtain(page)
@@ -1266,7 +1283,12 @@ object BrowseBuffers {
           return null
         }
         parents.add(node)
-        node = node.getChild(old.path[i]) ?: return null
+        node =
+          (if (i == depth - 1 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            node.getChild(old.path[i], PART_CHILDREN)
+          } else {
+            node.getChild(old.path[i])
+          }) ?: return null
       }
       if (node != old.ancestors[depth] || !node.refresh() || chromeRole(node) != "list") return null
       if (node.childCount !in 1..MAX_LIST_CHILDREN || node.isEditable) return null
@@ -1326,13 +1348,12 @@ object BrowseBuffers {
     }
   }
 
-  // Progress posted before the swipe can arrive just after it. Retrying the same missing
-  // item then would drop the request before the reader could see it. Once the reader has
-  // checked this request, let progress through even if the short read failed.
+  // Earlier progress must not displace a request that still needs a read.
+  // Once the reader has checked it, let progress through even if the read failed.
   @VisibleForTesting
   internal fun canUseProgress(checked: PartRead?, items: List<BrowseItem>): Boolean {
     val request = waitingPart ?: return true
-    return request === checked || !request.repeatsTarget(items)
+    return request === checked || !request.needsRead(items)
   }
 
   @VisibleForTesting
@@ -1371,7 +1392,7 @@ object BrowseBuffers {
                   if (canUseProgress(request, items)) {
                     onReadProgress(windowId, page, items)
                   } else {
-                    LogUtils.d(TAG, "Earlier progress still has the missing item")
+                    LogUtils.d(TAG, "Earlier progress cannot supply the waiting move")
                   }
                 }
               }
@@ -1560,6 +1581,7 @@ object BrowseBuffers {
 
     var reads = 0
     private var lastProgress = SystemClock.uptimeMillis()
+    private var checked: PartRead? = null
 
     /** Whether the read stopped before the end of the page, at [MAX_NODES] or [deadline]. */
     var stopped = false
@@ -1938,7 +1960,10 @@ object BrowseBuffers {
       if (throughNext != null && last?.node == throughNext) stopped = true
       val progress = onProgress ?: return
       val now = SystemClock.uptimeMillis()
-      if (now - lastProgress >= READ_PROGRESS_MS) {
+      // Give a newly waiting move a turn as soon as the reader finishes an item.
+      val request = waitingPart
+      if (now - lastProgress >= READ_PROGRESS_MS || (request != null && request !== checked)) {
+        checked = request
         lastProgress = now
         progress(ArrayList(items))
       }
