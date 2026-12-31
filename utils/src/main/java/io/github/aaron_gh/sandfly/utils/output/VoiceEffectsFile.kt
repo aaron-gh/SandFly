@@ -99,7 +99,7 @@ object VoiceEffectsFile {
   @JvmStatic
   fun parse(text: String): Result {
     // Editors on Windows can start UTF-8 text with a byte order mark.
-    val body = text.removePrefix("﻿")
+    val body = text.removePrefix("\uFEFF")
     // Checked before parsing, which nests a call per level and can run out of stack.
     if (body.length > MAX_BYTES || nestingDepth(body) > MAX_DEPTH) return Result.NotRead
     val json =
