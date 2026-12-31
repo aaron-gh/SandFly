@@ -175,6 +175,39 @@ class AppGesturesTest {
   }
 
   @Test
+  fun gesturesRunningACommandFollowTheApp() {
+    val app =
+      AppGestures.App(
+        "Player",
+        mapOf("pref_shortcut_up" to "MACRO:a", "pref_shortcut_down" to "HOME", "pref_shortcut_left" to "MACRO:a"),
+      )
+    val elsewhere = mapOf("pref_shortcut_down" to "MACRO:a", "pref_shortcut_right" to "MACRO:a")
+    val keys = listOf("pref_shortcut_right", "pref_shortcut_left", "pref_shortcut_down", "pref_shortcut_up")
+    // The app's own gestures, and those it leaves out that run the command elsewhere, in order.
+    assertEquals(
+      listOf("pref_shortcut_right", "pref_shortcut_left", "pref_shortcut_up"),
+      AppGestures.gesturesRunning(app, keys, "MACRO:a") { elsewhere[it] ?: "UNASSIGNED" },
+    )
+    // Without gestures of its own, the app runs what runs elsewhere.
+    assertEquals(
+      listOf("pref_shortcut_right", "pref_shortcut_down"),
+      AppGestures.gesturesRunning(null, keys, "MACRO:a") { elsewhere[it] ?: "UNASSIGNED" },
+    )
+  }
+
+  @Test
+  fun keysRunningACommandFollowTheApp() {
+    val app = AppGestures.App("Player", emptyMap(), keys = mapOf("1:true" to "MACRO:a", "2:true" to "HOME"))
+    assertEquals(listOf("1:true", "3:false"), AppGestures.keysRunning(app, "MACRO:a", "3:false"))
+    // Keys the app gives another command don't run it there.
+    assertEquals(listOf("1:true"), AppGestures.keysRunning(app, "MACRO:a", "2:true"))
+    // Keys the app gives the same command are listed once.
+    assertEquals(listOf("1:true"), AppGestures.keysRunning(app, "MACRO:a", "1:true"))
+    assertEquals(listOf("3:false"), AppGestures.keysRunning(null, "MACRO:a", "3:false"))
+    assertEquals(emptyList<String>(), AppGestures.keysRunning(null, "MACRO:a", null))
+  }
+
+  @Test
   fun brokenSettingIsNoApps() {
     assertEquals(emptyMap<String, AppGestures.App>(), AppGestures.fromJson("{"))
   }

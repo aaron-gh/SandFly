@@ -354,6 +354,8 @@ Each gesture on the screen of the app is **Default** at first, and runs its comm
 
 The **Gestures for this app** command opens the screen of the app in front, so you can add a gesture while you use the app.
 
+The **Macros** category of the screen of an app lists the macros that run only in that app; see [](#macros). **Add macro** asks for a name, makes a macro that runs only in the app, adds the app to **Gestures in apps** and opens the screen of the macro. Each macro opens its screen, and shows the gestures and keyboard shortcuts that run it while the app is in front: those of the screen of the app, and those set elsewhere that the app doesn't change. Set the gestures of a macro in **Gestures and keyboard shortcut** on the screen of the macro; see [](#commands-assign). **Remove app** doesn't delete the macros of the app.
+
 **Export to file** and **Import from file** save the gestures of apps to a file and read them back; see [](#api-item-files). **SandFly directory** lists the gestures and keyboard shortcuts of apps that SandFly users uploaded; on the screen of an app, those for that app. **Upload to the SandFly directory** on the screen of an app uploads its gestures and keyboard shortcuts, with the macros they run. See [](#profiles-item-directory). By default, gesture profiles, scripts and gestures on items come before gestures in apps; see [](#gestures-order).
 
 ### Gestures on items {#gestures-on-items}
