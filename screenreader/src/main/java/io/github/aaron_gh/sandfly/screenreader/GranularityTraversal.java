@@ -789,7 +789,7 @@ public final class GranularityTraversal {
       if (selectionMode && editing) {
         // A field's own event is what says a selection, and it says nothing for a selection grown
         // towards the start.
-        armSelectionAnnouncement(node, text, start, end, forward);
+        armSelectionAnnouncement(node, text, start, end, previousStart, previousEnd, forward);
       } else if (selectionMode && appMovesThroughText(node)) {
         if (selectionSet) {
           // A text the app moves through says nothing here, and its copy bookkeeping is the app's:
@@ -948,26 +948,29 @@ public final class GranularityTraversal {
    * answers a move in a field with a selection event of its own. It says the selection where the
    * selection grew forward, and says nothing for one grown towards the start, so only the forward
    * move is left to the app's event.
+   *
+   * <p>The ranges are worked out here rather than taken from the selection of copying mode: a field
+   * keeps the app's own selection, so copying mode never records one for it, and the change would
+   * otherwise be dropped before it could be said.
    */
   private void armSelectionAnnouncement(
-      AccessibilityNodeInfoCompat node, CharSequence text, int start, int end, boolean forward) {
-    CopySelection.Change change = copySelection.move(node, text, start, end, forward);
-    if (change == null
-        || (TextUtils.isEmpty(change.selected) && TextUtils.isEmpty(change.deselected))) {
+      AccessibilityNodeInfoCompat node,
+      CharSequence text,
+      int start,
+      int end,
+      int previousStart,
+      int previousEnd,
+      boolean forward) {
+    if (previousStart < 0
+        || previousEnd < 0
+        || previousStart > text.length()
+        || previousEnd > text.length()) {
+      // No selection to grow from yet: the move itself is what was selected.
+      announceAfterDelay(node, text.subSequence(start, end), "", forward);
       return;
     }
-    cancelSelectionAnnouncement(node);
-    final SelectionAnnouncement announcement =
-        new SelectionAnnouncement(node, change.selected, change.deselected, forward);
-    pendingSelectionAnnouncement = announcement;
-    mainHandler.postDelayed(
-        () -> {
-          if (pendingSelectionAnnouncement == announcement) {
-            pendingSelectionAnnouncement = null;
-            announceCopyChange(announcement.selected, announcement.deselected);
-          }
-        },
-        SELECTION_ANNOUNCEMENT_DELAY_MS);
+    CharSequence[] change = difference(text, previousStart, previousEnd, start, end);
+    announceAfterDelay(node, change[0], change[1], forward);
   }
 
   /**
