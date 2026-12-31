@@ -133,6 +133,25 @@ jobs:
           SANDFLY_KEY_PASSWORD: ${{ secrets.SANDFLY_KEY_PASSWORD }}
         run: ./gradlew ${{ matrix.tasks }} $GRADLE_RELEASE_FLAG --console=plain
 
+      # The default gesture and keyboard shortcut lists in docs/user-guide/en/generated/, which the
+      # guide links to on GitHub, are written before the release (see "Make a release" in
+      # README.md). A release whose defaults differ from them gets a warning and the new files.
+      - name: Check the user guide lists
+        if: matrix.name == 'unit-tests' && startsWith(github.ref, 'refs/tags/v')
+        run: |
+          ./gradlew :screenreader:testPhoneFullDebugUnitTest -PguideLists --tests '*UserGuideListsTest' -PsandflyAiPlain $GRADLE_RELEASE_FLAG --console=plain
+          if [ -n "$(git status --porcelain -- docs/user-guide/en/generated)" ]; then
+            git status --porcelain -- docs/user-guide/en/generated
+            echo "::warning::docs/user-guide/en/generated/ differs from the defaults of this release. The new files are in the user-guide-lists artifact."
+          fi
+
+      - uses: actions/upload-artifact@v7
+        if: matrix.name == 'unit-tests' && startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: user-guide-lists
+          path: docs/user-guide/en/generated/
+          if-no-files-found: warn
+
       - name: Show ccache statistics
         if: matrix.apks
         run: ccache --show-stats

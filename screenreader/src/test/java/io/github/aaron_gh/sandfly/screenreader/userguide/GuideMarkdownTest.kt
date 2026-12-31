@@ -236,6 +236,28 @@ class GuideMarkdownTest {
     assertTrue(html.contains("<td>Swipe right</td><td>Next</td>"))
   }
 
+  /** The link to the list in generated/, for GitHub, is left out of the page; other text stays. */
+  @Test
+  fun linkToTheGeneratedFileIsLeftOut() {
+    val html =
+      render(
+        "appendix-a.md" to
+          """
+          ## Gestures {#appendix-gestures}
+          <!-- generate: gestures -->
+
+          The lists are in [Default gestures](generated/gestures.md).
+
+          Text after the list.
+          """,
+        sources = Files(generated = mapOf("gestures" to "| Gesture | Command |\n| --- | --- |\n| Swipe right | Next |")),
+      )
+    assertTrue(html.contains("<td>Swipe right</td><td>Next</td>"))
+    assertFalse(html.contains("generated/gestures.md"))
+    assertFalse(html.contains("The lists are in"))
+    assertTrue(html.contains("Text after the list."))
+  }
+
   @Test
   fun firstHeadingIsTheTitleOfTheGuideOrTheHeadingOfASection() {
     val chapters =

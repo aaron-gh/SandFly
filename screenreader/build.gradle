@@ -106,6 +106,16 @@ tasks.withType(Test).configureEach {
     maxHeapSize = "2g"
 }
 
+// -PguideLists: UserGuideListsTest writes the English lists of the user guide appendices to
+// docs/user-guide/en/generated/, for reading the guide on GitHub.
+if (providers.gradleProperty('guideLists').isPresent()) {
+    def guideListsDir = rootProject.file('docs/user-guide/en/generated').absolutePath
+    tasks.withType(Test).matching { it.name == 'testPhoneFullDebugUnitTest' }.configureEach {
+        systemProperty 'sandfly.guideLists', guideListsDir
+        outputs.upToDateWhen { false }
+    }
+}
+
 // The user guide: its chapter files, and the documents in docs/ that its appendices include.
 abstract class UserGuideAssets extends DefaultTask {
     @InputDirectory

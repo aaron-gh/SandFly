@@ -257,7 +257,8 @@ Debug builds include tools to find lag:
 ### Make a release
 
 1. Set `sandflyVersion` in `version.gradle` to the new version, such as `0.7.0`, write the release notes in `release-notes/0.7.0.md`, and push to master. List items in the notes start with `* `: the in-app updater reads lines that start with `- ` as commits.
-2. Tag the commit `v0.7.0` and push the tag. GitHub Actions builds the release and publishes it with the release notes.
+2. Write the default gesture and keyboard shortcut lists for GitHub with `./gradlew :screenreader:testPhoneFullDebugUnitTest -PguideLists --tests '*UserGuideListsTest'`, and commit the changed files in `docs/user-guide/en/generated/`.
+3. Tag the commit `v0.7.0` and push the tag. GitHub Actions builds the release and publishes it with the release notes. The unit test job of the release warns when the lists in `docs/user-guide/en/generated/` differ from the defaults of the release.
 
 The build number is the number of commits since `buildNumberBase` in `version.gradle`. The version code is 100000000 plus the build number: Gboard leaves typing to the screen reader only when the version code of the screen reader is at least 60105832.
 
