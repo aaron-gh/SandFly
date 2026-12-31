@@ -1113,7 +1113,7 @@ object BrowseBuffers {
     readAtOnce(windowId)
   }
 
-  /** Backward entry needs the end of this page. A longer prefix still has no known last item. */
+  /** Backward entry waits for the read to finish, even if it cannot read the whole page. */
   @JvmStatic
   fun afterPageEnd(page: AccessibilityNodeInfoCompat, move: Consumer<BrowseBuffer>) {
     afterWholeRead(page.windowId, PageEnd(page, move))
@@ -1125,7 +1125,8 @@ object BrowseBuffers {
   ) : PendingMove {
     override fun run(lastChance: Boolean) {
       val buffer = buffers[page.windowId] ?: return
-      if (buffer.root == page && buffer.complete && buffer.size > 0) move.accept(buffer)
+      // Like other waiting moves, use what the reader got if it hit its limit or lost nodes.
+      if (lastChance && buffer.root == page && buffer.size > 0) move.accept(buffer)
     }
   }
 

@@ -573,7 +573,25 @@ class BrowseBuffersTest {
   }
 
   @Test
-  fun aMissingOrReplacedPageOrAnIncompleteReadHasNoEndToFocus() {
+  fun backwardEntryUsesTheLastAvailableItemWhenTheFinalReadIsIncomplete() {
+    val root = wrap(page)
+    val part = buffer.items.take(2)
+    val focused = mutableListOf<AccessibilityNodeInfoCompat>()
+    BrowseBuffers.markPageChanged(root.windowId)
+    BrowseBuffers.afterPageEnd(root) {
+      assertFalse(it.complete)
+      focused.add(it.fromEnd(1))
+    }
+    BrowseBuffers.onReadProgress(root.windowId, root, part)
+    assertTrue(focused.isEmpty())
+    assertTrue(BrowseBuffers.hasPendingMoves())
+    BrowseBuffers.finishRead(root.windowId, root, part, complete = false, changesAtStart = 0)
+    assertEquals(listOf(wrap(paragraph)), focused)
+    assertFalse(BrowseBuffers.hasPendingMoves())
+  }
+
+  @Test
+  fun aMissingEmptyOrReplacedPageHasNoEndToFocus() {
     val root = wrap(page)
     fun finish(page: AccessibilityNodeInfoCompat, items: List<BrowseItem>?, complete: Boolean) {
       BrowseBuffers.build(root)
@@ -584,8 +602,9 @@ class BrowseBuffersTest {
 
     finish(root, null, complete = false)
     finish(root, emptyList(), complete = true)
-    finish(root, buffer.items.take(2), complete = false)
+    finish(root, emptyList(), complete = false)
     finish(wrap(node(Rect(), "rootWebArea")), buffer.items, complete = true)
+    finish(wrap(node(Rect(), "rootWebArea")), buffer.items.take(2), complete = false)
   }
 
   @Test
