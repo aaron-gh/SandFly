@@ -2900,18 +2900,25 @@ public class GestureController {
     return brailleScreenInput;
   }
 
+  /**
+   * Runs the command saved as {@code value} for a braille gesture or cell, as a gesture assigned to
+   * it would. It runs even when it opens a window.
+   */
+  public void runBrailleCommand(String value) {
+    boolean outer = runningBrailleCommand;
+    runningBrailleCommand = true;
+    try {
+      runAction(value, EVENT_ID_UNTRACKED);
+    } finally {
+      runningBrailleCommand = outer;
+    }
+  }
+
   /** What braille commands reach here. */
   private final class BrailleHost implements BrailleScreenInputHost {
     @Override
     public void runCommand(String value) {
-      // A command typed in braille runs even when it opens a window.
-      boolean outer = runningBrailleCommand;
-      runningBrailleCommand = true;
-      try {
-        runAction(value, EVENT_ID_UNTRACKED);
-      } finally {
-        runningBrailleCommand = outer;
-      }
+      runBrailleCommand(value);
     }
 
     @Override

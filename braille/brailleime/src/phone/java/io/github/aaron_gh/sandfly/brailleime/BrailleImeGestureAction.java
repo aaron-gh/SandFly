@@ -80,7 +80,9 @@ import java.util.Map.Entry;
 /** Collection of braille gestures and actions. */
 public final class BrailleImeGestureAction {
   private static final String TAG = "BrailleImeGestureAction";
-  private static final int MAX_SWIPE_TOUCH_POINT = 3;
+  private static final int MAX_SWIPE_TOUCH_POINT = 4;
+  /** The most fingers of the swipe of a gesture that holds dots with the other hand. */
+  private static final int MAX_HOLD_SWIPE_TOUCH_POINT = 3;
   // We assume users are right-handed by default, meaning they would hold the dots with their left
   // fingers and swipe with their right.
   private static final ImmutableMap<BrailleImeAction, Gesture> DEFAULT_ACTION_GESTURE =
@@ -353,6 +355,65 @@ public final class BrailleImeGestureAction {
     return brailleImeActionList;
   }
 
+  /**
+   * The SandFly command given to {@code gesture}, as its command value, or null when the gesture has
+   * none and runs its braille keyboard action, if any.
+   */
+  @Nullable
+  public static String getCommand(Context context, Gesture gesture, boolean oneHanded) {
+    if (!FeatureFlagReader.useGestureCustomization(context)) {
+      return null;
+    }
+    return BrailleUserPreferences.readGestureCommandMap(context, oneHanded).get(gesture.getId());
+  }
+
+  /** The SandFly command of {@code gesture} among the gestures in use, or null. */
+  @Nullable
+  public static String getCommand(Context context, Gesture gesture) {
+    return getCommand(context, gesture, BrailleUserPreferences.readOneHandedGestures(context));
+  }
+
+  /** The gesture saved as {@code id}, a swipe or a swipe with held dots, or null. */
+  @Nullable
+  public static Gesture gestureFromId(String id) {
+    Gesture gesture = getGestureById(id);
+    return gesture instanceof UnassignedGesture ? null : gesture;
+  }
+
+  /** The IDs of the gestures given the SandFly command {@code value}, in the order given. */
+  public static List<String> getCommandGestures(Context context, String value, boolean oneHanded) {
+    List<String> ids = new ArrayList<>();
+    for (Entry<String, String> entry :
+        BrailleUserPreferences.readGestureCommandMap(context, oneHanded).entrySet()) {
+      if (entry.getValue().equals(value)) {
+        ids.add(entry.getKey());
+      }
+    }
+    return ids;
+  }
+
+  /**
+   * Gives {@code gesture} the SandFly command {@code value}: braille keyboard actions that had the
+   * gesture lose it, and a command it had is replaced.
+   */
+  public static void assignCommand(
+      Context context, Gesture gesture, String value, boolean oneHanded) {
+    for (BrailleImeAction action : getAction(context, gesture, oneHanded)) {
+      List<Gesture> gestures = getGesture(context, action, oneHanded);
+      gestures.remove(gesture);
+      List<String> ids = new ArrayList<>();
+      for (Gesture remaining : gestures) {
+        ids.add(remaining.getId());
+      }
+      if (ids.isEmpty()) {
+        ids.add(new UnassignedGesture().getId());
+      }
+      BrailleUserPreferences.writeGestureAction(
+          context, new android.util.Pair<>(action, ids), oneHanded);
+    }
+    BrailleUserPreferences.writeGestureCommand(context, gesture.getId(), value, oneHanded);
+  }
+
   /** Returns true if the gesture is valid. */
   public static boolean isValid(Gesture gesture) {
     return isValid(gesture, /* oneHanded= */ false);
@@ -371,7 +432,7 @@ public final class BrailleImeGestureAction {
       return true;
     }
     return gesture instanceof DotHoldSwipe dotHoldSwipe
-        && dotHoldSwipe.getSwipe().getTouchCount() <= MAX_SWIPE_TOUCH_POINT
+        && dotHoldSwipe.getSwipe().getTouchCount() <= MAX_HOLD_SWIPE_TOUCH_POINT
         && VALID_HOLD.contains(dotHoldSwipe.getHeldDots());
   }
 
@@ -384,6 +445,7 @@ public final class BrailleImeGestureAction {
     }
     Map<BrailleImeAction, List<String>> customizedActioGesturenMap =
         BrailleUserPreferences.readGestureActionMap(context, oneHanded);
+    Map<String, String> commands = BrailleUserPreferences.readGestureCommandMap(context, oneHanded);
     Map<BrailleImeAction, ImmutableList<Gesture>> currentlyUsingActionGestureMap = new HashMap<>();
     for (BrailleImeAction defaultAction : defaults.keySet()) {
       ImmutableList<Gesture> list;
@@ -398,9 +460,25 @@ public final class BrailleImeGestureAction {
                 defaultAction,
                 customizedActioGesturenMap);
       }
-      currentlyUsingActionGestureMap.put(defaultAction, list);
+      currentlyUsingActionGestureMap.put(defaultAction, withoutCommandGestures(list, commands));
     }
     return ImmutableMap.copyOf(currentlyUsingActionGestureMap);
+  }
+
+  /** Leaves out the gestures that run a SandFly command instead of a keyboard action. */
+  private static ImmutableList<Gesture> withoutCommandGestures(
+      ImmutableList<Gesture> gestures, Map<String, String> commands) {
+    if (commands.isEmpty()) {
+      return gestures;
+    }
+    ImmutableList.Builder<Gesture> builder = ImmutableList.builder();
+    for (Gesture gesture : gestures) {
+      if (!commands.containsKey(gesture.getId())) {
+        builder.add(gesture);
+      }
+    }
+    ImmutableList<Gesture> result = builder.build();
+    return result.isEmpty() ? ImmutableList.of(new UnassignedGesture()) : result;
   }
 
   /**

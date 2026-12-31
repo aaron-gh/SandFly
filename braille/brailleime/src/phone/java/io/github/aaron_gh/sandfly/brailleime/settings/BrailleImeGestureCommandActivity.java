@@ -34,6 +34,7 @@ import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.util.Pair;
 import android.view.ContextThemeWrapper;
+import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
@@ -71,11 +72,14 @@ import io.github.aaron_gh.sandfly.brailleime.keyboardview.KeyboardView;
 import io.github.aaron_gh.sandfly.brailleime.keyboardview.KeyboardView.KeyboardViewCallback;
 import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
 import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableList;
 import java.time.Duration;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Consumer;
 import java.util.Optional;
 
 /** An activity for showing BrailleIme gesture commands. */
@@ -100,6 +104,8 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
     private static final Duration PERFORM_GESTURE_REPLAY_INTERVAL = Duration.ofSeconds(15);
     private static final int MSG_GESTURE_TIMEOUT = 1;
     private static final int MSG_PERFORM_GESTURE_REPLAY = 2;
+    private static final String ADD_COMMAND_KEY = "add_command";
+    private static final String COMMAND_ROW_KEY_PREFIX = "command_";
     private KeyboardView keyboardView;
     private CustomGestureDialog customGesturedialog;
     private ChangeGestureDialog changeGestureDialog;
@@ -108,6 +114,12 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
     private ResetToDefaultDialog resetToDefaultDialog;
     private MirroredGestureDialog mirroredGestureDialog;
     private BrailleImeAction brailleImeAction;
+    /** The SandFly command whose gesture is recorded, on the SandFly commands screen. */
+    @Nullable private String commandValue;
+    /** The gesture of {@link #commandValue} that the recorded gesture replaces, or null. */
+    @Nullable private String replacedGestureId;
+    /** Whether this is the screen of SandFly commands given to gestures. */
+    private boolean commandsScreen;
     private Gesture assignedGesture;
     private Handler handler;
     private int orientation;
@@ -118,10 +130,21 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
       getPreferenceManager().setSharedPreferencesName(BRAILLE_SHARED_PREFS_FILENAME);
-      Category category = (Category) getActivity().getIntent().getSerializableExtra(CATEGORY);
       oneHanded =
           getActivity().getIntent().getBooleanExtra(BrailleImeGestureActivity.ONE_HANDED, false);
+      commandsScreen =
+          getActivity().getIntent().getBooleanExtra(BrailleImeGestureActivity.COMMANDS, false);
       PreferenceSettingsUtils.addPreferencesFromResource(this, R.xml.brailleime_gesture_commands);
+      setUpGestureRecording();
+      if (commandsScreen) {
+        getActivity().setTitle(R.string.braille_keyboard_sandfly_commands);
+        getPreferenceScreen()
+            .removePreference(
+                findPreference(getString(R.string.pref_key_brailleime_action_category_description)));
+        addCommandRows();
+        return;
+      }
+      Category category = (Category) getActivity().getIntent().getSerializableExtra(CATEGORY);
       getActivity().setTitle(category.getTitle(getResources()));
 
       String description = category.getDescription(getResources());
@@ -165,6 +188,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
           preference.setOnPreferenceClickListener(
               clickedPreference -> {
                 brailleImeAction = action;
+                commandValue = null;
                 customGesturedialog.setAction(action);
                 customGesturedialog.show();
                 return true;
@@ -175,36 +199,176 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
             getPreferenceScreen().addPreference(preference);
           }
         }
-        handler =
-            new Handler(
-                msg -> {
-                  return switch (msg.what) {
-                    case MSG_GESTURE_TIMEOUT -> {
-                      showNoGesturePerformedHint();
-                      yield true;
-                    }
-                    case MSG_PERFORM_GESTURE_REPLAY -> {
-                      BrailleCommonSandFlySpeaker.getInstance().speak(getPerformGestureHint());
-                      yield true;
-                    }
-                    default -> false;
-                  };
-                });
-        orientation = getResources().getConfiguration().orientation;
-        keyboardView = new AccessibilityOverlayKeyboardView(getContext(), keyboardViewCallback);
-        customGesturedialog = new CustomGestureDialog(getContext(), customGestureDialogCallback);
-        customGesturedialog.setOneHanded(oneHanded);
-        changeGestureDialog = new ChangeGestureDialog(getContext(), changeGestureDialogCallback);
-        customGestureSandFlyOffDialog =
-            new CustomGestureSandFlyOffDialog(getContext(), sandflyOffDialogCallback);
-        customGestureTooFewTouchPointsDialog =
-            new CustomGestureTooFewTouchPointsDialog(getContext());
-        resetToDefaultDialog = new ResetToDefaultDialog(getContext(), resetToDefaultDialogCallback);
-        resetToDefaultDialog.setOneHanded(oneHanded);
-        mirroredGestureDialog =
-            new MirroredGestureDialog(getContext(), mirroredGestureDialogCallback);
-        mirroredGestureDialog.setOneHanded(oneHanded);
       }
+    }
+
+    /** Makes the views and dialogs that record a gesture. */
+    private void setUpGestureRecording() {
+      handler =
+          new Handler(
+              msg -> {
+                return switch (msg.what) {
+                  case MSG_GESTURE_TIMEOUT -> {
+                    showNoGesturePerformedHint();
+                    yield true;
+                  }
+                  case MSG_PERFORM_GESTURE_REPLAY -> {
+                    BrailleCommonSandFlySpeaker.getInstance().speak(getPerformGestureHint());
+                    yield true;
+                  }
+                  default -> false;
+                };
+              });
+      orientation = getResources().getConfiguration().orientation;
+      keyboardView = new AccessibilityOverlayKeyboardView(getContext(), keyboardViewCallback);
+      customGesturedialog = new CustomGestureDialog(getContext(), customGestureDialogCallback);
+      customGesturedialog.setOneHanded(oneHanded);
+      changeGestureDialog = new ChangeGestureDialog(getContext(), changeGestureDialogCallback);
+      customGestureSandFlyOffDialog =
+          new CustomGestureSandFlyOffDialog(getContext(), sandflyOffDialogCallback);
+      customGestureTooFewTouchPointsDialog = new CustomGestureTooFewTouchPointsDialog(getContext());
+      resetToDefaultDialog = new ResetToDefaultDialog(getContext(), resetToDefaultDialogCallback);
+      resetToDefaultDialog.setOneHanded(oneHanded);
+      mirroredGestureDialog =
+          new MirroredGestureDialog(getContext(), mirroredGestureDialogCallback);
+      mirroredGestureDialog.setOneHanded(oneHanded);
+    }
+
+    /**
+     * Adds Add command and a row for each gesture given a SandFly command, which changes its
+     * gesture or command, or removes it.
+     */
+    private void addCommandRows() {
+      Preference add = new Preference(getContext());
+      add.setKey(ADD_COMMAND_KEY);
+      add.setTitle(R.string.braille_gesture_add_command);
+      add.setOnPreferenceClickListener(
+          clicked -> {
+            chooseCommand(
+                value -> {
+                  commandValue = value;
+                  replacedGestureId = null;
+                  startRecording();
+                });
+            return true;
+          });
+      getPreferenceScreen().addPreference(add);
+      Map<String, String> commands =
+          BrailleUserPreferences.readGestureCommandMap(getContext(), oneHanded);
+      for (Map.Entry<String, String> entry : commands.entrySet()) {
+        String gestureId = entry.getKey();
+        String value = entry.getValue();
+        Gesture gesture = gestureOf(gestureId);
+        if (gesture == null) {
+          continue;
+        }
+        Preference row = new Preference(getContext());
+        row.setKey(COMMAND_ROW_KEY_PREFIX + gestureId);
+        String label = commandLabel(value);
+        row.setTitle(label);
+        row.setSummary(gesture.getDescription(getResources()));
+        row.setOnPreferenceClickListener(
+            clicked -> {
+              CharSequence[] choices = {
+                getString(R.string.custom_gestures_dialog_change_gesture_button),
+                getString(R.string.braille_gesture_change_command),
+                getString(R.string.custom_gestures_dialog_remove_button),
+              };
+              new MaterialAlertDialogBuilder(getContext())
+                  .setTitle(label)
+                  .setItems(
+                      choices,
+                      (dialog, which) -> {
+                        switch (which) {
+                          case 0 -> {
+                            commandValue = value;
+                            replacedGestureId = gestureId;
+                            startRecording();
+                          }
+                          case 1 ->
+                              chooseCommand(
+                                  newValue -> {
+                                    BrailleUserPreferences.writeGestureCommand(
+                                        getContext(), gestureId, newValue, oneHanded);
+                                    rebuildCommandRows();
+                                    showSnackBar(
+                                        R.string.braille_keyboard_snackbar_change,
+                                        Snackbar.LENGTH_LONG);
+                                  });
+                          default -> {
+                            BrailleUserPreferences.writeGestureCommand(
+                                getContext(), gestureId, null, oneHanded);
+                            rebuildCommandRows();
+                            showSnackBar(
+                                R.string.braille_keyboard_snackbar_remove, Snackbar.LENGTH_LONG);
+                          }
+                        }
+                      })
+                  .setNegativeButton(android.R.string.cancel, null)
+                  .show();
+              return true;
+            });
+        getPreferenceScreen().addPreference(row);
+      }
+    }
+
+    private void rebuildCommandRows() {
+      for (int i = getPreferenceScreen().getPreferenceCount() - 1; i >= 0; i--) {
+        Preference preference = getPreferenceScreen().getPreference(i);
+        String key = preference.getKey();
+        if (key != null && (key.equals(ADD_COMMAND_KEY) || key.startsWith(COMMAND_ROW_KEY_PREFIX))) {
+          getPreferenceScreen().removePreference(preference);
+        }
+      }
+      addCommandRows();
+    }
+
+    private void chooseCommand(Consumer<String> then) {
+      if (sandFlyForBrailleIme == null
+          || sandFlyForBrailleIme.getServiceStatus() == ServiceStatus.OFF) {
+        customGestureSandFlyOffDialog.show();
+        return;
+      }
+      sandFlyForBrailleIme.chooseCommand(getActivity(), then);
+    }
+
+    private String commandLabel(String value) {
+      return sandFlyForBrailleIme == null ? value : sandFlyForBrailleIme.commandLabel(value);
+    }
+
+    @Nullable
+    private static Gesture gestureOf(String id) {
+      try {
+        return new Swipe(id);
+      } catch (IllegalArgumentException e) {
+        // Not a swipe.
+      }
+      try {
+        return new DotHoldSwipe(id);
+      } catch (IllegalArgumentException e) {
+        return null;
+      }
+    }
+
+    /** Records a gesture for the action or command chosen, after the checks Change gesture makes. */
+    private void startRecording() {
+      if (sandFlyForBrailleIme == null
+          || sandFlyForBrailleIme.getServiceStatus() == ServiceStatus.OFF) {
+        customGestureSandFlyOffDialog.show();
+      } else if (!BrailleUserPreferences.readChangeGestureIntroNeverShow(getContext())) {
+        changeGestureDialog.show();
+      } else if (!Utils.isMultiTouchSupported(getContext())) {
+        customGestureTooFewTouchPointsDialog.show();
+      } else {
+        addInputView();
+      }
+    }
+
+    /** What the gesture being recorded is for: the action or command, as it is named. */
+    private String targetDescription() {
+      return commandValue != null
+          ? commandLabel(commandValue)
+          : brailleImeAction.getDescriptionRes(getResources());
     }
 
     @Override
@@ -254,6 +418,21 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
         assignedGesture = null;
         keyboardView.tearDown();
         removeGestureAndUpdatePreferenceSummary(gesture);
+        if (commandValue != null) {
+          if (replacedGestureId != null && !replacedGestureId.equals(gesture.getId())) {
+            BrailleUserPreferences.writeGestureCommand(
+                getContext(), replacedGestureId, null, oneHanded);
+          }
+          BrailleUserPreferences.writeGestureCommand(
+              getContext(), gesture.getId(), commandValue, oneHanded);
+          commandValue = null;
+          replacedGestureId = null;
+          rebuildCommandRows();
+          showSnackBar(R.string.braille_keyboard_snackbar_change, Snackbar.LENGTH_LONG);
+          return;
+        }
+        // The gesture no longer runs the SandFly command it may have had.
+        BrailleUserPreferences.writeGestureCommand(getContext(), gesture.getId(), null, oneHanded);
         writeGestureAction(brailleImeAction, ImmutableList.of(gesture.getId()));
         updatePreferenceSummary(brailleImeAction);
         updateMirroredGesture(gesture);
@@ -312,9 +491,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
       String title =
           getString(
               R.string.custom_gesture_perform,
-              getString(
-                  R.string.custom_gesture_action,
-                  brailleImeAction.getDescriptionRes(getResources())));
+              getString(R.string.custom_gesture_action, targetDescription()));
       String hint = getString(R.string.custom_gesture_cancel);
       SpannableStringBuilder hintText =
           new SpannableStringBuilder().append(title).append("\n\n").append(hint);
@@ -352,7 +529,15 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
       String title = gesture.getDescription(getResources());
       String hint = getString(R.string.custom_gesture_confirm);
       ImmutableList<BrailleImeAction> otherAction = getOtherAction(gesture);
-      if (!otherAction.isEmpty()) {
+      String otherCommand =
+          BrailleImeGestureAction.getCommand(getContext(), gesture, oneHanded);
+      if (otherCommand != null && !otherCommand.equals(commandValue)) {
+        hint =
+            getString(
+                R.string.custom_gesture_conflict,
+                commandLabel(otherCommand),
+                getString(R.string.custom_gesture_cancel));
+      } else if (!otherAction.isEmpty()) {
         hint =
             getString(
                 isEditable(gesture)
@@ -368,9 +553,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
     }
 
     private String getPerformGestureHint() {
-      String performHint =
-          getString(
-              R.string.custom_gesture_perform, brailleImeAction.getDescriptionRes(getResources()));
+      String performHint = getString(R.string.custom_gesture_perform, targetDescription());
       String cancelHint = getString(R.string.custom_gesture_cancel);
       return getString(R.string.custom_gesture_hint_announcement_repeat, performHint, cancelHint);
     }
@@ -388,7 +571,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
       List<BrailleImeAction> brailleImeActionList =
           BrailleImeGestureAction.getAction(getContext(), gesture, oneHanded);
       return brailleImeActionList.stream()
-          .filter(action -> !action.equals(brailleImeAction))
+          .filter(action -> commandValue != null || !action.equals(brailleImeAction))
           .collect(toImmutableList());
     }
 
@@ -399,7 +582,10 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
       keyboardView.tearDown();
       handler.removeCallbacksAndMessages(null);
       showSnackBar(R.string.braille_keyboard_snackbar_cancel, Snackbar.LENGTH_SHORT);
-      customGesturedialog.show();
+      if (commandValue == null) {
+        customGesturedialog.show();
+      }
+      commandValue = null;
       return true;
     }
 
@@ -524,16 +710,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
         new CustomGestureDialog.ButtonClickListener() {
           @Override
           public void onChangeGesture() {
-            if (sandFlyForBrailleIme == null
-                || sandFlyForBrailleIme.getServiceStatus() == ServiceStatus.OFF) {
-              customGestureSandFlyOffDialog.show();
-            } else if (!BrailleUserPreferences.readChangeGestureIntroNeverShow(getContext())) {
-              changeGestureDialog.show();
-            } else if (!Utils.isMultiTouchSupported(getContext())) {
-              customGestureTooFewTouchPointsDialog.show();
-            } else {
-              addInputView();
-            }
+            startRecording();
           }
 
           @Override

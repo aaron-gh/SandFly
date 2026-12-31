@@ -143,8 +143,40 @@ class BrailleImeGestureActionTest {
   fun oneHandedGesturesAreSwipesOfUpToFourFingers() {
     val fourFingers = Swipe(Swipe.Direction.LEFT, /* touchCount= */ 4)
     assertTrue(BrailleImeGestureAction.isValid(fourFingers, /* oneHanded= */ true))
-    assertTrue(!BrailleImeGestureAction.isValid(fourFingers, /* oneHanded= */ false))
+    assertTrue(BrailleImeGestureAction.isValid(fourFingers, /* oneHanded= */ false))
     assertTrue(!BrailleImeGestureAction.isValid(holdDot4SwipeRight, /* oneHanded= */ true))
     assertTrue(BrailleImeGestureAction.isValid(holdDot4SwipeRight, /* oneHanded= */ false))
+  }
+
+  @Test
+  fun commandGivenToSpaceSwipeTakesItFromSpace() {
+    val context = RuntimeEnvironment.getApplication()
+    val swipeRight = Swipe(Swipe.Direction.RIGHT, /* touchCount= */ 1)
+    BrailleImeGestureAction.assignCommand(context, swipeRight, "NEXT", /* oneHanded= */ false)
+    assertEquals("NEXT", BrailleImeGestureAction.getCommand(context, swipeRight, false))
+    assertTrue(BrailleImeGestureAction.getAction(context, swipeRight, false).isEmpty())
+    assertEquals(
+      listOf(swipeRight.id),
+      BrailleImeGestureAction.getCommandGestures(context, "NEXT", false),
+    )
+    assertTrue(
+      !BrailleImeGestureAction.getGesture(context, BrailleImeAction.ADD_SPACE_OR_NEXT_ITEM, false)
+        .contains(swipeRight)
+    )
+  }
+
+  @Test
+  fun commandsOfOneHandedGesturesAreKeptApart() {
+    val context = RuntimeEnvironment.getApplication()
+    val swipeUp = Swipe(Swipe.Direction.UP, /* touchCount= */ 4)
+    BrailleImeGestureAction.assignCommand(context, swipeUp, "BACK", /* oneHanded= */ false)
+    assertEquals("BACK", BrailleImeGestureAction.getCommand(context, swipeUp, false))
+    assertEquals(null, BrailleImeGestureAction.getCommand(context, swipeUp, true))
+  }
+
+  @Test
+  fun gestureIdsReadBack() {
+    assertEquals(holdDot4SwipeRight, BrailleImeGestureAction.gestureFromId(holdDot4SwipeRight.id))
+    assertEquals(null, BrailleImeGestureAction.gestureFromId(UnassignedGesture().id))
   }
 }

@@ -16,6 +16,8 @@
 
 package io.github.aaron_gh.sandfly.braille.interfaces;
 
+import android.app.Activity;
+import java.util.function.Consumer;
 import android.graphics.Region;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
@@ -144,6 +146,25 @@ public interface SandFlyForBrailleIme {
    * stops it while it records.
    */
   void toggleDictation();
+
+  /**
+   * Runs the screen reader command saved as {@code value}, as a gesture given that command would.
+   * Returns whether it ran.
+   */
+  default boolean runCommand(String value) {
+    return false;
+  }
+
+  /**
+   * Asks for a screen reader command in lists shown over {@code activity}, its group first, and
+   * gives the value of the one chosen to {@code then}.
+   */
+  default void chooseCommand(Activity activity, Consumer<String> then) {}
+
+  /** The name of the screen reader command saved as {@code value}, or {@code value}. */
+  default String commandLabel(String value) {
+    return value;
+  }
 
   /**
    * Returns the labels of the autocomplete suggestions that the app shows for the field being

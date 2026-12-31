@@ -144,6 +144,7 @@ class CommandFragment : SandFlyBaseFragment() {
       addSection(section, command)
     }
     addBrailleCells(command)
+    BrailleGestureRows.add(this, preferenceScreen, command) { fill() }
 
     val manager = CommandBindings.keyComboManager(context)
     val model = manager.keyComboModel ?: return

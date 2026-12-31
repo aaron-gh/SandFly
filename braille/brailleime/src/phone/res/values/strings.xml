@@ -322,6 +322,12 @@
   <string name="braille_keyboard_text_selection_and_editing_summary">Select, copy, cut, paste</string>
   <!-- The category name of spell check. [CHAR_LIMIT=50] -->
   <string name="braille_keyboard_spell_check">Proofreading</string>
+  <!-- The category of braille keyboard gestures given SandFly commands, which can be any command. [CHAR_LIMIT=50] -->
+  <string name="braille_keyboard_sandfly_commands">SandFly commands</string>
+  <!-- Adds a SandFly command to a braille keyboard gesture: the command is chosen, then the gesture recorded. [CHAR_LIMIT=50] -->
+  <string name="braille_gesture_add_command">Add command</string>
+  <!-- Gives a braille keyboard gesture another SandFly command. [CHAR_LIMIT=50] -->
+  <string name="braille_gesture_change_command">Change command</string>
   <!-- The summary of spell check. [CHAR_LIMIT=100] -->
   <string name="braille_keyboard_spell_check_summary">Check the spelling and grammar within a text box</string>
   <!-- The description of spell check description. [CHAR_LIMIT=400] -->

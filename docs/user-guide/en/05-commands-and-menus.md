@@ -120,6 +120,7 @@ The command screen has these items and groups:
 - **Quick Tasks**: the gestures that run the command while Quick Tasks are on, with **Add Quick Tasks gesture**. To take one out of Quick Tasks, choose it, then **Remove from Quick Tasks**. See [](#gestures-quick-tasks).
 - **Arrow key navigation**: the arrow keys of arrow key navigation that run the command, with **Add arrow keys** and **Remove arrow keys**. The group is shown only with a keymap that has arrow key navigation. See [](#keyboards).
 - **Braille cells**: the braille cells that run the command in the **Default** braille commands. **Add braille cell** records a cell that you type on the SandFly braille surface. To remove a cell, choose it, then **Remove braille cell**. See [](#braille).
+- **Braille gestures**: the swipes and swipes with held dots that run the command on the braille keyboard and on braille commands. **Add braille gesture** records a gesture that you perform on the SandFly braille surface. To remove a gesture, choose it, then **Remove braille gesture**. See [](#braille-keyboard-gestures).
 - **Keyboard shortcut**: the keyboard shortcut of the command. Choose it and press the new keys. Recording a shortcut works only while SandFly is on.
 
 A gesture or arrow key runs one command. A command can have several gestures. To see every gesture at once, use the **Gestures** screen. See [](#gestures).

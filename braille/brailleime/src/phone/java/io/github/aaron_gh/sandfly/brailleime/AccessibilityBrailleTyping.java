@@ -52,6 +52,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import java.util.function.Supplier;
 
 /**
  * Braille typed on a braille display, put into the focused text field through the screen reader's
@@ -76,6 +77,10 @@ public final class AccessibilityBrailleTyping
   @Nullable private EditBuffer editBuffer;
   @Nullable private String editBufferKey;
   private volatile long lastEditUptime;
+  /** Whether the last edit came from braille typed on the screen, not on a braille display. */
+  private volatile boolean lastEditFromScreen;
+  /** Whether braille typed on the screen is being put in the field now. */
+  private boolean screenInput;
 
   AccessibilityBrailleTyping(
       Context context,
@@ -95,14 +100,49 @@ public final class AccessibilityBrailleTyping
     handler.removeCallbacksAndMessages(null);
   }
 
-  /** Whether a text change at {@code eventTime} comes from typing on the braille display. */
+  /** Whether a text change at {@code eventTime} comes from typing through this. */
   boolean isRecentEdit(long eventTime) {
     long edit = lastEditUptime;
     return edit != 0 && eventTime - edit <= EDIT_EVENT_MS && eventTime >= edit - 50;
   }
 
+  /** Whether the last edit came from braille typed on the screen. */
+  boolean isLastEditFromScreen() {
+    return lastEditFromScreen;
+  }
+
   private void markEdit() {
+    lastEditFromScreen = screenInput;
     lastEditUptime = SystemClock.uptimeMillis();
+  }
+
+  /**
+   * The actor that types and edits through this, for braille typed on the screen. Run its actions
+   * in {@link #fromScreen}.
+   */
+  public BrailleImeActor actor() {
+    return actor;
+  }
+
+  /**
+   * Runs {@code action}, which types or edits with braille typed on the screen: keyboard echo
+   * follows the braille keyboard's setting, and a connected braille display shows the field after.
+   */
+  public <T> T fromScreen(Supplier<T> action) {
+    boolean outer = screenInput;
+    screenInput = true;
+    try {
+      markEdit();
+      return action.get();
+    } finally {
+      screenInput = outer;
+      showOnBrailleDisplay(/* retranslate= */ false);
+    }
+  }
+
+  /** Whether a text field takes input that braille typed on the screen can go into. */
+  public boolean isEditing() {
+    return AccessibilityTextInput.isEditing();
   }
 
   // AccessibilityTextInput.Listener
@@ -306,8 +346,7 @@ public final class AccessibilityBrailleTyping
   }
 
   private ImeConnection imeConnection() {
-    boolean echo =
-        sandFlyForBrailleIme.shouldEchoBrailleCharacters(/* fromBrailleDisplay= */ true);
+    boolean echo = sandFlyForBrailleIme.shouldEchoBrailleCharacters(!screenInput);
     return new ImeConnection(
         AccessibilityTextInput.inputConnection(),
         AccessibilityTextInput.editorInfo(),
