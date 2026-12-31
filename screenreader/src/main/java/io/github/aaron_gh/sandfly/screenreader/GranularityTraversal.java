@@ -108,6 +108,9 @@ public final class GranularityTraversal {
   /** A change made here in copying mode, said unless the app's own event says it first. */
   @Nullable private SelectionAnnouncement pendingSelectionAnnouncement;
 
+  /** Where a copying mode change is said, for tests; null says it through the pipeline. */
+  @Nullable private ChangeSink changeSink;
+
   private final Handler mainHandler = new Handler(Looper.getMainLooper());
   private final Context context;
 
@@ -123,6 +126,16 @@ public final class GranularityTraversal {
   public void setPipelineFeedbackReturner(Pipeline.FeedbackReturner pipeline) {
     processorPhoneticLetters.setPipeline(pipeline);
     pipelineReturner = Optional.of(pipeline);
+  }
+
+  /** Where copying mode changes are said, so a test hears them without a pipeline. */
+  interface ChangeSink {
+    void say(CharSequence selected, CharSequence deselected);
+  }
+
+  /** Sets where copying mode changes are said, for tests. */
+  void setChangeSink(@Nullable ChangeSink changeSink) {
+    this.changeSink = changeSink;
   }
 
   public void setPipelineEventReceiver(Pipeline.EventReceiver pipeline) {
@@ -894,9 +907,9 @@ public final class GranularityTraversal {
 
   /**
    * Keeps what the move selected or deselected to be said here unless the app says it first. The app
-   * answers a move in a field with a selection event of its own, and it is the app's to say when it
-   * does; where it does not, as a field does not for a selection grown towards the start, the change
-   * would otherwise be silent.
+   * answers a move in a field with a selection event of its own. It says the selection where the
+   * selection grew forward, and says nothing for one grown towards the start, so only the forward
+   * move is left to the app's event.
    */
   private void armSelectionAnnouncement(
       AccessibilityNodeInfoCompat node, CharSequence text, int start, int end, boolean forward) {
@@ -907,7 +920,7 @@ public final class GranularityTraversal {
     }
     cancelSelectionAnnouncement(node);
     final SelectionAnnouncement announcement =
-        new SelectionAnnouncement(node, change.selected, change.deselected);
+        new SelectionAnnouncement(node, change.selected, change.deselected, forward);
     pendingSelectionAnnouncement = announcement;
     mainHandler.postDelayed(
         () -> {
@@ -967,7 +980,7 @@ public final class GranularityTraversal {
     }
     cancelSelectionAnnouncement(node);
     final SelectionAnnouncement announcement =
-        new SelectionAnnouncement(node, selected, deselected);
+        new SelectionAnnouncement(node, selected, deselected, /* appSaysIt= */ true);
     pendingSelectionAnnouncement = announcement;
     mainHandler.postDelayed(
         () -> {
@@ -979,10 +992,15 @@ public final class GranularityTraversal {
         SELECTION_ANNOUNCEMENT_DELAY_MS);
   }
 
-  /** Told that the app said the selection of {@code node} itself, so it is not said here. */
+  /**
+   * Told that the app said the selection of {@code node} itself, so it is not said here. A field
+   * answers a move it is asked for with a selection event of its own either way. It says a
+   * selection that grew forward in that event, and says nothing for one grown towards the start,
+   * so an event for the latter must not take away what is kept here.
+   */
   void cancelSelectionAnnouncement(AccessibilityNodeInfoCompat node) {
     SelectionAnnouncement pending = pendingSelectionAnnouncement;
-    if (pending != null && pending.node.equals(node)) {
+    if (pending != null && pending.node.equals(node) && pending.appSaysIt) {
       pendingSelectionAnnouncement = null;
     }
   }
@@ -993,16 +1011,28 @@ public final class GranularityTraversal {
     final CharSequence selected;
     final CharSequence deselected;
 
+    /** Whether the app's own event for this change says it, so that it is left to the app. */
+    final boolean appSaysIt;
+
     SelectionAnnouncement(
-        AccessibilityNodeInfoCompat node, CharSequence selected, CharSequence deselected) {
+        AccessibilityNodeInfoCompat node,
+        CharSequence selected,
+        CharSequence deselected,
+        boolean appSaysIt) {
       this.node = node;
       this.selected = selected;
       this.deselected = deselected;
+      this.appSaysIt = appSaysIt;
     }
   }
 
   /** Says what copying mode selected and deselected, for a change not made by moving a cursor. */
   void announceCopyChange(CharSequence selected, CharSequence deselected) {
+    ChangeSink sink = changeSink;
+    if (sink != null) {
+      sink.say(selected, deselected);
+      return;
+    }
     if (pipelineReceiver.isPresent()) {
       pipelineReceiver
           .get()
