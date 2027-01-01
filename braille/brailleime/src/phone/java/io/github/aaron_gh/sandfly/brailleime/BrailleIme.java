@@ -296,6 +296,8 @@ public class BrailleIme extends InputMethodService {
   @Nullable private String finishedInputPackage;
   private int finishedInputFieldId = View.NO_ID;
   private long lastConfigurationChangeUptimeMs = -CONFIGURATION_CHANGE_FINISH_INPUT_MS;
+  // The last hide by the user, so that a request to show again right after it is refused.
+  private final ShowAfterHide showAfterHide = new ShowAfterHide();
   /** How often the keyboard checks whether to come back after the system took it down. */
   private static final long RESTORE_AFTER_SYSTEM_CHECK_MS = 300;
 
@@ -555,6 +557,13 @@ public class BrailleIme extends InputMethodService {
         return false;
       }
     }
+    @Nullable EditorInfo editorInfo = getCurrentInputEditorInfo();
+    if (editorInfo != null
+        && showAfterHide.refuses(
+            SystemClock.uptimeMillis(), editorInfo.packageName, editorInfo.fieldId)) {
+      BrailleImeLog.i(TAG, "Not shown again right after it was hidden in the same field");
+      return false;
+    }
 
     return super.onShowInputRequested(flags, configChange);
   }
@@ -571,6 +580,7 @@ public class BrailleIme extends InputMethodService {
     if (pm.isInteractive()) {
       boolean shown = showKeyboardView();
       if (shown) {
+        showAfterHide.clear();
         returnToPreviousKeyboardOnFinishInput = true;
         useSubtypeOfTable();
         typingInField = true;
@@ -1102,12 +1112,22 @@ public class BrailleIme extends InputMethodService {
     requestHideSelf(0);
   }
 
+  /** Notes that the user hid the keyboard in the current field. */
+  private void noteHiddenByUser() {
+    @Nullable EditorInfo editorInfo = getCurrentInputEditorInfo();
+    if (editorInfo != null) {
+      showAfterHide.onHidden(
+          SystemClock.uptimeMillis(), editorInfo.packageName, editorInfo.fieldId);
+    }
+  }
+
   /**
    * Hides the braille keyboard after Submit text, so that accessibility focus can go to the next
    * field. The keyboard stays the current one.
    */
   private void hideAfterSubmit() {
     returnToPreviousKeyboardOnFinishInput = false;
+    noteHiddenByUser();
     hideSelf();
     escapeReminder.increaseExitKeyboardCounter();
   }
@@ -1700,6 +1720,7 @@ public class BrailleIme extends InputMethodService {
 
         @Override
         public void hideBrailleKeyboard() {
+          noteHiddenByUser();
           hideSelf();
           escapeReminder.increaseExitKeyboardCounter();
           returnToPreviousKeyboardOnFinishInput = false;
