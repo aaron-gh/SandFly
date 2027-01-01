@@ -4305,6 +4305,18 @@ public class SandFlyService extends AccessibilityServiceCompat
               }
               return Unit.INSTANCE;
             });
+    // The proximity sensor turns the display off during a call while the device stays interactive,
+    // so no screen off follows. A touch in progress is cancelled then, also with no
+    // TYPE_TOUCH_INTERACTION_END, and the volume keys would go on changing the speech volume in
+    // place of the call volume until the next touch.
+    displayMonitor.addDisplayStateChangedListener(
+        displayOn -> {
+          if (displayOn || !isTouchInteracting) {
+            return;
+          }
+          forgetTouchInteraction("display off");
+          resetTouchExplorer("display off during a touch");
+        });
     ringerModeAndScreenMonitor.addScreenChangedListener(
         (isInteractive, eventId) -> {
           if (!isInteractive) {
