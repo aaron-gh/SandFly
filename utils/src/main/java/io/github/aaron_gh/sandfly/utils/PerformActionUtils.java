@@ -53,6 +53,12 @@ public class PerformActionUtils {
     return lastActionOutsideKeyboard;
   }
 
+  /** Sets when SandFly last acted outside the keyboard, in uptime milliseconds, for tests. */
+  @VisibleForTesting
+  public static void setLastActionOutsideKeyboard(long uptimeMs) {
+    lastActionOutsideKeyboard = uptimeMs;
+  }
+
   /** How long after a move by character an app's cursor move counts as that move. */
   private static final long CHARACTER_MOVE_MS = 1000;
 

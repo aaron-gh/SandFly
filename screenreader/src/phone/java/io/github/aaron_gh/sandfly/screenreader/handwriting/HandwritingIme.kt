@@ -50,7 +50,7 @@ import kotlin.math.hypot
  * touch exploration. Gestures with two to four fingers run the actions set for them in Typing >
  * Handwriting keyboard gestures: by default, they type a space, delete, start a new line, choose
  * another reading of the last writing, read the text, and close or switch the keyboard. Other
- * actions move the cursor, select, cut, copy and paste.
+ * actions move the cursor, select, cut, copy and paste, and a gesture can run a SandFly command.
  */
 open class HandwritingIme : InputMethodService() {
   private val handler = Handler(Looper.getMainLooper())
@@ -73,8 +73,8 @@ open class HandwritingIme : InputMethodService() {
   /** Where the selection starts, from the app's selection updates, or -1. */
   private var selectionStart = -1
 
-  /** The action of each gesture, read as the keyboard opens. */
-  private var actions: Map<HandwritingGesture, HandwritingAction> = HandwritingGestures.DEFAULTS
+  /** What each gesture runs, read as the keyboard opens. */
+  private var bindings: Map<HandwritingGesture, HandwritingBinding> = HandwritingGestures.defaults()
 
   /** Taps of [tapFingers] fingers that wait for another tap, as a double or triple tap has an action. */
   private var tapFingers = 0
@@ -150,7 +150,7 @@ open class HandwritingIme : InputMethodService() {
     word.setLength(0)
     cursor = if (info.initialSelStart == info.initialSelEnd) info.initialSelEnd else -1
     selectionStart = minOf(info.initialSelStart, info.initialSelEnd)
-    actions = HandwritingGestures.read(prefs)
+    bindings = HandwritingGestures.read(prefs)
     editor.stopSelecting()
     clearTaps()
     val metrics = resources.displayMetrics
@@ -300,7 +300,7 @@ open class HandwritingIme : InputMethodService() {
         dy > 0 -> HandwritingGesture.Direction.DOWN
         else -> HandwritingGesture.Direction.UP
       }
-    HandwritingGesture.swipe(fingers, direction)?.let { run(actions[it] ?: HandwritingAction.NONE) }
+    HandwritingGesture.swipe(fingers, direction)?.let { run(bindings[it]) }
   }
 
   /**
@@ -312,7 +312,7 @@ open class HandwritingIme : InputMethodService() {
     handler.removeCallbacks(runTaps)
     tapFingers = fingers
     tapCount++
-    if (tapCount >= HandwritingGesture.MAX_TAPS || !HandwritingGestures.hasMoreTaps(actions, fingers, tapCount)) {
+    if (tapCount >= HandwritingGesture.MAX_TAPS || !HandwritingGestures.hasMoreTaps(bindings, fingers, tapCount)) {
       runTaps()
     } else {
       handler.postDelayed(runTaps, ViewConfiguration.getDoubleTapTimeout().toLong())
@@ -325,12 +325,32 @@ open class HandwritingIme : InputMethodService() {
     val count = tapCount
     tapCount = 0
     if (count == 0) return
-    HandwritingGesture.tap(tapFingers, count)?.let { run(actions[it] ?: HandwritingAction.NONE) }
+    HandwritingGesture.tap(tapFingers, count)?.let { run(bindings[it]) }
   }
 
   private fun clearTaps() {
     handler.removeCallbacks(runTaps)
     tapCount = 0
+  }
+
+  private fun run(binding: HandwritingBinding?) {
+    when (binding) {
+      null -> {}
+      is HandwritingBinding.Action -> run(binding.action)
+      is HandwritingBinding.Command -> runCommand(binding.value)
+    }
+  }
+
+  /**
+   * Runs the SandFly command saved as [value], as a gesture given it does, if it opens no window:
+   * the keyboard covers the screen. Reading control moves act on the field, which has SandFly focus
+   * or input focus, as with other keyboards.
+   */
+  private fun runCommand(value: String) {
+    // The command can move the cursor away from the last writing and the word typed.
+    lastWriting = null
+    word.setLength(0)
+    SandFlyService.getInstance()?.runHandwritingCommand(value)
   }
 
   private fun run(action: HandwritingAction) {
