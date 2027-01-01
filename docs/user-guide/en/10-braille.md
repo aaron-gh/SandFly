@@ -99,11 +99,13 @@ When you swipe to another control before the braille keyboard opens, SandFly mov
 4. For **Change gesture**, the braille keyboard opens. Perform the new gesture, then perform it again to confirm. To cancel, swipe down with two fingers.
 5. A dialog offers the mirrored gesture for the action too. Choose **Use mirrored gesture** or **Skip**.
 
+A swipe from a dot, such as **Swipe right from dot 4**, is a one-finger swipe that starts where a tap types that dot. To give one to an action, choose the action, then **Swipe from a dot**, then the direction, such as **Swipe right**, and the dot, such as **Swipe right from dot 4**. If the gesture runs another action or command, SandFly asks whether to replace it. Swipes from a dot have no action until you give them one. A swipe from a dot that has an action runs it instead of the swipe alone; the swipe alone keeps its action from the other dots. This also applies to the one-handed gestures and in braille commands.
+
 If the gesture runs another action, SandFly announces the action; perform the gesture again to replace it. **Reset all gestures** gives every action its default gesture back, and takes the SandFly commands off the gestures.
 
-Any swipe of one to four fingers, or swipe of one to three fingers while holding dots of the other hand, can also run any SandFly command, on the braille keyboard and on braille commands. Give a command a gesture in either place:
+Any swipe of one to four fingers, swipe from a dot, or swipe of one to three fingers while holding dots of the other hand, can also run any SandFly command, on the braille keyboard and on braille commands. Give a command a gesture in either place:
 
-- **Braille** > **Braille keyboard** > **Gestures** > **SandFly commands**: choose **Add command**, choose the command, then perform the gesture twice. Choose a command in the list to change its gesture or command, or to remove it.
+- **Braille** > **Braille keyboard** > **Gestures** > **SandFly commands**: choose **Add command**, choose the command, then perform the gesture twice. Choose a command in the list to change its gesture, give it a swipe from a dot, change its command, or remove it.
 - **Commands** > a command > **Braille gestures**: choose **Add braille gesture** and perform the gesture on braille commands, which open for it. See [](#commands).
 
 A gesture given a command no longer runs the braille keyboard action it had. With a slate layout or **Build cells one dot at a time** on, the one-handed gestures have commands of their own.

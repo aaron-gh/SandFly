@@ -63,6 +63,7 @@ import io.github.aaron_gh.sandfly.braille.common.BrailleImeAction;
 import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.brailleime.input.DotHoldSwipe;
+import io.github.aaron_gh.sandfly.brailleime.input.DotStartSwipe;
 import io.github.aaron_gh.sandfly.brailleime.input.Gesture;
 import io.github.aaron_gh.sandfly.brailleime.input.Swipe;
 import io.github.aaron_gh.sandfly.brailleime.input.Swipe.Direction;
@@ -367,13 +368,27 @@ public final class BrailleImeGestureAction {
     return BrailleUserPreferences.readGestureCommandMap(context, oneHanded).get(gesture.getId());
   }
 
+  /**
+   * Whether {@code gesture} runs a SandFly command or a braille keyboard action, among the
+   * one-handed gestures with oneHanded.
+   */
+  public static boolean hasAction(Context context, Gesture gesture, boolean oneHanded) {
+    if (getCommand(context, gesture, oneHanded) != null) {
+      return true;
+    }
+    return getAction(context, gesture, oneHanded).stream()
+        .anyMatch(action -> action == action.getRootAction());
+  }
+
   /** The SandFly command of {@code gesture} among the gestures in use, or null. */
   @Nullable
   public static String getCommand(Context context, Gesture gesture) {
     return getCommand(context, gesture, BrailleUserPreferences.readOneHandedGestures(context));
   }
 
-  /** The gesture saved as {@code id}, a swipe or a swipe with held dots, or null. */
+  /**
+   * The gesture saved as {@code id}, a swipe, a swipe with held dots or a swipe from a dot, or null.
+   */
   @Nullable
   public static Gesture gestureFromId(String id) {
     Gesture gesture = getGestureById(id);
@@ -421,9 +436,12 @@ public final class BrailleImeGestureAction {
 
   /**
    * Returns true if the gesture is valid; among the one-handed gestures, only swipes of up to four
-   * fingers are.
+   * fingers and swipes from a dot are.
    */
   public static boolean isValid(Gesture gesture, boolean oneHanded) {
+    if (gesture instanceof DotStartSwipe) {
+      return true;
+    }
     if (oneHanded) {
       return gesture instanceof Swipe swipe
           && swipe.getTouchCount() <= MAX_ONE_HANDED_SWIPE_TOUCH_POINT;
@@ -518,9 +536,10 @@ public final class BrailleImeGestureAction {
   }
 
   /**
-   * Returns the gesture with the stored id. An id that isn't a swipe is tried as a hold-and-swipe,
-   * so a failed parse is expected and not logged; only an id that is neither, nor unassigned, is.
-   * The map is built at each swipe, so logging each failed parse filled the log.
+   * Returns the gesture with the stored id. An id that isn't a swipe is tried as a hold-and-swipe
+   * and a swipe from a dot, so a failed parse is expected and not logged; only an id that is none
+   * of these, nor unassigned, is. The map is built at each swipe, so logging each failed parse
+   * filled the log.
    */
   @Nullable
   private static Gesture getGestureById(String id) {
@@ -533,6 +552,11 @@ public final class BrailleImeGestureAction {
       return new DotHoldSwipe(id);
     } catch (IllegalArgumentException e) {
       // Not a hold-and-swipe.
+    }
+    try {
+      return new DotStartSwipe(id);
+    } catch (IllegalArgumentException e) {
+      // Not a swipe from a dot.
     }
     Gesture gesture = new UnassignedGesture();
     if (!gesture.getId().equals(id)) {

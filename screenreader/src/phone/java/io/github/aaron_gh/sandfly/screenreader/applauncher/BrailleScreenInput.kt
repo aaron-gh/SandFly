@@ -52,6 +52,7 @@ import io.github.aaron_gh.sandfly.brailleime.OrientationMonitor
 import io.github.aaron_gh.sandfly.brailleime.Utils
 import io.github.aaron_gh.sandfly.brailleime.input.BrailleInputView
 import io.github.aaron_gh.sandfly.brailleime.input.DotHoldSwipe
+import io.github.aaron_gh.sandfly.brailleime.input.DotStartSwipe
 import io.github.aaron_gh.sandfly.brailleime.input.DotsOrientation
 import io.github.aaron_gh.sandfly.brailleime.input.Gesture
 import io.github.aaron_gh.sandfly.brailleime.input.Swipe
@@ -844,21 +845,42 @@ class BrailleScreenInput(
         return true
       }
 
-      override fun onDotHoldAndDotSwipe(dotHoldSwipe: DotHoldSwipe): Boolean {
-        if (mode == Mode.RECORD_GESTURE) return recordGesture(dotHoldSwipe)
-        if ((typesText() || mode == Mode.TYPING) && isNextTableGesture(dotHoldSwipe)) {
+      override fun onDotHoldAndDotSwipe(dotHoldSwipe: DotHoldSwipe): Boolean =
+        onDotGesture(dotHoldSwipe)
+
+      /**
+       * Only in braille commands and typing, where swipes follow the braille keyboard gestures, and
+       * only when the swipe from the dot does something there; elsewhere it is a plain swipe.
+       */
+      override fun hasDotStartSwipeAction(dotStartSwipe: DotStartSwipe): Boolean =
+        when (mode) {
+          Mode.TYPING -> typingController?.hasAction(dotStartSwipe) == true
+          Mode.COMMANDS ->
+            BrailleImeGestureAction.getCommand(service, dotStartSwipe) != null ||
+              isNextModeGesture(dotStartSwipe) ||
+              keyboardActionCommand(dotStartSwipe) != null
+          else -> false
+        }
+
+      override fun onDotStartSwipe(dotStartSwipe: DotStartSwipe): Boolean =
+        onDotGesture(dotStartSwipe)
+
+      /** Runs a swipe with held dots, or a swipe from a dot, in [mode]. */
+      private fun onDotGesture(gesture: Gesture): Boolean {
+        if (mode == Mode.RECORD_GESTURE) return recordGesture(gesture)
+        if ((typesText() || mode == Mode.TYPING) && isNextTableGesture(gesture)) {
           nextTable()
           return true
         }
-        if (mode != Mode.FIND && mode != Mode.COMMAND_LINE && runAssignedCommand(dotHoldSwipe)) {
+        if (mode != Mode.FIND && mode != Mode.COMMAND_LINE && runAssignedCommand(gesture)) {
           return true
         }
-        if (mode == Mode.TYPING && !isNextModeGesture(dotHoldSwipe)) {
-          return typeGesture(dotHoldSwipe)
+        if (mode == Mode.TYPING && !isNextModeGesture(gesture)) {
+          return typeGesture(gesture)
         }
         // Find goes back to braille commands, as Next braille mode goes on from them.
-        if (mode == Mode.RECORD || !isNextModeGesture(dotHoldSwipe)) {
-          return mode == Mode.COMMANDS && runKeyboardActionAsCommand(dotHoldSwipe)
+        if (mode == Mode.RECORD || !isNextModeGesture(gesture)) {
+          return mode == Mode.COMMANDS && runKeyboardActionAsCommand(gesture)
         }
         nextMode()
         return true
@@ -1144,6 +1166,7 @@ class BrailleScreenInput(
     return typing.fromScreen {
       when (gesture) {
         is DotHoldSwipe -> controller.performDotHoldAndSwipeAction(gesture)
+        is DotStartSwipe -> controller.performDotStartSwipeAction(gesture)
         is Swipe -> controller.performSwipeAction(gesture)
         else -> false
       }
@@ -1157,23 +1180,27 @@ class BrailleScreenInput(
    * the SandFly menu. Returns whether there was one.
    */
   private fun runKeyboardActionAsCommand(gesture: Gesture): Boolean {
-    val action =
-      BrailleImeGestureAction.getAction(service, gesture).firstOrNull { it == it.rootAction }
-        ?: return false
-    val value =
-      when (action) {
-        BrailleImeAction.ADD_SPACE_OR_NEXT_ITEM -> R.string.shortcut_value_next
-        BrailleImeAction.DELETE_CHARACTER_OR_PREVIOUS_ITEM -> R.string.shortcut_value_previous
-        BrailleImeAction.MOVE_CURSOR_FORWARD -> R.string.shortcut_value_selected_setting_next_action
-        BrailleImeAction.MOVE_CURSOR_BACKWARD ->
-          R.string.shortcut_value_selected_setting_previous_action
-        BrailleImeAction.NEXT_GRANULARITY -> R.string.shortcut_value_select_next_setting
-        BrailleImeAction.PREVIOUS_GRANULARITY -> R.string.shortcut_value_select_previous_setting
-        BrailleImeAction.HELP_AND_OTHER_ACTIONS -> R.string.shortcut_value_sandfly_breakout
-        else -> return false
-      }
+    val value = keyboardActionCommand(gesture) ?: return false
     runCommandValue(service.getString(value))
     return true
+  }
+
+  /** The command value resource that [runKeyboardActionAsCommand] runs for [gesture], or null. */
+  private fun keyboardActionCommand(gesture: Gesture): Int? {
+    val action =
+      BrailleImeGestureAction.getAction(service, gesture).firstOrNull { it == it.rootAction }
+        ?: return null
+    return when (action) {
+      BrailleImeAction.ADD_SPACE_OR_NEXT_ITEM -> R.string.shortcut_value_next
+      BrailleImeAction.DELETE_CHARACTER_OR_PREVIOUS_ITEM -> R.string.shortcut_value_previous
+      BrailleImeAction.MOVE_CURSOR_FORWARD -> R.string.shortcut_value_selected_setting_next_action
+      BrailleImeAction.MOVE_CURSOR_BACKWARD ->
+        R.string.shortcut_value_selected_setting_previous_action
+      BrailleImeAction.NEXT_GRANULARITY -> R.string.shortcut_value_select_next_setting
+      BrailleImeAction.PREVIOUS_GRANULARITY -> R.string.shortcut_value_select_previous_setting
+      BrailleImeAction.HELP_AND_OTHER_ACTIONS -> R.string.shortcut_value_sandfly_breakout
+      else -> null
+    }
   }
 
   /** Runs the command saved as [value], then watches for a window it shows over the surface. */

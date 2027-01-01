@@ -104,6 +104,7 @@ import io.github.aaron_gh.sandfly.brailleime.input.BrailleInputView;
 import io.github.aaron_gh.sandfly.brailleime.input.BrailleInputView.CalibrationTriggeredType;
 import io.github.aaron_gh.sandfly.brailleime.input.BrailleInputView.FingersPattern;
 import io.github.aaron_gh.sandfly.brailleime.input.DotHoldSwipe;
+import io.github.aaron_gh.sandfly.brailleime.input.DotStartSwipe;
 import io.github.aaron_gh.sandfly.brailleime.input.DotsOrientation;
 import io.github.aaron_gh.sandfly.brailleime.input.PortPosition;
 import io.github.aaron_gh.sandfly.brailleime.input.Swipe;
@@ -2245,6 +2246,25 @@ public class BrailleIme extends InputMethodService {
           }
           if (brailleImeGestureController.performDotHoldAndSwipeAction(dotHoldSwipe)) {
             showOnBrailleDisplay();
+            return true;
+          }
+          return false;
+        }
+
+        @Override
+        public boolean hasDotStartSwipeAction(DotStartSwipe dotStartSwipe) {
+          // Emoji search keeps its own swipes.
+          return !emojiSearch.isActive() && brailleImeGestureController.hasAction(dotStartSwipe);
+        }
+
+        @Override
+        public boolean onDotStartSwipe(DotStartSwipe dotStartSwipe) {
+          RecentUserInput.mark();
+          if (brailleImeGestureController.performDotStartSwipeAction(dotStartSwipe)) {
+            showOnBrailleDisplay();
+            if (!brailleDisplayConnectedAndNotSuspended) {
+              escapeReminder.restartTimer();
+            }
             return true;
           }
           return false;

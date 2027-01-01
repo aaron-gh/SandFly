@@ -59,6 +59,7 @@ class MultitouchResult {
   @Type int type;
   @Nullable Swipe swipe;
   @Nullable List<PointF> heldPoints;
+  /** The points where the fingers lifted, or for a swipe, where they went down. */
   @Nullable List<PointF> releasedPoints;
 
   /**

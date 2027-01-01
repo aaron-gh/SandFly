@@ -91,6 +91,24 @@ public class BrailleInputView extends View
     boolean onDotHoldAndDotSwipe(DotHoldSwipe dotHoldSwipe);
 
     /**
+     * Whether {@code dotStartSwipe} has an action, so that a one-finger swipe that starts on its
+     * dot goes to {@link #onDotStartSwipe} rather than {@link #onSwipeProduced}. Without one, the
+     * swipe is a plain swipe.
+     */
+    default boolean hasDotStartSwipeAction(DotStartSwipe dotStartSwipe) {
+      return false;
+    }
+
+    /**
+     * Signals a one-finger swipe that started on a dot, whose gesture has an action. Returns true if
+     * the action is consumed.
+     */
+    @CanIgnoreReturnValue
+    default boolean onDotStartSwipe(DotStartSwipe dotStartSwipe) {
+      return false;
+    }
+
+    /**
      * Allows the client to state which potential hold events it cares about. If the client returns
      * true, the BrailleInputView will invoke onHoldProduced, and then it (along with the input
      * chain with which it interfaces) will halt subsequent callbacks until the user releases (lifts
@@ -862,6 +880,10 @@ public class BrailleInputView extends View
         captionText.animator.start();
       }
     } else if (result.type == MultitouchResult.TYPE_SWIPE) {
+      if (DotStartSwipe.choose(result.swipe, result.swipeStartDot, callback::hasDotStartSwipeAction)
+          instanceof DotStartSwipe dotStartSwipe) {
+        return callback.onDotStartSwipe(dotStartSwipe);
+      }
       boolean processed = callback.onSwipeProduced(result.swipe);
       if (Utils.isDebugBuild()) {
         if (result.swipe.getTouchCount() == 5) {
