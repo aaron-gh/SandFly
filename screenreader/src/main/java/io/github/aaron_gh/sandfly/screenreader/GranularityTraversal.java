@@ -1075,7 +1075,8 @@ public final class GranularityTraversal {
         CopySelection.Change change = copySelection.move(node, text, start, end, forward);
         if (change != null
             && !(TextUtils.isEmpty(change.selected) && TextUtils.isEmpty(change.deselected))) {
-          if (selectionSet && saysSelectionMove(text, previousStart, previousEnd, start, forward)) {
+          if (selectionSet
+              && saysSelectionMove(text, previousStart, previousEnd, start, end, forward)) {
             // The app says this selection in an event of its own, so it is left to the app. What
             // the app says nothing for is said here at once.
             announceAfterDelay(node, change.selected, change.deselected, /* appSaysIt= */ true);
@@ -1248,17 +1249,22 @@ public final class GranularityTraversal {
         node,
         change[0],
         change[1],
-        saysSelectionMove(text, previousStart, previousEnd, start, forward));
+        saysSelectionMove(text, previousStart, previousEnd, start, end, forward));
   }
 
   /**
    * Whether the app's own selection event says a move that leaves the selection from {@code start}
-   * to the other end of it: the field says a selection whose start stays put and whose end moves,
-   * growing or giving up text alike, and says nothing for one that moves its start. A text the app
-   * moves through says the same, so a move it does not say is said here.
+   * to {@code end}: the field says a selection whose start stays put and whose end moves, growing
+   * or giving up text alike, and says nothing for one that moves its start. It also says a
+   * selection that is given up altogether, as a cleared selection. A text the app moves through
+   * says the same, so a move it does not say is said here.
    */
   private static boolean saysSelectionMove(
-      CharSequence text, int previousStart, int previousEnd, int start, boolean forward) {
+      CharSequence text, int previousStart, int previousEnd, int start, int end, boolean forward) {
+    if (start == end) {
+      // A selection collapsed onto its anchor is read as a cleared selection, which is said.
+      return true;
+    }
     if (!hasSelection(text, previousStart, previousEnd)) {
       // The move its event reads is the one that grows a selection, which is a move forward.
       return forward;
