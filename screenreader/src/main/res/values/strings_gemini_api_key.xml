@@ -151,5 +151,8 @@
         <item quantity="other">Pasted <xliff:g id="count" example="3">%1$d</xliff:g> keys</item>
     </plurals>
     <!-- Shown after pasting API keys from the clipboard when some lines were skipped because they were too long or past the limit. [CHAR LIMIT=NONE] -->
-    <string name="gemini_api_key_pasted_skipped">Pasted <xliff:g id="count" example="50">%1$d</xliff:g> keys; others were left out</string>
+    <plurals name="gemini_api_key_pasted_skipped">
+        <item quantity="one">Pasted <xliff:g id="count" example="1">%1$d</xliff:g> key; others were left out</item>
+        <item quantity="other">Pasted <xliff:g id="count" example="50">%1$d</xliff:g> keys; others were left out</item>
+    </plurals>
 </resources>

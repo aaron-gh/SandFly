@@ -107,7 +107,11 @@ internal class ApiKeyBoxes private constructor(
     val message =
       when {
         leftOut > 0 || clipped ->
-          context.getString(R.string.gemini_api_key_pasted_skipped, toAdd.size)
+          context.resources.getQuantityString(
+            R.plurals.gemini_api_key_pasted_skipped,
+            toAdd.size,
+            toAdd.size,
+          )
         else ->
           context.resources.getQuantityString(R.plurals.gemini_api_key_pasted, toAdd.size, toAdd.size)
       }

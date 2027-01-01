@@ -168,6 +168,22 @@ class ApiKeyBoxesTest {
   }
 
   @Test
+  fun pasteStopsAtTheClipboardLimit() {
+    val context = RuntimeEnvironment.getApplication()
+    val text = "AIzaFirstKey1\n" + " ".repeat(ApiKeyBoxes.MAX_PASTE_CHARS) + "\nAIzaSecondKey2"
+
+    val editor = ApiKeyBoxes.create(context, emptyList())
+    val added = editor.pasteText(text)
+
+    assertEquals(1, added)
+    assertEquals(listOf("AIzaFirstKey1"), editor.keys())
+    assertEquals(
+      context.resources.getQuantityString(R.plurals.gemini_api_key_pasted_skipped, 1, 1),
+      ShadowToast.getTextOfLatestToast(),
+    )
+  }
+
+  @Test
   fun pasteClipsLongClipboardText() {
     val context = RuntimeEnvironment.getApplication()
     val padding = "a".repeat(ApiKeyBoxes.MAX_KEY_LENGTH)
@@ -179,7 +195,7 @@ class ApiKeyBoxesTest {
 
     assertEquals(0, added)
     assertEquals(
-      context.getString(R.string.gemini_api_key_pasted_skipped, 0),
+      context.resources.getQuantityString(R.plurals.gemini_api_key_pasted_skipped, 0, 0),
       ShadowToast.getTextOfLatestToast(),
     )
   }
