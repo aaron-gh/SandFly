@@ -202,6 +202,7 @@ import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommands;
 import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingAppLauncher;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.KeyboardAppSearch;
 import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingCommand;
+import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingKeyboardHost;
 import io.github.aaron_gh.sandfly.screenreader.nvdaremote.GestureKeys;
 import io.github.aaron_gh.sandfly.screenreader.nvdaremote.NvdaRemote;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.ProHooks;
@@ -533,10 +534,30 @@ public class GestureController {
     runAction(service.getString(R.string.shortcut_value_dictate), EVENT_ID_UNTRACKED);
   }
 
-  /** Whether the on-screen braille keyboard, braille input or a handwriting overlay is shown. */
+  /**
+   * Runs the command saved as {@code value} for a gesture of the handwriting keyboard, as a gesture
+   * given it does, if it opens no window: the keyboard covers the screen. Otherwise plays the
+   * failure sound. Returns whether it ran.
+   */
+  public boolean runHandwritingCommand(String value) {
+    String action = RemovedCommands.current(value);
+    if (!runsOverInputOverlay(action)) {
+      LogUtils.d(LOG_TAG, "Not run over the handwriting keyboard: [%s]", action);
+      pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.complete));
+      return false;
+    }
+    performAction(action, EVENT_ID_UNTRACKED);
+    return true;
+  }
+
+  /**
+   * Whether the on-screen braille keyboard, braille input, the handwriting keyboard or a
+   * handwriting overlay is shown.
+   */
   private boolean isInputOverlayShown() {
     return service.isOnScreenBrailleKeyboardShown()
         || brailleScreenInput.isShowing()
+        || HandwritingKeyboardHost.isTyping()
         || handwritingCommand.isShowing()
         || handwritingAppLauncher.isShowing();
   }
@@ -574,6 +595,7 @@ public class GestureController {
   private boolean runsOverBrailleKeyboard(String action) {
     return service.isOnScreenBrailleKeyboardShown()
         && !brailleScreenInput.isShowing()
+        && !HandwritingKeyboardHost.isTyping()
         && !handwritingCommand.isShowing()
         && !handwritingAppLauncher.isShowing()
         && ScriptCommands.isCommand(action)

@@ -539,11 +539,13 @@ public class TextEventFilter {
   /**
    * Whether a change at this time comes from SandFly's handwriting keyboard, which says what it
    * types, deletes and replaces and where it moves the cursor. Physical keyboard typing is still
-   * spoken.
+   * spoken, and so is a cursor moved or text changed by SandFly's own action on the field, such as
+   * a move by the reading control that a gesture of the handwriting keyboard runs.
    */
   private boolean isEditSpokenBySandFlyKeyboard(long textEventTime) {
     return echoSuppressor != null
         && getTypingInput(textEventTime) != TypingInput.PHYSICAL_KEYBOARD
+        && textEventTime - PerformActionUtils.lastActionOutsideKeyboard() > SANDFLY_ACTION_MS
         && echoSuppressor.test(textEventTime);
   }
 

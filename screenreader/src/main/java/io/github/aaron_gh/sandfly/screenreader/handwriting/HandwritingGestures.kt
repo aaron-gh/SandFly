@@ -60,7 +60,10 @@ enum class HandwritingGesture(
     RIGHT,
   }
 
-  /** The setting of the action of this gesture, in Typing > Handwriting keyboard gestures. */
+  /**
+   * The setting of what this gesture runs, in Typing > Handwriting keyboard gestures: an action of
+   * the keyboard or a SandFly command.
+   */
   val key: String
     get() = KEY_PREFIX + name.lowercase(Locale.ROOT)
 
@@ -117,7 +120,45 @@ enum class HandwritingAction(val value: String, @StringRes val title: Int) {
   }
 }
 
-/** The action of each gesture of the handwriting keyboard: the user's choice, or the default. */
+/**
+ * What a gesture of the handwriting keyboard runs: an [Action] of the keyboard, or a SandFly
+ * [Command], such as moving by the reading control. [stored] is kept in the settings.
+ */
+sealed class HandwritingBinding {
+  abstract val stored: String
+
+  /** Whether the gesture does nothing. */
+  val isNone: Boolean
+    get() = (this as? Action)?.action == HandwritingAction.NONE
+
+  data class Action(val action: HandwritingAction) : HandwritingBinding() {
+    override val stored: String
+      get() = action.value
+  }
+
+  /** The SandFly command saved as [value]. */
+  data class Command(val value: String) : HandwritingBinding() {
+    override val stored: String
+      get() = COMMAND_PREFIX + value
+  }
+
+  companion object {
+    /** Starts the stored value of a SandFly command, which no action value starts with. */
+    const val COMMAND_PREFIX = "command:"
+
+    /** The binding stored as [value], or null for none or a value that is neither. */
+    @JvmStatic
+    fun fromStored(value: String?): HandwritingBinding? =
+      when {
+        value == null -> null
+        value.startsWith(COMMAND_PREFIX) ->
+          value.substring(COMMAND_PREFIX.length).takeIf { it.isNotEmpty() }?.let { Command(it) }
+        else -> HandwritingAction.fromValue(value)?.let { Action(it) }
+      }
+  }
+}
+
+/** What each gesture of the handwriting keyboard runs: the user's choice, or the default. */
 object HandwritingGestures {
   /** The gestures the keyboard has always had. The other gestures have no action by default. */
   @JvmField
@@ -138,21 +179,41 @@ object HandwritingGestures {
   fun defaultAction(gesture: HandwritingGesture): HandwritingAction =
     DEFAULTS[gesture] ?: HandwritingAction.NONE
 
-  /** The action of every gesture, as set in [prefs]. */
+  /** The default binding of every gesture. */
   @JvmStatic
-  fun read(prefs: SharedPreferences): Map<HandwritingGesture, HandwritingAction> =
-    HandwritingGesture.entries.associateWith { gesture ->
-      HandwritingAction.fromValue(prefs.getString(gesture.key, null)) ?: defaultAction(gesture)
-    }
+  fun defaults(): Map<HandwritingGesture, HandwritingBinding> =
+    HandwritingGesture.entries.associateWith { HandwritingBinding.Action(defaultAction(it)) }
+
+  /** What [gesture] runs, as set in [prefs]. */
+  @JvmStatic
+  fun read(prefs: SharedPreferences, gesture: HandwritingGesture): HandwritingBinding =
+    HandwritingBinding.fromStored(prefs.getString(gesture.key, null))
+      ?: HandwritingBinding.Action(defaultAction(gesture))
+
+  /** What every gesture runs, as set in [prefs]. */
+  @JvmStatic
+  fun read(prefs: SharedPreferences): Map<HandwritingGesture, HandwritingBinding> =
+    HandwritingGesture.entries.associateWith { read(prefs, it) }
+
+  /** Sets what [gesture] runs. */
+  @JvmStatic
+  fun write(prefs: SharedPreferences, gesture: HandwritingGesture, binding: HandwritingBinding) {
+    prefs.edit().putString(gesture.key, binding.stored).apply()
+  }
+
+  /** The gestures that run the SandFly command saved as [command], in the order of the settings. */
+  @JvmStatic
+  fun gesturesOf(prefs: SharedPreferences, command: String): List<HandwritingGesture> =
+    HandwritingGesture.entries.filter { read(prefs, it) == HandwritingBinding.Command(command) }
 
   /**
-   * Whether a tap of [fingers] fingers more than [taps] times has an action in [actions], so that
-   * the keyboard waits for another tap before it runs the action of [taps] taps.
+   * Whether a tap of [fingers] fingers more than [taps] times runs something in [bindings], so that
+   * the keyboard waits for another tap before it runs what [taps] taps run.
    */
   @JvmStatic
-  fun hasMoreTaps(actions: Map<HandwritingGesture, HandwritingAction>, fingers: Int, taps: Int): Boolean =
+  fun hasMoreTaps(bindings: Map<HandwritingGesture, HandwritingBinding>, fingers: Int, taps: Int): Boolean =
     ((taps + 1)..HandwritingGesture.MAX_TAPS).any { more ->
       val gesture = HandwritingGesture.tap(fingers, more)
-      gesture != null && (actions[gesture] ?: HandwritingAction.NONE) != HandwritingAction.NONE
+      gesture != null && bindings[gesture]?.isNone == false
     }
 }

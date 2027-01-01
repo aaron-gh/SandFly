@@ -5047,10 +5047,6 @@ public class SandFlyService extends AccessibilityServiceCompat
     }
   }
 
-  /**
-   * Braille commands, app search and recording of braille cells on the screen, or null while
-   * SandFly is off.
-   */
   /** Runs the command saved as {@code value} for a braille gesture; returns whether it ran. */
   public boolean runBrailleCommand(String value) {
     if (gestureController == null) {
@@ -5060,6 +5056,18 @@ public class SandFlyService extends AccessibilityServiceCompat
     return true;
   }
 
+  /**
+   * Runs the command saved as {@code value} for a gesture of the handwriting keyboard, if it opens
+   * no window; returns whether it ran.
+   */
+  public boolean runHandwritingCommand(String value) {
+    return gestureController != null && gestureController.runHandwritingCommand(value);
+  }
+
+  /**
+   * Braille commands, app search and recording of braille cells on the screen, or null while
+   * SandFly is off.
+   */
   public @Nullable BrailleScreenInput getBrailleScreenInput() {
     return gestureController == null ? null : gestureController.getBrailleScreenInput();
   }

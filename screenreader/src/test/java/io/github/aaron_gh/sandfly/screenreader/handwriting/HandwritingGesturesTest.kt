@@ -22,6 +22,7 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -47,28 +48,29 @@ class HandwritingGesturesTest {
 
   @Test
   fun defaultsAreTheGesturesTheKeyboardHadBefore() {
-    val actions = HandwritingGestures.read(prefs)
-    assertEquals(HandwritingAction.READ_BEFORE_CURSOR, actions[HandwritingGesture.TWO_FINGER_TAP])
-    assertEquals(HandwritingAction.SPACE, actions[HandwritingGesture.TWO_FINGER_SWIPE_RIGHT])
-    assertEquals(HandwritingAction.DELETE, actions[HandwritingGesture.TWO_FINGER_SWIPE_LEFT])
-    assertEquals(HandwritingAction.NEW_LINE, actions[HandwritingGesture.TWO_FINGER_SWIPE_DOWN])
-    assertEquals(HandwritingAction.NEXT_READING, actions[HandwritingGesture.TWO_FINGER_SWIPE_UP])
-    assertEquals(HandwritingAction.TUTORIAL, actions[HandwritingGesture.THREE_FINGER_TAP])
-    assertEquals(HandwritingAction.HIDE, actions[HandwritingGesture.THREE_FINGER_SWIPE_DOWN])
-    assertEquals(HandwritingAction.NEXT_KEYBOARD, actions[HandwritingGesture.THREE_FINGER_SWIPE_RIGHT])
-    assertEquals(HandwritingAction.PREVIOUS_KEYBOARD, actions[HandwritingGesture.THREE_FINGER_SWIPE_LEFT])
+    val bindings = HandwritingGestures.read(prefs)
+    assertEquals(action(HandwritingAction.READ_BEFORE_CURSOR), bindings[HandwritingGesture.TWO_FINGER_TAP])
+    assertEquals(action(HandwritingAction.SPACE), bindings[HandwritingGesture.TWO_FINGER_SWIPE_RIGHT])
+    assertEquals(action(HandwritingAction.DELETE), bindings[HandwritingGesture.TWO_FINGER_SWIPE_LEFT])
+    assertEquals(action(HandwritingAction.NEW_LINE), bindings[HandwritingGesture.TWO_FINGER_SWIPE_DOWN])
+    assertEquals(action(HandwritingAction.NEXT_READING), bindings[HandwritingGesture.TWO_FINGER_SWIPE_UP])
+    assertEquals(action(HandwritingAction.TUTORIAL), bindings[HandwritingGesture.THREE_FINGER_TAP])
+    assertEquals(action(HandwritingAction.HIDE), bindings[HandwritingGesture.THREE_FINGER_SWIPE_DOWN])
+    assertEquals(action(HandwritingAction.NEXT_KEYBOARD), bindings[HandwritingGesture.THREE_FINGER_SWIPE_RIGHT])
+    assertEquals(action(HandwritingAction.PREVIOUS_KEYBOARD), bindings[HandwritingGesture.THREE_FINGER_SWIPE_LEFT])
     val others = HandwritingGesture.entries - HandwritingGestures.DEFAULTS.keys
     assertEquals(12, others.size)
     for (gesture in others) {
-      assertEquals(gesture.name, HandwritingAction.NONE, actions[gesture])
+      assertEquals(gesture.name, action(HandwritingAction.NONE), bindings[gesture])
     }
+    assertEquals(HandwritingGestures.defaults(), bindings)
   }
 
   @Test
   fun defaultsDoNotWaitForADoubleTap() {
-    val actions = HandwritingGestures.read(prefs)
+    val bindings = HandwritingGestures.read(prefs)
     for (fingers in 2..4) {
-      assertFalse(HandwritingGestures.hasMoreTaps(actions, fingers, 1))
+      assertFalse(HandwritingGestures.hasMoreTaps(bindings, fingers, 1))
     }
   }
 
@@ -79,19 +81,89 @@ class HandwritingGesturesTest {
       putString(HandwritingGesture.FOUR_FINGER_DOUBLE_TAP.key, HandwritingAction.SELECTION_MODE.value)
       putString(HandwritingGesture.THREE_FINGER_TAP.key, HandwritingAction.NONE.value)
     }
-    val actions = HandwritingGestures.read(prefs)
-    assertEquals(HandwritingAction.PREVIOUS_WORD, actions[HandwritingGesture.TWO_FINGER_SWIPE_UP])
-    assertEquals(HandwritingAction.SELECTION_MODE, actions[HandwritingGesture.FOUR_FINGER_DOUBLE_TAP])
-    assertEquals(HandwritingAction.NONE, actions[HandwritingGesture.THREE_FINGER_TAP])
-    assertTrue(HandwritingGestures.hasMoreTaps(actions, 4, 1))
-    assertFalse(HandwritingGestures.hasMoreTaps(actions, 4, 2))
-    assertFalse(HandwritingGestures.hasMoreTaps(actions, 2, 1))
+    val bindings = HandwritingGestures.read(prefs)
+    assertEquals(action(HandwritingAction.PREVIOUS_WORD), bindings[HandwritingGesture.TWO_FINGER_SWIPE_UP])
+    assertEquals(action(HandwritingAction.SELECTION_MODE), bindings[HandwritingGesture.FOUR_FINGER_DOUBLE_TAP])
+    assertEquals(action(HandwritingAction.NONE), bindings[HandwritingGesture.THREE_FINGER_TAP])
+    assertTrue(HandwritingGestures.hasMoreTaps(bindings, 4, 1))
+    assertFalse(HandwritingGestures.hasMoreTaps(bindings, 4, 2))
+    assertFalse(HandwritingGestures.hasMoreTaps(bindings, 2, 1))
   }
 
   @Test
   fun unknownStoredActionFallsBackToTheDefault() {
     prefs.edit { putString(HandwritingGesture.TWO_FINGER_SWIPE_RIGHT.key, "removed_action") }
-    assertEquals(HandwritingAction.SPACE, HandwritingGestures.read(prefs)[HandwritingGesture.TWO_FINGER_SWIPE_RIGHT])
+    assertEquals(
+      action(HandwritingAction.SPACE),
+      HandwritingGestures.read(prefs)[HandwritingGesture.TWO_FINGER_SWIPE_RIGHT],
+    )
+  }
+
+  @Test
+  fun commandIsStoredWithItsPrefixAndReadBack() {
+    val next = context.getString(R.string.shortcut_value_next_by_navigation_setting)
+    val command = HandwritingBinding.Command(next)
+    assertEquals("command:$next", command.stored)
+    HandwritingGestures.write(prefs, HandwritingGesture.TWO_FINGER_SWIPE_UP, command)
+    assertEquals("command:$next", prefs.getString(HandwritingGesture.TWO_FINGER_SWIPE_UP.key, null))
+    assertEquals(command, HandwritingGestures.read(prefs, HandwritingGesture.TWO_FINGER_SWIPE_UP))
+    // The other gestures keep their defaults.
+    assertEquals(action(HandwritingAction.NEW_LINE), HandwritingGestures.read(prefs)[HandwritingGesture.TWO_FINGER_SWIPE_DOWN])
+  }
+
+  @Test
+  fun actionWrittenIsReadBack() {
+    HandwritingGestures.write(prefs, HandwritingGesture.FOUR_FINGER_SWIPE_LEFT, action(HandwritingAction.END_OF_TEXT))
+    assertEquals("end_of_text", prefs.getString(HandwritingGesture.FOUR_FINGER_SWIPE_LEFT.key, null))
+    assertEquals(action(HandwritingAction.END_OF_TEXT), HandwritingGestures.read(prefs, HandwritingGesture.FOUR_FINGER_SWIPE_LEFT))
+  }
+
+  @Test
+  fun storedValuesMapToBindings() {
+    assertEquals(action(HandwritingAction.SPACE), HandwritingBinding.fromStored("space"))
+    assertEquals(HandwritingBinding.Command("NEXT_GRANULARITY"), HandwritingBinding.fromStored("command:NEXT_GRANULARITY"))
+    // The value after the prefix is kept whole, even with another colon.
+    assertEquals(HandwritingBinding.Command("script:a:b"), HandwritingBinding.fromStored("command:script:a:b"))
+    assertNull(HandwritingBinding.fromStored(null))
+    assertNull(HandwritingBinding.fromStored("command:"))
+    assertNull(HandwritingBinding.fromStored("removed_action"))
+    // No action value looks like a command.
+    for (action in HandwritingAction.entries) {
+      assertFalse(action.value.startsWith(HandwritingBinding.COMMAND_PREFIX))
+    }
+  }
+
+  @Test
+  fun commandOnDoubleTapMakesATapWait() {
+    HandwritingGestures.write(
+      prefs,
+      HandwritingGesture.THREE_FINGER_DOUBLE_TAP,
+      HandwritingBinding.Command(context.getString(R.string.shortcut_value_select_next_setting)),
+    )
+    val bindings = HandwritingGestures.read(prefs)
+    assertTrue(HandwritingGestures.hasMoreTaps(bindings, 3, 1))
+    assertFalse(HandwritingGestures.hasMoreTaps(bindings, 2, 1))
+    assertFalse(bindings[HandwritingGesture.THREE_FINGER_DOUBLE_TAP]!!.isNone)
+    assertTrue(bindings[HandwritingGesture.FOUR_FINGER_TAP]!!.isNone)
+  }
+
+  @Test
+  fun gesturesOfACommandAreThoseThatRunIt() {
+    val next = context.getString(R.string.shortcut_value_next_by_navigation_setting)
+    val previous = context.getString(R.string.shortcut_value_previous_by_navigation_setting)
+    assertEquals(emptyList<HandwritingGesture>(), HandwritingGestures.gesturesOf(prefs, next))
+    HandwritingGestures.write(prefs, HandwritingGesture.FOUR_FINGER_SWIPE_DOWN, HandwritingBinding.Command(next))
+    HandwritingGestures.write(prefs, HandwritingGesture.TWO_FINGER_DOUBLE_TAP, HandwritingBinding.Command(next))
+    HandwritingGestures.write(prefs, HandwritingGesture.FOUR_FINGER_SWIPE_UP, HandwritingBinding.Command(previous))
+    assertEquals(
+      listOf(HandwritingGesture.TWO_FINGER_DOUBLE_TAP, HandwritingGesture.FOUR_FINGER_SWIPE_DOWN),
+      HandwritingGestures.gesturesOf(prefs, next),
+    )
+    assertEquals(listOf(HandwritingGesture.FOUR_FINGER_SWIPE_UP), HandwritingGestures.gesturesOf(prefs, previous))
+    // Removing the setting gives the gesture its default action back.
+    prefs.edit { remove(HandwritingGesture.FOUR_FINGER_SWIPE_DOWN.key) }
+    assertEquals(listOf(HandwritingGesture.TWO_FINGER_DOUBLE_TAP), HandwritingGestures.gesturesOf(prefs, next))
+    assertEquals(action(HandwritingAction.NONE), HandwritingGestures.read(prefs, HandwritingGesture.FOUR_FINGER_SWIPE_DOWN))
   }
 
   @Test
@@ -129,4 +201,6 @@ class HandwritingGesturesTest {
       defaults,
     )
   }
+
+  private fun action(action: HandwritingAction): HandwritingBinding = HandwritingBinding.Action(action)
 }

@@ -384,11 +384,11 @@ One finger writes. Gestures with two to four fingers run actions. These are the 
 
 **Typing** > **Keyboard echo** > **Handwriting keyboard** sets what the keyboard reads as you type: each piece of writing, each word when a space or new line ends it, both, or nothing. Deleted characters and the readings that replace the last writing are read whatever the echo. In text fields of SandFly, the text before the cursor isn't read, and a deletion is read only as "Deleted".
 
-While the handwriting keyboard is shown, only commands that open no window run, such as navigation and reading controls.
+While the handwriting keyboard is shown, only commands that open no window run, such as navigation and reading controls, also when gestures of the handwriting keyboard run them.
 
 #### Change the handwriting keyboard gestures {#typing-handwriting-gestures}
 
-**Typing** > **Handwriting keyboard gestures** sets the action of each gesture: a tap, double-tap or triple-tap, or a swipe up, down, left or right, with two, three or four fingers. Gestures that aren't in the table above have **No action** by default. The keyboard reads the gestures when it opens.
+**Typing** > **Handwriting keyboard gestures** sets what each gesture runs: a tap, double-tap or triple-tap, or a swipe up, down, left or right, with two, three or four fingers. Choose an action of the keyboard, or **SandFly command**, then a command in the lists of SandFly commands. Gestures that aren't in the table above have **No action** by default. The keyboard reads the gestures when it opens.
 
 When a double-tap or triple-tap has an action, a tap with as many fingers waits for the next tap before its action runs.
 
@@ -402,7 +402,9 @@ The actions are:
 - **Select all**, which also turns selection mode on, **Cut**, **Copy**, **Paste** and **Select all and delete**. Cut and copy put the text in the clipboard history. See [](#typing-clipboard-history).
 - **Open the tutorial**, **Hide the keyboard**, **Next keyboard** and **Previous keyboard**.
 
-The tutorial teaches the default gestures. In text fields of SandFly, only **Select all**, **Cut**, **Copy**, **Paste** and **Select all and delete** run, and nothing is read.
+A gesture given a SandFly command runs it as a SandFly gesture does, if the command opens no window. The reading control commands act on the text field, as with other keyboards: for example, give two gestures **Move reading control down or forward** and **Move reading control up or backward** to move by characters, words, lines or paragraphs, and choose the reading control with **Next reading control** and **Previous reading control**. A command can also get a handwriting keyboard gesture in **Commands** > a command > **Handwriting keyboard gestures**. See [](#commands).
+
+The tutorial teaches the default gestures. In text fields of SandFly, of the actions only **Select all**, **Cut**, **Copy**, **Paste** and **Select all and delete** run, and nothing is read.
 
 ### Physical keyboards {#typing-physical-keyboard}
 

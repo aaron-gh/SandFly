@@ -47,7 +47,8 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /**
  * One command: Run command, its item in the SandFly menu, Add to edge menu, and the gestures, Quick Tasks gestures,
- * arrow keys and keyboard shortcut that run it, to change or add to.
+ * arrow keys, braille cells and gestures, handwriting keyboard gestures and keyboard shortcut that run it, to change
+ * or add to.
  */
 class CommandFragment : SandFlyBaseFragment() {
 
@@ -145,6 +146,7 @@ class CommandFragment : SandFlyBaseFragment() {
     }
     addBrailleCells(command)
     BrailleGestureRows.add(this, preferenceScreen, command) { fill() }
+    HandwritingGestureRows.add(this, preferenceScreen, command) { fill() }
 
     val manager = CommandBindings.keyComboManager(context)
     val model = manager.keyComboModel ?: return

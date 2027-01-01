@@ -23,6 +23,7 @@ import android.os.SystemClock;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.EditText;
+import io.github.aaron_gh.sandfly.utils.PerformActionUtils;
 import io.github.aaron_gh.sandfly.utils.monitor.RecentUserInput;
 import io.github.aaron_gh.sandfly.utils.monitor.VoiceActionDelegate;
 import java.time.Duration;
@@ -153,6 +154,28 @@ public class TextEventFilterDropTest {
         AccessibilityEvent.TYPE_VIEW_TEXT_SELECTION_CHANGED,
         TextEventInterpretation.SELECTION_MOVE_CURSOR_WITH_SELECTION);
     assertEquals(0, sent.size());
+  }
+
+  @Test
+  public void cursorMoveBySandFlyIsSentWhileTheHandwritingKeyboardIsOpen() {
+    filter.setEchoSuppressor(time -> true);
+    // A move by the reading control that a gesture of the handwriting keyboard ran.
+    PerformActionUtils.setLastActionOutsideKeyboard(START - 100);
+    try {
+      selection(
+          START,
+          AccessibilityEvent.TYPE_VIEW_TEXT_SELECTION_CHANGED,
+          TextEventInterpretation.SELECTION_MOVE_CURSOR_NO_SELECTION);
+      assertEquals(1, sent.size());
+      // Later moves are the keyboard's own, which it says itself.
+      selection(
+          START + 2_000,
+          AccessibilityEvent.TYPE_VIEW_TEXT_SELECTION_CHANGED,
+          TextEventInterpretation.SELECTION_MOVE_CURSOR_NO_SELECTION);
+      assertEquals(1, sent.size());
+    } finally {
+      PerformActionUtils.setLastActionOutsideKeyboard(Long.MIN_VALUE / 2);
+    }
   }
 
   @Test
