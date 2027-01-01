@@ -1089,7 +1089,14 @@ public class FocusProcessorForTapAndTouchExploration {
       removeMessages(MSG_HOLD_TO_CANCEL);
     }
 
+    /**
+     * Long-presses the key being touched after Touch and hold delay when typing, unless it is Off,
+     * 0, when a held key is never long-pressed or held down.
+     */
     private void longPressAfterTimeout() {
+      if (longPressDelayMs <= 0) {
+        return;
+      }
       longPressAfterTimeout(longPressDelayMs);
     }
 
@@ -1131,6 +1138,7 @@ public class FocusProcessorForTapAndTouchExploration {
     this.pinPadTyping = pinPadTyping;
   }
 
+  /** Sets Touch and hold delay when typing; 0 or less is Off, which never long-presses keys. */
   public void setTypingLongPressDurationMs(int duration) {
     longPressDuration = (long) duration;
     if (postDelayHandler != null) {

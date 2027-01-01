@@ -4088,6 +4088,7 @@
 
   <!-- Typing method long press duration entries -->
     <string-array name="pref_typing_long_press_entries">
+      <item>@string/value_typing_long_press_off</item>
       <item>@string/value_typing_long_press_500ms</item>
       <item>@string/value_typing_long_press_1000ms</item>
       <item>@string/value_typing_long_press_2000ms</item>
@@ -4097,6 +4098,7 @@
 
   <!-- Typing method long press duration values -->
     <string-array name="pref_typing_long_press_values">
+      <item>0</item>
       <item>500</item>
       <item>1000</item>
       <item>2000</item>
