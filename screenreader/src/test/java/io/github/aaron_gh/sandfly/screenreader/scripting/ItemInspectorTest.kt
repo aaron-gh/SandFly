@@ -125,7 +125,7 @@ class ItemInspectorTest {
     }
     val compat = AccessibilityNodeInfoCompat.wrap(button)
 
-    assertNull(ItemInspector.show(context, compat))
+    assertNull(ItemInspector.show(context, compat, ItemInspector.SOURCE_COMMAND))
     val intent = shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity
     val activity = Robolectric.buildActivity(ItemDetailsActivity::class.java, intent).setup().get()
     val headings = mutableListOf<String>()

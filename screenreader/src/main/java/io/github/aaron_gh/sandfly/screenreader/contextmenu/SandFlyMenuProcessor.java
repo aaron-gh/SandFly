@@ -286,7 +286,7 @@ public class SandFlyMenuProcessor {
         R.string.pref_show_context_menu_inspect_item_setting_key,
         R.string.shortcut_inspect_item,
         (node, say) -> {
-          @Nullable String message = ItemInspector.show(service, node);
+          @Nullable String message = ItemInspector.show(service, node, ItemInspector.SOURCE_MENU);
           if (message != null) {
             say.accept(message);
           }

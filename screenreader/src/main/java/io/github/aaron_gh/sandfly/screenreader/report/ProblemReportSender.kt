@@ -399,7 +399,7 @@ object ProblemReportSender {
    * The log, after SandFly's last crash, last turn-off and main thread stalls if there were any,
    * which the log doesn't reach back to, how its last processes ended, the accessibility services
    * turned on, the last volume key and Enter key events, focus returns after Back, activations of
-   * the focused item, macro Actions condition checks, speech that apps caused by themselves, audio
+   * the focused item, Inspect focused item commands, macro Actions condition checks, speech that apps caused by themselves, audio
    * changes, Audio output routing steps, Rewind and Fast forward commands, typing from Gboard's
    * popup, passthrough region changes, edge menu touches, short main thread stalls, send button presses, screen-off speech,
    * keys pressed in keyboard shortcut dialogs, gesture trainer tries, moves through text with reading controls, text changes in fields and
@@ -419,6 +419,7 @@ object ProblemReportSender {
     val enterKeys = EnterKeyLog.read()
     val focusAfterBack = ReportNotes.focusAfterBack.read()
     val activation = ReportNotes.activation.read()
+    val inspect = ReportNotes.inspect.read()
     val macroConditions = ReportNotes.macroConditions.read()
     val appSpeech = ReportNotes.appSpeech.read()
     val audio = ReportNotes.audio.read()
@@ -457,6 +458,7 @@ object ProblemReportSender {
         "Enter key log" to enterKeys,
         "Focus after Back log" to focusAfterBack,
         "Activation log" to activation,
+        "Inspect focused item log" to inspect,
         "Macro Actions conditions log" to macroConditions,
         "App speech log" to appSpeech,
         "Audio log" to audio,
