@@ -25,6 +25,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.macros.MacroRunner
 import io.github.aaron_gh.sandfly.screenreader.macros.Macros
+import io.github.aaron_gh.sandfly.screenreader.report.InspectNotes
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
@@ -42,14 +43,29 @@ object ItemInspector {
 
   /**
    * Opens a window with the details of [node], under a heading for each part. Returns what to say
-   * instead when there is no item.
+   * instead when there is no item. [source] names the menu or command for the problem report notes.
    */
   @JvmStatic
-  fun show(context: Context, node: AccessibilityNodeInfoCompat?): String? {
-    node ?: return context.getString(R.string.script_inspect_no_item)
-    context.startActivity(ItemDetailsActivity.intent(context, report(context, node)))
+  fun show(context: Context, node: AccessibilityNodeInfoCompat?, source: String): String? {
+    if (node == null) {
+      InspectNotes.onNoItem(context, source)
+      return context.getString(R.string.script_inspect_no_item)
+    }
+    try {
+      context.startActivity(ItemDetailsActivity.intent(context, report(context, node)))
+    } catch (e: RuntimeException) {
+      InspectNotes.onFailed(context, source, node, e)
+      throw e
+    }
+    InspectNotes.onStarted(context, source, node)
     return null
   }
+
+  /** [show]'s source for the SandFly menu. */
+  const val SOURCE_MENU = "SandFly menu"
+
+  /** [show]'s source for a gesture, key or other command. */
+  const val SOURCE_COMMAND = "Command"
 
   /** Copies the details of [node] as text, and returns what to say. */
   @JvmStatic

@@ -33,6 +33,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.report.InspectNotes
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity
 
 /**
@@ -42,6 +43,7 @@ import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity
 class ItemDetailsActivity : AppCompatActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
+    InspectNotes.onCreated()
     setTitle(R.string.script_inspect_clip_label)
     val sections = sections(intent)
 
@@ -88,6 +90,11 @@ class ItemDetailsActivity : AppCompatActivity() {
       WindowInsetsCompat.CONSUMED
     }
     setContentView(root)
+  }
+
+  override fun onResume() {
+    super.onResume()
+    InspectNotes.onResumed()
   }
 
   private fun heading(text: String, size: Float): TextView =

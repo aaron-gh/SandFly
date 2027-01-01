@@ -81,6 +81,12 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
      */
     @JvmField val activation = ReportNotes(MAX_ENTRIES)
 
+    /**
+     * Each Inspect focused item: its source, the item, whether the item details screen started and
+     * was resumed, and SandFly's tasks; see [InspectNotes].
+     */
+    @JvmField val inspect = ReportNotes(MAX_ENTRIES)
+
     /** How long the tests of macros' Show in Actions only when conditions took, per item. */
     @JvmField val macroConditions = ReportNotes(MAX_ENTRIES)
 

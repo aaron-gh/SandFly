@@ -2055,7 +2055,7 @@ public class GestureController {
     } else if (action.equals(service.getString(R.string.shortcut_value_inspect_item))) {
       AccessibilityNodeInfoCompat focused =
           accessibilityFocusMonitor.getAccessibilityFocus(false);
-      @Nullable String message = ItemInspector.show(service, focused);
+      @Nullable String message = ItemInspector.show(service, focused, ItemInspector.SOURCE_COMMAND);
       result =
           message == null
               || pipeline.returnFeedback(eventId, Feedback.requestedSpeech(message));
