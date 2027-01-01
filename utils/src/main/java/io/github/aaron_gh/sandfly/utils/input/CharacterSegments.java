@@ -16,6 +16,7 @@
 
 package io.github.aaron_gh.sandfly.utils.input;
 
+import android.icu.lang.UCharacter;
 import java.text.BreakIterator;
 import java.text.Normalizer;
 
@@ -98,6 +99,11 @@ public final class CharacterSegments {
       // A joiner or a variation selector belongs to the character before it, and is never a stop.
       return false;
     }
+    if (isNukta(Character.codePointAt(text, index))) {
+      // A nukta is part of the letter before it, as the composed letter it makes: क़ is one
+      // character, not a letter and a stop of its own.
+      return false;
+    }
     int clusterStart = clusters.isBoundary(index) ? index : clusters.preceding(index);
     int clusterEnd = clusters.following(clusterStart);
     if (clusterEnd != BreakIterator.DONE
@@ -110,6 +116,11 @@ public final class CharacterSegments {
         text,
         Character.offsetByCodePoints(text, index, -1),
         Character.offsetByCodePoints(text, index, 1));
+  }
+
+  /** Whether {@code codePoint} is a nukta, a mark of canonical combining class 7. */
+  private static boolean isNukta(int codePoint) {
+    return UCharacter.getCombiningClass(codePoint) == 7;
   }
 
   /**

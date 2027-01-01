@@ -64,6 +64,17 @@ public class GranularityIteratorCharacterTest {
   }
 
   @Test
+  public void aNuktaIsPartOfTheLetterBeforeIt() {
+    // Devanagari क and the nukta ़ make क़, one character, and Bengali য and the nukta ় make য়,
+    // one character. Neither composes, so each is kept together by the combining class of the
+    // nukta rather than by composition.
+    assertCharacters("\u0915\u093C", Arrays.asList("\u0915\u093C"));
+    assertCharacters("\u09AF\u09BC", Arrays.asList("\u09AF\u09BC"));
+    // In a word, the letter with its nukta is one character and the vowel sign after it another.
+    assertCharacters("\u0915\u093C\u093F", Arrays.asList("\u0915\u093C", "\u093F"));
+  }
+
+  @Test
   public void aVowelSignIsACharacterOfItsOwn() {
     // ആ, വ, the vowel sign ി, ട and the vowel sign െ.
     assertCharacters("ആവിടെ", Arrays.asList("ആ", "വ", "ി", "ട", "െ"));

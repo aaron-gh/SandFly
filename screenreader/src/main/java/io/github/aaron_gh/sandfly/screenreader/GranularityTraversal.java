@@ -902,7 +902,9 @@ public final class GranularityTraversal {
       return true;
     }
     if (selectionMode) {
-      return hasWordTheAppCannotReach(text);
+      // In copying mode only a character the app cannot reach is taken over. Every other character
+      // move is the app's own, as it is outside copying mode.
+      return false;
     }
     return characterInFrameworkText(text, current, forward) != null;
   }
