@@ -1073,6 +1073,21 @@ class BrowseBuffersTest {
   }
 
   @Test
+  fun backwardEntryUsesAFinalPartialReadAtOnce() {
+    val root = wrap(page)
+    val part = buffer.items.take(2)
+    BrowseBuffers.markPageChanged(root.windowId)
+    BrowseBuffers.finishRead(root.windowId, root, part, complete = false, changesAtStart = 1)
+    val focused = mutableListOf<AccessibilityNodeInfoCompat>()
+    BrowseBuffers.afterPageEnd(root) {
+      assertFalse(it.complete)
+      focused.add(it.fromEnd(1))
+    }
+    assertEquals(listOf(wrap(paragraph)), focused)
+    assertFalse(BrowseBuffers.hasPendingMoves())
+  }
+
+  @Test
   fun aMissingEmptyOrReplacedPageHasNoEndToFocus() {
     val root = wrap(page)
     fun finish(page: AccessibilityNodeInfoCompat, items: List<BrowseItem>?, complete: Boolean) {

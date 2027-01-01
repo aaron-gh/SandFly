@@ -1135,10 +1135,23 @@ object BrowseBuffers {
     readAtOnce(windowId)
   }
 
-  /** Backward entry waits for the read to finish, even if it cannot read the whole page. */
+  /**
+   * Backward entry waits for the read to finish, even if it cannot read the whole page. A read
+   * that stopped at its limit on a page that hasn't changed since is final: use it at once.
+   */
   @JvmStatic
   fun afterPageEnd(page: AccessibilityNodeInfoCompat, move: Consumer<BrowseBuffer>) {
-    afterWholeRead(page.windowId, PageEnd(page, move))
+    val windowId = page.windowId
+    val buffer = buffers[windowId]
+    if (
+      buffer != null && buffer.root == page && buffer.size > 0 && !buffer.complete &&
+        windowId !in stale && windowId !in reading
+    ) {
+      clearPendingMoves()
+      move.accept(buffer)
+      return
+    }
+    afterWholeRead(windowId, PageEnd(page, move))
   }
 
   private class PageEnd(
