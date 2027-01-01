@@ -171,6 +171,7 @@ import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoRef;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils.Constants;
 import io.github.aaron_gh.sandfly.utils.PerformActionUtils;
+import io.github.aaron_gh.sandfly.utils.Role;
 import io.github.aaron_gh.sandfly.utils.material.MaterialComponentUtils;
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy;
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategyUtils;
@@ -195,6 +196,20 @@ class DefaultConsumer implements EventConsumer {
   private final BehaviorDisplayer behaviorDisplayer;
   private final BehaviorIme behaviorIme;
   private final AccessibilityNodeInfoRef lastFocusedNode = new AccessibilityNodeInfoRef();
+
+  /**
+   * The SandFly focus while the display shows the cell its collection named, see {@link
+   * CollectionCells}; cleared when SandFly focus moves.
+   */
+  private final AccessibilityNodeInfoRef focusOfCell = new AccessibilityNodeInfoRef();
+
+  /** The cell shown for {@link #focusOfCell}: its node, or else the event's text. */
+  private final AccessibilityNodeInfoRef cellNode = new AccessibilityNodeInfoRef();
+
+  @Nullable private CharSequence cellText;
+
+  /** How many levels above a cell its collection is looked for. */
+  private static final int MAX_CELL_LEVELS = 3;
 
   /**
    * The braille focus while it is apart from SandFly focus, as Braille follows allows, or empty
@@ -960,6 +975,7 @@ class DefaultConsumer implements EventConsumer {
     }
     switch (event.getEventType()) {
       case AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED -> {
+        clearCell();
         String follows = follows();
         if (BrailleUserPreferences.BRAILLE_FOLLOWS_NOTHING.equals(follows)) {
           if (brailleFocusNode() != null) {
@@ -1124,8 +1140,15 @@ class DefaultConsumer implements EventConsumer {
     AccessibilityNodeInfoCompat focused = getFocusedNode(/* fallbackOnRoot= */ false);
     if (focused != null) {
       CellsContent content;
+      @Nullable CellsContent cell = null;
+      if (apart == null && focused.equals(focusOfCell.get())) {
+        cell = cellContent();
+      }
       if (apart != null) {
         content = brailleFocusContent(apart);
+      } else if (cell != null) {
+        // The cell the collection named stays shown until SandFly focus moves.
+        content = cell;
       } else {
         content = nodeBrailler.brailleNodeAndEvent(focused, event);
         content.setFollowingItems(followingItems(focused));
@@ -1139,6 +1162,121 @@ class DefaultConsumer implements EventConsumer {
       return true;
     }
     return false;
+  }
+
+  /**
+   * The content for the cell that {@code event} names, when it is from a grid, table or list with
+   * input focus, or an item in one, while SandFly focus is on the collection or in it; see {@link
+   * CollectionCells}. Null for other events, and while the display shows the braille focus apart
+   * from SandFly focus or the review cursor.
+   */
+  @Nullable
+  CellsContent collectionCellContent(AccessibilityEvent event) {
+    if ((event.getEventType() & CollectionCells.EVENT_MASK) == 0
+        || followsReview()
+        || brailleFocusNode() != null) {
+      return null;
+    }
+    AccessibilityNodeInfoCompat source = AccessibilityEventUtils.sourceCompat(event);
+    if (source == null) {
+      return null;
+    }
+    boolean fromCollection = isCollection(source);
+    if (!fromCollection && source.getCollectionItemInfo() == null) {
+      // Not a cell, such as a progress bar reporting its value.
+      return null;
+    }
+    AccessibilityNodeInfoCompat collection = fromCollection ? source : collectionOf(source);
+    if (collection == null) {
+      return null;
+    }
+    AccessibilityNodeInfoCompat focused =
+        behaviorFocus.getAccessibilityFocusNode(/* fallbackOnRoot= */ false);
+    boolean focusInCollection =
+        focused != null
+            && (focused.equals(collection)
+                || AccessibilityNodeInfoUtils.hasAncestor(focused, collection));
+    CollectionCells.Shown shown =
+        CollectionCells.shown(
+            event.getEventType(),
+            fromCollection,
+            collection.isFocused() || source.isFocused(),
+            focusInCollection,
+            focused != null && focused.equals(source));
+    switch (shown) {
+      case EVENT_TEXT -> {
+        CharSequence text = AccessibilityEventUtils.getEventTextOrDescription(event);
+        if (TextUtils.isEmpty(text)) {
+          return null;
+        }
+        focusOfCell.reset(focused);
+        cellNode.clear();
+        cellText = text;
+      }
+      case CELL -> {
+        focusOfCell.reset(focused);
+        cellNode.reset(source);
+        cellText = null;
+      }
+      default -> {
+        return null;
+      }
+    }
+    CellsContent content = cellContent();
+    if (content == null) {
+      clearCell();
+    }
+    return content;
+  }
+
+  /** Shows {@code content} from {@link #collectionCellContent} in place of the focused item. */
+  void showCollectionCell(CellsContent content) {
+    cellsContentConsumer.setContent(content, Reason.NAVIGATE_TO_NEW_NODE);
+  }
+
+  /** The content of the cell shown for {@link #focusOfCell}, or null if there is none. */
+  @Nullable
+  private CellsContent cellContent() {
+    AccessibilityNodeInfoCompat node = cellNode.get();
+    CellsContent content;
+    if (node != null) {
+      if (!node.refresh() || !node.isVisibleToUser()) {
+        return null;
+      }
+      content = nodeBrailler.brailleNode(node);
+    } else if (!TextUtils.isEmpty(cellText)) {
+      content = new CellsContent(cellText);
+    } else {
+      return null;
+    }
+    return TextUtils.isEmpty(content.getText()) ? null : content;
+  }
+
+  private void clearCell() {
+    focusOfCell.clear();
+    cellNode.clear();
+    cellText = null;
+  }
+
+  private static boolean isCollection(AccessibilityNodeInfoCompat node) {
+    if (node.getCollectionInfo() != null) {
+      return true;
+    }
+    int role = Role.getRole(node);
+    return role == Role.ROLE_GRID || role == Role.ROLE_LIST || role == Role.ROLE_STAGGERED_GRID;
+  }
+
+  /** The collection {@code node} is a cell of, a few levels up at most, or null. */
+  @Nullable
+  private static AccessibilityNodeInfoCompat collectionOf(AccessibilityNodeInfoCompat node) {
+    AccessibilityNodeInfoCompat parent = node.getParent();
+    for (int level = 0; parent != null && level < MAX_CELL_LEVELS; level++) {
+      if (isCollection(parent)) {
+        return parent;
+      }
+      parent = parent.getParent();
+    }
+    return null;
   }
 
   private void brailleFirstFocusableNode(Reason reason, AccessibilityEvent event) {

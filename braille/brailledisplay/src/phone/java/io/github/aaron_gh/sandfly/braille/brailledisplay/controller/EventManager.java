@@ -163,10 +163,25 @@ public class EventManager implements EventConsumer {
   public void onAccessibilityEvent(AccessibilityEvent event) {
     BrailleDisplayLog.v(TAG, "isInteractive: " + powerManager.isInteractive());
     if (powerManager.isInteractive()) {
-      if ((event.getEventType() & UPDATE_STATE_EVENT_MASK) == 0) {
+      int eventType = event.getEventType();
+      if ((eventType & (UPDATE_STATE_EVENT_MASK | CollectionCells.EVENT_MASK)) == 0) {
         return;
       }
-      if (FeatureFlagReader.usePopupMessage(context)
+      // A grid, table or list that names the cell it moved to, as Google Sheets does: the cell
+      // takes the place of the focused item, whether device messages are shown or not.
+      @Nullable
+      CellsContent cell =
+          behaviorIme.acceptInput() ? null : defaultConsumer.collectionCellContent(event);
+      if (cell != null) {
+        updateConsumer(event);
+        if (currentConsumer == defaultConsumer) {
+          defaultConsumer.showCollectionCell(cell);
+        } else {
+          currentConsumer.onAccessibilityEvent(event);
+        }
+      } else if ((eventType & UPDATE_STATE_EVENT_MASK) == 0) {
+        return;
+      } else if (FeatureFlagReader.usePopupMessage(context)
           && BrailleUserPreferences.readPopupMessageEnabled(context)
           && isAnnouncement(event)) {
         // Popups use timed content and can appear while the editor still owns the pending word.
