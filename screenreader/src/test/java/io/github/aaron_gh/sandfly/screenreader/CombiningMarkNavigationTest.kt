@@ -164,15 +164,26 @@ class CombiningMarkNavigationTest {
       GranularityTraversal(SilentPhoneticLetters(), CopySelection(), /* context= */ null)
     traversal.setPipelineFeedbackReturner { feedback ->
       for (part in feedback.failovers()) {
-        val action = part.nodeAction() ?: continue
-        if (action.actionId() != AccessibilityNodeInfoCompat.ACTION_SET_SELECTION) {
-          continue
-        }
-        val args = action.args()!!
-        val start = args.getInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_START_INT)
-        val end = args.getInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_END_INT)
-        selections += start to end
-        node.setTextSelection(start, end)
+        // A field is asked for the selection as its anchor and its cursor, and a text the app moves
+        // through with the action, which takes the lower end first.
+        val edit = part.edit()
+        val range =
+          if (edit != null) {
+            if (edit.action() != Feedback.EditText.Action.SET_SELECTION) {
+              continue
+            }
+            edit.rangeStart() to edit.rangeEnd()
+          } else {
+            val action = part.nodeAction() ?: continue
+            if (action.actionId() != AccessibilityNodeInfoCompat.ACTION_SET_SELECTION) {
+              continue
+            }
+            val args = action.args()!!
+            args.getInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_START_INT) to
+              args.getInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_END_INT)
+          }
+        node.setTextSelection(range.first, range.second)
+        selections += minOf(range.first, range.second) to maxOf(range.first, range.second)
       }
       true
     }
