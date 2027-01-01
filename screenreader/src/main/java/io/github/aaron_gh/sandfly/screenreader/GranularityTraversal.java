@@ -769,8 +769,11 @@ public final class GranularityTraversal {
       // screen reader that selects in a page keeps it, and the copy comes from it.
       return moveOwnSelection(node, forward, CursorGranularity.CHARACTER.value);
     }
-    if (appText && !takesOverAppCharacterMove(node, selectionMode)) {
-      characterMoveDeclined = "the app's own text moves itself";
+    // The node is read again before it is asked anything: an app that took the cursor set at the
+    // last move shows it only in a node read after that move, and the text is the text the move is
+    // made over.
+    if (!node.refresh()) {
+      characterMoveDeclined = "the text could not be read again";
       return null;
     }
     // A text the app moves through gives that text as its own text, not as its description.
@@ -778,20 +781,16 @@ public final class GranularityTraversal {
         appText
             ? AccessibilityNodeInfoUtils.getText(node)
             : getIterableTextForAccessibility(node);
+    if (appText && !takesOverAppCharacterMove(node, selectionMode)) {
+      characterMoveDeclined = "the app's own text moves itself";
+      return null;
+    }
     if (!TextUtils.isEmpty(text)
         && !takesOverCharacterMove(
             text, movingEnd(node, text, forward, selectionMode), forward, selectionMode)) {
       characterMoveDeclined = "the app's own character goes over the same text";
       return null;
     }
-    if (!node.refresh()) {
-      characterMoveDeclined = "the text could not be read again";
-      return null;
-    }
-    text =
-        appText
-            ? AccessibilityNodeInfoUtils.getText(node)
-            : getIterableTextForAccessibility(node);
     if (TextUtils.isEmpty(text)) {
       return null;
     }

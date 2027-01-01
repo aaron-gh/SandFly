@@ -91,6 +91,64 @@ class CombiningMarkNavigationTest {
       movementGranularities = AccessibilityNodeInfoCompat.MOVEMENT_GRANULARITY_WORD
     }
 
+  /**
+   * A page that takes the cursor it is given, but shows it only in a node read after the move, as a
+   * view's selection is read through a refreshed node and not through the one the move was asked
+   * on.
+   */
+  private class PageReadAfterTheMove(info: AccessibilityNodeInfo) :
+    AccessibilityNodeInfoCompat(info) {
+    private var taken = -1 to -1
+    private var shown = -1 to -1
+
+    fun takes(start: Int, end: Int) {
+      taken = start to end
+    }
+
+    override fun getTextSelectionStart(): Int = shown.first
+
+    override fun getTextSelectionEnd(): Int = shown.second
+
+    override fun refresh(): Boolean {
+      shown = taken
+      return true
+    }
+  }
+
+  /** [webText] of a page that shows the cursor it took only in a node read after the move. */
+  private fun pageReadAfterTheMove(nodeText: String) =
+    PageReadAfterTheMove(AccessibilityNodeInfo.obtain()).apply {
+      className = "android.widget.TextView"
+      packageName = "example.app"
+      text = nodeText
+      isVisibleToUser = true
+      isEnabled = true
+      addAction(AccessibilityNodeInfoCompat.ACTION_NEXT_HTML_ELEMENT)
+      movementGranularities = AccessibilityNodeInfoCompat.MOVEMENT_GRANULARITY_WORD
+    }
+
+  /** A traversal whose moves the page takes, one after the other, as a page in a browser does. */
+  private fun readingTraversal(node: PageReadAfterTheMove): GranularityTraversal {
+    // The character move says a phonetic letter for the character it went over, so it needs one.
+    val traversal =
+      GranularityTraversal(SilentPhoneticLetters(), CopySelection(), /* context= */ null)
+    traversal.setPipelineFeedbackReturner { feedback ->
+      for (part in feedback.failovers()) {
+        val action = part.nodeAction() ?: continue
+        if (action.actionId() != AccessibilityNodeInfoCompat.ACTION_SET_SELECTION) {
+          continue
+        }
+        val args = action.args()!!
+        node.takes(
+          args.getInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_START_INT),
+          args.getInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_END_INT),
+        )
+      }
+      true
+    }
+    return traversal
+  }
+
   /** The app's own move, the one the framework makes where SandFly leaves the move to it. */
   private fun appMove(text: String, forward: Boolean, cursor: Int): IntArray? =
     FrameworkTextSegments.move(
@@ -384,6 +442,19 @@ class CombiningMarkNavigationTest {
       copyingTraversal(node, mutableListOf())
         .traverseCharacterInFrameworkText(node, true, false, null)
     )
+  }
+
+  @Test
+  fun aCursorThePageTookIsReadInTheNodeTheNextMoveAsks() {
+    // The page takes every cursor it is given, and shows it only in a node read after the move. The
+    // node the next move asks is the one read before it, so its cursor has to be read again there:
+    // read as it was before the move, a cursor that was taken looks refused, and the page's text is
+    // left to it from then on.
+    val text = "ക കു"
+    val node = pageReadAfterTheMove(text)
+    val traversal = readingTraversal(node)
+    assertNotNull(traversal.traverseCharacterInFrameworkText(node, true, false, null))
+    assertNotNull(traversal.traverseCharacterInFrameworkText(node, true, false, null))
   }
 
   @Test
