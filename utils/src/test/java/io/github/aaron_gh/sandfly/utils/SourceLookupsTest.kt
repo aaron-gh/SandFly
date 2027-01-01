@@ -37,6 +37,9 @@ class SourceLookupsTest {
   private fun lookUp(window: Int, mainThread: Boolean = true, lookup: (String) -> String?) =
     lookups.lookUp("event", window, type, mainThread, { lookup(it) }, { "$it copy" })
 
+  private fun lookUpRoot(window: Int, lookup: (String) -> String?) =
+    lookups.lookUp("window", window, SourceLookups.ROOT, true, { lookup(it) }, { "$it copy" })
+
   @Test fun unansweredLookupOnTheMainThreadMarksOnlyItsWindow() {
     assertNull(lookUp(7, lookup = unanswered))
     assertTrue(lookups.isUnanswered(7))
@@ -108,6 +111,47 @@ class SourceLookupsTest {
     assertFalse(lookups.isUnanswered(1))
     assertTrue(lookups.isUnanswered(2))
     assertTrue(lookups.isUnanswered(SourceLookups.MAX_WINDOWS + 1))
+  }
+
+  @Test fun unansweredRootMarksItsWindowForSourceLookups() {
+    assertNull(lookUpRoot(7, unanswered))
+    assertTrue(lookups.isUnanswered(7))
+    var asked: String? = null
+    assertEquals("node", lookUp(7) { asked = it; "node" })
+    assertEquals("event copy", asked)
+    waitForProbe()
+    assertFalse(lookups.isUnanswered(7))
+  }
+
+  @Test fun rootOfAMarkedWindowIsAskedOnAWorkerWithABoundedWait() {
+    lookUp(7, lookup = unanswered)
+    val release = CountDownLatch(1)
+    var asked: String? = null
+    val started = System.nanoTime()
+    val result =
+      lookUpRoot(7) {
+        asked = it
+        release.await(5, TimeUnit.SECONDS)
+        clock.addAndGet(5_000)
+        null
+      }
+    val waitedMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - started)
+    assertNull(result)
+    assertTrue("waited $waitedMs ms", waitedMs < 2_000)
+    // While that lookup runs, source lookups in the window don't wait or ask.
+    assertNull(lookUp(7) { calls.incrementAndGet(); "node" })
+    release.countDown()
+    waitForProbe()
+    assertEquals("window copy", asked)
+    assertEquals(1, calls.get())
+    assertTrue(lookups.isUnanswered(7))
+  }
+
+  @Test fun rootOfAWindowThatAnswersIsAskedDirectly() {
+    var asked: String? = null
+    assertEquals("root", lookUpRoot(7) { asked = it; clock.addAndGet(100); "root" })
+    assertEquals("window", asked)
+    assertFalse(lookups.isUnanswered(7))
   }
 
   /** Waits until the worker has finished the lookup it runs. */

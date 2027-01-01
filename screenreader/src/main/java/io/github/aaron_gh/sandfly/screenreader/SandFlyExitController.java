@@ -43,6 +43,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
 import io.github.aaron_gh.sandfly.screenreader.monitor.RingerModeAndScreenMonitor.ScreenChangedListener;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor;
@@ -136,7 +137,7 @@ public class SandFlyExitController implements AccessibilityEventListener, Screen
 
   @Override
   public void onAccessibilityEvent(AccessibilityEvent event, EventId eventId) {
-    AccessibilityNodeInfo node = event.getSource();
+    AccessibilityNodeInfo node = AccessibilityEventUtils.getSource(event);
     switch (event.getEventType()) {
       case AccessibilityEvent.TYPE_TOUCH_INTERACTION_START -> {
         touchInteractionStartTime = SystemClock.uptimeMillis();

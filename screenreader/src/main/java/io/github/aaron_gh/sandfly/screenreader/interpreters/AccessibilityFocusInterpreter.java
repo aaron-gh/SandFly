@@ -826,7 +826,7 @@ public class AccessibilityFocusInterpreter
     // For user interface interaction (such as quick menu to handle slider/number-picker) and image
     // caption.
     if (event.getEventType() == TYPE_VIEW_ACCESSIBILITY_FOCUSED) {
-      AccessibilityNodeInfoCompat node = AccessibilityNodeInfoUtils.toCompat(event.getSource());
+      AccessibilityNodeInfoCompat node = AccessibilityNodeInfoUtils.toCompat(AccessibilityEventUtils.getSource(event));
       // Skips caption if the view has already been labeled.
       boolean needsCaption =
           !forceMuteFeedback

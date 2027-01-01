@@ -18,17 +18,20 @@ import java.util.function.UnaryOperator;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
- * Limits the main thread's waits for event sources in windows that left a lookup unanswered.
+ * Limits the main thread's waits for event sources and window roots in windows that left a lookup
+ * unanswered.
  *
- * <p>Asking for an event's source waits for the window's app, up to 5 seconds when it doesn't
- * answer, and a lookup that got no answer is not remembered, so each further lookup for the same
- * event waits again. One window event is looked up several times, which held the main thread for
- * up to 28 seconds while the lock screen and always-on display windows changed after a restart.
+ * <p>Asking for an event's source or a window's root waits for the window's app, up to 5 seconds
+ * when it doesn't answer, and a lookup that got no answer is not remembered, so each further lookup
+ * for the same event or window waits again. One window event is looked up several times, which held
+ * the main thread for up to 28 seconds while the lock screen and always-on display windows changed
+ * after a restart.
  *
  * <p>After a main-thread lookup in a window gets no answer for {@link #UNANSWERED_MS}, further
- * main-thread lookups in that window run on a worker, one at a time: the main thread waits up to
- * {@link #PROBE_WAIT_MS} for it, and goes on without the source while it runs. The first answer,
- * on time or late, ends this for the window. Other threads always wait for the answer.
+ * main-thread lookups in that window, of sources and roots alike, run on a worker, one at a time:
+ * the main thread waits up to {@link #PROBE_WAIT_MS} for it, and goes on without the node while it
+ * runs. The first answer, on time or late, ends this for the window. Other threads always wait for
+ * the answer.
  */
 final class SourceLookups {
   private static final String TAG = "SourceLookups";
@@ -38,6 +41,9 @@ final class SourceLookups {
 
   /** How long the main thread waits for a lookup in a window that left one unanswered. */
   static final long PROBE_WAIT_MS = 300;
+
+  /** In place of an event type: the lookup asks for the window's root. */
+  static final int ROOT = 0;
 
   /** Windows remembered at once; window ids aren't reused, so old ones only take room. */
   static final int MAX_WINDOWS = 8;
@@ -62,8 +68,9 @@ final class SourceLookups {
 
   /**
    * Returns {@code lookup} applied to {@code event}, or null without the full wait when on the
-   * main thread in a window that left a lookup unanswered. {@code detach} makes a copy of the
-   * event that stays valid on another thread after the event is handled.
+   * main thread in a window that left a lookup unanswered. {@code event} is an event, or a window
+   * when {@code eventType} is {@link #ROOT}. {@code detach} makes a copy of it that stays valid on
+   * another thread after the caller is done with it.
    */
   <E, T> @Nullable T lookUp(
       E event,
@@ -94,9 +101,11 @@ final class SourceLookups {
       // Error level, so that published builds log it. No content, only ids and times.
       LogUtils.e(
           TAG,
-          "Window %d: no source for %s after %d ms; further lookups wait at most %d ms",
+          "Window %d: no %s after %d ms; further lookups wait at most %d ms",
           windowId,
-          AccessibilityEventUtils.typeToString(eventType),
+          (eventType == ROOT)
+              ? "root"
+              : "source for " + AccessibilityEventUtils.typeToString(eventType),
           took,
           PROBE_WAIT_MS);
     }
@@ -144,7 +153,7 @@ final class SourceLookups {
               synchronized (lock) {
                 probing = false;
                 if (answered && unansweredWindows.remove(windowId)) {
-                  LogUtils.e(TAG, "Window %d answered a source lookup in %d ms", windowId, took);
+                  LogUtils.e(TAG, "Window %d answered a lookup in %d ms", windowId, took);
                 }
               }
               result.set(source);

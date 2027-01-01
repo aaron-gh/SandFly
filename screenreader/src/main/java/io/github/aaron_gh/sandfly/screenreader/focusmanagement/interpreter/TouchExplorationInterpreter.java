@@ -32,6 +32,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.HoverlessWindows;
 import io.github.aaron_gh.sandfly.screenreader.report.LateInputNotes;
 import io.github.aaron_gh.sandfly.screenreader.screenelements.ScreenElements;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
@@ -248,7 +249,7 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
   /** @return {@code true} if any accessibility action is successfully performed. */
   private boolean handleHoverEnterEvent(AccessibilityEvent event, EventId eventId) {
     final AccessibilityNodeInfoCompat touchedNode =
-        AccessibilityNodeInfoUtils.toCompat(event.getSource());
+        AccessibilityNodeInfoUtils.toCompat(AccessibilityEventUtils.getSource(event));
     if (touchedNode == null) {
       // Invalid event.
       return false;
