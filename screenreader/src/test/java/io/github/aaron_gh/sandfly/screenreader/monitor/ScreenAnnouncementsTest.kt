@@ -356,7 +356,10 @@ class ScreenAnnouncementsTest {
       setOf(SoundOrSpeech.SCREEN_OFF.key, ScreenAnnouncementSettings.SCREEN_OFF_RINGER),
       off.keys - itemKeys(ScreenEvent.SCREEN_OFF).toSet(),
     )
-    assertEquals(emptySet<String>(), on.keys - itemKeys(ScreenEvent.SCREEN_ON).toSet())
+    assertEquals(
+      setOf(ScreenAnnouncementSettings.SCREEN_ON_APP_WIDGETS),
+      on.keys - itemKeys(ScreenEvent.SCREEN_ON).toSet(),
+    )
     assertEquals(
       setOf(SoundOrSpeech.UNLOCKED.key),
       unlock.keys - itemKeys(ScreenEvent.UNLOCK).toSet(),
@@ -481,15 +484,54 @@ class ScreenAnnouncementsTest {
       for (item in ScreenReadoutItem.entries) {
         ScreenAnnouncementSettings.statusKey(event, item)?.let { edit.putBoolean(it, true) }
       }
+      edit.putBoolean(ScreenAnnouncementSettings.SCREEN_ON_APP_WIDGETS, true)
       edit.apply()
       assertEquals(
-        ScreenReadoutItem.entries,
+        // Only the screen turning on reads the widgets.
+        if (event == ScreenEvent.SCREEN_ON) ScreenReadoutItem.entries
+        else ScreenReadoutItem.entries - ScreenReadoutItem.APP_WIDGETS,
         ScreenAnnouncementSettings.readoutItems(
           prefs,
           event,
           screenOnTime = true,
           charging = false,
         ),
+      )
+    }
+  }
+
+  @Test
+  fun appWidgetsAreOffByDefaultAndReadLastWhenTheScreenTurnsOn() {
+    val prefs = FakeSharedPreferences()
+    assertFalse(ScreenAnnouncementSettings.isOn(prefs, ScreenAnnouncementSettings.SCREEN_ON_APP_WIDGETS))
+    prefs
+      .edit()
+      .putBoolean(ScreenAnnouncementSettings.SCREEN_ON_APP_WIDGETS, true)
+      .putBoolean("pref_screen_on_wifi", true)
+      .apply()
+    assertEquals(
+      listOf(
+        ScreenReadoutItem.TIME,
+        ScreenReadoutItem.NOTIFICATION_COUNT,
+        ScreenReadoutItem.WIFI,
+        ScreenReadoutItem.APP_WIDGETS,
+      ),
+      ScreenAnnouncementSettings.readoutItems(
+        prefs,
+        ScreenEvent.SCREEN_ON,
+        screenOnTime = true,
+        charging = false,
+      ),
+    )
+    // Not a status item: the status items leave it out, and it has no switch at the other events.
+    assertEquals(
+      listOf(StatusItem.WIFI),
+      ScreenAnnouncementSettings.statusItems(prefs, ScreenEvent.SCREEN_ON, charging = false),
+    )
+    for (event in listOf(ScreenEvent.SCREEN_OFF, ScreenEvent.UNLOCK)) {
+      assertFalse(
+        ScreenReadoutItem.APP_WIDGETS in
+          ScreenAnnouncementSettings.readoutItems(prefs, event, screenOnTime = true, charging = false)
       )
     }
   }

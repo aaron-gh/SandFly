@@ -129,6 +129,11 @@
         android:key="pref_screen_on_airplane_mode"
         android:summary="@string/status_item_airplane_mode_summary"
         android:title="@string/status_item_airplane_mode" />
+    <!-- The widgets chosen in Verbosity > Status readout > Widgets in status readout. -->
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="false"
+        android:key="pref_screen_on_app_widgets"
+        android:title="@string/title_app_widgets" />
   </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
 
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory

@@ -39,6 +39,11 @@ enum class ScreenReadoutItem(val status: StatusItem?) {
   MOBILE(StatusItem.MOBILE),
   RINGER(StatusItem.RINGER),
   AIRPLANE_MODE(StatusItem.AIRPLANE_MODE),
+  /**
+   * The text of the widgets chosen in Widgets in status readout, as they showed it last. Only the
+   * screen turning on reads them, after the other items, as the widgets' views are read.
+   */
+  APP_WIDGETS(null),
 }
 
 /**
@@ -68,6 +73,9 @@ object ScreenAnnouncementSettings {
    * is said without it or with no notifications.
    */
   const val SCREEN_ON_NOTIFICATION_COUNT = "pref_screen_on_notification_count"
+
+  /** The widgets chosen for the status readout when the screen turns on, in [ScreenReadoutItem.APP_WIDGETS]. */
+  const val SCREEN_ON_APP_WIDGETS = "pref_screen_on_app_widgets"
 
   /**
    * When the battery is spoken as the screen turns on: [BATTERY_OFF], [BATTERY_ALWAYS] or
@@ -145,6 +153,7 @@ object ScreenAnnouncementSettings {
     mapOf(
       SCREEN_OFF_RINGER to true,
       OVER_MEDIA to false,
+      SCREEN_ON_APP_WIDGETS to false,
     ) +
       ScreenEvent.entries.flatMap { event ->
         listOfNotNull(
@@ -238,6 +247,9 @@ object ScreenAnnouncementSettings {
       if (battery) add(ScreenReadoutItem.BATTERY)
       for ((item, end) in STATUS_SWITCHES) {
         if (isOn(prefs, event.prefix + end)) add(item)
+      }
+      if (event == ScreenEvent.SCREEN_ON && isOn(prefs, SCREEN_ON_APP_WIDGETS)) {
+        add(ScreenReadoutItem.APP_WIDGETS)
       }
     }
   }
