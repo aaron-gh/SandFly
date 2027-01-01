@@ -22,6 +22,7 @@ import androidx.annotation.StringRes
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.gesture.AppShortcutActions
 import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
 import io.github.aaron_gh.sandfly.screenreader.overview.RecentTasks
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
@@ -70,6 +71,17 @@ class AppNameSearch(
   private var matches: List<OpenAppActions.App> = emptyList()
   private var index = 0
 
+  /** The shortcuts of the app said, while they are listed, and the one said last. */
+  private var shortcuts: List<AppShortcutActions.Shortcut>? = null
+  private var shortcutIndex = 0
+  /** Counts shortcut lists asked for, so that one read for another app or letters is dropped. */
+  private var shortcutLoads = 0
+  private var shortcutTimeout: Runnable? = null
+
+  /** Whether the shortcuts of an app are listed, which swipes move through and open. */
+  val inShortcuts: Boolean
+    get() = shortcuts != null
+
   /** Whether an app is said, which opening would open. */
   val hasApp: Boolean
     get() = matches.getOrNull(index) != null
@@ -88,6 +100,7 @@ class AppNameSearch(
 
   /** Forgets the letters and reads the apps again, when the surface shows. */
   fun start() {
+    leaveShortcutList()
     letters = ""
     matches = emptyList()
     index = 0
@@ -113,6 +126,7 @@ class AppNameSearch(
 
   /** Forgets the apps and letters, when the surface closes. */
   fun stop() {
+    leaveShortcutList()
     loads++
     loaded = false
     waiting.clear()
@@ -137,6 +151,7 @@ class AppNameSearch(
    * of them.
    */
   fun find(candidates: List<String>, echo: String? = null): Boolean {
+    leaveShortcutList()
     for (candidate in candidates) {
       val found = matching(apps, candidate)
       if (found.isEmpty()) continue
@@ -153,12 +168,14 @@ class AppNameSearch(
 
   /** Sets the letters to fewer, such as after a delete, and the apps that match them. */
   fun shorten(text: String) {
+    leaveShortcutList()
     letters = text
     matches = matching(apps, text)
     index = 0
   }
 
   fun nextApp(forward: Boolean = true) {
+    leaveShortcutList()
     if (matches.size < 2) {
       speak(service.getString(R.string.handwriting_no_alternatives))
       return
@@ -203,6 +220,106 @@ class AppNameSearch(
     openInSplit(service, pipeline, app)
   }
 
+  /**
+   * Lists the shortcuts of the app said, as a long press on its icon on the home screen offers, and
+   * says the first, or "No shortcuts". Shortcuts that apps publish while they run are listed through
+   * Shizuku from Android 12, which is asked for them first, for at most [SHORTCUTS_WAIT_MS].
+   */
+  fun showShortcuts() {
+    val app = matches.getOrNull(index)
+    if (app == null) {
+      sayApp()
+      return
+    }
+    leaveShortcutList()
+    val load = shortcutLoads
+    val packageName = OpenAppActions.packageName(app.value)
+    if (packageName == null) {
+      speak(service.getString(R.string.app_shortcuts_none))
+      return
+    }
+    var read = false
+    val readShortcuts = {
+      if (!read && load == shortcutLoads) {
+        read = true
+        shortcutTimeout?.let { handler.removeCallbacks(it) }
+        shortcutTimeout = null
+        loader.execute {
+          val list =
+            try {
+              AppShortcutActions.shortcutsOf(service, packageName)
+            } catch (e: RuntimeException) {
+              LogUtils.e(TAG, "Could not list the shortcuts of %s: %s", packageName, e)
+              emptyList()
+            }
+          handler.post { if (load == shortcutLoads) showShortcutList(list) }
+        }
+      }
+    }
+    val timeout = Runnable { readShortcuts() }
+    shortcutTimeout = timeout
+    handler.postDelayed(timeout, SHORTCUTS_WAIT_MS)
+    AppShortcutActions.refreshThen(service) { readShortcuts() }
+  }
+
+  private fun showShortcutList(list: List<AppShortcutActions.Shortcut>) {
+    if (list.isEmpty()) {
+      speak(service.getString(R.string.app_shortcuts_none))
+      return
+    }
+    shortcuts = list
+    shortcutIndex = 0
+    sayShortcut()
+  }
+
+  /** Says the next or previous shortcut listed. */
+  fun nextShortcut(forward: Boolean = true) {
+    val list = shortcuts ?: return
+    if (list.size < 2) {
+      speak(service.getString(R.string.handwriting_no_alternatives))
+      return
+    }
+    shortcutIndex = (shortcutIndex + (if (forward) 1 else list.size - 1)) % list.size
+    sayShortcut()
+  }
+
+  private fun sayShortcut() {
+    val list = shortcuts ?: return
+    val shortcut = list.getOrNull(shortcutIndex) ?: return
+    speak(service.getString(R.string.handwriting_alternative, shortcut.label, shortcutIndex + 1, list.size))
+  }
+
+  /** Opens the shortcut said. */
+  fun openShortcut() {
+    val shortcut = shortcuts?.getOrNull(shortcutIndex) ?: return
+    onOpen()
+    AppShortcutActions.open(service, shortcut.value) { opened ->
+      if (opened != AppShortcutActions.Opened.YES) {
+        speak(
+          service.getString(
+            if (opened == AppShortcutActions.Opened.NEEDS_SHIZUKU) R.string.app_shortcut_needs_shizuku
+            else R.string.app_shortcut_not_opened
+          )
+        )
+      }
+    }
+  }
+
+  /** Leaves the shortcuts listed, and says the app again. */
+  fun closeShortcuts() {
+    leaveShortcutList()
+    sayApp()
+  }
+
+  /** Forgets the shortcuts listed, and drops a list still being read. */
+  private fun leaveShortcutList() {
+    shortcutLoads++
+    shortcutTimeout?.let { handler.removeCallbacks(it) }
+    shortcutTimeout = null
+    shortcuts = null
+    shortcutIndex = 0
+  }
+
   private fun speak(text: String, queue: Boolean = false) {
     pipeline.returnFeedback(
       EVENT_ID_UNTRACKED,
@@ -216,6 +333,8 @@ class AppNameSearch(
   companion object {
     private const val TAG = "AppNameSearch"
     private const val MAX_WAITING = 100
+    /** How long the shortcut list waits for Shizuku to list the shortcuts apps published. */
+    private const val SHORTCUTS_WAIT_MS = 2_000L
 
     /** Opens [app] in split screen beside the most recent other app, or says why it can't. */
     @JvmStatic

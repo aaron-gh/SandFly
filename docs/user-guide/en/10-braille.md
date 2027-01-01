@@ -321,6 +321,7 @@ In app search, type the name of an app in uncontracted braille of the braille ke
 - Swipe down or up for the next or previous app.
 - Swipe left to delete the last cell, and swipe left with two fingers to clear.
 - Swipe up with two fingers to open the app, or swipe up with three fingers to open it in split screen. When you entered app search from braille commands, braille commands show again over the app.
+- Swipe right to list the app's shortcuts, which touching and holding its icon on the home screen shows, such as a new message. SandFly announces the first shortcut, such as "Compose, 1 of 3", or "No shortcuts". Swipe down or up for the next or previous shortcut, swipe up with two fingers to open it, and swipe left to go back to the app. Typing a cell also goes back to the app search. Shortcuts that an app adds while it runs are listed as for the **App shortcuts** commands; see [](#gestures-app-shortcuts).
 - Hold dots 4, 5 and 6 and swipe down to change to the next braille keyboard language, as on the braille keyboard. The cells typed so far are cleared.
 - Swipe down with two fingers to close.
 

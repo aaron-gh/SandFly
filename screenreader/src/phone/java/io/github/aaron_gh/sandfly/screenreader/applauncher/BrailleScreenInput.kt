@@ -80,7 +80,8 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
  * - App search: the cells are read as uncontracted braille of the braille keyboard's current
  *   language, and SandFly says the first app whose name, or a word of it, starts with them. Swipes
  *   work as on the braille keyboard: up and down with one finger for the previous and next app,
- *   left to delete, up with two fingers to open the app.
+ *   left to delete, up with two fingers to open the app. Right with one finger lists the app's
+ *   shortcuts, which up and down move through, up with two fingers opens, and left leaves.
  * - Find: the cells are read as uncontracted braille, as in app search, and form the text that Find
  *   text, Find next text and Find previous text look for on the screen. Right with one finger
  *   types a space, left deletes, up or right with two fingers finds.
@@ -826,8 +827,10 @@ class BrailleScreenInput(
         if (mode == Mode.COMMANDS) return runKeyboardActionAsCommand(swipe)
         if (mode != Mode.APPS) return false
         restartIdleTimer()
+        if (search.inShortcuts) return onShortcutSwipe(swipe)
         val action: () -> Unit =
           when (swipe.touchCount to swipe.direction) {
+            1 to Swipe.Direction.RIGHT -> search::showShortcuts
             1 to Swipe.Direction.UP -> { -> search.nextApp(forward = false) }
             1 to Swipe.Direction.DOWN -> { -> search.nextApp() }
             1 to Swipe.Direction.LEFT -> ::deleteCell
@@ -863,6 +866,18 @@ class BrailleScreenInput(
 
       override fun onHoldProduced(pointersHeldCount: Int): Boolean = false
     }
+
+  /** Moves through the shortcuts of the app found, opens one, or goes back to the app. */
+  private fun onShortcutSwipe(swipe: Swipe): Boolean {
+    when (swipe.touchCount to swipe.direction) {
+      1 to Swipe.Direction.UP -> search.nextShortcut(forward = false)
+      1 to Swipe.Direction.DOWN -> search.nextShortcut()
+      2 to Swipe.Direction.UP -> search.openShortcut()
+      1 to Swipe.Direction.LEFT -> search.closeShortcuts()
+      else -> return false
+    }
+    return true
+  }
 
   /** Types, deletes or finds the text to find, or leaves Find. */
   private fun onFindSwipe(swipe: Swipe): Boolean {
