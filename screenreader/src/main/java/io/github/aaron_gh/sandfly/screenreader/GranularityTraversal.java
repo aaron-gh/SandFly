@@ -125,7 +125,9 @@ public final class GranularityTraversal {
   /** Where a copying mode change is said, for tests; null says it through the pipeline. */
   @Nullable private ChangeSink changeSink;
 
-  /** Why the last character move was left to the app, for the move note; null when it was made here. */
+  /**
+   * Why the last character move was left to the app, for the move note; null when it was made here.
+   */
   @Nullable private String characterMoveDeclined;
 
   private final Handler mainHandler = new Handler(Looper.getMainLooper());
@@ -824,17 +826,6 @@ public final class GranularityTraversal {
     return range;
   }
 
-  /**
-   * Whether the character move from {@code current} is made here rather than by the app. Outside
-   * copying mode it is made here only where the app's own character goes over a different text. In
-   * copying mode the app's move is a selection extension that an app may ignore, and it clears the
-   * selection at a space, so every character of a text with a word the app cannot reach is moved
-   * here.
-   */
-  /**
-   * Whether a text the app moves through itself, in a web page or a plain view, has a character the
-   * app cannot reach, which is the only reason to take its character moves over.
-   */
   /** Why the last character move was left to the app, or an empty string when it was made here. */
   String characterMoveDeclined() {
     String declined = characterMoveDeclined;
@@ -892,6 +883,13 @@ public final class GranularityTraversal {
     return !TextUtils.isEmpty(text) && hasCharacterTheAppCannotReach(text);
   }
 
+  /**
+   * Whether the character move from {@code current} is made here rather than by the app. A text
+   * with a character the app cannot reach has every one of its character moves made here, in
+   * copying mode as outside it: the app's own move there may go over a whole cluster. Any other
+   * text has its moves made here only outside copying mode, and only where the app's own character
+   * goes over a different text, so that in copying mode the app's own selection stays the only one.
+   */
   private boolean takesOverCharacterMove(
       CharSequence text, int current, boolean forward, boolean selectionMode) {
     if (hasCharacterTheAppCannotReach(text)) {
@@ -914,6 +912,10 @@ public final class GranularityTraversal {
    * Whether {@code text} has a character the app's own character rule cannot reach: a letter of a
    * Brahmic script and a mark after it, which the app moves over as one cluster. A text with no
    * such character, such as English, has none of them.
+   */
+  /**
+   * Whether a text the app moves through itself, in a web page or a plain view, has a character the
+   * app cannot reach, which is the only reason to take its character moves over.
    */
   static boolean hasCharacterTheAppCannotReach(CharSequence text) {
     String string = text.toString();
@@ -958,7 +960,7 @@ public final class GranularityTraversal {
   }
 
   /** The character to move over from {@code current} in {@code text}, whoever moves it. */
-  int[] sandFlyCharacter(CharSequence text, int current, boolean forward) {
+  int @Nullable [] sandFlyCharacter(CharSequence text, int current, boolean forward) {
     TextSegmentIterator iterator =
         GranularityIterator.getIteratorForGranularity(text, CursorGranularity.CHARACTER.value);
     return forward ? iterator.following(current) : iterator.preceding(current);
@@ -968,7 +970,7 @@ public final class GranularityTraversal {
    * The character to move over from {@code current} in {@code text}, or null when the app's own
    * character goes over the same text.
    */
-  int[] characterInFrameworkText(CharSequence text, int current, boolean forward) {
+  int @Nullable [] characterInFrameworkText(CharSequence text, int current, boolean forward) {
     int[] range = sandFlyCharacter(text, current, forward);
     if (range == null) {
       return null;
@@ -1084,8 +1086,8 @@ public final class GranularityTraversal {
       }
     }
     if (!selectionMode) {
-      // In copying mode the app's own selection event says what is selected, and the traversed text
-      // would say the same move a second time.
+      // In copying mode the move is said from the selection itself, whether the app says it or it
+      // is said here, and the traversed text would say it a second time.
       sendViewTextTraversedAtGranularityEvent(
           range[0], range[1], forward, text, granularity, node, eventId);
     }
@@ -1218,11 +1220,11 @@ public final class GranularityTraversal {
   }
 
   /**
-   * Keeps what the move selected or deselected to be said here unless the app says it first. The app
-   * answers a move in a field with a selection event of its own. It says the move where the start of
-   * the selection stays put and its end moves, which is how its event is read; where the start moves
-   * instead, as a selection grown towards the start or one given up from its start, it says nothing,
-   * so those moves are said here.
+   * Keeps what the move selected or deselected to be said here unless the app says it first. The
+   * app answers a move in a field with a selection event of its own. It says the move where the
+   * start of the selection stays put and its end moves, which is how its event is read; where the
+   * start moves instead, as a selection grown towards the start or one given up from its start, it
+   * says nothing, so those moves are said here.
    *
    * <p>The ranges are worked out here rather than taken from the selection of copying mode: a field
    * keeps the app's own selection, so copying mode never records one for it, and the change would

@@ -27,10 +27,11 @@ import java.text.Normalizer;
  * write a word, are a character each: a vowel sign, a virama and an anusvara are stops of their
  * own, so that editing lands on each of them. A letter of any other script keeps the app's own
  * character, because the change is for the scripts whose words end in these marks, and the
- * character unit of a script that writes none is not changed here. Two code points that are one character once composed, such as the two
- * parts of a two-part vowel sign, are one character, so that a mark that is written in two parts is
- * one stop either way. A grapheme cluster that is not a letter with marks, such as an emoji, a digit
- * with its marks or a surrogate pair, stays one character, as it is for the app.
+ * character unit of a script that writes none is not changed here. Two code points that are one
+ * character once composed, such as the two parts of a two-part vowel sign, are one character, so
+ * that a mark that is written in two parts is one stop either way. A grapheme cluster that is not a
+ * letter with marks, such as an emoji, a digit with its marks or a surrogate pair, stays one
+ * character, as it is for the app.
  */
 public final class CharacterSegments {
 
