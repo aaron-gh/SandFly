@@ -6542,6 +6542,8 @@
     <!-- Choice of PIN pad typing: lifting the finger on a PIN pad key types it. [CHAR LIMIT=NONE] -->
     <string name="value_pin_pad_typing_lift_to_type">Lift to type</string>
 
+    <!-- Value of the setting Touch and hold delay when typing with which holding a keyboard key never long-presses it. [CHAR LIMIT=20] -->
+    <string name="value_typing_long_press_off" tools:ignore="MissingTranslation">Off</string>
     <!-- Label for type and hold duration. [CHAR LIMIT=NONE]-->
     <string name="value_typing_long_press_500ms">0.5 seconds</string>
     <!-- Title for the maximum time between taps of a one-finger multi-tap gesture. [CHAR LIMIT=NONE]-->
