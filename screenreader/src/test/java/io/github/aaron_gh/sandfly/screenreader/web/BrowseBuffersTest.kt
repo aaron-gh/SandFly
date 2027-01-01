@@ -9,6 +9,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -577,6 +578,122 @@ class BrowseBuffersTest {
     // Read again: the buffer has the link where it is.
     val again = BrowseBuffers.build(wrap(page))
     assertTrue(BrowseBuffers.isPlaceCurrent(page.windowId, again, 300f, 325f))
+  }
+
+  @Test
+  fun onlyAnUnreportedFocusConfirmedByThePageCanContinueBackwardEntry() {
+    val first = buffer.items.first().node
+    shadowOf(first.unwrap()).setRefreshReturnValue(true)
+    first.isAccessibilityFocused = true
+    BrowseBuffers.onFocusSet(first, false)
+    assertNull(BrowseBuffers.unreportedBackwardPivot(buffer))
+    val item = buffer.items.last().node
+    shadowOf(item.unwrap()).setRefreshReturnValue(true)
+    item.isAccessibilityFocused = true
+    BrowseBuffers.onFocusSet(item, false)
+    assertNull(BrowseBuffers.unreportedBackwardPivot(BrowseBuffer(wrap(page), buffer.items.dropLast(1))))
+    assertEquals(item, BrowseBuffers.unreportedBackwardPivot(buffer))
+    item.isAccessibilityFocused = false
+    assertNull(BrowseBuffers.unreportedBackwardPivot(buffer))
+    item.isAccessibilityFocused = true
+    shadowOf(item.unwrap()).setRefreshReturnValue(false)
+    assertNull(BrowseBuffers.unreportedBackwardPivot(buffer))
+    shadowOf(item.unwrap()).setRefreshReturnValue(true)
+    BrowseBuffers.isLateFocusEvent(item)
+    assertNull(BrowseBuffers.unreportedBackwardPivot(buffer))
+  }
+
+  @Test
+  fun enteringBackwardsWaitsForTheEndThroughSeveralPartialReads() {
+    val root = wrap(page)
+    BrowseBuffers.markPageChanged(root.windowId)
+    val focused = mutableListOf<AccessibilityNodeInfoCompat>()
+    BrowseBuffers.afterPageEnd(root) { focused.add(it.fromEnd(1)) }
+    for (length in 1 until buffer.size) {
+      BrowseBuffers.onReadProgress(root.windowId, root, buffer.items.take(length))
+      assertTrue(BrowseBuffers.hasPendingMoves())
+      assertTrue(focused.isEmpty())
+    }
+    BrowseBuffers.finishRead(root.windowId, root, buffer.items, true, 0)
+    assertEquals(listOf(wrap(columnHeader)), focused)
+    assertFalse(BrowseBuffers.hasPendingMoves())
+  }
+
+  @Test
+  fun ordinaryMovesStillRunWhenMoreOfThePageIsRead() {
+    val root = wrap(page)
+    val called = mutableListOf<Boolean>()
+    BrowseBuffers.markPageChanged(root.windowId)
+    BrowseBuffers.afterWholeRead(root.windowId) { called.add(it) }
+    BrowseBuffers.onReadProgress(root.windowId, root, buffer.items.take(2))
+    assertEquals(listOf(false), called)
+    assertFalse(BrowseBuffers.hasPendingMoves())
+  }
+
+  @Test
+  fun aDifferentFocusCancelsBackwardEntry() {
+    val root = wrap(page)
+    BrowseBuffers.afterPageEnd(root) { error("Focus already moved") }
+    BrowseBuffers.onFocusSet(wrap(link), true)
+    BrowseBuffers.finishRead(root.windowId, root, buffer.items, true, 0)
+    assertFalse(BrowseBuffers.hasPendingMoves())
+  }
+
+  @Test
+  fun backwardEntryUsesTheLastAvailableItemWhenTheFinalReadIsIncomplete() {
+    val root = wrap(page)
+    val part = buffer.items.take(2)
+    val focused = mutableListOf<AccessibilityNodeInfoCompat>()
+    BrowseBuffers.markPageChanged(root.windowId)
+    BrowseBuffers.afterPageEnd(root) {
+      assertFalse(it.complete)
+      focused.add(it.fromEnd(1))
+    }
+    BrowseBuffers.onReadProgress(root.windowId, root, part)
+    assertTrue(focused.isEmpty())
+    assertTrue(BrowseBuffers.hasPendingMoves())
+    BrowseBuffers.finishRead(root.windowId, root, part, complete = false, changesAtStart = 0)
+    assertEquals(listOf(wrap(paragraph)), focused)
+    assertFalse(BrowseBuffers.hasPendingMoves())
+  }
+
+  @Test
+  fun aMissingEmptyOrReplacedPageHasNoEndToFocus() {
+    val root = wrap(page)
+    fun finish(page: AccessibilityNodeInfoCompat, items: List<BrowseItem>?, complete: Boolean) {
+      BrowseBuffers.build(root)
+      BrowseBuffers.afterPageEnd(root) { error("No end on the original page") }
+      BrowseBuffers.finishRead(root.windowId, page, items, complete, 0)
+      assertFalse(BrowseBuffers.hasPendingMoves())
+    }
+
+    finish(root, null, complete = false)
+    finish(root, emptyList(), complete = true)
+    finish(root, emptyList(), complete = false)
+    finish(wrap(node(Rect(), "rootWebArea")), buffer.items, complete = true)
+    finish(wrap(node(Rect(), "rootWebArea")), buffer.items.take(2), complete = false)
+  }
+
+  @Test
+  fun changingDirectionCancelsBackwardEntryEvenWhenTheReadFinishes() {
+    val root = wrap(page)
+    BrowseBuffers.afterPageEnd(root) { error("The move was cancelled") }
+    BrowseBuffers.dropPendingMove()
+    BrowseBuffers.finishRead(root.windowId, root, buffer.items, true, 0)
+    assertFalse(BrowseBuffers.hasPendingMoves())
+  }
+
+  @Test
+  fun backwardStepsStayWithinTheActiveDialog() {
+    val dialog = wrap(node(Rect(), "dialog"))
+    val items = buffer.items.mapIndexed { i, item ->
+      if (i == 1 || i == 2) BrowseItem(item.node, item.bounds, item.ancestors + dialog, true) else item
+    }
+    val modal = BrowseBuffer(wrap(page), items)
+    assertEquals(1..2, modal.scope)
+    assertEquals(wrap(link), modal.fromEnd(1))
+    assertEquals(wrap(paragraph), modal.fromEnd(2))
+    assertEquals(wrap(paragraph), modal.fromEnd(5))
   }
 
   private companion object {
