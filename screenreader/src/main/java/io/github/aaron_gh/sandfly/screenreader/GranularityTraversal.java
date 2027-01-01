@@ -17,6 +17,7 @@
 package io.github.aaron_gh.sandfly.screenreader;
 
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.MOVE_CURSOR;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.SET_SELECTION;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -738,26 +739,35 @@ public final class GranularityTraversal {
       int previousEnd = node.getTextSelectionEnd();
       int start = cursor;
       int end = cursor;
+      int anchorEnd = cursor;
       if (selectionMode) {
-        int anchor = selectionAnchor(node, text, forward);
-        start = Math.min(anchor, cursor);
-        end = Math.max(anchor, cursor);
+        anchorEnd = selectionAnchor(node, text, forward);
+        start = Math.min(anchorEnd, cursor);
+        end = Math.max(anchorEnd, cursor);
         if (start == end) {
           // Nothing is left selected, so the next move starts a new selection where it is.
           selectionAnchors.remove(node);
         } else {
-          selectionAnchors.put(node, anchor);
+          selectionAnchors.put(node, anchorEnd);
         }
       }
-      Bundle args = new Bundle();
-      args.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_START_INT, start);
-      args.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_END_INT, end);
-      if (pipelineReturner.isPresent()) {
-        pipelineReturner
-            .get()
-            .returnFeedback(
-                eventId,
-                Feedback.nodeAction(node, AccessibilityNodeInfoCompat.ACTION_SET_SELECTION, args));
+      if (selectionMode && editing) {
+        // A field's own moves extend from the end of the selection that is not its anchor, and the
+        // accessibility action leaves the lower end as the anchor, so the selection is set from the
+        // anchor to the cursor, through the input connection where there is one.
+        setSelectionFromAnchor(node, anchorEnd, cursor, eventId);
+      } else {
+        Bundle args = new Bundle();
+        args.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_START_INT, start);
+        args.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_END_INT, end);
+        if (pipelineReturner.isPresent()) {
+          pipelineReturner
+              .get()
+              .returnFeedback(
+                  eventId,
+                  Feedback.nodeAction(
+                      node, AccessibilityNodeInfoCompat.ACTION_SET_SELECTION, args));
+        }
       }
       if (selectionMode && editing) {
         // A field's own event is what says a selection, and it says nothing for a selection grown
@@ -771,6 +781,26 @@ public final class GranularityTraversal {
       sendViewTextTraversedAtGranularityEvent(
           range[0], range[1], forward, text, granularity, node, eventId);
     }
+  }
+
+  /**
+   * Sets the selection of a field from {@code anchor} to {@code cursor}, keeping {@code anchor} as
+   * the anchor of it, so that the field's own moves extend from the end the move goes towards.
+   */
+  private void setSelectionFromAnchor(
+      AccessibilityNodeInfoCompat node, int anchor, int cursor, EventId eventId) {
+    pipelineReturner.ifPresent(
+        feedbackReturner ->
+            feedbackReturner.returnFeedback(
+                Feedback.create(
+                    eventId,
+                    Feedback.part()
+                        .setEdit(
+                            Feedback.edit(node, SET_SELECTION)
+                                .setRangeStart(anchor)
+                                .setRangeEnd(cursor)
+                                .build())
+                        .build())));
   }
 
   /**

@@ -572,6 +572,8 @@ class Actors {
                 editor.moveCursorOverText(edit.node(), edit.cursorIndex(), edit.text(), eventId);
             case SELECT_RANGE ->
                 editor.selectRange(edit.node(), edit.rangeStart(), edit.rangeEnd(), eventId);
+            case SET_SELECTION ->
+                editor.setSelection(edit.node(), edit.rangeStart(), edit.rangeEnd(), eventId);
             case COPY_RANGE ->
                 editor.copyRange(edit.node(), edit.rangeStart(), edit.rangeEnd(), eventId);
             case CUT_RANGE ->

@@ -815,6 +815,43 @@ public class TextEditActor {
    * Selects {@code start} to {@code end} in edit-text, without the selection change being read,
    * and says the selected text. Not in password fields.
    */
+  /**
+   * Sets the selection of {@code node} from {@code start} to {@code end}, keeping {@code start} as
+   * the anchor, and says nothing. A field's own moves extend from the end that is not the anchor,
+   * so which end of the selection is the anchor is where its next move goes.
+   */
+  public boolean setSelection(
+      @Nullable AccessibilityNodeInfoCompat node, int start, int end, EventId eventId) {
+    if (node == null || node.isPassword()) {
+      return false;
+    }
+    if (setSelectionThroughInputConnection(start, end)) {
+      return true;
+    }
+    return setSelectionQuietly(node, start, end, eventId);
+  }
+
+  /**
+   * Sets the selection through the input connection, which keeps which end of it is the anchor. It
+   * is only there from Android 13, where an accessibility service has one.
+   */
+  private boolean setSelectionThroughInputConnection(int start, int end) {
+    if (!FeatureSupport.supportInputConnectionByA11yService()) {
+      return false;
+    }
+    InputMethod inputMethod = service.getInputMethod();
+    if (inputMethod == null) {
+      return false;
+    }
+    InputMethod.AccessibilityInputConnection inputConnection =
+        inputMethod.getCurrentInputConnection();
+    if (inputConnection == null) {
+      return false;
+    }
+    inputConnection.setSelection(start, end);
+    return true;
+  }
+
   public boolean selectRange(
       @Nullable AccessibilityNodeInfoCompat node, int start, int end, EventId eventId) {
     @Nullable CharSequence range = rangeText(node, start, end);

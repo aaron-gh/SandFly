@@ -119,6 +119,32 @@ class WordSelectionAnnouncementTest {
   }
 
   @Test
+  fun aMoveBackPastTheAnchorKeepsTheAnchorWhereItIs() {
+    val node = editText(text.length)
+    val selections = mutableListOf<Pair<Int, Int>>()
+    val traversal =
+      GranularityTraversal(SilentPhoneticLetters(), CopySelection().apply { start() }, null).apply {
+        setPipelineFeedbackReturner { feedback ->
+          for (part in feedback.failovers()) {
+            val edit = part.edit() ?: continue
+            if (edit.action() != Feedback.EditText.Action.SET_SELECTION) {
+              continue
+            }
+            selections += edit.rangeStart() to edit.rangeEnd()
+            node.setTextSelection(edit.rangeStart(), edit.rangeEnd())
+          }
+          true
+        }
+      }
+    repeat(2) { traversal.traverseWordInFrameworkText(node, false, true, null) }
+    // The end the selection began at stays the anchor and the cursor moves away from it, so the
+    // field's own moves extend from the end the reading is going towards.
+    assertEquals(2, selections.size)
+    assertTrue(selections.all { (anchor, _) -> anchor == text.length })
+    assertTrue(selections[1].second < selections[0].second)
+  }
+
+  @Test
   fun aSelectionCollapsedOnItsAnchorIsLeftToTheField() {
     val node = editText(0)
     val harness = harness(node)

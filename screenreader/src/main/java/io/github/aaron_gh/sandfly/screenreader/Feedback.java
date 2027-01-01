@@ -1551,6 +1551,7 @@ public abstract class Feedback {
       MOVE_CURSOR, // Requires cursor index.
       MOVE_CURSOR_OVER_TEXT, // Requires cursor index. Says text, the text passed over.
       SELECT_RANGE, // Requires range start and end.
+      SET_SELECTION, // Requires range start, the anchor, and end, the cursor. Says nothing.
       COPY_RANGE, // Requires range start and end.
       CUT_RANGE, // Requires range start and end.
       DELETE_RANGE, // Requires range start and end.
