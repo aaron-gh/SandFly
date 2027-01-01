@@ -142,7 +142,7 @@ public final class CharacterSegments {
    * Malayalam and Sinhala. A letter of any other script, and anything that is not a letter, keeps
    * the character the app moves over whole.
    */
-  private static boolean isBrahmicLetter(int codePoint) {
+  public static boolean isBrahmicLetter(int codePoint) {
     if (!Character.isLetter(codePoint)) {
       return false;
     }

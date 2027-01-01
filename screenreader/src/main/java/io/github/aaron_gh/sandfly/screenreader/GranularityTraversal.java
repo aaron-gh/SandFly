@@ -918,6 +918,11 @@ public final class GranularityTraversal {
    */
   static boolean hasCharacterTheAppCannotReach(CharSequence text) {
     String string = text.toString();
+    if (!hasBrahmicLetterWithMark(string)) {
+      // No letter of a Brahmic script has a mark after it, so no character here is one the app
+      // cannot reach: the clusters need not be walked at all.
+      return false;
+    }
     BreakIterator clusters = BreakIterator.getCharacterInstance(Locale.getDefault());
     clusters.setText(string);
     int start = clusters.first();
@@ -929,6 +934,26 @@ public final class GranularityTraversal {
       }
       start = end;
       end = clusters.following(start);
+    }
+    return false;
+  }
+
+  /**
+   * Whether {@code text} has a letter of a Brahmic script followed by a mark, which is the only
+   * place a character the app cannot reach can be.
+   */
+  private static boolean hasBrahmicLetterWithMark(String text) {
+    int previous = -1;
+    for (int i = 0; i < text.length(); ) {
+      int codePoint = text.codePointAt(i);
+      int type = Character.getType(codePoint);
+      if ((type == Character.NON_SPACING_MARK || type == Character.COMBINING_SPACING_MARK)
+          && previous >= 0
+          && CharacterSegments.isBrahmicLetter(previous)) {
+        return true;
+      }
+      previous = codePoint;
+      i += Character.charCount(codePoint);
     }
     return false;
   }
