@@ -178,6 +178,68 @@ class BrowseBuffersTest {
     assertEquals(emptyList<IntRange>(), BrowseTextCursor.words(" \u00AD "))
   }
 
+  // The target was in the first row. Its slot now belongs to another button with
+  // the same name. The old row, if still in this list, is now the second one.
+  private fun movedButton(
+    listRole: String = "list",
+    live: Boolean = true,
+    movedOut: Boolean = false,
+    label: String = "Details",
+    role: String = "button",
+    oldIndex: Int = 0,
+    rowRole: String = "listItem",
+  ): Pair<AccessibilityNodeInfoCompat?, AccessibilityNodeInfoCompat> {
+    val replacement = text(label, role)
+    val moved = block(rowRole, replacement)
+    shadowOf(moved).setRefreshReturnValue(live)
+    val other = text("Details", "button")
+    val first = block("listItem", other)
+    val list = if (movedOut) block(listRole, first) else block(listRole, first, moved)
+    val page = block("rootWebArea", list)
+    if (movedOut) shadowOf(page).addChild(block("list", moved))
+    val original = wrap(text("Details", "button"))
+    fun entry(button: AccessibilityNodeInfoCompat, row: AccessibilityNodeInfo, i: Int) =
+      BrowseItem(
+        button,
+        Rect(),
+        listOf(wrap(page), wrap(list), wrap(row)),
+        true,
+        "Details",
+        path = intArrayOf(0, i, 0),
+      )
+    val items = listOf(entry(original, moved, oldIndex), entry(wrap(other), first, 1))
+    return BrowseBuffers.findAgain(BrowseBuffer(wrap(page), items), 0) to wrap(replacement)
+  }
+
+  @Test
+  fun aRedrawnButtonInTheSameRowCanBeFoundAfterAnInsertion() {
+    val (found, expected) = movedButton()
+    assertEquals(expected, found)
+  }
+
+  @Test
+  fun aRedrawnButtonCanMoveUpFromBeyondTheNewEndOfItsList() {
+    val (found, expected) = movedButton(oldIndex = 3)
+    assertEquals(expected, found)
+  }
+
+  @Test
+  fun aRowThatIsGoneOrInAnotherListCannotSupplyTheButton() {
+    assertTrue(movedButton(live = false).first == null)
+    assertTrue(movedButton(movedOut = true).first == null)
+  }
+
+  @Test
+  fun theButtonInTheMovedRowStillNeedsItsOriginalNameAndRole() {
+    assertTrue(movedButton(label = "Close").first == null)
+    assertTrue(movedButton(role = "link").first == null)
+  }
+
+  @Test
+  fun aNonListDoesNotLookUpTheChildByItsFormerRow() {
+    assertTrue(movedButton(listRole = "group").first == null)
+  }
+
   private fun pageOf(vararg children: AccessibilityNodeInfo): BrowseBuffer {
     BrowseBuffers.clear()
     val root = node(Rect(0, 200, 1080, 2300), "rootWebArea").apply { className = "android.webkit.WebView" }

@@ -631,8 +631,19 @@ object BrowseBuffers {
     var node = buffer.root
     for (level in 0 until item.path.size - 1) {
       val i = item.path[level]
-      if (i >= node.childCount) return null
-      node = node.getChild(i) ?: return null
+      val child = if (i < node.childCount) node.getChild(i) else null
+      // Rows may have moved while a button was redrawn. Prefer the same row if
+      // the page still has it directly under the same list.
+      val row = item.ancestors.getOrNull(level + 1)
+      if (row != null && row != child && item.ancestors[level] == node && chromeRole(node) == "list") {
+        @Suppress("DEPRECATION") // Leave the buffer's copy alone.
+        val current = AccessibilityNodeInfoCompat.obtain(row)
+        if (current.refresh() && current.parent == node && chromeRole(current) == chromeRole(row)) {
+          node = current
+          continue
+        }
+      }
+      node = child ?: return null
     }
     // The page may have added or removed items before it, as a menu does while its sections load:
     // the item is looked for among the nodes near its old place too.
@@ -645,7 +656,10 @@ object BrowseBuffers {
         val candidate = parent.getChild(i) ?: continue
         if (chromeRole(candidate) == chromeRole(item.node) &&
             textOf(candidate) == textOf(item.node)) {
-          return candidate
+          // A list can move another row's identically labelled button into this slot.
+          // Focusing a stop already in the buffer would resume from that other row.
+          val known = buffer.itemIndex(candidate)
+          return candidate.takeIf { known < 0 || known == index }
         }
       }
     }
