@@ -22,8 +22,8 @@ import org.json.JSONObject
 import org.json.JSONTokener
 
 /**
- * Files of the voice effects of one output, to share: the gain of each equalizer band and the
- * level of each effect, as a JSON object.
+ * Files of the voice effects of one output or saved preset, to share: the gain of each equalizer
+ * band and the level of each effect, as a JSON object.
  *
  * ```
  * {
@@ -55,6 +55,11 @@ object VoiceEffectsFile {
   private const val FIELD_VERSION = "version"
   private const val FIELD_GAINS = "gains"
   private const val FIELD_EFFECTS = "effects"
+
+  /** The file name endings that [presetName] leaves out. */
+  private val FILE_EXTENSIONS = listOf(".json", ".txt")
+
+  private val CONTROL_CHARACTERS = Regex("\\p{Cntrl}")
 
   private val FIELDS = setOf(FIELD_FORMAT, FIELD_VERSION, FIELD_GAINS, FIELD_EFFECTS)
 
@@ -134,6 +139,23 @@ object VoiceEffectsFile {
       levels[effect] = level.coerceIn(0L, SpeechEqualizer.MAX_EFFECT_LEVEL.toLong()).toInt()
     }
     return Result.Read(Values(gainValues, levels))
+  }
+
+  /**
+   * A preset name made from [fileName], the name of a file of this format: without ".json" or
+   * ".txt" at its end, with control characters as spaces, and cut as
+   * [SpeechEqualizer.cleanPresetName] cuts names; empty if none.
+   */
+  @JvmStatic
+  fun presetName(fileName: String?): String {
+    var name = fileName.orEmpty()
+    for (extension in FILE_EXTENSIONS) {
+      if (name.endsWith(extension, ignoreCase = true)) {
+        name = name.dropLast(extension.length)
+        break
+      }
+    }
+    return SpeechEqualizer.cleanPresetName(name.replace(CONTROL_CHARACTERS, " "))
   }
 
   /** [item] if it is a whole number, or null. */

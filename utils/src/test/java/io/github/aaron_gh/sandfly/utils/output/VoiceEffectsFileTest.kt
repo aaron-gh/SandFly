@@ -143,4 +143,28 @@ class VoiceEffectsFileTest {
     val padded = VoiceEffectsFile.format(values).replace("{", "{" + " ".repeat(VoiceEffectsFile.MAX_BYTES))
     assertEquals(VoiceEffectsFile.Result.NotRead, VoiceEffectsFile.parse(padded))
   }
+
+  @Test
+  fun presetNameIsTheFileNameWithoutItsEnding() {
+    assertEquals("Warm voice", VoiceEffectsFile.presetName("Warm voice.json"))
+    assertEquals("Warm voice", VoiceEffectsFile.presetName("Warm voice.JSON"))
+    assertEquals("Warm voice", VoiceEffectsFile.presetName("Warm voice.txt"))
+    assertEquals("Warm voice (1)", VoiceEffectsFile.presetName("Warm voice (1).json"))
+    assertEquals("v1.2 speaker", VoiceEffectsFile.presetName("v1.2 speaker"))
+    assertEquals("Warm.json", VoiceEffectsFile.presetName("Warm.json.txt"))
+  }
+
+  @Test
+  fun presetNameWithoutFileNameIsEmpty() {
+    assertEquals("", VoiceEffectsFile.presetName(null))
+    assertEquals("", VoiceEffectsFile.presetName(".json"))
+    assertEquals("", VoiceEffectsFile.presetName("  .json"))
+  }
+
+  @Test
+  fun presetNameHasNoControlCharactersAndIsCut() {
+    assertEquals("A B", VoiceEffectsFile.presetName("\tA\nB\u0000.json"))
+    val long = "x".repeat(SpeechEqualizer.MAX_PRESET_NAME_LENGTH + 20) + ".json"
+    assertEquals(SpeechEqualizer.MAX_PRESET_NAME_LENGTH, VoiceEffectsFile.presetName(long).length)
+  }
 }
