@@ -161,6 +161,8 @@ class BrowseBuffersTest {
     assertEquals(".", last.text)
     assertEquals(null, last.item)
     BrowseTextCursor.reset()
+    // The full stop is a word of its own, as in Chrome's own moves by word.
+    assertEquals(".", BrowseTextCursor.move(buffer, wrap(paragraph), byCharacter = false, forward = false)!!.text)
     assertEquals("developers", BrowseTextCursor.move(buffer, wrap(paragraph), byCharacter = false, forward = false)!!.text)
     BrowseTextCursor.reset()
     val previous = BrowseTextCursor.move(buffer, headingItem, byCharacter = true, forward = false)!!
@@ -169,8 +171,11 @@ class BrowseBuffersTest {
   }
 
   @Test
-  fun wordsLeaveOutSpacesAndPunctuation() {
-    assertEquals(listOf(0 until 5, 6 until 10), BrowseTextCursor.words("Share code."))
+  fun wordsKeepPunctuationAndLeaveOutSpaces() {
+    assertEquals(listOf(0 until 5, 5 until 6, 7 until 11, 11 until 12), BrowseTextCursor.words("Share, code."))
+    // A no-break space and a soft hyphen on their own are not words.
+    assertEquals(listOf(0 until 1, 2 until 3), BrowseTextCursor.words("a\u00A0b"))
+    assertEquals(emptyList<IntRange>(), BrowseTextCursor.words(" \u00AD "))
   }
 
   private fun pageOf(vararg children: AccessibilityNodeInfo): BrowseBuffer {

@@ -118,7 +118,11 @@ object BrowseTextCursor {
     return null
   }
 
-  /** The words of [text], as ranges of their characters. */
+  /**
+   * The words of [text], as ranges of their characters. Punctuation and other symbols are words of
+   * their own, as in Chrome's own moves by word, so that a move by word stops at the end of each
+   * sentence; spaces and invisible characters are not.
+   */
   @VisibleForTesting
   @JvmStatic
   fun words(text: String): List<IntRange> {
@@ -128,12 +132,19 @@ object BrowseTextCursor {
     var start = iterator.first()
     var end = iterator.next()
     while (end != BreakIterator.DONE) {
-      if ((start until end).any { Character.isLetterOrDigit(text[it]) }) words.add(start until end)
+      if ((start until end).any { isShown(text[it]) }) words.add(start until end)
       start = end
       end = iterator.next()
     }
     return words
   }
+
+  /** Whether [c] is a character that shows, rather than a space or an invisible control. */
+  private fun isShown(c: Char): Boolean =
+    !Character.isWhitespace(c) &&
+      !Character.isSpaceChar(c) &&
+      !Character.isISOControl(c) &&
+      Character.getType(c) != Character.FORMAT.toInt()
 
   /** What an item says as text: its own text, or its description, as for a link. */
   @JvmStatic
