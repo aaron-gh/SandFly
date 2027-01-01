@@ -162,7 +162,11 @@ class ApiKeyBoxesTest {
     assertEquals("key-1", editor.keys().first())
     assertEquals("key-${ApiKeyBoxes.MAX_PASTED_KEYS}", editor.keys().last())
     assertEquals(
-      context.getString(R.string.gemini_api_key_pasted_skipped, ApiKeyBoxes.MAX_PASTED_KEYS),
+      context.resources.getQuantityString(
+        R.plurals.gemini_api_key_pasted_skipped,
+        ApiKeyBoxes.MAX_PASTED_KEYS,
+        ApiKeyBoxes.MAX_PASTED_KEYS,
+      ),
       ShadowToast.getTextOfLatestToast(),
     )
   }
