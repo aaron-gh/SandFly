@@ -832,11 +832,6 @@ public final class GranularityTraversal {
     return declined == null ? "" : declined;
   }
 
-  /** Whether {@code node} is text the app moves through itself, in a web page or a plain view. */
-  boolean movesThroughTextItself(AccessibilityNodeInfoCompat node) {
-    return appMovesThroughText(node);
-  }
-
   private boolean appMovesThroughText(AccessibilityNodeInfoCompat node) {
     return node.getMovementGranularities() != 0
         && !TextUtils.isEmpty(AccessibilityNodeInfoUtils.getText(node))
@@ -1332,28 +1327,6 @@ public final class GranularityTraversal {
   /** Whether the app did not take a range set in its own text, so the selection is kept here. */
   private boolean refusesRangeInItsText(AccessibilityNodeInfoCompat node) {
     return textsLeftToTheApp.contains(node);
-  }
-
-  /**
-   * Says what a move the app made itself in copying mode selected or deselected. A text the app
-   * moves through says a selection it grew forward with an event of its own and says nothing for
-   * one grown towards the start, so the change is said here.
-   */
-  void announceAppMove(AccessibilityNodeInfoCompat node, int previousStart, int previousEnd) {
-    if (!node.refresh()) {
-      return;
-    }
-    CharSequence text = AccessibilityNodeInfoUtils.getText(node);
-    if (TextUtils.isEmpty(text)) {
-      return;
-    }
-    int start = node.getTextSelectionStart();
-    int end = node.getTextSelectionEnd();
-    if (start < 0 || end < 0 || start > text.length() || end > text.length()) {
-      return;
-    }
-    CharSequence[] change = difference(text, previousStart, previousEnd, start, end);
-    announceAfterDelay(node, change[0], change[1], /* appSaysIt= */ false);
   }
 
   /**

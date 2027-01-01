@@ -344,7 +344,7 @@ public class CursorGranularityManager {
     return copySelection;
   }
 
-  /** Says what a copying mode move selected and deselected, for a move made outside the traversal. */
+  /** Says what a copying mode move selected and deselected, outside the traversal. */
   public void announceCopyChange(CharSequence selected, CharSequence deselected) {
     granularityTraversal.announceCopyChange(selected, deselected);
   }
@@ -807,18 +807,9 @@ public class CursorGranularityManager {
                 forward,
                 isSelectionModeActive(),
                 eventId);
-        // Text the app moves through extends its own selection in copying mode, and says nothing
-        // for a selection it grew towards the start, so what the move selected is read back here.
-        int @Nullable [] selectionBefore =
-            isSelectionModeActive() && granularityTraversal.movesThroughTextItself(currentNode)
-                ? selectionIn(currentNode)
-                : null;
         boolean moved =
             pipeline.returnFeedback(eventId, Feedback.nodeAction(currentNode, action, arguments));
         frameworkTextMoves.onMoveDone(currentNode, spoken, moved);
-        if (moved && selectionBefore != null) {
-          granularityTraversal.announceAppMove(currentNode, selectionBefore[0], selectionBefore[1]);
-        }
         String declined =
             requestedGranularity == CursorGranularity.CHARACTER
                 ? granularityTraversal.characterMoveDeclined()
@@ -861,7 +852,8 @@ public class CursorGranularityManager {
       int count,
       String mover,
       boolean moved) {
-    TextMoveNotes.noteMove(granularity.name(), forward, node, currentNodeIndex, count, mover, moved);
+    TextMoveNotes.noteMove(
+        granularity.name(), forward, node, currentNodeIndex, count, mover, moved);
   }
 
   /**
@@ -1105,16 +1097,6 @@ public class CursorGranularityManager {
     if (!TextUtils.isEmpty(selected) || !TextUtils.isEmpty(deselected)) {
       granularityTraversal.announceCopyChange(selected, deselected);
     }
-  }
-
-  /** The selection in {@code item}, as start then end, or null when it has none. */
-  private static int @Nullable [] selectionIn(AccessibilityNodeInfoCompat item) {
-    if (!item.refresh()) {
-      return null;
-    }
-    int start = item.getTextSelectionStart();
-    int end = item.getTextSelectionEnd();
-    return start < 0 || end < 0 ? null : new int[] {start, end};
   }
 
   /** The position of the cursor in {@code item}, or -1 when it has none. */
