@@ -114,10 +114,19 @@ public class EditBufferUnContracted implements EditBuffer {
       if (BrailleCommonUtils.isTextField(imeConnection.editorInfo)
           && !BrailleCommonUtils.isPasswordField(imeConnection.editorInfo)) {
         // Said before the field gets it, sooner than the echo of the app's report of the change.
-        if (unchanged == previousTranslation.length()
-            && imeConnection.announceType != ImeConnection.AnnounceType.SILENCE
-            && BrailleTranslateUtils.isPronounceable(result)) {
-          sandFly.speakTyped(result);
+        boolean sayResult =
+            imeConnection.announceType != ImeConnection.AnnounceType.SILENCE
+                && BrailleTranslateUtils.isPronounceable(result);
+        if (unchanged == previousTranslation.length()) {
+          if (sayResult) {
+            sandFly.speakTyped(result);
+          }
+        } else {
+          // The translation changed text typed before, such as a halant that moves after the
+          // consonant typed after it: the text from the change on is said as typed, and the app's
+          // report of the replacement isn't said as a replacement.
+          sandFly.speakTypedReplacement(
+              previousTranslation, currentTranslation, sayResult ? result : "");
         }
         imeConnection.inputConnection.setComposingText(currentTranslation, 1);
       } else {

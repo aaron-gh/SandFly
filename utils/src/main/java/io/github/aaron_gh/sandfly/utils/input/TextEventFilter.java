@@ -211,6 +211,19 @@ public class TextEventFilter {
         && brailleKeyboardSpokenTyping.consume(addedText, eventTime);
   }
 
+  /**
+   * Whether a text change at [eventTime] that replaced [removedText] with [addedText] was made by
+   * the braille keyboard's translation of what was typed with it, whose echo the keyboard said
+   * itself. Replacements by the app or by other keyboards are not. The record of it is used up.
+   */
+  public boolean isReplacementMadeByBrailleKeyboard(
+      @Nullable CharSequence removedText, @Nullable CharSequence addedText, long eventTime) {
+    return brailleKeyboardSpokenTyping != null
+        && !TextUtils.isEmpty(removedText)
+        && getTypingInput(eventTime) == TypingInput.BRAILLE_KEYBOARD
+        && brailleKeyboardSpokenTyping.consumeReplacement(removedText, addedText, eventTime);
+  }
+
   public void setLastKeyEventTime(long time) {
     lastKeyEventTime = time;
   }

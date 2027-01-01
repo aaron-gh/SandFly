@@ -38,4 +38,9 @@ final class KeyboardEchoSpeaker implements SandFlySpeaker {
   public void speakTyped(CharSequence text) {
     speaker.speakTyped(text);
   }
+
+  @Override
+  public void speakTypedReplacement(CharSequence before, CharSequence after, CharSequence typed) {
+    speaker.speakTypedReplacement(before, after, typed);
+  }
 }

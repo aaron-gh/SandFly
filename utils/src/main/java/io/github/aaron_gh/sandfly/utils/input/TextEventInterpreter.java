@@ -362,6 +362,22 @@ public class TextEventInterpreter {
       mHistory.setLastText(event.getSource(), getFieldText(event));
     }
 
+    // The braille keyboard's translation can replace text typed with it, as when a halant moves
+    // after the consonant typed after it. The keyboard says the text typed, so the replacement isn't
+    // said as one. A removed part that speech cleanup leaves empty makes the replacement an addition.
+    if ((interpretation.getEvent() == TextEventInterpretation.TEXT_REPLACE
+            || interpretation.getEvent() == TextEventInterpretation.TEXT_ADD)
+        && !interpretation.getIsPasteAction()
+        && !TextUtils.isEmpty(interpretation.getRemovedText())
+        && filter != null
+        && filter.isReplacementMadeByBrailleKeyboard(
+            interpretation.getRemovedText(), interpretation.getAddedText(), event.getEventTime())) {
+      interpretation.setEvent(TextEventInterpretation.TEXT_ADD);
+      interpretation.setReason("The braille keyboard's translation replaced text it typed.");
+      interpretation.setRemovedText("");
+      interpretation.setAddedText("");
+    }
+
     // The braille keyboard says the characters it types itself, before the app reports them.
     if (interpretation.getEvent() == TextEventInterpretation.TEXT_ADD
         && !interpretation.getIsPasteAction()
