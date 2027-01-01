@@ -195,13 +195,41 @@ class SelectionAnnouncementTest {
   }
 
   @Test
-  fun aSelectionTheAppTakesInItsOwnTextIsLeftToTheApp() {
+  fun aSelectionGrownForwardInAPageIsLeftToThePage() {
     val node = appText()
+    node.setTextSelection(0, 0)
     val harness = harness(node, takesTheRange = true)
-    harness.traversal.traverseCharacterInFrameworkText(node, false, true, null)
+    // The page says this selection itself, so nothing is said here.
+    harness.traversal.traverseCharacterInFrameworkText(node, true, true, null)
     harness.traversal.cancelSelectionAnnouncement(node)
     waitOutTheDelay()
     assertTrue(harness.said.isEmpty())
+  }
+
+  @Test
+  fun aSelectionGrownTowardsTheStartInAPageIsSaidHere() {
+    val node = appText()
+    val harness = harness(node, takesTheRange = true)
+    // A page says nothing for a selection it grew towards the start, so its event must not take
+    // away what was kept here.
+    harness.traversal.traverseCharacterInFrameworkText(node, false, true, null)
+    harness.traversal.cancelSelectionAnnouncement(node)
+    waitOutTheDelay()
+    assertEquals(listOf(text.substring(text.length - 1)), harness.said)
+  }
+
+  @Test
+  fun whatAPageTakesAsItsSelectionIsPartOfTheCopy() {
+    val node = appText()
+    node.setTextSelection(0, 0)
+    val harness = harness(node, takesTheRange = true)
+    val range = harness.traversal.traverseCharacterInFrameworkText(node, true, true, null)!!
+    // Ending copying mode copies what is selected here, so the character the page selected is part
+    // of what is copied.
+    assertEquals(
+      text.substring(range[0], range[1]),
+      harness.selection.selectedText().toString(),
+    )
   }
 
   @Test

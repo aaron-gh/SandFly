@@ -1061,19 +1061,23 @@ public final class GranularityTraversal {
         // towards the start.
         armSelectionAnnouncement(node, text, start, end, previousStart, previousEnd, forward);
       } else if (selectionMode && appMovesThroughText(node)) {
-        if (selectionSet) {
-          // A text the app moves through says nothing here, and its copy bookkeeping is the app's:
-          // what the move selected is worked out from the ranges alone, and never recorded there.
-          armTextSelectionAnnouncement(node, text, start, end, previousStart, previousEnd);
-        } else {
+        if (!selectionSet) {
           // The app refused the range, so it keeps no selection here at all. The selection is kept
           // here instead, from this same stop on, and the copy comes from it.
           textsLeftToTheApp.add(node);
           cursorsAskedInAppText.remove(node);
           ownCursors.put(node, forward ? end : start);
-          CopySelection.Change change = copySelection.move(node, text, start, end, forward);
-          if (change != null
-              && !(TextUtils.isEmpty(change.selected) && TextUtils.isEmpty(change.deselected))) {
+        }
+        // Ending copying mode copies what is selected here rather than the app's own selection, so
+        // the move is recorded here whether the app took the range or not.
+        CopySelection.Change change = copySelection.move(node, text, start, end, forward);
+        if (change != null
+            && !(TextUtils.isEmpty(change.selected) && TextUtils.isEmpty(change.deselected))) {
+          if (selectionSet && saysSelectionMove(text, previousStart, previousEnd, start, forward)) {
+            // The app says this selection in an event of its own, so it is left to the app. What
+            // the app says nothing for is said here at once.
+            announceAfterDelay(node, change.selected, change.deselected, /* appSaysIt= */ true);
+          } else {
             announceCopyChange(change.selected, change.deselected);
           }
         }
@@ -1232,44 +1236,40 @@ public final class GranularityTraversal {
       int previousStart,
       int previousEnd,
       boolean forward) {
-    if (previousStart < 0
-        || previousEnd < 0
-        || previousStart > text.length()
-        || previousEnd > text.length()) {
+    if (!hasSelection(text, previousStart, previousEnd)) {
       // No selection to grow from yet: the move itself is what was selected.
       announceAfterDelay(node, text.subSequence(start, end), "", forward);
       return;
     }
     CharSequence[] change = difference(text, previousStart, previousEnd, start, end);
-    // The field says a move whose selection keeps its start and moves its end, growing or giving up
-    // text alike. A move that moves the start is not one its event reads, so it is said here.
-    boolean appSaysIt = Math.min(previousStart, previousEnd) == start;
-    announceAfterDelay(node, change[0], change[1], appSaysIt);
+    announceAfterDelay(
+        node,
+        change[0],
+        change[1],
+        saysSelectionMove(text, previousStart, previousEnd, start, forward));
   }
 
   /**
-   * Keeps what a copy-mode move selected or deselected in text the app moves through, to be said
-   * here unless the app says it first. The ranges are read from the text itself: the copy
-   * bookkeeping belongs to the app's own selection and is not touched.
+   * Whether the app's own selection event says a move that leaves the selection from {@code start}
+   * to the other end of it: the field says a selection whose start stays put and whose end moves,
+   * growing or giving up text alike, and says nothing for one that moves its start. A text the app
+   * moves through says the same, so a move it does not say is said here.
    */
-  private void armTextSelectionAnnouncement(
-      AccessibilityNodeInfoCompat node,
-      CharSequence text,
-      int start,
-      int end,
-      int previousStart,
-      int previousEnd) {
-    if (previousStart < 0
-        || previousEnd < 0
-        || previousStart > text.length()
-        || previousEnd > text.length()) {
-      // No selection to grow from yet: the move itself is what was selected.
-      announceAfterDelay(node, text.subSequence(start, end), "", /* appSaysIt= */ true);
-      return;
+  private static boolean saysSelectionMove(
+      CharSequence text, int previousStart, int previousEnd, int start, boolean forward) {
+    if (!hasSelection(text, previousStart, previousEnd)) {
+      // The move its event reads is the one that grows a selection, which is a move forward.
+      return forward;
     }
-    CharSequence[] change =
-        difference(text, previousStart, previousEnd, start, end);
-    announceAfterDelay(node, change[0], change[1], /* appSaysIt= */ true);
+    return Math.min(previousStart, previousEnd) == start;
+  }
+
+  /** Whether {@code previousStart} to {@code previousEnd} is a selection of {@code text}. */
+  private static boolean hasSelection(CharSequence text, int previousStart, int previousEnd) {
+    return previousStart >= 0
+        && previousEnd >= 0
+        && previousStart <= text.length()
+        && previousEnd <= text.length();
   }
 
   /**
