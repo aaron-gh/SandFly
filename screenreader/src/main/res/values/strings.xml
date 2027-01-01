@@ -417,7 +417,7 @@
     <string name="speech_equalizer_gain_db"><xliff:g id="gain">%1$s</xliff:g> dB</string>
     <!-- Button on the Voice effects screen that saves the current band and effect settings as a preset with a name, and title of the dialog that asks for the name. [CHAR LIMIT=40] -->
     <string name="title_pref_speech_equalizer_save_preset">Save as preset</string>
-    <!-- Button on the Voice effects screen that lists the presets the user saved, to rename or delete them, and title of that list. [CHAR LIMIT=40] -->
+    <!-- Button on the Voice effects screen that lists the presets the user saved, to rename, delete or export them or import one, and title of that list. [CHAR LIMIT=40] -->
     <string name="title_pref_speech_equalizer_saved_presets">Saved presets</string>
     <!-- Hint of the name field in the dialog that saves or renames an equalizer preset. [CHAR LIMIT=40] -->
     <string name="speech_equalizer_preset_name">Name</string>

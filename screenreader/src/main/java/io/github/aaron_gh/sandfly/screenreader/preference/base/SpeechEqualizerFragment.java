@@ -65,11 +65,11 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 /**
  * The voice effects of SandFly default or of one voice profile: a switch, a list of outputs and
  * Bluetooth devices with a switch that gives the chosen one effects of its own, a preset list,
- * buttons that save the
- * bands and effects as a preset and rename or delete saved presets, Export to file and Import from
- * file, a list per effect, and a slider per equalizer band. The presets, files, effects and bands
- * are those of the chosen output or device, and are hidden while it has none of its own. Saved
- * presets are shared by SandFly default and every voice profile.
+ * buttons that save the bands and effects as a preset and rename, delete, export or import saved
+ * presets, Export to file and Import from file, a list per effect, and a slider per equalizer
+ * band. The presets, files, effects and bands are those of the chosen output or device, and are
+ * hidden while it has none of its own. Saved presets are shared by SandFly default and every voice
+ * profile.
  */
 public class SpeechEqualizerFragment extends SandFlyBaseFragment {
 
@@ -102,10 +102,10 @@ public class SpeechEqualizerFragment extends SandFlyBaseFragment {
   // Set while this screen saves the gains, whose sliders already show them.
   private boolean saving;
 
-  // Export to file writes the effects of the chosen output or device; Import from file replaces
-  // them. Registered while the screen is created.
+  // Export to file writes the effects of the chosen output or device, or of a saved preset; Import
+  // from file replaces them, or adds a saved preset. Registered while the screen is created.
   private final VoiceEffectsFileLauncher files =
-      new VoiceEffectsFileLauncher(this, () -> id, () -> target);
+      new VoiceEffectsFileLauncher(this, () -> id, () -> target, this::askToSaveImportedPreset);
 
   @Override
   public CharSequence getTitle() {
@@ -513,9 +513,10 @@ public class SpeechEqualizerFragment extends SandFlyBaseFragment {
     Context context = requireContext();
     List<SavedPreset> saved = SpeechEqualizer.readPresets(prefs);
     if (savedPresetsPref != null) {
-      // Hidden with the presets while the output uses the effects of all outputs.
+      // Hidden with the presets while the output uses the effects of all outputs. Shown without
+      // saved presets for Import from file.
       savedPresetsPref.setVisible(
-          !saved.isEmpty()
+          (!saved.isEmpty() || ItemFileLauncher.isAvailable())
               && (target.getOutput() == Output.ALL
                   || SpeechEqualizer.isSeparate(prefs, id, target)));
     }
@@ -550,18 +551,13 @@ public class SpeechEqualizerFragment extends SandFlyBaseFragment {
 
   /** Asks for a name, and saves the bands and effects as a preset with it. */
   private void askToSavePreset() {
-    Context context = requireContext();
-    if (SpeechEqualizer.readPresets(prefs).size() >= SpeechEqualizer.MAX_SAVED_PRESETS) {
-      new AlertDialog.Builder(context)
-          .setTitle(R.string.title_pref_speech_equalizer_save_preset)
-          .setMessage(R.string.speech_equalizer_presets_full)
-          .setPositiveButton(android.R.string.ok, null)
-          .show();
+    if (showIfPresetsFull(R.string.title_pref_speech_equalizer_save_preset)) {
       return;
     }
     askForPresetName(
         R.string.title_pref_speech_equalizer_save_preset,
         /* name= */ null,
+        /* except= */ null,
         name -> {
           if (SpeechEqualizer.addPreset(
               prefs, name, SpeechEqualizer.readValues(prefs, id, target))) {
@@ -570,45 +566,104 @@ public class SpeechEqualizerFragment extends SandFlyBaseFragment {
         });
   }
 
-  /** Lists the saved presets, to rename or delete one. */
+  /**
+   * Shows that no more presets can be saved, in a dialog titled {@code titleResId}, if so, and says
+   * whether it did.
+   */
+  private boolean showIfPresetsFull(int titleResId) {
+    if (SpeechEqualizer.readPresets(prefs).size() < SpeechEqualizer.MAX_SAVED_PRESETS) {
+      return false;
+    }
+    new AlertDialog.Builder(requireContext())
+        .setTitle(titleResId)
+        .setMessage(R.string.speech_equalizer_presets_full)
+        .setPositiveButton(android.R.string.ok, null)
+        .show();
+    return true;
+  }
+
+  /**
+   * Lists the saved presets, to rename, delete or export one, followed by Import from file, which
+   * adds one.
+   */
   private void showSavedPresets() {
     List<SavedPreset> saved = SpeechEqualizer.readPresets(prefs);
-    if (saved.isEmpty()) {
+    boolean withFiles = ItemFileLauncher.isAvailable();
+    if (saved.isEmpty() && !withFiles) {
       return;
     }
-    CharSequence[] names = new CharSequence[saved.size()];
-    for (int i = 0; i < names.length; i++) {
-      names[i] = saved.get(i).getName();
+    CharSequence[] items = new CharSequence[saved.size() + (withFiles ? 1 : 0)];
+    for (int i = 0; i < saved.size(); i++) {
+      items[i] = saved.get(i).getName();
+    }
+    if (withFiles) {
+      items[saved.size()] = getString(R.string.item_file_import);
     }
     new AlertDialog.Builder(requireContext())
         .setTitle(R.string.title_pref_speech_equalizer_saved_presets)
-        .setItems(names, (dialog, which) -> showPresetActions(saved.get(which).getName()))
+        .setItems(
+            items,
+            (dialog, which) -> {
+              if (which < saved.size()) {
+                showPresetActions(saved.get(which).getName());
+              } else if (!showIfPresetsFull(R.string.item_file_import)) {
+                files.importPreset();
+              }
+            })
         .setNegativeButton(android.R.string.cancel, null)
         .show();
   }
 
-  /** Offers Rename and Delete for the saved preset called {@code name}. */
+  /** Offers Rename, Delete and Export to file for the saved preset called {@code name}. */
   private void showPresetActions(String name) {
-    CharSequence[] actions = {
-      getString(R.string.speech_equalizer_preset_rename),
-      getString(R.string.speech_equalizer_preset_delete)
-    };
+    List<CharSequence> actions = new ArrayList<>();
+    actions.add(getString(R.string.speech_equalizer_preset_rename));
+    actions.add(getString(R.string.speech_equalizer_preset_delete));
+    if (ItemFileLauncher.isAvailable()) {
+      actions.add(getString(R.string.item_file_export));
+    }
     new AlertDialog.Builder(requireContext())
         .setTitle(name)
         .setItems(
-            actions,
+            actions.toArray(new CharSequence[0]),
             (dialog, which) -> {
               if (which == 0) {
                 askForPresetName(
                     R.string.speech_equalizer_preset_rename,
                     name,
+                    /* except= */ name,
                     newName -> SpeechEqualizer.renamePreset(prefs, name, newName));
-              } else {
+              } else if (which == 1) {
                 confirmDeletePreset(name);
+              } else {
+                SavedPreset preset =
+                    SpeechEqualizer.savedPresetNamed(SpeechEqualizer.readPresets(prefs), name);
+                if (preset != null) {
+                  files.export(name, preset.getValues());
+                }
               }
             })
         .setNegativeButton(android.R.string.cancel, null)
         .show();
+  }
+
+  /**
+   * Asks for a name, starting with {@code name}, made from the file's name, and saves {@code
+   * values}, read from a file, as a preset with it.
+   */
+  private void askToSaveImportedPreset(String name, Values values) {
+    if (showIfPresetsFull(R.string.item_file_import)) {
+      return;
+    }
+    askForPresetName(
+        R.string.item_file_import,
+        name.isEmpty() ? null : name,
+        /* except= */ null,
+        entered -> {
+          if (SpeechEqualizer.addPreset(prefs, entered, values)) {
+            announce(getString(R.string.speech_equalizer_preset_saved, entered));
+          }
+        });
   }
 
   private void confirmDeletePreset(String name) {
@@ -630,12 +685,15 @@ public class SpeechEqualizerFragment extends SandFlyBaseFragment {
   }
 
   /**
-   * Asks for the name of a preset, starting with {@code name} when renaming one, or empty for a new
-   * one. OK can't be pressed while the name is blank or another preset's, a built-in one's or
-   * Custom, and the field says when it is taken.
+   * Asks for the name of a preset, starting with {@code name}, or empty if null. OK can't be
+   * pressed while the name is blank, a saved preset's other than {@code except}'s, a built-in
+   * one's or Custom, and the field says when it is taken.
    */
   private void askForPresetName(
-      int titleResId, @Nullable String name, PresetNameListener listener) {
+      int titleResId,
+      @Nullable String name,
+      @Nullable String except,
+      PresetNameListener listener) {
     Context context = requireContext();
     EditText field = new KeyboardSafeEditText(context);
     field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
@@ -655,7 +713,7 @@ public class SpeechEqualizerFragment extends SandFlyBaseFragment {
                 android.R.string.ok,
                 (shown, which) -> {
                   String entered = SpeechEqualizer.cleanPresetName(field.getText().toString());
-                  if (!entered.isEmpty() && !isPresetNameTaken(context, entered, name)) {
+                  if (!entered.isEmpty() && !isPresetNameTaken(context, entered, except)) {
                     listener.onName(entered);
                   }
                 })
@@ -665,7 +723,7 @@ public class SpeechEqualizerFragment extends SandFlyBaseFragment {
     Runnable check =
         () -> {
           String entered = SpeechEqualizer.cleanPresetName(field.getText().toString());
-          boolean taken = !entered.isEmpty() && isPresetNameTaken(context, entered, name);
+          boolean taken = !entered.isEmpty() && isPresetNameTaken(context, entered, except);
           ok.setEnabled(!entered.isEmpty() && !taken);
           field.setError(
               taken

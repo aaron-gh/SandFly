@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.preference.base
 
 import android.content.Context
 import android.net.Uri
+import android.provider.OpenableColumns
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
@@ -35,15 +36,26 @@ import java.nio.charset.CharacterCodingException
 
 /**
  * Export to file and Import from file on the Voice effects screen: writes the voice effects of one
- * output to a file that [VoiceEffectsFile] makes, and gives the output that [target] returns, of
- * the profile that [profileId] returns, the effects of a file. Files are read and written off the
- * main thread. Make it while [fragment] is created, as its file pickers are registered then.
+ * output, or of a saved preset, to a file that [VoiceEffectsFile] makes, and gives the output that
+ * [target] returns, of the profile that [profileId] returns, the effects of a file, or passes the
+ * effects of a file to [onPresetFileRead] to be saved as a preset. Files are read and written off
+ * the main thread. Make it while [fragment] is created, as its file pickers are registered then.
  */
 class VoiceEffectsFileLauncher(
   private val fragment: Fragment,
   private val profileId: () -> String,
   private val target: () -> Target,
+  private val onPresetFileRead: PresetFileListener,
 ) {
+
+  /** Receives the effects of a file chosen to be saved as a preset, on the main thread. */
+  fun interface PresetFileListener {
+    /**
+     * Called with [values] read from a file and [name], a preset name made from the file's name,
+     * or empty, while the screen is shown.
+     */
+    fun onRead(name: String, values: Values)
+  }
 
   private val create =
     fragment.registerForActivityResult(ActivityResultContracts.CreateDocument(MIME_TYPE)) { uri ->
@@ -63,6 +75,11 @@ class VoiceEffectsFileLauncher(
       uri?.let { read(fragment.requireContext().applicationContext, it, profileId(), target()) }
     }
 
+  private val openPreset =
+    fragment.registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+      uri?.let { readPreset(fragment.requireContext().applicationContext, it) }
+    }
+
   /** Asks where to save a file named [name] with [values], and writes it. */
   fun export(name: String, values: Values) {
     pending = VoiceEffectsFile.format(values)
@@ -74,32 +91,74 @@ class VoiceEffectsFileLauncher(
     open.launch(ItemFileLauncher.MIME_TYPES)
   }
 
+  /** Asks for a file and passes its effects to [onPresetFileRead]. */
+  fun importPreset() {
+    openPreset.launch(ItemFileLauncher.MIME_TYPES)
+  }
+
   /** Reads the file at [uri], off the main thread, and saves its effects for [target]. */
   private fun read(context: Context, uri: Uri, profileId: String, target: Target) {
     ItemFileLauncher.executor.execute {
+      val file = readFile(context, uri)
+      val values = file.values
       val message =
-        try {
-          val text = ItemFileLauncher.readText(context, uri, VoiceEffectsFile.MAX_BYTES)
-          when (val result = text?.let { VoiceEffectsFile.parse(it) }) {
-            is VoiceEffectsFile.Result.Read ->
-              if (save(context, profileId, target, result.values)) {
-                R.string.speech_equalizer_imported
-              } else {
-                R.string.speech_equalizer_file_not_read
-              }
-            VoiceEffectsFile.Result.Newer -> R.string.item_file_newer
-            VoiceEffectsFile.Result.NotRead,
-            null -> R.string.speech_equalizer_file_not_read
-          }
-        } catch (e: CharacterCodingException) {
-          R.string.item_file_not_utf8
-        } catch (e: RuntimeException) {
-          // Such as a provider that doesn't know the URI.
-          R.string.speech_equalizer_file_not_read
+        when {
+          values == null -> file.problem
+          save(context, profileId, target, values) -> R.string.speech_equalizer_imported
+          else -> R.string.speech_equalizer_file_not_read
         }
       show(context, message, failed = message != R.string.speech_equalizer_imported)
     }
   }
+
+  /**
+   * Reads the file at [uri], off the main thread, and passes its effects and a name made from its
+   * file name to [onPresetFileRead]. Nothing is saved if the screen was closed meanwhile.
+   */
+  private fun readPreset(context: Context, uri: Uri) {
+    ItemFileLauncher.executor.execute {
+      val file = readFile(context, uri)
+      val values = file.values
+      if (values == null) {
+        show(context, file.problem, failed = true)
+        return@execute
+      }
+      val name = VoiceEffectsFile.presetName(displayName(context, uri))
+      ItemFileLauncher.mainHandler.post {
+        if (fragment.isAdded) onPresetFileRead.onRead(name, values)
+      }
+    }
+  }
+
+  /** What reading a file gave: its effects, or the message that says why it wasn't read. */
+  private class FileRead(val values: Values?, @StringRes val problem: Int)
+
+  /** Reads and checks the file at [uri]. Run off the main thread. */
+  private fun readFile(context: Context, uri: Uri): FileRead =
+    try {
+      val text = ItemFileLauncher.readText(context, uri, VoiceEffectsFile.MAX_BYTES)
+      when (val result = text?.let { VoiceEffectsFile.parse(it) }) {
+        is VoiceEffectsFile.Result.Read -> FileRead(result.values, 0)
+        VoiceEffectsFile.Result.Newer -> FileRead(null, R.string.item_file_newer)
+        VoiceEffectsFile.Result.NotRead,
+        null -> FileRead(null, R.string.speech_equalizer_file_not_read)
+      }
+    } catch (e: CharacterCodingException) {
+      FileRead(null, R.string.item_file_not_utf8)
+    } catch (e: RuntimeException) {
+      // Such as a provider that doesn't know the URI.
+      FileRead(null, R.string.speech_equalizer_file_not_read)
+    }
+
+  /** The name the provider gives the file at [uri], or null. Run off the main thread. */
+  private fun displayName(context: Context, uri: Uri): String? =
+    try {
+      context.contentResolver
+        .query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+        ?.use { if (it.moveToFirst()) it.getString(0) else null }
+    } catch (e: RuntimeException) {
+      null
+    }
 
   /** Saves [values] for [target] of [profileId]; false if the profile was deleted meanwhile. */
   private fun save(context: Context, profileId: String, target: Target, values: Values): Boolean {
