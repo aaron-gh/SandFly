@@ -4774,6 +4774,9 @@ public class FocusProcessorForLogicalNavigation {
         LogUtils.d(TAG, "Browse buffer item gone: waiting for the page to be read again");
         BrowseBuffers.markPageChanged(buffer.getRoot().getWindowId());
         waitForMoreOfPage(buffer, currentFocus, pivotGiven, navigationAction, eventId, steps);
+        if (!jump && !pivotGiven && targetType == NavigationTarget.TARGET_DEFAULT) {
+          BrowseBuffers.readForMove(buffer, from, index, currentFocus);
+        }
         return true;
       }
     }

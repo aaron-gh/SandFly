@@ -17,6 +17,7 @@
 package io.github.aaron_gh.sandfly.screenreader.web
 
 import android.graphics.Rect
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -148,7 +149,8 @@ object BrowseBuffers {
   fun noteFocused(node: AccessibilityNodeInfoCompat, buffer: BrowseBuffer, index: Int) {
     noteFocused(node)
     val item = buffer.items.getOrNull(index) ?: return
-    lastPlace = Place(buffer.root, index, item.text, BrowseRoles.of(item.node))
+    lastPlace =
+      Place(buffer.root, index, item.text, BrowseRoles.of(item.node), node.takeUnless { it == item.node })
   }
 
   /**
@@ -156,7 +158,13 @@ object BrowseBuffers {
    * replaces its nodes, as a long list does while it loads, is read again with new nodes, in which
    * the item is found again by these.
    */
-  private class Place(val root: AccessibilityNodeInfoCompat, val index: Int, val text: String, val role: String?)
+  private class Place(
+    val root: AccessibilityNodeInfoCompat,
+    val index: Int,
+    val text: String,
+    val role: String?,
+    val replacement: AccessibilityNodeInfoCompat? = null,
+  )
 
   private var lastPlace: Place? = null
 
@@ -1121,7 +1129,7 @@ object BrowseBuffers {
    */
   @JvmStatic
   fun afterWholeRead(windowId: Int, move: PendingMove) {
-    if (pendingWindow != windowId) pendingMoves.clear()
+    if (pendingWindow != windowId) clearPendingMoves()
     pendingMoves.add(move)
     pendingWindow = windowId
     readAtOnce(windowId)
@@ -1155,8 +1163,13 @@ object BrowseBuffers {
   @JvmStatic
   fun dropPendingMove() {
     if (runningPendingMoves) return
+    clearPendingMoves()
+  }
+
+  private fun clearPendingMoves() {
     pendingMoves.clear()
     pendingWindow = -1
+    waitingPart = null
   }
 
   /**
@@ -1166,8 +1179,7 @@ object BrowseBuffers {
   private fun runPendingMoves(windowId: Int, lastChance: Boolean) {
     if (pendingWindow != windowId || pendingMoves.isEmpty()) return
     val moves = ArrayList(pendingMoves)
-    pendingMoves.clear()
-    pendingWindow = -1
+    clearPendingMoves()
     runningPendingMoves = true
     try {
       for ((i, move) in moves.withIndex()) {
@@ -1205,6 +1217,203 @@ object BrowseBuffers {
     runPendingMoves(windowId, lastChance = false)
   }
 
+  // The main thread asks for the part of the page a move is waiting for. The page reader
+  // tries once, between batches of its normal read. Dropping the move drops the answer.
+  @Volatile
+  @get:VisibleForTesting
+  internal var waitingPart: PartRead? = null
+    private set
+
+  /** Called after a default move has queued a wait for a node that is gone. */
+  @JvmStatic
+  fun readForMove(buffer: BrowseBuffer, from: Int, to: Int, pivot: AccessibilityNodeInfoCompat) {
+    if (runningPendingMoves || pendingMoves.isEmpty()) return
+    if (pendingWindow != buffer.root.windowId || pivot != focusedItem) return
+    waitingPart = partForMove(buffer, from, to, pivot)
+  }
+
+  @VisibleForTesting
+  internal fun partForMove(
+    buffer: BrowseBuffer,
+    from: Int,
+    to: Int,
+    pivot: AccessibilityNodeInfoCompat,
+  ): PartRead? {
+    if (from == to || from !in buffer.scope || to !in buffer.scope) return null
+    if (buffer.scope != buffer.items.indices || BrowseRoles.isGecko(pivot)) return null
+    val item = buffer.items[from]
+    // A button found again at its old place isn't in the old buffer. Only use the
+    // replacement we actually focused. It must turn up in the same list below.
+    val replaced = item.node != pivot
+    if (replaced) {
+      val place = lastPlace ?: return null
+      if (
+        place.root != buffer.root || place.index != from || place.replacement != pivot ||
+          buffer.itemIndex(pivot) >= 0 || item.text.isBlank() || item.text != textOf(pivot) ||
+          chromeRole(item.node) != chromeRole(pivot)
+      ) {
+        return null
+      }
+    }
+    val depth = item.ancestors.indexOfLast { chromeRole(it) == "list" }
+    if (depth in 1 until item.path.size) {
+      val list = item.ancestors[depth]
+      if (list == buffer.items[to].ancestors.getOrNull(depth)) {
+        if (list.childCount !in 1..MAX_LIST_CHILDREN) return null
+        return PartRead(buffer, from, to, depth, pivot)
+      }
+    }
+    // A move back into an earlier part of the very same read. If more of that read
+    // would just give it the same missing item, read from the start to the focus again.
+    if (!replaced && !buffer.complete && to < from && from < MAX_PART_NODES) {
+      return PartRead(buffer, from, to, 0)
+    }
+    return null
+  }
+
+  // Limit both the number of rows and the work inside them. Use the existing progress
+  // interval for a prefix and two for a list. A single call can still take longer.
+  private const val MAX_LIST_CHILDREN = 48
+  private const val MAX_PART_NODES = 240
+
+  // Ask for descendants in the order the small read visits them.
+  private const val PART_CHILDREN =
+    AccessibilityNodeInfoCompat.FLAG_PREFETCH_DESCENDANTS_DEPTH_FIRST or
+      AccessibilityNodeInfoCompat.FLAG_PREFETCH_UNINTERRUPTIBLE
+
+  internal class PartRead(
+    val buffer: BrowseBuffer,
+    private val from: Int,
+    private val to: Int,
+    private val depth: Int,
+    val pivot: AccessibilityNodeInfoCompat = buffer.items[from].node,
+  ) {
+    // Only the page reader sets this. One attempt per move, including a failed read.
+    private var started = false
+
+    // Progress can repeat the very item that failed. In a list it can also
+    // reach the old index with a different row, after rows were added or removed.
+    fun needsRead(progress: List<BrowseItem>) =
+      progress.getOrNull(to) === buffer.items[to] ||
+        (depth > 0 && progress.getOrNull(from)?.node != pivot)
+
+    fun start(page: AccessibilityNodeInfoCompat, progress: List<BrowseItem>): Boolean {
+      if (started || page != buffer.root || !needsRead(progress)) return false
+      started = true
+      return true
+    }
+
+    /** Follow the same path from the page. A different list at this index is no match. */
+    fun read(page: AccessibilityNodeInfoCompat): List<BrowseItem>? {
+      val old = buffer.items[from]
+      val deadline = SystemClock.uptimeMillis() + if (depth == 0) READ_PROGRESS_MS else 2 * READ_PROGRESS_MS
+      if (depth == 0) {
+        @Suppress("DEPRECATION")
+        val root = AccessibilityNodeInfoCompat.obtain(page)
+        if (!root.refresh()) return null
+        val builder = Builder(deadline, partOnly = true, throughNext = pivot)
+        builder.children(root, 0, listOf(root), false)
+        if (builder.lost) return null
+        return builder.items
+      }
+      val parents = ArrayList<AccessibilityNodeInfoCompat>(depth)
+      var node = page
+      for (i in 0 until depth) {
+        if (node != old.ancestors[i] || SystemClock.uptimeMillis() >= deadline) return null
+        if (
+          node.isEditable ||
+            chromeRole(node) in ITEM_ROLES ||
+            WebTreeOrder.kindOf(node, node.childCount) == WebTreeOrder.Kind.CONTROL
+        ) {
+          return null
+        }
+        parents.add(node)
+        node =
+          (if (i == depth - 1 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            node.getChild(old.path[i], PART_CHILDREN)
+          } else {
+            node.getChild(old.path[i])
+          }) ?: return null
+      }
+      if (node != old.ancestors[depth] || !node.refresh() || chromeRole(node) != "list") return null
+      if (node.childCount !in 1..MAX_LIST_CHILDREN || node.isEditable) return null
+      val builder = Builder(deadline, partOnly = true)
+      builder.readList(node, parents, old.path)
+      if (builder.lost || builder.stopped) return null
+      return builder.items
+    }
+
+    /** Build the replacement and its index on the reader thread. Check the focus by identity. */
+    fun replace(items: List<BrowseItem>): BrowseBuffer? {
+      val old = buffer.items[from]
+      val at = items.indexOfFirst { it.node == pivot }
+      if (at < 0 || at + to - from !in items.indices) return null
+      if (items[at].text != old.text || chromeRole(items[at].node) != chromeRole(old.node)) return null
+      if (depth == 0) {
+        // A disappearing section may have changed the path of the focus. Do not join the
+        // new start to a suffix from the old layout. The page read supplies the rest.
+        if (at < items.lastIndex - 1) return null
+        return BrowseBuffer(buffer.root, items, complete = false).takeIf { it.scope == items.indices }
+      }
+      val list = old.ancestors[depth]
+      if (items.any { it.ancestors.getOrNull(depth) != list }) return null
+      fun inList(i: Int) = buffer.items[i].ancestors.getOrNull(depth) == list
+      var first = from
+      var end = from + 1
+      while (first > 0 && inList(first - 1)) first--
+      while (end < buffer.size && inList(end)) end++
+      // A page can move an item here from another list. Do not leave a second copy
+      // of it in the part of the buffer that would be kept.
+      fun outside(node: AccessibilityNodeInfoCompat): Boolean {
+        val i = buffer.itemIndex(node)
+        return i >= 0 && i !in first until end
+      }
+      if (items.any { outside(it.node) || it.runs.any(::outside) }) return null
+      val size = buffer.size - (end - first) + items.size
+      if (to !in first until end || size > MAX_NODES) return null
+      val all = ArrayList<BrowseItem>(size)
+      all.addAll(buffer.items.subList(0, first))
+      all.addAll(items)
+      all.addAll(buffer.items.subList(end, buffer.size))
+      val read = BrowseBuffer(buffer.root, all, buffer.complete)
+      return read.takeIf { it.scope == all.indices && it.itemIndex(pivot) == first + at }
+    }
+  }
+
+  /** On the page reader, at most once while the first move waits. */
+  private fun PartRead.readIfNeeded(page: AccessibilityNodeInfoCompat, progress: List<BrowseItem>) {
+    try {
+      if (!start(page, progress)) return
+      val items = read(page) ?: return
+      if (waitingPart !== this) return
+      val result = replace(items) ?: return
+      mainHandler.post { onPartRead(this, result, items.size) }
+    } catch (_: Throwable) {
+      LogUtils.w(TAG, "Could not read part of the page")
+    }
+  }
+
+  // Earlier progress must not displace a request that still needs a read.
+  // Once the reader has checked it, let progress through even if the read failed.
+  @VisibleForTesting
+  internal fun canUseProgress(checked: PartRead?, items: List<BrowseItem>): Boolean {
+    val request = waitingPart ?: return true
+    return request === checked || !request.needsRead(items)
+  }
+
+  @VisibleForTesting
+  internal fun onPartRead(request: PartRead, result: BrowseBuffer, count: Int) {
+    val id = request.buffer.root.windowId
+    if (
+      waitingPart !== request || buffers[id] !== request.buffer || focusedItem != request.pivot
+    ) {
+      return
+    }
+    buffers[id] = result
+    LogUtils.d(TAG, "Read part of the page for a waiting move: %d items", count)
+    runPendingMoves(id, lastChance = false)
+  }
+
   private fun startRead(windowId: Int) {
     val buffer = buffers[windowId]
     if (buffer == null) {
@@ -1220,8 +1429,17 @@ object BrowseBuffers {
         try {
           clearCacheOfGeckoPage(page)
           if (page.refresh()) {
+            waitingPart?.readIfNeeded(page, emptyList())
             Builder(deadline = Long.MAX_VALUE) { items ->
-                mainHandler.post { onReadProgress(windowId, page, items) }
+                val request = waitingPart
+                request?.readIfNeeded(page, items)
+                mainHandler.post {
+                  if (canUseProgress(request, items)) {
+                    onReadProgress(windowId, page, items)
+                  } else {
+                    LogUtils.d(TAG, "Earlier progress cannot supply the waiting move")
+                  }
+                }
               }
               .also { it.children(page, 0, listOf(page), false) }
           } else {
@@ -1257,8 +1475,7 @@ object BrowseBuffers {
       stale.remove(windowId)
       scrolledAt.remove(windowId)
       if (pendingWindow == windowId) {
-        pendingMoves.clear()
-        pendingWindow = -1
+        clearPendingMoves()
       }
       return
     }
@@ -1300,8 +1517,7 @@ object BrowseBuffers {
     visitedTargets.clear()
     focusEventsDue.clear()
     lastPlace = null
-    pendingMoves.clear()
-    pendingWindow = -1
+    clearPendingMoves()
     mainHandler.removeCallbacksAndMessages(null)
   }
 
@@ -1384,12 +1600,34 @@ object BrowseBuffers {
   /** Reads a page's nodes into items, until [deadline] in uptime milliseconds. */
   private class Builder(
     private val deadline: Long,
+    private val partOnly: Boolean = false,
+    /** For a fresh start, stop after the item following this focus, so a reversal can go back. */
+    private val throughNext: AccessibilityNodeInfoCompat? = null,
     /** Given copies of the items read so far, every [READ_PROGRESS_MS], on the reading thread. */
     private val onProgress: ((List<BrowseItem>) -> Unit)? = null,
   ) {
     val items = ArrayList<BrowseItem>()
+
+    // Inline runs and the quick check for controls also fetch children. Count those
+    // against the same budget. A missing child makes a replacement unsafe.
+    private fun childOf(parent: AccessibilityNodeInfoCompat, index: Int): AccessibilityNodeInfoCompat? {
+      if (!partOnly) return parent.getChild(index)
+      val child =
+        when {
+          stopped || reads >= MAX_PART_NODES || SystemClock.uptimeMillis() >= deadline -> null
+          Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> parent.getChild(index, PART_CHILDREN)
+          else -> parent.getChild(index)
+        }
+      if (child == null) {
+        lost = true
+        stopped = true
+      }
+      return child
+    }
+
     var reads = 0
     private var lastProgress = SystemClock.uptimeMillis()
+    private var checked: PartRead? = null
 
     /** Whether the read stopped before the end of the page, at [MAX_NODES] or [deadline]. */
     var stopped = false
@@ -1399,6 +1637,15 @@ object BrowseBuffers {
 
     /** The child indexes from the page down to the node being visited. */
     private val path = ArrayList<Int>()
+
+    fun readList(
+      list: AccessibilityNodeInfoCompat,
+      ancestors: List<AccessibilityNodeInfoCompat>,
+      indexes: IntArray,
+    ) {
+      for (i in ancestors.indices) path.add(indexes[i])
+      visit(list, ancestors.size, ancestors, insideControl = false)
+    }
 
     fun children(
       node: AccessibilityNodeInfoCompat,
@@ -1414,7 +1661,7 @@ object BrowseBuffers {
           stopped = true
           return
         }
-        val child = node.getChild(i)
+        val child = childOf(node, i)
         if (child == null) {
           lost = true
           continue
@@ -1537,14 +1784,14 @@ object BrowseBuffers {
     private fun holdsControlsNear(node: AccessibilityNodeInfoCompat, count: Int): Boolean {
       var looked = 0
       for (i in 0 until minOf(count, MAX_NEAR_NODES)) {
-        val child = node.getChild(i) ?: continue
+        val child = childOf(node, i) ?: continue
         reads++
         if (++looked > MAX_NEAR_NODES) return false
         if (isActionable(child)) return true
         val grandchildren = WebTreeOrder.childCountOf(child)
         for (j in 0 until grandchildren) {
-          if (looked >= MAX_NEAR_NODES) return false
-          val grandchild = child.getChild(j) ?: continue
+          if (stopped || looked >= MAX_NEAR_NODES) return false
+          val grandchild = childOf(child, j) ?: continue
           reads++
           looked++
           if (isActionable(grandchild)) return true
@@ -1633,7 +1880,7 @@ object BrowseBuffers {
           stopped = true
           return
         }
-        val child = node.getChild(i)
+        val child = childOf(node, i)
         if (child == null) {
           lost = true
           continue
@@ -1675,7 +1922,7 @@ object BrowseBuffers {
       val text = StringBuilder()
       var last: AccessibilityNodeInfoCompat? = null
       for (i in 0 until count) {
-        val child = node.getChild(i) ?: return null
+        val child = childOf(node, i) ?: return null
         reads++
         val run = runOfText(child, depth = 0, splitLines) ?: return null
         if (startsLine(text, last, run, child)) {
@@ -1714,7 +1961,7 @@ object BrowseBuffers {
       val text = StringBuilder()
       var last: AccessibilityNodeInfoCompat? = null
       for (i in 0 until count) {
-        val child = node.getChild(i) ?: return null
+        val child = childOf(node, i) ?: return null
         reads++
         val run = runOfText(child, depth + 1, splitLines) ?: return null
         if (startsLine(text, last, run, child)) {
@@ -1756,9 +2003,13 @@ object BrowseBuffers {
           path.toIntArray(),
         )
       )
+      if (throughNext != null && last?.node == throughNext) stopped = true
       val progress = onProgress ?: return
       val now = SystemClock.uptimeMillis()
-      if (now - lastProgress >= READ_PROGRESS_MS) {
+      // Give a newly waiting move a turn as soon as the reader finishes an item.
+      val request = waitingPart
+      if (now - lastProgress >= READ_PROGRESS_MS || (request != null && request !== checked)) {
+        checked = request
         lastProgress = now
         progress(ArrayList(items))
       }
