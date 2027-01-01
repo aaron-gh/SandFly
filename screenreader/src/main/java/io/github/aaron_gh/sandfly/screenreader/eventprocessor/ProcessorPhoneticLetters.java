@@ -676,7 +676,7 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
       return false;
     }
     AccessibilityNodeInfoCompat source =
-        event.getSource() == null ? null : AccessibilityNodeInfoCompat.obtain(event.getSource());
+        event.getSource() == null ? null : AccessibilityNodeInfoCompat.wrap(event.getSource());
     boolean own = ownCursorEchoNode == null || ownCursorEchoNode.equals(source);
     ownCursorEchoNode = null;
     ownCursorEchoUntil = 0;
