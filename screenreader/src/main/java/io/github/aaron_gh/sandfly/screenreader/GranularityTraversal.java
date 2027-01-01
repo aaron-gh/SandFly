@@ -471,7 +471,9 @@ public final class GranularityTraversal {
                           .build())));
       // The app answers a cursor move in a field with a selection event of its own. It is the echo
       // of this move, and must not cancel the letter said for it.
-      processorPhoneticLetters.expectOwnCursorEcho(node);
+      if (processorPhoneticLetters != null) {
+        processorPhoneticLetters.expectOwnCursorEcho(node);
+      }
     } else {
       setAccessibilityCursor(node, range[1], range[0], text.length(), forward);
     }
@@ -985,7 +987,9 @@ public final class GranularityTraversal {
                           .build())));
       // A field answers a cursor move with a selection event of its own, which is the echo of this
       // move and must not cancel the phonetic letter said for it.
-      processorPhoneticLetters.expectOwnCursorEcho(node);
+      if (processorPhoneticLetters != null) {
+        processorPhoneticLetters.expectOwnCursorEcho(node);
+      }
     } else {
       // Selectable text keeps its traversal cursor as its selection, as the framework does. In
       // copying mode the anchor stays put and the other end moves, so a forward move grows the
