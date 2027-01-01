@@ -101,6 +101,11 @@ object ClipboardHistory {
     val time = SystemClock.uptimeMillis()
   }
 
+  /** Whether [clip] is marked as sensitive, such as a password. */
+  @JvmStatic
+  fun isSensitive(clip: ClipData): Boolean =
+    clip.description.extras?.getBoolean(EXTRA_IS_SENSITIVE) == true
+
   /** Puts [text] on the clipboard and at the top of the history. Returns false if it is empty. */
   @JvmStatic
   fun copy(context: Context, text: CharSequence?): Boolean {

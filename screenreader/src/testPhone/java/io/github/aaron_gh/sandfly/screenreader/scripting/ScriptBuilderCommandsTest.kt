@@ -164,6 +164,23 @@ class ScriptBuilderCommandsTest {
   }
 
   @Test
+  fun aMacroOfAScript_seesPasswordsOnlyWithThePermission() {
+    val (id, draft) = draftWithCommandAndTriggers()
+    ScriptBuilder.save(context, draft)
+    val macroId = BuiltScriptMacros.idOf(id, BuiltScriptMacros.COMMANDS, "c1")
+    assertFalse(Macros.maySeePasswords(macroId))
+
+    draft.put("permissions", JSONArray().put(ScriptPermission.PASSWORDS.key))
+    ScriptBuilder.save(context, draft)
+    assertTrue(Macros.maySeePasswords(macroId))
+
+    store.setGranted(id, ScriptPermission.PASSWORDS, false)
+    assertFalse(Macros.maySeePasswords(macroId))
+    // The user's own macros may.
+    assertTrue(Macros.maySeePasswords("m1"))
+  }
+
+  @Test
   fun codeAndExtraPermissions_areAdded_andTurnedOffPermissionsStayOff() {
     val id = ScriptBuilder.create(context, "Java")
     val draft = ScriptBuilder.draft(store, id)!!

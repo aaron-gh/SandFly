@@ -477,17 +477,28 @@ object Macros {
    */
   data class Condition(val clauses: List<Clause> = emptyList()) {
     /** Returns whether the condition is met, checking each test with [check] only as needed. */
-    fun isMet(check: (Test) -> Boolean): Boolean {
+    fun isMet(check: (Test) -> Boolean): Boolean = isMetOrUnknown(check) == true
+
+    /**
+     * As [isMet], where [check] gives null for a test whose result can't be known. Returns null
+     * when the condition depends on such a test.
+     */
+    fun isMetOrUnknown(check: (Test) -> Boolean?): Boolean? {
       if (clauses.isEmpty()) return true
-      var group = true
+      var group: Boolean? = true
+      var unknownGroup = false
       clauses.forEachIndexed { index, clause ->
         if (index > 0 && clause.or) {
-          if (group) return true
+          if (group == true) return true
+          if (group == null) unknownGroup = true
           group = true
         }
-        if (group) group = check(clause.test) != clause.not
+        if (group != false) {
+          val met = check(clause.test)?.let { it != clause.not }
+          if (met != true) group = met
+        }
       }
-      return group
+      return if (group == false && unknownGroup) null else group
     }
   }
 
@@ -739,6 +750,9 @@ object Macros {
     /** Whether the macro [id] has a name the user can change, such as a command's title. */
     fun canRename(id: String): Boolean = true
 
+    /** Whether the macro [id] may use a clip marked as sensitive, such as a copied password. */
+    fun maySeePasswords(id: String): Boolean = false
+
     /**
      * The screen that assigns the macro [id] to gestures and keys, as its fragment's class name
      * and arguments, or null when it has none.
@@ -751,6 +765,11 @@ object Macros {
 
   /** Whether the macro [id] has a name the user can change. */
   @JvmStatic fun canRename(id: String): Boolean = !isExternal(id) || external()?.canRename(id) == true
+
+  /** Whether the macro [id] may use a clip marked as sensitive, as the user's own macros may. */
+  @JvmStatic
+  fun maySeePasswords(id: String): Boolean =
+    !isExternal(id) || external()?.maySeePasswords(id) == true
 
   const val EXTERNAL_PREFIX = "script:"
 

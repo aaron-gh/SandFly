@@ -85,6 +85,13 @@ object BuiltScriptMacros : Macros.ExternalMacros {
 
   override fun canRename(id: String): Boolean = placeOf(id)?.list == COMMANDS
 
+  /** Whether the script that has the macro [id] has the passwords permission. */
+  override fun maySeePasswords(id: String): Boolean {
+    val place = placeOf(id) ?: return false
+    val context = context ?: return false
+    return ScriptStore.get(context).find(place.scriptId)?.has(ScriptPermission.PASSWORDS) == true
+  }
+
   override fun assignScreen(id: String): Pair<String, android.os.Bundle>? {
     val place = placeOf(id)?.takeIf { it.list == COMMANDS } ?: return null
     return ScriptCommandFragment::class.java.name to

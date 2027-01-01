@@ -69,7 +69,7 @@ internal class ScriptClipboard(
     when (val read = read()) {
       is Read.Found ->
         savedOf(read.clip)?.let {
-          if (isSensitive(read.clip) && !passwords) kept.keep(read.clip) else it
+          if (ClipboardHistory.isSensitive(read.clip) && !passwords) kept.keep(read.clip) else it
         }
       Read.Failed -> null
       Read.Nothing -> {
@@ -111,7 +111,8 @@ internal class ScriptClipboard(
   private fun put(clip: ClipData?) {
     val item = clip?.getItemAt(0)
     // Shizuku doesn't read a password.
-    val text = if (clip != null && isSensitive(clip)) null else item?.text?.toString()
+    val sensitive = clip != null && ClipboardHistory.isSensitive(clip)
+    val text = if (sensitive) null else item?.text?.toString()
     ShizukuClipboard.put(text, item?.htmlText, empty = clip == null) {
       apiCheck(ClipboardHistory.putUnrecorded(context, clip)) { NO_CLIPBOARD }
     }
@@ -210,17 +211,11 @@ internal class ScriptClipboard(
     @VisibleForTesting
     @JvmStatic
     fun textOf(clip: ClipData, passwords: Boolean, context: Context): String? =
-      if (isSensitive(clip) && !passwords) {
+      if (ClipboardHistory.isSensitive(clip) && !passwords) {
         null
       } else {
         clip.getItemAt(0).coerceToText(context)?.toString()
       }
-
-    /** Whether [clip] is marked as sensitive, such as a password. */
-    @VisibleForTesting
-    @JvmStatic
-    fun isSensitive(clip: ClipData): Boolean =
-      clip.description.extras?.getBoolean(ClipboardHistory.EXTRA_IS_SENSITIVE) == true
 
     /**
      * What [restore] takes for [clip]: its text and HTML, and whether it is marked as sensitive.
@@ -244,7 +239,7 @@ internal class ScriptClipboard(
           ?: return null
       return JSONObject().put(KEY_TEXT, text).apply {
         if (html != null) put(KEY_HTML, html)
-        if (isSensitive(clip)) put(KEY_SENSITIVE, true)
+        if (ClipboardHistory.isSensitive(clip)) put(KEY_SENSITIVE, true)
       }
     }
 
