@@ -33,6 +33,7 @@ import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.annotation.VisibleForTesting;
+import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
@@ -133,6 +134,7 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
 
   /** Until when a text selection event is the echo of a cursor move made here, or 0. */
   private long ownCursorEchoUntil = 0;
+  private @Nullable AccessibilityNodeInfoCompat ownCursorEchoNode;
 
   public ProcessorPhoneticLetters(SandFlyService service, GlobalVariables globalVariables) {
     this.service = service;
@@ -653,15 +655,20 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
 
   /** Removes the phonetic letter timeout and completion action. */
   /**
-   * Told that the app's next text selection event is the echo of a cursor move made here. A field
-   * answers a cursor move with a selection event of its own, and that event would otherwise cancel
-   * the letter said for the move before it is heard.
+   * Told that the next text selection event of {@code node} is the echo of a cursor move made here.
+   * A field answers a cursor move with a selection event of its own, and that event would otherwise
+   * cancel the letter said for the move before it is heard.
    */
-  public void expectOwnCursorEcho() {
+  public void expectOwnCursorEcho(AccessibilityNodeInfoCompat node) {
+    ownCursorEchoNode = node;
     ownCursorEchoUntil = SystemClock.uptimeMillis() + OWN_CURSOR_ECHO_MS;
   }
 
-  /** Whether {@code event} is the echo of a cursor move made here, and takes it. */
+  /**
+   * Whether {@code event} is the echo of a cursor move made here, and takes it. Only an event from
+   * the node that was moved is the echo; another node's selection event is not, and cancels the
+   * letter as it always did.
+   */
   private boolean isOwnCursorEcho(AccessibilityEvent event) {
     if (ownCursorEchoUntil == 0 || SystemClock.uptimeMillis() > ownCursorEchoUntil) {
       return false;
@@ -669,8 +676,12 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
     if (event.getEventType() != AccessibilityEvent.TYPE_VIEW_TEXT_SELECTION_CHANGED) {
       return false;
     }
+    AccessibilityNodeInfoCompat source =
+        event.getSource() == null ? null : AccessibilityNodeInfoCompat.obtain(event.getSource());
+    boolean own = ownCursorEchoNode == null || ownCursorEchoNode.equals(source);
+    ownCursorEchoNode = null;
     ownCursorEchoUntil = 0;
-    return true;
+    return own;
   }
 
   public void cancelPhoneticLetter(EventId eventId) {
