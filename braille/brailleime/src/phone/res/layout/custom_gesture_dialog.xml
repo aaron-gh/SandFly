@@ -40,6 +40,13 @@
         android:text="@string/custom_gestures_dialog_change_gesture_button"
         android:textColor="@color/settings_primary_text" />
     <com.google.android.material.button.MaterialButton
+        android:id="@+id/custom_gesture_button_dot_start_swipe"
+        style="?attr/materialButtonOutlinedStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/custom_gestures_dialog_dot_start_swipe_button"
+        android:textColor="@color/settings_primary_text" />
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/custom_gestures_button_reset_to_default"
         style="?attr/materialButtonOutlinedStyle"
         android:layout_width="match_parent"

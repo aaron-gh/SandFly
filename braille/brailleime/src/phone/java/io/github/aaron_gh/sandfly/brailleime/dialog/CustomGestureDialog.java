@@ -24,6 +24,9 @@ public class CustomGestureDialog extends CommonDialog {
   public interface ButtonClickListener {
     void onChangeGesture();
 
+    /** Gives the action a one-finger swipe from a dot, chosen from lists. */
+    default void onSwipeFromDot() {}
+
     void onResetToDefault();
 
     void onRemove();
@@ -75,6 +78,12 @@ public class CustomGestureDialog extends CommonDialog {
         v -> {
           dismiss();
           callback.onChangeGesture();
+        });
+    Button swipeFromDot = dialogView.findViewById(R.id.custom_gesture_button_dot_start_swipe);
+    swipeFromDot.setOnClickListener(
+        v -> {
+          dismiss();
+          callback.onSwipeFromDot();
         });
     Button restToDefault = dialogView.findViewById(R.id.custom_gestures_button_reset_to_default);
     restToDefault.setOnClickListener(

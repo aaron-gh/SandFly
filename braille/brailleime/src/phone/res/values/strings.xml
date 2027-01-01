@@ -417,6 +417,8 @@
   <string name="custom_gestures_dialog_share_description">This action uses the same gesture as \"<xliff:g id="action">%s</xliff:g>\". Changing this gesture will change it for both actions.</string>
   <!-- First button of custom gestures dialog. [CHAR_LIMIT=100] -->
   <string name="custom_gestures_dialog_change_gesture_button">Change gesture</string>
+  <!-- Button in the gesture dialog of a braille keyboard action or SandFly command: chooses a direction and a dot from lists, and gives the action a one-finger swipe in that direction that starts on that dot. [CHAR_LIMIT=40] -->
+  <string name="custom_gestures_dialog_dot_start_swipe_button" tools:ignore="MissingTranslation">Swipe from a dot</string>
   <!-- Second button of custom gestures dialog. [CHAR_LIMIT=100] -->
   <string name="custom_gestures_dialog_reset_to_default_button">Reset to default</string>
   <!-- Third button of custom gestures dialog. [CHAR_LIMIT=100] -->
@@ -614,6 +616,8 @@
   <string name="custom_gesture_confirm">To confirm, perform this gesture again.</string>
   <!-- Announced when there is a conflict with a custom gesture. [CHAR_LIMIT=200] -->
   <string name="custom_gesture_conflict">This gesture is being used for \"<xliff:g id="action">%1$s</xliff:g>\". To replace it, perform this gesture again. <xliff:g id="cancel">%2$s</xliff:g></string>
+  <!-- Message before a swipe from a dot, chosen from lists, replaces the action or SandFly command it runs. action is that action or command. [CHAR_LIMIT=NONE] -->
+  <string name="custom_gesture_conflict_replace" tools:ignore="MissingTranslation">This gesture is being used for \"<xliff:g id="action" example="Add space">%1$s</xliff:g>\". Replace it?</string>
   <!-- Announced when there is a conflict with a custom gesture and cannot be changed. [CHAR_LIMIT=200] -->
   <string name="custom_gesture_conflict_try_another">This gesture is used for \"<xliff:g id="action">%1$s</xliff:g>\" and can\'t be changed. Try another gesture. <xliff:g id="cancel">%2$s</xliff:g></string>
   <!-- Announced when the gesture cannot be used. [CHAR_LIMIT=200] -->
