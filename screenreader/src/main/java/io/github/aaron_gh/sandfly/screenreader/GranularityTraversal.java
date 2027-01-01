@@ -1065,28 +1065,6 @@ public final class GranularityTraversal {
   }
 
   /**
-   * Says what a move the app made itself in copying mode selected or deselected. A text the app
-   * moves through says a selection it grew forward with an event of its own and says nothing for
-   * one grown towards the start, so the change is said here.
-   */
-  void announceAppMove(AccessibilityNodeInfoCompat node, int previousStart, int previousEnd) {
-    if (!node.refresh()) {
-      return;
-    }
-    CharSequence text = AccessibilityNodeInfoUtils.getText(node);
-    if (TextUtils.isEmpty(text)) {
-      return;
-    }
-    int start = node.getTextSelectionStart();
-    int end = node.getTextSelectionEnd();
-    if (start < 0 || end < 0 || start > text.length() || end > text.length()) {
-      return;
-    }
-    CharSequence[] change = difference(text, previousStart, previousEnd, start, end);
-    announceAfterDelay(node, change[0], change[1], /* appSaysIt= */ false);
-  }
-
-  /**
    * What a selection from {@code previousStart} to {@code previousEnd} became when it grew to
    * {@code start} and {@code end}: the text selected first, then the text no longer selected.
    */
@@ -1244,11 +1222,6 @@ public final class GranularityTraversal {
     return node.getMovementGranularities() != 0
         && !TextUtils.isEmpty(AccessibilityNodeInfoUtils.getText(node))
         && TextUtils.isEmpty(getIterableTextForAccessibility(node));
-  }
-
-  /** Whether the move through {@code node} is the app's own, text it moves through itself. */
-  boolean movesThroughTextItself(AccessibilityNodeInfoCompat node) {
-    return appMovesThroughText(node);
   }
 
   /** The character to move over from {@code current} in {@code text}, whoever moves it. */
