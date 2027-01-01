@@ -24,9 +24,9 @@ Tocca la tastiera e fai scorrere il dito sui tasti. SandFly legge ogni tasto sot
 1. Vai a **Digitazione** > **Metodo di digitazione**.
 2. Scegli uno dei metodi:
    - **Tieni premuto il dito per selezionare un tasto, poi tocca due volte**: solleva il dito, poi tocca due volte in un punto qualsiasi per digitare l'ultimo tasto letto da SandFly.
-   - **Tieni premuto e solleva per tasto lettera. Doppio tocco per altri tasti.**: solleva il dito per digitare una lettera. Per gli altri tasti, come Delete o Enter, tocca due volte. È il metodo predefinito.
+   - **Tieni premuto e solleva per tasto lettera. Doppio tocco per altri tasti.**: solleva il dito per digitare una lettera. Per gli altri tasti, come Canc o Invio, tocca due volte. È il metodo predefinito.
    - **Tieni premuto il dito per selezionare un tasto, poi solleva**: solleva il dito per digitare qualsiasi tasto. Questo metodo ha il ritardo più breve.
-   - **Tieni premuto il dito per selezionare un tasto qualsiasi, quindi sollevalo. Tocca due volte per Invio, Fine o Invia.**: solleva il dito per digitare qualsiasi tasto. Fanno eccezione i tasti che inviano o confermano il testo, come Enter, Fine, Invia, Cerca o Vai, che richiedono un doppio tocco. SandFly riconosce questi tasti in Gboard. Nelle altre tastiere puoi digitare qualsiasi tasto sollevando il dito.
+   - **Tieni premuto il dito per selezionare un tasto qualsiasi, quindi sollevalo. Tocca due volte per Invio, Fine o Invia.**: solleva il dito per digitare qualsiasi tasto. Fanno eccezione i tasti che inviano o confermano il testo, come Invio, Fine, Invia, Cerca o Vai, che richiedono un doppio tocco. SandFly riconosce questi tasti in Gboard. Nelle altre tastiere puoi digitare qualsiasi tasto sollevando il dito.
    - **Tocca un tasto qualsiasi per digitarlo oppure tieni premuto il dito per selezionare un tasto qualsiasi, quindi solleva**: un tocco rapido digita subito il tasto, quindi due tocchi rapidi sulla stessa lettera la digitano due volte. Tieni il dito appoggiato per esplorare i tasti e sollevalo per digitare quello sotto il dito. Questo metodo è disponibile da Android 13 in poi.
    - **Tocca un tasto qualsiasi o solleva il dito su di esso per digitarlo, senza gesti sulla tastiera**: se il contatto inizia sulla tastiera, SandFly legge il tasto sotto il dito appena tocchi lo schermo, senza riconoscere gesti né attendere il **Ritardo di selezione della digitazione**. Sollevando il dito digiti il tasto, quindi puoi digitarlo anche con un tocco. Il tocco diviso continua a funzionare. Gli scorrimenti e i doppi tocchi che iniziano sulla tastiera non producono effetti. Questo metodo è disponibile da Android 13 in poi.
    - **Tocca un tasto qualsiasi o solleva il dito su di esso per digitarlo, senza l'esplorazione al tocco sulla tastiera**: la tastiera riceve direttamente i tocchi, come quando SandFly è disattivato. Per digitare un tasto, toccalo oppure raggiungilo facendo scorrere il dito e poi sollevalo. SandFly legge i caratteri digitati secondo l'impostazione **Digitazione** > **Eco tastiera** e non legge i tasti sotto il dito. Sul resto dello schermo funzionano i gesti e l'esplorazione al tocco. Le tastiere di SandFly mantengono l'esplorazione al tocco. Questo metodo è disponibile da Android 11 in poi.
@@ -47,7 +47,7 @@ Da Android 13 in poi, se scegli **Tieni premuto il dito per selezionare un tasto
 
 **Digitazione** > **Ritardo di tocco e pressione durante la digitazione** stabilisce quanto devi tenere il dito appoggiato su un tasto prima che SandFly esegua una pressione prolungata, per esempio per aprire i caratteri alternativi del tasto. Puoi scegliere 0,5, 1, 2, 3 o 5 secondi. Il valore predefinito è 3 secondi. L'impostazione non è disponibile con il metodo **Tieni premuto il dito per selezionare un tasto, poi tocca due volte**.
 
-Se attivi **Digitazione** > **Tieni premuti i tasti dopo il ritardo di tocco e pressione**, allo scadere del ritardo SandFly preme il tasto e lascia che la tastiera gestisca il resto del contatto, come avviene con un doppio tocco mantenendo il dito appoggiato. La tastiera gestisce quindi la pressione prolungata, per esempio ripetendo l'azione del tasto Delete finché lo tieni premuto. Funziona con i metodi che digitano al sollevamento, su tutte le tastiere eccetto Gboard e Pixelboard. Su queste due, SandFly esegue una pressione prolungata che apre la finestra dei caratteri alternativi. L'impostazione è disattivata per impostazione predefinita.
+Se attivi **Digitazione** > **Tieni premuti i tasti dopo il ritardo di tocco e pressione**, allo scadere del ritardo SandFly preme il tasto e lascia che la tastiera gestisca il resto del contatto, come avviene con un doppio tocco mantenendo il dito appoggiato. La tastiera gestisce quindi la pressione prolungata, per esempio ripetendo l'azione del tasto Canc finché lo tieni premuto. Funziona con i metodi che digitano al sollevamento, su tutte le tastiere eccetto Gboard e Pixelboard. Su queste due, SandFly esegue una pressione prolungata che apre la finestra dei caratteri alternativi. L'impostazione è disattivata per impostazione predefinita.
 
 #### Caratteri alternativi in Gboard {#typing-gboard-alternatives}
 
@@ -113,7 +113,7 @@ Il comando **Attiva** fa lo stesso quando lo esegui con un altro gesto, una scor
 
 Se hai selezionato il controllo di lettura **Azioni**, funziona quando l'azione scelta è **Attiva**. Se ne scegli un'altra, viene eseguita quell'azione.
 
-In qualsiasi altro controllo, oppure in un campo di testo che non ha il focus di input e la tastiera visibile, il doppio tocco attiva l'elemento come di consueto. L'impostazione è disattivata per impostazione predefinita ed è disponibile da Android 13 in poi.
+In qualsiasi altro controllo, oppure in un campo di testo senza focus di input o con la tastiera nascosta, il doppio tocco attiva l'elemento come di consueto. L'impostazione è disattivata per impostazione predefinita ed è disponibile da Android 13 in poi.
 
 ### Selezionare, copiare, tagliare e incollare {#typing-select-copy-paste}
 
@@ -122,7 +122,7 @@ In qualsiasi altro controllo, oppure in un campo di testo che non ha il focus di
 1. Sposta il cursore al punto iniziale della selezione.
 2. Esegui **Attiva o disattiva modalità di selezione**. SandFly annuncia «Modalità di selezione attiva».
 3. Sposta il cursore con un controllo di lettura, per esempio **Caratteri** o **Parole**. Il testo attraversato dal cursore viene selezionato.
-4. Esegui di nuovo **Attiva o disattiva modalità di selezione** per terminare la selezione.
+4. Esegui di nuovo **Attiva o disattiva modalità di selezione** per uscire dalla modalità di selezione.
 
 Nella mappa di tasti NVDA, **Attiva o disattiva modalità di selezione** corrisponde a tasto SandFly + F9. Nella mappa di tasti SandFly corrisponde a tasto SandFly + Shift + S.
 
@@ -152,7 +152,7 @@ Il comando **Menu di modifica** apre un menu con **Cronologia degli appunti**, *
 Il gruppo **Modifica del testo** di **Comandi** contiene anche:
 
 - **Invia testo**: preme il tasto della tastiera che invia o conferma il testo, per esempio Invia, Cerca o Fine.
-- **Nuova riga**: equivale a premere Enter. In un campo di testo con più righe, inserisce una nuova riga alla posizione del cursore e SandFly dice «Nuova riga». In un campo di testo di una sola riga, esegue l'azione del campo, per esempio Cerca o Avanti, oppure si comporta come **Invia testo**. Puoi anche dire «nuovo paragrafo» o «premi invio».
+- **Nuova riga**: equivale a premere Invio. In un campo di testo con più righe, inserisce una nuova riga alla posizione del cursore e SandFly dice «Nuova riga». In un campo di testo di una sola riga, esegue l'azione del campo, per esempio Cerca o Avanti, oppure si comporta come **Invia testo**. Puoi anche dire «nuovo paragrafo» o «premi invio».
 - **Cancella testo**: elimina tutto il testo del campo.
 - **Copia fino all'inizio del documento** e **Copia fino alla fine del documento**: copiano il testo dal cursore fino all'inizio o alla fine del contenuto del campo, escludendo spazi e nuove righe alle estremità. Se hai selezionato del testo, la copia parte dall'inizio o dalla fine della selezione.
 - **Elimina fino all'inizio del documento** e **Elimina fino alla fine del documento**: eliminano il testo dal cursore fino all'inizio o alla fine del contenuto del campo, e SandFly legge il testo eliminato. Funzionano solo nel campo in cui stai digitando. In un altro campo, o in un campo senza cursore, SandFly dice «Nessun cursore in questo campo». Questi quattro comandi non funzionano nei campi password. Se sei già all'inizio o alla fine, SandFly dice «Inizio del campo» o «Fine del campo». I comandi vocali «copia all'inizio» ed «elimina alla fine» fanno lo stesso. Consulta [](#voice-commands-editing).
@@ -207,7 +207,7 @@ La modifica per parti apre in una schermata separata il testo del campo di testo
 - **Suddividi per** stabilisce in quali parti suddividere il testo: **Caratteri**, **Parole**, **Frasi**, **Righe** o **Paragrafi**. Il valore predefinito è **Parole** e SandFly conserva l'ultima scelta.
 - Tocca due volte una parte per modificarla. Se la lasci vuota, viene eliminata.
 - Le azioni di una parte sono **Seleziona**, **Inserisci prima**, **Inserisci dopo** e **Elimina**. Tocca due volte una parte mantenendo il dito appoggiato per aprire le azioni in una finestra di dialogo. **Inizia selezione** e **Termina selezione** selezionano tutte le parti comprese tra due parti.
-- Spazi, tabulazioni e interruzioni di riga tra le parti formano parti a sé, per esempio «2 spazi» o «Nuova riga». SandFly legge una riga vuota come «Riga vuota». Un singolo spazio tra due parole o due frasi e una singola riga vuota tra due paragrafi vengono eliminati insieme alla parte che li precede.
+- Spazi, tabulazioni e interruzioni di riga tra le parti formano parti a sé, per esempio «2 spazi» o «Nuova riga». SandFly legge una riga vuota come «Riga vuota». Un singolo spazio tra due parole o due frasi e una singola riga vuota tra due paragrafi fanno parte del segmento precedente e vengono eliminati insieme a esso.
 - **Copia** copia le parti selezionate oppure tutto il testo se non hai selezionato alcuna parte.
 - **Altro** contiene **Annulla**, **Ripeti**, **Trova**, **Trova successivo**, **Trova precedente**, **Sostituisci**, **Aggiungi testo alla fine**, **Seleziona tutto**, **Deseleziona**, **Taglia il testo selezionato** e **Elimina selezione**. **Sostituisci** sostituisce tutte le corrispondenze senza distinguere maiuscole e minuscole.
 - **Salva** riscrive il testo nel campo di testo e chiude la schermata. Se il campo non è più disponibile, SandFly copia il testo negli appunti.
@@ -240,7 +240,7 @@ Scrivi la formula nel campo **Formula**, digitandola, dettandola o immettendola 
 Il comando **Detta** digita ciò che dici nel campo di testo selezionato, alla posizione del cursore. Se hai selezionato un elemento diverso da un campo di testo, digita nel campo con il focus di input oppure, se nessuno lo ha, nel primo campo di testo della finestra corrente in ordine di lettura, come fa **Incolla**. Consulta [](#typing-editing-no-field). In un campo di testo senza il focus di input, il testo viene inserito alla posizione del cursore del campo. Se il campo non ha un cursore, viene inserito all'inizio del testo.
 
 1. Seleziona un campo di testo o un elemento qualsiasi di una schermata che contiene un campo di testo.
-2. Esegui **Detta**. Senti un suono e inizia la registrazione. La sintesi vocale tace mentre SandFly registra.
+2. Esegui **Detta**. Senti un suono e inizia la registrazione. La voce di SandFly tace durante la registrazione.
 3. Parla. Durante le pause, la registrazione prosegue.
 4. Esegui di nuovo **Detta**. Senti un secondo suono e SandFly digita il testo.
 
@@ -257,7 +257,7 @@ Sui telefoni con un tasto Muto, come Zinwa Q25, tieni premuto quel tasto in un c
 Vai a **Digitazione** > **Dettatura** > **Riconoscimento vocale** e scegli una delle seguenti opzioni:
 
 - **Automatico**: è l'opzione predefinita. SandFly usa il riconoscimento vocale di Google sul dispositivo se è installato e dispone della lingua del telefono. Altrimenti prova, nell'ordine, Rambler se è disponibile una chiave API Gemini e Rambler supporta la lingua, GigaAM per il russo se hai scaricato un modello GigaAM, Parakeet per le lingue supportate se hai scaricato un modello Parakeet, Whisper se hai scaricato un modello Whisper e infine il riconoscimento vocale di Android. La schermata mostra quale metodo è in uso, per esempio «Automatico: Rambler».
-- **Riconoscimento vocale Google sul dispositivo**: usa il riconoscimento dell'app Riconoscimento e sintesi vocale, con i pacchetti di lingua offline, nella lingua del telefono. Da Android 13 in poi aggiunge punteggiatura e maiuscole quando **Punteggiatura automatica** è attiva. Se manca il pacchetto della lingua del telefono, la voce **Scarica** (lingua) **per il riconoscimento sul dispositivo** apre la schermata di download di Riconoscimento e sintesi vocale.
+- **Riconoscimento vocale Google sul dispositivo**: usa il riconoscimento dell'app Riconoscimento e sintesi vocale, con i pacchetti di lingua offline, nella lingua del telefono. Da Android 13 in poi aggiunge punteggiatura e maiuscole quando **Punteggiatura automatica** è attiva. Se manca il pacchetto della lingua del telefono, la voce **Scarica (lingua) per il riconoscimento sul dispositivo** apre la schermata di download di Riconoscimento e sintesi vocale.
 - **Rambler (Gemini API)**: il modello Gemini 3.5 Transcribe, tramite la chiave API Gemini configurata nei servizi di intelligenza artificiale. Elimina le parole di riempimento, applica le autocorrezioni di chi parla e formatta punteggiatura, numeri ed elenchi. Per la chiave API Gemini, consulta [](#descriptions).
 - **Whisper**: esegue il riconoscimento sul telefono, con un modello Whisper scaricato. Consulta [](#typing-whisper-models).
 - **GigaAM (russo)**: riconosce il russo sul telefono, con un modello GigaAM scaricato. Per dettare in altre lingue si passa al metodo successivo nell'ordine di **Automatico**. Consulta [](#typing-gigaam-models).
@@ -309,7 +309,7 @@ In **Digitazione** > **Dettatura** > **Modelli Parakeet (25 lingue)** trovi **Pa
 
 #### Correggere la dettatura con l'IA {#typing-dictation-correction}
 
-Se attivi **Digitazione** > **Dettatura** > **Correggi la dettatura con l'IA**, prima di digitare SandFly invia a un servizio di intelligenza artificiale il testo restituito dal riconoscimento di Google sul dispositivo, da GigaAM, Parakeet, Whisper o dal riconoscimento vocale di Android. Invia anche fino a 300 caratteri di testo che precedono il cursore. Il servizio elimina esitazioni, parole di riempimento e false partenze, applica le autocorrezioni («due, no, tre» diventa «tre»), aggiunge punteggiatura e maiuscole, corregge le parole riconosciute male e formatta numeri, date ed elenchi. L'impostazione è attiva per impostazione predefinita. SandFly non invia nuovamente il testo ricevuto da Rambler e non invia il testo dettato in un campo password.
+Se attivi **Digitazione** > **Dettatura** > **Correggi la dettatura con l'IA**, prima di digitare SandFly invia a un servizio di intelligenza artificiale il testo restituito dal riconoscimento di Google sul dispositivo, da GigaAM, Parakeet, Whisper o dal riconoscimento vocale di Android. Invia anche fino a 300 caratteri di testo che precedono il cursore. Il servizio elimina parole di riempimento, balbettii e false partenze, applica le autocorrezioni («due, no, tre» diventa «tre»), aggiunge punteggiatura e maiuscole, corregge le parole riconosciute male e formatta numeri, date ed elenchi. L'impostazione è attiva per impostazione predefinita. SandFly non invia nuovamente il testo ricevuto da Rambler e non invia il testo dettato in un campo password.
 
 - **Servizio AI per la dettatura**: puoi scegliere **Come in "Servizi di intelligenza artificiale"** (l'opzione predefinita), qualsiasi servizio di intelligenza artificiale configurato o **AI sul dispositivo** se hai scaricato il relativo modello. Con AI sul dispositivo, l'intera dettatura resta sul telefono. Consulta [](#descriptions).
 - **Istruzioni di correzione**: le istruzioni che riceve il servizio di intelligenza artificiale, per esempio una lingua o uno stile. Inizialmente il campo contiene le istruzioni integrate. Se lo salvi senza modifiche o vuoto, le istruzioni integrate restano in uso.
@@ -325,7 +325,7 @@ In **Digitazione** > **Dettatura**:
 - **Blocca le parole offensive**: il riconoscimento vocale di Google maschera le parole offensive. È attiva per impostazione predefinita. Compare insieme a **Punteggiatura automatica**.
 - **Interruzione automatica dopo il silenzio**: termina la registrazione dopo 1, 2, 3, 5, 10, 15 o 30 secondi o 1 minuto senza parlato. Il valore predefinito è **Disattivata**.
 - **Leggi il testo dettato**: legge il testo dopo che SandFly lo ha digitato, eccetto nei campi password. È attiva per impostazione predefinita.
-- **Mantieni caricati i modelli di riconoscimento**: stabilisce per quanto tempo un modello Whisper, GigaAM o Parakeet o il modello dell'AI sul dispositivo resta in memoria dopo l'uso. Puoi scegliere **Scarica dopo l’uso** (l'opzione predefinita), 5, 15 o 30 minuti oppure **Fino all'arresto di SandFly**. Un modello in memoria si avvia prima e occupa memoria.
+- **Mantieni caricati i modelli di riconoscimento**: stabilisce per quanto tempo un modello Whisper, GigaAM o Parakeet o il modello dell'AI sul dispositivo resta in memoria dopo l'uso. Puoi scegliere **Scarica dopo l'uso** (l'opzione predefinita), 5, 15 o 30 minuti oppure **Fino all'arresto di SandFly**. Un modello in memoria si avvia prima e occupa memoria.
 - **Server di download dei modelli**: stabilisce da dove scaricare i modelli, **Hugging Face** (l'opzione predefinita) o **hf-mirror.com**.
 
 ### Tastiera per la scrittura a mano {#typing-handwriting}

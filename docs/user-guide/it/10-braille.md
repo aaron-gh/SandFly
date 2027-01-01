@@ -23,7 +23,7 @@ La tastiera braille è un metodo di input, **Tastiera braille di SandFly**, che 
 
 Dopo aver attivato la tastiera, la prima voce è **Come usare la tastiera braille**, che illustra il passaggio 3.
 
-Il comando **Passa a tastiera braille**, nel gruppo **Braille** di **Comandi**, passa alla tastiera braille da qualsiasi tastiera. Da Android 13 in poi, prima la attiva se è disattivata. Per impostazione predefinita lo esegui con un doppio tocco con due dita mantenendole appoggiate. Richiede Android 11 o successivo. Consulta [](#commands).
+Il comando **Passa a tastiera braille**, nel gruppo **Braille** di **Comandi**, passa alla tastiera braille da qualsiasi tastiera. Da Android 13 in poi, prima la attiva se è disattivata. Per impostazione predefinita lo esegui con un doppio tocco con due dita, mantenendo il contatto dopo il secondo tocco. Richiede Android 11 o successivo. Consulta [](#commands).
 
 La prima volta che apri la tastiera, parte un tutorial. Per aprire direttamente la tastiera, scegli **Salta il tutorial** nella prima pagina.
 
@@ -49,7 +49,7 @@ Con **Braille** > **Tastiera braille** > **Includi tutti i punti premuti** attiv
 
 Con **Braille** > **Tastiera braille** > **Separa le combinazioni di punti sovrapposte** attiva, puoi iniziare a toccare i punti della cella successiva prima di aver sollevato tutte le dita della cella precedente. Un dito appoggiato dopo che hai sollevato un dito della cella precedente inizia la cella successiva. La cella precedente viene digitata quando ne sollevi l'ultimo dito. Se è attiva **Includi tutti i punti premuti**, soltanto un dito appoggiato su un punto già usato da un dito sollevato inizia la cella successiva. Le altre dita si aggiungono alla cella precedente. Se tutte le dita di più celle sono appoggiate nello stesso momento, formano una sola cella. L'opzione è attiva per impostazione predefinita.
 
-Con **Braille** > **Tastiera braille** > **Componi le celle un punto alla volta** attiva, ogni tocco aggiunge alla cella i punti toccati e SandFly li legge, per esempio «punti 1 4». Toccando di nuovo un punto lo rimuovi. Scorri verso destra, il gesto predefinito per lo spazio, per digitare la cella. Se non ci sono punti, digiti uno spazio. Scorri verso sinistra, il gesto predefinito per eliminare, per svuotare la cella. SandFly dice «Nessun punto». Qualsiasi altro gesto digita prima la cella e poi esegue la propria azione. L'opzione è disattivata per impostazione predefinita. Nelle modalità tavoletta e punteruolo le celle si compongono sempre così.
+Con **Braille** > **Tastiera braille** > **Componi le celle un punto alla volta** attiva, ogni tocco aggiunge alla cella i punti toccati e SandFly li legge, per esempio «i punti 1 4». Toccando di nuovo un punto lo rimuovi. Scorri verso destra, il gesto predefinito per lo spazio, per digitare la cella. Se non ci sono punti, digiti uno spazio. Scorri verso sinistra, il gesto predefinito per eliminare, per svuotare la cella. SandFly dice «Nessun punto». Qualsiasi altro gesto digita prima la cella e poi esegue la propria azione. L'opzione è disattivata per impostazione predefinita. Nelle modalità tavoletta e punteruolo le celle si compongono sempre così.
 
 Nelle modalità tavoletta e punteruolo, o con **Componi le celle un punto alla volta** attiva, la tastiera usa i gesti di **Braille** > **Tastiera braille** > **Gesti con una mano**, dato che sullo schermo c'è una mano sola. Inizialmente corrispondono agli scorrimenti predefiniti con una, due e tre dita. Scorrendo con quattro dita verso l'alto, verso il basso, verso destra e verso sinistra, rispettivamente passi alla tabella braille successiva, passi alla modalità braille successiva, avvii o interrompi la dettatura e cerchi emoji. Le altre azioni dei gesti con punti mantenuti premuti, come spostarsi per parola o riga, selezionare, tagliare, copiare e incollare, sono senza assegnazione. Assegnale nella schermata **Gesti con una mano**, che accetta scorrimenti fino a quattro dita.
 
@@ -67,7 +67,7 @@ La tastiera braille ha gesti propri. Questi sono i più comuni tra quelli predef
 | Scorrimento verso il basso con due dita | Nascondi tastiera |
 | Scorrimento verso l'alto con tre dita | Guida e altre opzioni |
 | Scorrimento verso il basso con tre dita | Passa alla tastiera successiva |
-| Scorrimento verso destra o sinistra con tre dita | Passa rispettivamente alla granularità successiva o precedente |
+| Scorrimento verso destra o sinistra con tre dita | Spostati alla granularità successiva o Spostati alla granularità precedente, rispettivamente |
 
 I gesti che iniziano mantenendo premuti dei punti, come tenere premuto il punto 4, 5 o 6 e scorrere verso l'alto o verso il basso, spostano il cursore per riga, parola o carattere e selezionano testo. Tieni premuto il punto 4 e scorri con tre dita per tagliare, copiare, incollare o selezionare tutto. Tieni premuto il punto 4 e scorri verso destra per avviare o interrompere la dettatura. Consulta [](#braille-keyboard-dictate). Tieni premuti i punti 4, 5 e 6 e scorri per eseguire queste azioni:
 
@@ -84,9 +84,9 @@ Ogni gesto con punti mantenuti premuti funziona anche con i punti corrispondenti
 
 Lo scorrimento verso l'alto con tre dita apre **Opzioni tastiera braille**: **Passa alla prossima lingua** (con il nome della lingua), **Passa alla modalità Braille contratto** o **Passa alla modalità Braille esteso**, **Aggiorna la posizione dei punti**, **Esamina i gesti**, **Apri tutorial** e **Impostazioni**.
 
-Nei campi senza azione propria o con un'azione di invio, come i campi dei messaggi di Telegram, WhatsApp e Messaggi, Invia testo preme il pulsante di invio accanto al campo. Con **Mantieni la tastiera aperta dopo l'invio** attiva, la tastiera braille resta aperta per il messaggio successivo. Negli altri campi, o se manca il pulsante di invio, Invia testo esegue l'azione del campo, per esempio cerca o avanti, oppure preme Enter. Poi nasconde la tastiera braille, così la selezione può proseguire.
+Nei campi senza azione propria o con un'azione di invio, come i campi dei messaggi di Telegram, WhatsApp e Messaggi, Invia testo preme il pulsante di invio accanto al campo. Con **Mantieni la tastiera aperta dopo l'invio** attiva, la tastiera braille resta aperta per il messaggio successivo. Negli altri campi, o se manca il pulsante di invio, Invia testo esegue l'azione del campo, per esempio cerca o avanti, oppure preme Enter. Poi nasconde la tastiera braille, così il focus può spostarsi.
 
-Se scorri fino a un altro controllo prima che si apra la tastiera braille, SandFly riporta la selezione sul campo di testo prima di ogni comando, così lo spostamento del cursore e le modifiche si applicano al campo di testo.
+Se scorri fino a un altro controllo prima che si apra la tastiera braille, SandFly riporta il focus sul campo di testo prima di ogni comando, così lo spostamento del cursore e le modifiche si applicano al campo di testo.
 
 #### Cambiare i gesti della tastiera braille {#braille-keyboard-gestures}
 
@@ -233,7 +233,7 @@ In **Braille** > **Tastiera braille**:
 
 La tastiera braille usa gli stessi effetti di vibrazione del resto di SandFly. L'invio del testo produce la stessa vibrazione della chiusura o del cambio della tastiera. L'eliminazione di un carattere ha una vibrazione propria. Eliminare in un campo vuoto produce una vibrazione leggera che si attenua.
 
-Mentre è visibile la tastiera braille, i gesti eseguono solo comandi che non aprono finestre sopra la tastiera, per esempio quelli di navigazione, i controlli di lettura e **Detta**. I comandi braille possono comunque aprirsi sopra la tastiera. Consulta [](#braille-commands).
+Mentre è visibile la tastiera braille, i gesti eseguono solo comandi che non aprono finestre, per esempio quelli di navigazione, i controlli di lettura e **Detta**. Così nessuna finestra si apre sopra la tastiera. I comandi braille possono comunque aprirsi sopra la tastiera. Consulta [](#braille-commands).
 
 ### Comandi braille {#braille-commands}
 

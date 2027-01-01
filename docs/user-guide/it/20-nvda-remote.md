@@ -4,7 +4,7 @@ NVDA Remote collega SandFly a NVDA su un computer Windows tramite un server rela
 
 NVDA Remote funziona tra questo telefono e NVDA. Per collegare due telefoni, consulta [](#pro-remote).
 
-### Connetti un computer {#nvda-remote-connect}
+### Collegarsi a un computer {#nvda-remote-connect}
 
 1. Sul computer, connetti Accesso remoto di NVDA o il componente aggiuntivo NVDA Remote a un server relay usando una chiave. Per controllare il telefono dal computer, scegli la modalità che controlla un altro computer. Per controllare il computer dal telefono, scegli la modalità che permette di controllare il computer.
 2. Sul telefono, vai in **NVDA Remote**.
@@ -17,7 +17,7 @@ SandFly dice «Connessione a NVDA Remote», poi «Connesso a NVDA Remote» quand
 
 Mentre NVDA Remote è in uso, una notifica ne mostra lo stato e offre il pulsante **Disconnetti**. Per terminare la sessione, seleziona **Disconnetti** nella notifica o in **NVDA Remote**.
 
-Puoi collegarti allo stesso modo a un computer che esegue un proprio server in NVDA. In **Server relay**, inserisci l'indirizzo del computer e in **Porta** quella del suo server.
+Puoi collegarti allo stesso modo a un computer che esegue un proprio server in NVDA. In **Server relay**, inserisci l'indirizzo del computer e in **Porta** il numero di porta del server di NVDA.
 
 Quando riceve un messaggio dal server relay, SandFly lo legge dopo «Messaggio del server:». Lo legge una volta per ogni nuovo messaggio di quel server, oppure a ogni ricezione se il server lo contrassegna perché sia mostrato ogni volta.
 

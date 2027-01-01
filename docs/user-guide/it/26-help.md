@@ -60,7 +60,7 @@ Una segnalazione include sempre i campi che hai compilato, la versione e il nume
 
 **Includi registro SandFly** aggiunge il log recente di SandFly, che aiuta lo sviluppatore a individuare la causa del problema. Il log può contenere testo presente sullo schermo. Contiene queste informazioni.
 
-- Il log di SandFly acquisito all'apertura di **Invia feedback**, così include ancora il problema che vuoi segnalare. In schermo diviso, il log viene letto quando scegli **Invia**, così puoi prima riprodurre il problema nell'altra app.
+- Il log recente di SandFly, acquisito quando apri **Invia feedback** per conservare i dati sul problema appena riscontrato. In schermo diviso, il log viene letto quando scegli **Invia**, così puoi prima riprodurre il problema nell'altra app.
 - Gli ultimi gesti riconosciuti da SandFly e gli ultimi tentativi nell'allenatore di gesti, con il punto in cui ogni dito ha toccato e lasciato lo schermo, il tempo di contatto e la superficie di contatto massima.
 - L'ultimo arresto anomalo, l'ultima disattivazione di SandFly e i momenti in cui SandFly ha smesso di rispondere per un breve periodo.
 - I servizi di accessibilità attivi e le ultime pressioni dei tasti del volume e del tasto Invio.
@@ -112,7 +112,7 @@ SandFly legge il log quando scegli **Condividi log** e durante la lettura dice �
 **Impostazioni sviluppatore** contiene opzioni per la diagnosi dei problemi e per lo sviluppo. Alcune scrivono il contenuto dello schermo nel log di sistema, che può essere letto da altre app con accesso al log. Lasciale disattivate quando non ti servono.
 
 - **Codice versione** mostra la versione e il codice versione di SandFly. Su Android 11 e versioni precedenti, la versione compare sotto il titolo della schermata.
-- **Modalità di diagnostica** è disattivata per impostazione predefinita. Un tocco con quattro dita scrive il contenuto dello schermo nel log di sistema. Mentre la modalità è attiva, **Visualizza sintesi vocale**, **Ripeti voce riconosciuta**, **Attiva debug struttura ad albero dei nodi** e **Attiva overlay dei log di debug** si comportano come se fossero attivi. In quel periodo non puoi cambiare queste quattro opzioni né **Livello di output del log**. SandFly mostra una finestra di conferma.
+- **Modalità di diagnostica** è disattivata per impostazione predefinita. SandFly chiede conferma prima di attivarla. Un tocco con quattro dita scrive il contenuto dello schermo nel log di sistema. Mentre la modalità è attiva, **Visualizza sintesi vocale**, **Ripeti voce riconosciuta**, **Attiva debug struttura ad albero dei nodi** e **Attiva overlay dei log di debug** si comportano come se fossero attivi. Mentre la modalità è attiva, queste quattro opzioni e **Livello di output del log** sono bloccati.
 - **Visualizza sintesi vocale** è disattivato per impostazione predefinita. Mostra sullo schermo il testo pronunciato da SandFly.
 - **Gestisci i gesti in SandFly** è attivo per impostazione predefinita. SandFly riconosce direttamente i gesti, senza delegarli ad Android. Molte funzioni dei gesti di SandFly richiedono questa opzione. Dopo averla cambiata, disattiva e riattiva SandFly. Richiede Android 13 o successivo. La voce non compare sui televisori.
 - **Ignora limiti di memoria dell'AI sul dispositivo** è disattivato per impostazione predefinita. Elenca tutti i modelli AI sul dispositivo, compresi quelli che richiedono più memoria di quella disponibile, e carica il modello senza controllare la memoria libera. Consulta [](#descriptions).

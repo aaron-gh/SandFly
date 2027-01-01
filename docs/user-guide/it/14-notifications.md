@@ -11,7 +11,7 @@ Alcune funzioni richiedono che tu conceda a SandFly l'accesso alle notifiche nel
 - Lettura delle notifiche che Android non annuncia ai lettori di schermo. Vedi [](#notifications-not-announced).
 - Lettura completa delle notifiche private mentre il telefono è bloccato.
 - **Leggi ciò che Non disturbare consente**. Senza accesso alle notifiche, SandFly non legge le notifiche mentre la funzione Non disturbare è attiva con questa scelta.
-- Interrompere la lettura di una notifica quando la ignori o l'app la rimuove.
+- Interrompere la lettura di una notifica quando la rimuovi dall'area notifiche o la rimuove l'app.
 - Leggere il riepilogo delle notifiche nell'area notifiche.
 - L'elenco delle notifiche di SandFly.
 - Terminare la chiamata in corso di un'app, come WhatsApp, con **Termina chiamata** o **Azione secondaria**. Consulta [](#commands-calls).
@@ -37,7 +37,7 @@ Puoi anche attivare o disattivare la lettura delle notifiche con:
 La categoria **Notifiche** in **Comandi** ha:
 
 - **Leggi le notifiche**: legge le notifiche nell'area notifiche secondo le impostazioni in **Riepilogo e ora**. Consulta [](#notifications-summary).
-- **Leggi di nuovo l'ultima notifica**: ripete l'ultima notifica letta da SandFly. SandFly dice "Nessuna notifica è stata letta" quando non ce n'è.
+- **Leggi di nuovo l'ultima notifica**: ripete l'ultima notifica letta da SandFly. SandFly dice «Nessuna notifica è stata letta» quando non ce n'è.
 - **Interrompi la lettura della notifica**: interrompe la lettura in corso e annulla quella delle notifiche in coda.
 - **Attiva o disattiva la lettura delle notifiche**
 - **Annunci orari attivati o disattivati**: imposta **Annuncia l'ora ogni** su **Disattivato**, o torna all'intervallo precedente, o a 1 ora quando non ne era impostato nessuno. SandFly dice "Annunci orari attivati" o "Annunci orari disattivati".
@@ -200,7 +200,7 @@ SandFly legge inoltre una notifica una sola volta quando un'app la ripubblica co
 - **Scuoti per fermare**: scuoti il telefono. In **Intensità dello scuotimento** scegli **Leggero**, **Medio** (predefinito) o **Forte**.
 - **Agita la mano per fermare**: passa una mano davanti al sensore di prossimità. **Modalità tasca**, attiva per impostazione predefinita, evita che il sensore già coperto all'inizio della lettura, ad esempio quando il telefono è in tasca, la interrompa.
 - **Premere entrambi i tasti del volume**
-- **Interrompi all'eliminazione**: interrompe la lettura quando ignori la notifica. **Anche quando la notifica viene respinta su uno smartwatch**, attiva per impostazione predefinita, la interrompe anche se ignori la notifica su un orologio collegato.
+- **Interrompi all'eliminazione**: interrompe la lettura quando rimuovi la notifica dall'area notifiche. **Anche quando la notifica viene respinta su uno smartwatch**, attiva per impostazione predefinita, la interrompe anche se rimuovi la notifica su uno smartwatch collegato.
 - **Interrompi quando l'app la rimuove**
 
 Tutti tranne **Modalità tasca** e **Anche quando la notifica viene respinta su uno smartwatch** sono disattivati per impostazione predefinita. **Interrompi all'eliminazione** e **Interrompi quando l'app la rimuove** necessitano dell'accesso alle notifiche. Queste impostazioni si applicano anche durante la lettura di un riepilogo.
@@ -222,7 +222,7 @@ Un riepilogo inizia con un saluto e il numero di notifiche, ad esempio «Hai 5 n
 Sotto **Annunci orari**:
 
 - **Annuncia l'ora ogni**: **Disattivato**, impostazione predefinita, 15 minuti, 30 minuti, 1 ora o 3 ore.
-- **Attiva Sveglie e promemoria**: apre l'impostazione Android che consente a SandFly di annunciare l'ora esattamente all'orario previsto. Senza questa autorizzazione, Android può ritardare gli annunci. Compare solo se **Annuncia l'ora ogni** ha un valore diverso da **Disattivato** e l'autorizzazione manca. SandFly apre anche questa impostazione quando scegli un intervallo in **Annuncia l'ora ogni** o attivi **Leggi le notifiche ogni giorno**, se l'autorizzazione manca.
+- **Attiva Sveglie e promemoria**: apre l'impostazione disponibile da Android 12 che consente a SandFly di annunciare l'ora all'orario previsto. Senza questa autorizzazione, Android può ritardare gli annunci. Compare solo se **Annuncia l'ora ogni** ha un valore diverso da **Disattivato** e l'autorizzazione manca. SandFly apre anche questa impostazione quando scegli un intervallo in **Annuncia l'ora ogni** o attivi **Leggi le notifiche ogni giorno**, se l'autorizzazione manca.
 - **Formato ora**: cosa dice SandFly, con i segnaposto `{time}`, `{date}` e `{battery}` (la percentuale della batteria). Il formato predefinito è «Sono le {time}».
 - **Voce**: **Voce delle notifiche**, il predefinito, **La voce di SandFly** o un profilo vocale.
 - **Ore tranquille**: l'ora non viene annunciata a intervalli tra **Inizio** e **Fine**, per impostazione predefinita le 22:00 e le 07:00. **Fine** può precedere **Inizio** per un periodo che attraversa la mezzanotte. L'annuncio all'orario di **Fine** viene comunque pronunciato. I comandi per sapere l'ora continuano a funzionare. Disattivato per impostazione predefinita.

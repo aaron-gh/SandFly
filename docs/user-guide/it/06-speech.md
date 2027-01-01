@@ -89,7 +89,7 @@ I profili vocali vengono usati anche per emoji, numeri e lingue. Consulta [](#sp
 
 1. Vai in **Voce** > **Profili vocali**.
 2. Scegli **Aggiungi profilo vocale**.
-3. Inserisci un nome o lascia vuoto il campo per usare il nome suggerito, per esempio «Profilo vocale 1». Scegli **Ok**.
+3. Inserisci un nome o lascia vuoto il campo per usare il nome suggerito, per esempio «Profilo vocale 1». Scegli **OK**.
 
 SandFly apre le impostazioni del nuovo profilo. Il nuovo profilo parte con il volume, la velocità, il tono, gli effetti vocali e l'impostazione **Invia il testo lungo una frase alla volta** di **Predefinito di SandFly**, e ne riprende la lingua e la voce se usa lo stesso motore.
 
@@ -146,7 +146,7 @@ Se scegli un profilo vocale, ogni numero in un testo letto con un'altra voce vie
 
 **Voce** > **Voce per il feedback dei comandi e la modifica del testo** imposta la voce che annuncia l'esito di un comando o di una modifica al testo. Si applica alle risposte dei comandi, per esempio ora e data, livello della batteria, stato e titolo della finestra, e al risultato di copia, taglia e incolla. Comandi vocali, domande e risposte dell'IA e voce delle macro mantengono le proprie impostazioni. **La voce di SandFly**, l'opzione predefinita, legge questi annunci come di consueto. Scegliendo un profilo vocale, li ascolti con la voce del profilo. Consulta [](#speech-voice-profiles).
 
-Valgono le stesse impostazioni della voce ordinaria, fra cui la disattivazione o il silenziamento della voce, i filtri vocali, le riscritture degli script, il dizionario di pronuncia e la cronologia vocale. **Ripeti l'ultima frase pronunciata** ripete anche questi testi. Un tocco, un gesto o un tasto che interrompe la voce di SandFly interrompe anche ciò che sta dicendo questa voce. Se il profilo sta leggendo una notifica, il testo viene pronunciato dalla voce di SandFly e la notifica prosegue. I comandi per copiare, incollare o selezionare il testo lasciano proseguire una notifica letta da un profilo vocale, mentre altri gesti e scorciatoie la interrompono.
+Valgono le stesse impostazioni della voce ordinaria, fra cui la disattivazione o il silenziamento della voce, i filtri vocali, le riscritture degli script, il dizionario di pronuncia e la cronologia vocale. **Ripeti l'ultima frase pronunciata** ripete anche questi testi. Un tocco, un gesto o un tasto che interrompe la voce di SandFly interrompe anche questa voce, limitatamente a ciò che sta leggendo. Se il profilo sta leggendo una notifica, il testo viene pronunciato dalla voce di SandFly e la notifica prosegue. I comandi per copiare, incollare o selezionare il testo lasciano proseguire una notifica letta da un profilo vocale, mentre altri gesti e scorciatoie la interrompono.
 
 **Leggi il feedback dei comandi durante il parlato di SandFly** è disponibile quando scegli un profilo vocale. Se è disattivata, il feedback aspetta il suo turno nella coda della voce di SandFly. Se è attivata, il feedback viene letto subito, sovrapponendosi a quanto SandFly sta dicendo. È disattivata per impostazione predefinita.
 
@@ -189,9 +189,9 @@ Quando una banda viene amplificata o un effetto è attivo, un limitatore evita c
 
 **Altoparlante del telefono** include l'auricolare interno. **Cuffie cablate** include gli auricolari e le cuffie USB. **Bluetooth** include gli altoparlanti e gli apparecchi acustici Bluetooth. SandFly distingue i dispositivi Bluetooth per nome, quindi due dispositivi con lo stesso nome condividono gli effetti e un dispositivo rinominato parte senza effetti propri. Il dispositivo compare mentre è connesso e resta nell'elenco dopo che attivi **Effetti separati per questa uscita** per quel dispositivo. SandFly conserva gli effetti di un massimo di 50 dispositivi per voce. Oltre tale limite rimuove il dispositivo con gli effetti modificati meno di recente, dando la precedenza a quelli senza effetti separati. Altre uscite, per esempio HDMI e la trasmissione a un altro dispositivo, usano gli effetti di **Tutte le uscite**. SandFly controlla l'uscita quando ne colleghi o scolleghi una e, all'inizio della riproduzione vocale, al massimo una volta ogni 2 secondi. Dopo un cambio nel selettore delle uscite audio di Android, la prima riproduzione vocale può ancora avere gli effetti dell'uscita precedente.
 
-Gli effetti vocali si applicano alla voce riprodotta da SandFly con **Uscita audio** > **Audio a bassa latenza**. Con **Audio a bassa latenza** disattivato, si applicano come effetto audio da Android 9 in poi sui dispositivi che lo supportano. Altrimenti la voce **Effetti vocali** indica che è richiesto **Uscita audio** > **Audio a bassa latenza**. I motori che inoltrano il testo ad altri motori applicano gli effetti solo se inoltrano anche la sessione audio. Consulta [](#sound).
+Gli effetti vocali si applicano alla voce riprodotta da SandFly con **Uscita audio** > **Audio a bassa latenza**. Con **Audio a bassa latenza** disattivato, si applicano come effetto audio da Android 9 in poi sui dispositivi che lo supportano. Altrimenti la voce **Effetti vocali** mostra «Richiede **Uscita audio** > **Audio a bassa latenza**». I motori che inoltrano il testo ad altri motori applicano gli effetti solo se inoltrano anche la sessione audio. Consulta [](#sound).
 
-Il controllo di lettura **Effetti vocali** attiva o disattiva gli effetti vocali della voce in uso. Ogni banda dell'equalizzatore ha un controllo di lettura, per esempio **Equalizzatore 1 kHz**. Scorri verso l'alto o verso il basso per variare la banda di 1 dB. I controlli delle bande modificano il dispositivo Bluetooth o l'uscita in uso se hanno effetti separati, altrimenti modificano **Tutte le uscite**. Questi controlli sono assenti dall'elenco predefinito. Per aggiungerli, vai in **Controlli di lettura**. Il comando **Usa effetti vocali**, nella categoria **Voce**, attiva o disattiva gli effetti vocali.
+Il controllo di lettura **Effetti vocali** attiva o disattiva gli effetti vocali della voce in uso. Ogni banda dell'equalizzatore ha un controllo di lettura, per esempio **Equalizzatore 1 kHz**. Scorri verso l'alto o verso il basso per variare la banda di 1 dB. I controlli delle bande modificano le bande del dispositivo Bluetooth o dell'uscita in uso se hanno effetti separati. Negli altri casi modificano le bande di **Tutte le uscite**. Questi controlli sono assenti dall'elenco predefinito. Per aggiungerli, vai in **Controlli di lettura**. Il comando **Usa effetti vocali**, nella categoria **Voce**, attiva o disattiva gli effetti vocali.
 
 ### Lingue {#speech-languages}
 
@@ -261,7 +261,7 @@ Per aggiungere una voce:
 4. Per applicare la voce a una sola app, scegli **Tutte le app** sotto **App**, quindi scegli l'app.
 5. In **Motore di sintesi vocale**, scegli **Tutti i motori** o il motore a cui si applica la voce.
 6. Scegli **Solo parole intere**, attivo per impostazione predefinita, per trovare solo parole intere, e **Espressione regolare** per trovare il testo corrispondente a un'espressione regolare. Consulta [](#speech-regular-expressions).
-7. Scegli **Ok**.
+7. Scegli **OK**.
 
 La schermata elenca **Tutte le app**, poi le app che hanno voci, per nome e con il numero di voci. Scegline una per aprire le relative voci. **Aggiungi una sostituzione** in quella schermata aggiunge una voce per l'app o per **Tutte le app**.
 
@@ -319,7 +319,7 @@ Una voce del dizionario modifica tutte le corrispondenze nel testo. La ricerca t
 
 **Voce** > **Dizionario dei simboli** sostituisce simboli e sequenze di simboli nella voce e sul display braille. Una voce corrisponde al suo testo esatto in qualsiasi posizione, anche a un punto subito dopo una parola. Le opzioni per parole intere ed espressioni regolari sono assenti. Le voci si applicano in ordine, dopo il dizionario vocale o il dizionario braille. Puoi aggiungere fino a 500 voci.
 
-Scegli **Aggiungi una sostituzione**, inserisci il **Simbolo** e con cosa **Sostituisci con**, scegli l'**App** se la voce è per una sola app e scegli **Ok**. Le voci sono elencate per app e offrono le stesse opzioni **Modifica**, **Scegli un'app**, **Rimuovi**, **Importa da file** ed **Esporta in file** del dizionario vocale.
+Scegli **Aggiungi una sostituzione**, compila i campi **Simbolo** e **Sostituisci con**. Se la voce vale per una sola app, scegli l'**App**. Poi scegli **OK**. Le voci sono elencate per app e offrono le stesse opzioni **Modifica**, **Scegli un'app**, **Rimuovi**, **Importa da file** ed **Esporta in file** del dizionario vocale.
 
 Nella voce, le sostituzioni per la punteggiatura che i motori vocali non leggono ad alta voce, come il punto o la virgola, si applicano solo se **Preferenze di lettura** > **Leggi punteggiatura e simboli** include quei segni. Con **Nessuna**, le voci per singoli simboli nel testo si applicano solo dove **Leggi i simboli che cambiano il significato** conserva il simbolo. Consulta [](#verbosity-text).
 
@@ -376,9 +376,9 @@ Le app e gli script possono inviare testo a SandFly perché lo legga con la tua 
 
 - **Lascia parlare le altre app**: attiva o disattiva la voce delle altre app. È disattivato per impostazione predefinita.
 - **Riproduci un suono prima che le altre app parlino**: riproduce un suono prima di ogni testo proveniente da un'altra app, così puoi distinguerlo dalla voce di SandFly. È disattivato per impostazione predefinita.
-- **App**: elenca le app che si sono connesse, ciascuna con una casella di controllo per autorizzarla. Un'app che può parlare mentre il dispositivo è bloccato ha anche una casella con il suo nome e l'indicazione «con il dispositivo bloccato». Se l'elenco è vuoto, SandFly indica «Nessuna app si è ancora connessa».
+- **App**: elenca le app che si sono connesse, ciascuna con una casella di controllo per autorizzarla. Un'app che può parlare mentre il dispositivo è bloccato ha anche una casella con il suo nome e l'indicazione «con il dispositivo bloccato». Se l'elenco è vuoto, SandFly mostra «Nessuna app si è ancora connessa.»
 
-La prima volta che un'app prova a parlare, SandFly mostra una notifica che chiede se vuoi consentire all'app, indicata per nome, di parlare tramite SandFly, con **Consenti** e **Non permettere**. SandFly legge il testo dell'app solo dopo che l'hai autorizzata. Mentre SandFly è disattivato o in pausa, la voce delle altre app è silenziosa. Le app possono inviare testo senza interrompere o sostituire la voce di SandFly.
+La prima volta che un'app prova a parlare, SandFly mostra la notifica «Consentire a … di parlare tramite SandFly?», con il nome dell'app e i pulsanti **Consenti** e **Non permettere**. SandFly legge il testo dell'app solo dopo che l'hai autorizzata. Mentre SandFly è disattivato o in pausa, la voce delle altre app è silenziosa. Le app non possono interrompere o sostituire la voce di SandFly.
 
 La tastiera in uso può parlare anche se è assente dall'elenco e può disattivare l'eco tastiera di SandFly per la propria digitazione.
 

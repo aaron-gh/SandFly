@@ -1,5 +1,5 @@
 ## Scorciatoie da tastiera predefinite {#appendix-keyboard-shortcuts}
 
-Qui trovi le scorciatoie da tastiera di ogni mappa prima di qualsiasi modifica, indicate con il tasto SandFly scelto per quella mappa. I comandi che non compaiono nell'elenco restano senza scorciatoia finché non ne assegni una. Per scegliere una mappa, cambiare il tasto SandFly o modificare una scorciatoia, consulta [](#keyboards).
+Qui trovi le scorciatoie da tastiera di ogni mappa dei tasti fornita da SandFly, prima di qualsiasi modifica, indicate con il tasto SandFly scelto per quella mappa. I comandi che non compaiono nell'elenco restano senza scorciatoia finché non ne assegni una. Per scegliere una mappa, cambiare il tasto SandFly o modificare una scorciatoia, consulta [](#keyboards).
 
 <!-- generate: keyboard-shortcuts -->

@@ -31,14 +31,14 @@ Sugli smartwatch valgono i gesti predefiniti dei telefoni con queste eccezioni.
 
 | Gesto | Comando sugli smartwatch |
 | --- | --- |
-| Doppio tocco con 2 dita e mantieni premuto | Apri il menu SandFly |
-| Triplo tocco con 2 dita e mantieni premuto | Attiva o disattiva feedback vocale |
+| Doppio tocco e pressione con 2 dita | Apri il menu SandFly |
+| Triplo tocco e pressione con 2 dita | Attiva o disattiva feedback vocale |
 | Scorri verso sinistra, poi verso l'alto | Ripeti l'ultima frase pronunciata |
 | Scorri verso destra, poi verso l'alto | Alza il volume |
 | Scorri verso destra, poi verso il basso | Abbassa il volume |
 | Scorri verso sinistra, poi verso il basso | Non assegnato |
 
-Per i gesti predefiniti dei telefoni, consulta [](#appendix-gestures). Per cambiare un gesto, vai in **Gesti**. Consulta [](#gestures).
+Per i primi due gesti, mantieni entrambe le dita appoggiate dopo l'ultimo tocco. Per i gesti predefiniti dei telefoni, consulta [](#appendix-gestures). Per cambiare un gesto, vai in **Gesti**. Consulta [](#gestures).
 
 #### Impostazioni e funzioni sugli smartwatch {#devices-watch-settings}
 

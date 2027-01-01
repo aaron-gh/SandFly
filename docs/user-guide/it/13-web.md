@@ -65,11 +65,11 @@ Tutti i controlli di lettura, i gesti e le scorciatoie da tastiera per tipo di e
 
 | Elemento | Nelle app |
 | --- | --- |
-| Intestazioni, e da Intestazione 1 a Intestazione 6 | Elementi contrassegnati come intestazioni dall'app. Le app non segnalano i livelli, quindi ogni livello passa per tutte le intestazioni. |
+| Intestazioni e livelli da Intestazione 1 a Intestazione 6 | Elementi contrassegnati come intestazioni dall'app. Le app non segnalano i livelli, quindi ogni livello passa per tutte le intestazioni. |
 | Link | Link nel testo. |
 | Controlli | Pulsanti, caselle di controllo, interruttori, campi di testo, cursori e altri elementi interattivi. |
 | Punti di riferimento | Barre degli strumenti, delle schede, di navigazione e di ricerca, riquadri con un titolo e contenitori con un titolo. |
-| Pulsanti | Pulsanti, pulsanti con immagine e pulsanti di azione mobili. |
+| Pulsanti | Pulsanti, pulsanti con immagine e pulsanti di azione flottanti. |
 | Caselle di controllo | Caselle di controllo, interruttori e pulsanti di commutazione. |
 | Pulsanti di opzione | Pulsanti di opzione. |
 | Modifica campi | Campi di testo. |

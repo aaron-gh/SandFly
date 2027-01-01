@@ -240,7 +240,7 @@ Nella categoria **Macro** degli elenchi di comandi, ad esempio quando aggiungi u
 - Ogni cartella delle macro per tutte le app, con **Cartella di macro** seguito dal nome della cartella.
 - **Tutte le app**: le macro per tutte le app che non si trovano in una cartella.
 - Per ogni app, ciascuna cartella con **Cartella di macro**, il nome della cartella e il nome dell'app, quindi l'app con le sue macro fuori dalle cartelle.
-- **Macro**: i comandi della cartella, **Interrompi macro** e **Registra una macro**.
+- **Macro**: i comandi delle cartelle, **Interrompi macro** e **Registra una macro**.
 
 L'avvio di una macro interrompe la macro in esecuzione. Il comando **Interrompi macro** interrompe l'esecuzione della macro. L'eliminazione di una macro la rimuove dai gesti, dai tasti e dai menu che la eseguono.
 

@@ -54,7 +54,7 @@ L'elenco contiene, nell'ordine:
 - **Indirizzo**, per LibreTranslate, è l'indirizzo del server. Deve iniziare con `https://`.
 - **Regione**, per Microsoft Translator, è la regione Azure della tua risorsa Translator, per esempio `westeurope`. Lascia il campo vuoto per una risorsa globale (**Globale**).
 
-Se un servizio non è pronto, dopo il suo nome compare «non configurato». Se un servizio AI non è più configurato, compare «non configurato» e viene usato il servizio in **Servizi di intelligenza artificiale**. Il testo da tradurre viene inviato al servizio, tranne se usi **Sul dispositivo (ML Kit)**, un modello locale o **Come in "Servizi di intelligenza artificiale"** con l'AI sul dispositivo attiva. Le chiavi API restano sul telefono e sono escluse dalle impostazioni esportate.
+Se un servizio non è pronto, dopo il suo nome compare «non configurato». Se un servizio AI scelto direttamente perde la configurazione, compare «non impostato» e viene usato il servizio in **Servizi di intelligenza artificiale**. Il testo da tradurre viene inviato al servizio, tranne se usi **Sul dispositivo (ML Kit)**, un modello locale o **Come in "Servizi di intelligenza artificiale"** con l'AI sul dispositivo attiva. Le chiavi API restano sul telefono e sono escluse dalle impostazioni esportate.
 
 ### Modelli AI sul dispositivo per la traduzione {#translation-on-device-model}
 
@@ -71,7 +71,7 @@ In memoria può esserci un solo modello dell'AI sul dispositivo alla volta. Se i
 ### Scegli le lingue {#translation-languages}
 
 - **Traduci da**. Scegli **Rileva lingua** (impostazione predefinita) o una lingua.
-- **Traduci in**. Scegli **Lingua del dispositivo** (impostazione predefinita) o una lingua.
+- **Traduci in**. Scegli **Lingua del dispositivo** (impostazione predefinita, con il nome della lingua tra parentesi) o una lingua.
 - **Traduci il testo già nella lingua di destinazione in**. Scegli una seconda lingua per il testo che è già nella lingua di destinazione oppure **Non tradurre** (impostazione predefinita). Per esempio, una persona di lingua inglese che legge in tedesco e in inglese può scegliere il tedesco. Compare solo quando **Traduci da** è su **Rileva lingua**.
 - **Inverti le lingue** scambia le lingue di **Traduci da** e **Traduci in**. SandFly annuncia la nuova coppia. Compare solo quando in **Traduci da** è scelta una lingua.
 

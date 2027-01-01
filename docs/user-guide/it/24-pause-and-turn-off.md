@@ -72,7 +72,7 @@ Su uno smartwatch, la voce nel menu di SandFly si chiama **Disattiva**.
 
 ### Quando Gestione telefono disattiva SandFly {#pause-phone-manager}
 
-Sui telefoni OPPO, realme e OnePlus, Gestione telefono può disattivare SandFly quando una sua finestra copre lo schermo, per esempio **Nascondi lo schermo**, il menu di SandFly o il menu **Azioni**. Per aggiungere SandFly all'elenco delle app consentite, segui questo percorso. Le etichette dipendono dal modello e dalla lingua di sistema. Le diciture italiane qui sotto descrivono le voci indicate in inglese tra parentesi.
+Sui telefoni OPPO, realme e OnePlus, Gestione telefono può disattivare SandFly quando una finestra di SandFly copre lo schermo, per esempio **Nascondi lo schermo**, il menu di SandFly o il menu **Azioni**. Per aggiungere SandFly all'elenco delle app consentite, segui questo percorso. Le etichette dipendono dal modello e dalla lingua di sistema. Le diciture italiane qui sotto descrivono le voci indicate in inglese tra parentesi.
 
 1. Apri **Gestione telefono** (**Phone Manager**).
 2. Vai in **Virus e rischi** (**Viruses & risks**) > **Blocca attività sospette delle app** (**Block suspicious app activities**).

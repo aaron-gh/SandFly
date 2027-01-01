@@ -54,7 +54,7 @@ Il controllo di lettura **Luminosità** modifica la luminosità di sistema dello
 1. Scorri verso l'alto o verso il basso per scegliere il controllo di lettura, finché SandFly dice «Luminosità». Consulta [](#reading).
 2. Scorri verso l'alto per aumentare la luminosità o verso il basso per diminuirla.
 
-Ogni passo corrisponde al 10 per cento della scala del cursore di sistema. SandFly annuncia il nuovo livello, per esempio «Luminosità 40 percento.» Per modificare la luminosità SandFly ha bisogno dell'autorizzazione di Android per modificare le impostazioni di sistema. La prima volta apre la schermata di Android in cui puoi concederla. Quando la luminosità adattiva è attiva, SandFly dice «Disattiva la luminosità adattiva per modificare la luminosità.»
+Ogni passo corrisponde al 10 per cento della scala del cursore di sistema. SandFly annuncia il nuovo livello, per esempio «Luminosità 40 percento.» Per modificare la luminosità SandFly deve poter modificare le impostazioni di sistema. La prima volta apre la schermata di Android, dove puoi attivare **Consenti modifica impostazioni di sistema**. Il nome dell'opzione può variare in base al dispositivo. Quando la luminosità adattiva è attiva, SandFly dice «Disattiva la luminosità adattiva per modificare la luminosità.»
 
 ### Usare SandFly come sfondo {#display-wallpaper}
 
@@ -139,7 +139,7 @@ Nel pannello puoi fare quanto segue.
 - SandFly legge la riga e la colonna di ogni elemento, il suo nome e il suo stato, per esempio il nome della rete Wi-Fi connessa.
 - Tocca due volte un interruttore per attivarlo o disattivarlo. Tocca due volte un elemento con pochi valori, come **Modalità audio** o **Timeout dello schermo**, per passare al valore successivo.
 - Scorri verso l'alto o verso il basso su un cursore, come **Luminosità** o **Volume multimediale**, per spostarlo di un passo.
-- Tocca due volte un elemento e tieni premuto, oppure usa la sua azione **Apri le impostazioni**, per aprire le relative impostazioni di Android.
+- Per aprire le relative impostazioni di Android, tocca due volte l'elemento e mantieni il dito appoggiato al secondo tocco, oppure usa l'azione **Apri le impostazioni**.
 - **Modifica** apre la schermata in cui scegli gli elementi. Consulta [](#display-quick-settings-edit).
 - **Impostazioni rapide del sistema** apre le impostazioni rapide di sistema.
 

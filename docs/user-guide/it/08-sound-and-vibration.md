@@ -62,8 +62,8 @@ I suoni, con i nomi mostrati in **Singoli suoni e vibrazioni** e nell'elenco dei
 | **Link** | Un link nel testo. |
 | **Testo formattato** | Testo formattato, per esempio in grassetto. |
 | **Emoji** | Dopo un'emoji, con **Preferenze di lettura** > **Dopo i nomi delle emoji** su **Riproduci un suono**. Un tema sonoro può aggiungere una vibrazione, assente nel tema integrato. Consulta [](#verbosity-emoji). |
-| **Schermo spento** e **Schermo attivato** | Lo schermo si spegne o si accende, in qualsiasi modalità della suoneria. **Schermo spento** viene riprodotto con **Preferenze di lettura** > **Schermo acceso e spento** > **Schermo spento** su **Riproduci suono**. **Schermo attivato** viene riprodotto quando lo schermo si accende, prima dello sblocco. Assenti sugli smartwatch. Consulta [](#verbosity-screen-on-off). |
-| **Sblocco** | Il telefono viene sbloccato, con **Preferenze di lettura** > **Schermo acceso e spento** > **Dispositivo sbloccato** su **Riproduci suono**. Un tema sonoro può fornire suono e vibrazione, assenti nel tema integrato. Assente sugli smartwatch. |
+| **Schermo spento** e **Schermo attivato** | Lo schermo si spegne o si accende, in qualsiasi modalità della suoneria. **Schermo spento** viene riprodotto con **Preferenze di lettura** > **Schermo acceso e spento** > **Quando lo schermo si spegne** > **Schermo spento** su **Riproduci suono**. **Schermo attivato** viene riprodotto quando lo schermo si accende, prima dello sblocco. Assenti sugli smartwatch. Consulta [](#verbosity-screen-on-off). |
+| **Sblocco** | Il telefono viene sbloccato, con **Preferenze di lettura** > **Schermo acceso e spento** > **Quando il telefono viene sbloccato** > **Dispositivo sbloccato** su **Riproduci suono**. Un tema sonoro può fornire suono e vibrazione, assenti nel tema integrato. Assente sugli smartwatch. |
 | **Schermo nascosto** e **Schermo mostrato** | Lo schermo viene nascosto o mostrato di nuovo. Consulta [](#display). |
 | **Caricamento** | È in corso il caricamento di una descrizione o di un altro risultato. |
 | **Caricamento del modello AI sul dispositivo** | È in corso il caricamento del modello di IA sul dispositivo. |
@@ -159,7 +159,7 @@ Puoi modificare le impostazioni e i suoni di un tema e ascoltarne l'anteprima an
 
 Una volta al giorno SandFly cerca nuove versioni dei temi installati dalla directory di SandFly o da una fonte. Un tema è più recente se la sua `version` in `theme.json` è superiore. Per controllare subito, vai in **Temi audio** > **Controlla gli aggiornamenti**.
 
-Con **Aggiorna automaticamente i temi audio** attivo, SandFly installa le nuove versioni senza chiedere conferma. Se il tema è in uso, passa alle impostazioni della nuova versione. Se l'opzione è disattivata, le nuove versioni sono elencate in **Aggiornamenti**. Selezionane una per aprire la finestra di installazione. I temi installati da un file o da un link sono esclusi dagli aggiornamenti.
+Con **Aggiorna automaticamente i temi audio** attivo, SandFly installa le nuove versioni senza chiedere conferma. Se il tema è in uso, continui a usarlo con le impostazioni della nuova versione. Se l'opzione è disattivata, le nuove versioni sono elencate in **Aggiornamenti**. Selezionane una per aprire la finestra di installazione. I temi installati da un file o da un link sono esclusi dagli aggiornamenti.
 
 #### Sostituisci singoli suoni {#sound-themes-replace}
 
@@ -178,13 +178,13 @@ Puoi sostituire qualsiasi suono di un tema con un file audio. Per sostituire suo
 
 Il riepilogo di ogni suono mostra **Suono di SandFly**, **Suono del tema** o **Nessun suono**. **Sblocco**, che è privo di suono integrato, mostra **Nessun suono** finché non scegli un file. Nel menu delle azioni di ogni suono trovi anche **Ascolta**, **Imposta su nessun suono**, **Usa il suono di SandFly** e **Scegli un file audio**. **Usa i suoni di SandFly per tutti** rimuove tutti i suoni del tema e usa quelli integrati.
 
-L'elenco contiene anche suoni che non compaiono in **Singoli suoni e vibrazioni**. **Cambio del volume** viene riprodotto a ogni variazione del volume quando **Feedback sulla modifica del volume** è impostato su un tono (consulta [](#buttons)). I suoni di digitazione della tastiera braille vengono riprodotti con **Suoni di digitazione** attivo nelle impostazioni della tastiera braille (consulta [](#braille)).
+L'elenco contiene anche suoni che non compaiono in **Singoli suoni e vibrazioni**. **Cambio del volume** viene riprodotto a ogni incremento o decremento di un livello del volume quando **Feedback sulla modifica del volume** è impostato su un tono (consulta [](#buttons)). I suoni di digitazione della tastiera braille vengono riprodotti con **Suoni di digitazione** attivo nelle impostazioni della tastiera braille (consulta [](#braille)).
 
 #### Suoni per altri eventi {#sound-themes-event-sounds}
 
 Sotto i suoni integrati, **Suoni** elenca gli eventi privi di suono integrato. Per questi eventi viene riprodotto solo un suono che scegli tu o che fornisce il tema. Finché non ne scegli uno, il comportamento resta quello abituale. Il riepilogo mostra **Nessun suono** o **Suono del tema**. **Nessun suono** rimuove il suono. Questi eventi sono privi di vibrazione e di interruttore in **Singoli suoni e vibrazioni**.
 
-- **Digitazione**: **Carattere digitato**, **Lettera maiuscola digitata**, **Spazio digitato**, **Nuova riga digitata**, **Carattere digitato in un campo password** e **Carattere eliminato**. Vengono riprodotti con ogni tastiera, sullo schermo o fisica, eccetto la tastiera braille, che ha i propri suoni di digitazione. La sostituzione di una parola da parte della tastiera, per esempio con una correzione o un suggerimento, non riproduce un suono di digitazione. Quando viene riprodotto **Carattere digitato in un campo password**, SandFly omette l'annuncio del punto per ogni carattere digitato in un campo password.
+- **Digitazione**: **Carattere digitato**, **Lettera maiuscola digitata**, **Spazio digitato**, **Nuova riga digitata**, **Carattere digitato in un campo password** e **Carattere eliminato**. Vengono riprodotti con ogni tastiera, sullo schermo o fisica, eccetto la tastiera braille, che ha i propri suoni di digitazione. La sostituzione di una parola da parte della tastiera, per esempio con una correzione o un suggerimento, non riproduce un suono di digitazione. Quando viene riprodotto **Carattere digitato in un campo password**, SandFly omette l'annuncio «Punto elenco» per ogni carattere digitato in un campo password.
 - **Modifica del testo**: **Testo eliminato**, se elimini più di un carattere alla volta, e **Testo tagliato**, **Testo copiato** e **Testo incollato**, per i comandi **Taglia**, **Copia** e **Incolla** di SandFly.
 - **Spostamento nel testo**: **Spostamento per carattere**, **Spostamento per parola**, **Spostamento per riga** e **Spostamento per paragrafo**. In un campo di testo in modifica, il suono viene riprodotto al posto di **Punto di inserimento spostato**.
 - **Elemento selezionato**: **Intestazione**, **Testo in grassetto** e **Testo in corsivo** (testo con una parte in grassetto o corsivo), **Elemento disattivato**, **Selezionato** e **Non selezionato** (caselle di controllo e pulsanti di opzione), **Interruttore attivo** e **Interruttore disattivo** (interruttori e pulsanti di attivazione) e **Primo elemento di un elenco** e **Ultimo elemento di un elenco**. Vengono riprodotti insieme al suono della selezione. **Selezionato**, **Non selezionato**, **Interruttore attivo** e **Interruttore disattivo** vengono riprodotti anche quando un clic cambia lo stato e quando un riquadro delle impostazioni rapide comunica il nuovo stato dopo il clic. L'ultimo elemento di un elenco conta solo quando l'app comunica il numero di elementi.
@@ -208,7 +208,7 @@ Se la cartella viene rimossa o SandFly non riesce più a leggerla, il selettore 
 1. Vai in **Suono e vibrazione** > **Temi audio**.
 2. Scegli **Crea un nuovo tema**.
 3. Inserisci un **Nome** diverso da quelli dei temi installati. **Descrizione**, **Autore**, **Versione** e **Sito web** sono facoltativi.
-4. Scegli **Ok**. Si apre l'elenco dei suoni del tema.
+4. Scegli **OK**. Si apre l'elenco dei suoni del tema.
 5. Imposta **Suoni e vibrazioni dei controlli**, **Audio 3D** e **Pronuncia comunque il tipo di controllo** e scegli un file audio per ciascun suono che vuoi sostituire.
 6. Scegli **Salva** per salvare il tema e usarlo, oppure **Salva come file del tema** per salvarlo come file ZIP senza usarlo.
 
@@ -360,7 +360,7 @@ L'impostazione richiede un'autorizzazione che Android non concede ai lettori di 
 
 SandFly usa il sensore di prossimità per rilevare quando tieni il telefono all'orecchio.
 
-**Reimposta l'audio di accessibilità dopo le chiamate** ripristina l'audio di SandFly dall'auricolare interno quando Android vi lascia l'audio di accessibilità dopo una chiamata, per esempio dopo una chiamata in un'app di messaggistica. È disattivato per impostazione predefinita, richiede Android 13 o successivo e funziona tramite Shizuku o root. Quando lo attivi, SandFly chiede a Shizuku l'autorizzazione. Senza Shizuku, il riepilogo mostra un comando adb che ripristina l'audio una volta. Apri il menu delle azioni sull'impostazione e scegli **Copia comando** per copiarlo. Il comando funziona solo su alcuni dispositivi.
+**Reimposta l'audio di accessibilità dopo le chiamate** sposta l'audio di SandFly su un'altra uscita quando Android lascia l'audio di accessibilità sull'auricolare interno dopo una chiamata, per esempio dopo una chiamata in un'app di messaggistica. È disattivato per impostazione predefinita, richiede Android 13 o successivo e funziona tramite Shizuku o root. Quando lo attivi, SandFly chiede a Shizuku l'autorizzazione. Senza Shizuku, il riepilogo mostra un comando adb che ripristina l'audio una volta. Apri il menu delle azioni sull'impostazione e scegli **Copia comando** per copiarlo. Il comando funziona solo su alcuni dispositivi.
 
 ### Controlli di lettura per suono e volume {#sound-reading-controls}
 
@@ -373,4 +373,4 @@ Questi controlli di lettura modificano le impostazioni del suono e del volume co
 - **Volume multimediale**, **Volume delle chiamate**, **Volume della suoneria**, **Volume delle notifiche** e **Volume sveglia**: aumentano o riducono di un livello ciascun volume e annunciano il nuovo valore. Per passare da o alla modalità silenziosa con il volume della suoneria o delle notifiche serve **Accesso a Non disturbare**.
 - **Modalità audio**: imposta la suoneria su suono, vibrazione o silenzioso. Per attivare o disattivare la modalità silenziosa serve **Accesso a Non disturbare**.
 
-Il comando **Attiva o disattiva Non disturbare**, nella categoria **Azioni di sistema**, attiva o disattiva Non disturbare e annuncia se è attiva o disattivata. Per impostazione predefinita il comando è privo di gesto. Richiede **Accesso a Non disturbare**. In assenza dell'autorizzazione, SandFly apre l'impostazione che permette di concederla. Consulta [](#commands).
+Il comando **Attiva o disattiva Non disturbare**, nella categoria **Azioni di sistema**, attiva o disattiva Non disturbare e annuncia «Non disturbare attivato» o «Non disturbare disattivato». Per impostazione predefinita il comando è privo di gesto. Richiede **Accesso a Non disturbare**. In assenza dell'autorizzazione, SandFly apre l'impostazione che permette di concederla. Consulta [](#commands).

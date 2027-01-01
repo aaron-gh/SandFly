@@ -16,6 +16,8 @@ Alcune funzionalità richiedono una versione più recente di Android, mentre alt
 
 SandFly viene distribuito come file APK nella [pagina delle versioni di SandFly](https://github.com/aaron-gh/SandFly/releases/latest). `sandfly.apk` è destinato a smartphone, tablet e TV, mentre `sandfly-wear.apk` è destinato agli orologi.
 
+Le build di sviluppo e le versioni successive alla 0.8.0 offrono anche un APK più piccolo per ogni tipo di processore (ABI). I file sono `sandfly-arm64-v8a.apk`, `sandfly-armeabi-v7a.apk` e `sandfly-x86_64.apk`. Per gli orologi, i nomi iniziano con `sandfly-wear-` seguito dalle stesse sigle. La maggior parte dei telefoni usa arm64-v8a. Un APK destinato a un'altra ABI non si installa.
+
 Per installare SandFly su uno smartphone o un tablet:
 
 1. Sul telefono, apri nel browser la pagina dell'[ultima versione](https://github.com/aaron-gh/SandFly/releases/latest).
@@ -28,6 +30,20 @@ SandFly si installa come applicazione separata, con impostazioni proprie, accant
 
 Nota: su Android 13 e versioni successive, Android può bloccare i servizi di accessibilità installati tramite un browser o un gestore dei file. Se non riesci ad attivare SandFly nelle impostazioni di accessibilità, apri le informazioni sull'app SandFly nelle impostazioni di Android, apri il menu **Altro** e scegli **Consenti impostazioni con limitazioni**. Su alcuni telefoni i nomi di queste voci possono essere diversi.
 
+#### Installare da un computer {#getting-started-install-computer}
+
+Con la pagina [sandfly.dev/install](https://sandfly.dev/install) puoi installare SandFly tramite un cavo USB da Chrome o Edge su un computer, oppure da Chrome su un altro telefono Android con un adattatore USB OTG. Sul telefono su cui vuoi installare SandFly, attiva **Debug USB** in **Opzioni sviluppatore** seguendo i passaggi indicati nella pagina. La pagina si apre nella lingua del browser. Per usarne un'altra, sceglila in **Lingua** e seleziona **Cambia lingua**. Nella pagina trovi queste opzioni.
+
+- **Installa SandFly** con **Versione stabile** o **Build di sviluppo**. È attiva per impostazione predefinita.
+- Per passare da una build di sviluppo alla versione stabile, è necessario selezionare **Rimuovi una versione più recente installata**. Questa opzione elimina le impostazioni e i file scaricati di SandFly. Per conservare le impostazioni, esportale prima. Vedi [](#profiles-export).
+- **Concedi le autorizzazioni adb** concede le autorizzazioni che Android fornisce solo tramite adb, come quella per modificare le impostazioni di sistema protette. È attiva per impostazione predefinita. Vedi [](#updates-adb).
+- **Attiva SandFly e disattiva gli altri screen reader**.
+- **Sembra installato da Google Play**. Vedi [](#updates-play-installer).
+- In **Scorciatoia dei tasti del volume**, puoi scegliere **Invariata**, l'opzione predefinita, **SandFly** oppure **Shortcut Menu**. Quest'ultima opzione installa Shortcut Menu, un menu che consente di attivare e disattivare gli screen reader.
+- **Disattiva il debug USB** e **Disattiva le Opzioni sviluppatore** al termine dell'installazione. Entrambe sono attive per impostazione predefinita.
+
+Scegli **Connetti e installa**, poi consenti il debug USB sul telefono.
+
 ### Attivare SandFly {#getting-started-turn-on}
 
 Prima di attivare SandFly, disattiva eventuali altri screen reader. Se due screen reader sono attivi contemporaneamente, entrambi leggono lo schermo e gestiscono i gesti.
@@ -37,7 +53,7 @@ Prima di attivare SandFly, disattiva eventuali altri screen reader. Se due scree
 3. Scegli **SandFly**.
 4. Attiva l'interruttore e conferma.
 
-SandFly annuncia «SandFly attivo». Al primo avvio, SandFly apre la finestra di scelta dell'insieme di gesti e il tutorial. Vedi [](#getting-started-first-start).
+SandFly annuncia «SandFly attivato». Al primo avvio, SandFly apre la finestra di scelta dello schema dei gesti e il tutorial. Vedi [](#getting-started-first-start).
 
 #### Attivare e disattivare SandFly con la scorciatoia di accessibilità {#getting-started-shortcut}
 
@@ -54,16 +70,16 @@ Se hai utilizzato una versione precedente di SandFly, al posto del tutorial veng
 
 Se Backtalk Aaron è installato, SandFly copia prima le sue impostazioni e le etichette personalizzate. Vedi [](#getting-started-backtalk).
 
-#### Scegliere un insieme di gesti {#getting-started-gesture-layout}
+#### Scegliere uno schema dei gesti {#getting-started-gesture-layout}
 
 La finestra **Scegli i gesti** contiene due pulsanti:
 
-- **Gesti di SandFly**: i gesti predefiniti di SandFly. Gli scorrimenti con due dita vengono trasmessi all'applicazione, consentendo di scorrerne il contenuto.
-- **Gesti di VoiceOver**: gesti che corrispondono a quelli di VoiceOver su iPhone. Gli scorrimenti con due dita eseguono comandi di SandFly, come la lettura dall'inizio dello schermo.
+- **Gesti SandFly**: i gesti predefiniti di SandFly. Gli scorrimenti con due dita vengono trasmessi all'applicazione, consentendo di scorrerne il contenuto.
+- **Gesti VoiceOver**: gesti che corrispondono a quelli di VoiceOver su iPhone. Gli scorrimenti con due dita eseguono comandi di SandFly, come la lettura dall'inizio dello schermo.
 
-Se chiudi la finestra senza effettuare una scelta, vengono selezionati i gesti di SandFly. Se esci dalla finestra con il comando Home, questa si riapre al successivo avvio di SandFly. Dopo la scelta si apre il tutorial, che ti insegna i gesti dell'insieme selezionato.
+Se chiudi la finestra senza effettuare una scelta, vengono selezionati i gesti di SandFly. Se esci dalla finestra con il comando Home, questa si riapre al successivo avvio di SandFly. Dopo la scelta si apre il tutorial, che ti insegna i gesti dello schema selezionato.
 
-Per cambiare successivamente l'insieme di gesti, vai in **Gesti** > **Insieme di gesti**. Vedi [](#gestures).
+Per cambiare successivamente lo schema dei gesti, vai in **Gesti** > **Schema dei gesti**. Vedi [](#gestures).
 
 #### Il tutorial di SandFly {#getting-started-tutorial}
 
@@ -71,11 +87,11 @@ Il tutorial di SandFly insegna i gesti di base attraverso lezioni con esercizi d
 
 Il tutorial comprende 16 lezioni suddivise in cinque capitoli:
 
-- **Nozioni di base**: Benvenuto, Esplorazione al tocco, Spostamento tra gli elementi, Attivazione degli elementi, Pausa della sintesi vocale.
+- **Nozioni di base**: Benvenuto, Esplorazione al tocco, Spostarsi tra gli elementi, Attivare elementi, Mettere in pausa la voce.
 - **Lettura**: Controlli di lettura, Intestazioni, Lettura continua.
-- **Controlli e testo**: Scorrimento degli elenchi, Cursori, Azioni, Digitazione.
-- **Navigazione**: Indietro, Home e notifiche, Menu SandFly, Comandi utili.
-- **Esercitazione**: Esercitazione con i gesti.
+- **Controlli e testo**: Scorrere gli elenchi, Cursori, Azioni, Digitazione.
+- **Spostarsi**: Indietro, Home e notifiche, Menu SandFly, Comandi utili.
+- **Esercizio**: Esercizio sui gesti.
 
 Ogni lezione fornisce un'istruzione, attende che tu la esegua utilizzando i tuoi gesti e poi passa all'istruzione successiva. L'istruzione è il primo elemento dopo il nome della lezione. SandFly legge ogni istruzione, anche durante la riproduzione di altri contenuti audio, e la ripete dopo 25 secondi senza gesti o tocchi, fino a tre volte. Le istruzioni indicano i gesti assegnati a ciascuna azione nelle tue impostazioni dei gesti. Se a un'azione non è assegnato alcun gesto, il passaggio lo segnala e **Salta passaggio** consente di proseguire senza eseguirla.
 
@@ -85,13 +101,13 @@ Durante una lezione, i gesti che normalmente farebbero uscire dal tutorial, come
 
 Il tutorial si apre automaticamente soltanto al primo avvio di SandFly. Quando lo riapri, riprende dalla lezione in cui ti trovavi, oppure da quella successiva se l'hai già completata.
 
-In **Esercitazione con i gesti**, ogni gesto fa annunciare il proprio nome e il comando a cui è assegnato, senza eseguire il comando. I gesti per spostarsi all'elemento successivo o precedente e per attivare gli elementi continuano a funzionare, così da consentirti di raggiungere **Termina esercitazione**. Per aprire direttamente questa lezione, usa **Guida e feedback** > **Esercitati con i gesti**, oppure **Esercitati con i gesti** nella parte superiore della schermata **Gesti**.
+In **Esercizio sui gesti**, ogni gesto fa annunciare il proprio nome e il comando a cui è assegnato, senza eseguire il comando. I gesti per spostarsi all'elemento successivo o precedente e per attivare gli elementi continuano a funzionare, così da consentirti di raggiungere **Termina esercizio**. Per aprire direttamente questa lezione, usa **Guida e feedback** > **Esercitati con i gesti**, oppure **Esercitati con i gesti** nella parte superiore della schermata **Gesti**.
 
 Nota: il tutorial accetta soltanto i gesti riconosciuti da SandFly. Se **Gestisci i gesti in SandFly** è disattivato in **Impostazioni sviluppatore**, i gesti vengono riconosciuti da Android e i gesti di navigazione di Android possono farti uscire dal tutorial. Le lezioni sui cursori e sulle azioni richiedono che sia attiva l'opzione **Controlli di lettura** > **Cambia automaticamente il controllo di lettura**, attivata per impostazione predefinita.
 
 #### Tutorial sulla tastiera {#getting-started-keyboard-tutorial}
 
-Su un dispositivo dotato di tastiera fisica ma privo di schermo tattile, al primo avvio SandFly apre invece il **Tutorial sulla tastiera**. Il tutorial insegna le scorciatoie della tua mappa dei tasti attraverso 15 lezioni, tra cui **Elenco delle scorciatoie da tastiera**, **Modalità navigazione** per le pagine web e **Pratica con la tastiera**. Se il dispositivo dispone sia di uno schermo tattile sia di una tastiera fisica, **Tutorial di SandFly** apre una finestra con le opzioni **Tutorial sul tocco** e **Tutorial sulla tastiera**. Vedi [](#keyboards).
+Su un dispositivo dotato di tastiera fisica ma privo di schermo tattile, al primo avvio SandFly apre invece il **Tutorial della tastiera di SandFly**. Il tutorial insegna le scorciatoie della tua mappa dei tasti attraverso 15 lezioni, tra cui **Elenco delle scorciatoie da tastiera**, **Modalità navigazione** per le pagine web e **Pratica con la tastiera**. Se il dispositivo dispone sia di uno schermo tattile sia di una tastiera fisica, **Tutorial di SandFly** apre una finestra con le opzioni **Tutorial sul tocco** e **Tutorial sulla tastiera**. Vedi [](#keyboards).
 
 Gli orologi e le TV dispongono di tutorial propri. Vedi [](#devices).
 
@@ -101,7 +117,7 @@ Dopo un aggiornamento che introduce nuove funzionalità, SandFly apre le pagine 
 
 ### Gesti di base {#getting-started-basics}
 
-Questi sono i gesti dell'insieme di gesti di SandFly. L'insieme di gesti di VoiceOver assegna alcuni di essi in modo diverso. Per consultare tutti i gesti predefiniti, vedi [](#appendix-gestures). Per modificare un gesto, vedi [](#gestures).
+Questi sono i gesti dello schema **Gesti SandFly**. Lo schema **Gesti VoiceOver** assegna alcuni di essi in modo diverso. Per consultare tutti i gesti predefiniti, vedi [](#appendix-gestures). Per modificare un gesto, vedi [](#gestures).
 
 - **Esplora al tocco**: sposta un dito sullo schermo. SandFly legge l'elemento sotto il dito.
 - **Spostarsi all'elemento successivo o precedente**: scorri verso destra o verso sinistra.
@@ -126,7 +142,7 @@ Per aprire le impostazioni di SandFly, puoi procedere in uno dei seguenti modi:
 - Scegli **Impostazioni di SandFly** nel Menu SandFly.
 - Nelle impostazioni di Android, vai in **Accessibilità** > **SandFly** > **Impostazioni**.
 
-La schermata principale delle impostazioni elenca le seguenti sezioni: Voce, Preferenze di lettura, Suono e vibrazione, Uscita audio, Tocco, Gesti, Scorciatoie da tastiera, Tasti del volume, Comandi, Controlli di lettura, Menu SandFly, Menu personalizzati, Macro, Comandi vocali, Navigazione, Digitazione, Braille, Schermo, Notifiche, Traduzione, Descrizioni di immagini e schermo, Servizi AI, SandFly Pro, Script, Etichette personalizzate, Impostazioni rapide, Panoramica, Sospensione e disattivazione, Profili delle impostazioni, Backup e ripristino, Aggiornamenti e installazione, Shizuku e root, Guida e feedback e Impostazioni sviluppatore. Alcune sezioni non vengono mostrate sugli orologi e sulle TV o sui dispositivi privi dei componenti hardware necessari per una funzionalità.
+Nella schermata principale delle impostazioni trovi Voce, Preferenze di lettura, Suono e vibrazione, Uscita audio, Tocco, Gesti, Scorciatoie da tastiera, Tasti del volume, Comandi, Controlli di lettura, Menu SandFly, Menu personalizzati, Macro, Comandi vocali, Navigazione, Digitazione, Braille, Display, Notifiche, Traduzione, Descrizioni di immagini e schermo, Servizi di intelligenza artificiale, SandFly Pro, Remote control, NVDA Remote, Script, Etichette personalizzate, Segnaposto, Griglia dello schermo, Impostazioni rapide, Panoramica, Pausa e disattivazione, Profili delle impostazioni, Backup e ripristino, Aggiornamenti e installazione, Shizuku e root, Guida e feedback e Impostazioni sviluppatore. Alcune sezioni non vengono mostrate sugli orologi e sulle TV o sui dispositivi privi dei componenti hardware necessari per una funzionalità.
 
 **Impostazioni di accessibilità di Android**, dopo **Shizuku e root**, apre la sezione **Accessibilità** delle impostazioni di Android. Il comando Indietro riporta alle impostazioni di SandFly.
 
@@ -139,26 +155,26 @@ Il campo **Cerca**, nella parte superiore della schermata principale delle impos
 
 Mentre digiti, l'elenco sotto il campo mostra i risultati al posto delle sezioni delle impostazioni e SandFly annuncia quanti ne ha trovati. Il tasto **Cerca** della tastiera chiude la tastiera. Svuota il campo per visualizzare nuovamente le sezioni delle impostazioni.
 
-Un risultato contiene tutte le parole digitate nel titolo o nella descrizione, anche come parte di un'altra parola. Le differenze tra maiuscole e minuscole e gli accenti vengono ignorati. Ogni risultato mostra il proprio titolo e le schermate e categorie che consentono di raggiungerlo, ad esempio **Voce** > **Interruzione della sintesi vocale**. Scegliendo un'impostazione, si apre la relativa schermata con il focus sull'impostazione stessa. Scegliendo un comando, questo viene aperto in **Comandi**. Quando torni alla schermata principale delle impostazioni, il focus si trova sul risultato che avevi scelto.
+Un risultato contiene tutte le parole digitate nel titolo o nella descrizione, anche come parte di un'altra parola. Le differenze tra maiuscole e minuscole e gli accenti vengono ignorati. Compaiono prima i titoli che corrispondono esattamente al testo digitato, poi quelli che iniziano con quel testo, quelli che contengono tutte le parole intere, quelli in cui sono presenti tutte le parole digitate, anche come parti di parole, e infine i risultati con le parole nella descrizione. La ricerca trova anche parole di almeno quattro lettere con un errore di battitura, ad esempio una lettera sbagliata, mancante, in più o scambiata con quella vicina. Per le parole di almeno otto lettere sono ammessi fino a due errori. I risultati che corrispondono con errori di battitura compaiono per ultimi. Ogni risultato mostra il proprio titolo e le schermate e categorie che consentono di raggiungerlo, ad esempio **Voce** > **Interruzione della voce**. Scegliendo un'impostazione, si apre la relativa schermata con il focus sull'impostazione stessa. Scegliendo un comando, questo viene aperto in **Comandi**. Quando torni alla schermata principale delle impostazioni, il focus si trova sul risultato che avevi scelto.
 
 Le schermate **Gesti**, **Scorciatoie da tastiera**, **Comandi**, l'elenco dei comandi associabili a un gesto e gli elenchi **Aggiungi comando** dei menu dispongono di un proprio campo **Cerca**, che funziona allo stesso modo. In **Gesti** e **Scorciatoie da tastiera**, puoi trovare un gesto o una scorciatoia in base al nome o al comando assegnato.
 
 ### La guida utente {#getting-started-user-guide}
 
-Questa guida si apre da **Guida e feedback** > **Guida utente** nelle impostazioni di SandFly. Inizia con un indice e i collegamenti nel testo portano alle sezioni indicate. La guida viene visualizzata nella lingua di SandFly. I capitoli non tradotti in quella lingua vengono mostrati in inglese.
+Questa guida si apre da **Guida e feedback** > **Guida utente** nelle impostazioni di SandFly. Inizia con un sommario e i collegamenti nel testo portano alle sezioni indicate. La guida viene visualizzata nella lingua di SandFly. I capitoli non tradotti in quella lingua vengono mostrati in inglese.
 
-La maggior parte delle schermate delle impostazioni di SandFly dispone del pulsante **Guida** nella barra dell'applicazione, dopo il titolo della schermata. **Guida** apre la sezione di questa guida relativa a quella schermata. I collegamenti presenti nella sezione aprono le altre sezioni a cui fanno riferimento, mentre **Torna all'indice** apre la guida completa.
+La maggior parte delle schermate delle impostazioni di SandFly dispone del pulsante **Guida** nella barra dell'applicazione, dopo il titolo della schermata. **Guida** apre la sezione di questa guida relativa a quella schermata. I collegamenti presenti nella sezione aprono le altre sezioni a cui fanno riferimento, mentre **Torna al sommario** apre la guida completa.
 
 ### Passare da Backtalk Aaron a SandFly {#getting-started-backtalk}
 
-SandFly sostituisce Backtalk Aaron, che non riceve più aggiornamenti. L'ultima versione di Backtalk Aaron propone SandFly come aggiornamento, tramite la notifica o la finestra **Backtalk Aaron ora è SandFly**.
+SandFly sostituisce Backtalk Aaron, che non riceve più aggiornamenti. L'ultima versione di Backtalk Aaron propone SandFly come aggiornamento, tramite la notifica o la finestra **Backtalk Aaron ora si chiama SandFly**.
 
-1. In Backtalk Aaron, tocca la notifica di aggiornamento oppure scegli **Controlla aggiornamenti**, quindi **Installa**.
+1. In Backtalk Aaron, tocca la notifica di aggiornamento oppure scegli **Controlla gli aggiornamenti**, quindi **Installa**.
 2. SandFly si installa accanto a Backtalk Aaron e si aprono le impostazioni di accessibilità di Android.
 3. Attiva SandFly. SandFly copia le impostazioni e le etichette personalizzate di Backtalk Aaron, che si disattiva automaticamente.
 4. Tocca la notifica **Impostazioni copiate da Backtalk Aaron** per disinstallare Backtalk Aaron.
 
-SandFly riceve versioni stabili. Per ricevere anche le versioni di sviluppo, attiva **Aggiornamenti e installazione** > **Versioni di sviluppo**. Vedi [](#updates-channels).
+SandFly riceve versioni stabili. Per ricevere anche le versioni di sviluppo, attiva **Aggiornamenti e installazione** > **Build di sviluppo**. Vedi [](#updates-channels).
 
 I modelli di intelligenza artificiale eseguiti sul dispositivo non vengono copiati. Scaricali nuovamente in SandFly. Vedi [](#descriptions). Se utilizzavi la tastiera braille, attivala nuovamente per SandFly. Vedi [](#braille).
 

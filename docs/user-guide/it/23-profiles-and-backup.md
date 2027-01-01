@@ -19,8 +19,8 @@ Un profilo può contenere le impostazioni principali di SandFly, della tastiera 
 
 **Modalità BlackBerry**, in fondo a **Profili delle impostazioni**, fa funzionare SandFly in modo simile allo screen reader di BlackBerry 10. Se non hai mai usato BlackBerry 10, potresti non conoscere questi gesti, tasti e suoni. Quando attivi l'opzione, si apre la finestra **Attivare la modalità BlackBerry?**. Seleziona **Attiva** per confermare. La prima volta, SandFly crea il profilo delle impostazioni **Modalità BlackBerry** e lo applica subito. Il profilo imposta quanto segue.
 
-- In **Gesti** > **Schema dei gesti**, seleziona **Gesti BlackBerry** e attiva **Gestisci in SandFly gli scorrimenti con 2 dita**. Consulta [](#gestures-layout).
-- Sui telefoni con tastiera, imposta la **Mappa dei tasti BlackBerry**. Consulta [](#keyboards-phones).
+- SandFly seleziona **Gesti BlackBerry** in **Gesti** > **Schema dei gesti** e attiva **Gestisci in SandFly gli scorrimenti con 2 dita**. Consulta [](#gestures-layout).
+- Sui telefoni con tastiera, SandFly imposta la **Mappa dei tasti BlackBerry**. Consulta [](#keyboards-phones).
 - SandFly installa il tema sonoro **BlackBerry**, che usa suoni propri di SandFly, diversi da quelli di BlackBerry 10. Il focus si sposta in silenzio. Vengono riprodotti suoni per i cambi di schermata, i clic, lo scorrimento, la fine di un elenco, gli errori e la comparsa o scomparsa della tastiera. **Suoni e vibrazioni dei controlli** è disattivato. Consulta [](#sound).
 - Disattiva i suggerimenti per l'uso e gli annunci della posizione negli elenchi e nelle griglie, delle azioni disponibili e della comparsa o scomparsa della tastiera. Rimangono attivi gli annunci del tipo di controllo e le variazioni di tono.
 
@@ -169,7 +169,7 @@ In una schermata con un elenco, **Esporta in file** salva tutti gli elementi del
 2. Seleziona **Importa da file**.
 3. Scegli il file di elementi.
 
-SandFly importa tutti gli elementi del file, qualunque sia la schermata da cui li importi. Nella schermata **Gesti**, un profilo dei gesti modifica direttamente i gesti dello schema in uso. Consulta [](#gestures-files). SandFly dice che cosa ha importato, per esempio «Importato: 2 macro, 1 profilo dei gesti». Un elemento importato sostituisce quello dello stesso tipo con lo stesso nome, senza distinzione tra maiuscole e minuscole. Gli altri elementi rimangono disponibili. Le voci dei dizionari sostituiscono quelle con lo stesso testo da cercare nella stessa app. I caratteri braille personalizzati sostituiscono quelli con lo stesso testo nella stessa tabella braille. I comandi vocali personalizzati sostituiscono quelli con la stessa frase. Le mappe dei tasti importate sono sempre mappe personalizzate.
+SandFly importa tutti gli elementi del file, qualunque sia la schermata da cui li importi. Se importi dalla schermata **Gesti**, i gesti del primo profilo del file vengono applicati allo schema in uso. Il profilo stesso non viene aggiunto all'elenco. Consulta [](#gestures-files). SandFly dice che cosa ha importato, per esempio «Importato: 2 macro, 1 profilo dei gesti». Un elemento importato sostituisce quello dello stesso tipo con lo stesso nome, senza distinzione tra maiuscole e minuscole. Gli altri elementi rimangono disponibili. Le voci dei dizionari sostituiscono quelle con lo stesso testo da cercare nella stessa app. I caratteri braille personalizzati sostituiscono quelli con lo stesso testo nella stessa tabella braille. I comandi vocali personalizzati sostituiscono quelli con la stessa frase. Le mappe dei tasti importate sono sempre mappe personalizzate.
 
 Dopo l'importazione, SandFly elenca gli elementi esclusi, per esempio comandi, gesti, tasti e impostazioni sconosciuti ed espressioni regolari rifiutate. Se scegli un file di impostazioni, SandFly dice «Questo è un file di impostazioni. Importalo con Backup e ripristino > Importa impostazioni».
 

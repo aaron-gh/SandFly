@@ -51,7 +51,7 @@ La sola dichiarazione non concede l'accesso. È una scelta separata da **Consent
 
 1.  Il consenso a far parlare la tua app non vale mentre il dispositivo è bloccato.
 2.  La prima volta che la tua app chiede di parlare mentre il dispositivo è bloccato, SandFly mostra una seconda notifica per chiedere il consenso. Prima di scegliere **Consenti** è necessario sbloccare il dispositivo, così chi ha in mano un telefono bloccato non può scegliere questa voce. Finché l'utente non dà il consenso, SandFly omette il testo inviato dalla tua app mentre il dispositivo è bloccato.
-3.  L'utente può attivare o disattivare questa funzione in qualsiasi momento dall'interruttore dell'app **con il dispositivo bloccato** in **Voce** > **Lascia parlare le altre app**. L'interruttore è presente solo per le app che dichiarano l'autorizzazione.
+3.  L'utente può attivare o disattivare questa funzione in qualsiasi momento dall'interruttore **NOME APP con il dispositivo bloccato** in **Voce** > **Lascia parlare le altre app**. L'interruttore è presente solo per le app che dichiarano l'autorizzazione.
 
 Le app che non dichiarano l'autorizzazione restano silenziose quando il dispositivo è bloccato. Il limite di frequenza e il suono si applicano come negli altri casi. Se sul dispositivo è installata una versione di SandFly precedente a questa funzione, l'autorizzazione è assente e il testo delle altre app viene omesso mentre il dispositivo è bloccato.
 

@@ -5,7 +5,7 @@ Con il tocco diretto, i tocchi raggiungono direttamente la tua app, senza passar
 ## Impostazioni a disposizione dell'utente {#what-the-user-controls}
 
 *   Il tocco diretto viene attivato per la tua app la prima volta che SandFly la rileva se l'app dichiara dove vuole il tocco diretto o dichiara l'autorizzazione descritta di seguito. L'utente può disattivarlo per la tua app in qualsiasi momento in **Tocco** > **Tocco diretto**. In quel caso, le dichiarazioni e le richieste della tua app non hanno effetto.
-*   SandFly riprende il controllo del tocco quando compare una finestra di dialogo, un'altra app si apre sopra la tua, si aprono l'area notifiche o le impostazioni rapide, un campo di testo riceve la selezione o lo schermo si spegne. Quando queste condizioni cessano, il tocco diretto torna alle aree della tua app.
+*   SandFly riprende il controllo del tocco quando compare una finestra di dialogo, un'altra app si apre sopra la tua, si aprono l'area notifiche o le impostazioni rapide, un campo di testo riceve il focus di input o lo schermo si spegne. Quando queste condizioni cessano, il tocco diretto torna alle aree della tua app.
 *   Le finestre di sistema, come la barra di stato, rimangono sotto il controllo di SandFly. Lo stesso vale per la tastiera, a meno che l'utente non attivi la digitazione diretta per la tua app. La barra di navigazione riceve i tocchi direttamente solo quando l'utente attiva **Tocca per attivare i pulsanti della barra di navigazione**.
 *   SandFly dice «Tocco diretto attivato» quando le aree della tua app iniziano a ricevere i tocchi e «Tocco diretto disattivato» quando smettono, a meno che l'utente non abbia disattivato **Annuncia quando cambia il tocco diretto**.
 
@@ -146,20 +146,20 @@ directTouch.setState(client, null)
 | Metodo | Funzione |
 | --- | --- |
 | `requestScreen(client)` | Tocco diretto su tutto lo schermo. |
-| `requestAreas(client, areas, viewIds)` | Tocco diretto in `areas`, rettangoli in pixel dello schermo, e sulle viste con gli ID di risorsa in `viewIds`. Un nome senza prefisso, come `joystick`, indica una vista nel tuo pacchetto. Ciascun array può essere vuoto e contenere fino a 32 elementi. |
+| `requestAreas(client, areas, viewIds)` | Tocco diretto in `areas`, rettangoli in pixel dello schermo, e sulle viste con gli ID di risorsa in `viewIds`. Un nome senza prefisso, come `joystick`, indica una vista nel tuo pacchetto. Ciascun array accetta da 0 a 32 elementi. |
 | `stop(client)` | Disattiva il tocco diretto per la tua app, anche quando l'utente l'ha attivato o il manifest lo dichiara, finché la tua app non fa un'altra richiesta o chiama `reset`. |
 | `reset(client)` | Rimuove la richiesta, così torna a valere la dichiarazione del manifest. |
 | `setState(client, state)` | Imposta lo stato a cui devono corrispondere le regole della dichiarazione. `null` o una stringa vuota lo cancella. |
 
 SandFly ignora gli ID delle viste e gli stati di oltre 256 caratteri, oltre ai valori degli attributi della dichiarazione del manifest che superano quella lunghezza.
 
-Ogni richiesta sostituisce la precedente. Le chiamate sono unidirezionali e ritornano subito. Si applicano soltanto mentre la tua app è in primo piano. Una richiesta fatta in background si applica quando la tua app torna in primo piano. Le aree si limitano alla finestra della tua app. I rettangoli in pixel dello schermo sono fissi rispetto al layout. Inviali di nuovo quando il layout cambia o usa gli ID delle viste, che SandFly cerca di nuovo quando cambiano i contenuti.
+Ogni richiesta sostituisce la precedente. Le chiamate sono unidirezionali e ritornano subito. Si applicano soltanto mentre la tua app è in primo piano. Una richiesta fatta in secondo piano si applica quando la tua app torna in primo piano. Le aree si limitano alla finestra della tua app. Quando cambia il layout, i rettangoli restano alle coordinate di schermo iniziali. Inviali di nuovo o usa gli ID delle viste, che SandFly cerca di nuovo quando cambiano i contenuti.
 
 Se SandFly si riavvia, la connessione segnala `onServiceDisconnected` e, quando SandFly torna in esecuzione, `onServiceConnected`. Invia nuovamente la richiesta e lo stato in `onServiceConnected`.
 
 ## Tastiere in una sovrapposizione di accessibilità {#keyboards-in-an-accessibility-overlay}
 
-Una tastiera dotata di un servizio di accessibilità proprio che disegna i tasti in una sovrapposizione di accessibilità imposta autonomamente la regione in cui i tocchi attraversano l'esplorazione al tocco per quella sovrapposizione. Android mantiene una sola regione per tutti i servizi di accessibilità, quindi una regione impostata da SandFly sostituirebbe quella della tastiera. Mentre una tastiera di questo tipo è quella predefinita, il suo servizio di accessibilità è attivo e la sua sovrapposizione è sullo schermo, SandFly aggiunge i limiti della sovrapposizione a ogni regione di passaggio che imposta, per esempio per il tocco diretto o per la barra di navigazione. Una funzione di SandFly che occupa per un momento tutta la regione di passaggio, per esempio il menu circolare, continua ad averla in esclusiva. Il blocco del tocco continua a cancellare la regione.
+Una tastiera dotata di un servizio di accessibilità proprio che disegna i tasti in una sovrapposizione di accessibilità imposta per quella sovrapposizione la regione in cui i tocchi passano direttamente alla tastiera senza attivare l'esplorazione al tocco. Android mantiene una sola regione per tutti i servizi di accessibilità, quindi una regione impostata da SandFly sostituirebbe quella della tastiera. Mentre una tastiera di questo tipo è quella predefinita, il suo servizio di accessibilità è attivo e la sua sovrapposizione è sullo schermo, SandFly aggiunge i limiti della sovrapposizione a ogni regione di passaggio che imposta, per esempio per il tocco diretto o per la barra di navigazione. Una funzione di SandFly che occupa per un momento tutta la regione di passaggio, per esempio il menu circolare, continua ad averla in esclusiva. Il blocco del tocco continua a cancellare la regione.
 
 Per verificare se la versione di SandFly installata si comporta così, leggi i metadati `io.github.aaron_gh.sandfly.keeps_keyboard_region` del servizio di tocco diretto. Basta l'elemento `<queries>` indicato sopra:
 
