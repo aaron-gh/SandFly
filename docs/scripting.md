@@ -1,6 +1,6 @@
 # Writing SandFly scripts
 
-This document is the reference for the SandFly script API, version 14. A script is a Lua program that changes how SandFly works in one app or in every app, or adds commands to SandFly. To install and manage scripts, or to make one without code in the script builder, see the [Scripts and custom labels](user-guide/en/21-scripts.md) chapter of the SandFly User Guide.
+This document is the reference for the SandFly script API, version 15. A script is a Lua program that changes how SandFly works in one app or in every app, or adds commands to SandFly. To install and manage scripts, or to make one without code in the script builder, see the [Scripts and custom labels](user-guide/en/21-scripts.md) chapter of the SandFly User Guide.
 
 ## Overview
 
@@ -27,7 +27,7 @@ Scripts run on phones and tablets. Watches and TVs don't run scripts.
 
 ### API versions
 
-This document describes script API version 14. `sf.apiVersion` gives the version of the SandFly a script runs in. Items added after version 1 are marked with the version that added them, such as *Version 2*. Set `minApiVersion` in the manifest to the highest version marked on anything the script uses. Versions 2 to 14 only add to version 1; nothing a version 1 script uses has changed, except that from version 11, `sf.clipboard.get()` gives a script for specific apps what other apps copied, as [Clipboard](#clipboard) says, and gives `nil` for a clip marked as sensitive without the `passwords` permission, and for a clip that can't be read, where it raised an error; and that from version 14, a macro without the `passwords` permission doesn't get the text of a clip marked as sensitive.
+This document describes script API version 15. `sf.apiVersion` gives the version of the SandFly a script runs in. Items added after version 1 are marked with the version that added them, such as *Version 2*. Set `minApiVersion` in the manifest to the highest version marked on anything the script uses. Versions 2 to 15 only add to version 1; nothing a version 1 script uses has changed, except that from version 11, `sf.clipboard.get()` gives a script for specific apps what other apps copied, as [Clipboard](#clipboard) says, and gives `nil` for a clip marked as sensitive without the `passwords` permission, and for a clip that can't be read, where it raised an error; that from version 14, a macro without the `passwords` permission doesn't get the text of a clip marked as sensitive; and that from version 15, `sf.commands.run` needs the `clipboard` permission for a macro of the user's that uses the clipboard.
 
 ## Write your first script
 
@@ -846,7 +846,7 @@ The script builder keeps the steps of each command and trigger in a file in `mac
 **`sf.commands.run(id)`** runs a command from the list, as its gesture would, and gives whether it ran. It raises an error for an id not in the list, and on SandFly screens. Needs `input`. These commands also need:
 
 *   `system`: commands that pause or silence SandFly, turn spoken notifications on or off, act on the system (Back, Home, recent apps, previous app, notifications, quick settings, screenshots, lock screen, power menu, restart and power off, all apps, accessibility button), answer or end a call, change the volume, switch the keyboard, use the microphone (dictation, voice commands), turn magnification, Do Not Disturb, explore by touch, keeping the screen on, the braille display, pass-through or direct touch on or off, and the SandFly Pro commands.
-*   `clipboard`: commands that copy, cut, paste or add to the clipboard, copy text from the screen, the last utterance, the screen tree or item details, select the last spoken phrase, and open the clipboard or speech history.
+*   `clipboard`: commands that copy, cut, paste or add to the clipboard, copy text from the screen, the last utterance, the screen tree or item details, select the last spoken phrase, and open the clipboard or speech history. *Version 15:* also macros of the user's that use `{clipboard}`, test the value `clipboard` or run one of these commands. Without `passwords`, such a macro stops at a clip marked as sensitive, as a macro of the script does.
 
 ```lua
 sf.commands.run('NEXT')          -- Next item
@@ -909,7 +909,7 @@ settings = {
 | `default` | The value before the user changes it. If left out: `false` for a switch, the first option for a list, `''` for text, 0 for a number, `''` (no command) for a command setting. |
 | `options` | For a list, required: values, or `{ value, label }` records. For a command setting, the script's own choices, in the same form. |
 
-*Version 7.* A command setting lets the user choose a SandFly command in the list used to assign a command to a gesture or a volume key press, with its categories and its search. The list has the setting's own `options` first, then **Unassigned**, then the commands of [`sf.commands.list()`](#run-sandfly-commands). The value is the command's id, which [`sf.commands.run`](#run-sandfly-commands) takes, an option's value, or `''` for **Unassigned**, so an option's value can't be empty. `sf.commands.run` needs the `input` permission, and the permissions some commands need, such as `system`. A script handles its own options itself, as in this example:
+*Version 7.* A command setting lets the user choose a SandFly command in the list used to assign a command to a gesture or a volume key press, with its categories and its search. The list has the setting's own `options` first, then **Unassigned**, then the commands of [`sf.commands.list()`](#run-sandfly-commands). The value is the command's id, which [`sf.commands.run`](#run-sandfly-commands) takes, an option's value, or `''` for **Unassigned**, so an option's value can't be empty. `sf.commands.run` needs the `input` permission, and the permissions some commands need, such as `system`, or `clipboard` for a macro that uses the clipboard. A script handles its own options itself, as in this example:
 
 ```lua
 local command = sf.settings.get('onUnlock')

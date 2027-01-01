@@ -104,6 +104,9 @@ object MacroRunner {
   // Set on the main thread; read on script threads by [isRunning].
   @Volatile private var current: Run? = null
 
+  // Whether the macro started now may see passwords: see [startForScript]. Main thread only.
+  private var startMaySeePasswords = true
+
   /** Returns the ID of the macro running, or null. */
   @JvmStatic fun runningId(): String? = current?.macro?.id?.takeIf { it != UNSAVED_ID }
 
@@ -130,6 +133,26 @@ object MacroRunner {
   }
 
   /**
+   * Runs [start], which runs a command for a script or a macro. Without [passwords], a macro of the
+   * user's it starts stops at a clip marked as sensitive, as [runMacro] says. Called on the main
+   * thread.
+   */
+  fun <T> startForScript(passwords: Boolean, start: () -> T): T {
+    val before = startMaySeePasswords
+    startMaySeePasswords = passwords
+    try {
+      return start()
+    } finally {
+      startMaySeePasswords = before
+    }
+  }
+
+  /** Whether the macro [id], started now, may use a clip marked as sensitive. */
+  @VisibleForTesting
+  internal fun maySeePasswords(id: String): Boolean =
+    startMaySeePasswords && Macros.maySeePasswords(id)
+
+  /**
    * Runs the macro [id], stopping the one running, when its condition is met. [sayNotMet] says so
    * when it isn't. Returns false when it can't run.
    */
@@ -138,7 +161,7 @@ object MacroRunner {
   fun run(id: String, sayNotMet: Boolean = false, onDone: ((Boolean) -> Unit)? = null): Boolean {
     val service = SandFlyService.getInstance() ?: return false
     val macro = Macros.find(SharedPreferencesUtils.getSharedPreferences(service), id) ?: return false
-    start(service, macro, sayNotMet, onDone, passwords = Macros.maySeePasswords(id))
+    start(service, macro, sayNotMet, onDone, passwords = maySeePasswords(id))
     return true
   }
 
@@ -559,7 +582,8 @@ object MacroRunner {
               fail(index, step, "macro run from a macro")
               return
             }
-            if (!service.performAutomatedCommand(step.value)) {
+            // Activate can start the macro of a custom reading control.
+            if (!startForScript(passwords) { service.performAutomatedCommand(step.value) }) {
               fail(index, step, "command not run")
               return
             }

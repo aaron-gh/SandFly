@@ -22,6 +22,7 @@ import android.content.Context
 import android.graphics.Rect
 import android.os.Handler
 import android.os.SystemClock
+import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.appwidgets.AppWidgetReader
@@ -53,6 +54,7 @@ import io.github.aaron_gh.sandfly.screenreader.math.ChartReading
 import io.github.aaron_gh.sandfly.screenreader.math.MathExplorer
 import io.github.aaron_gh.sandfly.screenreader.math.MathReading
 import io.github.aaron_gh.sandfly.screenreader.math.MathScripting
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.chart.Chart
 import io.github.aaron_gh.sandfly.utils.chart.ChartSpeech
 import io.github.aaron_gh.sandfly.utils.math.MathText
@@ -351,8 +353,14 @@ class ScriptRuntime(
         "Unknown command $value. sf.commands.list() gives the commands."
       }
       // Commands that do what other calls need a permission for need that permission too.
-      commandPermissions(value).forEach(::requirePermission)
-      promise { settle -> manager.feedback.runCommand(value) { settle(true, it) } }
+      val macro =
+        Macros.idOf(value)?.let {
+          Macros.find(SharedPreferencesUtils.getSharedPreferences(manager.service), it)
+        }
+      runPermissions(value, macro).forEach(::requirePermission)
+      promise { settle ->
+        manager.feedback.runCommand(value, script.has(PASSWORDS)) { settle(true, it) }
+      }
     }
     // The permissions a macro needs are those of its steps, checked below.
     on("macros.run") { args ->
@@ -1116,6 +1124,31 @@ class ScriptRuntime(
     /** The permissions a script needs to run the command [value]: input, and those of [COMMAND_PERMISSIONS]. */
     fun commandPermissions(value: String): Set<ScriptPermission> =
       setOfNotNull(INPUT, if (value.startsWith(SANDFLY_PRO_COMMAND_PREFIX)) SYSTEM else COMMAND_PERMISSIONS[value])
+
+    /**
+     * The permissions a script needs to run the command [value] with sf.commands.run: those of
+     * [commandPermissions], and clipboard for the command of the user's macro [macro] when it uses
+     * the clipboard, as the script can hear what the macro says. Its other steps need none: the
+     * user made them, and can choose the macro in a command setting of the script.
+     */
+    @VisibleForTesting
+    fun runPermissions(value: String, macro: Macros.Macro?): Set<ScriptPermission> =
+      if (macro != null && usesClipboard(macro)) commandPermissions(value) + CLIPBOARD
+      else commandPermissions(value)
+
+    /**
+     * Whether [macro] puts {clipboard} in a text, has a condition that tests the clipboard, or runs
+     * a command that needs the clipboard permission, such as Clipboard history.
+     */
+    private fun usesClipboard(macro: Macros.Macro): Boolean {
+      val key = Macros.RunValue.CLIPBOARD.key
+      val conditions = macro.steps.mapNotNull(Macros::conditionOf) + macro.condition
+      return macro.steps.any {
+        "{$key}" in Macros.describeRaw(it) ||
+          (it is Macros.RunCommand && CLIPBOARD in commandPermissions(it.value))
+      } ||
+        conditions.flatMap { it.clauses }.any { (it.test as? Macros.ValueIs)?.name == key }
+    }
 
     /**
      * The commands that scripts may run, by category: not those of scripts, opening apps, app
