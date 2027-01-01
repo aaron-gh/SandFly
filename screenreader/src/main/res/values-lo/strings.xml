@@ -1371,7 +1371,7 @@
     <string name="battery_optimization_notification_title">ການປັບແຕ່ງແບັດເຕີຣີອາດຢຸດ SandFly ໄດ້</string>
     <string name="battery_optimization_notification_text">ໃນໂທລະສັບໜ່ວຍນີ້, ຕົວປະຢັດແບັດເຕີຣີສາມາດຢຸດ SandFly ຫຼັງຈາກໜ້າຈໍປິດລົງ, ສະນັ້ນ ມັນຈຶ່ງງຽບໄປຈົນກວ່າມັນຈະຣີສະຕາດ. ແຕະເພື່ອເປີດການປັບແບັດເຕີຣີໃຫ້ເໝາະສົມ, ເລືອກແອັບທັງໝົດ, ຊອກຫາ SandFly ແລະເລືອກ ຢ່າປັບແຕ່ງ.</string>
     <string name="title_pref_mute_speech_while_recording">ງຽບໃນຂະນະທີ່ບັນທຶກ</string>
-    <string name="summary_pref_mute_speech_while_recording">ໃນຂະນະທີ່ແອັບບັນທຶກສຽງໂດຍບໍ່ໄດ້ເຊື່ອມຕໍ່ຫູຟັງ, SandFly ຈະເວົ້າສະເພາະເມື່ອຕອບສະໜອງຕໍ່ທ່າທາງ, ປຸ່ມ ແລະ ການພິມຂອງທ່ານເທົ່ານັ້ນ ແລະ ຈະງຽບສຳລັບສິ່ງຕ່າງໆ ເຊັ່ນ ການແຈ້ງເຕືອນ ເພື່ອບໍ່ໃຫ້ຖືກບັນທຶກ.</string>
+    <string name="summary_pref_mute_speech_while_recording">ໃນຂະນະທີ່ແອັບບັນທຶກສຽງໂດຍບໍ່ໄດ້ເຊື່ອມຕໍ່ຫູຟັງ, SandFly ຈະເວົ້າ ແລະ ຫຼິ້ນສຽງສະເພາະເມື່ອຕອບສະໜອງຕໍ່ທ່າທາງ, ປຸ່ມ ແລະ ການພິມຂອງທ່ານເທົ່ານັ້ນ ແລະ ຈະງຽບສຳລັບສິ່ງຕ່າງໆ ເຊັ່ນ ການແຈ້ງເຕືອນ ເພື່ອບໍ່ໃຫ້ຖືກບັນທຶກ.</string>
     <string name="title_pref_switch_languages">ປ່ຽນພາສາໂດຍອັດຕະໂນມັດ</string>
     <string name="title_pref_switch_dialects">ສະຫຼັບສຳນຽງອັດຕະໂນມັດ</string>
     <string name="category_collapsed">ພາກສ່ວນທີ່ຫຍໍ້ລົງ</string>
@@ -4391,4 +4391,118 @@
         <item>ມືຊ້າຍ: Q W E A S D</item>
         <item>ມືຂວາ: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">ບັນທຶກຮູບໜ້າຈໍຂອງລາຍການທີ່ໂຟກັສ</string>
+  <string name="screenshot_saved">ບັນທຶກຮູບໜ້າຈໍແລ້ວ</string>
+  <string name="screenshot_secure_window">ແອັບນີ້ບລັອກການຖ່າຍຮູບໜ້າຈໍ</string>
+  <string name="speech_equalizer_imported">ນຳເຂົ້າເອັບເຟັກສຽງແລ້ວ</string>
+  <string name="speech_equalizer_file_not_read">ໄຟລ໌ນີ້ບໍ່ແມ່ນໄຟລ໌ເອັບເຟັກສຽງຂອງ SandFly, ຫຼື ບໍ່ສາມາດອ່ານໄດ້</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">ບໍ່ສົນໃຈເຄື່ອງໝາຍກຳກັບສຽງ ແລະ ຮູບແບບຕົວອັກສອນອາຣັບ</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ ແລະ ٱ ກົງກັບ ا; ى ກົງກັບ ي</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="other">ລຶບທັງໝົດ <xliff:g id="count" example="12">%1$d</xliff:g> ລາຍການຂອງ <xliff:g id="app" example="WhatsApp">%2$s</xliff:g> ບໍ?</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="ແອັບ">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">ປະກາດເມື່ອເລີ່ມ ຫຼື ຢຸດການສາກ</string>
+  <string name="title_pref_announce_drag_and_drop">ປະກາດການລາກ ແລະ ວາງ</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">ສຽງກ່ອງໂຕ້ຕອບ ແລະ ປັອບອັບແທນ ການປ່ຽນໜ້າຈໍ</string>
+  <string name="title_pref_dialpad_digits_only">ອ່ານສະເພາະຕົວເລກຂອງປຸ່ມແປ້ນໂທ</string>
+  <string name="value_sound_or_speech_sound_and_speech">ຫຼິ້ນສຽງ ແລະ ເວົ້າ</string>
+  <string name="title_pref_audio_ducking_level">ລະດັບການຫຼຸດຜ່ອນສຽງ</string>
+  <string name="value_audio_ducking_level_media_volume">ລະດັບສຽງມີເດຍ <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">ເພີ່ມຄວາມສະຫວ່າງໃນຂະນະທີ່ SandFly ປິດ ຫຼື ຢຸດຊົ່ວຄາວ</string>
+  <string name="title_pref_typing_methods_listed">ວິທີການພິມທີ່ສະຫຼັບໄດ້</string>
+  <string name="typing_methods_listed_none">ບໍ່ມີວິທີການພິມທີ່ສະຫຼັບໄດ້</string>
+  <string name="typing_methods_listed_one">ມີວິທີການພິມທີ່ສະຫຼັບໄດ້ພຽງອັນດຽວ</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="ກົດນິ້ວຄ້າງໄວ້ເພື່ອເລືອກປຸ່ມໃດກໍໄດ້, ແລ້ວຍົກອອກ">%1$s</xliff:g>, ກຳລັງໃຊ້</string>
+  <string name="app_shortcuts_none">ບໍ່ມີທາງລັດ</string>
+  <string name="shizuku_service_not_started">Shizuku ບໍ່ສາມາດເລີ່ມບໍລິການຂອງ SandFly ໄດ້</string>
+  <string name="shortcut_braille_command_line">ພິມຄຳສັ່ງເປັນອັກສອນນູນ</string>
+  <string name="shortcut_keyboard_command_line">ພິມຄຳສັ່ງຢູ່ແປ້ນພິມ</string>
+  <string name="typed_command_prompt">ພິມຄຳສັ່ງ</string>
+  <string name="typed_command_closed">ປິດການປ້ອນຄຳສັ່ງແລ້ວ</string>
+  <string name="typed_command_no_history">ບໍ່ມີຄຳສັ່ງທີ່ພິມ</string>
+  <string name="shortcut_title_keyboard_keys">ປຸ່ມແປ້ນພິມ</string>
+  <string name="shortcut_press_key_tab">ກົດ Tab</string>
+  <string name="shortcut_press_key_shift_tab">ກົດ Shift+Tab</string>
+  <string name="shortcut_press_key_escape">ກົດ Escape</string>
+  <string name="shortcut_press_key_enter">ກົດ Enter</string>
+  <string name="shortcut_press_key_up">ກົດລູກສອນຂຶ້ນ</string>
+  <string name="shortcut_press_key_down">ກົດລູກສອນລົງ</string>
+  <string name="shortcut_press_key_left">ກົດລູກສອນຊ້າຍ</string>
+  <string name="shortcut_press_key_right">ກົດລູກສອນຂວາ</string>
+  <string name="shortcut_press_key_home">ກົດ Home</string>
+  <string name="shortcut_press_key_end">ກົດ End</string>
+  <string name="shortcut_press_key_page_up">ກົດ Page Up</string>
+  <string name="shortcut_press_key_page_down">ກົດ Page Down</string>
+  <string name="shortcut_press_key_function">ກົດ F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">ກົດ Forward Delete</string>
+  <string name="shortcut_key_modifier_control">Control ສຳລັບປຸ່ມຖັດໄປ</string>
+  <string name="shortcut_key_modifier_alt">Alt ສຳລັບປຸ່ມຖັດໄປ</string>
+  <string name="shortcut_key_modifier_shift">Shift ສຳລັບປຸ່ມຖັດໄປ</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off">ປິດ <xliff:g id="key" example="Control">%1$s</xliff:g></string>
+  <string name="keyboard_keys_need_shizuku">ປຸ່ມແປ້ນພິມຢູ່ນອກຊ່ອງຂໍ້ຄວາມຕ້ອງໃຊ້ Shizuku</string>
+  <string name="shortcut_toggle_braille_speech">ເປີດ ຫຼື ປິດ ສະແດງການເວົ້າຢູ່ຈໍສະແດງຜົນຕົວອັກສອນນູນ</string>
+  <string name="braille_display_shows_speech">ຈໍສະແດງຜົນຕົວອັກສອນນູນສະແດງການເວົ້າ</string>
+  <string name="braille_display_shows_focus">ຈໍສະແດງຜົນຕົວອັກສອນນູນສະແດງລາຍການທີ່ໂຟກັສ</string>
+  <string name="command_braille_gestures">ທ່າທາງອັກສອນນູນ</string>
+  <string name="command_no_braille_gestures">ບໍ່ມີທ່າທາງອັກສອນນູນ</string>
+  <string name="command_add_braille_gesture">ເພີ່ມທ່າທາງອັກສອນນູນ</string>
+  <string name="command_remove_braille_gesture">ລຶບທ່າທາງອັກສອນນູນ</string>
+  <string name="command_no_handwriting_gestures">ບໍ່ມີທ່າທາງແປ້ນພິມຂຽນດ້ວຍມື</string>
+  <string name="command_add_handwriting_gesture">ເພີ່ມທ່າທາງແປ້ນພິມຂຽນດ້ວຍມື</string>
+  <string name="command_remove_handwriting_gesture">ລຶບທ່າທາງແປ້ນພິມຂຽນດ້ວຍມື</string>
+  <string name="braille_gesture_record_prompt">ເຮັດທ່າທາງອັກສອນນູນ</string>
+  <string name="braille_mode_typing">ການພິມ</string>
+  <string name="handwriting_action_command">ຄຳສັ່ງ SandFly</string>
+  <string name="shortcut_braille_notes">ເປີດບັນທຶກອັກສອນນູນ</string>
+  <string name="title_pref_braille_notes">ບັນທຶກອັກສອນນູນ</string>
+  <string name="shortcut_character_count_of_focused_item">ຈຳນວນຕົວອັກສອນຂອງລາຍການທີ່ໂຟກັສ</string>
+  <plurals name="character_count_selected">
+        <item quantity="other">ເລືອກ <xliff:g id="count" example="5">%d</xliff:g></item>
+    </plurals>
+  <string name="value_typing_long_press_off">ປິດ</string>
+  <string name="title_pref_mirror_gestures_rtl">ສະທ້ອນທ່າທາງໃນພາສາທີ່ຂຽນຈາກຂວາຫາຊ້າຍ</string>
+  <string name="title_pref_volume_keys_text_navigation">ປຸ່ມລະດັບສຽງຍ້າຍໄປຕາມຂໍ້ຄວາມ</string>
+  <string name="summary_pref_volume_keys_text_navigation">ໃນຂະນະທີ່ຕົວຄວບຄຸມການອ່ານແມ່ນ ຕົວອັກສອນ, ຄຳສັບ, ແຖວ, ປະໂຫຍກ ຫຼື ຫຍໍ້ໜ້າ, ປຸ່ມເພີ່ມສຽງຍ້າຍໄປອັນກ່ອນໜ້າ ແລະ ປຸ່ມຫຼຸດສຽງຍ້າຍໄປອັນຖັດໄປ</string>
+  <string name="title_pref_volume_change_speech_locked">ອ່ານການປ່ຽນລະດັບສຽງໃນຂະນະທີ່ໜ້າຈໍລັອກຢູ່</string>
+  <string name="title_pref_keyboard_typing_sounds">ສຽງພິມ</string>
+  <string name="title_pref_speak_password_keys">ອ່ານປຸ່ມລະຫັດຜ່ານເມື່ອບໍ່ມີຫູຟັງ</string>
+  <string name="shortcut_typing_method_menu">ເມນູວິທີການພິມ</string>
+  <string name="gigaam_custom_model_choose">ເລືອກໄຟລ໌ໂມເດວ GigaAM v3 ຫຼື v4 ໃນຮູບແບບ GGUF</string>
+  <string name="gigaam_custom_model_not_gigaam">ບໍ່ແມ່ນໄຟລ໌ໂມເດວ GigaAM v3 ຫຼື v4 ໃນຮູບແບບ GGUF</string>
+  <string name="shortcut_nvda_remote_gesture_keys">ເປີດ ຫຼື ປິດປຸ່ມທ່າທາງ NVDA Remote</string>
+  <string name="nvda_remote_gesture_keys_on">ເປີດປຸ່ມທ່າທາງແລ້ວ</string>
+  <string name="nvda_remote_gesture_keys_off">ປິດປຸ່ມທ່າທາງແລ້ວ</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">ກຳນົດທ່າທາງໃຫ້ ເປີດ ຫຼື ປິດປຸ່ມທ່າທາງ NVDA Remote ກ່ອນ</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">ໃຊ້ປຸ່ມທ່າທາງ</string>
+  <string name="title_pref_nvda_remote_gesture_keys">ປຸ່ມທ່າທາງ</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">ຣີເຊັດປຸ່ມທ່າທາງ</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">ຣີເຊັດປຸ່ມທ່າທາງເປັນປຸ່ມເລີ່ມຕົ້ນບໍ?</string>
+  <string name="nvda_remote_gesture_key_modifiers">ປຸ່ມປັບແຕ່ງ</string>
+  <string name="nvda_remote_key_applications">Applications</string>
+  <string name="title_pref_nvda_remote_profiles">ໂປຣໄຟລ໌ການເຊື່ອມຕໍ່</string>
+  <string name="title_pref_add_nvda_remote_profile">ເພີ່ມໂປຣໄຟລ໌ການເຊື່ອມຕໍ່</string>
+  <string name="nvda_remote_profile_new_name">ໂປຣໄຟລ໌ການເຊື່ອມຕໍ່ <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">ມີໂປຣໄຟລ໌ການເຊື່ອມຕໍ່ຊື່ <xliff:g id="name" example="ຫ້ອງການ">%1$s</xliff:g> ແລ້ວ</string>
+  <string name="shortcut_nvda_remote_connect_link">ເຊື່ອມຕໍ່ດ້ວຍລິ້ງ NVDA Remote</string>
+  <string name="nvda_remote_no_link">ບໍ່ມີລິ້ງ NVDA Remote ໃນລາຍການທີ່ໂຟກັສ ຫຼື ໃນຄລິບບອດ</string>
+  <string name="nvda_remote_allow_control">ອະນຸຍາດໃຫ້ <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> ຄວບຄຸມໂທລະສັບເຄື່ອງນີ້ບໍ?</string>
+  <string name="title_app_widgets">ວິດເຈັດແອັບ</string>
+  <string name="app_widgets_add">ເພີ່ມວິດເຈັດ</string>
+  <string name="shortcut_read_app_widget">ອ່ານວິດເຈັດ: <xliff:g id="name" example="ສະພາບອາກາດ: ພະຍາກອນ">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">ວິດເຈັດບໍ່ພ້ອມໃຊ້ງານ</string>
+  <string name="app_widget_no_text">ບໍ່ມີຂໍ້ຄວາມໃນວິດເຈັດ</string>
+  <string name="app_widget_show_text">ສະແດງຂໍ້ຄວາມ</string>
+  <string name="app_widget_configure">ການຕັ້ງຄ່າວິດເຈັດ</string>
+  <string name="app_widget_rename">ປ່ຽນຊື່</string>
+  <string name="app_widget_remove">ເອົາອອກ</string>
+  <string name="app_widget_remove_title">ເອົາ <xliff:g id="name" example="ສະພາບອາກາດ: ພະຍາກອນ">%1$s</xliff:g> ອອກບໍ?</string>
+  <string name="app_widget_not_added">ບໍ່ໄດ້ເພີ່ມວິດເຈັດ</string>
+  <string name="app_widgets_full">ຮອດຈຳນວນວິດເຈັດສູງສຸດແລ້ວ</string>
+  <string name="app_widgets_none_installed">ບໍ່ມີແອັບທີ່ມີວິດເຈັດ</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="ສະພາບອາກາດ">%1$s</xliff:g>: <xliff:g id="value" example="ພະຍາກອນ">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">ວິດເຈັດໃນການອ່ານສະຖານະ</string>
 </resources>

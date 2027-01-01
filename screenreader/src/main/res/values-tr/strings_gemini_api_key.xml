@@ -67,4 +67,20 @@
     <string name="ai_service_error_with_details">Yapay zeka hizmeti yanıt veremedi, hata <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">Yapay zeka yanıtlarının dili</string>
     <string name="ai_answer_language_source">Sorunun veya metnin dili</string>
+    <string name="gemini_api_key_hint_numbered">API anahtarı <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> anahtar ayarlandı</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> anahtar ayarlandı</item>
+    </plurals>
+    <string name="gemini_api_key_paste">Anahtarları yapıştır</string>
+    <string name="gemini_api_key_paste_empty">Pano boş</string>
+    <string name="gemini_api_key_paste_none_new">Panoda yeni anahtar yok</string>
+    <plurals name="gemini_api_key_pasted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> anahtar yapıştırıldı</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> anahtar yapıştırıldı</item>
+    </plurals>
+    <plurals name="gemini_api_key_pasted_skipped">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> anahtar yapıştırıldı; diğerleri atlandı</item>
+        <item quantity="other"><xliff:g id="count" example="50">%1$d</xliff:g> anahtar yapıştırıldı; diğerleri atlandı</item>
+    </plurals>
 </resources>

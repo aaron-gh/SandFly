@@ -1354,7 +1354,7 @@
     <string name="battery_optimization_notification_title">বেটাৰী অপ্টিমাইজেশ্বনে SandFly বন্ধ কৰিব পাৰে</string>
     <string name="battery_optimization_notification_text">এই ফ’নটোত, স্ক্ৰীন অফ হোৱাৰ পাছত বেটাৰী সঞ্চয়কাৰীয়ে SandFly বন্ধ কৰিব পাৰে, ফলত পুনৰ আৰম্ভ নকৰালৈকে ই নীৰৱ হৈ থাকে। বেটাৰী অপ্টিমাইজেশ্বন খুলিবলৈ টিপক, আটাইবোৰ এপ বাছনি কৰক, SandFly বিচাৰি উলিয়াওক আৰু অপ্টিমাইজ নকৰিব বাছনি কৰক।</string>
     <string name="title_pref_mute_speech_while_recording">ৰেকৰ্ড কৰাৰ সময়ত নীৰৱ</string>
-    <string name="summary_pref_mute_speech_while_recording">হেডফ’ন সংযোগ নোহোৱাকৈ কোনো এপে ৰেকৰ্ড কৰি থাকোঁতে, SandFlyএ কেৱল আপোনাৰ নিৰ্দেশ, কী আৰু টাইপিঙৰ উত্তৰত কথা কয়, আৰু জাননীৰ দৰে বস্তুৰ বাবে নীৰৱ হৈ থাকে, যাতে সেইবোৰ ৰেকৰ্ড নহয়।</string>
+    <string name="summary_pref_mute_speech_while_recording">হেডফ’ন সংযোগ নোহোৱাকৈ কোনো এপে ৰেকৰ্ড কৰি থাকোঁতে, SandFlyএ কেৱল আপোনাৰ নিৰ্দেশ, কী আৰু টাইপিঙৰ উত্তৰত কথা কয় আৰু ধ্বনি বজায়, আৰু জাননীৰ দৰে বস্তুৰ বাবে নীৰৱ হৈ থাকে, যাতে সেইবোৰ ৰেকৰ্ড নহয়।</string>
     <string name="title_pref_switch_languages">স্বয়ংক্ৰিয়ভাৱে ভাষা সলনি কৰক</string>
     <string name="title_pref_switch_dialects">স্বয়ংক্ৰিয়ভাৱে উপভাষা সলনি কৰক</string>
     <string name="category_collapsed">সংকুচিত কৰা আছে</string>
@@ -4408,4 +4408,114 @@
         <item>বাওঁ হাত: Q W E A S D</item>
         <item>সোঁ হাত: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">ফ’কাছ কৰা বস্তুটোৰ স্ক্ৰীনশ্বট ছেভ কৰক</string>
+  <string name="screenshot_saved">স্ক্ৰীনশ্বট ছেভ কৰা হ’ল</string>
+  <string name="screenshot_secure_window">এই এপে স্ক্ৰীনশ্বট অৱৰোধ কৰে</string>
+  <string name="speech_equalizer_imported">কণ্ঠৰ প্ৰভাৱ আমদানি কৰা হ’ল</string>
+  <string name="speech_equalizer_file_not_read">এই ফাইলটো SandFlyৰ কণ্ঠৰ প্ৰভাৱৰ ফাইল নহয়, বা পঢ়িব পৰা নগ’ল</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">আৰবী স্বৰচিহ্ন আৰু আখৰৰ ৰূপ উপেক্ষা কৰক</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ আৰু ٱ ৰ সৈতে ا মিলে; ى ৰ সৈতে ي মিলে</string>
+  <plurals name="speech_dictionary_delete_entries"><item quantity="one"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g>ৰ <xliff:g id="count" example="1">%1$d</xliff:g>টা প্ৰৱিষ্টি মচিবনে?</item><item quantity="other"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g>ৰ সকলো <xliff:g id="count" example="12">%1$d</xliff:g>টা প্ৰৱিষ্টি মচিবনে?</item></plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="এপ">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">চাৰ্জিং আৰম্ভ বা বন্ধ হ’লে কওক</string>
+  <string name="title_pref_announce_drag_and_drop">ড্ৰেগ আৰু ড্ৰপ ঘোষণা কৰক</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">ডায়ল’গ আৰু পপ-আপৰ ধ্বনিয়ে ৱিণ্ড’ সলনিৰ ধ্বনি সলনি কৰে</string>
+  <string name="title_pref_dialpad_digits_only">ডায়েলপেডৰ কীত কেৱল অংকটো কওক</string>
+  <string name="value_sound_or_speech_sound_and_speech">ধ্বনি প্লে’ কৰক আৰু কওক</string>
+  <string name="title_pref_audio_ducking_level">অডিঅ’ ডাকিঙৰ স্তৰ</string>
+  <string name="value_audio_ducking_level_media_volume">মিডিয়া ভলিউম <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">SandFly অফ বা পজ হৈ থাকোঁতে উজ্জ্বলতা বঢ়াওক</string>
+  <string name="title_pref_typing_methods_listed">সলনি কৰিবলগীয়া টাইপিঙৰ পদ্ধতি</string>
+  <string name="typing_methods_listed_none">সলনি কৰিবলৈ কোনো টাইপিঙৰ পদ্ধতি নাই</string>
+  <string name="typing_methods_listed_one">সলনি কৰিবলৈ কেৱল এটা টাইপিঙৰ পদ্ধতি আছে</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>, ব্যৱহাৰ হৈ আছে</string>
+  <string name="app_shortcuts_none">কোনো শ্বৰ্টকাট নাই</string>
+  <string name="shizuku_service_not_started">Shizukuএ SandFlyৰ সেৱা আৰম্ভ কৰিব নোৱাৰিলে</string>
+  <string name="shortcut_braille_command_line">ব্ৰেইলত কামাণ্ড টাইপ কৰক</string>
+  <string name="shortcut_keyboard_command_line">কীব’ৰ্ডত কামাণ্ড টাইপ কৰক</string>
+  <string name="typed_command_prompt">কামাণ্ড টাইপ কৰক</string>
+  <string name="typed_command_closed">কামাণ্ড প্ৰবিষ্টি বন্ধ কৰা হ’ল</string>
+  <string name="typed_command_no_history">টাইপ কৰা কোনো কামাণ্ড নাই</string>
+  <string name="shortcut_title_keyboard_keys">কীব’ৰ্ডৰ কী</string>
+  <string name="shortcut_press_key_tab">Tab টিপক</string>
+  <string name="shortcut_press_key_shift_tab">Shift+Tab টিপক</string>
+  <string name="shortcut_press_key_escape">Escape টিপক</string>
+  <string name="shortcut_press_key_enter">Enter টিপক</string>
+  <string name="shortcut_press_key_up">ওপৰমুৱা কাঁড়চিহ্ন টিপক</string>
+  <string name="shortcut_press_key_down">তলমুৱা কাঁড়চিহ্ন টিপক</string>
+  <string name="shortcut_press_key_left">বাওঁমুৱা কাঁড়চিহ্ন টিপক</string>
+  <string name="shortcut_press_key_right">সোঁমুৱা কাঁড়চিহ্ন টিপক</string>
+  <string name="shortcut_press_key_home">Home টিপক</string>
+  <string name="shortcut_press_key_end">End টিপক</string>
+  <string name="shortcut_press_key_page_up">Page Up টিপক</string>
+  <string name="shortcut_press_key_page_down">Page Down টিপক</string>
+  <string name="shortcut_press_key_function">F%1$d টিপক</string>
+  <string name="shortcut_press_key_forward_delete">Forward Delete টিপক</string>
+  <string name="shortcut_key_modifier_control">পৰৱৰ্তী কীৰ বাবে Control</string>
+  <string name="shortcut_key_modifier_alt">পৰৱৰ্তী কীৰ বাবে Alt</string>
+  <string name="shortcut_key_modifier_shift">পৰৱৰ্তী কীৰ বাবে Shift</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> অফ</string>
+  <string name="keyboard_keys_need_shizuku">পাঠ ক্ষেত্ৰৰ বাহিৰত কীব’ৰ্ডৰ কীৰ বাবে Shizuku লাগে</string>
+  <string name="shortcut_toggle_braille_speech">ব্ৰেইল ডিছপ্লে’ত কথন দেখুওৱা অন বা অফ কৰক</string>
+  <string name="braille_display_shows_speech">ব্ৰেইল ডিছপ্লে’ত কথন দেখুৱাইছে</string>
+  <string name="braille_display_shows_focus">ব্ৰেইল ডিছপ্লে’ত ফ’কাছ কৰা বস্তুটো দেখুৱাইছে</string>
+  <string name="command_braille_gestures">ব্ৰেইলৰ নিৰ্দেশ</string>
+  <string name="command_no_braille_gestures">ব্ৰেইলৰ কোনো নিৰ্দেশ নাই</string>
+  <string name="command_add_braille_gesture">ব্ৰেইলৰ নিৰ্দেশ যোগ দিয়ক</string>
+  <string name="command_remove_braille_gesture">ব্ৰেইলৰ নিৰ্দেশ আঁতৰাওক</string>
+  <string name="command_no_handwriting_gestures">হাতৰ আখৰৰ কীব’ৰ্ডৰ কোনো নিৰ্দেশ নাই</string>
+  <string name="command_add_handwriting_gesture">হাতৰ আখৰৰ কীব’ৰ্ডৰ নিৰ্দেশ যোগ দিয়ক</string>
+  <string name="command_remove_handwriting_gesture">হাতৰ আখৰৰ কীব’ৰ্ডৰ নিৰ্দেশ আঁতৰাওক</string>
+  <string name="braille_gesture_record_prompt">ব্ৰেইলৰ নিৰ্দেশটো কৰক</string>
+  <string name="braille_mode_typing">টাইপিং</string>
+  <string name="handwriting_action_command">SandFlyৰ কামাণ্ড</string>
+  <string name="shortcut_braille_notes">ব্ৰেইল টোকা খোলক</string>
+  <string name="title_pref_braille_notes">ব্ৰেইল টোকা</string>
+  <string name="shortcut_character_count_of_focused_item">ফ’কাছ কৰা বস্তুটোৰ আখৰৰ সংখ্যা</string>
+  <plurals name="character_count_selected"><item quantity="one"><xliff:g id="count" example="1">%d</xliff:g>টা বাছনি কৰা হৈছে</item><item quantity="other"><xliff:g id="count" example="5">%d</xliff:g>টা বাছনি কৰা হৈছে</item></plurals>
+  <string name="value_typing_long_press_off">অফ</string>
+  <string name="title_pref_mirror_gestures_rtl">সোঁফালৰ পৰা বাওঁফাললৈ লিখা ভাষাত নিৰ্দেশ প্ৰতিফলিত কৰক</string>
+  <string name="title_pref_volume_keys_text_navigation">ভলিউম কীয়ে পাঠৰ মাজেৰে লৰচৰ কৰে</string>
+  <string name="summary_pref_volume_keys_text_navigation">পঢ়াৰ নিয়ন্ত্ৰণ আখৰ, শব্দ, শাৰী, বাক্য বা অনুচ্ছেদ হৈ থাকোঁতে, ভলিউম আপে পূৰ্বৱৰ্তীটোলৈ আৰু ভলিউম ডাউনে পৰৱৰ্তীটোলৈ নিয়ে</string>
+  <string name="title_pref_volume_change_speech_locked">স্ক্ৰীন লক হৈ থাকোঁতে ভলিউমৰ সলনি কওক</string>
+  <string name="title_pref_keyboard_typing_sounds">টাইপিঙৰ ধ্বনি</string>
+  <string name="title_pref_speak_password_keys">হেডফ’ন নোহোৱাকৈ পাছৱৰ্ডৰ কী কওক</string>
+  <string name="shortcut_typing_method_menu">টাইপিঙৰ পদ্ধতিৰ মেনু</string>
+  <string name="gigaam_custom_model_choose">GGUF ফৰ্মেটত GigaAM v3 বা v4 মডেল ফাইল বাছনি কৰক</string>
+  <string name="gigaam_custom_model_not_gigaam">GGUF ফৰ্মেটত GigaAM v3 বা v4 মডেল ফাইল নহয়</string>
+  <string name="shortcut_nvda_remote_gesture_keys">NVDA Remoteৰ নিৰ্দেশ কী অন বা অফ কৰক</string>
+  <string name="nvda_remote_gesture_keys_on">নিৰ্দেশ কী অন</string>
+  <string name="nvda_remote_gesture_keys_off">নিৰ্দেশ কী অফ</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">প্ৰথমে “NVDA Remoteৰ নিৰ্দেশ কী অন বা অফ কৰক”লৈ এটা নিৰ্দেশ আৱণ্টন কৰক</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">নিৰ্দেশ কী ব্যৱহাৰ কৰক</string>
+  <string name="title_pref_nvda_remote_gesture_keys">নিৰ্দেশ কী</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">নিৰ্দেশ কী ৰিছেট কৰক</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">নিৰ্দেশ কী ডিফ’ল্ট কীলৈ ৰিছেট কৰিবনে?</string>
+  <string name="nvda_remote_gesture_key_modifiers">মডিফায়াৰ কী</string>
+  <string name="nvda_remote_key_applications">Applications</string>
+  <string name="title_pref_nvda_remote_profiles">সংযোগৰ প্ৰ’ফাইল</string>
+  <string name="title_pref_add_nvda_remote_profile">সংযোগৰ প্ৰ’ফাইল যোগ দিয়ক</string>
+  <string name="nvda_remote_profile_new_name">সংযোগৰ প্ৰ’ফাইল <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken"><xliff:g id="name" example="Office">%1$s</xliff:g> নামৰ সংযোগৰ প্ৰ’ফাইল ইতিমধ্যে আছে</string>
+  <string name="shortcut_nvda_remote_connect_link">NVDA Remote লিংকেৰে সংযোগ কৰক</string>
+  <string name="nvda_remote_no_link">ফ’কাছ কৰা বস্তুটোত বা ক্লিপব’ৰ্ডত কোনো NVDA Remote লিংক নাই</string>
+  <string name="nvda_remote_allow_control"><xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g>ক এই ফ’নটো নিয়ন্ত্ৰণ কৰিবলৈ অনুমতি দিবনে?</string>
+  <string name="title_app_widgets">এপৰ ৱিজেট</string>
+  <string name="app_widgets_add">ৱিজেট যোগ দিয়ক</string>
+  <string name="shortcut_read_app_widget">ৱিজেট পঢ়ক: <xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">ৱিজেট উপলব্ধ নহয়</string>
+  <string name="app_widget_no_text">ৱিজেটত কোনো পাঠ নাই</string>
+  <string name="app_widget_show_text">পাঠ দেখুৱাওক</string>
+  <string name="app_widget_configure">ৱিজেটৰ ছেটিং</string>
+  <string name="app_widget_rename">নাম সলনি কৰক</string>
+  <string name="app_widget_remove">আঁতৰাওক</string>
+  <string name="app_widget_remove_title"><xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g> আঁতৰাবনে?</string>
+  <string name="app_widget_not_added">ৱিজেট যোগ দিয়া নহ’ল</string>
+  <string name="app_widgets_full">ৱিজেটৰ সীমা পূৰ হ’ল</string>
+  <string name="app_widgets_none_installed">ৱিজেট থকা কোনো এপ নাই</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Weather">%1$s</xliff:g>: <xliff:g id="value" example="Forecast">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">স্থিতিৰ পঠনত ৱিজেট</string>
 </resources>

@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ele</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> elettä</item>
     </plurals>
+    <string name="item_file_not_utf8">Tämä tiedosto ei ole UTF-8-tekstiä, eikä sitä tuotu</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> tiedoston sanakirjamerkintä koskee tekstiä, jolla on jo merkintä toisella korvaavalla tekstillä.</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> tiedoston sanakirjamerkintää koskee tekstejä, joilla on jo merkintä toisella korvaavalla tekstillä.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Korvaa</string>
+    <string name="item_file_keep_entries">Säilytä nykyiset</string>
 </resources>

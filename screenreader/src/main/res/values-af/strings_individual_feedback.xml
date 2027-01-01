@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Ontsluit</string>
     <string name="individual_vibration_braille_space_or_cursor">Braille-sleutelbord: spasie of skuif die skermpyltjie</string>
     <string name="individual_vibration_braille_delete">Braille-sleutelbord: vee ’n karakter uit</string>
+  <string name="individual_sound_password_field">Wagwoordveld</string>
+  <string name="individual_sound_required_field">Verpligte veld</string>
+  <string name="individual_sound_progress_changed">Vordering verander</string>
+  <string name="individual_sound_drag_started">Sleep begin</string>
+  <string name="individual_sound_drag_dropped">Gesleepte item gelos</string>
+  <string name="individual_sound_drag_cancelled">Sleep gekanselleer</string>
+  <string name="individual_sound_notification_removed">Kennisgewing toegemaak</string>
+  <string name="individual_sound_notifications_cleared">Alle kennisgewings uitgevee</string>
+  <string name="individual_sound_charging_started">Laai begin</string>
+  <string name="individual_sound_charging_stopped">Laai gestop</string>
+  <string name="individual_sound_battery_low">Battery laag</string>
+  <string name="individual_sound_quick_tasks_ended">Vinnige take beëindig</string>
 </resources>

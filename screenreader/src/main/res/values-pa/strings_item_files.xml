@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ਇਸ਼ਾਰਾ</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> ਇਸ਼ਾਰੇ</item>
     </plurals>
+    <string name="item_file_not_utf8">ਇਹ ਫ਼ਾਈਲ UTF-8 ਲਿਖਤ ਨਹੀਂ ਹੈ ਅਤੇ ਆਯਾਤ ਨਹੀਂ ਕੀਤੀ ਗਈ</string>
+    <plurals name="item_file_dictionary_conflicts">
+    <item quantity="one">ਫ਼ਾਈਲ ਵਿੱਚ <xliff:g id="count" example="1">%d</xliff:g> ਸ਼ਬਦਕੋਸ਼ ਐਂਟਰੀ ਅਜਿਹੀ ਲਿਖਤ ਲਈ ਹੈ ਜਿਸਦੀ ਪਹਿਲਾਂ ਤੋਂ ਕਿਸੇ ਹੋਰ ਬਦਲ ਨਾਲ ਐਂਟਰੀ ਹੈ।</item>
+    <item quantity="other">ਫ਼ਾਈਲ ਵਿੱਚ <xliff:g id="count" example="3">%d</xliff:g> ਸ਼ਬਦਕੋਸ਼ ਐਂਟਰੀਆਂ ਅਜਿਹੀਆਂ ਲਿਖਤਾਂ ਲਈ ਹਨ ਜਿਨ੍ਹਾਂ ਦੀਆਂ ਪਹਿਲਾਂ ਤੋਂ ਕਿਸੇ ਹੋਰ ਬਦਲ ਨਾਲ ਐਂਟਰੀਆਂ ਹਨ।</item>
+  </plurals>
+    <string name="item_file_replace_entries">ਬਦਲੋ</string>
+    <string name="item_file_keep_entries">ਮੌਜੂਦਾ ਰੱਖੋ</string>
 </resources>

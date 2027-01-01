@@ -1348,7 +1348,7 @@
     <string name="battery_optimization_notification_title">L\'optimització de la bateria pot aturar SandFly</string>
     <string name="battery_optimization_notification_text">En aquest telèfon, l\'estalvi de bateria pot aturar SandFly quan la pantalla es desactiva, i SandFly no emet cap so fins que es reinicia. Toca per obrir l\'optimització de la bateria, tria Totes les aplicacions, cerca SandFly i tria No optimitzis.</string>
     <string name="title_pref_mute_speech_while_recording">Silenci durant la gravació</string>
-    <string name="summary_pref_mute_speech_while_recording">Mentre una aplicació grava sense auriculars connectats, SandFly només parla en resposta als teus gestos, tecles i escriptura, i no enuncia elements com ara les notificacions, perquè no es gravin.</string>
+    <string name="summary_pref_mute_speech_while_recording">Mentre una aplicació grava sense auriculars connectats, SandFly només parla i reprodueix sons en resposta als teus gestos, tecles i escriptura, i no enuncia elements com ara les notificacions, perquè no es gravin.</string>
     <string name="title_pref_switch_languages">Canvia d\'idioma automàticament</string>
     <string name="title_pref_switch_dialects">Canvia de dialecte automàticament</string>
     <string name="category_collapsed">Replegat</string>
@@ -4426,4 +4426,122 @@
         <item>Mà esquerra: Q W E A S D</item>
         <item>Mà dreta: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">Desa una captura de pantalla de l\'element enfocat</string>
+  <string name="screenshot_saved">S\'ha desat la captura de pantalla</string>
+  <string name="screenshot_secure_window">Aquesta aplicació bloqueja les captures de pantalla</string>
+  <string name="speech_equalizer_imported">S\'han importat els efectes de veu</string>
+  <string name="speech_equalizer_file_not_read">Aquest fitxer no és un fitxer d\'efectes de veu de SandFly o no s\'ha pogut llegir</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Ignora els signes diacrítics i les formes de les lletres àrabs</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ i ٱ coincideixen amb ا; ى coincideix amb ي</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="one">Vols suprimir <xliff:g id="count" example="1">%1$d</xliff:g> entrada de <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+        <item quantity="many">Vols suprimir les <xliff:g id="count" example="12">%1$d</xliff:g> entrades de <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+        <item quantity="other">Vols suprimir les <xliff:g id="count" example="12">%1$d</xliff:g> entrades de <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="Aplicació">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">Anuncia l\'inici o l\'aturada de la càrrega</string>
+  <string name="title_pref_announce_drag_and_drop">Anuncia les accions d\'arrossegar i deixar anar</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">Els sons de diàleg i de finestra emergent substitueixen Canvi de finestra</string>
+  <string name="title_pref_dialpad_digits_only">Enuncia només el dígit a les tecles del teclat de marcatge</string>
+  <string name="value_sound_or_speech_sound_and_speech">Reprodueix el so i enuncia</string>
+  <string name="title_pref_audio_ducking_level">Nivell d\'atenuació d\'àudio</string>
+  <string name="value_audio_ducking_level_media_volume">Volum multimèdia <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">Augmenta la brillantor mentre SandFly està desactivat o en pausa</string>
+  <string name="title_pref_typing_methods_listed">Mètodes d\'escriptura per alternar</string>
+  <string name="typing_methods_listed_none">No hi ha cap mètode d\'escriptura per alternar</string>
+  <string name="typing_methods_listed_one">Només hi ha un mètode d\'escriptura per alternar</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Mantén un dit per seleccionar qualsevol tecla i aixeca\'l">%1$s</xliff:g>, en ús</string>
+  <string name="app_shortcuts_none">Cap drecera</string>
+  <string name="shizuku_service_not_started">Shizuku no ha pogut iniciar el servei de SandFly</string>
+  <string name="shortcut_braille_command_line">Escriu una ordre en braille</string>
+  <string name="shortcut_keyboard_command_line">Escriu una ordre amb el teclat</string>
+  <string name="typed_command_prompt">Escriu una ordre</string>
+  <string name="typed_command_closed">Introducció d\'ordres tancada</string>
+  <string name="typed_command_no_history">Cap ordre escrita</string>
+  <string name="shortcut_title_keyboard_keys">Tecles del teclat</string>
+  <string name="shortcut_press_key_tab">Prem Tab</string>
+  <string name="shortcut_press_key_shift_tab">Prem Maj+Tab</string>
+  <string name="shortcut_press_key_escape">Prem Esc</string>
+  <string name="shortcut_press_key_enter">Prem Retorn</string>
+  <string name="shortcut_press_key_up">Prem fletxa amunt</string>
+  <string name="shortcut_press_key_down">Prem fletxa avall</string>
+  <string name="shortcut_press_key_left">Prem fletxa esquerra</string>
+  <string name="shortcut_press_key_right">Prem fletxa dreta</string>
+  <string name="shortcut_press_key_home">Prem Inici</string>
+  <string name="shortcut_press_key_end">Prem Fi</string>
+  <string name="shortcut_press_key_page_up">Prem Re Pàg</string>
+  <string name="shortcut_press_key_page_down">Prem Av Pàg</string>
+  <string name="shortcut_press_key_function">Prem F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">Prem Supr</string>
+  <string name="shortcut_key_modifier_control">Control per a la tecla següent</string>
+  <string name="shortcut_key_modifier_alt">Alt per a la tecla següent</string>
+  <string name="shortcut_key_modifier_shift">Maj per a la tecla següent</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Maj</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> desactivat</string>
+  <string name="keyboard_keys_need_shizuku">Les tecles del teclat fora dels camps de text requereixen Shizuku</string>
+  <string name="shortcut_toggle_braille_speech">Activa o desactiva Mostra la parla a la pantalla braille</string>
+  <string name="braille_display_shows_speech">La pantalla braille mostra la parla</string>
+  <string name="braille_display_shows_focus">La pantalla braille mostra l\'element enfocat</string>
+  <string name="command_braille_gestures">Gestos braille</string>
+  <string name="command_no_braille_gestures">Cap gest braille</string>
+  <string name="command_add_braille_gesture">Afegeix un gest braille</string>
+  <string name="command_remove_braille_gesture">Suprimeix el gest braille</string>
+  <string name="command_no_handwriting_gestures">Cap gest del teclat d\'escriptura a mà</string>
+  <string name="command_add_handwriting_gesture">Afegeix un gest del teclat d\'escriptura a mà</string>
+  <string name="command_remove_handwriting_gesture">Suprimeix el gest del teclat d\'escriptura a mà</string>
+  <string name="braille_gesture_record_prompt">Fes el gest braille</string>
+  <string name="braille_mode_typing">Escriptura</string>
+  <string name="handwriting_action_command">Ordre de SandFly</string>
+  <string name="shortcut_braille_notes">Obre les notes braille</string>
+  <string name="title_pref_braille_notes">Notes braille</string>
+  <string name="shortcut_character_count_of_focused_item">Recompte de caràcters de l\'element enfocat</string>
+  <plurals name="character_count_selected">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> seleccionat</item>
+        <item quantity="many"><xliff:g id="count" example="5">%d</xliff:g> seleccionats</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> seleccionats</item>
+    </plurals>
+  <string name="value_typing_long_press_off">Desactivat</string>
+  <string name="title_pref_mirror_gestures_rtl">Inverteix els gestos en idiomes de dreta a esquerra</string>
+  <string name="title_pref_volume_keys_text_navigation">Les tecles de volum es mouen pel text</string>
+  <string name="summary_pref_volume_keys_text_navigation">Mentre el control de lectura és Caràcters, Paraules, Línies, Frases o Paràgrafs, la tecla d\'apujar el volum va a l\'anterior i la d\'abaixar-lo, al següent</string>
+  <string name="title_pref_volume_change_speech_locked">Enuncia els canvis de volum amb la pantalla bloquejada</string>
+  <string name="title_pref_keyboard_typing_sounds">Sons d\'escriptura</string>
+  <string name="title_pref_speak_password_keys">Enuncia les tecles de contrasenya sense auriculars</string>
+  <string name="shortcut_typing_method_menu">Menú de mètodes d\'escriptura</string>
+  <string name="gigaam_custom_model_choose">Tria un fitxer de model GigaAM v3 o v4 en format GGUF</string>
+  <string name="gigaam_custom_model_not_gigaam">No és un fitxer de model GigaAM v3 o v4 en format GGUF</string>
+  <string name="shortcut_nvda_remote_gesture_keys">Activa o desactiva les tecles de gest de NVDA Remote</string>
+  <string name="nvda_remote_gesture_keys_on">Tecles de gest activades</string>
+  <string name="nvda_remote_gesture_keys_off">Tecles de gest desactivades</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Primer assigna un gest a Activa o desactiva les tecles de gest de NVDA Remote</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Utilitza les tecles de gest</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Tecles de gest</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">Restableix les tecles de gest</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">Vols restablir les tecles predeterminades de les tecles de gest?</string>
+  <string name="nvda_remote_gesture_key_modifiers">Tecles modificadores</string>
+  <string name="nvda_remote_key_applications">Aplicacions</string>
+  <string name="title_pref_nvda_remote_profiles">Perfils de connexió</string>
+  <string name="title_pref_add_nvda_remote_profile">Afegeix un perfil de connexió</string>
+  <string name="nvda_remote_profile_new_name">Perfil de connexió <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">Ja hi ha un perfil de connexió anomenat <xliff:g id="name" example="Oficina">%1$s</xliff:g></string>
+  <string name="shortcut_nvda_remote_connect_link">Connecta amb un enllaç de NVDA Remote</string>
+  <string name="nvda_remote_no_link">No hi ha cap enllaç de NVDA Remote a l\'element enfocat ni al porta-retalls</string>
+  <string name="nvda_remote_allow_control">Vols permetre que <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> controli aquest telèfon?</string>
+  <string name="title_app_widgets">Widgets d\'aplicacions</string>
+  <string name="app_widgets_add">Afegeix un widget</string>
+  <string name="shortcut_read_app_widget">Llegeix el widget: <xliff:g id="name" example="Temps: Previsió">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">Widget no disponible</string>
+  <string name="app_widget_no_text">El widget no té text</string>
+  <string name="app_widget_show_text">Mostra el text</string>
+  <string name="app_widget_configure">Configuració del widget</string>
+  <string name="app_widget_rename">Canvia el nom</string>
+  <string name="app_widget_remove">Suprimeix</string>
+  <string name="app_widget_remove_title">Vols suprimir <xliff:g id="name" example="Temps: Previsió">%1$s</xliff:g>?</string>
+  <string name="app_widget_not_added">No s\'ha afegit el widget</string>
+  <string name="app_widgets_full">S\'ha arribat al límit de widgets</string>
+  <string name="app_widgets_none_installed">Cap aplicació amb widgets</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Temps">%1$s</xliff:g>: <xliff:g id="value" example="Previsió">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Widgets a la lectura de l\'estat</string>
 </resources>

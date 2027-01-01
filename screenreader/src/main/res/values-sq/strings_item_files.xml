@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> gjest</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> gjeste</item>
     </plurals>
+    <string name="item_file_not_utf8">Ky skedar nuk është tekst UTF-8 dhe nuk u importua</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> hyrje fjalori në skedar është për një tekst që ka tashmë një hyrje me zëvendësim tjetër.</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> hyrje fjalori në skedar janë për tekste që kanë tashmë një hyrje me zëvendësim tjetër.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Zëvendëso</string>
+    <string name="item_file_keep_entries">Mbaji ekzistueset</string>
 </resources>

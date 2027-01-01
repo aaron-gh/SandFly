@@ -276,4 +276,15 @@
     <string name="title_pref_ignored_edge_right">ຂອບຂວາ</string>
     <string name="value_ignored_edge_off">ປິດ</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> ຊມ</string>
+  <string name="title_pref_braille_expand_abbreviations">ຂະຫຍາຍຄຳຫຍໍ້</string>
+  <string name="title_pref_braille_abbreviations">ຄຳຫຍໍ້</string>
+  <string name="title_pref_dot_hold_delay">ການໜ່ວງເວລາການກົດຈຸດຄ້າງໄວ້</string>
+  <string name="value_dot_hold_delay_system">ຄ່າເລີ່ມຕົ້ນຂອງລະບົບ (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe">ປັດ<xliff:g id="direction" example="ຂວາ">%1$s</xliff:g>ຈາກ<xliff:g id="dot" example="ຈຸດ 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">ຄຳສັ່ງ SandFly</string>
+  <string name="braille_gesture_add_command">ເພີ່ມຄຳສັ່ງ</string>
+  <string name="braille_gesture_change_command">ປ່ຽນຄຳສັ່ງ</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">ປັດຈາກຈຸດ</string>
+  <string name="custom_gesture_conflict_replace">ທ່າທາງນີ້ໃຊ້ສຳລັບ \"<xliff:g id="action" example="ເພີ່ມຍະຫວ່າງ">%1$s</xliff:g>\" ແລ້ວ. ປ່ຽນແທນບໍ?</string>
 </resources>

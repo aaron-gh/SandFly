@@ -1371,7 +1371,7 @@
     <string name="battery_optimization_notification_title">Батареяны оптималдаштыруу SandFly\'ды токтотушу мүмкүн</string>
     <string name="battery_optimization_notification_text">Бул телефондо экран өчкөндөн кийин батареяны үнөмдөгүч SandFly’ды токтотуп коюшу мүмкүн, анда ал кайра иштетилмейинче эч нерсе айтпайт. Батареяны оптималдаштырууну ачуу үчүн таптап, «Бардык колдонмолор» дегенди тандап, SandFly’ды таап, «Оптималдаштырбоо» дегенди тандаңыз.</string>
     <string name="title_pref_mute_speech_while_recording">Жазып жатканда тынч</string>
-    <string name="summary_pref_mute_speech_while_recording">Колдонмо кулакчынсыз жаздырып жатканда, SandFly жаңсоолоруңузга, баскычтарга жана терүүңүзгө жооп катары гана сүйлөйт, ал эми билдирмелер сыяктуу нерселер жаздырылбашы үчүн аларды айтпайт.</string>
+    <string name="summary_pref_mute_speech_while_recording">Колдонмо кулакчын туташпай туруп жаздырып жатканда, SandFly жаңсоолоруңузга, баскычтарга жана терүүңүзгө жооп катары гана сүйлөйт жана үн ойнотот, ал эми билдирмелер сыяктуу нерселер жаздырылбашы үчүн аларды айтпайт.</string>
     <string name="title_pref_switch_languages">Тилди автоматтык түрдө которуу</string>
     <string name="title_pref_switch_dialects">Диалекти автоматтык түрдө которуу</string>
     <string name="category_collapsed">Жыйыштырылган бөлүм</string>
@@ -4411,4 +4411,120 @@
         <item>Сол кол: Q W E A S D</item>
         <item>Оң кол: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">Фокустагы элементтин скриншотун сактоо</string>
+  <string name="screenshot_saved">Скриншот сакталды</string>
+  <string name="screenshot_secure_window">Бул колдонмо скриншотторго тыюу салат</string>
+  <string name="speech_equalizer_imported">Үн эффекттери импорттолду</string>
+  <string name="speech_equalizer_file_not_read">Бул файл SandFly үн эффекттеринин файлы эмес же окулган жок</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Арабча диакритиканы жана тамга формаларын эске албоо</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ жана ٱ — ا менен дал келет; ى — ي менен дал келет</string>
+  <plurals name="speech_dictionary_delete_entries">
+    <item quantity="one"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g> үчүн <xliff:g id="count" example="1">%1$d</xliff:g> жазуу өчүрүлсүнбү?</item>
+    <item quantity="other"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g> үчүн бардык <xliff:g id="count" example="12">%1$d</xliff:g> жазуу өчүрүлсүнбү?</item>
+</plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="Колдонмо">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">Кубаттоо башталганын же токтогонун билдирүү</string>
+  <string name="title_pref_announce_drag_and_drop">Сүйрөп таштоону билдирүү</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">Диалог жана калкып чыкма терезе үндөрү Терезе алмашуусунун ордуна</string>
+  <string name="title_pref_dialpad_digits_only">Терүү панелинин баскычтарында цифраны гана айтуу</string>
+  <string name="value_sound_or_speech_sound_and_speech">Үн ойнотуу жана айтуу</string>
+  <string name="title_pref_audio_ducking_level">Колдонмолордун үнүн басаңдатуу деңгээли</string>
+  <string name="value_audio_ducking_level_media_volume">Медианын үнү <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">SandFly өчүк же тындырылганда жарыкты жогорулатуу</string>
+  <string name="title_pref_typing_methods_listed">Которула турган терүү ыкмалары</string>
+  <string name="typing_methods_listed_none">Которула турган терүү ыкмалары жок</string>
+  <string name="typing_methods_listed_one">Которула турган бир гана терүү ыкмасы бар</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Баскычты тандоо үчүн аны коё бербей басып, андан кийин манжаңызды көтөрүңүз">%1$s</xliff:g>, колдонулууда</string>
+  <string name="app_shortcuts_none">Ыкчам баскычтар жок</string>
+  <string name="shizuku_service_not_started">Shizuku SandFly кызматын баштай алган жок</string>
+  <string name="shortcut_braille_command_line">Буйрукту брайль менен терүү</string>
+  <string name="shortcut_keyboard_command_line">Буйрукту баскычтопто терүү</string>
+  <string name="typed_command_prompt">Буйрук териңиз</string>
+  <string name="typed_command_closed">Буйрук киргизүү жабылды</string>
+  <string name="typed_command_no_history">Терилген буйруктар жок</string>
+  <string name="shortcut_title_keyboard_keys">Баскычтоп баскычтары</string>
+  <string name="shortcut_press_key_tab">Tab басуу</string>
+  <string name="shortcut_press_key_shift_tab">Shift+Tab басуу</string>
+  <string name="shortcut_press_key_escape">Escape басуу</string>
+  <string name="shortcut_press_key_enter">Enter басуу</string>
+  <string name="shortcut_press_key_up">Өйдө жебесин басуу</string>
+  <string name="shortcut_press_key_down">Ылдый жебесин басуу</string>
+  <string name="shortcut_press_key_left">Сол жебесин басуу</string>
+  <string name="shortcut_press_key_right">Оң жебесин басуу</string>
+  <string name="shortcut_press_key_home">Home басуу</string>
+  <string name="shortcut_press_key_end">End басуу</string>
+  <string name="shortcut_press_key_page_up">Page Up басуу</string>
+  <string name="shortcut_press_key_page_down">Page Down басуу</string>
+  <string name="shortcut_press_key_function">F%1$d басуу</string>
+  <string name="shortcut_press_key_forward_delete">Forward Delete басуу</string>
+  <string name="shortcut_key_modifier_control">Кийинки баскыч үчүн Control</string>
+  <string name="shortcut_key_modifier_alt">Кийинки баскыч үчүн Alt</string>
+  <string name="shortcut_key_modifier_shift">Кийинки баскыч үчүн Shift</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> өчүк</string>
+  <string name="keyboard_keys_need_shizuku">Текст талааларынан тышкары баскычтоп баскычтары үчүн Shizuku керек</string>
+  <string name="shortcut_toggle_braille_speech">Кепти брайль дисплейинде көрсөтүүнү күйгүзүү же өчүрүү</string>
+  <string name="braille_display_shows_speech">Брайль дисплейи кепти көрсөтөт</string>
+  <string name="braille_display_shows_focus">Брайль дисплейи фокустагы элементти көрсөтөт</string>
+  <string name="command_braille_gestures">Брайль жаңсоолору</string>
+  <string name="command_no_braille_gestures">Брайль жаңсоолору жок</string>
+  <string name="command_add_braille_gesture">Брайль жаңсоосун кошуу</string>
+  <string name="command_remove_braille_gesture">Брайль жаңсоосун алып салуу</string>
+  <string name="command_no_handwriting_gestures">Колжазма клавиатурасынын жаңсоолору жок</string>
+  <string name="command_add_handwriting_gesture">Колжазма клавиатурасынын жаңсоосун кошуу</string>
+  <string name="command_remove_handwriting_gesture">Колжазма клавиатурасынын жаңсоосун алып салуу</string>
+  <string name="braille_gesture_record_prompt">Брайль жаңсоосун аткарыңыз</string>
+  <string name="braille_mode_typing">Терүү</string>
+  <string name="handwriting_action_command">SandFly буйругу</string>
+  <string name="shortcut_braille_notes">Брайль жазмаларын ачуу</string>
+  <string name="title_pref_braille_notes">Брайль жазмалары</string>
+  <string name="shortcut_character_count_of_focused_item">Фокустагы элементтин белгилеринин саны</string>
+  <plurals name="character_count_selected">
+    <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> тандалды</item>
+    <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> тандалды</item>
+</plurals>
+  <string name="value_typing_long_press_off">Өчүк</string>
+  <string name="title_pref_mirror_gestures_rtl">Оңдон солго жазылган тилдерде жаңсоолорду күзгүлөө</string>
+  <string name="title_pref_volume_keys_text_navigation">Үн баскычтары текст боюнча жылдырат</string>
+  <string name="summary_pref_volume_keys_text_navigation">Окууну башкаруу элементи Символдор, Сөздөр, Саптар, Сүйлөмдөр же Абзацтар болгондо, үндү катуулатуу мурункусуна, ал эми үндү басаңдатуу кийинкисине жылдырат</string>
+  <string name="title_pref_volume_change_speech_locked">Экран кулпуланып турганда үндүн өзгөрүшүн айтуу</string>
+  <string name="title_pref_keyboard_typing_sounds">Терүү үндөрү</string>
+  <string name="title_pref_speak_password_keys">Кулакчынсыз сырсөз баскычтарын айтуу</string>
+  <string name="shortcut_typing_method_menu">Терүү ыкмасынын менюсу</string>
+  <string name="gigaam_custom_model_choose">GGUF форматындагы GigaAM v3 же v4 модель файлын тандаңыз</string>
+  <string name="gigaam_custom_model_not_gigaam">GGUF форматындагы GigaAM v3 же v4 модель файлы эмес</string>
+  <string name="shortcut_nvda_remote_gesture_keys">NVDA Remote жаңсоо баскычтарын күйгүзүү же өчүрүү</string>
+  <string name="nvda_remote_gesture_keys_on">Жаңсоо баскычтары күйүк</string>
+  <string name="nvda_remote_gesture_keys_off">Жаңсоо баскычтары өчүк</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Адегенде «NVDA Remote жаңсоо баскычтарын күйгүзүү же өчүрүү» буйругуна жаңсоо дайындаңыз</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Жаңсоо баскычтарын колдонуу</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Жаңсоо баскычтары</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">Жаңсоо баскычтарын баштапкы абалга келтирүү</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">Жаңсоо баскычтары демейки баскычтарга кайтарылсынбы?</string>
+  <string name="nvda_remote_gesture_key_modifiers">Модификатор баскычтары</string>
+  <string name="nvda_remote_key_applications">Applications</string>
+  <string name="title_pref_nvda_remote_profiles">Туташуу профилдери</string>
+  <string name="title_pref_add_nvda_remote_profile">Туташуу профилин кошуу</string>
+  <string name="nvda_remote_profile_new_name">Туташуу профили <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken"><xliff:g id="name" example="Кеңсе">%1$s</xliff:g> деген туташуу профили бар</string>
+  <string name="shortcut_nvda_remote_connect_link">NVDA Remote шилтемеси менен туташуу</string>
+  <string name="nvda_remote_no_link">Фокустагы элементте же алмашуу буферинде NVDA Remote шилтемеси жок</string>
+  <string name="nvda_remote_allow_control"><xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> бул телефонду башкарсынбы?</string>
+  <string name="title_app_widgets">Колдонмо виджеттери</string>
+  <string name="app_widgets_add">Виджет кошуу</string>
+  <string name="shortcut_read_app_widget">Виджетти окуу: <xliff:g id="name" example="Аба ырайы: Божомол">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">Виджет жеткиликсиз</string>
+  <string name="app_widget_no_text">Виджетте текст жок</string>
+  <string name="app_widget_show_text">Текстти көрсөтүү</string>
+  <string name="app_widget_configure">Виджеттин параметрлери</string>
+  <string name="app_widget_rename">Атын өзгөртүү</string>
+  <string name="app_widget_remove">Алып салуу</string>
+  <string name="app_widget_remove_title"><xliff:g id="name" example="Аба ырайы: Божомол">%1$s</xliff:g> алынып салынсынбы?</string>
+  <string name="app_widget_not_added">Виджет кошулган жок</string>
+  <string name="app_widgets_full">Виджеттердин чегине жетти</string>
+  <string name="app_widgets_none_installed">Виджеттери бар колдонмолор жок</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Аба ырайы">%1$s</xliff:g>: <xliff:g id="value" example="Божомол">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Абалды окуудагы виджеттер</string>
 </resources>

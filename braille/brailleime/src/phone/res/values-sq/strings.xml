@@ -277,4 +277,15 @@
     <string name="title_pref_ignored_edge_right">Buza e djathtë</string>
     <string name="value_ignored_edge_off">Joaktiv</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
+  <string name="title_pref_braille_expand_abbreviations">Zgjero shkurtesat</string>
+  <string name="title_pref_braille_abbreviations">Shkurtesat</string>
+  <string name="title_pref_dot_hold_delay">Vonesa e mbajtjes së pikave</string>
+  <string name="value_dot_hold_delay_system">Parazgjedhja e sistemit (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe">Rrëshqit shpejt <xliff:g id="direction" example="djathtas">%1$s</xliff:g> nga <xliff:g id="dot" example="pika 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">Komandat e SandFly</string>
+  <string name="braille_gesture_add_command">Shto komandë</string>
+  <string name="braille_gesture_change_command">Ndrysho komandën</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">Rrëshqitje nga një pikë</string>
+  <string name="custom_gesture_conflict_replace">Ky gjest po përdoret për \"<xliff:g id="action" example="Shto hapësirë">%1$s</xliff:g>\". Të zëvendësohet?</string>
 </resources>

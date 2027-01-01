@@ -44,7 +44,7 @@
 
     <!-- Text-to-speech settings. -->
     <string name="title_pref_mute_speech_while_recording">Ztišit při nahrávání</string>
-    <string name="summary_pref_mute_speech_while_recording">Když aplikace nahrává bez připojených sluchátek, SandFly mluví jen v reakci na vaše gesta, klávesy a psaní a zůstává zticha u věcí, jako jsou oznámení, aby se nezaznamenala do nahrávky.</string>
+    <string name="summary_pref_mute_speech_while_recording">Když aplikace nahrává bez připojených sluchátek, SandFly mluví a přehrává zvuky jen v reakci na vaše gesta, klávesy a psaní a zůstává zticha u věcí, jako jsou oznámení, aby se nezaznamenaly do nahrávky.</string>
 
     <!-- Phonetic letter settings. -->
     <string name="title_pref_phonetic_letters_mode">Číst písmena foneticky</string>

@@ -67,4 +67,23 @@
     <string name="summary_pref_gemini_model_no_fallback">Automático: Gemini Flash</string>
     <string name="title_pref_gemini_fallback_model">Modelo reserva do Gemini</string>
     <string name="summary_pref_gemini_fallback_model_automatic">Automático: Gemini Flash-Lite</string>
+    <string name="gemini_api_key_hint_numbered">Chave de API <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> chave definida</item>
+        <item quantity="many"><xliff:g id="count" example="3">%1$d</xliff:g> chaves definidas</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> chaves definidas</item>
+    </plurals>
+    <string name="gemini_api_key_paste">Colar chaves</string>
+    <string name="gemini_api_key_paste_empty">A área de transferência está vazia</string>
+    <string name="gemini_api_key_paste_none_new">Nenhuma chave nova na área de transferência</string>
+    <plurals name="gemini_api_key_pasted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> chave colada</item>
+        <item quantity="many"><xliff:g id="count" example="3">%1$d</xliff:g> chaves coladas</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> chaves coladas</item>
+    </plurals>
+    <plurals name="gemini_api_key_pasted_skipped">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> chave colada; as outras foram ignoradas</item>
+        <item quantity="many"><xliff:g id="count" example="50">%1$d</xliff:g> chaves coladas; as outras foram ignoradas</item>
+        <item quantity="other"><xliff:g id="count" example="50">%1$d</xliff:g> chaves coladas; as outras foram ignoradas</item>
+    </plurals>
 </resources>

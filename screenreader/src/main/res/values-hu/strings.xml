@@ -1371,7 +1371,7 @@
     <string name="battery_optimization_notification_title">Az akkumulátor-optimalizálás leállíthatja a SandFly-t</string>
     <string name="battery_optimization_notification_text">Ezen a telefonon az akkumulátorkímélő leállíthatja a SandFly-t a képernyő kikapcsolása után, és az újraindításig nincs beszéd. Koppintson az akkumulátor-optimalizálás megnyitásához, válassza az Összes alkalmazás lehetőséget, keresse meg a SandFly-t, és válassza a Nincs optimalizálás lehetőséget.</string>
     <string name="title_pref_mute_speech_while_recording">Csend felvétel közben</string>
-    <string name="summary_pref_mute_speech_while_recording">Amíg egy alkalmazás csatlakoztatott fejhallgató nélkül rögzít, a SandFly csak az Ön kézmozdulataira, billentyűire és gépelésére ad ki beszédet, az értesítéseket és hasonlókat pedig nem mondja ki, hogy ne kerüljenek a felvételre.</string>
+    <string name="summary_pref_mute_speech_while_recording">Amíg egy alkalmazás csatlakoztatott fejhallgató nélkül rögzít, a SandFly csak az Ön kézmozdulataira, billentyűire és gépelésére ad ki beszédet és hangokat, az értesítéseket és hasonlókat pedig nem mondja ki, hogy ne kerüljenek a felvételre.</string>
     <string name="title_pref_switch_languages">Nyelv automatikus váltása</string>
     <string name="title_pref_switch_dialects">Nyelvjárás automatikus váltása</string>
     <string name="category_collapsed">Összecsukva</string>
@@ -4411,4 +4411,120 @@
         <item>Bal kéz: Q W E A S D</item>
         <item>Jobb kéz: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">Képernyőkép mentése a fókuszban lévő elemről</string>
+  <string name="screenshot_saved">Képernyőkép mentve</string>
+  <string name="screenshot_secure_window">Ez az alkalmazás letiltja a képernyőképeket</string>
+  <string name="speech_equalizer_imported">Hangeffektusok importálva</string>
+  <string name="speech_equalizer_file_not_read">Ez a fájl nem SandFly-hangeffektusfájl, vagy nem olvasható</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Arab mellékjelek és betűformák figyelmen kívül hagyása</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">Az أ, إ, آ és ٱ egyezik az ا betűvel; az ى egyezik az ي betűvel</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="one"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g>: törli a(z) <xliff:g id="count" example="1">%1$d</xliff:g> bejegyzést?</item>
+        <item quantity="other"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g>: törli mind a(z) <xliff:g id="count" example="12">%1$d</xliff:g> bejegyzést?</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="Alkalmazás">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">Töltés kezdetének és végének bejelentése</string>
+  <string name="title_pref_announce_drag_and_drop">Húzás és elengedés bejelentése</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">A párbeszédablak- és előugróablak-hangok helyettesítik az Ablakváltás hangot</string>
+  <string name="title_pref_dialpad_digits_only">Csak a számjegy kimondása a tárcsázó billentyűin</string>
+  <string name="value_sound_or_speech_sound_and_speech">Hang lejátszása és kimondás</string>
+  <string name="title_pref_audio_ducking_level">Automatikus halkítás mértéke</string>
+  <string name="value_audio_ducking_level_media_volume">Média hangereje: <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">Fényerő növelése, amíg a SandFly ki van kapcsolva vagy szünetel</string>
+  <string name="title_pref_typing_methods_listed">Váltható gépelési módszerek</string>
+  <string name="typing_methods_listed_none">Nincsenek váltható gépelési módszerek</string>
+  <string name="typing_methods_listed_one">Csak egy váltható gépelési módszer van</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>, használatban</string>
+  <string name="app_shortcuts_none">Nincsenek parancsikonok</string>
+  <string name="shizuku_service_not_started">A Shizuku nem tudta elindítani a SandFly szolgáltatását</string>
+  <string name="shortcut_braille_command_line">Parancs beírása Braille-írással</string>
+  <string name="shortcut_keyboard_command_line">Parancs beírása a billentyűzeten</string>
+  <string name="typed_command_prompt">Írjon be egy parancsot</string>
+  <string name="typed_command_closed">Parancsbevitel bezárva</string>
+  <string name="typed_command_no_history">Nincsenek beírt parancsok</string>
+  <string name="shortcut_title_keyboard_keys">Billentyűzet billentyűi</string>
+  <string name="shortcut_press_key_tab">Tab lenyomása</string>
+  <string name="shortcut_press_key_shift_tab">Shift+Tab lenyomása</string>
+  <string name="shortcut_press_key_escape">Escape lenyomása</string>
+  <string name="shortcut_press_key_enter">Enter lenyomása</string>
+  <string name="shortcut_press_key_up">Felfelé nyíl lenyomása</string>
+  <string name="shortcut_press_key_down">Lefelé nyíl lenyomása</string>
+  <string name="shortcut_press_key_left">Balra nyíl lenyomása</string>
+  <string name="shortcut_press_key_right">Jobbra nyíl lenyomása</string>
+  <string name="shortcut_press_key_home">Home lenyomása</string>
+  <string name="shortcut_press_key_end">End lenyomása</string>
+  <string name="shortcut_press_key_page_up">Page Up lenyomása</string>
+  <string name="shortcut_press_key_page_down">Page Down lenyomása</string>
+  <string name="shortcut_press_key_function">F%1$d lenyomása</string>
+  <string name="shortcut_press_key_forward_delete">Forward Delete lenyomása</string>
+  <string name="shortcut_key_modifier_control">Control a következő billentyűhöz</string>
+  <string name="shortcut_key_modifier_alt">Alt a következő billentyűhöz</string>
+  <string name="shortcut_key_modifier_shift">Shift a következő billentyűhöz</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> kikapcsolva</string>
+  <string name="keyboard_keys_need_shizuku">A billentyűzet billentyűihez szövegmezőkön kívül Shizuku szükséges</string>
+  <string name="shortcut_toggle_braille_speech">Beszéd megjelenítése a Braille-kijelzőn be vagy ki</string>
+  <string name="braille_display_shows_speech">A Braille-kijelző a beszédet mutatja</string>
+  <string name="braille_display_shows_focus">A Braille-kijelző a fókuszban lévő elemet mutatja</string>
+  <string name="command_braille_gestures">Braille-kézmozdulatok</string>
+  <string name="command_no_braille_gestures">Nincsenek Braille-kézmozdulatok</string>
+  <string name="command_add_braille_gesture">Braille-kézmozdulat hozzáadása</string>
+  <string name="command_remove_braille_gesture">Braille-kézmozdulat eltávolítása</string>
+  <string name="command_no_handwriting_gestures">Nincsenek kézírásos billentyűzet-kézmozdulatok</string>
+  <string name="command_add_handwriting_gesture">Kézírásos billentyűzet-kézmozdulat hozzáadása</string>
+  <string name="command_remove_handwriting_gesture">Kézírásos billentyűzet-kézmozdulat eltávolítása</string>
+  <string name="braille_gesture_record_prompt">Hajtsa végre a Braille-kézmozdulatot</string>
+  <string name="braille_mode_typing">Gépelés</string>
+  <string name="handwriting_action_command">SandFly-parancs</string>
+  <string name="shortcut_braille_notes">Braille-jegyzetek megnyitása</string>
+  <string name="title_pref_braille_notes">Braille-jegyzetek</string>
+  <string name="shortcut_character_count_of_focused_item">A fókuszban lévő elem karakterszáma</string>
+  <plurals name="character_count_selected">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> kijelölve</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> kijelölve</item>
+    </plurals>
+  <string name="value_typing_long_press_off">Ki</string>
+  <string name="title_pref_mirror_gestures_rtl">Kézmozdulatok tükrözése jobbról balra írt nyelveknél</string>
+  <string name="title_pref_volume_keys_text_navigation">A hangerőgombok a szövegben mozognak</string>
+  <string name="summary_pref_volume_keys_text_navigation">Ha a felolvasásvezérlő Karakterek, Szavak, Sorok, Mondatok vagy Bekezdések, a hangerő fel gomb az előzőre, a hangerő le gomb a következőre lép</string>
+  <string name="title_pref_volume_change_speech_locked">Hangerő-változások kimondása zárolt képernyőn</string>
+  <string name="title_pref_keyboard_typing_sounds">Gépelési hangok</string>
+  <string name="title_pref_speak_password_keys">Jelszóbillentyűk kimondása fejhallgató nélkül</string>
+  <string name="shortcut_typing_method_menu">Gépelési módszerek menü</string>
+  <string name="gigaam_custom_model_choose">Válasszon egy GGUF formátumú GigaAM v3 vagy v4 modellfájlt</string>
+  <string name="gigaam_custom_model_not_gigaam">Nem GGUF formátumú GigaAM v3 vagy v4 modellfájl</string>
+  <string name="shortcut_nvda_remote_gesture_keys">NVDA Remote kézmozdulat-billentyűk be- vagy kikapcsolása</string>
+  <string name="nvda_remote_gesture_keys_on">Kézmozdulat-billentyűk bekapcsolva</string>
+  <string name="nvda_remote_gesture_keys_off">Kézmozdulat-billentyűk kikapcsolva</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Először rendeljen kézmozdulatot az „NVDA Remote kézmozdulat-billentyűk be- vagy kikapcsolása” parancshoz</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Kézmozdulat-billentyűk használata</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Kézmozdulat-billentyűk</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">Kézmozdulat-billentyűk visszaállítása</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">Visszaállítja a kézmozdulat-billentyűket az alapértelmezett billentyűkre?</string>
+  <string name="nvda_remote_gesture_key_modifiers">Módosítóbillentyűk</string>
+  <string name="nvda_remote_key_applications">Applications</string>
+  <string name="title_pref_nvda_remote_profiles">Kapcsolati profilok</string>
+  <string name="title_pref_add_nvda_remote_profile">Kapcsolati profil hozzáadása</string>
+  <string name="nvda_remote_profile_new_name"><xliff:g id="number" example="2">%1$d</xliff:g>. kapcsolati profil</string>
+  <string name="nvda_remote_profile_name_taken">Már van <xliff:g id="name" example="Office">%1$s</xliff:g> nevű kapcsolati profil</string>
+  <string name="shortcut_nvda_remote_connect_link">Csatlakozás NVDA Remote-hivatkozással</string>
+  <string name="nvda_remote_no_link">Nincs NVDA Remote-hivatkozás a fókuszban lévő elemben vagy a vágólapon</string>
+  <string name="nvda_remote_allow_control">Engedélyezi, hogy a(z) <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> vezérelje ezt a telefont?</string>
+  <string name="title_app_widgets">Alkalmazásmodulok</string>
+  <string name="app_widgets_add">Modul hozzáadása</string>
+  <string name="shortcut_read_app_widget">Modul felolvasása: <xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">A modul nem érhető el</string>
+  <string name="app_widget_no_text">Nincs szöveg a modulban</string>
+  <string name="app_widget_show_text">Szöveg megjelenítése</string>
+  <string name="app_widget_configure">Modulbeállítások</string>
+  <string name="app_widget_rename">Átnevezés</string>
+  <string name="app_widget_remove">Eltávolítás</string>
+  <string name="app_widget_remove_title">Eltávolítja ezt: <xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g>?</string>
+  <string name="app_widget_not_added">A modul nincs hozzáadva</string>
+  <string name="app_widgets_full">Elérte a modulok maximális számát</string>
+  <string name="app_widgets_none_installed">Nincsenek modulokkal rendelkező alkalmazások</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Weather">%1$s</xliff:g>: <xliff:g id="value" example="Forecast">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Modulok az állapot felolvasásában</string>
 </resources>

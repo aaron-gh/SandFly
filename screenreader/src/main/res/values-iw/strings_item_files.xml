@@ -77,4 +77,12 @@
         <item quantity="two"><xliff:g id="count" example="2">%d</xliff:g> תנועות</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> תנועות</item>
     </plurals>
+    <string name="item_file_not_utf8">הקובץ הזה אינו טקסט UTF-8 ולא יובא</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one">רשומת מילון אחת בקובץ היא לטקסט שכבר יש לו רשומה עם החלפה אחרת.</item>
+        <item quantity="two">שתי רשומות מילון בקובץ הן לטקסטים שכבר יש להם רשומה עם החלפה אחרת.</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> רשומות מילון בקובץ הן לטקסטים שכבר יש להם רשומה עם החלפה אחרת.</item>
+    </plurals>
+    <string name="item_file_replace_entries">החלפה</string>
+    <string name="item_file_keep_entries">שמירת הקיימות</string>
 </resources>

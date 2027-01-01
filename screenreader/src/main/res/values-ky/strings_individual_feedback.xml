@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Кулпудан чыгаруу</string>
     <string name="individual_vibration_braille_space_or_cursor">Брайль баскычтобу: боштук же курсорду жылдыруу</string>
     <string name="individual_vibration_braille_delete">Брайль баскычтобу: символду өчүрүү</string>
+  <string name="individual_sound_password_field">Сырсөз талаасы</string>
+  <string name="individual_sound_required_field">Милдеттүү талаа</string>
+  <string name="individual_sound_progress_changed">Аткаруу өзгөрдү</string>
+  <string name="individual_sound_drag_started">Сүйрөө башталды</string>
+  <string name="individual_sound_drag_dropped">Сүйрөлгөн элемент ташталды</string>
+  <string name="individual_sound_drag_cancelled">Сүйрөө жокко чыгарылды</string>
+  <string name="individual_sound_notification_removed">Билдирме жабылды</string>
+  <string name="individual_sound_notifications_cleared">Бардык билдирмелер тазаланды</string>
+  <string name="individual_sound_charging_started">Кубаттоо башталды</string>
+  <string name="individual_sound_charging_stopped">Кубаттоо токтоду</string>
+  <string name="individual_sound_battery_low">Батарея аз</string>
+  <string name="individual_sound_quick_tasks_ended">Ыкчам тапшырмалар аяктады</string>
 </resources>

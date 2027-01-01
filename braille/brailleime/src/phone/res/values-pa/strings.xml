@@ -277,4 +277,15 @@
     <string name="title_pref_ignored_edge_right">ਸੱਜਾ ਕਿਨਾਰਾ</string>
     <string name="value_ignored_edge_off">ਬੰਦ</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> ਸੈ.ਮੀ</string>
+  <string name="title_pref_braille_expand_abbreviations">ਸੰਖੇਪ ਸ਼ਬਦਾਂ ਦਾ ਵਿਸਤਾਰ ਕਰੋ</string>
+  <string name="title_pref_braille_abbreviations">ਸੰਖੇਪ ਸ਼ਬਦ</string>
+  <string name="title_pref_dot_hold_delay">ਬਿੰਦੂ ਦਬਾਈ ਰੱਖਣ ਦੀ ਦੇਰੀ</string>
+  <string name="value_dot_hold_delay_system">ਸਿਸਟਮ ਪੂਰਵ-ਨਿਰਧਾਰਤ (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe"><xliff:g id="dot" example="dot 4">%2$s</xliff:g> ਤੋਂ <xliff:g id="direction" example="right">%1$s</xliff:g> ਵੱਲ ਸਵਾਈਪ ਕਰੋ</string>
+  <string name="braille_keyboard_sandfly_commands">SandFly ਕਮਾਂਡਾਂ</string>
+  <string name="braille_gesture_add_command">ਕਮਾਂਡ ਸ਼ਾਮਲ ਕਰੋ</string>
+  <string name="braille_gesture_change_command">ਕਮਾਂਡ ਬਦਲੋ</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">ਕਿਸੇ ਬਿੰਦੂ ਤੋਂ ਸਵਾਈਪ ਕਰੋ</string>
+  <string name="custom_gesture_conflict_replace">ਇਹ ਇਸ਼ਾਰਾ \"<xliff:g id="action" example="Add space">%1$s</xliff:g>\" ਲਈ ਵਰਤਿਆ ਜਾ ਰਿਹਾ ਹੈ। ਕੀ ਇਸਨੂੰ ਬਦਲਣਾ ਹੈ?</string>
 </resources>

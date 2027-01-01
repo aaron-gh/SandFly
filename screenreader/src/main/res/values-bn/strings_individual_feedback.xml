@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">আনলক</string>
     <string name="individual_vibration_braille_space_or_cursor">ব্রেইল কীবোর্ড: স্পেস বা কার্সার সরানো</string>
     <string name="individual_vibration_braille_delete">ব্রেইল কীবোর্ড: অক্ষর মুছে ফেলা</string>
+  <string name="individual_sound_password_field">পাসওয়ার্ড ফিল্ড</string>
+  <string name="individual_sound_required_field">আবশ্যক ফিল্ড</string>
+  <string name="individual_sound_progress_changed">প্রগতি পরিবর্তিত হয়েছে</string>
+  <string name="individual_sound_drag_started">টেনে আনার প্রক্রিয়া শুরু হয়েছে</string>
+  <string name="individual_sound_drag_dropped">টেনে আনা আইটেম ড্রপ করা হয়েছে</string>
+  <string name="individual_sound_drag_cancelled">টেনে আনার প্রক্রিয়া বাতিল করা হয়েছে</string>
+  <string name="individual_sound_notification_removed">বিজ্ঞপ্তি সরানো হয়েছে</string>
+  <string name="individual_sound_notifications_cleared">সব বিজ্ঞপ্তি মুছে ফেলা হয়েছে</string>
+  <string name="individual_sound_charging_started">চার্জিং শুরু হয়েছে</string>
+  <string name="individual_sound_charging_stopped">চার্জিং বন্ধ হয়েছে</string>
+  <string name="individual_sound_battery_low">ব্যাটারি কম</string>
+  <string name="individual_sound_quick_tasks_ended">দ্রুত কাজ শেষ হয়েছে</string>
 </resources>

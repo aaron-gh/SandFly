@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Desbloquear</string>
     <string name="individual_vibration_braille_space_or_cursor">Teclado de braille: espaço ou mover o cursor</string>
     <string name="individual_vibration_braille_delete">Teclado de braille: eliminar um caráter</string>
+  <string name="individual_sound_password_field">Campo de palavra-passe</string>
+  <string name="individual_sound_required_field">Campo obrigatório</string>
+  <string name="individual_sound_progress_changed">Progresso alterado</string>
+  <string name="individual_sound_drag_started">Ação de arrastar iniciada</string>
+  <string name="individual_sound_drag_dropped">Item arrastado largado</string>
+  <string name="individual_sound_drag_cancelled">Ação de arrastar cancelada</string>
+  <string name="individual_sound_notification_removed">Notificação ignorada</string>
+  <string name="individual_sound_notifications_cleared">Todas as notificações limpas</string>
+  <string name="individual_sound_charging_started">Carregamento iniciado</string>
+  <string name="individual_sound_charging_stopped">Carregamento parado</string>
+  <string name="individual_sound_battery_low">Bateria fraca</string>
+  <string name="individual_sound_quick_tasks_ended">Tarefas rápidas terminadas</string>
 </resources>

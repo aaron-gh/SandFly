@@ -66,4 +66,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g>টা আঙুলিৰ স্পৰ্শৰে নিৰ্দেশ</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g>টা আঙুলিৰ স্পৰ্শৰে নিৰ্দেশ</item>
     </plurals>
+    <string name="item_file_not_utf8">এই ফাইলটো UTF-8 পাঠ নহয় আৰু আমদানি কৰা নহ’ল</string>
+    <plurals name="item_file_dictionary_conflicts"><item quantity="one">ফাইলটোৰ <xliff:g id="count" example="1">%d</xliff:g>টা অভিধান প্ৰৱিষ্টি এনে পাঠৰ বাবে, যাৰ ইতিমধ্যে আন এটা সলনিৰ সৈতে প্ৰৱিষ্টি আছে।</item><item quantity="other">ফাইলটোৰ <xliff:g id="count" example="3">%d</xliff:g>টা অভিধান প্ৰৱিষ্টি এনে পাঠৰ বাবে, যাৰ ইতিমধ্যে আন এটা সলনিৰ সৈতে প্ৰৱিষ্টি আছে।</item></plurals>
+    <string name="item_file_replace_entries">সলনি কৰক</string>
+    <string name="item_file_keep_entries">থকাবোৰ ৰাখক</string>
 </resources>

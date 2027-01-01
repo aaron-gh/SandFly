@@ -1357,7 +1357,7 @@
     <string name="battery_optimization_notification_title">Optimizacija baterije može zaustaviti SandFly</string>
     <string name="battery_optimization_notification_text">Na ovom telefonu ušteda baterije može zaustaviti SandFly nakon isključivanja ekrana, pa se ništa ne izgovara dok se ponovo ne pokrene. Dodirnite da otvorite optimizaciju baterije, odaberite Sve aplikacije, pronađite SandFly i odaberite Ne optimiziraj.</string>
     <string name="title_pref_mute_speech_while_recording">Bez govora tokom snimanja</string>
-    <string name="summary_pref_mute_speech_while_recording">Dok aplikacija snima bez povezanih slušalica, SandFly govori samo kao odgovor na vaše pokrete, tipke i pisanje, a ne izgovara npr. obavještenja, kako se ne bi snimila.</string>
+    <string name="summary_pref_mute_speech_while_recording">Dok aplikacija snima bez povezanih slušalica, SandFly govori i reproducira zvukove samo kao odgovor na vaše pokrete, tipke i pisanje, a za npr. obavještenja ostaje tih, kako se ona ne bi snimila.</string>
     <string name="title_pref_switch_languages">Automatski mijenjaj jezik</string>
     <string name="title_pref_switch_dialects">Automatski mijenjaj dijalekt</string>
     <string name="category_collapsed">Skupljeno</string>
@@ -4435,4 +4435,114 @@
         <item>Lijeva ruka: Q W E A S D</item>
         <item>Desna ruka: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">Sačuvaj snimak ekrana fokusirane stavke</string>
+  <string name="screenshot_saved">Snimak ekrana sačuvan</string>
+  <string name="screenshot_secure_window">Ova aplikacija blokira snimke ekrana</string>
+  <string name="speech_equalizer_imported">Glasovni efekti uvezeni</string>
+  <string name="speech_equalizer_file_not_read">Ova datoteka nije SandFly datoteka glasovnih efekata ili se ne može pročitati</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Zanemari arapske dijakritičke znakove i oblike slova</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ i ٱ odgovaraju slovu ا; ى odgovara slovu ي</string>
+  <plurals name="speech_dictionary_delete_entries"><item quantity="one">Izbrisati <xliff:g id="count" example="1">%1$d</xliff:g> unos za <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item><item quantity="few">Izbrisati sva <xliff:g id="count" example="3">%1$d</xliff:g> unosa za <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item><item quantity="other">Izbrisati svih <xliff:g id="count" example="12">%1$d</xliff:g> unosa za <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item></plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="Aplikacija">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">Najavi početak ili prestanak punjenja</string>
+  <string name="title_pref_announce_drag_and_drop">Najavi prevlačenje i ispuštanje</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">Zvukovi dijaloških okvira i skočnih prozora zamjenjuju zvuk Promjena prozora</string>
+  <string name="title_pref_dialpad_digits_only">Izgovaraj samo cifru na tipkama tastature za biranje</string>
+  <string name="value_sound_or_speech_sound_and_speech">Reproduciraj zvuk i izgovori</string>
+  <string name="title_pref_audio_ducking_level">Nivo redukcije jačine zvuka tokom govora</string>
+  <string name="value_audio_ducking_level_media_volume">Jačina zvuka medija <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">Povećaj svjetlinu dok je SandFly isključen ili pauziran</string>
+  <string name="title_pref_typing_methods_listed">Načini pisanja za prebacivanje</string>
+  <string name="typing_methods_listed_none">Nema načina pisanja za prebacivanje</string>
+  <string name="typing_methods_listed_one">Samo jedan način pisanja za prebacivanje</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>, u upotrebi</string>
+  <string name="app_shortcuts_none">Nema prečica</string>
+  <string name="shizuku_service_not_started">Shizuku nije mogao pokrenuti uslugu SandFlya</string>
+  <string name="shortcut_braille_command_line">Unesi komandu Braillevim pismom</string>
+  <string name="shortcut_keyboard_command_line">Unesi komandu na tastaturi</string>
+  <string name="typed_command_prompt">Unesite komandu</string>
+  <string name="typed_command_closed">Unos komande zatvoren</string>
+  <string name="typed_command_no_history">Nema unesenih komandi</string>
+  <string name="shortcut_title_keyboard_keys">Tipke tastature</string>
+  <string name="shortcut_press_key_tab">Pritisni Tab</string>
+  <string name="shortcut_press_key_shift_tab">Pritisni Shift+Tab</string>
+  <string name="shortcut_press_key_escape">Pritisni Escape</string>
+  <string name="shortcut_press_key_enter">Pritisni Enter</string>
+  <string name="shortcut_press_key_up">Pritisni strelicu gore</string>
+  <string name="shortcut_press_key_down">Pritisni strelicu dolje</string>
+  <string name="shortcut_press_key_left">Pritisni strelicu lijevo</string>
+  <string name="shortcut_press_key_right">Pritisni strelicu desno</string>
+  <string name="shortcut_press_key_home">Pritisni Home</string>
+  <string name="shortcut_press_key_end">Pritisni End</string>
+  <string name="shortcut_press_key_page_up">Pritisni Page Up</string>
+  <string name="shortcut_press_key_page_down">Pritisni Page Down</string>
+  <string name="shortcut_press_key_function">Pritisni F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">Pritisni Forward Delete</string>
+  <string name="shortcut_key_modifier_control">Control za sljedeću tipku</string>
+  <string name="shortcut_key_modifier_alt">Alt za sljedeću tipku</string>
+  <string name="shortcut_key_modifier_shift">Shift za sljedeću tipku</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> isključen</string>
+  <string name="keyboard_keys_need_shizuku">Tipke tastature izvan tekstualnih polja zahtijevaju Shizuku</string>
+  <string name="shortcut_toggle_braille_speech">Uključi ili isključi prikaz govora na Brailleovom ekranu</string>
+  <string name="braille_display_shows_speech">Brailleov ekran prikazuje govor</string>
+  <string name="braille_display_shows_focus">Brailleov ekran prikazuje fokusiranu stavku</string>
+  <string name="command_braille_gestures">Brailleovi pokreti</string>
+  <string name="command_no_braille_gestures">Nema Brailleovih pokreta</string>
+  <string name="command_add_braille_gesture">Dodaj Brailleov pokret</string>
+  <string name="command_remove_braille_gesture">Ukloni Brailleov pokret</string>
+  <string name="command_no_handwriting_gestures">Nema pokreta tastature za rukopis</string>
+  <string name="command_add_handwriting_gesture">Dodaj pokret tastature za rukopis</string>
+  <string name="command_remove_handwriting_gesture">Ukloni pokret tastature za rukopis</string>
+  <string name="braille_gesture_record_prompt">Izvedite Brailleov pokret</string>
+  <string name="braille_mode_typing">Pisanje</string>
+  <string name="handwriting_action_command">Komanda SandFlya</string>
+  <string name="shortcut_braille_notes">Otvori Brailleove bilješke</string>
+  <string name="title_pref_braille_notes">Brailleove bilješke</string>
+  <string name="shortcut_character_count_of_focused_item">Broj znakova fokusirane stavke</string>
+  <plurals name="character_count_selected"><item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> odabran</item><item quantity="few"><xliff:g id="count" example="3">%d</xliff:g> odabrana</item><item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> odabranih</item></plurals>
+  <string name="value_typing_long_press_off">Isključeno</string>
+  <string name="title_pref_mirror_gestures_rtl">Preslikaj pokrete u jezicima koji se pišu zdesna nalijevo</string>
+  <string name="title_pref_volume_keys_text_navigation">Tipke za jačinu zvuka kreću se kroz tekst</string>
+  <string name="summary_pref_volume_keys_text_navigation">Dok je kontrola za čitanje Znakovi, Riječi, Redovi, Rečenice ili Pasusi, tipka za pojačavanje zvuka pomjera na prethodni element, a tipka za stišavanje zvuka na sljedeći</string>
+  <string name="title_pref_volume_change_speech_locked">Izgovaraj promjene jačine zvuka dok je ekran zaključan</string>
+  <string name="title_pref_keyboard_typing_sounds">Zvukovi kucanja</string>
+  <string name="title_pref_speak_password_keys">Izgovaraj tipke lozinke bez slušalica</string>
+  <string name="shortcut_typing_method_menu">Meni načina pisanja</string>
+  <string name="gigaam_custom_model_choose">Odaberite datoteku modela GigaAM v3 ili v4 u formatu GGUF</string>
+  <string name="gigaam_custom_model_not_gigaam">Nije datoteka modela GigaAM v3 ili v4 u formatu GGUF</string>
+  <string name="shortcut_nvda_remote_gesture_keys">Uključi ili isključi tipke pokreta za NVDA Remote</string>
+  <string name="nvda_remote_gesture_keys_on">Tipke pokreta uključene</string>
+  <string name="nvda_remote_gesture_keys_off">Tipke pokreta isključene</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Prvo dodijelite pokret komandi Uključi ili isključi tipke pokreta za NVDA Remote</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Koristi tipke pokreta</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Tipke pokreta</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">Vrati tipke pokreta na zadano</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">Vratiti tipke pokreta na zadane tipke?</string>
+  <string name="nvda_remote_gesture_key_modifiers">Modifikatorske tipke</string>
+  <string name="nvda_remote_key_applications">Tipka Aplikacije</string>
+  <string name="title_pref_nvda_remote_profiles">Profili veze</string>
+  <string name="title_pref_add_nvda_remote_profile">Dodaj profil veze</string>
+  <string name="nvda_remote_profile_new_name">Profil veze <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">Profil veze s nazivom <xliff:g id="name" example="Ured">%1$s</xliff:g> već postoji</string>
+  <string name="shortcut_nvda_remote_connect_link">Poveži se putem NVDA Remote linka</string>
+  <string name="nvda_remote_no_link">Nema NVDA Remote linka u fokusiranoj stavci ni u međuspremniku</string>
+  <string name="nvda_remote_allow_control">Dozvoliti serveru <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> da upravlja ovim telefonom?</string>
+  <string name="title_app_widgets">Vidžeti aplikacija</string>
+  <string name="app_widgets_add">Dodaj vidžet</string>
+  <string name="shortcut_read_app_widget">Čitaj vidžet: <xliff:g id="name" example="Vrijeme: Prognoza">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">Vidžet nije dostupan</string>
+  <string name="app_widget_no_text">Nema teksta u vidžetu</string>
+  <string name="app_widget_show_text">Prikaži tekst</string>
+  <string name="app_widget_configure">Postavke vidžeta</string>
+  <string name="app_widget_rename">Preimenuj</string>
+  <string name="app_widget_remove">Ukloni</string>
+  <string name="app_widget_remove_title">Ukloniti <xliff:g id="name" example="Vrijeme: Prognoza">%1$s</xliff:g>?</string>
+  <string name="app_widget_not_added">Vidžet nije dodan</string>
+  <string name="app_widgets_full">Dostignuto je ograničenje broja vidžeta</string>
+  <string name="app_widgets_none_installed">Nema aplikacija s vidžetima</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Vrijeme">%1$s</xliff:g>: <xliff:g id="value" example="Prognoza">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Vidžeti u čitanju statusa</string>
 </resources>

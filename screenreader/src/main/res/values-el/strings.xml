@@ -1348,7 +1348,7 @@
     <string name="battery_optimization_notification_title">Η βελτιστοποίηση μπαταρίας μπορεί να διακόψει το SandFly</string>
     <string name="battery_optimization_notification_text">Σε αυτό το τηλέφωνο, η εξοικονόμηση μπαταρίας μπορεί να διακόψει το SandFly μετά την απενεργοποίηση της οθόνης, οπότε δεν εκφωνεί τίποτα μέχρι να γίνει επανεκκίνηση. Πατήστε για να ανοίξετε τη βελτιστοποίηση μπαταρίας, επιλέξτε «Όλες οι εφαρμογές», βρείτε το SandFly και επιλέξτε «Χωρίς βελτιστοποίηση».</string>
     <string name="title_pref_mute_speech_while_recording">Σίγαση κατά την εγγραφή</string>
-    <string name="summary_pref_mute_speech_while_recording">Όταν μια εφαρμογή εγγράφει χωρίς συνδεδεμένα ακουστικά, το SandFly εκφωνεί μόνο ως απόκριση σε κινήσεις, πλήκτρα και πληκτρολόγηση, και δεν εκφωνεί στοιχεία όπως ειδοποιήσεις, ώστε να μην εγγράφονται.</string>
+    <string name="summary_pref_mute_speech_while_recording">Όταν μια εφαρμογή εγγράφει χωρίς συνδεδεμένα ακουστικά, το SandFly εκφωνεί και αναπαράγει ήχους μόνο ως απόκριση στις κινήσεις, τα πλήκτρα και την πληκτρολόγησή σας, και δεν εκφωνεί στοιχεία όπως ειδοποιήσεις, ώστε να μην εγγράφονται.</string>
     <string name="title_pref_switch_languages">Αυτόματη αλλαγή γλώσσας</string>
     <string name="title_pref_switch_dialects">Αυτόματη αλλαγή διαλέκτου</string>
     <string name="category_collapsed">Συμπτυγμένο</string>
@@ -4402,4 +4402,120 @@
         <item>Αριστερό χέρι: Q W E A S D</item>
         <item>Δεξί χέρι: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">Αποθήκευση στιγμιότυπου οθόνης του εστιασμένου στοιχείου</string>
+  <string name="screenshot_saved">Το στιγμιότυπο οθόνης αποθηκεύτηκε</string>
+  <string name="screenshot_secure_window">Αυτή η εφαρμογή αποκλείει τα στιγμιότυπα οθόνης</string>
+  <string name="speech_equalizer_imported">Τα εφέ φωνής εισήχθησαν</string>
+  <string name="speech_equalizer_file_not_read">Αυτό το αρχείο δεν είναι αρχείο εφέ φωνής του SandFly ή δεν ήταν δυνατή η ανάγνωσή του</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Παράβλεψη αραβικών διακριτικών και μορφών γραμμάτων</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">Τα أ, إ, آ και ٱ αντιστοιχούν στο ا· το ى αντιστοιχεί στο ي</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="one">Διαγραφή <xliff:g id="count" example="1">%1$d</xliff:g> καταχώρισης για «<xliff:g id="app" example="WhatsApp">%2$s</xliff:g>»;</item>
+        <item quantity="other">Διαγραφή και των <xliff:g id="count" example="12">%1$d</xliff:g> καταχωρίσεων για «<xliff:g id="app" example="WhatsApp">%2$s</xliff:g>»;</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="Εφαρμογή">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">Ανακοίνωση έναρξης ή διακοπής φόρτισης</string>
+  <string name="title_pref_announce_drag_and_drop">Ανακοίνωση μεταφοράς και απόθεσης</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">Οι ήχοι διαλόγου και αναδυόμενων παραθύρων αντικαθιστούν την Αλλαγή παραθύρου</string>
+  <string name="title_pref_dialpad_digits_only">Εκφώνηση μόνο του ψηφίου στα πλήκτρα του πληκτρολογίου κλήσης</string>
+  <string name="value_sound_or_speech_sound_and_speech">Αναπαραγωγή ήχου και εκφώνηση</string>
+  <string name="title_pref_audio_ducking_level">Επίπεδο μείωσης έντασης ήχου</string>
+  <string name="value_audio_ducking_level_media_volume">Ένταση ήχου πολυμέσων <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">Αύξηση φωτεινότητας όσο το SandFly είναι απενεργοποιημένο ή σε παύση</string>
+  <string name="title_pref_typing_methods_listed">Μέθοδοι πληκτρολόγησης για εναλλαγή</string>
+  <string name="typing_methods_listed_none">Δεν υπάρχουν μέθοδοι πληκτρολόγησης για εναλλαγή</string>
+  <string name="typing_methods_listed_one">Μόνο μία μέθοδος πληκτρολόγησης για εναλλαγή</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>, σε χρήση</string>
+  <string name="app_shortcuts_none">Δεν υπάρχουν συντομεύσεις</string>
+  <string name="shizuku_service_not_started">Το Shizuku δεν μπόρεσε να ξεκινήσει την υπηρεσία του SandFly</string>
+  <string name="shortcut_braille_command_line">Πληκτρολόγηση εντολής σε μπράιγ</string>
+  <string name="shortcut_keyboard_command_line">Πληκτρολόγηση εντολής στο πληκτρολόγιο</string>
+  <string name="typed_command_prompt">Πληκτρολογήστε μια εντολή</string>
+  <string name="typed_command_closed">Η εισαγωγή εντολής έκλεισε</string>
+  <string name="typed_command_no_history">Δεν υπάρχουν πληκτρολογημένες εντολές</string>
+  <string name="shortcut_title_keyboard_keys">Πλήκτρα πληκτρολογίου</string>
+  <string name="shortcut_press_key_tab">Πάτημα Tab</string>
+  <string name="shortcut_press_key_shift_tab">Πάτημα Shift+Tab</string>
+  <string name="shortcut_press_key_escape">Πάτημα Escape</string>
+  <string name="shortcut_press_key_enter">Πάτημα Enter</string>
+  <string name="shortcut_press_key_up">Πάτημα επάνω βέλους</string>
+  <string name="shortcut_press_key_down">Πάτημα κάτω βέλους</string>
+  <string name="shortcut_press_key_left">Πάτημα αριστερού βέλους</string>
+  <string name="shortcut_press_key_right">Πάτημα δεξιού βέλους</string>
+  <string name="shortcut_press_key_home">Πάτημα Home</string>
+  <string name="shortcut_press_key_end">Πάτημα End</string>
+  <string name="shortcut_press_key_page_up">Πάτημα Page Up</string>
+  <string name="shortcut_press_key_page_down">Πάτημα Page Down</string>
+  <string name="shortcut_press_key_function">Πάτημα F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">Πάτημα Forward Delete</string>
+  <string name="shortcut_key_modifier_control">Control για το επόμενο πλήκτρο</string>
+  <string name="shortcut_key_modifier_alt">Alt για το επόμενο πλήκτρο</string>
+  <string name="shortcut_key_modifier_shift">Shift για το επόμενο πλήκτρο</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> ανενεργό</string>
+  <string name="keyboard_keys_need_shizuku">Τα πλήκτρα πληκτρολογίου εκτός πεδίων κειμένου απαιτούν το Shizuku</string>
+  <string name="shortcut_toggle_braille_speech">Ενεργοποίηση ή απενεργοποίηση εμφάνισης ομιλίας στη συσκευή μπράιγ</string>
+  <string name="braille_display_shows_speech">Η συσκευή μπράιγ εμφανίζει την ομιλία</string>
+  <string name="braille_display_shows_focus">Η συσκευή μπράιγ εμφανίζει το εστιασμένο στοιχείο</string>
+  <string name="command_braille_gestures">Κινήσεις μπράιγ</string>
+  <string name="command_no_braille_gestures">Δεν υπάρχουν κινήσεις μπράιγ</string>
+  <string name="command_add_braille_gesture">Προσθήκη κίνησης μπράιγ</string>
+  <string name="command_remove_braille_gesture">Κατάργηση κίνησης μπράιγ</string>
+  <string name="command_no_handwriting_gestures">Δεν υπάρχουν κινήσεις πληκτρολογίου χειρόγραφου</string>
+  <string name="command_add_handwriting_gesture">Προσθήκη κίνησης πληκτρολογίου χειρόγραφου</string>
+  <string name="command_remove_handwriting_gesture">Κατάργηση κίνησης πληκτρολογίου χειρόγραφου</string>
+  <string name="braille_gesture_record_prompt">Εκτελέστε την κίνηση μπράιγ</string>
+  <string name="braille_mode_typing">Πληκτρολόγηση</string>
+  <string name="handwriting_action_command">Εντολή SandFly</string>
+  <string name="shortcut_braille_notes">Άνοιγμα σημειώσεων μπράιγ</string>
+  <string name="title_pref_braille_notes">Σημειώσεις μπράιγ</string>
+  <string name="shortcut_character_count_of_focused_item">Πλήθος χαρακτήρων εστιασμένου στοιχείου</string>
+  <plurals name="character_count_selected">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> επιλεγμένος</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> επιλεγμένοι</item>
+    </plurals>
+  <string name="value_typing_long_press_off">Ανενεργό</string>
+  <string name="title_pref_mirror_gestures_rtl">Κατοπτρισμός κινήσεων σε γλώσσες από δεξιά προς αριστερά</string>
+  <string name="title_pref_volume_keys_text_navigation">Τα πλήκτρα έντασης μετακινούν στο κείμενο</string>
+  <string name="summary_pref_volume_keys_text_navigation">Όταν το στοιχείο ελέγχου ανάγνωσης είναι Χαρακτήρες, Λέξεις, Γραμμές, Προτάσεις ή Παράγραφοι, η αύξηση έντασης μετακινεί στο προηγούμενο και η μείωση έντασης στο επόμενο</string>
+  <string name="title_pref_volume_change_speech_locked">Εκφώνηση αλλαγών έντασης όσο η οθόνη είναι κλειδωμένη</string>
+  <string name="title_pref_keyboard_typing_sounds">Ήχοι πληκτρολόγησης</string>
+  <string name="title_pref_speak_password_keys">Εκφώνηση πλήκτρων κωδικού πρόσβασης χωρίς ακουστικά</string>
+  <string name="shortcut_typing_method_menu">Μενού μεθόδων πληκτρολόγησης</string>
+  <string name="gigaam_custom_model_choose">Επιλέξτε ένα αρχείο μοντέλου GigaAM v3 ή v4 σε μορφή GGUF</string>
+  <string name="gigaam_custom_model_not_gigaam">Δεν είναι αρχείο μοντέλου GigaAM v3 ή v4 σε μορφή GGUF</string>
+  <string name="shortcut_nvda_remote_gesture_keys">Ενεργοποίηση ή απενεργοποίηση πλήκτρων κινήσεων NVDA Remote</string>
+  <string name="nvda_remote_gesture_keys_on">Πλήκτρα κινήσεων ενεργά</string>
+  <string name="nvda_remote_gesture_keys_off">Πλήκτρα κινήσεων ανενεργά</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Αντιστοιχίστε πρώτα μια κίνηση στην εντολή «Ενεργοποίηση ή απενεργοποίηση πλήκτρων κινήσεων NVDA Remote»</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Χρήση πλήκτρων κινήσεων</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Πλήκτρα κινήσεων</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">Επαναφορά πλήκτρων κινήσεων</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">Επαναφορά των πλήκτρων κινήσεων στα προεπιλεγμένα πλήκτρα;</string>
+  <string name="nvda_remote_gesture_key_modifiers">Πλήκτρα τροποποίησης</string>
+  <string name="nvda_remote_key_applications">Applications</string>
+  <string name="title_pref_nvda_remote_profiles">Προφίλ σύνδεσης</string>
+  <string name="title_pref_add_nvda_remote_profile">Προσθήκη προφίλ σύνδεσης</string>
+  <string name="nvda_remote_profile_new_name">Προφίλ σύνδεσης <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">Υπάρχει ήδη προφίλ σύνδεσης με το όνομα <xliff:g id="name" example="Office">%1$s</xliff:g></string>
+  <string name="shortcut_nvda_remote_connect_link">Σύνδεση με σύνδεσμο NVDA Remote</string>
+  <string name="nvda_remote_no_link">Δεν υπάρχει σύνδεσμος NVDA Remote στο εστιασμένο στοιχείο ή στο πρόχειρο</string>
+  <string name="nvda_remote_allow_control">Να επιτραπεί στο <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> να ελέγχει αυτό το τηλέφωνο;</string>
+  <string name="title_app_widgets">Γραφικά στοιχεία εφαρμογών</string>
+  <string name="app_widgets_add">Προσθήκη γραφικού στοιχείου</string>
+  <string name="shortcut_read_app_widget">Ανάγνωση γραφικού στοιχείου: <xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">Το γραφικό στοιχείο δεν είναι διαθέσιμο</string>
+  <string name="app_widget_no_text">Δεν υπάρχει κείμενο στο γραφικό στοιχείο</string>
+  <string name="app_widget_show_text">Εμφάνιση κειμένου</string>
+  <string name="app_widget_configure">Ρυθμίσεις γραφικού στοιχείου</string>
+  <string name="app_widget_rename">Μετονομασία</string>
+  <string name="app_widget_remove">Κατάργηση</string>
+  <string name="app_widget_remove_title">Κατάργηση του <xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g>;</string>
+  <string name="app_widget_not_added">Το γραφικό στοιχείο δεν προστέθηκε</string>
+  <string name="app_widgets_full">Συμπληρώθηκε το όριο γραφικών στοιχείων</string>
+  <string name="app_widgets_none_installed">Δεν υπάρχουν εφαρμογές με γραφικά στοιχεία</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Weather">%1$s</xliff:g>: <xliff:g id="value" example="Forecast">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Γραφικά στοιχεία στην εκφώνηση κατάστασης</string>
 </resources>

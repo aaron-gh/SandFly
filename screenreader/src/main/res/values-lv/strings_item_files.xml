@@ -41,4 +41,12 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> žests</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> žesti</item>
     </plurals>
+    <string name="item_file_not_utf8">Šis fails nav UTF-8 teksts un netika importēts</string>
+    <plurals name="item_file_dictionary_conflicts">
+    <item quantity="zero"><xliff:g id="count" example="10">%d</xliff:g> vārdnīcas ieraksti failā attiecas uz tekstiem, kuriem jau ir ieraksts ar citu aizstājēju.</item>
+    <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> vārdnīcas ieraksts failā attiecas uz tekstu, kuram jau ir ieraksts ar citu aizstājēju.</item>
+    <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> vārdnīcas ieraksti failā attiecas uz tekstiem, kuriem jau ir ieraksts ar citu aizstājēju.</item>
+</plurals>
+    <string name="item_file_replace_entries">Aizstāt</string>
+    <string name="item_file_keep_entries">Paturēt esošos</string>
 </resources>

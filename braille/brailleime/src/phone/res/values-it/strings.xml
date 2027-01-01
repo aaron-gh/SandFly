@@ -278,4 +278,15 @@
     <string name="title_pref_ignored_edge_right">Bordo destro</string>
     <string name="value_ignored_edge_off">Disattivato</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
+  <string name="title_pref_braille_expand_abbreviations">Espandi le abbreviazioni</string>
+  <string name="title_pref_braille_abbreviations">Abbreviazioni</string>
+  <string name="title_pref_dot_hold_delay">Ritardo di pressione dei punti</string>
+  <string name="value_dot_hold_delay_system">Predefinito del sistema (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe">Scorri verso <xliff:g id="direction" example="destra">%1$s</xliff:g> dal <xliff:g id="dot" example="punto 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">Comandi di SandFly</string>
+  <string name="braille_gesture_add_command">Aggiungi comando</string>
+  <string name="braille_gesture_change_command">Cambia comando</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">Scorri da un punto</string>
+  <string name="custom_gesture_conflict_replace">Questo gesto è usato per \"<xliff:g id="action" example="Aggiungi spazio">%1$s</xliff:g>\". Sostituirlo?</string>
 </resources>

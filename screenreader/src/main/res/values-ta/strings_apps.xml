@@ -10,4 +10,5 @@
   <string name="value_stream_notification">அறிவிப்பு</string>
   <string name="value_stream_dtmf">டச் டோன் அழைப்பு</string>
   <string name="value_stream_accessibility">மாற்றுத்திறன் வசதி</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> சதவீதம், <xliff:g id="stream_name" example="Music">%1$s</xliff:g> ஒலியளவு</string>
 </resources>

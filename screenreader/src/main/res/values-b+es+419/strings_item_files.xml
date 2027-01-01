@@ -77,4 +77,12 @@
         <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> de gestos</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> gestos</item>
     </plurals>
+    <string name="item_file_not_utf8">Este archivo no es texto UTF-8 y no se importó</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> entrada de diccionario del archivo es para un texto que ya tiene una entrada con otro reemplazo.</item>
+        <item quantity="many"><xliff:g id="count" example="3">%d</xliff:g> entradas de diccionario del archivo son para textos que ya tienen una entrada con otro reemplazo.</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> entradas de diccionario del archivo son para textos que ya tienen una entrada con otro reemplazo.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Reemplazar</string>
+    <string name="item_file_keep_entries">Conservar existentes</string>
 </resources>

@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">சாதனத்தைத் திறத்தல்</string>
     <string name="individual_vibration_braille_space_or_cursor">பிரெய்லி விசைப்பலகை: இடைவெளி அல்லது கர்சரை நகர்த்துதல்</string>
     <string name="individual_vibration_braille_delete">பிரெய்லி விசைப்பலகை: எழுத்தை நீக்குதல்</string>
+  <string name="individual_sound_password_field">கடவுச்சொல் புலம்</string>
+  <string name="individual_sound_required_field">தேவையான புலம்</string>
+  <string name="individual_sound_progress_changed">செயல்நிலை மாறியது</string>
+  <string name="individual_sound_drag_started">இழுத்தல் தொடங்கியது</string>
+  <string name="individual_sound_drag_dropped">இழுக்கப்பட்ட உறுப்பு விடுவிக்கப்பட்டது</string>
+  <string name="individual_sound_drag_cancelled">இழுத்தல் ரத்துசெய்யப்பட்டது</string>
+  <string name="individual_sound_notification_removed">அறிவிப்பு நிராகரிக்கப்பட்டது</string>
+  <string name="individual_sound_notifications_cleared">அனைத்து அறிவிப்புகளும் அழிக்கப்பட்டன</string>
+  <string name="individual_sound_charging_started">சார்ஜிங் தொடங்கியது</string>
+  <string name="individual_sound_charging_stopped">சார்ஜிங் நின்றது</string>
+  <string name="individual_sound_battery_low">பேட்டரி குறைவு</string>
+  <string name="individual_sound_quick_tasks_ended">விரைவுப் பணிகள் முடிந்தன</string>
 </resources>

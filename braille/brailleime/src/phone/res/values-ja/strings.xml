@@ -276,4 +276,15 @@
     <string name="title_pref_ignored_edge_right">右端</string>
     <string name="value_ignored_edge_off">オフ</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
+  <string name="title_pref_braille_expand_abbreviations">略語を展開</string>
+  <string name="title_pref_braille_abbreviations">略語</string>
+  <string name="title_pref_dot_hold_delay">ドットを押し続ける時間</string>
+  <string name="value_dot_hold_delay_system">システムのデフォルト（<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms）</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe"><xliff:g id="dot" example="ドット 4">%2$s</xliff:g> から<xliff:g id="direction" example="右">%1$s</xliff:g>にスワイプする</string>
+  <string name="braille_keyboard_sandfly_commands">SandFly のコマンド</string>
+  <string name="braille_gesture_add_command">コマンドを追加</string>
+  <string name="braille_gesture_change_command">コマンドを変更</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">ドットからスワイプ</string>
+  <string name="custom_gesture_conflict_replace">このジェスチャーは「<xliff:g id="action" example="スペースを追加">%1$s</xliff:g>」に使用されています。置き換えますか？</string>
 </resources>

@@ -64,7 +64,7 @@
   <string name="context_menu_close_button">Fermer</string>
   <string name="bk_gesture_unassigned">Non attribué</string>
   <string name="gesture_direction_left">la gauche</string>
-  <string name="gesture_direction_right">vers la droite</string>
+  <string name="gesture_direction_right">la droite</string>
   <string name="gesture_direction_up">le haut</string>
   <string name="gesture_direction_down">le bas</string>
   <string name="gesture_swipe_one_finger">Balayer vers %1$s</string>
@@ -278,4 +278,15 @@
     <string name="title_pref_ignored_edge_right">Bord droit</string>
     <string name="value_ignored_edge_off">Désactivé</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
+  <string name="title_pref_braille_expand_abbreviations">Développer les abréviations</string>
+  <string name="title_pref_braille_abbreviations">Abréviations</string>
+  <string name="title_pref_dot_hold_delay">Délai de maintien des points</string>
+  <string name="value_dot_hold_delay_system">Valeur par défaut du système (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe">Balayer vers <xliff:g id="direction" example="la droite">%1$s</xliff:g> depuis <xliff:g id="dot" example="point 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">Commandes SandFly</string>
+  <string name="braille_gesture_add_command">Ajouter une commande</string>
+  <string name="braille_gesture_change_command">Modifier la commande</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">Balayer depuis un point</string>
+  <string name="custom_gesture_conflict_replace">Ce geste est utilisé pour \"<xliff:g id="action" example="Ajouter une espace">%1$s</xliff:g>\". Le remplacer ?</string>
 </resources>

@@ -1362,7 +1362,7 @@
     <string name="battery_optimization_notification_title">బ్యాటరీ ఆప్టిమైజేషన్ SandFlyను ఆపవచ్చు</string>
     <string name="battery_optimization_notification_text">ఈ ఫోన్‌లో, స్క్రీన్ ఆఫ్ అయిన తర్వాత బ్యాటరీ సేవర్ SandFlyని ఆపివేయగలదు, కనుక ఇది రీస్టార్ట్ అయ్యే వరకు నిశ్శబ్దంగా ఉంటుంది. బ్యాటరీ ఆప్టిమైజేషన్‌ని తెరవడానికి నొక్కండి, అన్ని యాప్‌లను ఎంచుకోండి, SandFlyని కనుగొని, ఆప్టిమైజ్ చేయవద్దు ఎంచుకోండి.</string>
     <string name="title_pref_mute_speech_while_recording">రికార్డింగ్ సమయంలో నిశ్శబ్దం</string>
-    <string name="summary_pref_mute_speech_while_recording">హెడ్‌ఫోన్‌లు కనెక్ట్ చేయకుండా యాప్ రికార్డ్ చేస్తున్నప్పుడు, SandFly మీ సంజ్ఞలు, కీలు మరియు టైపింగ్‌లకు సమాధానంగా మాత్రమే మాట్లాడుతుంది మరియు నోటిఫికేషన్‌ల వంటి వాటి కోసం నిశ్శబ్దంగా ఉంటుంది, తద్వారా అవి రికార్డ్ చేయబడవు.</string>
+    <string name="summary_pref_mute_speech_while_recording">హెడ్‌ఫోన్‌లు కనెక్ట్ చేయకుండా ఏదైనా యాప్ రికార్డ్ చేస్తున్నప్పుడు, SandFly మీ సంజ్ఞలు, కీలు, టైపింగ్‌కు ప్రతిస్పందనగా మాత్రమే చదువుతుంది, సౌండ్‌లను ప్లే చేస్తుంది; నోటిఫికేషన్‌ల వంటి వాటిని చదవదు, తద్వారా అవి రికార్డ్ కావు.</string>
     <string name="title_pref_switch_languages">స్వయంచాలకంగా భాషను మార్చండి</string>
     <string name="title_pref_switch_dialects">మాండలికాన్ని స్వయంచాలకంగా మార్చండి</string>
     <string name="category_collapsed">కుదించబడిన విభాగం</string>
@@ -4402,4 +4402,120 @@
     <string name="title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap">దిగువ కుడి పావు భాగంలో పట్టుకుని, దిగువ కుడి మూలను మూడుసార్లు నొక్కండి</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise">దిగువ కుడి పావు భాగంలో పట్టుకుని, 2 వేళ్లతో సవ్యదిశలో తిప్పండి</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise">దిగువ కుడి పావు భాగంలో పట్టుకుని, 2 వేళ్లతో అపసవ్య దిశలో తిప్పండి</string>
+  <string name="title_save_focused_image">ఫోకస్ చేసిన ఐటెమ్ స్క్రీన్‌షాట్‌ను సేవ్ చేయండి</string>
+  <string name="screenshot_saved">స్క్రీన్‌షాట్ సేవ్ చేయబడింది</string>
+  <string name="screenshot_secure_window">ఈ యాప్ స్క్రీన్‌షాట్‌లను బ్లాక్ చేస్తుంది</string>
+  <string name="speech_equalizer_imported">వాయిస్ ఎఫెక్ట్‌లు దిగుమతి చేయబడ్డాయి</string>
+  <string name="speech_equalizer_file_not_read">ఈ ఫైల్ SandFly వాయిస్ ఎఫెక్ట్‌ల ఫైల్ కాదు, లేదా దాన్ని చదవడం సాధ్యం కాలేదు</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">అరబిక్ డయాక్రిటిక్‌లను, అక్షర రూపాలను విస్మరించండి</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ, ٱ అక్షరాలు اతో సరిపోలుతాయి; ى అక్షరం يతో సరిపోలుతుంది</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="one"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g> యొక్క <xliff:g id="count" example="1">%1$d</xliff:g> ఎంట్రీని తొలగించాలా?</item>
+        <item quantity="other"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g> యొక్క మొత్తం <xliff:g id="count" example="12">%1$d</xliff:g> ఎంట్రీలను తొలగించాలా?</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="యాప్">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">ఛార్జింగ్ ప్రారంభమైనట్లు లేదా ఆగినట్లు ప్రకటించు</string>
+  <string name="title_pref_announce_drag_and_drop">లాగడం, డ్రాప్ చేయడాన్ని ప్రకటించు</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">డైలాగ్, పాప్-అప్ ధ్వనులు విండో మార్పును భర్తీ చేస్తాయి</string>
+  <string name="title_pref_dialpad_digits_only">డయల్‌ప్యాడ్ కీలపై అంకెను మాత్రమే చదవండి</string>
+  <string name="value_sound_or_speech_sound_and_speech">సౌండ్‌ను ప్లే చేసి, చదవండి</string>
+  <string name="title_pref_audio_ducking_level">ఆడియోను తగ్గించే స్థాయి</string>
+  <string name="value_audio_ducking_level_media_volume">మీడియా వాల్యూమ్ <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">SandFly ఆఫ్‌లో లేదా పాజ్‌లో ఉన్నప్పుడు బ్రైట్‌నెస్‌ను పెంచండి</string>
+  <string name="title_pref_typing_methods_listed">మారడానికి టైపింగ్ పద్ధతులు</string>
+  <string name="typing_methods_listed_none">మారడానికి టైపింగ్ పద్ధతులు లేవు</string>
+  <string name="typing_methods_listed_one">మారడానికి ఒక్క టైపింగ్ పద్ధతి మాత్రమే ఉంది</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="ఏదైనా కీని ఎంచుకోవడానికి వేలిని ఉంచి, ఆపై ఎత్తండి">%1$s</xliff:g>, ఉపయోగంలో ఉంది</string>
+  <string name="app_shortcuts_none">షార్ట్‌కట్‌లు లేవు</string>
+  <string name="shizuku_service_not_started">Shizuku SandFly సేవను ప్రారంభించలేకపోయింది</string>
+  <string name="shortcut_braille_command_line">బ్రెయిలీలో ఆదేశాన్ని టైప్ చేయండి</string>
+  <string name="shortcut_keyboard_command_line">కీబోర్డ్‌పై ఆదేశాన్ని టైప్ చేయండి</string>
+  <string name="typed_command_prompt">ఆదేశాన్ని టైప్ చేయండి</string>
+  <string name="typed_command_closed">ఆదేశం ఎంట్రీ మూసివేయబడింది</string>
+  <string name="typed_command_no_history">టైప్ చేసిన ఆదేశాలు లేవు</string>
+  <string name="shortcut_title_keyboard_keys">కీబోర్డ్ కీలు</string>
+  <string name="shortcut_press_key_tab">Tab నొక్కండి</string>
+  <string name="shortcut_press_key_shift_tab">Shift+Tab నొక్కండి</string>
+  <string name="shortcut_press_key_escape">Escape నొక్కండి</string>
+  <string name="shortcut_press_key_enter">Enter నొక్కండి</string>
+  <string name="shortcut_press_key_up">పై బాణం కీని నొక్కండి</string>
+  <string name="shortcut_press_key_down">కింది బాణం కీని నొక్కండి</string>
+  <string name="shortcut_press_key_left">ఎడమ బాణం కీని నొక్కండి</string>
+  <string name="shortcut_press_key_right">కుడి బాణం కీని నొక్కండి</string>
+  <string name="shortcut_press_key_home">Home నొక్కండి</string>
+  <string name="shortcut_press_key_end">End నొక్కండి</string>
+  <string name="shortcut_press_key_page_up">Page Up నొక్కండి</string>
+  <string name="shortcut_press_key_page_down">Page Down నొక్కండి</string>
+  <string name="shortcut_press_key_function">F%1$d నొక్కండి</string>
+  <string name="shortcut_press_key_forward_delete">Forward Delete నొక్కండి</string>
+  <string name="shortcut_key_modifier_control">తర్వాతి కీ కోసం Control</string>
+  <string name="shortcut_key_modifier_alt">తర్వాతి కీ కోసం Alt</string>
+  <string name="shortcut_key_modifier_shift">తర్వాతి కీ కోసం Shift</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> ఆఫ్</string>
+  <string name="keyboard_keys_need_shizuku">టెక్స్ట్ ఫీల్డ్‌ల బయట కీబోర్డ్ కీలకు Shizuku అవసరం</string>
+  <string name="shortcut_toggle_braille_speech">బ్రెయిలీ డిస్‌ప్లేలో స్పీచ్‌ను చూపడాన్ని ఆన్ లేదా ఆఫ్ చేయండి</string>
+  <string name="braille_display_shows_speech">బ్రెయిలీ డిస్‌ప్లే స్పీచ్‌ను చూపుతోంది</string>
+  <string name="braille_display_shows_focus">బ్రెయిలీ డిస్‌ప్లే ఫోకస్ చేసిన ఐటెమ్‌ను చూపుతోంది</string>
+  <string name="command_braille_gestures">బ్రెయిలీ సంజ్ఞలు</string>
+  <string name="command_no_braille_gestures">బ్రెయిలీ సంజ్ఞలు లేవు</string>
+  <string name="command_add_braille_gesture">బ్రెయిలీ సంజ్ఞను జోడించండి</string>
+  <string name="command_remove_braille_gesture">బ్రెయిలీ సంజ్ఞను తీసివేయండి</string>
+  <string name="command_no_handwriting_gestures">చేతివ్రాత కీబోర్డ్ సంజ్ఞలు లేవు</string>
+  <string name="command_add_handwriting_gesture">చేతివ్రాత కీబోర్డ్ సంజ్ఞను జోడించండి</string>
+  <string name="command_remove_handwriting_gesture">చేతివ్రాత కీబోర్డ్ సంజ్ఞను తీసివేయండి</string>
+  <string name="braille_gesture_record_prompt">బ్రెయిలీ సంజ్ఞను చేయండి</string>
+  <string name="braille_mode_typing">టైపింగ్</string>
+  <string name="handwriting_action_command">SandFly ఆదేశం</string>
+  <string name="shortcut_braille_notes">బ్రెయిలీ నోట్‌లను తెరవండి</string>
+  <string name="title_pref_braille_notes">బ్రెయిలీ నోట్‌లు</string>
+  <string name="shortcut_character_count_of_focused_item">ఫోకస్ చేసిన ఐటెమ్ అక్షరాల సంఖ్య</string>
+  <plurals name="character_count_selected">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ఎంచుకోబడింది</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> ఎంచుకోబడ్డాయి</item>
+    </plurals>
+  <string name="value_typing_long_press_off">ఆఫ్</string>
+  <string name="title_pref_mirror_gestures_rtl">కుడి నుండి ఎడమకు భాషల్లో సంజ్ఞలను మిర్రర్ చేయండి</string>
+  <string name="title_pref_volume_keys_text_navigation">వాల్యూమ్ కీలు టెక్స్ట్‌లో కదులుతాయి</string>
+  <string name="summary_pref_volume_keys_text_navigation">రీడింగ్ కంట్రోల్ అక్షరాలు, పదాలు, లైన్‌లు, వాక్యాలు లేదా పేరాలు అయి ఉన్నప్పుడు, వాల్యూమ్ అప్ మునుపటి దానికి, వాల్యూమ్ డౌన్ తర్వాతి దానికి వెళ్తుంది</string>
+  <string name="title_pref_volume_change_speech_locked">స్క్రీన్ లాక్ అయి ఉన్నప్పుడు వాల్యూమ్ మార్పులను చదవండి</string>
+  <string name="title_pref_keyboard_typing_sounds">టైపింగ్ ధ్వనులు</string>
+  <string name="title_pref_speak_password_keys">హెడ్‌ఫోన్‌లు లేకుండా పాస్‌వర్డ్ కీలను చదవండి</string>
+  <string name="shortcut_typing_method_menu">టైపింగ్ పద్ధతి మెనూ</string>
+  <string name="gigaam_custom_model_choose">GGUF ఫార్మాట్‌లో ఉన్న GigaAM v3 లేదా v4 మోడల్ ఫైల్‌ను ఎంచుకోండి</string>
+  <string name="gigaam_custom_model_not_gigaam">GGUF ఫార్మాట్‌లో ఉన్న GigaAM v3 లేదా v4 మోడల్ ఫైల్ కాదు</string>
+  <string name="shortcut_nvda_remote_gesture_keys">NVDA Remote సంజ్ఞ కీలను ఆన్ లేదా ఆఫ్ చేయండి</string>
+  <string name="nvda_remote_gesture_keys_on">సంజ్ఞ కీలు ఆన్</string>
+  <string name="nvda_remote_gesture_keys_off">సంజ్ఞ కీలు ఆఫ్</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">ముందుగా “NVDA Remote సంజ్ఞ కీలను ఆన్ లేదా ఆఫ్ చేయండి”కు ఒక సంజ్ఞను కేటాయించండి</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">సంజ్ఞ కీలను ఉపయోగించండి</string>
+  <string name="title_pref_nvda_remote_gesture_keys">సంజ్ఞ కీలు</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">సంజ్ఞ కీలను రీసెట్ చేయండి</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">సంజ్ఞ కీలను డిఫాల్ట్ కీలకు రీసెట్ చేయాలా?</string>
+  <string name="nvda_remote_gesture_key_modifiers">మాడిఫైయర్ కీలు</string>
+  <string name="nvda_remote_key_applications">Applications</string>
+  <string name="title_pref_nvda_remote_profiles">కనెక్షన్ ప్రొఫైల్‌లు</string>
+  <string name="title_pref_add_nvda_remote_profile">కనెక్షన్ ప్రొఫైల్‌ను జోడించండి</string>
+  <string name="nvda_remote_profile_new_name">కనెక్షన్ ప్రొఫైల్ <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken"><xliff:g id="name" example="ఆఫీస్">%1$s</xliff:g> అనే పేరుతో ఇప్పటికే ఒక కనెక్షన్ ప్రొఫైల్ ఉంది</string>
+  <string name="shortcut_nvda_remote_connect_link">NVDA Remote లింక్‌తో కనెక్ట్ చేయండి</string>
+  <string name="nvda_remote_no_link">ఫోకస్ చేసిన ఐటెమ్‌లో లేదా క్లిప్‌బోర్డ్‌లో NVDA Remote లింక్ లేదు</string>
+  <string name="nvda_remote_allow_control">ఈ ఫోన్‌ను నియంత్రించడానికి <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g>ను అనుమతించాలా?</string>
+  <string name="title_app_widgets">యాప్ విడ్జెట్‌లు</string>
+  <string name="app_widgets_add">విడ్జెట్‌ను జోడించండి</string>
+  <string name="shortcut_read_app_widget">విడ్జెట్‌ను చదవండి: <xliff:g id="name" example="వాతావరణం: సూచన">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">విడ్జెట్ అందుబాటులో లేదు</string>
+  <string name="app_widget_no_text">విడ్జెట్‌లో టెక్స్ట్ లేదు</string>
+  <string name="app_widget_show_text">టెక్స్ట్‌ను చూపండి</string>
+  <string name="app_widget_configure">విడ్జెట్ సెట్టింగ్‌లు</string>
+  <string name="app_widget_rename">పేరు మార్చండి</string>
+  <string name="app_widget_remove">తీసివేయండి</string>
+  <string name="app_widget_remove_title"><xliff:g id="name" example="వాతావరణం: సూచన">%1$s</xliff:g>ను తీసివేయాలా?</string>
+  <string name="app_widget_not_added">విడ్జెట్ జోడించబడలేదు</string>
+  <string name="app_widgets_full">విడ్జెట్‌ల పరిమితి చేరుకుంది</string>
+  <string name="app_widgets_none_installed">విడ్జెట్‌లు ఉన్న యాప్‌లు లేవు</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="వాతావరణం">%1$s</xliff:g>: <xliff:g id="value" example="సూచన">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">స్థితి చదవడంలో విడ్జెట్‌లు</string>
 </resources>

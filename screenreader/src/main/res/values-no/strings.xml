@@ -1371,7 +1371,7 @@
     <string name="battery_optimization_notification_title">Batterioptimalisering kan stoppe SandFly</string>
     <string name="battery_optimization_notification_text">På denne telefonen kan batterispareren stoppe SandFly etter at skjermen slår seg av, så den blir stille til den startes på nytt. Trykk for å åpne batterioptimalisering, velg Alle apper, finn SandFly og velg Ikke optimaliser.</string>
     <string name="title_pref_mute_speech_while_recording">Stille under opptak</string>
-    <string name="summary_pref_mute_speech_while_recording">Mens en app tar opp uten hodetelefoner tilkoblet, snakker SandFly bare som svar på bevegelsene, tastene og skrivingene dine, og forblir stille for ting som varsler, slik at de ikke blir tatt opp.</string>
+    <string name="summary_pref_mute_speech_while_recording">Mens en app tar opp uten hodetelefoner tilkoblet, leser SandFly bare opp og spiller av lyder som svar på bevegelsene, tastene og skrivingen din, og er stille for ting som varsler, slik at de ikke blir tatt opp.</string>
     <string name="title_pref_switch_languages">Bytt språk automatisk</string>
     <string name="title_pref_switch_dialects">Bytt dialekt automatisk</string>
     <string name="category_collapsed">Skjult del</string>
@@ -4411,4 +4411,120 @@
         <item>Venstre hånd: Q W E A S D</item>
         <item>Høyre hånd: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">Lagre skjermbilde av elementet i fokus</string>
+  <string name="screenshot_saved">Skjermbildet er lagret</string>
+  <string name="screenshot_secure_window">Denne appen blokkerer skjermbilder</string>
+  <string name="speech_equalizer_imported">Stemmeeffekter er importert</string>
+  <string name="speech_equalizer_file_not_read">Denne filen er ikke en stemmeeffektfil fra SandFly, eller den kunne ikke leses</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Ignorer arabiske diakritiske tegn og bokstavformer</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ og ٱ samsvarer med ا; ى samsvarer med ي</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="one">Vil du slette <xliff:g id="count" example="1">%1$d</xliff:g> oppføring for <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+        <item quantity="other">Vil du slette alle <xliff:g id="count" example="12">%1$d</xliff:g> oppføringene for <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="App">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">Kunngjør når lading starter eller stopper</string>
+  <string name="title_pref_announce_drag_and_drop">Kunngjør dra og slipp</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">Lyder for dialogbokser og popup-vinduer erstatter Vindusbytte</string>
+  <string name="title_pref_dialpad_digits_only">Les bare sifferet på tastene i talltastaturet</string>
+  <string name="value_sound_or_speech_sound_and_speech">Spill av lyd og les opp</string>
+  <string name="title_pref_audio_ducking_level">Nivå for demping av annen lyd</string>
+  <string name="value_audio_ducking_level_media_volume">Medievolum <xliff:g id="percent" example="20 %">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">Øk lysstyrken mens SandFly er av eller satt på pause</string>
+  <string name="title_pref_typing_methods_listed">Skrivemetoder å bytte mellom</string>
+  <string name="typing_methods_listed_none">Ingen skrivemetoder å bytte mellom</string>
+  <string name="typing_methods_listed_one">Bare én skrivemetode å bytte mellom</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold fingeren for å velge en tast, og løft den deretter">%1$s</xliff:g>, i bruk</string>
+  <string name="app_shortcuts_none">Ingen snarveier</string>
+  <string name="shizuku_service_not_started">Shizuku kunne ikke starte tjenesten til SandFly</string>
+  <string name="shortcut_braille_command_line">Skriv en kommando i punktskrift</string>
+  <string name="shortcut_keyboard_command_line">Skriv en kommando på tastaturet</string>
+  <string name="typed_command_prompt">Skriv en kommando</string>
+  <string name="typed_command_closed">Kommandoinntasting lukket</string>
+  <string name="typed_command_no_history">Ingen skrevne kommandoer</string>
+  <string name="shortcut_title_keyboard_keys">Tastaturtaster</string>
+  <string name="shortcut_press_key_tab">Trykk Tab</string>
+  <string name="shortcut_press_key_shift_tab">Trykk Shift+Tab</string>
+  <string name="shortcut_press_key_escape">Trykk Escape</string>
+  <string name="shortcut_press_key_enter">Trykk Enter</string>
+  <string name="shortcut_press_key_up">Trykk pil opp</string>
+  <string name="shortcut_press_key_down">Trykk pil ned</string>
+  <string name="shortcut_press_key_left">Trykk pil venstre</string>
+  <string name="shortcut_press_key_right">Trykk pil høyre</string>
+  <string name="shortcut_press_key_home">Trykk Home</string>
+  <string name="shortcut_press_key_end">Trykk End</string>
+  <string name="shortcut_press_key_page_up">Trykk Page Up</string>
+  <string name="shortcut_press_key_page_down">Trykk Page Down</string>
+  <string name="shortcut_press_key_function">Trykk F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">Trykk Slett fremover</string>
+  <string name="shortcut_key_modifier_control">Control for neste tast</string>
+  <string name="shortcut_key_modifier_alt">Alt for neste tast</string>
+  <string name="shortcut_key_modifier_shift">Shift for neste tast</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> av</string>
+  <string name="keyboard_keys_need_shizuku">Tastaturtaster utenfor tekstfelt krever Shizuku</string>
+  <string name="shortcut_toggle_braille_speech">Slå visning av tale på leselisten på eller av</string>
+  <string name="braille_display_shows_speech">Leselisten viser tale</string>
+  <string name="braille_display_shows_focus">Leselisten viser elementet i fokus</string>
+  <string name="command_braille_gestures">Punktskriftbevegelser</string>
+  <string name="command_no_braille_gestures">Ingen punktskriftbevegelser</string>
+  <string name="command_add_braille_gesture">Legg til punktskriftbevegelse</string>
+  <string name="command_remove_braille_gesture">Fjern punktskriftbevegelse</string>
+  <string name="command_no_handwriting_gestures">Ingen bevegelser for håndskrifttastaturet</string>
+  <string name="command_add_handwriting_gesture">Legg til bevegelse for håndskrifttastaturet</string>
+  <string name="command_remove_handwriting_gesture">Fjern bevegelse for håndskrifttastaturet</string>
+  <string name="braille_gesture_record_prompt">Utfør punktskriftbevegelsen</string>
+  <string name="braille_mode_typing">Skriving</string>
+  <string name="handwriting_action_command">SandFly-kommando</string>
+  <string name="shortcut_braille_notes">Åpne punktskriftnotater</string>
+  <string name="title_pref_braille_notes">Punktskriftnotater</string>
+  <string name="shortcut_character_count_of_focused_item">Antall tegn i elementet i fokus</string>
+  <plurals name="character_count_selected">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> markert</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> markert</item>
+    </plurals>
+  <string name="value_typing_long_press_off">Av</string>
+  <string name="title_pref_mirror_gestures_rtl">Speilvend bevegelser i språk som skrives fra høyre til venstre</string>
+  <string name="title_pref_volume_keys_text_navigation">Volumtastene flytter gjennom tekst</string>
+  <string name="summary_pref_volume_keys_text_navigation">Når lesekontrollen er Tegn, Ord, Linjer, Setninger eller Avsnitt, flytter volum opp til forrige og volum ned til neste</string>
+  <string name="title_pref_volume_change_speech_locked">Les opp volumendringer mens skjermen er låst</string>
+  <string name="title_pref_keyboard_typing_sounds">Skrivelyder</string>
+  <string name="title_pref_speak_password_keys">Les opp passordtaster uten hodetelefoner</string>
+  <string name="shortcut_typing_method_menu">Meny for skrivemetode</string>
+  <string name="gigaam_custom_model_choose">Velg en GigaAM v3- eller v4-modellfil i GGUF-format</string>
+  <string name="gigaam_custom_model_not_gigaam">Ikke en GigaAM v3- eller v4-modellfil i GGUF-format</string>
+  <string name="shortcut_nvda_remote_gesture_keys">Slå bevegelsestaster for NVDA Remote på eller av</string>
+  <string name="nvda_remote_gesture_keys_on">Bevegelsestaster på</string>
+  <string name="nvda_remote_gesture_keys_off">Bevegelsestaster av</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Tilordne først en bevegelse til «Slå bevegelsestaster for NVDA Remote på eller av»</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Bruk bevegelsestaster</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Bevegelsestaster</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">Tilbakestill bevegelsestaster</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">Vil du tilbakestille bevegelsestastene til standardtastene?</string>
+  <string name="nvda_remote_gesture_key_modifiers">Modifikatortaster</string>
+  <string name="nvda_remote_key_applications">Programmer</string>
+  <string name="title_pref_nvda_remote_profiles">Tilkoblingsprofiler</string>
+  <string name="title_pref_add_nvda_remote_profile">Legg til tilkoblingsprofil</string>
+  <string name="nvda_remote_profile_new_name">Tilkoblingsprofil <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">En tilkoblingsprofil heter allerede <xliff:g id="name" example="Kontor">%1$s</xliff:g></string>
+  <string name="shortcut_nvda_remote_connect_link">Koble til med NVDA Remote-lenke</string>
+  <string name="nvda_remote_no_link">Ingen NVDA Remote-lenke i elementet i fokus eller på utklippstavlen</string>
+  <string name="nvda_remote_allow_control">Vil du la <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> styre denne telefonen?</string>
+  <string name="title_app_widgets">Appmoduler</string>
+  <string name="app_widgets_add">Legg til modul</string>
+  <string name="shortcut_read_app_widget">Les opp modul: <xliff:g id="name" example="Vær: Varsel">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">Modulen er ikke tilgjengelig</string>
+  <string name="app_widget_no_text">Ingen tekst i modulen</string>
+  <string name="app_widget_show_text">Vis tekst</string>
+  <string name="app_widget_configure">Modulinnstillinger</string>
+  <string name="app_widget_rename">Gi nytt navn</string>
+  <string name="app_widget_remove">Fjern</string>
+  <string name="app_widget_remove_title">Vil du fjerne <xliff:g id="name" example="Vær: Varsel">%1$s</xliff:g>?</string>
+  <string name="app_widget_not_added">Modulen ble ikke lagt til</string>
+  <string name="app_widgets_full">Maksimalt antall moduler er nådd</string>
+  <string name="app_widgets_none_installed">Ingen apper med moduler</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Vær">%1$s</xliff:g>: <xliff:g id="value" example="Varsel">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Moduler i statusopplesning</string>
 </resources>

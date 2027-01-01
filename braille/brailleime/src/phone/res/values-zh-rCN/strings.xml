@@ -67,10 +67,10 @@
   <string name="gesture_direction_right">向右</string>
   <string name="gesture_direction_up">向上</string>
   <string name="gesture_direction_down">向下</string>
-  <string name="gesture_swipe_one_finger">向%1$s滑动</string>
-  <string name="gesture_swipe_multiple_fingers">用 %2$s 根手指向%1$s滑动</string>
-  <string name="gesture_hold_and_swipe_one_finger">长按“%1$s”，然后用另一根手指在任意位置向%2$s滑动</string>
-  <string name="gesture_hold_and_swipe_multiple_finger">长按“%1$s”，然后用 %3$s 根手指在任意位置向%2$s滑动</string>
+  <string name="gesture_swipe_one_finger">%1$s滑动</string>
+  <string name="gesture_swipe_multiple_fingers">用 %2$s 根手指%1$s滑动</string>
+  <string name="gesture_hold_and_swipe_one_finger">长按“%1$s”，然后用另一根手指在任意位置%2$s滑动</string>
+  <string name="gesture_hold_and_swipe_multiple_finger">长按“%1$s”，然后用 %3$s 根手指在任意位置%2$s滑动</string>
   <string name="gesture1_or_gesture2">“%1$s”或“%2$s”</string>
   <string name="review_gesture_format">%1$s：%2$s</string>
   <string name="review_gestures_review_all_button">所有手势</string>
@@ -351,4 +351,15 @@
     <string name="title_pref_ignored_edge_right">右边缘</string>
     <string name="value_ignored_edge_off">关闭</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> 厘米</string>
+  <string name="title_pref_braille_expand_abbreviations">展开缩写</string>
+  <string name="title_pref_braille_abbreviations">缩写</string>
+  <string name="title_pref_dot_hold_delay">按住点延迟</string>
+  <string name="value_dot_hold_delay_system">系统默认（<xliff:g id="milliseconds" example="400">%1$s</xliff:g> 毫秒）</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> 毫秒</string>
+  <string name="gesture_dot_start_swipe">从<xliff:g id="dot" example="dot 4">%2$s</xliff:g><xliff:g id="direction" example="向右">%1$s</xliff:g>滑动</string>
+  <string name="braille_keyboard_sandfly_commands">SandFly 命令</string>
+  <string name="braille_gesture_add_command">添加命令</string>
+  <string name="braille_gesture_change_command">更改命令</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">从点滑动</string>
+  <string name="custom_gesture_conflict_replace">此手势目前用于“<xliff:g id="action" example="Add space">%1$s</xliff:g>”。要替换吗？</string>
 </resources>

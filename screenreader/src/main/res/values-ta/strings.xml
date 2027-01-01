@@ -1371,7 +1371,7 @@
     <string name="battery_optimization_notification_title">பேட்டரி மேம்படுத்தல் SandFly-ஐ நிறுத்தக்கூடும்</string>
     <string name="battery_optimization_notification_text">இந்த மொபைலில், ஸ்கிரீன் ஆஃப் ஆன பிறகு பேட்டரி சேமிப்பானால் SandFlyஐ நிறுத்த முடியும், எனவே அது மறுதொடக்கம் செய்யப்படும் வரை அமைதியாக இருக்கும். பேட்டரி மேம்படுத்தலைத் திறக்க தட்டவும், எல்லா பயன்பாடுகளையும் தேர்வு செய்யவும், SandFlyஐக் கண்டறிந்து, மேம்படுத்த வேண்டாம் என்பதைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="title_pref_mute_speech_while_recording">பதிவு செய்யும் போது அமைதி</string>
-    <string name="summary_pref_mute_speech_while_recording">ஹெட்ஃபோன்கள் இணைக்கப்படாமல் ஆப்ஸ் ரெக்கார்டு செய்யும் போது, SandFly உங்கள் சைகைகள், விசைகள் மற்றும் தட்டச்சு ஆகியவற்றிற்கு மட்டுமே பதிலளிக்கும், மேலும் அவை பதிவு செய்யப்படாமல் இருக்க, அறிவிப்புகள் போன்றவற்றில் அமைதியாக இருக்கும்.</string>
+    <string name="summary_pref_mute_speech_while_recording">ஹெட்ஃபோன்கள் இணைக்கப்படாமல் ஒரு ஆப்ஸ் ரெக்கார்டு செய்யும்போது, SandFly உங்கள் சைகைகள், விசைகள், தட்டச்சு ஆகியவற்றுக்கு மட்டுமே பேசி ஒலிகளை இயக்கும்; அறிவிப்புகள் போன்றவை ரெக்கார்டு ஆகாமல் இருக்க அவற்றுக்கு அமைதியாக இருக்கும்.</string>
     <string name="title_pref_switch_languages">மொழியை தானாக மாற்றவும்</string>
     <string name="title_pref_switch_dialects">பேச்சுவழக்கை தானாக மாற்றவும்</string>
     <string name="category_collapsed">சுருக்கப்பட்ட பகுதி</string>
@@ -4411,4 +4411,114 @@
     <string name="title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap">கீழ் வலது காலாண்டில் அழுத்திப் பிடித்து, பிறகு கீழ் வலது மூலையை மும்முறை தட்டுதல்</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise">கீழ் வலது காலாண்டில் அழுத்திப் பிடித்து, பிறகு 2 விரல்களால் கடிகார திசையில் சுழற்றுதல்</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise">கீழ் வலது காலாண்டில் அழுத்திப் பிடித்து, பிறகு 2 விரல்களால் கடிகார எதிர் திசையில் சுழற்றுதல்</string>
+  <string name="title_save_focused_image">ஃபோகஸ் செய்த உருப்படியின் ஸ்கிரீன்ஷாட்டைச் சேமி</string>
+  <string name="screenshot_saved">ஸ்கிரீன்ஷாட் சேமிக்கப்பட்டது</string>
+  <string name="screenshot_secure_window">இந்த ஆப்ஸ் ஸ்கிரீன்ஷாட்களைத் தடுக்கிறது</string>
+  <string name="speech_equalizer_imported">குரல் விளைவுகள் இறக்குமதி செய்யப்பட்டன</string>
+  <string name="speech_equalizer_file_not_read">இந்தக் கோப்பு SandFly குரல் விளைவுகள் கோப்பு அல்ல, அல்லது அதைப் படிக்க முடியவில்லை</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">அரபு உயிர்க்குறிகளையும் எழுத்து வடிவங்களையும் புறக்கணித்தல்</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ, ٱ ஆகியவை ا உடன் பொருந்தும்; ى, ي உடன் பொருந்தும்</string>
+  <plurals name="speech_dictionary_delete_entries"><item quantity="one"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g> இன் <xliff:g id="count" example="1">%1$d</xliff:g> உள்ளீட்டை நீக்கவா?</item><item quantity="other"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g> இன் அனைத்து <xliff:g id="count" example="12">%1$d</xliff:g> உள்ளீடுகளையும் நீக்கவா?</item></plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="App">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">சார்ஜிங் தொடங்கியது அல்லது நின்றது என அறிவித்தல்</string>
+  <string name="title_pref_announce_drag_and_drop">இழுத்து விடுதலை அறிவித்தல்</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">உரையாடல் பெட்டி, பாப்-அப் ஒலிகள் “சாளர மாற்றம்” ஒலிக்குப் பதிலாக ஒலிக்கும்</string>
+  <string name="title_pref_dialpad_digits_only">டயல்பேட் விசைகளில் இலக்கத்தை மட்டும் வாசித்தல்</string>
+  <string name="value_sound_or_speech_sound_and_speech">ஒலியை இயக்கிப் பேசு</string>
+  <string name="title_pref_audio_ducking_level">பின்னணி ஒலி குறைப்பு அளவு</string>
+  <string name="value_audio_ducking_level_media_volume">மீடியா ஒலியளவு <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">SandFly முடக்கப்பட்டிருக்கும்போது அல்லது இடைநிறுத்தப்பட்டிருக்கும்போது பிரகாசத்தை அதிகரித்தல்</string>
+  <string name="title_pref_typing_methods_listed">மாறுவதற்கான தட்டச்சு முறைகள்</string>
+  <string name="typing_methods_listed_none">மாறுவதற்குத் தட்டச்சு முறைகள் இல்லை</string>
+  <string name="typing_methods_listed_one">மாறுவதற்கு ஒரே ஒரு தட்டச்சு முறை மட்டுமே உள்ளது</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>, பயன்பாட்டில் உள்ளது</string>
+  <string name="app_shortcuts_none">ஷார்ட்கட்கள் இல்லை</string>
+  <string name="shizuku_service_not_started">Shizuku ஆல் SandFly இன் சேவையைத் தொடங்க முடியவில்லை</string>
+  <string name="shortcut_braille_command_line">பிரெய்லில் கட்டளையை டைப் செய்</string>
+  <string name="shortcut_keyboard_command_line">கீபோர்டில் கட்டளையை டைப் செய்</string>
+  <string name="typed_command_prompt">கட்டளையை டைப் செய்யவும்</string>
+  <string name="typed_command_closed">கட்டளை உள்ளீடு மூடப்பட்டது</string>
+  <string name="typed_command_no_history">டைப் செய்த கட்டளைகள் இல்லை</string>
+  <string name="shortcut_title_keyboard_keys">கீபோர்டு விசைகள்</string>
+  <string name="shortcut_press_key_tab">Tab ஐ அழுத்து</string>
+  <string name="shortcut_press_key_shift_tab">Shift+Tab ஐ அழுத்து</string>
+  <string name="shortcut_press_key_escape">Escape ஐ அழுத்து</string>
+  <string name="shortcut_press_key_enter">Enter ஐ அழுத்து</string>
+  <string name="shortcut_press_key_up">மேல் அம்புக்குறியை அழுத்து</string>
+  <string name="shortcut_press_key_down">கீழ் அம்புக்குறியை அழுத்து</string>
+  <string name="shortcut_press_key_left">இடது அம்புக்குறியை அழுத்து</string>
+  <string name="shortcut_press_key_right">வலது அம்புக்குறியை அழுத்து</string>
+  <string name="shortcut_press_key_home">Home ஐ அழுத்து</string>
+  <string name="shortcut_press_key_end">End ஐ அழுத்து</string>
+  <string name="shortcut_press_key_page_up">Page Up ஐ அழுத்து</string>
+  <string name="shortcut_press_key_page_down">Page Down ஐ அழுத்து</string>
+  <string name="shortcut_press_key_function">F%1$d ஐ அழுத்து</string>
+  <string name="shortcut_press_key_forward_delete">Forward Delete ஐ அழுத்து</string>
+  <string name="shortcut_key_modifier_control">அடுத்த விசைக்கு Control</string>
+  <string name="shortcut_key_modifier_alt">அடுத்த விசைக்கு Alt</string>
+  <string name="shortcut_key_modifier_shift">அடுத்த விசைக்கு Shift</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> முடக்கப்பட்டது</string>
+  <string name="keyboard_keys_need_shizuku">உரைப் புலங்களுக்கு வெளியே கீபோர்டு விசைகளுக்கு Shizuku தேவை</string>
+  <string name="shortcut_toggle_braille_speech">பேச்சைப் பிரெய்ல் காட்சியில் காட்டுதலை இயக்கு அல்லது முடக்கு</string>
+  <string name="braille_display_shows_speech">பிரெய்ல் காட்சி பேச்சைக் காட்டுகிறது</string>
+  <string name="braille_display_shows_focus">பிரெய்ல் காட்சி ஃபோகஸ் செய்த உருப்படியைக் காட்டுகிறது</string>
+  <string name="command_braille_gestures">பிரெய்ல் சைகைகள்</string>
+  <string name="command_no_braille_gestures">பிரெய்ல் சைகைகள் இல்லை</string>
+  <string name="command_add_braille_gesture">பிரெய்ல் சைகையைச் சேர்</string>
+  <string name="command_remove_braille_gesture">பிரெய்ல் சைகையை அகற்று</string>
+  <string name="command_no_handwriting_gestures">கையெழுத்து விசைப்பலகை சைகைகள் இல்லை</string>
+  <string name="command_add_handwriting_gesture">கையெழுத்து விசைப்பலகை சைகையைச் சேர்</string>
+  <string name="command_remove_handwriting_gesture">கையெழுத்து விசைப்பலகை சைகையை அகற்று</string>
+  <string name="braille_gesture_record_prompt">பிரெய்ல் சைகையைச் செய்யவும்</string>
+  <string name="braille_mode_typing">டைப் செய்தல்</string>
+  <string name="handwriting_action_command">SandFly கட்டளை</string>
+  <string name="shortcut_braille_notes">பிரெய்ல் குறிப்புகளைத் திற</string>
+  <string name="title_pref_braille_notes">பிரெய்ல் குறிப்புகள்</string>
+  <string name="shortcut_character_count_of_focused_item">ஃபோகஸ் செய்த உருப்படியின் எழுத்து எண்ணிக்கை</string>
+  <plurals name="character_count_selected"><item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> தேர்ந்தெடுக்கப்பட்டது</item><item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> தேர்ந்தெடுக்கப்பட்டன</item></plurals>
+  <string name="value_typing_long_press_off">முடக்கப்பட்டுள்ளது</string>
+  <string name="title_pref_mirror_gestures_rtl">வலமிருந்து இடமாக எழுதும் மொழிகளில் சைகைகளைப் பிரதிபலித்தல்</string>
+  <string name="title_pref_volume_keys_text_navigation">ஒலியளவு பட்டன்கள் உரையில் நகரும்</string>
+  <string name="summary_pref_volume_keys_text_navigation">வாசிப்புக் கட்டுப்பாடு எழுத்துகள், சொற்கள், வரிகள், வாக்கியங்கள் அல்லது பத்திகள் ஆக இருக்கும்போது, ஒலியளவு கூட்டும் பட்டன் முந்தையதற்கும் ஒலியளவு குறைக்கும் பட்டன் அடுத்ததற்கும் நகரும்</string>
+  <string name="title_pref_volume_change_speech_locked">திரை பூட்டப்பட்டிருக்கும்போது ஒலியளவு மாற்றங்களை வாசித்தல்</string>
+  <string name="title_pref_keyboard_typing_sounds">தட்டச்சு ஒலிகள்</string>
+  <string name="title_pref_speak_password_keys">ஹெட்ஃபோன்கள் இல்லாமல் கடவுச்சொல் விசைகளை வாசித்தல்</string>
+  <string name="shortcut_typing_method_menu">தட்டச்சு முறை மெனு</string>
+  <string name="gigaam_custom_model_choose">GGUF வடிவத்தில் உள்ள GigaAM v3 அல்லது v4 மாடல் கோப்பைத் தேர்ந்தெடுக்கவும்</string>
+  <string name="gigaam_custom_model_not_gigaam">GGUF வடிவத்தில் உள்ள GigaAM v3 அல்லது v4 மாடல் கோப்பு அல்ல</string>
+  <string name="shortcut_nvda_remote_gesture_keys">NVDA Remote சைகை விசைகளை இயக்கு அல்லது முடக்கு</string>
+  <string name="nvda_remote_gesture_keys_on">சைகை விசைகள் இயக்கத்தில்</string>
+  <string name="nvda_remote_gesture_keys_off">சைகை விசைகள் முடக்கத்தில்</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">முதலில் “NVDA Remote சைகை விசைகளை இயக்கு அல்லது முடக்கு” என்பதற்கு ஒரு சைகையை ஒதுக்கவும்</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">சைகை விசைகளைப் பயன்படுத்துதல்</string>
+  <string name="title_pref_nvda_remote_gesture_keys">சைகை விசைகள்</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">சைகை விசைகளை மீட்டமை</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">சைகை விசைகளை இயல்பு விசைகளுக்கு மீட்டமைக்கவா?</string>
+  <string name="nvda_remote_gesture_key_modifiers">மாற்றி விசைகள்</string>
+  <string name="nvda_remote_key_applications">Applications</string>
+  <string name="title_pref_nvda_remote_profiles">இணைப்புச் சுயவிவரங்கள்</string>
+  <string name="title_pref_add_nvda_remote_profile">இணைப்புச் சுயவிவரத்தைச் சேர்</string>
+  <string name="nvda_remote_profile_new_name">இணைப்புச் சுயவிவரம் <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken"><xliff:g id="name" example="Office">%1$s</xliff:g> என்ற பெயரில் ஏற்கனவே ஓர் இணைப்புச் சுயவிவரம் உள்ளது</string>
+  <string name="shortcut_nvda_remote_connect_link">NVDA Remote இணைப்பு மூலம் இணை</string>
+  <string name="nvda_remote_no_link">ஃபோகஸ் செய்த உருப்படியிலோ கிளிப்போர்டிலோ NVDA Remote இணைப்பு இல்லை</string>
+  <string name="nvda_remote_allow_control">இந்த ஃபோனைக் கட்டுப்படுத்த <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> ஐ அனுமதிக்கவா?</string>
+  <string name="title_app_widgets">ஆப்ஸ் விட்ஜெட்டுகள்</string>
+  <string name="app_widgets_add">விட்ஜெட்டைச் சேர்</string>
+  <string name="shortcut_read_app_widget">விட்ஜெட்டைப் படி: <xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">விட்ஜெட் கிடைக்கவில்லை</string>
+  <string name="app_widget_no_text">விட்ஜெட்டில் உரை இல்லை</string>
+  <string name="app_widget_show_text">உரையைக் காட்டு</string>
+  <string name="app_widget_configure">விட்ஜெட் அமைப்புகள்</string>
+  <string name="app_widget_rename">மறுபெயரிடு</string>
+  <string name="app_widget_remove">அகற்று</string>
+  <string name="app_widget_remove_title"><xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g> ஐ அகற்றவா?</string>
+  <string name="app_widget_not_added">விட்ஜெட் சேர்க்கப்படவில்லை</string>
+  <string name="app_widgets_full">விட்ஜெட் வரம்பை அடைந்துவிட்டது</string>
+  <string name="app_widgets_none_installed">விட்ஜெட்டுகள் உள்ள ஆப்ஸ் இல்லை</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Weather">%1$s</xliff:g>: <xliff:g id="value" example="Forecast">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">நிலை வாசிப்பில் உள்ள விட்ஜெட்டுகள்</string>
 </resources>

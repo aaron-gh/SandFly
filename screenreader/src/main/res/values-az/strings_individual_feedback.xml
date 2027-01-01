@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Kilidin açılması</string>
     <string name="individual_vibration_braille_space_or_cursor">Brayl klaviaturası: boşluq və ya kursoru hərəkət etdirmək</string>
     <string name="individual_vibration_braille_delete">Brayl klaviaturası: simvol silmək</string>
+  <string name="individual_sound_password_field">Parol sahəsi</string>
+  <string name="individual_sound_required_field">Məcburi sahə</string>
+  <string name="individual_sound_progress_changed">İrəliləyiş dəyişdi</string>
+  <string name="individual_sound_drag_started">Sürükləmə başladı</string>
+  <string name="individual_sound_drag_dropped">Sürüklənən element buraxıldı</string>
+  <string name="individual_sound_drag_cancelled">Sürükləmə ləğv edildi</string>
+  <string name="individual_sound_notification_removed">Bildiriş bağlandı</string>
+  <string name="individual_sound_notifications_cleared">Bütün bildirişlər təmizləndi</string>
+  <string name="individual_sound_charging_started">Şarj başladı</string>
+  <string name="individual_sound_charging_stopped">Şarj dayandı</string>
+  <string name="individual_sound_battery_low">Batareya azdır</string>
+  <string name="individual_sound_quick_tasks_ended">Sürətli tapşırıqlar bitdi</string>
 </resources>

@@ -67,4 +67,17 @@
     <string name="ai_service_error_with_details">AI ဝန်ဆောင်မှုက မဖြေနိုင်ပါ၊ အမှား <xliff:g id="http_status" example="400">%1$d</xliff:g>- <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">AI အဖြေများ၏ ဘာသာစကား</string>
     <string name="ai_answer_language_source">မေးခွန်း သို့မဟုတ် စာသား၏ ဘာသာစကား</string>
+    <string name="gemini_api_key_hint_numbered">API သော့ <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set">
+        <item quantity="other">သော့ <xliff:g id="count" example="3">%1$d</xliff:g> ခု သတ်မှတ်ထားသည်</item>
+    </plurals>
+    <string name="gemini_api_key_paste">သော့များ ကူးထည့်ရန်</string>
+    <string name="gemini_api_key_paste_empty">ကလစ်ဘုတ် ဗလာဖြစ်နေသည်</string>
+    <string name="gemini_api_key_paste_none_new">ကလစ်ဘုတ်တွင် သော့အသစ် မရှိပါ</string>
+    <plurals name="gemini_api_key_pasted">
+        <item quantity="other">သော့ <xliff:g id="count" example="3">%1$d</xliff:g> ခု ကူးထည့်လိုက်သည်</item>
+    </plurals>
+    <plurals name="gemini_api_key_pasted_skipped">
+        <item quantity="other">သော့ <xliff:g id="count" example="50">%1$d</xliff:g> ခု ကူးထည့်လိုက်သည်။ ကျန်သည်များကို ချန်ထားသည်</item>
+    </plurals>
 </resources>

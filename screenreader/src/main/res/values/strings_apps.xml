@@ -6,9 +6,9 @@
 
     <!--
       Source: An utterance template for announcing the current volume for a particular stream (e.g. music, alarm, etc) after changes have been made.
-      Description: This is spoken to the user. The value comes first, so it is heard without waiting for the stream name. [CHAR_LIMIT=NONE]
+      This is spoken to the user. The value comes first, so it is heard without waiting for the stream name. [CHAR_LIMIT=NONE]
     -->
-    <string name="template_stream_volume_set" tools:ignore="MissingTranslation"><xliff:g id="percent" example="60">%2$d</xliff:g> percent, <xliff:g id="stream_name" example="Music">%1$s</xliff:g> volume</string>
+    <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> percent, <xliff:g id="stream_name" example="Music">%1$s</xliff:g> volume</string>
 
     <!--
       Source: An utterance template for announcing mute for a particular stream (e.g. music, alarm,

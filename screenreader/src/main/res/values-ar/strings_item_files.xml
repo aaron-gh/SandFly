@@ -110,4 +110,15 @@
         <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> إيماءة</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> إيماءة</item>
     </plurals>
+    <string name="item_file_not_utf8">هذا الملف ليس نصًا بترميز UTF-8 ولم يتم استيراده</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="zero">عدد إدخالات القاموس في الملف لنصوص لها إدخال بالفعل باستبدال آخر: <xliff:g id="count" example="3">%d</xliff:g>.</item>
+        <item quantity="one">إدخال قاموس واحد في الملف لنص له إدخال بالفعل باستبدال آخر.</item>
+        <item quantity="two">إدخالا قاموس في الملف لنصين لهما إدخال بالفعل باستبدال آخر.</item>
+        <item quantity="few">عدد إدخالات القاموس في الملف لنصوص لها إدخال بالفعل باستبدال آخر: <xliff:g id="count" example="3">%d</xliff:g>.</item>
+        <item quantity="many">عدد إدخالات القاموس في الملف لنصوص لها إدخال بالفعل باستبدال آخر: <xliff:g id="count" example="3">%d</xliff:g>.</item>
+        <item quantity="other">عدد إدخالات القاموس في الملف لنصوص لها إدخال بالفعل باستبدال آخر: <xliff:g id="count" example="3">%d</xliff:g>.</item>
+    </plurals>
+    <string name="item_file_replace_entries">استبدال</string>
+    <string name="item_file_keep_entries">الاحتفاظ بالحالية</string>
 </resources>

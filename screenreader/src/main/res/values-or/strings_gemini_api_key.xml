@@ -67,4 +67,20 @@
     <string name="ai_service_error_with_details">AI ସେବା ଉତ୍ତର ଦେଇପାରିଲା ନାହିଁ, ତ୍ରୁଟି <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">AI ଉତ୍ତରର ଭାଷା</string>
     <string name="ai_answer_language_source">ପ୍ରଶ୍ନ କିମ୍ବା ଟେକ୍ସଟର ଭାଷା</string>
+    <string name="gemini_api_key_hint_numbered">API କୀ <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set">
+    <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>ଟି କୀ ସେଟ ହୋଇଛି</item>
+    <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g>ଟି କୀ ସେଟ ହୋଇଛି</item>
+  </plurals>
+    <string name="gemini_api_key_paste">କୀ ପେଷ୍ଟ କରନ୍ତୁ</string>
+    <string name="gemini_api_key_paste_empty">କ୍ଲିପବୋର୍ଡ ଖାଲି ଅଛି</string>
+    <string name="gemini_api_key_paste_none_new">କ୍ଲିପବୋର୍ଡରେ କୌଣସି ନୂଆ କୀ ନାହିଁ</string>
+    <plurals name="gemini_api_key_pasted">
+    <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>ଟି କୀ ପେଷ୍ଟ ହେଲା</item>
+    <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g>ଟି କୀ ପେଷ୍ଟ ହେଲା</item>
+  </plurals>
+    <plurals name="gemini_api_key_pasted_skipped">
+    <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>ଟି କୀ ପେଷ୍ଟ ହେଲା; ଅନ୍ୟଗୁଡ଼ିକ ବାଦ ଦିଆଗଲା</item>
+    <item quantity="other"><xliff:g id="count" example="50">%1$d</xliff:g>ଟି କୀ ପେଷ୍ଟ ହେଲା; ଅନ୍ୟଗୁଡ଼ିକ ବାଦ ଦିଆଗଲା</item>
+  </plurals>
 </resources>

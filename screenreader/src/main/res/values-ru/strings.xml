@@ -1353,7 +1353,7 @@
   <string name="title_pref_speak_in_phrases">Передавать длинный текст по одному предложению</string>
   <string name="summary_pref_speak_in_phrases">Для синтезаторов, которые медленно останавливают речь, например Gryphon: при переходе к другому элементу чтение длинного текста прекращается сразу. Многие синтезаторы делают более длинные паузы между предложениями, переданными по отдельности. Если ваш синтезатор быстро останавливает речь, оставьте этот параметр отключённым.</string>
   <string name="title_pref_mute_speech_while_recording">Без речи во время записи</string>
-  <string name="summary_pref_mute_speech_while_recording">Когда приложение ведёт запись без подключённых наушников, SandFly озвучивает только отклики на ваши жесты, нажатия клавиш и ввод текста. Уведомления и другие события не озвучиваются, чтобы они не попали в запись.</string>
+  <string name="summary_pref_mute_speech_while_recording">Когда приложение ведёт запись без подключённых наушников, SandFly произносит текст и воспроизводит звуки только в ответ на ваши жесты, нажатия клавиш и ввод текста и не озвучивает, например, уведомления, чтобы они не попали в запись.</string>
   <string name="title_pref_switch_languages">Автоматически переключать язык</string>
   <string name="title_pref_switch_dialects">Автоматически переключать диалект</string>
   <string name="title_pref_speak_nav_bar_buttons">Озвучивать кнопки панели навигации</string>
@@ -4498,4 +4498,124 @@
     <string name="value_text_recognition_script_latin">Латиница</string>
     <string name="speech_dictionary_entry_exists">Для этого текста уже есть запись</string>
   <string name="sandfly_service_intro">SandFly озвучивает текст, чтобы вы могли пользоваться устройством, не глядя на экран. Эта функция помогает людям с нарушениями зрения.</string>
+  <string name="title_save_focused_image">Сохранить снимок элемента в фокусе</string>
+  <string name="screenshot_saved">Снимок экрана сохранён</string>
+  <string name="screenshot_secure_window">Это приложение блокирует снимки экрана</string>
+  <string name="speech_equalizer_imported">Голосовые эффекты импортированы</string>
+  <string name="speech_equalizer_file_not_read">Этот файл не является файлом голосовых эффектов SandFly или не может быть прочитан</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Игнорировать арабские диакритические знаки и формы букв</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ и ٱ соответствуют ا; ى соответствует ي</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="one"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g>: удалить <xliff:g id="count" example="1">%1$d</xliff:g> запись?</item>
+        <item quantity="few"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g>: удалить все <xliff:g id="count" example="3">%1$d</xliff:g> записи?</item>
+        <item quantity="many"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g>: удалить все <xliff:g id="count" example="12">%1$d</xliff:g> записей?</item>
+        <item quantity="other"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g>: удалить все <xliff:g id="count" example="12">%1$d</xliff:g> записи?</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="Приложение">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">Сообщать о начале и окончании зарядки</string>
+  <string name="title_pref_announce_drag_and_drop">Сообщать о перетаскивании</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">Звуки диалогов и всплывающих окон вместо звука «Смена окна»</string>
+  <string name="title_pref_dialpad_digits_only">Произносить только цифру на клавишах номеронабирателя</string>
+  <string name="value_sound_or_speech_sound_and_speech">Воспроизводить звук и произносить</string>
+  <string name="title_pref_audio_ducking_level">Уровень приглушения звука приложений</string>
+  <string name="value_audio_ducking_level_media_volume">Громкость мультимедиа <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">Повышать яркость, когда SandFly отключён или приостановлен</string>
+  <string name="title_pref_typing_methods_listed">Способы ввода для переключения</string>
+  <string name="typing_methods_listed_none">Нет способов ввода для переключения</string>
+  <string name="typing_methods_listed_one">Только один способ ввода для переключения</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Удерживайте палец на нужной клавише, затем отпустите">%1$s</xliff:g>, используется</string>
+  <string name="app_shortcuts_none">Нет ярлыков</string>
+  <string name="shizuku_service_not_started">Shizuku не удалось запустить службу SandFly</string>
+  <string name="shortcut_braille_command_line">Ввести команду шрифтом Брайля</string>
+  <string name="shortcut_keyboard_command_line">Ввести команду на клавиатуре</string>
+  <string name="typed_command_prompt">Введите команду</string>
+  <string name="typed_command_closed">Ввод команды закрыт</string>
+  <string name="typed_command_no_history">Нет введённых команд</string>
+  <string name="shortcut_title_keyboard_keys">Клавиши клавиатуры</string>
+  <string name="shortcut_press_key_tab">Нажать Tab</string>
+  <string name="shortcut_press_key_shift_tab">Нажать Shift+Tab</string>
+  <string name="shortcut_press_key_escape">Нажать Escape</string>
+  <string name="shortcut_press_key_enter">Нажать Enter</string>
+  <string name="shortcut_press_key_up">Нажать стрелку вверх</string>
+  <string name="shortcut_press_key_down">Нажать стрелку вниз</string>
+  <string name="shortcut_press_key_left">Нажать стрелку влево</string>
+  <string name="shortcut_press_key_right">Нажать стрелку вправо</string>
+  <string name="shortcut_press_key_home">Нажать Home</string>
+  <string name="shortcut_press_key_end">Нажать End</string>
+  <string name="shortcut_press_key_page_up">Нажать Page Up</string>
+  <string name="shortcut_press_key_page_down">Нажать Page Down</string>
+  <string name="shortcut_press_key_function">Нажать F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">Нажать Delete (удаление вперёд)</string>
+  <string name="shortcut_key_modifier_control">Control для следующей клавиши</string>
+  <string name="shortcut_key_modifier_alt">Alt для следующей клавиши</string>
+  <string name="shortcut_key_modifier_shift">Shift для следующей клавиши</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> отключён</string>
+  <string name="keyboard_keys_need_shizuku">Для клавиш клавиатуры вне текстовых полей требуется Shizuku</string>
+  <string name="shortcut_toggle_braille_speech">Включить или отключить показ речи на дисплее Брайля</string>
+  <string name="braille_display_shows_speech">Дисплей Брайля показывает речь</string>
+  <string name="braille_display_shows_focus">Дисплей Брайля показывает элемент в фокусе</string>
+  <string name="command_braille_gestures">Жесты Брайля</string>
+  <string name="command_no_braille_gestures">Нет жестов Брайля</string>
+  <string name="command_add_braille_gesture">Добавить жест Брайля</string>
+  <string name="command_remove_braille_gesture">Удалить жест Брайля</string>
+  <string name="command_no_handwriting_gestures">Нет жестов рукописной клавиатуры</string>
+  <string name="command_add_handwriting_gesture">Добавить жест рукописной клавиатуры</string>
+  <string name="command_remove_handwriting_gesture">Удалить жест рукописной клавиатуры</string>
+  <string name="braille_gesture_record_prompt">Выполните жест Брайля</string>
+  <string name="braille_mode_typing">Ввод текста</string>
+  <string name="handwriting_action_command">Команда SandFly</string>
+  <string name="shortcut_braille_notes">Открыть заметки Брайля</string>
+  <string name="title_pref_braille_notes">Заметки Брайля</string>
+  <string name="shortcut_character_count_of_focused_item">Количество символов в элементе в фокусе</string>
+  <plurals name="character_count_selected">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> выделен</item>
+        <item quantity="few"><xliff:g id="count" example="3">%d</xliff:g> выделено</item>
+        <item quantity="many"><xliff:g id="count" example="5">%d</xliff:g> выделено</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> выделено</item>
+    </plurals>
+  <string name="value_typing_long_press_off">Выкл.</string>
+  <string name="title_pref_mirror_gestures_rtl">Зеркально отражать жесты в языках с письмом справа налево</string>
+  <string name="title_pref_volume_keys_text_navigation">Клавиши громкости перемещают по тексту</string>
+  <string name="summary_pref_volume_keys_text_navigation">Когда выбран элемент управления чтением «Символы», «Слова», «Строки», «Предложения» или «Абзацы», клавиша увеличения громкости перемещает к предыдущему, а клавиша уменьшения громкости — к следующему</string>
+  <string name="title_pref_volume_change_speech_locked">Озвучивать изменение громкости на заблокированном экране</string>
+  <string name="title_pref_keyboard_typing_sounds">Звуки ввода</string>
+  <string name="title_pref_speak_password_keys">Озвучивать клавиши при вводе пароля без наушников</string>
+  <string name="shortcut_typing_method_menu">Меню способов ввода</string>
+  <string name="gigaam_custom_model_choose">Выберите файл модели GigaAM v3 или v4 в формате GGUF</string>
+  <string name="gigaam_custom_model_not_gigaam">Это не файл модели GigaAM v3 или v4 в формате GGUF</string>
+  <string name="shortcut_nvda_remote_gesture_keys">Включить или отключить клавиши жестов NVDA Remote</string>
+  <string name="nvda_remote_gesture_keys_on">Клавиши жестов включены</string>
+  <string name="nvda_remote_gesture_keys_off">Клавиши жестов отключены</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Сначала назначьте жест команде «Включить или отключить клавиши жестов NVDA Remote»</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Использовать клавиши жестов</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Клавиши жестов</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">Сбросить клавиши жестов</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">Восстановить клавиши жестов по умолчанию?</string>
+  <string name="nvda_remote_gesture_key_modifiers">Клавиши-модификаторы</string>
+  <string name="nvda_remote_key_applications">Контекстное меню</string>
+  <string name="title_pref_nvda_remote_profiles">Профили подключения</string>
+  <string name="title_pref_add_nvda_remote_profile">Добавить профиль подключения</string>
+  <string name="nvda_remote_profile_new_name">Профиль подключения <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">Профиль подключения с именем <xliff:g id="name" example="Office">%1$s</xliff:g> уже существует</string>
+  <string name="shortcut_nvda_remote_connect_link">Подключиться по ссылке NVDA Remote</string>
+  <string name="nvda_remote_no_link">Нет ссылки NVDA Remote в элементе в фокусе или в буфере обмена</string>
+  <string name="nvda_remote_allow_control">Разрешить <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> управлять этим телефоном?</string>
+  <string name="title_app_widgets">Виджеты приложений</string>
+  <string name="app_widgets_add">Добавить виджет</string>
+  <string name="shortcut_read_app_widget">Прочитать виджет: <xliff:g id="name" example="Погода: Прогноз">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">Виджет недоступен</string>
+  <string name="app_widget_no_text">В виджете нет текста</string>
+  <string name="app_widget_show_text">Показать текст</string>
+  <string name="app_widget_configure">Настройки виджета</string>
+  <string name="app_widget_rename">Переименовать</string>
+  <string name="app_widget_remove">Удалить</string>
+  <string name="app_widget_remove_title">Удалить <xliff:g id="name" example="Погода: Прогноз">%1$s</xliff:g>?</string>
+  <string name="app_widget_not_added">Виджет не добавлен</string>
+  <string name="app_widgets_full">Достигнуто максимальное число виджетов</string>
+  <string name="app_widgets_none_installed">Нет приложений с виджетами</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Погода">%1$s</xliff:g>: <xliff:g id="value" example="Прогноз">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Виджеты в озвучивании состояния устройства</string>
 </resources>

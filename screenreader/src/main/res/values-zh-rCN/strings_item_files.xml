@@ -55,4 +55,8 @@
     <plurals name="item_file_count_gestures">
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g>个手势</item>
     </plurals>
+    <string name="item_file_not_utf8">此文件不是 UTF-8 文本，未导入</string>
+    <plurals name="item_file_dictionary_conflicts"><item quantity="other">文件中有 <xliff:g id="count" example="1">%d</xliff:g> 个词典条目针对的文本已有替换内容不同的条目。</item></plurals>
+    <string name="item_file_replace_entries">替换</string>
+    <string name="item_file_keep_entries">保留现有条目</string>
 </resources>

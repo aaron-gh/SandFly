@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">అన్‌లాక్</string>
     <string name="individual_vibration_braille_space_or_cursor">బ్రెయిలీ కీబోర్డ్: స్పేస్ లేదా కర్సర్‌ను తరలించడం</string>
     <string name="individual_vibration_braille_delete">బ్రెయిలీ కీబోర్డ్: అక్షరాన్ని తొలగించడం</string>
+  <string name="individual_sound_password_field">పాస్‌వర్డ్ ఫీల్డ్</string>
+  <string name="individual_sound_required_field">తప్పనిసరి ఫీల్డ్</string>
+  <string name="individual_sound_progress_changed">ప్రోగ్రెస్ మారింది</string>
+  <string name="individual_sound_drag_started">లాగడం ప్రారంభమైంది</string>
+  <string name="individual_sound_drag_dropped">లాగిన ఐటెమ్ డ్రాప్ చేయబడింది</string>
+  <string name="individual_sound_drag_cancelled">లాగడం రద్దు చేయబడింది</string>
+  <string name="individual_sound_notification_removed">నోటిఫికేషన్ తీసివేయబడింది</string>
+  <string name="individual_sound_notifications_cleared">అన్ని నోటిఫికేషన్‌లు క్లియర్ చేయబడ్డాయి</string>
+  <string name="individual_sound_charging_started">ఛార్జింగ్ ప్రారంభమైంది</string>
+  <string name="individual_sound_charging_stopped">ఛార్జింగ్ ఆగిపోయింది</string>
+  <string name="individual_sound_battery_low">బ్యాటరీ తక్కువగా ఉంది</string>
+  <string name="individual_sound_quick_tasks_ended">త్వరిత టాస్క్‌లు ముగిశాయి</string>
 </resources>

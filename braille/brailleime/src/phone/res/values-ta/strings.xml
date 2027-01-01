@@ -277,4 +277,15 @@
     <string name="title_pref_ignored_edge_right">வலது விளிம்பு</string>
     <string name="value_ignored_edge_off">முடக்கப்பட்டுள்ளது</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> செ.மீ</string>
+  <string name="title_pref_braille_expand_abbreviations">சுருக்கெழுத்துகளை விரிவாக்குதல்</string>
+  <string name="title_pref_braille_abbreviations">சுருக்கெழுத்துகள்</string>
+  <string name="title_pref_dot_hold_delay">புள்ளியைப் பிடித்திருக்கும் தாமதம்</string>
+  <string name="value_dot_hold_delay_system">கணினி இயல்புநிலை (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> மி.வி.)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> மி.வி.</string>
+  <string name="gesture_dot_start_swipe"><xliff:g id="dot" example="dot 4">%2$s</xliff:g> இலிருந்து <xliff:g id="direction" example="right">%1$s</xliff:g> ஸ்வைப் செய்தல்</string>
+  <string name="braille_keyboard_sandfly_commands">SandFly கட்டளைகள்</string>
+  <string name="braille_gesture_add_command">கட்டளையைச் சேர்</string>
+  <string name="braille_gesture_change_command">கட்டளையை மாற்று</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">புள்ளியிலிருந்து ஸ்வைப் செய்தல்</string>
+  <string name="custom_gesture_conflict_replace">இந்தச் சைகை \"<xliff:g id="action" example="Add space">%1$s</xliff:g>\" செயலுக்குப் பயன்படுத்தப்படுகிறது. அதை மாற்றவா?</string>
 </resources>

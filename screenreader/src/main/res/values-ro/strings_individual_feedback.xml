@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Deblocare</string>
     <string name="individual_vibration_braille_space_or_cursor">Tastatură Braille: spațiu sau mutarea cursorului</string>
     <string name="individual_vibration_braille_delete">Tastatură Braille: ștergerea unui caracter</string>
+  <string name="individual_sound_password_field">Câmp de parolă</string>
+  <string name="individual_sound_required_field">Câmp obligatoriu</string>
+  <string name="individual_sound_progress_changed">Progres modificat</string>
+  <string name="individual_sound_drag_started">A început tragerea</string>
+  <string name="individual_sound_drag_dropped">Elementul tras a fost plasat</string>
+  <string name="individual_sound_drag_cancelled">Tragerea a fost anulată</string>
+  <string name="individual_sound_notification_removed">Notificare închisă</string>
+  <string name="individual_sound_notifications_cleared">Toate notificările au fost șterse</string>
+  <string name="individual_sound_charging_started">Încărcarea a început</string>
+  <string name="individual_sound_charging_stopped">Încărcarea s-a oprit</string>
+  <string name="individual_sound_battery_low">Baterie descărcată</string>
+  <string name="individual_sound_quick_tasks_ended">Sarcinile rapide s-au încheiat</string>
 </resources>

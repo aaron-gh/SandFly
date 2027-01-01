@@ -4266,4 +4266,124 @@
         <item>Levá ruka: Q W E A S D</item>
         <item>Pravá ruka: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">Uložit snímek obrazovky položky s fokusem</string>
+  <string name="screenshot_saved">Snímek obrazovky uložen</string>
+  <string name="screenshot_secure_window">Tato aplikace blokuje snímky obrazovky</string>
+  <string name="speech_equalizer_imported">Hlasové efekty importovány</string>
+  <string name="speech_equalizer_file_not_read">Tento soubor není soubor hlasových efektů SandFly nebo ho nelze přečíst</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Ignorovat arabskou diakritiku a tvary písmen</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ a ٱ odpovídají ا; ى odpovídá ي</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="one">Smazat <xliff:g id="count" example="1">%1$d</xliff:g> položku pro <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+        <item quantity="few">Smazat všechny <xliff:g id="count" example="3">%1$d</xliff:g> položky pro <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+        <item quantity="many">Smazat všech <xliff:g id="count" example="1,5">%1$d</xliff:g> položky pro <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+        <item quantity="other">Smazat všech <xliff:g id="count" example="12">%1$d</xliff:g> položek pro <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="Aplikace">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">Oznamovat zahájení a ukončení nabíjení</string>
+  <string name="title_pref_announce_drag_and_drop">Oznamovat přetahování</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">Zvuky dialogů a vyskakovacích oken nahrazují Změnu okna</string>
+  <string name="title_pref_dialpad_digits_only">Na klávesách číselníku vyslovovat jen číslici</string>
+  <string name="value_sound_or_speech_sound_and_speech">Přehrát zvuk a vyslovit</string>
+  <string name="title_pref_audio_ducking_level">Úroveň zeslabení zvuku</string>
+  <string name="value_audio_ducking_level_media_volume">Hlasitost médií <xliff:g id="percent" example="20 %">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">Zvýšit jas, když je SandFly vypnut nebo pozastaven</string>
+  <string name="title_pref_typing_methods_listed">Způsoby psaní k přepínání</string>
+  <string name="typing_methods_listed_none">Žádné způsoby psaní k přepínání</string>
+  <string name="typing_methods_listed_one">Jen jeden způsob psaní k přepínání</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Podržením prstu vyberte libovolnou klávesu a pak prst zvedněte">%1$s</xliff:g>, používá se</string>
+  <string name="app_shortcuts_none">Žádné zkratky</string>
+  <string name="shizuku_service_not_started">Shizuku nemohlo spustit službu SandFly</string>
+  <string name="shortcut_braille_command_line">Napsat příkaz v Braillově písmu</string>
+  <string name="shortcut_keyboard_command_line">Napsat příkaz na klávesnici</string>
+  <string name="typed_command_prompt">Napište příkaz</string>
+  <string name="typed_command_closed">Zadávání příkazu zavřeno</string>
+  <string name="typed_command_no_history">Žádné napsané příkazy</string>
+  <string name="shortcut_title_keyboard_keys">Klávesy klávesnice</string>
+  <string name="shortcut_press_key_tab">Stisknout Tab</string>
+  <string name="shortcut_press_key_shift_tab">Stisknout Shift+Tab</string>
+  <string name="shortcut_press_key_escape">Stisknout Escape</string>
+  <string name="shortcut_press_key_enter">Stisknout Enter</string>
+  <string name="shortcut_press_key_up">Stisknout šipku nahoru</string>
+  <string name="shortcut_press_key_down">Stisknout šipku dolů</string>
+  <string name="shortcut_press_key_left">Stisknout šipku vlevo</string>
+  <string name="shortcut_press_key_right">Stisknout šipku vpravo</string>
+  <string name="shortcut_press_key_home">Stisknout Home</string>
+  <string name="shortcut_press_key_end">Stisknout End</string>
+  <string name="shortcut_press_key_page_up">Stisknout Page Up</string>
+  <string name="shortcut_press_key_page_down">Stisknout Page Down</string>
+  <string name="shortcut_press_key_function">Stisknout F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">Stisknout Delete</string>
+  <string name="shortcut_key_modifier_control">Control pro další klávesu</string>
+  <string name="shortcut_key_modifier_alt">Alt pro další klávesu</string>
+  <string name="shortcut_key_modifier_shift">Shift pro další klávesu</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> vypnuto</string>
+  <string name="keyboard_keys_need_shizuku">Klávesy klávesnice mimo textová pole vyžadují Shizuku</string>
+  <string name="shortcut_toggle_braille_speech">Zapnout nebo vypnout zobrazení řeči na hmatovém displeji</string>
+  <string name="braille_display_shows_speech">Hmatový displej zobrazuje řeč</string>
+  <string name="braille_display_shows_focus">Hmatový displej zobrazuje položku s fokusem</string>
+  <string name="command_braille_gestures">Braillská gesta</string>
+  <string name="command_no_braille_gestures">Žádná braillská gesta</string>
+  <string name="command_add_braille_gesture">Přidat braillské gesto</string>
+  <string name="command_remove_braille_gesture">Odebrat braillské gesto</string>
+  <string name="command_no_handwriting_gestures">Žádná gesta klávesnice pro psaní rukou</string>
+  <string name="command_add_handwriting_gesture">Přidat gesto klávesnice pro psaní rukou</string>
+  <string name="command_remove_handwriting_gesture">Odebrat gesto klávesnice pro psaní rukou</string>
+  <string name="braille_gesture_record_prompt">Proveďte braillské gesto</string>
+  <string name="braille_mode_typing">Psaní</string>
+  <string name="handwriting_action_command">Příkaz SandFly</string>
+  <string name="shortcut_braille_notes">Otevřít braillské poznámky</string>
+  <string name="title_pref_braille_notes">Braillské poznámky</string>
+  <string name="shortcut_character_count_of_focused_item">Počet znaků položky s fokusem</string>
+  <plurals name="character_count_selected">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> vybrán</item>
+        <item quantity="few"><xliff:g id="count" example="3">%d</xliff:g> vybrány</item>
+        <item quantity="many"><xliff:g id="count" example="1,5">%d</xliff:g> vybráno</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> vybráno</item>
+    </plurals>
+  <string name="value_typing_long_press_off">Vypnuto</string>
+  <string name="title_pref_mirror_gestures_rtl">Zrcadlit gesta v jazycích psaných zprava doleva</string>
+  <string name="title_pref_volume_keys_text_navigation">Tlačítka hlasitosti procházejí text</string>
+  <string name="summary_pref_volume_keys_text_navigation">Když je ovládání čtení nastaveno na Znaky, Slova, Řádky, Věty nebo Odstavce, zvýšení hlasitosti přejde na předchozí a snížení hlasitosti na další</string>
+  <string name="title_pref_volume_change_speech_locked">Vyslovovat změny hlasitosti při zamčené obrazovce</string>
+  <string name="title_pref_keyboard_typing_sounds">Zvuky psaní</string>
+  <string name="title_pref_speak_password_keys">Vyslovovat klávesy hesel bez sluchátek</string>
+  <string name="shortcut_typing_method_menu">Nabídka způsobů psaní</string>
+  <string name="gigaam_custom_model_choose">Vyberte soubor modelu GigaAM v3 nebo v4 ve formátu GGUF</string>
+  <string name="gigaam_custom_model_not_gigaam">Není soubor modelu GigaAM v3 nebo v4 ve formátu GGUF</string>
+  <string name="shortcut_nvda_remote_gesture_keys">Zapnout nebo vypnout klávesy gest NVDA Remote</string>
+  <string name="nvda_remote_gesture_keys_on">Klávesy gest zapnuty</string>
+  <string name="nvda_remote_gesture_keys_off">Klávesy gest vypnuty</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Nejprve přiřaďte gesto příkazu Zapnout nebo vypnout klávesy gest NVDA Remote</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Používat klávesy gest</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Klávesy gest</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">Resetovat klávesy gest</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">Resetovat klávesy gest na výchozí klávesy?</string>
+  <string name="nvda_remote_gesture_key_modifiers">Modifikační klávesy</string>
+  <string name="nvda_remote_key_applications">Aplikace</string>
+  <string name="title_pref_nvda_remote_profiles">Profily připojení</string>
+  <string name="title_pref_add_nvda_remote_profile">Přidat profil připojení</string>
+  <string name="nvda_remote_profile_new_name">Profil připojení <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">Profil připojení s názvem <xliff:g id="name" example="Kancelář">%1$s</xliff:g> už existuje</string>
+  <string name="shortcut_nvda_remote_connect_link">Připojit pomocí odkazu NVDA Remote</string>
+  <string name="nvda_remote_no_link">V položce s fokusem ani ve schránce není žádný odkaz NVDA Remote</string>
+  <string name="nvda_remote_allow_control">Povolit serveru <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> ovládat tento telefon?</string>
+  <string name="title_app_widgets">Widgety aplikací</string>
+  <string name="app_widgets_add">Přidat widget</string>
+  <string name="shortcut_read_app_widget">Přečíst widget: <xliff:g id="name" example="Počasí: Předpověď">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">Widget není k dispozici</string>
+  <string name="app_widget_no_text">Ve widgetu není žádný text</string>
+  <string name="app_widget_show_text">Zobrazit text</string>
+  <string name="app_widget_configure">Nastavení widgetu</string>
+  <string name="app_widget_rename">Přejmenovat</string>
+  <string name="app_widget_remove">Odebrat</string>
+  <string name="app_widget_remove_title">Odebrat <xliff:g id="name" example="Počasí: Předpověď">%1$s</xliff:g>?</string>
+  <string name="app_widget_not_added">Widget nebyl přidán</string>
+  <string name="app_widgets_full">Dosažen limit widgetů</string>
+  <string name="app_widgets_none_installed">Žádné aplikace s widgety</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Počasí">%1$s</xliff:g>: <xliff:g id="value" example="Předpověď">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Widgety v oznamování stavu</string>
 </resources>

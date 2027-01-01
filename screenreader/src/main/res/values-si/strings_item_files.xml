@@ -66,4 +66,11 @@
         <item quantity="one">ඉංගිත <xliff:g id="count" example="1">%d</xliff:g></item>
         <item quantity="other">ඉංගිත <xliff:g id="count" example="2">%d</xliff:g></item>
     </plurals>
+    <string name="item_file_not_utf8">මෙම ගොනුව UTF-8 පෙළ නොවන අතර ආයාත කළේ නැත</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one">ගොනුවේ ශබ්දකෝෂ ඇතුළත් කිරීම් <xliff:g id="count" example="1">%d</xliff:g>ක් වෙනත් ප්‍රතිස්ථාපනයක් සහිත ඇතුළත් කිරීමක් දැනටමත් ඇති පෙළක් සඳහා වේ.</item>
+        <item quantity="other">ගොනුවේ ශබ්දකෝෂ ඇතුළත් කිරීම් <xliff:g id="count" example="3">%d</xliff:g>ක් වෙනත් ප්‍රතිස්ථාපනයක් සහිත ඇතුළත් කිරීම් දැනටමත් ඇති පෙළ සඳහා වේ.</item>
+    </plurals>
+    <string name="item_file_replace_entries">ප්‍රතිස්ථාපනය කරන්න</string>
+    <string name="item_file_keep_entries">පවතින ඒවා තබා ගන්න</string>
 </resources>

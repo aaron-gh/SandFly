@@ -202,4 +202,6 @@
     <string name="brightness_needs_permission">ब्राइटनेस बदलण्यासाठी सिस्टम सेटिंग्ज सुधारित करण्याची अनुमती द्या.</string>
     <string name="brightness_adaptive_on">ब्राइटनेस बदलण्यासाठी अनुकूली ब्राइटनेस बंद करा.</string>
     <string name="telegram_replying_to"><xliff:g id="name" example="Ronan">%1$s</xliff:g> ला प्रत्युत्तर: <xliff:g id="text" example="What other features do you like?">%2$s</xliff:g></string>
+  <string name="template_accessibility_volume_change_increase"><xliff:g id="percent" example="60">%1$d</xliff:g> टक्के, अ‍ॅक्सेसिबिलिटी व्हॉल्यूम वाढवला</string>
+  <string name="template_accessibility_volume_change_decrease"><xliff:g id="percent" example="60">%1$d</xliff:g> टक्के, अ‍ॅक्सेसिबिलिटी व्हॉल्यूम कमी केला</string>
 </resources>

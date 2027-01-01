@@ -67,4 +67,20 @@
     <string name="ai_service_error_with_details">Η υπηρεσία AI δεν μπόρεσε να απαντήσει, σφάλμα <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">Γλώσσα απαντήσεων AI</string>
     <string name="ai_answer_language_source">Γλώσσα της ερώτησης ή του κειμένου</string>
+    <string name="gemini_api_key_hint_numbered">Κλειδί API <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set">
+        <item quantity="one">Ορίστηκε <xliff:g id="count" example="1">%1$d</xliff:g> κλειδί</item>
+        <item quantity="other">Ορίστηκαν <xliff:g id="count" example="3">%1$d</xliff:g> κλειδιά</item>
+    </plurals>
+    <string name="gemini_api_key_paste">Επικόλληση κλειδιών</string>
+    <string name="gemini_api_key_paste_empty">Το πρόχειρο είναι κενό</string>
+    <string name="gemini_api_key_paste_none_new">Δεν υπάρχουν νέα κλειδιά στο πρόχειρο</string>
+    <plurals name="gemini_api_key_pasted">
+        <item quantity="one">Επικολλήθηκε <xliff:g id="count" example="1">%1$d</xliff:g> κλειδί</item>
+        <item quantity="other">Επικολλήθηκαν <xliff:g id="count" example="3">%1$d</xliff:g> κλειδιά</item>
+    </plurals>
+    <plurals name="gemini_api_key_pasted_skipped">
+        <item quantity="one">Επικολλήθηκε <xliff:g id="count" example="1">%1$d</xliff:g> κλειδί· τα υπόλοιπα παραλείφθηκαν</item>
+        <item quantity="other">Επικολλήθηκαν <xliff:g id="count" example="50">%1$d</xliff:g> κλειδιά· τα υπόλοιπα παραλείφθηκαν</item>
+    </plurals>
 </resources>

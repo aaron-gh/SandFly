@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Lukituksen avaus</string>
     <string name="individual_vibration_braille_space_or_cursor">Pistekirjoitusnäppäimistö: välilyönti tai kohdistimen siirto</string>
     <string name="individual_vibration_braille_delete">Pistekirjoitusnäppäimistö: merkin poistaminen</string>
+  <string name="individual_sound_password_field">Salasanakenttä</string>
+  <string name="individual_sound_required_field">Pakollinen kenttä</string>
+  <string name="individual_sound_progress_changed">Edistyminen muuttui</string>
+  <string name="individual_sound_drag_started">Vetäminen aloitettu</string>
+  <string name="individual_sound_drag_dropped">Vedetty kohde pudotettu</string>
+  <string name="individual_sound_drag_cancelled">Vetäminen peruutettu</string>
+  <string name="individual_sound_notification_removed">Ilmoitus hylätty</string>
+  <string name="individual_sound_notifications_cleared">Kaikki ilmoitukset tyhjennetty</string>
+  <string name="individual_sound_charging_started">Lataus alkoi</string>
+  <string name="individual_sound_charging_stopped">Lataus loppui</string>
+  <string name="individual_sound_battery_low">Akun varaus vähissä</string>
+  <string name="individual_sound_quick_tasks_ended">Pikatehtävät päättyivät</string>
 </resources>

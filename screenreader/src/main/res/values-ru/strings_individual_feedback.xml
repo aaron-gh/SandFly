@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Разблокировка</string>
     <string name="individual_vibration_braille_delete">Брайлевская клавиатура: удаление символа</string>
     <string name="individual_vibration_braille_space_or_cursor">Брайлевская клавиатура: пробел или перемещение курсора</string>
+  <string name="individual_sound_password_field">Поле пароля</string>
+  <string name="individual_sound_required_field">Обязательное поле</string>
+  <string name="individual_sound_progress_changed">Прогресс изменился</string>
+  <string name="individual_sound_drag_started">Перетаскивание начато</string>
+  <string name="individual_sound_drag_dropped">Перетаскиваемый объект отпущен</string>
+  <string name="individual_sound_drag_cancelled">Перетаскивание отменено</string>
+  <string name="individual_sound_notification_removed">Уведомление закрыто</string>
+  <string name="individual_sound_notifications_cleared">Все уведомления удалены</string>
+  <string name="individual_sound_charging_started">Зарядка началась</string>
+  <string name="individual_sound_charging_stopped">Зарядка прекращена</string>
+  <string name="individual_sound_battery_low">Низкий заряд батареи</string>
+  <string name="individual_sound_quick_tasks_ended">«Быстрые задачи» завершены</string>
 </resources>

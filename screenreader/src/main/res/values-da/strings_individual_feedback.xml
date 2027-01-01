@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Oplåsning</string>
     <string name="individual_vibration_braille_space_or_cursor">Brailletastatur: mellemrum eller flytning af markøren</string>
     <string name="individual_vibration_braille_delete">Brailletastatur: sletning af et tegn</string>
+  <string name="individual_sound_password_field">Adgangskodefelt</string>
+  <string name="individual_sound_required_field">Påkrævet felt</string>
+  <string name="individual_sound_progress_changed">Status ændret</string>
+  <string name="individual_sound_drag_started">Træk startet</string>
+  <string name="individual_sound_drag_dropped">Trukket element sluppet</string>
+  <string name="individual_sound_drag_cancelled">Træk annulleret</string>
+  <string name="individual_sound_notification_removed">Notifikation afvist</string>
+  <string name="individual_sound_notifications_cleared">Alle notifikationer ryddet</string>
+  <string name="individual_sound_charging_started">Opladning startet</string>
+  <string name="individual_sound_charging_stopped">Opladning stoppet</string>
+  <string name="individual_sound_battery_low">Lavt batteriniveau</string>
+  <string name="individual_sound_quick_tasks_ended">Hurtige opgaver afsluttet</string>
 </resources>

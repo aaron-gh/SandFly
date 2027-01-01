@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> gesture</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> gestures</item>
     </plurals>
+    <string name="item_file_not_utf8">This file is not UTF-8 text and was not imported</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> dictionary entry in the file is for a text that already has an entry with another replacement.</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> dictionary entries in the file are for texts that already have an entry with another replacement.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Replace</string>
+    <string name="item_file_keep_entries">Keep existing</string>
 </resources>

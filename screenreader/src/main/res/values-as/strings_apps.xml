@@ -10,4 +10,5 @@
   <string name="value_stream_notification">জাননী</string>
   <string name="value_stream_dtmf">স্পৰ্শত ধ্বনি হোৱা ডায়েল সুবিধা</string>
   <string name="value_stream_accessibility">সাধ্য সুবিধাসমূহ</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> শতাংশ, <xliff:g id="stream_name" example="Music">%1$s</xliff:g>ৰ ভলিউম</string>
 </resources>

@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> gebaar</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> gebare</item>
     </plurals>
+    <string name="item_file_not_utf8">Hierdie lêer is nie UTF-8-teks nie en is nie ingevoer nie</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> woordeboekinskrywing in die lêer is vir ’n teks wat reeds ’n inskrywing met ’n ander vervanging het.</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> woordeboekinskrywings in die lêer is vir tekste wat reeds ’n inskrywing met ’n ander vervanging het.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Vervang</string>
+    <string name="item_file_keep_entries">Hou bestaande</string>
 </resources>

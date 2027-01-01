@@ -202,4 +202,6 @@
     <string name="brightness_needs_permission">ଉଜ୍ଜ୍ୱଳତା ପରିବର୍ତ୍ତନ କରିବାକୁ ସିଷ୍ଟମ୍ ସେଟିଂସମୂହକୁ ପରିବର୍ତ୍ତନ କରିବାକୁ ଅନୁମତି ଦିଅନ୍ତୁ |</string>
     <string name="brightness_adaptive_on">ଉଜ୍ଜ୍ୱଳତା ପରିବର୍ତ୍ତନ କରିବାକୁ ଆଡାପ୍ଟିଭ୍ ଉଜ୍ଜ୍ୱଳତା ବନ୍ଦ କରନ୍ତୁ |</string>
     <string name="telegram_replying_to"><xliff:g id="name" example="Ronan">%1$s</xliff:g> କୁ ଉତ୍ତର: <xliff:g id="text" example="What other features do you like?">%2$s</xliff:g></string>
+  <string name="template_accessibility_volume_change_increase"><xliff:g id="percent" example="60">%1$d</xliff:g> ପ୍ରତିଶତ, ଆକ୍ସେସିବିଲିଟୀ ଭଲ୍ୟୁମ ବଢ଼ିଲା</string>
+  <string name="template_accessibility_volume_change_decrease"><xliff:g id="percent" example="60">%1$d</xliff:g> ପ୍ରତିଶତ, ଆକ୍ସେସିବିଲିଟୀ ଭଲ୍ୟୁମ କମିଲା</string>
 </resources>

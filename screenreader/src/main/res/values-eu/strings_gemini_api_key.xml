@@ -67,4 +67,20 @@
     <string name="ai_service_error_with_details">AA zerbitzuak ezin izan du erantzun. Errorea: <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">AAren erantzunen hizkuntza</string>
     <string name="ai_answer_language_source">Galderaren edo testuaren hizkuntza</string>
+    <string name="gemini_api_key_hint_numbered"><xliff:g id="number" example="1">%1$d</xliff:g>. API gakoa</string>
+    <plurals name="ai_provider_keys_set">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> gako ezarrita</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> gako ezarrita</item>
+    </plurals>
+    <string name="gemini_api_key_paste">Itsatsi gakoak</string>
+    <string name="gemini_api_key_paste_empty">Arbela hutsik dago</string>
+    <string name="gemini_api_key_paste_none_new">Ez dago gako berririk arbelean</string>
+    <plurals name="gemini_api_key_pasted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> gako itsatsi da</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> gako itsatsi dira</item>
+    </plurals>
+    <plurals name="gemini_api_key_pasted_skipped">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> gako itsatsi da; beste batzuk kanpoan geratu dira</item>
+        <item quantity="other"><xliff:g id="count" example="50">%1$d</xliff:g> gako itsatsi dira; beste batzuk kanpoan geratu dira</item>
+    </plurals>
 </resources>

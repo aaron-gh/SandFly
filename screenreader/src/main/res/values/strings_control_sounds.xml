@@ -41,7 +41,7 @@
     <!-- Individual sounds and vibrations: control sound for sliders and number pickers. [CHAR LIMIT=60] -->
     <string name="individual_sound_control_slider">Control sound: slider</string>
     <!-- Individual sounds and vibrations: control sound for progress bars. [CHAR LIMIT=60] -->
-    <string name="individual_sound_control_progress_bar" tools:ignore="MissingTranslation">Control sound: progress bar</string>
+    <string name="individual_sound_control_progress_bar">Control sound: progress bar</string>
     <!-- Individual sounds and vibrations: control sound for links on web pages. [CHAR LIMIT=60] -->
     <string name="individual_sound_control_link">Control sound: link</string>
     <!-- Individual sounds and vibrations: control sound for images. [CHAR LIMIT=60] -->

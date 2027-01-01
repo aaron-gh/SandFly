@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> اشاره</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> اشاره</item>
     </plurals>
+    <string name="item_file_not_utf8">این فایل نوشتار UTF-8 نیست و وارد نشد</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one"><xliff:g id="count" example="3">%d</xliff:g> ورودی فرهنگ لغت در فایل برای نوشتاری است که از قبل ورودی‌ای با جایگزین دیگری دارد.</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> ورودی فرهنگ لغت در فایل برای نوشتارهایی است که از قبل ورودی‌ای با جایگزین دیگری دارند.</item>
+    </plurals>
+    <string name="item_file_replace_entries">جایگزینی</string>
+    <string name="item_file_keep_entries">نگه داشتن موجود</string>
 </resources>

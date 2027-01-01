@@ -1348,7 +1348,7 @@
     <string name="battery_optimization_notification_title">Akun optimointi voi pysäyttää SandFlyn</string>
     <string name="battery_optimization_notification_text">Tässä puhelimessa virransäästö voi pysäyttää SandFlyn, kun näyttö sammuu, jolloin puhe lakkaa, kunnes SandFly käynnistetään uudelleen. Avaa akun optimointi napauttamalla, valitse Kaikki sovellukset, etsi SandFly ja valitse Älä optimoi.</string>
     <string name="title_pref_mute_speech_while_recording">Hiljaa tallennuksen aikana</string>
-    <string name="summary_pref_mute_speech_while_recording">Kun sovellus tallentaa ääntä ilman yhdistettyjä kuulokkeita, SandFly puhuu vain vastauksena eleisiisi, näppäimiin ja kirjoittamiseen eikä sano esimerkiksi ilmoituksia, jotta niitä ei tallenneta.</string>
+    <string name="summary_pref_mute_speech_while_recording">Kun sovellus tallentaa ääntä ilman yhdistettyjä kuulokkeita, SandFly puhuu ja toistaa ääniä vain vastauksena eleisiisi, näppäimiin ja kirjoittamiseen eikä sano esimerkiksi ilmoituksia, jotta niitä ei tallenneta.</string>
     <string name="title_pref_switch_languages">Vaihda kieltä automaattisesti</string>
     <string name="title_pref_switch_dialects">Vaihda murretta automaattisesti</string>
     <string name="category_collapsed">Tiivistetty</string>
@@ -4402,4 +4402,120 @@
         <item>Vasen käsi: Q W E A S D</item>
         <item>Oikea käsi: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">Tallenna korostetun kohteen kuvakaappaus</string>
+  <string name="screenshot_saved">Kuvakaappaus tallennettu</string>
+  <string name="screenshot_secure_window">Tämä sovellus estää kuvakaappaukset</string>
+  <string name="speech_equalizer_imported">Äänitehosteet tuotu</string>
+  <string name="speech_equalizer_file_not_read">Tämä tiedosto ei ole SandFlyn äänitehostetiedosto tai sitä ei voitu lukea</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Ohita arabian diakriittiset merkit ja kirjainmuodot</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ ja ٱ vastaavat kirjainta ا; ى vastaa kirjainta ي</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="one">Poistetaanko <xliff:g id="count" example="1">%1$d</xliff:g> merkintä kohteesta <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+        <item quantity="other">Poistetaanko kaikki <xliff:g id="count" example="12">%1$d</xliff:g> merkintää kohteesta <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="Sovellus">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">Ilmoita latauksen alkaminen tai loppuminen</string>
+  <string name="title_pref_announce_drag_and_drop">Ilmoita vetäminen ja pudottaminen</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">Valintaikkuna- ja ponnahdusikkunaäänet korvaavat Ikkunan vaihto -äänen</string>
+  <string name="title_pref_dialpad_digits_only">Sano näppäimistön näppäimistä vain numero</string>
+  <string name="value_sound_or_speech_sound_and_speech">Toista ääni ja sano</string>
+  <string name="title_pref_audio_ducking_level">Äänen vaimennuksen taso</string>
+  <string name="value_audio_ducking_level_media_volume">Median äänenvoimakkuus <xliff:g id="percent" example="20 %">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">Lisää kirkkautta, kun SandFly on pois päältä tai keskeytetty</string>
+  <string name="title_pref_typing_methods_listed">Vaihdettavat kirjoitustavat</string>
+  <string name="typing_methods_listed_none">Ei vaihdettavia kirjoitustapoja</string>
+  <string name="typing_methods_listed_one">Vain yksi vaihdettava kirjoitustapa</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Valitse mikä tahansa näppäin pitämällä sormea ja nosta sitten">%1$s</xliff:g>, käytössä</string>
+  <string name="app_shortcuts_none">Ei pikakuvakkeita</string>
+  <string name="shizuku_service_not_started">Shizuku ei voinut käynnistää SandFlyn palvelua</string>
+  <string name="shortcut_braille_command_line">Kirjoita komento pistekirjoituksella</string>
+  <string name="shortcut_keyboard_command_line">Kirjoita komento näppäimistöllä</string>
+  <string name="typed_command_prompt">Kirjoita komento</string>
+  <string name="typed_command_closed">Komennon syöttö suljettu</string>
+  <string name="typed_command_no_history">Ei kirjoitettuja komentoja</string>
+  <string name="shortcut_title_keyboard_keys">Näppäimistön näppäimet</string>
+  <string name="shortcut_press_key_tab">Paina Sarkain</string>
+  <string name="shortcut_press_key_shift_tab">Paina Vaihto+Sarkain</string>
+  <string name="shortcut_press_key_escape">Paina Esc</string>
+  <string name="shortcut_press_key_enter">Paina Enter</string>
+  <string name="shortcut_press_key_up">Paina ylänuoli</string>
+  <string name="shortcut_press_key_down">Paina alanuoli</string>
+  <string name="shortcut_press_key_left">Paina vasen nuoli</string>
+  <string name="shortcut_press_key_right">Paina oikea nuoli</string>
+  <string name="shortcut_press_key_home">Paina Home</string>
+  <string name="shortcut_press_key_end">Paina End</string>
+  <string name="shortcut_press_key_page_up">Paina Page Up</string>
+  <string name="shortcut_press_key_page_down">Paina Page Down</string>
+  <string name="shortcut_press_key_function">Paina F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">Paina Delete</string>
+  <string name="shortcut_key_modifier_control">Ctrl seuraavalle näppäimelle</string>
+  <string name="shortcut_key_modifier_alt">Alt seuraavalle näppäimelle</string>
+  <string name="shortcut_key_modifier_shift">Vaihto seuraavalle näppäimelle</string>
+  <string name="key_modifier_control">Ctrl</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Vaihto</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Ctrl">%1$s</xliff:g> pois päältä</string>
+  <string name="keyboard_keys_need_shizuku">Näppäimistön näppäimet tekstikenttien ulkopuolella vaativat Shizukun</string>
+  <string name="shortcut_toggle_braille_speech">Laita puheen näyttäminen pistekirjoitusnäytöllä päälle tai pois päältä</string>
+  <string name="braille_display_shows_speech">Pistekirjoitusnäyttö näyttää puheen</string>
+  <string name="braille_display_shows_focus">Pistekirjoitusnäyttö näyttää korostetun kohteen</string>
+  <string name="command_braille_gestures">Pistekirjoituseleet</string>
+  <string name="command_no_braille_gestures">Ei pistekirjoituseleitä</string>
+  <string name="command_add_braille_gesture">Lisää pistekirjoitusele</string>
+  <string name="command_remove_braille_gesture">Poista pistekirjoitusele</string>
+  <string name="command_no_handwriting_gestures">Ei käsinkirjoitusnäppäimistön eleitä</string>
+  <string name="command_add_handwriting_gesture">Lisää käsinkirjoitusnäppäimistön ele</string>
+  <string name="command_remove_handwriting_gesture">Poista käsinkirjoitusnäppäimistön ele</string>
+  <string name="braille_gesture_record_prompt">Tee pistekirjoitusele</string>
+  <string name="braille_mode_typing">Kirjoitus</string>
+  <string name="handwriting_action_command">SandFly-komento</string>
+  <string name="shortcut_braille_notes">Avaa pistekirjoitusmuistiinpanot</string>
+  <string name="title_pref_braille_notes">Pistekirjoitusmuistiinpanot</string>
+  <string name="shortcut_character_count_of_focused_item">Korostetun kohteen merkkimäärä</string>
+  <plurals name="character_count_selected">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> valittu</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> valittu</item>
+    </plurals>
+  <string name="value_typing_long_press_off">Pois päältä</string>
+  <string name="title_pref_mirror_gestures_rtl">Peilaa eleet oikealta vasemmalle kirjoitettavissa kielissä</string>
+  <string name="title_pref_volume_keys_text_navigation">Äänenvoimakkuusnäppäimet liikkuvat tekstissä</string>
+  <string name="summary_pref_volume_keys_text_navigation">Kun lukuasetus on Merkit, Sanat, Rivit, Lauseet tai Kappaleet, äänenvoimakkuuden lisäys siirtyy edelliseen ja vähennys seuraavaan</string>
+  <string name="title_pref_volume_change_speech_locked">Sano äänenvoimakkuuden muutokset, kun näyttö on lukittu</string>
+  <string name="title_pref_keyboard_typing_sounds">Kirjoitusäänet</string>
+  <string name="title_pref_speak_password_keys">Sano salasanan näppäimet ilman kuulokkeita</string>
+  <string name="shortcut_typing_method_menu">Kirjoitustapavalikko</string>
+  <string name="gigaam_custom_model_choose">Valitse GigaAM v3- tai v4-mallitiedosto GGUF-muodossa</string>
+  <string name="gigaam_custom_model_not_gigaam">Ei GigaAM v3- tai v4-mallitiedosto GGUF-muodossa</string>
+  <string name="shortcut_nvda_remote_gesture_keys">Laita NVDA Remoten elenäppäimet päälle tai pois päältä</string>
+  <string name="nvda_remote_gesture_keys_on">Elenäppäimet päällä</string>
+  <string name="nvda_remote_gesture_keys_off">Elenäppäimet pois päältä</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Määritä ensin ele komennolle Laita NVDA Remoten elenäppäimet päälle tai pois päältä</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Käytä elenäppäimiä</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Elenäppäimet</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">Palauta elenäppäimet</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">Palautetaanko elenäppäimet oletusnäppäimiin?</string>
+  <string name="nvda_remote_gesture_key_modifiers">Muokkausnäppäimet</string>
+  <string name="nvda_remote_key_applications">Sovellusnäppäin</string>
+  <string name="title_pref_nvda_remote_profiles">Yhteysprofiilit</string>
+  <string name="title_pref_add_nvda_remote_profile">Lisää yhteysprofiili</string>
+  <string name="nvda_remote_profile_new_name">Yhteysprofiili <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">Yhteysprofiilin nimi <xliff:g id="name" example="Toimisto">%1$s</xliff:g> on jo käytössä</string>
+  <string name="shortcut_nvda_remote_connect_link">Yhdistä NVDA Remote -linkillä</string>
+  <string name="nvda_remote_no_link">Korostetussa kohteessa tai leikepöydällä ei ole NVDA Remote -linkkiä</string>
+  <string name="nvda_remote_allow_control">Sallitaanko palvelimen <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> hallita tätä puhelinta?</string>
+  <string name="title_app_widgets">Sovellusten widgetit</string>
+  <string name="app_widgets_add">Lisää widget</string>
+  <string name="shortcut_read_app_widget">Lue widget: <xliff:g id="name" example="Sää: Ennuste">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">Widget ei ole käytettävissä</string>
+  <string name="app_widget_no_text">Widgetissä ei ole tekstiä</string>
+  <string name="app_widget_show_text">Näytä teksti</string>
+  <string name="app_widget_configure">Widgetin asetukset</string>
+  <string name="app_widget_rename">Nimeä uudelleen</string>
+  <string name="app_widget_remove">Poista</string>
+  <string name="app_widget_remove_title">Poistetaanko <xliff:g id="name" example="Sää: Ennuste">%1$s</xliff:g>?</string>
+  <string name="app_widget_not_added">Widgetiä ei lisätty</string>
+  <string name="app_widgets_full">Widgetien enimmäismäärä saavutettu</string>
+  <string name="app_widgets_none_installed">Ei sovelluksia, joissa on widgetejä</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Sää">%1$s</xliff:g>: <xliff:g id="value" example="Ennuste">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Widgetit tilan lukemisessa</string>
 </resources>

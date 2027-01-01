@@ -10,4 +10,5 @@
   <string name="value_stream_notification">Varsel</string>
   <string name="value_stream_dtmf">Oppringing ved bruk av tastene</string>
   <string name="value_stream_accessibility">Tilgjengelighet</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> prosent, volum for <xliff:g id="stream_name" example="Musikk">%1$s</xliff:g></string>
 </resources>

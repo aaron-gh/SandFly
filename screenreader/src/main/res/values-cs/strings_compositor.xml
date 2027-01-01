@@ -214,4 +214,6 @@
     <string name="brightness_needs_permission">Pro změnu jasu povolte úpravy nastavení systému.</string>
     <string name="brightness_adaptive_on">Pro změnu jasu vypněte adaptivní jas.</string>
     <string name="telegram_replying_to">odpověď na <xliff:g id="name" example="Ronan">%1$s</xliff:g>: <xliff:g id="text" example="What other features do you like?">%2$s</xliff:g></string>
+  <string name="template_accessibility_volume_change_increase"><xliff:g id="percent" example="60">%1$d</xliff:g> procent, hlasitost zvuků pro usnadnění přístupu zvýšena</string>
+  <string name="template_accessibility_volume_change_decrease"><xliff:g id="percent" example="60">%1$d</xliff:g> procent, hlasitost zvuků pro usnadnění přístupu snížena</string>
 </resources>

@@ -77,4 +77,8 @@
         <item quantity="few"><xliff:g id="count" example="2">%d</xliff:g> pokreta</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> pokreta</item>
     </plurals>
+    <string name="item_file_not_utf8">Ova datoteka nije UTF-8 tekst i nije uvezena</string>
+    <plurals name="item_file_dictionary_conflicts"><item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> unos rječnika u datoteci odnosi se na tekst koji već ima unos s drugom zamjenom.</item><item quantity="few"><xliff:g id="count" example="3">%d</xliff:g> unosa rječnika u datoteci odnose se na tekstove koji već imaju unos s drugom zamjenom.</item><item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> unosa rječnika u datoteci odnosi se na tekstove koji već imaju unos s drugom zamjenom.</item></plurals>
+    <string name="item_file_replace_entries">Zamijeni</string>
+    <string name="item_file_keep_entries">Zadrži postojeće</string>
 </resources>

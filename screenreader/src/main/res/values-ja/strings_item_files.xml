@@ -55,4 +55,10 @@
     <plurals name="item_file_count_gestures">
         <item quantity="other">ジェスチャー <xliff:g id="count" example="2">%d</xliff:g> 個</item>
     </plurals>
+    <string name="item_file_not_utf8">このファイルは UTF-8 テキストではないため、インポートされませんでした</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="other">ファイル内の辞書エントリ <xliff:g id="count" example="3">%d</xliff:g> 件は、別の置換のエントリが既にあるテキストのものです。</item>
+    </plurals>
+    <string name="item_file_replace_entries">置き換える</string>
+    <string name="item_file_keep_entries">既存を保持</string>
 </resources>

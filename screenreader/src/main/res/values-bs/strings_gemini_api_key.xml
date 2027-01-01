@@ -67,4 +67,11 @@
     <string name="ai_service_error_with_details">AI usluga nije mogla odgovoriti, greška <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">Jezik AI odgovora</string>
     <string name="ai_answer_language_source">Jezik pitanja ili teksta</string>
+    <string name="gemini_api_key_hint_numbered">API ključ <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set"><item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ključ postavljen</item><item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> ključa postavljena</item><item quantity="other"><xliff:g id="count" example="5">%1$d</xliff:g> ključeva postavljeno</item></plurals>
+    <string name="gemini_api_key_paste">Zalijepi ključeve</string>
+    <string name="gemini_api_key_paste_empty">Međuspremnik je prazan</string>
+    <string name="gemini_api_key_paste_none_new">Nema novih ključeva u međuspremniku</string>
+    <plurals name="gemini_api_key_pasted"><item quantity="one">Zalijepljen <xliff:g id="count" example="1">%1$d</xliff:g> ključ</item><item quantity="few">Zalijepljena <xliff:g id="count" example="3">%1$d</xliff:g> ključa</item><item quantity="other">Zalijepljeno <xliff:g id="count" example="5">%1$d</xliff:g> ključeva</item></plurals>
+    <plurals name="gemini_api_key_pasted_skipped"><item quantity="one">Zalijepljen <xliff:g id="count" example="1">%1$d</xliff:g> ključ; ostali su izostavljeni</item><item quantity="few">Zalijepljena <xliff:g id="count" example="3">%1$d</xliff:g> ključa; ostali su izostavljeni</item><item quantity="other">Zalijepljeno <xliff:g id="count" example="50">%1$d</xliff:g> ključeva; ostali su izostavljeni</item></plurals>
 </resources>

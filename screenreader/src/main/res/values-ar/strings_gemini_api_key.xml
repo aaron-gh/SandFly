@@ -74,4 +74,32 @@
     <string name="title_pref_ai_answer_language">لغة إجابات الذكاء الاصطناعي</string>
     <!-- Choice of Language of AI answers: answers are in the language of the question, or for a description, of the text on the screen or in the image. [CHAR LIMIT=NONE] -->
     <string name="ai_answer_language_source">لغة السؤال أو النص</string>
+    <string name="gemini_api_key_hint_numbered">مفتاح API رقم <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set">
+        <item quantity="zero">لا مفاتيح محفوظة</item>
+        <item quantity="one">مفتاح واحد محفوظ</item>
+        <item quantity="two">مفتاحان محفوظان</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> مفاتيح محفوظة</item>
+        <item quantity="many"><xliff:g id="count" example="3">%1$d</xliff:g> مفتاحًا محفوظًا</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> مفتاح محفوظ</item>
+    </plurals>
+    <string name="gemini_api_key_paste">لصق المفاتيح</string>
+    <string name="gemini_api_key_paste_empty">الحافظة فارغة</string>
+    <string name="gemini_api_key_paste_none_new">لا مفاتيح جديدة في الحافظة</string>
+    <plurals name="gemini_api_key_pasted">
+        <item quantity="zero">لم يتم لصق أي مفتاح</item>
+        <item quantity="one">تم لصق مفتاح واحد</item>
+        <item quantity="two">تم لصق مفتاحين</item>
+        <item quantity="few">تم لصق <xliff:g id="count" example="3">%1$d</xliff:g> مفاتيح</item>
+        <item quantity="many">تم لصق <xliff:g id="count" example="3">%1$d</xliff:g> مفتاحًا</item>
+        <item quantity="other">تم لصق <xliff:g id="count" example="3">%1$d</xliff:g> مفتاح</item>
+    </plurals>
+    <plurals name="gemini_api_key_pasted_skipped">
+        <item quantity="zero">لم يتم لصق أي مفتاح؛ وتم تجاهل المفاتيح الأخرى</item>
+        <item quantity="one">تم لصق مفتاح واحد؛ وتم تجاهل المفاتيح الأخرى</item>
+        <item quantity="two">تم لصق مفتاحين؛ وتم تجاهل المفاتيح الأخرى</item>
+        <item quantity="few">تم لصق <xliff:g id="count" example="50">%1$d</xliff:g> مفاتيح؛ وتم تجاهل المفاتيح الأخرى</item>
+        <item quantity="many">تم لصق <xliff:g id="count" example="50">%1$d</xliff:g> مفتاحًا؛ وتم تجاهل المفاتيح الأخرى</item>
+        <item quantity="other">تم لصق <xliff:g id="count" example="50">%1$d</xliff:g> مفتاح؛ وتم تجاهل المفاتيح الأخرى</item>
+    </plurals>
 </resources>

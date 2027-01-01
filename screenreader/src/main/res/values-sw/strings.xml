@@ -1371,7 +1371,7 @@
     <string name="battery_optimization_notification_title">Uboreshaji wa betri unaweza kusimamisha SandFly</string>
     <string name="battery_optimization_notification_text">Kwenye simu hii, kiokoa betri kinaweza kusimamisha SandFly baada ya skrini kuzima, kwa hivyo SandFly hunyamaza hadi iwashwe tena. Gusa ili ufungue uboreshaji wa betri, chagua Programu zote, tafuta SandFly kisha uchague Usiboreshe.</string>
     <string name="title_pref_mute_speech_while_recording">Kimya wakati wa kurekodi</string>
-    <string name="summary_pref_mute_speech_while_recording">Wakati programu inarekodi bila vipokea sauti vya kichwani kuunganishwa, SandFly huzungumza tu kujibu ishara, vitufe na uandishi wako, na hukaa kimya kwa mambo kama arifa, ili yasirekodiwe.</string>
+    <string name="summary_pref_mute_speech_while_recording">Wakati programu inarekodi bila vipokea sauti vya kichwani kuunganishwa, SandFly huzungumza na kucheza sauti tu kujibu ishara, vitufe na uandishi wako, na haitamki mambo kama arifa, ili yasirekodiwe.</string>
     <string name="title_pref_switch_languages">Badilisha lugha kiotomatiki</string>
     <string name="title_pref_switch_dialects">Badili lahaja kiotomatiki</string>
     <string name="category_collapsed">Sehemu iliyokunjwa</string>
@@ -4411,4 +4411,120 @@
         <item>Mkono wa kushoto: Q W E A S D</item>
         <item>Mkono wa kulia: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">Hifadhi picha ya skrini ya kipengee kilichoangaziwa</string>
+  <string name="screenshot_saved">Picha ya skrini imehifadhiwa</string>
+  <string name="screenshot_secure_window">Programu hii huzuia picha za skrini</string>
+  <string name="speech_equalizer_imported">Madoido ya sauti yameingizwa</string>
+  <string name="speech_equalizer_file_not_read">Faili hii si faili ya madoido ya sauti ya SandFly, au haikuweza kusomwa</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Puuza alama za matamshi na maumbo ya herufi za Kiarabu</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ na ٱ hulingana na ا; ى hulingana na ي</string>
+  <plurals name="speech_dictionary_delete_entries">
+    <item quantity="one">Ungependa kufuta ingizo <xliff:g id="count" example="1">%1$d</xliff:g> la <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+    <item quantity="other">Ungependa kufuta maingizo yote <xliff:g id="count" example="12">%1$d</xliff:g> ya <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+</plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="Programu">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">Tangaza kuchaji kulipoanza au kusimama</string>
+  <string name="title_pref_announce_drag_and_drop">Tangaza kuburuta na kudondosha</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">Sauti za kidirisha na dirisha ibukizi hubadilisha Mabadiliko ya dirisha</string>
+  <string name="title_pref_dialpad_digits_only">Tamka tarakimu pekee kwenye vitufe vya kipiga simu</string>
+  <string name="value_sound_or_speech_sound_and_speech">Cheza sauti na utamke</string>
+  <string name="title_pref_audio_ducking_level">Kiwango cha upunguzaji wa sauti</string>
+  <string name="value_audio_ducking_level_media_volume">Sauti ya maudhui <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">Ongeza ung\'avu wakati SandFly imezimwa au imesitishwa</string>
+  <string name="title_pref_typing_methods_listed">Mbinu za kuandika za kubadilisha kati yake</string>
+  <string name="typing_methods_listed_none">Hakuna mbinu za kuandika za kubadilisha kati yake</string>
+  <string name="typing_methods_listed_one">Kuna mbinu moja tu ya kuandika ya kubadilisha kati yake</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>, inatumika</string>
+  <string name="app_shortcuts_none">Hakuna njia za mkato</string>
+  <string name="shizuku_service_not_started">Shizuku haikuweza kuanzisha huduma ya SandFly</string>
+  <string name="shortcut_braille_command_line">Andika amri kwa nukta nundu</string>
+  <string name="shortcut_keyboard_command_line">Andika amri kwenye kibodi</string>
+  <string name="typed_command_prompt">Andika amri</string>
+  <string name="typed_command_closed">Uingizaji wa amri umefungwa</string>
+  <string name="typed_command_no_history">Hakuna amri zilizoandikwa</string>
+  <string name="shortcut_title_keyboard_keys">Vitufe vya kibodi</string>
+  <string name="shortcut_press_key_tab">Bonyeza Tab</string>
+  <string name="shortcut_press_key_shift_tab">Bonyeza Shift+Tab</string>
+  <string name="shortcut_press_key_escape">Bonyeza Esc</string>
+  <string name="shortcut_press_key_enter">Bonyeza Enter</string>
+  <string name="shortcut_press_key_up">Bonyeza kishale cha juu</string>
+  <string name="shortcut_press_key_down">Bonyeza kishale cha chini</string>
+  <string name="shortcut_press_key_left">Bonyeza kishale cha kushoto</string>
+  <string name="shortcut_press_key_right">Bonyeza kishale cha kulia</string>
+  <string name="shortcut_press_key_home">Bonyeza Home</string>
+  <string name="shortcut_press_key_end">Bonyeza End</string>
+  <string name="shortcut_press_key_page_up">Bonyeza Page Up</string>
+  <string name="shortcut_press_key_page_down">Bonyeza Page Down</string>
+  <string name="shortcut_press_key_function">Bonyeza F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">Bonyeza Forward Delete</string>
+  <string name="shortcut_key_modifier_control">Control kwa kitufe kinachofuata</string>
+  <string name="shortcut_key_modifier_alt">Alt kwa kitufe kinachofuata</string>
+  <string name="shortcut_key_modifier_shift">Shift kwa kitufe kinachofuata</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> imezimwa</string>
+  <string name="keyboard_keys_need_shizuku">Vitufe vya kibodi nje ya sehemu za maandishi vinahitaji Shizuku</string>
+  <string name="shortcut_toggle_braille_speech">Washa au zima kuonyesha matamshi kwenye skrini ya nukta nundu</string>
+  <string name="braille_display_shows_speech">Skrini ya nukta nundu inaonyesha matamshi</string>
+  <string name="braille_display_shows_focus">Skrini ya nukta nundu inaonyesha kipengee kilichoangaziwa</string>
+  <string name="command_braille_gestures">Ishara za nukta nundu</string>
+  <string name="command_no_braille_gestures">Hakuna ishara za nukta nundu</string>
+  <string name="command_add_braille_gesture">Ongeza ishara ya nukta nundu</string>
+  <string name="command_remove_braille_gesture">Ondoa ishara ya nukta nundu</string>
+  <string name="command_no_handwriting_gestures">Hakuna ishara za kibodi ya mwandiko</string>
+  <string name="command_add_handwriting_gesture">Ongeza ishara ya kibodi ya mwandiko</string>
+  <string name="command_remove_handwriting_gesture">Ondoa ishara ya kibodi ya mwandiko</string>
+  <string name="braille_gesture_record_prompt">Fanya ishara ya nukta nundu</string>
+  <string name="braille_mode_typing">Kuandika</string>
+  <string name="handwriting_action_command">Amri ya SandFly</string>
+  <string name="shortcut_braille_notes">Fungua madokezo ya nukta nundu</string>
+  <string name="title_pref_braille_notes">Madokezo ya nukta nundu</string>
+  <string name="shortcut_character_count_of_focused_item">Idadi ya herufi za kipengee kilichoangaziwa</string>
+  <plurals name="character_count_selected">
+    <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> imechaguliwa</item>
+    <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> zimechaguliwa</item>
+</plurals>
+  <string name="value_typing_long_press_off">Imezimwa</string>
+  <string name="title_pref_mirror_gestures_rtl">Akisi ishara katika lugha zinazoandikwa kutoka kulia kwenda kushoto</string>
+  <string name="title_pref_volume_keys_text_navigation">Vitufe vya sauti husogeza ndani ya maandishi</string>
+  <string name="summary_pref_volume_keys_text_navigation">Wakati kidhibiti cha kusoma ni Herufi, Maneno, Mistari, Sentensi au Aya, kitufe cha kuongeza sauti husogeza kwenye kilichotangulia na kitufe cha kupunguza sauti kwenye kinachofuata</string>
+  <string name="title_pref_volume_change_speech_locked">Tamka mabadiliko ya sauti wakati skrini imefungwa</string>
+  <string name="title_pref_keyboard_typing_sounds">Sauti za kuandika</string>
+  <string name="title_pref_speak_password_keys">Tamka vitufe vya nenosiri bila vipokea sauti vya kichwani</string>
+  <string name="shortcut_typing_method_menu">Menyu ya mbinu ya kuandika</string>
+  <string name="gigaam_custom_model_choose">Chagua faili ya muundo ya GigaAM v3 au v4 katika muundo wa GGUF</string>
+  <string name="gigaam_custom_model_not_gigaam">Si faili ya muundo ya GigaAM v3 au v4 katika muundo wa GGUF</string>
+  <string name="shortcut_nvda_remote_gesture_keys">Washa au zima vitufe vya ishara vya NVDA Remote</string>
+  <string name="nvda_remote_gesture_keys_on">Vitufe vya ishara vimewashwa</string>
+  <string name="nvda_remote_gesture_keys_off">Vitufe vya ishara vimezimwa</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Kwanza kabidhi ishara kwa Washa au zima vitufe vya ishara vya NVDA Remote</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Tumia vitufe vya ishara</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Vitufe vya ishara</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">Weka upya vitufe vya ishara</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">Ungependa kurejesha vitufe vya ishara kwenye vitufe chaguomsingi?</string>
+  <string name="nvda_remote_gesture_key_modifiers">Vitufe vya kurekebisha</string>
+  <string name="nvda_remote_key_applications">Applications</string>
+  <string name="title_pref_nvda_remote_profiles">Wasifu wa muunganisho</string>
+  <string name="title_pref_add_nvda_remote_profile">Ongeza wasifu wa muunganisho</string>
+  <string name="nvda_remote_profile_new_name">Wasifu wa muunganisho <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">Tayari kuna wasifu wa muunganisho unaoitwa <xliff:g id="name" example="Ofisi">%1$s</xliff:g></string>
+  <string name="shortcut_nvda_remote_connect_link">Unganisha kwa kiungo cha NVDA Remote</string>
+  <string name="nvda_remote_no_link">Hakuna kiungo cha NVDA Remote kwenye kipengee kilichoangaziwa au kwenye ubao wa kunakili</string>
+  <string name="nvda_remote_allow_control">Ungependa kuruhusu <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> kudhibiti simu hii?</string>
+  <string name="title_app_widgets">Wijeti za programu</string>
+  <string name="app_widgets_add">Ongeza wijeti</string>
+  <string name="shortcut_read_app_widget">Soma wijeti: <xliff:g id="name" example="Hali ya hewa: Utabiri">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">Wijeti haipatikani</string>
+  <string name="app_widget_no_text">Hakuna maandishi kwenye wijeti</string>
+  <string name="app_widget_show_text">Onyesha maandishi</string>
+  <string name="app_widget_configure">Mipangilio ya wijeti</string>
+  <string name="app_widget_rename">Badilisha jina</string>
+  <string name="app_widget_remove">Ondoa</string>
+  <string name="app_widget_remove_title">Ungependa kuondoa <xliff:g id="name" example="Hali ya hewa: Utabiri">%1$s</xliff:g>?</string>
+  <string name="app_widget_not_added">Wijeti haijaongezwa</string>
+  <string name="app_widgets_full">Kikomo cha wijeti kimefikiwa</string>
+  <string name="app_widgets_none_installed">Hakuna programu zenye wijeti</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Hali ya hewa">%1$s</xliff:g>: <xliff:g id="value" example="Utabiri">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Wijeti katika usomaji wa hali</string>
 </resources>

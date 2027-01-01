@@ -12,9 +12,9 @@
     <!-- Gesture action: move forward one character. [CHAR LIMIT=40] -->
     <string name="shortcut_next_character">Next character</string>
     <!-- Command that moves to the start of the focused item's text, also spoken when it does. [CHAR_LIMIT=40] -->
-    <string name="shortcut_text_start" tools:ignore="MissingTranslation">Start of text</string>
+    <string name="shortcut_text_start">Start of text</string>
     <!-- Command that moves to the end of the focused item's text, also spoken when it does. [CHAR_LIMIT=40] -->
-    <string name="shortcut_text_end" tools:ignore="MissingTranslation">End of text</string>
+    <string name="shortcut_text_end">End of text</string>
     <!-- Gesture action: move back one word. [CHAR LIMIT=40] -->
     <string name="shortcut_previous_word">Previous word</string>
     <!-- Gesture action: move forward one word. [CHAR LIMIT=40] -->

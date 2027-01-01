@@ -277,4 +277,15 @@
     <string name="title_pref_ignored_edge_right">ಬಲ ಅಂಚು</string>
     <string name="value_ignored_edge_off">ಆಫ್</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> ಸೆಂ.ಮೀ</string>
+  <string name="title_pref_braille_expand_abbreviations">ಸಂಕ್ಷೇಪಣಗಳನ್ನು ವಿಸ್ತರಿಸಿ</string>
+  <string name="title_pref_braille_abbreviations">ಸಂಕ್ಷೇಪಣಗಳು</string>
+  <string name="title_pref_dot_hold_delay">ಡಾಟ್ ಹಿಡಿಯುವಿಕೆಯ ವಿಳಂಬ</string>
+  <string name="value_dot_hold_delay_system">ಸಿಸ್ಟಮ್ ಡೀಫಾಲ್ಟ್ (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe"><xliff:g id="dot" example="ಡಾಟ್ 4">%2$s</xliff:g> ನಿಂದ <xliff:g id="direction" example="ಬಲಕ್ಕೆ">%1$s</xliff:g> ಸ್ವೈಪ್ ಮಾಡಿ</string>
+  <string name="braille_keyboard_sandfly_commands">SandFly ಆಜ್ಞೆಗಳು</string>
+  <string name="braille_gesture_add_command">ಆಜ್ಞೆ ಸೇರಿಸಿ</string>
+  <string name="braille_gesture_change_command">ಆಜ್ಞೆ ಬದಲಾಯಿಸಿ</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">ಡಾಟ್‌ನಿಂದ ಸ್ವೈಪ್ ಮಾಡಿ</string>
+  <string name="custom_gesture_conflict_replace">ಈ ಜೆಸ್ಚರ್ ಅನ್ನು \"<xliff:g id="action" example="ಸ್ಪೇಸ್ ಸೇರಿಸಿ">%1$s</xliff:g>\" ಗಾಗಿ ಬಳಸಲಾಗುತ್ತಿದೆ. ಅದನ್ನು ಬದಲಾಯಿಸಬೇಕೇ?</string>
 </resources>

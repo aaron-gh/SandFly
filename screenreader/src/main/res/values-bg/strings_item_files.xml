@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> жест</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> жеста</item>
     </plurals>
+    <string name="item_file_not_utf8">Този файл не е текст в UTF-8 и не е импортиран</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> запис в речника във файла е за текст, който вече има запис с друг заместващ текст.</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> записа в речника във файла са за текстове, които вече имат запис с друг заместващ текст.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Заменяне</string>
+    <string name="item_file_keep_entries">Запазване на текущите</string>
 </resources>

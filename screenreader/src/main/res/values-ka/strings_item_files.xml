@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ჟესტი</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> ჟესტი</item>
     </plurals>
+    <string name="item_file_not_utf8">ეს ფაილი არ არის UTF-8 ტექსტი და არ იმპორტირდა</string>
+    <plurals name="item_file_dictionary_conflicts">
+    <item quantity="one">ფაილში ლექსიკონის <xliff:g id="count" example="1">%d</xliff:g> ჩანაწერი ეხება ტექსტს, რომელსაც უკვე აქვს ჩანაწერი სხვა ჩანაცვლებით.</item>
+    <item quantity="other">ფაილში ლექსიკონის <xliff:g id="count" example="3">%d</xliff:g> ჩანაწერი ეხება ტექსტებს, რომლებსაც უკვე აქვთ ჩანაწერი სხვა ჩანაცვლებით.</item>
+</plurals>
+    <string name="item_file_replace_entries">ჩანაცვლება</string>
+    <string name="item_file_keep_entries">არსებულის დატოვება</string>
 </resources>

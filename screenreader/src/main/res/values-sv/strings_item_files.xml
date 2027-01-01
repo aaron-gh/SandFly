@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> rörelse</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> rörelser</item>
     </plurals>
+    <string name="item_file_not_utf8">Filen är inte UTF-8-text och importerades inte</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> post i filen gäller en text som redan har en post med en annan ersättning.</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> poster i filen gäller texter som redan har en post med en annan ersättning.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Ersätt</string>
+    <string name="item_file_keep_entries">Behåll befintliga</string>
 </resources>

@@ -10,4 +10,5 @@
   <string name="value_stream_notification">सूचना</string>
   <string name="value_stream_dtmf">टोन डायलिंग ला स्पर्श करा</string>
   <string name="value_stream_accessibility">अ‍ॅक्सेसिबिलिटी</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> टक्के, <xliff:g id="stream_name" example="Music">%1$s</xliff:g> व्हॉल्यूम</string>
 </resources>

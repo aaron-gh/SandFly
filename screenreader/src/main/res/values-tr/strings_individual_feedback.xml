@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Kilit açma</string>
     <string name="individual_vibration_braille_space_or_cursor">Braille klavye: boşluk veya imleci taşıma</string>
     <string name="individual_vibration_braille_delete">Braille klavye: bir karakteri silme</string>
+  <string name="individual_sound_password_field">Şifre alanı</string>
+  <string name="individual_sound_required_field">Zorunlu alan</string>
+  <string name="individual_sound_progress_changed">İlerleme değişti</string>
+  <string name="individual_sound_drag_started">Sürükleme başladı</string>
+  <string name="individual_sound_drag_dropped">Sürüklenen öğe bırakıldı</string>
+  <string name="individual_sound_drag_cancelled">Sürükleme iptal edildi</string>
+  <string name="individual_sound_notification_removed">Bildirim kapatıldı</string>
+  <string name="individual_sound_notifications_cleared">Tüm bildirimler temizlendi</string>
+  <string name="individual_sound_charging_started">Şarj başladı</string>
+  <string name="individual_sound_charging_stopped">Şarj durdu</string>
+  <string name="individual_sound_battery_low">Pil düşük</string>
+  <string name="individual_sound_quick_tasks_ended">Hızlı Görevler sona erdi</string>
 </resources>

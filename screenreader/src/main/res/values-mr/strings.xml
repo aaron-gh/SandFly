@@ -1374,7 +1374,7 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     <string name="battery_optimization_notification_title">बॅटरी ऑप्टिमायझेशन SandFly थांबवू शकते</string>
     <string name="battery_optimization_notification_text">या फोनवर, स्क्रीन बंद झाल्यानंतर बॅटरी सेव्हर SandFly थांबवू शकतो, त्यामुळे ते रीस्टार्ट होईपर्यंत काहीही बोलत नाही. बॅटरी ऑप्टिमायझेशन उघडण्यासाठी टॅप करा, सर्व ॲप्स निवडा, SandFly शोधा आणि ऑप्टिमाइझ करू नका निवडा.</string>
     <string name="title_pref_mute_speech_while_recording">रेकॉर्डिंग करताना शांत</string>
-    <string name="summary_pref_mute_speech_while_recording">एखादे ॲप हेडफोन जोडल्याशिवाय रेकॉर्ड करत असताना, SandFly फक्त तुमच्या जेश्चर, की आणि टायपिंगच्या उत्तरात बोलतो आणि सूचनांसारख्या गोष्टींसाठी शांत राहतो, जेणेकरून ते रेकॉर्ड होत नाहीत.</string>
+    <string name="summary_pref_mute_speech_while_recording">एखादे ॲप हेडफोन कनेक्ट न करता रेकॉर्ड करत असताना, SandFly फक्त तुमच्या जेश्चर, की आणि टायपिंगच्या उत्तरात बोलतो आणि आवाज प्ले करतो, आणि सूचनांसारख्या गोष्टींसाठी शांत राहतो, जेणेकरून त्या रेकॉर्ड होत नाहीत.</string>
     <string name="title_pref_switch_languages">आपोआप भाषा बदला</string>
     <string name="title_pref_switch_dialects">आपोआप बोली स्विच करा</string>
     <string name="category_collapsed">संकुचित विभाग</string>
@@ -4414,4 +4414,120 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
         <item>डावा हात: Q W E A S D</item>
         <item>उजवा हात: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">फोकस केलेल्या आयटमचा स्क्रीनशॉट सेव्ह करा</string>
+  <string name="screenshot_saved">स्क्रीनशॉट सेव्ह केला</string>
+  <string name="screenshot_secure_window">हे ॲप स्क्रीनशॉट ब्लॉक करते</string>
+  <string name="speech_equalizer_imported">व्हॉइस इफेक्ट आयात केले</string>
+  <string name="speech_equalizer_file_not_read">ही फाइल SandFly ची व्हॉइस इफेक्ट फाइल नाही, किंवा वाचता आली नाही</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">अरबी डायक्रिटिक्स आणि अक्षरांची रूपे दुर्लक्षित करा</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ आणि ٱ हे ا शी जुळतात; ى हे ي शी जुळते</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="one"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g> ची <xliff:g id="count" example="1">%1$d</xliff:g> नोंद हटवायची?</item>
+        <item quantity="other"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g> च्या सर्व <xliff:g id="count" example="12">%1$d</xliff:g> नोंदी हटवायच्या?</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="App">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">चार्जिंग सुरू किंवा बंद झाल्यावर सांगा</string>
+  <string name="title_pref_announce_drag_and_drop">ड्रॅग आणि ड्रॉप सांगा</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">डायलॉग आणि पॉप-अप आवाज विंडो बदल ची जागा घेतात</string>
+  <string name="title_pref_dialpad_digits_only">डायलपॅड की वर फक्त अंक बोला</string>
+  <string name="value_sound_or_speech_sound_and_speech">ध्वनी प्ले करा आणि बोला</string>
+  <string name="title_pref_audio_ducking_level">ऑडिओ डकिंग पातळी</string>
+  <string name="value_audio_ducking_level_media_volume">मीडिया व्हॉल्यूम <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">SandFly बंद किंवा थांबवलेले असताना ब्राइटनेस वाढवा</string>
+  <string name="title_pref_typing_methods_listed">बदलण्यासाठी टायपिंग पद्धती</string>
+  <string name="typing_methods_listed_none">बदलण्यासाठी कोणतीही टायपिंग पद्धत नाही</string>
+  <string name="typing_methods_listed_one">बदलण्यासाठी फक्त एक टायपिंग पद्धत</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>, वापरात आहे</string>
+  <string name="app_shortcuts_none">शॉर्टकट नाहीत</string>
+  <string name="shizuku_service_not_started">Shizuku ला SandFly ची सेवा सुरू करता आली नाही</string>
+  <string name="shortcut_braille_command_line">ब्रेलमध्ये कमांड टाइप करा</string>
+  <string name="shortcut_keyboard_command_line">कीबोर्डवर कमांड टाइप करा</string>
+  <string name="typed_command_prompt">कमांड टाइप करा</string>
+  <string name="typed_command_closed">कमांड एंट्री बंद केली</string>
+  <string name="typed_command_no_history">टाइप केलेल्या कमांड नाहीत</string>
+  <string name="shortcut_title_keyboard_keys">कीबोर्ड की</string>
+  <string name="shortcut_press_key_tab">Tab दाबा</string>
+  <string name="shortcut_press_key_shift_tab">Shift+Tab दाबा</string>
+  <string name="shortcut_press_key_escape">Escape दाबा</string>
+  <string name="shortcut_press_key_enter">Enter दाबा</string>
+  <string name="shortcut_press_key_up">वरचा ॲरो दाबा</string>
+  <string name="shortcut_press_key_down">खालचा ॲरो दाबा</string>
+  <string name="shortcut_press_key_left">डावा ॲरो दाबा</string>
+  <string name="shortcut_press_key_right">उजवा ॲरो दाबा</string>
+  <string name="shortcut_press_key_home">Home दाबा</string>
+  <string name="shortcut_press_key_end">End दाबा</string>
+  <string name="shortcut_press_key_page_up">Page Up दाबा</string>
+  <string name="shortcut_press_key_page_down">Page Down दाबा</string>
+  <string name="shortcut_press_key_function">F%1$d दाबा</string>
+  <string name="shortcut_press_key_forward_delete">Forward Delete दाबा</string>
+  <string name="shortcut_key_modifier_control">पुढील कीसाठी Control</string>
+  <string name="shortcut_key_modifier_alt">पुढील कीसाठी Alt</string>
+  <string name="shortcut_key_modifier_shift">पुढील कीसाठी Shift</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> बंद</string>
+  <string name="keyboard_keys_need_shizuku">मजकूर फील्डच्या बाहेर कीबोर्ड की साठी Shizuku आवश्यक आहे</string>
+  <string name="shortcut_toggle_braille_speech">ब्रेल डिस्प्लेवर स्पीच दाखवणे सुरू किंवा बंद करा</string>
+  <string name="braille_display_shows_speech">ब्रेल डिस्प्ले स्पीच दाखवत आहे</string>
+  <string name="braille_display_shows_focus">ब्रेल डिस्प्ले फोकस केलेला आयटम दाखवत आहे</string>
+  <string name="command_braille_gestures">ब्रेल जेश्चर</string>
+  <string name="command_no_braille_gestures">ब्रेल जेश्चर नाहीत</string>
+  <string name="command_add_braille_gesture">ब्रेल जेश्चर जोडा</string>
+  <string name="command_remove_braille_gesture">ब्रेल जेश्चर काढा</string>
+  <string name="command_no_handwriting_gestures">हस्तलेखन कीबोर्ड जेश्चर नाहीत</string>
+  <string name="command_add_handwriting_gesture">हस्तलेखन कीबोर्ड जेश्चर जोडा</string>
+  <string name="command_remove_handwriting_gesture">हस्तलेखन कीबोर्ड जेश्चर काढा</string>
+  <string name="braille_gesture_record_prompt">ब्रेल जेश्चर करा</string>
+  <string name="braille_mode_typing">टायपिंग</string>
+  <string name="handwriting_action_command">SandFly कमांड</string>
+  <string name="shortcut_braille_notes">ब्रेल नोट्स उघडा</string>
+  <string name="title_pref_braille_notes">ब्रेल नोट्स</string>
+  <string name="shortcut_character_count_of_focused_item">फोकस केलेल्या आयटमची वर्ण संख्या</string>
+  <plurals name="character_count_selected">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> निवडला</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> निवडले</item>
+    </plurals>
+  <string name="value_typing_long_press_off">बंद</string>
+  <string name="title_pref_mirror_gestures_rtl">उजवीकडून डावीकडे लिहिल्या जाणाऱ्या भाषांमध्ये जेश्चर मिरर करा</string>
+  <string name="title_pref_volume_keys_text_navigation">व्हॉल्यूम की मजकुरात हलवतात</string>
+  <string name="summary_pref_volume_keys_text_navigation">वाचन नियंत्रण वर्ण, शब्द, ओळी, वाक्ये किंवा परिच्छेद असताना, व्हॉल्यूम वाढवा मागील वर आणि व्हॉल्यूम कमी करा पुढील वर नेते</string>
+  <string name="title_pref_volume_change_speech_locked">स्क्रीन लॉक असताना व्हॉल्यूम बदल बोला</string>
+  <string name="title_pref_keyboard_typing_sounds">टायपिंग आवाज</string>
+  <string name="title_pref_speak_password_keys">हेडफोनशिवाय पासवर्डच्या की बोला</string>
+  <string name="shortcut_typing_method_menu">टायपिंग पद्धत मेनू</string>
+  <string name="gigaam_custom_model_choose">GGUF फॉरमॅटमधील GigaAM v3 किंवा v4 मॉडेल फाइल निवडा</string>
+  <string name="gigaam_custom_model_not_gigaam">GGUF फॉरमॅटमधील GigaAM v3 किंवा v4 मॉडेल फाइल नाही</string>
+  <string name="shortcut_nvda_remote_gesture_keys">NVDA Remote जेश्चर की सुरू किंवा बंद करा</string>
+  <string name="nvda_remote_gesture_keys_on">जेश्चर की सुरू</string>
+  <string name="nvda_remote_gesture_keys_off">जेश्चर की बंद</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">आधी \"NVDA Remote जेश्चर की सुरू किंवा बंद करा\" ला जेश्चर नियुक्त करा</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">जेश्चर की वापरा</string>
+  <string name="title_pref_nvda_remote_gesture_keys">जेश्चर की</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">जेश्चर की रीसेट करा</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">जेश्चर की डीफॉल्ट की वर रीसेट करायच्या?</string>
+  <string name="nvda_remote_gesture_key_modifiers">मॉडिफायर की</string>
+  <string name="nvda_remote_key_applications">Applications</string>
+  <string name="title_pref_nvda_remote_profiles">कनेक्शन प्रोफाइल</string>
+  <string name="title_pref_add_nvda_remote_profile">कनेक्शन प्रोफाइल जोडा</string>
+  <string name="nvda_remote_profile_new_name">कनेक्शन प्रोफाइल <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken"><xliff:g id="name" example="Office">%1$s</xliff:g> नावाचे कनेक्शन प्रोफाइल आधीपासून आहे</string>
+  <string name="shortcut_nvda_remote_connect_link">NVDA Remote लिंकने कनेक्ट करा</string>
+  <string name="nvda_remote_no_link">फोकस केलेल्या आयटममध्ये किंवा क्लिपबोर्डवर NVDA Remote लिंक नाही</string>
+  <string name="nvda_remote_allow_control"><xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> ला हा फोन नियंत्रित करण्याची अनुमती द्यायची?</string>
+  <string name="title_app_widgets">ॲप विजेट</string>
+  <string name="app_widgets_add">विजेट जोडा</string>
+  <string name="shortcut_read_app_widget">विजेट वाचा: <xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">विजेट उपलब्ध नाही</string>
+  <string name="app_widget_no_text">विजेटमध्ये मजकूर नाही</string>
+  <string name="app_widget_show_text">मजकूर दाखवा</string>
+  <string name="app_widget_configure">विजेट सेटिंग्ज</string>
+  <string name="app_widget_rename">नाव बदला</string>
+  <string name="app_widget_remove">काढा</string>
+  <string name="app_widget_remove_title"><xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g> काढायचे?</string>
+  <string name="app_widget_not_added">विजेट जोडले नाही</string>
+  <string name="app_widgets_full">विजेट मर्यादा गाठली</string>
+  <string name="app_widgets_none_installed">विजेट असलेली ॲप्स नाहीत</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Weather">%1$s</xliff:g>: <xliff:g id="value" example="Forecast">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">स्थिती वाचनातील विजेट</string>
 </resources>

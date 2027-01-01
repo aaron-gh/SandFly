@@ -1348,7 +1348,7 @@
     <string name="battery_optimization_notification_title">Puwedeng ihinto ng pag-optimize ng baterya ang SandFly</string>
     <string name="battery_optimization_notification_text">Sa teleponong ito, puwedeng ihinto ng battery saver ang SandFly pagkatapos ma-off ang screen, kaya hindi ito magsasalita hanggang ma-restart ito. I-tap para buksan ang pag-optimize ng baterya, piliin ang Lahat ng app, hanapin ang SandFly at piliin ang Huwag i-optimize.</string>
     <string name="title_pref_mute_speech_while_recording">Tahimik habang nagre-record</string>
-    <string name="summary_pref_mute_speech_while_recording">Habang nagre-record ang isang app nang walang nakakonektang headphones, nagsasalita lang ang SandFly bilang tugon sa iyong mga galaw, key at pag-type, at hindi nagsasalita para sa mga bagay gaya ng mga notification, para hindi ma-record ang mga ito.</string>
+    <string name="summary_pref_mute_speech_while_recording">Habang nagre-record ang isang app nang walang nakakonektang headphones, nagsasalita at nagpe-play lang ng mga tunog ang SandFly bilang tugon sa iyong mga galaw, key at pag-type, at hindi nagsasalita para sa mga bagay gaya ng mga notification, para hindi ma-record ang mga ito.</string>
     <string name="title_pref_switch_languages">Awtomatikong magpalit ng wika</string>
     <string name="title_pref_switch_dialects">Awtomatikong magpalit ng dialect</string>
     <string name="category_collapsed">Naka-collapse</string>
@@ -4402,4 +4402,120 @@
         <item>Kaliwang kamay: Q W E A S D</item>
         <item>Kanang kamay: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">I-save ang screenshot ng naka-focus na item</string>
+  <string name="screenshot_saved">Na-save ang screenshot</string>
+  <string name="screenshot_secure_window">Bina-block ng app na ito ang mga screenshot</string>
+  <string name="speech_equalizer_imported">Na-import ang mga epekto ng boses</string>
+  <string name="speech_equalizer_file_not_read">Hindi file ng mga epekto ng boses ng SandFly ang file na ito, o hindi ito nabasa</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Huwag pansinin ang mga Arabic na diacritic at anyo ng titik</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">Tumutugma ang أ, إ, آ at ٱ sa ا; tumutugma ang ى sa ي</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="one">I-delete ang <xliff:g id="count" example="1">%1$d</xliff:g> entry ng <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+        <item quantity="other">I-delete ang lahat ng <xliff:g id="count" example="12">%1$d</xliff:g> entry ng <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="App">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">I-anunsyo kapag nagsimula o huminto ang pag-charge</string>
+  <string name="title_pref_announce_drag_and_drop">I-anunsyo ang drag and drop</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">Pinapalitan ng mga tunog ng dialog at pop-up ang Pagbabago ng window</string>
+  <string name="title_pref_dialpad_digits_only">Sabihin lang ang digit sa mga key ng dialpad</string>
+  <string name="value_sound_or_speech_sound_and_speech">I-play ang tunog at sabihin</string>
+  <string name="title_pref_audio_ducking_level">Antas ng pag-duck ng audio</string>
+  <string name="value_audio_ducking_level_media_volume">Volume ng media <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">Taasan ang liwanag habang naka-off o naka-pause ang SandFly</string>
+  <string name="title_pref_typing_methods_listed">Mga paraan ng pag-type na pagpapalipatan</string>
+  <string name="typing_methods_listed_none">Walang paraan ng pag-type na pagpapalipatan</string>
+  <string name="typing_methods_listed_one">Iisa lang ang paraan ng pag-type na pagpapalipatan</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>, ginagamit</string>
+  <string name="app_shortcuts_none">Walang shortcut</string>
+  <string name="shizuku_service_not_started">Hindi nasimulan ng Shizuku ang serbisyo ng SandFly</string>
+  <string name="shortcut_braille_command_line">Mag-type ng command sa braille</string>
+  <string name="shortcut_keyboard_command_line">Mag-type ng command sa keyboard</string>
+  <string name="typed_command_prompt">Mag-type ng command</string>
+  <string name="typed_command_closed">Isinara ang paglalagay ng command</string>
+  <string name="typed_command_no_history">Walang na-type na command</string>
+  <string name="shortcut_title_keyboard_keys">Mga key ng keyboard</string>
+  <string name="shortcut_press_key_tab">Pindutin ang Tab</string>
+  <string name="shortcut_press_key_shift_tab">Pindutin ang Shift+Tab</string>
+  <string name="shortcut_press_key_escape">Pindutin ang Escape</string>
+  <string name="shortcut_press_key_enter">Pindutin ang Enter</string>
+  <string name="shortcut_press_key_up">Pindutin ang arrow pataas</string>
+  <string name="shortcut_press_key_down">Pindutin ang arrow pababa</string>
+  <string name="shortcut_press_key_left">Pindutin ang arrow pakaliwa</string>
+  <string name="shortcut_press_key_right">Pindutin ang arrow pakanan</string>
+  <string name="shortcut_press_key_home">Pindutin ang Home</string>
+  <string name="shortcut_press_key_end">Pindutin ang End</string>
+  <string name="shortcut_press_key_page_up">Pindutin ang Page Up</string>
+  <string name="shortcut_press_key_page_down">Pindutin ang Page Down</string>
+  <string name="shortcut_press_key_function">Pindutin ang F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">Pindutin ang Forward Delete</string>
+  <string name="shortcut_key_modifier_control">Control para sa susunod na key</string>
+  <string name="shortcut_key_modifier_alt">Alt para sa susunod na key</string>
+  <string name="shortcut_key_modifier_shift">Shift para sa susunod na key</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off">Naka-off ang <xliff:g id="key" example="Control">%1$s</xliff:g></string>
+  <string name="keyboard_keys_need_shizuku">Kailangan ng Shizuku ang mga key ng keyboard sa labas ng mga text field</string>
+  <string name="shortcut_toggle_braille_speech">I-on o i-off ang Ipakita ang pagsasalita sa braille display</string>
+  <string name="braille_display_shows_speech">Ipinapakita ng braille display ang pagsasalita</string>
+  <string name="braille_display_shows_focus">Ipinapakita ng braille display ang naka-focus na item</string>
+  <string name="command_braille_gestures">Mga galaw sa braille</string>
+  <string name="command_no_braille_gestures">Walang galaw sa braille</string>
+  <string name="command_add_braille_gesture">Magdagdag ng galaw sa braille</string>
+  <string name="command_remove_braille_gesture">Alisin ang galaw sa braille</string>
+  <string name="command_no_handwriting_gestures">Walang galaw ng handwriting keyboard</string>
+  <string name="command_add_handwriting_gesture">Magdagdag ng galaw ng handwriting keyboard</string>
+  <string name="command_remove_handwriting_gesture">Alisin ang galaw ng handwriting keyboard</string>
+  <string name="braille_gesture_record_prompt">Gawin ang galaw sa braille</string>
+  <string name="braille_mode_typing">Pagta-type</string>
+  <string name="handwriting_action_command">Command ng SandFly</string>
+  <string name="shortcut_braille_notes">Buksan ang mga braille note</string>
+  <string name="title_pref_braille_notes">Mga braille note</string>
+  <string name="shortcut_character_count_of_focused_item">Bilang ng character ng naka-focus na item</string>
+  <plurals name="character_count_selected">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ang napili</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> ang napili</item>
+    </plurals>
+  <string name="value_typing_long_press_off">Naka-off</string>
+  <string name="title_pref_mirror_gestures_rtl">I-mirror ang mga galaw sa mga wikang mula kanan pakaliwa</string>
+  <string name="title_pref_volume_keys_text_navigation">Gumagalaw sa text ang mga volume key</string>
+  <string name="summary_pref_volume_keys_text_navigation">Habang Mga character, Mga salita, Mga linya, Mga pangungusap o Mga talata ang kontrol sa pagbabasa, pumupunta ang volume up sa nauna at ang volume down sa susunod</string>
+  <string name="title_pref_volume_change_speech_locked">Sabihin ang mga pagbabago sa volume habang naka-lock ang screen</string>
+  <string name="title_pref_keyboard_typing_sounds">Mga tunog sa pag-type</string>
+  <string name="title_pref_speak_password_keys">Sabihin ang mga key ng password nang walang headphones</string>
+  <string name="shortcut_typing_method_menu">Menu ng paraan ng pag-type</string>
+  <string name="gigaam_custom_model_choose">Pumili ng file ng model na GigaAM v3 o v4 sa GGUF format</string>
+  <string name="gigaam_custom_model_not_gigaam">Hindi file ng model na GigaAM v3 o v4 sa GGUF format</string>
+  <string name="shortcut_nvda_remote_gesture_keys">I-on o i-off ang mga gesture key ng NVDA Remote</string>
+  <string name="nvda_remote_gesture_keys_on">Naka-on ang mga gesture key</string>
+  <string name="nvda_remote_gesture_keys_off">Naka-off ang mga gesture key</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Magtalaga muna ng galaw sa I-on o i-off ang mga gesture key ng NVDA Remote</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Gamitin ang mga gesture key</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Mga gesture key</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">I-reset ang mga gesture key</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">I-reset ang mga gesture key sa mga default na key?</string>
+  <string name="nvda_remote_gesture_key_modifiers">Mga modifier key</string>
+  <string name="nvda_remote_key_applications">Applications</string>
+  <string name="title_pref_nvda_remote_profiles">Mga profile ng koneksyon</string>
+  <string name="title_pref_add_nvda_remote_profile">Magdagdag ng profile ng koneksyon</string>
+  <string name="nvda_remote_profile_new_name">Profile ng koneksyon <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">Mayroon nang profile ng koneksyon na may pangalang <xliff:g id="name" example="Office">%1$s</xliff:g></string>
+  <string name="shortcut_nvda_remote_connect_link">Kumonekta gamit ang link ng NVDA Remote</string>
+  <string name="nvda_remote_no_link">Walang link ng NVDA Remote sa naka-focus na item o sa clipboard</string>
+  <string name="nvda_remote_allow_control">Payagan ang <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> na kontrolin ang teleponong ito?</string>
+  <string name="title_app_widgets">Mga widget ng app</string>
+  <string name="app_widgets_add">Magdagdag ng widget</string>
+  <string name="shortcut_read_app_widget">Basahin ang widget: <xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">Hindi available ang widget</string>
+  <string name="app_widget_no_text">Walang text sa widget</string>
+  <string name="app_widget_show_text">Ipakita ang text</string>
+  <string name="app_widget_configure">Mga setting ng widget</string>
+  <string name="app_widget_rename">Palitan ang pangalan</string>
+  <string name="app_widget_remove">Alisin</string>
+  <string name="app_widget_remove_title">Alisin ang <xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g>?</string>
+  <string name="app_widget_not_added">Hindi naidagdag ang widget</string>
+  <string name="app_widgets_full">Naabot na ang limitasyon ng widget</string>
+  <string name="app_widgets_none_installed">Walang app na may widget</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Weather">%1$s</xliff:g>: <xliff:g id="value" example="Forecast">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Mga widget sa pagbasa ng status</string>
 </resources>

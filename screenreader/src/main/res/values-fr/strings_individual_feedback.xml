@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Déverrouillage</string>
     <string name="individual_vibration_braille_space_or_cursor">Clavier braille : espace ou déplacement du curseur</string>
     <string name="individual_vibration_braille_delete">Clavier braille : suppression d\'un caractère</string>
+  <string name="individual_sound_password_field">Champ de mot de passe</string>
+  <string name="individual_sound_required_field">Champ obligatoire</string>
+  <string name="individual_sound_progress_changed">Progression modifiée</string>
+  <string name="individual_sound_drag_started">Glissement commencé</string>
+  <string name="individual_sound_drag_dropped">Élément déplacé déposé</string>
+  <string name="individual_sound_drag_cancelled">Glissement annulé</string>
+  <string name="individual_sound_notification_removed">Notification ignorée</string>
+  <string name="individual_sound_notifications_cleared">Toutes les notifications effacées</string>
+  <string name="individual_sound_charging_started">Début de la recharge</string>
+  <string name="individual_sound_charging_stopped">Fin de la recharge</string>
+  <string name="individual_sound_battery_low">Batterie faible</string>
+  <string name="individual_sound_quick_tasks_ended">Tâches rapides terminées</string>
 </resources>

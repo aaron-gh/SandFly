@@ -276,4 +276,15 @@
     <string name="title_pref_ignored_edge_right">Tepi kanan</string>
     <string name="value_ignored_edge_off">Mati</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> sm</string>
+  <string name="title_pref_braille_expand_abbreviations">Kembangkan singkatan</string>
+  <string name="title_pref_braille_abbreviations">Singkatan</string>
+  <string name="title_pref_dot_hold_delay">Kelewatan tahan titik</string>
+  <string name="value_dot_hold_delay_system">Lalai sistem (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe">Leret <xliff:g id="direction" example="kanan">%1$s</xliff:g> dari <xliff:g id="dot" example="titik 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">Perintah SandFly</string>
+  <string name="braille_gesture_add_command">Tambah perintah</string>
+  <string name="braille_gesture_change_command">Tukar perintah</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">Leret dari titik</string>
+  <string name="custom_gesture_conflict_replace">Gerak isyarat ini sedang digunakan untuk \"<xliff:g id="action" example="Tambah ruang">%1$s</xliff:g>\". Gantikan?</string>
 </resources>

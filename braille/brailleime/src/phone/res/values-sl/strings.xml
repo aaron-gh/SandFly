@@ -279,4 +279,15 @@
     <string name="title_pref_ignored_edge_right">Desni rob</string>
     <string name="value_ignored_edge_off">Izklopljeno</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
+  <string name="title_pref_braille_expand_abbreviations">Razširi okrajšave</string>
+  <string name="title_pref_braille_abbreviations">Okrajšave</string>
+  <string name="title_pref_dot_hold_delay">Zakasnitev pridržanja pik</string>
+  <string name="value_dot_hold_delay_system">Sistemsko privzeto (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe">Vlečenje <xliff:g id="direction" example="desno">%1$s</xliff:g> od: <xliff:g id="dot" example="pika 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">Ukazi SandFly</string>
+  <string name="braille_gesture_add_command">Dodaj ukaz</string>
+  <string name="braille_gesture_change_command">Spremeni ukaz</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">Vlečenje od pike</string>
+  <string name="custom_gesture_conflict_replace">Ta poteza se uporablja za dejanje »<xliff:g id="action" example="Dodaj presledek">%1$s</xliff:g>«. Ali jo želite zamenjati?</string>
 </resources>

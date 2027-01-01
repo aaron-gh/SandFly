@@ -67,4 +67,26 @@
     <string name="ai_service_error_with_details">Сервіс ШІ не зміг відповісти, помилка <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">Мова відповідей ШІ</string>
     <string name="ai_answer_language_source">Мова запитання або тексту</string>
+    <string name="gemini_api_key_hint_numbered">Ключ API <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set">
+        <item quantity="one">Задано <xliff:g id="count" example="1">%1$d</xliff:g> ключ</item>
+        <item quantity="few">Задано <xliff:g id="count" example="3">%1$d</xliff:g> ключі</item>
+        <item quantity="many">Задано <xliff:g id="count" example="3">%1$d</xliff:g> ключів</item>
+        <item quantity="other">Задано <xliff:g id="count" example="3">%1$d</xliff:g> ключа</item>
+    </plurals>
+    <string name="gemini_api_key_paste">Вставити ключі</string>
+    <string name="gemini_api_key_paste_empty">Буфер обміну порожній</string>
+    <string name="gemini_api_key_paste_none_new">У буфері обміну немає нових ключів</string>
+    <plurals name="gemini_api_key_pasted">
+        <item quantity="one">Вставлено <xliff:g id="count" example="1">%1$d</xliff:g> ключ</item>
+        <item quantity="few">Вставлено <xliff:g id="count" example="3">%1$d</xliff:g> ключі</item>
+        <item quantity="many">Вставлено <xliff:g id="count" example="3">%1$d</xliff:g> ключів</item>
+        <item quantity="other">Вставлено <xliff:g id="count" example="3">%1$d</xliff:g> ключа</item>
+    </plurals>
+    <plurals name="gemini_api_key_pasted_skipped">
+        <item quantity="one">Вставлено <xliff:g id="count" example="1">%1$d</xliff:g> ключ; решту пропущено</item>
+        <item quantity="few">Вставлено <xliff:g id="count" example="50">%1$d</xliff:g> ключі; решту пропущено</item>
+        <item quantity="many">Вставлено <xliff:g id="count" example="50">%1$d</xliff:g> ключів; решту пропущено</item>
+        <item quantity="other">Вставлено <xliff:g id="count" example="50">%1$d</xliff:g> ключа; решту пропущено</item>
+    </plurals>
 </resources>

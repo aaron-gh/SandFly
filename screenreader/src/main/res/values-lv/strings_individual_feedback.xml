@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Atbloķēšana</string>
     <string name="individual_vibration_braille_space_or_cursor">Braila tastatūra: atstarpe vai kursora pārvietošana</string>
     <string name="individual_vibration_braille_delete">Braila tastatūra: rakstzīmes dzēšana</string>
+  <string name="individual_sound_password_field">Paroles lauks</string>
+  <string name="individual_sound_required_field">Obligāts lauks</string>
+  <string name="individual_sound_progress_changed">Norise mainījusies</string>
+  <string name="individual_sound_drag_started">Vilkšana sākta</string>
+  <string name="individual_sound_drag_dropped">Vilktais vienums nomests</string>
+  <string name="individual_sound_drag_cancelled">Vilkšana atcelta</string>
+  <string name="individual_sound_notification_removed">Paziņojums noraidīts</string>
+  <string name="individual_sound_notifications_cleared">Visi paziņojumi notīrīti</string>
+  <string name="individual_sound_charging_started">Uzlāde sākta</string>
+  <string name="individual_sound_charging_stopped">Uzlāde pārtraukta</string>
+  <string name="individual_sound_battery_low">Zems akumulatora uzlādes līmenis</string>
+  <string name="individual_sound_quick_tasks_ended">Ātrie uzdevumi beigušies</string>
 </resources>

@@ -1371,7 +1371,7 @@
     <string name="battery_optimization_notification_title">Rafhlöðusparnaður getur stöðvað SandFly</string>
     <string name="battery_optimization_notification_text">Í þessum síma getur rafhlöðusparnaður stöðvað SandFly eftir að slokknar á skjánum, og þá er ekkert lesið upp fyrr en SandFly er endurræst. Ýttu til að opna rafhlöðusparnað, veldu „Öll forrit“, finndu SandFly og veldu „Ekki fínstilla“.</string>
     <string name="title_pref_mute_speech_while_recording">Hljóðlaust meðan tekið er upp</string>
-    <string name="summary_pref_mute_speech_while_recording">Meðan forrit tekur upp án tengdra heyrnartóla les SandFly aðeins upp sem svar við bendingum, lyklum og innslætti, en ekki til dæmis tilkynningar, svo þær séu ekki teknar upp.</string>
+    <string name="summary_pref_mute_speech_while_recording">Meðan forrit tekur upp án tengdra heyrnartóla talar SandFly og spilar hljóð aðeins sem svar við bendingum, lyklum og innslætti þínum, en ekki til dæmis fyrir tilkynningar, svo þær séu ekki teknar upp.</string>
     <string name="title_pref_switch_languages">Skipta sjálfkrafa um tungumál</string>
     <string name="title_pref_switch_dialects">Skipta sjálfkrafa um mállýsku</string>
     <string name="category_collapsed">Minnkað</string>
@@ -4411,4 +4411,120 @@
         <item>Vinstri hönd: Q W E A S D</item>
         <item>Hægri hönd: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">Vista skjámynd af atriði í fókus</string>
+  <string name="screenshot_saved">Skjámynd vistuð</string>
+  <string name="screenshot_secure_window">Þetta forrit lokar á skjámyndir</string>
+  <string name="speech_equalizer_imported">Raddáhrif flutt inn</string>
+  <string name="speech_equalizer_file_not_read">Þessi skrá er ekki raddáhrifaskrá frá SandFly eða ekki tókst að lesa hana</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Hunsa arabísk sérhljóðamerki og stafaform</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ og ٱ samsvara ا; ى samsvarar ي</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="one">Eyða <xliff:g id="count" example="1">%1$d</xliff:g> færslu fyrir <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+        <item quantity="other">Eyða öllum <xliff:g id="count" example="12">%1$d</xliff:g> færslum fyrir <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="Forrit">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">Tilkynna að hleðsla hefjist eða stöðvist</string>
+  <string name="title_pref_announce_drag_and_drop">Tilkynna draga og sleppa</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">Hljóð glugga og sprettiglugga koma í stað „Gluggaskipti“</string>
+  <string name="title_pref_dialpad_digits_only">Lesa aðeins tölustafinn á hnöppum talnaborðs</string>
+  <string name="value_sound_or_speech_sound_and_speech">Spila hljóð og tala</string>
+  <string name="title_pref_audio_ducking_level">Styrkur hljóðlækkunar</string>
+  <string name="value_audio_ducking_level_media_volume">Hljóðstyrkur margmiðlunar <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">Auka birtu meðan slökkt er á SandFly eða hlé gert</string>
+  <string name="title_pref_typing_methods_listed">Vélritunaraðferðir til að skipta á milli</string>
+  <string name="typing_methods_listed_none">Engar vélritunaraðferðir til að skipta á milli</string>
+  <string name="typing_methods_listed_one">Aðeins ein vélritunaraðferð til að skipta á milli</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Halda fingri til að velja lykil, lyfta síðan">%1$s</xliff:g>, í notkun</string>
+  <string name="app_shortcuts_none">Engar flýtileiðir</string>
+  <string name="shizuku_service_not_started">Shizuku gat ekki ræst þjónustu SandFly</string>
+  <string name="shortcut_braille_command_line">Slá inn skipun á blindraletri</string>
+  <string name="shortcut_keyboard_command_line">Slá inn skipun á lyklaborðinu</string>
+  <string name="typed_command_prompt">Sláðu inn skipun</string>
+  <string name="typed_command_closed">Skipanainnslætti lokað</string>
+  <string name="typed_command_no_history">Engar innslegnar skipanir</string>
+  <string name="shortcut_title_keyboard_keys">Lyklaborðslyklar</string>
+  <string name="shortcut_press_key_tab">Ýta á Tab</string>
+  <string name="shortcut_press_key_shift_tab">Ýta á Shift+Tab</string>
+  <string name="shortcut_press_key_escape">Ýta á Escape</string>
+  <string name="shortcut_press_key_enter">Ýta á Enter</string>
+  <string name="shortcut_press_key_up">Ýta á örvalykil upp</string>
+  <string name="shortcut_press_key_down">Ýta á örvalykil niður</string>
+  <string name="shortcut_press_key_left">Ýta á örvalykil til vinstri</string>
+  <string name="shortcut_press_key_right">Ýta á örvalykil til hægri</string>
+  <string name="shortcut_press_key_home">Ýta á Home</string>
+  <string name="shortcut_press_key_end">Ýta á End</string>
+  <string name="shortcut_press_key_page_up">Ýta á Page Up</string>
+  <string name="shortcut_press_key_page_down">Ýta á Page Down</string>
+  <string name="shortcut_press_key_function">Ýta á F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">Ýta á Delete</string>
+  <string name="shortcut_key_modifier_control">Control fyrir næsta lykil</string>
+  <string name="shortcut_key_modifier_alt">Alt fyrir næsta lykil</string>
+  <string name="shortcut_key_modifier_shift">Shift fyrir næsta lykil</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off">Slökkt á <xliff:g id="key" example="Control">%1$s</xliff:g></string>
+  <string name="keyboard_keys_need_shizuku">Lyklaborðslyklar utan textareita krefjast Shizuku</string>
+  <string name="shortcut_toggle_braille_speech">Kveikja eða slökkva á „Sýna tal á blindraletursskjánum“</string>
+  <string name="braille_display_shows_speech">Blindraletursskjár sýnir tal</string>
+  <string name="braille_display_shows_focus">Blindraletursskjár sýnir atriði í fókus</string>
+  <string name="command_braille_gestures">Blindraletursbendingar</string>
+  <string name="command_no_braille_gestures">Engar blindraletursbendingar</string>
+  <string name="command_add_braille_gesture">Bæta við blindraletursbendingu</string>
+  <string name="command_remove_braille_gesture">Fjarlægja blindraletursbendingu</string>
+  <string name="command_no_handwriting_gestures">Engar bendingar rithandarlyklaborðs</string>
+  <string name="command_add_handwriting_gesture">Bæta við bendingu rithandarlyklaborðs</string>
+  <string name="command_remove_handwriting_gesture">Fjarlægja bendingu rithandarlyklaborðs</string>
+  <string name="braille_gesture_record_prompt">Framkvæmdu blindraletursbendinguna</string>
+  <string name="braille_mode_typing">Innsláttur</string>
+  <string name="handwriting_action_command">SandFly-skipun</string>
+  <string name="shortcut_braille_notes">Opna blindraletursglósur</string>
+  <string name="title_pref_braille_notes">Blindraletursglósur</string>
+  <string name="shortcut_character_count_of_focused_item">Stafafjöldi atriðis í fókus</string>
+  <plurals name="character_count_selected">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> valinn</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> valdir</item>
+    </plurals>
+  <string name="value_typing_long_press_off">Slökkt</string>
+  <string name="title_pref_mirror_gestures_rtl">Spegla bendingar í tungumálum sem lesin eru frá hægri til vinstri</string>
+  <string name="title_pref_volume_keys_text_navigation">Hljóðstyrkstakkar fara um texta</string>
+  <string name="summary_pref_volume_keys_text_navigation">Meðan lesstýringin er Stafir, Orð, Línur, Setningar eða Efnisgreinar fer hækkun hljóðstyrks í fyrri einingu og lækkun í þá næstu</string>
+  <string name="title_pref_volume_change_speech_locked">Lesa upp breytingar á hljóðstyrk meðan skjárinn er læstur</string>
+  <string name="title_pref_keyboard_typing_sounds">Innsláttarhljóð</string>
+  <string name="title_pref_speak_password_keys">Lesa upp lykla aðgangsorða án heyrnartóla</string>
+  <string name="shortcut_typing_method_menu">Valmynd vélritunaraðferða</string>
+  <string name="gigaam_custom_model_choose">Veldu GigaAM v3 eða v4 líkanaskrá á GGUF-sniði</string>
+  <string name="gigaam_custom_model_not_gigaam">Ekki GigaAM v3 eða v4 líkanaskrá á GGUF-sniði</string>
+  <string name="shortcut_nvda_remote_gesture_keys">Kveikja eða slökkva á bendingalyklum NVDA Remote</string>
+  <string name="nvda_remote_gesture_keys_on">Kveikt á bendingalyklum</string>
+  <string name="nvda_remote_gesture_keys_off">Slökkt á bendingalyklum</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Úthlutaðu fyrst bendingu á „Kveikja eða slökkva á bendingalyklum NVDA Remote“</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Nota bendingalykla</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Bendingalyklar</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">Endurstilla bendingalykla</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">Endurstilla bendingalykla á sjálfgefna lykla?</string>
+  <string name="nvda_remote_gesture_key_modifiers">Breytilyklar</string>
+  <string name="nvda_remote_key_applications">Valmyndarlykill</string>
+  <string name="title_pref_nvda_remote_profiles">Tengisnið</string>
+  <string name="title_pref_add_nvda_remote_profile">Bæta við tengisniði</string>
+  <string name="nvda_remote_profile_new_name">Tengisnið <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">Tengisnið heitir þegar <xliff:g id="name" example="Skrifstofa">%1$s</xliff:g></string>
+  <string name="shortcut_nvda_remote_connect_link">Tengjast með NVDA Remote-tengli</string>
+  <string name="nvda_remote_no_link">Enginn NVDA Remote-tengill í atriðinu í fókus eða á klippiborðinu</string>
+  <string name="nvda_remote_allow_control">Leyfa <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> að stjórna þessum síma?</string>
+  <string name="title_app_widgets">Forritagræjur</string>
+  <string name="app_widgets_add">Bæta við græju</string>
+  <string name="shortcut_read_app_widget">Lesa græju: <xliff:g id="name" example="Veður: Spá">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">Græja ekki tiltæk</string>
+  <string name="app_widget_no_text">Enginn texti í græju</string>
+  <string name="app_widget_show_text">Sýna texta</string>
+  <string name="app_widget_configure">Stillingar græju</string>
+  <string name="app_widget_rename">Endurnefna</string>
+  <string name="app_widget_remove">Fjarlægja</string>
+  <string name="app_widget_remove_title">Fjarlægja <xliff:g id="name" example="Veður: Spá">%1$s</xliff:g>?</string>
+  <string name="app_widget_not_added">Græju ekki bætt við</string>
+  <string name="app_widgets_full">Hámarksfjölda græja náð</string>
+  <string name="app_widgets_none_installed">Engin forrit með græjur</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Veður">%1$s</xliff:g>: <xliff:g id="value" example="Spá">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Græjur í upplestri stöðu</string>
 </resources>

@@ -10,4 +10,5 @@
   <string name="value_stream_notification">Paziņojums</string>
   <string name="value_stream_dtmf">Numura sastādīšana ar skārientastatūru</string>
   <string name="value_stream_accessibility">Pieejamība</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> procenti, <xliff:g id="stream_name" example="Mūzika">%1$s</xliff:g> skaļums</string>
 </resources>

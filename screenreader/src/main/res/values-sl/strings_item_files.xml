@@ -88,4 +88,13 @@
         <item quantity="few"><xliff:g id="count" example="3">%d</xliff:g> poteze</item>
         <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> potez</item>
     </plurals>
+    <string name="item_file_not_utf8">Ta datoteka ni besedilo UTF-8 in ni bila uvožena</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> vnos slovarja v datoteki je za besedilo, ki že ima vnos z drugo zamenjavo.</item>
+        <item quantity="two"><xliff:g id="count" example="2">%d</xliff:g> vnosa slovarja v datoteki sta za besedili, ki že imata vnos z drugo zamenjavo.</item>
+        <item quantity="few"><xliff:g id="count" example="3">%d</xliff:g> vnosi slovarja v datoteki so za besedila, ki že imajo vnos z drugo zamenjavo.</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> vnosov slovarja v datoteki je za besedila, ki že imajo vnos z drugo zamenjavo.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Zamenjaj</string>
+    <string name="item_file_keep_entries">Obdrži obstoječe</string>
 </resources>

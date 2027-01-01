@@ -1372,7 +1372,7 @@
     <string name="battery_optimization_notification_title">ಬ್ಯಾಟರಿ ಆಪ್ಟಿಮೈಸೇಶನ್ SandFly ಅನ್ನು ನಿಲ್ಲಿಸಬಹುದು</string>
     <string name="battery_optimization_notification_text">ಈ ಫೋನ್‌ನಲ್ಲಿ, ಪರದೆಯು ಆಫ್ ಆದ ನಂತರ ಬ್ಯಾಟರಿ ಸೇವರ್ SandFly ಅನ್ನು ನಿಲ್ಲಿಸಬಹುದು, ಆದ್ದರಿಂದ ಅದನ್ನು ಮರುಪ್ರಾರಂಭಿಸುವವರೆಗೆ ಅದು ಮೌನವಾಗಿರುತ್ತದೆ. ಬ್ಯಾಟರಿ ಆಪ್ಟಿಮೈಸೇಶನ್ ತೆರೆಯಲು ಟ್ಯಾಪ್ ಮಾಡಿ, ಎಲ್ಲಾ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ, SandFly ಅನ್ನು ಹುಡುಕಿ ಮತ್ತು ಆಪ್ಟಿಮೈಜ್ ಮಾಡಬೇಡಿ ಆಯ್ಕೆಮಾಡಿ.</string>
     <string name="title_pref_mute_speech_while_recording">ರೆಕಾರ್ಡಿಂಗ್ ಮಾಡುವಾಗ ನಿಶ್ಯಬ್ದ</string>
-    <string name="summary_pref_mute_speech_while_recording">ಹೆಡ್‌ಫೋನ್‌ಗಳನ್ನು ಸಂಪರ್ಕಿಸದೆಯೇ ಅಪ್ಲಿಕೇಶನ್ ರೆಕಾರ್ಡ್ ಮಾಡುವಾಗ, SandFly ನಿಮ್ಮ ಗೆಸ್ಚರ್‌ಗಳು, ಕೀಗಳು ಮತ್ತು ಟೈಪಿಂಗ್‌ಗೆ ಉತ್ತರವಾಗಿ ಮಾತ್ರ ಮಾತನಾಡುತ್ತದೆ ಮತ್ತು ಅಧಿಸೂಚನೆಗಳಂತಹ ವಿಷಯಗಳಿಗೆ ಶಾಂತವಾಗಿರುತ್ತದೆ, ಇದರಿಂದ ಅವುಗಳನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="summary_pref_mute_speech_while_recording">ಹೆಡ್‌ಫೋನ್‌ಗಳು ಕನೆಕ್ಟ್ ಆಗಿಲ್ಲದೆ ಆ್ಯಪ್ ರೆಕಾರ್ಡ್ ಮಾಡುವಾಗ, SandFly ನಿಮ್ಮ ಜೆಸ್ಚರ್‌ಗಳು, ಕೀಗಳು ಮತ್ತು ಟೈಪಿಂಗ್‌ಗೆ ಪ್ರತಿಕ್ರಿಯೆಯಾಗಿ ಮಾತ್ರ ಮಾತನಾಡುತ್ತದೆ ಮತ್ತು ಧ್ವನಿಗಳನ್ನು ಪ್ಲೇ ಮಾಡುತ್ತದೆ; ಅಧಿಸೂಚನೆಗಳಂತಹವುಗಳು ರೆಕಾರ್ಡ್ ಆಗದಂತೆ ಅವುಗಳಿಗೆ ಮಾತು ಮತ್ತು ಧ್ವನಿ ಇರುವುದಿಲ್ಲ.</string>
     <string name="title_pref_switch_languages">ಭಾಷೆಯನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಬದಲಾಯಿಸಿ</string>
     <string name="title_pref_switch_dialects">ಉಪಭಾಷೆಯನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಬದಲಿಸಿ</string>
     <string name="category_collapsed">ಕುಗ್ಗಿಸಿದ ವಿಭಾಗ</string>
@@ -4412,4 +4412,120 @@
     <string name="title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap">ಕೆಳಗಿನ ಬಲ ಕಾಲು ಭಾಗದಲ್ಲಿ ಹಿಡಿದುಕೊಳ್ಳಿ, ನಂತರ ಕೆಳಗಿನ ಬಲ ಮೂಲೆ ಮೂರು ಬಾರಿ ಟ್ಯಾಪ್ ಮಾಡಿ</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise">ಕೆಳಗಿನ ಬಲ ಕಾಲು ಭಾಗದಲ್ಲಿ ಹಿಡಿದುಕೊಳ್ಳಿ, ನಂತರ 2 ಬೆರಳುಗಳಿಂದ ಪ್ರದಕ್ಷಿಣಾಕಾರವಾಗಿ ತಿರುಗಿಸಿ</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise">ಕೆಳಗಿನ ಬಲ ಕಾಲು ಭಾಗದಲ್ಲಿ ಹಿಡಿದುಕೊಳ್ಳಿ, ನಂತರ 2 ಬೆರಳುಗಳಿಂದ ಅಪ್ರದಕ್ಷಿಣಾಕಾರವಾಗಿ ತಿರುಗಿಸಿ</string>
+  <string name="title_save_focused_image">ಫೋಕಸ್ ಮಾಡಿದ ಐಟಂನ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಉಳಿಸಿ</string>
+  <string name="screenshot_saved">ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಉಳಿಸಲಾಗಿದೆ</string>
+  <string name="screenshot_secure_window">ಈ ಆ್ಯಪ್ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳನ್ನು ನಿರ್ಬಂಧಿಸುತ್ತದೆ</string>
+  <string name="speech_equalizer_imported">ಧ್ವನಿ ಪರಿಣಾಮಗಳನ್ನು ಇಂಪೋರ್ಟ್ ಮಾಡಲಾಗಿದೆ</string>
+  <string name="speech_equalizer_file_not_read">ಈ ಫೈಲ್ SandFly ಧ್ವನಿ ಪರಿಣಾಮಗಳ ಫೈಲ್ ಅಲ್ಲ, ಅಥವಾ ಅದನ್ನು ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">ಅರೇಬಿಕ್ ಡಯಾಕ್ರಿಟಿಕ್‌ಗಳು ಮತ್ತು ಅಕ್ಷರ ರೂಪಗಳನ್ನು ನಿರ್ಲಕ್ಷಿಸಿ</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ ಮತ್ತು ٱ, ا ಗೆ ಹೊಂದಿಕೆಯಾಗುತ್ತವೆ; ى, ي ಗೆ ಹೊಂದಿಕೆಯಾಗುತ್ತದೆ</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="one"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g> ನ <xliff:g id="count" example="1">%1$d</xliff:g> ನಮೂದನ್ನು ಅಳಿಸಬೇಕೇ?</item>
+        <item quantity="other"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g> ನ ಎಲ್ಲಾ <xliff:g id="count" example="12">%1$d</xliff:g> ನಮೂದುಗಳನ್ನು ಅಳಿಸಬೇಕೇ?</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="ಆ್ಯಪ್">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">ಚಾರ್ಜಿಂಗ್ ಪ್ರಾರಂಭ ಅಥವಾ ನಿಲುಗಡೆಯನ್ನು ಪ್ರಕಟಿಸಿ</string>
+  <string name="title_pref_announce_drag_and_drop">ಡ್ರ್ಯಾಗ್ ಮತ್ತು ಡ್ರಾಪ್ ಅನ್ನು ಪ್ರಕಟಿಸಿ</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">ಡೈಲಾಗ್ ಮತ್ತು ಪಾಪ್-ಅಪ್ ಧ್ವನಿಗಳು “ವಿಂಡೋ ಬದಲಾವಣೆ” ಯನ್ನು ಬದಲಿಸುತ್ತವೆ</string>
+  <string name="title_pref_dialpad_digits_only">ಡಯಲ್‌ಪ್ಯಾಡ್ ಕೀಗಳಲ್ಲಿ ಅಂಕಿಯನ್ನು ಮಾತ್ರ ಹೇಳಿ</string>
+  <string name="value_sound_or_speech_sound_and_speech">ಧ್ವನಿ ಪ್ಲೇ ಮಾಡಿ ಮತ್ತು ಹೇಳಿ</string>
+  <string name="title_pref_audio_ducking_level">ಆಡಿಯೋ ಡಕಿಂಗ್ ಮಟ್ಟ</string>
+  <string name="value_audio_ducking_level_media_volume">ಮೀಡಿಯಾ ವಾಲ್ಯೂಮ್ <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">SandFly ಆಫ್ ಅಥವಾ ವಿರಾಮಗೊಂಡಿರುವಾಗ ಹೊಳಪನ್ನು ಹೆಚ್ಚಿಸಿ</string>
+  <string name="title_pref_typing_methods_listed">ಬದಲಾಯಿಸಬಹುದಾದ ಟೈಪಿಂಗ್ ವಿಧಾನಗಳು</string>
+  <string name="typing_methods_listed_none">ಬದಲಾಯಿಸಲು ಟೈಪಿಂಗ್ ವಿಧಾನಗಳಿಲ್ಲ</string>
+  <string name="typing_methods_listed_one">ಬದಲಾಯಿಸಲು ಒಂದೇ ಟೈಪಿಂಗ್ ವಿಧಾನವಿದೆ</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>, ಬಳಕೆಯಲ್ಲಿದೆ</string>
+  <string name="app_shortcuts_none">ಶಾರ್ಟ್‌ಕಟ್‌ಗಳಿಲ್ಲ</string>
+  <string name="shizuku_service_not_started">Shizuku ಗೆ SandFly ಸೇವೆಯನ್ನು ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
+  <string name="shortcut_braille_command_line">ಬ್ರೈಲ್‌ನಲ್ಲಿ ಆಜ್ಞೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ</string>
+  <string name="shortcut_keyboard_command_line">ಕೀಬೋರ್ಡ್‌ನಲ್ಲಿ ಆಜ್ಞೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ</string>
+  <string name="typed_command_prompt">ಆಜ್ಞೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ</string>
+  <string name="typed_command_closed">ಆಜ್ಞೆ ನಮೂದನೆ ಮುಚ್ಚಲಾಗಿದೆ</string>
+  <string name="typed_command_no_history">ಟೈಪ್ ಮಾಡಿದ ಆಜ್ಞೆಗಳಿಲ್ಲ</string>
+  <string name="shortcut_title_keyboard_keys">ಕೀಬೋರ್ಡ್ ಕೀಗಳು</string>
+  <string name="shortcut_press_key_tab">Tab ಒತ್ತಿರಿ</string>
+  <string name="shortcut_press_key_shift_tab">Shift+Tab ಒತ್ತಿರಿ</string>
+  <string name="shortcut_press_key_escape">Escape ಒತ್ತಿರಿ</string>
+  <string name="shortcut_press_key_enter">Enter ಒತ್ತಿರಿ</string>
+  <string name="shortcut_press_key_up">ಮೇಲಿನ ಬಾಣದ ಕೀ ಒತ್ತಿರಿ</string>
+  <string name="shortcut_press_key_down">ಕೆಳಗಿನ ಬಾಣದ ಕೀ ಒತ್ತಿರಿ</string>
+  <string name="shortcut_press_key_left">ಎಡ ಬಾಣದ ಕೀ ಒತ್ತಿರಿ</string>
+  <string name="shortcut_press_key_right">ಬಲ ಬಾಣದ ಕೀ ಒತ್ತಿರಿ</string>
+  <string name="shortcut_press_key_home">Home ಒತ್ತಿರಿ</string>
+  <string name="shortcut_press_key_end">End ಒತ್ತಿರಿ</string>
+  <string name="shortcut_press_key_page_up">Page Up ಒತ್ತಿರಿ</string>
+  <string name="shortcut_press_key_page_down">Page Down ಒತ್ತಿರಿ</string>
+  <string name="shortcut_press_key_function">F%1$d ಒತ್ತಿರಿ</string>
+  <string name="shortcut_press_key_forward_delete">Forward Delete ಒತ್ತಿರಿ</string>
+  <string name="shortcut_key_modifier_control">ಮುಂದಿನ ಕೀಗೆ Control</string>
+  <string name="shortcut_key_modifier_alt">ಮುಂದಿನ ಕೀಗೆ Alt</string>
+  <string name="shortcut_key_modifier_shift">ಮುಂದಿನ ಕೀಗೆ Shift</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> ಆಫ್</string>
+  <string name="keyboard_keys_need_shizuku">ಪಠ್ಯ ಫೀಲ್ಡ್‌ಗಳ ಹೊರಗೆ ಕೀಬೋರ್ಡ್ ಕೀಗಳಿಗೆ Shizuku ಅಗತ್ಯವಿದೆ</string>
+  <string name="shortcut_toggle_braille_speech">ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇಯಲ್ಲಿ ಮಾತನ್ನು ತೋರಿಸುವುದನ್ನು ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡಿ</string>
+  <string name="braille_display_shows_speech">ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಮಾತನ್ನು ತೋರಿಸುತ್ತದೆ</string>
+  <string name="braille_display_shows_focus">ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ ಫೋಕಸ್ ಮಾಡಿದ ಐಟಂ ಅನ್ನು ತೋರಿಸುತ್ತದೆ</string>
+  <string name="command_braille_gestures">ಬ್ರೈಲ್ ಜೆಸ್ಚರ್‌ಗಳು</string>
+  <string name="command_no_braille_gestures">ಬ್ರೈಲ್ ಜೆಸ್ಚರ್‌ಗಳಿಲ್ಲ</string>
+  <string name="command_add_braille_gesture">ಬ್ರೈಲ್ ಜೆಸ್ಚರ್ ಸೇರಿಸಿ</string>
+  <string name="command_remove_braille_gesture">ಬ್ರೈಲ್ ಜೆಸ್ಚರ್ ತೆಗೆದುಹಾಕಿ</string>
+  <string name="command_no_handwriting_gestures">ಕೈಬರಹ ಕೀಬೋರ್ಡ್ ಜೆಸ್ಚರ್‌ಗಳಿಲ್ಲ</string>
+  <string name="command_add_handwriting_gesture">ಕೈಬರಹ ಕೀಬೋರ್ಡ್ ಜೆಸ್ಚರ್ ಸೇರಿಸಿ</string>
+  <string name="command_remove_handwriting_gesture">ಕೈಬರಹ ಕೀಬೋರ್ಡ್ ಜೆಸ್ಚರ್ ತೆಗೆದುಹಾಕಿ</string>
+  <string name="braille_gesture_record_prompt">ಬ್ರೈಲ್ ಜೆಸ್ಚರ್ ಮಾಡಿ</string>
+  <string name="braille_mode_typing">ಟೈಪಿಂಗ್</string>
+  <string name="handwriting_action_command">SandFly ಆಜ್ಞೆ</string>
+  <string name="shortcut_braille_notes">ಬ್ರೈಲ್ ಟಿಪ್ಪಣಿಗಳನ್ನು ತೆರೆಯಿರಿ</string>
+  <string name="title_pref_braille_notes">ಬ್ರೈಲ್ ಟಿಪ್ಪಣಿಗಳು</string>
+  <string name="shortcut_character_count_of_focused_item">ಫೋಕಸ್ ಮಾಡಿದ ಐಟಂನ ಅಕ್ಷರಗಳ ಸಂಖ್ಯೆ</string>
+  <plurals name="character_count_selected">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ</item>
+    </plurals>
+  <string name="value_typing_long_press_off">ಆಫ್</string>
+  <string name="title_pref_mirror_gestures_rtl">ಬಲದಿಂದ ಎಡಕ್ಕೆ ಭಾಷೆಗಳಲ್ಲಿ ಜೆಸ್ಚರ್‌ಗಳನ್ನು ಮಿರರ್ ಮಾಡಿ</string>
+  <string name="title_pref_volume_keys_text_navigation">ವಾಲ್ಯೂಮ್ ಕೀಗಳು ಪಠ್ಯದಲ್ಲಿ ಚಲಿಸುತ್ತವೆ</string>
+  <string name="summary_pref_volume_keys_text_navigation">ಓದುವಿಕೆ ನಿಯಂತ್ರಣವು ಅಕ್ಷರಗಳು, ಪದಗಳು, ಸಾಲುಗಳು, ವಾಕ್ಯಗಳು ಅಥವಾ ಪ್ಯಾರಾಗ್ರಾಫ್‌ಗಳು ಆಗಿರುವಾಗ, ವಾಲ್ಯೂಮ್ ಅಪ್ ಹಿಂದಿನದಕ್ಕೆ ಮತ್ತು ವಾಲ್ಯೂಮ್ ಡೌನ್ ಮುಂದಿನದಕ್ಕೆ ಸರಿಸುತ್ತದೆ</string>
+  <string name="title_pref_volume_change_speech_locked">ಸ್ಕ್ರೀನ್ ಲಾಕ್ ಆಗಿರುವಾಗ ವಾಲ್ಯೂಮ್ ಬದಲಾವಣೆಗಳನ್ನು ಹೇಳಿ</string>
+  <string name="title_pref_keyboard_typing_sounds">ಟೈಪಿಂಗ್ ಧ್ವನಿಗಳು</string>
+  <string name="title_pref_speak_password_keys">ಹೆಡ್‌ಫೋನ್‌ಗಳಿಲ್ಲದೆ ಪಾಸ್‌ವರ್ಡ್ ಕೀಗಳನ್ನು ಹೇಳಿ</string>
+  <string name="shortcut_typing_method_menu">ಟೈಪಿಂಗ್ ವಿಧಾನದ ಮೆನು</string>
+  <string name="gigaam_custom_model_choose">GGUF ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿರುವ GigaAM v3 ಅಥವಾ v4 ಮಾಡೆಲ್ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ</string>
+  <string name="gigaam_custom_model_not_gigaam">GGUF ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿರುವ GigaAM v3 ಅಥವಾ v4 ಮಾಡೆಲ್ ಫೈಲ್ ಅಲ್ಲ</string>
+  <string name="shortcut_nvda_remote_gesture_keys">NVDA Remote ಜೆಸ್ಚರ್ ಕೀಗಳನ್ನು ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡಿ</string>
+  <string name="nvda_remote_gesture_keys_on">ಜೆಸ್ಚರ್ ಕೀಗಳು ಆನ್</string>
+  <string name="nvda_remote_gesture_keys_off">ಜೆಸ್ಚರ್ ಕೀಗಳು ಆಫ್</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">ಮೊದಲು “NVDA Remote ಜೆಸ್ಚರ್ ಕೀಗಳನ್ನು ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡಿ” ಗೆ ಜೆಸ್ಚರ್ ನಿಯೋಜಿಸಿ</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">ಜೆಸ್ಚರ್ ಕೀಗಳನ್ನು ಬಳಸಿ</string>
+  <string name="title_pref_nvda_remote_gesture_keys">ಜೆಸ್ಚರ್ ಕೀಗಳು</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">ಜೆಸ್ಚರ್ ಕೀಗಳನ್ನು ಮರುಹೊಂದಿಸಿ</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">ಜೆಸ್ಚರ್ ಕೀಗಳನ್ನು ಡೀಫಾಲ್ಟ್ ಕೀಗಳಿಗೆ ಮರುಹೊಂದಿಸಬೇಕೇ?</string>
+  <string name="nvda_remote_gesture_key_modifiers">ಪರಿವರ್ತಕ ಕೀಗಳು</string>
+  <string name="nvda_remote_key_applications">Applications</string>
+  <string name="title_pref_nvda_remote_profiles">ಕನೆಕ್ಷನ್ ಪ್ರೊಫೈಲ್‌ಗಳು</string>
+  <string name="title_pref_add_nvda_remote_profile">ಕನೆಕ್ಷನ್ ಪ್ರೊಫೈಲ್ ಸೇರಿಸಿ</string>
+  <string name="nvda_remote_profile_new_name">ಕನೆಕ್ಷನ್ ಪ್ರೊಫೈಲ್ <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken"><xliff:g id="name" example="Office">%1$s</xliff:g> ಎಂಬ ಹೆಸರಿನ ಕನೆಕ್ಷನ್ ಪ್ರೊಫೈಲ್ ಈಗಾಗಲೇ ಇದೆ</string>
+  <string name="shortcut_nvda_remote_connect_link">NVDA Remote ಲಿಂಕ್ ಮೂಲಕ ಕನೆಕ್ಟ್ ಮಾಡಿ</string>
+  <string name="nvda_remote_no_link">ಫೋಕಸ್ ಮಾಡಿದ ಐಟಂನಲ್ಲಿ ಅಥವಾ ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ನಲ್ಲಿ NVDA Remote ಲಿಂಕ್ ಇಲ್ಲ</string>
+  <string name="nvda_remote_allow_control">ಈ ಫೋನ್ ಅನ್ನು ನಿಯಂತ್ರಿಸಲು <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> ಗೆ ಅನುಮತಿಸಬೇಕೇ?</string>
+  <string name="title_app_widgets">ಆ್ಯಪ್ ವಿಜೆಟ್‌ಗಳು</string>
+  <string name="app_widgets_add">ವಿಜೆಟ್ ಸೇರಿಸಿ</string>
+  <string name="shortcut_read_app_widget">ವಿಜೆಟ್ ಓದಿ: <xliff:g id="name" example="ಹವಾಮಾನ: ಮುನ್ಸೂಚನೆ">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">ವಿಜೆಟ್ ಲಭ್ಯವಿಲ್ಲ</string>
+  <string name="app_widget_no_text">ವಿಜೆಟ್‌ನಲ್ಲಿ ಪಠ್ಯವಿಲ್ಲ</string>
+  <string name="app_widget_show_text">ಪಠ್ಯ ತೋರಿಸಿ</string>
+  <string name="app_widget_configure">ವಿಜೆಟ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+  <string name="app_widget_rename">ಮರುಹೆಸರಿಸಿ</string>
+  <string name="app_widget_remove">ತೆಗೆದುಹಾಕಿ</string>
+  <string name="app_widget_remove_title"><xliff:g id="name" example="ಹವಾಮಾನ: ಮುನ್ಸೂಚನೆ">%1$s</xliff:g> ತೆಗೆದುಹಾಕಬೇಕೇ?</string>
+  <string name="app_widget_not_added">ವಿಜೆಟ್ ಸೇರಿಸಲಾಗಿಲ್ಲ</string>
+  <string name="app_widgets_full">ವಿಜೆಟ್ ಮಿತಿ ತಲುಪಿದೆ</string>
+  <string name="app_widgets_none_installed">ವಿಜೆಟ್‌ಗಳಿರುವ ಆ್ಯಪ್‌ಗಳಿಲ್ಲ</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="ಹವಾಮಾನ">%1$s</xliff:g>: <xliff:g id="value" example="ಮುನ್ಸೂಚನೆ">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">ಸ್ಥಿತಿ ಓದುವಿಕೆಯಲ್ಲಿ ವಿಜೆಟ್‌ಗಳು</string>
 </resources>

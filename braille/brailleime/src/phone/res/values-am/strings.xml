@@ -277,4 +277,15 @@
     <string name="title_pref_ignored_edge_right">የቀኝ ጠርዝ</string>
     <string name="value_ignored_edge_off">ጠፍቷል</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> ሴ.ሜ</string>
+  <string name="title_pref_braille_expand_abbreviations">ምህጻረ ቃላትን አስፋ</string>
+  <string name="title_pref_braille_abbreviations">ምህጻረ ቃላት</string>
+  <string name="title_pref_dot_hold_delay">የነጥብ መያዝ መዘግየት</string>
+  <string name="value_dot_hold_delay_system">የስርዓት ነባሪ (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ሚሴ)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ሚሴ</string>
+  <string name="gesture_dot_start_swipe">ከ<xliff:g id="dot" example="ነጥብ 4">%2$s</xliff:g> ወደ <xliff:g id="direction" example="ቀኝ">%1$s</xliff:g> ያንሸራትቱ</string>
+  <string name="braille_keyboard_sandfly_commands">የSandFly ትዕዛዞች</string>
+  <string name="braille_gesture_add_command">ትዕዛዝ አክል</string>
+  <string name="braille_gesture_change_command">ትዕዛዝ ቀይር</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">ከነጥብ ያንሸራትቱ</string>
+  <string name="custom_gesture_conflict_replace">ይህ የእጅ ምልክት ለ«<xliff:g id="action" example="ክፍተት አክል">%1$s</xliff:g>» ጥቅም ላይ እየዋለ ነው። ይተካ?</string>
 </resources>

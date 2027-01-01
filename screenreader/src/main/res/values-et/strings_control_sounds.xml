@@ -20,4 +20,5 @@
     <string name="individual_sound_control_list_item">Juhtelemendi heli: loendi üksus</string>
     <string name="individual_sound_control_tree_item">Juhtelemendi heli: puu üksus</string>
     <string name="pref_control_sounds_3d_headphones_centred">Kõrvaklappidega, muidu keskel</string>
+    <string name="individual_sound_control_progress_bar">Juhtelemendi heli: edenemisriba</string>
 </resources>

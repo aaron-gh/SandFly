@@ -1371,7 +1371,7 @@
     <string name="battery_optimization_notification_title">බැටරි ප්‍රශස්තකරණය SandFly නැවැත්විය හැක</string>
     <string name="battery_optimization_notification_text">මෙම දුරකථනයේ, තිරය ක්‍රියා විරහිත වූ පසු බැටරි සුරැකුමට SandFly නැවැත්විය හැක, එබැවින් එය නැවත ආරම්භ වන තෙක් එය නිශ්ශබ්ද වේ. බැටරි ප්‍රශස්තිකරණය විවෘත කිරීමට තට්ටු කරන්න, සියලුම යෙදුම් තෝරන්න, SandFly සොයාගෙන ප්‍රශස්ත නොකරන්න තෝරන්න.</string>
     <string name="title_pref_mute_speech_while_recording">පටිගත කිරීමේදී නිහඬයි</string>
-    <string name="summary_pref_mute_speech_while_recording">යෙදුමක් හෙඩ්ෆෝන් සම්බන්ධ නොවී පටිගත කරන අතර, SandFly ඔබේ ඉංගිත, යතුරු සහ ටයිප් කිරීම සඳහා පිළිතුරු පමණක් කථා කරයි, සහ ඒවා පටිගත නොවන පරිදි දැනුම්දීම් වැනි දේවල් සඳහා නිහඬව සිටියි.</string>
+    <string name="summary_pref_mute_speech_while_recording">හෙඩ්ෆෝන් සම්බන්ධ නොකර යෙදුමක් පටිගත කරන අතරතුර, SandFly කථනය කර ශබ්ද වාදනය කරන්නේ ඔබේ ඉංගිත, යතුරු සහ ටයිප් කිරීමට ප්‍රතිචාර ලෙස පමණි; දැනුම්දීම් වැනි දේ පටිගත නොවන පරිදි ඒවා සඳහා කථනය හෝ ශබ්ද නැත.</string>
     <string name="title_pref_switch_languages">භාෂාව ස්වයංක්‍රීයව මාරු කරන්න</string>
     <string name="title_pref_switch_dialects">උපභාෂාව ස්වයංක්‍රීයව මාරු කරන්න</string>
     <string name="category_collapsed">හකුළන ලද කොටස</string>
@@ -4411,4 +4411,120 @@
     <string name="title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap">පහළ දකුණු කාර්තුවේ අල්ලාගෙන සිට, ඉන්පසු පහළ දකුණු කොන ත්‍රිත්ව-තට්ටු කරන්න</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise">පහළ දකුණු කාර්තුවේ අල්ලාගෙන සිට, ඉන්පසු ඇඟිලි 2කින් දක්ෂිණාවර්තව කරකවන්න</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise">පහළ දකුණු කාර්තුවේ අල්ලාගෙන සිට, ඉන්පසු ඇඟිලි 2කින් වාමාවර්තව කරකවන්න</string>
+  <string name="title_save_focused_image">නාභිගත අයිතමයේ තිර රුවක් සුරකින්න</string>
+  <string name="screenshot_saved">තිර රුව සුරකින ලදී</string>
+  <string name="screenshot_secure_window">මෙම යෙදුම තිර රූ අවහිර කරයි</string>
+  <string name="speech_equalizer_imported">හඬ ප්‍රයෝග ආයාත කරන ලදී</string>
+  <string name="speech_equalizer_file_not_read">මෙම ගොනුව SandFly හඬ ප්‍රයෝග ගොනුවක් නොවේ, නැතහොත් කියවිය නොහැකි විය</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">අරාබි ස්වර ලකුණු සහ අකුරු ආකෘති නොසලකා හරින්න</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ සහ ٱ ا ට ගැළපේ; ى ي ට ගැළපේ</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="one"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g> හි ඇතුළත් කිරීම් <xliff:g id="count" example="1">%1$d</xliff:g> මකන්නද?</item>
+        <item quantity="other"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g> හි ඇතුළත් කිරීම් <xliff:g id="count" example="12">%1$d</xliff:g>ම මකන්නද?</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="යෙදුම">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">ආරෝපණය ආරම්භ වීම හෝ නැවතීම නිවේදනය කරන්න</string>
+  <string name="title_pref_announce_drag_and_drop">ඇදීම සහ දැමීම නිවේදනය කරන්න</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">සංවාද කොටු සහ උත්පතන ශබ්ද කවුළු වෙනස් වීම ප්‍රතිස්ථාපනය කරයි</string>
+  <string name="title_pref_dialpad_digits_only">ඇමතුම් පෑඩ් යතුරුවල ඉලක්කම පමණක් කථනය කරන්න</string>
+  <string name="value_sound_or_speech_sound_and_speech">ශබ්දය වාදනය කර කථනය කරන්න</string>
+  <string name="title_pref_audio_ducking_level">ශ්‍රව්‍ය මැඩපැවැත්වීමේ මට්ටම</string>
+  <string name="value_audio_ducking_level_media_volume">මාධ්‍ය හඬ පරිමාව <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">SandFly අක්‍රිය හෝ විරාම කර ඇති අතරතුර දීප්තිය වැඩි කරන්න</string>
+  <string name="title_pref_typing_methods_listed">මාරු වීමට ටයිප් කිරීමේ ක්‍රම</string>
+  <string name="typing_methods_listed_none">මාරු වීමට ටයිප් කිරීමේ ක්‍රම නැත</string>
+  <string name="typing_methods_listed_one">මාරු වීමට ඇත්තේ එක් ටයිප් කිරීමේ ක්‍රමයක් පමණි</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="ඕනෑම යතුරක් තේරීමට ඇඟිල්ල රඳවා, ඉන්පසු ඔසවන්න">%1$s</xliff:g>, භාවිතයේ ඇත</string>
+  <string name="app_shortcuts_none">කෙටිමං නැත</string>
+  <string name="shizuku_service_not_started">Shizuku හට SandFly සේවාව ආරම්භ කළ නොහැකි විය</string>
+  <string name="shortcut_braille_command_line">බ්‍රේල්වලින් විධානයක් ටයිප් කරන්න</string>
+  <string name="shortcut_keyboard_command_line">යතුරු පුවරුවෙන් විධානයක් ටයිප් කරන්න</string>
+  <string name="typed_command_prompt">විධානයක් ටයිප් කරන්න</string>
+  <string name="typed_command_closed">විධාන ඇතුළත් කිරීම වසා ඇත</string>
+  <string name="typed_command_no_history">ටයිප් කළ විධාන නැත</string>
+  <string name="shortcut_title_keyboard_keys">යතුරු පුවරු යතුරු</string>
+  <string name="shortcut_press_key_tab">Tab ඔබන්න</string>
+  <string name="shortcut_press_key_shift_tab">Shift+Tab ඔබන්න</string>
+  <string name="shortcut_press_key_escape">Escape ඔබන්න</string>
+  <string name="shortcut_press_key_enter">Enter ඔබන්න</string>
+  <string name="shortcut_press_key_up">ඉහළ ඊතලය ඔබන්න</string>
+  <string name="shortcut_press_key_down">පහළ ඊතලය ඔබන්න</string>
+  <string name="shortcut_press_key_left">වම් ඊතලය ඔබන්න</string>
+  <string name="shortcut_press_key_right">දකුණු ඊතලය ඔබන්න</string>
+  <string name="shortcut_press_key_home">Home ඔබන්න</string>
+  <string name="shortcut_press_key_end">End ඔබන්න</string>
+  <string name="shortcut_press_key_page_up">Page Up ඔබන්න</string>
+  <string name="shortcut_press_key_page_down">Page Down ඔබන්න</string>
+  <string name="shortcut_press_key_function">F%1$d ඔබන්න</string>
+  <string name="shortcut_press_key_forward_delete">Forward Delete ඔබන්න</string>
+  <string name="shortcut_key_modifier_control">ඊළඟ යතුර සඳහා Control</string>
+  <string name="shortcut_key_modifier_alt">ඊළඟ යතුර සඳහා Alt</string>
+  <string name="shortcut_key_modifier_shift">ඊළඟ යතුර සඳහා Shift</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> අක්‍රියයි</string>
+  <string name="keyboard_keys_need_shizuku">පෙළ ක්ෂේත්‍රවලින් පිටත යතුරු පුවරු යතුරු සඳහා Shizuku අවශ්‍යයි</string>
+  <string name="shortcut_toggle_braille_speech">බ්‍රේල් සංදර්ශකයේ කථනය පෙන්වීම ක්‍රියාත්මක හෝ අක්‍රිය කරන්න</string>
+  <string name="braille_display_shows_speech">බ්‍රේල් සංදර්ශකය කථනය පෙන්වයි</string>
+  <string name="braille_display_shows_focus">බ්‍රේල් සංදර්ශකය නාභිගත අයිතමය පෙන්වයි</string>
+  <string name="command_braille_gestures">බ්‍රේල් ඉංගිත</string>
+  <string name="command_no_braille_gestures">බ්‍රේල් ඉංගිත නැත</string>
+  <string name="command_add_braille_gesture">බ්‍රේල් ඉංගිතය එක් කරන්න</string>
+  <string name="command_remove_braille_gesture">බ්‍රේල් ඉංගිතය ඉවත් කරන්න</string>
+  <string name="command_no_handwriting_gestures">අත් අකුරු යතුරු පුවරු ඉංගිත නැත</string>
+  <string name="command_add_handwriting_gesture">අත් අකුරු යතුරු පුවරු ඉංගිතය එක් කරන්න</string>
+  <string name="command_remove_handwriting_gesture">අත් අකුරු යතුරු පුවරු ඉංගිතය ඉවත් කරන්න</string>
+  <string name="braille_gesture_record_prompt">බ්‍රේල් ඉංගිතය සිදු කරන්න</string>
+  <string name="braille_mode_typing">ටයිප් කිරීම</string>
+  <string name="handwriting_action_command">SandFly විධානය</string>
+  <string name="shortcut_braille_notes">බ්‍රේල් සටහන් විවෘත කරන්න</string>
+  <string name="title_pref_braille_notes">බ්‍රේල් සටහන්</string>
+  <string name="shortcut_character_count_of_focused_item">නාභිගත අයිතමයේ අනුලකුණු ගණන</string>
+  <plurals name="character_count_selected">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g>ක් තෝරා ඇත</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g>ක් තෝරා ඇත</item>
+    </plurals>
+  <string name="value_typing_long_press_off">අක්‍රියයි</string>
+  <string name="title_pref_mirror_gestures_rtl">දකුණේ සිට වමට භාෂාවල ඉංගිත දර්පණය කරන්න</string>
+  <string name="title_pref_volume_keys_text_navigation">හඬ පරිමා යතුරු පෙළ හරහා ගමන් කරයි</string>
+  <string name="summary_pref_volume_keys_text_navigation">කියවීම් පාලනය අනුලකුණු, වචන, රේඛා, වාක්‍ය හෝ ඡේද වන අතරතුර, හඬ පරිමාව වැඩි කිරීම පෙර එකට සහ හඬ පරිමාව අඩු කිරීම ඊළඟ එකට ගමන් කරයි</string>
+  <string name="title_pref_volume_change_speech_locked">තිරය අගුළු දමා ඇති අතරතුර හඬ පරිමා වෙනස්කම් කථනය කරන්න</string>
+  <string name="title_pref_keyboard_typing_sounds">ටයිප් කිරීමේ ශබ්ද</string>
+  <string name="title_pref_speak_password_keys">හෙඩ්ෆෝන් නොමැතිව මුරපද යතුරු කථනය කරන්න</string>
+  <string name="shortcut_typing_method_menu">ටයිප් කිරීමේ ක්‍රම මෙනුව</string>
+  <string name="gigaam_custom_model_choose">GGUF ආකෘතියේ GigaAM v3 හෝ v4 මාදිලි ගොනුවක් තෝරන්න</string>
+  <string name="gigaam_custom_model_not_gigaam">GGUF ආකෘතියේ GigaAM v3 හෝ v4 මාදිලි ගොනුවක් නොවේ</string>
+  <string name="shortcut_nvda_remote_gesture_keys">NVDA Remote ඉංගිත යතුරු ක්‍රියාත්මක හෝ අක්‍රිය කරන්න</string>
+  <string name="nvda_remote_gesture_keys_on">ඉංගිත යතුරු ක්‍රියාත්මකයි</string>
+  <string name="nvda_remote_gesture_keys_off">ඉංගිත යතුරු අක්‍රියයි</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">පළමුව NVDA Remote ඉංගිත යතුරු ක්‍රියාත්මක හෝ අක්‍රිය කරන්න වෙත ඉංගිතයක් පවරන්න</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">ඉංගිත යතුරු භාවිතා කරන්න</string>
+  <string name="title_pref_nvda_remote_gesture_keys">ඉංගිත යතුරු</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">ඉංගිත යතුරු යළි සකසන්න</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">ඉංගිත යතුරු පෙරනිමි යතුරුවලට යළි සකසන්නද?</string>
+  <string name="nvda_remote_gesture_key_modifiers">විකරණ යතුරු</string>
+  <string name="nvda_remote_key_applications">Applications</string>
+  <string name="title_pref_nvda_remote_profiles">සම්බන්ධතා පැතිකඩ</string>
+  <string name="title_pref_add_nvda_remote_profile">සම්බන්ධතා පැතිකඩක් එක් කරන්න</string>
+  <string name="nvda_remote_profile_new_name">සම්බන්ධතා පැතිකඩ <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken"><xliff:g id="name" example="කාර්යාලය">%1$s</xliff:g> නමින් සම්බන්ධතා පැතිකඩක් දැනටමත් ඇත</string>
+  <string name="shortcut_nvda_remote_connect_link">NVDA Remote සබැඳිය සමඟ සම්බන්ධ වන්න</string>
+  <string name="nvda_remote_no_link">නාභිගත අයිතමයේ හෝ පසුරු පුවරුවේ NVDA Remote සබැඳියක් නැත</string>
+  <string name="nvda_remote_allow_control">මෙම දුරකථනය පාලනය කිරීමට <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> හට ඉඩ දෙන්නද?</string>
+  <string name="title_app_widgets">යෙදුම් විජට්</string>
+  <string name="app_widgets_add">විජට් එක් කරන්න</string>
+  <string name="shortcut_read_app_widget">විජට් කියවන්න: <xliff:g id="name" example="කාලගුණය: පුරෝකථනය">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">විජට් ලබා ගත නොහැක</string>
+  <string name="app_widget_no_text">විජට්හි පෙළක් නැත</string>
+  <string name="app_widget_show_text">පෙළ පෙන්වන්න</string>
+  <string name="app_widget_configure">විජට් සැකසීම්</string>
+  <string name="app_widget_rename">නැවත නම් කරන්න</string>
+  <string name="app_widget_remove">ඉවත් කරන්න</string>
+  <string name="app_widget_remove_title"><xliff:g id="name" example="කාලගුණය: පුරෝකථනය">%1$s</xliff:g> ඉවත් කරන්නද?</string>
+  <string name="app_widget_not_added">විජට් එක් කළේ නැත</string>
+  <string name="app_widgets_full">විජට් සීමාවට ළඟා විය</string>
+  <string name="app_widgets_none_installed">විජට් සහිත යෙදුම් නැත</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="කාලගුණය">%1$s</xliff:g>: <xliff:g id="value" example="පුරෝකථනය">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">තත්ත්වය කියවීමේ විජට්</string>
 </resources>

@@ -202,4 +202,6 @@
     <string name="brightness_needs_permission">ಹೊಳಪನ್ನು ಬದಲಾಯಿಸಲು ಸಿಸ್ಟಮ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಮಾರ್ಪಡಿಸಲು ಅನುಮತಿಸಿ.</string>
     <string name="brightness_adaptive_on">ಹೊಳಪನ್ನು ಬದಲಾಯಿಸಲು ಹೊಂದಾಣಿಕೆಯ ಹೊಳಪನ್ನು ಆಫ್ ಮಾಡಿ.</string>
     <string name="telegram_replying_to"><xliff:g id="name" example="Ronan">%1$s</xliff:g> ಗೆ ಪ್ರತ್ಯುತ್ತರ: <xliff:g id="text" example="What other features do you like?">%2$s</xliff:g></string>
+  <string name="template_accessibility_volume_change_increase">ಶೇಕಡಾ <xliff:g id="percent" example="60">%1$d</xliff:g>, ಆ್ಯಕ್ಸೆಸಿಬಿಲಿಟಿ ವಾಲ್ಯೂಮ್ ಹೆಚ್ಚಿಸಲಾಗಿದೆ</string>
+  <string name="template_accessibility_volume_change_decrease">ಶೇಕಡಾ <xliff:g id="percent" example="60">%1$d</xliff:g>, ಆ್ಯಕ್ಸೆಸಿಬಿಲಿಟಿ ವಾಲ್ಯೂಮ್ ಕಡಿಮೆ ಮಾಡಲಾಗಿದೆ</string>
 </resources>

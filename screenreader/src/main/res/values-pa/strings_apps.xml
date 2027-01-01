@@ -10,4 +10,5 @@
   <string name="value_stream_notification">ਸੂਚਨਾ</string>
   <string name="value_stream_dtmf">ਛੋਹ ਟੋਨ ਡਾਇਲਿੰਗ</string>
   <string name="value_stream_accessibility">ਪਹੁੰਚਯੋਗਤਾ</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> ਫ਼ੀਸਦ, <xliff:g id="stream_name" example="Music">%1$s</xliff:g> ਵਾਲੀਅਮ</string>
 </resources>

@@ -67,4 +67,26 @@
     <string name="ai_service_error_with_details">AI paslauga negalėjo atsakyti, klaida <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">AI atsakymų kalba</string>
     <string name="ai_answer_language_source">Klausimo arba teksto kalba</string>
+    <string name="gemini_api_key_hint_numbered">API raktas <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set">
+    <item quantity="one">Nustatytas <xliff:g id="count" example="1">%1$d</xliff:g> raktas</item>
+    <item quantity="few">Nustatyti <xliff:g id="count" example="3">%1$d</xliff:g> raktai</item>
+    <item quantity="many">Nustatyta <xliff:g id="count" example="3">%1$d</xliff:g> rakto</item>
+    <item quantity="other">Nustatyta <xliff:g id="count" example="10">%1$d</xliff:g> raktų</item>
+</plurals>
+    <string name="gemini_api_key_paste">Įklijuoti raktus</string>
+    <string name="gemini_api_key_paste_empty">Iškarpinė tuščia</string>
+    <string name="gemini_api_key_paste_none_new">Iškarpinėje nėra naujų raktų</string>
+    <plurals name="gemini_api_key_pasted">
+    <item quantity="one">Įklijuotas <xliff:g id="count" example="1">%1$d</xliff:g> raktas</item>
+    <item quantity="few">Įklijuoti <xliff:g id="count" example="3">%1$d</xliff:g> raktai</item>
+    <item quantity="many">Įklijuota <xliff:g id="count" example="3">%1$d</xliff:g> rakto</item>
+    <item quantity="other">Įklijuota <xliff:g id="count" example="10">%1$d</xliff:g> raktų</item>
+</plurals>
+    <plurals name="gemini_api_key_pasted_skipped">
+    <item quantity="one">Įklijuotas <xliff:g id="count" example="1">%1$d</xliff:g> raktas; kiti praleisti</item>
+    <item quantity="few">Įklijuoti <xliff:g id="count" example="3">%1$d</xliff:g> raktai; kiti praleisti</item>
+    <item quantity="many">Įklijuota <xliff:g id="count" example="3">%1$d</xliff:g> rakto; kiti praleisti</item>
+    <item quantity="other">Įklijuota <xliff:g id="count" example="50">%1$d</xliff:g> raktų; kiti praleisti</item>
+</plurals>
 </resources>

@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> liigutus</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> liigutust</item>
     </plurals>
+    <string name="item_file_not_utf8">See fail pole UTF-8 tekst ja seda ei imporditud</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> failis olev sõnastikukirje on teksti jaoks, millel on juba teise asendusega kirje.</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> failis olevat sõnastikukirjet on tekstide jaoks, millel on juba teise asendusega kirje.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Asenda</string>
+    <string name="item_file_keep_entries">Säilita olemasolevad</string>
 </resources>

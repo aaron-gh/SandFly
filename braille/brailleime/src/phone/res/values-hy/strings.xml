@@ -277,4 +277,15 @@
     <string name="title_pref_ignored_edge_right">Աջ եզր</string>
     <string name="value_ignored_edge_off">Անջատված</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> սմ</string>
+  <string name="title_pref_braille_expand_abbreviations">Ընդարձակել հապավումները</string>
+  <string name="title_pref_braille_abbreviations">Հապավումներ</string>
+  <string name="title_pref_dot_hold_delay">Կետի պահման հապաղում</string>
+  <string name="value_dot_hold_delay_system">Համակարգի կանխադրված (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> մվ)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> մվ</string>
+  <string name="gesture_dot_start_swipe">Սահեցնել <xliff:g id="direction" example="աջ">%1$s</xliff:g> <xliff:g id="dot" example="4-րդ կետից">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">SandFly-ի հրամաններ</string>
+  <string name="braille_gesture_add_command">Ավելացնել հրաման</string>
+  <string name="braille_gesture_change_command">Փոխել հրամանը</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">Սահեցում կետից</string>
+  <string name="custom_gesture_conflict_replace">Այս ժեստն օգտագործվում է «<xliff:g id="action" example="Ավելացնել բացատ">%1$s</xliff:g>» գործողության համար։ Փոխարինե՞լ</string>
 </resources>

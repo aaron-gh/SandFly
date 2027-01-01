@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Desbloqueig</string>
     <string name="individual_vibration_braille_space_or_cursor">Teclat braille: espai o moviment del cursor</string>
     <string name="individual_vibration_braille_delete">Teclat braille: supressió d\'un caràcter</string>
+  <string name="individual_sound_password_field">Camp de contrasenya</string>
+  <string name="individual_sound_required_field">Camp obligatori</string>
+  <string name="individual_sound_progress_changed">Progrés canviat</string>
+  <string name="individual_sound_drag_started">S\'ha començat a arrossegar</string>
+  <string name="individual_sound_drag_dropped">S\'ha deixat l\'element arrossegat</string>
+  <string name="individual_sound_drag_cancelled">L\'arrossegament s\'ha cancel·lat</string>
+  <string name="individual_sound_notification_removed">Notificació descartada</string>
+  <string name="individual_sound_notifications_cleared">Totes les notificacions esborrades</string>
+  <string name="individual_sound_charging_started">Càrrega iniciada</string>
+  <string name="individual_sound_charging_stopped">Càrrega aturada</string>
+  <string name="individual_sound_battery_low">Bateria baixa</string>
+  <string name="individual_sound_quick_tasks_ended">Tasques ràpides finalitzades</string>
 </resources>

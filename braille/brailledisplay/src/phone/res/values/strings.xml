@@ -817,6 +817,7 @@
   <!-- Item of the braille workspace menu that lists the apps, to open one on the screen [CHAR_LIMIT=NONE] -->
   <!-- Braille workspace menu item that lists the items of the screen to move focus to. [CHAR_LIMIT=40] -->
   <string name="braille_workspace_screen_items">Items on screen</string>
+  <!-- Braille workspace menu item that lists the installed apps to open one. [CHAR_LIMIT=40] -->
   <string name="braille_workspace_apps">Apps</string>
   <!-- Braille workspace menu item that shows the captions of Android's Live Caption feature on the braille display. Use the name of Live Caption in Android's settings. [CHAR_LIMIT=40] -->
   <string name="braille_workspace_live_caption">Live Caption</string>
@@ -1066,7 +1067,7 @@
   <string name="bd_cmd_subcategory_title_headings">Headings</string>
   <!-- Title of preference category: Controls [CHAR_LIMIT=50] -->
   <string name="bd_cmd_subcategory_title_controls">Controls</string>
-  <!-- Description of category Edit. [CHAR_LIMIT=200] -->
+  <!-- Description of category Web navigation: letter and number shortcuts that move through web pages in browse mode. [CHAR_LIMIT=200] -->
   <string name="bd_cmd_subcategory_web_navigation_description">You can navigate web pages quickly by using the command to enter browse mode, then typing the following letter or number shortcuts</string>
   <!-- Title of preference category: Table navigation [CHAR_LIMIT=50] -->
   <string name="bd_cmd_subcategory_title_web_navigation">Table navigation</string>

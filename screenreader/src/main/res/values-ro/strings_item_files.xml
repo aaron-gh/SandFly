@@ -77,4 +77,12 @@
         <item quantity="few"><xliff:g id="count" example="2">%d</xliff:g> gesturi</item>
         <item quantity="other"><xliff:g id="count" example="20">%d</xliff:g> de gesturi</item>
     </plurals>
+    <string name="item_file_not_utf8">Acest fișier nu conține text UTF-8 și nu a fost importat</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> intrare de dicționar din fișier este pentru un text care are deja o intrare cu altă înlocuire.</item>
+        <item quantity="few"><xliff:g id="count" example="3">%d</xliff:g> intrări de dicționar din fișier sunt pentru texte care au deja o intrare cu altă înlocuire.</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> de intrări de dicționar din fișier sunt pentru texte care au deja o intrare cu altă înlocuire.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Înlocuiește</string>
+    <string name="item_file_keep_entries">Păstrează existentele</string>
 </resources>

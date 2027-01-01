@@ -218,4 +218,6 @@
   -->
     <string name="brightness_adaptive_on">请关闭自适应亮度以更改亮度。</string>
     <string name="telegram_replying_to">回复<xliff:g id="name" example="Ronan">%1$s</xliff:g>: <xliff:g id="text" example="What other features do you like?">%2$s</xliff:g></string>
+  <string name="template_accessibility_volume_change_increase">百分之 <xliff:g id="percent" example="60">%1$d</xliff:g>，无障碍功能音量已调高</string>
+  <string name="template_accessibility_volume_change_decrease">百分之 <xliff:g id="percent" example="60">%1$d</xliff:g>，无障碍功能音量已调低</string>
 </resources>

@@ -10,4 +10,5 @@
   <string name="value_stream_notification">اعلان</string>
   <string name="value_stream_dtmf">شماره‌گیری تون را لمس کنید</string>
   <string name="value_stream_accessibility">دسترس‌پذیری</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> درصد، میزان صدای <xliff:g id="stream_name" example="Music">%1$s</xliff:g></string>
 </resources>

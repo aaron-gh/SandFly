@@ -10,4 +10,5 @@
   <string name="value_stream_notification">Мэдэгдэл</string>
   <string name="value_stream_dtmf">Хөгөнд хүрч дугаар цуглуулах</string>
   <string name="value_stream_accessibility">Хүртээмж</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> хувь, <xliff:g id="stream_name" example="Хөгжим">%1$s</xliff:g> дууны түвшин</string>
 </resources>

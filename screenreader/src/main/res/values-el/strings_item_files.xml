@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> κίνηση</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> κινήσεις</item>
     </plurals>
+    <string name="item_file_not_utf8">Αυτό το αρχείο δεν είναι κείμενο UTF-8 και δεν εισήχθη</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> καταχώριση λεξικού στο αρχείο αφορά κείμενο που έχει ήδη καταχώριση με άλλη αντικατάσταση.</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> καταχωρίσεις λεξικού στο αρχείο αφορούν κείμενα που έχουν ήδη καταχώριση με άλλη αντικατάσταση.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Αντικατάσταση</string>
+    <string name="item_file_keep_entries">Διατήρηση υπαρχουσών</string>
 </resources>

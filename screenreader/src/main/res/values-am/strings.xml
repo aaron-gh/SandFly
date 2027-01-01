@@ -1357,7 +1357,7 @@
     <string name="battery_optimization_notification_title">የባትሪ ማትባት SandFlyን ሊያቆም ይችላል</string>
     <string name="battery_optimization_notification_text">በዚህ ስልክ ላይ የባትሪ ኃይል ቆጣቢው ማያ ገፁ ከጠፋ በኋላ SandFlyን ሊያቆም ይችላል፣ ስለዚህ ዳግም እስኪጀመር ድረስ አይናገርም። የባትሪ ማትባትን ለመክፈት መታ ያድርጉ፣ ሁሉም መተግበሪያዎች የሚለውን ይምረጡ፣ SandFlyን ያግኙ እና አታትባ የሚለውን ይምረጡ።</string>
     <string name="title_pref_mute_speech_while_recording">በመቅዳት ጊዜ ፀጥታ</string>
-    <string name="summary_pref_mute_speech_while_recording">አንድ መተግበሪያ የጆሮ ማዳመጫዎች ሳይገናኙ በሚቀዳበት ጊዜ፣ SandFly ለእጅ ምልክቶችዎ፣ ቁልፎችዎ እና መተየብዎ ምላሽ ብቻ ይናገራል፣ እና እንዳይቀዱ እንደ ማሳወቂያዎች ላሉ ነገሮች ፀጥ ይላል።</string>
+    <string name="summary_pref_mute_speech_while_recording">አንድ መተግበሪያ የጆሮ ማዳመጫዎች ሳይገናኙ በሚቀዳበት ጊዜ፣ SandFly ለእጅ ምልክቶችዎ፣ ቁልፎችዎ እና መተየብዎ ምላሽ ብቻ ይናገራል እና ድምፆችን ያጫውታል፣ እንደ ማሳወቂያዎች ላሉ ነገሮች ደግሞ እንዳይቀዱ አይናገርም።</string>
     <string name="title_pref_switch_languages">ቋንቋን በራስ-ሰር ቀይር</string>
     <string name="title_pref_switch_dialects">ዘዬን በራስ-ሰር ቀይር</string>
     <string name="category_collapsed">ተሰብስቧል</string>
@@ -4411,4 +4411,120 @@
         <item>ግራ እጅ: Q W E A S D</item>
         <item>ቀኝ እጅ: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">ትኩረት የተደረገበትን ንጥል ቅጽበታዊ ገጽ እይታ አስቀምጥ</string>
+  <string name="screenshot_saved">ቅጽበታዊ ገጽ እይታ ተቀምጧል</string>
+  <string name="screenshot_secure_window">ይህ መተግበሪያ ቅጽበታዊ ገጽ እይታዎችን ያግዳል</string>
+  <string name="speech_equalizer_imported">የድምፅ ውጤቶች መጥተዋል</string>
+  <string name="speech_equalizer_file_not_read">ይህ ፋይል የSandFly የድምፅ ውጤቶች ፋይል አይደለም፣ ወይም ሊነበብ አልቻለም</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">የአረብኛ ድምፅ ምልክቶችን እና የፊደል ቅርጾችን ችላ በል</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ፣ إ፣ آ እና ٱ ከا ጋር ይዛመዳሉ፤ ى ከي ጋር ይዛመዳል</string>
+  <plurals name="speech_dictionary_delete_entries">
+    <item quantity="one">የ<xliff:g id="app" example="WhatsApp">%2$s</xliff:g> <xliff:g id="count" example="1">%1$d</xliff:g> ግቤት ይሰረዝ?</item>
+    <item quantity="other">የ<xliff:g id="app" example="WhatsApp">%2$s</xliff:g> ሁሉም <xliff:g id="count" example="12">%1$d</xliff:g> ግቤቶች ይሰረዙ?</item>
+</plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="መተግበሪያ">%1$s</xliff:g>፦ <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">ኃይል መሙላት መጀመሩን ወይም መቆሙን አሳውቅ</string>
+  <string name="title_pref_announce_drag_and_drop">ጎትቶ መጣልን አሳውቅ</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">የመገናኛ እና የብቅ-ባይ ድምፆች «የመስኮት ለውጥ»ን ይተካሉ</string>
+  <string name="title_pref_dialpad_digits_only">በመደወያ ሰሌዳ ቁልፎች ላይ አሃዙን ብቻ ተናገር</string>
+  <string name="value_sound_or_speech_sound_and_speech">ድምፅ አጫውት እና ተናገር</string>
+  <string name="title_pref_audio_ducking_level">የኦዲዮ ማፈን ደረጃ</string>
+  <string name="value_audio_ducking_level_media_volume">የሚዲያ ድምፅ መጠን <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">SandFly ሲጠፋ ወይም ለአፍታ ሲቆም ብሩህነትን ጨምር</string>
+  <string name="title_pref_typing_methods_listed">የሚቀያየሩ የመተየብ ዘዴዎች</string>
+  <string name="typing_methods_listed_none">የሚቀያየሩ የመተየብ ዘዴዎች የሉም</string>
+  <string name="typing_methods_listed_one">የሚቀያየር አንድ የመተየብ ዘዴ ብቻ</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>፣ ጥቅም ላይ ነው</string>
+  <string name="app_shortcuts_none">ምንም አቋራጮች የሉም</string>
+  <string name="shizuku_service_not_started">Shizuku የSandFlyን አገልግሎት ማስጀመር አልቻለም</string>
+  <string name="shortcut_braille_command_line">ትዕዛዝ በብሬይል ተይብ</string>
+  <string name="shortcut_keyboard_command_line">ትዕዛዝ በቁልፍ ሰሌዳው ላይ ተይብ</string>
+  <string name="typed_command_prompt">ትዕዛዝ ይተይቡ</string>
+  <string name="typed_command_closed">የትዕዛዝ ማስገቢያ ተዘግቷል</string>
+  <string name="typed_command_no_history">ምንም የተተየቡ ትዕዛዞች የሉም</string>
+  <string name="shortcut_title_keyboard_keys">የቁልፍ ሰሌዳ ቁልፎች</string>
+  <string name="shortcut_press_key_tab">Tab ተጫን</string>
+  <string name="shortcut_press_key_shift_tab">Shift+Tab ተጫን</string>
+  <string name="shortcut_press_key_escape">Esc ተጫን</string>
+  <string name="shortcut_press_key_enter">Enter ተጫን</string>
+  <string name="shortcut_press_key_up">የላይ ቀስት ተጫን</string>
+  <string name="shortcut_press_key_down">የታች ቀስት ተጫን</string>
+  <string name="shortcut_press_key_left">የግራ ቀስት ተጫን</string>
+  <string name="shortcut_press_key_right">የቀኝ ቀስት ተጫን</string>
+  <string name="shortcut_press_key_home">Home ተጫን</string>
+  <string name="shortcut_press_key_end">End ተጫን</string>
+  <string name="shortcut_press_key_page_up">Page Up ተጫን</string>
+  <string name="shortcut_press_key_page_down">Page Down ተጫን</string>
+  <string name="shortcut_press_key_function">F%1$d ተጫን</string>
+  <string name="shortcut_press_key_forward_delete">Forward Delete ተጫን</string>
+  <string name="shortcut_key_modifier_control">Control ለቀጣዩ ቁልፍ</string>
+  <string name="shortcut_key_modifier_alt">Alt ለቀጣዩ ቁልፍ</string>
+  <string name="shortcut_key_modifier_shift">Shift ለቀጣዩ ቁልፍ</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> ጠፍቷል</string>
+  <string name="keyboard_keys_need_shizuku">ከጽሑፍ መስኮች ውጭ የቁልፍ ሰሌዳ ቁልፎች Shizuku ያስፈልጋቸዋል</string>
+  <string name="shortcut_toggle_braille_speech">ንግግርን በብሬይል ማሳያው ላይ ማሳየትን አብራ ወይም አጥፋ</string>
+  <string name="braille_display_shows_speech">የብሬይል ማሳያ ንግግርን ያሳያል</string>
+  <string name="braille_display_shows_focus">የብሬይል ማሳያ ትኩረት የተደረገበትን ንጥል ያሳያል</string>
+  <string name="command_braille_gestures">የብሬይል የእጅ ምልክቶች</string>
+  <string name="command_no_braille_gestures">ምንም የብሬይል የእጅ ምልክቶች የሉም</string>
+  <string name="command_add_braille_gesture">የብሬይል የእጅ ምልክት አክል</string>
+  <string name="command_remove_braille_gesture">የብሬይል የእጅ ምልክት አስወግድ</string>
+  <string name="command_no_handwriting_gestures">ምንም የእጅ ጽሑፍ ቁልፍ ሰሌዳ የእጅ ምልክቶች የሉም</string>
+  <string name="command_add_handwriting_gesture">የእጅ ጽሑፍ ቁልፍ ሰሌዳ የእጅ ምልክት አክል</string>
+  <string name="command_remove_handwriting_gesture">የእጅ ጽሑፍ ቁልፍ ሰሌዳ የእጅ ምልክት አስወግድ</string>
+  <string name="braille_gesture_record_prompt">የብሬይል የእጅ ምልክቱን ያድርጉ</string>
+  <string name="braille_mode_typing">መተየብ</string>
+  <string name="handwriting_action_command">የSandFly ትዕዛዝ</string>
+  <string name="shortcut_braille_notes">የብሬይል ማስታወሻዎችን ክፈት</string>
+  <string name="title_pref_braille_notes">የብሬይል ማስታወሻዎች</string>
+  <string name="shortcut_character_count_of_focused_item">ትኩረት የተደረገበት ንጥል የቁምፊ ብዛት</string>
+  <plurals name="character_count_selected">
+    <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ተመርጧል</item>
+    <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> ተመርጠዋል</item>
+</plurals>
+  <string name="value_typing_long_press_off">ጠፍቷል</string>
+  <string name="title_pref_mirror_gestures_rtl">ከቀኝ ወደ ግራ በሚጻፉ ቋንቋዎች የእጅ ምልክቶችን አንጸባርቅ</string>
+  <string name="title_pref_volume_keys_text_navigation">የድምፅ መጠን ቁልፎች በጽሑፍ ውስጥ ያንቀሳቅሳሉ</string>
+  <string name="summary_pref_volume_keys_text_navigation">የንባብ መቆጣጠሪያው ቁምፊዎች፣ ቃላት፣ መስመሮች፣ ዓረፍተ ነገሮች ወይም አንቀጾች ሲሆን፣ ድምፅ ጨምር ወደ ቀዳሚው፣ ድምፅ ቀንስ ደግሞ ወደ ቀጣዩ ያንቀሳቅሳል</string>
+  <string name="title_pref_volume_change_speech_locked">ማያ ገጹ ሲቆለፍ የድምፅ መጠን ለውጦችን ተናገር</string>
+  <string name="title_pref_keyboard_typing_sounds">የመተየብ ድምጾች</string>
+  <string name="title_pref_speak_password_keys">ያለ የጆሮ ማዳመጫዎች የይለፍ ቃል ቁልፎችን ተናገር</string>
+  <string name="shortcut_typing_method_menu">የመተየብ ዘዴ ምናሌ</string>
+  <string name="gigaam_custom_model_choose">በGGUF ቅርጸት የGigaAM v3 ወይም v4 ሞዴል ፋይል ይምረጡ</string>
+  <string name="gigaam_custom_model_not_gigaam">በGGUF ቅርጸት የGigaAM v3 ወይም v4 ሞዴል ፋይል አይደለም</string>
+  <string name="shortcut_nvda_remote_gesture_keys">የNVDA Remote የእጅ ምልክት ቁልፎችን አብራ ወይም አጥፋ</string>
+  <string name="nvda_remote_gesture_keys_on">የእጅ ምልክት ቁልፎች በርተዋል</string>
+  <string name="nvda_remote_gesture_keys_off">የእጅ ምልክት ቁልፎች ጠፍተዋል</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">መጀመሪያ ለ«የNVDA Remote የእጅ ምልክት ቁልፎችን አብራ ወይም አጥፋ» የእጅ ምልክት ይመድቡ</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">የእጅ ምልክት ቁልፎችን ተጠቀም</string>
+  <string name="title_pref_nvda_remote_gesture_keys">የእጅ ምልክት ቁልፎች</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">የእጅ ምልክት ቁልፎችን ዳግም አስጀምር</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">የእጅ ምልክት ቁልፎች ወደ ነባሪ ቁልፎች ዳግም ይጀመሩ?</string>
+  <string name="nvda_remote_gesture_key_modifiers">የመቀየሪያ ቁልፎች</string>
+  <string name="nvda_remote_key_applications">Applications</string>
+  <string name="title_pref_nvda_remote_profiles">የግንኙነት መገለጫዎች</string>
+  <string name="title_pref_add_nvda_remote_profile">የግንኙነት መገለጫ አክል</string>
+  <string name="nvda_remote_profile_new_name">የግንኙነት መገለጫ <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken"><xliff:g id="name" example="ቢሮ">%1$s</xliff:g> የሚባል የግንኙነት መገለጫ አስቀድሞ አለ</string>
+  <string name="shortcut_nvda_remote_connect_link">በNVDA Remote አገናኝ ተገናኝ</string>
+  <string name="nvda_remote_no_link">ትኩረት በተደረገበት ንጥል ወይም በቅንጥብ ሰሌዳው ላይ የNVDA Remote አገናኝ የለም</string>
+  <string name="nvda_remote_allow_control"><xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> ይህን ስልክ እንዲቆጣጠር ይፈቀድ?</string>
+  <string name="title_app_widgets">የመተግበሪያ ምግብሮች</string>
+  <string name="app_widgets_add">ምግብር አክል</string>
+  <string name="shortcut_read_app_widget">ምግብር አንብብ፦ <xliff:g id="name" example="የአየር ሁኔታ፦ ትንበያ">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">ምግብሩ አይገኝም</string>
+  <string name="app_widget_no_text">በምግብሩ ውስጥ ምንም ጽሑፍ የለም</string>
+  <string name="app_widget_show_text">ጽሑፍ አሳይ</string>
+  <string name="app_widget_configure">የምግብር ቅንብሮች</string>
+  <string name="app_widget_rename">ዳግም ሰይም</string>
+  <string name="app_widget_remove">አስወግድ</string>
+  <string name="app_widget_remove_title"><xliff:g id="name" example="የአየር ሁኔታ፦ ትንበያ">%1$s</xliff:g> ይወገድ?</string>
+  <string name="app_widget_not_added">ምግብሩ አልታከለም</string>
+  <string name="app_widgets_full">የምግብር ገደብ ላይ ተደርሷል</string>
+  <string name="app_widgets_none_installed">ምግብሮች ያሏቸው መተግበሪያዎች የሉም</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="የአየር ሁኔታ">%1$s</xliff:g>፦ <xliff:g id="value" example="ትንበያ">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">በሁኔታ ንባብ ውስጥ ያሉ ምግብሮች</string>
 </resources>

@@ -55,4 +55,10 @@
     <plurals name="item_file_count_gestures">
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> ທ່າທາງ</item>
     </plurals>
+    <string name="item_file_not_utf8">ໄຟລ໌ນີ້ບໍ່ແມ່ນຂໍ້ຄວາມ UTF-8 ແລະ ບໍ່ໄດ້ນຳເຂົ້າ</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> ລາຍການວັດຈະນານຸກົມໃນໄຟລ໌ແມ່ນສຳລັບຂໍ້ຄວາມທີ່ມີລາຍການທີ່ມີຄຳແທນອື່ນຢູ່ແລ້ວ.</item>
+    </plurals>
+    <string name="item_file_replace_entries">ແທນທີ່</string>
+    <string name="item_file_keep_entries">ເກັບອັນທີ່ມີຢູ່</string>
 </resources>

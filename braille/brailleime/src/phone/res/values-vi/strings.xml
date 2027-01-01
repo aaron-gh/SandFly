@@ -276,4 +276,15 @@
     <string name="title_pref_ignored_edge_right">Cạnh phải</string>
     <string name="value_ignored_edge_off">Tắt</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
+  <string name="title_pref_braille_expand_abbreviations">Mở rộng từ viết tắt</string>
+  <string name="title_pref_braille_abbreviations">Từ viết tắt</string>
+  <string name="title_pref_dot_hold_delay">Độ trễ giữ chấm</string>
+  <string name="value_dot_hold_delay_system">Mặc định của hệ thống (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe">Vuốt <xliff:g id="direction" example="phải">%1$s</xliff:g> từ <xliff:g id="dot" example="chấm 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">Lệnh SandFly</string>
+  <string name="braille_gesture_add_command">Thêm lệnh</string>
+  <string name="braille_gesture_change_command">Thay đổi lệnh</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">Vuốt từ một chấm</string>
+  <string name="custom_gesture_conflict_replace">Cử chỉ này đang được dùng cho \"<xliff:g id="action" example="Thêm dấu cách">%1$s</xliff:g>\". Thay thế?</string>
 </resources>

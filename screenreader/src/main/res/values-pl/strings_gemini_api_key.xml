@@ -60,4 +60,26 @@
     <string name="summary_pref_gemini_model_no_fallback">Automatycznie: Gemini Flash</string>
     <string name="title_pref_gemini_fallback_model">Zapasowy model Gemini</string>
     <string name="summary_pref_gemini_fallback_model_automatic">Automatycznie: Gemini Flash-Lite</string>
+    <string name="gemini_api_key_hint_numbered">Klucz API <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set">
+        <item quantity="one">Ustawiono <xliff:g id="count" example="1">%1$d</xliff:g> klucz</item>
+        <item quantity="few">Ustawiono <xliff:g id="count" example="3">%1$d</xliff:g> klucze</item>
+        <item quantity="many">Ustawiono <xliff:g id="count" example="5">%1$d</xliff:g> kluczy</item>
+        <item quantity="other">Ustawiono <xliff:g id="count" example="5">%1$d</xliff:g> klucza</item>
+    </plurals>
+    <string name="gemini_api_key_paste">Wklej klucze</string>
+    <string name="gemini_api_key_paste_empty">Schowek jest pusty</string>
+    <string name="gemini_api_key_paste_none_new">Brak nowych kluczy w schowku</string>
+    <plurals name="gemini_api_key_pasted">
+        <item quantity="one">Wklejono <xliff:g id="count" example="1">%1$d</xliff:g> klucz</item>
+        <item quantity="few">Wklejono <xliff:g id="count" example="3">%1$d</xliff:g> klucze</item>
+        <item quantity="many">Wklejono <xliff:g id="count" example="5">%1$d</xliff:g> kluczy</item>
+        <item quantity="other">Wklejono <xliff:g id="count" example="5">%1$d</xliff:g> klucza</item>
+    </plurals>
+    <plurals name="gemini_api_key_pasted_skipped">
+        <item quantity="one">Wklejono <xliff:g id="count" example="1">%1$d</xliff:g> klucz; pozostałe pominięto</item>
+        <item quantity="few">Wklejono <xliff:g id="count" example="3">%1$d</xliff:g> klucze; pozostałe pominięto</item>
+        <item quantity="many">Wklejono <xliff:g id="count" example="50">%1$d</xliff:g> kluczy; pozostałe pominięto</item>
+        <item quantity="other">Wklejono <xliff:g id="count" example="50">%1$d</xliff:g> klucza; pozostałe pominięto</item>
+    </plurals>
 </resources>

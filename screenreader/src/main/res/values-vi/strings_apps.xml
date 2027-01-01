@@ -10,4 +10,5 @@
   <string name="value_stream_notification">Thông báo</string>
   <string name="value_stream_dtmf">Âm chạm vào khi quay số</string>
   <string name="value_stream_accessibility">Hỗ trợ tiếp cận</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> phần trăm, âm lượng <xliff:g id="stream_name" example="Âm nhạc">%1$s</xliff:g></string>
 </resources>

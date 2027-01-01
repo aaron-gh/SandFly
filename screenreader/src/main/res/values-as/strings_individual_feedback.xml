@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">আনলক</string>
     <string name="individual_vibration_braille_space_or_cursor">ব্ৰেইল কীব’ৰ্ড: স্পে’চ বা কাৰ্ছৰ নিয়া</string>
     <string name="individual_vibration_braille_delete">ব্ৰেইল কীব’ৰ্ড: বৰ্ণ মচা</string>
+  <string name="individual_sound_password_field">পাছৱৰ্ড ক্ষেত্ৰ</string>
+  <string name="individual_sound_required_field">বাধ্যতামূলক ক্ষেত্ৰ</string>
+  <string name="individual_sound_progress_changed">প্ৰগতি সলনি হ’ল</string>
+  <string name="individual_sound_drag_started">ড্ৰেগ আৰম্ভ হ’ল</string>
+  <string name="individual_sound_drag_dropped">ড্ৰেগ কৰা বস্তু ড্ৰপ কৰা হ’ল</string>
+  <string name="individual_sound_drag_cancelled">ড্ৰেগ বাতিল কৰা হ’ল</string>
+  <string name="individual_sound_notification_removed">জাননী আঁতৰোৱা হ’ল</string>
+  <string name="individual_sound_notifications_cleared">সকলো জাননী মচা হ’ল</string>
+  <string name="individual_sound_charging_started">চাৰ্জিং আৰম্ভ হ’ল</string>
+  <string name="individual_sound_charging_stopped">চাৰ্জিং বন্ধ হ’ল</string>
+  <string name="individual_sound_battery_low">বেটাৰী কম</string>
+  <string name="individual_sound_quick_tasks_ended">দ্ৰুত কাৰ্য সমাপ্ত হ’ল</string>
 </resources>

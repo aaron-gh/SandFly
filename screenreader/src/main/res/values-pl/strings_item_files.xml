@@ -88,4 +88,13 @@
         <item quantity="many"><xliff:g id="count" example="5">%d</xliff:g> gestów</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> gestu</item>
     </plurals>
+    <string name="item_file_not_utf8">Ten plik nie zawiera tekstu UTF-8 i nie został zaimportowany</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> wpis słownika w pliku dotyczy tekstu, który ma już wpis z innym zamiennikiem.</item>
+        <item quantity="few"><xliff:g id="count" example="3">%d</xliff:g> wpisy słownika w pliku dotyczą tekstów, które mają już wpis z innym zamiennikiem.</item>
+        <item quantity="many"><xliff:g id="count" example="5">%d</xliff:g> wpisów słownika w pliku dotyczy tekstów, które mają już wpis z innym zamiennikiem.</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> wpisu słownika w pliku dotyczy tekstów, które mają już wpis z innym zamiennikiem.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Zastąp</string>
+    <string name="item_file_keep_entries">Zachowaj istniejące</string>
 </resources>

@@ -1348,7 +1348,7 @@
     <string name="battery_optimization_notification_title">Aku optimeerimine võib SandFly peatada</string>
     <string name="battery_optimization_notification_text">Selles telefonis võib akusäästja SandFly pärast ekraani väljalülitumist peatada ja kõne puudub kuni taaskäivitamiseni. Puudutage aku optimeerimise avamiseks, valige Kõik rakendused, leidke SandFly ja valige Ära optimeeri.</string>
     <string name="title_pref_mute_speech_while_recording">Vaikne salvestamise ajal</string>
-    <string name="summary_pref_mute_speech_while_recording">Kui rakendus salvestab ilma ühendatud kõrvaklappideta, esitab SandFly kõnet ainult teie liigutuste, klahvide ja sisestamise korral ning ei loe ette näiteks märguandeid, et neid ei salvestataks.</string>
+    <string name="summary_pref_mute_speech_while_recording">Kui rakendus salvestab ilma ühendatud kõrvaklappideta, esitab SandFly kõnet ja helisid ainult teie liigutuste, klahvide ja sisestamise korral ning ei loe ette näiteks märguandeid, et neid ei salvestataks.</string>
     <string name="title_pref_switch_languages">Vaheta keelt automaatselt</string>
     <string name="title_pref_switch_dialects">Vaheta murret automaatselt</string>
     <string name="category_collapsed">Ahendatud</string>
@@ -4402,4 +4402,120 @@
         <item>Vasak käsi: Q W E A S D</item>
         <item>Parem käsi: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">Fookuses oleva üksuse ekraanipildi salvestamine</string>
+  <string name="screenshot_saved">Ekraanipilt on salvestatud</string>
+  <string name="screenshot_secure_window">See rakendus blokeerib ekraanipildid</string>
+  <string name="speech_equalizer_imported">Hääleefektid on imporditud</string>
+  <string name="speech_equalizer_file_not_read">See fail pole SandFlyi hääleefektide fail või seda ei saanud lugeda</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Araabia diakriitiliste märkide ja tähevormide eiramine</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ ja ٱ vastavad tähele ا; ى vastab tähele ي</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="one"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g>: kas kustutada <xliff:g id="count" example="1">%1$d</xliff:g> kirje?</item>
+        <item quantity="other"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g>: kas kustutada kõik <xliff:g id="count" example="12">%1$d</xliff:g> kirjet?</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="Rakendus">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">Laadimise algusest või lõpust teatamine</string>
+  <string name="title_pref_announce_drag_and_drop">Lohistamisest teatamine</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">Dialoogi- ja hüpikakna helid asendavad akna vahetuse heli</string>
+  <string name="title_pref_dialpad_digits_only">Numbriklahvistiku klahvidel ainult numbri ütlemine</string>
+  <string name="value_sound_or_speech_sound_and_speech">Esita heli ja räägi</string>
+  <string name="title_pref_audio_ducking_level">Heli vaigistamise tase</string>
+  <string name="value_audio_ducking_level_media_volume">Meedia helitugevus <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">Ereduse suurendamine, kui SandFly on välja lülitatud või peatatud</string>
+  <string name="title_pref_typing_methods_listed">Sisestusviisid, mille vahel vahetada</string>
+  <string name="typing_methods_listed_none">Pole sisestusviise, mille vahel vahetada</string>
+  <string name="typing_methods_listed_one">Ainult üks sisestusviis, mille vahel vahetada</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>, kasutusel</string>
+  <string name="app_shortcuts_none">Otseteid pole</string>
+  <string name="shizuku_service_not_started">Shizuku ei saanud SandFlyi teenust käivitada</string>
+  <string name="shortcut_braille_command_line">Käsu sisestamine Braille kirjas</string>
+  <string name="shortcut_keyboard_command_line">Käsu sisestamine klaviatuuril</string>
+  <string name="typed_command_prompt">Sisestage käsk</string>
+  <string name="typed_command_closed">Käsu sisestamine on suletud</string>
+  <string name="typed_command_no_history">Sisestatud käske pole</string>
+  <string name="shortcut_title_keyboard_keys">Klaviatuuri klahvid</string>
+  <string name="shortcut_press_key_tab">Vajuta Tab</string>
+  <string name="shortcut_press_key_shift_tab">Vajuta Shift+Tab</string>
+  <string name="shortcut_press_key_escape">Vajuta Escape</string>
+  <string name="shortcut_press_key_enter">Vajuta Enter</string>
+  <string name="shortcut_press_key_up">Vajuta ülesnoolt</string>
+  <string name="shortcut_press_key_down">Vajuta allanoolt</string>
+  <string name="shortcut_press_key_left">Vajuta vasaknoolt</string>
+  <string name="shortcut_press_key_right">Vajuta paremnoolt</string>
+  <string name="shortcut_press_key_home">Vajuta Home</string>
+  <string name="shortcut_press_key_end">Vajuta End</string>
+  <string name="shortcut_press_key_page_up">Vajuta Page Up</string>
+  <string name="shortcut_press_key_page_down">Vajuta Page Down</string>
+  <string name="shortcut_press_key_function">Vajuta F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">Vajuta Forward Delete</string>
+  <string name="shortcut_key_modifier_control">Control järgmise klahvi jaoks</string>
+  <string name="shortcut_key_modifier_alt">Alt järgmise klahvi jaoks</string>
+  <string name="shortcut_key_modifier_shift">Shift järgmise klahvi jaoks</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> on väljas</string>
+  <string name="keyboard_keys_need_shizuku">Klaviatuuri klahvid väljaspool tekstivälju vajavad Shizukut</string>
+  <string name="shortcut_toggle_braille_speech">Kõne kuvamine Braille ekraanil sisse või välja</string>
+  <string name="braille_display_shows_speech">Braille ekraan kuvab kõnet</string>
+  <string name="braille_display_shows_focus">Braille ekraan kuvab fookuses olevat üksust</string>
+  <string name="command_braille_gestures">Braille liigutused</string>
+  <string name="command_no_braille_gestures">Braille liigutusi pole</string>
+  <string name="command_add_braille_gesture">Lisa Braille liigutus</string>
+  <string name="command_remove_braille_gesture">Eemalda Braille liigutus</string>
+  <string name="command_no_handwriting_gestures">Käekirjaklaviatuuri liigutusi pole</string>
+  <string name="command_add_handwriting_gesture">Lisa käekirjaklaviatuuri liigutus</string>
+  <string name="command_remove_handwriting_gesture">Eemalda käekirjaklaviatuuri liigutus</string>
+  <string name="braille_gesture_record_prompt">Tehke Braille liigutus</string>
+  <string name="braille_mode_typing">Sisestamine</string>
+  <string name="handwriting_action_command">SandFlyi käsk</string>
+  <string name="shortcut_braille_notes">Braille märkmete avamine</string>
+  <string name="title_pref_braille_notes">Braille märkmed</string>
+  <string name="shortcut_character_count_of_focused_item">Fookuses oleva üksuse tähemärkide arv</string>
+  <plurals name="character_count_selected">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> valitud</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> valitud</item>
+    </plurals>
+  <string name="value_typing_long_press_off">Väljas</string>
+  <string name="title_pref_mirror_gestures_rtl">Liigutuste peegeldamine paremalt vasakule kirjutatavates keeltes</string>
+  <string name="title_pref_volume_keys_text_navigation">Helitugevusnupud liiguvad tekstis</string>
+  <string name="summary_pref_volume_keys_text_navigation">Kui lugemise juhtelement on Tähemärgid, Sõnad, Read, Laused või Lõigud, liigub helitugevuse suurendamise nupp eelmisele ja vähendamise nupp järgmisele</string>
+  <string name="title_pref_volume_change_speech_locked">Helitugevuse muutuste ütlemine lukustatud ekraanil</string>
+  <string name="title_pref_keyboard_typing_sounds">Sisestamise helid</string>
+  <string name="title_pref_speak_password_keys">Paroolivälja klahvide ütlemine ilma kõrvaklappideta</string>
+  <string name="shortcut_typing_method_menu">Sisestusviiside menüü</string>
+  <string name="gigaam_custom_model_choose">Valige GGUF-vormingus GigaAM v3 või v4 mudelifail</string>
+  <string name="gigaam_custom_model_not_gigaam">Pole GGUF-vormingus GigaAM v3 või v4 mudelifail</string>
+  <string name="shortcut_nvda_remote_gesture_keys">NVDA Remote liigutusklahvide sisse- või väljalülitamine</string>
+  <string name="nvda_remote_gesture_keys_on">Liigutusklahvid on sees</string>
+  <string name="nvda_remote_gesture_keys_off">Liigutusklahvid on väljas</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Määrake esmalt liigutus käsule „NVDA Remote liigutusklahvide sisse- või väljalülitamine“</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Liigutusklahvide kasutamine</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Liigutusklahvid</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">Liigutusklahvide lähtestamine</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">Kas lähtestada liigutusklahvid vaikeklahvidele?</string>
+  <string name="nvda_remote_gesture_key_modifiers">Muuteklahvid</string>
+  <string name="nvda_remote_key_applications">Applications</string>
+  <string name="title_pref_nvda_remote_profiles">Ühenduseprofiilid</string>
+  <string name="title_pref_add_nvda_remote_profile">Lisa ühenduseprofiil</string>
+  <string name="nvda_remote_profile_new_name">Ühenduseprofiil <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">Ühenduseprofiil nimega <xliff:g id="name" example="Office">%1$s</xliff:g> on juba olemas</string>
+  <string name="shortcut_nvda_remote_connect_link">Ühendamine NVDA Remote lingiga</string>
+  <string name="nvda_remote_no_link">Fookuses olevas üksuses ega lõikelaual pole NVDA Remote linki</string>
+  <string name="nvda_remote_allow_control">Kas lubada serveril <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> seda telefoni juhtida?</string>
+  <string name="title_app_widgets">Rakenduste vidinad</string>
+  <string name="app_widgets_add">Lisa vidin</string>
+  <string name="shortcut_read_app_widget">Vidina lugemine: <xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">Vidin pole saadaval</string>
+  <string name="app_widget_no_text">Vidinas pole teksti</string>
+  <string name="app_widget_show_text">Kuva tekst</string>
+  <string name="app_widget_configure">Vidina seaded</string>
+  <string name="app_widget_rename">Nimeta ümber</string>
+  <string name="app_widget_remove">Eemalda</string>
+  <string name="app_widget_remove_title">Kas eemaldada <xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g>?</string>
+  <string name="app_widget_not_added">Vidinat ei lisatud</string>
+  <string name="app_widgets_full">Vidinate piirang on täis</string>
+  <string name="app_widgets_none_installed">Vidinatega rakendusi pole</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Weather">%1$s</xliff:g>: <xliff:g id="value" example="Forecast">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Vidinad oleku ettelugemises</string>
 </resources>

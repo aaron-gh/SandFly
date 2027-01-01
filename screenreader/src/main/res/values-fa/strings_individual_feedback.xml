@@ -68,4 +68,16 @@
   <string name="individual_sound_unlock">باز کردن قفل</string>
     <string name="individual_vibration_braille_space_or_cursor">صفحه‌کلید بریل: فاصله یا جابه‌جایی مکان‌نما</string>
     <string name="individual_vibration_braille_delete">صفحه‌کلید بریل: حذف یک نویسه</string>
+  <string name="individual_sound_password_field">فیلد گذرواژه</string>
+  <string name="individual_sound_required_field">فیلد الزامی</string>
+  <string name="individual_sound_progress_changed">تغییر پیشرفت</string>
+  <string name="individual_sound_drag_started">کشیدن شروع شد</string>
+  <string name="individual_sound_drag_dropped">مورد کشیده‌شده رها شد</string>
+  <string name="individual_sound_drag_cancelled">کشیدن لغو شد</string>
+  <string name="individual_sound_notification_removed">اعلان رد شد</string>
+  <string name="individual_sound_notifications_cleared">همه اعلان‌ها پاک شد</string>
+  <string name="individual_sound_charging_started">شارژ شروع شد</string>
+  <string name="individual_sound_charging_stopped">شارژ متوقف شد</string>
+  <string name="individual_sound_battery_low">باتری ضعیف</string>
+  <string name="individual_sound_quick_tasks_ended">کارهای سریع پایان یافت</string>
 </resources>

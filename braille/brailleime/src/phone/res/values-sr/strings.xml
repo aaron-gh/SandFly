@@ -278,4 +278,15 @@
     <string name="title_pref_ignored_edge_right">Десна ивица</string>
     <string name="value_ignored_edge_off">Искључено</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> цм</string>
+  <string name="title_pref_braille_expand_abbreviations">Прошири скраћенице</string>
+  <string name="title_pref_braille_abbreviations">Скраћенице</string>
+  <string name="title_pref_dot_hold_delay">Кашњење задржавања тачака</string>
+  <string name="value_dot_hold_delay_system">Подразумевано за систем (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe">Превуците <xliff:g id="direction" example="надесно">%1$s</xliff:g> од: <xliff:g id="dot" example="тачка 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">SandFly команде</string>
+  <string name="braille_gesture_add_command">Додај команду</string>
+  <string name="braille_gesture_change_command">Промени команду</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">Превлачење од тачке</string>
+  <string name="custom_gesture_conflict_replace">Овај покрет се користи за „<xliff:g id="action" example="Додај размак">%1$s</xliff:g>“. Заменити га?</string>
 </resources>

@@ -277,4 +277,15 @@
     <string name="title_pref_ignored_edge_right">Bordo dereito</string>
     <string name="value_ignored_edge_off">Desactivado</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
+  <string name="title_pref_braille_expand_abbreviations">Expandir abreviaturas</string>
+  <string name="title_pref_braille_abbreviations">Abreviaturas</string>
+  <string name="title_pref_dot_hold_delay">Retardo ao manter premidos os puntos</string>
+  <string name="value_dot_hold_delay_system">Predeterminado do sistema (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe">Pasar o dedo cara <xliff:g id="direction" example="a dereita">%1$s</xliff:g> desde o <xliff:g id="dot" example="punto 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">Comandos de SandFly</string>
+  <string name="braille_gesture_add_command">Engadir comando</string>
+  <string name="braille_gesture_change_command">Cambiar comando</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">Pasar o dedo desde un punto</string>
+  <string name="custom_gesture_conflict_replace">Este xesto úsase para \"<xliff:g id="action" example="Engadir espazo">%1$s</xliff:g>\". Queres substituílo?</string>
 </resources>

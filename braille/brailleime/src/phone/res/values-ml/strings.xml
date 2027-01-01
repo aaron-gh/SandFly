@@ -277,4 +277,15 @@
     <string name="title_pref_ignored_edge_right">വലത് അരിക്</string>
     <string name="value_ignored_edge_off">ഓഫ്</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
+  <string name="title_pref_braille_expand_abbreviations">ചുരുക്കെഴുത്തുകൾ വികസിപ്പിക്കുക</string>
+  <string name="title_pref_braille_abbreviations">ചുരുക്കെഴുത്തുകൾ</string>
+  <string name="title_pref_dot_hold_delay">ഡോട്ട് പിടിക്കൽ കാലതാമസം</string>
+  <string name="value_dot_hold_delay_system">സിസ്റ്റം ഡിഫോൾട്ട് (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe"><xliff:g id="dot" example="ഡോട്ട് 4">%2$s</xliff:g>-ൽ നിന്ന് <xliff:g id="direction" example="വലത്തേക്ക്">%1$s</xliff:g> സ്വൈപ്പ് ചെയ്യുക</string>
+  <string name="braille_keyboard_sandfly_commands">SandFly കമാൻഡുകൾ</string>
+  <string name="braille_gesture_add_command">കമാൻഡ് ചേർക്കുക</string>
+  <string name="braille_gesture_change_command">കമാൻഡ് മാറ്റുക</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">ഒരു ഡോട്ടിൽ നിന്ന് സ്വൈപ്പ് ചെയ്യുക</string>
+  <string name="custom_gesture_conflict_replace">ഈ ജെസ്‌ച്ചർ \"<xliff:g id="action" example="സ്‌പെയ്‌സ് ചേർക്കുക">%1$s</xliff:g>\" എന്നതിനായി ഉപയോഗിക്കുന്നു. അത് മാറ്റിസ്ഥാപിക്കണോ?</string>
 </resources>

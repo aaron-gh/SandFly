@@ -77,4 +77,8 @@
         <item quantity="few"><xliff:g id="count" example="2">%d</xliff:g> покрета</item>
         <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> покрета</item>
     </plurals>
+    <string name="item_file_not_utf8">Ова датотека није UTF-8 текст и није увезена</string>
+    <plurals name="item_file_dictionary_conflicts"><item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ставка речника у датотеци односи се на текст који већ има ставку са другом заменом.</item><item quantity="few"><xliff:g id="count" example="3">%d</xliff:g> ставке речника у датотеци односе се на текстове који већ имају ставку са другом заменом.</item><item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> ставки речника у датотеци односи се на текстове који већ имају ставку са другом заменом.</item></plurals>
+    <string name="item_file_replace_entries">Замени</string>
+    <string name="item_file_keep_entries">Задржи постојеће</string>
 </resources>

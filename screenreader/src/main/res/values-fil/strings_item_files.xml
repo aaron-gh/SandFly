@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> galaw</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> galaw</item>
     </plurals>
+    <string name="item_file_not_utf8">Hindi UTF-8 na text ang file na ito at hindi ito na-import</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one">Ang <xliff:g id="count" example="1">%d</xliff:g> entry ng diksyunaryo sa file ay para sa isang text na mayroon nang entry na may ibang kapalit.</item>
+        <item quantity="other">Ang <xliff:g id="count" example="3">%d</xliff:g> entry ng diksyunaryo sa file ay para sa mga text na mayroon nang entry na may ibang kapalit.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Palitan</string>
+    <string name="item_file_keep_entries">Panatilihin ang dati</string>
 </resources>

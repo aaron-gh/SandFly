@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Buka kunci</string>
     <string name="individual_vibration_braille_space_or_cursor">Papan kekunci braille: ruang atau menggerakkan kursor</string>
     <string name="individual_vibration_braille_delete">Papan kekunci braille: memadamkan aksara</string>
+  <string name="individual_sound_password_field">Medan kata laluan</string>
+  <string name="individual_sound_required_field">Medan wajib</string>
+  <string name="individual_sound_progress_changed">Kemajuan berubah</string>
+  <string name="individual_sound_drag_started">Seret dimulakan</string>
+  <string name="individual_sound_drag_dropped">Item yang diseret dilepaskan</string>
+  <string name="individual_sound_drag_cancelled">Seret dibatalkan</string>
+  <string name="individual_sound_notification_removed">Pemberitahuan ditolak</string>
+  <string name="individual_sound_notifications_cleared">Semua pemberitahuan dikosongkan</string>
+  <string name="individual_sound_charging_started">Pengecasan dimulakan</string>
+  <string name="individual_sound_charging_stopped">Pengecasan dihentikan</string>
+  <string name="individual_sound_battery_low">Bateri lemah</string>
+  <string name="individual_sound_quick_tasks_ended">Tugas pantas tamat</string>
 </resources>

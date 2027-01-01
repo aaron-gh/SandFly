@@ -685,12 +685,12 @@
     Source: String for notifying the user the accessibility volume is increased.
     Description: This is spoken to the user. The value comes first, so it is heard without waiting for the rest. [CHAR_LIMIT=NONE]
   -->
-  <string name="template_accessibility_volume_change_increase" tools:ignore="MissingTranslation"><xliff:g id="percent" example="60">%1$d</xliff:g> percent, accessibility volume increased</string>
+  <string name="template_accessibility_volume_change_increase"><xliff:g id="percent" example="60">%1$d</xliff:g> percent, accessibility volume increased</string>
   <!--
     Source: String for notifying the user the accessibility volume is decreased.
     Description: This is spoken to the user. The value comes first, so it is heard without waiting for the rest. [CHAR_LIMIT=NONE]
   -->
-  <string name="template_accessibility_volume_change_decrease" tools:ignore="MissingTranslation"><xliff:g id="percent" example="60">%1$d</xliff:g> percent, accessibility volume decreased</string>
+  <string name="template_accessibility_volume_change_decrease"><xliff:g id="percent" example="60">%1$d</xliff:g> percent, accessibility volume decreased</string>
   <!--
     Source: String for notifying the user the screen brightness is changed.
     Description: This is spoken to the user. [CHAR_LIMIT=NONE]

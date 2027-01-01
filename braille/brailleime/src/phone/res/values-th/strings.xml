@@ -276,4 +276,15 @@
     <string name="title_pref_ignored_edge_right">ขอบขวา</string>
     <string name="value_ignored_edge_off">ปิด</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> ซม</string>
+  <string name="title_pref_braille_expand_abbreviations">ขยายคำย่อ</string>
+  <string name="title_pref_braille_abbreviations">คำย่อ</string>
+  <string name="title_pref_dot_hold_delay">การหน่วงเวลาการกดจุดค้าง</string>
+  <string name="value_dot_hold_delay_system">ค่าเริ่มต้นของระบบ (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> มิลลิวินาที)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> มิลลิวินาที</string>
+  <string name="gesture_dot_start_swipe">ปัดไปทาง<xliff:g id="direction" example="ขวา">%1$s</xliff:g>จาก<xliff:g id="dot" example="จุด 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">คำสั่ง SandFly</string>
+  <string name="braille_gesture_add_command">เพิ่มคำสั่ง</string>
+  <string name="braille_gesture_change_command">เปลี่ยนคำสั่ง</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">ปัดจากจุด</string>
+  <string name="custom_gesture_conflict_replace">ท่าทางสัมผัสนี้ใช้สำหรับ \"<xliff:g id="action" example="เว้นวรรค">%1$s</xliff:g>\" อยู่ แทนที่ไหม</string>
 </resources>

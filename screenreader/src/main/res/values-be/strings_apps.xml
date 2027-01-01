@@ -10,4 +10,5 @@
   <string name="value_stream_notification">Апавяшчэнні</string>
   <string name="value_stream_dtmf">Кнопачны танальны набор</string>
   <string name="value_stream_accessibility">Спецыяльныя магчымасці</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g>%%, гучнасць: <xliff:g id="stream_name" example="Музыка">%1$s</xliff:g></string>
 </resources>

@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Feloldás</string>
     <string name="individual_vibration_braille_space_or_cursor">Braille-billentyűzet: szóköz vagy kurzormozgatás</string>
     <string name="individual_vibration_braille_delete">Braille-billentyűzet: karakter törlése</string>
+  <string name="individual_sound_password_field">Jelszómező</string>
+  <string name="individual_sound_required_field">Kötelező mező</string>
+  <string name="individual_sound_progress_changed">Folyamat változott</string>
+  <string name="individual_sound_drag_started">Húzás elindítva</string>
+  <string name="individual_sound_drag_dropped">Húzott elem elengedve</string>
+  <string name="individual_sound_drag_cancelled">Húzás megszakítva</string>
+  <string name="individual_sound_notification_removed">Értesítés elvetve</string>
+  <string name="individual_sound_notifications_cleared">Minden értesítés törölve</string>
+  <string name="individual_sound_charging_started">Töltés elindult</string>
+  <string name="individual_sound_charging_stopped">Töltés leállt</string>
+  <string name="individual_sound_battery_low">Alacsony akkumulátorszint</string>
+  <string name="individual_sound_quick_tasks_ended">A Gyors feladatok befejeződtek</string>
 </resources>

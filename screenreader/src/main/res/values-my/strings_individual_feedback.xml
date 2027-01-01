@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">လော့ခ်ဖွင့်ခြင်း</string>
     <string name="individual_vibration_braille_space_or_cursor">မျက်မမြင်စာရေးစနစ် လက်ကွက်- စပေ့စ် သို့မဟုတ် ကာဆာရွှေ့ခြင်း</string>
     <string name="individual_vibration_braille_delete">မျက်မမြင်စာရေးစနစ် လက်ကွက်- အက္ခရာ ဖျက်ခြင်း</string>
+  <string name="individual_sound_password_field">စကားဝှက် အကွက်</string>
+  <string name="individual_sound_required_field">မဖြစ်မနေ ဖြည့်ရမည့် အကွက်</string>
+  <string name="individual_sound_progress_changed">တိုးတက်မှု ပြောင်းလဲသည်</string>
+  <string name="individual_sound_drag_started">စတင် ဖိဆွဲလိုက်သည်</string>
+  <string name="individual_sound_drag_dropped">ဖိဆွဲထားသော အရာကို ချလိုက်သည်</string>
+  <string name="individual_sound_drag_cancelled">ဖိဆွဲခြင်း ပယ်ဖျက်လိုက်သည်</string>
+  <string name="individual_sound_notification_removed">အကြောင်းကြားချက် ပယ်လိုက်သည်</string>
+  <string name="individual_sound_notifications_cleared">အကြောင်းကြားချက်အားလုံး ရှင်းလိုက်သည်</string>
+  <string name="individual_sound_charging_started">အားသွင်းခြင်း စတင်သည်</string>
+  <string name="individual_sound_charging_stopped">အားသွင်းခြင်း ရပ်သွားသည်</string>
+  <string name="individual_sound_battery_low">ဘက်ထရီ အားနည်းနေသည်</string>
+  <string name="individual_sound_quick_tasks_ended">အမြန်လုပ်ငန်းများ ပြီးဆုံးသည်</string>
 </resources>

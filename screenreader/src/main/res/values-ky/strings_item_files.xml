@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> жаңсоо</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> жаңсоо</item>
     </plurals>
+    <string name="item_file_not_utf8">Бул файл UTF-8 текст эмес жана импорттолгон жок</string>
+    <plurals name="item_file_dictionary_conflicts">
+    <item quantity="one">Файлдагы <xliff:g id="count" example="1">%d</xliff:g> сөздүк жазуусу башка алмаштыруу менен жазуусу бар текст үчүн.</item>
+    <item quantity="other">Файлдагы <xliff:g id="count" example="3">%d</xliff:g> сөздүк жазуусу башка алмаштыруу менен жазуусу бар тексттер үчүн.</item>
+</plurals>
+    <string name="item_file_replace_entries">Алмаштыруу</string>
+    <string name="item_file_keep_entries">Барларын калтыруу</string>
 </resources>

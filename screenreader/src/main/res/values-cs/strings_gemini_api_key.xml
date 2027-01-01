@@ -66,4 +66,26 @@
     <string name="ai_service_error_with_details">Služba AI neodpověděla, chyba <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">Jazyk odpovědí AI</string>
     <string name="ai_answer_language_source">Jazyk otázky nebo textu</string>
+    <string name="gemini_api_key_hint_numbered">Klíč API <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set">
+        <item quantity="one">Nastaven <xliff:g id="count" example="1">%1$d</xliff:g> klíč</item>
+        <item quantity="few">Nastaveny <xliff:g id="count" example="3">%1$d</xliff:g> klíče</item>
+        <item quantity="many">Nastaveno <xliff:g id="count" example="1,5">%1$d</xliff:g> klíče</item>
+        <item quantity="other">Nastaveno <xliff:g id="count" example="5">%1$d</xliff:g> klíčů</item>
+    </plurals>
+    <string name="gemini_api_key_paste">Vložit klíče</string>
+    <string name="gemini_api_key_paste_empty">Schránka je prázdná</string>
+    <string name="gemini_api_key_paste_none_new">Ve schránce nejsou žádné nové klíče</string>
+    <plurals name="gemini_api_key_pasted">
+        <item quantity="one">Vložen <xliff:g id="count" example="1">%1$d</xliff:g> klíč</item>
+        <item quantity="few">Vloženy <xliff:g id="count" example="3">%1$d</xliff:g> klíče</item>
+        <item quantity="many">Vloženo <xliff:g id="count" example="1,5">%1$d</xliff:g> klíče</item>
+        <item quantity="other">Vloženo <xliff:g id="count" example="5">%1$d</xliff:g> klíčů</item>
+    </plurals>
+    <plurals name="gemini_api_key_pasted_skipped">
+        <item quantity="one">Vložen <xliff:g id="count" example="1">%1$d</xliff:g> klíč; ostatní byly vynechány</item>
+        <item quantity="few">Vloženy <xliff:g id="count" example="3">%1$d</xliff:g> klíče; ostatní byly vynechány</item>
+        <item quantity="many">Vloženo <xliff:g id="count" example="1,5">%1$d</xliff:g> klíče; ostatní byly vynechány</item>
+        <item quantity="other">Vloženo <xliff:g id="count" example="50">%1$d</xliff:g> klíčů; ostatní byly vynechány</item>
+    </plurals>
 </resources>

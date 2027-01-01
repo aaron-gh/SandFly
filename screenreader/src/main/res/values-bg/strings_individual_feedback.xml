@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Отключване</string>
     <string name="individual_vibration_braille_space_or_cursor">Брайлова клавиатура: интервал или преместване на курсора</string>
     <string name="individual_vibration_braille_delete">Брайлова клавиатура: изтриване на знак</string>
+  <string name="individual_sound_password_field">Поле за парола</string>
+  <string name="individual_sound_required_field">Задължително поле</string>
+  <string name="individual_sound_progress_changed">Промяна в напредъка</string>
+  <string name="individual_sound_drag_started">Плъзгането е започнато</string>
+  <string name="individual_sound_drag_dropped">Плъзнатият елемент е пуснат</string>
+  <string name="individual_sound_drag_cancelled">Плъзгането е отменено</string>
+  <string name="individual_sound_notification_removed">Известието е отхвърлено</string>
+  <string name="individual_sound_notifications_cleared">Всички известия са изчистени</string>
+  <string name="individual_sound_charging_started">Зареждането започна</string>
+  <string name="individual_sound_charging_stopped">Зареждането спря</string>
+  <string name="individual_sound_battery_low">Батерията е изтощена</string>
+  <string name="individual_sound_quick_tasks_ended">„Бързи задачи“ приключиха</string>
 </resources>

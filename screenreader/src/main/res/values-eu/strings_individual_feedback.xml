@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Desblokeatzea</string>
     <string name="individual_vibration_braille_space_or_cursor">Braille-teklatua: zuriunea edo kurtsorea mugitzea</string>
     <string name="individual_vibration_braille_delete">Braille-teklatua: karaktere bat ezabatzea</string>
+  <string name="individual_sound_password_field">Pasahitz-eremua</string>
+  <string name="individual_sound_required_field">Derrigorrezko eremua</string>
+  <string name="individual_sound_progress_changed">Aurrerapena aldatu da</string>
+  <string name="individual_sound_drag_started">Arrastatzen hasi da</string>
+  <string name="individual_sound_drag_dropped">Arrastatutako elementua jaregin da</string>
+  <string name="individual_sound_drag_cancelled">Arrastatzea bertan behera utzi da</string>
+  <string name="individual_sound_notification_removed">Jakinarazpena baztertu da</string>
+  <string name="individual_sound_notifications_cleared">Jakinarazpen guztiak garbitu dira</string>
+  <string name="individual_sound_charging_started">Karga hasi da</string>
+  <string name="individual_sound_charging_stopped">Karga gelditu da</string>
+  <string name="individual_sound_battery_low">Bateria gutxi</string>
+  <string name="individual_sound_quick_tasks_ended">Zeregin bizkorrak amaitu dira</string>
 </resources>

@@ -10,4 +10,5 @@
   <string name="value_stream_notification">বিজ্ঞপ্তি</string>
   <string name="value_stream_dtmf">ডায়ালিংয়ের স্পর্শ টোন</string>
   <string name="value_stream_accessibility">অ্যাক্সেসযোগ্যতা</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> শতাংশ, <xliff:g id="stream_name" example="Music">%1$s</xliff:g> ভলিউম</string>
 </resources>

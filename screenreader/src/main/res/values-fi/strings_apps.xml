@@ -10,4 +10,5 @@
   <string name="value_stream_notification">Ilmoitus</string>
   <string name="value_stream_dtmf">Äänivalinta</string>
   <string name="value_stream_accessibility">Esteettömyys</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> prosenttia, äänenvoimakkuus: <xliff:g id="stream_name" example="Musiikki">%1$s</xliff:g></string>
 </resources>

@@ -66,4 +66,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> சைகை</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> சைகைகள்</item>
     </plurals>
+    <string name="item_file_not_utf8">இந்தக் கோப்பு UTF-8 உரை அல்ல, இறக்குமதி செய்யப்படவில்லை</string>
+    <plurals name="item_file_dictionary_conflicts"><item quantity="one">கோப்பில் உள்ள <xliff:g id="count" example="1">%d</xliff:g> அகராதி உள்ளீடு, வேறு மாற்றீட்டுடன் ஏற்கனவே உள்ளீடு உள்ள உரைக்கானது.</item><item quantity="other">கோப்பில் உள்ள <xliff:g id="count" example="3">%d</xliff:g> அகராதி உள்ளீடுகள், வேறு மாற்றீட்டுடன் ஏற்கனவே உள்ளீடு உள்ள உரைகளுக்கானவை.</item></plurals>
+    <string name="item_file_replace_entries">மாற்று</string>
+    <string name="item_file_keep_entries">ஏற்கனவே உள்ளதை வை</string>
 </resources>

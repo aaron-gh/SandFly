@@ -1419,7 +1419,7 @@
     <string name="battery_optimization_notification_title">A otimização da bateria pode parar SandFly</string>
     <string name="battery_optimization_notification_text">Neste telemóvel, a poupança de bateria pode parar o SandFly depois de o ecrã se desligar, e ele fica em silêncio até ser reiniciado. Toque para abrir a otimização da bateria, escolha Todas as apps, encontre o SandFly e escolha Não otimizar.</string>
     <string name="title_pref_mute_speech_while_recording">Silencioso durante a gravação</string>
-    <string name="summary_pref_mute_speech_while_recording">Enquanto uma app grava sem auscultadores ligados, o SandFly só fala em resposta aos seus gestos, teclas e escrita e fica em silêncio para coisas como notificações, para que não sejam gravadas.</string>
+    <string name="summary_pref_mute_speech_while_recording">Enquanto uma app grava sem auscultadores ligados, o SandFly só fala e reproduz sons em resposta aos seus gestos, teclas e escrita e fica em silêncio para coisas como notificações, para que não sejam gravadas.</string>
     <string name="title_pref_switch_languages">Alternar idioma automaticamente</string>
     <string name="title_pref_switch_dialects">Mudar de dialeto automaticamente</string>
     <string name="category_collapsed">Seção recolhida</string>
@@ -4436,4 +4436,122 @@
         <item>Mão esquerda: Q W E A S D</item>
         <item>Mão direita: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">Guardar captura de ecrã do item em foco</string>
+  <string name="screenshot_saved">Captura de ecrã guardada</string>
+  <string name="screenshot_secure_window">Esta app bloqueia capturas de ecrã</string>
+  <string name="speech_equalizer_imported">Efeitos de voz importados</string>
+  <string name="speech_equalizer_file_not_read">Este ficheiro não é um ficheiro de efeitos de voz do SandFly ou não foi possível lê-lo</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Ignorar diacríticos e formas das letras árabes</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ e ٱ correspondem a ا; ى corresponde a ي</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="one">Eliminar <xliff:g id="count" example="1">%1$d</xliff:g> entrada de <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+        <item quantity="many">Eliminar todas as <xliff:g id="count" example="12">%1$d</xliff:g> entradas de <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+        <item quantity="other">Eliminar todas as <xliff:g id="count" example="12">%1$d</xliff:g> entradas de <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="App">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">Anunciar início ou fim do carregamento</string>
+  <string name="title_pref_announce_drag_and_drop">Anunciar arrastar e largar</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">Sons de caixa de diálogo e pop-up substituem Mudança de janela</string>
+  <string name="title_pref_dialpad_digits_only">Dizer só o algarismo nas teclas do teclado de marcação</string>
+  <string name="value_sound_or_speech_sound_and_speech">Reproduzir som e falar</string>
+  <string name="title_pref_audio_ducking_level">Nível de redução do volume de áudio</string>
+  <string name="value_audio_ducking_level_media_volume">Volume de multimédia <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">Aumentar o brilho enquanto o SandFly estiver desativado ou em pausa</string>
+  <string name="title_pref_typing_methods_listed">Métodos de digitação para alternar</string>
+  <string name="typing_methods_listed_none">Nenhum método de digitação para alternar</string>
+  <string name="typing_methods_listed_one">Só um método de digitação para alternar</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>, em utilização</string>
+  <string name="app_shortcuts_none">Nenhum atalho</string>
+  <string name="shizuku_service_not_started">O Shizuku não conseguiu iniciar o serviço do SandFly</string>
+  <string name="shortcut_braille_command_line">Escrever um comando em braille</string>
+  <string name="shortcut_keyboard_command_line">Escrever um comando no teclado</string>
+  <string name="typed_command_prompt">Escreva um comando</string>
+  <string name="typed_command_closed">Introdução de comando fechada</string>
+  <string name="typed_command_no_history">Nenhum comando escrito</string>
+  <string name="shortcut_title_keyboard_keys">Teclas do teclado</string>
+  <string name="shortcut_press_key_tab">Premir Tab</string>
+  <string name="shortcut_press_key_shift_tab">Premir Shift+Tab</string>
+  <string name="shortcut_press_key_escape">Premir Esc</string>
+  <string name="shortcut_press_key_enter">Premir Enter</string>
+  <string name="shortcut_press_key_up">Premir seta para cima</string>
+  <string name="shortcut_press_key_down">Premir seta para baixo</string>
+  <string name="shortcut_press_key_left">Premir seta para a esquerda</string>
+  <string name="shortcut_press_key_right">Premir seta para a direita</string>
+  <string name="shortcut_press_key_home">Premir Home</string>
+  <string name="shortcut_press_key_end">Premir End</string>
+  <string name="shortcut_press_key_page_up">Premir Page Up</string>
+  <string name="shortcut_press_key_page_down">Premir Page Down</string>
+  <string name="shortcut_press_key_function">Premir F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">Premir Delete</string>
+  <string name="shortcut_key_modifier_control">Control para a tecla seguinte</string>
+  <string name="shortcut_key_modifier_alt">Alt para a tecla seguinte</string>
+  <string name="shortcut_key_modifier_shift">Shift para a tecla seguinte</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> desativado</string>
+  <string name="keyboard_keys_need_shizuku">As teclas do teclado fora de campos de texto requerem o Shizuku</string>
+  <string name="shortcut_toggle_braille_speech">Ativar ou desativar a fala no ecrã em braille</string>
+  <string name="braille_display_shows_speech">O ecrã em braille mostra a fala</string>
+  <string name="braille_display_shows_focus">O ecrã em braille mostra o item em foco</string>
+  <string name="command_braille_gestures">Gestos em braille</string>
+  <string name="command_no_braille_gestures">Nenhum gesto em braille</string>
+  <string name="command_add_braille_gesture">Adicionar gesto em braille</string>
+  <string name="command_remove_braille_gesture">Remover gesto em braille</string>
+  <string name="command_no_handwriting_gestures">Nenhum gesto do teclado de escrita manual</string>
+  <string name="command_add_handwriting_gesture">Adicionar gesto do teclado de escrita manual</string>
+  <string name="command_remove_handwriting_gesture">Remover gesto do teclado de escrita manual</string>
+  <string name="braille_gesture_record_prompt">Execute o gesto em braille</string>
+  <string name="braille_mode_typing">Escrita</string>
+  <string name="handwriting_action_command">Comando do SandFly</string>
+  <string name="shortcut_braille_notes">Abrir as notas em braille</string>
+  <string name="title_pref_braille_notes">Notas em braille</string>
+  <string name="shortcut_character_count_of_focused_item">Contagem de carateres do item em foco</string>
+  <plurals name="character_count_selected">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> selecionado</item>
+        <item quantity="many"><xliff:g id="count" example="5">%d</xliff:g> selecionados</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> selecionados</item>
+    </plurals>
+  <string name="value_typing_long_press_off">Desativado</string>
+  <string name="title_pref_mirror_gestures_rtl">Espelhar gestos em idiomas da direita para a esquerda</string>
+  <string name="title_pref_volume_keys_text_navigation">As teclas de volume percorrem o texto</string>
+  <string name="summary_pref_volume_keys_text_navigation">Enquanto o controlo de leitura é Carateres, Palavras, Linhas, Frases ou Parágrafos, aumentar o volume move para o anterior e diminuir o volume move para o seguinte</string>
+  <string name="title_pref_volume_change_speech_locked">Dizer as alterações de volume com o ecrã bloqueado</string>
+  <string name="title_pref_keyboard_typing_sounds">Sons de escrita</string>
+  <string name="title_pref_speak_password_keys">Dizer as teclas de palavra-passe sem auscultadores</string>
+  <string name="shortcut_typing_method_menu">Menu de métodos de digitação</string>
+  <string name="gigaam_custom_model_choose">Escolher um ficheiro de modelo GigaAM v3 ou v4 no formato GGUF</string>
+  <string name="gigaam_custom_model_not_gigaam">Não é um ficheiro de modelo GigaAM v3 ou v4 no formato GGUF</string>
+  <string name="shortcut_nvda_remote_gesture_keys">Ativar ou desativar as teclas de gestos do NVDA Remote</string>
+  <string name="nvda_remote_gesture_keys_on">Teclas de gestos ativadas</string>
+  <string name="nvda_remote_gesture_keys_off">Teclas de gestos desativadas</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Primeiro atribua um gesto a Ativar ou desativar as teclas de gestos do NVDA Remote</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Usar teclas de gestos</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Teclas de gestos</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">Repor teclas de gestos</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">Repor as teclas de gestos para as predefinições?</string>
+  <string name="nvda_remote_gesture_key_modifiers">Teclas modificadoras</string>
+  <string name="nvda_remote_key_applications">Aplicações</string>
+  <string name="title_pref_nvda_remote_profiles">Perfis de ligação</string>
+  <string name="title_pref_add_nvda_remote_profile">Adicionar perfil de ligação</string>
+  <string name="nvda_remote_profile_new_name">Perfil de ligação <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">Já existe um perfil de ligação chamado <xliff:g id="name" example="Escritório">%1$s</xliff:g></string>
+  <string name="shortcut_nvda_remote_connect_link">Ligar com link do NVDA Remote</string>
+  <string name="nvda_remote_no_link">Nenhum link do NVDA Remote no item em foco ou na área de transferência</string>
+  <string name="nvda_remote_allow_control">Permitir que <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> controle este telemóvel?</string>
+  <string name="title_app_widgets">Widgets de apps</string>
+  <string name="app_widgets_add">Adicionar widget</string>
+  <string name="shortcut_read_app_widget">Ler widget: <xliff:g id="name" example="Meteorologia: Previsão">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">Widget indisponível</string>
+  <string name="app_widget_no_text">Nenhum texto no widget</string>
+  <string name="app_widget_show_text">Mostrar texto</string>
+  <string name="app_widget_configure">Definições do widget</string>
+  <string name="app_widget_rename">Mudar o nome</string>
+  <string name="app_widget_remove">Remover</string>
+  <string name="app_widget_remove_title">Remover <xliff:g id="name" example="Meteorologia: Previsão">%1$s</xliff:g>?</string>
+  <string name="app_widget_not_added">Widget não adicionado</string>
+  <string name="app_widgets_full">Limite de widgets atingido</string>
+  <string name="app_widgets_none_installed">Nenhuma app com widgets</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Meteorologia">%1$s</xliff:g>: <xliff:g id="value" example="Previsão">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Widgets na leitura do estado</string>
 </resources>

@@ -1357,7 +1357,7 @@
     <string name="battery_optimization_notification_title">Batareya optimallaşdırması SandFly-ı dayandıra bilər</string>
     <string name="battery_optimization_notification_text">Bu telefonda enerjiyə qənaət rejimi ekran deaktiv olduqdan sonra SandFly-ı dayandıra bilər və SandFly yenidən başladılanadək səssiz qalır. Batareya optimallaşdırmasını açmaq üçün toxunun, Bütün tətbiqlər seçin, SandFly-ı tapın və Optimallaşdırmayın seçin.</string>
     <string name="title_pref_mute_speech_while_recording">Qeydə alma zamanı səssiz</string>
-    <string name="summary_pref_mute_speech_while_recording">Qulaqlıq qoşulmadan tətbiq qeydə aldıqda SandFly yalnız jestlərinizə, düymələrinizə və yazınıza cavab olaraq danışır, bildirişlər kimi şeyləri isə qeydə alınmasın deyə səsləndirmir.</string>
+    <string name="summary_pref_mute_speech_while_recording">Qulaqlıq qoşulmadan tətbiq qeydə aldıqda SandFly yalnız jestlərinizə, düymələrinizə və yazınıza cavab olaraq danışır və səs oxudur, bildirişlər kimi şeyləri isə qeydə alınmasın deyə səsləndirmir.</string>
     <string name="title_pref_switch_languages">Dili avtomatik dəyişin</string>
     <string name="title_pref_switch_dialects">Dialekti avtomatik dəyişin</string>
     <string name="category_collapsed">Yığcamlaşdırılıb</string>
@@ -4412,4 +4412,114 @@
         <item>Sol əl: Q W E A S D</item>
         <item>Sağ əl: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">Fokuslanmış elementin skrinşotunu saxlayın</string>
+  <string name="screenshot_saved">Skrinşot saxlanıldı</string>
+  <string name="screenshot_secure_window">Bu tətbiq skrinşotları bloklayır</string>
+  <string name="speech_equalizer_imported">Səs effektləri idxal edildi</string>
+  <string name="speech_equalizer_file_not_read">Bu fayl SandFly səs effektləri faylı deyil və ya oxunmadı</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Ərəb diakritik işarələrinə və hərf formalarına məhəl qoymayın</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ və ٱ ا ilə uyğun gəlir; ى ي ilə uyğun gəlir</string>
+  <plurals name="speech_dictionary_delete_entries"><item quantity="one"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g>: <xliff:g id="count" example="1">%1$d</xliff:g> qeyd silinsin?</item><item quantity="other"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g>: bütün <xliff:g id="count" example="12">%1$d</xliff:g> qeyd silinsin?</item></plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="Tətbiq">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">Şarjın başlamasını və ya dayanmasını elan edin</string>
+  <string name="title_pref_announce_drag_and_drop">Sürükləyib buraxmanı elan edin</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">Dialoq və açılan pəncərə səsləri Pəncərə dəyişikliyini əvəz edir</string>
+  <string name="title_pref_dialpad_digits_only">Nömrəyığan düymələrində yalnız rəqəmi səsləndirin</string>
+  <string name="value_sound_or_speech_sound_and_speech">Səsi oxudun və səsləndirin</string>
+  <string name="title_pref_audio_ducking_level">Səsin azaldılması səviyyəsi</string>
+  <string name="value_audio_ducking_level_media_volume">Media səsi <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">SandFly deaktiv və ya fasilədə olduqda parlaqlığı artırın</string>
+  <string name="title_pref_typing_methods_listed">Keçid üçün yazma metodları</string>
+  <string name="typing_methods_listed_none">Keçid üçün yazma metodu yoxdur</string>
+  <string name="typing_methods_listed_one">Keçid üçün yalnız bir yazma metodu var</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>, istifadədədir</string>
+  <string name="app_shortcuts_none">Qısayol yoxdur</string>
+  <string name="shizuku_service_not_started">Shizuku SandFly-ın xidmətini başlada bilmədi</string>
+  <string name="shortcut_braille_command_line">Brayl ilə əmr yazın</string>
+  <string name="shortcut_keyboard_command_line">Klaviaturada əmr yazın</string>
+  <string name="typed_command_prompt">Əmr yazın</string>
+  <string name="typed_command_closed">Əmr daxiletməsi bağlandı</string>
+  <string name="typed_command_no_history">Yazılmış əmr yoxdur</string>
+  <string name="shortcut_title_keyboard_keys">Klaviatura düymələri</string>
+  <string name="shortcut_press_key_tab">Tab düyməsini basın</string>
+  <string name="shortcut_press_key_shift_tab">Shift+Tab düymələrini basın</string>
+  <string name="shortcut_press_key_escape">Escape düyməsini basın</string>
+  <string name="shortcut_press_key_enter">Enter düyməsini basın</string>
+  <string name="shortcut_press_key_up">Yuxarı ox düyməsini basın</string>
+  <string name="shortcut_press_key_down">Aşağı ox düyməsini basın</string>
+  <string name="shortcut_press_key_left">Sol ox düyməsini basın</string>
+  <string name="shortcut_press_key_right">Sağ ox düyməsini basın</string>
+  <string name="shortcut_press_key_home">Home düyməsini basın</string>
+  <string name="shortcut_press_key_end">End düyməsini basın</string>
+  <string name="shortcut_press_key_page_up">Page Up düyməsini basın</string>
+  <string name="shortcut_press_key_page_down">Page Down düyməsini basın</string>
+  <string name="shortcut_press_key_function">F%1$d düyməsini basın</string>
+  <string name="shortcut_press_key_forward_delete">Forward Delete düyməsini basın</string>
+  <string name="shortcut_key_modifier_control">Növbəti düymə üçün Control</string>
+  <string name="shortcut_key_modifier_alt">Növbəti düymə üçün Alt</string>
+  <string name="shortcut_key_modifier_shift">Növbəti düymə üçün Shift</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> deaktiv</string>
+  <string name="keyboard_keys_need_shizuku">Mətn sahələrindən kənarda klaviatura düymələri üçün Shizuku tələb olunur</string>
+  <string name="shortcut_toggle_braille_speech">Nitqin brayl displeyində göstərilməsini aktiv və ya deaktiv edin</string>
+  <string name="braille_display_shows_speech">Brayl displeyi nitqi göstərir</string>
+  <string name="braille_display_shows_focus">Brayl displeyi fokuslanmış elementi göstərir</string>
+  <string name="command_braille_gestures">Brayl jestləri</string>
+  <string name="command_no_braille_gestures">Brayl jesti yoxdur</string>
+  <string name="command_add_braille_gesture">Brayl jesti əlavə edin</string>
+  <string name="command_remove_braille_gesture">Brayl jestini silin</string>
+  <string name="command_no_handwriting_gestures">Əl yazısı klaviaturası jesti yoxdur</string>
+  <string name="command_add_handwriting_gesture">Əl yazısı klaviaturası jesti əlavə edin</string>
+  <string name="command_remove_handwriting_gesture">Əl yazısı klaviaturası jestini silin</string>
+  <string name="braille_gesture_record_prompt">Brayl jestini edin</string>
+  <string name="braille_mode_typing">Yazma</string>
+  <string name="handwriting_action_command">SandFly əmri</string>
+  <string name="shortcut_braille_notes">Brayl qeydlərini açın</string>
+  <string name="title_pref_braille_notes">Brayl qeydləri</string>
+  <string name="shortcut_character_count_of_focused_item">Fokuslanmış elementin simvol sayı</string>
+  <plurals name="character_count_selected"><item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> seçilib</item><item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> seçilib</item></plurals>
+  <string name="value_typing_long_press_off">Deaktiv</string>
+  <string name="title_pref_mirror_gestures_rtl">Sağdan sola dillərdə jestləri güzgü kimi çevirin</string>
+  <string name="title_pref_volume_keys_text_navigation">Səs düymələri mətndə hərəkət edir</string>
+  <string name="summary_pref_volume_keys_text_navigation">Oxuma kontrolu Simvollar, Sözlər, Xətlər, Cümlələr və ya Paraqraflar olduqda səsi artırma düyməsi əvvəlkinə, səsi azaltma düyməsi isə növbətiyə keçir</string>
+  <string name="title_pref_volume_change_speech_locked">Ekran kilidli olduqda səs dəyişikliklərini səsləndirin</string>
+  <string name="title_pref_keyboard_typing_sounds">Yazma səsləri</string>
+  <string name="title_pref_speak_password_keys">Qulaqlıq olmadan parol düymələrini səsləndirin</string>
+  <string name="shortcut_typing_method_menu">Yazma metodu menyusu</string>
+  <string name="gigaam_custom_model_choose">GGUF formatında GigaAM v3 və ya v4 model faylı seçin</string>
+  <string name="gigaam_custom_model_not_gigaam">GGUF formatında GigaAM v3 və ya v4 model faylı deyil</string>
+  <string name="shortcut_nvda_remote_gesture_keys">NVDA Remote jest düymələrini aktiv və ya deaktiv edin</string>
+  <string name="nvda_remote_gesture_keys_on">Jest düymələri aktivdir</string>
+  <string name="nvda_remote_gesture_keys_off">Jest düymələri deaktivdir</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Əvvəlcə NVDA Remote jest düymələrini aktiv və ya deaktiv edin əmrinə jest təyin edin</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Jest düymələrindən istifadə edin</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Jest düymələri</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">Jest düymələrini sıfırlayın</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">Jest düymələri defolt düymələrə sıfırlansın?</string>
+  <string name="nvda_remote_gesture_key_modifiers">Modifikator düymələri</string>
+  <string name="nvda_remote_key_applications">Tətbiqlər düyməsi</string>
+  <string name="title_pref_nvda_remote_profiles">Bağlantı profilləri</string>
+  <string name="title_pref_add_nvda_remote_profile">Bağlantı profili əlavə edin</string>
+  <string name="nvda_remote_profile_new_name">Bağlantı profili <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken"><xliff:g id="name" example="Ofis">%1$s</xliff:g> adlı bağlantı profili artıq var</string>
+  <string name="shortcut_nvda_remote_connect_link">NVDA Remote keçidi ilə qoşulun</string>
+  <string name="nvda_remote_no_link">Fokuslanmış elementdə və ya mübadilə buferində NVDA Remote keçidi yoxdur</string>
+  <string name="nvda_remote_allow_control"><xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> bu telefonu idarə etsin?</string>
+  <string name="title_app_widgets">Tətbiq vidjetləri</string>
+  <string name="app_widgets_add">Vidjet əlavə edin</string>
+  <string name="shortcut_read_app_widget">Vidjeti oxuyun: <xliff:g id="name" example="Hava: Proqnoz">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">Vidjet əlçatan deyil</string>
+  <string name="app_widget_no_text">Vidjetdə mətn yoxdur</string>
+  <string name="app_widget_show_text">Mətni göstərin</string>
+  <string name="app_widget_configure">Vidjet ayarları</string>
+  <string name="app_widget_rename">Adını dəyişin</string>
+  <string name="app_widget_remove">Silin</string>
+  <string name="app_widget_remove_title"><xliff:g id="name" example="Hava: Proqnoz">%1$s</xliff:g> silinsin?</string>
+  <string name="app_widget_not_added">Vidjet əlavə edilmədi</string>
+  <string name="app_widgets_full">Vidjet limitinə çatıldı</string>
+  <string name="app_widgets_none_installed">Vidjetli tətbiq yoxdur</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Hava">%1$s</xliff:g>: <xliff:g id="value" example="Proqnoz">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Statusun səsləndirilməsində vidjetlər</string>
 </resources>

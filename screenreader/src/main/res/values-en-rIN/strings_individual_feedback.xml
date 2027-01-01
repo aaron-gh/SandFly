@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Unlock</string>
     <string name="individual_vibration_braille_space_or_cursor">Braille keyboard: space or moving the cursor</string>
     <string name="individual_vibration_braille_delete">Braille keyboard: deleting a character</string>
+    <string name="individual_sound_password_field">Password field</string>
+    <string name="individual_sound_required_field">Required field</string>
+    <string name="individual_sound_progress_changed">Progress changed</string>
+    <string name="individual_sound_drag_started">Drag started</string>
+    <string name="individual_sound_drag_dropped">Dragged item dropped</string>
+    <string name="individual_sound_drag_cancelled">Drag cancelled</string>
+    <string name="individual_sound_notification_removed">Notification dismissed</string>
+    <string name="individual_sound_notifications_cleared">All notifications cleared</string>
+    <string name="individual_sound_charging_started">Charging started</string>
+    <string name="individual_sound_charging_stopped">Charging stopped</string>
+    <string name="individual_sound_battery_low">Battery low</string>
+    <string name="individual_sound_quick_tasks_ended">Quick Tasks ended</string>
 </resources>

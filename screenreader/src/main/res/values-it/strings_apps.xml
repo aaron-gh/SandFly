@@ -10,4 +10,5 @@
   <string name="value_stream_notification">Notifiche</string>
   <string name="value_stream_dtmf">Toni pulsanti</string>
   <string name="value_stream_accessibility">Accessibilità</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> per cento, volume <xliff:g id="stream_name" example="musica">%1$s</xliff:g></string>
 </resources>

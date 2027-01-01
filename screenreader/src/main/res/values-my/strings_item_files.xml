@@ -55,4 +55,10 @@
     <plurals name="item_file_count_gestures">
         <item quantity="other">လက်ဟန် <xliff:g id="count" example="2">%d</xliff:g> ခု</item>
     </plurals>
+    <string name="item_file_not_utf8">ဤဖိုင်သည် UTF-8 စာသား မဟုတ်သဖြင့် မတင်သွင်းပါ</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="other">ဖိုင်ရှိ အဘိဓာန် ထည့်သွင်းချက် <xliff:g id="count" example="3">%d</xliff:g> ခုသည် အခြား အစားထိုးချက်ဖြင့် ထည့်သွင်းချက် ရှိပြီးသား စာသားများအတွက် ဖြစ်သည်။</item>
+    </plurals>
+    <string name="item_file_replace_entries">အစားထိုးရန်</string>
+    <string name="item_file_keep_entries">ရှိပြီးသားကို ထားရန်</string>
 </resources>

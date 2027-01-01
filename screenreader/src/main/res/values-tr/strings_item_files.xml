@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> hareket</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> hareket</item>
     </plurals>
+    <string name="item_file_not_utf8">Bu dosya UTF-8 metni değil ve içe aktarılmadı</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one">Dosyadaki <xliff:g id="count" example="1">%d</xliff:g> sözlük girişi, zaten başka bir değiştirmeyle girişi olan bir metin için.</item>
+        <item quantity="other">Dosyadaki <xliff:g id="count" example="3">%d</xliff:g> sözlük girişi, zaten başka bir değiştirmeyle girişi olan metinler için.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Değiştir</string>
+    <string name="item_file_keep_entries">Mevcut olanları koru</string>
 </resources>

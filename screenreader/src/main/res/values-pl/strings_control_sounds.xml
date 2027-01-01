@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="pref_control_sounds_3d_headphones_centred">Dźwięk 3D w słuchawkach, poza nimi na środku</string>
+    <string name="individual_sound_control_progress_bar">Dźwięk kontrolki: pasek postępu</string>
 </resources>

@@ -66,4 +66,11 @@
         <item quantity="one">Ishara <xliff:g id="count" example="1">%d</xliff:g></item>
         <item quantity="other">Ishara <xliff:g id="count" example="2">%d</xliff:g></item>
     </plurals>
+    <string name="item_file_not_utf8">Faili hii si maandishi ya UTF-8 na haikuingizwa</string>
+    <plurals name="item_file_dictionary_conflicts">
+    <item quantity="one">Ingizo <xliff:g id="count" example="1">%d</xliff:g> la kamusi kwenye faili ni la maandishi ambayo tayari yana ingizo lenye kibadala kingine.</item>
+    <item quantity="other">Maingizo <xliff:g id="count" example="3">%d</xliff:g> ya kamusi kwenye faili ni ya maandishi ambayo tayari yana ingizo lenye kibadala kingine.</item>
+</plurals>
+    <string name="item_file_replace_entries">Badilisha</string>
+    <string name="item_file_keep_entries">Hifadhi yaliyopo</string>
 </resources>

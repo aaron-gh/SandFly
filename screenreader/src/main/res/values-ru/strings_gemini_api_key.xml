@@ -67,4 +67,26 @@
     <string name="summary_pref_gemini_fallback_model_automatic">Автоматически: Gemini Flash-Lite</string>
     <string name="summary_pref_gemini_model_no_fallback">Автоматически: Gemini Flash</string>
     <string name="title_pref_gemini_fallback_model">Запасная модель Gemini</string>
+    <string name="gemini_api_key_hint_numbered">API-ключ <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set">
+        <item quantity="one">Задан <xliff:g id="count" example="1">%1$d</xliff:g> ключ</item>
+        <item quantity="few">Задано <xliff:g id="count" example="3">%1$d</xliff:g> ключа</item>
+        <item quantity="many">Задано <xliff:g id="count" example="5">%1$d</xliff:g> ключей</item>
+        <item quantity="other">Задано <xliff:g id="count" example="3">%1$d</xliff:g> ключа</item>
+    </plurals>
+    <string name="gemini_api_key_paste">Вставить ключи</string>
+    <string name="gemini_api_key_paste_empty">Буфер обмена пуст</string>
+    <string name="gemini_api_key_paste_none_new">В буфере обмена нет новых ключей</string>
+    <plurals name="gemini_api_key_pasted">
+        <item quantity="one">Вставлен <xliff:g id="count" example="1">%1$d</xliff:g> ключ</item>
+        <item quantity="few">Вставлено <xliff:g id="count" example="3">%1$d</xliff:g> ключа</item>
+        <item quantity="many">Вставлено <xliff:g id="count" example="5">%1$d</xliff:g> ключей</item>
+        <item quantity="other">Вставлено <xliff:g id="count" example="3">%1$d</xliff:g> ключа</item>
+    </plurals>
+    <plurals name="gemini_api_key_pasted_skipped">
+        <item quantity="one">Вставлен <xliff:g id="count" example="1">%1$d</xliff:g> ключ; остальные пропущены</item>
+        <item quantity="few">Вставлено <xliff:g id="count" example="3">%1$d</xliff:g> ключа; остальные пропущены</item>
+        <item quantity="many">Вставлено <xliff:g id="count" example="50">%1$d</xliff:g> ключей; остальные пропущены</item>
+        <item quantity="other">Вставлено <xliff:g id="count" example="3">%1$d</xliff:g> ключа; остальные пропущены</item>
+    </plurals>
 </resources>

@@ -277,4 +277,15 @@
     <string name="title_pref_ignored_edge_right">Десен ръб</string>
     <string name="value_ignored_edge_off">Изкл.</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> см</string>
+  <string name="title_pref_braille_expand_abbreviations">Разгъване на абревиатурите</string>
+  <string name="title_pref_braille_abbreviations">Абревиатури</string>
+  <string name="title_pref_dot_hold_delay">Забавяне при задържане на точки</string>
+  <string name="value_dot_hold_delay_system">Системно стандартно (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> мсек)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> мсек</string>
+  <string name="gesture_dot_start_swipe">Прекарване <xliff:g id="direction" example="надясно">%1$s</xliff:g> от <xliff:g id="dot" example="точка 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">Команди на SandFly</string>
+  <string name="braille_gesture_add_command">Добавяне на команда</string>
+  <string name="braille_gesture_change_command">Промяна на командата</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">Прекарване от точка</string>
+  <string name="custom_gesture_conflict_replace">Този жест се използва за „<xliff:g id="action" example="Добавяне на интервал">%1$s</xliff:g>“. Да се замени ли?</string>
 </resources>

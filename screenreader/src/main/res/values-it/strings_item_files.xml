@@ -77,4 +77,12 @@
         <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> gesti</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> gesti</item>
     </plurals>
+    <string name="item_file_not_utf8">Questo file non è testo UTF-8 e non è stato importato</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> voce di dizionario nel file riguarda un testo che ha già una voce con un\'altra sostituzione.</item>
+        <item quantity="many"><xliff:g id="count" example="3">%d</xliff:g> voci di dizionario nel file riguardano testi che hanno già una voce con un\'altra sostituzione.</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> voci di dizionario nel file riguardano testi che hanno già una voce con un\'altra sostituzione.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Sostituisci</string>
+    <string name="item_file_keep_entries">Mantieni esistenti</string>
 </resources>

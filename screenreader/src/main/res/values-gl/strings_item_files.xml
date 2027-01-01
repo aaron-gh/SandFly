@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> xesto</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> xestos</item>
     </plurals>
+    <string name="item_file_not_utf8">Este ficheiro non é texto UTF-8 e non se importou</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> entrada de dicionario do ficheiro é para un texto que xa ten unha entrada con outra substitución.</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> entradas de dicionario do ficheiro son para textos que xa teñen unha entrada con outra substitución.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Substituír</string>
+    <string name="item_file_keep_entries">Conservar as existentes</string>
 </resources>

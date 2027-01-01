@@ -1371,7 +1371,7 @@
     <string name="battery_optimization_notification_title">ការបង្កើនប្រសិទ្ធភាពថ្មអាចបញ្ឈប់ SandFly</string>
     <string name="battery_optimization_notification_text">នៅលើទូរសព្ទនេះ កម្មវិធីសន្សំសំចៃថ្មអាចបញ្ឈប់ SandFly បន្ទាប់ពីអេក្រង់បិទ ដូច្នេះវានៅស្ងៀមរហូតដល់វាចាប់ផ្តើមឡើងវិញ។ ចុចដើម្បីបើកការបង្កើនប្រសិទ្ធភាពថ្ម ជ្រើសរើសកម្មវិធីទាំងអស់ ស្វែងរក SandFly ហើយជ្រើសរើស កុំបង្កើនប្រសិទ្ធភាព។</string>
     <string name="title_pref_mute_speech_while_recording">ស្ងាត់ពេលថត</string>
-    <string name="summary_pref_mute_speech_while_recording">ខណៈពេលដែលកម្មវិធីកំពុងថតដោយមិនបានភ្ជាប់កាស SandFly និយាយតែជាការឆ្លើយតបនឹងចលនា គ្រាប់ចុច និងការវាយអក្សររបស់អ្នកប៉ុណ្ណោះ ហើយនៅស្ងៀមសម្រាប់អ្វីៗដូចជាការជូនដំណឹង ដើម្បីកុំឱ្យវាត្រូវបានថត។</string>
+    <string name="summary_pref_mute_speech_while_recording">ខណៈពេលដែលកម្មវិធីកំពុងថតដោយមិនបានភ្ជាប់កាស SandFly និយាយ និងចាក់សំឡេងតែជាការឆ្លើយតបនឹងចលនា គ្រាប់ចុច និងការវាយអក្សររបស់អ្នកប៉ុណ្ណោះ ហើយមិនបញ្ចេញសំឡេងសម្រាប់អ្វីៗដូចជាការជូនដំណឹង ដើម្បីកុំឱ្យវាត្រូវបានថត។</string>
     <string name="title_pref_switch_languages">ប្តូរភាសាដោយស្វ័យប្រវត្តិ</string>
     <string name="title_pref_switch_dialects">ប្តូរគ្រាមភាសាដោយស្វ័យប្រវត្តិ</string>
     <string name="category_collapsed">ផ្នែកដែលបានបង្រួម</string>
@@ -4391,4 +4391,114 @@
         <item>ដៃឆ្វេង: Q W E A S D</item>
         <item>ដៃស្ដាំ: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">រក្សាទុករូបថតអេក្រង់នៃធាតុដែលបានផ្ដោត</string>
+  <string name="screenshot_saved">បានរក្សាទុករូបថតអេក្រង់</string>
+  <string name="screenshot_secure_window">កម្មវិធីនេះរារាំងរូបថតអេក្រង់</string>
+  <string name="speech_equalizer_imported">បាននាំចូលបែបផែនសំឡេង</string>
+  <string name="speech_equalizer_file_not_read">ឯកសារនេះមិនមែនជាឯកសារបែបផែនសំឡេង SandFly ឬមិនអាចអានបាន</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">មិនអើពើវណ្ណយុត្តិ និងទម្រង់អក្សរអារ៉ាប់</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ និង ٱ ត្រូវនឹង ا; ى ត្រូវនឹង ي</string>
+  <plurals name="speech_dictionary_delete_entries"><item quantity="one">លុបធាតុ <xliff:g id="count" example="1">%1$d</xliff:g> របស់ <xliff:g id="app" example="WhatsApp">%2$s</xliff:g> ឬ?</item><item quantity="other">លុបធាតុទាំង <xliff:g id="count" example="12">%1$d</xliff:g> របស់ <xliff:g id="app" example="WhatsApp">%2$s</xliff:g> ឬ?</item></plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="កម្មវិធី">%1$s</xliff:g>៖ <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">ប្រកាសការចាប់ផ្ដើម ឬបញ្ឈប់ការសាកថ្ម</string>
+  <string name="title_pref_announce_drag_and_drop">ប្រកាសការអូស និងទម្លាក់</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">សំឡេងប្រអប់ និងផ្ទាំងលោតជំនួស ការប្ដូរវិនដូ</string>
+  <string name="title_pref_dialpad_digits_only">និយាយតែលេខនៅលើគ្រាប់ចុចបន្ទះលេខ</string>
+  <string name="value_sound_or_speech_sound_and_speech">ចាក់សំឡេង និងនិយាយ</string>
+  <string name="title_pref_audio_ducking_level">កម្រិតការធ្វើឱ្យស្ងាត់​សំឡេង</string>
+  <string name="value_audio_ducking_level_media_volume">កម្រិតសំឡេងមេឌៀ <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">បង្កើនពន្លឺ ខណៈពេល SandFly បិទ ឬផ្អាក</string>
+  <string name="title_pref_typing_methods_listed">វិធីសាស្ត្រវាយអក្សរដែលត្រូវប្ដូររវាងគ្នា</string>
+  <string name="typing_methods_listed_none">គ្មានវិធីសាស្ត្រវាយអក្សរដែលត្រូវប្ដូររវាងគ្នា</string>
+  <string name="typing_methods_listed_one">មានវិធីសាស្ត្រវាយអក្សរតែមួយដែលត្រូវប្ដូររវាងគ្នា</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="សង្កត់ម្រាមដៃដើម្បីជ្រើសរើសគ្រាប់ចុចណាមួយ រួចលើក">%1$s</xliff:g>, កំពុងប្រើ</string>
+  <string name="app_shortcuts_none">គ្មានផ្លូវកាត់</string>
+  <string name="shizuku_service_not_started">Shizuku មិនអាចចាប់ផ្ដើមសេវាកម្មរបស់ SandFly បានទេ</string>
+  <string name="shortcut_braille_command_line">វាយពាក្យបញ្ជាជាអក្សរស្ទាប</string>
+  <string name="shortcut_keyboard_command_line">វាយពាក្យបញ្ជានៅលើក្ដារចុច</string>
+  <string name="typed_command_prompt">វាយពាក្យបញ្ជា</string>
+  <string name="typed_command_closed">បានបិទការបញ្ចូលពាក្យបញ្ជា</string>
+  <string name="typed_command_no_history">គ្មានពាក្យបញ្ជាដែលបានវាយ</string>
+  <string name="shortcut_title_keyboard_keys">គ្រាប់ចុចក្ដារចុច</string>
+  <string name="shortcut_press_key_tab">ចុច Tab</string>
+  <string name="shortcut_press_key_shift_tab">ចុច Shift+Tab</string>
+  <string name="shortcut_press_key_escape">ចុច Escape</string>
+  <string name="shortcut_press_key_enter">ចុច Enter</string>
+  <string name="shortcut_press_key_up">ចុចព្រួញឡើងលើ</string>
+  <string name="shortcut_press_key_down">ចុចព្រួញចុះក្រោម</string>
+  <string name="shortcut_press_key_left">ចុចព្រួញទៅឆ្វេង</string>
+  <string name="shortcut_press_key_right">ចុចព្រួញទៅស្ដាំ</string>
+  <string name="shortcut_press_key_home">ចុច Home</string>
+  <string name="shortcut_press_key_end">ចុច End</string>
+  <string name="shortcut_press_key_page_up">ចុច Page Up</string>
+  <string name="shortcut_press_key_page_down">ចុច Page Down</string>
+  <string name="shortcut_press_key_function">ចុច F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">ចុច Forward Delete</string>
+  <string name="shortcut_key_modifier_control">Control សម្រាប់គ្រាប់ចុចបន្ទាប់</string>
+  <string name="shortcut_key_modifier_alt">Alt សម្រាប់គ្រាប់ចុចបន្ទាប់</string>
+  <string name="shortcut_key_modifier_shift">Shift សម្រាប់គ្រាប់ចុចបន្ទាប់</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> បិទ</string>
+  <string name="keyboard_keys_need_shizuku">គ្រាប់ចុចក្ដារចុចនៅក្រៅវាលអត្ថបទត្រូវការ Shizuku</string>
+  <string name="shortcut_toggle_braille_speech">បើក ឬបិទ បង្ហាញការនិយាយនៅលើឧបករណ៍បង្ហាញអក្សរស្ទាប</string>
+  <string name="braille_display_shows_speech">ឧបករណ៍បង្ហាញអក្សរស្ទាបបង្ហាញការនិយាយ</string>
+  <string name="braille_display_shows_focus">ឧបករណ៍បង្ហាញអក្សរស្ទាបបង្ហាញធាតុដែលបានផ្ដោត</string>
+  <string name="command_braille_gestures">ចលនាអក្សរស្ទាប</string>
+  <string name="command_no_braille_gestures">គ្មានចលនាអក្សរស្ទាប</string>
+  <string name="command_add_braille_gesture">បន្ថែមចលនាអក្សរស្ទាប</string>
+  <string name="command_remove_braille_gesture">ដកចលនាអក្សរស្ទាបចេញ</string>
+  <string name="command_no_handwriting_gestures">គ្មានចលនាក្ដារចុចសរសេរដោយដៃ</string>
+  <string name="command_add_handwriting_gesture">បន្ថែមចលនាក្ដារចុចសរសេរដោយដៃ</string>
+  <string name="command_remove_handwriting_gesture">ដកចលនាក្ដារចុចសរសេរដោយដៃចេញ</string>
+  <string name="braille_gesture_record_prompt">ធ្វើចលនាអក្សរស្ទាប</string>
+  <string name="braille_mode_typing">វាយអក្សរ</string>
+  <string name="handwriting_action_command">ពាក្យបញ្ជា SandFly</string>
+  <string name="shortcut_braille_notes">បើកកំណត់ចំណាំអក្សរស្ទាប</string>
+  <string name="title_pref_braille_notes">កំណត់ចំណាំអក្សរស្ទាប</string>
+  <string name="shortcut_character_count_of_focused_item">ចំនួនតួអក្សរនៃធាតុដែលបានផ្ដោត</string>
+  <plurals name="character_count_selected"><item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> បានជ្រើសរើស</item></plurals>
+  <string name="value_typing_long_press_off">បិទ</string>
+  <string name="title_pref_mirror_gestures_rtl">ឆ្លុះចលនាក្នុងភាសាពីស្ដាំទៅឆ្វេង</string>
+  <string name="title_pref_volume_keys_text_navigation">គ្រាប់ចុចកម្រិតសំឡេងផ្លាស់ទីក្នុងអត្ថបទ</string>
+  <string name="summary_pref_volume_keys_text_navigation">ខណៈពេលការគ្រប់គ្រងការអានគឺ តួអក្សរ, ពាក្យ, ជួរ, ប្រយោគ ឬ កថាខណ្ឌ ការដំឡើងកម្រិតសំឡេងផ្លាស់ទីទៅមួយមុន ហើយការបន្ថយកម្រិតសំឡេងផ្លាស់ទីទៅមួយបន្ទាប់</string>
+  <string name="title_pref_volume_change_speech_locked">និយាយការប្ដូរកម្រិតសំឡេង ខណៈពេលអេក្រង់ត្រូវបានចាក់សោ</string>
+  <string name="title_pref_keyboard_typing_sounds">សំឡេងវាយអក្សរ</string>
+  <string name="title_pref_speak_password_keys">និយាយគ្រាប់ចុចពាក្យសម្ងាត់ដោយគ្មានកាស</string>
+  <string name="shortcut_typing_method_menu">ម៉ឺនុយវិធីសាស្ត្រវាយអក្សរ</string>
+  <string name="gigaam_custom_model_choose">ជ្រើសរើសឯកសារម៉ូដែល GigaAM v3 ឬ v4 ជាទម្រង់ GGUF</string>
+  <string name="gigaam_custom_model_not_gigaam">មិនមែនជាឯកសារម៉ូដែល GigaAM v3 ឬ v4 ជាទម្រង់ GGUF</string>
+  <string name="shortcut_nvda_remote_gesture_keys">បើក ឬបិទគ្រាប់ចុចចលនា NVDA Remote</string>
+  <string name="nvda_remote_gesture_keys_on">បើកគ្រាប់ចុចចលនា</string>
+  <string name="nvda_remote_gesture_keys_off">បិទគ្រាប់ចុចចលនា</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">កំណត់ចលនាមួយទៅ បើក ឬបិទគ្រាប់ចុចចលនា NVDA Remote ជាមុនសិន</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">ប្រើគ្រាប់ចុចចលនា</string>
+  <string name="title_pref_nvda_remote_gesture_keys">គ្រាប់ចុចចលនា</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">កំណត់គ្រាប់ចុចចលនាឡើងវិញ</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">កំណត់គ្រាប់ចុចចលនាឡើងវិញទៅគ្រាប់ចុចលំនាំដើមឬ?</string>
+  <string name="nvda_remote_gesture_key_modifiers">គ្រាប់ចុចកែប្រែ</string>
+  <string name="nvda_remote_key_applications">Applications</string>
+  <string name="title_pref_nvda_remote_profiles">កម្រងព័ត៌មានការតភ្ជាប់</string>
+  <string name="title_pref_add_nvda_remote_profile">បន្ថែមកម្រងព័ត៌មានការតភ្ជាប់</string>
+  <string name="nvda_remote_profile_new_name">កម្រងព័ត៌មានការតភ្ជាប់ <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">មានកម្រងព័ត៌មានការតភ្ជាប់ដែលមានឈ្មោះ <xliff:g id="name" example="ការិយាល័យ">%1$s</xliff:g> រួចហើយ</string>
+  <string name="shortcut_nvda_remote_connect_link">ភ្ជាប់ដោយតំណ NVDA Remote</string>
+  <string name="nvda_remote_no_link">គ្មានតំណ NVDA Remote នៅក្នុងធាតុដែលបានផ្ដោត ឬនៅលើឃ្លីបបតទេ</string>
+  <string name="nvda_remote_allow_control">អនុញ្ញាតឱ្យ <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> គ្រប់គ្រងទូរសព្ទនេះឬ?</string>
+  <string name="title_app_widgets">ធាតុក្រាហ្វិកកម្មវិធី</string>
+  <string name="app_widgets_add">បន្ថែមធាតុក្រាហ្វិក</string>
+  <string name="shortcut_read_app_widget">អានធាតុក្រាហ្វិក៖ <xliff:g id="name" example="អាកាសធាតុ៖ ការព្យាករ">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">ធាតុក្រាហ្វិកមិនអាចប្រើបាន</string>
+  <string name="app_widget_no_text">គ្មានអត្ថបទក្នុងធាតុក្រាហ្វិក</string>
+  <string name="app_widget_show_text">បង្ហាញអត្ថបទ</string>
+  <string name="app_widget_configure">ការកំណត់ធាតុក្រាហ្វិក</string>
+  <string name="app_widget_rename">ប្តូរឈ្មោះ</string>
+  <string name="app_widget_remove">ដកចេញ</string>
+  <string name="app_widget_remove_title">ដក <xliff:g id="name" example="អាកាសធាតុ៖ ការព្យាករ">%1$s</xliff:g> ចេញឬ?</string>
+  <string name="app_widget_not_added">មិនបានបន្ថែមធាតុក្រាហ្វិក</string>
+  <string name="app_widgets_full">បានដល់ចំនួនកំណត់នៃធាតុក្រាហ្វិក</string>
+  <string name="app_widgets_none_installed">គ្មានកម្មវិធីដែលមានធាតុក្រាហ្វិក</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="អាកាសធាតុ">%1$s</xliff:g>៖ <xliff:g id="value" example="ការព្យាករ">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">ធាតុក្រាហ្វិកក្នុងការអានស្ថានភាព</string>
 </resources>

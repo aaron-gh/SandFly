@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> સંકેત</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> સંકેતો</item>
     </plurals>
+    <string name="item_file_not_utf8">આ ફાઇલ UTF-8 ટેક્સ્ટ નથી અને આયાત કરી નથી</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one">ફાઇલની <xliff:g id="count" example="1">%d</xliff:g> શબ્દકોશ એન્ટ્રી એવી ટેક્સ્ટ માટે છે જેની બીજા બદલાવ સાથેની એન્ટ્રી પહેલેથી છે.</item>
+        <item quantity="other">ફાઇલની <xliff:g id="count" example="3">%d</xliff:g> શબ્દકોશ એન્ટ્રી એવી ટેક્સ્ટ માટે છે જેની બીજા બદલાવ સાથેની એન્ટ્રી પહેલેથી છે.</item>
+    </plurals>
+    <string name="item_file_replace_entries">બદલો</string>
+    <string name="item_file_keep_entries">હાલની રાખો</string>
 </resources>

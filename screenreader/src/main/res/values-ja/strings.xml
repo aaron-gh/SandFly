@@ -1368,7 +1368,7 @@
     <string name="battery_optimization_notification_title">バッテリーの最適化によって SandFly が停止することがあります</string>
     <string name="battery_optimization_notification_text">このスマートフォンでは、画面がオフになった後にバッテリー セーバーが SandFly を停止することがあり、再起動するまで読み上げが行われません。タップして [電池の最適化] を開き、[すべてのアプリ] を選択して SandFly を探し、[最適化しない] を選択してください。</string>
     <string name="title_pref_mute_speech_while_recording">録音中は読み上げない</string>
-    <string name="summary_pref_mute_speech_while_recording">ヘッドフォンが接続されていない状態でアプリが録音している間、SandFly はジェスチャー、キー、入力に応じて話すだけで、通知などの場合は沈黙を保つため、録音されません。</string>
+    <string name="summary_pref_mute_speech_while_recording">ヘッドフォンを接続していない状態でアプリが録音している間、SandFly はジェスチャー、キー、入力に応じた読み上げと音のみを再生し、通知などは読み上げないため、録音されません。</string>
     <string name="title_pref_switch_languages">言語を自動的に切り替える</string>
     <string name="title_pref_switch_dialects">自動的に方言を切り替える</string>
     <string name="category_collapsed">折りたたみ済み</string>
@@ -4389,4 +4389,118 @@
         <item>左手: Q W E A S D</item>
         <item>右手: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">フォーカス中の項目のスクリーンショットを保存</string>
+  <string name="screenshot_saved">スクリーンショットを保存しました</string>
+  <string name="screenshot_secure_window">このアプリではスクリーンショットを撮影できません</string>
+  <string name="speech_equalizer_imported">音声エフェクトをインポートしました</string>
+  <string name="speech_equalizer_file_not_read">このファイルは SandFly の音声エフェクト ファイルではないか、読み込めませんでした</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">アラビア語の発音記号と文字の形を無視</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ、إ、آ、ٱ は ا に一致、ى は ي に一致</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="other"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g> のエントリ <xliff:g id="count" example="12">%1$d</xliff:g> 件をすべて削除しますか？</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="アプリ">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">充電の開始と停止を読み上げる</string>
+  <string name="title_pref_announce_drag_and_drop">ドラッグ＆ドロップを読み上げる</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">ダイアログとポップアップの音で [ウィンドウの切り替え] を置き換える</string>
+  <string name="title_pref_dialpad_digits_only">ダイヤルパッドのキーは数字のみ読み上げる</string>
+  <string name="value_sound_or_speech_sound_and_speech">サウンドを再生して読み上げる</string>
+  <string name="title_pref_audio_ducking_level">他の音量を下げる度合い</string>
+  <string name="value_audio_ducking_level_media_volume">メディアの音量 <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">SandFly のオフ中または一時停止中は明るさを上げる</string>
+  <string name="title_pref_typing_methods_listed">切り替える入力方法</string>
+  <string name="typing_methods_listed_none">切り替える入力方法がありません</string>
+  <string name="typing_methods_listed_one">切り替える入力方法が 1 つしかありません</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="指でキーを長押しして選択してから指を離す">%1$s</xliff:g>、使用中</string>
+  <string name="app_shortcuts_none">ショートカットなし</string>
+  <string name="shizuku_service_not_started">Shizuku で SandFly のサービスを開始できませんでした</string>
+  <string name="shortcut_braille_command_line">点字でコマンドを入力</string>
+  <string name="shortcut_keyboard_command_line">キーボードでコマンドを入力</string>
+  <string name="typed_command_prompt">コマンドを入力</string>
+  <string name="typed_command_closed">コマンド入力を閉じました</string>
+  <string name="typed_command_no_history">入力したコマンドはありません</string>
+  <string name="shortcut_title_keyboard_keys">キーボードのキー</string>
+  <string name="shortcut_press_key_tab">Tab を押す</string>
+  <string name="shortcut_press_key_shift_tab">Shift+Tab を押す</string>
+  <string name="shortcut_press_key_escape">Esc を押す</string>
+  <string name="shortcut_press_key_enter">Enter を押す</string>
+  <string name="shortcut_press_key_up">上矢印キーを押す</string>
+  <string name="shortcut_press_key_down">下矢印キーを押す</string>
+  <string name="shortcut_press_key_left">左矢印キーを押す</string>
+  <string name="shortcut_press_key_right">右矢印キーを押す</string>
+  <string name="shortcut_press_key_home">Home を押す</string>
+  <string name="shortcut_press_key_end">End を押す</string>
+  <string name="shortcut_press_key_page_up">Page Up を押す</string>
+  <string name="shortcut_press_key_page_down">Page Down を押す</string>
+  <string name="shortcut_press_key_function">F%1$d を押す</string>
+  <string name="shortcut_press_key_forward_delete">Delete（前方削除）を押す</string>
+  <string name="shortcut_key_modifier_control">次のキーに Ctrl</string>
+  <string name="shortcut_key_modifier_alt">次のキーに Alt</string>
+  <string name="shortcut_key_modifier_shift">次のキーに Shift</string>
+  <string name="key_modifier_control">Ctrl</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Ctrl">%1$s</xliff:g> オフ</string>
+  <string name="keyboard_keys_need_shizuku">テキスト フィールド以外でキーボードのキーを使うには Shizuku が必要です</string>
+  <string name="shortcut_toggle_braille_speech">点字ディスプレイへの読み上げ内容の表示をオンまたはオフにする</string>
+  <string name="braille_display_shows_speech">点字ディスプレイに読み上げ内容を表示</string>
+  <string name="braille_display_shows_focus">点字ディスプレイにフォーカス中の項目を表示</string>
+  <string name="command_braille_gestures">点字ジェスチャー</string>
+  <string name="command_no_braille_gestures">点字ジェスチャーなし</string>
+  <string name="command_add_braille_gesture">点字ジェスチャーを追加</string>
+  <string name="command_remove_braille_gesture">点字ジェスチャーを削除</string>
+  <string name="command_no_handwriting_gestures">手書きキーボードのジェスチャーなし</string>
+  <string name="command_add_handwriting_gesture">手書きキーボードのジェスチャーを追加</string>
+  <string name="command_remove_handwriting_gesture">手書きキーボードのジェスチャーを削除</string>
+  <string name="braille_gesture_record_prompt">点字ジェスチャーを行ってください</string>
+  <string name="braille_mode_typing">入力</string>
+  <string name="handwriting_action_command">SandFly のコマンド</string>
+  <string name="shortcut_braille_notes">点字メモを開く</string>
+  <string name="title_pref_braille_notes">点字メモ</string>
+  <string name="shortcut_character_count_of_focused_item">フォーカス中の項目の文字数</string>
+  <plurals name="character_count_selected">
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> 文字選択</item>
+    </plurals>
+  <string name="value_typing_long_press_off">オフ</string>
+  <string name="title_pref_mirror_gestures_rtl">右から左に書く言語ではジェスチャーを左右反転</string>
+  <string name="title_pref_volume_keys_text_navigation">音量ボタンでテキスト内を移動</string>
+  <string name="summary_pref_volume_keys_text_navigation">読み上げコントロールが [文字]、[単語]、[行]、[文]、[段落] のとき、音量を上げるボタンで前へ、音量を下げるボタンで次へ移動します</string>
+  <string name="title_pref_volume_change_speech_locked">画面のロック中も音量の変更を読み上げる</string>
+  <string name="title_pref_keyboard_typing_sounds">入力音</string>
+  <string name="title_pref_speak_password_keys">ヘッドフォンなしでパスワードのキーを読み上げる</string>
+  <string name="shortcut_typing_method_menu">入力方法メニュー</string>
+  <string name="gigaam_custom_model_choose">GGUF 形式の GigaAM v3 または v4 モデル ファイルを選択</string>
+  <string name="gigaam_custom_model_not_gigaam">GGUF 形式の GigaAM v3 または v4 モデル ファイルではありません</string>
+  <string name="shortcut_nvda_remote_gesture_keys">NVDA Remote のジェスチャー キーのオン / オフを切り替える</string>
+  <string name="nvda_remote_gesture_keys_on">ジェスチャー キー オン</string>
+  <string name="nvda_remote_gesture_keys_off">ジェスチャー キー オフ</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">先に [NVDA Remote のジェスチャー キーのオン / オフを切り替える] にジェスチャーを割り当ててください</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">ジェスチャー キーを使用</string>
+  <string name="title_pref_nvda_remote_gesture_keys">ジェスチャー キー</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">ジェスチャー キーをリセット</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">ジェスチャー キーをデフォルトのキーにリセットしますか？</string>
+  <string name="nvda_remote_gesture_key_modifiers">修飾キー</string>
+  <string name="nvda_remote_key_applications">アプリケーション</string>
+  <string name="title_pref_nvda_remote_profiles">接続プロファイル</string>
+  <string name="title_pref_add_nvda_remote_profile">接続プロファイルを追加</string>
+  <string name="nvda_remote_profile_new_name">接続プロファイル <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">接続プロファイル「<xliff:g id="name" example="オフィス">%1$s</xliff:g>」は既に存在します</string>
+  <string name="shortcut_nvda_remote_connect_link">NVDA Remote リンクで接続</string>
+  <string name="nvda_remote_no_link">フォーカス中の項目またはクリップボードに NVDA Remote リンクがありません</string>
+  <string name="nvda_remote_allow_control"><xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> にこのスマートフォンの操作を許可しますか？</string>
+  <string name="title_app_widgets">アプリ ウィジェット</string>
+  <string name="app_widgets_add">ウィジェットを追加</string>
+  <string name="shortcut_read_app_widget">ウィジェットを読み上げ: <xliff:g id="name" example="天気: 予報">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">ウィジェットを使用できません</string>
+  <string name="app_widget_no_text">ウィジェットにテキストがありません</string>
+  <string name="app_widget_show_text">テキストを表示</string>
+  <string name="app_widget_configure">ウィジェットの設定</string>
+  <string name="app_widget_rename">名前を変更</string>
+  <string name="app_widget_remove">削除</string>
+  <string name="app_widget_remove_title"><xliff:g id="name" example="天気: 予報">%1$s</xliff:g> を削除しますか？</string>
+  <string name="app_widget_not_added">ウィジェットは追加されませんでした</string>
+  <string name="app_widgets_full">ウィジェットの上限に達しました</string>
+  <string name="app_widgets_none_installed">ウィジェットのあるアプリがありません</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="天気">%1$s</xliff:g>: <xliff:g id="value" example="予報">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">ステータスの読み上げのウィジェット</string>
 </resources>

@@ -10,4 +10,5 @@
   <string name="value_stream_notification">Ծանուցում</string>
   <string name="value_stream_dtmf">Հավաքելու ընթացքում հպման ձայնը</string>
   <string name="value_stream_accessibility">Հատուկ գործառույթներ</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> տոկոս, <xliff:g id="stream_name" example="Երաժշտություն">%1$s</xliff:g>-ի ձայնի ուժգնություն</string>
 </resources>

@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">ដោះសោ</string>
     <string name="individual_vibration_braille_space_or_cursor">ក្ដារចុចអក្សរស្ទាប៖ ដកឃ្លា ឬផ្លាស់ទីទស្សន៍ទ្រនិច</string>
     <string name="individual_vibration_braille_delete">ក្ដារចុចអក្សរស្ទាប៖ លុបតួអក្សរ</string>
+  <string name="individual_sound_password_field">វាលពាក្យសម្ងាត់</string>
+  <string name="individual_sound_required_field">វាលដែលត្រូវបំពេញ</string>
+  <string name="individual_sound_progress_changed">ដំណើរការបានផ្លាស់ប្ដូរ</string>
+  <string name="individual_sound_drag_started">បានចាប់ផ្ដើមអូស</string>
+  <string name="individual_sound_drag_dropped">បានទម្លាក់ធាតុដែលបានអូស</string>
+  <string name="individual_sound_drag_cancelled">បានបោះបង់ការអូស</string>
+  <string name="individual_sound_notification_removed">បានច្រានចោលការជូនដំណឹង</string>
+  <string name="individual_sound_notifications_cleared">បានសម្អាតការជូនដំណឹងទាំងអស់</string>
+  <string name="individual_sound_charging_started">បានចាប់ផ្ដើមសាកថ្ម</string>
+  <string name="individual_sound_charging_stopped">បានឈប់សាកថ្ម</string>
+  <string name="individual_sound_battery_low">ថ្មខ្សោយ</string>
+  <string name="individual_sound_quick_tasks_ended">កិច្ចការរហ័សបានបញ្ចប់</string>
 </resources>

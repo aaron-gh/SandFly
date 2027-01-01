@@ -277,4 +277,15 @@
     <string name="title_pref_ignored_edge_right">Rechterrand</string>
     <string name="value_ignored_edge_off">Uit</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
+  <string name="title_pref_braille_expand_abbreviations">Afkortingen uitschrijven</string>
+  <string name="title_pref_braille_abbreviations">Afkortingen</string>
+  <string name="title_pref_dot_hold_delay">Vertraging voor punten vasthouden</string>
+  <string name="value_dot_hold_delay_system">Systeemstandaard (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe">Swipe naar <xliff:g id="direction" example="rechts">%1$s</xliff:g> vanaf <xliff:g id="dot" example="punt 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">SandFly-commando\'s</string>
+  <string name="braille_gesture_add_command">Commando toevoegen</string>
+  <string name="braille_gesture_change_command">Commando wijzigen</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">Swipe vanaf een punt</string>
+  <string name="custom_gesture_conflict_replace">Dit gebaar wordt gebruikt voor \"<xliff:g id="action" example="Spatie toevoegen">%1$s</xliff:g>\". Vervangen?</string>
 </resources>

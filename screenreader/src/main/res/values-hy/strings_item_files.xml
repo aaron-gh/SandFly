@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ժեստ</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> ժեստ</item>
     </plurals>
+    <string name="item_file_not_utf8">Այս ֆայլը UTF-8 տեքստ չէ և չներմուծվեց</string>
+    <plurals name="item_file_dictionary_conflicts">
+    <item quantity="one">Ֆայլի բառարանի <xliff:g id="count" example="1">%d</xliff:g> գրառումը վերաբերում է այն տեքստին, որն արդեն ունի այլ փոխարինմամբ գրառում։</item>
+    <item quantity="other">Ֆայլի բառարանի <xliff:g id="count" example="3">%d</xliff:g> գրառումները վերաբերում են այն տեքստերին, որոնք արդեն ունեն այլ փոխարինմամբ գրառում։</item>
+</plurals>
+    <string name="item_file_replace_entries">Փոխարինել</string>
+    <string name="item_file_keep_entries">Պահել առկաները</string>
 </resources>

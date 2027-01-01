@@ -1371,7 +1371,7 @@
     <string name="battery_optimization_notification_title">배터리 최적화로 SandFly가 중지될 수 있음</string>
     <string name="battery_optimization_notification_text">이 휴대전화에서는 화면이 꺼진 후 배터리 절약 모드가 SandFly를 중지할 수 있으며, 그러면 다시 시작할 때까지 음성이 나오지 않습니다. 탭하여 배터리 최적화를 열고 모든 앱을 선택한 다음 SandFly를 찾아 최적화하지 않음을 선택하세요.</string>
     <string name="title_pref_mute_speech_while_recording">녹음하는 동안 조용히</string>
-    <string name="summary_pref_mute_speech_while_recording">헤드폰이 연결되지 않은 상태에서 앱이 녹음하는 동안 SandFly는 동작, 키 및 입력에만 응답하고 알림 등의 내용은 녹음되지 않도록 조용히 유지됩니다.</string>
+    <string name="summary_pref_mute_speech_while_recording">헤드폰이 연결되지 않은 상태에서 앱이 녹음하는 동안 SandFly는 동작, 키, 입력에 대한 응답으로만 말하고 소리를 재생하며, 알림 등은 녹음되지 않도록 읽지 않습니다.</string>
     <string name="title_pref_switch_languages">자동으로 언어 전환</string>
     <string name="title_pref_switch_dialects">자동으로 방언 전환</string>
     <string name="category_collapsed">접힌 섹션</string>
@@ -4391,4 +4391,118 @@
         <item>왼손: Q W E A S D</item>
         <item>오른손: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">포커스된 항목의 스크린샷 저장</string>
+  <string name="screenshot_saved">스크린샷 저장됨</string>
+  <string name="screenshot_secure_window">이 앱은 스크린샷을 차단합니다</string>
+  <string name="speech_equalizer_imported">음성 효과 가져옴</string>
+  <string name="speech_equalizer_file_not_read">이 파일은 SandFly 음성 효과 파일이 아니거나 읽을 수 없습니다</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">아랍어 발음 구별 기호 및 문자 형태 무시</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ 및 ٱ는 ا와 일치, ى는 ي와 일치</string>
+  <plurals name="speech_dictionary_delete_entries">
+    <item quantity="other"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g>의 항목 <xliff:g id="count" example="12">%1$d</xliff:g>개를 모두 삭제하시겠습니까?</item>
+</plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="앱">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">충전 시작 또는 중지 알리기</string>
+  <string name="title_pref_announce_drag_and_drop">드래그 앤 드롭 알리기</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">대화상자 및 팝업 소리가 창 변경 소리를 대체</string>
+  <string name="title_pref_dialpad_digits_only">다이얼패드 키의 숫자만 읽기</string>
+  <string name="value_sound_or_speech_sound_and_speech">소리 재생 및 말하기</string>
+  <string name="title_pref_audio_ducking_level">오디오 볼륨 낮추기 수준</string>
+  <string name="value_audio_ducking_level_media_volume">미디어 볼륨 <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">SandFly가 꺼져 있거나 일시중지된 동안 밝기 높이기</string>
+  <string name="title_pref_typing_methods_listed">전환할 타이핑 방법</string>
+  <string name="typing_methods_listed_none">전환할 타이핑 방법 없음</string>
+  <string name="typing_methods_listed_one">전환할 타이핑 방법이 하나뿐임</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>, 사용 중</string>
+  <string name="app_shortcuts_none">바로가기 없음</string>
+  <string name="shizuku_service_not_started">Shizuku가 SandFly 서비스를 시작하지 못함</string>
+  <string name="shortcut_braille_command_line">점자로 명령어 입력</string>
+  <string name="shortcut_keyboard_command_line">키보드로 명령어 입력</string>
+  <string name="typed_command_prompt">명령어 입력</string>
+  <string name="typed_command_closed">명령어 입력 닫힘</string>
+  <string name="typed_command_no_history">입력한 명령어 없음</string>
+  <string name="shortcut_title_keyboard_keys">키보드 키</string>
+  <string name="shortcut_press_key_tab">Tab 누르기</string>
+  <string name="shortcut_press_key_shift_tab">Shift+Tab 누르기</string>
+  <string name="shortcut_press_key_escape">Esc 누르기</string>
+  <string name="shortcut_press_key_enter">Enter 누르기</string>
+  <string name="shortcut_press_key_up">위쪽 화살표 누르기</string>
+  <string name="shortcut_press_key_down">아래쪽 화살표 누르기</string>
+  <string name="shortcut_press_key_left">왼쪽 화살표 누르기</string>
+  <string name="shortcut_press_key_right">오른쪽 화살표 누르기</string>
+  <string name="shortcut_press_key_home">Home 누르기</string>
+  <string name="shortcut_press_key_end">End 누르기</string>
+  <string name="shortcut_press_key_page_up">Page Up 누르기</string>
+  <string name="shortcut_press_key_page_down">Page Down 누르기</string>
+  <string name="shortcut_press_key_function">F%1$d 누르기</string>
+  <string name="shortcut_press_key_forward_delete">Forward Delete 누르기</string>
+  <string name="shortcut_key_modifier_control">다음 키에 Control</string>
+  <string name="shortcut_key_modifier_alt">다음 키에 Alt</string>
+  <string name="shortcut_key_modifier_shift">다음 키에 Shift</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> 꺼짐</string>
+  <string name="keyboard_keys_need_shizuku">텍스트 필드 밖에서 키보드 키를 사용하려면 Shizuku가 필요합니다</string>
+  <string name="shortcut_toggle_braille_speech">점자 디스플레이에 음성 표시 켜기 또는 끄기</string>
+  <string name="braille_display_shows_speech">점자 디스플레이에 음성 표시</string>
+  <string name="braille_display_shows_focus">점자 디스플레이에 포커스된 항목 표시</string>
+  <string name="command_braille_gestures">점자 동작</string>
+  <string name="command_no_braille_gestures">점자 동작 없음</string>
+  <string name="command_add_braille_gesture">점자 동작 추가</string>
+  <string name="command_remove_braille_gesture">점자 동작 삭제</string>
+  <string name="command_no_handwriting_gestures">필기 키보드 동작 없음</string>
+  <string name="command_add_handwriting_gesture">필기 키보드 동작 추가</string>
+  <string name="command_remove_handwriting_gesture">필기 키보드 동작 삭제</string>
+  <string name="braille_gesture_record_prompt">점자 동작을 수행하세요</string>
+  <string name="braille_mode_typing">입력</string>
+  <string name="handwriting_action_command">SandFly 명령어</string>
+  <string name="shortcut_braille_notes">점자 메모 열기</string>
+  <string name="title_pref_braille_notes">점자 메모</string>
+  <string name="shortcut_character_count_of_focused_item">포커스된 항목의 글자 수</string>
+  <plurals name="character_count_selected">
+    <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g>자 선택됨</item>
+</plurals>
+  <string name="value_typing_long_press_off">사용 안함</string>
+  <string name="title_pref_mirror_gestures_rtl">오른쪽에서 왼쪽으로 쓰는 언어에서 동작 좌우 반전</string>
+  <string name="title_pref_volume_keys_text_navigation">볼륨 키로 텍스트 이동</string>
+  <string name="summary_pref_volume_keys_text_navigation">읽기 제어 설정이 문자, 단어, 행, 문장 또는 단락일 때 볼륨 크게 키는 이전으로, 볼륨 작게 키는 다음으로 이동합니다</string>
+  <string name="title_pref_volume_change_speech_locked">화면이 잠겨 있을 때 볼륨 변경 읽기</string>
+  <string name="title_pref_keyboard_typing_sounds">타이핑 소리</string>
+  <string name="title_pref_speak_password_keys">헤드폰 없이 비밀번호 키 읽기</string>
+  <string name="shortcut_typing_method_menu">타이핑 방법 메뉴</string>
+  <string name="gigaam_custom_model_choose">GGUF 형식의 GigaAM v3 또는 v4 모델 파일 선택</string>
+  <string name="gigaam_custom_model_not_gigaam">GGUF 형식의 GigaAM v3 또는 v4 모델 파일이 아닙니다</string>
+  <string name="shortcut_nvda_remote_gesture_keys">NVDA Remote 동작 키 켜기 또는 끄기</string>
+  <string name="nvda_remote_gesture_keys_on">동작 키 켜짐</string>
+  <string name="nvda_remote_gesture_keys_off">동작 키 꺼짐</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">먼저 NVDA Remote 동작 키 켜기 또는 끄기에 동작을 지정하세요</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">동작 키 사용</string>
+  <string name="title_pref_nvda_remote_gesture_keys">동작 키</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">동작 키 재설정</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">동작 키를 기본 키로 재설정하시겠습니까?</string>
+  <string name="nvda_remote_gesture_key_modifiers">보조키</string>
+  <string name="nvda_remote_key_applications">Applications</string>
+  <string name="title_pref_nvda_remote_profiles">연결 프로필</string>
+  <string name="title_pref_add_nvda_remote_profile">연결 프로필 추가</string>
+  <string name="nvda_remote_profile_new_name">연결 프로필 <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken"><xliff:g id="name" example="사무실">%1$s</xliff:g> 이름의 연결 프로필이 이미 있습니다</string>
+  <string name="shortcut_nvda_remote_connect_link">NVDA Remote 링크로 연결</string>
+  <string name="nvda_remote_no_link">포커스된 항목이나 클립보드에 NVDA Remote 링크가 없습니다</string>
+  <string name="nvda_remote_allow_control"><xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g>에서 이 휴대전화를 제어하도록 허용하시겠습니까?</string>
+  <string name="title_app_widgets">앱 위젯</string>
+  <string name="app_widgets_add">위젯 추가</string>
+  <string name="shortcut_read_app_widget">위젯 읽기: <xliff:g id="name" example="날씨: 예보">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">위젯을 사용할 수 없음</string>
+  <string name="app_widget_no_text">위젯에 텍스트 없음</string>
+  <string name="app_widget_show_text">텍스트 표시</string>
+  <string name="app_widget_configure">위젯 설정</string>
+  <string name="app_widget_rename">이름 바꾸기</string>
+  <string name="app_widget_remove">제거</string>
+  <string name="app_widget_remove_title"><xliff:g id="name" example="날씨: 예보">%1$s</xliff:g>을(를) 제거하시겠습니까?</string>
+  <string name="app_widget_not_added">위젯이 추가되지 않음</string>
+  <string name="app_widgets_full">위젯 한도에 도달함</string>
+  <string name="app_widgets_none_installed">위젯이 있는 앱 없음</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="날씨">%1$s</xliff:g>: <xliff:g id="value" example="예보">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">상태 읽기의 위젯</string>
 </resources>

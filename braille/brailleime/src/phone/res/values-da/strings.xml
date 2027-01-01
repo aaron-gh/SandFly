@@ -277,4 +277,15 @@
     <string name="title_pref_ignored_edge_right">Højre kant</string>
     <string name="value_ignored_edge_off">Fra</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
+  <string name="title_pref_braille_expand_abbreviations">Udvid forkortelser</string>
+  <string name="title_pref_braille_abbreviations">Forkortelser</string>
+  <string name="title_pref_dot_hold_delay">Forsinkelse for hold af punkter</string>
+  <string name="value_dot_hold_delay_system">Systemstandard (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe">Stryg <xliff:g id="direction" example="til højre">%1$s</xliff:g> fra <xliff:g id="dot" example="punkt 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">SandFly-kommandoer</string>
+  <string name="braille_gesture_add_command">Tilføj kommando</string>
+  <string name="braille_gesture_change_command">Skift kommando</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">Stryg fra et punkt</string>
+  <string name="custom_gesture_conflict_replace">Denne bevægelse bruges til \"<xliff:g id="action" example="Tilføj mellemrum">%1$s</xliff:g>\". Erstat den?</string>
 </resources>

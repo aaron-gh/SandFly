@@ -10,4 +10,5 @@
   <string name="value_stream_notification">Билдирме</string>
   <string name="value_stream_dtmf">Тоналдык терүүгө тийип коюңуз</string>
   <string name="value_stream_accessibility">Атайын мүмкүнчүлүктөр</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> пайыз, <xliff:g id="stream_name" example="Музыка">%1$s</xliff:g> үнү</string>
 </resources>

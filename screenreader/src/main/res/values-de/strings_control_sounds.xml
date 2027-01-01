@@ -20,4 +20,5 @@
     <string name="individual_sound_control_list_item">Steuerelementton: Listeneintrag</string>
     <string name="individual_sound_control_tree_item">Steuerelementton: Baumelement</string>
     <string name="pref_control_sounds_3d_headphones_centred">Mit Kopfhörern, sonst mittig</string>
+    <string name="individual_sound_control_progress_bar">Steuerelementton: Fortschrittsanzeige</string>
 </resources>

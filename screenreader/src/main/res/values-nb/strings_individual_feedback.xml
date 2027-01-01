@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Opplåsing</string>
     <string name="individual_vibration_braille_space_or_cursor">Punktskrifttastatur: mellomrom eller flytting av markøren</string>
     <string name="individual_vibration_braille_delete">Punktskrifttastatur: sletting av et tegn</string>
+  <string name="individual_sound_password_field">Passordfelt</string>
+  <string name="individual_sound_required_field">Obligatorisk felt</string>
+  <string name="individual_sound_progress_changed">Fremdrift endret</string>
+  <string name="individual_sound_drag_started">Dra startet</string>
+  <string name="individual_sound_drag_dropped">Element sluppet</string>
+  <string name="individual_sound_drag_cancelled">Dra avbrutt</string>
+  <string name="individual_sound_notification_removed">Varsel avvist</string>
+  <string name="individual_sound_notifications_cleared">Alle varsler fjernet</string>
+  <string name="individual_sound_charging_started">Lading startet</string>
+  <string name="individual_sound_charging_stopped">Lading stoppet</string>
+  <string name="individual_sound_battery_low">Lavt batterinivå</string>
+  <string name="individual_sound_quick_tasks_ended">Hurtigoppgaver avsluttet</string>
 </resources>

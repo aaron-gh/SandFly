@@ -1371,7 +1371,7 @@
     <string name="battery_optimization_notification_title">ბატარეის ოპტიმიზაციამ შეიძლება SandFly შეაჩეროს</string>
     <string name="battery_optimization_notification_text">ამ ტელეფონზე ბატარეის დამზოგმა შეიძლება ეკრანის გამორთვის შემდეგ SandFly შეაჩეროს და ის ხელახლა გაშვებამდე აღარაფერს წაიკითხავს. შეეხეთ ბატარეის ოპტიმიზაციის გასახსნელად, აირჩიეთ „ყველა აპი“, იპოვეთ SandFly და აირჩიეთ „არ მოხდეს ოპტიმიზაცია“.</string>
     <string name="title_pref_mute_speech_while_recording">ჩუმად ჩაწერისას</string>
-    <string name="summary_pref_mute_speech_while_recording">სანამ აპი ჩაწერს ყურსასმენების გარეშე, SandFly საუბრობს მხოლოდ თქვენი ჟესტების, კლავიშებისა და აკრეფის პასუხად და ჩუმად რჩება ისეთი რაღაცეებისთვის, როგორიცაა შეტყობინებები, რათა არ ჩაიწეროს.</string>
+    <string name="summary_pref_mute_speech_while_recording">სანამ აპი ჩაწერს ყურსასმენების გარეშე, SandFly საუბრობს და ხმებს უკრავს მხოლოდ თქვენი ჟესტების, კლავიშებისა და აკრეფის პასუხად და არ წარმოთქვამს, მაგალითად, შეტყობინებებს, რათა ისინი არ ჩაიწეროს.</string>
     <string name="title_pref_switch_languages">ენის შეცვლა ავტომატურად</string>
     <string name="title_pref_switch_dialects">დიალექტის ავტომატურად შეცვლა</string>
     <string name="category_collapsed">ჩაკეცილი განყოფილება</string>
@@ -4411,4 +4411,120 @@
         <item>მარცხენა ხელი: Q W E A S D</item>
         <item>მარჯვენა ხელი: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">ფოკუსირებული ერთეულის ეკრანის ანაბეჭდის შენახვა</string>
+  <string name="screenshot_saved">ეკრანის ანაბეჭდი შენახულია</string>
+  <string name="screenshot_secure_window">ეს აპი ბლოკავს ეკრანის ანაბეჭდებს</string>
+  <string name="speech_equalizer_imported">ხმის ეფექტები იმპორტირებულია</string>
+  <string name="speech_equalizer_file_not_read">ეს ფაილი არ არის SandFly-ის ხმის ეფექტების ფაილი ან ვერ წაიკითხა</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">არაბული დიაკრიტიკული ნიშნებისა და ასოების ფორმების იგნორირება</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ და ٱ ემთხვევა ا-ს; ى ემთხვევა ي-ს</string>
+  <plurals name="speech_dictionary_delete_entries">
+    <item quantity="one">წაიშალოს <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>-ის <xliff:g id="count" example="1">%1$d</xliff:g> ჩანაწერი?</item>
+    <item quantity="other">წაიშალოს <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>-ის ყველა <xliff:g id="count" example="12">%1$d</xliff:g> ჩანაწერი?</item>
+</plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="აპი">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">დატენვის დაწყების ან შეწყვეტის გამოცხადება</string>
+  <string name="title_pref_announce_drag_and_drop">ჩავლებისა და ჩაგდების გამოცხადება</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">დიალოგისა და ამომხტარი ფანჯრის ხმები ცვლის ფანჯრის შეცვლის ხმას</string>
+  <string name="title_pref_dialpad_digits_only">აკრეფის პანელის კლავიშებზე მხოლოდ ციფრის წარმოთქმა</string>
+  <string name="value_sound_or_speech_sound_and_speech">ხმის დაკვრა და წარმოთქმა</string>
+  <string name="title_pref_audio_ducking_level">აუდიო დაკინგის დონე</string>
+  <string name="value_audio_ducking_level_media_volume">მედიის ხმა <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">სიკაშკაშის გაზრდა, როცა SandFly გამორთულია ან შეჩერებულია</string>
+  <string name="title_pref_typing_methods_listed">აკრეფის მეთოდები გადასართავად</string>
+  <string name="typing_methods_listed_none">გადასართავი აკრეფის მეთოდები არ არის</string>
+  <string name="typing_methods_listed_one">გადასართავად მხოლოდ ერთი აკრეფის მეთოდია</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>, გამოიყენება</string>
+  <string name="app_shortcuts_none">მალსახმობები არ არის</string>
+  <string name="shizuku_service_not_started">Shizuku-მ ვერ გაუშვა SandFly-ის სერვისი</string>
+  <string name="shortcut_braille_command_line">ბრძანების აკრეფა ბრაილით</string>
+  <string name="shortcut_keyboard_command_line">ბრძანების აკრეფა კლავიატურაზე</string>
+  <string name="typed_command_prompt">აკრიფეთ ბრძანება</string>
+  <string name="typed_command_closed">ბრძანების შეყვანა დაიხურა</string>
+  <string name="typed_command_no_history">აკრეფილი ბრძანებები არ არის</string>
+  <string name="shortcut_title_keyboard_keys">კლავიატურის კლავიშები</string>
+  <string name="shortcut_press_key_tab">Tab-ის დაჭერა</string>
+  <string name="shortcut_press_key_shift_tab">Shift+Tab-ის დაჭერა</string>
+  <string name="shortcut_press_key_escape">Escape-ის დაჭერა</string>
+  <string name="shortcut_press_key_enter">Enter-ის დაჭერა</string>
+  <string name="shortcut_press_key_up">ზემოთ ისრის დაჭერა</string>
+  <string name="shortcut_press_key_down">ქვემოთ ისრის დაჭერა</string>
+  <string name="shortcut_press_key_left">მარცხნივ ისრის დაჭერა</string>
+  <string name="shortcut_press_key_right">მარჯვნივ ისრის დაჭერა</string>
+  <string name="shortcut_press_key_home">Home-ის დაჭერა</string>
+  <string name="shortcut_press_key_end">End-ის დაჭერა</string>
+  <string name="shortcut_press_key_page_up">Page Up-ის დაჭერა</string>
+  <string name="shortcut_press_key_page_down">Page Down-ის დაჭერა</string>
+  <string name="shortcut_press_key_function">F%1$d-ის დაჭერა</string>
+  <string name="shortcut_press_key_forward_delete">Forward Delete-ის დაჭერა</string>
+  <string name="shortcut_key_modifier_control">Control შემდეგი კლავიშისთვის</string>
+  <string name="shortcut_key_modifier_alt">Alt შემდეგი კლავიშისთვის</string>
+  <string name="shortcut_key_modifier_shift">Shift შემდეგი კლავიშისთვის</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> გამორთულია</string>
+  <string name="keyboard_keys_need_shizuku">კლავიატურის კლავიშებს ტექსტის ველების გარეთ სჭირდება Shizuku</string>
+  <string name="shortcut_toggle_braille_speech">ბრაილის ეკრანზე მეტყველების ჩვენების ჩართვა ან გამორთვა</string>
+  <string name="braille_display_shows_speech">ბრაილის ეკრანი აჩვენებს მეტყველებას</string>
+  <string name="braille_display_shows_focus">ბრაილის ეკრანი აჩვენებს ფოკუსირებულ ერთეულს</string>
+  <string name="command_braille_gestures">ბრაილის ჟესტები</string>
+  <string name="command_no_braille_gestures">ბრაილის ჟესტები არ არის</string>
+  <string name="command_add_braille_gesture">ბრაილის ჟესტის დამატება</string>
+  <string name="command_remove_braille_gesture">ბრაილის ჟესტის წაშლა</string>
+  <string name="command_no_handwriting_gestures">ხელნაწერის კლავიატურის ჟესტები არ არის</string>
+  <string name="command_add_handwriting_gesture">ხელნაწერის კლავიატურის ჟესტის დამატება</string>
+  <string name="command_remove_handwriting_gesture">ხელნაწერის კლავიატურის ჟესტის წაშლა</string>
+  <string name="braille_gesture_record_prompt">შეასრულეთ ბრაილის ჟესტი</string>
+  <string name="braille_mode_typing">აკრეფა</string>
+  <string name="handwriting_action_command">SandFly-ის ბრძანება</string>
+  <string name="shortcut_braille_notes">ბრაილის ჩანაწერების გახსნა</string>
+  <string name="title_pref_braille_notes">ბრაილის ჩანაწერები</string>
+  <string name="shortcut_character_count_of_focused_item">ფოკუსირებული ერთეულის სიმბოლოების რაოდენობა</string>
+  <plurals name="character_count_selected">
+    <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> მონიშნულია</item>
+    <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> მონიშნულია</item>
+</plurals>
+  <string name="value_typing_long_press_off">გამორთულია</string>
+  <string name="title_pref_mirror_gestures_rtl">ჟესტების ასახვა მარჯვნიდან მარცხნივ დამწერლობის ენებში</string>
+  <string name="title_pref_volume_keys_text_navigation">ხმის კლავიშებით ტექსტში გადაადგილება</string>
+  <string name="summary_pref_volume_keys_text_navigation">როცა კითხვის მართვა არის სიმბოლოები, სიტყვები, სტრიქონები, წინადადებები ან აბზაცები, ხმის აწევის კლავიში გადადის წინაზე, ხოლო ხმის დაწევის კლავიში – შემდეგზე</string>
+  <string name="title_pref_volume_change_speech_locked">ხმის ცვლილებების წარმოთქმა, როცა ეკრანი ჩაკეტილია</string>
+  <string name="title_pref_keyboard_typing_sounds">აკრეფის ხმები</string>
+  <string name="title_pref_speak_password_keys">პაროლის კლავიშების წარმოთქმა ყურსასმენების გარეშე</string>
+  <string name="shortcut_typing_method_menu">აკრეფის მეთოდების მენიუ</string>
+  <string name="gigaam_custom_model_choose">აირჩიეთ GigaAM v3 ან v4 მოდელის ფაილი GGUF ფორმატში</string>
+  <string name="gigaam_custom_model_not_gigaam">ეს არ არის GigaAM v3 ან v4 მოდელის ფაილი GGUF ფორმატში</string>
+  <string name="shortcut_nvda_remote_gesture_keys">NVDA Remote-ის ჟესტების კლავიშების ჩართვა ან გამორთვა</string>
+  <string name="nvda_remote_gesture_keys_on">ჟესტების კლავიშები ჩართულია</string>
+  <string name="nvda_remote_gesture_keys_off">ჟესტების კლავიშები გამორთულია</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">ჯერ მიანიჭეთ ჟესტი ბრძანებას „NVDA Remote-ის ჟესტების კლავიშების ჩართვა ან გამორთვა“</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">ჟესტების კლავიშების გამოყენება</string>
+  <string name="title_pref_nvda_remote_gesture_keys">ჟესტების კლავიშები</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">ჟესტების კლავიშების გადაყენება</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">დაუბრუნდეს ჟესტებს ნაგულისხმევი კლავიშები?</string>
+  <string name="nvda_remote_gesture_key_modifiers">მოდიფიკატორი კლავიშები</string>
+  <string name="nvda_remote_key_applications">Applications</string>
+  <string name="title_pref_nvda_remote_profiles">კავშირის პროფილები</string>
+  <string name="title_pref_add_nvda_remote_profile">კავშირის პროფილის დამატება</string>
+  <string name="nvda_remote_profile_new_name">კავშირის პროფილი <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">კავშირის პროფილი სახელით <xliff:g id="name" example="ოფისი">%1$s</xliff:g> უკვე არსებობს</string>
+  <string name="shortcut_nvda_remote_connect_link">დაკავშირება NVDA Remote-ის ბმულით</string>
+  <string name="nvda_remote_no_link">ფოკუსირებულ ერთეულში ან ბუფერში NVDA Remote-ის ბმული არ არის</string>
+  <string name="nvda_remote_allow_control">მიეცეს <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g>-ს ამ ტელეფონის მართვის უფლება?</string>
+  <string name="title_app_widgets">აპების ვიჯეტები</string>
+  <string name="app_widgets_add">ვიჯეტის დამატება</string>
+  <string name="shortcut_read_app_widget">ვიჯეტის წაკითხვა: <xliff:g id="name" example="ამინდი: პროგნოზი">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">ვიჯეტი მიუწვდომელია</string>
+  <string name="app_widget_no_text">ვიჯეტში ტექსტი არ არის</string>
+  <string name="app_widget_show_text">ტექსტის ჩვენება</string>
+  <string name="app_widget_configure">ვიჯეტის პარამეტრები</string>
+  <string name="app_widget_rename">სახელის გადარქმევა</string>
+  <string name="app_widget_remove">წაშლა</string>
+  <string name="app_widget_remove_title">წაიშალოს <xliff:g id="name" example="ამინდი: პროგნოზი">%1$s</xliff:g>?</string>
+  <string name="app_widget_not_added">ვიჯეტი არ დაემატა</string>
+  <string name="app_widgets_full">ვიჯეტების ლიმიტი ამოიწურა</string>
+  <string name="app_widgets_none_installed">ვიჯეტების მქონე აპები არ არის</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="ამინდი">%1$s</xliff:g>: <xliff:g id="value" example="პროგნოზი">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">ვიჯეტები სტატუსის წაკითხვაში</string>
 </resources>

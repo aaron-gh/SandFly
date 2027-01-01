@@ -279,4 +279,15 @@
     <string name="title_pref_ignored_edge_right">Dešinysis kraštas</string>
     <string name="value_ignored_edge_off">Išjungta</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
+  <string name="title_pref_braille_expand_abbreviations">Išplėsti santrumpas</string>
+  <string name="title_pref_braille_abbreviations">Santrumpos</string>
+  <string name="title_pref_dot_hold_delay">Taško laikymo delsa</string>
+  <string name="value_dot_hold_delay_system">Sistemos numatytoji (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe">Perbraukti <xliff:g id="direction" example="dešinėn">%1$s</xliff:g> nuo <xliff:g id="dot" example="4 taško">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">SandFly komandos</string>
+  <string name="braille_gesture_add_command">Pridėti komandą</string>
+  <string name="braille_gesture_change_command">Keisti komandą</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">Perbraukimas nuo taško</string>
+  <string name="custom_gesture_conflict_replace">Šis gestas naudojamas veiksmui „<xliff:g id="action" example="Pridėti tarpą">%1$s</xliff:g>“. Pakeisti?</string>
 </resources>

@@ -67,4 +67,23 @@
     <string name="ai_provider_siliconflow">SiliconFlow</string>
     <string name="ai_service_control_none">No hay ningún servicio de IA configurado</string>
     <string name="ai_service_control_one">Solo hay un servicio de IA configurado</string>
+    <string name="gemini_api_key_hint_numbered">Clave de API <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> clave configurada</item>
+        <item quantity="many"><xliff:g id="count" example="3">%1$d</xliff:g> claves configuradas</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> claves configuradas</item>
+    </plurals>
+    <string name="gemini_api_key_paste">Pegar claves</string>
+    <string name="gemini_api_key_paste_empty">El portapapeles está vacío</string>
+    <string name="gemini_api_key_paste_none_new">No hay claves nuevas en el portapapeles</string>
+    <plurals name="gemini_api_key_pasted">
+        <item quantity="one">Se pegó <xliff:g id="count" example="1">%1$d</xliff:g> clave</item>
+        <item quantity="many">Se pegaron <xliff:g id="count" example="3">%1$d</xliff:g> claves</item>
+        <item quantity="other">Se pegaron <xliff:g id="count" example="3">%1$d</xliff:g> claves</item>
+    </plurals>
+    <plurals name="gemini_api_key_pasted_skipped">
+        <item quantity="one">Se pegó <xliff:g id="count" example="1">%1$d</xliff:g> clave; se omitieron las demás</item>
+        <item quantity="many">Se pegaron <xliff:g id="count" example="50">%1$d</xliff:g> claves; se omitieron las demás</item>
+        <item quantity="other">Se pegaron <xliff:g id="count" example="50">%1$d</xliff:g> claves; se omitieron las demás</item>
+    </plurals>
 </resources>

@@ -20,4 +20,5 @@
     <string name="individual_sound_control_list_item">Vezérlőhang: listaelem</string>
     <string name="individual_sound_control_tree_item">Vezérlőhang: faelem</string>
     <string name="pref_control_sounds_3d_headphones_centred">Fejhallgatóval, egyébként középen</string>
+    <string name="individual_sound_control_progress_bar">Vezérlőhang: folyamatjelző</string>
 </resources>

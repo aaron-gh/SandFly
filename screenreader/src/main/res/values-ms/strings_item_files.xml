@@ -55,4 +55,8 @@
     <plurals name="item_file_count_gestures">
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> gerak isyarat</item>
     </plurals>
+    <string name="item_file_not_utf8">Fail ini bukan teks UTF-8 dan tidak diimport</string>
+    <plurals name="item_file_dictionary_conflicts"><item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> entri kamus dalam fail adalah untuk teks yang sudah mempunyai entri dengan penggantian lain.</item></plurals>
+    <string name="item_file_replace_entries">Gantikan</string>
+    <string name="item_file_keep_entries">Kekalkan yang sedia ada</string>
 </resources>

@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Qulfdan chiqarish</string>
     <string name="individual_vibration_braille_space_or_cursor">Brayl klaviaturasi: boʻsh joy yoki kursorni siljitish</string>
     <string name="individual_vibration_braille_delete">Brayl klaviaturasi: belgini oʻchirish</string>
+  <string name="individual_sound_password_field">Parol maydoni</string>
+  <string name="individual_sound_required_field">Majburiy maydon</string>
+  <string name="individual_sound_progress_changed">Jarayon oʻzgardi</string>
+  <string name="individual_sound_drag_started">Sudrash boshlandi</string>
+  <string name="individual_sound_drag_dropped">Sudralgan element tashlandi</string>
+  <string name="individual_sound_drag_cancelled">Sudrash bekor qilindi</string>
+  <string name="individual_sound_notification_removed">Bildirishnoma yopildi</string>
+  <string name="individual_sound_notifications_cleared">Barcha bildirishnomalar tozalandi</string>
+  <string name="individual_sound_charging_started">Quvvatlash boshlandi</string>
+  <string name="individual_sound_charging_stopped">Quvvatlash toʻxtadi</string>
+  <string name="individual_sound_battery_low">Batareya kam</string>
+  <string name="individual_sound_quick_tasks_ended">Tezkor vazifalar tugadi</string>
 </resources>

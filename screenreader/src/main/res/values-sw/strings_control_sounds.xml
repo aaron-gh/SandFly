@@ -20,4 +20,5 @@
     <string name="individual_sound_control_list_item">Sauti ya kidhibiti: kipengee cha orodha</string>
     <string name="individual_sound_control_tree_item">Sauti ya kidhibiti: kipengee cha mti</string>
     <string name="pref_control_sounds_3d_headphones_centred">Na vipokea sauti vya kichwani, vinginevyo katikati</string>
+    <string name="individual_sound_control_progress_bar">Sauti ya kidhibiti: upau wa kuonyesha hatua</string>
 </resources>

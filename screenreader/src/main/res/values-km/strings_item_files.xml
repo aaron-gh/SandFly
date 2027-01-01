@@ -55,4 +55,8 @@
     <plurals name="item_file_count_gestures">
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> ចលនា</item>
     </plurals>
+    <string name="item_file_not_utf8">ឯកសារនេះមិនមែនជាអត្ថបទ UTF-8 ទេ ហើយមិនត្រូវបាននាំចូលទេ</string>
+    <plurals name="item_file_dictionary_conflicts"><item quantity="other">ធាតុវចនានុក្រម <xliff:g id="count" example="3">%d</xliff:g> នៅក្នុងឯកសារ គឺសម្រាប់អត្ថបទដែលមានធាតុជាមួយការជំនួសផ្សេងរួចហើយ។</item></plurals>
+    <string name="item_file_replace_entries">ជំនួស</string>
+    <string name="item_file_keep_entries">រក្សាអ្វីដែលមានស្រាប់</string>
 </resources>

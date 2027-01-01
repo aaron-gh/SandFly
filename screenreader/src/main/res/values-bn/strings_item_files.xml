@@ -66,4 +66,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> টি জেসচার</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> টি জেসচার</item>
     </plurals>
+    <string name="item_file_not_utf8">এই ফাইলটি UTF-8 টেক্সট নয় এবং ইমপোর্ট করা হয়নি</string>
+    <plurals name="item_file_dictionary_conflicts"><item quantity="one">ফাইলের <xliff:g id="count" example="1">%d</xliff:g>টি অভিধান এন্ট্রি এমন টেক্সটের জন্য, যার অন্য রিপ্লেসমেন্ট সহ আগে থেকেই একটি এন্ট্রি আছে।</item><item quantity="other">ফাইলের <xliff:g id="count" example="3">%d</xliff:g>টি অভিধান এন্ট্রি এমন টেক্সটের জন্য, যেগুলির অন্য রিপ্লেসমেন্ট সহ আগে থেকেই একটি এন্ট্রি আছে।</item></plurals>
+    <string name="item_file_replace_entries">বদলে দিন</string>
+    <string name="item_file_keep_entries">আগেরগুলি রাখুন</string>
 </resources>

@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> keinu</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> keinu</item>
     </plurals>
+    <string name="item_file_not_utf8">Fitxategi hau ez da UTF-8 testua, eta ez da inportatu</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one">Fitxategiko <xliff:g id="count" example="1">%d</xliff:g> hiztegi-sarrera dagoeneko beste ordezkapen bat duen testu baterako da.</item>
+        <item quantity="other">Fitxategiko <xliff:g id="count" example="3">%d</xliff:g> hiztegi-sarrera dagoeneko beste ordezkapen bat duten testuetarako dira.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Ordeztu</string>
+    <string name="item_file_keep_entries">Mantendu daudenak</string>
 </resources>

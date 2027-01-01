@@ -202,4 +202,6 @@
     <string name="brightness_needs_permission">දීප්තිය වෙනස් කිරීමට පද්ධති සැකසුම් වෙනස් කිරීමට ඉඩ දෙන්න.</string>
     <string name="brightness_adaptive_on">දීප්තිය වෙනස් කිරීමට අනුවර්තන දීප්තිය අක්‍රිය කරන්න.</string>
     <string name="telegram_replying_to"><xliff:g id="name" example="Ronan">%1$s</xliff:g> වෙත පිළිතුර: <xliff:g id="text" example="What other features do you like?">%2$s</xliff:g></string>
+  <string name="template_accessibility_volume_change_increase">සියයට <xliff:g id="percent" example="60">%1$d</xliff:g>, ප්‍රවේශ්‍යතා හඬ පරිමාව වැඩි විය</string>
+  <string name="template_accessibility_volume_change_decrease">සියයට <xliff:g id="percent" example="60">%1$d</xliff:g>, ප්‍රවේශ්‍යතා හඬ පරිමාව අඩු විය</string>
 </resources>

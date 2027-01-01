@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> የእጅ ምልክት</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> የእጅ ምልክቶች</item>
     </plurals>
+    <string name="item_file_not_utf8">ይህ ፋይል የUTF-8 ጽሑፍ ስላልሆነ አልመጣም</string>
+    <plurals name="item_file_dictionary_conflicts">
+    <item quantity="one">በፋይሉ ውስጥ ያለ <xliff:g id="count" example="1">%d</xliff:g> የመዝገበ ቃላት ግቤት ሌላ ምትክ ያለው ግቤት አስቀድሞ ላለው ጽሑፍ ነው።</item>
+    <item quantity="other">በፋይሉ ውስጥ ያሉ <xliff:g id="count" example="3">%d</xliff:g> የመዝገበ ቃላት ግቤቶች ሌላ ምትክ ያላቸው ግቤቶች አስቀድመው ላሏቸው ጽሑፎች ናቸው።</item>
+</plurals>
+    <string name="item_file_replace_entries">ተካ</string>
+    <string name="item_file_keep_entries">ያሉትን አቆይ</string>
 </resources>

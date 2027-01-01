@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ജെസ്‌ച്ചർ</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> ജെസ്‌ച്ചറുകൾ</item>
     </plurals>
+    <string name="item_file_not_utf8">ഈ ഫയൽ UTF-8 ടെക്സ്റ്റല്ല, ഇറക്കുമതി ചെയ്തില്ല</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one">ഫയലിലെ <xliff:g id="count" example="1">%d</xliff:g> നിഘണ്ടു എൻട്രി, മറ്റൊരു പകരക്കാരനുള്ള എൻട്രി ഇതിനകം ഉള്ള ടെക്സ്റ്റിനുള്ളതാണ്.</item>
+        <item quantity="other">ഫയലിലെ <xliff:g id="count" example="3">%d</xliff:g> നിഘണ്ടു എൻട്രികൾ, മറ്റൊരു പകരക്കാരനുള്ള എൻട്രി ഇതിനകം ഉള്ള ടെക്സ്റ്റുകൾക്കുള്ളതാണ്.</item>
+    </plurals>
+    <string name="item_file_replace_entries">മാറ്റിസ്ഥാപിക്കുക</string>
+    <string name="item_file_keep_entries">നിലവിലുള്ളവ നിലനിർത്തുക</string>
 </resources>

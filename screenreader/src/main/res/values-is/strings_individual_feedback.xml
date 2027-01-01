@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Tekið úr lás</string>
     <string name="individual_vibration_braille_space_or_cursor">Blindraleturslyklaborð: bil eða bendill færður</string>
     <string name="individual_vibration_braille_delete">Blindraleturslyklaborð: staf eytt</string>
+  <string name="individual_sound_password_field">Aðgangsorðsreitur</string>
+  <string name="individual_sound_required_field">Skyldureitur</string>
+  <string name="individual_sound_progress_changed">Framvinda breyttist</string>
+  <string name="individual_sound_drag_started">Dráttur hafinn</string>
+  <string name="individual_sound_drag_dropped">Dregnu atriði sleppt</string>
+  <string name="individual_sound_drag_cancelled">Hætt við drátt</string>
+  <string name="individual_sound_notification_removed">Tilkynningu lokað</string>
+  <string name="individual_sound_notifications_cleared">Allar tilkynningar hreinsaðar</string>
+  <string name="individual_sound_charging_started">Hleðsla hafin</string>
+  <string name="individual_sound_charging_stopped">Hleðsla stöðvuð</string>
+  <string name="individual_sound_battery_low">Lítil rafhlöðuhleðsla</string>
+  <string name="individual_sound_quick_tasks_ended">Flýtiaðgerðum lokið</string>
 </resources>

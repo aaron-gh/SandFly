@@ -94,29 +94,29 @@
     <!-- Sound played when the battery is fully charged, with Announce full charge on. [CHAR LIMIT=60] -->
     <string name="individual_sound_full_charge">Full charge</string>
     <!-- Sound played when focus moves to a password field. [CHAR LIMIT=60] -->
-    <string name="individual_sound_password_field" tools:ignore="MissingTranslation">Password field</string>
+    <string name="individual_sound_password_field">Password field</string>
     <!-- Sound played when focus moves to a field that must be filled in, such as a required field of a form. [CHAR LIMIT=60] -->
-    <string name="individual_sound_required_field" tools:ignore="MissingTranslation">Required field</string>
+    <string name="individual_sound_required_field">Required field</string>
     <!-- Sound played when a progress bar that SandFly follows, such as the focused one, moves on. [CHAR LIMIT=60] -->
-    <string name="individual_sound_progress_changed" tools:ignore="MissingTranslation">Progress changed</string>
+    <string name="individual_sound_progress_changed">Progress changed</string>
     <!-- Sound played when an item is picked up to be dragged, with Announce drag and drop set to Play sound. [CHAR LIMIT=60] -->
-    <string name="individual_sound_drag_started" tools:ignore="MissingTranslation">Drag started</string>
+    <string name="individual_sound_drag_started">Drag started</string>
     <!-- Sound played when a dragged item is dropped, with Announce drag and drop set to Play sound. [CHAR LIMIT=60] -->
-    <string name="individual_sound_drag_dropped" tools:ignore="MissingTranslation">Dragged item dropped</string>
+    <string name="individual_sound_drag_dropped">Dragged item dropped</string>
     <!-- Sound played when a drag is cancelled, with Announce drag and drop set to Play sound. [CHAR LIMIT=60] -->
-    <string name="individual_sound_drag_cancelled" tools:ignore="MissingTranslation">Drag cancelled</string>
+    <string name="individual_sound_drag_cancelled">Drag cancelled</string>
     <!-- Sound played when the user dismisses a notification. [CHAR LIMIT=60] -->
-    <string name="individual_sound_notification_removed" tools:ignore="MissingTranslation">Notification dismissed</string>
+    <string name="individual_sound_notification_removed">Notification dismissed</string>
     <!-- Sound played when the user dismisses all notifications with Clear all in the notification shade. [CHAR LIMIT=60] -->
-    <string name="individual_sound_notifications_cleared" tools:ignore="MissingTranslation">All notifications cleared</string>
+    <string name="individual_sound_notifications_cleared">All notifications cleared</string>
     <!-- Sound played when a charger is connected, with Announce charging set to Play sound. [CHAR LIMIT=60] -->
-    <string name="individual_sound_charging_started" tools:ignore="MissingTranslation">Charging started</string>
+    <string name="individual_sound_charging_started">Charging started</string>
     <!-- Sound played when a charger is disconnected, with Announce charging set to Play sound. [CHAR LIMIT=60] -->
-    <string name="individual_sound_charging_stopped" tools:ignore="MissingTranslation">Charging stopped</string>
+    <string name="individual_sound_charging_stopped">Charging stopped</string>
     <!-- Sound played when the battery level becomes low. [CHAR LIMIT=60] -->
-    <string name="individual_sound_battery_low" tools:ignore="MissingTranslation">Battery low</string>
+    <string name="individual_sound_battery_low">Battery low</string>
     <!-- Sound played when Quick Tasks end because no Quick Tasks gesture was made in time. "Quick Tasks" is the name of a command. [CHAR LIMIT=60] -->
-    <string name="individual_sound_quick_tasks_ended" tools:ignore="MissingTranslation">Quick Tasks ended</string>
+    <string name="individual_sound_quick_tasks_ended">Quick Tasks ended</string>
     <!-- Notes played while moving between items of the circle menu. [CHAR LIMIT=60] -->
     <string name="individual_sound_radial_menu">Circle menu</string>
     <!-- Sound played when a braille display connects. [CHAR LIMIT=60] -->

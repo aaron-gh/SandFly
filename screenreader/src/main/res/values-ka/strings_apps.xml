@@ -10,4 +10,5 @@
   <string name="value_stream_notification">შეტყობინება</string>
   <string name="value_stream_dtmf">დარეკვის ტონალური რეჟიმი</string>
   <string name="value_stream_accessibility">მარტივი წვდომა</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> პროცენტი, <xliff:g id="stream_name" example="მუსიკა">%1$s</xliff:g>-ის ხმა</string>
 </resources>

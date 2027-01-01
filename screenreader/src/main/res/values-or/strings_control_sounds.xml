@@ -20,4 +20,5 @@
     <string name="individual_sound_control_list_item">ନିୟନ୍ତ୍ରଣ ଧ୍ୱନି: ତାଲିକା ଆଇଟମ୍</string>
     <string name="individual_sound_control_tree_item">ନିୟନ୍ତ୍ରଣ ଧ୍ୱନି: ଟ୍ରି ଆଇଟମ୍</string>
     <string name="pref_control_sounds_3d_headphones_centred">ହେଡଫୋନ୍ ସହିତ, ଅନ୍ୟଥା ମଝିରେ</string>
+    <string name="individual_sound_control_progress_bar">ନିୟନ୍ତ୍ରଣ ଧ୍ୱନି: ପ୍ରୋଗ୍ରେସ ବାର</string>
 </resources>

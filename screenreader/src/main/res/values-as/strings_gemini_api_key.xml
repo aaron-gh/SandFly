@@ -67,4 +67,11 @@
     <string name="ai_service_error_with_details">এআই সেৱাটোৱে উত্তৰ দিব নোৱাৰিলে, ত্ৰুটি <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">এআইৰ উত্তৰৰ ভাষা</string>
     <string name="ai_answer_language_source">প্ৰশ্ন বা পাঠৰ ভাষা</string>
+    <string name="gemini_api_key_hint_numbered">API কী <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set"><item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টা কী ছেট কৰা হৈছে</item><item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g>টা কী ছেট কৰা হৈছে</item></plurals>
+    <string name="gemini_api_key_paste">কী পে’ষ্ট কৰক</string>
+    <string name="gemini_api_key_paste_empty">ক্লিপব’ৰ্ড খালী</string>
+    <string name="gemini_api_key_paste_none_new">ক্লিপব’ৰ্ডত কোনো নতুন কী নাই</string>
+    <plurals name="gemini_api_key_pasted"><item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টা কী পে’ষ্ট কৰা হ’ল</item><item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g>টা কী পে’ষ্ট কৰা হ’ল</item></plurals>
+    <plurals name="gemini_api_key_pasted_skipped"><item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টা কী পে’ষ্ট কৰা হ’ল; বাকীবোৰ বাদ দিয়া হ’ল</item><item quantity="other"><xliff:g id="count" example="50">%1$d</xliff:g>টা কী পে’ষ্ট কৰা হ’ল; বাকীবোৰ বাদ দিয়া হ’ল</item></plurals>
 </resources>

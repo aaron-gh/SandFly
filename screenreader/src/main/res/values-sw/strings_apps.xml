@@ -10,4 +10,5 @@
   <string name="value_stream_notification">Arifa</string>
   <string name="value_stream_dtmf">Upigaji simu kwa toni ya mguso</string>
   <string name="value_stream_accessibility">Zana za walio na matatizo ya kuona au kusikia</string>
+  <string name="template_stream_volume_set">asilimia <xliff:g id="percent" example="60">%2$d</xliff:g>, sauti ya <xliff:g id="stream_name" example="Muziki">%1$s</xliff:g></string>
 </resources>

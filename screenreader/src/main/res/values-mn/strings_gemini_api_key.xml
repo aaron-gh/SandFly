@@ -67,4 +67,20 @@
     <string name="ai_service_error_with_details">AI үйлчилгээ хариулж чадсангүй, алдаа <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">AI хариултын хэл</string>
     <string name="ai_answer_language_source">Асуулт эсвэл текстийн хэл</string>
+    <string name="gemini_api_key_hint_numbered">API түлхүүр <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set">
+    <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> түлхүүр тохируулсан</item>
+    <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> түлхүүр тохируулсан</item>
+</plurals>
+    <string name="gemini_api_key_paste">Түлхүүр буулгах</string>
+    <string name="gemini_api_key_paste_empty">Санах ой хоосон</string>
+    <string name="gemini_api_key_paste_none_new">Санах ойд шинэ түлхүүр алга</string>
+    <plurals name="gemini_api_key_pasted">
+    <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> түлхүүр буулгасан</item>
+    <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> түлхүүр буулгасан</item>
+</plurals>
+    <plurals name="gemini_api_key_pasted_skipped">
+    <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> түлхүүр буулгасан; бусдыг орхисон</item>
+    <item quantity="other"><xliff:g id="count" example="50">%1$d</xliff:g> түлхүүр буулгасан; бусдыг орхисон</item>
+</plurals>
 </resources>

@@ -1348,7 +1348,7 @@
     <string name="battery_optimization_notification_title">Bateria-optimizazioak SandFly geldi dezake</string>
     <string name="battery_optimization_notification_text">Telefono honetan, bateria-aurreztaileak SandFly geldi dezake pantaila itzali ondoren, eta, beraz, ez du hitz egingo berrabiarazi arte. Sakatu bateria-optimizazioa irekitzeko, aukeratu Aplikazio guztiak, bilatu SandFly eta aukeratu Ez optimizatu.</string>
     <string name="title_pref_mute_speech_while_recording">Isilik grabatu bitartean</string>
-    <string name="summary_pref_mute_speech_while_recording">Aplikazio batek entzungailurik konektatu gabe grabatzen duen bitartean, SandFly-ek zure keinu, tekla eta idazketei erantzuteko soilik hitz egiten du, eta isilik geratzen da jakinarazpenak eta antzekoak iristean, graba ez daitezen.</string>
+    <string name="summary_pref_mute_speech_while_recording">Aplikazio batek entzungailurik konektatu gabe grabatzen duen bitartean, SandFly-k zure keinu, tekla eta idazketei erantzuteko soilik hitz egiten du eta soinuak erreproduzitzen ditu, eta ez du ezer esaten jakinarazpenak eta antzekoetarako, graba ez daitezen.</string>
     <string name="title_pref_switch_languages">Aldatu hizkuntza automatikoki</string>
     <string name="title_pref_switch_dialects">Aldatu dialektoa automatikoki</string>
     <string name="category_collapsed">Tolestuta</string>
@@ -4402,4 +4402,120 @@
         <item>Ezkerreko eskua: Q W E A S D</item>
         <item>Eskuineko eskua: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">Gorde fokuratutako elementuaren pantaila-argazkia</string>
+  <string name="screenshot_saved">Pantaila-argazkia gorde da</string>
+  <string name="screenshot_secure_window">Aplikazio honek pantaila-argazkiak blokeatzen ditu</string>
+  <string name="speech_equalizer_imported">Ahots-efektuak inportatu dira</string>
+  <string name="speech_equalizer_file_not_read">Fitxategi hau ez da SandFly-en ahots-efektuen fitxategi bat, edo ezin izan da irakurri</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Egin ez ikusi arabierazko diakritikoei eta letra-formei</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ eta ٱ letrak ا letraren baliokideak dira; ى letra ي letraren baliokidea da</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="one"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g>: <xliff:g id="count" example="1">%1$d</xliff:g> sarrera ezabatu nahi duzu?</item>
+        <item quantity="other"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g>: sarrera guztiak (<xliff:g id="count" example="12">%1$d</xliff:g>) ezabatu nahi dituzu?</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="Aplikazioa">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">Iragarri karga hasi edo gelditu dela</string>
+  <string name="title_pref_announce_drag_and_drop">Iragarri arrastatu eta jaregitea</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">Leiho-koadroen eta leiho gainerakorren soinuek Leiho-aldaketa ordezten dute</string>
+  <string name="title_pref_dialpad_digits_only">Esan digitua soilik markagailuko tekletan</string>
+  <string name="value_sound_or_speech_sound_and_speech">Erreproduzitu soinua eta esan ozen</string>
+  <string name="title_pref_audio_ducking_level">Atzeko planoko bolumena jaisteko maila</string>
+  <string name="value_audio_ducking_level_media_volume">Multimediaren bolumena: <xliff:g id="percent" example="%20">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">Igo distira SandFly desaktibatuta edo pausatuta dagoenean</string>
+  <string name="title_pref_typing_methods_listed">Txandakatzeko idazteko aukerak</string>
+  <string name="typing_methods_listed_none">Ez dago txandakatzeko idazteko aukerarik</string>
+  <string name="typing_methods_listed_one">Txandakatzeko idazteko aukera bakarra dago</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Tekla bat hautatzeko, eduki hatza sakatuta eta, gero, altxatu">%1$s</xliff:g>, erabiltzen ari dena</string>
+  <string name="app_shortcuts_none">Lasterbiderik ez</string>
+  <string name="shizuku_service_not_started">Shizuku-k ezin izan du SandFly-en zerbitzua abiarazi</string>
+  <string name="shortcut_braille_command_line">Idatzi agindu bat braillez</string>
+  <string name="shortcut_keyboard_command_line">Idatzi agindu bat teklatuan</string>
+  <string name="typed_command_prompt">Idatzi agindu bat</string>
+  <string name="typed_command_closed">Agindu-sarrera itxi da</string>
+  <string name="typed_command_no_history">Ez dago idatzitako agindurik</string>
+  <string name="shortcut_title_keyboard_keys">Teklatuko teklak</string>
+  <string name="shortcut_press_key_tab">Sakatu Tab</string>
+  <string name="shortcut_press_key_shift_tab">Sakatu Maius+Tab</string>
+  <string name="shortcut_press_key_escape">Sakatu Ihes</string>
+  <string name="shortcut_press_key_enter">Sakatu Sartu</string>
+  <string name="shortcut_press_key_up">Sakatu Gora gezia</string>
+  <string name="shortcut_press_key_down">Sakatu Behera gezia</string>
+  <string name="shortcut_press_key_left">Sakatu Ezkerrera gezia</string>
+  <string name="shortcut_press_key_right">Sakatu Eskuinera gezia</string>
+  <string name="shortcut_press_key_home">Sakatu Hasiera</string>
+  <string name="shortcut_press_key_end">Sakatu Amaiera</string>
+  <string name="shortcut_press_key_page_up">Sakatu Orrialdea gora</string>
+  <string name="shortcut_press_key_page_down">Sakatu Orrialdea behera</string>
+  <string name="shortcut_press_key_function">Sakatu F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">Sakatu Ezabatu aurrerantz</string>
+  <string name="shortcut_key_modifier_control">Ktrl hurrengo teklarako</string>
+  <string name="shortcut_key_modifier_alt">Alt hurrengo teklarako</string>
+  <string name="shortcut_key_modifier_shift">Maius hurrengo teklarako</string>
+  <string name="key_modifier_control">Ktrl</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Maius</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Ktrl">%1$s</xliff:g> desaktibatuta</string>
+  <string name="keyboard_keys_need_shizuku">Testu-eremuetatik kanpo teklatuko teklak erabiltzeko, Shizuku behar da</string>
+  <string name="shortcut_toggle_braille_speech">Aktibatu edo desaktibatu Erakutsi hizketa braille-pantailan</string>
+  <string name="braille_display_shows_speech">Braille-pantailak hizketa erakusten du</string>
+  <string name="braille_display_shows_focus">Braille-pantailak fokuratutako elementua erakusten du</string>
+  <string name="command_braille_gestures">Braille-keinuak</string>
+  <string name="command_no_braille_gestures">Braille-keinurik ez</string>
+  <string name="command_add_braille_gesture">Gehitu braille-keinua</string>
+  <string name="command_remove_braille_gesture">Kendu braille-keinua</string>
+  <string name="command_no_handwriting_gestures">Eskuz idazteko teklatuaren keinurik ez</string>
+  <string name="command_add_handwriting_gesture">Gehitu eskuz idazteko teklatuaren keinua</string>
+  <string name="command_remove_handwriting_gesture">Kendu eskuz idazteko teklatuaren keinua</string>
+  <string name="braille_gesture_record_prompt">Egin braille-keinua</string>
+  <string name="braille_mode_typing">Idaztea</string>
+  <string name="handwriting_action_command">SandFly-en agindua</string>
+  <string name="shortcut_braille_notes">Ireki braille-oharrak</string>
+  <string name="title_pref_braille_notes">Braille-oharrak</string>
+  <string name="shortcut_character_count_of_focused_item">Fokuratutako elementuaren karaktere kopurua</string>
+  <plurals name="character_count_selected">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> hautatuta</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> hautatuta</item>
+    </plurals>
+  <string name="value_typing_long_press_off">Desaktibatuta</string>
+  <string name="title_pref_mirror_gestures_rtl">Islatu keinuak eskuinetik ezkerrerako hizkuntzetan</string>
+  <string name="title_pref_volume_keys_text_navigation">Bolumen-botoiek testuan zehar mugitzen dute</string>
+  <string name="summary_pref_volume_keys_text_navigation">Irakurketa kontrolatzeko aukera Karaktereak, Hitzak, Lerroak, Esaldiak edo Paragrafoak denean, bolumena igotzeko botoiak aurrekora eramaten du, eta bolumena jaistekoak hurrengora</string>
+  <string name="title_pref_volume_change_speech_locked">Esan bolumen-aldaketak pantaila blokeatuta dagoenean</string>
+  <string name="title_pref_keyboard_typing_sounds">Idaztean soinuak</string>
+  <string name="title_pref_speak_password_keys">Esan pasahitzen teklak entzungailurik gabe</string>
+  <string name="shortcut_typing_method_menu">Idazteko aukeren menua</string>
+  <string name="gigaam_custom_model_choose">Aukeratu GGUF formatuko GigaAM v3 edo v4 eredu-fitxategi bat</string>
+  <string name="gigaam_custom_model_not_gigaam">Ez da GGUF formatuko GigaAM v3 edo v4 eredu-fitxategi bat</string>
+  <string name="shortcut_nvda_remote_gesture_keys">Aktibatu edo desaktibatu NVDA Remote-ren keinu-teklak</string>
+  <string name="nvda_remote_gesture_keys_on">Keinu-teklak aktibatuta</string>
+  <string name="nvda_remote_gesture_keys_off">Keinu-teklak desaktibatuta</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Lehenik, esleitu keinu bat Aktibatu edo desaktibatu NVDA Remote-ren keinu-teklak aginduari</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Erabili keinu-teklak</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Keinu-teklak</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">Berrezarri keinu-teklak</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">Keinu-teklen tekla lehenetsiak berrezarri nahi dituzu?</string>
+  <string name="nvda_remote_gesture_key_modifiers">Tekla aldatzaileak</string>
+  <string name="nvda_remote_key_applications">Aplikazioak</string>
+  <string name="title_pref_nvda_remote_profiles">Konexio-profilak</string>
+  <string name="title_pref_add_nvda_remote_profile">Gehitu konexio-profila</string>
+  <string name="nvda_remote_profile_new_name"><xliff:g id="number" example="2">%1$d</xliff:g>. konexio-profila</string>
+  <string name="nvda_remote_profile_name_taken">Badago <xliff:g id="name" example="Bulegoa">%1$s</xliff:g> izeneko konexio-profil bat</string>
+  <string name="shortcut_nvda_remote_connect_link">Konektatu NVDA Remote esteka baten bidez</string>
+  <string name="nvda_remote_no_link">Ez dago NVDA Remote estekarik fokuratutako elementuan edo arbelean</string>
+  <string name="nvda_remote_allow_control"><xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> zerbitzariari telefono hau kontrolatzeko baimena eman nahi diozu?</string>
+  <string name="title_app_widgets">Aplikazioen widgetak</string>
+  <string name="app_widgets_add">Gehitu widgeta</string>
+  <string name="shortcut_read_app_widget">Irakurri widgeta: <xliff:g id="name" example="Eguraldia: Iragarpena">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">Widgeta ez dago erabilgarri</string>
+  <string name="app_widget_no_text">Widgetak ez du testurik</string>
+  <string name="app_widget_show_text">Erakutsi testua</string>
+  <string name="app_widget_configure">Widgetaren ezarpenak</string>
+  <string name="app_widget_rename">Aldatu izena</string>
+  <string name="app_widget_remove">Kendu</string>
+  <string name="app_widget_remove_title"><xliff:g id="name" example="Eguraldia: Iragarpena">%1$s</xliff:g> kendu nahi duzu?</string>
+  <string name="app_widget_not_added">Ez da gehitu widgeta</string>
+  <string name="app_widgets_full">Widgeten mugara iritsi da</string>
+  <string name="app_widgets_none_installed">Ez dago widgetak dituen aplikaziorik</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Eguraldia">%1$s</xliff:g>: <xliff:g id="value" example="Iragarpena">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Egoeraren irakurketako widgetak</string>
 </resources>

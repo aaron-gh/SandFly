@@ -1372,7 +1372,7 @@
     <string name="battery_optimization_notification_title">Pengoptimalan baterai dapat menghentikan SandFly</string>
     <string name="battery_optimization_notification_text">Di ponsel ini, penghemat baterai dapat menghentikan SandFly setelah layar mati, sehingga tidak ada ucapan hingga SandFly dimulai ulang. Ketuk untuk membuka pengoptimalan baterai, pilih Semua aplikasi, cari SandFly, lalu pilih Jangan optimalkan.</string>
     <string name="title_pref_mute_speech_while_recording">Senyap saat merekam</string>
-    <string name="summary_pref_mute_speech_while_recording">Saat aplikasi merekam tanpa headphone yang terhubung, SandFly hanya mengucapkan respons terhadap gerakan, tombol, dan pengetikan Anda, dan tidak mengucapkan hal lain seperti notifikasi, agar tidak ikut terekam.</string>
+    <string name="summary_pref_mute_speech_while_recording">Saat aplikasi merekam tanpa headphone terhubung, SandFly hanya berbicara dan memutar suara sebagai respons terhadap gerakan, tombol, dan ketikan Anda, dan tidak bersuara untuk hal-hal seperti notifikasi, agar tidak ikut terekam.</string>
     <string name="title_pref_switch_languages">Ganti bahasa secara otomatis</string>
     <string name="title_pref_switch_dialects">Ganti dialek secara otomatis</string>
     <string name="category_collapsed">Diciutkan</string>
@@ -4227,4 +4227,114 @@
   </plurals>
   <string name="sandfly_service_intro">SandFly memberikan respons lisan sehingga Anda dapat menggunakan perangkat tanpa melihat layar. SandFly dapat berguna bagi orang yang kesulitan melihat layar atau orang yang mengalami gangguan penglihatan.</string>
     <string name="speech_dictionary_entry_exists">Teks ini sudah memiliki entri</string>
+  <string name="title_save_focused_image">Simpan screenshot item yang difokuskan</string>
+  <string name="screenshot_saved">Screenshot disimpan</string>
+  <string name="screenshot_secure_window">Aplikasi ini memblokir screenshot</string>
+  <string name="speech_equalizer_imported">Efek ucapan diimpor</string>
+  <string name="speech_equalizer_file_not_read">File ini bukan file efek ucapan SandFly, atau tidak dapat dibaca</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Abaikan diakritik dan bentuk huruf Arab</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ, dan ٱ cocok dengan ا; ى cocok dengan ي</string>
+  <plurals name="speech_dictionary_delete_entries"><item quantity="other">Hapus semua <xliff:g id="count" example="12">%1$d</xliff:g> entri dari <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item></plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="Aplikasi">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">Umumkan pengisian daya dimulai atau dihentikan</string>
+  <string name="title_pref_announce_drag_and_drop">Umumkan tarik lalu lepas</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">Suara dialog dan pop-up menggantikan Perubahan jendela</string>
+  <string name="title_pref_dialpad_digits_only">Ucapkan hanya angka pada tombol dialpad</string>
+  <string name="value_sound_or_speech_sound_and_speech">Putar suara dan ucapkan</string>
+  <string name="title_pref_audio_ducking_level">Tingkat pengecilan volume audio</string>
+  <string name="value_audio_ducking_level_media_volume">Volume media <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">Naikkan kecerahan saat SandFly nonaktif atau dijeda</string>
+  <string name="title_pref_typing_methods_listed">Metode pengetikan untuk dialihkan</string>
+  <string name="typing_methods_listed_none">Tidak ada metode pengetikan untuk dialihkan</string>
+  <string name="typing_methods_listed_one">Hanya satu metode pengetikan untuk dialihkan</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>, sedang digunakan</string>
+  <string name="app_shortcuts_none">Tidak ada pintasan</string>
+  <string name="shizuku_service_not_started">Shizuku tidak dapat memulai layanan SandFly</string>
+  <string name="shortcut_braille_command_line">Ketik perintah dalam braille</string>
+  <string name="shortcut_keyboard_command_line">Ketik perintah di keyboard</string>
+  <string name="typed_command_prompt">Ketik perintah</string>
+  <string name="typed_command_closed">Entri perintah ditutup</string>
+  <string name="typed_command_no_history">Tidak ada perintah yang diketik</string>
+  <string name="shortcut_title_keyboard_keys">Tombol keyboard</string>
+  <string name="shortcut_press_key_tab">Tekan Tab</string>
+  <string name="shortcut_press_key_shift_tab">Tekan Shift+Tab</string>
+  <string name="shortcut_press_key_escape">Tekan Escape</string>
+  <string name="shortcut_press_key_enter">Tekan Enter</string>
+  <string name="shortcut_press_key_up">Tekan panah atas</string>
+  <string name="shortcut_press_key_down">Tekan panah bawah</string>
+  <string name="shortcut_press_key_left">Tekan panah kiri</string>
+  <string name="shortcut_press_key_right">Tekan panah kanan</string>
+  <string name="shortcut_press_key_home">Tekan Home</string>
+  <string name="shortcut_press_key_end">Tekan End</string>
+  <string name="shortcut_press_key_page_up">Tekan Page Up</string>
+  <string name="shortcut_press_key_page_down">Tekan Page Down</string>
+  <string name="shortcut_press_key_function">Tekan F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">Tekan Forward Delete</string>
+  <string name="shortcut_key_modifier_control">Control untuk tombol berikutnya</string>
+  <string name="shortcut_key_modifier_alt">Alt untuk tombol berikutnya</string>
+  <string name="shortcut_key_modifier_shift">Shift untuk tombol berikutnya</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> nonaktif</string>
+  <string name="keyboard_keys_need_shizuku">Tombol keyboard di luar kolom teks memerlukan Shizuku</string>
+  <string name="shortcut_toggle_braille_speech">Aktifkan atau nonaktifkan tampilkan ucapan di penampil braille</string>
+  <string name="braille_display_shows_speech">Penampil braille menampilkan ucapan</string>
+  <string name="braille_display_shows_focus">Penampil braille menampilkan item yang difokuskan</string>
+  <string name="command_braille_gestures">Gerakan braille</string>
+  <string name="command_no_braille_gestures">Tidak ada gerakan braille</string>
+  <string name="command_add_braille_gesture">Tambahkan gerakan braille</string>
+  <string name="command_remove_braille_gesture">Hapus gerakan braille</string>
+  <string name="command_no_handwriting_gestures">Tidak ada gerakan keyboard tulisan tangan</string>
+  <string name="command_add_handwriting_gesture">Tambahkan gerakan keyboard tulisan tangan</string>
+  <string name="command_remove_handwriting_gesture">Hapus gerakan keyboard tulisan tangan</string>
+  <string name="braille_gesture_record_prompt">Lakukan gerakan braille</string>
+  <string name="braille_mode_typing">Mengetik</string>
+  <string name="handwriting_action_command">Perintah SandFly</string>
+  <string name="shortcut_braille_notes">Buka catatan braille</string>
+  <string name="title_pref_braille_notes">Catatan braille</string>
+  <string name="shortcut_character_count_of_focused_item">Jumlah karakter item yang difokuskan</string>
+  <plurals name="character_count_selected"><item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> dipilih</item></plurals>
+  <string name="value_typing_long_press_off">Nonaktif</string>
+  <string name="title_pref_mirror_gestures_rtl">Cerminkan gerakan dalam bahasa kanan ke kiri</string>
+  <string name="title_pref_volume_keys_text_navigation">Tombol volume berpindah dalam teks</string>
+  <string name="summary_pref_volume_keys_text_navigation">Saat kontrol pembacaan adalah Karakter, Kata, Baris, Kalimat, atau Paragraf, tombol naikkan volume berpindah ke sebelumnya dan tombol turunkan volume ke berikutnya</string>
+  <string name="title_pref_volume_change_speech_locked">Ucapkan perubahan volume saat layar terkunci</string>
+  <string name="title_pref_keyboard_typing_sounds">Suara pengetikan</string>
+  <string name="title_pref_speak_password_keys">Ucapkan tombol sandi tanpa headphone</string>
+  <string name="shortcut_typing_method_menu">Menu metode pengetikan</string>
+  <string name="gigaam_custom_model_choose">Pilih file model GigaAM v3 atau v4 dalam format GGUF</string>
+  <string name="gigaam_custom_model_not_gigaam">Bukan file model GigaAM v3 atau v4 dalam format GGUF</string>
+  <string name="shortcut_nvda_remote_gesture_keys">Aktifkan atau nonaktifkan tombol gerakan NVDA Remote</string>
+  <string name="nvda_remote_gesture_keys_on">Tombol gerakan aktif</string>
+  <string name="nvda_remote_gesture_keys_off">Tombol gerakan nonaktif</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Tetapkan gerakan ke Aktifkan atau nonaktifkan tombol gerakan NVDA Remote terlebih dahulu</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Gunakan tombol gerakan</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Tombol gerakan</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">Reset tombol gerakan</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">Reset tombol gerakan ke tombol default?</string>
+  <string name="nvda_remote_gesture_key_modifiers">Tombol pengubah</string>
+  <string name="nvda_remote_key_applications">Applications</string>
+  <string name="title_pref_nvda_remote_profiles">Profil koneksi</string>
+  <string name="title_pref_add_nvda_remote_profile">Tambahkan profil koneksi</string>
+  <string name="nvda_remote_profile_new_name">Profil koneksi <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">Sudah ada profil koneksi bernama <xliff:g id="name" example="Office">%1$s</xliff:g></string>
+  <string name="shortcut_nvda_remote_connect_link">Hubungkan dengan link NVDA Remote</string>
+  <string name="nvda_remote_no_link">Tidak ada link NVDA Remote di item yang difokuskan atau di papan klip</string>
+  <string name="nvda_remote_allow_control">Izinkan <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> mengontrol ponsel ini?</string>
+  <string name="title_app_widgets">Widget aplikasi</string>
+  <string name="app_widgets_add">Tambahkan widget</string>
+  <string name="shortcut_read_app_widget">Baca widget: <xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">Widget tidak tersedia</string>
+  <string name="app_widget_no_text">Tidak ada teks di widget</string>
+  <string name="app_widget_show_text">Tampilkan teks</string>
+  <string name="app_widget_configure">Setelan widget</string>
+  <string name="app_widget_rename">Ganti nama</string>
+  <string name="app_widget_remove">Hapus</string>
+  <string name="app_widget_remove_title">Hapus <xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g>?</string>
+  <string name="app_widget_not_added">Widget tidak ditambahkan</string>
+  <string name="app_widgets_full">Batas widget tercapai</string>
+  <string name="app_widgets_none_installed">Tidak ada aplikasi dengan widget</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Weather">%1$s</xliff:g>: <xliff:g id="value" example="Forecast">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Widget dalam pembacaan status</string>
 </resources>

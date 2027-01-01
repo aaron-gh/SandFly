@@ -278,4 +278,15 @@
     <string name="title_pref_ignored_edge_right">Marginea din dreapta</string>
     <string name="value_ignored_edge_off">Dezactivat</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
+  <string name="title_pref_braille_expand_abbreviations">Extinde abrevierile</string>
+  <string name="title_pref_braille_abbreviations">Abrevieri</string>
+  <string name="title_pref_dot_hold_delay">Întârzierea pentru menținerea punctelor</string>
+  <string name="value_dot_hold_delay_system">Implicit de sistem (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe">Glisează <xliff:g id="direction" example="spre dreapta">%1$s</xliff:g> de la <xliff:g id="dot" example="punctul 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">Comenzi SandFly</string>
+  <string name="braille_gesture_add_command">Adaugă o comandă</string>
+  <string name="braille_gesture_change_command">Schimbă comanda</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">Glisare de la un punct</string>
+  <string name="custom_gesture_conflict_replace">Acest gest este folosit pentru „<xliff:g id="action" example="Adaugă un spațiu">%1$s</xliff:g>”. Îl înlocuiești?</string>
 </resources>

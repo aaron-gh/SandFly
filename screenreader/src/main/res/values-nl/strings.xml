@@ -1371,7 +1371,7 @@
     <string name="battery_optimization_notification_title">Batterijoptimalisatie kan SandFly stoppen</string>
     <string name="battery_optimization_notification_text">Op deze telefoon kan de batterijbesparing SandFly stoppen nadat het scherm is uitgeschakeld, zodat het stil blijft totdat het opnieuw wordt opgestart. Tik om batterijoptimalisatie te openen, kies Alle apps, zoek SandFly en kies Niet optimaliseren.</string>
     <string name="title_pref_mute_speech_while_recording">Stil tijdens het opnemen</string>
-    <string name="summary_pref_mute_speech_while_recording">Terwijl een app opneemt zonder dat er een koptelefoon is aangesloten, spreekt SandFly alleen als reactie op jouw gebaren, toetsen en typen, en blijft hij stil bij zaken als meldingen, zodat deze niet worden opgenomen.</string>
+    <string name="summary_pref_mute_speech_while_recording">Terwijl een app opneemt zonder aangesloten koptelefoon, spreekt SandFly alleen en speelt het alleen geluiden af als reactie op je gebaren, toetsen en typen, en blijft het stil bij zaken zoals meldingen, zodat die niet worden opgenomen.</string>
     <string name="title_pref_switch_languages">Automatisch van taal wisselen</string>
     <string name="title_pref_switch_dialects">Automatisch van dialect wisselen</string>
     <string name="category_collapsed">Samengevouwen sectie</string>
@@ -4412,4 +4412,120 @@
         <item>Linkerhand: Q W E A S D</item>
         <item>Rechterhand: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">Screenshot van gefocust item opslaan</string>
+  <string name="screenshot_saved">Screenshot opgeslagen</string>
+  <string name="screenshot_secure_window">Deze app blokkeert screenshots</string>
+  <string name="speech_equalizer_imported">Stemeffecten geïmporteerd</string>
+  <string name="speech_equalizer_file_not_read">Dit bestand is geen SandFly-bestand met stemeffecten of kan niet worden gelezen</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Arabische diakritische tekens en lettervormen negeren</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ en ٱ komen overeen met ا; ى komt overeen met ي</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> item van <xliff:g id="app" example="WhatsApp">%2$s</xliff:g> verwijderen?</item>
+        <item quantity="other">Alle <xliff:g id="count" example="12">%1$d</xliff:g> items van <xliff:g id="app" example="WhatsApp">%2$s</xliff:g> verwijderen?</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="App">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">Opladen gestart of gestopt melden</string>
+  <string name="title_pref_announce_drag_and_drop">Slepen en neerzetten melden</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">Dialoog- en pop-upgeluiden vervangen Vensterwijziging</string>
+  <string name="title_pref_dialpad_digits_only">Alleen het cijfer uitspreken bij toetsen van het kiesblok</string>
+  <string name="value_sound_or_speech_sound_and_speech">Geluid afspelen en uitspreken</string>
+  <string name="title_pref_audio_ducking_level">Niveau van audiovolume verlagen</string>
+  <string name="value_audio_ducking_level_media_volume">Mediavolume <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">Helderheid verhogen terwijl SandFly uit of gepauzeerd is</string>
+  <string name="title_pref_typing_methods_listed">Typemethoden om tussen te wisselen</string>
+  <string name="typing_methods_listed_none">Geen typemethoden om tussen te wisselen</string>
+  <string name="typing_methods_listed_one">Slechts één typemethode om tussen te wisselen</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Houd je vinger op een toets om te selecteren en haal dan je vinger van het scherm">%1$s</xliff:g>, in gebruik</string>
+  <string name="app_shortcuts_none">Geen snelkoppelingen</string>
+  <string name="shizuku_service_not_started">Shizuku kon de service van SandFly niet starten</string>
+  <string name="shortcut_braille_command_line">Een commando typen in braille</string>
+  <string name="shortcut_keyboard_command_line">Een commando typen op het toetsenbord</string>
+  <string name="typed_command_prompt">Typ een commando</string>
+  <string name="typed_command_closed">Commando-invoer gesloten</string>
+  <string name="typed_command_no_history">Geen getypte commando\'s</string>
+  <string name="shortcut_title_keyboard_keys">Toetsenbordtoetsen</string>
+  <string name="shortcut_press_key_tab">Op Tab drukken</string>
+  <string name="shortcut_press_key_shift_tab">Op Shift+Tab drukken</string>
+  <string name="shortcut_press_key_escape">Op Escape drukken</string>
+  <string name="shortcut_press_key_enter">Op Enter drukken</string>
+  <string name="shortcut_press_key_up">Op Pijl-omhoog drukken</string>
+  <string name="shortcut_press_key_down">Op Pijl-omlaag drukken</string>
+  <string name="shortcut_press_key_left">Op Pijl-links drukken</string>
+  <string name="shortcut_press_key_right">Op Pijl-rechts drukken</string>
+  <string name="shortcut_press_key_home">Op Home drukken</string>
+  <string name="shortcut_press_key_end">Op End drukken</string>
+  <string name="shortcut_press_key_page_up">Op Page Up drukken</string>
+  <string name="shortcut_press_key_page_down">Op Page Down drukken</string>
+  <string name="shortcut_press_key_function">Op F%1$d drukken</string>
+  <string name="shortcut_press_key_forward_delete">Op Delete drukken</string>
+  <string name="shortcut_key_modifier_control">Control voor de volgende toets</string>
+  <string name="shortcut_key_modifier_alt">Alt voor de volgende toets</string>
+  <string name="shortcut_key_modifier_shift">Shift voor de volgende toets</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> uit</string>
+  <string name="keyboard_keys_need_shizuku">Toetsenbordtoetsen buiten tekstvelden vereisen Shizuku</string>
+  <string name="shortcut_toggle_braille_speech">Spraak tonen op de brailleleesregel aan- of uitzetten</string>
+  <string name="braille_display_shows_speech">Brailleleesregel toont spraak</string>
+  <string name="braille_display_shows_focus">Brailleleesregel toont het gefocuste item</string>
+  <string name="command_braille_gestures">Braillegebaren</string>
+  <string name="command_no_braille_gestures">Geen braillegebaren</string>
+  <string name="command_add_braille_gesture">Braillegebaar toevoegen</string>
+  <string name="command_remove_braille_gesture">Braillegebaar verwijderen</string>
+  <string name="command_no_handwriting_gestures">Geen gebaren van handschrifttoetsenbord</string>
+  <string name="command_add_handwriting_gesture">Gebaar van handschrifttoetsenbord toevoegen</string>
+  <string name="command_remove_handwriting_gesture">Gebaar van handschrifttoetsenbord verwijderen</string>
+  <string name="braille_gesture_record_prompt">Voer het braillegebaar uit</string>
+  <string name="braille_mode_typing">Typen</string>
+  <string name="handwriting_action_command">SandFly-commando</string>
+  <string name="shortcut_braille_notes">Braillenotities openen</string>
+  <string name="title_pref_braille_notes">Braillenotities</string>
+  <string name="shortcut_character_count_of_focused_item">Aantal tekens van gefocust item</string>
+  <plurals name="character_count_selected">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> geselecteerd</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> geselecteerd</item>
+    </plurals>
+  <string name="value_typing_long_press_off">Uit</string>
+  <string name="title_pref_mirror_gestures_rtl">Gebaren spiegelen in talen van rechts naar links</string>
+  <string name="title_pref_volume_keys_text_navigation">Volumetoetsen bewegen door tekst</string>
+  <string name="summary_pref_volume_keys_text_navigation">Als de leesinstelling Tekens, Woorden, Regels, Zinnen of Alinea\'s is, gaat Volume omhoog naar het vorige en Volume omlaag naar het volgende</string>
+  <string name="title_pref_volume_change_speech_locked">Volumewijzigingen uitspreken terwijl het scherm vergrendeld is</string>
+  <string name="title_pref_keyboard_typing_sounds">Typegeluiden</string>
+  <string name="title_pref_speak_password_keys">Wachtwoordtoetsen uitspreken zonder koptelefoon</string>
+  <string name="shortcut_typing_method_menu">Menu Typemethode</string>
+  <string name="gigaam_custom_model_choose">Kies een GigaAM v3- of v4-modelbestand in GGUF-indeling</string>
+  <string name="gigaam_custom_model_not_gigaam">Geen GigaAM v3- of v4-modelbestand in GGUF-indeling</string>
+  <string name="shortcut_nvda_remote_gesture_keys">Gebarentoetsen van NVDA Remote aan- of uitzetten</string>
+  <string name="nvda_remote_gesture_keys_on">Gebarentoetsen aan</string>
+  <string name="nvda_remote_gesture_keys_off">Gebarentoetsen uit</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Wijs eerst een gebaar toe aan Gebarentoetsen van NVDA Remote aan- of uitzetten</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Gebarentoetsen gebruiken</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Gebarentoetsen</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">Gebarentoetsen resetten</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">Gebarentoetsen terugzetten naar de standaardtoetsen?</string>
+  <string name="nvda_remote_gesture_key_modifiers">Functietoetsen</string>
+  <string name="nvda_remote_key_applications">Toepassingen</string>
+  <string name="title_pref_nvda_remote_profiles">Verbindingsprofielen</string>
+  <string name="title_pref_add_nvda_remote_profile">Verbindingsprofiel toevoegen</string>
+  <string name="nvda_remote_profile_new_name">Verbindingsprofiel <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">Er is al een verbindingsprofiel met de naam <xliff:g id="name" example="Kantoor">%1$s</xliff:g></string>
+  <string name="shortcut_nvda_remote_connect_link">Verbinden met NVDA Remote-link</string>
+  <string name="nvda_remote_no_link">Geen NVDA Remote-link in het gefocuste item of op het klembord</string>
+  <string name="nvda_remote_allow_control"><xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> toestaan deze telefoon te bedienen?</string>
+  <string name="title_app_widgets">App-widgets</string>
+  <string name="app_widgets_add">Widget toevoegen</string>
+  <string name="shortcut_read_app_widget">Widget voorlezen: <xliff:g id="name" example="Weer: Verwachting">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">Widget niet beschikbaar</string>
+  <string name="app_widget_no_text">Geen tekst in widget</string>
+  <string name="app_widget_show_text">Tekst tonen</string>
+  <string name="app_widget_configure">Widgetinstellingen</string>
+  <string name="app_widget_rename">Naam wijzigen</string>
+  <string name="app_widget_remove">Verwijderen</string>
+  <string name="app_widget_remove_title"><xliff:g id="name" example="Weer: Verwachting">%1$s</xliff:g> verwijderen?</string>
+  <string name="app_widget_not_added">Widget niet toegevoegd</string>
+  <string name="app_widgets_full">Maximumaantal widgets bereikt</string>
+  <string name="app_widgets_none_installed">Geen apps met widgets</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Weer">%1$s</xliff:g>: <xliff:g id="value" example="Verwachting">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Widgets in Status voorlezen</string>
 </resources>

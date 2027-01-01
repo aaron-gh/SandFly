@@ -277,4 +277,15 @@
   <string name="title_pref_ignored_edge_right">لبه راست</string>
   <string name="value_ignored_edge_off">خاموش</string>
   <string name="value_ignored_edge_cm">%1$s سانتی‌متر</string>
+  <string name="title_pref_braille_expand_abbreviations">باز کردن مخفف‌ها</string>
+  <string name="title_pref_braille_abbreviations">مخفف‌ها</string>
+  <string name="title_pref_dot_hold_delay">تأخیر نگه داشتن نقطه</string>
+  <string name="value_dot_hold_delay_system">پیش‌فرض سیستم (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> میلی‌ثانیه)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> میلی‌ثانیه</string>
+  <string name="gesture_dot_start_swipe">کشیدن <xliff:g id="direction" example="right">%1$s</xliff:g> از <xliff:g id="dot" example="dot 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">فرمان‌های SandFly</string>
+  <string name="braille_gesture_add_command">افزودن فرمان</string>
+  <string name="braille_gesture_change_command">تغییر فرمان</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">کشیدن از یک نقطه</string>
+  <string name="custom_gesture_conflict_replace">این اشاره برای «<xliff:g id="action" example="Add space">%1$s</xliff:g>» استفاده می‌شود. جایگزین شود؟</string>
 </resources>

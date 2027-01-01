@@ -1371,7 +1371,7 @@
     <string name="battery_optimization_notification_title">Akumuliatoriaus optimizavimas gali sustabdyti SandFly</string>
     <string name="battery_optimization_notification_text">Šiame telefone akumuliatoriaus tausojimo priemonė gali sustabdyti SandFly išsijungus ekranui, tada SandFly nekalba, kol nepaleidžiamas iš naujo. Palieskite, kad atidarytumėte akumuliatoriaus optimizavimą, pasirinkite „Visos programos“, raskite SandFly ir pasirinkite „Neoptimizuoti“.</string>
     <string name="title_pref_mute_speech_while_recording">Įrašymo metu tylu</string>
-    <string name="summary_pref_mute_speech_while_recording">Kai programa įrašo be prijungtų ausinių, SandFly kalba tik atsakydamas į jūsų gestus, klavišus ir rašymą, o, pavyzdžiui, pranešimų nesako, kad jie nebūtų įrašyti.</string>
+    <string name="summary_pref_mute_speech_while_recording">Kai programa įrašo be prijungtų ausinių, SandFly kalba ir leidžia garsus tik reaguodamas į jūsų gestus, klavišus ir rašymą, o, pavyzdžiui, pranešimų nesako, kad jie nebūtų įrašyti.</string>
     <string name="title_pref_switch_languages">Automatiškai perjungti kalbą</string>
     <string name="title_pref_switch_dialects">Automatiškai perjungti tarmę</string>
     <string name="category_collapsed">Sutrauktas skyrius</string>
@@ -4459,4 +4459,124 @@
         <item>Kairė ranka: Q W E A S D</item>
         <item>Dešinė ranka: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">Išsaugoti sufokusuoto elemento ekrano kopiją</string>
+  <string name="screenshot_saved">Ekrano kopija išsaugota</string>
+  <string name="screenshot_secure_window">Ši programa blokuoja ekrano kopijas</string>
+  <string name="speech_equalizer_imported">Balso efektai importuoti</string>
+  <string name="speech_equalizer_file_not_read">Šis failas nėra SandFly balso efektų failas arba jo nepavyko nuskaityti</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Nepaisyti arabiškų diakritinių ženklų ir raidžių formų</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ ir ٱ atitinka ا; ى atitinka ي</string>
+  <plurals name="speech_dictionary_delete_entries">
+    <item quantity="one">Ištrinti <xliff:g id="count" example="1">%1$d</xliff:g> programos <xliff:g id="app" example="WhatsApp">%2$s</xliff:g> įrašą?</item>
+    <item quantity="few">Ištrinti visus <xliff:g id="count" example="3">%1$d</xliff:g> programos <xliff:g id="app" example="WhatsApp">%2$s</xliff:g> įrašus?</item>
+    <item quantity="many">Ištrinti visus <xliff:g id="count" example="1,5">%1$d</xliff:g> programos <xliff:g id="app" example="WhatsApp">%2$s</xliff:g> įrašo?</item>
+    <item quantity="other">Ištrinti visus <xliff:g id="count" example="12">%1$d</xliff:g> programos <xliff:g id="app" example="WhatsApp">%2$s</xliff:g> įrašų?</item>
+</plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="Programa">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">Pranešti apie įkrovimo pradžią ir pabaigą</string>
+  <string name="title_pref_announce_drag_and_drop">Pranešti apie vilkimą ir numetimą</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">Dialogo ir iššokančiųjų langų garsai pakeičia lango pakeitimo garsą</string>
+  <string name="title_pref_dialpad_digits_only">Sakyti tik skaitmenį ant numerio rinkiklio klavišų</string>
+  <string name="value_sound_or_speech_sound_and_speech">Leisti garsą ir sakyti</string>
+  <string name="title_pref_audio_ducking_level">Garso pritildymo lygis</string>
+  <string name="value_audio_ducking_level_media_volume">Medijos garsumas <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">Padidinti ryškumą, kai SandFly išjungtas arba pristabdytas</string>
+  <string name="title_pref_typing_methods_listed">Rašymo būdai, tarp kurių perjungiama</string>
+  <string name="typing_methods_listed_none">Nėra rašymo būdų, tarp kurių perjungiama</string>
+  <string name="typing_methods_listed_one">Tik vienas rašymo būdas, tarp kurių perjungiama</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>, naudojamas</string>
+  <string name="app_shortcuts_none">Nėra sparčiųjų klavišų</string>
+  <string name="shizuku_service_not_started">Shizuku nepavyko paleisti SandFly paslaugos</string>
+  <string name="shortcut_braille_command_line">Įvesti komandą Brailio raštu</string>
+  <string name="shortcut_keyboard_command_line">Įvesti komandą klaviatūra</string>
+  <string name="typed_command_prompt">Įveskite komandą</string>
+  <string name="typed_command_closed">Komandos įvedimas uždarytas</string>
+  <string name="typed_command_no_history">Nėra įvestų komandų</string>
+  <string name="shortcut_title_keyboard_keys">Klaviatūros klavišai</string>
+  <string name="shortcut_press_key_tab">Paspausti Tab</string>
+  <string name="shortcut_press_key_shift_tab">Paspausti Shift+Tab</string>
+  <string name="shortcut_press_key_escape">Paspausti Escape</string>
+  <string name="shortcut_press_key_enter">Paspausti Enter</string>
+  <string name="shortcut_press_key_up">Paspausti rodyklę aukštyn</string>
+  <string name="shortcut_press_key_down">Paspausti rodyklę žemyn</string>
+  <string name="shortcut_press_key_left">Paspausti rodyklę kairėn</string>
+  <string name="shortcut_press_key_right">Paspausti rodyklę dešinėn</string>
+  <string name="shortcut_press_key_home">Paspausti Home</string>
+  <string name="shortcut_press_key_end">Paspausti End</string>
+  <string name="shortcut_press_key_page_up">Paspausti Page Up</string>
+  <string name="shortcut_press_key_page_down">Paspausti Page Down</string>
+  <string name="shortcut_press_key_function">Paspausti F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">Paspausti Forward Delete</string>
+  <string name="shortcut_key_modifier_control">Control kitam klavišui</string>
+  <string name="shortcut_key_modifier_alt">Alt kitam klavišui</string>
+  <string name="shortcut_key_modifier_shift">Shift kitam klavišui</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> išjungtas</string>
+  <string name="keyboard_keys_need_shizuku">Klaviatūros klavišams už teksto laukų reikia Shizuku</string>
+  <string name="shortcut_toggle_braille_speech">Įjungti arba išjungti kalbos rodymą Brailio rašmenų ekrane</string>
+  <string name="braille_display_shows_speech">Brailio rašmenų ekrane rodoma kalba</string>
+  <string name="braille_display_shows_focus">Brailio rašmenų ekrane rodomas sufokusuotas elementas</string>
+  <string name="command_braille_gestures">Brailio rašto gestai</string>
+  <string name="command_no_braille_gestures">Nėra Brailio rašto gestų</string>
+  <string name="command_add_braille_gesture">Pridėti Brailio rašto gestą</string>
+  <string name="command_remove_braille_gesture">Pašalinti Brailio rašto gestą</string>
+  <string name="command_no_handwriting_gestures">Nėra rašymo ranka klaviatūros gestų</string>
+  <string name="command_add_handwriting_gesture">Pridėti rašymo ranka klaviatūros gestą</string>
+  <string name="command_remove_handwriting_gesture">Pašalinti rašymo ranka klaviatūros gestą</string>
+  <string name="braille_gesture_record_prompt">Atlikite Brailio rašto gestą</string>
+  <string name="braille_mode_typing">Rašymas</string>
+  <string name="handwriting_action_command">SandFly komanda</string>
+  <string name="shortcut_braille_notes">Atidaryti Brailio rašto užrašus</string>
+  <string name="title_pref_braille_notes">Brailio rašto užrašai</string>
+  <string name="shortcut_character_count_of_focused_item">Sufokusuoto elemento simbolių skaičius</string>
+  <plurals name="character_count_selected">
+    <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> pažymėtas</item>
+    <item quantity="few"><xliff:g id="count" example="5">%d</xliff:g> pažymėti</item>
+    <item quantity="many"><xliff:g id="count" example="5">%d</xliff:g> pažymėto</item>
+    <item quantity="other"><xliff:g id="count" example="10">%d</xliff:g> pažymėtų</item>
+</plurals>
+  <string name="value_typing_long_press_off">Išjungta</string>
+  <string name="title_pref_mirror_gestures_rtl">Atvirkštiniai gestai iš dešinės į kairę rašomomis kalbomis</string>
+  <string name="title_pref_volume_keys_text_navigation">Garsumo klavišai perkelia per tekstą</string>
+  <string name="summary_pref_volume_keys_text_navigation">Kai skaitymo valdiklis yra Simboliai, Žodžiai, Eilutės, Sakiniai arba Pastraipos, garsinimo klavišas perkelia į ankstesnį vienetą, o tylinimo – į kitą</string>
+  <string name="title_pref_volume_change_speech_locked">Sakyti garsumo pakeitimus, kai ekranas užrakintas</string>
+  <string name="title_pref_keyboard_typing_sounds">Rašymo garsai</string>
+  <string name="title_pref_speak_password_keys">Sakyti slaptažodžio klavišus be ausinių</string>
+  <string name="shortcut_typing_method_menu">Rašymo būdų meniu</string>
+  <string name="gigaam_custom_model_choose">Pasirinkite GigaAM v3 arba v4 modelio failą GGUF formatu</string>
+  <string name="gigaam_custom_model_not_gigaam">Tai ne GigaAM v3 ar v4 modelio failas GGUF formatu</string>
+  <string name="shortcut_nvda_remote_gesture_keys">Įjungti arba išjungti NVDA Remote gestų klavišus</string>
+  <string name="nvda_remote_gesture_keys_on">Gestų klavišai įjungti</string>
+  <string name="nvda_remote_gesture_keys_off">Gestų klavišai išjungti</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Pirmiausia priskirkite gestą komandai „Įjungti arba išjungti NVDA Remote gestų klavišus“</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Naudoti gestų klavišus</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Gestų klavišai</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">Atkurti gestų klavišus</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">Atkurti numatytuosius gestų klavišus?</string>
+  <string name="nvda_remote_gesture_key_modifiers">Modifikavimo klavišai</string>
+  <string name="nvda_remote_key_applications">Applications</string>
+  <string name="title_pref_nvda_remote_profiles">Ryšio profiliai</string>
+  <string name="title_pref_add_nvda_remote_profile">Pridėti ryšio profilį</string>
+  <string name="nvda_remote_profile_new_name">Ryšio profilis <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">Ryšio profilis pavadinimu <xliff:g id="name" example="Biuras">%1$s</xliff:g> jau yra</string>
+  <string name="shortcut_nvda_remote_connect_link">Prisijungti naudojant NVDA Remote nuorodą</string>
+  <string name="nvda_remote_no_link">Sufokusuotame elemente ir iškarpinėje nėra NVDA Remote nuorodos</string>
+  <string name="nvda_remote_allow_control">Leisti <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> valdyti šį telefoną?</string>
+  <string name="title_app_widgets">Programų valdikliai</string>
+  <string name="app_widgets_add">Pridėti valdiklį</string>
+  <string name="shortcut_read_app_widget">Skaityti valdiklį: <xliff:g id="name" example="Orai: Prognozė">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">Valdiklis nepasiekiamas</string>
+  <string name="app_widget_no_text">Valdiklyje nėra teksto</string>
+  <string name="app_widget_show_text">Rodyti tekstą</string>
+  <string name="app_widget_configure">Valdiklio nustatymai</string>
+  <string name="app_widget_rename">Pervardyti</string>
+  <string name="app_widget_remove">Pašalinti</string>
+  <string name="app_widget_remove_title">Pašalinti <xliff:g id="name" example="Orai: Prognozė">%1$s</xliff:g>?</string>
+  <string name="app_widget_not_added">Valdiklis nepridėtas</string>
+  <string name="app_widgets_full">Pasiektas valdiklių limitas</string>
+  <string name="app_widgets_none_installed">Nėra programų su valdikliais</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Orai">%1$s</xliff:g>: <xliff:g id="value" example="Prognozė">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Valdikliai būsenos skaityme</string>
 </resources>

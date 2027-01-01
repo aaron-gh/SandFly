@@ -74,4 +74,11 @@
     <string name="ai_service_error_with_details">AI 服务无法回答，错误 %1$d：%2$s</string>
     <string name="title_pref_ai_answer_language">AI 回答语言</string>
     <string name="ai_answer_language_source">问题或文本的语言</string>
+    <string name="gemini_api_key_hint_numbered">API 密钥 <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set"><item quantity="other">已设置 <xliff:g id="count" example="1">%1$d</xliff:g> 个密钥</item></plurals>
+    <string name="gemini_api_key_paste">粘贴密钥</string>
+    <string name="gemini_api_key_paste_empty">剪贴板为空</string>
+    <string name="gemini_api_key_paste_none_new">剪贴板中没有新密钥</string>
+    <plurals name="gemini_api_key_pasted"><item quantity="other">已粘贴 <xliff:g id="count" example="1">%1$d</xliff:g> 个密钥</item></plurals>
+    <plurals name="gemini_api_key_pasted_skipped"><item quantity="other">已粘贴 <xliff:g id="count" example="1">%1$d</xliff:g> 个密钥；其余的已略过</item></plurals>
 </resources>

@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">መክፈት</string>
     <string name="individual_vibration_braille_space_or_cursor">የብሬይል ቁልፍ ሰሌዳ፦ ክፍተት ወይም ጠቋሚን ማንቀሳቀስ</string>
     <string name="individual_vibration_braille_delete">የብሬይል ቁልፍ ሰሌዳ፦ ቁምፊ መሰረዝ</string>
+  <string name="individual_sound_password_field">የይለፍ ቃል መስክ</string>
+  <string name="individual_sound_required_field">የሚያስፈልግ መስክ</string>
+  <string name="individual_sound_progress_changed">ሂደት ተለውጧል</string>
+  <string name="individual_sound_drag_started">መጎተት ተጀምሯል</string>
+  <string name="individual_sound_drag_dropped">የተጎተተው ነገር ተጥሏል</string>
+  <string name="individual_sound_drag_cancelled">መጎተት ተሰርዟል</string>
+  <string name="individual_sound_notification_removed">ማሳወቂያ ተሰናብቷል</string>
+  <string name="individual_sound_notifications_cleared">ሁሉም ማሳወቂያዎች ጸድተዋል</string>
+  <string name="individual_sound_charging_started">ኃይል መሙላት ተጀምሯል</string>
+  <string name="individual_sound_charging_stopped">ኃይል መሙላት ቆሟል</string>
+  <string name="individual_sound_battery_low">ባትሪ ዝቅተኛ ነው</string>
+  <string name="individual_sound_quick_tasks_ended">ፈጣን ተግባራት አብቅተዋል</string>
 </resources>

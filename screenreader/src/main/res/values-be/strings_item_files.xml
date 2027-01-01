@@ -88,4 +88,13 @@
         <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> жэстаў</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> жэсту</item>
     </plurals>
+    <string name="item_file_not_utf8">Гэты файл не з’яўляецца тэкстам UTF-8 і не імпартаваны</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> запіс слоўніка ў файле адносіцца да тэксту, для якога ўжо ёсць запіс з іншай заменай.</item>
+        <item quantity="few"><xliff:g id="count" example="3">%d</xliff:g> запісы слоўніка ў файле адносяцца да тэкстаў, для якіх ужо ёсць запісы з іншай заменай.</item>
+        <item quantity="many"><xliff:g id="count" example="5">%d</xliff:g> запісаў слоўніка ў файле адносяцца да тэкстаў, для якіх ужо ёсць запісы з іншай заменай.</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> запісу слоўніка ў файле адносяцца да тэкстаў, для якіх ужо ёсць запісы з іншай заменай.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Замяніць</string>
+    <string name="item_file_keep_entries">Пакінуць існуючыя</string>
 </resources>

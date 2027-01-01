@@ -202,4 +202,6 @@
     <string name="brightness_needs_permission">ਚਮਕ ਬਦਲਣ ਲਈ ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ ਨੂੰ ਸੋਧਣ ਦਿਓ।</string>
     <string name="brightness_adaptive_on">ਚਮਕ ਬਦਲਣ ਲਈ ਅਨੁਕੂਲ ਚਮਕ ਬੰਦ ਕਰੋ।</string>
     <string name="telegram_replying_to"><xliff:g id="name" example="Ronan">%1$s</xliff:g> ਨੂੰ ਜਵਾਬ: <xliff:g id="text" example="What other features do you like?">%2$s</xliff:g></string>
+  <string name="template_accessibility_volume_change_increase"><xliff:g id="percent" example="60">%1$d</xliff:g> ਫ਼ੀਸਦ, ਪਹੁੰਚਯੋਗਤਾ ਵਾਲੀਅਮ ਵਧਾਇਆ ਗਿਆ</string>
+  <string name="template_accessibility_volume_change_decrease"><xliff:g id="percent" example="60">%1$d</xliff:g> ਫ਼ੀਸਦ, ਪਹੁੰਚਯੋਗਤਾ ਵਾਲੀਅਮ ਘਟਾਇਆ ਗਿਆ</string>
 </resources>

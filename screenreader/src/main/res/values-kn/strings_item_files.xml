@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ಜೆಸ್ಚರ್</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> ಜೆಸ್ಚರ್‌ಗಳು</item>
     </plurals>
+    <string name="item_file_not_utf8">ಈ ಫೈಲ್ UTF-8 ಪಠ್ಯವಲ್ಲ ಮತ್ತು ಇಂಪೋರ್ಟ್ ಮಾಡಲಾಗಿಲ್ಲ</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one">ಫೈಲ್‌ನಲ್ಲಿರುವ <xliff:g id="count" example="1">%d</xliff:g> ನಿಘಂಟು ನಮೂದು, ಬೇರೆ ಬದಲಿ ಪಠ್ಯದೊಂದಿಗೆ ಈಗಾಗಲೇ ನಮೂದು ಇರುವ ಪಠ್ಯಕ್ಕಾಗಿ ಇದೆ.</item>
+        <item quantity="other">ಫೈಲ್‌ನಲ್ಲಿರುವ <xliff:g id="count" example="3">%d</xliff:g> ನಿಘಂಟು ನಮೂದುಗಳು, ಬೇರೆ ಬದಲಿ ಪಠ್ಯದೊಂದಿಗೆ ಈಗಾಗಲೇ ನಮೂದು ಇರುವ ಪಠ್ಯಗಳಿಗಾಗಿ ಇವೆ.</item>
+    </plurals>
+    <string name="item_file_replace_entries">ಬದಲಾಯಿಸಿ</string>
+    <string name="item_file_keep_entries">ಇರುವುದನ್ನು ಇರಿಸಿ</string>
 </resources>

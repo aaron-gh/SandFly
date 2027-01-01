@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> bending</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> bendingar</item>
     </plurals>
+    <string name="item_file_not_utf8">Þessi skrá er ekki UTF-8-texti og var ekki flutt inn</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> orðabókarfærsla í skránni er fyrir texta sem þegar hefur færslu með annarri útskiptingu.</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> orðabókarfærslur í skránni eru fyrir texta sem þegar hafa færslu með annarri útskiptingu.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Skipta út</string>
+    <string name="item_file_keep_entries">Halda núverandi</string>
 </resources>

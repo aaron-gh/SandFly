@@ -67,4 +67,20 @@
     <string name="ai_service_error_with_details">AI кызматы жооп бере алган жок, ката <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">AI жоопторунун тили</string>
     <string name="ai_answer_language_source">Суроонун же тексттин тили</string>
+    <string name="gemini_api_key_hint_numbered">API ачкычы <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set">
+    <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ачкыч коюлду</item>
+    <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> ачкыч коюлду</item>
+</plurals>
+    <string name="gemini_api_key_paste">Ачкычтарды чаптоо</string>
+    <string name="gemini_api_key_paste_empty">Алмашуу буфери бош</string>
+    <string name="gemini_api_key_paste_none_new">Алмашуу буферинде жаңы ачкычтар жок</string>
+    <plurals name="gemini_api_key_pasted">
+    <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ачкыч чапталды</item>
+    <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> ачкыч чапталды</item>
+</plurals>
+    <plurals name="gemini_api_key_pasted_skipped">
+    <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ачкыч чапталды; калгандары кошулган жок</item>
+    <item quantity="other"><xliff:g id="count" example="50">%1$d</xliff:g> ачкыч чапталды; калгандары кошулган жок</item>
+</plurals>
 </resources>

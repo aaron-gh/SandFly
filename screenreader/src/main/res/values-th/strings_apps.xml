@@ -10,4 +10,5 @@
   <string name="value_stream_notification">การแจ้งเตือน</string>
   <string name="value_stream_dtmf">แตะปุ่มสัญญาณเสียงสำหรับโทร</string>
   <string name="value_stream_accessibility">การช่วยเหลือพิเศษ</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> เปอร์เซ็นต์, ระดับเสียง<xliff:g id="stream_name" example="เพลง">%1$s</xliff:g></string>
 </resources>

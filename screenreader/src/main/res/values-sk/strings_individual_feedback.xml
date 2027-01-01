@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Odomknutie</string>
     <string name="individual_vibration_braille_space_or_cursor">Braillovská klávesnica: medzera alebo posun kurzora</string>
     <string name="individual_vibration_braille_delete">Braillovská klávesnica: odstránenie znaku</string>
+  <string name="individual_sound_password_field">Pole hesla</string>
+  <string name="individual_sound_required_field">Povinné pole</string>
+  <string name="individual_sound_progress_changed">Zmena priebehu</string>
+  <string name="individual_sound_drag_started">Presúvanie začaté</string>
+  <string name="individual_sound_drag_dropped">Presúvaná položka pustená</string>
+  <string name="individual_sound_drag_cancelled">Presúvanie zrušené</string>
+  <string name="individual_sound_notification_removed">Upozornenie zavreté</string>
+  <string name="individual_sound_notifications_cleared">Všetky upozornenia vymazané</string>
+  <string name="individual_sound_charging_started">Nabíjanie začaté</string>
+  <string name="individual_sound_charging_stopped">Nabíjanie ukončené</string>
+  <string name="individual_sound_battery_low">Nízky stav batérie</string>
+  <string name="individual_sound_quick_tasks_ended">Rýchle úlohy ukončené</string>
 </resources>

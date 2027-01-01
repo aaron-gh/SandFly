@@ -67,4 +67,23 @@
     <string name="ai_service_error_with_details">El servei d\'IA no ha pogut respondre, error <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">Idioma de les respostes de la IA</string>
     <string name="ai_answer_language_source">Idioma de la pregunta o del text</string>
+    <string name="gemini_api_key_hint_numbered">Clau d\'API <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> clau definida</item>
+        <item quantity="many"><xliff:g id="count" example="3">%1$d</xliff:g> claus definides</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> claus definides</item>
+    </plurals>
+    <string name="gemini_api_key_paste">Enganxa les claus</string>
+    <string name="gemini_api_key_paste_empty">El porta-retalls és buit</string>
+    <string name="gemini_api_key_paste_none_new">No hi ha claus noves al porta-retalls</string>
+    <plurals name="gemini_api_key_pasted">
+        <item quantity="one">S\'ha enganxat <xliff:g id="count" example="1">%1$d</xliff:g> clau</item>
+        <item quantity="many">S\'han enganxat <xliff:g id="count" example="3">%1$d</xliff:g> claus</item>
+        <item quantity="other">S\'han enganxat <xliff:g id="count" example="3">%1$d</xliff:g> claus</item>
+    </plurals>
+    <plurals name="gemini_api_key_pasted_skipped">
+        <item quantity="one">S\'ha enganxat <xliff:g id="count" example="1">%1$d</xliff:g> clau; la resta s\'ha omès</item>
+        <item quantity="many">S\'han enganxat <xliff:g id="count" example="50">%1$d</xliff:g> claus; la resta s\'ha omès</item>
+        <item quantity="other">S\'han enganxat <xliff:g id="count" example="50">%1$d</xliff:g> claus; la resta s\'ha omès</item>
+    </plurals>
 </resources>

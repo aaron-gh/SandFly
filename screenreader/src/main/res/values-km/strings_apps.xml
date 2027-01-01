@@ -10,4 +10,5 @@
   <string name="value_stream_notification">ការ​ជូនដំណឹង</string>
   <string name="value_stream_dtmf">សំឡេង​ពេល​ចុច</string>
   <string name="value_stream_accessibility">ភាព​ងាយស្រួល</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> ភាគរយ, កម្រិតសំឡេង<xliff:g id="stream_name" example="តន្ត្រី">%1$s</xliff:g></string>
 </resources>

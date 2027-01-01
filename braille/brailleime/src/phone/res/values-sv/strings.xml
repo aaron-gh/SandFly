@@ -277,4 +277,15 @@
     <string name="title_pref_ignored_edge_right">Höger kant</string>
     <string name="value_ignored_edge_off">Av</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
+  <string name="title_pref_braille_expand_abbreviations">Expandera förkortningar</string>
+  <string name="title_pref_braille_abbreviations">Förkortningar</string>
+  <string name="title_pref_dot_hold_delay">Fördröjning för hållna punkter</string>
+  <string name="value_dot_hold_delay_system">Systemstandard (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe">Svep åt <xliff:g id="direction" example="höger">%1$s</xliff:g> från <xliff:g id="dot" example="punkt 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">SandFly-kommandon</string>
+  <string name="braille_gesture_add_command">Lägg till kommando</string>
+  <string name="braille_gesture_change_command">Ändra kommando</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">Svep från en punkt</string>
+  <string name="custom_gesture_conflict_replace">Den här rörelsen används för ”<xliff:g id="action" example="Lägg till blanksteg">%1$s</xliff:g>”. Vill du ersätta den?</string>
 </resources>

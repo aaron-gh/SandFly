@@ -277,4 +277,15 @@
     <string name="title_pref_ignored_edge_right">જમણી ધાર</string>
     <string name="value_ignored_edge_off">બંધ</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> સે.મી</string>
+  <string name="title_pref_braille_expand_abbreviations">સંક્ષિપ્ત રૂપો વિસ્તારો</string>
+  <string name="title_pref_braille_abbreviations">સંક્ષિપ્ત રૂપો</string>
+  <string name="title_pref_dot_hold_delay">ડોટ દબાવી રાખવાનો વિલંબ</string>
+  <string name="value_dot_hold_delay_system">સિસ્ટમ ડિફૉલ્ટ (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe"><xliff:g id="dot" example="dot 4">%2$s</xliff:g> પરથી <xliff:g id="direction" example="right">%1$s</xliff:g> સ્વાઇપ કરો</string>
+  <string name="braille_keyboard_sandfly_commands">SandFly આદેશો</string>
+  <string name="braille_gesture_add_command">આદેશ ઉમેરો</string>
+  <string name="braille_gesture_change_command">આદેશ બદલો</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">ડોટ પરથી સ્વાઇપ કરો</string>
+  <string name="custom_gesture_conflict_replace">આ સંકેતનો ઉપયોગ \"<xliff:g id="action" example="Add space">%1$s</xliff:g>\" માટે થાય છે. તેને બદલીએ?</string>
 </resources>

@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">ביטול נעילה</string>
     <string name="individual_vibration_braille_space_or_cursor">מקלדת ברייל: רווח או הזזת הסמן</string>
     <string name="individual_vibration_braille_delete">מקלדת ברייל: מחיקת תו</string>
+  <string name="individual_sound_password_field">שדה סיסמה</string>
+  <string name="individual_sound_required_field">שדה חובה</string>
+  <string name="individual_sound_progress_changed">ההתקדמות השתנתה</string>
+  <string name="individual_sound_drag_started">הגרירה התחילה</string>
+  <string name="individual_sound_drag_dropped">הפריט הגרור שוחרר</string>
+  <string name="individual_sound_drag_cancelled">הגרירה בוטלה</string>
+  <string name="individual_sound_notification_removed">ההתראה נסגרה</string>
+  <string name="individual_sound_notifications_cleared">כל ההתראות נוקו</string>
+  <string name="individual_sound_charging_started">הטעינה התחילה</string>
+  <string name="individual_sound_charging_stopped">הטעינה הופסקה</string>
+  <string name="individual_sound_battery_low">סוללה חלשה</string>
+  <string name="individual_sound_quick_tasks_ended">המשימות המהירות הסתיימו</string>
 </resources>

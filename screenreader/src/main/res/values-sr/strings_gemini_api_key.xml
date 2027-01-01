@@ -67,4 +67,11 @@
     <string name="ai_service_error_with_details">АИ услуга није могла да одговори, грешка <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">Језик АИ одговора</string>
     <string name="ai_answer_language_source">Језик питања или текста</string>
+    <string name="gemini_api_key_hint_numbered">API кључ <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set"><item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> кључ је подешен</item><item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> кључа су подешена</item><item quantity="other"><xliff:g id="count" example="5">%1$d</xliff:g> кључева је подешено</item></plurals>
+    <string name="gemini_api_key_paste">Налепи кључеве</string>
+    <string name="gemini_api_key_paste_empty">Привремена меморија је празна</string>
+    <string name="gemini_api_key_paste_none_new">Нема нових кључева у привременој меморији</string>
+    <plurals name="gemini_api_key_pasted"><item quantity="one">Налепљен је <xliff:g id="count" example="1">%1$d</xliff:g> кључ</item><item quantity="few">Налепљена су <xliff:g id="count" example="3">%1$d</xliff:g> кључа</item><item quantity="other">Налепљено је <xliff:g id="count" example="5">%1$d</xliff:g> кључева</item></plurals>
+    <plurals name="gemini_api_key_pasted_skipped"><item quantity="one">Налепљен је <xliff:g id="count" example="1">%1$d</xliff:g> кључ; остали су изостављени</item><item quantity="few">Налепљена су <xliff:g id="count" example="3">%1$d</xliff:g> кључа; остали су изостављени</item><item quantity="other">Налепљено је <xliff:g id="count" example="50">%1$d</xliff:g> кључева; остали су изостављени</item></plurals>
 </resources>

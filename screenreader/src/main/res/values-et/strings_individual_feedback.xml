@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Avamine</string>
     <string name="individual_vibration_braille_space_or_cursor">Braille klaviatuur: tühik või kursori liigutamine</string>
     <string name="individual_vibration_braille_delete">Braille klaviatuur: tähemärgi kustutamine</string>
+  <string name="individual_sound_password_field">Paroolväli</string>
+  <string name="individual_sound_required_field">Kohustuslik väli</string>
+  <string name="individual_sound_progress_changed">Edenemine muutus</string>
+  <string name="individual_sound_drag_started">Lohistamine algas</string>
+  <string name="individual_sound_drag_dropped">Lohistatud üksus kukutati</string>
+  <string name="individual_sound_drag_cancelled">Lohistamine tühistati</string>
+  <string name="individual_sound_notification_removed">Märguandest loobuti</string>
+  <string name="individual_sound_notifications_cleared">Kõik märguanded kustutati</string>
+  <string name="individual_sound_charging_started">Laadimine algas</string>
+  <string name="individual_sound_charging_stopped">Laadimine lõppes</string>
+  <string name="individual_sound_battery_low">Aku tühjenemas</string>
+  <string name="individual_sound_quick_tasks_ended">Kiirtoimingud lõppesid</string>
 </resources>

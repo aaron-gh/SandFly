@@ -20,4 +20,5 @@
     <string name="individual_sound_control_list_item">Kontrolelementlyd: listepunkt</string>
     <string name="individual_sound_control_tree_item">Kontrolelementlyd: træelement</string>
     <string name="pref_control_sounds_3d_headphones_centred">Med hovedtelefoner, ellers i midten</string>
+    <string name="individual_sound_control_progress_bar">Kontrolelementlyd: statuslinje</string>
 </resources>

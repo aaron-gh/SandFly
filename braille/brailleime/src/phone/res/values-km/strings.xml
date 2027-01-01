@@ -276,4 +276,15 @@
     <string name="title_pref_ignored_edge_right">គែមខាងស្ដាំ</string>
     <string name="value_ignored_edge_off">បិទ</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> សង់ទីម៉ែត្រ</string>
+  <string name="title_pref_braille_expand_abbreviations">ពង្រីកអក្សរកាត់</string>
+  <string name="title_pref_braille_abbreviations">អក្សរកាត់</string>
+  <string name="title_pref_dot_hold_delay">ការពន្យារពេលសង្កត់ចំណុច</string>
+  <string name="value_dot_hold_delay_system">លំនាំដើមប្រព័ន្ធ (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe">អូសទៅ<xliff:g id="direction" example="ស្ដាំ">%1$s</xliff:g> ពី<xliff:g id="dot" example="ចំណុច 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">ពាក្យបញ្ជា SandFly</string>
+  <string name="braille_gesture_add_command">បន្ថែមពាក្យបញ្ជា</string>
+  <string name="braille_gesture_change_command">ប្ដូរពាក្យបញ្ជា</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">អូសពីចំណុចមួយ</string>
+  <string name="custom_gesture_conflict_replace">ចលនានេះកំពុងត្រូវបានប្រើសម្រាប់ \"<xliff:g id="action" example="បន្ថែមដកឃ្លា">%1$s</xliff:g>\"។ ជំនួសវាឬ?</string>
 </resources>

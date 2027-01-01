@@ -1348,7 +1348,7 @@
     <string name="battery_optimization_notification_title">ব্যাটারি অপ্টিমাইজেশন SandFly বন্ধ করে দিতে পারে</string>
     <string name="battery_optimization_notification_text">এই ফোনে স্ক্রিন বন্ধ হওয়ার পরে ব্যাটারি সেভার SandFly বন্ধ করে দিতে পারে, ফলে আবার চালু না করা পর্যন্ত কোনও স্পিচ আউটপুট হয় না। ব্যাটারি অপ্টিমাইজেশন খুলতে ট্যাপ করুন, সব অ্যাপ বেছে নিন, SandFly খুঁজুন এবং অপ্টিমাইজ করবেন না বেছে নিন।</string>
     <string name="title_pref_mute_speech_while_recording">রেকর্ড করার সময় স্পিচ বন্ধ রাখুন</string>
-    <string name="summary_pref_mute_speech_while_recording">হেডফোন কানেক্ট না থাকা অবস্থায় কোনও অ্যাপ রেকর্ড করলে, SandFly শুধু আপনার জেসচার, কী ও টাইপিংয়ের উত্তরে স্পিচ আউটপুট দেয় এবং বিজ্ঞপ্তির মতো জিনিস বলে না, যাতে সেগুলি রেকর্ড না হয়।</string>
+    <string name="summary_pref_mute_speech_while_recording">হেডফোন কানেক্ট না থাকা অবস্থায় কোনো অ্যাপ রেকর্ড করলে, SandFly শুধু আপনার জেসচার, কী ও টাইপিংয়ের উত্তরে কথা বলে ও সাউন্ড চালায়, এবং বিজ্ঞপ্তির মতো জিনিসের জন্য নীরব থাকে, যাতে সেগুলি রেকর্ড না হয়।</string>
     <string name="title_pref_switch_languages">অটোমেটিক ভাষা পরিবর্তন করুন</string>
     <string name="title_pref_switch_dialects">অটোমেটিক উপভাষা পরিবর্তন করুন</string>
     <string name="category_collapsed">সংকুচিত</string>
@@ -4402,4 +4402,114 @@
         <item>বাম হাত: Q W E A S D</item>
         <item>ডান হাত: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">ফোকাস করা আইটেমের স্ক্রিনশট সেভ করুন</string>
+  <string name="screenshot_saved">স্ক্রিনশট সেভ করা হয়েছে</string>
+  <string name="screenshot_secure_window">এই অ্যাপ স্ক্রিনশট ব্লক করে</string>
+  <string name="speech_equalizer_imported">ভয়েস এফেক্ট ইমপোর্ট করা হয়েছে</string>
+  <string name="speech_equalizer_file_not_read">এই ফাইলটি SandFly-এর ভয়েস এফেক্ট ফাইল নয়, অথবা পড়া যায়নি</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">আরবি ডায়াক্রিটিক ও অক্ষরের রূপ উপেক্ষা করুন</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ ও ٱ, ا-এর সাথে মেলে; ى, ي-এর সাথে মেলে</string>
+  <plurals name="speech_dictionary_delete_entries"><item quantity="one"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g>-এর <xliff:g id="count" example="1">%1$d</xliff:g>টি এন্ট্রি মুছবেন?</item><item quantity="other"><xliff:g id="app" example="WhatsApp">%2$s</xliff:g>-এর সব <xliff:g id="count" example="12">%1$d</xliff:g>টি এন্ট্রি মুছবেন?</item></plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="অ্যাপ">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">চার্জিং শুরু বা বন্ধ হওয়া ঘোষণা করুন</string>
+  <string name="title_pref_announce_drag_and_drop">টেনে আনা ও ড্রপ করা ঘোষণা করুন</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">ডায়ালগ ও পপ-আপের সাউন্ড উইন্ডো পরিবর্তনের বদলে চালান</string>
+  <string name="title_pref_dialpad_digits_only">ডায়ালপ্যাডের কী-তে শুধু অঙ্কটি বলুন</string>
+  <string name="value_sound_or_speech_sound_and_speech">সাউন্ড চালান ও বলুন</string>
+  <string name="title_pref_audio_ducking_level">অডিও ডাকিংয়ের লেভেল</string>
+  <string name="value_audio_ducking_level_media_volume">মিডিয়া ভলিউম <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">SandFly বন্ধ বা পজ থাকার সময় উজ্জ্বলতা বাড়ান</string>
+  <string name="title_pref_typing_methods_listed">যেসব টাইপ করার পদ্ধতির মধ্যে পাল্টানো যায়</string>
+  <string name="typing_methods_listed_none">পাল্টানোর জন্য কোনো টাইপ করার পদ্ধতি নেই</string>
+  <string name="typing_methods_listed_one">পাল্টানোর জন্য শুধু একটি টাইপ করার পদ্ধতি আছে</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>, ব্যবহার করা হচ্ছে</string>
+  <string name="app_shortcuts_none">কোনো শর্টকাট নেই</string>
+  <string name="shizuku_service_not_started">Shizuku, SandFly-এর পরিষেবা চালু করতে পারেনি</string>
+  <string name="shortcut_braille_command_line">ব্রেইলে একটি কমান্ড টাইপ করুন</string>
+  <string name="shortcut_keyboard_command_line">কীবোর্ডে একটি কমান্ড টাইপ করুন</string>
+  <string name="typed_command_prompt">একটি কমান্ড টাইপ করুন</string>
+  <string name="typed_command_closed">কমান্ড লেখা বন্ধ হয়েছে</string>
+  <string name="typed_command_no_history">কোনো টাইপ করা কমান্ড নেই</string>
+  <string name="shortcut_title_keyboard_keys">কীবোর্ডের কী</string>
+  <string name="shortcut_press_key_tab">Tab প্রেস করুন</string>
+  <string name="shortcut_press_key_shift_tab">Shift+Tab প্রেস করুন</string>
+  <string name="shortcut_press_key_escape">Escape প্রেস করুন</string>
+  <string name="shortcut_press_key_enter">Enter প্রেস করুন</string>
+  <string name="shortcut_press_key_up">উপরের অ্যারো কী প্রেস করুন</string>
+  <string name="shortcut_press_key_down">নিচের অ্যারো কী প্রেস করুন</string>
+  <string name="shortcut_press_key_left">বাঁ অ্যারো কী প্রেস করুন</string>
+  <string name="shortcut_press_key_right">ডান অ্যারো কী প্রেস করুন</string>
+  <string name="shortcut_press_key_home">Home প্রেস করুন</string>
+  <string name="shortcut_press_key_end">End প্রেস করুন</string>
+  <string name="shortcut_press_key_page_up">Page Up প্রেস করুন</string>
+  <string name="shortcut_press_key_page_down">Page Down প্রেস করুন</string>
+  <string name="shortcut_press_key_function">F%1$d প্রেস করুন</string>
+  <string name="shortcut_press_key_forward_delete">Forward Delete প্রেস করুন</string>
+  <string name="shortcut_key_modifier_control">পরের কী-এর জন্য Control</string>
+  <string name="shortcut_key_modifier_alt">পরের কী-এর জন্য Alt</string>
+  <string name="shortcut_key_modifier_shift">পরের কী-এর জন্য Shift</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> বন্ধ</string>
+  <string name="keyboard_keys_need_shizuku">টেক্সট ফিল্ডের বাইরে কীবোর্ডের কী-এর জন্য Shizuku দরকার</string>
+  <string name="shortcut_toggle_braille_speech">ব্রেইল ডিসপ্লেতে স্পিচ দেখানো চালু বা বন্ধ করুন</string>
+  <string name="braille_display_shows_speech">ব্রেইল ডিসপ্লে স্পিচ দেখাচ্ছে</string>
+  <string name="braille_display_shows_focus">ব্রেইল ডিসপ্লে ফোকাস করা আইটেম দেখাচ্ছে</string>
+  <string name="command_braille_gestures">ব্রেইল জেসচার</string>
+  <string name="command_no_braille_gestures">কোনো ব্রেইল জেসচার নেই</string>
+  <string name="command_add_braille_gesture">ব্রেইল জেসচার যোগ করুন</string>
+  <string name="command_remove_braille_gesture">ব্রেইল জেসচার সরান</string>
+  <string name="command_no_handwriting_gestures">হাতের লেখা কীবোর্ডের কোনো জেসচার নেই</string>
+  <string name="command_add_handwriting_gesture">হাতের লেখা কীবোর্ডের জেসচার যোগ করুন</string>
+  <string name="command_remove_handwriting_gesture">হাতের লেখা কীবোর্ডের জেসচার সরান</string>
+  <string name="braille_gesture_record_prompt">ব্রেইল জেসচারটি করুন</string>
+  <string name="braille_mode_typing">টাইপিং</string>
+  <string name="handwriting_action_command">SandFly কমান্ড</string>
+  <string name="shortcut_braille_notes">ব্রেইল নোট খুলুন</string>
+  <string name="title_pref_braille_notes">ব্রেইল নোট</string>
+  <string name="shortcut_character_count_of_focused_item">ফোকাস করা আইটেমের অক্ষর সংখ্যা</string>
+  <plurals name="character_count_selected"><item quantity="one"><xliff:g id="count" example="1">%d</xliff:g>টি বেছে নেওয়া হয়েছে</item><item quantity="other"><xliff:g id="count" example="5">%d</xliff:g>টি বেছে নেওয়া হয়েছে</item></plurals>
+  <string name="value_typing_long_press_off">বন্ধ</string>
+  <string name="title_pref_mirror_gestures_rtl">ডান থেকে বাঁয়ে লেখা ভাষায় জেসচার মিরর করুন</string>
+  <string name="title_pref_volume_keys_text_navigation">ভলিউম কী দিয়ে টেক্সটে সরানো</string>
+  <string name="summary_pref_volume_keys_text_navigation">রিডিং কন্ট্রোল অক্ষর, শব্দ, লাইন, বাক্য বা অনুচ্ছেদ থাকার সময় ভলিউম আপ আগেরটিতে এবং ভলিউম ডাউন পরেরটিতে সরায়</string>
+  <string name="title_pref_volume_change_speech_locked">স্ক্রিন লক থাকার সময় ভলিউম পরিবর্তন বলুন</string>
+  <string name="title_pref_keyboard_typing_sounds">টাইপ করার শব্দ</string>
+  <string name="title_pref_speak_password_keys">হেডফোন ছাড়া পাসওয়ার্ডের কী বলুন</string>
+  <string name="shortcut_typing_method_menu">টাইপ করার পদ্ধতির মেনু</string>
+  <string name="gigaam_custom_model_choose">GGUF ফর্ম্যাটে একটি GigaAM v3 বা v4 মডেল ফাইল বেছে নিন</string>
+  <string name="gigaam_custom_model_not_gigaam">GGUF ফর্ম্যাটে GigaAM v3 বা v4 মডেল ফাইল নয়</string>
+  <string name="shortcut_nvda_remote_gesture_keys">NVDA Remote জেসচার কী চালু বা বন্ধ করুন</string>
+  <string name="nvda_remote_gesture_keys_on">জেসচার কী চালু</string>
+  <string name="nvda_remote_gesture_keys_off">জেসচার কী বন্ধ</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">প্রথমে NVDA Remote জেসচার কী চালু বা বন্ধ করুন-এ একটি জেসচার দিন</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">জেসচার কী ব্যবহার করুন</string>
+  <string name="title_pref_nvda_remote_gesture_keys">জেসচার কী</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">জেসচার কী রিসেট করুন</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">জেসচার কী ডিফল্ট কী-তে রিসেট করবেন?</string>
+  <string name="nvda_remote_gesture_key_modifiers">মডিফায়ার কী</string>
+  <string name="nvda_remote_key_applications">Applications</string>
+  <string name="title_pref_nvda_remote_profiles">কানেকশন প্রোফাইল</string>
+  <string name="title_pref_add_nvda_remote_profile">কানেকশন প্রোফাইল যোগ করুন</string>
+  <string name="nvda_remote_profile_new_name">কানেকশন প্রোফাইল <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken"><xliff:g id="name" example="Office">%1$s</xliff:g> নামে একটি কানেকশন প্রোফাইল আগে থেকেই আছে</string>
+  <string name="shortcut_nvda_remote_connect_link">NVDA Remote লিঙ্ক দিয়ে কানেক্ট করুন</string>
+  <string name="nvda_remote_no_link">ফোকাস করা আইটেমে বা ক্লিপবোর্ডে কোনো NVDA Remote লিঙ্ক নেই</string>
+  <string name="nvda_remote_allow_control"><xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g>-কে এই ফোন নিয়ন্ত্রণ করার অনুমতি দেবেন?</string>
+  <string name="title_app_widgets">অ্যাপ উইজেট</string>
+  <string name="app_widgets_add">উইজেট যোগ করুন</string>
+  <string name="shortcut_read_app_widget">উইজেট পড়ুন: <xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">উইজেট উপলভ্য নয়</string>
+  <string name="app_widget_no_text">উইজেটে কোনো টেক্সট নেই</string>
+  <string name="app_widget_show_text">টেক্সট দেখান</string>
+  <string name="app_widget_configure">উইজেটের সেটিংস</string>
+  <string name="app_widget_rename">নাম পরিবর্তন করুন</string>
+  <string name="app_widget_remove">সরান</string>
+  <string name="app_widget_remove_title"><xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g> সরাবেন?</string>
+  <string name="app_widget_not_added">উইজেট যোগ করা হয়নি</string>
+  <string name="app_widgets_full">উইজেটের সীমায় পৌঁছে গেছে</string>
+  <string name="app_widgets_none_installed">উইজেট আছে এমন কোনো অ্যাপ নেই</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Weather">%1$s</xliff:g>: <xliff:g id="value" example="Forecast">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">স্ট্যাটাস পড়ায় উইজেট</string>
 </resources>

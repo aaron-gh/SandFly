@@ -202,4 +202,6 @@
     <string name="brightness_needs_permission">തെളിച്ചം മാറ്റാൻ സിസ്റ്റം ക്രമീകരണങ്ങൾ പരിഷ്ക്കരിക്കാൻ അനുവദിക്കുക.</string>
     <string name="brightness_adaptive_on">തെളിച്ചം മാറ്റാൻ അഡാപ്റ്റീവ് തെളിച്ചം ഓഫാക്കുക.</string>
     <string name="telegram_replying_to"><xliff:g id="name" example="Ronan">%1$s</xliff:g> ന് മറുപടി: <xliff:g id="text" example="What other features do you like?">%2$s</xliff:g></string>
+  <string name="template_accessibility_volume_change_increase"><xliff:g id="percent" example="60">%1$d</xliff:g> ശതമാനം, ഉപയോഗസഹായി വോളിയം കൂട്ടി</string>
+  <string name="template_accessibility_volume_change_decrease"><xliff:g id="percent" example="60">%1$d</xliff:g> ശതമാനം, ഉപയോഗസഹായി വോളിയം കുറച്ചു</string>
 </resources>

@@ -67,4 +67,11 @@
     <string name="ai_service_error_with_details">Dịch vụ AI không trả lời được, lỗi <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">Ngôn ngữ của câu trả lời AI</string>
     <string name="ai_answer_language_source">Ngôn ngữ của câu hỏi hoặc văn bản</string>
+    <string name="gemini_api_key_hint_numbered">Khoá API <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set"><item quantity="other">Đã đặt <xliff:g id="count" example="3">%1$d</xliff:g> khoá</item></plurals>
+    <string name="gemini_api_key_paste">Dán khoá</string>
+    <string name="gemini_api_key_paste_empty">Bảng nhớ tạm trống</string>
+    <string name="gemini_api_key_paste_none_new">Không có khoá mới trên bảng nhớ tạm</string>
+    <plurals name="gemini_api_key_pasted"><item quantity="other">Đã dán <xliff:g id="count" example="3">%1$d</xliff:g> khoá</item></plurals>
+    <plurals name="gemini_api_key_pasted_skipped"><item quantity="other">Đã dán <xliff:g id="count" example="50">%1$d</xliff:g> khoá; các khoá khác bị bỏ qua</item></plurals>
 </resources>

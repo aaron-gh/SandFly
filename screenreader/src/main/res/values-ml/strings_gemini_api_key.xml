@@ -67,4 +67,20 @@
     <string name="ai_service_error_with_details">AI സേവനത്തിന് ഉത്തരം നൽകാനായില്ല, പിശക് <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">AI ഉത്തരങ്ങളുടെ ഭാഷ</string>
     <string name="ai_answer_language_source">ചോദ്യത്തിന്റെ അല്ലെങ്കിൽ ടെക്സ്റ്റിന്റെ ഭാഷ</string>
+    <string name="gemini_api_key_hint_numbered">API കീ <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> കീ സജ്ജമാക്കി</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> കീകൾ സജ്ജമാക്കി</item>
+    </plurals>
+    <string name="gemini_api_key_paste">കീകൾ ഒട്ടിക്കുക</string>
+    <string name="gemini_api_key_paste_empty">ക്ലിപ്പ്ബോർഡ് ശൂന്യമാണ്</string>
+    <string name="gemini_api_key_paste_none_new">ക്ലിപ്പ്ബോർഡിൽ പുതിയ കീകളില്ല</string>
+    <plurals name="gemini_api_key_pasted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> കീ ഒട്ടിച്ചു</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> കീകൾ ഒട്ടിച്ചു</item>
+    </plurals>
+    <plurals name="gemini_api_key_pasted_skipped">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> കീ ഒട്ടിച്ചു; മറ്റുള്ളവ ഒഴിവാക്കി</item>
+        <item quantity="other"><xliff:g id="count" example="50">%1$d</xliff:g> കീകൾ ഒട്ടിച്ചു; മറ്റുള്ളവ ഒഴിവാക്കി</item>
+    </plurals>
 </resources>

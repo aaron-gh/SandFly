@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">განბლოკვა</string>
     <string name="individual_vibration_braille_space_or_cursor">ბრაილის კლავიატურა: ჰარი ან კურსორის გადაადგილება</string>
     <string name="individual_vibration_braille_delete">ბრაილის კლავიატურა: სიმბოლოს წაშლა</string>
+  <string name="individual_sound_password_field">პაროლის ველი</string>
+  <string name="individual_sound_required_field">სავალდებულო ველი</string>
+  <string name="individual_sound_progress_changed">პროგრესი შეიცვალა</string>
+  <string name="individual_sound_drag_started">ჩავლება დაიწყო</string>
+  <string name="individual_sound_drag_dropped">ჩავლებული ერთეული ჩაგდებულია</string>
+  <string name="individual_sound_drag_cancelled">ჩავლება გაუქმდა</string>
+  <string name="individual_sound_notification_removed">შეტყობინება მოცილებულია</string>
+  <string name="individual_sound_notifications_cleared">ყველა შეტყობინება გასუფთავდა</string>
+  <string name="individual_sound_charging_started">დატენვა დაიწყო</string>
+  <string name="individual_sound_charging_stopped">დატენვა შეწყდა</string>
+  <string name="individual_sound_battery_low">დაბალი ბატარეა</string>
+  <string name="individual_sound_quick_tasks_ended">სწრაფი ამოცანები დასრულდა</string>
 </resources>

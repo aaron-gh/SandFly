@@ -63,4 +63,16 @@
     <string name="individual_sound_unlock">Odblokowanie</string>
     <string name="individual_vibration_braille_space_or_cursor">Klawiatura brajlowska: spacja lub przesunięcie kursora</string>
     <string name="individual_vibration_braille_delete">Klawiatura brajlowska: usuwanie znaku</string>
+  <string name="individual_sound_password_field">Pole hasła</string>
+  <string name="individual_sound_required_field">Pole wymagane</string>
+  <string name="individual_sound_progress_changed">Zmiana postępu</string>
+  <string name="individual_sound_drag_started">Rozpoczęcie przeciągania</string>
+  <string name="individual_sound_drag_dropped">Upuszczenie przeciąganego elementu</string>
+  <string name="individual_sound_drag_cancelled">Anulowanie przeciągania</string>
+  <string name="individual_sound_notification_removed">Odrzucenie powiadomienia</string>
+  <string name="individual_sound_notifications_cleared">Usunięcie wszystkich powiadomień</string>
+  <string name="individual_sound_charging_started">Rozpoczęcie ładowania</string>
+  <string name="individual_sound_charging_stopped">Zakończenie ładowania</string>
+  <string name="individual_sound_battery_low">Niski poziom baterii</string>
+  <string name="individual_sound_quick_tasks_ended">Zakończenie Szybkich zadań</string>
 </resources>

@@ -276,4 +276,15 @@
     <string name="title_pref_ignored_edge_right">右邊緣</string>
     <string name="value_ignored_edge_off">關閉</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> 厘米</string>
+  <string name="title_pref_braille_expand_abbreviations">展開縮寫</string>
+  <string name="title_pref_braille_abbreviations">縮寫</string>
+  <string name="title_pref_dot_hold_delay">按住點的延遲時間</string>
+  <string name="value_dot_hold_delay_system">系統預設（<xliff:g id="milliseconds" example="400">%1$s</xliff:g> 毫秒）</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> 毫秒</string>
+  <string name="gesture_dot_start_swipe">從<xliff:g id="dot" example="第 4 點">%2$s</xliff:g>向<xliff:g id="direction" example="右">%1$s</xliff:g>滑動</string>
+  <string name="braille_keyboard_sandfly_commands">SandFly 命令</string>
+  <string name="braille_gesture_add_command">新增命令</string>
+  <string name="braille_gesture_change_command">變更命令</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">從點開始滑動</string>
+  <string name="custom_gesture_conflict_replace">此手勢已用於「<xliff:g id="action" example="新增空格">%1$s</xliff:g>」。要取代嗎？</string>
 </resources>

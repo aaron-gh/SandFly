@@ -277,4 +277,15 @@
     <string name="title_pref_ignored_edge_right">Ukingo wa kulia</string>
     <string name="value_ignored_edge_off">Zima</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
+  <string name="title_pref_braille_expand_abbreviations">Panua vifupisho</string>
+  <string name="title_pref_braille_abbreviations">Vifupisho</string>
+  <string name="title_pref_dot_hold_delay">Muda wa kushikilia nukta</string>
+  <string name="value_dot_hold_delay_system">Chaguomsingi ya mfumo (ms <xliff:g id="milliseconds" example="400">%1$s</xliff:g>)</string>
+  <string name="value_dot_hold_delay_ms">ms <xliff:g id="milliseconds" example="300">%1$s</xliff:g></string>
+  <string name="gesture_dot_start_swipe">Telezesha <xliff:g id="direction" example="kulia">%1$s</xliff:g> kutoka <xliff:g id="dot" example="nukta 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">Amri za SandFly</string>
+  <string name="braille_gesture_add_command">Ongeza amri</string>
+  <string name="braille_gesture_change_command">Badilisha amri</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">Telezesha kutoka kwenye nukta</string>
+  <string name="custom_gesture_conflict_replace">Ishara hii inatumika kwa \"<xliff:g id="action" example="Ongeza nafasi">%1$s</xliff:g>\". Ungependa kuibadilisha?</string>
 </resources>

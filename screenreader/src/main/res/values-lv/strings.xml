@@ -1372,7 +1372,7 @@
     <string name="battery_optimization_notification_title">Akumulatora optimizācija var apturēt SandFly</string>
     <string name="battery_optimization_notification_text">Šajā tālrunī akumulatora jaudas taupīšanas režīms var apturēt SandFly pēc ekrāna izslēgšanas, tāpēc tas apklust, līdz tiek restartēts. Pieskarieties, lai atvērtu akumulatora optimizāciju, izvēlieties Visas lietotnes, atrodiet SandFly un izvēlieties Neoptimizēt.</string>
     <string name="title_pref_mute_speech_while_recording">Kluss ierakstīšanas laikā</string>
-    <string name="summary_pref_mute_speech_while_recording">Kamēr lietotne ieraksta bez pievienotām austiņām, SandFly runā tikai, reaģējot uz jūsu žestiem, taustiņiem un rakstīšanu, un nenolasa, piemēram, paziņojumus, lai tie netiktu ierakstīti.</string>
+    <string name="summary_pref_mute_speech_while_recording">Kamēr lietotne ieraksta bez pievienotām austiņām, SandFly runā un atskaņo skaņas tikai, reaģējot uz jūsu žestiem, taustiņiem un rakstīšanu, un nenolasa, piemēram, paziņojumus, lai tie netiktu ierakstīti.</string>
     <string name="title_pref_switch_languages">Automātiski pārslēgt valodu</string>
     <string name="title_pref_switch_dialects">Automātiski pārslēgt dialektu</string>
     <string name="category_collapsed">Sakļauta sadaļa</string>
@@ -4418,4 +4418,122 @@
         <item>Kreisā roka: Q W E A S D</item>
         <item>Labā roka: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">Saglabāt fokusētā vienuma ekrānuzņēmumu</string>
+  <string name="screenshot_saved">Ekrānuzņēmums saglabāts</string>
+  <string name="screenshot_secure_window">Šī lietotne bloķē ekrānuzņēmumus</string>
+  <string name="speech_equalizer_imported">Balss efekti importēti</string>
+  <string name="speech_equalizer_file_not_read">Šis fails nav SandFly balss efektu fails, vai to nevarēja nolasīt</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Ignorēt arābu diakritiskās zīmes un burtu formas</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ un ٱ atbilst ا; ى atbilst ي</string>
+  <plurals name="speech_dictionary_delete_entries">
+    <item quantity="zero">Vai dzēst visus <xliff:g id="count" example="10">%1$d</xliff:g> lietotnes <xliff:g id="app" example="WhatsApp">%2$s</xliff:g> ierakstus?</item>
+    <item quantity="one">Vai dzēst <xliff:g id="count" example="1">%1$d</xliff:g> lietotnes <xliff:g id="app" example="WhatsApp">%2$s</xliff:g> ierakstu?</item>
+    <item quantity="other">Vai dzēst visus <xliff:g id="count" example="12">%1$d</xliff:g> lietotnes <xliff:g id="app" example="WhatsApp">%2$s</xliff:g> ierakstus?</item>
+</plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="Lietotne">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">Paziņot par uzlādes sākumu vai beigām</string>
+  <string name="title_pref_announce_drag_and_drop">Paziņot par vilkšanu un nomešanu</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">Dialoglodziņu un uznirstošo logu skaņas aizstāj loga maiņas skaņu</string>
+  <string name="title_pref_dialpad_digits_only">Izrunāt tikai ciparu uz numura sastādīšanas tastatūras taustiņiem</string>
+  <string name="value_sound_or_speech_sound_and_speech">Atskaņot skaņu un izrunāt</string>
+  <string name="title_pref_audio_ducking_level">Audio klusināšanas līmenis</string>
+  <string name="value_audio_ducking_level_media_volume">Multivides skaļums <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">Palielināt spilgtumu, kamēr SandFly ir izslēgts vai pauzēts</string>
+  <string name="title_pref_typing_methods_listed">Rakstīšanas metodes, starp kurām pārslēgties</string>
+  <string name="typing_methods_listed_none">Nav rakstīšanas metožu, starp kurām pārslēgties</string>
+  <string name="typing_methods_listed_one">Tikai viena rakstīšanas metode, starp kurām pārslēgties</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>, tiek izmantota</string>
+  <string name="app_shortcuts_none">Nav saīsņu</string>
+  <string name="shizuku_service_not_started">Shizuku nevarēja palaist SandFly pakalpojumu</string>
+  <string name="shortcut_braille_command_line">Ievadīt komandu Braila rakstā</string>
+  <string name="shortcut_keyboard_command_line">Ievadīt komandu ar tastatūru</string>
+  <string name="typed_command_prompt">Ievadiet komandu</string>
+  <string name="typed_command_closed">Komandas ievade aizvērta</string>
+  <string name="typed_command_no_history">Nav ievadītu komandu</string>
+  <string name="shortcut_title_keyboard_keys">Tastatūras taustiņi</string>
+  <string name="shortcut_press_key_tab">Nospiest Tab</string>
+  <string name="shortcut_press_key_shift_tab">Nospiest Shift+Tab</string>
+  <string name="shortcut_press_key_escape">Nospiest Escape</string>
+  <string name="shortcut_press_key_enter">Nospiest Enter</string>
+  <string name="shortcut_press_key_up">Nospiest bultiņu augšup</string>
+  <string name="shortcut_press_key_down">Nospiest bultiņu lejup</string>
+  <string name="shortcut_press_key_left">Nospiest bultiņu pa kreisi</string>
+  <string name="shortcut_press_key_right">Nospiest bultiņu pa labi</string>
+  <string name="shortcut_press_key_home">Nospiest Home</string>
+  <string name="shortcut_press_key_end">Nospiest End</string>
+  <string name="shortcut_press_key_page_up">Nospiest Page Up</string>
+  <string name="shortcut_press_key_page_down">Nospiest Page Down</string>
+  <string name="shortcut_press_key_function">Nospiest F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">Nospiest Forward Delete</string>
+  <string name="shortcut_key_modifier_control">Control nākamajam taustiņam</string>
+  <string name="shortcut_key_modifier_alt">Alt nākamajam taustiņam</string>
+  <string name="shortcut_key_modifier_shift">Shift nākamajam taustiņam</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> izslēgts</string>
+  <string name="keyboard_keys_need_shizuku">Tastatūras taustiņiem ārpus teksta laukiem nepieciešams Shizuku</string>
+  <string name="shortcut_toggle_braille_speech">Ieslēgt vai izslēgt runas rādīšanu Braila displejā</string>
+  <string name="braille_display_shows_speech">Braila displejs rāda runu</string>
+  <string name="braille_display_shows_focus">Braila displejs rāda fokusēto vienumu</string>
+  <string name="command_braille_gestures">Braila žesti</string>
+  <string name="command_no_braille_gestures">Nav Braila žestu</string>
+  <string name="command_add_braille_gesture">Pievienot Braila žestu</string>
+  <string name="command_remove_braille_gesture">Noņemt Braila žestu</string>
+  <string name="command_no_handwriting_gestures">Nav rokraksta tastatūras žestu</string>
+  <string name="command_add_handwriting_gesture">Pievienot rokraksta tastatūras žestu</string>
+  <string name="command_remove_handwriting_gesture">Noņemt rokraksta tastatūras žestu</string>
+  <string name="braille_gesture_record_prompt">Izpildiet Braila žestu</string>
+  <string name="braille_mode_typing">Rakstīšana</string>
+  <string name="handwriting_action_command">SandFly komanda</string>
+  <string name="shortcut_braille_notes">Atvērt Braila piezīmes</string>
+  <string name="title_pref_braille_notes">Braila piezīmes</string>
+  <string name="shortcut_character_count_of_focused_item">Fokusētā vienuma rakstzīmju skaits</string>
+  <plurals name="character_count_selected">
+    <item quantity="zero"><xliff:g id="count" example="10">%d</xliff:g> atlasītu</item>
+    <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> atlasīta</item>
+    <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> atlasītas</item>
+</plurals>
+  <string name="value_typing_long_press_off">Izslēgta</string>
+  <string name="title_pref_mirror_gestures_rtl">Spoguļot žestus valodās, ko raksta no labās uz kreiso</string>
+  <string name="title_pref_volume_keys_text_navigation">Skaļuma taustiņi pārvietojas pa tekstu</string>
+  <string name="summary_pref_volume_keys_text_navigation">Kamēr lasīšanas vadīkla ir Rakstzīmes, Vārdi, Rindas, Teikumi vai Rindkopas, skaļuma palielināšanas taustiņš pāriet uz iepriekšējo vienību, bet samazināšanas taustiņš uz nākamo</string>
+  <string name="title_pref_volume_change_speech_locked">Izrunāt skaļuma izmaiņas, kamēr ekrāns ir bloķēts</string>
+  <string name="title_pref_keyboard_typing_sounds">Rakstīšanas skaņas</string>
+  <string name="title_pref_speak_password_keys">Izrunāt paroles taustiņus bez austiņām</string>
+  <string name="shortcut_typing_method_menu">Rakstīšanas metožu izvēlne</string>
+  <string name="gigaam_custom_model_choose">Izvēlieties GigaAM v3 vai v4 modeļa failu GGUF formātā</string>
+  <string name="gigaam_custom_model_not_gigaam">Nav GigaAM v3 vai v4 modeļa fails GGUF formātā</string>
+  <string name="shortcut_nvda_remote_gesture_keys">Ieslēgt vai izslēgt NVDA Remote žestu taustiņus</string>
+  <string name="nvda_remote_gesture_keys_on">Žestu taustiņi ieslēgti</string>
+  <string name="nvda_remote_gesture_keys_off">Žestu taustiņi izslēgti</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Vispirms piešķiriet žestu komandai “Ieslēgt vai izslēgt NVDA Remote žestu taustiņus”</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Izmantot žestu taustiņus</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Žestu taustiņi</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">Atiestatīt žestu taustiņus</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">Vai atiestatīt žestu taustiņus uz noklusējuma taustiņiem?</string>
+  <string name="nvda_remote_gesture_key_modifiers">Modifikatoru taustiņi</string>
+  <string name="nvda_remote_key_applications">Applications</string>
+  <string name="title_pref_nvda_remote_profiles">Savienojuma profili</string>
+  <string name="title_pref_add_nvda_remote_profile">Pievienot savienojuma profilu</string>
+  <string name="nvda_remote_profile_new_name">Savienojuma profils <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">Savienojuma profils ar nosaukumu <xliff:g id="name" example="Birojs">%1$s</xliff:g> jau pastāv</string>
+  <string name="shortcut_nvda_remote_connect_link">Savienot ar NVDA Remote saiti</string>
+  <string name="nvda_remote_no_link">Fokusētajā vienumā vai starpliktuvē nav NVDA Remote saites</string>
+  <string name="nvda_remote_allow_control">Vai atļaut <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> vadīt šo tālruni?</string>
+  <string name="title_app_widgets">Lietotņu logrīki</string>
+  <string name="app_widgets_add">Pievienot logrīku</string>
+  <string name="shortcut_read_app_widget">Nolasīt logrīku: <xliff:g id="name" example="Laikapstākļi: Prognoze">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">Logrīks nav pieejams</string>
+  <string name="app_widget_no_text">Logrīkā nav teksta</string>
+  <string name="app_widget_show_text">Rādīt tekstu</string>
+  <string name="app_widget_configure">Logrīka iestatījumi</string>
+  <string name="app_widget_rename">Pārdēvēt</string>
+  <string name="app_widget_remove">Noņemt</string>
+  <string name="app_widget_remove_title">Vai noņemt <xliff:g id="name" example="Laikapstākļi: Prognoze">%1$s</xliff:g>?</string>
+  <string name="app_widget_not_added">Logrīks nav pievienots</string>
+  <string name="app_widgets_full">Sasniegts logrīku ierobežojums</string>
+  <string name="app_widgets_none_installed">Nav lietotņu ar logrīkiem</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Laikapstākļi">%1$s</xliff:g>: <xliff:g id="value" example="Prognoze">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Logrīki statusa nolasīšanā</string>
 </resources>

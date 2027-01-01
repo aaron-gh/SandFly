@@ -20,4 +20,5 @@
     <string name="individual_sound_control_list_item">Башкаруу элементинин үнү: тизме элементи</string>
     <string name="individual_sound_control_tree_item">Башкаруу элементинин үнү: дарак элементи</string>
     <string name="pref_control_sounds_3d_headphones_centred">Наушник менен, болбосо ортодо</string>
+    <string name="individual_sound_control_progress_bar">Башкаруу элементинин үнү: аткаруу көрсөткүчү</string>
 </resources>

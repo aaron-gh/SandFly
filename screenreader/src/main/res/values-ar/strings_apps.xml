@@ -10,4 +10,5 @@
   <string name="value_stream_notification">إشعار</string>
   <string name="value_stream_dtmf">نغمات الطلب باللمس</string>
   <string name="value_stream_accessibility">تسهيل الاستخدام</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> بالمئة، مستوى صوت <xliff:g id="stream_name" example="Music">%1$s</xliff:g></string>
 </resources>

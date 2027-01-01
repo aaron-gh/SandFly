@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">અનલૉક</string>
     <string name="individual_vibration_braille_space_or_cursor">બ્રેઇલ કીબોર્ડ: સ્પેસ અથવા કર્સર ખસેડવું</string>
     <string name="individual_vibration_braille_delete">બ્રેઇલ કીબોર્ડ: અક્ષર ડિલીટ કરવો</string>
+  <string name="individual_sound_password_field">પાસવર્ડ ફીલ્ડ</string>
+  <string name="individual_sound_required_field">આવશ્યક ફીલ્ડ</string>
+  <string name="individual_sound_progress_changed">પ્રગતિ બદલાઈ</string>
+  <string name="individual_sound_drag_started">ખેંચવાનું શરૂ થયું</string>
+  <string name="individual_sound_drag_dropped">ખેંચેલી આઇટમ છોડી</string>
+  <string name="individual_sound_drag_cancelled">ખેંચવાનું રદ થયું</string>
+  <string name="individual_sound_notification_removed">નોટિફિકેશન છોડી દીધું</string>
+  <string name="individual_sound_notifications_cleared">બધા નોટિફિકેશન સાફ કર્યા</string>
+  <string name="individual_sound_charging_started">ચાર્જિંગ શરૂ થયું</string>
+  <string name="individual_sound_charging_stopped">ચાર્જિંગ બંધ થયું</string>
+  <string name="individual_sound_battery_low">બૅટરી ઓછી છે</string>
+  <string name="individual_sound_quick_tasks_ended">ઝડપી કાર્યો પૂરાં થયાં</string>
 </resources>

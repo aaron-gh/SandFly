@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> जेस्चर</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> जेस्चरहरू</item>
     </plurals>
+    <string name="item_file_not_utf8">यो फाइल UTF-8 पाठ होइन र आयात गरिएन</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one">फाइलको <xliff:g id="count" example="1">%d</xliff:g> शब्दकोश प्रविष्टि यस्तो पाठका लागि हो जसको अर्को प्रतिस्थापनसहितको प्रविष्टि पहिले नै छ।</item>
+        <item quantity="other">फाइलका <xliff:g id="count" example="3">%d</xliff:g> शब्दकोश प्रविष्टिहरू यस्ता पाठहरूका लागि हुन् जसका अर्को प्रतिस्थापनसहितका प्रविष्टिहरू पहिले नै छन्।</item>
+    </plurals>
+    <string name="item_file_replace_entries">प्रतिस्थापन गर्नुहोस्</string>
+    <string name="item_file_keep_entries">भइरहेका राख्नुहोस्</string>
 </resources>

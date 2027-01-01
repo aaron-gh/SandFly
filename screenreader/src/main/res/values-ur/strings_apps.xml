@@ -10,4 +10,5 @@
   <string name="value_stream_notification">اطلاع</string>
   <string name="value_stream_dtmf">ٹچ ٹون ڈائلنگ</string>
   <string name="value_stream_accessibility">ایکسیسبیلٹی</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> فیصد، <xliff:g id="stream_name" example="Music">%1$s</xliff:g> والیوم</string>
 </resources>

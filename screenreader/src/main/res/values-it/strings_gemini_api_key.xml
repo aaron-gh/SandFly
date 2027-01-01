@@ -67,4 +67,23 @@
     <string name="ai_service_error_with_details">Il servizio AI non ha risposto, errore <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">Lingua delle risposte AI</string>
     <string name="ai_answer_language_source">Lingua della domanda o del testo</string>
+    <string name="gemini_api_key_hint_numbered">Chiave API <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> chiave impostata</item>
+        <item quantity="many"><xliff:g id="count" example="3">%1$d</xliff:g> chiavi impostate</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> chiavi impostate</item>
+    </plurals>
+    <string name="gemini_api_key_paste">Incolla chiavi</string>
+    <string name="gemini_api_key_paste_empty">Gli appunti sono vuoti</string>
+    <string name="gemini_api_key_paste_none_new">Nessuna nuova chiave negli appunti</string>
+    <plurals name="gemini_api_key_pasted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> chiave incollata</item>
+        <item quantity="many"><xliff:g id="count" example="3">%1$d</xliff:g> chiavi incollate</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> chiavi incollate</item>
+    </plurals>
+    <plurals name="gemini_api_key_pasted_skipped">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> chiave incollata; le altre sono state escluse</item>
+        <item quantity="many"><xliff:g id="count" example="50">%1$d</xliff:g> chiavi incollate; le altre sono state escluse</item>
+        <item quantity="other"><xliff:g id="count" example="50">%1$d</xliff:g> chiavi incollate; le altre sono state escluse</item>
+    </plurals>
 </resources>

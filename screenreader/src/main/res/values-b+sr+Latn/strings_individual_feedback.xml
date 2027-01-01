@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Otključavanje</string>
     <string name="individual_vibration_braille_space_or_cursor">Tastatura sa Brajevom azbukom: razmak ili pomeranje kursora</string>
     <string name="individual_vibration_braille_delete">Tastatura sa Brajevom azbukom: brisanje znaka</string>
+  <string name="individual_sound_password_field">Polje za lozinku</string>
+  <string name="individual_sound_required_field">Obavezno polje</string>
+  <string name="individual_sound_progress_changed">Napredak je promenjen</string>
+  <string name="individual_sound_drag_started">Prevlačenje je započeto</string>
+  <string name="individual_sound_drag_dropped">Prevučena stavka je otpuštena</string>
+  <string name="individual_sound_drag_cancelled">Prevlačenje je otkazano</string>
+  <string name="individual_sound_notification_removed">Obaveštenje je odbačeno</string>
+  <string name="individual_sound_notifications_cleared">Sva obaveštenja su obrisana</string>
+  <string name="individual_sound_charging_started">Punjenje je započeto</string>
+  <string name="individual_sound_charging_stopped">Punjenje je zaustavljeno</string>
+  <string name="individual_sound_battery_low">Baterija je pri kraju</string>
+  <string name="individual_sound_quick_tasks_ended">Brzi zadaci su završeni</string>
 </resources>

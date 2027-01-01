@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Ξεκλείδωμα</string>
     <string name="individual_vibration_braille_space_or_cursor">Πληκτρολόγιο μπράιγ: διάστημα ή μετακίνηση δρομέα</string>
     <string name="individual_vibration_braille_delete">Πληκτρολόγιο μπράιγ: διαγραφή χαρακτήρα</string>
+  <string name="individual_sound_password_field">Πεδίο κωδικού πρόσβασης</string>
+  <string name="individual_sound_required_field">Υποχρεωτικό πεδίο</string>
+  <string name="individual_sound_progress_changed">Αλλαγή προόδου</string>
+  <string name="individual_sound_drag_started">Έναρξη μεταφοράς</string>
+  <string name="individual_sound_drag_dropped">Απόθεση μεταφερόμενου στοιχείου</string>
+  <string name="individual_sound_drag_cancelled">Ακύρωση μεταφοράς</string>
+  <string name="individual_sound_notification_removed">Απόρριψη ειδοποίησης</string>
+  <string name="individual_sound_notifications_cleared">Διαγραφή όλων των ειδοποιήσεων</string>
+  <string name="individual_sound_charging_started">Έναρξη φόρτισης</string>
+  <string name="individual_sound_charging_stopped">Διακοπή φόρτισης</string>
+  <string name="individual_sound_battery_low">Χαμηλή μπαταρία</string>
+  <string name="individual_sound_quick_tasks_ended">Τέλος Γρήγορων εργασιών</string>
 </resources>

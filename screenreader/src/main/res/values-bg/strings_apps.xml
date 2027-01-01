@@ -10,4 +10,5 @@
   <string name="value_stream_notification">Известяване</string>
   <string name="value_stream_dtmf">Тонално набиране</string>
   <string name="value_stream_accessibility">Достъпност</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> процента, сила на звука за <xliff:g id="stream_name" example="Музика">%1$s</xliff:g></string>
 </resources>

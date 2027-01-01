@@ -20,4 +20,5 @@
     <string name="individual_sound_control_list_item">Boshqaruv elementi ovozi: roʻyxat elementi</string>
     <string name="individual_sound_control_tree_item">Boshqaruv elementi ovozi: daraxt elementi</string>
     <string name="pref_control_sounds_3d_headphones_centred">Quloqchinlar bilan, aks holda markazda</string>
+    <string name="individual_sound_control_progress_bar">Boshqaruv elementi ovozi: jarayon indikatori</string>
 </resources>

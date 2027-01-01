@@ -81,4 +81,16 @@
     <string name="individual_sound_unlock">解锁</string>
     <string name="individual_vibration_braille_space_or_cursor">盲文键盘：空格或移动光标</string>
     <string name="individual_vibration_braille_delete">盲文键盘：删除字符</string>
+  <string name="individual_sound_password_field">密码框</string>
+  <string name="individual_sound_required_field">必填文本框</string>
+  <string name="individual_sound_progress_changed">进度已变化</string>
+  <string name="individual_sound_drag_started">已开始拖动</string>
+  <string name="individual_sound_drag_dropped">拖动的项目已放下</string>
+  <string name="individual_sound_drag_cancelled">拖动已取消</string>
+  <string name="individual_sound_notification_removed">通知已关闭</string>
+  <string name="individual_sound_notifications_cleared">所有通知已清除</string>
+  <string name="individual_sound_charging_started">已开始充电</string>
+  <string name="individual_sound_charging_stopped">已停止充电</string>
+  <string name="individual_sound_battery_low">电量低</string>
+  <string name="individual_sound_quick_tasks_ended">快速任务已结束</string>
 </resources>

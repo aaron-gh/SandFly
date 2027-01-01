@@ -55,4 +55,8 @@
     <plurals name="item_file_count_gestures">
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> cử chỉ</item>
     </plurals>
+    <string name="item_file_not_utf8">Tệp này không phải văn bản UTF-8 và chưa được nhập</string>
+    <plurals name="item_file_dictionary_conflicts"><item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> mục từ điển trong tệp dành cho văn bản đã có mục với nội dung thay thế khác.</item></plurals>
+    <string name="item_file_replace_entries">Thay thế</string>
+    <string name="item_file_keep_entries">Giữ mục hiện có</string>
 </resources>

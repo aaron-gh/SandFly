@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> қимыл</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> қимыл</item>
     </plurals>
+    <string name="item_file_not_utf8">Бұл файл UTF-8 мәтіні емес, сондықтан импортталмады</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one">Файлдағы <xliff:g id="count" example="1">%d</xliff:g> сөздік жазбасы басқа алмастыруы бар жазбасы бұрыннан бар мәтінге арналған.</item>
+        <item quantity="other">Файлдағы <xliff:g id="count" example="3">%d</xliff:g> сөздік жазбасы басқа алмастыруы бар жазбалары бұрыннан бар мәтіндерге арналған.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Ауыстыру</string>
+    <string name="item_file_keep_entries">Барын қалдыру</string>
 </resources>

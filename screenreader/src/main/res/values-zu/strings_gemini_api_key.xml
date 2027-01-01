@@ -67,4 +67,20 @@
     <string name="ai_service_error_with_details">Isevisi ye-AI ayikwazanga ukuphendula, iphutha <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">Ulimi lwezimpendulo ze-AI</string>
     <string name="ai_answer_language_source">Ulimi lombuzo noma lombhalo</string>
+    <string name="gemini_api_key_hint_numbered">Ukhiye we-API <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set">
+        <item quantity="one">Ukhiye o-<xliff:g id="count" example="1">%1$d</xliff:g> usethiwe</item>
+        <item quantity="other">Okhiye abangu-<xliff:g id="count" example="3">%1$d</xliff:g> basethiwe</item>
+    </plurals>
+    <string name="gemini_api_key_paste">Namathisela okhiye</string>
+    <string name="gemini_api_key_paste_empty">Ibhodi yokunamathisela ayinalutho</string>
+    <string name="gemini_api_key_paste_none_new">Abekho okhiye abasha ebhodini yokunamathisela</string>
+    <plurals name="gemini_api_key_pasted">
+        <item quantity="one">Kunamathiselwe ukhiye o-<xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="other">Kunamathiselwe okhiye abangu-<xliff:g id="count" example="3">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="gemini_api_key_pasted_skipped">
+        <item quantity="one">Kunamathiselwe ukhiye o-<xliff:g id="count" example="1">%1$d</xliff:g>; abanye bashiywe ngaphandle</item>
+        <item quantity="other">Kunamathiselwe okhiye abangu-<xliff:g id="count" example="50">%1$d</xliff:g>; abanye bashiywe ngaphandle</item>
+    </plurals>
 </resources>

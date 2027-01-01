@@ -67,4 +67,11 @@
     <string name="ai_service_error_with_details">บริการ AI ตอบไม่ได้ ข้อผิดพลาด <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">ภาษาของคำตอบ AI</string>
     <string name="ai_answer_language_source">ภาษาของคำถามหรือข้อความ</string>
+    <string name="gemini_api_key_hint_numbered">คีย์ API <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set"><item quantity="other">ตั้งค่าคีย์แล้ว <xliff:g id="count" example="3">%1$d</xliff:g> รายการ</item></plurals>
+    <string name="gemini_api_key_paste">วางคีย์</string>
+    <string name="gemini_api_key_paste_empty">คลิปบอร์ดว่างเปล่า</string>
+    <string name="gemini_api_key_paste_none_new">ไม่มีคีย์ใหม่ในคลิปบอร์ด</string>
+    <plurals name="gemini_api_key_pasted"><item quantity="other">วางคีย์แล้ว <xliff:g id="count" example="3">%1$d</xliff:g> รายการ</item></plurals>
+    <plurals name="gemini_api_key_pasted_skipped"><item quantity="other">วางคีย์แล้ว <xliff:g id="count" example="50">%1$d</xliff:g> รายการ ส่วนที่เหลือถูกข้าม</item></plurals>
 </resources>

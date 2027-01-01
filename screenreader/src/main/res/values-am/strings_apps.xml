@@ -10,4 +10,5 @@
   <string name="value_stream_notification">ማሳወቂያ</string>
   <string name="value_stream_dtmf">የንክኪ ቅላጼ መደወያ</string>
   <string name="value_stream_accessibility">ተደራሽነት</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> በመቶ፣ የ<xliff:g id="stream_name" example="ሙዚቃ">%1$s</xliff:g> ድምፅ መጠን</string>
 </resources>

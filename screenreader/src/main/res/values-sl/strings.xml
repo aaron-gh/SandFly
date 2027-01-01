@@ -1371,7 +1371,7 @@
     <string name="battery_optimization_notification_title">Optimizacija baterije lahko ustavi SandFly</string>
     <string name="battery_optimization_notification_text">Na tem telefonu lahko varčevanje z energijo baterije po izklopu zaslona ustavi SandFly, ki nato molči, dokler ga znova ne zaženete. Dotaknite se, da odprete optimizacijo baterije, izberite Vse aplikacije, poiščite SandFly in izberite Ne optimiziraj.</string>
     <string name="title_pref_mute_speech_while_recording">Tiho med snemanjem</string>
-    <string name="summary_pref_mute_speech_while_recording">Medtem ko aplikacija snema brez priključenih slušalk, SandFly govori samo kot odgovor na vaše poteze, tipke in tipkanje ter ostane tiho za stvari, kot so obvestila, tako da se ne snemajo.</string>
+    <string name="summary_pref_mute_speech_while_recording">Medtem ko aplikacija snema brez priključenih slušalk, SandFly govori in predvaja zvoke samo kot odziv na vaše poteze, tipke in tipkanje, ne pa ob dogodkih, kot so obvestila, da se ti ne posnamejo.</string>
     <string name="title_pref_switch_languages">Samodejno preklopi jezik</string>
     <string name="title_pref_switch_dialects">Samodejno preklopi narečje</string>
     <string name="category_collapsed">Strnjen razdelek</string>
@@ -4459,4 +4459,124 @@
         <item>Leva roka: Q W E A S D</item>
         <item>Desna roka: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">Shrani posnetek zaslona elementa v fokusu</string>
+  <string name="screenshot_saved">Posnetek zaslona shranjen</string>
+  <string name="screenshot_secure_window">Ta aplikacija blokira posnetke zaslona</string>
+  <string name="speech_equalizer_imported">Glasovni učinki uvoženi</string>
+  <string name="speech_equalizer_file_not_read">Ta datoteka ni datoteka glasovnih učinkov SandFly ali je ni mogoče prebrati</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Prezri arabske diakritične znake in oblike črk</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ in ٱ se ujemajo z ا; ى se ujema z ي</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="one">Želite izbrisati <xliff:g id="count" example="1">%1$d</xliff:g> vnos za: <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+        <item quantity="two">Želite izbrisati vsa <xliff:g id="count" example="2">%1$d</xliff:g> vnosa za: <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+        <item quantity="few">Želite izbrisati vse <xliff:g id="count" example="3">%1$d</xliff:g> vnose za: <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+        <item quantity="other">Želite izbrisati vseh <xliff:g id="count" example="12">%1$d</xliff:g> vnosov za: <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="Aplikacija">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">Obvestilo o začetku ali koncu polnjenja</string>
+  <string name="title_pref_announce_drag_and_drop">Obvestilo o vlečenju in spuščanju</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">Zvoki pogovornih in pojavnih oken zamenjajo zvok Sprememba okna</string>
+  <string name="title_pref_dialpad_digits_only">Izgovori samo števko na tipkah številčnice</string>
+  <string name="value_sound_or_speech_sound_and_speech">Predvajaj zvok in izgovori</string>
+  <string name="title_pref_audio_ducking_level">Raven utišanja drugih zvokov</string>
+  <string name="value_audio_ducking_level_media_volume">Glasnost predstavnosti <xliff:g id="percent" example="20 %">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">Povečaj svetlost, ko je SandFly izklopljen ali začasno ustavljen</string>
+  <string name="title_pref_typing_methods_listed">Metode tipkanja za preklapljanje</string>
+  <string name="typing_methods_listed_none">Ni metod tipkanja za preklapljanje</string>
+  <string name="typing_methods_listed_one">Samo ena metoda tipkanja za preklapljanje</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Pridržite prst za izbiro katere koli tipke in ga nato dvignite">%1$s</xliff:g>, v uporabi</string>
+  <string name="app_shortcuts_none">Ni bližnjic</string>
+  <string name="shizuku_service_not_started">Shizuku ni mogel zagnati storitve SandFly</string>
+  <string name="shortcut_braille_command_line">Vnesi ukaz v brajici</string>
+  <string name="shortcut_keyboard_command_line">Vnesi ukaz na tipkovnici</string>
+  <string name="typed_command_prompt">Vnesite ukaz</string>
+  <string name="typed_command_closed">Vnos ukaza zaprt</string>
+  <string name="typed_command_no_history">Ni vnesenih ukazov</string>
+  <string name="shortcut_title_keyboard_keys">Tipke tipkovnice</string>
+  <string name="shortcut_press_key_tab">Pritisni tabulatorko</string>
+  <string name="shortcut_press_key_shift_tab">Pritisni Shift+Tab</string>
+  <string name="shortcut_press_key_escape">Pritisni Esc</string>
+  <string name="shortcut_press_key_enter">Pritisni Vnašalko</string>
+  <string name="shortcut_press_key_up">Pritisni puščico gor</string>
+  <string name="shortcut_press_key_down">Pritisni puščico dol</string>
+  <string name="shortcut_press_key_left">Pritisni puščico levo</string>
+  <string name="shortcut_press_key_right">Pritisni puščico desno</string>
+  <string name="shortcut_press_key_home">Pritisni Home</string>
+  <string name="shortcut_press_key_end">Pritisni End</string>
+  <string name="shortcut_press_key_page_up">Pritisni Page Up</string>
+  <string name="shortcut_press_key_page_down">Pritisni Page Down</string>
+  <string name="shortcut_press_key_function">Pritisni F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">Pritisni Delete</string>
+  <string name="shortcut_key_modifier_control">Control za naslednjo tipko</string>
+  <string name="shortcut_key_modifier_alt">Alt za naslednjo tipko</string>
+  <string name="shortcut_key_modifier_shift">Shift za naslednjo tipko</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> izklopljen</string>
+  <string name="keyboard_keys_need_shizuku">Tipke tipkovnice zunaj besedilnih polj zahtevajo Shizuku</string>
+  <string name="shortcut_toggle_braille_speech">Vklop ali izklop prikaza govora na zaslonu braille</string>
+  <string name="braille_display_shows_speech">Zaslon braille prikazuje govor</string>
+  <string name="braille_display_shows_focus">Zaslon braille prikazuje element v fokusu</string>
+  <string name="command_braille_gestures">Poteze brajice</string>
+  <string name="command_no_braille_gestures">Ni potez brajice</string>
+  <string name="command_add_braille_gesture">Dodaj potezo brajice</string>
+  <string name="command_remove_braille_gesture">Odstrani potezo brajice</string>
+  <string name="command_no_handwriting_gestures">Ni potez tipkovnice za rokopis</string>
+  <string name="command_add_handwriting_gesture">Dodaj potezo tipkovnice za rokopis</string>
+  <string name="command_remove_handwriting_gesture">Odstrani potezo tipkovnice za rokopis</string>
+  <string name="braille_gesture_record_prompt">Izvedite potezo brajice</string>
+  <string name="braille_mode_typing">Tipkanje</string>
+  <string name="handwriting_action_command">Ukaz SandFly</string>
+  <string name="shortcut_braille_notes">Odpri braillove zapiske</string>
+  <string name="title_pref_braille_notes">Braillovi zapiski</string>
+  <string name="shortcut_character_count_of_focused_item">Število znakov elementa v fokusu</string>
+  <plurals name="character_count_selected">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> izbran</item>
+        <item quantity="two"><xliff:g id="count" example="2">%d</xliff:g> izbrana</item>
+        <item quantity="few"><xliff:g id="count" example="3">%d</xliff:g> izbrani</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> izbranih</item>
+    </plurals>
+  <string name="value_typing_long_press_off">Izklopljeno</string>
+  <string name="title_pref_mirror_gestures_rtl">Zrcaljenje potez v jezikih od desne proti levi</string>
+  <string name="title_pref_volume_keys_text_navigation">Tipki za glasnost premikata po besedilu</string>
+  <string name="summary_pref_volume_keys_text_navigation">Ko je kontrolnik za branje Znaki, Besede, Vrstice, Stavki ali Odstavki, tipka za povečanje glasnosti premakne na prejšnji element, tipka za zmanjšanje glasnosti pa na naslednjega</string>
+  <string name="title_pref_volume_change_speech_locked">Izgovori spremembe glasnosti, ko je zaslon zaklenjen</string>
+  <string name="title_pref_keyboard_typing_sounds">Zvoki tipkanja</string>
+  <string name="title_pref_speak_password_keys">Izgovori tipke gesla brez slušalk</string>
+  <string name="shortcut_typing_method_menu">Meni metod tipkanja</string>
+  <string name="gigaam_custom_model_choose">Izberite datoteko modela GigaAM v3 ali v4 v obliki GGUF</string>
+  <string name="gigaam_custom_model_not_gigaam">Ni datoteka modela GigaAM v3 ali v4 v obliki GGUF</string>
+  <string name="shortcut_nvda_remote_gesture_keys">Vklop ali izklop tipk potez NVDA Remote</string>
+  <string name="nvda_remote_gesture_keys_on">Tipke potez vklopljene</string>
+  <string name="nvda_remote_gesture_keys_off">Tipke potez izklopljene</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Najprej dodelite potezo ukazu Vklop ali izklop tipk potez NVDA Remote</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Uporabi tipke potez</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Tipke potez</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">Ponastavi tipke potez</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">Želite ponastaviti tipke potez na privzete tipke?</string>
+  <string name="nvda_remote_gesture_key_modifiers">Modifikatorske tipke</string>
+  <string name="nvda_remote_key_applications">Aplikacije</string>
+  <string name="title_pref_nvda_remote_profiles">Profili povezave</string>
+  <string name="title_pref_add_nvda_remote_profile">Dodaj profil povezave</string>
+  <string name="nvda_remote_profile_new_name">Profil povezave <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">Profil povezave z imenom <xliff:g id="name" example="Pisarna">%1$s</xliff:g> že obstaja</string>
+  <string name="shortcut_nvda_remote_connect_link">Poveži se prek povezave NVDA Remote</string>
+  <string name="nvda_remote_no_link">V elementu v fokusu ali v odložišču ni povezave NVDA Remote</string>
+  <string name="nvda_remote_allow_control">Želite dovoliti, da <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> upravlja ta telefon?</string>
+  <string name="title_app_widgets">Pripomočki aplikacij</string>
+  <string name="app_widgets_add">Dodaj pripomoček</string>
+  <string name="shortcut_read_app_widget">Preberi pripomoček: <xliff:g id="name" example="Vreme: Napoved">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">Pripomoček ni na voljo</string>
+  <string name="app_widget_no_text">V pripomočku ni besedila</string>
+  <string name="app_widget_show_text">Pokaži besedilo</string>
+  <string name="app_widget_configure">Nastavitve pripomočka</string>
+  <string name="app_widget_rename">Preimenuj</string>
+  <string name="app_widget_remove">Odstrani</string>
+  <string name="app_widget_remove_title">Želite odstraniti <xliff:g id="name" example="Vreme: Napoved">%1$s</xliff:g>?</string>
+  <string name="app_widget_not_added">Pripomoček ni dodan</string>
+  <string name="app_widgets_full">Doseženo je največje število pripomočkov</string>
+  <string name="app_widgets_none_installed">Ni aplikacij s pripomočki</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Vreme">%1$s</xliff:g>: <xliff:g id="value" example="Napoved">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Pripomočki v branju stanja</string>
 </resources>

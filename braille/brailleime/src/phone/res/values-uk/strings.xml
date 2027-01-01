@@ -279,4 +279,15 @@
   <string name="title_pref_ignored_edge_right">Правий край</string>
   <string name="value_ignored_edge_off">Вимкнено</string>
   <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> см</string>
+  <string name="title_pref_braille_expand_abbreviations">Розгортати абревіатури</string>
+  <string name="title_pref_braille_abbreviations">Абревіатури</string>
+  <string name="title_pref_dot_hold_delay">Затримка утримування крапок</string>
+  <string name="value_dot_hold_delay_system">Як у системі (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> мс)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> мс</string>
+  <string name="gesture_dot_start_swipe">Проведення <xliff:g id="direction" example="вправо">%1$s</xliff:g>, початок: <xliff:g id="dot" example="крапка 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">Команди SandFly</string>
+  <string name="braille_gesture_add_command">Додати команду</string>
+  <string name="braille_gesture_change_command">Змінити команду</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">Проведення від крапки</string>
+  <string name="custom_gesture_conflict_replace">Цей жест використовується для дії \"<xliff:g id="action" example="Додати пробіл">%1$s</xliff:g>\". Замінити його?</string>
 </resources>

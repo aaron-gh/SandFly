@@ -202,4 +202,6 @@
     <string name="brightness_needs_permission">อนุญาตให้แก้ไขการตั้งค่าระบบเพื่อเปลี่ยนความสว่าง</string>
     <string name="brightness_adaptive_on">ปิดความสว่างที่ปรับได้เพื่อเปลี่ยนความสว่าง</string>
     <string name="telegram_replying_to">กำลังตอบกลับ <xliff:g id="name" example="Ronan">%1$s</xliff:g>: <xliff:g id="text" example="What other features do you like?">%2$s</xliff:g></string>
+  <string name="template_accessibility_volume_change_increase"><xliff:g id="percent" example="60">%1$d</xliff:g> เปอร์เซ็นต์, เพิ่มระดับเสียงการช่วยเหลือพิเศษแล้ว</string>
+  <string name="template_accessibility_volume_change_decrease"><xliff:g id="percent" example="60">%1$d</xliff:g> เปอร์เซ็นต์, ลดระดับเสียงการช่วยเหลือพิเศษแล้ว</string>
 </resources>

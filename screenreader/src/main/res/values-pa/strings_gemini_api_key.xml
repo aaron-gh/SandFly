@@ -67,4 +67,20 @@
     <string name="ai_service_error_with_details">AI ਸੇਵਾ ਜਵਾਬ ਨਹੀਂ ਦੇ ਸਕੀ, ਗੜਬੜ <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">AI ਜਵਾਬਾਂ ਦੀ ਭਾਸ਼ਾ</string>
     <string name="ai_answer_language_source">ਸਵਾਲ ਜਾਂ ਲਿਖਤ ਦੀ ਭਾਸ਼ਾ</string>
+    <string name="gemini_api_key_hint_numbered">API ਕੁੰਜੀ <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set">
+    <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ਕੁੰਜੀ ਸੈੱਟ ਹੈ</item>
+    <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> ਕੁੰਜੀਆਂ ਸੈੱਟ ਹਨ</item>
+  </plurals>
+    <string name="gemini_api_key_paste">ਕੁੰਜੀਆਂ ਪੇਸਟ ਕਰੋ</string>
+    <string name="gemini_api_key_paste_empty">ਕਲਿੱਪਬੋਰਡ ਖਾਲੀ ਹੈ</string>
+    <string name="gemini_api_key_paste_none_new">ਕਲਿੱਪਬੋਰਡ ’ਤੇ ਕੋਈ ਨਵੀਂ ਕੁੰਜੀ ਨਹੀਂ</string>
+    <plurals name="gemini_api_key_pasted">
+    <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ਕੁੰਜੀ ਪੇਸਟ ਕੀਤੀ</item>
+    <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> ਕੁੰਜੀਆਂ ਪੇਸਟ ਕੀਤੀਆਂ</item>
+  </plurals>
+    <plurals name="gemini_api_key_pasted_skipped">
+    <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ਕੁੰਜੀ ਪੇਸਟ ਕੀਤੀ; ਬਾਕੀ ਛੱਡ ਦਿੱਤੀਆਂ ਗਈਆਂ</item>
+    <item quantity="other"><xliff:g id="count" example="50">%1$d</xliff:g> ਕੁੰਜੀਆਂ ਪੇਸਟ ਕੀਤੀਆਂ; ਬਾਕੀ ਛੱਡ ਦਿੱਤੀਆਂ ਗਈਆਂ</item>
+  </plurals>
 </resources>

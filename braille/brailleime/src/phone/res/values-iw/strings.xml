@@ -278,4 +278,15 @@
     <string name="title_pref_ignored_edge_right">הקצה הימני</string>
     <string name="value_ignored_edge_off">מושבת</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> ס״מ</string>
+  <string name="title_pref_braille_expand_abbreviations">הרחבת קיצורים</string>
+  <string name="title_pref_braille_abbreviations">קיצורים</string>
+  <string name="title_pref_dot_hold_delay">זמן ההשהיה של החזקת נקודות</string>
+  <string name="value_dot_hold_delay_system">ברירת המחדל של המערכת (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> אלפיות שנייה)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> אלפיות שנייה</string>
+  <string name="gesture_dot_start_swipe">מחליקים <xliff:g id="direction" example="right">%1$s</xliff:g> מ<xliff:g id="dot" example="dot 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">פקודות SandFly</string>
+  <string name="braille_gesture_add_command">הוספת פקודה</string>
+  <string name="braille_gesture_change_command">שינוי הפקודה</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">החלקה מנקודה</string>
+  <string name="custom_gesture_conflict_replace">התנועה הזו משמשת ל-\"<xliff:g id="action" example="Add space">%1$s</xliff:g>\". להחליף אותה?</string>
 </resources>

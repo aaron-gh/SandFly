@@ -10,4 +10,5 @@
   <string name="value_stream_notification">ನೋಟಿಫಿಕೇಶನ್</string>
   <string name="value_stream_dtmf">ಟೋನ್ ಡಯಲಿಂಗ್ ಸ್ಪರ್ಶಿಸಿ</string>
   <string name="value_stream_accessibility">ಆ್ಯಕ್ಸೆಸಿಬಿಲಿಟಿ</string>
+  <string name="template_stream_volume_set">ಶೇಕಡಾ <xliff:g id="percent" example="60">%2$d</xliff:g>, <xliff:g id="stream_name" example="ಸಂಗೀತ">%1$s</xliff:g> ವಾಲ್ಯೂಮ್</string>
 </resources>

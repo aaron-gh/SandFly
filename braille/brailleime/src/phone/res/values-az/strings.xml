@@ -277,4 +277,15 @@
     <string name="title_pref_ignored_edge_right">Sağ kənar</string>
     <string name="value_ignored_edge_off">Deaktiv</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> sm</string>
+  <string name="title_pref_braille_expand_abbreviations">Qısaltmaları açın</string>
+  <string name="title_pref_braille_abbreviations">Qısaltmalar</string>
+  <string name="title_pref_dot_hold_delay">Nöqtə saxlama gecikməsi</string>
+  <string name="value_dot_hold_delay_system">Sistem defoltu (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe">Sürüşdürmə (<xliff:g id="direction" example="sağ">%1$s</xliff:g>), başlanğıc: <xliff:g id="dot" example="4 nöqtəsi">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">SandFly əmrləri</string>
+  <string name="braille_gesture_add_command">Əmr əlavə edin</string>
+  <string name="braille_gesture_change_command">Əmri dəyişin</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">Nöqtədən sürüşdürün</string>
+  <string name="custom_gesture_conflict_replace">Bu jest \"<xliff:g id="action" example="Boşluq əlavə edin">%1$s</xliff:g>\" üçün istifadə olunur. Əvəz edilsin?</string>
 </resources>

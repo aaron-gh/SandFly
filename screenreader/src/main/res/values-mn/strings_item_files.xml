@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> зангаа</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> зангаа</item>
     </plurals>
+    <string name="item_file_not_utf8">Энэ файл UTF-8 текст биш тул импортлоогүй</string>
+    <plurals name="item_file_dictionary_conflicts">
+    <item quantity="one">Файл дахь толь бичгийн <xliff:g id="count" example="1">%d</xliff:g> оруулга нь өөр орлуулгатай оруулга аль хэдийн байгаа текстэд зориулагдсан.</item>
+    <item quantity="other">Файл дахь толь бичгийн <xliff:g id="count" example="3">%d</xliff:g> оруулга нь өөр орлуулгатай оруулга аль хэдийн байгаа текстүүдэд зориулагдсан.</item>
+</plurals>
+    <string name="item_file_replace_entries">Солих</string>
+    <string name="item_file_keep_entries">Байгааг хадгалах</string>
 </resources>

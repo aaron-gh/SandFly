@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">解鎖</string>
     <string name="individual_vibration_braille_space_or_cursor">點字鍵盤：空格或移動游標</string>
     <string name="individual_vibration_braille_delete">點字鍵盤：刪除字元</string>
+  <string name="individual_sound_password_field">密碼欄位</string>
+  <string name="individual_sound_required_field">必填欄位</string>
+  <string name="individual_sound_progress_changed">進度已變更</string>
+  <string name="individual_sound_drag_started">已開始拖曳</string>
+  <string name="individual_sound_drag_dropped">已將拖曳的項目放下</string>
+  <string name="individual_sound_drag_cancelled">已取消拖曳</string>
+  <string name="individual_sound_notification_removed">已清除通知</string>
+  <string name="individual_sound_notifications_cleared">已清除所有通知</string>
+  <string name="individual_sound_charging_started">已開始充電</string>
+  <string name="individual_sound_charging_stopped">已停止充電</string>
+  <string name="individual_sound_battery_low">電量不足</string>
+  <string name="individual_sound_quick_tasks_ended">快速任務已結束</string>
 </resources>

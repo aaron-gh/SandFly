@@ -277,4 +277,15 @@
     <string name="title_pref_ignored_edge_right">ডান প্রান্ত</string>
     <string name="value_ignored_edge_off">বন্ধ</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> সেমি</string>
+  <string name="title_pref_braille_expand_abbreviations">সংক্ষেপ প্রসারিত করুন</string>
+  <string name="title_pref_braille_abbreviations">সংক্ষেপ</string>
+  <string name="title_pref_dot_hold_delay">ডট ধরে রাখার বিলম্ব</string>
+  <string name="value_dot_hold_delay_system">সিস্টেম ডিফল্ট (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe"><xliff:g id="dot" example="ডট 4">%2$s</xliff:g> থেকে <xliff:g id="direction" example="ডানদিকে">%1$s</xliff:g> সোয়াইপ করুন</string>
+  <string name="braille_keyboard_sandfly_commands">SandFly-এর কমান্ড</string>
+  <string name="braille_gesture_add_command">কমান্ড যোগ করুন</string>
+  <string name="braille_gesture_change_command">কমান্ড পরিবর্তন করুন</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">একটি ডট থেকে সোয়াইপ</string>
+  <string name="custom_gesture_conflict_replace">এই জেসচারটি \"<xliff:g id="action" example="স্পেস যোগ করুন">%1$s</xliff:g>\"-এর জন্য ব্যবহার করা হচ্ছে। এটি বদলাবেন?</string>
 </resources>

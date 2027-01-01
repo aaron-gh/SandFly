@@ -88,4 +88,13 @@
         <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> gesta</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> gest</item>
     </plurals>
+    <string name="item_file_not_utf8">Tento soubor není text v kódování UTF-8 a nebyl importován</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> položka slovníku v souboru je pro text, který už má položku s jinou náhradou.</item>
+        <item quantity="few"><xliff:g id="count" example="3">%d</xliff:g> položky slovníku v souboru jsou pro texty, které už mají položku s jinou náhradou.</item>
+        <item quantity="many"><xliff:g id="count" example="1,5">%d</xliff:g> položky slovníku v souboru je pro texty, které už mají položku s jinou náhradou.</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> položek slovníku v souboru je pro texty, které už mají položku s jinou náhradou.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Nahradit</string>
+    <string name="item_file_keep_entries">Ponechat stávající</string>
 </resources>

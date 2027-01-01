@@ -20,4 +20,5 @@
     <string name="individual_sound_control_list_item">Son de control: elemento de lista</string>
     <string name="individual_sound_control_tree_item">Son de control: elemento de árbore</string>
     <string name="pref_control_sounds_3d_headphones_centred">Con auriculares; se non, no centro</string>
+    <string name="individual_sound_control_progress_bar">Son de control: barra de progreso</string>
 </resources>

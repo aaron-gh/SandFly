@@ -55,4 +55,8 @@
     <plurals name="item_file_count_gestures">
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> ท่าทางสัมผัส</item>
     </plurals>
+    <string name="item_file_not_utf8">ไฟล์นี้ไม่ใช่ข้อความ UTF-8 และไม่ได้นำเข้า</string>
+    <plurals name="item_file_dictionary_conflicts"><item quantity="other">รายการพจนานุกรม <xliff:g id="count" example="3">%d</xliff:g> รายการในไฟล์เป็นของข้อความที่มีรายการที่ใช้คำแทนที่อื่นอยู่แล้ว</item></plurals>
+    <string name="item_file_replace_entries">แทนที่</string>
+    <string name="item_file_keep_entries">เก็บรายการที่มีอยู่</string>
 </resources>

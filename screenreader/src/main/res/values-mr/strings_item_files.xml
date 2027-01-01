@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> जेश्चर</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> जेश्चर</item>
     </plurals>
+    <string name="item_file_not_utf8">ही फाइल UTF-8 मजकूर नाही आणि आयात केली नाही</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one">फाइलमधील <xliff:g id="count" example="1">%d</xliff:g> शब्दकोश नोंद अशा मजकुरासाठी आहे ज्याची दुसऱ्या बदली मजकुरासह नोंद आधीपासून आहे.</item>
+        <item quantity="other">फाइलमधील <xliff:g id="count" example="3">%d</xliff:g> शब्दकोश नोंदी अशा मजकुरांसाठी आहेत ज्यांच्या दुसऱ्या बदली मजकुरासह नोंदी आधीपासून आहेत.</item>
+    </plurals>
+    <string name="item_file_replace_entries">बदला</string>
+    <string name="item_file_keep_entries">सध्याच्या ठेवा</string>
 </resources>

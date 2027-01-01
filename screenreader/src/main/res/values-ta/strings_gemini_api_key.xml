@@ -67,4 +67,11 @@
     <string name="ai_service_error_with_details">AI சேவையால் பதிலளிக்க முடியவில்லை, பிழை <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">AI பதில்களின் மொழி</string>
     <string name="ai_answer_language_source">கேள்வி அல்லது உரையின் மொழி</string>
+    <string name="gemini_api_key_hint_numbered">API விசை <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set"><item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> விசை அமைக்கப்பட்டது</item><item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> விசைகள் அமைக்கப்பட்டன</item></plurals>
+    <string name="gemini_api_key_paste">விசைகளை ஒட்டு</string>
+    <string name="gemini_api_key_paste_empty">கிளிப்போர்டு காலியாக உள்ளது</string>
+    <string name="gemini_api_key_paste_none_new">கிளிப்போர்டில் புதிய விசைகள் இல்லை</string>
+    <plurals name="gemini_api_key_pasted"><item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> விசை ஒட்டப்பட்டது</item><item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> விசைகள் ஒட்டப்பட்டன</item></plurals>
+    <plurals name="gemini_api_key_pasted_skipped"><item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> விசை ஒட்டப்பட்டது; மற்றவை விடுபட்டன</item><item quantity="other"><xliff:g id="count" example="50">%1$d</xliff:g> விசைகள் ஒட்டப்பட்டன; மற்றவை விடுபட்டன</item></plurals>
 </resources>

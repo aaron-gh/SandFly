@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">അൺലോക്ക്</string>
     <string name="individual_vibration_braille_space_or_cursor">ബ്രെയ്‌ലി കീബോർഡ്: സ്‌പെയ്‌സ് അല്ലെങ്കിൽ കഴ്‌സർ നീക്കൽ</string>
     <string name="individual_vibration_braille_delete">ബ്രെയ്‌ലി കീബോർഡ്: അക്ഷരം ഇല്ലാതാക്കൽ</string>
+  <string name="individual_sound_password_field">പാസ്‌വേഡ് ഫീൽഡ്</string>
+  <string name="individual_sound_required_field">ആവശ്യമായ ഫീൽഡ്</string>
+  <string name="individual_sound_progress_changed">പുരോഗതി മാറി</string>
+  <string name="individual_sound_drag_started">വലിച്ചിടൽ ആരംഭിച്ചു</string>
+  <string name="individual_sound_drag_dropped">വലിച്ചിട്ട ഇനം ഇട്ടു</string>
+  <string name="individual_sound_drag_cancelled">വലിച്ചിടൽ റദ്ദാക്കി</string>
+  <string name="individual_sound_notification_removed">അറിയിപ്പ് ഡിസ്‌മിസ് ചെയ്തു</string>
+  <string name="individual_sound_notifications_cleared">എല്ലാ അറിയിപ്പുകളും മായ്ച്ചു</string>
+  <string name="individual_sound_charging_started">ചാർജിംഗ് ആരംഭിച്ചു</string>
+  <string name="individual_sound_charging_stopped">ചാർജിംഗ് നിർത്തി</string>
+  <string name="individual_sound_battery_low">ബാറ്ററി ചാർജ് കുറവാണ്</string>
+  <string name="individual_sound_quick_tasks_ended">ദ്രുത ടാസ്‌ക്കുകൾ അവസാനിച്ചു</string>
 </resources>

@@ -1371,7 +1371,7 @@
     <string name="battery_optimization_notification_title">Optimizimi i baterisë mund të ndalojë SandFly</string>
     <string name="battery_optimization_notification_text">Në këtë telefon, kursyesi i baterisë mund ta ndalojë SandFly pasi fiket ekrani, kështu që SandFly hesht derisa të riniset. Prekni për të hapur optimizimin e baterisë, zgjidhni Të gjitha aplikacionet, gjeni SandFly dhe zgjidhni Mos optimizo.</string>
     <string name="title_pref_mute_speech_while_recording">I qetë gjatë regjistrimit</string>
-    <string name="summary_pref_mute_speech_while_recording">Ndërsa një aplikacion regjistron pa kufje të lidhura, SandFly flet vetëm në përgjigje të gjesteve, tasteve dhe shkrimit tuaj dhe qëndron i heshtur për gjëra të tilla si njoftimet, në mënyrë që ato të mos regjistrohen.</string>
+    <string name="summary_pref_mute_speech_while_recording">Ndërsa një aplikacion regjistron pa kufje të lidhura, SandFly flet dhe luan tinguj vetëm në përgjigje të gjesteve, tasteve dhe shkrimit tënd dhe qëndron i heshtur për gjëra të tilla si njoftimet, në mënyrë që ato të mos regjistrohen.</string>
     <string name="title_pref_switch_languages">Ndërro gjuhën automatikisht</string>
     <string name="title_pref_switch_dialects">Ndërro automatikisht dialektin</string>
     <string name="category_collapsed">Seksioni i palosur</string>
@@ -4411,4 +4411,120 @@
         <item>Dora e majtë: Q W E A S D</item>
         <item>Dora e djathtë: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">Ruaj pamjen e ekranit të artikullit të fokusuar</string>
+  <string name="screenshot_saved">Pamja e ekranit u ruajt</string>
+  <string name="screenshot_secure_window">Ky aplikacion bllokon pamjet e ekranit</string>
+  <string name="speech_equalizer_imported">Efektet e zërit u importuan</string>
+  <string name="speech_equalizer_file_not_read">Ky skedar nuk është skedar efektesh zëri i SandFly ose nuk mund të lexohej</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Shpërfill diakritikat dhe format e shkronjave arabe</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ dhe ٱ përputhen me ا; ى përputhet me ي</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="one">Të fshihet <xliff:g id="count" example="1">%1$d</xliff:g> hyrje e <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+        <item quantity="other">Të fshihen të gjitha <xliff:g id="count" example="12">%1$d</xliff:g> hyrjet e <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="App">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">Njofto nisjen ose ndalimin e karikimit</string>
+  <string name="title_pref_announce_drag_and_drop">Njofto zvarritjen dhe lëshimin</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">Tingujt e dialogëve dhe dritareve kërcyese zëvendësojnë Ndryshim i dritares</string>
+  <string name="title_pref_dialpad_digits_only">Thuaj vetëm shifrën te tastet e bllokut të numrave</string>
+  <string name="value_sound_or_speech_sound_and_speech">Luaj tingullin dhe fol</string>
+  <string name="title_pref_audio_ducking_level">Niveli i uljes së zhurmave në sfond</string>
+  <string name="value_audio_ducking_level_media_volume">Volumi i medias <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">Rrit ndriçimin ndërsa SandFly është joaktiv ose në pauzë</string>
+  <string name="title_pref_typing_methods_listed">Metodat e shtypjes për të ndërruar</string>
+  <string name="typing_methods_listed_none">Nuk ka metoda shtypjeje për të ndërruar</string>
+  <string name="typing_methods_listed_one">Vetëm një metodë shtypjeje për të ndërruar</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>, në përdorim</string>
+  <string name="app_shortcuts_none">Nuk ka shkurtore</string>
+  <string name="shizuku_service_not_started">Shizuku nuk mundi të niste shërbimin e SandFly</string>
+  <string name="shortcut_braille_command_line">Shkruaj një komandë në breil</string>
+  <string name="shortcut_keyboard_command_line">Shkruaj një komandë në tastierë</string>
+  <string name="typed_command_prompt">Shkruaj një komandë</string>
+  <string name="typed_command_closed">Futja e komandës u mbyll</string>
+  <string name="typed_command_no_history">Nuk ka komanda të shkruara</string>
+  <string name="shortcut_title_keyboard_keys">Tastet e tastierës</string>
+  <string name="shortcut_press_key_tab">Shtyp Tab</string>
+  <string name="shortcut_press_key_shift_tab">Shtyp Shift+Tab</string>
+  <string name="shortcut_press_key_escape">Shtyp Esc</string>
+  <string name="shortcut_press_key_enter">Shtyp Enter</string>
+  <string name="shortcut_press_key_up">Shtyp shigjetën lart</string>
+  <string name="shortcut_press_key_down">Shtyp shigjetën poshtë</string>
+  <string name="shortcut_press_key_left">Shtyp shigjetën majtas</string>
+  <string name="shortcut_press_key_right">Shtyp shigjetën djathtas</string>
+  <string name="shortcut_press_key_home">Shtyp Home</string>
+  <string name="shortcut_press_key_end">Shtyp End</string>
+  <string name="shortcut_press_key_page_up">Shtyp Page Up</string>
+  <string name="shortcut_press_key_page_down">Shtyp Page Down</string>
+  <string name="shortcut_press_key_function">Shtyp F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">Shtyp Delete</string>
+  <string name="shortcut_key_modifier_control">Control për tastin tjetër</string>
+  <string name="shortcut_key_modifier_alt">Alt për tastin tjetër</string>
+  <string name="shortcut_key_modifier_shift">Shift për tastin tjetër</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> joaktiv</string>
+  <string name="keyboard_keys_need_shizuku">Tastet e tastierës jashtë fushave të tekstit kërkojnë Shizuku</string>
+  <string name="shortcut_toggle_braille_speech">Aktivizo ose çaktivizo shfaqjen e ligjërimit në ekranin breil</string>
+  <string name="braille_display_shows_speech">Ekrani breil shfaq ligjërimin</string>
+  <string name="braille_display_shows_focus">Ekrani breil shfaq artikullin e fokusuar</string>
+  <string name="command_braille_gestures">Gjestet breil</string>
+  <string name="command_no_braille_gestures">Nuk ka gjeste breil</string>
+  <string name="command_add_braille_gesture">Shto gjest breil</string>
+  <string name="command_remove_braille_gesture">Hiq gjestin breil</string>
+  <string name="command_no_handwriting_gestures">Nuk ka gjeste të tastierës me shkrim dore</string>
+  <string name="command_add_handwriting_gesture">Shto gjest të tastierës me shkrim dore</string>
+  <string name="command_remove_handwriting_gesture">Hiq gjestin e tastierës me shkrim dore</string>
+  <string name="braille_gesture_record_prompt">Kryej gjestin breil</string>
+  <string name="braille_mode_typing">Shkrim</string>
+  <string name="handwriting_action_command">Komandë e SandFly</string>
+  <string name="shortcut_braille_notes">Hap shënimet breil</string>
+  <string name="title_pref_braille_notes">Shënimet breil</string>
+  <string name="shortcut_character_count_of_focused_item">Numri i karaktereve të artikullit të fokusuar</string>
+  <plurals name="character_count_selected">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> i zgjedhur</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> të zgjedhur</item>
+    </plurals>
+  <string name="value_typing_long_press_off">Joaktive</string>
+  <string name="title_pref_mirror_gestures_rtl">Pasqyro gjestet në gjuhët nga e djathta në të majtë</string>
+  <string name="title_pref_volume_keys_text_navigation">Tastet e volumit lëvizin nëpër tekst</string>
+  <string name="summary_pref_volume_keys_text_navigation">Kur kontrolli i leximit është Karakteret, Fjalët, Vijat, Fjalitë ose Paragrafët, rritja e volumit shkon te i mëparshmi dhe ulja e volumit te tjetri</string>
+  <string name="title_pref_volume_change_speech_locked">Thuaj ndryshimet e volumit kur ekrani është i kyçur</string>
+  <string name="title_pref_keyboard_typing_sounds">Tingujt e shkrimit</string>
+  <string name="title_pref_speak_password_keys">Thuaj tastet e fjalëkalimit pa kufje</string>
+  <string name="shortcut_typing_method_menu">Menyja e metodave të shtypjes</string>
+  <string name="gigaam_custom_model_choose">Zgjidh një skedar modeli GigaAM v3 ose v4 në formatin GGUF</string>
+  <string name="gigaam_custom_model_not_gigaam">Nuk është skedar modeli GigaAM v3 ose v4 në formatin GGUF</string>
+  <string name="shortcut_nvda_remote_gesture_keys">Aktivizo ose çaktivizo tastet e gjesteve të NVDA Remote</string>
+  <string name="nvda_remote_gesture_keys_on">Tastet e gjesteve aktive</string>
+  <string name="nvda_remote_gesture_keys_off">Tastet e gjesteve joaktive</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Fillimisht caktoji një gjest komandës Aktivizo ose çaktivizo tastet e gjesteve të NVDA Remote</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Përdor tastet e gjesteve</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Tastet e gjesteve</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">Rivendos tastet e gjesteve</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">Të rivendosen tastet e gjesteve te tastet e parazgjedhura?</string>
+  <string name="nvda_remote_gesture_key_modifiers">Tastet modifikuese</string>
+  <string name="nvda_remote_key_applications">Aplikacionet</string>
+  <string name="title_pref_nvda_remote_profiles">Profilet e lidhjes</string>
+  <string name="title_pref_add_nvda_remote_profile">Shto profil lidhjeje</string>
+  <string name="nvda_remote_profile_new_name">Profili i lidhjes <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">Një profil lidhjeje quhet tashmë <xliff:g id="name" example="Zyra">%1$s</xliff:g></string>
+  <string name="shortcut_nvda_remote_connect_link">Lidhu me lidhjen e NVDA Remote</string>
+  <string name="nvda_remote_no_link">Nuk ka lidhje të NVDA Remote në artikullin e fokusuar ose në kujtesën e fragmenteve</string>
+  <string name="nvda_remote_allow_control">Të lejohet <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> të kontrollojë këtë telefon?</string>
+  <string name="title_app_widgets">Miniaplikacionet e aplikacioneve</string>
+  <string name="app_widgets_add">Shto miniaplikacion</string>
+  <string name="shortcut_read_app_widget">Lexo miniaplikacionin: <xliff:g id="name" example="Moti: Parashikimi">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">Miniaplikacioni nuk ofrohet</string>
+  <string name="app_widget_no_text">Nuk ka tekst në miniaplikacion</string>
+  <string name="app_widget_show_text">Shfaq tekstin</string>
+  <string name="app_widget_configure">Cilësimet e miniaplikacionit</string>
+  <string name="app_widget_rename">Riemërto</string>
+  <string name="app_widget_remove">Hiq</string>
+  <string name="app_widget_remove_title">Të hiqet <xliff:g id="name" example="Moti: Parashikimi">%1$s</xliff:g>?</string>
+  <string name="app_widget_not_added">Miniaplikacioni nuk u shtua</string>
+  <string name="app_widgets_full">U arrit kufiri i miniaplikacioneve</string>
+  <string name="app_widgets_none_installed">Nuk ka aplikacione me miniaplikacione</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Moti">%1$s</xliff:g>: <xliff:g id="value" example="Parashikimi">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Miniaplikacionet në leximin e statusit</string>
 </resources>

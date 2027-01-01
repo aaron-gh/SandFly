@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Отклучување</string>
     <string name="individual_vibration_braille_space_or_cursor">Тастатура со брајово писмо: празно место или поместување на курсорот</string>
     <string name="individual_vibration_braille_delete">Тастатура со брајово писмо: бришење знак</string>
+  <string name="individual_sound_password_field">Поле за лозинка</string>
+  <string name="individual_sound_required_field">Задолжително поле</string>
+  <string name="individual_sound_progress_changed">Напредокот е променет</string>
+  <string name="individual_sound_drag_started">Влечењето е започнато</string>
+  <string name="individual_sound_drag_dropped">Влечената ставка е спуштена</string>
+  <string name="individual_sound_drag_cancelled">Влечењето е откажано</string>
+  <string name="individual_sound_notification_removed">Известувањето е отфрлено</string>
+  <string name="individual_sound_notifications_cleared">Сите известувања се исчистени</string>
+  <string name="individual_sound_charging_started">Полнењето започна</string>
+  <string name="individual_sound_charging_stopped">Полнењето запре</string>
+  <string name="individual_sound_battery_low">Слаба батерија</string>
+  <string name="individual_sound_quick_tasks_ended">Брзите задачи завршија</string>
 </resources>

@@ -87,7 +87,7 @@
   <string name="color_cyan">စိမ်းပြာတောက်</string>
   <string name="color_blue">အပြာ</string>
   <string name="color_purple">ခရမ်း</string>
-    <string name="granularity_sentence">စာကြောင်းများ</string>
+    <string name="granularity_sentence">ဝါကျများ</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g> အီမိုဂျီ</string>
     <string name="math_role">သင်္ချာ</string>
     <string name="math_squared">%1$s နှစ်ထပ်</string>

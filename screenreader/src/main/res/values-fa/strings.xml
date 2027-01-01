@@ -1353,7 +1353,7 @@
   <string name="battery_optimization_notification_title">‏بهینه‌سازی باتری ممکن است SandFly را متوقف کند</string>
   <string name="battery_optimization_notification_text">‏در این تلفن، «بهینه‌سازی باتری» ممکن است پس‌از خاموش شدن صفحه SandFly را متوقف کند و تا راه‌اندازی مجدد، گفتاری پخش نمی‌شود. برای باز کردن «بهینه‌سازی باتری» تک‌ضرب بزنید، «همه برنامه‌ها» را انتخاب کنید، SandFly را پیدا کنید و «بهینه‌سازی نشود» را انتخاب کنید.</string>
   <string name="title_pref_mute_speech_while_recording">بی‌صدا هنگام ضبط</string>
-  <string name="summary_pref_mute_speech_while_recording">‏وقتی برنامه‌ای بدون هدفون متصل ضبط می‌کند، SandFly فقط در پاسخ به اشاره‌ها، کلیدها و تایپ شما گفتار پخش می‌کند و برای مواردی مانند اعلان‌ها بی‌صدا می‌ماند تا ضبط نشوند.</string>
+  <string name="summary_pref_mute_speech_while_recording">وقتی برنامه‌ای بدون هدفون متصل ضبط می‌کند، SandFly فقط در پاسخ به اشاره‌ها، کلیدها و تایپ شما گفتار و صدا پخش می‌کند و برای مواردی مانند اعلان‌ها بی‌صدا می‌ماند تا ضبط نشوند.</string>
   <string name="title_pref_switch_languages">تغییر خودکار زبان</string>
   <string name="title_pref_switch_dialects">تغییر خودکار گویش</string>
   <string name="category_collapsed">کوچک‌شده</string>
@@ -4338,4 +4338,120 @@
         <item>دست چپ: Q W E A S D</item>
         <item>دست راست: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">ذخیره نماگرفت مورد متمرکز</string>
+  <string name="screenshot_saved">نماگرفت ذخیره شد</string>
+  <string name="screenshot_secure_window">این برنامه نماگرفت را مسدود می‌کند</string>
+  <string name="speech_equalizer_imported">جلوه‌های صدا وارد شد</string>
+  <string name="speech_equalizer_file_not_read">این فایل، فایل جلوه‌های صدای SandFly نیست یا خوانده نشد</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">نادیده گرفتن اعراب و شکل‌های حروف عربی</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ، إ، آ و ٱ با ا مطابقت دارند؛ ى با ي مطابقت دارد</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="one"><xliff:g id="count" example="12">%1$d</xliff:g> ورودی <xliff:g id="app" example="WhatsApp">%2$s</xliff:g> حذف شود؟</item>
+        <item quantity="other">همه <xliff:g id="count" example="12">%1$d</xliff:g> ورودی <xliff:g id="app" example="WhatsApp">%2$s</xliff:g> حذف شوند؟</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="App">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">اعلام شروع یا توقف شارژ</string>
+  <string name="title_pref_announce_drag_and_drop">اعلام کشیدن و رها کردن</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">صداهای کادر گفتگو و پنجره بازشو جایگزین «تغییر پنجره» می‌شوند</string>
+  <string name="title_pref_dialpad_digits_only">گفتن فقط رقم در کلیدهای صفحه شماره‌گیر</string>
+  <string name="value_sound_or_speech_sound_and_speech">پخش صدا و گفتن</string>
+  <string name="title_pref_audio_ducking_level">میزان کاهش صدای پس‌زمینه</string>
+  <string name="value_audio_ducking_level_media_volume">میزان صدای رسانه <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">افزایش روشنایی هنگام خاموش بودن یا توقف موقت SandFly</string>
+  <string name="title_pref_typing_methods_listed">روش‌های تایپ برای جابه‌جایی</string>
+  <string name="typing_methods_listed_none">روش تایپی برای جابه‌جایی وجود ندارد</string>
+  <string name="typing_methods_listed_one">فقط یک روش تایپ برای جابه‌جایی وجود دارد</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>، درحال استفاده</string>
+  <string name="app_shortcuts_none">میان‌بری وجود ندارد</string>
+  <string name="shizuku_service_not_started">‏Shizuku نتوانست سرویس SandFly را راه‌اندازی کند</string>
+  <string name="shortcut_braille_command_line">تایپ فرمان با بریل</string>
+  <string name="shortcut_keyboard_command_line">تایپ فرمان با صفحه‌کلید</string>
+  <string name="typed_command_prompt">فرمانی تایپ کنید</string>
+  <string name="typed_command_closed">ورود فرمان بسته شد</string>
+  <string name="typed_command_no_history">فرمان تایپ‌شده‌ای وجود ندارد</string>
+  <string name="shortcut_title_keyboard_keys">کلیدهای صفحه‌کلید</string>
+  <string name="shortcut_press_key_tab">فشار دادن Tab</string>
+  <string name="shortcut_press_key_shift_tab">فشار دادن Shift+Tab</string>
+  <string name="shortcut_press_key_escape">فشار دادن Escape</string>
+  <string name="shortcut_press_key_enter">فشار دادن Enter</string>
+  <string name="shortcut_press_key_up">فشار دادن پیکان بالا</string>
+  <string name="shortcut_press_key_down">فشار دادن پیکان پایین</string>
+  <string name="shortcut_press_key_left">فشار دادن پیکان چپ</string>
+  <string name="shortcut_press_key_right">فشار دادن پیکان راست</string>
+  <string name="shortcut_press_key_home">فشار دادن Home</string>
+  <string name="shortcut_press_key_end">فشار دادن End</string>
+  <string name="shortcut_press_key_page_up">فشار دادن Page Up</string>
+  <string name="shortcut_press_key_page_down">فشار دادن Page Down</string>
+  <string name="shortcut_press_key_function">فشار دادن F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">فشار دادن Forward Delete</string>
+  <string name="shortcut_key_modifier_control">‏Control برای کلید بعدی</string>
+  <string name="shortcut_key_modifier_alt">‏Alt برای کلید بعدی</string>
+  <string name="shortcut_key_modifier_shift">‏Shift برای کلید بعدی</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> خاموش</string>
+  <string name="keyboard_keys_need_shizuku">کلیدهای صفحه‌کلید در بیرون از فیلدهای نوشتار به Shizuku نیاز دارند</string>
+  <string name="shortcut_toggle_braille_speech">روشن یا خاموش کردن نمایش گفتار در نمایشگر بریل</string>
+  <string name="braille_display_shows_speech">نمایشگر بریل گفتار را نشان می‌دهد</string>
+  <string name="braille_display_shows_focus">نمایشگر بریل مورد متمرکز را نشان می‌دهد</string>
+  <string name="command_braille_gestures">اشاره‌های بریل</string>
+  <string name="command_no_braille_gestures">اشاره بریلی وجود ندارد</string>
+  <string name="command_add_braille_gesture">افزودن اشاره بریل</string>
+  <string name="command_remove_braille_gesture">برداشتن اشاره بریل</string>
+  <string name="command_no_handwriting_gestures">اشاره‌ای از صفحه کلید دست خط وجود ندارد</string>
+  <string name="command_add_handwriting_gesture">افزودن اشاره صفحه کلید دست خط</string>
+  <string name="command_remove_handwriting_gesture">برداشتن اشاره صفحه کلید دست خط</string>
+  <string name="braille_gesture_record_prompt">اشاره بریل را انجام دهید</string>
+  <string name="braille_mode_typing">تایپ کردن</string>
+  <string name="handwriting_action_command">فرمان SandFly</string>
+  <string name="shortcut_braille_notes">باز کردن یادداشت‌های بریل</string>
+  <string name="title_pref_braille_notes">یادداشت‌های بریل</string>
+  <string name="shortcut_character_count_of_focused_item">تعداد نویسه‌های مورد متمرکز</string>
+  <plurals name="character_count_selected">
+        <item quantity="one"><xliff:g id="count" example="5">%d</xliff:g> انتخاب‌شده</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> انتخاب‌شده</item>
+    </plurals>
+  <string name="value_typing_long_press_off">خاموش</string>
+  <string name="title_pref_mirror_gestures_rtl">قرینه کردن اشاره‌ها در زبان‌های راست‌به‌چپ</string>
+  <string name="title_pref_volume_keys_text_navigation">کلیدهای میزان صدا در نوشتار حرکت می‌کنند</string>
+  <string name="summary_pref_volume_keys_text_navigation">وقتی کنترل خواندن روی نویسه‌ها، کلمه‌ها، خط‌ها، جمله‌ها یا پاراگراف است، افزایش صدا به قبلی و کاهش صدا به بعدی می‌رود</string>
+  <string name="title_pref_volume_change_speech_locked">گفتن تغییرات میزان صدا هنگام قفل بودن صفحه</string>
+  <string name="title_pref_keyboard_typing_sounds">صدای تایپ</string>
+  <string name="title_pref_speak_password_keys">گفتن کلیدهای گذرواژه بدون هدفون</string>
+  <string name="shortcut_typing_method_menu">منوی روش تایپ کردن</string>
+  <string name="gigaam_custom_model_choose">یک فایل مدل GigaAM v3 یا v4 با قالب GGUF انتخاب کنید</string>
+  <string name="gigaam_custom_model_not_gigaam">فایل مدل GigaAM v3 یا v4 با قالب GGUF نیست</string>
+  <string name="shortcut_nvda_remote_gesture_keys">روشن یا خاموش کردن کلیدهای اشاره NVDA Remote</string>
+  <string name="nvda_remote_gesture_keys_on">کلیدهای اشاره روشن</string>
+  <string name="nvda_remote_gesture_keys_off">کلیدهای اشاره خاموش</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">ابتدا یک اشاره به «روشن یا خاموش کردن کلیدهای اشاره NVDA Remote» اختصاص دهید</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">استفاده از کلیدهای اشاره</string>
+  <string name="title_pref_nvda_remote_gesture_keys">کلیدهای اشاره</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">بازنشانی کلیدهای اشاره</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">کلیدهای اشاره به کلیدهای پیش‌فرض بازنشانی شوند؟</string>
+  <string name="nvda_remote_gesture_key_modifiers">کلیدهای تغییردهنده</string>
+  <string name="nvda_remote_key_applications">کلید برنامه‌ها</string>
+  <string name="title_pref_nvda_remote_profiles">نمایه‌های اتصال</string>
+  <string name="title_pref_add_nvda_remote_profile">افزودن نمایه اتصال</string>
+  <string name="nvda_remote_profile_new_name">نمایه اتصال <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">نمایه اتصالی با نام <xliff:g id="name" example="Office">%1$s</xliff:g> از قبل وجود دارد</string>
+  <string name="shortcut_nvda_remote_connect_link">اتصال با پیوند NVDA Remote</string>
+  <string name="nvda_remote_no_link">پیوند NVDA Remote در مورد متمرکز یا بریده‌دان وجود ندارد</string>
+  <string name="nvda_remote_allow_control">به <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> اجازه کنترل این تلفن داده شود؟</string>
+  <string name="title_app_widgets">ابزارک‌های برنامه</string>
+  <string name="app_widgets_add">افزودن ابزارک</string>
+  <string name="shortcut_read_app_widget">خواندن ابزارک: <xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">ابزارک دردسترس نیست</string>
+  <string name="app_widget_no_text">ابزارک نوشتاری ندارد</string>
+  <string name="app_widget_show_text">نمایش نوشتار</string>
+  <string name="app_widget_configure">تنظیمات ابزارک</string>
+  <string name="app_widget_rename">تغییر نام</string>
+  <string name="app_widget_remove">برداشتن</string>
+  <string name="app_widget_remove_title"><xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g> برداشته شود؟</string>
+  <string name="app_widget_not_added">ابزارک اضافه نشد</string>
+  <string name="app_widgets_full">به حداکثر تعداد ابزارک رسیده است</string>
+  <string name="app_widgets_none_installed">برنامه‌ای با ابزارک وجود ندارد</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Weather">%1$s</xliff:g>: <xliff:g id="value" example="Forecast">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">ابزارک‌ها در خواندن وضعیت</string>
 </resources>

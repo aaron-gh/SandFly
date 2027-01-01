@@ -1371,7 +1371,7 @@
     <string name="battery_optimization_notification_title">Optimizarea bateriei poate opri SandFly</string>
     <string name="battery_optimization_notification_text">Pe acest telefon, economisirea bateriei poate opri SandFly după ce se stinge ecranul, iar SandFly rămâne tăcut până la repornire. Atingeți pentru a deschide optimizarea bateriei, alegeți Toate aplicațiile, găsiți SandFly și alegeți Nu optimizați.</string>
     <string name="title_pref_mute_speech_while_recording">Silențios în timpul înregistrării</string>
-    <string name="summary_pref_mute_speech_while_recording">În timp ce o aplicație înregistrează fără căștile conectate, SandFly vorbește doar ca răspuns la gesturile, tastele și tastarea dvs. și rămâne tăcută pentru lucruri precum notificări, astfel încât acestea să nu fie înregistrate.</string>
+    <string name="summary_pref_mute_speech_while_recording">În timp ce o aplicație înregistrează fără căști conectate, SandFly vorbește și redă sunete doar ca răspuns la gesturile, tastele și tastarea ta și rămâne silențios pentru lucruri precum notificările, astfel încât acestea să nu fie înregistrate.</string>
     <string name="title_pref_switch_languages">Schimbă automat limba</string>
     <string name="title_pref_switch_dialects">Schimbă automat dialectul</string>
     <string name="category_collapsed">Secțiune restrânsă</string>
@@ -4435,4 +4435,122 @@
         <item>Mâna stângă: Q W E A S D</item>
         <item>Mâna dreaptă: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">Salvează captura de ecran a elementului focalizat</string>
+  <string name="screenshot_saved">Captura de ecran a fost salvată</string>
+  <string name="screenshot_secure_window">Această aplicație blochează capturile de ecran</string>
+  <string name="speech_equalizer_imported">Efectele vocale au fost importate</string>
+  <string name="speech_equalizer_file_not_read">Acest fișier nu este un fișier de efecte vocale SandFly sau nu a putut fi citit</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">Ignoră diacriticele și formele literelor arabe</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ și ٱ corespund cu ا; ى corespunde cu ي</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="one">Ștergi <xliff:g id="count" example="1">%1$d</xliff:g> intrare din <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+        <item quantity="few">Ștergi toate cele <xliff:g id="count" example="12">%1$d</xliff:g> intrări din <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+        <item quantity="other">Ștergi toate cele <xliff:g id="count" example="12">%1$d</xliff:g> de intrări din <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="App">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">Anunță începerea sau oprirea încărcării</string>
+  <string name="title_pref_announce_drag_and_drop">Anunță tragerea și plasarea</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">Sunetele pentru dialoguri și ferestre pop-up înlocuiesc Schimbare de fereastră</string>
+  <string name="title_pref_dialpad_digits_only">Rostește doar cifra pe tastele tastaturii de apelare</string>
+  <string name="value_sound_or_speech_sound_and_speech">Redă sunetul și rostește</string>
+  <string name="title_pref_audio_ducking_level">Nivelul de reducere a volumului audio</string>
+  <string name="value_audio_ducking_level_media_volume">Volumul media <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">Mărește luminozitatea cât timp SandFly este dezactivat sau întrerupt</string>
+  <string name="title_pref_typing_methods_listed">Metode de tastare între care se comută</string>
+  <string name="typing_methods_listed_none">Nicio metodă de tastare între care să se comute</string>
+  <string name="typing_methods_listed_one">O singură metodă de tastare între care să se comute</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>, în uz</string>
+  <string name="app_shortcuts_none">Nicio comandă rapidă</string>
+  <string name="shizuku_service_not_started">Shizuku nu a putut porni serviciul SandFly</string>
+  <string name="shortcut_braille_command_line">Introdu o comandă în Braille</string>
+  <string name="shortcut_keyboard_command_line">Introdu o comandă de la tastatură</string>
+  <string name="typed_command_prompt">Introdu o comandă</string>
+  <string name="typed_command_closed">Introducerea comenzii s-a închis</string>
+  <string name="typed_command_no_history">Nicio comandă introdusă</string>
+  <string name="shortcut_title_keyboard_keys">Tastele tastaturii</string>
+  <string name="shortcut_press_key_tab">Apasă Tab</string>
+  <string name="shortcut_press_key_shift_tab">Apasă Shift+Tab</string>
+  <string name="shortcut_press_key_escape">Apasă Escape</string>
+  <string name="shortcut_press_key_enter">Apasă Enter</string>
+  <string name="shortcut_press_key_up">Apasă săgeata în sus</string>
+  <string name="shortcut_press_key_down">Apasă săgeata în jos</string>
+  <string name="shortcut_press_key_left">Apasă săgeata spre stânga</string>
+  <string name="shortcut_press_key_right">Apasă săgeata spre dreapta</string>
+  <string name="shortcut_press_key_home">Apasă Home</string>
+  <string name="shortcut_press_key_end">Apasă End</string>
+  <string name="shortcut_press_key_page_up">Apasă Page Up</string>
+  <string name="shortcut_press_key_page_down">Apasă Page Down</string>
+  <string name="shortcut_press_key_function">Apasă F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">Apasă Delete</string>
+  <string name="shortcut_key_modifier_control">Control pentru tasta următoare</string>
+  <string name="shortcut_key_modifier_alt">Alt pentru tasta următoare</string>
+  <string name="shortcut_key_modifier_shift">Shift pentru tasta următoare</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> dezactivat</string>
+  <string name="keyboard_keys_need_shizuku">Tastele tastaturii în afara câmpurilor de text necesită Shizuku</string>
+  <string name="shortcut_toggle_braille_speech">Activează sau dezactivează afișarea vorbirii pe afișajul Braille</string>
+  <string name="braille_display_shows_speech">Afișajul Braille afișează vorbirea</string>
+  <string name="braille_display_shows_focus">Afișajul Braille afișează elementul focalizat</string>
+  <string name="command_braille_gestures">Gesturi Braille</string>
+  <string name="command_no_braille_gestures">Niciun gest Braille</string>
+  <string name="command_add_braille_gesture">Adaugă un gest Braille</string>
+  <string name="command_remove_braille_gesture">Elimină gestul Braille</string>
+  <string name="command_no_handwriting_gestures">Niciun gest al tastaturii pentru scris de mână</string>
+  <string name="command_add_handwriting_gesture">Adaugă un gest al tastaturii pentru scris de mână</string>
+  <string name="command_remove_handwriting_gesture">Elimină gestul tastaturii pentru scris de mână</string>
+  <string name="braille_gesture_record_prompt">Fă gestul Braille</string>
+  <string name="braille_mode_typing">Introducere text</string>
+  <string name="handwriting_action_command">Comandă SandFly</string>
+  <string name="shortcut_braille_notes">Deschide notițele Braille</string>
+  <string name="title_pref_braille_notes">Notițe Braille</string>
+  <string name="shortcut_character_count_of_focused_item">Numărul de caractere al elementului focalizat</string>
+  <plurals name="character_count_selected">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> selectat</item>
+        <item quantity="few"><xliff:g id="count" example="5">%d</xliff:g> selectate</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> selectate</item>
+    </plurals>
+  <string name="value_typing_long_press_off">Dezactivat</string>
+  <string name="title_pref_mirror_gestures_rtl">Oglindește gesturile în limbile de la dreapta la stânga</string>
+  <string name="title_pref_volume_keys_text_navigation">Tastele de volum parcurg textul</string>
+  <string name="summary_pref_volume_keys_text_navigation">Cât timp comanda pentru citire este Caractere, Cuvinte, Rânduri, Propoziții sau Paragrafe, butonul de creștere a volumului mută la elementul anterior, iar cel de reducere a volumului la următorul</string>
+  <string name="title_pref_volume_change_speech_locked">Rostește modificările volumului cât timp ecranul este blocat</string>
+  <string name="title_pref_keyboard_typing_sounds">Sunete la tastare</string>
+  <string name="title_pref_speak_password_keys">Rostește tastele parolei fără căști</string>
+  <string name="shortcut_typing_method_menu">Meniul metodelor de tastare</string>
+  <string name="gigaam_custom_model_choose">Alege un fișier model GigaAM v3 sau v4 în format GGUF</string>
+  <string name="gigaam_custom_model_not_gigaam">Nu este un fișier model GigaAM v3 sau v4 în format GGUF</string>
+  <string name="shortcut_nvda_remote_gesture_keys">Activează sau dezactivează tastele pentru gesturi NVDA Remote</string>
+  <string name="nvda_remote_gesture_keys_on">Tastele pentru gesturi sunt activate</string>
+  <string name="nvda_remote_gesture_keys_off">Tastele pentru gesturi sunt dezactivate</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">Atribuie mai întâi un gest comenzii Activează sau dezactivează tastele pentru gesturi NVDA Remote</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">Folosește tastele pentru gesturi</string>
+  <string name="title_pref_nvda_remote_gesture_keys">Taste pentru gesturi</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">Resetează tastele pentru gesturi</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">Resetezi tastele pentru gesturi la tastele prestabilite?</string>
+  <string name="nvda_remote_gesture_key_modifiers">Taste de modificare</string>
+  <string name="nvda_remote_key_applications">Aplicații</string>
+  <string name="title_pref_nvda_remote_profiles">Profiluri de conexiune</string>
+  <string name="title_pref_add_nvda_remote_profile">Adaugă un profil de conexiune</string>
+  <string name="nvda_remote_profile_new_name">Profil de conexiune <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">Există deja un profil de conexiune numit <xliff:g id="name" example="Birou">%1$s</xliff:g></string>
+  <string name="shortcut_nvda_remote_connect_link">Conectează-te cu linkul NVDA Remote</string>
+  <string name="nvda_remote_no_link">Niciun link NVDA Remote în elementul focalizat sau în clipboard</string>
+  <string name="nvda_remote_allow_control">Permiți ca <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> să controleze acest telefon?</string>
+  <string name="title_app_widgets">Widgeturi de aplicații</string>
+  <string name="app_widgets_add">Adaugă un widget</string>
+  <string name="shortcut_read_app_widget">Citește widgetul: <xliff:g id="name" example="Vreme: Prognoză">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">Widgetul nu este disponibil</string>
+  <string name="app_widget_no_text">Niciun text în widget</string>
+  <string name="app_widget_show_text">Afișează textul</string>
+  <string name="app_widget_configure">Setările widgetului</string>
+  <string name="app_widget_rename">Redenumește</string>
+  <string name="app_widget_remove">Elimină</string>
+  <string name="app_widget_remove_title">Elimini <xliff:g id="name" example="Vreme: Prognoză">%1$s</xliff:g>?</string>
+  <string name="app_widget_not_added">Widgetul nu a fost adăugat</string>
+  <string name="app_widgets_full">S-a atins limita de widgeturi</string>
+  <string name="app_widgets_none_installed">Nicio aplicație cu widgeturi</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Vreme">%1$s</xliff:g>: <xliff:g id="value" example="Prognoză">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">Widgeturi în citirea stării</string>
 </resources>

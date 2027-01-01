@@ -10,4 +10,5 @@
   <string name="value_stream_notification">通知</string>
   <string name="value_stream_dtmf">プッシュホン発信</string>
   <string name="value_stream_accessibility">ユーザー補助</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> パーセント、<xliff:g id="stream_name" example="音楽">%1$s</xliff:g> の音量</string>
 </resources>

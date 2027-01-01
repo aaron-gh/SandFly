@@ -77,4 +77,12 @@
         <item quantity="many"><xliff:g id="count" example="2">%d</xliff:g> de gestos</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> gestos</item>
     </plurals>
+    <string name="item_file_not_utf8">Aquest fitxer no és text UTF-8 i no s\'ha importat</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> entrada de diccionari del fitxer és per a un text que ja té una entrada amb una altra substitució.</item>
+        <item quantity="many"><xliff:g id="count" example="3">%d</xliff:g> entrades de diccionari del fitxer són per a textos que ja tenen una entrada amb una altra substitució.</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> entrades de diccionari del fitxer són per a textos que ja tenen una entrada amb una altra substitució.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Substitueix</string>
+    <string name="item_file_keep_entries">Conserva les actuals</string>
 </resources>

@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Разблакіроўка</string>
     <string name="individual_vibration_braille_space_or_cursor">Клавіятура Брайля: прабел або перамяшчэнне курсора</string>
     <string name="individual_vibration_braille_delete">Клавіятура Брайля: выдаленне сімвала</string>
+  <string name="individual_sound_password_field">Поле пароля</string>
+  <string name="individual_sound_required_field">Абавязковае поле</string>
+  <string name="individual_sound_progress_changed">Змяненне індыкатара выканання</string>
+  <string name="individual_sound_drag_started">Перацягванне пачата</string>
+  <string name="individual_sound_drag_dropped">Перацягнуты элемент адпушчаны</string>
+  <string name="individual_sound_drag_cancelled">Перацягванне скасавана</string>
+  <string name="individual_sound_notification_removed">Апавяшчэнне закрыта</string>
+  <string name="individual_sound_notifications_cleared">Усе апавяшчэнні ачышчаны</string>
+  <string name="individual_sound_charging_started">Зарадка пачата</string>
+  <string name="individual_sound_charging_stopped">Зарадка спынена</string>
+  <string name="individual_sound_battery_low">Нізкі зарад акумулятара</string>
+  <string name="individual_sound_quick_tasks_ended">Хуткія задачы завершаны</string>
 </resources>

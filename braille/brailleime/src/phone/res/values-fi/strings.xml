@@ -277,4 +277,15 @@
     <string name="title_pref_ignored_edge_right">Oikea reuna</string>
     <string name="value_ignored_edge_off">Pois päältä</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
+  <string name="title_pref_braille_expand_abbreviations">Laajenna lyhenteet</string>
+  <string name="title_pref_braille_abbreviations">Lyhenteet</string>
+  <string name="title_pref_dot_hold_delay">Pisteen pitoviive</string>
+  <string name="value_dot_hold_delay_system">Järjestelmän oletus (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe">Pyyhkäisy suuntaan <xliff:g id="direction" example="oikea">%1$s</xliff:g> kohdasta <xliff:g id="dot" example="piste 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">SandFly-komennot</string>
+  <string name="braille_gesture_add_command">Lisää komento</string>
+  <string name="braille_gesture_change_command">Vaihda komento</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">Pyyhkäisy pisteestä</string>
+  <string name="custom_gesture_conflict_replace">Tätä elettä käytetään toiminnossa \"<xliff:g id="action" example="Lisää välilyönti">%1$s</xliff:g>\". Korvataanko se?</string>
 </resources>

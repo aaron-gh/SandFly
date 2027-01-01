@@ -20,4 +20,5 @@
     <string name="individual_sound_control_list_item">Zvok kontrolnika: element seznama</string>
     <string name="individual_sound_control_tree_item">Zvok kontrolnika: element drevesa</string>
     <string name="pref_control_sounds_3d_headphones_centred">S slušalkami, sicer na sredini</string>
+    <string name="individual_sound_control_progress_bar">Zvok kontrolnika: vrstica napredovanja</string>
 </resources>

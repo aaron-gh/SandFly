@@ -66,4 +66,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> jest</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> jest</item>
     </plurals>
+    <string name="item_file_not_utf8">Bu fayl UTF-8 mətni deyil və idxal edilmədi</string>
+    <plurals name="item_file_dictionary_conflicts"><item quantity="one">Fayldakı <xliff:g id="count" example="1">%d</xliff:g> lüğət qeydi artıq başqa əvəzləmə ilə qeydi olan mətn üçündür.</item><item quantity="other">Fayldakı <xliff:g id="count" example="3">%d</xliff:g> lüğət qeydi artıq başqa əvəzləmə ilə qeydi olan mətnlər üçündür.</item></plurals>
+    <string name="item_file_replace_entries">Əvəz edin</string>
+    <string name="item_file_keep_entries">Mövcudları saxlayın</string>
 </resources>

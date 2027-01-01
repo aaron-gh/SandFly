@@ -10,4 +10,5 @@
   <string name="value_stream_notification">通知</string>
   <string name="value_stream_dtmf">觸控音效撥號</string>
   <string name="value_stream_accessibility">無障礙工具</string>
+  <string name="template_stream_volume_set">百分之 <xliff:g id="percent" example="60">%2$d</xliff:g>，<xliff:g id="stream_name" example="音樂">%1$s</xliff:g>音量</string>
 </resources>

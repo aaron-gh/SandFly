@@ -67,4 +67,20 @@
     <string name="ai_service_error_with_details">Huduma ya AI haikuweza kujibu, hitilafu <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">Lugha ya majibu ya AI</string>
     <string name="ai_answer_language_source">Lugha ya swali au maandishi</string>
+    <string name="gemini_api_key_hint_numbered">Ufunguo wa API <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set">
+    <item quantity="one">Ufunguo <xliff:g id="count" example="1">%1$d</xliff:g> umewekwa</item>
+    <item quantity="other">Funguo <xliff:g id="count" example="3">%1$d</xliff:g> zimewekwa</item>
+</plurals>
+    <string name="gemini_api_key_paste">Bandika funguo</string>
+    <string name="gemini_api_key_paste_empty">Ubao wa kunakili hauna kitu</string>
+    <string name="gemini_api_key_paste_none_new">Hakuna funguo mpya kwenye ubao wa kunakili</string>
+    <plurals name="gemini_api_key_pasted">
+    <item quantity="one">Ufunguo <xliff:g id="count" example="1">%1$d</xliff:g> umebandikwa</item>
+    <item quantity="other">Funguo <xliff:g id="count" example="3">%1$d</xliff:g> zimebandikwa</item>
+</plurals>
+    <plurals name="gemini_api_key_pasted_skipped">
+    <item quantity="one">Ufunguo <xliff:g id="count" example="1">%1$d</xliff:g> umebandikwa; nyingine zimeachwa</item>
+    <item quantity="other">Funguo <xliff:g id="count" example="50">%1$d</xliff:g> zimebandikwa; nyingine zimeachwa</item>
+</plurals>
 </resources>

@@ -10,4 +10,5 @@
   <string name="value_stream_notification">Notificare</string>
   <string name="value_stream_dtmf">Formare cu tonuri la atingere</string>
   <string name="value_stream_accessibility">Accesibilitate</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> la sută, volumul <xliff:g id="stream_name" example="Muzică">%1$s</xliff:g></string>
 </resources>

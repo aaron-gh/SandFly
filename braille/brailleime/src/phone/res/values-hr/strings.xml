@@ -278,4 +278,15 @@
     <string name="title_pref_ignored_edge_right">Desni rub</string>
     <string name="value_ignored_edge_off">Isključeno</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
+  <string name="title_pref_braille_expand_abbreviations">Proširi kratice</string>
+  <string name="title_pref_braille_abbreviations">Kratice</string>
+  <string name="title_pref_dot_hold_delay">Odgoda zadržavanja točaka</string>
+  <string name="value_dot_hold_delay_system">Zadana postavka sustava (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe">Prijeđite prstom <xliff:g id="direction" example="udesno">%1$s</xliff:g> od: <xliff:g id="dot" example="točka 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">Naredbe SandFlya</string>
+  <string name="braille_gesture_add_command">Dodaj naredbu</string>
+  <string name="braille_gesture_change_command">Promijeni naredbu</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">Prelazak prstom od točke</string>
+  <string name="custom_gesture_conflict_replace">Ovaj se pokret koristi za „<xliff:g id="action" example="Dodaj razmak">%1$s</xliff:g>”. Zamijeniti ga?</string>
 </resources>

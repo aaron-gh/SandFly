@@ -66,4 +66,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> движење</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> движења</item>
     </plurals>
+    <string name="item_file_not_utf8">Датотекава не е текст во UTF-8 и не е увезена</string>
+    <plurals name="item_file_dictionary_conflicts"><item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ставка од речникот во датотеката е за текст што веќе има ставка со друга замена.</item><item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> ставки од речникот во датотеката се за текстови што веќе имаат ставка со друга замена.</item></plurals>
+    <string name="item_file_replace_entries">Замени</string>
+    <string name="item_file_keep_entries">Задржи ги постојните</string>
 </resources>

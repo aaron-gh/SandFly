@@ -1371,7 +1371,7 @@
     <string name="battery_optimization_notification_title">電池最佳化可能會停止 SandFly</string>
     <string name="battery_optimization_notification_text">在這支手機上，螢幕關閉後省電模式可能會停止 SandFly，導致 SandFly 在重新啟動前不會發出語音。輕觸即可開啟電池最佳化，選擇「所有應用程式」，找到 SandFly 並選擇「不要最佳化」。</string>
     <string name="title_pref_mute_speech_while_recording">錄音時保持安靜</string>
-    <string name="summary_pref_mute_speech_while_recording">當應用程式在未連接耳機的情況下錄音時，SandFly 只會在回應你的手勢、按鍵和輸入時說話，並在通知等情況下保持靜音，以免被錄下。</string>
+    <string name="summary_pref_mute_speech_while_recording">當應用程式在未連接耳機的情況下錄音時，SandFly 只會在回應你的手勢、按鍵和輸入時朗讀及播放音效，通知等其他內容則保持靜音，以免被錄下。</string>
     <string name="title_pref_switch_languages">自動切換語言</string>
     <string name="title_pref_switch_dialects">自動切換方言</string>
     <string name="category_collapsed">折疊部分</string>
@@ -4392,4 +4392,114 @@
         <item>左手：Q W E A S D</item>
         <item>右手：Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">儲存焦點項目的螢幕截圖</string>
+  <string name="screenshot_saved">已儲存螢幕截圖</string>
+  <string name="screenshot_secure_window">這個應用程式禁止螢幕截圖</string>
+  <string name="speech_equalizer_imported">已匯入語音效果</string>
+  <string name="speech_equalizer_file_not_read">這個檔案不是 SandFly 語音效果檔案，或無法讀取</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">忽略阿拉伯文變音符號和字母形式</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ、إ、آ 和 ٱ 視同 ا；ى 視同 ي</string>
+  <plurals name="speech_dictionary_delete_entries"><item quantity="other">要刪除「<xliff:g id="app" example="WhatsApp">%2$s</xliff:g>」的 <xliff:g id="count" example="12">%1$d</xliff:g> 個項目嗎？</item></plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="應用程式">%1$s</xliff:g>：<xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">播報開始或停止充電</string>
+  <string name="title_pref_announce_drag_and_drop">播報拖放</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">對話方塊和彈出式視窗音效取代「視窗變更」</string>
+  <string name="title_pref_dialpad_digits_only">撥號鍵盤按鍵只朗讀數字</string>
+  <string name="value_sound_or_speech_sound_and_speech">播放音效並朗讀</string>
+  <string name="title_pref_audio_ducking_level">其他應用程式音量降低幅度</string>
+  <string name="value_audio_ducking_level_media_volume">媒體音量 <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">SandFly 關閉或暫停時提高亮度</string>
+  <string name="title_pref_typing_methods_listed">要切換的打字方法</string>
+  <string name="typing_methods_listed_none">沒有可切換的打字方法</string>
+  <string name="typing_methods_listed_one">只有一個可切換的打字方法</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="用手指按住任何要選取的鍵，然後放開">%1$s</xliff:g>，使用中</string>
+  <string name="app_shortcuts_none">沒有捷徑</string>
+  <string name="shizuku_service_not_started">Shizuku 無法啟動 SandFly 的服務</string>
+  <string name="shortcut_braille_command_line">以點字輸入指令</string>
+  <string name="shortcut_keyboard_command_line">用鍵盤輸入指令</string>
+  <string name="typed_command_prompt">輸入指令</string>
+  <string name="typed_command_closed">已關閉指令輸入</string>
+  <string name="typed_command_no_history">沒有已輸入的指令</string>
+  <string name="shortcut_title_keyboard_keys">鍵盤按鍵</string>
+  <string name="shortcut_press_key_tab">按下 Tab 鍵</string>
+  <string name="shortcut_press_key_shift_tab">按下 Shift+Tab</string>
+  <string name="shortcut_press_key_escape">按下 Esc 鍵</string>
+  <string name="shortcut_press_key_enter">按下 Enter 鍵</string>
+  <string name="shortcut_press_key_up">按下向上鍵</string>
+  <string name="shortcut_press_key_down">按下向下鍵</string>
+  <string name="shortcut_press_key_left">按下向左鍵</string>
+  <string name="shortcut_press_key_right">按下向右鍵</string>
+  <string name="shortcut_press_key_home">按下 Home 鍵</string>
+  <string name="shortcut_press_key_end">按下 End 鍵</string>
+  <string name="shortcut_press_key_page_up">按下 Page Up 鍵</string>
+  <string name="shortcut_press_key_page_down">按下 Page Down 鍵</string>
+  <string name="shortcut_press_key_function">按下 F%1$d 鍵</string>
+  <string name="shortcut_press_key_forward_delete">按下向後刪除鍵</string>
+  <string name="shortcut_key_modifier_control">下一個按鍵使用 Control</string>
+  <string name="shortcut_key_modifier_alt">下一個按鍵使用 Alt</string>
+  <string name="shortcut_key_modifier_shift">下一個按鍵使用 Shift</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> 已關閉</string>
+  <string name="keyboard_keys_need_shizuku">在文字欄位以外使用鍵盤按鍵需要 Shizuku</string>
+  <string name="shortcut_toggle_braille_speech">開啟或關閉「在點字顯示器上顯示語音」</string>
+  <string name="braille_display_shows_speech">點字顯示器顯示語音</string>
+  <string name="braille_display_shows_focus">點字顯示器顯示焦點項目</string>
+  <string name="command_braille_gestures">點字手勢</string>
+  <string name="command_no_braille_gestures">沒有點字手勢</string>
+  <string name="command_add_braille_gesture">新增點字手勢</string>
+  <string name="command_remove_braille_gesture">移除點字手勢</string>
+  <string name="command_no_handwriting_gestures">沒有手寫鍵盤手勢</string>
+  <string name="command_add_handwriting_gesture">新增手寫鍵盤手勢</string>
+  <string name="command_remove_handwriting_gesture">移除手寫鍵盤手勢</string>
+  <string name="braille_gesture_record_prompt">請執行點字手勢</string>
+  <string name="braille_mode_typing">輸入</string>
+  <string name="handwriting_action_command">SandFly 指令</string>
+  <string name="shortcut_braille_notes">開啟點字筆記</string>
+  <string name="title_pref_braille_notes">點字筆記</string>
+  <string name="shortcut_character_count_of_focused_item">焦點項目的字元數</string>
+  <plurals name="character_count_selected"><item quantity="other">已選取 <xliff:g id="count" example="5">%d</xliff:g> 個</item></plurals>
+  <string name="value_typing_long_press_off">關閉</string>
+  <string name="title_pref_mirror_gestures_rtl">在由右至左的語言中鏡像手勢</string>
+  <string name="title_pref_volume_keys_text_navigation">音量鍵在文字中移動</string>
+  <string name="summary_pref_volume_keys_text_navigation">朗讀控制項為「字元」、「字詞」、「行」、「句子」或「段落」時，調高音量鍵移至上一個，調低音量鍵移至下一個</string>
+  <string name="title_pref_volume_change_speech_locked">螢幕鎖定時朗讀音量變更</string>
+  <string name="title_pref_keyboard_typing_sounds">打字音效</string>
+  <string name="title_pref_speak_password_keys">未連接耳機時朗讀密碼按鍵</string>
+  <string name="shortcut_typing_method_menu">打字方法選單</string>
+  <string name="gigaam_custom_model_choose">選擇 GGUF 格式的 GigaAM v3 或 v4 模型檔案</string>
+  <string name="gigaam_custom_model_not_gigaam">不是 GGUF 格式的 GigaAM v3 或 v4 模型檔案</string>
+  <string name="shortcut_nvda_remote_gesture_keys">開啟或關閉 NVDA Remote 手勢按鍵</string>
+  <string name="nvda_remote_gesture_keys_on">手勢按鍵已開啟</string>
+  <string name="nvda_remote_gesture_keys_off">手勢按鍵已關閉</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">請先為「開啟或關閉 NVDA Remote 手勢按鍵」指派手勢</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">使用手勢按鍵</string>
+  <string name="title_pref_nvda_remote_gesture_keys">手勢按鍵</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">重設手勢按鍵</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">要將手勢按鍵重設為預設按鍵嗎？</string>
+  <string name="nvda_remote_gesture_key_modifiers">輔助鍵</string>
+  <string name="nvda_remote_key_applications">應用程式鍵</string>
+  <string name="title_pref_nvda_remote_profiles">連線設定檔</string>
+  <string name="title_pref_add_nvda_remote_profile">新增連線設定檔</string>
+  <string name="nvda_remote_profile_new_name">連線設定檔 <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">已有名為「<xliff:g id="name" example="辦公室">%1$s</xliff:g>」的連線設定檔</string>
+  <string name="shortcut_nvda_remote_connect_link">使用 NVDA Remote 連結連線</string>
+  <string name="nvda_remote_no_link">焦點項目或剪貼簿中沒有 NVDA Remote 連結</string>
+  <string name="nvda_remote_allow_control">要允許 <xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> 控制這支手機嗎？</string>
+  <string name="title_app_widgets">應用程式小工具</string>
+  <string name="app_widgets_add">新增小工具</string>
+  <string name="shortcut_read_app_widget">讀取小工具：<xliff:g id="name" example="天氣：預報">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">無法使用小工具</string>
+  <string name="app_widget_no_text">小工具中沒有文字</string>
+  <string name="app_widget_show_text">顯示文字</string>
+  <string name="app_widget_configure">小工具設定</string>
+  <string name="app_widget_rename">重新命名</string>
+  <string name="app_widget_remove">移除</string>
+  <string name="app_widget_remove_title">要移除「<xliff:g id="name" example="天氣：預報">%1$s</xliff:g>」嗎？</string>
+  <string name="app_widget_not_added">未新增小工具</string>
+  <string name="app_widgets_full">已達小工具數量上限</string>
+  <string name="app_widgets_none_installed">沒有含小工具的應用程式</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="天氣">%1$s</xliff:g>：<xliff:g id="value" example="預報">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">朗讀狀態中的小工具</string>
 </resources>

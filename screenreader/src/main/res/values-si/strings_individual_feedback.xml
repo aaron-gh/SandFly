@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">අගුළු හැරීම</string>
     <string name="individual_vibration_braille_space_or_cursor">බ්‍රේල් යතුරු පුවරුව: හිස්තැන හෝ කර්සරය ගෙන යාම</string>
     <string name="individual_vibration_braille_delete">බ්‍රේල් යතුරු පුවරුව: අනුලකුණක් මැකීම</string>
+  <string name="individual_sound_password_field">මුරපද ක්ෂේත්‍රය</string>
+  <string name="individual_sound_required_field">අනිවාර්ය ක්ෂේත්‍රය</string>
+  <string name="individual_sound_progress_changed">ප්‍රගතිය වෙනස් විය</string>
+  <string name="individual_sound_drag_started">ඇදීම ආරම්භ විය</string>
+  <string name="individual_sound_drag_dropped">ඇදගත් අයිතමය දමන ලදී</string>
+  <string name="individual_sound_drag_cancelled">ඇදීම අවලංගු විය</string>
+  <string name="individual_sound_notification_removed">දැනුම්දීම ඉවත් කරන ලදී</string>
+  <string name="individual_sound_notifications_cleared">සියලු දැනුම්දීම් හිස් කරන ලදී</string>
+  <string name="individual_sound_charging_started">ආරෝපණය ආරම්භ විය</string>
+  <string name="individual_sound_charging_stopped">ආරෝපණය නැවතිණි</string>
+  <string name="individual_sound_battery_low">බැටරිය අඩුයි</string>
+  <string name="individual_sound_quick_tasks_ended">ඉක්මන් කාර්යයන් අවසන් විය</string>
 </resources>

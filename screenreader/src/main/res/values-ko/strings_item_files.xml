@@ -55,4 +55,10 @@
     <plurals name="item_file_count_gestures">
         <item quantity="other">동작 <xliff:g id="count" example="2">%d</xliff:g>개</item>
     </plurals>
+    <string name="item_file_not_utf8">이 파일은 UTF-8 텍스트가 아니므로 가져오지 않았습니다</string>
+    <plurals name="item_file_dictionary_conflicts">
+    <item quantity="other">파일의 사전 항목 <xliff:g id="count" example="3">%d</xliff:g>개가 다른 대체 텍스트의 항목이 이미 있는 텍스트에 대한 것입니다.</item>
+</plurals>
+    <string name="item_file_replace_entries">바꾸기</string>
+    <string name="item_file_keep_entries">기존 항목 유지</string>
 </resources>

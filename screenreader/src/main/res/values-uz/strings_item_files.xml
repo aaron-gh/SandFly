@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> imo-ishora</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> imo-ishora</item>
     </plurals>
+    <string name="item_file_not_utf8">Bu fayl UTF-8 matni emas va import qilinmadi</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one">Fayldagi <xliff:g id="count" example="1">%d</xliff:g> ta lugʻat yozuvi boshqa almashtirishli yozuvi mavjud matn uchun.</item>
+        <item quantity="other">Fayldagi <xliff:g id="count" example="3">%d</xliff:g> ta lugʻat yozuvi boshqa almashtirishli yozuvlari mavjud matnlar uchun.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Almashtirish</string>
+    <string name="item_file_keep_entries">Mavjudini saqlash</string>
 </resources>

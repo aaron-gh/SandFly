@@ -63,14 +63,14 @@
   <string name="context_menu_layout_calibration">Actualitza les posicions dels punts</string>
   <string name="context_menu_close_button">Tanca</string>
   <string name="bk_gesture_unassigned">Sense assignar</string>
-  <string name="gesture_direction_left">esquerra</string>
-  <string name="gesture_direction_right">dreta</string>
-  <string name="gesture_direction_up">amunt</string>
-  <string name="gesture_direction_down">avall</string>
-  <string name="gesture_swipe_one_finger">Llisca cap a %1$s</string>
-  <string name="gesture_swipe_multiple_fingers">Fes lliscar %2$s dits cap a %1$s</string>
-  <string name="gesture_hold_and_swipe_one_finger">Prem %1$s i, a continuació, fes lliscar un dit cap a %2$s en qualsevol lloc de la pantalla</string>
-  <string name="gesture_hold_and_swipe_multiple_finger">Prem %1$s i, a continuació, fes lliscar %3$s dits cap a %2$s en qualsevol lloc de la pantalla</string>
+  <string name="gesture_direction_left">cap a l\'esquerra</string>
+  <string name="gesture_direction_right">cap a la dreta</string>
+  <string name="gesture_direction_up">cap amunt</string>
+  <string name="gesture_direction_down">cap avall</string>
+  <string name="gesture_swipe_one_finger">Llisca <xliff:g id="direction">%1$s</xliff:g></string>
+  <string name="gesture_swipe_multiple_fingers">Fes lliscar <xliff:g id="number">%2$s</xliff:g> dits <xliff:g id="direction">%1$s</xliff:g></string>
+  <string name="gesture_hold_and_swipe_one_finger">Prem <xliff:g id="dot_combo">%1$s</xliff:g> i, a continuació, fes lliscar un dit <xliff:g id="direction">%2$s</xliff:g> en qualsevol lloc de la pantalla</string>
+  <string name="gesture_hold_and_swipe_multiple_finger">Prem <xliff:g id="dot_combo">%1$s</xliff:g> i, a continuació, fes lliscar <xliff:g id="number">%3$s</xliff:g> dits <xliff:g id="direction">%2$s</xliff:g> en qualsevol lloc de la pantalla</string>
   <string name="gesture1_or_gesture2">%1$s o %2$s</string>
   <string name="review_gesture_format">%1$s: %2$s</string>
   <string name="review_gestures_review_all_button">Tots els gestos</string>
@@ -278,4 +278,15 @@
     <string name="title_pref_ignored_edge_right">Vora dreta</string>
     <string name="value_ignored_edge_off">Desactivat</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
+  <string name="title_pref_braille_expand_abbreviations">Expandeix les abreviatures</string>
+  <string name="title_pref_braille_abbreviations">Abreviatures</string>
+  <string name="title_pref_dot_hold_delay">Retard per mantenir els punts</string>
+  <string name="value_dot_hold_delay_system">Predeterminat del sistema (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe">Llisca <xliff:g id="direction" example="cap a la dreta">%1$s</xliff:g> des del <xliff:g id="dot" example="punt 4">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">Ordres de SandFly</string>
+  <string name="braille_gesture_add_command">Afegeix una ordre</string>
+  <string name="braille_gesture_change_command">Canvia l\'ordre</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">Lliscament des d\'un punt</string>
+  <string name="custom_gesture_conflict_replace">Aquest gest s\'està utilitzant per a \"<xliff:g id="action" example="Afegeix un espai">%1$s</xliff:g>\". Vols substituir-lo?</string>
 </resources>

@@ -1371,7 +1371,7 @@
     <string name="battery_optimization_notification_title">אופטימיזציה של הסוללה עלולה לעצור את SandFly</string>
     <string name="battery_optimization_notification_text">בטלפון הזה, החיסכון בסוללה עלול לעצור את SandFly אחרי כיבוי המסך, ואז אין דיבור עד שהוא מופעל מחדש. יש להקיש כדי לפתוח את אופטימיזציית הסוללה, לבחור \'כל האפליקציות\', למצוא את SandFly ולבחור \'ללא אופטימיזציה\'.</string>
     <string name="title_pref_mute_speech_while_recording">שקט בזמן ההקלטה</string>
-    <string name="summary_pref_mute_speech_while_recording">בעוד אפליקציה מקליטה ללא אוזניות מחוברות, SandFly מדבר רק בתגובה לתנועות, למקשים ולהקלדה שלך, ונשאר שקט לדברים כמו התראות, כך שהם לא מוקלטים.</string>
+    <string name="summary_pref_mute_speech_while_recording">בזמן שאפליקציה מקליטה בלי אוזניות מחוברות, SandFly מדבר ומשמיע צלילים רק בתגובה לתנועות, למקשים ולהקלדה שלך, ושותק בדברים כמו התראות, כדי שלא יוקלטו.</string>
     <string name="title_pref_switch_languages">החלפת שפה אוטומטית</string>
     <string name="title_pref_switch_dialects">החלפת ניב אוטומטית</string>
     <string name="category_collapsed">קטע מכווץ</string>
@@ -4435,4 +4435,122 @@
         <item>יד שמאל: Q W E A S D</item>
         <item>יד ימין: Y U I H J K</item>
     </string-array>
+  <string name="title_save_focused_image">שמירת צילום מסך של הפריט שבמיקוד</string>
+  <string name="screenshot_saved">צילום המסך נשמר</string>
+  <string name="screenshot_secure_window">האפליקציה הזו חוסמת צילומי מסך</string>
+  <string name="speech_equalizer_imported">האפקטים הקוליים יובאו</string>
+  <string name="speech_equalizer_file_not_read">הקובץ הזה אינו קובץ אפקטים קוליים של SandFly, או שלא ניתן לקרוא אותו</string>
+  <string name="title_pref_speech_dictionary_arabic_forms">התעלמות מניקוד ומצורות אותיות בערבית</string>
+  <string name="summary_pref_speech_dictionary_arabic_forms">أ, إ, آ ו-ٱ תואמות ל-ا; ى תואמת ל-ي</string>
+  <plurals name="speech_dictionary_delete_entries">
+        <item quantity="one">למחוק רשומה אחת של <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+        <item quantity="two">למחוק את שתי הרשומות של <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+        <item quantity="other">למחוק את כל <xliff:g id="count" example="12">%1$d</xliff:g> הרשומות של <xliff:g id="app" example="WhatsApp">%2$s</xliff:g>?</item>
+    </plurals>
+  <string name="dialog_label_value"><xliff:g id="name" example="App">%1$s</xliff:g>: <xliff:g id="value" example="WhatsApp">%2$s</xliff:g></string>
+  <string name="title_pref_announce_charging">הכרזה על התחלה או הפסקה של הטעינה</string>
+  <string name="title_pref_announce_drag_and_drop">הכרזה על גרירה ושחרור</string>
+  <string name="title_pref_dialog_sounds_replace_window_sound">צלילי תיבות דו-שיח וחלונות קופצים מחליפים את החלפת חלון</string>
+  <string name="title_pref_dialpad_digits_only">הקראת הספרה בלבד במקשי לוח החיוג</string>
+  <string name="value_sound_or_speech_sound_and_speech">השמעת צליל והקראה</string>
+  <string name="title_pref_audio_ducking_level">רמת ההנמכה של עוצמת השמע</string>
+  <string name="value_audio_ducking_level_media_volume">עוצמת הקול של המדיה <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+  <string name="title_pref_raise_brightness_while_off">הגברת הבהירות כש-SandFly מושבת או מושהה</string>
+  <string name="title_pref_typing_methods_listed">שיטות הקלדה למעבר ביניהן</string>
+  <string name="typing_methods_listed_none">אין שיטות הקלדה למעבר ביניהן</string>
+  <string name="typing_methods_listed_one">יש רק שיטת הקלדה אחת למעבר</string>
+  <string name="typing_method_menu_item_in_use"><xliff:g id="name" example="Hold finger to select any key, then lift">%1$s</xliff:g>, בשימוש</string>
+  <string name="app_shortcuts_none">אין קיצורי דרך</string>
+  <string name="shizuku_service_not_started">‏Shizuku לא הצליח להפעיל את השירות של SandFly</string>
+  <string name="shortcut_braille_command_line">הקלדת פקודה בברייל</string>
+  <string name="shortcut_keyboard_command_line">הקלדת פקודה במקלדת</string>
+  <string name="typed_command_prompt">הקלדת פקודה</string>
+  <string name="typed_command_closed">הזנת הפקודה נסגרה</string>
+  <string name="typed_command_no_history">אין פקודות שהוקלדו</string>
+  <string name="shortcut_title_keyboard_keys">מקשי מקלדת</string>
+  <string name="shortcut_press_key_tab">לחיצה על Tab</string>
+  <string name="shortcut_press_key_shift_tab">לחיצה על Shift+Tab</string>
+  <string name="shortcut_press_key_escape">לחיצה על Escape</string>
+  <string name="shortcut_press_key_enter">לחיצה על Enter</string>
+  <string name="shortcut_press_key_up">לחיצה על חץ למעלה</string>
+  <string name="shortcut_press_key_down">לחיצה על חץ למטה</string>
+  <string name="shortcut_press_key_left">לחיצה על חץ שמאלה</string>
+  <string name="shortcut_press_key_right">לחיצה על חץ ימינה</string>
+  <string name="shortcut_press_key_home">לחיצה על Home</string>
+  <string name="shortcut_press_key_end">לחיצה על End</string>
+  <string name="shortcut_press_key_page_up">לחיצה על Page Up</string>
+  <string name="shortcut_press_key_page_down">לחיצה על Page Down</string>
+  <string name="shortcut_press_key_function">לחיצה על F%1$d</string>
+  <string name="shortcut_press_key_forward_delete">לחיצה על Forward Delete</string>
+  <string name="shortcut_key_modifier_control">‏Control למקש הבא</string>
+  <string name="shortcut_key_modifier_alt">‏Alt למקש הבא</string>
+  <string name="shortcut_key_modifier_shift">‏Shift למקש הבא</string>
+  <string name="key_modifier_control">Control</string>
+  <string name="key_modifier_alt">Alt</string>
+  <string name="key_modifier_shift">Shift</string>
+  <string name="template_key_modifier_off"><xliff:g id="key" example="Control">%1$s</xliff:g> מושבת</string>
+  <string name="keyboard_keys_need_shizuku">מקשי מקלדת מחוץ לשדות טקסט דורשים Shizuku</string>
+  <string name="shortcut_toggle_braille_speech">הפעלה או השבתה של הצגת הדיבור בצג הברייל</string>
+  <string name="braille_display_shows_speech">צג הברייל מציג את הדיבור</string>
+  <string name="braille_display_shows_focus">צג הברייל מציג את הפריט שבמיקוד</string>
+  <string name="command_braille_gestures">תנועות ברייל</string>
+  <string name="command_no_braille_gestures">אין תנועות ברייל</string>
+  <string name="command_add_braille_gesture">הוספת תנועת ברייל</string>
+  <string name="command_remove_braille_gesture">הסרת תנועת ברייל</string>
+  <string name="command_no_handwriting_gestures">אין תנועות של מקלדת כתב יד</string>
+  <string name="command_add_handwriting_gesture">הוספת תנועה של מקלדת כתב יד</string>
+  <string name="command_remove_handwriting_gesture">הסרת תנועה של מקלדת כתב יד</string>
+  <string name="braille_gesture_record_prompt">מבצעים את תנועת הברייל</string>
+  <string name="braille_mode_typing">הקלדה</string>
+  <string name="handwriting_action_command">פקודת SandFly</string>
+  <string name="shortcut_braille_notes">פתיחת הפתקים בברייל</string>
+  <string name="title_pref_braille_notes">פתקים בברייל</string>
+  <string name="shortcut_character_count_of_focused_item">מספר התווים בפריט שבמיקוד</string>
+  <plurals name="character_count_selected">
+        <item quantity="one"><xliff:g id="count" example="5">%d</xliff:g> נבחר</item>
+        <item quantity="two"><xliff:g id="count" example="5">%d</xliff:g> נבחרו</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> נבחרו</item>
+    </plurals>
+  <string name="value_typing_long_press_off">מושבת</string>
+  <string name="title_pref_mirror_gestures_rtl">שיקוף תנועות בשפות מימין לשמאל</string>
+  <string name="title_pref_volume_keys_text_navigation">מקשי עוצמת הקול זזים בטקסט</string>
+  <string name="summary_pref_volume_keys_text_navigation">כשכפתור ההקראה הוא תווים, מילים, שורות, משפטים או פסקאות, הגברת עוצמת הקול עוברת לקודם והנמכת עוצמת הקול לבא</string>
+  <string name="title_pref_volume_change_speech_locked">הקראת שינויים בעוצמת הקול כשהמסך נעול</string>
+  <string name="title_pref_keyboard_typing_sounds">צלילי הקלדה</string>
+  <string name="title_pref_speak_password_keys">הקראת מקשי סיסמה בלי אוזניות</string>
+  <string name="shortcut_typing_method_menu">תפריט שיטות ההקלדה</string>
+  <string name="gigaam_custom_model_choose">בחירת קובץ מודל GigaAM v3 או v4 בפורמט GGUF</string>
+  <string name="gigaam_custom_model_not_gigaam">זה לא קובץ מודל GigaAM v3 או v4 בפורמט GGUF</string>
+  <string name="shortcut_nvda_remote_gesture_keys">הפעלה או השבתה של מקשי התנועות של NVDA Remote</string>
+  <string name="nvda_remote_gesture_keys_on">מקשי התנועות מופעלים</string>
+  <string name="nvda_remote_gesture_keys_off">מקשי התנועות מושבתים</string>
+  <string name="nvda_remote_gesture_keys_no_gesture">קודם צריך להקצות תנועה לפקודה \"הפעלה או השבתה של מקשי התנועות של NVDA Remote\"</string>
+  <string name="title_pref_nvda_remote_use_gesture_keys">שימוש במקשי התנועות</string>
+  <string name="title_pref_nvda_remote_gesture_keys">מקשי התנועות</string>
+  <string name="title_pref_reset_nvda_remote_gesture_keys">איפוס מקשי התנועות</string>
+  <string name="nvda_remote_gesture_keys_reset_confirm">לאפס את מקשי התנועות למקשי ברירת המחדל?</string>
+  <string name="nvda_remote_gesture_key_modifiers">מקשי צירוף</string>
+  <string name="nvda_remote_key_applications">מקש היישומים</string>
+  <string name="title_pref_nvda_remote_profiles">פרופילי חיבור</string>
+  <string name="title_pref_add_nvda_remote_profile">הוספת פרופיל חיבור</string>
+  <string name="nvda_remote_profile_new_name">פרופיל חיבור <xliff:g id="number" example="2">%1$d</xliff:g></string>
+  <string name="nvda_remote_profile_name_taken">כבר יש פרופיל חיבור בשם <xliff:g id="name" example="Office">%1$s</xliff:g></string>
+  <string name="shortcut_nvda_remote_connect_link">חיבור עם קישור NVDA Remote</string>
+  <string name="nvda_remote_no_link">אין קישור NVDA Remote בפריט שבמיקוד או בלוח</string>
+  <string name="nvda_remote_allow_control">לאפשר ל-<xliff:g id="host" example="nvdaremote.com">%1$s</xliff:g> לשלוט בטלפון הזה?</string>
+  <string name="title_app_widgets">ווידג\'טים של אפליקציות</string>
+  <string name="app_widgets_add">הוספת ווידג\'ט</string>
+  <string name="shortcut_read_app_widget">קריאת ווידג\'ט: <xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g></string>
+  <string name="app_widget_not_available">הווידג\'ט לא זמין</string>
+  <string name="app_widget_no_text">אין טקסט בווידג\'ט</string>
+  <string name="app_widget_show_text">הצגת הטקסט</string>
+  <string name="app_widget_configure">הגדרות הווידג\'ט</string>
+  <string name="app_widget_rename">שינוי שם</string>
+  <string name="app_widget_remove">הסרה</string>
+  <string name="app_widget_remove_title">להסיר את <xliff:g id="name" example="Weather: Forecast">%1$s</xliff:g>?</string>
+  <string name="app_widget_not_added">הווידג\'ט לא נוסף</string>
+  <string name="app_widgets_full">הושג המספר המרבי של ווידג\'טים</string>
+  <string name="app_widgets_none_installed">אין אפליקציות עם ווידג\'טים</string>
+  <string name="app_widget_label_value"><xliff:g id="name" example="Weather">%1$s</xliff:g>: <xliff:g id="value" example="Forecast">%2$s</xliff:g></string>
+  <string name="title_pref_status_app_widgets">ווידג\'טים בקריאת הסטטוס</string>
 </resources>

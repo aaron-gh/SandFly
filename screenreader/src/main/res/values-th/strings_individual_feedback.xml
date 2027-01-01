@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">ปลดล็อก</string>
     <string name="individual_vibration_braille_space_or_cursor">แป้นพิมพ์อักษรเบรลล์: ช่องว่างหรือการย้ายเคอร์เซอร์</string>
     <string name="individual_vibration_braille_delete">แป้นพิมพ์อักษรเบรลล์: การลบอักขระ</string>
+  <string name="individual_sound_password_field">ช่องรหัสผ่าน</string>
+  <string name="individual_sound_required_field">ช่องที่ต้องกรอก</string>
+  <string name="individual_sound_progress_changed">ความคืบหน้าเปลี่ยนแปลง</string>
+  <string name="individual_sound_drag_started">เริ่มการลากแล้ว</string>
+  <string name="individual_sound_drag_dropped">วางรายการที่ลากแล้ว</string>
+  <string name="individual_sound_drag_cancelled">ยกเลิกการลากแล้ว</string>
+  <string name="individual_sound_notification_removed">ปิดการแจ้งเตือนแล้ว</string>
+  <string name="individual_sound_notifications_cleared">ล้างการแจ้งเตือนทั้งหมดแล้ว</string>
+  <string name="individual_sound_charging_started">เริ่มชาร์จแล้ว</string>
+  <string name="individual_sound_charging_stopped">หยุดชาร์จแล้ว</string>
+  <string name="individual_sound_battery_low">แบตเตอรี่ต่ำ</string>
+  <string name="individual_sound_quick_tasks_ended">งานด่วนสิ้นสุดแล้ว</string>
 </resources>

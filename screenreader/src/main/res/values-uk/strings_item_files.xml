@@ -43,4 +43,13 @@
         <item quantity="many"><xliff:g id="count" example="5">%d</xliff:g> жестів</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> жесту</item>
     </plurals>
+    <string name="item_file_not_utf8">Цей файл не є текстом у кодуванні UTF-8, тому його не імпортовано</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> словниковий запис у файлі стосується тексту, для якого вже є запис з іншою заміною.</item>
+        <item quantity="few"><xliff:g id="count" example="3">%d</xliff:g> словникові записи у файлі стосуються текстів, для яких уже є записи з іншою заміною.</item>
+        <item quantity="many"><xliff:g id="count" example="3">%d</xliff:g> словникових записів у файлі стосуються текстів, для яких уже є записи з іншою заміною.</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> словникового запису у файлі стосуються текстів, для яких уже є записи з іншою заміною.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Замінити</string>
+    <string name="item_file_keep_entries">Залишити наявні</string>
 </resources>

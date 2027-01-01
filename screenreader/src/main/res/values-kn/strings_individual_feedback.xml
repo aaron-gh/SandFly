@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">ಅನ್‌ಲಾಕ್</string>
     <string name="individual_vibration_braille_space_or_cursor">ಬ್ರೈಲ್ ಕೀಬೋರ್ಡ್: ಸ್ಪೇಸ್ ಅಥವಾ ಕರ್ಸರ್ ಸರಿಸುವಿಕೆ</string>
     <string name="individual_vibration_braille_delete">ಬ್ರೈಲ್ ಕೀಬೋರ್ಡ್: ಅಕ್ಷರ ಅಳಿಸುವಿಕೆ</string>
+  <string name="individual_sound_password_field">ಪಾಸ್‌ವರ್ಡ್ ಫೀಲ್ಡ್</string>
+  <string name="individual_sound_required_field">ಅಗತ್ಯವಿರುವ ಫೀಲ್ಡ್</string>
+  <string name="individual_sound_progress_changed">ಪ್ರಗತಿ ಬದಲಾಗಿದೆ</string>
+  <string name="individual_sound_drag_started">ಡ್ರ್ಯಾಗ್ ಪ್ರಾರಂಭವಾಗಿದೆ</string>
+  <string name="individual_sound_drag_dropped">ಡ್ರ್ಯಾಗ್ ಮಾಡಿದ ಐಟಂ ಡ್ರಾಪ್ ಮಾಡಲಾಗಿದೆ</string>
+  <string name="individual_sound_drag_cancelled">ಡ್ರ್ಯಾಗ್ ರದ್ದುಮಾಡಲಾಗಿದೆ</string>
+  <string name="individual_sound_notification_removed">ನೋಟಿಫಿಕೇಶನ್ ವಜಾಗೊಳಿಸಲಾಗಿದೆ</string>
+  <string name="individual_sound_notifications_cleared">ಎಲ್ಲಾ ನೋಟಿಫಿಕೇಶನ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಲಾಗಿದೆ</string>
+  <string name="individual_sound_charging_started">ಚಾರ್ಜಿಂಗ್ ಪ್ರಾರಂಭವಾಗಿದೆ</string>
+  <string name="individual_sound_charging_stopped">ಚಾರ್ಜಿಂಗ್ ನಿಂತಿದೆ</string>
+  <string name="individual_sound_battery_low">ಬ್ಯಾಟರಿ ಕಡಿಮೆ</string>
+  <string name="individual_sound_quick_tasks_ended">ತ್ವರಿತ ಕಾರ್ಯಗಳು ಮುಗಿದಿವೆ</string>
 </resources>

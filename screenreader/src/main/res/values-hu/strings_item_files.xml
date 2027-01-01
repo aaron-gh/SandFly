@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> kézmozdulat</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> kézmozdulat</item>
     </plurals>
+    <string name="item_file_not_utf8">Ez a fájl nem UTF-8 szöveg, ezért nem lett importálva</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one">A fájlban <xliff:g id="count" example="1">%d</xliff:g> szótárbejegyzés olyan szövegre vonatkozik, amelynek már van bejegyzése más helyettesítéssel.</item>
+        <item quantity="other">A fájlban <xliff:g id="count" example="3">%d</xliff:g> szótárbejegyzés olyan szövegekre vonatkozik, amelyeknek már van bejegyzésük más helyettesítéssel.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Csere</string>
+    <string name="item_file_keep_entries">Meglévők megtartása</string>
 </resources>

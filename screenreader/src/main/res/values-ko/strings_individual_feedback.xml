@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">잠금 해제</string>
     <string name="individual_vibration_braille_space_or_cursor">점자 키보드: 스페이스 또는 커서 이동</string>
     <string name="individual_vibration_braille_delete">점자 키보드: 문자 삭제</string>
+  <string name="individual_sound_password_field">비밀번호 필드</string>
+  <string name="individual_sound_required_field">필수 필드</string>
+  <string name="individual_sound_progress_changed">진행 상황 변경됨</string>
+  <string name="individual_sound_drag_started">드래그 시작됨</string>
+  <string name="individual_sound_drag_dropped">드래그한 항목이 드롭됨</string>
+  <string name="individual_sound_drag_cancelled">드래그 취소됨</string>
+  <string name="individual_sound_notification_removed">알림 닫힘</string>
+  <string name="individual_sound_notifications_cleared">모든 알림 삭제됨</string>
+  <string name="individual_sound_charging_started">충전 시작됨</string>
+  <string name="individual_sound_charging_stopped">충전 중지됨</string>
+  <string name="individual_sound_battery_low">배터리 부족</string>
+  <string name="individual_sound_quick_tasks_ended">빠른 작업 종료됨</string>
 </resources>

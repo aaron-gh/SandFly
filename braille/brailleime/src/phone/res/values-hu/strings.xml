@@ -277,4 +277,15 @@
     <string name="title_pref_ignored_edge_right">Jobb szél</string>
     <string name="value_ignored_edge_off">Ki</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
+  <string name="title_pref_braille_expand_abbreviations">Rövidítések kibontása</string>
+  <string name="title_pref_braille_abbreviations">Rövidítések</string>
+  <string name="title_pref_dot_hold_delay">Pontok lenyomva tartásának késleltetése</string>
+  <string name="value_dot_hold_delay_system">Rendszer alapértelmezése (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe">Csúsztatás <xliff:g id="direction" example="jobbra">%1$s</xliff:g>, kiindulás: <xliff:g id="dot" example="4. pont">%2$s</xliff:g></string>
+  <string name="braille_keyboard_sandfly_commands">SandFly-parancsok</string>
+  <string name="braille_gesture_add_command">Parancs hozzáadása</string>
+  <string name="braille_gesture_change_command">Parancs módosítása</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">Csúsztatás egy pontból</string>
+  <string name="custom_gesture_conflict_replace">Ez a kézmozdulat a következőhöz van használatban: „<xliff:g id="action" example="Szóköz hozzáadása">%1$s</xliff:g>”. Lecseréli?</string>
 </resources>

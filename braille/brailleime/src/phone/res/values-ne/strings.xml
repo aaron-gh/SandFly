@@ -277,4 +277,15 @@
     <string name="title_pref_ignored_edge_right">दायाँ किनारा</string>
     <string name="value_ignored_edge_off">अफ</string>
     <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> सेमी</string>
+  <string name="title_pref_braille_expand_abbreviations">संक्षिप्त शब्दहरू विस्तार गर्ने</string>
+  <string name="title_pref_braille_abbreviations">संक्षिप्त शब्दहरू</string>
+  <string name="title_pref_dot_hold_delay">डट होल्ड गर्ने ढिलाइ</string>
+  <string name="value_dot_hold_delay_system">प्रणाली पूर्वनिर्धारित (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
+  <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <string name="gesture_dot_start_swipe"><xliff:g id="dot" example="dot 4">%2$s</xliff:g> बाट <xliff:g id="direction" example="right">%1$s</xliff:g> स्वाइप गर्नुहोस्</string>
+  <string name="braille_keyboard_sandfly_commands">SandFly आदेशहरू</string>
+  <string name="braille_gesture_add_command">आदेश थप्नुहोस्</string>
+  <string name="braille_gesture_change_command">आदेश बदल्नुहोस्</string>
+  <string name="custom_gestures_dialog_dot_start_swipe_button">डटबाट स्वाइप गर्नुहोस्</string>
+  <string name="custom_gesture_conflict_replace">यो जेस्चर \"<xliff:g id="action" example="Add space">%1$s</xliff:g>\" का लागि प्रयोग भइरहेको छ। यसलाई प्रतिस्थापन गर्ने हो?</string>
 </resources>

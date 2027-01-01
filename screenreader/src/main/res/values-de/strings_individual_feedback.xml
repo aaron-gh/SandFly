@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Entsperren</string>
     <string name="individual_vibration_braille_space_or_cursor">Brailletastatur: Leerzeichen oder Cursor bewegen</string>
     <string name="individual_vibration_braille_delete">Brailletastatur: Zeichen löschen</string>
+  <string name="individual_sound_password_field">Passwortfeld</string>
+  <string name="individual_sound_required_field">Pflichtfeld</string>
+  <string name="individual_sound_progress_changed">Fortschritt geändert</string>
+  <string name="individual_sound_drag_started">Ziehen gestartet</string>
+  <string name="individual_sound_drag_dropped">Gezogenes Element abgelegt</string>
+  <string name="individual_sound_drag_cancelled">Ziehen abgebrochen</string>
+  <string name="individual_sound_notification_removed">Benachrichtigung geschlossen</string>
+  <string name="individual_sound_notifications_cleared">Alle Benachrichtigungen gelöscht</string>
+  <string name="individual_sound_charging_started">Laden gestartet</string>
+  <string name="individual_sound_charging_stopped">Laden beendet</string>
+  <string name="individual_sound_battery_low">Akku schwach</string>
+  <string name="individual_sound_quick_tasks_ended">Schnellaufgaben beendet</string>
 </resources>

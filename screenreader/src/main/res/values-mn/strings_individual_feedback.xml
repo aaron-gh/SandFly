@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Түгжээ тайлах</string>
     <string name="individual_vibration_braille_space_or_cursor">Брайл гар: зай эсвэл курсор зөөх</string>
     <string name="individual_vibration_braille_delete">Брайл гар: тэмдэгт устгах</string>
+  <string name="individual_sound_password_field">Нууц үгийн талбар</string>
+  <string name="individual_sound_required_field">Заавал бөглөх талбар</string>
+  <string name="individual_sound_progress_changed">Явц өөрчлөгдсөн</string>
+  <string name="individual_sound_drag_started">Чирж эхэлсэн</string>
+  <string name="individual_sound_drag_dropped">Чирсэн зүйлийг хийсэн</string>
+  <string name="individual_sound_drag_cancelled">Чирэхийг цуцалсан</string>
+  <string name="individual_sound_notification_removed">Мэдэгдлийг хаасан</string>
+  <string name="individual_sound_notifications_cleared">Бүх мэдэгдлийг арилгасан</string>
+  <string name="individual_sound_charging_started">Цэнэглэж эхэлсэн</string>
+  <string name="individual_sound_charging_stopped">Цэнэглэх зогссон</string>
+  <string name="individual_sound_battery_low">Батарейн цэнэг бага</string>
+  <string name="individual_sound_quick_tasks_ended">Шуурхай даалгавар дууссан</string>
 </resources>

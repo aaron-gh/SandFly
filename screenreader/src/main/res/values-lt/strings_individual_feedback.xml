@@ -68,4 +68,16 @@
     <string name="individual_sound_unlock">Atrakinimas</string>
     <string name="individual_vibration_braille_space_or_cursor">Brailio rašmenų klaviatūra: tarpas arba žymeklio perkėlimas</string>
     <string name="individual_vibration_braille_delete">Brailio rašmenų klaviatūra: simbolio ištrynimas</string>
+  <string name="individual_sound_password_field">Slaptažodžio laukas</string>
+  <string name="individual_sound_required_field">Privalomas laukas</string>
+  <string name="individual_sound_progress_changed">Eiga pasikeitė</string>
+  <string name="individual_sound_drag_started">Pradėta vilkti</string>
+  <string name="individual_sound_drag_dropped">Velkamas elementas numestas</string>
+  <string name="individual_sound_drag_cancelled">Vilkimas atšauktas</string>
+  <string name="individual_sound_notification_removed">Pranešimas atmestas</string>
+  <string name="individual_sound_notifications_cleared">Visi pranešimai išvalyti</string>
+  <string name="individual_sound_charging_started">Įkrovimas pradėtas</string>
+  <string name="individual_sound_charging_stopped">Įkrovimas sustabdytas</string>
+  <string name="individual_sound_battery_low">Senkantis akumuliatorius</string>
+  <string name="individual_sound_quick_tasks_ended">Greitosios užduotys baigtos</string>
 </resources>

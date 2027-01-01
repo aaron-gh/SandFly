@@ -20,4 +20,5 @@
     <string name="individual_sound_control_list_item">控制項音效：列表項</string>
     <string name="individual_sound_control_tree_item">控制項音效：樹狀項目</string>
     <string name="pref_control_sounds_3d_headphones_centred">使用耳機時，否則置中</string>
+    <string name="individual_sound_control_progress_bar">控制項音效：進度列</string>
 </resources>

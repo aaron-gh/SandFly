@@ -10,4 +10,5 @@
   <string name="value_stream_notification">Értesítés</string>
   <string name="value_stream_dtmf">Tárcsázási hang</string>
   <string name="value_stream_accessibility">Kisegítő lehetőségek</string>
+  <string name="template_stream_volume_set"><xliff:g id="percent" example="60">%2$d</xliff:g> százalék, <xliff:g id="stream_name" example="Zene">%1$s</xliff:g> hangereje</string>
 </resources>

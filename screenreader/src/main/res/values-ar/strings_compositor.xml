@@ -226,4 +226,6 @@
     <string name="brightness_needs_permission">امنح إذن \"تعديل إعدادات النظام\" لتغيير السطوع.</string>
     <string name="brightness_adaptive_on">أوقِف \"السطوع التكيُّفي\" لتغيير السطوع.</string>
     <string name="telegram_replying_to">الرد على <xliff:g id="name" example="Ronan">%1$s</xliff:g>: <xliff:g id="text" example="What other features do you like?">%2$s</xliff:g></string>
+  <string name="template_accessibility_volume_change_increase"><xliff:g id="percent" example="60">%1$d</xliff:g> بالمئة، تم رفع مستوى صوت \"تسهيل الاستخدام\"</string>
+  <string name="template_accessibility_volume_change_decrease"><xliff:g id="percent" example="60">%1$d</xliff:g> بالمئة، تم خفض مستوى صوت \"تسهيل الاستخدام\"</string>
 </resources>

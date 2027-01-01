@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> సంజ్ఞ</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> సంజ్ఞలు</item>
     </plurals>
+    <string name="item_file_not_utf8">ఈ ఫైల్ UTF-8 టెక్స్ట్ కాదు, దిగుమతి చేయబడలేదు</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one">ఫైల్‌లోని <xliff:g id="count" example="1">%d</xliff:g> నిఘంటువు ఎంట్రీ, వేరే భర్తీతో ఇప్పటికే ఎంట్రీ ఉన్న టెక్స్ట్ కోసం ఉంది.</item>
+        <item quantity="other">ఫైల్‌లోని <xliff:g id="count" example="3">%d</xliff:g> నిఘంటువు ఎంట్రీలు, వేరే భర్తీతో ఇప్పటికే ఎంట్రీలు ఉన్న టెక్స్ట్‌ల కోసం ఉన్నాయి.</item>
+    </plurals>
+    <string name="item_file_replace_entries">భర్తీ చేయండి</string>
+    <string name="item_file_keep_entries">ఉన్నవాటిని ఉంచండి</string>
 </resources>

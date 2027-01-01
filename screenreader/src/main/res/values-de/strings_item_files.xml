@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> Geste</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> Gesten</item>
     </plurals>
+    <string name="item_file_not_utf8">Diese Datei ist kein UTF-8-Text und wurde nicht importiert</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> Wörterbucheintrag in der Datei gilt für einen Text, der bereits einen Eintrag mit einer anderen Ersetzung hat.</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> Wörterbucheinträge in der Datei gelten für Texte, die bereits einen Eintrag mit einer anderen Ersetzung haben.</item>
+    </plurals>
+    <string name="item_file_replace_entries">Ersetzen</string>
+    <string name="item_file_keep_entries">Vorhandene behalten</string>
 </resources>

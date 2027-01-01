@@ -66,4 +66,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> اشارہ</item>
         <item quantity="other"><xliff:g id="count" example="2">%d</xliff:g> اشارے</item>
     </plurals>
+    <string name="item_file_not_utf8">یہ فائل UTF-8 ٹیکسٹ نہیں ہے اور درآمد نہیں ہوئی</string>
+    <plurals name="item_file_dictionary_conflicts">
+        <item quantity="one">فائل میں <xliff:g id="count" example="3">%d</xliff:g> لغت اندراج ایسے ٹیکسٹ کے لیے ہے جس کا پہلے سے کسی دوسرے متبادل کے ساتھ اندراج موجود ہے۔</item>
+        <item quantity="other">فائل میں <xliff:g id="count" example="3">%d</xliff:g> لغت اندراجات ایسے ٹیکسٹس کے لیے ہیں جن کے پہلے سے کسی دوسرے متبادل کے ساتھ اندراجات موجود ہیں۔</item>
+    </plurals>
+    <string name="item_file_replace_entries">تبدیل کریں</string>
+    <string name="item_file_keep_entries">موجودہ رکھیں</string>
 </resources>

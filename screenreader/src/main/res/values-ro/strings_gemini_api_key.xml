@@ -67,4 +67,23 @@
     <string name="ai_service_error_with_details">Serviciul AI nu a putut răspunde, eroarea <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="title_pref_ai_answer_language">Limba răspunsurilor AI</string>
     <string name="ai_answer_language_source">Limba întrebării sau a textului</string>
+    <string name="gemini_api_key_hint_numbered">Cheia API <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <plurals name="ai_provider_keys_set">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> cheie setată</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> chei setate</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> de chei setate</item>
+    </plurals>
+    <string name="gemini_api_key_paste">Inserează cheile</string>
+    <string name="gemini_api_key_paste_empty">Clipboardul este gol</string>
+    <string name="gemini_api_key_paste_none_new">Nicio cheie nouă în clipboard</string>
+    <plurals name="gemini_api_key_pasted">
+        <item quantity="one">S-a inserat <xliff:g id="count" example="1">%1$d</xliff:g> cheie</item>
+        <item quantity="few">S-au inserat <xliff:g id="count" example="3">%1$d</xliff:g> chei</item>
+        <item quantity="other">S-au inserat <xliff:g id="count" example="3">%1$d</xliff:g> de chei</item>
+    </plurals>
+    <plurals name="gemini_api_key_pasted_skipped">
+        <item quantity="one">S-a inserat <xliff:g id="count" example="1">%1$d</xliff:g> cheie; celelalte au fost omise</item>
+        <item quantity="few">S-au inserat <xliff:g id="count" example="50">%1$d</xliff:g> chei; celelalte au fost omise</item>
+        <item quantity="other">S-au inserat <xliff:g id="count" example="50">%1$d</xliff:g> de chei; celelalte au fost omise</item>
+    </plurals>
 </resources>

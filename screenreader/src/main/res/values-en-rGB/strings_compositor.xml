@@ -179,8 +179,8 @@
   <string name="template_partial_magnification_scale_changed">Partial magnification %1$d%%</string>
   <string name="magnification_off">Magnification off</string>
   <string name="template_speech_rate_change">Speech rate %1$d%%</string>
-  <string name="template_accessibility_volume_change_increase">%1$d per cent, accessibility volume increased</string>
-  <string name="template_accessibility_volume_change_decrease">%1$d per cent, accessibility volume decreased</string>
+  <string name="template_accessibility_volume_change_increase"><xliff:g id="percent" example="60">%1$d</xliff:g> per cent, accessibility volume increased</string>
+  <string name="template_accessibility_volume_change_decrease"><xliff:g id="percent" example="60">%1$d</xliff:g> per cent, accessibility volume decreased</string>
   <string name="template_touch_latency_reach_maximum">Maximum</string>
   <string name="template_touch_latency_reach_minimum">Minimum</string>
   <string name="template_volume_change_maximum">Maximum</string>
