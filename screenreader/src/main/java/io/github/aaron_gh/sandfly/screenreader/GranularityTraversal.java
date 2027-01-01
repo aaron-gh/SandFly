@@ -900,11 +900,11 @@ public final class GranularityTraversal {
   }
 
   /**
-   * Keeps what the move selected or deselected to be said here unless the app says it first. The
-   * app answers a move in a field with a selection event of its own. It says the move where the
-   * start of the selection stays put and its end moves, which is how its event is read; where the
-   * start moves instead, as a selection grown towards the start or one given up from its start, it
-   * says nothing, so those moves are said here.
+   * Says what the move selected or deselected, or keeps it to be said unless the app says it
+   * first. The app answers a move in a field with a selection event of its own. It says the move
+   * where the start of the selection stays put and its end moves, which is how its event is read,
+   * and says a selection given up altogether as a cleared one; where the start moves instead, as a
+   * selection grown towards the start, it says nothing, so those moves are said here at once.
    *
    * <p>The ranges are worked out here rather than taken from the selection of copying mode: a field
    * keeps the app's own selection, so copying mode never records one for it, and the change would
@@ -918,19 +918,44 @@ public final class GranularityTraversal {
       int previousStart,
       int previousEnd,
       boolean forward) {
-    if (previousStart < 0
-        || previousEnd < 0
-        || previousStart > text.length()
-        || previousEnd > text.length()) {
+    if (!hasSelection(text, previousStart, previousEnd)) {
       // No selection to grow from yet: the move itself is what was selected.
       announceAfterDelay(node, text.subSequence(start, end), "", forward);
       return;
     }
     CharSequence[] change = difference(text, previousStart, previousEnd, start, end);
-    // The field says a move whose selection keeps its start and moves its end, growing or giving up
-    // text alike. A move that moves the start is not one its event reads, so it is said here.
-    boolean appSaysIt = Math.min(previousStart, previousEnd) == start;
-    announceAfterDelay(node, change[0], change[1], appSaysIt);
+    if (saysSelectionMove(text, previousStart, previousEnd, start, end, forward)) {
+      announceAfterDelay(node, change[0], change[1], /* appSaysIt= */ true);
+    } else {
+      announceCopyChange(change[0], change[1]);
+    }
+  }
+
+  /**
+   * Whether the app's own selection event says a move that leaves the selection from {@code start}
+   * to {@code end}: the field says a selection whose start stays put and whose end moves, growing
+   * or giving up text alike, and says nothing for one that moves its start. It also says a
+   * selection that is given up altogether, as a cleared selection.
+   */
+  private static boolean saysSelectionMove(
+      CharSequence text, int previousStart, int previousEnd, int start, int end, boolean forward) {
+    if (start == end) {
+      // A selection collapsed onto its anchor is read as a cleared selection, which is said.
+      return true;
+    }
+    if (!hasSelection(text, previousStart, previousEnd)) {
+      // The move its event reads is the one that grows a selection, which is a move forward.
+      return forward;
+    }
+    return Math.min(previousStart, previousEnd) == start;
+  }
+
+  /** Whether {@code previousStart} to {@code previousEnd} is a selection of {@code text}. */
+  private static boolean hasSelection(CharSequence text, int previousStart, int previousEnd) {
+    return previousStart >= 0
+        && previousEnd >= 0
+        && previousStart <= text.length()
+        && previousEnd <= text.length();
   }
 
   /**
