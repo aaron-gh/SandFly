@@ -50,7 +50,6 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActio
 import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffer;
 import io.github.aaron_gh.sandfly.screenreader.web.BrowseBuffers;
 import io.github.aaron_gh.sandfly.screenreader.web.BrowseRoles;
-import io.github.aaron_gh.sandfly.screenreader.web.BrowseSelection;
 import io.github.aaron_gh.sandfly.screenreader.web.BrowseTextCursor;
 import io.github.aaron_gh.sandfly.screenreader.web.GeckoScroll;
 import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils;
@@ -539,22 +538,7 @@ public class DirectionNavigationActor implements UserInputEventListener {
                       .build())
               .setForceRefocus(true));
     }
-    // In copying mode the buffer's text cursor is the selection: a page gives no selection of its
-    // own in static text, so what the move covered is kept here and Copy copies it.
-    CopySelection.Change change =
-        cursorGranularityManager.isSelectionModeActive()
-            ? BrowseSelection.record(cursorGranularityManager.getCopySelection(), move, forward)
-            : null;
     boolean character = granularity == CursorGranularity.CHARACTER;
-    if (change != null) {
-      cursorGranularityManager.announceCopyChange(change.selected, change.deselected);
-      if (character && !TextUtils.isEmpty(move.getText())) {
-        processorPhoneticLetters.speakPhoneticLetterForTraversedText(
-            /* isSandFlyPackage= */ false, move.getText().toString(), eventId);
-      }
-      inputModeTracker.setInputMode(inputMode);
-      return true;
-    }
     // The user can choose to hear the phonetic word with or in place of the letter, as when moving
     // by character in a text field.
     CharSequence spoken =
