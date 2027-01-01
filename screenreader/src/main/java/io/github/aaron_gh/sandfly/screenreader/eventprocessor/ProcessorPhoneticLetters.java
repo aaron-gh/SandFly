@@ -84,9 +84,6 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
   /** Timeout before reading a phonetic letter. */
   private static final int DELAY_READING_PHONETIC_LETTER = 250;
 
-  /** How long after a cursor move made here the app's selection event for it may arrive. */
-  private static final int OWN_CURSOR_ECHO_MS = 400;
-
   private static final String FALLBACK_LOCALE = "en-US";
   private static final int MASK_EVENT_CANCEL_PHONETIC_LETTERS =
       ~(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED
@@ -131,9 +128,6 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
    */
   private long pendingUntil = 0;
 
-  /** Until when a text selection event is the echo of a cursor move made here, or 0. */
-  private long ownCursorEchoUntil = 0;
-
   public ProcessorPhoneticLetters(SandFlyService service, GlobalVariables globalVariables) {
     this.service = service;
     this.globalVariables = globalVariables;
@@ -150,7 +144,7 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
 
   @Override
   public void onAccessibilityEvent(AccessibilityEvent event, EventId eventId) {
-    if (shouldCancelPhoneticLetter(event) && !isOwnCursorEcho(event)) {
+    if (shouldCancelPhoneticLetter(event)) {
       // The pending phonetic letter should be interrupted when receiving event
       // TYPE_GESTURE_DETECTION_START. Since the system wouldn't sent this event when using TalkBack
       // gesture detection, SandFlyService needs to notify it manually.
@@ -307,8 +301,8 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
   }
 
   /**
-   * Returns what to say for {@code text}, just selected or deselected, {@code refined} for speech. A
-   * single character has the capital letter feedback that it has when moved over, and, selected
+   * Returns what to say for {@code text}, just selected or deselected, {@code refined} for speech.
+   * A single character has the capital letter feedback that it has when moved over, and, selected
    * {@code byCharacter}, its phonetic word, like {@link #getPhoneticInPlaceOfLetter}.
    */
   public CharSequence getSelectionSpeech(
@@ -652,27 +646,6 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
   }
 
   /** Removes the phonetic letter timeout and completion action. */
-  /**
-   * Told that the app's next text selection event is the echo of a cursor move made here. A field
-   * answers a cursor move with a selection event of its own, and that event would otherwise cancel
-   * the letter said for the move before it is heard.
-   */
-  public void expectOwnCursorEcho() {
-    ownCursorEchoUntil = SystemClock.uptimeMillis() + OWN_CURSOR_ECHO_MS;
-  }
-
-  /** Whether {@code event} is the echo of a cursor move made here, and takes it. */
-  private boolean isOwnCursorEcho(AccessibilityEvent event) {
-    if (ownCursorEchoUntil == 0 || SystemClock.uptimeMillis() > ownCursorEchoUntil) {
-      return false;
-    }
-    if (event.getEventType() != AccessibilityEvent.TYPE_VIEW_TEXT_SELECTION_CHANGED) {
-      return false;
-    }
-    ownCursorEchoUntil = 0;
-    return true;
-  }
-
   public void cancelPhoneticLetter(EventId eventId) {
     pipeline.returnFeedback(eventId, Feedback.interrupt(HINT, /* level= */ 1));
   }
