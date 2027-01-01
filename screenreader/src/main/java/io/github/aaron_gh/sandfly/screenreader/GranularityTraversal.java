@@ -256,10 +256,14 @@ public final class GranularityTraversal {
   public boolean traverseAtGranularity(
       AccessibilityNodeInfoCompat node, int granularity, boolean forward, EventId eventId) {
 
-    CharSequence text =
+    // The same text the word move is decided on: the node's own text where the app moves through
+    // it, which is the text the app's word rule is applied to, and the text read out otherwise.
+    boolean appMoved =
         webTexts.contains(node)
-            ? AccessibilityNodeInfoUtils.getText(node)
-            : getIterableTextForAccessibility(node);
+            || (Role.getRole(node) != Role.ROLE_EDIT_TEXT
+                && !AccessibilityNodeInfoUtils.isNonEditableSelectableText(node));
+    CharSequence text =
+        appMoved ? AccessibilityNodeInfoUtils.getText(node) : getIterableTextForAccessibility(node);
     if (TextUtils.isEmpty(text)) {
       // A text the app moves through need not give the text it would read out, and a move here goes
       // over the node's own text. The node is then walked from that text for the moves after it.
@@ -559,13 +563,13 @@ public final class GranularityTraversal {
         || node.isShowingHintText()) {
       return null;
     }
-    // The text is read before the refresh, which is a call into the app: a text the app moves over
-    // correctly costs no more than this, and most texts are its own. A node the last move left
-    // stale reports no text, and is refreshed rather than given up on.
+    // The text is read before the refresh, which is a call into the app: a text with no word the
+    // app cannot reach costs no more than this, and most texts are its own. The cursor is not read
+    // here, because until the node is refreshed it reports the selection from before the app's last
+    // move; the two word rules are compared after the refresh, at the cursor it reports then. A
+    // node the last move left stale reports no text, and is refreshed rather than given up on.
     CharSequence text = getIterableTextForAccessibility(node);
-    if (!TextUtils.isEmpty(text)
-        && !takesOverWordMove(
-            text, movingEnd(node, text, forward, selectionMode), forward, selectionMode)) {
+    if (TextUtils.isEmpty(text) || !hasWordTheAppCannotReach(text)) {
       return null;
     }
     if (!node.refresh()) {
@@ -579,6 +583,9 @@ public final class GranularityTraversal {
     if (current > text.length()) {
       return null;
     }
+    // In copying mode the word move is made here rather than left to the app: the app extends the
+    // selection from the end it kept as the anchor, which is the lower end, so a move back from a
+    // selection made here would move the other end and the word before would never be reached.
     int[] range =
         selectionMode
             ? sandFlyWord(text, current, forward)
@@ -624,6 +631,9 @@ public final class GranularityTraversal {
       if (end == anchor) {
         return start;
       }
+      // Something else changed the selection, such as a tap, a key or a move not made here. The
+      // kept anchor is no longer an end of it, so it is dropped and the selection is what it is.
+      selectionAnchors.remove(node);
     }
     return start == end ? start : end;
   }
@@ -635,31 +645,22 @@ public final class GranularityTraversal {
    */
   private int selectionAnchor(
       AccessibilityNodeInfoCompat node, CharSequence text, boolean forward) {
+    int start = node.getTextSelectionStart();
+    int end = node.getTextSelectionEnd();
     Integer kept = selectionAnchors.get(node);
     if (kept != null) {
-      return kept;
+      if (kept == start || kept == end) {
+        return kept;
+      }
+      // The selection was changed by something other than a move made here, so the kept anchor is
+      // no longer an end of it and the selection as it now stands is the truth.
+      selectionAnchors.remove(node);
     }
-    int start = node.getTextSelectionStart();
     return start < 0 ? (forward ? 0 : text.length()) : start;
   }
 
-  /**
-   * Whether the word move from {@code current} is made here rather than by the app. Outside copying
-   * mode it is made here only where the app's own move goes over a different text. In copying mode
-   * the app's move is a selection extension that an app may ignore, leaving the selection where it
-   * was and the second word never reached, so every word move over text with a word the app cannot
-   * reach is made here.
-   */
-  private boolean takesOverWordMove(
-      CharSequence text, int current, boolean forward, boolean selectionMode) {
-    if (selectionMode) {
-      return hasWordTheAppCannotReach(text);
-    }
-    return wordInFrameworkText(text, current, forward) != null;
-  }
-
   /** The word to move over from {@code current} in {@code text}, whoever moves it. */
-  int[] sandFlyWord(CharSequence text, int current, boolean forward) {
+  int @Nullable [] sandFlyWord(CharSequence text, int current, boolean forward) {
     TextSegmentIterator iterator =
         GranularityIterator.getIteratorForGranularity(text, CursorGranularity.WORD.value);
     return forward ? iterator.following(current) : iterator.preceding(current);
@@ -704,9 +705,15 @@ public final class GranularityTraversal {
    * The word to move over from {@code current} in {@code text}, or null when the framework's own
    * move goes over the same word, which is the only case where the move is left to it.
    */
-  int[] wordInFrameworkText(CharSequence text, int current, boolean forward) {
+  int @Nullable [] wordInFrameworkText(CharSequence text, int current, boolean forward) {
     int[] range = sandFlyWord(text, current, forward);
     if (range == null) {
+      return null;
+    }
+    if (Character.isLetterOrDigit(Character.codePointBefore(text, range[1]))) {
+      // A word that ends in a letter or a digit is one the app's own rule reaches, such as a word
+      // inside a run of Chinese or Japanese text, where that rule finds no word at all. The move is
+      // left to the app.
       return null;
     }
     int[] appRange =
@@ -811,8 +818,8 @@ public final class GranularityTraversal {
       }
     }
     if (!selectionMode) {
-      // In copying mode the app's own selection event says what is selected, and the traversed text
-      // would say the same move a second time.
+      // In copying mode the selection itself says what is selected, worked out from the ranges, and
+      // the traversed text would say the same move a second time.
       sendViewTextTraversedAtGranularityEvent(
           range[0], range[1], forward, text, granularity, node, eventId);
     }
@@ -945,11 +952,11 @@ public final class GranularityTraversal {
   }
 
   /**
-   * Keeps what the move selected or deselected to be said here unless the app says it first. The app
-   * answers a move in a field with a selection event of its own. It says the move where the start of
-   * the selection stays put and its end moves, which is how its event is read; where the start moves
-   * instead, as a selection grown towards the start or one given up from its start, it says nothing,
-   * so those moves are said here.
+   * Keeps what the move selected or deselected to be said here unless the app says it first. The
+   * app answers a move in a field with a selection event of its own. It says the move where the
+   * start of the selection stays put and its end moves, which is how its event is read; where the
+   * start moves instead, as a selection grown towards the start or one given up from its start, it
+   * says nothing, so those moves are said here.
    *
    * <p>The ranges are worked out here rather than taken from the selection of copying mode: a field
    * keeps the app's own selection, so copying mode never records one for it, and the change would
