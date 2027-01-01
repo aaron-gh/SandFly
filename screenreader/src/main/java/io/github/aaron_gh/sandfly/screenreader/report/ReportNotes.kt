@@ -138,6 +138,17 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
 
     // Players start and stop with each utterance, so the audio notes need more lines.
     private const val MAX_AUDIO_ENTRIES = 100
+
+    /**
+     * Each step of Audio output routing: the keep-alive track started and stopped, the
+     * communication device set, cleared or changed by Android, outputs added and removed, calls and
+     * voice input that routing stops for, and the routing state on each screen change. On some
+     * phones logcat keeps only the last seconds of SandFly's lines.
+     */
+    @JvmField val audioOutput = ReportNotes(MAX_AUDIO_OUTPUT_ENTRIES)
+
+    private const val MAX_AUDIO_OUTPUT_ENTRIES = 60
+
     /**
      * Typing from Gboard's popup of alternative characters, and Gboard's announcements during
      * touches.

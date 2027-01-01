@@ -25,6 +25,7 @@ import android.os.Looper
 import android.os.PowerManager
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceRouter.AudioTarget
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
 import io.github.aaron_gh.sandfly.utils.output.OwnAudio
@@ -438,6 +439,19 @@ class AudioDeviceRouterTest {
   @Test
   fun adjacentChoice_noChoices() {
     assertEquals(-1, AudioTarget.adjacentChoice(emptyList(), "default", isNext = true))
+  }
+
+  @Test
+  fun screenChanges_noteTheRoutingStateForProblemReports() {
+    ReportNotes.audioOutput.clear()
+    speakerRouter()
+    screen(on = false)
+    screen(on = true)
+
+    val notes = ReportNotes.audioOutput.read().orEmpty()
+    assertTrue(notes, notes.contains("Keep-alive audio track started"))
+    assertTrue(notes, notes.contains("SCREEN_OFF: target Phone speaker, keep-alive track playing"))
+    assertTrue(notes, notes.contains("SCREEN_ON: target Phone speaker, keep-alive track playing"))
   }
 
   @Test

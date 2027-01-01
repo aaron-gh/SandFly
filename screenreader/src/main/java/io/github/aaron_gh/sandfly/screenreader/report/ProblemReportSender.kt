@@ -400,8 +400,8 @@ object ProblemReportSender {
    * which the log doesn't reach back to, how its last processes ended, the accessibility services
    * turned on, the last volume key and Enter key events, focus returns after Back, activations of
    * the focused item, macro Actions condition checks, speech that apps caused by themselves, audio
-   * changes, Rewind and Fast forward commands, typing from Gboard's popup, passthrough region
-   * changes, edge menu touches, short main thread stalls, send button presses, screen-off speech,
+   * changes, Audio output routing steps, Rewind and Fast forward commands, typing from Gboard's
+   * popup, passthrough region changes, edge menu touches, short main thread stalls, send button presses, screen-off speech,
    * keys pressed in keyboard shortcut dialogs, gesture trainer tries, moves through text with reading controls, text changes in fields and
    * the speech after them, what settings search fields did, slow proofreading checks, the windows on the screen when Report a problem was opened and
    * the steps of updates, call notifications and automatic translation, then the last gesture lines, and then the ends of the logs of SandFly's
@@ -422,6 +422,7 @@ object ProblemReportSender {
     val macroConditions = ReportNotes.macroConditions.read()
     val appSpeech = ReportNotes.appSpeech.read()
     val audio = ReportNotes.audio.read()
+    val audioOutput = ReportNotes.audioOutput.read()
     val mediaCommands = ReportNotes.mediaCommands.read()
     val gboardPopup = ReportNotes.gboardPopup.read()
     val passthrough = ReportNotes.passthrough.read()
@@ -459,6 +460,7 @@ object ProblemReportSender {
         "Macro Actions conditions log" to macroConditions,
         "App speech log" to appSpeech,
         "Audio log" to audio,
+        "Audio output log" to audioOutput,
         "Media command log" to mediaCommands,
         "Gboard popup log" to gboardPopup,
         "Passthrough region log" to passthrough,

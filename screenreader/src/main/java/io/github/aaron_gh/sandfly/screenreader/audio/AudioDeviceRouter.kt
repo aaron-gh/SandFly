@@ -43,6 +43,7 @@ import androidx.core.content.ContextCompat
 import androidx.preference.ListPreference
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.report.AudioNotes
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.monitor.OwnPlayback
 import io.github.aaron_gh.sandfly.utils.ValueSteps
@@ -223,7 +224,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
         val active = isVoiceInput(configs)
         if (active == isVoiceInputActive) return
         isVoiceInputActive = active
-        Log.i(TAG, "Voice input ${if (active) "started" else "stopped"} in another app")
+        note("Voice input ${if (active) "started" else "stopped"} in another app")
         applyRouting()
         if (!active) {
           scheduleReassertion()
@@ -329,7 +330,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
   fun setPreferredDevice(prefValue: String?) {
     val target = AudioTarget.parse(prefValue)
     if (target != chosenTarget) {
-      Log.i(TAG, "Audio output target changed from $chosenTarget to $target")
+      note("Audio output device changed from ${describe(chosenTarget)} to ${describe(target)}")
       LogUtils.d(TAG, "Audio output target changed from %s to %s", chosenTarget, target)
       chosenTarget = target
       applyRouting()
@@ -347,7 +348,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
         override fun onAudioDevicesAdded(addedDevices: Array<out AudioDeviceInfo>?) {
           rememberOutputs(addedDevices?.toList().orEmpty())
           updateSpeakerDeviceConnected()
-          Log.i(TAG, "Audio devices added, updating routing for target: $currentTarget")
+          note("Outputs added: ${describe(addedDevices)}")
           LogUtils.d(TAG, "Audio devices added, updating routing for target: %s", currentTarget)
           applyRouting()
           scheduleReassertion()
@@ -355,7 +356,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
 
         override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>?) {
           updateSpeakerDeviceConnected()
-          Log.i(TAG, "Audio devices removed, updating routing for target: $currentTarget")
+          note("Outputs removed: ${describe(removedDevices)}")
           LogUtils.d(TAG, "Audio devices removed, updating routing for target: %s", currentTarget)
           applyRouting()
           scheduleReassertion()
@@ -400,6 +401,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
   fun applyRouting() {
     val am = audioManager ?: return
     if (stepsAside) {
+      note(if (isPhoneCallActive) "Routing stopped for a call" else "Routing stopped for voice input")
       stopKeepAlive()
       clearDeviceRouting(am)
       return
@@ -413,11 +415,11 @@ class AudioDeviceRouter @JvmOverloads constructor(
       // The next speech or sound sets the routing up again, unless another output connected
       // meanwhile would take its start.
       if (!stoppingMovesAudio(am, device)) return
-      Log.i(TAG, "Screen off: another output is connected, setting up routing again")
+      note("Screen off: another output is connected, setting up routing again")
       parked = false
     }
 
-    Log.i(TAG, "Applying audio routing for target: $currentTarget")
+    note("Applying audio routing for target: ${describe(currentTarget)}")
     LogUtils.d(TAG, "Applying audio routing for target: %s", currentTarget)
     when (val target = currentTarget) {
       is AudioTarget.SystemDefault -> {
@@ -430,6 +432,10 @@ class AudioDeviceRouter @JvmOverloads constructor(
           startKeepAlive(speaker)
           setDeviceRouting(am, speaker, forceSpeakerOn = true)
         } else {
+          note(
+            "No routing to the phone speaker: external output " +
+              "${describe(findExternalDevice(am))}, speaker ${describe(findSpeakerDevice(am))}"
+          )
           stopKeepAlive()
           clearDeviceRouting(am)
         }
@@ -443,7 +449,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
           setDeviceRouting(am, external, forceSpeakerOn = false)
         } else {
           if (external != null) {
-            Log.i(TAG, "${external.productName} is Bluetooth, leaving the route to Android")
+            note("${external.productName} is Bluetooth, leaving the route to Android")
           }
           stopKeepAlive()
           clearDeviceRouting(am)
@@ -492,7 +498,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
   fun beforeOwnAudio() {
     if (isScreenOn || currentTarget == AudioTarget.SystemDefault || stepsAside) return
     if (parked) {
-      Log.i(TAG, "Screen off: setting up routing again for speech or a sound")
+      note("Screen off: setting up routing again for speech or a sound")
       parked = false
       lastEnsureRoutingTimeMs = SystemClock.uptimeMillis()
       applyRouting()
@@ -524,7 +530,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
     parked = true
     releaseKeepAlive()
     clearDeviceRouting(am)
-    Log.i(TAG, "Screen off: keep-alive track and routing stopped until the next speech or sound")
+    note("Screen off: keep-alive track and routing stopped until the next speech or sound")
   }
 
   /**
@@ -551,6 +557,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
         // The chosen device is not available (yet). Drop our request instead of leaving a stale
         // route behind; the device callback re-applies it when the device shows up.
         if (isRoutingActive) {
+          note("No output for ${describe(currentTarget)}, routing stopped")
           stopKeepAlive()
           clearDeviceRouting(am)
         }
@@ -564,9 +571,9 @@ class AudioDeviceRouter @JvmOverloads constructor(
           currentComm == null ||
           currentComm.id != targetDevice.id ||
           !accessibilityAudioGoesToTarget(am, targetDevice)) {
-        Log.i(
-          TAG,
-          "ensureRoutingInternal: resetting communication device to ${targetDevice.productName} (was: ${currentComm?.productName})",
+        note(
+          "Setting the communication device again: ${describe(targetDevice)}, was " +
+            describe(currentComm)
         )
         setDeviceRouting(am, targetDevice, currentTarget is AudioTarget.PhoneSpeaker)
       } else {
@@ -671,12 +678,10 @@ class AudioDeviceRouter @JvmOverloads constructor(
       parked = false
       setRouteForced(true)
       if (!isScreenOn) schedulePark()
-      Log.i(
-        TAG,
-        "Keep-alive audio track started (playState=${track.playState}, maintaining active playback state in AudioDeviceBroker)",
-      )
+      note("Keep-alive audio track started on ${describe(device)}, play state ${track.playState}")
     } catch (e: Exception) {
       Log.e(TAG, "Failed to start keep-alive audio track", e)
+      ReportNotes.audioOutput.add("Keep-alive audio track failed to start: $e")
     }
   }
 
@@ -697,7 +702,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
         track.stop()
       }
       track.release()
-      Log.i(TAG, "Keep-alive audio track stopped")
+      note("Keep-alive audio track stopped")
     } catch (e: Exception) {
       Log.e(TAG, "Error stopping keep-alive audio track", e)
     }
@@ -729,10 +734,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
       val listener =
         AudioManager.OnCommunicationDeviceChangedListener { device ->
-          Log.i(
-            TAG,
-            "OnCommunicationDeviceChangedListener: ${device?.productName} (type ${device?.type})",
-          )
+          note("Communication device changed to ${describe(device)}")
           handleCommunicationDeviceChanged(device)
         }
       communicationDeviceListener = listener
@@ -758,10 +760,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
     val targetDevice = getTargetAudioDevice()
     if (targetDevice == null) return
     if (device == null || device.id != targetDevice.id) {
-      Log.i(
-        TAG,
-        "System altered communication device to ${device?.productName}, immediately re-asserting ${targetDevice.productName}",
-      )
+      note("Setting the communication device back to ${describe(targetDevice)}")
       isRoutingActive = false
       setDeviceRouting(am, targetDevice, currentTarget is AudioTarget.PhoneSpeaker)
       scheduleReassertion()
@@ -795,7 +794,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
             isPhoneCallActive =
               (state == TelephonyManager.EXTRA_STATE_RINGING ||
                 state == TelephonyManager.EXTRA_STATE_OFFHOOK)
-            Log.i(TAG, "Phone call state changed: $state (isPhoneCallActive: $isPhoneCallActive)")
+            note("Phone call state changed: $state (isPhoneCallActive: $isPhoneCallActive)")
             if (isPhoneCallActive) {
               stopKeepAlive()
               audioManager?.let { clearDeviceRouting(it) }
@@ -806,6 +805,15 @@ class AudioDeviceRouter @JvmOverloads constructor(
             }
           }
 
+          if (
+            action == Intent.ACTION_SCREEN_ON ||
+              action == Intent.ACTION_SCREEN_OFF ||
+              action == Intent.ACTION_USER_PRESENT
+          ) {
+            audioManager?.let { note("${action.substringAfterLast('.')}: ${routingState(it)}") }
+          } else {
+            note(action)
+          }
           when (action) {
             Intent.ACTION_SCREEN_OFF -> {
               isScreenOn = false
@@ -919,11 +927,12 @@ class AudioDeviceRouter @JvmOverloads constructor(
         } catch (e: IllegalArgumentException) {
           // Not a valid communication device (for example a plain A2DP sink).
           Log.w(TAG, "setCommunicationDevice rejected ${device.productName} (type ${device.type})", e)
+          ReportNotes.audioOutput.add("setCommunicationDevice rejected ${describe(device)}")
           false
         }
       isRoutingActive = success
       if (success) communicationDeviceSetByUs = true
-      Log.i(TAG, "setCommunicationDevice(${device.productName} - type ${device.type}): $success")
+      note("setCommunicationDevice(${describe(device)}): $success")
       LogUtils.d(
         TAG,
         "setCommunicationDevice(%s - type %d): %b",
@@ -949,12 +958,12 @@ class AudioDeviceRouter @JvmOverloads constructor(
       if (!am.isSpeakerphoneOn) {
         am.isSpeakerphoneOn = true
         speakerphoneSetByUs = true
-        Log.i(TAG, "isSpeakerphoneOn set to true")
+        note("isSpeakerphoneOn set to true")
       }
     } else if (speakerphoneSetByUs) {
       am.isSpeakerphoneOn = false
       speakerphoneSetByUs = false
-      Log.i(TAG, "isSpeakerphoneOn set to false")
+      note("isSpeakerphoneOn set to false")
     }
   }
 
@@ -964,7 +973,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
       if (communicationDeviceSetByUs) {
         am.clearCommunicationDevice()
         communicationDeviceSetByUs = false
-        Log.i(TAG, "clearCommunicationDevice() executed")
+        note("clearCommunicationDevice() executed")
       }
     } else {
       setLegacySpeakerphone(am, false)
@@ -1088,8 +1097,79 @@ class AudioDeviceRouter @JvmOverloads constructor(
     }
   }
 
+  /** Logs [text] and notes it in the Audio output log of problem reports. */
+  private fun note(text: String) {
+    Log.i(TAG, text)
+    ReportNotes.audioOutput.add(text)
+  }
+
+  /**
+   * The routing state for the Audio output log: the target, the keep-alive track, the
+   * communication device and what stops routing, and on Android 13 and later where Android sends
+   * accessibility audio.
+   */
+  private fun routingState(am: AudioManager): String {
+    val track = keepAliveTrack
+    val keepAlive =
+      when {
+        track == null -> "none"
+        track.playState == AudioTrack.PLAYSTATE_PLAYING -> "playing"
+        else -> "play state ${track.playState}"
+      }
+    val state =
+      StringBuilder("target ")
+        .append(describe(currentTarget))
+        .append(", keep-alive track ")
+        .append(keepAlive)
+    try {
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        state.append(", communication device ").append(describe(am.communicationDevice))
+      } else {
+        @Suppress("DEPRECATION") state.append(", speakerphone ").append(am.isSpeakerphoneOn)
+      }
+      // The keep-alive track counts among them while Android takes it as playing.
+      val started =
+        am.activePlaybackConfigurations.count {
+          it.audioAttributes.usage == AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY &&
+            it.toString().contains("state:started")
+        }
+      state.append(", accessibility players started ").append(started)
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        val accessibility =
+          AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+            .build()
+        state
+          .append(", accessibility audio to ")
+          .append(am.getAudioDevicesForAttributes(accessibility).joinToString { describe(it) })
+      }
+    } catch (e: RuntimeException) {
+      state.append(", ").append(e)
+    }
+    if (isPhoneCallActive) state.append(", call")
+    if (isVoiceInputActive) state.append(", voice input")
+    if (parked) state.append(", parked")
+    return state.toString()
+  }
+
   companion object {
     private const val TAG = "AudioDeviceRouter"
+
+    private fun describe(device: AudioDeviceInfo?): String =
+      if (device == null) "none" else "${device.productName} (type ${device.type})"
+
+    private fun describe(devices: Array<out AudioDeviceInfo>?): String =
+      devices?.joinToString { describe(it) }.orEmpty().ifEmpty { "none" }
+
+    private fun describe(target: AudioTarget): String =
+      when (target) {
+        AudioTarget.SystemDefault -> "System default"
+        AudioTarget.PhoneSpeaker -> "Phone speaker"
+        AudioTarget.AnyExternal -> "any external output"
+        AudioTarget.Wired -> "wired output"
+        is AudioTarget.SpecificDevice -> "${target.name} (type ${target.type})"
+      }
     // With the screen off, how long the routing stays set up after the screen turns off or after
     // SandFly's last speech or sound.
     @VisibleForTesting const val SCREEN_OFF_IDLE_MS = 4_000L
