@@ -268,7 +268,7 @@ public class SpeechCacheController
     if (window == null) {
       return false;
     }
-    AccessibilityNodeInfo root = window.getRoot();
+    AccessibilityNodeInfo root = AccessibilityWindowInfoUtils.getRoot(window);
     return root != null && TextUtils.equals(ttsPackageName, root.getPackageName());
   }
 
@@ -349,7 +349,7 @@ public class SpeechCacheController
   private void handleImeWindowChangedIfNeeded(AccessibilityWindowInfo imeWindow, EventId eventId) {
     WindowKey windowKey = buildWindowKey(imeWindow);
     LogUtils.d(TAG, "build ime windowKey:,%s ", windowKey);
-    AccessibilityNodeInfo rootNode = imeWindow.getRoot();
+    AccessibilityNodeInfo rootNode = AccessibilityWindowInfoUtils.getRoot(imeWindow);
     if (rootNode == null) {
       LogUtils.d(TAG, "root node is null");
       return;
@@ -465,7 +465,7 @@ public class SpeechCacheController
   }
 
   private String createIdentifierOfFirstTextEntryKey(AccessibilityWindowInfo window) {
-    AccessibilityNodeInfo rootNode = window.getRoot();
+    AccessibilityNodeInfo rootNode = AccessibilityWindowInfoUtils.getRoot(window);
     if (rootNode == null) {
       return "";
     }

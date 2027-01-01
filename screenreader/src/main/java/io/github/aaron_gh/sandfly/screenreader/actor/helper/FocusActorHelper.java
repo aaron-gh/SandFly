@@ -106,7 +106,7 @@ public final class FocusActorHelper {
       }
     }
 
-    final AccessibilityNodeInfo root = windowInfo.getRoot();
+    final AccessibilityNodeInfo root = AccessibilityWindowInfoUtils.getRoot(windowInfo);
     if (root != null) {
       final CharSequence packageName = root.getPackageName();
       if (packageName != null) {

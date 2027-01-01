@@ -33,6 +33,7 @@ import android.graphics.Rect;
 import android.graphics.Region;
 import android.os.Build;
 import android.os.Build.VERSION_CODES;
+import android.os.Looper;
 import android.text.TextUtils;
 import android.view.Display;
 import android.view.accessibility.AccessibilityNodeInfo;
@@ -234,25 +235,37 @@ public class AccessibilityWindowInfoUtils {
     return AccessibilityNodeInfoUtils.toCompat(getRoot(w));
   }
 
-  /** Returns the root node of the tree of {@code windowInfo}. */
+  /**
+   * Returns the root node of the tree of {@code windowInfo}. On the main thread, a window that left
+   * a lookup unanswered is waited for at most briefly; see {@link SourceLookups}.
+   */
   public static @Nullable AccessibilityNodeInfo getRoot(AccessibilityWindowInfo windowInfo) {
-    AccessibilityNodeInfo nodeInfo = null;
     if (windowInfo == null) {
       return null;
     }
+    return SourceLookups.INSTANCE.lookUp(
+        windowInfo,
+        windowInfo.getId(),
+        SourceLookups.ROOT,
+        Looper.myLooper() == Looper.getMainLooper(),
+        AccessibilityWindowInfoUtils::askForRoot,
+        AccessibilityWindowInfoUtils::detach);
+  }
 
+  private static @Nullable AccessibilityNodeInfo askForRoot(AccessibilityWindowInfo windowInfo) {
     try {
-      nodeInfo = windowInfo.getRoot();
+      return windowInfo.getRoot();
     } catch (SecurityException | IllegalStateException e) {
       LogUtils.e(TAG, "Exception occurred at AccessibilityWindowInfoUtils#getRoot(): %s", e);
+      return null;
     }
-    return nodeInfo;
   }
 
   /**
    * Returns the root node of {@code windowInfo} without its descendants on Android 13 and later,
    * for reading the root's own fields, such as its package. The window's app still answers, but
-   * doesn't collect a part of its tree.
+   * doesn't collect a part of its tree. On the main thread, a window that left a lookup unanswered
+   * is waited for at most briefly; see {@link SourceLookups}.
    */
   public static @Nullable AccessibilityNodeInfo getRootWithoutPrefetch(
       @Nullable AccessibilityWindowInfo windowInfo) {
@@ -260,18 +273,39 @@ public class AccessibilityWindowInfoUtils {
       return null;
     }
     // Robolectric shadows only getRoot().
-    if (BuildVersionUtils.isAtLeastT() && !BuildVersionUtils.isRobolectric()) {
-      try {
-        return windowInfo.getRoot(/* prefetchingStrategy= */ 0);
-      } catch (SecurityException | IllegalStateException e) {
-        LogUtils.e(
-            TAG,
-            "Exception occurred at AccessibilityWindowInfoUtils#getRootWithoutPrefetch(): %s",
-            e);
-        return null;
-      }
+    if (!BuildVersionUtils.isAtLeastT() || BuildVersionUtils.isRobolectric()) {
+      return getRoot(windowInfo);
     }
-    return getRoot(windowInfo);
+    return SourceLookups.INSTANCE.lookUp(
+        windowInfo,
+        windowInfo.getId(),
+        SourceLookups.ROOT,
+        Looper.myLooper() == Looper.getMainLooper(),
+        AccessibilityWindowInfoUtils::askForRootWithoutPrefetch,
+        AccessibilityWindowInfoUtils::detach);
+  }
+
+  @TargetApi(VERSION_CODES.TIRAMISU)
+  private static @Nullable AccessibilityNodeInfo askForRootWithoutPrefetch(
+      AccessibilityWindowInfo windowInfo) {
+    try {
+      return windowInfo.getRoot(/* prefetchingStrategy= */ 0);
+    } catch (SecurityException | IllegalStateException e) {
+      LogUtils.e(
+          TAG, "Exception occurred at AccessibilityWindowInfoUtils#getRootWithoutPrefetch(): %s", e);
+      return null;
+    }
+  }
+
+  /**
+   * A copy of the window to ask for its root on another thread, valid after the caller recycles
+   * the window before Android 13.
+   */
+  @SuppressWarnings("deprecation")
+  private static AccessibilityWindowInfo detach(AccessibilityWindowInfo windowInfo) {
+    return Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+        ? new AccessibilityWindowInfo(windowInfo)
+        : AccessibilityWindowInfo.obtain(windowInfo);
   }
 
   /** Returns the root node of the tree of {@code windowInfoCompat}. */

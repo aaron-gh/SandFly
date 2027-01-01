@@ -139,7 +139,7 @@ public class Event {
   /** Returns an instance of source node, kept inside this event wrapper. */
   private final @Nullable AccessibilityNode getSource() {
     if (source == null) {
-      source = AccessibilityNode.takeOwnership(eventBare.getSource());
+      source = AccessibilityNode.takeOwnership(AccessibilityEventUtils.getSource(eventBare));
     }
     return source;
   }

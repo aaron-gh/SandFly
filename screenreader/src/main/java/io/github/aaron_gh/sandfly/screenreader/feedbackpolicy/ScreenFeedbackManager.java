@@ -910,7 +910,7 @@ public class ScreenFeedbackManager
 
     private @Nullable FeedbackPart getFeedbackPartUnreadNotificationOnWakeUpIfNecessary() {
       for (AccessibilityWindowInfo window : AccessibilityServiceCompatUtils.getWindows(service)) {
-        AccessibilityNodeInfoCompat root = AccessibilityNodeInfoUtils.toCompat(window.getRoot());
+        AccessibilityNodeInfoCompat root = AccessibilityNodeInfoUtils.toCompat(AccessibilityWindowInfoUtils.getRoot(window));
         AccessibilityNodeInfoCompat unreadNode =
             AccessibilityNodeInfoUtils.getSelfOrMatchingDescendant(
                 root,

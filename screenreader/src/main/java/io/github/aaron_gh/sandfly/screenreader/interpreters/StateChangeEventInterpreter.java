@@ -11,6 +11,7 @@ import io.github.aaron_gh.sandfly.screenreader.Pipeline.InterpretationReceiver;
 import io.github.aaron_gh.sandfly.screenreader.actor.NodeActionPerformer.NodeActionRecord;
 import io.github.aaron_gh.sandfly.screenreader.compositor.ClickFeedback;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 
@@ -51,7 +52,7 @@ public class StateChangeEventInterpreter implements AccessibilityEventListener {
         == 0) {
       return;
     }
-    AccessibilityNodeInfo node = event.getSource();
+    AccessibilityNodeInfo node = AccessibilityEventUtils.getSource(event);
     // If the node is gone, we don't announce anything.
     if (node == null) {
       return;

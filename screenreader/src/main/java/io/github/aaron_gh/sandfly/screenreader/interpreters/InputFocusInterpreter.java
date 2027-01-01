@@ -35,6 +35,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActio
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord;
 import io.github.aaron_gh.sandfly.screenreader.overview.SplitScreen;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils;
 import io.github.aaron_gh.sandfly.utils.FocusFinder;
@@ -313,7 +314,7 @@ public class InputFocusInterpreter
   private void handleViewInputFocusedEvent(AccessibilityEvent event, EventId eventId) {
     // Newer than any lookup still running.
     inputFocusGeneration++;
-    AccessibilityNodeInfoCompat sourceNode = AccessibilityNodeInfoUtils.toCompat(event.getSource());
+    AccessibilityNodeInfoCompat sourceNode = AccessibilityNodeInfoUtils.toCompat(AccessibilityEventUtils.getSource(event));
     if (sourceNode == null) {
       // Invalid TYPE_VIEW_FOCUSED event.
       return;
@@ -512,7 +513,7 @@ public class InputFocusInterpreter
   /** Gets the source selected item from the AdapterView. */
   private static @Nullable AccessibilityNodeInfoCompat getSelectedItemFromAdapterView(
       AccessibilityEvent event) {
-    AccessibilityNodeInfoCompat sourceNode = AccessibilityNodeInfoUtils.toCompat(event.getSource());
+    AccessibilityNodeInfoCompat sourceNode = AccessibilityNodeInfoUtils.toCompat(AccessibilityEventUtils.getSource(event));
     if (sourceNode == null) {
       return null;
     }
@@ -527,7 +528,7 @@ public class InputFocusInterpreter
     if (isLastFocusActionHandled()) {
       return false;
     }
-    AccessibilityNodeInfoCompat node = AccessibilityNodeInfoUtils.toCompat(event.getSource());
+    AccessibilityNodeInfoCompat node = AccessibilityNodeInfoUtils.toCompat(AccessibilityEventUtils.getSource(event));
     if (node == null) {
       return false;
     }
