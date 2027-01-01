@@ -27,6 +27,7 @@ import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.brailleime.BrailleImeVibrator.VibrationType;
 import io.github.aaron_gh.sandfly.brailleime.analytics.BrailleImeAnalytics;
 import io.github.aaron_gh.sandfly.brailleime.input.DotHoldSwipe;
+import io.github.aaron_gh.sandfly.brailleime.input.DotStartSwipe;
 import io.github.aaron_gh.sandfly.brailleime.input.Gesture;
 import io.github.aaron_gh.sandfly.brailleime.input.Swipe;
 import com.google.common.annotations.VisibleForTesting;
@@ -77,6 +78,26 @@ public class BrailleImeGestureController {
   @CanIgnoreReturnValue
   public boolean performDotHoldAndSwipeAction(DotHoldSwipe dotHoldSwipe) {
     return performAction(dotHoldSwipe);
+  }
+
+  /** Receives a one-finger swipe that started on a dot to perform its action. */
+  @CanIgnoreReturnValue
+  public boolean performDotStartSwipeAction(DotStartSwipe dotStartSwipe) {
+    return performAction(dotStartSwipe);
+  }
+
+  /**
+   * Whether {@code gesture} has a braille keyboard action, or a SandFly command that can run here,
+   * among the gestures in use.
+   */
+  public boolean hasAction(Gesture gesture) {
+    boolean oneHanded = BrailleUserPreferences.readOneHandedGestures(context);
+    if (commandRunner == null
+        && BrailleImeGestureAction.getCommand(context, gesture, oneHanded) != null) {
+      // A gesture given a command has no keyboard action, and the command can't run.
+      return false;
+    }
+    return BrailleImeGestureAction.hasAction(context, gesture, oneHanded);
   }
 
   /** Receives gesture hold to perform action. */

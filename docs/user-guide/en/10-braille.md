@@ -99,9 +99,11 @@ When you swipe to another control before the braille keyboard opens, SandFly mov
 4. For **Change gesture**, the braille keyboard opens. Perform the new gesture, then perform it again to confirm. To cancel, swipe down with two fingers.
 5. A dialog offers the mirrored gesture for the action too. Choose **Use mirrored gesture** or **Skip**.
 
+After a one-finger swipe, choose where it starts: the swipe alone, such as **Swipe right**, starts anywhere; a swipe from a dot, such as **Swipe right from dot 4**, starts where a tap types that dot. Swipes from a dot have no action until you give them one. A swipe from a dot that has an action runs it instead of the swipe alone; the swipe alone keeps its action from the other dots. This also applies to the one-handed gestures and in braille commands.
+
 If the gesture runs another action, SandFly announces the action; perform the gesture again to replace it. **Reset all gestures** gives every action its default gesture back, and takes the SandFly commands off the gestures.
 
-Any swipe of one to four fingers, or swipe of one to three fingers while holding dots of the other hand, can also run any SandFly command, on the braille keyboard and on braille commands. Give a command a gesture in either place:
+Any swipe of one to four fingers, swipe from a dot, or swipe of one to three fingers while holding dots of the other hand, can also run any SandFly command, on the braille keyboard and on braille commands. Give a command a gesture in either place:
 
 - **Braille** > **Braille keyboard** > **Gestures** > **SandFly commands**: choose **Add command**, choose the command, then perform the gesture twice. Choose a command in the list to change its gesture or command, or to remove it.
 - **Commands** > a command > **Braille gestures**: choose **Add braille gesture** and perform the gesture on braille commands, which open for it. See [](#commands).

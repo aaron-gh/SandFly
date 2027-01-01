@@ -473,4 +473,30 @@ class MultitouchHandlerTest {
     )
     assertEquals(listOf(MultitouchResult.TYPE_INVALID), results.map { it.type })
   }
+
+  @Test
+  fun oneFingerSwipe_givesWhereItStarted() {
+    // A swipe from a dot is told by the dot where the finger went down.
+    gesture(
+      Triple(0L, MotionEvent.ACTION_DOWN, listOf(0 to 100f)),
+      Triple(20L, MotionEvent.ACTION_MOVE, listOf(0 to 100f + mm(3f))),
+      Triple(40L, MotionEvent.ACTION_MOVE, listOf(0 to 100f + mm(6f))),
+      Triple(40L, MotionEvent.ACTION_UP, listOf(0 to 100f + mm(6f))),
+    )
+    assertEquals(listOf(Swipe.Direction.RIGHT to 1), swipes())
+    assertEquals(listOf(100f), results.single().releasedPoints!!.map { it.x })
+  }
+
+  @Test
+  fun swipeTypedBeforeTheNextChord_givesWhereItStarted() {
+    val end = 100f + mm(15f)
+    gesture(
+      Triple(0L, MotionEvent.ACTION_DOWN, listOf(0 to 100f)),
+      Triple(20L, MotionEvent.ACTION_MOVE, listOf(0 to 100f + mm(8f))),
+      Triple(40L, MotionEvent.ACTION_MOVE, listOf(0 to end)),
+      Triple(60L, down(1), listOf(0 to end, 1 to 600f)),
+      Triple(70L, up(0), listOf(0 to end, 1 to 600f)),
+    )
+    assertEquals(listOf(100f), results.single().releasedPoints!!.map { it.x })
+  }
 }

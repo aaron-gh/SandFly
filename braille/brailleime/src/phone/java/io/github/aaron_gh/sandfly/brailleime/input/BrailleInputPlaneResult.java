@@ -42,6 +42,13 @@ class BrailleInputPlaneResult {
   @Nullable BrailleCharacter releasedBrailleCharacter;
   @Nullable BrailleCharacter heldBrailleCharacter;
   @Nullable Swipe swipe;
+
+  /**
+   * For a one-finger {@link MultitouchResult#TYPE_SWIPE}, the dot that a tap where the swipe
+   * started types; 0 for other swipes.
+   */
+  int swipeStartDot;
+
   int pointersHeldCount;
   boolean isLeft;
 
@@ -100,6 +107,8 @@ class BrailleInputPlaneResult {
         + releasedBrailleCharacter
         + ", swipe="
         + swipe
+        + ", swipeStartDot="
+        + swipeStartDot
         + ", heldBrailleCharacter="
         + heldBrailleCharacter
         + '}';

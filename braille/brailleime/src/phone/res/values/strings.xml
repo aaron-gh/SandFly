@@ -292,6 +292,8 @@
   <string name="gesture_hold_and_swipe_one_finger">Hold <xliff:g id="dot_combo">%1$s</xliff:g>, then swipe <xliff:g id="direction">%2$s</xliff:g> anywhere with another finger</string>
   <!-- Hold and swipe gestures: hold dot combination and swipe left/right/up/down with 2/3/4 fingers. [CHAR_LIMIT=100] -->
   <string name="gesture_hold_and_swipe_multiple_finger">Hold <xliff:g id="dot_combo">%1$s</xliff:g>, then swipe <xliff:g id="direction">%2$s</xliff:g> anywhere with <xliff:g id="number">%3$s</xliff:g> fingers</string>
+  <!-- Braille keyboard gesture: a swipe with one finger that starts on a dot, such as "Swipe right from dot 4". direction is left/right/up/down; dot is a dot description such as "dot 4". [CHAR_LIMIT=100] -->
+  <string name="gesture_dot_start_swipe" tools:ignore="MissingTranslation">Swipe <xliff:g id="direction" example="right">%1$s</xliff:g> from <xliff:g id="dot" example="dot 4">%2$s</xliff:g></string>
   <!-- Gesture conjunction. [CHAR_LIMIT=10] -->
   <string name="gesture1_or_gesture2"><xliff:g id="dot_combo1">%1$s</xliff:g> or <xliff:g id="dot_combo2">%2$s</xliff:g></string>
 

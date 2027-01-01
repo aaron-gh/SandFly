@@ -555,7 +555,9 @@ public abstract class BrailleInputPlane {
                     new BrailleCharacter(matchTouchToTargetNumbers(touchResult.releasedPoints)))));
       }
       case MultitouchResult.TYPE_SWIPE -> {
-        return customOnGestureListener.detect(Optional.of(createSwipe(touchResult.swipe)));
+        BrailleInputPlaneResult result = createSwipe(touchResult.swipe);
+        result.swipeStartDot = swipeStartDot(touchResult);
+        return customOnGestureListener.detect(Optional.of(result));
       }
       case MultitouchResult.TYPE_HOLD -> {
         return customOnGestureListener.detect(
@@ -676,6 +678,23 @@ public abstract class BrailleInputPlane {
       dotsYetToBeProcessed.remove(bestDot);
     }
     return result;
+  }
+
+  /**
+   * The dot that a tap where the one-finger swipe of {@code touchResult} started types, or 0 for a
+   * swipe of more fingers.
+   */
+  private int swipeStartDot(MultitouchResult touchResult) {
+    if (touchResult.swipe == null
+        || touchResult.swipe.getTouchCount() != 1
+        || touchResult.releasedPoints == null
+        || touchResult.releasedPoints.size() != 1) {
+      return 0;
+    }
+    return matchTouchToTargets(touchResult.releasedPoints).stream()
+        .findFirst()
+        .map(dotTarget -> dotTarget.dotNumber)
+        .orElse(0);
   }
 
   /** Figure which dot numbers are pressed by the given points. */

@@ -36,6 +36,7 @@ import android.util.Pair;
 import android.view.ContextThemeWrapper;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
+import androidx.appcompat.app.AlertDialog;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceFragmentCompat;
@@ -64,6 +65,7 @@ import io.github.aaron_gh.sandfly.brailleime.dialog.MirroredGestureDialog;
 import io.github.aaron_gh.sandfly.brailleime.dialog.MirroredGestureDialog.ButtonClickListener;
 import io.github.aaron_gh.sandfly.brailleime.dialog.ResetToDefaultDialog;
 import io.github.aaron_gh.sandfly.brailleime.input.DotHoldSwipe;
+import io.github.aaron_gh.sandfly.brailleime.input.DotStartSwipe;
 import io.github.aaron_gh.sandfly.brailleime.input.Gesture;
 import io.github.aaron_gh.sandfly.brailleime.input.Swipe;
 import io.github.aaron_gh.sandfly.brailleime.input.UnassignedGesture;
@@ -113,6 +115,8 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
     private CustomGestureTooFewTouchPointsDialog customGestureTooFewTouchPointsDialog;
     private ResetToDefaultDialog resetToDefaultDialog;
     private MirroredGestureDialog mirroredGestureDialog;
+    /** The choice between a one-finger swipe anywhere and from a dot, while it shows. */
+    @Nullable private AlertDialog swipeStartDialog;
     private BrailleImeAction brailleImeAction;
     /** The SandFly command whose gesture is recorded, on the SandFly commands screen. */
     @Nullable private String commandValue;
@@ -338,16 +342,7 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
 
     @Nullable
     private static Gesture gestureOf(String id) {
-      try {
-        return new Swipe(id);
-      } catch (IllegalArgumentException e) {
-        // Not a swipe.
-      }
-      try {
-        return new DotHoldSwipe(id);
-      } catch (IllegalArgumentException e) {
-        return null;
-      }
+      return BrailleImeGestureAction.gestureFromId(id);
     }
 
     /** Records a gesture for the action or command chosen, after the checks Change gesture makes. */
@@ -389,6 +384,10 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
       customGestureSandFlyOffDialog.dismiss();
       customGestureTooFewTouchPointsDialog.dismiss();
       resetToDefaultDialog.dismiss();
+      if (swipeStartDialog != null) {
+        swipeStartDialog.dismiss();
+        swipeStartDialog = null;
+      }
       assignedGesture = null;
       keyboardView.tearDown();
       handler.removeCallbacksAndMessages(null);
@@ -417,29 +416,67 @@ public class BrailleImeGestureCommandActivity extends PreferencesActivity {
       } else if (assignedGesture.equals(gesture)) {
         assignedGesture = null;
         keyboardView.tearDown();
-        removeGestureAndUpdatePreferenceSummary(gesture);
-        if (commandValue != null) {
-          if (replacedGestureId != null && !replacedGestureId.equals(gesture.getId())) {
-            BrailleUserPreferences.writeGestureCommand(
-                getContext(), replacedGestureId, null, oneHanded);
-          }
-          BrailleUserPreferences.writeGestureCommand(
-              getContext(), gesture.getId(), commandValue, oneHanded);
-          commandValue = null;
-          replacedGestureId = null;
-          rebuildCommandRows();
-          showSnackBar(R.string.braille_keyboard_snackbar_change, Snackbar.LENGTH_LONG);
-          return;
+        if (gesture instanceof Swipe swipe && swipe.getTouchCount() == 1) {
+          chooseSwipeStart(swipe);
+        } else {
+          assignGesture(gesture);
         }
-        // The gesture no longer runs the SandFly command it may have had.
-        BrailleUserPreferences.writeGestureCommand(getContext(), gesture.getId(), null, oneHanded);
-        writeGestureAction(brailleImeAction, ImmutableList.of(gesture.getId()));
-        updatePreferenceSummary(brailleImeAction);
-        updateMirroredGesture(gesture);
       } else {
         assignedGesture = null;
         showGestureNotMatchHint();
       }
+    }
+
+    /**
+     * Asks whether the one-finger {@code swipe} recorded is the swipe anywhere or the swipe from a
+     * dot, then gives the one chosen to the action or command.
+     */
+    private void chooseSwipeStart(Swipe swipe) {
+      int dotCount = BrailleUserPreferences.getCurrentTypingLanguageType(getContext()).getDotCount();
+      Gesture[] gestures = new Gesture[dotCount + 1];
+      CharSequence[] choices = new CharSequence[dotCount + 1];
+      gestures[0] = swipe;
+      for (int dot = 1; dot <= dotCount; dot++) {
+        gestures[dot] = new DotStartSwipe(swipe.getDirection(), dot);
+      }
+      for (int i = 0; i < gestures.length; i++) {
+        choices[i] = gestures[i].getDescription(getResources());
+      }
+      swipeStartDialog =
+          new MaterialAlertDialogBuilder(getContext())
+              .setTitle(targetDescription())
+              .setItems(choices, (dialog, which) -> assignGesture(gestures[which]))
+              .setNegativeButton(android.R.string.cancel, null)
+              .setOnDismissListener(
+                  dialog -> {
+                    // Cleared by the assignment too; here also when cancelled.
+                    commandValue = null;
+                    replacedGestureId = null;
+                  })
+              .show();
+    }
+
+    /** Gives {@code gesture}, performed twice, to the action or command being changed. */
+    private void assignGesture(Gesture gesture) {
+      removeGestureAndUpdatePreferenceSummary(gesture);
+      if (commandValue != null) {
+        if (replacedGestureId != null && !replacedGestureId.equals(gesture.getId())) {
+          BrailleUserPreferences.writeGestureCommand(
+              getContext(), replacedGestureId, null, oneHanded);
+        }
+        BrailleUserPreferences.writeGestureCommand(
+            getContext(), gesture.getId(), commandValue, oneHanded);
+        commandValue = null;
+        replacedGestureId = null;
+        rebuildCommandRows();
+        showSnackBar(R.string.braille_keyboard_snackbar_change, Snackbar.LENGTH_LONG);
+        return;
+      }
+      // The gesture no longer runs the SandFly command it may have had.
+      BrailleUserPreferences.writeGestureCommand(getContext(), gesture.getId(), null, oneHanded);
+      writeGestureAction(brailleImeAction, ImmutableList.of(gesture.getId()));
+      updatePreferenceSummary(brailleImeAction);
+      updateMirroredGesture(gesture);
     }
 
     private void writeGestureAction(BrailleImeAction action, List<String> gestures) {

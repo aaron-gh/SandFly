@@ -17,12 +17,15 @@
 package io.github.aaron_gh.sandfly.brailleime
 
 import io.github.aaron_gh.sandfly.braille.common.BrailleImeAction
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter
 import io.github.aaron_gh.sandfly.brailleime.input.DotHoldSwipe
+import io.github.aaron_gh.sandfly.brailleime.input.DotStartSwipe
 import io.github.aaron_gh.sandfly.brailleime.input.Gesture
 import io.github.aaron_gh.sandfly.brailleime.input.Swipe
 import io.github.aaron_gh.sandfly.brailleime.input.UnassignedGesture
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -178,5 +181,77 @@ class BrailleImeGestureActionTest {
   fun gestureIdsReadBack() {
     assertEquals(holdDot4SwipeRight, BrailleImeGestureAction.gestureFromId(holdDot4SwipeRight.id))
     assertEquals(null, BrailleImeGestureAction.gestureFromId(UnassignedGesture().id))
+  }
+
+  private val fromDot4SwipeRight = DotStartSwipe(Swipe.Direction.RIGHT, 4)
+
+  @Test
+  fun swipesFromADotHaveNoActionByDefault() {
+    val context = RuntimeEnvironment.getApplication()
+    for (oneHanded in listOf(false, true)) {
+      assertTrue(BrailleImeGestureAction.getDefaultAction(fromDot4SwipeRight, oneHanded).isEmpty())
+      assertFalse(BrailleImeGestureAction.hasAction(context, fromDot4SwipeRight, oneHanded))
+    }
+    // The plain swipe keeps its action.
+    assertTrue(
+      BrailleImeGestureAction.hasAction(
+        context,
+        Swipe(Swipe.Direction.RIGHT, /* touchCount= */ 1),
+        /* oneHanded= */ false,
+      )
+    )
+  }
+
+  @Test
+  fun swipeFromADotGivenAnActionHasIt_andThePlainSwipeKeepsItsOwn() {
+    val context = RuntimeEnvironment.getApplication()
+    BrailleUserPreferences.writeGestureAction(
+      context,
+      android.util.Pair(BrailleImeAction.ADD_NEWLINE, listOf(fromDot4SwipeRight.id)),
+      /* oneHanded= */ false,
+    )
+    assertEquals(
+      listOf(BrailleImeAction.ADD_NEWLINE),
+      BrailleImeGestureAction.getAction(context, fromDot4SwipeRight, false).filter {
+        it == it.rootAction
+      },
+    )
+    assertTrue(BrailleImeGestureAction.hasAction(context, fromDot4SwipeRight, false))
+    assertFalse(
+      BrailleImeGestureAction.hasAction(
+        context,
+        DotStartSwipe(Swipe.Direction.RIGHT, 5),
+        /* oneHanded= */ false,
+      )
+    )
+    assertEquals(
+      listOf(BrailleImeAction.ADD_SPACE_OR_NEXT_ITEM),
+      BrailleImeGestureAction.getAction(
+          context,
+          Swipe(Swipe.Direction.RIGHT, /* touchCount= */ 1),
+          false,
+        )
+        .filter { it == it.rootAction },
+    )
+    // The one-handed gestures are kept apart.
+    assertFalse(BrailleImeGestureAction.hasAction(context, fromDot4SwipeRight, true))
+  }
+
+  @Test
+  fun swipeFromADotGivenACommandHasAnAction() {
+    val context = RuntimeEnvironment.getApplication()
+    BrailleImeGestureAction.assignCommand(context, fromDot4SwipeRight, "NEXT", /* oneHanded= */ true)
+    assertTrue(BrailleImeGestureAction.hasAction(context, fromDot4SwipeRight, true))
+    assertEquals(
+      listOf(fromDot4SwipeRight.id),
+      BrailleImeGestureAction.getCommandGestures(context, "NEXT", true),
+    )
+  }
+
+  @Test
+  fun swipesFromADotAreValidInBothGestureSets_andReadBack() {
+    assertTrue(BrailleImeGestureAction.isValid(fromDot4SwipeRight, /* oneHanded= */ false))
+    assertTrue(BrailleImeGestureAction.isValid(fromDot4SwipeRight, /* oneHanded= */ true))
+    assertEquals(fromDot4SwipeRight, BrailleImeGestureAction.gestureFromId(fromDot4SwipeRight.id))
   }
 }
