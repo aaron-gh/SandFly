@@ -45,6 +45,7 @@ import io.github.aaron_gh.sandfly.screenreader.monitor.ScreenAnnouncementSetting
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptHostFactory
 import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemes
 import io.github.aaron_gh.sandfly.screenreader.wallpaper.SandFlyWallpaperService
+import io.github.aaron_gh.sandfly.utils.ClipboardHistory
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles
 import java.io.File
@@ -107,7 +108,12 @@ object SyncParts {
    * updates and sound theme drafts; and the NVDA Remote channel key and trusted certificates.
    */
   private val SKIPPED_FILES =
-    setOf("clipboard_history", "hidden_screen_brightness", "collapsible_categories", NvdaRemotePrefs.SECRETS)
+    setOf(
+      ClipboardHistory.FILE,
+      "hidden_screen_brightness",
+      "collapsible_categories",
+      NvdaRemotePrefs.SECRETS,
+    )
   private val SKIPPED_FILE_PREFIXES = listOf("backtalk_script", "theme_editor_")
 
   /**
@@ -132,10 +138,6 @@ object SyncParts {
       // Set for 10 seconds each time the screen is hidden: see DimScreenActor.
       "hide_screen_unconfirmed",
       "pref_talkback_prefer_locale",
-      "item_inspector_last_query",
-      "item_inspector_last_app",
-      "item_inspector_last_text",
-      "item_inspector_last_sample",
       "pref_granular_editing_granularity",
       "pref_live_recognition_question",
       "pref_macro_values",

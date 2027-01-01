@@ -64,7 +64,9 @@ object ClipboardHistory {
   /** The most characters of all entries together: older entries past it are dropped. */
   const val MAX_TOTAL_LENGTH = 1_000_000
 
-  private const val FILE = "clipboard_history"
+  /** The preference file of the history, which exported settings and Settings sync leave out. */
+  const val FILE = "clipboard_history"
+
   private const val KEY = "entries"
   /** When each entry was copied, in milliseconds, in the order of the entries. */
   private const val KEY_TIMES = "times"

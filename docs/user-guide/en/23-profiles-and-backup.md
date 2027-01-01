@@ -118,6 +118,8 @@ It leaves out:
 - Sound theme drafts.
 - The sign-in of the SandFly account.
 - Place markers. See [](#reading-place-markers-manage).
+- The clipboard history. See [](#typing-clipboard-history).
+- The item last shown with **Inspect focused item**. See [](#macros-inspect).
 - The NVDA Remote channel key and the relay certificates trusted on this phone. See [](#nvda-remote-settings).
 
 #### Import settings {#profiles-import}

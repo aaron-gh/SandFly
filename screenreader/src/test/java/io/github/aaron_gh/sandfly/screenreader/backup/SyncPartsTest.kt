@@ -141,6 +141,7 @@ class SyncPartsTest {
       .putLong(SoundThemes.PREF_CHANGED, 5)
       .putString("pref_sandfly_keyboard_recent_emoji", "x")
       .putBoolean("pref_direct_touch_seen", true)
+      .putString("item_inspector_last_text", "inspected")
       .commit()
     context.getSharedPreferences("clipboard_history", Context.MODE_PRIVATE).edit().putString("entries", "copied").commit()
     SharedPreferencesUtils.getSharedPreferences(context, "theme_editor_x").edit().putString("a", "b").commit()
@@ -150,6 +151,7 @@ class SyncPartsTest {
     assertFalse(content.contains("pref_sandfly_keyboard_recent_emoji"))
     assertFalse(content.contains("pref_direct_touch_seen"))
     assertFalse(content.contains("copied"))
+    assertFalse(content.contains("inspected"))
     assertFalse(content.contains("theme_editor_x"))
   }
 
