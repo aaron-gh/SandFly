@@ -22,6 +22,8 @@ import io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.SET_TEXT
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiUse
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
@@ -111,9 +113,14 @@ class TranslateFieldCommand(
 
   /** The languages the Translation service translates into, those chosen before first. */
   private fun languages(translator: Translator): List<String> {
+    val chosen = translator.service()
     val supported =
-      if (translator.service() == TranslationService.ON_DEVICE) OnDeviceTranslations.get()?.languages
-      else null
+      if (chosen == TranslationService.ON_DEVICE) OnDeviceTranslations.get()?.languages
+      else
+        TranslationLanguages.offered(
+          chosen,
+          LocalModelManager.get(service).answersRequests(AiUse.TRANSLATION),
+        )
     val sorted = TranslationLanguages.sorted(supported)
     return recent.filter { it in sorted } + (sorted - recent.toSet())
   }

@@ -233,4 +233,30 @@ class TranslationTest {
     assertEquals("Chinese (Traditional)", TranslationLanguages.name(TranslationLanguages.CHINESE_TRADITIONAL, Locale.ENGLISH))
     assertEquals("Chinese (Simplified)", TranslationLanguages.name(TranslationLanguages.CHINESE_SIMPLIFIED, Locale.ENGLISH))
   }
+
+  @Test
+  fun bashkirIsOfferedOnlyForTheServicesThatTranslateIt() {
+    assertEquals("ba", TranslationLanguages.normalize("ba-RU"))
+    assertEquals("Bashkir", TranslationLanguages.name("ba", Locale.ENGLISH))
+    assertEquals("ba", TranslationApis.googleCode("ba"))
+    assertEquals("ba", TranslationApis.microsoftCode("ba"))
+    for (service in listOf(TranslationService.GOOGLE_CLOUD, TranslationService.MICROSOFT, TranslationService.AI)) {
+      assertTrue(service.id, "ba" in TranslationLanguages.offered(service, onPhone = false))
+    }
+    for (service in listOf(TranslationService.ON_DEVICE, TranslationService.DEEPL, TranslationService.LIBRETRANSLATE)) {
+      assertFalse(service.id, "ba" in TranslationLanguages.offered(service, onPhone = false))
+    }
+    // Hy-MT3 and the models of on-device AI.
+    assertFalse("ba" in TranslationLanguages.offered(TranslationService.AI, onPhone = true))
+  }
+
+  @Test
+  fun everyOtherLanguageIsOfferedForEveryService() {
+    for (service in TranslationService.entries) {
+      assertEquals(
+        TranslationLanguages.ALL - "ba",
+        (TranslationLanguages.offered(service, onPhone = true) - "ba").toList(),
+      )
+    }
+  }
 }

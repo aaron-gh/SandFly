@@ -312,9 +312,14 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
       TranslationLanguages.name(TranslationSettings.target(prefs))
     }
 
-  /** The languages the service in use translates, all of them for the web services. */
-  private fun languages(): List<String> =
-    TranslationLanguages.sorted(if (service() == TranslationService.ON_DEVICE) onDevice?.languages else null)
+  /** The languages the service in use translates: ML Kit's, or those offered for the service. */
+  private fun languages(): List<String> {
+    val service = service()
+    return TranslationLanguages.sorted(
+      if (service == TranslationService.ON_DEVICE) onDevice?.languages
+      else TranslationLanguages.offered(service, models.answersRequests(AiUse.TRANSLATION))
+    )
+  }
 
   private fun choice(): TranslationChoice = TranslationChoice.current(prefs, onDevice != null)
 
