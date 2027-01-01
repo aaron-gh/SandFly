@@ -78,7 +78,7 @@ class DotStartSwipeTest {
   fun idsReadBack_andDifferFromOtherGestures() {
     assertEquals("start_dot4_swipe_right_1", fromDot4.id)
     assertEquals(fromDot4, DotStartSwipe(fromDot4.id))
-    assertNotEquals<Any>(swipeRight, fromDot4)
+    assertNotEquals(swipeRight as Any, fromDot4 as Any)
     assertNotEquals(swipeRight.id, fromDot4.id)
     assertTrue(runCatching { Swipe(fromDot4.id) }.isFailure)
     assertTrue(runCatching { DotHoldSwipe(fromDot4.id) }.isFailure)
