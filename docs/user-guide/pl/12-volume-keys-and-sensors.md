@@ -1,6 +1,6 @@
 ## Klawisze głośności i czujniki {#buttons}
 
-Na ekranie **Przyciski głośności** w ustawieniach SandFly wybierzesz, co robią przyciski głośności, gdy SandFly jest włączony. Mogą regulować suwaki, przesuwać kursor i uruchamiać polecenia. Tutaj ustawisz też sygnały zmiany głośności. Na końcu rozdziału znajdziesz funkcje korzystające z czujników telefonu.
+Na ekranie **Przyciski głośności** w ustawieniach SandFly wybierzesz, co robią przyciski głośności, gdy SandFly jest włączony. Mogą regulować suwaki, przesuwać kursor, przechodzić po tekście i uruchamiać polecenia. Tutaj ustawisz też sygnały zmiany głośności. Na końcu rozdziału znajdziesz funkcje korzystające z czujników telefonu.
 
 ### Klawisze głośności i głośność mowy {#buttons-speech-volume}
 
@@ -12,8 +12,11 @@ Naciśnięcie obu przycisków jednocześnie odblokowuje dotyk, gdy dotyk jest za
 
 - **Reguluj suwaki przyciskami głośności** zmienia działanie przycisków, gdy fokus jest na suwaku. Zamiast głośności zmieniają wtedy wartość suwaka, a SandFly odczytuje nową wartość. Przytrzymaj przycisk, aby zmieniać ją dalej. Domyślnie opcja jest wyłączona.
 - **Przesuwaj kursor przyciskami głośności** działa, gdy fokus jest w polu tekstowym. Przycisk zwiększania głośności cofa kursor o znak, a przycisk zmniejszania głośności przesuwa kursor o znak do przodu. SandFly odczytuje znak. Domyślnie opcja jest wyłączona.
+- **Przyciski głośności przechodzą po tekście**: gdy opcją sterowania czytaniem są **Znaki**, **Słowa**, **Wiersze**, **Zdania** lub **Akapity**, przycisk zwiększania głośności przechodzi do poprzedniego znaku, słowa, wiersza, zdania lub akapitu, a przycisk zmniejszania głośności do następnego, tak jak przesunięcie w górę i w dół przy tej opcji sterowania czytaniem. W polu tekstowym przenosi to kursor. Tak samo jest, gdy przechodzisz po tekście elementu według ustawienia nawigacji, np. poleceniem **Następny według ustawienia nawigacji** na klawiaturze. Przy każdej innej opcji sterowania czytaniem przyciski głośności zmieniają głośność. Domyślnie opcja jest wyłączona.
 
-Gdy przycisk ma też polecenie przypisane do jednego z naciśnięć (zobacz [](#buttons-commands)), jego naciśnięcia uruchamiają polecenia, a naciśnięcie bez polecenia po zakończeniu reguluje suwak albo przesuwa kursor zamiast zmieniać głośność.
+Gdy fokus jest na suwaku, pierwszeństwo ma **Reguluj suwaki przyciskami głośności**; w polu tekstowym **Przyciski głośności przechodzą po tekście** ma pierwszeństwo przed **Przesuwaj kursor przyciskami głośności**.
+
+Gdy przycisk ma też polecenie przypisane do jednego z naciśnięć (zobacz [](#buttons-commands)), jego naciśnięcia uruchamiają polecenia, a naciśnięcie bez polecenia po zakończeniu reguluje suwak, przechodzi po tekście albo przesuwa kursor zamiast zmieniać głośność.
 
 Gdy fokus jest gdzie indziej albo ekran jest wygaszony, przyciski zwykle zmieniają głośność. Po przyłożeniu palca do ekranu oraz w trakcie czytania ciągłego nadal służą do regulacji głośności mowy.
 
@@ -60,7 +63,7 @@ Obie opcje zostawiają obsługę przycisków Androidowi, gdy ekran jest wygaszon
 
 ### Ignoruj przyciski głośności w aplikacjach {#buttons-ignored-apps}
 
-**Ignoruj przyciski głośności w aplikacjach** zawiera listę aplikacji, każdą z polem wyboru. Gdy zaznaczona aplikacja jest na pierwszym planie, SandFly przekazuje Androidowi każde naciśnięcie i zwolnienie przycisku głośności. Naciśnięcia nie uruchamiają poleceń, nie zmieniają głośności mowy, nawet z palcem na ekranie, nie regulują suwaków ani nie przesuwają kursora. **Obsługuj w SandFly każde naciśnięcie przycisku głośności** i **Ukrywaj panel głośności** nie mają wtedy zastosowania. Użyj tej opcji w aplikacjach, które same korzystają z przycisków głośności, np. w innym czytniku ekranu. Naciśnięcie obu przycisków głośności nadal odblokowuje zablokowany dotyk (zobacz [](#touch-lock)), a **Wznawianie przyciskiem głośności** nadal wznawia wstrzymany SandFly (zobacz [](#pause-resume)). Domyślnie żadna aplikacja nie jest zaznaczona.
+**Ignoruj przyciski głośności w aplikacjach** zawiera listę aplikacji, każdą z polem wyboru. Gdy zaznaczona aplikacja jest na pierwszym planie, SandFly przekazuje Androidowi każde naciśnięcie i zwolnienie przycisku głośności. Naciśnięcia nie uruchamiają poleceń, nie zmieniają głośności mowy, nawet z palcem na ekranie, nie regulują suwaków, nie przechodzą po tekście ani nie przesuwają kursora. **Obsługuj w SandFly każde naciśnięcie przycisku głośności** i **Ukrywaj panel głośności** nie mają wtedy zastosowania. Użyj tej opcji w aplikacjach, które same korzystają z przycisków głośności, np. w innym czytniku ekranu. Naciśnięcie obu przycisków głośności nadal odblokowuje zablokowany dotyk (zobacz [](#touch-lock)), a **Wznawianie przyciskiem głośności** nadal wznawia wstrzymany SandFly (zobacz [](#pause-resume)). Domyślnie żadna aplikacja nie jest zaznaczona.
 
 ### Skróty przy wygaszonym ekranie {#buttons-screen-off}
 
@@ -89,14 +92,16 @@ W opcji **Informacja zwrotna o zmianie głośności** możesz wybrać, co SandFl
 
 - **Wyłączona** wycisza sygnał i komunikat.
 - **Sygnał** odtwarza krótki dźwięk przy każdym kroku regulacji, z aktualnie ustawianą głośnością.
-- **Mowa** po ostatnim kroku odczytuje, jakiego rodzaju głośność się zmieniła i jaki jest nowy poziom, np. „Głośność multimediów ustawiona na 60 procent”. To opcja domyślna.
+- **Mowa** po ostatnim kroku odczytuje nowy poziom i rodzaj głośności, która się zmieniła, np. „60 procent, Muzyka: głośność”. To opcja domyślna. Gdy ta sama głośność zmieni się ponownie w ciągu 3 sekund, odczytywany jest tylko poziom, np. „50 procent”. Nazwa jest odczytywana ponownie przy innej głośności lub po przerwie.
 - **Sygnał i mowa** odtwarza dźwięk i odczytuje komunikat.
 
 Jeśli używasz sygnału, **Wyłącz sygnał podczas odtwarzania multimediów** wycisza go, gdy aplikacja odtwarza multimedia. Jeśli używasz komunikatów, **Nie ogłaszaj głośności podczas odtwarzania multimediów** pomija komunikat w trakcie odtwarzania, a **Przerywaj mowę, aby ogłosić głośność** zatrzymuje bieżącą wypowiedź, aby odczytać nowy poziom. Obie opcje dotyczące multimediów są domyślnie wyłączone. **Przerywaj mowę, aby ogłosić głośność** jest domyślnie włączone.
 
+Jeśli używasz komunikatów, **Odczytuj zmiany głośności przy zablokowanym ekranie** ogłasza głośność, gdy widoczny jest ekran blokady. Po wyłączeniu zmiany głośności na ekranie blokady nie są ogłaszane; wybrany sygnał nadal się odtwarza. Domyślnie opcja jest włączona.
+
 Opcja **Zmieniaj głośność mowy bez komunikatu podczas mówienia** pozwala regulować głośność mowy klawiszami, gdy SandFly mówi lub ma tekst w kolejce. Komunikat o zmianie zostaje pominięty, a SandFly kontynuuje wypowiedź z nową głośnością. Naciśnięcia w odstępie do sekundy tworzą jedną serię. Seria jest cicha także wtedy, gdy mowa się skończy przed ostatnim naciśnięciem. Wybrany sygnał dźwiękowy nadal się odtwarza. SandFly ogłasza zmiany przy naciśnięciu z palcem na ekranie albo gdy milczy, a także zmiany w panelu głośności i w aplikacjach. Poza czytaniem ciągłym przyciski zmieniają głośność mowy w trakcie wypowiedzi tylko po włączeniu **Klawisze głośności zmieniają głośność mowy podczas mówienia**. Opcja cichej zmiany jest domyślnie wyłączona.
 
-Zmiany wykonane przez sam SandFly, np. poleceniem regulacji głośności, nie wywołują sygnału ani komunikatu. Zmiany z innych aplikacji wywołują wybraną informację zwrotną. Sygnał nie odtwarza się podczas rozmowy ani po wstrzymaniu SandFly.
+Zmiany wykonane przez sam SandFly, np. poleceniem regulacji głośności, nie wywołują sygnału ani komunikatu. Zmiany z innych aplikacji wywołują wybraną informację zwrotną. Podczas rozmowy telefonicznej i gdy połączenie dzwoni, nie ma ani sygnału, ani komunikatu. Sygnał nie odtwarza się podczas połączenia w aplikacji ani po wstrzymaniu SandFly.
 
 ### Czujniki {#buttons-sensors}
 

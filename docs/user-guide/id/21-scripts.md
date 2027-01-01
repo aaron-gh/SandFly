@@ -166,7 +166,7 @@ Izin yang ada meliputi:
 - **Membaca layar**
 - **Mengklik, menggulir, mengetik, dan memindahkan fokus**
 - **Menerima dan mengubah ucapan SandFly**
-- **Membaca kolom sandi**
+- **Membaca kolom sandi**: izin ini juga mencakup sandi yang disalin yang ditandai sensitif oleh aplikasi. Tanpa izin ini, makro skrip berhenti di langkah yang memakai `{clipboard}` atau menguji papan klip saat SandFly menemukan sandi seperti itu di sana. Untuk skrip yang dibuat di pembuat skrip, tambahkan izin ini di **Kode** > **Izin tambahan**.
 - **Menambahkan gerakan, tombol, item menu, dan kontrol pembacaan, serta menjalankan perintah SandFly**
 - **Menggunakan internet**
 - **Membaca dan mengubah papan klip**

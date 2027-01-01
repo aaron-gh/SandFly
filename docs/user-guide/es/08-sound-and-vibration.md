@@ -11,6 +11,7 @@ El grupo **Sonidos** de **Sonido y vibración** tiene estas opciones:
 - **Respuesta de sonido**: reproduce los sonidos de SandFly. Está activada de forma predeterminada. Si la desactivas, las vibraciones se siguen reproduciendo.
 - **Volumen de la respuesta**: el volumen de los sonidos, de 5 a 100 por ciento en pasos de 5. El valor predeterminado es 50 por ciento. Activa el control deslizante para ingresar un porcentaje exacto.
 - **Temas de sonido**: abre los temas de sonido instalados, los sonidos de controles y el audio 3D. Consulta [](#sound-themes).
+- **Los sonidos de diálogos y ventanas emergentes reemplazan Cambio de ventana**: cuando el tema de sonido reproduce **Diálogo abierto**, **Ventana emergente abierta** o **Ventana emergente cerrada** para una ventana nueva, el sonido **Cambio de ventana** no se reproduce para ella. La vibración de **Cambio de ventana** sigue reproduciéndose. Desactivada de forma predeterminada. Consulta [](#sound-themes-event-sounds).
 
 El comando **Activar o desactivar las respuestas de sonido (íconos sonoros)**, del grupo de comandos **Voz**, activa o desactiva **Respuesta de sonido**. Tiene una combinación de teclas predeterminada. Consulta [](#appendix-keyboard-shortcuts).
 
@@ -48,7 +49,9 @@ Los sonidos, con los nombres que aparecen en **Sonidos y vibraciones individuale
 | **Tocar un área vacía** | El dedo toca una parte de la pantalla sin elementos. |
 | **Clic** | Se activa un elemento. Las teclas de los teclados en pantalla no reproducen sonido ni vibración de clic. |
 | **Mantener presionado** | Se mantiene presionado un elemento. |
+| **Arrastre iniciado**, **Elemento arrastrado soltado** y **Arrastre cancelado** | Una app inicia, suelta o cancela un arrastre, con **Verbosidad** > **Anunciar arrastrar y soltar** establecido en **Reproducir sonido** o en **Reproducir sonido y voz**. Solo lo informan las apps que usan la función de arrastrar y soltar de Android, en Android 12L y versiones posteriores. No tiene vibración integrada. |
 | **Desplazamiento** | Se desplaza una lista. |
+| **Progreso cambiado** | Avanza una barra de progreso que sigue SandFly, como la enfocada. Su tono sube con el progreso. Se reproduce como máximo cada 250 ms. No tiene vibración integrada. |
 | **Entrar a una lista** y **Salir de una lista** | El foco entra a una lista o sale de ella. |
 | **Acción completada o final alcanzado** | Se completa una acción, o el foco llega al final de una lista. |
 | **Cambio de ventana** | Se abre una ventana o una pantalla nueva. |
@@ -61,16 +64,22 @@ Los sonidos, con los nombres que aparecen en **Sonidos y vibraciones individuale
 | **Error de ortografía** | Una palabra mal escrita. |
 | **Vínculo** | Un vínculo en el texto. |
 | **Texto con formato** | Texto con formato, como negrita. |
+| **Campo de contraseña** | El foco pasa a un campo de contraseña. Se reproduce con el sonido de foco. No tiene vibración integrada. |
+| **Campo obligatorio** | El foco pasa a un campo que la app marca como obligatorio, en Android 16 y versiones posteriores. Se reproduce con el sonido de foco. No tiene vibración integrada. |
 | **Emoji** | Después de un emoji, con **Verbosidad** > **Después de los nombres de emojis** establecido en **Reproducir un sonido**. No tiene vibración integrada; un tema de sonido puede darle una. Consulta [](#verbosity-emoji). |
-| **Pantalla apagada** y **Pantalla encendida** | La pantalla se apaga o se enciende, en todos los modos de timbre. **Pantalla apagada** se reproduce con **Verbosidad** > **Encendido y apagado de pantalla** > **Pantalla apagada** establecido en **Reproducir sonido**. **Pantalla encendida** se reproduce cuando se enciende la pantalla, antes de desbloquear el teléfono. No en relojes. Consulta [](#verbosity-screen-on-off). |
-| **Desbloqueo** | Se desbloquea el teléfono, con **Verbosidad** > **Encendido y apagado de pantalla** > **Dispositivo desbloqueado** establecido en **Reproducir sonido**. No tiene sonido ni vibración integrados; un tema de sonido puede darle ambos. No en relojes. |
+| **Pantalla apagada** y **Pantalla encendida** | La pantalla se apaga o se enciende, en todos los modos de timbre. **Pantalla apagada** se reproduce con **Verbosidad** > **Encendido y apagado de pantalla** > **Pantalla apagada** establecido en **Reproducir sonido** o en **Reproducir sonido y voz**. **Pantalla encendida** se reproduce cuando se enciende la pantalla, antes de desbloquear el teléfono. No en relojes. Consulta [](#verbosity-screen-on-off). |
+| **Desbloqueo** | Se desbloquea el teléfono, con **Verbosidad** > **Encendido y apagado de pantalla** > **Dispositivo desbloqueado** establecido en **Reproducir sonido** o en **Reproducir sonido y voz**. No tiene sonido ni vibración integrados; un tema de sonido puede darle ambos. No en relojes. |
 | **Pantalla oculta** y **Pantalla visible** | Se oculta la pantalla o se vuelve a mostrar. Consulta [](#display). |
 | **Cargando** | Se está cargando una descripción u otro resultado. |
 | **Carga del modelo de IA en el dispositivo** | Se está cargando el modelo de IA en el dispositivo. |
-| **Modo de navegación activado** y **Modo de navegación desactivado** | Se activa o se desactiva el modo de navegación, con **Verbosidad** > **Anunciar si el modo de navegación se activa o desactiva** establecido en **Reproducir sonido**. Consulta [](#web). |
-| **Teclado abierto** y **Teclado cerrado** | Se abre o se cierra un teclado en pantalla, con **Verbosidad** > **Anunciar que el teclado se muestra o se oculta** establecido en **Reproducir sonido**. |
+| **Modo de navegación activado** y **Modo de navegación desactivado** | Se activa o se desactiva el modo de navegación, con **Verbosidad** > **Anunciar si el modo de navegación se activa o desactiva** establecido en **Reproducir sonido** o en **Reproducir sonido y voz**. Consulta [](#web). |
+| **Teclado abierto** y **Teclado cerrado** | Se abre o se cierra un teclado en pantalla, con **Verbosidad** > **Anunciar que el teclado se muestra o se oculta** establecido en **Reproducir sonido** o en **Reproducir sonido y voz**. |
 | **Notificación de SandFly** | SandFly publica una notificación en un canal de notificaciones sin sonido. |
-| **Carga completa** | La batería está completamente cargada, con **Verbosidad** > **Anunciar la carga completa** establecido en **Reproducir sonido**. Consulta [](#verbosity-announcements). |
+| **Notificación descartada** y **Todas las notificaciones borradas** | Descartas una notificación, o todas con **Borrar todo** en el panel de notificaciones. Requiere el acceso a las notificaciones para SandFly. Las notificaciones que quita su app o un toque no reproducen nada. No tiene vibración integrada. |
+| **Carga completa** | La batería está completamente cargada, con **Verbosidad** > **Anunciar la carga completa** establecido en **Reproducir sonido** o en **Reproducir sonido y voz**. Consulta [](#verbosity-announcements). |
+| **Carga iniciada** y **Carga detenida** | Se conecta o se desconecta un cargador, con **Verbosidad** > **Anunciar el inicio o el fin de la carga** establecido en **Reproducir sonido** o en **Reproducir sonido y voz**. No tiene vibración integrada. Consulta [](#verbosity-announcements). |
+| **Batería baja** | El nivel de batería baja hasta la advertencia de batería baja del teléfono. No tiene vibración integrada. |
+| **Tareas rápidas finalizadas** | Las Tareas rápidas terminan porque no se hizo ningún gesto de Tareas rápidas a tiempo. Se reproduce con la vibración de clic. Consulta [](#gestures-quick-tasks). |
 | **Menú circular** | Los elementos del menú circular, ocho notas. |
 | **Pantalla braille conectada**, **Pantalla braille desconectada**, **Error en el comando braille**, **Desplazamiento braille automático activado**, **Desplazamiento braille automático desactivado** y **Teclado braille calibrado** | Las pantallas braille y el teclado braille. Consulta [](#braille). |
 | De **Sonido de control: botón** a **Sonido de control: elemento de árbol** | Los sonidos de controles, uno para cada tipo de control. Consulta [](#sound-control-sounds). |
@@ -100,6 +109,8 @@ El sonido no tiene vibración integrada; un tema de sonido puede darle una.
 #### Tics al desplazarse {#sound-scroll-ticks}
 
 Mientras desplazas una lista con dos dedos, SandFly reproduce un tic suave por cada elemento que pasa, así que un arrastre lento suena con tics lentos y uno rápido, con tics rápidos. En las listas que no informan sus elementos, se reproduce un tic cada 48 dp de desplazamiento. El primer tic se reproduce en cuanto el arrastre llega a la app. El sonido de desplazamiento se reproduce con los tics, como máximo cada 250 ms, y su tono sube desde el principio de la lista hasta el final. Los desplazamientos que hace SandFly solo reproducen el sonido de desplazamiento.
+
+Mientras se reproduce contenido multimedia, los desplazamientos que no hace ningún dedo no reproducen el sonido de desplazamiento. Mientras una app reproduce otro audio, como un mensaje de voz, o graba con el micrófono fuera de una llamada, los desplazamientos que la app hace por su cuenta no reproducen el sonido de desplazamiento; los desplazamientos de los comandos de SandFly sí lo reproducen. Mientras se mantiene presionado con presionar dos veces y mantener un botón que inició una grabación, los desplazamientos no reproducen ningún sonido.
 
 ### Desactivar sonidos y vibraciones individuales {#sound-individual}
 
@@ -188,7 +199,7 @@ Debajo de los sonidos integrados, **Sonidos** muestra eventos que no tienen soni
 - **Edición de texto**: **Texto borrado**, cuando se borra más de un carácter a la vez; **Texto cortado**, **Texto copiado** y **Texto pegado**, para los comandos **Cortar**, **Copiar** y **Pegar** de SandFly.
 - **Desplazamiento por el texto**: **Mover por carácter**, **Mover por palabra**, **Mover por línea** y **Mover por párrafo**. En un campo de texto que se está editando, el sonido se reproduce en lugar de **Punto de inserción movido**.
 - **Elemento enfocado**: **Encabezado**, **Texto en negrita** y **Texto en cursiva** (texto con una parte en negrita o en cursiva), **Elemento inhabilitado**, **Marcado** y **No marcado** (casillas de verificación y botones de selección), **Interruptor activado** e **Interruptor desactivado** (interruptores y botones de activación), y **Primer elemento de una lista** y **Último elemento de una lista**. Se reproducen junto con el sonido de foco. **Marcado**, **No marcado**, **Interruptor activado** e **Interruptor desactivado** también se reproducen cuando un clic cambia el estado, y cuando un mosaico de Configuración rápida informa su nuevo estado después del clic. El último elemento de una lista solo cuenta cuando la app indica la cantidad de elementos.
-- **Cambios en la pantalla**: **Diálogo abierto**; **Ventana emergente abierta** y **Ventana emergente cerrada**, para menús emergentes, listas desplegables y las opciones de una app en la pantalla principal; **Expandido** y **Contraído**, cuando un clic expande o contrae un elemento; **Progreso completado**, cuando una barra de progreso que SandFly sigue llega al 100%. **Ventana emergente cerrada** solo se reproduce para una ventana emergente que está en una ventana propia. Las ventanas emergentes del teclado en pantalla no reproducen ninguno de los dos.
+- **Cambios en la pantalla**: **Diálogo abierto**; **Ventana emergente abierta** y **Ventana emergente cerrada**, para menús emergentes, listas desplegables y las opciones de una app en la pantalla principal; **Expandido** y **Contraído**, cuando un clic expande o contrae un elemento; **Progreso completado**, cuando una barra de progreso que SandFly sigue llega al 100%. **Ventana emergente cerrada** solo se reproduce para una ventana emergente que está en una ventana propia. Las ventanas emergentes del teclado en pantalla no reproducen ninguno de los dos. Con **Sonido y vibración** > **Los sonidos de diálogos y ventanas emergentes reemplazan Cambio de ventana** activada, un cambio de ventana para el que se reproduce **Diálogo abierto**, **Ventana emergente abierta** o **Ventana emergente cerrada** no reproduce el sonido **Cambio de ventana**.
 - **SandFly**: **SandFly activado** y **SandFly desactivado**, **Voz activada** y **Voz desactivada** (el comando **Activar o desactivar la voz**), **Toque directo activado** y **Toque directo desactivado**, **Traducción automática activada** y **Traducción automática desactivada** (el control de lectura **Traducción automática**), y **Voz traducida**, cuando la traducción automática traduce la voz o una notificación.
 
 #### Elegir sonidos de una carpeta {#sound-themes-folder}
@@ -227,7 +238,7 @@ Para el formato completo del archivo, con el nombre de cada sonido y cada vibrac
 
 ### Sonidos y vibraciones de controles {#sound-control-sounds}
 
-Con los sonidos de controles activados, el foco en un control reproduce un sonido y una vibración según el tipo de control, en lugar del sonido y la vibración de foco, y SandFly no dice el tipo de control, como "botón". Hay sonidos para botones, casillas de verificación (también interruptores y botones de activación), botones de selección, campos de edición, listas desplegables, controles deslizantes, imágenes, relojes, pestañas, elementos de menú y elementos de lista, y en las páginas web, para vínculos y elementos de árbol.
+Con los sonidos de controles activados, el foco en un control reproduce un sonido y una vibración según el tipo de control, en lugar del sonido y la vibración de foco, y SandFly no dice el tipo de control, como "botón". Hay sonidos para botones, casillas de verificación (también interruptores y botones de activación), botones de selección, campos de edición, listas desplegables, controles deslizantes, barras de progreso, imágenes, relojes, pestañas, elementos de menú y elementos de lista, y en las páginas web, para vínculos y elementos de árbol.
 
 Para activar los sonidos de controles:
 
@@ -267,6 +278,7 @@ Los sonidos de controles se reproducen desde la posición del control en la pant
 - **Restablecer el audio de accesibilidad después de las llamadas**: consulta [](#sound-calls).
 - **Canal de audio de SandFly**: el volumen al que se reproducen la voz y los sonidos. Consulta [](#sound-speech-volume).
 - **Autosilenciado de fondo**: consulta [](#sound-ducking).
+- **Nivel de autosilenciado de fondo**: consulta [](#sound-ducking).
 - **Mantener activos los dispositivos Bluetooth** y **Nivel de ruido para mantener activo**: consulta [](#sound-bluetooth-keep-awake).
 - **Audio de baja latencia**: consulta [](#sound-low-latency).
 
@@ -318,6 +330,13 @@ El comando **Voz en el auricular**, de la categoría de comandos **Voz**, cambia
 ### Bajar el resto del audio mientras SandFly habla {#sound-ducking}
 
 **Salida de audio** > **Autosilenciado de fondo** baja el volumen del resto del audio, como la música, mientras SandFly habla. Está activado de forma predeterminada. El control de lectura **Autosilenciado de fondo** y el comando **Autosilenciado de fondo**, del grupo de comandos **Voz**, lo activan y lo desactivan.
+
+**Salida de audio** > **Nivel de autosilenciado de fondo** define cuánto se baja el resto del audio:
+
+- **Predeterminado del sistema**, el valor predeterminado: Android baja el resto del audio en una cantidad fija propia. Algunas apps se pausan en su lugar.
+- De **Volumen multimedia 90%** a **Volumen multimedia 5%**: mientras se reproduce contenido multimedia y SandFly habla, SandFly baja el volumen multimedia a ese porcentaje de su volumen y lo restablece 0.5 segundos después de que termina la voz. El volumen multimedia se queda al menos en un nivel. Si tú o una app cambian el volumen multimedia mientras está bajado, se mantiene el nuevo volumen. Si SandFly se detiene mientras el volumen está bajado, restablece el volumen la próxima vez que se inicia, salvo que el volumen haya cambiado. Mientras **Canal de audio de SandFly** está en **Volumen multimedia**, se usa el autosilenciado de Android en su lugar, porque bajar el volumen multimedia también bajaría la voz. Consulta [](#sound-speech-volume).
+
+Para mantener el resto del audio en su volumen, desactiva **Autosilenciado de fondo**.
 
 El resto del audio mantiene su volumen mientras la voz de SandFly se reproduce en otra salida, como la voz en el altavoz del teléfono mientras la música suena en una bocina Bluetooth. Consulta [](#sound-output-device) y [](#sound-speaker-devices).
 

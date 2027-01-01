@@ -77,8 +77,9 @@ Opcja sterowania czytaniem określa, co zrobi przesunięcie jednym palcem w dó�
 - Aby wrócić do poprzedniej opcji, przesuń palec w górę i z powrotem w dół. Możesz też przesunąć trzy palce w lewo lub w górę albo obrócić dwa palce w przeciwną stronę.
 - Jeśli chcesz przechodzić prosto do pierwszej opcji na używanej liście, przypisz gest lub skrót do **Pierwszy element sterowania czytaniem**. Domyślnie polecenie nie ma przypisania.
 - Żeby użyć wybranej opcji, przesuń palec w dół, jeśli chcesz iść dalej, lub w górę, jeśli chcesz się cofnąć. Polecenia noszą nazwy **Przenieś element sterowania czytaniem w dół lub do przodu** i **Przenieś element sterowania czytaniem w górę lub do tyłu**.
-- W opcjach, które zmieniają wartość, takich jak **Dostosuj suwak**, **Dostosuj wartość** i **Szybkość mowy**, kierunek przesunięcia określa zmianę, niezależnie od tego, które z dwóch poleceń uruchamia gest: przesunięcie w górę lub w prawo zwiększa wartość, a w dół lub w lewo ją zmniejsza. Dotyczy to prostych przesunięć od jednego do czterech palców. W języku zapisywanym od prawej do lewej przesunięcie w lewo zwiększa wartość, a w prawo ją zmniejsza. Przy innych gestach, skrótach klawiszowych i poleceniach monitora brajlowskiego **Przenieś element sterowania czytaniem w górę lub do tyłu** zwiększa wartość, a **Przenieś element sterowania czytaniem w dół lub do przodu** ją zmniejsza.
-- Opcja **Przewijanie** również działa według kierunku prostego przesunięcia: przesunięcie w górę lub w prawo przewija do przodu, a w dół lub w lewo wstecz. W języku zapisywanym od prawej do lewej przesunięcie w lewo przewija do przodu, a w prawo wstecz. Przy innych gestach, skrótach klawiszowych i poleceniach monitora brajlowskiego **Przenieś element sterowania czytaniem w górę lub do tyłu** przewija do przodu, a **Przenieś element sterowania czytaniem w dół lub do przodu** wstecz.
+- W profilu gestów **Sterowanie czytaniem** przesunięcia w dół i w górę wybierają następną i poprzednią opcję sterowania czytaniem, a przesunięcia w prawo i w lewo przechodzą według niej. Zobacz [](#gestures-profiles).
+- W opcjach, które zmieniają wartość, takich jak **Dostosuj suwak**, **Dostosuj wartość** i **Szybkość mowy**, kierunek przesunięcia określa zmianę, niezależnie od tego, które z dwóch poleceń uruchamia gest: przesunięcie w górę lub w prawo zwiększa wartość, a w dół lub w lewo ją zmniejsza. Dotyczy to prostych przesunięć od jednego do czterech palców. W języku zapisywanym od prawej do lewej przesunięcie w lewo zwiększa wartość, a w prawo ją zmniejsza, chyba że opcja **Gesty** > **Odbijaj gesty w językach pisanych od prawej do lewej** jest wyłączona. Przy innych gestach, skrótach klawiszowych i poleceniach monitora brajlowskiego **Przenieś element sterowania czytaniem w górę lub do tyłu** zwiększa wartość, a **Przenieś element sterowania czytaniem w dół lub do przodu** ją zmniejsza.
+- Opcja **Przewijanie** również działa według kierunku prostego przesunięcia: przesunięcie w górę lub w prawo przewija do przodu, a w dół lub w lewo wstecz. W języku zapisywanym od prawej do lewej przesunięcie w lewo przewija do przodu, a w prawo wstecz, chyba że opcja **Odbijaj gesty w językach pisanych od prawej do lewej** jest wyłączona. Przy innych gestach, skrótach klawiszowych i poleceniach monitora brajlowskiego **Przenieś element sterowania czytaniem w górę lub do tyłu** przewija do przodu, a **Przenieś element sterowania czytaniem w dół lub do przodu** wstecz.
 
 Po zmianie SandFly odczytuje nazwę wybranej opcji. Gesty w lewo i w prawo nadal przechodzą po zwykłych elementach. W tabeli możesz im nadać inne znaczenie przez **Wiersze i kolumny**.
 
@@ -380,7 +381,7 @@ Przechwytywane są tylko te klawisze bez Ctrl, Alt i klawisza SandFly; skróty k
 - Następny wiersz i poprzedni wiersz: wejście do bieżącej części lub wyjście z niej.
 - Początek i koniec: pierwsza lub ostatnia część na tym samym poziomie.
 - Aktywacja (domyślnie punkt 8): to samo co dwukrotne stuknięcie.
-- Długie naciśnięcie (domyślnie spacja z punktem 8): gdzie jest część.
+- Długie naciśnięcie (domyślnie spacja z punktami 3 5 6): gdzie jest część.
 - Klawisz routingu: przechodzi do części równania pod nim.
 - Wstecz: kończy przeglądanie.
 
@@ -426,6 +427,22 @@ Okno zawiera tekst z ekranu. Gdy na ekranie jest przewijana lista lub strona, pr
 Opcja **Adresy i numery** pojawia się, gdy na ekranie jest przynajmniej jeden adres lub numer. Wymienia wszystkie rodzaje niezależnie od ustawienia **Uwzględniane adresy i numery**. Możesz skopiować numer telefonu bez otwierania aplikacji do dzwonienia. Szukanie danych może wydłużyć otwieranie okna o sekundę.
 
 Okno mieści do tysiąca fragmentów. Jeśli tekst jest dłuższy, SandFly odczyta komunikat „Lista skrócona do 1000 elementów”. Inne sposoby kopiowania opisano w [rozdziale o pisaniu](#typing).
+
+### Odczytywanie widżetów aplikacji {#reading-app-widgets}
+
+**Widżety aplikacji** w ustawieniach SandFly dodaje widżety innych aplikacji, np. prognozę pogody, najbliższe odjazdy z przystanku albo postęp pobierania, żeby SandFly odczytywał ich tekst bez przechodzenia do ekranu głównego. Widżety nie są pokazywane na ekranie.
+
+- **Dodaj widżet** wyświetla aplikacje, które mają widżety, a potem widżety wybranej aplikacji. Za pierwszym razem Android pyta, czy zezwolić SandFly na tworzenie widżetów i dostęp do ich danych. Widżet z ustawieniami, np. miastem w widżecie pogody, otwiera je przed dodaniem.
+- Nazwa każdego widżetu składa się z nazwy aplikacji i widżetu, np. „Pogoda: Prognoza”. Widżet ma czynności **Pokaż tekst**, która pokazuje jego tekst w oknie dialogowym, **Ustawienia widżetu** dla widżetów, których ustawienia można zmienić po dodaniu, **Zmień nazwę** i **Usuń**. Wybranie widżetu wyświetla te same czynności.
+- „Widżet niedostępny” pod widżetem oznacza, że jego aplikacja go teraz nie pokazuje. Widżet, którego aplikacja zostanie odinstalowana, znika z listy.
+
+Każdy widżet ma polecenie **Odczytaj widżet**, np. **Odczytaj widżet: Pogoda: Prognoza**, w kategorii **Widżety aplikacji**, bez gestu ani skrótu klawiszowego, dopóki go nie przypiszesz. Polecenie odczytuje tekst pokazywany przez widżet w kolejności jego widoków, np. „Przystanek A, 12:05, Linia 4”, oraz opisy ikon bez tekstu. Lista w widżecie jest odczytywana do pierwszych 30 pozycji. Widżet z listą wczytywaną przez aplikację może potrzebować do 2,5 sekundy. Gdy widżet nie pokazuje tekstu, SandFly mówi „Brak tekstu w widżecie”, a gdy nie można go odczytać, „Widżet niedostępny”.
+
+Aby dodać widżety do **Odczytaj stan urządzenia**, włącz **Widżety aplikacji** w **Szczegółowość** > **Odczytywanie stanu urządzenia**. Zobacz [](#verbosity-status-readout).
+
+Skrypty odczytują widżety przez `sf.widgets`. Zobacz [](#api-scripting).
+
+Widżet pokazuje to, co aplikacja wysłała ostatnio. Aplikacja, która rzadko aktualizuje widżet, pokazuje w nim także starsze informacje. **Widżety aplikacji** nie są dostępne na zegarkach i telewizorach.
 
 ### Ustawienia nawigacji {#reading-navigation-settings}
 

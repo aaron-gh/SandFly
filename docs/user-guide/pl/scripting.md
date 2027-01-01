@@ -1,6 +1,6 @@
 # Pisanie skryptów SandFly
 
-Ten dodatek opisuje wersję 10 API skryptów SandFly. Skrypt to program w Lua, który zmienia działanie SandFly w wybranej aplikacji lub we wszystkich aplikacjach. Może też dodawać własne polecenia. Instalację, zarządzanie skryptami i tworzenie ich bez pisania kodu opisano w rozdziale „Skrypty i własne etykiety”.
+Ten dodatek opisuje wersję 14 API skryptów SandFly. Skrypt to program w Lua, który zmienia działanie SandFly w wybranej aplikacji lub we wszystkich aplikacjach. Może też dodawać własne polecenia. Instalację, zarządzanie skryptami i tworzenie ich bez pisania kodu opisano w rozdziale „Skrypty i własne etykiety”.
 
 ## Możliwości {#overview}
 
@@ -12,7 +12,7 @@ Skrypty działają na telefonach i tabletach. Zegarki i telewizory ich nie obsł
 - [Obsługa mowy](#speech-hooks) pozwala zmienić wypowiedź dotyczącą elementu, powiadomienia lub komunikatu oraz całą mowę.
 - [Procedury obsługi zdarzeń](#hooks) reagują między innymi na otwarcie aplikacji, zmianę fokusu, edycję tekstu, przewinięcie i powiadomienie.
 - [Polecenia](#commands) mogą działać z gestu, klawiatury, menu i sterowania czytaniem. [Opcje nawigacji](#navigation) przechodzą po wybranych elementach, a [opcje sterowania czytaniem z czynnościami](#reading-controls-with-actions) dodają czynności dla elementu z fokusem.
-- Kod może znajdować elementy na ekranie, klikać, przewijać, wpisywać tekst, przekazywać dotknięcia, naciskać klawisze i rozpoznawać tekst w wybranym obszarze.
+- Kod może znajdować elementy na ekranie, klikać, przewijać, wpisywać tekst, przekazywać dotknięcia, naciskać klawisze, rozpoznawać tekst w wybranym obszarze i odczytywać tekst [widżetów aplikacji](#widgets).
 - Skrypt może odczytywać tekst, odtwarzać dźwięki i tony, uruchamiać wibracje i wyświetlać tekst w brajlu.
 - Może wyświetlać okna dialogowe i pełnoekranowe, zapisywać dane i ustawienia, pobierać dane z internetu, tłumaczyć tekst, uruchamiać makra i polecenia SandFly oraz otwierać aplikacje, linki i strony ustawień. Może też zmieniać ustawienia urządzenia, takie jak Wi-Fi i głośność.
 
@@ -27,7 +27,7 @@ Skrypty działają na telefonach i tabletach. Zegarki i telewizory ich nie obsł
 
 ### Wersje API {#api-versions}
 
-`sf.apiVersion` zwraca wersję API tej kompilacji SandFly, w której skrypt działa. Elementy dodane po wersji 1 mają adnotację, na przykład *Od wersji 2*. W `minApiVersion` w manifeście podaj najwyższą wersję wymaganą przez elementy, z których korzysta skrypt. Wersje od 2 do 10 rozszerzają API. Skrypty korzystające z wersji 1 działają dalej na tych samych zasadach.
+`sf.apiVersion` zwraca wersję API tej kompilacji SandFly, w której skrypt działa. Elementy dodane po wersji 1 mają adnotację, na przykład *Od wersji 2*. W `minApiVersion` w manifeście podaj najwyższą wersję wymaganą przez elementy, z których korzysta skrypt. Wersje od 2 do 14 rozszerzają API. Skrypty korzystające z wersji 1 działają dalej na tych samych zasadach, z dwoma wyjątkami. Od wersji 11 `sf.clipboard.get()` zwraca skryptowi dla wybranych aplikacji to, co skopiowały inne aplikacje, jak opisano w sekcji [Schowek](#clipboard), oraz zwraca `nil` dla wpisu schowka oznaczonego jako poufny bez uprawnienia `passwords` i dla wpisu, którego nie da się odczytać, gdzie wcześniej zgłaszał błąd. Od wersji 14 makro bez uprawnienia `passwords` nie otrzymuje tekstu wpisu schowka oznaczonego jako poufny.
 
 ## Pierwszy skrypt {#write-your-first-script}
 
@@ -193,13 +193,13 @@ Wywołanie bez wymaganego dostępu zgłosi błąd „This script needs the *name
 
 | Uprawnienie | Dostęp |
 | --- | --- |
-| `screen` | Czytanie ekranu, w tym `sf.screen`, odczyty [elementu](#items), `sf.speech.last()`, rozpoznawanie tekstu i `sf.chart.explore`. Elementy przekazywane do procedur obsługi zdarzeń, poleceń i czynności mają bez tego uprawnienia wartość `nil`. Wymagają go `onFocus`, `onAnnouncement`, `onTextChange`, `onContentChange`, `onScroll`, `onSelectionChange`, `onClick`, `onLongClick`, `onInputFocus` i czynności odczytujące tekst elementu. W skrypcie globalnym obejmuje również `sf.app()`, `onAppEnter`, `onAppLeave` i `onWindowChange`. |
+| `screen` | Czytanie ekranu, w tym `sf.screen`, odczyty [elementu](#items), `sf.speech.last()`, rozpoznawanie tekstu, `sf.chart.explore` i od wersji 13 `sf.widgets`. Elementy przekazywane do procedur obsługi zdarzeń, poleceń i czynności mają bez tego uprawnienia wartość `nil`. Wymagają go `onFocus`, `onAnnouncement`, `onTextChange`, `onContentChange`, `onScroll`, `onSelectionChange`, `onClick`, `onLongClick`, `onInputFocus` i czynności odczytujące tekst elementu. W skrypcie globalnym obejmuje również `sf.app()`, `onAppEnter`, `onAppLeave` i `onWindowChange`. |
 | `actions` | Czynności elementu, w tym `item:focus()`, `item:setText()`, `item:tap()` i pozostałe operacje dotykowe, `sf.screen.click`, `sf.touch`, `sf.keys.type`, `sf.keys.press`, `buttonActions` i czynności reguł poza odczytem. |
 | `speech` | `sf.speak`, `sf.message`, `sf.speech.stop`, `sf.braille.show`, `sf.feedback.mute`, reguły modyfikujące element, `sf.rules` i zmienianie wypowiedzi, w tym `onSpeech`. |
-| `passwords` | Tekst pól haseł w elementach i zdarzeniach. Bez zgody ma wartość `nil`. |
+| `passwords` | Tekst pól haseł w elementach i zdarzeniach, a od wersji 11 także wpisów schowka oznaczonych jako poufne, np. skopiowanego hasła, w `sf.clipboard`. Bez zgody ma wartość `nil`. Od wersji 14, gdy SandFly może odczytać taki wpis schowka, makro zatrzymuje się na kroku z `{clipboard}` lub na kroku, którego warunek od niego zależy, nie jest uruchamiane, gdy jego własny warunek od niego zależy, i czeka w kroku **Czekaj, aż** na inny wpis schowka. |
 | `input` | Przypisania `gesture`, `keys`, `menu`, `control`, `sf.bind`, `sf.unbind`, `navigation`, `readingControls`, `sf.commands.run`, `sf.keys.passAll`, `onActions` i czynności w regułach. Od wersji 6 polecenia bez własnych przypisań go nie potrzebują. Wcześniej było wymagane dla każdego polecenia. |
 | `network` | `sf.fetch` i `sf.translate`. |
-| `clipboard` | `sf.clipboard`. |
+| `clipboard` | `sf.clipboard`. Od wersji 11 skrypt dla wybranych aplikacji otrzymuje też to, co skopiowały inne aplikacje, gdy jedna z jego aplikacji jest na pierwszym planie. |
 | `system` | `sf.system`, `sf.resume`, `sf.device.setVolume`, `sf.device.setRingerMode`, `sf.device.set` i `sf.device.media`. |
 | `notifications` | `onNotification` z powiadomieniami wszystkich aplikacji. |
 | `events` | `onEvent` ze zdarzeniami dostępności wszystkich aplikacji, również wpisywaniem. |
@@ -439,7 +439,7 @@ SandFly pamięta do 500 ostatnio używanych elementów. Użycie starszego elemen
 
 ## Oczekiwanie na wynik {#waiting}
 
-Na wynik mogą czekać okna, `sf.fetch`, `sf.sleep`, czynności, dotyk i klawisze, `sf.commands.run`, `sf.screen.waitFor`, rozpoznawanie tekstu, `sf.translate`, `sf.speech.last`, `sf.device.set`, `sf.system.openApp` i inne działania systemowe, `sf.playSound` oraz `sf.speak` z `wait`.
+Na wynik mogą czekać okna, `sf.fetch`, `sf.sleep`, czynności, dotyk i klawisze, `sf.commands.run`, `sf.screen.waitFor`, rozpoznawanie tekstu, `sf.translate`, `sf.speech.last`, `sf.widgets.text`, `sf.device.set`, `sf.system.openApp` i inne działania systemowe, `sf.playSound` oraz `sf.speak` z `wait`.
 
 Oczekiwanie działa w zadaniach. Należą do nich główny plik, zdarzenia poza czterema procedurami mowy, sam `onActions`, polecenia, czynności, liczniki, odpowiedzi z okien i funkcje przekazane do `sf.run`. Gdy jedno zadanie czeka, pozostałe mogą działać. Korutyny też mogą czekać, jeśli biegną w zadaniu.
 
@@ -835,13 +835,14 @@ Skrypt potrzebuje uprawnień kroków:
 
 | Uprawnienie | Czynności makra |
 | --- | --- |
-| `screen` | Czytanie ekranu i warunki, także `{item}`. |
+| `screen` | Czytanie ekranu i warunki, także `{item}` i warunki sprawdzające wartość `item`. |
 | `screen` razem z `actions` | Klika, przytrzymuje, przenosi fokus lub działa na znalezionym elemencie. |
 | `actions` | Dotyk w punkcie, wpisywanie i naciskanie klawiszy. |
 | `speech` | Czytanie tekstu. |
 | `input` | Uruchamianie poleceń. Obowiązują również uprawnienia poszczególnych poleceń, tak jak przy [`sf.commands.run`](#run-sandfly-commands). |
 | `system` | Otwieranie aplikacji, adresów i ustawień, udostępnianie, zmiany głośności i trybu dzwonka, opcje urządzenia, multimedia, alarmy, minutniki, połączenia, wiadomości i aparat. |
-| `clipboard` | Kopiowanie i `{clipboard}`. |
+| `clipboard` | Kopiowanie, `{clipboard}` i warunki sprawdzające wartość `clipboard`. |
+| `passwords` | Używanie i sprawdzanie wpisu schowka oznaczonego jako poufny. |
 | `dialogs` | Wyświetlanie komunikatu. |
 | `network` | Pobieranie i tłumaczenie. |
 | `network` razem z `system` | Zapytanie AI. |
@@ -982,7 +983,7 @@ sf.ui.window({
 
 ### Formularze {#forms}
 
-Formularz to `{ title, items, onClose, activity }`. Podaj od 1 do 50 pozycji. `onClose` dostaje wartości po zamknięciu. `activity` opisano w [Okna w aktywności](#windows-in-an-activity). Każda pozycja ma `type` i niepowtarzalne `id`. Brak ID daje `item1`, `item2` i tak dalej. Zwykle dodasz też `label`. `enabled = false` wyłącza pozycję, a `visible = false` ją ukrywa.
+Formularz to `{ title, items, onClose, activity }`. Podaj od 1 do 50 pozycji. Pozycja `row` liczy się jako jedna pozycja, a każda pozycja w niej jako kolejna. `onClose` dostaje wartości po zamknięciu. `activity` opisano w [Okna w aktywności](#windows-in-an-activity). Każda pozycja ma `type` i niepowtarzalne `id`. Brak ID daje `item1`, `item2` i tak dalej. Zwykle dodasz też `label`. `enabled = false` wyłącza pozycję, a `visible = false` ją ukrywa.
 
 | Typ | Pozostałe pola |
 | --- | --- |
@@ -994,6 +995,7 @@ Formularz to `{ title, items, onClose, activity }`. Podaj od 1 do 50 pozycji. `o
 | `items` | Od wersji 2. Wiersze, które można otworzyć, na przykład lista notatek. `items` zawiera do 5000 wartości lub rekordów `{ value, label }` (500 przed SandFly 27.0). `empty` to tekst pustej listy. `actions` zawiera nazwy czynności wiersza widoczne w menu **Czynności**. `onSelect` otrzymuje wartość po dwukrotnym stuknięciu, `onLongPress` po długim naciśnięciu, a `onAction` nazwę czynności i wartość wiersza. |
 | `slider` | Od wersji 2. `min`, `max`, `step` domyślnie 0, 100 i 1, do 10 000 kroków. `value` domyślnie równe `min`, dostępne `onChange`. |
 | `button` | `onClick`. `close = true` zamyka formularz po kliknięciu. |
+| `row` | Od wersji 12. `items` zawiera od 2 do 5 pozycji typów `button`, `label`, `edit` i `switch`, wyświetlanych obok siebie w jednym wierszu. Każda ma własne `id` (domyślnie *ID wiersza*`_1`, *ID wiersza*`_2` i tak dalej) dla `form:get`, `form:set` i `form:focus` oraz własne funkcje. Przesunięcia przechodzą po nich od lewej do prawej, a potem do następnego wiersza. `enabled` i `visible` wiersza dotyczą wszystkich jego pozycji. |
 
 Pozycja `list` lub `items` wyższa niż formularz przewija się wewnątrz niego.
 
@@ -1005,8 +1007,8 @@ Formularz ma te metody:
 - `form:set(id, changes)` zmienia `value`, `label`, `hint`, `items`, `actions`, `empty`, `min`, `max`, `step`, `enabled` lub `visible`.
 - `form:close()` zamyka formularz. `form.closed` przyjmuje wtedy `true`.
 - `form:wait()` [czeka](#waiting) na zamknięcie i zwraca wartości.
-- Od wersji 2 `form:add(item, options)` dodaje na końcu lub za pozycją `options.after` i zwraca ID. Formularz z 50 pozycjami nie dodaje żadnej.
-- Od wersji 2 `form:remove(id)` usuwa pozycję.
+- Od wersji 2 `form:add(item, options)` dodaje na końcu lub za pozycją `options.after` i zwraca ID. Formularz nie dodaje pozycji, gdy miałby ich więcej niż 50. Za pozycją w wierszu dodaje pozycję za tym wierszem.
+- Od wersji 2 `form:remove(id)` usuwa pozycję, a w przypadku `row` wiersz razem z jego pozycjami.
 - Od wersji 2 `form:focus(id)` przenosi fokus na pozycję lub pierwszy wiersz listy `items`.
 - Od wersji 2 `form:setTitle(title)` zmienia tytuł formularza.
 
@@ -1022,14 +1024,64 @@ local form = sf.ui.dialog({
 local values = form:wait()
 ```
 
+```lua
+-- Version 12: playback buttons in one row, with functions defined before.
+sf.ui.window({
+  title = 'Player',
+  items = {
+    { type = 'row', id = 'controls', items = {
+      { type = 'button', id = 'previous', label = 'Previous', onClick = previousTrack },
+      { type = 'button', id = 'play', label = 'Play', onClick = play },
+      { type = 'button', id = 'next', label = 'Next', onClick = nextTrack },
+    } },
+  },
+})
+```
+
 [Przykład notatnika](scripting/examples/notepad.lua) wyświetla listę notatek w oknie. Stuknij dwa razy w notatkę, żeby otworzyć ją w osobnym oknie. Menu **Czynności** pozwala skopiować lub usunąć notatkę.
 
 ## Schowek {#clipboard}
 
-Obie funkcje wymagają `clipboard`.
+Te funkcje wymagają `clipboard`.
 
-- **`sf.clipboard.get()`** zwraca tekst schowka lub `nil`.
-- **`sf.clipboard.set(text)`** zapisuje tekst w schowku. Pusty tekst opróżnia schowek.
+- **`sf.clipboard.get()`** zwraca tekst schowka lub `nil`. Od Androida 10 Android pozwala SandFly odczytywać schowek tylko wtedy, gdy fokus ma jedno z jego okien lub używana jest jego klawiatura; w pozostałych przypadkach `get()` zwraca `nil`. Od wersji 11 skrypt dla wybranych aplikacji, gdy jedna z nich jest na pierwszym planie, otrzymuje też tekst ostatniego skopiowania od uruchomienia SandFly lub Shizuku, do 10 000 znaków i nie wtedy, gdy jest oznaczony jako poufny, pod warunkiem że telefon jest odblokowany, a historia schowka dodaje tekst kopiowany w innych aplikacjach (**Dodawaj tekst kopiowany w innych aplikacjach** w jej **Ustawienia**, co wymaga Shizuku). Tuż po naciśnięciu przycisku Kopiuj w aplikacji może to być jeszcze poprzednio skopiowany tekst. Od wersji 11 bez uprawnienia `passwords` `get()` zwraca `nil` dla wpisu schowka oznaczonego jako poufny, np. skopiowanego hasła.
+- **`sf.clipboard.set(text)`** zapisuje tekst w schowku i dodaje go do historii schowka. Pusty tekst opróżnia schowek.
+- **`sf.clipboard.save()`** od wersji 11 zwraca zawartość schowka dla `restore`, bez dodawania jej do historii schowka: jej tekst i formatowanie HTML albo informację, że schowek jest pusty. Gdy na pierwszym planie jest inna aplikacja, a także dla pustego schowka, wymaga tego samego co `get()` przy innej aplikacji na pierwszym planie i pomija formatowanie dłuższe niż 10 000 znaków. Zwraca `nil`, gdy nie może ustalić zawartości schowka, oraz dla wpisu, który jest czymś więcej niż tekstem, np. obrazem, lub jest dłuższy niż to, co zwraca `get()`. Bez uprawnienia `passwords` wpis oznaczony jako poufny jest zwracany bez tekstu; SandFly przechowuje 16 najnowszych takich wpisów dla `restore`.
+- **`sf.clipboard.restore(saved)`** od wersji 11 przywraca to, co zwróciło `save()`, bez dodawania do historii schowka, i zwraca `true`. Pozostawia schowek bez zmian i zwraca `false` dla `nil`, dla wpisu oznaczonego jako poufny, którego SandFly już nie przechowuje, oraz dla pustego schowka, gdy od `save()` nic nie zostało skopiowane ani zapisane w schowku. Każda inna wartość zgłasza błąd.
+
+```lua
+local copy = sf.screen.find({ contentDescription = 'Copy' })
+if copy then
+  local saved = sf.clipboard.save()
+  copy:click()
+  sf.sleep(500)
+  sf.speak(sf.clipboard.get() or 'Nothing copied')
+  sf.clipboard.restore(saved)
+end
+```
+
+Kompilacja z Google Play odczytuje tekst kopiowany w innych aplikacjach przez dodatek SandFly. Ze starszym dodatkiem, do czasu jego aktualizacji, `get()` i `save()` zwracają `nil`, gdy na pierwszym planie jest inna aplikacja, a historia schowka dodaje wpis przywrócony przez `restore()`.
+
+## Widżety {#widgets}
+
+Od wersji 13. Te funkcje wymagają uprawnienia `screen`. Odczytują widżety dodane w **Widżety aplikacji** w ustawieniach SandFly; skrypt nie może ich dodawać ani usuwać. Zobacz rozdział „Czytanie ekranu i nawigacja” w podręczniku użytkownika SandFly.
+
+- **`sf.widgets.list()`** zwraca listę widżetów w kolejności z **Widżety aplikacji**: `{ id, name, package, available }`. `name` to nazwa widżetu w **Widżety aplikacji**, `package` to nazwa pakietu jego aplikacji, a `available` ma wartość `false`, gdy widżetu nie można teraz odczytać, np. gdy jego aplikacja go nie pokazuje.
+- **`sf.widgets.text(id)`** [czeka](#waiting) i zwraca tekst pokazywany przez widżet, po jednym wierszu dla każdego tekstu w kolejności jego widoków, pusty tekst, gdy widżet nic nie pokazuje, albo `nil`, gdy nie można go odczytać. Lista w widżecie zwraca swoje pierwsze 30 pozycji. Tekst jest obcinany do 3000 znaków. Widżet z listą wczytywaną przez aplikację może potrzebować do 2,5 sekundy. `id`, którego nie ma w `sf.widgets.list()`, zgłasza błąd.
+
+Widżet pokazuje to, co jego aplikacja wysłała ostatnio, co może być starsze niż to, co pokazuje aplikacja.
+
+```lua
+sf.onCommand('nextBus', function()
+  for _, widget in ipairs(sf.widgets.list()) do
+    if widget.package == 'com.example.transit' then
+      local text = sf.widgets.text(widget.id)
+      sf.speak(text and text:match('[^\n]+') or 'No departures')
+      return
+    end
+  end
+end)
+```
 
 ## System {#system}
 
@@ -1318,7 +1370,7 @@ SandFly wyłącza skrypt po pięciu błędach w minutę albo trzech przekroczeni
 | Procedury mowy i menu | 30 ms łącznie na mowę. Funkcje `onActions` i `sf.onReadingControl` mogą działać do 250 ms, ale ich czynności są używane tylko przy odpowiedzi w 50 ms. Szukanie elementów wlicza się do czasu i zatrzymuje się po jego upływie. |
 | Pamięć | 32 MB dla skryptu i 8 MB tekstu z `string.rep`. |
 | Manifest | 500 reguł, w tym do 100 z `match`, 50 poleceń, 20 opcji nawigacji i 20 opcji sterowania czytaniem. Do 10 czynności w regule, 10 kroków w czynności i 12 części w `read`. |
-| Zasoby podczas działania | 200 dodatkowych reguł, 100 liczników, 8 żądań, 8 okien i formularzy oraz 2 rozpoznania tekstu równocześnie. |
+| Zasoby podczas działania | 200 dodatkowych reguł, 100 liczników, 8 żądań, 8 okien i formularzy, 2 rozpoznania tekstu i 4 odczyty widżetów równocześnie. |
 | Dane | 524 288 znaków w `sf.storage`. Klucz od 1 do 200 znaków. Klucz ustawienia i ID polecenia do 64. |
 | Tekst | Do 20 000 znaków mowy lub okna, 1000 znaków w brajlu, 4000 znaków wpisu i 10 000 znaków dla `sf.text`. |
 | Pliki | `.lua` do 1 MB. `.zip` do 5 MB przed i po rozpakowaniu oraz 200 plików. `sf.readFile`, `sf.files` i plik makra do 1 MB. |

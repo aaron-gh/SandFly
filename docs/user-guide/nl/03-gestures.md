@@ -228,6 +228,7 @@ Op telefoons waarvan de vingerafdruksensor swipes meldt, heeft de categorie **Vi
 - De tijdsinstellingen: zie [](#gestures-timing).
 - **Veegbewegingen herkennen voor het loslaten**: zie [](#gestures-swipes-before-lift).
 - **Android-navigatiegebaren gebruiken**: zie [](#gestures-android-navigation).
+- **Gebaren spiegelen in talen van rechts naar links**: zie [](#gestures-mirror-rtl).
 - **Gebaren in apps**, **Gebaren op items**, **Gebarenprofielen**, **Volgorde van gebaren**, **Snelle taken** en **App-snelkoppelingen**: zie [](#gestures-in-apps), [](#gestures-on-items), [](#gestures-profiles), [](#gestures-order), [](#gestures-quick-tasks) en [](#gestures-app-shortcuts).
 - De gebarencategorieën: **1 vinger**, **Heen en weer met 1 vinger**, **Hoekgebaar met 1 vinger**, **Randen**, **Hoeken**, **2 vingers**, **Hoekgebaar met 2 vingers**, **3 vingers**, **4 vingers**, **Tikken, dan swipen** (met **2 vingers**, **3 vingers**, **4 vingers** en **Tikken met 2 vingers, swipen met 1 vinger** erbinnen), **Vasthouden, dan gebaar** en een categorie **Vasthouden in …, dan gebaar** voor elke helft en elk kwart van het scherm (elk met **1 vinger**, **2 vingers**, **3 vingers**, **Randen** en **Hoeken** erbinnen), **Vingerafdrukgebaren**, **Tikken op achterkant**, **Schudden**, **Swipes in drie delen**, **Swipes in twee halen**, **Swipes in twee halen die eindigen met heen en weer of hoekgebaar** en een categorie **Swipes in twee halen, beginnend met** voor elke heen-en-weer- en hoekswipe.
 
@@ -274,13 +275,15 @@ De eerste keer dat SandFly start, opent het dialoogvenster **Gebaren kiezen**, w
 | Met twee vingers omlaag swipen | Laatst uitgesproken woordgroep spellen |
 | Tik met twee vingers | Scherm verbergen of tonen |
 
-Elk van deze gebaren geeft 3 seconden extra. Elk ander gebaar beëindigt Snelle taken en voert de eigen opdracht uit. Als de tijd om is, trilt de telefoon. In de BlackBerry-indeling is Snelle taken omlaag en dan naar rechts swipen. Wijs het in andere indelingen toe op het scherm **Gebaren**; het staat onder **SandFly** op het scherm **Commando's**.
+Elk van deze gebaren geeft 3 seconden extra. Elk ander gebaar beëindigt Snelle taken en voert de eigen opdracht uit. Als de tijd om is, speelt SandFly het geluid **Snelle taken beëindigd** af en trilt de telefoon. In de BlackBerry-indeling is Snelle taken omlaag en dan naar rechts swipen. Wijs het in andere indelingen toe op het scherm **Gebaren**; het staat onder **SandFly** op het scherm **Commando's**.
 
 **Gebaren** > **Snelle taken** vermeldt de gebaren in de categorieën van het scherm **Gebaren**, behalve tikken op de achterkant, schudden en vingerafdrukgebaren. De swipes met twee vingers en de gebaren van **Hoekgebaar met 2 vingers** worden ook vermeld met **Swipes met twee vingers in SandFly verwerken** uit. Activeer een gebaar om de opdracht ervan in Snelle taken te kiezen, of gebruik **Gebaar uitvoeren** bovenaan het scherm; zie [](#gestures-perform). **Niet in Snelle taken**, bovenaan de lijst, haalt het gebaar uit Snelle taken. **Niet toegewezen** laat het niets doen terwijl Snelle taken aan staat. **Snelle taken resetten** zet de standaardgebaren terug. Om de gebaren voor Snelle taken van één opdracht te kiezen, gebruik je de groep **Snelle taken** van de opdracht op het scherm **Commando's**; zie [](#commands-assign). Terwijl Snelle taken met een swipe met twee vingers of een hoekgebaar met 2 vingers aan staat, neemt SandFly swipes met twee vingers over, ook met **Swipes met twee vingers in SandFly verwerken** uit; een swipe met twee vingers die niet bij Snelle taken hoort, beëindigt ze, zoals andere gebaren. Zie [](#gestures-two-finger-swipes).
 
 #### Swipes met twee vingers in SandFly verwerken {#gestures-two-finger-swipes}
 
 Met **Swipes met twee vingers in SandFly verwerken** uit gaan swipes met twee vingers naar de app, die ermee scrolt, en tonen de vier swipes met twee vingers op het scherm **Gebaren** "niet aanpasbaar", behalve terwijl Snelle taken met een swipe met twee vingers aan staat; zie [](#gestures-quick-tasks). Met dit aan voeren swipes met twee vingers de opdrachten uit die erop zijn toegewezen, en zijn de gebaren van **Hoekgebaar met 2 vingers** beschikbaar. Op de pagina's van het startscherm sturen **Naar links scrollen** en **Naar rechts scrollen** een snelle veegbeweging met één vinger naar de startscherm-app, wat de pagina sneller verplaatst. Deze instelling heeft Android 11 of hoger nodig.
+
+Elk gebarenprofiel, elke app in **Gebaren in apps** en elke regel van **Gebaren op items** heeft ook **Swipes met twee vingers in SandFly verwerken**, dat begint zoals het scherm **Gebaren** het heeft ingesteld. SandFly beslist bij het begin van elke aanraking: van het gebarenprofiel in gebruik, een regel waarvan het gefocuste item aan de voorwaarde voldoet en de getoonde app beslist de eerste, in de volgorde van **Volgorde van gebaren**, waarvan de schakelaar anders staat dan op het scherm **Gebaren**; zie [](#gestures-order). Het scherm van een profiel, app of regel toont de swipes met twee vingers en de gebaren van **Hoekgebaar met 2 vingers** terwijl de schakelaar ervan aan staat. Deze schakelaars hebben gebaarherkenning door SandFly nodig; zie [](#gestures-recognition). Met gebaarherkenning door Android geldt de schakelaar op het scherm **Gebaren** overal.
 
 Op het vergrendelscherm en het startscherm sturen de scrollopdrachten swipes, welk gebaar ze ook uitvoert. Het gebaar voor **Omhoog scrollen** stuurt een swipe omhoog, wat de telefoon ontgrendelt of de pincode, het patroon of het wachtwoord toont, of de lijst met apps opent. Op het startscherm stuurt het gebaar voor **Omlaag scrollen** een swipe omlaag, wat het meldingenpaneel opent waar de startscherm-app dat doet, en sturen **Naar links scrollen** en **Naar rechts scrollen** een swipe over het scherm waar geen pagina meer is om naartoe te scrollen, zoals de pagina links van de eerste pagina in One UI Home. **Vooruit scrollen** en **Terug scrollen** op een rechte swipe doen hetzelfde als de scrollopdracht voor de richting van die swipe, zoals **Omhoog scrollen** voor de swipe omhoog met drie vingers van de VoiceOver-gebarenindeling. Lijsten in de startscherm-app, zoals de lijst met apps, de lijst met widgets en de instellingen, scrollen zoals in andere apps, en dat geldt ook voor een lijst op het vergrendelscherm, zoals de meldingen, tot die het einde bereikt.
 
@@ -312,6 +315,10 @@ Met **Android-navigatiegebaren gebruiken** aan gaan aanrakingen die beginnen in 
 
 De instelling zet de categorieën **Randen** en **Hoeken**, en de rand- en hoekgroepen van de gebarentrainer, uit en verbergt ze. Ze geldt bij elke navigatiemodus van Android; bij navigatie met drie knoppen gaan tikken op de navigatiebalk naar Android zonder verkennen via aanraking. Standaard uit. Heeft Android 11 of hoger nodig. Niet op horloges of tv's.
 
+#### Gebaren spiegelen in talen van rechts naar links {#gestures-mirror-rtl}
+
+Bij een taal die van rechts naar links wordt geschreven, zoals Hebreeuws of Arabisch, spiegelt SandFly gebaren zoals het scherm gespiegeld is: naar links swipen voert de opdracht van **Naar rechts swipen** op het scherm **Gebaren** uit, naar rechts swipen die van **Naar links swipen**, en hetzelfde geldt voor naar links en dan naar rechts swipen, naar rechts en dan naar links swipen, en swipen en vasthouden van elk daarvan. Naar links swipen verhoogt dan een waarde en scrolt vooruit; zie [](#reading-controls). Zet **Gebaren** > **Gebaren spiegelen in talen van rechts naar links** uit om elk gebaar zijn eigen opdracht te laten uitvoeren, zoals bij talen die van links naar rechts worden geschreven. Standaard aan; verandert niets bij talen die van links naar rechts worden geschreven. Niet op tv's.
+
 ### Wat een gebaar doet veranderen {#gestures-change}
 
 1. Ga naar **Gebaren**.
@@ -319,7 +326,7 @@ De instelling zet de categorieën **Randen** en **Hoeken**, en de rand- en hoekg
 3. Activeer het gebaar. Een lijst met opdrachten opent.
 4. Kies een opdracht. **Niet toegewezen** laat het gebaar niets doen.
 
-Het veld **Zoeken** bovenaan vindt opdrachten op naam of categorie; een opdracht kiezen wijst deze toe. De lijst begint met **Gebaar proberen** en **Niet toegewezen**, gevolgd door de categorieën van opdrachten. **Gebaar proberen** opent de gebarentrainer bij de oefening van het gebaar; Terug gaat terug naar de lijst. Dit wordt alleen getoond voor gebaren waarvoor de trainer een oefening heeft met de gebruikte instellingen; zie [](#gestures-trainer). Elke categorie is ingeklapt wanneer de lijst opent, behalve die met de opdracht die het gebaar nu uitvoert, die is uitgevouwen met de focus op die opdracht. Om een gebaar te vinden aan de hand van de opdracht die het uitvoert, gebruik **Zoeken** boven aan het scherm **Gebaren**.
+Het veld **Zoeken** bovenaan vindt opdrachten op naam of categorie; een opdracht kiezen wijst deze toe. De lijst begint met **Gebaar proberen** en **Niet toegewezen**, gevolgd door de categorieën van opdrachten. **Gebaar proberen** opent de gebarentrainer bij de oefening van het gebaar; Terug gaat terug naar de lijst. Dit wordt alleen getoond voor gebaren waarvoor de trainer een oefening heeft met de gebruikte instellingen; zie [](#gestures-trainer). De lijsten met opdrachten van gebarenprofielen, van apps in **Gebaren in apps**, van **Snelle taken** en van regels van **Gebaren op items** beginnen ook met **Gebaar proberen**. Elke categorie is ingeklapt wanneer de lijst opent, behalve die met de opdracht die het gebaar nu uitvoert, die is uitgevouwen met de focus op die opdracht. Om een gebaar te vinden aan de hand van de opdracht die het uitvoert, gebruik **Zoeken** boven aan het scherm **Gebaren**.
 
 Je kunt een opdracht ook een gebaar geven vanaf het scherm **Commando's**; zie [](#commands).
 
@@ -343,9 +350,11 @@ Zo voeg je gebaren voor een app toe:
 2. Kies **App toevoegen**, en kies de app.
 3. Verander de gebaren die je wilt, zoals op het scherm **Gebaren**. De gebaren staan in de categorieën van het scherm **Gebaren**, ingeklapt telkens wanneer het scherm opent. **Gebaar uitvoeren**, bovenaan het scherm van de app, opent de lijst met opdrachten van het gebaar dat je maakt; zie [](#gestures-perform).
 
-Elk gebaar op het scherm van de app staat eerst op **Standaard**, en voert de opdracht ervan op het scherm **Gebaren** uit. Een gebaar dat op een opdracht staat, voert die opdracht uit in de app; **Niet toegewezen** laat het niets doen in de app. De lijst met opdrachten heeft **Standaard** als eerste, wat het gebaar uit de app haalt. Het scherm van de app heeft ook **Swipen en vasthouden uitvoeren na optillen** en **Verkennen na gebaren die vóór het optillen worden uitgevoerd** voor de gebaren ervan; zie [](#gestures-swipe-and-hold). Onder **Sneltoetsen** registreert **Sneltoets toevoegen** toetsen voor de app op dezelfde manier; zie [](#keyboards). **App verwijderen** verwijdert alle gebaren en sneltoetsen van de app, nadat je bevestigt als er meer dan één is.
+Elk gebaar op het scherm van de app staat eerst op **Standaard**, en voert de opdracht ervan op het scherm **Gebaren** uit. Een gebaar dat op een opdracht staat, voert die opdracht uit in de app; **Niet toegewezen** laat het niets doen in de app. De lijst met opdrachten heeft **Standaard** als eerste, wat het gebaar uit de app haalt. Het scherm van de app heeft ook **Swipen en vasthouden uitvoeren na optillen** en **Verkennen na gebaren die vóór het optillen worden uitgevoerd** voor de gebaren ervan, zie [](#gestures-swipe-and-hold), en **Swipes met twee vingers in SandFly verwerken** voor de app, zie [](#gestures-two-finger-swipes). Onder **Sneltoetsen** registreert **Sneltoets toevoegen** toetsen voor de app op dezelfde manier; zie [](#keyboards). **App verwijderen** verwijdert alle gebaren en sneltoetsen van de app, nadat je bevestigt als er meer dan één is.
 
 De opdracht **Gebaren voor deze app** opent het scherm van de app op de voorgrond, zodat je een gebaar kunt toevoegen terwijl je de app gebruikt.
+
+De categorie **Macro's** van het scherm van een app toont de macro's die alleen in die app worden uitgevoerd; zie [](#macros). **Macro toevoegen** vraagt om een naam, maakt een macro die alleen in de app wordt uitgevoerd, voegt de app toe aan **Gebaren in apps** en opent het scherm van de macro. Elke macro opent zijn scherm, en toont de gebaren en sneltoetsen die hem uitvoeren terwijl de app op de voorgrond staat: die van het scherm van de app, en die elders zijn ingesteld en die de app niet verandert. Stel de gebaren van een macro in met **Gebaren en sneltoets** op het scherm van de macro; zie [](#commands-assign). **App verwijderen** verwijdert de macro's van de app niet.
 
 **Exporteren naar bestand** en **Importeren uit bestand** slaan de gebaren van apps op in een bestand en lezen ze terug; zie [](#api-item-files). **SandFly-directory** vermeldt de gebaren en sneltoetsen van apps die SandFly-gebruikers hebben geüpload; op het scherm van een app die voor die app. **Uploaden naar de SandFly-directory** op het scherm van een app uploadt de gebaren en sneltoetsen ervan, met de macro's die ze uitvoeren. Zie [](#profiles-item-directory). Standaard gaan gebarenprofielen, scripts en gebaren op items voor gebaren in apps; zie [](#gestures-order).
 
@@ -359,7 +368,7 @@ Zo voeg je een regel voor een item toe:
 2. Voer de opdracht **Gebaren voor dit item** uit, of open het SandFly-menu en kies **Gebaren voor dit item**. Dit staat standaard uit in het SandFly-menu; zie [](#commands-edit-menu).
 3. Het scherm van de regel opent, met de naam van de beschrijving, tekst of resource-ID van het item. Als een regel dezelfde voorwaarde heeft, opent het scherm daarvan in plaats van een nieuwe regel.
 4. Kies onder **Gebaren** **Gebaar toevoegen**, en kies dan een categorie van het scherm **Gebaren** en een gebaar daarin, of kies **Gebaar uitvoeren** en maak het gebaar. Zie [](#gestures-perform).
-5. Kies een categorie van opdrachten, en dan een opdracht. **Niet toegewezen** laat het gebaar niets doen op het item.
+5. Kies een categorie van opdrachten, en dan een opdracht. **Niet toegewezen** laat het gebaar niets doen op het item. **Gebaar proberen**, bovenaan, opent de gebarentrainer bij de oefening van het gebaar; Terug gaat terug naar de lijst.
 
 De voorwaarde van de nieuwe regel heeft deze tests:
 
@@ -374,6 +383,7 @@ Het scherm van een regel heeft:
 - **Geldt als**: de voorwaarde. De tests kunnen **Item met focus**, **Focus is binnen een item**, **App op de voorgrond**, **Toetsenbord getoond** en **Scherm vergrendeld** zijn, en worden toegevoegd en gewijzigd zoals bij macro's. Zie [](#macros-conditions). Een regel zonder tests geldt nergens.
 - **Naam wijzigen**, **Omhoog verplaatsen**, **Omlaag verplaatsen** en **Regel verwijderen**.
 - **Swipen en vasthouden uitvoeren na optillen** en **Verkennen na gebaren die vóór het optillen worden uitgevoerd** voor de gebaren van de regel. Zie [](#gestures-swipe-and-hold).
+- **Swipes met twee vingers in SandFly verwerken** terwijl aan de voorwaarde is voldaan. Zie [](#gestures-two-finger-swipes).
 - **Gebaren**: **Gebaar toevoegen**, en elk gebaar van de regel met zijn opdracht. Activeer een gebaar voor **Opdracht kiezen** en **Verwijderen**.
 
 Er kunnen maximaal 100 regels zijn. Als meer dan één regel voor het gefocuste item een gebaar heeft, beslist de regel die hoger in de lijst staat. Om de resource-ID's van een item en van de items eromheen te vinden, gebruik je **Gefocust item inspecteren**; zie [](#macros-inspect). Om een regel voor een knop van de navigatiebalk tot de navigatiebalk te beperken, voeg je **Focus is binnen een item** toe met de resource-ID van de balk, in **Zoeken in** > **Resource-ID**.
@@ -382,18 +392,20 @@ Er kunnen maximaal 100 regels zijn. Als meer dan één regel voor het gefocuste 
 
 Een gebarenprofiel is een set gebaren die andere opdrachten uitvoeren terwijl het profiel in gebruik is. **Standaard** is geen profiel.
 
-SandFly heeft twee gebarenprofielen, **Navigeren op tekst** en **Objectnavigatie**, behalve op horloges en tv's. Je kunt ze wijzigen of verwijderen; SandFly voegt verwijderde profielen niet opnieuw toe. Bij beide staat **Veegbewegingen herkennen voor het loslaten** uit.
+SandFly heeft drie gebarenprofielen, **Navigeren op tekst**, **Objectnavigatie** en **Leesinstellingen**, behalve op horloges en tv's. Je kunt ze wijzigen of verwijderen; SandFly voegt verwijderde profielen niet opnieuw toe. Bij alle drie staat **Veegbewegingen herkennen voor het loslaten** uit.
 
-| Gebaar | Navigeren op tekst | Objectnavigatie |
-| --- | --- | --- |
-| Naar rechts of links swipen | Volgend of vorig teken | Naar eerste onderliggend object gaan, of naar bovenliggend object |
-| Omlaag of omhoog swipen | Volgende of vorige regel | Naar volgend of vorig object gaan |
-| Naar rechts en dan naar links, of naar links en dan naar rechts swipen | Volgend of vorig woord | Standaard |
-| Naar rechts en dan omlaag, of naar links en dan omhoog swipen | Volgende of vorige alinea | Standaard |
-| Omhoog en dan omlaag, of omlaag en dan omhoog swipen | Begin of einde van tekst | Standaard |
-| Omhoog en dan naar rechts swipen | Selectiemodus starten of beëindigen | Standaard |
-| Naar rechts en dan omhoog swipen | Kopiëren | Standaard |
-| Naar links en dan omlaag swipen | Gebarenprofiel Standaard gebruiken | Gebarenprofiel Standaard gebruiken |
+| Gebaar | Navigeren op tekst | Objectnavigatie | Leesinstellingen |
+| --- | --- | --- | --- |
+| Naar rechts of links swipen | Volgend of vorig teken | Naar eerste onderliggend object gaan, of naar bovenliggend object | Leesinstellingen lager of vooruit verplaatsen, of hoger of achteruit verplaatsen |
+| Omlaag of omhoog swipen | Volgende of vorige regel | Naar volgend of vorig object gaan | Volgende of vorige leesinstelling |
+| Naar rechts en dan naar links, of naar links en dan naar rechts swipen | Volgend of vorig woord | Standaard | Standaard |
+| Naar rechts en dan omlaag, of naar links en dan omhoog swipen | Volgende of vorige alinea | Standaard | Standaard |
+| Omhoog en dan omlaag, of omlaag en dan omhoog swipen | Begin of einde van tekst | Standaard | Standaard |
+| Omhoog en dan naar rechts swipen | Selectiemodus starten of beëindigen | Standaard | Standaard |
+| Naar rechts en dan omhoog swipen | Kopiëren | Standaard | Standaard |
+| Naar links en dan omlaag swipen | Gebarenprofiel Standaard gebruiken | Gebarenprofiel Standaard gebruiken | Gebarenprofiel Standaard gebruiken |
+
+Met **Leesinstellingen** swipe je omlaag of omhoog om een leesinstelling te selecteren, zoals **Tekens** of **Spreeksnelheid**, en dan naar rechts of links om erop te bewegen of deze te wijzigen. Een swipe naar rechts verhoogt een waarde en een swipe naar links verlaagt deze; zie [](#reading-controls). Om in dit profiel per item te bewegen, voeg je **Standaardnavigatie** toe aan de leesinstellingen; zie [](#reading-kinds).
 
 In een gebarenprofiel blijven de opdrachten die per teken, woord, regel, zin of alinea bewegen in het gefocuste item: voorbij het begin of einde van de tekst speelt elke swipe het geluid **Actie voltooid of einde bereikt**. Om naar een ander item te gaan, gebruik je een ander gebarenprofiel of raak je het scherm aan. Tekst waar SandFly niet doorheen kan bewegen, gaat door naar het volgende of vorige item, zoals bij de leesinstellingen.
 
@@ -405,7 +417,7 @@ Zo voeg je een gebarenprofiel toe:
 
 Elk gebaar in een profiel staat eerst op **Standaard**, en voert uit wat het zonder het profiel uitvoert: de opdracht ervan op het scherm **Gebaren**, in **Gebaren in apps**, in **Gebaren op items** of in een script. Een gebaar dat op een opdracht staat, voert die opdracht uit, standaard voor scripts, gebaren op items en gebaren in apps; zie [](#gestures-order). De lijst met opdrachten heeft **Standaard** als eerste.
 
-Het scherm **Gebarenprofielen** heeft ook **Importeren uit bestand**, **Exporteren naar bestand**, wat alle profielen opslaat, en **SandFly-directory**, met gebarenprofielen die SandFly-gebruikers hebben geüpload. Zie [](#profiles-item-files). Het scherm van een profiel heeft ook **Naam wijzigen**, **Omhoog verplaatsen**, **Omlaag verplaatsen**, **Exporteren naar bestand**, **Uploaden naar de SandFly-directory** en **Gebarenprofiel verwijderen**, en eigen schakelaars **Veegbewegingen herkennen voor het loslaten**, **Swipen en vasthouden uitvoeren na optillen** en **Verkennen na gebaren die vóór het optillen worden uitgevoerd**, die het scherm **Gebaren** volgen tot je ze verandert.
+Het scherm **Gebarenprofielen** heeft ook **Importeren uit bestand**, **Exporteren naar bestand**, wat alle profielen opslaat, en **SandFly-directory**, met gebarenprofielen die SandFly-gebruikers hebben geüpload. Zie [](#profiles-item-files). Het scherm van een profiel heeft ook **Naam wijzigen**, **Omhoog verplaatsen**, **Omlaag verplaatsen**, **Exporteren naar bestand**, **Uploaden naar de SandFly-directory** en **Gebarenprofiel verwijderen**, en eigen schakelaars **Veegbewegingen herkennen voor het loslaten**, **Swipen en vasthouden uitvoeren na optillen**, **Verkennen na gebaren die vóór het optillen worden uitgevoerd** en **Swipes met twee vingers in SandFly verwerken**, die het scherm **Gebaren** volgen tot je ze verandert.
 
 Zo verander je het profiel in gebruik:
 

@@ -75,7 +75,7 @@ Solo se carga un modelo de IA en el dispositivo a la vez. Si el modelo para trad
 - **Traducir texto ya en el idioma de destino a**: un segundo idioma para el texto que ya está en el idioma de destino, o **No traducir** (predeterminado). Por ejemplo, una persona que habla inglés y lee alemán e inglés puede elegir alemán aquí. Solo aparece mientras **Traducir de** es **Detectar idioma**.
 - **Intercambiar idiomas**: intercambia los idiomas de **Traducir de** y **Traducir a**, y SandFly dice el par nuevo. Solo aparece mientras **Traducir de** es un idioma.
 
-Con **En el dispositivo (ML Kit)**, las listas muestran los idiomas que admite la traducción en el dispositivo. La detección del idioma se hace en el teléfono. La primera vez, SandFly puede decir "La detección de idioma se está descargando. Vuelve a intentarlo en un momento."
+Con **En el dispositivo (ML Kit)**, las listas muestran los idiomas que admite la traducción en el dispositivo. La detección del idioma se hace en el teléfono. El baskir aparece solo con **Google Cloud Translation**, **Microsoft Translator** y un **Servicio de IA** que no sea un modelo del teléfono. La primera vez, SandFly puede decir "La detección de idioma se está descargando. Vuelve a intentarlo en un momento."
 
 ### Idiomas en el dispositivo {#translation-on-device}
 

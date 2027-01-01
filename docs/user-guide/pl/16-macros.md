@@ -15,7 +15,7 @@ Makra tworzysz na ekranie **Makra** w ustawieniach SandFly. Możesz dodawać kro
 
 Jeśli chcesz nagrać kroki, wykonując je samodzielnie, zobacz [](#macros-record).
 
-Aby utworzyć makro działające tylko w aplikacji na pierwszym planie, otwórz menu SandFly i wybierz **Dodaj makro dla tej aplikacji** albo użyj polecenia o tej samej nazwie. SandFly otworzy w **Makra** listę makr tej aplikacji i poprosi o nazwę nowego makra. Pozycja nie jest widoczna na ekranie blokady ani wtedy, gdy SandFly jest na pierwszym planie.
+Aby utworzyć makro działające tylko w aplikacji na pierwszym planie, otwórz menu SandFly i wybierz **Dodaj makro dla tej aplikacji** albo użyj polecenia o tej samej nazwie. SandFly otworzy w **Makra** listę makr tej aplikacji i poprosi o nazwę nowego makra. Pozycja nie jest widoczna na ekranie blokady ani wtedy, gdy SandFly jest na pierwszym planie. **Dodaj makro** w kategorii **Makra** na ekranie aplikacji w **Gesty** > **Gesty w aplikacjach** robi to samo dla tej aplikacji. Zobacz [](#gestures-in-apps).
 
 ### Ekran Makra {#macros-screen}
 
@@ -33,6 +33,8 @@ Na ekranie **Makra** znajdziesz poniższe pozycje.
 - **Aplikacje** pokazują aplikacje mające makra wraz z ich liczbą. Wybierz aplikację, aby otworzyć jej listę makr.
 
 Lista makr aplikacji zawiera **Dodaj makro**, **Dodaj folder**, **Eksportuj do pliku**, foldery makr tej aplikacji oraz jej makra, które nie są w folderze.
+
+Każde makro na liście ma czynności ułatwień dostępu **Przenieś w górę**, **Przenieś w dół**, **Przenieś na początek**, **Przenieś na koniec** i **Przenieś przed…**, które przenoszą je na tej liście. **Przenieś przed…** wyświetla pozostałe makra z listy i przenosi makro tuż przed wybrane. Przeniesione makro trafia tuż przed lub za makro, które mija, także w menu **Czynności**, w menu swojego folderu i w kategorii **Makra** w ustawieniach **Polecenia**.
 
 Makra są też zapisywane w kopiach zapasowych ustawień. Zobacz [](#profiles).
 

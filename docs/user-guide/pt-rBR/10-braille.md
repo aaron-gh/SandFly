@@ -6,6 +6,7 @@ Para abrir os ajustes de braille, vá para **Braille** nos ajustes do SandFly. A
 
 - **Linha braille**: veja [](#braille-displays).
 - **Teclado em braille**: veja [](#braille-keyboard). Se o dispositivo não consegue rastrear cinco ou mais dedos ao mesmo tempo, o item fica indisponível, com o resumo "Incompatível com teclado em braille", a menos que uma linha braille esteja conectada.
+- **Notas em braille**: veja [](#braille-notes).
 - **Comandos braille**: veja [](#braille-commands).
 - **Dicionário braille** e **Dicionário de símbolos**: veja [](#braille-dictionaries).
 
@@ -82,6 +83,8 @@ Manter os pontos 5 e 6 e deslizar percorre as sugestões de preenchimento autom�
 
 Cada gesto com pontos mantidos também funciona com os pontos correspondentes da outra mão, como os pontos 1, 2 e 3 para os pontos 4, 5 e 6. Um deslize conta quando se afasta até cerca de 35 graus da horizontal ou da vertical.
 
+De um a três pontos contam como mantidos quando ficam pressionados, sem nenhum dedo a mais nem a menos, pelo tempo definido em **Braille** > **Teclado em braille** > **Atraso para segurar pontos**, de 250 ms a 1500 ms. Os pontos mantidos vibram e não digitam nada. Com um atraso menor, os gestos com pontos mantidos começam antes, mas um ponto que você pressiona por mais tempo que o atraso fica mantido em vez de ser digitado. O padrão, **Padrão do sistema**, é o atraso de tocar e manter pressionado das configurações de acessibilidade do Android.
+
 O deslize para cima com três dedos abre **Opções do teclado em braille**: **Mudar para o próximo idioma**, **Mudar para braille abreviado** ou **Mudar para braille integral**, **Atualizar posições dos pontos**, **Acessar gestos**, **Abrir o tutorial** e **Configurações**.
 
 Em campos sem ação própria ou com uma ação de envio, como os campos de mensagem do Telegram, do WhatsApp e do Mensagens, Enviar texto pressiona o botão de enviar ao lado do campo e, com **Manter o teclado aberto após o envio** ativado, o teclado em braille continua aberto para a próxima mensagem. Em outros campos, ou quando não há botão de enviar, Enviar texto executa a ação do campo, como pesquisar ou avançar, ou pressiona Enter, e oculta o teclado em braille, para que o foco possa seguir adiante.
@@ -96,7 +99,16 @@ Quando você desliza para outro controle antes de o teclado em braille abrir, o 
 4. Para **Mudar gesto**, o teclado em braille abre. Faça o novo gesto e depois faça-o de novo para confirmar. Para cancelar, deslize para baixo com dois dedos.
 5. Uma caixa de diálogo oferece também o gesto espelhado para a ação. Escolha **Usar o gesto espelhado** ou **Pular**.
 
-Se o gesto executa outra ação, o SandFly anuncia a ação; faça o gesto de novo para substituí-la. **Redefinir todos os gestos** devolve a cada ação o gesto padrão dela.
+Um deslize a partir de um ponto, como **Deslizar para a direita a partir do ponto 4**, é um deslize com um dedo que começa onde um toque digita esse ponto. Para dar um a uma ação, escolha a ação, depois **Deslizar a partir de um ponto**, depois a direção, como **Deslizar para a direita**, e o ponto, como **Deslizar para a direita a partir do ponto 4**. Se o gesto executa outra ação ou comando, o SandFly pergunta se deve substituí-lo. Os deslizes a partir de um ponto não têm ação até você dar uma a eles. Um deslize a partir de um ponto que tem uma ação a executa em vez do deslize sozinho; o deslize sozinho mantém a ação dele a partir dos outros pontos. Isso também vale para os gestos com uma mão e nos comandos braille.
+
+Se o gesto executa outra ação, o SandFly anuncia a ação; faça o gesto de novo para substituí-la. **Redefinir todos os gestos** devolve a cada ação o gesto padrão dela e tira os comandos do SandFly dos gestos.
+
+Qualquer deslize com um a quatro dedos, deslize a partir de um ponto ou deslize com um a três dedos enquanto se mantêm pontos da outra mão também pode executar qualquer comando do SandFly, no teclado em braille e nos comandos braille. Dê um gesto a um comando em qualquer um destes lugares:
+
+- **Braille** > **Teclado em braille** > **Gestos** > **Comandos do SandFly**: escolha **Adicionar comando**, escolha o comando e depois faça o gesto duas vezes. Escolha um comando na lista para mudar o gesto dele, dar a ele um deslize a partir de um ponto, mudar o comando ou removê-lo.
+- **Comandos** > um comando > **Gestos em braille**: escolha **Adicionar gesto em braille** e faça o gesto nos comandos braille, que abrem para isso. Veja [](#commands).
+
+Um gesto que recebe um comando deixa de executar a ação do teclado em braille que tinha. Com um layout de reglete ou com **Formar celas um ponto por vez** ativado, os gestos com uma mão têm comandos próprios.
 
 #### Atualizar as posições dos pontos {#braille-keyboard-dot-positions}
 
@@ -155,7 +167,7 @@ Larguras que juntas cobrem toda a largura ou toda a altura do teclado não são 
 - **Idioma de digitação preferido**: a tabela com que o teclado começa.
 - **Grau de braille preferencial**: **Braille abreviado** ou **Braille integral**. O padrão é o integral.
 
-Para mudar para o próximo idioma enquanto você digita, mantenha os pontos 4, 5 e 6 e deslize para baixo. O SandFly ativa ou desativa o braille abreviado como estava quando você usou esse idioma pela última vez e anuncia o idioma e o grau. A fala muda para o seu primeiro perfil de voz nesse idioma, se você tiver um, e volta para **Padrão do SandFly** quando o novo idioma não tem nenhum. O braille Unicode mantém a voz em uso. Veja [](#speech).
+Para mudar para o próximo idioma enquanto você digita, mantenha os pontos 4, 5 e 6 e deslize para baixo. O SandFly ativa ou desativa o braille abreviado como estava quando você usou esse idioma pela última vez e anuncia o idioma e o grau. A fala muda para o seu primeiro perfil de voz nesse idioma, se você tiver um, e volta para **Padrão do SandFly** quando o novo idioma não tem nenhum. O braille Unicode mantém a voz em uso. Veja [](#speech). O teclado falado dos caracteres que você digita e exclui é lido na voz do idioma da tabela, quando o idioma está em **Fala** > **Vozes por idioma** e **Alternar idioma automaticamente** está ativado. Veja [](#speech-voices-by-language).
 
 **Braille** > **Teclado em braille** > **Idiomas** > **Tabelas importadas** lista as tabelas braille do liblouis que você importou de arquivos, e os arquivos que elas incluem. Cada tabela é um idioma do teclado em braille e das linhas braille.
 
@@ -216,6 +228,14 @@ Quando o número de sugestões muda enquanto você digita, o SandFly o anuncia, 
 
 O SandFly considera como sugestões uma janela flutuante sobre o app, como uma lista suspensa, ou então a primeira lista depois do campo de edição na janela dele. Só as sugestões que estão na tela podem ser alcançadas; o número anunciado pode incluir sugestões mais abaixo na lista. Para alterar os gestos, vá para **Braille** > **Teclado em braille** > **Gestos** > **Controles básicos**.
 
+#### Abreviações {#braille-keyboard-abbreviations}
+
+Com **Braille** > **Teclado em braille** > **Expandir abreviações** ativado, um espaço ou uma nova linha digitados depois de uma abreviação colocam no lugar dela o texto que ela representa, e o SandFly diz o texto. A abreviação é comparada com o texto para o qual o braille foi traduzido, não com as células, por isso funciona em braille integral e abreviado com qualquer tabela braille. Pode haver pontuação entre elas: almt. seguido de um espaço digita o texto seguido de ". ". **Expandir abreviações** vem desativado por padrão.
+
+Para desfazer uma expansão, deslize para a esquerda, o gesto padrão de excluir, logo depois dela. A abreviação volta como foi digitada, com o espaço ou a nova linha, e o SandFly diz "almt, expansão desfeita". **Enviar texto** deixa uma abreviação no fim do texto como foi digitada.
+
+**Braille** > **Teclado em braille** > **Abreviações** abre a lista de abreviações do teclado do SandFly, também em **Digitação** > **Teclado físico** > **Abreviações**: as abreviações que você adiciona ali funcionam com os dois teclados. Elas são expandidas como no teclado do SandFly, incluindo as regras para maiúsculas; veja [](#keyboards-abbreviations). As contrações UEB do teclado do SandFly não são usadas, já que as tabelas braille têm as próprias. As abreviações não são usadas em campos de senha, de endereço de e-mail, de endereço da web e de número, nem em campos marcados para não ter sugestões.
+
 #### Outros ajustes do teclado em braille {#braille-keyboard-settings}
 
 Em **Braille** > **Teclado em braille**:
@@ -228,6 +248,8 @@ Em **Braille** > **Teclado em braille**:
 - **Anunciar sugestões de preenchimento automático**: anuncia o número de sugestões de preenchimento automático do app quando ele muda. Ativado por padrão. Veja [](#braille-keyboard-suggestions).
 - **Sugestões de palavras**: os gestos de sugestão de preenchimento automático percorrem correções e palavras mais longas para a palavra digitada onde o app não mostra sugestões. Desativado por padrão. Veja [](#braille-keyboard-suggestions).
 - **Sugestões da próxima palavra**: com **Sugestões de palavras** ativado, os gestos percorrem as palavras prováveis de vir a seguir depois de uma palavra e um espaço. Desativado por padrão. Veja [](#braille-keyboard-suggestions).
+- **Expandir abreviações**: um espaço ou uma nova linha depois de uma abreviação de **Abreviações** coloca no lugar dela o texto que ela representa. Desativado por padrão. Veja [](#braille-keyboard-abbreviations).
+- **Abreviações**: as abreviações e o texto que cada uma representa, a mesma lista de **Digitação** > **Teclado físico**. Veja [](#braille-keyboard-abbreviations).
 - **Voltar ao teclado anterior**: quando você oculta o teclado em braille com **Ocultar teclado**, ou sai do campo de edição dele, o SandFly volta para o teclado que você usava antes. **Usar o próximo teclado** também volta para ele. Enviar texto, desligar a tela e girar a tela não mudam o teclado. Abra o teclado em braille de novo com **Usar teclado em braille**. Não vale enquanto uma linha braille está conectada. Desativado por padrão.
 - **Colocar frases em maiúscula**: digita a primeira letra de uma frase como maiúscula, no início de um campo, depois de uma nova linha e depois de um ponto final, ponto de interrogação ou ponto de exclamação seguido de um espaço. Não altera campos de senha, de endereço de e-mail, de endereço da web nem de número. Desativado por padrão.
 
@@ -237,7 +259,7 @@ Enquanto o teclado em braille está visível, os gestos executam apenas comandos
 
 ### Comandos braille {#braille-commands}
 
-Os comandos braille permitem executar comandos do SandFly digitando células braille na tela, como no teclado braille. Com os comandos braille, você também pode pesquisar um app pelo nome, localizar texto na tela e passar para o teclado braille. Os comandos braille exigem o Android 11 ou posterior e não estão disponíveis em relógios.
+Os comandos braille permitem executar comandos do SandFly digitando células braille na tela, como no teclado braille. Com os comandos braille, você também pode pesquisar um app pelo nome, localizar texto na tela e digitar em campos de edição. Os comandos braille exigem o Android 11 ou posterior e não estão disponíveis em relógios.
 
 #### Usar os comandos braille {#braille-commands-use}
 
@@ -250,29 +272,49 @@ Toca um sinal sonoro, e o SandFly anuncia "Comandos braille", com o nome do perf
 
 Os comandos braille continuam abertos depois de cada comando, até você deslizar para baixo com dois dedos ou a tela apagar. Um comando que abre um menu ou uma caixa de diálogo do SandFly sobre eles os fecha. Eles não aparecem sobre a tela de bloqueio.
 
-Mantenha pressionados os pontos 4, 5 e 6 e deslize para a esquerda para passar ao próximo modo: dos comandos braille para a pesquisa de apps, depois para o teclado braille quando um campo de edição está ativo e, caso contrário, de volta aos comandos braille. Quando você abre um campo de edição a partir dos comandos braille, o teclado braille abre, e os comandos braille voltam a aparecer quando ele fecha.
+Mantenha pressionados os pontos 4, 5 e 6 e deslize para a esquerda para passar ao próximo modo: dos comandos braille para a pesquisa de apps, depois para a digitação quando um campo de edição está ativo e, caso contrário, de volta aos comandos braille.
 
-As células padrão são:
+No Android 13 e posterior, os pontos continuam na tela para digitar. Quando um campo de edição recebe entrada, como depois de você ativá-lo com os pontos 3 6, o SandFly anuncia "Digitação", e as células digitam no campo com a tabela braille e o grau do teclado em braille. Os gestos são os do teclado em braille, e os gestos que receberam comandos do SandFly os executam; veja [](#braille-keyboard-gestures). Quando o campo deixa de receber entrada, os comandos braille voltam a aparecer. Os outros teclados na tela ficam ocultos enquanto os pontos aparecem, e o teclado em uso não muda.
+
+No Android 12 e anterior, a digitação passa para o teclado em braille, e os comandos braille voltam a aparecer quando ele fecha.
+
+Nos comandos braille, deslizar para a direita e para a esquerda vai para o próximo item e para o anterior, deslizar para cima e para baixo move pelo controle de leitura, deslizar com três dedos para a direita e para a esquerda escolhe o controle de leitura, e deslizar para cima com três dedos abre o menu do SandFly, seguindo os gestos do teclado em braille para espaço, excluir, o cursor, a granularidade e as opções.
+
+As células padrão são os acordes com Espaço de uma linha braille sem o Espaço, de modo que uma célula executa o que Espaço com os mesmos pontos executa em uma linha braille. Veja [](#braille-displays-commands). As células padrão são:
 
 | Célula | Comando |
 | --- | --- |
-| Ponto 4 | **Próximo item** |
 | Ponto 1 | **Item anterior** |
-| Pontos 5 6 | **Próximo controle de leitura** |
-| Pontos 2 3 | **Controle de leitura anterior** |
-| Ponto 5 | **Mover o controle de leitura para baixo ou para frente** |
-| Ponto 2 | **Mover o controle de leitura para cima ou para trás** |
-| Pontos 3 6 | **Ativar** |
+| Ponto 4 | **Próximo item** |
 | Pontos 1 2 | **Voltar** |
-| Pontos 1 2 5 | **Página inicial** |
+| Pontos 1 6 | **Localizar texto anterior** |
+| Pontos 2 3 | **Controle de leitura anterior** |
+| Pontos 2 5 | **Localizar próximo texto** |
+| Pontos 2 6 | **Mover o controle de leitura para baixo ou para frente** |
+| Pontos 3 4 | **Pesquisa direta** |
+| Pontos 3 5 | **Mover o controle de leitura para cima ou para trás** |
+| Pontos 3 6 | **Ativar** |
+| Pontos 4 5 | **Pressionar Tab** |
+| Pontos 5 6 | **Próximo controle de leitura** |
+| Pontos 1 2 3 | **Focar no primeiro item na tela** |
 | Pontos 1 2 4 | **Localizar texto** |
-| Pontos 1 2 4 6 | **Localizar próximo texto** |
-| Pontos 1 3 4 5 | **Localizar texto anterior** |
-| Pontos 1 2 3 5 | **Visão geral** |
-| Pontos 1 2 3 4 5 | **Configurações Rápidas** |
-| Pontos 2 3 4 5 | **Focar no primeiro item na tela** |
-| Pontos 1 5 | **Focar no último item na tela** |
+| Pontos 1 2 5 | **Página inicial** |
 | Pontos 1 3 4 | **Abrir o menu do SandFly** |
+| Pontos 1 3 5 | **Rolar para a frente** |
+| Pontos 1 5 6 | **Iniciar ou pausar mídia** |
+| Pontos 2 3 4 | **Ativar ou desativar a fala** |
+| Pontos 2 4 5 | **Pressionar Shift+Tab** |
+| Pontos 2 4 6 | **Rolar para trás** |
+| Pontos 3 5 6 | **Tocar e segurar** |
+| Pontos 4 5 6 | **Focar no último item na tela** |
+| Pontos 1 2 3 4 | **Todos os apps** |
+| Pontos 1 2 3 5 | **Visão geral** |
+| Pontos 1 2 5 6 | **Janela anterior** |
+| Pontos 1 3 4 5 | **Notificações** |
+| Pontos 2 3 4 5 | **Próxima janela** |
+| Pontos 1 2 3 4 5 | **Configurações Rápidas** |
+
+**Localizar texto**, **Localizar próximo texto**, **Localizar texto anterior** e **Ativar** usam células que não executam nada em uma linha braille.
 
 #### Pesquisar um app {#braille-commands-apps}
 
@@ -281,6 +323,7 @@ Na pesquisa de apps, digite o nome de um app em braille integral do idioma do te
 - Deslize para baixo ou para cima para ir ao próximo app ou ao app anterior.
 - Deslize para a esquerda para apagar a última célula e deslize para a esquerda com dois dedos para limpar.
 - Deslize para cima com dois dedos para abrir o app, ou deslize para cima com três dedos para abri-lo em tela dividida. Quando você entrou na pesquisa de apps a partir dos comandos braille, os comandos braille voltam a aparecer sobre o app.
+- Deslize para a direita para listar os atalhos do app, que tocar e segurar o ícone dele na tela inicial mostra, como uma nova mensagem. O SandFly anuncia o primeiro atalho, como "Escrever, 1 de 3", ou "Nenhum atalho". Deslize para baixo ou para cima para ir ao próximo atalho ou ao anterior, deslize para cima com dois dedos para abri-lo e deslize para a esquerda para voltar ao app. Digitar uma célula também volta à pesquisa de apps. Os atalhos que um app adiciona enquanto está em execução aparecem como nos comandos de **Atalhos de apps**; veja [](#gestures-app-shortcuts).
 - Mantenha pressionados os pontos 4, 5 e 6 e deslize para baixo para passar ao próximo idioma do teclado braille, como no teclado braille. As células digitadas até então são apagadas.
 - Deslize para baixo com dois dedos para fechar.
 
@@ -295,6 +338,18 @@ A pesquisa de apps fecha após 15 segundos sem toque. Para abrir a pesquisa de a
 3. Deslize para cima ou para a direita com dois dedos. O foco vai para o próximo item que contém o texto.
 
 **Localizar texto** continua a partir do topo da tela quando chega ao fim, e o SandFly anuncia "Voltou ao início". **Localizar próximo texto** e **Localizar texto anterior** procuram o mesmo texto de novo, depois ou antes do item com foco, sem voltar ao início. Quando nenhum texto foi localizado ainda, eles começam como **Localizar texto**. Deslize para baixo com dois dedos para sair sem localizar. O SandFly guarda o texto até os comandos braille fecharem.
+
+#### Digitar um comando {#braille-commands-command-line}
+
+**Digitar um comando em braille**, no grupo **Ações do sistema** de **Comandos**, executa um comando de voz digitado em braille. Ele não tem gesto por padrão, e você pode dar a ele uma célula braille. Veja [](#braille-commands-cells).
+
+1. Execute **Digitar um comando em braille**. O SandFly anuncia "Digite um comando".
+2. Digite o comando em braille integral, como "ligar para Ana" ou o nome de uma macro. Deslize para a direita para inserir um espaço, deslize para a esquerda para apagar e deslize para a esquerda com dois dedos para limpar. Mantenha pressionados os pontos 4, 5 e 6 e deslize para baixo para passar ao próximo idioma do teclado em braille, o que limpa o texto digitado até então.
+3. Deslize para cima ou para a direita com dois dedos. O comando é executado como as mesmas palavras ditas como comando de voz. Veja [](#voice-commands-typed).
+
+Deslize para cima com um dedo para o comando digitado antes, e de novo para os mais antigos, e deslize para baixo para os mais recentes. O SandFly guarda os últimos 20 comandos digitados em braille ou em um teclado até o SandFly parar.
+
+Deslize para baixo com dois dedos para fechar sem executar um comando, e o SandFly anuncia "Entrada de comando fechada". Quando você começou a partir dos comandos braille, os comandos braille voltam a aparecer no lugar, também depois que o comando é executado. A linha de comando fecha após 15 segundos sem toque.
 
 #### Alterar as células {#braille-commands-cells}
 
@@ -321,6 +376,8 @@ Os comandos **Escolher perfil de comandos braille**, **Próximo perfil de comand
 
 O SandFly mostra texto em linhas braille atualizáveis e recebe comandos e digitação pelas teclas delas. Ele é compatível com linhas conectadas por Bluetooth ou USB e com linhas fornecidas por outros apps.
 
+No Android 13 e posterior, o que você digita na linha vai para o campo de edição em foco com qualquer teclado em uso, e conectar uma linha não muda o teclado. No Android 12 e anterior, digitar na linha exige o teclado em braille, e o SandFly muda para ele quando uma linha se conecta.
+
 #### Conectar uma linha braille {#braille-displays-connect}
 
 1. Vá para **Braille** > **Linha braille**.
@@ -330,7 +387,7 @@ O SandFly mostra texto em linhas braille atualizáveis e recebe comandos e digit
 
 Uma linha da lista fica **Ativo** quando está conectada, **Salvo, disponível** ou **Disponível** quando pode se conectar, ou **Salvo** quando está fora de alcance. Escolha uma linha salva para **Desconectar** ou **Esquecer** a linha. Com **Conexão automática** ativada, as linhas salvas se conectam quando estão por perto. Ela vem ativada por padrão.
 
-No Android 15 e posterior, o SandFly também se conecta a linhas que usam o padrão HID braille por Bluetooth. A lista mostra todos os dispositivos Bluetooth que oferecem HID, então outros dispositivos HID, como teclados, podem aparecer nela; ao conectar, o SandFly confere se o dispositivo é uma linha braille.
+No Android 15 e posterior, o SandFly também se conecta a linhas que usam o padrão HID braille, por Bluetooth ou USB. A lista mostra todos os dispositivos Bluetooth que oferecem HID, então outros dispositivos HID, como teclados, podem aparecer nela; ao conectar, o SandFly confere se o dispositivo é uma linha braille. Um dispositivo USB que o SandFly não conhece, mas que pode ser uma linha braille HID, se conecta quando é ligado enquanto **Usar a linha braille** está ativado e nenhuma linha está conectada; o Android pede permissão para o SandFly usá-lo. Teclados e mouses não são testados.
 
 As linhas EuroBraille são compatíveis, incluindo b.note, b.note 2, b.book e b.book 2, com seus teclados e teclas de navegação.
 
@@ -353,8 +410,10 @@ Em **Braille** > **Linha braille**, o grupo **Idiomas e comandos** tem:
 - **Idioma de leitura preferido** e **Idioma de digitação preferido**: as tabelas para o texto mostrado na linha e para a digitação nela. Enquanto você digita em braille Unicode, a linha mostra o texto do campo no idioma de leitura.
 - **Tabela braille secundária**: uma segunda tabela, escolhida entre **Idiomas**, para caracteres que a tabela do idioma de leitura não define, como caracteres chineses em texto em inglês. As outras letras do mesmo alfabeto em uma palavra com esse caractere, como uma palavra grega com acento, também são mostradas nela. Os campos de edição, a digitação e o teclado braille usam apenas os idiomas de leitura e de digitação. **Nenhuma** por padrão.
 - **Grau de braille preferencial**: **Braille abreviado** ou **Braille integral**.
+- **Mostrar a palavra do cursor em braille integral**: em braille abreviado, mostra em braille integral a palavra do cursor de um campo de edição. Desativado por padrão.
 - **Código braille matemático**: **Nemeth** ou **UEB técnico**, para equações e LaTeX na linha. **Nemeth** por padrão quando o idioma do dispositivo é inglês (Estados Unidos); caso contrário, **UEB técnico**. Veja [](#reading-math). Para percorrer uma equação com as teclas da linha, veja [](#reading-math-explore).
 - **Mostrar LaTeX como matemática**: mostra o LaTeX em itens que não são campos de edição como braille matemático, Nemeth entre os indicadores de abertura e fechamento do Código Nemeth. Vem ativado por padrão; desativado, mostra os caracteres do LaTeX.
+- **Mostrar letras estilizadas como letras simples**: mostra letras e dígitos estilizados com caracteres Unicode, como letras matemáticas em negrito, itálico, cursivas ou de traço duplo (𝐁, 𝑥, ℝ), letras de largura total, letras circuladas e ligaduras como ﬁ, como as letras simples. As tabelas braille não têm células para esses caracteres. Ativado por padrão. Os campos de edição mostram o texto como ele é.
 - **Comandos da linha braille**: as teclas de cada comando. Veja [](#braille-displays-keys).
 - **Elementos em braille**: as abreviações que a linha mostra para elementos na tela, como "btn" para um botão ou "lnk" para um link.
 - **Praticar comandos da linha braille**: com uma linha conectada, pressione uma tecla para ouvir o comando dela.
@@ -362,14 +421,186 @@ Em **Braille** > **Linha braille**, o grupo **Idiomas e comandos** tem:
 O grupo **Geral** tem:
 
 - **Conexão automática**: veja [](#braille-displays-connect).
-- **Ocultar o teclado na tela**: mantém ocultos os outros teclados na tela enquanto uma linha braille está conectada. O teclado braille continua mostrando sua faixa, porque a digitação na linha chega aos campos de edição por meio dele. Desativado por padrão.
+- **Ocultar o teclado na tela**: mantém ocultos os outros teclados na tela enquanto uma linha braille está conectada. No Android 12 e anterior, o teclado em braille continua mostrando sua faixa, porque a digitação na linha chega aos campos de edição por meio dele. Desativado por padrão.
+- **Mostrar a fala na linha braille**: a linha mostra o que o SandFly fala em vez do item em foco, também enquanto a fala está desativada. A fala enfileirada em até 2 segundos é acrescentada ao que aparece; as outras falas substituem o que aparece. Os campos de edição continuam mostrando o texto deles enquanto você digita neles. O comando **Ativar ou desativar a fala na linha braille**, no grupo **Braille** de **Comandos**, ativa e desativa o ajuste. Desativado por padrão.
+- **O braille segue**: com o que o foco do braille, o item que a linha mostra, se move. Veja [](#braille-displays-object-navigation).
+- **Desativar a fala enquanto uma linha braille estiver conectada**: a fala do SandFly é desativada quando uma linha se conecta e ativada de novo quando ela se desconecta, a menos que você tenha ativado a fala nesse meio-tempo. Desativado por padrão.
+- **Bloquear o toque enquanto uma linha braille estiver conectada**: o toque é bloqueado quando uma linha se conecta e desbloqueado quando ela se desconecta, no Android 13 e posterior; veja [](#touch-lock). O comando **Bloquear ou desbloquear o toque** e as duas teclas de volume o desbloqueiam até a linha se conectar de novo. Desativado por padrão.
+- **Formar celas um ponto por vez**: cada pressionamento de teclas de pontos adiciona os pontos dele a uma célula, ou os tira quando pressionadas de novo, e o SandFly diz os pontos, como "Pontos 1 4". Espaço digita a célula. O ponto 7 limpa uma célula em formação; sem pontos, o ponto 7 exclui e o ponto 8 pressiona Enter como de costume. Espaço com pontos executa o comando dele como de costume. Desativado por padrão.
+- **Falar o caractere da tecla de roteamento**: em um campo de edição, uma tecla de roteamento fala o caractere para o qual move o cursor. Desativado por padrão; os campos de senha nunca são falados.
+- **Visão geral de itens**: veja [](#braille-displays-item-overview).
 - **Mostrar os itens seguintes em linhas braille de várias linhas** e **Área gráfica do Dot Pad**: veja [](#braille-displays-multi-line).
 - **Rolagem automática**: avança a linha em uma velocidade definida. Pressione Espaço com os pontos 1, 2, 4, 5 e 6 para ativá-la ou desativá-la, e o ponto 4 ou o ponto 1 para aumentar ou diminuir a duração. **Ajustar automaticamente a duração da exibição** muda a duração conforme o tamanho do texto, e **Duração padrão da exibição** a define.
 - **Linhas de outros apps**: veja [](#braille-displays-other-apps).
 - **Apps que usam a linha braille**: veja [](#braille-display-for-apps).
-- **Configurações avançadas**: **Reverter botões de mover para cima e para baixo**, **Mostrar saída de braile na tela**, **Duração da mensagem** (**Curta**, **Média** ou **Longa**), **O cursor pisca a cada** (de **Nunca** a 2 segundos; o padrão é 0,75 segundo), **Mostrar o cursor em itens não editáveis** (ativado por padrão), **Mostrar mensagens do dispositivo**, que mostra na linha mensagens como notificações e chamadas recebidas, e **Salvar mensagens do dispositivo**, que guarda uma lista delas para abrir com Espaço e os pontos 1, 3, 4, 5, 7 e 8.
+- **Configurações avançadas**: **Reverter botões de mover para cima e para baixo**, **Mostrar saída de braile na tela**, **Duração da mensagem** (**Curta**, **Média**, **Longa** ou **Até ser dispensada**, que mantém uma mensagem na linha até você pressionar uma tecla), **O cursor pisca a cada** (de **Nunca** a 2 segundos; o padrão é 0,75 segundo), **Célula de status** (veja [](#braille-displays-status-cell)), **Quebra de palavras**, ativado por padrão, que termina uma linha antes de uma palavra que não cabe e, quando desativado, preenche a linha, com o resto da palavra na linha seguinte (os campos de edição sempre mantêm as palavras inteiras), **Pontos do cursor** (**Pontos 7 e 8**, **Ponto 8** ou **Todos os pontos**), **Pontos do cursor de revisão**, as mesmas opções para o cursor de revisão quando **O braille segue** está em **Cursor de revisão** (**Todos os pontos** por padrão), **Mostrar o cursor em itens não editáveis** (ativado por padrão), **Mostrar mensagens do dispositivo**, que mostra na linha mensagens como notificações e chamadas recebidas, e **Salvar mensagens do dispositivo**, que guarda uma lista delas para abrir com Espaço e os pontos 1, 3, 4, 5 e 6.
 
 O comando **Acessar configurações da linha braille**, no grupo **Braille** de **Comandos**, abre estes ajustes. Os atalhos de teclado **Trocar entre braille abreviado (grau 2) e integral (grau 1)** e **Mostrar ou ocultar braille na tela para as linhas conectadas** alteram o grau do braille e **Mostrar saída de braile na tela** a partir de um teclado físico. Veja [](#appendix-keyboard-shortcuts).
+
+#### Visão geral de itens {#braille-displays-item-overview}
+
+**Visão geral de itens** mostra o item em foco e os itens depois dele na linha braille, cada um no número de células que você escolher, de **6 células por item** a **20 células por item**, com uma célula em branco entre os itens. Rolar a linha vai para o item anterior ou para o próximo. Uma tecla de roteamento em outro item move o foco para ele; mantida pressionada, toca e segura o item. Os campos de edição e as mensagens aparecem como de costume. As linhas braille de várias linhas mostram os itens seguintes nas fileiras delas no lugar. **Ativar ou desativar a visão geral de itens**, no grupo **Configurações de braille** dos comandos da linha braille, ativa o recurso com o último número de células; ele não tem teclas até você atribuí-las. Desativado por padrão.
+
+#### Célula de status {#braille-displays-status-cell}
+
+**Célula de status**, em **Configurações avançadas**, mostra o estado do SandFly em uma célula: **Extremidade esquerda** ou **Extremidade direita** da linha braille, que então fica com uma célula a menos para o texto. Em uma linha com células de status, o SandFly usa a primeira célula de status no lugar. Em uma linha braille de várias linhas, a célula de status fica na primeira fileira. Os pontos dela:
+
+| Ponto | Significado |
+| --- | --- |
+| 1 | Mais texto antes: rolar a linha para trás mostra mais do item |
+| 4 | Mais texto depois: rolar a linha para a frente mostra mais do item |
+| 2 | O modo de navegação está ativado |
+| 5 | Braille abreviado |
+| 7 | A fala do SandFly está desativada |
+| 8 | Control, Alt ou Shift está ativado para a próxima tecla |
+
+A tecla de roteamento da célula de status fala o que os pontos dela significam.
+
+**Braille dividido**, em **Configurações avançadas**, mostra outro texto em uma parte da linha enquanto o resto mostra a tela: **Fala**, o que o SandFly fala, ou **Legenda Instantânea**, o fim das legendas da Legenda Instantânea à medida que mudam. Ele ocupa a metade direita da linha braille, depois de uma célula com os pontos 4 5 6 8, ou a última fileira de uma linha braille de várias linhas. Uma tecla de roteamento nele mostra a próxima parte do texto e, depois do fim, o início. Desativado por padrão.
+
+#### Foco do braille e navegação por objetos {#braille-displays-object-navigation}
+
+Os comandos de navegação por objetos percorrem os itens como o app os organiza, incluindo os contêineres que o foco do SandFly normalmente pula: **Mover para o objeto anterior** (Espaço com os pontos 1 7), **Mover para o próximo objeto** (Espaço com os pontos 4 7), **Mover para o objeto que contém** (Espaço com os pontos 3 7) e **Mover para o primeiro objeto contido** (Espaço com os pontos 6 7). Um contêiner sem texto aparece como "Grupo" com o número de itens dele.
+
+**O braille segue**, nos ajustes de **Linha braille**, define com o que o foco do braille se move:
+
+- **Foco do SandFly**, o padrão: a linha mostra o foco do SandFly, e os comandos de navegação por objetos movem o foco do SandFly.
+- **Cursor de revisão**: a linha mostra a linha de texto do cursor de revisão, com o cursor no caractere dele; veja [](#keyboards-review-cursor). Item anterior e próximo item, ou linha anterior e próxima linha, o movem por linha de texto, Espaço com os pontos 2 e 5 por palavra, Espaço com os pontos 3 e 6 por caractere, e Espaço com os pontos 1 2 3 e 4 5 6 para o início e o fim. Uma tecla de roteamento o move para aquele caractere, e o ponto 8 clica ali. Rolar a linha além do fim da linha de texto continua na linha seguinte. Quando o foco do SandFly se move, o cursor de revisão recomeça ali. Os campos de edição continuam mostrando o texto deles enquanto você digita neles.
+- **Navegação por objetos**: os comandos de navegação por objetos movem o foco do braille sem mover o foco do SandFly. Quando o foco do SandFly se move, o foco do braille vai para ele.
+- **Nada**: o foco do braille só se move com os comandos da linha braille. Ele começa onde está o foco do SandFly; o toque, os gestos e os comandos de fala movem o foco do SandFly sem mudar a linha. **Item anterior**, **Próximo item**, rolar a linha além de um item e as teclas de roteamento em outros itens movem o foco do braille.
+
+Enquanto o foco do braille está separado do foco do SandFly, o ponto 8 ativa o item que a linha mostra, e **Tocar no item atual e o manter pressionado** toca e segura esse item. **Mover o foco do SandFly para o foco do braille** e **Mover o foco do braille para o foco do SandFly**, no grupo **Navegação por objetos** dos comandos da linha braille, não têm teclas até você atribuí-las.
+
+#### Área de trabalho braille {#braille-workspace}
+
+A área de trabalho braille tem notas, uma calculadora, as mensagens do dispositivo, o histórico de fala, a área de transferência, a hora e a bateria, um timer e um cronômetro, os itens da tela, as legendas da Legenda Instantânea e os apps, só na linha braille. Enquanto ela está aberta, a linha mostra a área de trabalho e as teclas dela funcionam ali; a tela, os gestos de toque e a fala funcionam como de costume. Espaço com os pontos 7 e 8 a abre e fecha, de qualquer lugar.
+
+A área de trabalho abre em um menu: **Notas**, **Calculadora**, **Mensagens do dispositivo**, **Histórico de fala**, **Área de transferência**, **Hora e bateria**, **Timer e cronômetro**, **Itens na tela**, **Legenda Instantânea**, **Apps** e **Fechar a área de trabalho braille**. No menu e nas listas dele:
+
+- Espaço com o ponto 4 e Espaço com o ponto 1 vão para o próximo item e para o anterior. Rolar a linha percorre um item longo, como uma mensagem, e depois vai para o próximo item ou para o anterior; Espaço com os pontos 1 2 3 e Espaço com os pontos 4 5 6 vão para o primeiro e para o último item.
+- Uma letra vai para o próximo item que começa com ela.
+- O ponto 8 ou uma tecla de roteamento escolhe o item. Espaço com os pontos 1 2 ou o ponto 7 volta.
+- Em uma linha braille de várias linhas, a primeira fileira mostra o item atual e cada fileira abaixo dela, o item seguinte. Uma tecla de roteamento em uma fileira escolhe o item dessa fileira.
+
+**Notas** lista **Nova nota** e as notas em braille, as mesmas de **Braille** > **Notas em braille** (veja [](#braille-notes)). Uma nota abre para edição:
+
+- Os pontos digitam como em um campo de edição, no seu idioma de digitação, em braille abreviado ou não. O ponto 7 exclui, e o ponto 8 inicia uma nova linha.
+- Espaço com o ponto 3 ou o ponto 6, o ponto 2 ou o ponto 5, e os pontos 1 3 ou os pontos 4 6 movem o cursor por caractere, palavra ou linha, que é falado. Espaço com os pontos 1 2 3 e Espaço com os pontos 4 5 6 vão para o início e o fim. As teclas de roteamento movem o cursor.
+- Espaço com os pontos 1 2 4 localiza texto: digite-o e pressione o ponto 8. Espaço com os pontos 2 5 e Espaço com os pontos 1 6 o localizam de novo depois e antes do cursor.
+- Espaço com os pontos 1 4 copia a nota, ou o texto selecionado dela, e Espaço com os pontos 1 2 3 6 cola.
+- Espaço com os pontos 1 2 4 5 6 ativa a rolagem automática, que percorre a nota e para no fim dela; qualquer tecla a interrompe.
+- Espaço com os pontos 1 3 5 6 desfaz a última alteração, como a última palavra digitada ou uma exclusão, e Espaço com os pontos 2 3 4 6 a refaz.
+- Uma nota longa aparece uma página por vez, de cerca de 1.000 caracteres, quebrada no fim de uma linha; o SandFly diz "Página 2 de 12" quando outra página aparece. Rolar a linha além do fim ou do início de uma página continua na próxima página ou na anterior, e Espaço com os pontos 1 3 5 e Espaço com os pontos 2 4 6 avançam e voltam uma página.
+- Espaço com os pontos 1 3 4 abre o menu da nota: **Adicionar favorito** (ou **Remover favorito** em uma linha que tem um), **Favoritos**, que os lista por página e linha para ir até eles, **Ir para a página**, que lista as páginas pela primeira linha delas, e **Excluir nota**, que pergunta **Manter a nota** ou **Excluir a nota**. Os favoritos se movem com o texto enquanto você o edita.
+- Em uma linha braille de várias linhas, a nota ocupa todas as fileiras, e rolar a linha avança pelas fileiras mostradas.
+- Uma nota abre onde estava o cursor dela quando você a deixou pela última vez, ou no início quando ela é longa e nova na área de trabalho.
+- Espaço com os pontos 1 2 salva a nota e volta à lista. Uma nota deixada vazia é excluída.
+
+**Calculadora** calcula a linha que você digita quando você pressiona o ponto 8, como `12*4+3`, e mostra e fala o resultado depois de um sinal de igual: `+`, `-`, `*` ou `x`, `/`, `^` para potências, `%`, `!`, parênteses, frações, raízes quadradas, π e e. Quando **Código braille matemático** é **Nemeth**, você digita o cálculo no Código Nemeth, e a linha e o resultado aparecem em Nemeth; os sinais de comparação precisam de um espaço de cada lado. Os cálculos ficam até a área de trabalho fechar.
+
+**Mensagens do dispositivo** lista as mensagens do dispositivo da última hora, das mais recentes para as mais antigas, quando **Salvar mensagens do dispositivo** está ativado. As mensagens que chegam enquanto a área de trabalho está aberta aparecem na linha quando **Mostrar mensagens do dispositivo** está ativado; uma tecla as dispensa.
+
+**Histórico de fala** lista as últimas 100 coisas que o SandFly falou, das mais recentes para as mais antigas, exceto os campos de senha. O que a área de trabalho fala enquanto a lista aparece não é acrescentado.
+
+**Área de transferência** lista o histórico da área de transferência, do mais recente para o mais antigo; escolher uma entrada a copia de novo, para colar em uma nota com Espaço com os pontos 1 2 3 6.
+
+**Hora e bateria** mostra a hora, a data e o nível da bateria.
+
+**Timer e cronômetro** tem **Definir um timer**: digite os minutos, como 5, 1.5 ou 90/60, e pressione o ponto 8. Enquanto o timer corre, a lista mostra o tempo que falta, em contagem regressiva a cada segundo, **Pausar o timer** (ou **Retomar o timer**) e **Cancelar o timer**. Quando ele termina, o SandFly diz "Timer concluído" e mostra isso na linha, também com a área de trabalho fechada. **Iniciar o cronômetro**, **Parar o cronômetro**, **Retomar o cronômetro** e **Zerar o cronômetro** medem um tempo; a lista mostra o tempo do cronômetro, contando a cada segundo. Os dois continuam correndo enquanto a área de trabalho está fechada.
+
+**Itens na tela** lista os itens da tela na ordem de leitura, a partir do item com foco. Escolher um fecha a área de trabalho e move o foco para ele.
+
+**Legenda Instantânea** mostra as legendas da Legenda Instantânea do Android à medida que mudam: o fim das legendas que cabe na linha, em todas as fileiras de uma linha braille de várias linhas. Ative a Legenda Instantânea nas configurações do Android ou com o botão Legenda Instantânea abaixo dos controles de volume. As legendas não são faladas. Espaço com os pontos 1 2 ou o ponto 7 volta.
+
+**Fixar a hora**, em **Hora e bateria**, e **Fixar o timer** e **Fixar o cronômetro**, em **Timer e cronômetro**, mantêm esse tempo na **Extremidade esquerda** ou na **Extremidade direita** da linha braille, com uma célula em branco entre ele e o texto, também enquanto a área de trabalho está fechada, até você escolher **Desafixar** ou o SandFly parar. Só um tempo fica fixado por vez, e ele se atualiza à medida que muda; o timer só aparece enquanto está definido. Uma tecla de roteamento sobre o tempo fixado pausa ou retoma o timer ou o cronômetro, ou diz a hora e a data. Em uma linha braille de várias linhas, ele fica na primeira fileira, como a célula de status.
+
+**Apps** lista os apps. Escolher um fecha a área de trabalho e abre o app na tela.
+
+A área de trabalho fala cada item que mostra. Fechá-la, ou desconectar a linha, salva a nota que está sendo editada.
+
+#### Comandos da linha braille {#braille-displays-commands}
+
+Os comandos são executados com Espaço e pontos, que podem incluir os pontos 7 e 8. Os comandos são os mesmos em todas as linhas com teclado braille. Pontos sem Espaço digitam nos campos de edição. Fora dos campos de edição:
+
+- O ponto 7 exclui, e o ponto 8 pressiona Enter ou ativa o item.
+- No modo de navegação, uma letra vai para o próximo elemento do tipo dela, como os pontos 1 2 5 para o próximo título. Com o ponto 7, vai para o anterior.
+
+Os comandos padrão são:
+
+| Teclas | Comando |
+| --- | --- |
+| Espaço com o ponto 1 | **Item anterior** |
+| Espaço com o ponto 2 | **Palavra anterior** |
+| Espaço com o ponto 3 | **Caractere anterior** |
+| Espaço com o ponto 4 | **Próximo item** |
+| Espaço com o ponto 5 | **Próxima palavra** |
+| Espaço com o ponto 6 | **Próximo caractere** |
+| Espaço com os pontos 1 2 | **Voltar** |
+| Espaço com os pontos 1 3 | **Linha anterior** |
+| Espaço com os pontos 1 4 | **Copiar texto** |
+| Espaço com os pontos 1 5 | **Parar de ler** |
+| Espaço com os pontos 2 3 | **Controle de leitura anterior** |
+| Espaço com os pontos 2 4 | **Mudar para o próximo idioma de digitação** |
+| Espaço com os pontos 2 6 | **Mover o foco da navegação para frente ou ajustar o controle de leitura para cima** |
+| Espaço com os pontos 3 4 | **Abrir a Pesquisa direta** |
+| Espaço com os pontos 3 5 | **Mover o foco da navegação para trás ou ajustar o controle de leitura para baixo** |
+| Espaço com os pontos 4 5 | **Pressionar Tab** |
+| Espaço com os pontos 4 6 | **Próxima linha** |
+| Espaço com os pontos 5 6 | **Próximo controle de leitura** |
+| Espaço com os pontos 1 2 3 | **Parte de cima da página ou início do texto** |
+| Espaço com os pontos 1 2 5 | **Ir para a página inicial** |
+| Espaço com os pontos 1 2 6 | **Linha anterior da tabela** |
+| Espaço com os pontos 1 3 4 | **Abrir o menu do SandFly** |
+| Espaço com os pontos 1 3 5 | **Rolar para frente** |
+| Espaço com os pontos 1 3 6 | **Cortar texto** |
+| Espaço com os pontos 1 4 5 | **Excluir uma palavra** |
+| Espaço com os pontos 1 4 6 | **Usar o próximo teclado** |
+| Espaço com os pontos 1 5 6 | **Tocar ou pausar mídia** |
+| Espaço com os pontos 2 3 4 | **Ativar ou desativar a fala do SandFly** |
+| Espaço com os pontos 2 3 5 | **Selecionar o caractere anterior** |
+| Espaço com os pontos 2 3 6 | **Coluna anterior** |
+| Espaço com os pontos 2 4 5 | **Pressionar Shift+Tab** |
+| Espaço com os pontos 2 4 6 | **Rolar para trás** |
+| Espaço com os pontos 2 5 6 | **Selecionar o próximo caractere** |
+| Espaço com os pontos 3 4 5 | **Próxima linha da tabela** |
+| Espaço com os pontos 3 4 6 | **Próxima coluna** |
+| Espaço com os pontos 3 5 6 | **Tocar no item atual e o manter pressionado** |
+| Espaço com os pontos 4 5 6 | **Parte de baixo da página ou final do texto** |
+| Espaço com os pontos 1 2 3 4 | **Abrir todos os apps** |
+| Espaço com os pontos 1 2 3 5 | **Abrir apps recentes** |
+| Espaço com os pontos 1 2 3 6 | **Colar texto** |
+| Espaço com os pontos 1 2 4 5 | **Alternar entre braille contraído e não contraído** |
+| Espaço com os pontos 1 2 4 6 | **Abrir as configurações da linha braille** |
+| Espaço com os pontos 1 2 5 6 | **Janela anterior** |
+| Espaço com os pontos 1 3 4 5 | **Abrir as notificações** |
+| Espaço com os pontos 1 3 4 6 | **Entrar ou sair do modo de navegação** |
+| Espaço com os pontos 1 3 5 6 | **Mudar para o próximo idioma de leitura** |
+| Espaço com os pontos 1 4 5 6 | **Abrir os comandos da linha braille** |
+| Espaço com os pontos 2 3 4 5 | **Próxima janela** |
+| Espaço com os pontos 2 3 4 6 | **Abrir as configurações do SandFly** |
+| Espaço com os pontos 2 3 5 6 | **Selecionar todo o texto** |
+| Espaço com os pontos 2 4 5 6 | **Selecionar do cursor até o final da caixa de texto** |
+| Espaço com os pontos 3 4 5 6 | **Selecionar do cursor até o início da caixa de texto** |
+| Espaço com os pontos 1 2 3 4 5 | **Abrir as Configurações Rápidas** |
+| Espaço com os pontos 1 2 3 4 6 | **Editar marcador personalizado** |
+| Espaço com os pontos 1 2 3 5 6 | **Selecionar a palavra anterior** |
+| Espaço com os pontos 1 2 4 5 6 | **Ativar ou desativar a rolagem automática** |
+| Espaço com os pontos 1 3 4 5 6 | **Mostrar mensagens recentes do dispositivo** |
+| Espaço com os pontos 2 3 4 5 6 | **Selecionar a próxima palavra** |
+| Espaço com os pontos 1 2 3 4 5 6 | **Desativar a linha braille** |
+| Espaço com os pontos 7 8 | **Abrir ou fechar a área de trabalho braille** |
+| Espaço com os pontos 1 7 | **Mover para o objeto anterior** |
+| Espaço com os pontos 4 7 | **Mover para o próximo objeto** |
+| Espaço com os pontos 3 7 | **Mover para o objeto que contém** |
+| Espaço com os pontos 6 7 | **Mover para o primeiro objeto contido** |
+
+Espaço com os pontos 4 5 pressiona Tab, e Espaço com os pontos 2 4 5 pressiona Shift+Tab. Veja [](#commands-keyboard-keys) para as outras teclas, e para Control, Alt e Shift. Espaço com os pontos 1 6, 2 5, 3 6 e 1 2 4 não executam nada até você atribuir um comando a eles.
+
+Em braille abreviado, uma palavra é traduzida quando você digita Espaço. **Traduzir agora o braille digitado**, no grupo **Edição de texto**, traduz o que você digitou até então sem digitar Espaço. Ele não tem teclas até você atribuí-las.
+
+**Bloquear ou desbloquear as teclas da linha braille**, no grupo **Controles básicos**, bloqueia as teclas da linha, para que não executem nada até você executar o comando de novo, por exemplo enquanto carrega a linha. As teclas são desbloqueadas quando a linha se conecta de novo. O comando não tem teclas até você atribuí-las.
+
+Para alterar as teclas de qualquer comando, veja [](#braille-displays-keys).
 
 #### Escolher as teclas de um comando {#braille-displays-keys}
 
@@ -378,13 +609,24 @@ O comando **Acessar configurações da linha braille**, no grupo **Braille** de 
 3. Escolha um grupo e depois um comando.
 4. Escolha **Mudar teclas** e pressione as novas teclas na linha: uma das teclas dela, Espaço com pontos ou, nas linhas EuroBraille, Backspace com pontos.
 
-Se as teclas já executam outro comando, uma caixa de diálogo oferece movê-las para o novo comando; o outro comando fica então sem teclas. **Redefinir** devolve a um comando suas teclas padrão, e **Redefinir todas as teclas** faz isso para todos os comandos.
+Se as teclas já executam outro comando, uma caixa de diálogo oferece movê-las para o novo comando; o outro comando fica então sem teclas. Cada acorde com Espaço, e cada tecla ou conjunto de teclas da linha, como uma barra basculante ou uma direção de joystick, é uma tecla própria, então dar outro comando a ela deixa as outras teclas do comando dela como estão. **Redefinir** devolve a um comando suas teclas padrão, e **Redefinir todas as teclas** faz isso para todos os comandos.
 
 **Comandos do SandFly** lista, por grupo, os comandos que os gestos executam, como **Abrir o menu do SandFly**, **Notificações** ou **Ler desde o início**, para que você possa atribuir teclas da linha a cada um. **Macros** e **Scripts** listam primeiro os grupos deles, como cada pasta de macros e cada app. Os comandos sem teclas na linha conectada aparecem com "Nenhuma tecla".
 
 As teclas de rolagem e de roteamento não podem ser alteradas, exceto o joystick direito para a esquerda e para a direita nas linhas EuroBraille e o direcional de navegação para a esquerda e para a direita no Orbit Reader e no Orbit Writer. As teclas sem Espaço continuam digitando seus pontos nos campos de edição. Enter e o ponto 8 sozinhos iniciam uma nova linha em campos com várias linhas, como os de mensagens; em outros campos, como os de pesquisa, eles pressionam Enter.
 
-Nas linhas EuroBraille, Espaço com o ponto 2, 3, 5 ou 6 e Backspace com pontos não executam nada até você atribuir um comando a eles. As teclas de roteamento do cursor movem o cursor e ativam itens. Pressionar o joystick direito ativa, e para a esquerda e para a direita nele rolam a linha. No joystick esquerdo, para a esquerda e para a direita movem por caractere, e para cima e para baixo, por palavra.
+Nas linhas EuroBraille, Backspace com pontos não executa nada até você atribuir um comando a ele. As teclas de roteamento do cursor movem o cursor e ativam itens. Pressionar o joystick direito ativa, e para a esquerda e para a direita nele rolam a linha. No joystick esquerdo, para a esquerda e para a direita movem por caractere, e para cima e para baixo, por palavra.
+
+Nas linhas Papenmeier BRAILLEX com chaves, como os modelos EL e Elba, conectadas por USB, as chaves esquerda e direita definem o que a barra faz enquanto uma chave está empurrada para trás ou para a frente. Com as duas chaves no centro, ou as duas afastadas dele, a barra mantém os comandos usuais.
+
+| Chave | Barra para cima e para baixo 1 | Barra para cima e para baixo 2 | Barra para a esquerda e para a direita 1 | Barra para a esquerda e para a direita 2 |
+| --- | --- | --- | --- | --- |
+| Chave esquerda para trás | **Mover o foco da navegação para trás ou ajustar o controle de leitura para baixo** e para frente | **Controle de leitura anterior** e **Próximo controle de leitura** | Título anterior e próximo | Controle anterior e próximo |
+| Chave esquerda para a frente | **Abrir a Pesquisa direta** e **Mostrar mensagens recentes do dispositivo** | **Abrir os comandos da linha braille** e **Abrir as configurações da linha braille** | **Caractere anterior** e **Próximo caractere** | **Palavra anterior** e **Próxima palavra** |
+| Chave direita para trás | **Linha anterior** e **Próxima linha** | **Rolar para trás** e **Rolar para frente** | **Janela anterior** e **Próxima janela** | **Parte de cima da página ou início do texto** e **Parte de baixo da página ou final do texto** |
+| Chave direita para a frente | **Pressionar seta para cima** e **Pressionar seta para baixo** | **Pressionar Page Up** e **Pressionar Page Down** | **Pressionar seta para a esquerda** e **Pressionar seta para a direita** | **Pressionar Home** e **Pressionar End** |
+
+Cada posição da barra com uma chave é uma tecla própria em **Comandos da linha braille**, como "BarUp1+LeftSwitchRear".
 
 No Orbit Reader e no Orbit Writer, o centro do direcional de navegação ativa, esquerda e direita rolam a linha, e para cima e para baixo movem por linha de texto. Cada uma das cinco teclas pode ser atribuída separadamente das outras teclas do seu comando.
 
@@ -395,6 +637,8 @@ Um app pode fornecer ao SandFly uma linha braille à qual o SandFly não consegu
 O SandFly só usa uma linha de um app depois que você permite. Quando o SandFly encontra um app desse tipo, ele mostra a caixa de diálogo "Permitir que" (app) "seja uma linha braille para o SandFly?", com um aviso de que o app poderá ler tudo o que for mostrado em braille e controlar o dispositivo. Escolha **Permitir** ou **Não permitir**. **Braille** > **Linha braille** > **Linhas de outros apps** lista esses apps, para permitir ou deixar de permitir cada um. Enquanto o SandFly usa uma linha, uma notificação mostra qual é o app.
 
 Uma linha conectada por Bluetooth ou USB tem prioridade. O SandFly só usa uma linha de um app enquanto nenhuma outra linha estiver conectada.
+
+**Espelhar a linha em uso**, no topo de **Linhas de outros apps**, mostra as células da linha em uso em todas as outras linhas de apps ao mesmo tempo, e as teclas delas também funcionam. Cada uma mostra quantas células tiver; a rolagem acompanha a linha em uso. Desativado por padrão. O SandFly conecta uma linha por Bluetooth ou USB por vez.
 
 Para desenvolvedores, a API está descrita em [](#api-braille-display).
 
@@ -407,6 +651,16 @@ O SandFly só empresta a linha a um app depois que você permite. Na primeira ve
 O SandFly pega a linha de volta quando o app a devolve ou é encerrado, e enquanto o dispositivo está bloqueado.
 
 Para desenvolvedores, a API está descrita em [Como usar a linha braille a partir de outro app](https://github.com/aaron-gh/SandFly/blob/master/docs/braille-display-access-api.md).
+
+### Notas em braille {#braille-notes}
+
+As notas em braille são notas de texto guardadas no SandFly, para escrever e ler com uma linha braille ou com o teclado em braille. Vá para **Braille** > **Notas em braille** nos ajustes do SandFly ou execute **Abrir as notas em braille**: um comando do SandFly no grupo **Braille** de **Comandos** e um comando da linha braille no grupo **Controles básicos**. Os dois não têm gesto nem teclas até você atribuí-los.
+
+- **Nova nota** abre uma nota vazia.
+- **Abrir um arquivo** cria uma nota a partir de um arquivo de texto ou de um arquivo BRF de até 2 MB. Um arquivo BRF aparece na linha braille como as células dele, sem tradução. As linhas dele são unidas onde foram quebradas só para caber no comprimento de linha dele, para que o texto se ajuste às células da sua linha; parágrafos, linhas em branco e linhas recuadas ficam como estão, e as quebras de página são descartadas.
+- Cada nota aparece pela primeira linha dela, com a hora em que mudou pela última vez.
+
+Uma nota é um campo de edição, salvo quando você sai dele. Uma nota deixada vazia é excluída. O menu **Mais opções** tem **Compartilhar**, que envia o texto para outro app, **Compartilhar como BRF**, que o envia como um arquivo BRF no idioma de leitura e no grau de braille da linha braille, e **Excluir**. **Compartilhar como BRF** pede **Células por linha** e **Linhas por página** (0 para sem quebras de página), 40 e 25 na primeira vez e depois os números que você escolheu por último; as linhas são quebradas entre palavras.
 
 ### Dicionário braille e dicionário de símbolos {#braille-dictionaries}
 

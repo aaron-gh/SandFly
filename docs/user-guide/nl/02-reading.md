@@ -77,8 +77,9 @@ Een leesinstelling bepaalt wat een swipe omhoog of omlaag doet. De meeste leesin
 - Om de vorige leesinstelling te selecteren, swipe omhoog en dan omlaag, swipe met drie vingers naar links of omhoog, of draai tegen de klok in.
 - Om de eerste leesinstelling van de gebruikte lijst te selecteren, wijs je een gebaar of sneltoets toe aan **Eerste leesinstelling**. Deze heeft er standaard geen.
 - Om op de geselecteerde leesinstelling te bewegen, swipe omlaag om vooruit te gaan en omhoog om terug te gaan. Dit zijn de opdrachten **Leesinstellingen lager of vooruit verplaatsen** en **Leesinstellingen hoger of achteruit verplaatsen**.
-- Bij leesinstellingen die een waarde wijzigen, zoals **Schuifregelaar aanpassen**, **Waarde aanpassen** en **Spreeksnelheid**, bepaalt de richting van de swipe de wijziging, welke van de twee opdrachten de swipe ook uitvoert: een swipe omhoog of naar rechts verhoogt de waarde, een swipe omlaag of naar links verlaagt deze. Dit geldt voor rechte swipes met één tot vier vingers. Bij een taal die van rechts naar links wordt geschreven, verhoogt een swipe naar links de waarde en verlaagt een swipe naar rechts deze. Bij andere gebaren, sneltoetsen en opdrachten van een brailleleesregel verhoogt **Leesinstellingen hoger of achteruit verplaatsen** de waarde en verlaagt **Leesinstellingen lager of vooruit verplaatsen** deze.
-- De leesinstelling **Scrollen** volgt ook de richting van een rechte swipe: een swipe omhoog of naar rechts scrolt vooruit, een swipe omlaag of naar links scrolt terug. Bij een taal die van rechts naar links wordt geschreven, scrolt een swipe naar links vooruit en een swipe naar rechts terug. Bij andere gebaren, sneltoetsen en opdrachten van een brailleleesregel scrolt **Leesinstellingen hoger of achteruit verplaatsen** vooruit en **Leesinstellingen lager of vooruit verplaatsen** terug.
+- Met het gebarenprofiel **Leesinstellingen** selecteren swipes omlaag en omhoog de volgende en vorige leesinstelling, en bewegen swipes naar rechts en links op de leesinstelling. Zie [](#gestures-profiles).
+- Bij leesinstellingen die een waarde wijzigen, zoals **Schuifregelaar aanpassen**, **Waarde aanpassen** en **Spreeksnelheid**, bepaalt de richting van de swipe de wijziging, welke van de twee opdrachten de swipe ook uitvoert: een swipe omhoog of naar rechts verhoogt de waarde, een swipe omlaag of naar links verlaagt deze. Dit geldt voor rechte swipes met één tot vier vingers. Bij een taal die van rechts naar links wordt geschreven, verhoogt een swipe naar links de waarde en verlaagt een swipe naar rechts deze, tenzij **Gebaren** > **Gebaren spiegelen in talen van rechts naar links** uit staat. Bij andere gebaren, sneltoetsen en opdrachten van een brailleleesregel verhoogt **Leesinstellingen hoger of achteruit verplaatsen** de waarde en verlaagt **Leesinstellingen lager of vooruit verplaatsen** deze.
+- De leesinstelling **Scrollen** volgt ook de richting van een rechte swipe: een swipe omhoog of naar rechts scrolt vooruit, een swipe omlaag of naar links scrolt terug. Bij een taal die van rechts naar links wordt geschreven, scrolt een swipe naar links vooruit en een swipe naar rechts terug, tenzij **Gebaren spiegelen in talen van rechts naar links** uit staat. Bij andere gebaren, sneltoetsen en opdrachten van een brailleleesregel scrolt **Leesinstellingen hoger of achteruit verplaatsen** vooruit en **Leesinstellingen lager of vooruit verplaatsen** terug.
 
 SandFly spreekt de naam van elke leesinstelling uit terwijl je deze selecteert. Naar rechts en links swipen beweegt per item, welke leesinstelling ook is geselecteerd, behalve met **Rijen en kolommen** in een tabel.
 
@@ -374,7 +375,7 @@ Alleen deze toetsen zonder Ctrl, Alt of de SandFly-toets worden opgevangen; snel
 - Volgende regel en vorige regel: in het huidige deel, of terug eruit.
 - Begin en einde: het eerste of laatste deel op hetzelfde niveau.
 - Activeren (standaard punt 8): wat dubbeltikken doet.
-- Lang drukken (standaard spatie met punt 8): waar het deel staat.
+- Lang drukken (standaard spatie met punten 3 5 6): waar het deel staat.
 - Een cursorroutingtoets: gaat naar het deel van de formule eronder.
 - Terug: beëindigt de verkenner.
 
@@ -420,6 +421,22 @@ Het venster toont de tekst op het scherm. Als het scherm een lijst of pagina hee
 **Adressen en nummers** vermeldt elk webadres, e-mailadres, telefoonnummer en code op het scherm zoals geschreven, zodat je een telefoonnummer kunt kopiëren in plaats van het te bellen. Dit verschijnt alleen wanneer het scherm die heeft, en vermeldt elke soort, wat **Op te nemen adressen en nummers** ook is ingesteld. Ze vinden kan het venster tot een seconde langer laten openen.
 
 Het venster bevat maximaal 1000 stukken; wanneer de tekst langer is, leest het "Lijst afgekapt bij" en het aantal stukken. Voor andere manieren om tekst te kopiëren, zie [](#typing).
+
+### App-widgets voorlezen {#reading-app-widgets}
+
+**App-widgets**, in de instellingen van SandFly, voegt widgets van andere apps toe, zoals een weersverwachting, de volgende vertrektijden bij een halte of de voortgang van een download, zodat SandFly hun tekst voorleest zonder naar het startscherm te gaan. De widgets worden niet op het scherm getoond.
+
+- **Widget toevoegen** toont de apps met widgets, en daarna de widgets van de app die je kiest. De eerste keer vraagt Android of SandFly widgets mag maken en hun gegevens mag openen. Een widget met instellingen, zoals de stad van een weerwidget, opent deze voordat de widget wordt toegevoegd.
+- Elke widget heet naar zijn app en de widget, zoals "Weer: Verwachting". Hij heeft de acties **Tekst tonen**, die zijn tekst in een dialoogvenster toont, **Widgetinstellingen**, voor widgets waarvan de instellingen na het toevoegen kunnen worden gewijzigd, **Naam wijzigen** en **Verwijderen**. Een widget kiezen toont dezelfde acties.
+- "Widget niet beschikbaar" onder een widget betekent dat zijn app de widget nu niet toont. Een widget waarvan de app is verwijderd, verdwijnt uit de lijst.
+
+Elke widget heeft een opdracht **Widget voorlezen**, zoals **Widget voorlezen: Weer: Verwachting**, in de categorie **App-widgets**, zonder gebaar of sneltoets totdat je er een toewijst. Deze leest de tekst die de widget toont, in de volgorde van de weergaven van de widget, zoals "Halte A, 12:05, Lijn 4", en de beschrijving van pictogrammen zonder tekst. Een lijst in een widget wordt voorgelezen tot en met de eerste 30 items. Een widget met een lijst die zijn app laadt, kan tot 2,5 seconden duren. Wanneer de widget geen tekst toont, zegt SandFly "Geen tekst in widget"; wanneer deze niet kan worden gelezen, "Widget niet beschikbaar".
+
+Om widgets aan **Status uitspreken** toe te voegen, zet je **App-widgets** aan in **Uitgebreidheidsniveau** > **Status voorlezen**. Zie [](#verbosity-status-readout).
+
+Scripts lezen widgets met `sf.widgets`. Zie [](#api-scripting).
+
+Een widget toont wat zijn app als laatste heeft gestuurd; een app die zijn widget maar af en toe bijwerkt, toont daar ook oudere informatie. **App-widgets** wordt niet getoond op horloges en tv's.
 
 ### Navigatie-instellingen {#reading-navigation-settings}
 

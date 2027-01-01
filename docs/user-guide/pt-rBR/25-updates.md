@@ -40,7 +40,7 @@ Desative **Verificar atualizações automaticamente** para verificar somente com
 
 **Atualizações e instalação** > **Instalar atualizações automaticamente** baixa e instala novas compilações sem a notificação **Atualização do SandFly disponível**. Vem desativado por padrão. Enquanto o SandFly está ativado, ele verifica se há uma nova compilação no máximo uma vez por hora, quando o dispositivo está carregando e ocioso, com a tela desligada e em uma rede sem limite de uso, como o Wi-Fi, e a instala enquanto a tela continua desligada. **Versões de desenvolvimento** vale como nas outras verificações.
 
-Uma compilação é instalada desse modo somente quando o Android a instala sem a solicitação de instalação: no Android 12 e posteriores, depois que o SandFly instalou uma das próprias atualizações, ou com **Aparecer como instalado pelo Google Play** ativado e o Shizuku em execução. Caso contrário, o SandFly mostra a notificação **Atualização do SandFly disponível**, como depois de uma verificação automática.
+Uma compilação é instalada desse modo somente quando o Android a instala sem a solicitação de instalação: no Android 12 e posteriores, depois que o SandFly instalou uma das próprias atualizações, ou com o Shizuku em execução. Caso contrário, o SandFly mostra a notificação **Atualização do SandFly disponível**, como depois de uma verificação automática.
 
 ### Instalar uma atualização {#updates-install}
 
@@ -48,6 +48,8 @@ Uma compilação é instalada desse modo somente quando o Android a instala sem 
 2. Na primeira vez, o Android abre a configuração que permite ao SandFly instalar apps, e o SandFly mostra "Permita que o SandFly instale apps e tente atualizar novamente". Ative a configuração, volte e repita o passo 1.
 3. O SandFly mostra "Baixando atualização" e o progresso do download em uma notificação: a porcentagem e, depois de alguns segundos, o tempo restante, como "40%, 1 minuto e 20 segundos restantes".
 4. Quando o download termina, a solicitação de instalação do Android abre. Escolha **Atualizar** ou **Instalar**. No Android 12 e posteriores, depois que o SandFly instalou uma das próprias atualizações, as atualizações seguintes são instaladas sem a solicitação.
+
+Com o Shizuku em execução e permitindo o SandFly, o SandFly instala a atualização pelo Shizuku, sem as etapas 2 e 4. Isso também funciona onde o Android se recusa a instalar ou atualizar apps de desenvolvedores não verificados. Se a instalação pelo Shizuku falhar, o SandFly instala como acima.
 
 O SandFly reinicia com a nova compilação, com as mesmas configurações. Se a solicitação de instalação não abrir, como quando a tela desligou durante o download, toque na notificação **Atualização do SandFly baixada**. A notificação some depois de 10 minutos.
 
@@ -81,7 +83,7 @@ Para registrar o instalador como uma instalação normal de novo, execute `adb i
 
 ### Shizuku {#updates-shizuku}
 
-O [Shizuku](https://shizuku.rikka.app) é um app que executa comandos para outros apps com as permissões do adb. Com o Shizuku em execução e permitindo o SandFly, o SandFly concede a si mesmo permissões que o Android dá somente pelo adb e executa comandos que só o adb pode executar. O SandFly precisa do Shizuku na versão 11 ou posterior.
+O [Shizuku](https://shizuku.rikka.app) é um app que executa comandos para outros apps com as permissões do adb. Com o Shizuku em execução e permitindo o SandFly, o SandFly concede a si mesmo permissões que o Android dá somente pelo adb e executa comandos que só o adb pode executar. O SandFly precisa do Shizuku na versão 11 ou posterior. O Shizuku 13.6.0 não consegue iniciar o serviço do SandFly em alguns celulares MediaTek e Transsion, e o SandFly então diz "O Shizuku não conseguiu iniciar o serviço do SandFly"; o Shizuku 13.5.4 funciona neles.
 
 #### Configurar o Shizuku {#updates-shizuku-setup}
 
@@ -105,11 +107,12 @@ Sem o Shizuku ou root, estes recursos ficam indisponíveis ou funcionam de modo 
 - Os interruptores do painel de configurações rápidas do SandFly, como Wi-Fi, Bluetooth, dados móveis e modo avião, e os controles dele de brilho, giro automático, luz noturna, escurecimento extra, cor e tamanho da tela. Sem o Shizuku ou root, alguns interruptores abrem as configurações do sistema. Veja [](#display).
 - O histórico da área de transferência só adiciona textos copiados em outros apps pelo Shizuku ou root, com **Adicionar cópias de outros apps** em **Configurações** do histórico. Veja [](#typing).
 - O Gboard toca o próprio feedback das teclas, como **Vibrar ao pressionar teclas**, enquanto você explora as teclas dele somente pelo Shizuku ou root. Veja [](#typing).
-- Comandos que executam o atalho de acessibilidade de outro serviço de acessibilidade. Veja [](#commands).
+- Comandos que executam o atalho de acessibilidade de outro serviço de acessibilidade. Um serviço de acessibilidade que não usa o botão de acessibilidade, como o TalkBack, é ativado e desativado sem o Shizuku quando o SandFly tem a permissão para alterar configurações seguras. Veja [](#commands).
 - Os comandos **Blocos de apps** e **Blocos do sistema**, e **Adicionar bloco do sistema** nas configurações do painel de configurações rápidas. Sem o Shizuku ou root, um bloco só funciona se estiver nas configurações rápidas do sistema, e **Adicionar bloco do sistema** procura os blocos nas configurações rápidas do sistema. Veja [](#commands-categories) e [](#display-quick-settings).
 - Os atalhos de apps que um app adiciona enquanto está em execução, e os atalhos que só o app da tela inicial pode abrir, são listados somente pelo Shizuku ou root. Veja [](#gestures-app-shortcuts).
 - Scripts e macros que pressionam teclas ou digitam texto onde não há campo de texto, e etapas de macros que alteram os controles de configurações rápidas listados acima. Veja [](#scripts) e [](#macros).
 - **Notificações** > **Mostrar conteúdo sensível das notificações**. Exige o Android 15 ou posterior. Veja [](#notifications-sensitive).
+- **Digitação** > **Falar teclas de senha sem fones de ouvido** precisa da permissão para alterar configurações seguras. Veja [](#typing-password-keys).
 - Os comandos **Reiniciar o telefone** e **Desligar o telefone**. Sem o Shizuku ou root, eles abrem o menu de energia. Veja [](#commands-categories).
 - O modo toque do controle remoto do SandFly Pro envia toques à tela do telefone controlado, com todo o áudio dele e o microfone, somente com o Shizuku ou root nesse telefone. Veja [](#pro-remote).
 - O agente do SandFly Pro digita em apps sem campo de texto e pressiona teclas diferentes de Voltar, Início e Enter somente pelo Shizuku. Veja [](#pro-agent-limits).
@@ -142,7 +145,7 @@ Os comandos são:
   adb shell appops set io.github.aaron_gh.sandfly RECEIVE_SENSITIVE_NOTIFICATIONS allow
   ```
 
-- Para mover atalhos de acessibilidade do Backtalk de Aaron. Veja [](#getting-started-backtalk).
+- Para **Falar teclas de senha sem fones de ouvido**, para mover atalhos de acessibilidade do Backtalk de Aaron, veja [](#getting-started-backtalk), e para ativar e desativar serviços de acessibilidade sem o Shizuku:
 
   ```
   adb shell pm grant io.github.aaron_gh.sandfly android.permission.WRITE_SECURE_SETTINGS

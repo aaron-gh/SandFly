@@ -130,6 +130,7 @@ Các lệnh sau có trong danh mục **Mô tả hình ảnh và màn hình** c�
 - **Đọc văn bản trong hình ảnh** và **Đọc văn bản trên màn hình**: đọc văn bản trong mục có tiêu điểm hoặc trên toàn bộ màn hình. Xem [](#descriptions-read-text).
 - **Đọc phụ đề** và **Đọc phụ đề trong mục có tiêu điểm**: bật hoặc tắt tính năng đọc phụ đề. Xem [](#descriptions-subtitles).
 - **Chia sẻ hình ảnh của mục được đặt tiêu điểm** và **Chia sẻ ảnh chụp màn hình**: chụp ảnh mục đang được lấy tiêu điểm hoặc toàn bộ màn hình, rồi mở bảng chia sẻ của Android với ảnh đó để gửi sang ứng dụng khác. Cần Android 11 trở lên. Cửa sổ bảo mật có màu đen trong ảnh chụp.
+- **Lưu ảnh chụp màn hình của mục đang có tiêu điểm**: lưu ảnh chụp màn hình của mục được đặt tiêu điểm dưới dạng hình ảnh PNG trong Pictures/Screenshots, nơi thư viện ảnh hiển thị ảnh đó cùng các ảnh chụp màn hình khác. SandFly đọc "Đã lưu ảnh chụp màn hình" hoặc "Không chụp được ảnh màn hình". Cần Android 11 trở lên. Trên Android 14 trở lên, SandFly đọc "Ứng dụng này chặn chụp ảnh màn hình" thay vì lưu hình ảnh của cửa sổ bảo mật; trước Android 14, cửa sổ bảo mật có màu đen trong hình ảnh.
 - **Báo cáo câu trả lời của AI**: mở một báo cáo sự cố với văn bản gần nhất mà mô hình AI đưa ra, chẳng hạn như một nội dung mô tả hoặc một câu trả lời. Xem [](#help).
 
 Với SandFly Pro, danh mục này còn có các lệnh SandFly Pro: các lệnh nhận dạng màn hình, **Khám phá màn hình**, **Khám phá hình ảnh**, **Nhập tác vụ cho tác nhân AI**, **Tạo tập lệnh bằng SandFly Pro** và các lệnh điều khiển từ xa. **Bắt đầu hoặc dừng tác vụ của tác nhân AI** nằm trong danh mục **SandFly**. Xem [](#pro).
@@ -190,14 +191,14 @@ Màn hình này có các mục sau:
 
 1. Chuyển đến **Dịch vụ AI** rồi mở phần cài đặt của một dịch vụ, chẳng hạn như **Cài đặt Claude**.
 2. Với **Dịch vụ khác**, chọn **Địa chỉ** rồi nhập địa chỉ của một dịch vụ có API trò chuyện tương thích với OpenAI và hỗ trợ dữ liệu đầu vào là hình ảnh. Địa chỉ phải bắt đầu bằng `https://`.
-3. Chọn mục khoá API, chẳng hạn như **Khoá API Claude**. Chọn **Lấy khoá** để mở trang web của dịch vụ và tạo khoá, nếu dịch vụ cung cấp. Dán khoá rồi chọn **Lưu**.
+3. Chọn mục khoá API, chẳng hạn như **Khoá API Claude**. Chọn **Lấy khoá** để mở trang web của dịch vụ và tạo khoá, nếu dịch vụ cung cấp. Mỗi mục khoá API nhận nhiều khoá, mỗi khoá một ô. **Dán khoá** thêm các khoá trong khay nhớ tạm, mỗi dòng một khoá, mỗi khoá vào một ô riêng. Khi một khoá đạt giới hạn sử dụng, SandFly dùng khoá tiếp theo; khoá đã đạt giới hạn hằng ngày được dùng lại sau nửa đêm theo giờ Thái Bình Dương. Giới hạn áp dụng cho từng dự án của một dịch vụ, nên các khoá từ cùng một dự án dùng chung một giới hạn. Điều khoản của một số dịch vụ không cho phép dùng thêm khoá hoặc tài khoản để vượt qua giới hạn. Chọn **Lưu**.
 4. Chọn mục mô hình, chẳng hạn như **Mô hình Claude**. SandFly lấy danh sách mô hình cho khoá của bạn. Chọn một mô hình, hoặc chọn **Nhập tên mô hình** rồi nhập tên. Khi không lấy được danh sách, SandFly hiện lý do và mở một trường để nhập tên mô hình.
 
 Trường **Tìm mô hình** phía trên danh sách, ở đây và trong **Cài đặt Gemini**, chỉ hiển thị các mô hình có tên hoặc mã chứa mọi từ bạn nhập, và SandFly đọc số mô hình tìm thấy. **Tự động**, **Không có** và **Nhập tên mô hình** chỉ có trong danh sách khi trường này trống.
 
 Danh sách chỉ gồm các mô hình trả lời yêu cầu trò chuyện và, nếu dịch vụ cho biết mô hình nào nhận hình ảnh, chỉ gồm các mô hình nhận hình ảnh. Các mô hình dùng cho lời nói, chép lời, tạo hình ảnh, embedding và kiểm duyệt không có trong danh sách. Mô hình đang dùng luôn có trong danh sách. Để dùng một mô hình không có trong danh sách, chọn **Nhập tên mô hình**.
 
-Một dịch vụ được thiết lập khi có địa chỉ, khoá API và mô hình. Nếu chưa có dịch vụ nào khác đang dùng, SandFly dùng một dịch vụ ngay khi dịch vụ đó được thiết lập. Để xoá khoá, xoá nội dung trường rồi chọn **Lưu**. Khi dịch vụ đang dùng mất khoá hoặc mô hình, SandFly dùng dịch vụ tiếp theo đã được thiết lập, hoặc **Không có**.
+Một dịch vụ được thiết lập khi có địa chỉ, khoá API và mô hình. Nếu chưa có dịch vụ nào khác đang dùng, SandFly dùng một dịch vụ ngay khi dịch vụ đó được thiết lập. Để xoá một khoá, xoá nội dung ô của khoá đó rồi chọn **Lưu**. Khi dịch vụ đang dùng mất khoá hoặc mô hình, SandFly dùng dịch vụ tiếp theo đã được thiết lập, hoặc **Không có**.
 
 Khoá API chỉ lưu trên điện thoại: chế độ cài đặt được xuất ra không chứa khoá API. Xem [](#profiles).
 

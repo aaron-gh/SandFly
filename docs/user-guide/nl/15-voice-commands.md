@@ -19,6 +19,15 @@ Om de opdrachten te tonen, zeg je "Hulp" of "Wat kan ik zeggen?". SandFly opent 
 
 De opdracht **Spraakopdracht starten** staat ook in de categorie **Systeemacties**, zodat een sneltoets of een menu-item deze kan uitvoeren. Zie [](#commands-edit-menu) om deze aan het SandFly-menu toe te voegen.
 
+### Een commando typen {#voice-commands-typed}
+
+**Een commando typen in braille** en **Een commando typen op het toetsenbord**, in de groep **Systeemacties** van **Commando's**, nemen een spraakopdracht als tekst aan in plaats van als spraak. Geen van beide heeft standaard een gebaar of sneltoets. De tekst wordt uitgevoerd zoals dezelfde gesproken woorden, met dezelfde gesproken feedback: namen van opdrachten, de namen van macro's, aangepaste menu's en scriptcommando's, aangepaste spraakopdrachten, zinspatronen zoals "bel Anna" of "open Telegram", gekoppelde opdrachten, en de AI-service wanneer **Spraakopdrachten begrijpen met AI** aan staat. Zie [](#voice-commands-phrases). Getypte commando's hebben de microfoon niet nodig, en zijn niet beschikbaar terwijl het scherm vergrendeld is.
+
+- **Een commando typen in braille** toont het brailleoppervlak op het hele scherm. Zie [](#braille-commands-command-line).
+- **Een commando typen op het toetsenbord** opent een veld bovenaan het scherm voor een fysiek toetsenbord. SandFly kondigt elk getypt teken aan. Backspace verwijdert het laatste teken, Pijl-omhoog en Pijl-omlaag gaan naar oudere en nieuwere eerder getypte commando's, en Enter voert het commando uit. Escape sluit het veld zonder het uit te voeren, en SandFly kondigt "Commando-invoer gesloten" aan. Terwijl het veld open is, bereiken toetsen de app op het scherm niet, behalve toetsen die samen met de SandFly-toets, Ctrl, Meta of linker Alt worden ingedrukt. Het scherm aanraken, het openen van een andere app en het uitgaan van het scherm sluiten het veld.
+
+SandFly bewaart de laatste 20 commando's die in braille of op een toetsenbord zijn getypt totdat SandFly stopt. Ze worden niet opgeslagen.
+
 ### Wat je kunt zeggen {#voice-commands-phrases}
 
 SandFly leest wat je zegt in deze volgorde:

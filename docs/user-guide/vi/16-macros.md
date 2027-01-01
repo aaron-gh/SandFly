@@ -15,7 +15,7 @@ Bạn tạo macro trong **Macro** trong phần cài đặt SandFly, bằng cách
 
 Để tạo các bước bằng cách thực hiện chúng, xem [](#macros-record).
 
-Để tạo một macro chỉ chạy trong ứng dụng ở phía trước, mở trình đơn SandFly và chọn **Thêm macro cho ứng dụng này**, hoặc chạy lệnh cùng tên. SandFly mở danh sách macro của ứng dụng đó trong **Macro** và hỏi tên của macro mới. Mục này không hiện trên màn hình khoá hoặc khi SandFly ở phía trước.
+Để tạo một macro chỉ chạy trong ứng dụng ở phía trước, mở trình đơn SandFly và chọn **Thêm macro cho ứng dụng này**, hoặc chạy lệnh cùng tên. SandFly mở danh sách macro của ứng dụng đó trong **Macro** và hỏi tên của macro mới. Mục này không hiện trên màn hình khoá hoặc khi SandFly ở phía trước. **Thêm macro** trong danh mục **Macro** trên màn hình của một ứng dụng trong **Cử chỉ** > **Cử chỉ trong ứng dụng** làm việc tương tự cho ứng dụng đó; xem [](#gestures-in-apps).
 
 ### Màn hình Macro {#macros-screen}
 
@@ -33,6 +33,8 @@ Màn hình **Macro** có:
 - **Ứng dụng**: mỗi ứng dụng có macro, kèm số macro của ứng dụng đó. Chọn một ứng dụng để mở danh sách của ứng dụng đó.
 
 Danh sách của một ứng dụng có **Thêm macro**, **Thêm thư mục**, **Xuất ra tệp**, các thư mục chứa macro của ứng dụng đó và các macro của ứng dụng không nằm trong thư mục nào.
+
+Mỗi macro trong danh sách có các thao tác hỗ trợ tiếp cận **Di chuyển lên**, **Di chuyển xuống**, **Di chuyển lên đầu**, **Di chuyển xuống cuối** và **Di chuyển lên trước…**, các thao tác này di chuyển macro trong danh sách đó. **Di chuyển lên trước…** liệt kê các macro khác của danh sách và di chuyển macro đến ngay trước macro bạn chọn. Macro được di chuyển sẽ đứng ngay trước hoặc sau macro mà nó vượt qua, kể cả trong trình đơn **Thao tác**, trình đơn của thư mục chứa nó và danh mục **Macro** của **Lệnh**.
 
 Macro cũng được lưu trong bản sao lưu chế độ cài đặt. Xem [](#profiles).
 

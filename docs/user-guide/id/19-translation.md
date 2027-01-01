@@ -75,7 +75,7 @@ Hanya satu model AI di perangkat dapat dimuat dalam satu waktu. Jika model terje
 - **Terjemahkan teks dalam bahasa target ke**: bahasa kedua untuk teks yang sudah dalam bahasa target, atau **Jangan terjemahkan** (default). Misalnya, penutur bahasa Inggris yang membaca bahasa Jerman dan Inggris dapat memilih bahasa Jerman di sini. Hanya ditampilkan saat **Terjemahkan dari** disetel ke **Deteksi bahasa**.
 - **Tukar bahasa**: menukar bahasa pada **Terjemahkan dari** dan **Terjemahkan ke**, lalu SandFly menyebutkan pasangan bahasa yang baru. Hanya ditampilkan saat **Terjemahkan dari** disetel ke bahasa tertentu.
 
-Dengan **Di perangkat (ML Kit)**, daftar hanya menampilkan bahasa yang didukung terjemahan di perangkat. Deteksi bahasa berjalan di ponsel. Pada kali pertama, SandFly mungkin mengucapkan "Deteksi bahasa sedang diunduh. Coba lagi sebentar lagi."
+Dengan **Di perangkat (ML Kit)**, daftar hanya menampilkan bahasa yang didukung terjemahan di perangkat. Deteksi bahasa berjalan di ponsel. Bahasa Bashkir hanya tercantum dengan **Google Cloud Translation**, **Microsoft Translator**, dan **Layanan AI** yang bukan model di ponsel. Pada kali pertama, SandFly mungkin mengucapkan "Deteksi bahasa sedang diunduh. Coba lagi sebentar lagi."
 
 ### Bahasa di perangkat {#translation-on-device}
 

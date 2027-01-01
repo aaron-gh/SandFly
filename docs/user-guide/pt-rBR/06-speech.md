@@ -181,7 +181,9 @@ A tela **Efeitos de voz** tem:
 - **Efeitos próprios para esta saída**: aparece para todas as opções, exceto **Todas as saídas**. Ativado: a saída ou o dispositivo usa a própria predefinição, os próprios efeitos e as próprias bandas, que começam como os que ele usava antes. Desativado: uma saída usa os de **Todas as saídas** e um dispositivo Bluetooth usa os de **Bluetooth**; os dele são mantidos. Desativado por padrão.
 - **Predefinição**: **Plano**, **Clareza**, **Reforço de graves**, **Redução de graves**, **Reforço de agudos**, **Redução de agudos**, **Quente**, **Reduzir aspereza**, **Reduzir sibilância**, **Alto-falante pequeno** ou **Graves profundos** e, depois, as suas predefinições salvas. Uma predefinição define as bandas e os efeitos. As bandas começam planas e os efeitos desativados. Alterar uma banda ou um efeito muda **Predefinição** para **Personalizada**.
 - **Salvar como predefinição**: salva as bandas e os efeitos como uma predefinição com um nome. As predefinições salvas aparecem para o **Padrão do SandFly** e para todos os perfis de voz. Você pode salvar até 50 predefinições.
-- **Predefinições salvas**: renomeia ou exclui uma predefinição salva. Excluir uma predefinição não altera os efeitos de voz definidos com ela.
+- **Predefinições salvas**: lista as predefinições salvas e depois **Importar de arquivo**. Escolha uma predefinição para ver **Renomear**, **Excluir** ou **Exportar para arquivo**, que salva a predefinição em um arquivo. **Importar de arquivo** adiciona as bandas e os efeitos de um arquivo salvo com **Exportar para arquivo** como uma predefinição salva, com um nome que começa como o nome do arquivo. Excluir uma predefinição não altera os efeitos de voz definidos com ela.
+- **Exportar para arquivo**: salva as bandas e os efeitos da saída ou do dispositivo escolhido em um arquivo, para usar em outro celular ou com outra voz.
+- **Importar de arquivo**: substitui as bandas e os efeitos da saída ou do dispositivo escolhido pelos de um arquivo salvo com **Exportar para arquivo**. **Usar efeitos de voz** e **Efeitos próprios para esta saída** não mudam.
 - **Compressão de graves**, **Compressão de voz** e **Compressão de agudos**: **Desativado**, **Baixa**, **Média** ou **Alta**. Cada uma comprime a fala na sua faixa, abaixo de 200 Hz, de 200 Hz a 4 kHz ou acima de 4 kHz, e eleva o nível dela, para que as partes baixas da faixa fiquem mais altas. **Graves profundos** usa **Compressão de graves** em **Média**.
 - **Equalizador**: um controle deslizante para cada banda: 64 Hz, 125 Hz, 250 Hz, 500 Hz, 1 kHz, 2 kHz, 3 kHz, 4 kHz, 6 kHz, 8 kHz e 16 kHz, cada um de -12 dB a +12 dB.
 
@@ -258,18 +260,22 @@ Para adicionar uma entrada:
 1. Vá para **Fala** > **Dicionário de fala**.
 2. Escolha **Adicionar um substituto**.
 3. Em **Texto**, digite o texto a ser encontrado. Em **Pronunciar como**, digite o que dizer no lugar. Deixe **Pronunciar como** vazio para omitir o texto.
-4. Para usar a entrada em apenas um app, escolha **Todos os apps** em **App** e depois o app.
-5. Em **Mecanismo de conversão de texto em fala**, escolha **Todos os mecanismos** ou o mecanismo para o qual a entrada vale.
+4. Para usar a entrada em apenas um app, escolha **App: Todos os apps** e depois o app.
+5. Em **Mecanismo de conversão de texto em fala: Todos os mecanismos**, escolha **Todos os mecanismos** ou o mecanismo para o qual a entrada vale.
 6. Escolha **Somente palavras inteiras**, ativado por padrão, para corresponder apenas a palavras inteiras, e **Expressão regular** para corresponder a uma expressão regular. Veja [](#speech-regular-expressions).
 7. Escolha **OK**.
 
 A tela lista **Todos os apps** e depois cada app que tem entradas, pelo nome, com o número de entradas. Escolha um para abrir as entradas dele. **Adicionar um substituto** nessa tela adiciona uma entrada para esse app ou para **Todos os apps**.
+
+**Todos os apps** e cada app têm as ações de acessibilidade **Excluir**, que exclui as entradas deles depois de perguntar, e **Exportar para arquivo**, que salva só as entradas deles. **Todos os apps** também tem **Importar de arquivo**. Depois de **Excluir** em um app, o foco vai para o próximo app, ou para o anterior quando ele era o último.
 
 Escolha uma entrada para ver **Editar**, **Escolha um app** e **Remover**. **Escolha um app** limita a entrada a um app, ou a **Todos os apps**. Uma entrada de um app vale enquanto uma janela desse app é a última janela mostrada. As entradas são aplicadas na ordem em que foram adicionadas, seja qual for o app a que pertencem.
 
 Uma entrada para um mecanismo de conversão de texto em fala vale apenas para o texto que esse mecanismo fala: como mecanismo do SandFly, como o mecanismo para o qual o SandFly muda quando um mecanismo falha, ou como o mecanismo de um perfil de voz que o fala, como um escolhido em **Voz para avisos de comandos e edição de texto**, **Voz de emojis** ou **Vozes por idioma**. Para esse mecanismo, ela substitui as entradas de **Todos os mecanismos** que encontram o mesmo texto. As entradas de um mecanismo são aplicadas depois das entradas de todos os mecanismos.
 
 **Importar de arquivo** e **Exportar para arquivo** carregam e salvam as entradas em um arquivo, com o app e o mecanismo de conversão de texto em fala de cada entrada. Veja [](#api-item-files).
+
+**Ignorar diacríticos e formas das letras árabes**, desativado por padrão, faz com que as entradas sem **Expressão regular** correspondam a texto árabe sem os diacríticos (tashkeel) e o tatweel, com أ, إ, آ e ٱ como ا, e ى como ي. Uma entrada então cobre todas as formas de escrever a palavra, como أحمد, احمد e أَحْمَد. Os diacríticos da última letra de uma correspondência são substituídos junto com ela; o texto ao redor mantém os diacríticos. O ajuste aparece na tela **Dicionário de fala** quando o SandFly ou o dispositivo está em árabe, ou quando uma entrada tem texto em árabe.
 
 Para falar o texto sem as entradas, como para ouvir como o mecanismo de fala pronuncia uma palavra, desative **Fala** > **Usar dicionário de fala**. As entradas são mantidas. O comando **Ativar ou desativar o dicionário de fala**, na categoria **Fala**, ativa ou desativa o ajuste e anuncia "Dicionário de fala ativado" ou "Dicionário de fala desativado". O dicionário de símbolos continua valendo com o dicionário de fala desativado.
 
@@ -347,7 +353,7 @@ O grupo **Interromper a fala** define o que interrompe a fala:
 - **Interromper a fala ao digitar**: quando um caractere digitado em um teclado físico interrompe a fala. **Sempre**, o padrão, **Em campos de edição** ou **Com eco do teclado**, somente quando o teclado falado fala o caractere ou a palavra que ele termina. Não existe em relógios.
 - **Interromper a fala ao pressionar Enter**: Enter em um teclado físico interrompe a fala. Ativado por padrão. Não existe em relógios.
 - **Cobrir sensor de proximidade para interromper a fala**: cobrir o sensor de proximidade interrompe a fala. Desativado por padrão. Não aparece em TVs nem em dispositivos sem sensor de proximidade.
-- **Silencioso durante a gravação**: enquanto um app grava sem fones de ouvido conectados, o SandFly fala apenas até 2 segundos depois de um toque, gesto, tecla ou entrada braille, e fica em silêncio para outras falas, como as notificações, para que não sejam gravadas. Desativado por padrão.
+- **Silencioso durante a gravação**: enquanto um app grava sem fones de ouvido conectados, o SandFly fala apenas até 2 segundos depois de um toque, gesto, tecla ou entrada braille, e fica em silêncio para outras falas, como as notificações, e para os sons dele, para que não sejam gravados. As vibrações continuam. Desativado por padrão.
 
 Em um teclado físico, todas as teclas, exceto as teclas modificadoras, as teclas de trava e as teclas de volume, interrompem a fala, assim como todos os atalhos com Ctrl, Alt ou Meta. Os caracteres digitados e Enter seguem os ajustes acima. A barra de espaço fora de um campo de edição sempre interrompe a fala.
 
@@ -355,7 +361,7 @@ Enquanto outro app grava pelo microfone e durante chamadas, o SandFly ainda fala
 
 Sem fones de ouvido, o SandFly para de falar quando um app grava entrada de voz, como um ditado ou um assistente de voz, por meio segundo.
 
-Sem fones de ouvido, quando um app começa a gravar enquanto você mantém um botão pressionado com um toque duplo e segura, como o botão de mensagem de voz do WhatsApp, o SandFly para de falar e não diz mais nada até você tocar na tela, fazer um gesto ou pressionar uma tecla de novo, qualquer que seja o ajuste **Silencioso durante a gravação**. Levantar o dedo do botão, o que trava a gravação no WhatsApp, não conta.
+Sem fones de ouvido, quando um app começa a gravar enquanto você mantém um botão pressionado com um toque duplo e segura, como o botão de mensagem de voz do WhatsApp, o SandFly para de falar e não diz mais nada, nem toca sons para o que deixa de falar, até você tocar na tela, fazer um gesto ou pressionar uma tecla de novo, qualquer que seja o ajuste **Silencioso durante a gravação**. Levantar o dedo do botão, o que trava a gravação no WhatsApp, não conta.
 
 A tela não se desliga por tempo de inatividade enquanto o SandFly fala, e o tempo limite da tela recomeça quando a fala termina. Na tela de bloqueio, somente a fala do item com foco e as descrições de imagens mantêm a tela ligada, e a leitura de notificações nunca mantém. Desligar a tela, com a tecla liga/desliga ou pelo tempo limite, interrompe a fala.
 

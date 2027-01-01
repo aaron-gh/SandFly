@@ -1,6 +1,6 @@
 ## Exibição, visão geral e configurações rápidas {#display}
 
-**Exibição**, nos ajustes do SandFly, define o indicador de foco, as animações da tela e o plano de fundo do SandFly. Este capítulo também trata de ocultar a tela, do brilho da tela, da visão geral do SandFly dos apps recentes (**Visão geral**), da tela dividida e do painel de configurações rápidas do SandFly (**Configurações rápidas**).
+**Exibição**, nos ajustes do SandFly, define o indicador de foco, as animações da tela, o brilho da tela enquanto o SandFly está desativado e o plano de fundo do SandFly. Este capítulo também trata de ocultar a tela, do brilho da tela, da visão geral do SandFly dos apps recentes (**Visão geral**), da tela dividida e do painel de configurações rápidas do SandFly (**Configurações rápidas**).
 
 ### Mudar o indicador de foco {#display-focus-indicator}
 
@@ -55,6 +55,8 @@ O controle de leitura **Brilho** muda o brilho do sistema para a tela, mesmo enq
 2. Deslize para cima para deixar a tela mais clara ou para baixo para deixá-la mais escura.
 
 Cada passo muda o brilho em 10 por cento do controle deslizante de brilho do sistema, e o SandFly diz o novo nível, como "Brilho 40 por cento." O SandFly precisa da permissão **Modificar configurações do sistema** para mudar o brilho e abre a tela do Android para permiti-la na primeira vez. Enquanto o brilho adaptável está ativado, o SandFly diz "Desative o brilho adaptável para alterar o brilho."
+
+Quando o brilho está abaixo de 10 por cento, o SandFly o aumenta quando você desativa ou pausa o SandFly, para que a tela possa ser vista, e o restaura quando o SandFly volta a funcionar. O nível aumentado é o nível que a tela tinha antes de o controle de leitura **Brilho** ou o controle deslizante de brilho das configurações rápidas do SandFly o diminuir pela última vez, ou então a metade do controle deslizante de brilho do sistema. Se você mudar o brilho enquanto o SandFly está desativado, o SandFly deixa o seu nível. Para manter o brilho como está, desative **Exibição** > **Aumentar o brilho enquanto o SandFly estiver desativado ou pausado**. Vem ativado por padrão. Nada muda enquanto o brilho adaptável está ativado, ou sem a permissão **Modificar configurações do sistema**.
 
 ### Usar o SandFly como plano de fundo {#display-wallpaper}
 

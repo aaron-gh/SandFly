@@ -1,6 +1,6 @@
 ## Teclas de volume e sensores {#buttons}
 
-**Teclas de volume**, nos ajustes do SandFly, define o que as teclas de volume fazem enquanto o SandFly está ativado: ajustar controles deslizantes, mover o cursor, executar comandos, e o feedback das mudanças de volume. A última seção deste capítulo lista os recursos que usam os sensores do celular.
+**Teclas de volume**, nos ajustes do SandFly, define o que as teclas de volume fazem enquanto o SandFly está ativado: ajustar controles deslizantes, mover o cursor, percorrer o texto, executar comandos, e o feedback das mudanças de volume. A última seção deste capítulo lista os recursos que usam os sensores do celular.
 
 ### Teclas de volume e volume da fala {#buttons-speech-volume}
 
@@ -12,8 +12,11 @@ Pressionar as duas teclas de volume juntas desbloqueia o toque enquanto o toque 
 
 - **As teclas de volume ajustam os controles deslizantes**: quando um controle deslizante está com o foco, aumentar volume e diminuir volume mudam o valor dele em vez do volume, e o SandFly fala o novo valor. Mantenha uma tecla pressionada para continuar mudando o valor. Desativado por padrão.
 - **As teclas de volume movem o cursor**: quando um campo de edição está com o foco, aumentar volume move o cursor um caractere para trás e diminuir volume o move um caractere para a frente, e o SandFly fala o caractere. Desativado por padrão.
+- **Teclas de volume percorrem o texto**: enquanto o controle de leitura é **Caracteres**, **Palavras**, **Linhas**, **Frases** ou **Parágrafos**, aumentar volume vai para o caractere, a palavra, a linha, a frase ou o parágrafo anterior, e diminuir volume vai para o próximo, como deslizar para cima e para baixo faz com esse controle de leitura. Em um campo de edição, isso move o cursor. O mesmo vale enquanto você percorre o texto de um item pela configuração de navegação, como com **Próximo pela configuração de navegação** em um teclado. Com qualquer outro controle de leitura, as teclas de volume mudam o volume. Desativado por padrão.
 
-Quando uma tecla também tem um comando para um dos pressionamentos dela (consulte [](#buttons-commands)), os pressionamentos dela executam os comandos, e um pressionamento que não executa nenhum comando ajusta o controle deslizante ou move o cursor uma vez quando termina, em vez de mudar o volume.
+Quando um controle deslizante está com o foco, **As teclas de volume ajustam os controles deslizantes** vem primeiro; em um campo de edição, **Teclas de volume percorrem o texto** vem antes de **As teclas de volume movem o cursor**.
+
+Quando uma tecla também tem um comando para um dos pressionamentos dela (consulte [](#buttons-commands)), os pressionamentos dela executam os comandos, e um pressionamento que não executa nenhum comando ajusta o controle deslizante, percorre o texto ou move o cursor uma vez quando termina, em vez de mudar o volume.
 
 Quando o foco está em qualquer outra coisa, ou a tela está desligada, as teclas de volume mudam o volume como de costume. Com um dedo na tela ou durante a leitura contínua, elas continuam mudando o volume da fala.
 
@@ -60,7 +63,7 @@ Os dois ajustes deixam as teclas para o Android enquanto a tela está desligada,
 
 ### Ignorar as teclas de volume em apps {#buttons-ignored-apps}
 
-**Ignorar as teclas de volume em apps** lista os apps, cada um com uma caixa de seleção. Enquanto um app marcado está em primeiro plano, o SandFly deixa todo pressionamento e toda soltura de tecla de volume para o Android. Os pressionamentos não executam comandos, não mudam o volume da fala, mesmo com um dedo na tela, e não ajustam controles deslizantes nem movem o cursor. **O SandFly processa todos os pressionamentos das teclas de volume** e **Ocultar painel de volume** não se aplicam. Use para apps que usam as próprias teclas de volume, como outro leitor de telas. Pressionar as duas teclas de volume ainda desbloqueia o toque enquanto o toque está bloqueado (consulte [](#touch-lock)), e **Pressionamento da tecla de volume para retomar** ainda retoma o SandFly enquanto ele está pausado (consulte [](#pause-resume)). Nenhum app vem marcado por padrão.
+**Ignorar as teclas de volume em apps** lista os apps, cada um com uma caixa de seleção. Enquanto um app marcado está em primeiro plano, o SandFly deixa todo pressionamento e toda soltura de tecla de volume para o Android. Os pressionamentos não executam comandos, não mudam o volume da fala, mesmo com um dedo na tela, e não ajustam controles deslizantes, não percorrem o texto nem movem o cursor. **O SandFly processa todos os pressionamentos das teclas de volume** e **Ocultar painel de volume** não se aplicam. Use para apps que usam as próprias teclas de volume, como outro leitor de telas. Pressionar as duas teclas de volume ainda desbloqueia o toque enquanto o toque está bloqueado (consulte [](#touch-lock)), e **Pressionamento da tecla de volume para retomar** ainda retoma o SandFly enquanto ele está pausado (consulte [](#pause-resume)). Nenhum app vem marcado por padrão.
 
 ### Atalhos das teclas de volume com a tela desligada {#buttons-screen-off}
 
@@ -89,14 +92,16 @@ Os celulares Samsung, e alguns outros, mudam o volume da fala quando você press
 
 - **Desativado**.
 - **Tom**: um tom curto a cada passo de volume, no volume que está sendo mudado.
-- **Fala**: o volume que mudou e o novo nível, como "Volume de mídia definido em 60 por cento", depois do último passo. Este é o padrão.
+- **Fala**: o novo nível e o volume que mudou, como "60 por cento, volume de mídia", depois do último passo. Este é o padrão. Quando o mesmo volume muda de novo em até 3 segundos, só o nível é dito, como "50 por cento". O nome é dito de novo para outro volume ou depois de uma pausa.
 - **Tom e fala**.
 
 Com um tom, **Silenciar o tom durante a reprodução de mídia** desativa o tom enquanto um app reproduz mídia. Com fala, **Silenciar a fala durante a reprodução de mídia** desativa o anúncio enquanto um app reproduz mídia, e **Interromper a fala para anunciar o volume** interrompe a fala que está sendo reproduzida para anunciar o volume. Os dois interruptores de mídia vêm desativados por padrão, e **Interromper a fala para anunciar o volume** vem ativado.
 
+Com fala, **Falar mudanças de volume com a tela bloqueada** anuncia o volume enquanto a tela de bloqueio aparece. Quando ele está desativado, as mudanças de volume na tela de bloqueio não são anunciadas; o tom ainda é reproduzido, se escolhido. Ativado por padrão.
+
 Com fala, **Mudar o volume da fala sem anunciar durante a fala** omite o anúncio quando as teclas de volume mudam o volume da fala enquanto o SandFly fala ou tem fala na fila, de modo que a fala continua no novo volume. Os pressionamentos que se seguem em até um segundo contam como uma série só, que permanece em silêncio depois que a fala termina. O tom ainda é reproduzido, se escolhido. Os pressionamentos enquanto há um dedo na tela, os pressionamentos enquanto o SandFly está em silêncio e as mudanças feitas pelo painel de volume ou por apps são anunciados. Fora da leitura contínua, as teclas mudam o volume da fala enquanto o SandFly fala somente com **As teclas de volume mudam o volume da fala enquanto ela é reproduzida** ativado. Desativado por padrão.
 
-As mudanças de volume que o próprio SandFly faz, como com um comando de volume, não têm feedback. As mudanças de volume que outros apps fazem têm. Não há tom durante uma chamada nem enquanto o SandFly está pausado.
+As mudanças de volume que o próprio SandFly faz, como com um comando de volume, não têm feedback. As mudanças de volume que outros apps fazem têm. Durante uma chamada telefônica, e enquanto uma chamada toca, não há tom nem anúncio. Não há tom durante uma chamada de app nem enquanto o SandFly está pausado.
 
 ### Sensores {#buttons-sensors}
 

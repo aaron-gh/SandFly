@@ -77,8 +77,9 @@ Chế độ điều khiển chức năng đọc đặt việc mà thao tác vu�
 - Để chọn chế độ điều khiển chức năng đọc trước, vuốt lên rồi vuốt xuống, vuốt sang trái hoặc lên bằng ba ngón tay, hoặc xoay hai ngón tay ngược chiều kim đồng hồ.
 - Để chọn chế độ điều khiển chức năng đọc đầu tiên của danh sách đang dùng, chỉ định cử chỉ hoặc phím tắt cho **Chế độ điều khiển chức năng đọc đầu tiên**. Theo mặc định, lệnh này không có cử chỉ hoặc phím tắt.
 - Để di chuyển theo chế độ điều khiển chức năng đọc đã chọn, vuốt xuống để đi tới và vuốt lên để quay lại. Đây là các lệnh **Chuyển chế độ điều khiển chức năng đọc xuống dưới hoặc về phía trước** và **Chuyển chế độ điều khiển chức năng đọc lên trên hoặc về phía sau**.
-- Trên các chế độ điều khiển chức năng đọc thay đổi giá trị, chẳng hạn như **Điều chỉnh thanh trượt**, **Điều chỉnh giá trị** và **Tốc độ lời nói**, hướng vuốt quyết định thay đổi, bất kể thao tác vuốt chạy lệnh nào trong hai lệnh: vuốt lên hoặc sang phải tăng giá trị, vuốt xuống hoặc sang trái giảm giá trị. Điều này áp dụng cho các thao tác vuốt thẳng bằng một đến bốn ngón tay. Với ngôn ngữ viết từ phải sang trái, vuốt sang trái tăng giá trị và vuốt sang phải giảm giá trị. Với các cử chỉ khác, phím tắt và lệnh màn hình chữ nổi, **Chuyển chế độ điều khiển chức năng đọc lên trên hoặc về phía sau** tăng giá trị và **Chuyển chế độ điều khiển chức năng đọc xuống dưới hoặc về phía trước** giảm giá trị.
-- Chế độ điều khiển chức năng đọc **Di chuyển** cũng theo hướng của thao tác vuốt thẳng: vuốt lên hoặc sang phải cuộn về phía trước, vuốt xuống hoặc sang trái cuộn lùi. Với ngôn ngữ viết từ phải sang trái, vuốt sang trái cuộn về phía trước và vuốt sang phải cuộn lùi. Với các cử chỉ khác, phím tắt và lệnh màn hình chữ nổi, **Chuyển chế độ điều khiển chức năng đọc lên trên hoặc về phía sau** cuộn về phía trước và **Chuyển chế độ điều khiển chức năng đọc xuống dưới hoặc về phía trước** cuộn lùi.
+- Với hồ sơ cử chỉ **Chế độ điều khiển chức năng đọc**, vuốt xuống và vuốt lên chọn chế độ điều khiển chức năng đọc tiếp theo và trước đó, còn vuốt sang phải và sang trái di chuyển theo chế độ đó. Xem [](#gestures-profiles).
+- Trên các chế độ điều khiển chức năng đọc thay đổi giá trị, chẳng hạn như **Điều chỉnh thanh trượt**, **Điều chỉnh giá trị** và **Tốc độ lời nói**, hướng vuốt quyết định thay đổi, bất kể thao tác vuốt chạy lệnh nào trong hai lệnh: vuốt lên hoặc sang phải tăng giá trị, vuốt xuống hoặc sang trái giảm giá trị. Điều này áp dụng cho các thao tác vuốt thẳng bằng một đến bốn ngón tay. Với ngôn ngữ viết từ phải sang trái, vuốt sang trái tăng giá trị và vuốt sang phải giảm giá trị, trừ khi **Cử chỉ** > **Đảo cử chỉ trong ngôn ngữ viết từ phải sang trái** tắt. Với các cử chỉ khác, phím tắt và lệnh màn hình chữ nổi, **Chuyển chế độ điều khiển chức năng đọc lên trên hoặc về phía sau** tăng giá trị và **Chuyển chế độ điều khiển chức năng đọc xuống dưới hoặc về phía trước** giảm giá trị.
+- Chế độ điều khiển chức năng đọc **Di chuyển** cũng theo hướng của thao tác vuốt thẳng: vuốt lên hoặc sang phải cuộn về phía trước, vuốt xuống hoặc sang trái cuộn lùi. Với ngôn ngữ viết từ phải sang trái, vuốt sang trái cuộn về phía trước và vuốt sang phải cuộn lùi, trừ khi **Đảo cử chỉ trong ngôn ngữ viết từ phải sang trái** tắt. Với các cử chỉ khác, phím tắt và lệnh màn hình chữ nổi, **Chuyển chế độ điều khiển chức năng đọc lên trên hoặc về phía sau** cuộn về phía trước và **Chuyển chế độ điều khiển chức năng đọc xuống dưới hoặc về phía trước** cuộn lùi.
 
 SandFly đọc tên của từng chế độ điều khiển chức năng đọc khi bạn chọn. Vuốt sang phải và sang trái di chuyển theo mục, bất kể chế độ điều khiển chức năng đọc nào được chọn, trừ **Hàng và cột** trong bảng.
 
@@ -374,7 +375,7 @@ Chỉ các phím này khi không có Ctrl, Alt hoặc Phím SandFly mới đư�
 - Dòng tiếp theo và dòng trước: vào phần hiện tại, hoặc ra lại.
 - Đầu và cuối: phần đầu tiên hoặc phần cuối cùng ở cùng cấp.
 - Kích hoạt (chấm 8 theo mặc định): thực hiện như nhấn đúp.
-- Nhấn và giữ (Space cùng chấm 8 theo mặc định): vị trí của phần.
+- Nhấn và giữ (Space cùng chấm 3 5 6 theo mặc định): vị trí của phần.
 - Phím định tuyến: di chuyển đến phần của phương trình nằm dưới phím đó.
 - Quay lại: kết thúc trình khám phá.
 
@@ -420,6 +421,22 @@ Cửa sổ liệt kê văn bản trên màn hình. Khi màn hình có danh sách
 **Địa chỉ và số** liệt kê mọi địa chỉ web, địa chỉ email, số điện thoại và mã trên màn hình đúng như khi được viết, để bạn có thể sao chép số điện thoại thay vì gọi số đó. Mục này chỉ xuất hiện khi màn hình có ít nhất một nội dung như vậy, và liệt kê mọi loại, bất kể **Các địa chỉ và số cần đưa vào** được đặt thế nào. Việc tìm các nội dung này có thể làm cửa sổ mở chậm hơn tới một giây.
 
 Cửa sổ chứa tối đa 1.000 phần. Khi văn bản dài hơn, SandFly đọc "Danh sách bị cắt ở" và số phần. Để biết các cách sao chép văn bản khác, xem [](#typing).
+
+### Đọc tiện ích ứng dụng {#reading-app-widgets}
+
+**Tiện ích của ứng dụng**, trong phần cài đặt SandFly, thêm tiện ích của các ứng dụng khác, chẳng hạn như dự báo thời tiết, các chuyến sắp khởi hành từ một điểm dừng hoặc tiến trình tải xuống, để SandFly đọc văn bản của chúng mà không cần chuyển đến màn hình chính. Các tiện ích không hiển thị trên màn hình.
+
+- **Thêm tiện ích** liệt kê các ứng dụng có tiện ích, sau đó liệt kê các tiện ích của ứng dụng bạn chọn. Lần đầu tiên, Android hỏi có cho phép SandFly tạo tiện ích và truy cập dữ liệu của chúng hay không. Tiện ích có chế độ cài đặt, chẳng hạn như thành phố của tiện ích thời tiết, mở các chế độ cài đặt đó trước khi được thêm.
+- Mỗi tiện ích được đặt tên theo ứng dụng và tiện ích, chẳng hạn như "Thời tiết: Dự báo". Tiện ích có các thao tác **Hiển thị văn bản**, hiển thị văn bản của tiện ích trong hộp thoại, **Cài đặt tiện ích**, dành cho các tiện ích có chế độ cài đặt thay đổi được sau khi thêm, **Đổi tên** và **Xoá**. Chọn một tiện ích sẽ liệt kê các thao tác đó.
+- "Tiện ích không có sẵn" dưới một tiện ích nghĩa là ứng dụng của tiện ích đó hiện không hiển thị nó. Tiện ích có ứng dụng đã bị gỡ cài đặt sẽ bị xoá khỏi danh sách.
+
+Mỗi tiện ích có một lệnh **Đọc tiện ích**, chẳng hạn như **Đọc tiện ích: Thời tiết: Dự báo**, trong danh mục **Tiện ích của ứng dụng**, không có cử chỉ hoặc phím tắt cho đến khi bạn chỉ định. Lệnh này đọc văn bản mà tiện ích hiển thị, theo thứ tự các thành phần hiển thị của tiện ích, chẳng hạn như "Điểm dừng A, 12:05, Tuyến 4", và nội dung mô tả của các biểu tượng không có văn bản. Danh sách trong tiện ích được đọc tối đa 30 mục đầu tiên. Tiện ích có danh sách do ứng dụng tải có thể mất tới 2,5 giây. Khi tiện ích không hiển thị văn bản, SandFly đọc "Không có văn bản trong tiện ích"; khi không đọc được tiện ích, SandFly đọc "Tiện ích không có sẵn".
+
+Để thêm tiện ích vào **Đọc trạng thái**, bật **Tiện ích của ứng dụng** trong **Độ chi tiết** > **Đọc trạng thái**. Xem [](#verbosity-status-readout).
+
+Tập lệnh đọc tiện ích bằng `sf.widgets`. Xem [](#api-scripting).
+
+Tiện ích hiển thị nội dung mà ứng dụng của nó gửi gần nhất; ứng dụng chỉ thỉnh thoảng cập nhật tiện ích thì thông tin ở đó cũng cũ hơn. **Tiện ích của ứng dụng** không hiển thị trên đồng hồ và TV.
 
 ### Cài đặt điều hướng {#reading-navigation-settings}
 

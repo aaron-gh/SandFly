@@ -422,7 +422,7 @@ The **General** group has:
 
 - **Auto-connect**: see [](#braille-displays-connect).
 - **Hide the on-screen keyboard**: keeps other on-screen keyboards hidden while a braille display is connected. On Android 12 and earlier, the braille keyboard still shows its strip, since typing on the display goes into text fields through it. Off by default.
-- **Show speech on the braille display**: the display shows what SandFly speaks instead of the focused item, also while speech is turned off. Speech queued within 2 seconds is added to what is shown; other speech replaces it. Text fields still show their text while you type in them. The command **Show speech on the braille display on or off**, in the **Braille** group of **Commands**, turns it on and off. Off by default.
+- **Show speech on the braille display**: the display shows what SandFly speaks instead of the focused item, also while speech is turned off. Speech queued within 2 seconds is added to what is shown; other speech replaces it. Text fields still show their text while you type in them. The command **Turn speech on the braille display on or off**, in the **Braille** group of **Commands**, turns it on and off. Off by default.
 - **Braille follows**: what the braille focus, the item that the display shows, moves with. See [](#braille-displays-object-navigation).
 - **Turn off speech while a braille display is connected**: SandFly speech turns off when a display connects, and on again when it disconnects, unless you turned speech on meanwhile. Off by default.
 - **Lock touch while a braille display is connected**: touch locks when a display connects and unlocks when it disconnects, on Android 13 and later; see [](#touch-lock). The **Lock or unlock touch** command and both volume keys unlock it until the display connects again. Off by default.
@@ -491,7 +491,7 @@ The workspace opens on a menu: **Notes**, **Calculator**, **Device messages**, *
 - Space with dots 1 2 4 5 6 turns auto-scroll on, which pans through the note and stops at its end; any key stops it.
 - Space with dots 1 3 5 6 undoes the last change, such as the last word typed or a deletion, and Space with dots 2 3 4 6 redoes it.
 - A long note shows one page at a time, of about 1,000 characters, broken at the end of a line; SandFly says "Page 2 of 12" when another page shows. Panning past the end or the start of a page goes on to the next or previous page, and Space with dots 1 3 5 and Space with dots 2 4 6 move a page forward and back.
-- Space with dots 1 3 4 opens the note menu: **Add bookmark** (or **Remove bookmark** on a line with one), **Bookmarks**, which lists them by page and line to move to, and **Go to page**, which lists the pages by their first line, and **Delete note**, which asks for **Keep the note** or **Delete the note**. Bookmarks move with the text as you edit it.
+- Space with dots 1 3 4 opens the note menu: **Add bookmark** (or **Remove bookmark** on a line with one), **Bookmarks**, which lists them by page and line to move to, **Go to page**, which lists the pages by their first line, and **Delete note**, which asks for **Keep the note** or **Delete the note**. Bookmarks move with the text as you edit it.
 - On a multi-line display, the note fills every row, and panning moves by the rows shown.
 - A note opens where its cursor was when you last left it, or at its start when it is long and new to the workspace.
 - Space with dots 1 2 saves the note and goes back to the list. A note left empty is deleted.

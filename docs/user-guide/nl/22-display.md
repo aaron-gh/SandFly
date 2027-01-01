@@ -1,6 +1,6 @@
 ## Weergave, overzicht en snelle instellingen {#display}
 
-**Weergave** in Instellingen voor SandFly stelt de focusindicator, schermanimaties en de achtergrond van SandFly in. Dit hoofdstuk behandelt ook het verbergen van het scherm, de schermhelderheid, het SandFly-overzicht van recente apps (**Overzicht**), gesplitst scherm en het paneel voor snelle instellingen van SandFly (**Snelle instellingen**).
+**Weergave** in Instellingen voor SandFly stelt de focusindicator, schermanimaties, de schermhelderheid terwijl SandFly uit staat en de achtergrond van SandFly in. Dit hoofdstuk behandelt ook het verbergen van het scherm, de schermhelderheid, het SandFly-overzicht van recente apps (**Overzicht**), gesplitst scherm en het paneel voor snelle instellingen van SandFly (**Snelle instellingen**).
 
 ### Verander de focusindicator {#display-focus-indicator}
 
@@ -55,6 +55,8 @@ De leesinstelling **Helderheid** wijzigt de systeemschermhelderheid, ook terwijl
 2. Swipe naar omhoog om het scherm lichter te maken, of naar omlaag om het donkerder te maken.
 
 Elke stap wijzigt de helderheid met 10 procent van de schuifregelaar voor systeemhelderheid, en SandFly zegt het nieuwe niveau, zoals "Helderheid 40 procent." SandFly heeft de machtiging **Systeeminstellingen wijzigen** nodig om de helderheid te wijzigen, en opent de eerste keer het Android-scherm om deze toe te staan. Terwijl adaptieve helderheid aan staat, zegt SandFly "Zet adaptieve helderheid uit om de helderheid te wijzigen."
+
+Als de helderheid lager is dan 10 procent, verhoogt SandFly deze wanneer je SandFly uitzet of pauzeert, zodat het scherm zichtbaar is, en zet deze terug wanneer SandFly weer draait. Het verhoogde niveau is het niveau dat het scherm had voordat de leesinstelling **Helderheid** of de helderheidsschuifregelaar van de snelle instellingen van SandFly het laatst verlaagde, of anders de helft van de schuifregelaar voor systeemhelderheid. Als je de helderheid wijzigt terwijl SandFly uit staat, laat SandFly jouw niveau staan. Om de helderheid te houden zoals die is, zet je **Weergave** > **Helderheid verhogen terwijl SandFly uit of gepauzeerd is** uit. Standaard aan. Er verandert niets terwijl adaptieve helderheid aan staat, of zonder de machtiging **Systeeminstellingen wijzigen**.
 
 ### Gebruik SandFly als achtergrond {#display-wallpaper}
 

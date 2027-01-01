@@ -53,7 +53,7 @@ Na zegarku zwróć uwagę na te różnice.
 - Jeśli na zegarku brakuje przeglądarki, opcje **Historia wersji** i **Polityka prywatności** wyświetlają adres odpowiedniej strony.
 - W makrach nie ma kroków **Otwórz ekran ustawień Androida**, **Ustaw głośność**, **Ustaw tryb dzwonka**, **Naciśnij klawisze**, **Pokaż komunikat**, **Pobierz tekst z adresu**, **Przetłumacz tekst** i **Udostępnij tekst**. Zobacz [](#macros).
 
-Na zegarkach nie ma poniższych funkcji ani odpowiadających im ustawień: skryptów, znaczników miejsc, siatki ekranu, NVDA Remote, dotyku bezpośredniego, **Dwukrotne kliknięcie symuluje dotknięcie ekranu**, stukania w tył telefonu, potrząsania, ustawień gestów przy krawędziach i w rogach, gestów **Przytrzymanie, potem gest** i **Kliknięcie, a potem przesunięcie**, klawiatury brajlowskiej, klawiatury do pisania odręcznego, klawiatury SandFly, AI na urządzeniu, **Użyj SandFly jako tapety**, **Włączaj tryb głośnomówiący po odsunięciu telefonu od ucha**, **Przywracaj prawidłowe wyjście dźwięku dostępności po rozmowach**, **Skróty klawiszy głośności przy wygaszonym ekranie** i **Pokazuj instrukcje wyłączania funkcji SandFly**.
+Na zegarkach nie ma poniższych funkcji ani odpowiadających im ustawień: skryptów, znaczników miejsc, widżetów aplikacji, siatki ekranu, NVDA Remote, dotyku bezpośredniego, **Dwukrotne kliknięcie symuluje dotknięcie ekranu**, stukania w tył telefonu, potrząsania, ustawień gestów przy krawędziach i w rogach, gestów **Przytrzymanie, potem gest** i **Kliknięcie, a potem przesunięcie**, klawiatury brajlowskiej, klawiatury do pisania odręcznego, klawiatury SandFly, AI na urządzeniu, **Użyj SandFly jako tapety**, **Włączaj tryb głośnomówiący po odsunięciu telefonu od ucha**, **Przywracaj prawidłowe wyjście dźwięku dostępności po rozmowach**, **Skróty klawiszy głośności przy wygaszonym ekranie** i **Pokazuj instrukcje wyłączania funkcji SandFly**.
 
 O powiadomieniach na zegarkach Samsung przeczytasz w [](#notifications).
 
@@ -97,7 +97,7 @@ Gdy na ekranie jest klawiatura, strzałki i przycisk wyboru obsługuje klawiatur
 
 Na telewizorach obowiązują poniższe różnice.
 
-- Ustawienia funkcji zależnych od ekranu dotykowego albo telefonu są ukryte. Dotyczy to m.in. opcji **Gesty**, **Ćwiczenie gestów**, **Trener gestów**, **Dotyk bezpośredni**, **Siatka ekranu**, **Odczytywanie stanu urządzenia**, **Używaj przeglądu SandFly**, **Używaj listy powiadomień SandFly**, **Włączaj tryb głośnomówiący po odsunięciu telefonu od ucha** oraz **Opisy obrazów i ekranu**. Ukryte są też ekrany ustawień **Menu SandFly** i **Sterowanie czytaniem**.
+- Ustawienia funkcji zależnych od ekranu dotykowego albo telefonu są ukryte. Dotyczy to m.in. opcji **Gesty**, **Ćwiczenie gestów**, **Trener gestów**, **Dotyk bezpośredni**, **Siatka ekranu**, **Widżety aplikacji**, **Odczytywanie stanu urządzenia**, **Używaj przeglądu SandFly**, **Używaj listy powiadomień SandFly**, **Włączaj tryb głośnomówiący po odsunięciu telefonu od ucha** oraz **Opisy obrazów i ekranu**. Ukryte są też ekrany ustawień **Menu SandFly** i **Sterowanie czytaniem**.
 - Wstrzymywanie SandFly i opcja **Wznawianie SandFly** są niedostępne. Zobacz [](#pause).
 - **Pomoc i opinie** > **Samouczek SandFly** otwiera samouczek dla telewizora, jeśli jest dostępny. Na telewizorze bez samouczka ta pozycja nazywa się **Pomoc**.
 - Pozycja **Nowe funkcje w SandFly** nie jest widoczna.

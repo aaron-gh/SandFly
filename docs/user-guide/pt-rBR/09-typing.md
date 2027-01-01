@@ -10,7 +10,7 @@ Para abrir os ajustes de digitação, vá para **Digitação** nos ajustes do Sa
 
 - **Teclado falado**: o que o SandFly lê enquanto você digita com cada tipo de teclado. Veja [](#typing-keyboard-echo).
 - **Tocar duas vezes move o cursor para o início ou o fim**. Veja [](#typing-double-tap-cursor).
-- **Teclado na tela**: **Método de digitação** (com **Digitação no teclado de PIN**), **Deslizar de tecla em tecla com qualquer método de digitação**, **Atraso do gesto de tocar e segurar ao digitar**, **Manter as teclas pressionadas após o atraso do gesto de tocar e segurar**, **Atraso do foco de digitação** e **Anunciar teclas do teclado mais rapidamente**. Veja [](#typing-on-screen-keyboard).
+- **Teclado na tela**: **Método de digitação** (com **Digitação no teclado de PIN**), **Métodos de digitação para alternar**, **Deslizar de tecla em tecla com qualquer método de digitação**, **Atraso do gesto de tocar e segurar ao digitar**, **Manter as teclas pressionadas após o atraso do gesto de tocar e segurar**, **Atraso do foco de digitação**, **Anunciar teclas do teclado mais rapidamente**, **Sons de digitação** e **Falar teclas de senha sem fones de ouvido**. Veja [](#typing-on-screen-keyboard).
 - **Teclado físico**: aparece apenas enquanto um teclado físico está conectado. Veja [](#typing-physical-keyboard).
 - **Ortografia**: **Corretor ortográfico**, **Idioma do corretor ortográfico** e **Baixar dicionário** ou **Excluir dicionário**. Veja [](#keyboards-word-suggestions).
 - **Outras maneiras de digitar**: **Ditado**, **Teclado de escrita manual**, **Espera após escrever** e **Gestos do teclado de escrita manual**. Veja [](#typing-dictation) e [](#typing-handwriting).
@@ -29,7 +29,7 @@ Toque no teclado e deslize o dedo sobre as teclas. O SandFly lê cada tecla sob 
    - **Segure o dedo para selecionar qualquer tecla e levante. Toque duas vezes para Enter, Concluído ou Enviar.**: levantar o dedo digita qualquer tecla, exceto a tecla que envia ou confirma, como Enter, Concluído, Enviar, Pesquisar ou Ir, que precisa de um toque duplo. O SandFly reconhece essa tecla no Gboard. Em outros teclados, todas as teclas são digitadas quando você levanta o dedo.
    - **Toque em qualquer tecla para digitá-la ou segure o dedo para selecionar qualquer tecla e levante**: um toque rápido em uma tecla a digita na hora, então letras duplas rápidas são digitadas duas vezes. Manter um dedo no teclado explora as teclas, e levantar digita a tecla sob o dedo. Este método está disponível no Android 13 e posterior.
    - **Toque em qualquer tecla ou levante o dedo sobre ela para digitá-la, sem gestos no teclado**: um toque que começa no teclado nunca é um gesto, então o SandFly lê a tecla sob o seu dedo assim que ele toca a tela, sem esperar o **Atraso do foco de digitação**. Levantar o dedo digita a tecla, então um toque também a digita. O toque dividido continua digitando. Deslizes e toques duplos que começam no teclado não fazem nada. Este método está disponível no Android 13 e posterior.
-   - **Toque em qualquer tecla ou levante o dedo sobre ela para digitá-la, sem exploração de toque no teclado**: o teclado recebe os toques diretamente, como com o SandFly desativado. Um toque em uma tecla a digita, e levantar o dedo sobre uma tecla depois de deslizar até ela também. As teclas sob o seu dedo não são lidas; os caracteres digitados são falados conforme o ajuste em **Digitação** > **Teclado falado**. Os gestos e a exploração de toque funcionam no resto da tela. Os teclados do próprio SandFly mantêm a exploração de toque. Este método está disponível no Android 11 e posterior.
+   - **Toque em qualquer tecla ou levante o dedo sobre ela para digitá-la, sem exploração de toque no teclado**: o teclado recebe os toques diretamente, como com o SandFly desativado. Um toque em uma tecla a digita, e levantar o dedo sobre uma tecla depois de deslizar até ela também. As teclas sob o seu dedo não são lidas; os caracteres digitados são falados conforme o ajuste em **Digitação** > **Teclado falado**, e **Digitação** > **Sons de digitação** toca um som para cada um (veja [](#typing-sounds)). Os gestos e a exploração de toque funcionam no resto da tela. Os teclados do próprio SandFly mantêm a exploração de toque. Este método está disponível no Android 11 e posterior.
 
 Com qualquer método, você também pode usar o toque dividido: mantenha um dedo em uma tecla e toque na tela com outro dedo para digitá-la.
 
@@ -39,15 +39,22 @@ Com qualquer método, você também pode usar o toque dividido: mantenha um dedo
 - **Levantar para digitar**: levantar o dedo digita uma tecla, seja qual for o método de digitação.
 - **Tocar duas vezes**: uma tecla precisa de um toque duplo, seja qual for o método de digitação.
 
-Os teclados criados a partir do teclado de código aberto do Android, como HeliBoard, OpenBoard, FUTO Keyboard e Simple Keyboard, digitam eles mesmos a tecla sob o seu dedo quando você o levanta, seja qual for o método de digitação. Com esses teclados, o SandFly não digita a tecla de novo ao levantar o dedo.
+Alguns teclados criados a partir de versões mais antigas do teclado de código aberto do Android, como HeliBoard e OpenBoard, digitam eles mesmos a tecla sob o seu dedo quando você o levanta, seja qual for o método de digitação. Com esses teclados, o SandFly não digita a tecla de novo ao levantar o dedo.
 
 No Android 13 e posterior, escolher **Pressionar uma tecla para selecionar e depois levantar o dedo**, **Segure o dedo para selecionar qualquer tecla e levante. Toque duas vezes para Enter, Concluído ou Enviar.** ou **Toque em qualquer tecla para digitá-la ou segure o dedo para selecionar qualquer tecla e levante** define o **Atraso do foco de digitação** como 0,15 segundo. Veja [](#typing-focus-delay).
 
+#### Alternar métodos de digitação {#typing-method-switch}
+
+**Digitação** > **Métodos de digitação para alternar** escolhe os métodos de digitação que o comando **Menu de métodos de digitação** e o controle de leitura **Método de digitação** oferecem, na ordem de **Digitação** > **Método de digitação**. Todos os métodos vêm incluídos por padrão.
+
+- **Menu de métodos de digitação**, no grupo **Edição de texto** de **Comandos**, abre um menu com esses métodos, com ", em uso" depois do método em uso. Escolher um define **Digitação** > **Método de digitação**, e o SandFly diz o nome dele. Ele não tem gesto até você atribuir um.
+- O controle de leitura **Método de digitação**, desativado por padrão, define o próximo ou o anterior desses métodos com um deslize para cima ou para baixo, e o SandFly diz o nome dele. Com menos de dois métodos, o SandFly diz "Só um método de digitação para alternar" ou "Nenhum método de digitação para alternar" e o ajuste não muda. Adicione-o em **Controles de leitura**; veja [](#commands). Os comandos **Método de digitação: próximo valor** e **Método de digitação: valor anterior**, em **Valores de configurações**, fazem o mesmo sem selecionar o controle de leitura.
+
 #### Tocar e segurar uma tecla {#typing-touch-and-hold}
 
-**Digitação** > **Atraso do gesto de tocar e segurar ao digitar** define por quanto tempo você mantém o dedo em uma tecla antes de o SandFly fazer um toque longo nela, por exemplo, para abrir os caracteres alternativos de uma tecla. As opções são 0,5, 1, 2, 3 e 5 segundos; o padrão é 3 segundos. O ajuste não está disponível com o método de digitação **Pressionar uma tecla para selecionar e depois tocar duas vezes**.
+**Digitação** > **Atraso do gesto de tocar e segurar ao digitar** define por quanto tempo você mantém o dedo em uma tecla antes de o SandFly fazer um toque longo nela, por exemplo, para abrir os caracteres alternativos de uma tecla. As opções são **Desativado** e 0,5, 1, 2, 3 e 5 segundos; o padrão é 3 segundos. Com **Desativado**, uma tecla mantida pressionada nunca recebe um toque longo, e levantar o dedo a digita. O ajuste não está disponível com o método de digitação **Pressionar uma tecla para selecionar e depois tocar duas vezes**.
 
-Com **Digitação** > **Manter as teclas pressionadas após o atraso do gesto de tocar e segurar** ativado, o SandFly pressiona a tecla no fim do atraso e passa o resto do toque para o teclado, como faz um toque duplo seguido de toque e segure. O teclado então trata o toque como um toque longo próprio, como uma tecla Apagar que se repete enquanto é mantida pressionada. Isso vale com os métodos de digitar ao levantar o dedo, em todos os teclados, exceto o Gboard e o Pixelboard: nesses, as teclas recebem um toque longo, que abre o menu de caracteres alternativos. Vem desativado por padrão.
+Com **Digitação** > **Manter as teclas pressionadas após o atraso do gesto de tocar e segurar** ativado, o SandFly pressiona a tecla no fim do atraso e passa o resto do toque para o teclado, como faz um toque duplo seguido de toque e segure. O teclado então trata o toque como um toque longo próprio, como uma tecla Apagar que se repete enquanto é mantida pressionada. Isso vale com os métodos de digitar ao levantar o dedo, em todos os teclados, exceto o Gboard e o Pixelboard: nesses, as teclas recebem um toque longo, que abre o menu de caracteres alternativos. Não tem efeito enquanto **Atraso do gesto de tocar e segurar ao digitar** está **Desativado**. Vem desativado por padrão.
 
 #### Caracteres alternativos no Gboard {#typing-gboard-alternatives}
 
@@ -70,6 +77,16 @@ Você também pode alterar o atraso enquanto digita com o controle de leitura **
 #### Anunciar as teclas do teclado mais rapidamente {#typing-faster-keys}
 
 **Digitação** > **Anunciar teclas do teclado mais rapidamente** prepara a fala das teclas do teclado com antecedência, para reduzir o atraso antes de uma tecla ser lida. Vem desativado por padrão e só está disponível quando o Google Text-to-Speech é o mecanismo de fala.
+
+#### Sons de digitação {#typing-sounds}
+
+Com **Digitação** > **Sons de digitação** ativado, o SandFly toca um som para cada caractere que você digita ou exclui enquanto um teclado na tela está visível, com qualquer método de digitação: os sons de digitação do teclado em braille para um caractere, um espaço, uma nova linha e um caractere excluído. Isso é útil com **Toque em qualquer tecla ou levante o dedo sobre ela para digitá-la, sem exploração de toque no teclado**, em que o SandFly não lê as teclas sob o seu dedo. Uma palavra que o teclado substitui, como uma correção ou uma sugestão, não toca som. Os sons tocam enquanto o feedback de som está ativado, no volume dos sons do SandFly, e um tema sonoro pode substituí-los. Um som que o tema dá a **Caractere digitado** ou a outro som de digitação em **Sons para mais eventos** toca no lugar dele (veja [](#sound-themes-event-sounds)). O teclado em braille tem o próprio ajuste **Sons de digitação**. Vem desativado por padrão. Não existe em relógios.
+
+#### Falar teclas de senha sem fones de ouvido {#typing-password-keys}
+
+Em um campo de senha, o teclado AOSP e outros teclados criados a partir dele dão a todas as teclas o nome "Ponto" enquanto nenhum fone de ouvido está conectado, e por isso o SandFly diz "Ponto" para cada tecla que você explora. **Digitação** > **Falar teclas de senha sem fones de ouvido** ativa o ajuste do Android que faz esses teclados darem nome às teclas, como fazem com fones de ouvido, também pelo alto-falante do telefone. Desativá-lo desativa de novo o ajuste do Android. Os teclados que não leem o ajuste do Android não são afetados. Vem desativado por padrão.
+
+O ajuste precisa da permissão para alterar configurações seguras. Com o Shizuku em execução, ativar o interruptor concede essa permissão. Sem o Shizuku, o interruptor fica indisponível, e a descrição dele tem o comando adb que concede a permissão. Veja [](#updates-adb).
 
 #### Deslizes e o teclado {#typing-swipes-keyboard}
 
@@ -156,7 +173,8 @@ O grupo **Edição de texto** de **Comandos** também tem:
 - **Limpar texto**: exclui todo o texto do campo de edição.
 - **Copiar até o início do documento** e **Copiar até o fim do documento**: copiam o texto do cursor até o início ou o fim do texto no campo de edição, sem os espaços e as novas linhas das pontas. Com texto selecionado, a partir do início ou do fim da seleção.
 - **Excluir até o início do documento** e **Excluir até o fim do documento**: excluem o texto do cursor até o início ou o fim do texto no campo de edição, e o SandFly fala o texto excluído. Funcionam apenas no campo em que você está digitando; em outro campo, ou em um sem cursor, o SandFly diz "Nenhum cursor neste campo". Esses quatro comandos não funcionam em campos de senha, e quando o cursor já está no início ou no fim o SandFly diz "Início do campo" ou "Fim do campo". Os comandos de voz "copiar até o início" e "excluir até o fim" fazem o mesmo. Veja [](#voice-commands-editing).
-- **Contagem de caracteres**: lê o tamanho do texto, como "12 caracteres, 3 palavras". Em um campo de senha, apenas os caracteres são contados.
+- **Contagem de caracteres**: lê o tamanho do texto, como "12 caracteres, 3 palavras". Em um campo de senha, apenas os caracteres são contados. Com texto selecionado, o SandFly também diz quantos caracteres estão selecionados, como "120 caracteres, 20 palavras, 5 selecionados".
+- **Contagem de caracteres do item em foco**: lê o tamanho do texto do item em foco, como uma mensagem em uma lista, como faz **Contagem de caracteres**. Um item sem texto próprio, como uma linha de uma lista, conta os textos dos itens dentro dele. Em um campo de texto, ou em uma tecla do teclado, conta o campo de texto. Sem item em foco, o SandFly diz "Nenhum item tem foco". Para adicioná-lo ao menu do SandFly, veja [](#commands-edit-menu).
 - **Ler campo de edição**: lê todo o texto do campo de edição, ou "Vazio" e a dica quando ele não tem texto.
 - **Traduzir campo de edição**: substitui o texto do campo de edição, ou o texto selecionado, pela tradução dele. Veja [](#translation-text-field).
 - **Sugestões de ortografia/gramática**: abre as sugestões para o erro de digitação no cursor. O controle de leitura **Revisar** se move entre os erros. **Digitação** > **Ortografia** define qual corretor ortográfico os encontra; veja [](#keyboards-word-suggestions).
@@ -256,17 +274,17 @@ Em telefones com uma tecla de silenciar, como o Zinwa Q25, mantenha a tecla de s
 
 Vá para **Digitação** > **Ditado** > **Reconhecimento de fala** e escolha uma das opções a seguir:
 
-- **Automático**: o padrão. O SandFly usa o reconhecimento de fala do Google no dispositivo quando ele está instalado e tem o idioma do telefone; caso contrário, o Rambler, quando há uma chave de API do Gemini e o Rambler aceita o idioma; caso contrário, o GigaAM, para russo quando um modelo GigaAM está baixado; caso contrário, o Parakeet, para os idiomas dele quando um modelo Parakeet está baixado; caso contrário, o Whisper, quando um modelo está baixado; caso contrário, o reconhecimento de fala do Android. A tela mostra qual está em uso, como "Automático: Rambler".
+- **Automático**: o padrão. O SandFly usa o reconhecimento de fala do Google no dispositivo quando ele está instalado e tem o idioma do telefone; caso contrário, o Rambler, quando há uma chave de API do Gemini e o Rambler aceita o idioma; caso contrário, o GigaAM, para russo quando um modelo GigaAM está baixado ou foi adicionado como arquivo de modelo; caso contrário, o Parakeet, para os idiomas dele quando um modelo Parakeet está baixado; caso contrário, o Whisper, quando um modelo está baixado; caso contrário, o reconhecimento de fala do Android. A tela mostra qual está em uso, como "Automático: Rambler".
 - **Reconhecimento de fala do Google no dispositivo**: o reconhecedor do app Reconhecimento e síntese de fala, com os pacotes de idioma offline dele, no idioma do telefone. No Android 13 e posterior, ele acrescenta pontuação e letras maiúsculas enquanto **Pontuação automática** está ativada. Quando o idioma do telefone não tem pacote de idioma, a linha **Baixar** (idioma) **para reconhecimento no dispositivo** abre a tela de download do Reconhecimento e síntese de fala.
 - **Rambler (API do Gemini)**: o modelo Gemini 3.5 Transcribe, pela chave de API do Gemini definida em Serviços de IA. Ele remove palavras de preenchimento, resolve autocorreções e formata pontuação, números e listas. Para a chave de API do Gemini, veja [](#descriptions).
 - **Whisper**: reconhecimento no telefone, com um modelo Whisper baixado. Veja [](#typing-whisper-models).
-- **GigaAM (russo)**: reconhecimento de russo no telefone, com um modelo GigaAM baixado. O ditado em outros idiomas usa a próxima opção na ordem de **Automático**. Veja [](#typing-gigaam-models).
+- **GigaAM (russo)**: reconhecimento de russo no telefone, com um modelo GigaAM baixado ou um arquivo de modelo GigaAM. O ditado em outros idiomas usa a próxima opção na ordem de **Automático**. Veja [](#typing-gigaam-models).
 - **Parakeet (25 idiomas)**: reconhecimento de 25 idiomas europeus no telefone, com um modelo Parakeet baixado. Aparece apenas em telefones com processador ARM de 64 bits e 6 GB de memória ou mais. O Parakeet detecta qual dos idiomas dele está sendo falado. Ele é usado quando o idioma do teclado ou do telefone é um dos idiomas dele; o ditado em outros idiomas usa a próxima opção na ordem de **Automático**. Veja [](#typing-parakeet-models).
 - **Reconhecimento de fala do Android**: o serviço de reconhecimento de fala escolhido nas configurações do Android.
 
 Uma opção que não pode ser usada recorre à mesma ordem de **Automático**. O reconhecimento de fala do Android recomeça depois de cada pausa até você parar o ditado e pode tocar o som de início a cada vez. O reconhecimento de fala do Google no dispositivo, e o reconhecimento de fala do Android quando o serviço do Google é o escolhido nas configurações do Android, continuam durante as pausas no Android 13 e posterior e recomeçam a cada cinco minutos; em versões anteriores, recomeçam depois de cada pausa. Se o reconhecedor continua terminando na hora, sem nenhum texto, o ditado para. Se o Rambler não responde, a gravação é transcrita no telefone: russo com o GigaAM quando um modelo GigaAM está baixado; caso contrário, com o Parakeet para os idiomas dele quando um modelo Parakeet está baixado; caso contrário, com o Whisper quando um modelo está baixado.
 
-**Ditar** reconhece o idioma do teclado, como o idioma escolhido no Gboard, quando ele é diferente do idioma do telefone. Com **Idiomas do ditado** escolhidos, um idioma do teclado que não é um deles não é usado: **Ditar** reconhece o idioma do telefone ou, quando esse também não é um deles e só um está escolhido, esse idioma. O reconhecimento de fala do Google no dispositivo então precisa de um pacote de idioma para o idioma do teclado; sem ele, usa-se a próxima forma de reconhecer fala na ordem de **Automático**. Os comandos de voz e outras entradas de voz usam o idioma do telefone.
+**Ditar** reconhece o idioma do teclado, como o idioma escolhido no Gboard, quando ele é diferente do idioma do telefone. Com **Idiomas de ditado** escolhidos, um idioma do teclado que não é um deles não é usado: **Ditar** reconhece o idioma do telefone ou, quando esse também não é um deles e só um está escolhido, esse idioma. O reconhecimento de fala do Google no dispositivo então precisa de um pacote de idioma para o idioma do teclado; sem ele, usa-se a próxima forma de reconhecer fala na ordem de **Automático**. Com dois ou mais **Idiomas de ditado** escolhidos, o reconhecimento de fala do Google no dispositivo alterna entre esse idioma e os outros idiomas escolhidos que têm um pacote de idioma, no Android 14 e posterior. Os comandos de voz e outras entradas de voz usam o idioma do telefone.
 
 Com **Transcrição ao vivo do Rambler** ativada, o SandFly envia a gravação em fluxo enquanto você fala e recebe o texto até o momento a cada pausa, para que o texto seja digitado mais cedo depois que você parar. Se o fluxo falha, o SandFly envia a gravação inteira quando você para. Vem ativada por padrão e só aparece quando há uma chave de API do Gemini.
 
@@ -284,7 +302,7 @@ Para usar um modelo:
 1. Escolha um modelo. O SandFly o baixa, depois de uma confirmação quando se usa dados móveis.
 2. Para mudar para outro modelo baixado, escolha-o e depois escolha **Usar**. Para remover um modelo, escolha-o e depois escolha **Excluir**.
 
-O primeiro modelo que você baixa é o que é usado. O Whisper reconhece o idioma descrito em [](#typing-speech-recognition). Com dois ou mais **Idiomas do ditado** escolhidos, um modelo multilíngue detecta qual deles está sendo falado e reconhece esse idioma. Os modelos apenas em inglês reconhecem inglês.
+O primeiro modelo que você baixa é o que é usado. O Whisper reconhece o idioma descrito em [](#typing-speech-recognition). Com dois ou mais **Idiomas de ditado** escolhidos, um modelo multilíngue detecta qual deles está sendo falado e reconhece esse idioma. Os modelos apenas em inglês reconhecem inglês.
 
 **Arquivo de modelo** adiciona um modelo Whisper seu, no formato whisper.cpp, como um treinado para um idioma, a partir dos arquivos do telefone, com até 4 GB. Depois de adicionado, você pode usá-lo, substituí-lo com **Escolher outro arquivo** ou excluí-lo. Um arquivo que não é um modelo whisper.cpp é recusado.
 
@@ -292,12 +310,15 @@ O primeiro modelo que você baixa é o que é usado. O Whisper reconhece o idiom
 
 #### Modelos do GigaAM {#typing-gigaam-models}
 
-O GigaAM v3, da Sber, reconhece russo no telefone, com pontuação, letras maiúsculas e números como dígitos, então a gravação fica no telefone. **Digitação** > **Ditado** > **Modelos GigaAM (russo)** lista os modelos para baixar:
+O GigaAM, da Sber, reconhece russo no telefone, com pontuação, letras maiúsculas e números como dígitos, então a gravação fica no telefone. **Digitação** > **Ditado** > **Modelos GigaAM (russo)** lista os modelos para baixar:
 
-- **GigaAM v3 (8-bit)** (249 MB): o mais preciso.
+- **GigaAM v4 (8-bit)** (263 MB): a versão mais recente, que também reconhece palavras em inglês.
+- **GigaAM v3 (8-bit)** (249 MB): mais preciso que a versão de 4 bits.
 - **GigaAM v3 (4-bit)** (154 MB): menor, com uma letra maiúscula faltando de vez em quando.
 
 Baixe, troque e exclua os modelos como com os modelos do Whisper. O primeiro modelo que você baixa é o que é usado. O GigaAM roda na CPU e transcreve gravações longas em partes de até 20 segundos, divididas nas pausas.
+
+**Arquivo de modelo** adiciona um modelo GigaAM v3 ou v4 próprio no formato GGUF do CrispASR, como outra quantização ou uma versão sem pontuação, a partir dos arquivos do telefone, com até 4 GB. Depois de adicionado, você pode usá-lo, substituí-lo com **Escolher outro arquivo** ou excluí-lo. Um arquivo que o GigaAM não consegue carregar é recusado.
 
 #### Modelos do Parakeet {#typing-parakeet-models}
 
@@ -309,11 +330,11 @@ O Parakeet precisa de um telefone com processador ARM de 64 bits e 6 GB de memó
 
 #### Corrigir o ditado com IA {#typing-dictation-correction}
 
-Com **Digitação** > **Ditado** > **Corrigir ditado com IA** ativado, o SandFly envia o texto do reconhecimento do Google no dispositivo, do GigaAM, do Parakeet, do Whisper ou do reconhecimento de fala do Android a um serviço de IA antes de digitá-lo, com até 300 caracteres do texto antes do cursor. O serviço remove palavras de preenchimento, gagueiras e começos falsos, resolve autocorreções ("dois, não, três" vira "três"), acrescenta pontuação e letras maiúsculas, corrige palavras mal ouvidas e formata números, datas e listas. Vem ativado por padrão. O texto do Rambler não é enviado de novo, e o ditado em um campo de senha não é enviado.
+Com **Digitação** > **Ditado** > **Corrigir ditado com IA** ativado, o SandFly envia o texto do reconhecimento do Google no dispositivo, do GigaAM, do Parakeet, do Whisper ou do reconhecimento de fala do Android a um serviço de IA antes de digitá-lo, com até 300 caracteres do texto antes do cursor. O serviço remove palavras de preenchimento, gagueiras e começos falsos, resolve autocorreções ("dois, não, três" vira "três"), acrescenta pontuação e letras maiúsculas, corrige palavras mal ouvidas e formata números, datas e listas. Vem ativado por padrão. O texto do Rambler não é enviado de novo, por isso as **Instruções de correção** não valem para ele, e o ditado em um campo de senha não é enviado.
 
 - **Serviço de IA para ditado**: **O mesmo de Serviços de IA** (o padrão), qualquer serviço de IA configurado ou **IA no dispositivo** quando o modelo dela está baixado. Com a IA no dispositivo, todo o ditado fica no telefone. Veja [](#descriptions).
-- **Instruções de correção**: as instruções que o serviço de IA recebe, como um idioma ou um estilo. O campo começa com as instruções internas. Salvá-lo sem alterações ou vazio mantém as instruções internas.
-- **Idiomas do ditado**: os idiomas em que você dita. Eles são enviados ao Rambler e ao serviço de IA que corrige o ditado, para que a fala seja escrita no próprio idioma e na própria escrita, limitam o idioma do teclado que **Ditar** reconhece (veja [](#typing-dictation)) e, com dois ou mais escolhidos, o Whisper detecta qual deles está sendo falado (veja [](#typing-whisper-models)). Nenhum por padrão: o idioma é detectado. Se o Rambler não aceita um dos idiomas escolhidos, ele detecta o idioma. Os comandos de voz não usam esse ajuste.
+- **Instruções de correção**: as instruções que o serviço de IA recebe, como um idioma ou um estilo. O campo começa com as instruções internas. Salvá-lo sem alterações ou vazio mantém as instruções internas. As instruções substituem as internas; depois delas vêm o texto antes do cursor, após "Text already in the field before the cursor, for context only:", e a fala reconhecida, após "Recognized speech:", cada um entre aspas triplas ("""). Instruções que se referem ao texto por outros marcadores, como tags, precisam se referir a estes no lugar.
+- **Idiomas de ditado**: os idiomas em que você dita. Eles são enviados ao Rambler e ao serviço de IA que corrige o ditado, para que a fala seja escrita no próprio idioma e na própria escrita, limitam o idioma do teclado que **Ditar** reconhece (veja [](#typing-dictation)) e, com dois ou mais escolhidos, o Whisper detecta qual deles está sendo falado (veja [](#typing-whisper-models)) e, no Android 14 e posterior, o reconhecimento de fala do Google no dispositivo alterna entre os que têm um pacote de idioma enquanto você fala, para que você possa misturá-los em um só ditado. Nenhum por padrão: o idioma é detectado. Se o Rambler não aceita um dos idiomas escolhidos, ele detecta o idioma. Os comandos de voz não usam esse ajuste.
 
 Se o serviço não responde em 20 segundos (60 segundos para a IA no dispositivo), ou devolve um texto muito mais longo que a fala, o SandFly digita o texto como foi reconhecido. Executar **Ditar** antes de o serviço responder faz o mesmo na hora.
 
@@ -363,11 +384,11 @@ Um dedo escreve. Gestos com dois a quatro dedos executam ações. Estes são os 
 
 **Digitação** > **Teclado falado** > **Teclado de escrita manual** define o que o teclado lê enquanto você digita: cada escrita, cada palavra quando um espaço ou uma nova linha a termina, ambas ou nada. Os caracteres excluídos e as interpretações que substituem a última escrita são lidos seja qual for o eco. Em campos de edição do SandFly, o texto antes do cursor não é lido, e uma exclusão é lida apenas como "Excluído".
 
-Enquanto o teclado de escrita manual está visível, só são executados os comandos que não abrem nenhuma janela, como os de navegação e os controles de leitura.
+Enquanto o teclado de escrita manual está visível, só são executados os comandos que não abrem nenhuma janela, como os de navegação e os controles de leitura, também quando gestos do teclado de escrita manual os executam.
 
 #### Alterar os gestos do teclado de escrita manual {#typing-handwriting-gestures}
 
-**Digitação** > **Gestos do teclado de escrita manual** define a ação de cada gesto: um toque, toque duplo ou toque triplo, ou um deslize para cima, para baixo, para a esquerda ou para a direita, com dois, três ou quatro dedos. Os gestos que não estão na tabela acima vêm com **Nenhuma ação** por padrão. O teclado lê os gestos quando abre.
+**Digitação** > **Gestos do teclado de escrita manual** define o que cada gesto executa: um toque, toque duplo ou toque triplo, ou um deslize para cima, para baixo, para a esquerda ou para a direita, com dois, três ou quatro dedos. Escolha uma ação do teclado, ou **Comando do SandFly** e depois um comando nas listas de comandos do SandFly. Os gestos que não estão na tabela acima vêm com **Nenhuma ação** por padrão. O teclado lê os gestos quando abre.
 
 Quando um toque duplo ou triplo tem uma ação, um toque com o mesmo número de dedos espera o próximo toque antes de executar a ação dele.
 
@@ -381,7 +402,9 @@ As ações são:
 - **Selecionar tudo**, que também ativa o modo de seleção, **Recortar**, **Copiar**, **Colar** e **Selecionar tudo e excluir**. Recortar e copiar colocam o texto no histórico da área de transferência. Veja [](#typing-clipboard-history).
 - **Abrir o tutorial**, **Ocultar o teclado**, **Próximo teclado** e **Teclado anterior**.
 
-O tutorial ensina os gestos padrão. Em campos de edição do SandFly, só são executados **Selecionar tudo**, **Recortar**, **Copiar**, **Colar** e **Selecionar tudo e excluir**, e nada é lido.
+Um gesto que recebe um comando do SandFly o executa como um gesto do SandFly, se o comando não abre nenhuma janela. Os comandos de controle de leitura agem no campo de texto, como com outros teclados: por exemplo, dê a dois gestos **Mover o controle de leitura para baixo ou para frente** e **Mover o controle de leitura para cima ou para trás** para mover por caracteres, palavras, linhas ou parágrafos, e escolha o controle de leitura com **Próximo controle de leitura** e **Controle de leitura anterior**. Um comando também pode receber um gesto do teclado de escrita manual em **Comandos** > um comando > **Gestos do teclado de escrita manual**. Veja [](#commands).
+
+O tutorial ensina os gestos padrão. Em campos de edição do SandFly, das ações só são executadas **Selecionar tudo**, **Recortar**, **Copiar**, **Colar** e **Selecionar tudo e excluir**, e nada é lido.
 
 ### Teclados físicos {#typing-physical-keyboard}
 

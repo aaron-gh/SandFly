@@ -222,6 +222,8 @@ Enquanto a pesquisa de apps está aberta, as teclas não chegam ao app na tela. 
 
 Para a pesquisa de apps em braille, veja [](#braille-commands-apps).
 
+Para digitar um comando de voz no teclado, veja [](#voice-commands-typed).
+
 ### Prática de teclado {#keyboards-practice}
 
 Enquanto a prática de teclado está ativada, o SandFly diz cada tecla que você pressiona e o comando que ela executa, e não executa nada. As teclas não chegam aos apps. Use-a para aprender as teclas de um teclado e os atalhos do seu mapa de teclado.
@@ -256,7 +258,7 @@ O atalho padrão de **Ativar ou desativar o modo de navegação** é:
 | Teclas únicas de celular com teclado | Tecla do SandFly pressionada duas vezes; tecla do SandFly + Q com Alt como tecla do SandFly |
 | Uma mão de celular com teclado | Tecla do SandFly mantida pressionada |
 
-O SandFly diz "Modo de navegação ativado" ou "Modo de navegação desativado". Para tocar um som no lugar, defina **Verbosidade** > **Anunciar quando o modo de navegação é ativado ou desativado** como **Tocar som**.
+O SandFly diz "Modo de navegação ativado" ou "Modo de navegação desativado". Para tocar um som no lugar, defina **Verbosidade** > **Anunciar quando o modo de navegação é ativado ou desativado** como **Tocar som**, ou como **Tocar som e falar** para os dois.
 
 Nos mapas de teclado de celular com teclado, os comandos que precisam do modo de navegação em outros mapas funcionam sem ele. No mapa de teclas únicas de celular com teclado, o modo de navegação muda o que as letras fazem: B, C, D, I, K, L, R, T, U, V, X e as teclas numéricas de 1 a 6 se movem como no modo de navegação do mapa de teclado do SandFly, e H, F, E e G se movem por título, controle, campo de edição e imagem, dentro e fora do modo de navegação. A tecla do SandFly com uma dessas letras executa o atalho dela fora do modo de navegação, como tecla do SandFly + B para o fim da tela e tecla do SandFly + K para mover pelo controle de leitura. K e Shift + K no modo de navegação são **Navegar para o próximo link, segunda tecla** e **Navegar para o link anterior, segunda tecla** em **Atalhos do teclado**. O mapa de uma mão de celular com teclado tem as mesmas letras, mantidas pressionadas em vez de Shift + a letra para voltar, como B mantida para o botão anterior; para executar o atalho de uma letra fora do modo de navegação, desative o modo de navegação. Veja [](#keyboards-phones).
 
@@ -451,7 +453,7 @@ Com Sym como tecla do SandFly, a camada de símbolos do teclado não fica dispon
 - **Digitação ao manter uma tecla pressionada**: o que uma tecla mantida pressionada digita com o teclado do SandFly.
 - **Caracteres por pressionamento duplo**: o que uma tecla pressionada duas vezes digita com o teclado do SandFly. Veja [](#keyboards-double-press).
 - **Espaço duplo digita um ponto final**: com o teclado do SandFly, Espaço pressionada duas vezes depois de uma palavra digita um ponto final e um espaço. Desativado por padrão.
-- **Entrada em braille**, **Pressionamentos das teclas braille** e **Teclas braille**: com o teclado do SandFly, seis teclas digitam células braille. **Entrada em braille** vem desativada por padrão. Veja [](#keyboards-braille-input).
+- **Entrada em braille**, **Pressionamentos das teclas braille** e **Teclas braille**: seis teclas digitam células braille. **Entrada em braille** vem desativada por padrão. Veja [](#keyboards-braille-input).
 - **Contrações UEB** e **Abreviações**: com o teclado do SandFly, Espaço ou Enter depois de uma abreviação digita o texto que ela representa, como today para td. **Contrações UEB** vem desativado por padrão. Veja [](#keyboards-abbreviations).
 - **Correção automática**, **Sugestões de palavras**, **Sugestões da próxima palavra**, **Falar sugestão**, **Enter digita a sugestão falada**, **Idioma da lista de palavras** e **Excluir palavras aprendidas**: correções e sugestões para a palavra que está sendo digitada com o teclado do SandFly e para as palavras que provavelmente virão a seguir. **Correção automática**, **Sugestões de palavras** e **Sugestões da próxima palavra** vêm desativadas por padrão. Veja [](#keyboards-word-suggestions).
 - **Idiomas do teclado**: os idiomas entre os quais Ctrl + Espaço alterna com o teclado do SandFly. Nenhum por padrão. Veja [](#keyboards-languages).
@@ -507,7 +509,7 @@ Os pressionamentos duplos não valem em campos de senha.
 
 #### Entrada em braille {#keyboards-braille-input}
 
-Com **Digitação** > **Teclado físico** > **Entrada em braille** ativada, seis teclas do teclado físico passam a ser teclas braille, e o teclado SandFly digita braille com elas. As celas passam pela tabela braille e pelo grau do teclado braille, então o braille contraído funciona como na tela. Consulte [](#braille-keyboard-languages). A entrada em braille vem desativada por padrão.
+Com **Digitação** > **Teclado físico** > **Entrada em braille** ativada, seis teclas do teclado físico passam a ser teclas braille que digitam braille em campos de edição. No Android 13 e posterior, isso funciona com qualquer teclado em uso; no Android 12 e anterior, exige o teclado SandFly. As celas passam pela tabela braille e pelo grau do teclado braille, então o braille contraído funciona como na tela. Consulte [](#braille-keyboard-languages). A entrada em braille vem desativada por padrão.
 
 **Teclas braille** define quais teclas são os pontos:
 
@@ -540,6 +542,8 @@ Uma abreviação digitada em minúsculas é expandida como está. Uma digitada c
 Para desfazer uma expansão, pressione Backspace logo depois dela. A abreviação volta como foi digitada, com o espaço, e o SandFly diz "td, expansão desfeita".
 
 Com **Falar sugestão** ativado, o teclado fala o texto de uma abreviação enquanto você a digita. **Correção automática** deixa as abreviações como digitadas. As abreviações não são usadas em campos de senha, de endereço de e-mail, de endereço da web e de número, nem em campos marcados para não ter sugestões.
+
+Com **Braille** > **Teclado em braille** > **Expandir abreviações** ativado, o teclado em braille na tela também expande as suas abreviações, sem as contrações UEB. Veja [](#braille-keyboard-abbreviations).
 
 #### Pesquisar emojis e escolher símbolos {#keyboards-emoji}
 
@@ -611,7 +615,7 @@ Sem teclas de seta, use os comandos **Próxima sugestão de palavra**, **Sugest�
 
 Para digitar em mais de um idioma com o teclado SandFly, marque dois ou mais idiomas em **Digitação** > **Teclado físico** > **Idiomas do teclado**. Os idiomas são os das listas de palavras.
 
-Enquanto o teclado SandFly digita em um campo de edição, Ctrl + Espaço muda para o próximo desses idiomas, e Ctrl + Shift + Espaço para o anterior. O SandFly diz o nome do idioma, como "Español". O idioma passa a ser o **Idioma da lista de palavras**, então a correção automática e as sugestões de palavras usam as palavras dele, e o corretor ortográfico também, enquanto **Idioma do corretor ortográfico** é **Idioma da lista de palavras**.
+Enquanto o teclado SandFly digita em um campo de edição, Ctrl + Espaço muda para o próximo desses idiomas, e Ctrl + Shift + Espaço para o anterior. O SandFly diz o nome do idioma, como "Español". O idioma passa a ser o **Idioma da lista de palavras**, então a correção automática e as sugestões de palavras usam as palavras dele, e o corretor ortográfico também, enquanto **Idioma do corretor ortográfico** é **Idioma da lista de palavras**. O teclado falado dos caracteres e das palavras que você digita e exclui é lido na voz do idioma, quando o idioma está em **Fala** > **Vozes por idioma** e **Alternar idioma automaticamente** está ativado. Veja [](#speech-voices-by-language).
 
 No Android 14 e posterior, o teclado SandFly tem uma entrada para cada um desses idiomas no seletor de teclado do Android, e o layout do teclado físico muda com o idioma. Um **Idioma da lista de palavras** que não está marcado muda para o primeiro idioma marcado. Para um teclado sem layout próprio, o Android escolhe o layout do idioma, como espanhol para Español. Para escolher outro, abra **Digitação** > **Teclado físico** > **Configurações do teclado físico do Android**, selecione o teclado e escolha um layout para cada idioma do teclado SandFly. Escolher um idioma do teclado SandFly no seletor de teclado do Android também muda o idioma. Em versões anteriores do Android, o layout definido nas configurações do Android permanece o mesmo para todos os idiomas.
 

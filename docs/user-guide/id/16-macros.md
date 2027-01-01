@@ -15,7 +15,7 @@ Anda membuat makro di **Makro** pada setelan SandFly, dengan menambahkan langkah
 
 Untuk membuat langkah dengan merekam tindakan Anda, lihat [](#macros-record).
 
-Untuk membuat makro yang hanya berjalan di aplikasi yang sedang tampil, buka menu SandFly dan pilih **Tambahkan makro untuk aplikasi ini**, atau jalankan perintah dengan nama yang sama. SandFly membuka daftar makro aplikasi tersebut di **Makro** dan meminta nama makro baru. Item ini tidak ditampilkan di layar kunci atau saat SandFly sedang tampil.
+Untuk membuat makro yang hanya berjalan di aplikasi yang sedang tampil, buka menu SandFly dan pilih **Tambahkan makro untuk aplikasi ini**, atau jalankan perintah dengan nama yang sama. SandFly membuka daftar makro aplikasi tersebut di **Makro** dan meminta nama makro baru. Item ini tidak ditampilkan di layar kunci atau saat SandFly sedang tampil. **Tambahkan makro** di kategori **Makro** pada layar sebuah aplikasi di **Gerakan** > **Gerakan di aplikasi** melakukan hal yang sama untuk aplikasi itu; lihat [](#gestures-in-apps).
 
 ### Layar Makro {#macros-screen}
 
@@ -33,6 +33,8 @@ Layar **Makro** memiliki:
 - **Aplikasi**: setiap aplikasi dengan makro, beserta jumlah makronya. Pilih aplikasi untuk membuka daftarnya.
 
 Daftar makro suatu aplikasi memiliki **Tambahkan makro**, **Tambahkan folder**, **Ekspor ke file**, folder makro aplikasi, dan makro aplikasi di luar folder.
+
+Setiap makro di daftar memiliki tindakan aksesibilitas **Pindahkan ke atas**, **Pindahkan ke bawah**, **Pindahkan ke paling atas**, **Pindahkan ke paling bawah**, dan **Pindahkan sebelum…**, yang memindahkannya di daftar itu. **Pindahkan sebelum…** mencantumkan makro lain di daftar, lalu memindahkan makro tepat sebelum makro yang Anda pilih. Makro yang dipindahkan berada tepat sebelum atau sesudah makro yang dilewatinya, juga di menu **Tindakan**, menu foldernya, dan kategori **Makro** pada **Perintah**.
 
 Makro juga disimpan dalam cadangan setelan. Lihat [](#profiles).
 

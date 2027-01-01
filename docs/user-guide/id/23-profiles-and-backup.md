@@ -11,7 +11,7 @@ Profil setelan hanya menyimpan setelan yang diubah di dalamnya. Setelan lain tet
 Profil dapat digunakan dengan dua cara:
 
 - **Gunakan sekarang** menggunakan profil di semua tempat, sampai Anda menghentikannya. Dengan cara ini, hanya satu profil dapat digunakan dalam satu waktu. Lihat [](#profiles-use).
-- **Gunakan otomatis** dan **Aplikasi** menggunakan profil di konten web, selama pembacaan berkelanjutan, saat mengedit teks, dalam mode pemilihan, di aplikasi yang Anda pilih, atau saat keyboard yang Anda pilih ditampilkan. Lihat [](#profiles-automatic).
+- **Gunakan otomatis** dan **Aplikasi** menggunakan profil di konten web, selama pembacaan berkelanjutan, saat mengedit teks, dalam mode pemilihan, saat perintah braille ditampilkan, di aplikasi yang Anda pilih, atau saat keyboard yang Anda pilih ditampilkan. Lihat [](#profiles-automatic).
 
 Profil dapat menyimpan setelan utama SandFly, setelan keyboard braille, dan setelan penampil braille, termasuk gerakan, pintasan keyboard, profil gerakan, dan profil gerakan yang sedang digunakan. Profil tidak menyimpan kunci API, lisensi SandFly Pro, waktu pemeriksaan pembaruan terakhir, skrip yang terinstal beserta setelannya, draf tema suara, atau status ponsel ini, seperti tutorial dan dialog yang sudah pernah ditampilkan.
 
@@ -69,6 +69,7 @@ Di layar profil:
 - **Gunakan otomatis** > **Pembacaan berkelanjutan**: menggunakan profil selama pembacaan berkelanjutan, seperti Baca dari atas.
 - **Gunakan otomatis** > **Pengeditan teks**: menggunakan profil saat fokus berada di kolom teks, atau di keyboard yang mengetik di dalamnya.
 - **Gunakan otomatis** > **Mode pemilihan teks**: menggunakan profil saat mode pemilihan aktif. Lihat [](#typing-select-text).
+- **Gunakan otomatis** > **Perintah braille**: menggunakan profil saat perintah braille ditampilkan di layar, termasuk pencarian aplikasi dan **Temukan teks** yang dimulai dari sana. Penggunaan berhenti saat perintah braille ditutup, juga saat ditutup untuk keyboard braille. Memerlukan Android 11 atau lebih baru. Lihat [](#braille-commands).
 - **Aplikasi** > **Tambahkan aplikasi**: menggunakan profil saat aplikasi yang Anda pilih ditampilkan. Untuk menghapus aplikasi, pilih aplikasi tersebut, lalu pilih **Hapus**.
 - **Keyboard** > **Tambahkan keyboard**: menggunakan profil saat keyboard yang Anda pilih ditampilkan. Daftar ini memuat keyboard yang diaktifkan di setelan Android. Untuk menghapus keyboard, pilih keyboard tersebut, lalu pilih **Hapus**.
 
@@ -169,9 +170,9 @@ File item tidak tersedia di jam tangan.
 2. Pilih **Impor dari file**.
 3. Pilih file item.
 
-SandFly mengimpor semua item dalam file, dari layar mana pun Anda mengimpornya, kecuali di layar **Gerakan**, tempat profil gerakan mengubah gerakan pada tata letak yang sedang digunakan; lihat [](#gestures-files). SandFly menyebutkan apa yang diimpor, seperti "Mengimpor 2 makro, 1 profil gerakan". Item yang diimpor menggantikan item sejenis dengan nama yang sama, tanpa membedakan huruf besar/kecil. Item lainnya tetap ada. Entri kamus menggantikan entri dengan teks pencarian yang sama di aplikasi yang sama. Karakter braille kustom menggantikan karakter dengan teks yang sama di tabel braille yang sama. Perintah suara kustom menggantikan perintah dengan frasa yang sama. Peta tombol yang diimpor selalu menjadi peta tombol kustom.
+SandFly mengimpor semua item dalam file, dari layar mana pun Anda mengimpornya, kecuali di layar **Gerakan**, tempat profil gerakan mengubah gerakan pada tata letak yang sedang digunakan; lihat [](#gestures-files). SandFly menyebutkan apa yang diimpor, seperti "Mengimpor 2 makro, 1 profil gerakan". Item yang diimpor menggantikan item sejenis dengan nama yang sama, tanpa membedakan huruf besar/kecil. Item lainnya tetap ada. Entri kamus menggantikan entri dengan teks pencarian yang sama di aplikasi dan mesin text-to-speech yang sama. Jika entri seperti itu memiliki pengganti yang berbeda, SandFly menanyakannya terlebih dahulu: **Ganti** mengimpor entri dari file sebagai gantinya, dan **Pertahankan yang ada** mempertahankan entri di ponsel ini dan hanya mengimpor entri lainnya. Karakter braille kustom menggantikan karakter dengan teks yang sama di tabel braille yang sama. Perintah suara kustom menggantikan perintah dengan frasa yang sama. Peta tombol yang diimpor selalu menjadi peta tombol kustom.
 
-Setelah impor selesai, SandFly mencantumkan apa yang dilewati, seperti perintah, gerakan, tombol, dan setelan yang tidak dikenal, serta ekspresi reguler yang ditolak. Jika file yang dipilih adalah file setelan, SandFly mengucapkan "Ini adalah file setelan. Impor melalui Cadangkan dan pulihkan > Impor setelan".
+Setelah impor selesai, SandFly mencantumkan apa yang dilewati, seperti perintah, gerakan, tombol, dan setelan yang tidak dikenal, serta ekspresi reguler yang ditolak. Jika file yang dipilih adalah file setelan, SandFly mengucapkan "Ini adalah file setelan. Impor melalui Cadangkan dan pulihkan > Impor setelan". File item adalah teks UTF-8; SandFly tidak mengimpor file dengan encoding lain, dan mengucapkan "File ini bukan teks UTF-8 dan tidak diimpor". Pesan tentang file yang tidak diimpor, atau tentang item yang dilewati, ditampilkan dalam dialog.
 
 #### Membagikan item di direktori SandFly {#profiles-item-directory}
 

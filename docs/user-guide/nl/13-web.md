@@ -100,7 +100,7 @@ Met **Leesinstellingen** > **Leesinstelling automatisch wijzigen** aan selecteer
 
 ### Browsemodus {#web-browse-mode}
 
-De browsemodus verandert wat de toetsen van een fysiek toetsenbord en de opdrachten van een brailleleesregel doen. Met de browsemodus aan bewegen losse toetsen per element, zoals H voor de volgende kop, in plaats van naar de pagina te gaan. Met de browsemodus uit gaan toetsen naar de pagina, om te typen in tekstvelden en voor bedieningselementen die de pijltoetsen gebruiken. SandFly zegt "Browsemodus aan" of "Browsemodus uit" als deze verandert. **Uitgebreidheidsniveau** > **Browsemodus aan of uit melden** stelt **Geluid afspelen** in om in plaats daarvan een geluid af te spelen, of **Uit**.
+De browsemodus verandert wat de toetsen van een fysiek toetsenbord en de opdrachten van een brailleleesregel doen. Met de browsemodus aan bewegen losse toetsen per element, zoals H voor de volgende kop, in plaats van naar de pagina te gaan. Met de browsemodus uit gaan toetsen naar de pagina, om te typen in tekstvelden en voor bedieningselementen die de pijltoetsen gebruiken. SandFly zegt "Browsemodus aan" of "Browsemodus uit" als deze verandert. **Uitgebreidheidsniveau** > **Browsemodus aan of uit melden** stelt **Geluid afspelen** in om in plaats daarvan een geluid af te spelen, **Geluid afspelen en uitspreken** voor beide, of **Uit**.
 
 Gebruik de opdracht **Browsemodus aan- of uitzetten**, in de categorie **Web**, om de browsemodus aan of uit te zetten; je kunt deze aan een gebaar toewijzen. Elke keymap heeft hiervoor ook een sneltoets. Zie [](#keyboards).
 

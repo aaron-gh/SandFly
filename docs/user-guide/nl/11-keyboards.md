@@ -222,6 +222,8 @@ Terwijl het zoeken naar apps open is, bereiken toetsen de app op het scherm niet
 
 Zie [](#braille-commands-apps) voor het zoeken naar apps in braille.
 
+Om een spraakopdracht op het toetsenbord te typen, zie [](#voice-commands-typed).
+
 ### Toetsenbordoefening {#keyboards-practice}
 
 Terwijl de toetsenbordoefening aanstaat, zegt SandFly elke toets die je indrukt en de opdracht die de toets uitvoert, en voert niets uit. Toetsen bereiken de apps niet. Gebruik dit om de toetsen van een toetsenbord en de sneltoetsen van je keymap te leren.
@@ -256,7 +258,7 @@ De standaardsneltoets van **Browsemodus aan- of uitzetten** is:
 | Enkeltoets-keymap voor toetsenbordtelefoons | SandFly-toets twee keer indrukken; SandFly-toets + Q met Alt als SandFly-toets |
 | Eenhandige keymap voor toetsenbordtelefoons | SandFly-toets ingedrukt gehouden |
 
-SandFly zegt "Browsemodus aan" of "Browsemodus uit". Om in plaats daarvan een geluid af te spelen, stel je **Uitgebreidheidsniveau** > **Browsemodus aan of uit melden** in op **Geluid afspelen**.
+SandFly zegt "Browsemodus aan" of "Browsemodus uit". Om in plaats daarvan een geluid af te spelen, stel je **Uitgebreidheidsniveau** > **Browsemodus aan of uit melden** in op **Geluid afspelen**, of op **Geluid afspelen en uitspreken** voor beide.
 
 In de toetsenbordtelefoon-keymaps werken de opdrachten die in andere keymaps de browsemodus nodig hebben, ook zonder die modus. In de enkeltoets-keymap voor toetsenbordtelefoons verandert de browsemodus wat letters doen: B, C, D, I, K, L, R, T, U, V, X en de cijfertoetsen 1 tot 6 bewegen zoals in de browsemodus van de SandFly-keymap, en H, F, E en G bewegen per kop, bedieningselement, bewerkingsveld en afbeelding, in en buiten de browsemodus. De SandFly-toets met een van deze letters voert de sneltoets uit die de letter buiten de browsemodus heeft, zoals SandFly-toets + B voor de onderkant van het scherm en SandFly-toets + K om op de leesinstelling te bewegen. K en Shift + K in de browsemodus zijn **Naar volgende link gaan, tweede toets** en **Naar vorige link gaan, tweede toets** in **Sneltoetsen**. De eenhandige keymap voor toetsenbordtelefoons heeft dezelfde letters, ingedrukt gehouden in plaats van Shift + de letter om terug te gaan, zoals B ingedrukt gehouden voor de vorige knop; zet de browsemodus uit om de sneltoets van een letter buiten de browsemodus uit te voeren. Zie [](#keyboards-phones).
 
@@ -451,7 +453,7 @@ Met Sym als SandFly-toets is de symboollaag van het toetsenbord niet beschikbaar
 - **Invoer bij ingedrukte toets**: wat een vastgehouden toets typt met het SandFly-toetsenbord.
 - **Tekens bij twee keer drukken**: wat een twee keer ingedrukte toets typt met het SandFly-toetsenbord. Zie [](#keyboards-double-press).
 - **Twee keer spatie typt een punt**: met het SandFly-toetsenbord typt spatie die twee keer na een woord wordt ingedrukt een punt en een spatie. Standaard uit.
-- **Braille-invoer**, **Indrukken van brailletoetsen** en **Brailletoetsen**: met het SandFly-toetsenbord typen zes toetsen braillecellen. **Braille-invoer** staat standaard uit. Zie [](#keyboards-braille-input).
+- **Braille-invoer**, **Indrukken van brailletoetsen** en **Brailletoetsen**: zes toetsen typen braillecellen. **Braille-invoer** staat standaard uit. Zie [](#keyboards-braille-input).
 - **UEB-verkortingen** en **Afkortingen**: met het SandFly-toetsenbord typt spatie of Enter na een afkorting de tekst waarvoor die staat, zoals today voor td. **UEB-verkortingen** staat standaard uit. Zie [](#keyboards-abbreviations).
 - **Autocorrectie**, **Woordsuggesties**, **Suggesties voor volgend woord**, **Suggestie uitspreken**, **Enter typt de uitgesproken suggestie**, **Taal van de woordenlijst** en **Geleerde woorden verwijderen**: correcties en suggesties voor het woord dat met het SandFly-toetsenbord wordt getypt, en de woorden die waarschijnlijk volgen. **Autocorrectie**, **Woordsuggesties** en **Suggesties voor volgend woord** staan standaard uit. Zie [](#keyboards-word-suggestions).
 - **Toetsenbordtalen**: de talen waartussen Ctrl + spatie wisselt met het SandFly-toetsenbord. Standaard geen. Zie [](#keyboards-languages).
@@ -507,7 +509,7 @@ Twee keer indrukken werkt niet in wachtwoordvelden.
 
 #### Braille-invoer {#keyboards-braille-input}
 
-Met **Typen** > **Fysiek toetsenbord** > **Braille-invoer** aan zijn zes toetsen van het fysieke toetsenbord brailletoetsen, en typt het SandFly-toetsenbord er braille mee. De cellen gaan door de brailletabel en de braillegraad van het brailletoetsenbord, dus kortschrift werkt zoals op het scherm. Zie [](#braille-keyboard-languages). Braille-invoer staat standaard uit.
+Met **Typen** > **Fysiek toetsenbord** > **Braille-invoer** aan zijn zes toetsen van het fysieke toetsenbord brailletoetsen die braille typen in tekstvelden. Op Android 13 en later werkt dit met elk toetsenbord in gebruik; op Android 12 en eerder is het SandFly-toetsenbord nodig. De cellen gaan door de brailletabel en de braillegraad van het brailletoetsenbord, dus kortschrift werkt zoals op het scherm. Zie [](#braille-keyboard-languages). Braille-invoer staat standaard uit.
 
 **Brailletoetsen** bepaalt welke toetsen de punten zijn:
 
@@ -540,6 +542,8 @@ Een afkorting in kleine letters wordt uitgeschreven zoals die is. Een afkorting 
 Druk direct na het uitschrijven op Backspace om het ongedaan te maken. De afkorting komt terug zoals getypt, met de spatie, en SandFly zegt "td, uitbreiding ongedaan gemaakt".
 
 Met **Suggestie uitspreken** aan spreekt het toetsenbord de tekst van een afkorting uit terwijl je die typt. **Autocorrectie** laat afkortingen zoals getypt. Afkortingen worden niet gebruikt in wachtwoord-, e-mailadres-, webadres- en nummervelden, en ook niet in velden die zijn gemarkeerd voor geen suggesties.
+
+Met **Braille** > **Brailletoetsenbord** > **Afkortingen uitschrijven** aan schrijft het brailletoetsenbord op het scherm je afkortingen ook uit, zonder de UEB-verkortingen. Zie [](#braille-keyboard-abbreviations).
 
 #### Emoji zoeken en symbolen kiezen {#keyboards-emoji}
 
@@ -611,7 +615,7 @@ Zonder pijltoetsen gebruik je de opdrachten **Volgende woordsuggestie**, **Vorig
 
 Om met het SandFly-toetsenbord in meer dan één taal te typen, vink je twee of meer talen aan in **Typen** > **Fysiek toetsenbord** > **Toetsenbordtalen**. De talen zijn die van de woordenlijsten.
 
-Terwijl het SandFly-toetsenbord in een tekstveld typt, schakelt Ctrl + spatie naar de volgende van deze talen, en Ctrl + Shift + spatie naar de vorige. SandFly zegt de naam van de taal, zoals "Español". De taal wordt de **Taal van de woordenlijst**, zodat autocorrectie en woordsuggesties de woorden ervan gebruiken, en de spellingcontrole ook, terwijl **Taal van spellingcontrole** op **Taal van de woordenlijst** staat.
+Terwijl het SandFly-toetsenbord in een tekstveld typt, schakelt Ctrl + spatie naar de volgende van deze talen, en Ctrl + Shift + spatie naar de vorige. SandFly zegt de naam van de taal, zoals "Español". De taal wordt de **Taal van de woordenlijst**, zodat autocorrectie en woordsuggesties de woorden ervan gebruiken, en de spellingcontrole ook, terwijl **Taal van spellingcontrole** op **Taal van de woordenlijst** staat. Toetsenbordecho van de tekens en woorden die je typt en verwijdert, wordt voorgelezen met de stem van de taal, wanneer de taal in **Spraak** > **Stemmen per taal** staat en **Automatisch van taal wisselen** aan staat. Zie [](#speech-voices-by-language).
 
 Op Android 14 en hoger heeft het SandFly-toetsenbord in de toetsenbordschakelaar van Android één item voor elk van deze talen, en verandert de indeling van het fysieke toetsenbord met de taal. Een **Taal van de woordenlijst** die niet is aangevinkt, verandert in de eerste aangevinkte taal. Voor een toetsenbord zonder eigen indeling kiest Android de indeling van de taal, zoals Spaans voor Español. Om een andere te kiezen, open je **Typen** > **Fysiek toetsenbord** > **Android-instellingen voor fysiek toetsenbord**, selecteer je het toetsenbord en kies je een indeling voor elke taal van het SandFly-toetsenbord. Als je in de toetsenbordschakelaar van Android een taal van het SandFly-toetsenbord kiest, verandert de taal ook. Op eerdere versies van Android blijft de indeling die in de Android-instellingen is ingesteld voor elke taal hetzelfde.
 

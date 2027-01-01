@@ -75,7 +75,7 @@ Er is maar één model voor AI op het apparaat tegelijk geladen. Als het model v
 - **Tekst in de doeltaal vertalen naar**: een tweede taal voor tekst die al in de doeltaal is, of **Niet vertalen** (de standaardwaarde). Bijvoorbeeld, een Engelstalige die Duits en Engels leest, kan hier Duits kiezen. Alleen getoond terwijl **Vertalen vanuit** **Taal detecteren** is.
 - **Talen omwisselen**: wisselt de talen van **Vertalen vanuit** en **Vertalen naar** om, en SandFly zegt het nieuwe paar. Alleen getoond terwijl **Vertalen vanuit** een taal is.
 
-Met **Op het apparaat (ML Kit)** tonen de lijsten de talen die vertaling op het apparaat ondersteunt. Taaldetectie werkt op de telefoon. De eerste keer zegt SandFly mogelijk "Taaldetectie wordt gedownload. Probeer het zo opnieuw."
+Met **Op het apparaat (ML Kit)** tonen de lijsten de talen die vertaling op het apparaat ondersteunt. Taaldetectie werkt op de telefoon. Basjkiers wordt alleen getoond met **Google Cloud Translation**, **Microsoft Translator** en een **AI-service** die geen model op de telefoon is. De eerste keer zegt SandFly mogelijk "Taaldetectie wordt gedownload. Probeer het zo opnieuw."
 
 ### Talen op het apparaat {#translation-on-device}
 

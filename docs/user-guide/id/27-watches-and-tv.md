@@ -53,7 +53,7 @@ Di jam tangan:
 - **Riwayat versi** dan **Kebijakan privasi** menampilkan alamat halaman jika jam tangan tidak memiliki browser.
 - Makro tidak menyediakan langkah **Buka halaman setelan**, **Setel volume**, **Setel mode pendering**, **Tekan tombol**, **Tampilkan pesan**, **Ambil isi tautan**, **Terjemahkan teks**, dan **Bagikan teks**. Lihat [](#macros).
 
-Fitur berikut tidak tersedia di jam tangan, dan setelannya tidak ditampilkan: skrip, penanda tempat, kisi layar, NVDA Remote, sentuhan langsung, **Ketuk dua kali mengetuk layar**, ketuk belakang, goyang, setelan gerakan tepi dan sudut, gerakan **Tahan, lalu lakukan gerakan** dan **Ketuk, lalu geser**, keyboard braille, keyboard tulisan tangan, keyboard SandFly, AI di perangkat, **Gunakan SandFly sebagai wallpaper**, **Speaker saat jauh dari telinga**, **Reset audio aksesibilitas setelah panggilan**, **Pintasan tombol volume saat layar mati**, dan **Tampilkan petunjuk untuk menonaktifkan SandFly**.
+Fitur berikut tidak tersedia di jam tangan, dan setelannya tidak ditampilkan: skrip, penanda tempat, widget aplikasi, kisi layar, NVDA Remote, sentuhan langsung, **Ketuk dua kali mengetuk layar**, ketuk belakang, goyang, setelan gerakan tepi dan sudut, gerakan **Tahan, lalu lakukan gerakan** dan **Ketuk, lalu geser**, keyboard braille, keyboard tulisan tangan, keyboard SandFly, AI di perangkat, **Gunakan SandFly sebagai wallpaper**, **Speaker saat jauh dari telinga**, **Reset audio aksesibilitas setelah panggilan**, **Pintasan tombol volume saat layar mati**, dan **Tampilkan petunjuk untuk menonaktifkan SandFly**.
 
 Untuk notifikasi di jam tangan Samsung, lihat [](#notifications).
 
@@ -97,7 +97,7 @@ SandFly tidak menangani tombol panah dan tombol Pilih saat keyboard di layar sed
 
 Di TV:
 
-- Setelan untuk fitur yang memerlukan layar sentuh atau ponsel tidak ditampilkan. Contohnya **Gerakan**, **Berlatih gerakan**, **Uji ketepatan gerakan**, **Sentuhan langsung**, **Kisi layar**, **Pembacaan status**, **Gunakan aplikasi terbaru SandFly**, **Gunakan daftar notifikasi SandFly**, **Speaker saat jauh dari telinga**, dan **Deskripsi gambar dan layar**. Layar setelan **Menu SandFly** dan **Kontrol pembacaan** juga tidak ditampilkan.
+- Setelan untuk fitur yang memerlukan layar sentuh atau ponsel tidak ditampilkan. Contohnya **Gerakan**, **Berlatih gerakan**, **Uji ketepatan gerakan**, **Sentuhan langsung**, **Kisi layar**, **Widget aplikasi**, **Pembacaan status**, **Gunakan aplikasi terbaru SandFly**, **Gunakan daftar notifikasi SandFly**, **Speaker saat jauh dari telinga**, dan **Deskripsi gambar dan layar**. Layar setelan **Menu SandFly** dan **Kontrol pembacaan** juga tidak ditampilkan.
 - Fitur menjeda SandFly tidak tersedia, dan **Lanjutkan SandFly** tidak ditampilkan. Lihat [](#pause).
 - **Bantuan & masukan** > **Tutorial SandFly** membuka tutorial TV jika TV memilikinya. Di TV tanpa tutorial, item ini bernama **Bantuan**.
 - **Fitur-fitur baru di SandFly** tidak ditampilkan.

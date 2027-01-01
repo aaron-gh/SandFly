@@ -181,7 +181,9 @@ La pantalla **Efectos de voz** tiene:
 - **Efectos propios para esta salida**: aparece en todas las opciones menos en **Todas las salidas**. Activado: la salida o el dispositivo usa su propio ajuste, sus efectos y sus bandas, que empiezan como los que usaba antes. Desactivado: una salida usa los de **Todas las salidas**, y un dispositivo Bluetooth los de **Bluetooth**; los propios se conservan. Desactivado de forma predeterminada.
 - **Ajuste predeterminado**: **Plano**, **Claridad**, **Refuerzo de graves**, **Reducción de graves**, **Refuerzo de agudos**, **Reducción de agudos**, **Cálido**, **Reducir aspereza**, **Reducir sibilancia**, **Altavoz pequeño** o **Graves profundos**, y luego tus preajustes guardados. Un preajuste establece las bandas y los efectos. Las bandas empiezan planas y los efectos desactivados. Si cambias una banda o un efecto, **Ajuste predeterminado** pasa a **Personalizado**.
 - **Guardar como preajuste**: guarda las bandas y los efectos como un preajuste con nombre. Los preajustes guardados aparecen para **Predeterminado de SandFly** y para cada perfil de voz. Puedes guardar hasta 50 preajustes.
-- **Preajustes guardados**: cambia el nombre de un preajuste guardado o lo borra. Borrar un preajuste no cambia los efectos de voz configurados con él.
+- **Preajustes guardados**: muestra los preajustes guardados y luego **Importar desde archivo**. Elige un preajuste para **Cambiar nombre**, **Eliminar** o **Exportar a archivo**, que guarda el preajuste como un archivo. **Importar desde archivo** agrega las bandas y los efectos de un archivo guardado con **Exportar a archivo** como un preajuste guardado, con un nombre que empieza siendo el nombre del archivo. Eliminar un preajuste no cambia los efectos de voz configurados con él.
+- **Exportar a archivo**: guarda las bandas y los efectos de la salida o el dispositivo elegido como un archivo, para usarlos en otro teléfono o con otra voz.
+- **Importar desde archivo**: reemplaza las bandas y los efectos de la salida o el dispositivo elegido por los de un archivo guardado con **Exportar a archivo**. **Usar efectos de voz** y **Efectos propios para esta salida** no cambian.
 - **Compresión de graves**, **Compresión de voz** y **Compresión de agudos**: **Desactivado**, **Bajo**, **Medio** o **Alto**. Cada una comprime la voz en su rango, por debajo de 200 Hz, de 200 Hz a 4 kHz, o por encima de 4 kHz, y sube su nivel, para que las partes suaves del rango suenen más fuerte. **Graves profundos** usa **Compresión de graves** en **Medio**.
 - **Ecualizador**: un control deslizante para cada banda: 64 Hz, 125 Hz, 250 Hz, 500 Hz, 1 kHz, 2 kHz, 3 kHz, 4 kHz, 6 kHz, 8 kHz y 16 kHz, cada uno de -12 dB a +12 dB.
 
@@ -258,18 +260,22 @@ Para agregar una entrada:
 1. Ve a **Voz** > **Diccionario de voz**.
 2. Elige **Agregar un reemplazo**.
 3. En **Texto**, ingresa el texto que se busca. En **Pronunciar como**, ingresa lo que se dice en su lugar. Deja **Pronunciar como** vacío para omitir el texto.
-4. Para usar la entrada solo en una app, elige **Todas las apps** en **App** y luego la app.
-5. En **Motor de texto a voz**, elige **Todos los motores**, o el motor para el que es la entrada.
+4. Para usar la entrada solo en una app, elige **App: Todas las apps** y luego la app.
+5. En **Motor de texto a voz: Todos los motores**, elige **Todos los motores**, o el motor para el que es la entrada.
 6. Elige **Solo palabras completas**, activado de forma predeterminada, para que coincidan solo palabras completas, y **Expresión regular** para buscar con una expresión regular. Consulta [](#speech-regular-expressions).
 7. Elige **Aceptar**.
 
 La pantalla muestra **Todas las apps** y luego cada app que tiene entradas, por su nombre, con la cantidad de entradas. Elige una para abrir sus entradas. **Agregar un reemplazo**, en esa pantalla, agrega una entrada para esa app o para **Todas las apps**.
+
+**Todas las apps** y cada app tienen las acciones de accesibilidad **Eliminar**, que borra sus entradas después de preguntar, y **Exportar a archivo**, que guarda solo sus entradas. **Todas las apps** también tiene **Importar desde archivo**. Después de **Eliminar** en una app, el foco pasa a la app siguiente, o a la anterior cuando era la última.
 
 Elige una entrada para **Editar**, **Elige una aplicación** y **Quitar**. **Elige una aplicación** limita la entrada a una app, o a **Todas las apps**. Una entrada para una app se aplica mientras una ventana de esa app es la última que se mostró. Las entradas se aplican en el orden en que se agregaron, sea cual sea su app.
 
 Una entrada para un motor de texto a voz se aplica solo al texto que dice ese motor: como motor de SandFly, como el motor al que SandFly cambia cuando un motor falla, o como el motor de un perfil de voz que lo dice, como uno elegido en **Voz para los comentarios de comandos y la edición de texto**, **Voz de los emojis** o **Voces por idioma**. Para ese motor, reemplaza las entradas de **Todos los motores** que buscan el mismo texto. Las entradas para un motor se aplican después de las entradas para todos los motores.
 
 **Importar desde archivo** y **Exportar a archivo** cargan y guardan las entradas como un archivo, con la app y el motor de texto a voz de cada entrada. Consulta [](#api-item-files).
+
+**Ignorar los diacríticos y las formas de letras del árabe**, desactivada de forma predeterminada, hace que las entradas sin **Expresión regular** coincidan con texto árabe sin sus diacríticos (tashkeel) ni tatweel, con أ, إ, آ y ٱ como ا, y ى como ي. Así, una entrada cubre todas las formas de escribir la palabra, como أحمد, احمد y أَحْمَد. Los diacríticos de la última letra de una coincidencia se reemplazan con ella; el texto de alrededor conserva sus diacríticos. La opción está en la pantalla **Diccionario de voz** cuando SandFly o el dispositivo están en árabe, o cuando una entrada tiene texto árabe.
 
 Para leer un texto sin las entradas, por ejemplo para escuchar cómo pronuncia una palabra el motor de voz, desactiva **Voz** > **Usar el diccionario de voz**. Las entradas se conservan. El comando **Activar o desactivar el diccionario de voz**, de la categoría **Voz**, activa o desactiva la opción y anuncia "Diccionario de voz activado" o "Diccionario de voz desactivado". El diccionario de símbolos sigue aplicándose mientras el diccionario de voz está desactivado.
 
@@ -347,7 +353,7 @@ El grupo **Detener la voz** establece qué detiene la voz:
 - **Interrumpir la voz al escribir**: cuándo un carácter escrito en un teclado físico detiene la voz. **Siempre**, el valor predeterminado, **En campos de edición**, o **Con el eco de teclado**, solo cuando el eco de teclado dice el carácter o la palabra que termina. No disponible en relojes.
 - **Interrumpir la voz con Intro**: Intro en un teclado físico detiene la voz. Activado de forma predeterminada. No disponible en relojes.
 - **Tapar sensor de proximidad para detener voz**: tapar el sensor de proximidad detiene la voz. Desactivado de forma predeterminada. No aparece en los televisores ni en los dispositivos sin sensor de proximidad.
-- **Silenciar durante la grabación**: mientras una app graba sin auriculares conectados, SandFly solo habla en los 2 segundos siguientes a un toque, un gesto, una tecla o una entrada braille, y no dice el resto de la voz, como las notificaciones, para que no quede grabada. Desactivado de forma predeterminada.
+- **Silenciar durante la grabación**: mientras una app graba sin auriculares conectados, SandFly solo habla en los 2 segundos siguientes a un toque, un gesto, una tecla o una entrada braille, y no dice el resto de la voz, como las notificaciones, ni reproduce sus sonidos, para que no queden grabados. Las vibraciones siguen funcionando. Desactivado de forma predeterminada.
 
 En un teclado físico, todas las teclas detienen la voz, salvo las teclas modificadoras, las teclas de bloqueo y las teclas de volumen, y también todas las combinaciones con Ctrl, Alt o Meta. Los caracteres escritos e Intro siguen las opciones de arriba. La barra espaciadora fuera de un campo de edición siempre detiene la voz.
 
@@ -355,7 +361,7 @@ Mientras otra app graba con el micrófono y durante las llamadas, SandFly igual 
 
 Sin auriculares, SandFly deja de hablar cuando una app graba entrada de voz, como un dictado o un asistente de voz, durante medio segundo.
 
-Sin auriculares, cuando una app empieza a grabar mientras mantienes presionado un botón con presionar dos veces y mantener, como el botón de mensaje de voz de WhatsApp, SandFly deja de hablar y no dice nada más hasta que vuelves a tocar la pantalla, hacer un gesto o presionar una tecla, sin importar la opción **Silenciar durante la grabación**. Levantar el dedo del botón, que en WhatsApp bloquea la grabación, no cuenta.
+Sin auriculares, cuando una app empieza a grabar mientras mantienes presionado un botón con presionar dos veces y mantener, como el botón de mensaje de voz de WhatsApp, SandFly deja de hablar, y no dice nada más ni reproduce sonidos por lo que omite, hasta que vuelves a tocar la pantalla, hacer un gesto o presionar una tecla, sin importar la opción **Silenciar durante la grabación**. Levantar el dedo del botón, que en WhatsApp bloquea la grabación, no cuenta.
 
 La pantalla no se apaga por inactividad mientras SandFly habla, y el tiempo de espera de la pantalla vuelve a empezar cuando termina la voz. En la pantalla de bloqueo, solo la lectura del elemento enfocado y las descripciones de imágenes mantienen la pantalla encendida; la lectura de notificaciones nunca lo hace. Apagar la pantalla, con el botón de encendido o por inactividad, detiene la voz.
 

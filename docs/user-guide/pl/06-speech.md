@@ -181,7 +181,9 @@ Na ekranie **Efekty głosu** znajdziesz następujące opcje.
 - **Osobne efekty dla tego wyjścia** jest widoczne przy każdym wyborze poza **Wszystkie wyjścia**. Gdy jest włączone, wyjście lub urządzenie używa własnego ustawienia wstępnego, efektów i pasm, które początkowo są takie, jakich używało wcześniej. Gdy jest wyłączone, wyjście używa ustawień **Wszystkie wyjścia**, a urządzenie Bluetooth ustawień **Bluetooth**. Jego własne ustawienia są zachowywane. Domyślnie wyłączone.
 - **Ustawienie wstępne** pozwala wybrać **Płaski**, **Wyrazistość**, **Wzmocnienie basów**, **Redukcja basów**, **Wzmocnienie tonów wysokich**, **Redukcja tonów wysokich**, **Ciepły**, **Redukcja ostrości**, **Redukcja sybilantów**, **Mały głośnik**, **Głęboki bas** lub własne zapisane ustawienie. Każdy wybór zmienia wartości pasm i efektów. Początkowo pasma są płaskie, a efekty wyłączone. Zmiana pasma lub efektu przełącza **Ustawienie wstępne** na **Niestandardowy**.
 - **Zapisz jako ustawienie wstępne** zapisuje wartości pasm i efektów pod wybraną nazwą. Zapisane ustawienia są dostępne dla pozycji **Domyślny profil głosowy SandFly** oraz dla wszystkich profili. Możesz zapisać maksymalnie 50 ustawień.
-- **Zapisane ustawienia wstępne** pozwalają zmienić nazwę lub usunąć zapisane ustawienie. Usunięcie nie zmienia wartości już zastosowanych w efektach głosu.
+- **Zapisane ustawienia wstępne** pokazują zapisane ustawienia wstępne, a potem **Importuj z pliku**. Wybierz ustawienie wstępne, aby użyć **Zmień nazwę**, **Usuń** lub **Eksportuj do pliku**, które zapisuje ustawienie wstępne w pliku. **Importuj z pliku** dodaje pasma i efekty z pliku zapisanego przez **Eksportuj do pliku** jako zapisane ustawienie wstępne, z nazwą, która początkowo jest nazwą pliku. Usunięcie ustawienia wstępnego nie zmienia efektów głosu, które są na nie ustawione.
+- **Eksportuj do pliku** zapisuje pasma i efekty wybranego wyjścia lub urządzenia w pliku, aby użyć ich na innym telefonie lub z innym głosem.
+- **Importuj z pliku** zastępuje pasma i efekty wybranego wyjścia lub urządzenia tymi z pliku zapisanego przez **Eksportuj do pliku**. **Używaj efektów głosu** i **Osobne efekty dla tego wyjścia** się nie zmieniają.
 - W opcjach **Kompresja basów**, **Kompresja głosu** i **Kompresja wysokich tonów** wybierz **Wyłączone**, **Niski**, **Średni** lub **Wysoki**. Każda opcja zmniejsza różnice głośności w swoim zakresie i podnosi poziom cichszych fragmentów. Zakresy to poniżej 200 Hz, od 200 Hz do 4 kHz oraz powyżej 4 kHz. **Głęboki bas** ustawia **Kompresja basów** na **Średni**.
 - **Korektor** zawiera suwaki pasm 64 Hz, 125 Hz, 250 Hz, 500 Hz, 1 kHz, 2 kHz, 3 kHz, 4 kHz, 6 kHz, 8 kHz i 16 kHz. Zakres każdego suwaka wynosi od −12 dB do +12 dB.
 
@@ -258,18 +260,22 @@ Aby dodać wpis:
 1. Otwórz **Mowa** > **Słownik mowy**.
 2. Wybierz **Dodaj zamiennik**.
 3. W polu **Tekst** wpisz szukany tekst, a w **Zastąp tekstem** podaj jego zamiennik. Jeśli chcesz pominąć tekst, zostaw **Zastąp tekstem** puste.
-4. Aby używać wpisu tylko w jednej aplikacji, w polu **Aplikacja** wybierz **Wszystkie aplikacje**, a potem aplikację.
-5. W polu **Syntezator mowy** wybierz **Wszystkie silniki mowy** lub syntezator, którego dotyczy wpis.
+4. Aby używać wpisu tylko w jednej aplikacji, wybierz **Aplikacja: Wszystkie aplikacje**, a potem aplikację.
+5. W **Syntezator mowy: Wszystkie silniki mowy** wybierz **Wszystkie silniki mowy** lub syntezator, którego dotyczy wpis.
 6. Wybierz **Tylko całe słowa**, aby dopasowywać tylko całe słowa. Ta opcja jest domyślnie włączona. Możesz też wybrać **Wyrażenie regularne**, aby szukać według wyrażenia regularnego. Zobacz [](#speech-regular-expressions).
 7. Wybierz **OK**.
 
 Ekran pokazuje **Wszystkie aplikacje**, a potem każdą aplikację, która ma wpisy, z nazwy, z liczbą wpisów. Wybierz pozycję, aby otworzyć jej wpisy. **Dodaj zamiennik** na tym ekranie dodaje wpis dla tej aplikacji lub dla **Wszystkie aplikacje**.
+
+**Wszystkie aplikacje** i każda aplikacja mają czynności ułatwień dostępu **Usuń**, która po pytaniu usuwa ich wpisy, oraz **Eksportuj do pliku**, która zapisuje tylko ich wpisy. **Wszystkie aplikacje** ma też **Importuj z pliku**. Po **Usuń** na aplikacji fokus przechodzi do następnej aplikacji albo do poprzedniej, jeśli usunięta była ostatnia.
 
 Wybierz wpis, aby użyć **Edytuj**, **Wybierz aplikację** lub **Usuń**. Opcją **Wybierz aplikację** możesz zastosować wpis w jednej aplikacji lub wybrać **Wszystkie aplikacje**. Wpis dla pojedynczej aplikacji działa, gdy jej okno było ostatnim pokazanym oknem. Wpisy działają w kolejności dodania, niezależnie od aplikacji, której dotyczą.
 
 Wpis dla jednego syntezatora działa tylko dla tekstu odczytywanego przez ten syntezator: jako syntezator SandFly, jako syntezator, na który SandFly przełącza się po awarii syntezatora, lub jako syntezator profilu głosowego, który odczytuje tekst, np. wybranego w opcji **Głos komunikatów poleceń i edycji tekstu**, **Głos do odczytywania emoji** lub **Głosy dla poszczególnych języków**. Dla tego syntezatora zastępuje wpisy dla **Wszystkie silniki mowy**, które szukają tego samego tekstu. Wpisy dla jednego syntezatora działają po wpisach dla wszystkich syntezatorów.
 
 Opcje **Importuj z pliku** i **Eksportuj do pliku** wczytują wpisy i zapisują je w pliku razem z aplikacją i syntezatorem każdego wpisu. Zobacz [](#api-item-files).
+
+**Ignoruj arabskie znaki diakrytyczne i formy liter**, domyślnie wyłączone, sprawia, że wpisy bez **Wyrażenie regularne** pasują do tekstu arabskiego bez znaków diakrytycznych (taszkil) i tatwilu, przy czym أ, إ, آ i ٱ są traktowane jak ا, a ى jak ي. Jeden wpis obejmuje wtedy każdy zapis słowa, np. أحمد, احمد i أَحْمَد. Znaki diakrytyczne ostatniej litery dopasowania są zastępowane razem z nią; otaczający tekst zachowuje swoje znaki diakrytyczne. Ustawienie jest na ekranie **Słownik mowy**, gdy SandFly lub urządzenie używa języka arabskiego albo gdy wpis zawiera tekst arabski.
 
 Aby odczytać tekst bez wpisów, np. żeby usłyszeć, jak syntezator wymawia słowo, wyłącz **Mowa** > **Używaj słownika mowy**. Wpisy zostają zachowane. Polecenie **Włącz lub wyłącz słownik mowy** z grupy **Mowa** przełącza to ustawienie i odczytuje „Słownik mowy włączony” lub „Słownik mowy wyłączony”. Słownik symboli działa także przy wyłączonym słowniku mowy.
 
@@ -347,7 +353,7 @@ W grupie **Zatrzymywanie mowy** wybierasz, co ma ją przerywać.
 - **Przerywaj mowę podczas pisania** ustala, kiedy wpisanie znaku na klawiaturze fizycznej zatrzymuje mowę. Do wyboru są **Zawsze** (domyślnie), **W polach edycji** i **Gdy echo klawiatury odczytuje wpisany znak lub słowo**. Ostatnia opcja przerywa mowę, jeśli echo odczytuje znak lub słowo, które ten znak kończy. Opcja jest niedostępna na zegarkach.
 - **Przerywaj mowę po naciśnięciu klawisza Enter** dotyczy klawiatury fizycznej. Domyślnie opcja jest włączona. Jest niedostępna na zegarkach.
 - **Zakryj czujnik zbliżeniowy, by zatrzymać wypowiedź** wstrzymuje mowę po zasłonięciu czujnika. Domyślnie opcja jest wyłączona. Jest ukryta na telewizorach i urządzeniach bez czujnika zbliżeniowego.
-- **Wyłączaj mowę podczas nagrywania** ogranicza mowę, gdy aplikacja nagrywa bez podłączonych słuchawek. SandFly odczytuje tekst tylko do dwóch sekund po dotknięciu, geście, użyciu klawisza lub wpisaniu brajla. Pozostała mowa, np. powiadomienia, jest pomijana, aby nie trafiła do nagrania. Domyślnie opcja jest wyłączona.
+- **Wyłączaj mowę podczas nagrywania** ogranicza mowę, gdy aplikacja nagrywa bez podłączonych słuchawek. SandFly odczytuje tekst tylko do dwóch sekund po dotknięciu, geście, użyciu klawisza lub wpisaniu brajla. Pozostała mowa, np. powiadomienia, i dźwięki SandFly są pomijane, aby nie trafiły do nagrania. Wibracje nadal działają. Domyślnie opcja jest wyłączona.
 
 Na klawiaturze fizycznej mowę zatrzymuje każdy klawisz poza modyfikatorami, klawiszami blokad i regulacji głośności. Zatrzymują ją także wszystkie skróty z Ctrl, Alt lub Meta. Wpisywanie znaków i Enter działają zgodnie z powyższymi ustawieniami. Spacja poza polem edycji zawsze przerywa mowę.
 
@@ -355,7 +361,7 @@ Gdy inna aplikacja nagrywa przez mikrofon oraz w trakcie rozmowy, nadal możesz 
 
 Bez słuchawek SandFly przestaje mówić, gdy aplikacja przez pół sekundy nagrywa głos, np. podczas dyktowania lub w asystencie głosowym.
 
-Bez słuchawek, gdy aplikacja zaczyna nagrywać, a Ty trzymasz przycisk dwukrotnym stuknięciem z przytrzymaniem, np. przycisk wiadomości głosowej w WhatsApp, SandFly przestaje mówić i nic nie odczytuje, dopóki znów nie dotkniesz ekranu, nie wykonasz gestu lub nie naciśniesz klawisza, niezależnie od ustawienia **Wyłączaj mowę podczas nagrywania**. Uniesienie palca z przycisku, które w WhatsApp blokuje nagrywanie, się nie liczy.
+Bez słuchawek, gdy aplikacja zaczyna nagrywać, a Ty trzymasz przycisk dwukrotnym stuknięciem z przytrzymaniem, np. przycisk wiadomości głosowej w WhatsApp, SandFly przestaje mówić, nic nie odczytuje i nie odtwarza dźwięków tego, co pomija, dopóki znów nie dotkniesz ekranu, nie wykonasz gestu lub nie naciśniesz klawisza, niezależnie od ustawienia **Wyłączaj mowę podczas nagrywania**. Uniesienie palca z przycisku, które w WhatsApp blokuje nagrywanie, się nie liczy.
 
 Ekran się nie wygasza, gdy SandFly mówi, a czas do wygaszenia ekranu liczy się od nowa po zakończeniu mowy. Na ekranie blokady ekran włączony utrzymuje tylko odczyt elementu z fokusem i opisy obrazów, a nigdy odczyt powiadomień. Wyłączenie ekranu klawiszem zasilania lub po upływie czasu wygaszania zatrzymuje mowę.
 

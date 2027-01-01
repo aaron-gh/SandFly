@@ -228,6 +228,7 @@ Trên điện thoại có cảm biến vân tay báo cáo thao tác vuốt, danh
 - Các chế độ cài đặt thời gian: xem [](#gestures-timing).
 - **Nhận dạng thao tác vuốt trước khi nhấc ngón tay**: xem [](#gestures-swipes-before-lift).
 - **Dùng cử chỉ điều hướng của Android**: xem [](#gestures-android-navigation).
+- **Đảo cử chỉ trong ngôn ngữ viết từ phải sang trái**: xem [](#gestures-mirror-rtl).
 - **Cử chỉ trong ứng dụng**, **Cử chỉ trên mục**, **Hồ sơ cử chỉ**, **Thứ tự cử chỉ**, **Tác vụ nhanh** và **Lối tắt ứng dụng**: xem [](#gestures-in-apps), [](#gestures-on-items), [](#gestures-profiles), [](#gestures-order), [](#gestures-quick-tasks) và [](#gestures-app-shortcuts).
 - Các danh mục cử chỉ: **1 ngón tay**, **Cử chỉ tiến lùi bằng 1 ngón tay**, **Cử chỉ tạo góc bằng 1 ngón tay**, **Cạnh màn hình**, **Góc màn hình**, **2 ngón tay**, **Cử chỉ tạo góc bằng 2 ngón tay**, **3 ngón tay**, **4 ngón tay**, **Nhấn rồi vuốt** (với **2 ngón tay**, **3 ngón tay**, **4 ngón tay** và **Nhấn bằng 2 ngón tay, vuốt bằng 1 ngón tay** bên trong), **Giữ rồi thực hiện cử chỉ** và một danh mục **Giữ ở … rồi thực hiện cử chỉ** cho mỗi nửa và mỗi góc phần tư của màn hình (mỗi danh mục có **1 ngón tay**, **2 ngón tay**, **3 ngón tay**, **Cạnh màn hình** và **Góc màn hình** bên trong), **Cử chỉ vân tay**, **Nhấn vào mặt sau**, **Lắc**, **Vuốt ba đoạn**, **Vuốt hai nét**, **Vuốt hai nét kết thúc bằng cử chỉ qua lại hoặc theo góc** và một danh mục **Vuốt hai nét bắt đầu bằng** cho mỗi thao tác vuốt tiến lùi và vuốt tạo góc.
 
@@ -274,13 +275,15 @@ Lần đầu tiên SandFly khởi động, SandFly mở hộp thoại **Chọn c
 | Vuốt xuống bằng 2 ngón tay | Đánh vần cụm từ được nói gần đây nhất |
 | Nhấn bằng 2 ngón tay | Ẩn hoặc hiện màn hình |
 
-Mỗi cử chỉ này cho thêm 3 giây. Bất kỳ cử chỉ nào khác sẽ kết thúc Tác vụ nhanh và chạy lệnh của cử chỉ đó. Khi hết thời gian, điện thoại rung. Trong bố cục BlackBerry, Tác vụ nhanh là vuốt xuống rồi sang phải. Trong các bố cục khác, hãy chỉ định cử chỉ cho lệnh này trên màn hình **Cử chỉ**. Lệnh này nằm trong **SandFly** trên màn hình **Lệnh**.
+Mỗi cử chỉ này cho thêm 3 giây. Bất kỳ cử chỉ nào khác sẽ kết thúc Tác vụ nhanh và chạy lệnh của cử chỉ đó. Khi hết thời gian, SandFly phát âm thanh **Tác vụ nhanh đã kết thúc** và điện thoại rung. Trong bố cục BlackBerry, Tác vụ nhanh là vuốt xuống rồi sang phải. Trong các bố cục khác, hãy chỉ định cử chỉ cho lệnh này trên màn hình **Cử chỉ**. Lệnh này nằm trong **SandFly** trên màn hình **Lệnh**.
 
 **Cử chỉ** > **Tác vụ nhanh** liệt kê các cử chỉ trong các danh mục của màn hình **Cử chỉ**, trừ nhấn vào mặt sau, lắc và cử chỉ vân tay. Các thao tác vuốt bằng hai ngón tay và các cử chỉ **Cử chỉ tạo góc bằng 2 ngón tay** cũng được liệt kê khi **Xử lý thao tác vuốt bằng 2 ngón tay trong SandFly** tắt. Kích hoạt một cử chỉ để chọn lệnh của cử chỉ đó trong Tác vụ nhanh, hoặc dùng **Thực hiện cử chỉ** ở đầu màn hình. Xem [](#gestures-perform). **Không có trong Tác vụ nhanh**, ở đầu danh sách, đưa cử chỉ ra khỏi Tác vụ nhanh. **Chưa gán** làm cử chỉ không làm gì khi Tác vụ nhanh đang bật. **Đặt lại Tác vụ nhanh** khôi phục các cử chỉ mặc định. Để chọn các cử chỉ Tác vụ nhanh của một lệnh, dùng nhóm **Tác vụ nhanh** của lệnh đó trên màn hình **Lệnh**. Xem [](#commands-assign). Khi Tác vụ nhanh có thao tác vuốt bằng hai ngón tay hoặc cử chỉ tạo góc bằng 2 ngón tay đang bật, SandFly nhận các thao tác vuốt bằng hai ngón tay, kể cả khi **Xử lý thao tác vuốt bằng 2 ngón tay trong SandFly** tắt. Thao tác vuốt bằng hai ngón tay không thuộc Tác vụ nhanh sẽ kết thúc Tác vụ nhanh, giống như các cử chỉ khác. Xem [](#gestures-two-finger-swipes).
 
 #### Xử lý thao tác vuốt bằng 2 ngón tay trong SandFly {#gestures-two-finger-swipes}
 
 Khi **Xử lý thao tác vuốt bằng 2 ngón tay trong SandFly** tắt, thao tác vuốt bằng hai ngón tay được chuyển đến ứng dụng, ứng dụng cuộn theo các thao tác này, và bốn thao tác vuốt bằng hai ngón tay trên màn hình **Cử chỉ** hiển thị "không tùy chỉnh được", trừ khi Tác vụ nhanh có thao tác vuốt bằng hai ngón tay đang bật. Xem [](#gestures-quick-tasks). Khi chế độ cài đặt này bật, thao tác vuốt bằng hai ngón tay chạy các lệnh được chỉ định, và các cử chỉ **Cử chỉ tạo góc bằng 2 ngón tay** dùng được. Trên các trang của màn hình chính, **Di chuyển sang trái** và **Di chuyển sang phải** gửi một thao tác hất bằng một ngón tay đến ứng dụng màn hình chính, giúp chuyển trang nhanh hơn. Chế độ cài đặt này cần Android 11 trở lên.
+
+Mỗi hồ sơ cử chỉ, mỗi ứng dụng trong **Cử chỉ trong ứng dụng** và mỗi quy tắc của **Cử chỉ trên mục** cũng có **Xử lý thao tác vuốt bằng 2 ngón tay trong SandFly**, ban đầu giống như trên màn hình **Cử chỉ**. SandFly quyết định khi mỗi thao tác chạm bắt đầu: trong số hồ sơ cử chỉ đang dùng, quy tắc có điều kiện mà mục được đặt tiêu điểm đáp ứng và ứng dụng đang hiển thị, mục đầu tiên theo thứ tự của **Thứ tự cử chỉ** có nút chuyển được đặt khác với màn hình **Cử chỉ** sẽ quyết định. Xem [](#gestures-order). Màn hình của hồ sơ, ứng dụng hoặc quy tắc liệt kê các thao tác vuốt bằng hai ngón tay và các cử chỉ **Cử chỉ tạo góc bằng 2 ngón tay** khi nút chuyển của nó bật. Các nút chuyển này cần SandFly nhận dạng cử chỉ. Xem [](#gestures-recognition). Với tính năng nhận dạng cử chỉ của Android, nút chuyển trên màn hình **Cử chỉ** áp dụng ở mọi nơi.
 
 Trên màn hình khóa và màn hình chính, các lệnh cuộn gửi thao tác vuốt, bất kể cử chỉ nào chạy các lệnh này. Cử chỉ cho **Di chuyển lên** gửi một thao tác vuốt lên, thao tác này mở khóa điện thoại, hiển thị mã PIN, hình mở khóa hoặc mật khẩu, hoặc mở danh sách ứng dụng. Trên màn hình chính, cử chỉ cho **Di chuyển xuống** gửi một thao tác vuốt xuống, thao tác này mở bảng thông báo ở nơi ứng dụng màn hình chính hỗ trợ việc đó, còn **Di chuyển sang trái** và **Di chuyển sang phải** gửi một thao tác vuốt ngang màn hình ở nơi không còn trang nào để cuộn đến, chẳng hạn như trang bên trái trang đầu tiên trong One UI Home. **Di chuyển về phía trước** và **Cuộn lùi** trên một thao tác vuốt thẳng thực hiện giống lệnh cuộn theo hướng của thao tác vuốt đó, chẳng hạn như **Di chuyển lên** cho thao tác vuốt lên bằng ba ngón tay của bố cục cử chỉ VoiceOver. Các danh sách trong ứng dụng màn hình chính, chẳng hạn như danh sách ứng dụng, danh sách tiện ích và phần cài đặt, cuộn như trong các ứng dụng khác, và danh sách trên màn hình khóa, chẳng hạn như thông báo, cũng vậy cho đến khi đến cuối danh sách.
 
@@ -312,6 +315,10 @@ Khi **Dùng cử chỉ điều hướng của Android** bật, các thao tác ch
 
 Chế độ cài đặt này tắt và ẩn các danh mục **Cạnh màn hình** và **Góc màn hình**, cùng các nhóm cạnh và góc của công cụ luyện cử chỉ. Chế độ cài đặt này áp dụng bất kể Android dùng chế độ điều hướng nào. Với chế độ điều hướng bằng ba nút, thao tác nhấn trên thanh điều hướng được chuyển đến Android mà không có khám phá bằng cách chạm. Tắt theo mặc định. Cần Android 11 trở lên. Không có trên đồng hồ hoặc TV.
 
+#### Đảo cử chỉ trong ngôn ngữ viết từ phải sang trái {#gestures-mirror-rtl}
+
+Với ngôn ngữ viết từ phải sang trái, chẳng hạn như tiếng Do Thái hoặc tiếng Ả Rập, SandFly đảo chiều cử chỉ như khi màn hình được đảo chiều: vuốt sang trái chạy lệnh của **Vuốt sang phải** trên màn hình **Cử chỉ**, vuốt sang phải chạy lệnh của **Vuốt sang trái**, và điều tương tự áp dụng cho vuốt sang trái rồi sang phải, vuốt sang phải rồi sang trái, và thao tác vuốt và giữ của từng cử chỉ. Khi đó, vuốt sang trái tăng giá trị và cuộn về phía trước. Xem [](#reading-controls). Tắt **Cử chỉ** > **Đảo cử chỉ trong ngôn ngữ viết từ phải sang trái** để mỗi cử chỉ chạy lệnh của chính nó, như với ngôn ngữ viết từ trái sang phải. Bật theo mặc định và không thay đổi gì với ngôn ngữ viết từ trái sang phải. Không có trên TV.
+
 ### Thay đổi việc cử chỉ thực hiện {#gestures-change}
 
 1. Chuyển đến **Cử chỉ**.
@@ -319,7 +326,7 @@ Chế độ cài đặt này tắt và ẩn các danh mục **Cạnh màn hình*
 3. Kích hoạt cử chỉ. Một danh sách lệnh mở ra.
 4. Chọn một lệnh. **Chưa gán** làm cử chỉ không làm gì.
 
-Trường **Tìm kiếm** ở đầu danh sách tìm lệnh theo tên hoặc danh mục; chọn một lệnh sẽ chỉ định lệnh đó. Danh sách bắt đầu bằng **Thử cử chỉ** và **Chưa gán**, theo sau là các danh mục lệnh. **Thử cử chỉ** mở công cụ luyện cử chỉ ở bài tập của cử chỉ đó. Quay lại sẽ trở về danh sách. Mục này chỉ hiển thị cho các cử chỉ mà công cụ luyện cử chỉ có bài tập với các chế độ cài đặt đang dùng. Xem [](#gestures-trainer). Mỗi danh mục được thu gọn khi danh sách mở, trừ danh mục chứa lệnh mà cử chỉ hiện đang chạy, danh mục này được mở rộng với tiêu điểm ở trên lệnh đó. Để tìm cử chỉ theo lệnh mà cử chỉ chạy, dùng **Tìm kiếm** ở đầu màn hình **Cử chỉ**.
+Trường **Tìm kiếm** ở đầu danh sách tìm lệnh theo tên hoặc danh mục; chọn một lệnh sẽ chỉ định lệnh đó. Danh sách bắt đầu bằng **Thử cử chỉ** và **Chưa gán**, theo sau là các danh mục lệnh. **Thử cử chỉ** mở công cụ luyện cử chỉ ở bài tập của cử chỉ đó. Quay lại sẽ trở về danh sách. Mục này chỉ hiển thị cho các cử chỉ mà công cụ luyện cử chỉ có bài tập với các chế độ cài đặt đang dùng. Xem [](#gestures-trainer). Danh sách lệnh của hồ sơ cử chỉ, của ứng dụng trong **Cử chỉ trong ứng dụng**, của **Tác vụ nhanh** và của quy tắc trong **Cử chỉ trên mục** cũng bắt đầu bằng **Thử cử chỉ**. Mỗi danh mục được thu gọn khi danh sách mở, trừ danh mục chứa lệnh mà cử chỉ hiện đang chạy, danh mục này được mở rộng với tiêu điểm ở trên lệnh đó. Để tìm cử chỉ theo lệnh mà cử chỉ chạy, dùng **Tìm kiếm** ở đầu màn hình **Cử chỉ**.
 
 Bạn cũng có thể chỉ định cử chỉ cho một lệnh từ màn hình **Lệnh**. Xem [](#commands).
 
@@ -343,9 +350,11 @@ Một cử chỉ hoặc phím tắt có thể chạy lệnh khác trong một �
 2. Chọn **Thêm ứng dụng**, và chọn ứng dụng.
 3. Thay đổi các cử chỉ bạn muốn, như trên màn hình **Cử chỉ**. Các cử chỉ nằm trong các danh mục của màn hình **Cử chỉ**, được thu gọn mỗi lần màn hình mở. **Thực hiện cử chỉ**, ở đầu màn hình của ứng dụng, mở danh sách lệnh của cử chỉ bạn thực hiện. Xem [](#gestures-perform).
 
-Ban đầu, mỗi cử chỉ trên màn hình của ứng dụng là **Mặc định**, và chạy lệnh của cử chỉ trên màn hình **Cử chỉ**. Cử chỉ được đặt thành một lệnh sẽ chạy lệnh đó trong ứng dụng; **Chưa gán** làm cử chỉ không làm gì trong ứng dụng. Danh sách lệnh có **Mặc định** ở đầu, mục này đưa cử chỉ ra khỏi ứng dụng. Màn hình của ứng dụng cũng có **Chạy vuốt và giữ sau khi nhấc ngón tay** và **Khám phá sau các cử chỉ chạy trước khi nhấc ngón tay** cho các cử chỉ của ứng dụng. Xem [](#gestures-swipe-and-hold). Trong **Phím tắt**, **Thêm phím tắt** ghi lại phím cho ứng dụng theo cách tương tự. Xem [](#keyboards). **Xóa ứng dụng** xóa mọi cử chỉ và phím tắt của ứng dụng, sau khi bạn xác nhận nếu có nhiều hơn một.
+Ban đầu, mỗi cử chỉ trên màn hình của ứng dụng là **Mặc định**, và chạy lệnh của cử chỉ trên màn hình **Cử chỉ**. Cử chỉ được đặt thành một lệnh sẽ chạy lệnh đó trong ứng dụng; **Chưa gán** làm cử chỉ không làm gì trong ứng dụng. Danh sách lệnh có **Mặc định** ở đầu, mục này đưa cử chỉ ra khỏi ứng dụng. Màn hình của ứng dụng cũng có **Chạy vuốt và giữ sau khi nhấc ngón tay** và **Khám phá sau các cử chỉ chạy trước khi nhấc ngón tay** cho các cử chỉ của ứng dụng, xem [](#gestures-swipe-and-hold), và **Xử lý thao tác vuốt bằng 2 ngón tay trong SandFly** cho ứng dụng, xem [](#gestures-two-finger-swipes). Trong **Phím tắt**, **Thêm phím tắt** ghi lại phím cho ứng dụng theo cách tương tự. Xem [](#keyboards). **Xóa ứng dụng** xóa mọi cử chỉ và phím tắt của ứng dụng, sau khi bạn xác nhận nếu có nhiều hơn một.
 
 Lệnh **Cử chỉ cho ứng dụng này** mở màn hình của ứng dụng đang ở phía trước, để bạn có thể thêm cử chỉ trong khi dùng ứng dụng.
+
+Danh mục **Macro** trên màn hình của một ứng dụng liệt kê các macro chỉ chạy trong ứng dụng đó. Xem [](#macros). **Thêm macro** yêu cầu nhập tên, tạo một macro chỉ chạy trong ứng dụng, thêm ứng dụng vào **Cử chỉ trong ứng dụng** và mở màn hình của macro. Mỗi macro mở màn hình của nó và hiển thị các cử chỉ và phím tắt chạy macro khi ứng dụng ở phía trước: các cử chỉ và phím tắt trên màn hình của ứng dụng, và các cử chỉ và phím tắt được đặt ở nơi khác mà ứng dụng không thay đổi. Đặt cử chỉ của macro trong **Cử chỉ và phím tắt** trên màn hình của macro. Xem [](#commands-assign). **Xóa ứng dụng** không xoá các macro của ứng dụng.
 
 **Xuất ra tệp** và **Nhập từ tệp** lưu cử chỉ của các ứng dụng vào tệp và đọc lại từ tệp. Xem [](#api-item-files). **Thư mục SandFly** liệt kê cử chỉ và phím tắt của ứng dụng mà người dùng SandFly đã tải lên. Trên màn hình của một ứng dụng, mục này liệt kê cử chỉ và phím tắt của ứng dụng đó. **Tải lên thư mục SandFly** trên màn hình của một ứng dụng tải lên cử chỉ và phím tắt của ứng dụng, cùng với các macro mà chúng chạy. Xem [](#profiles-item-directory). Theo mặc định, hồ sơ cử chỉ, tập lệnh và cử chỉ trên mục được ưu tiên hơn cử chỉ trong ứng dụng. Xem [](#gestures-order).
 
@@ -359,7 +368,7 @@ Một cử chỉ có thể chạy lệnh khác khi mục được đặt tiêu �
 2. Chạy lệnh **Cử chỉ cho mục này**, hoặc mở Trình đơn SandFly và chọn **Cử chỉ cho mục này**. Mục này tắt trong Trình đơn SandFly theo mặc định. Xem [](#commands-edit-menu).
 3. Màn hình của quy tắc mở ra, được đặt tên theo nội dung mô tả, văn bản hoặc ID tài nguyên của mục. Nếu một quy tắc có cùng điều kiện, màn hình của quy tắc đó mở ra thay cho quy tắc mới.
 4. Trong **Cử chỉ**, chọn **Thêm cử chỉ**, rồi chọn một danh mục của màn hình **Cử chỉ** và một cử chỉ trong danh mục đó, hoặc chọn **Thực hiện cử chỉ** và thực hiện cử chỉ. Xem [](#gestures-perform).
-5. Chọn một danh mục lệnh, rồi chọn một lệnh. **Chưa gán** làm cử chỉ không làm gì trên mục.
+5. Chọn một danh mục lệnh, rồi chọn một lệnh. **Chưa gán** làm cử chỉ không làm gì trên mục. **Thử cử chỉ**, ở đầu danh sách, mở công cụ luyện cử chỉ ở bài tập của cử chỉ đó. Quay lại sẽ trở về danh sách.
 
 Điều kiện của quy tắc mới có các phép kiểm tra sau:
 
@@ -374,6 +383,7 @@ Màn hình của một quy tắc có:
 - **Áp dụng khi**: điều kiện. Các phép kiểm tra có thể là **Mục có tiêu điểm**, **Tiêu điểm nằm trong một mục**, **Ứng dụng ở phía trước**, **Bàn phím đang hiện** và **Màn hình đã khoá**, và được thêm và thay đổi như trong macro. Xem [](#macros-conditions). Quy tắc không có phép kiểm tra nào không áp dụng ở đâu cả.
 - **Đổi tên**, **Di chuyển lên**, **Di chuyển xuống** và **Xoá quy tắc**.
 - **Chạy vuốt và giữ sau khi nhấc ngón tay** và **Khám phá sau các cử chỉ chạy trước khi nhấc ngón tay** cho các cử chỉ của quy tắc. Xem [](#gestures-swipe-and-hold).
+- **Xử lý thao tác vuốt bằng 2 ngón tay trong SandFly** khi điều kiện được đáp ứng. Xem [](#gestures-two-finger-swipes).
 - **Cử chỉ**: **Thêm cử chỉ**, và từng cử chỉ của quy tắc cùng lệnh của cử chỉ đó. Kích hoạt một cử chỉ để có **Chọn lệnh** và **Xoá**.
 
 Có thể có tối đa 100 quy tắc. Khi có nhiều quy tắc cho mục được đặt tiêu điểm có cùng một cử chỉ, quy tắc ở vị trí cao hơn trong danh sách quyết định. Để tìm ID tài nguyên của một mục và của các mục xung quanh, dùng **Kiểm tra mục đang có tiêu điểm**. Xem [](#macros-inspect). Để giới hạn quy tắc cho một nút của thanh điều hướng chỉ trong thanh điều hướng, thêm **Tiêu điểm nằm trong một mục** với ID tài nguyên của thanh, trong **Khớp trong** > **ID tài nguyên**.
@@ -382,18 +392,20 @@ Có thể có tối đa 100 quy tắc. Khi có nhiều quy tắc cho mục đư�
 
 Hồ sơ cử chỉ là một bộ cử chỉ chạy các lệnh khác khi hồ sơ đang được dùng. **Mặc định** là không có hồ sơ.
 
-SandFly có sẵn hai hồ sơ cử chỉ, **Di chuyển theo văn bản** và **Điều hướng đối tượng**, trừ trên đồng hồ và TV. Bạn có thể thay đổi hoặc xoá các hồ sơ này; SandFly không thêm lại hồ sơ đã xoá. Cả hai hồ sơ đều tắt **Nhận dạng thao tác vuốt trước khi nhấc ngón tay**.
+SandFly có sẵn ba hồ sơ cử chỉ, **Di chuyển theo văn bản**, **Điều hướng đối tượng** và **Chế độ điều khiển chức năng đọc**, trừ trên đồng hồ và TV. Bạn có thể thay đổi hoặc xoá các hồ sơ này; SandFly không thêm lại hồ sơ đã xoá. Cả ba hồ sơ đều tắt **Nhận dạng thao tác vuốt trước khi nhấc ngón tay**.
 
-| Cử chỉ | Di chuyển theo văn bản | Điều hướng đối tượng |
-| --- | --- | --- |
-| Vuốt sang phải hoặc sang trái | Ký tự tiếp theo hoặc ký tự trước | Chuyển tới đối tượng con đầu tiên, hoặc tới đối tượng chứa |
-| Vuốt xuống hoặc lên | Dòng tiếp theo hoặc dòng trước | Chuyển tới đối tượng tiếp theo hoặc đối tượng trước |
-| Vuốt sang phải rồi sang trái, hoặc sang trái rồi sang phải | Từ tiếp theo hoặc từ trước | Mặc định |
-| Vuốt sang phải rồi xuống, hoặc sang trái rồi lên | Đoạn tiếp theo hoặc đoạn trước | Mặc định |
-| Vuốt lên rồi xuống, hoặc xuống rồi lên | Đầu hoặc cuối văn bản | Mặc định |
-| Vuốt lên rồi sang phải | Bắt đầu hoặc kết thúc chế độ lựa chọn | Mặc định |
-| Vuốt sang phải rồi lên | Sao chép | Mặc định |
-| Vuốt sang trái rồi xuống | Dùng hồ sơ cử chỉ Mặc định | Dùng hồ sơ cử chỉ Mặc định |
+| Cử chỉ | Di chuyển theo văn bản | Điều hướng đối tượng | Chế độ điều khiển chức năng đọc |
+| --- | --- | --- | --- |
+| Vuốt sang phải hoặc sang trái | Ký tự tiếp theo hoặc ký tự trước | Chuyển tới đối tượng con đầu tiên, hoặc tới đối tượng chứa | Chuyển chế độ điều khiển chức năng đọc xuống dưới hoặc về phía trước, hoặc lên trên hoặc về phía sau |
+| Vuốt xuống hoặc lên | Dòng tiếp theo hoặc dòng trước | Chuyển tới đối tượng tiếp theo hoặc đối tượng trước | Chế độ điều khiển chức năng đọc tiếp theo hoặc trước |
+| Vuốt sang phải rồi sang trái, hoặc sang trái rồi sang phải | Từ tiếp theo hoặc từ trước | Mặc định | Mặc định |
+| Vuốt sang phải rồi xuống, hoặc sang trái rồi lên | Đoạn tiếp theo hoặc đoạn trước | Mặc định | Mặc định |
+| Vuốt lên rồi xuống, hoặc xuống rồi lên | Đầu hoặc cuối văn bản | Mặc định | Mặc định |
+| Vuốt lên rồi sang phải | Bắt đầu hoặc kết thúc chế độ lựa chọn | Mặc định | Mặc định |
+| Vuốt sang phải rồi lên | Sao chép | Mặc định | Mặc định |
+| Vuốt sang trái rồi xuống | Dùng hồ sơ cử chỉ Mặc định | Dùng hồ sơ cử chỉ Mặc định | Dùng hồ sơ cử chỉ Mặc định |
+
+Với **Chế độ điều khiển chức năng đọc**, vuốt xuống hoặc lên để chọn một chế độ điều khiển chức năng đọc, chẳng hạn như **Ký tự** hoặc **Tốc độ lời nói**, rồi vuốt sang phải hoặc sang trái để di chuyển theo chế độ đó hoặc thay đổi giá trị. Vuốt sang phải tăng giá trị và vuốt sang trái giảm giá trị. Xem [](#reading-controls). Để di chuyển theo mục trong hồ sơ này, thêm **Cách di chuyển mặc định** vào chế độ điều khiển chức năng đọc. Xem [](#reading-kinds).
 
 Trong một hồ sơ cử chỉ, các lệnh di chuyển theo ký tự, từ, dòng, câu hoặc đoạn vẫn ở trong mục được đặt tiêu điểm: khi đã qua đầu hoặc cuối văn bản của mục, mỗi lần vuốt phát âm thanh **Thao tác hoàn tất hoặc đã đến cuối**. Để di chuyển đến mục khác, dùng hồ sơ cử chỉ khác hoặc chạm vào màn hình. Văn bản mà SandFly không di chuyển qua được sẽ chuyển sang mục tiếp theo hoặc mục trước, như với chế độ điều khiển chức năng đọc.
 
@@ -405,7 +417,7 @@ Trong một hồ sơ cử chỉ, các lệnh di chuyển theo ký tự, từ, d�
 
 Ban đầu, mỗi cử chỉ trong hồ sơ là **Mặc định**, và chạy lệnh mà cử chỉ chạy khi không có hồ sơ: lệnh của cử chỉ trên màn hình **Cử chỉ**, trong **Cử chỉ trong ứng dụng**, trong **Cử chỉ trên mục** hoặc trong một tập lệnh. Cử chỉ được đặt thành một lệnh sẽ chạy lệnh đó, theo mặc định trước tập lệnh, cử chỉ trên mục và cử chỉ trong ứng dụng. Xem [](#gestures-order). Danh sách lệnh có **Mặc định** ở đầu.
 
-Màn hình **Hồ sơ cử chỉ** cũng có **Nhập từ tệp**, **Xuất ra tệp**, mục này lưu mọi hồ sơ, và **Thư mục SandFly**, với các hồ sơ cử chỉ mà người dùng SandFly đã tải lên. Xem [](#profiles-item-files). Màn hình của một hồ sơ cũng có **Đổi tên**, **Di chuyển lên**, **Di chuyển xuống**, **Xuất ra tệp**, **Tải lên thư mục SandFly** và **Xoá hồ sơ cử chỉ**, cùng các nút chuyển **Nhận dạng thao tác vuốt trước khi nhấc ngón tay**, **Chạy vuốt và giữ sau khi nhấc ngón tay** và **Khám phá sau các cử chỉ chạy trước khi nhấc ngón tay** riêng, các nút này theo màn hình **Cử chỉ** cho đến khi bạn thay đổi.
+Màn hình **Hồ sơ cử chỉ** cũng có **Nhập từ tệp**, **Xuất ra tệp**, mục này lưu mọi hồ sơ, và **Thư mục SandFly**, với các hồ sơ cử chỉ mà người dùng SandFly đã tải lên. Xem [](#profiles-item-files). Màn hình của một hồ sơ cũng có **Đổi tên**, **Di chuyển lên**, **Di chuyển xuống**, **Xuất ra tệp**, **Tải lên thư mục SandFly** và **Xoá hồ sơ cử chỉ**, cùng các nút chuyển **Nhận dạng thao tác vuốt trước khi nhấc ngón tay**, **Chạy vuốt và giữ sau khi nhấc ngón tay**, **Khám phá sau các cử chỉ chạy trước khi nhấc ngón tay** và **Xử lý thao tác vuốt bằng 2 ngón tay trong SandFly** riêng, các nút này theo màn hình **Cử chỉ** cho đến khi bạn thay đổi.
 
 Để thay đổi hồ sơ đang dùng:
 

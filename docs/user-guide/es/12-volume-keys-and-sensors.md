@@ -1,6 +1,6 @@
 ## Teclas de volumen y sensores {#buttons}
 
-**Teclas de volumen** en la configuración de SandFly define qué hacen las teclas de volumen mientras SandFly está activado: ajustar controles deslizantes, mover el cursor, ejecutar comandos y la respuesta a los cambios de volumen. La última sección de este capítulo enumera las funciones que usan los sensores del teléfono.
+**Teclas de volumen** en la configuración de SandFly define qué hacen las teclas de volumen mientras SandFly está activado: ajustar controles deslizantes, mover el cursor, moverse por el texto, ejecutar comandos y la respuesta a los cambios de volumen. La última sección de este capítulo enumera las funciones que usan los sensores del teléfono.
 
 ### Teclas de volumen y volumen de la voz {#buttons-speech-volume}
 
@@ -12,8 +12,11 @@ Presionar ambas teclas de volumen a la vez desbloquea la pantalla táctil mientr
 
 - **Las teclas de volumen ajustan los controles deslizantes**: cuando un control deslizante tiene el foco, subir volumen y bajar volumen cambian su valor en lugar del volumen, y SandFly lee el valor nuevo. Mantén presionada una tecla para seguir cambiando el valor. Desactivada de forma predeterminada.
 - **Las teclas de volumen mueven el cursor**: cuando un campo de texto tiene el foco, subir volumen mueve el cursor un carácter hacia atrás y bajar volumen lo mueve hacia adelante, y SandFly lee el carácter. Desactivada de forma predeterminada.
+- **Las teclas de volumen recorren el texto**: mientras el control de lectura es **Caracteres**, **Palabras**, **Líneas**, **Oraciones** o **Párrafos**, subir volumen va al carácter, la palabra, la línea, la oración o el párrafo anterior y bajar volumen al siguiente, como deslizar hacia arriba y hacia abajo con ese control de lectura. En un campo de texto, esto mueve el cursor. Lo mismo se aplica mientras recorres el texto de un elemento según la configuración de navegación, como con **Siguiente según la configuración de navegación** en un teclado. Con cualquier otro control de lectura, las teclas de volumen cambian el volumen. Desactivada de forma predeterminada.
 
-Cuando una tecla también tiene un comando para una de sus presiones (consulta [](#buttons-commands)), sus presiones ejecutan sus comandos, y una presión que no ejecuta ningún comando ajusta el control deslizante o mueve el cursor cuando termina, en lugar de cambiar el volumen.
+Cuando un control deslizante tiene el foco, **Las teclas de volumen ajustan los controles deslizantes** va primero; en un campo de texto, **Las teclas de volumen recorren el texto** va antes que **Las teclas de volumen mueven el cursor**.
+
+Cuando una tecla también tiene un comando para una de sus presiones (consulta [](#buttons-commands)), sus presiones ejecutan sus comandos, y una presión que no ejecuta ningún comando ajusta el control deslizante, recorre el texto o mueve el cursor cuando termina, en lugar de cambiar el volumen.
 
 Cuando el foco está en cualquier otra cosa, o la pantalla está apagada, las teclas de volumen cambian el volumen como siempre. Con un dedo en la pantalla o durante la lectura continua, siguen cambiando el volumen de la voz.
 
@@ -60,7 +63,7 @@ Ambas opciones dejan las teclas a Android mientras la pantalla está apagada, du
 
 ### Ignorar las teclas de volumen en apps {#buttons-ignored-apps}
 
-**Ignorar las teclas de volumen en apps** enumera las apps, cada una con una casilla de verificación. Mientras una app marcada está en primer plano, SandFly deja a Android todas las presiones y liberaciones de las teclas de volumen. Las presiones no ejecutan comandos, no cambian el volumen de la voz, ni siquiera con un dedo en la pantalla, y no ajustan controles deslizantes ni mueven el cursor. **SandFly procesa todas las pulsaciones de las teclas de volumen** y **Ocultar el panel de volumen** no se aplican. Úsala con apps que usan las teclas de volumen por su cuenta, como otro lector de pantalla. Presionar ambas teclas de volumen sigue desbloqueando la pantalla táctil mientras está bloqueada (consulta [](#touch-lock)), y **Presión de tecla de volumen para reanudar** sigue reanudando SandFly mientras está en pausa (consulta [](#pause-resume)). De forma predeterminada no hay ninguna app marcada.
+**Ignorar las teclas de volumen en apps** enumera las apps, cada una con una casilla de verificación. Mientras una app marcada está en primer plano, SandFly deja a Android todas las presiones y liberaciones de las teclas de volumen. Las presiones no ejecutan comandos, no cambian el volumen de la voz, ni siquiera con un dedo en la pantalla, y no ajustan controles deslizantes, no recorren el texto ni mueven el cursor. **SandFly procesa todas las pulsaciones de las teclas de volumen** y **Ocultar el panel de volumen** no se aplican. Úsala con apps que usan las teclas de volumen por su cuenta, como otro lector de pantalla. Presionar ambas teclas de volumen sigue desbloqueando la pantalla táctil mientras está bloqueada (consulta [](#touch-lock)), y **Presión de tecla de volumen para reanudar** sigue reanudando SandFly mientras está en pausa (consulta [](#pause-resume)). De forma predeterminada no hay ninguna app marcada.
 
 ### Combinaciones de las teclas de volumen con la pantalla apagada {#buttons-screen-off}
 
@@ -89,14 +92,16 @@ Los teléfonos Samsung, y algunos otros, cambian el volumen de la voz cuando pre
 
 - **Desactivado**.
 - **Tono**: un tono corto en cada paso de volumen, con el volumen que se está cambiando.
-- **Voz**: el volumen que cambió y el nivel nuevo, como "Volumen multimedia al 60 por ciento", después del último paso. Esta es la opción predeterminada.
+- **Voz**: el nivel nuevo y el volumen que cambió, como "60 por ciento, volumen de música", después del último paso. Esta es la opción predeterminada. Cuando el mismo volumen vuelve a cambiar en menos de 3 segundos, solo se dice el nivel, como "50 por ciento". El nombre se vuelve a decir para otro volumen o después de una pausa.
 - **Tono y voz**.
 
 Con tono, **Silenciar el tono durante la reproducción multimedia** desactiva el tono mientras una app reproduce contenido multimedia. Con voz, **Silenciar la voz durante la reproducción multimedia** desactiva el anuncio mientras una app reproduce contenido multimedia, e **Interrumpir la voz para anunciar el volumen** detiene la voz que se está reproduciendo para anunciar el volumen. Los dos interruptores de contenido multimedia están desactivados de forma predeterminada, e **Interrumpir la voz para anunciar el volumen** está activado.
 
+Con voz, **Decir los cambios de volumen con la pantalla bloqueada** anuncia el volumen mientras se muestra la pantalla de bloqueo. Si está desactivada, los cambios de volumen en la pantalla de bloqueo no se anuncian; el tono sigue sonando si está elegido. Activada de forma predeterminada.
+
 Con voz, **Cambiar el volumen de la voz sin anunciarlo mientras SandFly lee** omite el anuncio cuando las teclas de volumen cambian el volumen de la voz mientras SandFly habla o tiene voz en cola, así que la voz continúa con el volumen nuevo. Las presiones que se siguen con menos de un segundo de diferencia cuentan como una sola serie, que se mantiene en silencio después de que termina la voz. El tono se sigue reproduciendo si lo elegiste. Se anuncian las presiones con un dedo en la pantalla, las presiones mientras SandFly está en silencio y los cambios desde el panel de volumen o desde apps. Fuera de la lectura continua, las teclas solo cambian el volumen de la voz mientras SandFly habla con **Las teclas de volumen cambian el volumen de la voz mientras habla** activado. Desactivado de forma predeterminada.
 
-Los cambios de volumen que hace SandFly, como con un comando de volumen, no tienen respuesta. Los que hacen otras apps sí. No hay tono durante una llamada ni mientras SandFly está en pausa.
+Los cambios de volumen que hace SandFly, como con un comando de volumen, no tienen respuesta. Los que hacen otras apps sí. Durante una llamada telefónica, y mientras suena una llamada, no hay tono ni anuncio. No hay tono durante una llamada de una app ni mientras SandFly está en pausa.
 
 ### Sensores {#buttons-sensors}
 

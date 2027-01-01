@@ -10,7 +10,7 @@ W ustawieniach SandFly otwórz ekran **Pisanie**. Znajdziesz tam poniższe opcje
 
 - **Echo klawiatury** określa odczyt podczas pisania na poszczególnych klawiaturach. Zobacz [](#typing-keyboard-echo).
 - **Dwukrotne kliknięcie przenosi kursor na początek lub koniec** zmienia działanie stuknięcia w edytowanym polu. Zobacz [](#typing-double-tap-cursor).
-- W grupie **Klawiatura ekranowa** znajdziesz **Metoda pisania** (z opcją **Wpisywanie kodu PIN**), **Przechodź przesunięciami między klawiszami przy każdej metodzie pisania**, **Opóźnienie podczas naciskania i przytrzymywania w czasie pisania**, **Utrzymuj wciśnięcie klawisza po upływie opóźnienia dotknięcia i przytrzymania**, **Opóźnienie fokusu podczas pisania** i **Szybciej odczytuj przyciski klawiatury ekranowej**. Zobacz [](#typing-on-screen-keyboard).
+- W grupie **Klawiatura ekranowa** znajdziesz **Metoda pisania** (z opcją **Wpisywanie kodu PIN**), **Metody pisania do przełączania**, **Przechodź przesunięciami między klawiszami przy każdej metodzie pisania**, **Opóźnienie podczas naciskania i przytrzymywania w czasie pisania**, **Utrzymuj wciśnięcie klawisza po upływie opóźnienia dotknięcia i przytrzymania**, **Opóźnienie fokusu podczas pisania**, **Szybciej odczytuj przyciski klawiatury ekranowej**, **Dźwięki pisania** i **Odczytuj klawisze hasła bez słuchawek**. Zobacz [](#typing-on-screen-keyboard).
 - **Klawiatura fizyczna** pojawia się po podłączeniu klawiatury. Zobacz [](#typing-physical-keyboard).
 - W grupie **Pisownia** znajdziesz **Sprawdzanie pisowni**, **Język sprawdzania pisowni** oraz **Pobierz słownik** lub **Usuń słownik**. Zobacz [](#keyboards-word-suggestions).
 - W grupie **Inne sposoby pisania** znajdziesz **Dyktowanie**, **Klawiatura pisma ręcznego**, **Oczekiwanie po napisaniu** oraz **Gesty klawiatury pisma ręcznego**. Zobacz [](#typing-dictation) i [](#typing-handwriting).
@@ -29,7 +29,7 @@ Dotknij klawiatury i przesuwaj palec po klawiszach. SandFly odczytuje każdy kla
    - **Przytrzymaj palec, aby wybrać przycisk klawiatury, a następnie podnieś palec. Przyciski Enter, Gotowe lub Wyślij wymagają dwukrotnego kliknięcia.** Uniesienie palca wpisuje każdy klawisz poza klawiszem zatwierdzającym, takim jak Enter, Gotowe, Wyślij, Szukaj lub Przejdź. Ten klawisz wymaga dwóch stuknięć. SandFly rozpoznaje go na Gboardzie. W innych klawiaturach uniesienie palca wpisuje każdy klawisz.
    - **Dotknij przycisku klawiatury, aby wpisać znak. Możesz też przytrzymać palec na ekranie, wybrać przycisk i podnieść palec.** Szybkie stuknięcie od razu wpisuje znak, a dwa szybkie stuknięcia wpisują go dwa razy. Przytrzymanie palca pozwala czytać klawisze pod palcem. Uniesienie wpisuje bieżący klawisz. Metoda jest dostępna od Androida 13.
    - **Stuknij dowolny klawisz lub podnieś z niego palec, aby go wpisać, bez gestów na klawiaturze**. Dotknięcie zaczęte na klawiaturze nigdy nie jest gestem, więc SandFly odczytuje klawisz pod palcem, gdy tylko palec dotknie ekranu, bez czekania na **Opóźnienie fokusu podczas pisania**. Uniesienie palca wpisuje klawisz, więc stuknięcie też go wpisuje. Stuknięcie drugim palcem nadal wpisuje klawisz. Przesunięcia i dwukrotne stuknięcia zaczęte na klawiaturze nic nie robią. Metoda jest dostępna od Androida 13.
-   - **Stuknij dowolny klawisz lub podnieś z niego palec, aby go wpisać, bez czytania dotykiem na klawiaturze**. Klawiatura otrzymuje dotknięcia bezpośrednio, tak jak przy wyłączonym SandFly. Stuknięcie klawisza wpisuje go, tak samo jak uniesienie palca z klawisza po przesunięciu do niego. Klawisze pod palcem nie są odczytywane. Wpisane znaki są odczytywane zgodnie z ustawieniem **Pisanie** > **Echo klawiatury**. Gesty i czytanie dotykiem działają na pozostałej części ekranu. Klawiatury SandFly zachowują czytanie dotykiem. Metoda jest dostępna od Androida 11.
+   - **Stuknij dowolny klawisz lub podnieś z niego palec, aby go wpisać, bez czytania dotykiem na klawiaturze**. Klawiatura otrzymuje dotknięcia bezpośrednio, tak jak przy wyłączonym SandFly. Stuknięcie klawisza wpisuje go, tak samo jak uniesienie palca z klawisza po przesunięciu do niego. Klawisze pod palcem nie są odczytywane. Wpisane znaki są odczytywane zgodnie z ustawieniem **Pisanie** > **Echo klawiatury**, a **Pisanie** > **Dźwięki pisania** odtwarza dźwięk dla każdego z nich (zobacz [](#typing-sounds)). Gesty i czytanie dotykiem działają na pozostałej części ekranu. Klawiatury SandFly zachowują czytanie dotykiem. Metoda jest dostępna od Androida 11.
 
 W każdej metodzie możesz też przytrzymać klawisz jednym palcem i stuknąć ekran drugim, aby go wpisać.
 
@@ -39,15 +39,22 @@ W każdej metodzie możesz też przytrzymać klawisz jednym palcem i stuknąć e
 - **Wpisuj po uniesieniu palca**: uniesienie palca wpisuje klawisz niezależnie od metody pisania.
 - **Kliknij dwukrotnie**: klawisz wymaga dwukrotnego stuknięcia niezależnie od metody pisania.
 
-Klawiatury oparte na otwartoźródłowej klawiaturze Androida, takie jak HeliBoard, OpenBoard, FUTO Keyboard i Simple Keyboard, same wpisują klawisz pod palcem po jego uniesieniu, niezależnie od metody pisania. Przy tych klawiaturach SandFly nie wpisuje klawisza drugi raz po uniesieniu palca.
+Niektóre klawiatury oparte na starszych wersjach otwartoźródłowej klawiatury Androida, takie jak HeliBoard i OpenBoard, same wpisują klawisz pod palcem po jego uniesieniu, niezależnie od metody pisania. Przy tych klawiaturach SandFly nie wpisuje klawisza drugi raz po uniesieniu palca.
 
 Na Androidzie 13 i nowszym wybranie metody **Przytrzymaj palec, aby wybrać przycisk klawiatury, a następnie podnieś palec**, **Przytrzymaj palec, aby wybrać przycisk klawiatury, a następnie podnieś palec. Przyciski Enter, Gotowe lub Wyślij wymagają dwukrotnego kliknięcia.** lub **Dotknij przycisku klawiatury, aby wpisać znak. Możesz też przytrzymać palec na ekranie, wybrać przycisk i podnieść palec.** ustawia **Opóźnienie fokusu podczas pisania** na 0,15 sekundy. Zobacz [](#typing-focus-delay).
 
+#### Przełączaj metody pisania {#typing-method-switch}
+
+**Pisanie** > **Metody pisania do przełączania** wybiera metody pisania, które oferują polecenie **Menu metod pisania** i opcja sterowania czytaniem **Metoda pisania**, w kolejności z **Pisanie** > **Metoda pisania**. Domyślnie uwzględnione są wszystkie metody.
+
+- **Menu metod pisania** w grupie **Edytowanie tekstu** na ekranie **Polecenia** otwiera menu tych metod, z dopiskiem „, w użyciu” przy używanej metodzie. Wybranie metody ustawia **Pisanie** > **Metoda pisania**, a SandFly odczytuje jej nazwę. Polecenie nie ma gestu, dopóki go nie przypiszesz.
+- Opcja sterowania czytaniem **Metoda pisania**, domyślnie wyłączona, ustawia następną lub poprzednią z tych metod przesunięciem w górę lub w dół, a SandFly odczytuje jej nazwę. Przy mniej niż dwóch metodach SandFly odczytuje „Tylko jedna metoda pisania do przełączania” lub „Brak metod pisania do przełączania”, a ustawienie się nie zmienia. Dodaj ją w **Sterowanie czytaniem**. Zobacz [](#commands). Polecenia **Metoda pisania: następna wartość** i **Metoda pisania: poprzednia wartość** w grupie **Wartości ustawień** robią to samo bez wybierania opcji sterowania czytaniem.
+
 #### Naciśnij i przytrzymaj klawisz {#typing-touch-and-hold}
 
-**Pisanie** > **Opóźnienie podczas naciskania i przytrzymywania w czasie pisania** określa, po jakim czasie przytrzymanie palca na klawiszu wykonuje długie naciśnięcie. Możesz tak np. wyświetlić dodatkowe znaki klawisza. Do wyboru są 0,5, 1, 2, 3 i 5 sekund. Domyślnie ustawiono trzy sekundy. Opcja jest niedostępna przy metodzie **Przytrzymaj palec, aby wybrać przycisk klawiatury, a następnie kliknij dwukrotnie**.
+**Pisanie** > **Opóźnienie podczas naciskania i przytrzymywania w czasie pisania** określa, po jakim czasie przytrzymanie palca na klawiszu wykonuje długie naciśnięcie. Możesz tak np. wyświetlić dodatkowe znaki klawisza. Do wyboru są **Wyłączone** oraz 0,5, 1, 2, 3 i 5 sekund. Domyślnie ustawiono trzy sekundy. Przy **Wyłączone** przytrzymany klawisz nigdy nie jest naciskany długo, a uniesienie palca go wpisuje. Opcja jest niedostępna przy metodzie **Przytrzymaj palec, aby wybrać przycisk klawiatury, a następnie kliknij dwukrotnie**.
 
-Po włączeniu **Pisanie** > **Utrzymuj wciśnięcie klawisza po upływie opóźnienia dotknięcia i przytrzymania** SandFly naciska klawisz po upływie opóźnienia i przekazuje resztę dotknięcia klawiaturze. Działa to podobnie do dwukrotnego stuknięcia i przytrzymania. Klawiatura obsługuje wtedy długie naciśnięcie po swojemu, np. klawisz kasowania powtarza się w trakcie trzymania. Opcja dotyczy metod pisania z unoszeniem palca. Wyjątkiem są Gboard i Pixelboard, gdzie długie naciśnięcie otwiera okno dodatkowych znaków. Domyślnie opcja jest wyłączona.
+Po włączeniu **Pisanie** > **Utrzymuj wciśnięcie klawisza po upływie opóźnienia dotknięcia i przytrzymania** SandFly naciska klawisz po upływie opóźnienia i przekazuje resztę dotknięcia klawiaturze. Działa to podobnie do dwukrotnego stuknięcia i przytrzymania. Klawiatura obsługuje wtedy długie naciśnięcie po swojemu, np. klawisz kasowania powtarza się w trakcie trzymania. Opcja dotyczy metod pisania z unoszeniem palca. Wyjątkiem są Gboard i Pixelboard, gdzie długie naciśnięcie otwiera okno dodatkowych znaków. Opcja nie działa, gdy **Opóźnienie podczas naciskania i przytrzymywania w czasie pisania** ma wartość **Wyłączone**. Domyślnie opcja jest wyłączona.
 
 #### Dodatkowe znaki w Gboardzie {#typing-gboard-alternatives}
 
@@ -70,6 +77,16 @@ Opóźnienie możesz zmieniać także w trakcie pisania. Dodaj **Opóźnienie fo
 #### Przyspiesz odczyt klawiszy {#typing-faster-keys}
 
 Opcja **Pisanie** > **Szybciej odczytuj przyciski klawiatury ekranowej** przygotowuje mowę klawiszy z wyprzedzeniem. Dzięki temu krócej czekasz na ich odczyt. Domyślnie opcja jest wyłączona. Jest dostępna tylko z syntezatorem Google.
+
+#### Dźwięki pisania {#typing-sounds}
+
+Po włączeniu **Pisanie** > **Dźwięki pisania** SandFly odtwarza dźwięk dla każdego znaku wpisanego lub usuniętego, gdy widoczna jest klawiatura ekranowa, przy każdej metodzie pisania: dźwięki pisania klawiatury brajlowskiej dla znaku, spacji, nowego wiersza i usuniętego znaku. Przydaje się to przy metodzie **Stuknij dowolny klawisz lub podnieś z niego palec, aby go wpisać, bez czytania dotykiem na klawiaturze**, w której SandFly nie odczytuje klawiszy pod palcem. Słowo zastąpione przez klawiaturę, np. poprawka lub podpowiedź, nie odtwarza dźwięku. Dźwięki grają, gdy sygnał dźwiękowy jest włączony, z głośnością dźwięków SandFly, a temat dźwiękowy może je zastąpić. Dźwięk, który temat nadaje zdarzeniu **Wpisanie znaku** lub innemu dźwiękowi pisania w **Dźwięki innych zdarzeń**, gra zamiast niego (zobacz [](#sound-themes-event-sounds)). Klawiatura brajlowska ma własne ustawienie **Dźwięki pisania**. Domyślnie opcja jest wyłączona. Niedostępna na zegarkach.
+
+#### Odczytuj klawisze hasła bez słuchawek {#typing-password-keys}
+
+W polu hasła klawiatura AOSP i inne oparte na niej klawiatury nazywają każdy klawisz „Kropka”, gdy nie są podłączone słuchawki, więc SandFly odczytuje „Kropka” przy każdym klawiszu, który przeglądasz. **Pisanie** > **Odczytuj klawisze hasła bez słuchawek** włącza ustawienie Androida, dzięki któremu te klawiatury podają nazwy klawiszy tak jak przy słuchawkach, także przez głośnik telefonu. Wyłączenie opcji z powrotem wyłącza ustawienie Androida. Nie dotyczy to klawiatur, które nie odczytują tego ustawienia Androida. Domyślnie opcja jest wyłączona.
+
+Ustawienie wymaga uprawnienia do zmiany ustawień zabezpieczeń. Gdy działa Shizuku, włączenie przełącznika przyznaje to uprawnienie. Bez Shizuku przełącznik jest niedostępny, a jego opis zawiera polecenie adb, które przyznaje uprawnienie. Zobacz [](#updates-adb).
 
 #### Przesunięcia palcem a klawiatura {#typing-swipes-keyboard}
 
@@ -156,7 +173,8 @@ W grupie **Edytowanie tekstu** na ekranie **Polecenia** znajdziesz też poniższ
 - **Wyczyść tekst** usuwa całą zawartość pola.
 - **Kopiuj do początku dokumentu** i **Kopiuj do końca dokumentu** kopiują tekst od kursora do początku lub końca tekstu w polu, bez spacji i znaków nowego wiersza na jego krańcach. Gdy tekst jest zaznaczony, od początku lub końca zaznaczenia.
 - **Usuń do początku dokumentu** i **Usuń do końca dokumentu** usuwają tekst od kursora do początku lub końca tekstu w polu, a SandFly odczytuje usunięty tekst. Działają tylko w polu, w którym piszesz. W innym polu lub w polu bez kursora SandFly mówi „Brak kursora w tym polu”. Te cztery polecenia nie działają w polach haseł. Gdy kursor jest już na początku lub końcu, SandFly mówi „Początek pola” lub „Koniec pola”. Polecenia głosowe „skopiuj do początku” i „usuń do końca” działają tak samo. Zobacz [](#voice-commands-editing).
-- **Liczba znaków** podaje długość tekstu, np. „12 znaków, 3 słowa”. W polach haseł zlicza tylko znaki.
+- **Liczba znaków** podaje długość tekstu, np. „12 znaków, 3 słowa”. W polach haseł zlicza tylko znaki. Gdy tekst jest zaznaczony, SandFly podaje też liczbę zaznaczonych znaków, np. „120 znaków, 20 słów, 5 zaznaczonych”.
+- **Liczba znaków elementu z fokusem** podaje długość tekstu elementu z fokusem, np. wiadomości na liście, tak jak **Liczba znaków**. Element bez własnego tekstu, np. wiersz listy, zlicza teksty zawartych w nim elementów. Na polu tekstowym lub na klawiszu klawiatury zlicza pole tekstowe. Gdy żaden element nie ma fokusu, SandFly odczytuje „Żaden element nie ma fokusu”. Aby dodać polecenie do menu SandFly, zobacz [](#commands-edit-menu).
 - **Odczytaj pole tekstowe** odczytuje cały tekst pola. W pustym polu ogłasza, że jest puste, i czyta podpowiedź.
 - **Przetłumacz pole tekstowe** zastępuje tekst pola lub zaznaczony tekst jego tłumaczeniem. Zobacz [](#translation-text-field).
 - **Podpowiedzi ortograficzne/gramatyczne** otwierają sugestie dla błędu w miejscu kursora. Pozycja **Korekta** w sterowaniu czytaniem przechodzi między błędami. **Pisanie** > **Pisownia** określa, który mechanizm sprawdzania pisowni je znajduje. Zobacz [](#keyboards-word-suggestions).
@@ -256,17 +274,17 @@ Na telefonach z klawiszem wyciszenia, takich jak Zinwa Q25, przytrzymaj klawisz 
 
 Otwórz **Pisanie** > **Dyktowanie** > **Rozpoznawanie mowy** i wybierz jedną z poniższych opcji.
 
-- **Automatycznie** to ustawienie domyślne. SandFly wybiera rozpoznawanie Google na urządzeniu, jeśli jest zainstalowane i obsługuje język telefonu. W przeciwnym razie używa Ramblera, jeśli masz klucz Gemini API i Rambler obsługuje język. Następnie GigaAM dla rosyjskiego, jeśli pobrano model GigaAM, potem Parakeet dla jego języków, jeśli pobrano model Parakeet, potem Whisper, jeśli pobrano model, a na końcu rozpoznawanie mowy Androida. Na ekranie widać aktualny wybór, np. „Automatycznie: Rambler”.
+- **Automatycznie** to ustawienie domyślne. SandFly wybiera rozpoznawanie Google na urządzeniu, jeśli jest zainstalowane i obsługuje język telefonu. W przeciwnym razie używa Ramblera, jeśli masz klucz Gemini API i Rambler obsługuje język. Następnie GigaAM dla rosyjskiego, jeśli pobrano model GigaAM lub dodano plik modelu GigaAM, potem Parakeet dla jego języków, jeśli pobrano model Parakeet, potem Whisper, jeśli pobrano model, a na końcu rozpoznawanie mowy Androida. Na ekranie widać aktualny wybór, np. „Automatycznie: Rambler”.
 - **Rozpoznawanie mowy Google na urządzeniu** używa aplikacji Rozpoznawanie i synteza mowy Google oraz pobranych pakietów języka telefonu. Na Androidzie 13 i nowszym po włączeniu **Automatyczna interpunkcja** dodaje znaki przestankowe i wielkie litery. Gdy brakuje pakietu, pozycja **Pobierz** z nazwą języka otwiera ekran pobrania w aplikacji Google.
 - **Rambler (Gemini API)** korzysta z modelu Gemini 3.5 Transcribe przez klucz Gemini API z ustawień usług AI. Usuwa zbędne wtrącenia, uwzględnia poprawki w trakcie wypowiedzi oraz formatuje interpunkcję, liczby i listy. Konfigurację klucza Gemini API opisuje [](#descriptions).
 - **Whisper** rozpoznaje mowę na telefonie z użyciem pobranego modelu. Zobacz [](#typing-whisper-models).
-- **GigaAM (rosyjski)** rozpoznaje mowę rosyjską na telefonie z użyciem pobranego modelu GigaAM. Dyktowanie w innych językach korzysta z kolejnego sposobu w kolejności opcji **Automatycznie**. Zobacz [](#typing-gigaam-models).
+- **GigaAM (rosyjski)** rozpoznaje mowę rosyjską na telefonie z użyciem pobranego modelu GigaAM lub pliku modelu GigaAM. Dyktowanie w innych językach korzysta z kolejnego sposobu w kolejności opcji **Automatycznie**. Zobacz [](#typing-gigaam-models).
 - **Parakeet (25 języków)** rozpoznaje mowę w 25 językach europejskich na telefonie z użyciem pobranego modelu Parakeet. Opcja jest widoczna tylko na telefonach z 64-bitowym procesorem ARM i co najmniej 6 GB pamięci. Parakeet wykrywa, w którym ze swoich języków mówisz. Jest używany, gdy język klawiatury lub telefonu jest jednym z jego języków. Dyktowanie w innych językach korzysta z kolejnego sposobu w kolejności opcji **Automatycznie**. Zobacz [](#typing-parakeet-models).
 - **Rozpoznawanie mowy Androida** korzysta z usługi wybranej w ustawieniach Androida.
 
 Gdy wybrana metoda jest niedostępna, SandFly stosuje kolejność opcji **Automatycznie**. Rozpoznawanie mowy Androida zaczyna się ponownie po każdej pauzie, dopóki nie zakończysz dyktowania, i za każdym razem może odtworzyć swój dźwięk startu. Rozpoznawanie Google na urządzeniu oraz rozpoznawanie Androida, gdy w ustawieniach Androida wybrano usługę Google, na Androidzie 13 i nowszym działają mimo pauz i zaczynają się ponownie co pięć minut. We wcześniejszych wersjach zaczynają się ponownie po każdej pauzie. Jeśli mechanizm rozpoznawania wielokrotnie kończy pracę od razu bez tekstu, dyktowanie się zatrzymuje. Jeśli Rambler nie odpowie, nagranie jest rozpoznawane na telefonie: rosyjskie przez GigaAM, jeśli pobrano model GigaAM, w innym przypadku przez Parakeet dla jego języków, jeśli pobrano model Parakeet, a w innym przypadku przez Whisper, jeśli pobrano model.
 
-**Dyktuj** rozpoznaje język klawiatury, np. język wybrany w Gboardzie, gdy różni się on od języka telefonu. Gdy wybrano **Języki dyktowania**, język klawiatury spoza tej listy nie jest używany: **Dyktuj** rozpoznaje język telefonu, a gdy on również jest spoza listy i wybrano tylko jeden język, ten język. Rozpoznawanie Google na urządzeniu wymaga wtedy pakietu języka klawiatury. Bez niego używany jest kolejny sposób rozpoznawania mowy w kolejności opcji **Automatycznie**. Polecenia głosowe i inne wprowadzanie głosowe używają języka telefonu.
+**Dyktuj** rozpoznaje język klawiatury, np. język wybrany w Gboardzie, gdy różni się on od języka telefonu. Gdy wybrano **Języki dyktowania**, język klawiatury spoza tej listy nie jest używany: **Dyktuj** rozpoznaje język telefonu, a gdy on również jest spoza listy i wybrano tylko jeden język, ten język. Rozpoznawanie Google na urządzeniu wymaga wtedy pakietu języka klawiatury. Bez niego używany jest kolejny sposób rozpoznawania mowy w kolejności opcji **Automatycznie**. Gdy wybrano co najmniej dwa **Języki dyktowania**, rozpoznawanie Google na urządzeniu przełącza się między tym językiem a pozostałymi wybranymi językami, które mają pakiet językowy, na Androidzie 14 i nowszym. Polecenia głosowe i inne wprowadzanie głosowe używają języka telefonu.
 
 Przy włączonej opcji **Transkrypcja na żywo Rambler** SandFly przesyła nagranie w trakcie mówienia i odbiera tekst kolejnych fragmentów po pauzach. Dzięki temu tekst szybciej pojawia się po zatrzymaniu. Jeśli przesyłanie się nie uda, SandFly wyśle całe nagranie po zakończeniu. Domyślnie opcja jest włączona i pojawia się po dodaniu klucza Gemini API.
 
@@ -292,12 +310,15 @@ Ustawienie **Procesor** jest widoczne tylko na telefonach z układem graficznym 
 
 #### Modele GigaAM {#typing-gigaam-models}
 
-GigaAM v3 firmy Sber rozpoznaje mowę rosyjską na telefonie, z interpunkcją, wielkimi literami i liczbami zapisanymi cyframi, więc nagranie zostaje na urządzeniu. W menu **Pisanie** > **Dyktowanie** > **Modele GigaAM (rosyjski)** znajdziesz poniższe modele.
+GigaAM firmy Sber rozpoznaje mowę rosyjską na telefonie, z interpunkcją, wielkimi literami i liczbami zapisanymi cyframi, więc nagranie zostaje na urządzeniu. W menu **Pisanie** > **Dyktowanie** > **Modele GigaAM (rosyjski)** znajdziesz poniższe modele.
 
-- **GigaAM v3 (8-bit)** (249 MB) jest najdokładniejszy.
+- **GigaAM v4 (8-bit)** (263 MB) to najnowsza wersja, która rozpoznaje też słowa angielskie.
+- **GigaAM v3 (8-bit)** (249 MB) jest dokładniejszy niż wersja 4-bitowa.
 - **GigaAM v3 (4-bit)** (154 MB) jest mniejszy i czasem pomija wielką literę.
 
 Modele pobierasz, przełączasz i usuwasz tak samo jak modele Whisper. SandFly używa pierwszego pobranego modelu. GigaAM działa na CPU i dłuższe nagrania rozpoznaje w częściach do 20 sekund, dzielonych na pauzach.
+
+**Plik modelu** dodaje własny model GigaAM v3 lub v4 w formacie GGUF z CrispASR, np. z inną kwantyzacją lub wersję bez interpunkcji, z plików na telefonie, o rozmiarze do 4 GB. Po dodaniu możesz użyć modelu, podmienić go przez **Wybierz inny plik** lub go usunąć. Plik, którego GigaAM nie może wczytać, jest odrzucany.
 
 #### Modele Parakeet {#typing-parakeet-models}
 
@@ -309,11 +330,11 @@ W menu **Pisanie** > **Dyktowanie** > **Modele Parakeet (25 języków)** znajdzi
 
 #### Poprawiaj dyktowanie za pomocą AI {#typing-dictation-correction}
 
-Po włączeniu **Pisanie** > **Dyktowanie** > **Poprawiaj dyktowany tekst za pomocą AI** SandFly przesyła do usługi AI tekst rozpoznany przez Google na urządzeniu, GigaAM, Parakeet, Whisper lub rozpoznawanie Androida. Dołącza do 300 znaków sprzed kursora. Usługa usuwa zbędne wtrącenia, zająknięcia i urwane początki, uwzględnia poprawki w mowie, dodaje interpunkcję i wielkie litery, poprawia błędnie rozpoznane słowa i formatuje liczby, daty i listy. Jeśli powiesz „dwa, nie, trzy”, wynikiem jest „trzy”. Domyślnie opcja jest włączona. Tekst z Ramblera nie jest wysyłany ponownie, a tekst dyktowany do pola hasła nie jest wysyłany.
+Po włączeniu **Pisanie** > **Dyktowanie** > **Poprawiaj dyktowany tekst za pomocą AI** SandFly przesyła do usługi AI tekst rozpoznany przez Google na urządzeniu, GigaAM, Parakeet, Whisper lub rozpoznawanie Androida. Dołącza do 300 znaków sprzed kursora. Usługa usuwa zbędne wtrącenia, zająknięcia i urwane początki, uwzględnia poprawki w mowie, dodaje interpunkcję i wielkie litery, poprawia błędnie rozpoznane słowa i formatuje liczby, daty i listy. Jeśli powiesz „dwa, nie, trzy”, wynikiem jest „trzy”. Domyślnie opcja jest włączona. Tekst z Ramblera nie jest wysyłany ponownie, więc **Instrukcje poprawiania** go nie dotyczą, a tekst dyktowany do pola hasła nie jest wysyłany.
 
 - W opcji **Usługa AI do dyktowania** wybierz **Jak w sekcji „Usługi AI”** (domyślnie), dowolną skonfigurowaną usługę lub **AI na urządzeniu**, jeśli model jest pobrany. W ostatnim przypadku całe dyktowanie pozostaje na telefonie. Zobacz [](#descriptions).
-- W polu **Instrukcje poprawiania** możesz podać język, styl lub inne wskazówki dla modelu. Początkowo pole zawiera wbudowaną instrukcję. Zapis bez zmian lub z pustym polem zachowuje wbudowaną instrukcję.
-- **Języki dyktowania** to języki, w których dyktujesz. Są przesyłane do Ramblera i do usługi AI poprawiającej dyktowanie, aby mowa była zapisana we własnym języku i alfabecie. Ograniczają język klawiatury rozpoznawany przez **Dyktuj** (zobacz [](#typing-dictation)), a gdy wybrano co najmniej dwa, Whisper wykrywa, w którym z nich mówisz (zobacz [](#typing-whisper-models)). Domyślnie nie wybrano żadnego i język jest wykrywany. Jeśli Rambler nie obsługuje jednego z wybranych języków, wykrywa język. Polecenia głosowe nie używają tego ustawienia.
+- W polu **Instrukcje poprawiania** możesz podać język, styl lub inne wskazówki dla modelu. Początkowo pole zawiera wbudowaną instrukcję. Zapis bez zmian lub z pustym polem zachowuje wbudowaną instrukcję. Twoja instrukcja zastępuje wbudowaną. Po niej następuje tekst sprzed kursora, poprzedzony „Text already in the field before the cursor, for context only:”, oraz rozpoznana mowa, poprzedzona „Recognized speech:”, każde w potrójnym cudzysłowie ("""). Instrukcja, która odwołuje się do tekstu innymi znacznikami, np. tagami, musi odwoływać się do tych.
+- **Języki dyktowania** to języki, w których dyktujesz. Są przesyłane do Ramblera i do usługi AI poprawiającej dyktowanie, aby mowa była zapisana we własnym języku i alfabecie. Ograniczają język klawiatury rozpoznawany przez **Dyktuj** (zobacz [](#typing-dictation)), gdy wybrano co najmniej dwa, Whisper wykrywa, w którym z nich mówisz (zobacz [](#typing-whisper-models)), a na Androidzie 14 i nowszym rozpoznawanie Google na urządzeniu przełącza się w trakcie mówienia między tymi, które mają pakiet językowy, więc możesz je mieszać w jednym dyktowaniu. Domyślnie nie wybrano żadnego i język jest wykrywany. Jeśli Rambler nie obsługuje jednego z wybranych języków, wykrywa język. Polecenia głosowe nie używają tego ustawienia.
 
 Gdy odpowiedź nie nadejdzie w ciągu 20 sekund (60 sekund dla AI na urządzeniu) albo wynik jest znacznie dłuższy od wypowiedzi, SandFly wpisze tekst w postaci rozpoznanej przez mechanizm rozpoznawania mowy. Możesz to zrobić od razu, używając **Dyktuj** przed nadejściem odpowiedzi.
 
@@ -363,11 +384,11 @@ Jeden palec pisze. Gesty dwoma do czterech palców wykonują działania. Poniże
 
 W menu **Pisanie** > **Echo klawiatury** > **Klawiatura pisma ręcznego** wybierzesz, co słyszysz w trakcie pisania. Może to być każdy zapis, całe słowo zakończone spacją lub nowym wierszem, oba albo cisza. Usunięte znaki i wyniki zastępujące ostatni zapis są odczytywane niezależnie od echa. W polach tekstowych SandFly tekst przed kursorem jest pomijany, a przy usunięciu usłyszysz tylko „Usunięto”.
 
-Gdy klawiatura pisma ręcznego jest widoczna, działają tylko polecenia bez otwierania okna, np. nawigacja i sterowanie czytaniem.
+Gdy klawiatura pisma ręcznego jest widoczna, działają tylko polecenia bez otwierania okna, np. nawigacja i sterowanie czytaniem, także gdy uruchamiają je gesty klawiatury pisma ręcznego.
 
 #### Zmień gesty klawiatury pisma ręcznego {#typing-handwriting-gestures}
 
-**Pisanie** > **Gesty klawiatury pisma ręcznego** określa działanie każdego gestu: stuknięcia, dwukrotnego lub trzykrotnego stuknięcia albo przesunięcia w górę, w dół, w lewo lub w prawo dwoma, trzema lub czterema palcami. Gesty spoza powyższej tabeli mają domyślnie ustawione **Brak działania**. Klawiatura odczytuje gesty przy otwarciu.
+**Pisanie** > **Gesty klawiatury pisma ręcznego** określa, co uruchamia każdy gest: stuknięcie, dwukrotne lub trzykrotne stuknięcie albo przesunięcie w górę, w dół, w lewo lub w prawo dwoma, trzema lub czterema palcami. Wybierz działanie klawiatury albo **Polecenie SandFly**, a potem polecenie z list poleceń SandFly. Gesty spoza powyższej tabeli mają domyślnie ustawione **Brak działania**. Klawiatura odczytuje gesty przy otwarciu.
 
 Gdy dwukrotne lub trzykrotne stuknięcie ma działanie, stuknięcie tą samą liczbą palców czeka na kolejne stuknięcie, zanim wykona swoje działanie.
 
@@ -381,7 +402,9 @@ Dostępne działania:
 - **Zaznacz wszystko**, które włącza też tryb zaznaczania, **Wytnij**, **Kopiuj**, **Wklej** i **Zaznacz wszystko i usuń**. Wycięty i skopiowany tekst trafia do historii schowka. Zobacz [](#typing-clipboard-history).
 - **Otwórz samouczek**, **Ukryj klawiaturę**, **Następna klawiatura** i **Poprzednia klawiatura**.
 
-Samouczek uczy domyślnych gestów. W polach tekstowych SandFly działają tylko **Zaznacz wszystko**, **Wytnij**, **Kopiuj**, **Wklej** i **Zaznacz wszystko i usuń**, a SandFly niczego nie odczytuje.
+Gest z przypisanym poleceniem SandFly uruchamia je tak jak gest SandFly, jeśli polecenie nie otwiera okna. Polecenia sterowania czytaniem działają na polu tekstowym, tak jak przy innych klawiaturach: np. przypisz dwóm gestom **Przenieś element sterowania czytaniem w dół lub do przodu** i **Przenieś element sterowania czytaniem w górę lub do tyłu**, aby przechodzić po znakach, słowach, wierszach lub akapitach, a opcję sterowania czytaniem wybieraj poleceniami **Następny element sterowania czytaniem** i **Poprzedni element sterowania czytaniem**. Polecenie może też dostać gest klawiatury pisma ręcznego w **Polecenia** > polecenie > **Gesty klawiatury pisma ręcznego**. Zobacz [](#commands).
+
+Samouczek uczy domyślnych gestów. W polach tekstowych SandFly z działań działają tylko **Zaznacz wszystko**, **Wytnij**, **Kopiuj**, **Wklej** i **Zaznacz wszystko i usuń**, a SandFly niczego nie odczytuje.
 
 ### Klawiatury fizyczne {#typing-physical-keyboard}
 

@@ -20,6 +20,7 @@ O grupo **Itens** define o que o SandFly diz sobre cada item:
 - **Falar informações de grades e tabelas**: diz as linhas e colunas em grades, tabelas e paginadores dispostos em linhas e colunas, como uma pasta na tela inicial. Ativado por padrão. Os ajustes de **Tabelas** só valem enquanto ele está ativado. Veja [](#verbosity-tables).
 - **Ordem dos detalhes do item**: a ordem do nome, da descrição, do tipo e do estado de um item. Veja [](#verbosity-item-order).
 - **Falar o ID dos elementos**: diz o ID dos botões que não têm etiqueta. Desativado por padrão.
+- **Falar só o dígito nas teclas do teclado de discagem**: lê as teclas do discador dos apps Telefone da Samsung e do Google, também durante as chamadas, só como o dígito, como "2" para uma tecla com a etiqueta "2 ABC". Desativado por padrão.
 
 #### Alterar a ordem dos detalhes do item {#verbosity-item-order}
 
@@ -97,6 +98,7 @@ O grupo **Anúncios** define o que o SandFly diz quando algo muda:
 - **Sempre falar o número de itens na lista**: diz quais itens estão aparecendo depois de cada rolagem. Desativado por padrão. Com ele desativado, o SandFly não diz nenhuma posição na lista quando uma lista rola.
 - **Ler novos itens em listas**: as listas cujos novos itens o SandFly lê à medida que são adicionados. Veja [](#reading-new-list-items).
 - **Anunciar carga completa**: uma vez, quando a bateria está cheia com o carregador conectado, **Tocar som** toca o som **Carga completa** e **Falar** diz "Bateria totalmente carregada". **Desativado** por padrão.
+- **Anunciar início ou fim do carregamento**: quando um carregador é conectado ou desconectado, **Tocar som** toca o som **Carregamento iniciado** ou **Carregamento interrompido**, e **Falar**, o padrão, diz "Carregamento iniciado" ou "Carregamento interrompido" e o nível da bateria. Nada toca nem é dito durante uma chamada.
 - **Nível da bateria**: diz o nível da bateria, carregando ou não, cada vez que ele atinge um múltiplo de 5% ou 10%, a cada 15 minutos, 30 minutos ou hora ou, com **Em níveis escolhidos**, cada vez que atinge um dos níveis escolhidos em **Níveis de bateria a anunciar**. Nada é dito enquanto a tela está desligada: um nível atingido ou um intervalo terminado enquanto ela estava desligada é dito quando a tela liga. Desativado por padrão.
 - **Níveis de bateria a anunciar**: mostrado enquanto **Nível da bateria** está em **Em níveis escolhidos**. Os níveis, de 5% a 95% em passos de 5%, em que o nível da bateria é dito, em queda e durante o carregamento. Nenhum vem escolhido por padrão.
 - **Voz do nível da bateria**: a voz para **Nível da bateria**: **Voz das notificações**, **Voz do SandFly**, o padrão, ou um perfil de voz. Veja [](#notifications-voice).
@@ -105,7 +107,8 @@ O grupo **Anúncios** define o que o SandFly diz quando algo muda:
 - **Canal de áudio de quem liga**: o volume com que quem está ligando é dito, na voz do SandFly e em um perfil de voz: **Igual ao canal de áudio do SandFly**, o padrão, ou o volume de acessibilidade, de mídia ou do toque. Com o volume do toque, você ouve quem está ligando tão alto quanto o toque, mesmo com a fala baixa; o Android pode silenciá-lo enquanto o telefone está no silencioso ou no modo vibrar. Ele também vale quando a voz do SandFly diz quem está ligando no lugar do perfil, como quando o perfil está lendo uma notificação ou não inicia a tempo. Durante uma chamada, inclusive com **Falar quem está ligando** e uma notificação de chamada que chega durante uma chamada, quem está ligando é dito no **Canal de áudio do SandFly**.
 - **Anunciar duração da chamada**: quando uma chamada de telefone termina, diz quanto tempo ela durou, desde que foi atendida ou discada. As chamadas não atendidas não são anunciadas. Desativado por padrão.
 - **Anunciar teclado exibido ou oculto**: **Tocar som** toca os sons **Teclado aberto** e **Teclado fechado**; **Falar**, o padrão, diz "Mostrando" e o nome do teclado, ou "Teclado oculto".
-- **Teclado exibido interrompe a fala**: "Mostrando" e o nome do teclado interrompem a fala em andamento, como a descrição do campo de edição em que você acabou de tocar duas vezes, em vez de serem ditos depois dela. "Teclado oculto" não muda. Disponível com **Anunciar teclado exibido ou oculto** em **Falar**. Desativado por padrão.
+- **Teclado exibido interrompe a fala**: "Mostrando" e o nome do teclado interrompem a fala em andamento, como a descrição do campo de edição em que você acabou de tocar duas vezes, em vez de serem ditos depois dela. "Teclado oculto" não muda. Disponível com **Anunciar teclado exibido ou oculto** em **Falar** ou **Tocar som e falar**. Desativado por padrão.
+- **Anunciar arrastar e soltar**: quando um app inicia, solta ou cancela uma ação de arrastar, **Tocar som** toca o som **A ação de arrastar foi iniciada**, **O item arrastado foi solto** ou **A ação de arrastar foi cancelada**, e **Falar**, o padrão, diz "A ação de arrastar foi iniciada", "O item arrastado foi solto" ou "A ação de arrastar foi cancelada". Só os apps que usam o recurso de arrastar e soltar do Android informam isso, no Android 12L e posterior.
 - **Anunciar quando o modo de navegação é ativado ou desativado**: quando o modo de navegação é ativado ou desativado, pelo **Modo de navegação inteligente**, por **Ativar ou desativar o modo de navegação** e quando Escape interrompe a edição de um campo de edição ou o uso de um controle em conteúdo da web. **Tocar som** toca os sons **Modo de navegação ativado** e **Modo de navegação desativado**; **Falar**, o padrão, diz "Modo de navegação ativado" e "Modo de navegação desativado". Veja [](#keyboards-browse-mode).
 - **Tela ligada e desligada**: o que o SandFly diz quando a tela desliga ou liga e quando o telefone é desbloqueado. Veja [](#verbosity-screen-on-off).
 - **Formato de hora**: **Usar o formato de hora do dispositivo**, o padrão, **12 horas** ou **24 horas**, para a hora que o SandFly diz.
@@ -113,7 +116,7 @@ O grupo **Anúncios** define o que o SandFly diz quando algo muda:
 - **Incluir segundos quando a tela é ligada**: com **Incluir segundos na hora** ativado, inclui os segundos na hora dita quando a tela liga. Ativado por padrão.
 - **Leitura de status**: os itens do comando **Falar status**. Veja [](#verbosity-status-readout).
 
-Com **Tocar som**, o anúncio também é dito quando o som dele não toca: com **Feedback de som** desativado, com o som desativado em **Sons e vibrações individuais** ou quando o tema sonoro não tem um arquivo para ele.
+**Anunciar carga completa**, **Anunciar início ou fim do carregamento**, **Anunciar teclado exibido ou oculto**, **Anunciar arrastar e soltar** e **Anunciar quando o modo de navegação é ativado ou desativado** também têm **Tocar som e falar**, que toca o som e fala o anúncio. Com **Tocar som**, o anúncio também é dito quando o som dele não toca: com **Feedback de som** desativado, com o som desativado em **Sons e vibrações individuais** ou quando o tema sonoro não tem um arquivo para ele.
 
 Em **Falar a data e a hora atuais**, os ajustes do comando com esse nome:
 
@@ -122,7 +125,7 @@ Em **Falar a data e a hora atuais**, os ajustes do comando com esse nome:
 
 #### Tela ligada e desligada {#verbosity-screen-on-off}
 
-**Verbosidade** > **Tela ligada e desligada** tem três grupos: **Quando a tela desliga**, **Quando a tela liga** e **Quando o telefone é desbloqueado**. Em um celular dobrável, acordar a tela externa conta como a tela ligando, e abrir o telefone logo depois não diz isso de novo. Cada grupo tem os mesmos itens, exceto os primeiros:
+**Verbosidade** > **Tela ligada e desligada** tem três grupos: **Quando a tela desliga**, **Quando a tela liga** e **Quando o telefone é desbloqueado**. Em um celular dobrável, acordar a tela externa conta como a tela ligando, e abrir o telefone logo depois não diz isso de novo. Cada grupo tem os mesmos itens, exceto os primeiros e **Widgets de apps**:
 
 - **Tela desligada**: somente em **Quando a tela desliga**. **Tocar som** toca o som **Tela desligada**; **Falar**, o padrão, diz "Tela desativada".
 - **Modo de campainha**: somente em **Quando a tela desliga**. Diz quando a campainha está no modo vibrar ou silencioso. Ativado por padrão.
@@ -136,14 +139,17 @@ Em **Falar a data e a hora atuais**, os ajustes do comando com esse nome:
 - **Rede móvel**: operadora, tipo de rede e intensidade do sinal. Desativado por padrão.
 - **Toque e Não perturbe**: somente quando a campainha não está no modo tocar ou o Não perturbe está ativado. Desativado por padrão.
 - **Modo avião**: somente quando o modo avião está ativado. Desativado por padrão.
+- **Widgets de apps**: somente em **Quando a tela liga**, depois dos outros itens, também na tela de bloqueio. Lê os widgets escolhidos em **Verbosidade** > **Leitura de status** > **Widgets na leitura de status**, cada um com o nome dele, com o texto que o app dele forneceu por último; o SandFly não pode fazer o app atualizá-lo. Quando um widget tem uma lista que o app carrega, os widgets são lidos depois do resto do anúncio, em até 2,5 segundos. Desativado por padrão. Veja [](#reading-app-widgets).
 
-Com **Tocar som** em **Tela desligada** ou **Dispositivo desbloqueado**, "Tela desativada" ou "Dispositivo desbloqueado" também é dito quando o som não toca: com **Feedback de som** desativado, com o som desativado em **Sons e vibrações individuais** ou quando o tema sonoro não tem um arquivo para ele.
+**Tela desligada** e **Dispositivo desbloqueado** também têm **Tocar som e falar**, que toca o som e diz "Tela desativada" ou "Dispositivo desbloqueado". Com **Tocar som** em **Tela desligada** ou **Dispositivo desbloqueado**, "Tela desativada" ou "Dispositivo desbloqueado" também é dito quando o som não toca: com **Feedback de som** desativado, com o som desativado em **Sons e vibrações individuais** ou quando o tema sonoro não tem um arquivo para ele.
 
 **Falar durante a reprodução de mídia**, acima dos grupos, fala os anúncios de tela desligada e de desbloqueio enquanto uma mídia toca. Desativado por padrão. O anúncio de tela ligada é sempre falado durante a reprodução de mídia.
 
 #### Leitura de status {#verbosity-status-readout}
 
-**Verbosidade** > **Leitura de status** lista os itens que o comando **Falar status** diz, em ordem: **Hora**, **Dia da semana**, **Data**, **Número da semana**, **Bateria**, **Wi-Fi**, **Rede móvel**, **Rede de dados**, **Toque e Não perturbe**, **Modo avião** e **Tela oculta**. **Dia da semana**, **Data**, **Número da semana** e **Rede de dados** vêm desativados por padrão; os outros vêm ativados. **Número da semana** segue as regras de semana do idioma e da região do dispositivo, como as semanas ISO na maior parte da Europa. **Rede de dados** nomeia a rede por onde o Android envia dados, como "Dados via dados móveis" enquanto o Wi-Fi também está conectado; em uma VPN, a rede que está por baixo dela. Os itens no estado usual, como a campainha quando toca, ficam de fora.
+**Verbosidade** > **Leitura de status** lista os itens que o comando **Falar status** diz, em ordem: **Hora**, **Dia da semana**, **Data**, **Número da semana**, **Bateria**, **Wi-Fi**, **Rede móvel**, **Rede de dados**, **Toque e Não perturbe**, **Modo avião**, **Tela oculta** e **Widgets de apps**. **Dia da semana**, **Data**, **Número da semana**, **Rede de dados** e **Widgets de apps** vêm desativados por padrão; os outros vêm ativados. **Número da semana** segue as regras de semana do idioma e da região do dispositivo, como as semanas ISO na maior parte da Europa. **Rede de dados** nomeia a rede por onde o Android envia dados, como "Dados via dados móveis" enquanto o Wi-Fi também está conectado; em uma VPN, a rede que está por baixo dela. Os itens no estado usual, como a campainha quando toca, ficam de fora.
+
+**Widgets de apps** lê os widgets adicionados em **Widgets de apps** nas configurações do SandFly, cada um com o nome dele, como "Ônibus: 12:05". Enquanto ele está ativado, ou **Widgets de apps** em **Tela ligada e desligada** > **Quando a tela liga** está ativado, **Widgets na leitura de status**, logo depois dele, escolhe quais deles os dois leem; todos vêm escolhidos até você mudar. **Falar status** espera pelos widgets, até 2,5 segundos para widgets com listas que o app carrega. Veja [](#reading-app-widgets).
 
 - Para desativar ou ativar um item, escolha-o.
 - Para mudar a ordem, use as ações **Mover para cima**, **Mover para baixo**, **Mover para o início**, **Mover para o fim** e **Mover antes de…** de um item. **Mover antes de…** lista os outros itens e move o item para logo antes do que você escolher.

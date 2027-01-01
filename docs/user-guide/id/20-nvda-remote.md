@@ -21,7 +21,13 @@ Jika komputer menjalankan server relai melalui NVDA, caranya sama: setel **Serve
 
 Saat server relai mengirim pesan, SandFly mengucapkannya setelah "Pesan server". Setiap pesan baru diucapkan sekali. Pesan yang ditandai server agar selalu ditampilkan diucapkan setiap kali dikirim.
 
-Perintah **Hubungkan atau putuskan NVDA Remote** dan **Alihkan input NVDA Remote antara ponsel dan komputer** ada di kategori **SandFly** pada **Perintah**. Keduanya tidak memiliki gerakan atau tombol secara default. Lihat [](#commands).
+Perintah **Hubungkan atau putuskan NVDA Remote**, **Hubungkan dengan link NVDA Remote**, **Alihkan input NVDA Remote antara ponsel dan komputer**, dan **Aktifkan atau nonaktifkan tombol gerakan NVDA Remote** ada di kategori **SandFly** pada **Perintah**. Perintah-perintah ini tidak memiliki gerakan atau tombol secara default. Lihat [](#commands).
+
+### Menghubungkan dengan link {#nvda-remote-link}
+
+NVDA dapat menyalin link ke koneksinya, seperti `nvdaremote://nvdaremote.com:6837?key=abc&mode=follower`, untuk dikirim ke orang yang akan terhubung. **Hubungkan dengan link NVDA Remote** mencari link seperti itu di teks item yang difokuskan, seperti pesan, atau jika tidak ada, di papan klip, lalu terhubung dengan server relai, port, kata sandi saluran, dan mode dari link itu. Link tidak disimpan: setelan **NVDA Remote** tetap seperti semula. Sesi yang sedang berjalan diakhiri terlebih dahulu. Tanpa link yang valid, SandFly mengucapkan "Tidak ada link NVDA Remote di item yang difokuskan atau di papan klip".
+
+Jika mode link memungkinkan komputer mengontrol ponsel ini, SandFly terlebih dahulu menanyakan "Izinkan" beserta server relai, "mengontrol ponsel ini?". **Ya** menghubungkan; **Tidak** tidak menghubungkan apa pun. Link yang memungkinkan ponsel ini mengontrol komputer terhubung tanpa bertanya.
 
 ### Setelan NVDA Remote {#nvda-remote-settings}
 
@@ -30,9 +36,18 @@ Perintah **Hubungkan atau putuskan NVDA Remote** dan **Alihkan input NVDA Remote
 - **Port**: port server relai. Nilai default adalah 6837.
 - **Kata sandi saluran**: kata sandi saluran, sama seperti di NVDA. Kata sandi hanya disimpan di ponsel ini: setelan yang diekspor, sinkronisasi setelan, dan profil setelan tidak menyertakannya.
 - **Mode**: **Komputer mengontrol ponsel ini** atau **Ponsel ini mengontrol komputer**. Nilai default adalah **Komputer mengontrol ponsel ini**.
+- **Profil koneksi**: koneksi tersimpan, masing-masing dengan server relai, port, kata sandi saluran, dan modenya sendiri. Lihat [](#nvda-remote-profiles).
+- **Gunakan tombol gerakan**: mengaktifkan atau menonaktifkan tombol gerakan selama ponsel ini mengontrol komputer. Lihat [](#nvda-remote-gesture-keys).
+- **Tombol gerakan**: tombol yang dikirim setiap gerakan ke komputer selama tombol gerakan aktif.
 - **Hubungkan saat SandFly dimulai**: menghubungkan saat SandFly dimulai, jika kata sandi saluran sudah disetel. Nonaktif secara default.
 
-Perubahan berlaku saat NVDA Remote terhubung berikutnya.
+Perubahan pada setelan koneksi berlaku saat NVDA Remote terhubung berikutnya.
+
+### Profil koneksi {#nvda-remote-profiles}
+
+Profil koneksi menyimpan setelan beberapa komputer atau server. Di **NVDA Remote** > **Profil koneksi**, **Tambahkan profil koneksi** menambahkan profil dengan server relai, port, kata sandi saluran, dan mode dari layar **NVDA Remote**. Pilih sebuah profil untuk mengubah **Server relai**, **Port**, **Kata sandi saluran**, dan **Mode**-nya, untuk **Ganti nama** atau **Hapus**, atau untuk **Hubungkan** dengannya.
+
+Jika ada profil koneksi, **Hubungkan** di layar **NVDA Remote** menanyakan koneksi mana yang dibuat: **Default**, yaitu setelan layar **NVDA Remote**, atau sebuah profil. **Hubungkan** menampilkan koneksi yang terakhir dipilih. **Hubungkan atau putuskan NVDA Remote** dan **Hubungkan saat SandFly dimulai** juga memakainya. Kata sandi saluran profil hanya disimpan di ponsel ini, seperti kata sandi saluran layar **NVDA Remote**: setelan yang diekspor, sinkronisasi setelan, dan profil setelan memuat profil tanpa kata sandinya.
 
 ### Keamanan {#nvda-remote-security}
 
@@ -97,12 +112,33 @@ Apa yang diucapkan NVDA juga diucapkan SandFly. Saat NVDA mengganti bahasa, Sand
 
 **Alihkan input NVDA Remote antara ponsel dan komputer** menahan tombol dan gerakan di ponsel, atau mengirimnya kembali ke komputer, dan SandFly mengucapkan "Input ke ponsel" atau "Input ke komputer". Tombol yang sedang ditahan di komputer dilepaskan saat input beralih ke ponsel. Pintasan keyboard perintah NVDA Remote tetap di ponsel, begitu juga tombol SandFly bila dipakai dalam salah satu pintasan tersebut. Dalam mode lain, perintah ini mengucapkan "Hanya tersedia saat ponsel ini mengontrol komputer".
 
+#### Tombol gerakan {#nvda-remote-gesture-keys}
+
+Saat tombol gerakan aktif, gerakan mengirim tombol ke komputer, sehingga NVDA dapat digunakan tanpa keyboard. Setiap gerakan yang memiliki tombol di **NVDA Remote** > **Tombol gerakan** mengirim tombol itu alih-alih menjalankan perintahnya. Gerakan tanpa tombol menjalankan perintahnya seperti sebelumnya. Secara default:
+
+| Gerakan | Tombol |
+| --- | --- |
+| Geser ke kanan | Panah Kanan |
+| Geser ke kiri | Panah Kiri |
+| Geser ke atas | Panah Atas |
+| Geser ke bawah | Panah Bawah |
+| Ketuk dua kali | Enter |
+| Geser ke kanan dengan dua jari | Tab |
+| Geser ke kiri dengan dua jari | Shift+Tab |
+| Ketuk dengan dua jari | Escape |
+
+Untuk mengaktifkan atau menonaktifkan tombol gerakan, jalankan **Aktifkan atau nonaktifkan tombol gerakan NVDA Remote**, atau pilih **Gunakan tombol gerakan** di **NVDA Remote**. SandFly mengucapkan "Tombol gerakan aktif" atau "Tombol gerakan nonaktif". Mengaktifkan tombol gerakan juga mengirim input ke komputer. Selama input diarahkan ke ponsel, gerakan menjalankan perintahnya di ponsel. Tombol gerakan nonaktif saat komputer meninggalkan saluran, saat koneksi terputus, dan saat NVDA Remote diputus.
+
+Gerakan yang menjalankan perintah NVDA Remote selalu menjalankannya di ponsel, juga jika gerakan itu memiliki tombol di **Tombol gerakan**. Untuk menonaktifkan tombol gerakan dengan gerakan, tetapkan gerakan ke **Aktifkan atau nonaktifkan tombol gerakan NVDA Remote** sebelum mengaktifkannya. Tanpa gerakan untuk perintah NVDA Remote, tombol gerakan tetap nonaktif, dan SandFly mengucapkan "Tetapkan gerakan ke Aktifkan atau nonaktifkan tombol gerakan NVDA Remote terlebih dahulu".
+
+**Tombol gerakan** mencantumkan gerakan dalam kategori layar **Gerakan**, kecuali ketuk belakang, guncang, dan gerakan sidik jari. Pilih gerakan, lalu tombol, lalu tombol pengubah yang ditekan bersamanya: **NVDA**, **Ctrl**, **Alt**, **Shift**, dan **Windows**. Misalnya, **NVDA** dengan **Panah Bawah** adalah "baca semua" NVDA pada tata letak desktop. **NVDA** dikirim sebagai Insert. Tombol numpad dikirim seperti saat Num Lock nonaktif, sebagaimana tata letak desktop NVDA menggunakannya. **Tidak ditetapkan** menghapus tombol dari gerakan. **Lakukan gerakan** membuka gerakan yang Anda lakukan, dan **Reset tombol gerakan** mengembalikan tombol default gerakan. Selama tombol gerakan aktif, geseran dua jari yang memiliki tombol diambil dari aplikasi, juga di tempat **SandFly menangani geser dua jari** nonaktif.
+
 ### Batasan {#nvda-remote-limitations}
 
 - NVDA Remote dan kontrol jarak jauh SandFly Pro tidak berjalan bersamaan. Selama kontrol jarak jauh, NVDA Remote tidak terhubung dan SandFly mengucapkan "Tidak tersedia saat kontrol jarak jauh berjalan". Saat kontrol jarak jauh dimulai, NVDA Remote terputus.
 - Braille tidak dikirim: teks penampil braille NVDA tidak sampai ke ponsel, dan teks braille SandFly tidak sampai ke NVDA.
 - Suara dan getaran SandFly tidak dikirim ke NVDA. File suara NVDA, seperti suara mode penjelajahan, tidak diputar di ponsel.
-- Sentuhan di layar ponsel tidak dikirim ke komputer.
+- Sentuhan di layar ponsel tidak dikirim ke komputer sebagai sentuhan. Gerakan hanya mengirim tombol melalui perintah di atas dan tombol gerakan.
 - Menjeda ucapan di komputer menghentikan ucapan di ponsel.
 - Ctrl+Alt+Delete dari NVDA tidak melakukan apa pun di ponsel.
 - Ponsel tidak menjalankan server relai.

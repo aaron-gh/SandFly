@@ -11,7 +11,7 @@ Hồ sơ cài đặt chỉ chứa những chế độ cài đặt đã thay đ�
 Có hai cách dùng một hồ sơ:
 
 - **Dùng ngay** dùng hồ sơ ở mọi nơi cho đến khi bạn dừng. Mỗi lần chỉ có một hồ sơ được dùng theo cách này. Xem [](#profiles-use).
-- **Tự động dùng** và **Ứng dụng** dùng hồ sơ trong nội dung web, khi đọc liên tục, khi chỉnh sửa văn bản, ở chế độ chọn văn bản, trong các ứng dụng bạn chọn hoặc khi một bàn phím bạn chọn đang hiển thị. Xem [](#profiles-automatic).
+- **Tự động dùng** và **Ứng dụng** dùng hồ sơ trong nội dung web, khi đọc liên tục, khi chỉnh sửa văn bản, ở chế độ chọn văn bản, khi lệnh chữ nổi đang hiển thị, trong các ứng dụng bạn chọn hoặc khi một bàn phím bạn chọn đang hiển thị. Xem [](#profiles-automatic).
 
 Hồ sơ có thể chứa chế độ cài đặt chính của SandFly, chế độ cài đặt bàn phím chữ nổi và chế độ cài đặt màn hình chữ nổi, bao gồm cử chỉ, phím tắt, hồ sơ cử chỉ và hồ sơ cử chỉ đang dùng. Hồ sơ không chứa khoá API, giấy phép SandFly Pro, thời điểm kiểm tra bản cập nhật gần nhất, các tập lệnh đã cài đặt cùng chế độ cài đặt của chúng, bản nháp chủ đề âm thanh, hoặc trạng thái của điện thoại này, chẳng hạn như những hướng dẫn và hộp thoại đã hiển thị.
 
@@ -69,6 +69,7 @@ Trên màn hình của một hồ sơ:
 - **Tự động dùng** > **Đọc liên tục**: dùng hồ sơ khi đọc liên tục, chẳng hạn như Đọc từ đầu.
 - **Tự động dùng** > **Chỉnh sửa văn bản**: dùng hồ sơ khi tiêu điểm ở trong trường văn bản, hoặc trên bàn phím nhập vào trường đó.
 - **Tự động dùng** > **Chế độ chọn văn bản**: dùng hồ sơ khi chế độ chọn văn bản đang bật. Xem [](#typing-select-text).
+- **Tự động dùng** > **Lệnh chữ nổi**: dùng hồ sơ khi lệnh chữ nổi đang hiển thị trên màn hình, kể cả chế độ tìm ứng dụng và **Tìm văn bản** được bắt đầu từ lệnh chữ nổi. Hồ sơ ngừng được dùng khi lệnh chữ nổi đóng, kể cả khi lệnh chữ nổi đóng để chuyển sang bàn phím chữ nổi. Cần Android 11 trở lên. Xem [](#braille-commands).
 - **Ứng dụng** > **Thêm ứng dụng**: dùng hồ sơ khi ứng dụng bạn chọn đang hiển thị. Để xoá một ứng dụng, hãy chọn ứng dụng đó, rồi chọn **Xoá**.
 - **Bàn phím** > **Thêm bàn phím**: dùng hồ sơ khi bàn phím bạn chọn đang hiển thị. Danh sách gồm các bàn phím đã bật trong phần cài đặt Android. Để xoá một bàn phím, hãy chọn bàn phím đó, rồi chọn **Xoá**.
 
@@ -169,9 +170,9 @@ Mỗi màn hình sau có **Xuất ra tệp** và **Nhập từ tệp**:
 2. Chọn **Nhập từ tệp**.
 3. Chọn tệp mục.
 
-SandFly nhập mọi mục trong tệp, bất kể bạn nhập từ màn hình nào, trừ màn hình **Cử chỉ**: tại đó, hồ sơ cử chỉ thay đổi cử chỉ của bố cục đang dùng; xem [](#gestures-files). SandFly đọc những gì đã nhập, chẳng hạn như “Đã nhập 2 macro, 1 hồ sơ cử chỉ”. Mục được nhập thay thế mục cùng loại có cùng tên, không phân biệt chữ hoa chữ thường. Các mục khác giữ nguyên. Mục từ điển thay thế mục có cùng văn bản cần tìm trong cùng ứng dụng. Ký tự chữ nổi tuỳ chỉnh thay thế ký tự có cùng văn bản trong cùng bảng chữ nổi. Lệnh thoại tuỳ chỉnh thay thế lệnh có cùng cụm từ. Sơ đồ bàn phím được nhập luôn là sơ đồ bàn phím tuỳ chỉnh.
+SandFly nhập mọi mục trong tệp, bất kể bạn nhập từ màn hình nào, trừ màn hình **Cử chỉ**: tại đó, hồ sơ cử chỉ thay đổi cử chỉ của bố cục đang dùng; xem [](#gestures-files). SandFly đọc những gì đã nhập, chẳng hạn như “Đã nhập 2 macro, 1 hồ sơ cử chỉ”. Mục được nhập thay thế mục cùng loại có cùng tên, không phân biệt chữ hoa chữ thường. Các mục khác giữ nguyên. Mục từ điển thay thế mục có cùng văn bản cần tìm trong cùng ứng dụng và cùng công cụ chuyển văn bản sang lời nói. Khi mục như vậy có nội dung thay thế khác, SandFly hỏi trước: **Thay thế** nhập các mục của tệp vào vị trí đó, và **Giữ mục hiện có** giữ các mục trên điện thoại này và chỉ nhập các mục khác. Ký tự chữ nổi tuỳ chỉnh thay thế ký tự có cùng văn bản trong cùng bảng chữ nổi. Lệnh thoại tuỳ chỉnh thay thế lệnh có cùng cụm từ. Sơ đồ bàn phím được nhập luôn là sơ đồ bàn phím tuỳ chỉnh.
 
-Sau khi nhập, SandFly liệt kê những gì bị bỏ qua, chẳng hạn như lệnh, cử chỉ, phím và chế độ cài đặt không xác định, và biểu thức chính quy bị từ chối. Nếu tệp là tệp cài đặt, SandFly đọc “Đây là tệp cài đặt. Hãy nhập tệp bằng Sao lưu và khôi phục > Nhập cài đặt”.
+Sau khi nhập, SandFly liệt kê những gì bị bỏ qua, chẳng hạn như lệnh, cử chỉ, phím và chế độ cài đặt không xác định, và biểu thức chính quy bị từ chối. Nếu tệp là tệp cài đặt, SandFly đọc “Đây là tệp cài đặt. Hãy nhập tệp bằng Sao lưu và khôi phục > Nhập cài đặt”. Tệp mục là văn bản UTF-8; SandFly không nhập tệp có mã hoá khác, và đọc “Tệp này không phải văn bản UTF-8 và chưa được nhập”. Thông báo về tệp không được nhập, hoặc về các mục bị bỏ qua, hiển thị trong hộp thoại.
 
 #### Chia sẻ mục trong thư mục SandFly {#profiles-item-directory}
 

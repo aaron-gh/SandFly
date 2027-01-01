@@ -1,6 +1,6 @@
 ## Phím âm lượng và cảm biến {#buttons}
 
-**Phím âm lượng** trong phần cài đặt SandFly đặt chức năng của các phím âm lượng khi SandFly bật: điều chỉnh thanh trượt, di chuyển con trỏ, chạy lệnh và phản hồi khi đổi âm lượng. Mục cuối cùng của chương này liệt kê các tính năng dùng cảm biến của điện thoại.
+**Phím âm lượng** trong phần cài đặt SandFly đặt chức năng của các phím âm lượng khi SandFly bật: điều chỉnh thanh trượt, di chuyển con trỏ, di chuyển qua văn bản, chạy lệnh và phản hồi khi đổi âm lượng. Mục cuối cùng của chương này liệt kê các tính năng dùng cảm biến của điện thoại.
 
 ### Phím âm lượng và âm lượng lời nói {#buttons-speech-volume}
 
@@ -12,8 +12,11 @@ Nhấn cùng lúc cả hai phím âm lượng sẽ mở khoá cảm ứng khi c�
 
 - **Phím âm lượng điều chỉnh thanh trượt**: khi tiêu điểm đặt trên một thanh trượt, phím tăng âm lượng và giảm âm lượng thay đổi giá trị của thanh trượt thay vì âm lượng, và SandFly đọc giá trị mới. Giữ phím để tiếp tục thay đổi giá trị. Tắt theo mặc định.
 - **Phím âm lượng di chuyển con trỏ**: khi tiêu điểm đặt trên một trường văn bản, phím tăng âm lượng di chuyển con trỏ lùi một ký tự và phím giảm âm lượng di chuyển con trỏ tiến một ký tự, và SandFly đọc ký tự đó. Tắt theo mặc định.
+- **Phím âm lượng di chuyển trong văn bản**: khi chế độ điều khiển chức năng đọc là **Ký tự**, **Từ**, **Dòng**, **Câu** hoặc **Đoạn**, phím tăng âm lượng di chuyển đến ký tự, từ, dòng, câu hoặc đoạn trước và phím giảm âm lượng di chuyển đến phần tiếp theo, như thao tác vuốt lên và xuống với chế độ điều khiển chức năng đọc đó. Trong trường văn bản, thao tác này di chuyển con trỏ. Điều tương tự áp dụng khi bạn di chuyển qua văn bản của một mục theo chế độ cài đặt cách di chuyển, chẳng hạn như bằng **Tiếp theo theo chế độ cài đặt cách di chuyển** trên bàn phím. Với mọi chế độ điều khiển chức năng đọc khác, các phím âm lượng thay đổi âm lượng. Tắt theo mặc định.
 
-Khi một phím cũng có lệnh cho một trong các kiểu nhấn của phím đó (xem [](#buttons-commands)), các kiểu nhấn chạy lệnh của chúng, và một lần nhấn không chạy lệnh nào sẽ điều chỉnh thanh trượt hoặc di chuyển con trỏ khi lần nhấn kết thúc, thay vì thay đổi âm lượng.
+Khi tiêu điểm đặt trên một thanh trượt, **Phím âm lượng điều chỉnh thanh trượt** được ưu tiên; trong trường văn bản, **Phím âm lượng di chuyển trong văn bản** được ưu tiên hơn **Phím âm lượng di chuyển con trỏ**.
+
+Khi một phím cũng có lệnh cho một trong các kiểu nhấn của phím đó (xem [](#buttons-commands)), các kiểu nhấn chạy lệnh của chúng, và một lần nhấn không chạy lệnh nào sẽ điều chỉnh thanh trượt, di chuyển qua văn bản hoặc di chuyển con trỏ khi lần nhấn kết thúc, thay vì thay đổi âm lượng.
 
 Khi tiêu điểm đặt trên mục khác, hoặc khi màn hình tắt, các phím âm lượng thay đổi âm lượng như bình thường. Khi có ngón tay trên màn hình hoặc trong khi đọc liên tục, các phím vẫn thay đổi âm lượng lời nói.
 
@@ -60,7 +63,7 @@ Cả hai chế độ cài đặt để Android xử lý các phím khi màn hìn
 
 ### Bỏ qua phím âm lượng trong ứng dụng {#buttons-ignored-apps}
 
-**Bỏ qua phím âm lượng trong ứng dụng** liệt kê các ứng dụng, mỗi ứng dụng có một hộp kiểm. Khi một ứng dụng được chọn đang ở phía trước, SandFly để Android xử lý mọi lần nhấn và nhả phím âm lượng. Các lần nhấn không chạy lệnh, không thay đổi âm lượng lời nói, kể cả khi có ngón tay trên màn hình, và không điều chỉnh thanh trượt hay di chuyển con trỏ. **SandFly xử lý mọi lần nhấn phím âm lượng** và **Ẩn bảng điều khiển âm lượng** không áp dụng. Dùng chế độ cài đặt này cho các ứng dụng tự dùng phím âm lượng, chẳng hạn như một trình đọc màn hình khác. Nhấn cả hai phím âm lượng vẫn mở khoá cảm ứng khi cảm ứng đang bị khoá (xem [](#touch-lock)), và **Thao tác nhấn phím âm lượng để tiếp tục** vẫn tiếp tục SandFly khi SandFly tạm dừng (xem [](#pause-resume)). Theo mặc định, không có ứng dụng nào được chọn.
+**Bỏ qua phím âm lượng trong ứng dụng** liệt kê các ứng dụng, mỗi ứng dụng có một hộp kiểm. Khi một ứng dụng được chọn đang ở phía trước, SandFly để Android xử lý mọi lần nhấn và nhả phím âm lượng. Các lần nhấn không chạy lệnh, không thay đổi âm lượng lời nói, kể cả khi có ngón tay trên màn hình, và không điều chỉnh thanh trượt, di chuyển qua văn bản hay di chuyển con trỏ. **SandFly xử lý mọi lần nhấn phím âm lượng** và **Ẩn bảng điều khiển âm lượng** không áp dụng. Dùng chế độ cài đặt này cho các ứng dụng tự dùng phím âm lượng, chẳng hạn như một trình đọc màn hình khác. Nhấn cả hai phím âm lượng vẫn mở khoá cảm ứng khi cảm ứng đang bị khoá (xem [](#touch-lock)), và **Thao tác nhấn phím âm lượng để tiếp tục** vẫn tiếp tục SandFly khi SandFly tạm dừng (xem [](#pause-resume)). Theo mặc định, không có ứng dụng nào được chọn.
 
 ### Phím tắt phím âm lượng khi màn hình tắt {#buttons-screen-off}
 
@@ -89,14 +92,16 @@ Ngoài chế độ đọc liên tục và khi không có ngón tay trên màn h�
 
 - **Tắt**.
 - **Âm báo**: một âm báo ngắn ở mỗi bước âm lượng, ở mức âm lượng đang được thay đổi.
-- **Lời nói**: âm lượng đã thay đổi và mức mới, chẳng hạn như "Âm lượng của nội dung nghe nhìn được đặt thành 60 phần trăm.", sau bước cuối cùng. Đây là chế độ mặc định.
+- **Lời nói**: mức mới và âm lượng đã thay đổi, chẳng hạn như "60 phần trăm, âm lượng Nhạc", sau bước cuối cùng. Đây là chế độ mặc định. Khi cùng một âm lượng thay đổi lại trong vòng 3 giây, chỉ mức được đọc, chẳng hạn như "50 phần trăm". Tên được đọc lại với âm lượng khác hoặc sau một khoảng dừng.
 - **Âm báo và lời nói**.
 
 Với âm báo, **Tắt âm báo khi phát nội dung nghe nhìn** tắt âm báo khi một ứng dụng phát nội dung nghe nhìn. Với lời nói, **Tắt lời nói khi phát nội dung nghe nhìn** tắt thông báo khi một ứng dụng phát nội dung nghe nhìn, và **Ngắt lời nói để thông báo âm lượng** dừng lời nói đang phát để thông báo âm lượng. Hai nút chuyển cho nội dung nghe nhìn tắt theo mặc định, và **Ngắt lời nói để thông báo âm lượng** bật.
 
+Với lời nói, **Đọc thay đổi âm lượng khi màn hình đang khoá** thông báo âm lượng khi màn hình khoá đang hiển thị. Khi tắt, thay đổi âm lượng trên màn hình khoá không được thông báo; âm báo vẫn phát nếu được chọn. Bật theo mặc định.
+
 Với lời nói, **Thay đổi âm lượng lời nói mà không thông báo khi đang đọc** bỏ qua thông báo khi các phím âm lượng thay đổi âm lượng lời nói trong lúc SandFly đang đọc hoặc có lời nói trong hàng đợi, để lời nói tiếp tục ở âm lượng mới. Các lần nhấn liên tiếp nhau trong vòng một giây được tính là một chuỗi. Chuỗi này vẫn không có thông báo sau khi lời nói kết thúc. Âm báo vẫn phát nếu được chọn. Các lần nhấn khi có ngón tay trên màn hình, các lần nhấn khi SandFly không đọc và các thay đổi từ bảng điều khiển âm lượng hoặc từ ứng dụng đều được thông báo. Ngoài chế độ đọc liên tục, các phím chỉ thay đổi âm lượng lời nói trong lúc SandFly đang đọc khi **Phím âm lượng đổi âm lượng lời nói khi đang đọc** bật. Tắt theo mặc định.
 
-Các thay đổi âm lượng do SandFly thực hiện, chẳng hạn như bằng lệnh âm lượng, không có phản hồi. Các thay đổi âm lượng do ứng dụng khác thực hiện thì có phản hồi. Không có âm báo trong cuộc gọi hoặc khi SandFly tạm dừng.
+Các thay đổi âm lượng do SandFly thực hiện, chẳng hạn như bằng lệnh âm lượng, không có phản hồi. Các thay đổi âm lượng do ứng dụng khác thực hiện thì có phản hồi. Trong cuộc gọi điện thoại, và khi có cuộc gọi đang đổ chuông, không có âm báo và không có thông báo. Không có âm báo trong cuộc gọi qua ứng dụng hoặc khi SandFly tạm dừng.
 
 ### Cảm biến {#buttons-sensors}
 

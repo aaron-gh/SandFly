@@ -75,7 +75,7 @@ Naraz może być załadowany tylko jeden model AI na urządzeniu. Jeśli do tłu
 - Opcja **Tekst w języku docelowym tłumacz na** pozwala wybrać drugi język dla tekstu, który jest już w języku docelowym. Jeśli znasz np. niemiecki i angielski, a zwykle tłumaczysz na angielski, możesz tu wybrać niemiecki. Domyślne ustawienie to **Nie tłumacz**. Opcja jest widoczna, gdy w polu **Tłumacz z** ustawiono **Wykryj język**.
 - **Zamień języki** zamienia wartości w polach **Tłumacz z** i **Tłumacz na**. SandFly odczytuje nową parę. Opcja jest widoczna tylko wtedy, gdy w polu **Tłumacz z** wybrano konkretny język.
 
-Po wybraniu usługi **Na urządzeniu (ML Kit)** listy zawierają języki dostępne w tłumaczeniu lokalnym. Język jest wykrywany na telefonie. Przy pierwszym użyciu możesz usłyszeć „Trwa pobieranie wykrywania języka. Spróbuj ponownie za chwilę.”.
+Po wybraniu usługi **Na urządzeniu (ML Kit)** listy zawierają języki dostępne w tłumaczeniu lokalnym. Język jest wykrywany na telefonie. Baszkirski jest na liście tylko przy **Google Cloud Translation**, **Microsoft Translator** i usłudze AI, która nie jest modelem na telefonie. Przy pierwszym użyciu możesz usłyszeć „Trwa pobieranie wykrywania języka. Spróbuj ponownie za chwilę.”.
 
 ### Języki na urządzeniu {#translation-on-device}
 

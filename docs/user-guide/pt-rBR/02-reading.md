@@ -77,8 +77,9 @@ Um controle de leitura define o que um deslize para cima ou para baixo faz. A ma
 - Para selecionar o controle de leitura anterior, deslize para cima e depois para baixo, deslize para a esquerda ou para cima com três dedos, ou gire dois dedos no sentido anti-horário.
 - Para selecionar o primeiro controle de leitura da lista em uso, atribua um gesto ou atalho de teclado a **Primeiro controle de leitura**. Ele não tem nenhum por padrão.
 - Para mover pelo controle de leitura selecionado, deslize para baixo para avançar e deslize para cima para voltar. Esses são os comandos **Mover o controle de leitura para baixo ou para frente** e **Mover o controle de leitura para cima ou para trás**.
-- Nos controles de leitura que mudam um valor, como **Ajuste o controle deslizante**, **Ajuste o valor** e **Velocidade da fala**, a direção do deslize define a mudança, seja qual for dos dois comandos que o deslize execute: um deslize para cima ou para a direita aumenta o valor, e um deslize para baixo ou para a esquerda o diminui. Isso vale para deslizes retos com um a quatro dedos. Em um idioma que se escreve da direita para a esquerda, um deslize para a esquerda aumenta o valor e um deslize para a direita o diminui. Com outros gestos, atalhos de teclado e comandos da linha braille, **Mover o controle de leitura para cima ou para trás** aumenta o valor e **Mover o controle de leitura para baixo ou para frente** o diminui.
-- O controle de leitura **Rolar** também segue a direção de um deslize reto: um deslize para cima ou para a direita rola para a frente, e um deslize para baixo ou para a esquerda rola para trás. Em um idioma que se escreve da direita para a esquerda, um deslize para a esquerda rola para a frente e um deslize para a direita rola para trás. Com outros gestos, atalhos de teclado e comandos da linha braille, **Mover o controle de leitura para cima ou para trás** rola para a frente e **Mover o controle de leitura para baixo ou para frente** rola para trás.
+- Com o perfil de gestos **Controles de leitura**, deslizar para baixo e para cima seleciona o próximo controle de leitura e o anterior, e deslizar para a direita e para a esquerda move por ele. Consulte [](#gestures-profiles).
+- Nos controles de leitura que mudam um valor, como **Ajuste o controle deslizante**, **Ajuste o valor** e **Velocidade da fala**, a direção do deslize define a mudança, seja qual for dos dois comandos que o deslize execute: um deslize para cima ou para a direita aumenta o valor, e um deslize para baixo ou para a esquerda o diminui. Isso vale para deslizes retos com um a quatro dedos. Em um idioma que se escreve da direita para a esquerda, um deslize para a esquerda aumenta o valor e um deslize para a direita o diminui, a menos que **Gestos** > **Espelhar gestos em idiomas da direita para a esquerda** esteja desativado. Com outros gestos, atalhos de teclado e comandos da linha braille, **Mover o controle de leitura para cima ou para trás** aumenta o valor e **Mover o controle de leitura para baixo ou para frente** o diminui.
+- O controle de leitura **Rolar** também segue a direção de um deslize reto: um deslize para cima ou para a direita rola para a frente, e um deslize para baixo ou para a esquerda rola para trás. Em um idioma que se escreve da direita para a esquerda, um deslize para a esquerda rola para a frente e um deslize para a direita rola para trás, a menos que **Espelhar gestos em idiomas da direita para a esquerda** esteja desativado. Com outros gestos, atalhos de teclado e comandos da linha braille, **Mover o controle de leitura para cima ou para trás** rola para a frente e **Mover o controle de leitura para baixo ou para frente** rola para trás.
 
 O SandFly lê o nome de cada controle de leitura quando você o seleciona. Deslizar para a direita e para a esquerda move por item, seja qual for o controle de leitura selecionado, exceto com **Linhas e colunas** em uma tabela.
 
@@ -374,7 +375,7 @@ Somente essas teclas, sem Ctrl, Alt nem a tecla do SandFly, são usadas; os atal
 - Próxima linha e linha anterior: para dentro da parte atual, ou de volta para fora.
 - Topo e base: a primeira ou a última parte no mesmo nível.
 - Ativar (ponto 8 por padrão): o que o toque duplo faz.
-- Toque longo (Espaço com ponto 8 por padrão): onde está a parte.
+- Toque longo (Espaço com pontos 3 5 6 por padrão): onde está a parte.
 - Uma tecla de roteamento: vai para a parte da equação que está sob ela.
 - Voltar: encerra o explorador.
 
@@ -420,6 +421,22 @@ A janela lista o texto da tela. Quando a tela tem uma lista ou página que rola,
 **Endereços e números** lista todos os endereços da web, endereços de e-mail, números de telefone e códigos da tela como estão escritos, para que você possa copiar um número de telefone em vez de ligar para ele. Aparece somente quando a tela tem algum e lista todos os tipos, seja qual for o valor de **Endereços e números incluídos**. Encontrá-los pode fazer a janela levar até um segundo a mais para abrir.
 
 A janela tem no máximo 1.000 partes; quando o texto é mais longo, ela lê "Lista cortada em" e o número de partes. Para outras formas de copiar texto, consulte [](#typing).
+
+### Ler widgets de apps {#reading-app-widgets}
+
+**Widgets de apps**, nas configurações do SandFly, adiciona widgets de outros apps, como a previsão do tempo, as próximas partidas de um ponto ou o progresso de um download, para que o SandFly leia o texto deles sem ir para a tela inicial. Os widgets não aparecem na tela.
+
+- **Adicionar widget** lista os apps que têm widgets e depois os widgets do app que você escolher. Na primeira vez, o Android pergunta se o SandFly pode criar widgets e acessar os dados deles. Um widget com configurações, como a cidade de um widget de clima, abre essas configurações antes de ser adicionado.
+- Cada widget tem o nome do app e do widget, como "Clima: Previsão". Ele tem as ações **Mostrar texto**, que mostra o texto dele em uma caixa de diálogo, **Configurações do widget**, para widgets cujas configurações podem ser alteradas depois de adicionados, **Renomear** e **Remover**. Escolher um widget lista as mesmas ações.
+- "Widget indisponível" abaixo de um widget significa que o app dele não o mostra agora. Um widget cujo app é desinstalado sai da lista.
+
+Cada widget tem um comando **Ler widget**, como **Ler widget: Clima: Previsão**, na categoria **Widgets de apps**, sem gesto nem atalho de teclado até você atribuir um. Ele lê o texto que o widget mostra, na ordem das visualizações do widget, como "Ponto A, 12:05, Linha 4", e a descrição dos ícones sem texto. Uma lista em um widget é lida até os primeiros 30 itens. Um widget com uma lista que o app carrega pode levar até 2,5 segundos. Quando o widget não mostra texto, o SandFly diz "Nenhum texto no widget"; quando não pode ser lido, "Widget indisponível".
+
+Para adicionar widgets a **Falar status**, ative **Widgets de apps** em **Verbosidade** > **Leitura de status**. Consulte [](#verbosity-status-readout).
+
+Os scripts leem widgets com `sf.widgets`. Consulte [](#api-scripting).
+
+Um widget mostra o que o app dele enviou por último; um app que atualiza o widget só de vez em quando também mostra ali informações mais antigas. **Widgets de apps** não aparece em relógios e TVs.
 
 ### Ajustes de navegação {#reading-navigation-settings}
 

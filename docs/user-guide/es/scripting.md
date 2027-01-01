@@ -1,6 +1,6 @@
 # Escribir scripts de SandFly
 
-Este documento es la referencia de la API de scripts de SandFly, versión 10. Un script es un programa en Lua que cambia cómo funciona SandFly en una app o en todas las apps, o que agrega comandos a SandFly. Para instalar y administrar scripts, o para crear uno sin código en el generador de scripts, consulta el capítulo [Scripts y etiquetas personalizadas](user-guide/en/21-scripts.md) de la guía del usuario de SandFly.
+Este documento es la referencia de la API de scripts de SandFly, versión 14. Un script es un programa en Lua que cambia cómo funciona SandFly en una app o en todas las apps, o que agrega comandos a SandFly. Para instalar y administrar scripts, o para crear uno sin código en el generador de scripts, consulta el capítulo [Scripts y etiquetas personalizadas](user-guide/en/21-scripts.md) de la guía del usuario de SandFly.
 
 ## Descripción general {#overview}
 
@@ -12,7 +12,7 @@ Los scripts se ejecutan en teléfonos y tablets. Los relojes y las TV no ejecuta
 *   Cambiar lo que SandFly lee para un elemento, un anuncio, una notificación o toda la voz, con [hooks de voz](#speech-hooks).
 *   Ejecutar código cuando pasa algo: se abre una app, se mueve el foco, cambia un texto, se desplaza una lista, llega una notificación. Consulta [Hooks](#hooks).
 *   Agregar [comandos](#commands) que se ejecutan desde un gesto, una combinación de teclas, el menú de SandFly o un control de lectura, [controles de lectura](#navigation) que se mueven entre elementos de un tipo y [controles de lectura con acciones](#reading-controls-with-actions) para el elemento enfocado.
-*   Leer la pantalla y actuar sobre ella: buscar elementos, hacer clic, desplazar, escribir, tocar la pantalla, presionar teclas y reconocer el texto de una parte de la pantalla.
+*   Leer la pantalla y actuar sobre ella: buscar elementos, hacer clic, desplazar, escribir, tocar la pantalla, presionar teclas, reconocer el texto de una parte de la pantalla y leer el texto de los [widgets de apps](#widgets).
 *   Leer texto en voz alta, reproducir sonidos y tonos, vibrar y mostrar texto en una pantalla braille.
 *   Mostrar diálogos y ventanas de pantalla completa, guardar datos y opciones, descargar contenido de internet, traducir texto, ejecutar macros y comandos de SandFly, abrir apps, vínculos y páginas de configuración, y cambiar opciones del dispositivo, como el Wi-Fi o el volumen.
 
@@ -27,7 +27,7 @@ Los scripts se ejecutan en teléfonos y tablets. Los relojes y las TV no ejecuta
 
 ### Versiones de la API {#api-versions}
 
-Este documento describe la versión 10 de la API de scripts. `sf.apiVersion` da la versión del SandFly en el que se ejecuta un script. Los elementos agregados después de la versión 1 están marcados con la versión que los agregó, como *Versión 2*. Pon en `minApiVersion` del manifiesto la versión más alta marcada en cualquier cosa que use el script. Las versiones 2 a 10 solo agregan cosas a la versión 1; nada de lo que usa un script de la versión 1 cambió.
+Este documento describe la versión 14 de la API de scripts. `sf.apiVersion` da la versión del SandFly en el que se ejecuta un script. Los elementos agregados después de la versión 1 están marcados con la versión que los agregó, como *Versión 2*. Pon en `minApiVersion` del manifiesto la versión más alta marcada en cualquier cosa que use el script. Las versiones 2 a 14 solo agregan cosas a la versión 1; nada de lo que usa un script de la versión 1 cambió, salvo que desde la versión 11, `sf.clipboard.get()` le da a un script para apps específicas lo que copiaron otras apps, como se indica en [Portapapeles](#clipboard), y da `nil` para un clip marcado como sensible sin el permiso `passwords`, y para un clip que no se puede leer, donde antes generaba un error; y que desde la versión 14, una macro sin el permiso `passwords` no recibe el texto de un clip marcado como sensible.
 
 ## Escribir tu primer script {#write-your-first-script}
 
@@ -193,13 +193,13 @@ Una llamada que necesita un permiso que el script no tiene genera el error "This
 
 | Permiso | Qué permite |
 |---|---|
-| `screen` | Leer la pantalla: `sf.screen`, los métodos de los [elementos](#items) que leen la pantalla, `sf.speech.last()`, el reconocimiento de texto, `sf.chart.explore` y los elementos que reciben los hooks, los comandos y las acciones (sin él son `nil`). Los hooks `onFocus`, `onAnnouncement`, `onTextChange`, `onContentChange`, `onScroll`, `onSelectionChange`, `onClick`, `onLongClick` y `onInputFocus`. Un script para todas las apps también lo necesita para saber qué app está en primer plano: `sf.app()`, `onAppEnter`, `onAppLeave` y `onWindowChange`. Las acciones de reglas que leen el texto de un elemento. |
+| `screen` | Leer la pantalla: `sf.screen`, los métodos de los [elementos](#items) que leen la pantalla, `sf.speech.last()`, el reconocimiento de texto, `sf.chart.explore`, *Versión 13:* `sf.widgets`, y los elementos que reciben los hooks, los comandos y las acciones (sin él son `nil`). Los hooks `onFocus`, `onAnnouncement`, `onTextChange`, `onContentChange`, `onScroll`, `onSelectionChange`, `onClick`, `onLongClick` y `onInputFocus`. Un script para todas las apps también lo necesita para saber qué app está en primer plano: `sf.app()`, `onAppEnter`, `onAppLeave` y `onWindowChange`. Las acciones de reglas que leen el texto de un elemento. |
 | `actions` | Actuar sobre la pantalla: las acciones de los elementos, `item:focus()`, `item:setText()`, `item:tap()` y los demás toques, `sf.screen.click`, `sf.touch`, `sf.keys.type`, `sf.keys.press`, las acciones de reglas distintas de leer, y `buttonActions`. |
 | `speech` | `sf.speak`, `sf.message`, `sf.speech.stop`, `sf.braille.show`, `sf.feedback.mute`, las reglas que cambian un elemento, `sf.rules`, cambiar la voz desde un hook de voz, y el hook `onSpeech`. |
-| `passwords` | El texto de los campos de contraseña, en elementos y eventos. Sin él, ese texto es `nil`. |
+| `passwords` | El texto de los campos de contraseña, en elementos y eventos, y *Versión 11:* de los clips marcados como sensibles, como una contraseña copiada, en `sf.clipboard`. Sin él, ese texto es `nil`. *Versión 14:* mientras SandFly puede leer un clip así, una macro se detiene en un paso con `{clipboard}` o cuya condición depende de él, no se ejecuta cuando su propia condición depende de él, y espera en **Esperar hasta que** a otro clip. |
 | `input` | Los comandos con su propio `gesture`, `keys`, `menu` o `control`, `sf.bind`, `sf.unbind`, `navigation`, `readingControls`, `sf.commands.run`, `sf.keys.passAll`, el hook `onActions` y las acciones en reglas. *Versión 6:* los comandos sin asignaciones propias no necesitan ningún permiso; antes, todos los comandos necesitaban `input`. |
 | `network` | `sf.fetch` y `sf.translate`. |
-| `clipboard` | `sf.clipboard`. |
+| `clipboard` | `sf.clipboard`. *Versión 11:* un script para apps específicas también recibe lo que copiaron otras apps, mientras una de sus apps está en primer plano. |
 | `system` | `sf.system`, `sf.resume`, `sf.device.setVolume`, `sf.device.setRingerMode`, `sf.device.set` y `sf.device.media`. |
 | `notifications` | El hook `onNotification`, que recibe las notificaciones de todas las apps. |
 | `events` | El hook `onEvent`, que recibe todos los eventos de accesibilidad de todas las apps, incluida la escritura. |
@@ -437,7 +437,7 @@ SandFly conserva los 500 elementos que usó por último un script. Usar uno más
 
 ## Esperar {#waiting}
 
-Algunas llamadas esperan una respuesta: los diálogos, `sf.fetch`, `sf.sleep`, las acciones de los elementos, los toques y las teclas, `sf.commands.run`, `sf.screen.waitFor`, el reconocimiento de texto, `sf.translate`, `sf.speech.last`, `sf.device.set`, `sf.system.openApp`, las acciones del sistema, `sf.playSound` y `sf.speak` con `wait`.
+Algunas llamadas esperan una respuesta: los diálogos, `sf.fetch`, `sf.sleep`, las acciones de los elementos, los toques y las teclas, `sf.commands.run`, `sf.screen.waitFor`, el reconocimiento de texto, `sf.translate`, `sf.speech.last`, `sf.widgets.text`, `sf.device.set`, `sf.system.openApp`, las acciones del sistema, `sf.playSound` y `sf.speak` con `wait`.
 
 Un script solo espera donde SandFly lo ejecuta como una tarea: el archivo principal, los hooks distintos de los cuatro hooks de voz, el propio `onActions`, los comandos, las acciones, los temporizadores, los callbacks de los diálogos y las funciones que se le dan a `sf.run`. Mientras una tarea espera, se ejecutan otras tareas del script. Las corrutinas que crea el script también pueden esperar, dentro de una tarea.
 
@@ -831,7 +831,7 @@ sf.message('Keys go to the game')
 *   `values` es un registro de textos que los pasos usan como `{name}`, como `{ text = item.text }`: hasta 200 nombres de letras, dígitos, `.`, `-` y `_`, de hasta 64 caracteres cada uno, con valores de hasta 10,000 caracteres. La macro también tiene los valores que guardaron las macros del script con **Establecer valor**, **Descargar vínculo**, **Traducir texto** y **Preguntar a la IA**.
 *   Genera un error en las pantallas de SandFly, para un archivo que no contiene ninguna macro y para una macro que ejecuta **Activar o desactivar todos los scripts** o **Activar o desactivar la entrada de teclado de SandFly**.
 
-El script necesita los permisos de los pasos: `screen` para los pasos y las pruebas que leen la pantalla o usan `{item}`; `screen` y `actions` para los pasos que presionan, mantienen, enfocan o actúan sobre elementos; `actions` para presionar una posición, escribir texto o presionar teclas; `speech` para leer en voz alta; `input` para ejecutar comandos, con los permisos que necesitan esos comandos, como para [`sf.commands.run`](#run-sandfly-commands); `system` para abrir apps, vínculos, páginas de configuración y la hoja para compartir, establecer el volumen, el modo de timbre o los controles del dispositivo, presionar teclas multimedia, poner temporizadores y alarmas, llamar, enviar mensajes y abrir la cámara; `clipboard` para copiar texto o usar `{clipboard}`; `dialogs` para mostrar un mensaje; `network` para descargar un vínculo o traducir texto; y `network` y `system` para preguntarle a la IA.
+El script necesita los permisos de los pasos: `screen` para los pasos y las pruebas que leen la pantalla o usan `{item}` o prueban el valor `item`; `screen` y `actions` para los pasos que presionan, mantienen, enfocan o actúan sobre elementos; `actions` para presionar una posición, escribir texto o presionar teclas; `speech` para leer en voz alta; `input` para ejecutar comandos, con los permisos que necesitan esos comandos, como para [`sf.commands.run`](#run-sandfly-commands); `system` para abrir apps, vínculos, páginas de configuración y la hoja para compartir, establecer el volumen, el modo de timbre o los controles del dispositivo, presionar teclas multimedia, poner temporizadores y alarmas, llamar, enviar mensajes y abrir la cámara; `clipboard` para copiar texto, usar `{clipboard}` o probar el valor `clipboard`; `passwords` para usar o probar un clip marcado como sensible; `dialogs` para mostrar un mensaje; `network` para descargar un vínculo o traducir texto; y `network` y `system` para preguntarle a la IA.
 
 **`sf.macros.stop()`** detiene una macro que inició este script.
 
@@ -967,7 +967,7 @@ sf.ui.window({
 
 ### Formularios {#forms}
 
-Un formulario es `{ title, items, onClose, activity }`. `items` es una lista de 1 a 50 elementos; `onClose` se llama con los valores cuando se cierra el formulario; `activity` se describe en [Ventanas en una actividad](#windows-in-an-activity). Cada elemento tiene un `type`, un `id` (único en el formulario; `item1`, `item2`, etc., si se omite) y, por lo general, una `label`. Cualquier elemento puede tener `enabled = false` o `visible = false`.
+Un formulario es `{ title, items, onClose, activity }`. `items` es una lista de 1 a 50 elementos, donde una `row` cuenta como un elemento y cada elemento dentro de ella como uno más; `onClose` se llama con los valores cuando se cierra el formulario; `activity` se describe en [Ventanas en una actividad](#windows-in-an-activity). Cada elemento tiene un `type`, un `id` (único en el formulario; `item1`, `item2`, etc., si se omite) y, por lo general, una `label`. Cualquier elemento puede tener `enabled = false` o `visible = false`.
 
 | Tipo | Otros campos |
 |---|---|
@@ -979,6 +979,7 @@ Un formulario es `{ title, items, onClose, activity }`. `items` es una lista de 
 | `items` | *Versión 2.* Filas para abrir, como las notas de un bloc de notas: `items`, hasta 5,000 valores o `{ value, label }` (500 antes de SandFly 27.0); `empty`, el texto que se muestra cuando no hay ninguna; y `actions`, nombres de acciones de cada fila, en el menú **Acciones** de SandFly. `onSelect` se llama con el valor de una fila cuando se presiona dos veces, `onLongPress`, cuando se mantiene presionada, y `onAction`, con la acción y el valor de la fila. |
 | `slider` | *Versión 2.* `min`, `max` y `step`, 0, 100 y 1 si se omiten, hasta 10,000 pasos; `value`, `min` si se omite; `onChange`. |
 | `button` | `onClick`; `close = true` cierra el formulario después. |
+| `row` | *Versión 12.* `items`, de 2 a 5 elementos de los tipos `button`, `label`, `edit` y `switch`, que se muestran uno al lado del otro en una fila. Cada uno tiene su propio `id` (*id de la fila*`_1`, *id de la fila*`_2`, etc., si se omite) para `form:get`, `form:set` y `form:focus`, y sus propias funciones. Deslizar los recorre de izquierda a derecha y luego pasa a la fila siguiente. `enabled` y `visible` de la fila se aplican a todos sus elementos. |
 
 Un elemento `list` o `items` más alto que el formulario se desplaza dentro de él.
 
@@ -990,8 +991,8 @@ Un formulario tiene estos métodos:
 *   `form:set(id, changes)` cambia un elemento: cualquiera de `value`, `label`, `hint`, `items`, `actions`, `empty`, `min`, `max`, `step`, `enabled` y `visible`.
 *   `form:close()` cierra el formulario. `form.closed` es `true` una vez que se cerró.
 *   `form:wait()` [espera](#waiting) hasta que se cierra el formulario y da los valores.
-*   `form:add(item, options)` *Versión 2* agrega un elemento al final, o después del elemento con el id `options.after`, y da su id. Un formulario que tiene 50 elementos no agrega ninguno.
-*   `form:remove(id)` *Versión 2* quita un elemento.
+*   `form:add(item, options)` *Versión 2* agrega un elemento al final, o después del elemento con el id `options.after`, y da su id. Un formulario no agrega ninguno cuando tendría más de 50 elementos. Después de un elemento de una fila, agrega el elemento después de la fila.
+*   `form:remove(id)` *Versión 2* quita un elemento, y una `row` con sus elementos.
 *   `form:focus(id)` *Versión 2* mueve el foco de SandFly a un elemento, o a la primera fila de una lista `items`.
 *   `form:setTitle(title)` *Versión 2* cambia el título.
 
@@ -1007,14 +1008,64 @@ local form = sf.ui.dialog({
 local values = form:wait()
 ```
 
+```lua
+-- Version 12: playback buttons in one row, with functions defined before.
+sf.ui.window({
+  title = 'Player',
+  items = {
+    { type = 'row', id = 'controls', items = {
+      { type = 'button', id = 'previous', label = 'Previous', onClick = previousTrack },
+      { type = 'button', id = 'play', label = 'Play', onClick = play },
+      { type = 'button', id = 'next', label = 'Next', onClick = nextTrack },
+    } },
+  },
+})
+```
+
 [examples/notepad.lua](scripting/examples/notepad.lua) es un bloc de notas: una ventana enumera las notas, presionar dos veces una la abre en una ventana propia, y el menú Acciones copia o elimina una.
 
 ## Portapapeles {#clipboard}
 
 Estas funciones necesitan el permiso `clipboard`.
 
-*   **`sf.clipboard.get()`** da el texto del portapapeles, o `nil`.
-*   **`sf.clipboard.set(text)`** pone texto en el portapapeles. Un texto vacío vacía el portapapeles.
+*   **`sf.clipboard.get()`** da el texto del portapapeles, o `nil`. Desde Android 10, Android le permite a SandFly leer el portapapeles solo mientras una de sus ventanas tiene el foco o su teclado está en uso, y `get()` da `nil` en los demás casos. *Versión 11:* un script para apps específicas, con una de ellas en primer plano, también recibe el texto de la última copia desde que se iniciaron SandFly o Shizuku, hasta 10,000 caracteres y no si está marcado como sensible, mientras el teléfono está desbloqueado y el historial del portapapeles agrega las copias de otras apps (**Agregar lo que se copie en otras apps** en su **Configuración**, que necesita Shizuku). Justo después de que se presiona el botón Copiar de una app, esto todavía puede ser la copia anterior. *Versión 11:* sin el permiso `passwords`, `get()` da `nil` para un clip marcado como sensible, como una contraseña copiada.
+*   **`sf.clipboard.set(text)`** pone texto en el portapapeles y lo agrega al historial del portapapeles. Un texto vacío vacía el portapapeles.
+*   **`sf.clipboard.save()`** *Versión 11.* da lo que hay en el portapapeles, para `restore`, sin agregarlo al historial del portapapeles: su texto y su formato HTML, o que está vacío. Con otra app en primer plano, y para un portapapeles vacío, necesita lo que necesita `get()` con otra app en primer plano, y omite el formato de más de 10,000 caracteres. Da `nil` cuando no puede saber qué hay en el portapapeles, y para un clip que es más que un texto, como una imagen, o más largo de lo que da `get()`. Sin el permiso `passwords`, un clip marcado como sensible se obtiene sin su texto; SandFly conserva los 16 más recientes para `restore`.
+*   **`sf.clipboard.restore(saved)`** *Versión 11.* vuelve a poner lo que dio `save()`, sin agregarlo al historial del portapapeles, y da `true`. Deja el portapapeles como está y da `false` para `nil`, para un clip marcado como sensible que SandFly ya no conserva, y para un portapapeles vacío cuando no se copió ni se puso nada en él desde `save()`. Cualquier otra cosa genera un error.
+
+```lua
+local copy = sf.screen.find({ contentDescription = 'Copy' })
+if copy then
+  local saved = sf.clipboard.save()
+  copy:click()
+  sf.sleep(500)
+  sf.speak(sf.clipboard.get() or 'Nothing copied')
+  sf.clipboard.restore(saved)
+end
+```
+
+La compilación de Google Play lee las copias de otras apps a través del complemento de SandFly. Con un complemento anterior, hasta que se actualice, `get()` y `save()` dan `nil` con otra app en primer plano, y el historial del portapapeles agrega el clip que vuelve a poner `restore()`.
+
+## Widgets {#widgets}
+
+*Versión 13.* Estas funciones necesitan el permiso `screen`. Leen los widgets agregados en **Widgets de apps** en la configuración de SandFly, que un script no puede agregar ni quitar. Consulta el capítulo [Explorar y leer la pantalla](user-guide/en/02-reading.md) de la guía del usuario de SandFly.
+
+*   **`sf.widgets.list()`** da una lista de los widgets, en el orden de **Widgets de apps**: `{ id, name, package, available }`. `name` es el nombre que tiene el widget en **Widgets de apps**, `package`, el nombre del paquete de su app, y `available` es `false` cuando el widget no se puede leer ahora, como cuando su app no lo muestra.
+*   **`sf.widgets.text(id)`** [espera](#waiting) y da el texto que muestra el widget, una línea por cada texto en el orden de sus vistas, un texto vacío cuando no muestra ninguno, o `nil` cuando no se puede leer. Una lista de un widget da sus primeros 30 elementos. El texto se corta en 3,000 caracteres. Un widget con una lista que carga su app puede tardar hasta 2.5 segundos. Un `id` que no está en `sf.widgets.list()` genera un error.
+
+Un widget muestra lo último que le envió su app, que puede ser más antiguo que lo que muestra la app.
+
+```lua
+sf.onCommand('nextBus', function()
+  for _, widget in ipairs(sf.widgets.list()) do
+    if widget.package == 'com.example.transit' then
+      local text = sf.widgets.text(widget.id)
+      sf.speak(text and text:match('[^\n]+') or 'No departures')
+      return
+    end
+  end
+end)
+```
 
 ## Sistema {#system}
 
@@ -1286,7 +1337,7 @@ SandFly desactiva un script después de 5 errores en un minuto, o después de qu
 *   Un script puede usar 32 MB de memoria. `string.rep` puede crear textos de hasta 8 MB.
 *   SandFly revisa el tiempo y la memoria cada 10,000 instrucciones de Lua, y detiene la llamada con un error que `pcall` no puede capturar. Una sola llamada a una biblioteca, como una búsqueda de patrones en un texto largo con varios `.-` o `.*`, se ejecuta hasta el final, así que usa patrones sencillos en los textos largos.
 *   Un manifiesto puede tener hasta 500 reglas, 100 de ellas con `match`, 50 comandos, 20 entradas de navegación y 20 controles de lectura. Una regla puede tener hasta 10 acciones; una acción, hasta 10 pasos, y `read`, hasta 12 partes.
-*   Un script puede agregar 200 reglas, tener a la vez 100 temporizadores, 8 solicitudes, 8 diálogos y ventanas y 2 reconocimientos de texto, y guardar 524,288 caracteres en el almacenamiento.
+*   Un script puede agregar 200 reglas, tener a la vez 100 temporizadores, 8 solicitudes, 8 diálogos y ventanas, 2 reconocimientos de texto y 4 lecturas de widgets, y guardar 524,288 caracteres en el almacenamiento.
 *   El texto para la voz y los diálogos se corta en 20,000 caracteres, el texto braille en 1,000, los mensajes del registro en 4,000 y los textos para `sf.text` en 10,000. Las claves de `sf.storage` tienen de 1 a 200 caracteres; las claves de las opciones y los ids de los comandos, hasta 64.
 *   Un archivo `.lua` tiene hasta 1 MB; un archivo `.zip`, hasta 5 MB, 5 MB descomprimido y 200 archivos. `sf.readFile`, `sf.files` y los archivos de macros leen hasta 1 MB.
 

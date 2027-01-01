@@ -181,7 +181,9 @@ Màn hình **Hiệu ứng giọng nói** có:
 - **Hiệu ứng riêng cho đầu ra này**: hiển thị cho mọi lựa chọn trừ **Tất cả đầu ra**. Bật: đầu ra hoặc thiết bị dùng giá trị đặt trước, hiệu ứng và dải riêng, ban đầu giống những giá trị đã dùng trước đó. Tắt: đầu ra dùng các giá trị của **Tất cả đầu ra**, và thiết bị Bluetooth dùng các giá trị của **Bluetooth**; giá trị riêng vẫn được giữ. Tắt theo mặc định.
 - **Giá trị đặt trước**: **Phẳng**, **Rõ ràng**, **Tăng âm trầm**, **Giảm âm trầm**, **Tăng âm bổng**, **Giảm âm bổng**, **Ấm**, **Giảm độ chói**, **Giảm âm xuýt**, **Loa nhỏ** hoặc **Âm trầm sâu**, sau đó là các chế độ đặt sẵn bạn đã lưu. Giá trị đặt trước đặt các dải và hiệu ứng. Ban đầu, các dải ở mức phẳng và các hiệu ứng tắt. Thay đổi một dải hoặc một hiệu ứng sẽ đặt **Giá trị đặt trước** thành **Tuỳ chỉnh**.
 - **Lưu thành chế độ đặt sẵn**: lưu các dải và hiệu ứng thành một chế độ đặt sẵn có tên. Chế độ đặt sẵn đã lưu được liệt kê cho **Mặc định của SandFly** và cho mọi hồ sơ giọng nói. Bạn có thể lưu tối đa 50 chế độ đặt sẵn.
-- **Chế độ đặt sẵn đã lưu**: đổi tên hoặc xoá một chế độ đặt sẵn đã lưu. Xoá một chế độ đặt sẵn không thay đổi hiệu ứng giọng nói đang đặt theo chế độ đó.
+- **Chế độ đặt sẵn đã lưu**: liệt kê các chế độ đặt sẵn đã lưu, sau đó là **Nhập từ tệp**. Chọn một chế độ đặt sẵn để dùng **Đổi tên**, **Xoá** hoặc **Xuất ra tệp**, mục này lưu chế độ đặt sẵn thành tệp. **Nhập từ tệp** thêm các dải và hiệu ứng của một tệp được lưu bằng **Xuất ra tệp** thành một chế độ đặt sẵn đã lưu, với tên ban đầu là tên tệp. Xoá một chế độ đặt sẵn không thay đổi hiệu ứng giọng nói đang đặt theo chế độ đó.
+- **Xuất ra tệp**: lưu các dải và hiệu ứng của đầu ra hoặc thiết bị đã chọn thành tệp, để dùng trên điện thoại khác hoặc với giọng nói khác.
+- **Nhập từ tệp**: thay thế các dải và hiệu ứng của đầu ra hoặc thiết bị đã chọn bằng các dải và hiệu ứng của một tệp được lưu bằng **Xuất ra tệp**. **Dùng hiệu ứng giọng nói** và **Hiệu ứng riêng cho đầu ra này** không thay đổi.
 - **Nén âm trầm**, **Nén giọng** và **Nén âm cao**: **Tắt**, **Thấp**, **Trung bình** hoặc **Cao**. Mỗi hiệu ứng nén lời nói trong dải tần của hiệu ứng, dưới 200 Hz, từ 200 Hz đến 4 kHz, hoặc trên 4 kHz, và tăng mức âm lượng của dải đó, để các phần nhỏ tiếng trong dải to hơn. **Âm trầm sâu** dùng **Nén âm trầm** ở mức **Trung bình**.
 - **Bộ cân bằng**: một thanh trượt cho mỗi dải: 64 Hz, 125 Hz, 250 Hz, 500 Hz, 1 kHz, 2 kHz, 3 kHz, 4 kHz, 6 kHz, 8 kHz và 16 kHz, mỗi dải từ -12 dB đến +12 dB.
 
@@ -258,18 +260,22 @@ Từ phiên âm bằng ngôn ngữ được chọn bằng trình chuyển ngôn 
 1. Chuyển đến **Lời nói** > **Từ điển giọng nói**.
 2. Chọn **Thêm nội dung thay thế**.
 3. Trong **Văn bản**, nhập văn bản cần tìm. Trong **Đọc là**, nhập nội dung đọc thay thế. Để trống **Đọc là** để bỏ qua văn bản.
-4. Để chỉ dùng mục trong một ứng dụng, chọn **Tất cả ứng dụng** bên dưới **Ứng dụng**, sau đó chọn ứng dụng.
-5. Trong **Công cụ chuyển văn bản sang lời nói**, chọn **Mọi công cụ**, hoặc công cụ dành cho mục này.
+4. Để chỉ dùng mục trong một ứng dụng, chọn **Ứng dụng: Tất cả ứng dụng**, sau đó chọn ứng dụng.
+5. Trong **Công cụ chuyển văn bản sang lời nói: Mọi công cụ**, chọn **Mọi công cụ**, hoặc công cụ dành cho mục này.
 6. Chọn **Chỉ khớp toàn bộ từ**, bật theo mặc định, để chỉ khớp toàn bộ từ, và **Biểu thức chính quy** để khớp một biểu thức chính quy. Xem [](#speech-regular-expressions).
 7. Chọn **OK**.
 
 Màn hình liệt kê **Tất cả ứng dụng**, sau đó là từng ứng dụng có mục, theo tên, cùng số mục. Chọn một mục trong danh sách để mở các mục từ điển của mục đó. **Thêm nội dung thay thế** trên màn hình đó thêm một mục cho ứng dụng đó, hoặc cho **Tất cả ứng dụng**.
+
+**Tất cả ứng dụng** và mỗi ứng dụng có các thao tác hỗ trợ tiếp cận **Xoá**, thao tác này xoá các mục của chúng sau khi hỏi, và **Xuất ra tệp**, thao tác này chỉ lưu các mục của chúng. **Tất cả ứng dụng** còn có **Nhập từ tệp**. Sau khi **Xoá** một ứng dụng, tiêu điểm chuyển sang ứng dụng tiếp theo, hoặc sang ứng dụng trước nếu đó là ứng dụng cuối cùng.
 
 Chọn một mục để dùng **Chỉnh sửa**, **Chọn ứng dụng** và **Xoá**. **Chọn ứng dụng** giới hạn mục cho một ứng dụng, hoặc **Tất cả ứng dụng**. Mục cho một ứng dụng áp dụng khi một cửa sổ của ứng dụng đó là cửa sổ hiển thị gần đây nhất. Các mục áp dụng theo thứ tự được thêm, bất kể mục dành cho ứng dụng nào.
 
 Mục cho một công cụ chuyển văn bản sang lời nói chỉ áp dụng cho văn bản mà công cụ đó đọc: với vai trò công cụ của SandFly, công cụ mà SandFly chuyển sang khi một công cụ gặp lỗi, hoặc công cụ của một hồ sơ giọng nói đọc văn bản đó, chẳng hạn như hồ sơ được chọn trong **Giọng cho phản hồi lệnh và chỉnh sửa văn bản**, **Giọng đọc biểu tượng cảm xúc** hoặc **Giọng nói theo ngôn ngữ**. Với công cụ đó, mục này thay thế các mục cho **Mọi công cụ** tìm cùng văn bản. Các mục cho một công cụ áp dụng sau các mục cho mọi công cụ.
 
 **Nhập từ tệp** và **Xuất ra tệp** tải và lưu các mục dưới dạng tệp, cùng ứng dụng và công cụ chuyển văn bản sang lời nói của từng mục. Xem [](#api-item-files).
+
+**Bỏ qua dấu phụ và dạng chữ cái tiếng Ả Rập**, tắt theo mặc định, làm các mục không có **Biểu thức chính quy** khớp với văn bản tiếng Ả Rập mà không tính dấu phụ (tashkeel) và tatweel, với أ, إ, آ và ٱ được coi là ا, và ى được coi là ي. Khi đó, một mục bao quát mọi cách viết của từ, chẳng hạn như أحمد, احمد và أَحْمَد. Dấu phụ của chữ cái cuối cùng trong phần khớp được thay thế cùng với phần đó; văn bản xung quanh vẫn giữ dấu phụ. Chế độ cài đặt này nằm trên màn hình **Từ điển giọng nói** khi SandFly hoặc thiết bị dùng tiếng Ả Rập, hoặc khi một mục có văn bản tiếng Ả Rập.
 
 Để đọc văn bản mà không áp dụng các mục, chẳng hạn như để nghe công cụ lời nói phát âm một từ như thế nào, hãy tắt **Lời nói** > **Dùng từ điển giọng nói**. Các mục vẫn được giữ. Lệnh **Bật hoặc tắt từ điển giọng nói**, trong danh mục **Lời nói**, bật hoặc tắt chế độ cài đặt này và thông báo "Đã bật từ điển giọng nói" hoặc "Đã tắt từ điển giọng nói". Từ điển ký hiệu vẫn áp dụng khi từ điển giọng nói tắt.
 
@@ -347,7 +353,7 @@ Nhóm **Dừng lời nói** đặt những gì dừng lời nói:
 - **Ngắt lời nói khi nhập**: thời điểm ký tự được nhập trên bàn phím vật lý dừng lời nói. **Luôn luôn**, giá trị mặc định, **Trong trường chỉnh sửa**, hoặc **Khi đọc phím**, chỉ khi tính năng đọc ký tự bàn phím đọc ký tự hoặc từ mà ký tự đó kết thúc. Không có trên đồng hồ.
 - **Ngắt lời nói khi nhấn Enter**: Enter trên bàn phím vật lý dừng lời nói. Bật theo mặc định. Không có trên đồng hồ.
 - **Dùng tay che cảm biến độ gần để tắt tiếng**: che cảm biến tiệm cận sẽ dừng lời nói. Tắt theo mặc định. Không hiển thị trên TV hoặc trên thiết bị không có cảm biến tiệm cận.
-- **Im lặng khi ghi âm**: khi một ứng dụng ghi âm mà không có tai nghe kết nối, SandFly chỉ đọc trong vòng 2 giây sau thao tác chạm, cử chỉ, phím hoặc dữ liệu nhập chữ nổi, và im lặng với các lời nói khác, chẳng hạn như thông báo, để lời nói không bị ghi lại. Tắt theo mặc định.
+- **Im lặng khi ghi âm**: khi một ứng dụng ghi âm mà không có tai nghe kết nối, SandFly chỉ đọc trong vòng 2 giây sau thao tác chạm, cử chỉ, phím hoặc dữ liệu nhập chữ nổi, và im lặng với các lời nói khác, chẳng hạn như thông báo, cũng như âm thanh của SandFly, để chúng không bị ghi lại. Rung vẫn hoạt động. Tắt theo mặc định.
 
 Trên bàn phím vật lý, mọi phím trừ phím bổ trợ, phím khoá và phím âm lượng đều dừng lời nói, và mọi phím tắt có Ctrl, Alt hoặc Meta cũng vậy. Ký tự được nhập và Enter tuân theo các chế độ cài đặt ở trên. Phím cách bên ngoài trường chỉnh sửa luôn dừng lời nói.
 
@@ -355,7 +361,7 @@ Khi ứng dụng khác đang ghi âm từ micrô và trong cuộc gọi, SandFly
 
 Khi không có tai nghe, SandFly dừng đọc khi một ứng dụng đã ghi âm dữ liệu nhập bằng giọng nói, chẳng hạn như tính năng nhập bằng giọng nói hoặc trợ lý giọng nói, trong nửa giây.
 
-Khi không có tai nghe, nếu một ứng dụng bắt đầu ghi âm trong khi bạn giữ một nút bằng cử chỉ nhấn đúp và giữ, chẳng hạn như nút tin nhắn thoại trong WhatsApp, SandFly dừng đọc và không đọc gì thêm cho đến khi bạn chạm vào màn hình, thực hiện cử chỉ hoặc nhấn phím lần nữa, bất kể chế độ cài đặt **Im lặng khi ghi âm**. Nhấc ngón tay khỏi nút, thao tác khoá bản ghi âm trong WhatsApp, không được tính.
+Khi không có tai nghe, nếu một ứng dụng bắt đầu ghi âm trong khi bạn giữ một nút bằng cử chỉ nhấn đúp và giữ, chẳng hạn như nút tin nhắn thoại trong WhatsApp, SandFly dừng đọc, không đọc gì thêm và không phát âm thanh cho những gì bị bỏ qua cho đến khi bạn chạm vào màn hình, thực hiện cử chỉ hoặc nhấn phím lần nữa, bất kể chế độ cài đặt **Im lặng khi ghi âm**. Nhấc ngón tay khỏi nút, thao tác khoá bản ghi âm trong WhatsApp, không được tính.
 
 Màn hình không tự tắt khi SandFly đang đọc, và thời gian chờ màn hình bắt đầu lại khi lời nói kết thúc. Trên màn hình khoá, chỉ lời nói của mục đang có tiêu điểm và nội dung mô tả hình ảnh giữ màn hình bật, còn việc đọc thông báo thì không bao giờ giữ màn hình bật. Tắt màn hình, bằng phím nguồn hoặc khi hết thời gian chờ, sẽ dừng lời nói.
 

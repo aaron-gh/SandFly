@@ -166,7 +166,7 @@ Los permisos son:
 - **Leer la pantalla**
 - **Hacer clic, desplazarse, escribir y mover el foco**
 - **Recibir y cambiar la voz de SandFly**
-- **Leer campos de contraseña**
+- **Leer campos de contraseña**: esto también abarca las contraseñas copiadas que una app marca como sensibles. Sin él, las macros de un script se detienen en un paso que usa `{clipboard}` o que comprueba el portapapeles cuando SandFly encuentra ahí una contraseña así. Para un script creado en el generador de scripts, agrega el permiso en **Código** > **Permisos adicionales**.
 - **Agregar gestos, teclas, elementos de menú y controles de lectura, y ejecutar los comandos de SandFly**
 - **Usar Internet**
 - **Leer y cambiar el portapapeles**

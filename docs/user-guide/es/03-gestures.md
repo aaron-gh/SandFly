@@ -228,6 +228,7 @@ En los teléfonos cuyo sensor de huellas dactilares informa deslizamientos, la c
 - Las opciones de tiempo: consulta [](#gestures-timing).
 - **Reconocer deslizamientos antes de levantar el dedo**: consulta [](#gestures-swipes-before-lift).
 - **Usar los gestos de navegación de Android**: consulta [](#gestures-android-navigation).
+- **Reflejar gestos en idiomas de derecha a izquierda**: consulta [](#gestures-mirror-rtl).
 - **Gestos en apps**, **Gestos en elementos**, **Perfiles de gestos**, **Orden de los gestos**, **Tareas rápidas** y **Accesos directos de apps**: consulta [](#gestures-in-apps), [](#gestures-on-items), [](#gestures-profiles), [](#gestures-order), [](#gestures-quick-tasks) y [](#gestures-app-shortcuts).
 - Las categorías de gestos: **1 dedo**, **1 dedo hacia adelante y hacia atrás**, **1 dedo en ángulo**, **Bordes**, **Esquinas**, **2 dedos**, **2 dedos en ángulo**, **3 dedos**, **4 dedos**, **Tocar y luego deslizar** (con **2 dedos**, **3 dedos**, **4 dedos** y **Presionar con 2 dedos, deslizar con 1** dentro), **Mantener presionado y hacer un gesto** y una categoría **Mantener en … y hacer un gesto** por cada mitad y cuarto de la pantalla (cada una con **1 dedo**, **2 dedos**, **3 dedos**, **Bordes** y **Esquinas** dentro), **Gestos del sensor de huellas dactilares**, **Presionar la parte posterior**, **Agitar**, **Deslizamientos de tres partes**, **Deslizamientos de dos trazos**, **Dos trazos que terminan con ida y vuelta o ángulo** y una categoría **Dos trazos:** por cada deslizamiento de ida y vuelta y en ángulo.
 
@@ -274,13 +275,15 @@ La primera vez que se inicia SandFly, se abre el cuadro de diálogo **Elegir ges
 | Deslizar con dos dedos hacia abajo | Deletrear la última frase dicha |
 | Presionar con dos dedos | Ocultar o mostrar la pantalla |
 
-Cada uno de estos gestos da otros 3 segundos. Cualquier otro gesto termina las Tareas rápidas y ejecuta su propio comando. Cuando se acaba el tiempo, el teléfono vibra. En el diseño de BlackBerry, Tareas rápidas es deslizar hacia abajo y luego hacia la derecha. En otros diseños, asígnalo en la pantalla **Gestos**; está en **SandFly** en la pantalla **Comandos**.
+Cada uno de estos gestos da otros 3 segundos. Cualquier otro gesto termina las Tareas rápidas y ejecuta su propio comando. Cuando se acaba el tiempo, SandFly reproduce el sonido **Tareas rápidas finalizadas** y el teléfono vibra. En el diseño de BlackBerry, Tareas rápidas es deslizar hacia abajo y luego hacia la derecha. En otros diseños, asígnalo en la pantalla **Gestos**; está en **SandFly** en la pantalla **Comandos**.
 
 **Gestos** > **Tareas rápidas** muestra los gestos en las categorías de la pantalla **Gestos**, salvo los toques en la parte posterior, agitar y los gestos del sensor de huellas dactilares. Los deslizamientos con dos dedos y los gestos de **2 dedos en ángulo** aparecen también con **Administrar en SandFly los deslizamientos con 2 dedos** desactivado. Activa un gesto para elegir su comando en Tareas rápidas, o usa **Realizar gesto** al principio de la pantalla; consulta [](#gestures-perform). **No está en Tareas rápidas**, al principio de la lista, saca el gesto de Tareas rápidas. **Sin asignar** hace que no haga nada mientras las Tareas rápidas están activadas. **Restablecer Tareas rápidas** vuelve a poner los gestos predeterminados. Para elegir los gestos de Tareas rápidas de un comando, usa el grupo **Tareas rápidas** del comando en la pantalla **Comandos**; consulta [](#commands-assign). Mientras están activadas las Tareas rápidas con un deslizamiento con dos dedos o un gesto en ángulo con dos dedos, SandFly toma los deslizamientos con dos dedos, también con **Administrar en SandFly los deslizamientos con 2 dedos** desactivado; un deslizamiento con dos dedos que no es una de las Tareas rápidas las termina, como los demás gestos. Consulta [](#gestures-two-finger-swipes).
 
 #### Administrar en SandFly los deslizamientos con 2 dedos {#gestures-two-finger-swipes}
 
 Con **Administrar en SandFly los deslizamientos con 2 dedos** desactivado, los deslizamientos con dos dedos van a la app, que se desplaza con ellos, y los cuatro deslizamientos con dos dedos de la pantalla **Gestos** muestran "no se puede personalizar", salvo mientras están activadas las Tareas rápidas con un deslizamiento con dos dedos; consulta [](#gestures-quick-tasks). Si está activado, los deslizamientos con dos dedos ejecutan los comandos que tienen asignados, y los gestos de **2 dedos en ángulo** están disponibles. En las páginas de la pantalla principal, **Desplazar hacia la izquierda** y **Desplazar hacia la derecha** envían un deslizamiento rápido con un dedo a la app de inicio, que cambia de página más rápido. Esta opción requiere Android 11 o versiones posteriores.
+
+Cada perfil de gestos, cada app de **Gestos en apps** y cada regla de **Gestos en elementos** también tiene **Administrar en SandFly los deslizamientos con 2 dedos**, que empieza con el valor de la pantalla **Gestos**. SandFly decide al empezar cada toque: decide el primero, en el orden de **Orden de los gestos**, entre el perfil de gestos en uso, una regla cuya condición cumple el elemento enfocado y la app que se muestra, que tenga el interruptor con el valor contrario al de la pantalla **Gestos**; consulta [](#gestures-order). La pantalla de un perfil, una app o una regla muestra los deslizamientos con dos dedos y los gestos de **2 dedos en ángulo** mientras su interruptor está activado. Estos interruptores requieren el reconocimiento de gestos por SandFly; consulta [](#gestures-recognition). Con el reconocimiento de gestos de Android, el interruptor de la pantalla **Gestos** se aplica en todas partes.
 
 En la pantalla de bloqueo y en la pantalla principal, los comandos de desplazamiento envían deslizamientos, sin importar el gesto que los ejecute. El gesto de **Desplazar hacia arriba** envía un deslizamiento hacia arriba, que desbloquea el teléfono o muestra el PIN, el patrón o la contraseña, o abre la lista de apps. En la pantalla principal, el gesto de **Desplazar hacia abajo** envía un deslizamiento hacia abajo, que abre el panel de notificaciones donde la app de inicio lo permite, y **Desplazar hacia la izquierda** y **Desplazar hacia la derecha** envían un deslizamiento por la pantalla cuando ya no quedan páginas hacia donde desplazar, como la página a la izquierda de la primera página en One UI Home. **Desplazarse hacia adelante** y **Desplazarse hacia atrás** en un deslizamiento recto hacen lo mismo que el comando de desplazamiento de la dirección de ese deslizamiento, como **Desplazar hacia arriba** para deslizar con tres dedos hacia arriba en el diseño de gestos de VoiceOver. Las listas de la app de inicio, como su lista de apps, su lista de widgets y su configuración, se desplazan como en otras apps, igual que una lista en la pantalla de bloqueo, como las notificaciones, hasta que llega a su final.
 
@@ -312,6 +315,10 @@ Con **Usar los gestos de navegación de Android** activado, los toques que empie
 
 La opción desactiva y oculta las categorías **Bordes** y **Esquinas**, y los grupos de bordes y esquinas del entrenador de gestos. Se aplica sin importar el modo de navegación que use Android; con la navegación de tres botones, los toques en la barra de navegación van a Android sin exploración táctil. Está desactivada de forma predeterminada. Requiere Android 11 o versiones posteriores. No está en los relojes ni en los televisores.
 
+#### Reflejar gestos en idiomas de derecha a izquierda {#gestures-mirror-rtl}
+
+Con un idioma que se escribe de derecha a izquierda, como el hebreo o el árabe, SandFly refleja los gestos como se refleja la pantalla: deslizar hacia la izquierda ejecuta el comando de **Deslizar hacia la derecha** de la pantalla **Gestos**, deslizar hacia la derecha ejecuta el de **Deslizar hacia la izquierda**, y lo mismo se aplica a deslizar hacia la izquierda y luego hacia la derecha, deslizar hacia la derecha y luego hacia la izquierda, y el deslizar y mantener de cada uno. Deslizar hacia la izquierda entonces aumenta un valor y desplaza hacia adelante; consulta [](#reading-controls). Desactiva **Gestos** > **Reflejar gestos en idiomas de derecha a izquierda** para que cada gesto ejecute su propio comando, como con los idiomas de izquierda a derecha. Está activada de forma predeterminada y no cambia nada con los idiomas de izquierda a derecha. No está en los televisores.
+
 ### Cambiar lo que hace un gesto {#gestures-change}
 
 1. Ve a **Gestos**.
@@ -319,7 +326,7 @@ La opción desactiva y oculta las categorías **Bordes** y **Esquinas**, y los g
 3. Activa el gesto. Se abre una lista de comandos.
 4. Elige un comando. **Sin asignar** hace que el gesto no haga nada.
 
-El campo **Buscar** de arriba busca comandos por nombre o por categoría; elegir uno lo asigna. La lista empieza con **Probar el gesto** y **Sin asignar**, seguidos de las categorías de comandos. **Probar el gesto** abre el entrenador de gestos en el ejercicio del gesto; Atrás vuelve a la lista. Solo aparece en los gestos que tienen un ejercicio en el entrenador con la configuración en uso; consulta [](#gestures-trainer). Cada categoría aparece contraída al abrir la lista, salvo la que tiene el comando que ejecuta ahora el gesto, que aparece expandida con el foco en ese comando. Para buscar un gesto por el comando que ejecuta, usa **Buscar** arriba de la pantalla **Gestos**.
+El campo **Buscar** de arriba busca comandos por nombre o por categoría; elegir uno lo asigna. La lista empieza con **Probar el gesto** y **Sin asignar**, seguidos de las categorías de comandos. **Probar el gesto** abre el entrenador de gestos en el ejercicio del gesto; Atrás vuelve a la lista. Solo aparece en los gestos que tienen un ejercicio en el entrenador con la configuración en uso; consulta [](#gestures-trainer). Las listas de comandos de los perfiles de gestos, de las apps de **Gestos en apps**, de **Tareas rápidas** y de las reglas de **Gestos en elementos** también empiezan con **Probar el gesto**. Cada categoría aparece contraída al abrir la lista, salvo la que tiene el comando que ejecuta ahora el gesto, que aparece expandida con el foco en ese comando. Para buscar un gesto por el comando que ejecuta, usa **Buscar** arriba de la pantalla **Gestos**.
 
 También puedes darle un gesto a un comando desde la pantalla **Comandos**; consulta [](#commands).
 
@@ -343,9 +350,11 @@ Para agregar gestos para una app:
 2. Elige **Agregar app** y elige la app.
 3. Cambia los gestos que quieras, como en la pantalla **Gestos**. Los gestos están en las categorías de la pantalla **Gestos**, contraídas cada vez que se abre la pantalla. **Realizar gesto**, al principio de la pantalla de la app, abre la lista de comandos del gesto que hagas; consulta [](#gestures-perform).
 
-Cada gesto en la pantalla de la app está en **Predeterminado** al principio, y ejecuta su comando de la pantalla **Gestos**. Un gesto con un comando ejecuta ese comando en la app; **Sin asignar** hace que no haga nada en la app. La lista de comandos tiene **Predeterminado** primero, que saca el gesto de la app. La pantalla de la app también tiene **Ejecutar deslizar y mantener después de levantar** y **Explorar después de gestos que se ejecutan antes de levantar** para sus gestos; consulta [](#gestures-swipe-and-hold). En **Combinaciones de teclas**, **Agregar combinación de teclas** graba teclas para la app de la misma manera; consulta [](#keyboards). **Quitar app** quita todos los gestos y combinaciones de teclas de la app, después de que lo confirmes cuando hay más de uno.
+Cada gesto en la pantalla de la app está en **Predeterminado** al principio, y ejecuta su comando de la pantalla **Gestos**. Un gesto con un comando ejecuta ese comando en la app; **Sin asignar** hace que no haga nada en la app. La lista de comandos tiene **Predeterminado** primero, que saca el gesto de la app. La pantalla de la app también tiene **Ejecutar deslizar y mantener después de levantar** y **Explorar después de gestos que se ejecutan antes de levantar** para sus gestos, consulta [](#gestures-swipe-and-hold), y **Administrar en SandFly los deslizamientos con 2 dedos** para la app, consulta [](#gestures-two-finger-swipes). En **Combinaciones de teclas**, **Agregar combinación de teclas** graba teclas para la app de la misma manera; consulta [](#keyboards). **Quitar app** quita todos los gestos y combinaciones de teclas de la app, después de que lo confirmes cuando hay más de uno.
 
 El comando **Gestos de esta app** abre la pantalla de la app que está en primer plano, para que puedas agregar un gesto mientras usas la app.
+
+La categoría **Macros** de la pantalla de una app muestra las macros que se ejecutan solo en esa app; consulta [](#macros). **Agregar macro** pide un nombre, crea una macro que se ejecuta solo en la app, agrega la app a **Gestos en apps** y abre la pantalla de la macro. Cada macro abre su pantalla y muestra los gestos y las combinaciones de teclas que la ejecutan mientras la app está en primer plano: los de la pantalla de la app, y los definidos en otros lugares que la app no cambia. Define los gestos de una macro en **Gestos y combinación de teclas** en la pantalla de la macro; consulta [](#commands-assign). **Quitar app** no borra las macros de la app.
 
 **Exportar a archivo** e **Importar desde archivo** guardan los gestos de las apps en un archivo y los vuelven a leer; consulta [](#api-item-files). **Directorio de SandFly** muestra los gestos y las combinaciones de teclas de apps que subieron los usuarios de SandFly; en la pantalla de una app, los de esa app. **Subir al directorio de SandFly**, en la pantalla de una app, sube sus gestos y combinaciones de teclas, con las macros que ejecutan. Consulta [](#profiles-item-directory). De forma predeterminada, los perfiles de gestos, los scripts y los gestos en elementos van antes que los gestos en apps; consulta [](#gestures-order).
 
@@ -359,7 +368,7 @@ Para agregar una regla para un elemento:
 2. Ejecuta el comando **Gestos para este elemento**, o abre el menú de SandFly y elige **Gestos para este elemento**. Está desactivado en el menú de SandFly de forma predeterminada; consulta [](#commands-edit-menu).
 3. Se abre la pantalla de la regla, con el nombre de la descripción, el texto o el ID de recurso del elemento. Si una regla tiene la misma condición, se abre su pantalla en lugar de una nueva.
 4. En **Gestos**, elige **Agregar gesto** y luego una categoría de la pantalla **Gestos** y un gesto de ella, o elige **Realizar gesto** y haz el gesto. Consulta [](#gestures-perform).
-5. Elige una categoría de comandos y luego un comando. **Sin asignar** hace que el gesto no haga nada sobre el elemento.
+5. Elige una categoría de comandos y luego un comando. **Sin asignar** hace que el gesto no haga nada sobre el elemento. **Probar el gesto**, al principio, abre el entrenador de gestos en el ejercicio del gesto; Atrás vuelve a la lista.
 
 La condición de la nueva regla tiene estas pruebas:
 
@@ -374,6 +383,7 @@ La pantalla de una regla tiene:
 - **Se aplica cuando**: la condición. Sus pruebas pueden ser **Elemento enfocado**, **El foco está dentro de un elemento**, **Aplicación en primer plano**, **Teclado visible** y **Pantalla bloqueada**, y se agregan y cambian como en las macros. Consulta [](#macros-conditions). Una regla sin pruebas no se aplica en ningún lugar.
 - **Cambiar nombre**, **Mover hacia arriba**, **Mover hacia abajo** y **Eliminar regla**.
 - **Ejecutar deslizar y mantener después de levantar** y **Explorar después de gestos que se ejecutan antes de levantar** para los gestos de la regla. Consulta [](#gestures-swipe-and-hold).
+- **Administrar en SandFly los deslizamientos con 2 dedos** mientras se cumple la condición. Consulta [](#gestures-two-finger-swipes).
 - **Gestos**: **Agregar gesto**, y cada gesto de la regla con su comando. Activa un gesto para **Elegir comando** y **Quitar**.
 
 Puede haber hasta 100 reglas. Cuando más de una regla del elemento enfocado tiene un gesto, decide la regla que está más arriba en la lista. Para encontrar los ID de recurso de un elemento y de los elementos que lo rodean, usa **Inspeccionar elemento enfocado**; consulta [](#macros-inspect). Para limitar una regla de un botón de la barra de navegación a la barra de navegación, agrega **El foco está dentro de un elemento** con el ID de recurso de la barra, en **Buscar en** > **ID de recurso**.
@@ -382,18 +392,20 @@ Puede haber hasta 100 reglas. Cuando más de una regla del elemento enfocado tie
 
 Un perfil de gestos es un conjunto de gestos que ejecutan otros comandos mientras el perfil está en uso. **Predeterminado** es ningún perfil.
 
-SandFly trae dos perfiles de gestos, **Navegación por texto** y **Navegación de objetos**, salvo en relojes y televisores. Puedes cambiarlos o eliminarlos; SandFly no vuelve a agregar los eliminados. Los dos tienen **Reconocer deslizamientos antes de levantar el dedo** desactivado.
+SandFly trae tres perfiles de gestos, **Navegación por texto**, **Navegación de objetos** y **Controles de lectura**, salvo en relojes y televisores. Puedes cambiarlos o eliminarlos; SandFly no vuelve a agregar los eliminados. Los tres tienen **Reconocer deslizamientos antes de levantar el dedo** desactivado.
 
-| Gesto | Navegación por texto | Navegación de objetos |
-| --- | --- | --- |
-| Deslizar hacia la derecha o hacia la izquierda | Carácter siguiente o anterior | Mover al primer objeto contenido o al objeto contenedor |
-| Deslizar hacia abajo o hacia arriba | Línea siguiente o anterior | Mover al objeto siguiente o anterior |
-| Deslizar hacia la derecha y luego hacia la izquierda, o hacia la izquierda y luego hacia la derecha | Palabra siguiente o anterior | Predeterminado |
-| Deslizar hacia la derecha y luego hacia abajo, o hacia la izquierda y luego hacia arriba | Párrafo siguiente o anterior | Predeterminado |
-| Deslizar hacia arriba y luego hacia abajo, o hacia abajo y luego hacia arriba | Principio o final del texto | Predeterminado |
-| Deslizar hacia arriba y luego hacia la derecha | Iniciar o finalizar el modo de selección | Predeterminado |
-| Deslizar hacia la derecha y luego hacia arriba | Copiar | Predeterminado |
-| Deslizar hacia la izquierda y luego hacia abajo | Usar el perfil de gestos Predeterminado | Usar el perfil de gestos Predeterminado |
+| Gesto | Navegación por texto | Navegación de objetos | Controles de lectura |
+| --- | --- | --- | --- |
+| Deslizar hacia la derecha o hacia la izquierda | Carácter siguiente o anterior | Mover al primer objeto contenido o al objeto contenedor | Mover el control de lectura hacia abajo o hacia adelante, o hacia arriba o hacia atrás |
+| Deslizar hacia abajo o hacia arriba | Línea siguiente o anterior | Mover al objeto siguiente o anterior | Control de lectura siguiente o anterior |
+| Deslizar hacia la derecha y luego hacia la izquierda, o hacia la izquierda y luego hacia la derecha | Palabra siguiente o anterior | Predeterminado | Predeterminado |
+| Deslizar hacia la derecha y luego hacia abajo, o hacia la izquierda y luego hacia arriba | Párrafo siguiente o anterior | Predeterminado | Predeterminado |
+| Deslizar hacia arriba y luego hacia abajo, o hacia abajo y luego hacia arriba | Principio o final del texto | Predeterminado | Predeterminado |
+| Deslizar hacia arriba y luego hacia la derecha | Iniciar o finalizar el modo de selección | Predeterminado | Predeterminado |
+| Deslizar hacia la derecha y luego hacia arriba | Copiar | Predeterminado | Predeterminado |
+| Deslizar hacia la izquierda y luego hacia abajo | Usar el perfil de gestos Predeterminado | Usar el perfil de gestos Predeterminado | Usar el perfil de gestos Predeterminado |
+
+Con **Controles de lectura**, desliza hacia abajo o hacia arriba para seleccionar un control de lectura, como **Caracteres** o **Velocidad de habla**, y luego desliza hacia la derecha o hacia la izquierda para moverte con él o cambiarlo. Deslizar hacia la derecha aumenta un valor y deslizar hacia la izquierda lo disminuye; consulta [](#reading-controls). Para moverte por elemento en este perfil, agrega **Navegación predeterminada** a los controles de lectura; consulta [](#reading-kinds).
 
 En un perfil de gestos, los comandos que mueven por carácter, palabra, línea, oración o párrafo se quedan en el elemento enfocado: después del principio o el final de su texto, cada deslizamiento reproduce el sonido **Acción completada o final alcanzado**. Para ir a otro elemento, usa otro perfil de gestos o toca la pantalla. El texto que SandFly no puede recorrer pasa al elemento siguiente o anterior, como con los controles de lectura.
 
@@ -405,7 +417,7 @@ Para agregar un perfil de gestos:
 
 Cada gesto de un perfil está en **Predeterminado** al principio, y ejecuta lo que ejecuta sin el perfil: su comando en la pantalla **Gestos**, en **Gestos en apps**, en **Gestos en elementos** o en un script. Un gesto con un comando ejecuta ese comando, de forma predeterminada antes que los scripts, los gestos en elementos y los gestos en apps; consulta [](#gestures-order). La lista de comandos tiene **Predeterminado** primero.
 
-La pantalla **Perfiles de gestos** también tiene **Importar desde archivo**, **Exportar a archivo**, que guarda todos los perfiles, y **Directorio de SandFly**, con los perfiles de gestos que subieron los usuarios de SandFly. Consulta [](#profiles-item-files). La pantalla de un perfil también tiene **Cambiar nombre**, **Mover hacia arriba**, **Mover hacia abajo**, **Exportar a archivo**, **Subir al directorio de SandFly** y **Borrar perfil de gestos**, y sus propios interruptores **Reconocer deslizamientos antes de levantar el dedo**, **Ejecutar deslizar y mantener después de levantar** y **Explorar después de gestos que se ejecutan antes de levantar**, que siguen a la pantalla **Gestos** hasta que los cambies.
+La pantalla **Perfiles de gestos** también tiene **Importar desde archivo**, **Exportar a archivo**, que guarda todos los perfiles, y **Directorio de SandFly**, con los perfiles de gestos que subieron los usuarios de SandFly. Consulta [](#profiles-item-files). La pantalla de un perfil también tiene **Cambiar nombre**, **Mover hacia arriba**, **Mover hacia abajo**, **Exportar a archivo**, **Subir al directorio de SandFly** y **Borrar perfil de gestos**, y sus propios interruptores **Reconocer deslizamientos antes de levantar el dedo**, **Ejecutar deslizar y mantener después de levantar**, **Explorar después de gestos que se ejecutan antes de levantar** y **Administrar en SandFly los deslizamientos con 2 dedos**, que siguen a la pantalla **Gestos** hasta que los cambies.
 
 Para cambiar el perfil en uso:
 

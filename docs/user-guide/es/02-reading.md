@@ -77,8 +77,9 @@ Un control de lectura define qué hace deslizar hacia arriba o hacia abajo. La m
 - Para seleccionar el control de lectura anterior, desliza hacia arriba y luego hacia abajo, desliza con tres dedos hacia la izquierda o hacia arriba, o gira dos dedos en sentido antihorario.
 - Para seleccionar el primer control de lectura de la lista en uso, asigna un gesto o una combinación de teclas a **Primer control de lectura**. No tiene ninguno de forma predeterminada.
 - Para moverte con el control de lectura seleccionado, desliza hacia abajo para avanzar y hacia arriba para retroceder. Son los comandos **Mover el control de lectura hacia abajo o hacia adelante** y **Mover el control de lectura hacia arriba o hacia atrás**.
-- En los controles de lectura que cambian un valor, como **Ajustar control deslizante**, **Ajustar valor** y **Velocidad de habla**, la dirección del deslizamiento define el cambio, sin importar cuál de los dos comandos ejecute el deslizamiento: deslizar hacia arriba o hacia la derecha aumenta el valor, y deslizar hacia abajo o hacia la izquierda lo disminuye. Esto se aplica a los deslizamientos rectos con uno a cuatro dedos. Con un idioma que se escribe de derecha a izquierda, deslizar hacia la izquierda aumenta el valor y deslizar hacia la derecha lo disminuye. Con otros gestos, combinaciones de teclas y comandos de pantalla braille, **Mover el control de lectura hacia arriba o hacia atrás** aumenta el valor y **Mover el control de lectura hacia abajo o hacia adelante** lo disminuye.
-- El control de lectura **Desplazamiento** también sigue la dirección de un deslizamiento recto: deslizar hacia arriba o hacia la derecha desplaza hacia adelante, y deslizar hacia abajo o hacia la izquierda desplaza hacia atrás. Con un idioma que se escribe de derecha a izquierda, deslizar hacia la izquierda desplaza hacia adelante y deslizar hacia la derecha desplaza hacia atrás. Con otros gestos, combinaciones de teclas y comandos de pantalla braille, **Mover el control de lectura hacia arriba o hacia atrás** desplaza hacia adelante y **Mover el control de lectura hacia abajo o hacia adelante** desplaza hacia atrás.
+- Con el perfil de gestos **Controles de lectura**, deslizar hacia abajo y hacia arriba selecciona el control de lectura siguiente y el anterior, y deslizar hacia la derecha y hacia la izquierda se mueve con él. Consulta [](#gestures-profiles).
+- En los controles de lectura que cambian un valor, como **Ajustar control deslizante**, **Ajustar valor** y **Velocidad de habla**, la dirección del deslizamiento define el cambio, sin importar cuál de los dos comandos ejecute el deslizamiento: deslizar hacia arriba o hacia la derecha aumenta el valor, y deslizar hacia abajo o hacia la izquierda lo disminuye. Esto se aplica a los deslizamientos rectos con uno a cuatro dedos. Con un idioma que se escribe de derecha a izquierda, deslizar hacia la izquierda aumenta el valor y deslizar hacia la derecha lo disminuye, salvo que **Gestos** > **Reflejar gestos en idiomas de derecha a izquierda** esté desactivado. Con otros gestos, combinaciones de teclas y comandos de pantalla braille, **Mover el control de lectura hacia arriba o hacia atrás** aumenta el valor y **Mover el control de lectura hacia abajo o hacia adelante** lo disminuye.
+- El control de lectura **Desplazamiento** también sigue la dirección de un deslizamiento recto: deslizar hacia arriba o hacia la derecha desplaza hacia adelante, y deslizar hacia abajo o hacia la izquierda desplaza hacia atrás. Con un idioma que se escribe de derecha a izquierda, deslizar hacia la izquierda desplaza hacia adelante y deslizar hacia la derecha desplaza hacia atrás, salvo que **Reflejar gestos en idiomas de derecha a izquierda** esté desactivado. Con otros gestos, combinaciones de teclas y comandos de pantalla braille, **Mover el control de lectura hacia arriba o hacia atrás** desplaza hacia adelante y **Mover el control de lectura hacia abajo o hacia adelante** desplaza hacia atrás.
 
 SandFly lee el nombre de cada control de lectura al seleccionarlo. Deslizar hacia la derecha y hacia la izquierda se mueve por elemento, sea cual sea el control de lectura seleccionado, salvo con **Filas y columnas** en una tabla.
 
@@ -374,7 +375,7 @@ Solo se usan estas teclas sin Ctrl, Alt ni la tecla de SandFly; las combinacione
 - Línea siguiente y línea anterior: entra en la parte actual o vuelve a salir.
 - Principio y final: la primera o la última parte del mismo nivel.
 - Activar (punto 8 de forma predeterminada): lo mismo que presionar dos veces.
-- Presión prolongada (Espacio con el punto 8 de forma predeterminada): dónde está la parte.
+- Presión prolongada (Espacio con los puntos 3 5 6 de forma predeterminada): dónde está la parte.
 - Una tecla de enrutamiento: va a la parte de la ecuación que está debajo de ella.
 - Atrás: cierra el explorador.
 
@@ -420,6 +421,22 @@ La ventana enumera el texto de la pantalla. Cuando la pantalla tiene una lista o
 **Direcciones y números** enumera todas las direcciones web, direcciones de correo electrónico, números de teléfono y códigos de la pantalla tal como están escritos, para que puedas copiar un número de teléfono en lugar de llamarlo. Aparece solo cuando la pantalla tiene alguno, y enumera todos los tipos, sin importar cómo esté configurado **Direcciones y números incluidos**. Buscarlos puede hacer que la ventana tarde hasta un segundo más en abrirse.
 
 La ventana tiene como máximo 1,000 partes; cuando el texto es más largo, lee "Lista recortada a" y la cantidad de partes. Para conocer otras formas de copiar texto, consulta [](#typing).
+
+### Leer widgets de apps {#reading-app-widgets}
+
+**Widgets de apps**, en la configuración de SandFly, agrega widgets de otras apps, como un pronóstico del clima, las próximas salidas desde una parada o el progreso de una descarga, para que SandFly lea su texto sin ir a la pantalla principal. Los widgets no se muestran en la pantalla.
+
+- **Agregar widget** enumera las apps que tienen widgets y luego los widgets de la app que elijas. La primera vez, Android pregunta si se permite que SandFly cree widgets y acceda a sus datos. Un widget con configuración, como la ciudad de un widget del clima, la abre antes de agregarse.
+- Cada widget lleva el nombre de su app y del widget, como "Clima: Pronóstico". Tiene las acciones **Mostrar texto**, que muestra su texto en un diálogo, **Configuración del widget**, para los widgets cuya configuración se puede cambiar después de agregarlos, **Cambiar nombre** y **Quitar**. Elegir un widget enumera las mismas acciones.
+- "Widget no disponible" debajo de un widget significa que su app no lo muestra ahora. Un widget cuya app se desinstala sale de la lista.
+
+Cada widget tiene un comando **Leer widget**, como **Leer widget: Clima: Pronóstico**, en la categoría **Widgets de apps**, sin gesto ni combinación de teclas hasta que le asignes uno. Lee el texto que muestra el widget, en el orden de las vistas del widget, como "Parada A, 12:05, Línea 4", y la descripción de los íconos sin texto. Una lista de un widget se lee hasta sus primeros 30 elementos. Un widget con una lista que carga su app puede tardar hasta 2.5 segundos. Cuando el widget no muestra texto, SandFly dice "No hay texto en el widget"; cuando no se puede leer, "Widget no disponible".
+
+Para agregar widgets a **Leer estado**, activa **Widgets de apps** en **Verbosidad** > **Lectura del estado**. Consulta [](#verbosity-status-readout).
+
+Los scripts leen los widgets con `sf.widgets`. Consulta [](#api-scripting).
+
+Un widget muestra lo último que le envió su app; una app que actualiza su widget solo de vez en cuando también muestra ahí información más antigua. **Widgets de apps** no aparece en relojes ni televisores.
 
 ### Configuración de navegación {#reading-navigation-settings}
 

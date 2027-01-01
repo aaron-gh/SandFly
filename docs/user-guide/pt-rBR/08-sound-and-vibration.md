@@ -11,6 +11,7 @@ O grupo **Sons** de **Som e vibração** tem estes ajustes:
 - **Feedback de som**: toca os sons do SandFly. Ativado por padrão. Com ele desativado, as vibrações continuam tocando.
 - **Vol. da resposta falada**: o volume dos sons, de 5 a 100 por cento, em passos de 5. O padrão é 50 por cento. Ative o controle deslizante para digitar uma porcentagem exata.
 - **Temas sonoros**: abre os temas sonoros instalados, os sons de controle e o áudio 3D. Veja [](#sound-themes).
+- **Sons de caixa de diálogo e popup substituem Mudança de janela**: quando o tema sonoro toca **Caixa de diálogo aberta**, **Popup aberto** ou **Popup fechado** para uma nova janela, o som **Mudança de janela** não toca para ela. A vibração **Mudança de janela** continua. Desativado por padrão. Veja [](#sound-themes-event-sounds).
 
 O comando **Ativar ou desativar o feedback falado (ícones auditivos)**, no grupo de comandos **Fala**, ativa ou desativa o **Feedback de som**. Ele tem um atalho de teclado padrão. Veja [](#appendix-keyboard-shortcuts).
 
@@ -48,7 +49,9 @@ Os sons, com os nomes mostrados em **Sons e vibrações individuais** e na lista
 | **Tocar em uma área vazia** | Seu dedo toca uma parte da tela sem item. |
 | **Clique** | Um item é ativado. As teclas dos teclados na tela não tocam som nem vibração de clique. |
 | **Toque e pressione** | Um item é tocado e mantido pressionado. |
+| **A ação de arrastar foi iniciada**, **O item arrastado foi solto** e **A ação de arrastar foi cancelada** | Um app inicia, solta ou cancela uma ação de arrastar, com **Verbosidade** > **Anunciar arrastar e soltar** definido como **Tocar som** ou **Tocar som e falar**. Só os apps que usam o recurso de arrastar e soltar do Android informam isso, no Android 12L e posterior. Sem vibração embutida. |
 | **Rolar** | Uma lista rola. |
+| **Progresso alterado** | Uma barra de progresso que o SandFly acompanha, como a que está em foco, avança. O tom sobe com o progresso. Toca no máximo a cada 250 ms. Sem vibração embutida. |
 | **Entrar em uma lista** e **Sair de uma lista** | O foco entra em uma lista ou sai dela. |
 | **Ação concluída ou fim alcançado** | Uma ação termina ou o foco chega ao fim de uma lista. |
 | **Mudança de janela** | Uma nova janela ou tela abre. |
@@ -61,16 +64,22 @@ Os sons, com os nomes mostrados em **Sons e vibrações individuais** e na lista
 | **Erro de ortografia** | Uma palavra escrita errado. |
 | **Link** | Um link em um texto. |
 | **Texto formatado** | Texto formatado, como em negrito. |
+| **Campo de senha** | O foco vai para um campo de senha. Toca junto com o som de foco. Sem vibração embutida. |
+| **Campo obrigatório** | O foco vai para um campo que o app marca como obrigatório, no Android 16 e posterior. Toca junto com o som de foco. Sem vibração embutida. |
 | **Emoji** | Depois de um emoji, com **Verbosidade** > **Após nomes de emoji** definido como **Reproduzir um som**. Sem vibração embutida; um tema sonoro pode dar uma a ele. Veja [](#verbosity-emoji). |
-| **Tela desativada** e **Tela ativada** | A tela desliga ou liga, em todos os modos de campainha. **Tela desativada** toca com **Verbosidade** > **Tela ligada e desligada** > **Tela desligada** definido como **Tocar som**. **Tela ativada** toca quando a tela liga, antes de o telefone ser desbloqueado. Não existe em relógios. Veja [](#verbosity-screen-on-off). |
-| **Desbloquear** | O telefone é desbloqueado, com **Verbosidade** > **Tela ligada e desligada** > **Dispositivo desbloqueado** definido como **Tocar som**. Sem som nem vibração embutidos; um tema sonoro pode dar os dois. Não existe em relógios. |
+| **Tela desativada** e **Tela ativada** | A tela desliga ou liga, em todos os modos de campainha. **Tela desativada** toca com **Verbosidade** > **Tela ligada e desligada** > **Tela desligada** definido como **Tocar som** ou **Tocar som e falar**. **Tela ativada** toca quando a tela liga, antes de o telefone ser desbloqueado. Não existe em relógios. Veja [](#verbosity-screen-on-off). |
+| **Desbloquear** | O telefone é desbloqueado, com **Verbosidade** > **Tela ligada e desligada** > **Dispositivo desbloqueado** definido como **Tocar som** ou **Tocar som e falar**. Sem som nem vibração embutidos; um tema sonoro pode dar os dois. Não existe em relógios. |
 | **Tela oculta** e **Tela exibida** | A tela é ocultada ou mostrada de novo. Veja [](#display). |
 | **Carregando** | Uma descrição ou outro resultado está carregando. |
 | **Carregamento do modelo de IA no dispositivo** | O modelo de IA no dispositivo está carregando. |
-| **Modo de navegação ativado** e **Modo de navegação desativado** | O modo de navegação é ativado ou desativado, com **Verbosidade** > **Anunciar quando o modo de navegação é ativado ou desativado** definido como **Tocar som**. Veja [](#web). |
-| **Teclado aberto** e **Teclado fechado** | Um teclado na tela abre ou fecha, com **Verbosidade** > **Anunciar teclado exibido ou oculto** definido como **Tocar som**. |
+| **Modo de navegação ativado** e **Modo de navegação desativado** | O modo de navegação é ativado ou desativado, com **Verbosidade** > **Anunciar quando o modo de navegação é ativado ou desativado** definido como **Tocar som** ou **Tocar som e falar**. Veja [](#web). |
+| **Teclado aberto** e **Teclado fechado** | Um teclado na tela abre ou fecha, com **Verbosidade** > **Anunciar teclado exibido ou oculto** definido como **Tocar som** ou **Tocar som e falar**. |
 | **Notificação do SandFly** | O SandFly publica uma notificação em um canal de notificação sem som. |
-| **Carga completa** | A bateria está totalmente carregada, com **Verbosidade** > **Anunciar carga completa** definido como **Tocar som**. Veja [](#verbosity-announcements). |
+| **Notificação dispensada** e **Todas as notificações foram limpas** | Você dispensa uma notificação, ou todas com **Limpar tudo** no painel de notificações. Exige o acesso do SandFly às notificações. As notificações que o app delas ou um toque remove não tocam nada. Sem vibração embutida. |
+| **Carga completa** | A bateria está totalmente carregada, com **Verbosidade** > **Anunciar carga completa** definido como **Tocar som** ou **Tocar som e falar**. Veja [](#verbosity-announcements). |
+| **Carregamento iniciado** e **Carregamento interrompido** | Um carregador é conectado ou desconectado, com **Verbosidade** > **Anunciar início ou fim do carregamento** definido como **Tocar som** ou **Tocar som e falar**. Sem vibração embutida. Veja [](#verbosity-announcements). |
+| **Bateria fraca** | O nível da bateria cai até o aviso de bateria fraca do celular. Sem vibração embutida. |
+| **Tarefas rápidas encerradas** | As Tarefas rápidas terminam porque nenhum gesto de Tarefas rápidas foi feito a tempo. Toca com a vibração de clique. Veja [](#gestures-quick-tasks). |
 | **Menu circular** | Os itens do menu circular, oito notas. |
 | **Linha braille conectada**, **Linha braille desconectada**, **Falha no comando braille**, **Rolagem automática do braille ativada**, **Rolagem automática do braille desativada** e **Teclado em braille calibrado** | Linhas braille e o teclado braille. Veja [](#braille). |
 | **Som de controle: botão** a **Som de controle: item de árvore** | Sons de controle, um para cada tipo de controle. Veja [](#sound-control-sounds). |
@@ -100,6 +109,8 @@ O som não tem vibração embutida; um tema sonoro pode dar uma a ele.
 #### Tiques ao rolar {#sound-scroll-ticks}
 
 Enquanto você rola uma lista com dois dedos, o SandFly toca um tique leve para cada item que passa, então um arrasto lento faz tiques lentos e um arrasto rápido faz tiques rápidos. Em listas que não informam os itens delas, um tique toca a cada 48 dp de rolagem. O primeiro tique toca assim que o arrasto chega ao app. O som de rolagem toca junto com os tiques, no máximo a cada 250 ms, e o tom dele sobe do topo da lista até o fim. As rolagens que o próprio SandFly faz tocam somente o som de rolagem.
+
+Enquanto uma mídia toca, as rolagens que nenhum dedo faz não tocam o som de rolagem. Enquanto um app toca outro áudio, como uma mensagem de voz, ou grava pelo microfone fora de uma chamada, as rolagens que o app faz sozinho não tocam o som de rolagem; as rolagens de comandos do SandFly ainda o tocam. Enquanto um botão que iniciou uma gravação é mantido pressionado com um toque duplo e segurar, as rolagens não tocam som.
 
 ### Desativar sons e vibrações individuais {#sound-individual}
 
@@ -188,7 +199,7 @@ Abaixo dos sons embutidos, **Sons** lista eventos que não têm som embutido. El
 - **Edição de texto**: **Texto apagado**, para mais de um caractere apagado de uma vez; **Texto recortado**, **Texto copiado** e **Texto colado**, para os comandos **Recortar**, **Copiar** e **Colar** do SandFly.
 - **Movimento pelo texto**: **Mover por caractere**, **Mover por palavra**, **Mover por linha** e **Mover por parágrafo**. Em um campo de texto que está sendo editado, o som toca no lugar de **Ponto de inserção movido**.
 - **Item com foco**: **Título**, **Texto em negrito** e **Texto em itálico** (texto com uma parte em negrito ou itálico), **Item desativado**, **Marcado** e **Não marcado** (caixas de seleção e botões de opção), **Interruptor ativado** e **Interruptor desativado** (interruptores e botões de alternância) e **Primeiro item de uma lista** e **Último item de uma lista**. Tocam junto com o som de foco. **Marcado**, **Não marcado**, **Interruptor ativado** e **Interruptor desativado** também tocam quando um clique muda o estado, e quando um bloco de configurações rápidas informa o novo estado depois do clique. O último item de uma lista só conta quando o app informa o número de itens.
-- **Mudanças de tela**: **Caixa de diálogo aberta**; **Popup aberto** e **Popup fechado**, para menus pop-up, listas suspensas e as opções de um app na tela inicial; **Seção expandida** e **Seção recolhida**, quando um clique expande ou recolhe um item; **Progresso concluído**, quando uma barra de progresso que o SandFly acompanha chega a 100%. **Popup fechado** só toca para um popup em uma janela própria. Os popups do teclado na tela não tocam nenhum dos dois.
+- **Mudanças de tela**: **Caixa de diálogo aberta**; **Popup aberto** e **Popup fechado**, para menus pop-up, listas suspensas e as opções de um app na tela inicial; **Seção expandida** e **Seção recolhida**, quando um clique expande ou recolhe um item; **Progresso concluído**, quando uma barra de progresso que o SandFly acompanha chega a 100%. **Popup fechado** só toca para um popup em uma janela própria. Os popups do teclado na tela não tocam nenhum dos dois. Com **Som e vibração** > **Sons de caixa de diálogo e popup substituem Mudança de janela** ativado, uma mudança de janela para a qual toca **Caixa de diálogo aberta**, **Popup aberto** ou **Popup fechado** não toca o som **Mudança de janela**.
 - **SandFly**: **SandFly ativado** e **SandFly desativado**, **Fala ativada** e **Fala desativada** (o comando **Ativar ou desativar a fala**), **Toque direto ativado** e **Toque direto desativado**, **Tradução automática ativada** e **Tradução automática desativada** (o controle de leitura **Tradução automática**) e **Fala traduzida**, quando a tradução automática traduz a fala ou uma notificação.
 
 #### Escolher sons de uma pasta {#sound-themes-folder}
@@ -227,7 +238,7 @@ Para o formato completo do arquivo, com todos os nomes de sons e vibrações, ve
 
 ### Sons e vibrações dos controles {#sound-control-sounds}
 
-Com os sons dos controles ativados, o foco em um controle toca um som e uma vibração do tipo daquele controle no lugar do som e da vibração de foco, e o SandFly não fala o tipo de controle, como "botão". Há sons para botões, caixas de seleção (também interruptores e botões de alternância), botões de opção, campos de edição, listas suspensas, controles deslizantes, imagens, relógios, guias, itens de menu e itens de lista e, em páginas da web, links e itens de árvore.
+Com os sons dos controles ativados, o foco em um controle toca um som e uma vibração do tipo daquele controle no lugar do som e da vibração de foco, e o SandFly não fala o tipo de controle, como "botão". Há sons para botões, caixas de seleção (também interruptores e botões de alternância), botões de opção, campos de edição, listas suspensas, controles deslizantes, barras de progresso, imagens, relógios, guias, itens de menu e itens de lista e, em páginas da web, links e itens de árvore.
 
 Para ativar os sons dos controles:
 
@@ -267,6 +278,7 @@ Os sons dos controles tocam a partir da posição do controle na tela: pela esqu
 - **Redefinir o áudio de acessibilidade após chamadas**: veja [](#sound-calls).
 - **Canal de áudio do SandFly**: o volume em que a fala e os sons tocam. Veja [](#sound-speech-volume).
 - **Redução de áudio**: veja [](#sound-ducking).
+- **Nível de redução de áudio**: veja [](#sound-ducking).
 - **Manter dispositivos Bluetooth ativos** e **Nível do ruído para manter ativo**: veja [](#sound-bluetooth-keep-awake).
 - **Áudio de baixa latência**: veja [](#sound-low-latency).
 
@@ -318,6 +330,13 @@ O comando **Fala no receptor**, na categoria **Fala** dos comandos, muda **Canal
 ### Diminuir o outro áudio enquanto o SandFly fala {#sound-ducking}
 
 **Saída de áudio** > **Redução de áudio** diminui o volume de outro áudio, como música, enquanto o SandFly fala. Vem ativada por padrão. O controle de leitura **Redução de áudio** e o comando **Redução de áudio**, no grupo **Fala** dos comandos, ativam e desativam esse ajuste.
+
+**Saída de áudio** > **Nível de redução de áudio** define quanto o outro áudio é diminuído:
+
+- **Padrão do sistema**, o padrão: o Android diminui o outro áudio em uma quantidade fixa própria. Alguns apps pausam em vez disso.
+- **Volume de mídia 90%** a **Volume de mídia 5%**: enquanto uma mídia toca e o SandFly fala, o SandFly diminui o volume de mídia para essa porcentagem do volume dela e o restaura 0,5 segundo depois que a fala termina. O volume de mídia fica em pelo menos um nível. Se você ou um app mudar o volume de mídia enquanto ele está diminuído, o novo volume fica. Se o SandFly parar enquanto o volume está diminuído, ele restaura o volume na próxima vez que iniciar, a menos que o volume tenha mudado. Enquanto o **Canal de áudio do SandFly** é **Volume de mídia**, a redução do Android é usada no lugar, porque diminuir o volume de mídia também diminuiria a fala. Veja [](#sound-speech-volume).
+
+Para manter o outro áudio no volume dele, desative **Redução de áudio**.
 
 O outro áudio mantém o volume enquanto a fala do SandFly toca em outra saída, como a fala no alto-falante do telefone enquanto a música toca em um alto-falante Bluetooth. Veja [](#sound-output-device) e [](#sound-speaker-devices).
 

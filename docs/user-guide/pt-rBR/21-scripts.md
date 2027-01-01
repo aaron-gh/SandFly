@@ -166,7 +166,7 @@ As permissões são:
 - **Ler a tela**
 - **Clicar, rolar, digitar e mover o foco**
 - **Receber e alterar a fala do SandFly**
-- **Ler campos de senha**
+- **Ler campos de senha**: isso também cobre senhas copiadas que um app marca como confidenciais. Sem essa permissão, as macros de um script param em um passo que usa `{clipboard}` ou testa a área de transferência quando o SandFly encontra uma senha assim ali. Para um script feito no criador de scripts, adicione a permissão em **Código** > **Permissões extras**.
 - **Adicionar gestos, teclas, itens de menu e controles de leitura, e executar os comandos do SandFly**
 - **Usar a internet**
 - **Ler e alterar a área de transferência**

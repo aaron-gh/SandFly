@@ -40,7 +40,7 @@ Tắt **Tự động kiểm tra bản cập nhật** để chỉ kiểm tra bằ
 
 **Cập nhật và cài đặt** > **Tự động cài đặt bản cập nhật** tải xuống và cài đặt bản dựng mới mà không hiện thông báo **Đã có bản cập nhật SandFly**. Theo mặc định, chế độ cài đặt này tắt. Khi SandFly bật, SandFly kiểm tra bản dựng mới tối đa mỗi giờ một lần khi thiết bị đang sạc và không hoạt động, màn hình tắt và đang dùng mạng không đo lưu lượng như Wi-Fi, rồi cài đặt bản dựng trong khi màn hình vẫn tắt. **Bản dựng phát triển** được áp dụng như với các lần kiểm tra khác.
 
-Bản dựng chỉ được cài đặt theo cách này khi Android cài đặt mà không hiện lời nhắc cài đặt: trên Android 12 trở lên sau khi SandFly đã cài đặt một bản cập nhật của chính SandFly, hoặc khi **Hiển thị là được cài đặt từ Google Play** bật và Shizuku đang chạy. Nếu không, SandFly hiện thông báo **Đã có bản cập nhật SandFly**, như sau một lần tự động kiểm tra.
+Bản dựng chỉ được cài đặt theo cách này khi Android cài đặt mà không hiện lời nhắc cài đặt: trên Android 12 trở lên sau khi SandFly đã cài đặt một bản cập nhật của chính SandFly, hoặc khi Shizuku đang chạy. Nếu không, SandFly hiện thông báo **Đã có bản cập nhật SandFly**, như sau một lần tự động kiểm tra.
 
 ### Cài đặt bản cập nhật {#updates-install}
 
@@ -48,6 +48,8 @@ Bản dựng chỉ được cài đặt theo cách này khi Android cài đặt 
 2. Lần đầu tiên, Android mở chế độ cài đặt cho phép SandFly cài đặt ứng dụng, và SandFly hiển thị “Hãy cho phép SandFly cài đặt ứng dụng rồi thử cập nhật lại”. Bật chế độ cài đặt đó, quay lại, rồi lặp lại bước 1.
 3. SandFly hiển thị “Đang tải bản cập nhật xuống” và tiến trình tải xuống trong một thông báo: phần trăm, và sau vài giây là thời gian còn lại, chẳng hạn như “40%, còn 1 phút 20 giây”.
 4. Khi tải xuống xong, lời nhắc cài đặt của Android mở ra. Chọn **Cập nhật** hoặc **Cài đặt**. Trên Android 12 trở lên, khi SandFly đã cài đặt một bản cập nhật của chính SandFly, các bản cập nhật sau được cài đặt mà không hiện lời nhắc.
+
+Khi Shizuku đang chạy và cho phép SandFly, SandFly cài đặt bản cập nhật qua Shizuku, không có bước 2 và 4. Cách này cũng hoạt động ở nơi Android từ chối cài đặt hoặc cập nhật ứng dụng từ nhà phát triển chưa được xác minh. Nếu cài đặt qua Shizuku không thành công, SandFly cài đặt như trên.
 
 SandFly khởi động lại với bản dựng mới, giữ nguyên chế độ cài đặt. Nếu lời nhắc cài đặt không mở ra, chẳng hạn như khi màn hình tắt trong lúc tải xuống, hãy nhấn vào thông báo **Đã tải bản cập nhật SandFly xuống**. Thông báo này biến mất sau 10 phút.
 
@@ -81,7 +83,7 @@ adb install -r -i com.android.vending sandfly.apk
 
 ### Shizuku {#updates-shizuku}
 
-[Shizuku](https://shizuku.rikka.app) là một ứng dụng chạy lệnh cho ứng dụng khác với quyền của adb. Khi Shizuku đang chạy và cho phép SandFly, SandFly tự cấp cho mình những quyền mà Android chỉ cấp qua adb, và chạy những lệnh mà chỉ adb chạy được. SandFly cần Shizuku phiên bản 11 trở lên.
+[Shizuku](https://shizuku.rikka.app) là một ứng dụng chạy lệnh cho ứng dụng khác với quyền của adb. Khi Shizuku đang chạy và cho phép SandFly, SandFly tự cấp cho mình những quyền mà Android chỉ cấp qua adb, và chạy những lệnh mà chỉ adb chạy được. SandFly cần Shizuku phiên bản 11 trở lên. Shizuku 13.6.0 không khởi động được dịch vụ của SandFly trên một số điện thoại MediaTek và Transsion, khi đó SandFly đọc "Shizuku không khởi động được dịch vụ của SandFly"; Shizuku 13.5.4 hoạt động trên các điện thoại này.
 
 #### Thiết lập Shizuku {#updates-shizuku-setup}
 
@@ -105,11 +107,12 @@ Khi không có Shizuku hoặc root, các tính năng sau không dùng được h
 - Các nút chuyển của bảng cài đặt nhanh SandFly, chẳng hạn như Wi-Fi, Bluetooth, dữ liệu di động và chế độ trên máy bay, cùng các chế độ điều khiển độ sáng, tự động xoay, ánh sáng ban đêm, siêu tối, màu sắc và kích thước hiển thị. Khi không có Shizuku hoặc root, một số nút chuyển mở phần cài đặt của hệ thống thay thế. Xem [](#display).
 - Nhật ký bảng nhớ tạm chỉ thêm văn bản được sao chép trong ứng dụng khác qua Shizuku hoặc root, với **Thêm nội dung sao chép từ ứng dụng khác** trong **Cài đặt** của nhật ký. Xem [](#typing).
 - Gboard chỉ phát phản hồi phím của Gboard, chẳng hạn như **Rung khi nhấn phím**, trong khi bạn khám phá các phím của Gboard qua Shizuku hoặc root. Xem [](#typing).
-- Các lệnh chạy phím tắt hỗ trợ tiếp cận của một dịch vụ hỗ trợ tiếp cận khác. Xem [](#commands).
+- Các lệnh chạy phím tắt hỗ trợ tiếp cận của một dịch vụ hỗ trợ tiếp cận khác. Dịch vụ hỗ trợ tiếp cận không dùng nút hỗ trợ tiếp cận, chẳng hạn như TalkBack, được bật và tắt mà không cần Shizuku khi SandFly có quyền thay đổi chế độ cài đặt bảo mật. Xem [](#commands).
 - Các lệnh **Ô của ứng dụng** và **Ô hệ thống**, và **Thêm ô hệ thống** trong chế độ cài đặt bảng cài đặt nhanh. Khi không có Shizuku hoặc root, một ô chỉ hoạt động nếu ô đó có trong phần cài đặt nhanh của hệ thống, và **Thêm ô hệ thống** tìm các ô bằng cách duyệt qua phần cài đặt nhanh của hệ thống. Xem [](#commands-categories) và [](#display-quick-settings).
 - Lối tắt ứng dụng mà ứng dụng thêm trong khi chạy, và lối tắt mà chỉ ứng dụng màn hình chính được mở, chỉ được liệt kê qua Shizuku hoặc root. Xem [](#gestures-app-shortcuts).
 - Tập lệnh và macro nhấn phím hoặc nhập văn bản ở nơi không có trường văn bản, và các bước macro thay đổi những chế độ điều khiển cài đặt nhanh nêu ở trên. Xem [](#scripts) và [](#macros).
 - **Thông báo** > **Hiện nội dung thông báo nhạy cảm**. Yêu cầu Android 15 trở lên. Xem [](#notifications-sensitive).
+- **Nhập** > **Đọc phím mật khẩu khi không có tai nghe** cần quyền thay đổi chế độ cài đặt bảo mật. Xem [](#typing-password-keys).
 - Các lệnh **Khởi động lại điện thoại** và **Tắt điện thoại**. Khi không có Shizuku hoặc root, các lệnh này mở trình đơn nguồn. Xem [](#commands-categories).
 - Chế độ chạm của tính năng điều khiển từ xa SandFly Pro gửi thao tác chạm đến màn hình của điện thoại được điều khiển, cùng toàn bộ âm thanh và micrô của điện thoại đó, chỉ khi điện thoại đó có Shizuku hoặc root. Xem [](#pro-remote).
 - Tác nhân SandFly Pro nhập văn bản trong ứng dụng không có trường văn bản, và nhấn các phím khác ngoài Quay lại, Màn hình chính và Enter, chỉ qua Shizuku. Xem [](#pro-agent-limits).
@@ -142,7 +145,7 @@ Các lệnh là:
   adb shell appops set io.github.aaron_gh.sandfly RECEIVE_SENSITIVE_NOTIFICATIONS allow
   ```
 
-- Để chuyển phím tắt hỗ trợ tiếp cận từ Backtalk Aaron. Xem [](#getting-started-backtalk).
+- Cho **Đọc phím mật khẩu khi không có tai nghe**, để chuyển phím tắt hỗ trợ tiếp cận từ Backtalk Aaron, xem [](#getting-started-backtalk), và để bật và tắt dịch vụ hỗ trợ tiếp cận mà không cần Shizuku:
 
   ```
   adb shell pm grant io.github.aaron_gh.sandfly android.permission.WRITE_SECURE_SETTINGS

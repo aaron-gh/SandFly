@@ -166,7 +166,7 @@ Skrypt może prosić o następujące uprawnienia.
 - **Odczytywanie ekranu**.
 - **Klikanie, przewijanie, wpisywanie tekstu i przenoszenie fokusu**.
 - **Dostęp do wypowiedzi SandFly i ich zmienianie**.
-- **Odczytywanie pól haseł**.
+- **Odczytywanie pól haseł**: obejmuje też skopiowane hasła, które aplikacja oznacza jako poufne. Bez tego uprawnienia makra skryptu zatrzymują się na kroku, który używa `{clipboard}` lub sprawdza schowek, gdy SandFly znajdzie w nim takie hasło. W skrypcie utworzonym w kreatorze skryptów dodaj uprawnienie w **Kod** > **Dodatkowe uprawnienia**.
 - **Dodawanie gestów, skrótów klawiszowych, pozycji menu i opcji sterowania czytaniem oraz uruchamianie poleceń SandFly**.
 - **Korzystanie z internetu**.
 - **Odczytywanie i zmienianie zawartości schowka**.

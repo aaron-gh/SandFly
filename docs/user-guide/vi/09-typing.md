@@ -10,7 +10,7 @@ Bàn phím chữ nổi được mô tả trong [](#braille), còn bàn phím v�
 
 - **Đọc ký tự bàn phím**: những gì SandFly đọc khi bạn nhập bằng từng loại bàn phím. Xem [](#typing-keyboard-echo).
 - **Nhấn đúp để chuyển con trỏ đến đầu hoặc cuối**. Xem [](#typing-double-tap-cursor).
-- **Bàn phím ảo**: **Phương thức nhập** (với **Nhập trên bàn phím số PIN**), **Vuốt từ phím này sang phím khác với mọi phương thức nhập**, **Độ trễ của thao tác chạm và giữ khi nhập**, **Giữ phím sau độ trễ của thao tác chạm và giữ**, **Độ trễ tiêu điểm khi nhập** và **Thông báo các phím trên bàn phím nhanh hơn**. Xem [](#typing-on-screen-keyboard).
+- **Bàn phím ảo**: **Phương thức nhập** (với **Nhập trên bàn phím số PIN**), **Phương thức nhập để chuyển đổi**, **Vuốt từ phím này sang phím khác với mọi phương thức nhập**, **Độ trễ của thao tác chạm và giữ khi nhập**, **Giữ phím sau độ trễ của thao tác chạm và giữ**, **Độ trễ tiêu điểm khi nhập**, **Thông báo các phím trên bàn phím nhanh hơn**, **Âm thanh khi nhập** và **Đọc phím mật khẩu khi không có tai nghe**. Xem [](#typing-on-screen-keyboard).
 - **Bàn phím thực**: chỉ xuất hiện khi bàn phím vật lý đang kết nối. Xem [](#typing-physical-keyboard).
 - **Chính tả**: **Trình kiểm tra chính tả**, **Ngôn ngữ kiểm tra chính tả**, và **Tải từ điển xuống** hoặc **Xoá từ điển**. Xem [](#keyboards-word-suggestions).
 - **Cách nhập khác**: **Nhập bằng giọng nói**, **Bàn phím viết tay**, **Thời gian chờ sau khi viết** và **Cử chỉ của bàn phím viết tay**. Xem [](#typing-dictation) và [](#typing-handwriting).
@@ -29,7 +29,7 @@ Chạm vào bàn phím và trượt ngón tay qua các phím. SandFly đọc t�
    - **Giữ ngón tay để chọn phím bất kỳ, sau đó nhấc ngón tay. Nhấn đúp để nhập Enter, Xong hoặc Gửi.**: nhấc ngón tay sẽ nhập bất kỳ phím nào, trừ phím gửi hoặc xác nhận, chẳng hạn như Enter, Xong, Gửi, Tìm kiếm hoặc Đi, phím này cần nhấn đúp. SandFly nhận dạng phím này trong Gboard. Trong các bàn phím khác, mọi phím đều được nhập khi bạn nhấc ngón tay.
    - **Nhấn vào phím bất kỳ để nhập, hoặc giữ ngón tay để chọn phím bất kỳ rồi nhấc ngón tay**: nhấn nhanh vào một phím sẽ nhập phím đó ngay, nên chữ cái kép được nhập nhanh hai lần. Giữ ngón tay trên bàn phím để khám phá các phím, và nhấc ngón tay sẽ nhập phím dưới ngón tay. Phương thức này có sẵn trên Android 13 trở lên.
    - **Nhấn hoặc nhấc ngón tay trên phím bất kỳ để nhập, không dùng cử chỉ trên bàn phím**: thao tác chạm bắt đầu trên bàn phím không bao giờ là cử chỉ, nên SandFly đọc phím dưới ngón tay ngay khi ngón tay chạm vào màn hình, mà không chờ **Độ trễ tiêu điểm khi nhập**. Nhấc ngón tay sẽ nhập phím, nên nhấn cũng nhập phím. Nhấn tách vẫn nhập phím. Thao tác vuốt và nhấn đúp bắt đầu trên bàn phím không có tác dụng. Phương thức này có sẵn trên Android 13 trở lên.
-   - **Nhấn hoặc nhấc ngón tay trên phím bất kỳ để nhập, không dùng khám phá bằng cách chạm trên bàn phím**: bàn phím nhận thao tác chạm trực tiếp, như khi SandFly tắt. Nhấn vào một phím sẽ nhập phím đó, và nhấc ngón tay trên một phím sau khi trượt đến phím đó cũng vậy. Các phím dưới ngón tay không được đọc; ký tự đã nhập được đọc theo chế độ cài đặt trong **Nhập** > **Đọc ký tự bàn phím**. Cử chỉ và khám phá bằng cách chạm hoạt động trên phần còn lại của màn hình. Các bàn phím riêng của SandFly vẫn giữ khám phá bằng cách chạm. Phương thức này có sẵn trên Android 11 trở lên.
+   - **Nhấn hoặc nhấc ngón tay trên phím bất kỳ để nhập, không dùng khám phá bằng cách chạm trên bàn phím**: bàn phím nhận thao tác chạm trực tiếp, như khi SandFly tắt. Nhấn vào một phím sẽ nhập phím đó, và nhấc ngón tay trên một phím sau khi trượt đến phím đó cũng vậy. Các phím dưới ngón tay không được đọc; ký tự đã nhập được đọc theo chế độ cài đặt trong **Nhập** > **Đọc ký tự bàn phím**, và **Nhập** > **Âm thanh khi nhập** phát một âm thanh cho mỗi ký tự (xem [](#typing-sounds)). Cử chỉ và khám phá bằng cách chạm hoạt động trên phần còn lại của màn hình. Các bàn phím riêng của SandFly vẫn giữ khám phá bằng cách chạm. Phương thức này có sẵn trên Android 11 trở lên.
 
 Với mọi phương thức, bạn cũng có thể dùng nhấn tách: giữ một ngón tay trên một phím, và nhấn vào màn hình bằng ngón tay khác để nhập phím đó.
 
@@ -39,15 +39,22 @@ Với mọi phương thức, bạn cũng có thể dùng nhấn tách: giữ m�
 - **Nhấc ngón tay để nhập**: nhấc ngón tay sẽ nhập phím, bất kể phương thức nhập.
 - **Nhấn đúp**: phím cần nhấn đúp, bất kể phương thức nhập.
 
-Các bàn phím được xây dựng dựa trên bàn phím mã nguồn mở của Android, chẳng hạn như HeliBoard, OpenBoard, FUTO Keyboard và Simple Keyboard, tự nhập phím dưới ngón tay khi bạn nhấc ngón tay, bất kể phương thức nhập. Với các bàn phím này, SandFly không nhập lại phím khi nhấc ngón tay.
+Một số bàn phím được xây dựng dựa trên các phiên bản cũ của bàn phím mã nguồn mở của Android, chẳng hạn như HeliBoard và OpenBoard, tự nhập phím dưới ngón tay khi bạn nhấc ngón tay, bất kể phương thức nhập. Với các bàn phím này, SandFly không nhập lại phím khi nhấc ngón tay.
 
 Trên Android 13 trở lên, chọn **Giữ ngón tay để chọn phím bất kỳ rồi nhấc ngón tay lên**, **Giữ ngón tay để chọn phím bất kỳ, sau đó nhấc ngón tay. Nhấn đúp để nhập Enter, Xong hoặc Gửi.** hoặc **Nhấn vào phím bất kỳ để nhập, hoặc giữ ngón tay để chọn phím bất kỳ rồi nhấc ngón tay** sẽ đặt **Độ trễ tiêu điểm khi nhập** thành 0,15 giây. Xem [](#typing-focus-delay).
 
+#### Chuyển đổi phương thức nhập {#typing-method-switch}
+
+**Nhập** > **Phương thức nhập để chuyển đổi** chọn các phương thức nhập mà lệnh **Trình đơn phương thức nhập** và chế độ điều khiển chức năng đọc **Phương thức nhập** cung cấp, theo thứ tự của **Nhập** > **Phương thức nhập**. Theo mặc định, mọi phương thức đều được đưa vào.
+
+- **Trình đơn phương thức nhập**, trong nhóm **Chỉnh sửa văn bản** của **Lệnh**, mở một trình đơn gồm các phương thức này, với ", đang dùng" sau phương thức đang dùng. Chọn một phương thức sẽ đặt **Nhập** > **Phương thức nhập**, và SandFly đọc tên phương thức đó. Lệnh này không có cử chỉ cho đến khi bạn chỉ định.
+- Chế độ điều khiển chức năng đọc **Phương thức nhập**, tắt theo mặc định, đặt phương thức tiếp theo hoặc trước trong số các phương thức này bằng thao tác vuốt lên hoặc xuống, và SandFly đọc tên phương thức. Khi có ít hơn hai phương thức, SandFly đọc "Chỉ có một phương thức nhập để chuyển đổi" hoặc "Không có phương thức nhập để chuyển đổi" và chế độ cài đặt giữ nguyên. Thêm chế độ điều khiển này trong **Chế độ điều khiển chức năng đọc**; xem [](#commands). Các lệnh **Phương thức nhập: giá trị tiếp theo** và **Phương thức nhập: giá trị trước**, trong **Giá trị cài đặt**, làm việc tương tự mà không cần chọn chế độ điều khiển chức năng đọc.
+
 #### Chạm và giữ một phím {#typing-touch-and-hold}
 
-**Nhập** > **Độ trễ của thao tác chạm và giữ khi nhập** đặt thời gian bạn giữ ngón tay trên một phím trước khi SandFly nhấn và giữ phím đó, chẳng hạn như để mở các ký tự thay thế của phím. Các lựa chọn là 0,5, 1, 2, 3 và 5 giây; mặc định là 3 giây. Chế độ cài đặt này không có sẵn với phương thức nhập **Giữ ngón tay để chọn phím bất kỳ rồi nhấn đúp**.
+**Nhập** > **Độ trễ của thao tác chạm và giữ khi nhập** đặt thời gian bạn giữ ngón tay trên một phím trước khi SandFly nhấn và giữ phím đó, chẳng hạn như để mở các ký tự thay thế của phím. Các lựa chọn là **Tắt** và 0,5, 1, 2, 3 và 5 giây; mặc định là 3 giây. Với **Tắt**, phím được giữ không bao giờ được nhấn và giữ, và nhấc ngón tay sẽ nhập phím. Chế độ cài đặt này không có sẵn với phương thức nhập **Giữ ngón tay để chọn phím bất kỳ rồi nhấn đúp**.
 
-Khi **Nhập** > **Giữ phím sau độ trễ của thao tác chạm và giữ** bật, SandFly nhấn phím xuống khi hết độ trễ và chuyển phần còn lại của thao tác chạm đến bàn phím, như thao tác nhấn đúp và giữ. Khi đó, bàn phím xử lý thao tác chạm như một lần nhấn và giữ của riêng bàn phím, chẳng hạn như phím Xoá lặp lại khi được giữ. Tùy chọn này áp dụng với các phương thức nhấc để nhập, trên mọi bàn phím trừ Gboard và Pixelboard: các phím của hai bàn phím này được nhấn và giữ, thao tác này mở cửa sổ bật lên chứa ký tự thay thế. Tùy chọn này tắt theo mặc định.
+Khi **Nhập** > **Giữ phím sau độ trễ của thao tác chạm và giữ** bật, SandFly nhấn phím xuống khi hết độ trễ và chuyển phần còn lại của thao tác chạm đến bàn phím, như thao tác nhấn đúp và giữ. Khi đó, bàn phím xử lý thao tác chạm như một lần nhấn và giữ của riêng bàn phím, chẳng hạn như phím Xoá lặp lại khi được giữ. Tùy chọn này áp dụng với các phương thức nhấc để nhập, trên mọi bàn phím trừ Gboard và Pixelboard: các phím của hai bàn phím này được nhấn và giữ, thao tác này mở cửa sổ bật lên chứa ký tự thay thế. Tùy chọn này không có tác dụng khi **Độ trễ của thao tác chạm và giữ khi nhập** là **Tắt**. Tùy chọn này tắt theo mặc định.
 
 #### Ký tự thay thế trong Gboard {#typing-gboard-alternatives}
 
@@ -70,6 +77,16 @@ Bạn cũng có thể thay đổi độ trễ trong khi nhập bằng chế đ�
 #### Thông báo các phím trên bàn phím nhanh hơn {#typing-faster-keys}
 
 **Nhập** > **Thông báo các phím trên bàn phím nhanh hơn** chuẩn bị trước lời nói của các phím trên bàn phím để giảm độ trễ trước khi một phím được đọc. Tùy chọn này tắt theo mặc định và chỉ có sẵn khi Google Chuyển văn bản thành lời nói là công cụ chuyển văn bản sang lời nói.
+
+#### Âm thanh khi nhập {#typing-sounds}
+
+Khi **Nhập** > **Âm thanh khi nhập** bật, SandFly phát một âm thanh cho mỗi ký tự bạn nhập hoặc xoá trong khi bàn phím ảo đang hiển thị, với mọi phương thức nhập: các âm thanh khi nhập của bàn phím chữ nổi cho một ký tự, một dấu cách, một dòng mới và một ký tự đã xoá. Tùy chọn này hữu ích với **Nhấn hoặc nhấc ngón tay trên phím bất kỳ để nhập, không dùng khám phá bằng cách chạm trên bàn phím**, khi SandFly không đọc các phím dưới ngón tay. Từ mà bàn phím thay thế, chẳng hạn như từ sửa lỗi hoặc từ gợi ý, không phát âm thanh. Các âm thanh phát khi phản hồi bằng âm thanh bật, ở âm lượng âm thanh SandFly, và chủ đề âm thanh có thể thay thế chúng. Âm thanh mà chủ đề đặt cho **Đã nhập ký tự** hoặc một âm thanh nhập khác trong **Âm thanh cho các sự kiện khác** sẽ phát thay thế (xem [](#sound-themes-event-sounds)). Bàn phím chữ nổi có chế độ cài đặt **Âm thanh khi nhập** riêng. Tắt theo mặc định. Không có trên đồng hồ.
+
+#### Đọc phím mật khẩu khi không có tai nghe {#typing-password-keys}
+
+Trong trường mật khẩu, bàn phím AOSP và các bàn phím khác được xây dựng dựa trên bàn phím này đặt tên mọi phím là "Dấu chấm" khi không có tai nghe nào được kết nối, nên SandFly đọc "Dấu chấm" cho mỗi phím bạn khám phá. **Nhập** > **Đọc phím mật khẩu khi không có tai nghe** bật chế độ cài đặt của Android khiến các bàn phím này đọc tên phím, như khi có tai nghe, kể cả qua loa điện thoại. Tắt tùy chọn này sẽ tắt lại chế độ cài đặt của Android. Các bàn phím không đọc chế độ cài đặt của Android không bị ảnh hưởng. Tắt theo mặc định.
+
+Chế độ cài đặt này cần quyền thay đổi chế độ cài đặt bảo mật. Khi Shizuku đang chạy, bật nút chuyển sẽ cấp quyền này. Khi không có Shizuku, nút chuyển không dùng được, và phần mô tả của nút chuyển có lệnh adb cấp quyền này. Xem [](#updates-adb).
 
 #### Thao tác vuốt và bàn phím {#typing-swipes-keyboard}
 
@@ -156,7 +173,8 @@ Nhóm **Chỉnh sửa văn bản** của **Lệnh** còn có:
 - **Xóa văn bản**: xoá toàn bộ văn bản trong trường văn bản.
 - **Sao chép đến đầu tài liệu** và **Sao chép đến cuối tài liệu**: sao chép văn bản từ con trỏ đến đầu hoặc cuối văn bản trong trường văn bản, không kèm dấu cách và dòng mới ở hai đầu. Khi có văn bản được chọn, sao chép từ đầu hoặc cuối lựa chọn.
 - **Xóa đến đầu tài liệu** và **Xóa đến cuối tài liệu**: xoá văn bản từ con trỏ đến đầu hoặc cuối văn bản trong trường văn bản, và SandFly đọc văn bản đã xoá. Các lệnh này chỉ hoạt động trong trường đang được nhập; trong trường khác, hoặc trường không có con trỏ, SandFly đọc "Không có con trỏ trong trường này". Bốn lệnh này không hoạt động trong trường mật khẩu, và khi con trỏ đã ở đầu hoặc cuối, SandFly đọc "Phần đầu của trường" hoặc "Phần cuối của trường". Các lệnh thoại "copy to the start" và "delete to the end" cũng làm như vậy. Xem [](#voice-commands-editing).
-- **Số ký tự**: đọc độ dài của văn bản, chẳng hạn như "12 ký tự, 3 từ". Trong trường mật khẩu, chỉ đếm ký tự.
+- **Số ký tự**: đọc độ dài của văn bản, chẳng hạn như "12 ký tự, 3 từ". Trong trường mật khẩu, chỉ đếm ký tự. Khi có văn bản được chọn, SandFly cũng đọc số ký tự được chọn, chẳng hạn như "120 ký tự, 20 từ, 5 đã chọn".
+- **Số ký tự của mục đang có tiêu điểm**: đọc độ dài văn bản của mục được đặt tiêu điểm, chẳng hạn như một tin nhắn trong danh sách, như **Số ký tự**. Mục không có văn bản riêng, chẳng hạn như một hàng của danh sách, đếm văn bản của các mục bên trong nó. Trên trường văn bản, hoặc trên một phím của bàn phím, lệnh này đếm trường văn bản. Khi không có mục nào được đặt tiêu điểm, SandFly đọc "Không có mục nào có tiêu điểm". Để thêm lệnh này vào Trình đơn SandFly, xem [](#commands-edit-menu).
 - **Đọc trường văn bản**: đọc toàn bộ văn bản của trường văn bản, hoặc "Trống" và gợi ý khi trường không có văn bản.
 - **Dịch trường văn bản**: thay văn bản của trường văn bản, hoặc văn bản đã chọn, bằng bản dịch của văn bản đó. Xem [](#translation-text-field).
 - **Gợi ý về chính tả/ngữ pháp**: mở các gợi ý cho lỗi chính tả tại vị trí con trỏ. Chế độ điều khiển chức năng đọc **Hiệu đính** di chuyển giữa các lỗi chính tả. **Nhập** > **Chính tả** đặt trình kiểm tra chính tả dùng để tìm lỗi; xem [](#keyboards-word-suggestions).
@@ -256,17 +274,17 @@ Trên điện thoại có phím tắt tiếng, chẳng hạn như Zinwa Q25, gi�
 
 Chuyển đến **Nhập** > **Nhập bằng giọng nói** > **Nhận dạng giọng nói**, và chọn một trong các mục sau:
 
-- **Tự động**: tùy chọn mặc định. SandFly dùng Nhận dạng giọng nói của Google trên thiết bị khi tính năng này được cài đặt và có ngôn ngữ của điện thoại; nếu không thì dùng Rambler, khi có khoá Gemini API và Rambler hỗ trợ ngôn ngữ đó; nếu không thì dùng GigaAM, cho tiếng Nga khi đã tải một mô hình GigaAM xuống; nếu không thì dùng Parakeet, cho các ngôn ngữ của Parakeet khi đã tải một mô hình Parakeet xuống; nếu không thì dùng Whisper, khi đã tải một mô hình xuống; nếu không thì dùng Nhận dạng giọng nói của Android. Màn hình hiển thị cách đang được dùng, chẳng hạn như "Tự động: Rambler".
+- **Tự động**: tùy chọn mặc định. SandFly dùng Nhận dạng giọng nói của Google trên thiết bị khi tính năng này được cài đặt và có ngôn ngữ của điện thoại; nếu không thì dùng Rambler, khi có khoá Gemini API và Rambler hỗ trợ ngôn ngữ đó; nếu không thì dùng GigaAM, cho tiếng Nga khi đã tải một mô hình GigaAM xuống hoặc thêm một tệp mô hình; nếu không thì dùng Parakeet, cho các ngôn ngữ của Parakeet khi đã tải một mô hình Parakeet xuống; nếu không thì dùng Whisper, khi đã tải một mô hình xuống; nếu không thì dùng Nhận dạng giọng nói của Android. Màn hình hiển thị cách đang được dùng, chẳng hạn như "Tự động: Rambler".
 - **Nhận dạng giọng nói của Google trên thiết bị**: trình nhận dạng của ứng dụng Speech Recognition & Synthesis, với các gói ngôn ngữ ngoại tuyến, theo ngôn ngữ của điện thoại. Trên Android 13 trở lên, trình nhận dạng này thêm dấu câu và chữ cái viết hoa khi **Tự động thêm dấu câu** bật. Khi ngôn ngữ của điện thoại không có gói ngôn ngữ, hàng **Tải** (ngôn ngữ) **xuống để nhận dạng trên thiết bị** mở màn hình tải xuống của Speech Recognition & Synthesis.
 - **Rambler (Gemini API)**: mô hình Gemini 3.5 Transcribe, qua khoá Gemini API được đặt trong Dịch vụ AI. Mô hình này bỏ các từ đệm, xử lý các lần tự sửa lời, và định dạng dấu câu, số và danh sách. Để biết về khoá Gemini API, xem [](#descriptions).
 - **Whisper**: nhận dạng trên điện thoại, với một mô hình Whisper đã tải xuống. Xem [](#typing-whisper-models).
-- **GigaAM (tiếng Nga)**: nhận dạng tiếng Nga trên điện thoại, với một mô hình GigaAM đã tải xuống. Nhập bằng giọng nói bằng các ngôn ngữ khác dùng cách tiếp theo trong thứ tự của **Tự động**. Xem [](#typing-gigaam-models).
+- **GigaAM (tiếng Nga)**: nhận dạng tiếng Nga trên điện thoại, với một mô hình GigaAM đã tải xuống hoặc một tệp mô hình GigaAM. Nhập bằng giọng nói bằng các ngôn ngữ khác dùng cách tiếp theo trong thứ tự của **Tự động**. Xem [](#typing-gigaam-models).
 - **Parakeet (25 ngôn ngữ)**: nhận dạng 25 ngôn ngữ châu Âu trên điện thoại, với một mô hình Parakeet đã tải xuống. Chỉ xuất hiện trên điện thoại có bộ xử lý ARM 64 bit và bộ nhớ từ 6 GB trở lên. Parakeet phát hiện ngôn ngữ nào trong các ngôn ngữ của Parakeet đang được nói. Parakeet được dùng khi ngôn ngữ của bàn phím hoặc điện thoại là một trong các ngôn ngữ của Parakeet; nhập bằng giọng nói bằng các ngôn ngữ khác dùng cách tiếp theo trong thứ tự của **Tự động**. Xem [](#typing-parakeet-models).
 - **Nhận dạng giọng nói của Android**: dịch vụ nhận dạng giọng nói được chọn trong phần cài đặt Android.
 
 Một lựa chọn không dùng được sẽ chuyển sang cùng thứ tự với **Tự động**. Nhận dạng giọng nói của Android bắt đầu lại sau mỗi khoảng ngắt cho đến khi bạn dừng nhập bằng giọng nói, và có thể phát âm thanh bắt đầu mỗi lần. Nhận dạng giọng nói của Google trên thiết bị, và Nhận dạng giọng nói của Android khi dịch vụ của Google là dịch vụ được chọn trong phần cài đặt Android, tiếp tục qua các khoảng ngắt trên Android 13 trở lên và bắt đầu lại sau mỗi năm phút; trên các phiên bản cũ hơn, chúng bắt đầu lại sau mỗi khoảng ngắt. Nếu trình nhận dạng liên tục kết thúc ngay mà không có văn bản nào, quá trình nhập bằng giọng nói dừng. Nếu Rambler không phản hồi, bản ghi âm được chép lời trên điện thoại: tiếng Nga bằng GigaAM khi đã tải một mô hình GigaAM xuống, nếu không thì bằng Parakeet cho các ngôn ngữ của Parakeet khi đã tải một mô hình Parakeet xuống, nếu không thì bằng Whisper khi đã tải một mô hình xuống.
 
-**Nhập bằng giọng nói** nhận dạng ngôn ngữ của bàn phím, chẳng hạn như ngôn ngữ được chọn trong Gboard, khi ngôn ngữ này khác với ngôn ngữ của điện thoại. Khi đã chọn **Ngôn ngữ nhập bằng giọng nói**, ngôn ngữ bàn phím không thuộc các ngôn ngữ đó sẽ không được dùng: **Nhập bằng giọng nói** nhận dạng ngôn ngữ của điện thoại, hoặc, khi ngôn ngữ của điện thoại cũng không thuộc các ngôn ngữ đó và chỉ có một ngôn ngữ được chọn, nhận dạng ngôn ngữ đó. Khi đó, Nhận dạng giọng nói của Google trên thiết bị cần gói ngôn ngữ cho ngôn ngữ của bàn phím; nếu không có, cách nhận dạng giọng nói tiếp theo trong thứ tự của **Tự động** sẽ được dùng. Lệnh thoại và các dạng nhập bằng giọng nói khác dùng ngôn ngữ của điện thoại.
+**Nhập bằng giọng nói** nhận dạng ngôn ngữ của bàn phím, chẳng hạn như ngôn ngữ được chọn trong Gboard, khi ngôn ngữ này khác với ngôn ngữ của điện thoại. Khi đã chọn **Ngôn ngữ nhập bằng giọng nói**, ngôn ngữ bàn phím không thuộc các ngôn ngữ đó sẽ không được dùng: **Nhập bằng giọng nói** nhận dạng ngôn ngữ của điện thoại, hoặc, khi ngôn ngữ của điện thoại cũng không thuộc các ngôn ngữ đó và chỉ có một ngôn ngữ được chọn, nhận dạng ngôn ngữ đó. Khi đó, Nhận dạng giọng nói của Google trên thiết bị cần gói ngôn ngữ cho ngôn ngữ của bàn phím; nếu không có, cách nhận dạng giọng nói tiếp theo trong thứ tự của **Tự động** sẽ được dùng. Khi chọn hai **Ngôn ngữ nhập bằng giọng nói** trở lên, Nhận dạng giọng nói của Google trên thiết bị chuyển đổi giữa ngôn ngữ đó và các ngôn ngữ đã chọn khác có gói ngôn ngữ, trên Android 14 trở lên. Lệnh thoại và các dạng nhập bằng giọng nói khác dùng ngôn ngữ của điện thoại.
 
 Khi **Bản chép lời trực tiếp của Rambler** bật, SandFly truyền trực tuyến bản ghi âm trong khi bạn nói, và nhận văn bản đến thời điểm đó mỗi khi bạn ngừng nói, nên văn bản được nhập sớm hơn sau khi bạn dừng. Nếu truyền trực tuyến không thành công, SandFly gửi toàn bộ bản ghi âm khi bạn dừng. Tùy chọn này bật theo mặc định và chỉ xuất hiện khi có khoá Gemini API.
 
@@ -292,12 +310,15 @@ Mô hình đầu tiên bạn tải xuống sẽ được dùng. Whisper nhận d
 
 #### Mô hình GigaAM {#typing-gigaam-models}
 
-GigaAM v3 của Sber nhận dạng tiếng Nga trên điện thoại, với dấu câu, chữ cái viết hoa và số được viết bằng chữ số, nên bản ghi âm được giữ trên điện thoại. **Nhập** > **Nhập bằng giọng nói** > **Mô hình GigaAM (tiếng Nga)** liệt kê các mô hình để tải xuống:
+GigaAM của Sber nhận dạng tiếng Nga trên điện thoại, với dấu câu, chữ cái viết hoa và số được viết bằng chữ số, nên bản ghi âm được giữ trên điện thoại. **Nhập** > **Nhập bằng giọng nói** > **Mô hình GigaAM (tiếng Nga)** liệt kê các mô hình để tải xuống:
 
-- **GigaAM v3 (8-bit)** (249 MB): chính xác nhất.
+- **GigaAM v4 (8-bit)** (263 MB): phiên bản mới nhất, cũng nhận dạng được từ tiếng Anh.
+- **GigaAM v3 (8-bit)** (249 MB): chính xác hơn phiên bản 4-bit.
 - **GigaAM v3 (4-bit)** (154 MB): nhỏ hơn, đôi khi thiếu chữ cái viết hoa.
 
 Tải xuống, chuyển đổi và xoá mô hình như với mô hình Whisper. Mô hình đầu tiên bạn tải xuống sẽ được dùng. GigaAM chạy trên CPU và chép lời các bản ghi âm dài theo từng phần dài tối đa 20 giây, được chia tại các khoảng ngắt.
+
+**Tệp mô hình** thêm mô hình GigaAM v3 hoặc v4 của riêng bạn ở định dạng GGUF của CrispASR, chẳng hạn như một bản lượng tử hoá khác hoặc một phiên bản không có dấu câu, từ các tệp trên điện thoại, tối đa 4 GB. Sau khi thêm, bạn có thể dùng mô hình, thay mô hình bằng **Chọn tệp khác** hoặc xoá mô hình. Tệp mà GigaAM không tải được sẽ bị từ chối.
 
 #### Mô hình Parakeet {#typing-parakeet-models}
 
@@ -309,11 +330,11 @@ Parakeet cần điện thoại có bộ xử lý ARM 64 bit và bộ nhớ từ 
 
 #### Sửa nội dung nhập bằng giọng nói bằng AI {#typing-dictation-correction}
 
-Khi **Nhập** > **Nhập bằng giọng nói** > **Sửa nội dung nhập bằng giọng nói bằng AI** bật, SandFly gửi văn bản từ Nhận dạng giọng nói của Google trên thiết bị, GigaAM, Parakeet, Whisper hoặc Nhận dạng giọng nói của Android đến một dịch vụ AI trước khi nhập, kèm tối đa 300 ký tự văn bản trước con trỏ. Dịch vụ này bỏ các từ đệm, từ lặp do nói lắp và câu bắt đầu sai, xử lý các lần tự sửa lời ("two, no, three" thành "three"), thêm dấu câu và chữ cái viết hoa, sửa các từ bị nghe nhầm, và định dạng số, ngày tháng và danh sách. Tùy chọn này bật theo mặc định. Văn bản từ Rambler không được gửi lại, và nội dung nhập bằng giọng nói vào trường mật khẩu không được gửi.
+Khi **Nhập** > **Nhập bằng giọng nói** > **Sửa nội dung nhập bằng giọng nói bằng AI** bật, SandFly gửi văn bản từ Nhận dạng giọng nói của Google trên thiết bị, GigaAM, Parakeet, Whisper hoặc Nhận dạng giọng nói của Android đến một dịch vụ AI trước khi nhập, kèm tối đa 300 ký tự văn bản trước con trỏ. Dịch vụ này bỏ các từ đệm, từ lặp do nói lắp và câu bắt đầu sai, xử lý các lần tự sửa lời ("two, no, three" thành "three"), thêm dấu câu và chữ cái viết hoa, sửa các từ bị nghe nhầm, và định dạng số, ngày tháng và danh sách. Tùy chọn này bật theo mặc định. Văn bản từ Rambler không được gửi lại, nên **Câu lệnh sửa lỗi** không áp dụng cho văn bản đó, và nội dung nhập bằng giọng nói vào trường mật khẩu không được gửi.
 
 - **Dịch vụ AI cho tính năng nhập bằng giọng nói**: **Giống như Dịch vụ AI** (mặc định), bất kỳ dịch vụ AI nào đã được thiết lập, hoặc **AI trên thiết bị** khi đã tải mô hình xuống. Với AI trên thiết bị, toàn bộ quá trình nhập bằng giọng nói được giữ trên điện thoại. Xem [](#descriptions).
-- **Câu lệnh sửa lỗi**: các chỉ dẫn mà dịch vụ AI nhận được, chẳng hạn như ngôn ngữ hoặc văn phong. Trường này bắt đầu bằng câu lệnh tích hợp. Lưu trường mà không thay đổi hoặc để trống sẽ giữ câu lệnh tích hợp.
-- **Ngôn ngữ nhập bằng giọng nói**: các ngôn ngữ bạn dùng khi nhập bằng giọng nói. Các ngôn ngữ này được gửi đến Rambler và đến dịch vụ AI sửa nội dung nhập bằng giọng nói, để lời nói được viết bằng ngôn ngữ và hệ chữ viết của chính ngôn ngữ đó, chúng giới hạn ngôn ngữ bàn phím mà **Nhập bằng giọng nói** nhận dạng (xem [](#typing-dictation)), và khi chọn hai ngôn ngữ trở lên, Whisper phát hiện ngôn ngữ nào trong số đó đang được nói (xem [](#typing-whisper-models)). Theo mặc định không chọn ngôn ngữ nào: ngôn ngữ được tự động phát hiện. Nếu Rambler không hỗ trợ một trong các ngôn ngữ đã chọn, Rambler tự phát hiện ngôn ngữ. Lệnh thoại không dùng chế độ cài đặt này.
+- **Câu lệnh sửa lỗi**: các chỉ dẫn mà dịch vụ AI nhận được, chẳng hạn như ngôn ngữ hoặc văn phong. Trường này bắt đầu bằng câu lệnh tích hợp. Lưu trường mà không thay đổi hoặc để trống sẽ giữ câu lệnh tích hợp. Câu lệnh thay thế câu lệnh tích hợp; sau câu lệnh là văn bản trước con trỏ, sau "Text already in the field before the cursor, for context only:", và lời nói đã nhận dạng, sau "Recognized speech:", mỗi phần nằm giữa ba dấu ngoặc kép ("""). Câu lệnh dùng các dấu hiệu khác để chỉ văn bản, chẳng hạn như thẻ, cần đổi sang các dấu hiệu này.
+- **Ngôn ngữ nhập bằng giọng nói**: các ngôn ngữ bạn dùng khi nhập bằng giọng nói. Các ngôn ngữ này được gửi đến Rambler và đến dịch vụ AI sửa nội dung nhập bằng giọng nói, để lời nói được viết bằng ngôn ngữ và hệ chữ viết của chính ngôn ngữ đó, chúng giới hạn ngôn ngữ bàn phím mà **Nhập bằng giọng nói** nhận dạng (xem [](#typing-dictation)), khi chọn hai ngôn ngữ trở lên, Whisper phát hiện ngôn ngữ nào trong số đó đang được nói (xem [](#typing-whisper-models)), và trên Android 14 trở lên, Nhận dạng giọng nói của Google trên thiết bị chuyển đổi giữa các ngôn ngữ có gói ngôn ngữ trong khi bạn nói, để bạn có thể dùng lẫn các ngôn ngữ đó trong một lần nhập bằng giọng nói. Theo mặc định không chọn ngôn ngữ nào: ngôn ngữ được tự động phát hiện. Nếu Rambler không hỗ trợ một trong các ngôn ngữ đã chọn, Rambler tự phát hiện ngôn ngữ. Lệnh thoại không dùng chế độ cài đặt này.
 
 Nếu dịch vụ không phản hồi trong vòng 20 giây (60 giây đối với AI trên thiết bị), hoặc trả về văn bản dài hơn nhiều so với lời nói, SandFly nhập văn bản như đã nhận dạng. Chạy **Nhập bằng giọng nói** trước khi dịch vụ phản hồi cũng làm như vậy ngay lập tức.
 
@@ -363,11 +384,11 @@ Một ngón tay dùng để viết. Cử chỉ bằng hai đến bốn ngón tay
 
 **Nhập** > **Đọc ký tự bàn phím** > **Bàn phím viết tay** đặt những gì bàn phím đọc khi bạn nhập: từng lần viết, từng từ khi dấu cách hoặc dòng mới kết thúc từ đó, cả hai, hoặc không đọc gì. Ký tự đã xoá và các cách đọc thay thế lần viết gần nhất luôn được đọc, bất kể chế độ cài đặt đọc ký tự. Trong trường văn bản của SandFly, văn bản trước con trỏ không được đọc, và thao tác xoá chỉ được đọc là "Đã xoá".
 
-Khi bàn phím viết tay đang hiển thị, chỉ các lệnh không mở cửa sổ nào mới chạy, chẳng hạn như điều hướng và chế độ điều khiển chức năng đọc.
+Khi bàn phím viết tay đang hiển thị, chỉ các lệnh không mở cửa sổ nào mới chạy, chẳng hạn như điều hướng và chế độ điều khiển chức năng đọc, kể cả khi cử chỉ của bàn phím viết tay chạy các lệnh đó.
 
 #### Thay đổi cử chỉ của bàn phím viết tay {#typing-handwriting-gestures}
 
-**Nhập** > **Cử chỉ của bàn phím viết tay** đặt thao tác của từng cử chỉ: nhấn, nhấn đúp hoặc nhấn ba lần, hoặc vuốt lên, xuống, sang trái hoặc sang phải, bằng hai, ba hoặc bốn ngón tay. Các cử chỉ không có trong bảng trên mặc định là **Không có thao tác**. Bàn phím đọc các cử chỉ khi mở.
+**Nhập** > **Cử chỉ của bàn phím viết tay** đặt việc mà từng cử chỉ chạy: nhấn, nhấn đúp hoặc nhấn ba lần, hoặc vuốt lên, xuống, sang trái hoặc sang phải, bằng hai, ba hoặc bốn ngón tay. Chọn một thao tác của bàn phím, hoặc **Lệnh SandFly**, rồi chọn một lệnh trong danh sách lệnh SandFly. Các cử chỉ không có trong bảng trên mặc định là **Không có thao tác**. Bàn phím đọc các cử chỉ khi mở.
 
 Khi nhấn đúp hoặc nhấn ba lần có thao tác, một lần nhấn với cùng số ngón tay sẽ chờ lần nhấn tiếp theo trước khi chạy thao tác.
 
@@ -381,7 +402,9 @@ Các thao tác là:
 - **Chọn tất cả**, thao tác này cũng bật chế độ chọn, **Cắt**, **Sao chép**, **Dán** và **Chọn tất cả và xoá**. Cắt và sao chép lưu văn bản vào nhật ký khay nhớ tạm. Xem [](#typing-clipboard-history).
 - **Mở hướng dẫn**, **Ẩn bàn phím**, **Bàn phím tiếp theo** và **Bàn phím trước**.
 
-Phần hướng dẫn chỉ dạy các cử chỉ mặc định. Trong trường văn bản của SandFly, chỉ **Chọn tất cả**, **Cắt**, **Sao chép**, **Dán** và **Chọn tất cả và xoá** chạy, và không có gì được đọc.
+Cử chỉ được đặt một lệnh SandFly sẽ chạy lệnh đó như cử chỉ SandFly, nếu lệnh không mở cửa sổ nào. Các lệnh của chế độ điều khiển chức năng đọc tác động lên trường văn bản, như với các bàn phím khác: ví dụ, đặt cho hai cử chỉ **Chuyển chế độ điều khiển chức năng đọc xuống dưới hoặc về phía trước** và **Chuyển chế độ điều khiển chức năng đọc lên trên hoặc về phía sau** để di chuyển theo ký tự, từ, dòng hoặc đoạn, và chọn chế độ điều khiển chức năng đọc bằng **Chế độ điều khiển chức năng đọc tiếp theo** và **Chế độ điều khiển chức năng đọc trước đó**. Một lệnh cũng có thể nhận cử chỉ của bàn phím viết tay trong **Lệnh** > một lệnh > **Cử chỉ của bàn phím viết tay**. Xem [](#commands).
+
+Phần hướng dẫn chỉ dạy các cử chỉ mặc định. Trong trường văn bản của SandFly, trong số các thao tác, chỉ **Chọn tất cả**, **Cắt**, **Sao chép**, **Dán** và **Chọn tất cả và xoá** chạy, và không có gì được đọc.
 
 ### Bàn phím vật lý {#typing-physical-keyboard}
 

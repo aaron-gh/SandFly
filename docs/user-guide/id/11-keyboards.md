@@ -222,6 +222,8 @@ Selama pencarian aplikasi terbuka, tombol tidak diteruskan ke aplikasi di layar.
 
 Untuk pencarian aplikasi dalam braille, lihat [](#braille-commands-apps).
 
+Untuk mengetik perintah suara di keyboard, lihat [](#voice-commands-typed).
+
 ### Latihan keyboard {#keyboards-practice}
 
 Saat latihan keyboard aktif, SandFly mengucapkan setiap tombol yang Anda tekan beserta perintahnya, tetapi tidak menjalankan perintah apa pun. Tombol tidak diteruskan ke aplikasi. Gunakan fitur ini untuk mempelajari tombol pada keyboard dan pintasan di peta tombol Anda.
@@ -256,7 +258,7 @@ Pintasan default untuk **Aktifkan atau nonaktifkan mode penjelajahan** adalah:
 | Peta tombol tunggal ponsel berkeyboard | Tombol SandFly ditekan dua kali, atau Tombol SandFly + Q jika Alt menjadi tombol SandFly |
 | Peta tombol satu tangan ponsel berkeyboard | Tombol SandFly ditahan |
 
-SandFly mengucapkan "Mode penjelajahan aktif" atau "Mode penjelajahan nonaktif". Untuk memutar suara sebagai gantinya, setel **Panjang respons** > **Umumkan mode penjelajahan aktif atau nonaktif** ke **Putar suara**.
+SandFly mengucapkan "Mode penjelajahan aktif" atau "Mode penjelajahan nonaktif". Untuk memutar suara sebagai gantinya, setel **Panjang respons** > **Umumkan mode penjelajahan aktif atau nonaktif** ke **Putar suara**, atau ke **Putar suara dan ucapkan** untuk keduanya.
 
 Pada peta tombol ponsel berkeyboard, perintah yang memerlukan mode penjelajahan di peta tombol lain tetap berfungsi tanpa mode penjelajahan. Pada Peta tombol tunggal ponsel berkeyboard, mode penjelajahan mengubah fungsi huruf. B, C, D, I, K, L, R, T, U, V, X, dan tombol angka 1 sampai 6 berpindah seperti dalam mode penjelajahan Peta tombol SandFly. H, F, E, dan G berpindah per judul, kontrol, kolom teks, dan gambar, baik di dalam maupun di luar mode penjelajahan. Tombol SandFly bersama salah satu huruf ini menjalankan pintasannya di luar mode penjelajahan, seperti Tombol SandFly + B untuk bagian bawah layar dan Tombol SandFly + K untuk berpindah menurut kontrol pembacaan. K dan Shift + K dalam mode penjelajahan adalah **Pindah ke tautan berikutnya, tombol kedua** dan **Pindah ke tautan sebelumnya, tombol kedua** di **Pintasan keyboard**. Peta tombol satu tangan ponsel berkeyboard memiliki huruf yang sama. Untuk berpindah mundur, tahan huruf alih-alih menekan Shift + huruf, seperti B ditahan ke tombol sebelumnya. Agar huruf menjalankan pintasannya di luar mode penjelajahan, nonaktifkan mode penjelajahan. Lihat [](#keyboards-phones).
 
@@ -451,7 +453,7 @@ Jika Sym menjadi tombol SandFly, lapisan simbol keyboard tidak tersedia dari Sym
 - **Ketikan tombol yang ditahan**: karakter yang diketik saat tombol ditahan dengan Keyboard SandFly.
 - **Karakter saat tombol ditekan dua kali**: karakter yang diketik saat tombol ditekan dua kali dengan Keyboard SandFly. Lihat [](#keyboards-double-press).
 - **Spasi dua kali mengetikkan titik**: dengan Keyboard SandFly, Spasi yang ditekan dua kali setelah sebuah kata mengetikkan titik dan spasi. Nonaktif secara default.
-- **Input braille**, **Penekanan tombol braille**, dan **Tombol braille**: dengan Keyboard SandFly, enam tombol mengetikkan sel braille. **Input braille** nonaktif secara default. Lihat [](#keyboards-braille-input).
+- **Input braille**, **Penekanan tombol braille**, dan **Tombol braille**: enam tombol mengetikkan sel braille. **Input braille** nonaktif secara default. Lihat [](#keyboards-braille-input).
 - **Kontraksi UEB** dan **Singkatan**: dengan Keyboard SandFly, Spasi atau Enter setelah singkatan mengetikkan teks yang diwakilinya, seperti today untuk td. **Kontraksi UEB** nonaktif secara default. Lihat [](#keyboards-abbreviations).
 - **Koreksi otomatis**, **Saran kata**, **Prediksi kata berikutnya**, **Ucapkan saran**, **Enter mengetik saran yang diucapkan**, **Bahasa daftar kata**, dan **Hapus kata yang dipelajari**: koreksi dan saran untuk kata yang sedang diketik dengan Keyboard SandFly, serta kata yang mungkin muncul berikutnya. **Koreksi otomatis**, **Saran kata**, dan **Prediksi kata berikutnya** nonaktif secara default. Lihat [](#keyboards-word-suggestions).
 - **Bahasa keyboard**: bahasa-bahasa yang dapat dialihkan dengan Ctrl + Spasi saat menggunakan Keyboard SandFly. Secara default tidak ada. Lihat [](#keyboards-languages).
@@ -507,7 +509,7 @@ Penekanan dua kali tidak berlaku di kolom sandi.
 
 #### Input braille {#keyboards-braille-input}
 
-Dengan **Mengetik** > **Keyboard fisik** > **Input braille** aktif, enam tombol keyboard fisik menjadi tombol braille, dan Keyboard SandFly mengetikkan braille dengannya. Sel-selnya melalui tabel braille dan tingkat braille keyboard braille, sehingga braille kontraksi berfungsi seperti di layar. Lihat [](#braille-keyboard-languages). Braille input nonaktif secara default.
+Dengan **Mengetik** > **Keyboard fisik** > **Input braille** aktif, enam tombol keyboard fisik menjadi tombol braille yang mengetikkan braille di kolom teks. Di Android 13 dan yang lebih baru, ini berfungsi dengan keyboard apa pun yang sedang digunakan; di Android 12 dan versi sebelumnya, ini memerlukan Keyboard SandFly. Sel-selnya melalui tabel braille dan tingkat braille keyboard braille, sehingga braille kontraksi berfungsi seperti di layar. Lihat [](#braille-keyboard-languages). Braille input nonaktif secara default.
 
 **Tombol braille** menentukan tombol mana yang menjadi titik:
 
@@ -540,6 +542,8 @@ Singkatan yang diketik dengan huruf kecil diperluas apa adanya. Singkatan yang d
 Untuk membatalkan perluasan, tekan Backspace tepat setelahnya. Singkatan kembali seperti yang diketik, dengan spasinya, dan SandFly mengucapkan "td, perluasan diurungkan".
 
 Dengan **Ucapkan saran** aktif, keyboard mengucapkan teks singkatan saat Anda mengetiknya. **Koreksi otomatis** membiarkan singkatan seperti yang diketik. Singkatan tidak digunakan di kolom sandi, alamat email, alamat web, dan angka, maupun di kolom yang ditandai tanpa saran.
+
+Saat **Braille** > **Keyboard braille** > **Perluas singkatan** aktif, keyboard braille di layar juga memperluas singkatan Anda, tanpa kontraksi UEB. Lihat [](#braille-keyboard-abbreviations).
 
 #### Menelusuri emoji dan memilih simbol {#keyboards-emoji}
 
@@ -611,7 +615,7 @@ Tanpa tombol panah, gunakan perintah **Saran kata berikutnya**, **Saran kata seb
 
 Untuk mengetik dalam lebih dari satu bahasa dengan Keyboard SandFly, centang dua bahasa atau lebih di **Mengetik** > **Keyboard fisik** > **Bahasa keyboard**. Bahasa yang tersedia adalah bahasa daftar kata.
 
-Saat Keyboard SandFly mengetik di kolom teks, Ctrl + Spasi beralih ke bahasa berikutnya, dan Ctrl + Shift + Spasi ke bahasa sebelumnya. SandFly mengucapkan nama bahasanya, seperti "Español". Bahasa yang dipilih menjadi **Bahasa daftar kata**, sehingga koreksi otomatis dan saran kata menggunakan kata-katanya, begitu pula pemeriksa ejaan selama **Bahasa pemeriksa ejaan** disetel ke **Bahasa daftar kata**.
+Saat Keyboard SandFly mengetik di kolom teks, Ctrl + Spasi beralih ke bahasa berikutnya, dan Ctrl + Shift + Spasi ke bahasa sebelumnya. SandFly mengucapkan nama bahasanya, seperti "Español". Bahasa yang dipilih menjadi **Bahasa daftar kata**, sehingga koreksi otomatis dan saran kata menggunakan kata-katanya, begitu pula pemeriksa ejaan selama **Bahasa pemeriksa ejaan** disetel ke **Bahasa daftar kata**. Gema keyboard untuk karakter dan kata yang Anda ketik dan hapus dibacakan dengan suara bahasa itu, jika bahasa tersebut ada di **Ucapan** > **Suara menurut bahasa** dan **Ganti bahasa secara otomatis** aktif. Lihat [](#speech-voices-by-language).
 
 Di Android 14 dan lebih baru, Keyboard SandFly memiliki satu entri untuk setiap bahasa ini di pengalih keyboard Android, dan tata letak keyboard fisik berubah sesuai bahasanya. **Bahasa daftar kata** yang tidak dicentang berubah menjadi bahasa pertama yang dicentang. Jika keyboard tidak memiliki tata letak bawaan, Android memilih tata letak sesuai bahasa, seperti Spanyol untuk Español. Agar tata letak lain dipakai, buka **Mengetik** > **Keyboard fisik** > **Setelan keyboard fisik Android**, pilih keyboard, lalu pilih tata letak untuk setiap bahasa Keyboard SandFly. Memilih bahasa Keyboard SandFly di pengalih keyboard Android juga mengubah bahasanya. Di versi Android sebelumnya, tata letak yang disetel di setelan Android tetap sama untuk setiap bahasa.
 

@@ -130,6 +130,7 @@ Deze opdrachten staan in de categorie **Afbeeldings- en schermbeschrijvingen** i
 - **Tekst in afbeelding voorlezen** en **Tekst op scherm voorlezen**: lezen de tekst in het gefocuste item of op het hele scherm voor. Zie [](#descriptions-read-text).
 - **Ondertiteling voorlezen** en **Ondertiteling in gefocust item voorlezen**: zetten het voorlezen van ondertiteling aan of uit. Zie [](#descriptions-subtitles).
 - **Afbeelding van gefocust item delen** en **Screenshot delen**: maken een schermafbeelding van het gefocuste item of het hele scherm en openen daarmee het deelvenster van Android, om deze naar een andere app te sturen. Vereist Android 11 of hoger. Beveiligde vensters zijn zwart op de schermafbeelding.
+- **Screenshot van gefocust item opslaan**: slaat een schermafbeelding van het gefocuste item op als PNG-afbeelding in Pictures/Screenshots, waar de galerij deze met andere schermafbeeldingen toont. SandFly zegt "Screenshot opgeslagen", of "Screenshot mislukt". Vereist Android 11 of hoger. Op Android 14 en hoger zegt SandFly "Deze app blokkeert screenshots" in plaats van de afbeelding van een beveiligd venster op te slaan; vóór Android 14 zijn beveiligde vensters zwart op de afbeelding.
 - **AI-antwoord melden**: opent een probleemrapport met de laatste tekst die een AI-model gaf, zoals een beschrijving of een antwoord. Zie [](#help).
 
 Met SandFly Pro heeft de categorie ook de opdrachten van SandFly Pro: de opdrachten voor schermherkenning, **Scherm verkennen**, **Afbeelding verkennen**, **AI-agenttaak typen**, **Script bouwen met SandFly Pro** en de opdrachten voor bediening op afstand. **AI-agenttaak starten of stoppen** staat in de categorie **SandFly**. Zie [](#pro).
@@ -190,14 +191,14 @@ Het scherm heeft deze items:
 
 1. Ga naar **AI-diensten** en open de instellingen van een service, zoals **Instellingen voor Claude**.
 2. Voor **Andere dienst**, kies **Adres** en voer het adres in van een service met een OpenAI-compatibele chat-API en beeldinvoer. Het adres moet beginnen met `https://`.
-3. Kies het item voor de API-sleutel, zoals **Claude API-sleutel**. Kies **Sleutel ophalen** om de website van de service te openen en een sleutel te maken, als de service er een aanbiedt. Plak de sleutel en kies **Opslaan**.
+3. Kies het item voor de API-sleutel, zoals **Claude API-sleutel**. Kies **Sleutel ophalen** om de website van de service te openen en een sleutel te maken, als de service er een aanbiedt. Elk item voor een API-sleutel neemt meerdere sleutels aan, één per vak. **Sleutels plakken** voegt de sleutels op het klembord toe, één per regel, elk in een eigen vak. Wanneer een sleutel zijn gebruikslimiet bereikt, gebruikt SandFly de volgende sleutel; een sleutel waarvan de daglimiet is bereikt, wordt na middernacht Pacific-tijd weer gebruikt. Limieten gelden per project van een service, dus sleutels uit hetzelfde project delen één limiet. De voorwaarden van sommige services staan niet toe dat je meer sleutels of accounts gebruikt om hun limieten te omzeilen. Kies **Opslaan**.
 4. Kies het modelitem, zoals **Claude-model**. SandFly haalt de lijst met modellen voor je sleutel op. Kies een model, of kies **Voer een modelnaam in** en typ hem. Als de lijst niet kan worden opgehaald, toont SandFly waarom en opent een veld voor de modelnaam.
 
 Het veld **Modellen zoeken** boven de lijst, hier en bij **Gemini-instellingen**, toont alleen de modellen waarvan de naam of ID elk woord bevat dat je typt, en SandFly zegt hoeveel er zijn gevonden. **Automatisch**, **Geen** en **Voer een modelnaam in** staan alleen in de lijst zolang het veld leeg is.
 
 De lijst toont alleen modellen die chatverzoeken beantwoorden en, waar de service aangeeft welke modellen afbeeldingen accepteren, de modellen die afbeeldingen accepteren. Modellen voor spraak, transcriptie, het maken van afbeeldingen, embeddings en moderatie staan er niet in. Het model in gebruik staat er altijd in. Om een model te gebruiken dat er niet in staat, kies je **Voer een modelnaam in**.
 
-Een service is ingesteld zodra ze een adres, een API-sleutel en een model heeft. Als geen andere service in gebruik is, gebruikt SandFly een service zodra die is ingesteld. Om een sleutel te verwijderen, maak het veld leeg en kies **Opslaan**. Als de service in gebruik zijn sleutel of model verliest, gebruikt SandFly de volgende service die is ingesteld, of **Geen**.
+Een service is ingesteld zodra ze een adres, een API-sleutel en een model heeft. Als geen andere service in gebruik is, gebruikt SandFly een service zodra die is ingesteld. Om een sleutel te verwijderen, maak het vak leeg en kies **Opslaan**. Als de service in gebruik zijn sleutel of model verliest, gebruikt SandFly de volgende service die is ingesteld, of **Geen**.
 
 API-sleutels blijven op de telefoon: geëxporteerde instellingen bevatten ze niet. Zie [](#profiles).
 

@@ -1,6 +1,6 @@
 ## Hiển thị, chế độ tổng quan và cài đặt nhanh {#display}
 
-**Hiển thị** trong phần cài đặt SandFly đặt chỉ báo lấy tiêu điểm, hiệu ứng động trên màn hình và hình nền SandFly. Chương này cũng trình bày cách ẩn màn hình, độ sáng màn hình, chế độ tổng quan các ứng dụng gần đây của SandFly (**Tổng quan**), chế độ chia đôi màn hình và bảng cài đặt nhanh của SandFly (**Cài đặt nhanh**).
+**Hiển thị** trong phần cài đặt SandFly đặt chỉ báo lấy tiêu điểm, hiệu ứng động trên màn hình, độ sáng màn hình khi SandFly tắt và hình nền SandFly. Chương này cũng trình bày cách ẩn màn hình, độ sáng màn hình, chế độ tổng quan các ứng dụng gần đây của SandFly (**Tổng quan**), chế độ chia đôi màn hình và bảng cài đặt nhanh của SandFly (**Cài đặt nhanh**).
 
 ### Đổi chỉ báo lấy tiêu điểm {#display-focus-indicator}
 
@@ -55,6 +55,8 @@ Chế độ điều khiển chức năng đọc **Độ sáng** đổi độ sá
 2. Vuốt lên để làm màn hình sáng hơn, hoặc vuốt xuống để làm màn hình tối hơn.
 
 Mỗi bước đổi độ sáng 10 phần trăm của thanh trượt độ sáng hệ thống, và SandFly đọc mức mới, chẳng hạn như “Độ sáng 40 phần trăm.” SandFly cần quyền **Sửa đổi các tùy chọn cài đặt hệ thống** để đổi độ sáng, và mở màn hình Android để cấp quyền này trong lần đầu tiên. Khi độ sáng thích ứng đang bật, SandFly đọc “Hãy tắt độ sáng thích ứng để thay đổi độ sáng.”
+
+Khi độ sáng dưới 10 phần trăm, SandFly tăng độ sáng khi bạn tắt hoặc tạm dừng SandFly, để có thể nhìn thấy màn hình, và đặt lại độ sáng khi SandFly chạy lại. Mức được tăng lên là mức mà màn hình có trước khi chế độ điều khiển chức năng đọc **Độ sáng** hoặc thanh trượt độ sáng của bảng cài đặt nhanh SandFly giảm độ sáng lần gần nhất, nếu không thì là một nửa thanh trượt độ sáng hệ thống. Nếu bạn thay đổi độ sáng khi SandFly đang tắt, SandFly giữ mức của bạn. Để giữ nguyên độ sáng, tắt **Hiển thị** > **Tăng độ sáng khi SandFly tắt hoặc tạm dừng**. Bật theo mặc định. Không có gì thay đổi khi độ sáng thích ứng đang bật, hoặc khi không có quyền **Sửa đổi các tùy chọn cài đặt hệ thống**.
 
 ### Dùng SandFly làm hình nền {#display-wallpaper}
 

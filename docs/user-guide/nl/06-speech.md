@@ -181,7 +181,9 @@ Het scherm **Stemeffecten** heeft:
 - **Aparte effecten voor dit uitvoerapparaat**: getoond bij elke keuze behalve **Alle uitvoerapparaten**. Aan: het uitvoerapparaat of apparaat gebruikt zijn eigen voorinstelling, effecten en banden, die beginnen als de effecten die het eerder gebruikte. Uit: een uitvoerapparaat gebruikt die van **Alle uitvoerapparaten**, en een Bluetooth-apparaat die van **Bluetooth**; zijn eigen effecten blijven bewaard. Standaard uit.
 - **Voorinstelling**: **Vlak**, **Helderheid**, **Meer bas**, **Minder bas**, **Meer hoge tonen**, **Minder hoge tonen**, **Warme klank**, **Minder scherpte**, **Minder sisklanken**, **Kleine luidspreker** of **Diepe bas**, daarna je opgeslagen voorinstellingen. Een voorinstelling stelt de banden en de effecten in. De banden beginnen vlak en de effecten uit. Het wijzigen van een band of een effect zet **Voorinstelling** op **Aangepast**.
 - **Opslaan als voorinstelling**: slaat de banden en effecten op als een voorinstelling met een naam. Opgeslagen voorinstellingen worden vermeld voor **SandFly-standaard** en voor elk stemprofiel. Je kunt tot 50 voorinstellingen opslaan.
-- **Opgeslagen voorinstellingen**: hernoemt of verwijdert een opgeslagen voorinstelling. Het verwijderen van een voorinstelling verandert niets aan de stemeffecten die erop zijn ingesteld.
+- **Opgeslagen voorinstellingen**: toont de opgeslagen voorinstellingen, en daarna **Importeren uit bestand**. Kies een voorinstelling voor **Naam wijzigen**, **Verwijderen** of **Exporteren naar bestand**, wat de voorinstelling als bestand opslaat. **Importeren uit bestand** voegt de banden en effecten van een bestand dat met **Exporteren naar bestand** is opgeslagen toe als opgeslagen voorinstelling, met een naam die begint als de bestandsnaam. Het verwijderen van een voorinstelling verandert niets aan de stemeffecten die erop zijn ingesteld.
+- **Exporteren naar bestand**: slaat de banden en effecten van het gekozen uitvoerapparaat of apparaat op als bestand, om te gebruiken op een andere telefoon of met een andere stem.
+- **Importeren uit bestand**: vervangt de banden en effecten van het gekozen uitvoerapparaat of apparaat door die van een bestand dat met **Exporteren naar bestand** is opgeslagen. **Stemeffecten gebruiken** en **Aparte effecten voor dit uitvoerapparaat** veranderen niet.
 - **Bascompressie**, **Stemcompressie** en **Hogetonencompressie**: **Uit**, **Laag**, **Gemiddeld** of **Hoog**. Elk comprimeert spraak in zijn bereik, onder 200 Hz, 200 Hz tot 4 kHz, of boven 4 kHz, en verhoogt het niveau ervan, zodat stille delen van het bereik luider worden. **Diepe bas** gebruikt **Bascompressie** op **Gemiddeld**.
 - **Equalizer**: een schuifregelaar voor elke band: 64 Hz, 125 Hz, 250 Hz, 500 Hz, 1 kHz, 2 kHz, 3 kHz, 4 kHz, 6 kHz, 8 kHz en 16 kHz, elk van -12 dB tot +12 dB.
 
@@ -258,18 +260,22 @@ Om een item toe te voegen:
 1. Ga naar **Spraak** > **Spraakwoordenboek**.
 2. Kies **Vervanging toevoegen**.
 3. Voer in **Tekst** de tekst in om te zoeken. Voer in **Uitspreken als** in wat er in plaats daarvan moet worden gezegd. Laat **Uitspreken als** leeg om de tekst weg te laten.
-4. Om het item in maar één app te gebruiken, kies je **Alle apps** onder **App**, en dan de app.
-5. Kies in **Tekst-naar-spraak-engine** **Alle engines**, of de engine waarvoor het item is.
+4. Om het item in maar één app te gebruiken, kies je **App: Alle apps**, en dan de app.
+5. Kies in **Tekst-naar-spraak-engine: Alle engines** **Alle engines**, of de engine waarvoor het item is.
 6. Kies **Alleen hele woorden**, standaard aan, om alleen hele woorden te matchen, en **Reguliere expressie** om een reguliere expressie te matchen. Zie [](#speech-regular-expressions).
 7. Kies **OK**.
 
 Het scherm vermeldt **Alle apps**, en dan elke app met items, op naam, met het aantal items. Kies er een om de items ervan te openen. **Vervanging toevoegen** op dat scherm voegt een item toe voor die app, of voor **Alle apps**.
+
+**Alle apps** en elke app hebben de toegankelijkheidsacties **Verwijderen**, die hun items na een vraag verwijdert, en **Exporteren naar bestand**, die alleen hun items opslaat. **Alle apps** heeft ook **Importeren uit bestand**. Na **Verwijderen** bij een app gaat de focus naar de volgende app, of naar de vorige als het de laatste was.
 
 Kies een item voor **Bewerken**, **Kies een app** en **Verwijderen**. **Kies een app** beperkt het item tot één app, of **Alle apps**. Een item voor één app geldt terwijl een venster van die app het laatst getoonde venster is. Items worden toegepast in de volgorde waarin ze zijn toegevoegd, voor welke app ze ook zijn.
 
 Een item voor één tekst-naar-spraak-engine geldt alleen voor tekst die die engine uitspreekt: als engine van SandFly, als de engine waarnaar SandFly overschakelt wanneer een engine faalt, of als de engine van een stemprofiel dat de tekst uitspreekt, zoals een profiel dat is gekozen in **Stem voor feedback van opdrachten en tekstbewerking**, **Emoji-stem** of **Stemmen per taal**. Voor die engine vervangt het de items voor **Alle engines** die dezelfde tekst vinden. Items voor één engine worden toegepast na de items voor alle engines.
 
 **Importeren uit bestand** en **Exporteren naar bestand** laden en bewaren de items als een bestand, met de app en de tekst-naar-spraak-engine van elk item. Zie [](#api-item-files).
+
+**Arabische diakritische tekens en lettervormen negeren**, standaard uit, laat items zonder **Reguliere expressie** overeenkomen met Arabische tekst zonder de diakritische tekens (tashkeel) en tatweel, met أ, إ, آ en ٱ als ا, en ى als ي. Eén item dekt dan elke schrijfwijze van het woord, zoals أحمد, احمد en أَحْمَد. De diakritische tekens van de laatste letter van een overeenkomst worden mee vervangen; de tekst eromheen behoudt zijn diakritische tekens. De instelling staat op het scherm **Spraakwoordenboek** wanneer SandFly of het apparaat in het Arabisch is, of wanneer een item Arabische tekst heeft.
 
 Om tekst zonder de items uit te spreken, zoals om te horen hoe de spraakengine een woord uitspreekt, zet je **Spraak** > **Spraakwoordenboek gebruiken** uit. De items blijven bewaard. De opdracht **Spraakwoordenboek aan- of uitzetten**, in de categorie **Spraak**, zet de instelling aan of uit en meldt "Spraakwoordenboek aan" of "Spraakwoordenboek uit". Het symbolenwoordenboek blijft gelden terwijl het spraakwoordenboek uit staat.
 
@@ -347,7 +353,7 @@ De groep **Spraak stoppen** bepaalt wat spraak stopt:
 - **Spraak onderbreken tijdens typen**: wanneer een teken dat op een fysiek toetsenbord wordt getypt spraak stopt. **Altijd**, de standaardwaarde, **In bewerkingsvelden**, of **Bij toetsenbordecho**, alleen wanneer de toetsenbordecho het teken of het woord dat het afsluit uitspreekt. Niet op horloges.
 - **Spraak onderbreken bij Enter**: Enter op een fysiek toetsenbord stopt spraak. Standaard aan. Niet op horloges.
 - **Afstandssensor afdekken om spraak te stoppen**: het afdekken van de afstandssensor stopt spraak. Standaard uit. Niet op tv's en niet op apparaten zonder afstandssensor.
-- **Stil tijdens het opnemen**: terwijl een app opneemt zonder dat er een koptelefoon is aangesloten, spreekt SandFly alleen binnen 2 seconden na een aanraking, gebaar, toets of brailleinvoer, en is stil voor andere spraak, zoals meldingen, zodat deze niet wordt opgenomen. Standaard uit.
+- **Stil tijdens het opnemen**: terwijl een app opneemt zonder dat er een koptelefoon is aangesloten, spreekt SandFly alleen binnen 2 seconden na een aanraking, gebaar, toets of brailleinvoer, en is stil voor andere spraak, zoals meldingen, en voor zijn geluiden, zodat deze niet worden opgenomen. Trillingen worden nog steeds afgespeeld. Standaard uit.
 
 Op een fysiek toetsenbord stopt elke toets behalve de controletoetsen, vergrendeltoetsen en de volumetoetsen spraak, en zo ook alle sneltoetsen met Ctrl, Alt of Meta. Getypte tekens en Enter volgen de instellingen hierboven. Spatie buiten een bewerkbaar veld stopt spraak altijd.
 
@@ -355,7 +361,7 @@ Terwijl een andere app opneemt vanaf de microfoon en tijdens gesprekken, spreekt
 
 Zonder koptelefoon stopt SandFly met spreken wanneer een app een halve seconde spraakinvoer heeft opgenomen, zoals bij dicteren of een spraakassistent.
 
-Zonder koptelefoon, wanneer een app begint op te nemen terwijl je een knop ingedrukt houdt met dubbeltikken en vasthouden, zoals de knop voor spraakberichten in WhatsApp, stopt SandFly met spreken en zegt niets meer tot je het scherm weer aanraakt, een gebaar maakt of op een toets drukt, wat **Stil tijdens het opnemen** ook is. De vinger van de knop optillen, wat de opname in WhatsApp vergrendelt, telt niet.
+Zonder koptelefoon, wanneer een app begint op te nemen terwijl je een knop ingedrukt houdt met dubbeltikken en vasthouden, zoals de knop voor spraakberichten in WhatsApp, stopt SandFly met spreken en zegt niets meer, en speelt geen geluiden af voor wat het weglaat, tot je het scherm weer aanraakt, een gebaar maakt of op een toets drukt, wat **Stil tijdens het opnemen** ook is. De vinger van de knop optillen, wat de opname in WhatsApp vergrendelt, telt niet.
 
 Het scherm gaat niet uit door de time-out terwijl SandFly spreekt, en de time-out van het scherm begint opnieuw wanneer de spraak eindigt. Op het vergrendelscherm houden alleen de spraak van het gefocuste item en afbeeldingsbeschrijvingen het scherm aan, en het voorlezen van meldingen nooit. Het scherm uitzetten, met de aan/uit-knop of door de time-out, stopt spraak.
 

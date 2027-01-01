@@ -75,7 +75,7 @@ SandFly 朗读译文。要恢复原文，在更改文本或选中其中任何部
 - **将目标语言的文本翻译为**：为已是目标语言的文本设置第二种语言，或**不翻译**（默认）。例如，能读德语和英语的英语使用者可在此选择德语。仅在**源语言**为**检测语言**时显示。
 - **交换语言**：交换**源语言**和**目标语言**的语言，SandFly 说出新的语言组合。仅在**源语言**为一种语言时显示。
 
-使用**端侧（ML Kit）**时，列表显示端侧翻译支持的语言。语言检测在手机上运行。首次使用时，SandFly 可能说 “Language detection is downloading. Try again in a moment.”（语言检测正在下载。请稍后再试。）
+使用**端侧（ML Kit）**时，列表显示端侧翻译支持的语言。语言检测在手机上运行。巴什基尔语仅在使用 **Google Cloud Translation**、**Microsoft Translator** 和不是手机上模型的 **AI 服务**时列出。首次使用时，SandFly 可能说 “Language detection is downloading. Try again in a moment.”（语言检测正在下载。请稍后再试。）
 
 ### 端侧语言 {#translation-on-device}
 

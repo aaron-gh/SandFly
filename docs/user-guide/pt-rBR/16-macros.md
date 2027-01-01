@@ -15,7 +15,7 @@ Você cria macros em **Macros**, nos ajustes do SandFly, adicionando etapas ou g
 
 Para criar as etapas fazendo-as em vez de adicioná-las, consulte [](#macros-record).
 
-Para criar uma macro que é executada somente no app em primeiro plano, abra o menu do SandFly e escolha **Adicionar macro para este app**, ou execute o comando de mesmo nome. O SandFly abre a lista das macros desse app em **Macros** e pede o nome da nova macro. O item não é mostrado na tela de bloqueio nem enquanto o SandFly está em primeiro plano.
+Para criar uma macro que é executada somente no app em primeiro plano, abra o menu do SandFly e escolha **Adicionar macro para este app**, ou execute o comando de mesmo nome. O SandFly abre a lista das macros desse app em **Macros** e pede o nome da nova macro. O item não é mostrado na tela de bloqueio nem enquanto o SandFly está em primeiro plano. **Adicionar macro** na categoria **Macros** da tela de um app em **Gestos** > **Gestos em apps** faz o mesmo para esse app; consulte [](#gestures-in-apps).
 
 ### A tela Macros {#macros-screen}
 
@@ -33,6 +33,8 @@ A tela **Macros** tem:
 - **Apps**: cada app que tem macros, com o número de macros dele. Escolha um app para abrir a lista dele.
 
 A lista de um app tem **Adicionar macro**, **Adicionar pasta**, **Exportar para arquivo**, as pastas das macros desse app e as macros dele que não estão em uma pasta.
+
+Cada macro de uma lista tem as ações de acessibilidade **Mover para cima**, **Mover para baixo**, **Mover para o início**, **Mover para o fim** e **Mover antes de…**, que a movem nessa lista. **Mover antes de…** lista as outras macros da lista e move a macro para logo antes da que você escolher. Uma macro movida vai para logo antes ou depois da macro que ela ultrapassa, também no menu **Ações**, no menu da pasta dela e na categoria **Macros** de **Comandos**.
 
 As macros também são salvas nos backups dos ajustes. Consulte [](#profiles).
 

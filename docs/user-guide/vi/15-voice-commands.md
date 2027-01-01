@@ -19,6 +19,15 @@ Không dùng được lệnh thoại khi màn hình bị khoá hoặc trong khi 
 
 Lệnh **Bắt đầu lệnh thoại** cũng có trong danh mục **Thao tác trên hệ thống**, nên một phím tắt hoặc một mục trình đơn có thể chạy lệnh này. Để thêm lệnh này vào trình đơn SandFly, xem [](#commands-edit-menu).
 
+### Nhập lệnh {#voice-commands-typed}
+
+**Nhập lệnh bằng chữ nổi** và **Nhập lệnh trên bàn phím**, trong nhóm **Thao tác trên hệ thống** của **Lệnh**, nhận lệnh thoại dưới dạng văn bản thay vì lời nói. Theo mặc định, cả hai lệnh đều không có cử chỉ hoặc phím tắt. Văn bản chạy giống như khi nói cùng các từ đó, với cùng phản hồi bằng lời nói: tên lệnh, tên của macro, trình đơn tuỳ chỉnh và lệnh tập lệnh, lệnh thoại tuỳ chỉnh, các mẫu cụm từ như "gọi Anna" hoặc "mở Telegram", chuỗi lệnh, và dịch vụ AI khi **Hiểu lệnh thoại bằng AI** bật. Xem [](#voice-commands-phrases). Lệnh được nhập không cần micrô, và không dùng được khi màn hình bị khoá.
+
+- **Nhập lệnh bằng chữ nổi** hiển thị bề mặt chữ nổi trên toàn bộ màn hình. Xem [](#braille-commands-command-line).
+- **Nhập lệnh trên bàn phím** mở một trường ở đầu màn hình cho bàn phím vật lý. SandFly thông báo từng ký tự được nhập. Backspace xoá ký tự cuối cùng, Mũi tên lên và Mũi tên xuống chuyển đến các lệnh cũ hơn và mới hơn đã nhập trước đó, và Enter chạy lệnh. Escape đóng trường mà không chạy lệnh, và SandFly thông báo "Đã đóng mục nhập lệnh". Khi trường đang mở, các phím không được chuyển đến ứng dụng trên màn hình, trừ các phím được nhấn cùng Phím SandFly, Ctrl, Meta hoặc Alt trái. Chạm vào màn hình, một ứng dụng khác mở ra và màn hình tắt sẽ đóng trường.
+
+SandFly giữ 20 lệnh gần nhất được nhập bằng chữ nổi hoặc trên bàn phím cho đến khi SandFly dừng. Các lệnh này không được lưu.
+
 ### Những gì bạn có thể nói {#voice-commands-phrases}
 
 SandFly xử lý những gì bạn nói theo thứ tự sau:

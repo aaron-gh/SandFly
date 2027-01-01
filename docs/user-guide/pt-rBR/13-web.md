@@ -100,7 +100,7 @@ Com **Controles de leitura** > **Alterar o controle de leitura automaticamente**
 
 ### Modo de navegação {#web-browse-mode}
 
-O modo de navegação muda o que as teclas de um teclado físico e os comandos de um mostrador braille fazem. Com o modo de navegação ativado, teclas isoladas movem por elemento, como H para o próximo título, em vez de ir para a página. Com o modo de navegação desativado, as teclas vão para a página, para digitar em campos de edição e para controles que usam as teclas de seta. O SandFly diz "Modo de navegação ativado" ou "Modo de navegação desativado" quando ele muda. **Verbosidade** > **Anunciar quando o modo de navegação é ativado ou desativado** define **Tocar som** para tocar um som no lugar, ou **Desativado**.
+O modo de navegação muda o que as teclas de um teclado físico e os comandos de um mostrador braille fazem. Com o modo de navegação ativado, teclas isoladas movem por elemento, como H para o próximo título, em vez de ir para a página. Com o modo de navegação desativado, as teclas vão para a página, para digitar em campos de edição e para controles que usam as teclas de seta. O SandFly diz "Modo de navegação ativado" ou "Modo de navegação desativado" quando ele muda. **Verbosidade** > **Anunciar quando o modo de navegação é ativado ou desativado** define **Tocar som** para tocar um som no lugar, **Tocar som e falar** para os dois, ou **Desativado**.
 
 Para ativar ou desativar o modo de navegação, use o comando **Ativar ou desativar o modo de navegação**, na categoria **Web**, que você pode atribuir a um gesto. Cada mapa de teclas também tem um atalho de teclado para ele. Consulte [](#keyboards).
 

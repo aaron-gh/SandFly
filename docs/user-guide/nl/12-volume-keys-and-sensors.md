@@ -1,6 +1,6 @@
 ## Volumetoetsen en sensoren {#buttons}
 
-**Volumetoetsen** in Instellingen voor SandFly stelt in wat de volumetoetsen doen terwijl SandFly aanstaat: schuifregelaars aanpassen, de cursor bewegen, opdrachten uitvoeren, en de feedback bij volumewijzigingen. Het laatste deel van dit hoofdstuk noemt de functies die de sensoren van de telefoon gebruiken.
+**Volumetoetsen** in Instellingen voor SandFly stelt in wat de volumetoetsen doen terwijl SandFly aanstaat: schuifregelaars aanpassen, de cursor bewegen, door tekst bewegen, opdrachten uitvoeren, en de feedback bij volumewijzigingen. Het laatste deel van dit hoofdstuk noemt de functies die de sensoren van de telefoon gebruiken.
 
 ### Volumetoetsen en spraakvolume {#buttons-speech-volume}
 
@@ -12,8 +12,11 @@ Beide volumetoetsen samen indrukken ontgrendelt de aanraking terwijl de aanrakin
 
 - **Volumetoetsen passen schuifregelaars aan**: als een schuifregelaar focus heeft, wijzigen volume omhoog en volume omlaag de waarde ervan in plaats van het volume, en SandFly spreekt de nieuwe waarde uit. Houd een toets ingedrukt om de waarde te blijven wijzigen. Standaard uit.
 - **Volumetoetsen verplaatsen de cursor**: als een tekstveld focus heeft, beweegt volume omhoog de cursor een teken terug en volume omlaag een teken verder, en SandFly spreekt het teken uit. Standaard uit.
+- **Volumetoetsen bewegen door tekst**: terwijl de leesinstelling **Tekens**, **Woorden**, **Regels**, **Zinnen** of **Alinea's** is, gaat volume omhoog naar het vorige teken, woord, regel, zin of alinea en volume omlaag naar het volgende, zoals omhoog en omlaag swipen met die leesinstelling doet. In een tekstveld verplaatst dit de cursor. Hetzelfde geldt terwijl je door de tekst van een item beweegt volgens de navigatie-instelling, zoals met **Volgende volgens navigatie-instelling** op een toetsenbord. Met elke andere leesinstelling wijzigen de volumetoetsen het volume. Standaard uit.
 
-Als een toets ook een opdracht heeft voor een van zijn drukken (zie [](#buttons-commands)), voeren de drukken hun opdrachten uit, en een druk zonder opdracht past de schuifregelaar aan of beweegt de cursor zodra hij eindigt, in plaats van het volume te wijzigen.
+Als een schuifregelaar focus heeft, gaat **Volumetoetsen passen schuifregelaars aan** voor; in een tekstveld gaat **Volumetoetsen bewegen door tekst** voor **Volumetoetsen verplaatsen de cursor**.
+
+Als een toets ook een opdracht heeft voor een van zijn drukken (zie [](#buttons-commands)), voeren de drukken hun opdrachten uit, en een druk zonder opdracht past de schuifregelaar aan, beweegt door tekst of beweegt de cursor zodra hij eindigt, in plaats van het volume te wijzigen.
 
 Als de focus op iets anders staat, of het scherm uit is, wijzigen de volumetoetsen het volume zoals gewoonlijk. Met een vinger op het scherm of tijdens doorlopend lezen wijzigen ze nog steeds het spraakvolume.
 
@@ -60,7 +63,7 @@ Beide instellingen laten de toetsen aan Android terwijl het scherm uit is, tijde
 
 ### Volumetoetsen negeren in apps {#buttons-ignored-apps}
 
-**Volumetoetsen negeren in apps** toont de apps, elk met een selectievakje. Terwijl een aangevinkte app op de voorgrond staat, laat SandFly elke druk op en elk loslaten van een volumetoets aan Android. De drukken voeren geen opdrachten uit, wijzigen het spraakvolume niet, ook niet met een vinger op het scherm, en passen geen schuifregelaars aan en bewegen de cursor niet. **SandFly verwerkt elke druk op een volumetoets** en **Volumepaneel verbergen** gelden dan niet. Gebruik dit voor apps die de volumetoetsen zelf gebruiken, zoals een andere schermlezer. Beide volumetoetsen indrukken ontgrendelt nog steeds de aanraking terwijl de aanraking vergrendeld is (zie [](#touch-lock)), en **Volumetoets om te hervatten** hervat SandFly nog steeds terwijl het is gepauzeerd (zie [](#pause-resume)). Standaard zijn er geen apps aangevinkt.
+**Volumetoetsen negeren in apps** toont de apps, elk met een selectievakje. Terwijl een aangevinkte app op de voorgrond staat, laat SandFly elke druk op en elk loslaten van een volumetoets aan Android. De drukken voeren geen opdrachten uit, wijzigen het spraakvolume niet, ook niet met een vinger op het scherm, en passen geen schuifregelaars aan, bewegen niet door tekst en bewegen de cursor niet. **SandFly verwerkt elke druk op een volumetoets** en **Volumepaneel verbergen** gelden dan niet. Gebruik dit voor apps die de volumetoetsen zelf gebruiken, zoals een andere schermlezer. Beide volumetoetsen indrukken ontgrendelt nog steeds de aanraking terwijl de aanraking vergrendeld is (zie [](#touch-lock)), en **Volumetoets om te hervatten** hervat SandFly nog steeds terwijl het is gepauzeerd (zie [](#pause-resume)). Standaard zijn er geen apps aangevinkt.
 
 ### Sneltoetsen voor volumetoetsen met het scherm uit {#buttons-screen-off}
 
@@ -89,14 +92,16 @@ Samsung-telefoons, en enkele andere telefoons, wijzigen het spraakvolume als je 
 
 - **Uit**.
 - **Toon**: een korte toon bij elke volumestap, op het volume dat wordt gewijzigd.
-- **Spraak**: het volume dat is gewijzigd en het nieuwe niveau, zoals "Mediavolume ingesteld op 60 procent", na de laatste stap. Dit is de standaardinstelling.
+- **Spraak**: het nieuwe niveau en het volume dat is gewijzigd, zoals "60 procent, Muziekvolume", na de laatste stap. Dit is de standaardinstelling. Wanneer hetzelfde volume binnen 3 seconden opnieuw wijzigt, wordt alleen het niveau gezegd, zoals "50 procent". De naam wordt opnieuw gezegd bij een ander volume of na een pauze.
 - **Toon en spraak**.
 
 Met een toon zet **Toon dempen tijdens afspelen van media** de toon uit terwijl een app media afspeelt. Met spraak zet **Spraak dempen tijdens afspelen van media** de aankondiging uit terwijl een app media afspeelt, en **Spraak onderbreken om het volume te melden** stopt de spraak die wordt afgespeeld om het volume aan te kondigen. De twee media-schakelaars staan standaard uit, en **Spraak onderbreken om het volume te melden** staat standaard aan.
 
+Met spraak meldt **Volumewijzigingen uitspreken terwijl het scherm vergrendeld is** het volume terwijl het vergrendelscherm wordt getoond. Als dit uit staat, worden volumewijzigingen op het vergrendelscherm niet gemeld; de toon speelt nog wel, indien gekozen. Standaard aan.
+
 Met spraak laat **Spraakvolume stil wijzigen tijdens spreken** de aankondiging weg wanneer de volumetoetsen het spraakvolume wijzigen terwijl SandFly spreekt of spraak in de wachtrij heeft, zodat spraak doorgaat op het nieuwe volume. Drukken die elkaar binnen een seconde opvolgen, tellen als één reeks, die stil blijft nadat de spraak eindigt. De toon speelt nog wel, indien gekozen. Drukken terwijl een vinger op het scherm staat, drukken terwijl SandFly stil is, en wijzigingen vanuit het volumepaneel of apps worden wel aangekondigd. Buiten doorlopend lezen wijzigen de toetsen het spraakvolume terwijl SandFly spreekt alleen met **Volumetoetsen wijzigen spraakvolume tijdens spreken** aan. Standaard uit.
 
-Volumewijzigingen die SandFly maakt, zoals met een volumeopdracht, krijgen geen feedback. Volumewijzigingen die andere apps maken, krijgen die wel. Er is geen toon tijdens een gesprek of terwijl SandFly is gepauzeerd.
+Volumewijzigingen die SandFly maakt, zoals met een volumeopdracht, krijgen geen feedback. Volumewijzigingen die andere apps maken, krijgen die wel. Tijdens een telefoongesprek, en terwijl een gesprek overgaat, is er geen toon en geen aankondiging. Er is geen toon tijdens een gesprek van een app of terwijl SandFly is gepauzeerd.
 
 ### Sensoren {#buttons-sensors}
 

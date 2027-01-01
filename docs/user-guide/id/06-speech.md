@@ -181,7 +181,9 @@ Layar **Efek ucapan** berisi:
 - **Efek terpisah untuk output ini**: ditampilkan untuk setiap pilihan kecuali **Semua output**. Jika aktif, output atau perangkat memakai preset, efek, dan pita khusus, yang awalnya sama dengan setelan yang dipakai sebelumnya. Jika nonaktif, output memakai setelan **Semua output**, dan perangkat Bluetooth memakai setelan **Bluetooth**; setelan khusus output tetap disimpan. Nonaktif secara default.
 - **Preset**: **Datar**, **Kejernihan**, **Penguat bass**, **Kurangi bass**, **Penguat treble**, **Kurangi treble**, **Hangat**, **Kurangi kekasaran**, **Kurangi desis**, **Speaker kecil**, atau **Bass dalam**, diikuti preset tersimpan Anda. Preset menyetel pita dan efek. Pita dimulai dalam posisi datar dan efek dalam keadaan nonaktif. Mengubah satu pita atau satu efek menyetel **Preset** ke **Kustom**.
 - **Simpan sebagai preset**: menyimpan pita dan efek sebagai preset dengan nama tertentu. Preset tersimpan ditampilkan di **Default SandFly** dan setiap profil suara. Anda dapat menyimpan hingga 50 preset.
-- **Preset tersimpan**: mengganti nama atau menghapus preset tersimpan. Menghapus preset tidak mengubah efek ucapan yang disetel ke preset tersebut.
+- **Preset tersimpan**: mencantumkan preset tersimpan, lalu **Impor dari file**. Pilih sebuah preset untuk **Ganti nama**, **Hapus**, atau **Ekspor ke file**, yang menyimpan preset itu sebagai file. **Impor dari file** menambahkan pita dan efek dari file yang disimpan dengan **Ekspor ke file** sebagai preset tersimpan, dengan nama yang awalnya sama dengan nama file. Menghapus preset tidak mengubah efek ucapan yang disetel ke preset tersebut.
+- **Ekspor ke file**: menyimpan pita dan efek dari output atau perangkat yang dipilih sebagai file, untuk dipakai di ponsel lain atau dengan suara lain.
+- **Impor dari file**: mengganti pita dan efek dari output atau perangkat yang dipilih dengan pita dan efek dari file yang disimpan dengan **Ekspor ke file**. **Gunakan efek ucapan** dan **Efek terpisah untuk output ini** tidak berubah.
 - **Kompresi bass**, **Kompresi vokal**, dan **Kompresi treble**: **Nonaktif**, **Rendah**, **Sedang**, atau **Tinggi**. Masing-masing mengompresi ucapan dalam rentangnya, di bawah 200 Hz, 200 Hz hingga 4 kHz, atau di atas 4 kHz, dan menaikkan levelnya, sehingga bagian yang pelan dalam rentang tersebut menjadi lebih keras. **Bass dalam** menggunakan **Kompresi bass** pada **Sedang**.
 - **Equalizer**: penggeser untuk setiap pita: 64 Hz, 125 Hz, 250 Hz, 500 Hz, 1 kHz, 2 kHz, 3 kHz, 4 kHz, 6 kHz, 8 kHz, dan 16 kHz, masing-masing dari -12 dB hingga +12 dB.
 
@@ -258,18 +260,22 @@ Untuk menambahkan entri:
 1. Buka **Ucapan** > **Kamus ucapan**.
 2. Pilih **Tambahkan pengganti**.
 3. Di **Teks**, masukkan teks yang ingin dicari. Di **Ucapkan sebagai**, masukkan teks penggantinya. Kosongkan **Ucapkan sebagai** untuk menghilangkan teks tersebut dari ucapan.
-4. Untuk menggunakan entri di satu aplikasi saja, pilih **Semua aplikasi** di bawah **Aplikasi**, lalu pilih aplikasi.
-5. Di **Mesin text-to-speech**, pilih **Semua mesin**, atau mesin yang dituju entri tersebut.
+4. Untuk menggunakan entri di satu aplikasi saja, pilih **Aplikasi: Semua aplikasi**, lalu pilih aplikasi.
+5. Di **Mesin text-to-speech: Semua mesin**, pilih **Semua mesin**, atau mesin yang dituju entri tersebut.
 6. Pilih **Hanya kata utuh** (aktif secara default) agar hanya cocok dengan kata utuh, dan **Ekspresi reguler** untuk mencocokkan ekspresi reguler. Lihat [](#speech-regular-expressions).
 7. Pilih **Oke**.
 
 Layar ini mencantumkan **Semua aplikasi**, lalu setiap aplikasi yang memiliki entri, menurut nama, beserta jumlah entrinya. Pilih salah satu untuk membuka entrinya. **Tambahkan pengganti** di layar entri menambahkan entri untuk aplikasi tersebut atau untuk **Semua aplikasi**.
+
+**Semua aplikasi** dan setiap aplikasi memiliki tindakan aksesibilitas **Hapus**, yang menghapus entrinya setelah meminta konfirmasi, dan **Ekspor ke file**, yang hanya menyimpan entrinya. **Semua aplikasi** juga memiliki **Impor dari file**. Setelah **Hapus** pada sebuah aplikasi, fokus berpindah ke aplikasi berikutnya, atau ke aplikasi sebelumnya jika aplikasi itu yang terakhir.
 
 Pilih sebuah entri untuk **Edit**, **Pilih aplikasi**, dan **Hapus**. **Pilih aplikasi** membatasi entri ke satu aplikasi, atau **Semua aplikasi**. Entri untuk satu aplikasi berlaku saat jendela aplikasi tersebut adalah jendela terakhir yang ditampilkan. Entri diterapkan sesuai urutan penambahannya, apa pun aplikasinya.
 
 Entri khusus satu mesin text-to-speech hanya berlaku pada teks yang diucapkan mesin tersebut, baik sebagai mesin SandFly, sebagai mesin pengganti saat mesin lain gagal, maupun sebagai mesin profil suara yang mengucapkan teks itu, seperti profil yang dipilih di **Suara untuk respons perintah dan pengeditan teks**, **Suara emoji**, atau **Suara menurut bahasa**. Pada mesin tersebut, entri ini menggantikan entri **Semua mesin** yang mencari teks yang sama. Entri khusus mesin diterapkan setelah entri semua mesin.
 
 **Impor dari file** dan **Ekspor ke file** memuat dan menyimpan entri sebagai file, beserta aplikasi dan mesin text-to-speech setiap entri. Lihat [](#api-item-files).
+
+**Abaikan diakritik dan bentuk huruf Arab**, nonaktif secara default, membuat entri tanpa **Ekspresi reguler** cocok dengan teks Arab tanpa diakritiknya (tasykil) dan tatweel, dengan أ, إ, آ, dan ٱ sebagai ا, serta ى sebagai ي. Satu entri lalu mencakup setiap cara penulisan kata itu, seperti أحمد, احمد, dan أَحْمَد. Diakritik huruf terakhir dari teks yang cocok ikut diganti; teks di sekitarnya tetap memiliki diakritiknya. Setelan ini ada di layar **Kamus ucapan** saat SandFly atau perangkat memakai bahasa Arab, atau saat sebuah entri berisi teks Arab.
 
 Agar teks diucapkan tanpa entri kamus, misalnya saat Anda ingin mendengar cara mesin ucapan melafalkan sebuah kata, nonaktifkan **Ucapan** > **Gunakan kamus ucapan**. Entri tetap disimpan. Perintah **Aktifkan atau nonaktifkan kamus ucapan**, di kategori **Ucapan**, mengaktifkan atau menonaktifkan setelan ini dan mengucapkan "Kamus ucapan aktif" atau "Kamus ucapan nonaktif". Kamus simbol tetap berlaku selama kamus ucapan nonaktif.
 
@@ -347,7 +353,7 @@ Grup **Menghentikan ucapan** mengatur hal yang menghentikan ucapan:
 - **Hentikan ucapan saat mengetik**: kapan karakter yang diketik pada keyboard fisik menghentikan ucapan. **Selalu** (default), **Di kolom teks**, atau **Pada gema keyboard**, yaitu hanya saat gema keyboard mengucapkan karakter tersebut atau kata yang diakhirinya. Tidak tersedia di jam tangan.
 - **Hentikan ucapan saat menekan Enter**: menekan Enter pada keyboard fisik menghentikan ucapan. Aktif secara default. Tidak tersedia di jam tangan.
 - **Tutupi sensor jarak untuk menghentikan ucapan**: menutupi sensor jarak akan menghentikan ucapan. Nonaktif secara default. Tidak ditampilkan di TV atau perangkat tanpa sensor jarak.
-- **Senyap saat merekam**: saat sebuah aplikasi merekam tanpa headphone terhubung, SandFly hanya berbicara dalam 2 detik setelah sentuhan, gerakan, penekanan tombol, atau input braille, dan diam untuk ucapan lain seperti notifikasi agar tidak ikut terekam. Nonaktif secara default.
+- **Senyap saat merekam**: saat sebuah aplikasi merekam tanpa headphone terhubung, SandFly hanya berbicara dalam 2 detik setelah sentuhan, gerakan, penekanan tombol, atau input braille, dan diam untuk ucapan lain seperti notifikasi, serta tidak memutar suaranya, agar tidak ikut terekam. Getaran tetap diputar. Nonaktif secara default.
 
 Pada keyboard fisik, setiap tombol kecuali tombol pengubah, tombol pengunci (lock), dan tombol volume akan menghentikan ucapan, demikian juga semua pintasan dengan Ctrl, Alt, atau Meta. Karakter yang diketik dan tombol Enter mengikuti setelan di atas. Spasi di luar kolom teks selalu menghentikan ucapan.
 
@@ -355,7 +361,7 @@ Saat aplikasi lain merekam dari mikrofon dan selama panggilan berlangsung, SandF
 
 Tanpa headphone, SandFly berhenti berbicara setelah sebuah aplikasi merekam input suara selama setengah detik, seperti saat dikte atau memakai asisten suara.
 
-Tanpa headphone, saat sebuah aplikasi mulai merekam ketika Anda menahan tombol dengan ketuk dua kali lalu tahan, seperti tombol pesan suara di WhatsApp, SandFly berhenti berbicara dan tetap diam sampai Anda kembali menyentuh layar, membuat gerakan, atau menekan tombol, apa pun setelan **Senyap saat merekam**. Mengangkat jari dari tombol, yang mengunci perekaman di WhatsApp, tidak dihitung.
+Tanpa headphone, saat sebuah aplikasi mulai merekam ketika Anda menahan tombol dengan ketuk dua kali lalu tahan, seperti tombol pesan suara di WhatsApp, SandFly berhenti berbicara dan tetap diam, serta tidak memutar suara untuk apa yang dilewatinya, sampai Anda kembali menyentuh layar, membuat gerakan, atau menekan tombol, apa pun setelan **Senyap saat merekam**. Mengangkat jari dari tombol, yang mengunci perekaman di WhatsApp, tidak dihitung.
 
 Layar tidak mati karena waktu tunggu selama SandFly berbicara, dan hitungan waktu tunggu layar dimulai ulang saat ucapan selesai. Di layar kunci, hanya ucapan item yang difokuskan dan deskripsi gambar yang membuat layar tetap menyala, sedangkan pembacaan notifikasi tidak pernah. Mematikan layar, dengan tombol daya atau karena waktu tunggu habis, akan menghentikan ucapan.
 

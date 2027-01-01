@@ -53,7 +53,7 @@ En los relojes:
 - **Historial de versiones** y **Política de Privacidad** muestran la dirección de la página cuando el reloj no tiene navegador.
 - Las macros no ofrecen los pasos **Abrir página de configuración**, **Establecer volumen**, **Establecer modo de timbre**, **Presionar teclas**, **Mostrar mensaje**, **Descargar vínculo**, **Traducir texto** y **Compartir texto**. Consulta [](#macros).
 
-Estas funciones no están disponibles en relojes y su configuración no aparece: scripts, marcadores de lugar, la cuadrícula de la pantalla, NVDA remoto, el toque directo, **Doble toque toca la pantalla**, el toque en la parte posterior, sacudir, la configuración de gestos de borde y de esquina, los gestos **Mantener presionado y hacer un gesto** y **Tocar y luego deslizar**, el teclado braille, el teclado de escritura a mano, el teclado de SandFly, la IA en el dispositivo, **Usar SandFly como fondo de pantalla**, **Altavoz al alejar el teléfono del oído**, **Restablecer el audio de accesibilidad después de las llamadas**, **Combinaciones de las teclas de volumen con la pantalla apagada** y **Mostrar instrucciones para desactivar SandFly**.
+Estas funciones no están disponibles en relojes y su configuración no aparece: scripts, marcadores de lugar, los widgets de apps, la cuadrícula de la pantalla, NVDA remoto, el toque directo, **Doble toque toca la pantalla**, el toque en la parte posterior, sacudir, la configuración de gestos de borde y de esquina, los gestos **Mantener presionado y hacer un gesto** y **Tocar y luego deslizar**, el teclado braille, el teclado de escritura a mano, el teclado de SandFly, la IA en el dispositivo, **Usar SandFly como fondo de pantalla**, **Altavoz al alejar el teléfono del oído**, **Restablecer el audio de accesibilidad después de las llamadas**, **Combinaciones de las teclas de volumen con la pantalla apagada** y **Mostrar instrucciones para desactivar SandFly**.
 
 Para las notificaciones en relojes Samsung, consulta [](#notifications).
 
@@ -97,7 +97,7 @@ SandFly no procesa los botones de flecha ni seleccionar mientras se muestra el t
 
 En los televisores:
 
-- No aparece la configuración de las funciones que necesitan una pantalla táctil o un teléfono, como **Gestos**, **Practica los gestos**, **Entrenador de gestos**, **Toque directo**, **Cuadrícula de la pantalla**, **Lectura del estado**, **Usar Recientes de SandFly**, **Usar la lista de notificaciones de SandFly**, **Altavoz al alejar el teléfono del oído** y **Descripciones de imagen y pantalla**. Tampoco aparecen las pantallas de configuración **Menú de SandFly** y **Controles de lectura**.
+- No aparece la configuración de las funciones que necesitan una pantalla táctil o un teléfono, como **Gestos**, **Practica los gestos**, **Entrenador de gestos**, **Toque directo**, **Cuadrícula de la pantalla**, **Widgets de apps**, **Lectura del estado**, **Usar Recientes de SandFly**, **Usar la lista de notificaciones de SandFly**, **Altavoz al alejar el teléfono del oído** y **Descripciones de imagen y pantalla**. Tampoco aparecen las pantallas de configuración **Menú de SandFly** y **Controles de lectura**.
 - Pausar SandFly no está disponible, y **Reanudar SandFly** no aparece. Consulta [](#pause).
 - **Ayuda y comentarios** > **Instructivo de SandFly** abre el instructivo para televisores si el televisor tiene uno. Si no, el elemento se llama **Ayuda**.
 - **Nuevas funciones de SandFly** no aparece.

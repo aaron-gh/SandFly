@@ -1,6 +1,6 @@
 ## Pantalla, recientes y configuración rápida {#display}
 
-**Pantalla**, en la configuración de SandFly, controla el indicador de enfoque, las animaciones de la pantalla y el fondo de pantalla de SandFly. Este capítulo también trata cómo ocultar la pantalla, el brillo de la pantalla, la vista de apps recientes de SandFly (**Recientes**), la pantalla dividida y el panel de configuración rápida de SandFly (**Configuración rápida**).
+**Pantalla**, en la configuración de SandFly, controla el indicador de enfoque, las animaciones de la pantalla, el brillo de la pantalla mientras SandFly está desactivado y el fondo de pantalla de SandFly. Este capítulo también trata cómo ocultar la pantalla, el brillo de la pantalla, la vista de apps recientes de SandFly (**Recientes**), la pantalla dividida y el panel de configuración rápida de SandFly (**Configuración rápida**).
 
 ### Cambiar el indicador de enfoque {#display-focus-indicator}
 
@@ -55,6 +55,8 @@ El control de lectura **Brillo** cambia el brillo de la pantalla del sistema, in
 2. Desliza hacia arriba para aumentar el brillo de la pantalla, o hacia abajo para bajarlo.
 
 Cada paso cambia el brillo en un 10 por ciento del control deslizante de brillo del sistema, y SandFly dice el nuevo nivel, por ejemplo: "Brillo 40 por ciento.". SandFly necesita el permiso **Modificar la configuración del sistema** para cambiar el brillo, y la primera vez abre la pantalla de Android para permitirlo. Mientras el brillo automático está activado, SandFly dice "Desactiva el brillo automático para cambiar el brillo.".
+
+Cuando el brillo está por debajo del 10 por ciento, SandFly lo sube al desactivar o pausar SandFly, para que se pueda ver la pantalla, y lo restablece cuando SandFly vuelve a funcionar. El nivel al que lo sube es el que tenía la pantalla antes de que el control de lectura **Brillo** o el control deslizante de brillo de la configuración rápida de SandFly lo bajara por última vez, o si no, la mitad del control deslizante de brillo del sistema. Si cambias el brillo mientras SandFly está desactivado, SandFly deja tu nivel. Para mantener el brillo como está, desactiva **Pantalla** > **Subir el brillo mientras SandFly está desactivado o en pausa**. Está activado de forma predeterminada. No cambia nada mientras el brillo automático está activado, ni sin el permiso **Modificar la configuración del sistema**.
 
 ### Usar SandFly como fondo de pantalla {#display-wallpaper}
 

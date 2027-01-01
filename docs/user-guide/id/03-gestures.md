@@ -228,6 +228,7 @@ Di ponsel yang sensor sidik jarinya melaporkan geseran, kategori **Gerakan sidik
 - Setelan waktu: lihat [](#gestures-timing).
 - **Kenali geseran sebelum jari diangkat**: lihat [](#gestures-swipes-before-lift).
 - **Gunakan gerakan navigasi Android**: lihat [](#gestures-android-navigation).
+- **Cerminkan gerakan dalam bahasa kanan ke kiri**: lihat [](#gestures-mirror-rtl).
 - **Gerakan di aplikasi**, **Gerakan pada item**, **Profil gerakan**, **Urutan gerakan**, **Tugas Cepat**, dan **Pintasan aplikasi**: lihat [](#gestures-in-apps), [](#gestures-on-items), [](#gestures-profiles), [](#gestures-order), [](#gestures-quick-tasks), dan [](#gestures-app-shortcuts).
 - Kategori gerakan: **1 jari**, **1 jari bolak-balik**, **Gerakan berbentuk sudut dengan 1 jari**, **Tepi**, **Sudut**, **2 jari**, **Gerakan berbentuk sudut dengan 2 jari**, **3 jari**, **4 jari**, **Ketuk, lalu geser** (dengan **2 jari**, **3 jari**, **4 jari**, dan **Ketuk 2 jari, geser 1 jari** di dalamnya), **Tahan, lalu lakukan gerakan** dan kategori **Tahan di …, lalu lakukan gerakan** untuk setiap separuh dan seperempat layar (masing-masing dengan **1 jari**, **2 jari**, **3 jari**, **Tepi**, dan **Sudut** di dalamnya), **Gerakan sidik jari**, **Ketuk belakang**, **Goyangkan**, **Geseran tiga bagian**, **Geseran dua tarikan**, **Geseran dua tarikan yang diakhiri bolak-balik atau sudut**, serta kategori **Geseran dua tarikan diawali** untuk setiap geseran bolak-balik dan sudut.
 
@@ -274,13 +275,15 @@ Saat pertama kali SandFly dimulai, dialog **Pilih gerakan** terbuka agar Anda da
 | Geser dua jari ke bawah | Eja frasa yang terakhir diucapkan |
 | Ketuk dua jari | Sembunyikan atau tampilkan layar |
 
-Setiap gerakan ini memberi tambahan 3 detik. Gerakan lain mengakhiri Tugas cepat dan menjalankan perintah biasanya. Saat waktunya habis, ponsel bergetar. Di tata letak BlackBerry, Tugas cepat adalah geser ke bawah lalu ke kanan. Di tata letak lain, tetapkan gerakannya di layar **Gerakan**. Perintah ini ada di bawah **SandFly** pada layar **Perintah**.
+Setiap gerakan ini memberi tambahan 3 detik. Gerakan lain mengakhiri Tugas cepat dan menjalankan perintah biasanya. Saat waktunya habis, SandFly memutar suara **Tugas Cepat berakhir** dan ponsel bergetar. Di tata letak BlackBerry, Tugas cepat adalah geser ke bawah lalu ke kanan. Di tata letak lain, tetapkan gerakannya di layar **Gerakan**. Perintah ini ada di bawah **SandFly** pada layar **Perintah**.
 
 **Gerakan** > **Tugas Cepat** mencantumkan gerakan dalam kategori di layar **Gerakan**, kecuali ketuk belakang, goyangan, dan gerakan sidik jari. Geseran dua jari dan gerakan **Gerakan berbentuk sudut dengan 2 jari** tetap dicantumkan walaupun **SandFly menangani geser dua jari** nonaktif. Aktifkan sebuah gerakan untuk memilih perintahnya di Tugas Cepat, atau gunakan **Lakukan gerakan** di bagian atas layar; lihat [](#gestures-perform). **Tidak ada di Tugas Cepat**, di bagian atas daftar, mengeluarkan gerakan dari Tugas Cepat. **Tidak ditetapkan** membuat gerakan tidak melakukan apa pun selama Tugas Cepat aktif. **Reset Tugas Cepat** mengembalikan gerakan default. Untuk memilih gerakan Tugas Cepat dari satu perintah, gunakan grup **Tugas Cepat** pada perintah itu di layar **Perintah**; lihat [](#commands-assign). Selama Tugas Cepat dengan geseran dua jari atau gerakan berbentuk sudut dengan 2 jari aktif, SandFly menangani geseran dua jari, walaupun **SandFly menangani geser dua jari** nonaktif; geseran dua jari yang bukan bagian dari Tugas Cepat akan mengakhirinya, seperti gerakan lain. Lihat [](#gestures-two-finger-swipes).
 
 #### Tangani geseran dua jari di SandFly {#gestures-two-finger-swipes}
 
 Saat **SandFly menangani geser dua jari** nonaktif, geseran dua jari diteruskan ke aplikasi dan menggulir isi aplikasi, dan keempat geseran dua jari di layar **Gerakan** menampilkan "tidak dapat disesuaikan", kecuali selama Tugas Cepat dengan geseran dua jari aktif. Lihat [](#gestures-quick-tasks). Saat setelan ini aktif, geseran dua jari menjalankan perintahnya masing-masing, dan gerakan **Gerakan berbentuk sudut dengan 2 jari** tersedia. Di halaman layar utama, **Gulir ke kiri** dan **Gulir ke kanan** mengirim geseran cepat satu jari ke aplikasi layar utama, yang memindahkan halaman lebih cepat. Setelan ini memerlukan Android 11 atau lebih baru.
+
+Setiap profil gerakan, setiap aplikasi di **Gerakan di aplikasi**, dan setiap aturan di **Gerakan pada item** juga memiliki **SandFly menangani geser dua jari**, yang awalnya mengikuti layar **Gerakan**. SandFly menentukannya saat setiap sentuhan dimulai: yang menentukan adalah yang pertama, menurut urutan di **Urutan gerakan**, di antara profil gerakan yang digunakan, aturan yang kondisinya dipenuhi item yang difokuskan, dan aplikasi yang ditampilkan, yang tombol beralihnya disetel berlawanan dengan layar **Gerakan**. Lihat [](#gestures-order). Layar profil, aplikasi, atau aturan mencantumkan geseran dua jari dan gerakan **Gerakan berbentuk sudut dengan 2 jari** selama tombol beralihnya aktif. Tombol beralih ini memerlukan pengenalan gerakan oleh SandFly. Lihat [](#gestures-recognition). Dengan pengenalan gerakan Android, tombol beralih di layar **Gerakan** berlaku di mana saja.
 
 Di layar kunci dan layar utama, perintah gulir mengirim geseran, apa pun gerakan yang menjalankannya. Gerakan untuk **Gulir ke atas** mengirim geseran ke atas, yang membuka kunci ponsel atau menampilkan PIN, pola, atau sandi, atau membuka daftar aplikasi. Di layar utama, gerakan untuk **Gulir ke bawah** mengirim geseran ke bawah, yang membuka panel notifikasi bila aplikasi layar utama mendukungnya, dan **Gulir ke kiri** serta **Gulir ke kanan** mengirim geseran melintasi layar jika tidak ada halaman lain untuk digulir, seperti halaman di sebelah kiri halaman pertama di One UI Home. **Gulir maju** dan **Gulir mundur** pada geseran lurus sama dengan perintah gulir searah geseran, seperti **Gulir ke atas** untuk geseran tiga jari ke atas pada tata letak gerakan VoiceOver. Daftar di aplikasi layar utama, seperti daftar aplikasi, daftar widget, dan setelannya, bergulir seperti di aplikasi lain, begitu pula daftar di layar kunci, seperti notifikasi, hingga mencapai ujungnya.
 
@@ -312,6 +315,10 @@ Jika **Gunakan gerakan navigasi Android** aktif, sentuhan yang dimulai di area n
 
 Setelan ini menonaktifkan dan menyembunyikan kategori **Tepi** dan **Sudut**, serta grup tepi dan sudut di pelatih gerakan. Setelan ini berlaku apa pun mode navigasi yang dipakai Android; dengan navigasi tiga tombol, ketukan di bilah navigasi diteruskan ke Android tanpa eksplorasi sentuhan. Nonaktif secara default. Memerlukan Android 11 atau lebih baru. Tidak tersedia di jam tangan atau TV.
 
+#### Mencerminkan gerakan dalam bahasa kanan ke kiri {#gestures-mirror-rtl}
+
+Dengan bahasa yang ditulis dari kanan ke kiri, seperti Ibrani atau Arab, SandFly mencerminkan gerakan sebagaimana layar dicerminkan: geser ke kiri menjalankan perintah **Geser ke kanan** di layar **Gerakan**, geser ke kanan menjalankan perintah **Geser ke kiri**, dan hal yang sama berlaku untuk geser ke kiri lalu ke kanan, geser ke kanan lalu ke kiri, serta geser dan tahan dari masing-masing gerakan itu. Dengan begitu, geser ke kiri menaikkan nilai dan menggulir maju; lihat [](#reading-controls). Nonaktifkan **Gerakan** > **Cerminkan gerakan dalam bahasa kanan ke kiri** agar setiap gerakan menjalankan perintahnya sendiri, seperti pada bahasa yang ditulis dari kiri ke kanan. Aktif secara default dan tidak mengubah apa pun pada bahasa yang ditulis dari kiri ke kanan. Tidak tersedia di TV.
+
 ### Mengubah fungsi gerakan {#gestures-change}
 
 1. Buka **Gerakan**.
@@ -319,7 +326,7 @@ Setelan ini menonaktifkan dan menyembunyikan kategori **Tepi** dan **Sudut**, se
 3. Aktifkan gerakan yang diinginkan. Daftar perintah akan terbuka.
 4. Pilih perintah. **Tidak ditetapkan** membuat gerakan tidak melakukan apa pun.
 
-Kolom **Telusuri** di bagian atas mencari perintah berdasarkan nama atau kategorinya; memilih hasil akan menetapkan perintah tersebut. Daftar diawali **Coba gerakan** dan **Tidak ditetapkan**, diikuti kategori perintah. **Coba gerakan** membuka latihan gerakan ini di uji ketepatan gerakan; Kembali membawa Anda ke daftar. Item ini hanya ditampilkan bila uji ketepatan gerakan memiliki latihan untuk gerakan ini dengan setelan saat ini. Lihat [](#gestures-trainer). Setiap kategori diciutkan saat daftar terbuka, kecuali kategori berisi perintah gerakan saat ini; kategori itu diluaskan dan fokus berada pada perintah tersebut. Untuk mencari gerakan berdasarkan perintah yang dijalankannya, gunakan **Telusuri** di bagian atas layar **Gerakan**.
+Kolom **Telusuri** di bagian atas mencari perintah berdasarkan nama atau kategorinya; memilih hasil akan menetapkan perintah tersebut. Daftar diawali **Coba gerakan** dan **Tidak ditetapkan**, diikuti kategori perintah. **Coba gerakan** membuka latihan gerakan ini di uji ketepatan gerakan; Kembali membawa Anda ke daftar. Item ini hanya ditampilkan bila uji ketepatan gerakan memiliki latihan untuk gerakan ini dengan setelan saat ini. Lihat [](#gestures-trainer). Daftar perintah profil gerakan, aplikasi di **Gerakan di aplikasi**, **Tugas Cepat**, dan aturan di **Gerakan pada item** juga diawali **Coba gerakan**. Setiap kategori diciutkan saat daftar terbuka, kecuali kategori berisi perintah gerakan saat ini; kategori itu diluaskan dan fokus berada pada perintah tersebut. Untuk mencari gerakan berdasarkan perintah yang dijalankannya, gunakan **Telusuri** di bagian atas layar **Gerakan**.
 
 Anda juga dapat memberi gerakan pada suatu perintah dari layar **Perintah**. Lihat [](#commands).
 
@@ -343,9 +350,11 @@ Untuk menambahkan gerakan bagi suatu aplikasi:
 2. Pilih **Tambahkan aplikasi**, lalu pilih aplikasinya.
 3. Ubah gerakan yang Anda inginkan seperti di layar **Gerakan**. Gerakan dikelompokkan dalam kategori layar **Gerakan**, yang diciutkan setiap kali layar dibuka. **Lakukan gerakan**, di bagian atas layar aplikasi, membuka daftar perintah dari gerakan yang Anda lakukan; lihat [](#gestures-perform).
 
-Setiap gerakan di layar aplikasi awalnya bernilai **Default** dan menjalankan perintah yang ditetapkan di layar **Gerakan**. Gerakan yang disetel ke suatu perintah menjalankan perintah itu di aplikasi; **Tidak ditetapkan** membuat gerakan tidak melakukan apa pun di aplikasi. Daftar perintah diawali **Default**, yang mengeluarkan gerakan dari aplikasi. Layar aplikasi juga memiliki **Jalankan geser dan tahan setelah jari diangkat** dan **Jelajahi layar setelah gerakan yang berjalan sebelum jari diangkat** untuk gerakannya; lihat [](#gestures-swipe-and-hold). Di bawah **Pintasan keyboard**, **Tambahkan pintasan keyboard** merekam tombol untuk aplikasi tersebut dengan cara yang sama. Lihat [](#keyboards). **Hapus aplikasi** menghapus semua gerakan dan pintasan keyboard aplikasi. Jika jumlahnya lebih dari satu, Anda perlu mengonfirmasi terlebih dahulu.
+Setiap gerakan di layar aplikasi awalnya bernilai **Default** dan menjalankan perintah yang ditetapkan di layar **Gerakan**. Gerakan yang disetel ke suatu perintah menjalankan perintah itu di aplikasi; **Tidak ditetapkan** membuat gerakan tidak melakukan apa pun di aplikasi. Daftar perintah diawali **Default**, yang mengeluarkan gerakan dari aplikasi. Layar aplikasi juga memiliki **Jalankan geser dan tahan setelah jari diangkat** dan **Jelajahi layar setelah gerakan yang berjalan sebelum jari diangkat** untuk gerakannya, lihat [](#gestures-swipe-and-hold), serta **SandFly menangani geser dua jari** untuk aplikasi itu, lihat [](#gestures-two-finger-swipes). Di bawah **Pintasan keyboard**, **Tambahkan pintasan keyboard** merekam tombol untuk aplikasi tersebut dengan cara yang sama. Lihat [](#keyboards). **Hapus aplikasi** menghapus semua gerakan dan pintasan keyboard aplikasi. Jika jumlahnya lebih dari satu, Anda perlu mengonfirmasi terlebih dahulu.
 
 Perintah **Gerakan untuk aplikasi ini** membuka layar untuk aplikasi yang sedang berada di depan, sehingga Anda dapat menambahkan gerakan sambil menggunakan aplikasi.
+
+Kategori **Makro** di layar aplikasi mencantumkan makro yang hanya berjalan di aplikasi itu; lihat [](#macros). **Tambahkan makro** meminta nama, membuat makro yang hanya berjalan di aplikasi itu, menambahkan aplikasi ke **Gerakan di aplikasi**, dan membuka layar makro. Setiap makro membuka layarnya, dan menampilkan gerakan dan pintasan keyboard yang menjalankannya selama aplikasi berada di depan: yang ada di layar aplikasi, serta yang disetel di tempat lain dan tidak diubah oleh aplikasi. Setel gerakan makro di **Gerakan dan pintasan keyboard** pada layar makro; lihat [](#commands-assign). **Hapus aplikasi** tidak menghapus makro aplikasi.
 
 **Ekspor ke file** dan **Impor dari file** menyimpan gerakan aplikasi ke file dan membacanya kembali. Lihat [](#api-item-files). **Direktori SandFly** mencantumkan gerakan dan pintasan keyboard aplikasi yang diunggah pengguna SandFly; di layar sebuah aplikasi, daftar ini hanya memuat unggahan untuk aplikasi tersebut. **Unggah ke direktori SandFly** di layar sebuah aplikasi mengunggah gerakan dan pintasan keyboard aplikasi itu, beserta makro yang dijalankannya. Lihat [](#profiles-item-directory). Secara default, profil gerakan, skrip, dan gerakan pada item diprioritaskan sebelum gerakan di aplikasi. Lihat [](#gestures-order).
 
@@ -359,7 +368,7 @@ Untuk menambahkan aturan bagi suatu item:
 2. Jalankan perintah **Gerakan untuk item ini**, atau buka Menu SandFly lalu pilih **Gerakan untuk item ini**. Secara default, pilihan ini nonaktif di Menu SandFly. Lihat [](#commands-edit-menu).
 3. Layar aturan terbuka, dinamai sesuai deskripsi, teks, atau ID sumber daya item tersebut. Jika sudah ada aturan dengan kondisi yang sama, layar aturan lama itu yang terbuka, bukan aturan baru.
 4. Di bagian **Gerakan**, pilih **Tambahkan gerakan**. Pilih salah satu kategori, yang sama dengan kategori di layar **Gerakan**, lalu pilih gerakan dari kategori itu. Cara lain: pilih **Lakukan gerakan**, lalu buat gerakan yang Anda inginkan di layar. Lihat [](#gestures-perform).
-5. Pilih kategori perintah, lalu perintahnya. **Tidak ditetapkan** membuat gerakan tidak melakukan apa pun pada item tersebut.
+5. Pilih kategori perintah, lalu perintahnya. **Tidak ditetapkan** membuat gerakan tidak melakukan apa pun pada item tersebut. **Coba gerakan**, di bagian atas, membuka latihan gerakan ini di uji ketepatan gerakan; Kembali membawa Anda ke daftar.
 
 Kondisi aturan baru memiliki pengujian berikut:
 
@@ -374,6 +383,7 @@ Layar aturan memiliki:
 - **Berlaku saat**: kondisinya. Pengujiannya dapat berupa **Item yang difokuskan**, **Fokus ada di dalam item**, **Aplikasi di depan**, **Keyboard ditampilkan**, dan **Layar terkunci**, serta ditambahkan dan diubah seperti di makro. Lihat [](#macros-conditions). Aturan tanpa pengujian tidak berlaku di mana pun.
 - **Ganti nama**, **Pindahkan ke atas**, **Pindahkan ke bawah**, dan **Hapus aturan**.
 - **Jalankan geser dan tahan setelah jari diangkat** dan **Jelajahi layar setelah gerakan yang berjalan sebelum jari diangkat** untuk gerakan aturan tersebut. Lihat [](#gestures-swipe-and-hold).
+- **SandFly menangani geser dua jari** selama kondisinya terpenuhi. Lihat [](#gestures-two-finger-swipes).
 - **Gerakan**: **Tambahkan gerakan**, dan setiap gerakan aturan beserta perintahnya. Aktifkan sebuah gerakan untuk **Pilih perintah** dan **Hapus**.
 
 Jumlah aturan paling banyak 100. Jika beberapa aturan untuk item yang difokuskan memiliki gerakan yang sama, penentunya adalah aturan yang lebih tinggi di daftar. Untuk menemukan ID sumber daya sebuah item dan item di sekitarnya, gunakan **Periksa item yang difokuskan**. Lihat [](#macros-inspect). Agar aturan untuk tombol bilah navigasi hanya berlaku di bilah navigasi, tambahkan **Fokus ada di dalam item** dengan ID sumber daya bilah tersebut, di **Cocokkan di** > **ID sumber daya**.
@@ -382,18 +392,20 @@ Jumlah aturan paling banyak 100. Jika beberapa aturan untuk item yang difokuskan
 
 Profil gerakan adalah kumpulan gerakan yang menjalankan perintah lain selama profil tersebut digunakan. **Default** berarti tidak menggunakan profil.
 
-SandFly menyertakan dua profil gerakan, **Navigasi menurut teks** dan **Navigasi objek**, kecuali di jam tangan dan TV. Anda dapat mengubah atau menghapusnya; SandFly tidak menambahkan kembali profil yang sudah dihapus. Pada kedua profil ini, **Kenali geseran sebelum jari diangkat** dinonaktifkan.
+SandFly menyertakan tiga profil gerakan, **Navigasi menurut teks**, **Navigasi objek**, dan **Kontrol pembacaan**, kecuali di jam tangan dan TV. Anda dapat mengubah atau menghapusnya; SandFly tidak menambahkan kembali profil yang sudah dihapus. Pada ketiga profil ini, **Kenali geseran sebelum jari diangkat** dinonaktifkan.
 
-| Gerakan | Navigasi menurut teks | Navigasi objek |
-| --- | --- | --- |
-| Geser ke kanan atau ke kiri | Karakter berikutnya atau sebelumnya | Pindah ke objek pertama di dalamnya, atau ke objek yang memuatnya |
-| Geser ke bawah atau ke atas | Baris berikutnya atau sebelumnya | Pindah ke objek berikutnya atau sebelumnya |
-| Geser ke kanan lalu ke kiri, atau ke kiri lalu ke kanan | Kata berikutnya atau sebelumnya | Default |
-| Geser ke kanan lalu ke bawah, atau ke kiri lalu ke atas | Paragraf berikutnya atau sebelumnya | Default |
-| Geser ke atas lalu ke bawah, atau ke bawah lalu ke atas | Awal atau akhir teks | Default |
-| Geser ke atas lalu ke kanan | Mulai atau akhiri mode pemilihan | Default |
-| Geser ke kanan lalu ke atas | Salin | Default |
-| Geser ke kiri lalu ke bawah | Gunakan profil gerakan Default | Gunakan profil gerakan Default |
+| Gerakan | Navigasi menurut teks | Navigasi objek | Kontrol pembacaan |
+| --- | --- | --- | --- |
+| Geser ke kanan atau ke kiri | Karakter berikutnya atau sebelumnya | Pindah ke objek pertama di dalamnya, atau ke objek yang memuatnya | Turunkan atau majukan kontrol pembacaan, atau naikkan atau mundurkan kontrol pembacaan |
+| Geser ke bawah atau ke atas | Baris berikutnya atau sebelumnya | Pindah ke objek berikutnya atau sebelumnya | Kontrol pembacaan berikutnya atau sebelumnya |
+| Geser ke kanan lalu ke kiri, atau ke kiri lalu ke kanan | Kata berikutnya atau sebelumnya | Default | Default |
+| Geser ke kanan lalu ke bawah, atau ke kiri lalu ke atas | Paragraf berikutnya atau sebelumnya | Default | Default |
+| Geser ke atas lalu ke bawah, atau ke bawah lalu ke atas | Awal atau akhir teks | Default | Default |
+| Geser ke atas lalu ke kanan | Mulai atau akhiri mode pemilihan | Default | Default |
+| Geser ke kanan lalu ke atas | Salin | Default | Default |
+| Geser ke kiri lalu ke bawah | Gunakan profil gerakan Default | Gunakan profil gerakan Default | Gunakan profil gerakan Default |
+
+Dengan **Kontrol pembacaan**, geser ke bawah atau ke atas untuk memilih kontrol pembacaan, seperti **Karakter** atau **Kecepatan bicara**, lalu geser ke kanan atau ke kiri untuk berpindah menurut kontrol itu atau mengubahnya. Geseran ke kanan menaikkan nilai dan geseran ke kiri menurunkannya; lihat [](#reading-controls). Untuk berpindah antaritem di profil ini, tambahkan **Navigasi default** ke kontrol pembacaan; lihat [](#reading-kinds).
 
 Di profil gerakan, perintah yang berpindah per karakter, kata, baris, kalimat, atau paragraf tetap berada di item yang difokuskan: setelah melewati awal atau akhir teksnya, setiap geseran memutar suara **Tindakan selesai atau sudah di akhir**. Untuk berpindah ke item lain, gunakan profil gerakan lain atau sentuh layar. Teks yang tidak dapat dijelajahi SandFly berlanjut ke item berikutnya atau sebelumnya, seperti pada kontrol pembacaan.
 
@@ -405,7 +417,7 @@ Untuk menambahkan profil gerakan:
 
 Setiap gerakan dalam profil awalnya bernilai **Default** dan menjalankan perintah yang sama seperti tanpa profil: perintahnya di layar **Gerakan**, di **Gerakan di aplikasi**, di **Gerakan pada item**, atau di skrip. Gerakan yang ditetapkan ke suatu perintah akan menjalankan perintah itu, secara default mendahului skrip, gerakan pada item, dan gerakan di aplikasi; lihat [](#gestures-order). Daftar perintah menampilkan **Default** di urutan pertama.
 
-Layar **Profil gerakan** juga memiliki **Impor dari file**, **Ekspor ke file**, yang menyimpan semua profil, dan **Direktori SandFly**, yang berisi profil gerakan yang diunggah pengguna SandFly. Lihat [](#profiles-item-files). Layar profil juga memiliki **Ganti nama**, **Pindahkan ke atas**, **Pindahkan ke bawah**, **Ekspor ke file**, **Unggah ke direktori SandFly**, dan **Hapus profil gerakan**, serta tombol beralih **Kenali geseran sebelum jari diangkat**, **Jalankan geser dan tahan setelah jari diangkat**, dan **Jelajahi layar setelah gerakan yang berjalan sebelum jari diangkat** tersendiri yang mengikuti layar **Gerakan** hingga Anda mengubahnya.
+Layar **Profil gerakan** juga memiliki **Impor dari file**, **Ekspor ke file**, yang menyimpan semua profil, dan **Direktori SandFly**, yang berisi profil gerakan yang diunggah pengguna SandFly. Lihat [](#profiles-item-files). Layar profil juga memiliki **Ganti nama**, **Pindahkan ke atas**, **Pindahkan ke bawah**, **Ekspor ke file**, **Unggah ke direktori SandFly**, dan **Hapus profil gerakan**, serta tombol beralih **Kenali geseran sebelum jari diangkat**, **Jalankan geser dan tahan setelah jari diangkat**, **Jelajahi layar setelah gerakan yang berjalan sebelum jari diangkat**, dan **SandFly menangani geser dua jari** tersendiri yang mengikuti layar **Gerakan** hingga Anda mengubahnya.
 
 Untuk mengubah profil yang sedang digunakan:
 

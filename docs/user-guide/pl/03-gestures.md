@@ -285,6 +285,7 @@ Ekran **Gesty** w ustawieniach SandFly zawiera, od góry:
 - Ustawienia czasu: zobacz [](#gestures-timing).
 - **Rozpoznawaj przesunięcia przed uniesieniem palca**: zobacz [](#gestures-swipes-before-lift).
 - **Używaj gestów nawigacyjnych Androida**: zobacz [](#gestures-android-navigation).
+- **Odbijaj gesty w językach pisanych od prawej do lewej**: zobacz [](#gestures-mirror-rtl).
 - **Gesty w aplikacjach**, **Gesty na elementach**, **Profile gestów**, **Kolejność gestów**, **Szybkie zadania** i **Skróty aplikacji**: zobacz [](#gestures-in-apps), [](#gestures-on-items), [](#gestures-profiles), [](#gestures-order), [](#gestures-quick-tasks) i [](#gestures-app-shortcuts).
 - Kategorie gestów: **1 palec**, **1 palec, tam i z powrotem**, **1 palec, linia łamana**, **Krawędzie**, **Rogi**, **2 palce**, **Gesty kątowe 2 palcami**, **3 palce**, **4 palce**, **Kliknięcie, a potem przesunięcie** (z kategoriami **2 palce**, **3 palce**, **4 palce** i **Kliknięcie 2 palcami, przesunięcie 1 palcem**), **Przytrzymanie, potem gest** i kategoria „Przytrzymanie w…, potem gest” dla każdej połowy i ćwiartki ekranu (każda z kategoriami **1 palec**, **2 palce**, **3 palce**, **Krawędzie** i **Rogi**), **Gesty związane z odciskiem palca**, **Stuknięcie w tył urządzenia**, **Potrząśnięcie**, **Przesunięcia trzyczęściowe**, **Przesunięcia dwuetapowe**, **Przesunięcia dwuetapowe zakończone gestem tam i z powrotem lub pod kątem** oraz kategoria „Przesunięcia dwuetapowe zaczynające się od…” dla każdego przesunięcia tam i z powrotem i po linii łamanej.
 
@@ -333,13 +334,15 @@ Polecenie **Szybkie zadania** działa podobnie do trybu Quick Tasks w BlackBerry
 | Przesunięcie dwoma palcami w dół | Przeliteruj ostatnią wypowiedź |
 | Stuknięcie dwoma palcami | Ukryj lub pokaż ekran |
 
-Każdy z tych gestów wydłuża czas o kolejne 3 sekundy. Inny gest kończy szybkie zadania i uruchamia własne polecenie. Po upływie czasu telefon wibruje. W układzie **Gesty BlackBerry** szybkie zadania uruchamia przesunięcie w dół, a potem w prawo. W innych układach przypisz polecenie na ekranie **Gesty**. Na ekranie **Polecenia** znajdziesz je w grupie **SandFly**.
+Każdy z tych gestów wydłuża czas o kolejne 3 sekundy. Inny gest kończy szybkie zadania i uruchamia własne polecenie. Po upływie czasu SandFly odtwarza dźwięk **Zakończenie Szybkich zadań**, a telefon wibruje. W układzie **Gesty BlackBerry** szybkie zadania uruchamia przesunięcie w dół, a potem w prawo. W innych układach przypisz polecenie na ekranie **Gesty**. Na ekranie **Polecenia** znajdziesz je w grupie **SandFly**.
 
 **Gesty** > **Szybkie zadania** pokazuje gesty w kategoriach ekranu **Gesty** oprócz stuknięć w tył urządzenia, potrząśnięcia i gestów na czytniku linii papilarnych. Przesunięcia dwoma palcami i gesty z kategorii **Gesty kątowe 2 palcami** są widoczne także przy wyłączonym **Obsługuj przesunięcia dwoma palcami w SandFly**. Aktywuj gest, aby wybrać jego polecenie w szybkich zadaniach, albo użyj **Wykonaj gest** u góry ekranu. Zobacz [](#gestures-perform). **Poza Szybkimi zadaniami**, na początku listy, usuwa gest z szybkich zadań. **Nieprzypisany** sprawia, że gest nic nie robi, gdy działają szybkie zadania. **Przywróć domyślne Szybkie zadania** przywraca domyślne gesty. Aby wybrać gesty szybkich zadań dla jednego polecenia, użyj grupy **Szybkie zadania** na ekranie polecenia w **Polecenia**. Zobacz [](#commands-assign). Gdy działają szybkie zadania z przesunięciem dwoma palcami lub gestem z kategorii **Gesty kątowe 2 palcami**, SandFly przejmuje przesunięcia dwoma palcami, także przy wyłączonym **Obsługuj przesunięcia dwoma palcami w SandFly**. Przesunięcie dwoma palcami spoza szybkich zadań kończy je, tak jak inne gesty. Zobacz [](#gestures-two-finger-swipes).
 
 #### Obsługa przesunięć dwoma palcami w SandFly {#gestures-two-finger-swipes}
 
 Gdy opcja **Obsługuj przesunięcia dwoma palcami w SandFly** jest wyłączona, przesunięcia dwoma palcami trafiają do aplikacji, która je przewija, a przy czterech przesunięciach dwoma palcami na ekranie **Gesty** widać „nie można dostosować”, chyba że działają szybkie zadania z przesunięciem dwoma palcami. Zobacz [](#gestures-quick-tasks). Gdy opcja jest włączona, przesunięcia dwoma palcami uruchamiają przypisane polecenia i dostępne są gesty z kategorii **Gesty kątowe 2 palcami**. Na stronach ekranu głównego **Przewiń w lewo** i **Przewiń w prawo** wysyłają do aplikacji ekranu głównego szybkie przesunięcie jednym palcem, które szybciej zmienia stronę. To ustawienie wymaga Androida 11 lub nowszego.
+
+Każdy profil gestów, każda aplikacja w **Gesty w aplikacjach** i każda reguła w **Gesty na elementach** ma też przełącznik **Obsługuj przesunięcia dwoma palcami w SandFly**, który początkowo ma wartość z ekranu **Gesty**. SandFly rozstrzyga to na początku każdego dotknięcia: decyduje pierwszy w kolejności z **Kolejność gestów** spośród używanego profilu gestów, reguły, której warunek spełnia element z fokusem, i pokazanej aplikacji, którego przełącznik jest ustawiony inaczej niż na ekranie **Gesty**. Zobacz [](#gestures-order). Ekran profilu, aplikacji lub reguły pokazuje przesunięcia dwoma palcami i gesty z kategorii **Gesty kątowe 2 palcami**, gdy jego przełącznik jest włączony. Te przełączniki wymagają rozpoznawania gestów przez SandFly. Zobacz [](#gestures-recognition). Przy rozpoznawaniu gestów przez Androida przełącznik z ekranu **Gesty** obowiązuje wszędzie.
 
 Na ekranie blokady i na ekranie głównym polecenia przewijania wysyłają przesunięcia, niezależnie od gestu, który je uruchamia. Gest polecenia **Przewiń w górę** wysyła przesunięcie w górę, które odblokowuje telefon, wyświetla pole kodu PIN, wzoru lub hasła albo otwiera listę aplikacji. Na ekranie głównym gest polecenia **Przewiń w dół** wysyła przesunięcie w dół, które otwiera panel powiadomień, jeśli aplikacja ekranu głównego to obsługuje, a **Przewiń w lewo** i **Przewiń w prawo** wysyłają przesunięcie w poprzek ekranu tam, gdzie nie ma już strony do przewinięcia, np. na stronę na lewo od pierwszej strony w One UI Home. **Przewiń do przodu** i **Przewiń wstecz** przypisane do prostego przesunięcia działają tak jak polecenie przewijania w kierunku tego przesunięcia, np. **Przewiń w górę** dla przesunięcia trzema palcami w górę w układzie **Gesty VoiceOver**. Listy w aplikacji ekranu głównego, np. lista aplikacji, lista widżetów i ustawienia, przewijają się tak jak w innych aplikacjach. Tak samo przewija się lista na ekranie blokady, np. powiadomienia, dopóki nie dojdzie do końca.
 
@@ -373,6 +376,10 @@ Po włączeniu opcji **Używaj gestów nawigacyjnych Androida** dotknięcia rozp
 
 Włączenie tej opcji wyłącza i ukrywa kategorie **Krawędzie** i **Rogi** oraz grupy krawędzi i rogów w trenerze gestów. Opcja działa w każdym trybie nawigacji Androida. Przy nawigacji trzema przyciskami stuknięcia na pasku nawigacji trafiają do Androida z pominięciem czytania dotykiem. Domyślnie opcja jest wyłączona. Wymaga Androida 11 lub nowszego i jest niedostępna na zegarkach oraz telewizorach.
 
+#### Odbijaj gesty w językach pisanych od prawej do lewej {#gestures-mirror-rtl}
+
+W języku zapisywanym od prawej do lewej, np. hebrajskim lub arabskim, SandFly odbija gesty tak, jak odbity jest ekran: przesunięcie w lewo uruchamia polecenie gestu **Przesuń w prawo** z ekranu **Gesty**, przesunięcie w prawo uruchamia polecenie gestu **Przesuń w lewo**. Tak samo jest z przesunięciem w lewo, a potem w prawo, przesunięciem w prawo, a potem w lewo, oraz z przesunięciem z przytrzymaniem w każdym z tych kierunków. Przesunięcie w lewo zwiększa wtedy wartość i przewija do przodu. Zobacz [](#reading-controls). Wyłącz **Gesty** > **Odbijaj gesty w językach pisanych od prawej do lewej**, aby każdy gest uruchamiał własne polecenie, tak jak w językach zapisywanych od lewej do prawej. Opcja jest domyślnie włączona i nic nie zmienia w językach zapisywanych od lewej do prawej. Niedostępna na telewizorach.
+
 ### Zmień polecenie przypisane do gestu {#gestures-change}
 
 1. Otwórz **Gesty**.
@@ -380,7 +387,7 @@ Włączenie tej opcji wyłącza i ukrywa kategorie **Krawędzie** i **Rogi** ora
 3. Wybierz gest. Otworzy się lista poleceń.
 4. Wybierz polecenie lub ustaw **Nieprzypisany**, żeby gest nic nie robił.
 
-Pole **Szukaj** u góry listy znajduje polecenia według nazwy lub kategorii. Wybranie polecenia przypisuje je. Lista zaczyna się od **Wypróbuj gest** i **Nieprzypisany**, a dalej są kategorie poleceń. **Wypróbuj gest** otwiera trener gestów na ćwiczeniu danego gestu. Przycisk Wstecz wraca do listy. Ta pozycja jest widoczna tylko przy gestach, dla których trener ma ćwiczenie przy bieżących ustawieniach. Zobacz [](#gestures-trainer). Po otwarciu listy wszystkie kategorie są zwinięte oprócz kategorii z poleceniem, które gest teraz uruchamia. Ta kategoria jest rozwinięta, a fokus jest na tym poleceniu. Jeśli chcesz ustalić, jaki gest uruchamia dane polecenie, wybierz **Szukaj** na głównym ekranie **Gesty**.
+Pole **Szukaj** u góry listy znajduje polecenia według nazwy lub kategorii. Wybranie polecenia przypisuje je. Lista zaczyna się od **Wypróbuj gest** i **Nieprzypisany**, a dalej są kategorie poleceń. **Wypróbuj gest** otwiera trener gestów na ćwiczeniu danego gestu. Przycisk Wstecz wraca do listy. Ta pozycja jest widoczna tylko przy gestach, dla których trener ma ćwiczenie przy bieżących ustawieniach. Zobacz [](#gestures-trainer). Listy poleceń profili gestów, aplikacji w **Gesty w aplikacjach**, **Szybkie zadania** i reguł w **Gesty na elementach** również zaczynają się od **Wypróbuj gest**. Po otwarciu listy wszystkie kategorie są zwinięte oprócz kategorii z poleceniem, które gest teraz uruchamia. Ta kategoria jest rozwinięta, a fokus jest na tym poleceniu. Jeśli chcesz ustalić, jaki gest uruchamia dane polecenie, wybierz **Szukaj** na głównym ekranie **Gesty**.
 
 Możesz też najpierw wybrać polecenie na ekranie **Polecenia**, a potem przypisać do niego gest. Zobacz [rozdział o poleceniach i menu](#commands).
 
@@ -404,9 +411,11 @@ Aby dodać gesty dla aplikacji:
 2. Wybierz **Dodaj aplikację** i wskaż aplikację.
 3. Zmień wybrane gesty tak samo jak na ekranie **Gesty**. Gesty są w kategoriach ekranu **Gesty**, zwiniętych przy każdym otwarciu ekranu. **Wykonaj gest** u góry ekranu aplikacji otwiera listę poleceń wykonanego gestu. Zobacz [](#gestures-perform).
 
-Każdy gest na ekranie aplikacji ma początkowo wartość **Domyślny** i uruchamia polecenie z ekranu **Gesty**. Gest ustawiony na polecenie uruchamia to polecenie w aplikacji. **Nieprzypisany** sprawia, że gest nic nie robi w aplikacji. Lista poleceń zaczyna się od **Domyślny**, który usuwa gest z aplikacji. Ekran aplikacji ma też przełączniki **Wykonuj przesunięcie i przytrzymanie po uniesieniu palca** i **Czytanie dotykiem po gestach wykonywanych przed uniesieniem palca** dla jej gestów. Zobacz [](#gestures-swipe-and-hold). W sekcji **Skróty klawiszowe** pozycja **Dodaj skrót klawiszowy** w ten sam sposób zapisuje klawisze dla aplikacji. Zobacz [](#keyboards). **Usuń aplikację** usuwa wszystkie gesty i skróty klawiszowe aplikacji, po potwierdzeniu, jeśli jest ich więcej niż jeden.
+Każdy gest na ekranie aplikacji ma początkowo wartość **Domyślny** i uruchamia polecenie z ekranu **Gesty**. Gest ustawiony na polecenie uruchamia to polecenie w aplikacji. **Nieprzypisany** sprawia, że gest nic nie robi w aplikacji. Lista poleceń zaczyna się od **Domyślny**, który usuwa gest z aplikacji. Ekran aplikacji ma też przełączniki **Wykonuj przesunięcie i przytrzymanie po uniesieniu palca** i **Czytanie dotykiem po gestach wykonywanych przed uniesieniem palca** dla jej gestów (zobacz [](#gestures-swipe-and-hold)) oraz **Obsługuj przesunięcia dwoma palcami w SandFly** dla aplikacji (zobacz [](#gestures-two-finger-swipes)). W sekcji **Skróty klawiszowe** pozycja **Dodaj skrót klawiszowy** w ten sam sposób zapisuje klawisze dla aplikacji. Zobacz [](#keyboards). **Usuń aplikację** usuwa wszystkie gesty i skróty klawiszowe aplikacji, po potwierdzeniu, jeśli jest ich więcej niż jeden.
 
 Polecenie **Gesty dla tej aplikacji** otwiera ekran aplikacji, która jest na pierwszym planie. Możesz tam dodać gest w trakcie korzystania z aplikacji.
+
+Kategoria **Makra** na ekranie aplikacji pokazuje makra, które działają tylko w tej aplikacji. Zobacz [](#macros). **Dodaj makro** pyta o nazwę, tworzy makro działające tylko w aplikacji, dodaje aplikację do **Gesty w aplikacjach** i otwiera ekran makra. Każde makro otwiera swój ekran i pokazuje gesty oraz skróty klawiszowe, które je uruchamiają, gdy aplikacja jest na pierwszym planie: te z ekranu aplikacji i te ustawione gdzie indziej, których aplikacja nie zmienia. Gesty makra ustawisz w **Gesty i skrót klawiszowy** na ekranie makra. Zobacz [](#commands-assign). **Usuń aplikację** nie usuwa makr aplikacji.
 
 **Eksportuj do pliku** i **Importuj z pliku** zapisują gesty aplikacji do pliku i wczytują je z powrotem. Zobacz [](#api-item-files). **Katalog SandFly** pokazuje gesty i skróty klawiszowe aplikacji opublikowane przez użytkowników SandFly, a na ekranie aplikacji te przeznaczone dla niej. **Opublikuj w katalogu SandFly** na ekranie aplikacji publikuje jej gesty i skróty klawiszowe wraz z makrami, które uruchamiają. Zobacz [](#profiles-item-directory). Domyślnie profile gestów, skrypty i gesty na elementach mają pierwszeństwo przed gestami w aplikacjach. Zobacz [](#gestures-order).
 
@@ -420,7 +429,7 @@ Aby dodać regułę dla elementu:
 2. Użyj polecenia **Gesty dla tego elementu** albo otwórz menu SandFly i wybierz **Gesty dla tego elementu**. Domyślnie ta pozycja jest wyłączona w menu SandFly. Zobacz [](#commands-edit-menu).
 3. Otworzy się ekran reguły nazwany według opisu, tekstu lub identyfikatora zasobu elementu. Jeśli istnieje reguła z tym samym warunkiem, otworzy się jej ekran zamiast nowego.
 4. W sekcji **Gesty** wybierz **Dodaj gest**, a potem kategorię ekranu **Gesty** i gest z tej kategorii. Możesz też wybrać **Wykonaj gest** i wykonać gest. Zobacz [](#gestures-perform).
-5. Wybierz kategorię poleceń, a potem polecenie. **Nieprzypisany** sprawia, że gest nic nie robi na elemencie.
+5. Wybierz kategorię poleceń, a potem polecenie. **Nieprzypisany** sprawia, że gest nic nie robi na elemencie. **Wypróbuj gest** na początku listy otwiera trener gestów na ćwiczeniu danego gestu. Przycisk Wstecz wraca do listy.
 
 Warunek nowej reguły zawiera te testy:
 
@@ -435,6 +444,7 @@ Ekran reguły zawiera:
 - **Obowiązuje, gdy**: warunek. Testy mogą być typu **Element z fokusem**, **Fokus w elemencie lub jego zawartości**, **Aplikacja na pierwszym planie**, **Klawiatura widoczna** i **Ekran zablokowany**. Dodajesz je i zmieniasz tak samo jak w makrach. Zobacz [](#macros-conditions). Reguła bez testów nigdzie nie obowiązuje.
 - **Zmień nazwę**, **Przenieś w górę**, **Przenieś w dół** i **Usuń regułę**.
 - **Wykonuj przesunięcie i przytrzymanie po uniesieniu palca** i **Czytanie dotykiem po gestach wykonywanych przed uniesieniem palca** dla gestów reguły. Zobacz [](#gestures-swipe-and-hold).
+- **Obsługuj przesunięcia dwoma palcami w SandFly**, gdy warunek jest spełniony. Zobacz [](#gestures-two-finger-swipes).
 - **Gesty**: **Dodaj gest** i każdy gest reguły z jego poleceniem. Aktywuj gest, aby użyć **Wybierz polecenie** lub **Usuń**.
 
 Reguł może być do 100. Gdy gest ma więcej niż jedna reguła dla elementu z fokusem, decyduje reguła wyżej na liście. Aby poznać identyfikatory zasobów elementu i elementów wokół niego, użyj **Sprawdź element z fokusem**. Zobacz [](#macros-inspect). Aby ograniczyć regułę dla przycisku paska nawigacji do tego paska, dodaj **Fokus w elemencie lub jego zawartości** z identyfikatorem zasobu paska w **Szukaj w** > **Identyfikator zasobu**.
@@ -443,18 +453,20 @@ Reguł może być do 100. Gdy gest ma więcej niż jedna reguła dla elementu z 
 
 Profil gestów to zestaw gestów, które uruchamiają inne polecenia, gdy profil jest używany. **Domyślny** oznacza brak profilu.
 
-SandFly ma dwa profile gestów, **Nawigacja według tekstu** i **Nawigacja obiektowa**, z wyjątkiem zegarków i telewizorów. Możesz je zmienić lub usunąć. SandFly nie dodaje ponownie usuniętych profili. W obu profilach opcja **Rozpoznawaj przesunięcia przed uniesieniem palca** jest wyłączona.
+SandFly ma trzy profile gestów, **Nawigacja według tekstu**, **Nawigacja obiektowa** i **Sterowanie czytaniem**, z wyjątkiem zegarków i telewizorów. Możesz je zmienić lub usunąć. SandFly nie dodaje ponownie usuniętych profili. We wszystkich trzech opcja **Rozpoznawaj przesunięcia przed uniesieniem palca** jest wyłączona.
 
-| Gest | Nawigacja według tekstu | Nawigacja obiektowa |
-| --- | --- | --- |
-| Przesunięcie w prawo lub w lewo | Następny lub poprzedni znak | Przejdź do pierwszego obiektu podrzędnego lub do obiektu nadrzędnego |
-| Przesunięcie w dół lub w górę | Następny lub poprzedni wiersz | Przejdź do następnego lub poprzedniego obiektu |
-| Przesunięcie w prawo, a potem w lewo lub w lewo, a potem w prawo | Następne lub poprzednie słowo | Domyślny |
-| Przesunięcie w prawo, a potem w dół lub w lewo, a potem w górę | Następny lub poprzedni akapit | Domyślny |
-| Przesunięcie w górę, a potem w dół lub w dół, a potem w górę | Początek lub koniec tekstu | Domyślny |
-| Przesunięcie w górę, a potem w prawo | Włącz lub wyłącz tryb zaznaczania | Domyślny |
-| Przesunięcie w prawo, a potem w górę | Kopiuj | Domyślny |
-| Przesunięcie w lewo, a potem w dół | Użyj profilu gestów Domyślny | Użyj profilu gestów Domyślny |
+| Gest | Nawigacja według tekstu | Nawigacja obiektowa | Sterowanie czytaniem |
+| --- | --- | --- | --- |
+| Przesunięcie w prawo lub w lewo | Następny lub poprzedni znak | Przejdź do pierwszego obiektu podrzędnego lub do obiektu nadrzędnego | Przenieś element sterowania czytaniem w dół lub do przodu albo w górę lub do tyłu |
+| Przesunięcie w dół lub w górę | Następny lub poprzedni wiersz | Przejdź do następnego lub poprzedniego obiektu | Następny lub poprzedni element sterowania czytaniem |
+| Przesunięcie w prawo, a potem w lewo lub w lewo, a potem w prawo | Następne lub poprzednie słowo | Domyślny | Domyślny |
+| Przesunięcie w prawo, a potem w dół lub w lewo, a potem w górę | Następny lub poprzedni akapit | Domyślny | Domyślny |
+| Przesunięcie w górę, a potem w dół lub w dół, a potem w górę | Początek lub koniec tekstu | Domyślny | Domyślny |
+| Przesunięcie w górę, a potem w prawo | Włącz lub wyłącz tryb zaznaczania | Domyślny | Domyślny |
+| Przesunięcie w prawo, a potem w górę | Kopiuj | Domyślny | Domyślny |
+| Przesunięcie w lewo, a potem w dół | Użyj profilu gestów Domyślny | Użyj profilu gestów Domyślny | Użyj profilu gestów Domyślny |
+
+W profilu **Sterowanie czytaniem** przesuń palec w dół lub w górę, aby wybrać opcję sterowania czytaniem, np. **Znaki** lub **Szybkość mowy**, a potem w prawo lub w lewo, aby przechodzić według niej lub zmieniać jej wartość. Przesunięcie w prawo zwiększa wartość, a w lewo ją zmniejsza. Zobacz [](#reading-controls). Aby w tym profilu przechodzić po elementach, dodaj **Domyślna nawigacja** do opcji sterowania czytaniem. Zobacz [](#reading-kinds).
 
 W profilu gestów polecenia, które przechodzą o znak, słowo, wiersz, zdanie lub akapit, pozostają w elemencie z fokusem: za początkiem lub końcem jego tekstu każde przesunięcie odtwarza dźwięk **Zakończenie działania lub osiągnięcie końca**. Aby przejść do innego elementu, użyj innego profilu gestów lub dotknij ekranu. Tekst, po którym SandFly nie może się poruszać, przechodzi do następnego lub poprzedniego elementu, tak jak przy sterowaniu czytaniem.
 
@@ -466,7 +478,7 @@ Aby dodać profil gestów:
 
 Każdy gest w profilu ma początkowo wartość **Domyślny** i uruchamia to samo co bez profilu: polecenie z ekranu **Gesty**, z **Gesty w aplikacjach**, z **Gesty na elementach** lub ze skryptu. Gest ustawiony na polecenie uruchamia to polecenie, domyślnie przed skryptami, gestami na elementach i gestami w aplikacjach. Zobacz [](#gestures-order). Lista poleceń zaczyna się od **Domyślny**.
 
-Ekran **Profile gestów** zawiera też **Importuj z pliku**, **Eksportuj do pliku**, które zapisuje wszystkie profile, oraz **Katalog SandFly** z profilami gestów opublikowanymi przez użytkowników SandFly. Zobacz [](#profiles-item-files). Ekran profilu zawiera też **Zmień nazwę**, **Przenieś w górę**, **Przenieś w dół**, **Eksportuj do pliku**, **Opublikuj w katalogu SandFly** i **Usuń profil gestów** oraz własne przełączniki **Rozpoznawaj przesunięcia przed uniesieniem palca**, **Wykonuj przesunięcie i przytrzymanie po uniesieniu palca** i **Czytanie dotykiem po gestach wykonywanych przed uniesieniem palca**, które mają wartości z ekranu **Gesty**, dopóki ich nie zmienisz.
+Ekran **Profile gestów** zawiera też **Importuj z pliku**, **Eksportuj do pliku**, które zapisuje wszystkie profile, oraz **Katalog SandFly** z profilami gestów opublikowanymi przez użytkowników SandFly. Zobacz [](#profiles-item-files). Ekran profilu zawiera też **Zmień nazwę**, **Przenieś w górę**, **Przenieś w dół**, **Eksportuj do pliku**, **Opublikuj w katalogu SandFly** i **Usuń profil gestów** oraz własne przełączniki **Rozpoznawaj przesunięcia przed uniesieniem palca**, **Wykonuj przesunięcie i przytrzymanie po uniesieniu palca**, **Czytanie dotykiem po gestach wykonywanych przed uniesieniem palca** i **Obsługuj przesunięcia dwoma palcami w SandFly**, które mają wartości z ekranu **Gesty**, dopóki ich nie zmienisz.
 
 Aby zmienić używany profil:
 

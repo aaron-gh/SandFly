@@ -11,6 +11,7 @@ Nhóm **Âm thanh** của **Âm thanh và kiểu rung** có các chế độ cà
 - **Phản hồi bằng âm thanh**: phát âm thanh SandFly. Bật theo mặc định. Khi tùy chọn này tắt, rung vẫn phát.
 - **Âm lượng phản hồi bằng âm thanh**: âm lượng của âm thanh, từ 5 đến 100 phần trăm theo bước 5. Mặc định là 50 phần trăm. Kích hoạt thanh trượt để nhập tỷ lệ phần trăm chính xác.
 - **Chủ đề âm thanh**: mở các chủ đề âm thanh đã cài đặt, âm thanh chế độ điều khiển và âm thanh 3D. Xem [](#sound-themes).
+- **Âm thanh hộp thoại và cửa sổ bật lên thay cho Thay đổi cửa sổ**: khi chủ đề âm thanh phát **Đã mở hộp thoại**, **Đã mở cửa sổ bật lên** hoặc **Đã đóng cửa sổ bật lên** cho một cửa sổ mới, âm thanh **Thay đổi cửa sổ** không phát cho cửa sổ đó. Rung **Thay đổi cửa sổ** vẫn phát. Tắt theo mặc định. Xem [](#sound-themes-event-sounds).
 
 Lệnh **Bật hoặc tắt tính năng phản hồi bằng âm thanh (âm báo)**, trong nhóm lệnh **Lời nói**, bật hoặc tắt **Phản hồi bằng âm thanh**. Lệnh này có phím tắt mặc định. Xem [](#appendix-keyboard-shortcuts).
 
@@ -48,7 +49,9 @@ Các âm thanh, theo tên hiển thị trong **Âm thanh và rung riêng lẻ** 
 | **Chạm vào vùng trống** | Ngón tay chạm vào một phần màn hình không có mục. |
 | **Nhấp** | Một mục được kích hoạt. Các phím của bàn phím ảo không phát âm thanh nhấp hoặc rung. |
 | **Nhấn và giữ** | Một mục được chạm và giữ. |
+| **Đã bắt đầu kéo**, **Đã thả mục được kéo** và **Đã huỷ kéo** | Một ứng dụng bắt đầu, thả hoặc huỷ thao tác kéo, khi **Độ chi tiết** > **Thông báo kéo và thả** được đặt thành **Phát âm thanh** hoặc **Phát âm thanh và đọc**. Chỉ các ứng dụng dùng tính năng kéo và thả của Android mới báo thao tác này, trên Android 12L trở lên. Không có rung tích hợp. |
 | **Cuộn** | Danh sách cuộn. |
+| **Tiến độ đã thay đổi** | Một thanh tiến trình mà SandFly theo dõi, chẳng hạn như thanh đang có tiêu điểm, tiến lên. Cao độ tăng theo tiến trình. Phát tối đa mỗi 250 ms một lần. Không có rung tích hợp. |
 | **Vào một danh sách** và **Rời khỏi một danh sách** | Tiêu điểm di chuyển vào hoặc ra khỏi danh sách. |
 | **Thao tác hoàn tất hoặc đã đến cuối** | Một thao tác hoàn tất, hoặc tiêu điểm đến cuối danh sách. |
 | **Thay đổi cửa sổ** | Một cửa sổ hoặc màn hình mới mở ra. |
@@ -61,16 +64,22 @@ Các âm thanh, theo tên hiển thị trong **Âm thanh và rung riêng lẻ** 
 | **Lỗi chính tả** | Một từ viết sai chính tả. |
 | **Đường liên kết** | Một đường liên kết trong văn bản. |
 | **Văn bản được định dạng** | Văn bản được định dạng, chẳng hạn như in đậm. |
+| **Trường mật khẩu** | Tiêu điểm di chuyển đến trường mật khẩu. Phát cùng âm thanh tiêu điểm. Không có rung tích hợp. |
+| **Trường bắt buộc** | Tiêu điểm di chuyển đến trường mà ứng dụng đánh dấu là bắt buộc, trên Android 16 trở lên. Phát cùng âm thanh tiêu điểm. Không có rung tích hợp. |
 | **Biểu tượng cảm xúc** | Sau một biểu tượng cảm xúc, khi **Độ chi tiết** > **Sau tên biểu tượng cảm xúc** được đặt thành **Phát âm thanh**. Không có rung tích hợp; chủ đề âm thanh có thể thêm rung. Xem [](#verbosity-emoji). |
-| **Màn hình tắt** và **Màn hình bật** | Màn hình tắt hoặc bật, ở mọi chế độ chuông. **Màn hình tắt** phát khi **Độ chi tiết** > **Bật và tắt màn hình** > **Màn hình tắt** được đặt thành **Phát âm thanh**. **Màn hình bật** phát khi màn hình bật, trước khi điện thoại được mở khoá. Không có trên đồng hồ. Xem [](#verbosity-screen-on-off). |
-| **Mở khoá** | Điện thoại được mở khoá, khi **Độ chi tiết** > **Bật và tắt màn hình** > **Đã mở khoá thiết bị** được đặt thành **Phát âm thanh**. Không có âm thanh hoặc rung tích hợp; chủ đề âm thanh có thể thêm cả hai. Không có trên đồng hồ. |
+| **Màn hình tắt** và **Màn hình bật** | Màn hình tắt hoặc bật, ở mọi chế độ chuông. **Màn hình tắt** phát khi **Độ chi tiết** > **Bật và tắt màn hình** > **Màn hình tắt** được đặt thành **Phát âm thanh** hoặc **Phát âm thanh và đọc**. **Màn hình bật** phát khi màn hình bật, trước khi điện thoại được mở khoá. Không có trên đồng hồ. Xem [](#verbosity-screen-on-off). |
+| **Mở khoá** | Điện thoại được mở khoá, khi **Độ chi tiết** > **Bật và tắt màn hình** > **Đã mở khoá thiết bị** được đặt thành **Phát âm thanh** hoặc **Phát âm thanh và đọc**. Không có âm thanh hoặc rung tích hợp; chủ đề âm thanh có thể thêm cả hai. Không có trên đồng hồ. |
 | **Đã ẩn màn hình** và **Đã hiện màn hình** | Màn hình bị ẩn, hoặc hiển thị lại. Xem [](#display). |
 | **Đang tải** | Nội dung mô tả hoặc kết quả khác đang tải. |
 | **Đang tải mô hình AI trên thiết bị** | Mô hình AI trên thiết bị đang tải. |
-| **Bật chế độ duyệt** và **Tắt chế độ duyệt** | Chế độ duyệt web bật hoặc tắt, khi **Độ chi tiết** > **Thông báo bật hoặc tắt chế độ duyệt** được đặt thành **Phát âm thanh**. Xem [](#web). |
-| **Bàn phím đã mở** và **Bàn phím đã đóng** | Bàn phím ảo mở hoặc đóng, khi **Độ chi tiết** > **Thông báo khi bàn phím hiện hoặc ẩn** được đặt thành **Phát âm thanh**. |
+| **Bật chế độ duyệt** và **Tắt chế độ duyệt** | Chế độ duyệt web bật hoặc tắt, khi **Độ chi tiết** > **Thông báo bật hoặc tắt chế độ duyệt** được đặt thành **Phát âm thanh** hoặc **Phát âm thanh và đọc**. Xem [](#web). |
+| **Bàn phím đã mở** và **Bàn phím đã đóng** | Bàn phím ảo mở hoặc đóng, khi **Độ chi tiết** > **Thông báo khi bàn phím hiện hoặc ẩn** được đặt thành **Phát âm thanh** hoặc **Phát âm thanh và đọc**. |
 | **Thông báo của SandFly** | SandFly đăng thông báo trên một kênh thông báo không có âm thanh. |
-| **Đã sạc đầy** | Pin đã sạc đầy, khi **Độ chi tiết** > **Thông báo khi sạc đầy** được đặt thành **Phát âm thanh**. Xem [](#verbosity-announcements). |
+| **Đã đóng thông báo** và **Đã xoá tất cả thông báo** | Bạn loại bỏ một thông báo, hoặc tất cả thông báo bằng **Xoá tất cả** trong ngăn thông báo. SandFly cần quyền truy cập thông báo. Thông báo bị xoá bởi ứng dụng của nó hoặc bởi một lần nhấn không phát gì. Không có rung tích hợp. |
+| **Đã sạc đầy** | Pin đã sạc đầy, khi **Độ chi tiết** > **Thông báo khi sạc đầy** được đặt thành **Phát âm thanh** hoặc **Phát âm thanh và đọc**. Xem [](#verbosity-announcements). |
+| **Đã bắt đầu sạc** và **Đã dừng sạc** | Bộ sạc được kết nối hoặc ngắt kết nối, khi **Độ chi tiết** > **Thông báo khi bắt đầu hoặc dừng sạc** được đặt thành **Phát âm thanh** hoặc **Phát âm thanh và đọc**. Không có rung tích hợp. Xem [](#verbosity-announcements). |
+| **Pin yếu** | Mức pin giảm xuống ngưỡng cảnh báo pin yếu của điện thoại. Không có rung tích hợp. |
+| **Tác vụ nhanh đã kết thúc** | Tác vụ nhanh kết thúc vì không có cử chỉ Tác vụ nhanh nào được thực hiện kịp thời. Phát cùng rung nhấp. Xem [](#gestures-quick-tasks). |
 | **Trình đơn hình tròn** | Các mục của trình đơn hình tròn, tám nốt nhạc. |
 | **Đã kết nối màn hình chữ nổi**, **Đã ngắt kết nối màn hình chữ nổi**, **Lệnh chữ nổi không thành công**, **Bật tự động cuộn chữ nổi**, **Tắt tự động cuộn chữ nổi** và **Đã hiệu chỉnh bàn phím chữ nổi** | Màn hình chữ nổi và bàn phím chữ nổi. Xem [](#braille). |
 | **Âm thanh chế độ điều khiển: nút** đến **Âm thanh chế độ điều khiển: mục dạng cây** | Âm thanh chế độ điều khiển, mỗi loại chế độ điều khiển một âm thanh. Xem [](#sound-control-sounds). |
@@ -100,6 +109,8 @@ SandFly không phát âm thanh khi cử chỉ bắt đầu hoặc kết thúc. T
 #### Tiếng tích khi cuộn {#sound-scroll-ticks}
 
 Khi bạn cuộn danh sách bằng hai ngón tay, SandFly phát một tiếng tích nhẹ cho mỗi mục cuộn qua, nên kéo chậm thì tiếng tích chậm và kéo nhanh thì tiếng tích nhanh. Trong danh sách không báo cáo các mục, một tiếng tích phát sau mỗi 48 dp cuộn. Tiếng tích đầu tiên phát ngay khi thao tác kéo đến ứng dụng. Âm thanh cuộn phát cùng tiếng tích, tối đa mỗi 250 ms một lần, và cao độ tăng dần từ đầu đến cuối danh sách. Thao tác cuộn do SandFly tự thực hiện chỉ phát âm thanh cuộn.
+
+Khi nội dung nghe nhìn đang phát, thao tác cuộn không do ngón tay thực hiện không phát âm thanh cuộn. Khi một ứng dụng phát âm thanh khác, chẳng hạn như tin nhắn thoại, hoặc ghi âm từ micrô ngoài cuộc gọi, thao tác cuộn do ứng dụng tự thực hiện không phát âm thanh cuộn; thao tác cuộn của lệnh SandFly vẫn phát. Khi một nút đã bắt đầu ghi âm đang được giữ bằng cử chỉ nhấn đúp và giữ, thao tác cuộn không phát âm thanh.
 
 ### Tắt từng âm thanh và rung {#sound-individual}
 
@@ -188,7 +199,7 @@ Bên dưới các âm thanh tích hợp, **Âm thanh** liệt kê các sự ki�
 - **Chỉnh sửa văn bản**: **Đã xoá văn bản**, khi xoá nhiều hơn một ký tự cùng lúc; **Đã cắt văn bản**, **Đã sao chép văn bản** và **Đã dán văn bản**, cho các lệnh **Cắt**, **Sao chép** và **Dán** của SandFly.
 - **Di chuyển trong văn bản**: **Di chuyển theo ký tự**, **Di chuyển theo từ**, **Di chuyển theo dòng** và **Di chuyển theo đoạn**. Trong trường văn bản đang được chỉnh sửa, âm thanh phát thay cho **Đã di chuyển điểm chèn**.
 - **Mục có tiêu điểm**: **Tiêu đề**, **Văn bản in đậm** và **Văn bản in nghiêng** (văn bản có phần in đậm hoặc in nghiêng), **Mục bị tắt**, **Đã đánh dấu** và **Chưa đánh dấu** (hộp kiểm và nút chọn), **Nút chuyển bật** và **Nút chuyển tắt** (nút chuyển và nút bật/tắt), và **Mục đầu tiên trong danh sách** và **Mục cuối cùng trong danh sách**. Các âm thanh này phát cùng âm thanh tiêu điểm. **Đã đánh dấu**, **Chưa đánh dấu**, **Nút chuyển bật** và **Nút chuyển tắt** cũng phát khi một lần nhấp thay đổi trạng thái, và khi một ô cài đặt nhanh báo trạng thái mới sau lần nhấp. Mục cuối cùng của danh sách chỉ được tính khi ứng dụng cung cấp số mục.
-- **Thay đổi trên màn hình**: **Đã mở hộp thoại**; **Đã mở cửa sổ bật lên** và **Đã đóng cửa sổ bật lên**, cho trình đơn bật lên, danh sách thả xuống và các tuỳ chọn của một ứng dụng trên màn hình chính; **Đã mở rộng** và **Đã thu gọn**, khi một lần nhấp mở rộng hoặc thu gọn một mục; **Đã hoàn tất tiến trình**, khi một thanh tiến trình mà SandFly theo dõi đạt 100%. **Đã đóng cửa sổ bật lên** chỉ phát cho cửa sổ bật lên nằm trong cửa sổ riêng. Cửa sổ bật lên của bàn phím ảo không phát âm thanh nào trong hai âm thanh này.
+- **Thay đổi trên màn hình**: **Đã mở hộp thoại**; **Đã mở cửa sổ bật lên** và **Đã đóng cửa sổ bật lên**, cho trình đơn bật lên, danh sách thả xuống và các tuỳ chọn của một ứng dụng trên màn hình chính; **Đã mở rộng** và **Đã thu gọn**, khi một lần nhấp mở rộng hoặc thu gọn một mục; **Đã hoàn tất tiến trình**, khi một thanh tiến trình mà SandFly theo dõi đạt 100%. **Đã đóng cửa sổ bật lên** chỉ phát cho cửa sổ bật lên nằm trong cửa sổ riêng. Cửa sổ bật lên của bàn phím ảo không phát âm thanh nào trong hai âm thanh này. Khi **Âm thanh và kiểu rung** > **Âm thanh hộp thoại và cửa sổ bật lên thay cho Thay đổi cửa sổ** bật, thay đổi cửa sổ mà **Đã mở hộp thoại**, **Đã mở cửa sổ bật lên** hoặc **Đã đóng cửa sổ bật lên** phát sẽ không phát âm thanh **Thay đổi cửa sổ**.
 - **SandFly**: **Đã bật SandFly** và **Đã tắt SandFly**, **Đã bật lời nói** và **Đã tắt lời nói** (lệnh **Bật hoặc tắt giọng nói**), **Đã bật chạm trực tiếp** và **Đã tắt chạm trực tiếp**, **Đã bật dịch tự động** và **Đã tắt dịch tự động** (chế độ điều khiển chức năng đọc **Dịch tự động**), và **Đã dịch lời nói**, khi tính năng dịch tự động dịch lời nói hoặc thông báo.
 
 #### Chọn âm thanh từ thư mục {#sound-themes-folder}
@@ -227,7 +238,7 @@ Tệp chủ đề là một tệp ZIP chứa tệp `theme.json` và các tệp �
 
 ### Âm thanh và rung cho chế độ điều khiển {#sound-control-sounds}
 
-Khi âm thanh chế độ điều khiển bật, tiêu điểm trên một chế độ điều khiển phát âm thanh và rung cho loại chế độ điều khiển đó thay cho âm thanh và rung tiêu điểm, và SandFly không đọc loại chế độ điều khiển, chẳng hạn như "nút". Có âm thanh cho nút, hộp kiểm (cả nút chuyển và nút bật/tắt), nút chọn, trường chỉnh sửa, danh sách thả xuống, thanh trượt, hình ảnh, đồng hồ, thẻ, mục trình đơn và mục danh sách, và trên trang web, đường liên kết và mục dạng cây.
+Khi âm thanh chế độ điều khiển bật, tiêu điểm trên một chế độ điều khiển phát âm thanh và rung cho loại chế độ điều khiển đó thay cho âm thanh và rung tiêu điểm, và SandFly không đọc loại chế độ điều khiển, chẳng hạn như "nút". Có âm thanh cho nút, hộp kiểm (cả nút chuyển và nút bật/tắt), nút chọn, trường chỉnh sửa, danh sách thả xuống, thanh trượt, thanh tiến trình, hình ảnh, đồng hồ, thẻ, mục trình đơn và mục danh sách, và trên trang web, đường liên kết và mục dạng cây.
 
 Để bật âm thanh chế độ điều khiển:
 
@@ -267,6 +278,7 @@ Mỗi chủ đề giữ chế độ cài đặt âm thanh chế độ điều kh
 - **Đặt lại âm thanh hỗ trợ tiếp cận sau cuộc gọi**: xem [](#sound-calls).
 - **Kênh âm thanh SandFly**: âm lượng mà lời nói và âm thanh dùng. Xem [](#sound-speech-volume).
 - **Giảm âm thanh**: xem [](#sound-ducking).
+- **Mức giảm âm thanh**: xem [](#sound-ducking).
 - **Giữ thiết bị Bluetooth hoạt động** và **Mức tiếng ồn giữ hoạt động**: xem [](#sound-bluetooth-keep-awake).
 - **Âm thanh có độ trễ thấp**: xem [](#sound-low-latency).
 
@@ -318,6 +330,13 @@ Lệnh **Lời nói qua loa thoại**, trong danh mục lệnh **Lời nói**, c
 ### Giảm âm thanh khác khi SandFly đọc {#sound-ducking}
 
 **Đầu ra âm thanh** > **Giảm âm thanh** giảm âm lượng của âm thanh khác, chẳng hạn như nhạc, khi SandFly đọc. Tùy chọn này bật theo mặc định. Chế độ điều khiển chức năng đọc **Giảm âm thanh** và lệnh **Giảm âm thanh**, trong nhóm lệnh **Lời nói**, bật và tắt tùy chọn này.
+
+**Đầu ra âm thanh** > **Mức giảm âm thanh** đặt mức giảm âm lượng của âm thanh khác:
+
+- **Mặc định của hệ thống** (mặc định): Android giảm âm thanh khác theo một mức cố định của Android. Một số ứng dụng tạm dừng thay vì giảm âm lượng.
+- **Âm lượng nội dung nghe nhìn 90%** đến **Âm lượng nội dung nghe nhìn 5%**: khi nội dung nghe nhìn đang phát và SandFly đọc, SandFly giảm âm lượng nội dung nghe nhìn xuống tỷ lệ phần trăm đó của âm lượng hiện tại, và đặt lại âm lượng 0,5 giây sau khi lời nói kết thúc. Âm lượng nội dung nghe nhìn luôn còn ít nhất một mức. Nếu bạn hoặc một ứng dụng thay đổi âm lượng nội dung nghe nhìn trong khi âm lượng đang được giảm, âm lượng mới được giữ. Nếu SandFly dừng trong khi âm lượng đang được giảm, SandFly đặt lại âm lượng vào lần khởi động tiếp theo, trừ khi âm lượng đã thay đổi. Khi **Kênh âm thanh SandFly** là **Âm lượng nội dung nghe nhìn**, tính năng giảm âm thanh của Android được dùng thay thế, vì giảm âm lượng nội dung nghe nhìn cũng sẽ giảm lời nói. Xem [](#sound-speech-volume).
+
+Để giữ nguyên âm lượng của âm thanh khác, tắt **Giảm âm thanh**.
 
 Âm thanh khác giữ nguyên âm lượng khi lời nói của SandFly phát trên đầu ra khác, chẳng hạn lời nói trên loa điện thoại trong khi nhạc phát trên loa Bluetooth. Xem [](#sound-output-device) và [](#sound-speaker-devices).
 

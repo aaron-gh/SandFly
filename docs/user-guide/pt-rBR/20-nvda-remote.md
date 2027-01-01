@@ -21,7 +21,13 @@ Um computador que executa o próprio servidor no NVDA funciona do mesmo modo: de
 
 Quando o servidor de retransmissão envia uma mensagem, o SandFly a fala depois de "Mensagem do servidor", uma vez para cada mensagem nova desse servidor, ou a cada vez que o servidor marca a mensagem para ser mostrada sempre.
 
-Os comandos **Conectar ou desconectar o NVDA Remote** e **Alternar a entrada do NVDA Remote entre o telefone e o computador** ficam na categoria **SandFly** em **Comandos**. Eles não têm gestos nem teclas por padrão. Consulte [](#commands).
+Os comandos **Conectar ou desconectar o NVDA Remote**, **Conectar com link do NVDA Remote**, **Alternar a entrada do NVDA Remote entre o telefone e o computador** e **Ativar ou desativar as teclas de gestos do NVDA Remote** ficam na categoria **SandFly** em **Comandos**. Eles não têm gestos nem teclas por padrão. Consulte [](#commands).
+
+### Conectar com um link {#nvda-remote-link}
+
+O NVDA pode copiar um link para a conexão dele, como `nvdaremote://nvdaremote.com:6837?key=abc&mode=follower`, para enviar à pessoa que se conecta. **Conectar com link do NVDA Remote** procura um link assim no texto do item em foco, como uma mensagem, ou então na área de transferência, e se conecta com o servidor de retransmissão, a porta, a chave do canal e o modo dele. O link não é salvo: os ajustes de **NVDA Remote** ficam como estão. Uma sessão em execução é encerrada antes. Sem um link válido, o SandFly diz "Nenhum link do NVDA Remote no item em foco ou na área de transferência".
+
+Quando o modo do link permite que o computador controle este telefone, o SandFly pergunta antes "Permitir que", com o servidor de retransmissão, "controle este smartphone?". **Sim** conecta; **Não** não conecta nada. Um link que permite que este telefone controle o computador conecta sem perguntar.
 
 ### Ajustes do NVDA Remote {#nvda-remote-settings}
 
@@ -30,9 +36,18 @@ Os comandos **Conectar ou desconectar o NVDA Remote** e **Alternar a entrada do 
 - **Porta**: a porta do servidor de retransmissão. O padrão é 6837.
 - **Chave do canal**: a chave do canal, a mesma do NVDA. A chave fica guardada somente neste telefone: os ajustes exportados, a sincronização de ajustes e os perfis de ajustes não a incluem.
 - **Modo**: **O computador controla este telefone** ou **Este telefone controla o computador**. O padrão é **O computador controla este telefone**.
+- **Perfis de conexão**: conexões salvas, cada uma com o próprio servidor de retransmissão, porta, chave do canal e modo. Consulte [](#nvda-remote-profiles).
+- **Usar teclas de gestos**: ativa ou desativa as teclas de gestos enquanto este telefone controla um computador. Consulte [](#nvda-remote-gesture-keys).
+- **Teclas de gestos**: a tecla que cada gesto envia ao computador enquanto as teclas de gestos estão ativadas.
 - **Conectar quando o SandFly iniciar**: conecta quando o SandFly inicia, com uma chave de canal definida. Desativado por padrão.
 
-As mudanças valem na próxima vez em que o NVDA Remote se conectar.
+As mudanças nos ajustes de conexão valem na próxima vez em que o NVDA Remote se conectar.
+
+### Perfis de conexão {#nvda-remote-profiles}
+
+Os perfis de conexão guardam os ajustes de vários computadores ou servidores. Em **NVDA Remote** > **Perfis de conexão**, **Adicionar perfil de conexão** adiciona um perfil com o servidor de retransmissão, a porta, a chave do canal e o modo da tela **NVDA Remote**. Escolha um perfil para mudar o **Servidor de retransmissão**, a **Porta**, a **Chave do canal** e o **Modo** dele, para **Renomear** ou **Excluir** o perfil, ou para **Conectar** com ele.
+
+Com perfis de conexão, **Conectar** na tela **NVDA Remote** pergunta qual conexão fazer: **Padrão**, os ajustes da tela **NVDA Remote**, ou um perfil. **Conectar** mostra a conexão escolhida por último. **Conectar ou desconectar o NVDA Remote** e **Conectar quando o SandFly iniciar** também a usam. As chaves de canal dos perfis ficam guardadas somente neste telefone, como a chave do canal da tela **NVDA Remote**: os ajustes exportados, a sincronização de ajustes e os perfis de ajustes têm os perfis sem as chaves deles.
 
 ### Segurança {#nvda-remote-security}
 
@@ -97,12 +112,33 @@ O que o NVDA fala, o SandFly fala. Onde o NVDA muda o idioma, o SandFly fala ess
 
 **Alternar a entrada do NVDA Remote entre o telefone e o computador** mantém as teclas e os gestos no telefone ou volta a enviá-los ao computador, e o SandFly diz "Entrada no telefone" ou "Entrada no computador". As teclas mantidas pressionadas no computador são soltas quando a entrada passa para o telefone. O atalho de teclado de um comando do NVDA Remote permanece no telefone, e a tecla do SandFly também, quando um desses atalhos a usa. No outro modo, o comando diz "Disponível apenas enquanto este telefone controla um computador".
 
+#### Teclas de gestos {#nvda-remote-gesture-keys}
+
+Com as teclas de gestos ativadas, os gestos enviam teclas ao computador, para que o NVDA possa ser usado sem teclado. Cada gesto com uma tecla em **NVDA Remote** > **Teclas de gestos** envia essa tecla em vez de executar o comando dele. Os gestos sem tecla executam os comandos deles como antes. Por padrão:
+
+| Gesto | Teclas |
+| --- | --- |
+| Deslizar para a direita | Seta para a direita |
+| Deslizar para a esquerda | Seta para a esquerda |
+| Deslizar para cima | Seta para cima |
+| Deslizar para baixo | Seta para baixo |
+| Tocar duas vezes | Enter |
+| Deslizar para a direita com dois dedos | Tab |
+| Deslizar para a esquerda com dois dedos | Shift+Tab |
+| Tocar com dois dedos | Esc |
+
+Para ativar ou desativar as teclas de gestos, execute **Ativar ou desativar as teclas de gestos do NVDA Remote** ou escolha **Usar teclas de gestos** em **NVDA Remote**. O SandFly diz "Teclas de gestos ativadas" ou "Teclas de gestos desativadas". Ativar as teclas de gestos também envia a entrada ao computador. Enquanto a entrada vai para o telefone, os gestos executam os comandos deles no telefone. As teclas de gestos são desativadas quando o computador sai do canal, quando a conexão cai e quando o NVDA Remote se desconecta.
+
+Um gesto que executa um comando do NVDA Remote sempre o executa no telefone, também com uma tecla em **Teclas de gestos**. Para desativar as teclas de gestos com um gesto, atribua um gesto a **Ativar ou desativar as teclas de gestos do NVDA Remote** antes de ativá-las. Sem um gesto para um comando do NVDA Remote, as teclas de gestos ficam desativadas, e o SandFly diz "Primeiro atribua um gesto a Ativar ou desativar as teclas de gestos do NVDA Remote".
+
+**Teclas de gestos** lista os gestos nas categorias da tela **Gestos**, exceto os toques na parte de trás, agitar e os gestos de impressão digital. Escolha um gesto, depois uma tecla e depois as teclas modificadoras pressionadas com ela: **NVDA**, **Ctrl**, **Alt**, **Shift** e **Windows**. Por exemplo, **NVDA** com **Seta para baixo** é o ler tudo do NVDA no layout de desktop. **NVDA** é enviado como Insert. As teclas do teclado numérico são enviadas como com o Num Lock desativado, como o layout de desktop do NVDA as usa. **Não atribuído** tira a tecla do gesto. **Fazer gesto** abre o gesto que você faz, e **Redefinir teclas de gestos** devolve aos gestos as teclas padrão deles. Enquanto as teclas de gestos estão ativadas, os deslizes com dois dedos que têm uma tecla são tirados do app, também onde **Tratar no SandFly os deslizes com dois dedos** está desativado.
+
 ### Limitações {#nvda-remote-limitations}
 
 - O NVDA Remote e o controle remoto do SandFly Pro não funcionam ao mesmo tempo. Durante o controle remoto, o NVDA Remote não se conecta, e o SandFly diz "Indisponível enquanto o controle remoto está em execução". Quando o controle remoto começa, o NVDA Remote se desconecta.
 - O braille não é enviado: o texto do mostrador braille do NVDA não chega ao telefone, e o do SandFly não chega ao NVDA.
 - Os sons e as vibrações do SandFly não são enviados ao NVDA. Os arquivos de som do NVDA, como o som do modo de navegação, não tocam no telefone.
-- Os toques na tela do telefone não são enviados ao computador.
+- Os toques na tela do telefone não são enviados ao computador como toques. Os gestos só enviam teclas pelos comandos acima e pelas teclas de gestos.
 - Pausar a fala no computador interrompe a fala no telefone.
 - Ctrl+Alt+Delete pelo NVDA não faz nada no telefone.
 - O telefone não executa um servidor de retransmissão por conta própria.

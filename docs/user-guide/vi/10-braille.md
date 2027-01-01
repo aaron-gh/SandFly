@@ -6,6 +6,7 @@ SandFly có bàn phím chữ nổi trên màn hình để nhập chữ nổi 6 c
 
 - **Màn hình chữ nổi**: xem [](#braille-displays).
 - **Bàn phím chữ nổi**: xem [](#braille-keyboard). Nếu thiết bị không theo dõi được cùng lúc từ năm ngón tay trở lên, mục này không dùng được, với nội dung tóm tắt "Thiết bị của bạn không hỗ trợ bàn phím chữ nổi", trừ khi có màn hình chữ nổi đang kết nối.
+- **Ghi chú chữ nổi**: xem [](#braille-notes).
 - **Lệnh chữ nổi**: xem [](#braille-commands).
 - **Từ điển chữ nổi** và **Từ điển ký hiệu**: xem [](#braille-dictionaries).
 
@@ -82,6 +83,8 @@ Giữ chấm 5 và 6 rồi vuốt để di chuyển qua các đề xuất tự �
 
 Mỗi cử chỉ giữ chấm cũng hoạt động với các chấm tương ứng của tay kia, chẳng hạn như chấm 1, 2 và 3 thay cho chấm 4, 5 và 6. Một thao tác vuốt được tính khi lệch tối đa khoảng 35 độ so với phương ngang hoặc phương dọc.
 
+Một đến ba chấm được tính là đang giữ khi chúng vẫn được nhấn, không có ngón tay nào được thêm hoặc nhấc lên, trong khoảng thời gian đặt trong **Chữ nổi** > **Bàn phím chữ nổi** > **Độ trễ giữ chấm**, từ 250 ms đến 1500 ms. Chấm được giữ sẽ rung và không nhập gì. Với độ trễ ngắn hơn, cử chỉ giữ chấm bắt đầu sớm hơn, nhưng chấm bạn nhấn lâu hơn độ trễ sẽ được giữ thay vì được nhập. Giá trị mặc định, **Mặc định của hệ thống**, là **Độ trễ khi chạm và giữ** trong phần cài đặt hỗ trợ tiếp cận của Android.
+
 Vuốt lên bằng ba ngón tay để mở **Các lựa chọn trên bàn phím chữ nổi**: **Chuyển sang ngôn ngữ tiếp theo**, **Chuyển sang chế độ chữ nổi** thu gọn hoặc không bị thu gọn, **Cập nhật vị trí dấu chấm**, **Xem xét các cử chỉ**, **Mở hướng dẫn** và **Cài đặt**.
 
 Trong các trường không có thao tác riêng hoặc có thao tác gửi, chẳng hạn như trường tin nhắn của Telegram, WhatsApp và Tin nhắn, Gửi nội dung nhấn nút gửi cạnh trường, và khi **Giữ bàn phím mở sau khi gửi** bật, bàn phím chữ nổi vẫn mở cho tin nhắn tiếp theo. Trong các trường khác, hoặc khi không có nút gửi, Gửi nội dung thực hiện thao tác của trường, chẳng hạn như tìm kiếm hoặc tiếp theo, hoặc nhấn Enter, và ẩn bàn phím chữ nổi để tiêu điểm có thể di chuyển tiếp.
@@ -96,7 +99,16 @@ Khi bạn vuốt đến một thành phần điều khiển khác trước khi b
 4. Với **Thay đổi cử chỉ**, bàn phím chữ nổi mở ra. Thực hiện cử chỉ mới, sau đó thực hiện lại để xác nhận. Để huỷ, vuốt xuống bằng hai ngón tay.
 5. Một hộp thoại đề xuất cả cử chỉ phản chiếu cho thao tác đó. Chọn **Sử dụng cử chỉ được phản chiếu** hoặc **Bỏ qua**.
 
-Nếu cử chỉ đó đang chạy một thao tác khác, SandFly đọc tên thao tác đó; thực hiện lại cử chỉ để thay thế. **Đặt lại mọi cử chỉ** khôi phục cử chỉ mặc định cho mọi thao tác.
+Vuốt từ một chấm, chẳng hạn như **Vuốt sang phải từ chấm 4**, là thao tác vuốt bằng một ngón tay bắt đầu ở nơi mà thao tác nhấn sẽ nhập chấm đó. Để gán một thao tác như vậy cho một thao tác của bàn phím, chọn thao tác đó, rồi chọn **Vuốt từ một chấm**, sau đó chọn hướng, chẳng hạn như **Vuốt sang phải**, và chấm, chẳng hạn như **Vuốt sang phải từ chấm 4**. Nếu cử chỉ đó đang chạy một thao tác hoặc lệnh khác, SandFly hỏi có thay thế hay không. Thao tác vuốt từ một chấm không có thao tác nào cho đến khi bạn gán. Thao tác vuốt từ một chấm có thao tác sẽ chạy thao tác đó thay cho thao tác vuốt thông thường; thao tác vuốt thông thường vẫn giữ thao tác của nó khi bắt đầu từ các chấm khác. Điều này cũng áp dụng cho các cử chỉ một tay và trong lệnh chữ nổi.
+
+Nếu cử chỉ đó đang chạy một thao tác khác, SandFly đọc tên thao tác đó; thực hiện lại cử chỉ để thay thế. **Đặt lại mọi cử chỉ** khôi phục cử chỉ mặc định cho mọi thao tác, và bỏ các lệnh SandFly khỏi các cử chỉ.
+
+Mọi thao tác vuốt bằng một đến bốn ngón tay, vuốt từ một chấm, hoặc vuốt bằng một đến ba ngón tay trong khi giữ chấm của tay kia, cũng có thể chạy bất kỳ lệnh SandFly nào, trên bàn phím chữ nổi và trong lệnh chữ nổi. Gán cử chỉ cho một lệnh ở một trong hai nơi:
+
+- **Chữ nổi** > **Bàn phím chữ nổi** > **Cử chỉ** > **Lệnh SandFly**: chọn **Thêm lệnh**, chọn lệnh, rồi thực hiện cử chỉ hai lần. Chọn một lệnh trong danh sách để thay đổi cử chỉ của lệnh, gán thao tác vuốt từ một chấm, thay đổi lệnh, hoặc xoá lệnh.
+- **Lệnh** > một lệnh > **Cử chỉ chữ nổi**: chọn **Thêm cử chỉ chữ nổi** và thực hiện cử chỉ trong lệnh chữ nổi, lệnh chữ nổi sẽ mở ra cho việc này. Xem [](#commands).
+
+Cử chỉ được gán một lệnh không còn chạy thao tác bàn phím chữ nổi mà cử chỉ đó có trước đây. Với bố cục bảng viết hoặc khi **Tạo ô từng chấm một** bật, các cử chỉ một tay có lệnh riêng.
 
 #### Cập nhật vị trí dấu chấm {#braille-keyboard-dot-positions}
 
@@ -155,7 +167,7 @@ Các độ rộng cộng lại bao phủ toàn bộ chiều rộng hoặc toàn 
 - **Ngôn ngữ nhập ưu tiên**: bảng mà bàn phím dùng khi bắt đầu.
 - **Lớp chữ nổi ưu tiên**: **Chữ nổi rút gọn** hoặc **Chữ nổi không rút gọn**. Mặc định là không rút gọn.
 
-Để chuyển sang ngôn ngữ tiếp theo trong khi nhập, giữ chấm 4, 5 và 6 rồi vuốt xuống. SandFly bật hoặc tắt chữ nổi rút gọn như lần cuối bạn dùng ngôn ngữ đó, và đọc ngôn ngữ cùng lớp chữ nổi. Lời nói chuyển sang hồ sơ giọng nói đầu tiên của bạn bằng ngôn ngữ đó, nếu có, và trở về **Mặc định của SandFly** khi ngôn ngữ mới không có hồ sơ giọng nói. Chữ nổi Unicode giữ giọng nói đang dùng. Xem [](#speech).
+Để chuyển sang ngôn ngữ tiếp theo trong khi nhập, giữ chấm 4, 5 và 6 rồi vuốt xuống. SandFly bật hoặc tắt chữ nổi rút gọn như lần cuối bạn dùng ngôn ngữ đó, và đọc ngôn ngữ cùng lớp chữ nổi. Lời nói chuyển sang hồ sơ giọng nói đầu tiên của bạn bằng ngôn ngữ đó, nếu có, và trở về **Mặc định của SandFly** khi ngôn ngữ mới không có hồ sơ giọng nói. Chữ nổi Unicode giữ giọng nói đang dùng. Xem [](#speech). Ký tự bạn nhập và xoá được đọc bằng giọng nói của ngôn ngữ của bảng, khi ngôn ngữ đó có trong **Lời nói** > **Giọng nói theo ngôn ngữ** và **Tự động chuyển ngôn ngữ** bật. Xem [](#speech-voices-by-language).
 
 **Chữ nổi** > **Bàn phím chữ nổi** > **Ngôn ngữ** > **Bảng đã nhập** liệt kê các bảng chữ nổi liblouis mà bạn đã nhập từ tệp, cùng các tệp mà các bảng đó bao gồm. Mỗi bảng là một ngôn ngữ của bàn phím chữ nổi và màn hình chữ nổi.
 
@@ -216,6 +228,14 @@ Khi số đề xuất thay đổi trong lúc bạn nhập, SandFly đọc số �
 
 SandFly coi một cửa sổ bật lên trên ứng dụng, chẳng hạn như danh sách thả xuống, là đề xuất, nếu không thì coi danh sách đầu tiên sau trường văn bản trong cửa sổ của trường đó là đề xuất. Chỉ có thể truy cập các đề xuất đang ở trên màn hình; số được đọc có thể bao gồm các đề xuất ở phía dưới danh sách. Để thay đổi cử chỉ, chuyển đến **Chữ nổi** > **Bàn phím chữ nổi** > **Cử chỉ** > **Thao tác điều khiển cơ bản**.
 
+#### Từ viết tắt {#braille-keyboard-abbreviations}
+
+Khi **Chữ nổi** > **Bàn phím chữ nổi** > **Mở rộng từ viết tắt** bật, dấu cách hoặc dòng mới được nhập sau một từ viết tắt sẽ thay từ viết tắt bằng văn bản mà nó đại diện, và SandFly đọc văn bản đó. Từ viết tắt được so sánh với văn bản mà chữ nổi được chuyển thành, không phải với các ô, nên tính năng này hoạt động với chữ nổi không rút gọn và rút gọn, với mọi bảng chữ nổi. Dấu câu có thể đứng giữa: almt. theo sau là dấu cách sẽ nhập văn bản theo sau là ". ". **Mở rộng từ viết tắt** tắt theo mặc định.
+
+Để hoàn tác một lần mở rộng, vuốt sang trái, cử chỉ xoá mặc định, ngay sau đó. Từ viết tắt trở lại như khi được nhập, cùng dấu cách hoặc dòng mới, và SandFly đọc "almt, đã huỷ mở rộng". **Gửi nội dung** giữ nguyên từ viết tắt ở cuối văn bản như khi được nhập.
+
+**Chữ nổi** > **Bàn phím chữ nổi** > **Từ viết tắt** mở danh sách từ viết tắt của Bàn phím SandFly, cũng có trong **Nhập** > **Bàn phím thực** > **Từ viết tắt**: các từ viết tắt bạn thêm ở đó hoạt động với cả hai bàn phím. Chúng được mở rộng như trên Bàn phím SandFly, kể cả các quy tắc viết hoa; xem [](#keyboards-abbreviations). Chữ viết tắt UEB của Bàn phím SandFly không được dùng, vì các bảng chữ nổi có chữ viết tắt riêng. Từ viết tắt không được dùng trong trường mật khẩu, địa chỉ email, địa chỉ web và số, cũng như trong các trường được đánh dấu không có gợi ý.
+
 #### Các chế độ cài đặt khác của bàn phím chữ nổi {#braille-keyboard-settings}
 
 Trong **Chữ nổi** > **Bàn phím chữ nổi**:
@@ -228,6 +248,8 @@ Trong **Chữ nổi** > **Bàn phím chữ nổi**:
 - **Thông báo đề xuất tự động hoàn thành**: đọc số đề xuất tự động hoàn thành của ứng dụng khi số đó thay đổi. Bật theo mặc định. Xem [](#braille-keyboard-suggestions).
 - **Gợi ý từ**: các cử chỉ đề xuất tự động hoàn thành đi qua các từ sửa lỗi và từ dài hơn cho từ đã nhập khi ứng dụng không hiển thị đề xuất. Tắt theo mặc định. Xem [](#braille-keyboard-suggestions).
 - **Gợi ý từ tiếp theo**: khi **Gợi ý từ** bật, các cử chỉ đi qua các từ có khả năng xuất hiện tiếp theo sau một từ và một dấu cách. Tắt theo mặc định. Xem [](#braille-keyboard-suggestions).
+- **Mở rộng từ viết tắt**: dấu cách hoặc dòng mới sau một từ viết tắt trong **Từ viết tắt** sẽ thay từ viết tắt bằng văn bản mà nó đại diện. Tắt theo mặc định. Xem [](#braille-keyboard-abbreviations).
+- **Từ viết tắt**: các từ viết tắt và văn bản mà mỗi từ đại diện, cùng danh sách với **Nhập** > **Bàn phím thực**. Xem [](#braille-keyboard-abbreviations).
 - **Quay lại bàn phím trước đó**: khi bạn ẩn bàn phím chữ nổi bằng **Ẩn bàn phím**, hoặc rời khỏi trường văn bản, SandFly chuyển lại bàn phím bạn đã dùng trước đó. **Chuyển sang bàn phím kế tiếp** cũng chuyển lại bàn phím đó. Gửi nội dung, tắt màn hình và xoay màn hình không thay đổi bàn phím. Mở lại bàn phím chữ nổi bằng **Chuyển sang bàn phím chữ nổi**. Tùy chọn này không áp dụng khi màn hình chữ nổi đang kết nối. Tắt theo mặc định.
 - **Viết hoa chữ đầu câu**: nhập chữ cái đầu tiên của câu dưới dạng chữ hoa, ở đầu trường, sau dòng mới, và sau dấu chấm, dấu chấm hỏi hoặc dấu chấm than theo sau là dấu cách. Tùy chọn này không thay đổi trường mật khẩu, địa chỉ email, địa chỉ web hoặc số. Tắt theo mặc định.
 
@@ -237,7 +259,7 @@ Khi bàn phím chữ nổi đang hiển thị, cử chỉ chỉ chạy các lệ
 
 ### Lệnh chữ nổi {#braille-commands}
 
-Lệnh chữ nổi cho phép bạn chạy lệnh SandFly bằng cách nhập ô chữ nổi trên màn hình, giống như trên bàn phím chữ nổi. Từ lệnh chữ nổi, bạn cũng có thể tìm ứng dụng theo tên, tìm văn bản trên màn hình và chuyển sang bàn phím chữ nổi. Lệnh chữ nổi cần Android 11 trở lên và không có trên đồng hồ.
+Lệnh chữ nổi cho phép bạn chạy lệnh SandFly bằng cách nhập ô chữ nổi trên màn hình, giống như trên bàn phím chữ nổi. Từ lệnh chữ nổi, bạn cũng có thể tìm ứng dụng theo tên, tìm văn bản trên màn hình và nhập trong trường văn bản. Lệnh chữ nổi cần Android 11 trở lên và không có trên đồng hồ.
 
 #### Dùng lệnh chữ nổi {#braille-commands-use}
 
@@ -250,29 +272,49 @@ Một tiếng chuông phát ra, và SandFly đọc "Lệnh chữ nổi", cùng t
 
 Lệnh chữ nổi vẫn mở sau mỗi lệnh, cho đến khi bạn vuốt xuống bằng hai ngón tay hoặc màn hình tắt. Lệnh mở trình đơn hoặc hộp thoại của SandFly trên lệnh chữ nổi sẽ đóng lệnh chữ nổi. Lệnh chữ nổi không hiển thị trên màn hình khóa.
 
-Giữ chấm 4, 5 và 6 rồi vuốt sang trái để chuyển sang chế độ tiếp theo: từ lệnh chữ nổi sang tìm ứng dụng, sau đó sang bàn phím chữ nổi khi đang chỉnh sửa một trường văn bản, nếu không thì quay lại lệnh chữ nổi. Khi bạn mở một trường văn bản từ lệnh chữ nổi, bàn phím chữ nổi mở ra, và lệnh chữ nổi hiển thị lại khi bàn phím đóng.
+Giữ chấm 4, 5 và 6 rồi vuốt sang trái để chuyển sang chế độ tiếp theo: từ lệnh chữ nổi sang tìm ứng dụng, sau đó sang nhập văn bản khi đang chỉnh sửa một trường văn bản, nếu không thì quay lại lệnh chữ nổi.
 
-Các ô mặc định là:
+Trên Android 13 trở lên, các chấm vẫn ở trên màn hình để nhập. Khi một trường văn bản nhận dữ liệu nhập, chẳng hạn như sau khi bạn kích hoạt trường đó bằng chấm 3 6, SandFly đọc "Đang nhập", và các ô được nhập vào trường với bảng chữ nổi và lớp chữ nổi của bàn phím chữ nổi. Các cử chỉ là cử chỉ của bàn phím chữ nổi, và cử chỉ được gán lệnh SandFly sẽ chạy lệnh đó; xem [](#braille-keyboard-gestures). Khi trường không còn nhận dữ liệu nhập, lệnh chữ nổi hiển thị lại. Các bàn phím ảo khác vẫn ẩn khi các chấm đang hiển thị, và bàn phím đang dùng không thay đổi.
+
+Trên Android 12 trở xuống, việc nhập chuyển sang bàn phím chữ nổi, và lệnh chữ nổi hiển thị lại khi bàn phím đóng.
+
+Trong lệnh chữ nổi, vuốt sang phải và sang trái di chuyển đến mục tiếp theo và mục trước, vuốt lên và xuống di chuyển theo chế độ điều khiển chức năng đọc, vuốt sang phải và sang trái bằng ba ngón tay chọn chế độ điều khiển chức năng đọc, và vuốt lên bằng ba ngón tay mở Trình đơn SandFly, theo các cử chỉ của bàn phím chữ nổi cho dấu cách, xoá, con trỏ, mức chi tiết và tuỳ chọn.
+
+Các ô mặc định là tổ hợp Space của màn hình chữ nổi khi không có Space, nên một ô chạy lệnh mà Space cùng các chấm đó chạy trên màn hình chữ nổi. Xem [](#braille-displays-commands). Các ô mặc định là:
 
 | Ô | Lệnh |
 | --- | --- |
-| Chấm 4 | **Mục tiếp theo** |
 | Chấm 1 | **Mục trước** |
-| Chấm 5 6 | **Chế độ điều khiển chức năng đọc tiếp theo** |
-| Chấm 2 3 | **Chế độ điều khiển chức năng đọc trước đó** |
-| Chấm 5 | **Chuyển chế độ điều khiển chức năng đọc xuống dưới hoặc về phía trước** |
-| Chấm 2 | **Chuyển chế độ điều khiển chức năng đọc lên trên hoặc về phía sau** |
-| Chấm 3 6 | **Kích hoạt** |
+| Chấm 4 | **Mục tiếp theo** |
 | Chấm 1 2 | **Quay lại** |
-| Chấm 1 2 5 | **Màn hình chính** |
+| Chấm 1 6 | **Tìm văn bản trước** |
+| Chấm 2 3 | **Chế độ điều khiển chức năng đọc trước đó** |
+| Chấm 2 5 | **Tìm văn bản tiếp theo** |
+| Chấm 2 6 | **Chuyển chế độ điều khiển chức năng đọc xuống dưới hoặc về phía trước** |
+| Chấm 3 4 | **Tìm kiếm trên màn hình** |
+| Chấm 3 5 | **Chuyển chế độ điều khiển chức năng đọc lên trên hoặc về phía sau** |
+| Chấm 3 6 | **Kích hoạt** |
+| Chấm 4 5 | **Nhấn Tab** |
+| Chấm 5 6 | **Chế độ điều khiển chức năng đọc tiếp theo** |
+| Chấm 1 2 3 | **Đặt tiêu điểm vào mục đầu tiên trên màn hình** |
 | Chấm 1 2 4 | **Tìm văn bản** |
-| Chấm 1 2 4 6 | **Tìm văn bản tiếp theo** |
-| Chấm 1 3 4 5 | **Tìm văn bản trước** |
-| Chấm 1 2 3 5 | **Tổng quan** |
-| Chấm 1 2 3 4 5 | **Cài đặt nhanh** |
-| Chấm 2 3 4 5 | **Đặt tiêu điểm vào mục đầu tiên trên màn hình** |
-| Chấm 1 5 | **Đặt tiêu điểm vào mục cuối cùng trên màn hình** |
+| Chấm 1 2 5 | **Màn hình chính** |
 | Chấm 1 3 4 | **Mở trình đơn SandFly** |
+| Chấm 1 3 5 | **Di chuyển về phía trước** |
+| Chấm 1 5 6 | **Phát hoặc tạm dừng nhạc/video** |
+| Chấm 2 3 4 | **Bật hoặc tắt giọng nói** |
+| Chấm 2 4 5 | **Nhấn Shift+Tab** |
+| Chấm 2 4 6 | **Cuộn lùi** |
+| Chấm 3 5 6 | **Chạm và giữ** |
+| Chấm 4 5 6 | **Đặt tiêu điểm vào mục cuối cùng trên màn hình** |
+| Chấm 1 2 3 4 | **Tất cả ứng dụng** |
+| Chấm 1 2 3 5 | **Tổng quan** |
+| Chấm 1 2 5 6 | **Cửa sổ trước** |
+| Chấm 1 3 4 5 | **Thông báo** |
+| Chấm 2 3 4 5 | **Cửa sổ tiếp theo** |
+| Chấm 1 2 3 4 5 | **Cài đặt nhanh** |
+
+**Tìm văn bản**, **Tìm văn bản tiếp theo**, **Tìm văn bản trước** và **Kích hoạt** dùng các ô không chạy gì trên màn hình chữ nổi.
 
 #### Tìm ứng dụng {#braille-commands-apps}
 
@@ -281,6 +323,7 @@ Trong chế độ tìm ứng dụng, nhập tên ứng dụng bằng chữ nổi
 - Vuốt xuống hoặc lên để chuyển đến ứng dụng tiếp theo hoặc trước.
 - Vuốt sang trái để xoá ô cuối cùng, và vuốt sang trái bằng hai ngón tay để xoá hết.
 - Vuốt lên bằng hai ngón tay để mở ứng dụng, hoặc vuốt lên bằng ba ngón tay để mở ứng dụng ở chế độ chia đôi màn hình. Khi bạn vào chế độ tìm ứng dụng từ lệnh chữ nổi, lệnh chữ nổi hiển thị lại trên ứng dụng.
+- Vuốt sang phải để liệt kê các lối tắt của ứng dụng, là các lối tắt hiển thị khi chạm và giữ biểu tượng của ứng dụng trên màn hình chính, chẳng hạn như tin nhắn mới. SandFly đọc lối tắt đầu tiên, chẳng hạn như "Soạn thư, 1 trên 3", hoặc "Không có lối tắt". Vuốt xuống hoặc lên để chuyển đến lối tắt tiếp theo hoặc trước, vuốt lên bằng hai ngón tay để mở lối tắt, và vuốt sang trái để quay lại ứng dụng. Nhập một ô cũng quay lại chế độ tìm ứng dụng. Các lối tắt mà ứng dụng thêm trong khi chạy được liệt kê như với các lệnh **Lối tắt ứng dụng**; xem [](#gestures-app-shortcuts).
 - Giữ chấm 4, 5 và 6 rồi vuốt xuống để chuyển sang ngôn ngữ tiếp theo của bàn phím chữ nổi, như trên bàn phím chữ nổi. Các ô đã nhập được xoá.
 - Vuốt xuống bằng hai ngón tay để đóng.
 
@@ -295,6 +338,18 @@ Chế độ tìm ứng dụng đóng sau 15 giây không có thao tác chạm. �
 3. Vuốt lên hoặc sang phải bằng hai ngón tay. Tiêu điểm di chuyển đến mục tiếp theo chứa văn bản đó.
 
 **Tìm văn bản** tiếp tục từ đầu màn hình khi đến cuối màn hình, và SandFly đọc "Đã tìm lại từ đầu màn hình". **Tìm văn bản tiếp theo** và **Tìm văn bản trước** tìm lại cùng văn bản đó, sau hoặc trước mục được đặt tiêu điểm, mà không quay vòng. Khi chưa tìm văn bản nào, hai lệnh này bắt đầu giống như **Tìm văn bản**. Vuốt xuống bằng hai ngón tay để thoát mà không tìm. SandFly giữ văn bản cho đến khi lệnh chữ nổi đóng.
+
+#### Nhập lệnh {#braille-commands-command-line}
+
+**Nhập lệnh bằng chữ nổi**, trong nhóm **Thao tác trên hệ thống** của **Lệnh**, chạy một lệnh thoại được nhập bằng chữ nổi. Theo mặc định, lệnh này không có cử chỉ, và bạn có thể gán cho lệnh một ô chữ nổi. Xem [](#braille-commands-cells).
+
+1. Chạy **Nhập lệnh bằng chữ nổi**. SandFly đọc "Nhập lệnh".
+2. Nhập lệnh bằng chữ nổi không rút gọn, chẳng hạn như "gọi Anna" hoặc tên một macro. Vuốt sang phải để thêm dấu cách, vuốt sang trái để xoá, và vuốt sang trái bằng hai ngón tay để xoá hết. Giữ chấm 4, 5 và 6 rồi vuốt xuống để chuyển sang ngôn ngữ tiếp theo của bàn phím chữ nổi; thao tác này xoá văn bản đã nhập.
+3. Vuốt lên hoặc sang phải bằng hai ngón tay. Lệnh chạy giống như khi nói cùng các từ đó dưới dạng lệnh thoại. Xem [](#voice-commands-typed).
+
+Vuốt lên bằng một ngón tay để lấy lệnh đã nhập trước đó, vuốt tiếp để lấy các lệnh cũ hơn, và vuốt xuống để lấy các lệnh mới hơn. SandFly giữ 20 lệnh gần nhất được nhập bằng chữ nổi hoặc trên bàn phím cho đến khi SandFly dừng.
+
+Vuốt xuống bằng hai ngón tay để đóng mà không chạy lệnh, và SandFly đọc "Đã đóng mục nhập lệnh". Khi bạn bắt đầu từ lệnh chữ nổi, lệnh chữ nổi hiển thị lại thay vào đó, kể cả sau khi lệnh chạy. Dòng lệnh đóng sau 15 giây không có thao tác chạm.
 
 #### Thay đổi các ô {#braille-commands-cells}
 
@@ -321,6 +376,8 @@ Các lệnh **Chọn hồ sơ lệnh chữ nổi**, **Hồ sơ lệnh chữ nổ
 
 SandFly hiển thị văn bản trên màn hình chữ nổi và nhận lệnh và dữ liệu nhập từ các phím của màn hình chữ nổi. SandFly hỗ trợ màn hình chữ nổi kết nối qua Bluetooth hoặc USB, và màn hình chữ nổi do ứng dụng khác cung cấp.
 
+Trên Android 13 trở lên, nội dung bạn nhập trên màn hình chữ nổi đi vào trường văn bản được đặt tiêu điểm với bất kỳ bàn phím nào đang dùng, và việc kết nối màn hình chữ nổi không thay đổi bàn phím. Trên Android 12 trở xuống, việc nhập trên màn hình chữ nổi cần bàn phím chữ nổi, và SandFly chuyển sang bàn phím này khi màn hình chữ nổi kết nối.
+
 #### Kết nối màn hình chữ nổi {#braille-displays-connect}
 
 1. Chuyển đến **Chữ nổi** > **Màn hình chữ nổi**.
@@ -330,7 +387,7 @@ SandFly hiển thị văn bản trên màn hình chữ nổi và nhận lệnh v
 
 Một màn hình chữ nổi trong danh sách có trạng thái **Đang hoạt động** khi đã kết nối, **Đã lưu, sẵn có** hoặc **Sẵn có** khi có thể kết nối, hoặc **Đã lưu** khi ngoài phạm vi. Chọn một màn hình chữ nổi đã lưu để **Ngắt kết nối** hoặc **Xoá**. Khi **Tự động kết nối** bật, các màn hình chữ nổi đã lưu kết nối khi ở gần. Tùy chọn này bật theo mặc định.
 
-Trên Android 15 trở lên, SandFly cũng kết nối với màn hình chữ nổi dùng tiêu chuẩn chữ nổi HID qua Bluetooth. Danh sách hiển thị mọi thiết bị Bluetooth hỗ trợ HID, nên các thiết bị HID khác, chẳng hạn như bàn phím, có thể xuất hiện trong danh sách; khi kết nối, SandFly kiểm tra xem thiết bị có phải là màn hình chữ nổi hay không.
+Trên Android 15 trở lên, SandFly cũng kết nối với màn hình chữ nổi dùng tiêu chuẩn chữ nổi HID, qua Bluetooth hoặc USB. Danh sách hiển thị mọi thiết bị Bluetooth hỗ trợ HID, nên các thiết bị HID khác, chẳng hạn như bàn phím, có thể xuất hiện trong danh sách; khi kết nối, SandFly kiểm tra xem thiết bị có phải là màn hình chữ nổi hay không. Thiết bị USB mà SandFly không biết, nhưng có thể là màn hình chữ nổi HID, sẽ kết nối khi được cắm vào trong lúc **Dùng màn hình chữ nổi** bật và không có màn hình chữ nổi nào đang kết nối; Android hỏi có cho phép SandFly dùng thiết bị đó hay không. SandFly không thử với bàn phím và chuột.
 
 Màn hình EuroBraille được hỗ trợ, bao gồm b.note, b.note 2, b.book và b.book 2, cùng bàn phím số và phím điều hướng của các thiết bị này.
 
@@ -353,8 +410,10 @@ Trong **Chữ nổi** > **Màn hình chữ nổi**, nhóm **Ngôn ngữ và lệ
 - **Ngôn ngữ đọc ưu tiên** và **Ngôn ngữ nhập ưu tiên**: các bảng cho văn bản hiển thị trên màn hình chữ nổi và cho việc nhập trên màn hình chữ nổi. Khi bạn nhập bằng chữ nổi Unicode, màn hình chữ nổi hiển thị văn bản của trường bằng ngôn ngữ đọc.
 - **Bảng chữ nổi phụ**: bảng thứ hai, từ **Ngôn ngữ**, cho các ký tự mà bảng của ngôn ngữ đọc không định nghĩa, chẳng hạn như chữ Hán trong văn bản tiếng Anh. Các chữ cái khác cùng hệ chữ viết trong một từ có ký tự như vậy, chẳng hạn như một từ tiếng Hy Lạp có dấu, cũng được hiển thị bằng bảng này. Trường văn bản, việc nhập và bàn phím chữ nổi chỉ dùng ngôn ngữ đọc và ngôn ngữ nhập. Mặc định là **Không có**.
 - **Lớp chữ nổi ưu tiên**: **Chữ nổi rút gọn** hoặc **Chữ nổi không rút gọn**.
+- **Hiển thị từ tại con trỏ ở dạng không rút gọn**: trong chữ nổi rút gọn, hiển thị từ tại con trỏ của trường văn bản bằng chữ nổi không rút gọn. Tắt theo mặc định.
 - **Mã chữ nổi toán học**: **Nemeth** hoặc **UEB kỹ thuật**, cho phương trình và LaTeX trên màn hình chữ nổi. Mặc định là **Nemeth** khi ngôn ngữ thiết bị là tiếng Anh (Hoa Kỳ), nếu không thì là **UEB kỹ thuật**. Xem [](#reading-math). Để di chuyển qua một phương trình bằng các phím của màn hình chữ nổi, xem [](#reading-math-explore).
 - **Hiện LaTeX dưới dạng toán học**: hiển thị LaTeX trong các mục không phải trường văn bản dưới dạng chữ nổi toán học, với Nemeth nằm giữa ký hiệu mở và ký hiệu đóng Nemeth Code. Bật theo mặc định; khi tắt, các ký tự LaTeX được hiển thị.
+- **Hiển thị chữ cái có kiểu dáng thành chữ cái thường**: hiển thị chữ cái và chữ số có kiểu dáng bằng ký tự Unicode, chẳng hạn như chữ cái toán học in đậm, in nghiêng, chữ viết tay hoặc chữ nét kép (𝐁, 𝑥, ℝ), chữ cái toàn độ rộng, chữ cái trong vòng tròn và chữ ghép như ﬁ, dưới dạng chữ cái thường. Các bảng chữ nổi không có ô cho những ký tự này. Bật theo mặc định. Trường văn bản hiển thị văn bản đúng như vốn có.
 - **Các lệnh cho màn hình chữ nổi**: các phím của từng lệnh. Xem [](#braille-displays-keys).
 - **Thành phần chữ nổi**: các chữ viết tắt mà màn hình chữ nổi hiển thị cho các thành phần trên màn hình, chẳng hạn như "btn" cho nút hoặc "lnk" cho đường liên kết.
 - **Thực hành lệnh màn hình chữ nổi**: khi màn hình chữ nổi đang kết nối, nhấn một phím để nghe lệnh của phím đó.
@@ -362,14 +421,186 @@ Trong **Chữ nổi** > **Màn hình chữ nổi**, nhóm **Ngôn ngữ và lệ
 Nhóm **Chung** có:
 
 - **Tự động kết nối**: xem [](#braille-displays-connect).
-- **Ẩn bàn phím ảo**: giữ các bàn phím trên màn hình khác ở trạng thái ẩn khi màn hình chữ nổi đang kết nối. Bàn phím chữ nổi vẫn hiển thị dải của nó, vì việc nhập trên màn hình chữ nổi đi vào trường văn bản qua bàn phím này. Tắt theo mặc định.
+- **Ẩn bàn phím ảo**: giữ các bàn phím trên màn hình khác ở trạng thái ẩn khi màn hình chữ nổi đang kết nối. Trên Android 12 trở xuống, bàn phím chữ nổi vẫn hiển thị dải của nó, vì việc nhập trên màn hình chữ nổi đi vào trường văn bản qua bàn phím này. Tắt theo mặc định.
+- **Hiển thị lời nói trên màn hình chữ nổi**: màn hình chữ nổi hiển thị nội dung SandFly đọc thay cho mục được đặt tiêu điểm, kể cả khi lời nói đang tắt. Lời nói được xếp hàng trong vòng 2 giây được thêm vào nội dung đang hiển thị; lời nói khác thay thế nội dung đó. Trường văn bản vẫn hiển thị văn bản khi bạn nhập trong trường đó. Lệnh **Bật hoặc tắt hiển thị lời nói trên màn hình chữ nổi**, trong nhóm **Chữ nổi** của **Lệnh**, bật và tắt tùy chọn này. Tắt theo mặc định.
+- **Chữ nổi đi theo**: thứ mà tiêu điểm chữ nổi, tức mục mà màn hình chữ nổi hiển thị, di chuyển theo. Xem [](#braille-displays-object-navigation).
+- **Tắt lời nói khi màn hình chữ nổi được kết nối**: lời nói của SandFly tắt khi màn hình chữ nổi kết nối, và bật lại khi màn hình chữ nổi ngắt kết nối, trừ khi bạn đã bật lời nói trong thời gian đó. Tắt theo mặc định.
+- **Khoá cảm ứng khi màn hình chữ nổi được kết nối**: cảm ứng bị khoá khi màn hình chữ nổi kết nối và được mở khoá khi màn hình chữ nổi ngắt kết nối, trên Android 13 trở lên; xem [](#touch-lock). Lệnh **Khoá hoặc mở khoá cảm ứng** và cả hai phím âm lượng mở khoá cảm ứng cho đến khi màn hình chữ nổi kết nối lại. Tắt theo mặc định.
+- **Tạo ô từng chấm một**: mỗi lần nhấn phím chấm sẽ thêm các chấm đó vào một ô, hoặc bỏ chúng khi nhấn lại, và SandFly đọc các chấm, chẳng hạn như "Chấm 1 4". Space nhập ô. Chấm 7 xoá ô đang tạo; khi không có chấm nào, chấm 7 xoá và chấm 8 nhấn Enter như thường lệ. Space cùng các chấm chạy lệnh của tổ hợp đó như thường lệ. Tắt theo mặc định.
+- **Đọc ký tự tại phím định tuyến**: trong trường văn bản, phím định tuyến đọc ký tự mà phím đó di chuyển con trỏ đến. Tắt theo mặc định; trường mật khẩu không bao giờ được đọc.
+- **Tổng quan mục**: xem [](#braille-displays-item-overview).
 - **Hiện các mục tiếp theo trên màn hình chữ nổi nhiều dòng** và **Vùng đồ hoạ Dot Pad**: xem [](#braille-displays-multi-line).
 - **Tự động cuộn**: chuyển tiếp màn hình chữ nổi với tốc độ đã đặt. Nhấn Space cùng chấm 1, 2, 4, 5 và 6 để bật hoặc tắt, và chấm 4 hoặc chấm 1 để tăng hoặc giảm thời lượng. **Tự động điều chỉnh thời lượng hiển thị** thay đổi thời lượng theo độ dài văn bản, và **Thời lượng hiển thị mặc định** đặt thời lượng.
 - **Màn hình từ ứng dụng khác**: xem [](#braille-displays-other-apps).
 - **Ứng dụng sử dụng màn hình chữ nổi**: xem [](#braille-display-for-apps).
-- **Cài đặt nâng cao**: **Đảo ngược nút kéo lên và kéo xuống**, **Hiển thị chữ nổi đầu ra trên màn hình**, **Thời lượng tin nhắn** (**Ngắn**, **Vừa** hoặc **Dài**), **Con trỏ nhấp nháy sau mỗi** (từ **Không bao giờ** đến 2 giây; mặc định là 0,75 giây), **Hiển thị con trỏ trên các mục không thể chỉnh sửa** (bật theo mặc định), **Hiện thông báo trên thiết bị**, hiển thị các thông báo như thông báo ứng dụng và cuộc gọi đến trên màn hình chữ nổi, và **Lưu thông báo trên thiết bị**, lưu danh sách các thông báo này để mở bằng Space cùng chấm 1, 3, 4, 5, 7 và 8.
+- **Cài đặt nâng cao**: **Đảo ngược nút kéo lên và kéo xuống**, **Hiển thị chữ nổi đầu ra trên màn hình**, **Thời lượng tin nhắn** (**Ngắn**, **Vừa**, **Dài** hoặc **Đến khi đóng**, giữ tin nhắn trên màn hình chữ nổi cho đến khi bạn nhấn một phím), **Con trỏ nhấp nháy sau mỗi** (từ **Không bao giờ** đến 2 giây; mặc định là 0,75 giây), **Ô trạng thái** (xem [](#braille-displays-status-cell)), **Ngắt dòng theo từ**, bật theo mặc định, kết thúc dòng trước một từ không vừa, và khi tắt thì lấp đầy màn hình chữ nổi, với phần còn lại của từ ở dòng tiếp theo (trường văn bản luôn giữ nguyên từ), **Chấm con trỏ** (**Chấm 7 và 8**, **Chấm 8** hoặc **Tất cả các chấm**), **Chấm con trỏ duyệt**, các lựa chọn tương tự cho con trỏ duyệt khi **Chữ nổi đi theo** là **Con trỏ duyệt** (mặc định là **Tất cả các chấm**), **Hiển thị con trỏ trên các mục không thể chỉnh sửa** (bật theo mặc định), **Hiện thông báo trên thiết bị**, hiển thị các thông báo như thông báo ứng dụng và cuộc gọi đến trên màn hình chữ nổi, và **Lưu thông báo trên thiết bị**, lưu danh sách các thông báo này để mở bằng Space cùng chấm 1, 3, 4, 5 và 6.
 
 Lệnh **Chuyển đến phần cài đặt màn hình chữ nổi**, trong nhóm **Chữ nổi** của **Lệnh**, mở các chế độ cài đặt này. Các phím tắt **Chuyển đổi giữa chế độ rút gọn (cấp 2) và không rút gọn (cấp 1)** và **Hiện/ẩn chữ nổi trên màn hình cho màn hình chữ nổi đã kết nối** thay đổi lớp chữ nổi và **Hiển thị chữ nổi đầu ra trên màn hình** từ bàn phím vật lý. Xem [](#appendix-keyboard-shortcuts).
+
+#### Tổng quan mục {#braille-displays-item-overview}
+
+**Tổng quan mục** hiển thị mục được đặt tiêu điểm và các mục sau nó trên dòng chữ nổi, mỗi mục chiếm số ô bạn chọn, từ **6 ô mỗi mục** đến **20 ô mỗi mục**, với một ô trống giữa các mục. Thao tác di chuyển (panning) chuyển đến mục trước hoặc mục tiếp theo. Phím định tuyến trên một mục khác di chuyển tiêu điểm đến mục đó; khi giữ phím, SandFly chạm và giữ mục đó. Trường văn bản và tin nhắn hiển thị như thường lệ. Màn hình chữ nổi nhiều dòng hiển thị các mục tiếp theo trên các hàng của chúng thay vào đó. **Bật hoặc tắt tổng quan mục**, trong nhóm **Cài đặt chữ nổi** của các lệnh màn hình chữ nổi, bật tính năng này với số ô dùng gần nhất; lệnh này không có phím cho đến khi bạn gán. Tắt theo mặc định.
+
+#### Ô trạng thái {#braille-displays-status-cell}
+
+**Ô trạng thái**, trong **Cài đặt nâng cao**, hiển thị trạng thái của SandFly trong một ô: **Đầu bên trái** hoặc **Đầu bên phải** của dòng chữ nổi, khi đó dòng chữ nổi có ít hơn một ô cho văn bản. Trên màn hình chữ nổi có ô trạng thái, SandFly dùng ô trạng thái đầu tiên thay vào đó. Trên màn hình chữ nổi nhiều dòng, ô trạng thái nằm ở hàng đầu tiên. Các chấm của ô:
+
+| Chấm | Ý nghĩa |
+| --- | --- |
+| 1 | Còn văn bản phía trước: di chuyển lùi sẽ hiển thị thêm phần của mục |
+| 4 | Còn văn bản phía sau: di chuyển tới sẽ hiển thị thêm phần của mục |
+| 2 | Chế độ duyệt web đang bật |
+| 5 | Chữ nổi rút gọn |
+| 7 | Lời nói của SandFly đang tắt |
+| 8 | Control, Alt hoặc Shift đang bật cho phím tiếp theo |
+
+Phím định tuyến của ô trạng thái đọc ý nghĩa của các chấm.
+
+**Chia màn hình chữ nổi**, trong **Cài đặt nâng cao**, hiển thị văn bản khác trên một phần của màn hình chữ nổi trong khi phần còn lại hiển thị màn hình: **Lời nói**, nội dung SandFly đọc, hoặc **Phụ đề trực tiếp**, phần cuối của phụ đề của Phụ đề trực tiếp khi phụ đề thay đổi. Phần này chiếm nửa bên phải của dòng chữ nổi, sau một ô có chấm 4 5 6 8, hoặc hàng cuối cùng của màn hình chữ nổi nhiều dòng. Phím định tuyến trên phần này hiển thị phần tiếp theo của văn bản, và sau phần cuối thì hiển thị phần đầu. Tắt theo mặc định.
+
+#### Tiêu điểm chữ nổi và điều hướng đối tượng {#braille-displays-object-navigation}
+
+Các lệnh điều hướng đối tượng di chuyển qua các mục theo cách ứng dụng sắp xếp, bao gồm cả các vùng chứa mà tiêu điểm SandFly thường bỏ qua: **Chuyển tới đối tượng trước** (Space cùng chấm 1 7), **Chuyển tới đối tượng tiếp theo** (Space cùng chấm 4 7), **Chuyển tới đối tượng chứa** (Space cùng chấm 3 7) và **Chuyển tới đối tượng con đầu tiên** (Space cùng chấm 6 7). Vùng chứa không có văn bản hiển thị là "Nhóm" cùng số mục của nó.
+
+**Chữ nổi đi theo**, trong phần cài đặt **Màn hình chữ nổi**, đặt thứ mà tiêu điểm chữ nổi di chuyển theo:
+
+- **Tiêu điểm SandFly** (mặc định): màn hình chữ nổi hiển thị tiêu điểm SandFly, và các lệnh điều hướng đối tượng di chuyển tiêu điểm SandFly.
+- **Con trỏ duyệt**: màn hình chữ nổi hiển thị dòng của con trỏ duyệt, với con trỏ ở ký tự của nó; xem [](#keyboards-review-cursor). Mục hoặc dòng trước và tiếp theo di chuyển con trỏ theo dòng, Space cùng chấm 2 và 5 theo từ, Space cùng chấm 3 và 6 theo ký tự, và Space cùng chấm 1 2 3 và 4 5 6 đến đầu và cuối. Phím định tuyến di chuyển con trỏ đến ký tự đó, và chấm 8 nhấp vào đó. Di chuyển qua cuối dòng sẽ chuyển sang dòng tiếp theo. Khi tiêu điểm SandFly di chuyển, con trỏ duyệt bắt đầu lại ở đó. Trường văn bản vẫn hiển thị văn bản khi bạn nhập trong trường đó.
+- **Điều hướng đối tượng**: các lệnh điều hướng đối tượng di chuyển tiêu điểm chữ nổi mà không di chuyển tiêu điểm SandFly. Khi tiêu điểm SandFly di chuyển, tiêu điểm chữ nổi di chuyển đến đó.
+- **Không có gì**: tiêu điểm chữ nổi chỉ di chuyển bằng các lệnh màn hình chữ nổi. Tiêu điểm chữ nổi bắt đầu ở vị trí của tiêu điểm SandFly; thao tác chạm, cử chỉ và lệnh lời nói di chuyển tiêu điểm SandFly mà không thay đổi màn hình chữ nổi. **Mục trước**, **Mục tiếp theo**, di chuyển qua một mục và phím định tuyến trên các mục khác di chuyển tiêu điểm chữ nổi.
+
+Khi tiêu điểm chữ nổi tách khỏi tiêu điểm SandFly, chấm 8 kích hoạt mục mà màn hình chữ nổi hiển thị, và **Chạm và giữ mục hiện tại** chạm và giữ mục đó. **Chuyển tiêu điểm SandFly tới tiêu điểm chữ nổi** và **Chuyển tiêu điểm chữ nổi tới tiêu điểm SandFly**, trong nhóm **Điều hướng đối tượng** của các lệnh màn hình chữ nổi, không có phím cho đến khi bạn gán.
+
+#### Không gian làm việc chữ nổi {#braille-workspace}
+
+Không gian làm việc chữ nổi có ghi chú, máy tính, thông báo trên thiết bị, nhật ký lời nói, khay nhớ tạm, thời gian và pin, hẹn giờ và đồng hồ bấm giờ, các mục trên màn hình, phụ đề của Phụ đề trực tiếp và ứng dụng, chỉ trên màn hình chữ nổi. Khi không gian làm việc đang mở, màn hình chữ nổi hiển thị không gian làm việc và các phím của màn hình chữ nổi hoạt động trong đó; màn hình, cử chỉ chạm và lời nói hoạt động như thường lệ. Space cùng chấm 7 và 8 mở và đóng không gian làm việc, từ bất kỳ đâu.
+
+Không gian làm việc mở ra ở một trình đơn: **Ghi chú**, **Máy tính**, **Thông báo của thiết bị**, **Nhật ký lời nói**, **Khay nhớ tạm**, **Thời gian và pin**, **Hẹn giờ và đồng hồ bấm giờ**, **Các mục trên màn hình**, **Phụ đề trực tiếp**, **Ứng dụng** và **Đóng không gian làm việc chữ nổi**. Trong trình đơn và các danh sách của nó:
+
+- Space cùng chấm 4 và Space cùng chấm 1 chuyển đến mục tiếp theo và mục trước. Thao tác di chuyển (panning) đi qua một mục dài, chẳng hạn như một tin nhắn, rồi đến mục tiếp theo hoặc mục trước; Space cùng chấm 1 2 3 và Space cùng chấm 4 5 6 chuyển đến mục đầu tiên và mục cuối cùng.
+- Một chữ cái chuyển đến mục tiếp theo bắt đầu bằng chữ cái đó.
+- Chấm 8 hoặc phím định tuyến chọn mục. Space cùng chấm 1 2 hoặc chấm 7 quay lại.
+- Trên màn hình chữ nổi nhiều dòng, hàng đầu tiên hiển thị mục hiện tại và mỗi hàng bên dưới hiển thị mục tiếp theo. Phím định tuyến trên một hàng chọn mục trên hàng đó.
+
+**Ghi chú** liệt kê **Ghi chú mới** và các ghi chú chữ nổi, cũng là các ghi chú trong **Chữ nổi** > **Ghi chú chữ nổi** (xem [](#braille-notes)). Ghi chú mở ra để chỉnh sửa:
+
+- Các chấm nhập như trong trường văn bản, bằng ngôn ngữ nhập của bạn, rút gọn hoặc không. Chấm 7 xoá, và chấm 8 bắt đầu dòng mới.
+- Space cùng chấm 3 hoặc chấm 6, chấm 2 hoặc chấm 5, và chấm 1 3 hoặc chấm 4 6 di chuyển con trỏ theo ký tự, từ hoặc dòng, và SandFly đọc phần đó. Space cùng chấm 1 2 3 và Space cùng chấm 4 5 6 chuyển đến đầu và cuối. Phím định tuyến di chuyển con trỏ.
+- Space cùng chấm 1 2 4 tìm văn bản: nhập văn bản rồi nhấn chấm 8. Space cùng chấm 2 5 và Space cùng chấm 1 6 tìm lại văn bản đó sau và trước con trỏ.
+- Space cùng chấm 1 4 sao chép ghi chú, hoặc văn bản đã chọn trong ghi chú, và Space cùng chấm 1 2 3 6 dán.
+- Space cùng chấm 1 2 4 5 6 bật tự động cuộn, tính năng này di chuyển qua ghi chú và dừng ở cuối ghi chú; phím bất kỳ sẽ dừng tự động cuộn.
+- Space cùng chấm 1 3 5 6 hoàn tác thay đổi gần nhất, chẳng hạn như từ vừa nhập hoặc một lần xoá, và Space cùng chấm 2 3 4 6 làm lại thay đổi đó.
+- Ghi chú dài hiển thị từng trang một, khoảng 1.000 ký tự mỗi trang, được ngắt ở cuối dòng; SandFly đọc "Trang 2 / 12" khi một trang khác hiển thị. Di chuyển qua cuối hoặc đầu trang sẽ chuyển sang trang tiếp theo hoặc trang trước, và Space cùng chấm 1 3 5 và Space cùng chấm 2 4 6 chuyển tới hoặc lùi một trang.
+- Space cùng chấm 1 3 4 mở trình đơn ghi chú: **Thêm dấu trang** (hoặc **Xoá dấu trang** trên dòng có dấu trang), **Dấu trang**, liệt kê các dấu trang theo trang và dòng để chuyển đến, **Chuyển đến trang**, liệt kê các trang theo dòng đầu tiên của chúng, và **Xoá ghi chú**, hỏi **Giữ ghi chú** hoặc **Xoá ghi chú này**. Dấu trang di chuyển theo văn bản khi bạn chỉnh sửa.
+- Trên màn hình chữ nổi nhiều dòng, ghi chú chiếm mọi hàng, và thao tác di chuyển (panning) di chuyển theo số hàng được hiển thị.
+- Ghi chú mở ra ở vị trí con trỏ khi bạn rời ghi chú lần gần nhất, hoặc ở đầu ghi chú khi ghi chú dài và chưa được mở trong không gian làm việc.
+- Space cùng chấm 1 2 lưu ghi chú và quay lại danh sách. Ghi chú để trống sẽ bị xoá.
+
+**Máy tính** tính dòng bạn nhập khi bạn nhấn chấm 8, chẳng hạn như `12*4+3`, rồi hiển thị và đọc kết quả sau dấu bằng: `+`, `-`, `*` hoặc `x`, `/`, `^` cho luỹ thừa, `%`, `!`, dấu ngoặc đơn, phân số, căn bậc hai, π và e. Khi **Mã chữ nổi toán học** là **Nemeth**, bạn nhập phép tính bằng Nemeth Code, và dòng cùng kết quả hiển thị bằng Nemeth; dấu so sánh cần một dấu cách ở mỗi bên. Các phép tính được giữ cho đến khi không gian làm việc đóng.
+
+**Thông báo của thiết bị** liệt kê các thông báo trên thiết bị trong một giờ qua, mới nhất trước, khi **Lưu thông báo trên thiết bị** bật. Thông báo đến khi không gian làm việc đang mở sẽ hiển thị trên màn hình chữ nổi khi **Hiện thông báo trên thiết bị** bật; nhấn một phím để loại bỏ thông báo.
+
+**Nhật ký lời nói** liệt kê 100 nội dung gần nhất SandFly đã đọc, mới nhất trước, trừ trường mật khẩu. Nội dung mà không gian làm việc đọc khi danh sách đang hiển thị không được thêm vào.
+
+**Khay nhớ tạm** liệt kê nhật ký khay nhớ tạm, mới nhất trước; chọn một mục sẽ sao chép lại mục đó, để dán vào ghi chú bằng Space cùng chấm 1 2 3 6.
+
+**Thời gian và pin** hiển thị thời gian, ngày và mức pin.
+
+**Hẹn giờ và đồng hồ bấm giờ** có **Đặt hẹn giờ**: nhập số phút, chẳng hạn như 5, 1.5 hoặc 90/60, rồi nhấn chấm 8. Khi hẹn giờ đang chạy, danh sách hiển thị thời gian còn lại, đếm ngược mỗi giây, **Tạm dừng hẹn giờ** (hoặc **Tiếp tục hẹn giờ**) và **Huỷ hẹn giờ**. Khi hết giờ, SandFly đọc "Hết giờ" và hiển thị trên màn hình chữ nổi, kể cả khi không gian làm việc đã đóng. **Bắt đầu đồng hồ bấm giờ**, **Dừng đồng hồ bấm giờ**, **Tiếp tục đồng hồ bấm giờ** và **Đặt lại đồng hồ bấm giờ** đo thời gian; danh sách hiển thị thời gian của đồng hồ bấm giờ, đếm tăng mỗi giây. Cả hai tiếp tục chạy khi không gian làm việc đóng.
+
+**Các mục trên màn hình** liệt kê các mục của màn hình theo thứ tự đọc, từ mục đang có tiêu điểm. Chọn một mục sẽ đóng không gian làm việc và di chuyển tiêu điểm đến mục đó.
+
+**Phụ đề trực tiếp** hiển thị phụ đề của Phụ đề trực tiếp của Android khi phụ đề thay đổi: phần cuối của phụ đề vừa với màn hình chữ nổi, trên mọi hàng của màn hình chữ nổi nhiều dòng. Bật Phụ đề trực tiếp trong phần cài đặt của Android, hoặc bằng nút Phụ đề trực tiếp bên dưới các nút điều khiển âm lượng. Phụ đề không được đọc. Space cùng chấm 1 2 hoặc chấm 7 quay lại.
+
+**Ghim thời gian**, trong **Thời gian và pin**, cùng **Ghim hẹn giờ** và **Ghim đồng hồ bấm giờ**, trong **Hẹn giờ và đồng hồ bấm giờ**, giữ thời gian đó ở **Đầu bên trái** hoặc **Đầu bên phải** của dòng chữ nổi, với một ô trống giữa thời gian và văn bản, kể cả khi không gian làm việc đã đóng, cho đến khi bạn chọn **Bỏ ghim** hoặc SandFly dừng. Mỗi lần chỉ ghim được một thời gian, và thời gian đó cập nhật khi thay đổi; hẹn giờ chỉ hiển thị khi đang được đặt. Phím định tuyến trên thời gian đã ghim tạm dừng hoặc tiếp tục hẹn giờ hoặc đồng hồ bấm giờ, hoặc đọc thời gian và ngày. Trên màn hình chữ nổi nhiều dòng, thời gian đã ghim nằm ở hàng đầu tiên, giống như ô trạng thái.
+
+**Ứng dụng** liệt kê các ứng dụng. Chọn một ứng dụng sẽ đóng không gian làm việc và mở ứng dụng đó trên màn hình.
+
+Không gian làm việc đọc từng mục mà nó hiển thị. Đóng không gian làm việc, hoặc ngắt kết nối màn hình chữ nổi, sẽ lưu ghi chú đang được chỉnh sửa.
+
+#### Lệnh màn hình chữ nổi {#braille-displays-commands}
+
+Lệnh chạy bằng Space cùng các chấm, có thể bao gồm chấm 7 và 8. Các lệnh giống nhau trên mọi màn hình chữ nổi có bàn phím chữ nổi. Các chấm không có Space sẽ nhập trong trường văn bản. Bên ngoài trường văn bản:
+
+- Chấm 7 xoá, và chấm 8 nhấn Enter hoặc kích hoạt mục.
+- Trong chế độ duyệt web, một chữ cái chuyển đến phần tử tiếp theo thuộc loại của chữ cái đó, chẳng hạn như chấm 1 2 5 cho đầu đề tiếp theo. Cùng chấm 7, chữ cái đó chuyển đến phần tử trước.
+
+Các lệnh mặc định là:
+
+| Phím | Lệnh |
+| --- | --- |
+| Space cùng chấm 1 | **Mục trước** |
+| Space cùng chấm 2 | **Từ trước** |
+| Space cùng chấm 3 | **Ký tự trước** |
+| Space cùng chấm 4 | **Mục tiếp theo** |
+| Space cùng chấm 5 | **Từ tiếp theo** |
+| Space cùng chấm 6 | **Ký tự tiếp theo** |
+| Space cùng chấm 1 2 | **Quay lại** |
+| Space cùng chấm 1 3 | **Dòng trước** |
+| Space cùng chấm 1 4 | **Sao chép văn bản** |
+| Space cùng chấm 1 5 | **Dừng đọc** |
+| Space cùng chấm 2 3 | **Chế độ điều khiển chức năng đọc trước đó** |
+| Space cùng chấm 2 4 | **Chuyển sang ngôn ngữ nhập tiếp theo** |
+| Space cùng chấm 2 6 | **Đưa tiêu điểm di chuyển về phía trước hoặc tăng giá trị trong chế độ điều khiển chức năng đọc** |
+| Space cùng chấm 3 4 | **Mở tính năng tìm kiếm trên màn hình** |
+| Space cùng chấm 3 5 | **Đưa tiêu điểm di chuyển về phía sau hoặc giảm giá trị trong chế độ điều khiển chức năng đọc** |
+| Space cùng chấm 4 5 | **Nhấn Tab** |
+| Space cùng chấm 4 6 | **Dòng tiếp theo** |
+| Space cùng chấm 5 6 | **Chế độ điều khiển chức năng đọc tiếp theo** |
+| Space cùng chấm 1 2 3 | **Đầu trang hoặc đầu văn bản** |
+| Space cùng chấm 1 2 5 | **Chuyển đến màn hình chính** |
+| Space cùng chấm 1 2 6 | **Hàng trước** |
+| Space cùng chấm 1 3 4 | **Mở trình đơn SandFly** |
+| Space cùng chấm 1 3 5 | **Di chuyển về phía trước** |
+| Space cùng chấm 1 3 6 | **Cắt văn bản** |
+| Space cùng chấm 1 4 5 | **Xóa một từ** |
+| Space cùng chấm 1 4 6 | **Chuyển sang bàn phím kế tiếp** |
+| Space cùng chấm 1 5 6 | **Phát hoặc tạm dừng nội dung nghe nhìn** |
+| Space cùng chấm 2 3 4 | **Bật hoặc tắt giọng nói của SandFly** |
+| Space cùng chấm 2 3 5 | **Chọn ký tự trước** |
+| Space cùng chấm 2 3 6 | **Cột trước** |
+| Space cùng chấm 2 4 5 | **Nhấn Shift+Tab** |
+| Space cùng chấm 2 4 6 | **Di chuyển về phía sau** |
+| Space cùng chấm 2 5 6 | **Chọn ký tự tiếp theo** |
+| Space cùng chấm 3 4 5 | **Hàng tiếp theo** |
+| Space cùng chấm 3 4 6 | **Cột tiếp theo** |
+| Space cùng chấm 3 5 6 | **Chạm và giữ mục hiện tại** |
+| Space cùng chấm 4 5 6 | **Cuối trang hoặc cuối văn bản** |
+| Space cùng chấm 1 2 3 4 | **Mở tất cả ứng dụng** |
+| Space cùng chấm 1 2 3 5 | **Mở các ứng dụng gần đây** |
+| Space cùng chấm 1 2 3 6 | **Dán văn bản** |
+| Space cùng chấm 1 2 4 5 | **Chuyển đổi giữa chế độ rút gọn và không rút gọn** |
+| Space cùng chấm 1 2 4 6 | **Mở phần cài đặt màn hình chữ nổi** |
+| Space cùng chấm 1 2 5 6 | **Cửa sổ trước** |
+| Space cùng chấm 1 3 4 5 | **Mở thông báo** |
+| Space cùng chấm 1 3 4 6 | **Vào hoặc thoát chế độ duyệt web** |
+| Space cùng chấm 1 3 5 6 | **Chuyển sang ngôn ngữ đọc tiếp theo** |
+| Space cùng chấm 1 4 5 6 | **Mở các lệnh trên màn hình chữ nổi** |
+| Space cùng chấm 2 3 4 5 | **Cửa sổ tiếp theo** |
+| Space cùng chấm 2 3 4 6 | **Mở phần cài đặt SandFly** |
+| Space cùng chấm 2 3 5 6 | **Chọn toàn bộ văn bản** |
+| Space cùng chấm 2 4 5 6 | **Chọn từ vị trí con trỏ đến cuối hộp văn bản** |
+| Space cùng chấm 3 4 5 6 | **Chọn từ vị trí con trỏ đến đầu hộp văn bản** |
+| Space cùng chấm 1 2 3 4 5 | **Mở phần Cài đặt nhanh** |
+| Space cùng chấm 1 2 3 4 6 | **Chỉnh sửa nhãn tuỳ chỉnh** |
+| Space cùng chấm 1 2 3 5 6 | **Chọn từ trước đó** |
+| Space cùng chấm 1 2 4 5 6 | **Bật hoặc tắt tính năng tự động cuộn** |
+| Space cùng chấm 1 3 4 5 6 | **Hiện các thông báo gần đây trên thiết bị** |
+| Space cùng chấm 2 3 4 5 6 | **Chọn từ tiếp theo** |
+| Space cùng chấm 1 2 3 4 5 6 | **Tắt màn hình chữ nổi** |
+| Space cùng chấm 7 8 | **Mở hoặc đóng không gian làm việc chữ nổi** |
+| Space cùng chấm 1 7 | **Chuyển tới đối tượng trước** |
+| Space cùng chấm 4 7 | **Chuyển tới đối tượng tiếp theo** |
+| Space cùng chấm 3 7 | **Chuyển tới đối tượng chứa** |
+| Space cùng chấm 6 7 | **Chuyển tới đối tượng con đầu tiên** |
+
+Space cùng chấm 4 5 nhấn Tab, và Space cùng chấm 2 4 5 nhấn Shift+Tab. Xem [](#commands-keyboard-keys) để biết các phím khác, và Control, Alt và Shift. Space cùng chấm 1 6, 2 5, 3 6 và 1 2 4 không chạy gì cho đến khi bạn gán lệnh cho chúng.
+
+Trong chữ nổi rút gọn, một từ được dịch khi bạn nhập Space. **Dịch ngay chữ nổi đã nhập**, trong nhóm **Chỉnh sửa văn bản**, dịch nội dung bạn đã nhập mà không cần nhập Space. Lệnh này không có phím cho đến khi bạn gán.
+
+**Khoá hoặc mở khoá phím màn hình chữ nổi**, trong nhóm **Thao tác điều khiển cơ bản**, khoá các phím của màn hình chữ nổi để chúng không chạy gì cho đến khi bạn chạy lại lệnh, chẳng hạn như khi bạn mang màn hình chữ nổi theo. Các phím được mở khoá khi màn hình chữ nổi kết nối lại. Lệnh này không có phím cho đến khi bạn gán.
+
+Để thay đổi phím của bất kỳ lệnh nào, xem [](#braille-displays-keys).
 
 #### Chọn phím cho một lệnh {#braille-displays-keys}
 
@@ -378,13 +609,24 @@ Lệnh **Chuyển đến phần cài đặt màn hình chữ nổi**, trong nhó
 3. Chọn một nhóm, sau đó chọn một lệnh.
 4. Chọn **Thay đổi phím** và nhấn các phím mới trên màn hình chữ nổi: một phím của màn hình chữ nổi, Space cùng các chấm, hoặc trên màn hình EuroBraille, Backspace cùng các chấm.
 
-Nếu các phím đó đang chạy một lệnh khác, một hộp thoại đề xuất chuyển các phím sang lệnh mới; khi đó lệnh kia không còn phím nào. **Đặt lại** khôi phục phím mặc định của một lệnh, và **Đặt lại tất cả phím** làm như vậy cho mọi lệnh.
+Nếu các phím đó đang chạy một lệnh khác, một hộp thoại đề xuất chuyển các phím sang lệnh mới; khi đó lệnh kia không còn phím nào. Mỗi tổ hợp Space, và mỗi phím hoặc bộ phím của màn hình chữ nổi, chẳng hạn như một thanh bập bênh hoặc một hướng của cần điều khiển, là một phím riêng, nên gán lệnh khác cho phím đó không ảnh hưởng đến các phím khác của lệnh. **Đặt lại** khôi phục phím mặc định của một lệnh, và **Đặt lại tất cả phím** làm như vậy cho mọi lệnh.
 
 **Lệnh SandFly** liệt kê các lệnh mà cử chỉ chạy, chẳng hạn như **Mở trình đơn SandFly**, **Thông báo** hoặc **Đọc từ trên cùng**, theo nhóm, để bạn có thể gán phím màn hình chữ nổi cho từng lệnh. **Macro** và **Tập lệnh** liệt kê các nhóm của chúng trước, chẳng hạn như từng thư mục macro và từng ứng dụng. Các lệnh không có phím trên màn hình chữ nổi đang kết nối được liệt kê với "Không có phím".
 
 Không thể thay đổi phím di chuyển (panning) và phím định tuyến con trỏ, ngoại trừ cần điều khiển bên phải sang trái và sang phải trên màn hình EuroBraille, và bàn điều hướng sang trái và sang phải trên Orbit Reader và Orbit Writer. Các phím không có Space vẫn nhập các chấm của chúng trong trường văn bản. Enter và chỉ chấm 8 bắt đầu dòng mới trong các trường có nhiều dòng, chẳng hạn như trường tin nhắn; trong các trường khác, chẳng hạn như trường tìm kiếm, các phím này nhấn Enter.
 
-Trên màn hình EuroBraille, Space cùng chấm 2, 3, 5 hoặc 6, và Backspace cùng các chấm, không chạy gì cho đến khi bạn gán lệnh cho chúng. Các phím định tuyến con trỏ di chuyển con trỏ và kích hoạt mục. Nhấn cần điều khiển bên phải để kích hoạt, và sang trái, sang phải trên cần này để di chuyển. Trên cần điều khiển bên trái, sang trái và sang phải di chuyển theo ký tự, lên và xuống di chuyển theo từ.
+Trên màn hình EuroBraille, Backspace cùng các chấm không chạy gì cho đến khi bạn gán lệnh cho tổ hợp đó. Các phím định tuyến con trỏ di chuyển con trỏ và kích hoạt mục. Nhấn cần điều khiển bên phải để kích hoạt, và sang trái, sang phải trên cần này để di chuyển. Trên cần điều khiển bên trái, sang trái và sang phải di chuyển theo ký tự, lên và xuống di chuyển theo từ.
+
+Trên màn hình Papenmeier BRAILLEX có công tắc, chẳng hạn như các mẫu EL và Elba, kết nối qua USB, công tắc bên trái và bên phải đặt chức năng của thanh khi một công tắc được đẩy về phía sau hoặc phía trước. Khi cả hai công tắc ở giữa, hoặc cả hai được đẩy khỏi vị trí giữa, thanh giữ các lệnh thông thường.
+
+| Công tắc | Thanh lên và xuống 1 | Thanh lên và xuống 2 | Thanh trái và phải 1 | Thanh trái và phải 2 |
+| --- | --- | --- | --- | --- |
+| Công tắc trái phía sau | **Đưa tiêu điểm di chuyển về phía sau hoặc giảm giá trị trong chế độ điều khiển chức năng đọc** và **Đưa tiêu điểm di chuyển về phía trước hoặc tăng giá trị trong chế độ điều khiển chức năng đọc** | **Chế độ điều khiển chức năng đọc trước đó** và **Chế độ điều khiển chức năng đọc tiếp theo** | Đầu đề trước và tiếp theo | Thành phần điều khiển trước và tiếp theo |
+| Công tắc trái phía trước | **Mở tính năng tìm kiếm trên màn hình** và **Hiện các thông báo gần đây trên thiết bị** | **Mở các lệnh trên màn hình chữ nổi** và **Mở phần cài đặt màn hình chữ nổi** | **Ký tự trước** và **Ký tự tiếp theo** | **Từ trước** và **Từ tiếp theo** |
+| Công tắc phải phía sau | **Dòng trước** và **Dòng tiếp theo** | **Di chuyển về phía sau** và **Di chuyển về phía trước** | **Cửa sổ trước** và **Cửa sổ tiếp theo** | **Đầu trang hoặc đầu văn bản** và **Cuối trang hoặc cuối văn bản** |
+| Công tắc phải phía trước | **Nhấn mũi tên lên** và **Nhấn mũi tên xuống** | **Nhấn Page Up** và **Nhấn Page Down** | **Nhấn mũi tên trái** và **Nhấn mũi tên phải** | **Nhấn Home** và **Nhấn End** |
+
+Mỗi vị trí của thanh cùng một công tắc là một phím riêng trong **Các lệnh cho màn hình chữ nổi**, chẳng hạn như "BarUp1+LeftSwitchRear".
 
 Trên Orbit Reader và Orbit Writer, nút giữa của bàn điều hướng kích hoạt, sang trái và sang phải di chuyển (pan), lên và xuống di chuyển theo dòng. Mỗi phím trong năm phím có thể được gán riêng, không phụ thuộc vào các phím khác của lệnh đó.
 
@@ -395,6 +637,8 @@ Một ứng dụng có thể cung cấp cho SandFly một màn hình chữ nổi
 SandFly chỉ dùng màn hình từ một ứng dụng sau khi bạn cho phép. Khi SandFly tìm thấy một ứng dụng như vậy, SandFly hiển thị hộp thoại "Cho phép (ứng dụng) làm màn hình chữ nổi cho SandFly?", với cảnh báo rằng ứng dụng sẽ có thể đọc mọi nội dung hiển thị bằng chữ nổi và điều khiển thiết bị. Chọn **Cho phép** hoặc **Không cho phép**. **Chữ nổi** > **Màn hình chữ nổi** > **Màn hình từ ứng dụng khác** liệt kê các ứng dụng này, để cho phép hoặc ngừng cho phép từng ứng dụng. Khi SandFly đang dùng một màn hình như vậy, một thông báo cho biết đó là ứng dụng nào.
 
 Màn hình chữ nổi kết nối qua Bluetooth hoặc USB được ưu tiên. SandFly chỉ dùng màn hình từ một ứng dụng khi không có màn hình chữ nổi nào khác đang kết nối.
+
+**Phản chiếu màn hình đang dùng**, ở đầu **Màn hình từ ứng dụng khác**, hiển thị các ô của màn hình chữ nổi đang dùng trên mọi màn hình khác từ ứng dụng cùng lúc, và các phím của những màn hình đó cũng hoạt động. Mỗi màn hình hiển thị số ô mà nó có; thao tác di chuyển (panning) theo màn hình chữ nổi đang dùng. Tắt theo mặc định. SandFly mỗi lần chỉ kết nối một màn hình chữ nổi qua Bluetooth hoặc USB.
 
 Đối với nhà phát triển, API được mô tả trong [](#api-braille-display).
 
@@ -407,6 +651,16 @@ SandFly chỉ cho một ứng dụng mượn màn hình chữ nổi sau khi bạ
 SandFly lấy lại màn hình chữ nổi khi ứng dụng trả lại hoặc dừng, và trong khi thiết bị bị khoá.
 
 Đối với nhà phát triển, API được mô tả trong [Using the braille display from another app](https://github.com/aaron-gh/SandFly/blob/master/docs/braille-display-access-api.md).
+
+### Ghi chú chữ nổi {#braille-notes}
+
+Ghi chú chữ nổi là các ghi chú văn bản được lưu trong SandFly, để viết và đọc bằng màn hình chữ nổi hoặc bàn phím chữ nổi. Chuyển đến **Chữ nổi** > **Ghi chú chữ nổi** trong phần cài đặt SandFly, hoặc chạy **Mở ghi chú chữ nổi**: một lệnh SandFly trong nhóm **Chữ nổi** của **Lệnh**, và một lệnh màn hình chữ nổi trong nhóm **Thao tác điều khiển cơ bản**. Cả hai không có cử chỉ hoặc phím cho đến khi bạn gán.
+
+- **Ghi chú mới** mở một ghi chú trống.
+- **Mở tệp** tạo một ghi chú từ tệp văn bản hoặc tệp BRF có kích thước tối đa 2 MB. Tệp BRF hiển thị trên màn hình chữ nổi dưới dạng các ô của nó, không qua chuyển đổi. Các dòng của tệp được nối lại ở những chỗ chỉ bị ngắt để vừa độ dài dòng của tệp, để văn bản ngắt dòng theo số ô của màn hình chữ nổi của bạn; đoạn văn, dòng trống và dòng thụt lề được giữ nguyên, còn dấu ngắt trang bị bỏ.
+- Mỗi ghi chú được liệt kê theo dòng đầu tiên, cùng thời điểm thay đổi gần nhất.
+
+Ghi chú là một trường văn bản, được lưu khi bạn rời khỏi. Ghi chú để trống sẽ bị xoá. Trình đơn **Tùy chọn khác** có **Chia sẻ**, gửi văn bản đến ứng dụng khác, **Chia sẻ dạng BRF**, gửi văn bản dưới dạng tệp BRF theo ngôn ngữ đọc và lớp chữ nổi của màn hình chữ nổi, và **Xoá**. **Chia sẻ dạng BRF** hỏi **Số ô mỗi dòng** và **Số dòng mỗi trang (0 để không chia trang)**, lần đầu là 40 và 25, sau đó là các số bạn chọn gần nhất; dòng được ngắt giữa các từ.
 
 ### Từ điển chữ nổi và từ điển ký hiệu {#braille-dictionaries}
 

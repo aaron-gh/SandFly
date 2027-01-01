@@ -1,6 +1,6 @@
 ## Wyświetlanie, ostatnie aplikacje i szybkie ustawienia {#display}
 
-Na ekranie **Wyświetlanie** w ustawieniach SandFly możesz zmienić obramowanie fokusu, animacje okien i tapetę. W tym rozdziale opisano też ukrywanie ekranu, zmianę jasności, listę ostatnich aplikacji na ekranie **Przegląd SandFly**, podzielony ekran i panel **Szybkie ustawienia** SandFly.
+Na ekranie **Wyświetlanie** w ustawieniach SandFly możesz zmienić obramowanie fokusu, animacje okien, jasność ekranu przy wyłączonym SandFly i tapetę. W tym rozdziale opisano też ukrywanie ekranu, zmianę jasności, listę ostatnich aplikacji na ekranie **Przegląd SandFly**, podzielony ekran i panel **Szybkie ustawienia** SandFly.
 
 ### Zmień obramowanie fokusu {#display-focus-indicator}
 
@@ -55,6 +55,8 @@ Opcja **Jasność** w sterowaniu czytaniem zmienia jasność systemową, równie
 2. Przesuń palcem w górę, żeby rozjaśnić ekran, lub w dół, żeby go przyciemnić.
 
 Każde przesunięcie zmienia jasność o 10 procent skali systemowego suwaka. SandFly podaje nowy poziom, na przykład „Jasność 40 procent”. Do zmiany jasności SandFly potrzebuje uprawnienia **Zmienianie ustawień systemowych**. Przy pierwszej zmianie SandFly otworzy ustawienia Androida, w których możesz je przyznać. Przy włączonej jasności adaptacyjnej usłyszysz „Wyłącz jasność adaptacyjną, aby ustawić ją ręcznie”.
+
+Gdy jasność jest niższa niż 10 procent, SandFly zwiększa ją przy wyłączaniu lub wstrzymywaniu SandFly, aby ekran był widoczny, i przywraca ją, gdy SandFly znów działa. Zwiększony poziom to poziom, jaki ekran miał, zanim opcja sterowania czytaniem **Jasność** lub suwak jasności w szybkich ustawieniach SandFly ostatnio go obniżyły, a jeśli takiego nie ma, połowa skali systemowego suwaka jasności. Jeśli zmienisz jasność, gdy SandFly jest wyłączony, SandFly zostawi Twój poziom. Aby zachować jasność bez zmian, wyłącz **Wyświetlanie** > **Zwiększaj jasność, gdy SandFly jest wyłączony lub wstrzymany**. Domyślnie opcja jest włączona. Nic się nie zmienia, gdy włączona jest jasność adaptacyjna, ani bez uprawnienia **Zmienianie ustawień systemowych**.
 
 ### Ustaw tapetę SandFly {#display-wallpaper}
 

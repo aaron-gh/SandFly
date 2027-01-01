@@ -10,7 +10,7 @@ Om de typinstellingen te openen, ga je naar **Typen** in de instellingen van San
 
 - **Toetsenbordecho**: wat SandFly voorleest terwijl je typt met elk type toetsenbord. Zie [](#typing-keyboard-echo).
 - **Dubbeltikken verplaatst cursor naar begin of einde**. Zie [](#typing-double-tap-cursor).
-- **Schermtoetsenbord**: **Typemethode** (met **Typen op PIN-toetsenblok**), **Bij elke typemethode van toets naar toets swipen**, **Vertraging voor tikken en vasthouden tijdens het typen**, **Toetsen ingedrukt houden na de vertraging voor tikken en vasthouden**, **Focusvertraging bij typen** en **Toetsenbordtoetsen sneller aankondigen**. Zie [](#typing-on-screen-keyboard).
+- **Schermtoetsenbord**: **Typemethode** (met **Typen op PIN-toetsenblok**), **Typemethoden om tussen te wisselen**, **Bij elke typemethode van toets naar toets swipen**, **Vertraging voor tikken en vasthouden tijdens het typen**, **Toetsen ingedrukt houden na de vertraging voor tikken en vasthouden**, **Focusvertraging bij typen**, **Toetsenbordtoetsen sneller aankondigen**, **Typegeluiden** en **Wachtwoordtoetsen uitspreken zonder koptelefoon**. Zie [](#typing-on-screen-keyboard).
 - **Fysiek toetsenbord**: alleen getoond terwijl een fysiek toetsenbord is verbonden. Zie [](#typing-physical-keyboard).
 - **Spelling**: **Spellingcontrole**, **Taal van spellingcontrole**, en **Woordenboek downloaden** of **Woordenboek verwijderen**. Zie [](#keyboards-word-suggestions).
 - **Andere manieren om te typen**: **Dicteren**, **Handschrifttoetsenbord**, **Wachttijd na schrijven** en **Gebaren van handschrifttoetsenbord**. Zie [](#typing-dictation) en [](#typing-handwriting).
@@ -29,7 +29,7 @@ Raak het toetsenbord aan en sleep je vinger over de toetsen. SandFly leest elke 
    - **Houd je vinger op een toets om die te selecteren en til je vinger dan op. Dubbeltik voor Enter, Klaar of Verzenden.**: het optillen van je vinger typt elke toets behalve de toets die verzendt of indient, zoals Enter, Klaar, Verzenden, Zoeken of Start, waarvoor een dubbeltik nodig is. SandFly herkent deze toets in Gboard. In andere toetsenborden typt elke toets wanneer je je vinger optilt.
    - **Tik op een toets om die te typen, of houd je vinger op een toets om die te selecteren en til je vinger dan op**: een snelle tik op een toets typt deze meteen, zodat snelle dubbele letters twee keer worden getypt. Het vasthouden van een vinger op het toetsenbord verkent de toetsen, en optillen typt de toets onder de vinger. Deze methode is beschikbaar op Android 13 en hoger.
    - **Tik op een toets of til je vinger erop op om die te typen, zonder gebaren op het toetsenbord**: een aanraking die op het toetsenbord begint, is nooit een gebaar, dus SandFly leest de toets onder je vinger voor zodra die het scherm raakt, zonder op **Focusvertraging bij typen** te wachten. Het optillen van je vinger typt de toets, dus een tik typt hem ook. Split-tap typt nog steeds. Swipes en dubbeltikken die op het toetsenbord beginnen, doen niets. Deze methode is beschikbaar op Android 13 en hoger.
-   - **Tik op een toets of til je vinger erop op om die te typen, zonder aanraakverkenning op het toetsenbord**: het toetsenbord krijgt aanrakingen rechtstreeks, zoals met SandFly uit. Een tik op een toets typt die, en ook het optillen van je vinger op een toets nadat je ernaartoe bent geschoven. Toetsen onder je vinger worden niet voorgelezen; getypte tekens worden uitgesproken zoals ingesteld in **Typen** > **Toetsenbordecho**. Gebaren en aanraakverkenning werken op de rest van het scherm. De eigen toetsenborden van SandFly houden aanraakverkenning. Deze methode is beschikbaar op Android 11 en hoger.
+   - **Tik op een toets of til je vinger erop op om die te typen, zonder aanraakverkenning op het toetsenbord**: het toetsenbord krijgt aanrakingen rechtstreeks, zoals met SandFly uit. Een tik op een toets typt die, en ook het optillen van je vinger op een toets nadat je ernaartoe bent geschoven. Toetsen onder je vinger worden niet voorgelezen; getypte tekens worden uitgesproken zoals ingesteld in **Typen** > **Toetsenbordecho**, en **Typen** > **Typegeluiden** speelt voor elk teken een geluid af (zie [](#typing-sounds)). Gebaren en aanraakverkenning werken op de rest van het scherm. De eigen toetsenborden van SandFly houden aanraakverkenning. Deze methode is beschikbaar op Android 11 en hoger.
 
 Bij elke methode kun je ook split-tap gebruiken: houd één vinger op een toets en tik met een andere vinger op het scherm om deze te typen.
 
@@ -39,15 +39,22 @@ Bij elke methode kun je ook split-tap gebruiken: houd één vinger op een toets 
 - **Optillen om te typen**: het optillen van je vinger typt een toets, wat de typemethode ook is.
 - **Dubbeltikken**: een toets heeft een dubbeltik nodig, wat de typemethode ook is.
 
-Toetsenborden die zijn gebouwd op het opensourcetoetsenbord van Android, zoals HeliBoard, OpenBoard, FUTO Keyboard en Simple Keyboard, typen de toets onder je vinger zelf wanneer je die optilt, wat de typemethode ook is. Met deze toetsenborden typt SandFly de toets bij het optillen niet nog een keer.
+Sommige toetsenborden die zijn gebouwd op oudere versies van het opensourcetoetsenbord van Android, zoals HeliBoard en OpenBoard, typen de toets onder je vinger zelf wanneer je die optilt, wat de typemethode ook is. Met deze toetsenborden typt SandFly de toets bij het optillen niet nog een keer.
 
 Op Android 13 en hoger zet het kiezen van **Houd je vinger op een toets om te selecteren en haal dan je vinger van het scherm**, **Houd je vinger op een toets om die te selecteren en til je vinger dan op. Dubbeltik voor Enter, Klaar of Verzenden.** of **Tik op een toets om die te typen, of houd je vinger op een toets om die te selecteren en til je vinger dan op** **Focusvertraging bij typen** op 0,15 seconden. Zie [](#typing-focus-delay).
 
+#### Wissel van typemethode {#typing-method-switch}
+
+**Typen** > **Typemethoden om tussen te wisselen** kiest de typemethoden die de opdracht **Menu Typemethode** en de leesinstelling **Typemethode** aanbieden, in de volgorde van **Typen** > **Typemethode**. Standaard zijn alle methoden opgenomen.
+
+- **Menu Typemethode**, in de groep **Tekstverwerking** van **Commando's**, opent een menu met deze methoden, met ", in gebruik" na de methode in gebruik. Een methode kiezen stelt **Typen** > **Typemethode** in, en SandFly zegt de naam ervan. De opdracht heeft geen gebaar totdat je er een toewijst.
+- De leesinstelling **Typemethode**, standaard uit, stelt met een swipe omhoog of omlaag de volgende of vorige van deze methoden in, en SandFly zegt de naam ervan. Met minder dan twee methoden zegt SandFly "Slechts één typemethode om tussen te wisselen" of "Geen typemethoden om tussen te wisselen" en blijft de instelling ongewijzigd. Voeg deze toe in **Leesinstellingen**; zie [](#commands). De opdrachten **Typemethode: volgende waarde** en **Typemethode: vorige waarde**, in **Instellingswaarden**, doen hetzelfde zonder de leesinstelling te selecteren.
+
 #### Tik een toets aan en houd vast {#typing-touch-and-hold}
 
-**Typen** > **Vertraging voor tikken en vasthouden tijdens het typen** bepaalt hoe lang je je vinger op een toets houdt voordat SandFly er lang op drukt, bijvoorbeeld om de alternatieve tekens van een toets te openen. De keuzes zijn 0,5, 1, 2, 3 en 5 seconden; de standaardwaarde is 3 seconden. De instelling is niet beschikbaar met de typemethode **Houd je vinger op een toets om deze te selecteren en dubbeltik**.
+**Typen** > **Vertraging voor tikken en vasthouden tijdens het typen** bepaalt hoe lang je je vinger op een toets houdt voordat SandFly er lang op drukt, bijvoorbeeld om de alternatieve tekens van een toets te openen. De keuzes zijn **Uit** en 0,5, 1, 2, 3 en 5 seconden; de standaardwaarde is 3 seconden. Met **Uit** wordt nooit lang op een vastgehouden toets gedrukt, en typt optillen de toets. De instelling is niet beschikbaar met de typemethode **Houd je vinger op een toets om deze te selecteren en dubbeltik**.
 
-Met **Typen** > **Toetsen ingedrukt houden na de vertraging voor tikken en vasthouden** aan drukt SandFly de toets aan het einde van de vertraging in en geeft de rest van de aanraking door aan het toetsenbord, zoals een dubbeltik en vasthouden doet. Het toetsenbord behandelt de aanraking dan als een eigen lange druk, zoals een Delete-toets die blijft herhalen terwijl deze wordt vastgehouden. Dit geldt bij de til-om-te-typen-methoden, op alle toetsenborden behalve Gboard en Pixelboard: daar wordt lang op de toetsen gedrukt, wat de pop-up met alternatieve tekens opent. Standaard uit.
+Met **Typen** > **Toetsen ingedrukt houden na de vertraging voor tikken en vasthouden** aan drukt SandFly de toets aan het einde van de vertraging in en geeft de rest van de aanraking door aan het toetsenbord, zoals een dubbeltik en vasthouden doet. Het toetsenbord behandelt de aanraking dan als een eigen lange druk, zoals een Delete-toets die blijft herhalen terwijl deze wordt vastgehouden. Dit geldt bij de til-om-te-typen-methoden, op alle toetsenborden behalve Gboard en Pixelboard: daar wordt lang op de toetsen gedrukt, wat de pop-up met alternatieve tekens opent. Dit heeft geen effect terwijl **Vertraging voor tikken en vasthouden tijdens het typen** op **Uit** staat. Standaard uit.
 
 #### Alternatieve tekens in Gboard {#typing-gboard-alternatives}
 
@@ -70,6 +77,16 @@ Je kunt de vertraging ook wijzigen terwijl je typt met de leesinstelling **Focus
 #### Toetsenbordtoetsen sneller aankondigen {#typing-faster-keys}
 
 **Typen** > **Toetsenbordtoetsen sneller aankondigen** bereidt de spraak van de toetsenbordtoetsen van tevoren voor, om de vertraging voor het voorlezen van een toets te verminderen. Standaard uit, en alleen beschikbaar wanneer Google Text-to-Speech de spraakengine is.
+
+#### Typegeluiden {#typing-sounds}
+
+Met **Typen** > **Typegeluiden** aan speelt SandFly een geluid af voor elk teken dat je typt of verwijdert terwijl een schermtoetsenbord wordt getoond, met elke typemethode: de typegeluiden van het brailletoetsenbord voor een teken, een spatie, een nieuwe regel en een verwijderd teken. Dit is nuttig met **Tik op een toets of til je vinger erop op om die te typen, zonder aanraakverkenning op het toetsenbord**, waarbij SandFly de toetsen onder je vinger niet voorleest. Een woord dat het toetsenbord vervangt, zoals een correctie of een suggestie, speelt geen geluid. De geluiden spelen terwijl geluidsfeedback aan staat, op het SandFly-geluidsvolume, en een geluidsthema kan ze vervangen. Een geluid dat het thema geeft aan **Teken getypt** of een ander typegeluid in **Geluiden voor meer gebeurtenissen** speelt in plaats daarvan (zie [](#sound-themes-event-sounds)). Het brailletoetsenbord heeft een eigen instelling **Typegeluiden**. Standaard uit. Niet op horloges.
+
+#### Wachtwoordtoetsen uitspreken zonder koptelefoon {#typing-password-keys}
+
+In een wachtwoordveld noemen het AOSP-toetsenbord en andere toetsenborden die erop zijn gebouwd elke toets "Punt" zolang er geen koptelefoon is aangesloten, zodat SandFly "Punt" zegt voor elke toets die je verkent. **Typen** > **Wachtwoordtoetsen uitspreken zonder koptelefoon** zet de Android-instelling aan waardoor deze toetsenborden de toetsen noemen, zoals ze met een koptelefoon doen, ook via de telefoonluidspreker. Uitzetten zet de Android-instelling weer uit. Toetsenborden die de Android-instelling niet lezen, worden niet beïnvloed. Standaard uit.
+
+De instelling heeft de machtiging nodig om beveiligde instellingen te wijzigen. Terwijl Shizuku actief is, verleent het aanzetten van de schakelaar deze. Zonder Shizuku is de schakelaar niet beschikbaar, en bevat de beschrijving ervan het adb-commando dat de machtiging verleent. Zie [](#updates-adb).
 
 #### Swipes en het toetsenbord {#typing-swipes-keyboard}
 
@@ -156,7 +173,8 @@ De groep **Tekstverwerking** van **Commando's** heeft ook:
 - **Tekst wissen**: verwijdert alle tekst in het tekstveld.
 - **Kopiëren tot begin van document** en **Kopiëren tot einde van document**: kopiëren de tekst van de cursor tot het begin of einde van de tekst in het tekstveld, zonder de spaties en nieuwe regels aan de uiteinden. Met geselecteerde tekst vanaf het begin of einde van de selectie.
 - **Verwijderen tot begin van document** en **Verwijderen tot einde van document**: verwijderen de tekst van de cursor tot het begin of einde van de tekst in het tekstveld, en SandFly zegt de verwijderde tekst. Ze werken alleen in het veld waarin wordt getypt; in een ander veld, of een veld zonder cursor, zegt SandFly "Geen cursor in dit veld". Deze vier opdrachten werken niet in wachtwoordvelden, en als de cursor al aan het begin of einde staat, zegt SandFly "Begin van het veld" of "Einde van het veld". De spraakopdrachten "copy to the start" en "delete to the end" doen hetzelfde. Zie [](#voice-commands-editing).
-- **Aantal tekens**: leest de lengte van de tekst voor, zoals "12 tekens, 3 woorden". In een wachtwoordveld worden alleen de tekens geteld.
+- **Aantal tekens**: leest de lengte van de tekst voor, zoals "12 tekens, 3 woorden". In een wachtwoordveld worden alleen de tekens geteld. Met geselecteerde tekst zegt SandFly ook hoeveel tekens zijn geselecteerd, zoals "120 tekens, 20 woorden, 5 geselecteerd".
+- **Aantal tekens van gefocust item**: leest de lengte van de tekst van het gefocuste item voor, zoals een bericht in een lijst, zoals **Aantal tekens** doet. Een item zonder eigen tekst, zoals een rij van een lijst, telt de teksten van de items erin. Op een tekstveld, of op een toets van het toetsenbord, telt het het tekstveld. Zonder gefocust item zegt SandFly "Geen enkel item heeft focus". Om het aan het SandFly-menu toe te voegen, zie [](#commands-edit-menu).
 - **Tekstveld voorlezen**: leest de hele tekst van het tekstveld voor, of "Leeg" en de hint wanneer het geen tekst heeft.
 - **Tekstveld vertalen**: vervangt de tekst van het tekstveld, of de geselecteerde tekst, door de vertaling ervan. Zie [](#translation-text-field).
 - **Spelling-/grammaticasuggesties**: opent de suggesties voor de typefout bij de cursor. De leesinstelling **Proeflezen** verplaatst tussen typefouten. **Typen** > **Spelling** stelt in welke spellingcontrole ze vindt; zie [](#keyboards-word-suggestions).
@@ -256,17 +274,17 @@ Op telefoons met een dempknop, zoals de Zinwa Q25, houd je de dempknop ingedrukt
 
 Ga naar **Typen** > **Dicteren** > **Spraakherkenning**, en kies een van de volgende:
 
-- **Automatisch**: de standaardwaarde. SandFly gebruikt Google-spraakherkenning op het apparaat wanneer deze is geïnstalleerd en de taal van de telefoon heeft; anders Rambler, wanneer er een Gemini API-sleutel is en Rambler de taal ondersteunt; anders GigaAM, voor Russisch wanneer een GigaAM-model is gedownload; anders Parakeet, voor zijn talen wanneer een Parakeet-model is gedownload; anders Whisper, wanneer een model is gedownload; anders Android-spraakherkenning. Het scherm toont welke er wordt gebruikt, zoals "Automatisch: Rambler".
+- **Automatisch**: de standaardwaarde. SandFly gebruikt Google-spraakherkenning op het apparaat wanneer deze is geïnstalleerd en de taal van de telefoon heeft; anders Rambler, wanneer er een Gemini API-sleutel is en Rambler de taal ondersteunt; anders GigaAM, voor Russisch wanneer een GigaAM-model is gedownload of als modelbestand is toegevoegd; anders Parakeet, voor zijn talen wanneer een Parakeet-model is gedownload; anders Whisper, wanneer een model is gedownload; anders Android-spraakherkenning. Het scherm toont welke er wordt gebruikt, zoals "Automatisch: Rambler".
 - **Google-spraakherkenning op het apparaat**: de herkenner van de app Spraakherkenning en synthese, met zijn offline taalpakketten, in de taal van de telefoon. Op Android 13 en hoger voegt deze interpunctie en hoofdletters toe terwijl **Automatische interpunctie** aan staat. Wanneer de taal van de telefoon geen taalpakket heeft, opent de rij **Downloaden** (taal) **voor herkenning op het apparaat** het downloadscherm van Spraakherkenning en synthese.
 - **Rambler (Gemini API)**: het model Gemini 3.5 Transcribe, via de Gemini API-sleutel die is ingesteld in AI-diensten. Dit verwijdert stopwoorden, lost zelfcorrecties op, en formatteert interpunctie, getallen en lijsten. Zie [](#descriptions) voor de Gemini API-sleutel.
 - **Whisper**: herkenning op de telefoon, met een gedownload Whisper-model. Zie [](#typing-whisper-models).
-- **GigaAM (Russisch)**: herkenning van Russisch op de telefoon, met een gedownload GigaAM-model. Dicteren in andere talen gebruikt de volgende manier in de volgorde van **Automatisch**. Zie [](#typing-gigaam-models).
+- **GigaAM (Russisch)**: herkenning van Russisch op de telefoon, met een gedownload GigaAM-model of een GigaAM-modelbestand. Dicteren in andere talen gebruikt de volgende manier in de volgorde van **Automatisch**. Zie [](#typing-gigaam-models).
 - **Parakeet (25 talen)**: herkenning van 25 Europese talen op de telefoon, met een gedownload Parakeet-model. Alleen getoond op telefoons met een 64-bits ARM-processor en 6 GB geheugen of meer. Parakeet herkent welke van zijn talen wordt gesproken. Het wordt gebruikt wanneer de taal van het toetsenbord of de telefoon een van zijn talen is; dicteren in andere talen gebruikt de volgende manier in de volgorde van **Automatisch**. Zie [](#typing-parakeet-models).
 - **Android-spraakherkenning**: de spraakherkenningsservice die is gekozen in de Android-instellingen.
 
 Een keuze die niet kan worden gebruikt, valt terug op dezelfde volgorde als **Automatisch**. Android-spraakherkenning start na elke pauze opnieuw totdat je dicteren stopt, en kan elke keer het startgeluid afspelen. Google-spraakherkenning op het apparaat, en Android-spraakherkenning wanneer de dienst van Google in de Android-instellingen is gekozen, gaan op Android 13 en hoger door tijdens pauzes en starten elke vijf minuten opnieuw; op eerdere versies starten ze na elke pauze opnieuw. Als de herkenner steeds meteen stopt zonder tekst, stopt het dicteren. Als Rambler niet reageert, wordt de opname op de telefoon getranscribeerd: Russisch met GigaAM wanneer een GigaAM-model is gedownload, anders met Parakeet voor zijn talen wanneer een Parakeet-model is gedownload, anders met Whisper wanneer een model is gedownload.
 
-**Dicteren** herkent de taal van het toetsenbord, zoals de taal die in Gboard is gekozen, wanneer die verschilt van de taal van de telefoon. Met gekozen **Dicteertalen** wordt een toetsenbordtaal die daar niet bij hoort niet gebruikt: **Dicteren** herkent dan de taal van de telefoon, of, als die er ook niet bij hoort en er maar één taal is gekozen, die taal. Google-spraakherkenning op het apparaat heeft dan een taalpakket nodig voor de taal van het toetsenbord; zonder taalpakket wordt de volgende manier van spraakherkenning in de volgorde van **Automatisch** gebruikt. Spraakopdrachten en andere spraakinvoer gebruiken de taal van de telefoon.
+**Dicteren** herkent de taal van het toetsenbord, zoals de taal die in Gboard is gekozen, wanneer die verschilt van de taal van de telefoon. Met gekozen **Dicteertalen** wordt een toetsenbordtaal die daar niet bij hoort niet gebruikt: **Dicteren** herkent dan de taal van de telefoon, of, als die er ook niet bij hoort en er maar één taal is gekozen, die taal. Google-spraakherkenning op het apparaat heeft dan een taalpakket nodig voor de taal van het toetsenbord; zonder taalpakket wordt de volgende manier van spraakherkenning in de volgorde van **Automatisch** gebruikt. Met twee of meer gekozen **Dicteertalen** wisselt Google-spraakherkenning op het apparaat tussen die taal en de andere gekozen talen die een taalpakket hebben, op Android 14 en hoger. Spraakopdrachten en andere spraakinvoer gebruiken de taal van de telefoon.
 
 Met **Live transcriptie van Rambler** aan streamt SandFly de opname terwijl je spreekt, en ontvangt het de tekst tot dan toe telkens wanneer je pauzeert, zodat de tekst sneller wordt getypt na het stoppen. Als de stream mislukt, stuurt SandFly de hele opname wanneer je stopt. Standaard aan, en alleen getoond wanneer er een Gemini API-sleutel is.
 
@@ -292,12 +310,15 @@ Het eerste model dat je downloadt, wordt gebruikt. Whisper herkent de taal die i
 
 #### GigaAM-modellen {#typing-gigaam-models}
 
-GigaAM v3 van Sber herkent Russisch op de telefoon, met interpunctie, hoofdletters en getallen als cijfers, zodat de opname op de telefoon blijft. **Typen** > **Dicteren** > **GigaAM-modellen (Russisch)** toont de modellen om te downloaden:
+GigaAM van Sber herkent Russisch op de telefoon, met interpunctie, hoofdletters en getallen als cijfers, zodat de opname op de telefoon blijft. **Typen** > **Dicteren** > **GigaAM-modellen (Russisch)** toont de modellen om te downloaden:
 
-- **GigaAM v3 (8-bit)** (249 MB): het nauwkeurigst.
+- **GigaAM v4 (8-bit)** (263 MB): de nieuwste versie, die ook Engelse woorden herkent.
+- **GigaAM v3 (8-bit)** (249 MB): nauwkeuriger dan de 4-bit-versie.
 - **GigaAM v3 (4-bit)** (154 MB): kleiner, met af en toe een ontbrekende hoofdletter.
 
 Download, wissel en verwijder modellen zoals bij Whisper-modellen. Het eerste model dat je downloadt, wordt gebruikt. GigaAM draait op de CPU en transcribeert lange opnames in delen van maximaal 20 seconden, gesplitst bij pauzes.
+
+**Modelbestand** voegt een eigen GigaAM v3- of v4-model toe in de GGUF-indeling van CrispASR, zoals een andere kwantisatie of een versie zonder interpunctie, uit de bestanden op de telefoon, tot 4 GB. Na het toevoegen kun je het gebruiken, vervangen met **Ander bestand kiezen**, of verwijderen. Een bestand dat GigaAM niet kan laden, wordt geweigerd.
 
 #### Parakeet-modellen {#typing-parakeet-models}
 
@@ -309,11 +330,11 @@ Parakeet heeft een telefoon met een 64-bits ARM-processor en 6 GB geheugen of me
 
 #### Corrigeer dicteren met AI {#typing-dictation-correction}
 
-Met **Typen** > **Dicteren** > **Dicteren corrigeren met AI** aan stuurt SandFly de tekst van Google-spraakherkenning op het apparaat, GigaAM, Parakeet, Whisper of Android-spraakherkenning naar een AI-service voordat deze wordt getypt, met tot 300 tekens van de tekst voor de cursor. De service verwijdert stopwoorden, stotteren en valse starts, lost zelfcorrecties op ("twee, nee, drie" wordt "drie"), voegt interpunctie en hoofdletters toe, corrigeert verkeerd gehoorde woorden, en formatteert getallen, datums en lijsten. Standaard aan. Tekst van Rambler wordt niet opnieuw gestuurd, en dicteren in een wachtwoordveld wordt niet gestuurd.
+Met **Typen** > **Dicteren** > **Dicteren corrigeren met AI** aan stuurt SandFly de tekst van Google-spraakherkenning op het apparaat, GigaAM, Parakeet, Whisper of Android-spraakherkenning naar een AI-service voordat deze wordt getypt, met tot 300 tekens van de tekst voor de cursor. De service verwijdert stopwoorden, stotteren en valse starts, lost zelfcorrecties op ("twee, nee, drie" wordt "drie"), voegt interpunctie en hoofdletters toe, corrigeert verkeerd gehoorde woorden, en formatteert getallen, datums en lijsten. Standaard aan. Tekst van Rambler wordt niet opnieuw gestuurd, dus de **Correctieprompt** geldt er niet voor, en dicteren in een wachtwoordveld wordt niet gestuurd.
 
 - **AI-service voor dicteren**: **Zelfde als AI-diensten** (de standaardwaarde), elke AI-service die is ingesteld, of **AI op het apparaat** wanneer zijn model is gedownload. Met AI op het apparaat blijft al het dicteren op de telefoon. Zie [](#descriptions).
-- **Correctieprompt**: de instructies die de AI-service ontvangt, zoals een taal of stijl. Het veld begint met de ingebouwde prompt. Het ongewijzigd of leeg opslaan houdt de ingebouwde prompt aan.
-- **Dicteertalen**: de talen waarin je dicteert. Ze worden naar Rambler en naar de AI-service die het dicteren corrigeert gestuurd, zodat spraak in de eigen taal en het eigen schrift wordt geschreven, ze beperken de toetsenbordtaal die **Dicteren** herkent (zie [](#typing-dictation)), en met twee of meer gekozen herkent Whisper welke ervan wordt gesproken (zie [](#typing-whisper-models)). Standaard geen: de taal wordt herkend. Als Rambler een van de gekozen talen niet ondersteunt, herkent het de taal zelf. Spraakopdrachten gebruiken deze instelling niet.
+- **Correctieprompt**: de instructies die de AI-service ontvangt, zoals een taal of stijl. Het veld begint met de ingebouwde prompt. Het ongewijzigd of leeg opslaan houdt de ingebouwde prompt aan. De prompt vervangt de ingebouwde prompt; hij wordt gevolgd door de tekst vóór de cursor, na "Text already in the field before the cursor, for context only:", en de herkende spraak, na "Recognized speech:", elk tussen drievoudige aanhalingstekens ("""). Een prompt die met andere markeringen naar de tekst verwijst, zoals tags, moet in plaats daarvan naar deze verwijzen.
+- **Dicteertalen**: de talen waarin je dicteert. Ze worden naar Rambler en naar de AI-service die het dicteren corrigeert gestuurd, zodat spraak in de eigen taal en het eigen schrift wordt geschreven, ze beperken de toetsenbordtaal die **Dicteren** herkent (zie [](#typing-dictation)), met twee of meer gekozen herkent Whisper welke ervan wordt gesproken (zie [](#typing-whisper-models)), en op Android 14 en hoger wisselt Google-spraakherkenning op het apparaat tijdens het spreken tussen de talen die een taalpakket hebben, zodat je ze in één dictaat kunt mengen. Standaard geen: de taal wordt herkend. Als Rambler een van de gekozen talen niet ondersteunt, herkent het de taal zelf. Spraakopdrachten gebruiken deze instelling niet.
 
 Als de service niet binnen 20 seconden reageert (60 seconden voor AI op het apparaat), of tekst teruggeeft die veel langer is dan de spraak, typt SandFly de tekst zoals herkend. Het uitvoeren van **Dicteren** voordat de service reageert, doet meteen hetzelfde.
 
@@ -363,11 +384,11 @@ Eén vinger schrijft. Gebaren met twee tot vier vingers voeren acties uit. Dit z
 
 **Typen** > **Toetsenbordecho** > **Handschrifttoetsenbord** bepaalt wat het toetsenbord voorleest terwijl je typt: elk stuk schrift, elk woord wanneer een spatie of nieuwe regel het afsluit, beide, of niets. Verwijderde tekens en de lezingen die het laatste geschreven stuk vervangen, worden altijd voorgelezen, wat de echo ook is. In tekstvelden van SandFly wordt de tekst voor de cursor niet voorgelezen, en een verwijdering wordt alleen voorgelezen als "Verwijderd".
 
-Terwijl het handschrifttoetsenbord wordt getoond, werken alleen opdrachten die geen venster openen, zoals navigatie en leesinstellingen.
+Terwijl het handschrifttoetsenbord wordt getoond, werken alleen opdrachten die geen venster openen, zoals navigatie en leesinstellingen, ook wanneer gebaren van het handschrifttoetsenbord ze uitvoeren.
 
 #### Wijzig de gebaren van het handschrifttoetsenbord {#typing-handwriting-gestures}
 
-**Typen** > **Gebaren van handschrifttoetsenbord** bepaalt de actie van elk gebaar: een tik, dubbeltik of drievoudige tik, of een swipe omhoog, omlaag, naar links of naar rechts, met twee, drie of vier vingers. Gebaren die niet in de tabel hierboven staan, hebben standaard **Geen actie**. Het toetsenbord leest de gebaren wanneer het opent.
+**Typen** > **Gebaren van handschrifttoetsenbord** bepaalt wat elk gebaar uitvoert: een tik, dubbeltik of drievoudige tik, of een swipe omhoog, omlaag, naar links of naar rechts, met twee, drie of vier vingers. Kies een actie van het toetsenbord, of **SandFly-commando**, en dan een opdracht in de lijsten met SandFly-opdrachten. Gebaren die niet in de tabel hierboven staan, hebben standaard **Geen actie**. Het toetsenbord leest de gebaren wanneer het opent.
 
 Wanneer een dubbeltik of drievoudige tik een actie heeft, wacht een tik met evenveel vingers op de volgende tik voordat de actie wordt uitgevoerd.
 
@@ -381,7 +402,9 @@ De acties zijn:
 - **Alles selecteren**, dat ook de selectiemodus aanzet, **Knippen**, **Kopiëren**, **Plakken** en **Alles selecteren en verwijderen**. Knippen en kopiëren zetten de tekst in de klembordgeschiedenis. Zie [](#typing-clipboard-history).
 - **Tutorial openen**, **Toetsenbord verbergen**, **Volgend toetsenbord** en **Vorig toetsenbord**.
 
-De tutorial leert de standaardgebaren. In tekstvelden van SandFly werken alleen **Alles selecteren**, **Knippen**, **Kopiëren**, **Plakken** en **Alles selecteren en verwijderen**, en wordt niets voorgelezen.
+Een gebaar met een SandFly-opdracht voert deze uit zoals een SandFly-gebaar dat doet, als de opdracht geen venster opent. De opdrachten van leesinstellingen werken op het tekstveld, zoals bij andere toetsenborden: geef bijvoorbeeld twee gebaren **Leesinstellingen lager of vooruit verplaatsen** en **Leesinstellingen hoger of achteruit verplaatsen** om per teken, woord, regel of alinea te bewegen, en kies de leesinstelling met **Volgende leesinstelling** en **Vorige leesinstelling**. Een opdracht kan ook een gebaar van het handschrifttoetsenbord krijgen in **Commando's** > een opdracht > **Gebaren van handschrifttoetsenbord**. Zie [](#commands).
+
+De tutorial leert de standaardgebaren. In tekstvelden van SandFly werken van de acties alleen **Alles selecteren**, **Knippen**, **Kopiëren**, **Plakken** en **Alles selecteren en verwijderen**, en wordt niets voorgelezen.
 
 ### Fysieke toetsenborden {#typing-physical-keyboard}
 

@@ -11,6 +11,7 @@ De groep **Geluiden** van **Geluid en trillen** heeft deze instellingen:
 - **Geluidsfeedback**: speelt de SandFly-geluiden af. Standaard aan. Met dit uit spelen trillingen nog steeds.
 - **Volume geluidsfeedback**: het volume van de geluiden, van 5 tot 100 procent in stappen van 5. De standaardwaarde is 50 procent. Activeer de schuifregelaar om een exact percentage in te voeren.
 - **Geluidsthema's**: opent de geïnstalleerde geluidsthema's, bedieningsgeluiden en 3D-audio. Zie [](#sound-themes).
+- **Dialoog- en pop-upgeluiden vervangen Vensterwijziging**: wanneer het geluidsthema **Dialoogvenster geopend**, **Pop-up geopend** of **Pop-up gesloten** afspeelt voor een nieuw venster, speelt het geluid **Vensterwijziging** daarvoor niet. De trilling **Vensterwijziging** speelt nog steeds. Standaard uit. Zie [](#sound-themes-event-sounds).
 
 De opdracht **Geluidsfeedback (earcons) aan- of uitzetten**, in de groep **Spraak** van de opdrachten, zet **Geluidsfeedback** aan of uit. Deze heeft een standaardsneltoets. Zie [](#appendix-keyboard-shortcuts).
 
@@ -48,7 +49,9 @@ De geluiden, bij de namen die worden getoond in **Afzonderlijke geluiden en tril
 | **Een leeg gebied aanraken** | Je vinger raakt een deel van het scherm zonder item aan. |
 | **Klik** | Een item wordt geactiveerd. Toetsen van schermtoetsenborden spelen geen klikgeluid of -trilling. |
 | **Lang indrukken** | Een item wordt aangeraakt en vastgehouden. |
+| **Slepen gestart**, **Gesleept item neergezet** en **Slepen geannuleerd** | Een app start, zet neer of annuleert een sleepactie, met **Uitgebreidheidsniveau** > **Slepen en neerzetten melden** ingesteld op **Geluid afspelen** of **Geluid afspelen en uitspreken**. Alleen apps die slepen en neerzetten van Android gebruiken melden dit, vanaf Android 12L. Geen ingebouwde trilling. |
 | **Scrollen** | Een lijst scrolt. |
+| **Voortgang gewijzigd** | Een voortgangsbalk die SandFly volgt, zoals de gefocuste, gaat verder. De toonhoogte stijgt met de voortgang. Speelt hoogstens elke 250 ms. Geen ingebouwde trilling. |
 | **Een lijst binnengaan** en **Een lijst verlaten** | Focus verplaatst een lijst in of uit. |
 | **Actie voltooid of einde bereikt** | Een actie wordt voltooid, of focus bereikt het einde van een lijst. |
 | **Vensterwijziging** | Een nieuw venster of scherm opent. |
@@ -61,16 +64,22 @@ De geluiden, bij de namen die worden getoond in **Afzonderlijke geluiden en tril
 | **Spelfout** | Een verkeerd gespeld woord. |
 | **Link** | Een link in tekst. |
 | **Opgemaakte tekst** | Opgemaakte tekst, zoals vet. |
+| **Wachtwoordveld** | Focus gaat naar een wachtwoordveld. Speelt met het focusgeluid. Geen ingebouwde trilling. |
+| **Verplicht veld** | Focus gaat naar een veld dat de app als verplicht markeert, vanaf Android 16. Speelt met het focusgeluid. Geen ingebouwde trilling. |
 | **Emoji** | Na een emoji, met **Uitgebreidheidsniveau** > **Na emojinamen** ingesteld op **Een geluid afspelen**. Geen ingebouwde trilling; een geluidsthema kan het er een geven. Zie [](#verbosity-emoji). |
-| **Scherm uit** en **Scherm aan** | Het scherm gaat uit of aan, in elke belmodus. **Scherm uit** speelt met **Uitgebreidheidsniveau** > **Scherm aan en uit** > **Scherm uit** ingesteld op **Geluid afspelen**. **Scherm aan** speelt wanneer het scherm aangaat, voordat de telefoon wordt ontgrendeld. Niet op horloges. Zie [](#verbosity-screen-on-off). |
-| **Ontgrendelen** | De telefoon wordt ontgrendeld, met **Uitgebreidheidsniveau** > **Scherm aan en uit** > **Apparaat ontgrendeld** ingesteld op **Geluid afspelen**. Geen ingebouwd geluid of ingebouwde trilling; een geluidsthema kan het beide geven. Niet op horloges. |
+| **Scherm uit** en **Scherm aan** | Het scherm gaat uit of aan, in elke belmodus. **Scherm uit** speelt met **Uitgebreidheidsniveau** > **Scherm aan en uit** > **Scherm uit** ingesteld op **Geluid afspelen** of **Geluid afspelen en uitspreken**. **Scherm aan** speelt wanneer het scherm aangaat, voordat de telefoon wordt ontgrendeld. Niet op horloges. Zie [](#verbosity-screen-on-off). |
+| **Ontgrendelen** | De telefoon wordt ontgrendeld, met **Uitgebreidheidsniveau** > **Scherm aan en uit** > **Apparaat ontgrendeld** ingesteld op **Geluid afspelen** of **Geluid afspelen en uitspreken**. Geen ingebouwd geluid of ingebouwde trilling; een geluidsthema kan het beide geven. Niet op horloges. |
 | **Scherm verborgen** en **Scherm weergegeven** | Het scherm is verborgen, of weer getoond. Zie [](#display). |
 | **Laden** | Een beschrijving of ander resultaat wordt geladen. |
 | **AI-model op het apparaat wordt geladen** | Het AI-model op het apparaat wordt geladen. |
-| **Browsemodus aan** en **Browsemodus uit** | Browsemodus gaat aan of uit, met **Uitgebreidheidsniveau** > **Browsemodus aan of uit melden** ingesteld op **Geluid afspelen**. Zie [](#web). |
-| **Toetsenbord geopend** en **Toetsenbord gesloten** | Een schermtoetsenbord opent of sluit, met **Uitgebreidheidsniveau** > **Melden wanneer het toetsenbord wordt getoond of verborgen** ingesteld op **Geluid afspelen**. |
+| **Browsemodus aan** en **Browsemodus uit** | Browsemodus gaat aan of uit, met **Uitgebreidheidsniveau** > **Browsemodus aan of uit melden** ingesteld op **Geluid afspelen** of **Geluid afspelen en uitspreken**. Zie [](#web). |
+| **Toetsenbord geopend** en **Toetsenbord gesloten** | Een schermtoetsenbord opent of sluit, met **Uitgebreidheidsniveau** > **Melden wanneer het toetsenbord wordt getoond of verborgen** ingesteld op **Geluid afspelen** of **Geluid afspelen en uitspreken**. |
 | **SandFly-melding** | SandFly plaatst een melding op een meldingskanaal zonder geluid. |
-| **Volledig opgeladen** | De batterij is volledig opgeladen, met **Uitgebreidheidsniveau** > **Volledig opgeladen batterij melden** ingesteld op **Geluid afspelen**. Zie [](#verbosity-announcements). |
+| **Melding gesloten** en **Alle meldingen gewist** | Je sluit een melding, of alle meldingen met **Alles wissen** in het meldingenpaneel. Vereist toegang tot meldingen voor SandFly. Meldingen die hun app of een tik verwijdert, spelen niets af. Geen ingebouwde trilling. |
+| **Volledig opgeladen** | De batterij is volledig opgeladen, met **Uitgebreidheidsniveau** > **Volledig opgeladen batterij melden** ingesteld op **Geluid afspelen** of **Geluid afspelen en uitspreken**. Zie [](#verbosity-announcements). |
+| **Opladen gestart** en **Opladen gestopt** | Een oplader wordt aangesloten of losgekoppeld, met **Uitgebreidheidsniveau** > **Opladen gestart of gestopt melden** ingesteld op **Geluid afspelen** of **Geluid afspelen en uitspreken**. Geen ingebouwde trilling. Zie [](#verbosity-announcements). |
+| **Batterij bijna leeg** | Het batterijniveau daalt tot de waarschuwing voor bijna lege batterij van de telefoon. Geen ingebouwde trilling. |
+| **Snelle taken beëindigd** | Snelle taken eindigt omdat er niet op tijd een gebaar van Snelle taken is gemaakt. Speelt met de kliktrilling. Zie [](#gestures-quick-tasks). |
 | **Cirkelmenu** | De items van het cirkelmenu, acht noten. |
 | **Brailleleesregel verbonden**, **Brailleleesregel losgekoppeld**, **Braille-opdracht mislukt**, **Automatisch braille scrollen aan**, **Automatisch braille scrollen uit** en **Brailletoetsenbord gekalibreerd** | Brailleleesregels en het brailletoetsenbord. Zie [](#braille). |
 | **Bedieningselementgeluid: knop** tot **Bedieningselementgeluid: boomitem** | Bedieningsgeluiden, één voor elk type bedieningselement. Zie [](#sound-control-sounds). |
@@ -100,6 +109,8 @@ Het geluid heeft geen ingebouwde trilling; een geluidsthema kan het er een geven
 #### Tikjes tijdens scrollen {#sound-scroll-ticks}
 
 Terwijl je met twee vingers een lijst scrolt, speelt SandFly een licht tikje voor elk item dat voorbijscrolt, zodat een trage sleepbeweging langzaam tikt en een snelle sleepbeweging snel tikt. In lijsten die hun items niet doorgeven, speelt een tikje voor elke 48 dp scrollen. Het eerste tikje speelt zodra de sleepbeweging de app bereikt. Het scrollgeluid speelt met de tikjes, hoogstens elke 250 ms, en zijn toonhoogte stijgt van de top van de lijst naar de onderkant. Scrolls die SandFly zelf maakt, spelen alleen het scrollgeluid.
+
+Terwijl media worden afgespeeld, spelen scrolls die geen vinger maakt geen scrollgeluid. Terwijl een app andere audio afspeelt, zoals een spraakbericht, of buiten een gesprek met de microfoon opneemt, spelen scrolls die de app zelf maakt geen scrollgeluid; scrolls van SandFly-opdrachten spelen het nog steeds. Terwijl een knop die een opname heeft gestart met dubbeltikken en vasthouden wordt ingedrukt gehouden, spelen scrolls geen geluid.
 
 ### Zet losse geluiden en trillingen uit {#sound-individual}
 
@@ -188,7 +199,7 @@ Onder de ingebouwde geluiden vermeldt **Geluiden** gebeurtenissen zonder ingebou
 - **Tekstverwerking**: **Tekst verwijderd**, als meer dan één teken in één keer wordt verwijderd; **Tekst geknipt**, **Tekst gekopieerd** en **Tekst geplakt**, voor de opdrachten **Knippen**, **Kopiëren** en **Plakken** van SandFly.
 - **Door tekst bewegen**: **Per teken verplaatsen**, **Per woord verplaatsen**, **Per regel verplaatsen** en **Per alinea verplaatsen**. In een tekstveld dat wordt bewerkt, speelt het geluid in plaats van **Invoegpunt verplaatst**.
 - **Gefocust item**: **Kop**, **Vetgedrukte tekst** en **Cursieve tekst** (tekst met een vet of cursief deel), **Uitgeschakeld item**, **Aangevinkt** en **Niet aangevinkt** (selectievakjes en keuzerondjes), **Schakelaar aan** en **Schakelaar uit** (schakelaars en schakelknoppen), en **Eerste item in een lijst** en **Laatste item in een lijst**. Ze spelen met het focusgeluid. **Aangevinkt**, **Niet aangevinkt**, **Schakelaar aan** en **Schakelaar uit** spelen ook wanneer een klik de status verandert, en wanneer een tegel voor snelle instellingen na de klik zijn nieuwe status meldt. Het laatste item van een lijst telt alleen als de app het aantal items doorgeeft.
-- **Schermwijzigingen**: **Dialoogvenster geopend**; **Pop-up geopend** en **Pop-up gesloten**, voor pop-upmenu's, vervolgkeuzelijsten en de opties van een app op het startscherm; **Uitgevouwen** en **Samengevouwen**, wanneer een klik een item uit- of samenvouwt; **Voortgang voltooid**, wanneer een voortgangsbalk die SandFly volgt 100% bereikt. **Pop-up gesloten** speelt alleen voor een pop-up in een eigen venster. Pop-ups van het schermtoetsenbord spelen geen van beide.
+- **Schermwijzigingen**: **Dialoogvenster geopend**; **Pop-up geopend** en **Pop-up gesloten**, voor pop-upmenu's, vervolgkeuzelijsten en de opties van een app op het startscherm; **Uitgevouwen** en **Samengevouwen**, wanneer een klik een item uit- of samenvouwt; **Voortgang voltooid**, wanneer een voortgangsbalk die SandFly volgt 100% bereikt. **Pop-up gesloten** speelt alleen voor een pop-up in een eigen venster. Pop-ups van het schermtoetsenbord spelen geen van beide. Met **Geluid en trillen** > **Dialoog- en pop-upgeluiden vervangen Vensterwijziging** aan speelt een vensterwijziging waarvoor **Dialoogvenster geopend**, **Pop-up geopend** of **Pop-up gesloten** speelt, het geluid **Vensterwijziging** niet.
 - **SandFly**: **SandFly aan** en **SandFly uit**, **Spraak aan** en **Spraak uit** (de opdracht **Spraak aan- of uitzetten**), **Directe aanraking aan** en **Directe aanraking uit**, **Automatische vertaling aan** en **Automatische vertaling uit** (de leesinstelling **Automatische vertaling**), en **Spraak vertaald**, wanneer automatische vertaling spraak of een melding vertaalt.
 
 #### Kies geluiden uit een map {#sound-themes-folder}
@@ -227,7 +238,7 @@ Voor het volledige bestandsformaat, met elk geluid en elke trillingsnaam, zie [S
 
 ### Geluiden en trillingen van bedieningselementen {#sound-control-sounds}
 
-Met bedieningsgeluiden aan speelt focus op een bedieningselement een geluid en trilling voor zijn type bedieningselement in plaats van het focusgeluid en de focustrilling, en zegt SandFly het type bedieningselement niet, zoals "knop". Er zijn geluiden voor knoppen, keuzevakjes (ook schakelaars en schakelknoppen), keuzerondjes, bewerkbare velden, keuzelijsten, schuifregelaars, afbeeldingen, klokken, tabbladen, menu-items en lijstitems, en op webpagina's, links en boomstructuuritems.
+Met bedieningsgeluiden aan speelt focus op een bedieningselement een geluid en trilling voor zijn type bedieningselement in plaats van het focusgeluid en de focustrilling, en zegt SandFly het type bedieningselement niet, zoals "knop". Er zijn geluiden voor knoppen, keuzevakjes (ook schakelaars en schakelknoppen), keuzerondjes, bewerkbare velden, keuzelijsten, schuifregelaars, voortgangsbalken, afbeeldingen, klokken, tabbladen, menu-items en lijstitems, en op webpagina's, links en boomstructuuritems.
 
 Om bedieningsgeluiden aan te zetten:
 
@@ -267,6 +278,7 @@ Bedieningsgeluiden spelen vanaf de positie van het bedieningselement op het sche
 - **Toegankelijkheidsaudio resetten na gesprekken**: zie [](#sound-calls).
 - **SandFly-audiokanaal**: het volume dat spraak en geluiden gebruiken. Zie [](#sound-speech-volume).
 - **Audiovolume verlagen**: zie [](#sound-ducking).
+- **Niveau van audiovolume verlagen**: zie [](#sound-ducking).
 - **Bluetooth-apparaten actief houden** en **Ruisniveau voor actief houden**: zie [](#sound-bluetooth-keep-awake).
 - **Audio met lage latentie**: zie [](#sound-low-latency).
 
@@ -318,6 +330,13 @@ De opdracht **Spraak via oorspeaker**, in de categorie **Spraak** van de opdrach
 ### Verlaag ander geluid terwijl SandFly spreekt {#sound-ducking}
 
 **Audio-uitvoer** > **Audiovolume verlagen** verlaagt het volume van andere audio, zoals muziek, terwijl SandFly spreekt. Standaard aan. De leesinstelling **Audiovolume verlagen** en de opdracht **Audiovolume verlagen**, in de groep **Spraak** van de opdrachten, zetten dit aan en uit.
+
+**Audio-uitvoer** > **Niveau van audiovolume verlagen** stelt in hoeveel andere audio wordt verlaagd:
+
+- **Systeemstandaard**, de standaardwaarde: Android verlaagt andere audio met een eigen vaste hoeveelheid. Sommige apps pauzeren in plaats daarvan.
+- **Mediavolume 90%** tot **Mediavolume 5%**: terwijl media worden afgespeeld en SandFly spreekt, verlaagt SandFly het mediavolume tot dat percentage van het volume, en zet het 0,5 seconde na het einde van de spraak terug. Het mediavolume blijft minstens één stap. Als jij of een app het mediavolume wijzigt terwijl het verlaagd is, blijft het nieuwe volume. Als SandFly stopt terwijl het volume verlaagd is, zet het het volume terug bij de volgende start, tenzij het volume is gewijzigd. Terwijl **SandFly-audiokanaal** op **Mediavolume** staat, wordt in plaats daarvan de verlaging van Android gebruikt, omdat het mediavolume verlagen ook de spraak zou verlagen. Zie [](#sound-speech-volume).
+
+Om andere audio op zijn volume te houden, zet je **Audiovolume verlagen** uit.
 
 Andere audio houdt zijn volume terwijl SandFly-spraak op een andere uitvoer speelt, bijvoorbeeld spraak op de telefoonluidspreker terwijl muziek op een Bluetooth-luidspreker speelt. Zie [](#sound-output-device) en [](#sound-speaker-devices).
 

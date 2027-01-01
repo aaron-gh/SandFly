@@ -77,8 +77,9 @@ Kontrol pembacaan menentukan apa yang terjadi saat Anda menggeser ke atas atau k
 - Untuk memilih kontrol pembacaan sebelumnya, geser ke atas lalu ke bawah, geser ke kiri atau ke atas dengan tiga jari, atau putar berlawanan arah jarum jam dengan dua jari.
 - Untuk memilih kontrol pembacaan pertama dari daftar yang digunakan, tetapkan gerakan atau pintasan keyboard ke **Kontrol pembacaan pertama**. Secara default, perintah ini tidak memiliki gerakan atau pintasan.
 - Untuk berpindah menurut kontrol pembacaan yang dipilih, geser ke bawah (maju) atau ke atas (mundur). Keduanya adalah perintah **Turunkan atau majukan kontrol pembacaan** dan **Naikkan atau mundurkan kontrol pembacaan**.
-- Pada kontrol pembacaan yang mengubah nilai, seperti **Sesuaikan penggeser**, **Sesuaikan nilai**, dan **Kecepatan bicara**, arah geseran menentukan perubahannya, apa pun perintah yang dijalankan geseran: geseran ke atas atau ke kanan menaikkan nilai, sedangkan geseran ke bawah atau ke kiri menurunkannya. Ini berlaku untuk geseran lurus dengan satu hingga empat jari. Dengan bahasa yang ditulis dari kanan ke kiri, geseran ke kiri menaikkan nilai dan geseran ke kanan menurunkannya. Dengan gerakan lain, pintasan keyboard, dan perintah penampil braille, **Naikkan atau mundurkan kontrol pembacaan** menaikkan nilai dan **Turunkan atau majukan kontrol pembacaan** menurunkannya.
-- Kontrol pembacaan **Gulir** juga mengikuti arah geseran lurus: geseran ke atas atau ke kanan menggulir maju, sedangkan geseran ke bawah atau ke kiri menggulir mundur. Dengan bahasa yang ditulis dari kanan ke kiri, geseran ke kiri menggulir maju dan geseran ke kanan menggulir mundur. Dengan gerakan lain, pintasan keyboard, dan perintah penampil braille, **Naikkan atau mundurkan kontrol pembacaan** menggulir maju dan **Turunkan atau majukan kontrol pembacaan** menggulir mundur.
+- Dengan profil gerakan **Kontrol pembacaan**, geser ke bawah dan ke atas memilih kontrol pembacaan berikutnya dan sebelumnya, sedangkan geser ke kanan dan ke kiri berpindah menurut kontrol itu. Lihat [](#gestures-profiles).
+- Pada kontrol pembacaan yang mengubah nilai, seperti **Sesuaikan penggeser**, **Sesuaikan nilai**, dan **Kecepatan bicara**, arah geseran menentukan perubahannya, apa pun perintah yang dijalankan geseran: geseran ke atas atau ke kanan menaikkan nilai, sedangkan geseran ke bawah atau ke kiri menurunkannya. Ini berlaku untuk geseran lurus dengan satu hingga empat jari. Dengan bahasa yang ditulis dari kanan ke kiri, geseran ke kiri menaikkan nilai dan geseran ke kanan menurunkannya, kecuali **Gerakan** > **Cerminkan gerakan dalam bahasa kanan ke kiri** nonaktif. Dengan gerakan lain, pintasan keyboard, dan perintah penampil braille, **Naikkan atau mundurkan kontrol pembacaan** menaikkan nilai dan **Turunkan atau majukan kontrol pembacaan** menurunkannya.
+- Kontrol pembacaan **Gulir** juga mengikuti arah geseran lurus: geseran ke atas atau ke kanan menggulir maju, sedangkan geseran ke bawah atau ke kiri menggulir mundur. Dengan bahasa yang ditulis dari kanan ke kiri, geseran ke kiri menggulir maju dan geseran ke kanan menggulir mundur, kecuali **Cerminkan gerakan dalam bahasa kanan ke kiri** nonaktif. Dengan gerakan lain, pintasan keyboard, dan perintah penampil braille, **Naikkan atau mundurkan kontrol pembacaan** menggulir maju dan **Turunkan atau majukan kontrol pembacaan** menggulir mundur.
 
 SandFly membacakan nama setiap kontrol pembacaan saat Anda memilihnya. Menggeser ke kanan dan ke kiri tetap berpindah antaritem apa pun kontrol pembacaan yang dipilih, kecuali saat menggunakan **Baris dan kolom** di dalam tabel.
 
@@ -374,7 +375,7 @@ Penjelajah hanya mengambil alih tombol-tombol ini bila ditekan tanpa Ctrl, Alt, 
 - Baris berikutnya dan baris sebelumnya: masuk ke bagian saat ini, atau kembali keluar.
 - Atas dan bawah: bagian pertama atau terakhir pada tingkat yang sama.
 - Aktifkan (titik 8 secara default): sama seperti ketuk dua kali.
-- Tekan lama (Spasi dengan titik 8 secara default): lokasi bagian saat ini.
+- Tekan lama (Spasi dengan titik 3 5 6 secara default): lokasi bagian saat ini.
 - Tombol routing: berpindah ke bagian persamaan di bawahnya.
 - Kembali: mengakhiri penjelajah.
 
@@ -420,6 +421,22 @@ Jendela ini mencantumkan teks di layar. Jika layar memiliki daftar atau halaman 
 **Alamat dan nomor** mencantumkan setiap alamat web, alamat email, nomor telepon, dan kode di layar persis seperti tertulis, sehingga Anda dapat menyalin nomor telepon alih-alih meneleponnya. Opsi ini hanya muncul jika layar memuat alamat atau nomor, dan mencantumkan semua jenis, apa pun setelan **Alamat dan nomor yang disertakan**. Pencariannya dapat membuat jendela terbuka hingga satu detik lebih lama.
 
 Jendela ini menampung paling banyak 1.000 bagian. Jika teks lebih panjang, SandFly membacakan "Daftar dipotong pada" diikuti jumlah bagiannya. Untuk cara lain menyalin teks, lihat [](#typing).
+
+### Membaca widget aplikasi {#reading-app-widgets}
+
+**Widget aplikasi**, di setelan SandFly, menambahkan widget dari aplikasi lain, seperti prakiraan cuaca, keberangkatan berikutnya dari sebuah halte, atau progres unduhan, sehingga SandFly membacakan teksnya tanpa membuka layar utama. Widget ini tidak ditampilkan di layar.
+
+- **Tambahkan widget** mencantumkan aplikasi yang memiliki widget, lalu widget dari aplikasi yang Anda pilih. Pertama kali, Android menanyakan apakah SandFly diizinkan membuat widget dan mengakses datanya. Widget yang memiliki setelan, seperti kota pada widget cuaca, membuka setelannya sebelum ditambahkan.
+- Setiap widget diberi nama menurut aplikasinya dan widget itu, seperti "Cuaca: Prakiraan". Widget memiliki tindakan **Tampilkan teks**, yang menampilkan teksnya dalam dialog, **Setelan widget**, untuk widget yang setelannya dapat diubah setelah ditambahkan, **Ganti nama**, dan **Hapus**. Memilih widget mencantumkan tindakan yang sama.
+- "Widget tidak tersedia" di bawah sebuah widget berarti aplikasinya tidak menampilkan widget itu sekarang. Widget yang aplikasinya dihapus instalannya hilang dari daftar.
+
+Setiap widget memiliki perintah **Baca widget**, seperti **Baca widget: Cuaca: Prakiraan**, di kategori **Widget aplikasi**, tanpa gerakan atau pintasan keyboard sampai Anda menetapkannya. Perintah ini membacakan teks yang ditampilkan widget, sesuai urutan tampilan di widget, seperti "Halte A, 12.05, Jalur 4", serta deskripsi ikon yang tidak memiliki teks. Daftar di dalam widget dibacakan hingga 30 item pertamanya. Widget dengan daftar yang dimuat oleh aplikasinya dapat memerlukan waktu hingga 2,5 detik. Jika widget tidak menampilkan teks, SandFly mengucapkan "Tidak ada teks di widget"; jika widget tidak dapat dibaca, "Widget tidak tersedia".
+
+Untuk menambahkan widget ke **Ucapkan status**, aktifkan **Widget aplikasi** di **Panjang respons** > **Pembacaan status**. Lihat [](#verbosity-status-readout).
+
+Skrip membaca widget dengan `sf.widgets`. Lihat [](#api-scripting).
+
+Widget menampilkan apa yang terakhir dikirim aplikasinya; aplikasi yang hanya sesekali memperbarui widgetnya juga menampilkan informasi yang lebih lama di sana. **Widget aplikasi** tidak ditampilkan di jam tangan dan TV.
 
 ### Setelan navigasi {#reading-navigation-settings}
 

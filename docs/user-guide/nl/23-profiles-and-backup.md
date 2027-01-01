@@ -11,7 +11,7 @@ Een instellingenprofiel bevat alleen de instellingen die erin zijn gewijzigd. El
 Een profiel kan op twee manieren worden gebruikt:
 
 - **Nu gebruiken** gebruikt het profiel overal, tot je het stopt. Op deze manier wordt steeds één profiel gebruikt. Zie [](#profiles-use).
-- **Automatisch gebruiken** en **Apps** gebruiken het profiel in webcontent, tijdens doorlopend lezen, tijdens het bewerken van tekst, in de selectiemodus, in de apps die je kiest, of terwijl een toetsenbord dat je kiest wordt getoond. Zie [](#profiles-automatic).
+- **Automatisch gebruiken** en **Apps** gebruiken het profiel in webcontent, tijdens doorlopend lezen, tijdens het bewerken van tekst, in de selectiemodus, terwijl braillecommando's worden getoond, in de apps die je kiest, of terwijl een toetsenbord dat je kiest wordt getoond. Zie [](#profiles-automatic).
 
 Een profiel kan de belangrijkste SandFly-instellingen bevatten, de instellingen van het brailletoetsenbord en de instellingen van de brailleleesregel, inclusief gebaren, sneltoetsen, gebarenprofielen en het gebarenprofiel dat in gebruik is. Een profiel bevat geen API-sleutels, de licentie voor SandFly Pro, het tijdstip van de laatste updatecontrole, geïnstalleerde scripts en hun instellingen, concepten van geluidsthema's, of de status van deze telefoon, zoals welke tutorials en dialoogvensters al zijn getoond.
 
@@ -69,6 +69,7 @@ Op het scherm van een profiel:
 - **Automatisch gebruiken** > **Doorlopend lezen**: gebruikt het profiel tijdens doorlopend lezen, zoals Lees van boven.
 - **Automatisch gebruiken** > **Tekstverwerking**: gebruikt het profiel terwijl de focus in een bewerkingsveld staat, of op het toetsenbord dat erin typt.
 - **Automatisch gebruiken** > **Tekstselectiemodus**: gebruikt het profiel terwijl de selectiemodus aan staat. Zie [](#typing-select-text).
+- **Automatisch gebruiken** > **Braillecommando's**: gebruikt het profiel terwijl braillecommando's op het scherm worden getoond, inclusief appzoeken en **Tekst zoeken** die daaruit zijn gestart. Het stopt wanneer braillecommando's sluiten, ook wanneer ze sluiten voor het brailletoetsenbord. Vereist Android 11 of hoger. Zie [](#braille-commands).
 - **Apps** > **App toevoegen**: gebruikt het profiel terwijl de app die je kiest wordt getoond. Om een app te verwijderen, selecteer je deze en kies je **Verwijderen**.
 - **Toetsenborden** > **Toetsenbord toevoegen**: gebruikt het profiel terwijl het toetsenbord dat je kiest wordt getoond. De lijst toont de toetsenborden die in Android-instellingen zijn aangezet. Om een toetsenbord te verwijderen, selecteer je dit en kies je **Verwijderen**.
 
@@ -169,9 +170,9 @@ Itembestanden zijn niet beschikbaar op horloges.
 2. Selecteer **Importeren uit bestand**.
 3. Kies het itembestand.
 
-SandFly importeert elk item in het bestand, vanaf welk scherm je het ook importeert, behalve op het scherm **Gebaren**, waar een gebarenprofiel de gebaren van de indeling in gebruik wijzigt; zie [](#gestures-files). SandFly zegt wat het heeft geïmporteerd, zoals "Geïmporteerd: 2 macro's, 1 gebarenprofiel". Een geïmporteerd item vervangt het item van dezelfde soort met dezelfde naam, zonder onderscheid tussen hoofdletters en kleine letters. Andere items blijven bestaan. Items in woordenboeken vervangen items met dezelfde te zoeken tekst in dezelfde app. Aangepaste brailletekens vervangen die met dezelfde tekst in dezelfde brailletabel. Aangepaste spraakopdrachten vervangen die met dezelfde zin. Geïmporteerde keymaps zijn altijd aangepaste keymaps.
+SandFly importeert elk item in het bestand, vanaf welk scherm je het ook importeert, behalve op het scherm **Gebaren**, waar een gebarenprofiel de gebaren van de indeling in gebruik wijzigt; zie [](#gestures-files). SandFly zegt wat het heeft geïmporteerd, zoals "Geïmporteerd: 2 macro's, 1 gebarenprofiel". Een geïmporteerd item vervangt het item van dezelfde soort met dezelfde naam, zonder onderscheid tussen hoofdletters en kleine letters. Andere items blijven bestaan. Items in woordenboeken vervangen items met dezelfde te zoeken tekst in dezelfde app en tekst-naar-spraak-engine. Als zo'n item een andere vervanging heeft, vraagt SandFly het eerst: **Vervangen** importeert de items van het bestand in hun plaats, en **Bestaande behouden** houdt de items op deze telefoon en importeert alleen de andere items. Aangepaste brailletekens vervangen die met dezelfde tekst in dezelfde brailletabel. Aangepaste spraakopdrachten vervangen die met dezelfde zin. Geïmporteerde keymaps zijn altijd aangepaste keymaps.
 
-Na een import toont SandFly wat het heeft weggelaten, zoals onbekende opdrachten, gebaren, toetsen en instellingen, en reguliere expressies die het weigert. Als het bestand een instellingenbestand is, zegt SandFly "Dit is een instellingenbestand. Importeer het via Back-up en herstel > Instellingen importeren".
+Na een import toont SandFly wat het heeft weggelaten, zoals onbekende opdrachten, gebaren, toetsen en instellingen, en reguliere expressies die het weigert. Als het bestand een instellingenbestand is, zegt SandFly "Dit is een instellingenbestand. Importeer het via Back-up en herstel > Instellingen importeren". Itembestanden zijn UTF-8-tekst; SandFly importeert geen bestand in een andere codering, en zegt "Dit bestand is geen UTF-8-tekst en is niet geïmporteerd". Berichten over een bestand dat niet is geïmporteerd, of over weggelaten items, worden in een dialoogvenster getoond.
 
 #### Deel items in de SandFly-directory {#profiles-item-directory}
 

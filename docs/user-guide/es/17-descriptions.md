@@ -130,6 +130,7 @@ Estos comandos están en la categoría **Descripciones de imagen y pantalla** de
 - **Leer texto en la imagen** y **Leer texto en la pantalla**: leen el texto del elemento enfocado o de toda la pantalla. Consulta [](#descriptions-read-text).
 - **Leer subtítulos** y **Leer subtítulos del elemento enfocado**: activan o desactivan la lectura de subtítulos. Consulta [](#descriptions-subtitles).
 - **Compartir imagen del elemento enfocado** y **Compartir captura de pantalla**: toman una captura del elemento enfocado o de toda la pantalla y abren con ella la hoja para compartir de Android, para enviarla a otra app. Requieren Android 11 o versiones posteriores. Las ventanas seguras se ven negras en la captura.
+- **Guardar captura de pantalla del elemento enfocado**: guarda una captura de pantalla del elemento enfocado como imagen PNG en Pictures/Screenshots, donde la galería la muestra con las demás capturas de pantalla. SandFly dice "Captura de pantalla guardada" o "Error en la captura de pantalla". Requiere Android 11 o versiones posteriores. En Android 14 y versiones posteriores, SandFly dice "Esta app bloquea las capturas de pantalla" en lugar de guardar la imagen de una ventana segura; antes de Android 14, las ventanas seguras se ven negras en la imagen.
 - **Informar una respuesta de IA**: abre un informe de problemas con el último texto que dio un modelo de IA, como una descripción o una respuesta. Consulta [](#help).
 
 Con SandFly Pro, la categoría también tiene los comandos de SandFly Pro: los comandos de reconocimiento de pantalla, **Explorar pantalla**, **Explorar imagen**, **Escribir tarea del agente de IA**, **Crear un script con SandFly Pro** y los comandos del control remoto. **Iniciar o detener tarea del agente de IA** está en la categoría **SandFly**. Consulta [](#pro).
@@ -190,14 +191,14 @@ La pantalla tiene estos elementos:
 
 1. Ve a **Servicios de IA** y abre la configuración de un servicio, como **Configuración de Claude**.
 2. En **Otro servicio**, elige **Dirección** e ingresa la dirección de un servicio con una API de chat compatible con OpenAI y entrada de imágenes. La dirección tiene que empezar con `https://`.
-3. Elige el elemento de la clave de API, como **Clave API de Claude**. Elige **Obtener una clave** para abrir el sitio web del servicio y crear una clave, cuando el servicio lo ofrece. Pega la clave y elige **Guardar**.
+3. Elige el elemento de la clave de API, como **Clave API de Claude**. Elige **Obtener una clave** para abrir el sitio web del servicio y crear una clave, cuando el servicio lo ofrece. Cada elemento de clave de API acepta varias claves, una por cuadro. **Pegar claves** agrega las claves del portapapeles, una por línea, cada una en su propio cuadro. Cuando una clave llega a su límite de uso, SandFly usa la clave siguiente; una clave que llegó a su límite diario se vuelve a usar después de la medianoche, hora del Pacífico. Los límites se aplican a cada proyecto de un servicio, así que las claves del mismo proyecto comparten un límite. Los términos de algunos servicios no permiten usar más claves o cuentas para superar sus límites. Elige **Guardar**.
 4. Elige el elemento del modelo, como **Modelo de Claude**. SandFly obtiene la lista de modelos de tu clave. Elige un modelo, o elige **Ingresa un nombre de modelo** y escríbelo. Cuando no se puede obtener la lista, SandFly muestra por qué y abre un campo para el nombre del modelo.
 
 El campo **Buscar modelos**, encima de la lista, aquí y en **Configuración de Gemini**, muestra solo los modelos cuyo nombre o ID contiene todas las palabras que escribes, y SandFly dice cuántos encontró. **Automático**, **Ninguno** e **Ingresa un nombre de modelo** solo aparecen mientras el campo está vacío.
 
 La lista solo muestra los modelos que responden solicitudes de chat y, cuando el servicio indica qué modelos aceptan imágenes, los que aceptan imágenes. No se enumeran los modelos de voz, transcripción, generación de imágenes, embeddings ni moderación. El modelo en uso siempre aparece. Para usar un modelo que no aparece, elige **Ingresa un nombre de modelo**.
 
-Un servicio está configurado cuando tiene una dirección, una clave de API y un modelo. Si no hay otro servicio en uso, SandFly usa un servicio en cuanto está configurado. Para quitar una clave, vacía el campo y elige **Guardar**. Cuando el servicio en uso pierde su clave o su modelo, SandFly usa el siguiente servicio configurado, o **Ninguno**.
+Un servicio está configurado cuando tiene una dirección, una clave de API y un modelo. Si no hay otro servicio en uso, SandFly usa un servicio en cuanto está configurado. Para quitar una clave, vacía su cuadro y elige **Guardar**. Cuando el servicio en uso pierde su clave o su modelo, SandFly usa el siguiente servicio configurado, o **Ninguno**.
 
 Las claves de API se quedan en el teléfono: la configuración exportada no las incluye. Consulta [](#profiles).
 

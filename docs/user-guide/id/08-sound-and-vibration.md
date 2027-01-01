@@ -11,6 +11,7 @@ Grup **Suara** di **Suara dan getaran** memiliki setelan berikut:
 - **Respons suara**: memutar suara SandFly. Aktif secara default. Jika nonaktif, getaran tetap berfungsi.
 - **Volume respons suara**: volume suara SandFly, dari 5 hingga 100 persen dengan kelipatan 5. Nilai default adalah 50 persen. Aktifkan penggeser untuk memasukkan persentase yang tepat.
 - **Tema suara**: membuka tema suara terinstal, suara kontrol, dan audio 3D. Lihat [](#sound-themes).
+- **Suara dialog dan pop-up menggantikan Perubahan jendela**: saat tema suara memutar **Dialog terbuka**, **Pop-up terbuka**, atau **Pop-up tertutup** untuk jendela baru, suara **Perubahan jendela** tidak diputar untuk jendela itu. Getaran **Perubahan jendela** tetap diputar. Nonaktif secara default. Lihat [](#sound-themes-event-sounds).
 
 Perintah **Aktifkan atau nonaktifkan respons suara (earcon)**, di grup perintah **Ucapan**, mengaktifkan atau menonaktifkan **Respons suara**. Perintah ini memiliki pintasan keyboard default. Lihat [](#appendix-keyboard-shortcuts).
 
@@ -48,7 +49,9 @@ Berikut daftar suara dengan nama seperti di **Suara dan getaran satu per satu** 
 | **Menyentuh area kosong** | Jari Anda menyentuh bagian layar tanpa item. |
 | **Klik** | Suatu item diaktifkan. Tombol keyboard di layar tidak memutar suara atau getaran klik. |
 | **Sentuh lama** | Suatu item disentuh lama. |
+| **Tarik dimulai**, **Item yang ditarik dilepas**, dan **Tarik dibatalkan** | Aplikasi memulai, melepas, atau membatalkan tarikan, saat **Panjang respons** > **Umumkan tarik lalu lepas** disetel ke **Putar suara** atau **Putar suara dan ucapkan**. Hanya aplikasi yang memakai tarik lalu lepas Android yang melaporkannya, di Android 12L dan yang lebih baru. Tidak ada getaran bawaan. |
 | **Gulir** | Daftar digulir. |
+| **Kemajuan berubah** | Bilah progres yang diikuti SandFly, seperti bilah progres yang difokuskan, bergerak maju. Nadanya makin tinggi seiring progres. Diputar paling sering setiap 250 milidetik. Tidak ada getaran bawaan. |
 | **Masuk ke daftar** dan **Keluar dari daftar** | Fokus masuk ke atau keluar dari daftar. |
 | **Tindakan selesai atau sudah di akhir** | Tindakan selesai, atau fokus mencapai akhir daftar. |
 | **Perubahan jendela** | Jendela atau layar baru terbuka. |
@@ -61,16 +64,22 @@ Berikut daftar suara dengan nama seperti di **Suara dan getaran satu per satu** 
 | **Salah eja** | Kata yang salah eja. |
 | **Tautan** | Tautan di dalam teks. |
 | **Teks berformat** | Teks berformat, seperti tebal. |
+| **Kolom sandi** | Fokus berpindah ke kolom sandi. Diputar bersama suara fokus. Tidak ada getaran bawaan. |
+| **Kolom wajib** | Fokus berpindah ke kolom yang ditandai wajib oleh aplikasi, di Android 16 dan yang lebih baru. Diputar bersama suara fokus. Tidak ada getaran bawaan. |
 | **Emoji** | Setelah emoji, saat **Panjang respons** > **Setelah nama emoji** disetel ke **Putar suara**. Tidak ada getaran bawaan; tema suara dapat memberinya getaran. Lihat [](#verbosity-emoji). |
-| **Layar mati** dan **Layar menyala** | Layar mati atau menyala, dalam semua mode pendering. **Layar mati** diputar saat **Panjang respons** > **Layar aktif dan mati** > **Layar mati** disetel ke **Putar suara**. **Layar menyala** diputar saat layar menyala, sebelum kunci ponsel dibuka. Tidak tersedia di jam tangan. Lihat [](#verbosity-screen-on-off). |
-| **Buka kunci** | Kunci ponsel dibuka, saat **Panjang respons** > **Layar aktif dan mati** > **Kunci perangkat dibuka** disetel ke **Putar suara**. Tidak ada suara atau getaran bawaan; tema suara dapat memberinya keduanya. Tidak tersedia di jam tangan. |
+| **Layar mati** dan **Layar menyala** | Layar mati atau menyala, dalam semua mode pendering. **Layar mati** diputar saat **Panjang respons** > **Layar aktif dan mati** > **Layar mati** disetel ke **Putar suara** atau **Putar suara dan ucapkan**. **Layar menyala** diputar saat layar menyala, sebelum kunci ponsel dibuka. Tidak tersedia di jam tangan. Lihat [](#verbosity-screen-on-off). |
+| **Buka kunci** | Kunci ponsel dibuka, saat **Panjang respons** > **Layar aktif dan mati** > **Kunci perangkat dibuka** disetel ke **Putar suara** atau **Putar suara dan ucapkan**. Tidak ada suara atau getaran bawaan; tema suara dapat memberinya keduanya. Tidak tersedia di jam tangan. |
 | **Layar disembunyikan** dan **Layar ditampilkan** | Layar disembunyikan, atau ditampilkan kembali. Lihat [](#display). |
 | **Memuat** | Deskripsi atau hasil lain sedang dimuat. |
 | **Model AI di perangkat sedang dimuat** | Model AI di perangkat sedang dimuat. |
-| **Mode penjelajahan aktif** dan **Mode penjelajahan nonaktif** | Mode penjelajahan aktif atau nonaktif, saat **Panjang respons** > **Umumkan mode penjelajahan aktif atau nonaktif** disetel ke **Putar suara**. Lihat [](#web). |
-| **Keyboard dibuka** dan **Keyboard ditutup** | Keyboard di layar terbuka atau tertutup, saat **Panjang respons** > **Umumkan saat keyboard muncul atau disembunyikan** disetel ke **Putar suara**. |
+| **Mode penjelajahan aktif** dan **Mode penjelajahan nonaktif** | Mode penjelajahan aktif atau nonaktif, saat **Panjang respons** > **Umumkan mode penjelajahan aktif atau nonaktif** disetel ke **Putar suara** atau **Putar suara dan ucapkan**. Lihat [](#web). |
+| **Keyboard dibuka** dan **Keyboard ditutup** | Keyboard di layar terbuka atau tertutup, saat **Panjang respons** > **Umumkan saat keyboard muncul atau disembunyikan** disetel ke **Putar suara** atau **Putar suara dan ucapkan**. |
 | **Notifikasi SandFly** | SandFly mengirim notifikasi pada saluran notifikasi tanpa suara. |
-| **Baterai penuh** | Baterai terisi penuh, saat **Panjang respons** > **Umumkan saat baterai penuh** disetel ke **Putar suara**. Lihat [](#verbosity-announcements). |
+| **Notifikasi ditutup** dan **Semua notifikasi dihapus** | Anda menutup notifikasi, atau semua notifikasi dengan **Hapus semua** di panel notifikasi. Memerlukan akses notifikasi untuk SandFly. Notifikasi yang dihapus oleh aplikasinya atau oleh ketukan tidak memutar apa pun. Tidak ada getaran bawaan. |
+| **Baterai penuh** | Baterai terisi penuh, saat **Panjang respons** > **Umumkan saat baterai penuh** disetel ke **Putar suara** atau **Putar suara dan ucapkan**. Lihat [](#verbosity-announcements). |
+| **Pengisian daya dimulai** dan **Pengisian daya dihentikan** | Pengisi daya dihubungkan atau diputus, saat **Panjang respons** > **Umumkan pengisian daya dimulai atau dihentikan** disetel ke **Putar suara** atau **Putar suara dan ucapkan**. Tidak ada getaran bawaan. Lihat [](#verbosity-announcements). |
+| **Baterai lemah** | Tingkat baterai turun ke batas peringatan baterai lemah ponsel. Tidak ada getaran bawaan. |
+| **Tugas Cepat berakhir** | Tugas Cepat berakhir karena tidak ada gerakan Tugas Cepat yang dilakukan tepat waktu. Diputar bersama getaran klik. Lihat [](#gestures-quick-tasks). |
 | **Menu lingkaran** | Item-item menu lingkaran, berupa delapan nada. |
 | **Penampil braille terhubung**, **Penampil braille terputus**, **Perintah braille gagal**, **Gulir otomatis braille aktif**, **Gulir otomatis braille nonaktif**, dan **Keyboard braille dikalibrasi** | Penampil braille dan keyboard braille. Lihat [](#braille). |
 | **Suara kontrol: tombol** hingga **Suara kontrol: item hierarki** | Suara kontrol, satu untuk setiap jenis kontrol. Lihat [](#sound-control-sounds). |
@@ -100,6 +109,8 @@ Suara ini tidak memiliki getaran bawaan. Tema suara dapat memberinya getaran.
 #### Ketukan saat menggulir {#sound-scroll-ticks}
 
 Saat Anda menggulir daftar dengan dua jari, SandFly memutar ketukan ringan untuk setiap item yang terlewati, sehingga seretan lambat berdetak pelan dan seretan cepat berdetak cepat. Di daftar yang tidak melaporkan itemnya, ketukan diputar setiap 48 dp pergeseran. Ketukan pertama diputar segera setelah seretan mencapai aplikasi. Suara gulir diputar bersamaan dengan ketukan, paling sering setiap 250 milidetik, dan nadanya makin tinggi dari atas daftar ke bawah. Guliran yang dilakukan SandFly hanya memutar suara gulir.
+
+Selama media diputar, guliran yang tidak dilakukan jari tidak memutar suara gulir. Selama aplikasi memutar audio lain, seperti pesan suara, atau merekam dari mikrofon di luar panggilan, guliran yang dilakukan aplikasi itu sendiri tidak memutar suara gulir; guliran dari perintah SandFly tetap memutarnya. Selama tombol yang memulai perekaman ditahan dengan ketuk dua kali lalu tahan, guliran tidak memutar suara.
 
 ### Menonaktifkan suara dan getaran satu per satu {#sound-individual}
 
@@ -188,7 +199,7 @@ Di bawah suara bawaan, **Suara** mencantumkan peristiwa tanpa suara bawaan. Peri
 - **Pengeditan teks**: **Teks dihapus**, saat lebih dari satu karakter dihapus sekaligus, serta **Teks dipotong**, **Teks disalin**, dan **Teks ditempel**, untuk perintah **Potong**, **Salin**, dan **Tempel** SandFly.
 - **Berpindah dalam teks**: **Pindah per karakter**, **Pindah per kata**, **Pindah per baris**, dan **Pindah per paragraf**. Di kolom teks yang sedang diedit, suara ini diputar sebagai pengganti **Kursor dipindahkan**.
 - **Item yang difokuskan**: **Judul**, **Teks tebal** dan **Teks miring** (teks yang memiliki bagian tebal atau miring), **Item nonaktif**, **Dicentang** dan **Tidak dicentang** (kotak centang dan tombol pilihan), **Tombol beralih aktif** dan **Tombol beralih nonaktif** (tombol beralih dan tombol pengalih), serta **Item pertama dalam daftar** dan **Item terakhir dalam daftar**. Suara ini diputar bersamaan dengan suara fokus. **Dicentang**, **Tidak dicentang**, **Tombol beralih aktif**, dan **Tombol beralih nonaktif** juga diputar saat klik mengubah statusnya, dan saat ubin setelan cepat melaporkan status barunya setelah diklik. Item terakhir dalam daftar hanya dihitung jika aplikasi memberikan jumlah itemnya.
-- **Perubahan layar**: **Dialog terbuka**, **Pop-up terbuka** dan **Pop-up tertutup**, untuk menu pop-up, daftar tarik-turun, dan opsi aplikasi di layar utama, **Diluaskan** dan **Diciutkan**, saat klik meluaskan atau menciutkan item, serta **Progres selesai**, saat bilah progres yang diikuti SandFly mencapai 100%. **Pop-up tertutup** hanya diputar untuk pop-up yang memiliki jendela terpisah. Pop-up keyboard di layar tidak memutar keduanya.
+- **Perubahan layar**: **Dialog terbuka**, **Pop-up terbuka** dan **Pop-up tertutup**, untuk menu pop-up, daftar tarik-turun, dan opsi aplikasi di layar utama, **Diluaskan** dan **Diciutkan**, saat klik meluaskan atau menciutkan item, serta **Progres selesai**, saat bilah progres yang diikuti SandFly mencapai 100%. **Pop-up tertutup** hanya diputar untuk pop-up yang memiliki jendela terpisah. Pop-up keyboard di layar tidak memutar keduanya. Saat **Suara dan getaran** > **Suara dialog dan pop-up menggantikan Perubahan jendela** aktif, perubahan jendela yang memutar **Dialog terbuka**, **Pop-up terbuka**, atau **Pop-up tertutup** tidak memutar suara **Perubahan jendela**.
 - **SandFly**: **SandFly aktif** dan **SandFly nonaktif**, **Ucapan aktif** dan **Ucapan nonaktif** (perintah **Aktifkan atau nonaktifkan ucapan**), **Sentuhan langsung aktif** dan **Sentuhan langsung nonaktif**, **Terjemahan otomatis aktif** dan **Terjemahan otomatis nonaktif** (kontrol pembacaan **Terjemahan otomatis**), serta **Ucapan diterjemahkan**, saat terjemahan otomatis menerjemahkan ucapan atau notifikasi.
 
 #### Memilih suara dari folder {#sound-themes-folder}
@@ -227,7 +238,7 @@ Untuk format file lengkap beserta seluruh nama suara dan getaran, lihat [Tema su
 
 ### Suara dan getaran kontrol {#sound-control-sounds}
 
-Saat suara kontrol aktif, kontrol yang difokuskan memutar suara dan getaran sesuai jenisnya, menggantikan suara dan getaran fokus. SandFly juga tidak mengucapkan jenis kontrol, seperti "tombol". Ada suara untuk tombol, kotak centang (termasuk tombol beralih dan tombol pengalih), tombol pilihan, kolom teks, daftar tarik-turun, penggeser, gambar, jam, tab, item menu, dan item daftar. Di halaman web, ada juga suara untuk tautan dan item hierarki.
+Saat suara kontrol aktif, kontrol yang difokuskan memutar suara dan getaran sesuai jenisnya, menggantikan suara dan getaran fokus. SandFly juga tidak mengucapkan jenis kontrol, seperti "tombol". Ada suara untuk tombol, kotak centang (termasuk tombol beralih dan tombol pengalih), tombol pilihan, kolom teks, daftar tarik-turun, penggeser, bilah progres, gambar, jam, tab, item menu, dan item daftar. Di halaman web, ada juga suara untuk tautan dan item hierarki.
 
 Untuk mengaktifkan suara kontrol:
 
@@ -267,6 +278,7 @@ Suara kontrol diputar dari posisi kontrol di layar: dari sebelah kiri untuk kont
 - **Reset audio aksesibilitas setelah panggilan**: lihat [](#sound-calls).
 - **Saluran audio SandFly**: volume yang digunakan oleh ucapan dan suara. Lihat [](#sound-speech-volume).
 - **Pengecilan volume audio**: lihat [](#sound-ducking).
+- **Tingkat pengecilan volume audio**: lihat [](#sound-ducking).
 - **Jaga perangkat Bluetooth tetap aktif** dan **Tingkat derau untuk menjaga tetap aktif**: lihat [](#sound-bluetooth-keep-awake).
 - **Audio latensi rendah**: lihat [](#sound-low-latency).
 
@@ -318,6 +330,13 @@ Perintah **Ucapan di speaker telinga**, di kategori perintah **Ucapan**, menguba
 ### Mengecilkan audio lain saat SandFly berbicara {#sound-ducking}
 
 **Output audio** > **Pengecilan volume audio** mengecilkan volume audio lain, seperti musik, saat SandFly berbicara. Setelan ini aktif secara default. Kontrol pembacaan **Pengecilan volume audio** dan perintah **Pengecilan volume audio**, di grup perintah **Ucapan**, mengaktifkan dan menonaktifkannya.
+
+**Output audio** > **Tingkat pengecilan volume audio** mengatur seberapa jauh audio lain dikecilkan:
+
+- **Default sistem** (default): Android mengecilkan audio lain sebesar nilai tetapnya sendiri. Beberapa aplikasi menjeda audio sebagai gantinya.
+- **Volume media 90%** hingga **Volume media 5%**: selama media diputar dan SandFly berbicara, SandFly mengecilkan volume media ke persentase itu dari volumenya, lalu mengembalikannya 0,5 detik setelah ucapan berakhir. Volume media tetap minimal satu langkah. Jika Anda atau aplikasi mengubah volume media selama volume dikecilkan, volume baru itu dipertahankan. Jika SandFly berhenti selama volume dikecilkan, SandFly mengembalikan volume saat dimulai lagi, kecuali volumenya sudah berubah. Selama **Saluran audio SandFly** disetel ke **Volume media**, pengecilan volume Android yang dipakai, karena mengecilkan volume media juga akan mengecilkan ucapan. Lihat [](#sound-speech-volume).
+
+Agar audio lain tetap pada volumenya, nonaktifkan **Pengecilan volume audio**.
 
 Audio lain tetap pada volumenya saat ucapan SandFly diputar di output lain, misalnya ucapan di speaker ponsel saat musik diputar di speaker Bluetooth. Lihat [](#sound-output-device) dan [](#sound-speaker-devices).
 

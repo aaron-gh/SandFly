@@ -21,7 +21,13 @@ Een computer die in NVDA een eigen server draait, werkt op dezelfde manier: stel
 
 Als de relayserver een bericht stuurt, spreekt SandFly het uit na "Serverbericht", één keer voor elk nieuw bericht van die server, of elke keer als de server aangeeft dat het bericht elke keer moet worden getoond.
 
-De opdrachten **NVDA Remote verbinden of verbinding verbreken** en **Invoer van NVDA Remote wisselen tussen telefoon en computer** staan in de categorie **SandFly** in **Commando's**. Ze hebben standaard geen gebaren of toetsen. Zie [](#commands).
+De opdrachten **NVDA Remote verbinden of verbinding verbreken**, **Verbinden met NVDA Remote-link**, **Invoer van NVDA Remote wisselen tussen telefoon en computer** en **Gebarentoetsen van NVDA Remote aan- of uitzetten** staan in de categorie **SandFly** in **Commando's**. Ze hebben standaard geen gebaren of toetsen. Zie [](#commands).
+
+### Verbinden met een link {#nvda-remote-link}
+
+NVDA kan een link naar zijn verbinding kopiëren, zoals `nvdaremote://nvdaremote.com:6837?key=abc&mode=follower`, om naar de persoon te sturen die verbinding maakt. **Verbinden met NVDA Remote-link** zoekt zo'n link in de tekst van het gefocuste item, zoals een bericht, of anders op het klembord, en maakt verbinding met de relayserver, poort, kanaalsleutel en modus ervan. De link wordt niet opgeslagen: de instellingen van **NVDA Remote** blijven zoals ze zijn. Een actieve sessie wordt eerst beëindigd. Zonder geldige link zegt SandFly "Geen NVDA Remote-link in het gefocuste item of op het klembord".
+
+Wanneer de modus van de link de computer deze telefoon laat bedienen, vraagt SandFly eerst de relayserver, gevolgd door "toestaan deze telefoon te bedienen?". **Ja** maakt verbinding; **Nee** maakt geen verbinding. Een link waarmee deze telefoon de computer bedient, maakt verbinding zonder te vragen.
 
 ### Instellingen voor NVDA Remote {#nvda-remote-settings}
 
@@ -30,9 +36,18 @@ De opdrachten **NVDA Remote verbinden of verbinding verbreken** en **Invoer van 
 - **Poort**: de poort van de relayserver. De standaardwaarde is 6837.
 - **Kanaalsleutel**: de sleutel van het kanaal, dezelfde als in NVDA. De sleutel blijft alleen op deze telefoon: geëxporteerde instellingen, instellingen synchroniseren en instellingenprofielen laten hem weg.
 - **Modus**: **Computer bedient deze telefoon** of **Deze telefoon bedient de computer**. De standaardwaarde is **Computer bedient deze telefoon**.
+- **Verbindingsprofielen**: opgeslagen verbindingen, elk met een eigen relayserver, poort, kanaalsleutel en modus. Zie [](#nvda-remote-profiles).
+- **Gebarentoetsen gebruiken**: zet gebarentoetsen aan of uit terwijl deze telefoon een computer bedient. Zie [](#nvda-remote-gesture-keys).
+- **Gebarentoetsen**: de toets die elk gebaar naar de computer stuurt terwijl gebarentoetsen aan staan.
 - **Verbinden als SandFly start**: maakt verbinding als SandFly start, als er een kanaalsleutel is ingesteld. Standaard uit.
 
-Wijzigingen gelden de volgende keer dat NVDA Remote verbinding maakt.
+Wijzigingen in de verbindingsinstellingen gelden de volgende keer dat NVDA Remote verbinding maakt.
+
+### Verbindingsprofielen {#nvda-remote-profiles}
+
+Verbindingsprofielen bewaren de instellingen van meerdere computers of servers. In **NVDA Remote** > **Verbindingsprofielen** voegt **Verbindingsprofiel toevoegen** een profiel toe met de relayserver, poort, kanaalsleutel en modus van het scherm **NVDA Remote**. Kies een profiel om de **Relayserver**, **Poort**, **Kanaalsleutel** en **Modus** ervan te wijzigen, voor **Naam wijzigen** of **Verwijderen**, of voor **Verbinden** met het profiel.
+
+Met verbindingsprofielen vraagt **Verbinden** op het scherm **NVDA Remote** welke verbinding moet worden gemaakt: **Standaard**, de instellingen van het scherm **NVDA Remote**, of een profiel. **Verbinden** toont de verbinding die het laatst is gekozen. **NVDA Remote verbinden of verbinding verbreken** en **Verbinden als SandFly start** gebruiken die ook. De kanaalsleutels van profielen blijven alleen op deze telefoon, net als de kanaalsleutel van het scherm **NVDA Remote**: geëxporteerde instellingen, instellingen synchroniseren en instellingenprofielen bevatten de profielen zonder hun sleutels.
 
 ### Beveiliging {#nvda-remote-security}
 
@@ -97,12 +112,33 @@ Wat NVDA uitspreekt, spreekt SandFly uit. Waar NVDA van taal wisselt, spreekt Sa
 
 **Invoer van NVDA Remote wisselen tussen telefoon en computer** houdt toetsen en gebaren op de telefoon, of stuurt ze weer naar de computer, en SandFly zegt "Invoer naar de telefoon" of "Invoer naar de computer". Toetsen die op de computer zijn ingedrukt, worden losgelaten als de invoer naar de telefoon wisselt. De sneltoets van een opdracht van NVDA Remote blijft op de telefoon, en ook de SandFly-toets als een van die sneltoetsen die gebruikt. In de andere modus zegt de opdracht "Alleen beschikbaar terwijl deze telefoon een computer bedient".
 
+#### Gebarentoetsen {#nvda-remote-gesture-keys}
+
+Met gebarentoetsen aan sturen gebaren toetsen naar de computer, zodat NVDA zonder toetsenbord kan worden gebruikt. Elk gebaar met een toets in **NVDA Remote** > **Gebarentoetsen** stuurt die toets in plaats van zijn opdracht uit te voeren. Gebaren zonder toets voeren hun opdrachten uit zoals voorheen. Standaard:
+
+| Gebaar | Toetsen |
+| --- | --- |
+| Naar rechts swipen | Pijl-rechts |
+| Naar links swipen | Pijl-links |
+| Omhoog swipen | Pijl-omhoog |
+| Omlaag swipen | Pijl-omlaag |
+| Dubbeltikken | Enter |
+| Met twee vingers naar rechts swipen | Tab |
+| Met twee vingers naar links swipen | Shift+Tab |
+| Met twee vingers tikken | Escape |
+
+Om gebarentoetsen aan of uit te zetten, voer je **Gebarentoetsen van NVDA Remote aan- of uitzetten** uit, of kies je **Gebarentoetsen gebruiken** in **NVDA Remote**. SandFly zegt "Gebarentoetsen aan" of "Gebarentoetsen uit". Gebarentoetsen aanzetten stuurt ook de invoer naar de computer. Terwijl invoer naar de telefoon gaat, voeren gebaren hun opdrachten uit op de telefoon. Gebarentoetsen gaan uit wanneer de computer het kanaal verlaat, wanneer de verbinding wegvalt en wanneer NVDA Remote de verbinding verbreekt.
+
+Een gebaar dat een opdracht van NVDA Remote uitvoert, voert die altijd uit op de telefoon, ook met een toets in **Gebarentoetsen**. Om gebarentoetsen met een gebaar uit te zetten, wijs je een gebaar toe aan **Gebarentoetsen van NVDA Remote aan- of uitzetten** voordat je ze aanzet. Zonder gebaar voor een opdracht van NVDA Remote blijven gebarentoetsen uit, en zegt SandFly "Wijs eerst een gebaar toe aan Gebarentoetsen van NVDA Remote aan- of uitzetten".
+
+**Gebarentoetsen** toont de gebaren in de categorieën van het scherm **Gebaren**, behalve tikken op de achterkant, schudden en vingerafdrukgebaren. Kies een gebaar, dan een toets, en dan de modificatietoetsen die ermee worden ingedrukt: **NVDA**, **Ctrl**, **Alt**, **Shift** en **Windows**. Zo is **NVDA** met **Pijl-omlaag** alles lezen van NVDA in de desktopindeling. **NVDA** wordt verstuurd als Insert. Toetsen van het numerieke toetsenblok worden verstuurd zoals met Num Lock uit, zoals de desktopindeling van NVDA ze gebruikt. **Niet toegewezen** haalt de toets van het gebaar af. **Gebaar uitvoeren** opent het gebaar dat je uitvoert, en **Gebarentoetsen resetten** geeft de gebaren hun standaardtoetsen terug. Terwijl gebarentoetsen aan staan, worden swipes met twee vingers die een toets hebben van de app overgenomen, ook waar **Swipes met twee vingers in SandFly verwerken** uit staat.
+
 ### Beperkingen {#nvda-remote-limitations}
 
 - NVDA Remote en bediening op afstand van SandFly Pro werken niet tegelijk. Tijdens bediening op afstand maakt NVDA Remote geen verbinding en zegt SandFly "Niet beschikbaar terwijl bediening op afstand actief is". Als bediening op afstand start, wordt de verbinding van NVDA Remote verbroken.
 - Braille wordt niet verstuurd: de tekst van de brailleleesregel van NVDA komt niet op de telefoon aan, en die van SandFly niet bij NVDA.
 - De geluiden en trillingen van SandFly worden niet naar NVDA gestuurd. De geluidsbestanden van NVDA, zoals het geluid van de browsemodus, worden niet op de telefoon afgespeeld.
-- Aanrakingen op het scherm van de telefoon worden niet naar de computer gestuurd.
+- Aanrakingen op het scherm van de telefoon worden niet als aanrakingen naar de computer gestuurd. Gebaren sturen alleen toetsen via de opdrachten hierboven en gebarentoetsen.
 - Spraak pauzeren op de computer stopt de spraak op de telefoon.
 - Ctrl+Alt+Delete vanuit NVDA doet niets op de telefoon.
 - De telefoon draait zelf geen relayserver.

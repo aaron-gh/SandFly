@@ -11,7 +11,7 @@ Profil przechowuje tylko te ustawienia, które w nim zmienisz. Wszystkie pozosta
 Profilu możesz używać na dwa sposoby.
 
 - **Włącz profil ręcznie** włącza profil we wszystkich aplikacjach aż do jego wyłączenia. W ten sposób można używać tylko jednego profilu naraz. Zobacz [](#profiles-use).
-- Opcje **Używaj automatycznie** i **Aplikacje** pozwalają włączyć profil podczas przeglądania treści internetowych, czytania ciągłego, edycji tekstu lub w trybie zaznaczania, a także po otwarciu wybranej aplikacji lub klawiatury. Zobacz [](#profiles-automatic).
+- Opcje **Używaj automatycznie** i **Aplikacje** pozwalają włączyć profil podczas przeglądania treści internetowych, czytania ciągłego, edycji tekstu, w trybie zaznaczania lub gdy widoczne są polecenia brajlowskie, a także po otwarciu wybranej aplikacji lub klawiatury. Zobacz [](#profiles-automatic).
 
 Profil może zawierać ustawienia główne SandFly oraz ustawienia klawiatury brajlowskiej i monitora brajlowskiego. Możesz w nim zapisać także gesty, skróty klawiszowe, profile gestów i wybór aktywnego profilu gestów. Poza profilem pozostają klucze API, licencja SandFly Pro, czas ostatniego sprawdzenia dostępności aktualizacji, zainstalowane skrypty i ich ustawienia oraz szkice tematów dźwiękowych. Profil nie przechowuje też informacji związanych z konkretnym telefonem, na przykład o wyświetlonych samouczkach i oknach dialogowych.
 
@@ -69,6 +69,7 @@ Na ekranie wybranego profilu możesz ustawić, kiedy ma się włączać.
 - **Używaj automatycznie** > **Podczas czytania ciągłego** stosuje profil podczas czytania ciągłego, na przykład po uruchomieniu polecenia czytania od góry.
 - **Używaj automatycznie** > **Podczas edycji tekstu** stosuje profil, gdy fokus jest w polu edycji albo na klawiaturze służącej do wpisywania tekstu w tym polu.
 - **Używaj automatycznie** > **Tryb zaznaczania tekstu** stosuje profil, gdy tryb zaznaczania jest włączony. Zobacz [](#typing-select-text).
+- **Używaj automatycznie** > **Polecenia brajlowskie** stosuje profil, gdy na ekranie widoczne są polecenia brajlowskie, łącznie z wyszukiwaniem aplikacji i **Znajdź tekst** uruchomionymi z nich. Przestaje działać po zamknięciu poleceń brajlowskich, także gdy zamykają się na rzecz klawiatury brajlowskiej. Wymaga Androida 11 lub nowszego. Zobacz [](#braille-commands).
 - **Aplikacje** > **Dodaj aplikację** stosuje profil, gdy wyświetlana jest wybrana aplikacja. Aby usunąć aplikację z listy, wybierz ją, a następnie wybierz **Usuń**.
 - **Klawiatury** > **Dodaj klawiaturę** stosuje profil, gdy wyświetlana jest wybrana klawiatura. Lista zawiera klawiatury włączone w ustawieniach Androida. Aby usunąć klawiaturę z listy, wybierz ją, a następnie wybierz **Usuń**.
 
@@ -169,9 +170,9 @@ Na ekranie listy **Eksportuj do pliku** zapisuje wszystkie pozycje. Na ekranie p
 2. Wybierz **Importuj z pliku**.
 3. Wybierz plik z elementami.
 
-SandFly wczytuje wszystkie elementy zawarte w pliku bez względu na to, z którego ekranu uruchomisz import, z wyjątkiem ekranu **Gesty**, gdzie profil gestów zmienia gesty używanego układu. Zobacz [](#gestures-files). Następnie podaje wynik, np. „Zaimportowano: 2 makra, 1 profil gestów”. Element zastępuje istniejącą pozycję tego samego rodzaju i o tej samej nazwie, bez względu na wielkość liter. Pozostałe pozycje zostają. Wpisy słownika zastępują wpisy wyszukujące ten sam tekst w tej samej aplikacji. Własne znaki brajlowskie zastępują pozycje o tym samym tekście w tej samej tablicy brajlowskiej. Własne polecenia głosowe zastępują polecenia o tym samym wyrażeniu. Zaimportowane mapy klawiszy są zawsze zapisywane jako mapy niestandardowe.
+SandFly wczytuje wszystkie elementy zawarte w pliku bez względu na to, z którego ekranu uruchomisz import, z wyjątkiem ekranu **Gesty**, gdzie profil gestów zmienia gesty używanego układu. Zobacz [](#gestures-files). Następnie podaje wynik, np. „Zaimportowano: 2 makra, 1 profil gestów”. Element zastępuje istniejącą pozycję tego samego rodzaju i o tej samej nazwie, bez względu na wielkość liter. Pozostałe pozycje zostają. Wpisy słownika zastępują wpisy wyszukujące ten sam tekst w tej samej aplikacji i dla tego samego syntezatora mowy. Gdy taki wpis ma inny zamiennik, SandFly najpierw pyta: **Zastąp** importuje wpisy z pliku w ich miejsce, a **Zachowaj istniejące** zachowuje wpisy z tego telefonu i importuje tylko pozostałe wpisy. Własne znaki brajlowskie zastępują pozycje o tym samym tekście w tej samej tablicy brajlowskiej. Własne polecenia głosowe zastępują polecenia o tym samym wyrażeniu. Zaimportowane mapy klawiszy są zawsze zapisywane jako mapy niestandardowe.
 
-Po imporcie SandFly wymienia pominięte pozycje, na przykład nierozpoznane polecenia, gesty, klawisze, ustawienia i odrzucone wyrażenia regularne. Jeśli wybierzesz pełną kopię, usłyszysz „To jest plik ustawień. Zaimportuj go przez Kopia zapasowa i przywracanie > Importuj ustawienia”.
+Po imporcie SandFly wymienia pominięte pozycje, na przykład nierozpoznane polecenia, gesty, klawisze, ustawienia i odrzucone wyrażenia regularne. Jeśli wybierzesz pełną kopię, usłyszysz „To jest plik ustawień. Zaimportuj go przez Kopia zapasowa i przywracanie > Importuj ustawienia”. Pliki elementów to tekst UTF-8. SandFly nie importuje pliku w innym kodowaniu i odczytuje „Ten plik nie zawiera tekstu UTF-8 i nie został zaimportowany”. Komunikaty o pliku, którego nie zaimportowano, lub o pominiętych pozycjach są pokazywane w oknie dialogowym.
 
 #### Udostępniaj elementy w katalogu SandFly {#profiles-item-directory}
 

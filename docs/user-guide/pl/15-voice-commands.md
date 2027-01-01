@@ -19,6 +19,15 @@ Aby wyświetlić listę, powiedz „Pomoc” lub „Co mogę powiedzieć?”. Ot
 
 Polecenie **Użyj polecenia głosowego** jest też w grupie **Czynności systemowe**. Możesz uruchamiać je skrótem klawiszowym albo pozycją menu. O dodawaniu pozycji do menu SandFly przeczytasz w [](#commands-edit-menu).
 
+### Wpisz polecenie {#voice-commands-typed}
+
+**Wpisz polecenie brajlem** i **Wpisz polecenie na klawiaturze** z grupy **Czynności systemowe** w ustawieniach **Polecenia** przyjmują polecenie głosowe jako tekst zamiast mowy. Domyślnie żadne z nich nie ma gestu ani skrótu klawiszowego. Tekst działa tak samo jak te same wypowiedziane słowa, z tymi samymi komunikatami: nazwy poleceń, nazwy makr, własnych menu i poleceń skryptów, własne polecenia głosowe, wzorce fraz, np. „zadzwoń do Anny” lub „otwórz Telegram”, łańcuchy poleceń oraz usługa AI, gdy włączona jest opcja **Używaj AI do interpretacji poleceń głosowych**. Zobacz [](#voice-commands-phrases). Wpisane polecenia nie wymagają mikrofonu i są niedostępne przy zablokowanym ekranie.
+
+- **Wpisz polecenie brajlem** pokazuje powierzchnię brajlowską na całym ekranie. Zobacz [](#braille-commands-command-line).
+- **Wpisz polecenie na klawiaturze** otwiera u góry ekranu pole dla klawiatury fizycznej. SandFly odczytuje każdy wpisany znak. Backspace usuwa ostatni znak, strzałka w górę i strzałka w dół przechodzą do starszych i nowszych wcześniej wpisanych poleceń, a Enter uruchamia polecenie. Escape zamyka pole bez uruchamiania polecenia, a SandFly odczytuje „Zamknięto wpisywanie polecenia”. Gdy pole jest otwarte, klawisze nie trafiają do aplikacji na ekranie, z wyjątkiem klawiszy naciśniętych z modyfikatorem SandFly, Ctrl, Meta lub lewym Altem. Dotknięcie ekranu, otwarcie innej aplikacji i wyłączenie ekranu zamykają pole.
+
+SandFly pamięta ostatnie 20 poleceń wpisanych brajlem lub na klawiaturze do zatrzymania SandFly. Nie są one zapisywane.
+
 ### Co możesz powiedzieć {#voice-commands-phrases}
 
 SandFly sprawdza to, co powiesz, w następującej kolejności.

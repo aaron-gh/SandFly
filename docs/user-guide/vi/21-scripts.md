@@ -166,7 +166,7 @@ Các quyền:
 - **Đọc màn hình**
 - **Nhấp, cuộn, nhập và di chuyển tiêu điểm**
 - **Nghe và thay đổi lời nói của SandFly**
-- **Đọc trường mật khẩu**
+- **Đọc trường mật khẩu**: quyền này cũng bao gồm mật khẩu đã sao chép mà ứng dụng đánh dấu là nhạy cảm. Khi không có quyền này, macro của tập lệnh dừng ở bước dùng `{clipboard}` hoặc kiểm tra khay nhớ tạm khi SandFly tìm thấy mật khẩu như vậy ở đó. Với tập lệnh được tạo trong trình tạo tập lệnh, thêm quyền này trong **Mã** > **Quyền bổ sung**.
 - **Thêm cử chỉ, phím, mục trình đơn và chế độ điều khiển chức năng đọc, cũng như chạy các lệnh của SandFly**
 - **Sử dụng Internet**
 - **Đọc và thay đổi bảng nhớ tạm**

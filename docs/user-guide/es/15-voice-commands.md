@@ -19,6 +19,15 @@ Para ver la lista de comandos, di "Ayuda" o "¿Qué puedo decir?". SandFly abre 
 
 El comando **Iniciar comando por voz** también está en la categoría **Acciones del sistema**, así que una combinación de teclas o un elemento de menú puede ejecutarlo. Para agregarlo al menú de SandFly, consulta [](#commands-edit-menu).
 
+### Escribir un comando {#voice-commands-typed}
+
+**Escribir un comando en braille** y **Escribir un comando con el teclado**, en el grupo **Acciones del sistema** de **Comandos**, reciben un comando por voz como texto en lugar de voz. Ninguno de los dos tiene gesto ni combinación de teclas de forma predeterminada. El texto se ejecuta igual que las mismas palabras dichas, con la misma respuesta hablada: nombres de comandos, los nombres de las macros, los menús personalizados y los comandos de scripts, los comandos por voz personalizados, los patrones de frases como "llamar a Ana" o "abrir Telegram", las cadenas, y el servicio de IA cuando **Entender los comandos por voz con IA** está activado. Consulta [](#voice-commands-phrases). Los comandos escritos no necesitan el micrófono y no están disponibles mientras la pantalla está bloqueada.
+
+- **Escribir un comando en braille** muestra la superficie braille en toda la pantalla. Consulta [](#braille-commands-command-line).
+- **Escribir un comando con el teclado** abre un campo en la parte superior de la pantalla para un teclado físico. SandFly anuncia cada carácter escrito. Retroceso borra el último carácter, Flecha hacia arriba y Flecha hacia abajo van a los comandos más antiguos y más recientes escritos antes, e Intro ejecuta el comando. Esc cierra el campo sin ejecutarlo, y SandFly anuncia "Entrada de comandos cerrada". Mientras el campo está abierto, las teclas no llegan a la app de la pantalla, salvo las teclas que se presionan con la tecla SandFly, Ctrl, Meta o Alt izquierda. Tocar la pantalla, que se abra otra app y que se apague la pantalla cierran el campo.
+
+SandFly conserva los últimos 20 comandos escritos en braille o en un teclado hasta que SandFly se detiene. No se guardan.
+
 ### Qué puedes decir {#voice-commands-phrases}
 
 SandFly interpreta lo que dices en este orden:

@@ -1,6 +1,6 @@
 ## Tombol volume dan sensor {#buttons}
 
-**Tombol volume** di setelan SandFly mengatur fungsi tombol volume saat SandFly aktif, yaitu menyesuaikan penggeser, menggerakkan kursor, dan menjalankan perintah. Layar ini juga mengatur umpan balik saat volume berubah. Bagian terakhir bab ini mencantumkan fitur yang menggunakan sensor ponsel.
+**Tombol volume** di setelan SandFly mengatur fungsi tombol volume saat SandFly aktif, yaitu menyesuaikan penggeser, menggerakkan kursor, berpindah di dalam teks, dan menjalankan perintah. Layar ini juga mengatur umpan balik saat volume berubah. Bagian terakhir bab ini mencantumkan fitur yang menggunakan sensor ponsel.
 
 ### Tombol volume dan volume ucapan {#buttons-speech-volume}
 
@@ -12,8 +12,11 @@ Menekan kedua tombol volume secara bersamaan membuka kunci sentuhan saat sentuha
 
 - **Tombol volume menyesuaikan penggeser**: saat penggeser memiliki fokus, tombol naikkan volume dan turunkan volume mengubah nilai penggeser, bukan mengubah volume, dan SandFly mengucapkan nilai baru. Tahan tombol untuk terus mengubah nilai. Nonaktif secara default.
 - **Tombol volume menggerakkan kursor**: saat kolom teks memiliki fokus, tombol naikkan volume menggerakkan kursor mundur satu karakter, sedangkan tombol turunkan volume menggerakkannya maju satu karakter. SandFly mengucapkan karakter di posisi kursor. Nonaktif secara default.
+- **Tombol volume berpindah dalam teks**: selama kontrol pembacaan adalah **Karakter**, **Kata**, **Baris**, **Kalimat**, atau **Paragraf**, tombol naikkan volume berpindah ke karakter, kata, baris, kalimat, atau paragraf sebelumnya dan tombol turunkan volume ke yang berikutnya, seperti geser ke atas dan ke bawah dengan kontrol pembacaan itu. Di kolom teks, ini memindahkan kursor. Hal yang sama berlaku saat Anda berpindah di dalam teks sebuah item menurut setelan navigasi, seperti dengan **Berikutnya menurut setelan navigasi** di keyboard. Dengan kontrol pembacaan lain, tombol volume mengubah volume. Nonaktif secara default.
 
-Jika tombol juga memiliki perintah untuk salah satu penekanannya (lihat [](#buttons-commands)), penekanan dengan perintah menjalankan perintahnya. Penekanan tanpa perintah menyesuaikan penggeser atau menggerakkan kursor setelah penekanan selesai, bukan mengubah volume.
+Saat penggeser memiliki fokus, **Tombol volume menyesuaikan penggeser** didahulukan; di kolom teks, **Tombol volume berpindah dalam teks** didahulukan sebelum **Tombol volume menggerakkan kursor**.
+
+Jika tombol juga memiliki perintah untuk salah satu penekanannya (lihat [](#buttons-commands)), penekanan dengan perintah menjalankan perintahnya. Penekanan tanpa perintah menyesuaikan penggeser, berpindah di dalam teks, atau menggerakkan kursor setelah penekanan selesai, bukan mengubah volume.
 
 Saat fokus berada pada item lain, atau saat layar mati, tombol volume mengubah volume seperti biasa. Dengan satu jari di layar atau selama pembacaan berkelanjutan, tombol volume tetap mengubah volume ucapan.
 
@@ -60,7 +63,7 @@ Kedua setelan ini tetap membiarkan tombol ditangani Android saat layar mati, sel
 
 ### Abaikan tombol volume di aplikasi {#buttons-ignored-apps}
 
-**Abaikan tombol volume di aplikasi** mencantumkan aplikasi, masing-masing dengan kotak centang. Saat aplikasi yang dicentang berada di depan, SandFly menyerahkan setiap penekanan dan pelepasan tombol volume kepada Android. Penekanan tidak menjalankan perintah, tidak mengubah volume ucapan meskipun ada jari di layar, serta tidak menyesuaikan penggeser atau menggerakkan kursor. **SandFly menangani setiap penekanan tombol volume** dan **Sembunyikan panel volume** tidak berlaku. Gunakan setelan ini untuk aplikasi yang langsung menangani tombol volume, seperti pembaca layar lain. Menekan kedua tombol volume tetap membuka kunci sentuhan saat sentuhan terkunci (lihat [](#touch-lock)), dan **Tekanan tombol volume untuk melanjutkan** tetap melanjutkan SandFly saat dijeda (lihat [](#pause-resume)). Tidak ada aplikasi yang dicentang secara default.
+**Abaikan tombol volume di aplikasi** mencantumkan aplikasi, masing-masing dengan kotak centang. Saat aplikasi yang dicentang berada di depan, SandFly menyerahkan setiap penekanan dan pelepasan tombol volume kepada Android. Penekanan tidak menjalankan perintah, tidak mengubah volume ucapan meskipun ada jari di layar, serta tidak menyesuaikan penggeser, berpindah di dalam teks, atau menggerakkan kursor. **SandFly menangani setiap penekanan tombol volume** dan **Sembunyikan panel volume** tidak berlaku. Gunakan setelan ini untuk aplikasi yang langsung menangani tombol volume, seperti pembaca layar lain. Menekan kedua tombol volume tetap membuka kunci sentuhan saat sentuhan terkunci (lihat [](#touch-lock)), dan **Tekanan tombol volume untuk melanjutkan** tetap melanjutkan SandFly saat dijeda (lihat [](#pause-resume)). Tidak ada aplikasi yang dicentang secara default.
 
 ### Pintasan tombol volume saat layar mati {#buttons-screen-off}
 
@@ -89,14 +92,16 @@ Ponsel Samsung, dan beberapa ponsel lain, mengubah volume ucapan jika Anda menek
 
 - **Nonaktif**.
 - **Nada**: nada singkat pada setiap langkah perubahan, diputar dengan volume yang sedang diubah.
-- **Ucapan**: setelah langkah terakhir, SandFly mengucapkan jenis volume yang berubah dan tingkat barunya, seperti "Volume media disetel ke 60 persen". Ini adalah setelan default.
+- **Ucapan**: setelah langkah terakhir, SandFly mengucapkan tingkat baru dan jenis volume yang berubah, seperti "60 persen, volume Musik". Ini adalah setelan default. Jika volume yang sama berubah lagi dalam 3 detik, hanya tingkatnya yang diucapkan, seperti "50 persen". Namanya diucapkan lagi untuk volume lain atau setelah jeda.
 - **Nada dan ucapan**.
 
 Jika nada digunakan, **Bisukan nada saat media diputar** mematikan nada saat aplikasi memutar media. Jika ucapan digunakan, **Bisukan ucapan saat media diputar** mematikan pengumuman saat aplikasi memutar media, dan **Hentikan ucapan untuk mengumumkan volume** menghentikan ucapan yang sedang berlangsung agar volume dapat diumumkan. Kedua setelan media nonaktif secara default, sedangkan **Hentikan ucapan untuk mengumumkan volume** aktif.
 
+Jika ucapan digunakan, **Ucapkan perubahan volume saat layar terkunci** mengumumkan volume selama layar kunci ditampilkan. Jika nonaktif, perubahan volume di layar kunci tidak diumumkan; nada tetap diputar jika dipilih. Aktif secara default.
+
 Jika ucapan digunakan, **Ubah volume ucapan tanpa pengumuman saat SandFly berbicara** menghilangkan pengumuman saat tombol volume mengubah volume ucapan selama SandFly berbicara atau masih memiliki ucapan dalam antrean. Dengan begitu, ucapan berlanjut dengan volume baru. Penekanan berturut-turut dalam satu detik dihitung sebagai satu rangkaian, dan seluruh rangkaian tetap tidak diumumkan meskipun ucapan sudah selesai. Nada tetap diputar jika dipilih. Penekanan saat ada jari di layar, penekanan saat SandFly tidak berbicara, dan perubahan dari panel volume atau aplikasi tetap diumumkan. Di luar pembacaan berkelanjutan, tombol volume mengubah volume ucapan saat SandFly berbicara hanya jika **Tombol volume mengubah volume ucapan saat SandFly berbicara** aktif. Nonaktif secara default.
 
-Perubahan volume oleh SandFly, seperti melalui perintah volume, tidak diberi umpan balik. Perubahan volume oleh aplikasi lain tetap diberi umpan balik. Tidak ada nada selama panggilan atau saat SandFly dijeda.
+Perubahan volume oleh SandFly, seperti melalui perintah volume, tidak diberi umpan balik. Perubahan volume oleh aplikasi lain tetap diberi umpan balik. Selama panggilan telepon, dan saat panggilan berdering, tidak ada nada maupun pengumuman. Tidak ada nada selama panggilan aplikasi atau saat SandFly dijeda.
 
 ### Sensor {#buttons-sensors}
 

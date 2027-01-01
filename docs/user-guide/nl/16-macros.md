@@ -15,7 +15,7 @@ Je maakt macro's in **Macro's**, in Instellingen voor SandFly, door stappen toe 
 
 Om de stappen in plaats daarvan te maken door ze uit te voeren, zie [](#macros-record).
 
-Om een macro te maken die alleen in de app op de voorgrond werkt, open je het SandFly-menu en kies je **Macro voor deze app toevoegen**, of voer je de opdracht met dezelfde naam uit. SandFly opent de lijst met macro's van die app in **Macro's** en vraagt de naam van de nieuwe macro. Het item wordt niet getoond op het vergrendelscherm of terwijl SandFly op de voorgrond staat.
+Om een macro te maken die alleen in de app op de voorgrond werkt, open je het SandFly-menu en kies je **Macro voor deze app toevoegen**, of voer je de opdracht met dezelfde naam uit. SandFly opent de lijst met macro's van die app in **Macro's** en vraagt de naam van de nieuwe macro. Het item wordt niet getoond op het vergrendelscherm of terwijl SandFly op de voorgrond staat. **Macro toevoegen** in de categorie **Macro's** van het scherm van een app in **Gebaren** > **Gebaren in apps** doet hetzelfde voor die app; zie [](#gestures-in-apps).
 
 ### Het scherm Macro's {#macros-screen}
 
@@ -33,6 +33,8 @@ Het scherm **Macro's** heeft:
 - **Apps**: elke app die macro's heeft, met het aantal macro's. Kies een app om zijn lijst te openen.
 
 De lijst van een app heeft **Macro toevoegen**, **Map toevoegen**, **Exporteren naar bestand**, de mappen van de macro's van die app, en de macro's ervan die niet in een map staan.
+
+Elke macro in een lijst heeft de toegankelijkheidsacties **Omhoog verplaatsen**, **Omlaag verplaatsen**, **Naar boven verplaatsen**, **Naar onder verplaatsen** en **Verplaatsen vóór…**, die de macro in die lijst verplaatsen. **Verplaatsen vóór…** toont de andere macro's van de lijst en verplaatst de macro direct vóór de macro die je kiest. Een verplaatste macro komt direct vóór of na de macro die hij passeert, ook in het menu **Acties**, het menu van zijn map en de categorie **Macro's** van **Commando's**.
 
 Macro's worden ook opgeslagen in backups van instellingen. Zie [](#profiles).
 
@@ -137,7 +139,7 @@ Om te zien wat een item in elk veld heeft en welke itemtypen het is, gebruik **G
 - **Belmodus instellen**: normaal, trillen of stil.
 - **Apparaatinstelling**: wijzigt een bediening van het snelle-instellingenpaneel van SandFly, zoals Wi-Fi, de zaklamp, Niet storen of helderheid: **Aanzetten**, **Uitzetten** of **Aan- of uitzetten** voor een schakelaar; een getal, een percentage zoals 50%, of +1 of -1 voor een schuifregelaar; een optie, of next, voor een keuze. Zie [](#display).
 - **Mediatoets**: **Afspelen of onderbreken**, **Afspelen**, **Onderbreken**, **Volgende**, **Vorige**, **Stoppen**, **Terugspoelen** of **Vooruitspoelen**.
-- **Timer instellen**: een aantal seconden, tot 86.400, met een optioneel label.
+- **Een timer instellen**: een aantal seconden, tot 86.400, met een optioneel label.
 - **Wekker instellen**: een tijd zoals 08:30, met een optioneel label.
 - **Bellen**: belt een telefoonnummer.
 - **Bericht sturen**: schrijft een bericht naar een telefoonnummer.

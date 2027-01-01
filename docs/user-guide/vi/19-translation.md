@@ -75,7 +75,7 @@ Mỗi lần chỉ một mô hình AI trên thiết bị được tải vào bộ
 - **Dịch văn bản ở ngôn ngữ đích sang**: ngôn ngữ thứ hai cho văn bản đã ở ngôn ngữ đích, hoặc **Không dịch** (mặc định). Ví dụ: người nói tiếng Anh đọc được tiếng Đức và tiếng Anh có thể chọn tiếng Đức tại đây. Chỉ hiển thị khi **Dịch từ** là **Phát hiện ngôn ngữ**.
 - **Hoán đổi ngôn ngữ**: hoán đổi ngôn ngữ của **Dịch từ** và **Dịch sang**, rồi SandFly đọc cặp ngôn ngữ mới. Chỉ hiển thị khi **Dịch từ** là một ngôn ngữ.
 
-Với **Trên thiết bị (ML Kit)**, danh sách hiển thị các ngôn ngữ mà tính năng dịch trên thiết bị hỗ trợ. Tính năng phát hiện ngôn ngữ chạy trên điện thoại. Lần đầu tiên, SandFly có thể đọc “Tính năng phát hiện ngôn ngữ đang tải xuống. Hãy thử lại sau giây lát.”
+Với **Trên thiết bị (ML Kit)**, danh sách hiển thị các ngôn ngữ mà tính năng dịch trên thiết bị hỗ trợ. Tính năng phát hiện ngôn ngữ chạy trên điện thoại. Tiếng Bashkir chỉ được liệt kê với **Google Cloud Translation**, **Microsoft Translator** và **Dịch vụ AI** không phải là mô hình trên điện thoại. Lần đầu tiên, SandFly có thể đọc “Tính năng phát hiện ngôn ngữ đang tải xuống. Hãy thử lại sau giây lát.”
 
 ### Ngôn ngữ trên thiết bị {#translation-on-device}
 

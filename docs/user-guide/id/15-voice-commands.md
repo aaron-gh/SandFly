@@ -19,6 +19,15 @@ Untuk melihat daftar perintah, ucapkan "Bantuan" atau "Apa yang bisa saya ucapka
 
 Perintah **Mulai perintah suara** juga ada di kategori **Tindakan sistem**, sehingga pintasan keyboard atau item menu dapat menjalankannya. Untuk menambahkannya ke menu SandFly, lihat [](#commands-edit-menu).
 
+### Mengetik perintah {#voice-commands-typed}
+
+**Ketik perintah dalam braille** dan **Ketik perintah di keyboard**, di grup **Tindakan sistem** pada **Perintah**, menerima perintah suara sebagai teks, bukan ucapan. Keduanya tidak memiliki gerakan atau pintasan keyboard secara default. Teks dijalankan sama seperti kata-kata yang sama yang diucapkan, dengan respons lisan yang sama: nama perintah, nama makro, menu kustom, dan perintah skrip, perintah suara kustom, pola frasa seperti "telepon Anna" atau "buka Telegram", rangkaian perintah, dan layanan AI saat **Gunakan AI untuk memahami perintah suara** aktif. Lihat [](#voice-commands-phrases). Perintah yang diketik tidak memerlukan mikrofon, dan tidak tersedia saat layar terkunci.
+
+- **Ketik perintah dalam braille** menampilkan permukaan braille di seluruh layar. Lihat [](#braille-commands-command-line).
+- **Ketik perintah di keyboard** membuka kolom di bagian atas layar untuk keyboard fisik. SandFly mengucapkan setiap karakter yang diketik. Backspace menghapus karakter terakhir, Panah Atas dan Panah Bawah berpindah ke perintah lebih lama dan lebih baru yang diketik sebelumnya, dan Enter menjalankan perintah. Escape menutup kolom tanpa menjalankannya, dan SandFly mengucapkan "Entri perintah ditutup". Selama kolom terbuka, tombol tidak diteruskan ke aplikasi di layar, kecuali tombol yang ditekan bersama tombol SandFly, Ctrl, Meta, atau Alt Kiri. Menyentuh layar, terbukanya aplikasi lain, dan layar yang mati menutup kolom itu.
+
+SandFly menyimpan 20 perintah terakhir yang diketik dalam braille atau di keyboard hingga SandFly berhenti. Perintah ini tidak disimpan permanen.
+
 ### Apa yang dapat Anda ucapkan {#voice-commands-phrases}
 
 SandFly mencocokkan ucapan Anda dengan urutan berikut:

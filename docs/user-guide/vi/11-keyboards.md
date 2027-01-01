@@ -222,6 +222,8 @@ Khi chế độ tìm ứng dụng đang mở, các phím không đến được 
 
 Để tìm ứng dụng bằng chữ nổi, xem [](#braille-commands-apps).
 
+Để nhập lệnh thoại trên bàn phím, xem [](#voice-commands-typed).
+
 ### Thực hành bàn phím {#keyboards-practice}
 
 Khi thực hành bàn phím đang bật, SandFly đọc từng phím bạn nhấn và lệnh mà phím đó chạy, nhưng không chạy gì. Các phím không đến được ứng dụng. Dùng tính năng này để học các phím của bàn phím và phím tắt trong sơ đồ bàn phím của bạn.
@@ -256,7 +258,7 @@ Phím tắt mặc định của **Bật hoặc tắt chế độ duyệt web** l
 | Sơ đồ phím đơn cho điện thoại bàn phím | Nhấn phím SandFly hai lần; phím SandFly + Q khi Alt là phím SandFly |
 | Sơ đồ phím một tay cho điện thoại bàn phím | Giữ phím SandFly |
 
-SandFly đọc "Chế độ duyệt web đang bật" hoặc "Chế độ duyệt web đang tắt". Để phát âm thanh thay vào đó, đặt **Độ chi tiết** > **Thông báo bật hoặc tắt chế độ duyệt** thành **Phát âm thanh**.
+SandFly đọc "Chế độ duyệt web đang bật" hoặc "Chế độ duyệt web đang tắt". Để phát âm thanh thay vào đó, đặt **Độ chi tiết** > **Thông báo bật hoặc tắt chế độ duyệt** thành **Phát âm thanh**, hoặc thành **Phát âm thanh và đọc** để có cả hai.
 
 Trong các sơ đồ cho điện thoại có bàn phím, những lệnh cần chế độ duyệt web trong các sơ đồ bàn phím khác hoạt động mà không cần chế độ này. Trong sơ đồ phím đơn cho điện thoại bàn phím, chế độ duyệt web thay đổi chức năng của các chữ cái: B, C, D, I, K, L, R, T, U, V, X và các phím số từ 1 đến 6 di chuyển như trong chế độ duyệt web của sơ đồ bàn phím SandFly, còn H, F, E và G di chuyển theo tiêu đề, thành phần điều khiển, trường chỉnh sửa và hình ảnh cả trong và ngoài chế độ duyệt web. Phím SandFly cùng một trong các chữ cái này chạy phím tắt của chữ cái đó bên ngoài chế độ duyệt web, chẳng hạn như phím SandFly + B để đến cuối màn hình và phím SandFly + K để di chuyển theo chế độ điều khiển chức năng đọc. K và Shift + K trong chế độ duyệt web là **Chuyển đến liên kết tiếp theo, phím thứ hai** và **Chuyển về liên kết trước, phím thứ hai** trong **Phím tắt**. Sơ đồ phím một tay cho điện thoại bàn phím có cùng các chữ cái, được giữ thay vì Shift + chữ cái để di chuyển ngược lại, chẳng hạn như giữ B để đến nút trước; để chạy phím tắt của một chữ cái bên ngoài chế độ duyệt web, hãy tắt chế độ duyệt web. Xem [](#keyboards-phones).
 
@@ -451,7 +453,7 @@ Khi Sym là phím SandFly, không thể mở lớp ký hiệu của bàn phím b
 - **Nhập khi giữ phím**: nội dung mà một phím được giữ nhập khi dùng bàn phím SandFly.
 - **Ký tự khi nhấn hai lần**: nội dung mà một phím được nhấn hai lần nhập khi dùng bàn phím SandFly. Xem [](#keyboards-double-press).
 - **Nhấn dấu cách hai lần để nhập dấu chấm**: với bàn phím SandFly, nhấn Phím cách hai lần sau một từ sẽ nhập dấu chấm và dấu cách. Tắt theo mặc định.
-- **Nhập chữ nổi**, **Cách nhấn phím chữ nổi** và **Phím chữ nổi**: với bàn phím SandFly, sáu phím nhập ô chữ nổi. **Nhập chữ nổi** tắt theo mặc định. Xem [](#keyboards-braille-input).
+- **Nhập chữ nổi**, **Cách nhấn phím chữ nổi** và **Phím chữ nổi**: sáu phím nhập ô chữ nổi. **Nhập chữ nổi** tắt theo mặc định. Xem [](#keyboards-braille-input).
 - **Chữ viết tắt UEB** và **Từ viết tắt**: với bàn phím SandFly, Phím cách hoặc Enter sau một chữ viết tắt sẽ nhập văn bản mà chữ viết tắt đại diện, chẳng hạn như today cho td. **Chữ viết tắt UEB** tắt theo mặc định. Xem [](#keyboards-abbreviations).
 - **Tự động sửa**, **Gợi ý từ**, **Gợi ý từ tiếp theo**, **Đọc gợi ý**, **Enter nhập gợi ý đã đọc**, **Ngôn ngữ danh sách từ** và **Xoá các từ đã học**: sửa lỗi và gợi ý cho từ đang được nhập bằng bàn phím SandFly, và các từ có khả năng xuất hiện tiếp theo. **Tự động sửa**, **Gợi ý từ** và **Gợi ý từ tiếp theo** tắt theo mặc định. Xem [](#keyboards-word-suggestions).
 - **Ngôn ngữ bàn phím**: các ngôn ngữ mà Ctrl + Phím cách chuyển qua lại với bàn phím SandFly. Không có ngôn ngữ nào theo mặc định. Xem [](#keyboards-languages).
@@ -507,7 +509,7 @@ Nhấn hai lần không áp dụng trong trường mật khẩu.
 
 #### Nhập chữ nổi {#keyboards-braille-input}
 
-Khi **Nhập** > **Bàn phím thực** > **Nhập chữ nổi** bật, sáu phím của bàn phím thực là phím chữ nổi, và bàn phím SandFly nhập chữ nổi bằng các phím đó. Các ô đi qua bảng chữ nổi và lớp chữ nổi của bàn phím chữ nổi, nên chữ nổi rút gọn hoạt động như trên màn hình. Xem [](#braille-keyboard-languages). Tính năng nhập chữ nổi tắt theo mặc định.
+Khi **Nhập** > **Bàn phím thực** > **Nhập chữ nổi** bật, sáu phím của bàn phím thực là phím chữ nổi nhập chữ nổi trong trường văn bản. Trên Android 13 trở lên, tính năng này hoạt động với mọi bàn phím đang dùng; trên Android 12 trở xuống, tính năng này cần bàn phím SandFly. Các ô đi qua bảng chữ nổi và lớp chữ nổi của bàn phím chữ nổi, nên chữ nổi rút gọn hoạt động như trên màn hình. Xem [](#braille-keyboard-languages). Tính năng nhập chữ nổi tắt theo mặc định.
 
 **Phím chữ nổi** đặt các phím làm chấm:
 
@@ -540,6 +542,8 @@ Chữ viết tắt được nhập bằng chữ thường được mở rộng n
 Để hoàn tác một lần mở rộng, nhấn Backspace ngay sau đó. Chữ viết tắt quay lại như khi nhập, cùng dấu cách, và SandFly đọc "td, đã huỷ mở rộng".
 
 Khi **Đọc gợi ý** bật, bàn phím đọc văn bản của chữ viết tắt trong khi bạn nhập. **Tự động sửa** giữ nguyên chữ viết tắt như khi nhập. Chữ viết tắt không được dùng trong trường mật khẩu, địa chỉ email, địa chỉ web và số, cũng như trong các trường được đánh dấu không gợi ý.
+
+Khi **Chữ nổi** > **Bàn phím chữ nổi** > **Mở rộng từ viết tắt** bật, bàn phím chữ nổi trên màn hình cũng mở rộng chữ viết tắt của bạn, không có chữ viết tắt UEB. Xem [](#braille-keyboard-abbreviations).
 
 #### Tìm biểu tượng cảm xúc và chọn ký hiệu {#keyboards-emoji}
 
@@ -611,7 +615,7 @@ Khi không có phím mũi tên, dùng các lệnh **Gợi ý từ tiếp theo**,
 
 Để nhập bằng nhiều ngôn ngữ với bàn phím SandFly, đánh dấu hai ngôn ngữ trở lên trong **Nhập** > **Bàn phím thực** > **Ngôn ngữ bàn phím**. Các ngôn ngữ này là ngôn ngữ của danh sách từ.
 
-Khi bàn phím SandFly nhập trong một trường văn bản, Ctrl + Phím cách chuyển sang ngôn ngữ tiếp theo trong số các ngôn ngữ này, và Ctrl + Shift + Phím cách chuyển sang ngôn ngữ trước. SandFly đọc tên ngôn ngữ, chẳng hạn như "Español". Ngôn ngữ đó trở thành **Ngôn ngữ danh sách từ**, nên tự động sửa và gợi ý từ dùng các từ của ngôn ngữ đó, và trình kiểm tra chính tả cũng vậy khi **Ngôn ngữ kiểm tra chính tả** là **Ngôn ngữ danh sách từ**.
+Khi bàn phím SandFly nhập trong một trường văn bản, Ctrl + Phím cách chuyển sang ngôn ngữ tiếp theo trong số các ngôn ngữ này, và Ctrl + Shift + Phím cách chuyển sang ngôn ngữ trước. SandFly đọc tên ngôn ngữ, chẳng hạn như "Español". Ngôn ngữ đó trở thành **Ngôn ngữ danh sách từ**, nên tự động sửa và gợi ý từ dùng các từ của ngôn ngữ đó, và trình kiểm tra chính tả cũng vậy khi **Ngôn ngữ kiểm tra chính tả** là **Ngôn ngữ danh sách từ**. Ký tự và từ bạn nhập và xoá được đọc bằng giọng nói của ngôn ngữ đó, khi ngôn ngữ có trong **Lời nói** > **Giọng nói theo ngôn ngữ** và **Tự động chuyển ngôn ngữ** bật. Xem [](#speech-voices-by-language).
 
 Trên Android 14 trở lên, bàn phím SandFly có một mục cho mỗi ngôn ngữ này trong trình chuyển bàn phím của Android, và bố cục bàn phím thực thay đổi theo ngôn ngữ. **Ngôn ngữ danh sách từ** không được đánh dấu sẽ chuyển thành ngôn ngữ đầu tiên được đánh dấu. Với bàn phím không có bố cục riêng, Android chọn bố cục của ngôn ngữ, chẳng hạn như tiếng Tây Ban Nha cho Español. Để chọn bố cục khác, mở **Nhập** > **Bàn phím thực** > **Cài đặt bàn phím thực của Android**, chọn bàn phím, và chọn một bố cục cho từng ngôn ngữ của bàn phím SandFly. Chọn một ngôn ngữ của bàn phím SandFly trong trình chuyển bàn phím của Android cũng thay đổi ngôn ngữ. Trên các phiên bản Android cũ hơn, bố cục được đặt trong phần cài đặt Android giữ nguyên cho mọi ngôn ngữ.
 

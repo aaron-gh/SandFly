@@ -11,6 +11,7 @@ W grupie **Dźwięki** na ekranie **Dźwięk i wibracje** znajdziesz poniższe 
 - **Sygnał dźwiękowy** włącza dźwięki SandFly. Jest domyślnie włączony. Po wyłączeniu nadal działają wibracje.
 - **Głośność sygnału dźwiękowego** pozwala ustawić od 5% do 100%, co pięć punktów procentowych. Domyślna wartość to 50%. Aktywuj suwak, aby wpisać dokładną wartość procentową.
 - **Tematy dźwiękowe** otwierają listę zainstalowanych tematów, ustawienia dźwięków kontrolek i dźwięku przestrzennego. Zobacz [](#sound-themes).
+- **Dźwięki okien dialogowych i wyskakujących zastępują dźwięk Zmiana okna**: gdy temat dźwiękowy odtwarza dla nowego okna **Otwarcie okna dialogowego**, **Otwarcie okna wyskakującego** lub **Zamknięcie okna wyskakującego**, dźwięk **Zmiana okna** nie jest dla niego odtwarzany. Wibracja **Zmiana okna** nadal działa. Domyślnie opcja jest wyłączona. Zobacz [](#sound-themes-event-sounds).
 
 Polecenie **Włącz lub wyłącz sygnał dźwiękowy (ikony audio)** z grupy **Mowa** włącza i wyłącza opcję **Sygnał dźwiękowy**. Ma domyślny skrót klawiszowy. Zobacz [](#appendix-keyboard-shortcuts).
 
@@ -48,7 +49,9 @@ Poniższe nazwy znajdziesz w ustawieniach **Poszczególne dźwięki i wibracje**
 | **Dotknięcie pustego obszaru** | Dotykasz miejsca bez elementu. |
 | **Kliknięcie** | Aktywujesz element. Klawisze klawiatur ekranowych nie mają dźwięku ani wibracji kliknięcia. |
 | **Przytrzymanie** | Naciskasz i przytrzymujesz element. |
+| **Rozpoczęcie przeciągania**, **Upuszczenie przeciąganego elementu** i **Anulowanie przeciągania** | Aplikacja rozpoczyna, upuszcza lub anuluje przeciąganie, a w opcji **Szczegółowość** > **Informuj o przeciąganiu i upuszczaniu** wybrano **Odtwórz dźwięk** lub **Odtwórz dźwięk i odczytuj**. Zgłaszają to tylko aplikacje, które używają przeciągania i upuszczania Androida, w Androidzie 12L i nowszych. Brak wbudowanej wibracji. |
 | **Przewijanie** | Lista się przewija. |
+| **Zmiana postępu** | Pasek postępu śledzony przez SandFly, np. ten z fokusem, przesuwa się dalej. Ton rośnie wraz z postępem. Dźwięk gra najwyżej co 250 ms. Brak wbudowanej wibracji. |
 | **Wejście do listy** i **Wyjście z listy** | Fokus wchodzi na listę lub z niej wychodzi. |
 | **Zakończenie działania lub osiągnięcie końca** | Czynność się kończy lub fokus dociera do końca listy. |
 | **Zmiana okna** | Otwiera się nowe okno lub ekran. |
@@ -61,16 +64,22 @@ Poniższe nazwy znajdziesz w ustawieniach **Poszczególne dźwięki i wibracje**
 | **Błąd pisowni** | W tekście jest źle napisane słowo. |
 | **Link** | W tekście jest link. |
 | **Sformatowany tekst** | Tekst ma formatowanie, np. pogrubienie. |
+| **Pole hasła** | Fokus przechodzi na pole hasła. Dźwięk gra razem z dźwiękiem fokusu. Brak wbudowanej wibracji. |
+| **Pole wymagane** | Fokus przechodzi na pole, które aplikacja oznacza jako wymagane, w Androidzie 16 i nowszych. Dźwięk gra razem z dźwiękiem fokusu. Brak wbudowanej wibracji. |
 | **Emoji** | Po emoji, gdy w opcji **Szczegółowość** > **Po nazwach emoji** wybrano **Odtwórz dźwięk**. Brak wbudowanej wibracji. Temat dźwiękowy może ją dodać. Zobacz [](#verbosity-emoji). |
-| **Ekran wyłączony** i **Ekran włączony** | Ekran się wyłącza lub włącza, w każdym trybie dzwonka. **Ekran wyłączony** słychać, gdy w opcji **Szczegółowość** > **Włączanie i wyłączanie ekranu** > **Ekran wyłączony** wybrano **Odtwórz dźwięk**. **Ekran włączony** słychać po włączeniu ekranu, przed odblokowaniem telefonu. Niedostępne na zegarkach. Zobacz [](#verbosity-screen-on-off). |
-| **Odblokowanie** | Telefon zostaje odblokowany, a w opcji **Szczegółowość** > **Włączanie i wyłączanie ekranu** > **Urządzenie odblokowane** wybrano **Odtwórz dźwięk**. Brak wbudowanego dźwięku i wibracji. Temat dźwiękowy może dodać oba. Niedostępne na zegarkach. |
+| **Ekran wyłączony** i **Ekran włączony** | Ekran się wyłącza lub włącza, w każdym trybie dzwonka. **Ekran wyłączony** słychać, gdy w opcji **Szczegółowość** > **Włączanie i wyłączanie ekranu** > **Ekran wyłączony** wybrano **Odtwórz dźwięk** lub **Odtwórz dźwięk i odczytuj**. **Ekran włączony** słychać po włączeniu ekranu, przed odblokowaniem telefonu. Niedostępne na zegarkach. Zobacz [](#verbosity-screen-on-off). |
+| **Odblokowanie** | Telefon zostaje odblokowany, a w opcji **Szczegółowość** > **Włączanie i wyłączanie ekranu** > **Urządzenie odblokowane** wybrano **Odtwórz dźwięk** lub **Odtwórz dźwięk i odczytuj**. Brak wbudowanego dźwięku i wibracji. Temat dźwiękowy może dodać oba. Niedostępne na zegarkach. |
 | **Ekran ukryty** i **Ekran widoczny** | Ekran zostaje ukryty lub ponownie pokazany. Zobacz [](#display). |
 | **Wczytywanie** | Trwa wczytywanie opisu lub innego wyniku. |
 | **Ładowanie modelu AI na urządzeniu** | Trwa wczytywanie lokalnego modelu AI. |
-| **Tryb przeglądania włączony** i **Tryb przeglądania wyłączony** | Włączasz lub wyłączasz tryb przeglądania, a w opcji **Szczegółowość** > **Informuj o włączeniu lub wyłączeniu trybu przeglądania** wybrano **Odtwórz dźwięk**. Zobacz [](#web). |
-| **Wyświetlenie klawiatury** i **Ukrycie klawiatury** | Klawiatura ekranowa się otwiera lub zamyka, a w opcji **Szczegółowość** > **Informowanie o pokazaniu lub ukryciu klawiatury** wybrano **Odtwórz dźwięk**. |
+| **Tryb przeglądania włączony** i **Tryb przeglądania wyłączony** | Włączasz lub wyłączasz tryb przeglądania, a w opcji **Szczegółowość** > **Informuj o włączeniu lub wyłączeniu trybu przeglądania** wybrano **Odtwórz dźwięk** lub **Odtwórz dźwięk i odczytuj**. Zobacz [](#web). |
+| **Wyświetlenie klawiatury** i **Ukrycie klawiatury** | Klawiatura ekranowa się otwiera lub zamyka, a w opcji **Szczegółowość** > **Informowanie o pokazaniu lub ukryciu klawiatury** wybrano **Odtwórz dźwięk** lub **Odtwórz dźwięk i odczytuj**. |
 | **Powiadomienie SandFly** | SandFly publikuje powiadomienie w kategorii bez przypisanego dźwięku. |
-| **Pełne naładowanie** | Bateria jest w pełni naładowana, a w opcji **Szczegółowość** > **Informuj o pełnym naładowaniu** wybrano **Odtwórz dźwięk**. Zobacz [](#verbosity-announcements). |
+| **Odrzucenie powiadomienia** i **Usunięcie wszystkich powiadomień** | Odrzucasz powiadomienie albo wszystkie powiadomienia przyciskiem **Wyczyść wszystko** w panelu powiadomień. Wymaga dostępu SandFly do powiadomień. Powiadomienia usunięte przez aplikację lub stuknięcie nie odtwarzają nic. Brak wbudowanej wibracji. |
+| **Pełne naładowanie** | Bateria jest w pełni naładowana, a w opcji **Szczegółowość** > **Informuj o pełnym naładowaniu** wybrano **Odtwórz dźwięk** lub **Odtwórz dźwięk i odczytuj**. Zobacz [](#verbosity-announcements). |
+| **Rozpoczęcie ładowania** i **Zakończenie ładowania** | Ładowarka zostaje podłączona lub odłączona, a w opcji **Szczegółowość** > **Informuj o rozpoczęciu lub zakończeniu ładowania** wybrano **Odtwórz dźwięk** lub **Odtwórz dźwięk i odczytuj**. Brak wbudowanej wibracji. Zobacz [](#verbosity-announcements). |
+| **Niski poziom baterii** | Poziom baterii spada do progu ostrzeżenia o niskim poziomie baterii w telefonie. Brak wbudowanej wibracji. |
+| **Zakończenie Szybkich zadań** | Szybkie zadania kończą się, bo żaden gest szybkich zadań nie został wykonany na czas. Dźwięk gra z wibracją kliknięcia. Zobacz [](#gestures-quick-tasks). |
 | **Menu kołowe** | Wybierasz jedną z pozycji menu kołowego, sygnalizowanych ośmioma dźwiękami. |
 | **Monitor brajlowski połączony**, **Monitor brajlowski odłączony**, **Polecenie brajlowskie nie powiodło się**, **Automatyczne przewijanie brajla włączone**, **Automatyczne przewijanie brajla wyłączone** i **Klawiatura brajlowska skalibrowana** | Zdarzenia monitora i klawiatury brajlowskiej. Zobacz [](#braille). |
 | Od **Dźwięk kontrolki: przycisk** po **Dźwięk kontrolki: element drzewa** | Dźwięki poszczególnych typów kontrolek. Zobacz [](#sound-control-sounds). |
@@ -100,6 +109,8 @@ Opcja **Szczegółowość** > **Dostępne czynności** określa, kiedy odtworzy�
 #### Krótkie sygnały podczas przewijania {#sound-scroll-ticks}
 
 Przewijając listę dwoma palcami, usłyszysz krótki dźwięk przy każdym mijanym elemencie. Im szybciej przesuwasz palce, tym częściej słychać sygnały. Na liście, która nie udostępnia pozycji, dźwięk słychać co 48 dp przesunięcia. Pierwszy sygnał pojawia się, gdy tylko przesunięcie dotrze do aplikacji. Razem z krótkimi sygnałami gra dźwięk przewijania, najwyżej co 250 ms. Jego ton rośnie od początku do końca listy. Gdy SandFly przewija listę sam, odtwarza tylko dźwięk przewijania.
+
+Podczas odtwarzania multimediów przewijanie, którego nie wykonuje palec, nie odtwarza dźwięku przewijania. Gdy aplikacja odtwarza inny dźwięk, np. wiadomość głosową, lub nagrywa z mikrofonu poza połączeniem, przewijanie wykonywane przez samą aplikację nie odtwarza dźwięku przewijania; przewijanie poleceniami SandFly nadal go odtwarza. Gdy przycisk, który rozpoczął nagrywanie, jest przytrzymywany dwukrotnym stuknięciem z przytrzymaniem, przewijanie nie odtwarza dźwięku.
 
 ### Wyłącz pojedyncze dźwięki lub wibracje {#sound-individual}
 
@@ -188,7 +199,7 @@ Pod wbudowanymi dźwiękami lista **Dźwięki** zawiera zdarzenia bez wbudowaneg
 - **Edytowanie tekstu**: **Usunięcie tekstu**, gdy naraz usunięto więcej niż jeden znak, oraz **Wycięcie tekstu**, **Skopiowanie tekstu** i **Wklejenie tekstu** dla poleceń SandFly **Wytnij**, **Kopiuj** i **Wklej**.
 - **Poruszanie się po tekście**: **Przejście o znak**, **Przejście o słowo**, **Przejście o wiersz** i **Przejście o akapit**. W edytowanym polu tekstowym dźwięk gra zamiast **Przesunięcie kursora tekstowego**.
 - **Element z fokusem**: **Nagłówek**, **Tekst pogrubiony** i **Kursywa** (tekst z pogrubioną lub pochyloną częścią), **Element nieaktywny**, **Zaznaczone** i **Niezaznaczone** (pola wyboru i przyciski opcji), **Przełącznik włączony** i **Przełącznik wyłączony** (przełączniki i przyciski przełączania) oraz **Pierwszy element listy** i **Ostatni element listy**. Grają razem z dźwiękiem fokusu. **Zaznaczone**, **Niezaznaczone**, **Przełącznik włączony** i **Przełącznik wyłączony** grają też, gdy kliknięcie zmienia stan, oraz gdy kafelek szybkich ustawień po kliknięciu zgłasza nowy stan. Ostatni element listy jest rozpoznawany tylko wtedy, gdy aplikacja podaje liczbę elementów.
-- **Zmiany na ekranie**: **Otwarcie okna dialogowego**; **Otwarcie okna wyskakującego** i **Zamknięcie okna wyskakującego** dla menu podręcznych, list rozwijanych i opcji aplikacji na ekranie głównym; **Rozwinięcie** i **Zwinięcie**, gdy kliknięcie rozwija lub zwija element; **Pasek postępu osiągnął 100%**, gdy pasek postępu śledzony przez SandFly dochodzi do 100%. **Zamknięcie okna wyskakującego** gra tylko dla okna wyskakującego we własnym oknie. Okna wyskakujące klawiatury ekranowej nie odtwarzają żadnego z tych dźwięków.
+- **Zmiany na ekranie**: **Otwarcie okna dialogowego**; **Otwarcie okna wyskakującego** i **Zamknięcie okna wyskakującego** dla menu podręcznych, list rozwijanych i opcji aplikacji na ekranie głównym; **Rozwinięcie** i **Zwinięcie**, gdy kliknięcie rozwija lub zwija element; **Pasek postępu osiągnął 100%**, gdy pasek postępu śledzony przez SandFly dochodzi do 100%. **Zamknięcie okna wyskakującego** gra tylko dla okna wyskakującego we własnym oknie. Okna wyskakujące klawiatury ekranowej nie odtwarzają żadnego z tych dźwięków. Gdy opcja **Dźwięk i wibracje** > **Dźwięki okien dialogowych i wyskakujących zastępują dźwięk Zmiana okna** jest włączona, zmiana okna, przy której gra **Otwarcie okna dialogowego**, **Otwarcie okna wyskakującego** lub **Zamknięcie okna wyskakującego**, nie odtwarza dźwięku **Zmiana okna**.
 - **SandFly**: **SandFly włączony** i **SandFly wyłączony**, **Mowa włączona** i **Mowa wyłączona** (polecenie **Włącz lub wyłącz mowę**), **Dotyk bezpośredni włączony** i **Dotyk bezpośredni wyłączony**, **Tłumaczenie automatyczne włączone** i **Tłumaczenie automatyczne wyłączone** (pozycja sterowania czytaniem **Automatyczne tłumaczenie**) oraz **Przetłumaczenie mowy**, gdy automatyczne tłumaczenie przetłumaczy mowę lub powiadomienie.
 
 #### Wybierz dźwięki z folderu {#sound-themes-folder}
@@ -227,7 +238,7 @@ Pełny format wraz z nazwami wszystkich dźwięków i wibracji opisuje [dokument
 
 ### Dźwięki i wibracje kontrolek {#sound-control-sounds}
 
-Gdy dźwięki kontrolek są włączone, po przeniesieniu fokusu na kontrolkę usłyszysz dźwięk i poczujesz wibrację jej typu. Zastępują one zwykłe sygnały fokusu. SandFly nie odczytuje wtedy typu kontrolki, np. słowa „przycisk”. Dostępne są dźwięki dla przycisków, pól wyboru (także przełączników i przycisków przełączania), przycisków opcji, pól edycji, list rozwijanych, suwaków, obrazów, zegarów, kart, pozycji menu i listy, a na stronach także linków i elementów drzewa.
+Gdy dźwięki kontrolek są włączone, po przeniesieniu fokusu na kontrolkę usłyszysz dźwięk i poczujesz wibrację jej typu. Zastępują one zwykłe sygnały fokusu. SandFly nie odczytuje wtedy typu kontrolki, np. słowa „przycisk”. Dostępne są dźwięki dla przycisków, pól wyboru (także przełączników i przycisków przełączania), przycisków opcji, pól edycji, list rozwijanych, suwaków, pasków postępu, obrazów, zegarów, kart, pozycji menu i listy, a na stronach także linków i elementów drzewa.
 
 Aby włączyć dźwięki kontrolek, wykonaj te kroki.
 
@@ -267,6 +278,7 @@ Na ekranie **Wyjście audio** w ustawieniach SandFly znajdziesz poniższe opcje.
 - **Przywracaj prawidłowe wyjście dźwięku dostępności po rozmowach** przywraca wyjście dźwięku po rozmowie. Zobacz [](#sound-calls).
 - **Kanał audio SandFly** ustala, której głośności używają mowa i dźwięki. Zobacz [](#sound-speech-volume).
 - **Wyciszanie tła** ścisza inne dźwięki na czas mowy SandFly. Zobacz [](#sound-ducking).
+- **Poziom wyciszania tła**: zobacz [](#sound-ducking).
 - **Nie usypiaj urządzeń Bluetooth** i **Poziom szumu podtrzymującego**. Zobacz [](#sound-bluetooth-keep-awake).
 - **Dźwięk o niskim opóźnieniu** przyspiesza rozpoczęcie odtwarzania. Zobacz [](#sound-low-latency).
 
@@ -318,6 +330,13 @@ Polecenie **Przełącz mowę na głośnik do rozmów** z grupy **Mowa** przełą
 ### Ścisz inne dźwięki podczas mowy {#sound-ducking}
 
 **Wyjście audio** > **Wyciszanie tła** ścisza pozostałe dźwięki, np. muzykę, gdy SandFly mówi. Domyślnie opcja jest włączona. Możesz ją przełączać za pomocą pozycji **Wyciszanie tła** w sterowaniu czytaniem lub polecenia **Wyciszanie tła** w grupie **Mowa**.
+
+**Wyjście audio** > **Poziom wyciszania tła** określa, jak bardzo ściszane są inne dźwięki:
+
+- **Domyślne ustawienie systemu** (domyślnie): Android ścisza inne dźwięki o własną stałą wartość. Niektóre aplikacje zamiast tego wstrzymują odtwarzanie.
+- Od **Głośność multimediów 90%** do **Głośność multimediów 5%**: gdy odtwarzane są multimedia, a SandFly mówi, SandFly zmniejsza głośność multimediów do tego procentu jej wartości i przywraca ją 0,5 sekundy po zakończeniu mowy. Głośność multimediów pozostaje co najmniej na jednym kroku. Jeśli Ty lub aplikacja zmienicie głośność multimediów, gdy jest zmniejszona, nowa głośność zostaje. Jeśli SandFly zatrzyma się przy zmniejszonej głośności, przywróci ją przy następnym uruchomieniu, chyba że głośność się zmieniła. Gdy **Kanał audio SandFly** ma wartość **Głośność multimediów**, używane jest wyciszanie Androida, bo zmniejszenie głośności multimediów ściszyłoby też mowę. Zobacz [](#sound-speech-volume).
+
+Aby inne dźwięki zachowały głośność, wyłącz **Wyciszanie tła**.
 
 Inne dźwięki nie są ściszane, gdy mowa SandFly jest odtwarzana na innym wyjściu, np. mowa na głośniku telefonu, a muzyka na głośniku Bluetooth. Zobacz [](#sound-output-device) i [](#sound-speaker-devices).
 

@@ -53,7 +53,7 @@ Trên đồng hồ:
 - **Lịch sử phiên bản** và **Chính sách quyền riêng tư** hiển thị địa chỉ của trang khi đồng hồ không có trình duyệt.
 - Macro không có các bước **Mở trang cài đặt**, **Đặt âm lượng**, **Đặt chế độ chuông**, **Nhấn phím**, **Hiện thông điệp**, **Tải đường liên kết**, **Dịch văn bản** và **Chia sẻ văn bản**. Xem [](#macros).
 
-Các tính năng sau không có trên đồng hồ, và chế độ cài đặt của chúng không hiển thị: tập lệnh, điểm đánh dấu vị trí, lưới màn hình, NVDA Remote, chạm trực tiếp, **Nhấn đúp thực hiện thao tác nhấn trên màn hình**, nhấn mặt sau, lắc, chế độ cài đặt cử chỉ ở cạnh và góc, các cử chỉ **Giữ rồi thực hiện cử chỉ** và **Nhấn rồi vuốt**, bàn phím chữ nổi, bàn phím viết tay, bàn phím SandFly, AI trên thiết bị, **Dùng SandFly làm hình nền**, **Dùng loa ngoài khi đưa điện thoại ra xa tai**, **Đặt lại âm thanh hỗ trợ tiếp cận sau cuộc gọi**, **Phím tắt phím âm lượng khi màn hình tắt** và **Hiện hướng dẫn tắt SandFly**.
+Các tính năng sau không có trên đồng hồ, và chế độ cài đặt của chúng không hiển thị: tập lệnh, điểm đánh dấu vị trí, tiện ích ứng dụng, lưới màn hình, NVDA Remote, chạm trực tiếp, **Nhấn đúp thực hiện thao tác nhấn trên màn hình**, nhấn mặt sau, lắc, chế độ cài đặt cử chỉ ở cạnh và góc, các cử chỉ **Giữ rồi thực hiện cử chỉ** và **Nhấn rồi vuốt**, bàn phím chữ nổi, bàn phím viết tay, bàn phím SandFly, AI trên thiết bị, **Dùng SandFly làm hình nền**, **Dùng loa ngoài khi đưa điện thoại ra xa tai**, **Đặt lại âm thanh hỗ trợ tiếp cận sau cuộc gọi**, **Phím tắt phím âm lượng khi màn hình tắt** và **Hiện hướng dẫn tắt SandFly**.
 
 Về thông báo trên đồng hồ Samsung, hãy xem [](#notifications).
 
@@ -97,7 +97,7 @@ SandFly không xử lý nút mũi tên và nút chọn khi bàn phím ảo đang
 
 Trên TV:
 
-- Chế độ cài đặt cho những tính năng cần màn hình cảm ứng hoặc điện thoại không hiển thị, chẳng hạn như **Cử chỉ**, **Thực hành cử chỉ**, **Luyện cử chỉ**, **Chạm trực tiếp**, **Lưới màn hình**, **Đọc trạng thái**, **Dùng chế độ tổng quan của SandFly**, **Dùng danh sách thông báo của SandFly**, **Dùng loa ngoài khi đưa điện thoại ra xa tai** và **Mô tả hình ảnh và màn hình**. Các màn hình cài đặt **Trình đơn SandFly** và **Chế độ điều khiển chức năng đọc** cũng không hiển thị.
+- Chế độ cài đặt cho những tính năng cần màn hình cảm ứng hoặc điện thoại không hiển thị, chẳng hạn như **Cử chỉ**, **Thực hành cử chỉ**, **Luyện cử chỉ**, **Chạm trực tiếp**, **Lưới màn hình**, **Tiện ích của ứng dụng**, **Đọc trạng thái**, **Dùng chế độ tổng quan của SandFly**, **Dùng danh sách thông báo của SandFly**, **Dùng loa ngoài khi đưa điện thoại ra xa tai** và **Mô tả hình ảnh và màn hình**. Các màn hình cài đặt **Trình đơn SandFly** và **Chế độ điều khiển chức năng đọc** cũng không hiển thị.
 - Không có Tạm dừng SandFly, và **Tiếp tục SandFly** không hiển thị. Xem [](#pause).
 - **Trợ giúp và phản hồi** > **Hướng dẫn về SandFly** mở phần hướng dẫn cho TV nếu TV có phần hướng dẫn. Nếu không, mục này có tên **Trợ giúp**.
 - **Tính năng mới trong SandFly** không hiển thị.

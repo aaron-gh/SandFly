@@ -19,6 +19,15 @@ Para listar os comandos, diga "Ajuda" ou "O que posso dizer". O SandFly abre **V
 
 O comando **Iniciar comando de voz** também está na categoria **Ações do sistema**, de modo que um atalho de teclado ou um item de menu pode executá-lo. Para adicioná-lo ao menu do SandFly, consulte [](#commands-edit-menu).
 
+### Digitar um comando {#voice-commands-typed}
+
+**Digitar um comando em braille** e **Digitar um comando no teclado**, no grupo **Ações do sistema** de **Comandos**, recebem um comando de voz como texto em vez de fala. Nenhum dos dois tem gesto nem atalho de teclado por padrão. O texto é executado como as mesmas palavras ditas, com o mesmo retorno falado: nomes de comandos, os nomes de macros, menus personalizados e comandos de script, comandos de voz personalizados, padrões de frases como "ligar para Sam" ou "abrir Telegram", encadeamentos e o serviço de IA quando **Entender comandos de voz com IA** está ativado. Consulte [](#voice-commands-phrases). Os comandos digitados não precisam do microfone e não estão disponíveis enquanto a tela está bloqueada.
+
+- **Digitar um comando em braille** mostra a superfície braille na tela inteira. Consulte [](#braille-commands-command-line).
+- **Digitar um comando no teclado** abre um campo no topo da tela para um teclado físico. O SandFly anuncia cada caractere digitado. Backspace exclui o último caractere, Seta para cima e Seta para baixo vão para os comandos mais antigos e mais recentes digitados antes, e Enter executa o comando. Esc fecha o campo sem executá-lo, e o SandFly anuncia "Entrada de comando fechada". Enquanto o campo está aberto, as teclas não chegam ao app da tela, exceto as teclas pressionadas com a tecla do SandFly, Ctrl, Meta ou Alt esquerdo. Tocar na tela, outro app abrir e a tela desligar fecham o campo.
+
+O SandFly guarda os últimos 20 comandos digitados em braille ou em um teclado até o SandFly parar. Eles não são salvos.
+
 ### O que você pode dizer {#voice-commands-phrases}
 
 O SandFly interpreta o que você diz nesta ordem:

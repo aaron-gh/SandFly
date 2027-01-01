@@ -130,6 +130,7 @@ Perintah berikut berada dalam kategori **Deskripsi gambar dan layar** di **Perin
 - **Baca teks dalam gambar** dan **Baca teks di layar**: membacakan teks dalam item yang difokuskan atau di seluruh layar. Lihat [](#descriptions-read-text).
 - **Baca subtitel** dan **Baca subtitel pada item yang difokuskan**: mengaktifkan atau menonaktifkan pembacaan subtitel. Lihat [](#descriptions-subtitles).
 - **Bagikan gambar item yang difokuskan** dan **Bagikan screenshot**: mengambil screenshot item yang difokuskan atau seluruh layar, lalu membuka sheet berbagi Android agar screenshot dapat dikirim ke aplikasi lain. Memerlukan Android 11 atau lebih baru. Jendela aman tampil hitam di screenshot.
+- **Simpan screenshot item yang difokuskan**: menyimpan screenshot item yang difokuskan sebagai gambar PNG di Pictures/Screenshots, tempat galeri menampilkannya bersama screenshot lain. SandFly mengucapkan "Screenshot disimpan", atau "Screenshot gagal". Memerlukan Android 11 atau lebih baru. Di Android 14 dan yang lebih baru, SandFly mengucapkan "Aplikasi ini memblokir screenshot" alih-alih menyimpan gambar jendela aman; sebelum Android 14, jendela aman tampil hitam di gambar.
 - **Laporkan respons AI**: membuka laporan masalah berisi teks terakhir yang diberikan model AI, seperti deskripsi atau jawaban. Lihat [](#help).
 
 Dengan SandFly Pro, kategori ini juga memuat perintah SandFly Pro: perintah pengenalan layar, **Jelajahi layar**, **Jelajahi gambar**, **Ketik tugas agen AI**, **Buat skrip dengan SandFly Pro**, dan perintah kontrol jarak jauh. **Mulai atau hentikan tugas agen AI** ada di kategori **SandFly**. Lihat [](#pro).
@@ -190,14 +191,14 @@ Layar ini memiliki item berikut:
 
 1. Buka **Layanan AI** lalu buka setelan layanan tertentu, misalnya **Setelan Claude**.
 2. Untuk **Layanan lainnya**, pilih **Alamat** lalu masukkan alamat layanan yang memiliki API obrolan kompatibel OpenAI dan menerima input gambar. Alamat harus diawali dengan `https://`.
-3. Pilih item kunci API, seperti **Kunci API Claude**. Jika layanan menyediakannya, pilih **Dapatkan kunci** untuk membuat kunci di situs web layanan. Tempel kunci lalu pilih **Simpan**.
+3. Pilih item kunci API, seperti **Kunci API Claude**. Jika layanan menyediakannya, pilih **Dapatkan kunci** untuk membuat kunci di situs web layanan. Setiap item kunci API menerima beberapa kunci, satu per kotak. **Tempel kunci** menambahkan kunci di papan klip, satu per baris, masing-masing di kotaknya sendiri. Saat sebuah kunci mencapai batas penggunaannya, SandFly memakai kunci berikutnya; kunci yang batas hariannya tercapai dipakai lagi setelah tengah malam waktu Pasifik. Batas berlaku untuk setiap proyek layanan, sehingga kunci dari proyek yang sama berbagi satu batas. Ketentuan beberapa layanan tidak mengizinkan penggunaan lebih banyak kunci atau akun untuk melewati batasnya. Pilih **Simpan**.
 4. Pilih item model, seperti **Model Claude**. SandFly mengambil daftar model untuk kunci Anda. Pilih salah satu model, atau pilih **Masukkan nama model** lalu ketik namanya. Jika daftar tidak dapat diambil, SandFly menjelaskan alasannya dan membuka kolom untuk nama model.
 
 Kolom **Telusuri model** di atas daftar, di sini dan di **Setelan Gemini**, hanya menampilkan model yang nama atau ID-nya memuat setiap kata yang Anda ketik, dan SandFly mengucapkan jumlah model yang ditemukan. **Otomatis**, **Tidak ada**, dan **Masukkan nama model** hanya tercantum selama kolom kosong.
 
 Daftar ini hanya menampilkan model yang menjawab permintaan chat. Jika layanan menyebutkan model mana yang menerima gambar, daftar juga dibatasi pada model tersebut. Model untuk ucapan, transkripsi, pembuatan gambar, embedding, dan moderasi tidak dicantumkan. Model yang sedang digunakan selalu dicantumkan. Untuk memakai model yang tidak tercantum, pilih **Masukkan nama model**.
 
-Suatu layanan dianggap sudah disiapkan setelah memiliki alamat, kunci API, dan model. SandFly langsung memakai layanan yang baru disiapkan jika belum ada layanan lain yang digunakan. Untuk menghapus kunci, kosongkan kolom lalu pilih **Simpan**. Jika layanan yang sedang digunakan kehilangan kunci atau modelnya, SandFly beralih ke layanan berikutnya yang sudah disiapkan. Jika tidak ada, SandFly beralih ke **Tidak ada**.
+Suatu layanan dianggap sudah disiapkan setelah memiliki alamat, kunci API, dan model. SandFly langsung memakai layanan yang baru disiapkan jika belum ada layanan lain yang digunakan. Untuk menghapus kunci, kosongkan kotaknya lalu pilih **Simpan**. Jika layanan yang sedang digunakan kehilangan kunci atau modelnya, SandFly beralih ke layanan berikutnya yang sudah disiapkan. Jika tidak ada, SandFly beralih ke **Tidak ada**.
 
 Kunci API hanya tersimpan di ponsel. Setelan yang diekspor tidak menyertakannya. Lihat [](#profiles).
 

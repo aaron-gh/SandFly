@@ -40,7 +40,7 @@ SandFly 显示“正在检查更新”，随后显示以下之一：
 
 设置 > **更新和安装** > **自动安装更新**下载并安装新构建，不显示 **SandFly 有可用更新**通知。它默认关闭。SandFly 开启期间，设备充电、空闲、屏幕关闭且位于不限流量的网络（如 Wi-Fi）上时，它最多每小时检查一次新构建，并在屏幕保持关闭期间安装。**开发版**的适用方式与其他检查相同。
 
-构建只有在 Android 无需安装提示即可安装时，才以此方式安装：在 Android 12 及更高版本上，SandFly 已安装过自身的一次更新之后；或开启**显示为从 Google Play 安装**且 Shizuku 运行时。否则 SandFly 显示 **SandFly 有可用更新**通知，与自动检查后相同。
+构建只有在 Android 无需安装提示即可安装时，才以此方式安装：在 Android 12 及更高版本上，SandFly 已安装过自身的一次更新之后；或 Shizuku 运行时。否则 SandFly 显示 **SandFly 有可用更新**通知，与自动检查后相同。
 
 ### 安装更新 {#updates-install}
 
@@ -48,6 +48,8 @@ SandFly 显示“正在检查更新”，随后显示以下之一：
 2. 首次安装时，Android 打开允许 SandFly 安装应用的设置，SandFly 显示“允许 SandFly 安装应用，然后再次尝试更新”。开启该设置，返回，并重复第 1 步。
 3. SandFly 显示“正在下载更新”，并在通知中显示下载进度：百分比，几秒后还有剩余时间，如“40%，还剩 1 分钟 20 秒”。
 4. 下载完成后，Android 安装提示打开。选择**更新**或**安装**。在 Android 12 及更高版本上，SandFly 安装过自身的一次更新后，后续更新无需提示即可安装。
+
+Shizuku 运行并允许 SandFly 时，SandFly 通过 Shizuku 安装更新，无需第 2 步和第 4 步。在 Android 拒绝安装或更新未验证开发者应用的情况下，此方式也有效。通过 Shizuku 安装失败时，SandFly 按上述方式安装。
 
 SandFly 以新构建重启，设置保持不变。如果安装提示未打开（如下载期间屏幕关闭），点击通知 **SandFly 更新已下载**。此通知在 10 分钟后消失。
 
@@ -81,7 +83,7 @@ adb install -r -i com.android.vending sandfly.apk
 
 ### Shizuku {#updates-shizuku}
 
-[Shizuku](https://shizuku.rikka.app) 是一个以 adb 权限为其他应用运行命令的应用。Shizuku 运行并允许 SandFly 时，SandFly 为自身授予 Android 仅通过 adb 给予的权限，并运行只有 adb 能运行的命令。SandFly 需要 Shizuku 11 版或更高版本。
+[Shizuku](https://shizuku.rikka.app) 是一个以 adb 权限为其他应用运行命令的应用。Shizuku 运行并允许 SandFly 时，SandFly 为自身授予 Android 仅通过 adb 给予的权限，并运行只有 adb 能运行的命令。SandFly 需要 Shizuku 11 版或更高版本。在部分联发科和传音手机上，Shizuku 13.6.0 无法启动 SandFly 的服务，SandFly 此时说“Shizuku couldn't start SandFly's service”（Shizuku 无法启动 SandFly 的服务）；Shizuku 13.5.4 在这些手机上可用。
 
 #### 设置 Shizuku {#updates-shizuku-setup}
 
@@ -105,11 +107,12 @@ SandFly 只自行请求一次 Shizuku 访问。此后，开启需要 Shizuku 的
 - SandFly 快速设置面板的开关，如 Wi-Fi、蓝牙、移动数据和飞行模式，以及其亮度、自动旋转、夜灯、额外调暗、颜色和显示大小控件。没有 Shizuku 或 root 时，部分开关改为打开系统设置。见 [](#display)。
 - 剪贴板历史记录只有通过 Shizuku 或 root，并开启历史记录**设置**中的**添加在其他应用中复制的内容**时，才添加在其他应用中复制的文本。见 [](#typing)。
 - 你浏览 Gboard 按键时，Gboard 只有通过 Shizuku 或 root 才播放自身的按键反馈，如**按键振动**。见 [](#typing)。
-- 运行其他无障碍服务的无障碍快捷方式的命令。见 [](#commands)。
+- 运行其他无障碍服务的无障碍快捷方式的命令。不使用无障碍按钮的无障碍服务（例如 TalkBack），在 SandFly 获得更改安全设置的权限后，无需 Shizuku 即可开启和关闭。见 [](#commands)。
 - **应用磁贴**和**系统磁贴**命令，以及快速设置面板设置中的**添加系统磁贴**。没有 Shizuku 或 root 时，磁贴只有位于系统快捷设置中才有效，**添加系统磁贴**查看系统快捷设置以查找磁贴。见 [](#commands-categories) 和 [](#display-quick-settings)。
 - 应用运行时添加的应用快捷方式，以及只有主屏幕应用可打开的快捷方式，只有通过 Shizuku 或 root 才列出。见 [](#gestures-app-shortcuts)。
 - 按键或在没有文本框处输入文本的脚本和宏，以及更改上述快速设置控件的宏步骤。见 [](#scripts) 和 [](#macros)。
 - 设置 > **通知** > **显示敏感通知内容**。需要 Android 15 或更高版本。见 [](#notifications-sensitive)。
+- 设置 > **输入** > **未连接耳机时朗读密码按键**需要更改安全设置的权限。见 [](#typing-password-keys)。
 - **重启手机**和**关闭手机**命令。没有 Shizuku 或 root 时，它们打开电源菜单。见 [](#commands-categories)。
 - SandFly Pro 远程控制的触摸模式，只有被控手机上有 Shizuku 或 root 时，才将触摸发送到被控手机屏幕，并传送其全部音频和麦克风。见 [](#pro-remote)。
 - SandFly Pro 智能体只有通过 Shizuku，才能在没有文本框的应用中输入，并按返回、主屏幕和 Enter 以外的按键。见 [](#pro-agent-limits)。
@@ -142,7 +145,7 @@ SandFly 在 Shizuku 或 root 已允许时启动，会为自身授予你已开启
   adb shell appops set io.github.aaron_gh.sandfly RECEIVE_SENSITIVE_NOTIFICATIONS allow
   ```
 
-- 移动 Backtalk Aaron 的无障碍快捷方式。见 [](#getting-started-backtalk)。
+- **未连接耳机时朗读密码按键**、移动 Backtalk Aaron 的无障碍快捷方式（见 [](#getting-started-backtalk)），以及无需 Shizuku 开启和关闭无障碍服务：
 
   ```
   adb shell pm grant io.github.aaron_gh.sandfly android.permission.WRITE_SECURE_SETTINGS

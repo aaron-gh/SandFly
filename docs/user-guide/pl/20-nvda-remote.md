@@ -21,7 +21,13 @@ Komputer, który uruchamia własny serwer w NVDA, działa tak samo: w **Serwer p
 
 Gdy serwer przekaźnikowy wysyła wiadomość, SandFly ją wypowiada po „Wiadomość serwera”, raz dla każdej nowej wiadomości z tego serwera albo za każdym razem, gdy serwer oznacza wiadomość do pokazywania za każdym razem.
 
-Polecenia **Połącz lub rozłącz NVDA Remote** i **Przełącz wprowadzanie NVDA Remote między telefonem a komputerem** są w kategorii **SandFly** w **Polecenia**. Domyślnie nie mają gestów ani klawiszy. Zobacz [](#commands).
+Polecenia **Połącz lub rozłącz NVDA Remote**, **Połącz przez link NVDA Remote**, **Przełącz wprowadzanie NVDA Remote między telefonem a komputerem** i **Włącz lub wyłącz klawisze gestów NVDA Remote** są w kategorii **SandFly** w **Polecenia**. Domyślnie nie mają gestów ani klawiszy. Zobacz [](#commands).
+
+### Połącz za pomocą linku {#nvda-remote-link}
+
+NVDA może skopiować link do swojego połączenia, np. `nvdaremote://nvdaremote.com:6837?key=abc&mode=follower`, aby wysłać go osobie, która się łączy. **Połącz przez link NVDA Remote** znajduje taki link w tekście elementu z fokusem, np. wiadomości, a jeśli go tam nie ma, w schowku, i łączy się z jego serwerem przekaźnikowym, portem, kluczem kanału i trybem. Link nie jest zapisywany: ustawienia **NVDA Remote** pozostają bez zmian. Trwająca sesja najpierw się kończy. Bez prawidłowego linku SandFly odczytuje „Brak linku NVDA Remote w elemencie z fokusem ani w schowku”.
+
+Gdy tryb z linku pozwala komputerowi sterować tym telefonem, SandFly najpierw pyta „Zezwolić serwerowi” z nazwą serwera przekaźnikowego i „na sterowanie tym telefonem?”. **Tak** łączy, a **Nie** niczego nie łączy. Link, który pozwala temu telefonowi sterować komputerem, łączy bez pytania.
 
 ### Ustawienia NVDA Remote {#nvda-remote-settings}
 
@@ -30,9 +36,18 @@ Polecenia **Połącz lub rozłącz NVDA Remote** i **Przełącz wprowadzanie NVD
 - **Port**: port serwera przekaźnikowego. Domyślnie 6837.
 - **Klucz kanału**: klucz kanału, ten sam co w NVDA. Klucz jest przechowywany tylko na tym telefonie: eksportowane ustawienia, synchronizacja ustawień i profile ustawień go pomijają.
 - **Tryb**: **Komputer steruje tym telefonem** lub **Ten telefon steruje komputerem**. Domyślnie **Komputer steruje tym telefonem**.
+- **Profile połączeń**: zapisane połączenia, każde z własnym serwerem przekaźnikowym, portem, kluczem kanału i trybem. Zobacz [](#nvda-remote-profiles).
+- **Używaj klawiszy gestów**: włącza lub wyłącza klawisze gestów, gdy ten telefon steruje komputerem. Zobacz [](#nvda-remote-gesture-keys).
+- **Klawisze gestów**: klawisz, który każdy gest wysyła do komputera, gdy klawisze gestów są włączone.
 - **Łącz po uruchomieniu SandFly**: łączy po uruchomieniu SandFly, gdy klucz kanału jest ustawiony. Domyślnie wyłączone.
 
-Zmiany obowiązują od następnego połączenia NVDA Remote.
+Zmiany ustawień połączenia obowiązują od następnego połączenia NVDA Remote.
+
+### Profile połączeń {#nvda-remote-profiles}
+
+Profile połączeń przechowują ustawienia kilku komputerów lub serwerów. W **NVDA Remote** > **Profile połączeń** pozycja **Dodaj profil połączenia** dodaje profil z serwerem przekaźnikowym, portem, kluczem kanału i trybem z ekranu **NVDA Remote**. Wybierz profil, aby zmienić jego **Serwer przekaźnikowy**, **Port**, **Klucz kanału** i **Tryb**, użyć **Zmień nazwę** lub **Usuń** albo **Połącz** z jego użyciem.
+
+Gdy masz profile połączeń, **Połącz** na ekranie **NVDA Remote** pyta, które połączenie nawiązać: **Domyślny**, czyli ustawienia ekranu **NVDA Remote**, albo profil. **Połącz** pokazuje ostatnio wybrane połączenie. Używają go też **Połącz lub rozłącz NVDA Remote** i **Łącz po uruchomieniu SandFly**. Klucze kanałów profili są przechowywane tylko na tym telefonie, tak jak klucz kanału z ekranu **NVDA Remote**: eksportowane ustawienia, synchronizacja ustawień i profile ustawień zawierają profile bez ich kluczy.
 
 ### Bezpieczeństwo {#nvda-remote-security}
 
@@ -97,12 +112,33 @@ To, co mówi NVDA, mówi SandFly. Gdy NVDA zmienia język, SandFly wypowiada tę
 
 **Przełącz wprowadzanie NVDA Remote między telefonem a komputerem** zatrzymuje klawisze i gesty na telefonie albo ponownie wysyła je do komputera, a SandFly mówi „Wprowadzanie na telefonie” lub „Wprowadzanie na komputerze”. Klawisze przytrzymane na komputerze są zwalniane, gdy wprowadzanie przełącza się na telefon. Skrót klawiszowy polecenia NVDA Remote zostaje na telefonie, podobnie jak klawisz SandFly, gdy jeden z tych skrótów go używa. W drugim trybie polecenie mówi „Dostępne tylko wtedy, gdy ten telefon steruje komputerem”.
 
+#### Klawisze gestów {#nvda-remote-gesture-keys}
+
+Gdy klawisze gestów są włączone, gesty wysyłają klawisze do komputera, więc z NVDA można korzystać bez klawiatury. Każdy gest z klawiszem w **NVDA Remote** > **Klawisze gestów** wysyła ten klawisz zamiast uruchamiać swoje polecenie. Gesty bez klawisza uruchamiają swoje polecenia jak wcześniej. Domyślnie:
+
+| Gest | Klawisze |
+| --- | --- |
+| Przesunięcie w prawo | Strzałka w prawo |
+| Przesunięcie w lewo | Strzałka w lewo |
+| Przesunięcie w górę | Strzałka w górę |
+| Przesunięcie w dół | Strzałka w dół |
+| Dwukrotne stuknięcie | Enter |
+| Przesunięcie dwoma palcami w prawo | Tab |
+| Przesunięcie dwoma palcami w lewo | Shift+Tab |
+| Stuknięcie dwoma palcami | Escape |
+
+Aby włączyć lub wyłączyć klawisze gestów, uruchom **Włącz lub wyłącz klawisze gestów NVDA Remote** albo wybierz **Używaj klawiszy gestów** w **NVDA Remote**. SandFly odczyta „Klawisze gestów włączone” lub „Klawisze gestów wyłączone”. Włączenie klawiszy gestów przełącza też wprowadzanie na komputer. Gdy wprowadzanie trafia do telefonu, gesty uruchamiają swoje polecenia na telefonie. Klawisze gestów wyłączają się, gdy komputer opuści kanał, gdy połączenie zostanie przerwane i gdy NVDA Remote się rozłączy.
+
+Gest, który uruchamia polecenie NVDA Remote, zawsze uruchamia je na telefonie, także gdy ma klawisz w **Klawisze gestów**. Aby móc wyłączyć klawisze gestów gestem, przypisz gest do **Włącz lub wyłącz klawisze gestów NVDA Remote** przed ich włączeniem. Bez gestu dla polecenia NVDA Remote klawisze gestów pozostają wyłączone, a SandFly odczytuje „Najpierw przypisz gest do polecenia Włącz lub wyłącz klawisze gestów NVDA Remote”.
+
+**Klawisze gestów** pokazuje gesty w kategoriach ekranu **Gesty** oprócz stuknięć w tył urządzenia, potrząśnięcia i gestów na czytniku linii papilarnych. Wybierz gest, potem klawisz, a potem klawisze modyfikujące naciskane razem z nim: **NVDA**, **Ctrl**, **Alt**, **Shift** i **Windows**. Na przykład **NVDA** ze **Strzałka w dół** to czytanie wszystkiego w układzie stacjonarnym NVDA. **NVDA** jest wysyłany jako Insert. Klawisze klawiatury numerycznej są wysyłane jak przy wyłączonym Num Lock, tak jak używa ich układ stacjonarny NVDA. **Nieprzypisany** usuwa klawisz z gestu. **Wykonaj gest** otwiera gest, który wykonasz, a **Przywróć domyślne klawisze gestów** przywraca gestom domyślne klawisze. Gdy klawisze gestów są włączone, przesunięcia dwoma palcami z klawiszem są przejmowane od aplikacji, także tam, gdzie **Obsługuj przesunięcia dwoma palcami w SandFly** jest wyłączone.
+
 ### Ograniczenia {#nvda-remote-limitations}
 
 - NVDA Remote i zdalne sterowanie SandFly Pro nie działają jednocześnie. Podczas zdalnego sterowania NVDA Remote się nie łączy, a SandFly mówi „Niedostępne, gdy działa zdalne sterowanie”. Gdy zdalne sterowanie się zaczyna, NVDA Remote się rozłącza.
 - Brajl nie jest przesyłany: tekst monitora brajlowskiego NVDA nie dociera do telefonu, a tekst SandFly nie dociera do NVDA.
 - Dźwięki i wibracje SandFly nie są wysyłane do NVDA. Pliki dźwiękowe NVDA, na przykład dźwięk trybu przeglądania, nie są odtwarzane na telefonie.
-- Dotknięcia ekranu telefonu nie są wysyłane do komputera.
+- Dotknięcia ekranu telefonu nie są wysyłane do komputera jako dotknięcia. Gesty wysyłają klawisze tylko przez powyższe polecenia i klawisze gestów.
 - Wstrzymanie mowy na komputerze zatrzymuje mowę na telefonie.
 - Ctrl+Alt+Delete z NVDA nic nie robi na telefonie.
 - Telefon sam nie uruchamia serwera przekaźnikowego.

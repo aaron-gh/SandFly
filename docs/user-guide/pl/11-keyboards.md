@@ -222,6 +222,8 @@ Gdy wyszukiwanie aplikacji jest otwarte, klawisze nie trafiają do aplikacji na 
 
 O wyszukiwaniu aplikacji na monitorze brajlowskim przeczytasz w [](#braille-commands-apps).
 
+Wpisywanie polecenia głosowego na klawiaturze opisuje [](#voice-commands-typed).
+
 ### Ćwiczenie klawiatury {#keyboards-practice}
 
 Gdy ćwiczenie klawiatury jest włączone, SandFly odczytuje każdy naciśnięty klawisz i polecenie, które ten klawisz uruchamia, ale niczego nie wykonuje. Klawisze nie trafiają do aplikacji. W ten sposób poznasz klawisze klawiatury i skróty używanej mapy.
@@ -256,7 +258,7 @@ Domyślne skróty polecenia **Włącz lub wyłącz tryb przeglądania** zależą
 | **Klawiatura telefonu: pojedyncze klawisze** | Dwa naciśnięcia modyfikatora SandFly; modyfikator SandFly + Q, gdy modyfikatorem SandFly jest Alt |
 | **Klawiatura telefonu: jedna ręka** | Przytrzymanie modyfikatora SandFly |
 
-SandFly odczyta „Tryb przeglądania włączony” albo „Tryb przeglądania wyłączony”. Aby zamiast tego odtwarzać dźwięk, w opcji **Szczegółowość** > **Informuj o włączeniu lub wyłączeniu trybu przeglądania** wybierz **Odtwórz dźwięk**.
+SandFly odczyta „Tryb przeglądania włączony” albo „Tryb przeglądania wyłączony”. Aby zamiast tego odtwarzać dźwięk, w opcji **Szczegółowość** > **Informuj o włączeniu lub wyłączeniu trybu przeglądania** wybierz **Odtwórz dźwięk** albo **Odtwórz dźwięk i odczytuj**, aby mieć jedno i drugie.
 
 W mapach telefonu z klawiaturą polecenia wymagające trybu przeglądania w pozostałych mapach działają także bez niego. W mapie pojedynczych klawiszy telefonu tryb przeglądania zmienia działanie liter: B, C, D, I, K, L, R, T, U, V, X i cyfry od 1 do 6 przenoszą tak jak w trybie przeglądania mapy SandFly, a H, F, E i G przechodzą do nagłówka, kontrolki, pola edycji i grafiki w trybie przeglądania i poza nim. Modyfikator SandFly z jedną z tych liter uruchamia skrót spoza trybu przeglądania, np. modyfikator SandFly + B przenosi na dół ekranu, a modyfikator SandFly + K przechodzi według opcji sterowania czytaniem. K i Shift + K w trybie przeglądania to na ekranie **Skróty klawiszowe** polecenia **Przejdź do następnego linku — drugi skrót** i **Przejdź do poprzedniego linku — drugi skrót**. Mapa jednej ręki telefonu ma te same litery, ale zamiast Shift z literą przejście wstecz to przytrzymanie litery, np. przytrzymanie B przechodzi do poprzedniego przycisku; aby uruchomić skrót litery poza trybem przeglądania, wyłącz tryb przeglądania. Zobacz [](#keyboards-phones).
 
@@ -451,7 +453,7 @@ Menu **Pisanie** > **Klawiatura fizyczna** pojawia się po podłączeniu klawiat
 - **Wpisywanie po przytrzymaniu klawisza** określa, jaki znak klawiatura SandFly wpisuje po przytrzymaniu klawisza.
 - **Znaki wpisywane dwukrotnym naciśnięciem** określają, co klawiatura SandFly wpisuje po naciśnięciu klawisza dwa razy. Zobacz [](#keyboards-double-press).
 - **Podwójna spacja wstawia kropkę** sprawia, że dwukrotna spacja po słowie wpisuje kropkę i spację. Działa z klawiaturą SandFly i domyślnie jest wyłączona.
-- **Wprowadzanie brajlem**, **Naciśnięcia klawiszy brajlowskich** i **Klawisze brajlowskie** sprawiają, że sześć klawiszy wpisuje komórki brajlowskie klawiaturą SandFly. Opcja **Wprowadzanie brajlem** jest domyślnie wyłączona. Zobacz [](#keyboards-braille-input).
+- **Wprowadzanie brajlem**, **Naciśnięcia klawiszy brajlowskich** i **Klawisze brajlowskie** sprawiają, że sześć klawiszy wpisuje komórki brajlowskie. Opcja **Wprowadzanie brajlem** jest domyślnie wyłączona. Zobacz [](#keyboards-braille-input).
 - **Skróty UEB** i **Skróty** sprawiają, że spacja lub Enter po skrócie wpisuje tekst, który skrót oznacza, np. today zamiast td. Działa z klawiaturą SandFly. **Skróty UEB** jest domyślnie wyłączone. Zobacz [](#keyboards-abbreviations).
 - **Autokorekta**, **Podpowiedzi słów**, **Podpowiedzi następnego słowa**, **Odczytuj podpowiedź**, **Enter wpisuje wypowiedzianą podpowiedź**, **Język listy słów** i **Usuń zapamiętane słowa** dotyczą poprawek i podpowiedzi dla słowa wpisywanego klawiaturą SandFly oraz słów, które prawdopodobnie wystąpią dalej. **Autokorekta**, **Podpowiedzi słów** i **Podpowiedzi następnego słowa** są domyślnie wyłączone. Zobacz [](#keyboards-word-suggestions).
 - **Języki klawiatury**: języki, między którymi Ctrl + spacja przełącza klawiaturę SandFly. Domyślnie żaden. Zobacz [](#keyboards-languages).
@@ -507,7 +509,7 @@ Ta funkcja jest pomijana w polach haseł.
 
 #### Wpisywanie brajlem {#keyboards-braille-input}
 
-Gdy włączysz **Pisanie** > **Klawiatura fizyczna** > **Wprowadzanie brajlem**, sześć klawiszy klawiatury fizycznej to klawisze brajlowskie, a klawiatura SandFly wpisuje nimi brajl. Komórki przechodzą przez tablicę brajlowską i stopień brajla klawiatury brajlowskiej, więc brajl skrótowy działa jak na ekranie. Zobacz [](#braille-keyboard-languages). Domyślnie wpisywanie brajlem jest wyłączone.
+Gdy włączysz **Pisanie** > **Klawiatura fizyczna** > **Wprowadzanie brajlem**, sześć klawiszy klawiatury fizycznej to klawisze brajlowskie, które wpisują brajl w polach tekstowych. Na Androidzie 13 i nowszym działa to z każdą używaną klawiaturą, a na Androidzie 12 i starszym wymaga klawiatury SandFly. Komórki przechodzą przez tablicę brajlowską i stopień brajla klawiatury brajlowskiej, więc brajl skrótowy działa jak na ekranie. Zobacz [](#braille-keyboard-languages). Domyślnie wpisywanie brajlem jest wyłączone.
 
 **Klawisze brajlowskie** określa, które klawisze są punktami:
 
@@ -540,6 +542,8 @@ Skrót wpisany małymi literami jest rozwijany bez zmian. Skrót wpisany wielką
 Aby cofnąć rozwinięcie, naciśnij Backspace zaraz po nim. Skrót wraca w wpisanej postaci, ze spacją, a SandFly mówi „td, rozwinięcie cofnięte”.
 
 Gdy **Odczytuj podpowiedź** jest włączone, klawiatura wypowiada tekst skrótu podczas jego wpisywania. **Autokorekta** zostawia skróty bez zmian. Skróty nie działają w polach haseł, adresów e-mail, adresów internetowych i liczb ani w polach oznaczonych jako bez podpowiedzi.
+
+Gdy włączona jest opcja **Brajl** > **Klawiatura brajlowska** > **Rozwijaj skróty**, ekranowa klawiatura brajlowska również rozwija Twoje skróty, bez skrótów UEB. Zobacz [](#braille-keyboard-abbreviations).
 
 #### Wyszukuj emotikony i wybieraj symbole {#keyboards-emoji}
 
@@ -611,7 +615,7 @@ Bez strzałek użyj poleceń **Następna podpowiedź słowa**, **Poprzednia podp
 
 Aby pisać klawiaturą SandFly w kilku językach, zaznacz co najmniej dwa języki w **Pisanie** > **Klawiatura fizyczna** > **Języki klawiatury**. Są to języki list słów.
 
-Gdy klawiatura SandFly wpisuje tekst w polu tekstowym, Ctrl + spacja przełącza na następny z tych języków, a Ctrl + Shift + spacja na poprzedni. SandFly odczytuje nazwę języka, np. „Español”. Język staje się **Język listy słów**, więc autokorekta i podpowiedzi słów używają jego słów, podobnie jak sprawdzanie pisowni, gdy **Język sprawdzania pisowni** ma wartość **Taki sam jak język listy słów**.
+Gdy klawiatura SandFly wpisuje tekst w polu tekstowym, Ctrl + spacja przełącza na następny z tych języków, a Ctrl + Shift + spacja na poprzedni. SandFly odczytuje nazwę języka, np. „Español”. Język staje się **Język listy słów**, więc autokorekta i podpowiedzi słów używają jego słów, podobnie jak sprawdzanie pisowni, gdy **Język sprawdzania pisowni** ma wartość **Taki sam jak język listy słów**. Echo klawiatury dla wpisywanych i usuwanych znaków i słów jest odczytywane głosem danego języka, gdy ten język jest w **Mowa** > **Głosy dla poszczególnych języków** i włączona jest opcja **Automatycznie przełączaj język**. Zobacz [](#speech-voices-by-language).
 
 W Androidzie 14 i nowszym klawiatura SandFly ma w systemowym przełączniku klawiatur osobną pozycję dla każdego z tych języków, a układ klawiatury fizycznej zmienia się razem z językiem. **Język listy słów**, który nie jest zaznaczony, zmienia się na pierwszy zaznaczony język. Dla klawiatury bez własnego układu Android wybiera układ języka, np. hiszpański dla Español. Aby wybrać inny, otwórz **Pisanie** > **Klawiatura fizyczna** > **Ustawienia klawiatury fizycznej Androida**, wybierz klawiaturę i wybierz układ dla każdego języka klawiatury SandFly. Wybranie języka klawiatury SandFly w systemowym przełączniku klawiatur również zmienia język. We wcześniejszych wersjach Androida układ ustawiony w ustawieniach Androida jest taki sam dla każdego języka.
 

@@ -130,6 +130,7 @@ Estes comandos estão na categoria **Descrições de imagens e da tela** em **Co
 - **Ler texto na imagem** e **Ler texto na tela**: leem o texto do item em foco ou da tela inteira. Consulte [](#descriptions-read-text).
 - **Ler legendas** e **Ler legendas no item em foco**: ativam ou desativam a leitura de legendas. Consulte [](#descriptions-subtitles).
 - **Compartilhar imagem do item em foco** e **Compartilhar captura de tela**: tiram uma captura de tela do item em foco ou da tela inteira e abrem com ela a planilha de compartilhamento do Android, para enviá-la a outro app. Requer Android 11 ou posterior. As janelas seguras aparecem pretas na captura de tela.
+- **Salvar captura de tela do item em foco**: salva uma captura de tela do item em foco como uma imagem PNG em Pictures/Screenshots, onde a galeria a mostra com as outras capturas de tela. O SandFly diz "Captura de tela salva" ou "Falha na captura de tela". Requer Android 11 ou posterior. No Android 14 e posterior, o SandFly diz "Este app bloqueia capturas de tela" em vez de salvar a imagem de uma janela segura; antes do Android 14, as janelas seguras aparecem pretas na imagem.
 - **Informar uma resposta da IA**: abre um relatório de problema com o último texto que um modelo de IA deu, como uma descrição ou uma resposta. Consulte [](#help).
 
 Com o SandFly Pro, a categoria também tem os comandos do SandFly Pro: os comandos de reconhecimento de tela, **Explorar tela**, **Explorar imagem**, **Digitar tarefa do agente de IA**, **Criar um script com o SandFly Pro** e os comandos de controle remoto. **Iniciar ou parar tarefa do agente de IA** está na categoria **SandFly**. Consulte [](#pro).
@@ -190,14 +191,14 @@ A tela tem estes itens:
 
 1. Vá para **Serviços de IA** e abra os ajustes de um serviço, como **Configurações do Claude**.
 2. Para **Outro serviço**, escolha **Endereço** e digite o endereço de um serviço com uma API de bate-papo compatível com a OpenAI e entrada de imagem. O endereço deve começar com `https://`.
-3. Escolha o item da chave de API, como **Chave de API do Claude**. Escolha **Obter uma chave** para abrir o site do serviço e criar uma chave, quando o serviço oferece uma. Cole a chave e escolha **Salvar**.
+3. Escolha o item da chave de API, como **Chave de API do Claude**. Escolha **Obter uma chave** para abrir o site do serviço e criar uma chave, quando o serviço oferece uma. Cada item de chave de API aceita várias chaves, uma por caixa. **Colar chaves** adiciona as chaves da área de transferência, uma por linha, cada uma na própria caixa. Quando uma chave atinge o limite de uso dela, o SandFly usa a próxima chave; uma chave cujo limite diário foi atingido volta a ser usada depois da meia-noite no horário do Pacífico. Os limites valem para cada projeto de um serviço, então chaves do mesmo projeto compartilham um limite. Os termos de alguns serviços não permitem usar mais chaves ou contas para contornar os limites deles. Escolha **Salvar**.
 4. Escolha o item do modelo, como **Modelo Claude**. O SandFly obtém a lista de modelos para a sua chave. Escolha um modelo ou escolha **Insira um nome de modelo** e digite-o. Quando a lista não pode ser obtida, o SandFly mostra o motivo e abre um campo para o nome do modelo.
 
 O campo **Buscar modelos** acima da lista, aqui e em **Configurações do Gemini**, mostra somente os modelos cujo nome ou ID contém todas as palavras que você digita, e o SandFly diz quantos foram encontrados. **Automático**, **Nenhum** e **Insira um nome de modelo** aparecem somente enquanto o campo está vazio.
 
 A lista mostra somente modelos que respondem a solicitações de bate-papo e, quando o serviço informa quais modelos aceitam imagens, somente os que aceitam. Modelos para fala, transcrição, geração de imagens, embeddings e moderação não aparecem. O modelo em uso sempre aparece. Para usar um modelo que não está na lista, escolha **Insira um nome de modelo**.
 
-Um serviço está configurado quando tem um endereço, uma chave de API e um modelo. Se nenhum outro serviço está em uso, o SandFly usa um serviço assim que ele é configurado. Para remover uma chave, limpe o campo e escolha **Salvar**. Quando o serviço em uso perde a chave ou o modelo, o SandFly usa o próximo serviço configurado, ou **Nenhum**.
+Um serviço está configurado quando tem um endereço, uma chave de API e um modelo. Se nenhum outro serviço está em uso, o SandFly usa um serviço assim que ele é configurado. Para remover uma chave, limpe a caixa dela e escolha **Salvar**. Quando o serviço em uso perde a chave ou o modelo, o SandFly usa o próximo serviço configurado, ou **Nenhum**.
 
 As chaves de API ficam no telefone: os ajustes exportados não as incluem. Consulte [](#profiles).
 

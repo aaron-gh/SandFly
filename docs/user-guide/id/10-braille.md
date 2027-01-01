@@ -6,6 +6,7 @@ Setelan braille ada di **Braille** pada setelan SandFly. Layar ini berisi:
 
 - **Penampil braille**: lihat [](#braille-displays).
 - **Keyboard braille**: lihat [](#braille-keyboard). Jika perangkat tidak dapat melacak lima jari atau lebih secara bersamaan dan tidak ada penampil braille yang terhubung, item ini tidak tersedia, dengan ringkasan "Perangkat Anda tidak mendukung keyboard braille".
+- **Catatan braille**: lihat [](#braille-notes).
 - **Perintah braille**: lihat [](#braille-commands).
 - **Kamus braille** dan **Kamus simbol**: lihat [](#braille-dictionaries).
 
@@ -82,6 +83,8 @@ Tahan titik 5 dan 6 lalu geser untuk menelusuri saran isi otomatis dari aplikasi
 
 Setiap gerakan dengan titik yang ditahan juga berfungsi dengan titik padanan dari tangan lainnya, seperti titik 1, 2, dan 3 untuk titik 4, 5, dan 6. Geseran tetap dikenali meskipun menyimpang hingga sekitar 35 derajat dari arah horizontal atau vertikal.
 
+Satu sampai tiga titik dihitung sebagai ditahan jika tetap ditekan, tanpa jari yang ditambahkan atau diangkat, selama waktu yang disetel di **Braille** > **Keyboard braille** > **Penundaan tahan titik**, dari 250 ms hingga 1500 ms. Titik yang ditahan bergetar dan tidak mengetik apa pun. Dengan penundaan yang lebih singkat, gerakan dengan titik yang ditahan dimulai lebih cepat, tetapi titik yang Anda tekan lebih lama dari penundaan itu dianggap ditahan, bukan diketik. Nilai default, **Default sistem**, adalah **Penundaan sentuh lama** di setelan aksesibilitas Android.
+
 Geser ke atas dengan tiga jari membuka **Opsi keyboard braille**: **Beralih ke bahasa berikutnya**, **Beralih ke** **Braille** singkat atau tidak singkat, **Perbarui posisi titik**, **Tinjau gerakan**, **Buka tutorial**, dan **Setelan**.
 
 Di kolom tanpa tindakan khusus atau dengan tindakan kirim, seperti kolom pesan di Telegram, WhatsApp, dan Messages, Kirim teks menekan tombol kirim di sebelah kolom. Jika **Biarkan keyboard tetap terbuka setelah mengirim** aktif, keyboard braille tetap terbuka untuk pesan berikutnya. Di kolom lain, atau jika tidak ada tombol kirim, Kirim teks menjalankan tindakan kolom, seperti telusuri atau berikutnya, atau menekan Enter, lalu menyembunyikan keyboard braille agar fokus dapat berpindah.
@@ -96,7 +99,16 @@ Jika Anda menggeser ke kontrol lain sebelum keyboard braille terbuka, SandFly me
 4. Untuk **Ubah gerakan**, keyboard braille akan terbuka. Lakukan gerakan baru, lalu ulangi gerakan itu untuk mengonfirmasi. Untuk membatalkan, geser ke bawah dengan dua jari.
 5. Sebuah dialog juga menawarkan gerakan yang dicerminkan untuk tindakan tersebut. Pilih **Gunakan gerakan yang dicerminkan** atau **Lewati**.
 
-Jika gerakan baru sudah menjalankan tindakan lain, SandFly mengumumkan nama tindakan tersebut. Ulangi gerakan untuk menggantinya. **Reset semua gerakan** mengembalikan semua tindakan ke gerakan defaultnya.
+Geser dari titik, seperti **Geser ke kanan dari titik 4**, adalah geseran satu jari yang dimulai di tempat ketukan mengetik titik itu. Untuk memberikannya ke sebuah tindakan, pilih tindakan tersebut, lalu **Geser dari titik**, lalu arahnya, seperti **Geser ke kanan**, dan titiknya, seperti **Geser ke kanan dari titik 4**. Jika gerakan itu menjalankan tindakan atau perintah lain, SandFly menanyakan apakah akan menggantinya. Geser dari titik tidak memiliki tindakan sampai Anda memberikannya. Geser dari titik yang memiliki tindakan menjalankan tindakan itu, bukan tindakan geseran biasa; geseran biasa tetap memiliki tindakannya dari titik lain. Ini juga berlaku untuk gerakan satu tangan dan di perintah braille.
+
+Jika gerakan baru sudah menjalankan tindakan lain, SandFly mengumumkan nama tindakan tersebut. Ulangi gerakan untuk menggantinya. **Reset semua gerakan** mengembalikan semua tindakan ke gerakan defaultnya, dan menghapus perintah SandFly dari gerakan.
+
+Setiap geseran satu sampai empat jari, geser dari titik, atau geseran satu sampai tiga jari sambil menahan titik dengan tangan lainnya juga dapat menjalankan perintah SandFly apa pun, di keyboard braille dan di perintah braille. Berikan gerakan ke sebuah perintah di salah satu tempat berikut:
+
+- **Braille** > **Keyboard braille** > **Gerakan** > **Perintah SandFly**: pilih **Tambahkan perintah**, pilih perintahnya, lalu lakukan gerakan dua kali. Pilih perintah di daftar untuk mengubah gerakannya, memberinya geser dari titik, mengubah perintahnya, atau menghapusnya.
+- **Perintah** > sebuah perintah > **Gerakan braille**: pilih **Tambahkan gerakan braille** lalu lakukan gerakan di perintah braille, yang terbuka untuk itu. Lihat [](#commands).
+
+Gerakan yang diberi perintah tidak lagi menjalankan tindakan keyboard braille yang dimilikinya. Dengan tata letak slate atau **Susun sel satu titik per satu waktu** aktif, gerakan satu tangan memiliki perintahnya sendiri.
 
 #### Memperbarui posisi titik {#braille-keyboard-dot-positions}
 
@@ -155,7 +167,7 @@ Jika gabungan lebar tepi menutupi seluruh lebar atau tinggi keyboard, lebar tepi
 - **Bahasa pengetikan pilihan**: tabel yang digunakan keyboard saat pertama dibuka.
 - **Tingkat braille pilihan**: **Braille singkat** atau **Braille tidak singkat**. Nilai default adalah tidak singkat.
 
-Untuk beralih ke bahasa berikutnya saat mengetik, tahan titik 4, 5, dan 6 lalu geser ke bawah. SandFly memulihkan status braille singkat seperti saat terakhir Anda menggunakan bahasa tersebut, lalu mengumumkan bahasa dan tingkatnya. Ucapan beralih ke profil suara pertama Anda dalam bahasa baru. Jika tidak ada profil seperti itu, ucapan kembali ke **Default SandFly**. Braille Unicode tetap menggunakan suara yang sedang dipakai. Lihat [](#speech).
+Untuk beralih ke bahasa berikutnya saat mengetik, tahan titik 4, 5, dan 6 lalu geser ke bawah. SandFly memulihkan status braille singkat seperti saat terakhir Anda menggunakan bahasa tersebut, lalu mengumumkan bahasa dan tingkatnya. Ucapan beralih ke profil suara pertama Anda dalam bahasa baru. Jika tidak ada profil seperti itu, ucapan kembali ke **Default SandFly**. Braille Unicode tetap menggunakan suara yang sedang dipakai. Lihat [](#speech). Gema keyboard untuk karakter yang Anda ketik dan hapus dibacakan dengan suara bahasa tabel itu, jika bahasa tersebut ada di **Ucapan** > **Suara menurut bahasa** dan **Ganti bahasa secara otomatis** aktif. Lihat [](#speech-voices-by-language).
 
 **Braille** > **Keyboard braille** > **Bahasa** > **Tabel yang diimpor** mencantumkan tabel braille liblouis yang Anda impor dari file, beserta file yang disertakannya. Setiap tabel menjadi bahasa keyboard braille dan penampil braille.
 
@@ -216,6 +228,14 @@ Saat jumlah saran berubah selama Anda mengetik, SandFly mengucapkannya, seperti 
 
 SandFly menganggap jendela pop-up di atas aplikasi, seperti daftar pilihan, sebagai saran. Jika tidak ada pop-up, daftar pertama setelah kolom teks di jendela yang sama dianggap sebagai saran. Hanya saran di layar yang dapat dijangkau, tetapi jumlah yang diucapkan dapat mencakup saran di bagian bawah daftar yang belum tampil. Untuk mengubah gerakannya, buka **Braille** > **Keyboard braille** > **Gerakan** > **Kontrol dasar**.
 
+#### Singkatan {#braille-keyboard-abbreviations}
+
+Saat **Braille** > **Keyboard braille** > **Perluas singkatan** aktif, spasi atau baris baru yang diketik setelah sebuah singkatan menggantinya dengan teks yang diwakilinya, dan SandFly mengucapkan teks itu. Singkatan dibandingkan dengan teks hasil terjemahan braille, bukan dengan selnya, sehingga berfungsi di braille tidak singkat maupun singkat dengan tabel braille apa pun. Tanda baca dapat berada di antaranya: almt. yang diikuti spasi mengetikkan teksnya diikuti ". ". **Perluas singkatan** nonaktif secara default.
+
+Untuk membatalkan perluasan, geser ke kiri, gerakan hapus default, tepat setelahnya. Singkatan kembali seperti yang diketik, dengan spasi atau baris barunya, dan SandFly mengucapkan "almt, perluasan dibatalkan". **Kirim teks** membiarkan singkatan di akhir teks seperti yang diketik.
+
+**Braille** > **Keyboard braille** > **Singkatan** membuka daftar singkatan Keyboard SandFly, yang juga ada di **Mengetik** > **Keyboard fisik** > **Singkatan**: singkatan yang Anda tambahkan di sana berfungsi di kedua keyboard. Singkatan diperluas seperti di Keyboard SandFly, termasuk aturan untuk huruf kapital; lihat [](#keyboards-abbreviations). Kontraksi UEB dari Keyboard SandFly tidak digunakan, karena tabel braille memiliki kontraksinya sendiri. Singkatan tidak digunakan di kolom sandi, alamat email, alamat web, dan angka, juga di kolom yang ditandai tanpa saran.
+
 #### Setelan keyboard braille lainnya {#braille-keyboard-settings}
 
 Di **Braille** > **Keyboard braille**:
@@ -228,6 +248,8 @@ Di **Braille** > **Keyboard braille**:
 - **Umumkan saran isi otomatis**: mengumumkan jumlah saran isi otomatis dari aplikasi saat jumlahnya berubah. Aktif secara default. Lihat [](#braille-keyboard-suggestions).
 - **Saran kata**: gerakan saran isi otomatis menelusuri koreksi dan kata yang lebih panjang untuk kata yang diketik jika aplikasi tidak menampilkan saran. Nonaktif secara default. Lihat [](#braille-keyboard-suggestions).
 - **Prediksi kata berikutnya**: saat **Saran kata** aktif, gerakan menelusuri kata yang mungkin muncul berikutnya setelah sebuah kata dan spasi. Nonaktif secara default. Lihat [](#braille-keyboard-suggestions).
+- **Perluas singkatan**: spasi atau baris baru setelah singkatan dari **Singkatan** menggantinya dengan teks yang diwakilinya. Nonaktif secara default. Lihat [](#braille-keyboard-abbreviations).
+- **Singkatan**: singkatan dan teks yang diwakili masing-masing, daftar yang sama seperti di **Mengetik** > **Keyboard fisik**. Lihat [](#braille-keyboard-abbreviations).
 - **Kembali ke keyboard sebelumnya**: saat Anda menyembunyikan keyboard braille dengan **Sembunyikan keyboard**, atau meninggalkan kolom teksnya, SandFly kembali ke keyboard yang Anda pakai sebelumnya. **Beralih ke keyboard berikutnya** juga kembali ke keyboard itu. Kirim teks, mematikan layar, dan memutar layar tidak mengganti keyboard. Buka kembali keyboard braille dengan **Ganti ke keyboard braille**. Setelan ini tidak berlaku saat penampil braille tersambung. Nonaktif secara default.
 - **Awali kalimat dengan huruf kapital**: mengetikkan huruf pertama kalimat sebagai huruf kapital, di awal kolom, setelah baris baru, dan setelah titik, tanda tanya, atau tanda seru yang diikuti spasi. Setelan ini tidak mengubah kolom sandi, alamat email, alamat web, atau angka. Nonaktif secara default.
 
@@ -237,7 +259,7 @@ Saat keyboard braille ditampilkan, gerakan hanya menjalankan perintah yang tidak
 
 ### Perintah braille {#braille-commands}
 
-Perintah braille memungkinkan Anda menjalankan perintah SandFly dengan mengetik sel braille di layar, seperti pada keyboard braille. Dari perintah braille Anda juga dapat mencari aplikasi berdasarkan nama, menemukan teks di layar, dan beralih ke keyboard braille. Perintah braille memerlukan Android 11 atau lebih baru, dan tidak tersedia di jam tangan.
+Perintah braille memungkinkan Anda menjalankan perintah SandFly dengan mengetik sel braille di layar, seperti pada keyboard braille. Dari perintah braille Anda juga dapat mencari aplikasi berdasarkan nama, menemukan teks di layar, dan mengetik di kolom teks. Perintah braille memerlukan Android 11 atau lebih baru, dan tidak tersedia di jam tangan.
 
 #### Menggunakan perintah braille {#braille-commands-use}
 
@@ -250,29 +272,49 @@ Bunyi lonceng diputar, lalu SandFly mengumumkan "Perintah braille" beserta nama 
 
 Perintah braille tetap terbuka setelah setiap perintah, hingga Anda menggeser ke bawah dengan dua jari atau layar mati. Perintah yang membuka menu atau dialog SandFly akan menutup perintah braille. Perintah braille tidak tampil di atas layar kunci.
 
-Tahan titik 4, 5, dan 6 lalu geser ke kiri untuk beralih ke mode berikutnya. Urutannya dari perintah braille ke pencarian aplikasi, lalu ke keyboard braille jika kolom teks sedang diedit. Jika tidak ada kolom teks yang sedang diedit, mode kembali ke perintah braille. Saat Anda membuka kolom teks dari perintah braille, keyboard braille akan terbuka, dan perintah braille tampil kembali saat keyboard braille ditutup.
+Tahan titik 4, 5, dan 6 lalu geser ke kiri untuk beralih ke mode berikutnya: dari perintah braille ke pencarian aplikasi, lalu ke mengetik jika kolom teks sedang diedit. Jika tidak ada kolom teks yang sedang diedit, mode kembali ke perintah braille.
 
-Sel defaultnya adalah:
+Di Android 13 dan yang lebih baru, titik-titik tetap berada di layar untuk mengetik. Saat kolom teks menerima input, seperti setelah Anda mengaktifkannya dengan titik 3 6, SandFly mengumumkan "Mengetik", dan sel diketik di kolom itu dengan tabel braille dan tingkat braille keyboard braille. Gerakannya sama dengan gerakan keyboard braille, dan gerakan yang diberi perintah SandFly menjalankan perintah itu; lihat [](#braille-keyboard-gestures). Saat kolom tidak lagi menerima input, perintah braille tampil kembali. Keyboard di layar lainnya tetap tersembunyi selama titik-titik ditampilkan, dan keyboard yang sedang digunakan tidak berubah.
+
+Di Android 12 dan versi sebelumnya, mengetik beralih ke keyboard braille, dan perintah braille tampil kembali saat keyboard braille ditutup.
+
+Di perintah braille, geser ke kanan dan ke kiri berpindah ke item berikutnya dan sebelumnya, geser ke atas dan ke bawah berpindah menurut kontrol pembacaan, geser ke kanan dan ke kiri dengan tiga jari memilih kontrol pembacaan, dan geser ke atas dengan tiga jari membuka menu SandFly, mengikuti gerakan keyboard braille untuk spasi, hapus, kursor, granularitas, dan opsi.
+
+Sel default adalah kombinasi Spasi dari penampil braille tanpa Spasi, sehingga sebuah sel menjalankan apa yang dijalankan Spasi dengan titik yang sama di penampil braille. Lihat [](#braille-displays-commands). Sel defaultnya adalah:
 
 | Sel | Perintah |
 | --- | --- |
-| Titik 4 | **Item berikutnya** |
 | Titik 1 | **Item sebelumnya** |
-| Titik 5 6 | **Kontrol pembacaan berikutnya** |
-| Titik 2 3 | **Kontrol pembacaan sebelumnya** |
-| Titik 5 | **Turunkan atau majukan kontrol pembacaan** |
-| Titik 2 | **Naikkan atau mundurkan kontrol pembacaan** |
-| Titik 3 6 | **Aktifkan** |
+| Titik 4 | **Item berikutnya** |
 | Titik 1 2 | **Kembali** |
-| Titik 1 2 5 | **Layar utama** |
+| Titik 1 6 | **Temukan teks sebelumnya** |
+| Titik 2 3 | **Kontrol pembacaan sebelumnya** |
+| Titik 2 5 | **Temukan teks berikutnya** |
+| Titik 2 6 | **Turunkan atau majukan kontrol pembacaan** |
+| Titik 3 4 | **Penelusuran layar** |
+| Titik 3 5 | **Naikkan atau mundurkan kontrol pembacaan** |
+| Titik 3 6 | **Aktifkan** |
+| Titik 4 5 | **Tekan Tab** |
+| Titik 5 6 | **Kontrol pembacaan berikutnya** |
+| Titik 1 2 3 | **Fokus pada item pertama di layar** |
 | Titik 1 2 4 | **Temukan teks** |
-| Titik 1 2 4 6 | **Temukan teks berikutnya** |
-| Titik 1 3 4 5 | **Temukan teks sebelumnya** |
-| Titik 1 2 3 5 | **Aplikasi terbaru** |
-| Titik 1 2 3 4 5 | **Setelan Cepat** |
-| Titik 2 3 4 5 | **Fokus pada item pertama di layar** |
-| Titik 1 5 | **Fokus pada item terakhir di layar** |
+| Titik 1 2 5 | **Layar utama** |
 | Titik 1 3 4 | **Buka menu SandFly** |
+| Titik 1 3 5 | **Gulir maju** |
+| Titik 1 5 6 | **Putar atau jeda media** |
+| Titik 2 3 4 | **Aktifkan atau nonaktifkan ucapan** |
+| Titik 2 4 5 | **Tekan Shift+Tab** |
+| Titik 2 4 6 | **Gulir mundur** |
+| Titik 3 5 6 | **Sentuh lama** |
+| Titik 4 5 6 | **Fokus pada item terakhir di layar** |
+| Titik 1 2 3 4 | **Semua aplikasi** |
+| Titik 1 2 3 5 | **Aplikasi terbaru** |
+| Titik 1 2 5 6 | **Jendela sebelumnya** |
+| Titik 1 3 4 5 | **Notifikasi** |
+| Titik 2 3 4 5 | **Jendela berikutnya** |
+| Titik 1 2 3 4 5 | **Setelan Cepat** |
+
+**Temukan teks**, **Temukan teks berikutnya**, **Temukan teks sebelumnya**, dan **Aktifkan** memakai sel yang tidak menjalankan apa pun di penampil braille.
 
 #### Mencari aplikasi {#braille-commands-apps}
 
@@ -281,6 +323,7 @@ Di pencarian aplikasi, ketik nama aplikasi dalam braille tidak singkat sesuai ba
 - Geser ke bawah atau ke atas untuk aplikasi berikutnya atau sebelumnya.
 - Geser ke kiri untuk menghapus sel terakhir, dan geser ke kiri dengan dua jari untuk mengosongkan.
 - Geser ke atas dengan dua jari untuk membuka aplikasi, atau geser ke atas dengan tiga jari untuk membukanya dalam layar terpisah. Jika Anda membuka pencarian aplikasi dari perintah braille, perintah braille tampil kembali di atas aplikasi.
+- Geser ke kanan untuk mencantumkan pintasan aplikasi, yang ditampilkan saat Anda menyentuh lama ikonnya di layar utama, seperti pesan baru. SandFly mengumumkan pintasan pertama, seperti "Tulis, 1 dari 3", atau "Tidak ada pintasan". Geser ke bawah atau ke atas untuk pintasan berikutnya atau sebelumnya, geser ke atas dengan dua jari untuk membukanya, dan geser ke kiri untuk kembali ke aplikasi. Mengetik sel juga kembali ke pencarian aplikasi. Pintasan yang ditambahkan aplikasi saat berjalan dicantumkan seperti pada perintah **Pintasan aplikasi**; lihat [](#gestures-app-shortcuts).
 - Tahan titik 4, 5, dan 6 lalu geser ke bawah untuk beralih ke bahasa keyboard braille berikutnya, seperti di keyboard braille. Sel yang sudah diketik dikosongkan.
 - Geser ke bawah dengan dua jari untuk menutup.
 
@@ -295,6 +338,18 @@ Pencarian aplikasi menutup setelah 15 detik tanpa sentuhan. Untuk membuka pencar
 3. Geser ke atas atau ke kanan dengan dua jari. Fokus berpindah ke item berikutnya yang memuat teks tersebut.
 
 Saat mencapai bagian bawah layar, **Temukan teks** melanjutkan pencarian dari atas, dan SandFly mengumumkan "Kembali ke awal". **Temukan teks berikutnya** dan **Temukan teks sebelumnya** kembali mencari teks yang sama setelah atau sebelum item yang difokuskan, tanpa kembali ke awal. Jika belum ada teks yang ditemukan, keduanya memulai seperti **Temukan teks**. Geser ke bawah dengan dua jari untuk keluar tanpa mencari. SandFly menyimpan teks pencarian sampai perintah braille ditutup.
+
+#### Mengetik perintah {#braille-commands-command-line}
+
+**Ketik perintah dalam braille**, di grup **Tindakan sistem** pada **Perintah**, menjalankan perintah suara yang diketik dalam braille. Perintah ini tidak memiliki gerakan secara default, dan Anda dapat memberinya sel braille. Lihat [](#braille-commands-cells).
+
+1. Jalankan **Ketik perintah dalam braille**. SandFly mengumumkan "Ketik perintah".
+2. Ketik perintah dalam braille tidak singkat, seperti "telepon Anna" atau nama makro. Geser ke kanan untuk spasi, geser ke kiri untuk menghapus, dan geser ke kiri dengan dua jari untuk mengosongkan. Tahan titik 4, 5, dan 6 lalu geser ke bawah untuk beralih ke bahasa keyboard braille berikutnya. Peralihan ini mengosongkan teks yang sudah diketik.
+3. Geser ke atas atau ke kanan dengan dua jari. Perintah dijalankan sama seperti kata-kata yang sama yang diucapkan sebagai perintah suara. Lihat [](#voice-commands-typed).
+
+Geser ke atas dengan satu jari untuk perintah yang diketik sebelumnya, dan lagi untuk yang lebih lama, lalu geser ke bawah untuk yang lebih baru. SandFly menyimpan 20 perintah terakhir yang diketik dalam braille atau di keyboard hingga SandFly berhenti.
+
+Geser ke bawah dengan dua jari untuk menutup tanpa menjalankan perintah, dan SandFly mengumumkan "Entri perintah ditutup". Jika Anda memulai dari perintah braille, perintah braille tampil kembali, juga setelah perintah dijalankan. Baris perintah menutup setelah 15 detik tanpa sentuhan.
 
 #### Mengubah sel {#braille-commands-cells}
 
@@ -321,6 +376,8 @@ Perintah **Pilih profil perintah braille**, **Profil perintah braille berikutnya
 
 SandFly menampilkan teks di penampil braille refreshable dan menerima perintah serta ketikan dari tombol-tombolnya. SandFly mendukung penampil braille yang terhubung melalui Bluetooth atau USB, serta penampil braille yang disediakan aplikasi lain.
 
+Di Android 13 dan yang lebih baru, apa yang Anda ketik di penampil braille masuk ke kolom teks yang difokuskan dengan keyboard apa pun yang sedang digunakan, dan menghubungkan penampil braille tidak mengganti keyboard. Di Android 12 dan versi sebelumnya, mengetik di penampil braille memerlukan keyboard braille, dan SandFly beralih ke keyboard braille saat penampil braille terhubung.
+
 #### Menghubungkan penampil braille {#braille-displays-connect}
 
 1. Buka **Braille** > **Penampil braille**.
@@ -330,7 +387,7 @@ SandFly menampilkan teks di penampil braille refreshable dan menerima perintah s
 
 Penampil braille di daftar berstatus **Aktif** saat terhubung, **Disimpan, tersedia** atau **Tersedia** saat siap dihubungkan, atau **Disimpan** saat berada di luar jangkauan. Pilih penampil braille tersimpan untuk **Putuskan** atau **Lupakan**. Saat **Hubungkan otomatis** aktif, penampil braille tersimpan terhubung secara otomatis saat berada di dekat perangkat. Setelan ini aktif secara default.
 
-Di Android 15 dan lebih baru, SandFly juga terhubung ke penampil braille yang menggunakan standar braille HID melalui Bluetooth. Daftar menampilkan setiap perangkat Bluetooth yang menyediakan HID, sehingga perangkat HID lain, seperti keyboard, dapat ikut muncul. Saat menghubungkan, SandFly memeriksa apakah perangkat tersebut memang penampil braille.
+Di Android 15 dan lebih baru, SandFly juga terhubung ke penampil braille yang menggunakan standar braille HID, melalui Bluetooth atau USB. Daftar menampilkan setiap perangkat Bluetooth yang menyediakan HID, sehingga perangkat HID lain, seperti keyboard, dapat ikut muncul. Saat menghubungkan, SandFly memeriksa apakah perangkat tersebut memang penampil braille. Perangkat USB yang tidak dikenal SandFly, tetapi mungkin penampil braille HID, terhubung saat dicolokkan selama **Gunakan penampil braille** aktif dan tidak ada penampil braille yang terhubung; Android meminta izin agar SandFly dapat menggunakannya. Keyboard dan mouse tidak dicoba.
 
 Penampil braille EuroBraille didukung, termasuk b.note, b.note 2, b.book, dan b.book 2, beserta keypad dan tombol navigasinya.
 
@@ -353,8 +410,10 @@ Di **Braille** > **Penampil braille**, grup **Bahasa dan perintah** berisi:
 - **Bahasa pembacaan pilihan** dan **Bahasa pengetikan pilihan**: tabel untuk teks yang ditampilkan pada penampil braille dan untuk pengetikan di atasnya. Saat Anda mengetik dalam braille Unicode, penampil braille menampilkan teks kolom dalam bahasa pembacaan.
 - **Tabel braille sekunder**: tabel kedua, dari **Bahasa**, untuk karakter yang tidak didefinisikan tabel bahasa pembacaan, seperti karakter Tionghoa dalam teks bahasa Inggris. Huruf lain dari aksara yang sama dalam kata yang memuat karakter tersebut, seperti kata Yunani yang beraksen, juga ditampilkan dengan tabel ini. Kolom teks, pengetikan, dan keyboard braille hanya menggunakan bahasa pembacaan dan bahasa pengetikan. **Tidak ada** secara default.
 - **Tingkat braille pilihan**: **Braille singkat** atau **Braille tidak singkat**.
+- **Tampilkan kata di kursor tanpa singkatan**: di braille singkat, menampilkan kata di kursor kolom teks dalam braille tidak singkat. Nonaktif secara default.
 - **Kode braille matematika**: **Nemeth** atau **UEB teknis**, untuk persamaan dan LaTeX di penampil braille. Defaultnya **Nemeth** jika bahasa perangkat Inggris (Amerika Serikat), dan **UEB teknis** untuk bahasa lain. Lihat [](#reading-math). Untuk menjelajahi persamaan dengan tombol penampil braille, lihat [](#reading-math-explore).
 - **Tampilkan LaTeX sebagai matematika**: menampilkan LaTeX di item yang bukan kolom teks sebagai braille matematika, yaitu Nemeth di antara indikator pembuka dan penutup Nemeth Code. Aktif secara default; jika nonaktif, LaTeX ditampilkan apa adanya.
+- **Tampilkan huruf bergaya sebagai huruf biasa**: menampilkan huruf dan angka yang diberi gaya dengan karakter Unicode, seperti huruf matematika tebal, miring, skrip, atau bergaris ganda (𝐁, 𝑥, ℝ), huruf lebar penuh, huruf dalam lingkaran, dan ligatur seperti ﬁ, sebagai huruf biasa. Tabel braille tidak memiliki sel untuk karakter ini. Aktif secara default. Kolom teks menampilkan teksnya apa adanya.
 - **Perintah penampil braille**: tombol untuk setiap perintah. Lihat [](#braille-displays-keys).
 - **Elemen braille**: singkatan yang ditampilkan penampil braille untuk item di layar, seperti "btn" untuk tombol atau "lnk" untuk tautan.
 - **Berlatih perintah penampil braille**: saat penampil braille terhubung, tekan sebuah tombol untuk mendengar perintahnya.
@@ -362,14 +421,186 @@ Di **Braille** > **Penampil braille**, grup **Bahasa dan perintah** berisi:
 Grup **Umum** berisi:
 
 - **Hubungkan otomatis**: lihat [](#braille-displays-connect).
-- **Sembunyikan keyboard virtual**: menyembunyikan keyboard di layar lainnya saat penampil braille terhubung. Keyboard braille tetap menampilkan bilahnya, karena ketikan dari penampil braille masuk ke kolom teks melalui keyboard ini. Nonaktif secara default.
+- **Sembunyikan keyboard virtual**: menyembunyikan keyboard di layar lainnya saat penampil braille terhubung. Di Android 12 dan versi sebelumnya, keyboard braille tetap menampilkan bilahnya, karena ketikan dari penampil braille masuk ke kolom teks melalui keyboard ini. Nonaktif secara default.
+- **Tampilkan ucapan di penampil braille**: penampil braille menampilkan apa yang diucapkan SandFly alih-alih item yang difokuskan, juga saat ucapan dinonaktifkan. Ucapan yang masuk antrean dalam 2 detik ditambahkan ke yang ditampilkan; ucapan lain menggantikannya. Kolom teks tetap menampilkan teksnya saat Anda mengetik di dalamnya. Perintah **Aktifkan atau nonaktifkan tampilkan ucapan di penampil braille**, di grup **Braille** pada **Perintah**, mengaktifkan dan menonaktifkannya. Nonaktif secara default.
+- **Braille mengikuti**: apa yang diikuti fokus braille, yaitu item yang ditampilkan penampil braille. Lihat [](#braille-displays-object-navigation).
+- **Nonaktifkan ucapan saat penampil braille terhubung**: ucapan SandFly nonaktif saat penampil braille terhubung, dan aktif kembali saat terputus, kecuali Anda mengaktifkan ucapan sementara itu. Nonaktif secara default.
+- **Kunci sentuhan saat penampil braille terhubung**: sentuhan terkunci saat penampil braille terhubung dan terbuka saat terputus, di Android 13 dan yang lebih baru; lihat [](#touch-lock). Perintah **Kunci atau buka kunci sentuhan** dan kedua tombol volume membuka kuncinya sampai penampil braille terhubung lagi. Nonaktif secara default.
+- **Susun sel satu titik per satu waktu**: setiap penekanan tombol titik menambahkan titiknya ke sel, atau menghapusnya jika ditekan lagi, dan SandFly mengucapkan titiknya, seperti "Titik 1 4". Spasi mengetik sel itu. Titik 7 mengosongkan sel yang sedang dibentuk; tanpa titik, titik 7 menghapus dan titik 8 menekan Enter seperti biasa. Spasi dengan titik menjalankan perintahnya seperti biasa. Nonaktif secara default.
+- **Ucapkan karakter di tombol routing**: di kolom teks, tombol routing mengucapkan karakter tempat tombol itu memindahkan kursor. Nonaktif secara default; kolom sandi tidak pernah diucapkan.
+- **Ringkasan item**: lihat [](#braille-displays-item-overview).
 - **Tampilkan item berikutnya di penampil multibaris** dan **Area grafis Dot Pad**: lihat [](#braille-displays-multi-line).
 - **Gulir otomatis**: memajukan tampilan dengan kecepatan tertentu. Tekan Spasi dengan titik 1, 2, 4, 5, dan 6 untuk mengaktifkan atau menonaktifkannya. Tekan Spasi dengan titik 4 untuk memperpanjang durasi, atau dengan titik 1 untuk memperpendeknya. **Sesuaikan durasi tampilan secara otomatis** mengubah durasi sesuai panjang teks, dan **Durasi tampilan default** mengatur durasinya.
 - **Penampil dari aplikasi lain**: lihat [](#braille-displays-other-apps).
 - **Aplikasi yang memakai penampil braille**: lihat [](#braille-display-for-apps).
-- **Setelan lanjutan**: **Balik tombol geser ke atas dan geser ke bawah**, **Tampilkan output braille di layar**, **Durasi pesan** (**Pendek**, **Sedang**, atau **Panjang**), **Kursor berkedip setiap** (dari **Tidak pernah** hingga 2 detik, dengan default 0,75 detik), **Tampilkan kursor pada item yang tidak dapat diedit** (aktif secara default), **Tampilkan pesan perangkat**, yang menampilkan pesan seperti notifikasi dan panggilan masuk pada penampil braille, dan **Simpan pesan perangkat**, yang menyimpan daftar pesan tersebut. Buka daftar itu dengan Spasi dan titik 1, 3, 4, 5, 7, dan 8.
+- **Setelan lanjutan**: **Balik tombol geser ke atas dan geser ke bawah**, **Tampilkan output braille di layar**, **Durasi pesan** (**Pendek**, **Sedang**, **Panjang**, atau **Hingga ditutup**, yang membiarkan pesan di penampil braille sampai Anda menekan tombol), **Kursor berkedip setiap** (dari **Tidak pernah** hingga 2 detik, dengan default 0,75 detik), **Sel status** (lihat [](#braille-displays-status-cell)), **Pindah baris per kata**, aktif secara default, yang mengakhiri baris sebelum kata yang tidak muat, dan jika nonaktif mengisi penuh penampil braille, dengan sisa kata di baris berikutnya (kolom teks selalu menjaga kata tetap utuh), **Titik kursor** (**Titik 7 dan 8**, **Titik 8**, atau **Semua titik**), **Titik kursor tinjauan**, pilihan yang sama untuk kursor tinjauan saat **Braille mengikuti** disetel ke **Kursor tinjauan** (**Semua titik** secara default), **Tampilkan kursor pada item yang tidak dapat diedit** (aktif secara default), **Tampilkan pesan perangkat**, yang menampilkan pesan seperti notifikasi dan panggilan masuk pada penampil braille, dan **Simpan pesan perangkat**, yang menyimpan daftar pesan tersebut. Buka daftar itu dengan Spasi dan titik 1, 3, 4, 5, dan 6.
 
 Perintah **Buka setelan penampil braille**, di grup **Braille** pada **Perintah**, membuka setelan ini. Pintasan keyboard **Beralih antara singkat (tingkat 2) dan tidak singkat (tingkat 1)** dan **Tampilkan atau sembunyikan braille di layar untuk penampil braille yang terhubung** mengubah tingkat braille dan **Tampilkan output braille di layar** dari keyboard fisik. Lihat [](#appendix-keyboard-shortcuts).
+
+#### Ringkasan item {#braille-displays-item-overview}
+
+**Ringkasan item** menampilkan item yang difokuskan dan item-item setelahnya di baris braille, masing-masing dalam jumlah sel yang Anda pilih, dari **6 sel per item** hingga **20 sel per item**, dengan satu sel kosong di antara item. Menggeser tampilan berpindah ke item sebelumnya atau berikutnya. Tombol routing pada item lain memindahkan fokus ke item itu; jika ditahan, tombol itu menyentuh lama item tersebut. Kolom teks dan pesan ditampilkan seperti biasa. Penampil braille multibaris menampilkan item-item berikutnya di barisnya sebagai gantinya. **Aktifkan atau nonaktifkan ringkasan item**, di grup **Setelan braille** pada perintah penampil braille, mengaktifkannya dengan jumlah sel terakhir; perintah ini tidak memiliki tombol sampai Anda menetapkannya. Nonaktif secara default.
+
+#### Sel status {#braille-displays-status-cell}
+
+**Sel status**, di **Setelan lanjutan**, menampilkan status SandFly dalam satu sel: **Ujung kiri** atau **Ujung kanan** baris braille, yang kemudian memiliki satu sel lebih sedikit untuk teks. Pada penampil braille yang memiliki sel status, SandFly memakai sel status pertama sebagai gantinya. Pada penampil braille multibaris, sel status berada di baris pertama. Titik-titiknya:
+
+| Titik | Arti |
+| --- | --- |
+| 1 | Ada teks sebelumnya: menggeser mundur menampilkan lebih banyak bagian item |
+| 4 | Ada teks berikutnya: menggeser maju menampilkan lebih banyak bagian item |
+| 2 | Mode penjelajahan aktif |
+| 5 | Braille singkat |
+| 7 | Ucapan SandFly nonaktif |
+| 8 | Control, Alt, atau Shift aktif untuk tombol berikutnya |
+
+Tombol routing sel status mengucapkan arti titik-titiknya.
+
+**Bagi braille**, di **Setelan lanjutan**, menampilkan teks lain di sebagian penampil braille sementara sisanya menampilkan layar: **Ucapan**, yaitu apa yang diucapkan SandFly, atau **Teks Otomatis**, yaitu bagian akhir teks Teks Otomatis saat berubah. Teks ini menempati separuh kanan baris braille, setelah sel dengan titik 4 5 6 8, atau baris terakhir penampil braille multibaris. Tombol routing di bagian itu menampilkan bagian teks berikutnya, dan setelah akhir teks, awalnya. Nonaktif secara default.
+
+#### Fokus braille dan navigasi objek {#braille-displays-object-navigation}
+
+Perintah navigasi objek berpindah antaritem sesuai susunan yang dibuat aplikasi, termasuk kontainer yang biasanya dilewati fokus SandFly: **Pindah ke objek sebelumnya** (Spasi dengan titik 1 7), **Pindah ke objek berikutnya** (Spasi dengan titik 4 7), **Pindah ke objek yang memuatnya** (Spasi dengan titik 3 7), dan **Pindah ke objek pertama di dalamnya** (Spasi dengan titik 6 7). Kontainer tanpa teks ditampilkan sebagai "Grup" dengan jumlah itemnya.
+
+**Braille mengikuti**, di setelan **Penampil braille**, mengatur apa yang diikuti fokus braille:
+
+- **Fokus SandFly** (default): penampil braille menampilkan fokus SandFly, dan perintah navigasi objek memindahkan fokus SandFly.
+- **Kursor tinjauan**: penampil braille menampilkan baris kursor tinjauan, dengan kursor pada karakternya; lihat [](#keyboards-review-cursor). Item atau baris sebelumnya dan berikutnya memindahkannya per baris, Spasi dengan titik 2 dan 5 per kata, Spasi dengan titik 3 dan 6 per karakter, serta Spasi dengan titik 1 2 3 dan 4 5 6 ke bagian atas dan bawah. Tombol routing memindahkannya ke karakter itu, dan titik 8 mengklik di sana. Menggeser melewati akhir baris berlanjut ke baris berikutnya. Saat fokus SandFly berpindah, kursor tinjauan mulai lagi di sana. Kolom teks tetap menampilkan teksnya saat Anda mengetik di dalamnya.
+- **Navigasi objek**: perintah navigasi objek memindahkan fokus braille tanpa memindahkan fokus SandFly. Saat fokus SandFly berpindah, fokus braille ikut berpindah ke sana.
+- **Tidak ada**: fokus braille hanya berpindah dengan perintah penampil braille. Fokus braille dimulai di posisi fokus SandFly; sentuhan, gerakan, dan perintah ucapan memindahkan fokus SandFly tanpa mengubah tampilan. **Item sebelumnya**, **Item berikutnya**, menggeser melewati sebuah item, dan tombol routing pada item lain memindahkan fokus braille.
+
+Selama fokus braille terpisah dari fokus SandFly, titik 8 mengaktifkan item yang ditampilkan penampil braille, dan **Sentuh lama item saat ini** menyentuh lama item tersebut. **Pindahkan fokus SandFly ke fokus braille** dan **Pindahkan fokus braille ke fokus SandFly**, di grup **Navigasi objek** pada perintah penampil braille, tidak memiliki tombol sampai Anda menetapkannya.
+
+#### Ruang kerja braille {#braille-workspace}
+
+Ruang kerja braille berisi catatan, kalkulator, pesan perangkat, histori ucapan, papan klip, waktu dan baterai, timer dan stopwatch, item di layar, teks Teks Otomatis, dan aplikasi, hanya di penampil braille. Selama ruang kerja terbuka, penampil braille menampilkan ruang kerja dan tombol-tombolnya bekerja di dalamnya; layar, gerakan sentuh, dan ucapan bekerja seperti biasa. Spasi dengan titik 7 dan 8 membuka dan menutupnya, dari mana saja.
+
+Ruang kerja terbuka dengan menu: **Catatan**, **Kalkulator**, **Pesan perangkat**, **Riwayat ucapan**, **Papan klip**, **Waktu dan baterai**, **Timer dan stopwatch**, **Item di layar**, **Teks Otomatis**, **Aplikasi**, dan **Tutup ruang kerja braille**. Di menu dan daftarnya:
+
+- Spasi dengan titik 4 dan Spasi dengan titik 1 berpindah ke item berikutnya dan sebelumnya. Menggeser tampilan berpindah di dalam item yang panjang, seperti pesan, lalu ke item berikutnya atau sebelumnya; Spasi dengan titik 1 2 3 dan Spasi dengan titik 4 5 6 berpindah ke item pertama dan terakhir.
+- Sebuah huruf berpindah ke item berikutnya yang diawali huruf itu.
+- Titik 8 atau tombol routing memilih item. Spasi dengan titik 1 2 atau titik 7 kembali.
+- Pada penampil braille multibaris, baris pertama menampilkan item saat ini dan setiap baris di bawahnya item berikutnya. Tombol routing di sebuah baris memilih item di baris itu.
+
+**Catatan** mencantumkan **Catatan baru** dan catatan braille, yaitu catatan yang sama seperti di **Braille** > **Catatan braille** (lihat [](#braille-notes)). Catatan terbuka untuk diedit:
+
+- Titik mengetik seperti di kolom teks, dalam bahasa pengetikan Anda, singkat atau tidak. Titik 7 menghapus, dan titik 8 memulai baris baru.
+- Spasi dengan titik 3 atau titik 6, titik 2 atau titik 5, dan titik 1 3 atau titik 4 6 memindahkan kursor per karakter, kata, atau baris, yang diucapkan. Spasi dengan titik 1 2 3 dan Spasi dengan titik 4 5 6 berpindah ke awal dan akhir. Tombol routing memindahkan kursor.
+- Spasi dengan titik 1 2 4 mencari teks: ketik teksnya lalu tekan titik 8. Spasi dengan titik 2 5 dan Spasi dengan titik 1 6 mencarinya lagi setelah dan sebelum kursor.
+- Spasi dengan titik 1 4 menyalin catatan, atau teks yang dipilih di dalamnya, dan Spasi dengan titik 1 2 3 6 menempel.
+- Spasi dengan titik 1 2 4 5 6 mengaktifkan gulir otomatis, yang menggeser tampilan di sepanjang catatan dan berhenti di akhirnya; tombol apa pun menghentikannya.
+- Spasi dengan titik 1 3 5 6 mengurungkan perubahan terakhir, seperti kata terakhir yang diketik atau penghapusan, dan Spasi dengan titik 2 3 4 6 mengulanginya.
+- Catatan yang panjang ditampilkan satu halaman setiap kali, sekitar 1.000 karakter, dipotong di akhir baris; SandFly mengucapkan "Halaman 2 dari 12" saat halaman lain ditampilkan. Menggeser melewati akhir atau awal halaman berlanjut ke halaman berikutnya atau sebelumnya, dan Spasi dengan titik 1 3 5 dan Spasi dengan titik 2 4 6 berpindah satu halaman maju dan mundur.
+- Spasi dengan titik 1 3 4 membuka menu catatan: **Tambahkan bookmark** (atau **Hapus bookmark** pada baris yang memilikinya), **Bookmark**, yang mencantumkan bookmark menurut halaman dan baris untuk dituju, **Buka halaman**, yang mencantumkan halaman menurut baris pertamanya, dan **Hapus catatan**, yang meminta pilihan **Simpan catatan** atau **Hapus catatan ini**. Bookmark ikut berpindah bersama teks saat Anda mengeditnya.
+- Pada penampil braille multibaris, catatan mengisi setiap baris, dan menggeser tampilan berpindah sebanyak baris yang ditampilkan.
+- Catatan terbuka di posisi kursornya saat terakhir Anda meninggalkannya, atau di awalnya jika catatan itu panjang dan baru di ruang kerja.
+- Spasi dengan titik 1 2 menyimpan catatan dan kembali ke daftar. Catatan yang dibiarkan kosong dihapus.
+
+**Kalkulator** menghitung baris yang Anda ketik saat Anda menekan titik 8, seperti `12*4+3`, lalu menampilkan dan mengucapkan hasilnya setelah tanda sama dengan: `+`, `-`, `*` atau `x`, `/`, `^` untuk pangkat, `%`, `!`, tanda kurung, pecahan, akar kuadrat, π, dan e. Jika **Kode braille matematika** disetel ke **Nemeth**, Anda mengetik perhitungan dalam Nemeth Code, dan baris serta hasilnya ditampilkan dalam Nemeth; tanda perbandingan memerlukan spasi di setiap sisinya. Perhitungan tetap ada sampai ruang kerja ditutup.
+
+**Pesan perangkat** mencantumkan pesan perangkat dari satu jam terakhir, yang terbaru lebih dulu, jika **Simpan pesan perangkat** aktif. Pesan yang masuk saat ruang kerja terbuka ditampilkan di penampil braille jika **Tampilkan pesan perangkat** aktif; tombol apa pun menutupnya.
+
+**Riwayat ucapan** mencantumkan 100 hal terakhir yang diucapkan SandFly, yang terbaru lebih dulu, kecuali kolom sandi. Apa yang diucapkan ruang kerja saat daftar ditampilkan tidak ditambahkan.
+
+**Papan klip** mencantumkan histori papan klip, yang terbaru lebih dulu; memilih sebuah entri menyalinnya lagi, untuk ditempel ke catatan dengan Spasi dengan titik 1 2 3 6.
+
+**Waktu dan baterai** menampilkan waktu, tanggal, dan tingkat baterai.
+
+**Timer dan stopwatch** memiliki **Setel timer**: ketik jumlah menit, seperti 5, 1.5, atau 90/60, lalu tekan titik 8. Selama timer berjalan, daftar menampilkan sisa waktu, yang berkurang setiap detik, **Jeda timer** (atau **Lanjutkan timer**), dan **Batalkan timer**. Saat timer berakhir, SandFly mengucapkan "Timer selesai" dan menampilkannya di penampil braille, juga saat ruang kerja ditutup. **Mulai stopwatch**, **Hentikan stopwatch**, **Lanjutkan stopwatch**, dan **Reset stopwatch** mengukur waktu; daftar menampilkan waktu stopwatch, yang bertambah setiap detik. Keduanya tetap berjalan saat ruang kerja ditutup.
+
+**Item di layar** mencantumkan item di layar sesuai urutan pembacaan, mulai dari item yang difokuskan. Memilih salah satunya menutup ruang kerja dan memindahkan fokus ke item itu.
+
+**Teks Otomatis** menampilkan teks dari Teks Otomatis Android saat berubah: bagian akhir teks yang muat di penampil braille, di setiap baris penampil braille multibaris. Aktifkan Teks Otomatis di setelan Android, atau dengan tombol Teks Otomatis di bawah kontrol volume. Teks ini tidak diucapkan. Spasi dengan titik 1 2 atau titik 7 kembali.
+
+**Sematkan waktu**, di **Waktu dan baterai**, serta **Sematkan timer** dan **Sematkan stopwatch**, di **Timer dan stopwatch**, menempatkan waktu itu di **Ujung kiri** atau **Ujung kanan** baris braille, dengan satu sel kosong di antara waktu itu dan teks, juga saat ruang kerja ditutup, sampai Anda memilih **Lepas sematan** atau SandFly berhenti. Hanya satu waktu yang disematkan pada satu waktu, dan waktu itu diperbarui saat berubah; timer hanya ditampilkan selama disetel. Tombol routing di atas waktu yang disematkan menjeda atau melanjutkan timer atau stopwatch, atau mengucapkan waktu dan tanggal. Pada penampil braille multibaris, waktu ini berada di baris pertama, seperti sel status.
+
+**Aplikasi** mencantumkan aplikasi. Memilih salah satunya menutup ruang kerja dan membuka aplikasi itu di layar.
+
+Ruang kerja mengucapkan setiap item yang ditampilkannya. Menutupnya, atau memutus penampil braille, menyimpan catatan yang sedang diedit.
+
+#### Perintah penampil braille {#braille-displays-commands}
+
+Perintah dijalankan dari Spasi dengan titik, yang dapat mencakup titik 7 dan 8. Perintahnya sama di setiap penampil braille yang memiliki keyboard braille. Titik tanpa Spasi mengetik di kolom teks. Di luar kolom teks:
+
+- Titik 7 menghapus, dan titik 8 menekan Enter atau mengaktifkan item.
+- Dalam mode penjelajahan, sebuah huruf berpindah ke elemen berikutnya dari jenisnya, seperti titik 1 2 5 untuk judul berikutnya. Dengan titik 7, huruf itu berpindah ke elemen sebelumnya.
+
+Perintah defaultnya adalah:
+
+| Tombol | Perintah |
+| --- | --- |
+| Spasi dengan titik 1 | **Item sebelumnya** |
+| Spasi dengan titik 2 | **Kata sebelumnya** |
+| Spasi dengan titik 3 | **Karakter sebelumnya** |
+| Spasi dengan titik 4 | **Item berikutnya** |
+| Spasi dengan titik 5 | **Kata berikutnya** |
+| Spasi dengan titik 6 | **Karakter berikutnya** |
+| Spasi dengan titik 1 2 | **Kembali** |
+| Spasi dengan titik 1 3 | **Baris sebelumnya** |
+| Spasi dengan titik 1 4 | **Salin teks** |
+| Spasi dengan titik 1 5 | **Berhenti membaca** |
+| Spasi dengan titik 2 3 | **Kontrol pembacaan sebelumnya** |
+| Spasi dengan titik 2 4 | **Beralih ke bahasa pengetikan berikutnya** |
+| Spasi dengan titik 2 6 | **Majukan fokus navigasi atau sesuaikan kontrol pembacaan ke atas** |
+| Spasi dengan titik 3 4 | **Buka penelusuran layar** |
+| Spasi dengan titik 3 5 | **Mundurkan fokus navigasi atau sesuaikan kontrol pembacaan ke bawah** |
+| Spasi dengan titik 4 5 | **Tekan Tab** |
+| Spasi dengan titik 4 6 | **Baris berikutnya** |
+| Spasi dengan titik 5 6 | **Kontrol pembacaan berikutnya** |
+| Spasi dengan titik 1 2 3 | **Bagian atas halaman atau awal teks** |
+| Spasi dengan titik 1 2 5 | **Buka layar utama** |
+| Spasi dengan titik 1 2 6 | **Baris tabel sebelumnya** |
+| Spasi dengan titik 1 3 4 | **Buka menu SandFly** |
+| Spasi dengan titik 1 3 5 | **Gulir maju** |
+| Spasi dengan titik 1 3 6 | **Potong teks** |
+| Spasi dengan titik 1 4 5 | **Hapus kata** |
+| Spasi dengan titik 1 4 6 | **Beralih ke keyboard berikutnya** |
+| Spasi dengan titik 1 5 6 | **Putar atau jeda media** |
+| Spasi dengan titik 2 3 4 | **Aktifkan atau nonaktifkan ucapan SandFly** |
+| Spasi dengan titik 2 3 5 | **Pilih karakter sebelumnya** |
+| Spasi dengan titik 2 3 6 | **Kolom sebelumnya** |
+| Spasi dengan titik 2 4 5 | **Tekan Shift+Tab** |
+| Spasi dengan titik 2 4 6 | **Gulir mundur** |
+| Spasi dengan titik 2 5 6 | **Pilih karakter berikutnya** |
+| Spasi dengan titik 3 4 5 | **Baris tabel berikutnya** |
+| Spasi dengan titik 3 4 6 | **Kolom berikutnya** |
+| Spasi dengan titik 3 5 6 | **Sentuh lama item saat ini** |
+| Spasi dengan titik 4 5 6 | **Bagian bawah halaman atau akhir teks** |
+| Spasi dengan titik 1 2 3 4 | **Buka semua aplikasi** |
+| Spasi dengan titik 1 2 3 5 | **Buka aplikasi terbaru** |
+| Spasi dengan titik 1 2 3 6 | **Tempelkan teks** |
+| Spasi dengan titik 1 2 4 5 | **Beralih antara singkat dan tidak singkat** |
+| Spasi dengan titik 1 2 4 6 | **Buka setelan penampil braille** |
+| Spasi dengan titik 1 2 5 6 | **Jendela sebelumnya** |
+| Spasi dengan titik 1 3 4 5 | **Buka notifikasi** |
+| Spasi dengan titik 1 3 4 6 | **Masuk atau keluar dari mode penjelajahan** |
+| Spasi dengan titik 1 3 5 6 | **Beralih ke bahasa pembacaan berikutnya** |
+| Spasi dengan titik 1 4 5 6 | **Buka perintah penampil braille** |
+| Spasi dengan titik 2 3 4 5 | **Jendela berikutnya** |
+| Spasi dengan titik 2 3 4 6 | **Buka setelan SandFly** |
+| Spasi dengan titik 2 3 5 6 | **Pilih semua teks** |
+| Spasi dengan titik 2 4 5 6 | **Pilih dari posisi kursor ke bagian akhir kolom teks** |
+| Spasi dengan titik 3 4 5 6 | **Pilih dari posisi kursor ke bagian awal kolom teks** |
+| Spasi dengan titik 1 2 3 4 5 | **Buka Setelan Cepat** |
+| Spasi dengan titik 1 2 3 4 6 | **Edit label khusus** |
+| Spasi dengan titik 1 2 3 5 6 | **Pilih kata sebelumnya** |
+| Spasi dengan titik 1 2 4 5 6 | **Aktifkan atau nonaktifkan gulir otomatis** |
+| Spasi dengan titik 1 3 4 5 6 | **Tampilkan pesan perangkat terbaru** |
+| Spasi dengan titik 2 3 4 5 6 | **Pilih kata berikutnya** |
+| Spasi dengan titik 1 2 3 4 5 6 | **Nonaktifkan penampil braille** |
+| Spasi dengan titik 7 8 | **Buka atau tutup ruang kerja braille** |
+| Spasi dengan titik 1 7 | **Pindah ke objek sebelumnya** |
+| Spasi dengan titik 4 7 | **Pindah ke objek berikutnya** |
+| Spasi dengan titik 3 7 | **Pindah ke objek yang memuatnya** |
+| Spasi dengan titik 6 7 | **Pindah ke objek pertama di dalamnya** |
+
+Spasi dengan titik 4 5 menekan Tab, dan Spasi dengan titik 2 4 5 menekan Shift+Tab. Lihat [](#commands-keyboard-keys) untuk tombol lainnya, serta untuk Control, Alt, dan Shift. Spasi dengan titik 1 6, 2 5, 3 6, dan 1 2 4 tidak menjalankan apa pun sampai Anda menetapkan perintah padanya.
+
+Di braille singkat, sebuah kata diterjemahkan saat Anda mengetik Spasi. **Terjemahkan braille yang diketik sekarang**, di grup **Pengeditan teks**, menerjemahkan apa yang sudah Anda ketik tanpa mengetik Spasi. Perintah ini tidak memiliki tombol sampai Anda menetapkannya.
+
+**Kunci atau buka kunci tombol penampil braille**, di grup **Kontrol dasar**, mengunci tombol penampil braille sehingga tombol tidak menjalankan apa pun sampai Anda menjalankan perintah itu lagi, misalnya saat Anda membawa penampil braille. Tombol terbuka kembali saat penampil braille terhubung lagi. Perintah ini tidak memiliki tombol sampai Anda menetapkannya.
+
+Untuk mengubah tombol perintah apa pun, lihat [](#braille-displays-keys).
 
 #### Memilih tombol untuk perintah {#braille-displays-keys}
 
@@ -378,13 +609,24 @@ Perintah **Buka setelan penampil braille**, di grup **Braille** pada **Perintah*
 3. Pilih grup, lalu pilih perintah.
 4. Pilih **Ubah tombol**, lalu tekan tombol baru pada penampil braille: salah satu tombolnya, Spasi dengan titik, atau pada penampil braille EuroBraille, Backspace dengan titik.
 
-Jika tombol tersebut sudah dipakai perintah lain, dialog menawarkan pemindahan tombol ke perintah baru. Setelah dipindahkan, perintah lama tidak lagi memiliki tombol. **Reset** mengembalikan tombol default suatu perintah, dan **Reset semua tombol** melakukannya untuk semua perintah.
+Jika tombol tersebut sudah dipakai perintah lain, dialog menawarkan pemindahan tombol ke perintah baru. Setelah dipindahkan, perintah lama tidak lagi memiliki tombol. Setiap kombinasi Spasi, dan setiap tombol atau set tombol penampil braille, seperti rocker bar atau arah joystick, adalah tombol tersendiri, sehingga memberinya perintah lain tidak mengubah tombol lain dari perintahnya. **Reset** mengembalikan tombol default suatu perintah, dan **Reset semua tombol** melakukannya untuk semua perintah.
 
 **Perintah SandFly** mencantumkan perintah yang dijalankan gerakan, seperti **Buka menu SandFly**, **Notifikasi**, atau **Baca dari atas**, menurut grup, sehingga Anda dapat menetapkan tombol penampil braille untuk masing-masing perintah. **Makro** dan **Skrip** mencantumkan grupnya terlebih dahulu, seperti setiap folder makro dan setiap aplikasi. Perintah tanpa tombol pada penampil braille yang terhubung tercantum dengan "Tidak ada tombol".
 
 Tombol geser (panning) dan tombol routing tidak dapat diubah, kecuali arah kiri dan kanan joystick kanan pada penampil braille EuroBraille, serta arah kiri dan kanan pad navigasi pada Orbit Reader dan Orbit Writer. Tombol tanpa Spasi tetap mengetikkan titiknya di dalam kolom teks. Enter dan titik 8 saja membuat baris baru di kolom yang memiliki beberapa baris, seperti kolom pesan; di kolom lain, seperti kolom penelusuran, keduanya menekan Enter.
 
-Pada penampil braille EuroBraille, Spasi dengan titik 2, 3, 5, atau 6, serta Backspace dengan titik, tidak menjalankan apa pun sampai Anda menetapkan perintah padanya. Tombol routing kursor memindahkan kursor dan mengaktifkan item. Menekan joystick kanan mengaktifkan item, dan mendorongnya ke kiri atau kanan menggeser tampilan. Mendorong joystick kiri ke kiri atau kanan berpindah per karakter, sedangkan ke atas atau bawah berpindah per kata.
+Pada penampil braille EuroBraille, Backspace dengan titik tidak menjalankan apa pun sampai Anda menetapkan perintah padanya. Tombol routing kursor memindahkan kursor dan mengaktifkan item. Menekan joystick kanan mengaktifkan item, dan mendorongnya ke kiri atau kanan menggeser tampilan. Mendorong joystick kiri ke kiri atau kanan berpindah per karakter, sedangkan ke atas atau bawah berpindah per kata.
+
+Pada penampil braille Papenmeier BRAILLEX dengan sakelar, seperti model EL dan Elba, yang terhubung melalui USB, sakelar kiri dan kanan mengatur apa yang dilakukan bar saat sebuah sakelar didorong ke belakang atau ke depan. Jika kedua sakelar berada di tengah, atau keduanya didorong menjauh dari tengah, bar tetap menjalankan perintah biasanya.
+
+| Sakelar | Bar atas dan bawah 1 | Bar atas dan bawah 2 | Bar kiri dan kanan 1 | Bar kiri dan kanan 2 |
+| --- | --- | --- | --- | --- |
+| Sakelar kiri belakang | **Mundurkan fokus navigasi atau sesuaikan kontrol pembacaan ke bawah** dan versi majunya | **Kontrol pembacaan sebelumnya** dan **Kontrol pembacaan berikutnya** | Judul sebelumnya dan berikutnya | Kontrol sebelumnya dan berikutnya |
+| Sakelar kiri depan | **Buka penelusuran layar** dan **Tampilkan pesan perangkat terbaru** | **Buka perintah penampil braille** dan **Buka setelan penampil braille** | **Karakter sebelumnya** dan **Karakter berikutnya** | **Kata sebelumnya** dan **Kata berikutnya** |
+| Sakelar kanan belakang | **Baris sebelumnya** dan **Baris berikutnya** | **Gulir mundur** dan **Gulir maju** | **Jendela sebelumnya** dan **Jendela berikutnya** | **Bagian atas halaman atau awal teks** dan **Bagian bawah halaman atau akhir teks** |
+| Sakelar kanan depan | **Tekan panah atas** dan **Tekan panah bawah** | **Tekan Page Up** dan **Tekan Page Down** | **Tekan panah kiri** dan **Tekan panah kanan** | **Tekan Home** dan **Tekan End** |
+
+Setiap posisi bar dengan sakelar adalah tombol tersendiri di **Perintah penampil braille**, seperti "BarUp1+LeftSwitchRear".
 
 Pada Orbit Reader dan Orbit Writer, bagian tengah pad navigasi mengaktifkan item, kiri dan kanan menggeser tampilan, serta atas dan bawah berpindah per baris. Masing-masing dari kelima tombol ini dapat ditetapkan terpisah dari tombol lain pada perintahnya.
 
@@ -395,6 +637,8 @@ Sebuah aplikasi dapat menyediakan penampil braille yang tidak dapat dihubungkan 
 SandFly hanya menggunakan penampil dari aplikasi setelah Anda mengizinkannya. Saat SandFly menemukan aplikasi semacam itu, muncul dialog "Izinkan" (aplikasi) "menjadi penampil braille untuk SandFly?", disertai peringatan bahwa aplikasi tersebut akan dapat membaca semua yang ditampilkan dalam braille dan mengontrol perangkat. Pilih **Izinkan** atau **Jangan izinkan**. **Braille** > **Penampil braille** > **Penampil dari aplikasi lain** mencantumkan aplikasi-aplikasi ini. Di sana Anda dapat mengizinkan atau berhenti mengizinkan setiap aplikasi. Saat SandFly menggunakan salah satunya, sebuah notifikasi menunjukkan aplikasi yang sedang dipakai.
 
 Penampil braille yang terhubung melalui Bluetooth atau USB selalu diutamakan. SandFly menggunakan penampil dari aplikasi hanya saat tidak ada penampil braille lain yang terhubung.
+
+**Cerminkan penampil yang digunakan**, di bagian atas **Penampil dari aplikasi lain**, menampilkan sel penampil yang sedang digunakan di setiap penampil lain dari aplikasi secara bersamaan, dan tombol-tombolnya juga berfungsi. Setiap penampil menampilkan sel sebanyak yang dimilikinya; penggeseran tampilan mengikuti penampil yang sedang digunakan. Nonaktif secara default. SandFly menghubungkan satu penampil braille melalui Bluetooth atau USB pada satu waktu.
 
 Untuk developer, API-nya dijelaskan di [](#api-braille-display).
 
@@ -407,6 +651,16 @@ SandFly meminjamkan penampil ke sebuah aplikasi hanya setelah Anda mengizinkanny
 SandFly mengambil kembali penampil saat aplikasi mengembalikannya atau berhenti, dan selama perangkat terkunci.
 
 Untuk developer, API-nya dijelaskan di [Using the braille display from another app](https://github.com/aaron-gh/SandFly/blob/master/docs/braille-display-access-api.md).
+
+### Catatan braille {#braille-notes}
+
+Catatan braille adalah catatan teks yang disimpan di SandFly, untuk ditulis dan dibaca dengan penampil braille atau keyboard braille. Buka **Braille** > **Catatan braille** di setelan SandFly, atau jalankan **Buka catatan braille**: perintah SandFly di grup **Braille** pada **Perintah**, dan perintah penampil braille di grup **Kontrol dasar**. Keduanya tidak memiliki gerakan atau tombol sampai Anda menetapkannya.
+
+- **Catatan baru** membuka catatan kosong.
+- **Buka file** membuat catatan dari file teks atau file BRF hingga 2 MB. File BRF ditampilkan di penampil braille sebagai selnya, tanpa terjemahan. Baris-barisnya digabungkan jika hanya dipotong agar muat dalam panjang barisnya, sehingga teks mengalir sesuai sel penampil braille Anda; paragraf, baris kosong, dan baris yang menjorok tetap seperti semula, dan pemisah halaman dihapus.
+- Setiap catatan dicantumkan menurut baris pertamanya, dengan waktu terakhir diubah.
+
+Catatan adalah kolom teks, yang disimpan saat Anda meninggalkannya. Catatan yang dibiarkan kosong dihapus. Menu **Opsi lainnya** berisi **Bagikan**, yang mengirim teks ke aplikasi lain, **Bagikan sebagai BRF**, yang mengirimnya sebagai file BRF dalam bahasa pembacaan dan tingkat braille penampil braille, dan **Hapus**. **Bagikan sebagai BRF** meminta **Sel per baris** dan **Baris per halaman** (0 untuk tanpa pemisah halaman), 40 dan 25 pertama kali, lalu angka yang terakhir Anda pilih; baris dipotong di antara kata.
 
 ### Kamus braille dan kamus simbol {#braille-dictionaries}
 

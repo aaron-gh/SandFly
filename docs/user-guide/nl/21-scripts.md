@@ -166,7 +166,7 @@ De machtigingen zijn:
 - **Het scherm lezen**
 - **Klikken, scrollen, typen en de focus verplaatsen**
 - **De spraak van SandFly ontvangen en wijzigen**
-- **Wachtwoordvelden lezen**
+- **Wachtwoordvelden lezen**: dit geldt ook voor gekopieerde wachtwoorden die een app als gevoelig markeert. Zonder deze machtiging stoppen de macro's van een script bij een stap die `{clipboard}` gebruikt of het klembord test wanneer SandFly daar zo'n wachtwoord vindt. Voor een script dat in de scriptbouwer is gemaakt, voeg je de machtiging toe onder **Code** > **Extra machtigingen**.
 - **Gebaren, toetsen, menu-items en leesinstellingen toevoegen en SandFly-commando's uitvoeren**
 - **Internet gebruiken**
 - **Het klembord lezen en wijzigen**
