@@ -2907,6 +2907,8 @@
     <string name="app_shortcut_not_opened">Could not open app shortcut</string>
     <!-- Said when a command opens an app shortcut that only Shizuku can open, while Shizuku isn't allowed or runs as root. [CHAR_LIMIT=NONE] -->
     <string name="app_shortcut_needs_shizuku">App shortcut needs Shizuku started through adb or wireless debugging</string>
+    <!-- Said in braille app search when the shortcuts of the app found are asked for and it has none, or none that SandFly can open. [CHAR_LIMIT=NONE] -->
+    <string name="app_shortcuts_none" tools:ignore="MissingTranslation">No shortcuts</string>
     <!-- Said when a command runs a feature's accessibility shortcut that only Android's own shortcut can start, such as Gemini's Guided Vision, while Shizuku isn't available. %1$s is the feature's name. [CHAR_LIMIT=NONE] -->
     <string name="accessibility_shortcut_needs_shizuku">%1$s needs Shizuku started through adb or wireless debugging</string>
     <!-- Said when Shizuku runs and allows SandFly, but doesn't start the service of SandFly's that runs a command, as with Shizuku 13.6.0 on some MediaTek and Transsion phones. [CHAR_LIMIT=NONE] -->

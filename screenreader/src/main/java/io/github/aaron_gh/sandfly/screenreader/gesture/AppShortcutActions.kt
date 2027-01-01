@@ -162,6 +162,41 @@ object AppShortcutActions {
   }
 
   /**
+   * Returns the shortcuts of [packageName] that a long press on its icon on the home screen offers,
+   * with the shortcut's name only: its static shortcuts, in the app's order, then those Shizuku
+   * listed at the last [refresh], by name. Reads files of the app, so call it off the main thread.
+   */
+  @JvmStatic
+  fun shortcutsOf(context: Context, packageName: String): List<Shortcut> {
+    if (packageName == context.packageName) return emptyList()
+    val static =
+      staticShortcuts(context, packageName).map { Shortcut(it.label, staticValue(packageName, it.id)) }
+    val listed = if (throughShizuku(context)) listed(context).all else emptyMap()
+    return forApp(packageName, static, listed)
+  }
+
+  /**
+   * Returns [static], then the shortcuts of [packageName] among [listed], which Shizuku listed by
+   * package name, "/" and ID, in name order, without those already in [static].
+   */
+  @VisibleForTesting
+  internal fun forApp(
+    packageName: String,
+    static: List<Shortcut>,
+    listed: Map<String, *>,
+  ): List<Shortcut> {
+    val prefix = "$packageName/"
+    val others =
+      listed
+        .mapNotNull { (key, name) ->
+          if (!key.startsWith(prefix) || key.length == prefix.length) return@mapNotNull null
+          (name as? String)?.takeIf { it.isNotBlank() }?.let { Shortcut(it, PREFIX + key) }
+        }
+        .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER, Shortcut::label).thenBy(Shortcut::value))
+    return (static + others).distinctBy { it.value }
+  }
+
+  /**
    * Returns the app's name and the shortcut's name, or null when [value] isn't one of these actions,
    * or its shortcut was deleted or is no longer in its app.
    */
@@ -257,17 +292,41 @@ object AppShortcutActions {
    */
   @JvmStatic
   fun refresh(context: Context, onChanged: Runnable) {
+    readListed(context) { changed -> if (changed) onChanged.run() }
+  }
+
+  /**
+   * Reads every app's shortcuts through Shizuku into [LISTED_PREFS], as [refresh] does, and runs
+   * [onDone] on the main thread once that is done or can't be: at once without Shizuku.
+   */
+  @JvmStatic
+  fun refreshThen(context: Context, onDone: Runnable) {
+    if (!throughShizuku(context)) {
+      onDone.run()
+      return
+    }
+    readListed(context) { onDone.run() }
+  }
+
+  /** Reads the shortcuts through Shizuku, and gives [onDone] whether they changed. */
+  private fun readListed(context: Context, onDone: (Boolean) -> Unit) {
     if (!throughShizuku(context)) return
     val appContext = context.applicationContext
     ShizukuShell.call(appContext, { if (it.runsAsRoot()) null else it.appShortcuts() }) { names ->
-      names ?: return@call
+      if (names == null) {
+        onDone(false)
+        return@call
+      }
       val fresh = names.keySet().associateWith { names.getString(it) }
       val stored = listed(appContext)
-      if (fresh == stored.all) return@call
+      if (fresh == stored.all) {
+        onDone(false)
+        return@call
+      }
       val editor = stored.edit().clear()
       fresh.forEach { (key, name) -> editor.putString(key, name) }
       editor.apply()
-      onChanged.run()
+      onDone(true)
     }
   }
 

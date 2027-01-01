@@ -263,4 +263,51 @@ class AppShortcutActionsTest {
   fun openFailsForADeletedShortcut() {
     assertEquals(AppShortcutActions.Opened.NO, open(AppShortcutActions.addedValue("deleted")))
   }
+
+  @Test
+  fun forAppListsStaticShortcutsFirst_thenThoseOfTheAppShizukuListed_byName() {
+    val static =
+      listOf(
+        AppShortcutActions.Shortcut("Search", AppShortcutActions.staticValue("com.example.bus", "search")),
+        AppShortcutActions.Shortcut("Tickets", AppShortcutActions.staticValue("com.example.bus", "tickets")),
+      )
+    val listed =
+      mapOf(
+        "com.example.bus/search" to "Search",
+        "com.example.bus/stop-12" to "Stop 12",
+        "com.example.bus/home" to "Home",
+        "com.example.bus.pro/other" to "Other app",
+        "com.example.mail/compose" to "Compose",
+        "com.example.bus/" to "No ID",
+        "com.example.bus/blank" to " ",
+      )
+
+    val shortcuts = AppShortcutActions.forApp("com.example.bus", static, listed)
+
+    assertEquals(listOf("Search", "Tickets", "Home", "Stop 12"), shortcuts.map { it.label })
+    assertEquals(
+      AppShortcutActions.staticValue("com.example.bus", "stop-12"),
+      shortcuts.last().value,
+    )
+  }
+
+  @Test
+  fun forAppIsEmptyForAnAppWithoutShortcuts() {
+    assertTrue(
+      AppShortcutActions.forApp("com.example.bus", emptyList(), mapOf("com.example.mail/compose" to "Compose"))
+        .isEmpty()
+    )
+  }
+
+  @Test
+  fun shortcutsOfReadsNothingForSandFly() {
+    assertTrue(AppShortcutActions.shortcutsOf(context, context.packageName).isEmpty())
+  }
+
+  @Test
+  fun refreshThenRunsAtOnceWithoutShizuku() {
+    var done = false
+    AppShortcutActions.refreshThen(context) { done = true }
+    assertTrue(done)
+  }
 }
