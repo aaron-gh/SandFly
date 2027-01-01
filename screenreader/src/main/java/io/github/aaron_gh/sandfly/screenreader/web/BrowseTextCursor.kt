@@ -29,8 +29,20 @@ import java.text.BreakIterator
 @MainThread
 object BrowseTextCursor {
 
-  /** A move: the text to speak, and the item to focus when the move went to another item. */
-  class Move(val text: CharSequence, val item: AccessibilityNodeInfoCompat?)
+  /**
+   * A move: the text to speak, the item to focus when the move went to another item, and where the
+   * cursor is now, so that copying mode can keep the text the move covered.
+   */
+  class Move(
+    val text: CharSequence,
+    val item: AccessibilityNodeInfoCompat?,
+    /** The item of the buffer the cursor is in, or -1 for a move past the page's text. */
+    val index: Int = -1,
+    val itemNode: AccessibilityNodeInfoCompat? = null,
+    val itemText: String = "",
+    val start: Int = -1,
+    val end: Int = -1,
+  )
 
   private var root: AccessibilityNodeInfoCompat? = null
   private var item = -1
@@ -69,7 +81,15 @@ object BrowseTextCursor {
     item = place.item
     offset = if (forward) place.end else place.start
     val text = textOf(buffer, item).subSequence(place.start, place.end)
-    return Move(text, if (item != start) buffer.items[item].node else null)
+    return Move(
+      text,
+      if (item != start) buffer.items[item].node else null,
+      item,
+      buffer.items[item].node,
+      textOf(buffer, item),
+      place.start,
+      place.end,
+    )
   }
 
   /** Forgets the cursor, so that the next move starts at the start or end of the focused item. */
