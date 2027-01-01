@@ -185,9 +185,9 @@ public final class GranularityTraversal {
     if (editing || AccessibilityNodeInfoUtils.isNonEditableSelectableText(node)) {
       return false;
     }
-    // The node's own text, which is what the app's word rule is applied to, rather than the text
-    // read out for it, which a node the app moves through need not give.
-    CharSequence text = AccessibilityNodeInfoUtils.getText(node);
+    // The same text the move goes over, so that a node is taken over only where the text walked is
+    // the text this was decided on.
+    CharSequence text = textToMove(node);
     return !TextUtils.isEmpty(text) && hasWordTheAppCannotReach(text);
   }
 
@@ -256,14 +256,7 @@ public final class GranularityTraversal {
   public boolean traverseAtGranularity(
       AccessibilityNodeInfoCompat node, int granularity, boolean forward, EventId eventId) {
 
-    // The same text the word move is decided on: the node's own text where the app moves through
-    // it, which is the text the app's word rule is applied to, and the text read out otherwise.
-    boolean appMoved =
-        webTexts.contains(node)
-            || (Role.getRole(node) != Role.ROLE_EDIT_TEXT
-                && !AccessibilityNodeInfoUtils.isNonEditableSelectableText(node));
-    CharSequence text =
-        appMoved ? AccessibilityNodeInfoUtils.getText(node) : getIterableTextForAccessibility(node);
+    CharSequence text = textToMove(node);
     if (TextUtils.isEmpty(text)) {
       // A text the app moves through need not give the text it would read out, and a move here goes
       // over the node's own text. The node is then walked from that text for the moves after it.
@@ -1215,6 +1208,16 @@ public final class GranularityTraversal {
       processorPhoneticLetters.speakPhoneticLetterForTraversedText(
           isSandFlyPackage, traversedText.toString(), eventId);
     }
+  }
+
+  /**
+   * The text a move through {@code node} goes over, and the text a word move over it is decided on:
+   * the text read out for the node, or, for a node the app moves through that gives none, the node's
+   * own text.
+   */
+  private static CharSequence textToMove(AccessibilityNodeInfoCompat node) {
+    CharSequence text = getIterableTextForAccessibility(node);
+    return TextUtils.isEmpty(text) ? AccessibilityNodeInfoUtils.getText(node) : text;
   }
 
   /** Whether the app itself moves through the text of {@code node}. */
