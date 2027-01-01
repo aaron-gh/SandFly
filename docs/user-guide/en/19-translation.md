@@ -75,7 +75,7 @@ Only one on-device AI model is loaded at a time. When the model for translation 
 - **Translate text in the target language into**: a second language for text that is already in the target language, or **Don't translate** (the default). For example, an English speaker who reads German and English can choose German here. Shown only while **Translate from** is **Detect language**.
 - **Swap languages**: swaps the languages of **Translate from** and **Translate into**, and SandFly says the new pair. Shown only while **Translate from** is a language.
 
-With **On-device (ML Kit)**, the lists show the languages that on-device translation supports. Language detection runs on the phone. The first time, SandFly may say "Language detection is downloading. Try again in a moment."
+With **On-device (ML Kit)**, the lists show the languages that on-device translation supports. Language detection runs on the phone. Bashkir is listed only with **Google Cloud Translation**, **Microsoft Translator** and an **AI service** that isn't a model on the phone. The first time, SandFly may say "Language detection is downloading. Try again in a moment."
 
 ### On-device languages {#translation-on-device}
 

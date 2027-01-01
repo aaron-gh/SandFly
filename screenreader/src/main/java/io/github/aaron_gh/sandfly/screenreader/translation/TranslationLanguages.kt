@@ -31,7 +31,7 @@ object TranslationLanguages {
   /** The languages of Google Cloud Translation, which the other services' lists fall within. */
   val ALL: List<String> =
     listOf(
-      "af", "ak", "am", "ar", "as", "ay", "az", "be", "bg", "bho", "bm", "bn", "bs", "ca", "ceb",
+      "af", "ak", "am", "ar", "as", "ay", "az", "ba", "be", "bg", "bho", "bm", "bn", "bs", "ca", "ceb",
       "ckb", "co", "cs", "cy", "da", "de", "doi", "dv", "ee", "el", "en", "eo", "es", "et", "eu",
       "fa", "fi", "fil", "fr", "fy", "ga", "gd", "gl", "gn", "gom", "gu", "ha", "haw", "he", "hi",
       "hmn", "hr", "ht", "hu", "hy", "id", "ig", "ilo", "is", "it", "ja", "jv", "ka", "kk", "km",
@@ -42,6 +42,27 @@ object TranslationLanguages {
       "ts", "tt", "ug", "uk", "ur", "uz", "vi", "xh", "yi", "yo", CHINESE_SIMPLIFIED,
       CHINESE_TRADITIONAL, "zu",
     )
+
+  /**
+   * Languages of [ALL] that are offered only for the services that translate them, and for AI
+   * services that aren't on the phone. On-device translation and on-device models, such as
+   * Hy-MT3, don't translate them.
+   */
+  private val LIMITED: Map<String, Set<TranslationService>> =
+    mapOf(
+      "ba" to setOf(TranslationService.GOOGLE_CLOUD, TranslationService.MICROSOFT, TranslationService.AI),
+    )
+
+  /**
+   * The languages of [ALL] offered for [service], in the order of [ALL]. [onPhone] is whether
+   * [TranslationService.AI] translates with a model on the phone.
+   */
+  @JvmStatic
+  fun offered(service: TranslationService, onPhone: Boolean): Set<String> =
+    ALL.filterTo(LinkedHashSet()) { language ->
+      val services = LIMITED[language] ?: return@filterTo true
+      service in services && !(service == TranslationService.AI && onPhone)
+    }
 
   /** Old and alternative codes that services and Android use, and the code in [ALL] for each. */
   private val ALIASES =
