@@ -44,6 +44,9 @@ import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
+import io.github.aaron_gh.sandfly.screenreader.appwidgets.AppWidgetReader;
+import io.github.aaron_gh.sandfly.screenreader.appwidgets.AppWidgetStore;
+import io.github.aaron_gh.sandfly.screenreader.appwidgets.SavedWidget;
 import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceRouter;
 import io.github.aaron_gh.sandfly.screenreader.clipboard.ClipboardHistoryOverlay;
 import io.github.aaron_gh.sandfly.screenreader.screengrid.ScreenGrid;
@@ -70,6 +73,7 @@ import io.github.aaron_gh.sandfly.utils.output.SpeechController;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -117,6 +121,13 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
   private List<ScreenReadoutItem> screenOnReadItems = new ArrayList<>();
 
   private long screenOnReadAt;
+
+  /**
+   * Counts the screen-on readouts and the screen turning off, so that widget texts that finish
+   * loading after a readout are dropped once the screen turned off or another readout started. Main
+   * thread only.
+   */
+  private int screenOnReadouts;
 
   /** The current ringer mode. */
   private int ringerMode = AudioManager.RINGER_MODE_NORMAL;
@@ -289,6 +300,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
         wakeAnnouncementRecovery.cancel();
         otherDisplayReadoutSpoken = false;
         screenOnReadItems = new ArrayList<>();
+        screenOnReadouts++;
         screenOnRecorder.onScreenOff();
         NotificationReader.onLockScreenLeft(/* screenOff= */ true);
         AudioDeviceRouter router = AudioDeviceRouter.getInstance();
@@ -545,6 +557,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
       return;
     }
     final SpannableStringBuilder ttsText = new SpannableStringBuilder();
+    final int readout = ++screenOnReadouts;
 
     if (isIdle()) {
       // Need the old version to support version older than JB_MR1
@@ -555,7 +568,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
         List<ScreenReadoutItem> items =
             readoutItems(
                 SharedPreferencesUtils.getSharedPreferences(service), ScreenEvent.SCREEN_ON);
-        appendReadout(ttsText, items);
+        appendReadout(ttsText, items, readWidgetsForScreenOn(items, readout));
         screenOnReadItems = items;
         screenOnReadAt = SystemClock.uptimeMillis();
       } else {
@@ -582,6 +595,62 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
     }
   }
 
+  /**
+   * Reads the widgets chosen in Widgets in status readout when {@code items} has the App widgets
+   * item, and returns the texts of those read at once: widgets without lists that load their items
+   * from their app. When some have such lists, all the texts are spoken after the readout instead,
+   * once the lists load, within {@link AppWidgetReader#WAIT_MS}, unless the screen turned off or
+   * another readout started meanwhile. The widgets show the text their app gave them last.
+   */
+  private List<String> readWidgetsForScreenOn(List<ScreenReadoutItem> items, int readout) {
+    if (!items.contains(ScreenReadoutItem.APP_WIDGETS)
+        || statusReader == null
+        || !AppWidgetReader.isSupported(service)) {
+      return Collections.emptyList();
+    }
+    List<SavedWidget> widgets = AppWidgetStore.inStatus(service);
+    if (widgets.isEmpty()) {
+      return Collections.emptyList();
+    }
+    final List<String> atOnce = new ArrayList<>();
+    final boolean[] reading = {true};
+    AppWidgetReader.readForStatus(
+        service,
+        widgets,
+        texts -> {
+          if (reading[0]) {
+            atOnce.addAll(texts);
+            return;
+          }
+          speakLateWidgets(texts, readout);
+        });
+    reading[0] = false;
+    return atOnce;
+  }
+
+  /** Speaks widget {@code texts} that loaded after the screen-on readout {@code readout}. */
+  private void speakLateWidgets(List<String> texts, int readout) {
+    if (readout != screenOnReadouts
+        || !isInteractive
+        || statusReader == null
+        || AppSpeechFilter.leavesOutReadouts()) {
+      return;
+    }
+    String text =
+        statusReader.describe(
+            Collections.singletonList(StatusItem.APP_WIDGETS), /* askForLocation= */ false, texts);
+    if (text.isEmpty()) {
+      return;
+    }
+    pipeline.returnFeedback(
+        EVENT_ID_UNTRACKED,
+        Feedback.speech(
+            text.endsWith(".") ? text : text + ".",
+            SpeakOptions.create()
+                .setQueueMode(SpeechController.QUEUE_MODE_QUEUE)
+                .setFlags(FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE)));
+  }
+
   private boolean isKeyguardLocked() {
     KeyguardManager keyguard = service.getSystemService(KeyguardManager.class);
     return keyguard != null && keyguard.isKeyguardLocked();
@@ -602,9 +671,17 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
    * gives, with the same wording at the screen turning off or on and the phone being unlocked.
    */
   private void appendReadout(SpannableStringBuilder builder, List<ScreenReadoutItem> items) {
+    appendReadout(builder, items, Collections.emptyList());
+  }
+
+  /** Appends {@code items} as above, with the texts of the App widgets item, {@code appWidgets}. */
+  private void appendReadout(
+      SpannableStringBuilder builder, List<ScreenReadoutItem> items, List<String> appWidgets) {
     List<StatusItem> status = new ArrayList<>();
     for (ScreenReadoutItem item : items) {
-      if (item == ScreenReadoutItem.TIME) {
+      if (item == ScreenReadoutItem.APP_WIDGETS) {
+        status.add(StatusItem.APP_WIDGETS);
+      } else if (item == ScreenReadoutItem.TIME) {
         StringBuilderUtils.appendWithSeparator(
             builder, DateTimeUtils.getScreenOnTime(service, timeFormat));
       } else if (item == ScreenReadoutItem.NOTIFICATION_COUNT) {
@@ -613,7 +690,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
         status.add(item.getStatus());
       }
     }
-    appendStatusAnnouncement(builder, status);
+    appendStatusAnnouncement(builder, status, appWidgets);
   }
 
   /**
@@ -641,12 +718,13 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
    * Appends the status {@code items}. They are spoken with the time, in one announcement that the
    * lock screen taking focus cannot interrupt.
    */
-  private void appendStatusAnnouncement(SpannableStringBuilder builder, List<StatusItem> items) {
+  private void appendStatusAnnouncement(
+      SpannableStringBuilder builder, List<StatusItem> items, List<String> appWidgets) {
     if (statusReader == null || items.isEmpty()) {
       return;
     }
     // The screen turning off or on and unlocking are not requests, so do not ask for permission.
-    String status = statusReader.describe(items, /* askForLocation= */ false);
+    String status = statusReader.describe(items, /* askForLocation= */ false, appWidgets);
     if (status.isEmpty()) {
       return;
     }

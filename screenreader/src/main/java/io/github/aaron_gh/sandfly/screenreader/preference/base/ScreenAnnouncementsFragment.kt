@@ -17,7 +17,9 @@
 package io.github.aaron_gh.sandfly.screenreader.preference.base
 
 import android.os.Bundle
+import androidx.preference.Preference
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.appwidgets.AppWidgetReader
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.SoundOrSpeech
 import io.github.aaron_gh.sandfly.screenreader.monitor.ScreenAnnouncementSettings
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
@@ -34,5 +36,8 @@ class ScreenAnnouncementsFragment : SandFlyBaseFragment(R.xml.screen_announcemen
     SoundOrSpeech.SCREEN_OFF.migrate(prefs)
     SoundOrSpeech.UNLOCKED.migrate(prefs)
     super.onCreatePreferences(savedInstanceState, rootKey)
+    // Watches and many TVs have no app widgets.
+    findPreference<Preference>(ScreenAnnouncementSettings.SCREEN_ON_APP_WIDGETS)?.isVisible =
+      AppWidgetReader.isSupported(requireContext())
   }
 }

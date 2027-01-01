@@ -125,7 +125,7 @@ Under **Speak current date and time**, the settings of the command with that nam
 
 #### Screen on and off {#verbosity-screen-on-off}
 
-**Verbosity** > **Screen on and off** has three groups: **When the screen turns off**, **When the screen turns on**, and **When the phone is unlocked**. On a flip phone, waking the cover screen counts as the screen turning on, and opening the phone right after doesn't say it again. Each group has the same items, except the first ones:
+**Verbosity** > **Screen on and off** has three groups: **When the screen turns off**, **When the screen turns on**, and **When the phone is unlocked**. On a flip phone, waking the cover screen counts as the screen turning on, and opening the phone right after doesn't say it again. Each group has the same items, except the first ones and **App widgets**:
 
 - **Screen off**: in **When the screen turns off** only. **Play sound** plays the **Screen off** sound; **Speak**, the default, says "Screen off".
 - **Ringer mode**: in **When the screen turns off** only. Says when the ringer is set to vibrate or silent. On by default.
@@ -139,6 +139,7 @@ Under **Speak current date and time**, the settings of the command with that nam
 - **Mobile network**: carrier, network type, and signal strength. Off by default.
 - **Ringer and Do Not Disturb**: only when the ringer is not set to ring, or Do Not Disturb is on. Off by default.
 - **Airplane mode**: only when airplane mode is on. Off by default.
+- **App widgets**: in **When the screen turns on** only, after the other items, also at the lock screen. Reads the widgets chosen in **Verbosity** > **Status readout** > **Widgets in status readout**, each with its name, with the text that its app gave it last; SandFly can't make the app update it. When a widget has a list that its app loads, the widgets are read after the rest of the announcement, within 2.5 seconds. Off by default. See [](#reading-app-widgets).
 
 **Screen off** and **Device unlocked** also have **Play sound and speak**, which plays the sound and says "Screen off" or "Device unlocked". With **Play sound**, "Screen off" or "Device unlocked" is also spoken when the sound doesn't play: with **Sound feedback** off, with the sound turned off in **Individual sounds and vibrations**, or when the sound theme has no file for it.
 
@@ -148,7 +149,7 @@ Under **Speak current date and time**, the settings of the command with that nam
 
 **Verbosity** > **Status readout** lists the items that the **Speak status** command says, in order: **Time**, **Day of the week**, **Date**, **Week number**, **Battery**, **Wi-Fi**, **Mobile network**, **Data network**, **Ringer and Do Not Disturb**, **Airplane mode**, **Hidden screen** and **App widgets**. **Day of the week**, **Date**, **Week number**, **Data network** and **App widgets** are off by default; the others are on. **Week number** follows the week rules of the device language and region, such as ISO weeks in most of Europe. **Data network** names the network that Android sends data over, such as "Data over mobile data" while Wi-Fi is also connected; through a VPN, the network under it. Items in their usual state, such as the ringer when it rings, are left out.
 
-**App widgets** reads the widgets added in **App widgets** in SandFly settings, each with its name, such as "Bus: 12:05". While it is on, **Widgets in status readout**, right after it, chooses which of them it reads; all are chosen until you change it. **Speak status** waits for the widgets, up to 2.5 seconds for widgets with lists that their app loads. See [](#reading-app-widgets).
+**App widgets** reads the widgets added in **App widgets** in SandFly settings, each with its name, such as "Bus: 12:05". While it is on, or **App widgets** in **Screen on and off** > **When the screen turns on** is on, **Widgets in status readout**, right after it, chooses which of them both read; all are chosen until you change it. **Speak status** waits for the widgets, up to 2.5 seconds for widgets with lists that their app loads. See [](#reading-app-widgets).
 
 - To turn an item off or on, choose it.
 - To change the order, use the **Move up**, **Move down**, **Move to top**, **Move to bottom** and **Move before…** actions of an item. **Move before…** lists the other items and moves the item right before the one you choose.
