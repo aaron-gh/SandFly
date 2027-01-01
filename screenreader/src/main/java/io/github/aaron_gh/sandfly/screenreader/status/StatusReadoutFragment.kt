@@ -28,6 +28,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.appwidgets.AppWidgetReader
 import io.github.aaron_gh.sandfly.screenreader.appwidgets.AppWidgetStore
+import io.github.aaron_gh.sandfly.screenreader.monitor.ScreenAnnouncementSettings
 import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.screenreader.preference.base.announce
 import io.github.aaron_gh.sandfly.screenreader.preference.base.positionText
@@ -37,7 +38,8 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 /**
  * Chooses which items the status gesture speaks, and their order. Each item has Move up and Move
  * down accessibility actions, which screen reader users reach from the actions menu. Right after
- * App widgets, while it is on, Widgets in status readout chooses the widgets it reads.
+ * App widgets, while it or the App widgets item of the screen-on readout is on, Widgets in status
+ * readout chooses the widgets both read.
  */
 class StatusReadoutFragment : SandFlyBaseFragment() {
   private lateinit var prefs: SharedPreferences
@@ -81,13 +83,17 @@ class StatusReadoutFragment : SandFlyBaseFragment() {
 
   private fun shownOrder(): List<StatusItem> = StatusSettings.order(prefs).filter { it !in hidden }
 
-  /** Puts Widgets in status readout right after App widgets, shown while it is on and has widgets. */
+  /**
+   * Puts Widgets in status readout right after App widgets, shown while it or the screen-on App
+   * widgets item is on and there are widgets.
+   */
   private fun placeWidgetsRow() {
     val index = shownOrder().indexOf(StatusItem.APP_WIDGETS)
     widgetsRow.order = index * 2 + 1
     widgetsRow.isVisible =
       index >= 0 &&
-        StatusSettings.isEnabled(prefs, StatusItem.APP_WIDGETS) &&
+        (StatusSettings.isEnabled(prefs, StatusItem.APP_WIDGETS) ||
+          ScreenAnnouncementSettings.isOn(prefs, ScreenAnnouncementSettings.SCREEN_ON_APP_WIDGETS)) &&
         AppWidgetStore.read(requireContext()).isNotEmpty()
   }
 
