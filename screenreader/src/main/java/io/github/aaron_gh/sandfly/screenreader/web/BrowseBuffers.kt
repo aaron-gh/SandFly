@@ -1301,6 +1301,9 @@ object BrowseBuffers {
     private val depth: Int,
     val pivot: AccessibilityNodeInfoCompat = buffer.items[from].node,
   ) {
+    // Taken on the main thread: the reader must not read nodes of the live buffer.
+    private val oldRole: String? = chromeRole(buffer.items[from].node)
+
     // Only the page reader sets this. One attempt per move, including a failed read.
     private var started = false
 
@@ -1361,7 +1364,7 @@ object BrowseBuffers {
       val old = buffer.items[from]
       val at = items.indexOfFirst { it.node == pivot }
       if (at < 0 || at + to - from !in items.indices) return null
-      if (items[at].text != old.text || chromeRole(items[at].node) != chromeRole(old.node)) return null
+      if (items[at].text != old.text || chromeRole(items[at].node) != oldRole) return null
       if (depth == 0) {
         // A disappearing section may have changed the path of the focus. Do not join the
         // new start to a suffix from the old layout. The page read supplies the rest.
