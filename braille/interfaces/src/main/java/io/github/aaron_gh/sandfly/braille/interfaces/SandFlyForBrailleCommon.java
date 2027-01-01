@@ -30,6 +30,13 @@ public interface SandFlyForBrailleCommon {
    */
   void speakTyped(CharSequence text);
 
+  /**
+   * Records that the braille keyboard's translation replaced {@code before}, text it typed, with
+   * {@code after}, so that the app's report of the replacement isn't echoed, and says {@code typed}
+   * as {@link #speakTyped} does, unless it is empty.
+   */
+  default void speakTypedReplacement(CharSequence before, CharSequence after, CharSequence typed) {}
+
   /** Plays the sound of the insertion point moving in a text field. */
   default void playInsertionPointMovedSound() {}
 

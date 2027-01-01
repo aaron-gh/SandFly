@@ -51,6 +51,14 @@ public interface SandFlySpeaker {
     speak(text, /* delayMs= */ 0, options.setFlags(options.mFlags | FeedbackItem.FLAG_KEYBOARD_ECHO));
   }
 
+  /**
+   * Says {@code typed}, unless it is empty, as {@link #speakTyped} does, after the braille
+   * keyboard's translation replaced {@code before}, text it typed, with {@code after}. The app's
+   * report of the replacement isn't echoed. Without an override, nothing is said and the app's
+   * report is echoed.
+   */
+  default void speakTypedReplacement(CharSequence before, CharSequence after, CharSequence typed) {}
+
   default void speak(CharSequence text) {
     speak(text, /* delayMs= */ 0, buildSpeakOptions(AnnounceType.ENQUEUE, null));
   }

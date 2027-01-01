@@ -115,4 +115,74 @@ public class TextEventInterpreterSpokenTypingTest {
     TextEventInterpretation interpretation = typeC(now + 20);
     assertEquals("c", interpretation.getAddedText().toString());
   }
+
+  /** Na, ma and a halant, before the braille keyboard types sa. */
+  private static final String HALF_MA = "\u0928\u092e\u094d";
+
+  /** Na, ma, sa and the halant, which the braille table moved after the sa. */
+  private static final String HALF_SA = "\u0928\u092e\u0938\u094d";
+
+  /**
+   * The text HALF_MA replaced by HALF_SA, reported from [fromIndex] on, as the whole composing text
+   * (0) or only the part that changed (2).
+   */
+  private TextEventInterpretation replaceHalant(long time, int fromIndex, boolean echo) {
+    AccessibilityEvent event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED);
+    shadowOf(event).setSourceNode(node);
+    event.setPackageName("com.example");
+    event.setClassName(EditText.class.getName());
+    event.setEventTime(time);
+    event.setBeforeText(HALF_MA);
+    event.getText().add(HALF_SA);
+    event.setFromIndex(fromIndex);
+    event.setRemovedCount(HALF_MA.length() - fromIndex);
+    event.setAddedCount(HALF_SA.length() - fromIndex);
+    event.setItemCount(HALF_SA.length());
+    return interpreter.interpret(
+        event, /* shouldEchoAddedText= */ echo, /* shouldEchoInitialWords= */ echo);
+  }
+
+  @Test
+  public void replacementByTheBrailleKeyboardTranslationIsNotSaidAsAReplacement() {
+    long now = SystemClock.uptimeMillis();
+    spokenTyping.recordReplacement(HALF_MA, HALF_SA, now);
+    TextEventInterpretation interpretation = replaceHalant(now + 20, 0, /* echo= */ true);
+    assertEquals(TextEventInterpretation.TEXT_ADD, interpretation.getEvent());
+    assertEquals("", interpretation.getAddedText().toString());
+    assertEquals("", interpretation.getRemovedText().toString());
+  }
+
+  @Test
+  public void replacementReportedAsTheChangedPartIsNotSaidAsAReplacement() {
+    long now = SystemClock.uptimeMillis();
+    spokenTyping.recordReplacement(HALF_MA, HALF_SA, now);
+    TextEventInterpretation interpretation = replaceHalant(now + 20, 2, /* echo= */ true);
+    assertEquals(TextEventInterpretation.TEXT_ADD, interpretation.getEvent());
+    assertEquals("", interpretation.getAddedText().toString());
+  }
+
+  @Test
+  public void replacementByTheBrailleKeyboardTranslationIsNotSaidWithEchoOff() {
+    long now = SystemClock.uptimeMillis();
+    spokenTyping.recordReplacement(HALF_MA, HALF_SA, now);
+    TextEventInterpretation interpretation = replaceHalant(now + 20, 0, /* echo= */ false);
+    assertEquals(TextEventInterpretation.TEXT_ADD, interpretation.getEvent());
+  }
+
+  @Test
+  public void replacementNotMadeByTheBrailleKeyboardIsSaid() {
+    TextEventInterpretation interpretation =
+        replaceHalant(SystemClock.uptimeMillis(), 0, /* echo= */ true);
+    assertEquals(TextEventInterpretation.TEXT_REPLACE, interpretation.getEvent());
+    assertEquals(HALF_SA, interpretation.getAddedText().toString());
+  }
+
+  @Test
+  public void replacementWhileTypingWithAnotherKeyboardIsSaid() {
+    long now = SystemClock.uptimeMillis();
+    spokenTyping.recordReplacement(HALF_MA, HALF_SA, now);
+    typingInput = null;
+    TextEventInterpretation interpretation = replaceHalant(now + 20, 0, /* echo= */ true);
+    assertEquals(TextEventInterpretation.TEXT_REPLACE, interpretation.getEvent());
+  }
 }

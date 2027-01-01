@@ -41,6 +41,10 @@ import org.robolectric.annotation.Config
 class EditBufferUnContractedTypedSpeechTest {
   /** What was typed when each character was said, and the character. */
   private val typed = mutableListOf<Pair<String, String>>()
+  /** Each replacement made by the translation: the text before, after, and what was said. */
+  private val replacements = mutableListOf<Triple<String, String, String>>()
+  /** What was typed in the field when each replacement was said. */
+  private val replacedComposing = mutableListOf<String>()
   private var composing = ""
   private val speaker =
     object : SandFlySpeaker {
@@ -48,6 +52,16 @@ class EditBufferUnContractedTypedSpeechTest {
 
       override fun speakTyped(text: CharSequence) {
         typed += composing to text.toString()
+      }
+
+      override fun speakTypedReplacement(
+        before: CharSequence,
+        after: CharSequence,
+        typedText: CharSequence,
+      ) {
+        replacements += Triple(before.toString(), after.toString(), typedText.toString())
+        // Said before the field gets the replacement.
+        replacedComposing += composing
       }
     }
   private val buffer =
@@ -62,11 +76,22 @@ class EditBufferUnContractedTypedSpeechTest {
   }
 
   @Test
-  fun textThatReplacesEarlierTextIsLeftToTheEcho() {
+  fun textThatReplacesEarlierTextIsSaidAsTyped_andMarkedAsAReplacement() {
+    buffer.appendBraille(connection(TEXT), cell("1"))
     buffer.appendBraille(connection(TEXT), cell("6"))
     buffer.appendBraille(connection(TEXT), cell("2356"))
-    assertEquals(listOf("" to "_"), typed)
-    assertEquals(")", composing)
+    assertEquals(listOf("" to "a", "a" to "_"), typed)
+    assertEquals(listOf(Triple("a_", "a)", ")")), replacements)
+    assertEquals(listOf("a_"), replacedComposing)
+    assertEquals("a)", composing)
+  }
+
+  @Test
+  fun replacementIsMarkedWithCharacterEchoOff() {
+    buffer.appendBraille(connection(TEXT, AnnounceType.SILENCE), cell("6"))
+    buffer.appendBraille(connection(TEXT, AnnounceType.SILENCE), cell("2356"))
+    assertEquals(emptyList<Pair<String, String>>(), typed)
+    assertEquals(listOf(Triple("_", ")", "")), replacements)
   }
 
   @Test

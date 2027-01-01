@@ -3,6 +3,7 @@ package io.github.aaron_gh.sandfly.screenreader.braille;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.text.TextUtils;
+import androidx.annotation.Nullable;
 import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleCommon;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
@@ -46,21 +47,40 @@ public class SandFlyForBrailleCommonImpl implements SandFlyForBrailleCommon {
 
   @Override
   public void speakTyped(CharSequence text) {
-    GlobalVariables globalVariables = service.getGlobalVariables();
-    ProcessorPhoneticLetters phoneticLetters = service.getProcessorPhoneticLetters();
-    if (TextUtils.isEmpty(text) || globalVariables == null || phoneticLetters == null) {
-      return;
-    }
-    // Said as the keyboard echo of typed text is, in InputTextFeedbackRules and the Compositor.
-    CharSequence say =
-        SpeechCleanupUtils.cleanUp(
-            service,
-            InputTextFeedbackRules.typedTextSpeech(
-                service, globalVariables, phoneticLetters, text, /* inSandFly= */ false));
+    CharSequence say = typedSpeech(text);
     if (TextUtils.isEmpty(say)) {
       return;
     }
     spokenTyping.record(text, SystemClock.uptimeMillis());
+    sayTyped(say);
+  }
+
+  @Override
+  public void speakTypedReplacement(CharSequence before, CharSequence after, CharSequence typed) {
+    // Recorded whether or not the typed text is said, as with character echo off.
+    spokenTyping.recordReplacement(before, after, SystemClock.uptimeMillis());
+    CharSequence say = typedSpeech(typed);
+    if (!TextUtils.isEmpty(say)) {
+      sayTyped(say);
+    }
+  }
+
+  /** What is said for [text] as the keyboard echo of typed text, or null. */
+  @Nullable
+  private CharSequence typedSpeech(CharSequence text) {
+    GlobalVariables globalVariables = service.getGlobalVariables();
+    ProcessorPhoneticLetters phoneticLetters = service.getProcessorPhoneticLetters();
+    if (TextUtils.isEmpty(text) || globalVariables == null || phoneticLetters == null) {
+      return null;
+    }
+    // Said as the keyboard echo of typed text is, in InputTextFeedbackRules and the Compositor.
+    return SpeechCleanupUtils.cleanUp(
+        service,
+        InputTextFeedbackRules.typedTextSpeech(
+            service, globalVariables, phoneticLetters, text, /* inSandFly= */ false));
+  }
+
+  private void sayTyped(CharSequence say) {
     Bundle params = new Bundle();
     params.putFloat(SpeechParam.PITCH, 1.0f);
     SpeakOptions options =
