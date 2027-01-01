@@ -45,9 +45,6 @@ object WhisperEngines {
 
   @JvmStatic fun isAvailable(): Boolean = true
 
-  /** Whether TinyASR native library is compiled for this device's ABI. */
-  @JvmStatic fun tinyAsrAvailable(): Boolean = TinyAsrModel.isNativeSupported()
-
   /** Whether Whisper can run on this phone's GPU: an Adreno GPU with an OpenCL driver. */
   fun gpuAvailable(): Boolean = Accelerators.hasAdrenoOpenCl
 

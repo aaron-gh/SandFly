@@ -284,54 +284,21 @@ object DictationSettings {
     if (language.language in PARAKEET_LANGUAGES) WhisperModels.get(context).activeParakeet()
     else null
 
+  /** Maps Android's [Locale.language] codes (including legacy/variant codes) to TinyASR's codes. */
+  fun tinyAsrLanguage(language: Locale): String =
+    when (val code = language.language.lowercase(Locale.ROOT)) {
+      "iw" -> "he"
+      "in" -> "id"
+      "nb", "nn" -> "no"
+      else -> code
+    }
+
   /** The TinyASR model that recognizes [language], when a compatible model is downloaded. */
   fun tinyAsrModel(context: Context, language: Locale): WhisperModels.Model? {
     val active = WhisperModels.get(context).activeTinyAsr() ?: return null
-    val langs = TINYASR_MODEL_LANGUAGES[active] ?: return null
-    return active.takeIf { language.language in langs }
+    val code = tinyAsrLanguage(language)
+    return active.takeIf { code in it.languages }
   }
-
-  private val TINYASR_MODEL_LANGUAGES =
-    mapOf(
-      WhisperModels.Model.TINYASR_AM to setOf("am"),
-      WhisperModels.Model.TINYASR_AR to setOf("ar"),
-      WhisperModels.Model.TINYASR_BE to setOf("be"),
-      WhisperModels.Model.TINYASR_BG_SR_HR_BS_SL_MK to setOf("bg", "sr", "hr", "bs", "sl", "mk"),
-      WhisperModels.Model.TINYASR_BN to setOf("bn"),
-      WhisperModels.Model.TINYASR_EL to setOf("el"),
-      WhisperModels.Model.TINYASR_EN_ES_IT_PT to setOf("en", "es", "it", "pt"),
-      WhisperModels.Model.TINYASR_EN_FA to setOf("en", "fa"),
-      WhisperModels.Model.TINYASR_EN_KM to setOf("en", "km"),
-      WhisperModels.Model.TINYASR_EN_RU_UK to setOf("en", "ru", "uk"),
-      WhisperModels.Model.TINYASR_FA to setOf("fa"),
-      WhisperModels.Model.TINYASR_FR_DE to setOf("fr", "de"),
-      WhisperModels.Model.TINYASR_GU_BN_PA_SI_OR_AS to setOf("gu", "bn", "pa", "si", "or", "as"),
-      WhisperModels.Model.TINYASR_HE to setOf("he", "iw"),
-      WhisperModels.Model.TINYASR_HI_MR_UR to setOf("hi", "mr", "ur"),
-      WhisperModels.Model.TINYASR_HU_FI_ET to setOf("hu", "fi", "et"),
-      WhisperModels.Model.TINYASR_ID_MS to setOf("id", "in", "ms"),
-      WhisperModels.Model.TINYASR_JA to setOf("ja"),
-      WhisperModels.Model.TINYASR_KA_HY to setOf("ka", "hy"),
-      WhisperModels.Model.TINYASR_KK_KY to setOf("kk", "ky"),
-      WhisperModels.Model.TINYASR_KO to setOf("ko"),
-      WhisperModels.Model.TINYASR_KU to setOf("ku"),
-      WhisperModels.Model.TINYASR_LT_LV to setOf("lt", "lv"),
-      WhisperModels.Model.TINYASR_MN to setOf("mn"),
-      WhisperModels.Model.TINYASR_MY to setOf("my"),
-      WhisperModels.Model.TINYASR_NL_SV_NO_DA_IS_AF to setOf("nl", "sv", "no", "nb", "nn", "da", "is", "af"),
-      WhisperModels.Model.TINYASR_PL_CS_SK to setOf("pl", "cs", "sk"),
-      WhisperModels.Model.TINYASR_RO_SQ to setOf("ro", "sq"),
-      WhisperModels.Model.TINYASR_TA_TE_KN_ML to setOf("ta", "te", "kn", "ml"),
-      WhisperModels.Model.TINYASR_TG to setOf("tg"),
-      WhisperModels.Model.TINYASR_TH_LO to setOf("th", "lo"),
-      WhisperModels.Model.TINYASR_TK to setOf("tk"),
-      WhisperModels.Model.TINYASR_TR_AZ to setOf("tr", "az"),
-      WhisperModels.Model.TINYASR_TT_BA to setOf("tt", "ba"),
-      WhisperModels.Model.TINYASR_UZ to setOf("uz"),
-      WhisperModels.Model.TINYASR_VI to setOf("vi"),
-      WhisperModels.Model.TINYASR_YUE to setOf("yue"),
-      WhisperModels.Model.TINYASR_ZH to setOf("zh"),
-    )
 
   /** The languages of Parakeet TDT v3, by ISO 639 code. */
   val PARAKEET_LANGUAGES =

@@ -66,45 +66,6 @@ def verifySherpaOnnx = tasks.register("verifySherpaOnnx") {
         marker.get().asFile.text = actual
     }
 }
-def tinyAsrUrl = "https://github.com/mahmoodhozhabri/tinyasr/releases/download/v0.1.0-android/tinyasr-android-v0.1.0.tar.gz"
-def tinyAsrSha256 = "187ffccc54b18aed0e017f039385ac22866ffa4e8ec86cd33aaadbe07a9cc8b1"
-def tinyAsrArchive = layout.buildDirectory.file("tinyasr/tinyasr-android-v0.1.0.tar.gz")
-def tinyAsrDist = layout.buildDirectory.dir("tinyasr/dist")
-
-def prepareTinyAsr = tasks.register("prepareTinyAsr") {
-    outputs.dir(tinyAsrDist)
-    doLast {
-        def archiveFile = tinyAsrArchive.get().asFile
-        archiveFile.parentFile.mkdirs()
-        def sha256Of = { File f ->
-            def digest = java.security.MessageDigest.getInstance("SHA-256")
-            f.withInputStream { input ->
-                byte[] buf = new byte[65536]
-                int n
-                while ((n = input.read(buf)) > 0) digest.update(buf, 0, n)
-            }
-            digest.digest().encodeHex().toString()
-        }
-        if (!archiveFile.isFile() || sha256Of(archiveFile) != tinyAsrSha256) {
-            new URL(tinyAsrUrl).withInputStream { input ->
-                archiveFile.withOutputStream { output -> output << input }
-            }
-            def actual = sha256Of(archiveFile)
-            if (actual != tinyAsrSha256) {
-                archiveFile.delete()
-                throw new GradleException("tinyasr archive has SHA-256 $actual, expected $tinyAsrSha256")
-            }
-        }
-        def distDir = tinyAsrDist.get().asFile
-        distDir.deleteDir()
-        distDir.mkdirs()
-        copy {
-            from tarTree(resources.gzip(archiveFile))
-            into distDir
-        }
-    }
-}
-
 tasks.named("preBuild") {
-    dependsOn verifySherpaOnnx, prepareTinyAsr
+    dependsOn verifySherpaOnnx
 }

@@ -56,6 +56,22 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Check out TinyASR submodule
+        if: matrix.name == 'phone-full'
+        run: git submodule update --init --depth 1 --filter=blob:none whisper/src/main/cpp/tinyasr
+
+      - name: Install Rust and build TinyASR
+        if: matrix.name == 'phone-full'
+        run: |
+          (cd whisper && rustup toolchain install --no-self-update)
+          cargo +1.101.0 install cargo-ndk --version 4.1.2 --locked
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.3.13750724"
+          (cd whisper/src/main/cpp/tinyasr && ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.3.13750724" cargo +1.101.0 ndk -t arm64-v8a -t x86_64 --platform 26 build --release --features c-api)
+          mkdir -p whisper/build/tinyasr/dist/lib/arm64-v8a whisper/build/tinyasr/dist/lib/x86_64 whisper/build/tinyasr/dist/include
+          cp whisper/src/main/cpp/tinyasr/target/aarch64-linux-android/release/libtinyasr.a whisper/build/tinyasr/dist/lib/arm64-v8a/
+          cp whisper/src/main/cpp/tinyasr/target/x86_64-linux-android/release/libtinyasr.a whisper/build/tinyasr/dist/lib/x86_64/
+          cp whisper/src/main/cpp/tinyasr/include/tinyasr.h whisper/build/tinyasr/dist/include/
+
       # SandFly AI, the paid features, from the private repository aaron-gh/sandfly-ai.
       # SANDFLY_AI_DEPLOY_KEY is the private half of a read-only deploy key of that repository.
       # Builds without it, such as pull requests from forks, have no AI features.

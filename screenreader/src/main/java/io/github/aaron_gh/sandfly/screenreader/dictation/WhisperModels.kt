@@ -51,7 +51,7 @@ private const val PARAKEET =
   "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/" +
     "ed5d745623472f97cfc2e6c2916ee248798fc5a8/"
 /** Telegram's TinyASR quantized INT4 models and Silero VAD on Hugging Face. */
-private const val TINYASR = "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/"
+private const val TINYASR = "https://huggingface.co/TelegramMessenger/TinyASR/resolve/a0af25f631486ab93cc7dcc692123e968d31830d/models/"
 
 /**
  * The speech recognition models that Dictate can use on the phone, Whisper's, GigaAM's and
@@ -73,7 +73,12 @@ class WhisperModels private constructor(context: Context) {
   }
 
   /** A file of a model that has more than one. */
-  data class Part(val fileName: String, val sizeBytes: Long, val sha256: String)
+  data class Part(
+    val fileName: String,
+    val sizeBytes: Long,
+    val sha256: String,
+    val uncompressedBytes: Long = sizeBytes,
+  )
 
   /**
    * A model: Whisper's in whisper.cpp's format, OpenAI's from Hugging Face, which know 99
@@ -93,6 +98,8 @@ class WhisperModels private constructor(context: Context) {
     val shortContext: Boolean = false,
     val engine: Engine = Engine.WHISPER,
     val extraFiles: List<Part> = emptyList(),
+    val uncompressedBytes: Long = sizeBytes,
+    val languages: List<String> = emptyList(),
   ) {
     TINY(
       "tiny",
@@ -232,383 +239,459 @@ class WhisperModels private constructor(context: Context) {
     ),
     TINYASR_AM(
       "tinyasr-am",
-      "TinyASR (Amharic)",
+      "TinyASR (am)",
       "am.tzf.gz",
       36_730_123,
       "51a75b6df8bdc1b1d220015c5a9849499dfe63b8e1c59b7e9d4fa5777f6bb827",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 41_182_851,
+      languages = listOf("am"),
     ),
     TINYASR_AR(
       "tinyasr-ar",
-      "TinyASR (Arabic)",
+      "TinyASR (ar)",
       "ar.tzf.gz",
       31_288_180,
       "ab77dcb6a17fd2b4b0d0ecf1534f6b1147ab28dbabcd6e5a4c4340bdd5eeb4e3",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 47_732_701,
+      languages = listOf("ar"),
     ),
     TINYASR_BE(
       "tinyasr-be",
-      "TinyASR (Belarusian)",
+      "TinyASR (be)",
       "be.tzf.gz",
       36_771_925,
       "550c75a2e67f7d9a8f9a294a30d174ea3d4e6823035ce7905581f034c406f744",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 41_182_431,
+      languages = listOf("be"),
     ),
     TINYASR_BG_SR_HR_BS_SL_MK(
       "tinyasr-bg-sr-hr-bs-sl-mk",
-      "TinyASR (Bulgarian + Serbian + Croatian + Bosnian + Slovenian + Macedonian)",
+      "TinyASR (bg-sr-hr-bs-sl-mk)",
       "bg-sr-hr-bs-sl-mk.tzf.gz",
       36_792_910,
       "5a0818f88129b4ca15a6e5684901329a056661d9b8b8025d69ac8bb242d9d189",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 41_178_617,
+      languages = listOf("bg", "sr", "hr", "bs", "sl", "mk"),
     ),
     TINYASR_BN(
       "tinyasr-bn",
-      "TinyASR (Bengali)",
+      "TinyASR (bn)",
       "bn.tzf.gz",
       35_834_382,
       "acf676cdf33b97072f83224a5af7af105f1a4d86d7e448b6a4afc5d387cba791",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 40_115_488,
+      languages = listOf("bn"),
     ),
     TINYASR_EL(
       "tinyasr-el",
-      "TinyASR (Greek)",
+      "TinyASR (el)",
       "el.tzf.gz",
       35_845_004,
       "d3f8672c1908d2bcc34c92ee33b32ea89deea0c0e94559b923d5b4a7f3cc2361",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 40_113_843,
+      languages = listOf("el"),
     ),
     TINYASR_EN_ES_IT_PT(
       "tinyasr-en-es-it-pt",
-      "TinyASR (English + Spanish + Italian + Portuguese)",
+      "TinyASR (en-es-it-pt)",
       "en-es-it-pt.tzf.gz",
       32_201_841,
       "7f2dcfcf16abd076769291aff538afa48ae08697c1ec69b90c7b9896f28b2e20",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 36_923_569,
+      languages = listOf("en", "es", "it", "pt"),
     ),
     TINYASR_EN_FA(
       "tinyasr-en-fa",
-      "TinyASR (English + Persian)",
+      "TinyASR (en-fa)",
       "en-fa.tzf.gz",
       30_111_631,
       "026ec5da9f9eede7619f2c18e1fe2766a389dd6368f998572d2edc7cb9e36411",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 34_619_127,
+      languages = listOf("en", "fa"),
     ),
     TINYASR_EN_KM(
       "tinyasr-en-km",
-      "TinyASR (English + Khmer)",
+      "TinyASR (en-km)",
       "en-km.tzf.gz",
       30_127_841,
       "3c967ecf85208ef859f8610084df306b844f01a82f072aeda1413f960774d590",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 34_618_350,
+      languages = listOf("en", "km"),
     ),
     TINYASR_EN_RU_UK(
       "tinyasr-en-ru-uk",
-      "TinyASR (English + Russian + Ukrainian)",
+      "TinyASR (en-ru-uk)",
       "en-ru-uk.tzf.gz",
       33_400_935,
       "5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 38_257_705,
+      languages = listOf("en", "ru", "uk"),
     ),
     TINYASR_FA(
       "tinyasr-fa",
-      "TinyASR (Persian)",
+      "TinyASR (fa)",
       "fa.tzf.gz",
       35_815_690,
       "88dce8f9af55e337f325834222808017fe5764a35e5a8ac52375b4779808e71f",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 40_114_515,
+      languages = listOf("fa"),
     ),
     TINYASR_FR_DE(
       "tinyasr-fr-de",
-      "TinyASR (French + German)",
+      "TinyASR (fr-de)",
       "fr-de.tzf.gz",
       32_274_593,
       "bad824503ae2250abab9004e36e863746e540209e01200a2294314e185a6b226",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 37_013_290,
+      languages = listOf("fr", "de"),
     ),
     TINYASR_GU_BN_PA_SI_OR_AS(
       "tinyasr-gu-bn-pa-si-or-as",
-      "TinyASR (Gujarati + Bengali + Punjabi + Sinhala + Odia + Assamese)",
+      "TinyASR (gu-bn-pa-si-or-as)",
       "gu-bn-pa-si-or-as.tzf.gz",
       38_290_793,
       "5199fb8981ed019731d7baa1b078043607814b9c10ee76f0ef741a4583d9c83d",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 42_788_832,
+      languages = listOf("gu", "bn", "pa", "si", "or", "as"),
     ),
     TINYASR_HE(
       "tinyasr-he",
-      "TinyASR (Hebrew)",
+      "TinyASR (he)",
       "he.tzf.gz",
       37_799_563,
       "dcda824d137c690816796803af6dfccaab82beb3a1d9387e446803b12aa2d365",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 42_249_722,
+      languages = listOf("he"),
     ),
     TINYASR_HI_MR_UR(
       "tinyasr-hi-mr-ur",
-      "TinyASR (Hindi + Marathi + Urdu)",
+      "TinyASR (hi-mr-ur)",
       "hi-mr-ur.tzf.gz",
       31_845_582,
       "e3e961db0dfb0fc7508b70015280a1e7aae97d5a458840ca08b7d475e59a94ed",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 42_916_681,
+      languages = listOf("hi", "mr", "ur"),
     ),
     TINYASR_HU_FI_ET(
       "tinyasr-hu-fi-et",
-      "TinyASR (Hungarian + Finnish + Estonian)",
+      "TinyASR (hu-fi-et)",
       "hu-fi-et.tzf.gz",
       37_774_766,
       "1a9748a89206e1dd0d34111d36e9c26e6ce81118da9258287601adcaaebca353",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 42_240_304,
+      languages = listOf("hu", "fi", "et"),
     ),
     TINYASR_ID_MS(
       "tinyasr-id-ms",
-      "TinyASR (Indonesian + Malay)",
+      "TinyASR (id-ms)",
       "id-ms.tzf.gz",
       31_307_736,
       "5f4dc3a9a59b4ffbac3dfcef3cbd487c1859cb3967f38c1400e7a85230ae7eac",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 37_020_915,
+      languages = listOf("id", "ms"),
     ),
     TINYASR_JA(
       "tinyasr-ja",
-      "TinyASR (Japanese)",
+      "TinyASR (ja)",
       "ja.tzf.gz",
       38_764_152,
       "a45ae9ceefd835f445129186d305162ee40a2c7603b2c8bd762e4a51cbb303d7",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 43_302_166,
+      languages = listOf("ja"),
     ),
     TINYASR_KA_HY(
       "tinyasr-ka-hy",
-      "TinyASR (Georgian + Armenian)",
+      "TinyASR (ka-hy)",
       "ka-hy.tzf.gz",
       36_813_389,
       "28977ea8f4dae34968e1bc8f717dc8c34773fdbad97e5991c4fa369e22e5d73b",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 41_183_471,
+      languages = listOf("ka", "hy"),
     ),
     TINYASR_KK_KY(
       "tinyasr-kk-ky",
-      "TinyASR (Kazakh + Kyrgyz)",
+      "TinyASR (kk-ky)",
       "kk-ky.tzf.gz",
       37_766_858,
       "9af0bc3bb49824d7c5e02a9f81118b19d5d8984af75479a8ab18e8e0ccc7bd12",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 42_249_763,
+      languages = listOf("kk", "ky"),
     ),
     TINYASR_KO(
       "tinyasr-ko",
-      "TinyASR (Korean)",
+      "TinyASR (ko)",
       "ko.tzf.gz",
       37_771_646,
       "90628502ceb88b0d06f7d47a0d01f2a2c5be7ff5df940050c8a58837396a24f0",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 42_241_406,
+      languages = listOf("ko"),
     ),
     TINYASR_KU(
       "tinyasr-ku",
-      "TinyASR (Kurdish)",
+      "TinyASR (ku)",
       "ku.tzf.gz",
       36_787_158,
       "142e1985f19571e75761fecd7d40d27d67f6c21090e4245cdebbb28205b08ae8",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 41_178_347,
+      languages = listOf("ku"),
     ),
     TINYASR_LT_LV(
       "tinyasr-lt-lv",
-      "TinyASR (Lithuanian + Latvian)",
+      "TinyASR (lt-lv)",
       "lt-lv.tzf.gz",
       36_807_639,
       "908d833e27a77289c20ff114b9567e45836d33eb7b79af037df649906b7d6991",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 41_175_992,
+      languages = listOf("lt", "lv"),
     ),
     TINYASR_MN(
       "tinyasr-mn",
-      "TinyASR (Mongolian)",
+      "TinyASR (mn)",
       "mn.tzf.gz",
       36_715_471,
       "4ad0c074a4996f2e7de27a96504b5967fb53dc218b1c701c7c7b34d87f50f295",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 41_184_009,
+      languages = listOf("mn"),
     ),
     TINYASR_MY(
       "tinyasr-my",
-      "TinyASR (Burmese)",
+      "TinyASR (my)",
       "my.tzf.gz",
       35_838_550,
       "d0deec7b8c745e5f66424c3b98e745d300b0c5f881372a040216dfcbdffda7ce",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 40_117_529,
+      languages = listOf("my"),
     ),
     TINYASR_NL_SV_NO_DA_IS_AF(
       "tinyasr-nl-sv-no-da-is-af",
-      "TinyASR (Dutch + Swedish + Norwegian + Danish + Icelandic + Afrikaans)",
+      "TinyASR (nl-sv-no-da-is-af)",
       "nl-sv-no-da-is-af.tzf.gz",
       38_278_216,
       "f3953e13b986071c11fc333ae6d9ca973fc0a67e9364fb5203e4ac7082e8d234",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 42_774_575,
+      languages = listOf("nl", "sv", "no", "da", "is", "af"),
     ),
     TINYASR_PL_CS_SK(
       "tinyasr-pl-cs-sk",
-      "TinyASR (Polish + Czech + Slovak)",
+      "TinyASR (pl-cs-sk)",
       "pl-cs-sk.tzf.gz",
       31_813_763,
       "66ecf9a7b787e9dc77e8b1eb56357e38f309101ea8c531825b34961f8da891fd",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 39_697_123,
+      languages = listOf("pl", "cs", "sk"),
     ),
     TINYASR_RO_SQ(
       "tinyasr-ro-sq",
-      "TinyASR (Romanian + Albanian)",
+      "TinyASR (ro-sq)",
       "ro-sq.tzf.gz",
       36_809_390,
       "3ded1e7a2330cf38ebabbf1521d90f91ab6f3c32fbf01be009910fc190546d91",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 41_175_750,
+      languages = listOf("ro", "sq"),
     ),
     TINYASR_TA_TE_KN_ML(
       "tinyasr-ta-te-kn-ml",
-      "TinyASR (Tamil + Telugu + Kannada + Malayalam)",
+      "TinyASR (ta-te-kn-ml)",
       "ta-te-kn-ml.tzf.gz",
       38_749_394,
       "650a602c38c3472f0edc7aed79419fa059dc1b8887dc2e49e2333503add04853",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 43_324_246,
+      languages = listOf("ta", "te", "kn", "ml"),
     ),
     TINYASR_TG(
       "tinyasr-tg",
-      "TinyASR (Tajik)",
+      "TinyASR (tg)",
       "tg.tzf.gz",
       36_742_394,
       "362f72d70df36b7c7dfeb78b440165d2c3035468dcb39eed0997aa371ebe2f69",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 41_182_427,
+      languages = listOf("tg"),
     ),
     TINYASR_TH_LO(
       "tinyasr-th-lo",
-      "TinyASR (Thai + Lao)",
+      "TinyASR (th-lo)",
       "th-lo.tzf.gz",
       36_804_870,
       "0293cfe94a3a344c308365e348570427d6436f7bcc737da961d69eedc4c2b7d8",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 41_183_271,
+      languages = listOf("th", "lo"),
     ),
     TINYASR_TK(
       "tinyasr-tk",
-      "TinyASR (Turkmen)",
+      "TinyASR (tk)",
       "tk.tzf.gz",
       36_778_359,
       "17c8a03f92f6a80f3d20536fea81b685b8fe801f7b2226c767cf0f27fb27c967",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 41_178_490,
+      languages = listOf("tk"),
     ),
     TINYASR_TR_AZ(
       "tinyasr-tr-az",
-      "TinyASR (Turkish + Azerbaijani)",
+      "TinyASR (tr-az)",
       "tr-az.tzf.gz",
       31_313_496,
       "8c24de3262e4615cb0734a32be7ebf9e48eaddf60d9a9bfd4f95d16bb0691a78",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 37_020_527,
+      languages = listOf("tr", "az"),
     ),
     TINYASR_TT_BA(
       "tinyasr-tt-ba",
-      "TinyASR (Tatar + Bashkir)",
+      "TinyASR (tt-ba)",
       "tt-ba.tzf.gz",
       37_754_681,
       "3417ec872ce7cd9fff0935534a01d788d05b66d5c3e1b6c84f2b46d020442052",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 42_248_672,
+      languages = listOf("tt", "ba"),
     ),
     TINYASR_UZ(
       "tinyasr-uz",
-      "TinyASR (Uzbek)",
+      "TinyASR (uz)",
       "uz.tzf.gz",
       34_192_838,
       "28593eb4d94907077162a508c3953913e25ee1ae7e1c49888812e86e4a955546",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 39_151_265,
+      languages = listOf("uz"),
     ),
     TINYASR_VI(
       "tinyasr-vi",
-      "TinyASR (Vietnamese)",
+      "TinyASR (vi)",
       "vi.tzf.gz",
       36_794_068,
       "57435cb0ccc03aabd571b15fe550dcb5474f7abc75d4e7f541aaa7d5cf6d25fe",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 41_179_177,
+      languages = listOf("vi"),
     ),
     TINYASR_YUE(
       "tinyasr-yue",
-      "TinyASR (Cantonese)",
+      "TinyASR (yue)",
       "yue.tzf.gz",
       39_728_127,
       "8e7cce5aed5c546930259bb7f0eb5073b72194c2a403775b5b30e00c32fec29e",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 44_359_429,
+      languages = listOf("yue"),
     ),
     TINYASR_ZH(
       "tinyasr-zh",
-      "TinyASR (Chinese)",
+      "TinyASR (zh)",
       "zh.tzf.gz",
       37_248_428,
       "533cd1ccf30fc6f4e0308dfa81f80f0323bacc51a927c1850a24e7a8e176bb59",
       TINYASR,
       engine = Engine.TINYASR,
-      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256)),
+      extraFiles = listOf(Part(SILERO_VAD_GZ, SILERO_VAD_SIZE, SILERO_VAD_SHA256, SILERO_VAD_UNCOMPRESSED_SIZE)),
+      uncompressedBytes = 49_852_403,
+      languages = listOf("zh"),
     );
 
     val url: String
@@ -619,7 +702,18 @@ class WhisperModels private constructor(context: Context) {
 
     /** All of the model's files, its main file last, in the order they are downloaded. */
     val parts: List<Part>
-      get() = extraFiles + Part(fileName, sizeBytes, sha256)
+      get() = extraFiles + Part(fileName, sizeBytes, sha256, uncompressedBytes)
+
+    /** Display name for this model in [locale], localized for TinyASR language packs. */
+    fun displayLabel(locale: java.util.Locale = java.util.Locale.getDefault()): String =
+      if (engine == Engine.TINYASR && languages.isNotEmpty()) {
+        val names = languages.joinToString(" + ") { code ->
+          java.util.Locale.forLanguageTag(code).getDisplayLanguage(locale).ifBlank { code }
+        }
+        "TinyASR ($names)"
+      } else {
+        label
+      }
 
     /** The size of all of the model's files. */
     val totalBytes: Long
@@ -724,8 +818,9 @@ class WhisperModels private constructor(context: Context) {
 
   /** The TinyASR model Dictate uses: the chosen one if downloaded, else the first. */
   fun activeTinyAsr(): Model? {
-    if (!WhisperEngines.tinyAsrAvailable()) return null
-    return active(Engine.TINYASR, prefs.getString(DictationSettings.PREF_TINYASR_MODEL, null))
+    val model = active(Engine.TINYASR, prefs.getString(DictationSettings.PREF_TINYASR_MODEL, null))
+      ?: return null
+    return model.takeIf { TinyAsrSupport.isSupported() }
   }
 
   /** The files of a TinyASR model. */
@@ -935,7 +1030,8 @@ class WhisperModels private constructor(context: Context) {
     val folder = file(model).parentFile!!
     folder.mkdirs()
     val needed = bytesToDownload(model)
-    if (StatFs(folder.path).availableBytes < needed + needed / 10) {
+    val space = spaceNeeded(model)
+    if (StatFs(folder.path).availableBytes < space + space / 10) {
       setState(State.Failed(model, ModelFiles.Failure.LOW_SPACE))
       return
     }
@@ -1014,14 +1110,34 @@ class WhisperModels private constructor(context: Context) {
     }
   }
 
-  /** Deletes [model]'s files, the partly downloaded ones too, and its own folder if it has one. */
-  private fun deleteFiles(model: Model) {
-    for (file in files(model)) {
-      file.delete()
-      ModelFiles.partFile(file).delete()
+  /** Deletes [model]'s files, any compressed/partial/temp files too, and its own folder. */
+  @androidx.annotation.VisibleForTesting
+  internal fun deleteFiles(model: Model) {
+    for (part in model.parts) {
+      val target = file(model, part)
+      target.delete()
+      ModelFiles.partFile(target).delete()
+      File(target.parentFile, "${target.name}.tmp").delete()
+      if (part.fileName.endsWith(".gz")) {
+        val gz = File(target.parentFile, part.fileName)
+        gz.delete()
+        ModelFiles.partFile(gz).delete()
+      }
     }
     if (model.extraFiles.isNotEmpty()) folder(model).delete()
   }
+
+  /**
+   * Bytes needed on disk to finish installing [model]: remaining download bytes plus the
+   * uncompressed size of any `.gz` parts not yet extracted (since `gunzip` keeps both on disk).
+   */
+  @androidx.annotation.VisibleForTesting
+  internal fun spaceNeeded(model: Model): Long =
+    bytesToDownload(model) +
+      model.parts.sumOf { part ->
+        if (part.fileName.endsWith(".gz") && !file(model, part).isFile) part.uncompressedBytes
+        else 0L
+      }
 
   private fun gunzip(source: File, target: File): Boolean {
     val tmp = File(target.parentFile, "${target.name}.tmp")
@@ -1076,7 +1192,8 @@ class WhisperModels private constructor(context: Context) {
     private const val PARAKEET_TOKENS = "tokens.txt"
     private const val SILERO_VAD_GZ = "silero_vad.onnx.gz"
     private const val SILERO_VAD = "silero_vad.onnx"
-    private const val SILERO_VAD_SIZE = 1_936_861L
+    private const val SILERO_VAD_SIZE = 1936861L
+    private const val SILERO_VAD_UNCOMPRESSED_SIZE = 2204103L
     private const val SILERO_VAD_SHA256 =
       "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13"
     /** The value of the chosen model while it is the user's own file. */

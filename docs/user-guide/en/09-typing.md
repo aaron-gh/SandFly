@@ -280,7 +280,7 @@ Go to **Typing** > **Dictation** > **Speech recognition**, and choose one of the
 - **Whisper**: recognition on the phone, with a downloaded Whisper model. See [](#typing-whisper-models).
 - **GigaAM (Russian)**: recognition of Russian on the phone, with a downloaded GigaAM model or a GigaAM model file. Dictation in other languages uses the next way in the **Automatic** order. See [](#typing-gigaam-models).
 - **Parakeet (25 languages)**: recognition of 25 European languages on the phone, with a downloaded Parakeet model. Shown only on phones with a 64-bit ARM processor and 6 GB of memory or more. Parakeet detects which of its languages is spoken. It is used when the language of the keyboard or phone is one of its languages; dictation in other languages uses the next way in the **Automatic** order. See [](#typing-parakeet-models).
-- **TinyASR**: recognition on the phone in the languages of a downloaded TinyASR model, with Silero VAD. Shown only on phones with a 64-bit ARM or 64-bit x86 processor. See [](#typing-tinyasr-models).
+- **TinyASR**: recognition on the phone with a downloaded TinyASR model, in the language of the keyboard or phone when the model has it. Dictation in other languages uses the next way in the **Automatic** order. Shown only on phones with a 64-bit processor. See [](#typing-tinyasr-models).
 - **Android speech recognition**: the speech recognition service chosen in Android settings.
 
 A choice that can't be used falls back to the same order as **Automatic**. Android speech recognition starts again after each pause until you stop dictation, and can play its start sound each time. Google on-device speech recognition, and Android speech recognition when Google's service is the one chosen in Android settings, go on through pauses on Android 13 and later, and start again every five minutes; on earlier versions they start again after each pause. If the recognizer keeps ending at once without any text, dictation stops. If Rambler doesn't respond, the recording is transcribed on the phone: Russian with GigaAM when a GigaAM model is downloaded, otherwise with Parakeet for its languages when a Parakeet model is downloaded, otherwise with TinyASR for its languages when a TinyASR model is downloaded, otherwise with Whisper when a model is downloaded.
@@ -331,11 +331,7 @@ Parakeet needs a phone with a 64-bit ARM processor and 6 GB of memory or more. O
 
 #### TinyASR models {#typing-tinyasr-models}
 
-TinyASR recognizes speech on the phone using quantized INT4 models paired with Silero VAD, so the recording stays on the phone. TinyASR is available only on devices with a 64-bit ARM (`arm64-v8a`) or 64-bit x86 (`x86_64`) processor; on other devices, the TinyASR choice and models aren't shown, and **Automatic** doesn't use TinyASR.
-
-**Typing** > **Dictation** > **TinyASR models** lists 38 downloadable language packs covering 73 languages and varieties (30 to 40 MB each, such as **TinyASR (English + Persian)**, **TinyASR (Persian)**, **TinyASR (English + Spanish + Italian + Portuguese)**, **TinyASR (French + German)**, **TinyASR (Arabic)**, **TinyASR (English + Russian + Ukrainian)**, **TinyASR (Turkish + Azerbaijani)**, **TinyASR (Chinese)**, **TinyASR (Japanese)**, and **TinyASR (Korean)**).
-
-Models and Silero VAD (`silero_vad.onnx`) are downloaded only when you choose a model, from fixed Hugging Face URLs with SHA-256 verification. Download, change, and delete models as with Whisper models (to remove a downloaded model and its VAD file, choose it and choose **Delete**). TinyASR runs on the CPU.
+**Typing** > **Dictation** > **TinyASR models** lists 38 models of 30 to 40 MB, each for one language or a group of languages, such as **TinyASR (English + Persian)**. Download and delete them as with Whisper models. TinyASR runs on the CPU.
 
 #### Correct dictation with AI {#typing-dictation-correction}
 

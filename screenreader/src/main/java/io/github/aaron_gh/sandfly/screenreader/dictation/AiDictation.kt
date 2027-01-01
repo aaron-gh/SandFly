@@ -650,9 +650,12 @@ class AiDictation(
     transcriber = engine
     try {
       val audio = AudioCapture.trim(pcm, speech, WHISPER_LEAD_MS, WHISPER_TAIL_MS)
-      return engine
-        .transcribe(AudioCapture.toFloats(audio), WhisperLanguages.code(locale), candidates)
-        ?.let { it to false }
+      val language =
+        if (tinyAsr != null) DictationSettings.tinyAsrLanguage(locale)
+        else WhisperLanguages.code(locale)
+      return engine.transcribe(AudioCapture.toFloats(audio), language, candidates)?.let {
+        it to false
+      }
     } finally {
       transcriber = null
     }

@@ -135,14 +135,6 @@ JNIEXPORT jbyteArray JNICALL JNI_NAME(nativeTranscribe)(
   }
   if (req_lang != nullptr) env->ReleaseStringUTFChars(lang, req_lang);
 
-  // If the requested language isn't in this model, fall back to its first language.
-  if (file == nullptr && tinyasr_lang_count(model->models) > 0) {
-    const char* fallback = tinyasr_lang(model->models, 0);
-    if (fallback != nullptr) {
-      err[0] = '\0';
-      file = tinyasr_file_new(model->models, fallback, 0, err, sizeof(err));
-    }
-  }
   if (file == nullptr) {
     __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, "tinyasr_file_new failed: %s", err);
     return nullptr;

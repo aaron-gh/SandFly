@@ -108,7 +108,8 @@ class TinyAsrModel private constructor(private var handle: Long) : Closeable {
       return TinyAsrModel(handle)
     }
 
-    internal fun parseJsonPieces(raw: String): String {
+    /** Joins JSON lines emitted by TinyASR; visible for tests. */
+    fun parseJsonPieces(raw: String): String {
       val sb = StringBuilder()
       for (line in raw.lineSequence()) {
         val trimmed = line.trim()

@@ -56,6 +56,7 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
   private lateinit var googleDownloadPref: Preference
   private val modelPrefs = mutableMapOf<Model, Preference>()
   private var whisperProcessorPref: Preference? = null
+  private var tinyAsrModelsPref: Preference? = null
   private var announcedMilestone = -1
   private var downloading: Model? = null
 
@@ -105,24 +106,28 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
     // Only on phones that can run Parakeet.
     val parakeet = ParakeetSupport.isSupported(context)
     if (parakeet) preferenceScreen.addPreference(parakeetCategory)
-    val tinyAsrCategory =
-      AccessibilitySuitePreferenceCategory(context).apply {
-        key = "pref_dictation_tinyasr_models"
-        order = 3
-        setTitle(R.string.title_pref_tinyasr_models)
-      }
-    val tinyAsr = WhisperEngines.tinyAsrAvailable()
-    if (tinyAsr) preferenceScreen.addPreference(tinyAsrCategory)
+    val tinyAsr = TinyAsrSupport.isSupported()
+    if (tinyAsr) {
+      tinyAsrModelsPref =
+        AccessibilitySuitePreference(context).apply {
+          key = "pref_dictation_tinyasr_models"
+          order = 3
+          isPersistent = false
+          setTitle(R.string.title_pref_tinyasr_models)
+          fragment = TinyAsrModelsFragment::class.java.name
+        }
+      preferenceScreen.addPreference(tinyAsrModelsPref!!)
+    }
     for (model in Model.entries) {
       if (model.engine == WhisperModels.Engine.PARAKEET && !parakeet) continue
-      if (model.engine == WhisperModels.Engine.TINYASR && !tinyAsr) continue
+      if (model.engine == WhisperModels.Engine.TINYASR) continue
       val row =
         AccessibilitySuitePreference(context).apply {
           key = "pref_dictation_whisper_${model.id}"
           isPersistent = false
           title = model.label
           setOnPreferenceClickListener {
-            onModelClicked(model)
+            DictationModelUi.onModelClicked(requireContext(), models, model)
             true
           }
         }
@@ -130,7 +135,7 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
         WhisperModels.Engine.WHISPER -> category
         WhisperModels.Engine.GIGAAM -> gigaamCategory
         WhisperModels.Engine.PARAKEET -> parakeetCategory
-        WhisperModels.Engine.TINYASR -> tinyAsrCategory
+        WhisperModels.Engine.TINYASR -> continue
       }.addPreference(row)
       modelPrefs[model] = row
     }
@@ -325,17 +330,14 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
         GoogleSpeechLanguages.hasPhoneLanguage() == false
     val state = models.state
     for ((model, row) in modelPrefs) {
-      row.summary =
-        when {
-          state is State.Downloading && state.model == model ->
-            getString(R.string.pref_on_device_ai_downloading, models.percent(state))
-          state is State.Failed && state.model == model -> getString(errorText(state.failure))
-          models.isActive(model) -> getString(R.string.ai_provider_in_use)
-          models.isInstalled(model) ->
-            "${size(model)}, ${getString(R.string.on_device_ai_tag_downloaded)}"
-          else -> size(model)
-        }
+      row.summary = DictationModelUi.modelSummary(context, models, model, state)
     }
+    tinyAsrModelsPref?.summary =
+      when {
+        state is State.Downloading && state.model.engine == WhisperModels.Engine.TINYASR ->
+          getString(R.string.pref_on_device_ai_downloading, models.percent(state))
+        else -> models.activeTinyAsr()?.displayLabel() ?: getString(R.string.translation_untranslated_none)
+      }
     for ((engine, row) in customModelPrefs) {
       val name = models.customName(engine)
       row.summary =
@@ -359,7 +361,17 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
           .format(DictationLanguages.sorted(languages).map { TranslationLanguages.name(it) })
     whisperProcessorPref?.summary =
       getString(if (DictationSettings.whisperOnGpu(prefs)) R.string.processor_gpu else R.string.processor_cpu)
-    announceProgress(state)
+    val progress =
+      DictationModelUi.announceProgress(
+        context,
+        view,
+        models,
+        state,
+        announcedMilestone,
+        downloading,
+      )
+    announcedMilestone = progress.first
+    downloading = progress.second
   }
 
   private fun recognitionSummary(context: Context): String {
@@ -386,7 +398,7 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
         } else {
           getString(R.string.dictation_parakeet_needs_model)
         }
-      chosen == Recognition.TINYASR && !WhisperEngines.tinyAsrAvailable() ->
+      chosen == Recognition.TINYASR && !TinyAsrSupport.isSupported() ->
         getString(R.string.dictation_recognition_automatic_using, recognitionLabel(effective))
       chosen == Recognition.TINYASR ->
         if (models.activeTinyAsr() != null) {
@@ -418,7 +430,7 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
     val onPhone =
       setOf(Recognition.WHISPER, Recognition.GIGAAM, Recognition.PARAKEET, Recognition.TINYASR)
     val parakeet = ParakeetSupport.isSupported(requireContext())
-    val tinyAsr = WhisperEngines.tinyAsrAvailable()
+    val tinyAsr = TinyAsrSupport.isSupported()
     val choices =
       Recognition.entries.filter {
         (it !in onPhone || WhisperEngines.isAvailable()) &&
@@ -500,88 +512,6 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
       .setNegativeButton(R.string.on_device_ai_cancel, null)
       .show()
   }
-
-  private fun onModelClicked(model: Model) {
-    val state = models.state
-    when {
-      state is State.Downloading -> if (state.model == model) models.cancelDownload()
-      models.isInstalled(model) -> modelActions(model)
-      isMetered() ->
-        AlertDialog.Builder(requireContext())
-          .setTitle(R.string.on_device_ai_metered_title)
-          .setMessage(size(model))
-          .setPositiveButton(R.string.on_device_ai_metered_download) { _, _ -> models.startDownload(model) }
-          .setNegativeButton(R.string.on_device_ai_cancel, null)
-          .show()
-      else -> models.startDownload(model)
-    }
-  }
-
-  /** Offers to use or delete a downloaded model. */
-  private fun modelActions(model: Model) {
-    val use = getString(R.string.dictation_whisper_use)
-    val delete = getString(R.string.manage_models_delete)
-    val actions = if (models.isActive(model)) arrayOf(delete) else arrayOf(use, delete)
-    AlertDialog.Builder(requireContext())
-      .setTitle(model.label)
-      .setItems(actions) { _, which ->
-        if (actions[which] == use) {
-          models.setActive(model)
-        } else {
-          confirmDelete(model)
-        }
-      }
-      .setNegativeButton(R.string.on_device_ai_cancel, null)
-      .show()
-  }
-
-  private fun confirmDelete(model: Model) {
-    AlertDialog.Builder(requireContext())
-      .setTitle(getString(R.string.manage_models_delete_title, model.label))
-      .setMessage(getString(R.string.manage_models_delete_message, size(model)))
-      .setPositiveButton(R.string.manage_models_delete) { _, _ -> models.delete(model) }
-      .setNegativeButton(R.string.on_device_ai_cancel, null)
-      .show()
-  }
-
-  /** Speaks each quarter of the download and its end, because the numbers change silently. */
-  private fun announceProgress(state: State) {
-    val view = view ?: return
-    if (state is State.Downloading) {
-      val milestone = models.percent(state) / 25 * 25
-      if (milestone > announcedMilestone) {
-        view.announceForAccessibility(getString(R.string.on_device_ai_announce_progress, milestone))
-      }
-      announcedMilestone = milestone
-      downloading = state.model
-    } else {
-      downloading?.let {
-        if (models.isInstalled(it)) {
-          view.announceForAccessibility(getString(R.string.on_device_ai_announce_done))
-        }
-      }
-      announcedMilestone = -1
-      downloading = null
-    }
-  }
-
-  private fun size(model: Model): String =
-    Formatter.formatShortFileSize(requireContext(), model.totalBytes)
-
-  private fun isMetered(): Boolean =
-    (requireContext().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager)
-      .isActiveNetworkMetered
-
-  private fun errorText(failure: ModelFiles.Failure) =
-    when (failure) {
-      ModelFiles.Failure.NETWORK -> R.string.on_device_ai_error_network
-      ModelFiles.Failure.HTTP -> R.string.on_device_ai_error_http
-      ModelFiles.Failure.SIZE_MISMATCH,
-      ModelFiles.Failure.HASH_MISMATCH -> R.string.on_device_ai_error_corrupt
-      ModelFiles.Failure.STORAGE -> R.string.on_device_ai_error_storage
-      ModelFiles.Failure.LOW_SPACE -> R.string.on_device_ai_error_low_space
-      ModelFiles.Failure.TIME_LIMIT -> R.string.on_device_ai_error_time_limit
-    }
 
   private fun onClick(key: String, action: () -> Unit): Preference =
     findPreference<Preference>(key)!!.apply {
