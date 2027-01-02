@@ -49,7 +49,7 @@ enum class TranslationService(
     R.string.translation_service_microsoft,
     "https://portal.azure.com/#create/Microsoft.CognitiveServicesTextTranslation",
   ),
-  YANDEX("yandex", R.string.translation_service_yandex, "https://console.yandex.cloud"),
+  YANDEX("yandex", R.string.translation_service_yandex, "https://aistudio.yandex.cloud/platform/"),
   LIBRETRANSLATE("libretranslate", R.string.translation_service_libretranslate, "https://portal.libretranslate.com"),
   ;
 
