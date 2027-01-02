@@ -270,7 +270,9 @@ To show braille commands, do one of the following:
 
 A chime plays, and SandFly announces "Braille commands", with the name of the braille command profile in use. The dots cover the screen, laid out as on the braille keyboard. Type a cell to run its command. For a cell without a command, SandFly announces "No command for" and the dots.
 
-Braille commands stay open after each command, until you swipe down with two fingers or the screen turns off. A command that opens a menu or dialog of SandFly over them closes them. They don't show over the lock screen.
+Braille commands stay open after each command, until you swipe down with two fingers or the screen turns off. They don't show over the lock screen.
+
+A command that opens a menu or dialog of SandFly over braille commands closes them, unless **Keep braille commands open over SandFly menus and dialogs** is on, in **Braille** > **Braille commands**. With it on, braille commands go back on top of the menu or dialog, such as the SandFly menu or a description result, and cells and swipes that move to the next or previous item or activate work on its items. Touches go to braille commands, not to the menu or dialog. Braille commands don't go on top of the circle menu, which is used by touch. When the menu or dialog closes, braille commands stay as they were. The setting is off by default.
 
 Hold dots 4, 5 and 6 and swipe left to change to the next mode: from braille commands to app search, then to typing when a text field is being edited, otherwise back to braille commands.
 

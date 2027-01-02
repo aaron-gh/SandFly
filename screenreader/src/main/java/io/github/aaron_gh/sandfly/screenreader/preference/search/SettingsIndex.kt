@@ -39,6 +39,8 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.actor.ImageCaptioner
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiProviderPreferences
+import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommands
+import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommandsFragment
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandFragment
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenuFragment
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands
@@ -284,6 +286,19 @@ object SettingsIndex {
           val linkPath = screen.path + title
           if (fragment == CommandsFragment::class.java.name) {
             addCommands(context, linkPath, entries)
+            continue
+          }
+          if (fragment == BrailleCommandsFragment::class.java.name) {
+            // Built in code; only its switch is a setting.
+            entries +=
+              Entry(
+                context.getString(R.string.title_pref_braille_commands_over_windows),
+                null,
+                linkPath,
+                fragment,
+                Bundle(),
+                BrailleCommands.OVER_WINDOWS_KEY,
+              )
             continue
           }
           val xml = xmlOf(fragment) ?: continue

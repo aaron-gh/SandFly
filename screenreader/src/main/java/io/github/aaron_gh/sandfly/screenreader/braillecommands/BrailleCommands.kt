@@ -50,6 +50,15 @@ object BrailleCommands {
   /** The set named "" is Default's. */
   const val DEFAULT_SET = ""
 
+  /**
+   * Whether braille commands stay open, over them, when a SandFly menu or dialog shows, instead of
+   * closing. Off by default.
+   */
+  const val OVER_WINDOWS_KEY = "pref_braille_commands_over_windows"
+
+  @JvmStatic
+  fun staysOverWindows(prefs: SharedPreferences): Boolean = prefs.getBoolean(OVER_WINDOWS_KEY, false)
+
   /** A profile: its name and the cells it gives commands. */
   data class Profile(val id: String, val name: String, val cells: Map<String, String>)
 

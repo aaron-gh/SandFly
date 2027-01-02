@@ -16,6 +16,7 @@
 package io.github.aaron_gh.sandfly.screenreader.braillecommands
 
 import android.content.Context
+import android.os.Bundle
 import androidx.fragment.app.Fragment
 import androidx.preference.PreferenceGroup
 import io.github.aaron_gh.sandfly.screenreader.R
@@ -184,6 +185,13 @@ class BrailleCommandsFragment : BrailleCellsFragment(R.string.title_braille_comm
 
   override val set: String = BrailleCommands.DEFAULT_SET
 
+  override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+    super.onCreatePreferences(savedInstanceState, rootKey)
+    // Built before the view, so that settings search can scroll to the switch it opened the screen
+    // for.
+    rebuild()
+  }
+
   override fun build(screen: PreferenceGroup) {
     val context = requireContext()
     val choices = BrailleCommands.choices(context, prefs)
@@ -197,6 +205,11 @@ class BrailleCommandsFragment : BrailleCellsFragment(R.string.title_braille_comm
         }
       }
     }
+    screen
+      .switch(getString(R.string.title_pref_braille_commands_over_windows), BrailleCommands.staysOverWindows(prefs)) {
+        prefs.edit().putBoolean(BrailleCommands.OVER_WINDOWS_KEY, it).apply()
+      }
+      .key = BrailleCommands.OVER_WINDOWS_KEY
     screen.link(getString(R.string.title_braille_commands_in_apps), null, BrailleCommandAppsFragment::class.java) {}
     screen.link(getString(R.string.title_braille_command_profiles), null, BrailleCommandProfilesFragment::class.java) {}
     if (BrailleCommands.read(prefs).defaults != null) {

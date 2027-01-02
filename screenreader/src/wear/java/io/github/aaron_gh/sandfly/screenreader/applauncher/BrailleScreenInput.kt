@@ -58,6 +58,8 @@ class BrailleScreenInput(
 
   fun onBrailleKeyboardHidden() {}
 
+  fun onWindowsChanged() {}
+
   fun shutdown() {}
 
   private fun notAvailable() {

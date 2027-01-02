@@ -27,6 +27,7 @@ import android.content.SharedPreferences
 import android.content.res.Configuration
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.util.Size
 import android.view.inputmethod.EditorInfo
 import android.view.accessibility.AccessibilityWindowInfo
@@ -247,19 +248,38 @@ class BrailleScreenInput(
 
   /**
    * Closes braille commands when a command showed a SandFly window over them, such as a menu, or
-   * leaves them to the braille keyboard when the command opened it.
+   * leaves them to the braille keyboard when the command opened it. With Keep braille commands open
+   * over SandFly menus and dialogs, they go back on top of the window instead.
    */
   private val coveredCheck = Runnable {
     if (!isShowing || mode != Mode.COMMANDS || (otherOverlays() - overlaysBefore).isEmpty()) {
       return@Runnable
     }
-    if (host.isBrailleKeyboardShown()) {
-      onBrailleKeyboardShown()
-    } else {
+    when {
+      host.isBrailleKeyboardShown() -> onBrailleKeyboardShown()
+      BrailleCommands.staysOverWindows(prefs) && keepOnTop() -> {}
+      else -> {
+        dismiss()
+        pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.chime_down))
+      }
+    }
+  }
+
+  /** Puts the surface back on top of SandFly's windows shown over it, see [keepOnTop]. */
+  private val raiseCheck = Runnable {
+    // Under the circle menu the surface stays where it is; a command that opened it closes the
+    // surface in [coveredCheck].
+    if (!keepOnTop() && !isShowing) {
+      // The surface couldn't be added again.
       dismiss()
       pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.chime_down))
     }
   }
+  /** How many times [keepOnTop] waited for a touch on the surface to end. */
+  private var raiseWaits = 0
+  /** When the first of the [raiseCount] recent raises happened. */
+  private var raisesSince = 0L
+  private var raiseCount = 0
 
   /** The cells typed so far in app search. */
   private val cells = BrailleWord()
@@ -665,6 +685,8 @@ class BrailleScreenInput(
   private fun dismiss(releasePassthrough: Boolean = true) {
     handler.removeCallbacks(closeIdle)
     handler.removeCallbacks(coveredCheck)
+    handler.removeCallbacks(raiseCheck)
+    raiseWaits = 0
     handler.removeCallbacks(reclaimPassthrough)
     handler.removeCallbacks(leaveTyping)
     if (followingFields) {
@@ -1236,6 +1258,74 @@ class BrailleScreenInput(
   }
 
   /**
+   * Called when the windows on the screen change. With Keep braille commands open over SandFly
+   * menus and dialogs, a SandFly window shown over the surface, also long after a command, such as a
+   * description result, gets the surface put back on top of it.
+   */
+  fun onWindowsChanged() {
+    if (!isShowing || !BrailleCommands.staysOverWindows(prefs)) return
+    handler.removeCallbacks(raiseCheck)
+    raiseWaits = 0
+    handler.postDelayed(raiseCheck, RAISE_CHECK_MS)
+  }
+
+  /**
+   * Adds the surface again over SandFly's windows shown over it, such as the SandFly menu or a
+   * description result, so that typed cells keep running commands, and the commands that move and
+   * activate move through and activate the window's items, while touches don't reach the window.
+   * A touch on the surface in progress is waited for, up to [RAISE_MAX_WAITS] times. Returns false
+   * where the surface can't stay on top: under the circle menu, which is used by touch, or when it
+   * can't be added again, which removes it. The braille keyboard is left to
+   * [onBrailleKeyboardShown].
+   */
+  private fun keepOnTop(): Boolean {
+    handler.removeCallbacks(raiseCheck)
+    if (!isShowing || host.isBrailleKeyboardShown()) return true
+    val above = titlesAbove()
+    if (above.isEmpty()) return true
+    if (service.getString(R.string.title_pref_radial_menu) in above) return false
+    val touching = inputView?.isTouchInteracting == true
+    if (touching && raiseWaits < RAISE_MAX_WAITS) {
+      raiseWaits++
+      handler.postDelayed(raiseCheck, RAISE_WAIT_MS)
+      return true
+    }
+    raiseWaits = 0
+    // Against another window that also puts itself on top, which would never end.
+    val now = SystemClock.uptimeMillis()
+    if (now - raisesSince > RAISE_PERIOD_MS) {
+      raisesSince = now
+      raiseCount = 0
+    }
+    if (++raiseCount > MAX_RAISES_IN_PERIOD) {
+      LogUtils.w(TAG, "Not raising braille commands again over %s", above)
+      return true
+    }
+    LogUtils.i(TAG, "Braille commands raised over %s", above)
+    return overlay.raise(cancelTouch = touching)
+  }
+
+  /**
+   * The titles of SandFly's windows with something in them shown over the surface, such as the
+   * SandFly menu.
+   */
+  private fun titlesAbove(): List<String> {
+    val windows = service.windows
+    val own =
+      windows.firstOrNull {
+        it.type == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY && it.title?.toString() == title
+      } ?: return emptyList()
+    return windows
+      .filter { window ->
+        window.type == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY &&
+          window.layer > own.layer &&
+          window.title?.toString() != title &&
+          window.root?.let { it.childCount > 0 && it.packageName == service.packageName } == true
+      }
+      .map { it.title?.toString().orEmpty() }
+  }
+
+  /**
    * The IDs of SandFly's windows other than this surface with something in them, such as the
    * SandFly menu or the braille keyboard.
    */
@@ -1348,6 +1438,15 @@ class BrailleScreenInput(
     const val KEYBOARD_HIDING_REASON = "braille surface"
     /** How long after a command the surface looks for a window the command showed over it. */
     const val COVERED_CHECK_MS = 700L
+    /** How long after the windows change the surface looks for a window shown over it. */
+    const val RAISE_CHECK_MS = 100L
+    /** How long the surface waits for a touch on it to end before going on top. */
+    const val RAISE_WAIT_MS = 50L
+    /** How many times the surface waits for a touch, 2 seconds, before ending it to go on top. */
+    const val RAISE_MAX_WAITS = 40
+    /** At most [MAX_RAISES_IN_PERIOD] raises within [RAISE_PERIOD_MS]. */
+    const val RAISE_PERIOD_MS = 2_000L
+    const val MAX_RAISES_IN_PERIOD = 5
     const val MAX_CELLS = 100
     const val MAX_COMMAND_CELLS = 500
   }
