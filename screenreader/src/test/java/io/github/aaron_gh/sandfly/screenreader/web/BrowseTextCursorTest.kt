@@ -5,6 +5,7 @@ import android.graphics.Rect
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import io.github.aaron_gh.sandfly.utils.output.CopySelection
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Before
@@ -117,5 +118,59 @@ class BrowseTextCursorTest {
     val back = BrowseTextCursor.move(buffer, second, byCharacter = true, forward = false)!!
     assertEquals("\uD83D\uDC4D", back.text.toString())
     assertEquals(first, back.item)
+  }
+
+  /** Moves the cursor and selects what it moved over, as selection mode does on a page. */
+  private fun select(
+    selection: CopySelection,
+    buffer: BrowseBuffer,
+    focused: AccessibilityNodeInfoCompat,
+    byCharacter: Boolean,
+    forward: Boolean,
+  ): CopySelection.Change? {
+    val move = BrowseTextCursor.move(buffer, focused, byCharacter, forward)!!
+    return if (move.item != null) {
+      selection.moveInto(move.node, move.itemText, move.start, move.end, forward)
+    } else {
+      selection.move(move.node, move.itemText, move.start, move.end, forward)
+    }
+  }
+
+  @Test
+  fun aMoveSaysWhereInTheItemsTextItMoved() {
+    val buffer = bufferOf("Share code", "Next")
+    val first = buffer.items[0].node
+    val word = BrowseTextCursor.move(buffer, first, byCharacter = false, forward = true)!!
+    assertEquals(first, word.node)
+    assertEquals("Share code", word.itemText)
+    assertEquals(0, word.start)
+    assertEquals(5, word.end)
+    BrowseTextCursor.move(buffer, first, byCharacter = false, forward = true)
+    val next = BrowseTextCursor.move(buffer, first, byCharacter = false, forward = true)!!
+    assertEquals(buffer.items[1].node, next.node)
+    assertEquals("Next", next.itemText)
+    assertEquals(0 until 4, next.start until next.end)
+    val past = BrowseTextCursor.move(buffer, buffer.items[1].node, byCharacter = false, forward = true)!!
+    assertNull(past.node)
+  }
+
+  @Test
+  fun selectionModeSelectsTheWordsAndCharactersMovedOverFromItemToItem() {
+    val buffer = bufferOf("Share code", "Next")
+    val first = buffer.items[0].node
+    val second = buffer.items[1].node
+    val selection = CopySelection()
+    selection.start()
+    assertEquals("Share", select(selection, buffer, first, false, true)!!.selected.toString())
+    assertEquals(" code", select(selection, buffer, first, false, true)!!.selected.toString())
+    assertEquals("N", select(selection, buffer, first, true, true)!!.selected.toString())
+    assertEquals("Share code\nN", selection.selectedText().toString())
+    // Back over the N, and back into the first item over the word selected going forward.
+    assertEquals("N", select(selection, buffer, second, true, false)!!.deselected.toString())
+    val back = select(selection, buffer, second, false, false)!!
+    assertEquals("code", back.deselected.toString())
+    assertEquals("", back.selected.toString())
+    assertEquals("Share", selection.selectedText().toString())
+    assertEquals("Share", selection.end().toString())
   }
 }

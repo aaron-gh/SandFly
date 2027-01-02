@@ -155,6 +155,34 @@ public final class CopySelection {
   }
 
   /**
+   * Same as {@link #move}, for a move of the text cursor that went into {@code node} from another
+   * item. If a range in {@code node} has its moving end where the move starts, as when the cursor
+   * comes back into an item at the place it left it, the move carries on from that range: a move
+   * back over text selected going forward deselects it, rather than selecting it again as a range
+   * of its own.
+   */
+  public @Nullable Change moveInto(
+      @Nullable AccessibilityNodeInfoCompat node,
+      @Nullable CharSequence text,
+      int from,
+      int to,
+      boolean forward) {
+    if (active && node != null && text != null) {
+      int start = forward ? Math.min(from, to) : Math.max(from, to);
+      for (int i = ranges.size() - 1; i >= 0; i--) {
+        Range range = ranges.get(i);
+        if (range.cursor == start
+            && range.node.equals(node)
+            && range.text.toString().contentEquals(text)) {
+          current = range;
+          break;
+        }
+      }
+    }
+    return move(node, text, from, to, forward);
+  }
+
+  /**
    * Selects all the text of {@code items}, in the open part. Ranges already in it in other items
    * are kept, and ranges in these items are replaced.
    *
