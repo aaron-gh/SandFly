@@ -358,6 +358,30 @@ class SettingsProfilesTest {
   }
 
   @Test
+  fun profilesUsedAutomaticallyAreUsedInTheUserGuide() {
+    profile("Reading", mapOf(rate to 30), SettingsProfileStore.Triggers(reading = true))
+    SettingsProfiles.setContext(context.packageName, reading = true)
+    SettingsProfiles.onUserGuideShown(true)
+    SettingsProfiles.applyNow(context)
+    assertEquals(30, prefs.getInt("rate", 0))
+
+    SettingsProfiles.onUserGuideShown(false)
+    SettingsProfiles.applyNow(context)
+    assertEquals(1, prefs.getInt("rate", 0))
+  }
+
+  @Test
+  fun aGuideLinkOpeningAnotherGuideScreenKeepsTheProfiles() {
+    profile("Reading", mapOf(rate to 30), SettingsProfileStore.Triggers(reading = true))
+    SettingsProfiles.setContext(context.packageName, reading = true)
+    SettingsProfiles.onUserGuideShown(true)
+    SettingsProfiles.onUserGuideShown(true)
+    SettingsProfiles.onUserGuideShown(false)
+    SettingsProfiles.applyNow(context)
+    assertEquals(30, prefs.getInt("rate", 0))
+  }
+
+  @Test
   fun sandFlyOverlaysKeepTheAppAndItsContext() {
     profile("Messaging", mapOf(rate to 80))
     profile("Web", mapOf(other to true), SettingsProfileStore.Triggers(web = true))
