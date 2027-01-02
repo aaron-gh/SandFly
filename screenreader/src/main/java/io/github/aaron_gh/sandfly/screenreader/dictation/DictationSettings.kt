@@ -48,6 +48,7 @@ object DictationSettings {
   const val PREF_LANGUAGES = "pref_dictation_languages"
   const val PREF_PUNCTUATION = "pref_dictation_punctuation"
   const val PREF_BLOCK_OFFENSIVE = "pref_dictation_block_offensive"
+  const val PREF_SPOKEN_PUNCTUATION = "pref_dictation_spoken_punctuation"
 
   /** The AI service of automatic descriptions corrects dictation too. */
   const val AI_SAME = "same"
@@ -130,6 +131,13 @@ object DictationSettings {
   /** Whether Dictate speaks the text it types: Speak dictated text. */
   @JvmStatic
   fun speaksText(prefs: SharedPreferences): Boolean = prefs.getBoolean(PREF_SPEAK_TEXT, true)
+
+  /**
+   * Whether spoken punctuation in text from Whisper, GigaAM and Parakeet becomes marks: Convert
+   * spoken punctuation. See [SpokenPunctuation].
+   */
+  fun convertsSpokenPunctuation(prefs: SharedPreferences): Boolean =
+    prefs.getBoolean(PREF_SPOKEN_PUNCTUATION, true)
 
   /** Set once [migrateSpeakTextDefault] has run. */
   const val PREF_SPEAK_TEXT_DEFAULT_ON = "pref_dictation_speak_text_default_on"

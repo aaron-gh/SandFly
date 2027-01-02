@@ -717,6 +717,14 @@ class AiDictation(
       deliver(null)
       return
     }
+    // Spoken punctuation from the engines on the phone becomes marks, unless an AI service corrects
+    // the text, which does that itself.
+    val plain =
+      if (target != null && convertsSpokenPunctuation(cleaned)) {
+        SpokenPunctuation.convert(heard, spokenLanguage())
+      } else {
+        heard
+      }
     // A dictated password stays on the phone.
     val corrector =
       if (
@@ -729,7 +737,7 @@ class AiDictation(
       else DictationSettings.correctingService(service, prefs)
     if (corrector == null) {
       finish()
-      type(target, heard)
+      type(target, plain)
       return
     }
     val request = ++generation
@@ -739,7 +747,7 @@ class AiDictation(
       LogUtils.w(TAG, "No correction in time, typing the recognized text")
       finish()
       speak(service.getString(R.string.dictation_not_corrected))
-      type(target, heard)
+      type(target, plain)
     }
     giveUp = fallback
     handler.postDelayed(fallback, correctionTimeoutMs(corrector))
@@ -790,7 +798,7 @@ class AiDictation(
             )
           }
           speak(service.getString(R.string.dictation_not_corrected))
-          type(target, heard)
+          type(target, plain)
         }
       }
     }
@@ -891,6 +899,17 @@ class AiDictation(
 
   /** The language the speech is in: the keyboard's for a dictation into a field, or the phone's. */
   private fun spokenLanguage(): Locale = language ?: Locale.getDefault()
+
+  /**
+   * Whether Convert spoken punctuation applies to recognized text that isn't [cleaned] up already:
+   * text from Whisper, GigaAM or Parakeet, also after Rambler failed, but not text from Google's
+   * or Android's speech recognition.
+   */
+  private fun convertsSpokenPunctuation(cleaned: Boolean): Boolean =
+    !cleaned &&
+      recognition != Recognition.GOOGLE &&
+      recognition != Recognition.ANDROID &&
+      DictationSettings.convertsSpokenPunctuation(prefs)
 
   /**
    * Types [text] at the cursor of [target], with the spaces it needs beside the text around it, or

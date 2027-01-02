@@ -39,6 +39,11 @@
       android:key="pref_dictation_speak_text"
       android:order="3"
       android:title="@string/title_pref_dictation_speak_text" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+      android:defaultValue="true"
+      android:key="pref_dictation_spoken_punctuation"
+      android:order="3"
+      android:title="@string/title_pref_dictation_spoken_punctuation" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
       android:defaultValue="0"
       android:entries="@array/pref_keep_models_loaded_entries"
