@@ -439,6 +439,8 @@
     <string name="speech_equalizer_imported">Voice effects imported</string>
     <!-- Shown after Import from file on the Voice effects screen when the chosen file isn't a voice effects file exported by SandFly, is damaged, or can't be opened. [CHAR LIMIT=NONE] -->
     <string name="speech_equalizer_file_not_read">This file is not a SandFly voice effects file, or could not be read</string>
+    <!-- Name of SandFly in the list of apps that open or receive a file, and title of the dialog that asks for the name of a voice effects preset read from a file another app opened with SandFly or shared to it. [CHAR LIMIT=NONE] -->
+    <string name="voice_effects_preset_import">Import voice effects preset</string>
     <!-- Title for the button that adds a voice profile. [CHAR LIMIT=NONE] -->
     <string name="title_pref_add_voice_profile">Add voice profile</string>
     <!-- Name given to a new voice profile, with a number to tell it apart. [CHAR LIMIT=NONE] -->
@@ -3126,6 +3128,8 @@
     <string name="title_braille_commands_in_apps">Braille commands in apps</string>
     <!-- Confirmation before Default's braille cells go back to the cells SandFly comes with. [CHAR LIMIT=NONE] -->
     <string name="braille_commands_reset_confirm">Reset braille commands to their default cells?</string>
+    <!-- Title for the switch on the Braille commands screen: when on, braille commands stay open and on top when a SandFly menu or dialog, such as the SandFly menu or a description result, shows, so that cells keep running commands in it; when off, braille commands close. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_braille_commands_over_windows" tools:ignore="MissingTranslation">Keep braille commands open over SandFly menus and dialogs</string>
     <!-- Title for the button that adds a braille command profile. [CHAR LIMIT=NONE] -->
     <string name="braille_command_profile_add">Add braille command profile</string>
     <!-- Name given to a new braille command profile, with a number to tell it apart. [CHAR LIMIT=NONE] -->
@@ -8925,6 +8929,20 @@
   <string name="translation_field_changed">Text changed. Not replaced.</string>
   <!-- Spoken when the text is too long for Translate text field. [CHAR LIMIT=NONE] -->
   <string name="translation_field_too_long">Text too long to translate. Select up to <xliff:g id="count" example="5,000">%1$s</xliff:g> characters.</string>
+  <!-- Command that sends the text of the focused text field, or the selected text in it, to the AI service for dictation and replaces it with the text with spelling and grammar corrected. [CHAR LIMIT=NONE] -->
+  <string name="shortcut_correct_text_field" tools:ignore="MissingTranslation">Correct text field with AI</string>
+  <!-- Spoken when Correct text field with AI replaced the text with the corrected text. [CHAR LIMIT=NONE] -->
+  <string name="correct_field_done" tools:ignore="MissingTranslation">Text corrected</string>
+  <!-- Spoken when the AI service found nothing to correct in the text for Correct text field with AI. [CHAR LIMIT=NONE] -->
+  <string name="correct_field_unchanged" tools:ignore="MissingTranslation">No corrections</string>
+  <!-- Spoken when Correct text field with AI, done again, puts back the text from before the correction. [CHAR LIMIT=NONE] -->
+  <string name="correct_field_undone" tools:ignore="MissingTranslation">Correction undone</string>
+  <!-- Spoken when the AI service gave no correction for Correct text field with AI, such as when it didn't respond; the text stays as it was. [CHAR LIMIT=NONE] -->
+  <string name="correct_field_failed" tools:ignore="MissingTranslation">Text not corrected</string>
+  <!-- Spoken when Correct text field with AI runs on a text field without text. [CHAR LIMIT=NONE] -->
+  <string name="correct_field_nothing" tools:ignore="MissingTranslation">Nothing to correct</string>
+  <!-- Spoken when the text is too long for Correct text field with AI. [CHAR LIMIT=NONE] -->
+  <string name="correct_field_too_long" tools:ignore="MissingTranslation">Text too long to correct. Select up to <xliff:g id="count" example="5,000">%1$s</xliff:g> characters.</string>
   <!-- Setting: the languages the user dictates in, sent to the AI services that transcribe and correct dictation. [CHAR LIMIT=NONE] -->
   <string name="title_pref_dictation_languages">Dictation languages</string>
   <!-- Spoken when the AI service didn't correct dictated text, which is typed as recognized. [CHAR_LIMIT=NONE] -->
@@ -8945,9 +8963,11 @@
   <string name="title_pref_dictation_auto_stop">Auto stop after silence</string>
   <!-- Dictation switch: when dictation ends, SandFly speaks the text it typed into the field. [CHAR_LIMIT=NONE] -->
   <string name="title_pref_dictation_speak_text">Speak dictated text</string>
+  <!-- Dictation switch: spoken punctuation in the text from Whisper, GigaAM and Parakeet, such as "comma" or "new line", is typed as the marks. [CHAR_LIMIT=NONE] -->
+  <string name="title_pref_dictation_spoken_punctuation" tools:ignore="MissingTranslation">Convert spoken punctuation</string>
   <!-- Switch in Dictation settings: Google speech recognition adds punctuation and capital letters. [CHAR_LIMIT=NONE] -->
   <string name="title_pref_dictation_punctuation">Automatic punctuation</string>
-  <!-- Switch in Dictation settings: Google speech recognition masks offensive words. [CHAR_LIMIT=NONE] -->
+  <!-- Switch in Dictation settings: Google speech recognition and Android speech recognition mask offensive words. [CHAR_LIMIT=NONE] -->
   <string name="title_pref_dictation_block_offensive">Block offensive words</string>
   <!-- List: how long recognition models stay in memory after use. [CHAR_LIMIT=NONE] -->
   <string name="title_pref_keep_models_loaded">Keep recognition models loaded</string>
@@ -9029,7 +9049,7 @@
   <string name="title_pref_whisper_models">Whisper models</string>
   <!-- Action on a downloaded Whisper model: dictation uses this model. [CHAR_LIMIT=30] -->
   <string name="dictation_whisper_use">Use</string>
-  <!-- Dictation setting: the AI service that corrects dictated text. [CHAR_LIMIT=NONE] -->
+  <!-- Dictation setting: the AI service that corrects dictated text, and the text of a text field for the Correct text field with AI command. [CHAR_LIMIT=NONE] -->
   <string name="title_pref_dictation_ai_service">AI service for dictation</string>
   <!-- AI service for dictation choice: the AI service chosen in the AI services settings. "AI services" is a setting name. [CHAR_LIMIT=NONE] -->
   <string name="dictation_ai_same">Same as AI services</string>
@@ -9041,6 +9061,8 @@
   <string name="ai_use_settings_model">Model in <xliff:g id="service" example="Claude">%1$s</xliff:g> settings</string>
   <!-- Switch that keeps browse mode on or off in each app as the user last left it there. [CHAR_LIMIT=NONE] -->
   <string name="title_pref_browse_mode_per_app">Remember browse mode in each app</string>
+  <!-- Switch on the Navigation screen: when on, moving by character stops on a letter and on each mark after it, such as a vowel sign, virama or anusvara, in Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam and Sinhala, instead of reading the letter and its marks as one character. "Indic scripts" names these writing systems. [CHAR_LIMIT=NONE] -->
+  <string name="title_pref_indic_mark_stops" tools:ignore="MissingTranslation">Stop on each mark in Indic scripts</string>
   <!-- Switch on the Navigation screen, under Apps: when on, the quote of the message a Telegram message replies to is read with that message instead of being an item of its own. [CHAR_LIMIT=NONE] -->
   <string name="title_pref_telegram_reply_quotes">Read Telegram reply quotes with the message</string>
   <!-- Smart Browse Mode toggle's summary in the settings. [CHAR_LIMIT=NONE] -->

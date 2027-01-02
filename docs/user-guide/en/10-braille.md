@@ -85,7 +85,11 @@ Each gesture with held dots also works with the matching dots of the other hand,
 
 One to three dots count as held when they stay down, with no finger added or lifted, for the time set in **Braille** > **Braille keyboard** > **Dot hold delay**, from 250 ms to 1500 ms. Held dots vibrate and type nothing. With a shorter delay, gestures with held dots start sooner, but a dot that you press for longer than the delay is held instead of typed. The default, **System default**, is the **Touch & hold delay** of Android's accessibility settings.
 
-The three-finger swipe up opens **Braille keyboard options**: **Switch to next language**, **Switch to** contracted or uncontracted **braille**, **Update dot positions**, **Review gestures**, **Open tutorial** and **Settings**.
+**Braille** > **Braille keyboard** > **Minimum swipe distance** sets how far a finger must move for a swipe, from 3 mm to 15 mm. The default is 5 mm. A finger that moves 5 mm or less, and isn't a swipe, types its dot. With a shorter distance, short quick movements are swipes instead of dots. With a longer distance, a finger that moves more than 5 mm but less than the distance types nothing.
+
+**Braille** > **Braille keyboard** > **Swipe sensitivity**, from 1 to 9, sets how slow and how far off straight a swipe can be. At the default, 5, a swipe is faster than 45 mm per second and goes up to about 35 degrees off the horizontal or vertical. Higher values take slower and more diagonal movements as swipes; lower values need faster and straighter ones. Both settings also apply to braille commands.
+
+The three-finger swipe up opens **Braille keyboard options**: **Switch to next language**, **Switch to** contracted or uncontracted **braille**, **Update dot positions**, **Place dots one at a time**, **Review gestures**, **Open tutorial** and **Settings**.
 
 In fields with no action of their own or a send action, such as the message fields of Telegram, WhatsApp and Messages, Submit text presses the send button next to the field, and, with **Keep the keyboard open after sending** on, the braille keyboard stays open for the next message. In other fields, or when there is no send button, Submit text carries out the action of the field, such as search or next, or presses Enter, and hides the braille keyboard, so that focus can move on.
 
@@ -116,6 +120,7 @@ SandFly places the dots where your fingers land when you update the dot position
 
 - Hold six fingers on the screen (eight with eight-dot braille) for 2 seconds.
 - Or choose **Update dot positions** in **Braille keyboard options**, and follow the steps for each hand.
+- Or choose **Place dots one at a time** in **Braille keyboard options**. SandFly announces "Place dot 1". Hold one finger where dot 1 goes until SandFly announces the next dot, then do the same for each dot up to dot 6, or dot 8 with eight-dot braille. A place too close to a dot placed before is refused, and SandFly announces the same dot again. After the last dot, the new positions are used and saved. Swipe to cancel; the dots keep their positions. If the dots aren't in braille order, such as dot 4 above dot 1 where the layout has it beside dot 1, the dots keep their positions. This isn't available with the slate layouts.
 - With **Braille** > **Braille keyboard** > **Update dot positions with one hand, then the other** on, hold three fingers of one hand on the screen for at least 0.4 seconds, then put down the three fingers of the other hand and keep all six still for 0.65 seconds. Either hand can go first. With eight-dot braille, use four fingers of each hand. Six fingers that land together, or that lift sooner, type a cell. This works only while **Include all pressed dots** is off, which isn't the default. The setting is on by default.
 
 With **Braille** > **Braille keyboard** > **Update dot positions while typing** on, each typed cell moves the dots a little toward where your fingers land, so the dots follow hands that shift while you type. The positions are saved and used the next time. The setting is on by default.
@@ -270,7 +275,9 @@ To show braille commands, do one of the following:
 
 A chime plays, and SandFly announces "Braille commands", with the name of the braille command profile in use. The dots cover the screen, laid out as on the braille keyboard. Type a cell to run its command. For a cell without a command, SandFly announces "No command for" and the dots.
 
-Braille commands stay open after each command, until you swipe down with two fingers or the screen turns off. A command that opens a menu or dialog of SandFly over them closes them. They don't show over the lock screen.
+Braille commands stay open after each command, until you swipe down with two fingers or the screen turns off. They don't show over the lock screen.
+
+A command that opens a menu or dialog of SandFly over braille commands closes them, unless **Keep braille commands open over SandFly menus and dialogs** is on, in **Braille** > **Braille commands**. With it on, braille commands go back on top of the menu or dialog, such as the SandFly menu or a description result, and cells and swipes that move to the next or previous item or activate work on its items. Touches go to braille commands, not to the menu or dialog. Braille commands don't go on top of the circle menu, which is used by touch. When the menu or dialog closes, braille commands stay as they were. The setting is off by default.
 
 Hold dots 4, 5 and 6 and swipe left to change to the next mode: from braille commands to app search, then to typing when a text field is being edited, otherwise back to braille commands.
 

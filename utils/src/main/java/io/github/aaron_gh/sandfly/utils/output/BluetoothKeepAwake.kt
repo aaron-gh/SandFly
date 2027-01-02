@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.utils.output
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.content.pm.PackageManager
 import android.media.AudioAttributes
 import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
@@ -55,7 +56,20 @@ import kotlin.random.Random
  * The track is a static buffer that loops, so no thread writes to it. It stops when the time
  * passes, when it moves off Bluetooth, during calls, while an app records from the microphone,
  * when the setting is turned off and when the service stops, and starts again with the next speech
- * or sound. With the setting off, nothing is registered and [noteAudio] returns at once.
+ * or sound.
+ *
+ * With Audio output > Low-latency audio off, the same object plays a silent tail after each speech
+ * and sound instead, for as long as the low-latency track plays silence after them
+ * ([LowLatencyAudio.idleMsNow]), so that the audio HAL doesn't put the output in standby between
+ * swipes and cut the start or end of the next sound. The tail is accessibility audio, as sounds and
+ * speech are, on no chosen output, so it plays where they do. It isn't played on watches, whose
+ * settings have no switch for Low-latency audio, while speech uses another volume than the
+ * accessibility volume, or while Audio output routes SandFly's audio, whose own track keeps the
+ * output awake. It stops during calls and while an app records from the microphone. After the tail,
+ * the track pauses, and is released [TAIL_RELEASE_MS] after the last speech or sound. Only one
+ * track is made at a time: while the Bluetooth track plays, no tail is needed.
+ *
+ * With neither on, nothing is registered and [noteAudio] returns at once.
  */
 object BluetoothKeepAwake {
   private const val TAG = "BluetoothKeepAwake"
@@ -77,6 +91,12 @@ object BluetoothKeepAwake {
   /** The track: mono 16-bit samples at this rate, looping one second. */
   private const val RATE = 48_000
   @VisibleForTesting const val LOOP_FRAMES = RATE
+
+  /** The silent tail loops a tenth of a second. */
+  private const val TAIL_FRAMES = RATE / 10
+
+  /** How long after the last speech or sound the paused tail track is released. */
+  @VisibleForTesting const val TAIL_RELEASE_MS = 10_000L
   private const val NOISE_SEED = 1029L
 
   /** After a track couldn't be made, how long to wait before trying again. */
@@ -110,6 +130,28 @@ object BluetoothKeepAwake {
       .build()
   }
 
+  /** The silent tail: accessibility audio, as SandFly's sounds and speech. */
+  private val TAIL_ATTRIBUTES: AudioAttributes by lazy {
+    AudioAttributes.Builder()
+      .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+      .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+      .build()
+  }
+
+  /** Which track plays, or is wanted. */
+  enum class Track {
+    NONE,
+    /** Keep Bluetooth devices awake: media audio, looping silence or quiet noise. */
+    BLUETOOTH,
+    /** The tail after speech and sounds with Low-latency audio off: silent accessibility audio. */
+    TAIL,
+  }
+
+  // How long silent tails have played since SandFly started, and when the one playing now started,
+  // in elapsed realtime, or 0.
+  @Volatile private var tailPlayedMs = 0L
+  @Volatile private var tailPlayingSince = 0L
+
   // Makes and releases the track off the main thread. Its thread ends when it has nothing to do.
   private val worker: Executor =
     ThreadPoolExecutor(1, 1, THREAD_KEEP_ALIVE_MS, TimeUnit.MILLISECONDS, LinkedBlockingQueue()) {
@@ -117,7 +159,7 @@ object BluetoothKeepAwake {
       }
       .apply { allowCoreThreadTimeOut(true) }
 
-  /** Starts following the setting, for when the service starts. */
+  /** Starts following the settings, for when the service starts. */
   @JvmStatic
   fun start(context: Context) {
     val started =
@@ -140,7 +182,10 @@ object BluetoothKeepAwake {
     ending.stop()
   }
 
-  /** SandFly started or finished speech, or played a sound. Returns at once with the setting off. */
+  /**
+   * SandFly started or finished speech, or played a sound. Returns at once with neither track in
+   * use.
+   */
   @JvmStatic
   fun noteAudio() {
     session?.noteAudio()
@@ -152,7 +197,7 @@ object BluetoothKeepAwake {
     session?.queueUpdate()
   }
 
-  /** Whether the keep-awake track plays now. */
+  /** Whether the Bluetooth keep-awake track plays now. The silent tail doesn't count. */
   @JvmStatic fun isPlaying(): Boolean = playing
 
   /** How long the keep-awake track has played since SandFly started, in milliseconds. */
@@ -161,6 +206,49 @@ object BluetoothKeepAwake {
     val since = playingSince
     return playedMs + if (since == 0L) 0L else SystemClock.elapsedRealtime() - since
   }
+
+  /** How long the silent tail has played since SandFly started, in milliseconds. */
+  @JvmStatic
+  fun tailPlayedMs(): Long {
+    val since = tailPlayingSince
+    return tailPlayedMs + if (since == 0L) 0L else SystemClock.elapsedRealtime() - since
+  }
+
+  /**
+   * Whether the silent tail plays at all: with Low-latency audio off ([lowLatency]), not on a
+   * watch, with speech at the accessibility volume ([speechUsage]), and while Audio output doesn't
+   * route SandFly's audio ([routeForced]).
+   */
+  @VisibleForTesting
+  @JvmStatic
+  fun tailAllowed(lowLatency: Boolean, watch: Boolean, speechUsage: Int, routeForced: Boolean): Boolean =
+    !lowLatency &&
+      !watch &&
+      speechUsage == AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY &&
+      !routeForced
+
+  /**
+   * The track wanted: none while [blocked], by a call, a recording or the service stopping, the
+   * Bluetooth track while it is wanted ([bluetooth]), otherwise the tail while it is ([tail]).
+   */
+  @VisibleForTesting
+  @JvmStatic
+  fun trackFor(blocked: Boolean, bluetooth: Boolean, tail: Boolean): Track =
+    when {
+      blocked -> Track.NONE
+      bluetooth -> Track.BLUETOOTH
+      tail -> Track.TAIL
+      else -> Track.NONE
+    }
+
+  /**
+   * Whether a paused tail track is kept at elapsed realtime [now], with the last speech or sound at
+   * [lastAudioAt]: until [TAIL_RELEASE_MS] after it, and not while [blocked].
+   */
+  @VisibleForTesting
+  @JvmStatic
+  fun keepsPausedTail(blocked: Boolean, lastAudioAt: Long, now: Long): Boolean =
+    !blocked && withinDuration(TAIL_RELEASE_MS, lastAudioAt, now)
 
   /**
    * [AudioManager.isMusicActive], leaving out the keep-awake track while it plays and for
@@ -250,16 +338,21 @@ object BluetoothKeepAwake {
     return samples
   }
 
-  /** Follows the setting while the service runs. */
-  private class Session(context: Context) {
+  /** Follows the settings while the service runs. */
+  private class Session(private val context: Context) {
     private val prefs: SharedPreferences = SharedPreferencesUtils.getSharedPreferences(context)
     private val audio: AudioManager? = context.getSystemService(AudioManager::class.java)
+    private val isWatch = context.packageManager.hasSystemFeature(PackageManager.FEATURE_WATCH)
     @Volatile private var durationMs = OFF
     @Volatile private var noiseDb: Int? = null
+    // Whether the silent tail plays after speech and sounds, see [tailAllowed].
+    @Volatile private var tail = false
     @Volatile private var lastAudioAt = NEVER
     @Volatile private var stopped = false
     // Whether a Bluetooth output is connected, while the callbacks are registered.
     @Volatile private var bluetoothConnected = false
+    // Whether a track, either one, plays now.
+    @Volatile private var trackPlaying = false
     private val updateQueued = AtomicBoolean(false)
 
     // Used on the main thread: whether the output and mode callbacks are registered.
@@ -276,26 +369,40 @@ object BluetoothKeepAwake {
 
     // Used on the worker thread.
     private var track: AudioTrack? = null
+    private var trackKind = Track.NONE
     private var trackNoise: Int? = null
     private var failedAt = NEVER
     private val routing = AudioRouting.OnRoutingChangedListener { queueUpdate() }
     private val timeUp = Runnable { queueUpdate() }
 
-    /** Reads the settings, and registers the callbacks only while the setting is on. */
+    /** Reads the settings, and registers the callbacks only while a track can play. */
     fun reload() {
       val duration = durationOf(prefs.getString(PREF_DURATION, null))
       val noise = noiseLevelOf(prefs.getString(PREF_NOISE, null))
-      val changed = duration != durationMs || noise != noiseDb
+      val tailOn =
+        tailAllowed(
+          lowLatency =
+            prefs.getBoolean(
+              FailoverTextToSpeech.PREF_LOW_LATENCY_AUDIO_KEY,
+              FailoverTextToSpeech.lowLatencyAudioDefault(context),
+            ),
+          watch = isWatch,
+          speechUsage = FailoverTextToSpeech.speechUsage(context),
+          routeForced = prefs.getBoolean(FailoverTextToSpeech.PREF_ROUTE_FORCED_KEY, false),
+        )
+      val changed = duration != durationMs || noise != noiseDb || tailOn != tail
       durationMs = duration
       noiseDb = noise
-      mainHandler.post { watch(!stopped && durationMs != OFF) }
+      tail = tailOn
+      mainHandler.post { watch(!stopped && (durationMs != OFF || tail)) }
       if (changed) queueUpdate()
     }
 
     fun noteAudio() {
-      if (durationMs == OFF || stopped) return
+      if (stopped || (durationMs == OFF && !tail)) return
       lastAudioAt = SystemClock.elapsedRealtime()
-      if (!playing && bluetoothConnected) queueUpdate()
+      // While a track plays, its timer finds the new time when it runs out.
+      if (!trackPlaying && (tail || bluetoothConnected)) queueUpdate()
     }
 
     /** Notes whether a Bluetooth output is connected, and checks the track. On the main thread. */
@@ -360,38 +467,58 @@ object BluetoothKeepAwake {
       }
     }
 
-    /** Starts, keeps or stops the track. On the worker thread. */
+    /** Starts, keeps, pauses or stops the track. On the worker thread. */
     private fun update() {
       val now = SystemClock.elapsedRealtime()
-      val wanted =
-        !stopped &&
+      val last = lastAudioAt
+      val blocked =
+        stopped || LowLatencyAudio.isMicrophoneInUse() || audio?.mode != AudioManager.MODE_NORMAL
+      val bluetooth =
+        !blocked &&
           bluetoothConnected &&
-          withinDuration(durationMs, lastAudioAt, now) &&
-          !LowLatencyAudio.isMicrophoneInUse() &&
-          audio?.mode == AudioManager.MODE_NORMAL &&
+          withinDuration(durationMs, last, now) &&
           playsOnBluetooth()
-      if (!wanted) {
-        mainHandler.removeCallbacks(timeUp)
-        release()
+      val tailMs = LowLatencyAudio.idleMsNow().toLong()
+      val wanted = trackFor(blocked, bluetooth, tail && withinDuration(tailMs, last, now))
+      mainHandler.removeCallbacks(timeUp)
+      if (wanted == Track.NONE) {
+        if (trackKind == Track.TAIL && tail && keepsPausedTail(blocked, last, now)) {
+          // Kept for the next speech or sound, as making a track takes longer than playing one.
+          pauseTail()
+          remainingMs(TAIL_RELEASE_MS, last, now)?.let { mainHandler.postDelayed(timeUp, it) }
+        } else {
+          release()
+        }
+        // Speech or a sound that came meanwhile saw the track playing and didn't ask again.
+        if (!blocked && lastAudioAt != last) queueUpdate()
         return
       }
-      if (track != null && trackNoise != noiseDb) release()
+      if (track != null &&
+          (trackKind != wanted || (wanted == Track.BLUETOOTH && trackNoise != noiseDb))) {
+        release()
+      }
       if (track == null) {
         if (failedAt != NEVER && now - failedAt < RETRY_MS) return
-        create()
+        create(wanted)
+        if (track == null) return
+      } else if (!trackPlaying) {
+        resumeTail()
+        if (track == null) return
       }
-      mainHandler.removeCallbacks(timeUp)
-      remainingMs(durationMs, lastAudioAt, now)?.let { mainHandler.postDelayed(timeUp, it) }
+      val keepMs = if (wanted == Track.BLUETOOTH) durationMs else tailMs
+      remainingMs(keepMs, last, now)?.let { mainHandler.postDelayed(timeUp, it) }
     }
 
     /**
-     * Whether media plays on a Bluetooth output: where the track plays, while it does, otherwise
-     * where Android routes media, or before Android 13, whether a Bluetooth output other than a
-     * call headset is connected.
+     * Whether media plays on a Bluetooth output: where the Bluetooth track plays, while it does,
+     * otherwise where Android routes media, or before Android 13, whether a Bluetooth output other
+     * than a call headset is connected.
      */
     private fun playsOnBluetooth(): Boolean {
-      track?.routedDevice?.let {
-        return isBluetooth(it.type)
+      if (trackKind == Track.BLUETOOTH) {
+        track?.routedDevice?.let {
+          return isBluetooth(it.type)
+        }
       }
       val audio = audio ?: return false
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -404,14 +531,16 @@ object BluetoothKeepAwake {
       }
     }
 
-    private fun create() {
-      val noise = noiseDb
-      val samples = noise(noise, LOOP_FRAMES)
+    private fun create(kind: Track) {
+      val bluetooth = kind == Track.BLUETOOTH
+      val noise = if (bluetooth) noiseDb else null
+      val attributes = if (bluetooth) ATTRIBUTES else TAIL_ATTRIBUTES
+      val samples = noise(noise, if (bluetooth) LOOP_FRAMES else TAIL_FRAMES)
       var made: AudioTrack? = null
       try {
         val created =
           AudioTrack.Builder()
-            .setAudioAttributes(ATTRIBUTES)
+            .setAudioAttributes(attributes)
             .setAudioFormat(
               AudioFormat.Builder()
                 .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
@@ -426,48 +555,96 @@ object BluetoothKeepAwake {
         if (created.write(samples, 0, samples.size) != samples.size) {
           throw IllegalStateException("the track took only part of the buffer")
         }
-        created.setLoopPoints(0, LOOP_FRAMES, -1)
-        created.addOnRoutingChangedListener(routing, mainHandler)
+        created.setLoopPoints(0, samples.size, -1)
+        if (bluetooth) created.addOnRoutingChangedListener(routing, mainHandler)
         // Before it plays, so that what watches the audio of other apps leaves it out. The volume
         // stays at 1: a muted track doesn't count as playing.
-        OwnPlayback.setPlayer(this, ATTRIBUTES.usage, ATTRIBUTES.contentType)
-        playing = true
+        OwnPlayback.setPlayer(this, attributes.usage, attributes.contentType)
+        if (bluetooth) playing = true
         created.play()
         track = created
+        trackKind = kind
         trackNoise = noise
+        trackPlaying = true
         failedAt = NEVER
-        playingSince = SystemClock.elapsedRealtime()
-        LogUtils.d(TAG, "Track started, noise %s dBFS", noise ?: "none")
+        if (bluetooth) {
+          playingSince = SystemClock.elapsedRealtime()
+          LogUtils.d(TAG, "Track started, noise %s dBFS", noise ?: "none")
+        } else {
+          tailPlayingSince = SystemClock.elapsedRealtime()
+          LogUtils.d(TAG, "Silent tail track started")
+        }
       } catch (e: Throwable) {
         LogUtils.e(TAG, "Cannot play the keep-awake track: %s", e)
         failedAt = SystemClock.elapsedRealtime()
         made?.let {
-          it.removeOnRoutingChangedListener(routing)
+          if (bluetooth) it.removeOnRoutingChangedListener(routing)
           it.release()
         }
-        playing = false
+        if (bluetooth) playing = false
+        trackPlaying = false
         OwnPlayback.removePlayer(this)
       }
+    }
+
+    /** Pauses the tail track, which stays made. On the worker thread. */
+    private fun pauseTail() {
+      val current = track ?: return
+      if (!trackPlaying) return
+      try {
+        current.pause()
+      } catch (e: IllegalStateException) {
+        release()
+        return
+      }
+      trackPlaying = false
+      val since = tailPlayingSince
+      if (since != 0L) tailPlayedMs += SystemClock.elapsedRealtime() - since
+      tailPlayingSince = 0L
+    }
+
+    /** Plays the paused tail track again, or releases it if it can't. On the worker thread. */
+    private fun resumeTail() {
+      val current = track ?: return
+      try {
+        current.play()
+      } catch (e: IllegalStateException) {
+        LogUtils.e(TAG, "Cannot play the silent tail again: %s", e)
+        release()
+        return
+      }
+      trackPlaying = true
+      tailPlayingSince = SystemClock.elapsedRealtime()
     }
 
     /** Stops and releases the track. On the worker thread. */
     private fun release() {
       val current = track ?: return
+      val kind = trackKind
       track = null
+      trackKind = Track.NONE
       try {
-        current.removeOnRoutingChangedListener(routing)
+        if (kind == Track.BLUETOOTH) current.removeOnRoutingChangedListener(routing)
         current.stop()
       } catch (e: IllegalStateException) {
         // Stopped already.
       } finally {
         current.release()
       }
-      val since = playingSince
-      if (since != 0L) playedMs += SystemClock.elapsedRealtime() - since
-      playingSince = 0L
-      playing = false
+      val now = SystemClock.elapsedRealtime()
+      if (kind == Track.BLUETOOTH) {
+        val since = playingSince
+        if (since != 0L) playedMs += now - since
+        playingSince = 0L
+        playing = false
+      } else {
+        val since = tailPlayingSince
+        if (since != 0L) tailPlayedMs += now - since
+        tailPlayingSince = 0L
+      }
+      trackPlaying = false
       OwnPlayback.removePlayer(this)
-      LogUtils.d(TAG, "Track stopped")
+      LogUtils.d(TAG, if (kind == Track.BLUETOOTH) "Track stopped" else "Silent tail track released")
     }
   }
 }

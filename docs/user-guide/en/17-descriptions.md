@@ -129,7 +129,7 @@ These commands are in the **Image and screen descriptions** category in **Comman
 - **Describe screen**, **Speak screen description** and **Ask about screen**: the same for the whole screen.
 - **Read text in image** and **Read text on screen**: read the text in the focused item or on the whole screen. See [](#descriptions-read-text).
 - **Read subtitles** and **Read subtitles in focused item**: turn subtitle reading on or off. See [](#descriptions-subtitles).
-- **Share image of focused item** and **Share screenshot**: take a screenshot of the focused item or the whole screen and open the Android share sheet with it, to send it to another app. Needs Android 11 or later. Secure windows are black in the screenshot.
+- **Share image of focused item** and **Share screenshot**: take a screenshot of the focused item or the whole screen and open the Android share sheet with it, to send it to another app. Choose an app that describes images, such as Be My Eyes, in the share sheet to have the image described there. Needs Android 11 or later. Secure windows are black in the screenshot.
 - **Save screenshot of focused item**: saves a screenshot of the focused item as a PNG image in Pictures/Screenshots, where the gallery shows it with other screenshots. SandFly says "Screenshot saved", or "Screenshot failed". Needs Android 11 or later. On Android 14 and later, SandFly says "This app blocks screenshots" instead of saving the image of a secure window; before Android 14, secure windows are black in the image.
 - **Report AI response**: opens a problem report with the last text an AI model gave, such as a description or an answer. See [](#help).
 

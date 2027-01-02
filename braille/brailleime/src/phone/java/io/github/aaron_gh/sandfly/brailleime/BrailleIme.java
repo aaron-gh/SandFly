@@ -104,6 +104,7 @@ import io.github.aaron_gh.sandfly.brailleime.input.BrailleInputView;
 import io.github.aaron_gh.sandfly.brailleime.input.BrailleInputView.CalibrationTriggeredType;
 import io.github.aaron_gh.sandfly.brailleime.input.BrailleInputView.FingersPattern;
 import io.github.aaron_gh.sandfly.brailleime.input.DotHoldSwipe;
+import io.github.aaron_gh.sandfly.brailleime.input.DotPlacement;
 import io.github.aaron_gh.sandfly.brailleime.input.DotStartSwipe;
 import io.github.aaron_gh.sandfly.brailleime.input.DotsOrientation;
 import io.github.aaron_gh.sandfly.brailleime.input.PortPosition;
@@ -1433,7 +1434,8 @@ public class BrailleIme extends InputMethodService {
       CharSequence repeatedAnnouncement) {
     int speechId = instructionSpeechId.incrementAndGet();
     return status -> {
-      if (speechId == instructionSpeechId.get() && keyboardView.inTwoStepCalibration()) {
+      if (speechId == instructionSpeechId.get()
+          && (keyboardView.inTwoStepCalibration() || keyboardView.inDotPlacement())) {
         speakAnnouncementRepeatedly(repeatedAnnouncement, CALIBRATION_ANNOUNCEMENT_REPEAT_MS);
       }
     };
@@ -2377,6 +2379,45 @@ public class BrailleIme extends InputMethodService {
         }
 
         @Override
+        public void onDotToPlace(int dot, int tooCloseTo) {
+          calibrationAnnouncementHandler.removeCallbacksAndMessages(null);
+          String next = getString(R.string.place_dot_announcement, dot);
+          String announcement =
+              tooCloseTo == 0
+                  ? next
+                  : getString(R.string.place_dot_too_close_announcement, tooCloseTo) + " " + next;
+          BrailleCommonSandFlySpeaker.getInstance()
+              .speak(
+                  announcement,
+                  SandFlySpeaker.AnnounceType.INTERRUPT,
+                  getRepeatAnnouncementRunnable(next));
+        }
+
+        @Override
+        public void onDotPlacementEnded(int result) {
+          calibrationAnnouncementHandler.removeCallbacksAndMessages(null);
+          // Stops the prompts that repeat.
+          instructionSpeechId.incrementAndGet();
+          if (result == DotPlacement.DONE) {
+            playCalibrationDoneSoundAndAnnouncement(
+                getString(R.string.remaining_calibration_finish_announcement));
+            keyboardView.saveInputViewPoints();
+          } else {
+            BrailleCommonSandFlySpeaker.getInstance()
+                .speak(
+                    getString(
+                        result == DotPlacement.OUT_OF_ORDER
+                            ? R.string.place_dots_out_of_order_announcement
+                            : R.string.place_dots_cancelled_announcement),
+                    SandFlySpeaker.AnnounceType.INTERRUPT);
+          }
+          // Also cancelled as the keyboard hides, when no reminder is due.
+          if (result != DotPlacement.CANCELLED) {
+            escapeReminder.startTimer();
+          }
+        }
+
+        @Override
         public void onTwoStepCalibrationRetry(boolean isFirstStep) {
           calibrationAnnouncementHandler.removeCallbacksAndMessages(null);
           boolean reverseDot = BrailleUserPreferences.readReverseDotsMode(BrailleIme.this);
@@ -2681,6 +2722,34 @@ public class BrailleIme extends InputMethodService {
           activateBrailleIme();
           layoutOrientator.startIfNeeded();
           keyboardView.calibrateBrailleInputView();
+        }
+
+        @Override
+        public void onDotPlacement() {
+          activateBrailleIme();
+          layoutOrientator.startIfNeeded();
+          calibrationAnnouncementHandler.removeCallbacksAndMessages(null);
+          if (!keyboardView.startDotPlacement()) {
+            BrailleCommonSandFlySpeaker.getInstance()
+                .speak(
+                    getString(R.string.calibration_fail_announcement),
+                    SandFlySpeaker.AnnounceType.INTERRUPT);
+            return;
+          }
+          escapeReminder.cancelTimer();
+          String prompt =
+              getString(R.string.place_dots_start_announcement)
+                  + " "
+                  + getString(R.string.place_dot_announcement, 1);
+          // After the keyboard shows again and says its layout, as for Update dot positions.
+          calibrationAnnouncementHandler.postDelayed(
+              () ->
+                  BrailleCommonSandFlySpeaker.getInstance()
+                      .speak(
+                          prompt,
+                          getRepeatAnnouncementRunnable(
+                              getString(R.string.place_dot_announcement, 1))),
+              ANNOUNCE_CALIBRATION_DELAY_MS);
         }
       };
 

@@ -227,7 +227,10 @@ class Translator(context: Context) {
     report: (Result) -> Unit,
   ) {
     val key = TranslationSettings.apiKey(prefs, service)
-    val region = TranslationSettings.microsoftRegion(prefs)
+    // The Microsoft region or the Yandex folder.
+    val region =
+      if (service == TranslationService.YANDEX) TranslationSettings.yandexFolder(prefs)
+      else TranslationSettings.microsoftRegion(prefs)
     val address = TranslationSettings.libreTranslateAddress(prefs)
     val locale = Locale.getDefault()
     worker.execute {
@@ -268,6 +271,7 @@ class Translator(context: Context) {
         TranslationService.GOOGLE_CLOUD -> TranslationApis.googleCloud(key, text, from, to)
         TranslationService.DEEPL -> TranslationApis.deepL(key, text, from, to, locale)
         TranslationService.MICROSOFT -> TranslationApis.microsoft(key, region, text, from, to)
+        TranslationService.YANDEX -> TranslationApis.yandex(key, region, text, from, to)
         else -> TranslationApis.libreTranslate(address, key, text, from, to)
       }
     val (status, body) = TranslationApis.send(request)
@@ -281,6 +285,7 @@ class Translator(context: Context) {
         TranslationService.GOOGLE_CLOUD -> TranslationApis.parseGoogleCloud(body, to)
         TranslationService.DEEPL -> TranslationApis.parseDeepL(body, to)
         TranslationService.MICROSOFT -> TranslationApis.parseMicrosoft(body, to)
+        TranslationService.YANDEX -> TranslationApis.parseYandex(body, to)
         else -> TranslationApis.parseLibreTranslate(body, to)
       }
     } catch (e: JSONException) {

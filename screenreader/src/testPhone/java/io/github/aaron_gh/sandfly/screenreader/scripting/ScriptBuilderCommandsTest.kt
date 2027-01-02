@@ -345,6 +345,28 @@ class ScriptBuilderCommandsTest {
   }
 
   @Test
+  fun runPermissions_includeClipboardForAMacroThatUsesIt() {
+    fun perms(condition: Macros.Condition, vararg steps: Macros.Step) =
+      ScriptRuntime.runPermissions(
+        Macros.commandOf("m"),
+        Macros.Macro("m", "", steps.toList(), condition),
+      )
+    val input = setOf(ScriptPermission.INPUT)
+    val clipboard = input + ScriptPermission.CLIPBOARD
+    val always = Macros.Condition()
+    val tests = Macros.Condition(listOf(Macros.Clause(Macros.ValueIs("clipboard", "text"))))
+    assertEquals(input, ScriptRuntime.runPermissions("NEXT", null))
+    assertEquals(input + ScriptPermission.SYSTEM, ScriptRuntime.runPermissions("HOME", null))
+    assertEquals(clipboard, perms(always, Macros.SpeakText("It is {clipboard}")))
+    assertEquals(clipboard, perms(always, Macros.If(tests), Macros.EndIf))
+    assertEquals(clipboard, perms(tests, Macros.SpeakText("Copied")))
+    assertEquals(clipboard, perms(always, Macros.RunCommand("CLIPBOARD_HISTORY")))
+    assertEquals(clipboard, perms(always, Macros.Do(Macros.DoKind.COPY_TEXT, "a text")))
+    // Other steps of the user's macro need no permission of the script.
+    assertEquals(input, perms(always, Macros.SpeakText("Hello"), Macros.OpenApp("OPEN_APP:a/.B")))
+  }
+
+  @Test
   fun macroPermissions_followTheValuesTested() {
     fun permsOfTest(name: String): List<Set<ScriptPermission>> {
       val condition = Macros.Condition(listOf(Macros.Clause(Macros.ValueIs(name, "text"))))

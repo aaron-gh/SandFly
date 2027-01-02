@@ -318,12 +318,14 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
     // Only with a Gemini API key, which Rambler needs.
     findPreference<Preference>(DictationSettings.PREF_RAMBLER_LIVE)?.isVisible =
       DictationSettings.ramblerKey(prefs).isNotEmpty()
-    // Only Google speech recognition takes these.
+    // Only Google speech recognition takes this.
     val google =
       Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
         DictationSettings.googleInstalled(context)
     findPreference<Preference>(DictationSettings.PREF_PUNCTUATION)?.isVisible = google
-    findPreference<Preference>(DictationSettings.PREF_BLOCK_OFFENSIVE)?.isVisible = google
+    // Google speech recognition and Android speech recognition take this.
+    findPreference<Preference>(DictationSettings.PREF_BLOCK_OFFENSIVE)?.isVisible =
+      Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
     googleDownloadPref.isVisible =
       Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
         DictationSettings.googleInstalled(context) &&

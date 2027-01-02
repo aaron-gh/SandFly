@@ -48,7 +48,7 @@ object DirectoryInbox {
   private const val CHECK_INTERVAL_MS = 60L * 60 * 1000
   private const val FIRST_CHECK_DELAY_MS = 3L * 60 * 1000
   /** Not in settings files or sync: what this device has notified. */
-  private const val PREFS = "sandfly_directory_inbox"
+  const val PREFS = "sandfly_directory_inbox"
   private const val KEY_ACCOUNT = "account"
   private const val KEY_NOTIFIED = "notified"
   /** The most notifications one check posts one by one; more are posted as one. */

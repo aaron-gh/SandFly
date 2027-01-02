@@ -535,6 +535,27 @@
             </intent-filter>
         </activity>
 
+        <!-- Saves a voice effects file that another app opens with or shares to SandFly as a
+             saved preset, after the person names it. -->
+        <activity android:name="io.github.aaron_gh.sandfly.screenreader.preference.base.VoiceEffectsImportActivity"
+            android:excludeFromRecents="true"
+            android:label="@string/voice_effects_preset_import"
+            android:theme="@style/Theme.SoundThemeInstall"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:exported="true" >
+            <intent-filter android:label="@string/voice_effects_preset_import">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="application/json" />
+            </intent-filter>
+            <intent-filter android:label="@string/voice_effects_preset_import">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/json" />
+            </intent-filter>
+        </activity>
+
         <!-- Downloads a sound theme from a link typed into SandFly. Not exported, so that only
              SandFly can start a download this way. -->
         <activity-alias

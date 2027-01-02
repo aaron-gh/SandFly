@@ -502,6 +502,7 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
       configureIgnoredEdgePref(R.string.pref_brailleime_ignored_edge_right);
 
       configureDotHoldDelayPref();
+      configureSwipePrefs();
 
       // Preferred braille grade
       updateBrailleGradeSummary();
@@ -591,6 +592,72 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
       pref.setEntries(entries);
       if (pref.findIndexOfValue(pref.getValue()) < 0) {
         pref.setValue("0");
+      }
+      pref.setSummaryProvider(preference -> ((ListPreference) preference).getEntry());
+    }
+
+    /**
+     * Sets up Minimum swipe distance, stored in millimeters, and Swipe sensitivity, stored as a
+     * number from 1 to 9.
+     */
+    private void configureSwipePrefs() {
+      NumberFormat numbers = NumberFormat.getIntegerInstance();
+      ListPreference distance = findPreference(getString(R.string.pref_brailleime_swipe_min_distance));
+      if (distance != null) {
+        int[] choices = BrailleUserPreferences.SWIPE_MIN_DISTANCE_CHOICES_MM;
+        CharSequence[] values = new CharSequence[choices.length];
+        CharSequence[] entries = new CharSequence[choices.length];
+        for (int i = 0; i < choices.length; i++) {
+          int mm = choices[i];
+          values[i] = String.valueOf(mm);
+          entries[i] =
+              getString(
+                  mm == BrailleUserPreferences.SWIPE_MIN_DISTANCE_DEFAULT_MM
+                      ? R.string.value_swipe_min_distance_mm_default
+                      : R.string.value_swipe_min_distance_mm,
+                  numbers.format(mm));
+        }
+        setChoices(
+            distance,
+            values,
+            entries,
+            String.valueOf(BrailleUserPreferences.readSwipeMinDistanceMm(getContext())));
+      }
+      ListPreference sensitivity =
+          findPreference(getString(R.string.pref_brailleime_swipe_sensitivity));
+      if (sensitivity != null) {
+        int count =
+            BrailleUserPreferences.SWIPE_SENSITIVITY_MAX
+                - BrailleUserPreferences.SWIPE_SENSITIVITY_MIN
+                + 1;
+        CharSequence[] values = new CharSequence[count];
+        CharSequence[] entries = new CharSequence[count];
+        for (int i = 0; i < count; i++) {
+          int level = BrailleUserPreferences.SWIPE_SENSITIVITY_MIN + i;
+          values[i] = String.valueOf(level);
+          entries[i] =
+              level == BrailleUserPreferences.SWIPE_SENSITIVITY_DEFAULT
+                  ? getString(R.string.value_swipe_sensitivity_default, numbers.format(level))
+                  : numbers.format(level);
+        }
+        setChoices(
+            sensitivity,
+            values,
+            entries,
+            String.valueOf(BrailleUserPreferences.readSwipeSensitivity(getContext())));
+      }
+    }
+
+    /**
+     * Gives {@code pref} its choices, and the value in effect, {@code inEffect}, when the stored
+     * value isn't one of them.
+     */
+    private static void setChoices(
+        ListPreference pref, CharSequence[] values, CharSequence[] entries, String inEffect) {
+      pref.setEntryValues(values);
+      pref.setEntries(entries);
+      if (pref.findIndexOfValue(pref.getValue()) < 0) {
+        pref.setValue(inEffect);
       }
       pref.setSummaryProvider(preference -> ((ListPreference) preference).getEntry());
     }

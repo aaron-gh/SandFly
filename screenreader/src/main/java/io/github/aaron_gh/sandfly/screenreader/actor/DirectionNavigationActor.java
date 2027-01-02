@@ -472,8 +472,9 @@ public class DirectionNavigationActor implements UserInputEventListener {
 
   /**
    * Moves by character, word or line on a web page by its browse buffer: characters and words by
-   * the buffer's text cursor, from item to item, and lines by item. Returns false for other moves,
-   * off pages, and in text fields being edited, whose own cursor moves.
+   * the buffer's text cursor, from item to item, and lines by the lines of the screen in an item
+   * that wraps onto several, or else by item. Returns false for other moves, off pages, and in
+   * text fields being edited, whose own cursor moves.
    */
   private boolean moveInBrowseBufferText(
       @Nullable AccessibilityNodeInfoCompat currentFocus,
@@ -497,8 +498,19 @@ public class DirectionNavigationActor implements UserInputEventListener {
     if (buffer == null || buffer.getSize() == 0) {
       return false;
     }
-    if (granularity == CursorGranularity.LINE) {
-      // A line of the page is one of its items, as the buffer's items are read whole.
+    boolean forward =
+        TraversalStrategyUtils.getLogicalDirection(direction, WindowUtils.isScreenLayoutRTL(service))
+            == TraversalStrategy.SEARCH_FOCUS_FORWARD;
+    AccessibilityNodeInfoCompat pivot = BrowseBuffers.pivotFor(currentFocus, buffer);
+    boolean byLine = granularity == CursorGranularity.LINE;
+    BrowseTextCursor.@Nullable Move move =
+        byLine
+            ? BrowseTextCursor.moveByLine(buffer, pivot, forward)
+            : BrowseTextCursor.move(
+                buffer, pivot, granularity == CursorGranularity.CHARACTER, forward);
+    if (move == null && byLine) {
+      // A line of the page is one of its items where the item is on one line of the screen, or
+      // the page doesn't say where its characters are: the item is read whole.
       BrowseTextCursor.reset();
       return navigateWithMacroOrDefaultGranularity(
           direction,
@@ -509,15 +521,6 @@ public class DirectionNavigationActor implements UserInputEventListener {
           inputMode,
           eventId);
     }
-    boolean forward =
-        TraversalStrategyUtils.getLogicalDirection(direction, WindowUtils.isScreenLayoutRTL(service))
-            == TraversalStrategy.SEARCH_FOCUS_FORWARD;
-    BrowseTextCursor.@Nullable Move move =
-        BrowseTextCursor.move(
-            buffer,
-            BrowseBuffers.pivotFor(currentFocus, buffer),
-            granularity == CursorGranularity.CHARACTER,
-            forward);
     if (move == null) {
       return false;
     }
@@ -539,6 +542,20 @@ public class DirectionNavigationActor implements UserInputEventListener {
               .setForceRefocus(true));
     }
     boolean character = granularity == CursorGranularity.CHARACTER;
+    // In selection mode, SandFly keeps the selection of the page's text, as in other text that
+    // the app keeps no selection in, and says what the move selected or unselected.
+    // Lines select nothing, as moves by line through items never did.
+    @Nullable CharSequence selection =
+        byLine
+            ? null
+            : cursorGranularityManager.selectMovedOver(
+                move.getNode(),
+                move.getItemText(),
+                move.getStart(),
+                move.getEnd(),
+                forward,
+                /* enteredItem= */ move.getItem() != null,
+                character);
     // The user can choose to hear the phonetic word with or in place of the letter, as when moving
     // by character in a text field.
     CharSequence spoken =
@@ -548,7 +565,8 @@ public class DirectionNavigationActor implements UserInputEventListener {
                     /* isSandFlyPackage= */ false, move.getText(), /* typing= */ false)
                 .orElse(move.getText())
             : move.getText();
-    CharSequence text = SpeechCleanupUtils.cleanUp(service, spoken);
+    CharSequence text =
+        selection != null ? selection : SpeechCleanupUtils.cleanUp(service, spoken);
     if (!TextUtils.isEmpty(text)) {
       pipeline.returnFeedback(
           eventId,

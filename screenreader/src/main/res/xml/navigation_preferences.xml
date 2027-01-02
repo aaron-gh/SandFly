@@ -59,6 +59,10 @@
       android:defaultValue="@bool/pref_browse_mode_per_app_default"
       android:key="@string/pref_browse_mode_per_app_key"
       android:title="@string/title_pref_browse_mode_per_app" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+      android:defaultValue="@bool/pref_indic_mark_stops_default"
+      android:key="@string/pref_indic_mark_stops_key"
+      android:title="@string/title_pref_indic_mark_stops" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
       android:key="@string/pref_category_sliders_key"
       android:title="@string/title_pref_category_sliders">

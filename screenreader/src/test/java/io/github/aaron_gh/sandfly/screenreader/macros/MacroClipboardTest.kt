@@ -21,8 +21,10 @@ import android.content.Context
 import android.os.PersistableBundle
 import io.github.aaron_gh.sandfly.utils.ClipboardHistory
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -87,6 +89,24 @@ class MacroClipboardTest {
   fun aConditionThatCannotBeCheckedIsNotMet() {
     val condition = Macros.Condition(listOf(Macros.Clause(Macros.ScreenLocked)))
     assertEquals(false, MacroRunner.isMet(condition) { throw IllegalStateException() })
+  }
+
+  @Test
+  fun aMacroOfTheUsersStartedForAScriptSeesPasswordsOnlyWithThePermission() {
+    assertTrue(MacroRunner.maySeePasswords("m1"))
+    MacroRunner.startForScript(passwords = false) {
+      assertFalse(MacroRunner.maySeePasswords("m1"))
+    }
+    MacroRunner.startForScript(passwords = true) {
+      assertTrue(MacroRunner.maySeePasswords("m1"))
+      // A macro of a script follows its own script.
+      assertFalse(MacroRunner.maySeePasswords(Macros.EXTERNAL_PREFIX + "missing:commands:c1"))
+    }
+    // The macros the user runs afterwards see them, also when the start failed.
+    assertThrows(IllegalStateException::class.java) {
+      MacroRunner.startForScript(passwords = false) { error("not started") }
+    }
+    assertTrue(MacroRunner.maySeePasswords("m1"))
   }
 
   @Test

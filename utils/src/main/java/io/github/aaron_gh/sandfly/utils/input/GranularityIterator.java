@@ -24,6 +24,7 @@ import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
+import io.github.aaron_gh.sandfly.utils.output.InvisibleCharacters;
 import java.text.BreakIterator;
 import java.util.ArrayList;
 import java.util.List;
@@ -216,9 +217,40 @@ public final class GranularityIterator {
       breakIterator.setText(text);
     }
 
+    /**
+     * Returns the character after {@code offset}, passing over direction and line break marks,
+     * which show nothing and say nothing, such as those that apps put before a name.
+     */
     @Override
     @Nullable
     public int[] following(int offset) {
+      int[] range = characterFollowing(offset);
+      while (range != null && isMarks(range)) {
+        range = characterFollowing(range[1]);
+      }
+      return range;
+    }
+
+    /** Returns the character before {@code offset}, passing over marks as {@link #following}. */
+    @Override
+    @Nullable
+    public int[] preceding(int offset) {
+      int[] range = characterPreceding(offset);
+      while (range != null && isMarks(range)) {
+        range = characterPreceding(range[0]);
+      }
+      return range;
+    }
+
+    private boolean isMarks(int[] range) {
+      return InvisibleCharacters.hasOnlyDirectionOrBreakMarks(getIteratorText(), range[0], range[1]);
+    }
+
+    @Nullable
+    private int[] characterFollowing(int offset) {
+      if (IndicMarkStops.isOn()) {
+        return IndicMarkStops.following(breakIterator, getIteratorText(), offset);
+      }
       final int textLegth = getIteratorText().length();
       if (textLegth <= 0) {
         return null;
@@ -243,9 +275,11 @@ public final class GranularityIterator {
       return getRange(start, end);
     }
 
-    @Override
     @Nullable
-    public int[] preceding(int offset) {
+    private int[] characterPreceding(int offset) {
+      if (IndicMarkStops.isOn()) {
+        return IndicMarkStops.preceding(breakIterator, getIteratorText(), offset);
+      }
       final int textLegth = getIteratorText().length();
       if (textLegth <= 0) {
         return null;
@@ -303,7 +337,7 @@ public final class GranularityIterator {
       if (start < 0) {
         start = 0;
       }
-      while (!isLetterOrDigit(start) && emojiEnd(start) < 0) {
+      while (!isWordPart(start) && emojiEnd(start) < 0) {
         start = breakIterator.following(start);
         if (start == BreakIterator.DONE) {
           return null;
@@ -332,7 +366,8 @@ public final class GranularityIterator {
       if (end > textLegth) {
         end = textLegth;
       }
-      while (end > 0 && !isLetterOrDigit(end - 1) && !emojiEndsAt(end)) {
+      // A word may end in a mark, such as a vowel sign or virama: see WordMarks.
+      while (end > 0 && !isWordPart(end - 1) && !emojiEndsAt(end)) {
         end = breakIterator.preceding(end);
         if (end == BreakIterator.DONE) {
           return null;
@@ -372,12 +407,9 @@ public final class GranularityIterator {
       return start != BreakIterator.DONE && emojiEnd(start) == end;
     }
 
-    private boolean isLetterOrDigit(int index) {
-      if (index >= 0 && index < getIteratorText().length()) {
-        final int codePoint = getIteratorText().codePointAt(index);
-        return Character.isLetterOrDigit(codePoint);
-      }
-      return false;
+    /** Whether the character at {@code index} is a letter, a digit, or a mark that follows one. */
+    private boolean isWordPart(int index) {
+      return WordMarks.isWordPart(getIteratorText(), index);
     }
   }
 

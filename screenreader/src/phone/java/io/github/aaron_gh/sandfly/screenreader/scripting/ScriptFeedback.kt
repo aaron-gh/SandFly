@@ -36,6 +36,7 @@ import io.github.aaron_gh.sandfly.screenreader.Feedback.PassThroughMode.Action.L
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
+import io.github.aaron_gh.sandfly.screenreader.macros.MacroRunner
 import io.github.aaron_gh.sandfly.screenreader.speechcontrol.ExternalSpeech
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
@@ -101,7 +102,10 @@ class ScriptFeedback(
 
   fun showBraille(text: String) = onMain { services.showBraille(text) }
 
-  fun runCommand(value: String, done: (Boolean) -> Unit) = onMain { done(services.runCommand(value)) }
+  /** Runs the command [value] for a script that has the passwords permission or not. */
+  fun runCommand(value: String, passwords: Boolean, done: (Boolean) -> Unit) = onMain {
+    done(MacroRunner.startForScript(passwords) { services.runCommand(value) })
+  }
 
   fun lastSpeech(done: (String?) -> Unit) = onMain { done(services.lastSpeech()) }
 

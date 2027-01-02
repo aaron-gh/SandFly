@@ -23,6 +23,7 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline.SyntheticEvent;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.LocalTraversalOrder;
@@ -37,18 +38,23 @@ import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
 import io.github.aaron_gh.sandfly.utils.input.CursorGranularity;
 import io.github.aaron_gh.sandfly.utils.input.GranularityIterator;
 import io.github.aaron_gh.sandfly.utils.input.GranularityIterator.TextSegmentIterator;
+import io.github.aaron_gh.sandfly.utils.input.IndicMarkStops;
 import io.github.aaron_gh.sandfly.utils.input.TextEventInterpreter;
+import io.github.aaron_gh.sandfly.utils.input.WordMarks;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils;
 import io.github.aaron_gh.sandfly.utils.SpannableUtils;
 import io.github.aaron_gh.sandfly.utils.output.CopySelection;
 import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import java.util.Arrays;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Consumer;
 
 /**
  * Performs granularity traversal within Talkback. Supports character, word, line and paragraph
@@ -108,6 +114,24 @@ public final class GranularityTraversal {
 
   public void setPipelineEventReceiver(Pipeline.EventReceiver pipeline) {
     pipelineReceiver = Optional.of(pipeline);
+  }
+
+  /** Takes what moves say in place of the pipeline, in tests. */
+  @VisibleForTesting @Nullable Consumer<CharSequence> spokenForTest;
+
+  /** Whether what moves say goes anywhere. */
+  private boolean canSay() {
+    return pipelineReceiver.isPresent() || spokenForTest != null;
+  }
+
+  /** Says {@code text} as a move through text. */
+  private void say(CharSequence text) {
+    @Nullable Consumer<CharSequence> test = spokenForTest;
+    if (test != null) {
+      test.accept(text);
+    }
+    pipelineReceiver.ifPresent(
+        receiver -> receiver.input(SyntheticEvent.Type.TEXT_TRAVERSAL, text));
   }
 
   public void setLineIteratorMode(GranularityIterator.LineIteratorMode mode) {
@@ -451,6 +475,246 @@ public final class GranularityTraversal {
     return true;
   }
 
+  /** The selection set by {@link #traverseWhereTheAppMovesElsewhere}. */
+  static final class OwnMove {
+    final int anchor;
+    final int cursor;
+
+    OwnMove(int anchor, int cursor) {
+      this.anchor = anchor;
+      this.cursor = cursor;
+    }
+  }
+
+  /** The text last checked by {@link #mayMoveElsewhere}. */
+  @Nullable private String checkedText;
+
+  /** Whether the app's words in {@link #checkedText} can differ from SandFly's. */
+  private boolean checkedWords;
+
+  /** Whether {@link #checkedText} has characters that Stop on each mark in Indic scripts splits. */
+  private boolean checkedCharacters;
+
+  /**
+   * Moves by word or character through text that the app moves through itself, a text field
+   * included, where the app's move would go elsewhere than SandFly's. Android ends a word only at a
+   * letter or digit, so its moves skip a word that ends in a vowel sign, virama or other mark going
+   * back, and stop at such a word going forward. With Stop on each mark in Indic scripts on, a
+   * letter and each mark after it are characters of their own ({@link IndicMarkStops}), where the
+   * app moves over them together. SandFly then sets the cursor, or in selection mode the selection,
+   * and says the move, as its own moves through text are said. Every other move is left to the
+   * app, as are words in texts with Chinese, Japanese, Thai and other words found by dictionary,
+   * which the app's locale can split differently.
+   *
+   * @param focus the accessibility focus read from the app for this move, whose text and selection
+   *     are current, or null
+   * @param selectionMode whether selection mode is on
+   * @param recordedPosition the app's position in text other than an edit text, from {@link
+   *     FrameworkTextMoves#recordedPosition}, used when the node has no selection
+   * @return the selection set, or null if the move is left to the app
+   */
+  @Nullable OwnMove traverseWhereTheAppMovesElsewhere(
+      AccessibilityNodeInfoCompat node,
+      @Nullable AccessibilityNodeInfoCompat focus,
+      int granularity,
+      boolean forward,
+      boolean selectionMode,
+      int recordedPosition,
+      EventId eventId) {
+    boolean byWord = granularity == AccessibilityNodeInfo.MOVEMENT_GRANULARITY_WORD;
+    if (!(byWord
+            || (granularity == AccessibilityNodeInfo.MOVEMENT_GRANULARITY_CHARACTER
+                && IndicMarkStops.isOn()))
+        || (node.getMovementGranularities() & granularity) == 0
+        || node.isPassword()
+        || WebInterfaceUtils.isWebContainer(node)) {
+      return null;
+    }
+    boolean editing = Role.getRole(node) == Role.ROLE_EDIT_TEXT && node.isFocused();
+    if (!editing && node.isEditable()) {
+      return null;
+    }
+    // The focus read for this move is current. Other text is checked as it was read before, so
+    // that text where the app moves as SandFly does costs no call to the app, and then read again.
+    AccessibilityNodeInfoCompat current = (focus != null && focus.equals(node)) ? focus : node;
+    if (!mayMoveElsewhere(AccessibilityNodeInfoUtils.getText(current), granularity)
+        || (current != focus && !node.refresh())
+        || (editing && current.isShowingHintText())) {
+      return null;
+    }
+    CharSequence text = AccessibilityNodeInfoUtils.getText(current);
+    if (!mayMoveElsewhere(text, granularity)) {
+      return null;
+    }
+    String string = text.toString();
+    int length = string.length();
+    int anchor = current.getTextSelectionStart();
+    int cursor = current.getTextSelectionEnd();
+    if (anchor < 0 || cursor < 0) {
+      if (editing
+          || recordedPosition == FrameworkTextMoves.Records.UNKNOWN
+          || recordedPosition > length) {
+        return null;
+      }
+      // No selection: the app moves from where its last move ended, or from an end of the text.
+      cursor = recordedPosition;
+      anchor = recordedPosition;
+    }
+    if (cursor > length || anchor > length || (!selectionMode && anchor != cursor)) {
+      return null;
+    }
+    int from = (cursor < 0) ? (forward ? 0 : length) : cursor;
+    TextSegmentIterator iterator = GranularityIterator.getIteratorForGranularity(string, granularity);
+    if (iterator == null) {
+      return null;
+    }
+    int[] range = forward ? iterator.following(from) : iterator.preceding(from);
+    if (range == null
+        || Arrays.equals(
+            range,
+            FrameworkTextSegments.move(string, granularity, forward, from, Locale.getDefault()))
+        || (byWord && EmojiSpeech.emojiWordEnd(string, range[0]) == range[1])) {
+      // The app makes the same move, or the word is an emoji, which is left as it was.
+      return null;
+    }
+    int newCursor = forward ? range[1] : range[0];
+    // In selection mode, SandFly keeps the selection of text that the app keeps none in, and the
+    // app's position only follows it.
+    boolean keptHere =
+        selectionMode
+            && copySelection.isActive()
+            && CursorGranularityManager.selectsForCopy(node);
+    int newAnchor = (selectionMode && !keptHere) ? ((anchor < 0) ? from : anchor) : newCursor;
+    boolean set;
+    if (editing) {
+      set =
+          pipelineReturner.isPresent()
+              && pipelineReturner
+                  .get()
+                  .returnFeedback(
+                      eventId,
+                      Feedback.edit(node, Feedback.EditText.Action.SET_SELECTION)
+                          .setRangeStart(newAnchor)
+                          .setRangeEnd(newCursor));
+    } else {
+      // Android's views take a selection only from its lower end.
+      set =
+          newAnchor <= newCursor
+              && AccessibilityNodeInfoUtils.supportsAction(
+                  node, AccessibilityNodeInfoCompat.ACTION_SET_SELECTION)
+              && pipelineReturner.isPresent()
+              && pipelineReturner
+                  .get()
+                  .returnFeedback(
+                      eventId,
+                      Feedback.nodeAction(
+                          node,
+                          AccessibilityNodeInfoCompat.ACTION_SET_SELECTION,
+                          selection(newAnchor, newCursor)));
+    }
+    if (!set) {
+      LogUtils.d(TAG, "Selection %d-%d not set, the move is left to the app", newAnchor, newCursor);
+      return null;
+    }
+    LogUtils.d(
+        TAG,
+        "Moved where the app moves elsewhere: granularity=%d forward=%s range=%d-%d",
+        granularity,
+        forward,
+        range[0],
+        range[1]);
+    if (selectionMode && !keptHere) {
+      int oldCursor = (cursor < 0) ? newAnchor : cursor;
+      CharSequence[] change = selectionChange(text, newAnchor, oldCursor, newCursor);
+      announceSelectionMove(change[0], change[1], text, range, granularity, node, eventId);
+    } else {
+      sendViewTextTraversedAtGranularityEvent(
+          range[0], range[1], forward, text, granularity, node, eventId);
+    }
+    return new OwnMove(newAnchor, newCursor);
+  }
+
+  /** Arguments of {@code ACTION_SET_SELECTION} from {@code start} to {@code end}. */
+  private static Bundle selection(int start, int end) {
+    Bundle args = new Bundle();
+    args.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_START_INT, start);
+    args.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_END_INT, end);
+    return args;
+  }
+
+  /**
+   * Whether a move at {@code granularity} through {@code text} can go elsewhere when the app makes
+   * it. The last text checked is kept with its answer, so that moving through the same text
+   * doesn't look through it again.
+   */
+  private boolean mayMoveElsewhere(@Nullable CharSequence text, int granularity) {
+    if (TextUtils.isEmpty(text)) {
+      return false;
+    }
+    String string = text.toString();
+    if (!string.equals(checkedText)) {
+      checkedText = string;
+      checkedWords =
+          WordMarks.hasMarks(string) && !FrameworkTextSegments.hasDictionaryWords(string);
+      checkedCharacters = IndicMarkStops.hasScripts(string);
+    }
+    return switch (granularity) {
+      case AccessibilityNodeInfo.MOVEMENT_GRANULARITY_WORD -> checkedWords;
+      case AccessibilityNodeInfo.MOVEMENT_GRANULARITY_CHARACTER ->
+          checkedCharacters && IndicMarkStops.isOn();
+      default -> false;
+    };
+  }
+
+  /**
+   * The text selected and the text deselected, in that order, when the cursor of a selection that
+   * starts at {@code anchor} moves from {@code oldCursor} to {@code newCursor}. Either is empty.
+   */
+  @VisibleForTesting
+  static CharSequence[] selectionChange(
+      CharSequence text, int anchor, int oldCursor, int newCursor) {
+    int oldSide = Integer.signum(oldCursor - anchor);
+    int newSide = Integer.signum(newCursor - anchor);
+    if (oldSide != 0 && newSide != 0 && oldSide != newSide) {
+      // The cursor passed the anchor: all of the old selection goes, and the new one is selected.
+      return new CharSequence[] {
+        sub(text, anchor, newCursor), sub(text, anchor, oldCursor),
+      };
+    }
+    CharSequence moved = sub(text, oldCursor, newCursor);
+    return Math.abs(newCursor - anchor) >= Math.abs(oldCursor - anchor)
+        ? new CharSequence[] {moved, ""}
+        : new CharSequence[] {"", moved};
+  }
+
+  private static CharSequence sub(CharSequence text, int from, int to) {
+    return TextEventInterpreter.getSubsequenceWithSpans(
+        text, Math.min(from, to), Math.max(from, to));
+  }
+
+  /**
+   * Says what a move in selection mode selected and deselected, in text that keeps its own
+   * selection, as the app's selection event for it would be said.
+   */
+  private void announceSelectionMove(
+      CharSequence selected,
+      CharSequence deselected,
+      CharSequence text,
+      int[] range,
+      int granularity,
+      AccessibilityNodeInfoCompat node,
+      EventId eventId) {
+    boolean isSandFlyPackage = PackageManagerUtils.isSandFlyPackage(node.getPackageName());
+    boolean byCharacter = granularity == CursorGranularity.CHARACTER.value;
+    if (canSay()) {
+      say(describeChange(selected, deselected, isSandFlyPackage, byCharacter));
+    }
+    if (byCharacter) {
+      processorPhoneticLetters.speakPhoneticLetterForTraversedText(
+          isSandFlyPackage, sub(text, range[0], range[1]).toString(), eventId);
+    }
+  }
+
   /**
    * Gets the iterator for granularity traversal. Talkback can handle character, word, line and
    * paragraph granularity movements. If the granularity is not supported by Talkback, it returns
@@ -577,6 +841,16 @@ public final class GranularityTraversal {
     return CompositorUtils.joinCharSequences(deselected, selected);
   }
 
+  /**
+   * What to say for a change of the text selected in copying mode, as for a move through text:
+   * "selected" after the text selected, and "unselected" after the text no longer selected, a
+   * character read as set for characters when {@code byCharacter}.
+   */
+  CharSequence describeCopyChange(CopySelection.Change change, boolean byCharacter) {
+    return describeChange(
+        change.selected, change.deselected, /* isSandFlyPackage= */ false, byCharacter);
+  }
+
   /** Says what copying mode selected and deselected, for a change not made by moving a cursor. */
   void announceCopyChange(CharSequence selected, CharSequence deselected) {
     if (pipelineReceiver.isPresent()) {
@@ -617,7 +891,7 @@ public final class GranularityTraversal {
     // No current case where isSandFlyPackage would be true, but just kept it for safety.
     boolean isSandFlyPackage = PackageManagerUtils.isSandFlyPackage(node.getPackageName());
     boolean isCharacterGranularity = (granularity == CursorGranularity.CHARACTER.value);
-    if (pipelineReceiver.isPresent()) {
+    if (canSay()) {
       // The user can choose to hear the phonetic word with or in place of the letter.
       CharSequence spokenText =
           isCharacterGranularity
@@ -636,7 +910,7 @@ public final class GranularityTraversal {
                 change.selected, change.deselected, isSandFlyPackage, isCharacterGranularity);
       }
       LogUtils.d(TAG, "sendViewTextTraversedAtGranularityEvent: " + spokenText);
-      pipelineReceiver.get().input(SyntheticEvent.Type.TEXT_TRAVERSAL, spokenText);
+      say(spokenText);
     }
 
     if (isCharacterGranularity) {

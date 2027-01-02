@@ -291,8 +291,11 @@ class VoiceGrammar(phrases: Phrases, private val resolver: Resolver, private val
     if (match(describeScreen, text) != null) return listOf(VoiceStep.Describe(screen = true))
     if (match(describeImage, text) != null) return listOf(VoiceStep.Describe(screen = false))
     if (match(copy, text) != null) return listOf(VoiceStep.Copy)
-    match(wait, text)?.let { m ->
-      val seconds = m["n"]?.let { parseNumber(it) ?: return null } ?: 1
+    // A {n} that isn't a number, such as the "a" of "wait a second" without number words, leaves
+    // the pattern to the ones after it.
+    for (m in matches(wait, text)) {
+      val said = m["n"]
+      val seconds = if (said == null) 1 else number(said) ?: continue
       return listOf(VoiceStep.Wait(seconds.coerceIn(1, MAX_WAIT_SECONDS) * 1000L))
     }
     match(type, text)?.let { m -> m["text"]?.let { return listOf(VoiceStep.TypeText(it)) } }
@@ -376,6 +379,9 @@ class VoiceGrammar(phrases: Phrases, private val resolver: Resolver, private val
     val normalized = normalize(said ?: return null, locale)
     return unitWords.firstOrNull { it.second == normalized }?.first
   }
+
+  /** A number said in digits or in [numberWords], such as "5", "five" or "a", or null. */
+  private fun number(said: String): Int? = said.trim().toIntOrNull() ?: numberWords[normalize(said, locale)]
 
   /** A count said in digits or in words, from 1 up to [VoiceTextRanges.MAX_COUNT]. */
   private fun count(said: String): Int? {
@@ -519,8 +525,6 @@ class VoiceGrammar(phrases: Phrases, private val resolver: Resolver, private val
      */
     @JvmStatic
     fun trimText(text: String): String = text.replace(Regex("^[\\s,;:.]+|[\\s,;:.]+$"), "")
-
-    private fun parseNumber(text: String): Int? = text.trim().toIntOrNull()
   }
 
   /** Words that match [words], with any spaces between them and any apostrophe or none. */

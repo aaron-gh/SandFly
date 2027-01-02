@@ -101,7 +101,8 @@ class ScriptManager(
       runCommand = { value ->
         val ran = java.util.concurrent.atomic.AtomicBoolean()
         val latch = java.util.concurrent.CountDownLatch(1)
-        feedback.runCommand(value) {
+        // The step of a rule action, which never runs a macro: see ScriptRuntime.mayRunStepCommand.
+        feedback.runCommand(value, passwords = false) {
           ran.set(it)
           latch.countDown()
         }

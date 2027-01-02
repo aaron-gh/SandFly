@@ -228,31 +228,19 @@ public final class Mappers {
       @Nullable String announcement = null;
       if (((Interpretation.Power) interpretation).fullyCharged) {
         announcement = context.getString(R.string.battery_fully_charged);
-      } else if (powerConnected) {
-        if (batteryPercent == BatteryMonitor.UNKNOWN_LEVEL) {
-          announcement =
-              context.getString(
-                  R.string.template_charging_lite,
-                  context.getString(R.string.notification_type_status_started));
-        } else {
-          announcement =
-              context.getString(
-                  R.string.template_charging,
-                  context.getString(R.string.notification_type_status_started),
-                  String.valueOf(batteryPercent));
-        }
-      } else { // Power disconnected
-        if (batteryPercent == BatteryMonitor.UNKNOWN_LEVEL) {
-          announcement =
-              context.getString(
-                  R.string.template_charging_lite,
-                  context.getString(R.string.notification_type_status_stopped));
-        } else {
-          announcement =
-              context.getString(
-                  R.string.template_charging,
-                  context.getString(R.string.notification_type_status_stopped),
-                  String.valueOf(batteryPercent));
+      } else {
+        // The names of the charging sounds, translated as phrases. "Charging" joined with
+        // "Started" didn't make a phrase in other languages, such as Italian.
+        announcement =
+            context.getString(
+                powerConnected
+                    ? R.string.individual_sound_charging_started
+                    : R.string.individual_sound_charging_stopped);
+        if (batteryPercent != BatteryMonitor.UNKNOWN_LEVEL) {
+          announcement +=
+              ", "
+                  + context.getString(
+                      R.string.template_battery_level, String.valueOf(batteryPercent));
         }
       }
       if (announcement == null) {

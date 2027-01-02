@@ -16,14 +16,20 @@
 
 package io.github.aaron_gh.sandfly.utils.output
 
+import android.media.AudioAttributes
 import android.media.AudioDeviceInfo
 import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake.ALWAYS
 import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake.OFF
+import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake.TAIL_RELEASE_MS
+import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake.Track
 import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake.durationOf
 import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake.isBluetooth
+import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake.keepsPausedTail
 import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake.noise
 import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake.noiseLevelOf
 import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake.remainingMs
+import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake.tailAllowed
+import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake.trackFor
 import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake.withinDuration
 import kotlin.math.abs
 import kotlin.math.log10
@@ -142,5 +148,68 @@ class BluetoothKeepAwakeTest {
   private fun rmsDb(samples: ShortArray): Double {
     val sum = samples.sumOf { it.toDouble() * it.toDouble() }
     return 20 * log10(sqrt(sum / samples.size) / Short.MAX_VALUE)
+  }
+
+  private val accessibility = AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY
+
+  @Test
+  fun tailAllowed_onlyWithLowLatencyAudioOff() {
+    assertTrue(tailAllowed(lowLatency = false, watch = false, accessibility, routeForced = false))
+    assertFalse(tailAllowed(lowLatency = true, watch = false, accessibility, routeForced = false))
+  }
+
+  @Test
+  fun tailAllowed_notOnWatchesOtherVolumesOrRoutedAudio() {
+    assertFalse(tailAllowed(lowLatency = false, watch = true, accessibility, routeForced = false))
+    assertFalse(
+      tailAllowed(lowLatency = false, watch = false, AudioAttributes.USAGE_MEDIA, routeForced = false)
+    )
+    assertFalse(
+      tailAllowed(
+        lowLatency = false,
+        watch = false,
+        AudioAttributes.USAGE_VOICE_COMMUNICATION,
+        routeForced = false,
+      )
+    )
+    assertFalse(tailAllowed(lowLatency = false, watch = false, accessibility, routeForced = true))
+  }
+
+  @Test
+  fun trackFor_callsRecordingAndStoppingPlayNothing() {
+    assertEquals(Track.NONE, trackFor(blocked = true, bluetooth = true, tail = true))
+    assertEquals(Track.NONE, trackFor(blocked = true, bluetooth = false, tail = true))
+  }
+
+  @Test
+  fun trackFor_bluetoothTrackStandsInForTheTail() {
+    // One track at a time: the Bluetooth track keeps the output awake too.
+    assertEquals(Track.BLUETOOTH, trackFor(blocked = false, bluetooth = true, tail = true))
+    assertEquals(Track.BLUETOOTH, trackFor(blocked = false, bluetooth = true, tail = false))
+  }
+
+  @Test
+  fun trackFor_tailWithoutTheBluetoothTrack() {
+    assertEquals(Track.TAIL, trackFor(blocked = false, bluetooth = false, tail = true))
+    assertEquals(Track.NONE, trackFor(blocked = false, bluetooth = false, tail = false))
+  }
+
+  @Test
+  fun tail_playsForTheLowLatencyIdleTimeAfterTheLastAudio() {
+    // LowLatencyAudio.idleMsNow() outside typing, tested in LowLatencyAudioIdleTest.
+    val idle = 1_000L
+    assertTrue(withinDuration(idle, lastAudioAt = 5_000L, now = 5_999L))
+    assertFalse(withinDuration(idle, lastAudioAt = 5_000L, now = 6_000L))
+    assertEquals(400L, remainingMs(idle, lastAudioAt = 5_000L, now = 5_600L))
+    // Each speech or sound moves the end.
+    assertTrue(withinDuration(idle, lastAudioAt = 5_900L, now = 6_500L))
+  }
+
+  @Test
+  fun pausedTail_isKeptUntilTheReleaseTimeUnlessBlocked() {
+    assertTrue(keepsPausedTail(blocked = false, lastAudioAt = 1_000L, now = 2_000L))
+    assertFalse(keepsPausedTail(blocked = false, lastAudioAt = 1_000L, now = 1_000L + TAIL_RELEASE_MS))
+    assertFalse(keepsPausedTail(blocked = true, lastAudioAt = 1_000L, now = 2_000L))
+    assertFalse(keepsPausedTail(blocked = false, lastAudioAt = never, now = 2_000L))
   }
 }

@@ -1554,6 +1554,10 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
         else -> IDLE_MS
       }
 
+    /** [idleMs] now, with the microphone and typing as they are. */
+    @JvmStatic
+    fun idleMsNow(): Int = idleMs(microphoneInUse, isTyping(SystemClock.uptimeMillis()))
+
     // Whether a keyboard window is on screen, set by [setKeyboardShown].
     @Volatile private var keyboardShown = false
 
@@ -1600,7 +1604,8 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
       if (inUse && !microphoneInUse) microphoneSince = SystemClock.uptimeMillis()
       val changed = inUse != microphoneInUse
       microphoneInUse = inUse
-      // The Bluetooth keep-awake track stops while an app records, for the same reason.
+      // The Bluetooth keep-awake track and the silent tail stop while an app records, for the same
+      // reason.
       if (changed) BluetoothKeepAwake.microphoneChanged()
     }
 

@@ -2950,6 +2950,7 @@ public class SelectorController implements UserInputEventListener {
         pipeline.returnFeedback(
             eventId, ProcessorAccessibilityHints.selectorEventToHint(hint, context, compositor));
       }
+      // Kept in the speech history, so that Copy, Repeat and Spell last spoken phrase have it.
       pipeline.returnFeedback(
           eventId,
           Feedback.speech(
@@ -2957,9 +2958,7 @@ public class SelectorController implements UserInputEventListener {
               SpeakOptions.create()
                   .setQueueMode(queueMode)
                   .setFlags(
-                      FeedbackItem.FLAG_NO_HISTORY
-                          | FeedbackItem.FLAG_FORCE_FEEDBACK_ALL
-                          | FeedbackItem.FLAG_SKIP_DUPLICATE)));
+                      FeedbackItem.FLAG_FORCE_FEEDBACK_ALL | FeedbackItem.FLAG_SKIP_DUPLICATE)));
       selectorEventNotifier.onSelectorSettingAnnounced(announcement);
     }
   }
@@ -4515,9 +4514,7 @@ public class SelectorController implements UserInputEventListener {
             SpeakOptions.create()
                 .setQueueMode(SpeechController.QUEUE_MODE_INTERRUPT)
                 .setFlags(
-                    FeedbackItem.FLAG_NO_HISTORY
-                        | FeedbackItem.FLAG_FORCE_FEEDBACK_ALL
-                        | FeedbackItem.FLAG_SKIP_DUPLICATE)));
+                    FeedbackItem.FLAG_FORCE_FEEDBACK_ALL | FeedbackItem.FLAG_SKIP_DUPLICATE)));
   }
 
   private void refreshVolumeChangedListener(EventId eventId) {

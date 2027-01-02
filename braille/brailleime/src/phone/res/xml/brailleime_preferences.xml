@@ -65,6 +65,16 @@
         android:key="@string/pref_brailleime_dot_hold_delay"
         android:title="@string/title_pref_dot_hold_delay" />
 
+    <ListPreference
+        android:defaultValue="5"
+        android:key="@string/pref_brailleime_swipe_min_distance"
+        android:title="@string/title_pref_swipe_min_distance" />
+
+    <ListPreference
+        android:defaultValue="5"
+        android:key="@string/pref_brailleime_swipe_sensitivity"
+        android:title="@string/title_pref_swipe_sensitivity" />
+
     <SwitchPreferenceCompat
         android:key="@string/pref_brailleime_one_dot_at_a_time"
         android:title="@string/title_pref_one_dot_at_a_time" />

@@ -347,6 +347,7 @@ Other audio keeps its volume while SandFly speech plays on another output, such 
 - Speech uses the fast path on Android 11 and later. On earlier versions, only sounds use it.
 - Speech plays the usual way during calls, shortly after a call starts or ends, while an app records with the microphone, and with speech engines that play their own audio. While a call rings, speech uses the fast path, which keeps it off the earpiece.
 - Resuming speech mid-word after a pause needs **Low-latency audio**. See [](#speech-pause). With it off, voice effects work only where the device supports them as an audio effect. See [](#voice-effects).
+- With it off, SandFly plays silence as accessibility audio for 1 second after each sound and speech, 2 seconds while a keyboard is shown, as the low-latency track does, so that the audio output doesn't go to standby between swipes. On some phones, an output waking from standby makes sounds vary in loudness and cuts off the end of short speech. The silence isn't played during calls, while an app records with the microphone, on watches, with a **SandFly audio channel** other than **Accessibility volume**, or while **Audio output device** sends audio to the phone speaker or to a wired, USB or hearing aid device, whose own track keeps the output awake. While the **Keep Bluetooth devices awake** track plays, it takes the place of the silence.
 
 ### Keep Bluetooth devices awake {#sound-bluetooth-keep-awake}
 

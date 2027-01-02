@@ -16,18 +16,23 @@
 
 package io.github.aaron_gh.sandfly.screenreader.notifications
 
+import android.app.AlarmManager
 import android.content.Context
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.robolectric.RuntimeEnvironment
 import java.time.Instant
 import java.util.TimeZone
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.shadows.ShadowAlarmManager
 
 @RunWith(RobolectricTestRunner::class)
@@ -257,5 +262,132 @@ class SpokenSchedulesTest {
     assertTrue(SpokenSchedules.needsExactAlarms(context))
     ShadowAlarmManager.setCanScheduleExactAlarms(true)
     assertFalse(SpokenSchedules.needsExactAlarms(context))
+  }
+
+  @Test
+  fun alarmNotesNameTheTimeExactnessAndLateness() {
+    val zone = TimeZone.getTimeZone("UTC")
+    val quarter = utc("2027-01-02T08:15:00Z")
+    assertEquals(
+      "Exact alarm for 08:15:00, set after start",
+      SpokenSchedules.alarmSetNote(
+        quarter,
+        SpokenSchedules.ClockAlarm.EXACT,
+        reason = "start",
+        zone = zone,
+      ),
+    )
+    val next =
+      SpokenSchedules.alarmSetNote(
+        quarter + 15 * 60_000L,
+        SpokenSchedules.ClockAlarm.INEXACT,
+        reason = null,
+        zone = zone,
+      )
+    assertEquals("Inexact alarm for 08:30:00, Alarms and reminders off", next)
+    assertEquals(
+      "Alarm clock alarm for 08:15:00, set after settings changed",
+      SpokenSchedules.alarmSetNote(
+        quarter,
+        SpokenSchedules.ClockAlarm.ALARM_CLOCK,
+        reason = "settings changed",
+        zone = zone,
+      ),
+    )
+    assertEquals(
+      "Alarm for 08:15:00 went off 155.2 s after it; screen on; time said; next: $next",
+      SpokenSchedules.alarmFiredNote(quarter, 155_200L, "screen on", null, next, zone),
+    )
+    assertEquals(
+      "Alarm went off; screen off; time not said: quiet hours",
+      SpokenSchedules.alarmFiredNote(0L, 5L, "screen off", "quiet hours", null, zone),
+    )
+  }
+
+  @Test
+  fun startingTheScheduleNotesTheClockAlarm() {
+    val context = RuntimeEnvironment.getApplication()
+    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    prefs.edit().putString(SpokenSchedules.KEY_CLOCK_INTERVAL, "15").commit()
+    ShadowAlarmManager.setCanScheduleExactAlarms(true)
+    ReportNotes.clockAlarms.clear()
+    val schedules = SpokenSchedules(context, {}, {})
+    schedules.start()
+    schedules.stop()
+
+    val notes = ReportNotes.clockAlarms.read().orEmpty()
+    assertTrue(notes, notes.contains("Exact alarm for "))
+    assertTrue(notes, notes.contains(", set after start"))
+    prefs.edit().putString(SpokenSchedules.KEY_CLOCK_INTERVAL, "0").commit()
+  }
+
+  @Test
+  fun useAlarmClockAlarmsSetsTheTimeAsTheNextAlarmClock() {
+    val context = RuntimeEnvironment.getApplication()
+    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    val alarms = context.getSystemService(AlarmManager::class.java)!!
+    prefs
+      .edit()
+      .putString(SpokenSchedules.KEY_CLOCK_INTERVAL, "15")
+      .putBoolean(SpokenSchedules.KEY_CLOCK_ALARM_CLOCK, true)
+      .commit()
+    ShadowAlarmManager.setCanScheduleExactAlarms(true)
+    ReportNotes.clockAlarms.clear()
+    val schedules = SpokenSchedules(context, {}, {})
+    schedules.start()
+    try {
+      val next = alarms.nextAlarmClock
+      assertNotNull(next)
+      assertEquals(0L, next!!.triggerTime % (15 * 60_000L))
+      assertTrue(next.triggerTime > System.currentTimeMillis())
+      assertNotNull(next.showIntent)
+      var notes = ReportNotes.clockAlarms.read().orEmpty()
+      assertTrue(notes, notes.contains("Alarm clock alarm for "))
+
+      // Turning the switch off sets an exact alarm instead.
+      prefs.edit().putBoolean(SpokenSchedules.KEY_CLOCK_ALARM_CLOCK, false).commit()
+      assertNull(alarms.nextAlarmClock)
+      assertEquals(1, shadowOf(alarms).scheduledAlarms.size)
+      notes = ReportNotes.clockAlarms.read().orEmpty()
+      assertTrue(notes, notes.contains("Exact alarm for "))
+    } finally {
+      schedules.stop()
+      prefs
+        .edit()
+        .putString(SpokenSchedules.KEY_CLOCK_INTERVAL, "0")
+        .remove(SpokenSchedules.KEY_CLOCK_ALARM_CLOCK)
+        .commit()
+    }
+    assertNull(alarms.nextAlarmClock)
+  }
+
+  @Test
+  fun useAlarmClockAlarmsWithoutAlarmsAndRemindersSetsAnInexactAlarm() {
+    val context = RuntimeEnvironment.getApplication()
+    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    val alarms = context.getSystemService(AlarmManager::class.java)!!
+    prefs
+      .edit()
+      .putString(SpokenSchedules.KEY_CLOCK_INTERVAL, "15")
+      .putBoolean(SpokenSchedules.KEY_CLOCK_ALARM_CLOCK, true)
+      .commit()
+    ShadowAlarmManager.setCanScheduleExactAlarms(false)
+    ReportNotes.clockAlarms.clear()
+    val schedules = SpokenSchedules(context, {}, {})
+    schedules.start()
+    try {
+      assertNull(alarms.nextAlarmClock)
+      assertEquals(1, shadowOf(alarms).scheduledAlarms.size)
+      val notes = ReportNotes.clockAlarms.read().orEmpty()
+      assertTrue(notes, notes.contains("Inexact alarm for "))
+    } finally {
+      schedules.stop()
+      ShadowAlarmManager.setCanScheduleExactAlarms(true)
+      prefs
+        .edit()
+        .putString(SpokenSchedules.KEY_CLOCK_INTERVAL, "0")
+        .remove(SpokenSchedules.KEY_CLOCK_ALARM_CLOCK)
+        .commit()
+    }
   }
 }

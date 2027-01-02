@@ -45,6 +45,7 @@ import io.github.aaron_gh.sandfly.utils.Role;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
 import io.github.aaron_gh.sandfly.utils.input.CursorGranularity;
+import io.github.aaron_gh.sandfly.utils.input.IndicMarkStops;
 import io.github.aaron_gh.sandfly.utils.output.CopySelection;
 import io.github.aaron_gh.sandfly.utils.traversal.ReorderedChildrenIterator;
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SearchDirection;
@@ -330,6 +331,37 @@ public class CursorGranularityManager {
 
   public CopySelection getCopySelection() {
     return copySelection;
+  }
+
+  /**
+   * Selects what a move of a text cursor that SandFly keeps outside the locked node, such as the
+   * text cursor of a web page's browse buffer, moved over: {@code start} to {@code end} of {@code
+   * text} of {@code node}. {@code enteredItem} says the move went into {@code node} from another
+   * item, where it carries on from a range left at that edge.
+   *
+   * @return what to say for the change, or null if selection mode does not select here, as when it
+   *     is off, or the move changed nothing.
+   */
+  public @Nullable CharSequence selectMovedOver(
+      @Nullable AccessibilityNodeInfoCompat node,
+      @Nullable CharSequence text,
+      int start,
+      int end,
+      boolean forward,
+      boolean enteredItem,
+      boolean byCharacter) {
+    if (!isSelectionModeActive() || !copySelection.isActive() || start >= end) {
+      return null;
+    }
+    CopySelection.@Nullable Change change =
+        enteredItem
+            ? copySelection.moveInto(node, text, start, end, forward)
+            : copySelection.move(node, text, start, end, forward);
+    if (change == null
+        || (TextUtils.isEmpty(change.selected) && TextUtils.isEmpty(change.deselected))) {
+      return null;
+    }
+    return granularityTraversal.describeCopyChange(change, byCharacter);
   }
 
   private List<CharSequence> navigableTexts() {
@@ -752,6 +784,16 @@ public class CursorGranularityManager {
         frameworkTextMoves.onCursorSet(currentNode);
         noteMove(requestedGranularity, forward, currentNode, count, "SandFly over an emoji", true);
         return SUCCESS;
+      } else if (moveWhereTheAppMovesElsewhere(
+          currentNode, focus, requestedGranularity, forward, eventId)) {
+        noteMove(
+            requestedGranularity,
+            forward,
+            currentNode,
+            count,
+            "SandFly, where the app moves elsewhere",
+            true);
+        return SUCCESS;
       } else {
         showWebTextOnScreen(currentNode, eventId);
         FrameworkTextMoves.@Nullable Move spoken =
@@ -791,6 +833,40 @@ public class CursorGranularityManager {
     // Microgranularity traversal can't navigate out of a focused editable node. For non-editable
     // nodes, allow traversal out of the focused node.
     return isEditing ? HIT_EDGE : NOT_SUPPORTED;
+  }
+
+  /**
+   * Moves through {@code node}, text that the app moves through, where the app's move would go
+   * elsewhere than SandFly's, as over a word that ends in a vowel sign, or over a letter and its
+   * marks with Stop on each mark in Indic scripts on. See {@link
+   * GranularityTraversal#traverseWhereTheAppMovesElsewhere}.
+   *
+   * @return whether SandFly made the move
+   */
+  private boolean moveWhereTheAppMovesElsewhere(
+      AccessibilityNodeInfoCompat node,
+      @Nullable AccessibilityNodeInfoCompat focus,
+      CursorGranularity granularity,
+      boolean forward,
+      EventId eventId) {
+    if (granularity != CursorGranularity.WORD
+        && !(granularity == CursorGranularity.CHARACTER && IndicMarkStops.isOn())) {
+      return false;
+    }
+    GranularityTraversal.@Nullable OwnMove move =
+        granularityTraversal.traverseWhereTheAppMovesElsewhere(
+            node,
+            focus,
+            granularity.value,
+            forward,
+            isSelectionModeActive(),
+            frameworkTextMoves.recordedPosition(node),
+            eventId);
+    if (move == null) {
+      return false;
+    }
+    frameworkTextMoves.onMovedBySandFly(node, move.anchor, move.cursor);
+    return true;
   }
 
   /** Notes a move through {@code node}, the current navigable node, for problem reports. */

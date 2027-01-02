@@ -73,7 +73,7 @@ On the screen of a profile:
 - **Apps** > **Add app**: uses the profile while the app you choose is shown. To remove an app, select it, then select **Remove**.
 - **Keyboards** > **Add keyboard**: uses the profile while the keyboard you choose is shown. The list has the keyboards turned on in Android settings. To remove a keyboard, select it, then select **Remove**.
 
-Profiles used automatically aren't used in SandFly settings, so that SandFly settings show your settings without them. They also aren't used while SandFly is off.
+Profiles used automatically aren't used in SandFly settings, so that SandFly settings show your settings without them; they are used in the user guide. They also aren't used while SandFly is off.
 
 #### When profiles set the same setting {#profiles-order}
 
@@ -118,6 +118,8 @@ It leaves out:
 - Sound theme drafts.
 - The sign-in of the SandFly account.
 - Place markers. See [](#reading-place-markers-manage).
+- The clipboard history. See [](#typing-clipboard-history).
+- The item last shown with **Inspect focused item**. See [](#macros-inspect).
 - The NVDA Remote channel key and the relay certificates trusted on this phone. See [](#nvda-remote-settings).
 
 #### Import settings {#profiles-import}

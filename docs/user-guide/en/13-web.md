@@ -8,6 +8,7 @@ For moving by item, reading controls and continuous reading, see [](#reading). K
 
 - Swipe right or left to move to the next or previous item of the page. A swipe past the last item of the page goes on to the items after the web content, such as the toolbar of the browser.
 - Touch the screen to read the item under your finger.
+- With the **Lines** reading control, swipe down or up to read an item that wraps onto several lines of the screen, such as a long paragraph, one line at a time. After its last line, the next line is in the next item. An item on one line is read whole. Where the browser doesn't give the places of the characters on the screen, each item is one line.
 - To read the whole page, use **Read from top** or **Read from focused item**. See [](#reading-continuous).
 
 SandFly takes the next and previous items from the items of the page, in page order, and requests the next item from the page only where needed, so that items of a page that has just opened aren't skipped.

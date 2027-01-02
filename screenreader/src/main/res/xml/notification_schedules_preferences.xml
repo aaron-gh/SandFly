@@ -41,6 +41,11 @@
         android:key="pref_notification_clock_interval"
         android:summary="%s"
         android:title="@string/notification_clock_interval_title" />
+    <!-- Key matches SpokenSchedules.KEY_CLOCK_ALARM_CLOCK. -->
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="false"
+        android:key="pref_notification_clock_alarm_clock"
+        android:title="@string/notification_clock_alarm_clock_title" />
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
         android:key="pref_notification_exact_alarms"
         android:title="@string/notification_exact_alarms_title" />

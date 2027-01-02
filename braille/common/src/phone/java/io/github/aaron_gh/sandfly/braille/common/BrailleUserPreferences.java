@@ -587,6 +587,78 @@ public class BrailleUserPreferences {
     return ms <= 0 ? 0 : Math.max(DOT_HOLD_DELAY_MIN_MS, Math.min(DOT_HOLD_DELAY_MAX_MS, ms));
   }
 
+  /** The minimum swipe distances offered for the braille keyboard, in millimeters. */
+  public static final int[] SWIPE_MIN_DISTANCE_CHOICES_MM = {3, 4, 5, 6, 7, 8, 10, 12, 15};
+
+  /** The minimum swipe distance of the braille keyboard by default, in millimeters. */
+  public static final int SWIPE_MIN_DISTANCE_DEFAULT_MM = 5;
+
+  /** The shortest minimum swipe distance of the braille keyboard, in millimeters. */
+  public static final int SWIPE_MIN_DISTANCE_MIN_MM = 3;
+
+  /** The longest minimum swipe distance of the braille keyboard, in millimeters. */
+  public static final int SWIPE_MIN_DISTANCE_MAX_MM = 15;
+
+  /** Reads how far a finger must move on the braille keyboard for a swipe, in millimeters. */
+  public static int readSwipeMinDistanceMm(Context context) {
+    String value =
+        getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+            .getString(context.getString(R.string.pref_brailleime_swipe_min_distance), null);
+    return swipeMinDistanceMm(value);
+  }
+
+  /** The minimum swipe distance that a stored {@code value} gives, within the offered range. */
+  @VisibleForTesting
+  static int swipeMinDistanceMm(@Nullable String value) {
+    return parseWithin(
+        value,
+        SWIPE_MIN_DISTANCE_DEFAULT_MM,
+        SWIPE_MIN_DISTANCE_MIN_MM,
+        SWIPE_MIN_DISTANCE_MAX_MM);
+  }
+
+  /** The swipe sensitivity of the braille keyboard by default. */
+  public static final int SWIPE_SENSITIVITY_DEFAULT = 5;
+
+  /** The lowest swipe sensitivity of the braille keyboard. */
+  public static final int SWIPE_SENSITIVITY_MIN = 1;
+
+  /** The highest swipe sensitivity of the braille keyboard. */
+  public static final int SWIPE_SENSITIVITY_MAX = 9;
+
+  /**
+   * Reads the swipe sensitivity of the braille keyboard, from {@link #SWIPE_SENSITIVITY_MIN} to
+   * {@link #SWIPE_SENSITIVITY_MAX}: the higher, the slower and less straight a movement can be and
+   * still be a swipe.
+   */
+  public static int readSwipeSensitivity(Context context) {
+    String value =
+        getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+            .getString(context.getString(R.string.pref_brailleime_swipe_sensitivity), null);
+    return swipeSensitivity(value);
+  }
+
+  /** The swipe sensitivity that a stored {@code value} gives, within the offered range. */
+  @VisibleForTesting
+  static int swipeSensitivity(@Nullable String value) {
+    return parseWithin(
+        value, SWIPE_SENSITIVITY_DEFAULT, SWIPE_SENSITIVITY_MIN, SWIPE_SENSITIVITY_MAX);
+  }
+
+  /** {@code value} as a number from {@code min} to {@code max}, or {@code fallback}. */
+  private static int parseWithin(@Nullable String value, int fallback, int min, int max) {
+    if (value == null) {
+      return fallback;
+    }
+    int number;
+    try {
+      number = Integer.parseInt(value.trim());
+    } catch (NumberFormatException e) {
+      return fallback;
+    }
+    return Math.max(min, Math.min(max, number));
+  }
+
   /** The largest ignored edge of the braille keyboard, in millimeters. */
   public static final int IGNORED_EDGE_MAX_MM = 30;
 

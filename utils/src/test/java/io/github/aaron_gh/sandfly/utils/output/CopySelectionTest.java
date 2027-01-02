@@ -158,6 +158,30 @@ public class CopySelectionTest {
   }
 
   @Test
+  public void movingBackIntoAnItemWhereTheCursorLeftItDeselects() {
+    selection.move(row1, ROW1, 10, 15, true);
+    selection.moveInto(row2, ROW2, 0, 6, true);
+    assertEquals("world\nSecond", selection.selectedText().toString());
+    CopySelection.Change back = selection.move(row2, ROW2, 0, 6, false);
+    assertEquals("Second", back.deselected.toString());
+    // Back into the first row at the end of its range: the range shrinks.
+    CopySelection.Change into = selection.moveInto(row1, ROW1, 14, 15, false);
+    assertEquals("", into.selected.toString());
+    assertEquals("d", into.deselected.toString());
+    assertEquals("worl", selection.selectedText().toString());
+  }
+
+  @Test
+  public void movingIntoAnItemElsewhereIsARangeOfItsOwn() {
+    selection.move(row1, ROW1, 0, 5, true);
+    selection.moveInto(row2, ROW2, 0, 6, true);
+    // The first row's range ends at 5, not at the end of its text.
+    CopySelection.Change into = selection.moveInto(row1, ROW1, 14, 15, false);
+    assertEquals("d", into.selected.toString());
+    assertEquals("Hello\nd\nSecond", selection.selectedText().toString());
+  }
+
+  @Test
   public void rangesThatAreNotNextToEachOtherAreEachAPart() {
     selection.move(row1, ROW1, 6, 9, true);
     assertEquals("big", selection.end().toString());

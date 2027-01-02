@@ -1079,6 +1079,10 @@ object Commands {
           R.string.shortcut_translate_text_field,
         )
         gesture(
+          R.string.shortcut_value_correct_text_field,
+          R.string.shortcut_correct_text_field,
+        )
+        gesture(
           R.string.shortcut_value_copy_last_spoken_phrase,
           R.string.title_copy_last_spoken_phrase,
           Key.COPY_LAST_SPOKEN_PHRASE,

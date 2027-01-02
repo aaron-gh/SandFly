@@ -166,7 +166,7 @@ The permissions are:
 - **Read the screen**
 - **Click, scroll, type and move focus**
 - **Hear and change SandFly's speech**
-- **Read password fields**: this also covers copied passwords that an app marks as sensitive. Without it, the macros of a script stop at a step that uses `{clipboard}` or tests the clipboard when SandFly finds such a password there. For a script made in the script builder, add the permission under **Code** > **Extra permissions**.
+- **Read password fields**: this also covers copied passwords that an app marks as sensitive. Without it, the macros of a script, and your macros that a script runs, stop at a step that uses `{clipboard}` or tests the clipboard when SandFly finds such a password there. For a script made in the script builder, add the permission under **Code** > **Extra permissions**.
 - **Add gestures, keys, menu items and reading controls, and run SandFly's commands**
 - **Use the internet**
 - **Read and change the clipboard**

@@ -432,6 +432,7 @@ object ProblemReportSender {
     val sendButton = ReportNotes.sendButton.read()
     val scrolls = ReportNotes.scrolls.read()
     val screenOff = ReportNotes.screenOff.read()
+    val clockAlarms = ReportNotes.clockAlarms.read()
     val shortcutDialog = ReportNotes.shortcutDialog.read()
     val gestureTrainer = ReportNotes.gestureTrainer.read()
     val textMoves = ReportNotes.textMoves.read()
@@ -472,6 +473,7 @@ object ProblemReportSender {
         "Send button log" to sendButton,
         "Scroll log" to scrolls,
         "Screen off log" to screenOff,
+        "Time announcement log" to clockAlarms,
         "Keyboard shortcut dialog log" to shortcutDialog,
         "Gesture trainer log" to gestureTrainer,
         "Text navigation log" to textMoves,

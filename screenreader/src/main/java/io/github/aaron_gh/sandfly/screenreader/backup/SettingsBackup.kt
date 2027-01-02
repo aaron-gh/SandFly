@@ -46,6 +46,8 @@ import io.github.aaron_gh.sandfly.screenreader.nvdaremote.NvdaRemotePrefs
 import io.github.aaron_gh.sandfly.screenreader.placemarkers.PlaceMarkerStore
 import io.github.aaron_gh.sandfly.screenreader.quicksettings.SystemTiles
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi
+import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryInbox
+import io.github.aaron_gh.sandfly.screenreader.scripting.ItemInspector
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptHostFactory
 import io.github.aaron_gh.sandfly.screenreader.account.SandflyAccount
 import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemeOrigins
@@ -53,6 +55,7 @@ import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemes
 import io.github.aaron_gh.sandfly.screenreader.soundthemes.StagedTheme
 import io.github.aaron_gh.sandfly.screenreader.utils.FileReplace
 import io.github.aaron_gh.sandfly.screenreader.wallpaper.SandFlyWallpaperService
+import io.github.aaron_gh.sandfly.utils.ClipboardHistory
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.io.BufferedInputStream
@@ -121,6 +124,10 @@ object SettingsBackup {
       SandflyAccount.PREFS,
       SoundThemeOrigins.PREFS,
       PlaceMarkerStore.FILE,
+      // The texts copied on this phone.
+      ClipboardHistory.FILE,
+      // The account signed in, and what this phone has notified for it.
+      DirectoryInbox.PREFS,
       // Widget ids, which belong to this phone's widget host.
       AppWidgetStore.FILE,
       // The NVDA Remote channel key and the certificates trusted on this phone.
@@ -171,12 +178,13 @@ object SettingsBackup {
 
   /**
    * Keys of the default file that are left out of the file and kept when one is imported: the
-   * apps that used the speech service on this phone without an answer, and the quick settings
-   * tiles found on this phone.
+   * apps that used the speech service on this phone without an answer, the quick settings tiles
+   * found on this phone, and the item inspected last, with its text.
    */
   private const val BACKUP_STATE_KEY_CONNECTED_APPS = "pref_speech_control_connected_apps"
 
-  private val BACKUP_STATE_KEYS = setOf(BACKUP_STATE_KEY_CONNECTED_APPS, SystemTiles.PREF_FOUND)
+  private val BACKUP_STATE_KEYS =
+    setOf(BACKUP_STATE_KEY_CONNECTED_APPS, SystemTiles.PREF_FOUND) + ItemInspector.LAST_ITEM_KEYS
 
   /** Parts of the keys of [PROFILE_STATE_KEYS]-like state. */
   private val PROFILE_STATE_FRAGMENTS =

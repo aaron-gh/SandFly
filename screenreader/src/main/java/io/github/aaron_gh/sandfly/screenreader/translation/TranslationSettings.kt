@@ -49,11 +49,12 @@ enum class TranslationService(
     R.string.translation_service_microsoft,
     "https://portal.azure.com/#create/Microsoft.CognitiveServicesTextTranslation",
   ),
+  YANDEX("yandex", R.string.translation_service_yandex, "https://aistudio.yandex.cloud/platform/"),
   LIBRETRANSLATE("libretranslate", R.string.translation_service_libretranslate, "https://portal.libretranslate.com"),
   ;
 
   val needsKey: Boolean
-    get() = this == GOOGLE_CLOUD || this == DEEPL || this == MICROSOFT
+    get() = this == GOOGLE_CLOUD || this == DEEPL || this == MICROSOFT || this == YANDEX
 
   // "api_key" in the name keeps it out of settings backups, as the AI services' keys are.
   val keyPref: String
@@ -76,6 +77,7 @@ object TranslationSettings {
   const val PREF_COPY = "pref_translation_copy"
   const val PREF_WIFI_ONLY = "pref_translation_wifi_only"
   const val PREF_MICROSOFT_REGION = "pref_translation_microsoft_region"
+  const val PREF_YANDEX_FOLDER = "pref_translation_yandex_folder"
   const val PREF_LIBRETRANSLATE_ADDRESS = "pref_translation_libretranslate_address"
   const val PREF_AUTO = "pref_translation_auto"
   const val PREF_NOTIFICATIONS = "pref_translation_notifications"
@@ -88,6 +90,7 @@ object TranslationSettings {
       TranslationService.GOOGLE_CLOUD,
       TranslationService.DEEPL,
       TranslationService.MICROSOFT,
+      TranslationService.YANDEX,
       TranslationService.LIBRETRANSLATE,
     )
 
@@ -216,6 +219,13 @@ object TranslationSettings {
 
   fun setMicrosoftRegion(prefs: SharedPreferences, region: String) =
     prefs.putOrRemove(PREF_MICROSOFT_REGION, region)
+
+  /** The ID of the Yandex Cloud folder, sent with each request, or empty to send none. */
+  fun yandexFolder(prefs: SharedPreferences): String =
+    prefs.getString(PREF_YANDEX_FOLDER, null)?.trim().orEmpty()
+
+  fun setYandexFolder(prefs: SharedPreferences, folder: String) =
+    prefs.putOrRemove(PREF_YANDEX_FOLDER, folder)
 
   fun libreTranslateAddress(prefs: SharedPreferences): String =
     prefs.getString(PREF_LIBRETRANSLATE_ADDRESS, null)?.trim().orEmpty().ifEmpty { LIBRETRANSLATE_DEFAULT_ADDRESS }

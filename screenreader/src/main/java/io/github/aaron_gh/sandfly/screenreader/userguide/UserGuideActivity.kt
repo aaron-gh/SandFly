@@ -29,6 +29,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
+import io.github.aaron_gh.sandfly.screenreader.backup.SettingsProfiles
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
@@ -133,6 +134,16 @@ class UserGuideActivity : AppCompatActivity() {
       }
     }
       .start()
+  }
+
+  override fun onResume() {
+    super.onResume()
+    SettingsProfiles.onUserGuideShown(true)
+  }
+
+  override fun onPause() {
+    SettingsProfiles.onUserGuideShown(false)
+    super.onPause()
   }
 
   override fun onOptionsItemSelected(item: MenuItem): Boolean {
