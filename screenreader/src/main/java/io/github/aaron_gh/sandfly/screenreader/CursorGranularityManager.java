@@ -332,6 +332,37 @@ public class CursorGranularityManager {
     return copySelection;
   }
 
+  /**
+   * Selects what a move of a text cursor that SandFly keeps outside the locked node, such as the
+   * text cursor of a web page's browse buffer, moved over: {@code start} to {@code end} of {@code
+   * text} of {@code node}. {@code enteredItem} says the move went into {@code node} from another
+   * item, where it carries on from a range left at that edge.
+   *
+   * @return what to say for the change, or null if selection mode does not select here, as when it
+   *     is off, or the move changed nothing.
+   */
+  public @Nullable CharSequence selectMovedOver(
+      @Nullable AccessibilityNodeInfoCompat node,
+      @Nullable CharSequence text,
+      int start,
+      int end,
+      boolean forward,
+      boolean enteredItem,
+      boolean byCharacter) {
+    if (!isSelectionModeActive() || !copySelection.isActive() || start >= end) {
+      return null;
+    }
+    CopySelection.@Nullable Change change =
+        enteredItem
+            ? copySelection.moveInto(node, text, start, end, forward)
+            : copySelection.move(node, text, start, end, forward);
+    if (change == null
+        || (TextUtils.isEmpty(change.selected) && TextUtils.isEmpty(change.deselected))) {
+      return null;
+    }
+    return granularityTraversal.describeCopyChange(change, byCharacter);
+  }
+
   private List<CharSequence> navigableTexts() {
     List<CharSequence> texts = new ArrayList<>();
     for (AccessibilityNodeInfoCompat navigable : navigableNodes) {

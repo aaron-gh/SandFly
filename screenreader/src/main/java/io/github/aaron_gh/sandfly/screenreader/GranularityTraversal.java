@@ -577,6 +577,16 @@ public final class GranularityTraversal {
     return CompositorUtils.joinCharSequences(deselected, selected);
   }
 
+  /**
+   * What to say for a change of the text selected in copying mode, as for a move through text:
+   * "selected" after the text selected, and "unselected" after the text no longer selected, a
+   * character read as set for characters when {@code byCharacter}.
+   */
+  CharSequence describeCopyChange(CopySelection.Change change, boolean byCharacter) {
+    return describeChange(
+        change.selected, change.deselected, /* isSandFlyPackage= */ false, byCharacter);
+  }
+
   /** Says what copying mode selected and deselected, for a change not made by moving a cursor. */
   void announceCopyChange(CharSequence selected, CharSequence deselected) {
     if (pipelineReceiver.isPresent()) {

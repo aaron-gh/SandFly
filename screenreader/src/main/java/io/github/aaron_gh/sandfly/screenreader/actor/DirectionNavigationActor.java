@@ -539,6 +539,17 @@ public class DirectionNavigationActor implements UserInputEventListener {
               .setForceRefocus(true));
     }
     boolean character = granularity == CursorGranularity.CHARACTER;
+    // In selection mode, SandFly keeps the selection of the page's text, as in other text that
+    // the app keeps no selection in, and says what the move selected or unselected.
+    @Nullable CharSequence selection =
+        cursorGranularityManager.selectMovedOver(
+            move.getNode(),
+            move.getItemText(),
+            move.getStart(),
+            move.getEnd(),
+            forward,
+            /* enteredItem= */ move.getItem() != null,
+            character);
     // The user can choose to hear the phonetic word with or in place of the letter, as when moving
     // by character in a text field.
     CharSequence spoken =
@@ -548,7 +559,8 @@ public class DirectionNavigationActor implements UserInputEventListener {
                     /* isSandFlyPackage= */ false, move.getText(), /* typing= */ false)
                 .orElse(move.getText())
             : move.getText();
-    CharSequence text = SpeechCleanupUtils.cleanUp(service, spoken);
+    CharSequence text =
+        selection != null ? selection : SpeechCleanupUtils.cleanUp(service, spoken);
     if (!TextUtils.isEmpty(text)) {
       pipeline.returnFeedback(
           eventId,
