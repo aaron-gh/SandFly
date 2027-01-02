@@ -16,6 +16,7 @@
 
 package io.github.aaron_gh.sandfly.screenreader.web
 
+import android.icu.text.BreakIterator as CharacterBreaks
 import androidx.annotation.MainThread
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
@@ -83,13 +84,40 @@ object BrowseTextCursor {
   private class Place(val item: Int, val start: Int, val end: Int)
 
   private fun nextCharacter(buffer: BrowseBuffer, item: Int, offset: Int, forward: Boolean): Place? {
-    val text = textOf(buffer, item)
-    if (forward && offset < text.length) return Place(item, offset, offset + 1)
-    if (!forward && offset in 1..text.length) return Place(item, offset - 1, offset)
+    character(textOf(buffer, item), offset, forward)?.let {
+      return Place(item, it.first, it.last + 1)
+    }
     val next = nextItem(buffer, item, forward) { it.isNotBlank() } ?: return null
     val nextText = textOf(buffer, next)
-    val first = if (forward) 0 else nextText.length - 1
-    return Place(next, first, first + 1)
+    val first = character(nextText, if (forward) 0 else nextText.length, forward) ?: return null
+    return Place(next, first.first, first.last + 1)
+  }
+
+  /**
+   * The character after [offset] in [text], or before it if not [forward], as the range of its
+   * UTF-16 units: a whole grapheme cluster, such as an emoji of two surrogates or of several
+   * joined by zero-width joiners, a flag, a letter with combining marks, or an Indic consonant
+   * with its vowel sign, as text fields move by character. An offset inside a cluster, as after
+   * the text changed, gives the cluster it is in. Null at the end of the text, or at its start
+   * if not [forward].
+   */
+  @VisibleForTesting
+  @JvmStatic
+  fun character(text: String, offset: Int, forward: Boolean): IntRange? {
+    if (if (forward) offset !in text.indices else offset !in 1..text.length) return null
+    val characters = CharacterBreaks.getCharacterInstance()
+    characters.setText(text)
+    val start: Int
+    val end: Int
+    if (forward) {
+      start = if (characters.isBoundary(offset)) offset else characters.preceding(offset)
+      end = if (start == CharacterBreaks.DONE) CharacterBreaks.DONE else characters.following(start)
+    } else {
+      end = if (characters.isBoundary(offset)) offset else characters.following(offset)
+      start = if (end == CharacterBreaks.DONE) CharacterBreaks.DONE else characters.preceding(end)
+    }
+    if (start == CharacterBreaks.DONE || end == CharacterBreaks.DONE || start >= end) return null
+    return start until end
   }
 
   private fun nextWord(buffer: BrowseBuffer, item: Int, offset: Int, forward: Boolean): Place? {
