@@ -5,9 +5,11 @@ import android.graphics.Rect
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import io.github.aaron_gh.sandfly.utils.input.IndicMarkStops
 import io.github.aaron_gh.sandfly.utils.output.CopySelection
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -172,5 +174,28 @@ class BrowseTextCursorTest {
     assertEquals("", back.selected.toString())
     assertEquals("Share", selection.selectedText().toString())
     assertEquals("Share", selection.end().toString())
+  }
+
+  @After
+  fun tearDown() {
+    IndicMarkStops.setOn(false)
+  }
+
+  @Test
+  fun characterStopsOnEachIndicMarkWhenTheSwitchIsOn() {
+    // Hindi "कि" (letter + vowel sign), Devanagari ka with nukta + virama.
+    val text = "\u0915\u093F \u0915\u093C\u094D"
+    assertEquals(0..1, BrowseTextCursor.character(text, 0, forward = true))
+    IndicMarkStops.setOn(true)
+    assertEquals(0..0, BrowseTextCursor.character(text, 0, forward = true))
+    assertEquals(1..1, BrowseTextCursor.character(text, 1, forward = true))
+    assertEquals(1..1, BrowseTextCursor.character(text, 2, forward = false))
+    assertEquals(0..0, BrowseTextCursor.character(text, 1, forward = false))
+    // The nukta stays with its letter.
+    assertEquals(3..4, BrowseTextCursor.character(text, 3, forward = true))
+    assertEquals(5..5, BrowseTextCursor.character(text, 5, forward = true))
+    assertEquals(3..4, BrowseTextCursor.character(text, 5, forward = false))
+    // Other scripts are unchanged.
+    assertEquals(0..1, BrowseTextCursor.character("e\u0301", 0, forward = true))
   }
 }

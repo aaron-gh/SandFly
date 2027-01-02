@@ -93,7 +93,7 @@ By default, the list has these navigation reading controls: **Characters**, **Wo
 
 These reading controls move through the text of the focused item, and then on to the next or previous item:
 
-- **Characters**: one character at a time. A letter and the marks after it, such as കി or कि, are one character. With **Navigation** > **Stop on each mark in Indic scripts** on, the letter and each mark after it, such as a vowel sign, virama, anusvara, visarga or candrabindu, are characters of their own in Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam and Sinhala. A nukta stays with its letter. This works in text fields, also in selection mode, and in the text of apps. Off by default.
+- **Characters**: one character at a time. A letter and the marks after it, such as കി or कि, are one character. With **Navigation** > **Stop on each mark in Indic scripts** on, the letter and each mark after it, such as a vowel sign, virama, anusvara, visarga or candrabindu, are characters of their own in Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam and Sinhala. A nukta stays with its letter. This works in text fields, also in selection mode, in the text of apps and on web pages. Off by default.
 - **Words**: one word at a time.
 - **Lines**: one line at a time.
 - **Sentences**: one sentence at a time. A sentence ends at sentence punctuation, including Chinese 。！？, and at the end of a line. On web pages, a sentence that continues into another item, such as a link inside it, is read in parts. Not in the list by default, and not available in selection mode. The commands **Next sentence** and **Previous sentence**, in the **Navigate by text** category, move by sentence without the reading control.

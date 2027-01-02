@@ -21,6 +21,7 @@ import android.os.SystemClock
 import androidx.annotation.MainThread
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import io.github.aaron_gh.sandfly.utils.input.IndicMarkStops
 import java.text.BreakIterator
 
 /**
@@ -231,7 +232,30 @@ object BrowseTextCursor {
       start = if (end == CharacterBreaks.DONE) CharacterBreaks.DONE else characters.preceding(end)
     }
     if (start == CharacterBreaks.DONE || end == CharacterBreaks.DONE || start >= end) return null
+    if (IndicMarkStops.isOn() && IndicMarkStops.splits(text, start, end)) {
+      return markStop(text, start, end, offset, forward)
+    }
     return start until end
+  }
+
+  /**
+   * The stop at [offset] in the character from [start] to [end], which Stop on each mark in Indic
+   * scripts splits: the letter or one mark, with a nukta or joiner after it.
+   */
+  private fun markStop(text: String, start: Int, end: Int, offset: Int, forward: Boolean): IntRange {
+    var stopStart: Int
+    var stopEnd: Int
+    if (forward) {
+      stopStart = offset.coerceIn(start, end - 1)
+      while (stopStart > start && IndicMarkStops.staysWithPrevious(text[stopStart])) stopStart--
+      stopEnd = stopStart + 1
+    } else {
+      stopEnd = offset.coerceIn(start + 1, end)
+      stopStart = stopEnd - 1
+      while (stopStart > start && IndicMarkStops.staysWithPrevious(text[stopStart])) stopStart--
+    }
+    while (stopEnd < end && IndicMarkStops.staysWithPrevious(text[stopEnd])) stopEnd++
+    return stopStart until stopEnd
   }
 
   private fun nextWord(buffer: BrowseBuffer, item: Int, offset: Int, forward: Boolean): Place? {
