@@ -409,6 +409,7 @@ import io.github.aaron_gh.sandfly.utils.ServiceStateListener;
 import io.github.aaron_gh.sandfly.utils.SettingsUtils;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.TelegramReplyQuote;
+import io.github.aaron_gh.sandfly.utils.input.IndicMarkStops;
 import io.github.aaron_gh.sandfly.utils.SpannableUtils;
 import io.github.aaron_gh.sandfly.utils.SpellChecker;
 import io.github.aaron_gh.sandfly.utils.Statistics;
@@ -6298,6 +6299,8 @@ public class SandFlyService extends AccessibilityServiceCompat
     TelegramReplyQuote.setReadWithMessage(
         getBooleanPref(
             R.string.pref_telegram_reply_quotes_key, R.bool.pref_telegram_reply_quotes_default));
+    IndicMarkStops.setOn(
+        getBooleanPref(R.string.pref_indic_mark_stops_key, R.bool.pref_indic_mark_stops_default));
     if (volumeKeyCommands != null) {
       volumeKeyCommands.setScreenOffAllowed(isServiceActive() && !PauseController.isPaused());
       volumeKeyCommands.reload(prefs);

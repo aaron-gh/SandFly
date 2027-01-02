@@ -219,6 +219,9 @@ public final class GranularityIterator {
     @Override
     @Nullable
     public int[] following(int offset) {
+      if (IndicMarkStops.isOn()) {
+        return IndicMarkStops.following(breakIterator, getIteratorText(), offset);
+      }
       final int textLegth = getIteratorText().length();
       if (textLegth <= 0) {
         return null;
@@ -246,6 +249,9 @@ public final class GranularityIterator {
     @Override
     @Nullable
     public int[] preceding(int offset) {
+      if (IndicMarkStops.isOn()) {
+        return IndicMarkStops.preceding(breakIterator, getIteratorText(), offset);
+      }
       final int textLegth = getIteratorText().length();
       if (textLegth <= 0) {
         return null;

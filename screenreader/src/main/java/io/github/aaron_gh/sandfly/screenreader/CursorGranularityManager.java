@@ -45,6 +45,7 @@ import io.github.aaron_gh.sandfly.utils.Role;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
 import io.github.aaron_gh.sandfly.utils.input.CursorGranularity;
+import io.github.aaron_gh.sandfly.utils.input.IndicMarkStops;
 import io.github.aaron_gh.sandfly.utils.output.CopySelection;
 import io.github.aaron_gh.sandfly.utils.traversal.ReorderedChildrenIterator;
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SearchDirection;
@@ -805,7 +806,8 @@ public class CursorGranularityManager {
 
   /**
    * Moves through {@code node}, text that the app moves through, where the app's move would go
-   * elsewhere than SandFly's, as over a word that ends in a vowel sign. See {@link
+   * elsewhere than SandFly's, as over a word that ends in a vowel sign, or over a letter and its
+   * marks with Stop on each mark in Indic scripts on. See {@link
    * GranularityTraversal#traverseWhereTheAppMovesElsewhere}.
    *
    * @return whether SandFly made the move
@@ -816,7 +818,8 @@ public class CursorGranularityManager {
       CursorGranularity granularity,
       boolean forward,
       EventId eventId) {
-    if (granularity != CursorGranularity.WORD) {
+    if (granularity != CursorGranularity.WORD
+        && !(granularity == CursorGranularity.CHARACTER && IndicMarkStops.isOn())) {
       return false;
     }
     GranularityTraversal.@Nullable OwnMove move =

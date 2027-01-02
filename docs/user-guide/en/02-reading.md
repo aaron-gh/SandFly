@@ -93,7 +93,7 @@ By default, the list has these navigation reading controls: **Characters**, **Wo
 
 These reading controls move through the text of the focused item, and then on to the next or previous item:
 
-- **Characters**: one character at a time.
+- **Characters**: one character at a time. A letter and the marks after it, such as കി or कि, are one character. With **Navigation** > **Stop on each mark in Indic scripts** on, the letter and each mark after it, such as a vowel sign, virama, anusvara, visarga or candrabindu, are characters of their own in Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam and Sinhala. A nukta stays with its letter. This works in text fields, also in selection mode, and in the text of apps. Off by default.
 - **Words**: one word at a time.
 - **Lines**: one line at a time.
 - **Sentences**: one sentence at a time. A sentence ends at sentence punctuation, including Chinese 。！？, and at the end of a line. On web pages, a sentence that continues into another item, such as a link inside it, is read in parts. Not in the list by default, and not available in selection mode. The commands **Next sentence** and **Previous sentence**, in the **Navigate by text** category, move by sentence without the reading control.
@@ -457,6 +457,7 @@ The **Navigation** screen in SandFly settings has these settings:
 - **Focus unlabeled buttons inside items**: a button without a label inside another item, such as an unlabeled image that an app made clickable inside a clickable row, gets focus of its own, so that you can reach it by swiping and by touch. It is read like other unlabeled buttons, and can be given a custom label; see [](#scripts-labels). Off by default. Buttons with a label inside items always get focus of their own.
 - **Switch to table navigation in tables**: **Rows and columns** is selected when focus enters a table. Off by default. See [](#reading-tables).
 - **Smart browse mode** and **Remember browse mode in each app**: See [](#web).
+- **Stop on each mark in Indic scripts**: Moving by character stops on a letter and on each vowel sign, virama or other mark after it. Off by default. See [](#reading-text).
 - **Slider step** and **Skip steps that don't change the value**, under **Sliders**: See [](#reading-sliders).
 - **Read Telegram reply quotes with the message**, under **Apps**: See [](#reading-telegram).
 
