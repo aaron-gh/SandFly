@@ -87,6 +87,68 @@ class VoiceGrammarTest {
   }
 
   @Test
+  fun waitReadsNumbersInDigitsAndWords() {
+    assertEquals(listOf(VoiceStep.Wait(1000)), steps("wait"))
+    assertEquals(listOf(VoiceStep.Wait(1000)), steps("Wait a second."))
+    assertEquals(listOf(VoiceStep.Wait(1000)), steps("wait one second"))
+    assertEquals(listOf(VoiceStep.Wait(2000)), steps("wait 2 seconds"))
+    assertEquals(listOf(VoiceStep.Wait(5000)), steps("wait five seconds"))
+    assertEquals(listOf(VoiceStep.Wait(20_000)), steps("wait twenty seconds"))
+    assertEquals(listOf(VoiceStep.Wait(60_000)), steps("wait 90 seconds"))
+    assertEquals(
+      listOf(VoiceStep.Tap("Settings"), VoiceStep.Wait(3000), VoiceStep.Tap("Display")),
+      steps("Tap Settings, wait three seconds, then tap Display."),
+    )
+    assertFalse(grammar.parse("wait many seconds").complete)
+  }
+
+  @Test
+  fun waitWithoutNumberWordsLeavesTheWordToTheNextPattern() {
+    val phrases = englishPhrases()
+    val withoutNumbers =
+      VoiceGrammar.Phrases(
+        chain = phrases.chain,
+        and = phrases.and,
+        fillersStart = phrases.fillersStart,
+        fillersEnd = phrases.fillersEnd,
+        cancel = phrases.cancel,
+        sendImageDescription = phrases.sendImageDescription,
+        sendScreenDescription = phrases.sendScreenDescription,
+        sendPrevious = phrases.sendPrevious,
+        message = phrases.message,
+        call = phrases.call,
+        describeScreen = phrases.describeScreen,
+        describeImage = phrases.describeImage,
+        copy = phrases.copy,
+        wait = phrases.wait,
+        type = phrases.type,
+        run = phrases.run,
+        open = phrases.open,
+        tap = phrases.tap,
+      )
+    val result = VoiceGrammar(withoutNumbers, resolver, Locale.ENGLISH).parse("wait a second")
+    assertTrue(result.unparsed.toString(), result.complete)
+    assertEquals(listOf(VoiceStep.Wait(1000)), result.steps)
+  }
+
+  @Test
+  fun italianWaitReadsNumberWords() {
+    val italian = VoiceGrammar(italianPhrases(), resolver, Locale.ITALIAN)
+    for ((said, ms) in
+      listOf(
+        "aspetta un secondo" to 1000L,
+        "attendi tre secondi" to 3000L,
+        "aspetta 2 secondi" to 2000L,
+        "attendi cinque secondi" to 5000L,
+        "aspetta" to 1000L,
+      )) {
+      val result = italian.parse(said)
+      assertTrue("$said: ${result.unparsed}", result.complete)
+      assertEquals(said, listOf(VoiceStep.Wait(ms)), result.steps)
+    }
+  }
+
+  @Test
   fun andJoinsAsManyCommandsAsUnderstood() {
     assertEquals(
       listOf(
@@ -409,6 +471,10 @@ class VoiceGrammarTest {
 
     private fun indonesianArray(name: String): List<String> = indonesianArrays.getValue("voice_commands_$name")
 
+    private val italianArrays: Map<String, List<String>> by lazy { arrays("values-it") }
+
+    private fun italianArray(name: String): List<String> = italianArrays.getValue("voice_commands_$name")
+
     private fun arrays(folder: String): Map<String, List<String>> {
       val file =
         listOf("src/main/res/$folder/strings_voice_commands_sandfly.xml", "screenreader/src/main/res/$folder/strings_voice_commands_sandfly.xml")
@@ -429,6 +495,8 @@ class VoiceGrammarTest {
     private fun englishPhrases(): VoiceGrammar.Phrases = phrases(::englishArray)
 
     private fun indonesianPhrases(): VoiceGrammar.Phrases = phrases(::indonesianArray)
+
+    private fun italianPhrases(): VoiceGrammar.Phrases = phrases(::italianArray)
 
     private fun phrases(array: (String) -> List<String>): VoiceGrammar.Phrases {
       return VoiceGrammar.Phrases(
