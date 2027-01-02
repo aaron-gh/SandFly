@@ -211,6 +211,13 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
     @JvmField val screenOff = ReportNotes(MAX_ENTRIES)
 
     /**
+     * Each time the alarm of the time announcements is set and goes off: the time it is set for,
+     * whether it is exact, how late it went off and the screen, Doze, Battery Saver and standby
+     * state then, as logcat doesn't keep the lines until the report on some phones.
+     */
+    @JvmField val clockAlarms = ReportNotes(MAX_ENTRIES)
+
+    /**
      * A [screenOff] note. [source] is what caused the speech, as [speechSource] names it, or null
      * when nothing was spoken; [flags] are its feedback flags, [textLength] the length of its text
      * and [queuedMs] how long ago it was queued. [screenKeptOn] is from KeepScreenOn.describe.
