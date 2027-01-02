@@ -53,18 +53,17 @@ class TranslateCommand(private val service: SandFlyService) {
   /** The last translation, and the settings and text it was made with. */
   private var cached: Translation? = null
   private var cachedFor: String? = null
+  /**
+   * The last message about translating, and the last spoken phrase before it, which is translated
+   * in its place.
+   */
+  private var statusSpoken: String? = null
+  private var statusSource = ""
 
   /** Translates the text of the text field [focus], or the last spoken phrase if there is none. */
   fun translateLast(focus: AccessibilityNodeInfoCompat?) {
     val field = fieldTextToTranslate(focus)
-    val last = service.speechController.lastUtterance
-    // What was on screen, such as emoji, not the words speech used for it, as Copy does.
-    val text =
-      field
-        ?: last?.let { EmojiSpeech.restoreOriginalText(SpannableUtils.getCopyableText(it.aggregateText)) }
-          ?.toString()
-          ?.trim()
-          .orEmpty()
+    val text = field ?: lastSpokenText()
     val again = field == null && text.isNotEmpty() && (text == spoken || text == cached?.text)
     val source = if (again) original ?: text else text
     if (source.isEmpty()) return status(service.getString(R.string.translation_nothing))
@@ -134,13 +133,30 @@ class TranslateCommand(private val service: SandFlyService) {
     service.speechController.speak(text, EVENT_ID_UNTRACKED, options(FeedbackItem.FLAG_FORCE_FEEDBACK_ALL))
   }
 
-  /** Speaks a message about translating, which stays out of the history so it isn't translated next. */
+  /**
+   * Speaks a message about translating, such as why a translation failed. It is kept in the speech
+   * history, so that Repeat, Spell and Copy last spoken phrase have it; translating right after it
+   * translates the last spoken phrase before it instead.
+   */
   internal fun status(text: String) {
-    service.speechController.speak(
-      text,
-      EVENT_ID_UNTRACKED,
-      options(FeedbackItem.FLAG_FORCE_FEEDBACK_ALL or FeedbackItem.FLAG_NO_HISTORY),
-    )
+    statusSource = lastSpokenText()
+    statusSpoken = text.trim()
+    service.speechController.speak(text, EVENT_ID_UNTRACKED, options(FeedbackItem.FLAG_FORCE_FEEDBACK_ALL))
+  }
+
+  /**
+   * The last spoken phrase as it was on screen, such as emoji, not the words speech used for it, as
+   * Copy does; for the last message about translating, the last spoken phrase before it.
+   */
+  private fun lastSpokenText(): String {
+    val last = service.speechController.lastUtterance
+    val text =
+      last
+        ?.let { EmojiSpeech.restoreOriginalText(SpannableUtils.getCopyableText(it.aggregateText)) }
+        ?.toString()
+        ?.trim()
+        .orEmpty()
+    return textInPlaceOfStatus(text, statusSpoken, statusSource)
   }
 
   private fun options(flags: Int): SpeechController.SpeakOptions =
@@ -191,6 +207,13 @@ class TranslateCommand(private val service: SandFlyService) {
   }
 
   internal companion object {
+    /**
+     * [last], the last spoken phrase, or [statusSource] when [last] is the message about
+     * translating [statusSpoken].
+     */
+    fun textInPlaceOfStatus(last: String, statusSpoken: String?, statusSource: String): String =
+      if (last.isNotEmpty() && last == statusSpoken) statusSource else last
+
     /**
      * The text typed in [node], or null when [node] isn't a text field, is a password field, shows
      * only its hint or nothing, or may include its label. Telling text from a label takes moving
