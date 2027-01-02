@@ -235,6 +235,16 @@
   <string name="value_dot_hold_delay_system">System default (<xliff:g id="milliseconds" example="400">%1$s</xliff:g> ms)</string>
   <!-- Value of the Dot hold delay setting of the braille keyboard, in milliseconds, such as "300 ms". %1$s is the number. [CHAR_LIMIT=40] -->
   <string name="value_dot_hold_delay_ms"><xliff:g id="milliseconds" example="300">%1$s</xliff:g> ms</string>
+  <!-- Braille keyboard setting: how far, in millimeters, a finger must move for a swipe instead of a dot. [CHAR_LIMIT=60] -->
+  <string name="title_pref_swipe_min_distance" tools:ignore="MissingTranslation">Minimum swipe distance</string>
+  <!-- Value of the Minimum swipe distance setting of the braille keyboard, in millimeters, such as "7 mm". %1$s is the number. [CHAR_LIMIT=40] -->
+  <string name="value_swipe_min_distance_mm" tools:ignore="MissingTranslation"><xliff:g id="millimeters" example="7">%1$s</xliff:g> mm</string>
+  <!-- Value of the Minimum swipe distance setting of the braille keyboard that it has by default, such as "5 mm (default)". %1$s is the number. [CHAR_LIMIT=40] -->
+  <string name="value_swipe_min_distance_mm_default" tools:ignore="MissingTranslation"><xliff:g id="millimeters" example="5">%1$s</xliff:g> mm (default)</string>
+  <!-- Braille keyboard setting, from 1 to 9: the higher, the slower and the less straight a movement can be and still be a swipe. [CHAR_LIMIT=60] -->
+  <string name="title_pref_swipe_sensitivity" tools:ignore="MissingTranslation">Swipe sensitivity</string>
+  <!-- Value of the Swipe sensitivity setting of the braille keyboard that it has by default, such as "5 (default)". %1$s is the number. [CHAR_LIMIT=40] -->
+  <string name="value_swipe_sensitivity_default" tools:ignore="MissingTranslation"><xliff:g id="level" example="5">%1$s</xliff:g> (default)</string>
   <!-- Braille keyboard setting: each tap adds its dots to a cell, a second tap of a dot takes it away, and the space gesture types the cell. -->
   <string name="title_pref_one_dot_at_a_time">Build cells one dot at a time</string>
   <!-- Braille keyboard setting: the gestures used with the slate and stylus layouts and with Build cells one dot at a time, where one hand is on the screen; also the title of their screen. -->

@@ -85,6 +85,10 @@ Each gesture with held dots also works with the matching dots of the other hand,
 
 One to three dots count as held when they stay down, with no finger added or lifted, for the time set in **Braille** > **Braille keyboard** > **Dot hold delay**, from 250 ms to 1500 ms. Held dots vibrate and type nothing. With a shorter delay, gestures with held dots start sooner, but a dot that you press for longer than the delay is held instead of typed. The default, **System default**, is the **Touch & hold delay** of Android's accessibility settings.
 
+**Braille** > **Braille keyboard** > **Minimum swipe distance** sets how far a finger must move for a swipe, from 3 mm to 15 mm. The default is 5 mm. A finger that moves 5 mm or less, and isn't a swipe, types its dot. With a shorter distance, short quick movements are swipes instead of dots. With a longer distance, a finger that moves more than 5 mm but less than the distance types nothing.
+
+**Braille** > **Braille keyboard** > **Swipe sensitivity**, from 1 to 9, sets how slow and how far off straight a swipe can be. At the default, 5, a swipe is faster than 45 mm per second and goes up to about 35 degrees off the horizontal or vertical. Higher values take slower and more diagonal movements as swipes; lower values need faster and straighter ones. Both settings also apply to braille commands.
+
 The three-finger swipe up opens **Braille keyboard options**: **Switch to next language**, **Switch to** contracted or uncontracted **braille**, **Update dot positions**, **Review gestures**, **Open tutorial** and **Settings**.
 
 In fields with no action of their own or a send action, such as the message fields of Telegram, WhatsApp and Messages, Submit text presses the send button next to the field, and, with **Keep the keyboard open after sending** on, the braille keyboard stays open for the next message. In other fields, or when there is no send button, Submit text carries out the action of the field, such as search or next, or presses Enter, and hides the braille keyboard, so that focus can move on.
