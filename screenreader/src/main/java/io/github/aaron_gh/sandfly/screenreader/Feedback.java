@@ -1554,6 +1554,7 @@ public abstract class Feedback {
       COPY_RANGE, // Requires range start and end.
       CUT_RANGE, // Requires range start and end.
       DELETE_RANGE, // Requires range start and end.
+      SET_SELECTION, // Requires range start, the anchor, and end, the cursor. Says nothing.
       SET_TEXT; // Requires text, the whole text of the field, and cursor index. Says nothing.
     }
 

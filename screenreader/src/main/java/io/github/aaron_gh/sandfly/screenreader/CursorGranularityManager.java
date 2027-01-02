@@ -783,6 +783,16 @@ public class CursorGranularityManager {
         frameworkTextMoves.onCursorSet(currentNode);
         noteMove(requestedGranularity, forward, currentNode, count, "SandFly over an emoji", true);
         return SUCCESS;
+      } else if (moveWhereTheAppMovesElsewhere(
+          currentNode, focus, requestedGranularity, forward, eventId)) {
+        noteMove(
+            requestedGranularity,
+            forward,
+            currentNode,
+            count,
+            "SandFly, where the app moves elsewhere",
+            true);
+        return SUCCESS;
       } else {
         showWebTextOnScreen(currentNode, eventId);
         FrameworkTextMoves.@Nullable Move spoken =
@@ -822,6 +832,38 @@ public class CursorGranularityManager {
     // Microgranularity traversal can't navigate out of a focused editable node. For non-editable
     // nodes, allow traversal out of the focused node.
     return isEditing ? HIT_EDGE : NOT_SUPPORTED;
+  }
+
+  /**
+   * Moves through {@code node}, text that the app moves through, where the app's move would go
+   * elsewhere than SandFly's, as over a word that ends in a vowel sign. See {@link
+   * GranularityTraversal#traverseWhereTheAppMovesElsewhere}.
+   *
+   * @return whether SandFly made the move
+   */
+  private boolean moveWhereTheAppMovesElsewhere(
+      AccessibilityNodeInfoCompat node,
+      @Nullable AccessibilityNodeInfoCompat focus,
+      CursorGranularity granularity,
+      boolean forward,
+      EventId eventId) {
+    if (granularity != CursorGranularity.WORD) {
+      return false;
+    }
+    GranularityTraversal.@Nullable OwnMove move =
+        granularityTraversal.traverseWhereTheAppMovesElsewhere(
+            node,
+            focus,
+            granularity.value,
+            forward,
+            isSelectionModeActive(),
+            frameworkTextMoves.recordedPosition(node),
+            eventId);
+    if (move == null) {
+      return false;
+    }
+    frameworkTextMoves.onMovedBySandFly(node, move.anchor, move.cursor);
+    return true;
   }
 
   /** Notes a move through {@code node}, the current navigable node, for problem reports. */
