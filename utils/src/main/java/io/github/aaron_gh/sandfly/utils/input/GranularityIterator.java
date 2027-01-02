@@ -24,6 +24,7 @@ import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
+import io.github.aaron_gh.sandfly.utils.output.InvisibleCharacters;
 import java.text.BreakIterator;
 import java.util.ArrayList;
 import java.util.List;
@@ -216,9 +217,37 @@ public final class GranularityIterator {
       breakIterator.setText(text);
     }
 
+    /**
+     * Returns the character after {@code offset}, passing over direction and line break marks,
+     * which show nothing and say nothing, such as those that apps put before a name.
+     */
     @Override
     @Nullable
     public int[] following(int offset) {
+      int[] range = characterFollowing(offset);
+      while (range != null && isMarks(range)) {
+        range = characterFollowing(range[1]);
+      }
+      return range;
+    }
+
+    /** Returns the character before {@code offset}, passing over marks as {@link #following}. */
+    @Override
+    @Nullable
+    public int[] preceding(int offset) {
+      int[] range = characterPreceding(offset);
+      while (range != null && isMarks(range)) {
+        range = characterPreceding(range[0]);
+      }
+      return range;
+    }
+
+    private boolean isMarks(int[] range) {
+      return InvisibleCharacters.hasOnlyDirectionOrBreakMarks(getIteratorText(), range[0], range[1]);
+    }
+
+    @Nullable
+    private int[] characterFollowing(int offset) {
       final int textLegth = getIteratorText().length();
       if (textLegth <= 0) {
         return null;
@@ -243,9 +272,8 @@ public final class GranularityIterator {
       return getRange(start, end);
     }
 
-    @Override
     @Nullable
-    public int[] preceding(int offset) {
+    private int[] characterPreceding(int offset) {
       final int textLegth = getIteratorText().length();
       if (textLegth <= 0) {
         return null;

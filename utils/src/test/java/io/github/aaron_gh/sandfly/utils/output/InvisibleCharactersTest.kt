@@ -20,6 +20,7 @@ import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.URLSpan
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -51,6 +52,21 @@ class InvisibleCharactersTest {
   @Test
   fun aSoftHyphenOnItsOwnKeepsItsName() {
     assertNull(InvisibleCharacters.strip("\u00AD"))
+  }
+
+  @Test
+  fun directionAndBreakMarksAreMarks() {
+    for (c in "\u200B\u200E\u200F\u061C\u202A\u202E\u2066\u2069\u2060\uFEFF") {
+      assertTrue(c.code.toString(16), InvisibleCharacters.isDirectionOrBreakMark(c))
+    }
+  }
+
+  @Test
+  fun charactersThatChangeTextAreNotMarks() {
+    // Soft hyphen, joiners, invisible math operators, object replacement, Arabic number sign.
+    for (c in "\u00AD\u200C\u200D\u2061\u2062\u2064\uFFFC\u0600a ") {
+      assertFalse(c.code.toString(16), InvisibleCharacters.isDirectionOrBreakMark(c))
+    }
   }
 
   @Test
