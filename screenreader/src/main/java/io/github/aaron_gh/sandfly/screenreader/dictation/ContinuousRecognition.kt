@@ -55,7 +55,7 @@ internal class ContinuousRecognition(
   private val filtersOwnSound: Boolean = false,
   /** Whether [service] adds punctuation and capital letters. */
   private val punctuation: Boolean = true,
-  /** Whether [service] masks offensive words. */
+  /** Whether [service], or the one chosen in Android's settings, masks offensive words. */
   private val blockOffensiveWords: Boolean = true,
   /**
    * The language to recognize instead of the phone's, such as the keyboard's, or null. Without it,
@@ -125,7 +125,6 @@ internal class ContinuousRecognition(
             RecognizerIntent.FORMATTING_OPTIMIZE_QUALITY,
           )
         }
-        intent.putExtra(RecognizerIntent.EXTRA_MASK_OFFENSIVE_WORDS, blockOffensiveWords)
       }
       if (switchesLanguages()) {
         // Google's recognizer switches only on the phone, with EXTRA_PREFER_OFFLINE.
@@ -141,6 +140,11 @@ internal class ContinuousRecognition(
       }
     } else if (language != null) {
       intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, language.toLanguageTag())
+    }
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+      // Also for the service chosen in Android's settings, which masks offensive words by default
+      // when it is Google's (R1281).
+      intent.putExtra(RecognizerIntent.EXTRA_MASK_OFFENSIVE_WORDS, blockOffensiveWords)
     }
     if (!once && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
       // One listening session with results for each part, so that a recognizer that supports it
