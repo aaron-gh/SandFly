@@ -60,7 +60,7 @@ public final class IndicMarkStops {
   }
 
   /** Whether {@code c} stays with what is before it: a nukta, or a joiner. */
-  static boolean staysWithPrevious(char c) {
+  public static boolean staysWithPrevious(char c) {
     switch (c) {
       case '\u093C': // Devanagari nukta
       case '\u09BC': // Bengali nukta
@@ -82,7 +82,7 @@ public final class IndicMarkStops {
    * Android's break rules find it, is split into stops: it starts in one of the scripts and has
    * nothing outside them but joiners.
    */
-  static boolean splits(CharSequence text, int start, int end) {
+  public static boolean splits(CharSequence text, int start, int end) {
     if (end - start < 2 || !inScripts(text.charAt(start))) {
       return false;
     }
