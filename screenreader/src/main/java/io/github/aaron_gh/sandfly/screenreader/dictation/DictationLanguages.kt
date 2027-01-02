@@ -46,8 +46,12 @@ object DictationLanguages {
         TranslationLanguages.CHINESE_SIMPLIFIED to listOf("cmn-Hans-CN"),
       )
 
-  /** The languages to choose from: those of translation, and Cantonese. */
-  private val ALL: List<String> = TranslationLanguages.ALL + "yue"
+  /**
+   * The languages to choose from: those of translation, without those only Yandex Translate
+   * translates, and Cantonese.
+   */
+  private val ALL: List<String> =
+    TranslationLanguages.ALL.filter { it !in TranslationLanguages.YANDEX_ONLY } + "yue"
 
   /** The languages to choose from, by name in the device's language. */
   fun sorted(languages: Collection<String> = ALL): List<String> {

@@ -198,6 +198,16 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
           }
         )
       }
+      if (service == TranslationService.YANDEX) {
+        category.addPreference(
+          row(
+            getString(R.string.title_pref_translation_folder),
+            TranslationSettings.yandexFolder(prefs).ifEmpty { getString(R.string.ai_provider_not_set) },
+          ) {
+            askFolder()
+          }
+        )
+      }
       if (service == TranslationService.ON_DEVICE) {
         val summary =
           if (downloaded.isEmpty()) null
@@ -654,6 +664,20 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
       .setView(padded(region))
       .setPositiveButton(R.string.gemini_api_key_save) { _, _ ->
         TranslationSettings.setMicrosoftRegion(prefs, region.text.toString())
+        refresh()
+      }
+      .setNegativeButton(android.R.string.cancel, null)
+      .show()
+  }
+
+  private fun askFolder() {
+    val folder = field(R.string.title_pref_translation_folder, TranslationSettings.yandexFolder(prefs), InputType.TYPE_CLASS_TEXT)
+    AlertDialog.Builder(requireContext())
+      .setTitle(R.string.title_pref_translation_folder)
+      .setMessage(R.string.translation_folder_message)
+      .setView(padded(folder))
+      .setPositiveButton(R.string.gemini_api_key_save) { _, _ ->
+        TranslationSettings.setYandexFolder(prefs, folder.text.toString())
         refresh()
       }
       .setNegativeButton(android.R.string.cancel, null)
