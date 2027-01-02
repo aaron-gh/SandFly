@@ -7,6 +7,8 @@
     <cache-path name="shared_scripts" path="shared_scripts/" />
     <!-- Log files for Share log in Help and feedback. -->
     <cache-path name="shared_logs" path="shared_logs/" />
+    <!-- Voice effects files for Share on the Voice effects screen. -->
+    <cache-path name="shared_voice_effects" path="shared_voice_effects/" />
     <!-- BRF files for Share as BRF on a braille note. -->
     <cache-path name="shared_notes" path="shared_notes/" />
     <!-- A downloaded update, for the system package installer when an install session fails. -->

@@ -439,6 +439,8 @@
     <string name="speech_equalizer_imported">Voice effects imported</string>
     <!-- Shown after Import from file on the Voice effects screen when the chosen file isn't a voice effects file exported by SandFly, is damaged, or can't be opened. [CHAR LIMIT=NONE] -->
     <string name="speech_equalizer_file_not_read">This file is not a SandFly voice effects file, or could not be read</string>
+    <!-- Name of SandFly in the list of apps that open or receive a file, and title of the dialog that asks for the name of a voice effects preset read from a file another app opened with SandFly or shared to it. [CHAR LIMIT=NONE] -->
+    <string name="voice_effects_preset_import">Import voice effects preset</string>
     <!-- Title for the button that adds a voice profile. [CHAR LIMIT=NONE] -->
     <string name="title_pref_add_voice_profile">Add voice profile</string>
     <!-- Name given to a new voice profile, with a number to tell it apart. [CHAR LIMIT=NONE] -->
