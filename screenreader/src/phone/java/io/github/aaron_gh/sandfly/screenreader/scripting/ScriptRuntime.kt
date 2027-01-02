@@ -1127,28 +1127,14 @@ class ScriptRuntime(
 
     /**
      * The permissions a script needs to run the command [value] with sf.commands.run: those of
-     * [commandPermissions], and clipboard for the command of the user's macro [macro] when it uses
-     * the clipboard, as the script can hear what the macro says. Its other steps need none: the
-     * user made them, and can choose the macro in a command setting of the script.
+     * [commandPermissions], and clipboard for the command of the user's macro [macro] when its steps
+     * need it, as the script can hear what the macro says. Its other steps need none: the user made
+     * them, and can choose the macro in a command setting of the script.
      */
     @VisibleForTesting
     fun runPermissions(value: String, macro: Macros.Macro?): Set<ScriptPermission> =
-      if (macro != null && usesClipboard(macro)) commandPermissions(value) + CLIPBOARD
-      else commandPermissions(value)
-
-    /**
-     * Whether [macro] puts {clipboard} in a text, has a condition that tests the clipboard, or runs
-     * a command that needs the clipboard permission, such as Clipboard history.
-     */
-    private fun usesClipboard(macro: Macros.Macro): Boolean {
-      val key = Macros.RunValue.CLIPBOARD.key
-      val conditions = macro.steps.mapNotNull(Macros::conditionOf) + macro.condition
-      return macro.steps.any {
-        "{$key}" in Macros.describeRaw(it) ||
-          (it is Macros.RunCommand && CLIPBOARD in commandPermissions(it.value))
-      } ||
-        conditions.flatMap { it.clauses }.any { (it.test as? Macros.ValueIs)?.name == key }
-    }
+      if (macro == null || CLIPBOARD !in macroPermissions(macro)) commandPermissions(value)
+      else commandPermissions(value) + CLIPBOARD
 
     /**
      * The commands that scripts may run, by category: not those of scripts, opening apps, app

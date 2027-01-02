@@ -361,6 +361,7 @@ class ScriptBuilderCommandsTest {
     assertEquals(clipboard, perms(always, Macros.If(tests), Macros.EndIf))
     assertEquals(clipboard, perms(tests, Macros.SpeakText("Copied")))
     assertEquals(clipboard, perms(always, Macros.RunCommand("CLIPBOARD_HISTORY")))
+    assertEquals(clipboard, perms(always, Macros.Do(Macros.DoKind.COPY_TEXT, "a text")))
     // Other steps of the user's macro need no permission of the script.
     assertEquals(input, perms(always, Macros.SpeakText("Hello"), Macros.OpenApp("OPEN_APP:a/.B")))
   }
