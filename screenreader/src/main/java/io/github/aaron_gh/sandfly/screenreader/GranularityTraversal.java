@@ -783,13 +783,20 @@ public final class GranularityTraversal {
         appText
             ? AccessibilityNodeInfoUtils.getText(node)
             : getIterableTextForAccessibility(node);
-    if (appText && !takesOverAppCharacterMove(node, selectionMode)) {
+    // Whether the text has a character the app cannot reach decides three things about this move,
+    // and the walk over its clusters is the costliest part of it, so it is worked out once.
+    boolean unreachable = !TextUtils.isEmpty(text) && hasCharacterTheAppCannotReach(text);
+    if (appText && !takesOverAppCharacterMove(node, unreachable, selectionMode)) {
       characterMoveDeclined = "the app's own text moves itself";
       return null;
     }
     if (!TextUtils.isEmpty(text)
         && !takesOverCharacterMove(
-            text, movingEnd(node, text, forward, selectionMode), forward, selectionMode)) {
+            text,
+            unreachable,
+            movingEnd(node, text, forward, selectionMode),
+            forward,
+            selectionMode)) {
       characterMoveDeclined = "the app's own character goes over the same text";
       return null;
     }
@@ -802,7 +809,7 @@ public final class GranularityTraversal {
       return null;
     }
     int[] range =
-        selectionMode || hasCharacterTheAppCannotReach(text)
+        selectionMode || unreachable
             ? sandFlyCharacter(text, current, forward)
             : characterInFrameworkText(text, current, forward);
     if (range == null) {
@@ -845,7 +852,7 @@ public final class GranularityTraversal {
    * its text is left to it, so the worst case is the move it made before.
    */
   private boolean takesOverAppCharacterMove(
-      AccessibilityNodeInfoCompat node, boolean selectionMode) {
+      AccessibilityNodeInfoCompat node, boolean unreachable, boolean selectionMode) {
     if (textsLeftToTheApp.contains(node)) {
       return false;
     }
@@ -874,8 +881,7 @@ public final class GranularityTraversal {
         return false;
       }
     }
-    CharSequence text = AccessibilityNodeInfoUtils.getText(node);
-    return !TextUtils.isEmpty(text) && hasCharacterTheAppCannotReach(text);
+    return unreachable;
   }
 
   /**
@@ -886,8 +892,8 @@ public final class GranularityTraversal {
    * goes over a different text, so that in copying mode the app's own selection stays the only one.
    */
   private boolean takesOverCharacterMove(
-      CharSequence text, int current, boolean forward, boolean selectionMode) {
-    if (hasCharacterTheAppCannotReach(text)) {
+      CharSequence text, boolean unreachable, int current, boolean forward, boolean selectionMode) {
+    if (unreachable) {
       // The app's own character need not be the framework's. A Compose field in BlindGram moved
       // over four characters at a time, at positions where the framework's rule agrees with
       // SandFly's and would leave the move to it. Where the text has a character the app cannot
@@ -905,12 +911,9 @@ public final class GranularityTraversal {
 
   /**
    * Whether {@code text} has a character the app's own character rule cannot reach: a letter of a
-   * Brahmic script and a mark after it, which the app moves over as one cluster. A text with no
-   * such character, such as English, has none of them.
-   */
-  /**
-   * Whether a text the app moves through itself, in a web page or a plain view, has a character the
-   * app cannot reach, which is the only reason to take its character moves over.
+   * Brahmic script and a mark after it, which the app moves over as one cluster, so the only reason
+   * to take the character moves of text the app moves through over. A text with no such character,
+   * such as English, has none of them.
    */
   static boolean hasCharacterTheAppCannotReach(CharSequence text) {
     String string = text.toString();
