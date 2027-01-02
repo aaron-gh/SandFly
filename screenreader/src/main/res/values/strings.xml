@@ -8925,6 +8925,20 @@
   <string name="translation_field_changed">Text changed. Not replaced.</string>
   <!-- Spoken when the text is too long for Translate text field. [CHAR LIMIT=NONE] -->
   <string name="translation_field_too_long">Text too long to translate. Select up to <xliff:g id="count" example="5,000">%1$s</xliff:g> characters.</string>
+  <!-- Command that sends the text of the focused text field, or the selected text in it, to the AI service for dictation and replaces it with the text with spelling and grammar corrected. [CHAR LIMIT=NONE] -->
+  <string name="shortcut_correct_text_field" tools:ignore="MissingTranslation">Correct text field with AI</string>
+  <!-- Spoken when Correct text field with AI replaced the text with the corrected text. [CHAR LIMIT=NONE] -->
+  <string name="correct_field_done" tools:ignore="MissingTranslation">Text corrected</string>
+  <!-- Spoken when the AI service found nothing to correct in the text for Correct text field with AI. [CHAR LIMIT=NONE] -->
+  <string name="correct_field_unchanged" tools:ignore="MissingTranslation">No corrections</string>
+  <!-- Spoken when Correct text field with AI, done again, puts back the text from before the correction. [CHAR LIMIT=NONE] -->
+  <string name="correct_field_undone" tools:ignore="MissingTranslation">Correction undone</string>
+  <!-- Spoken when the AI service gave no correction for Correct text field with AI, such as when it didn't respond; the text stays as it was. [CHAR LIMIT=NONE] -->
+  <string name="correct_field_failed" tools:ignore="MissingTranslation">Text not corrected</string>
+  <!-- Spoken when Correct text field with AI runs on a text field without text. [CHAR LIMIT=NONE] -->
+  <string name="correct_field_nothing" tools:ignore="MissingTranslation">Nothing to correct</string>
+  <!-- Spoken when the text is too long for Correct text field with AI. [CHAR LIMIT=NONE] -->
+  <string name="correct_field_too_long" tools:ignore="MissingTranslation">Text too long to correct. Select up to <xliff:g id="count" example="5,000">%1$s</xliff:g> characters.</string>
   <!-- Setting: the languages the user dictates in, sent to the AI services that transcribe and correct dictation. [CHAR LIMIT=NONE] -->
   <string name="title_pref_dictation_languages">Dictation languages</string>
   <!-- Spoken when the AI service didn't correct dictated text, which is typed as recognized. [CHAR_LIMIT=NONE] -->
@@ -9023,7 +9037,7 @@
   <string name="title_pref_whisper_models">Whisper models</string>
   <!-- Action on a downloaded Whisper model: dictation uses this model. [CHAR_LIMIT=30] -->
   <string name="dictation_whisper_use">Use</string>
-  <!-- Dictation setting: the AI service that corrects dictated text. [CHAR_LIMIT=NONE] -->
+  <!-- Dictation setting: the AI service that corrects dictated text, and the text of a text field for the Correct text field with AI command. [CHAR_LIMIT=NONE] -->
   <string name="title_pref_dictation_ai_service">AI service for dictation</string>
   <!-- AI service for dictation choice: the AI service chosen in the AI services settings. "AI services" is a setting name. [CHAR_LIMIT=NONE] -->
   <string name="dictation_ai_same">Same as AI services</string>

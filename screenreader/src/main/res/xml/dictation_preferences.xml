@@ -62,8 +62,8 @@
         android:defaultValue="@bool/pref_ai_dictation_default"
         android:key="@string/pref_ai_dictation_key"
         android:title="@string/title_pref_ai_dictation" />
+    <!-- Not dependent on Correct dictation with AI: Correct text field with AI uses it too. -->
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
-        android:dependency="@string/pref_ai_dictation_key"
         android:key="pref_dictation_ai_service_choice"
         android:persistent="false"
         android:title="@string/title_pref_dictation_ai_service" />

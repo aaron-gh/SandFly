@@ -91,6 +91,7 @@ class RemoteCommandPolicy(context: Context) {
         R.string.shortcut_value_control_telling_time,
         R.string.shortcut_value_translate_last_spoken_phrase,
         R.string.shortcut_value_translate_text_field,
+        R.string.shortcut_value_correct_text_field,
         R.string.shortcut_value_typing_method_menu,
         R.string.shortcut_value_dictate,
         R.string.shortcut_value_voice_editing,
