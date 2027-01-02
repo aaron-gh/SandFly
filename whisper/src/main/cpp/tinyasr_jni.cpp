@@ -161,7 +161,6 @@ JNIEXPORT jbyteArray JNICALL JNI_NAME(nativeTranscribe)(
   (void)handle;
   (void)samples;
   (void)lang;
-  (void)threads;
   return nullptr;
 #endif
 }
