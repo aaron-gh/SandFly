@@ -29,7 +29,7 @@ object TinyAsrSupport {
 
   /** Whether this device can run TinyASR. */
   fun isSupported(): Boolean =
-    supportedForTesting ?: (WhisperEngines.isAvailable() && Process.is64Bit())
+    supportedForTesting ?: (WhisperEngines.tinyAsrBuilt() && Process.is64Bit())
 
   /** Sets the result of [isSupported], or with null, checks the device again. */
   @VisibleForTesting

@@ -101,7 +101,31 @@ class TinyAsrDictationTest {
     assertEquals(nordicModel, DictationSettings.tinyAsrModel(context, Locale("nb")))
     assertEquals(nordicModel, DictationSettings.tinyAsrModel(context, Locale("nn")))
     assertEquals("no", DictationSettings.tinyAsrLanguage(Locale("nb")))
-    assertEquals("no", DictationSettings.tinyAsrLanguage(Locale("nn")))
+    assertEquals("no-Nynorsk", DictationSettings.tinyAsrLanguage(Locale("nn")))
+
+    val chineseModel = WhisperModels.Model.TINYASR_ZH
+    installFakeModel(chineseModel)
+    models.setActive(chineseModel)
+    assertEquals("zh", DictationSettings.tinyAsrLanguage(Locale.forLanguageTag("zh-CN")))
+    assertEquals("zh-Hant", DictationSettings.tinyAsrLanguage(Locale.forLanguageTag("zh-Hant")))
+    assertEquals("zh-Hant", DictationSettings.tinyAsrLanguage(Locale.forLanguageTag("zh-TW")))
+    assertEquals("zh-Hant", DictationSettings.tinyAsrLanguage(Locale.forLanguageTag("zh-HK")))
+    assertEquals("zh-Hant", DictationSettings.tinyAsrLanguage(Locale.forLanguageTag("zh-MO")))
+    assertEquals(chineseModel, DictationSettings.tinyAsrModel(context, Locale.forLanguageTag("zh-TW")))
+
+    val uzbekModel = WhisperModels.Model.TINYASR_UZ
+    installFakeModel(uzbekModel)
+    models.setActive(uzbekModel)
+    assertEquals("uz", DictationSettings.tinyAsrLanguage(Locale.forLanguageTag("uz-Latn")))
+    assertEquals("uz-Cyrl", DictationSettings.tinyAsrLanguage(Locale.forLanguageTag("uz-Cyrl")))
+    assertEquals(uzbekModel, DictationSettings.tinyAsrModel(context, Locale.forLanguageTag("uz-Cyrl")))
+
+    val kurdishModel = WhisperModels.Model.TINYASR_KU
+    installFakeModel(kurdishModel)
+    models.setActive(kurdishModel)
+    assertEquals("ku", DictationSettings.tinyAsrLanguage(Locale.forLanguageTag("ku")))
+    assertEquals("ku-Sorani", DictationSettings.tinyAsrLanguage(Locale.forLanguageTag("ckb")))
+    assertEquals(kurdishModel, DictationSettings.tinyAsrModel(context, Locale.forLanguageTag("ckb")))
   }
 
   @Test

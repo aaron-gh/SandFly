@@ -28,9 +28,7 @@ internal object TinyAsrNative {
     System.loadLibrary("sandfly_whisper")
   }
 
-  external fun nativeIsSupported(): Boolean
-
-  external fun nativeLoad(asrPath: String, vadPath: String): Long
+  external fun nativeLoad(asrPath: String, vadPath: String, threads: Int): Long
 
   external fun nativeFree(handle: Long)
 
@@ -42,7 +40,6 @@ internal object TinyAsrNative {
     handle: Long,
     samples: FloatArray,
     lang: String,
-    threads: Int,
   ): ByteArray?
 }
 
@@ -59,11 +56,11 @@ class TinyAsrModel private constructor(private var handle: Long) : Closeable {
    * The text spoken in [samples], 16 kHz mono audio from -1 to 1, in [language], using [threads]
    * threads, or null when transcription failed or was cancelled.
    */
-  fun transcribe(samples: FloatArray, language: String, threads: Int): String? =
+  fun transcribe(samples: FloatArray, language: String): String? =
     synchronized(transcribeLock) {
       val current = synchronized(handleLock) { check(handle != 0L) { "Closed" }; handle }
       TinyAsrNative.nativeResetCancel(current)
-      val bytes = TinyAsrNative.nativeTranscribe(current, samples, language, threads)
+      val bytes = TinyAsrNative.nativeTranscribe(current, samples, language)
         ?: return null
       val raw = String(bytes, Charsets.UTF_8).trim()
       if (raw.isEmpty()) return ""
@@ -90,20 +87,12 @@ class TinyAsrModel private constructor(private var handle: Long) : Closeable {
   }
 
   companion object {
-    /** Whether TinyASR native library is compiled for this device's ABI. */
-    fun isNativeSupported(): Boolean =
-      try {
-        TinyAsrNative.nativeIsSupported()
-      } catch (_: LinkageError) {
-        false
-      }
-
-    /** Loads the model from [asr] (.tzf) and [vad] (.onnx). */
+    /** Loads the model from [asr] (.tzf) and [vad] (.onnx) using [threads] worker threads. */
     @Throws(IOException::class)
-    fun load(asr: File, vad: File): TinyAsrModel {
+    fun load(asr: File, vad: File, threads: Int): TinyAsrModel {
       if (!asr.isFile) throw IOException("No ${asr.name}")
       if (!vad.isFile) throw IOException("No ${vad.name}")
-      val handle = TinyAsrNative.nativeLoad(asr.absolutePath, vad.absolutePath)
+      val handle = TinyAsrNative.nativeLoad(asr.absolutePath, vad.absolutePath, threads)
       if (handle == 0L) throw IOException("Could not load ${asr.name}")
       return TinyAsrModel(handle)
     }

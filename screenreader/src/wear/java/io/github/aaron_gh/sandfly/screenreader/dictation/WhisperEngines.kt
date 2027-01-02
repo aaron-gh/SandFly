@@ -23,7 +23,7 @@ import java.io.File
 object WhisperEngines {
   @JvmStatic fun isAvailable(): Boolean = false
 
-  @JvmStatic fun tinyAsrAvailable(): Boolean = false
+  @JvmStatic fun tinyAsrBuilt(): Boolean = false
 
   fun gpuAvailable(): Boolean = false
 

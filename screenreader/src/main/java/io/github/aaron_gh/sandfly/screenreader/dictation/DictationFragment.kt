@@ -111,7 +111,7 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
       tinyAsrModelsPref =
         AccessibilitySuitePreference(context).apply {
           key = "pref_dictation_tinyasr_models"
-          order = 3
+          order = 4
           isPersistent = false
           setTitle(R.string.title_pref_tinyasr_models)
           fragment = TinyAsrModelsFragment::class.java.name
@@ -336,7 +336,7 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
       when {
         state is State.Downloading && state.model.engine == WhisperModels.Engine.TINYASR ->
           getString(R.string.pref_on_device_ai_downloading, models.percent(state))
-        else -> models.activeTinyAsr()?.displayLabel() ?: getString(R.string.translation_untranslated_none)
+        else -> models.activeTinyAsr()?.displayLabel()
       }
     for ((engine, row) in customModelPrefs) {
       val name = models.customName(engine)

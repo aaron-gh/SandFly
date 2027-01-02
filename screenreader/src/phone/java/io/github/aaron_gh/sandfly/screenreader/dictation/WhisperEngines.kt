@@ -45,6 +45,9 @@ object WhisperEngines {
 
   @JvmStatic fun isAvailable(): Boolean = true
 
+  @JvmStatic
+  fun tinyAsrBuilt(): Boolean = io.github.aaron_gh.sandfly.whisper.BuildConfig.HAS_TINYASR
+
   /** Whether Whisper can run on this phone's GPU: an Adreno GPU with an OpenCL driver. */
   fun gpuAvailable(): Boolean = Accelerators.hasAdrenoOpenCl
 
@@ -313,7 +316,7 @@ object WhisperEngines {
         val loaded =
           try {
             LoadedModel.take<TinyAsrModel>(file, gpu = false)
-              ?: TinyAsrModel.load(files.asr, files.vad)
+              ?: TinyAsrModel.load(files.asr, files.vad, threads)
           } catch (e: IOException) {
             LogUtils.e(TAG, "Could not load %s: %s", file.name, e)
             return null
@@ -325,7 +328,7 @@ object WhisperEngines {
         try {
           if (cancelled) return null
           val transcribeStart = SystemClock.elapsedRealtime()
-          val text = loaded.transcribe(samples, language, threads)
+          val text = loaded.transcribe(samples, language)
           LogUtils.i(
             TAG,
             "%s (TinyASR): loaded in %d ms, %d ms of audio transcribed in %d ms",

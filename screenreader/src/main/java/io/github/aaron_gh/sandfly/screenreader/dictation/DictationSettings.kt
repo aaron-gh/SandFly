@@ -284,20 +284,28 @@ object DictationSettings {
     if (language.language in PARAKEET_LANGUAGES) WhisperModels.get(context).activeParakeet()
     else null
 
-  /** Maps Android's [Locale.language] codes (including legacy/variant codes) to TinyASR's codes. */
-  fun tinyAsrLanguage(language: Locale): String =
-    when (val code = language.language.lowercase(Locale.ROOT)) {
-      "iw" -> "he"
-      "in" -> "id"
-      "nb", "nn" -> "no"
+  /** Maps Android's [Locale] (including script/region variants) to TinyASR's language code. */
+  fun tinyAsrLanguage(language: Locale): String {
+    val code = language.language.lowercase(Locale.ROOT)
+    return when {
+      code == "zh" &&
+        (language.script.equals("Hant", ignoreCase = true) ||
+          language.country.uppercase(Locale.ROOT) in setOf("TW", "HK", "MO")) -> "zh-Hant"
+      code == "nn" -> "no-Nynorsk"
+      code == "nb" -> "no"
+      code == "uz" && language.script.equals("Cyrl", ignoreCase = true) -> "uz-Cyrl"
+      code == "ckb" -> "ku-Sorani"
+      code == "iw" -> "he"
+      code == "in" -> "id"
       else -> code
     }
+  }
 
   /** The TinyASR model that recognizes [language], when a compatible model is downloaded. */
   fun tinyAsrModel(context: Context, language: Locale): WhisperModels.Model? {
     val active = WhisperModels.get(context).activeTinyAsr() ?: return null
-    val code = tinyAsrLanguage(language)
-    return active.takeIf { code in it.languages }
+    val base = tinyAsrLanguage(language).substringBefore('-')
+    return active.takeIf { base in it.languages }
   }
 
   /** The languages of Parakeet TDT v3, by ISO 639 code. */

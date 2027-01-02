@@ -53,16 +53,8 @@ void DrainPieces(tinyasr_file* file, std::string& out, const std::atomic<bool>& 
 
 extern "C" {
 
-JNIEXPORT jboolean JNICALL JNI_NAME(nativeIsSupported)(JNIEnv*, jobject) {
-#ifdef HAVE_TINYASR
-  return JNI_TRUE;
-#else
-  return JNI_FALSE;
-#endif
-}
-
 JNIEXPORT jlong JNICALL JNI_NAME(nativeLoad)(
-    JNIEnv* env, jobject, jstring asr_path, jstring vad_path) {
+    JNIEnv* env, jobject, jstring asr_path, jstring vad_path, jint threads) {
 #ifdef HAVE_TINYASR
   const char* asr = env->GetStringUTFChars(asr_path, nullptr);
   const char* vad = env->GetStringUTFChars(vad_path, nullptr);
@@ -79,11 +71,13 @@ JNIEXPORT jlong JNICALL JNI_NAME(nativeLoad)(
     __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, "tinyasr_load_file failed: %s", err);
     return 0;
   }
+  tinyasr_set_threads(models, threads > 0 ? static_cast<uint32_t>(threads) : 1);
   return reinterpret_cast<jlong>(new Model{models});
 #else
   (void)env;
   (void)asr_path;
   (void)vad_path;
+  (void)threads;
   return 0;
 #endif
 }
@@ -118,14 +112,12 @@ JNIEXPORT void JNICALL JNI_NAME(nativeResetCancel)(JNIEnv*, jobject, jlong handl
 }
 
 JNIEXPORT jbyteArray JNICALL JNI_NAME(nativeTranscribe)(
-    JNIEnv* env, jobject, jlong handle, jfloatArray samples, jstring lang, jint threads) {
+    JNIEnv* env, jobject, jlong handle, jfloatArray samples, jstring lang) {
 #ifdef HAVE_TINYASR
   auto* model = reinterpret_cast<Model*>(handle);
   if (model == nullptr || model->cancelled.load()) return nullptr;
   const jsize total = env->GetArrayLength(samples);
   if (total <= 0) return nullptr;
-
-  tinyasr_set_threads(model->models, threads > 0 ? static_cast<uint32_t>(threads) : 1);
 
   const char* req_lang = lang != nullptr ? env->GetStringUTFChars(lang, nullptr) : nullptr;
   char err[512] = {};

@@ -4,11 +4,19 @@ plugins {
 
 apply from: "../shared.gradle"
 
+def tinyAsrDistDir = layout.buildDirectory.dir("tinyasr/dist").get().asFile
+def hasTinyAsr = new File(tinyAsrDistDir, "lib/arm64-v8a/libtinyasr.a").isFile() &&
+        new File(tinyAsrDistDir, "lib/x86_64/libtinyasr.a").isFile()
+
 // Speech recognition on the phone with whisper.cpp, for Dictate.
 android {
     namespace = "io.github.aaron_gh.sandfly.whisper"
     ndkVersion = "27.3.13750724"
+    buildFeatures {
+        buildConfig = true
+    }
     defaultConfig {
+        buildConfigField "boolean", "HAS_TINYASR", "${hasTinyAsr}"
         externalNativeBuild {
             cmake {
                 // 16 KB page alignment, which Google Play requires of native libraries.

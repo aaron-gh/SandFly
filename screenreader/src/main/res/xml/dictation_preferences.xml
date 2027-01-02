@@ -51,12 +51,12 @@
       android:entries="@array/pref_model_download_server_entries"
       android:entryValues="@array/pref_model_download_server_values"
       android:key="@string/pref_model_download_server_key"
-      android:order="4"
+      android:order="5"
       android:summary="%s"
       android:title="@string/title_pref_model_download_server" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
       android:key="pref_dictation_ai"
-      android:order="5"
+      android:order="6"
       android:title="@string/title_pref_category_ai_services">
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="@bool/pref_ai_dictation_default"
