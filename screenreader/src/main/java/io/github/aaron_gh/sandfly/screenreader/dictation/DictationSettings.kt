@@ -42,6 +42,7 @@ object DictationSettings {
   const val PREF_WHISPER_GPU = "pref_dictation_whisper_gpu"
   const val PREF_GIGAAM_MODEL = "pref_dictation_gigaam_model"
   const val PREF_PARAKEET_MODEL = "pref_dictation_parakeet_model"
+  const val PREF_TINYASR_MODEL = "pref_dictation_tinyasr_model"
   const val PREF_RAMBLER_LIVE = "pref_dictation_rambler_live"
   const val PREF_AUTO_STOP_MS = "pref_dictation_auto_stop_ms"
   const val PREF_SPEAK_TEXT = "pref_dictation_speak_text"
@@ -75,6 +76,8 @@ object DictationSettings {
      * downloaded in Dictation settings.
      */
     PARAKEET("parakeet"),
+    /** Telegram's TinyASR on the phone, with a model downloaded in Dictation settings. */
+    TINYASR("tinyasr"),
     /** The speech recognition service chosen in Android's settings. */
     ANDROID("android");
 
@@ -255,6 +258,7 @@ object DictationSettings {
           Recognition.WHISPER -> WhisperModels.get(context).activeWhisper() != null
           Recognition.GIGAAM -> gigaamFile(context, language) != null
           Recognition.PARAKEET -> parakeetModel(context, language) != null
+          Recognition.TINYASR -> tinyAsrModel(context, language) != null
           Recognition.ANDROID -> true
           Recognition.AUTOMATIC -> false
         }
@@ -266,6 +270,7 @@ object DictationSettings {
       usable(Recognition.RAMBLER) && ramblerSupports(language) -> Recognition.RAMBLER
       usable(Recognition.GIGAAM) -> Recognition.GIGAAM
       usable(Recognition.PARAKEET) -> Recognition.PARAKEET
+      usable(Recognition.TINYASR) -> Recognition.TINYASR
       usable(Recognition.WHISPER) -> Recognition.WHISPER
       else -> Recognition.ANDROID
     }
@@ -289,6 +294,30 @@ object DictationSettings {
   fun parakeetModel(context: Context, language: Locale): WhisperModels.Model? =
     if (language.language in PARAKEET_LANGUAGES) WhisperModels.get(context).activeParakeet()
     else null
+
+  /** Maps Android's [Locale] (including script/region variants) to TinyASR's language code. */
+  fun tinyAsrLanguage(language: Locale): String {
+    val code = language.language.lowercase(Locale.ROOT)
+    return when {
+      code == "zh" &&
+        (language.script.equals("Hant", ignoreCase = true) ||
+          language.country.uppercase(Locale.ROOT) in setOf("TW", "HK", "MO")) -> "zh-Hant"
+      code == "nn" -> "no-Nynorsk"
+      code == "nb" -> "no"
+      code == "uz" && language.script.equals("Cyrl", ignoreCase = true) -> "uz-Cyrl"
+      code == "ckb" -> "ku-Sorani"
+      code == "iw" -> "he"
+      code == "in" -> "id"
+      else -> code
+    }
+  }
+
+  /** The TinyASR model that recognizes [language], when a compatible model is downloaded. */
+  fun tinyAsrModel(context: Context, language: Locale): WhisperModels.Model? {
+    val active = WhisperModels.get(context).activeTinyAsr() ?: return null
+    val base = tinyAsrLanguage(language).substringBefore('-')
+    return active.takeIf { base in it.languages }
+  }
 
   /** The languages of Parakeet TDT v3, by ISO 639 code. */
   val PARAKEET_LANGUAGES =

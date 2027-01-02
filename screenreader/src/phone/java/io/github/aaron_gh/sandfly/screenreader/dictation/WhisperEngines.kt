@@ -25,6 +25,7 @@ import android.system.Os
 import io.github.aaron_gh.sandfly.screenreader.acceleration.Accelerators
 import io.github.aaron_gh.sandfly.whisper.GigaamModel
 import io.github.aaron_gh.sandfly.whisper.ParakeetModel
+import io.github.aaron_gh.sandfly.whisper.TinyAsrModel
 import io.github.aaron_gh.sandfly.whisper.WhisperModel
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.Closeable
@@ -43,6 +44,9 @@ object WhisperEngines {
   private const val KERNEL_CACHE_VARIABLE = "GGML_OPENCL_KERNEL_CACHE_DIR"
 
   @JvmStatic fun isAvailable(): Boolean = true
+
+  @JvmStatic
+  fun tinyAsrBuilt(): Boolean = io.github.aaron_gh.sandfly.whisper.BuildConfig.HAS_TINYASR
 
   /** Whether Whisper can run on this phone's GPU: an Adreno GPU with an OpenCL driver. */
   fun gpuAvailable(): Boolean = Accelerators.hasAdrenoOpenCl
@@ -285,6 +289,65 @@ object WhisperEngines {
     } catch (e: LinkageError) {
       LogUtils.e(TAG, "No GigaAM in the native library: %s", e)
       null
+    }
+
+  /**
+   * Transcribes with the TinyASR model in [files] and Silero VAD on the CPU. The model stays
+   * loaded as [transcriber] says.
+   */
+  fun tinyAsrTranscriber(
+    context: Context,
+    files: WhisperModels.TinyAsrFiles,
+    keepLoadedMs: Long,
+  ): SpeechTranscriber? =
+    object : SpeechTranscriber {
+      @Volatile private var model: TinyAsrModel? = null
+      @Volatile private var cancelled = false
+
+      override fun transcribe(
+        samples: FloatArray,
+        language: String,
+        candidates: List<String>,
+      ): String? {
+        if (cancelled) return null
+        val file = files.asr
+        val loadStart = SystemClock.elapsedRealtime()
+        val threads = Runtime.getRuntime().availableProcessors().coerceIn(1, MAX_THREADS)
+        val loaded =
+          try {
+            LoadedModel.take<TinyAsrModel>(file, gpu = false)
+              ?: TinyAsrModel.load(files.asr, files.vad, threads)
+          } catch (e: IOException) {
+            LogUtils.e(TAG, "Could not load %s: %s", file.name, e)
+            return null
+          } catch (e: LinkageError) {
+            LogUtils.e(TAG, "No TinyASR in the native library: %s", e)
+            return null
+          }
+        model = loaded
+        try {
+          if (cancelled) return null
+          val transcribeStart = SystemClock.elapsedRealtime()
+          val text = loaded.transcribe(samples, language)
+          LogUtils.i(
+            TAG,
+            "%s (TinyASR): loaded in %d ms, %d ms of audio transcribed in %d ms",
+            file.name,
+            transcribeStart - loadStart,
+            samples.size * 1000L / SAMPLE_RATE,
+            SystemClock.elapsedRealtime() - transcribeStart,
+          )
+          return text
+        } finally {
+          model = null
+          LoadedModel.keep(context, file, gpu = false, loaded, keepLoadedMs)
+        }
+      }
+
+      override fun cancel() {
+        cancelled = true
+        model?.cancel()
+      }
     }
 
   /** Closes the model kept loaded after a transcription, if any, or only the one of [file]. */

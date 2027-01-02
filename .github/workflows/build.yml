@@ -16,9 +16,47 @@ env:
   SANDFLY_CERT_SHA256: bd5fd3c56cabfb69fdbc851aae7ba1e955c9e971caab1a8115c61243d46f576a
 
 jobs:
+  # Builds TinyASR from source in a secret-free job for arm64-v8a and x86_64 only.
+  tinyasr:
+    name: tinyasr
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Check out TinyASR source (sparse)
+        run: |
+          url=$(git config -f .gitmodules submodule.whisper/src/main/cpp/tinyasr.url)
+          rev=$(git ls-tree -d HEAD whisper/src/main/cpp/tinyasr | awk '{print $3}')
+          rm -rf whisper/src/main/cpp/tinyasr
+          git clone --filter=blob:none --no-checkout --depth 1 "$url" whisper/src/main/cpp/tinyasr
+          git -C whisper/src/main/cpp/tinyasr sparse-checkout set --no-cone Cargo.toml LICENSE include/ src/
+          git -C whisper/src/main/cpp/tinyasr fetch --depth 1 origin "$rev"
+          git -C whisper/src/main/cpp/tinyasr checkout "$rev"
+
+      - name: Build TinyASR from source
+        env:
+          CARGO_TARGET_DIR: ${{ github.workspace }}/whisper/build/tinyasr/target
+        run: |
+          (cd whisper && rustup toolchain install --no-self-update && cargo install cargo-ndk --version 4.1.2 --locked)
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.3.13750724"
+          (cd whisper/src/main/cpp/tinyasr && ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.3.13750724" cargo ndk -t arm64-v8a -t x86_64 --platform 26 build --release --features c-api)
+          mkdir -p whisper/build/tinyasr/dist/lib/arm64-v8a whisper/build/tinyasr/dist/lib/x86_64 whisper/build/tinyasr/dist/include
+          cp "$CARGO_TARGET_DIR/aarch64-linux-android/release/libtinyasr.a" whisper/build/tinyasr/dist/lib/arm64-v8a/
+          cp "$CARGO_TARGET_DIR/x86_64-linux-android/release/libtinyasr.a" whisper/build/tinyasr/dist/lib/x86_64/
+          cp whisper/src/main/cpp/tinyasr/include/tinyasr.h whisper/build/tinyasr/dist/include/
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tinyasr
+          path: whisper/build/tinyasr/dist
+          if-no-files-found: error
+
   # Each APK, the unit tests and lint run in parallel jobs of their own.
   build:
     name: ${{ matrix.name }}
+    needs: tinyasr
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -55,6 +93,19 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+
+      - name: Download TinyASR prebuilt artifact from tinyasr job
+        if: matrix.name == 'phone-full'
+        uses: actions/download-artifact@v8
+        with:
+          name: tinyasr
+          path: whisper/build/tinyasr/dist
+
+      - name: Verify TinyASR libraries are present
+        if: matrix.name == 'phone-full'
+        run: |
+          test -f whisper/build/tinyasr/dist/lib/arm64-v8a/libtinyasr.a
+          test -f whisper/build/tinyasr/dist/lib/x86_64/libtinyasr.a
 
       # SandFly AI, the paid features, from the private repository aaron-gh/sandfly-ai.
       # SANDFLY_AI_DEPLOY_KEY is the private half of a read-only deploy key of that repository.

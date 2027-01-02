@@ -22,12 +22,21 @@ add_library(sandfly_whisper SHARED
     ${WHISPER_DIR}/src/aneforge/whisper-aneforge.cpp
     whisper_jni.cpp
     gigaam/gigaam.cpp
-    gigaam_jni.cpp)
+    gigaam_jni.cpp
+    tinyasr_jni.cpp)
 target_include_directories(sandfly_whisper PRIVATE
     ${WHISPER_DIR}/include
     gigaam
     ${WHISPER_DIR}/src
     ${WHISPER_DIR}/ggml/include)
+if(TINYASR_DIR AND EXISTS "${TINYASR_DIR}/lib/${ANDROID_ABI}/libtinyasr.a")
+    add_library(tinyasr STATIC IMPORTED)
+    set_target_properties(tinyasr PROPERTIES
+        IMPORTED_LOCATION "${TINYASR_DIR}/lib/${ANDROID_ABI}/libtinyasr.a")
+    target_compile_definitions(sandfly_whisper PRIVATE HAVE_TINYASR=1)
+    target_include_directories(sandfly_whisper PRIVATE "${TINYASR_DIR}/include")
+    target_link_libraries(sandfly_whisper PRIVATE tinyasr)
+endif()
 target_compile_definitions(sandfly_whisper PRIVATE WHISPER_VERSION="1.9.5")
 target_compile_options(sandfly_whisper PRIVATE -O3 -fvisibility=hidden -ffunction-sections -fdata-sections)
 target_link_options(sandfly_whisper PRIVATE -Wl,--gc-sections -Wl,--exclude-libs,ALL)

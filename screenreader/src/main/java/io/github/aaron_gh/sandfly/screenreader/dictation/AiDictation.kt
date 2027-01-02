@@ -616,17 +616,22 @@ class AiDictation(
     }
     val models = WhisperModels.get(service)
     val gigaam =
-      if (used == Recognition.WHISPER || used == Recognition.PARAKEET) null
+      if (used == Recognition.WHISPER || used == Recognition.PARAKEET || used == Recognition.TINYASR) null
       else DictationSettings.gigaamFile(service, locale)
     val parakeet =
-      if (used == Recognition.WHISPER || gigaam != null) null
+      if (used == Recognition.WHISPER || used == Recognition.TINYASR || gigaam != null) null
       else DictationSettings.parakeetModel(service, locale)
+    val tinyAsr =
+      if (used == Recognition.WHISPER || gigaam != null || parakeet != null) null
+      else DictationSettings.tinyAsrModel(service, locale)
     val keepMs = ModelRetention.keepLoadedMs(prefs)
     val engine =
       (if (gigaam != null) {
         WhisperEngines.gigaamTranscriber(service, gigaam, keepMs)
       } else if (parakeet != null) {
         WhisperEngines.parakeetTranscriber(service, models.parakeetFiles(parakeet), keepMs)
+      } else if (tinyAsr != null) {
+        WhisperEngines.tinyAsrTranscriber(service, models.tinyAsrFiles(tinyAsr), keepMs)
       } else {
         val whisper = models.activeWhisper() ?: return null
         WhisperEngines.transcriber(
@@ -641,9 +646,12 @@ class AiDictation(
     transcriber = engine
     try {
       val audio = AudioCapture.trim(pcm, speech, WHISPER_LEAD_MS, WHISPER_TAIL_MS)
-      return engine
-        .transcribe(AudioCapture.toFloats(audio), WhisperLanguages.code(locale), candidates)
-        ?.let { it to false }
+      val language =
+        if (tinyAsr != null) DictationSettings.tinyAsrLanguage(locale)
+        else WhisperLanguages.code(locale)
+      return engine.transcribe(AudioCapture.toFloats(audio), language, candidates)?.let {
+        it to false
+      }
     } finally {
       transcriber = null
     }
