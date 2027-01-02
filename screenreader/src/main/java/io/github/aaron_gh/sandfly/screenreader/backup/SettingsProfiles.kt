@@ -43,7 +43,7 @@ import java.util.function.Consumer
  * profile is used when it is chosen to be used everywhere, or in its apps and contexts: web content,
  * continuous reading, text editing, selection mode, braille commands and while one of its keyboards is shown. When profiles in use
  * set the same setting, the chosen one wins, then the one higher in the list. Profiles with triggers aren't used in SandFly's own app,
- * so that its settings show the settings without them.
+ * so that its settings show the settings without them, except in the user guide, which shows no settings.
  *
  * A setting changed while a profile sets it is saved to that profile. Other settings changed are
  * the settings without profiles, except while a profile's settings are being changed
@@ -78,6 +78,8 @@ object SettingsProfiles {
   @Volatile private var inBrailleCommands = false
   /** The input method ID of the keyboard shown, or empty when none is. */
   @Volatile private var keyboard = ""
+  /** How many screens of SandFly's user guide are in front, where profiles with triggers are used. */
+  private val guidesShown = AtomicInteger()
 
   // Which contexts a profile is used in, so that the others aren't followed.
   @Volatile private var watchesApps = false
@@ -313,6 +315,21 @@ object SettingsProfiles {
     if (watchesReading) appContext?.let { scheduleApply(it) }
   }
 
+  /**
+   * Notes that a screen of SandFly's user guide came to the front or left it. Profiles with
+   * triggers are used in the guide, such as for continuous reading, as it shows no settings.
+   */
+  @JvmStatic
+  @MainThread
+  fun onUserGuideShown(shown: Boolean) {
+    if (shown) {
+      guidesShown.incrementAndGet()
+    } else if (guidesShown.updateAndGet { (it - 1).coerceAtLeast(0) } > 0) {
+      return
+    }
+    appContext?.let { scheduleApply(it) }
+  }
+
   /** Notes that selection mode, in which cursor moves select text, started or stopped. */
   @JvmStatic
   fun onSelectionMode(active: Boolean) {
@@ -357,7 +374,7 @@ object SettingsProfiles {
     }
     val ids = mutableListOf<String>()
     store.manual()?.let { ids += it.id }
-    if (app != context.packageName) {
+    if (app != context.packageName || guidesShown.get() > 0) {
       for (profile in store.profiles()) {
         if (profile.id !in ids && isTriggered(profile.triggers)) ids += profile.id
       }
@@ -764,6 +781,7 @@ object SettingsProfiles {
     inSelection = false
     inBrailleCommands = false
     keyboard = ""
+    guidesShown.set(0)
     // Tests don't run the main thread's posts that count a write as reloaded.
     writesInProgress.set(0)
   }
