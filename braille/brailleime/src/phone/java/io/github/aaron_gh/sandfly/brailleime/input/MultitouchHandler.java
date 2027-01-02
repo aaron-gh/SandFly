@@ -28,6 +28,7 @@ import android.view.MotionEvent;
 import android.view.ViewConfiguration;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
 import io.github.aaron_gh.sandfly.brailleime.BrailleImeLog;
 import io.github.aaron_gh.sandfly.brailleime.Utils;
 import io.github.aaron_gh.sandfly.brailleime.input.Swipe.Direction;
@@ -104,6 +105,13 @@ class MultitouchHandler {
   private static final int SWIPE_MIN_DISTANCE_MM = 5;
 
   /**
+   * The swipe sensitivity at which swipes need {@link #SWIPE_MIN_RATIO} and {@link
+   * #SWIPE_MIN_SPEED_MM_PER_SECOND}. Higher sensitivities take slower and less straight movements as
+   * swipes; see {@link #swipeMinSpeedMmPerSecond} and {@link #swipeMinRatio}.
+   */
+  static final int SWIPE_SENSITIVITY_DEFAULT = BrailleUserPreferences.SWIPE_SENSITIVITY_DEFAULT;
+
+  /**
    * Pointers held for this duration, without additional pointers added or removed, qualify as a
    * possible hold. Whether a hold is actually produced depends on the {@link HoldRecognizer}.
    */
@@ -146,6 +154,8 @@ class MultitouchHandler {
   private float tapMaxDistancePixels;
   private float swipeMinSpeedPixelsPerSecond;
   private float swipeMinDistancePixels;
+  private float swipeMinRatio = SWIPE_MIN_RATIO;
+  private final float pixelsPerMm;
 
   private long longHoldDurationMinMillis;
 
@@ -211,6 +221,7 @@ class MultitouchHandler {
       @Nullable HoldRecognizer holdRecognizer,
       MultitouchResultListener multitouchResultListener) {
     tapMaxDistancePixels = Utils.mmToPixels(resources, TAP_MAX_DISTANCE_MM);
+    pixelsPerMm = Utils.mmToPixels(resources, 1);
     swipeMinSpeedPixelsPerSecond = Utils.mmToPixels(resources, SWIPE_MIN_SPEED_MM_PER_SECOND);
     swipeMinDistancePixels = Utils.mmToPixels(resources, SWIPE_MIN_DISTANCE_MM);
     longHoldDurationMinMillis = HOLD_MIN_DURATION_MS;
@@ -229,6 +240,48 @@ class MultitouchHandler {
    */
   void setAccumulationMode(boolean accumulationMode) {
     this.isAccumulationMode = accumulationMode;
+  }
+
+  /**
+   * Sets how far, in millimetres, a finger must move for a swipe, and the swipe sensitivity, which
+   * sets how fast and how straight it must move: see {@link #swipeMinSpeedMmPerSecond} and {@link
+   * #swipeMinRatio}. Change them only at the start of a gesture, as the first finger goes down.
+   */
+  void setSwipeThresholds(int minDistanceMm, int sensitivity) {
+    swipeMinDistancePixels = minDistanceMm * pixelsPerMm;
+    swipeMinSpeedPixelsPerSecond = swipeMinSpeedMmPerSecond(sensitivity) * pixelsPerMm;
+    swipeMinRatio = swipeMinRatio(sensitivity);
+  }
+
+  /**
+   * The speed in millimetres per second that a swipe must exceed at {@code sensitivity}: {@link
+   * #SWIPE_MIN_SPEED_MM_PER_SECOND} at {@link #SWIPE_SENSITIVITY_DEFAULT}, halved for every two
+   * steps above it and doubled for every two steps below.
+   */
+  @VisibleForTesting
+  static float swipeMinSpeedMmPerSecond(int sensitivity) {
+    if (sensitivity == SWIPE_SENSITIVITY_DEFAULT) {
+      return SWIPE_MIN_SPEED_MM_PER_SECOND;
+    }
+    return (float) (SWIPE_MIN_SPEED_MM_PER_SECOND * sensitivityFactor(sensitivity));
+  }
+
+  /**
+   * How many times longer a swipe must go in its direction than across it at {@code
+   * sensitivity}: {@link #SWIPE_MIN_RATIO} at {@link #SWIPE_SENSITIVITY_DEFAULT}, with its excess
+   * over 1, where any diagonal would do, halved for every two steps above it and doubled for every
+   * two steps below.
+   */
+  @VisibleForTesting
+  static float swipeMinRatio(int sensitivity) {
+    if (sensitivity == SWIPE_SENSITIVITY_DEFAULT) {
+      return SWIPE_MIN_RATIO;
+    }
+    return (float) (1 + (SWIPE_MIN_RATIO - 1) * sensitivityFactor(sensitivity));
+  }
+
+  private static double sensitivityFactor(int sensitivity) {
+    return Math.pow(2, (SWIPE_SENSITIVITY_DEFAULT - sensitivity) / 2.0);
   }
 
   /**
@@ -582,7 +635,7 @@ class MultitouchHandler {
     // Check if the motion is a legitimate swipe.
     if (xExcess > 0
         && yExcess > 0
-        && !Utils.isVectorNearlyCardinal(new PointF(xDiff, yDiff), SWIPE_MIN_RATIO)) {
+        && !Utils.isVectorNearlyCardinal(new PointF(xDiff, yDiff), swipeMinRatio)) {
       // Both x and y displacement thresholds were met, but the vector is too diagonal.
       return Optional.empty();
     }

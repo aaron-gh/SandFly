@@ -26,6 +26,7 @@ import android.view.ViewConfiguration
 import java.util.Optional
 import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -498,5 +499,82 @@ class MultitouchHandlerTest {
       Triple(70L, up(0), listOf(0 to end, 1 to 600f)),
     )
     assertEquals(listOf(100f), results.single().releasedPoints!!.map { it.x })
+  }
+
+  @Test
+  fun swipeThresholdsAtTheDefaultSensitivity_areTheFixedOnes() {
+    val default = MultitouchHandler.SWIPE_SENSITIVITY_DEFAULT
+    assertEquals(45f, MultitouchHandler.swipeMinSpeedMmPerSecond(default))
+    assertEquals(1.4f, MultitouchHandler.swipeMinRatio(default))
+  }
+
+  @Test
+  fun higherSwipeSensitivity_takesSlowerAndLessStraightSwipes() {
+    for (level in 1 until 9) {
+      assertTrue(
+        MultitouchHandler.swipeMinSpeedMmPerSecond(level + 1) <
+          MultitouchHandler.swipeMinSpeedMmPerSecond(level)
+      )
+      assertTrue(MultitouchHandler.swipeMinRatio(level + 1) < MultitouchHandler.swipeMinRatio(level))
+    }
+    // Two steps halve the speed, and the ratio's excess over 1.
+    assertEquals(22.5f, MultitouchHandler.swipeMinSpeedMmPerSecond(7), 0.001f)
+    assertEquals(1.2f, MultitouchHandler.swipeMinRatio(7), 0.001f)
+    assertEquals(180f, MultitouchHandler.swipeMinSpeedMmPerSecond(1), 0.001f)
+    assertEquals(2.6f, MultitouchHandler.swipeMinRatio(1), 0.001f)
+    // A perfect diagonal is never a swipe.
+    assertTrue(MultitouchHandler.swipeMinRatio(9) > 1f)
+  }
+
+  /** A quick move of [length] millimeters to the right, in 40 ms. */
+  private fun quickMove(length: Float) =
+    gesture(
+      Triple(0L, MotionEvent.ACTION_DOWN, listOf(0 to 100f)),
+      Triple(20L, MotionEvent.ACTION_MOVE, listOf(0 to 100f + mm(length / 2))),
+      Triple(40L, MotionEvent.ACTION_MOVE, listOf(0 to 100f + mm(length))),
+      Triple(40L, MotionEvent.ACTION_UP, listOf(0 to 100f + mm(length))),
+    )
+
+  @Test
+  fun quickMoveOf4mm_isATapAtTheDefaultMinimumSwipeDistance() {
+    handler.setSwipeThresholds(5, MultitouchHandler.SWIPE_SENSITIVITY_DEFAULT)
+    quickMove(4f)
+    assertEquals(listOf(MultitouchResult.TYPE_TAP), results.map { it.type })
+  }
+
+  @Test
+  fun quickMoveOf4mm_isASwipeWithAMinimumSwipeDistanceOf3mm() {
+    handler.setSwipeThresholds(3, MultitouchHandler.SWIPE_SENSITIVITY_DEFAULT)
+    quickMove(4f)
+    assertEquals(listOf(Swipe.Direction.RIGHT to 1), swipes())
+  }
+
+  @Test
+  fun quickMoveOf6mm_isNoSwipeWithAMinimumSwipeDistanceOf8mm() {
+    handler.setSwipeThresholds(8, MultitouchHandler.SWIPE_SENSITIVITY_DEFAULT)
+    quickMove(6f)
+    assertEquals(emptyList<Pair<Swipe.Direction, Int>>(), swipes())
+    handler.setSwipeThresholds(8, MultitouchHandler.SWIPE_SENSITIVITY_DEFAULT)
+    quickMove(10f)
+    assertEquals(listOf(Swipe.Direction.RIGHT to 1), swipes())
+  }
+
+  @Test
+  fun slowMove_isASwipeOnlyAtAHigherSwipeSensitivity() {
+    // 10 mm in 500 ms: 20 mm/s, slower than the 45 mm/s of the default.
+    fun slowMove() =
+      gesture(
+        Triple(0L, MotionEvent.ACTION_DOWN, listOf(0 to 100f)),
+        Triple(250L, MotionEvent.ACTION_MOVE, listOf(0 to 100f + mm(5f))),
+        Triple(500L, MotionEvent.ACTION_MOVE, listOf(0 to 100f + mm(10f))),
+        Triple(500L, MotionEvent.ACTION_UP, listOf(0 to 100f + mm(10f))),
+      )
+    handler.setSwipeThresholds(5, MultitouchHandler.SWIPE_SENSITIVITY_DEFAULT)
+    slowMove()
+    assertEquals(emptyList<Pair<Swipe.Direction, Int>>(), swipes())
+    // 45 mm/s halved twice over four steps: 11.25 mm/s.
+    handler.setSwipeThresholds(5, 9)
+    slowMove()
+    assertEquals(listOf(Swipe.Direction.RIGHT to 1), swipes())
   }
 }
