@@ -38,6 +38,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.animation.LinearInterpolator;
 import androidx.annotation.ColorInt;
+import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
 import io.github.aaron_gh.sandfly.braille.common.Constants.BrailleType;
@@ -116,6 +117,8 @@ public abstract class BrailleInputPlane {
   private PointF[] textPosition;
   private PointF[] dotCenterPosition;
   private TwoStepCalibrationState twoStepCalibrationState = NONE;
+  // The dots placed so far while they are placed one at a time, or null.
+  @Nullable private DotPlacement dotPlacement;
   private final CustomOnGestureListener customOnGestureListener;
   private final Handler trackedPointsHandler = new Handler(Looper.getMainLooper());
   private final Runnable saveTrackedPointsRunnable = this::saveTrackedPoints;
@@ -161,6 +164,19 @@ public abstract class BrailleInputPlane {
     default boolean isDotTrackingEnabled() {
       return false;
     }
+
+    /**
+     * Signals, while the dots are placed one at a time, that dot {@code dot} is to be placed next:
+     * after a dot was placed, or after a touch that placed none, when {@code tooCloseTo} is 0, or
+     * after a place too close to dot {@code tooCloseTo}.
+     */
+    default void onDotToPlace(int dot, int tooCloseTo) {}
+
+    /**
+     * Signals that placing the dots one at a time ended with {@code result}: {@link
+     * DotPlacement#DONE}, {@link DotPlacement#CANCELLED} or {@link DotPlacement#OUT_OF_ORDER}.
+     */
+    default void onDotPlacementEnded(int result) {}
   }
 
   /**
@@ -268,6 +284,7 @@ public abstract class BrailleInputPlane {
 
   public void setTableTopMode(boolean isTableTopMode) {
     saveTrackedPoints();
+    cancelPlacedDotPlacement();
     this.isTableTopMode = isTableTopMode;
     calibrationFailCount = 0;
     refresh();
@@ -284,6 +301,7 @@ public abstract class BrailleInputPlane {
 
   public void setOptions(BrailleInputOptions options) {
     saveTrackedPoints();
+    cancelDotPlacement();
     this.options = options;
     refresh();
   }
@@ -459,6 +477,7 @@ public abstract class BrailleInputPlane {
    */
   public void setOrientation(int orientation, Size screenSize) {
     saveTrackedPoints();
+    cancelPlacedDotPlacement();
     this.orientation = orientation;
     this.sizeInPixels = screenSize;
     dotTargets = buildDotTargets(screenSize);
@@ -526,6 +545,11 @@ public abstract class BrailleInputPlane {
   }
 
   private boolean processMultitouchResult(MultitouchResult touchResult) {
+    if (dotPlacement != null) {
+      onDotPlacementTouch(dotPlacement, touchResult);
+      // Nothing is typed or run while the dots are placed.
+      return true;
+    }
     if (twoStepCalibrationState != NONE) {
       if (touchResult.type != MultitouchResult.TYPE_CALIBRATION_HOLD
           || touchResult.heldPoints.size() != options.brailleType().getDotCount() / 2) {
@@ -639,11 +663,102 @@ public abstract class BrailleInputPlane {
     return -1;
   }
 
+  /** Whether the dots are being placed one at a time. */
+  boolean inDotPlacement() {
+    return dotPlacement != null;
+  }
+
+  /**
+   * Starts placing the dots one at a time: each dot, from dot 1, goes where one finger is held, for
+   * the dot hold delay. A swipe cancels. The positions are used and saved, as calibration saves
+   * them, only once every dot is placed, in an order that the layout keeps. Returns false, without
+   * starting, on the slate layout, which has fixed dots, and in the tutorial.
+   */
+  boolean startDotPlacement() {
+    if (isSlate() || options.tutorialMode()) {
+      return false;
+    }
+    discardTrackedPoints();
+    twoStepCalibrationState = NONE;
+    calibrationFailCount = 0;
+    dotPlacement = new DotPlacement(options.brailleType().getDotCount(), 2 * dotRadius);
+    return true;
+  }
+
+  /** Stops placing the dots one at a time, if they are, and keeps the positions as they were. */
+  void cancelDotPlacement() {
+    if (dotPlacement != null) {
+      endDotPlacement(DotPlacement.CANCELLED);
+    }
+  }
+
+  /**
+   * Cancels placing the dots one at a time once a dot has been placed for the layout in use. Before
+   * that, the user may still be turning the device to the layout to place the dots in.
+   */
+  private void cancelPlacedDotPlacement() {
+    if (dotPlacement != null && dotPlacement.getPlacedCount() > 0) {
+      cancelDotPlacement();
+    }
+  }
+
+  private void endDotPlacement(int result) {
+    dotPlacement = null;
+    customOnGestureListener.onDotPlacementEnded(result);
+  }
+
+  /** Places the next dot where one finger is held, cancels on a swipe, or asks again. */
+  private void onDotPlacementTouch(DotPlacement placement, MultitouchResult touchResult) {
+    if (touchResult.type == MultitouchResult.TYPE_SWIPE) {
+      endDotPlacement(DotPlacement.CANCELLED);
+      return;
+    }
+    if (touchResult.type != MultitouchResult.TYPE_HOLD || touchResult.heldPoints.size() != 1) {
+      customOnGestureListener.onDotToPlace(placement.getNextDot(), 0);
+      return;
+    }
+    PointF point = touchResult.heldPoints.get(0);
+    int tooCloseTo = placement.place(point.x, point.y);
+    if (tooCloseTo != 0 || !placement.isDone()) {
+      customOnGestureListener.onDotToPlace(placement.getNextDot(), tooCloseTo);
+      return;
+    }
+    List<DotTarget> placed = placedDotTargets(placement.points());
+    if (placed == null) {
+      endDotPlacement(DotPlacement.OUT_OF_ORDER);
+      return;
+    }
+    oldDotTargets = new ArrayList<>(dotTargets);
+    dotTargets = placed;
+    updateDotPosition(dotTargets);
+    endDotPlacement(DotPlacement.DONE);
+  }
+
+  /**
+   * The dots at {@code byDot}, the places of dots 1 to the last, as they load once saved, or null
+   * when saving would give a place another dot's number.
+   */
+  @Nullable
+  private List<DotTarget> placedDotTargets(List<PointF> byDot) {
+    List<PointF> sorted = new ArrayList<>(byDot);
+    sortDotCenters(sorted);
+    int[] dotNumber = getDotNumberOrder();
+    if (!DotPlacement.matchesOrder(byDot, sorted, dotNumber)) {
+      return null;
+    }
+    List<DotTarget> targets = new ArrayList<>();
+    for (int i = 0; i < sorted.size(); i++) {
+      targets.add(new DotTarget(dotNumber[i], sorted.get(i).x, sorted.get(i).y));
+    }
+    return targets;
+  }
+
   /** Calibrates dots positions by two steps. */
   void calibrateByTwoSteps() {
     if (isSlate()) {
       return;
     }
+    dotPlacement = null;
     discardTrackedPoints();
     twoStepCalibrationState = STEP1;
     calibrationFailCount = 0;
@@ -799,6 +914,7 @@ public abstract class BrailleInputPlane {
         || options.tutorialMode()
         || isSlate()
         || twoStepCalibrationState != NONE
+        || dotPlacement != null
         || !customOnGestureListener.isDotTrackingEnabled()) {
       return;
     }

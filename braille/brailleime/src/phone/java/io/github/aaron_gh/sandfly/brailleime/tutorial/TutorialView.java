@@ -1977,6 +1977,9 @@ public class TutorialView extends FrameLayout implements OrientationSensitive {
 
         @Override
         public void onCalibration() {}
+
+        @Override
+        public void onDotPlacement() {}
       };
 
   private final SimpleOnGestureListener doubleTapDetector =

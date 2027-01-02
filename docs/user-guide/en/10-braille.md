@@ -85,7 +85,7 @@ Each gesture with held dots also works with the matching dots of the other hand,
 
 One to three dots count as held when they stay down, with no finger added or lifted, for the time set in **Braille** > **Braille keyboard** > **Dot hold delay**, from 250 ms to 1500 ms. Held dots vibrate and type nothing. With a shorter delay, gestures with held dots start sooner, but a dot that you press for longer than the delay is held instead of typed. The default, **System default**, is the **Touch & hold delay** of Android's accessibility settings.
 
-The three-finger swipe up opens **Braille keyboard options**: **Switch to next language**, **Switch to** contracted or uncontracted **braille**, **Update dot positions**, **Review gestures**, **Open tutorial** and **Settings**.
+The three-finger swipe up opens **Braille keyboard options**: **Switch to next language**, **Switch to** contracted or uncontracted **braille**, **Update dot positions**, **Place dots one at a time**, **Review gestures**, **Open tutorial** and **Settings**.
 
 In fields with no action of their own or a send action, such as the message fields of Telegram, WhatsApp and Messages, Submit text presses the send button next to the field, and, with **Keep the keyboard open after sending** on, the braille keyboard stays open for the next message. In other fields, or when there is no send button, Submit text carries out the action of the field, such as search or next, or presses Enter, and hides the braille keyboard, so that focus can move on.
 
@@ -116,6 +116,7 @@ SandFly places the dots where your fingers land when you update the dot position
 
 - Hold six fingers on the screen (eight with eight-dot braille) for 2 seconds.
 - Or choose **Update dot positions** in **Braille keyboard options**, and follow the steps for each hand.
+- Or choose **Place dots one at a time** in **Braille keyboard options**. SandFly announces "Place dot 1". Hold one finger where dot 1 goes until SandFly announces the next dot, then do the same for each dot up to dot 6, or dot 8 with eight-dot braille. A place too close to a dot placed before is refused, and SandFly announces the same dot again. After the last dot, the new positions are used and saved. Swipe to cancel; the dots keep their positions. If the dots aren't in braille order, such as dot 4 above dot 1 where the layout has it beside dot 1, the dots keep their positions. This isn't available with the slate layouts.
 - With **Braille** > **Braille keyboard** > **Update dot positions with one hand, then the other** on, hold three fingers of one hand on the screen for at least 0.4 seconds, then put down the three fingers of the other hand and keep all six still for 0.65 seconds. Either hand can go first. With eight-dot braille, use four fingers of each hand. Six fingers that land together, or that lift sooner, type a cell. This works only while **Include all pressed dots** is off, which isn't the default. The setting is on by default.
 
 With **Braille** > **Braille keyboard** > **Update dot positions while typing** on, each typed cell moves the dots a little toward where your fingers land, so the dots follow hands that shift while you type. The positions are saved and used the next time. The setting is on by default.

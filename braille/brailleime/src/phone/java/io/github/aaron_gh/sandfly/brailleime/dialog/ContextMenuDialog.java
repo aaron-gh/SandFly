@@ -57,6 +57,9 @@ public class ContextMenuDialog extends ViewAttachedDialog {
     void onTutorialClosed();
 
     void onCalibration();
+
+    /** Starts placing the dots one at a time. */
+    void onDotPlacement();
   }
 
   private AlertDialog contextMenuDialog;
@@ -73,6 +76,7 @@ public class ContextMenuDialog extends ViewAttachedDialog {
           R.string.context_menu_input_language_selection,
           R.string.context_menu_switch_contracted_status_selection,
           R.string.context_menu_layout_calibration,
+          R.string.context_menu_place_dots,
           R.string.context_menu_review_gestures_selection,
           R.string.context_menu_tutorial_selection,
           R.string.context_menu_tutorial_finish,
@@ -186,7 +190,8 @@ public class ContextMenuDialog extends ViewAttachedDialog {
                   /* closeWhenClick= */ true,
                   generateItemAction(strRes)));
         }
-      } else if (strRes == R.string.context_menu_layout_calibration) {
+      } else if (strRes == R.string.context_menu_layout_calibration
+          || strRes == R.string.context_menu_place_dots) {
         if (!tutorialMode) {
           itemsAndActions.add(
               new MenuItem(
@@ -229,6 +234,8 @@ public class ContextMenuDialog extends ViewAttachedDialog {
       return callback::onLaunchSettings;
     } else if (strRes == R.string.context_menu_layout_calibration) {
       return callback::onCalibration;
+    } else if (strRes == R.string.context_menu_place_dots) {
+      return callback::onDotPlacement;
     }
     return () -> {};
   }
