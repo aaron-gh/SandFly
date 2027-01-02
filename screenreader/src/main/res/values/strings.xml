@@ -3126,6 +3126,8 @@
     <string name="title_braille_commands_in_apps">Braille commands in apps</string>
     <!-- Confirmation before Default's braille cells go back to the cells SandFly comes with. [CHAR LIMIT=NONE] -->
     <string name="braille_commands_reset_confirm">Reset braille commands to their default cells?</string>
+    <!-- Title for the switch on the Braille commands screen: when on, braille commands stay open and on top when a SandFly menu or dialog, such as the SandFly menu or a description result, shows, so that cells keep running commands in it; when off, braille commands close. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_braille_commands_over_windows" tools:ignore="MissingTranslation">Keep braille commands open over SandFly menus and dialogs</string>
     <!-- Title for the button that adds a braille command profile. [CHAR LIMIT=NONE] -->
     <string name="braille_command_profile_add">Add braille command profile</string>
     <!-- Name given to a new braille command profile, with a number to tell it apart. [CHAR LIMIT=NONE] -->

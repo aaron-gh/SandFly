@@ -26,6 +26,8 @@ import android.provider.Settings
 import android.view.ContextThemeWrapper
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.actor.ImageCaptioner
+import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommands
+import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommandsFragment
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandFragment
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands
 import io.github.aaron_gh.sandfly.screenreader.gesture.AndroidGestureNavigation
@@ -131,6 +133,19 @@ class SettingsIndexTest {
       entry.path,
     )
     assertEquals(TextToSpeechSettingsFragment::class.java.name, entry.screen)
+  }
+
+  @Test
+  fun brailleCommandsSwitchIsFoundOnTheBrailleCommandsScreen() {
+    // With hidden settings: the Braille screen shows only where the braille activities resolve.
+    val entry =
+      SettingsIndex.build(context, includeHidden = true).firstOrNull {
+        it.key == BrailleCommands.OVER_WINDOWS_KEY
+      }
+    assertNotNull(entry)
+    assertEquals(context.getString(R.string.title_pref_braille_commands_over_windows), entry!!.title)
+    assertEquals(BrailleCommandsFragment::class.java.name, entry.screen)
+    assertEquals(context.getString(R.string.title_braille_commands), entry.path.last())
   }
 
   @Test

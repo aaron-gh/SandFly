@@ -1781,6 +1781,11 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (eventType == AccessibilityEvent.TYPE_WINDOWS_CHANGED) {
       // The screen grid waits for the keyboard's window to go.
       ScreenGrid.onWindowsChanged(this);
+      // Braille commands kept open over SandFly's menus and dialogs go back on top of a new one.
+      BrailleScreenInput brailleScreenInput = getBrailleScreenInput();
+      if (brailleScreenInput != null) {
+        brailleScreenInput.onWindowsChanged();
+      }
     }
     if (eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
         && HomeScreenPages.isHomePackage(this, event.getPackageName())) {

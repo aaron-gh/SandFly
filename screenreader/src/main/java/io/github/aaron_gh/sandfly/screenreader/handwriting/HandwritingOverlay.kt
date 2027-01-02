@@ -24,6 +24,7 @@ import android.hardware.display.DisplayManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.util.DisplayMetrics
 import android.view.Display
 import android.view.MotionEvent
@@ -122,6 +123,43 @@ class HandwritingOverlay(
     } catch (e: IllegalArgumentException) {
       LogUtils.w(TAG, "Handwriting surface was not attached: %s", e)
     }
+  }
+
+  /**
+   * Adds the surface again, over the windows shown after it, such as a SandFly menu, so that
+   * touches reach the surface and not them. The region touches pass through stays as it is. With
+   * [cancelTouch], the surface is first sent the end of a cancelled touch, for a touch in progress,
+   * which the window's removal would leave without an end. Returns false, with the surface removed,
+   * when it can't be added again.
+   */
+  fun raise(cancelTouch: Boolean = false): Boolean {
+    val current = view ?: return false
+    val params = current.layoutParams as? WindowManager.LayoutParams ?: return false
+    if (cancelTouch) {
+      val now = SystemClock.uptimeMillis()
+      val cancel = MotionEvent.obtain(now, now, MotionEvent.ACTION_CANCEL, 0f, 0f, 0)
+      try {
+        current.dispatchTouchEvent(cancel)
+      } finally {
+        cancel.recycle()
+      }
+    }
+    try {
+      windowManager.removeViewImmediate(current)
+    } catch (e: IllegalArgumentException) {
+      LogUtils.w(TAG, "Handwriting surface was not attached: %s", e)
+    }
+    try {
+      windowManager.addView(current, params)
+    } catch (e: RuntimeException) {
+      LogUtils.e(TAG, "Could not show the handwriting surface again: %s", e)
+      view = null
+      showing -= this
+      untouchable -= this
+      clearPassthroughRegion()
+      return false
+    }
+    return true
   }
 
   /**
