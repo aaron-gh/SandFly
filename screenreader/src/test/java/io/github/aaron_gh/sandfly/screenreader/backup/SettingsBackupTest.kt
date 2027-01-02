@@ -19,6 +19,9 @@ package io.github.aaron_gh.sandfly.screenreader.backup
 import android.content.Context
 import io.github.aaron_gh.sandfly.screenreader.placemarkers.PlaceMarkerStore
 import io.github.aaron_gh.sandfly.screenreader.quicksettings.SystemTiles
+import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryInbox
+import io.github.aaron_gh.sandfly.screenreader.scripting.ItemInspector
+import io.github.aaron_gh.sandfly.utils.ClipboardHistory
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -157,6 +160,62 @@ class SettingsBackupTest {
       """
     SettingsBackup.import(context, other)
     assertEquals("a private message", markers.getString("screens", null))
+  }
+
+  @Test
+  fun theClipboardHistoryStaysOnThePhone() {
+    val history = context.getSharedPreferences(ClipboardHistory.FILE, Context.MODE_PRIVATE)
+    history.edit().putString("entries", "a copied text").commit()
+    prefs.edit().putInt(ClipboardHistory.KEY_MAX_ENTRIES, 20).commit()
+    val json = SettingsBackup.export(context)
+    assertFalse(json.contains("a copied text"))
+    // How many texts it keeps is a setting.
+    assertTrue(json.contains(ClipboardHistory.KEY_MAX_ENTRIES))
+
+    // A file exported before the history was left out.
+    val other =
+      """
+      {"format": "sandfly-settings", "version": 1, "files": {"credential": {"clipboard_history": {
+        "entries": {"type": "string", "value": "from another phone"}
+      }}}}
+      """
+    assertTrue(SettingsBackup.import(context, other))
+    assertEquals("a copied text", history.getString("entries", null))
+  }
+
+  @Test
+  fun whatTheAccountHasNotifiedStaysOnThePhone() {
+    val inbox = context.getSharedPreferences(DirectoryInbox.PREFS, Context.MODE_PRIVATE)
+    inbox.edit().putString("account", "this-account").commit()
+    val json = SettingsBackup.export(context)
+    assertFalse(json.contains("this-account"))
+    assertFalse(json.contains(DirectoryInbox.PREFS))
+
+    val other =
+      """
+      {"format": "sandfly-settings", "version": 1, "files": {"credential": {
+        "sandfly_directory_inbox": {"account": {"type": "string", "value": "another-account"}}
+      }}}
+      """
+    assertTrue(SettingsBackup.import(context, other))
+    assertEquals("this-account", inbox.getString("account", null))
+  }
+
+  @Test
+  fun theItemInspectedLastStaysOnThePhone() {
+    for (key in ItemInspector.LAST_ITEM_KEYS) prefs.edit().putString(key, "a message").commit()
+    val json = SettingsBackup.export(context)
+    assertFalse(json.contains("a message"))
+
+    // A file exported before the item was left out.
+    val other =
+      """
+      {"format": "sandfly-settings", "version": 1, "files": {"device": {"default": {
+        "item_inspector_last_text": {"type": "string", "value": "from another phone"}
+      }}}}
+      """
+    assertTrue(SettingsBackup.import(context, other))
+    assertEquals("a message", ItemInspector.lastText(context))
   }
 
   @Test

@@ -536,6 +536,11 @@ object ItemInspector {
   private const val PREF_LAST_APP = "item_inspector_last_app"
   private const val PREF_LAST_TEXT = "item_inspector_last_text"
   private const val PREF_LAST_SAMPLE = "item_inspector_last_sample"
+
+  /** The keys of the item inspected last, which exported settings and Settings sync leave out. */
+  @JvmField
+  val LAST_ITEM_KEYS = setOf(PREF_LAST_QUERY, PREF_LAST_APP, PREF_LAST_TEXT, PREF_LAST_SAMPLE)
+
   /** How far up from the inspected item items like it are looked for. */
   private const val MAX_SIMILAR_LEVELS = 3
   /** The most items like the inspected item kept. */
