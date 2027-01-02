@@ -1007,12 +1007,21 @@ public class SandFlyService extends AccessibilityServiceCompat
   private @Nullable SpeechCacheController speechCacheController;
   private @Nullable Boolean useServiceGestureDetection;
   private @Nullable OtherTouchServices otherTouchServices;
+  /**
+   * When gesture detection was last set up again because Android detected a gesture itself, or
+   * {@link Long#MIN_VALUE}. Setting it up takes time on the main thread, so it isn't repeated on
+   * every touch if Android goes on detecting gestures.
+   */
+  private long gestureDetectionRefreshedMs = Long.MIN_VALUE;
   private LanguageActor languageActor;
   // In general, volume key should work as pass through mode, unless the touch interaction is
   // ongoing or in continuous reading mode. isTouchInteracting denotes the occurrence of key
   // event is in the time window between TYPE_TOUCH_INTERACTION_START and
   // TYPE_TOUCH_INTERACTION_END will be considered as passthrough window.
   private boolean isTouchInteracting = false;
+
+  /** The shortest time between two set-ups of gesture detection on Android's own detection. */
+  private static final long GESTURE_DETECTION_REFRESH_INTERVAL_MS = 5000;
 
   /**
    * The service flags that make Android set up touch exploration again when they change, ending
@@ -1860,16 +1869,26 @@ public class SandFlyService extends AccessibilityServiceCompat
     } else if (eventType == AccessibilityEvent.TYPE_GESTURE_DETECTION_START
         && FeatureSupport.supportGestureDetection()
         && shouldUseSandFlyGestureDetection()
-        && displayIdToTouchInteractionMonitors.get(event.getDisplayId()) != null) {
+        && displayIdToTouchInteractionMonitors.get(gestureEventDisplayId(event.getDisplayId()))
+            != null) {
       // Android sends this only while it detects gestures itself. Whether a service detects
       // gestures is one value per display, and another screen reader that turns off after SandFly
       // set up its own detection, as in a quick switch, clears it: edge gestures, rotation, swipe
-      // and hold and taps on the focus then stop working. The current touch stays with Android.
-      LogUtils.w(
-          TAG,
-          "Android detects gestures on display %d; setting up gesture detection again",
-          event.getDisplayId());
-      refreshGestureDetection();
+      // and hold and taps on the focus then stop working, and a double-tap and hold runs a long
+      // click action in place of Android's long press and drag. The current touch stays with
+      // Android.
+      long nowMs = SystemClock.uptimeMillis();
+      if (gestureDetectionRefreshedMs == Long.MIN_VALUE
+          || nowMs - gestureDetectionRefreshedMs >= GESTURE_DETECTION_REFRESH_INTERVAL_MS) {
+        gestureDetectionRefreshedMs = nowMs;
+        LogUtils.w(
+            TAG,
+            "Android detects gestures on display %d; setting up gesture detection again",
+            event.getDisplayId());
+        refreshGestureDetection();
+      } else {
+        LogUtils.w(TAG, "Android detects gestures again soon after gesture detection was set up");
+      }
     } else if (eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
         && (event.getContentChangeTypes() & AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED)
             != 0
@@ -7643,6 +7662,17 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (display != null && registerGestureDetectionOnDisplay(display)) {
       SyntheticTouches.setDetectionRegistered(true);
     }
+  }
+
+  /**
+   * The display of a {@link AccessibilityEvent#TYPE_GESTURE_DETECTION_START} event whose display
+   * is {@code eventDisplayId}. Android clears the window of touch and gesture events, so it can't
+   * tell their display and leaves it {@link Display#INVALID_DISPLAY}; such an event is taken as
+   * being on the default display.
+   */
+  @VisibleForTesting
+  static int gestureEventDisplayId(int eventDisplayId) {
+    return eventDisplayId == Display.INVALID_DISPLAY ? Display.DEFAULT_DISPLAY : eventDisplayId;
   }
 
   /**
