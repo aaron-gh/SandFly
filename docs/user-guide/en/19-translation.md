@@ -45,7 +45,7 @@ The list has, in this order:
 - The downloaded models of On-device AI, such as **Gemma 4 E2B**. See [](#translation-on-device-model).
 - **Same as AI services**: what **AI services** uses: the on-device AI model while **Use on-device AI** is on, otherwise the AI service in use, such as SandFly Pro, Gemini or Claude. The default on watches. See [](#descriptions-ai-services).
 - The AI services that are set up, such as **Gemini** or **Claude**. After a service, choose its model: **Model in** _service_ **settings**, a model from the list of the service, or **Enter a model name**. SandFly Pro has no model choice. The service translates also while **Use on-device AI** is on.
-- **Google Cloud Translation**, **DeepL** and **Microsoft Translator**: need your API key from the service.
+- **Google Cloud Translation**, **DeepL**, **Microsoft Translator** and **Yandex Translate**: need your API key from the service. For **Yandex Translate**, create an API key of a service account with the `ai.translate.user` role in Yandex Cloud.
 - **LibreTranslate**: needs the address of a LibreTranslate server, such as `https://libretranslate.com` or your own server, and an API key if the server needs one.
 
 **Translation service** shows what translates, with the model of an AI service when one is chosen. When you choose a service that needs an API key or an address, SandFly asks for it at once. The settings of the service are then in a category of their own on the **Translation** screen, such as **DeepL settings**:
@@ -53,6 +53,7 @@ The list has, in this order:
 - The API key item, such as **DeepL API key**: paste the key and choose **Save**. **Get a key** opens the website of the service, where you create a key. To remove the key, clear the field and choose **Save**.
 - **Address**, for LibreTranslate: the address of the server. It must start with `https://`.
 - **Region**, for Microsoft Translator: the Azure region of your Translator resource, such as `westeurope`. Leave it empty for a global resource (**Global**).
+- **Folder ID**, for Yandex Translate: the ID of your folder in Yandex Cloud, sent with each request. Leave it empty if the API key works without it (**Not set**).
 
 A service that isn't ready shows "not set up" after its name. An AI service that is no longer set up shows "not set up", and the service in **AI services** is used. Text that you translate is sent to the service, except with **On-device (ML Kit)**, an on-device model, or **Same as AI services** while on-device AI is on. API keys stay on the phone: exported settings don't include them.
 
@@ -75,7 +76,7 @@ Only one on-device AI model is loaded at a time. When the model for translation 
 - **Translate text in the target language into**: a second language for text that is already in the target language, or **Don't translate** (the default). For example, an English speaker who reads German and English can choose German here. Shown only while **Translate from** is **Detect language**.
 - **Swap languages**: swaps the languages of **Translate from** and **Translate into**, and SandFly says the new pair. Shown only while **Translate from** is a language.
 
-With **On-device (ML Kit)**, the lists show the languages that on-device translation supports. Language detection runs on the phone. Bashkir is listed only with **Google Cloud Translation**, **Microsoft Translator** and an **AI service** that isn't a model on the phone. The first time, SandFly may say "Language detection is downloading. Try again in a moment."
+With **On-device (ML Kit)**, the lists show the languages that on-device translation supports. Language detection runs on the phone. With **Yandex Translate**, the lists show the languages that Yandex Translate supports. Bashkir is listed only with **Google Cloud Translation**, **Microsoft Translator**, **Yandex Translate** and an **AI service** that isn't a model on the phone. Abkhaz, Buryat, Chechen, Chuvash, Erzya, Hill Mari, Kabardian, Karachay-Balkar, Komi, Moksha, Nogai, Ossetian, Papiamento, Tuvan, Udmurt and Yakut are listed only with **Yandex Translate** and an **AI service** that isn't a model on the phone. The first time, SandFly may say "Language detection is downloading. Try again in a moment."
 
 ### On-device languages {#translation-on-device}
 
@@ -93,7 +94,7 @@ The **Automatic translation** category has these settings:
 
 - **Automatic translation** (off by default): speech in another language than **Translate into** is translated before SandFly reads it, notifications included.
 - **Translate notifications** (off by default): translates only notifications, while **Automatic translation** is off.
-- **Automatic translation service**: **On-device (ML Kit)**, **Google Cloud Translation**, **DeepL**, **Microsoft Translator** or **LibreTranslate**. AI models and services aren't offered. The default is the translation service, or **On-device (ML Kit)** when the translation service is an AI model or service.
+- **Automatic translation service**: **On-device (ML Kit)**, **Google Cloud Translation**, **DeepL**, **Microsoft Translator**, **Yandex Translate** or **LibreTranslate**. AI models and services aren't offered. The default is the translation service, or **On-device (ML Kit)** when the translation service is an AI model or service.
 - **Languages not translated**: languages that SandFly reads as they are, such as languages you understand. None by default.
 
 The last two settings are available while **Automatic translation** or **Translate notifications** is on.

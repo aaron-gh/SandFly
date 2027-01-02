@@ -15,6 +15,8 @@
     <string name="translation_service_deepl">DeepL</string>
     <!-- Translation service. Product name. [CHAR LIMIT=40] -->
     <string name="translation_service_microsoft">Microsoft Translator</string>
+    <!-- Translation service. Product name of the translation API of Yandex Cloud. [CHAR LIMIT=40] -->
+    <string name="translation_service_yandex">Yandex Translate</string>
     <!-- Translation service. Product name. [CHAR LIMIT=40] -->
     <string name="translation_service_libretranslate">LibreTranslate</string>
 
@@ -68,6 +70,10 @@
     <string name="translation_region_message">The region of your Translator resource in Azure, such as westeurope. Leave it empty for a global resource.</string>
     <!-- Summary of Region when none is set. [CHAR LIMIT=40] -->
     <string name="translation_region_global">Global</string>
+    <!-- Setting: the ID of the Yandex Cloud folder that Yandex Translate requests are made for. "Folder" is Yandex Cloud's term. [CHAR LIMIT=40] -->
+    <string name="title_pref_translation_folder">Folder ID</string>
+    <!-- Message of the dialog for the Yandex Cloud folder ID. [CHAR LIMIT=NONE] -->
+    <string name="translation_folder_message">The ID of your folder in Yandex Cloud. Leave it empty if the API key works without it.</string>
     <!-- Message of the dialog for the address of a LibreTranslate server. [CHAR LIMIT=NONE] -->
     <string name="translation_address_message">The address of a LibreTranslate server, such as https://libretranslate.com. Servers other than your own may need an API key.</string>
     <!-- Hint of the field for the LibreTranslate server address. [CHAR LIMIT=60] -->

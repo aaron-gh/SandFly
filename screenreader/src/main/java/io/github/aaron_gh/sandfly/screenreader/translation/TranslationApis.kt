@@ -65,6 +65,7 @@ object TranslationApis {
   private const val DEEPL_URL = "https://api.deepl.com/v2/translate"
   private const val DEEPL_FREE_URL = "https://api-free.deepl.com/v2/translate"
   private const val MICROSOFT_URL = "https://api.cognitive.microsofttranslator.com/translate"
+  private const val YANDEX_URL = "https://translate.api.cloud.yandex.net/translate/v2/translate"
 
   /** Countries whose English is British rather than American, for DeepL, which needs one. */
   private val BRITISH_ENGLISH = setOf("GB", "IE", "AU", "NZ", "ZA", "IN", "PK", "NG", "KE", "SG", "MT")
@@ -122,6 +123,31 @@ object TranslationApis {
     return Translation(
       result.getJSONArray("translations").getJSONObject(0).getString("text"),
       TranslationLanguages.normalize(result.optJSONObject("detectedLanguage")?.optString("language")),
+      to,
+    )
+  }
+
+  /**
+   * Yandex Translate, API v2 of Yandex Cloud, with an API key of a service account. [folderId] is
+   * left out when empty.
+   */
+  fun yandex(apiKey: String, folderId: String, text: String, from: String?, to: String): Request {
+    val body =
+      JSONObject()
+        .put("texts", JSONArray().put(text))
+        .put("targetLanguageCode", yandexCode(to))
+        .put("format", "PLAIN_TEXT")
+    if (from != null) body.put("sourceLanguageCode", yandexCode(from))
+    if (folderId.isNotEmpty()) body.put("folderId", folderId)
+    return Request(YANDEX_URL, mapOf("Authorization" to "Api-Key $apiKey"), body.toString())
+  }
+
+  @Throws(JSONException::class)
+  fun parseYandex(body: String, to: String): Translation {
+    val translation = JSONObject(body).getJSONArray("translations").getJSONObject(0)
+    return Translation(
+      translation.getString("text"),
+      TranslationLanguages.normalize(translation.optString("detectedLanguageCode")),
       to,
     )
   }
@@ -236,6 +262,13 @@ object TranslationApis {
       // Microsoft calls Central Kurdish "ku" and Northern Kurdish, Google's "ku", "kmr".
       "ckb" -> "ku"
       "ku" -> "kmr"
+      else -> code
+    }
+
+  fun yandexCode(code: String): String =
+    when (code) {
+      TranslationLanguages.CHINESE_SIMPLIFIED -> "zh"
+      "fil" -> "tl"
       else -> code
     }
 

@@ -28,18 +28,34 @@ object TranslationLanguages {
   const val CHINESE_SIMPLIFIED = "zh-Hans"
   const val CHINESE_TRADITIONAL = "zh-Hant"
 
-  /** The languages of Google Cloud Translation, which the other services' lists fall within. */
+  /**
+   * Languages that of the web services only Yandex Translate translates: Abkhaz, Buryat, Chechen,
+   * Chuvash, Kabardian, Karachay-Balkar, Komi, Moksha, Hill Mari, Erzya, Nogai, Ossetian,
+   * Papiamento, Yakut, Tuvan and Udmurt. Offered for Yandex Translate and for AI services that
+   * aren't on the phone.
+   */
+  val YANDEX_ONLY: Set<String> =
+    setOf(
+      "ab", "bua", "ce", "cv", "kbd", "krc", "kv", "mdf", "mrj", "myv", "nog", "os", "pap", "sah",
+      "tyv", "udm",
+    )
+
+  /**
+   * The languages of Google Cloud Translation, which the other services' lists fall within, and
+   * [YANDEX_ONLY].
+   */
   val ALL: List<String> =
     listOf(
-      "af", "ak", "am", "ar", "as", "ay", "az", "ba", "be", "bg", "bho", "bm", "bn", "bs", "ca", "ceb",
-      "ckb", "co", "cs", "cy", "da", "de", "doi", "dv", "ee", "el", "en", "eo", "es", "et", "eu",
-      "fa", "fi", "fil", "fr", "fy", "ga", "gd", "gl", "gn", "gom", "gu", "ha", "haw", "he", "hi",
-      "hmn", "hr", "ht", "hu", "hy", "id", "ig", "ilo", "is", "it", "ja", "jv", "ka", "kk", "km",
-      "kn", "ko", "kri", "ku", "ky", "la", "lb", "lg", "ln", "lo", "lt", "lus", "lv", "mai", "mg",
-      "mi", "mk", "ml", "mn", "mni", "mr", "ms", "mt", "my", "ne", "nl", "no", "nso", "ny", "om",
-      "or", "pa", "pl", "ps", "pt", "qu", "ro", "ru", "rw", "sa", "sd", "si", "sk", "sl", "sm",
+      "ab", "af", "ak", "am", "ar", "as", "ay", "az", "ba", "be", "bg", "bho", "bm", "bn", "bs",
+      "bua", "ca", "ce", "ceb", "ckb", "co", "cs", "cv", "cy", "da", "de", "doi", "dv", "ee", "el",
+      "en", "eo", "es", "et", "eu", "fa", "fi", "fil", "fr", "fy", "ga", "gd", "gl", "gn", "gom",
+      "gu", "ha", "haw", "he", "hi", "hmn", "hr", "ht", "hu", "hy", "id", "ig", "ilo", "is", "it",
+      "ja", "jv", "ka", "kbd", "kk", "km", "kn", "ko", "krc", "kri", "ku", "kv", "ky", "la", "lb",
+      "lg", "ln", "lo", "lt", "lus", "lv", "mai", "mdf", "mg", "mi", "mk", "ml", "mn", "mni", "mr",
+      "mrj", "ms", "mt", "my", "myv", "ne", "nl", "no", "nog", "nso", "ny", "om", "or", "os", "pa",
+      "pap", "pl", "ps", "pt", "qu", "ro", "ru", "rw", "sa", "sah", "sd", "si", "sk", "sl", "sm",
       "sn", "so", "sq", "sr", "st", "su", "sv", "sw", "ta", "te", "tg", "th", "ti", "tk", "tr",
-      "ts", "tt", "ug", "uk", "ur", "uz", "vi", "xh", "yi", "yo", CHINESE_SIMPLIFIED,
+      "ts", "tt", "tyv", "udm", "ug", "uk", "ur", "uz", "vi", "xh", "yi", "yo", CHINESE_SIMPLIFIED,
       CHINESE_TRADITIONAL, "zu",
     )
 
@@ -50,8 +66,29 @@ object TranslationLanguages {
    */
   private val LIMITED: Map<String, Set<TranslationService>> =
     mapOf(
-      "ba" to setOf(TranslationService.GOOGLE_CLOUD, TranslationService.MICROSOFT, TranslationService.AI),
-    )
+      "ba" to
+        setOf(
+          TranslationService.GOOGLE_CLOUD,
+          TranslationService.MICROSOFT,
+          TranslationService.YANDEX,
+          TranslationService.AI,
+        )
+    ) + YANDEX_ONLY.associateWith { setOf(TranslationService.YANDEX, TranslationService.AI) }
+
+  /**
+   * The languages of [ALL] that Yandex Translate translates, as its documentation lists them.
+   * Chinese is only Simplified Chinese.
+   */
+  private val YANDEX: Set<String> =
+    setOf(
+      "af", "am", "ar", "az", "ba", "be", "bg", "bn", "bs", "ca", "ceb", "cs", "cy", "da", "de",
+      "el", "en", "eo", "es", "et", "eu", "fa", "fi", "fil", "fr", "ga", "gd", "gl", "gu", "he",
+      "hi", "hr", "ht", "hu", "hy", "id", "is", "it", "ja", "jv", "ka", "kk", "km", "kn", "ko",
+      "ky", "la", "lb", "lo", "lt", "lv", "mg", "mi", "mk", "ml", "mn", "mr", "ms", "mt", "my",
+      "ne", "nl", "no", "pa", "pl", "pt", "ro", "ru", "si", "sk", "sl", "sq", "sr", "su", "sv",
+      "sw", "ta", "te", "tg", "th", "tr", "tt", "uk", "ur", "uz", "vi", "xh", "yi",
+      CHINESE_SIMPLIFIED, "zu",
+    ) + YANDEX_ONLY
 
   /**
    * The languages of [ALL] offered for [service], in the order of [ALL]. [onPhone] is whether
@@ -60,6 +97,7 @@ object TranslationLanguages {
   @JvmStatic
   fun offered(service: TranslationService, onPhone: Boolean): Set<String> =
     ALL.filterTo(LinkedHashSet()) { language ->
+      if (service == TranslationService.YANDEX && language !in YANDEX) return@filterTo false
       val services = LIMITED[language] ?: return@filterTo true
       service in services && !(service == TranslationService.AI && onPhone)
     }

@@ -19,10 +19,12 @@ package io.github.aaron_gh.sandfly.screenreader.translation
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.util.Locale
 import org.json.JSONArray
+import org.json.JSONException
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -96,6 +98,66 @@ class TranslationTest {
     assertEquals("ZH", TranslationApis.deepLSource(TranslationLanguages.CHINESE_TRADITIONAL))
     val answer = """{"translations":[{"detected_source_language":"DE","text":"Hello"}]}"""
     assertEquals(Translation("Hello", "de", "en"), TranslationApis.parseDeepL(answer, "en"))
+  }
+
+  @Test
+  fun yandex_sendsTheKeyInAHeaderAndTheFolderWhenSet() {
+    val request = TranslationApis.yandex("key", "b1gfolder", "Hallo", "fil", TranslationLanguages.CHINESE_SIMPLIFIED)
+    assertEquals("https://translate.api.cloud.yandex.net/translate/v2/translate", request.url)
+    assertEquals("Api-Key key", request.headers["Authorization"])
+    val body = JSONObject(request.body)
+    assertEquals("Hallo", body.getJSONArray("texts").getString(0))
+    assertEquals(1, body.getJSONArray("texts").length())
+    assertEquals("zh", body.getString("targetLanguageCode"))
+    assertEquals("tl", body.getString("sourceLanguageCode"))
+    assertEquals("PLAIN_TEXT", body.getString("format"))
+    assertEquals("b1gfolder", body.getString("folderId"))
+    val detect = JSONObject(TranslationApis.yandex("key", "", "Hallo", null, "ba").body)
+    assertFalse(detect.has("sourceLanguageCode"))
+    assertFalse(detect.has("folderId"))
+    assertEquals("ba", detect.getString("targetLanguageCode"))
+  }
+
+  @Test
+  fun yandex_readsTheAnswer() {
+    val answer = """{"translations":[{"text":"Сәләм","detectedLanguageCode":"ru"}]}"""
+    assertEquals(Translation("Сәләм", "ru", "ba"), TranslationApis.parseYandex(answer, "ba"))
+    val zh = """{"translations":[{"text":"你好","detectedLanguageCode":"zh"}]}"""
+    assertEquals(TranslationLanguages.CHINESE_SIMPLIFIED, TranslationApis.parseYandex(zh, "en").from)
+    val undetected = """{"translations":[{"text":"Hello"}]}"""
+    assertNull(TranslationApis.parseYandex(undetected, "en").from)
+    for (bad in listOf("", "[]", "{}", """{"translations":[]}""", """{"translations":[{}]}""", "<html>")) {
+      assertThrows(bad, JSONException::class.java) { TranslationApis.parseYandex(bad, "en") }
+    }
+  }
+
+  @Test
+  fun yandex_errorsGiveTheMessageCut() {
+    val bad = TranslationApis.failure(401, """{"code":16,"message":"Unknown api key","details":[]}""")
+    assertEquals(TranslationFailure.Kind.API_KEY, bad.kind)
+    assertEquals("Unknown api key", bad.detail)
+    assertEquals(TranslationFailure.Kind.QUOTA, TranslationApis.failure(429, "").kind)
+    val long = TranslationApis.failure(400, JSONObject().put("code", 3).put("message", "x".repeat(10_000)).toString())
+    assertEquals(200, long.detail.length)
+  }
+
+  @Test
+  fun yandex_offersItsLanguagesOnly() {
+    val offered = TranslationLanguages.offered(TranslationService.YANDEX, onPhone = false)
+    for (code in listOf("ba", "tt", "cv", "sah", "udm", "ru", "en", "fil", TranslationLanguages.CHINESE_SIMPLIFIED)) {
+      assertTrue(code, code in offered)
+    }
+    for (code in listOf(TranslationLanguages.CHINESE_TRADITIONAL, "haw", "yo", "mni")) {
+      assertFalse(code, code in offered)
+    }
+    assertEquals("Chuvash", TranslationLanguages.name("cv", Locale.ENGLISH))
+    for (code in TranslationLanguages.YANDEX_ONLY) {
+      assertTrue(code, code in TranslationLanguages.ALL)
+      assertTrue(code, code in TranslationLanguages.offered(TranslationService.AI, onPhone = false))
+      assertFalse(code, code in TranslationLanguages.offered(TranslationService.AI, onPhone = true))
+      assertFalse(code, code in TranslationLanguages.offered(TranslationService.GOOGLE_CLOUD, onPhone = false))
+      assertFalse(code, code in TranslationLanguages.offered(TranslationService.ON_DEVICE, onPhone = false))
+    }
   }
 
   @Test
@@ -240,7 +302,7 @@ class TranslationTest {
     assertEquals("Bashkir", TranslationLanguages.name("ba", Locale.ENGLISH))
     assertEquals("ba", TranslationApis.googleCode("ba"))
     assertEquals("ba", TranslationApis.microsoftCode("ba"))
-    for (service in listOf(TranslationService.GOOGLE_CLOUD, TranslationService.MICROSOFT, TranslationService.AI)) {
+    for (service in listOf(TranslationService.GOOGLE_CLOUD, TranslationService.MICROSOFT, TranslationService.YANDEX, TranslationService.AI)) {
       assertTrue(service.id, "ba" in TranslationLanguages.offered(service, onPhone = false))
     }
     for (service in listOf(TranslationService.ON_DEVICE, TranslationService.DEEPL, TranslationService.LIBRETRANSLATE)) {
@@ -251,11 +313,12 @@ class TranslationTest {
   }
 
   @Test
-  fun everyOtherLanguageIsOfferedForEveryService() {
-    for (service in TranslationService.entries) {
+  fun everyOtherLanguageIsOfferedForEveryServiceButYandex() {
+    val limited = TranslationLanguages.YANDEX_ONLY + "ba"
+    for (service in TranslationService.entries - TranslationService.YANDEX) {
       assertEquals(
-        TranslationLanguages.ALL - "ba",
-        (TranslationLanguages.offered(service, onPhone = true) - "ba").toList(),
+        TranslationLanguages.ALL - limited,
+        (TranslationLanguages.offered(service, onPhone = true) - limited).toList(),
       )
     }
   }
