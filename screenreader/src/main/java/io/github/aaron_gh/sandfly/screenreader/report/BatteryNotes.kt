@@ -163,6 +163,7 @@ object BatteryNotes {
       "Audio output keep-alive track: played ${duration(AudioDeviceRouter.keepAlivePlayedMs())}",
       "Bluetooth keep-awake track: played ${duration(BluetoothKeepAwake.playedMs())}, setting " +
         (prefs.getString(BluetoothKeepAwake.PREF_DURATION, null) ?: "0"),
+      "Silent tail track: played ${duration(BluetoothKeepAwake.tailPlayedMs())}",
     )
   }
 

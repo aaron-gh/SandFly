@@ -68,4 +68,11 @@ class LowLatencyAudioIdleTest {
     assertTrue(isTyping(pressed + 4_999))
     assertFalse(isTyping(pressed + 5_000))
   }
+
+  @Test
+  fun idleTimeNowFollowsTheKeyboard() {
+    // Also the time of the silent tail with Low-latency audio off, in BluetoothKeepAwake.
+    LowLatencyAudio.setKeyboardShown(true)
+    assertEquals(2_000, LowLatencyAudio.idleMsNow())
+  }
 }
