@@ -172,6 +172,12 @@ public class BrailleInputView extends View
 
     /** Signals that two step calibration needs retry. */
     default void onTwoStepCalibrationRetry(boolean isFirstStep) {}
+
+    /** See {@link CustomOnGestureListener#onDotToPlace}. */
+    default void onDotToPlace(int dot, int tooCloseTo) {}
+
+    /** See {@link CustomOnGestureListener#onDotPlacementEnded}. */
+    default void onDotPlacementEnded(int result) {}
   }
 
   /** Indicates which finger pattern. */
@@ -283,8 +289,10 @@ public class BrailleInputView extends View
         new HoldRecognizer() {
           @Override
           public boolean isCalibrationHoldRecognized(int pointersHeldCount) {
-            // The slate layout has fixed dots.
+            // The slate layout has fixed dots, and dots placed one at a time take holds of one
+            // finger.
             return !inputPlane.isSlate()
+                && !inputPlane.inDotPlacement()
                 && callback.isCalibrationHoldRecognized(
                 inputPlane.inTwoStepCalibration(), pointersHeldCount);
           }
@@ -298,6 +306,7 @@ public class BrailleInputView extends View
           public int quickCalibrationPointerCount() {
             // With all pressed dots included, a cell is often typed one hand and then the other.
             return !inputPlane.inTwoStepCalibration()
+                    && !inputPlane.inDotPlacement()
                     && !inputPlane.isAccumulationMode()
                     && !inputPlane.isSlate()
                     && callback.isQuickCalibrationEnabled()
@@ -344,6 +353,7 @@ public class BrailleInputView extends View
   @Override
   public void onViewDetachedFromWindow(View view) {
     inputPlane.saveTrackedPoints();
+    inputPlane.cancelDotPlacement();
     if (inTwoStepCalibration()) {
       callback.onCalibrationFailed(calibrationType);
     }
@@ -401,6 +411,21 @@ public class BrailleInputView extends View
   /** Returns whether in the process of two step calibration. */
   public boolean inTwoStepCalibration() {
     return inputPlane.inTwoStepCalibration();
+  }
+
+  /** Whether the dots are being placed one at a time. */
+  public boolean inDotPlacement() {
+    return inputPlane.inDotPlacement();
+  }
+
+  /**
+   * Starts placing the dots one at a time, see {@link BrailleInputPlane#startDotPlacement}. Returns
+   * false where the dots can't be placed.
+   */
+  public boolean startDotPlacement() {
+    boolean started = inputPlane.startDotPlacement();
+    invalidate();
+    return started;
   }
 
   public List<DotTarget> getDotTargets() {
@@ -466,6 +491,17 @@ public class BrailleInputView extends View
         @Override
         public boolean isDotTrackingEnabled() {
           return callback.isDotTrackingEnabled();
+        }
+
+        @Override
+        public void onDotToPlace(int dot, int tooCloseTo) {
+          callback.onDotToPlace(dot, tooCloseTo);
+        }
+
+        @Override
+        public void onDotPlacementEnded(int result) {
+          callback.onDotPlacementEnded(result);
+          invalidate();
         }
 
         @Override

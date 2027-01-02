@@ -90,6 +90,16 @@
   <string name="calibration_fail_announcement">Couldn’t update dot position.</string>
   <!-- Audial announcement that tells user to try calibration again. [CHAR LIMIT=140] -->
   <string name="calibration_fail_try_again_announcement">Touch and hold the screen with %d fingers. Then try again.</string>
+  <!-- Spoken when Place dots one at a time starts, before "Place dot 1". [CHAR LIMIT=140] -->
+  <string name="place_dots_start_announcement" tools:ignore="MissingTranslation">Hold one finger where each dot goes. Swipe to cancel.</string>
+  <!-- Spoken while the braille keyboard dots are placed one at a time: the dot to place next by holding one finger where it goes. %1$d is the dot number. [CHAR LIMIT=60] -->
+  <string name="place_dot_announcement" tools:ignore="MissingTranslation">Place dot <xliff:g id="dot" example="2">%1$d</xliff:g></string>
+  <!-- Spoken while the braille keyboard dots are placed one at a time, when the finger was held too close to a dot placed before; the same dot is placed again. %1$d is the number of that dot. [CHAR LIMIT=60] -->
+  <string name="place_dot_too_close_announcement" tools:ignore="MissingTranslation">Too close to dot <xliff:g id="dot" example="1">%1$d</xliff:g>.</string>
+  <!-- Spoken when the dots placed one at a time are in an order that the braille keyboard layout can't keep, such as dot 4 above dot 1; the dots keep their positions from before. [CHAR LIMIT=140] -->
+  <string name="place_dots_out_of_order_announcement" tools:ignore="MissingTranslation">Dots not in braille order. Dot positions not changed.</string>
+  <!-- Spoken when placing the dots one at a time is cancelled, such as with a swipe; the dots keep their positions from before. [CHAR LIMIT=60] -->
+  <string name="place_dots_cancelled_announcement" tools:ignore="MissingTranslation">Dot positions not changed</string>
   <!-- Left hand. [CHAR LIMIT=35] -->
   <string name="left_hand">left hand</string>
   <!-- Right hand. [CHAR LIMIT=35] -->
@@ -280,6 +290,8 @@
   <string name="context_menu_layout_selection">Layout</string>
   <!-- Context menu selection: calibration. [CHAR_LIMIT=40] -->
   <string name="context_menu_layout_calibration">Update dot positions</string>
+  <!-- Braille keyboard options item: the user places each dot, from dot 1 to dot 6 or 8, by holding one finger where it goes. "Update dot positions" is context_menu_layout_calibration. [CHAR_LIMIT=40] -->
+  <string name="context_menu_place_dots" tools:ignore="MissingTranslation">Place dots one at a time</string>
   <!-- Context menu close button. [CHAR_LIMIT=100] -->
   <string name="context_menu_close_button">Close</string>
 

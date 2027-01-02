@@ -421,6 +421,19 @@ public abstract class KeyboardView {
     brailleInputView.calibrateByTwoSteps();
   }
 
+  /**
+   * Starts placing the dots one at a time. Returns false where the dots can't be placed, such as
+   * with the slate layout.
+   */
+  public boolean startDotPlacement() {
+    return brailleInputView != null && brailleInputView.startDotPlacement();
+  }
+
+  /** Whether the dots are being placed one at a time. */
+  public boolean inDotPlacement() {
+    return brailleInputView != null && brailleInputView.inDotPlacement();
+  }
+
   /** Returns ime region size on the screen. */
   public Optional<Region> obtainImeViewRegion() {
     View view = imeInputView;
