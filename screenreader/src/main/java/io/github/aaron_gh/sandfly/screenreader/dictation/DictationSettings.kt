@@ -163,7 +163,10 @@ object DictationSettings {
   /** Whether Google speech recognition adds punctuation and capital letters: Automatic punctuation. */
   fun punctuation(prefs: SharedPreferences): Boolean = prefs.getBoolean(PREF_PUNCTUATION, true)
 
-  /** Whether Google speech recognition masks offensive words: Block offensive words. */
+  /**
+   * Whether Google speech recognition and Android speech recognition mask offensive words: Block
+   * offensive words.
+   */
   fun blocksOffensiveWords(prefs: SharedPreferences): Boolean =
     prefs.getBoolean(PREF_BLOCK_OFFENSIVE, true)
 
