@@ -1197,6 +1197,33 @@ public class TextEditActor {
     return result;
   }
 
+  /**
+   * Sets the selection of edit-text from {@code anchor} to {@code cursor}, or the cursor alone when
+   * they are the same, for a move that the caller says. The cursor is before the anchor in a
+   * selection made backward, which only the input connection of Android 13 and later can set.
+   *
+   * @return whether the selection was set, or given to the input connection
+   */
+  public boolean setSelection(
+      @Nullable AccessibilityNodeInfoCompat node, int anchor, int cursor, EventId eventId) {
+    if (node == null || !AccessibilityNodeInfoUtils.isEditField(node) || anchor < 0 || cursor < 0) {
+      return false;
+    }
+    if (anchor != cursor && node.isFocused() && performSelectText(anchor, cursor)) {
+      return true;
+    }
+    if (anchor > cursor
+        || !AccessibilityNodeInfoUtils.supportsAction(
+            node, AccessibilityNodeInfoCompat.ACTION_SET_SELECTION)) {
+      return false;
+    }
+    Bundle args = new Bundle();
+    args.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_START_INT, anchor);
+    args.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_END_INT, cursor);
+    return PerformActionUtils.performAction(
+        node, AccessibilityNodeInfoCompat.ACTION_SET_SELECTION, args, eventId);
+  }
+
   private boolean performSelectText(int start, int end) {
     if (!FeatureSupport.supportInputConnectionByA11yService()) {
       return false;

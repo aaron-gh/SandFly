@@ -303,7 +303,7 @@ public final class GranularityIterator {
       if (start < 0) {
         start = 0;
       }
-      while (!isLetterOrDigit(start) && emojiEnd(start) < 0) {
+      while (!isWordPart(start) && emojiEnd(start) < 0) {
         start = breakIterator.following(start);
         if (start == BreakIterator.DONE) {
           return null;
@@ -332,7 +332,8 @@ public final class GranularityIterator {
       if (end > textLegth) {
         end = textLegth;
       }
-      while (end > 0 && !isLetterOrDigit(end - 1) && !emojiEndsAt(end)) {
+      // A word may end in a mark, such as a vowel sign or virama: see WordMarks.
+      while (end > 0 && !isWordPart(end - 1) && !emojiEndsAt(end)) {
         end = breakIterator.preceding(end);
         if (end == BreakIterator.DONE) {
           return null;
@@ -372,12 +373,9 @@ public final class GranularityIterator {
       return start != BreakIterator.DONE && emojiEnd(start) == end;
     }
 
-    private boolean isLetterOrDigit(int index) {
-      if (index >= 0 && index < getIteratorText().length()) {
-        final int codePoint = getIteratorText().codePointAt(index);
-        return Character.isLetterOrDigit(codePoint);
-      }
-      return false;
+    /** Whether the character at {@code index} is a letter, a digit, or a mark that follows one. */
+    private boolean isWordPart(int index) {
+      return WordMarks.isWordPart(getIteratorText(), index);
     }
   }
 

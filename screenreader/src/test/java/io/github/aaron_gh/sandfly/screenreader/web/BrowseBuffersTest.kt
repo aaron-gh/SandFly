@@ -179,6 +179,19 @@ class BrowseBuffersTest {
     assertEquals(emptyList<IntRange>(), BrowseTextCursor.words(" \u00AD "))
   }
 
+  @Test
+  fun wordsThatEndInAMarkAreWords() {
+    // GH590: an anusvara, a vowel sign and a virama end these Malayalam words.
+    assertEquals(
+      listOf(0 until 6, 7 until 15, 16 until 20),
+      BrowseTextCursor.words("മലയാളം പറയുന്നു കാര്"),
+    )
+    assertEquals(
+      listOf(0 until 6, 7 until 13),
+      BrowseTextCursor.words("नमस्ते दुनिया"),
+    )
+  }
+
   // The target was in the first row. Its slot now belongs to another button with
   // the same name. The old row, if still in this list, is now the second one.
   private fun movedButton(

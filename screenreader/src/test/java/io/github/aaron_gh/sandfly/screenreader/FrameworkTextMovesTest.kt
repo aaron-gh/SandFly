@@ -527,6 +527,95 @@ class FrameworkTextMovesTest {
     )
   }
 
+  // Selections SandFly set for moves it said itself (GH590).
+
+  @Test
+  fun theSelectionEventOfAMoveSandFlyMadeIsLeftOutOnce() {
+    records.expectEcho("field", 0, 6)
+    assertEquals(Verdict.SPOKEN, records.onSelection("field", 0, 6))
+    assertEquals(Verdict.NOT_SPOKEN, records.onSelection("field", 0, 6))
+  }
+
+  @Test
+  fun aSelectionMadeBackwardMatchesWhicheverEndTheAppReportsFirst() {
+    records.expectEcho("field", 20, 16)
+    assertEquals(Verdict.SPOKEN, records.onSelection("field", 16, 20))
+    records.expectEcho("field", 20, 7)
+    assertEquals(Verdict.SPOKEN, records.onSelection("field", 20, 7))
+  }
+
+  @Test
+  fun anotherSelectionIsSpokenAndTheEchoIsStillWaitedFor() {
+    records.expectEcho("field", 6, 6)
+    assertEquals(Verdict.NOT_SPOKEN, records.onSelection("field", 8, 8))
+    assertEquals(Verdict.NOT_SPOKEN, records.onSelection("other", 6, 6))
+    assertEquals(Verdict.SPOKEN, records.onSelection("field", 6, 6))
+  }
+
+  @Test
+  fun fastMovesLeaveOutEachEchoAndEarlierOnesAreNotWaitedFor() {
+    records.expectEcho("field", 6, 6)
+    records.expectEcho("field", 15, 15)
+    records.expectEcho("field", 20, 20)
+    assertEquals(Verdict.SPOKEN, records.onSelection("field", 6, 6))
+    // The event of the second move never came.
+    assertEquals(Verdict.SPOKEN, records.onSelection("field", 20, 20))
+    assertEquals(Verdict.NOT_SPOKEN, records.onSelection("field", 15, 15))
+  }
+
+  @Test
+  fun anEchoIsNotWaitedForLong() {
+    records.expectEcho("field", 6, 6)
+    now += 5000
+    assertEquals(Verdict.NOT_SPOKEN, records.onSelection("field", 6, 6))
+  }
+
+  @Test
+  fun echoesAreBounded() {
+    for (i in 0 until 100) {
+      records.expectEcho("field", i, i)
+    }
+    assertEquals(Verdict.NOT_SPOKEN, records.onSelection("field", 0, 0))
+    assertEquals(Verdict.SPOKEN, records.onSelection("field", 99, 99))
+  }
+
+  @Test
+  fun anEchoIsNotATraversalAndDoesNotEndSpeakingFirst() {
+    records.setNoPosition("a")
+    records.expectEcho("a", 6, 6)
+    spokenMove("a", 7, 15)
+    assertEquals(Verdict.SPOKEN, records.onTraversed("a", true, MOVEMENT_GRANULARITY_WORD, 7, 15))
+    assertEquals(Verdict.SPOKEN, records.onSelection("a", 6, 6))
+    assertEquals(15, records.position("a"))
+  }
+
+  @Test
+  fun aPositionSandFlySetIsTheStartOfTheNextMove() {
+    records.onUnspokenMove("a")
+    records.setPosition("a", 6)
+    assertEquals(6, records.position("a"))
+    // The event of the move made before it no longer tells the position.
+    records.onTraversed("a", true, MOVEMENT_GRANULARITY_WORD, 0, 3)
+    assertEquals(Records.UNKNOWN, records.position("a"))
+  }
+
+  @Test
+  fun clearingForgetsEchoes() {
+    records.expectEcho("field", 6, 6)
+    records.clear()
+    assertTrue(records.isEmpty())
+    assertEquals(Verdict.NOT_SPOKEN, records.onSelection("field", 6, 6))
+  }
+
+  @Test
+  fun aTextViewMovedBySandFlyIsSpokenFirstFromThere() {
+    val node = clearedTextView("one two three")
+    moves.onMovedBySandFly(node, 4, 4)
+    assertEquals(4, moves.recordedPosition(node))
+    assertNotNull(speak(node, MOVEMENT_GRANULARITY_WORD, forward = true))
+    assertEquals("two", spoken.last().text)
+  }
+
   private companion object {
     const val ALL_GRANULARITIES =
       MOVEMENT_GRANULARITY_CHARACTER or

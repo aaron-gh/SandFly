@@ -61,6 +61,10 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * <p>Not spoken first: lines, which need the app's layout; web content; passwords; edit texts
  * showing a hint or holding a selection; selection mode; words in text split by dictionary, or with
  * emoji words that SandFly names; characters that are emoji.
+ *
+ * <p>Where the app's move would go elsewhere than SandFly's, SandFly sets the cursor or selection
+ * and says the move itself ({@link GranularityTraversal#traverseWhereTheAppMovesElsewhere}); the
+ * app's selection event for it is then left out ({@link #onMovedBySandFly}).
  */
 public final class FrameworkTextMoves {
 
@@ -118,6 +122,27 @@ public final class FrameworkTextMoves {
    */
   int position(AccessibilityNodeInfoCompat node) {
     return Math.max(records.position(node), Records.NO_POSITION);
+  }
+
+  /**
+   * The app's position in {@code node}, text other than an edit text: where its last move ended,
+   * {@link Records#NO_POSITION}, or {@link Records#UNKNOWN}.
+   */
+  int recordedPosition(AccessibilityNodeInfoCompat node) {
+    return records.position(node);
+  }
+
+  /**
+   * Told that SandFly set the selection of {@code node} to {@code anchor} and {@code cursor} for a
+   * move by character or word that it said itself, in place of the app's move. The app's event for
+   * the selection is left out, and in text other than an edit text the app's next move starts at
+   * {@code cursor}.
+   */
+  void onMovedBySandFly(AccessibilityNodeInfoCompat node, int anchor, int cursor) {
+    records.expectEcho(node, anchor, cursor);
+    if (!isEditing(node)) {
+      records.setPosition(node, cursor);
+    }
   }
 
   /**
@@ -474,6 +499,24 @@ public final class FrameworkTextMoves {
         };
     private final ArrayDeque<Pending<N>> pending = new ArrayDeque<>();
 
+    /** A selection SandFly set for a move it said itself, whose event is left out. */
+    private static final class Echo<N> {
+      final N node;
+      final int low;
+      final int high;
+      final long time;
+
+      Echo(N node, int anchor, int cursor, long time) {
+        this.node = node;
+        this.low = Math.min(anchor, cursor);
+        this.high = Math.max(anchor, cursor);
+        this.time = time;
+      }
+    }
+
+    /** Selections SandFly set whose events have not arrived, oldest first. */
+    private final ArrayDeque<Echo<N>> echoes = new ArrayDeque<>();
+
     Records(LongSupplier clock) {
       this.clock = clock;
     }
@@ -481,10 +524,11 @@ public final class FrameworkTextMoves {
     void clear() {
       places.clear();
       pending.clear();
+      echoes.clear();
     }
 
     boolean isEmpty() {
-      return places.isEmpty() && pending.isEmpty();
+      return places.isEmpty() && pending.isEmpty() && echoes.isEmpty();
     }
 
     private Place place(N node) {
@@ -504,10 +548,61 @@ public final class FrameworkTextMoves {
 
     /** The app has no position in {@code node}, as after SandFly clears its selection. */
     void setNoPosition(N node) {
+      setPosition(node, NO_POSITION);
+    }
+
+    /**
+     * SandFly set the app's position in {@code node} to {@code position}. Events of earlier moves
+     * still arriving make it unknown again.
+     */
+    void setPosition(N node, int position) {
       Place place = place(node);
-      place.position = NO_POSITION;
+      place.position = position;
       place.unconfirmed = 0;
       place.learning = false;
+    }
+
+    /**
+     * SandFly set the selection of {@code node} to {@code anchor} and {@code cursor} and said the
+     * move itself, so the next selection event of {@code node} with those ends is left out. An
+     * app reports the anchor as the start or the end, whichever it is.
+     */
+    void expectEcho(N node, int anchor, int cursor) {
+      prune();
+      if (echoes.size() >= MAX_PENDING) {
+        echoes.removeFirst();
+      }
+      echoes.addLast(new Echo<>(node, anchor, cursor, clock.getAsLong()));
+    }
+
+    /**
+     * Whether a selection of {@code node} from {@code from} to {@code to} is one SandFly set. It
+     * and the selections set before it in the same text are no longer waited for.
+     */
+    private boolean takeEcho(N node, int from, int to) {
+      int low = Math.min(from, to);
+      int high = Math.max(from, to);
+      Echo<N> match = null;
+      for (Echo<N> echo : echoes) {
+        if (echo.node.equals(node) && echo.low == low && echo.high == high) {
+          match = echo;
+          break;
+        }
+      }
+      if (match == null) {
+        return false;
+      }
+      Iterator<Echo<N>> all = echoes.iterator();
+      while (all.hasNext()) {
+        Echo<N> echo = all.next();
+        if (echo.node.equals(node)) {
+          all.remove();
+          if (echo == match) {
+            break;
+          }
+        }
+      }
+      return true;
     }
 
     /**
@@ -610,6 +705,9 @@ public final class FrameworkTextMoves {
     /** The app reported the selection of {@code node} as {@code from} to {@code to}. */
     Verdict onSelection(N node, int from, int to) {
       prune();
+      if (takeEcho(node, from, to)) {
+        return Verdict.SPOKEN;
+      }
       for (Pending<N> move : pending) {
         if (move.node.equals(node) && move.editing && !move.selectionSeen) {
           if (from == to && to == move.cursorAfter) {
@@ -627,6 +725,9 @@ public final class FrameworkTextMoves {
       long now = clock.getAsLong();
       while (!pending.isEmpty() && now - pending.peekFirst().time > MAX_PENDING_AGE_MS) {
         pending.removeFirst();
+      }
+      while (!echoes.isEmpty() && now - echoes.peekFirst().time > MAX_PENDING_AGE_MS) {
+        echoes.removeFirst();
       }
     }
   }
