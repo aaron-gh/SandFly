@@ -166,7 +166,7 @@ Le autorizzazioni sono:
 - **Leggere lo schermo**
 - **Fare clic, scorrere, digitare e spostare lo stato attivo**
 - **Leggere e modificare la sintesi vocale di SandFly**
-- **Leggere i campi password**
+- **Leggere i campi password**: comprende anche le password copiate che un'app contrassegna come sensibili. Senza questa autorizzazione, le macro di uno script si fermano a un passaggio che usa `{clipboard}` o verifica gli appunti quando SandFly vi trova una password di questo tipo. Per uno script creato con il generatore di script, aggiungi l'autorizzazione in **Codice** > **Autorizzazioni aggiuntive**.
 - **Aggiungere gesti, tasti, voci di menu e controlli di lettura ed eseguire i comandi di SandFly**
 - **Usare internet**
 - **Leggere e modificare gli appunti**

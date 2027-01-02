@@ -77,8 +77,9 @@ Un controllo di lettura stabilisce l'effetto dei gesti di scorrimento verso l'al
 - Per selezionare quello precedente, scorri verso l'alto e poi verso il basso, scorri verso sinistra o verso l'alto con tre dita oppure ruota due dita in senso antiorario.
 - Per selezionare il primo controllo di lettura della lista in uso, assegna un gesto o una scorciatoia da tastiera a **Primo controllo di lettura**. Per impostazione predefinita non ne ha.
 - Per spostarti in base al controllo selezionato, scorri verso il basso per avanzare e verso l'alto per tornare indietro. Corrispondono ai comandi **Sposta il controllo di lettura verso il basso o in avanti** e **Sposta il controllo di lettura verso l'alto o indietro**.
-- Nei controlli che modificano un valore, come **Regola il cursore**, **Regola il valore** e **Velocità del parlato**, la direzione del gesto determina la variazione, indipendentemente da quale dei due comandi venga eseguito: scorrendo verso l'alto o verso destra aumenti il valore, verso il basso o verso sinistra lo diminuisci. Questo vale per i gesti di scorrimento rettilinei da uno a quattro dita. Nelle lingue con scrittura da destra a sinistra, lo scorrimento verso sinistra aumenta il valore e quello verso destra lo diminuisce. Con altri gesti, scorciatoie da tastiera e comandi del display braille, **Sposta il controllo di lettura verso l'alto o indietro** aumenta il valore e **Sposta il controllo di lettura verso il basso o in avanti** lo diminuisce.
-- Anche il controllo di lettura **Scorri** segue la direzione del gesto rettilineo: verso l'alto o verso destra fa scorrere il contenuto in avanti, verso il basso o verso sinistra lo fa scorrere indietro. Nelle lingue con scrittura da destra a sinistra, lo scorrimento verso sinistra fa avanzare il contenuto e quello verso destra lo fa tornare indietro. Con altri gesti, scorciatoie da tastiera e comandi del display braille, **Sposta il controllo di lettura verso l'alto o indietro** fa scorrere in avanti e **Sposta il controllo di lettura verso il basso o in avanti** fa scorrere indietro.
+- Con il profilo dei gesti **Controlli di lettura**, scorrendo verso il basso e verso l'alto selezioni il controllo di lettura successivo e precedente, e scorrendo verso destra e verso sinistra ti sposti in base a esso. Consulta [](#gestures-profiles).
+- Nei controlli che modificano un valore, come **Regola il cursore**, **Regola il valore** e **Velocità del parlato**, la direzione del gesto determina la variazione, indipendentemente da quale dei due comandi venga eseguito: scorrendo verso l'alto o verso destra aumenti il valore, verso il basso o verso sinistra lo diminuisci. Questo vale per i gesti di scorrimento rettilinei da uno a quattro dita. Nelle lingue con scrittura da destra a sinistra, lo scorrimento verso sinistra aumenta il valore e quello verso destra lo diminuisce, a meno che **Gesti** > **Inverti i gesti nelle lingue da destra a sinistra** non sia disattivato. Con altri gesti, scorciatoie da tastiera e comandi del display braille, **Sposta il controllo di lettura verso l'alto o indietro** aumenta il valore e **Sposta il controllo di lettura verso il basso o in avanti** lo diminuisce.
+- Anche il controllo di lettura **Scorri** segue la direzione del gesto rettilineo: verso l'alto o verso destra fa scorrere il contenuto in avanti, verso il basso o verso sinistra lo fa scorrere indietro. Nelle lingue con scrittura da destra a sinistra, lo scorrimento verso sinistra fa avanzare il contenuto e quello verso destra lo fa tornare indietro, a meno che **Inverti i gesti nelle lingue da destra a sinistra** non sia disattivato. Con altri gesti, scorciatoie da tastiera e comandi del display braille, **Sposta il controllo di lettura verso l'alto o indietro** fa scorrere in avanti e **Sposta il controllo di lettura verso il basso o in avanti** fa scorrere indietro.
 
 SandFly annuncia il nome di ciascun controllo di lettura quando lo selezioni. Scorrendo verso destra e verso sinistra continui a spostarti per elemento, indipendentemente dal controllo selezionato, tranne quando utilizzi **Righe e colonne** in una tabella.
 
@@ -374,7 +375,7 @@ Vengono intercettati soltanto questi tasti quando non sono premuti insieme a Ctr
 - Riga successiva e precedente: entra nella parte corrente o torna al livello superiore.
 - Inizio e fine: prima o ultima parte dello stesso livello.
 - Attiva (punto 8 per impostazione predefinita): equivale al doppio tocco.
-- Pressione prolungata (Spazio con punto 8 per impostazione predefinita): indica la posizione della parte.
+- Pressione prolungata (Spazio con i punti 3 5 6 per impostazione predefinita): indica la posizione della parte.
 - Un tasto di cursor routing: raggiunge la parte dell'equazione corrispondente alla cella.
 - Indietro: termina l'esplorazione.
 
@@ -420,6 +421,22 @@ Se è presente una lista o una pagina scorrevole, **Scorri verso l'alto**, sopra
 **Indirizzi e numeri** elenca tutti gli indirizzi web, gli indirizzi e-mail, i numeri di telefono e i codici presenti, così come sono scritti, consentendoti ad esempio di copiare un numero di telefono anziché chiamarlo. Questa opzione compare solo se sono presenti elementi di questo tipo e li elenca tutti, indipendentemente dal valore di **Indirizzi e numeri da includere**. La loro individuazione può ritardare l'apertura della finestra fino a un secondo.
 
 La finestra può contenere al massimo 1.000 frammenti. Se il testo è più lungo, SandFly annuncia «Elenco limitato a» seguito dal numero di elementi. Per altri metodi di copia del testo, consulta [](#typing).
+
+### Leggere i widget delle app {#reading-app-widgets}
+
+**Widget delle app**, nelle impostazioni di SandFly, aggiunge widget di altre app, come le previsioni del tempo, le prossime partenze da una fermata o l'avanzamento di un download, in modo che SandFly ne legga il testo senza passare alla schermata Home. I widget non vengono mostrati sullo schermo.
+
+- **Aggiungi widget** elenca le app che hanno widget, poi i widget dell'app scelta. La prima volta, Android chiede se consentire a SandFly di creare widget e di accedere ai loro dati. Un widget con impostazioni, come la città di un widget meteo, le apre prima di essere aggiunto.
+- Ogni widget prende il nome dalla sua app e dal widget, ad esempio «Meteo: Previsioni». Ha le azioni **Mostra testo**, che mostra il suo testo in una finestra di dialogo, **Impostazioni del widget**, per i widget le cui impostazioni si possono modificare dopo l'aggiunta, **Rinomina** e **Rimuovi**. Scegliendo un widget vengono elencate le stesse azioni.
+- «Widget non disponibile» sotto un widget indica che la sua app al momento non lo mostra. Un widget la cui app viene disinstallata esce dall'elenco.
+
+Ogni widget ha un comando **Leggi widget**, ad esempio **Leggi widget: Meteo: Previsioni**, nella categoria **Widget delle app**, senza gesto né scorciatoia da tastiera finché non ne assegni uno. Legge il testo mostrato dal widget, nell'ordine delle sue viste, ad esempio «Fermata A, 12:05, Linea 4», e la descrizione delle icone senza testo. Di una lista in un widget vengono letti al massimo i primi 30 elementi. Un widget con una lista caricata dalla sua app può richiedere fino a 2,5 secondi. Quando il widget non mostra testo, SandFly annuncia «Nessun testo nel widget»; quando non può essere letto, «Widget non disponibile».
+
+Per aggiungere i widget a **Leggi stato**, attiva **Widget delle app** in **Preferenze di lettura** > **Lettura dello stato**. Consulta [](#verbosity-status-readout).
+
+Gli script leggono i widget con `sf.widgets`. Consulta [](#api-scripting).
+
+Un widget mostra ciò che la sua app ha inviato per ultimo; se un'app aggiorna il widget solo di tanto in tanto, anche lì le informazioni possono non essere aggiornate. **Widget delle app** non è disponibile sugli smartwatch e sui televisori.
 
 ### Impostazioni di navigazione {#reading-navigation-settings}
 

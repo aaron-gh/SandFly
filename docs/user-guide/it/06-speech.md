@@ -181,7 +181,9 @@ La schermata **Effetti vocali** contiene queste voci:
 - **Effetti separati per questa uscita**: compare per ogni opzione eccetto **Tutte le uscite**. Se lo attivi, l'uscita o il dispositivo usa un proprio preset, effetti e bande, inizialmente uguali a quelli usati prima. Se lo disattivi, un'uscita usa quelli di **Tutte le uscite** e un dispositivo Bluetooth quelli di **Bluetooth**. Le impostazioni proprie vengono conservate. È disattivato per impostazione predefinita.
 - **Preset**: **Piatto**, **Chiarezza**, **Potenziamento bassi**, **Riduzione bassi**, **Potenziamento alti**, **Riduzione alti**, **Caldo**, **Riduci asprezza**, **Riduci sibilanti**, **Altoparlante piccolo** o **Bassi profondi**, poi i preset che hai salvato. Un preset imposta bande ed effetti. Inizialmente le bande sono piatte e gli effetti disattivati. Se modifichi una banda o un effetto, **Preset** passa a **Personalizzato**.
 - **Salva come preset**: salva le bande e gli effetti in un preset con un nome. I preset salvati sono elencati per **Predefinito di SandFly** e per ogni profilo vocale. Puoi salvare fino a 50 preset.
-- **Preset salvati**: rinomina o elimina un preset salvato. Gli effetti vocali impostati con un preset restano in uso anche se lo elimini.
+- **Preset salvati**: elenca i preset salvati, seguiti da **Importa da file**. Scegli un preset per **Rinomina**, **Elimina** o **Esporta in file**, che salva il preset in un file. **Importa da file** aggiunge come preset salvato le bande e gli effetti di un file salvato con **Esporta in file**, con un nome che inizialmente è quello del file. Gli effetti vocali impostati con un preset restano in uso anche se lo elimini.
+- **Esporta in file**: salva in un file le bande e gli effetti dell'uscita o del dispositivo scelto, da usare su un altro telefono o con un'altra voce.
+- **Importa da file**: sostituisce le bande e gli effetti dell'uscita o del dispositivo scelto con quelli di un file salvato con **Esporta in file**. **Usa effetti vocali** ed **Effetti separati per questa uscita** non cambiano.
 - **Compressione dei bassi**, **Compressione della voce** e **Compressione degli acuti**: **Disattivato**, **Basso**, **Medio** o **Alto**. Ciascuna comprime la voce nella propria gamma, rispettivamente sotto 200 Hz, da 200 Hz a 4 kHz e sopra 4 kHz, e aumenta il livello per rendere più udibili le parti più deboli. **Bassi profondi** usa **Compressione dei bassi** su **Medio**.
 - **Equalizzatore**: un cursore per ogni banda: 64 Hz, 125 Hz, 250 Hz, 500 Hz, 1 kHz, 2 kHz, 3 kHz, 4 kHz, 6 kHz, 8 kHz e 16 kHz, ognuno da -12 dB a +12 dB.
 
@@ -258,18 +260,22 @@ Per aggiungere una voce:
 1. Vai in **Voce** > **Dizionario vocale**.
 2. Scegli **Aggiungi una sostituzione**.
 3. In **Testo**, inserisci il testo da trovare. In **Pronuncia come**, inserisci cosa dire al suo posto. Lascia **Pronuncia come** vuoto per omettere il testo.
-4. Per applicare la voce a una sola app, scegli **Tutte le app** sotto **App**, quindi scegli l'app.
-5. In **Motore di sintesi vocale**, scegli **Tutti i motori** o il motore a cui si applica la voce.
+4. Per applicare la voce a una sola app, scegli **App: Tutte le app**, quindi scegli l'app.
+5. In **Motore di sintesi vocale: Tutti i motori**, scegli **Tutti i motori** o il motore a cui si applica la voce.
 6. Scegli **Solo parole intere**, attivo per impostazione predefinita, per trovare solo parole intere, e **Espressione regolare** per trovare il testo corrispondente a un'espressione regolare. Consulta [](#speech-regular-expressions).
 7. Scegli **OK**.
 
 La schermata elenca **Tutte le app**, poi le app che hanno voci, per nome e con il numero di voci. Scegline una per aprire le relative voci. **Aggiungi una sostituzione** in quella schermata aggiunge una voce per l'app o per **Tutte le app**.
+
+**Tutte le app** e ogni app hanno le azioni di accessibilità **Elimina**, che dopo una conferma elimina le loro voci, ed **Esporta in file**, che salva solo le loro voci. **Tutte le app** ha anche **Importa da file**. Dopo **Elimina** su un'app, il focus passa all'app successiva, o a quella precedente se era l'ultima.
 
 Scegli una voce per accedere a **Modifica**, **Scegli un'app** e **Rimuovi**. **Scegli un'app** applica la voce a una sola app oppure a **Tutte le app**. Una voce per una sola app si applica quando l'ultima finestra mostrata appartiene a quell'app. Le voci si applicano nell'ordine in cui sono state aggiunte, indipendentemente dall'app.
 
 Una voce per un singolo motore di sintesi vocale si applica solo al testo pronunciato da quel motore. Può essere il motore di SandFly, quello a cui SandFly passa se un motore non funziona o quello di un profilo vocale che legge il testo, per esempio un profilo scelto in **Voce per il feedback dei comandi e la modifica del testo**, **Voce delle emoji** o **Voci per lingua**. Per quel motore, la voce sostituisce le voci di **Tutti i motori** che cercano lo stesso testo. Le voci per un singolo motore si applicano dopo quelle per tutti i motori.
 
 **Importa da file** ed **Esporta in file** caricano e salvano le voci in un file, insieme all'app e al motore di sintesi vocale di ciascuna voce. Consulta [](#api-item-files).
+
+**Ignora i segni diacritici e le forme delle lettere arabe**, disattivato per impostazione predefinita, fa sì che le voci senza **Espressione regolare** trovino il testo arabo senza i segni diacritici (tashkeel) e il tatweel, con أ, إ, آ e ٱ trattate come ا, e ى come ي. Una sola voce copre così tutti i modi in cui la parola è scritta, come أحمد, احمد e أَحْمَد. I segni diacritici dell'ultima lettera di una corrispondenza vengono sostituiti insieme alla corrispondenza; il testo circostante conserva i propri segni diacritici. L'impostazione si trova nella schermata **Dizionario vocale** quando SandFly o il dispositivo sono in arabo, o quando una voce contiene testo arabo.
 
 Per leggere il testo senza applicare le voci del dizionario, per esempio per ascoltare come il motore vocale pronuncia una parola, disattiva **Voce** > **Usa dizionario vocale**. SandFly conserva le voci. Il comando **Attiva o disattiva dizionario vocale**, nella categoria **Voce**, attiva o disattiva l'impostazione e dice «Dizionario vocale attivato» o «Dizionario vocale disattivato». Il dizionario dei simboli continua ad applicarsi anche quando il dizionario vocale è disattivato.
 
@@ -347,7 +353,7 @@ Il gruppo **Interruzione della voce** imposta cosa interrompe la voce:
 - **Interrompi la voce durante la digitazione**: stabilisce quando un carattere digitato su una tastiera fisica interrompe la voce. Le opzioni sono **Sempre**, l'opzione predefinita, **Nei campi di modifica** o **Sull'eco della tastiera**, solo quando l'eco della tastiera pronuncia il carattere o la parola che quel carattere conclude. La voce è assente sugli smartwatch.
 - **Interrompi la voce con Invio**: il tasto Invio su una tastiera fisica interrompe la voce. È attivo per impostazione predefinita. La voce è assente sugli smartwatch.
 - **Copri il sensore di prossimità per disattivare la voce**: coprendo il sensore di prossimità, interrompi la voce. È disattivato per impostazione predefinita. La voce è assente sui televisori e sui dispositivi senza un sensore di prossimità.
-- **Silenzioso durante la registrazione**: mentre un'app registra senza cuffie collegate, SandFly parla solo entro 2 secondi da un tocco, un gesto, la pressione di un tasto o un input braille. Le altre letture, per esempio le notifiche, vengono silenziate per evitare che finiscano nella registrazione. È disattivato per impostazione predefinita.
+- **Silenzioso durante la registrazione**: mentre un'app registra senza cuffie collegate, SandFly parla solo entro 2 secondi da un tocco, un gesto, la pressione di un tasto o un input braille. Le altre letture, per esempio le notifiche, e i suoni di SandFly vengono silenziati per evitare che finiscano nella registrazione. Le vibrazioni restano attive. È disattivato per impostazione predefinita.
 
 Su una tastiera fisica, tutti i tasti interrompono la voce tranne i modificatori, i tasti di blocco e quelli del volume. La interrompono anche tutte le scorciatoie con Ctrl, Alt o Meta. I caratteri digitati e Invio seguono le impostazioni descritte sopra. La barra spaziatrice, al di fuori di un campo modificabile, interrompe sempre la voce.
 
@@ -355,7 +361,7 @@ Mentre un'altra app registra dal microfono e durante le chiamate, SandFly contin
 
 Senza cuffie, SandFly smette di parlare quando un'app ha registrato mezzo secondo di input vocale, per esempio con la dettatura o un assistente vocale.
 
-Senza cuffie, se un'app inizia a registrare mentre tieni premuto un pulsante con un doppio tocco mantenendo il dito appoggiato, per esempio il pulsante dei messaggi vocali di WhatsApp, SandFly smette di parlare. Riprende solo se tocchi di nuovo lo schermo, esegui un gesto o premi un tasto, qualunque sia l'impostazione **Silenzioso durante la registrazione**. Sollevare il dito dal pulsante, come quando blocchi la registrazione in WhatsApp, non vale come nuovo tocco.
+Senza cuffie, se un'app inizia a registrare mentre tieni premuto un pulsante con un doppio tocco mantenendo il dito appoggiato, per esempio il pulsante dei messaggi vocali di WhatsApp, SandFly smette di parlare e non riproduce i suoni di ciò che omette. Riprende solo se tocchi di nuovo lo schermo, esegui un gesto o premi un tasto, qualunque sia l'impostazione **Silenzioso durante la registrazione**. Sollevare il dito dal pulsante, come quando blocchi la registrazione in WhatsApp, non vale come nuovo tocco.
 
 Lo schermo resta acceso mentre SandFly parla e il conteggio per lo spegnimento riparte quando la voce termina. Nella schermata di blocco, soltanto la voce dell'elemento selezionato e la descrizione delle immagini mantengono lo schermo acceso. La lettura delle notifiche non lo mantiene mai acceso. Quando lo schermo si spegne, per via del tasto di accensione o del timeout, la voce si interrompe.
 

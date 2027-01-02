@@ -1,6 +1,6 @@
 # Scrivi script per SandFly {#writing-sandfly-scripts}
 
-Questo documento è il riferimento dell'API di scripting di SandFly, versione 10. Uno script è un programma Lua che cambia il comportamento di SandFly in una singola app o in tutte le app, oppure aggiunge comandi a SandFly. Per installare e gestire gli script o crearne uno senza codice con il generatore di script, consulta il capitolo [Script ed etichette personalizzate](user-guide/en/21-scripts.md) della Guida utente di SandFly.
+Questo documento è il riferimento dell'API di scripting di SandFly, versione 14. Uno script è un programma Lua che cambia il comportamento di SandFly in una singola app o in tutte le app, oppure aggiunge comandi a SandFly. Per installare e gestire gli script o crearne uno senza codice con il generatore di script, consulta il capitolo [Script ed etichette personalizzate](user-guide/en/21-scripts.md) della Guida utente di SandFly.
 
 ## Panoramica {#overview}
 
@@ -12,7 +12,7 @@ Gli script funzionano su telefoni e tablet. Sono indisponibili su smartwatch e t
 *   Cambiare ciò che SandFly dice per un elemento, un annuncio, una notifica o per qualsiasi testo pronunciato, con gli [hook del parlato](#speech-hooks).
 *   Eseguire codice quando accade qualcosa, per esempio quando si apre un'app, si sposta il focus, cambia il testo, scorre un elenco o arriva una notifica. Consulta [Hook](#hooks).
 *   Aggiungere [comandi](#commands) eseguiti da un gesto, una scorciatoia da tastiera, il menu SandFly o un controllo di lettura, [controlli di lettura](#navigation) che spostano il focus tra elementi dello stesso tipo e [controlli di lettura con azioni](#reading-controls-with-actions) per l'elemento selezionato.
-*   Leggere lo schermo e interagire con esso: trovare elementi, fare clic, scorrere, digitare, toccare lo schermo, premere tasti e riconoscere testo in una parte dello schermo.
+*   Leggere lo schermo e interagire con esso: trovare elementi, fare clic, scorrere, digitare, toccare lo schermo, premere tasti, riconoscere testo in una parte dello schermo e leggere il testo dei [widget delle app](#widgets).
 *   Parlare, riprodurre suoni e toni, vibrare e mostrare testo su un display braille.
 *   Mostrare finestre di dialogo e finestre a tutto schermo, conservare dati e impostazioni, recuperare dati da Internet, tradurre testi, eseguire macro e comandi di SandFly, aprire app, link e pagine delle impostazioni e modificare impostazioni del dispositivo come il Wi-Fi o il volume.
 
@@ -27,7 +27,7 @@ Gli script funzionano su telefoni e tablet. Sono indisponibili su smartwatch e t
 
 ### Versioni dell'API {#api-versions}
 
-Questo documento descrive la versione 10 dell'API di scripting. `sf.apiVersion` restituisce la versione dell'API nell'installazione di SandFly che esegue lo script. Le funzionalità aggiunte dopo la versione 1 riportano la versione in cui sono state introdotte, per esempio *Versione 2*. Imposta `minApiVersion` nel manifest alla più alta versione indicata per le funzioni che lo script usa. Le versioni dalla 2 alla 10 aggiungono soltanto funzionalità alla versione 1. Tutte le funzionalità usate da uno script per la versione 1 conservano il comportamento originario.
+Questo documento descrive la versione 14 dell'API di scripting. `sf.apiVersion` restituisce la versione dell'API nell'installazione di SandFly che esegue lo script. Le funzionalità aggiunte dopo la versione 1 riportano la versione in cui sono state introdotte, per esempio *Versione 2*. Imposta `minApiVersion` nel manifest alla più alta versione indicata per le funzioni che lo script usa. Le versioni dalla 2 alla 14 aggiungono soltanto funzionalità alla versione 1. Tutte le funzionalità usate da uno script per la versione 1 conservano il comportamento originario, con due eccezioni. Dalla versione 11, `sf.clipboard.get()` restituisce a uno script per app specifiche ciò che hanno copiato altre app, come descritto in [Appunti](#clipboard), e restituisce `nil` per un contenuto contrassegnato come sensibile senza l'autorizzazione `passwords` e per un contenuto che non può essere letto, casi in cui prima generava un errore. Dalla versione 14, una macro senza l'autorizzazione `passwords` non riceve il testo di un contenuto degli appunti contrassegnato come sensibile.
 
 ## Scrivi il tuo primo script {#write-your-first-script}
 
@@ -193,13 +193,13 @@ Una chiamata che richiede un'autorizzazione assente genera l'errore «This scrip
 
 | Autorizzazione | Cosa consente |
 |---|---|
-| `screen` | Leggere lo schermo: `sf.screen`, i metodi degli [elementi](#items) che leggono lo schermo, `sf.speech.last()`, il riconoscimento del testo, `sf.chart.explore` e gli elementi passati a hook, comandi e azioni, che senza l'autorizzazione valgono `nil`. Consente gli hook `onFocus`, `onAnnouncement`, `onTextChange`, `onContentChange`, `onScroll`, `onSelectionChange`, `onClick`, `onLongClick` e `onInputFocus`. Uno script per tutte le app ne ha bisogno anche per sapere quale app è in primo piano: `sf.app()`, `onAppEnter`, `onAppLeave` e `onWindowChange`. Consente anche le azioni delle regole che leggono il testo di un elemento. |
+| `screen` | Leggere lo schermo: `sf.screen`, i metodi degli [elementi](#items) che leggono lo schermo, `sf.speech.last()`, il riconoscimento del testo, `sf.chart.explore`, *Versione 13:* `sf.widgets`, e gli elementi passati a hook, comandi e azioni, che senza l'autorizzazione valgono `nil`. Consente gli hook `onFocus`, `onAnnouncement`, `onTextChange`, `onContentChange`, `onScroll`, `onSelectionChange`, `onClick`, `onLongClick` e `onInputFocus`. Uno script per tutte le app ne ha bisogno anche per sapere quale app è in primo piano: `sf.app()`, `onAppEnter`, `onAppLeave` e `onWindowChange`. Consente anche le azioni delle regole che leggono il testo di un elemento. |
 | `actions` | Agire sullo schermo: le azioni degli elementi, `item:focus()`, `item:setText()`, `item:tap()` e gli altri tocchi, `sf.screen.click`, `sf.touch`, `sf.keys.type`, `sf.keys.press`, le azioni delle regole diverse dalla lettura vocale e `buttonActions`. |
 | `speech` | `sf.speak`, `sf.message`, `sf.speech.stop`, `sf.braille.show`, `sf.feedback.mute`, le regole che modificano un elemento, `sf.rules`, la modifica del parlato da un hook del parlato e l'hook `onSpeech`. |
-| `passwords` | Il testo dei campi password, negli elementi e negli eventi. Senza questa autorizzazione quel testo vale `nil`. |
+| `passwords` | Il testo dei campi password, negli elementi e negli eventi, e *Versione 11:* dei contenuti degli appunti contrassegnati come sensibili, come una password copiata, in `sf.clipboard`. Senza questa autorizzazione quel testo vale `nil`. *Versione 14:* mentre SandFly può leggere un contenuto di questo tipo, una macro si ferma a un passaggio con `{clipboard}` o la cui condizione dipende da esso, non viene eseguita quando la sua condizione dipende da esso e attende a **Attendi finché** un altro contenuto degli appunti. |
 | `input` | I comandi con un proprio `gesture`, `keys`, `menu` o `control`, `sf.bind`, `sf.unbind`, `navigation`, `readingControls`, `sf.commands.run`, `sf.keys.passAll`, l'hook `onActions` e le azioni nelle regole. *Versione 6:* i comandi che non hanno assegnazioni proprie possono essere eseguiti senza autorizzazione. Prima tutti i comandi richiedevano `input`. |
 | `network` | `sf.fetch` e `sf.translate`. |
-| `clipboard` | `sf.clipboard`. |
+| `clipboard` | `sf.clipboard`. *Versione 11:* uno script per app specifiche riceve anche ciò che hanno copiato altre app, mentre una delle sue app è in primo piano. |
 | `system` | `sf.system`, `sf.resume`, `sf.device.setVolume`, `sf.device.setRingerMode`, `sf.device.set` e `sf.device.media`. |
 | `notifications` | L'hook `onNotification`, che riceve le notifiche di ogni app. |
 | `events` | L'hook `onEvent`, che riceve ogni evento di accessibilità di ogni app, compresa la digitazione. |
@@ -437,7 +437,7 @@ SandFly conserva gli ultimi 500 elementi usati da uno script. Usarne uno precede
 
 ## Attesa {#waiting}
 
-Alcune chiamate attendono una risposta: le finestre di dialogo, `sf.fetch`, `sf.sleep`, le azioni sugli elementi, i tocchi e i tasti, `sf.commands.run`, `sf.screen.waitFor`, il riconoscimento del testo, `sf.translate`, `sf.speech.last`, `sf.device.set`, `sf.system.openApp`, le azioni di sistema, `sf.playSound` e `sf.speak` quando usi l'opzione `wait`.
+Alcune chiamate attendono una risposta: le finestre di dialogo, `sf.fetch`, `sf.sleep`, le azioni sugli elementi, i tocchi e i tasti, `sf.commands.run`, `sf.screen.waitFor`, il riconoscimento del testo, `sf.translate`, `sf.speech.last`, `sf.widgets.text`, `sf.device.set`, `sf.system.openApp`, le azioni di sistema, `sf.playSound` e `sf.speak` quando usi l'opzione `wait`.
 
 Uno script può attendere soltanto dove SandFly lo esegue come attività: il file principale, gli hook, esclusi i quattro hook del parlato e il gestore che restituisce le azioni in `onActions`, i comandi, le azioni, i timer, le callback delle finestre di dialogo e le funzioni passate a `sf.run`. Mentre un'attività attende, le altre attività dello script vengono eseguite. Anche le coroutine create dallo script possono attendere, all'interno di un'attività.
 
@@ -831,7 +831,7 @@ sf.message('Keys go to the game')
 *   `values` è un record di testi che i passaggi usano come `{name}`, ad esempio `{ text = item.text }`. Può contenere fino a 200 nomi, ciascuno di massimo 64 caratteri tra lettere, cifre, `.`, `-` e `_`, con valori di massimo 10.000 caratteri. La macro dispone anche dei valori conservati dalle macro dello script con **Imposta valore**, **Scarica link**, **Traduci testo** e **Chiedi all'AI**.
 *   Genera un errore nelle schermate di SandFly, per un file che non contiene macro e per una macro che esegue **Attiva o disattiva tutti gli script** o **Attiva o disattiva l'input da tastiera di SandFly**.
 
-Lo script deve avere le autorizzazioni richieste dai passaggi. Occorrono `screen` per i passaggi e le verifiche che leggono lo schermo, usano `{item}` o verificano il valore `item`, e `screen` e `actions` per i passaggi che premono un elemento, lo tengono premuto, gli danno il focus o eseguono un'azione su di esso. Occorrono `actions` per toccare una posizione, digitare testo o premere tasti, `speech` per pronunciare testo e `input` per eseguire comandi, insieme alle autorizzazioni richieste dai singoli comandi come per [`sf.commands.run`](#run-sandfly-commands). Occorrono `system` per aprire app, link, pagine delle impostazioni e il pannello di condivisione, impostare volume, modalità suoneria o controlli del dispositivo, premere tasti multimediali, impostare timer e sveglie, chiamare, inviare messaggi e aprire la fotocamera, `clipboard` per copiare testo, usare `{clipboard}` o verificare il valore `clipboard`, `dialogs` per mostrare un messaggio, `network` per scaricare un link o tradurre testo e `network` e `system` per chiedere all'AI.
+Lo script deve avere le autorizzazioni richieste dai passaggi. Occorrono `screen` per i passaggi e le verifiche che leggono lo schermo, usano `{item}` o verificano il valore `item`, e `screen` e `actions` per i passaggi che premono un elemento, lo tengono premuto, gli danno il focus o eseguono un'azione su di esso. Occorrono `actions` per toccare una posizione, digitare testo o premere tasti, `speech` per pronunciare testo e `input` per eseguire comandi, insieme alle autorizzazioni richieste dai singoli comandi come per [`sf.commands.run`](#run-sandfly-commands). Occorrono `system` per aprire app, link, pagine delle impostazioni e il pannello di condivisione, impostare volume, modalità suoneria o controlli del dispositivo, premere tasti multimediali, impostare timer e sveglie, chiamare, inviare messaggi e aprire la fotocamera, `clipboard` per copiare testo, usare `{clipboard}` o verificare il valore `clipboard`, `passwords` per usare o verificare un contenuto degli appunti contrassegnato come sensibile, `dialogs` per mostrare un messaggio, `network` per scaricare un link o tradurre testo e `network` e `system` per chiedere all'AI.
 
 **`sf.macros.stop()`** interrompe una macro avviata da questo script.
 
@@ -967,7 +967,7 @@ sf.ui.window({
 
 ### Moduli {#forms}
 
-Un modulo è `{ title, items, onClose, activity }`. `items` è una lista da 1 a 50 elementi. Alla chiusura del modulo viene chiamato `onClose` con i valori. Per `activity` consulta [Finestre in un'attività](#windows-in-an-activity). Ogni elemento ha un `type`, un `id` (univoco nel modulo, `item1`, `item2` e così via se omesso) e in genere una `label`. Qualsiasi elemento può avere `enabled = false` o `visible = false`.
+Un modulo è `{ title, items, onClose, activity }`. `items` è una lista da 1 a 50 elementi, in cui una `row` conta come un elemento e ciascun elemento al suo interno come un altro. Alla chiusura del modulo viene chiamato `onClose` con i valori. Per `activity` consulta [Finestre in un'attività](#windows-in-an-activity). Ogni elemento ha un `type`, un `id` (univoco nel modulo, `item1`, `item2` e così via se omesso) e in genere una `label`. Qualsiasi elemento può avere `enabled = false` o `visible = false`.
 
 | Tipo | Altri campi |
 |---|---|
@@ -979,6 +979,7 @@ Un modulo è `{ title, items, onClose, activity }`. `items` è una lista da 1 a 
 | `items` | *Versione 2.* Righe da aprire, per esempio le note di un blocco note. `items` contiene fino a 5.000 valori o record `{ value, label }` (500 prima di SandFly 27.0), `empty` è il testo mostrato quando non ce ne sono e `actions` contiene i nomi delle azioni per ogni riga, nel menu **Azioni** di SandFly. `onSelect` viene chiamato con il valore di una riga al doppio tocco, `onLongPress` alla pressione prolungata e `onAction` con l'azione e il valore della riga. |
 | `slider` | *Versione 2.* `min`, `max` e `step`, rispettivamente 0, 100 e 1 se omessi, fino a 10.000 incrementi. `value` vale `min` se omesso. È disponibile anche `onChange`. |
 | `button` | `onClick`. Con `close = true` il modulo si chiude dopo la chiamata. |
+| `row` | *Versione 12.* `items`, da 2 a 5 elementi dei tipi `button`, `label`, `edit` e `switch`, mostrati uno accanto all'altro in una riga. Ognuno ha il proprio `id` (*id della riga*`_1`, *id della riga*`_2` e così via se omesso) per `form:get`, `form:set` e `form:focus` e le proprie funzioni. Scorrendo li attraversi da sinistra a destra, poi passi alla riga successiva. `enabled` e `visible` della riga valgono per tutti i suoi elementi. |
 
 Se un elemento `list` o `items` è più alto del modulo, puoi scorrerlo all'interno del modulo.
 
@@ -990,8 +991,8 @@ Un modulo ha i metodi seguenti.
 *   `form:set(id, changes)` cambia un elemento. Puoi cambiare `value`, `label`, `hint`, `items`, `actions`, `empty`, `min`, `max`, `step`, `enabled` e `visible`.
 *   `form:close()` chiude il modulo. `form.closed` vale `true` dopo la chiusura.
 *   `form:wait()` [attende](#waiting) che il modulo si chiuda e restituisce i valori.
-*   `form:add(item, options)` *Versione 2* aggiunge un elemento in fondo o dopo l'elemento con ID `options.after` e restituisce l'ID del nuovo elemento. In un modulo che contiene già 50 elementi non aggiunge nulla.
-*   `form:remove(id)` *Versione 2* rimuove un elemento.
+*   `form:add(item, options)` *Versione 2* aggiunge un elemento in fondo o dopo l'elemento con ID `options.after` e restituisce l'ID del nuovo elemento. Non aggiunge nulla quando il modulo supererebbe i 50 elementi. Dopo un elemento di una riga, aggiunge l'elemento dopo la riga.
+*   `form:remove(id)` *Versione 2* rimuove un elemento, oppure una `row` con i suoi elementi.
 *   `form:focus(id)` *Versione 2* sposta il focus di SandFly su un elemento o sulla prima riga di una lista `items`.
 *   `form:setTitle(title)` *Versione 2* cambia il titolo.
 
@@ -1007,14 +1008,64 @@ local form = sf.ui.dialog({
 local values = form:wait()
 ```
 
+```lua
+-- Version 12: playback buttons in one row, with functions defined before.
+sf.ui.window({
+  title = 'Player',
+  items = {
+    { type = 'row', id = 'controls', items = {
+      { type = 'button', id = 'previous', label = 'Previous', onClick = previousTrack },
+      { type = 'button', id = 'play', label = 'Play', onClick = play },
+      { type = 'button', id = 'next', label = 'Next', onClick = nextTrack },
+    } },
+  },
+})
+```
+
 [examples/notepad.lua](scripting/examples/notepad.lua) è un blocco note. Una finestra elenca le note, un doppio tocco su una nota la apre in una finestra propria e dal menu Azioni puoi copiarla o eliminarla.
 
 ## Appunti {#clipboard}
 
 Queste funzioni richiedono l'autorizzazione `clipboard`.
 
-*   **`sf.clipboard.get()`** restituisce il testo negli appunti oppure `nil`.
-*   **`sf.clipboard.set(text)`** inserisce testo negli appunti. Un testo vuoto svuota gli appunti.
+*   **`sf.clipboard.get()`** restituisce il testo negli appunti oppure `nil`. Da Android 10, Android consente a SandFly di leggere gli appunti solo mentre una delle sue finestre ha il focus o mentre è in uso la sua tastiera; negli altri casi `get()` restituisce `nil`. *Versione 11:* uno script per app specifiche, con una di esse in primo piano, riceve anche il testo dell'ultima copia dall'avvio di SandFly o di Shizuku, fino a 10.000 caratteri e non se è contrassegnata come sensibile, mentre il telefono è sbloccato e la cronologia degli appunti aggiunge le copie dalle altre app (**Aggiungi le copie dalle altre app** nelle sue **Impostazioni**, che richiede Shizuku). Subito dopo la pressione del pulsante Copia di un'app, può trattarsi ancora della copia precedente. *Versione 11:* senza l'autorizzazione `passwords`, `get()` restituisce `nil` per un contenuto contrassegnato come sensibile, come una password copiata.
+*   **`sf.clipboard.set(text)`** inserisce testo negli appunti e lo aggiunge alla cronologia degli appunti. Un testo vuoto svuota gli appunti.
+*   **`sf.clipboard.save()`** *Versione 11.* restituisce ciò che si trova negli appunti, per `restore`, senza aggiungerlo alla cronologia degli appunti: il testo e la formattazione HTML, oppure il fatto che gli appunti sono vuoti. Con un'altra app in primo piano, e per appunti vuoti, richiede quanto richiede `get()` con un'altra app in primo piano e omette la formattazione più lunga di 10.000 caratteri. Restituisce `nil` quando non può stabilire cosa si trova negli appunti e per un contenuto che non è solo testo, come un'immagine, o più lungo di quanto restituisce `get()`. Senza l'autorizzazione `passwords`, un contenuto contrassegnato come sensibile viene restituito senza il testo; SandFly conserva i 16 più recenti per `restore`.
+*   **`sf.clipboard.restore(saved)`** *Versione 11.* ripristina ciò che ha restituito `save()`, senza aggiungerlo alla cronologia degli appunti, e restituisce `true`. Lascia gli appunti invariati e restituisce `false` per `nil`, per un contenuto contrassegnato come sensibile che SandFly non conserva più e per appunti vuoti quando dopo `save()` non è stato copiato né inserito nulla. Qualsiasi altro valore genera un errore.
+
+```lua
+local copy = sf.screen.find({ contentDescription = 'Copy' })
+if copy then
+  local saved = sf.clipboard.save()
+  copy:click()
+  sf.sleep(500)
+  sf.speak(sf.clipboard.get() or 'Nothing copied')
+  sf.clipboard.restore(saved)
+end
+```
+
+La versione per Google Play legge le copie nelle altre app tramite il componente aggiuntivo di SandFly. Con un componente aggiuntivo precedente, finché non viene aggiornato, `get()` e `save()` restituiscono `nil` con un'altra app in primo piano e la cronologia degli appunti aggiunge il contenuto ripristinato da `restore()`.
+
+## Widget {#widgets}
+
+*Versione 13.* Queste funzioni richiedono l'autorizzazione `screen`. Leggono i widget aggiunti in **Widget delle app** nelle impostazioni di SandFly, che uno script non può aggiungere né rimuovere. Consulta il capitolo [Esplorare e leggere lo schermo](user-guide/en/02-reading.md) della Guida utente di SandFly.
+
+*   **`sf.widgets.list()`** restituisce una lista dei widget, nell'ordine di **Widget delle app**: `{ id, name, package, available }`. `name` è il nome del widget in **Widget delle app**, `package` il nome del pacchetto della sua app e `available` vale `false` quando al momento il widget non può essere letto, per esempio quando la sua app non lo mostra.
+*   **`sf.widgets.text(id)`** [attende](#waiting) e restituisce il testo mostrato dal widget, una riga per ogni testo nell'ordine delle sue viste, un testo vuoto quando non ne mostra alcuno oppure `nil` quando non può essere letto. Di una lista in un widget restituisce i primi 30 elementi. Il testo viene troncato a 3.000 caratteri. Un widget con una lista caricata dalla sua app può richiedere fino a 2,5 secondi. Un `id` che non si trova in `sf.widgets.list()` genera un errore.
+
+Un widget mostra ciò che la sua app ha inviato per ultimo, che può essere meno recente di quanto mostra l'app.
+
+```lua
+sf.onCommand('nextBus', function()
+  for _, widget in ipairs(sf.widgets.list()) do
+    if widget.package == 'com.example.transit' then
+      local text = sf.widgets.text(widget.id)
+      sf.speak(text and text:match('[^\n]+') or 'No departures')
+      return
+    end
+  end
+end)
+```
 
 ## Sistema {#system}
 
@@ -1286,7 +1337,7 @@ SandFly disattiva lo script dopo 5 errori in un minuto o quando supera il tempo 
 *   Uno script può usare 32 MB di memoria. `string.rep` può creare testo fino a 8 MB.
 *   SandFly controlla tempo e memoria ogni 10.000 istruzioni Lua e interrompe la chiamata con un errore che `pcall` non può intercettare. Una singola chiamata a una funzione di libreria, per esempio una ricerca di corrispondenze su un testo lungo con più `.-` o `.*`, viene eseguita fino alla fine. Usa quindi pattern semplici sui testi lunghi.
 *   Un manifest può contenere fino a 500 regole, di cui 100 con `match`, 50 comandi, 20 voci di navigazione e 20 controlli di lettura. Una regola può contenere fino a 10 azioni, un'azione fino a 10 passaggi e `read` fino a 12 parti.
-*   Uno script può aggiungere 200 regole, avere contemporaneamente 100 timer, 8 richieste, 8 finestre di dialogo e finestre a schermo intero e 2 operazioni di riconoscimento del testo, e conservare 524.288 caratteri nei dati memorizzati.
+*   Uno script può aggiungere 200 regole, avere contemporaneamente 100 timer, 8 richieste, 8 finestre di dialogo e finestre a schermo intero 2 operazioni di riconoscimento del testo e 4 letture di widget, e conservare 524.288 caratteri nei dati memorizzati.
 *   Il testo per il parlato e le finestre di dialogo viene troncato a 20.000 caratteri, il testo braille a 1.000, i messaggi del log a 4.000 e i testi per `sf.text` a 10.000. Le chiavi in `sf.storage` possono contenere da 1 a 200 caratteri. Le chiavi delle impostazioni e gli ID dei comandi possono contenerne fino a 64.
 *   Un file `.lua` può arrivare a 1 MB. Un file `.zip` può arrivare a 5 MB e contenere fino a 200 file, per un totale di 5 MB dopo l'estrazione. Le letture di `sf.readFile`, `sf.files` e dei file delle macro arrivano fino a 1 MB.
 

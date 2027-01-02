@@ -19,6 +19,15 @@ Per elencare i comandi di' «Guida». SandFly apre **Panoramica dei comandi voca
 
 **Attiva comandi vocali** si trova anche nella categoria **Azioni di sistema**, perciò puoi eseguirlo con una scorciatoia da tastiera o una voce di menu. Per aggiungerlo al menu SandFly, consulta [](#commands-edit-menu).
 
+### Digitare un comando {#voice-commands-typed}
+
+**Digita un comando in braille** e **Digita un comando sulla tastiera**, nel gruppo **Azioni di sistema** di **Comandi**, ricevono un comando vocale come testo invece che come parlato. Per impostazione predefinita nessuno dei due ha un gesto o una scorciatoia da tastiera. Il testo viene eseguito come le stesse parole pronunciate, con lo stesso feedback vocale: nomi dei comandi, nomi di macro, menu personalizzati e comandi degli script, comandi vocali personalizzati, frasi come «chiama Anna» o «apri Telegram», sequenze di comandi e il servizio AI quando **Comprendi i comandi vocali con l'AI** è attivo. Consulta [](#voice-commands-phrases). I comandi digitati non richiedono il microfono e non sono disponibili mentre lo schermo è bloccato.
+
+- **Digita un comando in braille** mostra la superficie braille su tutto lo schermo. Consulta [](#braille-commands-command-line).
+- **Digita un comando sulla tastiera** apre un campo nella parte superiore dello schermo per una tastiera fisica. SandFly annuncia ogni carattere digitato. Backspace elimina l'ultimo carattere, Up Arrow e Down Arrow passano ai comandi digitati in precedenza, più vecchi e più recenti, e Enter esegue il comando. Escape chiude il campo senza eseguirlo e SandFly annuncia «Inserimento comando chiuso». Mentre il campo è aperto, i tasti non arrivano all'app sullo schermo, eccetto i tasti premuti con il tasto SandFly, Ctrl, Meta o Left Alt. Toccare lo schermo, l'apertura di un'altra app e lo spegnimento dello schermo chiudono il campo.
+
+SandFly conserva gli ultimi 20 comandi digitati in braille o sulla tastiera finché SandFly non si arresta. Non vengono salvati.
+
 ### Che cosa puoi dire {#voice-commands-phrases}
 
 SandFly interpreta ciò che dici in quest'ordine:

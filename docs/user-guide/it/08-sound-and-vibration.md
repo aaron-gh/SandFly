@@ -11,6 +11,7 @@ Il gruppo **Suoni** di **Suono e vibrazione** contiene queste impostazioni:
 - **Feedback audio**: riproduce i suoni di SandFly. È attivo per impostazione predefinita. Se lo disattivi, continuano a essere riprodotte le vibrazioni.
 - **Volume feedback audio**: il volume dei suoni, da 5 a 100 percento con incrementi di 5. Il valore predefinito è 50 percento. Attiva il cursore per inserire una percentuale esatta.
 - **Temi audio**: apre i temi sonori installati, i suoni dei controlli e l'audio 3D. Consulta [](#sound-themes).
+- **I suoni di finestre di dialogo e popup sostituiscono Cambio di finestra**: quando il tema sonoro riproduce **Finestra di dialogo aperta**, **Popup aperto** o **Popup chiuso** per una nuova finestra, il suono **Cambio di finestra** non viene riprodotto per quella finestra. La vibrazione **Cambio di finestra** viene comunque riprodotta. È disattivato per impostazione predefinita. Consulta [](#sound-themes-event-sounds).
 
 Il comando **Attiva o disattiva feedback audio (earcon)**, nella categoria **Voce**, attiva o disattiva **Feedback audio**. Ha una scorciatoia da tastiera predefinita. Consulta [](#appendix-keyboard-shortcuts).
 
@@ -48,7 +49,9 @@ I suoni, con i nomi mostrati in **Singoli suoni e vibrazioni** e nell'elenco dei
 | **Tocco di un'area vuota** | Il dito tocca una parte dello schermo priva di elementi. |
 | **Clic** | Viene attivato un elemento. I tasti delle tastiere sullo schermo sono privi del suono e della vibrazione del clic. |
 | **Pressione prolungata** | Tocchi e tieni premuto un elemento. |
+| **Trascinamento iniziato**, **Elemento trascinato rilasciato** e **Trascinamento annullato** | Un'app avvia, rilascia o annulla un trascinamento, con **Preferenze di lettura** > **Annuncia il trascinamento** su **Riproduci suono** o **Riproduci suono e leggi**. Lo segnalano solo le app che usano il trascinamento di Android, su Android 12L e versioni successive. Nessuna vibrazione integrata. |
 | **Scorrimento** | Scorre un elenco. |
+| **Avanzamento modificato** | Una barra di avanzamento seguita da SandFly, per esempio quella selezionata, avanza. Il tono sale con l'avanzamento. Viene riprodotto al massimo ogni 250 ms. Nessuna vibrazione integrata. |
 | **Ingresso in un elenco** e **Uscita da un elenco** | La selezione entra in un elenco o ne esce. |
 | **Azione completata o fine raggiunta** | Un'azione termina o la selezione raggiunge la fine di un elenco. |
 | **Cambio di finestra** | Si apre una nuova finestra o schermata. |
@@ -61,16 +64,22 @@ I suoni, con i nomi mostrati in **Singoli suoni e vibrazioni** e nell'elenco dei
 | **Errore ortografico** | Una parola scritta in modo errato. |
 | **Link** | Un link nel testo. |
 | **Testo formattato** | Testo formattato, per esempio in grassetto. |
+| **Campo password** | Il focus passa a un campo password. Viene riprodotto insieme al suono della selezione. Nessuna vibrazione integrata. |
+| **Campo obbligatorio** | Il focus passa a un campo che l'app indica come obbligatorio, su Android 16 e versioni successive. Viene riprodotto insieme al suono della selezione. Nessuna vibrazione integrata. |
 | **Emoji** | Dopo un'emoji, con **Preferenze di lettura** > **Dopo i nomi delle emoji** su **Riproduci un suono**. Un tema sonoro può aggiungere una vibrazione, assente nel tema integrato. Consulta [](#verbosity-emoji). |
-| **Schermo spento** e **Schermo attivato** | Lo schermo si spegne o si accende, in qualsiasi modalità della suoneria. **Schermo spento** viene riprodotto con **Preferenze di lettura** > **Schermo acceso e spento** > **Quando lo schermo si spegne** > **Schermo spento** su **Riproduci suono**. **Schermo attivato** viene riprodotto quando lo schermo si accende, prima dello sblocco. Assenti sugli smartwatch. Consulta [](#verbosity-screen-on-off). |
-| **Sblocco** | Il telefono viene sbloccato, con **Preferenze di lettura** > **Schermo acceso e spento** > **Quando il telefono viene sbloccato** > **Dispositivo sbloccato** su **Riproduci suono**. Un tema sonoro può fornire suono e vibrazione, assenti nel tema integrato. Assente sugli smartwatch. |
+| **Schermo spento** e **Schermo attivato** | Lo schermo si spegne o si accende, in qualsiasi modalità della suoneria. **Schermo spento** viene riprodotto con **Preferenze di lettura** > **Schermo acceso e spento** > **Quando lo schermo si spegne** > **Schermo spento** su **Riproduci suono** o **Riproduci suono e leggi**. **Schermo attivato** viene riprodotto quando lo schermo si accende, prima dello sblocco. Assenti sugli smartwatch. Consulta [](#verbosity-screen-on-off). |
+| **Sblocco** | Il telefono viene sbloccato, con **Preferenze di lettura** > **Schermo acceso e spento** > **Quando il telefono viene sbloccato** > **Dispositivo sbloccato** su **Riproduci suono** o **Riproduci suono e leggi**. Un tema sonoro può fornire suono e vibrazione, assenti nel tema integrato. Assente sugli smartwatch. |
 | **Schermo nascosto** e **Schermo mostrato** | Lo schermo viene nascosto o mostrato di nuovo. Consulta [](#display). |
 | **Caricamento** | È in corso il caricamento di una descrizione o di un altro risultato. |
 | **Caricamento del modello AI sul dispositivo** | È in corso il caricamento del modello di IA sul dispositivo. |
-| **Modalità di navigazione attiva** e **Modalità di navigazione disattivata** | La modalità di navigazione si attiva o si disattiva, con **Preferenze di lettura** > **Annuncia attivazione e disattivazione della modalità navigazione** su **Riproduci suono**. Consulta [](#web). |
-| **Tastiera aperta** e **Tastiera chiusa** | Una tastiera sullo schermo si apre o si chiude, con **Preferenze di lettura** > **Annuncia tastiera mostrata o nascosta** su **Riproduci suono**. |
+| **Modalità di navigazione attiva** e **Modalità di navigazione disattivata** | La modalità di navigazione si attiva o si disattiva, con **Preferenze di lettura** > **Annuncia attivazione e disattivazione della modalità navigazione** su **Riproduci suono** o **Riproduci suono e leggi**. Consulta [](#web). |
+| **Tastiera aperta** e **Tastiera chiusa** | Una tastiera sullo schermo si apre o si chiude, con **Preferenze di lettura** > **Annuncia tastiera mostrata o nascosta** su **Riproduci suono** o **Riproduci suono e leggi**. |
 | **Notifica di SandFly** | SandFly pubblica una notifica su un canale di notifica privo di suono. |
-| **Carica completa** | La batteria è completamente carica, con **Preferenze di lettura** > **Annuncia la carica completa** su **Riproduci suono**. Consulta [](#verbosity-announcements). |
+| **Notifica ignorata** e **Tutte le notifiche cancellate** | Ignori una notifica, oppure tutte con **Cancella tutto** nell'area notifiche. Richiede l'accesso alle notifiche per SandFly. Le notifiche rimosse dalla loro app o da un tocco non riproducono nulla. Nessuna vibrazione integrata. |
+| **Carica completa** | La batteria è completamente carica, con **Preferenze di lettura** > **Annuncia la carica completa** su **Riproduci suono** o **Riproduci suono e leggi**. Consulta [](#verbosity-announcements). |
+| **Ricarica iniziata** e **Ricarica interrotta** | Un caricatore viene collegato o scollegato, con **Preferenze di lettura** > **Annuncia inizio o fine della ricarica** su **Riproduci suono** o **Riproduci suono e leggi**. Nessuna vibrazione integrata. Consulta [](#verbosity-announcements). |
+| **Batteria in esaurimento** | Il livello della batteria scende alla soglia di avviso di batteria scarica del telefono. Nessuna vibrazione integrata. |
+| **Attività rapide terminate** | Le Attività rapide terminano perché non è stato eseguito in tempo alcun gesto delle Attività rapide. Viene riprodotto con la vibrazione del clic. Consulta [](#gestures-quick-tasks). |
 | **Menu circolare** | Le voci del menu circolare, con otto note. |
 | **Display braille connesso**, **Display braille disconnesso**, **Comando braille non riuscito**, **Scorrimento braille automatico attivo**, **Scorrimento braille automatico disattivato** e **Tastiera braille calibrata** | Eventi dei display braille e della tastiera braille. Consulta [](#braille). |
 | Da **Suono del controllo: pulsante** a **Suono del controllo: elemento dell'albero** | Suoni dei controlli, uno per ciascun tipo di controllo. Consulta [](#sound-control-sounds). |
@@ -100,6 +109,8 @@ Un tema sonoro può aggiungere una vibrazione a questo suono, che nel tema integ
 #### Tic durante lo scorrimento {#sound-scroll-ticks}
 
 Quando scorri un elenco con due dita, SandFly riproduce un tic leggero per ogni elemento che oltrepassi. Se trascini lentamente, i tic sono più distanziati. Se trascini velocemente, sono più ravvicinati. Negli elenchi che non comunicano i propri elementi, viene riprodotto un tic ogni 48 dp di scorrimento. Il primo tic viene riprodotto appena il trascinamento raggiunge l'app. Il suono di scorrimento accompagna i tic, al massimo una volta ogni 250 ms, e il suo tono sale dall'inizio alla fine dell'elenco. Quando scorre SandFly, viene riprodotto solo il suono di scorrimento.
+
+Durante la riproduzione di contenuti multimediali, gli scorrimenti non eseguiti con un dito non riproducono il suono di scorrimento. Mentre un'app riproduce altro audio, per esempio un messaggio vocale, o registra dal microfono al di fuori di una chiamata, gli scorrimenti che l'app esegue da sola non riproducono il suono di scorrimento; gli scorrimenti dei comandi di SandFly lo riproducono comunque. Mentre un pulsante che ha avviato una registrazione è tenuto premuto con un doppio tocco e pressione, gli scorrimenti non riproducono alcun suono.
 
 ### Disattiva singoli suoni e vibrazioni {#sound-individual}
 
@@ -188,7 +199,7 @@ Sotto i suoni integrati, **Suoni** elenca gli eventi privi di suono integrato. P
 - **Modifica del testo**: **Testo eliminato**, se elimini più di un carattere alla volta, e **Testo tagliato**, **Testo copiato** e **Testo incollato**, per i comandi **Taglia**, **Copia** e **Incolla** di SandFly.
 - **Spostamento nel testo**: **Spostamento per carattere**, **Spostamento per parola**, **Spostamento per riga** e **Spostamento per paragrafo**. In un campo di testo in modifica, il suono viene riprodotto al posto di **Punto di inserimento spostato**.
 - **Elemento selezionato**: **Intestazione**, **Testo in grassetto** e **Testo in corsivo** (testo con una parte in grassetto o corsivo), **Elemento disattivato**, **Selezionato** e **Non selezionato** (caselle di controllo e pulsanti di opzione), **Interruttore attivo** e **Interruttore disattivo** (interruttori e pulsanti di attivazione) e **Primo elemento di un elenco** e **Ultimo elemento di un elenco**. Vengono riprodotti insieme al suono della selezione. **Selezionato**, **Non selezionato**, **Interruttore attivo** e **Interruttore disattivo** vengono riprodotti anche quando un clic cambia lo stato e quando un riquadro delle impostazioni rapide comunica il nuovo stato dopo il clic. L'ultimo elemento di un elenco conta solo quando l'app comunica il numero di elementi.
-- **Modifiche dello schermo**: **Finestra di dialogo aperta**, **Popup aperto** e **Popup chiuso**, per menu a comparsa, elenchi a discesa e opzioni di un'app sulla schermata Home, **Espanso** e **Compresso**, quando un clic espande o comprime un elemento, e **Avanzamento completato**, quando una barra di avanzamento seguita da SandFly raggiunge 100%. **Popup chiuso** viene riprodotto solo per le finestre a comparsa che hanno una finestra propria. Le finestre a comparsa della tastiera sullo schermo sono prive di entrambi i suoni.
+- **Modifiche dello schermo**: **Finestra di dialogo aperta**, **Popup aperto** e **Popup chiuso**, per menu a comparsa, elenchi a discesa e opzioni di un'app sulla schermata Home, **Espanso** e **Compresso**, quando un clic espande o comprime un elemento, e **Avanzamento completato**, quando una barra di avanzamento seguita da SandFly raggiunge 100%. **Popup chiuso** viene riprodotto solo per le finestre a comparsa che hanno una finestra propria. Le finestre a comparsa della tastiera sullo schermo sono prive di entrambi i suoni. Con **Suono e vibrazione** > **I suoni di finestre di dialogo e popup sostituiscono Cambio di finestra** attivo, un cambio di finestra per cui viene riprodotto **Finestra di dialogo aperta**, **Popup aperto** o **Popup chiuso** non riproduce il suono **Cambio di finestra**.
 - **SandFly**: **SandFly attivato** e **SandFly disattivato**, **Voce attivata** e **Voce disattivata** (comando **Attiva o disattiva feedback vocale**), **Tocco diretto attivato** e **Tocco diretto disattivato**, **Traduzione automatica attivata** e **Traduzione automatica disattivata** (controllo di lettura **Traduzione automatica**) e **Voce tradotta**, quando la traduzione automatica traduce la voce o una notifica.
 
 #### Scegli suoni da una cartella {#sound-themes-folder}
@@ -227,7 +238,7 @@ Per il formato completo dei file, con tutti i nomi dei suoni e delle vibrazioni,
 
 ### Suoni e vibrazioni dei controlli {#sound-control-sounds}
 
-Con i suoni dei controlli attivi, quando selezioni un controllo senti il suono e la vibrazione del suo tipo al posto di quelli della selezione, e SandFly omette il tipo di controllo, per esempio «pulsante». Sono disponibili suoni per pulsanti, caselle di controllo (compresi interruttori e pulsanti di attivazione), pulsanti di opzione, campi modificabili, elenchi a discesa, cursori, immagini, orologi, schede, voci di menu e voci di elenco e, nelle pagine web, link ed elementi ad albero.
+Con i suoni dei controlli attivi, quando selezioni un controllo senti il suono e la vibrazione del suo tipo al posto di quelli della selezione, e SandFly omette il tipo di controllo, per esempio «pulsante». Sono disponibili suoni per pulsanti, caselle di controllo (compresi interruttori e pulsanti di attivazione), pulsanti di opzione, campi modificabili, elenchi a discesa, cursori, barre di avanzamento, immagini, orologi, schede, voci di menu e voci di elenco e, nelle pagine web, link ed elementi ad albero.
 
 Per attivare i suoni dei controlli:
 
@@ -267,6 +278,7 @@ I suoni dei controlli provengono dalla posizione del controllo sullo schermo, pe
 - **Reimposta l'audio di accessibilità dopo le chiamate**: consulta [](#sound-calls).
 - **Canale audio di SandFly**: il volume a cui vengono riprodotti la voce e i suoni. Consulta [](#sound-speech-volume).
 - **Attenuazione automatica audio**: consulta [](#sound-ducking).
+- **Livello di attenuazione automatica audio**: consulta [](#sound-ducking).
 - **Mantieni attivi i dispositivi Bluetooth** e **Livello del rumore di mantenimento**: consulta [](#sound-bluetooth-keep-awake).
 - **Audio a bassa latenza**: consulta [](#sound-low-latency).
 
@@ -318,6 +330,13 @@ Il comando **Voce sull'auricolare**, nella categoria **Voce**, imposta **Canale 
 ### Abbassa gli altri audio mentre SandFly parla {#sound-ducking}
 
 **Uscita audio** > **Attenuazione automatica audio** abbassa il volume degli altri audio, per esempio la musica, mentre SandFly parla. È attivo per impostazione predefinita. Il controllo di lettura **Attenuazione automatica audio** e il comando **Attenuazione automatica audio**, nella categoria **Voce**, lo attivano e lo disattivano.
+
+**Uscita audio** > **Livello di attenuazione automatica audio** imposta di quanto viene abbassato l'altro audio:
+
+- **Predefinito del sistema**, l'opzione predefinita: Android abbassa l'altro audio di una quantità fissa. Alcune app invece vanno in pausa.
+- Da **Volume multimediale 90%** a **Volume multimediale 5%**: mentre vengono riprodotti contenuti multimediali e SandFly parla, SandFly abbassa il volume multimediale a quella percentuale del suo valore e lo ripristina 0,5 secondi dopo la fine della voce. Il volume multimediale resta almeno a un livello. Se tu o un'app modificate il volume multimediale mentre è abbassato, resta il nuovo volume. Se SandFly si arresta mentre il volume è abbassato, lo ripristina al successivo avvio, a meno che il volume non sia cambiato. Quando **Canale audio di SandFly** è impostato su **Volume multimediale**, viene usata invece l'attenuazione di Android, perché abbassare il volume multimediale abbasserebbe anche la voce. Consulta [](#sound-speech-volume).
+
+Per mantenere il volume dell'altro audio, disattiva **Attenuazione automatica audio**.
 
 Gli altri audio mantengono il volume mentre la voce di SandFly viene riprodotta su un'altra uscita, per esempio quando ascolti la voce sull'altoparlante del telefono e la musica su un altoparlante Bluetooth. Consulta [](#sound-output-device) e [](#sound-speaker-devices).
 

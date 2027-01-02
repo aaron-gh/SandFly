@@ -222,6 +222,8 @@ Mentre la ricerca di app è aperta, i tasti non raggiungono l'app sullo schermo.
 
 Per la ricerca di app in braille, consulta [](#braille-commands-apps).
 
+Per digitare un comando vocale sulla tastiera, consulta [](#voice-commands-typed).
+
 ### Pratica con la tastiera {#keyboards-practice}
 
 Quando la pratica con la tastiera è attiva, SandFly annuncia ogni tasto premuto e il comando corrispondente senza eseguirlo. I tasti non raggiungono le app. Usa questa modalità per imparare i tasti della tastiera e le scorciatoie della tua mappa.
@@ -256,7 +258,7 @@ La scorciatoia predefinita di **Attiva o disattiva modalità navigazione** è:
 | Mappa a tasto singolo per telefoni con tastiera | Tasto SandFly premuto due volte oppure tasto SandFly + Q se il tasto SandFly è Alt |
 | Mappa a una mano per telefoni con tastiera | Tasto SandFly tenuto premuto |
 
-SandFly annuncia «Modalità navigazione on» o «Modalità navigazione off». Per riprodurre un suono, imposta **Preferenze di lettura** > **Annuncia attivazione e disattivazione della modalità navigazione** su **Riproduci suono**.
+SandFly annuncia «Modalità navigazione on» o «Modalità navigazione off». Per riprodurre un suono, imposta **Preferenze di lettura** > **Annuncia attivazione e disattivazione della modalità navigazione** su **Riproduci suono**, oppure su **Riproduci suono e leggi** per entrambi.
 
 Nelle mappe per telefoni con tastiera, i comandi che nelle altre mappe richiedono la modalità navigazione funzionano anche senza. Nella mappa a tasto singolo per telefoni con tastiera, la modalità navigazione cambia la funzione delle lettere. B, C, D, I, K, L, R, T, U, V, X e i tasti numerici da 1 a 6 spostano la selezione come nella modalità navigazione della mappa SandFly. H, F, E e G spostano rispettivamente per intestazione, controllo, campo di modifica ed elemento grafico, sia dentro sia fuori dalla modalità navigazione. Il tasto SandFly premuto con una di queste lettere esegue la scorciatoia assegnata alla lettera fuori dalla modalità navigazione, per esempio tasto SandFly + B per andare in fondo allo schermo e tasto SandFly + K per spostarti in base al controllo di lettura. In modalità navigazione, K e Shift + K corrispondono a **Vai al link successivo, secondo tasto** e **Vai al link precedente, secondo tasto** in **Scorciatoie da tastiera**. La mappa a una mano per telefoni con tastiera usa le stesse lettere. Per spostarti all'indietro tieni premuta la lettera invece di premere Shift insieme alla lettera, per esempio tieni premuto B per tornare al pulsante precedente. Per eseguire la scorciatoia di una lettera fuori dalla modalità navigazione, disattiva la modalità. Consulta [](#keyboards-phones).
 
@@ -451,7 +453,7 @@ Se Sym è il tasto SandFly, con Sym non puoi accedere al livello dei simboli del
 - **Digitazione con tasto premuto**: stabilisce cosa digita un tasto tenuto premuto con la tastiera SandFly.
 - **Caratteri con doppia pressione**: stabilisce cosa digita un tasto premuto due volte con la tastiera SandFly. Consulta [](#keyboards-double-press).
 - **Il doppio spazio inserisce un punto**: con la tastiera SandFly, premendo Space due volte dopo una parola digiti un punto e uno spazio. È disattivata per impostazione predefinita.
-- **Input braille**, **Pressioni dei tasti braille** e **Tasti braille**: con la tastiera SandFly, sei tasti digitano celle braille. **Input braille** è disattivata per impostazione predefinita. Consulta [](#keyboards-braille-input).
+- **Input braille**, **Pressioni dei tasti braille** e **Tasti braille**: sei tasti digitano celle braille. **Input braille** è disattivata per impostazione predefinita. Consulta [](#keyboards-braille-input).
 - **Contrazioni UEB** e **Abbreviazioni**: con la tastiera SandFly, Space o Enter dopo un'abbreviazione digita il testo per cui sta, per esempio today per td. **Contrazioni UEB** è disattivata per impostazione predefinita. Consulta [](#keyboards-abbreviations).
 - **Correzione automatica**, **Suggerimenti di parole**, **Suggerimenti della parola successiva**, **Pronuncia suggerimento**, **Invio digita il suggerimento pronunciato**, **Lingua dell'elenco di parole** e **Elimina parole apprese**: correzioni e suggerimenti per la parola che stai digitando con la tastiera SandFly e per le parole che più probabilmente la seguono. **Correzione automatica**, **Suggerimenti di parole** e **Suggerimenti della parola successiva** sono disattivate per impostazione predefinita. Consulta [](#keyboards-word-suggestions).
 - **Lingue della tastiera**: le lingue tra cui puoi passare con Ctrl + Space sulla tastiera SandFly. Per impostazione predefinita non ne è selezionata alcuna. Consulta [](#keyboards-languages).
@@ -507,7 +509,7 @@ Le doppie pressioni non si applicano nei campi password.
 
 #### Input braille {#keyboards-braille-input}
 
-Con **Digitazione** > **Tastiera fisica** > **Input braille** attiva, sei tasti della tastiera fisica svolgono la funzione di tasti braille e la tastiera SandFly li usa per digitare in braille. Le celle sono interpretate con la tabella e il grado della tastiera braille, quindi il braille contratto funziona come sullo schermo. Consulta [](#braille-keyboard-languages). L'input braille è disattivato per impostazione predefinita.
+Con **Digitazione** > **Tastiera fisica** > **Input braille** attiva, sei tasti della tastiera fisica svolgono la funzione di tasti braille e digitano in braille nei campi di testo. Da Android 13 in poi funziona con qualsiasi tastiera in uso; fino ad Android 12 richiede la tastiera SandFly. Le celle sono interpretate con la tabella e il grado della tastiera braille, quindi il braille contratto funziona come sullo schermo. Consulta [](#braille-keyboard-languages). L'input braille è disattivato per impostazione predefinita.
 
 **Tasti braille** stabilisce quali tasti corrispondono ai punti:
 
@@ -540,6 +542,8 @@ Un'abbreviazione digitata in minuscolo si espande così com'è. Se la digiti con
 Per annullare un'espansione, premi Backspace subito dopo. Torna l'abbreviazione così come l'hai digitata, con lo spazio, e SandFly annuncia «td, espansione annullata».
 
 Con **Pronuncia suggerimento** attiva, la tastiera legge il testo dell'abbreviazione mentre la digiti. **Correzione automatica** lascia le abbreviazioni come le hai digitate. Le abbreviazioni non vengono usate nei campi per password, indirizzi di posta elettronica, indirizzi web e numeri, né in quelli impostati senza suggerimenti.
+
+Con **Braille** > **Tastiera braille** > **Espandi le abbreviazioni** attiva, anche la tastiera braille sullo schermo espande le tue abbreviazioni, senza le contrazioni UEB. Consulta [](#braille-keyboard-abbreviations).
 
 #### Cercare emoji e scegliere simboli {#keyboards-emoji}
 
@@ -611,7 +615,7 @@ Se non hai i tasti freccia, usa i comandi **Suggerimento di parola successivo**,
 
 Per digitare in più lingue con la tastiera SandFly, seleziona almeno due lingue in **Digitazione** > **Tastiera fisica** > **Lingue della tastiera**. Sono le stesse lingue degli elenchi di parole.
 
-Mentre digiti in un campo di testo con la tastiera SandFly, Ctrl + Space passa alla lingua successiva e Ctrl + Shift + Space a quella precedente. SandFly pronuncia il nome della lingua, per esempio «Español». La lingua diventa quella di **Lingua dell'elenco di parole**. La correzione automatica e i suggerimenti usano quindi le sue parole, come il controllo ortografico mentre **Lingua del controllo ortografico** è impostata su **Lingua dell'elenco di parole**.
+Mentre digiti in un campo di testo con la tastiera SandFly, Ctrl + Space passa alla lingua successiva e Ctrl + Shift + Space a quella precedente. SandFly pronuncia il nome della lingua, per esempio «Español». La lingua diventa quella di **Lingua dell'elenco di parole**. La correzione automatica e i suggerimenti usano quindi le sue parole, come il controllo ortografico mentre **Lingua del controllo ortografico** è impostata su **Lingua dell'elenco di parole**. L'eco tastiera dei caratteri e delle parole che digiti ed elimini viene letto con la voce della lingua, se la lingua è in **Voce** > **Voci per lingua** e **Cambia lingua automaticamente** è attiva. Consulta [](#speech-voices-by-language).
 
 Da Android 14 in poi, la tastiera SandFly ha una voce per ognuna di queste lingue nel selettore delle tastiere di Android. Il layout della tastiera fisica cambia con la lingua. Se la **Lingua dell'elenco di parole** non è selezionata tra le lingue della tastiera, passa alla prima lingua selezionata. Per una tastiera senza un proprio layout, Android sceglie quello della lingua, per esempio il layout spagnolo per Español. Per sceglierne un altro, apri **Digitazione** > **Tastiera fisica** > **Impostazioni della tastiera fisica di Android**, seleziona la tastiera e scegli un layout per ciascuna lingua della tastiera SandFly. Puoi cambiare lingua anche scegliendo una lingua della tastiera SandFly nel selettore delle tastiere di Android. Nelle versioni precedenti di Android, per ogni lingua resta in uso lo stesso layout scelto nelle impostazioni di Android.
 

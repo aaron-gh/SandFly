@@ -75,7 +75,7 @@ In memoria può esserci un solo modello dell'AI sul dispositivo alla volta. Se i
 - **Traduci il testo già nella lingua di destinazione in**. Scegli una seconda lingua per il testo che è già nella lingua di destinazione oppure **Non tradurre** (impostazione predefinita). Per esempio, una persona di lingua inglese che legge in tedesco e in inglese può scegliere il tedesco. Compare solo quando **Traduci da** è su **Rileva lingua**.
 - **Inverti le lingue** scambia le lingue di **Traduci da** e **Traduci in**. SandFly annuncia la nuova coppia. Compare solo quando in **Traduci da** è scelta una lingua.
 
-Con **Sul dispositivo (ML Kit)**, gli elenchi mostrano le lingue supportate dalla traduzione sul dispositivo. La lingua viene rilevata sul telefono. Al primo utilizzo SandFly può dire «Download del rilevamento della lingua in corso. Riprova tra un momento.»
+Con **Sul dispositivo (ML Kit)**, gli elenchi mostrano le lingue supportate dalla traduzione sul dispositivo. La lingua viene rilevata sul telefono. Il baschiro compare solo con **Google Cloud Translation**, **Microsoft Translator** e un **Servizio AI** che non sia un modello sul telefono. Al primo utilizzo SandFly può dire «Download del rilevamento della lingua in corso. Riprova tra un momento.»
 
 ### Lingue sul dispositivo {#translation-on-device}
 

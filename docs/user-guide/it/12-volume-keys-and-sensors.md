@@ -1,6 +1,6 @@
 ## Tasti del volume e sensori {#buttons}
 
-**Tasti del volume**, nelle impostazioni di SandFly, determina che cosa fanno questi tasti quando SandFly è attivo: regolare i cursori, spostare il cursore di testo, eseguire comandi e dare riscontro ai cambiamenti di volume. L'ultima sezione elenca le funzioni che utilizzano i sensori del telefono.
+**Tasti del volume**, nelle impostazioni di SandFly, determina che cosa fanno questi tasti quando SandFly è attivo: regolare i cursori, spostare il cursore di testo, spostarsi nel testo, eseguire comandi e dare riscontro ai cambiamenti di volume. L'ultima sezione elenca le funzioni che utilizzano i sensori del telefono.
 
 ### Regolare il volume della voce con i tasti del volume {#buttons-speech-volume}
 
@@ -12,8 +12,11 @@ Premendo insieme entrambi i tasti del volume sblocchi il tocco quando è bloccat
 
 - **I tasti del volume regolano i cursori**: quando un cursore ha il focus, Volume su e Volume giù ne cambiano il valore al posto del volume e SandFly pronuncia il nuovo valore. Tieni premuto un tasto per continuare a cambiare il valore. Disattivato per impostazione predefinita.
 - **I tasti del volume spostano il cursore**: quando un campo di testo ha il focus, Volume su sposta il cursore indietro di un carattere, Volume giù lo sposta avanti e SandFly pronuncia il carattere. Disattivato per impostazione predefinita.
+- **I tasti del volume si spostano nel testo**: mentre il controllo di lettura è **Caratteri**, **Parole**, **Righe**, **Frasi** o **Paragrafi**, Volume su passa al carattere, alla parola, alla riga, alla frase o al paragrafo precedente e Volume giù al successivo, come gli scorrimenti verso l'alto e verso il basso con quel controllo di lettura. In un campo di testo sposta il cursore. Lo stesso vale mentre ti sposti nel testo di un elemento con l'impostazione di navigazione, per esempio con **Successivo per impostazione di navigazione** su una tastiera. Con qualsiasi altro controllo di lettura, i tasti del volume cambiano il volume. Disattivato per impostazione predefinita.
 
-Se a un tipo di pressione del tasto è assegnato un comando (vedi [](#buttons-commands)), le pressioni eseguono i rispettivi comandi. Una pressione senza comando regola il cursore o sposta il cursore di testo al termine della pressione, al posto di cambiare il volume.
+Quando un cursore ha il focus, **I tasti del volume regolano i cursori** ha la precedenza; in un campo di testo, **I tasti del volume si spostano nel testo** ha la precedenza su **I tasti del volume spostano il cursore**.
+
+Se a un tipo di pressione del tasto è assegnato un comando (vedi [](#buttons-commands)), le pressioni eseguono i rispettivi comandi. Una pressione senza comando regola il cursore, si sposta nel testo o sposta il cursore di testo al termine della pressione, al posto di cambiare il volume.
 
 Se il focus è altrove o lo schermo è spento, i tasti cambiano il volume come di consueto. Con un dito sullo schermo o durante la lettura continua, continuano a cambiare il volume della voce.
 
@@ -60,7 +63,7 @@ Entrambe le impostazioni lasciano i tasti ad Android a schermo spento, durante u
 
 ### Ignorare i tasti del volume nelle app {#buttons-ignored-apps}
 
-**Ignora i tasti del volume nelle app** elenca le app, ognuna con una casella di controllo. Quando un'app selezionata è in primo piano, SandFly lascia ad Android ogni pressione e rilascio dei tasti del volume. Le pressioni non eseguono comandi, non cambiano il volume della voce nemmeno con un dito sullo schermo, non regolano i cursori e non spostano il cursore di testo. **SandFly gestisce ogni pressione dei tasti del volume** e **Nascondi il pannello del volume** non si applicano. Usa questa impostazione per le app che gestiscono direttamente i tasti del volume, ad esempio un altro lettore di schermo. Quando il tocco è bloccato, premere entrambi i tasti lo sblocca comunque (vedi [](#touch-lock)). **Pressione del tasto del volume per riprendere** continua a far riprendere SandFly quando è in pausa (vedi [](#pause-resume)). Per impostazione predefinita non è selezionata alcuna app.
+**Ignora i tasti del volume nelle app** elenca le app, ognuna con una casella di controllo. Quando un'app selezionata è in primo piano, SandFly lascia ad Android ogni pressione e rilascio dei tasti del volume. Le pressioni non eseguono comandi, non cambiano il volume della voce nemmeno con un dito sullo schermo, non regolano i cursori, non si spostano nel testo e non spostano il cursore di testo. **SandFly gestisce ogni pressione dei tasti del volume** e **Nascondi il pannello del volume** non si applicano. Usa questa impostazione per le app che gestiscono direttamente i tasti del volume, ad esempio un altro lettore di schermo. Quando il tocco è bloccato, premere entrambi i tasti lo sblocca comunque (vedi [](#touch-lock)). **Pressione del tasto del volume per riprendere** continua a far riprendere SandFly quando è in pausa (vedi [](#pause-resume)). Per impostazione predefinita non è selezionata alcuna app.
 
 ### Usare le scorciatoie dei tasti del volume a schermo spento {#buttons-screen-off}
 
@@ -89,14 +92,16 @@ Sui telefoni Samsung e su alcuni altri modelli, premere un tasto del volume ment
 
 - **Disattivato**.
 - **Tono**: un breve tono a ogni scatto, riprodotto al volume che stai cambiando.
-- **Voce**: il volume cambiato e il suo nuovo livello, ad esempio «Il volume di Musica è impostato su 60 percento.», dopo l'ultimo scatto. È l'opzione predefinita.
+- **Voce**: il nuovo livello e il volume cambiato, ad esempio «60 per cento, volume Musica», dopo l'ultimo scatto. È l'opzione predefinita. Se lo stesso volume cambia di nuovo entro 3 secondi, SandFly dice solo il livello, ad esempio «50 per cento». Il nome viene ripetuto per un altro volume o dopo una pausa.
 - **Tono e voce**.
 
 Se usi il tono, **Silenzia il tono durante la riproduzione multimediale** lo disattiva mentre un'app riproduce contenuti multimediali. Se usi la voce, **Silenzia la voce durante la riproduzione multimediale** disattiva l'annuncio durante la riproduzione; **Interrompi la voce per annunciare il volume** interrompe il parlato in corso per annunciare il volume. Per impostazione predefinita le due opzioni relative alla riproduzione multimediale sono disattivate e **Interrompi la voce per annunciare il volume** è attivo.
 
+Se usi la voce, **Leggi le modifiche del volume con lo schermo bloccato** annuncia il volume mentre è visibile la schermata di blocco. Se è disattivata, le modifiche del volume nella schermata di blocco non vengono annunciate; il tono, se scelto, viene comunque riprodotto. Attivata per impostazione predefinita.
+
 Se usi la voce, **Cambia il volume della voce senza annuncio durante il parlato** omette l'annuncio quando i tasti cambiano il volume della voce mentre SandFly parla o ha del parlato in coda, così la lettura continua al nuovo volume. Le pressioni che si susseguono entro un secondo formano una sola sequenza, che resta senza annuncio anche dopo la fine del parlato. Se hai scelto il tono, viene comunque riprodotto. Sono annunciate le pressioni con un dito sullo schermo, le pressioni mentre SandFly tace e le modifiche dal pannello del volume o dalle app. Fuori dalla lettura continua i tasti cambiano il volume della voce mentre SandFly parla soltanto con **I tasti del volume cambiano il volume della voce durante la lettura** attivo. Disattivato per impostazione predefinita.
 
-Le modifiche effettuate da SandFly, ad esempio con un comando del volume, non producono feedback. Le modifiche di altre app lo producono. Durante una chiamata o quando SandFly è in pausa non viene riprodotto il tono.
+Le modifiche effettuate da SandFly, ad esempio con un comando del volume, non producono feedback. Le modifiche di altre app lo producono. Durante una telefonata e mentre squilla una chiamata non vengono riprodotti né il tono né l'annuncio. Durante una chiamata in un'app o quando SandFly è in pausa non viene riprodotto il tono.
 
 ### Sensori {#buttons-sensors}
 

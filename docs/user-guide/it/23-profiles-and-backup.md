@@ -11,7 +11,7 @@ Un profilo contiene solo le impostazioni che hai modificato al suo interno. Tutt
 Puoi usare un profilo in due modi.
 
 - **Usa ora** applica il profilo ovunque finché non ne interrompi l'uso. Puoi usare un solo profilo alla volta in questo modo. Consulta [](#profiles-use).
-- **Usa automaticamente** e **App** applicano il profilo nei contenuti web, durante la lettura continua, mentre modifichi il testo, in modalità di selezione, nelle app che scegli o mentre è visibile una tastiera che hai scelto. Consulta [](#profiles-automatic).
+- **Usa automaticamente** e **App** applicano il profilo nei contenuti web, durante la lettura continua, mentre modifichi il testo, in modalità di selezione, mentre sono visualizzati i comandi braille, nelle app che scegli o mentre è visibile una tastiera che hai scelto. Consulta [](#profiles-automatic).
 
 Un profilo può contenere le impostazioni principali di SandFly, della tastiera braille e del display braille, tra cui gesti, scorciatoie da tastiera, profili dei gesti e profilo dei gesti in uso. Il profilo esclude le chiavi API, la licenza di SandFly Pro, l'ora dell'ultima verifica degli aggiornamenti, gli script installati e le loro impostazioni, le bozze dei temi sonori e lo stato del telefono, per esempio quali tutorial e finestre sono già stati mostrati.
 
@@ -69,6 +69,7 @@ Nella schermata del profilo trovi queste opzioni.
 - **Usa automaticamente** > **Lettura continua** applica il profilo durante la lettura continua, per esempio con **Leggi dall'alto**.
 - **Usa automaticamente** > **Modifica del testo** applica il profilo quando il focus è in un campo di modifica o sulla tastiera usata per scriverci.
 - **Usa automaticamente** > **Modalità di selezione del testo** applica il profilo quando è attiva la modalità di selezione. Consulta [](#typing-select-text).
+- **Usa automaticamente** > **Comandi braille** applica il profilo mentre i comandi braille sono visualizzati sullo schermo, compresi la ricerca di app e **Trova testo** avviati da lì. Smette quando i comandi braille si chiudono, anche quando si chiudono per la tastiera braille. Richiede Android 11 o successivo. Consulta [](#braille-commands).
 - **App** > **Aggiungi app** applica il profilo mentre è visibile l'app che scegli. Per togliere un'app, selezionala e scegli **Rimuovi**.
 - **Tastiere** > **Aggiungi tastiera** applica il profilo mentre è visibile la tastiera che scegli. L'elenco contiene le tastiere abilitate nelle impostazioni di Android. Per togliere una tastiera, selezionala e scegli **Rimuovi**.
 
@@ -169,9 +170,9 @@ In una schermata con un elenco, **Esporta in file** salva tutti gli elementi del
 2. Seleziona **Importa da file**.
 3. Scegli il file di elementi.
 
-SandFly importa tutti gli elementi del file, qualunque sia la schermata da cui li importi. Se importi dalla schermata **Gesti**, i gesti del primo profilo del file vengono applicati allo schema in uso. Il profilo stesso non viene aggiunto all'elenco. Consulta [](#gestures-files). SandFly dice che cosa ha importato, per esempio «Importato: 2 macro, 1 profilo dei gesti». Un elemento importato sostituisce quello dello stesso tipo con lo stesso nome, senza distinzione tra maiuscole e minuscole. Gli altri elementi rimangono disponibili. Le voci dei dizionari sostituiscono quelle con lo stesso testo da cercare nella stessa app. I caratteri braille personalizzati sostituiscono quelli con lo stesso testo nella stessa tabella braille. I comandi vocali personalizzati sostituiscono quelli con la stessa frase. Le mappe dei tasti importate sono sempre mappe personalizzate.
+SandFly importa tutti gli elementi del file, qualunque sia la schermata da cui li importi. Se importi dalla schermata **Gesti**, i gesti del primo profilo del file vengono applicati allo schema in uso. Il profilo stesso non viene aggiunto all'elenco. Consulta [](#gestures-files). SandFly dice che cosa ha importato, per esempio «Importato: 2 macro, 1 profilo dei gesti». Un elemento importato sostituisce quello dello stesso tipo con lo stesso nome, senza distinzione tra maiuscole e minuscole. Gli altri elementi rimangono disponibili. Le voci dei dizionari sostituiscono quelle con lo stesso testo da cercare nella stessa app e nello stesso motore di sintesi vocale. Se una di queste voci ha una sostituzione diversa, SandFly chiede prima: **Sostituisci** importa al loro posto le voci del file, **Mantieni esistenti** conserva le voci di questo telefono e importa solo le altre voci. I caratteri braille personalizzati sostituiscono quelli con lo stesso testo nella stessa tabella braille. I comandi vocali personalizzati sostituiscono quelli con la stessa frase. Le mappe dei tasti importate sono sempre mappe personalizzate.
 
-Dopo l'importazione, SandFly elenca gli elementi esclusi, per esempio comandi, gesti, tasti e impostazioni sconosciuti ed espressioni regolari rifiutate. Se scegli un file di impostazioni, SandFly dice «Questo è un file di impostazioni. Importalo con Backup e ripristino > Importa impostazioni».
+Dopo l'importazione, SandFly elenca gli elementi esclusi, per esempio comandi, gesti, tasti e impostazioni sconosciuti ed espressioni regolari rifiutate. Se scegli un file di impostazioni, SandFly dice «Questo è un file di impostazioni. Importalo con Backup e ripristino > Importa impostazioni». I file di elementi sono testo UTF-8; SandFly non importa un file con un'altra codifica e dice «Questo file non è testo UTF-8 e non è stato importato». I messaggi su un file non importato o sugli elementi esclusi compaiono in una finestra di dialogo.
 
 #### Condividere elementi nella directory di SandFly {#profiles-item-directory}
 

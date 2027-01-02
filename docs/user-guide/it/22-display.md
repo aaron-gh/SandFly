@@ -1,6 +1,6 @@
 ## Display, panoramica e impostazioni rapide {#display}
 
-Nelle impostazioni di SandFly, **Display** permette di regolare l'indicatore dello stato attivo, le animazioni dello schermo e lo sfondo di SandFly. Questo capitolo spiega anche come nascondere lo schermo, regolarne la luminosità, usare la **Panoramica** delle app recenti di SandFly, lo schermo diviso e il pannello **Impostazioni rapide** di SandFly.
+Nelle impostazioni di SandFly, **Display** permette di regolare l'indicatore dello stato attivo, le animazioni dello schermo, la luminosità dello schermo mentre SandFly è disattivato e lo sfondo di SandFly. Questo capitolo spiega anche come nascondere lo schermo, regolarne la luminosità, usare la **Panoramica** delle app recenti di SandFly, lo schermo diviso e il pannello **Impostazioni rapide** di SandFly.
 
 ### Modificare l'indicatore dello stato attivo {#display-focus-indicator}
 
@@ -55,6 +55,8 @@ Il controllo di lettura **Luminosità** modifica la luminosità di sistema dello
 2. Scorri verso l'alto per aumentare la luminosità o verso il basso per diminuirla.
 
 Ogni passo corrisponde al 10 per cento della scala del cursore di sistema. SandFly annuncia il nuovo livello, per esempio «Luminosità 40 percento.» Per modificare la luminosità SandFly deve poter modificare le impostazioni di sistema. La prima volta apre la schermata di Android, dove puoi attivare **Consenti modifica impostazioni di sistema**. Il nome dell'opzione può variare in base al dispositivo. Quando la luminosità adattiva è attiva, SandFly dice «Disattiva la luminosità adattiva per modificare la luminosità.»
+
+Se la luminosità è inferiore al 10 per cento, quando disattivi SandFly o lo metti in pausa SandFly la aumenta, così lo schermo resta visibile, e la ripristina quando SandFly torna in funzione. Il livello aumentato è quello che lo schermo aveva prima che il controllo di lettura **Luminosità** o il cursore della luminosità delle impostazioni rapide di SandFly lo abbassassero l'ultima volta, altrimenti la metà della scala del cursore di sistema. Se cambi la luminosità mentre SandFly è disattivato, SandFly lascia il tuo livello. Per mantenere la luminosità com'è, disattiva **Display** > **Aumenta la luminosità mentre SandFly è disattivato o in pausa**. L'impostazione è attiva per impostazione predefinita. Non cambia nulla mentre la luminosità adattiva è attiva o senza l'autorizzazione a modificare le impostazioni di sistema.
 
 ### Usare SandFly come sfondo {#display-wallpaper}
 

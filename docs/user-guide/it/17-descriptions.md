@@ -130,6 +130,7 @@ Questi comandi si trovano nella categoria **Descrizioni di immagini e schermo** 
 - **Leggi testo nell'immagine** e **Leggi testo sullo schermo**: leggono il testo nell'elemento con il focus o sull'intero schermo. Consulta [](#descriptions-read-text).
 - **Leggi sottotitoli** e **Leggi sottotitoli nell'elemento selezionato**: attivano o disattivano la lettura dei sottotitoli. Consulta [](#descriptions-subtitles).
 - **Condividi immagine dell'elemento selezionato** e **Condividi screenshot**: acquisiscono l'elemento con il focus o l'intero schermo e aprono la schermata di condivisione di Android per inviare l'immagine a un'altra app. Richiedono Android 11 o successivo. Le finestre protette appaiono nere nell'immagine.
+- **Salva screenshot dell'elemento selezionato**: salva uno screenshot dell'elemento con il focus come immagine PNG in Pictures/Screenshots, dove la galleria lo mostra insieme agli altri screenshot. SandFly dice «Screenshot salvato» oppure «Screenshot non riuscito». Richiede Android 11 o successivo. Da Android 14 in poi, invece di salvare l'immagine di una finestra protetta SandFly dice «Questa app blocca gli screenshot»; prima di Android 14 le finestre protette appaiono nere nell'immagine.
 - **Segnala la risposta AI**: apre una segnalazione con l'ultimo testo fornito da un modello AI, ad esempio una descrizione o una risposta. Consulta [](#help).
 
 Con SandFly Pro la categoria comprende anche i comandi di riconoscimento dello schermo, **Esplora schermata**, **Esplora immagine**, **Digita attività dell'agente AI**, **Crea uno script con SandFly Pro** e i comandi di controllo remoto. **Avvia o interrompi attività dell'agente AI** si trova nella categoria **SandFly**. Consulta [](#pro).
@@ -190,14 +191,14 @@ La schermata contiene:
 
 1. Vai in **Servizi di intelligenza artificiale** e apri le impostazioni di un servizio, ad esempio **Impostazioni di Claude**.
 2. Per **Altro servizio**, scegli **Indirizzo** e inserisci l'indirizzo di un servizio con un'API di chat compatibile con OpenAI e input di immagini. L'indirizzo deve iniziare con `https://`.
-3. Scegli la voce della chiave API, ad esempio **Chiave API di Claude**. Se il servizio offre chiavi, **Ottieni una chiave** apre il suo sito per crearne una. Incolla la chiave e scegli **Salva**.
+3. Scegli la voce della chiave API, ad esempio **Chiave API di Claude**. Se il servizio offre chiavi, **Ottieni una chiave** apre il suo sito per crearne una. Ogni voce della chiave API accetta più chiavi, una per casella. **Incolla chiavi** aggiunge le chiavi presenti negli appunti, una per riga, ciascuna nella propria casella. Quando una chiave raggiunge il limite di utilizzo, SandFly usa la chiave successiva; una chiave che ha raggiunto il limite giornaliero viene usata di nuovo dopo la mezzanotte, ora del Pacifico. I limiti valgono per ogni progetto di un servizio, quindi le chiavi dello stesso progetto condividono un unico limite. I termini di alcuni servizi non consentono di usare più chiavi o account per superare i limiti. Scegli **Salva**.
 4. Scegli la voce del modello, ad esempio **Modello Claude**. SandFly ottiene l'elenco dei modelli disponibili per la tua chiave. Scegli un modello o usa **Inserisci il nome del modello** e digitalo. Se non può ottenere l'elenco, SandFly indica il motivo e apre un campo per il nome del modello.
 
 Il campo **Cerca modelli** sopra l'elenco, qui e in **Impostazioni di Gemini**, mostra solo i modelli il cui nome o ID contiene ogni parola digitata e SandFly dice quanti ne vengono trovati. **Automatico**, **Nessuno** e **Inserisci il nome del modello** vengono elencati solo quando il campo è vuoto.
 
 L'elenco mostra solo i modelli che rispondono a richieste di chat e, se il servizio indica quali accettano immagini, solo quelli che le accettano. Sono esclusi i modelli di sintesi vocale, trascrizione, generazione di immagini, embedding e moderazione. Il modello in uso è sempre elencato. Per usare un modello assente dall'elenco, scegli **Inserisci il nome del modello**.
 
-Un servizio è configurato quando ha un indirizzo, una chiave API e un modello. Se nessun altro servizio è in uso, SandFly lo usa appena lo configuri. Per rimuovere una chiave, svuota il campo e scegli **Salva**. Se il servizio in uso perde la chiave o il modello, SandFly passa al successivo servizio configurato o a **Nessuno**.
+Un servizio è configurato quando ha un indirizzo, una chiave API e un modello. Se nessun altro servizio è in uso, SandFly lo usa appena lo configuri. Per rimuovere una chiave, svuota la sua casella e scegli **Salva**. Se il servizio in uso perde la chiave o il modello, SandFly passa al successivo servizio configurato o a **Nessuno**.
 
 Le chiavi API rimangono nel telefono: le impostazioni esportate non le includono. Consulta [](#profiles).
 

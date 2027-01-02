@@ -228,6 +228,7 @@ In **Gesti**, nelle impostazioni di SandFly, trovi nell'ordine:
 - Le impostazioni temporali: vedi [](#gestures-timing).
 - **Riconosci gli scorrimenti prima del sollevamento**: vedi [](#gestures-swipes-before-lift).
 - **Usa i gesti di navigazione di Android**: vedi [](#gestures-android-navigation).
+- **Inverti i gesti nelle lingue da destra a sinistra**: vedi [](#gestures-mirror-rtl).
 - **Gesti nelle app**, **Gesti sugli elementi**, **Profili dei gesti**, **Ordine dei gesti**, **Attività rapide** e **Scorciatoie delle app**: vedi [](#gestures-in-apps), [](#gestures-on-items), [](#gestures-profiles), [](#gestures-order), [](#gestures-quick-tasks) e [](#gestures-app-shortcuts).
 - Le categorie dei gesti: **1 dito**, **1 dito, avanti e indietro**, **1 dito, angolo retto**, **Bordi**, **Angoli**, **2 dita**, **2 dita, angolo retto**, **3 dita**, **4 dita**, **Tocco, poi scorrimento** (con **2 dita**, **3 dita**, **4 dita** e **Tocco con 2 dita, scorrimento con 1 dito** al suo interno), **Tieni premuto, poi gesto** e una categoria **Tieni premuto in …, poi esegui un gesto** per ogni metà e quarto dello schermo (ciascuna con **1 dito**, **2 dita**, **3 dita**, **Bordi** e **Angoli** al suo interno), **Gesti con sensore di impronte**, **Tocco sul retro**, **Scuotimento**, **Scorrimenti in tre parti**, **Scorrimenti in due tratti**, **Scorrimenti in due tratti: fine avanti e indietro o angolo** e una categoria **Due tratti, prima** per ogni scorrimento avanti e indietro o ad angolo.
 
@@ -274,13 +275,15 @@ Al primo avvio, SandFly apre la finestra **Scegli i gesti**, in cui puoi sceglie
 | Scorri in basso con due dita | Fai lo spelling dell'ultima frase pronunciata |
 | Tocca con due dita | Nascondi o mostra schermo |
 
-Ognuno di questi gesti concede altri 3 secondi. Qualsiasi altro gesto termina le Attività rapide ed esegue il proprio comando. Allo scadere del tempo, il telefono vibra. Nello schema BlackBerry, le Attività rapide si avviano scorrendo in basso e poi a destra. Negli altri schemi, assegna il comando nella schermata **Gesti**; si trova in **SandFly** nella schermata **Comandi**.
+Ognuno di questi gesti concede altri 3 secondi. Qualsiasi altro gesto termina le Attività rapide ed esegue il proprio comando. Allo scadere del tempo, SandFly riproduce il suono **Attività rapide terminate** e il telefono vibra. Nello schema BlackBerry, le Attività rapide si avviano scorrendo in basso e poi a destra. Negli altri schemi, assegna il comando nella schermata **Gesti**; si trova in **SandFly** nella schermata **Comandi**.
 
 **Gesti** > **Attività rapide** elenca i gesti nelle categorie della schermata **Gesti**, ad eccezione dei tocchi sul retro, dello scuotimento e dei gesti sul sensore di impronte digitali. Gli scorrimenti con due dita e i gesti della categoria **2 dita, angolo retto** sono elencati anche quando **Gestisci in SandFly gli scorrimenti con 2 dita** è disattivato. Attiva un gesto per scegliere il relativo comando nelle Attività rapide oppure usa **Esegui gesto** all'inizio della schermata; vedi [](#gestures-perform). **Non incluso in Attività rapide**, all'inizio dell'elenco, esclude il gesto dalle Attività rapide. **Non assegnato** fa sì che il gesto non esegua nulla mentre le Attività rapide sono attive. **Reimposta Attività rapide** ripristina i gesti predefiniti. Per scegliere i gesti delle Attività rapide associati a un singolo comando, usa il gruppo **Attività rapide** del comando nella schermata **Comandi**; vedi [](#commands-assign). Quando sono attive le Attività rapide che comprendono uno scorrimento con due dita o un gesto ad angolo con due dita, SandFly intercetta gli scorrimenti con due dita anche se **Gestisci in SandFly gli scorrimenti con 2 dita** è disattivato; uno scorrimento con due dita non incluso nelle Attività rapide le termina, come gli altri gesti. Vedi [](#gestures-two-finger-swipes).
 
 #### Gestisci in SandFly gli scorrimenti con 2 dita {#gestures-two-finger-swipes}
 
 Quando **Gestisci in SandFly gli scorrimenti con 2 dita** è disattivato, gli scorrimenti con due dita vengono trasmessi all'app, che li usa per scorrere. I quattro scorrimenti con due dita nella schermata **Gesti** riportano «non personalizzabile», tranne quando sono attive le Attività rapide che comprendono uno scorrimento con due dita; vedi [](#gestures-quick-tasks). Quando l'impostazione è attiva, gli scorrimenti con due dita eseguono i comandi assegnati e sono disponibili i gesti della categoria **2 dita, angolo retto**. Nelle pagine della schermata Home, **Scorri verso sinistra** e **Scorri verso destra** inviano all'app Home uno scorrimento rapido con un dito, che sposta la pagina più velocemente. Questa impostazione richiede Android 11 o successivo.
+
+Anche ogni profilo dei gesti, ogni app in **Gesti nelle app** e ogni regola di **Gesti sugli elementi** ha **Gestisci in SandFly gli scorrimenti con 2 dita**, che inizialmente è impostato come nella schermata **Gesti**. SandFly sceglie all'inizio di ogni tocco: tra il profilo dei gesti in uso, una regola la cui condizione è soddisfatta dall'elemento selezionato e l'app mostrata, nell'ordine di **Ordine dei gesti**, decide il primo il cui interruttore è impostato in modo opposto rispetto alla schermata **Gesti**; vedi [](#gestures-order). La schermata di un profilo, di un'app o di una regola elenca gli scorrimenti con due dita e i gesti della categoria **2 dita, angolo retto** quando il suo interruttore è attivo. Questi interruttori richiedono il riconoscimento dei gesti da parte di SandFly; vedi [](#gestures-recognition). Con il riconoscimento dei gesti di Android, l'interruttore della schermata **Gesti** vale ovunque.
 
 Nella schermata di blocco e nella Home, i comandi di scorrimento inviano gesti di scorrimento, indipendentemente dal gesto che li esegue. Il gesto associato a **Scorri verso l'alto** invia uno scorrimento verso l'alto, che sblocca il telefono, mostra la richiesta del PIN, della sequenza o della password, oppure apre l'elenco delle app. Nella Home, il gesto associato a **Scorri verso il basso** invia uno scorrimento verso il basso, che apre il pannello delle notifiche se l'app Home lo prevede. **Scorri verso sinistra** e **Scorri verso destra** inviano uno scorrimento orizzontale quando non rimangono pagine verso cui scorrere, come per la pagina a sinistra della prima pagina in One UI Home. **Scorri in avanti** e **Scorri indietro**, associati a uno scorrimento in una sola direzione, si comportano come il comando di scorrimento corrispondente a quella direzione, ad esempio **Scorri verso l'alto** per lo scorrimento in alto con tre dita dello schema VoiceOver. Gli elenchi nell'app Home, come quello delle app, dei widget e delle impostazioni, scorrono come nelle altre app; lo stesso vale per un elenco nella schermata di blocco, come quello delle notifiche, fino a raggiungerne la fine.
 
@@ -312,6 +315,10 @@ Quando **Usa i gesti di navigazione di Android** è attivo, i tocchi che inizian
 
 L'impostazione disattiva e nasconde le categorie **Bordi** e **Angoli**, nonché i gruppi relativi ai bordi e agli angoli nell'allenamento gesti. Si applica indipendentemente dalla modalità di navigazione usata da Android; con la navigazione a tre pulsanti, i tocchi sulla barra di navigazione vengono trasmessi ad Android senza esplorazione al tocco. È disattivata per impostazione predefinita. Richiede Android 11 o successivo. Non disponibile sugli smartwatch o sui televisori.
 
+#### Inverti i gesti nelle lingue da destra a sinistra {#gestures-mirror-rtl}
+
+Nelle lingue con scrittura da destra a sinistra, come l'ebraico o l'arabo, SandFly inverte i gesti così come viene invertito lo schermo: lo scorrimento verso sinistra esegue il comando di **Scorri verso destra** nella schermata **Gesti**, lo scorrimento verso destra quello di **Scorri verso sinistra**, e lo stesso vale per lo scorrimento verso sinistra e poi verso destra, per quello verso destra e poi verso sinistra e per la variante con mantenimento di ciascuno. Lo scorrimento verso sinistra quindi aumenta un valore e fa scorrere in avanti; vedi [](#reading-controls). Disattiva **Gesti** > **Inverti i gesti nelle lingue da destra a sinistra** perché ogni gesto esegua il proprio comando, come nelle lingue da sinistra a destra. È attivo per impostazione predefinita e non modifica nulla nelle lingue da sinistra a destra. Non disponibile sui televisori.
+
 ### Modificare la funzione di un gesto {#gestures-change}
 
 1. Vai in **Gesti**.
@@ -319,7 +326,7 @@ L'impostazione disattiva e nasconde le categorie **Bordi** e **Angoli**, nonché
 3. Attiva il gesto. Si apre un elenco di comandi.
 4. Scegli un comando. **Non assegnato** fa sì che il gesto non esegua alcuna azione.
 
-Il campo **Cerca** in alto permette di trovare i comandi per nome o categoria; scegliendone uno lo assegni al gesto. L'elenco inizia con **Prova il gesto** e **Non assegnato**, seguiti dalle categorie dei comandi. **Prova il gesto** apre l'Allenatore di gesti direttamente all'esercizio corrispondente; con Indietro torni all'elenco. Questa voce compare solo per i gesti per i quali è disponibile un esercizio con le impostazioni in uso; vedi [](#gestures-trainer). All'apertura dell'elenco tutte le categorie sono compresse, tranne quella contenente il comando attualmente assegnato al gesto, che viene espansa con il focus su quel comando. Per trovare un gesto in base al comando che esegue, usa **Cerca** nella parte superiore della schermata **Gesti**.
+Il campo **Cerca** in alto permette di trovare i comandi per nome o categoria; scegliendone uno lo assegni al gesto. L'elenco inizia con **Prova il gesto** e **Non assegnato**, seguiti dalle categorie dei comandi. **Prova il gesto** apre l'Allenatore di gesti direttamente all'esercizio corrispondente; con Indietro torni all'elenco. Questa voce compare solo per i gesti per i quali è disponibile un esercizio con le impostazioni in uso; vedi [](#gestures-trainer). Anche gli elenchi dei comandi dei profili dei gesti, delle app in **Gesti nelle app**, delle **Attività rapide** e delle regole di **Gesti sugli elementi** iniziano con **Prova il gesto**. All'apertura dell'elenco tutte le categorie sono compresse, tranne quella contenente il comando attualmente assegnato al gesto, che viene espansa con il focus su quel comando. Per trovare un gesto in base al comando che esegue, usa **Cerca** nella parte superiore della schermata **Gesti**.
 
 Puoi assegnare un gesto a un comando anche dalla schermata **Comandi**; vedi [](#commands).
 
@@ -343,9 +350,11 @@ Per aggiungere gesti a un'app:
 2. Scegli **Aggiungi app** e seleziona l'app.
 3. Modifica i gesti che vuoi usare nell'app, come nella schermata **Gesti**. I gesti sono suddivisi nelle stesse categorie della schermata **Gesti**, che si presentano chiuse ogni volta che apri la schermata dell'app. **Esegui gesto**, in cima alla schermata dell'app, apre l'elenco dei comandi del gesto che esegui. Vedi [](#gestures-perform).
 
-Inizialmente ogni gesto nella schermata dell'app è impostato su **Predefinito** ed esegue il comando assegnato nella schermata **Gesti**. Se scegli un comando, il gesto lo esegue nell'app. **Non assegnato** fa sì che il gesto non esegua alcuna azione nell'app. La prima voce dell'elenco dei comandi è **Predefinito**, seguita dal nome del comando predefinito quando disponibile. Sceglila per rimuovere l'assegnazione specifica per l'app. Nella stessa schermata trovi anche **Esegui scorrimento e pressione dopo aver sollevato il dito** e **Esplora dopo i gesti eseguiti prima di sollevare il dito** per i gesti dell'app. Vedi [](#gestures-swipe-and-hold). In **Scorciatoie da tastiera**, **Aggiungi scorciatoia da tastiera** registra allo stesso modo i tasti per l'app. Vedi [](#keyboards). **Rimuovi app** elimina tutti i gesti e le scorciatoie da tastiera dell'app, chiedendo conferma quando ce n'è più di uno.
+Inizialmente ogni gesto nella schermata dell'app è impostato su **Predefinito** ed esegue il comando assegnato nella schermata **Gesti**. Se scegli un comando, il gesto lo esegue nell'app. **Non assegnato** fa sì che il gesto non esegua alcuna azione nell'app. La prima voce dell'elenco dei comandi è **Predefinito**, seguita dal nome del comando predefinito quando disponibile. Sceglila per rimuovere l'assegnazione specifica per l'app. Nella stessa schermata trovi anche **Esegui scorrimento e pressione dopo aver sollevato il dito** e **Esplora dopo i gesti eseguiti prima di sollevare il dito** per i gesti dell'app, vedi [](#gestures-swipe-and-hold), e **Gestisci in SandFly gli scorrimenti con 2 dita** per l'app, vedi [](#gestures-two-finger-swipes). In **Scorciatoie da tastiera**, **Aggiungi scorciatoia da tastiera** registra allo stesso modo i tasti per l'app. Vedi [](#keyboards). **Rimuovi app** elimina tutti i gesti e le scorciatoie da tastiera dell'app, chiedendo conferma quando ce n'è più di uno.
 
 Il comando **Gesti per questa app** apre la schermata dell'app in primo piano, così puoi aggiungere un gesto mentre la utilizzi.
+
+La categoria **Macro** della schermata di un'app elenca le macro eseguite solo in quell'app; vedi [](#macros). **Aggiungi macro** chiede un nome, crea una macro eseguita solo nell'app, aggiunge l'app a **Gesti nelle app** e apre la schermata della macro. Ogni macro apre la propria schermata e mostra i gesti e le scorciatoie da tastiera che la eseguono mentre l'app è in primo piano: quelli della schermata dell'app e quelli impostati altrove che l'app non modifica. Imposta i gesti di una macro in **Gesti e scorciatoia da tastiera** nella schermata della macro; vedi [](#commands-assign). **Rimuovi app** non elimina le macro dell'app.
 
 **Esporta in file** e **Importa da file** consentono di salvare i gesti delle app in un file e di recuperarli; vedi [](#api-item-files). **Directory di SandFly** elenca i gesti e le scorciatoie da tastiera delle app caricati dagli utenti di SandFly; nella schermata di un'app mostra quelli relativi a quell'app. **Carica nella directory di SandFly**, nella schermata di un'app, ne carica i gesti e le scorciatoie da tastiera insieme alle macro che eseguono. Vedi [](#profiles-item-directory). Per impostazione predefinita, i profili dei gesti, gli script e i gesti sugli elementi hanno la precedenza sui gesti nelle app; vedi [](#gestures-order).
 
@@ -359,7 +368,7 @@ Per aggiungere una regola per un elemento:
 2. Esegui il comando **Gesti per questo elemento**, oppure apri il menu SandFly e scegli **Gesti per questo elemento**. Per impostazione predefinita la voce è disattivata nel menu SandFly; vedi [](#commands-edit-menu).
 3. Si apre la schermata della regola, il cui nome deriva dalla descrizione, dal testo o dall'ID risorsa dell'elemento. Se esiste già una regola con la stessa condizione, si apre quella anziché crearne una nuova.
 4. In **Gesti**, scegli **Aggiungi gesto**, seleziona una categoria della schermata **Gesti** e scegli un gesto al suo interno. Puoi anche scegliere **Esegui gesto** ed eseguirlo. Vedi [](#gestures-perform).
-5. Scegli una categoria di comandi, quindi un comando. **Non assegnato** fa sì che il gesto non esegua alcuna azione sull'elemento.
+5. Scegli una categoria di comandi, quindi un comando. **Non assegnato** fa sì che il gesto non esegua alcuna azione sull'elemento. **Prova il gesto**, in cima all'elenco, apre l'Allenatore di gesti direttamente all'esercizio del gesto; con Indietro torni all'elenco.
 
 La condizione della nuova regola contiene queste verifiche:
 
@@ -374,6 +383,7 @@ La schermata di una regola contiene:
 - **Si applica quando**: la condizione. Le verifiche possono essere **Elemento selezionato**, **La selezione è dentro un elemento**, **App in primo piano**, **Tastiera mostrata** e **Schermo bloccato**; si aggiungono e si modificano come nelle macro. Vedi [](#macros-conditions). Una regola senza verifiche non si applica in nessun caso.
 - **Rinomina**, **Sposta su**, **Sposta giù** ed **Elimina regola**.
 - **Esegui scorrimento e pressione dopo aver sollevato il dito** e **Esplora dopo i gesti eseguiti prima di sollevare il dito** per i gesti della regola. Vedi [](#gestures-swipe-and-hold).
+- **Gestisci in SandFly gli scorrimenti con 2 dita** mentre la condizione è soddisfatta. Vedi [](#gestures-two-finger-swipes).
 - **Gesti**: **Aggiungi gesto** e ogni gesto della regola con il relativo comando. Attiva un gesto per accedere a **Scegli comando** e **Rimuovi**.
 
 Puoi avere fino a 100 regole. Quando più regole relative all'elemento selezionato contengono lo stesso gesto, prevale quella che si trova più in alto nell'elenco. Per trovare gli ID risorsa di un elemento e degli elementi circostanti, usa **Esamina elemento selezionato**; vedi [](#macros-inspect). Per limitare una regola relativa a un pulsante della barra di navigazione alla sola barra, aggiungi **La selezione è dentro un elemento** con l'ID risorsa della barra, in **Cerca in** > **ID risorsa**.
@@ -382,18 +392,20 @@ Puoi avere fino a 100 regole. Quando più regole relative all'elemento seleziona
 
 Un profilo dei gesti è un insieme di gesti che eseguono comandi diversi mentre il profilo è in uso. **Predefinito** indica che non è attivo alcun profilo.
 
-Tranne che su smartwatch e televisori, SandFly include due profili dei gesti, **Navigazione per testo** e **Navigazione a oggetti**. Puoi modificarli o eliminarli. SandFly non ricrea quelli eliminati. In entrambi i profili, **Riconosci gli scorrimenti prima del sollevamento** è disattivato.
+Tranne che su smartwatch e televisori, SandFly include tre profili dei gesti, **Navigazione per testo**, **Navigazione a oggetti** e **Controlli di lettura**. Puoi modificarli o eliminarli. SandFly non ricrea quelli eliminati. In tutti e tre i profili, **Riconosci gli scorrimenti prima del sollevamento** è disattivato.
 
-| Gesto | Navigazione per testo | Navigazione a oggetti |
-| --- | --- | --- |
-| Scorri verso destra o sinistra | Carattere successivo o precedente | Vai al primo oggetto contenuto o all'oggetto contenitore |
-| Scorri verso il basso o l'alto | Riga successiva o precedente | Vai all'oggetto successivo o precedente |
-| Scorri verso destra poi sinistra, o sinistra poi destra | Parola successiva o precedente | Predefinito |
-| Scorri verso destra poi in basso, o sinistra poi in alto | Paragrafo successivo o precedente | Predefinito |
-| Scorri verso l'alto poi in basso, o in basso poi in alto | Inizio o fine del testo | Predefinito |
-| Scorri verso l'alto poi a destra | Avvia o termina la modalità di selezione | Predefinito |
-| Scorri verso destra poi in alto | Copia | Predefinito |
-| Scorri verso sinistra poi in basso | Usa il profilo dei gesti Predefinito | Usa il profilo dei gesti Predefinito |
+| Gesto | Navigazione per testo | Navigazione a oggetti | Controlli di lettura |
+| --- | --- | --- | --- |
+| Scorri verso destra o sinistra | Carattere successivo o precedente | Vai al primo oggetto contenuto o all'oggetto contenitore | Sposta il controllo di lettura verso il basso o in avanti, o verso l'alto o indietro |
+| Scorri verso il basso o l'alto | Riga successiva o precedente | Vai all'oggetto successivo o precedente | Controllo di lettura successivo o precedente |
+| Scorri verso destra poi sinistra, o sinistra poi destra | Parola successiva o precedente | Predefinito | Predefinito |
+| Scorri verso destra poi in basso, o sinistra poi in alto | Paragrafo successivo o precedente | Predefinito | Predefinito |
+| Scorri verso l'alto poi in basso, o in basso poi in alto | Inizio o fine del testo | Predefinito | Predefinito |
+| Scorri verso l'alto poi a destra | Avvia o termina la modalità di selezione | Predefinito | Predefinito |
+| Scorri verso destra poi in alto | Copia | Predefinito | Predefinito |
+| Scorri verso sinistra poi in basso | Usa il profilo dei gesti Predefinito | Usa il profilo dei gesti Predefinito | Usa il profilo dei gesti Predefinito |
+
+Con **Controlli di lettura**, scorri verso il basso o verso l'alto per selezionare un controllo di lettura, come **Caratteri** o **Velocità del parlato**, poi scorri verso destra o verso sinistra per spostarti in base a esso o per modificarlo. Lo scorrimento verso destra aumenta un valore e quello verso sinistra lo diminuisce; vedi [](#reading-controls). Per spostarti per elemento in questo profilo, aggiungi **Navigazione predefinita** ai controlli di lettura; vedi [](#reading-kinds).
 
 In un profilo dei gesti, i comandi che consentono di spostarsi per carattere, parola, riga, frase o paragrafo rimangono all'interno dell'elemento selezionato: oltre l'inizio o la fine del testo, ogni scorrimento riproduce il suono **Azione completata o fine raggiunta**. Per passare a un altro elemento, usa un altro profilo dei gesti oppure tocca lo schermo. Se SandFly non può navigare all'interno di un testo, passa all'elemento successivo o precedente, come avviene con i controlli di lettura.
 
@@ -405,7 +417,7 @@ Per aggiungere un profilo dei gesti:
 
 Inizialmente ogni gesto di un profilo è impostato su **Predefinito** ed esegue lo stesso comando che eseguirebbe senza il profilo: quello della schermata **Gesti**, di **Gesti nelle app**, di **Gesti sugli elementi** o di uno script. Un gesto a cui è assegnato un comando esegue quel comando, per impostazione predefinita con precedenza sugli script, sui gesti sugli elementi e sui gesti nelle app; vedi [](#gestures-order). La prima voce dell'elenco dei comandi è **Predefinito**.
 
-La schermata **Profili dei gesti** contiene anche **Importa da file**, **Esporta in file**, che salva tutti i profili, e **Directory di SandFly**, con i profili caricati dagli utenti di SandFly. Vedi [](#profiles-item-files). La schermata di un profilo contiene inoltre **Rinomina**, **Sposta su**, **Sposta giù**, **Esporta in file**, **Carica nella directory di SandFly** ed **Elimina il profilo dei gesti**. Il profilo ha i propri interruttori **Riconosci gli scorrimenti prima del sollevamento**, **Esegui scorrimento e pressione dopo aver sollevato il dito** ed **Esplora dopo i gesti eseguiti prima di sollevare il dito**, che seguono le impostazioni della schermata **Gesti** finché non li modifichi.
+La schermata **Profili dei gesti** contiene anche **Importa da file**, **Esporta in file**, che salva tutti i profili, e **Directory di SandFly**, con i profili caricati dagli utenti di SandFly. Vedi [](#profiles-item-files). La schermata di un profilo contiene inoltre **Rinomina**, **Sposta su**, **Sposta giù**, **Esporta in file**, **Carica nella directory di SandFly** ed **Elimina il profilo dei gesti**. Il profilo ha i propri interruttori **Riconosci gli scorrimenti prima del sollevamento**, **Esegui scorrimento e pressione dopo aver sollevato il dito**, **Esplora dopo i gesti eseguiti prima di sollevare il dito** e **Gestisci in SandFly gli scorrimenti con 2 dita**, che seguono le impostazioni della schermata **Gesti** finché non li modifichi.
 
 Per cambiare il profilo in uso:
 

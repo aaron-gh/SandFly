@@ -53,7 +53,7 @@ Sugli smartwatch ci sono queste differenze.
 - **Cronologia delle versioni** e **Norme sulla privacy** mostrano l'indirizzo della pagina se lo smartwatch non ha un browser.
 - Nelle macro non sono disponibili i passaggi **Apri pagina delle impostazioni**, **Imposta volume**, **Imposta modalità suoneria**, **Premi tasti**, **Mostra messaggio**, **Scarica link**, **Traduci testo** e **Condividi testo**. Consulta [](#macros).
 
-Sugli smartwatch sono assenti anche le funzioni e le impostazioni per script, segnaposto, griglia dello schermo, NVDA Remote, tocco diretto, **Il doppio tocco tocca lo schermo**, tocco sul retro, scuotimento, impostazioni dei gesti sui bordi e negli angoli, gesti **Tieni premuto, poi gesto** e **Tocco, poi scorrimento**, tastiera braille, tastiera per la scrittura a mano, tastiera di SandFly, AI sul dispositivo, **Usa SandFly come sfondo**, **Altoparlante quando il telefono è lontano dall'orecchio**, **Reimposta l'audio di accessibilità dopo le chiamate**, **Scorciatoie dei tasti del volume a schermo spento** e **Mostra le istruzioni per disattivare SandFly**.
+Sugli smartwatch sono assenti anche le funzioni e le impostazioni per script, segnaposto, widget delle app, griglia dello schermo, NVDA Remote, tocco diretto, **Il doppio tocco tocca lo schermo**, tocco sul retro, scuotimento, impostazioni dei gesti sui bordi e negli angoli, gesti **Tieni premuto, poi gesto** e **Tocco, poi scorrimento**, tastiera braille, tastiera per la scrittura a mano, tastiera di SandFly, AI sul dispositivo, **Usa SandFly come sfondo**, **Altoparlante quando il telefono è lontano dall'orecchio**, **Reimposta l'audio di accessibilità dopo le chiamate**, **Scorciatoie dei tasti del volume a schermo spento** e **Mostra le istruzioni per disattivare SandFly**.
 
 Per le notifiche sugli smartwatch Samsung, consulta [](#notifications).
 
@@ -97,7 +97,7 @@ SandFly lascia all'app la gestione delle frecce e del tasto di selezione mentre 
 
 Sui televisori ci sono queste differenze.
 
-- Le impostazioni delle funzioni che richiedono un touchscreen o un telefono non compaiono. Tra queste ci sono **Gesti**, **Esercitati con i gesti**, **Allenatore di gesti**, **Tocco diretto**, **Griglia dello schermo**, **Lettura dello stato**, **Usa la panoramica di SandFly**, **Utilizza l'elenco delle notifiche di SandFly**, **Altoparlante quando il telefono è lontano dall'orecchio** e **Descrizioni di immagini e schermo**. Anche le schermate di configurazione **Menu SandFly** e **Controlli di lettura** sono assenti.
+- Le impostazioni delle funzioni che richiedono un touchscreen o un telefono non compaiono. Tra queste ci sono **Gesti**, **Esercitati con i gesti**, **Allenatore di gesti**, **Tocco diretto**, **Griglia dello schermo**, **Widget delle app**, **Lettura dello stato**, **Usa la panoramica di SandFly**, **Utilizza l'elenco delle notifiche di SandFly**, **Altoparlante quando il telefono è lontano dall'orecchio** e **Descrizioni di immagini e schermo**. Anche le schermate di configurazione **Menu SandFly** e **Controlli di lettura** sono assenti.
 - SandFly non può essere messo in pausa e **Riprendi SandFly** non compare. Consulta [](#pause).
 - **Guida e feedback** > **Tutorial di SandFly** apre il tutorial del televisore, se disponibile. Negli altri casi la voce si chiama **Guida**.
 - **Nuove funzionalità in SandFly** non compare.

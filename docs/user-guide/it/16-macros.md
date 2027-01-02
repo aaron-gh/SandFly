@@ -15,7 +15,7 @@ Puoi creare macro in **Macro**, nelle impostazioni di SandFly, aggiungendo passa
 
 Per registrare i passaggi mentre li esegui, consulta [](#macros-record).
 
-Per creare una macro che venga eseguita solo nell'app in primo piano, apri il menu SandFly e scegli **Aggiungi macro per questa app** oppure esegui il comando con lo stesso nome. SandFly apre l'elenco delle macro di quell'app in **Macro** e chiede il nome della nuova macro. L'elemento non viene visualizzato nella schermata di blocco o mentre SandFly è in primo piano.
+Per creare una macro che venga eseguita solo nell'app in primo piano, apri il menu SandFly e scegli **Aggiungi macro per questa app** oppure esegui il comando con lo stesso nome. SandFly apre l'elenco delle macro di quell'app in **Macro** e chiede il nome della nuova macro. L'elemento non viene visualizzato nella schermata di blocco o mentre SandFly è in primo piano. **Aggiungi macro** nella categoria **Macro** della schermata di un'app in **Gesti** > **Gesti nelle app** fa lo stesso per quell'app; consulta [](#gestures-in-apps).
 
 ### La schermata Macro {#macros-screen}
 
@@ -33,6 +33,8 @@ La schermata **Macro** contiene:
 - **App**: ogni app che ha macro, con il numero delle sue macro. Scegli un'app per aprire il relativo elenco.
 
 L'elenco di un'app contiene **Aggiungi macro**, **Aggiungi cartella**, **Esporta in file**, le cartelle delle macro di quell'app e le relative macro che non si trovano in una cartella.
+
+Ogni macro di un elenco ha le azioni di accessibilità **Sposta su**, **Sposta giù**, **Sposta all'inizio**, **Sposta alla fine** e **Sposta prima di…**, che la spostano in quell'elenco. **Sposta prima di…** elenca le altre macro dell'elenco e sposta la macro subito prima di quella che scegli. Una macro spostata si trova subito prima o dopo la macro che supera, anche nel menu **Azioni**, nel menu della sua cartella e nella categoria **Macro** di **Comandi**.
 
 Le macro vengono salvate anche nei backup delle impostazioni. Consulta [](#profiles).
 

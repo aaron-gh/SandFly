@@ -2,6 +2,8 @@
 
 Un file di elementi contiene elementi di SandFly come macro, profili dei gesti, mappe dei tasti, gesti e scorciatoie da tastiera nelle app, profili delle impostazioni, voci dei dizionari, caratteri braille personalizzati e comandi vocali personalizzati. Puoi esportare, condividere e modificare questi file, scriverli a mano o con una chat AI e importarli su qualsiasi telefono con SandFly.
 
+Un file di elementi è testo UTF-8; un file con un'altra codifica non viene importato.
+
 I file di elementi e i file di impostazioni sono due formati distinti. Un file di elementi contiene soltanto gli elementi che hai incluso. Per salvare tutte le impostazioni in un file di impostazioni, usa **Backup e ripristino** > **Esporta impostazioni**.
 
 ## Esportare e importare {#export-and-import}
@@ -23,7 +25,7 @@ Ogni schermata degli elementi contiene **Esporta in file** e **Importa da file**
 | Caratteri braille personalizzati | **Impostazioni** > **Braille** > **Tastiera braille** > **Caratteri braille personalizzati** |
 | Comandi vocali personalizzati | **Impostazioni** > **Comandi vocali** |
 
-**Importa da file** importa tutto il contenuto del file, qualunque sia la schermata da cui lo usi. Un elemento importato sostituisce quello dello stesso tipo con lo stesso nome, senza distinzione tra maiuscole e minuscole. Gli altri elementi rimangono disponibili. Le voci dei dizionari sostituiscono quelle con lo stesso testo da cercare nella stessa app. I caratteri braille personalizzati sostituiscono quelli con lo stesso testo nella stessa tabella braille. I comandi vocali personalizzati sostituiscono quelli con la stessa frase.
+**Importa da file** importa tutto il contenuto del file, qualunque sia la schermata da cui lo usi. Un elemento importato sostituisce quello dello stesso tipo con lo stesso nome, senza distinzione tra maiuscole e minuscole. Gli altri elementi rimangono disponibili. Le voci dei dizionari sostituiscono quelle con lo stesso testo da cercare nella stessa app e per lo stesso motore di sintesi vocale; quando una di queste voci ha una sostituzione diversa, SandFly chiede prima se sostituirla o mantenerla. I caratteri braille personalizzati sostituiscono quelli con lo stesso testo nella stessa tabella braille. I comandi vocali personalizzati sostituiscono quelli con la stessa frase.
 
 Dopo l'importazione, SandFly elenca ciò che ha escluso, tra cui comandi, gesti, tasti e impostazioni sconosciuti, voci senza nome ed espressioni regolari rifiutate.
 
@@ -180,7 +182,7 @@ Il nome di un valore è composto da 1 a 64 caratteri tra lettere, cifre, punti, 
 }
 ```
 
-Un gesto omesso da `gestures` esegue il comando che eseguirebbe senza il profilo. Il campo facoltativo `swipesBeforeLift` corrisponde a **Riconosci gli scorrimenti prima del sollevamento** per questo profilo. Anche `swipeHoldOnLift` e `heldTouchExplores` sono facoltativi e corrispondono rispettivamente a **Esegui scorrimento e pressione dopo aver sollevato il dito** ed **Esplora dopo i gesti eseguiti prima di sollevare il dito** per questo profilo. SandFly ignora i gesti impostati su `"DEFAULT"` o `""`. Il nome **Predefinito** è riservato.
+Un gesto omesso da `gestures` esegue il comando che eseguirebbe senza il profilo. Il campo facoltativo `swipesBeforeLift` corrisponde a **Riconosci gli scorrimenti prima del sollevamento** per questo profilo. Anche `swipeHoldOnLift`, `heldTouchExplores` e `twoFingerSwipes` sono facoltativi e corrispondono rispettivamente a **Esegui scorrimento e pressione dopo aver sollevato il dito**, **Esplora dopo i gesti eseguiti prima di sollevare il dito** e **Gestisci in SandFly gli scorrimenti con 2 dita** per questo profilo. SandFly ignora i gesti impostati su `"DEFAULT"` o `""`. Il nome **Predefinito** è riservato.
 
 Nella schermata **Gesti**, **Esporta in file** salva lo schema dei gesti in uso come un unico profilo con il nome dello schema e tutti i suoi gesti. Nella stessa schermata, **Importa da file** applica i gesti del primo profilo del file allo schema in uso senza aggiungere un profilo. L'importazione mantiene i comandi dei gesti omessi e ignora `swipesBeforeLift` e gli altri profili.
 
@@ -227,7 +229,7 @@ Il campo facoltativo `behavior` contiene le impostazioni di **Comportamento dell
 }
 ```
 
-Ogni elemento rappresenta un'app, identificata dal nome del pacchetto, e sostituisce le assegnazioni di quell'app. In `keys`, le combinazioni senza `SandFly` funzionano senza il tasto SandFly. Per quell'app sono facoltativi `swipeHoldOnLift` e `heldTouchExplores`, come nei profili dei gesti.
+Ogni elemento rappresenta un'app, identificata dal nome del pacchetto, e sostituisce le assegnazioni di quell'app. In `keys`, le combinazioni senza `SandFly` funzionano senza il tasto SandFly. Per quell'app sono facoltativi `swipeHoldOnLift`, `heldTouchExplores` e `twoFingerSwipes`, come nei profili dei gesti.
 
 ## Profili delle impostazioni {#settings-profiles}
 
@@ -239,6 +241,7 @@ Ogni elemento rappresenta un'app, identificata dal nome del pacchetto, e sostitu
   "reading": true,
   "editing": false,
   "selection": false,
+  "brailleCommands": false,
   "keyboards": ["com.example.keyboard/.KeyboardService"],
   "settings": {
     "pref_vibration": false,
@@ -247,7 +250,7 @@ Ogni elemento rappresenta un'app, identificata dal nome del pacchetto, e sostitu
 }
 ```
 
-I campi `apps`, `web`, `reading`, `editing`, `selection` e `keyboards` stabiliscono quando usare automaticamente il profilo, rispettivamente nelle app indicate, nei contenuti web, durante la lettura continua, durante la modifica del testo, quando la modalità selezione è attiva e quando è visibile una delle tastiere indicate. Per le tastiere usa gli ID dei metodi di immissione mostrati nell'elenco delle tastiere del telefono.
+I campi `apps`, `web`, `reading`, `editing`, `selection`, `brailleCommands` e `keyboards` stabiliscono quando usare automaticamente il profilo, rispettivamente nelle app indicate, nei contenuti web, durante la lettura continua, durante la modifica del testo, quando la modalità selezione è attiva, quando sono visualizzati i comandi braille e quando è visibile una delle tastiere indicate. Per le tastiere usa gli ID dei metodi di immissione mostrati nell'elenco delle tastiere del telefono.
 
 `settings` contiene, per chiave, ciascuna impostazione definita dal profilo, con un valore del tipo attualmente indicato nel riferimento del formato dei file. Può essere `true` o `false`, un numero, testo tra virgolette o un elenco di testi. Per un'impostazione salvata come testo, per esempio una scelta in un elenco, passa un valore testuale come `"1.5"` anziché il numero `1.5`. `null` ripristina il valore predefinito dell'impostazione mentre il profilo è in uso. Le impostazioni della tastiera braille e del display braille hanno il nome del loro file prima della chiave, come mostrato nel riferimento, per esempio `"braille_keyboard/key"`.
 
