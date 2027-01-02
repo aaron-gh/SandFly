@@ -109,8 +109,33 @@ public final class IndicMarkStops {
     return boundary;
   }
 
+  /** Most joiners and nuktas looked back over to find the character they follow. */
+  private static final int MAX_JOINED = 16;
+
+  /**
+   * Whether the character at {@code index} is a joiner or nukta that follows a character of these
+   * scripts, after any other joiners and nuktas. No stop starts there, also where the break rules
+   * start a character there, as those of Java 17 do before a zero width joiner.
+   */
+  private static boolean joinsPrevious(CharSequence text, int index) {
+    if (index <= 0 || index >= text.length() || !staysWithPrevious(text.charAt(index))) {
+      return false;
+    }
+    int i = index - 1;
+    for (int joined = 0; joined < MAX_JOINED && i >= 0; joined++, i--) {
+      char c = text.charAt(i);
+      if (!staysWithPrevious(c)) {
+        return inScripts(c);
+      }
+    }
+    return false;
+  }
+
   /** Whether a stop starts at {@code index}, which is inside the text or at its end. */
   private static boolean isBoundary(BreakIterator characters, CharSequence text, int index) {
+    if (joinsPrevious(text, index)) {
+      return false;
+    }
     if (characters.isBoundary(index)) {
       return true;
     }
@@ -124,6 +149,15 @@ public final class IndicMarkStops {
 
   /** The first stop after {@code index}, or {@link BreakIterator#DONE} at the end of the text. */
   private static int next(BreakIterator characters, CharSequence text, int index) {
+    int stop = nextCandidate(characters, text, index);
+    while (stop != BreakIterator.DONE && joinsPrevious(text, stop)) {
+      stop = nextCandidate(characters, text, stop);
+    }
+    return stop;
+  }
+
+  /** The first boundary of a character, or of a part of one that splits, after {@code index}. */
+  private static int nextCandidate(BreakIterator characters, CharSequence text, int index) {
     int end = characters.following(index);
     if (end == BreakIterator.DONE) {
       return BreakIterator.DONE;
@@ -141,6 +175,15 @@ public final class IndicMarkStops {
 
   /** The last stop before {@code index}, or {@link BreakIterator#DONE} at the start of the text. */
   private static int previous(BreakIterator characters, CharSequence text, int index) {
+    int stop = previousCandidate(characters, text, index);
+    while (stop != BreakIterator.DONE && joinsPrevious(text, stop)) {
+      stop = previousCandidate(characters, text, stop);
+    }
+    return stop;
+  }
+
+  /** The last boundary of a character, or of a part of one that splits, before {@code index}. */
+  private static int previousCandidate(BreakIterator characters, CharSequence text, int index) {
     int start = precedingBoundary(characters, index);
     if (start == BreakIterator.DONE) {
       return BreakIterator.DONE;

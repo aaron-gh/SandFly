@@ -25,6 +25,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.MOVEMENT_GRA
 import io.github.aaron_gh.sandfly.screenreader.FrameworkTextMoves.Records
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters
+import io.github.aaron_gh.sandfly.utils.Performance.EventId
 import io.github.aaron_gh.sandfly.utils.input.IndicMarkStops
 import io.github.aaron_gh.sandfly.utils.monitor.CollectionState
 import io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker
@@ -52,9 +53,13 @@ import org.robolectric.annotation.Config
 class IndicMarkStopsTakeoverTest {
   private val context = RuntimeEnvironment.getApplication()
 
-  /** Kaar: ka, vowel sign AA, ra, virama; two characters to Android, four stops here. */
-  private val kaar = "\u0D15\u0D3E\u0D30\u0D4D"
-  private val stops = listOf("\u0D15", "\u0D3E", "\u0D30", "\u0D4D")
+  /**
+   * Ka, vowel sign U, na, virama: two characters to the break rules of Android and of every Java
+   * version, four stops here. The marks are non-spacing, which older break rules also keep with
+   * their letter, unlike spacing marks such as vowel sign AA.
+   */
+  private val kun = "\u0D15\u0D41\u0D28\u0D4D"
+  private val stops = listOf("\u0D15", "\u0D41", "\u0D28", "\u0D4D")
 
   private lateinit var traversal: GranularityTraversal
   private val feedback = mutableListOf<Feedback>()
@@ -78,7 +83,14 @@ class IndicMarkStopsTakeoverTest {
     val globalVariables = GlobalVariables(service, InputModeTracker(), CollectionState(), null)
     traversal =
       GranularityTraversal(
-        ProcessorPhoneticLetters(service, globalVariables),
+        // The phonetic word after a letter needs the service's compositor, which isn't made here.
+        object : ProcessorPhoneticLetters(service, globalVariables) {
+          override fun speakPhoneticLetterForTraversedText(
+            isSandFlyPackage: Boolean,
+            letter: String,
+            eventId: EventId?,
+          ) {}
+        },
         CopySelection(),
         context,
       )
@@ -140,7 +152,7 @@ class IndicMarkStopsTakeoverTest {
 
   @Test
   fun eachLetterAndMarkIsAStopForward() {
-    val field = editText(kaar, 0)
+    val field = editText(kun, 0)
     for ((index, stop) in stops.withIndex()) {
       val moved = move(field, forward = true)!!
       assertEquals(index + 1, moved.cursor)
@@ -152,7 +164,7 @@ class IndicMarkStopsTakeoverTest {
 
   @Test
   fun eachLetterAndMarkIsAStopBack() {
-    val field = editText(kaar, kaar.length)
+    val field = editText(kun, kun.length)
     for (index in stops.indices.reversed()) {
       val moved = move(field, forward = false)!!
       assertEquals(index, moved.cursor)
@@ -182,7 +194,7 @@ class IndicMarkStopsTakeoverTest {
   @Test
   fun withTheSettingOffEverythingIsLeftToTheAppWithoutReadingTheNodeAgain() {
     IndicMarkStops.setOn(false)
-    val field = editText(kaar, 0)
+    val field = editText(kun, 0)
     assertNull(move(field, forward = true))
     assertNull(move(field, forward = false))
     assertEquals(0, field.refreshes)
@@ -211,7 +223,7 @@ class IndicMarkStopsTakeoverTest {
 
   @Test
   fun selectionModeSelectsEachStopForwardAndBack() {
-    val field = editText(kaar, 0)
+    val field = editText(kun, 0)
     for ((index, stop) in stops.withIndex()) {
       val moved = move(field, forward = true, selectionMode = true)!!
       assertEquals(0, moved.anchor)
@@ -228,8 +240,8 @@ class IndicMarkStopsTakeoverTest {
 
   @Test
   fun selectionModeBackFromTheEndKeepsTheAnchorAtTheEnd() {
-    val end = kaar.length
-    val field = editText(kaar, end)
+    val end = kun.length
+    val field = editText(kun, end)
     val first = move(field, forward = false, selectionMode = true)!!
     assertEquals(end, first.anchor)
     assertEquals(3, first.cursor)
