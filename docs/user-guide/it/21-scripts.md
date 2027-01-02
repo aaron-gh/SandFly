@@ -312,7 +312,7 @@ Un attivatore non viene eseguito mentre è in esecuzione una macro, per esempio 
 
 #### Crea uno script con SandFly Pro {#scripts-builder-pro}
 
-Con SandFly Pro, **Crea uno script con SandFly Pro**, nella schermata **Script**, scrive uno script a partire dalla descrizione che gli dai. **Modifica con SandFly Pro**, nella pagina di uno script creato nel generatore e nel generatore stesso, modifica lo script. SandFly Pro legge la schermata attuale e prova lo script. Nella sua notifica, SandFly Pro può chiederti di aprire altre schermate o di provare parti dello script. Una volta fatto, seleziona **Done** o **Reply** nella notifica.
+Con SandFly Pro, **Crea uno script con SandFly Pro**, nella schermata **Script**, scrive uno script a partire dalla descrizione che gli dai. **Modifica con SandFly Pro**, nella pagina di uno script creato nel generatore e nel generatore stesso, modifica lo script. SandFly Pro legge la schermata attuale e prova lo script. Nella sua notifica, SandFly Pro può chiederti di aprire altre schermate o di provare parti dello script. Una volta fatto, seleziona **Fine** o **Rispondi** nella notifica.
 
 Lo script si apre quindi nel generatore in **Scritto da SandFly Pro**, con un riepilogo e le opzioni **Accetta**, **Chiedi modifiche** e **Scarta**. Finché non lo accetti, lo script viene eseguito senza autorizzazioni per internet, memoria condivisa e codice Java. Creare uno script incide molto di più sul limite di utilizzo mensile di SandFly Pro rispetto ad altre operazioni. Consulta [](#pro-scripts).
 

@@ -1,10 +1,10 @@
 ## Comandi vocali {#appendix-voice-commands}
 
-Queste tabelle riportano gli alias italiani e le frasi della fonte per chi usa SandFly in inglese. Le parole in maiuscolo sono segnaposto. Sostituiscile con ciò che vuoi dire, ad esempio un nome o un testo. Le parentesi racchiudono parole facoltative e la barra separa le alternative. Ad esempio «descrivi (la/questa) foto» vale per «descrivi foto», «descrivi la foto» e «descrivi questa foto». Nell’esempio inglese, «describe (the/this) image» comprende «describe image», «describe the image» e «describe this image». Maiuscole e minuscole sono equivalenti. SandFly in genere ignora la punteggiatura aggiunta dal riconoscitore, ma alcune forme richiedono un segno preciso, come «granularità: VALORE». Per avviare e concatenare comandi o definire frasi personalizzate, consulta [](#voice-commands).
+Queste tabelle riportano le frasi italiane che SandFly accetta come comandi vocali e, tra parentesi, le frasi inglesi. Le parole in maiuscolo sono segnaposto. Sostituiscile con ciò che vuoi dire, ad esempio un nome o un testo. Le parentesi racchiudono parole facoltative e la barra separa le alternative. Ad esempio «descrivi (la/questa) foto» vale per «descrivi foto», «descrivi la foto» e «descrivi questa foto». Nell’esempio inglese, «describe (the/this) image» comprende «describe image», «describe the image» e «describe this image». Maiuscole e minuscole sono equivalenti. SandFly in genere ignora la punteggiatura aggiunta dal riconoscitore, ma alcune forme richiedono un segno preciso, come «granularità: VALORE». Per avviare e concatenare comandi o definire frasi personalizzate, consulta [](#voice-commands).
 
 Puoi anche dire il nome di un comando come appare nella schermata **Comandi**, ad esempio «Leggi dall'alto», «Elemento successivo» o «Descrivi l'immagine», compresi i nomi delle macro, dei menu personalizzati e dei comandi degli script. Il nome di un'app la apre, a meno che un comando porti lo stesso nome. I comandi vocali personalizzati hanno la precedenza su tutte le frasi qui elencate. Consulta [](#voice-commands-phrases).
 
-L'indicazione «frase con» identifica una parola chiave che può trovarsi all'interno di una frase, ad esempio «vai al primo elemento» contiene «primo». Nell’esempio inglese «go to the top», la parola chiave è «top». Quando una risorsa del riconoscitore originale traduce una parola inglese con più parole, questa revisione può richiedere la frase intera. Le forme inglesi tra parentesi nelle tabelle sono riportate per confronto e si riferiscono alle risorse inglesi. In italiano usa le forme della prima parte di ogni riga. Parole condivise dalle due lingue, come «Home», «Desktop» e «stop», compaiono anche nelle risorse italiane.
+L'indicazione «frase con» identifica una parola chiave che può trovarsi all'interno di una frase, ad esempio «vai al primo elemento» contiene «primo». Nell’esempio inglese «go to the top», la parola chiave è «top». Le forme inglesi tra parentesi valgono con SandFly in inglese. In italiano usa le forme della prima parte di ogni riga. Parole comuni alle due lingue, come «Home», «Desktop» e «stop», valgono anche in italiano.
 
 ### Navigazione {#appendix-voice-commands-navigation}
 
@@ -23,7 +23,7 @@ L'indicazione «frase con» identifica una parola chiave che può trovarsi all'i
 
 ### Controlli di lettura {#appendix-voice-commands-reading-controls}
 
-In italiano puoi dire «navigazione per VALORE» o «letto da VALORE». La forma «granularità: VALORE» funziona se la trascrizione contiene i due punti. Per i punti di riferimento vale il limite indicato nella tabella.
+In italiano puoi dire «navigazione per VALORE» o «letto da VALORE». La forma «granularità: VALORE» funziona se la trascrizione contiene i due punti.
 
 | Cosa dire | Cosa succede |
 | --- | --- |
@@ -33,7 +33,7 @@ In italiano puoi dire «navigazione per VALORE» o «letto da VALORE». La forma
 | «Navigazione per paragrafi» (inglese: "Paragraphs navigation", or "navigation by paragraphs", "paragraphs granularity" or "read by paragraphs") | Seleziona il controllo di lettura **Paragrafi**. |
 | «Navigazione per intestazioni» (inglese: "Headings navigation", or "navigation by headings", "headings granularity" or "read by headings") | Seleziona il controllo di lettura **Intestazioni**. |
 | «Navigazione per controlli» (inglese: "Controls navigation", or "navigation by controls", "controls granularity" or "read by controls") | Seleziona il controllo di lettura **Controlli**. |
-| «Navigazione per punti di riferimento» (inglese: "Landmarks navigation", or "navigation by landmarks", "landmarks granularity" or "read by landmarks") | La risorsa prevede questa frase, ma in questa revisione il controllo non viene selezionato perché il nome del controllo contiene più parole. Puoi usare il selettore dei controlli di lettura. |
+| «Navigazione per punti di riferimento» (inglese: "Landmarks navigation", or "navigation by landmarks", "landmarks granularity" or "read by landmarks") | Seleziona il controllo di lettura **Punti di riferimento**. |
 | «Navigazione per finestre» (inglese: "Windows navigation", or "navigation by windows", "windows granularity" or "read by windows") | Seleziona il controllo di lettura **Finestre**. |
 | «Navigazione per predefinita» (inglese: "Default navigation", or "navigation by default", "default granularity" or "read by default") | Seleziona **Navigazione predefinita**. |
 
@@ -63,13 +63,13 @@ Queste frasi agiscono sul campo di testo con il focus.
 
 ### Testo in un campo di testo {#appendix-voice-commands-text}
 
-Queste frasi agiscono sul testo del campo con il focus di input. QUANTITÀ è un numero seguito da «caratteri», «parole», «frasi», «righe» o «paragrafi», per esempio «3 parole» o «cinque parole», oppure un'unità da sola, per esempio «parola». Se il riconoscitore trascrive il numero in lettere, SandFly riconosce le forme da «uno» a «venti» (da 1 a 20). Se lo trascrive in cifre, SandFly accetta anche quantità maggiori e le limita a 1.000 unità. Gli esempi inglesi della fonte sono «3 words», «five words» e «word». Puoi usare anche «carattere», «lettera», «lettere», «linea» e «linee» e gli altri singolari. UNITÀ è «parola», «frase», «riga», «paragrafo» o «testo». «Campo», «campo di testo» e «documento» indicano il testo intero. Per sapere come vengono contate le unità e che cosa annuncia SandFly, consulta [](#voice-commands-text). Nelle risorse italiane la direzione precede la quantità, come in «successive 3 parole».
+Queste frasi agiscono sul testo del campo con il focus di input. QUANTITÀ è un numero seguito da «caratteri», «parole», «frasi», «righe» o «paragrafi», per esempio «3 parole» o «cinque parole», oppure un'unità da sola, per esempio «parola». Se il riconoscitore trascrive il numero in lettere, SandFly riconosce le forme da «uno» a «venti» (da 1 a 20). Se lo trascrive in cifre, SandFly accetta anche quantità maggiori e le limita a 1.000 unità. Puoi usare anche «carattere», «lettera», «lettere», «linea» e «linee» e gli altri singolari. UNITÀ è «parola», «frase», «riga», «paragrafo» o «testo». «Campo», «campo di testo» e «documento» indicano il testo intero. Per sapere come vengono contate le unità e che cosa annuncia SandFly, consulta [](#voice-commands-text). In italiano la direzione precede la quantità, come in «successive 3 parole».
 
 | Cosa dire | Cosa succede |
 | --- | --- |
 | «(Al/alla/ai/alle) successivo QUANTITÀ», «(alla) successiva QUANTITÀ», «(ai) successivi QUANTITÀ», «(alle) successive QUANTITÀ», «(al) prossimo QUANTITÀ», «(alla) prossima QUANTITÀ», «a destra QUANTITÀ» o «avanti QUANTITÀ» (inglese: "(To) (the) next UNITS", or "right (by) UNITS" or "forward (by) UNITS") | Sposta il cursore avanti della quantità indicata. |
-| «(Al/alla/ai/alle) precedente QUANTITÀ», «(ai/alle) precedenti QUANTITÀ», «ultimo QUANTITÀ», «a sinistra QUANTITÀ» o «indietro QUANTITÀ» (inglese: "(To) (the) previous UNITS", or "(the) last UNITS", "left (by) UNITS", "back (by) UNITS" or "backward (by) UNITS") | Sposta il cursore indietro della quantità indicata. La risorsa usa «ultimo» anche prima di un plurale. |
-| «Inizio (di/del/della/dello) UNITÀ» (inglese: "(To) (the) start of (the) UNIT", or "(to) (the) beginning of (the) UNIT") | Va all'inizio dell'unità. La risorsa prevede anche «all inizio» con uno spazio. «Inizio della riga» evita di dipendere da come il riconoscitore trascrive l'apostrofo. |
+| «(Al/alla/ai/alle) precedente QUANTITÀ», «(ai/alle) precedenti QUANTITÀ», «ultimo QUANTITÀ», «a sinistra QUANTITÀ» o «indietro QUANTITÀ» (inglese: "(To) (the) previous UNITS", or "(the) last UNITS", "left (by) UNITS", "back (by) UNITS" or "backward (by) UNITS") | Sposta il cursore indietro della quantità indicata. |
+| «Inizio (di/del/della/dello) UNITÀ» (inglese: "(To) (the) start of (the) UNIT", or "(to) (the) beginning of (the) UNIT") | Va all'inizio dell'unità. |
 | «(Alla) fine (di/del/della/dello) UNITÀ» (inglese: "(To) (the) end of (the) UNIT") | Va alla fine dell'unità. |
 | «Inizio» o «all inizio» (inglese: "To (the) start", or "to (the) beginning") | Va all'inizio del testo. |
 | «Fine» o «alla fine» (inglese: "To (the) end") | Va alla fine del testo. |
@@ -87,7 +87,7 @@ Queste frasi agiscono sul testo del campo con il focus di input. QUANTITÀ è un
 
 | Cosa dire | Cosa succede |
 | --- | --- |
-| «Più veloce» o «aumenta la velocità della voce» (inglese: A phrase with "faster", such as "speak faster", or "increase speech rate") | Aumenta la velocità del parlato. In questa revisione il riconoscitore originale confronta «più veloce» con l'intera frase. |
+| «Più veloce» o «aumenta la velocità della voce» (inglese: A phrase with "faster", such as "speak faster", or "increase speech rate") | Aumenta la velocità del parlato. |
 | «Più lenta» o «diminuisci velocità della voce» (inglese: A phrase with "slower", such as "speak slower", or "decrease speech rate") | Diminuisce la velocità del parlato. «Più lenta» richiede la frase intera. |
 | Una frase con «lingua» o «lingue» (inglese: A phrase with "language" or "languages") | Apre l'elenco delle lingue della voce. |
 
@@ -111,7 +111,7 @@ Queste frasi agiscono sul testo del campo con il focus di input. QUANTITÀ è un
 | «Nascondi lo schermo» o una frase con «attenua» o «scurisci» (inglese: "Hide screen", or a phrase with "dim" or "darken") | Nasconde lo schermo. |
 | «Mostra lo schermo», «aumenta la luminosità», «ripristina lo schermo» o «annulla nascondi schermo» (inglese: "Show screen", or "brighten screen", "restore screen" or "cancel hide screen") | Mostra di nuovo lo schermo. |
 | «Etichetta TESTO» (inglese: "Label TEXT") | Assegna all'elemento con il focus l'etichetta personalizzata. SandFly dice «Etichetta salvata». |
-| Una frase con «guida» (inglese: A phrase with "help", or with "what" and "say", such as "What can I say") | Apre **Panoramica dei comandi vocali**. Il test per «what» e «say» usa in italiano «che cosa» e «dì». In questa revisione il confronto parola per parola non trova «che cosa» dentro una frase più lunga. Usa «Guida», anche se la panoramica suggerisce «Cosa posso dire». |
+| Una frase con «guida», oppure con «che cosa» e «dì» (inglese: A phrase with "help", or with "what" and "say", such as "What can I say") | Apre **Panoramica dei comandi vocali**. |
 | «Stop», «ferma», «fermati», «annulla», «basta», «lascia stare», «lascia perdere» o «zitto» (inglese: "Cancel", "never mind", "nevermind" or "shut up", or a phrase with "stop", "quit", "quiet" or "pause") | Interrompe il comando vocale in esecuzione. Nel riconoscitore originale puoi usare anche «silenzia» o «metti in pausa» come frasi intere, oppure una frase con «interrompi», «esci» o «silenzio». |
 
 ### App, elementi e comandi {#appendix-voice-commands-apps}
@@ -122,7 +122,7 @@ Queste frasi agiscono sul testo del campo con il focus di input. QUANTITÀ è un
 | «Tocca (su) ELEMENTO», «tocca due volte (su) ELEMENTO», «clicca (su) ELEMENTO», «premi ELEMENTO», «attiva ELEMENTO» o «seleziona ELEMENTO» (inglese: "Tap ITEM", or "tap on ITEM", "double tap (on) ITEM", "click (on) ITEM", "press ITEM", "activate ITEM" or "select ITEM") | Attiva l'elemento sullo schermo con quel testo. «Seleziona ELEMENTO» seleziona il testo se è presente nel campo con il focus. |
 | «Esegui COMANDO», «avvia COMANDO» o «fai COMANDO» (inglese: "Run COMMAND", or "do COMMAND") | Esegue il comando, la macro o il comando dello script con quel nome. |
 | «Esegui (la) macro NOME» o «avvia (la) macro NOME» (inglese: "Run (the) NAME macro", or "run (the) macro NAME") | Esegue la macro. In italiano «macro» precede il nome. |
-| «Aspetta» o «attendi» (inglese: "Wait", or "wait (a) second") | Attende 1 secondo. Puoi usare anche «aspetta secondo» o «attendi secondo». Se la trascrizione contiene «un», questa revisione lo legge come numero e richiede che sia scritto in cifre. «Attendi 1 secondo» funziona. |
+| «Aspetta» o «attendi», oppure «aspetta (un) secondo» o «attendi (un) secondo» (inglese: "Wait", or "wait (a) second") | Attende 1 secondo. |
 | «Aspetta NUMERO secondo/secondi» o «attendi NUMERO secondo/secondi» (inglese: "Wait NUMBER seconds", or "wait NUMBER second") | Attende il numero di secondi indicato, fino a 60. Il riconoscitore deve restituire il numero in cifre. |
 
 ### Chiamate e messaggi {#appendix-voice-commands-calls}

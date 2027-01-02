@@ -91,7 +91,7 @@ La schermata di un profilo contiene anche queste azioni.
 
 **Backup e ripristino** salva tutte le impostazioni e i contenuti personali di SandFly in un file e li sostituisce con quelli di un file, per esempio per configurare allo stesso modo un altro telefono. **Esporta impostazioni**, **Importa impostazioni** e **Riferimento del formato del file di esportazione** non sono disponibili sugli smartwatch.
 
-Nelle versioni con SandFly Pro, in **Backup e ripristino** puoi anche sincronizzare le impostazioni (la funzione **Settings sync**), per mantenerle uguali su più dispositivi. Consulta [](#pro-sync).
+Nelle versioni con SandFly Pro, in **Backup e ripristino** puoi anche sincronizzare le impostazioni (la funzione **Sincronizzazione impostazioni**), per mantenerle uguali su più dispositivi. Consulta [](#pro-sync).
 
 #### Esportare le impostazioni {#profiles-export}
 

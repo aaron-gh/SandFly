@@ -159,4 +159,4 @@ Il conteggio viene dimenticato dopo 7 giorni dall'ultima volta che la frase non 
 
 ### Lingue {#voice-commands-languages}
 
-I comandi vocali usano la lingua del dispositivo. Le frasi dei comandi originali, gli schemi e le congiunzioni seguono le risorse localizzate di SandFly. I nomi dei comandi vengono riconosciuti nella forma in cui li mostra SandFly. [](#appendix-voice-commands) riporta le forme italiane con le relative condizioni di riconoscimento e gli esempi inglesi per chi usa SandFly in inglese.
+I comandi vocali usano la lingua del dispositivo. Le frasi dei comandi vocali originali, gli schemi delle frasi e le congiunzioni sono tradotti con SandFly, e i nomi dei comandi si dicono nella lingua in cui SandFly li mostra. [](#appendix-voice-commands) riporta le frasi italiane e, tra parentesi, quelle inglesi.

@@ -132,7 +132,7 @@ Questi comandi si trovano nella categoria **Descrizioni di immagini e schermo** 
 - **Condividi immagine dell'elemento selezionato** e **Condividi screenshot**: acquisiscono l'elemento con il focus o l'intero schermo e aprono la schermata di condivisione di Android per inviare l'immagine a un'altra app. Richiedono Android 11 o successivo. Le finestre protette appaiono nere nell'immagine.
 - **Segnala la risposta AI**: apre una segnalazione con l'ultimo testo fornito da un modello AI, ad esempio una descrizione o una risposta. Consulta [](#help).
 
-Con SandFly Pro la categoria comprende anche i comandi di riconoscimento dello schermo, **Explore screen**, **Explore image**, **Type AI agent task**, **Crea uno script con SandFly Pro** e i comandi di controllo remoto. **Start or stop AI agent task** si trova nella categoria **SandFly**. Per le voci fornite dal modulo Pro, sono qui riportati i nomi della fonte inglese. Consulta [](#pro).
+Con SandFly Pro la categoria comprende anche i comandi di riconoscimento dello schermo, **Esplora schermata**, **Esplora immagine**, **Digita attività dell'agente AI**, **Crea uno script con SandFly Pro** e i comandi di controllo remoto. **Avvia o interrompi attività dell'agente AI** si trova nella categoria **SandFly**. Consulta [](#pro).
 
 La categoria **Riconoscimento dal vivo** dispone di un comando per ciascuna modalità di riconoscimento dal vivo, come **Riconoscimento dal vivo: Scene** e **Interrompi il riconoscimento dal vivo**. Consulta [](#descriptions-live-recognition).
 
@@ -140,7 +140,7 @@ Per i gesti predefiniti e le scorciatoie da tastiera, consulta [](#appendix-gest
 
 #### Controllo di lettura Azioni AI {#descriptions-ai-actions}
 
-Il controllo di lettura **Azioni AI** esegue **Descrivi la schermata**, **Pronuncia la descrizione della schermata**, **Chiedi informazioni sulla schermata**, **Descrivi l'immagine**, **Pronuncia la descrizione dell'immagine**, **Chiedi informazioni sull'immagine**, **Leggi testo nell'immagine**, **Leggi testo sullo schermo**, **Condividi immagine dell'elemento selezionato** e **Condividi screenshot**. Con SandFly Pro esegue anche **Explore screen**, **Explore image**, **Start or stop AI agent task** e **Type AI agent task**. Richiede Android 11 o successivo.
+Il controllo di lettura **Azioni AI** esegue **Descrivi la schermata**, **Pronuncia la descrizione della schermata**, **Chiedi informazioni sulla schermata**, **Descrivi l'immagine**, **Pronuncia la descrizione dell'immagine**, **Chiedi informazioni sull'immagine**, **Leggi testo nell'immagine**, **Leggi testo sullo schermo**, **Condividi immagine dell'elemento selezionato** e **Condividi screenshot**. Con SandFly Pro esegue anche **Esplora schermata**, **Esplora immagine**, **Avvia o interrompi attività dell'agente AI** e **Digita attività dell'agente AI**. Richiede Android 11 o successivo.
 
 1. Scegli il controllo di lettura **Azioni AI**.
 2. Scorri verso l'alto o verso il basso per scegliere un'azione.
@@ -335,7 +335,7 @@ La torcia si spegne insieme alla fotocamera quando lasci la schermata, blocchi i
 
 Con **Chiedi** attiva, sotto la voce compare un campo **Domanda** con due pulsanti:
 
-- **Imposta domanda**: usa come domanda il testo nel campo. Il tasto di conferma della tastiera, indicato come «Done» nella fonte inglese, fa lo stesso.
+- **Imposta domanda**: usa come domanda il testo nel campo. Il tasto di conferma della tastiera fa lo stesso.
 - **Detta domanda**: registra la domanda con la dettatura di SandFly, che si ferma dopo una pausa nel parlato, e la imposta. **Interrompi dettatura** ferma la registrazione. SandFly chiede l'autorizzazione per il microfono la prima volta.
 
 SandFly invia la domanda con ogni immagine della fotocamera, alla stessa frequenza di **Scene**, e legge la risposta. Non ripete la stessa risposta per 30 secondi e non legge nulla se l'inquadratura non permette di rispondere. I risultati non vengono letti durante la registrazione della domanda. Una nuova domanda si applica subito e resta impostata finché non la cambi, anche dopo aver chiuso la schermata. Per rimuoverla, svuota il campo e scegli **Imposta domanda**.
