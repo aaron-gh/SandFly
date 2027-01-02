@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Strings of SandFly's notification reading settings and speech. -->
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools">
     <!-- Choices of how hard the phone must be shaken. -->
     <string name="notification_shake_3">Hard</string>
     <!-- Choices of how hard the phone must be shaken. -->
@@ -277,6 +277,8 @@
     <string name="notification_category_clock">Time announcements</string>
     <!-- Setting: how often the time is said. -->
     <string name="notification_clock_interval_title">Say the time every</string>
+    <!-- Switch on Notifications > Summary and time: time announcements are set as alarm clock alarms (AlarmManager.setAlarmClock), which Android shows with an alarm icon and as the next alarm. [CHAR LIMIT=NONE] -->
+    <string name="notification_clock_alarm_clock_title" tools:ignore="MissingTranslation">Use alarm clock alarms</string>
     <!-- Button shown while the time is said at intervals without the Alarms and reminders permission: opens the system setting. -->
     <string name="notification_exact_alarms_title">Turn on Alarms and reminders</string>
     <!-- Setting: the text said for the time. -->

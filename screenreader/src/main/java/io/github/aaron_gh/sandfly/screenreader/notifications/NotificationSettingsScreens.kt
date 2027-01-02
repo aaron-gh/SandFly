@@ -141,6 +141,9 @@ abstract class NotificationXmlFragment(@XmlRes xml: Int, @StringRes private val 
             askForExactAlarms()
           }
         }
+        SpokenSchedules.KEY_CLOCK_ALARM_CLOCK -> {
+          if (prefs.getBoolean(key, false)) askForExactAlarms()
+        }
         SpokenSchedules.KEY_CLOCK_INTERVAL -> {
           updateExactAlarms()
           val interval = NotificationSettings.int(prefs, key, 0)

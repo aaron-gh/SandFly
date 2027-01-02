@@ -37,8 +37,10 @@ import androidx.core.content.ContextCompat
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.compositor.rule.EventTypeNotificationStateChangedFeedbackRule
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -49,7 +51,8 @@ import java.util.TimeZone
 /**
  * Speech at set times: the time, every so often outside its quiet hours, and a summary of the
  * notifications once a day. The alarms are allowed while the device is idle (Doze), exact when SandFly has Alarms and
- * reminders, and set again after each one and when the settings, time or time zone change.
+ * reminders, and set again after each one and when the settings, time or time zone change. With Use alarm clock alarms,
+ * the time announcements are alarm clock alarms, which some phones don't delay as they do exact alarms.
  */
 class SpokenSchedules(
   private val context: Context,
@@ -64,6 +67,16 @@ class SpokenSchedules(
   private val summaryAction = context.packageName + ACTION_SUMMARY_SUFFIX
   private val clockAlarm = alarmIntent(clockAction)
   private val summaryAlarm = alarmIntent(summaryAction)
+  /** What an alarm clock alarm shows when its icon or time is chosen: Notifications > Summary and time. */
+  private val clockShowIntent =
+    PendingIntent.getActivity(
+      context,
+      0,
+      Intent(context, SandFlyPreferencesActivity::class.java)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        .putExtra(BasePreferencesActivity.FRAGMENT_NAME, NotificationSchedulesFragment::class.java.name),
+      PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+    )
   /** Keeps the CPU on until the speech starts, as the alarm's own wake lock ends on return. */
   private val wakeLock =
     context.getSystemService(PowerManager::class.java)
@@ -140,33 +153,57 @@ class SpokenSchedules(
 
   /** Sets the alarms again after [reason], noting the clock alarm for problem reports. */
   private fun reschedule(reason: String) {
-    val exact = schedule() ?: return
-    ReportNotes.clockAlarms.add(alarmSetNote(clockAlarmAt, exact, reason))
+    val kind = schedule() ?: return
+    ReportNotes.clockAlarms.add(alarmSetNote(clockAlarmAt, kind, reason))
   }
 
   /**
-   * Sets the alarms. Returns whether the clock alarm is exact, or null when the time isn't said at
+   * Sets the alarms. Returns the kind of the clock alarm, or null when the time isn't said at
    * intervals.
    */
-  private fun schedule(): Boolean? {
+  private fun schedule(): ClockAlarm? {
     val alarms = alarms ?: return null
     alarms.cancel(clockAlarm)
     alarms.cancel(summaryAlarm)
     val interval = NotificationSettings.int(prefs, KEY_CLOCK_INTERVAL, 0)
     val now = System.currentTimeMillis()
-    var clockExact: Boolean? = null
+    var clockKind: ClockAlarm? = null
     if (interval > 0) {
       // Kept for the Time announcements on or off command, also when the interval was set before
       // it existed and is turned off later in settings.
       rememberClockInterval(prefs, interval)
       clockAlarmAt = nextClockTime(now, interval, quiet = clockQuietHours(prefs))
-      clockExact = set(alarms, clockAlarmAt, clockAlarm)
+      clockKind =
+        if (prefs.getBoolean(KEY_CLOCK_ALARM_CLOCK, false)) {
+          setAlarmClock(alarms, clockAlarmAt)
+        } else if (set(alarms, clockAlarmAt, clockAlarm)) {
+          ClockAlarm.EXACT
+        } else {
+          ClockAlarm.INEXACT
+        }
     }
     if (prefs.getBoolean(KEY_SUMMARY_DAILY, false)) {
       val minutes = NotificationSettings.int(prefs, KEY_SUMMARY_TIME, 8 * 60)
       set(alarms, nextDailyTime(now, minutes), summaryAlarm)
     }
-    return clockExact
+    return clockKind
+  }
+
+  /**
+   * Sets the clock alarm as an alarm clock alarm, which Android shows as the next alarm. Needs
+   * Alarms and reminders; without it, the alarm is inexact.
+   */
+  private fun setAlarmClock(alarms: AlarmManager, at: Long): ClockAlarm {
+    if (canScheduleExact(alarms)) {
+      try {
+        alarms.setAlarmClock(AlarmManager.AlarmClockInfo(at, clockShowIntent), clockAlarm)
+        LogUtils.d(TAG, "Alarm clock alarm at %tT", at)
+        return ClockAlarm.ALARM_CLOCK
+      } catch (e: SecurityException) {
+        // Alarms and reminders was turned off just now.
+      }
+    }
+    return if (set(alarms, at, clockAlarm)) ClockAlarm.EXACT else ClockAlarm.INEXACT
   }
 
   /**
@@ -193,8 +230,7 @@ class SpokenSchedules(
     val now = System.currentTimeMillis()
     LogUtils.d(TAG, "Clock alarm %d ms after its time", now - due)
     val state = deviceState()
-    val nextExact = schedule()
-    val next = nextExact?.let { alarmSetNote(clockAlarmAt, it, reason = null) }
+    val next = schedule()?.let { alarmSetNote(clockAlarmAt, it, reason = null) }
     val skipped = clockSkipReason(now)
     ReportNotes.clockAlarms.add(alarmFiredNote(due, now - due, state, skipped, next))
     if (skipped != null) {
@@ -255,6 +291,16 @@ class SpokenSchedules(
     fun contains(minuteOfDay: Int): Boolean = isBetween(minuteOfDay, start, end)
   }
 
+  /** How the clock alarm is set, as the time announcement log names it. */
+  enum class ClockAlarm(val note: String) {
+    /** AlarmManager.setAlarmClock(), shown as the next alarm. */
+    ALARM_CLOCK("Alarm clock alarm"),
+    /** AlarmManager.setExactAndAllowWhileIdle(). */
+    EXACT("Exact alarm"),
+    /** AlarmManager.setAndAllowWhileIdle(), as Alarms and reminders is off. */
+    INEXACT("Inexact alarm"),
+  }
+
   companion object {
     private const val TAG = "SpokenSchedules"
     private const val WAKE_LOCK_TAG = "SandFly:SpokenSchedules"
@@ -274,6 +320,8 @@ class SpokenSchedules(
     private val summaryHandler = Handler(Looper.getMainLooper())
     const val KEY_CLOCK_INTERVAL = "pref_notification_clock_interval"
     const val KEY_CLOCK_FORMAT = "pref_notification_clock_format"
+    /** Sets the time announcements with AlarmManager.setAlarmClock(). */
+    const val KEY_CLOCK_ALARM_CLOCK = "pref_notification_clock_alarm_clock"
     const val KEY_SUMMARY_DAILY = "pref_notification_summary_daily"
     const val KEY_SUMMARY_TIME = "pref_notification_summary_time"
     const val KEY_SUMMARY_NEWEST_FIRST = "pref_notification_summary_newest_first"
@@ -337,20 +385,18 @@ class SpokenSchedules(
       Math.floorMod(Math.floorDiv(at + zone.getOffset(at), MINUTE_MS), MINUTES_PER_DAY.toLong()).toInt()
 
     /**
-     * A note that the clock alarm is set for [at], exact or not, after [reason], or without a
-     * reason when null.
+     * A note that the clock alarm is set for [at], as [kind], after [reason], or without a reason
+     * when null.
      */
     @VisibleForTesting
     internal fun alarmSetNote(
       at: Long,
-      exact: Boolean,
+      kind: ClockAlarm,
       reason: String?,
       zone: TimeZone = TimeZone.getDefault(),
     ): String {
-      val note =
-        StringBuilder(if (exact) "Exact alarm for " else "Inexact alarm for ")
-          .append(clockOf(at, zone))
-      if (!exact) note.append(", Alarms and reminders off")
+      val note = StringBuilder(kind.note).append(" for ").append(clockOf(at, zone))
+      if (kind == ClockAlarm.INEXACT) note.append(", Alarms and reminders off")
       if (reason != null) note.append(", set after ").append(reason)
       return note.toString()
     }
