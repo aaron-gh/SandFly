@@ -84,7 +84,7 @@ Se attivi **Digitazione** > **Suoni di digitazione**, SandFly riproduce un suono
 
 #### Leggere i tasti delle password senza cuffie {#typing-password-keys}
 
-In un campo password, la tastiera AOSP e le altre tastiere basate su di essa chiamano ogni tasto «Punto» finché non sono collegate cuffie, quindi SandFly dice «Punto» per ogni tasto che esplori. **Digitazione** > **Leggi i tasti delle password senza cuffie** attiva l'impostazione di Android che fa leggere a queste tastiere il nome dei tasti, come con le cuffie, anche dall'altoparlante del telefono. Se la disattivi, SandFly disattiva di nuovo l'impostazione di Android. Le tastiere che non leggono l'impostazione di Android non cambiano comportamento. L'impostazione è disattivata per impostazione predefinita.
+In un campo password, la tastiera AOSP e le altre tastiere basate su di essa chiamano ogni tasto «Pallino» finché non sono collegate cuffie, quindi SandFly dice «Pallino» per ogni tasto che esplori. **Digitazione** > **Leggi i tasti delle password senza cuffie** attiva l'impostazione di Android che fa leggere a queste tastiere il nome dei tasti, come con le cuffie, anche dall'altoparlante del telefono. Se la disattivi, SandFly disattiva di nuovo l'impostazione di Android. Le tastiere che non leggono l'impostazione di Android non cambiano comportamento. L'impostazione è disattivata per impostazione predefinita.
 
 L'impostazione richiede l'autorizzazione a modificare le impostazioni protette. Con Shizuku in esecuzione, l'autorizzazione viene concessa quando attivi l'interruttore. Senza Shizuku, l'interruttore non è disponibile e la sua descrizione riporta il comando adb che concede l'autorizzazione. Consulta [](#updates-adb).
 
