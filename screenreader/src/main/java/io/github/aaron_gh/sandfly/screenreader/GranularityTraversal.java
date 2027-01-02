@@ -38,6 +38,7 @@ import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
 import io.github.aaron_gh.sandfly.utils.input.CursorGranularity;
 import io.github.aaron_gh.sandfly.utils.input.GranularityIterator;
 import io.github.aaron_gh.sandfly.utils.input.GranularityIterator.TextSegmentIterator;
+import io.github.aaron_gh.sandfly.utils.input.IndicMarkStops;
 import io.github.aaron_gh.sandfly.utils.input.TextEventInterpreter;
 import io.github.aaron_gh.sandfly.utils.input.WordMarks;
 import io.github.aaron_gh.sandfly.screenreader.R;
@@ -491,14 +492,19 @@ public final class GranularityTraversal {
   /** Whether the app's words in {@link #checkedText} can differ from SandFly's. */
   private boolean checkedWords;
 
+  /** Whether {@link #checkedText} has characters that Stop on each mark in Indic scripts splits. */
+  private boolean checkedCharacters;
+
   /**
-   * Moves by word through text that the app moves through itself, a text field included, where the
-   * app's move would go elsewhere than SandFly's. Android ends a word only at a letter or digit, so
-   * its moves skip a word that ends in a vowel sign, virama or other mark going back, and stop at
-   * such a word going forward. SandFly then sets the cursor, or in selection mode the selection,
+   * Moves by word or character through text that the app moves through itself, a text field
+   * included, where the app's move would go elsewhere than SandFly's. Android ends a word only at a
+   * letter or digit, so its moves skip a word that ends in a vowel sign, virama or other mark going
+   * back, and stop at such a word going forward. With Stop on each mark in Indic scripts on, a
+   * letter and each mark after it are characters of their own ({@link IndicMarkStops}), where the
+   * app moves over them together. SandFly then sets the cursor, or in selection mode the selection,
    * and says the move, as its own moves through text are said. Every other move is left to the
-   * app, as are texts with Chinese, Japanese, Thai and other words found by dictionary, which the
-   * app's locale can split differently.
+   * app, as are words in texts with Chinese, Japanese, Thai and other words found by dictionary,
+   * which the app's locale can split differently.
    *
    * @param focus the accessibility focus read from the app for this move, whose text and selection
    *     are current, or null
@@ -515,7 +521,10 @@ public final class GranularityTraversal {
       boolean selectionMode,
       int recordedPosition,
       EventId eventId) {
-    if (granularity != AccessibilityNodeInfo.MOVEMENT_GRANULARITY_WORD
+    boolean byWord = granularity == AccessibilityNodeInfo.MOVEMENT_GRANULARITY_WORD;
+    if (!(byWord
+            || (granularity == AccessibilityNodeInfo.MOVEMENT_GRANULARITY_CHARACTER
+                && IndicMarkStops.isOn()))
         || (node.getMovementGranularities() & granularity) == 0
         || node.isPassword()
         || WebInterfaceUtils.isWebContainer(node)) {
@@ -564,7 +573,7 @@ public final class GranularityTraversal {
         || Arrays.equals(
             range,
             FrameworkTextSegments.move(string, granularity, forward, from, Locale.getDefault()))
-        || EmojiSpeech.emojiWordEnd(string, range[0]) == range[1]) {
+        || (byWord && EmojiSpeech.emojiWordEnd(string, range[0]) == range[1])) {
       // The app makes the same move, or the word is an emoji, which is left as it was.
       return null;
     }
@@ -639,7 +648,7 @@ public final class GranularityTraversal {
    * doesn't look through it again.
    */
   private boolean mayMoveElsewhere(@Nullable CharSequence text, int granularity) {
-    if (TextUtils.isEmpty(text) || granularity != AccessibilityNodeInfo.MOVEMENT_GRANULARITY_WORD) {
+    if (TextUtils.isEmpty(text)) {
       return false;
     }
     String string = text.toString();
@@ -647,8 +656,14 @@ public final class GranularityTraversal {
       checkedText = string;
       checkedWords =
           WordMarks.hasMarks(string) && !FrameworkTextSegments.hasDictionaryWords(string);
+      checkedCharacters = IndicMarkStops.hasScripts(string);
     }
-    return checkedWords;
+    return switch (granularity) {
+      case AccessibilityNodeInfo.MOVEMENT_GRANULARITY_WORD -> checkedWords;
+      case AccessibilityNodeInfo.MOVEMENT_GRANULARITY_CHARACTER ->
+          checkedCharacters && IndicMarkStops.isOn();
+      default -> false;
+    };
   }
 
   /**
