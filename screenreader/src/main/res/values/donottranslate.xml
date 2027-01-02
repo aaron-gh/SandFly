@@ -4918,6 +4918,7 @@
   <string name="shortcut_value_character_count_of_focused_item" translatable="false">CHARACTER_COUNT_OF_FOCUSED_ITEM</string>
   <string name="shortcut_value_read_text_field" translatable="false">READ_TEXT_FIELD</string>
   <string name="shortcut_value_translate_text_field" translatable="false">TRANSLATE_TEXT_FIELD</string>
+  <string name="shortcut_value_correct_text_field" translatable="false">CORRECT_TEXT_FIELD</string>
   <string name="shortcut_value_typing_method_menu" translatable="false">TYPING_METHOD_MENU</string>
   <string name="shortcut_value_pause_or_resume_feedback">PAUSE_FEEDBACK</string>
   <string name="shortcut_value_all_apps" translatable="false">ALL_APPS</string>

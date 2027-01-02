@@ -182,6 +182,7 @@ import io.github.aaron_gh.sandfly.screenreader.calls.CallerAnnouncer;
 import io.github.aaron_gh.sandfly.screenreader.calls.EndCall;
 import io.github.aaron_gh.sandfly.screenreader.actor.voicecommands.VoiceEditing;
 import io.github.aaron_gh.sandfly.screenreader.dictation.AiDictation;
+import io.github.aaron_gh.sandfly.screenreader.dictation.CorrectFieldCommand;
 import io.github.aaron_gh.sandfly.screenreader.directtouch.DirectTouchController;
 import io.github.aaron_gh.sandfly.screenreader.doubletaptaps.DoubleTapTapsApps;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.CtrlToApps;
@@ -319,6 +320,7 @@ public class GestureController {
   private final HandwritingCommand handwritingCommand;
   private final TranslateCommand translateCommand;
   private final TranslateFieldCommand translateFieldCommand;
+  private final CorrectFieldCommand correctFieldCommand;
   private final HandwritingAppLauncher handwritingAppLauncher;
   private final BrailleScreenInput brailleScreenInput;
   private final AiDictation dictation;
@@ -398,6 +400,7 @@ public class GestureController {
     translateCommand = new TranslateCommand(service);
     translateFieldCommand =
         new TranslateFieldCommand(service, pipeline, menuManager, translateCommand);
+    correctFieldCommand = new CorrectFieldCommand(service, pipeline);
     dictation = new AiDictation(service, pipeline);
     screenTextReader = new ScreenTextReader(service, pipeline);
     subtitleReader = new SubtitleReader(service, pipeline);
@@ -416,6 +419,7 @@ public class GestureController {
     brailleScreenInput.shutdown();
     translateCommand.shutdown();
     translateFieldCommand.shutdown();
+    correctFieldCommand.shutdown();
     // Before dictation, whose shutdown answers the recording of voice editing.
     VoiceEditing.shutdown();
     dictation.shutdown();
@@ -1753,6 +1757,12 @@ public class GestureController {
         field = getEditTextInputFocus();
       }
       result = translateFieldCommand.translate(field, eventId);
+    } else if (action.equals(service.getString(R.string.shortcut_value_correct_text_field))) {
+      AccessibilityNodeInfoCompat field = dictationTarget();
+      if (!AccessibilityNodeInfoUtils.isEditField(field)) {
+        field = getEditTextInputFocus();
+      }
+      result = correctFieldCommand.correct(field);
     } else if (action.equals(service.getString(R.string.shortcut_value_read_text_field))) {
       AccessibilityNodeInfoCompat field =
           TextFieldContents.field(

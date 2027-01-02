@@ -97,6 +97,7 @@ class CommandsTest {
         R.string.shortcut_value_character_count_of_focused_item,
         R.string.shortcut_value_read_text_field,
         R.string.shortcut_value_translate_text_field,
+        R.string.shortcut_value_correct_text_field,
         R.string.shortcut_value_typing_method_menu,
         R.string.shortcut_value_new_line,
         R.string.shortcut_value_switch_keyboard,

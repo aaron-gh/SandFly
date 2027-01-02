@@ -177,6 +177,7 @@ The **Text editing** group of **Commands** also has:
 - **Character count of focused item**: reads the length of the text of the focused item, such as a message in a list, as **Character count** does. An item without text of its own, such as a row of a list, counts the texts of the items in it. On a text field, or on a key of the keyboard, it counts the text field. With no focused item, SandFly says "No item has focus". To add it to the SandFly menu, see [](#commands-edit-menu).
 - **Read text field**: reads the whole text of the text field, or "Empty" and the hint when it has no text.
 - **Translate text field**: replaces the text of the text field, or the selected text, with its translation. See [](#translation-text-field).
+- **Correct text field with AI**: replaces the text of the text field, or the selected text, with the text with its spelling, grammar and punctuation corrected, in the language of the text. See [](#typing-correct-text-field).
 - **Spelling / grammar suggestions**: opens the suggestions for the typo at the cursor. The **Proofread** reading control moves between typos. **Typing** > **Spelling** sets which spell checker finds them; see [](#keyboards-word-suggestions).
 - **Dictate**: see [](#typing-dictate).
 - **Start voice editing**: records voice commands for the text field one after another. See [](#voice-commands-editing).
@@ -332,11 +333,23 @@ Parakeet needs a phone with a 64-bit ARM processor and 6 GB of memory or more. O
 
 With **Typing** > **Dictation** > **Correct dictation with AI** on, SandFly sends the text from Google on-device, GigaAM, Parakeet, Whisper or Android speech recognition to an AI service before typing it, with up to 300 characters of the text before the cursor. The service removes filler words, stutters and false starts, resolves self-corrections ("two, no, three" becomes "three"), adds punctuation and capital letters, corrects misheard words, and formats numbers, dates and lists. It's on by default. Text from Rambler isn't sent again, so the **Correction prompt** doesn't apply to it, and dictation into a password field isn't sent.
 
-- **AI service for dictation**: **Same as AI services** (the default), any AI service that is set up, or **On-device AI** when its model is downloaded. With On-device AI, all of dictation stays on the phone. See [](#descriptions).
+- **AI service for dictation**: **Same as AI services** (the default), any AI service that is set up, or **On-device AI** when its model is downloaded. With On-device AI, all of dictation stays on the phone. **Correct text field with AI** uses this service too. See [](#descriptions).
 - **Correction prompt**: the instructions that the AI service receives, such as a language or style. The field starts with the built-in prompt. Saving it unchanged or empty keeps the built-in prompt. The prompt replaces the built-in one; it is followed by the text before the cursor, after "Text already in the field before the cursor, for context only:", and the recognized speech, after "Recognized speech:", each between triple quotes ("""). A prompt that refers to the text by other markers, such as tags, needs to refer to these instead.
 - **Dictation languages**: the languages you dictate in. They are sent to Rambler and to the AI service that corrects dictation, so that speech is written in its own language and script, they limit the keyboard language that **Dictate** recognizes (see [](#typing-dictation)), with two or more chosen, Whisper detects which of them is spoken (see [](#typing-whisper-models)), and on Android 14 and later, Google on-device speech recognition switches among those that have a language pack while you speak, so that you can mix them in one dictation. None by default: the language is detected. If Rambler doesn't support one of the chosen languages, it detects the language. Voice commands don't use this setting.
 
 If the service doesn't respond within 20 seconds (60 seconds for On-device AI), or returns text much longer than the speech, SandFly types the text as recognized. Running **Dictate** before the service responds does the same at once.
+
+#### Correct text field with AI {#typing-correct-text-field}
+
+The **Correct text field with AI** command sends the text of the text field, or the selected text, to the service chosen in **Typing** > **Dictation** > **AI service for dictation**, and replaces it with the text with its spelling, grammar and punctuation corrected. The text stays in its language, and its meaning and wording are kept. The setting applies whether **Correct dictation with AI** is on or off. With On-device AI, the text stays on the phone.
+
+1. Move focus to a text field, or select the text to correct in it.
+2. Run **Correct text field with AI**. Progress tones play while the service works.
+3. SandFly replaces the text and says "Text corrected", or says "No corrections".
+
+Run the command again, before the text changes and with nothing selected, to put back the text from before the correction. The command has no gesture until you assign one, including a braille keyboard gesture; see [](#braille-keyboard-gestures).
+
+Up to 5,000 characters are sent at a time. Password fields aren't sent. Without an AI service set up, SandFly says "No AI service is in use". If the service doesn't respond within 60 seconds (120 seconds for On-device AI), or returns text much longer than the text sent, the text stays as it was and SandFly says "Text not corrected". If the text of the field changes before the service responds, it isn't replaced.
 
 #### Other dictation settings {#typing-dictation-settings}
 

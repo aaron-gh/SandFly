@@ -33,11 +33,8 @@ import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiProvider
-import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiService
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ApiKeyPool
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiApiKey
-import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiModel
-import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress.DefaultProgressToneProvider
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress.ProgressTonePlayer
 import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceRouter
@@ -53,7 +50,6 @@ import io.github.aaron_gh.sandfly.utils.output.SpeechController
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.IOException
-import java.net.SocketTimeoutException
 import java.util.Locale
 import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException
@@ -606,7 +602,7 @@ class AiDictation(
           AiProvider.GEMINI.id,
           keys,
           DictationRequests.RAMBLER_MODEL,
-          ::rateLimitBody,
+          AiCorrections::rateLimitBody,
         ) { key ->
           DictationRequests.transcribe(key, AudioCapture.toWav(pcm), hints)
         } to true
@@ -796,48 +792,9 @@ class AiDictation(
     }
   }
 
-  private fun rateLimitBody(error: Throwable): String? =
-    (error as? DictationRequests.HttpException)?.takeIf { it.code == HTTP_TOO_MANY_REQUESTS }?.errorBody
-
   /** Asks [corrector], an [AiProvider] id or [DictationSettings.AI_DEVICE], to answer [prompt]. */
-  private fun correct(corrector: String, prompt: String): String? {
-    if (corrector == DictationSettings.AI_DEVICE) {
-      return LocalModelManager.get(service).llm()?.generate(prompt, null)
-    }
-    val provider = AiProvider.of(corrector) ?: return null
-    // SandFly Pro without a licence: the text stays as recognized.
-    if (provider == AiProvider.SANDFLY_PRO && provider.apiKey(prefs).isEmpty()) return null
-    if (provider == AiProvider.GEMINI) {
-      val keys = GeminiApiKey.effectiveKeys(prefs, BuildConfig.GEMINI_API_KEY)
-      var failure: IOException? = null
-      // The next model is asked when one is busy or slow, as for descriptions.
-      for (model in GeminiModel.chain(prefs)) {
-        try {
-          return ApiKeyPool.runWithKeys(
-            AiProvider.GEMINI.id,
-            keys,
-            model,
-            ::rateLimitBody,
-          ) { key -> DictationRequests.askGemini(key, model, prompt, GEMINI_TIMEOUT_MS) }
-        } catch (e: DictationRequests.HttpException) {
-          if (e.code != HTTP_TOO_MANY_REQUESTS && e.code != HTTP_UNAVAILABLE) throw e
-          failure = e
-        } catch (e: SocketTimeoutException) {
-          failure = e
-        }
-        LogUtils.w(TAG, "%s gave no correction: %s", model, failure)
-      }
-      throw failure ?: IOException("No Gemini model")
-    }
-    val model = provider.model(prefs)
-    val address = AiService.chatUrl(provider.addressOf(prefs))
-    return ApiKeyPool.runWithKeys(
-      provider.id,
-      provider.apiKeys(prefs),
-      model,
-      ::rateLimitBody,
-    ) { key -> DictationRequests.askChat(address, key, model, prompt) }
-  }
+  private fun correct(corrector: String, prompt: String): String? =
+    AiCorrections.ask(service, prefs, corrector, prompt, GEMINI_TIMEOUT_MS)
 
   private fun correctionTimeoutMs(corrector: String): Long =
     if (corrector == DictationSettings.AI_DEVICE) DEVICE_CORRECTION_TIMEOUT_MS else CORRECTION_TIMEOUT_MS
@@ -977,8 +934,6 @@ class AiDictation(
     private const val WHISPER_TAIL_MS = 600L
     /** How long progress tones play while speech is recognized or corrected. */
     private const val WORK_TONES_MS = 10 * 60_000L
-    private const val HTTP_TOO_MANY_REQUESTS = 429
-    private const val HTTP_UNAVAILABLE = 503
     /** SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED and ERROR_LANGUAGE_UNAVAILABLE. */
     private val LANGUAGE_ERRORS = setOf(12, 13)
     /** How much of the text before the cursor the AI service gets, for context. */
